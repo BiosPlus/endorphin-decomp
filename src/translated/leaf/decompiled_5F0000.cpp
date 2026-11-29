@@ -2575,3 +2575,42 @@ void* fn_005F1D20(void* p) {
     ext_006A6DD2(exc, mem_009D47A4);
 }
 } // namespace lift_005F1D20
+
+// [0x005F34E0] sub_005F34E0 (140 bytes)
+namespace lift_005F34E0 {
+// Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (temp string, arg) and returns a pointer that is then passed as the receiver to the operator= IAT slot.)
+extern void* __thiscall ext_00474F00(void* self, void* tmp, const char* arg);
+// Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes the temp string and returns a 32-bit value.)
+extern uint32_t __thiscall ext_00476360(void* self, void* tmp);
+// Known callee 0x00662610: sub_00662610 (cdecl; initializes the temp string from a C string literal.)
+extern void ext_00662610(void* dst, const char* src);
+// IAT slot 0x924FD4: MSVCP80 std::string assignment thunk (receiver-only call in the original asm).
+extern uint32_t mem_00924FD4;
+// IAT slot 0x924FF4: MSVCP80 std::string destructor thunk (receiver-only call in the original asm).
+extern uint32_t mem_00924FF4;
+// Rodata C string literal at 0xA91274, pushed by the prologue.
+extern const char mem_00A91274[];
+
+// @name Unknown::getLabelInto
+// @class Unknown
+// @summary Builds a temporary std::string from a literal, assigns it through this+0x18 when arg is non-null, stores the this+0x08 result into *out, and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+uint32_t* fn_005F34E0(void* self, uint32_t* out, const char* arg) {
+    // MSVC std::string temporary (0x1C bytes). SEH frame and state-index bookkeeping are dropped.
+    alignas(4) unsigned char tmp[0x1C];
+    ext_00662610(tmp, mem_00A91274);
+
+    if (arg != nullptr) {
+        void* r = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, tmp, arg);
+        using AssignFn = void* (*)(void*);
+        reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4))(r);
+    }
+
+    *out = ext_00476360(static_cast<unsigned char*>(self) + 0x08, tmp);
+
+    using DtorFn = void (*)(void*);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+    return out;
+}
+} // namespace lift_005F34E0
