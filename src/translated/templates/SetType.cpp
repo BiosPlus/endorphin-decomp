@@ -363,3 +363,30 @@ void* __stdcall fn_00500030(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4
 }
 } // namespace lift_004B9D30
 } // namespace lift_00500030
+
+// [0x004BBD10]
+namespace lift_004BBD10 {
+extern unsigned int* ext_004BB160(void* self, void* out, unsigned int key);
+extern void (*mem_00925134)();
+extern void* ext_004BA920(void*, unsigned int);
+extern void ext_00493D90();
+
+// @name Properties::SetType::vfunc_12
+// @class Properties::SetType
+// @summary Looks up a key in the set container and returns whether the found node's value equals the container's field at +0x8.
+// @field Properties::SetType +0x00 void* container
+// @field Container +0x04 unsigned int field_0x04
+// @field Container +0x08 unsigned int field_0x08
+// @field Node +0x00 void* owner
+// @field Node +0x04 unsigned int field_0x04
+int fn_004BBD10(void** arg1, unsigned int key) {
+    (void)&ext_004BA920; (void)&ext_00493D90;
+    unsigned int* cont = (unsigned int*)*arg1;
+    unsigned int ref = cont[2];
+    if (!(cont[1] <= ref)) mem_00925134();
+    unsigned int local[2];
+    unsigned int* node = ext_004BB160(cont, local, key);
+    if (node[0] == 0 || (unsigned int*)(uintptr_t)node[0] != cont) mem_00925134();
+    return node[1] == ref;
+}
+} // namespace lift_004BBD10
