@@ -3683,3 +3683,41 @@ void fn_0052A450(void* self, void* ret, uint8_t off, void* where, const uint8_t*
 }
 } // namespace lift_00641150
 } // namespace lift_0052A450
+
+// [0x005275A0]
+namespace lift_005275A0 {
+// @name PtrVector::applyToAll
+// @class PtrVector
+// @summary Iterates a pointer vector, calling sub_005246A0 on each element with a (possibly transformed) argument, then invokes an optional callback; returns the transformed argument.
+// @field PtrVector +0x04 void** begin
+// @field PtrVector +0x08 void** end
+
+void* ext_006404E0(void* self, void* arg);
+void ext_005246A0(void* self, void* arg);
+extern void (*mem_00925134)();
+extern unsigned char mem_00B53B30[];
+
+void* sub_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5)
+{
+    void** begin = *(void***)((char*)vec + 0x4);
+    void** end = *(void***)((char*)vec + 0x8);
+    if (!begin || (end - begin) == 0)
+        return (void*)mem_00B53B30;
+
+    void* result = a3 ? ext_006404E0(a2, a3) : a2;
+    if (begin > end) mem_00925134();
+    for (void** it = begin; it != end; ++it) {
+        void* arg;
+        if (a4)
+            arg = ext_006404E0(result, a4);
+        else
+            arg = result;
+        ext_005246A0(*it, arg);
+        if (a5) {
+            void** vt = *(void***)a5;
+            ((void (*)(void*))vt[0])(a5);
+        }
+    }
+    return result;
+}
+} // namespace lift_005275A0
