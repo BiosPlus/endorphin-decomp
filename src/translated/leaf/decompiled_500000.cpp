@@ -5484,3 +5484,38 @@ void fn_00504800(void* self) {
     string_dtor(f + 0x48);
 }
 } // namespace lift_00504800
+
+// [0x0050DEF0] sub_0050DEF0 (114 bytes)
+namespace lift_0050DEF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005094E0: sub_005094E0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+void* __cdecl ext_005094E0(void);
+extern uintptr_t mem_00924FE4;  // MSVCP80 std::string::basic_string(const char*) IAT slot
+extern uintptr_t mem_00924FF4;  // MSVCP80 std::string::~basic_string() IAT slot
+
+// @name Unknown::insertCStringWithThrow_0050DEF0
+// @class Unknown
+// @summary Builds a temporary std::string from name and inserts it into the sorted vector referenced by this->+0x00, throwing on duplicates.
+// @field Unknown +0x00 void* sortedVector
+void __thiscall fn_0050DEF0(void* self, const char* name) {
+    using CtorFn = void(__thiscall*)(void* str, const char* s);
+    using DtorFn = void(__thiscall*)(void* str);
+
+    auto ctor = reinterpret_cast<CtorFn>(mem_00924FE4);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    void* tag = ext_005094E0();
+
+    alignas(8) unsigned char str[0x20];
+    ctor(str, name);
+    try {
+        void* container = *reinterpret_cast<void**>(self);
+        ext_00475960(container, str, &tag, true);
+    } catch (...) {
+        dtor(str);
+        throw;
+    }
+    dtor(str);
+}
+} // namespace lift_0050DEF0
