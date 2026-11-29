@@ -213,3 +213,76 @@ void fn_00755310(void) {
 }
 } // namespace lift_0070F8B0
 } // namespace lift_00755310
+
+// [0x00759D40] sub_00759D40 (384 bytes)
+namespace lift_00759D40 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg);
+extern void __thiscall ext_007275F0(void* self, uint32_t arg);
+extern void __thiscall ext_00727C80(void* self, uint32_t arg);
+extern void __thiscall ext_00727FE0(void* self, uint32_t a, uint32_t b);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007284D0(void* self);
+// Known callee 0x0072BDB0: Unknown::getIndexedDwordOrDefault (Looks up the dword at index via getIndexedDword; if it is 0, substitutes the global object at 0x00B600B8, then returns the int32 read by sub_006E7460 from that object.)
+extern int32_t __thiscall ext_0072BDB0(void* self, int32_t index);
+// Known callee 0x0072BDD0: Unknown::getIndexedDwordOffset50 (Fetches the indexed dword via ext_0072BC70; if it is non-zero returns it plus 0x50, otherwise returns the constant 0xB60020.)
+extern void* __thiscall ext_0072BDD0(void* self, int32_t index);
+// sub_0072BDF0 (32B): single stack argument, callee pops it (stdcall-style), returns a byte in AL.
+extern uint8_t __stdcall ext_0072BDF0(int32_t index);
+
+// @name Unknown::processEntries_00759D40
+// @class Unknown
+// @summary Runs arg+0x150 iterations; each refreshes the sub-object at self+0xAC+4, reads an indexed table and feeds 16 dword pairs to ext_00727FE0, and (unless arg+0x14C == 'b') also feeds a byte from ext_0072BDF0 to ext_00727C80.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x14C uint8_t arg_field_0x14C
+// @field Unknown +0x150 int32_t arg_field_0x150
+void fn_00759D40(void* self, void* arg) {
+    // Sub-object at self+0xAC, +4 (re-read each time, as the original does).
+    auto sub = [self]() -> uint8_t* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    const int32_t count = lift_field<int32_t>(arg, 0x150);
+
+    ext_007275F0(sub(), 0xAAD808u);
+    ext_00727C80(sub(), static_cast<uint32_t>(count));
+    ext_007283B0(sub());
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_007275F0(sub(), 0xAAD7FCu);
+        ext_00728410(sub());
+
+        // Temporary string object (0x4C bytes of stack in the original); its
+        // initialized value is not consumed afterwards.
+        const int32_t str = ext_0072BDB0(arg, i);
+        alignas(8) uint8_t tmp[0x4C];
+        ext_006B9D80(tmp, reinterpret_cast<const char*>(
+                              static_cast<uintptr_t>(static_cast<uint32_t>(str))));
+        ext_00724BF0(sub(), 0xAAD7F4u);
+
+        // Table pointer for this index; 16 entries of two dwords each.
+        uint8_t* entry = static_cast<uint8_t*>(ext_0072BDD0(arg, i));
+        ext_007275F0(sub(), 0xAAC1D4u);
+        for (int k = 0; k < 16; ++k) {
+            ext_00727FE0(sub(),
+                         lift_field<uint32_t>(entry, 0),
+                         lift_field<uint32_t>(entry, 4));
+            entry += 8;
+        }
+        ext_007283B0(sub());
+
+        if (lift_field<uint8_t>(arg, 0x14C) != 0x62) {
+            const uint8_t b = ext_0072BDF0(i);
+            ext_007275F0(sub(), 0xAAD7ECu);
+            ext_00727C80(sub(), static_cast<uint32_t>(b));
+            ext_007283B0(sub());
+        }
+
+        ext_007284D0(sub());
+        ext_007283B0(sub());
+    }
+}
+} // namespace lift_00759D40
