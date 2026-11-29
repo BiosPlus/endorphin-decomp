@@ -2601,3 +2601,40 @@ int32_t fn_0079C3F0(void* self, int32_t arg1) {
 } // namespace lift_00704D60
 } // namespace lift_00704B00
 } // namespace lift_0079C3F0
+
+// [0x0079DD50] sub_0079DD50 (112 bytes)
+namespace lift_0079DD50 {
+extern void __fastcall ext_00714970(void* self, int32_t edx_unused, uint8_t value);
+extern void ext_00714990(void* self, uint8_t value);
+extern void __fastcall ext_007149C0(void* self, int32_t edx_unused, uint8_t value);
+extern uint32_t ext_00714AE0(void* self);
+extern void ext_006C33F0(void* self, uint32_t index, uint8_t value);
+
+// @name Unknown::dispatchByteSetterByMode
+// @class Unknown
+// @summary Dispatches on mode (0, 1 or 2) to a byte setter on the child at +0x00; for mode 1 with a zero value, also writes table entry (index 0) with 1 using the getter result.
+// @field Unknown +0x00 void* field_0x00
+extern void __thiscall fn_0079DD50(void* self, uint32_t mode, uint8_t value)
+{
+    void* child = lift_field<void*>(self, 0x00);
+    uint8_t isZero = (value == 0) ? 1 : 0;
+
+    switch (mode) {
+    case 0:
+        ext_00714970(child, 0, isZero);
+        break;
+    case 1:
+        ext_00714990(child, isZero);
+        if (value == 0) {
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00714AE0(child)));
+            ext_006C33F0(target, 0, 1);
+        }
+        break;
+    case 2:
+        ext_007149C0(child, 0, isZero);
+        break;
+    default:
+        break;
+    }
+}
+} // namespace lift_0079DD50
