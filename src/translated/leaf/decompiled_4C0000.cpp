@@ -2488,3 +2488,67 @@ void fn_004CA2B0(void* self) {
     ext_004C97B0(&local, mem_00945F28);
 }
 } // namespace lift_004CA2B0
+
+// [0x004C3C40] sub_004C3C40 (244 bytes)
+namespace lift_004C3C40 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t arg);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void* ext_006790C0(void* self);
+// Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0041E540();
+// Known callee 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0 (Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and flag is set, throws an exception built from *code_arg.)
+extern bool ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+extern void ext_0043A910(void* self, const void* a, const void* b, uint8_t flag);
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// MSVC std::string (VC8 layout, 0x1C bytes) helpers reached through IAT slots.
+namespace {
+using StrEmptyFn  = bool (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StrDtorFn   = void (__thiscall*)(void* self);
+
+inline void* iat_slot(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+} // namespace
+
+// @name Unknown::logTypeNameIfEmpty
+// @class Unknown
+// @summary If the string argument is empty, assign the 0x66AD10 result to it; if flag is set, log the type name; then insert into the sorted vector and destroy temporaries.
+// @field Unknown +0x14 void* insertTarget (sub-object passed as this to sub_0043A910)
+void fn_004C3C40(void* arg_str, uint8_t flag) {
+    alignas(8) uint8_t str_a[0x1C]; // [esp+0x00]
+    alignas(8) uint8_t str_b[0x1C]; // [esp+0x1C]
+
+    // str_a = fn_0066AD10(out, 0x00A397B0)
+    ext_0066AD10(str_a, 0x00A397B0u);
+
+    // if (arg.empty()) arg = str_a;
+    if (reinterpret_cast<StrEmptyFn>(iat_slot(&mem_00924FEC))(arg_str)) {
+        reinterpret_cast<StrAssignFn>(iat_slot(&mem_00924FDC))(arg_str, str_a);
+    }
+
+    // if (flag) { str_b = type name; ext_006790C0(ext_006798D0(str_b, str_a)); ~str_b; }
+    if (flag != 0) {
+        void* name = ext_0041CDA0(str_b);
+        void* res = ext_006798D0(name, str_a);
+        ext_006790C0(res);
+        reinterpret_cast<StrDtorFn>(iat_slot(&mem_00924FF4))(str_b);
+    }
+
+    // obj = sub_0041E540(); insert arg into obj+4; sub_0043A910 on obj+0x14
+    uint8_t* obj = static_cast<uint8_t*>(ext_0041E540());
+    uint32_t code = 0x004BFDD0u;
+    ext_004C34B0(obj + 4, arg_str, &code, 1);
+    ext_0043A910(obj + 0x14, arg_str, str_a, 1);
+
+    // ~str_a; ~arg
+    reinterpret_cast<StrDtorFn>(iat_slot(&mem_00924FF4))(str_a);
+    reinterpret_cast<StrDtorFn>(iat_slot(&mem_00924FF4))(arg_str);
+}
+} // namespace lift_004C3C40
