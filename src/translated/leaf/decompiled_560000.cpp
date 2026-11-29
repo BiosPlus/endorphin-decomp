@@ -1925,3 +1925,16 @@ void* fn_0056EE50(void* self, void* out, uint32_t left_flag, void* node, void* v
 }
 } // namespace lift_00475E50
 } // namespace lift_0056EE50
+
+// [0x00569190] sub_00569190 (38 bytes)
+namespace lift_00569190 {
+extern void __thiscall ext_00406940(void* self, void* arg);
+
+// @name Lift::forEachStride16Call
+// @summary Iterates from begin to end in 16-byte steps, calling sub_00406940 on each element with the extra argument.
+extern void __cdecl fn_00569190(void* begin, void* end, void* arg) {
+    for (char* p = static_cast<char*>(begin); p != end; p += 0x10) {
+        ext_00406940(p, arg);
+    }
+}
+} // namespace lift_00569190
