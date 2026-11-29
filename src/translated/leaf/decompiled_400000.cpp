@@ -3212,3 +3212,92 @@ int __thiscall fn_0040CCC0(void* self, void* a1, void* p, void* a3) {
     return 0;
 }
 } // namespace lift_0040CCC0
+
+// [0x00402C00] sub_00402C00 (221 bytes)
+namespace lift_00402C00 {
+// Known callee 0x00402630: copyRecordRange (Copies 0x20-byte records from [src_begin, src_end) to dst (skipping the copy when dst is null), returns dst advanced past the last record written (or dst unchanged if the range is empty).)
+extern void* ext_00402630(const void* src_begin, const void* src_end, void* dst);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+extern void ext_00436F30();
+// Known callee 0x005C35E0: allocArray32Checked (Allocate count*32 bytes through the CRT allocator; throws if count*32 overflows a DWORD.)
+extern void* ext_005C35E0(uint32_t count);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+// Calls _invalid_parameter_noinfo through its IAT slot.
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline const void* addrToPtr(uint32_t a) {
+    return reinterpret_cast<const void*>(static_cast<uintptr_t>(a));
+}
+inline void* addrToMutPtr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+} // namespace
+
+// @name RecordVector::assignFromRange
+// @class RecordVector
+// @summary Resets this record vector and fills it with a copy of the records in the source vector's [first, last) range.
+// @field RecordVector +0x04 uint32_t field_0x04
+// @field RecordVector +0x08 uint32_t field_0x08
+// @field RecordVector +0x0c uint32_t field_0x0c
+void* fn_00402C00(void* self, const void* src) {
+    // src: +0x04 = first, +0x08 = last (32-byte records)
+    // self (ecx): +0x04 = begin, +0x08 = cur, +0x0c = capacity end
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+
+    int32_t count = 0;
+    if (lift_field<uint32_t>(src, 0x04) != 0) {
+        count = static_cast<int32_t>(lift_field<uint32_t>(src, 0x08) -
+                                     lift_field<uint32_t>(src, 0x04)) >> 5;
+    }
+    if (count == 0) {
+        return self;
+    }
+
+    if (static_cast<uint32_t>(count) > 0x07FFFFFFu) {
+        ext_00405FB0(nullptr);
+    }
+
+    void* buf = ext_005C35E0(static_cast<uint32_t>(count));
+    const uint32_t base = ptrToAddr(buf);
+    lift_field<uint32_t>(self, 0x04) = base;
+    lift_field<uint32_t>(self, 0x08) = base;
+    lift_field<uint32_t>(self, 0x0c) = base + (static_cast<uint32_t>(count) << 5);
+
+    if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+        callInvalidParameter();
+    }
+    if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+        callInvalidParameter();
+    }
+
+    const uint32_t dstBegin = lift_field<uint32_t>(self, 0x04);
+    lift_field<uint32_t>(self, 0x08) = ptrToAddr(
+        ext_00402630(addrToPtr(lift_field<uint32_t>(src, 0x04)),
+                     addrToPtr(lift_field<uint32_t>(src, 0x08)),
+                     addrToMutPtr(dstBegin)));
+
+    return self;
+}
+
+// Metadata-only references from the unwind/cleanup funclet at 0x00402CCC
+// (SEH cleanup + rethrow). Not reachable from the normal path, no call emitted.
+[[maybe_unused]] static void unwindFuncletRefs() {
+    (void)&ext_00436F30;
+    (void)&ext_006A6DD2;
+}
+} // namespace lift_00402C00
