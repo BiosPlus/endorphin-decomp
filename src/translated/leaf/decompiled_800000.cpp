@@ -1847,3 +1847,27 @@ int32_t fn_0080FD70(uint32_t* out, uint32_t a2, uint32_t a3) {
     return status;
 }
 } // namespace lift_0080FD70
+
+// [0x0080FCA0]
+namespace lift_0080FCA0 {
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void ext_0080FAC0(void* self);
+extern uint32_t ext_0080FAF0(uint32_t* self);
+extern int ext_0080FB10(void* self);
+extern uint32_t ext_0080FBC0(const char* str);
+
+// @name RunWithTempStringRecord
+// @summary Allocates a string record from a constant string, runs the request helper with a callback and the caller's args, then finalizes and frees the record and returns the reset result.
+uint32_t fn_0080FCA0(uint32_t a1, uint32_t a2)
+{
+    uint32_t result = 0;
+    void* rec = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0080FBC0(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00B83EB0)))));
+    if (rec != 0) {
+        ext_0080DC60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec)), 0, 0x0080FC70, a1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a2)), 0);
+        ext_0080FB10(rec);
+        result = ext_0080FAF0(static_cast<uint32_t*>(rec));
+        ext_0080FAC0(rec);
+    }
+    return result;
+}
+} // namespace lift_0080FCA0
