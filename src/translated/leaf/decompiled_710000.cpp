@@ -4166,3 +4166,30 @@ extern void sub_0071C2A0(void* self, void* arg) {
     ext_006FB650((uint32_t)edi, 0, (uint32_t)esi);
 }
 } // namespace lift_0071C2A0
+
+// [0x0071AF90]
+namespace lift_0071AF90 {
+// @name sub_0071AF90
+// @summary Constructs a temporary object, optionally initializes it via field_0x4, forwards it to out, and returns out
+// @field Unknown +0x04 void* field_0x04
+
+
+void __thiscall ext_006D2370(void* self);
+void* __thiscall ext_006C3250(void* self, void* arg);
+void* __thiscall ext_006D2390(void* self, void* arg);
+void __cdecl ext_006D80A0(void);
+
+void* __thiscall fn_0071AF90(void* self, void* out) {
+    uint8_t local_obj[0x20];
+    ext_006D2370(local_obj);
+
+    void* field_0x04 = lift_field<void*>(self, 0x04);
+    if (field_0x04 != nullptr) {
+        ext_006C3250(field_0x04, local_obj);
+    }
+
+    ext_006D2390(out, local_obj);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_0071AF90
