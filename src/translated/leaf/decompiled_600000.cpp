@@ -7080,3 +7080,67 @@ void* fn_0060D470(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0060D470
+
+// [0x0060C070] sub_0060C070 (181 bytes)
+namespace lift_0060C070 {
+// @name sub_0060C070
+// @summary Auto-lifted identical-shape clone of 0x004769F0 (assertIntsEqualOrThrow).
+namespace lift_004769F0 {
+// Known callee 0x00476660: FormatIntToString (Formats an int into a 50-byte stack buffer via _snprintf, then constructs the std::string at self from that buffer and returns self.)
+extern void* ext_0060B8D0(void* self, int32_t value);
+// Known callee 0x004765B0: sub_004765B0_ctor (Constructor initializing four std::string fields (one default, three from arguments) and a bool flag at +0x70)
+extern void* ext_004765B0(void* self, const void* arg1, const void* arg2, const void* arg3);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* object, const void* throwInfo);
+// IAT slot for MSVCP80 std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FE4;
+
+namespace {
+
+// sizeof(std::string) in the MSVCP80 x86 layout used by endorphin.exe.
+constexpr size_t kStdStringSize = 0x1C;
+// Object built by sub_004765B0: four std::string fields at +0x00/+0x1C/+0x38/+0x54, bool at +0x70.
+constexpr size_t kExceptionObjectSize = 0x74;
+// RTTI/throw info for the exception thrown below (.data at 0x009DFD38).
+constexpr uintptr_t kThrowInfoAddr = 0x009DFD38;
+
+using CStrCtor = void(__thiscall*)(void* self, const char* text);
+
+// Destroys a std::string constructed in a raw buffer when the scope exits (including on throw).
+struct StringGuard {
+    void* str;
+    ~StringGuard() { std::destroy_at(static_cast<std::string*>(str)); }
+};
+
+}  // namespace
+
+// @name assertIntsEqualOrThrow
+// @summary If *a != *b, builds a diagnostic object from both ints (as strings) and the name, then throws it.
+void fn_0060C070(const int32_t* a, const int32_t* b, const char* name) {
+    if (*a == *b) {
+        return;
+    }
+
+    // name -> std::string via the IAT-resolved MSVCP80 constructor.
+    alignas(std::string) uint8_t nameStr[kStdStringSize];
+    auto ctorFromCStr = reinterpret_cast<CStrCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctorFromCStr(nameStr, name);
+    StringGuard nameGuard{nameStr};
+
+    // *b and *a formatted into std::string buffers.
+    alignas(std::string) uint8_t strB[kStdStringSize];
+    ext_0060B8D0(strB, *b);
+    StringGuard strBGuard{strB};
+
+    alignas(std::string) uint8_t strA[kStdStringSize];
+    ext_0060B8D0(strA, *a);
+    StringGuard strAGuard{strA};
+
+    // Exception object: four strings (default, strA, strB, nameStr) and a flag.
+    alignas(8) uint8_t obj[kExceptionObjectSize];
+    ext_004765B0(obj, strA, strB, nameStr);
+
+    ext_006A6DD2(obj, reinterpret_cast<const void*>(kThrowInfoAddr));
+}
+} // namespace lift_004769F0
+} // namespace lift_0060C070
