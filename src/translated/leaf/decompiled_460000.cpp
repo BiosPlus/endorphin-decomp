@@ -3831,3 +3831,33 @@ void fn_00465380(void* self) {
 }
 } // namespace lift_00465350
 } // namespace lift_00465380
+
+// [0x00466F00] sub_00466F00 (109 bytes)
+namespace lift_00466F00 {
+// Known callee 0x00466B30: Unknown::copyConstructDualBase_00466B30 (Copy-constructs two embedded base subobjects (+0x04, +0x14) from a source object, resets the vtable pointer before each, copies the DWORD at +0x24, and returns this.)
+extern void* ext_00466B30(void* self, const void* src);
+// Known callee 0x00466C30: sub_00466C30 (Auto-lifted identical-shape clone of 0x00466B30 (Unknown::copyConstructDualBase_00466B30).)
+extern void* ext_00466C30(void* self, const void* src);
+
+// @name Unknown::copyConstructWithSubobjects_00466F00
+// @class Unknown
+// @summary Copies the leading BYTE and three DWORD fields from src, then copy-constructs the subobjects at +0x10 and +0x38 via 0x00466B30 and 0x00466C30; returns this.
+// @field Unknown +0x00 BYTE field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0c
+void* fn_00466F00(void* self, const void* src) {
+    // SEH frame setup/teardown from the original prologue/epilogue is dropped.
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* s = static_cast<const uint8_t*>(src);
+
+    lift_field<BYTE>(self, 0x00) = lift_field<BYTE>(src, 0x00);
+    lift_field<DWORD>(self, 0x04) = lift_field<DWORD>(src, 0x04);
+    lift_field<DWORD>(self, 0x08) = lift_field<DWORD>(src, 0x08);
+    lift_field<DWORD>(self, 0x0C) = lift_field<DWORD>(src, 0x0C);
+
+    ext_00466B30(dst + 0x10, s + 0x10);
+    ext_00466C30(dst + 0x38, s + 0x38);
+    return self;
+}
+} // namespace lift_00466F00
