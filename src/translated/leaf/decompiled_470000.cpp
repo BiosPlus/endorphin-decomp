@@ -3877,3 +3877,77 @@ void fn_0047BB50(void* self, void* a1, const char* key, bool flag) {
     }
 }
 } // namespace lift_0047BB50
+
+// [0x004797D0] sub_004797D0 (186 bytes)
+namespace lift_004797D0 {
+// Known callee 0x004142E0: exception-object constructor (sub_004142E0), ecx = exc object, one stack arg = message.
+extern void* ext_004142E0(void* self, const void* msg);
+// Known callee 0x00476F10: StaticInitOnce_00476F10 (returns a message pointer in eax; the asm uses the result).
+extern void* ext_00476F10(const void* key);
+// Known callee 0x00478910: StringMapTree::insertUnique_00478910 (ecx = tree, out = {iterator, aux, bool}, key copy).
+extern void* ext_00478910(void* self, void* out, void* key_copy);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException.
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+
+// IAT slots: MSVCP80 std::basic_string copy ctor and dtor, MSVCR80 _invalid_parameter_noinfo.
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+// @name Unknown::insertUniqueChecked_004797D0
+// @class Unknown
+// @summary Copies a std::string key, unique-inserts it into the tree at this+4 via ext_00478910, and throws (via ext_006A6DD2) if the key already existed; otherwise returns the insert result's aux field + 0x28.
+// @field Unknown +0x04 StringMapTree field_0x04
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+struct InsertResult {
+    void*    iter;      // +0x00 iterator (node pointer)
+    uint32_t aux;       // +0x04
+    uint8_t  inserted;  // +0x08
+    uint8_t  pad[3];
+};
+} // namespace
+
+void* fn_004797D0(void* self, const void* key, const void* second) {
+    using CopyCtorFn = void (*)(void*, const void*);
+    using DtorFn = void (*)(void*);
+    using InvalidParamFn = void (*)();
+
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // The asm loads *second into a dead local; kept so the same memory is read.
+    (void)*static_cast<const uint32_t*>(second);
+
+    // SEH frame state writes are omitted; C++ exception handling replaces them.
+    MsvcString key_copy{};
+    copy_ctor(&key_copy, key);
+
+    InsertResult res{};
+    ext_00478910(static_cast<uint8_t*>(self) + 0x04, &res, &key_copy);
+
+    dtor(&key_copy);
+
+    if (res.inserted == 0) {
+        const void* msg = ext_00476F10(key);
+        uint8_t exc_buf[0x34]{};
+        ext_004142E0(exc_buf, msg);
+        ext_006A6DD2(exc_buf, 0x009D1278u);
+    }
+
+    if (res.iter == nullptr) {
+        invalid_param();
+    }
+    const uint32_t aux = res.aux;
+    if (aux == *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(res.iter) + 0x04)) {
+        invalid_param();
+    }
+
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(aux + 0x28u));
+}
+} // namespace lift_004797D0
