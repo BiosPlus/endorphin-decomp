@@ -4178,3 +4178,130 @@ extern void fn_004AF430(void* self, uint32_t arg1, uint32_t arg2) {
 }
 } // namespace lift_004AF390
 } // namespace lift_004AF430
+
+// [0x004A1100] sub_004A1100 (357 bytes)
+namespace lift_004A1100 {
+// Known callee 0x0049E8D0: StdListClear (Clears a doubly-linked list by unlinking its sentinel head, destroying each element, and freeing each node.)
+extern void ext_0049E8D0(void* self);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* self);
+// Unnamed callee 0x00499960 (276B): __thiscall, default-initializes the 0x14-byte temporary.
+extern void ext_00499960(void* self);
+// Known callee 0x00499EF0: NMData::Transition::loadFromXML (Loads Transition data from an XML node, clamping vector pairs to minimum thresholds and zeroing vec4 at +0x84.)
+extern void ext_00499EF0(void* self, void* node);
+// Known callee 0x004A0580: Unknown::allocPairAndRun (Allocates a 0xD4-byte block, stores arg1 and arg2 in its first two dwords, calls sub_0049F300(arg3) and returns the block (freed and rethrown if that call throws).)
+extern void* ext_004A0580(void* self, void* arg1, void* arg2, void* arg3);
+// Known callee 0x0049D050: BoundedAddToField08 (Adds n to the uint32 at +0x08 if the result stays within 0x1414141 (the remaining headroom check); otherwise builds an std::exception-style object and throws via CxxThrowException.)
+extern void ext_0049D050(void* self, uint32_t n);
+// Unnamed callee 0x00499BA0 (283B): __thiscall destructor for the 0x14-byte temporary.
+extern void ext_00499BA0(void* self);
+// MSVCP80 IAT slot: operator==(const std::string&, const char*) (MSVC ABI, __cdecl, returns bool in al).
+extern void* mem_00924FC0;
+// MSVCR80 IAT slot: _invalid_parameter_noinfo (called on failed iterator/bounds checks).
+extern void* mem_00925134;
+
+// Calls through the _invalid_parameter_noinfo IAT slot; does not return.
+[[noreturn]] inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    std::abort();
+}
+
+// Checked vector iterator as laid out on the stack: {owner, cur, end}.
+struct CheckedVecIter {
+    void* owner;  // +0x00
+    void* cur;    // +0x04
+    void* end;    // +0x08
+};
+
+// @name NMData::Transition::insertNamedRange_004A1100
+// @class Unknown
+// @summary Clears self's list, then for each slot in a's vector range whose node name matches `name` (or any node if name is NULL), loads a Transition from the node, builds a new 0xD4-byte pair block into self's list head, and bumps self's counter.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+// @field NodeEntry +0x04 basic_string name
+void __cdecl fn_004A1100(void* a, void* self, const char* name) {
+    ext_0049E8D0(self);
+
+    uint8_t* const av = static_cast<uint8_t*>(a);
+    void* const vec = av + 0x24;
+
+    // a->+0x28 must not exceed vec->+0x08 (capacity-style bound check).
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(av, 0x28)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        invalid_parameter_noinfo();
+    }
+
+    CheckedVecIter it1{vec, vec, lift_field<void*>(av, 0x28)};
+    ext_00427A60(&it1);
+
+    // vec->+0x04 must not exceed vec->+0x08.
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x4)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        invalid_parameter_noinfo();
+    }
+
+    CheckedVecIter it2{vec, vec, lift_field<void*>(vec, 0x8)};
+    ext_00427A60(&it2);
+
+    for (;;) {
+        // Both iterators must point at the same container.
+        void* cur = it1.cur;
+        if (cur == nullptr || cur != it2.cur) {
+            invalid_parameter_noinfo();
+        }
+
+        uint8_t* slot = static_cast<uint8_t*>(it1.end);
+        if (reinterpret_cast<uintptr_t>(slot) >=
+            reinterpret_cast<uintptr_t>(it2.end)) {
+            break;
+        }
+
+        // Slot must lie before the container's end (cur->+0x08).
+        if (reinterpret_cast<uintptr_t>(slot) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(cur, 0x8))) {
+            invalid_parameter_noinfo();
+        }
+
+        uint8_t* node = static_cast<uint8_t*>(lift_field<void*>(slot, 0x0));
+
+        // Filter: when a name is supplied, node->+0x04 must compare equal to it.
+        bool matches = true;
+        if (name != nullptr) {
+            using StrEqFn = bool (*)(const void*, const char*);
+            matches = (*reinterpret_cast<StrEqFn*>(&mem_00924FC0))(node + 0x4, name);
+        }
+
+        if (matches) {
+            uint8_t tmpHeader[0x14];      // frame slot esp+0x28..0x3C
+            uint8_t transition[0xC4];     // frame slot esp+0x3C..0x100
+
+            ext_00499960(tmpHeader);
+            ext_00499EF0(transition, node);
+
+            uint8_t* const head = static_cast<uint8_t*>(lift_field<void*>(self, 0x4));
+            void* const headNext = lift_field<void*>(head, 0x4);
+
+            void* const newNode = ext_004A0580(self, head, headNext, tmpHeader);
+            ext_0049D050(self, 1);
+
+            lift_field<void*>(head, 0x4) = newNode;
+            void* const link = lift_field<void*>(newNode, 0x4);
+            lift_field<void*>(link, 0x0) = newNode;
+
+            ext_00499BA0(tmpHeader);
+            cur = it1.cur;
+        }
+
+        // Re-check slot against the container end, then step to the next slot.
+        if (reinterpret_cast<uintptr_t>(slot) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(cur, 0x8))) {
+            invalid_parameter_noinfo();
+        }
+        slot += 0x4;
+        it1.end = slot;
+        ext_00427A60(&it1);
+    }
+}
+} // namespace lift_004A1100
