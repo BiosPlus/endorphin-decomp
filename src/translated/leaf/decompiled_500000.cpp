@@ -6078,3 +6078,57 @@ void* fn_00507900(void* a1) {
     return ext_00507690(obj, cast);
 }
 } // namespace lift_00507900
+
+// [0x00501A90] sub_00501A90 (174 bytes)
+namespace lift_00501A90 {
+// Insert helper (743 bytes); thiscall with 4 stack args (ret 0x10).
+extern void ext_00501680(void* self, uint32_t owner, uint32_t val, uint32_t count, uint32_t extra);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
+extern void* mem_00925134;
+
+// @name Unknown::insertAtIterator_00501A90
+// @class Unknown
+// @summary Vector-style insert of one 36-byte element: validates begin/end/owner and the value pointer, calls ext_00501680 to insert, then writes the iterator {owner, element at the same index} to the hidden return slot.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_00501A90(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_t extra) {
+    constexpr int32_t kElemSize = 36;
+
+    auto invalid_param = [] {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    };
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t index = 0;
+
+    if (begin != 0) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (static_cast<int32_t>(end - begin) / kElemSize != 0) {
+            if (begin > end) {
+                invalid_param();
+            }
+            if (owner == 0 || owner != self_addr) {
+                invalid_param();
+            }
+            index = static_cast<uint32_t>(static_cast<int32_t>(val - begin) / kElemSize);
+        }
+    }
+
+    ext_00501680(self, owner, val, 1, extra);
+
+    const uint32_t new_begin = lift_field<uint32_t>(self, 0x04);
+    if (new_begin > lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+    const uint32_t result = new_begin + index * static_cast<uint32_t>(kElemSize);
+    if (result > lift_field<uint32_t>(self, 0x08) || result < lift_field<uint32_t>(self, 0x04)) {
+        invalid_param();
+    }
+
+    auto* out_ptr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(out));
+    out_ptr[1] = result;
+    out_ptr[0] = self_addr;
+}
+} // namespace lift_00501A90
