@@ -31,3 +31,133 @@ extern const unsigned char* sub_00736FE0() {
     return g_table_00736FE0;
 }
 } // namespace lift_00736FE0
+
+// [0x00735CD0] sub_00735CD0 (608 bytes)
+namespace lift_00735CD0 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, std::int32_t arg1, std::int32_t arg2);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning the pointer stored at offset +0x4.)
+extern void* ext_006B99C0(void* self);
+// Known callee 0x00703300: sub_00703300 (1728B predicate, thiscall with one stack argument, returns bool.)
+extern bool ext_00703300(void* self, std::uint32_t arg);
+// Known callee 0x006D2200: DynArray::removeAt (Removes element at index by shifting subsequent elements down and decrementing count.)
+extern void ext_006D2200(void* self, std::int32_t index);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl, one argument.)
+extern void ext_006A5C5C(void* arg);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern std::int32_t ext_006D2170(void* self, std::int32_t index, const void* elem);
+// Known callee 0x006C30A0: getTypedChildIf456 (Returns field_0x158 if non-null and its vtable[0] returns 4, 5, or 6; otherwise returns nullptr.)
+extern void* ext_006C30A0(void* self);
+// Known callee 0x006FDF30: Unknown::CountMatchingByIndex (Counts entries of the pointer array at +0x20 (length at +0x10) for which GetDwordByIndex(entry, index) is nonzero.)
+extern std::int32_t ext_006FDF30(void* self, std::int32_t index);
+// Known callee 0x006FDF90: Unknown::FindNthMatchingEntry (Returns the entry at the ordinal-th match in the pointer array at +0x20, or 0 if no match exists.)
+extern void* ext_006FDF90(void* self, std::uint32_t ordinal, std::uint32_t index);
+// Known callee 0x00715550: sub_00715550 (Getter returning the pointer stored at offset +0xC.)
+extern void* ext_00715550(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250; DynArray teardown.)
+extern void ext_006D2160(void* self);
+
+// @name Unknown::MergeListAndRemapKeys
+// @class Unknown
+// @summary Pairwise-scans the root owner's DynArray; matching later elements are removed, notified via child vfunc +0x88, and recorded so nested 32-bit value lists can be remapped to the surviving keys.
+// @field Unknown +0x04 void* child
+// @field Unknown::Owner +0x04 int32_t entryCount
+// @field Unknown::Owner +0x14 uint32_t* entries
+// @field Unknown::Owner +0x34 int32_t listCount
+// @field Unknown::Owner +0x44 uint32_t* listData
+// @field Unknown::Entry +0x00 uint32_t key
+// @field Unknown::Result +0x08 int32_t valueCount
+// @field Unknown::Result +0x18 uint32_t* values
+// Calling convention: thiscall (self in ecx), one stack argument (root), ret 4.
+void fn_00735CD0(void* self, void* root) {
+    // 32-bit slot accessors (target layout is 32-bit x86).
+    auto u32At = [](const void* base, std::ptrdiff_t off) -> std::uint32_t {
+        return lift_field<std::uint32_t>(base, off);
+    };
+    auto i32At = [](const void* base, std::ptrdiff_t off) -> std::int32_t {
+        return lift_field<std::int32_t>(base, off);
+    };
+    auto ptrAt = [](const void* base, std::ptrdiff_t off) -> void* {
+        return reinterpret_cast<void*>(static_cast<std::uintptr_t>(lift_field<std::uint32_t>(base, off)));
+    };
+
+    // Two DynArray<uint32_t> locals: listA collects removed keys, listC the surviving keys.
+    alignas(8) std::uint8_t listA[0x14];
+    alignas(8) std::uint8_t listC[0x14];
+    ext_006D2130(listA, 0x10, 4);
+    ext_006D2130(listC, 0x10, 4);
+
+    // Phase 1: for each i, scan j from (count-1) down to i+1.
+    for (std::int32_t i = 0;; ++i) {
+        void* owner = ext_006B99C0(root);
+        const std::int32_t count = i32At(owner, 0x34);
+        if (i >= count) {
+            break;
+        }
+
+        const std::uint32_t keyI = u32At(ptrAt(ptrAt(owner, 0x44), 4 * i), 0);
+
+        for (std::int32_t j = count - 1; j > i; --j) {
+            void* ownerJ = ext_006B99C0(root);
+            void* elemJ = ptrAt(ptrAt(ownerJ, 0x44), 4 * j);
+            const std::uint32_t keyJ = u32At(elemJ, 0);
+
+            if (!ext_00703300(reinterpret_cast<void*>(static_cast<std::uintptr_t>(keyJ)), keyI)) {
+                continue;
+            }
+
+            void* ownerR = ext_006B99C0(root);
+            ext_006D2200(static_cast<std::uint8_t*>(ownerR) + 0x34, j);
+            ext_006A5C5C(elemJ);
+
+            // child->vtable[0x88 / 4](keyJ), a virtual call through the raw slot.
+            void* child = ptrAt(self, 4);
+            void* vtbl = ptrAt(child, 0);
+            auto fn = reinterpret_cast<void (*)(void*, std::uint32_t)>(ptrAt(vtbl, 0x88));
+            fn(child, keyJ);
+
+            std::uint32_t tmp = keyJ;
+            ext_006D2170(listA, i32At(listA, 0), &tmp);
+            tmp = keyI;
+            ext_006D2170(listC, i32At(listC, 0), &tmp);
+        }
+    }
+
+    // Phase 2: for each entry, look up child objects and remap their value lists
+    // from removed keys (listA) to surviving keys (listC).
+    const std::int32_t entryTotal = i32At(ext_006B99C0(root), 4);
+    for (std::int32_t k = 0; k < entryTotal; ++k) {
+        void* owner = ext_006B99C0(root);
+        void* entry = ptrAt(ptrAt(owner, 0x14), 4 * k);
+        void* typed = ext_006C30A0(entry);
+        if (typed == nullptr) {
+            continue;
+        }
+
+        const std::int32_t n3 = ext_006FDF30(typed, 3);
+        for (std::int32_t m = 0; m < n3; ++m) {
+            void* found = ext_006FDF90(typed, static_cast<std::uint32_t>(m), 3);
+            void* result = ext_00715550(found);
+            const std::int32_t valueCount = i32At(result, 0x08);
+            void* values = ptrAt(result, 0x18);
+
+            const std::int32_t aCount = i32At(listA, 0);
+            void* aData = ptrAt(listA, 0x10);
+            void* cData = ptrAt(listC, 0x10);
+
+            for (std::int32_t t = 0; t < valueCount; ++t) {
+                const std::uint32_t v = u32At(values, 4 * t);
+                for (std::int32_t a = 0; a < aCount; ++a) {
+                    if (u32At(aData, 4 * a) == v) {
+                        lift_field<std::uint32_t>(values, 4 * t) = u32At(cData, 4 * a);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    ext_006D2160(listC);
+    ext_006D2160(listA);
+}
+} // namespace lift_00735CD0

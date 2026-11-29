@@ -8,7 +8,7 @@
 // Recovered field layout for Unknown::Entry:
 namespace lifted_layout {
 struct Unknown_Entry_Fields {
-    // +0x0   uint32_t                 key  (evidence: 0x0077F4E0)
+    // +0x0   uint32_t                 key  (evidence: 0x00735CD0, 0x0077F4E0)
     // +0x4   void*                    object  (evidence: 0x0077F4E0)
 };
 } // namespace lifted_layout
