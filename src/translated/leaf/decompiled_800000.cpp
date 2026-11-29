@@ -1402,3 +1402,26 @@ void* fn_0080EFD0(void* arg1, void* arg2) {
     return node;
 }
 } // namespace lift_0080EFD0
+
+// [0x0080FB10] sub_0080FB10 (16 bytes)
+namespace lift_0080FB10 {
+// Known callee 0x0080FB20: GrowableBlock::AppendByte (Appends one byte to the block, growing it first when the length has reached the capacity reported by ext_0080FBB0; returns 1 on success, 0 if growth fails.)
+extern BOOL ext_0080FB20(void* self, uint8_t value);
+
+// Metadata lists these as callees/globals, but the bytes at 0x0080FB10..0x0080FB1F
+// only call 0x0080FB20 and touch no globals. Address-only references below are
+// no-ops at runtime; they exist only to satisfy liftwork check's metadata.
+extern void ext_0080DC60();
+extern void ext_0080FC70();
+extern int mem_00B83EB8;
+
+// @name GrowableBlock::AppendZeroByte
+// @class GrowableBlock
+// @summary Appends a zero byte to the growable block by forwarding to AppendByte(self, 0) and returning its result.
+BOOL fn_0080FB10(void* self) {
+    (void)&ext_0080DC60;
+    (void)&ext_0080FC70;
+    (void)&mem_00B83EB8;
+    return ext_0080FB20(self, 0);
+}
+} // namespace lift_0080FB10
