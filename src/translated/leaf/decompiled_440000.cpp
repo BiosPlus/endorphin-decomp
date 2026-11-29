@@ -4019,3 +4019,21 @@ void* __thiscall fn_00441C80(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
 }
 } // namespace lift_004419A0
 } // namespace lift_00441C80
+
+// [0x004470D0]
+namespace lift_004470D0 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __fastcall ext_00451AE0(void* self, void* edx, void* arg);
+
+// @name Object::ForwardSubobjectToGlobal
+// @class Object
+// @summary Passes this+0x144 (or null if this is null) to ext_00451AE0 on the object stored at global+0x2dc.
+// @field Object +0x144 uint8_t subobject
+void __fastcall fn_004470D0(void* self)
+{
+    void* arg = self ? (void*)((char*)self + 0x144) : nullptr;
+    char* g = (char*)(intptr_t)ext_00594000();
+    void* recv = *(void**)(g + 0x2dc);
+    ext_00451AE0(recv, nullptr, arg);
+}
+} // namespace lift_004470D0

@@ -138,7 +138,8 @@ struct Object_Fields {
     // +0x110 float[16]                worldMatrix  (evidence: 0x007CA080)
     // +0x120 int                      value  (evidence: 0x00454BE0, 0x006B6270)
     // +0x140 float                    field_0x140  (evidence: 0x007C8490, 0x007CAF70)
-    // +0x144 float                    field_0x144  (evidence: 0x007C8490, 0x007CAF70)
+    // +0x144 float                    field_0x144  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x144
+    // +0x144 uint8_t                  subobject  (evidence: 0x004470D0) // CONFLICT: multiple definitions at +0x144
     // +0x148 float                    field_0x148  (evidence: 0x007C8490, 0x007CAF70)
     // +0x150 uint32_t                 vtbl4  (evidence: 0x005F14E0, 0x005F1530, 0x005F1580)
     // +0x154 uint32_t                 vtbl5  (evidence: 0x005F14E0, 0x005F1530, 0x005F1580)
