@@ -5121,3 +5121,46 @@ void* fn_0062F970(const void* src) {
     return obj;
 }
 } // namespace lift_0062F970
+
+// [0x0062B5F0] sub_0062B5F0 (140 bytes)
+namespace lift_0062B5F0 {
+// Known callee 0x00662610: sub_00662610 (cdecl, 2 args: dst buffer, literal source).
+extern void ext_00662610(void* dst, const char* src);
+// Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18, 2 stack args: temp buffer, source string).
+extern void* ext_00474F00(void* self, void* tmp, const char* str);
+// Known callee 0x00476360: sub_00476360 (thiscall on this+0x08, 1 stack arg: temp buffer; returns eax).
+extern uint32_t ext_00476360(void* self, void* tmp);
+// MSVCP80 slots: mem_00924FD4 -> basic_string::operator=(const char*) target,
+//                mem_00924FF4 -> basic_string::~basic_string target.
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+// @name Unknown::assignStringFromSource
+// @class Unknown
+// @summary Builds a temporary std::string from a literal, optionally reassigns it from str via ext_00474F00 at this+0x18, then stores ext_00476360(this+0x08, tmp) into *out and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+uint32_t* fn_0062B5F0(void* self, uint32_t* out, const char* str) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // std::string temporary (0x1C bytes, MSVC layout).
+    alignas(8) uint8_t tmp[0x1C] = {};
+    ext_00662610(tmp, reinterpret_cast<const char*>(uintptr_t{0x00A98894}));
+
+    if (str != nullptr) {
+        void* r = ext_00474F00(base + 0x18, tmp, str);
+        using AssignFn = void (*)(void*);
+        auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FD4)));
+        assign(r);
+    }
+
+    const uint32_t value = ext_00476360(base + 0x08, tmp);
+
+    *out = value;
+
+    using DtorFn = void (*)(void*);
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(tmp);
+    return out;
+}
+} // namespace lift_0062B5F0
