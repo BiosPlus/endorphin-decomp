@@ -10,7 +10,9 @@ namespace lifted_layout {
 struct void_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00519100)
     // +0x4   void*                    field_0x4  (evidence: 0x00630390)
-    // +0x10  DWORD                    field_0x10  (evidence: 0x0041D350, 0x004407B0, 0x00441020, 0x0044B6A0, 0x00548260)
+    // +0x10  DWORD                    field_0x10  (evidence: 0x0041D350, 0x004407B0, 0x00441020, 0x0044B6A0, 0x00548260) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    field_0x10  (evidence: 0x00554EB0) // CONFLICT: multiple definitions at +0x10
+    // +0x24  float                    field_0x24  (evidence: 0x00554EB0)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x00519100)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x00519100)
     // +0x3C  uint32_t                 field_0x3C  (evidence: 0x00519100)

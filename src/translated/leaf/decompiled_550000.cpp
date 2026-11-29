@@ -5741,3 +5741,27 @@ extern void* fn_0055AEA0(void* self, void* src) {
     return self;
 }
 } // namespace lift_0055AEA0
+
+// [0x00554EB0]
+namespace lift_00554EB0 {
+// @name scaleVec3ByUnitModeInv_00554EB0
+// @summary Scales a 3D vector via ext_005533A0 and divides by (field_0x24 * field_0x10).
+// @field void +0x10 float field_0x10
+// @field void +0x24 float field_0x24
+
+
+extern void* __thiscall ext_005533A0(void* self, float* out, float x, float y, float z);
+
+float* __thiscall fn_00554EB0(void* self, float* out, float x, float y, float z) {
+    float tmp[3];
+    ext_005533A0(self, tmp, x, y, z);
+
+    float denom = lift_field<float>(self, 0x24) * lift_field<float>(self, 0x10);
+    float inv = 1.0f / denom;
+
+    out[0] = tmp[0] * inv;
+    out[1] = tmp[1] * inv;
+    out[2] = tmp[2] * inv;
+    return out;
+}
+} // namespace lift_00554EB0
