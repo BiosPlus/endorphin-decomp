@@ -3195,3 +3195,85 @@ DWORD fn_0057CDC0(void* self, DWORD key) {
     return node + 4;
 }
 } // namespace lift_0057CDC0
+
+// [0x00577500] sub_00577500 (243 bytes)
+namespace lift_00577500 {
+// Known callee 0x00576B50: tree insert helper; writes/returns a 2-word {iterator-tree, iterator-node} pair.
+extern void* ext_00576B50(void* self, void** outSlot, int flag, void* node, const void* key);
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void ext_0059E220(void* self);
+// MSVCP80 std::operator<(const std::string&, const std::string&) IAT slot (cdecl).
+extern int mem_00924EF4;
+
+namespace {
+
+// Two-word MSVC8 std::_Tree iterator as laid out on the stack: {container, node}.
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+// pair<iterator,bool> result: iterator at +0x00/+0x04, bool at +0x08.
+struct TreeInsertResult {
+    TreeIter it;
+    bool inserted;
+};
+
+} // namespace
+
+// @name std::_Tree::lower_bound-style search with insert-on-miss (sub_00577500)
+// @class std::_Tree
+// @summary Walks the string-keyed tree to find the insertion point for key; returns {iterator, inserted}.
+// @field std::_Tree +0x04 void* _Myhead
+// @field std::_Tree_node +0x00 void* _Left
+// @field std::_Tree_node +0x04 void* _Parent
+// @field std::_Tree_node +0x08 void* _Right
+// @field std::_Tree_node +0x0C std::string _Key
+// @field std::_Tree_node +0x2D bool _Isnil
+void fn_00577500(void* self, void* out, const void* key) {
+    using StrLess = bool (*)(const void*, const void*);
+    auto str_less = reinterpret_cast<StrLess>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = lift_field<void*>(head, 0x04);   // root = head->_Parent
+    void* last = head;
+    bool flag = true;
+
+    // Descend: go left when key < node.key, otherwise right, until nil.
+    while (lift_field<uint8_t>(node, 0x2D) == 0) {
+        last = node;
+        flag = str_less(key, static_cast<uint8_t*>(node) + 0x0C);
+        node = flag ? lift_field<void*>(node, 0x00) : lift_field<void*>(node, 0x08);
+    }
+
+    node = last;
+    TreeIter it{self, node};
+
+    if (flag) {
+        if (last == lift_field<void*>(head, 0x00)) {
+            // Insert at leftmost position.
+            TreeIter* r = static_cast<TreeIter*>(ext_00576B50(self, &out, 1, last, key));
+            lift_field<void*>(out, 0x00) = r->tree;
+            lift_field<void*>(out, 0x04) = r->node;
+            lift_field<uint8_t>(out, 0x08) = 1;
+            return;
+        }
+        // Step back one node from the insertion point.
+        ext_0059E220(&it);
+        node = it.node;
+    }
+
+    // Check whether the candidate's key is less than key.
+    if (!str_less(static_cast<uint8_t*>(node) + 0x0C, key)) {
+        lift_field<void*>(out, 0x00) = self;
+        lift_field<void*>(out, 0x04) = node;
+        lift_field<uint8_t>(out, 0x08) = 0;
+        return;
+    }
+
+    TreeIter* r = static_cast<TreeIter*>(ext_00576B50(self, &out, static_cast<int>(flag), last, key));
+    lift_field<void*>(out, 0x00) = r->tree;
+    lift_field<void*>(out, 0x04) = r->node;
+    lift_field<uint8_t>(out, 0x08) = 1;
+}
+} // namespace lift_00577500
