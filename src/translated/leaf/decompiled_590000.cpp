@@ -2824,3 +2824,97 @@ void fn_0059B250(void* self) {
     lift_field<void*>(self, 0x0C) = nullptr;
 }
 } // namespace lift_0059B250
+
+// [0x005994F0] sub_005994F0 (203 bytes)
+namespace lift_005994F0 {
+// Known callee 0x005943D0: sub_005943D0 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+// Advances the iterator stored at self (cont at +0x00, ptr at +0x04).
+extern void ext_005943D0(void* self);
+// Known callee 0x005966C0: sub_005966C0 (erases a single node: self, out iterator, cont, node ptr).
+extern void ext_005966C0(void* self, void* out, void* cont, void* ptr);
+// Known callee 0x00597860: Unknown::processNodeList (Walks a singly linked node list starting at arg; destroys the subtree/list rooted at arg.)
+extern void ext_00597860(void* self, void* root);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (referenced as metadata only).
+extern int mem_00925134;
+
+// @name _Tree::EraseRange
+// @class _Tree
+// @summary Erases the iterator range [first,last) from an MSVC-layout std::_Tree; clears the whole tree when the range is begin()..end(); returns the resulting iterator via out.
+// @field _Tree +0x04 void* _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+
+namespace {
+
+// 32-bit iterator layout: { container, node } (8 bytes).
+struct LiftIter {
+    uint32_t cont;
+    uint32_t ptr;
+};
+
+inline void* lift_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t lift_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+[[noreturn]] void lift_invalid_parameter() {
+    (void)&mem_00925134;  // _invalid_parameter_noinfo is not a real access; keep reference only
+    std::abort();
+}
+
+}  // namespace
+
+// Node layout: +0x00 left (begin), +0x04 parent (root), +0x08 right.
+void* fn_005994F0(void* self, void* out, uint32_t firstCont, uint32_t firstPtr,
+                  uint32_t lastCont, uint32_t lastPtr) {
+    LiftIter first{firstCont, firstPtr};
+    const uint32_t selfU = lift_u32(self);
+
+    if (first.cont != selfU) {
+        lift_invalid_parameter();
+    }
+
+    uint32_t headU = lift_field<uint32_t>(self, 0x04);
+    uint32_t begin = lift_field<uint32_t>(lift_ptr(headU), 0x00);
+
+    if (first.ptr == begin) {
+        if (lastCont != selfU) {
+            lift_invalid_parameter();
+        }
+        if (lastPtr == headU) {
+            // Full range: destroy every node, then reset the tree to empty.
+            void* root = lift_ptr(lift_field<uint32_t>(lift_ptr(headU), 0x04));
+            ext_00597860(self, root);
+
+            void* head = lift_ptr(lift_field<uint32_t>(self, 0x04));
+            lift_field<uint32_t>(head, 0x04) = lift_u32(head);  // head->parent = head
+            lift_field<uint32_t>(self, 0x08) = 0;               // _Mysize = 0
+            lift_field<uint32_t>(head, 0x00) = lift_u32(head);  // head->left = head
+            lift_field<uint32_t>(head, 0x08) = lift_u32(head);  // head->right = head
+
+            lift_field<uint32_t>(out, 0x00) = selfU;
+            lift_field<uint32_t>(out, 0x04) = lift_u32(head);
+            return out;
+        }
+    }
+
+    if (lastCont != selfU) {
+        lift_invalid_parameter();
+    }
+
+    // Erase node by node; advance first before erasing the node it used to point at.
+    while (first.ptr != lastPtr) {
+        const uint32_t curPtr = first.ptr;
+        ext_005943D0(&first);
+
+        LiftIter tmp{0, 0};
+        ext_005966C0(self, &tmp, lift_ptr(first.cont), lift_ptr(curPtr));
+    }
+
+    lift_field<uint32_t>(out, 0x00) = first.cont;
+    lift_field<uint32_t>(out, 0x04) = first.ptr;
+    return out;
+}
+} // namespace lift_005994F0
