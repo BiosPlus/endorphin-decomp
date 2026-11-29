@@ -3697,3 +3697,17 @@ void* fn_00588920(void* a1) {
     return nullptr;
 }
 } // namespace lift_00588920
+
+// [0x0058CFD0] sub_0058CFD0 (9 bytes)
+namespace lift_0058CFD0 {
+extern void* ext_0058B230(void);
+
+// @name Unknown::getSubobjectFloat_0058CFD0
+// @class Unknown
+// @summary Calls ext_0058B230 to obtain a pointer and returns the float at its +0x08 offset.
+// @field Unknown +0x08 float field_0x08
+float fn_0058CFD0(void) {
+    void* obj = ext_0058B230();
+    return lift_field<float>(obj, 0x8);
+}
+} // namespace lift_0058CFD0
