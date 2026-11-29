@@ -112,3 +112,66 @@ void* __thiscall fn_0065F5E0(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_0065F5E0
+
+// [0x0063F070]
+namespace lift_0063F070 {
+// Known callee 0x00641E90: trimWhitespace (Trims leading and trailing whitespace characters from a std::string in-place.)
+extern void __cdecl ext_00641E90(void* str);
+// Known callee 0x00641F10: collapseWhitespace (Collapses contiguous runs of delimiter characters in a string into a single space.)
+extern void __cdecl ext_00641F10(uint32_t str_ptr);
+
+// MSVCP80 import slot [0x924FE8]: std::basic_string<char>::basic_string() (thiscall).
+extern void (__thiscall* mem_00924FE8)(void* self);
+// MSVCP80 import slot [0x924FD8]: std::basic_string<char>::operator+=(const std::basic_string&) (thiscall).
+extern void* (__thiscall* mem_00924FD8)(void* self, const void* rhs);
+// MSVCP80 import slot [0x924FF4]: std::basic_string<char>::~basic_string() (thiscall).
+extern void (__thiscall* mem_00924FF4)(void* self);
+// MSVCR80 import slot [0x925134]: _invalid_parameter_noinfo (iterator debug check failure).
+extern void (__cdecl* mem_00925134)(void);
+
+// @name AdvXMLParser::Document::vfunc_2
+// @class AdvXMLParser::Document
+// @summary Concatenates the string value of every child node in the document's node list into the caller's string (out), then collapses delimiter runs and trims whitespace in place.
+// @field AdvXMLParser::Document +0x28 uintptr_t field_0x28
+// @field AdvXMLParser::Document +0x2C uintptr_t field_0x2C
+void* __thiscall fn_0063F070(void* self, void* out) {
+    // Construct the caller's output string as empty.
+    mem_00924FE8(out);
+
+    // Temporary std::string buffer that child vfunc_2 fills in (sizeof std::string = 0x1C).
+    alignas(4) uint8_t tmp[0x1C];
+
+    // Node list: begin at +0x28, end at +0x2C; elements are 4-byte node pointers.
+    uintptr_t it = lift_field<uintptr_t>(self, 0x28);
+    for (;;) {
+        uintptr_t end = lift_field<uintptr_t>(self, 0x2C);
+        if (it > end) {
+            mem_00925134(); // begin > end: iterator invariant violated
+        }
+        if (it >= end) {
+            break;
+        }
+
+        // node->vfunc_2(&tmp) returns a const std::string& for this child.
+        void* node = *reinterpret_cast<void**>(it);
+        void** vtbl = *reinterpret_cast<void***>(node);
+        using ChildTextFn = void* (__thiscall*)(void* self, void* buf);
+        void* text = reinterpret_cast<ChildTextFn>(vtbl[2])(node, tmp);
+
+        mem_00924FD8(out, text); // out += text
+
+        mem_00924FF4(tmp); // ~basic_string(tmp)
+
+        if (!(it < lift_field<uintptr_t>(self, 0x2C))) {
+            mem_00925134(); // iterator check after element access
+        }
+        it += 4;
+    }
+
+    // Post-process the accumulated string in place.
+    ext_00641F10(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)));
+    ext_00641E90(out);
+
+    return out;
+}
+} // namespace lift_0063F070
