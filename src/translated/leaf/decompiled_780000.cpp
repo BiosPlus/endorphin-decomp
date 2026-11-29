@@ -3496,3 +3496,72 @@ void __thiscall sub_00782D90(void* self, const char* key, uint32_t value) {
     lift_field<uint32_t>(self, 0x04) = count + 1;
 }
 } // namespace lift_00782D90
+
+// [0x00789A30]
+namespace lift_00789A30 {
+// @name sub_00789A30
+// @summary Constructor-like initialization of an object, calling sub_00782D00 on +0x04 and optionally allocating a 0x1000-byte buffer.
+// @field +0x00 uint32_t field_0x00
+// @field +0x04 uint8_t field_0x04
+// @field +0x18 uint32_t field_0x18
+// @field +0x1c uint32_t field_0x1c
+// @field +0x20 uint8_t field_0x20
+// @field +0x21 uint8_t field_0x21
+// @field +0x24 uint32_t field_0x24
+// @field +0x28 uint8_t field_0x28
+// @field +0x2c uint32_t field_0x2c
+// @field +0x30 uint32_t field_0x30
+// @field +0x34 uint32_t field_0x34
+// @field +0x38 uint8_t field_0x38
+// @field +0x3c uint32_t field_0x3c
+// @field +0x40 uint32_t field_0x40
+
+
+extern void __thiscall ext_00782D00(void* self, uint32_t arg);
+extern uint32_t mem_00925208;
+
+void* __thiscall fn_00789A30(
+    void* self,
+    uint32_t arg1,
+    uint32_t arg2,
+    uint8_t arg3,
+    uint8_t arg4,
+    uint32_t arg5) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00782D00(base + 0x04, 0x14);
+
+    lift_field<uint32_t>(base, 0x18) = arg1;
+    lift_field<uint32_t>(base, 0x1C) = arg2;
+    lift_field<uint8_t>(base, 0x20) = arg3;
+    lift_field<uint8_t>(base, 0x21) = arg4;
+
+    if (arg3 == 0) {
+        lift_field<uint32_t>(base, 0x2C) = 0x1000;
+        lift_field<uint32_t>(base, 0x30) = 0;
+        lift_field<uint32_t>(base, 0x34) = 0;
+        using malloc_fn_t = void* (__cdecl*)(uint32_t);
+        malloc_fn_t malloc_fn = reinterpret_cast<malloc_fn_t>(static_cast<uintptr_t>(mem_00925208));
+        void* buf = malloc_fn(0x1000);
+        lift_field<uint32_t>(base, 0x24) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf));
+        *static_cast<uint8_t*>(buf) = 0;
+    } else {
+        lift_field<uint32_t>(base, 0x2C) = 0;
+        lift_field<uint32_t>(base, 0x30) = 0;
+        lift_field<uint32_t>(base, 0x34) = 0;
+        lift_field<uint32_t>(base, 0x24) = 0;
+    }
+
+    if (lift_field<uint8_t>(base, 0x20) != 0 && arg5 != 0) {
+        lift_field<uint32_t>(base, 0x24) = arg5;
+        lift_field<uint8_t>(base, 0x28) = 0;
+    } else {
+        lift_field<uint8_t>(base, 0x28) = 1;
+    }
+
+    lift_field<uint8_t>(base, 0x38) = 0;
+    lift_field<uint32_t>(base, 0x00) = 0;
+    lift_field<uint32_t>(base, 0x3C) = 0;
+    lift_field<uint32_t>(base, 0x40) = 0;
+    return self;
+}
+} // namespace lift_00789A30
