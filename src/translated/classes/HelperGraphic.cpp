@@ -65,3 +65,51 @@ void fn_005F57B0(void* self, float* out) {
     out[2] = mem_00B46874;
 }
 } // namespace lift_005F57B0
+
+// [0x005FB420]
+namespace lift_005FB420 {
+extern void* mem_00B40640;
+
+uint8_t __thiscall ext_00661B10(void* self);
+uint8_t __thiscall ext_00661F10(void* self);
+void __thiscall ext_00466F00(void* self, void* src);
+void __thiscall ext_00466910(void* self);
+
+namespace lift_005FB420 {
+using VSlot2Fn = void* (__thiscall*)(void* self, void* ctx);
+} // namespace lift_005FB420
+
+// @name HelperGraphic::vfunc_0_off_150
+// @class HelperGraphic
+// @summary Gated copy of a 64-byte transform matrix: when global mem_00B40640 is set and ext_00661B10 reports it is not at the first element, builds a guarded temporary copy of it, advances via ext_00661F10, fetches a matrix pointer through the TransformInterface slot 2, and copies 64 bytes of it to the caller's buffer.
+// @field HelperGraphic +0x004 void* vptr_TransformInterface
+void __thiscall fn_005FB420(void* self, void* out) {
+    void* g = mem_00B40640;
+    if (g == nullptr) {
+        return;
+    }
+    if (ext_00661B10(g) != 0) {
+        return;
+    }
+
+    // Guarded temporary: ptr at +0x00 receives g; embedded object at +0x04 is copy-constructed from g.
+    // Embedded size inferred from the 0x64-byte stack frame.
+    struct {
+        void* ptr;
+        uint8_t embedded[0x60];
+    } local_obj;
+    local_obj.ptr = g;
+    ext_00466F00(local_obj.embedded, g);
+
+    ext_00661F10(g);
+
+    // self is the HasBufferedTM subobject at HelperGraphic+0x150; self-0x14C is the TransformInterface at +0x04.
+    void* ti = static_cast<uint8_t*>(self) - 0x14C;
+    void** ti_vt = *reinterpret_cast<void***>(ti);
+    void* src = reinterpret_cast<lift_005FB420::VSlot2Fn>(ti_vt[2])(ti, g);
+
+    std::memcpy(out, src, 16 * sizeof(uint32_t));
+
+    ext_00466910(&local_obj);
+}
+} // namespace lift_005FB420
