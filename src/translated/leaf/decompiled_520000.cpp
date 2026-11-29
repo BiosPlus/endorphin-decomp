@@ -2617,3 +2617,38 @@ void* fn_0052AB70(void* self, void* ret, const void* key) {
     return ret;
 }
 } // namespace lift_0052AB70
+
+// [0x00521FF0] sub_00521FF0 (140 bytes)
+namespace lift_00521FF0 {
+// @name Unknown::buildStringResult
+// @class Unknown
+// @summary Builds a temporary string from a literal, optionally assigns from p via the +0x18 subobject, stores the +0x08 subobject result into *out, and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+
+void ext_00662610(void* dst, const void* lit);
+uint32_t ext_00474F00(void* self, void* tmp, uint32_t p);
+uint32_t ext_00476360(void* self, void* tmp);
+extern int mem_00924FD4; // MSVCP80 basic_string::operator= slot
+extern int mem_00924FF4; // MSVCP80 basic_string::~basic_string slot
+extern char mem_00A436B8; // string literal used to initialize the temporary
+
+using ThisCallFn = void(__thiscall*)(void*);
+
+uint32_t* fn_00521FF0(void* self, uint32_t* out, uint32_t p) {
+    alignas(4) unsigned char tmp[0x1c];
+    ext_00662610(tmp, &mem_00A436B8);
+
+    if (p != 0) {
+        uint32_t r = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, tmp, p);
+        (*reinterpret_cast<ThisCallFn*>(&mem_00924FD4))(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(r)));
+    }
+
+    uint32_t v = ext_00476360(static_cast<unsigned char*>(self) + 0x08, tmp);
+    *out = v;
+
+    (*reinterpret_cast<ThisCallFn*>(&mem_00924FF4))(tmp);
+    return out;
+}
+} // namespace lift_00521FF0
