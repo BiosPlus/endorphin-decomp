@@ -3086,3 +3086,27 @@ uint32_t fn_007BF6D0(void* self) {
     return 1;
 }
 } // namespace lift_007BF6D0
+
+// [0x007B2B10] sub_007B2B10 (80 bytes)
+namespace lift_007B2B10 {
+// Known callee 0x007B2570: AllocNodeAndInsert_007B2570 (Allocates a 0x1C-byte node via AllocBlock1C_CacheOnNull, stores value in its first dword, inserts it into the sorted list at list; returns the node, or NULL when the gate globals reject the call.)
+extern void* ext_007B2570(uint32_t value, void* list);
+// Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+
+// @name Unknown::findOrAllocByKey_007B2B10
+// @class Unknown
+// @summary Looks up the node with key 0xB000 in the list headed at self+0x14; if none is found, allocates and inserts a new node with that value; the result is stored through out.
+// @field Unknown +0x14 uint32_t listHead
+void fn_007B2B10(void* self, uint32_t* out) {
+    uint32_t found = 0;
+    ext_007B2DF0(lift_field<uint32_t>(self, 0x14), 0xB000, &found);
+
+    uint32_t result = found;
+    if (result == 0) {
+        void* node = ext_007B2570(0xB000, self);
+        result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node));
+    }
+    *out = result;
+}
+} // namespace lift_007B2B10
