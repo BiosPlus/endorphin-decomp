@@ -1687,3 +1687,31 @@ void fn_0080F7F0(char* buf, const char* fmt, uint32_t arg0) {
     *bufp = 0;
 }
 } // namespace lift_0080F7F0
+
+// [0x0080F770]
+namespace lift_0080F770 {
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name RunWithLocalPair
+// @summary Packs two args into a local pair and forwards to RunWithRequestBlock with callback 0x80F720 and a pointer to the trailing args.
+uint32_t fn_0080F770(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+{
+    uint32_t pair[2];
+    pair[0] = a1;
+    pair[1] = a2;
+    return ext_0080DC60((uint32_t)(uintptr_t)pair, 0, 0x0080F720u, a3,
+                        (uint32_t)(uintptr_t)&a4, 0);
+}
+} // namespace lift_0080F770
+
+// [0x0080F7B0]
+namespace lift_0080F7B0 {
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name RunWithRequestPair
+// @summary Packs the first two args into a local pair and forwards to RunWithRequestBlock with callback 0x0080F720.
+uint32_t fn_0080F7B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    uint32_t local[2] = { a1, a2 };
+    return ext_0080DC60((uint32_t)(uintptr_t)local, 0, 0x0080F720u, a3, 0, a4);
+}
+} // namespace lift_0080F7B0
