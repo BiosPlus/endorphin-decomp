@@ -3884,3 +3884,61 @@ void __stdcall sub_00491910(void* thisPtr, uint32_t a1, uint32_t a2, uint32_t a3
     out[1] = a3;
 }
 } // namespace lift_00491910
+
+// [0x00491620]
+namespace lift_00491620 {
+extern void __fastcall ext_004910E0(void* self, void* edx, void* src);
+extern void __fastcall ext_00490FD0(void* self, void* edx);
+extern void ext_006A6DD2(void);
+
+// @name uninitializedCopyElems7C
+// @summary Copy-constructs 0x7C-byte elements from [first,last) into dest; on exception destroys the constructed ones and rethrows. Returns the dest end.
+extern char* fn_00491620(char* first, char* last, char* dest) {
+    char* cur = dest;
+    try {
+        while (first != last) {
+            if (cur != nullptr) {
+                ext_004910E0(cur, nullptr, first);
+            }
+            cur += 0x7c;
+            first += 0x7c;
+        }
+    } catch (...) {
+        for (char* p = dest; p != cur; p += 0x7c) {
+            ext_00490FD0(p, nullptr);
+        }
+        ext_006A6DD2();
+        throw;
+    }
+    return cur;
+}
+} // namespace lift_00491620
+
+// [0x004917B0]
+namespace lift_004917B0 {
+extern void __thiscall ext_00490FD0(void* self);
+extern void __thiscall ext_004910E0(void* self, void* src);
+extern void __stdcall ext_006A6DD2(int a, int b);
+
+// @name constructCopyRange
+// @summary Copy-constructs `count` 0x7C-byte elements at dest from src; destroys partial results and rethrows on exception.
+extern void* __cdecl fn_004917B0(char* dest, unsigned count, void* src)
+{
+    char* cur = dest;
+    try {
+        while (count > 0) {
+            if (cur) {
+                ext_004910E0(cur, src);
+            }
+            --count;
+            cur += 0x7c;
+        }
+    } catch (...) {
+        for (char* p = dest; p != cur; p += 0x7c) {
+            ext_00490FD0(p);
+        }
+        throw;
+    }
+    return nullptr;
+}
+} // namespace lift_004917B0
