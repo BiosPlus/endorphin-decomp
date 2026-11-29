@@ -3919,3 +3919,67 @@ void* fn_004BB8E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
     return self;
 }
 } // namespace lift_004BB8E0
+
+// [0x004BFDD0] sub_004BFDD0 (397 bytes)
+namespace lift_004BFDD0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, int vfDelta, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocator, size 0xB7C.)
+extern void* ext_006A5C62(unsigned int size);
+// Known callee 0x004E6BF0: sub_004E6BF0 (thiscall: self=new object, one stack arg = dynamic-cast result)
+extern void* ext_004E6BF0(void* self, void* dyn);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (copies type_info name into dst std::string)
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (self, const std::string* message)
+extern void* ext_00403560(void* self, const void* message);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+// Known callee 0x004E6940: sub_004E6940 (thiscall: self=new object, one stack arg = const std::string&)
+extern void* ext_004E6940(void* self, const void* name);
+
+// Rdata / data references (std::string and type_info objects).
+extern const char mem_00924FE4;
+extern const char mem_00924FD0;
+extern const char mem_00924FF4;
+extern const char mem_0092F9D4;   // literal prefix for the thrown message
+extern const char mem_00928B5D;   // literal name for the non-throw construction path
+extern const char mem_00A397B0;   // target type_info
+extern const char mem_00A2E2F8;   // source type_info
+extern const char mem_009D47A4;   // _ThrowInfo
+
+// @name CastToTypedObjectOrThrow
+// @summary Dynamic-cast arg to the target type; if that fails throw a message-carrying exception, if arg is null build a default object, otherwise allocate and construct a new object from the cast result.
+void* fn_004BFDD0(void* arg) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+
+    if (arg == nullptr) {
+        // Null path: allocate a default-constructed object and initialise it from a fixed string.
+        void* obj = ext_006A5C62(0xB7C);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        std::string name(&mem_00928B5D);
+        return ext_004E6940(obj, &name);
+    }
+
+    void* dyn = ext_006A6E9E(arg, 0, &mem_00A2E2F8, &mem_00A397B0, 0);
+    if (dyn == nullptr) {
+        // Cast failed: build "<prefix><type name>" and throw it.
+        std::string typeName;
+        ext_0041CDA0(&typeName);
+        std::string message = std::string(&mem_0092F9D4) + typeName;
+        alignas(8) unsigned char exc[0x30];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        return nullptr; // not reached: CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0xB7C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_004E6BF0(obj, dyn);
+}
+} // namespace lift_004BFDD0
