@@ -1224,3 +1224,57 @@ void fn_004DB450(void* self, const char* a1) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_004DB450
+
+// [0x004DB500] sub_004DB500 (165 bytes)
+namespace lift_004DB500 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE5D7C;
+extern int mem_00AE5D78;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB500
+// @class Unknown
+// @summary Copies a C string into a std::string temporary and inserts it into the sorted vector at *self, throwing on duplicate; lazily constructs a static object on first use.
+// @field Unknown +0x00 void* field_0x00
+void fn_004DB500(void* self, const char* a1) {
+    using StringCtorFn = void (__thiscall*)(void* obj, const char* s);
+    using StringDtorFn = void (__thiscall*)(void* obj);
+
+    // Function-local static guard: bit 0 of mem_00AE5D7C. On first use, run the
+    // static object's constructor at mem_00AE5D78 and store its vtable pointer.
+    DWORD* guard = reinterpret_cast<DWORD*>(&mem_00AE5D7C);
+    if ((*guard & 1u) == 0u) {
+        *guard |= 1u;
+        // No explicit stack argument is pushed before this call in the asm; the
+        // value is overwritten by the vtable store below, so 0 is equivalent.
+        ext_0067A670(&mem_00AE5D78, 0u);
+        *reinterpret_cast<DWORD*>(&mem_00AE5D78) = 0x00948BF4u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from a1.
+    alignas(8) unsigned char tmp[0x1C] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(tmp, a1);
+
+    // Destroys the temporary on scope exit, including exception unwind.
+    struct TmpDtor {
+        unsigned char* p;
+        ~TmpDtor() {
+            auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+            dtor(p);
+        }
+    } tmpGuard{tmp};
+    [[maybe_unused]] auto* unusedGuard = &tmpGuard;
+
+    // Second stack argument is a pointer to a DWORD holding &mem_00AE5D78 (asm at 0x4DB558).
+    DWORD slot = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00AE5D78));
+
+    // Vector object is the first DWORD of self (ECX = [self]). Insert with throw-on-duplicate.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_004DB500
