@@ -3463,3 +3463,29 @@ void fn_00402D70(void* a1, void* a2, void* a3, void* a4) {
     }
 }
 } // namespace lift_00402D70
+
+// [0x00408B90]
+namespace lift_00408B90 {
+extern void ext_005A6300(void* self, unsigned int* arg);
+extern void (*mem_00925134)();
+
+// @name Container::dispatchToElement
+// @class Container
+// @summary Bounds-checks index into a pointer vector and, if the element is non-null, forwards a value to its sub-object at +0x14.
+// @field Container +0x54 uint32_t** vec_begin
+// @field Container +0x58 uint32_t** vec_end
+void __stdcall sub_00408B90(void* thisp, unsigned int index, unsigned int value)
+{
+    char* self = static_cast<char*>(thisp);
+    unsigned int** begin = *reinterpret_cast<unsigned int***>(self + 0x54);
+    unsigned int** end = *reinterpret_cast<unsigned int***>(self + 0x58);
+    if (!begin || index >= static_cast<unsigned int>(end - begin)) {
+        mem_00925134();
+    }
+    char* elem = reinterpret_cast<char*>((*reinterpret_cast<unsigned int***>(self + 0x54))[index]);
+    if (elem) {
+        unsigned int tmp = value;
+        ext_005A6300(elem + 0x14, &tmp);
+    }
+}
+} // namespace lift_00408B90

@@ -27,6 +27,8 @@ struct Container_Fields {
     // +0x28  uint32_t*                begin  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
     // +0x2C  uint32_t*                end  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
     // +0x34  uint32_t                 selected  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
+    // +0x54  uint32_t**               vec_begin  (evidence: 0x00408B90)
+    // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90)
     // +0x60  void*                    head  (evidence: 0x006A8760)
     // +0x64  void*                    tail  (evidence: 0x006A8760)
     // +0x68  void*                    current  (evidence: 0x006A8760)
