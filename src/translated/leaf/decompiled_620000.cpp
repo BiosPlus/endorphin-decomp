@@ -6074,3 +6074,51 @@ void* sub_0062CBB0() {
     return mem_00B51C8C;
 }
 } // namespace lift_0062CBB0
+
+// [0x00628FE0] sub_00628FE0 (114 bytes)
+namespace lift_00628FE0 {
+// Known callee 0x006278B0: sub_006278B0 (auto-lifted clone of initStaticObjectOnce_004CAE30; returns a void* static object pointer).
+extern void* ext_006278B0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string constructor(const char*) / destructor IAT slots in .rdata.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+using StringFromCStrFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Holds a 28-byte MSVC std::string built from a C string; destroyed on scope exit.
+struct StdStringTemp {
+    alignas(8) std::uint8_t bytes[0x1C];
+
+    explicit StdStringTemp(const char* s) {
+        const auto ctor = reinterpret_cast<StringFromCStrFn>(
+            static_cast<std::uintptr_t>(mem_00924FE4));
+        ctor(bytes, s);
+    }
+
+    ~StdStringTemp() {
+        const auto dtor = reinterpret_cast<StringDtorFn>(
+            static_cast<std::uintptr_t>(mem_00924FF4));
+        dtor(bytes);
+    }
+};
+} // namespace
+
+// @name Unknown::registerNameFromStaticObject_00628FE0
+// @class Unknown
+// @summary Fetches a static object pointer, builds a std::string from the C string argument, and inserts it into the sorted vector held at this+0x00 (throwing on duplicates).
+// @field Unknown +0x00 void* field_0x00
+void fn_00628FE0(void* self, const char* name) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    void* value = ext_006278B0();
+    {
+        StdStringTemp key(name);
+        void* vec = lift_field<void*>(self, 0x00);
+        ext_00475960(vec, key.bytes, &value, true);
+    }
+}
+} // namespace lift_00628FE0
