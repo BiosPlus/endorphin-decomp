@@ -3014,3 +3014,38 @@ void fn_005DEA40(void* self, const char* name) {
     reinterpret_cast<StrDtor>(mem_00924FF4)(key);
 }
 } // namespace lift_005DEA40
+
+// [0x005DEBA0] sub_005DEBA0 (165 bytes)
+namespace lift_005DEBA0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B45B34;
+extern int mem_00B45B30;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVector_005DEBA0
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it into the sorted vector at self via ext_00475960 (one-time static init of mem_00B45B30 on first call).
+// @field Unknown +0x00 void* firstElement
+void fn_005DEBA0(void* self, const char* s) {
+    // One-time initialisation of the static object at mem_00B45B30.
+    if ((mem_00B45B34 & 1) == 0) {
+        mem_00B45B34 |= 1;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B45B30), 0);
+        mem_00B45B30 = 0x967f04;
+    }
+
+    // Temporary std::string (MSVC layout, 28 bytes), constructed via the imported ctor slot.
+    alignas(8) unsigned char tmp[32];
+    using StrCtorFn = void (*)(void* thisp, const char* str, const void* alloc);
+    using StrDtorFn = void (*)(void* thisp);
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp, s, reinterpret_cast<const void*>(&mem_00B45B30));
+
+    ext_00475960(*reinterpret_cast<void**>(self), tmp, tmp, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005DEBA0

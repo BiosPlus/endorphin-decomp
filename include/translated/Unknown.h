@@ -96,6 +96,7 @@ struct Unknown_Fields {
     // +0x0   void**                   field_0x00  (evidence: 0x00434610, 0x0072DC50, 0x007AE020) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    field_0x00_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x0
     // +0x0   uintptr_t                field_0x00_vtbl  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    firstElement  (evidence: 0x005DEBA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   BYTE                     flag  (evidence: 0x006619D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  flag  (evidence: 0x00661F10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t field_0x00 (bit 0 = suppress flag)  (evidence: 0x00640CD0, 0x00648A20) // CONFLICT: multiple definitions at +0x0
