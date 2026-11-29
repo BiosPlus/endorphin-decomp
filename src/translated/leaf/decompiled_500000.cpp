@@ -7935,3 +7935,54 @@ void* fn_0050B3E0(void* src_begin, void* src_end, void* dst_begin) {
     return reinterpret_cast<void*>(dst_cur);
 }
 } // namespace lift_0050B3E0
+
+// [0x00508A50] sub_00508A50 (165 bytes)
+namespace lift_00508A50 {
+// Known callee 0x00661980: setVtable_0093BFB4 (stores vtable 0x0093BFB4 into this+0)
+extern void __thiscall ext_00661980(void* self);
+// Known callee 0x006955D0: sub_006955D0 (returns an object pointer for use as `this`)
+extern void* ext_006955D0();
+// Known callee 0x00508680: sub_00508680 (returns a 32-bit unsigned value)
+extern uint32_t __thiscall ext_00508680(void* self);
+
+// Constants from .rdata
+extern double mem_0093BD38; // 2^32 bias added to negative signed inputs (unsigned fix-up)
+extern double mem_0094FF78; // scale constant
+// IAT slot for MSVCP80 basic_string copy constructor
+extern void* mem_00924FE0;
+
+// @name UnknownClass_0094F92C::ctor_00508A50
+// @class UnknownClass_0094F92C
+// @summary Initializes this object: sets vtable, copies the std::string at src+0x04 into this+0x04, and sets this+0x20 to a float combining src+0x20/+0x24 with a scaled unsigned value from sub_00508680.
+// @field UnknownClass_0094F92C +0x00 uint32_t vtable
+// @field UnknownClass_0094F92C +0x04 std::string field_0x04
+// @field UnknownClass_0094F92C +0x20 float field_0x20
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+void fn_00508A50(void* self, void* src) {
+    using StringCopyCtorFn = void(__thiscall*)(void* dst, const void* other);
+
+    ext_00661980(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0094F92C; // vtable
+
+    // basic_string copy-construct this+0x04 from src+0x04 (via IAT slot)
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(
+        reinterpret_cast<uint8_t*>(self) + 0x04,
+        reinterpret_cast<const uint8_t*>(src) + 0x04);
+
+    const double x = static_cast<double>(lift_field<float>(src, 0x20));
+    const double f = static_cast<double>(lift_field<float>(src, 0x24));
+
+    void* const helper = ext_006955D0();
+    const uint32_t raw = ext_00508680(helper);
+    const int32_t signedRaw = static_cast<int32_t>(raw);
+    double scaled = static_cast<double>(signedRaw);
+    if (signedRaw < 0) {
+        scaled += mem_0093BD38;
+    }
+    scaled *= mem_0094FF78;
+
+    lift_field<float>(self, 0x20) =
+        static_cast<float>(x + scaled * std::fabs(f - x));
+}
+} // namespace lift_00508A50
