@@ -3628,3 +3628,81 @@ void fn_0055C5D0(void* self, void* out, BYTE insertLeft, void* hint, const DWORD
     lift_field<DWORD>(out, 4) = node;
 }
 } // namespace lift_0055C5D0
+
+// [0x005594A0] sub_005594A0 (244 bytes)
+namespace lift_005594A0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void* ext_006790C0(void* self_ecx);
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10
+extern void ext_0043AA10(void* self_ecx, const void* arg1, const void* arg2, uint32_t arg3);
+extern void ext_0043A910(void* self_ecx, const void* arg1, const void* arg2, uint32_t arg3);
+
+// MSVCP80 IAT slots: std::string empty(), operator=(const string&), and dtor.
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+// MSVC 2005 std::string is 0x1C bytes; it is treated as an opaque blob here.
+struct MsvcString {
+    uint32_t raw[7];
+};
+
+using string_empty_fn  = bool(__thiscall*)(void* self);
+using string_assign_fn = void*(__thiscall*)(void* self, const void* src);
+using string_dtor_fn   = void(__thiscall*)(void* self);
+
+static bool string_empty(void* s) {
+    return reinterpret_cast<string_empty_fn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+static void string_assign(void* dst, const void* src) {
+    reinterpret_cast<string_assign_fn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+static void string_dtor(void* s) {
+    reinterpret_cast<string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// @name Unknown::insertFlaggedStringIntoSortedVectors_005594A0
+// @class Unknown
+// @summary Takes a std::string by value and a flag. Fills a temp via ext_0066AD10; if the string is empty it takes that temp. When the flag is set, it builds a second temp through ext_00430F30/ext_006798D0/ext_006790C0. Then it inserts the string into two sorted vectors of the singleton from ext_0043AB10 (at +0x04 with throw-on-duplicate, at +0x14 with the temp), and destroys the temps.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_005594A0(MsvcString arg0, bool flag) {
+    MsvcString s0{};
+    MsvcString s1{};
+
+    // s0 receives the string produced by ext_0066AD10.
+    ext_0066AD10(&s0, 0x00A851F0u);
+
+    // If the argument string is empty, it takes the value of s0.
+    if (string_empty(&arg0)) {
+        string_assign(&arg0, &s0);
+    }
+
+    // When the flag is set, s1 is built and passed to ext_006798D0, then ext_006790C0 is called on the result.
+    if (flag) {
+        void* a = ext_00430F30(&s1);
+        void* b = ext_006798D0(a, &s0);
+        ext_006790C0(b);
+        string_dtor(&s1);
+    }
+
+    // Singleton object whose sub-objects at +0x04 and +0x14 receive the inserts.
+    void* ctx = ext_0043AB10();
+
+    // Key pointer temp holding the address of the message literal.
+    uint32_t key = 0x00553CF0u;
+    ext_0043AA10(static_cast<uint8_t*>(ctx) + 0x04, &arg0, &key, 1);
+    ext_0043A910(static_cast<uint8_t*>(ctx) + 0x14, &arg0, &s0, 1);
+
+    string_dtor(&s0);
+    string_dtor(&arg0);
+}
+} // namespace lift_005594A0
