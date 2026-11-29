@@ -3747,3 +3747,188 @@ void fn_0068F790(void* self) {
 }
 } // namespace lift_004CE540
 } // namespace lift_0068F790
+
+// [0x006898A0] sub_006898A0 (362 bytes)
+namespace lift_006898A0 {
+// @name sub_006898A0
+// @summary Auto-lifted identical-shape clone of 0x0057EEA0 (EntryVector::assign).
+namespace lift_0057EEA0 {
+// Known callee 0x00559C50: destroyStringPairRange (Calls fn_00558B90 on each 0x2C-byte record in [first, last) and returns (stdcall, ret 8).)
+extern void __stdcall ext_00688B20(void* first, void* last);
+// Known callee 0x0057E320: sub_0057E320 (Auto-lifted identical-shape clone of 0x00687E50 (copyStringRecordRangeAdvance_00687E50).)
+extern void* ext_00687E50(const void* first, const void* last, void* dest);
+// Known callee 0x0057E840: sub_0057E840 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern uint8_t* __thiscall ext_00688AF0(void* self, const uint8_t* first, const uint8_t* last, uint8_t* out);
+// Known callee 0x0057E9A0: sub_0057E9A0 (Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).)
+extern void __thiscall ext_00688EE0(void* self);
+// Known callee 0x00675DB0: sub_00675DB0 (Auto-lifted identical-shape clone of 0x00553F70 (ScaledRangeDivide160).)
+extern int32_t __thiscall ext_00675DB0(void* self);
+// Known callee 0x00699B80: allocateEntryArray (Zeroes three 32-bit slots of self, then allocates count 0x2c-byte entries and stores the begin/end/capacity pointers. Returns false when count is 0.)
+extern bool __thiscall ext_00699B80(void* self, uint32_t count);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+
+namespace {
+
+constexpr int32_t kRecordSize = 0x2C;
+
+// Vector of 0x2C-byte records. Offsets used by this function: +0x04 begin, +0x08 end, +0x0C cap_end.
+inline uint8_t*& vecBegin(void* v) { return lift_field<uint8_t*>(v, 0x04); }
+inline uint8_t*& vecEnd(void* v) { return lift_field<uint8_t*>(v, 0x08); }
+inline uint8_t*& vecCapEnd(void* v) { return lift_field<uint8_t*>(v, 0x0C); }
+
+// Number of whole records in [first, last).
+inline int32_t recordCount(const uint8_t* first, const uint8_t* last) {
+    return static_cast<int32_t>(last - first) / kRecordSize;
+}
+
+}  // namespace
+
+// @name EntryVector::assign
+// @class EntryVector
+// @summary Copy-assigns the 0x2C-byte record vector `other` into `self`, reusing or reallocating storage; returns self (thiscall, ret 4).
+// @field EntryVector +0x04 uint8_t* begin
+// @field EntryVector +0x08 uint8_t* end
+// @field EntryVector +0x0C uint8_t* cap_end
+void* __thiscall fn_006898A0(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const src_begin = vecBegin(other);
+    uint8_t* const src_end = vecEnd(other);
+    const int32_t src_count = (src_begin != nullptr) ? recordCount(src_begin, src_end) : 0;
+
+    if (src_begin == nullptr || src_count == 0) {
+        ext_00688EE0(self);
+        return self;
+    }
+
+    uint8_t* const self_begin = vecBegin(self);
+    const int32_t self_count = (self_begin != nullptr) ? recordCount(self_begin, vecEnd(self)) : 0;
+
+    if (src_count <= self_count) {
+        // Copy all source records over the existing prefix, destroy the surplus tail, then fix up end.
+        uint8_t* const copied_end = static_cast<uint8_t*>(ext_00687E50(src_begin, src_end, self_begin));
+        ext_00688B20(copied_end, vecEnd(self));
+        vecEnd(self) = self_begin + static_cast<ptrdiff_t>(src_count) * kRecordSize;
+        return self;
+    }
+
+    const int32_t cap_count = (self_begin != nullptr) ? recordCount(self_begin, vecCapEnd(self)) : 0;
+
+    if (src_count <= cap_count) {
+        // Fits in existing capacity: copy the reused prefix, then append the remainder at the end.
+        const int32_t reuse_count = ext_00675DB0(self);
+        uint8_t* const mid = src_begin + static_cast<ptrdiff_t>(reuse_count) * kRecordSize;
+        ext_00687E50(src_begin, mid, self_begin);
+        vecEnd(self) = ext_00688AF0(self, mid, src_end, vecEnd(self));
+        return self;
+    }
+
+    // Needs reallocation: destroy and free existing storage, then allocate and copy everything.
+    if (self_begin != nullptr) {
+        ext_00688B20(self_begin, vecEnd(self));
+        ext_006A5C5C(vecBegin(self));
+    }
+
+    const int32_t alloc_count = ext_00675DB0(other);
+    if (!ext_00699B80(self, static_cast<uint32_t>(alloc_count))) {
+        return self;
+    }
+
+    vecEnd(self) = ext_00688AF0(self, src_begin, src_end, vecBegin(self));
+    return self;
+}
+} // namespace lift_0057EEA0
+} // namespace lift_006898A0
+
+// [0x00689A10] sub_00689A10 (371 bytes)
+namespace lift_00689A10 {
+// @name sub_00689A10
+// @summary Auto-lifted identical-shape clone of 0x0050C7D0 (Unknown::assignEntries_0050C7D0).
+namespace lift_0050C7D0 {
+// Known callee 0x0049AD70: Unknown::SpanDividedBy36OrZero (returns (end - begin) / 36, or 0 when begin is null).
+extern int32_t ext_0049AD70(void* self);
+// Known callee 0x00509DE0: Unknown::initEntryArray_00509DE0 (resets begin/end/cap to null, then allocates `count` 36-byte entries).
+extern bool ext_00509DE0(void* self, uint32_t count);
+// Known callee 0x0050B060: Unknown::copyRecordRangeAndAdvance_0050B060 (copies 36-byte records [first, last) to dest, returns dest advanced).
+extern void* ext_00687EB0(const void* first, const void* last, void* dest);
+// Known callee 0x0050B930: sub_0050B930 (38B; destroys the entry range [first, last) of this vector).
+extern void ext_00688BE0(void* self, void* first, void* last);
+// Known callee 0x0050C160: sub_0050C160 (copies the DWORD-sized range [first, last) to out, returns out advanced).
+extern void* ext_00688D30(void* self, const void* first, const void* last, void* out);
+// Known callee 0x0050C610: sub_0050C610 (Vector::clear).
+extern void ext_00688F20(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk forwarding to MFC80!ord_764, i.e. operator delete).
+extern void ext_006A5C5C(void* ptr);
+
+namespace {
+
+constexpr std::ptrdiff_t kEntrySize = 36;
+
+// (last - first) / 36 with signed truncation, or 0 for a null first.
+int32_t spanCount(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kEntrySize);
+}
+
+} // namespace
+
+// @name Unknown::assignEntries_0050C7D0
+// @class Unknown
+// @summary Copy-assigns this 36-byte entry vector from other (self != other): clears on an empty source, reuses or reallocates storage otherwise, and returns self.
+// @field Unknown +0x04 uint8_t* entriesBegin
+// @field Unknown +0x08 uint8_t* entriesEnd
+// @field Unknown +0x0C uint8_t* entriesCap
+void* fn_00689A10(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(other, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(other, 0x08);
+    if (srcBegin == nullptr || spanCount(srcBegin, srcEnd) == 0) {
+        ext_00688F20(self);
+        return self;
+    }
+    const uint32_t srcCount = static_cast<uint32_t>(spanCount(srcBegin, srcEnd));
+
+    uint8_t*& dstBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& dstEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& dstCap = lift_field<uint8_t*>(self, 0x0C);
+
+    // Enough existing entries: copy in place, destroy the surplus, shrink end.
+    const uint32_t dstSize = static_cast<uint32_t>(spanCount(dstBegin, dstEnd));
+    if (srcCount <= dstSize) {
+        uint8_t* const dest = static_cast<uint8_t*>(ext_00687EB0(srcBegin, srcEnd, dstBegin));
+        ext_00688BE0(self, dest, dstEnd);
+        dstEnd = dstBegin + static_cast<std::ptrdiff_t>(srcCount) * kEntrySize;
+        return self;
+    }
+
+    // Fits in capacity: copy the already-live prefix, then append the rest after end.
+    const uint32_t dstCapacity = static_cast<uint32_t>(spanCount(dstBegin, dstCap));
+    if (srcCount <= dstCapacity) {
+        const int32_t liveCount = ext_0049AD70(self);
+        const uint8_t* const liveEnd = srcBegin + static_cast<std::ptrdiff_t>(liveCount) * kEntrySize;
+        uint8_t* const dest = static_cast<uint8_t*>(ext_00687EB0(srcBegin, liveEnd, dstBegin));
+        dstEnd = static_cast<uint8_t*>(ext_00688D30(self, dest, srcEnd, dstEnd));
+        return self;
+    }
+
+    // Does not fit: destroy and free the old storage, then reallocate and copy everything.
+    if (dstBegin != nullptr) {
+        ext_00688BE0(self, dstBegin, dstEnd);
+        ext_006A5C5C(dstBegin);
+    }
+    const int32_t newCount = ext_0049AD70(other);
+    if (ext_00509DE0(self, static_cast<uint32_t>(newCount))) {
+        dstEnd = static_cast<uint8_t*>(ext_00688D30(self, srcBegin, srcEnd, dstBegin));
+    }
+    return self;
+}
+} // namespace lift_0050C7D0
+} // namespace lift_00689A10

@@ -1587,3 +1587,86 @@ int fn_004D8C30(void* self, const void* param) {
     return count;
 }
 } // namespace lift_004D8C30
+
+// [0x004D8D70] sub_004D8D70 (313 bytes)
+namespace lift_004D8D70 {
+// @name sub_004D8D70
+// @summary Auto-lifted identical-shape clone of 0x004D8C30 (findFirstNonMatchingEntry_004D8C30).
+namespace lift_004D8C30 {
+// Element count of the owning vector (sub_004D4160, returns size()).
+extern int ext_004D4190(void* self);
+// Known callee 0x00665010: StringBeginEndDispatch (Takes begin() and end() iterators of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, and returns self.)
+extern void* ext_00665010(void* self);
+// MSVCP80 / MSVCR80 IAT slots referenced by the original asm (metadata only):
+//   mem_00924FE0 = basic_string copy-ctor, mem_00924FF4 = ~basic_string,
+//   mem_00924FC4 = operator==(const string&, const string&),
+//   mem_00925134 = _invalid_parameter_noinfo.
+extern int mem_00924FE0;
+extern int mem_00924FC4;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+namespace {
+
+// MSVC 2005 std::string (28 bytes): 16-byte buffer/pointer union, size at +0x10, capacity at +0x14.
+constexpr std::ptrdiff_t kEntrySize = 0x1c;
+constexpr std::ptrdiff_t kStrSizeOff = 0x10;
+constexpr std::ptrdiff_t kStrResOff = 0x14;
+constexpr std::size_t kStrBufSize = 16;
+
+inline const uint8_t* msvc_str_data(const void* s) {
+    const auto res = lift_field<uint32_t>(s, kStrResOff);
+    if (res >= kStrBufSize) {
+        return *reinterpret_cast<const uint8_t* const*>(s);
+    }
+    return static_cast<const uint8_t*>(s);
+}
+
+// operator==(const string&, const string&): equal sizes and equal bytes.
+inline bool msvc_str_equal(const void* a, const void* b) {
+    const auto sizeA = lift_field<uint32_t>(a, kStrSizeOff);
+    const auto sizeB = lift_field<uint32_t>(b, kStrSizeOff);
+    if (sizeA != sizeB) {
+        return false;
+    }
+    return std::memcmp(msvc_str_data(a), msvc_str_data(b), sizeA) == 0;
+}
+
+} // namespace
+
+// @name findFirstNonMatchingEntry_004D8C30
+// @class Unknown
+// @summary Scans the 28-byte std::string vector at +0x448/+0x44c and returns the index of the first entry that differs from the argument string, or the element count if none differ.
+// @field Unknown +0x448 void* entriesBegin
+// @field Unknown +0x44c void* entriesEnd
+int fn_004D8D70(void* self, const void* param) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    const int count = ext_004D4190(self);
+    for (int i = 0; i < count; ++i) {
+        // Scratch string objects the original builds before comparing (see asm 4D8C79 / 4D8CCD).
+        alignas(4) uint8_t scratchArg[kEntrySize] = {};
+        alignas(4) uint8_t scratchEntry[kEntrySize] = {};
+        ext_00665010(scratchArg);
+        ext_00665010(scratchEntry);
+
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x458);
+        uint8_t* end = lift_field<uint8_t*>(self, 0x45C);
+        const std::ptrdiff_t entryCount = (end - begin) / kEntrySize;
+        if (i < 0 || i >= entryCount) {
+            // _invalid_parameter_noinfo path: bounds check failed.
+            return ext_004D4190(self);
+        }
+
+        const void* entry = begin + i * kEntrySize;
+        if (!msvc_str_equal(entry, param)) {
+            return i;
+        }
+    }
+    return count;
+}
+} // namespace lift_004D8C30
+} // namespace lift_004D8D70

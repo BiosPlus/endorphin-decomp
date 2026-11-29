@@ -10,8 +10,8 @@
 // Recovered field layout for GWCPropertySpinEditFeel:
 namespace lifted_layout {
 struct GWCPropertySpinEditFeel_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x006B2450)
-    // +0x8   DWORD                    field_0x08  (evidence: 0x006B2450)
-    // +0xC   void*                    field_0x0C  (evidence: 0x006B2450)
+    // +0x4   void*                    field_0x04  (evidence: 0x004482D0, 0x006B2450)
+    // +0x8   DWORD                    field_0x08  (evidence: 0x004482D0, 0x006B2450)
+    // +0xC   void*                    field_0x0C  (evidence: 0x004482D0, 0x006B2450)
 };
 } // namespace lifted_layout

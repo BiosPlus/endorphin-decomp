@@ -8,8 +8,8 @@
 // Recovered field layout for EntryVector:
 namespace lifted_layout {
 struct EntryVector_Fields {
-    // +0x4   uint8_t*                 begin  (evidence: 0x0057EEA0)
-    // +0x8   uint8_t*                 end  (evidence: 0x0057EEA0)
-    // +0xC   uint8_t*                 cap_end  (evidence: 0x0057EEA0)
+    // +0x4   uint8_t*                 begin  (evidence: 0x0057EEA0, 0x006898A0)
+    // +0x8   uint8_t*                 end  (evidence: 0x0057EEA0, 0x006898A0)
+    // +0xC   uint8_t*                 cap_end  (evidence: 0x0057EEA0, 0x006898A0)
 };
 } // namespace lifted_layout

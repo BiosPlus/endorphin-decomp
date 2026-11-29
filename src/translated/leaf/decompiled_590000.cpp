@@ -53,8 +53,10 @@ int __thiscall fn_0059E060(void* self) {
     return ext_00492550(reinterpret_cast<void*>(static_cast<uintptr_t>(resolved)));
 }
 } // namespace lift_0059E060
+#include <stdexcept>
+#include <iostream>
 
-// [0x00599C10] sub_00599C10 (41 bytes)
+#include <iostream>
 namespace lift_00599C10 {
 // @name sub_00599C10
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
@@ -70,8 +72,10 @@ DWORD* __thiscall fn_00599C10(void* self, const DWORD* first, const DWORD* last,
 }
 } // namespace lift_0044C4D0
 } // namespace lift_00599C10
+#include <memory>
+#include <utility>
 
-// [0x00596A30] sub_00596A30 (51 bytes)
+#include <utility>
 namespace lift_00596A30 {
 // Callback type: the original calls through a register-passed (ECX) single-argument
 // function pointer; the result is ignored. Modelled here as a plain one-argument callable.
@@ -93,6 +97,7 @@ void fn_00596A30(uint32_t* out,
     out[1] = base;
 }
 } // namespace lift_00596A30
+#include <streambuf>
 
 // [0x00595C50] sub_00595C50 (55 bytes)
 namespace lift_00595C50 {
@@ -3735,3 +3740,744 @@ void fn_00599BD0(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t 
     ext_00596B80(a1, a2, a3, a4, a5, self, a5, self & 0xFFFFFF00u);
 }
 } // namespace lift_00599BD0
+
+// [0x00597980] sub_00597980 (887 bytes)
+namespace lift_00597980 {
+extern void ext_006A5C5C(void* arg);
+
+// @name sub_00597980
+// @summary Auto-lifted identical-shape clone of 0x004A6350 (sub_004A6350).
+namespace lift_004A6350 {
+// @name sub_004A6350
+// @summary Auto-lifted identical-shape clone of 0x00667490 (Unknown::eraseNodeFromTree).
+namespace lift_00667490 {
+extern void ext_00595AF0(void* self);
+extern void* ext_00594810(void* self);
+extern void ext_00682FD0(void* self);
+extern void ext_00594190(void* self, void* node);
+extern void ext_005941F0(void* self, void* node);
+extern void* ext_005942D0(void* node);
+extern void ext_006A5C5C(void* node);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00929218;
+extern int mem_00928ECC;
+extern int mem_00928EE4;
+extern int mem_009CE164;
+
+// Tree node layout: +0x00 left, +0x04 parent, +0x08 right, +0xC0 color, +0xC1 isnil.
+// Tree header (this): +0x04 head node pointer, +0x08 element count.
+namespace {
+inline void*& nLeft(void* n)     { return lift_field<void*>(n, 0x00); }
+inline void*& nParent(void* n)   { return lift_field<void*>(n, 0x04); }
+inline void*& nRight(void* n)    { return lift_field<void*>(n, 0x08); }
+inline uint8_t& nColor(void* n)  { return lift_field<uint8_t>(n, 0xB8); }
+inline uint8_t& nIsNil(void* n)  { return lift_field<uint8_t>(n, 0xB9); }
+}
+
+// @name Unknown::eraseNodeFromTree
+// @class Unknown
+// @summary Red-black tree erase-by-iterator: unlinks and rebalances the node, advances the iterator to its successor (returned via hidden buffer {it, where}), deletes the node and decrements the element count.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+void fn_00597980(void* self, void** ret, void* it, void* where) {
+    void* n = where;
+    void* head;
+    void* eax;
+    void* edi;
+    void* esi;
+    void* edx;
+    void* ecx;
+
+    head = lift_field<void*>(self, 0x04);
+
+    // Invalid iterator (header/sentinel): MSVC throws "invalid map<K, T> iterator".
+    if (nIsNil(where) != 0) {
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_00929218;
+        (void)&mem_00928ECC;
+        (void)&mem_00928EE4;
+        ext_006A6DD2(nullptr, &mem_009CE164);
+        return;
+    }
+
+    ext_00595AF0(&it);            // advance iterator to in-order successor
+    eax = nLeft(n);
+    if (nIsNil(eax) != 0) {
+        edi = nRight(n);
+        goto L54E;
+    }
+    edx = nRight(n);
+    if (nIsNil(edx) == 0) goto L543;
+    edi = eax;
+    goto L54E;
+
+L543:
+    ecx = where;
+    edi = nRight(ecx);
+    if (ecx != n) goto L5C6;
+
+L54E:
+    esi = nParent(n);
+    if (nIsNil(edi) == 0) nParent(edi) = esi;
+
+    // Re-link successor into the parent of n.
+    eax = head;
+    if (nParent(eax) == n) {
+        nParent(eax) = edi;
+    } else if (nLeft(esi) == n) {
+        nLeft(esi) = edi;
+    } else {
+        nRight(esi) = edi;
+    }
+
+    // Leftmost fixup.
+    if (nLeft(head) == n) {
+        if (nIsNil(edi) == 0) {
+            eax = ext_00594810(edi);
+        } else {
+            eax = esi;
+        }
+        nLeft(head) = eax;
+    }
+
+    // Rightmost fixup.
+    if (nRight(head) == n) {
+        if (nIsNil(edi) == 0) {
+            nRight(head) = ext_005942D0(edi);
+        } else {
+            nRight(head) = esi;
+        }
+    }
+    goto L62C;
+
+L5C6:
+    // Successor is not the immediate right child: splice successor out of its place.
+    nParent(eax) = ecx;
+    edx = nLeft(n);
+    nLeft(ecx) = edx;
+    if (ecx == nRight(n)) {
+        esi = ecx;
+    } else {
+        esi = nParent(ecx);
+        if (nIsNil(edi) == 0) nParent(edi) = esi;
+        nLeft(esi) = edi;
+        eax = nRight(n);
+        nRight(ecx) = eax;
+        edx = nRight(n);
+        nParent(edx) = ecx;
+    }
+
+    eax = head;
+    if (nParent(eax) == n) {
+        nParent(eax) = ecx;
+    } else {
+        eax = nParent(n);
+        if (nLeft(eax) == n) {
+            nLeft(eax) = ecx;
+        } else {
+            nRight(eax) = ecx;
+        }
+    }
+    eax = nParent(n);
+    nParent(ecx) = eax;
+    {
+        uint8_t dl = nColor(n);
+        uint8_t al = nColor(ecx);
+        nColor(ecx) = dl;
+        nColor(n) = al;
+    }
+
+L62C:
+    eax = n;
+    if (nColor(n) != 1) goto L79C;
+    ecx = head;
+    if (edi == nParent(ecx)) goto L796;
+
+L650:
+    if (nColor(edi) != 1) goto L796;
+    eax = nLeft(esi);
+    if (edi != eax) goto L6FB;
+    eax = nRight(esi);
+    if (nColor(eax) != 0) goto L68A;
+    nColor(eax) = 1;
+    nColor(esi) = 0;
+    ext_00594190(self, esi);
+    eax = nRight(esi);
+
+L68A:
+    if (nIsNil(eax) != 0) goto L740;
+    edx = nLeft(eax);
+    if (nColor(edx) != 1) goto L6B0;
+    ecx = nRight(eax);
+    if (nColor(ecx) == 1) goto L739;
+
+L6B0:
+    ecx = nRight(eax);
+    if (nColor(ecx) != 1) goto L6D3;
+    nColor(edx) = 1;
+    nColor(eax) = 0;
+    ext_005941F0(self, eax);
+    eax = nRight(esi);
+
+L6D3:
+    {
+        uint8_t cl = nColor(esi);
+        nColor(eax) = cl;
+    }
+    nColor(esi) = 1;
+    edx = nRight(eax);
+    nColor(edx) = 1;
+    ext_00594190(self, esi);
+    goto L796;
+
+L6FB:
+    if (nColor(eax) != 0) goto L71B;
+    nColor(eax) = 1;
+    nColor(esi) = 0;
+    ext_005941F0(self, esi);
+    eax = nLeft(esi);
+
+L71B:
+    if (nIsNil(eax) != 0) goto L740;
+    edx = nRight(eax);
+    if (nColor(edx) != 1) goto L753;
+    ecx = nLeft(eax);
+    if (nColor(ecx) != 1) goto L753;
+
+L739:
+    nColor(eax) = 0;
+
+L740:
+    edx = head;
+    edi = esi;
+    {
+        bool atHeadParent = (edi == nParent(edx));
+        esi = nParent(esi);
+        if (!atHeadParent) goto L650;
+    }
+    goto L796;
+
+L753:
+    ecx = nLeft(eax);
+    if (nColor(ecx) != 1) goto L774;
+    nColor(edx) = 1;
+    nColor(eax) = 0;
+    ext_00594190(self, eax);
+    eax = nLeft(esi);
+
+L774:
+    {
+        uint8_t cl = nColor(esi);
+        nColor(eax) = cl;
+    }
+    nColor(esi) = 1;
+    edx = nLeft(eax);
+    nColor(edx) = 1;
+    ext_005941F0(self, esi);
+
+L796:
+    nColor(edi) = 1;
+
+L79C:
+    esi = static_cast<char*>(n) + 0x0C;
+    ext_00682FD0(static_cast<char*>(esi) + 0x1C);
+    (void)&mem_00924FF4;          // MSVCP80 basic_string dtor on key at n+0x0C (IAT call, not modeled)
+    ext_006A5C5C(n);              // operator delete(n)
+    {
+        uint32_t& count = lift_field<uint32_t>(self, 0x08);
+        if (count != 0) count = count - 1;
+    }
+    ret[0] = it;
+    ret[1] = where;
+}
+} // namespace lift_00667490
+} // namespace lift_004A6350
+} // namespace lift_00597980
+
+// [0x00598E10] sub_00598E10 (186 bytes)
+namespace lift_00598E10 {
+// @name sub_00598E10
+// @summary Auto-lifted identical-shape clone of 0x004797D0 (Unknown::insertUniqueChecked_004797D0).
+namespace lift_004797D0 {
+// Known callee 0x004142E0: exception-object constructor (sub_004142E0), ecx = exc object, one stack arg = message.
+extern void* ext_004142E0(void* self, const void* msg);
+// Known callee 0x00476F10: StaticInitOnce_00476F10 (returns a message pointer in eax; the asm uses the result).
+extern void* ext_005949D0(const void* key);
+// Known callee 0x00478910: StringMapTree::insertUnique_00478910 (ecx = tree, out = {iterator, aux, bool}, key copy).
+extern void* ext_00478910(void* self, void* out, void* key_copy);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException.
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+
+// IAT slots: MSVCP80 std::basic_string copy ctor and dtor, MSVCR80 _invalid_parameter_noinfo.
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+// @name Unknown::insertUniqueChecked_004797D0
+// @class Unknown
+// @summary Copies a std::string key, unique-inserts it into the tree at this+4 via ext_00478910, and throws (via ext_006A6DD2) if the key already existed; otherwise returns the insert result's aux field + 0x28.
+// @field Unknown +0x04 StringMapTree field_0x04
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+struct InsertResult {
+    void*    iter;      // +0x00 iterator (node pointer)
+    uint32_t aux;       // +0x04
+    uint8_t  inserted;  // +0x08
+    uint8_t  pad[3];
+};
+} // namespace
+
+void* fn_00598E10(void* self, const void* key, const void* second) {
+    using CopyCtorFn = void (*)(void*, const void*);
+    using DtorFn = void (*)(void*);
+    using InvalidParamFn = void (*)();
+
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // The asm loads *second into a dead local; kept so the same memory is read.
+    (void)*static_cast<const uint32_t*>(second);
+
+    // SEH frame state writes are omitted; C++ exception handling replaces them.
+    MsvcString key_copy{};
+    copy_ctor(&key_copy, key);
+
+    InsertResult res{};
+    ext_00478910(static_cast<uint8_t*>(self) + 0x04, &res, &key_copy);
+
+    dtor(&key_copy);
+
+    if (res.inserted == 0) {
+        const void* msg = ext_005949D0(key);
+        uint8_t exc_buf[0x34]{};
+        ext_004142E0(exc_buf, msg);
+        ext_006A6DD2(exc_buf, 0x009D1278u);
+    }
+
+    if (res.iter == nullptr) {
+        invalid_param();
+    }
+    const uint32_t aux = res.aux;
+    if (aux == *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(res.iter) + 0x04)) {
+        invalid_param();
+    }
+
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(aux + 0x28u));
+}
+} // namespace lift_004797D0
+} // namespace lift_00598E10
+
+// [0x00599060] sub_00599060 (112 bytes)
+namespace lift_00599060 {
+// @name sub_00599060
+// @summary Auto-lifted identical-shape clone of 0x00427FE0 (checkBoundedIndexOrThrow_00427FE0).
+namespace lift_00427FE0 {
+// @name checkBoundedIndexOrThrow_00427FE0
+// @summary Validates a bounded index via ext_00420850 and throws a C++ exception on zero result.
+// @field arg +0x00 uint32_t flag
+
+    DWORD ext_00598FF0(void* self, DWORD arg);
+    void* ext_00664C30(void* out_str, uint8_t flag);
+    void* ext_005947B0(void);
+    void* __thiscall ext_0041FF30(void* self, void* a1, void* a2);
+    void ext_006A6DD2(void* exc, void* throw_info);
+
+DWORD __stdcall fn_00599060(void* arg) {
+    DWORD res = ext_00598FF0(arg, 0);
+    if (res != 0) {
+        return res;
+    }
+
+    uint8_t out_str[32];
+    uint8_t exc[64];
+    uint32_t flag = *reinterpret_cast<uint32_t*>(arg);
+    void* s1 = ext_00664C30(out_str, static_cast<uint8_t>(flag));
+    void* s2 = ext_005947B0();
+    ext_0041FF30(exc, s2, s1);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+    return 0;
+}
+} // namespace lift_00427FE0
+} // namespace lift_00599060
+
+// [0x005992E0] sub_005992E0 (522 bytes)
+namespace lift_005992E0 {
+// @name sub_005992E0
+// @summary Auto-lifted identical-shape clone of 0x004A8DA0 (_Tree::InsertAtHint).
+namespace lift_004A8DA0 {
+// Externals used by this function.
+extern void* ext_00597D00(void* a0, void* a1, void* a2, const void* a3, uint8_t flag);
+extern void ext_00594190(void* self, void* node);
+extern void ext_005941F0(void* self, void* node);
+// MSVCP80/MSVCR80 IAT slots used only by the original exception-throw path.
+extern void* mem_00924FE0;   // MSVCP80 basic_string(const basic_string&) ctor slot
+extern void* mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor slot
+extern void* mem_009251C4;   // MSVCR80 std::exception() ctor slot
+
+// @name _Tree::InsertAtHint
+// @class _Tree
+// @summary Inserts a new node (built by ext_004A8D00) next to hint, updates head leftmost/rightmost/size, runs red-black fixup, and returns the (tree, node) pair through the sret pointer.
+// @field _Tree +0x4 void* _Head
+// @field _Tree +0x8 uint32_t _Size
+// @field _Tree_node +0x0 void* _Left
+// @field _Tree_node +0x4 void* _Parent
+// @field _Tree_node +0x8 void* _Right
+// @field _Tree_node +0xAC uint8_t _Color
+// @field _Tree_node +0xAD uint8_t _Isnil
+void* fn_005992E0(void* self, void* ret, uint8_t leftFlag, void* hint, const void* value) {
+    auto lnk = [](void* n, ptrdiff_t off) -> void*& { return lift_field<void*>(n, off); };
+    auto clr = [](void* n) -> uint8_t& { return lift_field<uint8_t>(n, 0xB8); };
+    auto nil = [](void* n) -> uint8_t& { return lift_field<uint8_t>(n, 0xB9); };
+
+    if (lift_field<uint32_t>(self, 8) >= 0x17D05F3u) {
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* node = ext_00597D00(lnk(self, 4), hint, lnk(self, 4), value, 0);
+    lift_field<uint32_t>(self, 8) += 1;
+
+    void* head = lnk(self, 4);
+    if (hint == head) {
+        lnk(head, 4) = node;   // head->_Parent = node (root)
+        lnk(head, 0) = node;   // head->_Left   = node (leftmost)
+        lnk(head, 8) = node;   // head->_Right  = node (rightmost)
+    } else if (leftFlag != 0) {
+        lnk(hint, 0) = node;
+        if (hint == lnk(head, 0)) {
+            lnk(head, 0) = node;
+        }
+    } else {
+        lnk(hint, 8) = node;
+        if (hint == lnk(head, 8)) {
+            lnk(head, 8) = node;
+        }
+    }
+
+    void* x = node;
+    while (clr(lnk(x, 4)) == 0) {
+        void* p = lnk(x, 4);
+        void* g = lnk(p, 4);
+        if (p == lnk(g, 0)) {
+            void* u = lnk(g, 8);
+            if (clr(u) == 0) {
+                clr(p) = 1;
+                clr(u) = 1;
+                clr(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == lnk(p, 8)) {
+                x = p;
+                ext_00594190(self, x);
+            }
+            clr(lnk(x, 4)) = 1;
+            clr(lnk(lnk(x, 4), 4)) = 0;
+            ext_005941F0(self, lnk(lnk(x, 4), 4));
+        } else {
+            void* u = lnk(g, 0);
+            if (clr(u) == 0) {
+                clr(p) = 1;
+                clr(u) = 1;
+                clr(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == lnk(p, 0)) {
+                x = p;
+                ext_005941F0(self, x);
+            }
+            clr(lnk(x, 4)) = 1;
+            void* G = lnk(lnk(x, 4), 4);
+            clr(G) = 0;
+
+            // Inlined left rotation at G; C is G->right.
+            void* C = lnk(G, 8);
+            lnk(G, 8) = lnk(C, 0);
+            void* CL = lnk(C, 0);
+            if (nil(CL) == 0) {
+                lnk(CL, 4) = G;
+            }
+            lnk(C, 4) = lnk(G, 4);
+            void* h = lnk(self, 4);
+            if (G == lnk(h, 4)) {
+                lnk(h, 4) = C;
+            } else {
+                void* GP = lnk(G, 4);
+                if (G == lnk(GP, 0)) {
+                    lnk(GP, 0) = C;
+                } else {
+                    lnk(GP, 8) = C;
+                }
+            }
+            lnk(C, 0) = G;
+            lnk(G, 4) = C;
+        }
+    }
+
+    clr(lnk(lnk(self, 4), 4)) = 1;   // root is black
+    lnk(ret, 4) = node;
+    lnk(ret, 0) = self;
+    return ret;
+}
+} // namespace lift_004A8DA0
+} // namespace lift_005992E0
+
+// [0x0059A040] sub_0059A040 (247 bytes)
+namespace lift_0059A040 {
+// @name sub_0059A040
+// @summary Auto-lifted identical-shape clone of 0x005990D0 (TreeMap::eraseAndDeleteOrThrow).
+namespace lift_005990D0 {
+// Callee signatures match the lifted/auto-lifted clones they call.
+extern void* ext_005A07A0(void* self, void* out_iter, const void* key);
+extern void* ext_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node);
+extern void ext_0041FF30(void* exc_this, const void* key, const void* msg);
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+extern int mem_00AD9100;
+// CRT import slots used by the original asm (string ctor/dtor, _invalid_parameter_noinfo).
+// Replaced by std::string and std::abort(); referenced only so the global map stays in sync.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+struct TreeMapIter {
+    void* tree;
+    void* node;
+};
+
+// @name TreeMap::eraseAndDeleteOrThrow
+// @class TreeMap
+// @summary Looks up key (throws std::out_of_range-style exception if absent), deletes the node's owned value via its virtual deleting destructor, then erases the node.
+// @field TreeMap +0x04 void* head
+// @field TreeNode +0x28 void* field_0x28
+void fn_0059A040(void* self, std::string key) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    TreeMapIter it{};
+    ext_005A07A0(self, &it, &key);
+
+    // Iterator must belong to this map.
+    if (it.tree == nullptr || it.tree != self) {
+        std::abort();
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = it.node;
+
+    if (node == head) {
+        // Key not found: build the exception and throw it.
+        std::string msg(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AD9100)));
+        unsigned char exc[0x48];
+        ext_0041FF30(exc + 0x08, &key, &msg);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
+        std::abort();  // unreachable: thrown above
+    }
+
+    // Node must not be the head sentinel.
+    if (it.tree == nullptr || node == lift_field<void*>(it.tree, 0x04)) {
+        std::abort();
+    }
+
+    // Delete owned value through its vtable slot 0 (deleting destructor, flag 1).
+    void* value = lift_field<void*>(node, 0x28);
+    if (value != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(value);
+        reinterpret_cast<void (*)(void*, int)>(vtbl[0])(value, 1);
+    }
+
+    // Erase the node from the tree.
+    TreeMapIter out{};
+    ext_005AE1B0(self, &out, it.tree, node);
+}
+} // namespace lift_005990D0
+} // namespace lift_0059A040
+
+// [0x0059A140] sub_0059A140 (141 bytes)
+namespace lift_0059A140 {
+// @name sub_0059A140
+// @summary Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).
+namespace lift_0044CAF0 {
+extern void ext_004B67E0(void* self, uint32_t pos, uint32_t count, int flag, uint32_t value);
+extern int mem_00925134;
+
+// @name vectorRangeInsertHelper_0044CAF0
+// @class (none)
+// @summary Validates a [first,last) range inside a 4-byte-element buffer, calls the insert helper ext_0044C540, then writes the (self, new_end) pair into the out parameter.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value) {
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t ebx = 0;
+
+    if (first != 0 && last != first) {
+        if (first > last) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (pos != self_addr) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ebx = static_cast<uint32_t>(static_cast<int32_t>(count - first) >> 2);
+    }
+
+    first = lift_field<uint32_t>(self, 0x04);
+    ext_004B67E0(self, pos, count, 1, value);
+
+    last = lift_field<uint32_t>(self, 0x08);
+    first = lift_field<uint32_t>(self, 0x04);
+    if (first > last) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    uint32_t new_end = first + ebx * 4;
+    if (new_end > last || new_end < first) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    lift_field<uint32_t>(out, 0x00) = self_addr;
+    lift_field<uint32_t>(out, 0x04) = new_end;
+}
+} // namespace lift_0044CAF0
+} // namespace lift_0059A140
+
+// [0x0059A1D0] sub_0059A1D0 (248 bytes)
+namespace lift_0059A1D0 {
+// @name sub_0059A1D0
+// @summary Auto-lifted identical-shape clone of 0x006232B0 (_Tree::FindInsertUnique).
+namespace lift_006232B0 {
+// Tree insert helper (sub_00622DE0): builds the insertion result under `parent`.
+// Writes into `out` and returns a pointer to the {tree, node} pair it produced.
+extern void* ext_005992E0(void* self, void* out, uint8_t insert_left, void* parent, const void* key);
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+extern void ext_00594330(void* self);
+// IAT slot for MSVCP80 std::operator<(const std::string&, const std::string&).
+extern int mem_00924EF4;
+
+// @name _Tree::FindInsertUnique
+// @class _Tree
+// @summary Upper-bound style search for a std::string key; returns {iterator, inserted} via sret, inserting if the key is absent.
+// @field _Tree +0x04 void* _Head
+// @field _Tree_node +0x00 void* _Left
+// @field _Tree_node +0x04 void* _Parent
+// @field _Tree_node +0x08 void* _Right
+// @field _Tree_node +0x0C uint8_t field_0x0C
+// @field _Tree_node +0x39 uint8_t _Isnil
+void* fn_0059A1D0(void* self, void* ret, const void* key) {
+    using StrLessFn = bool (__cdecl*)(const void*, const void*);
+    auto str_less = [](const void* a, const void* b) -> bool {
+        return reinterpret_cast<StrLessFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)))(a, b);
+    };
+
+    void* head = lift_field<void*>(self, 0x04);
+
+    // Walk from root; y tracks the last visited node, al the last comparison (key < node).
+    void* x = lift_field<void*>(head, 0x04);
+    void* y = head;
+    uint8_t al = 1;
+    while (lift_field<uint8_t>(x, 0xB9) == 0) {
+        y = x;
+        al = str_less(key, static_cast<const void*>(&lift_field<const uint8_t>(x, 0x0C))) ? 1 : 0;
+        x = al ? lift_field<void*>(x, 0x00) : lift_field<void*>(x, 0x08);
+    }
+
+    // Iterator {tree, node} starts at (self, y).
+    struct TreeIter {
+        void* tree;
+        void* node;
+    };
+    TreeIter it{self, y};
+    uint8_t slot[12] = {};
+
+    if (al != 0) {
+        if (y == lift_field<void*>(head, 0x00)) {
+            // Leftmost: insert directly as left child of y.
+            void* r = ext_005992E0(self, slot, 1, y, key);
+            lift_field<void*>(ret, 0x00) = lift_field<void*>(r, 0x00);
+            lift_field<void*>(ret, 0x04) = lift_field<void*>(r, 0x04);
+            lift_field<uint8_t>(ret, 0x08) = 1;
+            return ret;
+        }
+        ext_00594330(&it);
+    }
+
+    // Predecessor (or y itself) must be strictly less than key to insert; otherwise it's a duplicate.
+    if (!str_less(static_cast<const void*>(&lift_field<const uint8_t>(it.node, 0x0C)), key)) {
+        lift_field<void*>(ret, 0x00) = it.tree;
+        lift_field<void*>(ret, 0x04) = it.node;
+        lift_field<uint8_t>(ret, 0x08) = 0;
+        return ret;
+    }
+
+    void* r = ext_005992E0(self, slot, al, y, key);
+    lift_field<void*>(ret, 0x00) = lift_field<void*>(r, 0x00);
+    lift_field<void*>(ret, 0x04) = lift_field<void*>(r, 0x04);
+    lift_field<uint8_t>(ret, 0x08) = 1;
+    return ret;
+}
+} // namespace lift_006232B0
+} // namespace lift_0059A1D0
+
+// [0x0059B400] sub_0059B400 (161 bytes)
+namespace lift_0059B400 {
+// @name sub_0059B400
+// @summary Auto-lifted identical-shape clone of 0x0041E160 (SortedVector::insertUniqueOrThrow).
+namespace lift_0041E160 {
+// Known callee 0x0041D980: GetStaticObject_0041D980 (cdecl, no args, returns object address)
+extern void* ext_005947B0();
+// Known callee 0x0041DFC0: SortedVector::insertUnique (__thiscall(self, const uint32_t* val) -> bool)
+extern bool __thiscall ext_0041DFC0(void* self, const uint32_t* val);
+// Known callee 0x00664C30: auto-lifted clone of forwardMakeBoolString (cdecl(out_str, flag) -> void*)
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Known callee 0x004142E0: __thiscall(this, a, b), two stack args (order: arg1 = D980 result, arg2 = 664C30 result)
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0041E160 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name SortedVector::insertUniqueOrThrow
+// @class SortedVector
+// @summary Inserts *a into the sorted vector if absent (returns true); otherwise returns false, or when flag is set builds a message from *a and throws.
+bool __thiscall fn_0059B400(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag) {
+    // Local copy of *a used as the insertion key.
+    uint32_t key = *a;
+    if (ext_0041DFC0(self, &key)) {
+        return true;
+    }
+
+    // Original asm reads *b unconditionally and stores it in a stack slot; the value is not otherwise used.
+    (void)*b;
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *a, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *a);
+    void* singleton = ext_005947B0();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0041E160);
+    return false;
+}
+} // namespace lift_0041E160
+} // namespace lift_0059B400
