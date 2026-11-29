@@ -8,6 +8,8 @@
 // Recovered field layout for List:
 namespace lifted_layout {
 struct List_Fields {
+    // +0x4   void*                    head  (evidence: 0x0049E4E0)
+    // +0x8   int                      size  (evidence: 0x0049E4E0)
     // +0xC   uint32_t                 head  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    head  (evidence: 0x007CC930) // CONFLICT: multiple definitions at +0xC
     // +0x1C  int32_t                  count  (evidence: 0x007C8490, 0x007CAF70, 0x007CC930)

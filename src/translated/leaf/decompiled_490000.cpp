@@ -3776,3 +3776,33 @@ void fn_004909E0(void* self, uint32_t n, void* value) {
                  reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end)));
 }
 } // namespace lift_004909E0
+
+// [0x0049E4E0]
+namespace lift_0049E4E0 {
+extern void ext_00499BA0(void* node_payload);
+extern void ext_006A5C5C(void* p);
+extern void (*mem_00925134)(void);
+
+// @name List::erase
+// @class List
+// @summary Unlinks and frees a list node (checked-iterator erase), returning iterator {container, next}.
+// @field List +0x04 void* head
+// @field List +0x08 int size
+extern void** __fastcall fn_0049E4E0(char* self, void* /*edx*/, void** out, void** container, void** node)
+{
+    if (!container) mem_00925134();
+    if (node == reinterpret_cast<void**>(container[1])) mem_00925134();
+    void** next = reinterpret_cast<void**>(node[0]);
+    if (node != *reinterpret_cast<void***>(self + 4)) {
+        void** prev = reinterpret_cast<void**>(node[1]);
+        prev[0] = next;
+        next[1] = prev;
+        ext_00499BA0(node + 2);
+        ext_006A5C5C(node);
+        *reinterpret_cast<int*>(self + 8) -= 1;
+    }
+    out[0] = container;
+    out[1] = next;
+    return out;
+}
+} // namespace lift_0049E4E0
