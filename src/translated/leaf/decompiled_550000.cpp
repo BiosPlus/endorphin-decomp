@@ -3775,3 +3775,56 @@ void fn_0055AF20(void* arg_str) {
     str_dtor(arg);
 }
 } // namespace lift_0055AF20
+
+// [0x0055B020] sub_0055B020 (244 bytes)
+namespace lift_0055B020 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uintptr_t flag);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10 (Copies the std::string arg1 and inserts it into the sorted vector; if it is a duplicate and arg3 is set, throws an exception built from the key at *arg2 and the global string.)
+extern bool ext_0043AA10(void* self, const void* arg1, const void* arg2, bool arg3);
+extern void ext_0043A910(void* self, const void* arg1, const void* arg2, bool arg3);
+
+// std::string (MSVCP80) import slots, read through the IAT slot (see memory note).
+extern void* mem_00924FEC; // std::string::empty() const (thiscall)
+extern void* mem_00924FDC; // std::string::operator=(const std::string&) (thiscall)
+extern void* mem_00924FF4; // std::string::~string() (thiscall)
+
+// @name registerKeyInTwoSortedSets_0055B020
+// @summary Ensures the key string is non-empty (defaulting it to a built name), inserts it into two sorted sets on the singleton, and optionally logs the type name; the key is consumed (destroyed) before return.
+// Note: the key argument is a by-value std::string passed on the stack; the callee destroys it, as the asm does.
+void fn_0055B020(void* key, uint8_t flag) {
+    using EmptyFn  = bool (*)(void*);
+    using AssignFn = void* (*)(void*, const void*);
+    using DtorFn   = void (*)(void*);
+
+    alignas(4) unsigned char s0[0x1c];
+    alignas(4) unsigned char s1[0x1c];
+
+    ext_0066AD10(s0, uintptr_t{0x00A8538C});
+
+    if ((*reinterpret_cast<EmptyFn*>(&mem_00924FEC))(key)) {
+        (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(key, s0);
+    }
+
+    if (flag != 0) {
+        void* typeName = ext_00430F30(s1);
+        ext_006790C0(ext_006798D0(typeName, s0));
+        (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(s1);
+    }
+
+    unsigned char* singleton = static_cast<unsigned char*>(ext_0043AB10());
+    const void* keyPtr = reinterpret_cast<const void*>(uintptr_t{0x0055A500});
+
+    ext_0043AA10(singleton + 0x04, key, &keyPtr, true);
+    ext_0043A910(singleton + 0x14, key, s0, true);
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(s0);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(key);
+}
+} // namespace lift_0055B020
