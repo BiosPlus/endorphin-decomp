@@ -3235,3 +3235,24 @@ void fn_006C9340(void* self, int64_t* p, int64_t* q) {
     ext_006E5150(p, q);
 }
 } // namespace lift_006C9340
+
+// [0x006C3420] sub_006C3420 (48 bytes)
+namespace lift_006C3420 {
+// Known callee 0x006C78B0: sub_006C78B0 (Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).)
+extern void __thiscall ext_006C78B0(void* self, uint8_t value);
+// Known callee 0x00714990: Unknown::SetByteAndForwardIfChild (Stores the byte argument at +0xDD and forwards it to the child at +0xD8 via ext_006C78B0 when that child pointer is non-null.)
+extern void __thiscall ext_00714990(void* self, uint8_t value);
+
+// @name Unknown::forwardByteToChild_006C3420
+// @class Unknown
+// @summary Forwards a byte to the child at +0x4C8 via SetByteAndForwardIfChild; if no child exists, sets the byte directly on self.
+// @field Unknown +0x4C8 void* field_0x4C8
+void fn_006C3420(void* self, uint8_t value) {
+    void* child = lift_field<void*>(self, 0x4C8);
+    if (child != nullptr) {
+        ext_00714990(child, value);
+    } else {
+        ext_006C78B0(self, value);
+    }
+}
+} // namespace lift_006C3420
