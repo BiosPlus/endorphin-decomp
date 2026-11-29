@@ -1844,6 +1844,7 @@ struct Unknown_Fields {
     // +0xC4  uint8_t                  field_0xC4  (evidence: 0x0052FB80) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  EntryTable               field_0xc4  (evidence: 0x00763E40) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 field_0xc4  (evidence: 0x0051DDB0) // CONFLICT: multiple definitions at +0xC4
+    // +0xC4  void*                    list_0xC4  (evidence: 0x004A02D0) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 list_head_sentinel  (evidence: 0x0049F0C0) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint8_t                  subobj_0xC4  (evidence: 0x007554F0) // CONFLICT: multiple definitions at +0xC4
     // +0xC8  uint32_t                 elementsPtr  (evidence: 0x006DC510) // CONFLICT: multiple definitions at +0xC8
@@ -1857,6 +1858,7 @@ struct Unknown_Fields {
     // +0xC8  void*                    field_0xc8  (evidence: 0x00455410) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  BYTE                     flag  (evidence: 0x00441C10, 0x00447E30) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  void**                   items  (evidence: 0x006DC560) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  void*                    listHead  (evidence: 0x004A02D0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  void*                    list_end  (evidence: 0x0049F0C0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  void*                    obj  (evidence: 0x00448810, 0x006B6600) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  DWORD                    selectionBuffer  (evidence: 0x00441C10, 0x00448420) // CONFLICT: multiple definitions at +0xC8
