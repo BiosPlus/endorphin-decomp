@@ -9,5 +9,7 @@
 namespace lifted_layout {
 struct UnknownSubobject_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x005E09B0, 0x00609730)
+    // +0xC0  int32_t                  field_0xC0  (evidence: 0x00710470)
+    // +0xD0  void**                   field_0xD0  (evidence: 0x00710470)
 };
 } // namespace lifted_layout
