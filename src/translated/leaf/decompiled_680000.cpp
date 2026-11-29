@@ -3529,3 +3529,58 @@ void* fn_00686030(void* self, void* out, const void* key) {
 }
 } // namespace lift_0057CB50
 } // namespace lift_00686030
+
+// [0x00686C20] sub_00686C20 (168 bytes)
+namespace lift_00686C20 {
+// @name sub_00686C20
+// @summary Auto-lifted identical-shape clone of 0x00581F60 (Unknown::findAndMaybeInsert_00581F60).
+namespace lift_00581F60 {
+extern void* ext_00685260(uint32_t first, uint32_t last, int32_t* key, uint32_t extra, uint32_t zero);
+extern void ext_00686B60(void* self, uint32_t* out);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot).
+extern void (*mem_00925134)();
+
+// @name Unknown::findAndMaybeInsert_00581F60
+// @class Unknown
+// @summary Range-search the object's [+4,+8) window for *key via sub_0057BE60; if the result is the end or *key < *result, call sub_00581B40 and return true, else false.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+bool fn_00686C20(void* self, int32_t* key) {
+    // CRT debug checks: first <= last, and the pointer-window guards.
+    if (!(lift_field<uint32_t>(self, 0x04) <= lift_field<uint32_t>(self, 0x08))) {
+        mem_00925134();
+    }
+
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t extra = 0;
+
+    void* found = ext_00685260(first, last, key, extra, 0);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    if (!(lift_field<uint32_t>(self, 0x04) <= end)) {
+        mem_00925134();
+    }
+    if (self == nullptr) {
+        mem_00925134();
+    }
+
+    uint32_t* result = static_cast<uint32_t*>(found);
+    bool needInsert = (reinterpret_cast<uintptr_t>(result) == end);
+    if (!needInsert) {
+        if (self == nullptr) {
+            mem_00925134();
+        }
+        if (!(reinterpret_cast<uintptr_t>(result) < end)) {
+            mem_00925134();
+        }
+        needInsert = (*key < static_cast<int32_t>(*result));
+    }
+    if (needInsert) {
+        uint32_t out = 0;
+        ext_00686B60(self, &out);
+        return true;
+    }
+    return false;
+}
+} // namespace lift_00581F60
+} // namespace lift_00686C20
