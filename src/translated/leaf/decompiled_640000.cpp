@@ -3032,3 +3032,55 @@ void fn_00641150(void* self, void* ret, uint8_t off, void* where, const uint8_t*
     out[1] = node;
 }
 } // namespace lift_00641150
+
+// [0x00647040] Unknown::SubmitNameUnique_00647040 (211 bytes)
+namespace lift_00647040 {
+// Known callee 0x004276B0: StdStringCopyConstruct (copy-constructs a std::string at dst from src; returns dst.)
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (inserts a std::string into the sorted vector unless an equal element exists; returns true if inserted.)
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x00645B50: GetOnceInitString_00645B50 (thread-unsafe one-time initializer for a static string global; returns its address.)
+extern void* ext_00645B50();
+// Known callee 0x004142E0: sub_004142E0 (raw, 302B; constructs the exception object at the `this` slot from two stack arguments.)
+extern void ext_004142E0(void* self, const void* msg, const void* dst);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException; takes object and type info.)
+extern void ext_006A6DD2(void* obj, const void* type_info);
+
+// Import slots and rdata referenced by the original.
+extern void* mem_00924FE0;   // IAT slot: MSVCP80 basic_string copy constructor
+extern void* mem_00924FF4;   // IAT slot: MSVCP80 basic_string destructor
+extern char mem_009D1278;    // RTTI type descriptor passed to the throw
+
+// @name Unknown::SubmitNameUnique_00647040
+// @class Unknown
+// @summary Inserts a copy of name into the sorted unique vector at self; returns true if inserted, otherwise throws when flag is set and returns false.
+bool fn_00647040(void* self, const void* name, const uint32_t* pval, bool flag) {
+    // Stack frame of the original; offsets match the disassembly (esp-relative).
+    alignas(8) uint8_t frame[0x80] = {};
+
+    uint8_t* const value = frame + 0x28;      // value record passed to the insert
+    uint8_t* const value_str = frame + 0x2C;  // string copy-constructed from name
+
+    reinterpret_cast<void (*)(void*, const void*)>(mem_00924FE0)(value_str, name);
+
+    // Word at value+0x1C (esp+0x44) comes from *pval.
+    lift_field<uint32_t>(frame, 0x44) = *pval;
+
+    bool inserted = ext_005CD120(self, value);
+
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(value);
+
+    if (inserted) {
+        return true;
+    }
+    if (!flag) {
+        return false;
+    }
+
+    ext_004276B0(frame + 0x0C, name);
+    const void* msg = ext_00645B50();
+    ext_004142E0(frame + 0x50, msg, frame + 0x0C);
+    ext_006A6DD2(frame + 0x4C, &mem_009D1278);
+    return false;
+}
+} // namespace lift_00647040
