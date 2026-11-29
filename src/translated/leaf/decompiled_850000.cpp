@@ -2348,3 +2348,54 @@ uint32_t fn_0085F270(const char* str, const char** endptr, uint32_t mode) {
     return result;
 }
 } // namespace lift_0085F270
+
+// [0x0085F1F0] sub_0085F1F0 (128 bytes)
+namespace lift_0085F1F0 {
+// Known callee 0x0085E690: ToUpperAscii (Converts an ASCII lowercase letter (a-z) to uppercase; other values are returned unchanged. Result is in AL.)
+uint8_t ext_0085E690(uint8_t ch);
+// Known callee 0x0085F270: ParseUInt32 (Parses an unsigned 32-bit integer from a decimal or 0x-prefixed hexadecimal string.)
+uint32_t ext_0085F270(const char* str, const char** endptr, uint32_t mode);
+
+// @name ParseUInt32Radix16OrGeneric
+// @summary Parses str as hex digits when mode == 0x10 (stops at the first non-hex char, sets *endptr if non-null); otherwise delegates to ParseUInt32.
+uint32_t fn_0085F1F0(const char* str, const char** endptr, uint32_t mode) {
+    if (mode != 0x10) {
+        return ext_0085F270(str, endptr, mode);
+    }
+
+    uint32_t value = 0;
+    const char* p = str;
+
+    if (*p != '\0') {
+        for (;;) {
+            uint8_t ch = ext_0085E690(static_cast<uint8_t>(*p));
+            if (ch < '0' || ch > 'F') {
+                break;
+            }
+            if (ch > '9' && ch < 'A') {
+                break;
+            }
+
+            uint32_t digit = static_cast<uint32_t>(ch) - '0';
+            if (digit > 9) {
+                digit -= 7;
+            }
+
+            if (value & 0xF0000000u) {
+                break;
+            }
+            value = (value << 4) | digit;
+
+            ++p;
+            if (*p == '\0') {
+                break;
+            }
+        }
+    }
+
+    if (endptr != nullptr) {
+        *endptr = p;
+    }
+    return value;
+}
+} // namespace lift_0085F1F0
