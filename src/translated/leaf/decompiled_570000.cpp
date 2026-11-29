@@ -3513,3 +3513,163 @@ void fn_0057B050(void* self, uint32_t* ret, uint32_t where_cont, uint32_t where_
     ret[1] = result;
 }
 } // namespace lift_0057B050
+
+// [0x00576B50] sub_00576B50 (508 bytes)
+namespace lift_00576B50 {
+// Known callee 0x005554B0: Record_CreateFromParts (Allocates a 0x30-byte Record (returns null on allocation failure) and fills a0/a1/a2, a copy of the std::string at src, the float at src+0x1C, and the flag byte; on exception during the string copy, frees the record and rethrows.)
+extern void* __stdcall ext_005554B0(void* a0, void* a1, void* a2, const void* src, BYTE flag);
+// Known callee 0x00476EC0: sub_00476EC0 (78B) - left rotation of a tree node (this in ECX, node pushed).
+extern void __thiscall ext_00476EC0(void* self, void* node);
+// Known callee 0x006244E0: sub_006244E0 (82B) - right rotation of a tree node (this in ECX, node pushed).
+extern void __thiscall ext_006244E0(void* self, void* node);
+// Known callee 0x00570380: readUntilNewline (Reads one char at a time from the istream until '\n' is consumed (returns true) or the stream fails (returns false).)
+extern bool __stdcall ext_00570380(void* stream);
+// Known callee 0x00570700: readSectionUntilMarker (Reads lines from stream into this+0x46c, skipping '#' comment lines via ext_00570380, until a line equals marker; returns false on stream failure.)
+extern bool __thiscall ext_00570700(void* self, void* marker, void* stream);
+extern void __thiscall ext_00570BB0(void* self);
+// Known callee 0x00665010: StringBeginEndDispatch (Takes begin() and end() iterators of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, and returns self.)
+extern void* __thiscall ext_00665010(void* self);
+
+// .rdata / IAT references from the original asm. The portable body throws std::length_error
+// directly and uses no IAT calls, so these are only address-taken (no runtime effect).
+extern int mem_00924FC0;
+extern int mem_00924FC8;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009250DC;
+extern int mem_009250EC;
+extern int mem_009251C4;
+extern int mem_00A9F608;
+
+// Red-black tree node layout (MSVC _Tree_node): +0x00 left, +0x04 parent, +0x08 right, +0x2C color (0 = red, 1 = black), +0x2D isnil.
+namespace {
+
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+
+inline void*& nodeLeft(void* n)   { return lift_field<void*>(n, 0x00); }
+inline void*& nodeParent(void* n) { return lift_field<void*>(n, 0x04); }
+inline void*& nodeRight(void* n)  { return lift_field<void*>(n, 0x08); }
+inline uint8_t& nodeColor(void* n) { return lift_field<uint8_t>(n, 0x2C); }
+inline uint8_t& nodeIsNil(void* n) { return lift_field<uint8_t>(n, 0x2D); }
+
+// Tree container: +0x04 head sentinel, +0x08 element count.
+inline void*& treeHead(void* t)  { return lift_field<void*>(t, 0x04); }
+inline uint32_t& treeSize(void* t) { return lift_field<uint32_t>(t, 0x08); }
+
+// Inline left rotation of `x` (its right child becomes the subtree root).
+void rotateLeftInline(void* self, void* x) {
+    void* y = nodeRight(x);
+    nodeRight(x) = nodeLeft(y);
+    if (!nodeIsNil(nodeLeft(y)))
+        nodeParent(nodeLeft(y)) = x;
+    nodeParent(y) = nodeParent(x);
+    void* head = treeHead(self);
+    if (x == nodeParent(head)) {
+        nodeParent(head) = y;
+    } else if (x == nodeLeft(nodeParent(x))) {
+        nodeLeft(nodeParent(x)) = y;
+    } else {
+        nodeRight(nodeParent(x)) = y;
+    }
+    nodeLeft(y) = x;
+    nodeParent(x) = y;
+}
+
+} // namespace
+
+// @name Unknown::InsertNodeAtHint_00576B50
+// @class Unknown
+// @summary Inserts a new Record (std::string key + float + flag) into a red-black tree at position `where` (left or right child per addLeft), rebalances, and returns the iterator {tree, node} via the hidden out pointer.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x2C uint8_t color
+// @field TreeNode +0x2D uint8_t isNil
+void fn_00576B50(void* self, void* out, bool addLeft, void* where, const void* value) {
+    // Metadata-only references (see comment above the mem_ block); no runtime effect.
+    (void)&ext_00570380;
+    (void)&ext_00570700;
+    (void)&ext_00570BB0;
+    (void)&ext_00665010;
+    (void)&mem_00924FC0; (void)&mem_00924FC8; (void)&mem_00924FDC; (void)&mem_00924FE0;
+    (void)&mem_00924FE4; (void)&mem_00924FF4; (void)&mem_009250DC; (void)&mem_009250EC;
+    (void)&mem_009251C4; (void)&mem_00A9F608;
+
+    if (treeSize(self) >= 0x7FFFFFEu)
+        throw std::length_error("map/set<T> too long");
+
+    void* head = treeHead(self);
+    void* x = ext_005554B0(head, where, head, value, 0);
+
+    treeSize(self) += 1;
+
+    if (where == head) {
+        // Empty-tree case: the new node becomes root, leftmost and rightmost.
+        nodeParent(head) = x;
+        nodeLeft(head) = x;
+        nodeRight(head) = x;
+    } else if (addLeft) {
+        nodeLeft(where) = x;
+        if (where == nodeLeft(head))
+            nodeLeft(head) = x;
+    } else {
+        nodeRight(where) = x;
+        if (where == nodeRight(head))
+            nodeRight(head) = x;
+    }
+
+    // Red-black insert fixup. The new node's color is set to red by the Record flag.
+    void* z = x;
+    while (nodeColor(nodeParent(z)) == kRed) {
+        void* p = nodeParent(z);
+        void* g = nodeParent(p);
+        if (p == nodeLeft(g)) {
+            void* uncle = nodeRight(g);
+            if (nodeColor(uncle) == kRed) {
+                nodeColor(p) = kBlack;
+                nodeColor(uncle) = kBlack;
+                nodeColor(g) = kRed;
+                z = g;
+                continue;
+            }
+            if (z == nodeRight(p)) {
+                ext_00476EC0(self, p);
+                z = p;
+            }
+            void* pp = nodeParent(z);
+            nodeColor(pp) = kBlack;
+            void* gg = nodeParent(pp);
+            nodeColor(gg) = kRed;
+            ext_006244E0(self, gg);
+        } else {
+            void* uncle = nodeLeft(g);
+            if (nodeColor(uncle) == kRed) {
+                nodeColor(p) = kBlack;
+                nodeColor(uncle) = kBlack;
+                nodeColor(g) = kRed;
+                z = g;
+                continue;
+            }
+            if (z == nodeLeft(p)) {
+                ext_006244E0(self, p);
+                z = p;
+            }
+            void* pp = nodeParent(z);
+            nodeColor(pp) = kBlack;
+            void* gg = nodeParent(pp);
+            nodeColor(gg) = kRed;
+            rotateLeftInline(self, gg);
+        }
+    }
+
+    nodeColor(nodeParent(head)) = kBlack;
+
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<void*>(out, 0x04) = x;
+}
+} // namespace lift_00576B50
