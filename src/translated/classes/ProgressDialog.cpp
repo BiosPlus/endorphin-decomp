@@ -72,3 +72,68 @@ void __thiscall fn_004481A0(void* pThis, uint32_t delta, void* text) {
     send_message(hwnd, 0x402, new_pos, 0);
 }
 } // namespace lift_004481A0
+
+// [0x004480A0] ProgressDialog::vfunc_84 (203 bytes)
+namespace lift_004480A0 {
+// Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
+extern void ext_006A5FC8();
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+// Returns a pointer to the application object; its +0x8 dword is the module instance handle.
+extern void* ext_006A5EDE();
+extern int mem_0092565C;  // IAT slot: USER32!LoadIconA
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+extern int mem_00924FE4;  // IAT slot: MSVCP80 std::string(const char*) ctor
+extern int mem_00924FF4;  // IAT slot: MSVCP80 std::string dtor
+extern const char lit_928b5d[];  // .rdata string literal at 0x00928B5D
+
+using LoadIconFn = void*(__stdcall*)(void* hInstance, const char* name);
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using ThiscallVoidIntFn = void(__thiscall*)(void* self, int arg);
+using ThiscallVoidPtrFn = void(__thiscall*)(void* self, void* arg);
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name ProgressDialog::vfunc_84
+// @class ProgressDialog
+// @summary Sets the big (0xFC) and small (0xFD) window icons via WM_SETICON, calls progress-client vfuncs 1 and 3, returns 1.
+// @field ProgressDialog +0x20 void* hwnd
+// @field ProgressDialog +0x74 void** progressClientVtbl
+int fn_004480A0(void* self) {
+    ext_006A5FC8();
+
+    // Big icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFC))
+    void* app = ext_006A5EDE();
+    void* hInst = lift_field<void*>(app, 0x8);
+    auto loadIcon = reinterpret_cast<LoadIconFn>(static_cast<uintptr_t>(mem_0092565C));
+    void* bigIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFC)));
+
+    // Small icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFD))
+    app = ext_006A5EDE();
+    hInst = lift_field<void*>(app, 0x8);
+    void* smallIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFD)));
+
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    void* hwnd = lift_field<void*>(self, 0x20);
+    constexpr unsigned kWmSetIcon = 0x0080;
+    constexpr uintptr_t kIconBig = 1;
+    constexpr uintptr_t kIconSmall = 0;
+    sendMessage(hwnd, kWmSetIcon, kIconBig, reinterpret_cast<intptr_t>(bigIcon));
+    sendMessage(hwnd, kWmSetIcon, kIconSmall, reinterpret_cast<intptr_t>(smallIcon));
+
+    // Embedded NMFileIOProgressClient subobject at this+0x74.
+    void* client = static_cast<uint8_t*>(self) + 0x74;
+    void** clientVtbl = lift_field<void**>(self, 0x74);
+    reinterpret_cast<ThiscallVoidIntFn>(clientVtbl[1])(client, 0);
+
+    // std::string tmp(lit_928b5d); client->vfunc_3(tmp); tmp.~basic_string();
+    // MSVC 2005 std::string is 0x1C bytes; kept as raw storage to match the IAT calls.
+    alignas(8) uint8_t strBuf[0x1C];
+    auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    stringCtor(strBuf, lit_928b5d);
+    reinterpret_cast<ThiscallVoidPtrFn>(clientVtbl[3])(client, strBuf);
+    auto stringDtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    stringDtor(strBuf);
+
+    return 1;
+}
+} // namespace lift_004480A0
