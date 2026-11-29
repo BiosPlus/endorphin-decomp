@@ -7518,3 +7518,38 @@ void* sub_00620350(void* self, void* src)
     return self;
 }
 } // namespace lift_00620350
+
+// [0x006200A0] sub_006200A0 (116 bytes)
+namespace lift_006200A0 {
+// Known callee 0x005B1870: Geometry::~Geometry (Destructor: sets the Geometry vptr, destroys the embedded std::string at +0x28, deletes the object at +0x0C through its virtual deleting destructor (slot 0) if non-null, then runs the base-class teardown ext_0065F440.)
+extern void __fastcall ext_005B1870(void* self);
+// Known callee 0x00401D20: Object::~Object_scalar (Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.)
+extern void __fastcall ext_00401D20(void* self);
+
+// Vtable addresses written by this destructor body.
+extern int mem_0095AC64;
+extern int mem_0095AC1C;
+extern int mem_0095ABDC;
+extern int mem_0095AB8C;
+extern int mem_0095AB74;
+
+// @name Unknown::destructWithEmbeddedGeometry_006200A0
+// @class Unknown
+// @summary Destructor body: restores the vtable chain at +0x00..+0x0C and +0x150, destroys the embedded Geometry at +0x154, then runs the base Object destructor on self.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x150 void* field_0x150
+// @field Unknown +0x154 Geometry field_0x154
+extern void __fastcall fn_006200A0(void* self) {
+    lift_field<void*>(self, 0x00) = &mem_0095AC64;
+    lift_field<void*>(self, 0x04) = &mem_0095AC1C;
+    lift_field<void*>(self, 0x08) = &mem_0095ABDC;
+    lift_field<void*>(self, 0x0C) = &mem_0095AB8C;
+    lift_field<void*>(self, 0x150) = &mem_0095AB74;
+
+    ext_005B1870(static_cast<uint8_t*>(self) + 0x154);
+    ext_00401D20(self);
+}
+} // namespace lift_006200A0
