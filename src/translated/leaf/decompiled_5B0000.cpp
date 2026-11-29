@@ -2360,3 +2360,30 @@ void fn_005BF510(void* self, void** obj) {
 }
 } // namespace lift_005BF400
 } // namespace lift_005BF510
+
+// [0x005B4070]
+namespace lift_005B4070 {
+extern uint32_t ext_005B3E90(void* self, uint32_t arg);
+extern uint32_t ext_006404E0(void* self, uint32_t arg);
+extern uint8_t mem_00B53B30[];
+extern void (*mem_00925134)();
+
+// @name sub_005B4070
+// @summary Applies an op to each 0x30-byte element of a vector, returning a (possibly transformed) value; returns a default if empty
+// @field Vec +0x04 uint32_t begin
+// @field Vec +0x08 uint32_t end
+uint32_t sub_005B4070(uint32_t vec, uint32_t a2, uint32_t a3, uint32_t a4) {
+    uint32_t begin = *(uint32_t*)(vec + 4);
+    if (begin == 0) return (uint32_t)(uintptr_t)mem_00B53B30;
+    int32_t count = (int32_t)(*(uint32_t*)(vec + 8) - begin) / 0x30;
+    if (count == 0) return (uint32_t)(uintptr_t)mem_00B53B30;
+    if (begin > *(uint32_t*)(vec + 8)) mem_00925134();
+    uint32_t ebp = a3 ? ext_006404E0((void*)a2, a3) : a2;
+    uint32_t end = *(uint32_t*)(vec + 8);
+    for (uint32_t esi = *(uint32_t*)(vec + 4); esi != end; esi += 0x30) {
+        uint32_t arg = a4 ? ext_006404E0((void*)ebp, a4) : ebp;
+        ext_005B3E90((void*)esi, arg);
+    }
+    return ebp;
+}
+} // namespace lift_005B4070

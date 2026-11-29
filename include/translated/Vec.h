@@ -8,7 +8,9 @@
 // Recovered field layout for Vec:
 namespace lifted_layout {
 struct Vec_Fields {
-    // +0x4   void**                   first  (evidence: 0x004E8EA0)
-    // +0x8   void**                   last  (evidence: 0x004E8EA0)
+    // +0x4   uint32_t                 begin  (evidence: 0x005B4070) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   first  (evidence: 0x004E8EA0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x005B4070) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void**                   last  (evidence: 0x004E8EA0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout
