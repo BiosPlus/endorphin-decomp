@@ -364,6 +364,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 refCount  (evidence: 0x00666170) // CONFLICT: multiple definitions at +0x4
     // +0x4   Container                registry  (evidence: 0x0062FC30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  requestStopEnabled  (evidence: 0x00468630) // CONFLICT: multiple definitions at +0x4
+    // +0x4   SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>> searchMap  (evidence: 0x00678E10) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (accessed through the pointer loaded from self+0x04)  (evidence: 0x00810240) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    self_1  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x4

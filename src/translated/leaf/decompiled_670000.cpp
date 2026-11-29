@@ -4817,3 +4817,29 @@ void* fn_00675020(void* self, uint32_t a1) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
 }
 } // namespace lift_00675020
+
+// [0x00678E10] sub_00678E10 (43 bytes)
+namespace lift_00678E10 {
+// Known callee 0x00505D50: sub_00505D50 (Finds an element by key and returns a pointer to offset 0x1C of the element, or nullptr if not found.)
+extern void* __thiscall ext_00505D50(void* self, const void* key);
+// Known callee 0x00668D80: SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0 (Auto-lifted identical-shape clone of 0x0042E7B0 (SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::vfunc_0).)
+extern void* __thiscall ext_00668D80(void* self, const void* key);
+
+// @name LookupNestedValue_00678E10
+// @class Unknown
+// @summary Looks up arg1 in the SearchableMap at this+0x04, then looks up arg2 in the returned element and returns the DWORD at the found slot (0 if either lookup misses).
+// @field Unknown +0x04 SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>> searchMap
+DWORD __thiscall fn_00678E10(void* self, const void* arg1, const void* arg2, const void* arg3) {
+    (void)arg3;
+    void* searchMap = static_cast<char*>(self) + 0x4;
+    void* element = ext_00668D80(searchMap, arg1);
+    if (element == nullptr) {
+        return 0;
+    }
+    void* found = ext_00505D50(element, arg2);
+    if (found == nullptr) {
+        return 0;
+    }
+    return *static_cast<const DWORD*>(found);
+}
+} // namespace lift_00678E10
