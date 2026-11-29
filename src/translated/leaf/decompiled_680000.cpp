@@ -4089,3 +4089,24 @@ void fn_0068EBE0(void* arg0, uint8_t flag) {
     string_dtor(arg0);
 }
 } // namespace lift_0068EBE0
+
+// [0x006870D0] sub_006870D0 (44 bytes)
+namespace lift_006870D0 {
+// Known callee 0x005A2540: sub_005A2540 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
+extern void* ext_005A2540(void* self, void* out, void* arg_str);
+// MSVCP80 basic_string copy-constructor IAT slot: thiscall (this, const std::string& src)
+extern void* mem_00924FE0;
+
+// @name copyStringAndForward_006870D0
+// @summary Copy-constructs a temporary std::string from the first stack argument, forwards it with this+0x28 as receiver to ext_005A2540, and returns the second stack argument.
+// @field field_0x28 (this+0x28, passed as receiver only; not dereferenced here)
+void* fn_006870D0(void* self, const void* src, void* out) {
+    // Temporary MSVC std::string (0x1C bytes), copy-constructed from *src.
+    alignas(8) uint8_t tmp[0x1C];
+    using CopyCtorFn = void(__thiscall*)(void* self, const void* src);
+    (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(tmp, src);
+
+    ext_005A2540(static_cast<uint8_t*>(self) + 0x28, out, tmp);
+    return out;
+}
+} // namespace lift_006870D0
