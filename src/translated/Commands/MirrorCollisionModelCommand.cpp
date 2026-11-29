@@ -63,3 +63,68 @@ void __thiscall fn_005AC6E0(void* self) {
     lift_field<void*>(self, 0x10) = nullptr;
 }
 } // namespace lift_005AC6E0
+
+// [0x005ACB50] Commands::MirrorCollisionModelCommand::vfunc_1 (253 bytes)
+namespace lift_005ACB50 {
+// Known callee 0x00587180: sub_00587180 (140 bytes, unlifted). Called with (+0x14 object, +0x10 value).
+extern void ext_00587180(void* self, void* arg);
+// Known callee 0x005AC560: Commands::MirrorCommand::vfunc_1 (Calls vfunc+0xA0 on the target at +0x14 with (+0x10 value, &+0x18), then vfunc+0x8C on the target, then vfunc+0x8C on the child at +0x94 and tail-calls vfunc+0x8C on its +0x94 child.)
+extern void ext_005AC560(void* self);
+// Known callee 0x005AC9C0: sub_005AC9C0 (286 bytes, unlifted). Called with (+0x10 value, +0x18 value, &+0x20).
+extern void ext_005AC9C0(void* self, void* a, void* b, void* c);
+// Known callee 0x005BF400: Registrar::attach (Registers an object: stores its name in the member at +0x15c, sets its owner back-pointer to this, and adds it.)
+extern void ext_005BF400(void* self, void* obj);
+// Known callee 0x005CC390: SubObject::construct (Constructor: runs base init, installs vtable and string/callback pointers, then calls follow-up init with the argument.)
+extern void* ext_005CC390(void* self, void* arg);
+// Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
+extern void ext_00665810(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates 0x1a0 bytes, returns pointer or null.)
+extern void* ext_006A5C62(size_t size);
+
+// @name Commands::MirrorCollisionModelCommand::vfunc_1
+// @class Commands::MirrorCollisionModelCommand
+// @summary Returns early unless +0x14 and +0x18 are set; otherwise allocates a 0x1a0-byte object, constructs it from +0x18, swaps it into +0x1c (deleting the previous one), then registers it, runs the follow-up calls, and tears down a local helper.
+// @field Commands::MirrorCollisionModelCommand +0x10 void* field_0x10
+// @field Commands::MirrorCollisionModelCommand +0x14 void* field_0x14
+// @field Commands::MirrorCollisionModelCommand +0x18 void* field_0x18
+// @field Commands::MirrorCollisionModelCommand +0x1c void* field_0x1c
+// @field Commands::MirrorCollisionModelCommand +0x20 void* field_0x20
+void fn_005ACB50(void* self) {
+    if (lift_field<void*>(self, 0x14) == nullptr) return;
+    if (lift_field<void*>(self, 0x18) == nullptr) return;
+
+    // Stack frame holding the two local helper objects (original: [esp+0x0c] and [esp+0x18]).
+    alignas(8) uint8_t frame[0xb0] = {};
+    void* objA = frame + 0x0c;
+    void* objB = frame + 0x18;
+
+    void* mem = ext_006A5C62(0x1a0);
+    void* edi = nullptr;
+    if (mem != nullptr) {
+        edi = ext_005CC390(mem, lift_field<void*>(self, 0x18));
+    }
+
+    // Release the previous object at +0x1c (scalar deleting dtor, flag 1) if it changed.
+    void* old = lift_field<void*>(self, 0x1c);
+    if (edi != old && old != nullptr) {
+        void** vtbl = lift_field<void**>(old, 0);
+        using DeleteFn = void (*)(void* thisPtr, int flags);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old, 1);
+    }
+
+    lift_field<void*>(self, 0x1c) = edi;
+    lift_field<void*>(self, 0x10) = edi;
+    lift_field<void*>(self, 0x1c) = nullptr;
+
+    ext_005BF400(lift_field<void*>(self, 0x14), edi);
+    ext_00587180(lift_field<void*>(self, 0x14), lift_field<void*>(self, 0x10));
+
+    ext_005AC9C0(objB,
+                 lift_field<void*>(self, 0x10),
+                 lift_field<void*>(self, 0x18),
+                 static_cast<uint8_t*>(self) + 0x20);
+
+    ext_005AC560(objA);
+    ext_00665810(objA);
+}
+} // namespace lift_005ACB50
