@@ -3182,3 +3182,35 @@ uint32_t fn_00789C40(void* self, uint32_t key) {
 }
 } // namespace lift_00736C90
 } // namespace lift_00789C40
+
+// [0x007895F0] sub_007895F0 (48 bytes)
+namespace lift_007895F0 {
+// Metadata-only callees: the bytes never call these directly (only vtable calls),
+// so they are referenced by address only (no code emitted, no call made).
+extern void ext_0078BFD0();
+extern void ext_0078C230();
+
+// @name dispatchTwoArgsViaField08OrField14
+// @summary Forwards two stack arguments to a virtual slot (+0x1C) of self->+0x08 if non-null, else to a virtual slot (+0x30) of self->+0x14.
+// @field Unknown +0x08 void* child08
+// @field Unknown +0x14 void* child14
+
+// Calling convention: this in ecx, two stack args, callee-cleans (ret 8) == __thiscall.
+using VirtualTwoArgFn = void(__thiscall*)(void* self, void* a1, void* a2);
+
+void __thiscall fn_007895F0(void* self, void* a1, void* a2) {
+    (void)&ext_0078BFD0;
+    (void)&ext_0078C230;
+    void* child08 = lift_field<void*>(self, 0x08);
+    if (child08 != nullptr) {
+        void** vtbl = lift_field<void**>(child08, 0x00);
+        auto fn = reinterpret_cast<VirtualTwoArgFn>(lift_field<void*>(vtbl, 0x1C));
+        fn(child08, a1, a2);
+        return;
+    }
+    void* child14 = lift_field<void*>(self, 0x14);
+    void** vtbl = lift_field<void**>(child14, 0x00);
+    auto fn = reinterpret_cast<VirtualTwoArgFn>(lift_field<void*>(vtbl, 0x30));
+    fn(child14, a1, a2);
+}
+} // namespace lift_007895F0
