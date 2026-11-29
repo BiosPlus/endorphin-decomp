@@ -3524,3 +3524,25 @@ uint32_t fn_00428A40(void* self, void* key) {
     return *static_cast<uint32_t*>(entry);
 }
 } // namespace lift_00428A40
+
+// [0x00428FF0]
+namespace lift_00428FF0 {
+extern void* ext_00428AB0(void* self, void* src);
+extern void* mem_00924FE0;
+
+// @name NamedVectorEntry::copyConstruct
+// @class NamedVectorEntry
+// @summary Copy-constructs an object: copies a dword id, a vector of 36-byte elements, and a std::string.
+// @field NamedVectorEntry +0x00 u32 field_0x00
+// @field NamedVectorEntry +0x04 Vector_0x24 items
+// @field NamedVectorEntry +0x14 std::string name
+void* fn_00428FF0(void* self, void* src) {
+    char* d = (char*)self;
+    char* s = (char*)src;
+    *(unsigned*)d = *(unsigned*)s;
+    ext_00428AB0(d + 4, s + 4);
+    typedef void* (__thiscall *StrCopyFn)(void*, void*);
+    (*(StrCopyFn*)&mem_00924FE0)(d + 0x14, s + 0x14);
+    return self;
+}
+} // namespace lift_00428FF0
