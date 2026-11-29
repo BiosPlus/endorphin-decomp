@@ -3549,3 +3549,42 @@ void fn_005F4F70(void* self, const char* a1) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x04);
 }
 } // namespace lift_005F4F70
+
+// [0x005FFCB0] sub_005FFCB0 (114 bytes)
+namespace lift_005FFCB0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void __thiscall ext_00475960(void* self, void* strPtr, void** slotPtr, DWORD flag);
+// Known callee 0x005FD090: sub_005FD090 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* __thiscall ext_005FD090(void* self);
+// Import slot for MSVCP80 std::string(const char*) constructor (thiscall, one stack arg).
+extern int mem_00924FE4;
+// Import slot for MSVCP80 std::string destructor (thiscall, no stack args).
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005FFCB0
+// @class Unknown
+// @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the throw flag set; destroys the temporary afterwards.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_005FFCB0(void* self, const char* arg) {
+    // SEH frame setup/teardown (fs:[0] push/pop, unwind states) is omitted:
+    // it is compiler bookkeeping, not program semantics.
+
+    // Slot receiving ext_005FD090's return value; its address is passed to ext_00475960.
+    void* slot = ext_005FD090(self);
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from arg.
+    alignas(8) unsigned char tmpStr[0x1C];
+    using StrCtor = void (__thiscall*)(void* self, const char* s);
+    using StrDtor = void (__thiscall*)(void* self);
+    auto strCtor = reinterpret_cast<StrCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    strCtor(tmpStr, arg);
+
+    // ECX = *(DWORD*)self; stack: &tmpStr, &slot, 1.
+    void* thisObj = lift_field<void*>(self, 0x00);
+    ext_00475960(thisObj, tmpStr, &slot, 1);
+
+    strDtor(tmpStr);
+}
+} // namespace lift_005FFCB0
