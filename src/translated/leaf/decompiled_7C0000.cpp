@@ -2548,3 +2548,44 @@ void* fn_007C9C60(void* self) {
 }
 } // namespace lift_007C5D00
 } // namespace lift_007C9C60
+
+// [0x007CD780]
+namespace lift_007CD780 {
+extern double mem_0092C510;  // rdata double 2.0
+
+// @name Quaternion_ToMatrix3x3_007CD780
+// @summary Expands a 4-float quaternion (q0..q3) into a row-major 3x3 float matrix (9 floats) using 2*q products.
+// Register args on entry: eax = const float* src (4 floats), ecx = float* dst (9 floats).
+void fn_007CD780(float* dst, const float* src) {
+    const float a = src[0];
+    const float b = src[1];
+    const float c = src[2];
+    const float d = src[3];
+
+    const float ka = static_cast<float>(mem_0092C510 * a);  // 2a
+    const float kb = static_cast<float>(mem_0092C510 * b);  // 2b
+    const float kc = static_cast<float>(mem_0092C510 * c);  // 2c
+
+    const float a2 = a * a;
+    const float b2 = b * b;
+    const float c2 = c * c;
+    const float d2 = d * d;
+
+    const float ab2 = ka * b;  // 2ab
+    const float ac2 = ka * c;  // 2ac
+    const float ad2 = ka * d;  // 2ad
+    const float bc2 = kb * c;  // 2bc
+    const float bd2 = kb * d;  // 2bd
+    const float cd2 = kc * d;  // 2cd
+
+    dst[0] = a2 + b2 - c2 - d2;
+    dst[1] = bc2 + ad2;
+    dst[2] = bd2 - ac2;
+    dst[3] = bc2 - ad2;
+    dst[4] = a2 - b2 + c2 - d2;
+    dst[5] = ab2 + cd2;
+    dst[6] = ac2 + bd2;
+    dst[7] = cd2 - ab2;
+    dst[8] = a2 - b2 - c2 + d2;
+}
+} // namespace lift_007CD780
