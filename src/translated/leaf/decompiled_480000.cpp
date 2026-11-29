@@ -5051,3 +5051,33 @@ void __thiscall fn_0048DDA0(void* self, uint32_t arg1) {
 }
 } // namespace lift_005CF340
 } // namespace lift_0048DDA0
+
+// [0x004806E0] sub_004806E0 (31 bytes)
+namespace lift_004806E0 {
+// Known callee 0x004A57F0: descriptiveName_004A57F0 (storeArgToFields204And210) (Stores the single stack argument into two DWORD fields of self (+0x204 and +0x210); callee pops 4 bytes.)
+extern void ext_004A57F0(void* self, int edx_unused, DWORD value);
+// Listed by metadata but never called by these bytes; referenced by address only below.
+extern void ext_004898F0();
+extern void ext_0048D260();
+// RDATA string listed by metadata but not read by these bytes.
+extern int mem_00925134;
+
+// @name StoreArgToFieldsThenTailForward_004806E0
+// @class Unknown (owner class not identified)
+// @summary Copies the stack argument into fields +0x3E4 and +0x3F0 of this, then tail-jumps to 0x004A57F0 with this->+0x3B4 as the receiver and the argument as its stack value.
+// @field Unknown +0x3B4 void* field_0x3b4
+// @field Unknown +0x3E4 uint32_t field_0x3e4
+// @field Unknown +0x3F0 uint32_t field_0x3f0
+void fn_004806E0(void* self, DWORD value) {
+    // mov eax, [esp+4]; mov [ecx+0x3e4], eax; mov [ecx+0x3f0], eax
+    lift_field<DWORD>(self, 0x3E4) = value;
+    lift_field<DWORD>(self, 0x3F0) = value;
+    // mov ecx, [ecx+0x3b4]; mov [esp+4], eax; jmp 0x4a57f0
+    void* next = lift_field<void*>(self, 0x3B4);
+    ext_004A57F0(next, 0, value);
+    // Address-only references (no call, no read): satisfy metadata-listed symbols.
+    (void)&ext_004898F0;
+    (void)&ext_0048D260;
+    (void)&mem_00925134;
+}
+} // namespace lift_004806E0
