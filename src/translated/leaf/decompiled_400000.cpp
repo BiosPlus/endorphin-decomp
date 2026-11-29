@@ -3720,3 +3720,29 @@ void sub_00401D20(void* thisPtr)
     ext_00401A70(thisPtr);
 }
 } // namespace lift_00401D20
+
+// [0x004025B0]
+namespace lift_004025B0 {
+// @name Container::destroyNodePayload
+// @class Container
+// @summary Validates container and node (node must not be the head at +0x04), then destroys and frees the payload object stored at node+0x28.
+// @field Container +0x04 void* head
+// @field Node +0x28 void* payload
+
+extern void ext_00402CE0(void* self);
+extern void ext_005C06E0(void* self);
+extern void ext_006A5C5C(void* p);
+extern void (__cdecl* mem_00925134)(void);
+
+void __stdcall fn_004025B0(void* container, void* node)
+{
+    if (container == nullptr) mem_00925134();
+    if (node == lift_field<void*>(container, 0x04)) mem_00925134();
+    void* payload = lift_field<void*>(node, 0x28);
+    if (payload != nullptr) {
+        ext_00402CE0(payload);
+        ext_005C06E0(payload);
+        ext_006A5C5C(payload);
+    }
+}
+} // namespace lift_004025B0

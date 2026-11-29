@@ -64,6 +64,7 @@ struct Node_Fields {
     // +0x24  uintptr_t                children_vec  (evidence: 0x00567210)
     // +0x28  uint32_t                 field_0x28  (evidence: 0x005B8EA0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28  (evidence: 0x005AD0E0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    payload  (evidence: 0x004025B0) // CONFLICT: multiple definitions at +0x28
     // +0x29  uint8_t                  field_0x29  (evidence: 0x005AD0E0)
     // +0x34  uint8_t                  flags  (evidence: 0x006FAC10, 0x006FAD00)
     // +0x38  uint8_t                  color  (evidence: 0x00475E50, 0x004ADB20, 0x0056EE50, 0x005A0000, 0x005AD1F0) // CONFLICT: multiple definitions at +0x38
