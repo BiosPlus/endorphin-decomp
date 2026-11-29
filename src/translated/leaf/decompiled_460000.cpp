@@ -2941,3 +2941,23 @@ inserted:
     return ret;
 }
 } // namespace lift_0046AB70
+
+// [0x00468F90] sub_00468F90 (20 bytes)
+namespace lift_00468F90 {
+// Known callee 0x004AF4D0: sub_004AF4D0 (151B). Called with this = self->+0x2c, then two stack args (self->+0x60, arg).
+extern void ext_004AF4D0(uint32_t self, uint32_t a1, uint32_t a2);
+// Metadata lists 0x006A5C5C (IAT thunk to MFC80!ord_764), but the bytes never call it. Address-only reference below.
+extern void ext_006A5C5C();
+
+// @name Unknown::forwardFieldsToSub004AF4D0
+// @class Unknown
+// @summary Forwards the this-relative fields +0x2c (as this) and +0x60 plus its stack argument to sub_004AF4D0.
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x60 uint32_t field_0x60
+void fn_00468F90(void* self, uint32_t arg) {
+    const uint32_t thisForCallee = lift_field<uint32_t>(self, 0x2c);
+    const uint32_t firstStackArg = lift_field<uint32_t>(self, 0x60);
+    ext_004AF4D0(thisForCallee, firstStackArg, arg);
+    (void)&ext_006A5C5C; // Address-only reference to satisfy metadata; no runtime call.
+}
+} // namespace lift_00468F90
