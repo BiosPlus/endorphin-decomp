@@ -5140,3 +5140,71 @@ void* fn_00555A10(void* srcBegin, void* srcEnd, void* dstBegin) {
     return dst;
 }
 } // namespace lift_00555A10
+
+// [0x00559A50] sub_00559A50 (176 bytes)
+namespace lift_00559A50 {
+// Known callee 0x0057E4D0: ArrayCopyConstruct_0057E4D0 (Copy-constructs 0x38-byte elements from [src, srcEnd) into dst; on exception destroys already-built elements and rethrows. Returns one past the last element written.)
+extern void* ext_0057E4D0(const void* src, const void* srcEnd, void* dst);
+// Known callee 0x00687DC0: ArrayOf56::reserve (Zeroes the three 32-bit range fields, then allocates count 56-byte elements and stores [begin, begin, begin+56*count) into the object; returns false when count is 0.)
+extern bool __thiscall ext_00687DC0(void* self, uint32_t count);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (cdecl, no arguments).
+extern void* mem_00925134;
+
+// Metadata-only callees: listed for this function but never called by its bytes.
+// Referenced below via (void)&ext_X so no call is emitted.
+extern void ext_0055E490(void);
+extern void ext_0055F2C0(void);
+extern void ext_00594000(void);
+extern void ext_00661F70(void);
+extern void ext_00662120(void);
+
+// @name ArrayOf56::copyConstructFrom
+// @class ArrayOf56
+// @summary Reserves self for (src.end - src.begin)/56 elements (0 when src.begin is null); if that succeeds, copy-constructs [src.begin, src.end) into self's begin and stores the returned one-past-last pointer in self's end. Returns self.
+// @field ArrayOf56 +0x04 uint32_t rangeBegin
+// @field ArrayOf56 +0x08 uint32_t rangeEnd
+// @field <unknown owner> +0x04 uint32_t rangeBegin
+// @field <unknown owner> +0x08 uint32_t rangeEnd
+void* __thiscall fn_00559A50(void* self, const void* src) {
+    // Address-only references for metadata callees; no call is made.
+    (void)&ext_0055E490;
+    (void)&ext_0055F2C0;
+    (void)&ext_00594000;
+    (void)&ext_00661F70;
+    (void)&ext_00662120;
+
+    // Element count of the source range; 0 when the source begin pointer is null.
+    const uint32_t srcBegin = lift_field<uint32_t>(src, 0x04);
+    int32_t count = 0;
+    if (srcBegin != 0) {
+        const int32_t byteSpan = static_cast<int32_t>(lift_field<uint32_t>(src, 0x08) - srcBegin);
+        count = byteSpan / 56;
+    }
+
+    if (!ext_00687DC0(self, static_cast<uint32_t>(count))) {
+        return self;
+    }
+
+    // Range sanity checks (begin must not be past end). Failure calls the CRT
+    // invalid-parameter handler, which does not return normally.
+    if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+        (*reinterpret_cast<void(**)()>(&mem_00925134))();
+    }
+    if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+        (*reinterpret_cast<void(**)()>(&mem_00925134))();
+    }
+
+    auto toPtr = [](uint32_t v) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+
+    const uint32_t begin = lift_field<uint32_t>(src, 0x04);
+    const uint32_t end = lift_field<uint32_t>(src, 0x08);
+    void* dst = toPtr(lift_field<uint32_t>(self, 0x04));
+
+    void* newEnd = ext_0057E4D0(toPtr(begin), toPtr(end), dst);
+    lift_field<uint32_t>(self, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newEnd));
+
+    return self;
+}
+} // namespace lift_00559A50
