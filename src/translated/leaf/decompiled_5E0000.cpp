@@ -2370,3 +2370,45 @@ void __thiscall fn_005E2240(void* self, float y) {
     ext_005E1F70(self, v);
 }
 } // namespace lift_005E2240
+
+// [0x005E01F0]
+namespace lift_005E01F0 {
+// @name sub_005E01F0
+// @summary Destroys a container object by clearing its red-black tree payloads, erasing all nodes, freeing the sentinel head, and resetting the base vtable.
+// @field sub_005E01F0 +0x00 uintptr_t vtable
+// @field sub_005E01F0 +0x04 uint8_t tree
+// @field sub_005E01F0 +0x08 void* treeHead
+
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern uint8_t mem_00968e28;
+void __stdcall ext_005DFE30(TreeIter first, TreeIter last);
+TreeIter* __thiscall ext_005AEC70(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void __cdecl ext_006A5C5C(void* ptr);
+void __fastcall ext_0065F440(void* self);
+
+extern void __fastcall fn_005E01F0(void* self) {
+    lift_field<uintptr_t>(self, 0x0) = reinterpret_cast<uintptr_t>(&mem_00968e28);
+
+    void* tree = static_cast<uint8_t*>(self) + 0x4;
+    void* head = lift_field<void*>(self, 0x8);
+    void* firstNode = *static_cast<void**>(head);
+
+    ext_005DFE30(TreeIter{tree, firstNode}, TreeIter{tree, head});
+
+    head = lift_field<void*>(tree, 0x4);
+    firstNode = *static_cast<void**>(head);
+    TreeIter ret{};
+    ext_005AEC70(tree, &ret, tree, firstNode, tree, head);
+
+    ext_006A5C5C(lift_field<void*>(tree, 0x4));
+    lift_field<void*>(tree, 0x4) = nullptr;
+    lift_field<uint32_t>(tree, 0x8) = 0;
+
+    ext_0065F440(self);
+}
+} // namespace lift_005E01F0
