@@ -6502,3 +6502,38 @@ void fn_0050DFF0(void* self, const char* a1) {
     ext_00475960(lift_field<void*>(self, 0), tmp.bytes, &slot, true);
 }
 } // namespace lift_0050DFF0
+
+// [0x0050F4A0] sub_0050F4A0 (165 bytes)
+namespace lift_0050F4A0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (called here with ECX only; no stack argument is pushed in the original asm)
+extern void ext_0067A670();
+extern int mem_00AEBD58;
+extern int mem_00AEBD54;
+// MSVCP80 std::string ctor/dtor IAT slots (indirect calls in the original; metadata only here).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Owner::insertUniqueName_0050F4A0
+// @class Owner
+// @summary Lazily initializes a function-local static guard object, then inserts the string msg into the sorted vector owned by this, throwing on duplicate.
+// @field Owner +0x00 void* vector
+void fn_0050F4A0(void* self, const char* msg) {
+    // Function-local static guard (bit 0 of mem_00AEBD58).
+    if ((mem_00AEBD58 & 1) == 0) {
+        mem_00AEBD58 |= 1;
+        ext_0067A670();
+        *reinterpret_cast<unsigned int*>(&mem_00AEBD54) = 0x0095091Cu;
+    }
+
+    // Original constructs a temporary std::string from msg via MSVCP80 (IAT 0x924FE4)
+    // and destroys it via IAT 0x924FF4 after the insert; the portable lift passes msg
+    // directly as the string argument.
+    (void)&mem_00924FE4;
+    void* vec = *static_cast<void**>(self);
+    bool inserted = ext_00475960(vec, msg, &mem_00AEBD54, true);
+    (void)inserted;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_0050F4A0
