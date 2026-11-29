@@ -3694,3 +3694,27 @@ void __thiscall fn_005FFE30(void* self, const char* a1) {
     mem_00924FF4(str);
 }
 } // namespace lift_005FFE30
+
+// [0x005F05E0] sub_005F05E0 (52 bytes)
+namespace lift_005F05E0 {
+extern void ext_005EF450(void* self);
+
+// @name Unknown::initVtables_005F05E0
+// @class Unknown
+// @summary Stores six constant (vtable-like) pointers into the object and tail-calls sub_005EF450(this).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+void fn_005F05E0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0096BA3Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x0096B9F4u;
+    lift_field<uint32_t>(self, 0x08) = 0x0096B9B4u;
+    lift_field<uint32_t>(self, 0x0C) = 0x0096B964u;
+    lift_field<uint32_t>(self, 0x150) = 0x0096B950u;
+    lift_field<uint32_t>(self, 0x154) = 0x0096B948u;
+    ext_005EF450(self);
+}
+} // namespace lift_005F05E0
