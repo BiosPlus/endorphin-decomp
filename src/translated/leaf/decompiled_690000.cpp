@@ -2506,3 +2506,16 @@ bool __thiscall fn_0069ABD0(void* self, const void* name, const void* src, uint8
     return false;
 }
 } // namespace lift_0069ABD0
+
+// [0x0069E810]
+namespace lift_0069E810 {
+extern void __cdecl ext_0069E750(void* dest, uint32_t count, const void* src);
+
+// @name UninitializedCopyN_0x50
+// @summary Fills count 0x50-byte elements at dest from src and returns the end pointer (dest + count*0x50).
+extern void* __stdcall sub_0069E810(void* dest, uint32_t count, const void* src)
+{
+    ext_0069E750(dest, count, src);
+    return static_cast<char*>(dest) + count * 0x50;
+}
+} // namespace lift_0069E810
