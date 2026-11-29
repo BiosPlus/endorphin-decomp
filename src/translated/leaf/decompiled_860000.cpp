@@ -1625,3 +1625,39 @@ extern uint32_t fn_0086FE40(void* stream, uint32_t* out_value) {
     return ext_0085BC20(stream) - start_pos;
 }
 } // namespace lift_0086FE40
+
+// [0x0086FEE0]
+namespace lift_0086FEE0 {
+uint32_t ext_0085BC20(void* self);
+uint32_t ext_00859DD0(void* self);
+
+// @name ReadTaggedVarInt
+// @summary Decodes a 3-bit-tagged variable-length integer from a byte stream into out_value and returns bytes consumed.
+extern uint32_t fn_0086FEE0(void* stream, uint32_t* out_value) {
+    uint32_t start_pos = ext_0085BC20(stream);
+    uint32_t byte_val = ext_00859DD0(stream);
+    if (byte_val == 0xFF00) {
+        return ext_0085BC20(stream) - start_pos;
+    }
+
+    uint8_t top_bits = static_cast<uint8_t>(byte_val) & 0xE0;
+    uint32_t value = byte_val & 0x1F;
+
+    if (value == 0x1F) {
+        value = 0;
+        for (;;) {
+            byte_val = ext_00859DD0(stream);
+            if (byte_val == 0xFF00) {
+                return ext_0085BC20(stream) - start_pos;
+            }
+            value = (value << 7) | (byte_val & 0x7F);
+            if ((byte_val & 0x80) == 0) {
+                break;
+            }
+        }
+    }
+
+    *out_value = (static_cast<uint32_t>(top_bits) << 24) | (value & 0x0FFFFFFFu);
+    return ext_0085BC20(stream) - start_pos;
+}
+} // namespace lift_0086FEE0
