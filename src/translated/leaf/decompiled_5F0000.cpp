@@ -3896,3 +3896,30 @@ void* fn_005F1240(void* src)
     return nullptr;
 }
 } // namespace lift_005F1240
+
+// [0x005F1530] sub_005F1530 (66 bytes)
+namespace lift_005F1530 {
+extern void* __fastcall ext_005EF180(void* self, int edx_unused, void* a1);
+
+// @name Object::initVtables
+// @class Object
+// @summary Runs the base initializer on a1, then stamps six vtable pointers into this and returns this.
+// @field Object +0x00 uint32_t vtbl0
+// @field Object +0x04 uint32_t vtbl1
+// @field Object +0x08 uint32_t vtbl2
+// @field Object +0x0C uint32_t vtbl3
+// @field Object +0x150 uint32_t vtbl4
+// @field Object +0x154 uint32_t vtbl5
+extern void* __fastcall fn_005F1530(void* self, int edx_unused, void* a1) {
+    ext_005EF180(self, 0, a1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00958674u;
+    lift_field<uint32_t>(self, 0x04) = 0x0095862Cu;
+    lift_field<uint32_t>(self, 0x08) = 0x009585ECu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095859Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x00958584u;
+    lift_field<uint32_t>(self, 0x154) = 0x0095857Cu;
+
+    return self;
+}
+} // namespace lift_005F1530
