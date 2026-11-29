@@ -3950,3 +3950,60 @@ void fn_0057FA30(void* self, uint32_t* out, uint32_t whereContainer, uint32_t wh
     out[1] = newPos;
 }
 } // namespace lift_0057FA30
+
+// [0x00578F10] sub_00578F10 (177 bytes)
+namespace lift_00578F10 {
+extern void ext_00578150(void* self, void* arg2, void* pos, int flag, void* arg4);
+extern int mem_00925134;
+
+// @name Vector160::insertAtPosition
+// @class Vector160
+// @summary Inserts into a vector of 160-byte elements at a position and returns an iterator {owner, ptr} via the out pointer.
+// @field Vector160 +0x04 void* first
+// @field Vector160 +0x08 void* last
+void* fn_00578F10(void* self, void* out, void* arg2, void* pos, void* arg4) {
+    constexpr int32_t kElemSize = 160;
+
+    // Helper for the MSVC _invalid_parameter_noinfo sites: the original aborts.
+    auto invalid_param = []() {
+        (void)&mem_00925134;
+        std::abort();
+    };
+
+    void* first = lift_field<void*>(self, 0x04);
+    void* last = lift_field<void*>(self, 0x08);
+    int32_t index = 0;
+
+    if (first != nullptr &&
+        (int32_t)((uintptr_t)last - (uintptr_t)first) / kElemSize != 0) {
+        if ((uintptr_t)first > (uintptr_t)last) {
+            invalid_param();
+        }
+        if (arg2 != self) {
+            invalid_param();
+        }
+        int32_t diff = (int32_t)((uintptr_t)pos - (uintptr_t)first);
+        index = diff / kElemSize;
+    }
+
+    ext_00578150(self, arg2, pos, 1, arg4);
+
+    first = lift_field<void*>(self, 0x04);
+    last = lift_field<void*>(self, 0x08);
+    if ((uintptr_t)first > (uintptr_t)last) {
+        invalid_param();
+    }
+
+    uint8_t* result = reinterpret_cast<uint8_t*>(first) + index * kElemSize;
+    if ((uintptr_t)result > (uintptr_t)last) {
+        invalid_param();
+    }
+    if ((uintptr_t)result < (uintptr_t)lift_field<void*>(self, 0x04)) {
+        invalid_param();
+    }
+
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<void*>(out, 0x04) = result;
+    return out;
+}
+} // namespace lift_00578F10
