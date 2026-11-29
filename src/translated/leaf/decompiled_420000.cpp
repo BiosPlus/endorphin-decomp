@@ -2802,3 +2802,46 @@ void __thiscall fn_00424520(void* self) {
     ext_006A5FDA(S + 0x2D4, 0);
 }
 } // namespace lift_00424520
+
+// [0x0042BE30] sub_0042BE30 (147 bytes)
+namespace lift_0042BE30 {
+// MFC80!ord_762 (operator new): called with allocation size, returns block or null.
+extern void* ext_006A5C62(size_t size);
+// MFC80!ord_764 (operator delete): frees block on constructor failure.
+extern void ext_006A5C5C(void* block);
+// MSVCR80!_CxxThrowException: rethrow idiom (null, null) from the cleanup path.
+extern void ext_006A6DD2(void* info, void* type);
+// sub_004291F0: constructor for the embedded subobject at +0x0C (ecx = this+0x0C, one stack arg).
+extern void ext_004291F0(void* self, DWORD arg);
+
+// @name Unknown::createAndInit_0042BE30
+// @class Unknown
+// @summary Allocates a 0x5C-byte object, stores three dwords, constructs the subobject at +0x0C with the fourth argument, stores a flag byte at +0x58 and clears +0x59; returns the object or null.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C BYTE field_0x0C
+// @field Unknown +0x58 BYTE field_0x58
+// @field Unknown +0x59 BYTE field_0x59
+void* fn_0042BE30(DWORD a, DWORD b, DWORD c, DWORD d, BYTE e) {
+    void* obj = ext_006A5C62(0x5C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+
+    try {
+        lift_field<DWORD>(obj, 0x00) = a;
+        lift_field<DWORD>(obj, 0x04) = b;
+        lift_field<DWORD>(obj, 0x08) = c;
+        ext_004291F0(static_cast<uint8_t*>(obj) + 0x0C, d);
+    } catch (...) {
+        // Cleanup funclet: free the partially constructed object, then rethrow.
+        ext_006A5C5C(obj);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    lift_field<BYTE>(obj, 0x58) = e;
+    lift_field<BYTE>(obj, 0x59) = 0;
+    return obj;
+}
+} // namespace lift_0042BE30
