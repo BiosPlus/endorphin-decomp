@@ -4001,3 +4001,26 @@ void fn_006BB900(void* self) {
     lift_field<int32_t>(impl2, 0x24) = -1;
 }
 } // namespace lift_006BB900
+
+// [0x006BB6B0]
+namespace lift_006BB6B0 {
+// @name Unknown::destroy_006BB6B0
+// @class Unknown
+// @summary Clears elements, destroys and frees the impl object at +0x00 if non-null, and nulls the pointer.
+// @field Unknown +0x00 void* impl
+
+
+extern void __fastcall ext_006BB900(void* self);
+extern void __fastcall ext_006BB6E0(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern void __fastcall fn_006BB6B0(void* self) {
+    ext_006BB900(self);
+    void* impl = lift_field<void*>(self, 0x00);
+    if (impl != nullptr) {
+        ext_006BB6E0(impl);
+        ext_006A5C5C(impl);
+    }
+    lift_field<void*>(self, 0x00) = nullptr;
+}
+} // namespace lift_006BB6B0
