@@ -3151,3 +3151,25 @@ void fn_006E5EC0(uint32_t a, uint32_t b, uint32_t c) {
     ext_006E5EE0(a, 0u, b, 1u, c);
 }
 } // namespace lift_006E5EC0
+
+// [0x006EA190]
+namespace lift_006EA190 {
+extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_006DC2C0(void* self);
+
+// @name Object::destructor
+// @class Object
+// @summary Destructor: sets vtable, releases member object at +0xF4 via vtable slot 1, destroys sub-object at +0xF8, then calls base destructor.
+// @field Object +0x00 void* vtable
+// @field Object +0xF4 void* field_0xF4
+extern void __fastcall sub_006EA190(void* self)
+{
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<uint32_t*>(p) = 0x993E5C;
+    void* member = *reinterpret_cast<void**>(p + 0xF4);
+    void** vtbl = *reinterpret_cast<void***>(member);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[1])(member, 0);
+    ext_007641C0(p + 0xF8);
+    ext_006DC2C0(self);
+}
+} // namespace lift_006EA190
