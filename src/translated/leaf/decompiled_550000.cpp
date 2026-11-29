@@ -3453,3 +3453,52 @@ void fn_00557960(void* self, void* src) {
         static_cast<uint8_t*>(ext_0057BF80(srcBegin, srcEnd, dstBegin));
 }
 } // namespace lift_00557960
+
+// [0x00558660] sub_00558660 (130 bytes)
+namespace lift_00558660 {
+// Known callee 0x0059F5C0: sub_0059F5C0 (allocates/returns a node; this in ECX, returns node in EAX)
+extern void* __thiscall ext_0059F5C0(void* self);
+// Known callee 0x00557160: Unknown::relinkHeadChains (thiscall; self in ECX, arg on the stack)
+extern void __thiscall ext_00557160(void* self, void* arg);
+// Known callee 0x005C06E0: _Tree::clearRoot_005C06E0 (thiscall; self in ECX)
+extern void __thiscall ext_005C06E0(void* self);
+
+static inline DWORD ptr_bits(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* link_at(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(base, off)));
+}
+
+static inline void set_link(void* base, ptrdiff_t off, const void* v) {
+    lift_field<DWORD>(base, off) = ptr_bits(v);
+}
+
+// @name Unknown::initHeadFromArg
+// @class Unknown
+// @summary Obtains a new head node via sub_0059F5C0, stores it at self+0x04, marks it nil (+0x2D=1), self-links its +0x00/+0x04/+0x08 links, clears self+0x08, then calls relinkHeadChains(arg); on exception, runs clearRoot and rethrows.
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+void __thiscall fn_00558660(void* self, void* arg) {
+    void* node = ext_0059F5C0(self);
+    set_link(self, 0x04, node);
+    lift_field<BYTE>(node, 0x2D) = 1;
+
+    void* head = link_at(self, 0x04);
+    set_link(head, 0x04, head);
+    set_link(head, 0x00, head);
+    set_link(head, 0x08, head);
+
+    set_link(self, 0x08, nullptr);
+
+    try {
+        ext_00557160(self, arg);
+    } catch (...) {
+        // SEH unwind funclet at 0x005586D1: clearRoot(this), then _CxxThrowException(0,0),
+        // which is a rethrow of the active exception.
+        ext_005C06E0(self);
+        throw;
+    }
+}
+} // namespace lift_00558660
