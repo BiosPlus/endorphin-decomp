@@ -4643,3 +4643,26 @@ void fn_0067DE10(void* self)
 }
 } // namespace lift_0067DDB0
 } // namespace lift_0067DE10
+
+// [0x00679DB0]
+namespace lift_00679DB0 {
+// @name getElements3Name
+// @summary Returns a lazily-initialised static string for "m_elements[3]" (function-local static with guard, atexit destructor).
+
+extern void* ext_0066AD10(void* out_str, const void* src);
+extern int ext_006A6C87(void (*fn)());
+extern uint8_t mem_00B59F0C[];
+extern uint32_t mem_00B59F28;
+extern const char mem_0098C788[]; // "m_elements[3]"
+extern void ext_005B28E0();
+
+void* fn_00679DB0()
+{
+    if (!(mem_00B59F28 & 1)) {
+        mem_00B59F28 |= 1;
+        ext_0066AD10(mem_00B59F0C, mem_0098C788 ? reinterpret_cast<const void*>(0x00AA1FDCu) : nullptr);
+        ext_006A6C87(ext_005B28E0);
+    }
+    return mem_00B59F0C;
+}
+} // namespace lift_00679DB0
