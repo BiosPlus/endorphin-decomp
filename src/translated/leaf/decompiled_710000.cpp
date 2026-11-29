@@ -19,8 +19,10 @@ extern "C" void* __fastcall fn_00712F40(void* self, int edx_unused, unsigned int
     return self;
 }
 #include <bit>
+#include <new>
+#include <string>
 
-// [0x00713750] sub_00713750 (12 bytes)
+#include <string>
 namespace lift_00713750 {
 // @name sub_00713750
 // @summary Auto-lifted identical-shape clone of 0x006D2CA0 (forwardMem006D2CB0_006D2CA0).
@@ -36,8 +38,11 @@ uint32_t fn_00713750() {
 }
 } // namespace lift_006D2CA0
 } // namespace lift_00713750
+#include <cstdio>
+#include <cmath>
+#include <cstdarg>
 
-// [0x00713810] sub_00713810 (12 bytes)
+#include <cstdarg>
 namespace lift_00713810 {
 // @name sub_00713810
 // @summary Auto-lifted identical-shape clone of 0x006D2CA0 (forwardMem006D2CB0_006D2CA0).
@@ -3440,3 +3445,442 @@ void fn_007156E0(void* self, double arg) {
     ext_006CD330(target);
 }
 } // namespace lift_007156E0
+
+// [0x00712860] sub_00712860 (49 bytes)
+namespace lift_00712860 {
+// @name sub_00712860
+// @summary Auto-lifted identical-shape clone of 0x00712820 (Unknown::ForwardByFlag34).
+namespace lift_00712820 {
+// Known callee 0x006FBD30: Unknown::GetPayloadForSlotKey (Selects table entry (field_0x14 + index) of 12-byte records at field_0x10; if its record pointer is non-null and the record's first DWORD matches the entry's first DWORD, forwards the record's second DWORD to ext_006FBC50, otherwise forwards 0.)
+extern DWORD ext_006FBC50(void* self, DWORD index);
+// Callee 0x006FBD70 takes the receiver in ecx (thiscall) plus one stack argument.
+extern DWORD ext_006FBC70(void* self, DWORD arg);
+
+// Metadata-only data references from the original asm (not accessed by the code path).
+extern int mem_00925284;
+extern int mem_00B5F078;
+extern int mem_00B5F07C;
+extern int mem_00B5F080;
+extern int mem_00B5F084;
+extern int mem_00B5F088;
+extern int mem_00B5F08C;
+extern int mem_00B5F228;
+extern int mem_00B5F22C;
+extern int mem_00B5F230;
+extern int mem_00B5F234;
+extern int mem_00B5F238;
+extern int mem_00B5F23C;
+extern int mem_00B5F8F8;
+extern int mem_00B5F8FC;
+extern int mem_00B5F900;
+extern int mem_00B5F904;
+extern int mem_00B5F908;
+extern int mem_00B5F90C;
+extern int mem_00B5FA98;
+extern int mem_00B5FA9C;
+extern int mem_00B5FAA0;
+extern int mem_00B5FAA4;
+extern int mem_00B5FAA8;
+extern int mem_00B5FAAC;
+extern int mem_00B5FCB0;
+extern int mem_00B5FCB4;
+extern int mem_00B5FCB8;
+extern int mem_00B5FCBC;
+extern int mem_00B5FCC0;
+extern int mem_00B5FCC4;
+extern int mem_00B5FE48;
+extern int mem_00B5FE4C;
+extern int mem_00B5FE50;
+extern int mem_00B5FE54;
+extern int mem_00B5FE58;
+extern int mem_00B5FE5C;
+
+typedef DWORD (*lift_vcall_t)(void* self);
+
+// @name Unknown::ForwardByFlag34
+// @class Unknown
+// @summary Invokes vtable slot 52 (offset 0xD0) on self, then forwards arg to ext_006FBD70 if the flag bit 0x01 at self+0x34 is set, otherwise to ext_006FBD30; returns the callee's result.
+// @field Unknown +0x34 BYTE field_0x34
+DWORD fn_00712860(void* self, DWORD arg) {
+    (void)&mem_00925284;
+    (void)&mem_00B5F078;
+    (void)&mem_00B5F07C;
+    (void)&mem_00B5F080;
+    (void)&mem_00B5F084;
+    (void)&mem_00B5F088;
+    (void)&mem_00B5F08C;
+    (void)&mem_00B5F228;
+    (void)&mem_00B5F22C;
+    (void)&mem_00B5F230;
+    (void)&mem_00B5F234;
+    (void)&mem_00B5F238;
+    (void)&mem_00B5F23C;
+    (void)&mem_00B5F8F8;
+    (void)&mem_00B5F8FC;
+    (void)&mem_00B5F900;
+    (void)&mem_00B5F904;
+    (void)&mem_00B5F908;
+    (void)&mem_00B5F90C;
+    (void)&mem_00B5FA98;
+    (void)&mem_00B5FA9C;
+    (void)&mem_00B5FAA0;
+    (void)&mem_00B5FAA4;
+    (void)&mem_00B5FAA8;
+    (void)&mem_00B5FAAC;
+    (void)&mem_00B5FCB0;
+    (void)&mem_00B5FCB4;
+    (void)&mem_00B5FCB8;
+    (void)&mem_00B5FCBC;
+    (void)&mem_00B5FCC0;
+    (void)&mem_00B5FCC4;
+    (void)&mem_00B5FE48;
+    (void)&mem_00B5FE4C;
+    (void)&mem_00B5FE50;
+    (void)&mem_00B5FE54;
+    (void)&mem_00B5FE58;
+    (void)&mem_00B5FE5C;
+
+    void* vtable = lift_field<void*>(self, 0);
+    lift_vcall_t slot = reinterpret_cast<lift_vcall_t>(lift_field<void*>(vtable, 0xD0));
+    (void)slot(self);
+
+    if ((lift_field<BYTE>(self, 0x34) & 0x01u) != 0) {
+        return ext_006FBC70(self, arg);
+    }
+    return ext_006FBC50(self, arg);
+}
+} // namespace lift_00712820
+} // namespace lift_00712860
+
+// [0x00714440] sub_00714440 (34 bytes)
+namespace lift_00714440 {
+// @name sub_00714440
+// @summary Auto-lifted identical-shape clone of 0x007140B0 (sub_007140B0_ctor).
+namespace lift_007140B0 {
+// @name sub_007140B0_ctor
+// @class Unknown
+// @summary Constructor calling base class constructor, setting vtable and field_0x10
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x10 uint32_t field_0x10
+
+
+extern void __thiscall ext_00713050(void* self, uint32_t arg1);
+extern uint32_t mem_00AAC084;
+
+void* __thiscall fn_00714440(void* self, uint32_t arg1) {
+    ext_00713050(self, arg1);
+    lift_field<uint32_t>(self, 0x00) = 0x9960DCu;
+    lift_field<uint32_t>(self, 0x10) = mem_00AAC084;
+    return self;
+}
+} // namespace lift_007140B0
+} // namespace lift_00714440
+
+// [0x00715740] sub_00715740 (48 bytes)
+namespace lift_00715740 {
+// @name sub_00715740
+// @summary Auto-lifted identical-shape clone of 0x007156E0 (Unknown::ForwardFloatIfTypeTwo).
+namespace lift_007156E0 {
+// Callees. Conventions inferred from the asm:
+//  - ext_006DC460: this in ecx, returns 32-bit value in eax (Unknown::GetValueIfCountPositive)
+//  - ext_006C9600: this in ecx, one float stack argument (callee-cleaned), returns pointer in eax
+//  - ext_006CD330: this in ecx, no stack arguments
+extern uint32_t ext_006DC460(void* self);
+extern void*    ext_006C9610(void* self, float arg);
+extern void     ext_006CD330(void* self);
+
+// @name Unknown::ForwardFloatIfTypeTwo
+// @class Unknown
+// @summary If this->field_0x0C == 2, gets the value from the sub-object at this->field_0x04 via sub_006DC460, passes (float)arg to sub_006C9600 on that result, then calls sub_006CD330 on its return value.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C int32_t field_0x0C
+void fn_00715740(void* self, double arg) {
+    if (lift_field<int32_t>(self, 0x0C) != 2) {
+        return;
+    }
+    void* inner = lift_field<void*>(self, 0x04);
+    const uint32_t value = ext_006DC460(inner);
+    void* target = ext_006C9610(reinterpret_cast<void*>(static_cast<uintptr_t>(value)),
+                                static_cast<float>(arg));
+    ext_006CD330(target);
+}
+} // namespace lift_007156E0
+} // namespace lift_00715740
+
+// [0x0071B0B0] sub_0071B0B0 (32 bytes)
+namespace lift_0071B0B0 {
+// @name sub_0071B0B0
+// @summary Auto-lifted identical-shape clone of 0x006C1AF0 (sub_006C1AF0).
+namespace lift_006C1AF0 {
+// @name sub_006C1AF0
+// @summary Auto-lifted identical-shape clone of 0x0079DB50 (ThunkCallVirtualSlot4OverArray).
+namespace lift_0079DB50 {
+// Known callee 0x007857A0: callVirtualSlot4OverArray (Walks a uint32 array and calls virtual slot 4 on this for each element, alternating which return values are kept; returns the final flag (initially true).)
+extern uint8_t ext_0071CDF0(void* self, const uint32_t* values);
+
+// @name ThunkCallVirtualSlot4OverArray
+// @class (none; free function)
+// @summary Forwards its two stack arguments to callVirtualSlot4OverArray (ext_007857A0) and returns that flag unchanged.
+uint8_t __stdcall fn_0071B0B0(void* self, const uint32_t* values) {
+    return ext_0071CDF0(self, values);
+}
+} // namespace lift_0079DB50
+} // namespace lift_006C1AF0
+} // namespace lift_0071B0B0
+
+// [0x0071C030] sub_0071C030 (79 bytes)
+namespace lift_0071C030 {
+// @name sub_0071C030
+// @summary Auto-lifted identical-shape clone of 0x0071BFD0 (setFieldClampedMin0_0001).
+namespace lift_0071BFD0 {
+// Known callee 0x0071B920: sub_0071B920 (1592B, called with a 0 argument after the store)
+extern void ext_0071B920();
+// .rdata constant 0x0099DEC8: double 0.0001 (lower clamp threshold)
+extern double mem_0099DEC8;
+
+// @name setFieldClampedMin0_0001
+// @class <ClassName> (unknown; field accessed through this->+0x0C)
+// @summary Stores the double argument into obj(this->+0x0C)->+0xB90 unless it already equals that value; values <= 0.0001 are clamped to 0.0001. Then calls sub_0071B920.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0xB90 double field_0xB90
+void fn_0071C030(void* self, double v) {
+    void* obj = lift_field<void*>(self, 0x0C);
+    double& stored = lift_field<double>(obj, 0xC18);
+
+    // Equal (or unordered) -> nothing to do.
+    if (!(v < stored) && !(v > stored)) {
+        return;
+    }
+
+    // v <= 0.0001 (or unordered) -> store the clamp value, otherwise store v.
+    if (!(v > mem_0099DEC8)) {
+        stored = mem_0099DEC8;
+    } else {
+        stored = v;
+    }
+
+    ext_0071B920();
+}
+} // namespace lift_0071BFD0
+} // namespace lift_0071C030
+
+// [0x0071C090] sub_0071C090 (79 bytes)
+namespace lift_0071C090 {
+// @name sub_0071C090
+// @summary Auto-lifted identical-shape clone of 0x0071BFD0 (setFieldClampedMin0_0001).
+namespace lift_0071BFD0 {
+// Known callee 0x0071B920: sub_0071B920 (1592B, called with a 0 argument after the store)
+extern void ext_0071B920();
+// .rdata constant 0x0099DEC8: double 0.0001 (lower clamp threshold)
+extern double mem_0099DEC8;
+
+// @name setFieldClampedMin0_0001
+// @class <ClassName> (unknown; field accessed through this->+0x0C)
+// @summary Stores the double argument into obj(this->+0x0C)->+0xB90 unless it already equals that value; values <= 0.0001 are clamped to 0.0001. Then calls sub_0071B920.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0xB90 double field_0xB90
+void fn_0071C090(void* self, double v) {
+    void* obj = lift_field<void*>(self, 0x0C);
+    double& stored = lift_field<double>(obj, 0xD28);
+
+    // Equal (or unordered) -> nothing to do.
+    if (!(v < stored) && !(v > stored)) {
+        return;
+    }
+
+    // v <= 0.0001 (or unordered) -> store the clamp value, otherwise store v.
+    if (!(v > mem_0099DEC8)) {
+        stored = mem_0099DEC8;
+    } else {
+        stored = v;
+    }
+
+    ext_0071B920();
+}
+} // namespace lift_0071BFD0
+} // namespace lift_0071C090
+
+// [0x0071C300] sub_0071C300 (31 bytes)
+namespace lift_0071C300 {
+// @name sub_0071C300
+// @summary Auto-lifted identical-shape clone of 0x007008F0 (Unknown::GetSubObjectValue).
+namespace lift_007008F0 {
+// Known callee 0x006B9950: sub_006B9950 (returns a bool-like flag in al; takes this in ecx)
+extern uint8_t ext_006B9950(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+
+// @name Unknown::GetSubObjectValue
+// @class Unknown
+// @summary Passes the embedded sub-object at +0x10 to a flag check; returns 0 if the flag is set, otherwise the sub-object's int32 getter value.
+// @field Unknown +0x10 <embedded object> field_0x10
+int32_t fn_0071C300(void* self) {
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x9C;
+    if (ext_006B9950(sub) != 0) {
+        return 0;
+    }
+    return ext_006E7460(sub);
+}
+} // namespace lift_007008F0
+} // namespace lift_0071C300
+
+// [0x0071CDA0] sub_0071CDA0 (80 bytes)
+namespace lift_0071CDA0 {
+// @name sub_0071CDA0
+// @summary Auto-lifted identical-shape clone of 0x0071CD00 (Unknown::SetValueAndPropagate_0071CD00).
+namespace lift_0071CD00 {
+extern uint32_t __fastcall ext_00708000(void* self, void* edx, const char* name);
+extern int32_t __fastcall ext_006DC460(void* self, void* edx);
+extern void* __fastcall ext_006C9570(void* self, void* edx, float value);
+extern void __fastcall ext_006CD330(void* self, void* edx);
+
+typedef void(__fastcall* SetDoubleFn)(void* self, void* edx, double value);
+
+// @name Unknown::SetValueAndPropagate_0071CD00
+// @class Unknown
+// @summary Finds child named by string 0xAA8D3C under +0xC, calls its vtable+0x80 setter with the double, then if +0x4 is set propagates the value as float via 6DC460/6C9550/6CD330.
+// @field Unknown +0x04 void* field_0x4
+// @field Unknown +0x0C void* field_0xC
+extern void __fastcall fn_0071CDA0(void* self, void* edx, double value)
+{
+    (void)edx;
+    uint8_t* s = (uint8_t*)self;
+    void* child = (void*)(uintptr_t)ext_00708000(*(void**)(s + 0xC), nullptr, (const char*)(uintptr_t)0xAA8D5C);
+    void** vtbl = *(void***)child;
+    ((SetDoubleFn)vtbl[0x80 / 4])(child, nullptr, value);
+    void* p = *(void**)(s + 0x4);
+    if (p) {
+        void* a = (void*)(intptr_t)ext_006DC460(p, nullptr);
+        void* b = ext_006C9570(a, nullptr, (float)value);
+        ext_006CD330(b, nullptr);
+    }
+}
+} // namespace lift_0071CD00
+} // namespace lift_0071CDA0
+
+// [0x0071CDF0] sub_0071CDF0 (80 bytes)
+namespace lift_0071CDF0 {
+// @name sub_0071CDF0
+// @summary Auto-lifted identical-shape clone of 0x0071CD00 (Unknown::SetValueAndPropagate_0071CD00).
+namespace lift_0071CD00 {
+extern uint32_t __fastcall ext_00708000(void* self, void* edx, const char* name);
+extern int32_t __fastcall ext_006DC460(void* self, void* edx);
+extern void* __fastcall ext_006C9580(void* self, void* edx, float value);
+extern void __fastcall ext_006CD330(void* self, void* edx);
+
+typedef void(__fastcall* SetDoubleFn)(void* self, void* edx, double value);
+
+// @name Unknown::SetValueAndPropagate_0071CD00
+// @class Unknown
+// @summary Finds child named by string 0xAA8D3C under +0xC, calls its vtable+0x80 setter with the double, then if +0x4 is set propagates the value as float via 6DC460/6C9550/6CD330.
+// @field Unknown +0x04 void* field_0x4
+// @field Unknown +0x0C void* field_0xC
+extern void __fastcall fn_0071CDF0(void* self, void* edx, double value)
+{
+    (void)edx;
+    uint8_t* s = (uint8_t*)self;
+    void* child = (void*)(uintptr_t)ext_00708000(*(void**)(s + 0xC), nullptr, (const char*)(uintptr_t)0xAA8D64);
+    void** vtbl = *(void***)child;
+    ((SetDoubleFn)vtbl[0x80 / 4])(child, nullptr, value);
+    void* p = *(void**)(s + 0x4);
+    if (p) {
+        void* a = (void*)(intptr_t)ext_006DC460(p, nullptr);
+        void* b = ext_006C9580(a, nullptr, (float)value);
+        ext_006CD330(b, nullptr);
+    }
+}
+} // namespace lift_0071CD00
+} // namespace lift_0071CDF0
+
+// [0x0071D560] sub_0071D560 (203 bytes)
+namespace lift_0071D560 {
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name sub_0071D560
+// @summary Auto-lifted identical-shape clone of 0x00705020 (sub_00705020).
+namespace lift_00705020 {
+// @name sub_00705020
+// @summary Auto-lifted identical-shape clone of 0x006EA230 (initAndPopulateFromString_006EA230).
+namespace lift_006EA230 {
+// @name initAndPopulateFromString_006EA230
+// @summary Initializes a temporary inline-buffer object with global 0xaa96f8, constructs out_obj from it via ext_006E72D0, and frees the temporary items.
+
+
+extern void* __thiscall ext_006E72A0(void* self);
+extern void* __fastcall ext_006E72D0(void* self, void* /*edx*/, void* arg1);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+extern void* __stdcall fn_0071D560(void* out_obj) {
+    alignas(4) uint8_t local_obj[0x20]{};
+    ext_006E72A0(local_obj);
+
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(local_obj);
+    uint32_t arg_val = *reinterpret_cast<uint32_t*>(local_obj + 0x04);
+    using Vfn2 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<Vfn2>(vtable[2])(local_obj, arg_val, 0xAACAB8u, 0u);
+
+    ext_006E72D0(out_obj, nullptr, local_obj);
+
+    *reinterpret_cast<uint32_t*>(local_obj) = 0x00993CE0u;
+
+    int32_t count = *reinterpret_cast<int32_t*>(local_obj + 0x04);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(local_obj + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+        count = *reinterpret_cast<int32_t*>(local_obj + 0x04);
+    }
+
+    ext_006D2250(local_obj + 0x04);
+    ext_006D2160(local_obj + 0x04);
+
+    return out_obj;
+}
+} // namespace lift_006EA230
+} // namespace lift_00705020
+} // namespace lift_0071D560
+
+// [0x0071DD50] sub_0071DD50 (125 bytes)
+namespace lift_0071DD50 {
+// @name sub_0071DD50
+// @summary Auto-lifted identical-shape clone of 0x007153B0 (Unknown::constructWithHeapPayload_007153B0).
+namespace lift_007153B0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, takes a size and returns an allocation.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00714ED0: sub_00714ED0 (thiscall, operates on the newly allocated object passed in ecx; returns a value.)
+extern uint32_t __thiscall ext_0071DBD0(void* self);
+// Known callee 0x007154B0: sub_007154B0 (thiscall, no stack args.)
+extern void __thiscall ext_0071DE60(void* self);
+// Known callee 0x0077F9E0: sub_0077F9E0 (Constructor initializing vtable, zeroing +0x04, and storing argument at +0x08)
+extern uint32_t __thiscall ext_0077F9E0(void* self, uint32_t arg1);
+extern int mem_00996778;
+
+// @name Unknown::constructWithHeapPayload_007153B0
+// @class Unknown
+// @summary Runs the base constructor, sets the vtable, allocates a 0x3B8-byte payload and initializes it when non-null, stores the result at +0x10, then calls sub_007154B0. Returns this. The MSVC SEH frame (fs:[0]) is not reproduced.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x10 uint32_t field_0x10
+void* __thiscall fn_0071DD50(void* self, uint32_t arg1) {
+    ext_0077F9E0(self, arg1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x996778u;
+    (void)&mem_00996778;
+
+    void* payload = ext_006A5C62(0x168);
+    uint32_t result = 0;
+    if (payload != nullptr) {
+        result = ext_0071DBD0(payload);
+    }
+    lift_field<uint32_t>(self, 0x10) = result;
+
+    ext_0071DE60(self);
+    return self;
+}
+} // namespace lift_007153B0
+} // namespace lift_0071DD50

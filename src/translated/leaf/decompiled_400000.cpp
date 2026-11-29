@@ -3535,3 +3535,53 @@ void fn_0040B5B0(void* self) {
     slot_fn<dtor_fn>(&mem_00924FF4)(tmp_b);
 }
 } // namespace lift_0040B5B0
+
+// [0x0040B8A0] sub_0040B8A0 (138 bytes)
+namespace lift_0040B8A0 {
+// @name sub_0040B8A0
+// @summary Auto-lifted identical-shape clone of 0x0040B5B0 (Unknown::applyStringFromHelper).
+namespace lift_0040B5B0 {
+extern void* ext_00664F50(void* ret_buf);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, const char* s);
+extern int mem_00924FF0;
+extern int mem_00924FE4;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name Unknown::applyStringFromHelper
+// @class Unknown
+// @summary Copies the string returned by sub_00664F50 into a temporary, then passes this+0xE8 the C string of the temporary to the thunk.
+// @field Unknown +0x298 std::string field_0x298
+// @field Unknown +0xE8 void* field_0xe8
+
+// Import slots (MSVCP80 std::string members) are called through their IAT slot,
+// mirroring `call dword ptr [slot]` in the original.
+template <typename F>
+static inline F slot_fn(const void* slot) {
+    return reinterpret_cast<F>(*reinterpret_cast<void* const*>(slot));
+}
+
+using cstr_fn   = const char* (*)(void* self);                 // basic_string::c_str
+using ctor_fn   = void        (*)(void* self, const char*);    // basic_string(const char*)
+using assign_fn = void*       (*)(void* self, void* rhs);      // basic_string::operator=
+using dtor_fn   = void        (*)(void* self);                 // basic_string::~basic_string
+
+void fn_0040B8A0(void* self) {
+    unsigned char* const base = static_cast<unsigned char*>(self);
+    alignas(8) unsigned char tmp_a[0x1c];  // temp string (esp+8 in original)
+    alignas(8) unsigned char tmp_b[0x1c];  // return buffer / temp string (esp+4)
+
+    const char* src = slot_fn<cstr_fn>(&mem_00924FF0)(base + 0x340);
+    slot_fn<ctor_fn>(&mem_00924FE4)(tmp_a, src);
+
+    void* result = ext_00664F50(tmp_b);
+    slot_fn<assign_fn>(&mem_00924FDC)(tmp_a, result);
+
+    const char* s = slot_fn<cstr_fn>(&mem_00924FF0)(tmp_b);
+    ext_006A5F50(base + 0x360, s);
+
+    slot_fn<dtor_fn>(&mem_00924FF4)(tmp_b);
+}
+} // namespace lift_0040B5B0
+} // namespace lift_0040B8A0

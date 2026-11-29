@@ -4380,3 +4380,96 @@ void* fn_00701D60(void* self, void* arg1, int32_t arg2, void* arg3, void* arg4, 
     return ext_00707A90(self, arg1, arg2, arg1, arg4, arg5, arg6, arg7);
 }
 } // namespace lift_00701D60
+
+// [0x0070AEA0] sub_0070AEA0 (140 bytes)
+namespace lift_0070AEA0 {
+// @name sub_0070AEA0
+// @summary Auto-lifted identical-shape clone of 0x00701D60 (Unknown::dispatchIfMatch_00701D60).
+namespace lift_00701D60 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* ecx, const char* s);
+// Known callee 0x006E9030: sub_006E9030 (Auto-lifted identical-shape clone of 0x006E8E50 (Unknown::findEntryByString).)
+extern void* ext_006E8E50(void* self);
+// Known callee 0x006E90D0: Unknown::findOrAllocAndInsert_006E90D0 (Scans the element array at +0x34 for an entry whose first dword equals key; if found, increments that entry's refcount at +4. Otherwise allocates a new entry (ext_006A5C62, 8 bytes), sets its key via SetValueAndFlag, and inserts it into the array via DynamicArray::InsertAt. Returns TRUE in all cases.)
+extern uint8_t ext_006E8EF0(void* self, uint32_t key);
+// Known callee 0x00701E10: sub_00701E10 (7B)
+extern void* ext_0070AF50(void* self);
+// Known callee 0x007025B0: sub_007025B0 (Getter returning int32_t field at offset +0x10C.)
+extern int32_t ext_007025B0(void* self);
+// Known callee 0x00707A90: sub_00707A90 (1128B)
+extern void* ext_00707A90(void* self, void* a1, int32_t a2, void* a3, void* a4, void* a5, void* a6, void* a7);
+// Known callee 0x006BADB0: sub_006BADB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.)
+extern void* ext_006BADB0(void* self);
+
+// @name Unknown::dispatchIfMatch_00701D60
+// @class Unknown
+// @summary If arg1 equals this and arg2 == 5, looks up via arg5's vtable slot +0x12c and ext_007025B0, then conditionally inserts into the element array; always forwards to ext_00707A90.
+void* fn_0070AEA0(void* self, void* arg1, int32_t arg2, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7) {
+    if (arg1 == self && arg2 == 5) {
+        // eax = vtable(arg5)[+0x12c](arg5)
+        void* vtbl = *reinterpret_cast<void**>(arg5);
+        using VSlot = void* (*)(void*);
+        VSlot slot = *reinterpret_cast<VSlot*>(reinterpret_cast<uint8_t*>(vtbl) + 0x12c);
+        void* r = slot(arg5);
+
+        // ebx = ext_007025B0(r), treated as pointer by the original code
+        int32_t v = ext_007025B0(r);
+        void* ebx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+
+        void* obj = ext_0070AF50(self);
+        void* str = ext_006BADB0(obj);
+
+        // Temporary frame object (0x4c bytes) initialised from str.
+        // The original's self-pointer store at +0x68 is not modelled.
+        alignas(8) uint8_t tmp[0x4c] = {};
+        ext_006B9D80(tmp, static_cast<const char*>(str));
+
+        if (ext_006E8E50(ebx) == nullptr) {
+            void* obj2 = ext_0070AF50(self);
+            ext_006E8EF0(ebx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2)));
+        }
+    }
+
+    // Tail-forward of the original stack arguments (callee-cleanup, ret 0x1c).
+    return ext_00707A90(self, arg1, arg2, arg1, arg4, arg5, arg6, arg7);
+}
+} // namespace lift_00701D60
+} // namespace lift_0070AEA0
+
+// [0x0070BF50] sub_0070BF50 (128 bytes)
+namespace lift_0070BF50 {
+// @name sub_0070BF50
+// @summary Auto-lifted identical-shape clone of 0x0070BE00 (Unknown::ClampAndForward).
+namespace lift_0070BE00 {
+// ecx=this, stdcall-style one float arg, result in eax
+extern void* ext_006C98E0(float v);
+// ecx=this, no stack args
+extern void ext_006CD330(void* self);
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern int32_t ext_006DC460(void* self);
+extern int mem_0092A278;
+extern int mem_0092A270;
+
+// @name Unknown::ClampAndForward
+// @class Unknown
+// @summary Calls GetValueIfCountPositive on self, clamps x to [0.0, 1.0] (NaN and negatives become 0.0), then forwards the float result through ext_006C98D0 into ext_006CD330.
+void fn_0070BF50(void* self, double x) {
+    ext_006DC460(self);
+
+    const double lo = *reinterpret_cast<const double*>(&mem_0092A278);
+    const double hi = *reinterpret_cast<const double*>(&mem_0092A270);
+
+    float v;
+    if (!(x >= lo)) {
+        v = static_cast<float>(lo);
+    } else if (x > hi) {
+        v = static_cast<float>(hi);
+    } else {
+        v = static_cast<float>(x);
+    }
+
+    void* r = reinterpret_cast<void*>(ext_006C98E0(v));
+    ext_006CD330(r);
+}
+} // namespace lift_0070BE00
+} // namespace lift_0070BF50
