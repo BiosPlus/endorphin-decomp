@@ -3842,3 +3842,17 @@ int32_t fn_006FDD40(void* self, int32_t index, int32_t key) {
 }
 } // namespace lift_006FD600
 } // namespace lift_006FDD40
+
+// [0x006FB670] sub_006FB670 (32 bytes)
+namespace lift_006FB670 {
+// Known callee 0x006FB5A0: sub_006FB5A0 (Auto-lifted identical-shape clone of 0x006E5EC0 (fn_006E5EC0).)
+extern void ext_006FB5A0(uint32_t a, uint32_t b, uint32_t c);
+
+// @name Unknown::forwardInt64PairToClamp_006FB670
+// @summary Forwards its two stack arguments, with the this/ECX pointer as the first argument, to ext_006FB5A0 and returns.
+void fn_006FB670(void* self, uint32_t arg1, uint32_t arg2) {
+    // Original asm: ecx = this, pushes arg2, arg1, this and calls 0x006FB5A0 (cdecl-style),
+    // then the stub returns with ret 8 (callee pops the two stack arguments).
+    ext_006FB5A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), arg1, arg2);
+}
+} // namespace lift_006FB670
