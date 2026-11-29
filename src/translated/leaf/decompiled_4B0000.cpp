@@ -4643,3 +4643,48 @@ void fn_004BE350(void* self, uint32_t arg0) {
     str_dtor(str_buf);
 }
 } // namespace lift_004BE350
+
+// [0x004BBC20] sub_004BBC20 (101 bytes)
+namespace lift_004BBC20 {
+extern void ext_004BB160(void* self, DWORD* out, DWORD arg);
+extern void* mem_00925134;
+
+// @name Unknown::findValueAtIterator
+// @class Unknown
+// @summary Looks up an iterator for a key via ext_004BB160, validates range and bounds, and returns the dword it points to (0 if at end).
+// @field Unknown +0x04 DWORD begin
+// @field Unknown +0x08 DWORD end
+DWORD fn_004BBC20(void* self, DWORD arg) {
+    // _invalid_parameter_noinfo, called through its MSVCR80 IAT slot.
+    auto invalid_param = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    DWORD out[2] = {0, 0};
+    ext_004BB160(self, out, arg);
+    const DWORD found_owner = out[0];
+    const DWORD it = out[1];
+
+    const DWORD self_bits = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    const DWORD begin = lift_field<DWORD>(self, 0x4);
+    const DWORD end = lift_field<DWORD>(self, 0x8);
+
+    if (begin > end) {
+        invalid_param();
+    }
+
+    if (found_owner == 0 || found_owner != self_bits) {
+        invalid_param();
+    }
+
+    if (it == end) {
+        return 0;
+    }
+
+    if (it >= end) {
+        invalid_param();
+    }
+
+    return *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(it));
+}
+} // namespace lift_004BBC20
