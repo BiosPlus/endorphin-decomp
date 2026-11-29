@@ -3009,3 +3009,29 @@ void fn_00468F70(void* self, uint32_t arg) {
 }
 } // namespace lift_00468F90
 } // namespace lift_00468F70
+
+// [0x00466B30] sub_00466B30 (105 bytes)
+namespace lift_00466B30 {
+// Base-class initializer at 0x004A6970 (thiscall, one stack arg, callee-cleans).
+extern void ext_004A6970(void* self, const void* arg);
+
+// @name Unknown::copyConstructDualBase_00466B30
+// @class Unknown
+// @summary Copy-constructs two embedded base subobjects (+0x04, +0x14) from a source object, resets the vtable pointer before each, copies the DWORD at +0x24, and returns this.
+// @field Unknown +0x00 DWORD vtable_ptr
+// @field Unknown +0x24 DWORD field_0x24
+void* fn_00466B30(void* self, const void* src) {
+    // Stack-frame / SEH bookkeeping from the original prologue is dropped.
+    auto* dst_bytes = static_cast<uint8_t*>(self);
+    auto* src_bytes = static_cast<const uint8_t*>(src);
+
+    lift_field<DWORD>(self, 0x00) = 0x0092FB68;
+    ext_004A6970(dst_bytes + 0x04, src_bytes + 0x04);
+
+    lift_field<DWORD>(self, 0x00) = 0x00939D08;
+    ext_004A6970(dst_bytes + 0x14, src_bytes + 0x14);
+
+    lift_field<DWORD>(self, 0x24) = lift_field<DWORD>(src, 0x24);
+    return self;
+}
+} // namespace lift_00466B30
