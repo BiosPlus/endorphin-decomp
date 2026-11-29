@@ -7157,3 +7157,66 @@ void* fn_0066AA70(void* self, const char* src)
     return self;
 }
 } // namespace lift_0066AA70
+
+// [0x0066A820] sub_0066A820 (132 bytes)
+namespace lift_0066A820 {
+// Known callee 0x0066A770: Unknown::EnsureCapacityGrow (Ensures the owned char buffer holds at least minCapacity bytes: doubles capacity (default 0x80) until it exceeds the request, reallocates, copies the old NUL-terminated string and frees the old buffer.)
+void __thiscall ext_0066A770(void* self, uint32_t minCapacity);
+
+// MSVCR80!_vsnprintf IAT slot (import; called through the slot pointer).
+extern uint32_t mem_009252FC;
+// .rdata double 1.0
+extern const double mem_0092A270;
+// .rdata u32 0x4F800000 (== 2^32 as float), used to correct a negative (unsigned) capacity.
+extern const float mem_0092F678;
+
+// @name Unknown::appendFormat
+// @class Unknown
+// @summary printf-style append into the owned char buffer at its current length; grows the buffer and retries when vsnprintf reports truncation.
+// @field Unknown +0x00 char* buffer
+// @field Unknown +0x04 uint32_t length
+// @field Unknown +0x08 uint32_t capacity
+char* __cdecl fn_0066A820(void* self, const char* fmt, ...) {
+    using VsnprintfFn = int(__cdecl*)(char*, size_t, const char*, va_list);
+    const auto vsnprintf_iat =
+        reinterpret_cast<VsnprintfFn>(static_cast<uintptr_t>(mem_009252FC));
+    const double kOne = mem_0092A270;
+    const float kTwoToThe32 = mem_0092F678;
+
+    va_list args;
+    va_start(args, fmt);
+
+    char* result = nullptr;
+    for (;;) {
+        char* buf = lift_field<char*>(self, 0x00);
+        const uint32_t len = lift_field<uint32_t>(self, 0x04);
+        const uint32_t cap = lift_field<uint32_t>(self, 0x08);
+
+        // Each attempt starts from the same argument position (the asm re-passes the same va_list).
+        va_list attempt;
+        va_copy(attempt, args);
+        const int n = vsnprintf_iat(buf + len,
+                                    static_cast<size_t>(cap - len - 1u),
+                                    fmt,
+                                    attempt);
+        va_end(attempt);
+
+        if (n != -1) {
+            lift_field<uint32_t>(self, 0x04) += static_cast<uint32_t>(n);
+            result = lift_field<char*>(self, 0x00);
+            break;
+        }
+
+        // Truncated: request = 2 * capacity - 1 (capacity read as signed, corrected to unsigned via 2^32).
+        double capD = static_cast<double>(static_cast<int32_t>(cap));
+        if (static_cast<int32_t>(cap) < 0) {
+            capD += static_cast<double>(kTwoToThe32);
+        }
+        const int64_t requestWide = static_cast<int64_t>(capD + capD - kOne);
+        ext_0066A770(self, static_cast<uint32_t>(requestWide));
+    }
+
+    va_end(args);
+    return result;
+}
+} // namespace lift_0066A820
