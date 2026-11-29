@@ -2331,3 +2331,32 @@ void* __stdcall fn_00515A80(void* out, int32_t value) {
     return out;
 }
 } // namespace lift_00515A80
+
+// [0x0065EBD0] sub_0065EBD0 (144 bytes)
+namespace lift_0065EBD0 {
+extern void* ext_006A5C62(DWORD size);
+extern void ext_0065DC10(DWORD arg);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::allocPairAndDispatch_0065EBD0
+// @summary Allocates a 0x6c-byte block, stores two DWORDs into its head, and calls sub_0065DC10 with the third argument; frees the block and rethrows if that call throws.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+void* fn_0065EBD0(DWORD a, DWORD b, DWORD c) {
+    void* p = ext_006A5C62(0x6c);
+    if (p != nullptr) {
+        auto* words = static_cast<DWORD*>(p);
+        words[0] = a;
+        words[1] = b;
+    }
+    try {
+        if (reinterpret_cast<uintptr_t>(p) + 8 != 0) {
+            ext_0065DC10(c);
+        }
+    } catch (...) {
+        ext_006A5C5C(p);
+        throw;
+    }
+    return p;
+}
+} // namespace lift_0065EBD0
