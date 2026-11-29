@@ -4499,3 +4499,41 @@ void __thiscall fn_00570570(void* self, void* target, float x, float y, float z)
     lift_field<float>(target, 0x38) += d2;
 }
 } // namespace lift_00570570
+
+// [0x005734B0] sub_005734B0 (158 bytes)
+namespace lift_005734B0 {
+// Copy-constructs one 0x30-byte element (3 x 16-byte sub-objects) at dst from src.
+extern void ext_006A729B(void* dst, const void* src, size_t elemSize, int count,
+                             void* copyCtor, void* dtor);
+// Destroys one element at elem; self is the owner passed as the 4th stack argument.
+extern void ext_00573490(void* self, void* elem);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// Not called directly: the original raises a rethrow (_CxxThrowException(NULL, NULL)), which is `throw;` here.
+
+// @name CopyConstructRange_005734B0
+// @summary Copy-constructs 0x30-byte elements from [first, last) into out; on exception destroys the
+//          elements already built and rethrows; returns the one-past-last constructed element.
+uint8_t* fn_005734B0(const uint8_t* first, const uint8_t* last, uint8_t* out, void* owner) {
+    const uint8_t* src = first;
+    uint8_t* dst = out;
+    uint8_t* const outBegin = out;
+
+    try {
+        while (src != last) {
+            if (dst != nullptr) {
+                ext_006A729B(dst, src, 0x10, 3,
+                             reinterpret_cast<void*>(static_cast<uintptr_t>(0x004A6970u)),
+                             reinterpret_cast<void*>(static_cast<uintptr_t>(0x00436F30u)));
+            }
+            dst += 0x30;
+            src += 0x30;
+        }
+    } catch (...) {
+        for (uint8_t* p = outBegin; p != dst; p += 0x30) {
+            ext_00573490(owner, p);
+        }
+        throw;
+    }
+    return dst;
+}
+} // namespace lift_005734B0
