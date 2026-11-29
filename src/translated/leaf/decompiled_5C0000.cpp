@@ -3200,3 +3200,47 @@ extern void fn_005CD550(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_005CD550
+
+// [0x005CD5D0] sub_005CD5D0 (114 bytes)
+namespace lift_005CD5D0 {
+// Known callee 0x005C7100: sub_005C7100 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C7100();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: std::string(const char*) constructor and std::string destructor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueName_005CD5D0
+// @class Unknown
+// @summary Looks up a lifted helper value, builds a temporary std::string from name, and inserts it uniquely into the vector referenced by this (throws if already present).
+// @field Unknown +0x00 void* field_0x00
+void fn_005CD5D0(void* self, const char* name) {
+    using StringCtor = void (__thiscall*)(void*, const char*);
+    using StringDtor = void (__thiscall*)(void*);
+
+    // Stack frame of the original: [0] saved this, [4] helper result, [8..0x23] std::string temp.
+    struct Frame {
+        void* savedThis;
+        void* helperResult;
+        unsigned char str[0x1c];
+    } frame;
+
+    frame.savedThis = self;
+    frame.helperResult = ext_005C7100();
+
+    auto ctor = reinterpret_cast<StringCtor>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+    auto dtor = reinterpret_cast<StringDtor>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+
+    ctor(frame.str, name);
+
+    // Destroy the temporary on both normal return and exception unwind.
+    struct StringGuard {
+        StringDtor destroy;
+        void* object;
+        ~StringGuard() { destroy(object); }
+    } guard{dtor, frame.str};
+
+    (void)ext_00475960(*static_cast<void**>(self), &frame.helperResult, &frame.savedThis, true);
+}
+} // namespace lift_005CD5D0
