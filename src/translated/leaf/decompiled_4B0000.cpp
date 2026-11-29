@@ -4229,3 +4229,39 @@ void fn_004B5D30(void* self, const char* name) {
     ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
 }
 } // namespace lift_004B5D30
+
+// [0x004B5DE0] sub_004B5DE0 (165 bytes)
+namespace lift_004B5DE0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; this site passes no stack argument.)
+extern void ext_0067A670(void* self);
+extern int mem_00AE0DAC;
+extern int mem_00AE0DA8;
+// Import slots (MSVCP80 string ctor/dtor) used by the original asm; replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUnique_004B5DE0
+// @class Unknown
+// @summary Lazily initializes the static string guard object at 0x00AE0DA8, then inserts a copy of the C string a1 into the vector held by self, throwing on duplicates.
+// @field Unknown +0x00 void* field_0x00
+void fn_004B5DE0(void* self, const char* a1) {
+    // One-time initialization of the static object at 0x00AE0DA8 (guard bit 0 at 0x00AE0DAC).
+    if ((lift_field<uint8_t>(&mem_00AE0DAC, 0) & 1) == 0) {
+        lift_field<uint8_t>(&mem_00AE0DAC, 0) |= 1;
+        ext_0067A670(&mem_00AE0DA8);
+        lift_field<uint32_t>(&mem_00AE0DA8, 0) = 0x942bdc;
+    }
+
+    // Temporary key string copied from a1 (asm: MSVCP80 basic_string(const char*) + dtor).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string key(a1);
+
+    // The asm passes the address of a stack slot holding the static object's address.
+    const void* keyRef = &mem_00AE0DA8;
+
+    ext_00475960(lift_field<void*>(self, 0), &key, &keyRef, true);
+}
+} // namespace lift_004B5DE0
