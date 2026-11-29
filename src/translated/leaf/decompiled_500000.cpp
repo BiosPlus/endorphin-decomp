@@ -7412,3 +7412,26 @@ void fn_0050E2B0(void* self) {
     ext_0050DEF0(&local, (const char*)(uintptr_t)mem_00A9FAC0);
 }
 } // namespace lift_0050E2B0
+
+// [0x0050E260]
+namespace lift_0050E260 {
+extern uint32_t mem_00A9FA04;
+extern uint32_t mem_00A9F790;
+extern uint32_t mem_00A9FA90;
+
+extern void* ext_0050E0B0(uint32_t this_ptr, void* out, uint32_t src);
+extern void ext_0050DCF0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0050DD70(void* self, const char* name);
+extern void ext_0050DDF0(void* self, const char* a);
+
+// @name registerDefaultStrings
+// @summary Builds a local object via sub_0050E0B0 and inserts three static strings into it.
+void __cdecl fn_0050E260(uint32_t arg0)
+{
+    uint32_t local = 0;
+    ext_0050E0B0(arg0, &local, 0);
+    ext_0050DCF0((uint32_t)(uintptr_t)&local, mem_00A9FA04);
+    ext_0050DD70(&local, (const char*)(uintptr_t)mem_00A9F790);
+    ext_0050DDF0(&local, (const char*)(uintptr_t)mem_00A9FA90);
+}
+} // namespace lift_0050E260
