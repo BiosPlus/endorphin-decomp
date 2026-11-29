@@ -4024,3 +4024,49 @@ extern void __fastcall fn_006BB6B0(void* self) {
     lift_field<void*>(self, 0x00) = nullptr;
 }
 } // namespace lift_006BB6B0
+
+// [0x006B3FB0] sub_006B3FB0 (164 bytes)
+namespace lift_006B3FB0 {
+// Known callee 0x00458C80: RethrowHresultWithOutOfMemoryHook (If hr == E_OUTOFMEMORY (0x8007000E), runs ord_1187 and uses its result as the value; then forwards the value to ord_1191.)
+extern void ext_00458C80(uint32_t hr);
+// OLEAUT32 IAT slots (ord_184 at 0x9253C0, ord_185 at 0x9253BC)
+extern void* mem_009253C0;
+extern void* mem_009253BC;
+
+// @name DecimalRoundTripCheck
+// @summary Converts the DECIMAL at a1 to a double via OLEAUT32 ord_184 (stored into *a2), converts it back via ord_185, and returns 1 only if the checked words match the original; returns 0 on any conversion failure or mismatch.
+// @field DECIMAL +0x00 uint16_t field_0x00
+// @field DECIMAL +0x02 uint16_t field_0x02
+// @field DECIMAL +0x06 uint16_t field_0x06
+// @field DECIMAL +0x08 uint16_t field_0x08
+// @field DECIMAL +0x0a uint16_t field_0x0a
+// @field DECIMAL +0x0c uint16_t field_0x0c
+int fn_006B3FB0(void* a1, double* a2) {
+    using Ord184Fn = uint32_t(__stdcall*)(void* dec, double* out);
+    using Ord185Fn = uint32_t(__stdcall*)(double value, void* dec);
+
+    uint8_t dec[16] = {};
+
+    if (a2 == nullptr) {
+        ext_00458C80(0x80004005u);
+    }
+
+    uint32_t ok = (*reinterpret_cast<Ord184Fn*>(&mem_009253C0))(a1, a2);
+    if (ok == 0) {
+        return 0;
+    }
+
+    ok = (*reinterpret_cast<Ord185Fn*>(&mem_009253BC))(*a2, dec);
+    if (ok == 0) {
+        return 0;
+    }
+
+    if (lift_field<uint16_t>(a1, 0x00) != lift_field<uint16_t>(dec, 0x00)) return 0;
+    if (lift_field<uint16_t>(a1, 0x02) != lift_field<uint16_t>(dec, 0x02)) return 0;
+    if (lift_field<uint16_t>(a1, 0x06) != lift_field<uint16_t>(dec, 0x06)) return 0;
+    if (lift_field<uint16_t>(a1, 0x08) != lift_field<uint16_t>(dec, 0x08)) return 0;
+    if (lift_field<uint16_t>(a1, 0x0a) != lift_field<uint16_t>(dec, 0x0a)) return 0;
+    if (lift_field<uint16_t>(a1, 0x0c) != lift_field<uint16_t>(dec, 0x0c)) return 0;
+    return 1;
+}
+} // namespace lift_006B3FB0
