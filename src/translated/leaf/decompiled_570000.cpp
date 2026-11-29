@@ -3349,3 +3349,44 @@ void fn_00576DB0(uint8_t* begin, uint32_t count, uint32_t arg) {
     }
 }
 } // namespace lift_00576DB0
+
+// [0x00579520] sub_00579520 (164 bytes)
+namespace lift_00579520 {
+// Callee 0x00576DB0: Unknown::forEachElementStride0xA0InitOrUnwind (6 stack args, caller cleans)
+extern void ext_00576DB0(uint8_t* begin, uint32_t count, uint32_t arg, void* self, uint32_t arg2, uint32_t flag);
+// Callee 0x00578F10: thiscall (ecx = self), 4 stack args, callee cleans
+extern void ext_00578F10(void* self, uint8_t* flagPtr, void* self2, uint8_t* end, uint32_t arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void (*mem_00925134)(void);
+
+// @name Unknown::appendElement0xA0
+// @class Unknown
+// @summary Appends one 0xA0-byte element to a begin/end/capEnd vector-like container: constructs in place when capacity allows, otherwise delegates to the grow/insert path.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+// @field Unknown +0x0C uint8_t* capEnd
+void fn_00579520(void* self, uint32_t arg) {
+    uint8_t flag = 0;
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+
+    if (begin != nullptr) {
+        uint8_t* capEnd = lift_field<uint8_t*>(self, 0x0C);
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 0xA0);
+        uint32_t capacity = static_cast<uint32_t>(static_cast<int32_t>(capEnd - begin) / 0xA0);
+        if (count < capacity) {
+            // Fast path: construct the new element at end, then bump end by 0xA0.
+            ext_00576DB0(end, 1, arg, self, arg, static_cast<uint32_t>(flag));
+            end += 0xA0;
+            lift_field<uint8_t*>(self, 0x08) = end;
+            return;
+        }
+    }
+
+    // Slow path: begin must not exceed end (invalid-parameter check, continues regardless).
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        mem_00925134();
+    }
+    ext_00578F10(self, &flag, self, end, arg);
+}
+} // namespace lift_00579520
