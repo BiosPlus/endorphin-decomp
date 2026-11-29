@@ -3090,3 +3090,38 @@ int32_t fn_00469130(void) {
     return ext_004FFFE0(subobj, value);
 }
 } // namespace lift_00469130
+
+// [0x00465DC0] sub_00465DC0 (32 bytes)
+namespace lift_00465DC0 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+// Known callee 0x00493EA0: tailCallVirtualSlot1C8OfHolderObject (Loads the object pointer stored at *self, and if non-null tail-calls its vtable slot at +0x1C8 with that object as this; returns null otherwise.)
+extern void* ext_00493EA0(void* self);
+// Known callee 0x00493EC0: forwardToChildVSlot115 (metadata-only, not called here)
+extern void ext_00493EC0(void* self);
+// Known callee 0x00440690: sub_00440690 (25B, metadata-only, not called here)
+extern void ext_00440690(void);
+// Known callee 0x0043C8F0: sub_0043C8F0 (8B), takes its object in ECX (thiscall-style).
+extern void __thiscall ext_0043C8F0(void* self);
+extern int mem_00ACDB40;
+
+// @name sub_00465DC0
+// @summary Gets an int32 from ext_00594000, passes (result + 0x258) to ext_00493EA0, then tail-calls ext_0043C8F0 with the object at mem_00ACDB40->+0x108 as this.
+// @field Unknown +0x108 void* field_0x108 (object passed as this to ext_0043C8F0)
+void fn_00465DC0(void) {
+    // call ext_00594000; ecx = eax + 0x258; call ext_00493EA0(ecx)
+    const uintptr_t base = static_cast<uint32_t>(ext_00594000());
+    void* const sub = reinterpret_cast<void*>(base + 0x258);
+    (void)ext_00493EA0(sub);
+
+    // eax = mem_00ACDB40; ecx = [eax + 0x108]; jmp ext_0043C8F0 (ecx = this)
+    void* const obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00ACDB40)));
+    void* const target = lift_field<void*>(obj, 0x108);
+    ext_0043C8F0(target);
+
+    // Metadata-only references: listed in CALLEES but never called by these 32 bytes.
+    // Only the address is taken, so no code is emitted and no call is made.
+    (void)&ext_00493EC0;
+    (void)&ext_00440690;
+}
+} // namespace lift_00465DC0
