@@ -2156,3 +2156,31 @@ void fn_0045E770(void* self, void* out, void* keyArg) {
 }
 } // namespace lift_00493270
 } // namespace lift_0045E770
+
+// [0x00450AB0] sub_00450AB0 (66 bytes)
+namespace lift_00450AB0 {
+extern void __stdcall ext_0058F2F0(void* arg, void* self);
+
+// @name fn_00450AB0
+// @class <ClassName> (optional)
+// @summary Initializes an object's base vtable pointers, forwards its argument to ext_0058F2F0, and returns self.
+// @field <ClassName> +0x00 uint32_t field_0x00
+// @field <ClassName> +0x04 uint32_t field_0x04
+// @field <ClassName> +0x08 uint32_t field_0x08
+// @field <ClassName> +0x0C uint32_t field_0x0C
+// @field <ClassName> +0x150 uint32_t field_0x150
+void* __thiscall fn_00450AB0(void* self_raw, void* arg) {
+    uint8_t* self = static_cast<uint8_t*>(self_raw);
+
+    ext_0058F2F0(arg, self);
+
+    *reinterpret_cast<uint32_t*>(self + 0x150) = 0x00928EACu;
+    *reinterpret_cast<uint32_t*>(self + 0x00)  = 0x00935AFCu;
+    *reinterpret_cast<uint32_t*>(self + 0x04)  = 0x00935AB4u;
+    *reinterpret_cast<uint32_t*>(self + 0x08)  = 0x00935A74u;
+    *reinterpret_cast<uint32_t*>(self + 0x0C)  = 0x00935A24u;
+    *reinterpret_cast<uint32_t*>(self + 0x150) = 0x00935A10u;
+
+    return self;
+}
+} // namespace lift_00450AB0
