@@ -4321,3 +4321,49 @@ void fn_005C2920(void* self, const char* name) {
     stringDtor(tmp);
 }
 } // namespace lift_005C2920
+
+// [0x005C29D0] sub_005C29D0 (165 bytes)
+namespace lift_005C29D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+// Callee-cleaned thiscall: ECX = self (the vector pointer loaded from [self]), three stack args.
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// Called here with ECX = &mem_00B43DAC and no stack arguments (one-time static init).
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00B43DB0;
+extern int mem_00B43DAC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::addUniqueNameOrThrow_005C29D0
+// @class Unknown
+// @summary Lazily initializes a static object (guard bit 0 of mem_00B43DB0), builds a temporary std::string from a1, inserts it uniquely into the vector owned by self (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_005C29D0(void* self, const char* a1) {
+    using CtorFn = void (*)(void* thisp, const char* arg);
+    using DtorFn = void (*)(void* thisp);
+
+    // One-time guarded init of the static object at mem_00B43DAC (vtable store 0x00961E6C).
+    if ((mem_00B43DB0 & 1) == 0) {
+        mem_00B43DB0 |= 1;
+        ext_0067A670(static_cast<void*>(&mem_00B43DAC));
+        mem_00B43DAC = 0x00961E6C;
+    }
+
+    // Temporary std::string (sizeof 0x1C, MSVC80 layout) built from a1 via the imported ctor.
+    alignas(8) unsigned char tmp[0x1C];
+    auto ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(static_cast<void*>(tmp), a1);
+
+    // Slot holding the address of the static object; its address is passed as a2.
+    const void* slot = static_cast<const void*>(&mem_00B43DAC);
+
+    // ecx = [self]; InsertUniqueOrThrow(tmp, &slot, true)
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, static_cast<const void*>(tmp), static_cast<const void*>(&slot), true);
+
+    // Destroy the temporary std::string via the imported dtor.
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(static_cast<void*>(tmp));
+}
+} // namespace lift_005C29D0
