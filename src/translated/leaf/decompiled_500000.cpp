@@ -4890,3 +4890,40 @@ uint32_t* fn_0050E140(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_0050E140
+
+// [0x00502BE0] sub_00502BE0 (114 bytes)
+namespace lift_00502BE0 {
+// Known callee 0x004FFC40: getOrInitStaticVtableObject_004FFC40 (Lazily initializes the static object at mem_00AEB2B4 (guard bit 0 in mem_00AEB2B8), then returns its address.)
+extern void* ext_004FFC40();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+// MSVCP80 IAT slots (the slot value is the imported function address).
+extern int mem_00924FE4; // std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FF4; // std::basic_string<char>::~basic_string()
+
+// @name insertStringIntoSortedVector_00502BE0
+// @class Unknown
+// @summary Lazily fetches the static object, copies a1 into a temporary std::string, inserts it into the sorted vector pointed to by this (throwing if already present), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_00502BE0(void* self, const char* a1) {
+    using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StringDtorFn = void(__thiscall*)(void* self);
+
+    void* staticObj = ext_004FFC40();
+
+    // Temporary std::string (MSVC 2005 layout, 28 bytes) constructed from a1.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(tmp, a1);
+
+    void* vec = lift_field<void*>(self, 0);
+    try {
+        ext_00475960(vec, tmp, &staticObj, true);
+    } catch (...) {
+        // Destroy the temporary on the unwind path, as the original SEH frame does.
+        (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+        throw;
+    }
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_00502BE0
