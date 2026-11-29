@@ -3701,3 +3701,27 @@ void fn_00468790(void* self, uint32_t arg0) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_00468790
+
+// [0x00465290] sub_00465290 (43 bytes)
+namespace lift_00465290 {
+// Known callee 0x004651F0: sub_004651F0 (148B). Takes this in ecx, returns bool in al.
+extern uint8_t ext_004651F0(void* self);
+// Known callee 0x006A69BE: thunk_MFC80_ord_4469 (IAT jump thunk forwarding to MFC80!ord_4469.)
+extern void ext_006A69BE(void* self);
+// Known callee 0x00439FD0: sub_00439FD0 (128B). Tail-called with this in ecx.
+extern void ext_00439FD0(void* self);
+extern int mem_00ACDB40;
+
+// @name Unknown::EnterStateIfReady_00465290
+// @class Unknown
+// @summary Gate on ext_004651F0; when it succeeds, set state field to 2, notify via ext_006A69BE, then tail-call ext_00439FD0 with the global at mem_00ACDB40 as this.
+// @field Unknown +0xB4 int32_t field_0xB4
+void fn_00465290(void* self) {
+    if (!ext_004651F0(self)) {
+        return;
+    }
+    lift_field<int32_t>(self, 0xB4) = 2;
+    ext_006A69BE(self);
+    ext_00439FD0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40)));
+}
+} // namespace lift_00465290
