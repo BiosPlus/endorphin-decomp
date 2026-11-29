@@ -4116,3 +4116,31 @@ extern void __thiscall fn_004A0660(void* self, uint32_t arg0, uint32_t node, uin
 }
 } // namespace lift_004A0660
 } // namespace lift_004A18F0
+
+// [0x004AF390]
+namespace lift_004AF390 {
+extern void ext_0041A920(void* self, void* arg);
+extern void* ext_00494000(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
+extern void ext_006A5C5C(void* p);
+
+// @name Object::forwardWithTemps
+// @class Object
+// @summary Builds a temp string-like object and two triples, calls sub_004B07E0 on the member at +4, then frees the temp buffer.
+// @field Object +0x04 void* field_0x04
+extern void fn_004AF390(void* self, uint32_t arg1, uint32_t arg2) {
+    uint32_t tmp[4] = {0, 0, 0, 0};  // tmp[1] is a heap buffer pointer
+    uint32_t triples[6];
+
+    ext_0041A920(tmp, &arg2);
+    ext_00494000(&triples[0], 0xFFFFFFFFu, 0, 0);
+    ext_00494000(&triples[3], 0xFFFFFFFFu, 0, 0);
+
+    void* inner = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x4);
+    ext_004B07E0(inner, tmp, arg1, 2, &triples[3], &triples[0]);
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+}
+} // namespace lift_004AF390
