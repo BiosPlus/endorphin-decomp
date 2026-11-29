@@ -2866,3 +2866,77 @@ void fn_00589590(void* name, uint8_t flag) {
     reinterpret_cast<dtor_fn>(iat_fn(mem_00924FF4))(tmp_a);
 }
 } // namespace lift_00589590
+
+// [0x00588BC0] sub_00588BC0 (335 bytes)
+namespace lift_00588BC0 {
+// Callees (signatures inferred from the call sites in the original disassembly).
+extern void* ext_00587D80(void* self, void* arg);          // ctor, this=ECX, one stack arg
+extern void* ext_00587DF0(void* self);                     // ctor, this=ECX
+extern void* ext_00584C30(void* out);                      // TypeNameStringApply: fills std::string at out, returns out
+extern void* ext_00403560(void* self, const void* src);    // StringExceptionWithMember::ctor, returns self
+extern void* ext_006A5C62(uint32_t size);                  // MFC80 ord_762 (operator new)
+extern void  ext_006A6DD2(void* obj, const void* info);    // MSVCR80 _CxxThrowException (never returns)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* src, const void* dst, int32_t isRef); // MSVCR80 __RTDynamicCast
+
+// Data and IAT slots referenced by the original code.
+extern int mem_00924FE4;   // IAT slot: std::string(const char*) constructor
+extern int mem_00924FD0;   // IAT slot: std::string operator+(const string&, const string&)
+extern int mem_00A2E2BC;   // type_info source descriptor for RTDynamicCast
+extern int mem_00A85CD4;   // type_info target descriptor for RTDynamicCast
+extern int mem_0092F9D4;   // string literal used as the exception message prefix
+extern int mem_009D47A4;   // _ThrowInfo for the thrown exception object
+
+// @name CastOrCreate_00588BC0
+// @summary If a1 is null, allocates a 0x154-byte object and constructs it with no argument; otherwise dynamic-casts a1 and allocates/constructs the 0x154-byte object from the cast result, or throws an exception built from the type name when the cast fails.
+
+namespace {
+
+// MSVC-layout std::string (28 bytes); used only because the original calls MSVCP80 through IAT slots.
+struct MsvcString {
+    alignas(8) unsigned char bytes[0x1C];
+};
+
+using StrCtorFn = void* (*)(void* self, const char* s);
+using StrAddFn  = void* (*)(void* ret, const void* lhs, const void* rhs);
+
+}  // namespace
+
+void* fn_00588BC0(void* a1) {
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00587DF0(obj);
+    }
+
+    void* casted = ext_006A6E9E(a1, 0, &mem_00A2E2BC, &mem_00A85CD4, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00587D80(obj, casted);
+    }
+
+    // Cast failed: build "<literal> + <type name>" and throw it.
+    MsvcString typeName{};
+    MsvcString prefix{};
+    MsvcString message{};
+    MsvcString exc{};   // exception object storage (size inferred from the original stack frame)
+
+    void* nameStr = ext_00584C30(typeName.bytes);
+
+    auto strCtor = reinterpret_cast<StrCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    strCtor(prefix.bytes, reinterpret_cast<const char*>(&mem_0092F9D4));
+
+    auto strAdd = reinterpret_cast<StrAddFn>(*reinterpret_cast<void**>(&mem_00924FD0));
+    void* msg = strAdd(message.bytes, prefix.bytes, nameStr);
+
+    ext_00403560(exc.bytes, msg);
+    ext_006A6DD2(exc.bytes, &mem_009D47A4);
+
+    // _CxxThrowException does not return.
+    return nullptr;
+}
+} // namespace lift_00588BC0
