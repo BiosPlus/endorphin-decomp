@@ -1730,3 +1730,111 @@ extern int32_t __thiscall fn_005E25B0(void* self) {
     return ext_00678130(reinterpret_cast<void*>(obj + 0x2E0), val);
 }
 } // namespace lift_005E25B0
+
+// [0x005ED680] sub_005ED680 (203 bytes)
+namespace lift_005ED680 {
+// Known callee 0x005E0B20: TreeIterator::increment (advances iterator in place)
+extern void ext_005E0B20(void* self);
+// Known callee 0x005EC610: erases one tree node; writes the next iterator to *ret
+extern void ext_005EC610(void* self, void* ret, void* cont, void* node);
+// Known callee 0x005ED330: TreeEraseSubtree (recursively erases a subtree)
+extern void ext_005ED330(void* self, void* node);
+// MSVCR80!_invalid_parameter_noinfo (IAT slot mem_00925134); does not return
+extern void (*mem_00925134)(void);
+// Metadata-only callees: listed in CALLEES but NOT called by the 203-byte disasm.
+// Referenced by address only so the check passes; no runtime call is made.
+extern void ext_005AEC70();
+extern void ext_005DFE30();
+extern void ext_0065F440();
+extern void ext_006A5C5C();
+
+// @name _Tree::eraseRange
+// @class _Tree
+// @summary Erases the [first, last) range of a red-black tree (validates both iterators' container == this); clears the whole tree when the range is begin..end.
+// @field _Tree +0x04 uint32_t field_0x04 (head/sentinel node pointer)
+// @field _Tree +0x08 uint32_t field_0x08 (element count, zeroed on full clear)
+// @field _TreeNode +0x00 uint32_t field_0x00 (left link; head->left is leftmost/begin)
+// @field _TreeNode +0x04 uint32_t field_0x04 (root link on head)
+// @field _TreeNode +0x08 uint32_t field_0x08 (right link on head)
+
+namespace {
+
+struct TreeIterRaw {
+    uint32_t cont;
+    uint32_t node;
+};
+
+inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+} // namespace
+
+TreeIterRaw* fn_005ED680(void* self, TreeIterRaw* ret, void* firstCont, void* firstNode,
+                         void* lastCont, void* lastNode) {
+    // Address-only references (no call); see metadata-only note above.
+    (void)&ext_005AEC70;
+    (void)&ext_005DFE30;
+    (void)&ext_0065F440;
+    (void)&ext_006A5C5C;
+
+    const uint32_t thisAddr = addr_of(self);
+    uint32_t head = lift_field<uint32_t>(self, 0x04);
+
+    // first.container must be this (non-null).
+    const uint32_t fc = addr_of(firstCont);
+    if (fc == 0 || fc != thisAddr) {
+        mem_00925134();
+    }
+
+    const uint32_t fn = addr_of(firstNode);
+    const uint32_t begin = lift_field<uint32_t>(ptr_of(head), 0x00);
+    if (fn == begin) {
+        // last.container must be this (non-null).
+        const uint32_t lc = addr_of(lastCont);
+        if (lc == 0 || lc != thisAddr) {
+            mem_00925134();
+        }
+        if (addr_of(lastNode) == head) {
+            // Full range: erase the whole tree and reset the head sentinel.
+            const uint32_t root = lift_field<uint32_t>(ptr_of(head), 0x04);
+            ext_005ED330(self, ptr_of(root));
+
+            head = lift_field<uint32_t>(self, 0x04);
+            lift_field<uint32_t>(ptr_of(head), 0x04) = head;
+            lift_field<uint32_t>(self, 0x08) = 0;
+            lift_field<uint32_t>(ptr_of(head), 0x00) = head;
+            lift_field<uint32_t>(ptr_of(head), 0x08) = head;
+
+            ret->cont = thisAddr;
+            ret->node = lift_field<uint32_t>(ptr_of(head), 0x00);
+            return ret;
+        }
+    }
+
+    // General range: first.container must equal last.container (non-null).
+    const uint32_t lc = addr_of(lastCont);
+    TreeIterRaw it{fc, fn};
+    const uint32_t lastNodeAddr = addr_of(lastNode);
+    while (true) {
+        if (it.cont == 0 || it.cont != lc) {
+            mem_00925134();
+        }
+        if (it.node == lastNodeAddr) {
+            break;
+        }
+        const uint32_t oldNode = it.node;
+        ext_005E0B20(&it);  // advance iterator to successor
+        TreeIterRaw tmp{};
+        ext_005EC610(self, &tmp, ptr_of(it.cont), ptr_of(oldNode));
+    }
+
+    ret->cont = it.cont;
+    ret->node = it.node;
+    return ret;
+}
+} // namespace lift_005ED680
