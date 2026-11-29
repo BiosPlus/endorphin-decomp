@@ -2813,3 +2813,39 @@ void fn_005DE8E0(void* self, const char* a1) {
     ext_00475960(lift_field<void*>(self, 0), &name, &mem_00B45B10, true);
 }
 } // namespace lift_005DE8E0
+
+// [0x005DE6D0] sub_005DE6D0 (165 bytes)
+namespace lift_005DE6D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B45AFC;
+extern int mem_00B45AF8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVector_005DE6D0
+// @class Unknown
+// @summary Lazily initializes the static object at mem_00B45AF8, then inserts a std::string built from a1 into the sorted vector held at this (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE6D0(void* self, const char* a1) {
+    // One-time guard initialization of the static object at mem_00B45AF8.
+    if ((mem_00B45AFC & 1) == 0) {
+        mem_00B45AFC |= 1;
+        ext_0067A670(&mem_00B45AF8, 0);
+        mem_00B45AF8 = 0x967334;
+    }
+
+    // Temporary std::string copy of a1 (constructed and destroyed in this scope).
+    // The original calls the MSVCP80 basic_string ctor/dtor via mem_00924FE4 / mem_00924FF4;
+    // they are modelled by the std::string lifetime below, so only reference the slots.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string name(a1);
+    const void* nameSlot = &name;
+
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &nameSlot, &name, true);
+}
+} // namespace lift_005DE6D0
