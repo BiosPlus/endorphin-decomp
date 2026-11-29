@@ -2127,3 +2127,22 @@ extern void __thiscall fn_005B1CA0(void* self, float arg) {
     ext_0065C650(handle);
 }
 } // namespace lift_005B1CA0
+
+// [0x005B5AF0] sub_005B5AF0 (92 bytes)
+namespace lift_005B5AF0 {
+extern void __thiscall ext_005B5780(void* self, uint32_t arg);
+extern int __cdecl ext_006A6C87(void* fn);
+extern uint32_t mem_00B43614;
+extern uint8_t mem_00B435C8;
+
+// @name getStaticObject_00B435C8
+// @summary One-time guarded init of the static object at 0xB435C8 (ext_005B5780 with arg 0, then atexit registration of 0x0091DCF0); returns its address.
+void* fn_005B5AF0() {
+    if ((mem_00B43614 & 1u) == 0) {
+        mem_00B43614 |= 1u;
+        ext_005B5780(&mem_00B435C8, 0u);
+        ext_006A6C87(reinterpret_cast<void*>(uintptr_t{0x0091DCF0u}));
+    }
+    return &mem_00B435C8;
+}
+} // namespace lift_005B5AF0
