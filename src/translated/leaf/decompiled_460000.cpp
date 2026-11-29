@@ -3504,3 +3504,58 @@ void sub_0046B190(void* self)
     }
 }
 } // namespace lift_0046B190
+
+// [0x00468190] sub_00468190 (185 bytes)
+namespace lift_00468190 {
+// Known callee 0x006690D0 (sub_006690D0, 106B): no args; returns the object pointer (eax) used as `this` below.
+void* ext_006690D0();
+// Known callee 0x00669A90: SubobjectDispatch_00669A90 (thiscall: self=ecx, a1..a3 on stack; returns a1).
+DWORD __thiscall ext_00669A90(void* self, DWORD a1, DWORD a2, DWORD a3);
+// MSVCP80 IAT slot: std::basic_string<char>::basic_string(const char*), __thiscall.
+extern uint32_t mem_00924FE4;
+// MSVCP80 IAT slot: std::basic_string<char>::~basic_string(), __thiscall.
+extern uint32_t mem_00924FF4;
+// MSVCP80 IAT slot: std::basic_string<char>::c_str() const, __thiscall -> const char*.
+extern uint32_t mem_00924FF0;
+
+// @name Unknown::dispatchStringsAndNotify_00468190
+// @class Unknown
+// @summary Builds two std::string literals, passes them with an output string to SubobjectDispatch_00669A90, then calls virtual slot 10 of the object with the output's c_str() and 0.
+// @field Unknown +0x00 void** vtbl
+void fn_00468190() {
+    // MSVC std::string (VS2005 layout) is 0x1C bytes; these are opaque storage for the ext_ calls.
+    alignas(8) uint8_t strA[0x1C];
+    alignas(8) uint8_t strB[0x1C];
+    alignas(8) uint8_t strC[0x1C];
+
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    using DtorFn = void(__thiscall*)(void* self);
+    using CStrFn = const char*(__thiscall*)(void* self);
+    using VirtFn = void(__thiscall*)(void* self, const char* s, DWORD zero);
+
+    auto strCtor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strCStr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+
+    void* self = ext_006690D0();
+    strCtor(strA, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093A460u)));
+    strCtor(strB, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093A458u)));
+
+    // a1 = &strC (output buffer), a2 = &strB, a3 = &strA.
+    ext_00669A90(self,
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(strC)),
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(strB)),
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(strA)));
+
+    strDtor(strB);
+    strDtor(strA);
+
+    void** vtbl = *static_cast<void***>(self);
+    const char* text = strCStr(strC);
+    // Virtual slot at [vtbl + 0x28] on the 32-bit target (pointer index 10).
+    auto virt = reinterpret_cast<VirtFn>(vtbl[10]);
+    virt(self, text, 0);
+
+    strDtor(strC);
+}
+} // namespace lift_00468190
