@@ -1961,3 +1961,97 @@ int32_t fn_0080FCF0(uint32_t* out_str, const char* fmt, ...) {
     return result;
 }
 } // namespace lift_0080FCF0
+
+// [0x00809DF0]
+namespace lift_00809DF0 {
+// @name FreeObjectWithSubTable
+// @summary Frees an object, its optional sub-table entries and array, and its own buffer fields via GlobalFreeForwarder.
+// @field Object +0x08 void* field_0x08
+// @field Object +0x10 void* field_0x10
+// @field Object +0x14 void* field_0x14
+// @field Object +0x20 void* field_0x20
+
+extern void* ext_0080CA10(void* hMem);
+
+void fn_00809DF0(void* obj) {
+    if (void* p08 = lift_field<void*>(obj, 0x08)) {
+        ext_0080CA10(p08);
+    }
+
+    if (void* sub = lift_field<void*>(obj, 0x10)) {
+        if (void* entries = lift_field<void*>(sub, 0x18)) {
+            uint32_t i = 0;
+            uint32_t offset = 0;
+            while (i < lift_field<uint32_t>(sub, 0x14)) {
+                void* base = lift_field<void*>(sub, 0x18);
+                if (void* item = lift_field<void*>(base, offset + 0x0C)) {
+                    ext_0080CA10(item);
+                }
+                ++i;
+                offset += 0x10;
+            }
+            ext_0080CA10(lift_field<void*>(sub, 0x18));
+        }
+        ext_0080CA10(sub);
+    }
+
+    if (void* p14 = lift_field<void*>(obj, 0x14)) {
+        ext_0080CA10(p14);
+    }
+
+    if (void* p20 = lift_field<void*>(obj, 0x20)) {
+        ext_0080CA10(p20);
+    }
+
+    ext_0080CA10(obj);
+}
+} // namespace lift_00809DF0
+
+// [0x0080AC50]
+namespace lift_0080AC50 {
+// @name getOrAllocTlsBuffer_0080AC50
+// @summary Lazily allocates a TLS slot and per-thread 0x5000-byte buffer descriptor, returning the descriptor pointer.
+
+
+extern uint32_t mem_00AB5C70;
+extern uint32_t mem_00B73C70;
+extern uint32_t (__stdcall *mem_009242BC)(void);
+extern void* (__stdcall *mem_009242B8)(uint32_t dwTlsIndex);
+extern uint32_t (__stdcall *mem_009242B4)(uint32_t dwTlsIndex, void* lpTlsValue);
+
+extern void* ext_0080B530(uint32_t size);
+extern void* ext_0080B560(void* hMem);
+
+void* fn_0080AC50() {
+    if (mem_00AB5C70 != 0) {
+        mem_00B73C70 = mem_009242BC();
+        mem_00AB5C70 = 0;
+    }
+
+    void* tls_val = mem_009242B8(mem_00B73C70);
+    if (tls_val != nullptr) {
+        return tls_val;
+    }
+
+    void* block = ext_0080B530(0x8);
+    if (block == nullptr) {
+        return nullptr;
+    }
+
+    void* buf = ext_0080B530(0x5000);
+    lift_field<void*>(block, 0x4) = buf;
+    if (buf == nullptr) {
+        ext_0080B560(block);
+        return nullptr;
+    }
+
+    lift_field<uint32_t>(block, 0x0) = 0x5000;
+    if (mem_009242B4(mem_00B73C70, block) == 0) {
+        ext_0080B560(lift_field<void*>(block, 0x4));
+        ext_0080B560(block);
+        return nullptr;
+    }
+
+    return block;
+}
+} // namespace lift_0080AC50
