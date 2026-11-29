@@ -8,7 +8,9 @@
 // Recovered field layout for Derived:
 namespace lifted_layout {
 struct Derived_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x0063E7F0)
+    // +0x0   std::string <base string (MSVC std::string, 0x1C bytes)>  (evidence: 0x004F0140) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x0063E7F0) // CONFLICT: multiple definitions at +0x0
+    // +0x1C  PtrVector                <vec>  (evidence: 0x004F0140)
     // +0x24  std::string              name  (evidence: 0x0063E7F0)
 };
 } // namespace lifted_layout

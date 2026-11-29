@@ -2202,3 +2202,28 @@ void* fn_004F03D0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004F03D0
+
+// [0x004F0140] sub_004F0140 (82 bytes)
+namespace lift_004F0140 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* __thiscall ext_004A6970(void* self, const void* other);
+extern int mem_00924FE0;
+
+// @name Derived::Derived(const Derived&)
+// @class Derived
+// @summary Copy constructor: copy-constructs the std::string base at +0x00 from other, then copy-constructs the PtrVector member at +0x1C from other+0x1C; returns this.
+// @field Derived +0x00 std::string <base string (MSVC std::string, 0x1C bytes)>
+// @field Derived +0x1C PtrVector <vec>
+void* __thiscall fn_004F0140(void* self, const void* other) {
+    // std::string copy constructor, resolved through the IAT slot at 0x924FE0.
+    using StrCopyCtor = void* (__thiscall*)(void* self, const void* other);
+    auto strCopy = reinterpret_cast<StrCopyCtor>(*reinterpret_cast<void* const*>(&mem_00924FE0));
+    strCopy(self, other);
+
+    // PtrVector copy constructor for the member at +0x1C.
+    ext_004A6970(static_cast<unsigned char*>(self) + 0x1C,
+                 static_cast<const unsigned char*>(other) + 0x1C);
+
+    return self;
+}
+} // namespace lift_004F0140
