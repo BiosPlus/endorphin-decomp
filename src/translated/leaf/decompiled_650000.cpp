@@ -2406,3 +2406,41 @@ void* __thiscall fn_00650800(void* self) {
     return sub;
 }
 } // namespace lift_00650800
+
+// [0x0051A780] sub_0051A780 (259 bytes)
+namespace lift_0051A780 {
+// CRT _invalid_parameter_noinfo IAT slot (metadata reference only).
+extern int mem_00925134;
+
+// @name seekFloatKeyFloor_0051A780
+// @summary Advances the cursor iterator (arg2) to the last float in sorted range (arg1) that is <= (x + y), resetting to range begin when the key is below the current cursor.
+// @field FloatKeyRange +0x04 float* field_0x04
+// @field FloatKeyRange +0x08 float* field_0x08
+// @field FloatKeyIter +0x00 void* field_0x00
+// @field FloatKeyIter +0x04 float* field_0x04
+void __cdecl fn_0051A780(void* range, void* iter, float x, float y) {
+    // The MSVC CRT _invalid_parameter_noinfo checks from the original are
+    // omitted: they only fire on corrupt iterator state.
+    (void)&mem_00925134;
+    const float key = x + y;
+
+    if (key < *lift_field<float*>(iter, 4)) {
+        lift_field<void*>(iter, 0) = range;
+        lift_field<float*>(iter, 4) = lift_field<float*>(range, 4);
+    }
+
+    void* owner = lift_field<void*>(iter, 0);
+    float* pos = lift_field<float*>(iter, 4);
+    float* const end = lift_field<float*>(range, 8);
+
+    while (pos != end) {
+        float* next = pos + 2; // 8-byte stride: (float key, float value)
+        if (next == end || key < *next) {
+            lift_field<void*>(iter, 0) = owner;
+            lift_field<float*>(iter, 4) = pos;
+            return;
+        }
+        pos = next;
+    }
+}
+} // namespace lift_0051A780
