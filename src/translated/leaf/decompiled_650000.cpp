@@ -4577,3 +4577,35 @@ void __thiscall fn_0065B550(void* self) {
     ext_00672D10(base + 0x08);
 }
 } // namespace lift_0065B550
+
+// [0x00518650]
+namespace lift_00518650 {
+extern void ext_005184D0(void* self, int32_t* value);
+
+// @name Grid::GetWrappedNeighborIndex
+// @class Grid
+// @summary Computes the wrapped flat grid index of one of the 8 neighbors of a given cell index.
+// @field Grid +0x00 int32_t baseOffset
+// @field Grid +0x04 int32_t width
+int32_t __thiscall fn_00518650(void* self, int32_t index, int32_t dir) {
+    static constexpr int32_t kNeighborOffsets[8][2] = {
+        {-1, -1},
+        { 0, -1},
+        { 1, -1},
+        {-1,  0},
+        { 1,  0},
+        {-1,  1},
+        { 0,  1},
+        { 1,  1},
+    };
+
+    int32_t width = lift_field<int32_t>(self, 0x04);
+    int32_t x = (index % width) + kNeighborOffsets[dir][0];
+    int32_t y = (index / width) + kNeighborOffsets[dir][1];
+
+    ext_005184D0(self, &x);
+    ext_005184D0(self, &y);
+
+    return lift_field<int32_t>(self, 0x04) * y + lift_field<int32_t>(self, 0x00) + x;
+}
+} // namespace lift_00518650
