@@ -2446,3 +2446,38 @@ bool fn_0045EA60(void* self, uint32_t key) {
     return true;
 }
 } // namespace lift_0045EA60
+
+// [0x0045F550]
+namespace lift_0045F550 {
+// @name DualTree_destroy
+// @summary Destroys two embedded red-black tree members at +0x0C and +0x00 by erasing all nodes and freeing their sentinel heads.
+// @field DualTree +0x04 uint32_t tree0_head
+// @field DualTree +0x08 uint32_t tree0_size
+// @field DualTree +0x0C uint32_t tree1_base
+// @field DualTree +0x10 uint32_t tree1_head
+// @field DualTree +0x14 uint32_t tree1_size
+
+
+extern void __thiscall ext_005DF840(void* self, void* out_iter, void* tree1, uint32_t first, void* tree2, uint32_t last);
+extern void __cdecl ext_006A5C5C(uint32_t ptr);
+
+void __thiscall fn_0045F550(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t iter_buf[2];
+
+    uint8_t* tree1 = base + 0x0C;
+    uint32_t head1 = lift_field<uint32_t>(tree1, 0x04);
+    uint32_t first1 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(head1));
+    ext_005DF840(tree1, iter_buf, tree1, first1, tree1, head1);
+    ext_006A5C5C(lift_field<uint32_t>(tree1, 0x04));
+    lift_field<uint32_t>(tree1, 0x04) = 0;
+    lift_field<uint32_t>(tree1, 0x08) = 0;
+
+    uint32_t head0 = lift_field<uint32_t>(base, 0x04);
+    uint32_t first0 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(head0));
+    ext_005DF840(base, iter_buf, base, first0, base, head0);
+    ext_006A5C5C(lift_field<uint32_t>(base, 0x04));
+    lift_field<uint32_t>(base, 0x04) = 0;
+    lift_field<uint32_t>(base, 0x08) = 0;
+}
+} // namespace lift_0045F550
