@@ -3590,3 +3590,22 @@ void fn_0067C940(void* self, uint32_t stackArg0) {
     ext_00694840(addr(0x10), self);
 }
 } // namespace lift_0067C940
+
+// [0x0067DE70]
+namespace lift_0067DE70 {
+// @name initIdentityRotatedPadded_0067DE70
+// @summary Builds a 3x3 identity in a local buffer, applies ext_0067DAD0 to it, rotates it by angle via fn_0067DC60, then copies it into the padded matrix at self via fn_0067DB10.
+
+void ext_0067DAD0(void* self, float* out);
+void ext_0067DC60(void* self, float angle);
+void ext_0067DB10(void* self, const void* src);
+
+void fn_0067DE70(void* self, float angle) {
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(self, m);
+    ext_0067DC60(m, angle);
+    ext_0067DB10(self, m);
+}
+} // namespace lift_0067DE70
