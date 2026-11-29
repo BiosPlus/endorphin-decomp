@@ -2623,3 +2623,39 @@ void fn_005DE4C0(void* self, const char* a1) {
     // ~std::string() runs at scope exit, matching the original cleanup call.
 }
 } // namespace lift_005DE4C0
+
+// [0x005DE780] sub_005DE780 (165 bytes)
+namespace lift_005DE780 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; called here with no stack argument, constructs the function-local static at 0x00B45B00.)
+extern void ext_0067A670(void* self);
+// Guard dword for the function-local static at 0x00B45B00 (bit 0 = initialized/in-progress).
+extern int mem_00B45B04;
+// Function-local static object at 0x00B45B00; its first dword is set to the vtable 0x009674E4 after construction.
+extern int mem_00B45B00;
+// MSVCP80 std::string(const char*) IAT slot; replaced by the portable std::string temporary below.
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor IAT slot; replaced by the portable std::string temporary below.
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrWithStaticSlotChecked_005DE780
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B45B00, then builds a std::string from the C-string a1 and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the duplicate-throw flag set.
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE780(void* self, const char* a1) {
+    static_cast<void>(&mem_00924FE4);
+    static_cast<void>(&mem_00924FF4);
+
+    // One-time initialization guard for the static object at 0x00B45B00.
+    if ((mem_00B45B04 & 1) == 0) {
+        mem_00B45B04 |= 1;
+        ext_0067A670(static_cast<void*>(&mem_00B45B00));
+        mem_00B45B00 = 0x009674E4;
+    }
+
+    void* slot = static_cast<void*>(&mem_00B45B00);
+    std::string tmp(a1);
+    ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
+}
+} // namespace lift_005DE780
