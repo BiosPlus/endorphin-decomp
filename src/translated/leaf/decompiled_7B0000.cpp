@@ -2939,3 +2939,69 @@ int32_t fn_007BC450(void* self) {
     return 0;
 }
 } // namespace lift_007BC450
+
+// [0x007BF630] sub_007BF630 (159 bytes)
+namespace lift_007BF630 {
+// Known callee 0x00798840: UnknownClass::computeRowByteSize (Returns the byte size of a row: (u16 +0x40 * u32 +0x24, times u16 +0x4e when word +0x72 == 1), rounded up to whole bytes.)
+extern uint32_t ext_00798840(void* self);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
+extern uint32_t ext_007AF200(const void* self);
+// Format strings (rdata)
+extern const char mem_00AB25C8[];
+extern const char mem_00AB2580[];
+
+// @name ConfigureRowDecoder
+// @class UnknownClass
+// @summary Validates the row's sample mode at +0x1cc->+0x00 and fills the output record (+0x04 multiplier, +0x08 row byte size); reports bad modes via the hook and returns 0, else returns 1.
+// @field UnknownClass +0x00 uint32_t field_0x00
+// @field UnknownClass +0x0c uint32_t field_0x0c
+// @field UnknownClass +0x40 uint16_t field_0x40
+// @field UnknownClass +0x4e uint16_t field_0x4e
+// @field UnknownClass +0x72 uint16_t field_0x72
+// @field UnknownClass +0x1cc uint32_t field_0x1cc
+uint32_t fn_007BF630(void* self) {
+    // Output record pointer (32-bit guest pointer stored in self+0x1cc).
+    uint8_t* out = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1cc)));
+    uint32_t mode = lift_field<uint32_t>(out, 0);
+
+    if (mode == 1) {
+        return 1;
+    }
+
+    if (mode != 2) {
+        // Unsupported mode: report via hook with the format string.
+        ext_0079B140(lift_field<uint32_t>(self, 0),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB25C8)),
+                     mode);
+        return 0;
+    }
+
+    uint16_t bits = lift_field<uint16_t>(self, 0x40);
+    if (bits != 8 && bits != 0x10) {
+        // Horizontal differencing unsupported for this sample width.
+        ext_0079B140(lift_field<uint32_t>(self, 0),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB2580)),
+                     static_cast<uint32_t>(bits));
+        return 0;
+    }
+
+    uint32_t multiplier = 1;
+    if (lift_field<uint16_t>(self, 0x72) == 1) {
+        multiplier = lift_field<uint16_t>(self, 0x4e);
+    }
+    lift_field<uint32_t>(out, 4) = multiplier;
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x0c);
+    uint32_t rowBytes;
+    if ((flags & 0x400u) != 0) {
+        rowBytes = ext_007AF200(self);
+    } else {
+        rowBytes = ext_00798840(self);
+    }
+    lift_field<uint32_t>(out, 8) = rowBytes;
+    return 1;
+}
+} // namespace lift_007BF630
