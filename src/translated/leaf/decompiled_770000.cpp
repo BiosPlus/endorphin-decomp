@@ -1140,3 +1140,54 @@ void fn_0077E950(void* self, void* arg) {
 }
 } // namespace lift_0077E710
 } // namespace lift_0077E950
+
+// [0x0077C990] sub_0077C990 (224 bytes)
+namespace lift_0077C990 {
+// @name sub_0077C990
+// @summary Auto-lifted identical-shape clone of 0x00763910 (RowArray::insertDistinctRows_00763910).
+namespace lift_00763910 {
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (Returns this + 8 * index (32-bit address of an 8-byte element in an array based at this); thiscall, one stack argument, callee pops 4.)
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name RowArray::insertDistinctRows_00763910
+// @class RowArray
+// @summary For each 0x20-byte row i below count, compares the first three 8-byte doubles of the rows in a1 and a2 (via GetAddressAt8); if any differ, calls InsertAt on a3 with index *a3 and elem &i.
+// @field RowArray +0x00 int32_t count
+// @field RowArray +0x10 uint32_t base
+// @field DynamicArray +0x00 int32_t field_0x00
+void fn_0077C990(void* a1, void* a2, void* a3) {
+    // Reads the double stored at a 32-bit guest address.
+    auto f64At = [](uint32_t addr) -> double {
+        return *reinterpret_cast<const double*>(static_cast<uintptr_t>(addr));
+    };
+    // x87 fcomp + test ah,0x40: "equal" iff C3 set; unordered also sets C3, so
+    // a pair counts as different only when it is strictly less or greater.
+    auto differs = [&f64At](uint32_t lhs, uint32_t rhs) -> bool {
+        const double x = f64At(lhs);
+        const double y = f64At(rhs);
+        return (x < y) || (x > y);
+    };
+
+    const int32_t count = lift_field<int32_t>(a1, 0x00);
+    for (int32_t i = 0; i < count; ++i) {
+        const uint32_t off = static_cast<uint32_t>(i) * 0x20u;
+        const uint32_t baseA = lift_field<uint32_t>(a1, 0x10) + off;
+        const uint32_t baseB = lift_field<uint32_t>(a2, 0x10) + off;
+
+        // Compare elements 0, 1, 2 in order; stop at the first mismatch.
+        bool mismatch = false;
+        for (uint32_t k = 0; k < 3 && !mismatch; ++k) {
+            const uint32_t pa = ext_006D23F0(baseA, k);
+            const uint32_t pb = ext_006D23F0(baseB, k);
+            mismatch = differs(pa, pb);
+        }
+
+        if (mismatch) {
+            ext_006D2170(a3, lift_field<int32_t>(a3, 0x00), &i);
+        }
+    }
+}
+} // namespace lift_00763910
+} // namespace lift_0077C990

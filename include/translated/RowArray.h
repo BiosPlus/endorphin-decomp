@@ -8,7 +8,7 @@
 // Recovered field layout for RowArray:
 namespace lifted_layout {
 struct RowArray_Fields {
-    // +0x0   int32_t                  count  (evidence: 0x00763910)
-    // +0x10  uint32_t                 base  (evidence: 0x00763910)
+    // +0x0   int32_t                  count  (evidence: 0x00763910, 0x0077C990)
+    // +0x10  uint32_t                 base  (evidence: 0x00763910, 0x0077C990)
 };
 } // namespace lifted_layout

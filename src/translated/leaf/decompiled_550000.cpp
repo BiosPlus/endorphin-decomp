@@ -5314,3 +5314,71 @@ void fn_005533A0(void* self, float* out, float x, float y, float z) {
 }
 } // namespace lift_00553290
 } // namespace lift_005533A0
+
+// [0x00556500] sub_00556500 (190 bytes)
+namespace lift_00556500 {
+// @name sub_00556500
+// @summary Auto-lifted identical-shape clone of 0x005977A0 (Unknown::findIteratorInRange_005977A0).
+namespace lift_005977A0 {
+// Known callee 0x00477A30 (cdecl, 5 args, returns a 32-bit position).
+uint32_t ext_00555420(uint32_t begin, uint32_t end, const uint32_t* val, uint32_t hint, uint32_t zero);
+// IAT slot 0x00925134: _invalid_parameter_noinfo
+extern uint32_t (*mem_00925134)(void);
+
+// @name Unknown::findIteratorInRange_005977A0
+// @class Unknown
+// @summary Range search over {begin,end}: calls ext_00477A30 for a position, validates it, and writes {self, position} (or {self, end}) to the hidden return slot.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+uint32_t* __thiscall fn_00556500(void* self, uint32_t* out, const uint32_t* val) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t hint = 0; // local byte at [esp+0x10]; the asm widens it to a dword
+
+    uint32_t end = lift_field<uint32_t>(s, 0x08);
+    if (lift_field<uint32_t>(s, 0x04) > end) {
+        mem_00925134();
+    }
+
+    uint32_t begin = lift_field<uint32_t>(s, 0x04);
+    if (begin > lift_field<uint32_t>(s, 0x08)) {
+        mem_00925134();
+    }
+
+    uint32_t pos = ext_00555420(begin, end, val, hint, 0);
+
+    end = lift_field<uint32_t>(s, 0x08);
+    if (lift_field<uint32_t>(s, 0x04) > end) {
+        mem_00925134();
+    }
+    if (s == nullptr) {
+        mem_00925134();
+    }
+
+    if (pos != end) {
+        if (s == nullptr) {
+            mem_00925134();
+        }
+        if (pos >= lift_field<uint32_t>(s, 0x08)) {
+            mem_00925134();
+        }
+        const uint32_t key = *val;
+        const uint32_t pos_key = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(pos));
+        if (!(key < pos_key)) {
+            out[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s));
+            out[1] = pos;
+            return out;
+        }
+    }
+
+    // Fallback: return {self, end}.
+    const uint32_t last = lift_field<uint32_t>(s, 0x08);
+    out[0] = 0;
+    if (lift_field<uint32_t>(s, 0x04) > last) {
+        mem_00925134();
+    }
+    out[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s));
+    out[1] = last;
+    return out;
+}
+} // namespace lift_005977A0
+} // namespace lift_00556500
