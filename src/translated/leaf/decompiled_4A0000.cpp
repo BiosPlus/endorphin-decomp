@@ -3191,3 +3191,50 @@ void fn_004A5580(void* self, const char* name) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004A5580
+
+// [0x004A5630] sub_004A5630 (165 bytes)
+namespace lift_004A5630 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern uintptr_t mem_00ADE140;  // guard word; bit 0 = static object initialized
+extern uintptr_t mem_00ADE13C;  // static object; first DWORD is its vtable
+extern uintptr_t mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor: thiscall(this, src)
+extern uintptr_t mem_00924FF4;  // MSVCP80 basic_string dtor: thiscall(this)
+
+// @name registerStaticEntry_004A5630
+// @summary Lazily initializes a static object at 0x00ADE13C (first DWORD set to vtable 0x0094117C), then inserts a std::string built from a1 into the vector referenced by self+0x00 via Vector::InsertUniqueOrThrow (a3 = true).
+// @field field_0x00 void* ownerVector (self+0x00: pointer passed as `this` to 0x00475960)
+void fn_004A5630(void* self, const char* a1) {
+    // SEH frame (push -1 / scope table 0x887df7 / fs:[0]) and state-number writes are omitted.
+
+    // One-time initialization of the static object.
+    if ((mem_00ADE140 & 1u) == 0) {
+        mem_00ADE140 |= 1u;
+        auto storeFirstDword = reinterpret_cast<uint32_t (__thiscall*)(void*, uint32_t)>(ext_0067A670);
+        // The asm pushes no argument; the callee reads the saved `self` slot as its stack argument.
+        storeFirstDword(reinterpret_cast<void*>(&mem_00ADE13C),
+                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        mem_00ADE13C = 0x0094117Cu;
+    }
+
+    // Temporary std::string constructed from a1.
+    alignas(8) unsigned char tmp[0x1C];
+    auto strFromCStr = reinterpret_cast<void (__thiscall*)(void*, const char*)>(mem_00924FE4);
+    strFromCStr(tmp, a1);
+
+    // a2 is the address of a 32-bit slot that holds the static object's address.
+    uint32_t objRef = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00ADE13C));
+    const void* a2 = &objRef;
+
+    // Vector::InsertUniqueOrThrow(this = *self, a1 = &tmp, a2, a3 = true)
+    void* vecThis = lift_field<void*>(self, 0x00);
+    auto insertUnique = reinterpret_cast<bool (__thiscall*)(void*, const void*, const void*, bool)>(ext_00475960);
+    (void)insertUnique(vecThis, tmp, a2, true);
+
+    // Destroy the temporary string.
+    auto strDtor = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+    strDtor(tmp);
+}
+} // namespace lift_004A5630
