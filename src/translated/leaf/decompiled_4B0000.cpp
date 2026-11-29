@@ -4196,3 +4196,36 @@ void __thiscall fn_004B5C80(void* self, const char* arg) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_004B5C80
+
+// [0x004B5D30] sub_004B5D30 (165 bytes)
+namespace lift_004B5D30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00AE0DA4;
+extern int mem_00AE0DA0;
+// MSVCP80 basic_string ctor/dtor IAT slots: replaced by std::string below; referenced for metadata only.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCString_004B5D30
+// @class Unknown
+// @summary Inserts a std::string built from name into the sorted vector held at self (throws on duplicate); the function-local static guard lazily initializes the static object at 0x00AE0DA0.
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_004B5D30(void* self, const char* name) {
+    // Function-local static: guard byte at 0x00AE0DA4 bit 0, object at 0x00AE0DA0.
+    if ((mem_00AE0DA4 & 1) == 0) {
+        mem_00AE0DA4 |= 1;
+        ext_0067A670(&mem_00AE0DA0, 0u);
+        mem_00AE0DA0 = 0x942a2c;
+    }
+
+    (void)&mem_00924FE4;  // basic_string(const char*) ctor slot (metadata only)
+    (void)&mem_00924FF4;  // basic_string dtor slot (metadata only)
+    std::string tmp(name);
+    // a2 is a pointer to a stack slot holding the address of the static object.
+    const void* slot = &mem_00AE0DA0;
+    ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
+}
+} // namespace lift_004B5D30
