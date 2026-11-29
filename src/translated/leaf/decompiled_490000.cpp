@@ -3475,3 +3475,82 @@ void fn_00493270(void* self, void* out, void* keyArg) {
     lift_field<uint8_t>(out, 8) = 1;
 }
 } // namespace lift_00493270
+
+// [0x0049FD50] sub_0049FD50 (238 bytes)
+namespace lift_0049FD50 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0();
+// Known callee 0x004277B0: std_allocate_36byte_array (Allocates an array of 36-byte elements with overflow check, throwing std::bad_alloc on overflow.)
+// Original pushes two cdecl arguments: count, then a zero.
+extern void* ext_004277B0(uint32_t count, uint32_t zero);
+// Known callee 0x004A0620: sub_004A0620 (Auto-lifted identical-shape clone of 0x00569970 (ReleaseAndClearHandles).)
+extern void __thiscall ext_004A0620(uint8_t* self);
+// Known callee 0x00500430: copyElementRangeWithCleanup (Copy-constructs 0x24-byte elements from [first,last) into dst (skipping null dst slots), returns the new end; on exception destroys the already-built elements and rethrows.)
+// Original pushes six cdecl arguments: first, last, dst, self, and two copies of the masked input pointer.
+extern void* ext_00500430(uint8_t* first, uint8_t* last, uint8_t* dst, uint8_t* self, uint32_t a4, uint32_t a5);
+// MSVCR80!_invalid_parameter_noinfo IAT slot (the rdata listing mislabels this as a string).
+extern uint32_t mem_00925134;
+
+// 32-bit guest address <-> host pointer helpers.
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline uint8_t* ptr_of(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+// @name CopyRangeIntoFreshStorage
+// @class Unknown
+// @summary Builds a 36-byte-element vector in *this from the range [in->begin, in->end): allocates count = (end-begin)/36 slots (throwing on overflow), zeroes the vector, copy-constructs the elements, and on exception releases the vector and rethrows. Returns this.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0C uint32_t capacity_end
+uint8_t* __thiscall fn_0049FD50(uint8_t* self, uint8_t* in) {
+    const uint32_t in_begin = lift_field<uint32_t>(in, 0x04);
+    const uint32_t in_end = lift_field<uint32_t>(in, 0x08);
+
+    // Element count: 0 when begin is null, otherwise (end - begin) / 36 (signed).
+    uint32_t count = 0;
+    if (in_begin != 0) {
+        count = static_cast<uint32_t>(static_cast<int32_t>(in_end - in_begin) / 36);
+    }
+
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+
+    if (count != 0) {
+        // 0x071C71C7 == UINT32_MAX / 36: larger counts overflow the byte size.
+        if (count > 0x071C71C7u) {
+            ext_00405FB0();
+        }
+
+        const uint32_t buf = addr_of(ext_004277B0(count, 0));
+        lift_field<uint32_t>(self, 0x04) = buf;
+        lift_field<uint32_t>(self, 0x08) = buf;
+        lift_field<uint32_t>(self, 0x0C) = buf + count * 36u;
+
+        // The original overwrites the low byte of its stack argument slot before
+        // reloading it, so both forwarded copies are the input address with low byte cleared.
+        const uint32_t masked = addr_of(in) & 0xFFFFFF00u;
+
+        try {
+            using InvalidParamFn = void(__cdecl*)();
+            auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+            // Original repeats the same begin <= end check twice; one check is equivalent.
+            if (in_begin > in_end) {
+                invalid_param();
+            }
+
+            uint8_t* new_end = static_cast<uint8_t*>(
+                ext_00500430(ptr_of(in_begin), ptr_of(in_end), ptr_of(buf), self, masked, masked));
+            lift_field<uint32_t>(self, 0x08) = addr_of(new_end);
+        } catch (...) {
+            ext_004A0620(self);
+            throw;
+        }
+    }
+
+    return self;
+}
+} // namespace lift_0049FD50
