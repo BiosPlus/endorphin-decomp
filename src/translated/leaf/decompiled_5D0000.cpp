@@ -2215,3 +2215,52 @@ void fn_005DDDE0(void* self, const char* a1) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005DDDE0
+
+// [0x005DDE90] sub_005DDE90 (165 bytes)
+namespace lift_005DDE90 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+// Function-local static object at 0x00B45A98 and its guard dword at 0x00B45A9C.
+extern int mem_00B45A9C;
+extern int mem_00B45A98;
+// MSVCP80 IAT slots: basic_string(const char*) ctor and ~basic_string() dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005DDE90
+// @class Unknown
+// @summary Runs the one-time static initialiser for the object at 0x00B45A98, then inserts a temporary std::string built from name into the sorted vector held at self+0 (throws on duplicate; the temporary is destroyed afterwards).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DDE90(void* self, const char* name) {
+    using StringCtorFn = void (*)(void* self, const char* s);
+    using StringDtorFn = void (*)(void* self);
+
+    const auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    const auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // One-time initialisation guard (bit 0 of the dword at 0x00B45A9C).
+    if ((mem_00B45A9C & 1) == 0) {
+        mem_00B45A9C |= 1;
+        ext_0067A670(&mem_00B45A98, 0);
+        mem_00B45A98 = 0x00965EF4;
+    }
+
+    // The a2 argument is the address of a cell holding the static object's address.
+    void* keyRef = &mem_00B45A98;
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C] = {};
+    ctor(tmp, name);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    try {
+        ext_00475960(vec, tmp, &keyRef, true);
+    } catch (...) {
+        dtor(tmp);
+        throw;
+    }
+    dtor(tmp);
+}
+} // namespace lift_005DDE90
