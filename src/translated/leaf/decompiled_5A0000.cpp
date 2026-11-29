@@ -3939,3 +3939,97 @@ void fn_005AC0E0(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_005AC0E0
+
+// [0x005AC930] sub_005AC930 (132 bytes)
+namespace lift_005AC930 {
+// Known callee 0x005A0810: sub_005A0810 (Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).)
+extern void ext_005A0810();
+// Known callee 0x004F9EA0: initStaticObjectOnce_004F9EA0 (One-time initializer for the static object at mem_00AEA594 guarded by bit0 of mem_00AEA5B0; on first call sets the guard, runs ext_00662610 on the object, registers the cleanup via ext_006A6C87, and returns the object's address. The MSVC SEH frame setup/teardown is compiler bookkeeping and is not modeled.)
+extern void ext_004F9EA0();
+extern void ext_004142E0();
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot value).
+extern void* mem_00925134;
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+
+// @name TreeIter::increment
+// @class TreeIter
+// @summary In-order successor step on a tree iterator: advances the node pointer at +0x04 (MSVC _Tree::_Inc-style); calls _invalid_parameter_noinfo via IAT when the head or result is null/nil.
+// @field TreeIter +0x00 void* field_0x00
+// @field TreeIter +0x04 uint8_t* node
+// @field TreeNode +0x00 uint8_t* field_0x00
+// @field TreeNode +0x04 uint8_t* field_0x04
+// @field TreeNode +0x08 uint8_t* field_0x08
+// @field TreeNode +0x29 uint8_t field_0x29
+void fn_005AC930(void* self) {
+    // Metadata-only references (not called from this body).
+    (void)&ext_005A0810;
+    (void)&ext_004F9EA0;
+    (void)&ext_004142E0;
+    (void)&ext_006A6DD2;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+
+    auto* it = static_cast<uint8_t*>(self);
+    auto load = [](uint8_t* base, std::size_t off) -> uint8_t* {
+        return *reinterpret_cast<uint8_t**>(base + off);
+    };
+    auto store = [](uint8_t* base, std::size_t off, uint8_t* v) {
+        *reinterpret_cast<uint8_t**>(base + off) = v;
+    };
+    auto is_nil = [](const uint8_t* n) -> bool { return n[0x29] != 0; };
+    auto invalid_param = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    if (load(it, 0x00) == nullptr) {
+        invalid_param();
+    }
+
+    uint8_t* node = load(it, 0x04);
+    if (is_nil(node)) {
+        node = load(node, 0x08);
+        store(it, 0x04, node);
+        if (!is_nil(node)) {
+            return;
+        }
+        invalid_param();
+        return;
+    }
+
+    // node is a real node: successor is leftmost of right subtree, or climb.
+    uint8_t* cur = load(node, 0x00);
+    if (!is_nil(cur)) {
+        uint8_t* r = load(cur, 0x08);
+        if (!is_nil(r)) {
+            do {
+                cur = r;
+                r = load(cur, 0x08);
+            } while (!is_nil(r));
+        }
+        store(it, 0x04, cur);
+        return;
+    }
+
+    // Climb while the current node is a left child.
+    uint8_t* p = load(node, 0x04);
+    if (!is_nil(p)) {
+        do {
+            if (load(it, 0x04) != load(p, 0x00)) {
+                break;
+            }
+            store(it, 0x04, p);
+            p = load(p, 0x04);
+        } while (!is_nil(p));
+    }
+
+    uint8_t* now = load(it, 0x04);
+    if (is_nil(now)) {
+        invalid_param();
+        return;
+    }
+    store(it, 0x04, p);
+}
+} // namespace lift_005AC930
