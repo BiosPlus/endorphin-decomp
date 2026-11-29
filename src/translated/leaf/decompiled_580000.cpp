@@ -3711,3 +3711,66 @@ float fn_0058CFD0(void) {
     return lift_field<float>(obj, 0x8);
 }
 } // namespace lift_0058CFD0
+
+// [0x00588A70]
+namespace lift_00588A70 {
+// @name Unknown::castOrThrow_00588A70
+// @summary dynamic_cast a1 to the target type; on success construct a 0x1a0-byte object from it, on null a1 construct a default 0x1a0-byte object, and on cast failure build an exception message from the type name and throw it.
+// @class Unknown
+
+// --- Externals referenced by the original asm ---
+extern char mem_00A2E2BC[];   // .data type_info used as the source type (ECX/receiver of cast)
+extern char mem_00A2FC50[];   // target type_info for the dynamic cast
+extern char mem_0092F9D4[];   // string literal passed to the std::string constructor
+extern char mem_009D47A4[];   // _ThrowInfo for the thrown exception object
+
+// IAT slots (indirect calls in the original asm)
+extern void* (*mem_00924FE4)(void* self, const char* s);                     // MSVCP80 basic_string(const char*)
+extern void* (*mem_00924FD0)(void* ret, const void* lhs, const void* rhs);   // MSVCP80 operator+(string, string)
+
+// Lifted / unlifted callees
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType,
+                              const void* dstType, int32_t isReference);  // RTDynamicCast thunk
+extern void* ext_006A5C62(uint32_t size);                              // operator new thunk (ord_762)
+extern void  ext_006A6DD2(void* obj, const void* throwInfo);           // _CxxThrowException thunk
+extern int32_t ext_00587C80(void* self, void* arg);                    // sub_00587C80 (thiscall ctor)
+extern int32_t ext_006201B0(void* self);                               // sub_006201B0 (thiscall)
+extern int32_t ext_00584C30(int32_t a1);                               // TypeNameStringApply
+extern void*   ext_00403560(void* self, const void* src);              // StringExceptionWithMember::ctor
+
+extern void* fn_00588A70(void* a1) {
+    if (a1 == nullptr) {
+        // Null input: allocate 0x1a0 bytes and run the default initializer.
+        void* obj = ext_006A5C62(0x1a0);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return reinterpret_cast<void*>(static_cast<intptr_t>(ext_006201B0(obj)));
+    }
+
+    void* casted = ext_006A6E9E(a1, 0, mem_00A2E2BC, mem_00A2FC50, 0);
+    if (casted == nullptr) {
+        // Cast failed: build a message from the type name and throw.
+        alignas(4) unsigned char nameBuf[8];
+        int32_t nameStr = ext_00584C30(static_cast<int32_t>(reinterpret_cast<intptr_t>(nameBuf)));
+
+        alignas(4) unsigned char tmpA[0x1c];
+        void* litStr = mem_00924FE4(tmpA, mem_0092F9D4);
+
+        alignas(4) unsigned char tmpB[0x1c];
+        void* joined = mem_00924FD0(tmpB, litStr, reinterpret_cast<const void*>(static_cast<intptr_t>(nameStr)));
+
+        alignas(4) unsigned char exc[0x1c];
+        ext_00403560(exc, joined);
+        ext_006A6DD2(exc, mem_009D47A4);
+        return nullptr;  // not reached: _CxxThrowException does not return
+    }
+
+    // Cast succeeded: allocate 0x1a0 bytes and construct from the casted pointer.
+    void* obj = ext_006A5C62(0x1a0);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return reinterpret_cast<void*>(static_cast<intptr_t>(ext_00587C80(obj, casted)));
+}
+} // namespace lift_00588A70
