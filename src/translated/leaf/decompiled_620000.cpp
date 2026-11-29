@@ -7653,3 +7653,36 @@ void fn_0062CFA0(void* self, void* src) {
     lift_field<uint32_t>(self, 0x44) = lift_field<uint32_t>(src, 0x44);
 }
 } // namespace lift_0062CFA0
+
+// [0x0062CF60] sub_0062CF60 (63 bytes)
+namespace lift_0062CF60 {
+// Known callee 0x0062CD80: Unknown::copyConstruct_0062CD80 (Copy constructor: copies base at +0x00 from src, then sets vtable and copy-constructs the PtrVector sub-object at +0x28.)
+extern void ext_0062CD80(void* self, void* src);
+
+// @name Unknown::copyConstruct_0062CF60
+// @class Unknown
+// @summary Copy constructor: runs base copy via ext_0062CD80, then sets vtable 0x979214 and copies five floats (+0x38..+0x48) from src.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3c float field_0x3c
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+void fn_0062CF60(void* self, void* src) {
+    // Base copy (also copies base at +0x00 and the PtrVector at +0x28).
+    ext_0062CD80(self, src);
+
+    // Temporary vtable store (overwritten below; kept to match the original sequence).
+    lift_field<uint32_t>(self, 0x00) = 0x009793D4u;
+
+    // Copy the float block at +0x38..+0x48 from src to self.
+    lift_field<float>(self, 0x38) = lift_field<float>(src, 0x38);
+    lift_field<float>(self, 0x3C) = lift_field<float>(src, 0x3C);
+    lift_field<float>(self, 0x40) = lift_field<float>(src, 0x40);
+    lift_field<float>(self, 0x44) = lift_field<float>(src, 0x44);
+    lift_field<float>(self, 0x48) = lift_field<float>(src, 0x48);
+
+    // Final vtable.
+    lift_field<uint32_t>(self, 0x00) = 0x00979214u;
+}
+} // namespace lift_0062CF60
