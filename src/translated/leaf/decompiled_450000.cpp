@@ -2354,3 +2354,49 @@ extern uint8_t __thiscall sub_0045E940(void* self, uint32_t key, uint32_t value)
     return 1;
 }
 } // namespace lift_0045E940
+
+// [0x0045E9D0]
+namespace lift_0045E9D0 {
+// @name BiMap::eraseByKey
+// @class BiMap
+// @summary Looks up a key in the primary tree, erases the mapped value from the secondary tree, then erases the key from the primary tree.
+// @field BiMap +0x04 void* header
+// @field BiMap +0x0c void* reverseTree
+
+
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+extern void ext_0041A190(void* self, TreeIter* outIter, const uint32_t* key);
+extern int32_t ext_0045E830(void* self, const uint32_t* key);
+extern void (*mem_00925134)();
+
+extern bool fn_0045E9D0(void* self, uint32_t key) {
+    TreeIter it{};
+    ext_0041A190(self, &it, &key);
+
+    void* header = lift_field<void*>(self, 0x04);
+    if (!it.tree || it.tree != self) {
+        mem_00925134();
+    }
+
+    if (it.node == header) {
+        return false;
+    }
+
+    if (!it.tree) {
+        mem_00925134();
+    }
+    if (it.node == lift_field<void*>(it.tree, 0x04)) {
+        mem_00925134();
+    }
+
+    uint32_t mappedVal = lift_field<uint32_t>(it.node, 0x10);
+    void* reverseTree = static_cast<uint8_t*>(self) + 0x0c;
+    ext_0045E830(reverseTree, &mappedVal);
+    ext_0045E830(self, &key);
+    return true;
+}
+} // namespace lift_0045E9D0
