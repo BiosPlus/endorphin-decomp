@@ -3004,3 +3004,20 @@ void __thiscall fn_00516BE0(void* self, const char* name) {
     (void)ext_00475960(vec, &tmp, &staticRef, true);
 }
 } // namespace lift_00516BE0
+
+// [0x0051F6F0] sub_0051F6F0 (56 bytes)
+namespace lift_0051F6F0 {
+// Callee sub_0051F570 takes six stack arguments (caller-cleaned, 0x18 bytes).
+extern uint32_t ext_0051F570(uint32_t a1, uint32_t a2, uint32_t a3,
+                                 uint32_t ecxSaved, uint32_t a3Copy,
+                                 uint32_t ecxMasked);
+
+// @name computeStridedOffsetAfterSub0051F570
+// @summary Calls sub_0051F570 with (a1, a2, a3, ecx, a3, ecx & ~0xFF) for its side effects, then returns a1 + a2 * 192 (a2 * 3 * 64) ignoring the callee result.
+// Input ecx is modeled as the first parameter (it is passed through to the callee and not otherwise read).
+// The original also zeroes the low byte of the saved ecx slot, so the value passed as the last argument is ecx & 0xFFFFFF00.
+uint32_t fn_0051F6F0(uint32_t ecxIn, uint32_t a1, uint32_t a2, uint32_t a3) {
+    (void)ext_0051F570(a1, a2, a3, ecxIn, a3, ecxIn & 0xFFFFFF00u);
+    return a1 + a2 * 192u;
+}
+} // namespace lift_0051F6F0
