@@ -3375,3 +3375,33 @@ void __thiscall fn_005CDA90(void* self, const char* name) {
     (void)ext_00475960(vec, &tmp, &slot, true);
 }
 } // namespace lift_005CDA90
+
+// [0x005CDB10] sub_005CDB10 (114 bytes)
+namespace lift_005CDB10 {
+// Known callee 0x005C72E0: sub_005C72E0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C72E0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots (called through the slot pointer).
+extern void* mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)
+extern void* mem_00924FF4;  // std::basic_string<char>::~basic_string()
+
+// @name Unknown::InsertNameIntoStaticSortedVector_005CDB10
+// @class Unknown
+// @summary Registers a name: builds a std::string from name, inserts it into the sorted static vector pointed to by *this (throw on duplicate), then destroys the temporary string.
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_005CDB10(void* self, const char* name) {
+    // Stack-local MSVC std::string (0x1C bytes on MSVCP80).
+    alignas(8) unsigned char str[0x1C];
+    void* slot = ext_005C72E0();
+
+    // str = std::string(name)
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(str, name);
+
+    void* vec = *static_cast<void**>(self);
+    (void)ext_00475960(vec, &slot, str, true);
+
+    // ~std::string()
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(str);
+}
+} // namespace lift_005CDB10
