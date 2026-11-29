@@ -2304,3 +2304,53 @@ void fn_0045E8A0(void* self) {
     ext_00468F40(gptr(ecx));
 }
 } // namespace lift_0045E8A0
+
+// [0x0045E940]
+namespace lift_0045E940 {
+// @name BiMap::insertUnique
+// @class BiMap
+// @summary Inserts a (key, value) pair into a bidirectional map if key is not already present.
+// @field BiMap +0x04 uint32_t header
+// @field BiMap +0x0c uint8_t[12] reverseMap
+
+struct TreeIter {
+    void* container;
+    uint32_t node;
+};
+
+struct PairU32 {
+    uint32_t first;
+    uint32_t second;
+};
+
+struct InsertResult {
+    TreeIter it;
+    uint8_t inserted;
+};
+
+extern TreeIter* __thiscall ext_0041A190(void* self, TreeIter* out, const uint32_t* key);
+extern InsertResult* __thiscall ext_0045E770(void* self, InsertResult* out, const PairU32* val);
+extern void(__cdecl* mem_00925134)();
+
+extern uint8_t __thiscall sub_0045E940(void* self, uint32_t key, uint32_t value) {
+    TreeIter iter{};
+    TreeIter* res = ext_0041A190(self, &iter, &key);
+    if (res->container == nullptr || res->container != self) {
+        mem_00925134();
+    }
+    uint32_t header = lift_field<uint32_t>(self, 0x04);
+    if (res->node != header) {
+        return 0;
+    }
+
+    PairU32 fwd{key, value};
+    InsertResult out1{};
+    ext_0045E770(self, &out1, &fwd);
+
+    PairU32 rev{value, key};
+    InsertResult out2{};
+    ext_0045E770(static_cast<uint8_t*>(self) + 0x0c, &out2, &rev);
+
+    return 1;
+}
+} // namespace lift_0045E940
