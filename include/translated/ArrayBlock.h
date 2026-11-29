@@ -8,7 +8,7 @@
 // Recovered field layout for ArrayBlock:
 namespace lifted_layout {
 struct ArrayBlock_Fields {
-    // +0x4   void*                    begin  (evidence: 0x00402800)
-    // +0x8   void*                    end  (evidence: 0x00402800)
+    // +0x4   void*                    begin  (evidence: 0x00402800, 0x00559980)
+    // +0x8   void*                    end  (evidence: 0x00402800, 0x00559980)
 };
 } // namespace lifted_layout

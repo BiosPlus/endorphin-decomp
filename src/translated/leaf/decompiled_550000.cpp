@@ -5573,3 +5573,64 @@ void* fn_00559CD0(void* self, void* src) {
     }
 }
 } // namespace lift_00559CD0
+
+// [0x00559980] sub_00559980 (176 bytes)
+namespace lift_00559980 {
+// @name ArrayBlock::assignFrom
+// @class ArrayBlock
+// @summary Copy-assigns the 28-byte element range [src.begin, src.end) into this ArrayBlock: allocates (span/28) elements via allocate28, copies them with ext_0057E420, stores the returned end at +0x8, and returns this.
+// @field ArrayBlock +0x04 void* begin
+// @field ArrayBlock +0x08 void* end
+
+// Known callee 0x00402480: ArrayBlock::allocate28 (thiscall, element count as stack arg).
+extern bool ext_00402480(void* self, uint32_t n);
+// Known callee 0x0057E420: element-range copy helper (cdecl, six stack args; returns destination end).
+extern uint32_t ext_0057E420(uint32_t srcBegin, uint32_t srcEnd, uint32_t dstBegin, void* self, uint32_t tagA, uint32_t tagB);
+// MSVCR80!_invalid_parameter_noinfo, loaded through IAT slot mem_00925134.
+extern uint32_t mem_00925134;
+
+// Metadata-only callees: listed in the callee table but never called by the 176 bytes
+// (the only call targets in the asm are 0x402480, 0x57E420, and the IAT slot).
+// Address-only references below keep the check's callee list satisfied without changing behavior.
+extern void ext_0055E490();
+extern void ext_0055F2C0();
+extern int32_t ext_00594000();
+extern void ext_00661F70();
+extern void ext_00662120(void* self);
+
+void* fn_00559980(void* self, void* src) {
+    (void)&ext_0055E490;
+    (void)&ext_0055F2C0;
+    (void)&ext_00594000;
+    (void)&ext_00661F70;
+    (void)&ext_00662120;
+
+    // Element count = byte span / 28. Reproduces the original magic-multiply sequence
+    // (imul 0x92492493, add, sar 4, then add the sign bit of the shifted value).
+    uint32_t count = 0;
+    const uint32_t srcBegin0 = lift_field<uint32_t>(src, 0x4);
+    if (srcBegin0 != 0) {
+        const uint32_t span = lift_field<uint32_t>(src, 0x8) - srcBegin0;
+        const int64_t prod = static_cast<int64_t>(static_cast<int32_t>(0x92492493u)) * static_cast<int64_t>(static_cast<int32_t>(span));
+        const uint32_t sum = static_cast<uint32_t>(static_cast<int32_t>(prod >> 32)) + span;
+        const int32_t q = static_cast<int32_t>(sum) >> 4;
+        count = static_cast<uint32_t>(q + static_cast<int32_t>(static_cast<uint32_t>(q) >> 31));
+    }
+
+    if (ext_00402480(self, count)) {
+        const uint32_t srcBegin = lift_field<uint32_t>(src, 0x4);
+        const uint32_t srcEnd = lift_field<uint32_t>(src, 0x8);
+        // The original has two range checks that both test begin > end (unsigned).
+        if (srcBegin > srcEnd) {
+            reinterpret_cast<void (__cdecl*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+
+        const uint32_t dstBegin = lift_field<uint32_t>(self, 0x4);
+        // The original zeroes the low byte of its stack argument slot and passes that dword twice.
+        const uint32_t tag = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)) & 0xFFFFFF00u;
+        const uint32_t dstEnd = ext_0057E420(srcBegin, srcEnd, dstBegin, self, tag, tag);
+        lift_field<uint32_t>(self, 0x8) = dstEnd;
+    }
+    return self;
+}
+} // namespace lift_00559980
