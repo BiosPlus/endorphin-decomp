@@ -4724,3 +4724,27 @@ void fn_00502AE0(void* self, const char* a1) {
     ext_00475960(vec, &name, &singleton, true);
 }
 } // namespace lift_00502AE0
+
+// [0x00502B60] sub_00502B60 (114 bytes)
+namespace lift_00502B60 {
+// Known callee 0x004FFBE0: initStaticSingletonWithVtable_004FFBE0 (One-time guarded initialization of the static object at 0x00AEB2AC; returns its address.)
+extern void* ext_004FFBE0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if already present and a3 is set, throws, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string ctor/dtor IAT slots; covered by the std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name StringKeyHolder::insertUniqueKey_00502B60
+// @class StringKeyHolder
+// @summary Builds a std::string from a C string, inserts it uniquely into the sorted vector owned at offset 0, then returns.
+// @field StringKeyHolder +0x00 void* sortedVectorPtr
+void fn_00502B60(void* self, const char* a1) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    void* singleton = ext_004FFBE0();
+    std::string key(a1);
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &key, &singleton, true);
+}
+} // namespace lift_00502B60
