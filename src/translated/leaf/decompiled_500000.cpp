@@ -7577,3 +7577,39 @@ void* fn_005072E0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_005072E0
+
+// [0x005038F0]
+namespace lift_005038F0 {
+// @name registerBuiltinSingletons_005038F0
+// @summary Resolves a slot from self and registers several builtin named singletons into it.
+
+
+extern void* ext_005037D0(void* self, void** out, const void* src);
+extern void ext_00502760(void* self, const char* arg);
+extern void ext_005027E0(void* self, const char* name);
+extern void ext_00502860(void* self, const char* name);
+extern void ext_005028E0(void* self, const char* a1);
+extern void ext_00502960(void* self, const char* name);
+extern void ext_005029E0(void* self, const char* name);
+extern void ext_00502A60(void* self, const char* a1);
+
+extern const char* mem_00A9F650;
+extern const char* mem_00A9F678;
+extern const char mem_0094F024[];
+extern const char* mem_00A9F930;
+extern const char* mem_00A9F8D0;
+extern const char mem_0094F018[];
+extern const char* mem_00A9F7E8;
+
+void fn_005038F0(void* self) {
+    void* slot = nullptr;
+    ext_005037D0(self, &slot, nullptr);
+    ext_00502760(&slot, mem_00A9F650);
+    ext_005027E0(&slot, mem_00A9F678);
+    ext_00502860(&slot, mem_0094F024);
+    ext_005028E0(&slot, mem_00A9F930);
+    ext_00502960(&slot, mem_00A9F8D0);
+    ext_005029E0(&slot, mem_0094F018);
+    ext_00502A60(&slot, mem_00A9F7E8);
+}
+} // namespace lift_005038F0
