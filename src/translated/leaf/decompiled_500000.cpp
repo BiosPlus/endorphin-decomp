@@ -7507,3 +7507,35 @@ void fn_0050F900(void* self) {
     ext_0050F4A0(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x950A3C)));
 }
 } // namespace lift_0050F900
+
+// [0x00506D40] sub_00506D40 (111 bytes)
+namespace lift_00506D40 {
+// Known callee 0x00506A80: Unknown::AssignFromRange_00506A80 (Resets this range (begin/end/capEnd) and reallocates storage for the source element count (each element 0x68 bytes), then copies the source range into it.)
+extern void* __thiscall ext_00506A80(void* self, const void* src);
+// IAT slot for MSVCP80 std::string copy constructor (thiscall, one stack arg).
+extern uintptr_t mem_00924FE0;
+
+// @name Unknown::copyCtor_00506D40
+// @class Unknown
+// @summary Copy-constructs this object from src: installs vtable 0x0094F564, copy-constructs the string at +0x04, assigns the range at +0x20 from src, copies the dwords at +0x30/+0x34, and returns this.
+// @field Unknown +0x00 uint32_t vtablePtr
+// @field Unknown +0x04 std::string name
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+void* __thiscall fn_00506D40(void* self, const void* src) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094F564u;
+
+    auto stringCopyCtor = reinterpret_cast<StringCopyCtor>(mem_00924FE0);
+    stringCopyCtor(static_cast<uint8_t*>(self) + 0x04, static_cast<const uint8_t*>(src) + 0x04);
+
+    ext_00506A80(static_cast<uint8_t*>(self) + 0x20, static_cast<const uint8_t*>(src) + 0x20);
+
+    lift_field<uint32_t>(self, 0x30) = lift_field<const uint32_t>(src, 0x30);
+    lift_field<uint32_t>(self, 0x34) = lift_field<const uint32_t>(src, 0x34);
+
+    return self;
+}
+} // namespace lift_00506D40
