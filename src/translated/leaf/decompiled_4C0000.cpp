@@ -2220,3 +2220,80 @@ void fn_004C3740(StdString28 name, uint8_t flag) {
     string_dtor(&name);
 }
 } // namespace lift_004C3740
+
+// [0x004C3840] sub_004C3840 (244 bytes)
+namespace lift_004C3840 {
+// Callees. Lifted clones use their fn_ names; unlifted ones stay ext_.
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+extern void* ext_0041CDA0(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+extern void* ext_0041E540();
+extern bool ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+extern void ext_0043A910(void* self, void* a, void* b, uint32_t flag);
+
+// MSVCP80 std::string slots (IAT entries holding function addresses).
+extern uint32_t mem_00924FEC;  // basic_string::empty
+extern uint32_t mem_00924FDC;  // basic_string::operator=
+extern uint32_t mem_00924FF4;  // basic_string::~basic_string
+
+namespace {
+
+inline bool string_empty(void* s) {
+    using Fn = bool(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+inline void string_assign(void* dst, const void* src) {
+    using Fn = void*(__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+inline void string_dtor(void* s) {
+    using Fn = void(__thiscall*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// Destroys a std::string on scope exit (covers the exception path too).
+struct StringGuard {
+    void* s;
+    ~StringGuard() { string_dtor(s); }
+};
+
+} // namespace
+
+// @name RegisterTypeNameKey
+// @summary Builds a key string via fn_0066AD10 and, if the flag byte at its scratch area is set, derives a type name and
+//          inserts it into the sorted vector at singleton+0x04 (flag=1, throws on duplicate) and into the container at
+//          singleton+0x14. Returns nothing.
+void fn_004C3840() {
+    // Scratch frame: +0x00 key string, +0x1c temp string, +0x48 second string, +0x64 flag byte.
+    uint8_t f[0x68] = {};
+    uint8_t* const str_a = f + 0x00;
+    uint8_t* const str_b = f + 0x48;
+
+    // Declared before str_a's guard so str_b is destroyed last.
+    StringGuard guard_b{str_b};
+    ext_0066AD10(str_a, static_cast<uint8_t>(0xa39920u));
+    StringGuard guard_a{str_a};
+
+    if (string_empty(str_b)) {
+        string_assign(str_b, str_a);
+    }
+
+    if (f[0x64] != 0) {
+        uint8_t* const tmp = f + 0x1c;
+        StringGuard guard_tmp{tmp};
+        void* name = ext_0041CDA0(tmp);
+        void* obj = ext_006798D0(name, str_a);
+        ext_006790C0(obj);
+    }
+
+    void* singleton = ext_0041E540();
+    auto* base = static_cast<uint8_t*>(singleton);
+
+    uint32_t code = 0x004C2C60u;
+    ext_004C34B0(base + 0x04, str_b, &code, 1);
+    ext_0043A910(base + 0x14, str_b, str_a, 1);
+}
+} // namespace lift_004C3840
