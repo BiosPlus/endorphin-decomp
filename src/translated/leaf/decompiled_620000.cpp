@@ -7247,3 +7247,68 @@ void fn_0062FE30() {
 }
 } // namespace lift_005F22C0
 } // namespace lift_0062FE30
+
+// [0x006298B0] sub_006298B0 (415 bytes)
+namespace lift_006298B0 {
+extern void ext_005C0230(void* self, void* out);
+extern void ext_00647E00(void* self, void* out);
+extern float ext_00647F30(void* self);
+extern void ext_006A5C5C(void* p);
+// MSVCR80 _invalid_parameter_noinfo slot: only used by the debug-iterator asserts in the original,
+// which are not lifted. Referenced here so the global access is recorded.
+extern int mem_00925134;
+
+// Guest 32-bit address -> native pointer.
+static inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::computeWeightedNormal_006298B0
+// @class Unknown
+// @summary Collects a pointer list from this+0x28, accumulates per-element float weights and a weighted 3-vector, then stores the normalized vector into this+0x64..0x70 (w=1) and frees the temporary list buffer.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6c float field_0x6c
+// @field Unknown +0x70 float field_0x70
+void fn_006298B0(void* self) {
+    // Output list object filled by ext_005C0230: +0x0 unknown, +0x4 begin, +0x8 end (guest pointers).
+    uint32_t list[3] = {0, 0, 0};
+    ext_005C0230(lift_field<void*>(self, 0x28), list);
+
+    float sum = 0.0f;
+    float accX = 0.0f;
+    float accY = 0.0f;
+    float accZ = 0.0f;
+
+    uint32_t* cur = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(list[1]));
+    uint32_t* last = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(list[2]));
+    for (; cur != last; ++cur) {
+        uint32_t elem = *cur;
+        uint32_t q = lift_field<uint32_t>(guest_ptr(elem), 0x158);
+        uint32_t r = lift_field<uint32_t>(guest_ptr(q), 0xac);
+        void* obj = guest_ptr(r);
+
+        float a = ext_00647F30(obj);
+        float v[3] = {0.0f, 0.0f, 0.0f};
+        ext_00647E00(obj, v);
+
+        sum = a + sum;
+        accX = accX + v[0] * a;
+        accY = accY + v[1] * a;
+        accZ = accZ + v[2] * a;
+    }
+
+    (void)&mem_00925134;
+
+    float inv = 1.0f / sum;
+    lift_field<float>(self, 0x64) = inv * accX;
+    lift_field<float>(self, 0x68) = inv * accY;
+    lift_field<float>(self, 0x6c) = inv * accZ;
+    lift_field<float>(self, 0x70) = 1.0f;
+
+    if (list[1] != 0) {
+        ext_006A5C5C(guest_ptr(list[1]));
+    }
+}
+} // namespace lift_006298B0
