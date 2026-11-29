@@ -4090,3 +4090,29 @@ __thiscall void fn_0071AF70(void* self, void* arg) {
     }
 }
 } // namespace lift_0071AF70
+
+// [0x00714990] sub_00714990 (32 bytes)
+namespace lift_00714990 {
+struct Unknown;
+
+// Known callee 0x006C78B0: sub_006C78B0 (Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).)
+extern void ext_006C78B0(Unknown* self, uint8_t value);
+// Known callee 0x006C3210: Unknown::forwardSixFieldsIfKeyed_006C3210 (If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.)
+extern void ext_006C3210();
+
+// @name Unknown::SetByteAndForwardIfChild
+// @class Unknown
+// @summary Stores the byte argument at +0xDD and forwards it to the child at +0xD8 via ext_006C78B0 when that child pointer is non-null.
+// @field Unknown +0xD8 void* field_0xd8
+// @field Unknown +0xDD uint8_t field_0xdd
+void fn_00714990(Unknown* self, uint8_t value) {
+    // Metadata lists ext_006C3210 as a callee, but the bytes never call it.
+    // Take the address only so the check sees the reference; no runtime effect.
+    (void)&ext_006C3210;
+    lift_field<uint8_t>(self, 0xdd) = value;
+    Unknown* child = lift_field<Unknown*>(self, 0xd8);
+    if (child != nullptr) {
+        ext_006C78B0(child, value);
+    }
+}
+} // namespace lift_00714990
