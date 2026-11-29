@@ -5680,3 +5680,28 @@ extern void* sub_005572F0(void* self, char* src)
     return self;
 }
 } // namespace lift_005572F0
+
+// [0x00554DC0]
+namespace lift_00554DC0 {
+extern void ext_00553290(void* self, float* out, float x, float y, float z);
+
+// @name scaleVec3ByUnitAndFactors_00554DC0
+// @summary Converts a 3D vector by unit mode and multiplies by two scalar factors at self+0x24 and self+0x10.
+// @field Self +0x10 float factor10
+// @field Self +0x24 float factor24
+float* fn_00554DC0(void* self, float* out, float x, float y, float z) {
+    float tmp[3];
+    ext_00553290(self, tmp, x, y, z);
+
+    const float factor24 = lift_field<float>(self, 0x24);
+    const float scaled0 = tmp[0] * factor24;
+    const float scaled1 = tmp[1] * factor24;
+    const float scaled2 = tmp[2] * factor24;
+
+    const float factor10 = lift_field<float>(self, 0x10);
+    out[0] = scaled0 * factor10;
+    out[1] = scaled1 * factor10;
+    out[2] = scaled2 * factor10;
+    return out;
+}
+} // namespace lift_00554DC0
