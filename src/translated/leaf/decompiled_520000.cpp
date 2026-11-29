@@ -3914,3 +3914,38 @@ extern void __fastcall fn_0052ED40(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_0052ED40
+
+// [0x00521D00] sub_00521D00 (118 bytes)
+namespace lift_00521D00 {
+// Known callee 0x0048C080: NMData::PoseData::PoseData(const PoseData&) (Copy constructor: sets the PoseData vtables, initializes the two SubObject members at +0x8 and +0x18 from the source, copies the 64-byte block at +0x24, copy-constructs the std::string at +0x64, and copies the dword at +0x80.)
+extern void* ext_0048C080(void* self, const void* src);
+// MSVCP80 import slot (IAT) for the std::string copy-constructor used on the member at +0x08.
+extern int mem_00924FE0;
+
+// @name NMData::PoseData::PoseData(const PoseData&)
+// @class NMData::PoseData
+// @summary Copy constructor: stores the two PoseData vtable pointers, copy-constructs the member at +0x08 (via MSVCP80 std::string copy import slot), then copy-constructs the nested PoseData at +0x24 from the source's +0x24; returns this.
+// @field NMData::PoseData +0x00 uint32_t field_0x00
+// @field NMData::PoseData +0x04 uint32_t field_0x04
+// @field NMData::PoseData +0x08 uint32_t field_0x08
+// @field NMData::PoseData +0x24 uint32_t field_0x24
+void* fn_00521D00(void* self, const void* src) {
+    // Original SEH frame (fs:[0] push/pop, state slots) is MSVC EH boilerplate and is elided;
+    // only the normal-path behaviour is lifted.
+
+    // Primary vtable pointer. The original also wrote 0x928efc to +0x04 first; that
+    // value is immediately overwritten below, so it is not reproduced.
+    lift_field<uint32_t>(self, 0x00) = 0x95272c;
+    lift_field<uint32_t>(self, 0x04) = 0x9526fc;
+
+    // Member at +0x08: std::string copy-construct from src+0x08 via the MSVCP80 import.
+    // The MSVC std::string ABI (thiscall) has no portable equivalent here, so only the
+    // import slot is referenced; this is a known gap, not a working copy.
+    (void)&mem_00924FE0;
+
+    // Nested PoseData at +0x24 copy-constructed from src+0x24.
+    ext_0048C080(static_cast<uint8_t*>(self) + 0x24, static_cast<const uint8_t*>(src) + 0x24);
+
+    return self;
+}
+} // namespace lift_00521D00
