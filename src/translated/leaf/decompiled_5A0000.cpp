@@ -4574,3 +4574,52 @@ extern void __thiscall sub_005A7320(void* self, const MsvcString* name, void* it
     ext_005A2040(static_cast<uint8_t*>(self) + 0x568, item, *name);
 }
 } // namespace lift_005A7320
+
+// [0x005A7060]
+namespace lift_005A7060 {
+// @name sub_005A7060_ctor
+// @summary Initializes object vtables, two std::string members, and an empty RB-tree container
+// @field Obj +0x00 uint32_t vtable_0
+// @field Obj +0x04 uint32_t vtable_4
+// @field Obj +0x08 uint8_t str_0x08
+// @field Obj +0x24 uint32_t vtable_24
+// @field Obj +0x28 uint32_t tree_0x28
+// @field Obj +0x2C uint32_t tree_head
+// @field Obj +0x30 uint32_t tree_size
+// @field Obj +0x34 uint8_t str_0x34
+// @field Obj +0x50 uint8_t field_0x50
+
+
+    extern uint32_t mem_00924FE8;
+    uint32_t __thiscall ext_00555470(void* self);
+
+using string_ctor_t = void (__thiscall*)(void*);
+
+void* __thiscall fn_005A7060(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0095E844;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0095E810;
+
+    auto string_ctor = reinterpret_cast<string_ctor_t>(static_cast<uintptr_t>(mem_00924FE8));
+    string_ctor(base + 0x08);
+
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0x0095E808;
+
+    void* tree = base + 0x28;
+    uint32_t head = ext_00555470(tree);
+    *reinterpret_cast<uint32_t*>(base + 0x2C) = head;
+
+    auto* head_bytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(head));
+    *reinterpret_cast<uint8_t*>(head_bytes + 0x39) = 1;
+    *reinterpret_cast<uint32_t*>(head_bytes + 0x04) = head;
+    *reinterpret_cast<uint32_t*>(head_bytes + 0x00) = head;
+    *reinterpret_cast<uint32_t*>(head_bytes + 0x08) = head;
+    *reinterpret_cast<uint32_t*>(base + 0x30) = 0;
+
+    string_ctor(base + 0x34);
+    *reinterpret_cast<uint8_t*>(base + 0x50) = 0;
+
+    return self;
+}
+} // namespace lift_005A7060
