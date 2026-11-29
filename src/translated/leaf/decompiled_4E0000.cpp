@@ -3307,3 +3307,35 @@ void fn_004EB950(void* self)
     ext_004EB810(&local, (const char*)mem_00A9F8BC);
 }
 } // namespace lift_004EB950
+
+// [0x004E94C0]
+namespace lift_004E94C0 {
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, uint32_t srcType, uint32_t dstType, int32_t isReference);
+extern void (*mem_00925134)(void);
+
+// @name collectDynamicCastElements_004E94C0
+// @summary Iterates a vector of objects, dynamic-casts each non-null +0x8 subobject, and appends non-null results to dstVec.
+// @field Unknown +0x4 uint32_t* begin
+// @field Unknown +0x8 uint32_t* end
+void fn_004E94C0(void* srcVec, void* dstVec) {
+    uint32_t* begin = lift_field<uint32_t*>(srcVec, 0x4);
+    uint32_t* end = lift_field<uint32_t*>(srcVec, 0x8);
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    for (uint32_t* it = begin; it != end; ++it) {
+        void* elem = reinterpret_cast<void*>(*it);
+        void* subObj = lift_field<void*>(elem, 0x8);
+        if (subObj == nullptr) {
+            continue;
+        }
+        void* casted = ext_006A6E9E(subObj, 0, 0x00a2e35c, 0x00a2e2d8, 0);
+        if (casted != nullptr) {
+            uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted));
+            ext_0041A920(dstVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+        }
+    }
+}
+} // namespace lift_004E94C0
