@@ -3896,3 +3896,50 @@ void __thiscall sub_0046F810(void* self) {
     ext_0067AE00(thread_ctrl, 2);
 }
 } // namespace lift_0046F810
+
+// [0x00460490] sub_00460490 (165 bytes)
+namespace lift_00460490 {
+// Known callee 0x006A5DFA: thunk_MFC80_ord_587 (IAT jump thunk forwarding to MFC80!ord_587.)
+extern void ext_006A5DFA(void* ecx);
+// Known callee 0x006A5E06: thunk_MFC80_ord_721 (IAT jump thunk forwarding to MFC80!ord_721.)
+extern void ext_006A5E06(void* ecx);
+
+extern int mem_0093822C;
+
+// @name CompositeObject::ctor_00460490
+// @class CompositeObject
+// @summary Sets the vtable, initializes three embedded MFC80 sub-objects (+0x160, +0x10C, +0xB8), releases the owned objects at +0xB0 and +0xAC if non-null (via vtable slot 1 with delete flag 1), then finalizes the object at +0x00 via ord_721.
+// @field CompositeObject +0x00 void* vtable
+// @field CompositeObject +0xAC void* ownedB
+// @field CompositeObject +0xB0 void* ownedA
+// @field CompositeObject +0xB8 uint8_t field_0xB8
+// @field CompositeObject +0x10C uint8_t field_0x10C
+// @field CompositeObject +0x160 uint8_t field_0x160
+void fn_00460490(void* self) {
+    // Compiler-generated SEH frame (fs:[0] push/restore) and unwind-state bytes
+    // are dropped; they only support exception cleanup, not the logic.
+    lift_field<void*>(self, 0x00) = &mem_0093822C;
+
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x160);
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x10C);
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0xB8);
+
+    // Release owned object at +0xB0: scalar deleting destructor via vtable slot 1, flag 1.
+    void* ownedA = lift_field<void*>(self, 0xB0);
+    if (ownedA != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(ownedA);
+        using DtorFn = void(__thiscall*)(void*, int);
+        reinterpret_cast<DtorFn>(vtbl[1])(ownedA, 1);
+    }
+
+    // Release owned object at +0xAC: same pattern.
+    void* ownedB = lift_field<void*>(self, 0xAC);
+    if (ownedB != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(ownedB);
+        using DtorFn = void(__thiscall*)(void*, int);
+        reinterpret_cast<DtorFn>(vtbl[1])(ownedB, 1);
+    }
+
+    ext_006A5E06(self);
+}
+} // namespace lift_00460490
