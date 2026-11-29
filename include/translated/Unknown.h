@@ -46,6 +46,7 @@ struct Unknown_Fields {
     // +0x0   int32_t                  count  (evidence: 0x0072ADA0, 0x00783940, 0x007839F0, 0x0078CAF0, 0x008635C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 count  (evidence: 0x006D2300, 0x007B3120, 0x0085BEC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 count_00  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    cursorPtr  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    cursor_ptr  (evidence: 0x004BF6A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    data  (evidence: 0x006B9A00) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 data  (evidence: 0x0085BB40) // CONFLICT: multiple definitions at +0x0
@@ -355,6 +356,7 @@ struct Unknown_Fields {
     // +0x4   void*                    ownedA  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ownedPtr  (evidence: 0x00402CF0, 0x00402DD0, 0x004151D0, 0x00415250, 0x0041ACE0, 0x005A6650, 0x005A66D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    owner  (evidence: 0x00524BC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uintptr_t                pairTable  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    peer  (evidence: 0x00528B90) // CONFLICT: multiple definitions at +0x4
     // +0x4   void(*)(void*,int32_t*)  pfnCallback  (evidence: 0x008115A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float* field_0x04 (begin pointer)  (evidence: 0x00607F20) // CONFLICT: multiple definitions at +0x4
@@ -509,6 +511,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 nodePoolBase  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedB  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uintptr_t                ownerA  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    parent  (evidence: 0x005942D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (child object pointer passed as this in the flagged path)  (evidence: 0x00711BE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    peer  (evidence: 0x00532B40) // CONFLICT: multiple definitions at +0x8
@@ -628,6 +631,7 @@ struct Unknown_Fields {
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
     // +0xC   HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t field_0x0c (multiplier applied to the lower index of the pair)  (evidence: 0x007DD160) // CONFLICT: multiple definitions at +0xC
     // +0xC   char*                    pathBuffer  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0xC
@@ -1164,6 +1168,7 @@ struct Unknown_Fields {
     // +0x34  int32_t                  arrayCount  (evidence: 0x006D36F0) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t                  array_count  (evidence: 0x006D3780) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t*                begin_0x34  (evidence: 0x00477EC0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    criticalSection  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynamicArray             dynArray  (evidence: 0x006D3660) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t                  elemCount  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynamicArray             entries  (evidence: 0x006D3C30) // CONFLICT: multiple definitions at +0x34

@@ -1694,3 +1694,72 @@ extern void sub_007D4680(void* pool, int32_t capacity, int32_t blockSize, int32_
     lift_field<int32_t>(pool, 0x0c) = 0;
 }
 } // namespace lift_007D4680
+
+// [0x007D5F50] sub_007D5F50 (158 bytes)
+namespace lift_007D5F50 {
+extern void* mem_009241BC; // KERNEL32!LeaveCriticalSection IAT slot
+extern void* mem_009242E0; // KERNEL32!EnterCriticalSection IAT slot
+
+using CriticalSectionFn = void(__stdcall*)(void*);
+
+template <class T>
+static inline T& at(uintptr_t base, uintptr_t off) {
+    return *reinterpret_cast<T*>(base + off);
+}
+
+// @name Unknown::advanceRangeLocked_007D5F50
+// @class Unknown
+// @summary Under self's critical section, pops the next (begin,end) pair from a cursor-indexed table into a selected output slot and returns whether begin != end.
+// @field Unknown +0x00 void* cursorPtr
+// @field Unknown +0x04 uintptr_t pairTable
+// @field Unknown +0x08 uintptr_t ownerA
+// @field Unknown +0x0c uintptr_t ownerB
+// @field Unknown +0x34 void* criticalSection
+int fn_007D5F50(void* self, uint32_t mode) {
+    const uintptr_t base = reinterpret_cast<uintptr_t>(self);
+
+    // Select the output slot (edi) and the object (ebx) by mode.
+    uintptr_t ebx;
+    uintptr_t edi;
+    if (mode == 0) {
+        edi = at<uintptr_t>(base, 0x08);
+        ebx = at<uintptr_t>(edi, 0xf4);
+    } else if (mode == 1) {
+        const uintptr_t owner = at<uintptr_t>(base, 0x0c);
+        ebx = at<uintptr_t>(owner, 0x1fc);
+        edi = owner + 0x234;
+    } else {
+        // Original reads the raw mode argument into both ebx and edi.
+        ebx = mode;
+        edi = mode;
+    }
+
+    static CriticalSectionFn const enter = *reinterpret_cast<CriticalSectionFn*>(&mem_009242E0);
+    static CriticalSectionFn const leave = *reinterpret_cast<CriticalSectionFn*>(&mem_009241BC);
+
+    void* const cs = at<void*>(base, 0x34);
+    enter(cs);
+
+    const uintptr_t cursor = at<uintptr_t>(base, 0x00);
+    const uintptr_t pairs = at<uintptr_t>(base, 0x04);
+    const uint32_t idx = at<uint32_t>(cursor, 0);
+    const uint32_t begin = at<uint32_t>(pairs, static_cast<uintptr_t>(idx) * 4);
+
+    if (static_cast<int32_t>(begin) >= at<int32_t>(ebx, 0xa8)) {
+        leave(cs);
+        return 0;
+    }
+
+    at<uint32_t>(edi, 0) = begin;
+
+    const uint32_t idx2 = at<uint32_t>(cursor, 0);
+    const uint32_t end = at<uint32_t>(pairs, static_cast<uintptr_t>(idx2) * 4 + 4);
+    at<uint32_t>(edi, 4) = end;
+
+    at<uint32_t>(cursor, 0) += 1;
+
+    const int result = (at<uint32_t>(edi, 4) != at<uint32_t>(edi, 0)) ? 1 : 0;
+    leave(cs);
+    return result;
+}
+} // namespace lift_007D5F50
