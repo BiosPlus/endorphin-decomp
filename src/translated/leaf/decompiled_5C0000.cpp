@@ -2586,3 +2586,35 @@ void fn_005C2490(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005C2490
+
+// [0x005C2510]
+namespace lift_005C2510 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B84E0: getOrInitStaticObject_005B84E0 (Returns the global object at 0x00B43CE4, initializing it once (guard bit 0 of 0x00B43CE8) and setting its vtable to 0x00961374.)
+extern void* ext_005B84E0();
+// MSVCP80 std::string constructor-from-const-char* IAT slot (thiscall).
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor IAT slot (thiscall).
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueNameFromStatic_005C2510
+// @class Unknown
+// @summary Builds a std::string copy of the C string argument and inserts it into the vector owned by self (first DWORD), using the static object from getOrInitStaticObject as the lookup key holder; the temporary string is destroyed afterwards.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C2510(void* self, const char* name) {
+    constexpr size_t kStdStringSize = 0x1C;   // MSVC 2005 std::string: 28 bytes
+
+    // Static object pointer; its address is passed to the insert helper as a2.
+    void* staticObj = ext_005B84E0();
+
+    // Temporary std::string constructed from name.
+    alignas(8) unsigned char tmp[kStdStringSize];
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FE4))(tmp, name);
+
+    void* vec = *static_cast<void**>(self);
+    (void)ext_00475960(vec, tmp, &staticObj, true);
+
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005C2510
