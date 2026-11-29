@@ -2638,3 +2638,70 @@ extern void __thiscall fn_0079DD50(void* self, uint32_t mode, uint8_t value)
     }
 }
 } // namespace lift_0079DD50
+
+// [0x0079E800]
+namespace lift_0079E800 {
+// @name getOrCreateSingleton_0079E800
+// @summary Lazily allocates and initializes a singleton object at 0x00B61144 and invokes its vtable[0](0, 0) method.
+// @field Unknown +0x00 void** vtable
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0079E620(void* self);
+
+extern void* mem_00B61144;
+extern uint8_t mem_00AAFF74;
+
+void* fn_0079E800(void) {
+    void* obj = mem_00B61144;
+    if (!obj) {
+        if (!mem_00AAFF74) {
+            return nullptr;
+        }
+        void* raw = ext_006A5C62(0x24);
+        obj = raw ? ext_0079E620(raw) : nullptr;
+        mem_00B61144 = obj;
+        mem_00AAFF74 = 0;
+        if (!obj) {
+            return nullptr;
+        }
+    }
+    using Vfn0 = void* (__thiscall*)(void*, uint32_t, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Vfn0>(vtable[0])(obj, 0, 0);
+}
+} // namespace lift_0079E800
+
+// [0x0079FCC0]
+namespace lift_0079FCC0 {
+extern void (*mem_009251D8)(void*);
+
+// @name freeStructFieldsAndNullify
+// @summary Frees non-null pointer fields at several offsets of a struct, frees the struct itself, and nullifies the pointer.
+// @field Struct +0x30 void* field_0x30
+// @field Struct +0x34 void* field_0x34
+// @field Struct +0x40 void* field_0x40
+// @field Struct +0x44 void* field_0x44
+// @field Struct +0x50 void* field_0x50
+// @field Struct +0x54 void* field_0x54
+// @field Struct +0x78 void* field_0x78
+// @field Struct +0x7c void* field_0x7c
+void sub_0079FCC0(void** ptr_ref) {
+    if (*ptr_ref == nullptr) {
+        return;
+    }
+
+    auto free_fn = mem_009251D8;
+    constexpr size_t kOffsets[] = {0x30, 0x34, 0x40, 0x44, 0x50, 0x54, 0x78, 0x7c};
+
+    for (size_t offset : kOffsets) {
+        void* field = lift_field<void*>(*ptr_ref, offset);
+        if (field != nullptr) {
+            free_fn(field);
+        }
+    }
+
+    free_fn(*ptr_ref);
+    *ptr_ref = nullptr;
+}
+} // namespace lift_0079FCC0
