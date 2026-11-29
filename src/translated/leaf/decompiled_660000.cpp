@@ -5156,3 +5156,80 @@ DWORD fn_00669A90(void* self, DWORD a1, DWORD a2, DWORD a3) {
     return a1;
 }
 } // namespace lift_00669A90
+
+// [0x00668780] sub_00668780 (243 bytes)
+namespace lift_00668780 {
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+extern void ext_00666C00(void* self);
+// Known callee 0x00668270: sub_00668270 (508B). thiscall: self=ecx, 4 stack args; returns retbuf in eax.
+extern void* ext_00668270(void* self, void* retbuf, int flag, void* parent, const void* key);
+// MSVCP80 IAT slot: std::operator<(const std::string&, const std::string&), __cdecl -> bool.
+extern void* mem_00924EF4;
+
+// @name TreeMap::findInsertPositionStr_00668780
+// @class TreeMap
+// @summary Unique-key insert-position search on a std::map<std::string,...>-style red-black tree; returns pair<iterator,bool> via hidden out pointer.
+// @field TreeMap +0x04 void* head
+// @field RBTreeNode +0x00 void* left
+// @field RBTreeNode +0x04 void* parent
+// @field RBTreeNode +0x08 void* right
+// @field RBTreeNode +0x0C std::string key
+// @field RBTreeNode +0x39 uint8_t isNil
+void* fn_00668780(void* self, void* out, const void* key) {
+    // Guest pointers are 32-bit; slots are read/written at guest offsets.
+    auto gp = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    auto gv = [](const void* p) -> uint32_t { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+    auto rd32 = [](void* base, ptrdiff_t off) -> uint32_t { return lift_field<uint32_t>(base, off); };
+    auto wr32 = [](void* base, ptrdiff_t off, uint32_t v) { lift_field<uint32_t>(base, off) = v; };
+    using StrLess = bool (*)(const void*, const void*);
+    auto str_less = [](const void* a, const void* b) -> bool {
+        return (*reinterpret_cast<StrLess*>(&mem_00924EF4))(a, b);
+    };
+
+    const uint32_t self_addr = gv(self);
+    const uint32_t head = rd32(self, 0x4);
+
+    // Walk from root toward the key; y tracks the last visited node (upper-bound candidate).
+    uint32_t y = head;
+    uint32_t x = rd32(gp(head), 0x4);
+    bool comp = true;
+    while (lift_field<uint8_t>(gp(x), 0x39) == 0) {
+        comp = str_less(key, &lift_field<uint8_t>(gp(x), 0xc));
+        y = x;
+        x = rd32(gp(x), comp ? 0x0 : 0x8);
+    }
+
+    uint32_t cur = y;
+    if (comp) {
+        if (y == rd32(gp(head), 0x0)) {
+            // y is leftmost: insert as left child of y.
+            uint32_t ret[2] = {0, 0};
+            void* r = ext_00668270(self, ret, 1, gp(y), key);
+            wr32(out, 0, rd32(r, 0));
+            wr32(out, 4, rd32(r, 4));
+            lift_field<uint8_t>(out, 8) = 1;
+            return out;
+        }
+        // Step back to predecessor.
+        uint32_t iter[2] = {self_addr, y};
+        ext_00666C00(iter);
+        cur = iter[1];
+    }
+
+    if (!str_less(&lift_field<uint8_t>(gp(cur), 0xc), key)) {
+        // Equivalent key already present: return {tree, cur, false}.
+        wr32(out, 0, self_addr);
+        wr32(out, 4, cur);
+        lift_field<uint8_t>(out, 8) = 0;
+        return out;
+    }
+
+    // Insert at position relative to parent y with flag = last comparison result.
+    uint32_t ret[2] = {0, 0};
+    void* r = ext_00668270(self, ret, comp ? 1 : 0, gp(y), key);
+    wr32(out, 0, rd32(r, 0));
+    wr32(out, 4, rd32(r, 4));
+    lift_field<uint8_t>(out, 8) = 1;
+    return out;
+}
+} // namespace lift_00668780
