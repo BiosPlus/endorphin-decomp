@@ -2297,3 +2297,57 @@ void fn_004C3840() {
     ext_0043A910(base + 0x14, str_b, str_a, 1);
 }
 } // namespace lift_004C3840
+
+// [0x004C3940] sub_004C3940 (244 bytes)
+namespace lift_004C3940 {
+extern void* ext_0066AD10(void* out_str, const char* init);
+extern void* ext_0041CDA0(void* dst);
+extern void* __stdcall ext_006798D0(void* a, const void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_0041E540();
+extern bool __thiscall ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+extern void __thiscall ext_0043A910(void* self, const void* str_arg, const void* s, uint8_t flag);
+extern uint32_t mem_00924FEC; // MSVCP80 basic_string::empty IAT slot
+extern uint32_t mem_00924FDC; // MSVCP80 basic_string::operator= IAT slot
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string::~basic_string IAT slot
+
+// @name RegisterKeyInSingletonSets_004C3940
+// @summary Takes a by-value std::string key and a flag; defaults an empty key to a literal-built string, optionally prepends a type-name lookup, then inserts into two singleton sets.
+// @field Unknown +0x00 std::string key
+// @field Unknown +0x1c u8 flag
+// @field Unknown +0x04 Vector field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_004C3940(void* key) {
+    using EmptyFn  = bool (__thiscall*)(void*);
+    using AssignFn = void* (__thiscall*)(void*, const void*);
+    using DtorFn   = void (__thiscall*)(void*);
+
+    auto str_empty  = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    auto str_assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto str_dtor   = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Temporary std::string built from the literal at 0x00A39944.
+    alignas(8) uint8_t s0[0x1c];
+    ext_0066AD10(s0, reinterpret_cast<const char*>(0x00A39944));
+
+    if (str_empty(key)) {
+        str_assign(key, s0);
+    }
+
+    if (lift_field<uint8_t>(key, 0x1c) != 0) {
+        alignas(8) uint8_t s1[0x1c];
+        void* dst = ext_0041CDA0(s1);
+        void* tmp = ext_006798D0(dst, s0);
+        ext_006790C0(tmp);
+        str_dtor(s1);
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(ext_0041E540());
+    uint32_t code = 0x004C2DE0u;
+    ext_004C34B0(obj + 0x04, key, &code, 1);
+    ext_0043A910(obj + 0x14, key, s0, 1);
+
+    str_dtor(s0);
+    str_dtor(key);
+}
+} // namespace lift_004C3940
