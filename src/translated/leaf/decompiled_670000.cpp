@@ -4800,3 +4800,20 @@ void fn_0067C760(void* self, void* arg1, float arg2) {
 }
 } // namespace lift_0067C810
 } // namespace lift_0067C760
+
+// [0x00675020] sub_00675020 (36 bytes)
+namespace lift_00675020 {
+// Known callee 0x00674F40: sub_00674F40 (Auto-lifted identical-shape clone of 0x0050AFA0 (ForEachPtrVectorApply_0050AFA0).)
+extern void* ext_00674F40(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern uint32_t mem_00A9EEC4;
+extern uint32_t mem_00A9EEC0;
+
+// @name ForwardArgWithGlobalsTo_00674F40
+// @summary Calls ext_00674F40 on self (ECX passed through) with the stack arg, two globals (mem_00A9EEC0/mem_00A9EEC4) and 0; returns the stack arg unchanged.
+void* fn_00675020(void* self, uint32_t a1) {
+    uint32_t eax = mem_00A9EEC4;
+    uint32_t edx = mem_00A9EEC0;
+    ext_00674F40(self, a1, edx, eax, 0);
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
+}
+} // namespace lift_00675020
