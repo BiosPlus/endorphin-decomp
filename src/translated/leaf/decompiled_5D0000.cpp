@@ -2741,3 +2741,43 @@ void fn_005DE830(void* self, const char* name) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
 }
 } // namespace lift_005DE830
+
+// [0x005DE990] sub_005DE990 (165 bytes)
+namespace lift_005DE990 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+extern int mem_00B45B1C;
+extern int mem_00B45B18;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueNameOrThrow_005DE990
+// @class Unknown
+// @summary Lazily initializes the static key object at mem_00B45B18 (once, guarded by bit 0 of mem_00B45B1C), builds a temporary std::string from the name argument, inserts it into the sorted vector owned by self (first DWORD) with the unique flag set (throws on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00 (pointer to sorted string vector)
+void fn_005DE990(void* self, const char* name) {
+    // One-time initialization of the static key object (guard bit 0 of mem_00B45B1C).
+    if ((static_cast<uint32_t>(mem_00B45B1C) & 1u) == 0) {
+        mem_00B45B1C = static_cast<int>(static_cast<uint32_t>(mem_00B45B1C) | 1u);
+        ext_0067A670();
+        *reinterpret_cast<uint32_t*>(&mem_00B45B18) = 0x009679F4u;
+    }
+
+    // Temporary MSVC std::string (0x18 bytes) built from the name argument.
+    alignas(8) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisObj, const char* src);
+    using StrDtorFn = void(__thiscall*)(void* thisObj);
+    auto ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    ctor(tmp, name);
+
+    // Insert into the vector owned by self (its pointer lives in the first DWORD).
+    ext_00475960();
+
+    dtor(tmp);
+}
+} // namespace lift_005DE990
