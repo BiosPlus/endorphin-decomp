@@ -2934,3 +2934,47 @@ void fn_005DE620(void* self, const char* a1) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005DE620
+
+// [0x005DEC50] sub_005DEC50 (165 bytes)
+namespace lift_005DEC50 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern DWORD mem_00B45B3C; // init-guard flags word (bit 0 = initialized/in-progress)
+extern DWORD mem_00B45B38; // static object storage; first DWORD is its vtable pointer
+// MSVCP80 imports: IAT slots holding std::string ctor(const char*) and dtor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Vector::insertNameIntoSortedVector_005DEC50
+// @class Vector
+// @summary Lazily initializes the static object at 0x00B45B38 once, then copies the C string name into a temporary std::string and inserts it into the sorted vector self via ext_00475960 (duplicate-throw enabled).
+void fn_005DEC50(void* self, const char* name) {
+    // Guard: the first caller runs the static initializer. The MSVC SEH frame
+    // (fs:[0] push/restore, try-state bookkeeping) is compiler-generated and omitted.
+    if ((mem_00B45B3C & 1u) == 0) {
+        mem_00B45B3C |= 1u;
+        using InitFn = void(__thiscall*)(void*, DWORD);
+        reinterpret_cast<InitFn>(reinterpret_cast<void*>(&ext_0067A670))(
+            reinterpret_cast<void*>(&mem_00B45B38), 0u);
+        mem_00B45B38 = 0x009680B4u;
+    }
+
+    // Temporary std::string (MSVC layout is 28 bytes) constructed from name.
+    alignas(8) unsigned char str[0x1C];
+    using CtorFn = void(__thiscall*)(void*, const char*);
+    using DtorFn = void(__thiscall*)(void*);
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(str, name);
+
+    // Slot holding the address of the static object, passed by pointer as a2.
+    const void* slot = reinterpret_cast<const void*>(&mem_00B45B38);
+
+    using InsertFn = bool(__thiscall*)(void*, const void*, const void* const*, bool);
+    void* vec = *reinterpret_cast<void* const*>(self);
+    (void)reinterpret_cast<InsertFn>(reinterpret_cast<void*>(&ext_00475960))(
+        vec, str, &slot, true);
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_005DEC50
