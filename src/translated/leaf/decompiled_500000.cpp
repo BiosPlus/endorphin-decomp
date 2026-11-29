@@ -4748,3 +4748,50 @@ void fn_00502B60(void* self, const char* a1) {
     ext_00475960(vec, &key, &singleton, true);
 }
 } // namespace lift_00502B60
+
+// [0x0050E0B0] sub_0050E0B0 (140 bytes)
+namespace lift_0050E0B0 {
+// Callees (MSVC thiscall/cdecl; `this` is the first parameter, argument order as pushed by the asm).
+extern void* ext_00662610(void* buf, const void* literal);
+extern void* ext_00474F00(void* self, void* buf, const void* src);
+extern void* ext_00476360(void* self, void* buf);
+// MSVCP80 IAT slots: std::string::operator=(...) and std::string::~string(), called with only `this`.
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+namespace lift_0050E0B0 {
+
+static inline void* guest_ptr(uintptr_t a) { return reinterpret_cast<void*>(a); }
+
+// Calls a thiscall IAT slot with only `this` (the asm pushes no stack arguments for these calls).
+static inline void* call_slot_this(int slot, void* self) {
+    using Fn = void* (*)(void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)))(self);
+}
+
+} // namespace lift_0050E0B0
+
+// @name descriptiveName_0050E0B0
+// @summary Builds a local string from the literal at 0x00A41A10 (optionally overwritten by src via 0x00474F00), converts it via 0x00476360 into *out, releases the local string, and returns out.
+// @field <unknown> +0x08 void* field_0x08
+// @field <unknown> +0x18 void* field_0x18
+void* fn_0050E0B0(void* self, void* out, const void* src) {
+    using lift_0050E0B0::call_slot_this;
+    using lift_0050E0B0::guest_ptr;
+
+    alignas(8) unsigned char tmp[0x1C] = {};
+    ext_00662610(tmp, guest_ptr(0x00A41A10));
+
+    if (src != nullptr) {
+        void* ref = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, tmp, src);
+        call_slot_this(mem_00924FD4, ref);
+    }
+
+    const DWORD result = static_cast<DWORD>(reinterpret_cast<uintptr_t>(
+        ext_00476360(static_cast<unsigned char*>(self) + 0x08, tmp)));
+    *static_cast<DWORD*>(out) = result;
+
+    call_slot_this(mem_00924FF4, tmp);
+    return out;
+}
+} // namespace lift_0050E0B0
