@@ -2012,3 +2012,28 @@ int32_t fn_005E2620(void* self) {
     return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
 }
 } // namespace lift_005E2620
+
+// [0x005EFFB0] sub_005EFFB0 (52 bytes)
+namespace lift_005EFFB0 {
+extern void __fastcall ext_005EF450(void* self);
+
+// @name InitVtableAndForwardInit
+// @class <ClassName> (unknown; `self` is the implicit ECX this pointer)
+// @summary Stores four vtable-style data pointers and two more at +0x150/+0x154, then tail-calls ext_005EF450(self).
+// @field <ClassName> +0x00 uint32_t field_0x00
+// @field <ClassName> +0x04 uint32_t field_0x04
+// @field <ClassName> +0x08 uint32_t field_0x08
+// @field <ClassName> +0x0c uint32_t field_0x0c
+// @field <ClassName> +0x150 uint32_t field_0x150
+// @field <ClassName> +0x154 uint32_t field_0x154
+void __fastcall fn_005EFFB0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0096B814u;
+    lift_field<uint32_t>(self, 0x04) = 0x0096B7CCu;
+    lift_field<uint32_t>(self, 0x08) = 0x0096B78Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0096B73Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0096B728u;
+    lift_field<uint32_t>(self, 0x154) = 0x0096B720u;
+    // Tail jump in the original: ECX (self) is passed through unchanged.
+    ext_005EF450(self);
+}
+} // namespace lift_005EFFB0
