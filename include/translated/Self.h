@@ -154,8 +154,10 @@ struct Self_Fields {
     // +0x74  uint8_t[0x54]            field_0x74  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    vftable_0x74  (evidence: 0x004615B0) // CONFLICT: multiple definitions at +0x74
     // +0x80  uint32_t                 field_0x80  (evidence: 0x007129A0)
-    // +0x84  uint32_t                 field_0x84  (evidence: 0x007129A0)
-    // +0x88  void*                    childObject  (evidence: 0x006B8190, 0x006BA780)
+    // +0x84  uint32_t                 field_0x84  (evidence: 0x007129A0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t*                vec_begin  (evidence: 0x0043D9B0) // CONFLICT: multiple definitions at +0x84
+    // +0x88  void*                    childObject  (evidence: 0x006B8190, 0x006BA780) // CONFLICT: multiple definitions at +0x88
+    // +0x88  uint32_t*                vec_end  (evidence: 0x0043D9B0) // CONFLICT: multiple definitions at +0x88
     // +0x9C  std::string              field_0x9c  (evidence: 0x0054C890)
     // +0xA4  uint32_t                 hwndListBox  (evidence: 0x0040D6E0)
     // +0xA8  DWORD                    field_0xA8  (evidence: 0x006B8190, 0x006BA780)

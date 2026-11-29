@@ -7335,3 +7335,60 @@ void __thiscall fn_00435190(void* self) {
     ext_004332D0(self);
 }
 } // namespace lift_00435190
+
+// [0x0043D9B0]
+namespace lift_0043D9B0 {
+// @name removePointerFromVec80
+// @summary Clears flag on arg0 via ext_00440990 and removes arg0 from the pointer vector at +0x80 if present.
+// @field Self +0x84 uint32_t* vec_begin
+// @field Self +0x88 uint32_t* vec_end
+
+
+extern void ext_00440990(void* self);
+extern void* ext_004A6020(void* self, void* out, uint32_t value, void* pos);
+extern void (*mem_00925134)();
+
+bool __thiscall fn_0043D9B0(void* self, void* item) {
+    if (!item) {
+        return false;
+    }
+
+    ext_00440990(item);
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x80;
+    uint32_t* end = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    uint32_t* begin = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+    while (it != end) {
+        if (*it == target) {
+            break;
+        }
+        ++it;
+    }
+
+    end = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t**>(vec + 0x4) > end) {
+        mem_00925134();
+    }
+    if (!vec) {
+        mem_00925134();
+    }
+
+    if (it == end) {
+        return false;
+    }
+
+    uint32_t out_pair[2];
+    ext_004A6020(vec, out_pair, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), it);
+    return true;
+}
+} // namespace lift_0043D9B0
