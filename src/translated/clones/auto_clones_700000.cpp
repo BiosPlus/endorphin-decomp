@@ -378,3 +378,70 @@ void fn_00703D90(void* self) {
     mem_00B5EAB8 = static_cast<int>(lo); mem_00B5EABC = static_cast<int>(hi);
 }
 } // namespace lift_00703D90
+
+// [0x0070A3D0] sub_0070A3D0 (278 bytes)
+namespace lift_0070A3D0 {
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B5EC38;
+extern uint32_t mem_00B5EC3C;
+extern uint32_t mem_00B5EC40;
+extern uint32_t mem_00B5EC44;
+extern uint32_t mem_00B5EC48;
+extern uint32_t mem_00B5EC4C;
+extern uint32_t mem_00B5EC50;
+extern uint32_t mem_00B5EC54;
+extern uint32_t mem_00B5EC58;
+extern uint32_t mem_00B5EC5C;
+extern uint32_t mem_00B5EC60;
+extern uint32_t mem_00B5EC64;
+extern uint32_t mem_00B5EC68;
+extern uint32_t mem_00B5EC6C;
+extern uint32_t mem_00B5EC70;
+extern uint32_t mem_00B5EC74;
+extern uint32_t mem_00B5EC78;
+extern uint32_t mem_00B5EC7C;
+extern uint32_t mem_00B5EC80;
+extern uint32_t mem_00B5EC84;
+extern uint32_t mem_00B5EC88;
+extern uint32_t mem_00B5EC8C;
+extern uint32_t mem_00B5EC90;
+extern uint32_t mem_00B5EC94;
+extern uint32_t mem_00B5EC98;
+extern uint32_t mem_00B5EC9C;
+extern uint32_t mem_00B5ECA0;
+extern uint32_t mem_00B5ECA4;
+extern uint32_t mem_00B5ECA8;
+extern uint32_t mem_00B5ECAC;
+extern uint32_t mem_00B5ECB0;
+extern uint32_t mem_00B5ECB4;
+
+// @name InitHugeConstantBlock
+// @summary Copies the 8-byte value pointed to by the _HUGE pointer into 16 consecutive dwords-pairs of globals at 0xB5EC38..0xB5ECB7.
+
+void fn_0070A3D0(void) {
+    // Source pointer is stored at mem_00925284 (MSVCR80 _HUGE slot).
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(
+        static_cast<uintptr_t>(mem_00925284));
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Original asm re-reads the same source 16 times; destinations never alias
+    // the source, so a single read yields identical results.
+    mem_00B5EC38 = lo; mem_00B5EC3C = hi;
+    mem_00B5EC40 = lo; mem_00B5EC44 = hi;
+    mem_00B5EC48 = lo; mem_00B5EC4C = hi;
+    mem_00B5EC50 = lo; mem_00B5EC54 = hi;
+    mem_00B5EC58 = lo; mem_00B5EC5C = hi;
+    mem_00B5EC60 = lo; mem_00B5EC64 = hi;
+    mem_00B5EC68 = lo; mem_00B5EC6C = hi;
+    mem_00B5EC70 = lo; mem_00B5EC74 = hi;
+    mem_00B5EC78 = lo; mem_00B5EC7C = hi;
+    mem_00B5EC80 = lo; mem_00B5EC84 = hi;
+    mem_00B5EC88 = lo; mem_00B5EC8C = hi;
+    mem_00B5EC90 = lo; mem_00B5EC94 = hi;
+    mem_00B5EC98 = lo; mem_00B5EC9C = hi;
+    mem_00B5ECA0 = lo; mem_00B5ECA4 = hi;
+    mem_00B5ECA8 = lo; mem_00B5ECAC = hi;
+    mem_00B5ECB0 = lo; mem_00B5ECB4 = hi;
+}
+} // namespace lift_0070A3D0
