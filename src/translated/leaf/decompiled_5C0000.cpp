@@ -3834,3 +3834,37 @@ void __thiscall fn_005CF340(void* self, uint32_t arg1) {
                  arg1);
 }
 } // namespace lift_005CF340
+
+// [0x005C1A70] sub_005C1A70 (165 bytes)
+namespace lift_005C1A70 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B43D68;
+extern int mem_00B43D64;
+// MSVCP80 std::string ctor/dtor import slots; native std::string below performs the same work.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameOrThrow_005C1A70
+// @class Unknown
+// @summary Lazily initializes a function-local static object, then inserts a std::string built from name into the sorted vector held at *self (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005C1A70(void* self, const char* name) {
+    // Function-local static guard: bit 0 of mem_00B43D68 marks the static at mem_00B43D64 as constructed.
+    uint32_t& guard = reinterpret_cast<uint32_t&>(mem_00B43D68);
+    void* const staticObj = &mem_00B43D64;
+    if ((guard & 1u) == 0) {
+        guard |= 1u;
+        ext_0067A670(staticObj, 0);
+        reinterpret_cast<uint32_t&>(mem_00B43D64) = 0x009627B4u;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string key(name);
+    void* const tag = staticObj;
+    ext_00475960(*static_cast<void**>(self), &key, &tag, true);
+}
+} // namespace lift_005C1A70
