@@ -4119,3 +4119,41 @@ void* fn_004BFF60(void* arg) {
 }
 } // namespace lift_004BFDD0
 } // namespace lift_004BFF60
+
+// [0x004B5BD0]
+namespace lift_004B5BD0 {
+// @name Unknown::registerStringEntry_004B5BD0
+// @class Unknown
+// @summary Lazily initializes a function-static object, then inserts a std::string copy of arg into the vector at this->field_0x00 (throwing on duplicates).
+// @field Unknown +0x00 void* field_0x00
+
+extern DWORD mem_00AE0D90;
+extern DWORD mem_00AE0D94;
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+DWORD ext_0067A670(void* self, DWORD value);
+
+void __thiscall fn_004B5BD0(void* self, const char* arg) {
+    // Thread-safe guard for the function-local static at 0x00AE0D90.
+    if ((mem_00AE0D94 & 1u) == 0) {
+        mem_00AE0D94 |= 1u;
+        ext_0067A670(&mem_00AE0D90, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        mem_00AE0D90 = 0x009426CCu;
+    }
+
+    // Temporary string built from arg (MSVC std::string temp in the original).
+    std::string tmp(arg);
+
+    // Stack slot holding the address of the static object (0x00AE0D90).
+    const void* slot = &mem_00AE0D90;
+
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, &tmp, &slot, true);
+
+    // Import slots for the MSVCP80 string ctor/dtor; the std::string above replaces them.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_004B5BD0
