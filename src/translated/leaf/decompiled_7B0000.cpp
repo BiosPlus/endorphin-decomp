@@ -3005,3 +3005,32 @@ uint32_t fn_007BF630(void* self) {
     return 1;
 }
 } // namespace lift_007BF630
+
+// [0x007B2570] sub_007B2570 (80 bytes)
+namespace lift_007B2570 {
+// Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
+extern void ext_007B2C20(void** slot);
+// Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
+extern void ext_007B2E50(void* list, void* node);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name AllocNodeAndInsert_007B2570
+// @class Unknown
+// @summary Allocates a 0x1C-byte node via AllocBlock1C_CacheOnNull, stores value in its first dword, inserts it into the sorted list at list; returns the node, or NULL when the gate globals reject the call.
+// @field Unknown +0x00 uint32_t field_0x00
+void* fn_007B2570(uint32_t value, void* list) {
+    // The slot is the caller-saved ECX slot in the asm; the callee fills it in.
+    void* slot = nullptr;
+    ext_007B2C20(&slot);
+
+    // Return NULL only when the 0x00B61218 flag is set and 0x00B61219 is clear.
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return nullptr;
+    }
+
+    lift_field<uint32_t>(slot, 0) = value;
+    ext_007B2E50(list, slot);
+    return slot;
+}
+} // namespace lift_007B2570
