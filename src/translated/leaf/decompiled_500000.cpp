@@ -5519,3 +5519,58 @@ void __thiscall fn_0050DEF0(void* self, const char* name) {
     dtor(str);
 }
 } // namespace lift_0050DEF0
+
+// [0x00507750] sub_00507750 (244 bytes)
+namespace lift_00507750 {
+// Callee declarations (signatures per the disassembly / lifted metadata).
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+extern void* ext_00504A30(void* a1);
+extern bool ext_00506660(void* self, const void* arg, void* cb, uint32_t flag);
+extern void* ext_00506B70(void);
+extern void ext_0043A910(void* self, void* a1, void* a2, uint32_t flag);
+extern void* ext_006798D0(void* a1, void* a2);
+extern void ext_006790C0(void* self);
+
+// MSVCP80 IAT slots used by this function.
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+// @name ExprParser::RegisterTypeNameEntry
+// @class ExprParser
+// @summary Builds a string via ext_0066AD10, conditionally assigns it into a temporary, registers it into the static object at ext_00506B70 via ext_00506660/ext_0043A910, and destroys the temporaries.
+void fn_00507750(void) {
+    using EmptyFn = bool (__thiscall*)(void* self);
+    using AssignFn = void* (__thiscall*)(void* self, const void* rhs);
+    using DtorFn = void (__thiscall*)(void* self);
+
+    // Frame scratch (0x68 bytes): strings at +0x00, +0x1c, +0x48; bool flag at +0x64.
+    alignas(8) unsigned char f[0x68] = {};
+
+    ext_0066AD10(f, 0xA40DFC);
+
+    auto empty = *reinterpret_cast<EmptyFn*>(&mem_00924FEC);
+    if (empty(f + 0x48)) {
+        auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+        assign(f + 0x48, f);
+    }
+
+    if (f[0x64] != 0) {
+        ext_00504A30(f + 0x1c);
+        void* r = ext_006798D0(f + 0x1c, f);
+        ext_006790C0(r);
+        auto dtor = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+        dtor(f + 0x1c);
+    }
+
+    uint8_t* self = static_cast<uint8_t*>(ext_00506B70());
+
+    uint32_t cb = 0x507540;
+    ext_00506660(self + 0x04, f + 0x48, &cb, 1);
+    ext_0043A910(self + 0x14, f + 0x48, f + 0x54, 1);
+
+    auto dtor = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+    dtor(f + 0x04);
+    dtor(f + 0x4C);
+}
+} // namespace lift_00507750
