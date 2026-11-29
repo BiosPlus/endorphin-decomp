@@ -302,3 +302,20 @@ uint32_t fn_00500D20(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
 }
 } // namespace lift_004BB060
 } // namespace lift_00500D20
+
+// [0x004B9D30] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11 (32 bytes)
+namespace lift_004B9D30 {
+// Known callee 0x004B7620: Object::InitAndRegister_004B7620 (Allocates a 0x50-byte object, initializes it via InitVtblAndCopyStrings when allocation succeeds, then calls the two follow-up helpers and returns the last helper's result.)
+void* __thiscall ext_004B7620(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
+// @summary Loads the object pointer from *arg1 and forwards it with arg2, arg3->+0x04 and arg4 to ext_004B7620, returning its result.
+// @field arg1 +0x00 void* object (dereferenced to pass as self)
+// @field arg3 +0x04 uint32_t field_0x04
+void* __stdcall fn_004B9D30(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4) {
+    void* self = *reinterpret_cast<void**>(arg1);
+    uint32_t a2 = lift_field<uint32_t>(arg3, 0x4);
+    return ext_004B7620(self, arg2, a2, arg4);
+}
+} // namespace lift_004B9D30
