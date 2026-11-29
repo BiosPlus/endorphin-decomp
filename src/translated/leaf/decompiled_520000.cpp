@@ -3490,3 +3490,32 @@ void fn_00521ED0() {
 }
 } // namespace lift_005F22C0
 } // namespace lift_00521ED0
+
+// [0x0052F920] sub_0052F920 (121 bytes)
+namespace lift_0052F920 {
+// Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (thiscall, this = self+0xBC)
+extern void ext_00493D90(void* self);
+// Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
+extern void ext_00532B40(void* self);
+// Callee 0x00537E70: sub_00537E70 (thiscall, this = self+0x40)
+extern void ext_00537E70(void* self);
+// Callee 0x00539900: sub_00539900 (thiscall, this = self+0x5C)
+extern void ext_00539900(void* self);
+// Callee 0x0053A810: sub_0053A810 (thiscall, this = self)
+extern void ext_0053A810(void* self);
+
+// @name InitSubobjects_0052F920
+// @summary Calls initialization/teardown routines on five embedded subobjects (at +0x00, +0x40, +0x5C, +0xA0, +0xBC) of self, in fixed order.
+void fn_0052F920(void* self) {
+    // The original SEH frame setup/teardown (fs:[0] push/pop) and the
+    // unwind-state byte writes at [esp+0x10] are compiler bookkeeping only;
+    // they do not affect program-visible state and are omitted.
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00493D90(base + 0xBC);
+    ext_00532B40(base + 0xA0);
+    ext_00539900(base + 0x5C);
+    ext_00537E70(base + 0x40);
+    ext_0053A810(base);
+}
+} // namespace lift_0052F920
