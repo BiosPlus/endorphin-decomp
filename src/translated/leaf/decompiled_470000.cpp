@@ -4020,3 +4020,91 @@ void fn_0047AC10(int32_t* first, int32_t* last, int depth) {
     }
 }
 } // namespace lift_0047AC10
+
+// [0x00479990] sub_00479990 (254 bytes)
+namespace lift_00479990 {
+// Callees (direct calls in the original; prototypes carry the arguments actually pushed).
+extern int ext_005DF5C0(void* self);
+extern void ext_004142E0(void* self, const void* msg, const void* detail);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// Known callee 0x00478910: StringMapTree::insertUnique_00478910 (Unique-key insert into a string-keyed red-black tree: descends from the root by key comparison, then either returns the existing node (inserted=false) or inserts a new node via sub_00478210 (inserted=true); result {iterator, bool} is written to out.)
+extern void ext_00478910(void* self, void* result_pair, const void* key);
+
+// Data / IAT slots. mem_00924FE0/E4/F4 hold MSVCP80 std::string thunks; mem_00A32778 holds a .rdata const char* literal address.
+extern int mem_00A32778;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// MSVC x86 std::string layout (28 bytes). Only ever handled through the MSVCP80 thunks.
+struct MsvcString {
+    unsigned char raw[28];
+};
+
+inline uintptr_t slot_value(int slot) {
+    return static_cast<uintptr_t>(static_cast<uint32_t>(slot));
+}
+
+// basic_string(const basic_string&) — thiscall, one stack argument.
+inline void string_copy_construct(void* dst, const void* src) {
+    using Fn = void(__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(slot_value(mem_00924FE0))(dst, src);
+}
+
+// basic_string(const char*) — thiscall, one stack argument.
+inline void string_from_cstr(void* dst, const char* s) {
+    using Fn = void(__thiscall*)(void*, const char*);
+    reinterpret_cast<Fn>(slot_value(mem_00924FE4))(dst, s);
+}
+
+// basic_string::~basic_string() — thiscall, no stack arguments.
+inline void string_destroy(void* s) {
+    using Fn = void(__thiscall*)(void*);
+    reinterpret_cast<Fn>(slot_value(mem_00924FF4))(s);
+}
+
+} // namespace
+
+// @name StringMapTree::insertKeyOrThrow_00479990
+// @class StringMapTree
+// @summary Copies the by-value string key; if ext_005DF5C0(this) reports a conflict throws an exception built from the literal message and the key, otherwise inserts the key via ext_00478910 and returns out.
+//
+// Stack args (ret 0x20): [+4..+0x20) = std::string key by value (28 bytes), [+0x20] = out pointer (returned in eax).
+// No direct field accesses on `this`; it is only forwarded to callees.
+void* fn_00479990(void* self, const void* key, void* out) {
+    // Local string S0: copy of the key (the asm never destroys it on this path).
+    MsvcString key_copy;
+    string_copy_construct(key_copy.raw, key);
+
+    // Detail string (the asm's stack string at [esp+0x70]), shared by both paths.
+    MsvcString detail;
+    string_copy_construct(detail.raw, key);
+
+    if (ext_005DF5C0(self) != 0) {
+        // Conflict path: message literal (from the .data pointer at mem_00A32778) + detail, then throw.
+        MsvcString msg;
+        string_from_cstr(msg.raw,
+            reinterpret_cast<const char*>(slot_value(mem_00A32778)));
+
+        alignas(8) unsigned char exc[0x20] = {};   // exception object built by ext_004142E0
+        ext_004142E0(exc, msg.raw, detail.raw);
+        // _ThrowInfo for the thrown type (absolute VA 0x009D1278 in the image).
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        // _CxxThrowException does not return.
+    }
+
+    // Insert path: copy the key into T2, call insertUnique, then destroy T2 and detail.
+    MsvcString t2;
+    string_copy_construct(t2.raw, key);
+
+    unsigned char pair[8] = {};                // {iterator, bool} result, discarded by caller
+    ext_00478910(self, pair, t2.raw);
+
+    string_destroy(t2.raw);
+    string_destroy(detail.raw);
+    return out;
+}
+} // namespace lift_00479990
