@@ -5110,3 +5110,29 @@ void* __thiscall fn_006D37E0(void* self, uint32_t arg) {
     return found;
 }
 } // namespace lift_006D37E0
+
+// [0x006DCB60]
+namespace lift_006DCB60 {
+extern int32_t __fastcall ext_006DC550(void* self);
+extern void* __thiscall ext_006DC510(void* self, int32_t index);
+extern uint8_t __thiscall ext_006C9900(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_0077FB70(); // listed callee; not invoked in the disassembly
+
+// @name Unknown::forwardCheckAll_006DCB60
+// @class Unknown
+// @summary Iterates elements 1..count-1, calling the forward check on each until one returns non-zero.
+extern uint8_t __thiscall fn_006DCB60(void* self, uint32_t a, uint32_t b, uint32_t c) {
+    uint8_t result = 0;
+    (void)&ext_0077FB70;
+    int32_t i = 1;
+    if (ext_006DC550(self) > i) {
+        do {
+            if (result != 0) break;
+            void* elem = ext_006DC510(self, i);
+            result = ext_006C9900(elem, a, b, c);
+            ++i;
+        } while (i < ext_006DC550(self));
+    }
+    return result;
+}
+} // namespace lift_006DCB60
