@@ -4449,3 +4449,53 @@ void fn_005C2A80(void* self, uint32_t name) {
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_005C2A80
+
+// [0x005C2B30] sub_005C2B30 (165 bytes)
+namespace lift_005C2B30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+
+// Static-init guard byte and the static object (its first DWORD is a vtable pointer).
+extern unsigned char mem_00B43DC0;
+extern int mem_00B43DBC;
+// MSVCP80 std::string ctor/dtor IAT slots (read the slot, then call through it).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name insertStaticNameUnique_005C2B30
+// @class Unknown
+// @summary Lazily initializes a function-static object, then inserts a std::string built from the argument into the sorted vector at this->[0]; rethrows via the callee when the name is a duplicate.
+// @field Unknown +0x00 void* sortedVector
+void fn_005C2B30(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    // Function-local static guard: construct the static object once.
+    if ((mem_00B43DC0 & 1u) == 0) {
+        mem_00B43DC0 = static_cast<unsigned char>(mem_00B43DC0 | 1u);
+        // The asm passes no explicit argument; the stack slot holds a saved register.
+        // The first DWORD is overwritten by the vtable store below, so 0 is equivalent.
+        ext_0067A670(&mem_00B43DBC, 0);
+        mem_00B43DBC = 0x0096201C;
+    }
+
+    // Temporary std::string (24 bytes on MSVC 2005 layout) built from name.
+    alignas(8) unsigned char str[0x18];
+    // Pointer-to-static stored in a stack slot and passed as a2.
+    void* staticSlot = reinterpret_cast<void*>(&mem_00B43DBC);
+
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str, name);
+
+    try {
+        // Result (bool) is not stored by the original code; ignored here.
+        (void)ext_00475960(*static_cast<void**>(self), str, &staticSlot, true);
+    } catch (...) {
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+        throw;
+    }
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_005C2B30
