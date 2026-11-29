@@ -3255,3 +3255,88 @@ extern uint32_t fn_004C4500(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_
     return result;
 }
 } // namespace lift_004C4500
+
+// [0x004C2AE0] sub_004C2AE0 (383 bytes)
+namespace lift_004C2AE0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, ptrdiff_t offset, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004C2410: sub_004C2410 (thiscall: ecx = self, one stack arg = cast result)
+extern void* ext_004C2410(void* self, void* castResult);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exception, const void* throwInfo);
+// Known callee 0x004ED640: ctor_004ED640 (Constructor: calls base ctor 0x00692B50, sets vtables at +0x00/+0x04/+0x18, default-constructs string at +0x1c, zeroes +0x38..+0x4c.)
+extern void* ext_004ED640(void* self);
+// MSVCP80 IAT slots (value at slot is the function pointer).
+extern void* mem_00924FE4; // basic_string<char>::basic_string(const char*)
+extern void* mem_00924FD0; // operator+(string const&, string const&)
+// Data references.
+extern int mem_00A2E2F8;          // type_info: source type for dynamic_cast
+extern int mem_00A398F4;          // type_info: target type for dynamic_cast
+extern int mem_009D47A4;          // throw info for the exception path
+extern const char mem_0092F9D4[]; // string literal prefix for the exception message
+
+// @name Unknown::castOrCreateWrapper_004C2AE0
+// @class Unknown
+// @summary Given a pointer, dynamic_cast it to the target type and build a 0x50-byte wrapper object around the cast result; a null input builds an unbound wrapper; a failed cast throws an exception carrying the type name.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer 0x0094457C)
+// @field Unknown +0x04 uint32_t field_0x04 (vtable pointer 0x00944550)
+// @field Unknown +0x18 uint32_t field_0x18 (vtable pointer 0x00944540)
+extern void* fn_004C2AE0(void* arg) {
+    constexpr size_t kWrapperSize = 0x50;
+    constexpr uint32_t kVtblMain = 0x0094457C;
+    constexpr uint32_t kVtblBase = 0x00944550;
+    constexpr uint32_t kVtblAlt = 0x00944540;
+
+    auto setVtables = [&](void* obj) {
+        lift_field<uint32_t>(obj, 0x00) = kVtblMain;
+        lift_field<uint32_t>(obj, 0x04) = kVtblBase;
+        lift_field<uint32_t>(obj, 0x18) = kVtblAlt;
+    };
+
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(kWrapperSize);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004ED640(obj);
+        setVtables(obj);
+        return obj;
+    }
+
+    void* castResult = ext_006A6E9E(arg, 0, &mem_00A2E2F8, &mem_00A398F4, 0);
+    if (castResult != nullptr) {
+        void* obj = ext_006A5C62(kWrapperSize);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004C2410(obj, castResult);
+        setVtables(obj);
+        return obj;
+    }
+
+    // Cast failed: build "<prefix><type name>" as a std::string and throw it.
+    alignas(16) unsigned char typeName[0x20];
+    void* nameStr = ext_0041CDA0(typeName);
+
+    alignas(16) unsigned char prefixStr[0x20];
+    using StrCtorFn = void* (*)(void* self, const char* text);
+    using StrConcatFn = void* (*)(void* result, void* lhs, void* rhs);
+    auto strCtor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    void* prefix = strCtor(prefixStr, mem_0092F9D4);
+
+    alignas(16) unsigned char messageStr[0x20];
+    auto strConcat = *reinterpret_cast<StrConcatFn*>(&mem_00924FD0);
+    void* message = strConcat(messageStr, prefix, nameStr);
+
+    alignas(16) unsigned char exception[0x10];
+    ext_00403560(exception, message);
+    ext_006A6DD2(exception, &mem_009D47A4);
+    return nullptr; // not reached: CxxThrowException does not return
+}
+} // namespace lift_004C2AE0
