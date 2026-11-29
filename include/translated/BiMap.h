@@ -8,9 +8,11 @@
 // Recovered field layout for BiMap:
 namespace lifted_layout {
 struct BiMap_Fields {
+    // +0x0   Tree                     primary  (evidence: 0x0045EA60)
     // +0x4   uint32_t                 header  (evidence: 0x0045E940) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    header  (evidence: 0x0045E9D0) // CONFLICT: multiple definitions at +0x4
     // +0xC   uint8_t[12]              reverseMap  (evidence: 0x0045E940) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    reverseTree  (evidence: 0x0045E9D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   Tree                     secondary  (evidence: 0x0045EA60) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

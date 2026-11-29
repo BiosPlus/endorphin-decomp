@@ -2400,3 +2400,49 @@ extern bool fn_0045E9D0(void* self, uint32_t key) {
     return true;
 }
 } // namespace lift_0045E9D0
+
+// [0x0045EA60]
+namespace lift_0045EA60 {
+// @name BiMap::eraseByKey
+// @class BiMap
+// @summary Looks up a key in the secondary tree at +0xc, erases its mapped value from the primary tree at +0x0 and the key from +0xc, returning true if found.
+// @field BiMap +0x00 Tree primary
+// @field BiMap +0x0c Tree secondary
+
+
+extern void* ext_0041A190(void* self, void* out_iter, const void* key);
+extern int32_t ext_0045E830(void* self, const void* key);
+extern void (*mem_00925134)();
+
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+bool fn_0045EA60(void* self, uint32_t key) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* secondary = base + 0x0c;
+
+    TreeIter iter{};
+    ext_0041A190(secondary, &iter, &key);
+
+    void* header = *reinterpret_cast<void**>(static_cast<uint8_t*>(secondary) + 0x04);
+    if (iter.tree == nullptr || iter.tree != secondary) {
+        mem_00925134();
+    }
+    if (iter.node == header) {
+        return false;
+    }
+    if (iter.tree == nullptr) {
+        mem_00925134();
+    }
+    if (iter.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(iter.tree) + 0x04)) {
+        mem_00925134();
+    }
+
+    uint32_t mapped_val = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(iter.node) + 0x10);
+    ext_0045E830(self, &mapped_val);
+    ext_0045E830(secondary, &key);
+    return true;
+}
+} // namespace lift_0045EA60
