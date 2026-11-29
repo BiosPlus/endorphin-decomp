@@ -4500,3 +4500,49 @@ void fn_004BE140(void* self, const char* a1) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_va);
 }
 } // namespace lift_004BE140
+
+// [0x004BE1F0] sub_004BE1F0 (165 bytes)
+namespace lift_004BE1F0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+uint32_t ext_0067A670(uint32_t self, uint32_t value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+bool ext_00475960(uint32_t self, uint32_t a1, uint32_t a2, bool a3);
+// Guard word for the function-local static object at 0x00AE16C4 (bit 0 = constructed-once flag).
+extern uint32_t mem_00AE16C8;
+// First dword of the function-local static object at 0x00AE16C4 (holds its vtable once constructed).
+extern uint32_t mem_00AE16C4;
+// MSVCP80 IAT slots: std::string(const char*) ctor and std::string dtor.
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004BE1F0
+// @class Unknown
+// @summary Lazily constructs a function-local static object at 0x00AE16C4, builds a temporary std::string from the C string argument, inserts it uniquely into the sorted vector at *this via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_004BE1F0(void* self, const char* a1) {
+    // One-time construction of the static object, guarded by bit 0 of mem_00AE16C8.
+    if ((mem_00AE16C8 & 1u) == 0) {
+        mem_00AE16C8 |= 1u;
+        // The original pushes no stack argument before this call; passing 0 for the value slot.
+        ext_0067A670(0x00AE16C4u, 0u);
+        mem_00AE16C4 = 0x00943BA4u;
+    }
+
+    // Temporary std::string built from the caller-supplied C string.
+    uint8_t str_buf[0x20] = {};
+    uint32_t str_va = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf));
+    using std_string_ctor_fn = void(__thiscall*)(uint32_t, const char*);
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_va, a1);
+
+    // Second pointer argument: the original passes the address of a stack slot next to the temporary; modelled as a zeroed local word.
+    uint32_t scratch = 0u;
+    uint32_t scratch_va = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&scratch));
+
+    // ECX for the thiscall is the first dword of *this.
+    uint32_t self_ecx = lift_field<uint32_t>(self, 0);
+    ext_00475960(self_ecx, str_va, scratch_va, true);
+
+    using std_string_dtor_fn = void(__thiscall*)(uint32_t);
+    reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_va);
+}
+} // namespace lift_004BE1F0
