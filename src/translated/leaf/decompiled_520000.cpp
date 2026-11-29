@@ -2495,3 +2495,20 @@ void fn_0052AEB0(void* self, uint32_t retp, uint32_t a2, uint32_t a3, uint32_t a
     }
 }
 } // namespace lift_0052AEB0
+
+// [0x00527280] sub_00527280 (35 bytes)
+namespace lift_00527280 {
+extern void* ext_006798D0(void* a, const void* b);
+extern void* ext_00527170(void* self);
+extern void ext_00526D40(void* self, const void* arg);
+extern int mem_009532F8;
+
+// @name tickFromSavedSelf_00527280
+// @summary Saves the incoming this pointer on the stack, resolves a helper from it, and forwards the "tick" string constant to a method.
+void fn_00527280(void* self) {
+    void* saved = self;                                   // push ecx
+    void* helper = ext_006798D0(&saved, nullptr);         // lea eax,[esp]; push 0; push eax; call
+    (void)ext_00527170(helper);                           // mov ecx,eax; call
+    ext_00526D40(&saved, &mem_009532F8);                  // push "tick"; lea ecx,[esp+4]; call
+}
+} // namespace lift_00527280
