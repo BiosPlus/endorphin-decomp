@@ -3295,3 +3295,55 @@ void fn_00520440(void* self, void* out, void* owner, uint8_t* pos, uint32_t valu
     lift_field<uint8_t*>(out, 0x04) = result;
 }
 } // namespace lift_00520440
+
+// [0x005211D0] sub_005211D0 (169 bytes)
+namespace lift_005211D0 {
+// Known callee 0x00520500 (sub_00520500, cdecl, 6 stack args, caller cleans up).
+extern void ext_00520500(DWORD end, DWORD one, DWORD arg, void* self, DWORD arg2, DWORD flag);
+// Known callee 0x00521110: ElementVector::insertOneAt (Inserts one 0x168-byte element into the vector at the slot derived from arg3, and returns (self, slot address) through the out-pointer.)
+extern void ext_00521110(void* self, DWORD* out, DWORD arg2, DWORD arg3, DWORD arg4);
+extern int mem_00925134;
+
+// @name ElementVector::appendElement_005211D0
+// @class ElementVector
+// @summary Appends one 0x168-byte element: fast path when spare capacity exists, otherwise falls back to insertOneAt.
+// @field ElementVector +0x04 DWORD field_0x04
+// @field ElementVector +0x08 DWORD field_0x08
+// @field ElementVector +0x0c DWORD field_0x0c
+void fn_005211D0(void* self, DWORD arg) {
+    static constexpr int32_t kElementSize = 0x168;
+
+    const DWORD begin = lift_field<DWORD>(self, 0x04);
+    const DWORD end = lift_field<DWORD>(self, 0x08);
+    const DWORD capacity = lift_field<DWORD>(self, 0x0c);
+
+    // Number of live elements (signed division by 0x168), 0 when begin == NULL.
+    DWORD count = 0;
+    if (begin != 0) {
+        count = static_cast<DWORD>(static_cast<int32_t>(end - begin) / kElementSize);
+    }
+
+    // Fast path: vector is initialised and has spare capacity for one more element.
+    if (begin != 0) {
+        const DWORD capacityCount =
+            static_cast<DWORD>(static_cast<int32_t>(capacity - begin) / kElementSize);
+        if (count < capacityCount) {
+            DWORD flag = 0;
+            ext_00520500(end, 1, arg, self, arg, flag);
+            lift_field<DWORD>(self, 0x08) = end + kElementSize;
+            return;
+        }
+    }
+
+    // Slow path: insertOneAt handles reallocation / placement.
+    if (begin > end) {
+        // CRT _invalid_parameter_noinfo trap (no-return validation); not reproduced.
+        (void)&mem_00925134;
+    }
+
+    DWORD out[2] = {0, 0};
+    ext_00521110(self, out,
+                static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)),
+                end, arg);
+}
+} // namespace lift_005211D0
