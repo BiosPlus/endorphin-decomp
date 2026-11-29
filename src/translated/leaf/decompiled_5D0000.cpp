@@ -2461,3 +2461,39 @@ void fn_005DDFF0(void* self, const char* name) {
     ext_00475960(*static_cast<void**>(self), &tmp, &staticRef, true);
 }
 } // namespace lift_005DDFF0
+
+// [0x005DE410] sub_005DE410 (165 bytes)
+namespace lift_005DE410 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; called here with no stack argument, constructs the function-local static at 0x00B45AD8).
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; (self, const std::string* a1, const void* slotPtr, bool throwIfDup)).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Guard byte/dword for the function-local static at 0x00B45AD8 (bit 0 = initialized/in-progress).
+extern int mem_00B45ADC;
+// Function-local static object at 0x00B45AD8; its first dword is set to the vtable 0x00966C74 after construction.
+extern int mem_00B45AD8;
+// MSVCP80 std::string(const char*) IAT slot; replaced by the portable std::string temporary below.
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor IAT slot; replaced by the portable std::string temporary below.
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrWithStaticSlotChecked_005DE410
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B45AD8, then builds a std::string from the C-string a1 and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the duplicate-throw flag set.
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE410(void* self, const char* a1) {
+    static_cast<void>(&mem_00924FE4);
+    static_cast<void>(&mem_00924FF4);
+
+    // One-time initialization guard for the static object at 0x00B45AD8.
+    if ((mem_00B45ADC & 1) == 0) {
+        mem_00B45ADC |= 1;
+        ext_0067A670(static_cast<void*>(&mem_00B45AD8));
+        mem_00B45AD8 = 0x00966C74;
+    }
+
+    void* slot = static_cast<void*>(&mem_00B45AD8);
+    std::string tmp(a1);
+    ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
+}
+} // namespace lift_005DE410
