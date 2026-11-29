@@ -2668,3 +2668,41 @@ void fn_004A52C0(void* self, const char* arg) {
     reinterpret_cast<StrDtorFn>(mem_00924FF4)(a1);
 }
 } // namespace lift_004A52C0
+
+// [0x004A5370] sub_004A5370 (165 bytes)
+namespace lift_004A5370 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00ADE120;
+extern int mem_00ADE11C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name InsertUniqueCStringIntoVector_004A5370
+// @class Unknown
+// @summary Lazily initializes a static slot, builds a std::string from a1, and inserts it uniquely (throwing on duplicate) into the vector referenced by self.
+// @field Unknown +0x00 void* field_0x00
+void fn_004A5370(void* self, const char* a1) {
+    // Function-local static guard: bit 0 of mem_00ADE120; the guarded object lives at mem_00ADE11C.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00ADE120) & 1u) == 0) {
+        *reinterpret_cast<uint8_t*>(&mem_00ADE120) |= 1u;
+        // The asm passes no stack argument here; the value is overwritten right after the call anyway.
+        ext_0067A670(&mem_00ADE11C, 0);
+        mem_00ADE11C = 0x940abc;
+    }
+
+    // Temporary std::string (MSVC VS2005 layout, 0x1C bytes), constructed from a1 via the CRT import slot.
+    alignas(8) unsigned char tmp[0x1C];
+    using StrCtor = void(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(tmp, a1);
+
+    // The asm stores the address of the static slot into a local before the insert call.
+    void* slot = &mem_00ADE11C;
+    ext_00475960(*reinterpret_cast<void**>(self), tmp, &slot, true);
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_004A5370
