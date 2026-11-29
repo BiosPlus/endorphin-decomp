@@ -4204,3 +4204,24 @@ void fn_0070F070(void* self, void* src) {
 }
 } // namespace lift_0070EED0
 } // namespace lift_0070F070
+
+// [0x00702B60] sub_00702B60 (128 bytes)
+namespace lift_00702B60 {
+// Known callee 0x006D23B0: Fill8DwordsReturnSelf (Copies eight 32-bit stack arguments into the buffer at the hidden pointer and returns that pointer.)
+extern void* ext_006D23B0(void* buf, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                              uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0(void);
+// Known callee 0x007027F0: Unknown::SubmitPointToNamedChild_007027F0 (Feeds the three doubles of a point to ext_006C9620/40/60 on the GetValueIfCountPositive object, then calls a vtable method (slot +0x8C) on the child named by mem_00AA8D90 with the homogeneous point (x, y, z, 1.0).)
+extern void ext_007027F0(void* self, void* point);
+
+// @name SubmitPointFromFourDwords_00702B60
+// @summary Packs four 32-bit arguments into a homogeneous point (x, y, z, 1.0) and submits it via ext_007027F0.
+void fn_00702B60(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+    // Eight dwords = four doubles: x = (a0,a1), y = (a2,a3), z = 0.0, w = 1.0 (high dword 0x3ff00000).
+    alignas(8) uint32_t point[8];
+    ext_006D23B0(point, a0, a1, a2, a3, 0u, 0u, 0u, 0x3ff00000u);
+    ext_007027F0(self, point);
+    ext_006D80A0();
+}
+} // namespace lift_00702B60
