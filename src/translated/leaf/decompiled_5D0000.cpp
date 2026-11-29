@@ -1833,3 +1833,81 @@ void fn_005DFEB0(void* self, uint32_t a1, const void* a2) {
     ext_005DFD20(static_cast<uint8_t*>(self) + 0x04, tmp, a1);
 }
 } // namespace lift_005DFEB0
+
+// [0x005DFD20] sub_005DFD20 (271 bytes)
+namespace lift_005DFD20 {
+// MSVC 2005 std::string (MSVCP80) is 0x18 bytes; it is kept opaque here and only
+// manipulated through the imported copy/ctor/dtor slots.
+struct MsvcString {
+    uint8_t raw[0x18];
+};
+
+// Stack argument block (0x20 bytes, popped by `ret 0x20`).
+struct KeyArg {
+    MsvcString key;      // +0x00 key string, passed by value
+    uint32_t   field_18; // +0x18 not read by this function
+    uint32_t   tag;      // +0x1C returned to the caller
+};
+
+// Known callees (see CALLEES metadata).
+extern uint32_t __thiscall ext_005DF5C0(void* self);
+extern void __thiscall ext_004142E0(void* self, void* message, void* key);
+extern uint32_t __thiscall ext_00478910(void* self, void* key, uint32_t* inserted_out);
+extern void __thiscall ext_005DFC70(void* key);
+extern void ext_006A6DD2(void* exc, const uint8_t* throw_info);
+
+// MSVCP80 imports, read through their IAT slots.
+extern void* mem_00924FE0; // basic_string copy ctor
+extern void* mem_00924FE4; // basic_string ctor from const char*
+extern void* mem_00924FF4; // basic_string dtor
+extern const char* mem_00B45B80;
+extern const uint8_t mem_009D1278[];
+
+using StrCopyFn  = void(__thiscall*)(void* self, const void* src);
+using StrCStrFn  = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn  = void(__thiscall*)(void* self);
+
+static void str_copy(void* dst, const void* src) {
+    (*reinterpret_cast<StrCopyFn*>(&mem_00924FE0))(dst, src);
+}
+static void str_from_cstr(void* dst, const char* s) {
+    (*reinterpret_cast<StrCStrFn*>(&mem_00924FE4))(dst, s);
+}
+static void str_dtor(void* s) {
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s);
+}
+
+// @name StringMapTree::insertKeyUnlessDuplicate
+// @class StringMapTree
+// @summary Copies the key argument; if sub_005DF5C0 reports the key already present, throws an exception built from a global message, otherwise inserts the key via insertUnique and returns the tag argument.
+// @field KeyArg +0x1C uint32_t tag
+extern uint32_t __thiscall fn_005DFD20(void* self, KeyArg arg) {
+    MsvcString key_copy;
+    str_copy(&key_copy, &arg.key);
+
+    if (ext_005DF5C0(self) != 0) {
+        MsvcString message;
+        str_from_cstr(&message, mem_00B45B80);
+        uint8_t exc[0x30] = {};
+        ext_004142E0(exc, &message, &key_copy);
+        ext_006A6DD2(exc, mem_009D1278);
+        str_dtor(&message);
+        str_dtor(&key_copy);
+        ext_005DFC70(&arg.key);
+        return arg.tag;
+    }
+
+    MsvcString node_key = {};
+    MsvcString lookup;
+    str_copy(&lookup, &node_key);
+
+    uint32_t inserted[2] = {0, 0};
+    ext_00478910(self, &key_copy, inserted);
+
+    str_dtor(&lookup);
+    ext_005DFC70(&arg.key);
+    str_dtor(&node_key);
+    str_dtor(&key_copy);
+    return arg.tag;
+}
+} // namespace lift_005DFD20
