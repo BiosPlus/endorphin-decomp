@@ -26,6 +26,7 @@ DWORD* __thiscall fn_0047A010(void* self, const DWORD* first, const DWORD* last,
 #include <cstring>
 #include <stdexcept>
 #include <memory>
+#include <utility>
 
 // [0x00479A90]
 namespace lift_00479A90 {
@@ -4371,3 +4372,89 @@ void* fn_00475900(void* self, void* src) {
     return self;
 }
 } // namespace lift_00475900
+
+// [0x004784F0] sub_004784F0 (438 bytes)
+namespace lift_004784F0 {
+// Known callee 0x00477A80: pivotMedianOfNine_00477A80 (Ninther pivot selection over a uint32 range [first,last): sorts sample triples with sortThreeByComparator; small ranges (<=40) get a single sort3 of first/mid/last.)
+// Caller pushes four values: first, mid, last-1, cmp.
+extern void ext_00477A80(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t cmp);
+// Comparator 0x00476860: __thiscall(this = &cmp, lhs, rhs) -> bool (AL).
+extern uint8_t ext_00476860(void* self, uint32_t lhs, uint32_t rhs);
+
+// @name partitionByMedianPivot_004784F0
+// @summary Three-way partition of [first,last) around a median-of-nine pivot; writes the equal-to-pivot range [begin,end) to out[0], out[1].
+void fn_004784F0(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t cmp) {
+    uint32_t c = cmp;
+    auto less = [&c](uint32_t a, uint32_t b) { return ext_00476860(&c, a, b) != 0; };
+
+    // P: pivot position (mid), Q: end of equal run, I: scan pointer, J: right-side scan pointer.
+    uint32_t* P = first + (last - first) / 2;
+    ext_00477A80(first, P, last - 1, cmp);
+    uint32_t* Q = P + 1;
+
+    // Extend equal run [P, Q) leftward while elements compare equal to *P.
+    if (first < P) {
+        do {
+            if (less(P[-1], *P)) break;
+            if (less(*P, P[-1])) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Extend equal run rightward while elements compare equal to *P.
+    if (Q < last) {
+        do {
+            if (less(*Q, *P)) break;
+            if (less(*P, *Q)) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    uint32_t* I = Q;
+    uint32_t* J = P;
+
+    for (;;) {
+        // Scan I upward: skip greater, stop on less, swap equal into the run.
+        while (I < last) {
+            if (less(*P, *I)) { ++I; continue; }
+            if (less(*I, *P)) break;
+            std::swap(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        // Scan J downward: skip less, stop on greater, swap equal into the run.
+        while (first < J) {
+            if (less(J[-1], *P)) { --J; continue; }
+            if (less(*P, J[-1])) break;
+            std::swap(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J != first) {
+            --J;
+            if (I != last) {
+                std::swap(*I, *J);
+                ++I;
+                continue;
+            }
+            --P;
+            if (J != P) std::swap(*J, *P);
+            std::swap(*P, Q[-1]);
+            --Q;
+            continue;
+        }
+
+        if (I == last) break;
+        if (Q != I) std::swap(*P, *Q);
+        std::swap(*P, *I);
+        ++Q;
+        ++P;
+        ++I;
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_004784F0
