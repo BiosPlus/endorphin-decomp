@@ -3986,3 +3986,47 @@ void fn_00495250(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_00495250
+
+// [0x00495320]
+namespace lift_00495320 {
+// @name Unknown::getObjectAt
+// @class Unknown
+// @summary Looks up the string key at index, resolves the corresponding object from field_0x28, and dynamic-casts it.
+// @field Unknown +0x28 void* field_0x28
+
+
+
+extern int32_t __thiscall ext_00494830(void* self);
+extern void* __thiscall ext_004950B0(void* self, void* out_str, int32_t index);
+extern void* __thiscall ext_00586140(void* self, void* key_str);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vf_delta, void* src_type, void* target_type, int32_t is_reference);
+extern void* mem_00924FF4;
+
+void* __thiscall fn_00495320(void* self, int32_t index) {
+    if (index < 0) {
+        return nullptr;
+    }
+
+    const int32_t count = ext_00494830(self);
+    if (index >= count) {
+        return nullptr;
+    }
+
+    alignas(4) uint8_t local_str[28]{};
+    void* key_str = ext_004950B0(self, local_str, index);
+
+    void* obj_map = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x28)) + 4;
+    void* raw_obj = ext_00586140(obj_map, key_str);
+    void* result = ext_006A6E9E(
+        raw_obj,
+        0,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BC)),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A30158)),
+        0);
+
+    using dtor_fn = void(__thiscall*)(void*);
+    reinterpret_cast<dtor_fn>(mem_00924FF4)(local_str);
+
+    return result;
+}
+} // namespace lift_00495320
