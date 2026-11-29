@@ -4367,3 +4367,33 @@ void __thiscall fn_005C29D0(void* self, const char* a1) {
     dtor(static_cast<void*>(tmp));
 }
 } // namespace lift_005C29D0
+
+// [0x005CE450]
+namespace lift_005CE450 {
+// @name resolveTransformNodeMaterialName_005CE450
+// @summary Resolves "TransformNode" from arg0 and registers "materialName" with a static helper object.
+
+
+extern uint32_t* __thiscall ext_005CE260(void* self, uint32_t* out, const char* key);
+extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_004BE400(void* self, const char* name, void* value);
+
+extern uint32_t mem_00B445A4;
+extern uint32_t mem_00B445A0;
+extern const char mem_00945310[];
+extern uint32_t mem_0096552C;
+extern const char mem_00965A64[];
+
+void __cdecl fn_005CE450(void* arg0) {
+    uint32_t local_out = 0;
+    ext_005CE260(arg0, &local_out, mem_00945310);
+
+    if ((mem_00B445A4 & 1u) == 0) {
+        mem_00B445A4 |= 1u;
+        ext_0067A670(&mem_00B445A0);
+        mem_00B445A0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096552C));
+    }
+
+    ext_004BE400(&local_out, mem_00965A64, &mem_00B445A0);
+}
+} // namespace lift_005CE450
