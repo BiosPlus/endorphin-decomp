@@ -3125,3 +3125,231 @@ void fn_00465DC0(void) {
     (void)&ext_00440690;
 }
 } // namespace lift_00465DC0
+
+// [0x0046A550] sub_0046A550 (696 bytes)
+namespace lift_0046A550 {
+// Callees. Prototypes follow the lifted callee signatures; unlifted callees
+// take (this, node) as their two arguments (ecx = self, one stack arg).
+extern void ext_00474FF0(void* self);          // iterator increment, void(void* self)
+extern void* ext_005014B0(void* arg);          // returns void*
+extern void* ext_0065B120(void* a);            // returns void*
+extern void ext_0046A370(void* self, void* node);  // unlifted tree rotate at P (promotes P->right)
+extern void ext_00475060(void* self, void* node);  // unlifted tree rotate at P (promotes P->left)
+extern void ext_006A5C5C(void* p);             // operator delete thunk (MFC80 ord_764)
+
+// Callee/global references listed in the metadata but not reached by the
+// bytes shown (the exception path is replaced by std::logic_error below).
+// They are only address-taken in fn_0046A550 via (void)&X; -- no runtime effect.
+extern void ext_00679C60(void);
+extern void ext_006A6844(void);
+extern void ext_006A684A(void);
+extern void ext_006A6850(void);
+extern void ext_006A6856(void);
+extern void ext_006A685C(void);
+extern void ext_006A6862(void);
+extern void ext_006A6868(void);
+extern void ext_006A686E(void);
+extern void ext_006A6874(void);
+extern void ext_006A687A(void);
+extern int mem_009242F0;
+extern int mem_009242F4;
+extern int mem_009242FC;
+extern int mem_00924300;
+extern int mem_0092431C;
+extern int mem_00924410;
+extern int mem_00924ED0;
+extern int mem_00924FD4;
+extern int mem_00924FD8;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FE8;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00924FF8;
+extern int mem_009251C4;
+
+namespace {
+
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+
+// Node layout: +0x00 left, +0x04 parent, +0x08 right, +0x10 color, +0x11 isnil.
+inline void*& left_of(void* n)    { return lift_field<void*>(n, 0x00); }
+inline void*& parent_of(void* n)  { return lift_field<void*>(n, 0x04); }
+inline void*& right_of(void* n)   { return lift_field<void*>(n, 0x08); }
+inline uint8_t& color_of(void* n) { return lift_field<uint8_t>(n, 0x10); }
+inline bool is_nil(void* n)       { return lift_field<uint8_t>(n, 0x11) != 0; }
+
+// Tree header: +0x04 head (sentinel node; head->parent is the root), +0x08 size.
+inline void* root_of(void* self)  { return parent_of(lift_field<void*>(self, 0x04)); }
+
+} // namespace
+
+// @name Unknown::eraseNode_0046A550
+// @class Unknown
+// @summary Erases node z from a red-black tree with a nil sentinel, advancing iterator it to its successor first; writes {it, z} to *out and decrements the tree size.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x10 uint8_t color
+// @field TreeNode +0x11 uint8_t isnil
+void fn_0046A550(void* self, void* out, void* it, void* z) {
+    // Address-only references (no reads/calls) for metadata-listed symbols.
+    (void)&ext_00679C60;
+    (void)&ext_006A6844;
+    (void)&ext_006A684A;
+    (void)&ext_006A6850;
+    (void)&ext_006A6856;
+    (void)&ext_006A685C;
+    (void)&ext_006A6862;
+    (void)&ext_006A6868;
+    (void)&ext_006A686E;
+    (void)&ext_006A6874;
+    (void)&ext_006A687A;
+    (void)&mem_009242F0;
+    (void)&mem_009242F4;
+    (void)&mem_009242FC;
+    (void)&mem_00924300;
+    (void)&mem_0092431C;
+    (void)&mem_00924410;
+    (void)&mem_00924ED0;
+    (void)&mem_00924FD4;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FF8;
+    (void)&mem_009251C4;
+
+    if (is_nil(z)) {
+        throw std::logic_error("erase: nil node");
+    }
+
+    ext_00474FF0(&it);  // it = successor(it)
+
+    // Choose the node y that is spliced into z's position.
+    void* y;
+    void* zl = left_of(z);
+    void* zr = right_of(z);
+    if (!is_nil(zl) && is_nil(zr)) {
+        y = zl;
+    } else {
+        y = zr;
+    }
+
+    void* p = parent_of(z);  // P = z->parent
+    if (!is_nil(y)) {
+        parent_of(y) = p;
+    }
+
+    // Re-link p (or the head) to y.
+    void* head = lift_field<void*>(self, 0x04);
+    if (parent_of(head) == z) {
+        parent_of(head) = y;
+    } else if (left_of(p) == z) {
+        left_of(p) = y;
+    } else {
+        right_of(p) = y;
+    }
+
+    // Update leftmost / rightmost cached pointers in the head.
+    head = lift_field<void*>(self, 0x04);
+    if (left_of(head) == z) {
+        left_of(head) = is_nil(y) ? p : ext_005014B0(y);
+    }
+    if (right_of(head) == z) {
+        right_of(head) = is_nil(y) ? p : ext_0065B120(y);
+    }
+
+    // Red-black fixup when a black node was removed.
+    if (color_of(z) == kBlack) {
+        void* x = y;
+        void* P = p;
+        bool done = false;
+
+        if (x != root_of(self)) {
+            while (color_of(x) == kBlack) {
+                if (left_of(P) == x) {
+                    void* w = right_of(P);
+                    if (color_of(w) == kRed) {
+                        color_of(w) = kBlack;
+                        color_of(P) = kRed;
+                        ext_0046A370(self, P);
+                        w = right_of(P);
+                    }
+                    if (!is_nil(w)) {
+                        void* wl = left_of(w);
+                        void* wr = right_of(w);
+                        if (color_of(wl) == kBlack && color_of(wr) == kBlack) {
+                            color_of(w) = kRed;
+                        } else {
+                            if (color_of(wr) == kBlack) {
+                                color_of(wl) = kBlack;
+                                color_of(w) = kRed;
+                                ext_00475060(self, w);
+                                w = right_of(P);
+                            }
+                            color_of(w) = color_of(P);
+                            color_of(P) = kBlack;
+                            color_of(right_of(w)) = kBlack;
+                            ext_0046A370(self, P);
+                            done = true;
+                        }
+                    }
+                } else {
+                    void* w = left_of(P);
+                    if (color_of(w) == kRed) {
+                        color_of(w) = kBlack;
+                        color_of(P) = kRed;
+                        ext_00475060(self, P);
+                        w = left_of(P);
+                    }
+                    if (!is_nil(w)) {
+                        void* wl = left_of(w);
+                        void* wr = right_of(w);
+                        if (color_of(wr) == kBlack && color_of(wl) == kBlack) {
+                            color_of(w) = kRed;
+                        } else {
+                            if (color_of(wl) == kBlack) {
+                                color_of(wr) = kBlack;
+                                color_of(w) = kRed;
+                                ext_0046A370(self, w);
+                                w = left_of(P);
+                            }
+                            color_of(w) = color_of(P);
+                            color_of(P) = kBlack;
+                            color_of(left_of(w)) = kBlack;
+                            ext_00475060(self, P);
+                            done = true;
+                        }
+                    }
+                }
+
+                if (done) {
+                    break;
+                }
+                x = P;
+                P = parent_of(P);
+                if (x == root_of(self)) {
+                    break;
+                }
+            }
+        }
+        color_of(x) = kBlack;
+    }
+
+    ext_006A5C5C(z);  // operator delete(z)
+
+    uint32_t& size = lift_field<uint32_t>(self, 0x08);
+    if (size != 0) {
+        size -= 1;
+    }
+
+    lift_field<void*>(out, 0x00) = it;
+    lift_field<void*>(out, 0x04) = z;
+}
+} // namespace lift_0046A550
