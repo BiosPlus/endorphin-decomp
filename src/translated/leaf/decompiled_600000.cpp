@@ -7301,3 +7301,39 @@ void fn_0060B460(void* self, void* vec) {
 }
 } // namespace lift_004A6E20
 } // namespace lift_0060B460
+
+// [0x0060EB90] sub_0060EB90 (117 bytes)
+namespace lift_0060EB90 {
+// Known callee 0x00401D20: sub_00401D20 (89 bytes; invoked with this in ECX, no stack args).
+extern void ext_00401D20();
+// IAT slot for MSVCP80 std::basic_string<char>::~basic_string (called with this in ECX).
+extern int mem_00924FF4;
+
+// @name Unknown::ctor_0060EB90
+// @class Unknown
+// @summary Sets five vtable pointers in the object (bases at +0x00/+0x04/+0x08/+0x0C and +0x150), destroys the std::string at +0x154 via the IAT slot, then calls sub_00401D20(this).
+// @field Unknown +0x00 uint32_t vptr_base0
+// @field Unknown +0x04 uint32_t vptr_base1
+// @field Unknown +0x08 uint32_t vptr_base2
+// @field Unknown +0x0C uint32_t vptr_base3
+// @field Unknown +0x150 uint32_t vptr_base4
+// @field Unknown +0x154 std::string field_0x154
+void fn_0060EB90(void* self) {
+    // The original SEH frame (fs:[0] push/pop, state index writes) is exception-handling
+    // bookkeeping only and has no portable equivalent; it is intentionally dropped.
+    lift_field<uint32_t>(self, 0x00) = 0x009725AC;
+    lift_field<uint32_t>(self, 0x04) = 0x00972564;
+    lift_field<uint32_t>(self, 0x08) = 0x00972524;
+    lift_field<uint32_t>(self, 0x0C) = 0x009724D4;
+    lift_field<uint32_t>(self, 0x150) = 0x009724BC;
+
+    // call dword ptr [0x924ff4] with ECX = this + 0x154 (string destructor through IAT slot).
+    using ThiscallFn = void (*)(void*);
+    auto string_dtor = reinterpret_cast<ThiscallFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    string_dtor(&lift_field<uint8_t>(self, 0x154));
+
+    // call 0x401D20 with ECX = this.
+    reinterpret_cast<ThiscallFn>(ext_00401D20)(self);
+}
+} // namespace lift_0060EB90
