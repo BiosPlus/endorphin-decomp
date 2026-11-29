@@ -4837,3 +4837,67 @@ void* fn_00620860() {
     return static_cast<void*>(mem_00B49E44);
 }
 } // namespace lift_00620860
+
+// [0x00620710] sub_00620710 (329 bytes)
+namespace lift_00620710 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006202B0: fn_006202B0 (Gets the type_info name for the global type_info object (mem_00A97C60), copies it into a temporary std::string, then forwards self to ext_0066AC90 and returns self.)
+extern void* ext_006202B0(void* self);
+// Callee 0x00620470 (sub_00620470, 45B, unlifted): called as a member with (this=new object, arg=cast result).
+extern void* ext_00620470(void* self, void* arg);
+// Callee 0x00629E60 (sub_00629E60, 26B, unlifted): constructor-style call on a fresh heap object.
+extern void* ext_00629E60(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new).
+extern void* ext_006A5C62(unsigned int size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* object, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* dstType, int isReference);
+
+// Data referenced by the original asm (addresses, not dereferenced as objects here).
+extern char mem_00A97C60[];   // source type_info (global)
+extern char mem_00A97CF8[];   // target type_info
+extern char mem_0092F9D4[];   // .rdata string literal prefix for the exception message
+extern char mem_009D47A4[];   // throw info for _CxxThrowException
+// IAT slots for basic_string ctor / operator+ in the original asm; replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+// @name fn_00620710 (dynamic_cast-or-throw allocator)
+// @summary If arg is null, allocate and construct a 0x38-byte object; otherwise dynamic_cast arg to the target type and either construct a 0x38-byte object from the cast result or throw a StringExceptionWithMember built from the source type name.
+void* fn_00620710(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x38);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00629E60(obj);
+    }
+
+    void* casted = ext_006A6E9E(arg, 0, mem_00A97C60, mem_00A97CF8, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x38);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00620470(obj, casted);
+    }
+
+    // Metadata-only references (not real accesses): record IAT slots used by the original asm.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+
+    // Cast failed: build "<literal><type name>" and throw.
+    std::string typeName;
+    ext_006202B0(&typeName);
+
+    std::string message =
+        std::string(reinterpret_cast<const char*>(mem_0092F9D4)) + typeName;
+
+    alignas(8) unsigned char exception[0x2C];
+    ext_00403560(exception, &message);
+    ext_006A6DD2(exception, mem_009D47A4);
+    return nullptr;  // unreachable: _CxxThrowException does not return
+}
+} // namespace lift_00620710
