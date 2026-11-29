@@ -4255,3 +4255,21 @@ uint32_t fn_0070FE80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
 }
 } // namespace lift_0070FBA0
 } // namespace lift_0070FE80
+
+// [0x00702360]
+namespace lift_00702360 {
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_00702220(void* self, const char* s);
+
+// @name Unknown::setName
+// @class Unknown
+// @summary Stores a non-empty C string into the string member at +0x114 and notifies via sub_00702220; returns false for null/empty input.
+// @field Unknown +0x114 char[] name_string
+extern bool __thiscall fn_00702360(void* self, const char* s) {
+    if (s == nullptr) return false;
+    if (*s == '\0') return false;
+    ext_006B9EC0(reinterpret_cast<char*>(self) + 0x114, s);
+    ext_00702220(self, s);
+    return true;
+}
+} // namespace lift_00702360
