@@ -3231,3 +3231,42 @@ void fn_0071BFD0(void* self, double v) {
     ext_0071B920();
 }
 } // namespace lift_0071BFD0
+
+// [0x0071CD50] sub_0071CD50 (80 bytes)
+namespace lift_0071CD50 {
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern void* ext_00708000(void* self, const char* name);
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern void* ext_006DC460(void* self);
+extern void* ext_006C9560(void* self, float value);
+extern void ext_006CD330(void* self);
+extern const char mem_00AA8D4C[];
+
+// @name Unknown::ChildDispatchWithValue_0071CD50
+// @class Unknown
+// @summary Looks up child "mem_00AA8D4C" under +0x0C, forwards the 8-byte double argument as two DWORDs to its vtable slot +0x80, then if +0x04 is set, pushes the double (as float) through the +0x04 chain.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void fn_0071CD50(void* self, uint32_t lo, uint32_t hi) {
+    // Child lookup: ext_00708000(self->field_0x0C, "mem_00AA8D4C")
+    void* child = ext_00708000(lift_field<void*>(self, 0x0C), mem_00AA8D4C);
+
+    // Virtual call child->vtbl[+0x80](lo, hi), with child as this.
+    void* vtbl = *reinterpret_cast<void**>(child);
+    using VirtualFn = void (*)(void*, uint32_t, uint32_t);
+    auto method = *reinterpret_cast<VirtualFn*>(reinterpret_cast<uint8_t*>(vtbl) + 0x80);
+    method(child, lo, hi);
+
+    void* obj = lift_field<void*>(self, 0x04);
+    if (obj == nullptr) {
+        return;
+    }
+
+    // The 8-byte argument (lo:hi) is read as a double and stored as float.
+    const double value = std::bit_cast<double>((static_cast<uint64_t>(hi) << 32) | lo);
+
+    void* base = ext_006DC460(obj);
+    void* result = ext_006C9560(base, static_cast<float>(value));
+    ext_006CD330(result);
+}
+} // namespace lift_0071CD50
