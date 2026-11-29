@@ -808,7 +808,7 @@ struct Unknown_Fields {
     // +0x15  uint8_t                  flag  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag15  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x15
     // +0x16  uint8                    field_0x16  (evidence: 0x004CCC30, 0x004CF910) // CONFLICT: multiple definitions at +0x16
-    // +0x16  uint8_t                  field_0x16  (evidence: 0x006D9070, 0x0074B080) // CONFLICT: multiple definitions at +0x16
+    // +0x16  uint8_t                  field_0x16  (evidence: 0x006D9070, 0x00726E20, 0x0074B080) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  flag  (evidence: 0x00726AE0) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  flag16  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  swap  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x16
@@ -2437,7 +2437,7 @@ struct Unknown_Fields {
     // +0x250 int32_t                  field_0x250  (evidence: 0x004407A0, 0x007266A0, 0x0072B180) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint32_t                 field_0x250  (evidence: 0x00792880) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint8_t                  field_0x250  (evidence: 0x0045E8A0) // CONFLICT: multiple definitions at +0x250
-    // +0x250 void*                    field_0x250  (evidence: 0x00544F30, 0x00726770) // CONFLICT: multiple definitions at +0x250
+    // +0x250 void*                    field_0x250  (evidence: 0x00544F30, 0x00726770, 0x00726E20) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookup  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookupSource  (evidence: 0x00726900, 0x00726980) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    source  (evidence: 0x00726AE0) // CONFLICT: multiple definitions at +0x250

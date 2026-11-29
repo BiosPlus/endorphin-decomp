@@ -1945,3 +1945,40 @@ uint64_t fn_00726B80(void* self) {
     return ext_0078C830(q, 0, idx, swap);
 }
 } // namespace lift_00726B80
+
+// [0x00726E20] sub_00726E20 (112 bytes)
+namespace lift_00726E20 {
+// @name Unknown::takeIndexedEntry_00726E20
+// @class Unknown
+// @summary Looks up an entry through self+0x250, bumps its counter at +0x1C, then fetches the indexed field via ext_0078C8C0 and returns its result (0 when the lookup fails).
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x250 void* field_0x250
+
+// Known callees (prototypes match the ABI seen in the original asm).
+// 0x00789BB0: returns an entry pointer for the index stored in the object it is given (null if out of range).
+extern void* __fastcall ext_00789BB0(void* self);
+// 0x0078CBE0: returns the entry pointer for the index stored at this->field_0x1C (null if out of range).
+extern void* __fastcall ext_0078CBE0(void* self);
+// 0x0078C8C0: clears *out, reads a 32-bit value at element[index] + fieldOffset, returns the pointer past it (or null).
+extern uint8_t* __fastcall ext_0078C8C0(void* self, uint32_t edx_unused, uint32_t index, uint32_t flag, uint32_t* out);
+
+uint8_t* fn_00726E20(void* self, uint32_t* out) {
+    void* entry = ext_00789BB0(lift_field<void*>(self, 0x250));
+    *out = 0;
+    if (entry == nullptr) {
+        return nullptr;
+    }
+    if (ext_0078CBE0(entry) == nullptr) {
+        return nullptr;
+    }
+    // Increment the counter at +0x1C of the entry.
+    void* countOwner = ext_0078CBE0(entry);
+    lift_field<uint32_t>(countOwner, 0x1C)++;
+    // Re-read the (now incremented) counter; the index passed on is the pre-increment value.
+    void* readOwner = ext_0078CBE0(entry);
+    uint32_t newCount = lift_field<uint32_t>(readOwner, 0x1C);
+    uint32_t flag = lift_field<uint8_t>(self, 0x16);
+    void* element = ext_0078CBE0(entry);
+    return ext_0078C8C0(element, 0, newCount - 1, flag, out);
+}
+} // namespace lift_00726E20
