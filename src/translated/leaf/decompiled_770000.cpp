@@ -1068,3 +1068,75 @@ void fn_0077E710(void* self, void* arg) {
     }
 }
 } // namespace lift_0077E710
+
+// [0x0077E830] sub_0077E830 (80 bytes)
+namespace lift_0077E830 {
+// @name sub_0077E830
+// @summary Auto-lifted identical-shape clone of 0x0077E710 (configureMaterialsFromSource).
+namespace lift_0077E710 {
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x006D55F0: sub_006D55F0 (Getter returning int32_t field at offset +0x1C.)
+extern int32_t ext_006C9FD0(void* self);
+// Known callee 0x006E8E20: Unknown::getFirstDwordAtIndex_006E8E20
+extern DWORD ext_006E9000(void* self, int32_t index);
+// Known callee 0x0077E760: Unknown::configureMaterial_0077E760
+extern void ext_0077E880(void* self, void* arg);
+
+// @name configureMaterialsFromSource
+// @summary For each of N entries reported by the source object, fetches the entry's first DWORD and configures a material on self.
+// (no direct field accesses in this function; all data is reached through the callees above)
+
+static inline void* as_ptr(uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+// Calling convention: self in ECX, arg on stack, callee cleans 4 bytes (ret 4).
+void fn_0077E830(void* self, void* arg) {
+    const int32_t src_id = ext_006B99C0(arg);
+    const int32_t count = ext_006C9FD0(as_ptr(static_cast<uintptr_t>(src_id)));
+
+    for (int32_t i = 0; i < count; ++i) {
+        const int32_t src_id2 = ext_006B99C0(arg);
+        const DWORD value = ext_006E9000(as_ptr(static_cast<uintptr_t>(src_id2)), i);
+        ext_0077E880(self, as_ptr(static_cast<uintptr_t>(value)));
+    }
+}
+} // namespace lift_0077E710
+} // namespace lift_0077E830
+
+// [0x0077E950] sub_0077E950 (80 bytes)
+namespace lift_0077E950 {
+// @name sub_0077E950
+// @summary Auto-lifted identical-shape clone of 0x0077E710 (configureMaterialsFromSource).
+namespace lift_0077E710 {
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x006D55F0: sub_006D55F0 (Getter returning int32_t field at offset +0x1C.)
+extern int32_t ext_006C9360(void* self);
+// Known callee 0x006E8E20: Unknown::getFirstDwordAtIndex_006E8E20
+extern DWORD ext_006E91E0(void* self, int32_t index);
+// Known callee 0x0077E760: Unknown::configureMaterial_0077E760
+extern void ext_0077E9A0(void* self, void* arg);
+
+// @name configureMaterialsFromSource
+// @summary For each of N entries reported by the source object, fetches the entry's first DWORD and configures a material on self.
+// (no direct field accesses in this function; all data is reached through the callees above)
+
+static inline void* as_ptr(uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+// Calling convention: self in ECX, arg on stack, callee cleans 4 bytes (ret 4).
+void fn_0077E950(void* self, void* arg) {
+    const int32_t src_id = ext_006B99C0(arg);
+    const int32_t count = ext_006C9360(as_ptr(static_cast<uintptr_t>(src_id)));
+
+    for (int32_t i = 0; i < count; ++i) {
+        const int32_t src_id2 = ext_006B99C0(arg);
+        const DWORD value = ext_006E91E0(as_ptr(static_cast<uintptr_t>(src_id2)), i);
+        ext_0077E9A0(self, as_ptr(static_cast<uintptr_t>(value)));
+    }
+}
+} // namespace lift_0077E710
+} // namespace lift_0077E950

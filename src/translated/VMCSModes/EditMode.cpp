@@ -417,3 +417,240 @@ void fn_004F3B10(void* self) {
     }
 }
 } // namespace lift_004F3B10
+
+// [0x004F3C30] VMCSModes::EditMode::vfunc_126 (278 bytes)
+namespace lift_004F3C30 {
+// @name VMCSModes::EditMode::vfunc_126
+// @class VMCSModes::EditMode
+// @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
+// @field VMCSModes::EditMode +0x8 void* field_0x08
+namespace lift_004F3B10 {
+// Callees and globals referenced by the original asm.
+extern void ext_00472350(void* self);
+extern void ext_005B5810(void* self, int32_t count, const void* vec3);
+extern void ext_005B1B60(void* self, const void* src);
+extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1);
+extern void ext_005B1870(void* self);
+extern void ext_0046F930(void* self);
+
+extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
+extern const float mem_009324A4;  // 0.5f
+extern const float mem_00940694;  // 0.2f
+extern const float mem_0094CBE0;  // 0.25f
+
+// @name VMCSModes::EditMode::vfunc_125
+// @class VMCSModes::EditMode
+// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F3C30(void* self) {
+    // Stack scratch area; offsets mirror the asm frame so the callee object
+    // layouts that overlap in the original (0x28 / 0x30) are preserved.
+    alignas(8) uint8_t frame[0x90] = {};
+
+    // owner = self->field_0x08->field_0x14 (may be null)
+    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+
+    if (owner) {
+        // Counted enter: first nested entry marks the owner and runs its setup.
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 1;   // owner->field_0x153 = 1
+            ext_00472350(owner);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // Build vec3 {0.5, 1.0, 1.0} at frame+0x14 and construct the temporary.
+    lift_field<float>(frame, 0x14) = mem_009324A4;
+    lift_field<float>(frame, 0x18) = 1.0f;
+    lift_field<float>(frame, 0x1c) = 1.0f;
+    lift_field<uint32_t>(frame, 0x84) = 0;
+    ext_005B5810(frame + 0x30, 1, frame + 0x14);
+
+    // Flag word is read back after the constructor call.
+    uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
+    lift_field<uint8_t>(frame, 0x7c) = 1;   // temporary-live flag
+
+    if (ebx & 0xFFu) {
+        // vec4 {0.2, 0.25, 0.25, 1.0} at frame+0x18, applied to the temporary at frame+0x28.
+        lift_field<float>(frame, 0x18) = mem_00940694;
+        lift_field<float>(frame, 0x1c) = mem_0094CBE0;
+        lift_field<float>(frame, 0x20) = mem_0094CBE0;
+        lift_field<float>(frame, 0x24) = 1.0f;
+        ext_005B1B60(frame + 0x28, frame + 0x18);
+    }
+
+    ext_004F3690(self, frame + 0x28, ebx, 1);
+
+    // Tear down the temporary.
+    lift_field<uint8_t>(frame, 0x7c) = 0;
+    ext_005B1870(frame + 0x28);
+
+    // Counted leave: last exit clears the owner flag and runs its teardown.
+    if (owner) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 0;   // owner->field_0x153 = 0
+            ext_0046F930(owner);
+        }
+    }
+}
+} // namespace lift_004F3B10
+} // namespace lift_004F3C30
+
+// [0x004F3D50] VMCSModes::EditMode::vfunc_127 (278 bytes)
+namespace lift_004F3D50 {
+// @name VMCSModes::EditMode::vfunc_127
+// @class VMCSModes::EditMode
+// @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
+// @field VMCSModes::EditMode +0x8 void* field_0x08
+namespace lift_004F3B10 {
+// Callees and globals referenced by the original asm.
+extern void ext_00472350(void* self);
+extern void ext_005B5810(void* self, int32_t count, const void* vec3);
+extern void ext_005B1B60(void* self, const void* src);
+extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1);
+extern void ext_005B1870(void* self);
+extern void ext_0046F930(void* self);
+
+extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
+extern const float mem_009324A4;  // 0.5f
+extern const float mem_00940694;  // 0.2f
+extern const float mem_0094CBE0;  // 0.25f
+
+// @name VMCSModes::EditMode::vfunc_125
+// @class VMCSModes::EditMode
+// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F3D50(void* self) {
+    // Stack scratch area; offsets mirror the asm frame so the callee object
+    // layouts that overlap in the original (0x28 / 0x30) are preserved.
+    alignas(8) uint8_t frame[0x90] = {};
+
+    // owner = self->field_0x08->field_0x14 (may be null)
+    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+
+    if (owner) {
+        // Counted enter: first nested entry marks the owner and runs its setup.
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 1;   // owner->field_0x153 = 1
+            ext_00472350(owner);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // Build vec3 {0.5, 1.0, 1.0} at frame+0x14 and construct the temporary.
+    lift_field<float>(frame, 0x14) = mem_009324A4;
+    lift_field<float>(frame, 0x18) = 1.0f;
+    lift_field<float>(frame, 0x1c) = 1.0f;
+    lift_field<uint32_t>(frame, 0x84) = 0;
+    ext_005B5810(frame + 0x30, 4, frame + 0x14);
+
+    // Flag word is read back after the constructor call.
+    uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
+    lift_field<uint8_t>(frame, 0x7c) = 1;   // temporary-live flag
+
+    if (ebx & 0xFFu) {
+        // vec4 {0.2, 0.25, 0.25, 1.0} at frame+0x18, applied to the temporary at frame+0x28.
+        lift_field<float>(frame, 0x18) = mem_00940694;
+        lift_field<float>(frame, 0x1c) = mem_0094CBE0;
+        lift_field<float>(frame, 0x20) = mem_0094CBE0;
+        lift_field<float>(frame, 0x24) = 1.0f;
+        ext_005B1B60(frame + 0x28, frame + 0x18);
+    }
+
+    ext_004F3690(self, frame + 0x28, ebx, 1);
+
+    // Tear down the temporary.
+    lift_field<uint8_t>(frame, 0x7c) = 0;
+    ext_005B1870(frame + 0x28);
+
+    // Counted leave: last exit clears the owner flag and runs its teardown.
+    if (owner) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 0;   // owner->field_0x153 = 0
+            ext_0046F930(owner);
+        }
+    }
+}
+} // namespace lift_004F3B10
+} // namespace lift_004F3D50
+
+// [0x004F3E70] VMCSModes::EditMode::vfunc_128 (278 bytes)
+namespace lift_004F3E70 {
+// @name VMCSModes::EditMode::vfunc_128
+// @class VMCSModes::EditMode
+// @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
+// @field VMCSModes::EditMode +0x8 void* field_0x08
+namespace lift_004F3B10 {
+// Callees and globals referenced by the original asm.
+extern void ext_00472350(void* self);
+extern void ext_005B5810(void* self, int32_t count, const void* vec3);
+extern void ext_005B1B60(void* self, const void* src);
+extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1);
+extern void ext_005B1870(void* self);
+extern void ext_0046F930(void* self);
+
+extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
+extern const float mem_009324A4;  // 0.5f
+extern const float mem_00940694;  // 0.2f
+extern const float mem_0094CBE0;  // 0.25f
+
+// @name VMCSModes::EditMode::vfunc_125
+// @class VMCSModes::EditMode
+// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F3E70(void* self) {
+    // Stack scratch area; offsets mirror the asm frame so the callee object
+    // layouts that overlap in the original (0x28 / 0x30) are preserved.
+    alignas(8) uint8_t frame[0x90] = {};
+
+    // owner = self->field_0x08->field_0x14 (may be null)
+    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+
+    if (owner) {
+        // Counted enter: first nested entry marks the owner and runs its setup.
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 1;   // owner->field_0x153 = 1
+            ext_00472350(owner);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // Build vec3 {0.5, 1.0, 1.0} at frame+0x14 and construct the temporary.
+    lift_field<float>(frame, 0x14) = mem_009324A4;
+    lift_field<float>(frame, 0x18) = 1.0f;
+    lift_field<float>(frame, 0x1c) = 1.0f;
+    lift_field<uint32_t>(frame, 0x84) = 0;
+    ext_005B5810(frame + 0x30, 5, frame + 0x14);
+
+    // Flag word is read back after the constructor call.
+    uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
+    lift_field<uint8_t>(frame, 0x7c) = 1;   // temporary-live flag
+
+    if (ebx & 0xFFu) {
+        // vec4 {0.2, 0.25, 0.25, 1.0} at frame+0x18, applied to the temporary at frame+0x28.
+        lift_field<float>(frame, 0x18) = mem_00940694;
+        lift_field<float>(frame, 0x1c) = mem_0094CBE0;
+        lift_field<float>(frame, 0x20) = mem_0094CBE0;
+        lift_field<float>(frame, 0x24) = 1.0f;
+        ext_005B1B60(frame + 0x28, frame + 0x18);
+    }
+
+    ext_004F3690(self, frame + 0x28, ebx, 1);
+
+    // Tear down the temporary.
+    lift_field<uint8_t>(frame, 0x7c) = 0;
+    ext_005B1870(frame + 0x28);
+
+    // Counted leave: last exit clears the owner flag and runs its teardown.
+    if (owner) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(owner, 0x153) = 0;   // owner->field_0x153 = 0
+            ext_0046F930(owner);
+        }
+    }
+}
+} // namespace lift_004F3B10
+} // namespace lift_004F3E70
