@@ -6768,3 +6768,27 @@ void __thiscall fn_0043DE60(void* self, void* target) {
     ext_0043DC90(self, -1);
 }
 } // namespace lift_0043DE60
+
+// [0x00436F60] sub_00436F60 (60 bytes)
+namespace lift_00436F60 {
+// Unlifted callee 0x00435EF0 (168B), cdecl, 6 stack args (add esp,0x18 at call site).
+extern void ext_00435EF0(uint32_t a0, uint32_t a1, uint32_t a2,
+                             uint32_t a3, uint32_t a4, uint32_t a5);
+
+// @name descriptiveName: fn_00436F60 (stdcall 3-arg helper)
+// @summary Calls ext_00435EF0 with (arg1, arg2, arg3, ecx, arg3, ecx & ~0xFF), then returns arg1 + 56 * arg2.
+// @field none
+uint32_t __stdcall fn_00436F60(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    // The original pushes the caller's ecx (with its low byte zeroed) as
+    // the 6th argument and the raw ecx as the 4th. ecx is not a parameter
+    // here, so it is passed as 0 (see summary notes).
+    const uint32_t ecx_in = 0;
+
+    ext_00435EF0(arg1, arg2, arg3, ecx_in, arg3, ecx_in & ~0xFFu);
+
+    // lea ecx,[8*esi]; sub ecx,esi  => ecx = 7 * arg2
+    // lea eax,[edi+8*ecx]           => eax = arg1 + 56 * arg2
+    const uint32_t seven_times = arg2 * 7u;
+    return arg1 + 8u * seven_times;
+}
+} // namespace lift_00436F60
