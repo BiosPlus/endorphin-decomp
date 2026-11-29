@@ -2250,3 +2250,48 @@ void fn_0080A800(uint32_t fmt, uint32_t arg1) {
     ext_0080F7F0(buf + cur_len, fmt, arg1);
 }
 } // namespace lift_0080A800
+
+// [0x008078D0] sub_008078D0 (160 bytes)
+namespace lift_008078D0 {
+// Known callee 0x0080A800: logFormattedToTlsBuffer (Appends formatted output to the per-thread TLS buffer, flushing via sub_0080A720 if needed and truncating if still too large.)
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+// Known callee 0x0080ACF0: CriticalSectionDispatch_0080ACF0 (Dispatches operations (1, 2, 3) under the global critical section mem_00B73C40, initializing it if needed.)
+extern uint32_t ext_0080ACF0(uint32_t op, void* arg1);
+// Known callee 0x0080B060: mapIdToCode_0080B060 (Maps a 16-bit id (0..0x45) to a small result code via a byte index table and a jump table; ids above 0x45 return 0x1F.)
+extern uint32_t ext_0080B060(uint32_t arg);
+
+// @name validateModeAndDispatch_008078D0
+// @summary Validates (mode, code) (mode 0 always ok; mode 1 requires code 0x20; mode 2 requires code 0x30; otherwise returns 0x2BB), fills status fields in self, runs ext_0080ACF0 and logs via ext_0080A800, then returns ext_0080B060(result).
+// @field Ctx008078D0 +0x12 uint32_t field_0x12
+// @field Ctx008078D0 +0x16 uint16_t field_0x16
+// @field Ctx008078D0 +0x18 uint16_t field_0x18
+// @field Ctx008078D0 +0x3E uint16_t field_0x3e
+// @field Ctx008078D0 +0x55 uint8_t field_0x55
+uint32_t fn_008078D0(void* self, uint32_t flag, uint32_t mode, uint32_t value, uint32_t code) {
+    constexpr uint32_t kErrorCode = 0x2BB;
+    constexpr uint32_t kFormatStr = 0x00AB4724;
+
+    if (mode != 0) {
+        if (mode > 2) {
+            return kErrorCode;
+        }
+        if (code != (mode == 1 ? 0x20u : 0x30u)) {
+            return kErrorCode;
+        }
+    }
+
+    lift_field<uint16_t>(self, 0x18) = flag ? 0x140 : 0x13F;
+    lift_field<uint32_t>(self, 0x12) = value;
+    lift_field<uint16_t>(self, 0x16) = static_cast<uint16_t>(code >> 3);
+    lift_field<uint8_t>(self, 0x55) = static_cast<uint8_t>(mode);
+    lift_field<uint16_t>(self, 0x3E) = 0;
+
+    uint32_t result = ext_0080ACF0(1, self);
+
+    lift_field<uint8_t>(self, 0x55) = 0;
+    lift_field<uint16_t>(self, 0x16) = 0;
+
+    ext_0080A800(kFormatStr, result & 0xFFFFu);
+    return ext_0080B060(result);
+}
+} // namespace lift_008078D0
