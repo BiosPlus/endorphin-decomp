@@ -4876,3 +4876,52 @@ uint8_t* fn_0048CAE0(uint8_t* src, uint8_t* src_end, uint8_t* dst, void* ctx) {
     return cursor;
 }
 } // namespace lift_0048CAE0
+
+// [0x0048C9E0] sub_0048C9E0 (153 bytes)
+namespace lift_0048C9E0 {
+// Known callee 0x0048C960: Unknown::releaseFieldAndResetSubObject (If field +0x34 is non-null, pass it to MFC80 ord_764; then zero +0x34/+0x38/+0x3C and run the string destructor on the sub-object at +0x04.)
+extern void ext_0048C960(void* self);
+// Known callee 0x0051CD30: sub_0051CD30 (164B) - thiscall(this=element+4, arg=src+4), copies the sub-object.
+extern void ext_0051CD30(void* self, void* arg);
+// Metadata-only callees: listed in CALLEES but never called by the 153-byte body. Referenced by address only.
+extern void ext_00665810();
+extern void ext_00678DE0();
+extern void ext_006A5C5C();
+
+// @name Unknown::constructSubObjectArray
+// @class Unknown
+// @summary Initializes count 0x68-byte elements starting at self: each non-null element gets src[0] stored at +0x00 and its +0x04 sub-object built from src+4; on exception the already-built elements are released and the exception is rethrown.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+void fn_0048C9E0(void* self, uint32_t count, void* src, void* ctx) {
+    constexpr uintptr_t kElementStride = 0x68;
+
+    auto* const base = static_cast<uint8_t*>(self);
+    uint8_t* cur = base;
+
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                auto* const s = static_cast<uint8_t*>(src);
+                *reinterpret_cast<uint32_t*>(cur) = *reinterpret_cast<uint32_t*>(s);
+                ext_0051CD30(cur + 4, s + 4);
+            }
+            --count;
+            cur += kElementStride;
+        }
+    } catch (...) {
+        // Original cleanup funclet: release every element fully built before 'cur'.
+        // The original passes ctx in ecx; the callee stub only models the element pointer.
+        for (uint8_t* p = base; p != cur; p += kElementStride) {
+            ext_0048C960(p);
+        }
+        throw;
+    }
+    (void)ctx;
+
+    // Address-only references to metadata-only callees; emits no code and makes no call.
+    (void)&ext_00665810;
+    (void)&ext_00678DE0;
+    (void)&ext_006A5C5C;
+}
+} // namespace lift_0048C9E0
