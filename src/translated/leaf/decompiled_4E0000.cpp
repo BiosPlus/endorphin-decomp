@@ -2512,3 +2512,54 @@ void fn_004E4D90(void* self, const char* text) {
     ext_00475960(vec, str.bytes, &staticRef, true);
 }
 } // namespace lift_004E4D90
+
+// [0x004E7D40] sub_004E7D40 (174 bytes)
+namespace lift_004E7D40 {
+// Known callee 0x004E7390: compareObjectsByTypeOrName (Compares two polymorphic objects by dynamic-casted fields (+0x98, +0x9C) or falls back to comparing their vtable+0x24 string pointers.)
+extern bool __stdcall ext_004E7390(void* lhs, void* rhs);
+// Callee 0x00609850 (151B, unlifted): element-shift/rotate helper over 4-byte slots.
+extern void ext_00609850(void* first, void* mid, void* last, uint32_t a, uint32_t b);
+
+static inline void* slot_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline bool cmp_slots(uint32_t lhs, uint32_t rhs) {
+    return ext_004E7390(slot_ptr(lhs), slot_ptr(rhs));
+}
+
+// @name SortedRangeInsert_004E7D40
+// @summary Insertion-sort pass over a 4-byte-slot range [begin,end) using compareObjectsByTypeOrName; out-of-order elements are moved via ext_00609850.
+void fn_004E7D40(uint32_t* begin, uint32_t* end) {
+    if (begin == end) return;
+    uint32_t* mid = begin + 1;
+    if (mid == end) return;
+    uint32_t* last = mid + 1;
+
+    for (; mid != end; ++mid, ++last) {
+        if (cmp_slots(*mid, *begin)) {
+            // *mid sorts before the first element: move it to the front.
+            if (begin != mid && mid != last)
+                ext_00609850(begin, mid, last, 0, 0);
+            continue;
+        }
+
+        if (!cmp_slots(*mid, mid[-1]))
+            continue;
+
+        // Walk backwards to find the insertion hole.
+        uint32_t* hole = mid - 1;   // edi
+        uint32_t* pos = hole;       // ebx
+        do {
+            pos = hole;
+            uint32_t prev = hole[-1];
+            hole = hole - 1;
+            if (!cmp_slots(*mid, prev))
+                break;
+        } while (true);
+
+        if (pos != mid && mid != last)
+            ext_00609850(pos, mid, last, 0, 0);
+    }
+}
+} // namespace lift_004E7D40
