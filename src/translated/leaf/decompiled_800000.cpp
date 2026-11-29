@@ -2131,3 +2131,77 @@ uint16_t fn_008070E0(uint16_t op, uint8_t* ctx, uint16_t width, uint32_t bits, u
     return result;
 }
 } // namespace lift_008070E0
+
+// [0x0080A8A0]
+namespace lift_0080A8A0 {
+// @name getTlsStringCopy_0080A8A0
+// @summary Allocates and copies a string from the per-thread TLS buffer descriptor into an output pointer, returning a status code.
+
+extern uint32_t mem_00B62020;
+extern void* ext_0080AC50();
+extern uint32_t ext_0080B670(uint32_t size);
+extern uint32_t ext_0080B530(uint32_t size);
+extern uint32_t ext_0080B610(uint32_t handle, uint32_t size);
+
+extern uint32_t fn_0080A8A0(uint32_t* out_ptr) {
+    if (mem_00B62020 == 0) {
+        *out_ptr = 0;
+        return 0x20;
+    }
+
+    uint8_t* tls_desc = static_cast<uint8_t*>(ext_0080AC50());
+    if (out_ptr == nullptr) {
+        return 0;
+    }
+
+    uint32_t len = ext_0080B670(lift_field<uint32_t>(tls_desc, 0x4));
+    uint32_t buf = ext_0080B530(len + 1);
+    *out_ptr = buf;
+    if (buf == 0) {
+        return 0x3;
+    }
+
+    ext_0080B610(buf, lift_field<uint32_t>(tls_desc, 0x4));
+    return 0;
+}
+} // namespace lift_0080A8A0
+
+// [0x0080A6A0]
+namespace lift_0080A6A0 {
+extern uint32_t mem_00B62020;
+
+void __cdecl ext_0080A720(void* buf);
+void* __cdecl ext_0080AC50();
+uint32_t __cdecl ext_0080B610(void* dst, const char* src);
+void* __cdecl ext_0080B630(void* dst, const void* src, size_t n);
+uint32_t __cdecl ext_0080B670(const char* str);
+
+// @name copyStringToTlsBuffer_0080A6A0
+// @summary Copies a string into the per-thread TLS buffer, growing it once if needed or truncating to capacity.
+void __cdecl fn_0080A6A0(const char* src) {
+    if (mem_00B62020 == 0) {
+        return;
+    }
+
+    uint8_t* desc = static_cast<uint8_t*>(ext_0080AC50());
+    uint32_t len = ext_0080B670(src);
+    uint32_t cap = lift_field<uint32_t>(desc, 0x00);
+
+    if (len >= cap) {
+        ext_0080A720(desc);
+        len = ext_0080B670(src);
+        cap = lift_field<uint32_t>(desc, 0x00);
+        if (len >= cap) {
+            void* buf = lift_field<void*>(desc, 0x04);
+            ext_0080B630(buf, src, cap - 1);
+            char* dst = lift_field<char*>(desc, 0x04);
+            uint32_t finalCap = lift_field<uint32_t>(desc, 0x00);
+            dst[finalCap - 1] = '\0';
+            return;
+        }
+    }
+
+    void* buf = lift_field<void*>(desc, 0x04);
+    ext_0080B610(buf, src);
+}
+} // namespace lift_0080A6A0
