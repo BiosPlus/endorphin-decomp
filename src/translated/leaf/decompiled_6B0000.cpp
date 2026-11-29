@@ -3245,3 +3245,53 @@ extern void sub_006BEA80(void) {
     copyQword(src, mem_00B5D558, mem_00B5D55C);
 }
 } // namespace lift_006BEA80
+
+// [0x006BC630] sub_006BC630 (192 bytes)
+namespace lift_006BC630 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Used here as operator new(0xBC).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+// Thiscall destructor for the temporary constructed at the frame-local slot.
+extern void ext_006B9D70(void* self);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x006D57D0: sub_006D57D0 (368B). cdecl: (tmp, str, arg) -> returns object pointer.
+extern void* ext_006D57D0(void* tmp, const void* str, int32_t arg);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006F9A10: Unknown::initWithCStringAndFinalize_006F9A10 (Initializes this from a C string and an extra argument, sets the object's vtable, stores the result of a slot-1 call on the sub-object at +0xB4 into +0xB8, runs a finalizer on this, and returns this.)
+extern void* ext_006F9A10(void* self, int32_t arg1, const char* arg2);
+
+// Data referenced as a constant argument (0x00AA86C0).
+extern const uint8_t mem_00AA86C0[];
+
+// @name Unknown::createAndInsert_006BC630
+// @class Unknown
+// @summary Allocates a 0xBC-byte object, initializes it from this's first dword and a getter result, then appends the object pointer to this+0x3c (DynamicArray) and returns the new count-1.
+// @field Unknown +0x00 const char* field_0x00
+// @field Unknown +0x3c DynamicArray field_0x3c
+int32_t fn_006BC630(void* self, int32_t arg1) {
+    // Frame-local temporary at esp+0x18 (0x54 bytes), constructed by ext_006D57D0.
+    // SEH frame setup/teardown (fs:[0] chain) is boilerplate and is omitted.
+    void* obj = ext_006A5C62(0xBC);
+    void* result = nullptr;
+
+    if (obj != nullptr) {
+        uint8_t tmp[0x54];
+        void* ctor = ext_006D57D0(tmp, mem_00AA86C0, arg1);
+        int32_t key = ext_006E7460(ctor);
+        const char* name = reinterpret_cast<const char*>(lift_field<void*>(self, 0));
+        result = ext_006F9A10(obj, key, name);
+        ext_006B9D70(tmp);
+    }
+
+    // The original writes the result into the caller's argument slot and passes its address.
+    // A local is used instead; callers of this thiscall/ret-4 function do not read that slot.
+    void* elem = result;
+    int32_t index = lift_field<int32_t>(self, 0x3C);
+    ext_006D2170(static_cast<uint8_t*>(self) + 0x3C, index, &elem);
+
+    return lift_field<int32_t>(self, 0x3C) - 1;
+}
+} // namespace lift_006BC630
