@@ -2232,7 +2232,7 @@ struct Unknown_Fields {
     // +0x17C void* field_0x17c (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x17C
     // +0x180 DWORD                    field_0x180  (evidence: 0x004CB3E0) // CONFLICT: multiple definitions at +0x180
     // +0x180 double                   field_0x180  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x180
-    // +0x180 std::string              field_0x180  (evidence: 0x00486BB0) // CONFLICT: multiple definitions at +0x180
+    // +0x180 std::string              field_0x180  (evidence: 0x00486BB0, 0x0060ED60) // CONFLICT: multiple definitions at +0x180
     // +0x180 uint32_t                 field_0x180  (evidence: 0x004ABFF0) // CONFLICT: multiple definitions at +0x180
     // +0x180 uint8_t                  field_0x180  (evidence: 0x0060F5E0) // CONFLICT: multiple definitions at +0x180
     // +0x180 void*                    field_0x180  (evidence: 0x004CB400) // CONFLICT: multiple definitions at +0x180
@@ -2270,6 +2270,7 @@ struct Unknown_Fields {
     // +0x198 float                    field_0x198  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x198
     // +0x198 uint8_t                  field_0x198  (evidence: 0x0070C860) // CONFLICT: multiple definitions at +0x198
     // +0x19C int32_t                  field_0x19c  (evidence: 0x006AA890) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C std::string              field_0x19c  (evidence: 0x0060ED60) // CONFLICT: multiple definitions at +0x19C
     // +0x19C int32_t                  itemCount  (evidence: 0x006D5190) // CONFLICT: multiple definitions at +0x19C
     // +0x1A0 RowFn                    callback  (evidence: 0x007BBB40, 0x007BBB90) // CONFLICT: multiple definitions at +0x1A0
     // +0x1A0 double                   field_0x1a0  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x1A0
@@ -2303,6 +2304,7 @@ struct Unknown_Fields {
     // +0x1B8 BYTE field_0x1B8[] (indexed by arg index; byte store target)  (evidence: 0x006D6AF0) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B9 uint8_t                  field_0x1B9  (evidence: 0x005661E0, 0x00566580)
     // +0x1BA uint8_t                  field_0x1BA  (evidence: 0x005661E0, 0x00566580)
+    // +0x1BC std::string              field_0x1bc  (evidence: 0x0060ED60) // CONFLICT: multiple definitions at +0x1BC
     // +0x1BC uint32_t                 field_0x1bc  (evidence: 0x00803F80) // CONFLICT: multiple definitions at +0x1BC
     // +0x1BC int32_t                  maskLoA  (evidence: 0x008044A0) // CONFLICT: multiple definitions at +0x1BC
     // +0x1C0 double                   field_0x1c0  (evidence: 0x00791610) // CONFLICT: multiple definitions at +0x1C0

@@ -7391,3 +7391,30 @@ void fn_0060F5E0(void* self) {
     ext_0060EB90(self);
 }
 } // namespace lift_0060F5E0
+
+// [0x0060ED60] sub_0060ED60 (114 bytes)
+namespace lift_0060ED60 {
+// Known callee 0x0060EB90: Unknown::ctor_0060EB90 (Sets five vtable pointers in the object (bases at +0x00/+0x04/+0x08/+0x0C and +0x150), destroys the std::string at +0x154 via the IAT slot, then calls sub_00401D20(this).)
+extern void ext_0060EB90(void* self);
+// IAT slot holding the MSVCP80 std::basic_string<char> destructor (thiscall).
+extern int mem_00924FF4;
+
+// @name Unknown::dtor_0060ED60
+// @class Unknown
+// @summary Destroys three embedded std::string members (+0x1bc, +0x19c, +0x180) via the IAT dtor slot, then runs base cleanup 0x0060EB90.
+// @field Unknown +0x180 std::string field_0x180
+// @field Unknown +0x19c std::string field_0x19c
+// @field Unknown +0x1bc std::string field_0x1bc
+void fn_0060ED60(void* self) {
+    // Indirect call through the MSVCP80 string-dtor IAT slot (thiscall: this in ECX).
+    auto strDtor = reinterpret_cast<void (*)(void*)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    strDtor(static_cast<char*>(self) + 0x1bc);
+    strDtor(static_cast<char*>(self) + 0x19c);
+    strDtor(static_cast<char*>(self) + 0x180);
+
+    // Base-class cleanup.
+    ext_0060EB90(self);
+}
+} // namespace lift_0060ED60
