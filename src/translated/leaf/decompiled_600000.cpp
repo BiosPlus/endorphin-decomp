@@ -7047,3 +7047,36 @@ void fn_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
 }
 } // namespace lift_005192B0
 } // namespace lift_0060B0F0
+
+// [0x0060D470] sub_0060D470 (87 bytes)
+namespace lift_0060D470 {
+// Known callee 0x0060B990: CopyCtor_0060B990 (Copy constructor setting vtable 0x009720F4, copying two std::string fields, and zeroing fields at +0x3c and +0x40.)
+extern void* ext_0060B990(void* self, const void* other);
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void* ext_00402800(void* self, const void* src);
+extern int mem_008A87A8;
+extern int mem_009723F4;
+
+// @name CopyCtor_0060D470
+// @class Unknown
+// @summary Copy constructor: copy-constructs the base object from other, installs vtable 0x009723F4, then copy-assigns other's ArrayBlock at +0x44 into this+0x44; returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x44 uint8_t field_0x44[0x1c]
+void* fn_0060D470(void* self, const void* other) {
+    // SEH frame setup (scope table 0x008A87A8) and the vtable constant are
+    // boilerplate/metadata only; no runtime effect is reproduced here.
+    (void)&mem_008A87A8;
+    (void)&mem_009723F4;
+
+    ext_0060B990(self, other);
+
+    // Install the vtable word for this object (immediate 0x009723F4 in the asm).
+    lift_field<uint32_t>(self, 0) = 0x009723F4u;
+
+    // Copy-assign the ArrayBlock at +0x44 from other's +0x44.
+    ext_00402800(static_cast<unsigned char*>(self) + 0x44,
+                 static_cast<const unsigned char*>(other) + 0x44);
+
+    return self;
+}
+} // namespace lift_0060D470
