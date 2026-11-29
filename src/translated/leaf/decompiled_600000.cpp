@@ -7337,3 +7337,35 @@ void fn_0060EB90(void* self) {
     reinterpret_cast<ThiscallFn>(ext_00401D20)(self);
 }
 } // namespace lift_0060EB90
+
+// [0x00609370]
+namespace lift_00609370 {
+struct Str28 { unsigned char b[28]; };
+
+extern void* ext_00609110();
+extern void ext_00609170(Str28 s, int flag);
+extern void ext_00609270(Str28 s, int flag);
+extern void* ext_00402800(void* self, void* src);   // ArrayBlock::assignFrom
+extern void* __thiscall ext_0060B990(void* self, const void* other); // CopyCtor_0060B990
+extern int mem_00924FE4; // basic_string::basic_string(const char*) import pointer
+extern int mem_008A87A8;
+extern int mem_009723F4;
+
+typedef void(__thiscall* StrCtorFn)(void* self, const char* s);
+
+// @name registerStaticNamedKeys_00609370
+// @summary Initializes static object, then registers two named keys built from string literals at 0x9719d8 and 0x9719cc.
+void sub_00609370() {
+    ext_00609110();
+    (void)ext_00402800; (void)ext_0060B990;
+    StrCtorFn ctor = *(StrCtorFn*)&mem_00924FE4;
+
+    Str28 a;
+    ctor(&a, (const char*)0x009719d8);
+    ext_00609170(a, 1);
+
+    Str28 b;
+    ctor(&b, (const char*)0x009719cc);
+    ext_00609270(b, 1);
+}
+} // namespace lift_00609370
