@@ -2228,3 +2228,49 @@ void fn_004E4970(void* self, const char* s) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_004E4970
+
+// [0x004E4A20] sub_004E4A20 (165 bytes)
+namespace lift_004E4A20 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void __thiscall ext_00475960(void* self, void* strPtr, void** slotPtr, DWORD flag);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00AE6480;   // function-local static guard (bit 0)
+extern int mem_00AE647C;   // function-local static std::string object
+extern int mem_00924FE4;   // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FF4;   // IAT slot: MSVCP80 basic_string dtor
+
+// @name Unknown::insertCStringUniqueWithThrow_004E4A20
+// @class Unknown
+// @summary Lazily initializes a function-local static std::string, builds a temporary std::string from the const char* argument, inserts it into the vector at this->field_0x00 via ext_00475960 (throw-on-duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_004E4A20(void* self, const char* arg) {
+    // SEH frame setup/teardown (fs:[0] push/pop, unwind states) is omitted:
+    // it is compiler bookkeeping, not program semantics.
+
+    // Function-local static guard (bit 0 of mem_00AE6480).
+    if ((mem_00AE6480 & 1) == 0) {
+        mem_00AE6480 |= 1;
+        ext_0067A670(&mem_00AE647C);          // thiscall, ECX = &static object, no stack args
+        mem_00AE647C = 0x0094A1E4;            // post-construction store into the static's first DWORD
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from arg.
+    alignas(8) unsigned char tmpStr[0x1C];
+    using StrCtor = void (__thiscall*)(void* self, const char* s);
+    using StrDtor = void (__thiscall*)(void* self);
+    // The IAT slots hold the MSVCP80 function addresses; read them as function pointers.
+    auto strCtor = *reinterpret_cast<StrCtor*>(&mem_00924FE4);
+    auto strDtor = *reinterpret_cast<StrDtor*>(&mem_00924FF4);
+    strCtor(tmpStr, arg);
+
+    // Local slot holding the static object's address; its address is passed onward.
+    void* slot = &mem_00AE647C;
+
+    // ECX = *(DWORD*)self; stack: &tmpStr, &slot, 1.
+    void* vecObj = lift_field<void*>(self, 0);
+    ext_00475960(vecObj, tmpStr, &slot, 1);
+
+    strDtor(tmpStr);
+}
+} // namespace lift_004E4A20
