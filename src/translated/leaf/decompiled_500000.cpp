@@ -4315,3 +4315,55 @@ void* fn_005040E0(void* arg) {
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_005040E0
+
+// [0x005046C0] sub_005046C0 (211 bytes)
+namespace lift_005046C0 {
+// Known callee 0x004276B0: StdStringCopyConstruct (cdecl; copy-constructs a std::string at dst from src; returns dst.)
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x00503A70: InitOnceGlobalString_00503A70 (one stack argument, callee-cleaned; returns the address of the global string.)
+extern void* __stdcall ext_00503A70(void* dst);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (thiscall; inserts the std::string at value unless an equal element exists; returns true if inserted.)
+extern bool __thiscall ext_005CD120(void* self, const void* value);
+// Callee 0x004142E0 (thiscall, one stack argument, callee-cleaned; builds the error message object at self from arg.)
+extern void __thiscall ext_004142E0(void* self, void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException(pObj, pThrowInfo).)
+extern void ext_006A6DD2(void* throw_obj, const void* throw_info);
+// IAT slots: MSVCP80 std::string copy constructor (mem_00924FE0) and destructor (mem_00924FF4).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name Unknown::insertStaticNameOrThrow_005046C0
+// @class Unknown
+// @summary Inserts a copy of the std::string name into the sorted unique vector at self; returns true if inserted, otherwise, when throw_on_dup is set, builds an error message and raises an exception carrying *key, and returns false.
+bool __thiscall fn_005046C0(void* self, const void* name, const uint32_t* key, bool throw_on_dup) {
+    // Stack frame of the original function, addressed by its byte offsets.
+    // 0x0C..0x27: scratch std::string; 0x28..0x43: name copy; 0x44: copied key;
+    // 0x48: exception object; 0x4C: error-message object.
+    alignas(8) uint8_t frame[0x80] = {};
+
+    using StrCopyCtor = void(__thiscall*)(void* self, const void* src);
+    using StrDtor = void(__thiscall*)(void* self);
+
+    // name_copy = std::string(*name) via IAT slot mem_00924FE0.
+    reinterpret_cast<StrCopyCtor>(*reinterpret_cast<void* const*>(&mem_00924FE0))(frame + 0x28, name);
+    std::memcpy(frame + 0x44, key, sizeof(uint32_t));
+
+    const bool inserted = ext_005CD120(self, frame + 0x28);
+
+    // ~std::string(name_copy) via IAT slot mem_00924FF4.
+    reinterpret_cast<StrDtor>(*reinterpret_cast<void* const*>(&mem_00924FF4))(frame + 0x28);
+
+    if (inserted) {
+        return true;
+    }
+    if (!throw_on_dup) {
+        return false;
+    }
+
+    ext_004276B0(frame + 0x0C, name);
+    void* global_str = ext_00503A70(frame + 0x0C);
+    ext_004142E0(frame + 0x4C, global_str);
+    ext_006A6DD2(frame + 0x48, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    return false;
+}
+} // namespace lift_005046C0
