@@ -4592,3 +4592,55 @@ void fn_004BE2A0(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_004BE2A0
+
+// [0x004BE350] sub_004BE350 (165 bytes)
+namespace lift_004BE350 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern int mem_00AE16D8;
+extern int mem_00AE16D4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVC 2005 std::string thiscall entry points, resolved through the MSVCP80 IAT slots.
+using std_string_ctor_fn = void(__thiscall*)(void*, const char*);
+using std_string_dtor_fn = void(__thiscall*)(void*);
+
+// Runs the std::string destructor on scope exit (replaces the SEH unwind cleanup).
+struct TempStringGuard {
+    std_string_dtor_fn dtor;
+    void* obj;
+    ~TempStringGuard() { dtor(obj); }
+};
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004BE350
+// @class Unknown
+// @summary Lazily constructs a static std::string at 0xAE16D4 (guarded by bit 0 of 0xAE16D8), builds a temporary std::string from the C string argument, inserts it uniquely into the sorted vector at *this via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_004BE350(void* self, uint32_t arg0) {
+    // One-time construction of the function-local static object.
+    if ((mem_00AE16D8 & 1) == 0) {
+        mem_00AE16D8 |= 1;
+        // Stack argument is not modelled: its only effect is the first DWORD of the
+        // static object, which is overwritten immediately below.
+        ext_0067A670(&mem_00AE16D4, 0);
+        lift_field<uint32_t>(&mem_00AE16D4, 0) = 0x00943F04u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from the C string argument.
+    alignas(8) uint8_t str_buf[0x1C];
+    auto str_ctor = reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4));
+    str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg0)));
+    TempStringGuard guard{str_dtor, str_buf};
+
+    // Slot holding the address of the static object, passed by pointer as a2.
+    uint32_t static_obj_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE16D4));
+
+    // ECX for the insert is the first DWORD of *this; throw-on-duplicate flag set.
+    void* vec = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0)));
+    ext_00475960(vec, str_buf, &static_obj_addr, true);
+}
+} // namespace lift_004BE350
