@@ -3065,3 +3065,28 @@ void* fn_00466C30(void* self, const void* src) {
 }
 } // namespace lift_00466B30
 } // namespace lift_00466C30
+
+// [0x00469130] sub_00469130 (32 bytes)
+namespace lift_00469130 {
+extern uint8_t __cdecl ext_004690C0(void);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+// Tail-call target (jmp at 0x46914A). Receives eax = subobject pointer, ecx = loaded +0x140 value.
+extern int32_t __cdecl ext_004FFFE0(void* subobj, uint32_t value);
+
+// @name Global_CheckThenTailCall_00469130
+// @summary If ext_004690C0 returns true, loads global object's +0x270 subobject and tail-calls ext_004FFFE0 with its +0x140 value; otherwise returns.
+// @field Unknown +0x140 uint32_t field_0x140
+// @field Unknown +0x270 uint32_t field_0x270
+int32_t fn_00469130(void) {
+    if (ext_004690C0() == 0) {
+        return 0;
+    }
+    const uint32_t global_addr = static_cast<uint32_t>(ext_00594000());
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(global_addr));
+    const uint32_t subobj_addr = lift_field<uint32_t>(global_obj, 0x270);
+    uint8_t* subobj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(subobj_addr));
+    const uint32_t value = lift_field<uint32_t>(subobj, 0x140);
+    return ext_004FFFE0(subobj, value);
+}
+} // namespace lift_00469130
