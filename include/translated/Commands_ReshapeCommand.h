@@ -11,8 +11,11 @@
 namespace lifted_layout {
 struct Commands_ReshapeCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x00480250)
-    // +0x50  void*                    field_0x50  (evidence: 0x00486020)
-    // +0x70  void*                    field_0x70  (evidence: 0x00486020)
-    // +0x90  void*                    field_0x90  (evidence: 0x00486020)
+    // +0x50  void*                    field_0x50  (evidence: 0x00486000, 0x00486020)
+    // +0x60  void*                    field_0x60  (evidence: 0x00486000)
+    // +0x70  void*                    field_0x70  (evidence: 0x00486000, 0x00486020)
+    // +0x80  void*                    field_0x80  (evidence: 0x00486000)
+    // +0x90  void*                    field_0x90  (evidence: 0x00486000, 0x00486020)
+    // +0xA0  void*                    field_0xA0  (evidence: 0x00486000)
 };
 } // namespace lifted_layout
