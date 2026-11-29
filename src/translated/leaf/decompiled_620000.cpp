@@ -7629,3 +7629,27 @@ void fn_0062CD80(void* self, void* src) {
     ext_004A6970(selfSub, srcSub);
 }
 } // namespace lift_0062CD80
+
+// [0x0062CFA0] sub_0062CFA0 (51 bytes)
+namespace lift_0062CFA0 {
+// Known callee 0x0062CD80: Unknown::copyConstruct_0062CD80 (Copy constructor: copies base at +0x00 from src, then sets vtable and copy-constructs the PtrVector sub-object at +0x28.)
+extern void ext_0062CD80(void* self, void* src);
+
+// @name Unknown::copyConstruct_0062CFA0
+// @class Unknown
+// @summary Copy constructor: base-copies from src via ext_0062CD80, sets vtable 0x979444, then copies floats at +0x38/+0x3C/+0x40 and dword at +0x44.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3c float field_0x3c
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+void fn_0062CFA0(void* self, void* src) {
+    ext_0062CD80(self, src);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00979444u;
+    lift_field<float>(self, 0x38) = lift_field<float>(src, 0x38);
+    lift_field<float>(self, 0x3c) = lift_field<float>(src, 0x3c);
+    lift_field<float>(self, 0x40) = lift_field<float>(src, 0x40);
+    lift_field<uint32_t>(self, 0x44) = lift_field<uint32_t>(src, 0x44);
+}
+} // namespace lift_0062CFA0
