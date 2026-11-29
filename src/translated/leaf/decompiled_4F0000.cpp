@@ -2151,3 +2151,32 @@ void fn_004F51F0(void* self, float value) {
     reinterpret_cast<F2>(&ext_0067E410)(self, 0, m);
 }
 } // namespace lift_004F51F0
+
+// [0x004FB660]
+namespace lift_004FB660 {
+// @name ThrowIfNullLookup
+// @summary Calls sub_005DF5C0 with a copy of the string arg; returns result or throws an exception built from a global message.
+
+extern void* ext_005DF5C0(void* self, std::string name);
+extern void ext_0041FF30(void* exc, std::string* msg, void* extra);
+extern void ext_006A6DD2(void* obj, void* throwInfo);
+extern const char* mem_00A32778;
+extern char mem_009D3748[];
+
+// IAT slots for basic_string copy-ctor, const char* ctor, dtor (std::string used instead)
+extern unsigned mem_00924FE0, mem_00924FE4, mem_00924FF4;
+
+void* sub_004FB660(void* self, std::string name)
+{
+    (void)&mem_00924FE0; (void)&mem_00924FE4; (void)&mem_00924FF4;
+    void* result = ext_005DF5C0(self, std::string(name));
+    if (result) {
+        return result;
+    }
+    std::string msg(mem_00A32778);
+    char exc[0x40];
+    ext_0041FF30(exc, &msg, nullptr);
+    ext_006A6DD2(exc, mem_009D3748);
+    return nullptr;
+}
+} // namespace lift_004FB660
