@@ -1961,7 +1961,7 @@ struct Unknown_Fields {
     // +0x110 void*                    listSentinelPtr  (evidence: 0x005417E0, 0x00541890, 0x00541940) // CONFLICT: multiple definitions at +0x110
     // +0x114 uint32_t                 field_0x114  (evidence: 0x006B6290, 0x0077FFD0) // CONFLICT: multiple definitions at +0x114
     // +0x114 void*                    field_0x114  (evidence: 0x004197A0, 0x004331D0) // CONFLICT: multiple definitions at +0x114
-    // +0x114 char[]                   name_string  (evidence: 0x00702360) // CONFLICT: multiple definitions at +0x114
+    // +0x114 char[]                   name_string  (evidence: 0x00702360, 0x007023A0) // CONFLICT: multiple definitions at +0x114
     // +0x114 void*                    selectionBuffer  (evidence: 0x006B6480) // CONFLICT: multiple definitions at +0x114
     // +0x114 void*                    sub114  (evidence: 0x006305A0) // CONFLICT: multiple definitions at +0x114
     // +0x114 void*                    vfptr_embedded  (evidence: 0x0041B480) // CONFLICT: multiple definitions at +0x114

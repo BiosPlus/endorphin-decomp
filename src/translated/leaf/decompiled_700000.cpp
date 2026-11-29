@@ -4273,3 +4273,25 @@ extern bool __thiscall fn_00702360(void* self, const char* s) {
     return true;
 }
 } // namespace lift_00702360
+
+// [0x007023A0] sub_007023A0 (64 bytes)
+namespace lift_007023A0 {
+// @name sub_007023A0
+// @summary Auto-lifted identical-shape clone of 0x00702360 (Unknown::setName).
+namespace lift_00702360 {
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_007022C0(void* self, const char* s);
+
+// @name Unknown::setName
+// @class Unknown
+// @summary Stores a non-empty C string into the string member at +0x114 and notifies via sub_00702220; returns false for null/empty input.
+// @field Unknown +0x114 char[] name_string
+extern bool __thiscall fn_007023A0(void* self, const char* s) {
+    if (s == nullptr) return false;
+    if (*s == '\0') return false;
+    ext_006B9EC0(reinterpret_cast<char*>(self) + 0x160, s);
+    ext_007022C0(self, s);
+    return true;
+}
+} // namespace lift_00702360
+} // namespace lift_007023A0

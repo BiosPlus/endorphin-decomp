@@ -8,9 +8,9 @@
 // Recovered field layout for CaptureWnd:
 namespace lifted_layout {
 struct CaptureWnd_Fields {
-    // +0x20  uint32_t                 hwnd  (evidence: 0x0044BF70)
-    // +0x64  uint32_t                 has_target  (evidence: 0x0044BF70)
-    // +0x68  void*                    target  (evidence: 0x0044BF70)
-    // +0x78  uint8_t                  capturing  (evidence: 0x0044BF70)
+    // +0x20  uint32_t                 hwnd  (evidence: 0x0044BF70, 0x0044C0F0)
+    // +0x64  uint32_t                 has_target  (evidence: 0x0044BF70, 0x0044C0F0)
+    // +0x68  void*                    target  (evidence: 0x0044BF70, 0x0044C0F0)
+    // +0x78  uint8_t                  capturing  (evidence: 0x0044BF70, 0x0044C0F0)
 };
 } // namespace lifted_layout
