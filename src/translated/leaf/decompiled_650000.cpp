@@ -2360,3 +2360,49 @@ void* fn_0065EBD0(DWORD a, DWORD b, DWORD c) {
     return p;
 }
 } // namespace lift_0065EBD0
+
+// [0x00650800] sub_00650800 (191 bytes)
+namespace lift_00650800 {
+// Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
+extern uint32_t ext_007D8700(uint32_t arg0);
+// Unlifted callee 0x007C93E0: cdecl, five stack args (value, 1, &slot0C, &slot18, value); caller cleans up.
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, uint32_t arg4);
+// Unlifted callee 0x00694880: cdecl, fourteen stack args; caller cleans up.
+extern void ext_00694880(void* sub, void* self, float p, float q, float r, float g, float b, float d,
+                             float e, float c, float a, float p2, float q2, float r2);
+
+// @name Unknown::applyDerivedProducts_00650800
+// @class Unknown
+// @summary Passes this+0x64 through fn_007D8700 and ext_007C93E0 to fill two float slots, forms three 2x2 products P,Q,R from the slots, calls ext_00694880 with this+0x8C, this and P,Q,R, and returns this+0x8C.
+// @field Unknown +0x64 uint32_t field_0x64
+void* __thiscall fn_00650800(void* self) {
+    const uint32_t value = lift_field<uint32_t>(self, 0x64);
+    const uint32_t ret = ext_007D8700(value);
+
+    // Output slots whose addresses are handed to ext_007C93E0.
+    float slot0C = 1.0f;
+    float slot18 = 0.0f;
+    // Plain slots, not address-taken.
+    const float slot10 = 0.0f;
+    const float slot14 = 0.0f;
+    const float slot1C = 1.0f;
+    const float slot20 = 0.0f;
+
+    ext_007C93E0(value, 1, &slot0C, &slot18, ret);
+
+    const float a = slot20;
+    const float b = slot10;
+    const float c = slot1C;
+    const float d = slot14;
+    const float e = slot18;
+    const float g = slot0C;
+
+    const float p = b * a - d * c;
+    const float q = d * e - a * g;
+    const float r = c * g - b * e;
+
+    void* const sub = static_cast<uint8_t*>(self) + 0x8C;
+    ext_00694880(sub, self, p, q, r, g, b, d, e, c, a, p, q, r);
+    return sub;
+}
+} // namespace lift_00650800
