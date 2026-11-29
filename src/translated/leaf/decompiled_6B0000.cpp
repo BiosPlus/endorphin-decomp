@@ -3515,3 +3515,65 @@ void* __thiscall fn_006BAA50(void* self, void* out) {
 }
 } // namespace lift_006BA9B0
 } // namespace lift_006BAA50
+
+// [0x006B5320] sub_006B5320 (169 bytes)
+namespace lift_006B5320 {
+// Known callee 0x006AD940: sub_006AD940 (takes ecx = value from sub_006B4440, returns a DWORD used as WPARAM)
+extern DWORD ext_006AD940(DWORD value);
+// Known callee 0x006B4440: sub_006B4440 (ecx = self+0x58; returns a DWORD used as the argument to ext_006AD940)
+extern DWORD ext_006B4440(void* ecx);
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+// thiscall: ecx = self+0x68, one stack arg = pointer to temp object
+extern void ext_006A5F4A(void* ecx, void* arg);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+// stdcall-style: one stack arg (HWND), returns a CWnd-like object pointer
+extern void* ext_006A5E00(HWND hwnd);
+extern int mem_009242FC;   // MFC80!ord_310 (temp object constructor), thiscall
+extern int mem_00B5D200;   // message id global
+extern int mem_009242F4;   // MFC80!ord_578 (temp object destructor), thiscall
+extern int mem_00925650;   // USER32!GetParent
+extern int mem_00925688;   // USER32!InvalidateRect
+extern int mem_00925694;   // USER32!SendMessageA
+
+// @name invalidateParentAndSendMessage_006B5320
+// @class Unknown
+// @summary Invalidates the parent window of self's HWND (+0x20) and posts a message to the child window of the object returned from the parent lookup, using values from self+0x58 and a global message id.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x68 uint8_t field_0x68
+void fn_006B5320(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Local MFC80 temp object (CString-like); constructed via ord_310, destroyed via ord_578.
+    alignas(8) uint8_t tmp[16] = {};
+    using ThisCallFn = void (*)(void*);
+    using GetParentFn = HWND (*)(HWND);
+    using InvalidateRectFn = BOOL (*)(HWND, const RECT*, BOOL);
+    using SendMessageFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
+
+    reinterpret_cast<ThisCallFn>(static_cast<intptr_t>(mem_009242FC))(tmp);
+    ext_006A5F4A(base + 0x68, tmp);
+
+    // Invalidate the parent of hwnd(+0x20), using the child object's HWND (+0x20).
+    HWND hwnd = *reinterpret_cast<HWND*>(base + 0x20);
+    HWND parent = reinterpret_cast<GetParentFn>(static_cast<intptr_t>(mem_00925650))(hwnd);
+    auto* parentObj = static_cast<uint8_t*>(ext_006A5E00(parent));
+    HWND parentWnd = *reinterpret_cast<HWND*>(parentObj + 0x20);
+    reinterpret_cast<InvalidateRectFn>(static_cast<intptr_t>(mem_00925688))(parentWnd, nullptr, TRUE);
+
+    // Second parent lookup, then send the message with a value derived from self+0x58.
+    hwnd = *reinterpret_cast<HWND*>(base + 0x20);
+    parent = reinterpret_cast<GetParentFn>(static_cast<intptr_t>(mem_00925650))(hwnd);
+    auto* targetObj = static_cast<uint8_t*>(ext_006A5E00(parent));
+    DWORD value = ext_006B4440(base + 0x58);
+    DWORD wparam = ext_006AD940(value);
+    HWND targetWnd = *reinterpret_cast<HWND*>(targetObj + 0x20);
+    reinterpret_cast<SendMessageFn>(static_cast<intptr_t>(mem_00925694))(
+        targetWnd,
+        static_cast<UINT>(mem_00B5D200),
+        static_cast<WPARAM>(wparam),
+        0);
+
+    reinterpret_cast<ThisCallFn>(static_cast<intptr_t>(mem_009242F4))(tmp);
+}
+} // namespace lift_006B5320
