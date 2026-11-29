@@ -5634,3 +5634,24 @@ void* fn_00559980(void* self, void* src) {
     return self;
 }
 } // namespace lift_00559980
+
+// [0x0055C570]
+namespace lift_0055C570 {
+extern void ext_00402CE0(void* self);
+extern void ext_005C06E0(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name OwnedTreePtr::destroy
+// @class OwnedTreePtr
+// @summary Destroys and frees the tree object held by the pointer at +0x00, if non-null.
+// @field OwnedTreePtr +0x00 void* ptr
+void fn_0055C570(void* self)
+{
+    void* p = *reinterpret_cast<void**>(self);
+    if (p) {
+        ext_00402CE0(p);
+        ext_005C06E0(p);
+        ext_006A5C5C(p);
+    }
+}
+} // namespace lift_0055C570
