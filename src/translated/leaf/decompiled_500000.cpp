@@ -4188,3 +4188,41 @@ void fn_0050F6B0(void* key, void* arg, uint8_t throwIfMissing) {
     ext_006A6DD2(thrown, throwInfo);
 }
 } // namespace lift_0050F6B0
+
+// [0x005037D0] sub_005037D0 (140 bytes)
+namespace lift_005037D0 {
+extern void* ext_00474F00(void* self, void* dst, const void* src);
+extern void* ext_00476360(void* self, const void* src);
+extern void ext_00662610(void* dst, const char* literal);
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+// @name Unknown::resolveNameIntoSlot_005037D0
+// @class Unknown
+// @summary Builds a temporary name string, optionally reassigns it from an argument via ext_00474F00, stores ext_00476360 result into *out, and returns out.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+void* fn_005037D0(void* self, void** out, const void* src) {
+    // Temporary string scratch (size unverified; see asm locals at esp+4..esp+0x28).
+    alignas(8) unsigned char tmp[0x20] = {};
+    int state = 0;
+
+    ext_00662610(tmp, reinterpret_cast<const char*>(&mem_00924FD4));
+    state = 0;
+
+    void* value = nullptr;
+    if (src != nullptr) {
+        void* name_ref = ext_00474F00(lift_field<void*>(self, 0x18), tmp, src);
+        (void)name_ref;
+        (void)&mem_00924FD4;
+    }
+
+    value = ext_00476360(lift_field<void*>(self, 0x08), tmp);
+    *out = value;
+
+    state = -1;
+    (void)&mem_00924FF4;
+    (void)state;
+    return out;
+}
+} // namespace lift_005037D0
