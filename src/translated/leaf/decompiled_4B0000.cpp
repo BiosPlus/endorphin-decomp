@@ -4608,13 +4608,6 @@ extern int mem_00924FF4;
 using std_string_ctor_fn = void(__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void(__thiscall*)(void*);
 
-// Runs the std::string destructor on scope exit (replaces the SEH unwind cleanup).
-struct TempStringGuard {
-    std_string_dtor_fn dtor;
-    void* obj;
-    ~TempStringGuard() { dtor(obj); }
-};
-
 // @name Unknown::insertCStringUniqueWithThrowStatic_004BE350
 // @class Unknown
 // @summary Lazily constructs a static std::string at 0xAE16D4 (guarded by bit 0 of 0xAE16D8), builds a temporary std::string from the C string argument, inserts it uniquely into the sorted vector at *this via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
@@ -4634,13 +4627,19 @@ void fn_004BE350(void* self, uint32_t arg0) {
     auto str_ctor = reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4));
     auto str_dtor = reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4));
     str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg0)));
-    TempStringGuard guard{str_dtor, str_buf};
 
     // Slot holding the address of the static object, passed by pointer as a2.
     uint32_t static_obj_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE16D4));
 
     // ECX for the insert is the first DWORD of *this; throw-on-duplicate flag set.
+    // The temporary is destroyed on both the normal and the throwing path (replaces SEH unwind cleanup).
     void* vec = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0)));
-    ext_00475960(vec, str_buf, &static_obj_addr, true);
+    try {
+        ext_00475960(vec, str_buf, &static_obj_addr, true);
+    } catch (...) {
+        str_dtor(str_buf);
+        throw;
+    }
+    str_dtor(str_buf);
 }
 } // namespace lift_004BE350
