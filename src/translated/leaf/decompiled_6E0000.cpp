@@ -3147,7 +3147,6 @@ extern void ext_006E5EE0(uint32_t a, uint32_t zero, uint32_t b, uint32_t one, ui
 
 // @name fn_006E5EC0
 // @summary Forwards three arguments to ext_006E5EE0 with literal flags 0 and 1 interleaved (args: a, 0, b, 1, c).
-// @field <ClassName> +0x00 <type> <fieldName>
 void fn_006E5EC0(uint32_t a, uint32_t b, uint32_t c) {
     ext_006E5EE0(a, 0u, b, 1u, c);
 }
