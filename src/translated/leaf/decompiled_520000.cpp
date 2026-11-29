@@ -2866,3 +2866,69 @@ uint32_t* fn_00527170(void* self, uint32_t* out, const void* in) {
     return out;
 }
 } // namespace lift_00527170
+
+// [0x00521D80] sub_00521D80 (335 bytes)
+namespace lift_00521D80 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (store c_str() as message, set vtable, copy-construct std::string at +0x0C; returns self)
+void* ext_00403560(void* self, const void* src);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (copy type_info name into dst; returns dst)
+void* ext_0041CDA0(void* dst);
+// Non-lifted thiscall helpers (ecx = object); both return the object they initialise.
+extern void* ext_00521B00(void* self);
+extern void* ext_00521D00(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
+void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+[[noreturn]] void ext_006A6DD2(void* obj, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+void* ext_006A6E9E(void* inPtr, LONG vfDelta, const void* srcType, const void* targetType, BOOL isReference);
+
+// IAT slots (MSVCP80 std::string ctor from const char*, and string operator+)
+extern void* mem_00924FE4;
+extern void* mem_00924FD0;
+// RTTI type descriptors and literal used by this function.
+extern unsigned char mem_00A2E2F8;
+extern unsigned char mem_00A434B0;
+extern unsigned char mem_0092F9D4;
+extern unsigned char mem_009D47A4;
+
+using StrCtorFn   = void* (__thiscall*)(void* self, const char* s);
+using StrConcatFn = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+// @name CheckedCreateFromBase
+// @summary Dynamic-casts src to the target RTTI type; if src is null, allocates a 0xA8-byte object and runs ext_00521B00 on it; if the cast succeeds, allocates and runs ext_00521D00; if the cast fails, throws a StringExceptionWithMember built from a literal plus the type name.
+void* fn_00521D80(void* src) {
+    alignas(8) unsigned char typeName[0x20];
+    alignas(8) unsigned char str1[0x20];
+    alignas(8) unsigned char msg[0x20];
+    alignas(8) unsigned char exc[0x30];
+
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0xA8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00521B00(obj);
+    }
+
+    void* casted = ext_006A6E9E(src, 0, &mem_00A2E2F8, &mem_00A434B0, 0);
+    if (casted == nullptr) {
+        // Cast failed: build "<literal>" + typeName and throw it.
+        ext_0041CDA0(typeName);
+        // str1 = std::string(literal)
+        (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(
+            str1, reinterpret_cast<const char*>(&mem_0092F9D4));
+        // msg = str1 + typeName
+        (*reinterpret_cast<StrConcatFn*>(&mem_00924FD0))(msg, str1, typeName);
+        // exc = StringExceptionWithMember(msg)
+        ext_00403560(exc, msg);
+        ext_006A6DD2(exc, &mem_009D47A4);
+    }
+
+    void* obj = ext_006A5C62(0xA8);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00521D00(obj);
+}
+} // namespace lift_00521D80
