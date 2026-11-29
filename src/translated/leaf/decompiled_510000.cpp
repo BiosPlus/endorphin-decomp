@@ -3128,3 +3128,24 @@ void* __thiscall fn_0051C640(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0051C640
+
+// [0x0051DC90]
+namespace lift_0051DC90 {
+// @name createObjectByTypeIndex
+// @summary Looks up a type name by index in mem_00AECC44 and invokes the factory via ext_0051D940, returning nullptr for index 3.
+
+extern const char* mem_00AECC44[];
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+void* ext_0051D940(void* key, void* arg2, uint8_t throwIfNotFound);
+
+void* fn_0051DC90(uint32_t index) {
+    if (index == 3) {
+        return nullptr;
+    }
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    std::string key(mem_00AECC44[index]);
+    return ext_0051D940(&key, nullptr, 1);
+}
+} // namespace lift_0051DC90
