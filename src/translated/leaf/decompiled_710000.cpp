@@ -3160,3 +3160,23 @@ void* fn_00710220(void* self) {
     return self;
 }
 } // namespace lift_00710220
+
+// [0x00714260] sub_00714260 (34 bytes)
+namespace lift_00714260 {
+// Callee: sub_00713590 (thiscall, one stack argument, return value unused).
+void __thiscall ext_00713590(void* self, uint32_t arg);
+// Global holding a pointer-sized value (0x00B5F410) copied into the object.
+extern uint32_t mem_00AAC094;
+
+// @name Unknown::Unknown_00714260
+// @class Unknown
+// @summary Calls ext_00713590 with the incoming argument, sets the vtable pointer to 0x00996168, stores mem_00AAC094 at +0x10, and returns this.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x10 uint32_t field_0x10
+void* __thiscall fn_00714260(void* self, uint32_t arg) {
+    ext_00713590(self, arg);
+    lift_field<uint32_t>(self, 0x0) = 0x00996168u;
+    lift_field<uint32_t>(self, 0x10) = mem_00AAC094;
+    return self;
+}
+} // namespace lift_00714260
