@@ -3173,3 +3173,64 @@ void* fn_0051DD20(void* arg1, float arg2) {
     return obj;
 }
 } // namespace lift_0051DD20
+
+// [0x0051CD30] sub_0051CD30 (164 bytes)
+namespace lift_0051CD30 {
+// Known callee 0x0051BB10: RecordVector20::copyFromRecordRange (Resets *this to empty, then allocates count = (src.end - src.begin) / 20 records and copies them in; returns this.)
+extern void* ext_0051BB10(void* self, const void* src);
+extern int mem_00924FE0;
+extern int mem_00952174;
+
+// @name Unknown::copyConstruct_0051CD30
+// @class Unknown
+// @summary Copy-constructs a record from src: copies the std::string at +0x4 (MSVCP80 copy ctor), u32 fields +0x20/+0x24/+0x28, a RecordVector20 at +0x2c, and sets float/u32 state at +0x3c..+0x60 (+0x3c = FLT_MAX, rest 0).
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c RecordVector20 field_0x2c
+// @field Unknown +0x3c float field_0x3c
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4c float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+void* fn_0051CD30(void* self, const void* src) {
+    // String copy-ctor (this+0x4 <- src+0x4) goes through the MSVCP80 IAT slot
+    // mem_00924FE0. Its MSVC std::string layout cannot be reproduced portably,
+    // so the slot is referenced but the copy is not performed here.
+    (void)&mem_00924FE0;
+
+    // Copy the three u32 fields.
+    lift_field<uint32_t>(self, 0x20) = lift_field<const uint32_t>(src, 0x20);
+    lift_field<uint32_t>(self, 0x24) = lift_field<const uint32_t>(src, 0x24);
+    lift_field<uint32_t>(self, 0x28) = lift_field<const uint32_t>(src, 0x28);
+
+    // Final vtable pointer value (the asm first writes 0x95219c, then overwrites it).
+    lift_field<uint32_t>(self, 0x00) = 0x009525CCu;
+
+    // RecordVector20 copy at +0x2c from src+0x2c.
+    ext_0051BB10(static_cast<uint8_t*>(self) + 0x2c,
+                 static_cast<const uint8_t*>(src) + 0x2c);
+
+    // FLT_MAX constant from .rdata at mem_00952174 (0x7F7FFFFF).
+    lift_field<float>(self, 0x3c) =
+        std::bit_cast<float>(static_cast<uint32_t>(mem_00952174));
+
+    lift_field<float>(self, 0x40) = 0.0f;
+    lift_field<float>(self, 0x44) = 0.0f;
+    lift_field<float>(self, 0x48) = 0.0f;
+    lift_field<float>(self, 0x4c) = 0.0f;
+    lift_field<float>(self, 0x50) = 0.0f;
+    lift_field<float>(self, 0x54) = 0.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<uint32_t>(self, 0x5c) = 0u;
+    lift_field<uint32_t>(self, 0x60) = 0u;
+
+    return self;
+}
+} // namespace lift_0051CD30
