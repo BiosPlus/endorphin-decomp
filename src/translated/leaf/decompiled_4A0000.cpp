@@ -2706,3 +2706,36 @@ void fn_004A5370(void* self, const char* a1) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004A5370
+
+// [0x004A5420] sub_004A5420 (165 bytes)
+namespace lift_004A5420 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00ADE128;
+extern int mem_00ADE124;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name InsertNameIntoSortedVectorOnce
+// @summary Lazily initializes a static guard object, then inserts a copy of the given name into the sorted vector referenced by self (throws on duplicate).
+void fn_004A5420(void* self, const char* name) {
+    // One-time initialization of the static object at mem_00ADE124.
+    if (!(mem_00ADE128 & 1)) {
+        mem_00ADE128 |= 1;
+        ext_0067A670();
+        mem_00ADE124 = 0x940c6c;
+    }
+
+    // Import slots for std::string ctor/dtor; the portable std::string below replaces the calls.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string tmp(name);
+    const void* slot = &mem_00ADE124;
+    // Vector object is the pointer stored at *self.
+    ext_00475960(*reinterpret_cast<void**>(self), &tmp, &slot, true);
+    // tmp is destroyed here (end of scope).
+}
+} // namespace lift_004A5420
