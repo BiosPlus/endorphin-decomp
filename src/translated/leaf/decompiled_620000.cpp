@@ -4586,3 +4586,189 @@ bool fn_0062D010(void* self, const void* name, const uint32_t* valueRef, bool th
     return false;
 }
 } // namespace lift_0062D010
+
+// [0x00625A30] sub_00625A30 (508 bytes)
+namespace lift_00625A30 {
+// Callees (names kept from the original asm).
+// ext_00624F50: sub_00624F50 (78B). thiscall(self, node). Rotation (left, inferred from use).
+extern void ext_00624F50();
+// ext_00624C90: sub_00624C90 (82B). thiscall(self, node). Rotation (right, inferred from use).
+extern void ext_00624C90();
+// ext_00625950: allocRecord28. stdcall (callee pops 5 args); returns the new 0x1C-byte node or NULL.
+extern void ext_00625950();
+// ext_006A6DD2: IAT jump thunk to MSVCR80!_CxxThrowException(obj, throwInfo). Does not return.
+extern void ext_006A6DD2();
+// ext_00624D30: TreeIterator::decrement. Listed in the callee metadata but never called by the
+// disassembly (no rel32 to 0x00624D30 in the bytes). Referenced by address only, so no code is emitted.
+extern void ext_00624D30();
+
+// Data/IAT references used by the length_error throw path.
+extern uintptr_t mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor: thiscall(this, src)
+extern uintptr_t mem_00924FE0;  // MSVCP80 basic_string copy ctor: thiscall(this, src)
+extern uintptr_t mem_009251C4;  // MSVCR80 exception::exception() ctor: thiscall(this)
+extern uintptr_t mem_0092C530;  // .rdata "map/set<T> too long"
+extern uintptr_t mem_00928ECC;  // logic_error vtable (set before the string member is built)
+extern uintptr_t mem_00928ED8;  // length_error vtable (final)
+extern uintptr_t mem_009CDF20;  // ThrowInfo for the thrown length_error
+
+// std::_Tree (MSVC8) layout: +0x04 _Myhead (header node), +0x08 _Mysize.
+constexpr ptrdiff_t kTreeHead = 0x04;
+constexpr ptrdiff_t kTreeSize = 0x08;
+
+// Tree node (0x1C bytes): +0x00 left, +0x04 parent, +0x08 right, +0x18 color, +0x19 isnil.
+// Header node: parent = root, left = leftmost, right = rightmost.
+constexpr ptrdiff_t kNodeLeft = 0x00;
+constexpr ptrdiff_t kNodeParent = 0x04;
+constexpr ptrdiff_t kNodeRight = 0x08;
+constexpr ptrdiff_t kNodeColor = 0x18;
+constexpr ptrdiff_t kNodeIsNil = 0x19;
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+
+constexpr uint32_t kMaxTreeSize = 0x15555554u;
+constexpr size_t kStdStringSize = 0x1C;
+constexpr size_t kLogicErrorSize = 0x28;     // std::exception (0x0C) + embedded std::string (0x1C)
+constexpr size_t kLogicErrorStrOffset = 0x0C;
+
+// Pointer as the 32-bit DWORD the original code pushed.
+inline uint32_t dword_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name std::_Tree::_Insert_at
+// @class std::_Tree
+// @summary Links a new node (from allocRecord28) at `where` as left or right child (or as the sole root if `where` is the header), bumps _Mysize, rebalances the red-black tree, and writes the iterator {tree, node} through the hidden return pointer.
+// @field std::_Tree +0x04 void* _Myhead
+// @field std::_Tree +0x08 uint32_t _Mysize
+void* fn_00625A30(void* self, void* outIter, bool addLeft, void* where, const uint32_t* src) {
+    auto rotateLeft = reinterpret_cast<void (__thiscall*)(void*, void*)>(ext_00624F50);
+    auto rotateRight = reinterpret_cast<void (__thiscall*)(void*, void*)>(ext_00624C90);
+    (void)&ext_00624D30;  // metadata-only reference; the asm never calls 0x00624D30
+
+    // if (_Mysize >= 0x15555554) throw length_error("map/set<T> too long");
+    // The SEH frame and try-level bookkeeping are omitted. The temporary string
+    // is not destroyed here (its destructor lives in the unwind funclet).
+    if (lift_field<uint32_t>(self, kTreeSize) >= kMaxTreeSize) {
+        alignas(8) unsigned char msg[kStdStringSize];
+        auto strFromCStr = reinterpret_cast<void (__thiscall*)(void*, const char*)>(mem_00924FE4);
+        strFromCStr(msg, reinterpret_cast<const char*>(&mem_0092C530));
+
+        alignas(8) unsigned char exc[kLogicErrorSize];
+        auto excDefaultCtor = reinterpret_cast<void (__thiscall*)(void*)>(mem_009251C4);
+        excDefaultCtor(exc);
+        lift_field<uint32_t>(exc, 0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00928ECC));
+        auto strCopyCtor = reinterpret_cast<void (__thiscall*)(void*, const void*)>(mem_00924FE0);
+        strCopyCtor(exc + kLogicErrorStrOffset, msg);
+        lift_field<uint32_t>(exc, 0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00928ED8));
+
+        auto throwFn = reinterpret_cast<void (*)(void*, const void*)>(ext_006A6DD2);
+        throwFn(exc, reinterpret_cast<const void*>(&mem_009CDF20));
+        return nullptr;  // not reached: CxxThrowException does not return
+    }
+
+    // newNode = allocRecord28(head, where, head, src, 0)  (stdcall; callee pops args)
+    auto allocRecord = reinterpret_cast<void* (__stdcall*)(uint32_t, uint32_t, uint32_t, const uint32_t*, uint8_t)>(ext_00625950);
+    void* newNode = allocRecord(dword_of(lift_field<void*>(self, kTreeHead)),
+                                dword_of(where),
+                                dword_of(lift_field<void*>(self, kTreeHead)),
+                                src, 0);
+    lift_field<uint32_t>(self, kTreeSize) += 1;
+
+    // Link the new node into the tree.
+    void* head = lift_field<void*>(self, kTreeHead);
+    if (where == head) {
+        // Empty tree: header points to the new node as root, leftmost and rightmost.
+        lift_field<void*>(head, kNodeParent) = newNode;
+        lift_field<void*>(head, kNodeLeft) = newNode;
+        lift_field<void*>(head, kNodeRight) = newNode;
+    } else if (addLeft) {
+        lift_field<void*>(where, kNodeLeft) = newNode;
+        if (where == lift_field<void*>(head, kNodeLeft)) {
+            lift_field<void*>(head, kNodeLeft) = newNode;
+        }
+    } else {
+        lift_field<void*>(where, kNodeRight) = newNode;
+        if (where == lift_field<void*>(head, kNodeRight)) {
+            lift_field<void*>(head, kNodeRight) = newNode;
+        }
+    }
+
+    // Red-black fixup while the parent of z is red.
+    void* z = newNode;
+    while (lift_field<uint8_t>(lift_field<void*>(z, kNodeParent), kNodeColor) == kRed) {
+        void* p = lift_field<void*>(z, kNodeParent);
+        void* g = lift_field<void*>(p, kNodeParent);
+
+        if (p == lift_field<void*>(g, kNodeLeft)) {
+            void* u = lift_field<void*>(g, kNodeRight);
+            if (lift_field<uint8_t>(u, kNodeColor) == kRed) {
+                // Uncle red: recolor and move up.
+                lift_field<uint8_t>(p, kNodeColor) = kBlack;
+                lift_field<uint8_t>(u, kNodeColor) = kBlack;
+                lift_field<uint8_t>(g, kNodeColor) = kRed;
+                z = g;
+            } else {
+                // Uncle black: rotate on the inner child, then rotate the grandparent.
+                if (z == lift_field<void*>(p, kNodeRight)) {
+                    z = p;
+                    rotateLeft(self, z);
+                }
+                void* zp = lift_field<void*>(z, kNodeParent);
+                lift_field<uint8_t>(zp, kNodeColor) = kBlack;
+                void* gp = lift_field<void*>(zp, kNodeParent);
+                lift_field<uint8_t>(gp, kNodeColor) = kRed;
+                rotateRight(self, gp);
+            }
+        } else {
+            void* u = lift_field<void*>(g, kNodeLeft);
+            if (lift_field<uint8_t>(u, kNodeColor) == kRed) {
+                // Uncle red: recolor and move up.
+                lift_field<uint8_t>(p, kNodeColor) = kBlack;
+                lift_field<uint8_t>(u, kNodeColor) = kBlack;
+                lift_field<uint8_t>(g, kNodeColor) = kRed;
+                z = g;
+            } else {
+                // Uncle black: rotate on the inner child, then rotate the grandparent
+                // (left rotation done inline in the original).
+                if (z == lift_field<void*>(p, kNodeLeft)) {
+                    z = p;
+                    rotateRight(self, z);
+                }
+                void* zp = lift_field<void*>(z, kNodeParent);
+                lift_field<uint8_t>(zp, kNodeColor) = kBlack;
+                void* gg = lift_field<void*>(zp, kNodeParent);
+                lift_field<uint8_t>(gg, kNodeColor) = kRed;
+
+                void* x = lift_field<void*>(gg, kNodeRight);
+                void* xl = lift_field<void*>(x, kNodeLeft);
+                lift_field<void*>(gg, kNodeRight) = xl;
+                if (lift_field<uint8_t>(xl, kNodeIsNil) == 0) {
+                    lift_field<void*>(xl, kNodeParent) = gg;
+                }
+                lift_field<void*>(x, kNodeParent) = lift_field<void*>(gg, kNodeParent);
+
+                void* h = lift_field<void*>(self, kTreeHead);
+                if (gg == lift_field<void*>(h, kNodeParent)) {
+                    lift_field<void*>(h, kNodeParent) = x;  // x becomes root
+                } else {
+                    void* ggp = lift_field<void*>(gg, kNodeParent);
+                    if (gg == lift_field<void*>(ggp, kNodeLeft)) {
+                        lift_field<void*>(ggp, kNodeLeft) = x;
+                    } else {
+                        lift_field<void*>(ggp, kNodeRight) = x;
+                    }
+                }
+                lift_field<void*>(x, kNodeLeft) = gg;
+                lift_field<void*>(gg, kNodeParent) = x;
+            }
+        }
+    }
+
+    // Root is black; return iterator {tree, node} through the hidden pointer.
+    void* root = lift_field<void*>(lift_field<void*>(self, kTreeHead), kNodeParent);
+    lift_field<uint8_t>(root, kNodeColor) = kBlack;
+    lift_field<void*>(outIter, 0) = self;
+    lift_field<void*>(outIter, 4) = newNode;
+    return outIter;
+}
+} // namespace lift_00625A30
