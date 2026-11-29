@@ -4397,3 +4397,55 @@ void __cdecl fn_005CE450(void* arg0) {
     ext_004BE400(&local_out, mem_00965A64, &mem_00B445A0);
 }
 } // namespace lift_005CE450
+
+// [0x005C2A80] sub_005C2A80 (165 bytes)
+namespace lift_005C2A80 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall; one stack argument, stored into self[0]).
+extern void __thiscall ext_0067A670(uint32_t self, uint32_t value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall, 3 stack args; returns bool).
+extern uint8_t __thiscall ext_00475960(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3);
+
+// One-time initialization guard word and the static object at 0x00B43DB4.
+extern uint32_t mem_00B43DB8;
+extern uint32_t mem_00B43DB4;
+// MSVCP80 std::basic_string<char> ctor (from c-string) and dtor import slots.
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+namespace {
+inline uint32_t lift_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+} // namespace
+
+// @name Unknown::insertNameUniqueOnce
+// @class Unknown
+// @summary Lazily runs the one-time static init (guard bit 0 of 0xB43DB8, then stores vtable 0x961F44 into 0xB43DB4), builds a std::string from the C-string argument, inserts it into the sorted vector at self->field_0x00 with the throw-on-duplicate flag set, and destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_005C2A80(void* self, uint32_t name) {
+    using str_ctor_fn = void(__thiscall*)(uint32_t, const char*);
+    using str_dtor_fn = void(__thiscall*)(uint32_t);
+
+    if ((mem_00B43DB8 & 1u) == 0u) {
+        mem_00B43DB8 |= 1u;
+        // Original pushes no argument here; the callee's stored value is overwritten by the vtable store below.
+        ext_0067A670(0x00B43DB4u, 0u);
+        mem_00B43DB4 = 0x00961F44u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from the C-string argument.
+    uint8_t str_buf[0x1C];
+    uint32_t str_ptr = lift_addr(str_buf);
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(name)));
+
+    // The original passes a pointer to a stack slot holding the static object's address (0x00B43DB4).
+    uint32_t static_obj_addr = 0x00B43DB4u;
+    uint32_t static_obj_slot = lift_addr(&static_obj_addr);
+
+    uint32_t vec = lift_field<uint32_t>(self, 0x00);
+    ext_00475960(vec, str_ptr, static_obj_slot, 1u);
+
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
+}
+} // namespace lift_005C2A80
