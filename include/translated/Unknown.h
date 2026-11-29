@@ -2393,8 +2393,10 @@ struct Unknown_Fields {
     // +0x420 void*                    field_0x420  (evidence: 0x00553760)
     // +0x428 void*                    field_0x428  (evidence: 0x0040B860, 0x0040B880)
     // +0x444 HWND                     field_0x444  (evidence: 0x00424600)
-    // +0x448 uint8_t*                 field_0x448  (evidence: 0x004D41C0)
-    // +0x44C uint8_t*                 field_0x44c  (evidence: 0x004D41C0)
+    // +0x448 void*                    entriesBegin  (evidence: 0x004D8C30) // CONFLICT: multiple definitions at +0x448
+    // +0x448 uint8_t*                 field_0x448  (evidence: 0x004D41C0) // CONFLICT: multiple definitions at +0x448
+    // +0x44C void*                    entriesEnd  (evidence: 0x004D8C30) // CONFLICT: multiple definitions at +0x44C
+    // +0x44C uint8_t*                 field_0x44c  (evidence: 0x004D41C0) // CONFLICT: multiple definitions at +0x44C
     // +0x458 std::string              field_0x458  (evidence: 0x00441C10, 0x0044CCF0) // CONFLICT: multiple definitions at +0x458
     // +0x458 uint8_t*                 field_0x458  (evidence: 0x004D4230) // CONFLICT: multiple definitions at +0x458
     // +0x45C uint8_t*                 field_0x45c  (evidence: 0x004D4230)
