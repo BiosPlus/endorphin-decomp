@@ -5806,3 +5806,43 @@ void* fn_0062CAE0(void* self) {
     return self;
 }
 } // namespace lift_0062CAE0
+
+// [0x00628E60] sub_00628E60 (114 bytes)
+namespace lift_00628E60 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x00627790: sub_00627790 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_00627790();
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUnique_00628E60
+// @class Unknown
+// @summary Fetches a static object pointer via sub_00627790, builds a temporary std::string from the stack argument, inserts it uniquely into the vector at *self (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_00628E60(void* self, const char* a1) {
+    using StringCtorFn = void (*)(void* obj, const char* s);
+    using StringDtorFn = void (*)(void* obj);
+
+    // Static object pointer; its address is passed as a2 to the insert.
+    void* staticObj = ext_00627790();
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from a1.
+    alignas(8) unsigned char tmp[0x1C] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(tmp, a1);
+
+    // Destroys the temporary on scope exit (stands in for the SEH-frame unwind).
+    struct TmpDtor {
+        unsigned char* p;
+        ~TmpDtor() {
+            auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+            dtor(p);
+        }
+    } tmpGuard{tmp};
+
+    // Vector at *self; the insert throws on duplicate (a3 = true).
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &staticObj, true);
+}
+} // namespace lift_00628E60
