@@ -4193,3 +4193,31 @@ void* __thiscall fn_0071AF90(void* self, void* out) {
     return out;
 }
 } // namespace lift_0071AF90
+
+// [0x00716070]
+namespace lift_00716070 {
+// @name sub_00716070
+// @summary Constructs a 24-byte object from fields at +0x60..+0x74 and forwards it to ext_006D2390.
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern void* __thiscall fn_00716070(void* self, void* out) {
+    uint32_t temp[6];
+    ext_006D2370(temp);
+    for (int i = 0; i < 6; ++i) {
+        temp[i] = lift_field<uint32_t>(self, 0x60 + i * 4);
+    }
+    ext_006D2390(out, temp);
+    ext_006D80A0(temp);
+    return out;
+}
+} // namespace lift_00716070
