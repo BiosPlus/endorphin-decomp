@@ -2112,3 +2112,62 @@ void fn_005DFEE0(void* self) {
     lift_field<uint32_t>(self, 0x08) = 0u;
 }
 } // namespace lift_005DFEE0
+
+// [0x005D9E00] sub_005D9E00 (158 bytes)
+namespace lift_005D9E00 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 and returns that result.)
+extern void* __thiscall ext_00493EE0(void* ecx);
+// Known callee 0x005D1430: sub_005D1430 (33B; thiscall, stack args: float a1, DWORD a2)
+extern void __thiscall ext_005D1430(void* self, float a1, uint32_t a2);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void __thiscall ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field.)
+extern void __thiscall ext_0065C650(void* self);
+// Known callee 0x006619D0: Unknown::copyFieldsFrom (thiscall: ECX = self, stack = src; copy-assigns three DWORDs and sets flag byte +0x00 to 1.)
+extern void* __thiscall ext_006619D0(void* self, const void* src);
+
+extern int mem_00B40644;
+extern int mem_00B40640;
+
+// @name Unknown::updateIfEnabled_005D9E00
+// @class Unknown
+// @summary If the flag byte at +0x1F1 is clear, locks the object obtained from the global owner (ext_00594000 +0x258 virtual slot 0x1D8), copies globals into it, calls ext_005D1430 with a1, then calls ext_00493EE0 and unlocks.
+// @field Unknown +0x1F1 uint8_t disabledFlag
+void fn_005D9E00(void* self, float a1) {
+    // SEH frame setup/teardown (fs:[0] push/pop and state slot) is omitted: it is exception bookkeeping, not program logic.
+
+    // Early out when the disabled flag is set (jne 0x5d9e8c).
+    if (lift_field<uint8_t>(self, 0x1F1) != 0) {
+        return;
+    }
+
+    // Owner object from the global accessor; the field at +0x258 holds an object pointer.
+    uintptr_t owner = static_cast<uint32_t>(ext_00594000());
+    unsigned char* ownerBytes = reinterpret_cast<unsigned char*>(owner);
+    void** slot = reinterpret_cast<void**>(ownerBytes + 0x258);   // esi
+    void* obj = *slot;                                            // ecx
+
+    // Virtual call: vtable slot at +0x1D8 with this = obj.
+    void* vt = *reinterpret_cast<void**>(obj);
+    auto vfn = *reinterpret_cast<void* (__thiscall**)(void*)>(
+        reinterpret_cast<unsigned char*>(vt) + 0x1D8);
+    void* lockObj = vfn(obj);                                     // edi
+
+    ext_0065C640(lockObj);
+
+    // copyFieldsFrom(self = *mem_00B40640, src = *mem_00B40644).
+    uint32_t globalSrc = lift_field<uint32_t>(&mem_00B40644, 0);
+    uint32_t globalSelf = lift_field<uint32_t>(&mem_00B40640, 0);
+    (void)ext_006619D0(reinterpret_cast<void*>(static_cast<uintptr_t>(globalSelf)),
+                       reinterpret_cast<const void*>(static_cast<uintptr_t>(globalSrc)));
+
+    // The original passes the ECX value left after the copy call (loaded as *mem_00B40640) as the second argument.
+    ext_005D1430(self, a1, globalSelf);
+
+    (void)ext_00493EE0(slot);
+
+    ext_0065C650(lockObj);
+}
+} // namespace lift_005D9E00

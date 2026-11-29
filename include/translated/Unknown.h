@@ -2418,6 +2418,7 @@ struct Unknown_Fields {
     // +0x1EC void* field_0x1ec (object pointer; vtable slot 15 = +0x3c takes a float)  (evidence: 0x0041B9E0) // CONFLICT: multiple definitions at +0x1EC
     // +0x1F0 uint32_t                 field_0x1F0  (evidence: 0x006C0580) // CONFLICT: multiple definitions at +0x1F0
     // +0x1F0 uint8_t                  field_0x1F0  (evidence: 0x007152D0) // CONFLICT: multiple definitions at +0x1F0
+    // +0x1F1 uint8_t                  disabledFlag  (evidence: 0x005D9E00) // CONFLICT: multiple definitions at +0x1F1
     // +0x1F1 uint8_t                  field_0x1F1  (evidence: 0x005CFEC0, 0x005D0350) // CONFLICT: multiple definitions at +0x1F1
     // +0x1F1 uint8_t                  field_0x1f1  (evidence: 0x005D0110, 0x005D0240, 0x005D1020, 0x005D1200) // CONFLICT: multiple definitions at +0x1F1
     // +0x1F1 uint8_t                  flag1f1  (evidence: 0x005D0760, 0x005D9EA0, 0x005DD310) // CONFLICT: multiple definitions at +0x1F1
