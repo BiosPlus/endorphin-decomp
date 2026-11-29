@@ -3762,3 +3762,40 @@ void __thiscall fn_0070D8A0(void* self, DWORD arg) {
     }
 }
 } // namespace lift_0070D8A0
+
+// [0x00700B60] sub_00700B60 (74 bytes)
+namespace lift_00700B60 {
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern void* ext_006DC460(void* self);
+// Callee 0x006C9510 (sub_006C9510, 15B): takes this, a float, and a pointer-sized argument; returns an object pointer.
+extern void* ext_006C9510(void* self, float value, void* extra);
+// Callee 0x006CD330 (sub_006CD330, 32B): takes this only.
+extern void ext_006CD330(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern void* ext_00708000(void* self, const char* name);
+// String literal at 0x00AA8D0C passed as the lookup name.
+extern char mem_00AA8D0C;
+
+// @name Unknown::ForwardValueToNamedChild
+// @class Unknown
+// @summary If field +0x04 is set, forwards the value through it; then invokes the double-taking virtual method (slot +0x80) of the child named "mem_00AA8D0C" under field +0x0C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void fn_00700B60(void* self, double value) {
+    void* first = lift_field<void*>(self, 0x04);
+    if (first != nullptr) {
+        void* r = ext_006DC460(first);
+        void* p = ext_006C9510(r, static_cast<float>(value), first);
+        ext_006CD330(p);
+    }
+
+    void* child = ext_00708000(lift_field<void*>(self, 0x0C),
+                               reinterpret_cast<const char*>(&mem_00AA8D0C));
+
+    // Virtual call through vtable slot at byte offset 0x80, taking a double.
+    using VirtualFn = void (*)(void*, double);
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(child);
+    VirtualFn fn = *reinterpret_cast<VirtualFn*>(vtable + 0x80);
+    fn(child, value);
+}
+} // namespace lift_00700B60
