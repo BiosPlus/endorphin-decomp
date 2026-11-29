@@ -60,6 +60,7 @@ extern void fn_0043CB80(uint32_t arg1, uint32_t arg2) {
     ext_006A5EA8();
 }
 } // namespace lift_0043CB80
+#include <utility>
 
 // [0x00434E30] sub_00434E30 (11 bytes)
 namespace lift_00434E30 {
@@ -6302,3 +6303,286 @@ extern void* fn_00436C60(void) {
     return reinterpret_cast<MethodB>(vtB[0x54 / sizeof(void*)])(objB);
 }
 } // namespace lift_00436C60
+
+// [0x00434AF0] sub_00434AF0 (335 bytes)
+namespace lift_00434AF0 {
+// @name sub_00434AF0
+// @summary Auto-lifted identical-shape clone of 0x0062D390 (CreateFromCastOrThrow).
+namespace lift_0062D390 {
+// StringExceptionWithMember::ctor: thiscall(ecx=self, src) -> self
+extern void* ext_00403560(void* self, const void* src);
+// sub_0060E820: fills dst, returns pointer to the resulting object
+extern void* ext_00430F30(void* dst);
+// sub_0062CEA0: thiscall(ecx=this, arg)
+extern void* ext_00403040(void* self, void* arg);
+// Unknown::initFloatsAndVtable: thiscall(ecx=this_ptr) -> eax
+extern void* ext_00401F10(void* this_ptr);
+// IAT thunk: MFC80!ord_762 (allocator, cdecl)
+extern void* ext_006A5C62(size_t size);
+// IAT thunk: MSVCR80!_CxxThrowException (cdecl)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// IAT thunk: MSVCR80!__RTDynamicCast (cdecl, 5 args)
+extern void* ext_006A6E9E(void* input, int32_t vf_delta, const void* src_type,
+                              const void* target_type, int32_t is_reference);
+// IAT slots: MSVCP80 std::string ctor from const char* (thiscall) and operator+ (cdecl)
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+// @name CreateFromCastOrThrow
+// @summary Allocates a 0x50-byte object: if arg is null it is initialized via initFloatsAndVtable, otherwise arg is dynamic-cast to the target RTTI type and the object is initialized from it; if the cast fails, throws a StringException built from a literal plus a type name.
+void* fn_00434AF0(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x474);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00401F10(obj);
+    }
+
+    const uint32_t src_type_addr = 0xA2E24C;
+    const uint32_t target_type_addr = 0xA2E238;
+    void* casted = ext_006A6E9E(
+        arg, 0,
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(src_type_addr)),
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(target_type_addr)),
+        0);
+
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x474);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00403040(obj, casted);
+    }
+
+    // Cast failed: build "<literal> + <type name>" and throw it wrapped in an exception object.
+    uint8_t type_name_buf[0x20];
+    void* type_name = ext_00430F30(type_name_buf);
+
+    uint8_t literal_str[0x18];
+    uint8_t message_str[0x18];
+    uint8_t exc_obj[0x24];
+
+    using str_ctor_pchar_fn = void* (__thiscall*)(void* self, const char* text);
+    using str_concat_fn = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+    reinterpret_cast<str_ctor_pchar_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        literal_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F9D4)));
+    reinterpret_cast<str_concat_fn>(static_cast<uintptr_t>(mem_00924FD0))(
+        message_str, literal_str, type_name);
+
+    ext_00403560(exc_obj, message_str);
+    ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4)));
+
+    // Not reached: _CxxThrowException does not return.
+    return nullptr;
+}
+} // namespace lift_0062D390
+} // namespace lift_00434AF0
+
+// [0x004354A0] sub_004354A0 (281 bytes)
+namespace lift_004354A0 {
+// @name sub_004354A0
+// @summary Auto-lifted identical-shape clone of 0x00435380 (resetChildAndSyncDefaultFlags).
+namespace lift_00435380 {
+extern void __thiscall ext_00433B70(void* self, int32_t stackArg);
+extern uint32_t __thiscall ext_0044B730(void* self);
+extern uint8_t __thiscall ext_0044B760(void* self);
+extern void* __cdecl ext_00465B30(void);
+extern void __thiscall ext_00469410(void* self, uint32_t index);
+extern uint8_t __thiscall ext_004694E0(void* self, uint32_t index);
+
+// @name resetChildAndSyncDefaultFlags
+// @summary Releases child at +0x100 if active, then ensures global bit flags 0, 1, 5 are set and 2, 4, 12 are cleared, forwarding updates to self.
+// @field Unknown +0x100 void* field_0x100
+extern void __thiscall fn_004354A0(void* self) {
+    void* child = lift_field<void*>(self, 0x100);
+    if (child != nullptr && ext_0044B760(child) != 0) {
+        ext_0044B730(lift_field<void*>(self, 0x100));
+    }
+
+    if (ext_004694E0(ext_00465B30(), 0) == 0) {
+        ext_00469410(ext_00465B30(), 0);
+        ext_00433B70(self, 0);
+    }
+    if (ext_004694E0(ext_00465B30(), 4) == 0) {
+        ext_00469410(ext_00465B30(), 4);
+        ext_00433B70(self, 4);
+    }
+    if (ext_004694E0(ext_00465B30(), 12) == 0) {
+        ext_00469410(ext_00465B30(), 12);
+        ext_00433B70(self, 12);
+    }
+    if (ext_004694E0(ext_00465B30(), 1) != 0) {
+        ext_00469410(ext_00465B30(), 1);
+        ext_00433B70(self, 1);
+    }
+    if (ext_004694E0(ext_00465B30(), 2) != 0) {
+        ext_00469410(ext_00465B30(), 2);
+        ext_00433B70(self, 2);
+    }
+    if (ext_004694E0(ext_00465B30(), 0x5) != 0) {
+        ext_00469410(ext_00465B30(), 0x5);
+        ext_00433B70(self, 0x5);
+    }
+}
+} // namespace lift_00435380
+} // namespace lift_004354A0
+
+// [0x004355C0] sub_004355C0 (281 bytes)
+namespace lift_004355C0 {
+// @name sub_004355C0
+// @summary Auto-lifted identical-shape clone of 0x00435380 (resetChildAndSyncDefaultFlags).
+namespace lift_00435380 {
+extern void __thiscall ext_00433B70(void* self, int32_t stackArg);
+extern uint32_t __thiscall ext_0044B730(void* self);
+extern uint8_t __thiscall ext_0044B760(void* self);
+extern void* __cdecl ext_00465B30(void);
+extern void __thiscall ext_00469410(void* self, uint32_t index);
+extern uint8_t __thiscall ext_004694E0(void* self, uint32_t index);
+
+// @name resetChildAndSyncDefaultFlags
+// @summary Releases child at +0x100 if active, then ensures global bit flags 0, 1, 5 are set and 2, 4, 12 are cleared, forwarding updates to self.
+// @field Unknown +0x100 void* field_0x100
+extern void __thiscall fn_004355C0(void* self) {
+    void* child = lift_field<void*>(self, 0x100);
+    if (child != nullptr && ext_0044B760(child) != 1) {
+        ext_0044B730(lift_field<void*>(self, 0x100));
+    }
+
+    if (ext_004694E0(ext_00465B30(), 1) == 1) {
+        ext_00469410(ext_00465B30(), 1);
+        ext_00433B70(self, 1);
+    }
+    if (ext_004694E0(ext_00465B30(), 4) == 1) {
+        ext_00469410(ext_00465B30(), 4);
+        ext_00433B70(self, 4);
+    }
+    if (ext_004694E0(ext_00465B30(), 12) == 1) {
+        ext_00469410(ext_00465B30(), 12);
+        ext_00433B70(self, 12);
+    }
+    if (ext_004694E0(ext_00465B30(), 0) != 1) {
+        ext_00469410(ext_00465B30(), 0);
+        ext_00433B70(self, 0);
+    }
+    if (ext_004694E0(ext_00465B30(), 2) != 1) {
+        ext_00469410(ext_00465B30(), 2);
+        ext_00433B70(self, 2);
+    }
+    if (ext_004694E0(ext_00465B30(), 0x5) != 1) {
+        ext_00469410(ext_00465B30(), 0x5);
+        ext_00433B70(self, 0x5);
+    }
+}
+} // namespace lift_00435380
+} // namespace lift_004355C0
+
+// [0x004356E0] sub_004356E0 (281 bytes)
+namespace lift_004356E0 {
+// @name sub_004356E0
+// @summary Auto-lifted identical-shape clone of 0x00435380 (resetChildAndSyncDefaultFlags).
+namespace lift_00435380 {
+extern void __thiscall ext_00433B70(void* self, int32_t stackArg);
+extern uint32_t __thiscall ext_0044B730(void* self);
+extern uint8_t __thiscall ext_0044B760(void* self);
+extern void* __cdecl ext_00465B30(void);
+extern void __thiscall ext_00469410(void* self, uint32_t index);
+extern uint8_t __thiscall ext_004694E0(void* self, uint32_t index);
+
+// @name resetChildAndSyncDefaultFlags
+// @summary Releases child at +0x100 if active, then ensures global bit flags 0, 1, 5 are set and 2, 4, 12 are cleared, forwarding updates to self.
+// @field Unknown +0x100 void* field_0x100
+extern void __thiscall fn_004356E0(void* self) {
+    void* child = lift_field<void*>(self, 0x100);
+    if (child != nullptr && ext_0044B760(child) != 2) {
+        ext_0044B730(lift_field<void*>(self, 0x100));
+    }
+
+    if (ext_004694E0(ext_00465B30(), 2) == 2) {
+        ext_00469410(ext_00465B30(), 2);
+        ext_00433B70(self, 2);
+    }
+    if (ext_004694E0(ext_00465B30(), 4) == 2) {
+        ext_00469410(ext_00465B30(), 4);
+        ext_00433B70(self, 4);
+    }
+    if (ext_004694E0(ext_00465B30(), 12) == 2) {
+        ext_00469410(ext_00465B30(), 12);
+        ext_00433B70(self, 12);
+    }
+    if (ext_004694E0(ext_00465B30(), 0) != 2) {
+        ext_00469410(ext_00465B30(), 0);
+        ext_00433B70(self, 0);
+    }
+    if (ext_004694E0(ext_00465B30(), 1) != 2) {
+        ext_00469410(ext_00465B30(), 1);
+        ext_00433B70(self, 1);
+    }
+    if (ext_004694E0(ext_00465B30(), 0x5) != 2) {
+        ext_00469410(ext_00465B30(), 0x5);
+        ext_00433B70(self, 0x5);
+    }
+}
+} // namespace lift_00435380
+} // namespace lift_004356E0
+
+// [0x00436AF0] sub_00436AF0 (39 bytes)
+namespace lift_00436AF0 {
+// @name sub_00436AF0
+// @summary Auto-lifted identical-shape clone of 0x00436C60 (sub_00436C60).
+namespace lift_00436C60 {
+// @name sub_00436C60
+// @summary Calls sub_00436070, calls sub_00465B40 twice, invokes vtable slot 0x8c on the first object, then tail-dispatches vtable slot 0x54 on the second object.
+// @class (none)
+
+extern void ext_00436070(void);
+extern void* ext_00465B40(void);
+
+extern void* fn_00436AF0(void) {
+    ext_00436070();
+
+    // First object: call vtable[0x8c] (thiscall, this = obj)
+    void* objA = ext_00465B40();
+    void** vtA = *reinterpret_cast<void***>(objA);
+    using MethodA = void* (*)(void*);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+
+    // Second object: tail-dispatch vtable[0x54] (this = obj)
+    void* objB = ext_00465B40();
+    void** vtB = *reinterpret_cast<void***>(objB);
+    using MethodB = void* (*)(void*);
+    return reinterpret_cast<MethodB>(vtB[0x90 / sizeof(void*)])(objB);
+}
+} // namespace lift_00436C60
+} // namespace lift_00436AF0
+
+// [0x00436C90] sub_00436C90 (36 bytes)
+namespace lift_00436C90 {
+// @name sub_00436C90
+// @summary Auto-lifted identical-shape clone of 0x00436C60 (sub_00436C60).
+namespace lift_00436C60 {
+// @name sub_00436C60
+// @summary Calls sub_00436070, calls sub_00465B40 twice, invokes vtable slot 0x8c on the first object, then tail-dispatches vtable slot 0x54 on the second object.
+// @class (none)
+
+extern void ext_00436070(void);
+extern void* ext_00465B40(void);
+
+extern void* fn_00436C90(void) {
+    ext_00436070();
+
+    // First object: call vtable[0x8c] (thiscall, this = obj)
+    void* objA = ext_00465B40();
+    void** vtA = *reinterpret_cast<void***>(objA);
+    using MethodA = void* (*)(void*);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+
+    // Second object: tail-dispatch vtable[0x54] (this = obj)
+    void* objB = ext_00465B40();
+    void** vtB = *reinterpret_cast<void***>(objB);
+    using MethodB = void* (*)(void*);
+    return reinterpret_cast<MethodB>(vtB[0x50 / sizeof(void*)])(objB);
+}
+} // namespace lift_00436C60
+} // namespace lift_00436C90

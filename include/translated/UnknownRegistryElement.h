@@ -8,6 +8,6 @@
 // Recovered field layout for UnknownRegistryElement:
 namespace lifted_layout {
 struct UnknownRegistryElement_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x004CDF40)
+    // +0x0   void*                    field_0x00  (evidence: 0x004CDF40, 0x006993A0)
 };
 } // namespace lifted_layout

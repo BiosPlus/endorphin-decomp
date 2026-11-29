@@ -100,6 +100,7 @@ uint8_t* CopyBytesRange(const uint8_t* first, const uint8_t* last, uint8_t* dst)
 }
 } // namespace lift_006989B0
 #include <stdexcept>
+#include <utility>
 
 // [0x00698A40]
 namespace lift_00698A40 {
@@ -2158,3 +2159,145 @@ void fn_0069EC30(void* self, const void* value) {
     ext_0069EB70(self, &value_slot, end, value);
 }
 } // namespace lift_0069EC30
+
+// [0x00692C40] sub_00692C40 (329 bytes)
+namespace lift_00692C40 {
+// @name sub_00692C40
+// @summary Auto-lifted identical-shape clone of 0x0062D390 (CreateFromCastOrThrow).
+namespace lift_0062D390 {
+// StringExceptionWithMember::ctor: thiscall(ecx=self, src) -> self
+extern void* ext_00403560(void* self, const void* src);
+// sub_0060E820: fills dst, returns pointer to the resulting object
+extern void* ext_0041CDA0(void* dst);
+// sub_0062CEA0: thiscall(ecx=this, arg)
+extern void* ext_004C2290(void* self, void* arg);
+// Unknown::initFloatsAndVtable: thiscall(ecx=this_ptr) -> eax
+extern void* ext_00692B50(void* this_ptr);
+// IAT thunk: MFC80!ord_762 (allocator, cdecl)
+extern void* ext_006A5C62(size_t size);
+// IAT thunk: MSVCR80!_CxxThrowException (cdecl)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// IAT thunk: MSVCR80!__RTDynamicCast (cdecl, 5 args)
+extern void* ext_006A6E9E(void* input, int32_t vf_delta, const void* src_type,
+                              const void* target_type, int32_t is_reference);
+// IAT slots: MSVCP80 std::string ctor from const char* (thiscall) and operator+ (cdecl)
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+// @name CreateFromCastOrThrow
+// @summary Allocates a 0x50-byte object: if arg is null it is initialized via initFloatsAndVtable, otherwise arg is dynamic-cast to the target RTTI type and the object is initialized from it; if the cast fails, throws a StringException built from a literal plus a type name.
+void* fn_00692C40(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x18);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00692B50(obj);
+    }
+
+    const uint32_t src_type_addr = 0xA2E2F8;
+    const uint32_t target_type_addr = 0xA398D0;
+    void* casted = ext_006A6E9E(
+        arg, 0,
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(src_type_addr)),
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(target_type_addr)),
+        0);
+
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x18);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_004C2290(obj, casted);
+    }
+
+    // Cast failed: build "<literal> + <type name>" and throw it wrapped in an exception object.
+    uint8_t type_name_buf[0x20];
+    void* type_name = ext_0041CDA0(type_name_buf);
+
+    uint8_t literal_str[0x18];
+    uint8_t message_str[0x18];
+    uint8_t exc_obj[0x24];
+
+    using str_ctor_pchar_fn = void* (__thiscall*)(void* self, const char* text);
+    using str_concat_fn = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+    reinterpret_cast<str_ctor_pchar_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        literal_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F9D4)));
+    reinterpret_cast<str_concat_fn>(static_cast<uintptr_t>(mem_00924FD0))(
+        message_str, literal_str, type_name);
+
+    ext_00403560(exc_obj, message_str);
+    ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4)));
+
+    // Not reached: _CxxThrowException does not return.
+    return nullptr;
+}
+} // namespace lift_0062D390
+} // namespace lift_00692C40
+
+// [0x006993A0] sub_006993A0 (246 bytes)
+namespace lift_006993A0 {
+// @name sub_006993A0
+// @summary Auto-lifted identical-shape clone of 0x004CDF40 (dispatchKeyedOrThrow_004CDF40).
+namespace lift_004CDF40 {
+// Known callee 0x004C6F60: sub_004C6F60 (397B, no lifted name)
+extern void ext_004C6F60();
+// Known callee 0x004C7200: StringExceptionWithMember::copy_ctor (Copy constructor: copies the base exception, sets the vtable, and copy-constructs two std::string members.)
+extern void ext_004C7200();
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void ext_0041CDA0();
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void ext_0041E540();
+// Known callee 0x00505D50: sub_00505D50 (Finds an element by key and returns a pointer to offset 0x1C of the element, or nullptr if not found.)
+extern void ext_00505D50();
+// Known callee 0x0066AC90: sub_0066AC90 (115B, no lifted name)
+extern void ext_0066AC90();
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// IAT slot 0x00924FE0: MSVCP80 std::string copy constructor
+extern int mem_00924FE0;
+
+// @name dispatchKeyedOrThrow_004CDF40
+// @summary Looks up key in the static registry; if found, calls the element's stored function pointer with value; otherwise, if flag is set, builds a decorated StringExceptionWithMember and throws it.
+// @field UnknownStaticObject +0x04 void* field_0x04
+// @field UnknownRegistryElement +0x00 void* field_0x00
+void fn_006993A0(void* key, void* value, bool flag) {
+    // Static object address (returned in eax); registry lives at +0x04.
+    void* obj = reinterpret_cast<void* (*)()>(&ext_0041E540)();
+    void* base = static_cast<unsigned char*>(obj) + 0x04;
+
+    void* elem = reinterpret_cast<void* (__thiscall*)(void*, void*)>(&ext_00505D50)(base, key);
+    if (elem != nullptr) {
+        // Original: mov edx,[eax]; push ecx; call edx  (ecx == value, pushed as the one argument)
+        auto target = *reinterpret_cast<void (__thiscall**)(void*, void*)>(elem);
+        target(value, value);
+        return;
+    }
+
+    if (!flag) {
+        return;
+    }
+
+    // Copy the key into a temporary std::string via the MSVCP80 IAT slot.
+    unsigned char msg[0x1c];
+    reinterpret_cast<void (__thiscall*)(void*, const void*)>(
+        static_cast<uintptr_t>(mem_00924FE0))(msg, key);
+
+    // Decorated type name of the type_info; result copied and passed to ext_0066AC90.
+    unsigned char decorated[0x1c];
+    reinterpret_cast<void* (*)(void*)>(&ext_0041CDA0)(decorated);
+    reinterpret_cast<void (*)(void*)>(&ext_0066AC90)(msg);
+
+    // Build the source exception object and copy-construct the thrown exception from it.
+    unsigned char src_obj[0x28];
+    void* src = reinterpret_cast<void* (__thiscall*)(void*)>(&ext_004C6F60)(src_obj);
+    unsigned char exc[0x40];
+    reinterpret_cast<void* (__thiscall*)(void*, void*)>(&ext_004C7200)(exc, src);
+
+    // _CxxThrowException(exc, &ThrowInfo@0x009E9404); does not return.
+    reinterpret_cast<void (*)(void*, const void*)>(&ext_006A6DD2)(
+        exc, reinterpret_cast<const void*>(uintptr_t{0x009E9404}));
+}
+} // namespace lift_004CDF40
+} // namespace lift_006993A0
