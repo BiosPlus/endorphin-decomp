@@ -3942,3 +3942,26 @@ extern void* __cdecl fn_004917B0(char* dest, unsigned count, void* src)
     return nullptr;
 }
 } // namespace lift_004917B0
+
+// [0x0049A9C0] sub_0049A9C0 (47 bytes)
+namespace lift_0049A9C0 {
+// Known callee 0x0049A7D0: Unknown::insertStaticNameOrThrow_0049A7D0
+extern void ext_0049A7D0(void* self, const char* text);
+// Known callee 0x0049A880: Unknown::insertStaticName_0049A880
+extern void ext_0049A880(void* self, const char* a1);
+// Known callee 0x0049A930: Unknown::lookupStringKeyedValue_0049A930
+extern uint32_t* ext_0049A930(void* self, uint32_t* out, uint32_t key);
+// .rdata string literals pushed as immediates: "condition" and "toState"
+extern const char mem_0093F908[];
+extern const char mem_0093F900[];
+
+// @name Unknown::registerConditionAndToStateNames_0049A9C0
+// @class Unknown
+// @summary Looks up a string-keyed value on self into a local slot, then inserts the static names "condition" and "toState" with that slot as the target.
+void fn_0049A9C0(void* self) {
+    uint32_t slot = 0;
+    ext_0049A930(self, &slot, 0);
+    ext_0049A7D0(&slot, mem_0093F908);
+    ext_0049A880(&slot, mem_0093F900);
+}
+} // namespace lift_0049A9C0
