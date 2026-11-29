@@ -2,7 +2,6 @@
 #include "lift_compat.h"
 
 // [0x004C78A0] SeverEventTypes::Sever::vfunc_0 (165 bytes)
-namespace lift_004C78A0 {
 // Known callee 0x005E12F0: Unknown::forwardToChildSlot7 (If the child pointer at +0x234 is non-null, tail-calls its vtable slot at byte offset 0x1C with the child as this; otherwise returns.)
 extern void __thiscall ext_005E12F0(void* self);
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
@@ -35,4 +34,3 @@ void __thiscall fn_004C78A0(void* self) {
         lift_field<uint8_t>(obj, 0x17A) = 1;
     }
 }
-} // namespace lift_004C78A0
