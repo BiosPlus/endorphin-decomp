@@ -45,6 +45,7 @@ void __thiscall fn_0041A4F0(uint8_t* self) {
 #include <stdexcept>
 #include <cstdint>
 #include <cmath>
+#include <cstdlib>
 
 // [0x004137F0] sub_004137F0 (23 bytes)
 namespace lift_004137F0 {
@@ -4475,3 +4476,68 @@ void fn_004170F0(void* self) {
 }
 } // namespace lift_00416FB0
 } // namespace lift_004170F0
+
+// [0x004115D0] sub_004115D0 (141 bytes)
+namespace lift_004115D0 {
+// Callee 0x00411280 (sub_00411280): thiscall-style insert helper, args (a2, a3, 1, a4).
+extern void ext_00411280(void* self, void* a2, uint8_t* a3, uint32_t one, uint32_t a4);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (value at 0x00925134).
+extern int mem_00925134;
+
+// @name Vector::InsertCountAndGetIterator_004115D0
+// @class Vector
+// @summary Validates the vector range, calls ext_00411280 to insert at a3, advances begin by the computed element count, then writes {container, iterator} to out.
+// @field Vector +0x04 uint8_t* begin
+// @field Vector +0x08 uint8_t* end
+
+namespace {
+
+struct VecHeader {
+    void*    field_0x00;
+    uint8_t* begin;   // +0x04
+    uint8_t* end;     // +0x08
+};
+
+struct IterResult {
+    void*    container;  // written from self
+    uint8_t* pos;        // +0x04 in out struct
+};
+
+[[noreturn]] void invalid_parameter_noinfo() {
+    (void)&mem_00925134;  // original: call dword ptr [0x925134]
+    std::abort();
+}
+
+} // namespace
+
+void fn_004115D0(void* self, IterResult* out, void* a2, uint8_t* a3, uint32_t a4) {
+    auto* vec = static_cast<VecHeader*>(self);
+
+    uint8_t* begin = vec->begin;
+    ptrdiff_t index = 0;
+    if (begin != nullptr && ((vec->end - begin) >> 3) != 0) {
+        if (begin > vec->end) {
+            invalid_parameter_noinfo();
+        }
+        if (a2 == nullptr || a2 != self) {
+            invalid_parameter_noinfo();
+        }
+        index = (a3 - begin) >> 3;
+    }
+
+    ext_00411280(self, a2, a3, 1, a4);
+
+    begin = vec->begin;
+    if (begin > vec->end) {
+        invalid_parameter_noinfo();
+    }
+
+    uint8_t* newpos = begin + (index << 3);
+    if (newpos > vec->end || newpos < vec->begin) {
+        invalid_parameter_noinfo();
+    }
+
+    out->pos = newpos;
+    out->container = self;
+}
+} // namespace lift_004115D0
