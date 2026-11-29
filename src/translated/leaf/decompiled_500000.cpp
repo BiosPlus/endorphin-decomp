@@ -4969,3 +4969,30 @@ void** fn_0050E1D0(void* self, void** out, const char* src) {
     return out;
 }
 } // namespace lift_0050E1D0
+
+// [0x00502C60] sub_00502C60 (114 bytes)
+namespace lift_00502C60 {
+// Known callee 0x004FFCA0: getOrInitStaticSingletonWithVtable_004FFCA0 (Returns the address of a static singleton, constructing it once (guarded by bit 0 of mem_00AEB2C0) and then writing its vtable pointer 0x0094EA34.)
+extern void* ext_004FFCA0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string ctor/dtor IAT slots (mem_00924FE4: basic_string(const char*), mem_00924FF4: ~basic_string)
+extern void (*mem_00924FE4)();
+extern void (*mem_00924FF4)();
+
+// @name Unknown::insertUniqueStringFromSingleton
+// @class Unknown
+// @summary Gets the static singleton, builds a std::string from a1, inserts it into the vector at *self (passing the singleton address as a2, throwing on duplicate when requested), then destroys the temporary string.
+// @field Unknown +0x00 void* field_0x00
+void fn_00502C60(void* self, const char* a1) {
+    void* singleton = ext_004FFCA0();
+
+    // MSVC 2005 std::string is 0x1C bytes; storage is a raw buffer owned by this frame.
+    alignas(8) unsigned char str[0x1C];
+    reinterpret_cast<void (*)(void*, const char*)>(mem_00924FE4)(str, a1);
+
+    ext_00475960(lift_field<void*>(self, 0), str, &singleton, true);
+
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(str);
+}
+} // namespace lift_00502C60
