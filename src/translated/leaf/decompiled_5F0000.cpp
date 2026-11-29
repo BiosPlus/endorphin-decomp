@@ -4,6 +4,7 @@
 #include <new>
 #include <cstdint>
 #include <cstring>
+#include <cstddef>
 
 // [0x005FF000] sub_005FF000 (53 bytes)
 namespace lift_005FF000 {
@@ -3824,3 +3825,74 @@ void* fn_005F10F0(void* arg) {
     return nullptr;
 }
 } // namespace lift_005F10F0
+
+// [0x005FFF30]
+namespace lift_005FFF30 {
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // ext_00475960
+extern void* ext_005FD270();                                                  // ext_005FD270
+extern uint32_t mem_00924FE4; // basic_string(const char*) ctor import
+extern uint32_t mem_00924FF4; // basic_string dtor import
+
+// @name Registry::AddUniqueName
+// @class Registry
+// @summary Constructs a std::string from a C string and inserts it into the sorted vector at +0x0, throwing if already present.
+// @field Registry +0x00 void* nameVector
+void fn_005FFF30(void* self, const char* name)
+{
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    void* tag = ext_005FD270();
+    std::string str(name);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, &str, &tag, true);
+}
+} // namespace lift_005FFF30
+
+// [0x005F1240]
+namespace lift_005F1240 {
+extern void* ext_005EFFF0(void* self);
+extern void* ext_005F0300(void* self, void* arg);
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A5C62(size_t size);
+extern void* ext_004CA3E0(void* self);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern uint8_t mem_00A2FBBC[4];
+extern uint8_t mem_00A8F318[4];
+extern uint8_t mem_009D47A4[4];
+extern uint8_t mem_0092F9D4[4];
+extern uint8_t mem_00924FE4[4];
+extern uint8_t mem_00924FD0[4];
+
+typedef void* (__thiscall* StrCtorFn)(void* self, const char* s);
+typedef void* (__cdecl* StrConcatFn)(void* out, const void* a, const void* b);
+
+// @name createFromObject
+// @summary Allocates a 0x324-byte object; null src default-constructs it, otherwise src is dynamic_cast and used to construct it; throws on bad cast.
+void* fn_005F1240(void* src)
+{
+    if (src == nullptr) {
+        void* mem = ext_006A5C62(0x324);
+        if (mem == nullptr) return nullptr;
+        return ext_005EFFF0(mem);
+    }
+    void* casted = ext_006A6E9E(src, 0, mem_00A2FBBC, mem_00A8F318, 0);
+    if (casted != nullptr) {
+        void* mem = ext_006A5C62(0x324);
+        if (mem == nullptr) return nullptr;
+        return ext_005F0300(mem, casted);
+    }
+    alignas(8) unsigned char nameBuf[0x20];
+    alignas(8) unsigned char lit[0x20];
+    alignas(8) unsigned char cat[0x20];
+    alignas(8) unsigned char exc[0x30];
+    void* typeName = ext_004CA3E0(nameBuf);
+    StrCtorFn strCtor = *reinterpret_cast<StrCtorFn*>(mem_00924FE4);
+    StrConcatFn strConcat = *reinterpret_cast<StrConcatFn*>(mem_00924FD0);
+    void* l = strCtor(lit, reinterpret_cast<const char*>(mem_0092F9D4));
+    void* c = strConcat(cat, l, typeName);
+    ext_00403560(exc, c);
+    ext_006A6DD2(exc, mem_009D47A4);
+    return nullptr;
+}
+} // namespace lift_005F1240
