@@ -453,3 +453,23 @@ void fn_00763910(void* a1, void* a2, void* a3) {
     }
 }
 } // namespace lift_00763910
+
+// [0x007648B0]
+namespace lift_007648B0 {
+extern int32_t __fastcall ext_006C3030(void* self);
+int32_t __thiscall ext_006FD480(void* self, int32_t arg1);
+int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+
+// @name Unknown::setFlagIfCountsPositive
+// @class Unknown
+// @summary Sets byte flag at +0x14f if either element count of the arg's +0x158 object is positive; always returns true.
+// @field Unknown +0x14f uint8_t flag_0x14f
+bool __thiscall fn_007648B0(void* self, void* arg)
+{
+    void* obj = (void*)(intptr_t)ext_006C3030(arg);
+    if (ext_006FD980(obj, 0) > 0 || ext_006FD480(obj, 0) > 0) {
+        *(uint8_t*)((char*)self + 0x14f) = 1;
+    }
+    return true;
+}
+} // namespace lift_007648B0
