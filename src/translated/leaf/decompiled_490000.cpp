@@ -3198,3 +3198,33 @@ void fn_0049A7D0(void* self, const char* text) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str);
 }
 } // namespace lift_0049A7D0
+
+// [0x0049A880]
+namespace lift_0049A880 {
+extern uint8_t mem_00ADD188;
+extern uint32_t mem_00ADD184;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+
+// @name Unknown::insertStaticName_0049A880
+// @class Unknown
+// @summary Lazily initializes a static name object, then inserts a copy of the given name into the vector held at self+0x00 (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_0049A880(void* self, const char* a1) {
+    if ((mem_00ADD188 & 1) == 0) {
+        mem_00ADD188 |= 1;
+        ext_0067A670(&mem_00ADD184, 0);
+        mem_00ADD184 = 0x93F5E4;
+    }
+
+    // Metadata-only references to the MSVCP80 string ctor/dtor import slots.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string name(a1);
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &name, &mem_00ADD184, true);
+}
+} // namespace lift_0049A880
