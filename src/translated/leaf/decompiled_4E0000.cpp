@@ -2458,3 +2458,57 @@ void __thiscall fn_004E4CE0(void* self, const char* name) {
     reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_004E4CE0
+
+// [0x004E4D90] sub_004E4D90 (165 bytes)
+namespace lift_004E4D90 {
+// Known callee 0x0067A670: one-time constructor of the function-local static at 0x00AE64A4 (thiscall, ECX = object).
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall, ECX = vector; a1 = std::string, a2 = slot, a3 = throw-on-duplicate).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE64A8;
+extern int mem_00AE64A4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// MSVC std::string<char> constructor / destructor as bound through the MSVCP80 import slots.
+using StringCtorFn = void (__thiscall*)(void* self, const char* text);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+// Temporary MSVC-layout std::string (0x1C bytes) built from a C string, destroyed on scope exit.
+struct TempString {
+    alignas(4) unsigned char bytes[0x1c];
+
+    explicit TempString(const char* text) {
+        auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        ctor(bytes, text);
+    }
+    ~TempString() {
+        auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        dtor(bytes);
+    }
+};
+
+} // namespace
+
+// @name Unknown::insertStaticStringIntoSet_004E4D90
+// @class Unknown
+// @summary Lazily initializes a function-local static, then inserts a copy of the C string argument (as std::string) into the sorted vector held at *self, throwing if it is already present.
+// @field Unknown +0x00 void* vectorPtr
+void fn_004E4D90(void* self, const char* text) {
+    // Thread-safe-static style guard: bit 0 of 0x00AE64A8 marks the static as initialized.
+    if ((mem_00AE64A8 & 1) == 0) {
+        mem_00AE64A8 |= 1;
+        ext_0067A670(&mem_00AE64A4);
+        mem_00AE64A4 = 0x0094AA54;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    TempString str(text);
+    void* staticRef = &mem_00AE64A4;
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, str.bytes, &staticRef, true);
+}
+} // namespace lift_004E4D90
