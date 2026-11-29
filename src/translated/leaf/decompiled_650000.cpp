@@ -4530,3 +4530,50 @@ void __stdcall sub_0051AC30(void* self_, float x)
     reinterpret_cast<Fn>(vtbl[3])(target, range, iter[0], iter[1], x);
 }
 } // namespace lift_0051AC30
+
+// [0x0065B550]
+namespace lift_0065B550 {
+// @name destroyTreeAndVectors
+// @summary Destroys a tree at +0x28, frees a buffer at +0x1c, and tidies a string vector at +0x08.
+// @field Self +0x08 void* field_0x08
+// @field Self +0x1c void* field_0x1c
+// @field Self +0x20 uint32_t field_0x20
+// @field Self +0x24 uint32_t field_0x24
+// @field Self +0x28 void* field_0x28
+// @field Self +0x2c void* field_0x2c
+// @field Self +0x30 uint32_t field_0x30
+
+
+struct TreeIter_0065B550 {
+    void* cont;
+    void* node;
+};
+
+extern TreeIter_0065B550* __thiscall ext_0046A810(void* self, TreeIter_0065B550* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_00672D10(void* self);
+
+void __thiscall fn_0065B550(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* tree = base + 0x28;
+
+    void* head = lift_field<void*>(base, 0x2c);
+    void* firstNode = *static_cast<void**>(head);
+    TreeIter_0065B550 tmpIter{};
+    ext_0046A810(tree, &tmpIter, tree, firstNode, tree, head);
+
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<uint32_t>(tree, 0x04) = 0;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+
+    void* buf = lift_field<void*>(base, 0x1c);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<uint32_t>(base, 0x1c) = 0;
+    lift_field<uint32_t>(base, 0x20) = 0;
+    lift_field<uint32_t>(base, 0x24) = 0;
+
+    ext_00672D10(base + 0x08);
+}
+} // namespace lift_0065B550
