@@ -6731,3 +6731,89 @@ void fn_0050D360(void* owner, void* vec, const char* name) {
     }
 }
 } // namespace lift_0050D360
+
+// [0x0050C7D0] sub_0050C7D0 (371 bytes)
+namespace lift_0050C7D0 {
+// Known callee 0x0049AD70: Unknown::SpanDividedBy36OrZero (returns (end - begin) / 36, or 0 when begin is null).
+extern int32_t ext_0049AD70(void* self);
+// Known callee 0x00509DE0: Unknown::initEntryArray_00509DE0 (resets begin/end/cap to null, then allocates `count` 36-byte entries).
+extern bool ext_00509DE0(void* self, uint32_t count);
+// Known callee 0x0050B060: Unknown::copyRecordRangeAndAdvance_0050B060 (copies 36-byte records [first, last) to dest, returns dest advanced).
+extern void* ext_0050B060(const void* first, const void* last, void* dest);
+// Known callee 0x0050B930: sub_0050B930 (38B; destroys the entry range [first, last) of this vector).
+extern void ext_0050B930(void* self, void* first, void* last);
+// Known callee 0x0050C160: sub_0050C160 (copies the DWORD-sized range [first, last) to out, returns out advanced).
+extern void* ext_0050C160(void* self, const void* first, const void* last, void* out);
+// Known callee 0x0050C610: sub_0050C610 (Vector::clear).
+extern void ext_0050C610(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk forwarding to MFC80!ord_764, i.e. operator delete).
+extern void ext_006A5C5C(void* ptr);
+
+namespace {
+
+constexpr std::ptrdiff_t kEntrySize = 36;
+
+// (last - first) / 36 with signed truncation, or 0 for a null first.
+int32_t spanCount(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kEntrySize);
+}
+
+} // namespace
+
+// @name Unknown::assignEntries_0050C7D0
+// @class Unknown
+// @summary Copy-assigns this 36-byte entry vector from other (self != other): clears on an empty source, reuses or reallocates storage otherwise, and returns self.
+// @field Unknown +0x04 uint8_t* entriesBegin
+// @field Unknown +0x08 uint8_t* entriesEnd
+// @field Unknown +0x0C uint8_t* entriesCap
+void* fn_0050C7D0(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(other, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(other, 0x08);
+    if (srcBegin == nullptr || spanCount(srcBegin, srcEnd) == 0) {
+        ext_0050C610(self);
+        return self;
+    }
+    const uint32_t srcCount = static_cast<uint32_t>(spanCount(srcBegin, srcEnd));
+
+    uint8_t*& dstBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& dstEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& dstCap = lift_field<uint8_t*>(self, 0x0C);
+
+    // Enough existing entries: copy in place, destroy the surplus, shrink end.
+    const uint32_t dstSize = static_cast<uint32_t>(spanCount(dstBegin, dstEnd));
+    if (srcCount <= dstSize) {
+        uint8_t* const dest = static_cast<uint8_t*>(ext_0050B060(srcBegin, srcEnd, dstBegin));
+        ext_0050B930(self, dest, dstEnd);
+        dstEnd = dstBegin + static_cast<std::ptrdiff_t>(srcCount) * kEntrySize;
+        return self;
+    }
+
+    // Fits in capacity: copy the already-live prefix, then append the rest after end.
+    const uint32_t dstCapacity = static_cast<uint32_t>(spanCount(dstBegin, dstCap));
+    if (srcCount <= dstCapacity) {
+        const int32_t liveCount = ext_0049AD70(self);
+        const uint8_t* const liveEnd = srcBegin + static_cast<std::ptrdiff_t>(liveCount) * kEntrySize;
+        uint8_t* const dest = static_cast<uint8_t*>(ext_0050B060(srcBegin, liveEnd, dstBegin));
+        dstEnd = static_cast<uint8_t*>(ext_0050C160(self, dest, srcEnd, dstEnd));
+        return self;
+    }
+
+    // Does not fit: destroy and free the old storage, then reallocate and copy everything.
+    if (dstBegin != nullptr) {
+        ext_0050B930(self, dstBegin, dstEnd);
+        ext_006A5C5C(dstBegin);
+    }
+    const int32_t newCount = ext_0049AD70(other);
+    if (ext_00509DE0(self, static_cast<uint32_t>(newCount))) {
+        dstEnd = static_cast<uint8_t*>(ext_0050C160(self, srcBegin, srcEnd, dstBegin));
+    }
+    return self;
+}
+} // namespace lift_0050C7D0

@@ -249,7 +249,7 @@ struct Unknown_Fields {
     // +0x4   float field_0x04 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entries  (evidence: 0x007B3120) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    entries  (evidence: 0x0085BEC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entry_count  (evidence: 0x007F0B60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (accessed on the inner object; owning class not yet established)  (evidence: 0x0066BB70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (accessed on the inner object; owning class not yet established)  (evidence: 0x0066AF60) // CONFLICT: multiple definitions at +0x4
@@ -417,7 +417,7 @@ struct Unknown_Fields {
     // +0x8   void*                    end  (evidence: 0x005013F0, 0x00503BC0, 0x00506A80, 0x0050B960, 0x0050C4D0, 0x00569830, 0x00577DE0, 0x0057A770, 0x0057E9E0, 0x00681410, 0x0069A160) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (vector end)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void** field_0x08 (container element end)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (container, ext_00476360)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (subobject; passed by address to ext_00476360)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (sub-object passed to ext_00476360)  (evidence: 0x0050E1D0) // CONFLICT: multiple definitions at +0x8
@@ -525,6 +525,7 @@ struct Unknown_Fields {
     // +0xC   uint8_t                  embedded_obj_0C[4]  (evidence: 0x0043BB40) // CONFLICT: multiple definitions at +0xC
     // +0xC   void**                   end  (evidence: 0x00412EC0, 0x00543220) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0C (capacity end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 entriesCap  (evidence: 0x0050C7D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 entriesCapacity  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 entry_value  (evidence: 0x006FC6E0) // CONFLICT: multiple definitions at +0xC
     // +0xC   <unknown> field_0x0C (copy-initialized by ext_00666BA0)  (evidence: 0x006670A0) // CONFLICT: multiple definitions at +0xC
