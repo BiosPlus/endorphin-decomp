@@ -2691,3 +2691,46 @@ void fn_00510A10(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
 }
 } // namespace lift_005192B0
 } // namespace lift_00510A10
+
+// [0x0051DC40] sub_0051DC40 (70 bytes)
+namespace lift_0051DC40 {
+// Known callee 0x0051D8E0: sub_0051D8E0 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void ext_0051D8E0();
+// Known callee 0x0051DA40: sub_0051DA40 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0051DA40(void* arg);
+// Known callee 0x0051DB40: sub_0051DB40 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0051DB40(void* arg);
+extern int mem_00AECC48;
+extern int mem_00AECC44;
+// IAT slot for MSVCP80 basic_string<char>::basic_string(const char*) (imported as ??0...PBD@Z)
+extern int mem_00924FE4;
+
+// @name Lift_0051DC40_initStringsFromGlobals
+// @summary Calls the static-init helper, then builds two temporary std::strings from the C-string globals at 0x00AECC44/0x00AECC48 and passes each to its registration helper.
+// @field none (the function does not dereference its argument; self is unused)
+void fn_0051DC40(void* self) {
+    (void)self;
+
+    ext_0051D8E0();
+
+    // basic_string temporary frame (0x1c bytes in the MSVC 2005 layout).
+    alignas(8) unsigned char str_tmp[0x1c];
+
+    // Constructor is a thiscall taking (const char* s, <zero extra arg>) via the IAT slot.
+    using string_ctor_t = void(__thiscall*)(void* self_str, const char* s, uintptr_t extra);
+    auto string_ctor = reinterpret_cast<string_ctor_t>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+
+    // First string: from global mem_00AECC44.
+    const char* s1 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AECC44)));
+    string_ctor(str_tmp, s1, 0);
+    ext_0051DA40(str_tmp);
+
+    // Second string: from global mem_00AECC48 (reuses the same frame slot, as in the original).
+    const char* s2 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AECC48)));
+    string_ctor(str_tmp, s2, 0);
+    ext_0051DB40(str_tmp);
+}
+} // namespace lift_0051DC40
