@@ -6236,3 +6236,43 @@ extern void __thiscall fn_00435380(void* self) {
     }
 }
 } // namespace lift_00435380
+
+// [0x0043BF00] sub_0043BF00 (238 bytes)
+namespace lift_0043BF00 {
+extern void ext_0043B7D0(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t a4, uint32_t a5);
+extern void ext_0043B810(uint32_t** cut, uint32_t* first, uint32_t* last, uint32_t pred);
+extern void ext_0043BA20(uint32_t* first, uint32_t* last, uint32_t pred);
+// Known callee 0x0043BAF0: sub_0043BAF0 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
+extern void ext_0043BAF0(uint32_t* first, uint32_t* last, uint32_t pred);
+
+// @name IntrosortLoop
+// @summary Introsort partition loop over uint32_t range [first,last) with depth limit; falls back to heap sort at depth 0 and finishes small ranges with insertion sort.
+void fn_0043BF00(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    std::ptrdiff_t size = last - first;
+    while (size > 32) {
+        if (depth <= 0) {
+            if (last - first > 1) {
+                ext_0043B7D0(first, last, pred, 0, 0);
+            }
+            ext_0043BAF0(first, last, pred);
+            return;
+        }
+        uint32_t* cut[2] = {nullptr, nullptr};
+        ext_0043B810(cut, first, last, pred);
+        uint32_t* lo = cut[0];
+        uint32_t* hi = cut[1];
+        depth = depth / 2 + (depth / 2) / 2;
+        if (lo - first < last - hi) {
+            fn_0043BF00(first, lo, depth, pred);
+            first = hi;
+        } else {
+            fn_0043BF00(hi, last, depth, pred);
+            last = lo;
+        }
+        size = last - first;
+    }
+    if (size > 1) {
+        ext_0043BA20(first, last, pred);
+    }
+}
+} // namespace lift_0043BF00
