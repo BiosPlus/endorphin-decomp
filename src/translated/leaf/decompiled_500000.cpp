@@ -6328,3 +6328,70 @@ void fn_00506850(void* self, const char* arg) {
     reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_00506850
+
+// [0x00502060] sub_00502060 (174 bytes)
+namespace lift_00502060 {
+// Known callee 0x004FFE30: sub_004FFE30 (95B, cdecl, 5 stack args). Returns the located position in eax.
+extern uint32_t ext_004FFE30(uint32_t first, uint32_t last, uint32_t extra, uint32_t flagSlot, uint32_t zero);
+// Known callee 0x00501A90: Unknown::insertAtIterator_00501A90 (thiscall, 4 stack args, ret 0x10).
+extern void ext_00501A90(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_t extra);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (called with no arguments).
+extern void* mem_00925134;
+// IAT slot holding MSVCP80 std::operator< for std::basic_string<char> (cdecl, two const string& args, returns bool).
+extern void* mem_00924EF4;
+
+// @name Unknown::insertAtSortedPosition_00502060
+// @class Unknown
+// @summary Locates a position with ext_004FFE30; inserts there via ext_00501A90 when that position is end or the element there compares less than the key, returning true; otherwise returns false.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+bool fn_00502060(void* self, uint32_t extra) {
+    auto invalid_param = [] {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+    auto less_than = [](uint32_t lhs, uint32_t rhs) -> bool {
+        using CmpFn = bool (*)(const void*, const void*);
+        const CmpFn fn = *reinterpret_cast<CmpFn*>(&mem_00924EF4);
+        return fn(reinterpret_cast<const void*>(static_cast<uintptr_t>(lhs)),
+                  reinterpret_cast<const void*>(static_cast<uintptr_t>(rhs)));
+    };
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // Range validation: field +0x04 must not exceed field +0x08.
+    const uint32_t last = lift_field<uint32_t>(self, 0x08);
+    if (lift_field<uint32_t>(self, 0x04) > last) {
+        invalid_param();
+    }
+    const uint32_t first = lift_field<uint32_t>(self, 0x04);
+    if (first > lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+
+    // The asm stores a zero byte in a stack slot and passes that slot as a dword argument.
+    uint32_t flagSlot = 0;
+    const uint32_t pos = ext_004FFE30(first, last, extra, flagSlot, 0);
+
+    if (lift_field<uint32_t>(self, 0x04) > lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+    if (self == nullptr) {
+        invalid_param();
+    }
+
+    const uint32_t end = lift_field<uint32_t>(self, 0x08);
+    if (pos != end) {
+        if (pos >= end) {
+            invalid_param();
+        }
+        if (!less_than(pos, extra)) {
+            return false;
+        }
+    }
+
+    // Insert: hidden return slot receives {owner, element}; the result is discarded.
+    uint32_t iterOut[2] = {0, 0};
+    ext_00501A90(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(iterOut)), self_addr, pos, extra);
+    return true;
+}
+} // namespace lift_00502060
