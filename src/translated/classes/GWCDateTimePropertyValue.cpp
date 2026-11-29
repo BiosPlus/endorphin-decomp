@@ -58,3 +58,58 @@ void fn_006B3D40(void* self, void* obj, int32_t arg2, uint32_t a3, uint32_t a4,
     reinterpret_cast<Ord578>(import_slot(mem_009242F4))(&tmp);
 }
 } // namespace lift_006B3D40
+
+// [0x006B4140]
+namespace lift_006B4140 {
+// @name GWCDateTimePropertyValue::vfunc_2
+// @class GWCDateTimePropertyValue
+// @summary Formats the stored COleDateTime value as a locale time or short date string into a CString.
+// @field GWCDateTimePropertyValue +0x04 uint32_t field_0x04
+// @field GWCDateTimePropertyValue +0x40 void* field_0x40
+
+
+int32_t ext_006B4090(void* self);
+extern uint32_t mem_009253BC;
+extern uint32_t mem_00924160;
+extern uint32_t mem_0092415C;
+extern uint32_t mem_009242F0;
+
+struct GWCDateTimePropertyValue_SystemTime {
+    uint16_t wYear;
+    uint16_t wMonth;
+    uint16_t wDayOfWeek;
+    uint16_t wDay;
+    uint16_t wHour;
+    uint16_t wMinute;
+    uint16_t wSecond;
+    uint16_t wMilliseconds;
+};
+
+using FnVariantTimeToSystemTime = int32_t(__stdcall*)(double, GWCDateTimePropertyValue_SystemTime*);
+using FnGetTimeFormatA = int32_t(__stdcall*)(uint32_t, uint32_t, const GWCDateTimePropertyValue_SystemTime*, const char*, char*, int32_t);
+using FnGetDateFormatA = int32_t(__stdcall*)(uint32_t, uint32_t, const GWCDateTimePropertyValue_SystemTime*, const char*, char*, int32_t);
+using FnCStringCtor = void*(__thiscall*)(void*, const char*);
+
+void* __thiscall fn_006B4140(void* self, void* out_str) {
+    GWCDateTimePropertyValue_SystemTime st{};
+    char buf[256];
+
+    uint32_t kind = lift_field<uint32_t>(self, 0x04);
+    if (kind == 0xC8 || kind == 0xD2) {
+        void* dt_ptr = lift_field<void*>(self, 0x40);
+        if (lift_field<int32_t>(dt_ptr, 0x08) == 0) {
+            double vtime = lift_field<double>(dt_ptr, 0x00);
+            reinterpret_cast<FnVariantTimeToSystemTime>(mem_009253BC)(vtime, &st);
+        }
+    }
+
+    if (static_cast<uint8_t>(ext_006B4090(self)) != 0) {
+        reinterpret_cast<FnGetTimeFormatA>(mem_00924160)(0x400, 0, &st, nullptr, buf, 0x100);
+    } else {
+        reinterpret_cast<FnGetDateFormatA>(mem_0092415C)(0x400, 1, &st, nullptr, buf, 0x100);
+    }
+
+    reinterpret_cast<FnCStringCtor>(mem_009242F0)(out_str, buf);
+    return out_str;
+}
+} // namespace lift_006B4140
