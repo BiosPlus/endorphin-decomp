@@ -103,6 +103,7 @@ struct Unknown_Fields {
     // +0x0   void*                    inner  (evidence: 0x005185D0, 0x006BB7E0, 0x006E8750, 0x0079DDC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    innerPtr  (evidence: 0x006E8820) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    inner_first  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* owner_ptr (ecx source; *(this) is passed as self to the sorted-vector insert)  (evidence: 0x005FFDB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to inner object whose vtable slot 8 is invoked)  (evidence: 0x006616F0, 0x00661950) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    key  (evidence: 0x0057CE30) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              key  (evidence: 0x004C3940) // CONFLICT: multiple definitions at +0x0

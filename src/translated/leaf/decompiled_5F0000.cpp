@@ -3626,3 +3626,45 @@ void fn_005FFD30(void* self, const char* s) {
     destroy_tmp();
 }
 } // namespace lift_005FFD30
+
+// [0x005FFDB0]
+namespace lift_005FFDB0 {
+// @name Unknown::insertNameUnique_005FFDB0
+// @class Unknown
+// @summary Builds a std::string from a C string, inserts it into the sorted vector owned by this, and destroys the temporary.
+// @field Unknown +0x00 void* owner_ptr (ecx source; *(this) is passed as self to the sorted-vector insert)
+
+// Known callees (lifted)
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+void* ext_005FD150();
+
+// MSVCP80 std::string ctor/dtor through IAT slots (thiscall)
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+// Frame layout (offsets relative to the frame base used by the original code):
+//   frame + 0x10 : slot holding fn_005FD150() result (a1 points here)
+//   frame + 0x0C : a2 pointer slot
+//   frame + 0x14 : std::string temporary (0x1C bytes)
+void fn_005FFDB0(void* this_obj, const char* name) {
+    unsigned char frame[0x40] = {};
+    unsigned char* slot = frame + 0x10;
+
+    // Original: mov [esp+4], eax  (store fn_005FD150() result into the frame slot)
+    *reinterpret_cast<void**>(slot) = ext_005FD150();
+
+    // Construct the temporary std::string from the C string argument.
+    unsigned char* str_obj = frame + 0x14;
+    mem_00924FE4(str_obj, name);
+
+    // Call sorted-vector insert: self = *(this_obj), a3 = true.
+    void* self = *reinterpret_cast<void**>(this_obj);
+    ext_00475960(self,
+                slot,
+                frame + 0x0C,
+                true);
+
+    // Destroy the temporary string.
+    mem_00924FF4(str_obj);
+}
+} // namespace lift_005FFDB0
