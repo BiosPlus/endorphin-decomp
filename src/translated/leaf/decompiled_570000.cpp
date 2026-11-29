@@ -3390,3 +3390,72 @@ void fn_00579520(void* self, uint32_t arg) {
     ext_00578F10(self, &flag, self, end, arg);
 }
 } // namespace lift_00579520
+
+// [0x0057F980] sub_0057F980 (173 bytes)
+namespace lift_0057F980 {
+extern void ext_0057EBB0(void* self, void* where_owner, uint8_t* where_ptr, uint32_t count, const void* value);
+extern int mem_00925134;
+
+// @name Vector44::insert_one (debug-checked single-element insert, returns iterator)
+// @class Vector44
+// @summary Inserts one 44-byte element at a debug iterator position via ext_0057EBB0 and returns {container, new element ptr}; aborts on invalid-parameter checks.
+// @field Vector44 +0x04 uint8_t* field_0x04
+// @field Vector44 +0x08 uint8_t* field_0x08
+
+struct Vector44Iter {
+    void*    container;
+    uint8_t* ptr;
+};
+
+namespace {
+constexpr int32_t kElemSize = 0x2C; // 44-byte elements
+
+// MSVCR80 _invalid_parameter_noinfo equivalent: the CRT check failed, terminate.
+[[noreturn]] inline void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+} // namespace
+
+Vector44Iter fn_0057F980(void* self, void* where_owner, uint8_t* where_ptr, const void* value) {
+    uint8_t*& begin_ref = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end_ref   = lift_field<uint8_t*>(self, 0x08);
+
+    // Element index of the insertion point (0 when the vector is null/empty).
+    int32_t index = 0;
+    uint8_t* begin = begin_ref;
+    int32_t count = 0;
+    if (begin != nullptr) {
+        count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end_ref) -
+                                     reinterpret_cast<uintptr_t>(begin)) / kElemSize;
+    }
+
+    if (begin != nullptr && count != 0) {
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end_ref)) {
+            invalid_parameter();
+        }
+        // The iterator must belong to this container.
+        if (where_owner == nullptr || where_owner != self) {
+            invalid_parameter();
+        }
+        index = static_cast<int32_t>(reinterpret_cast<uintptr_t>(where_ptr) -
+                                     reinterpret_cast<uintptr_t>(begin)) / kElemSize;
+    }
+
+    ext_0057EBB0(self, where_owner, where_ptr, 1u, value);
+
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end   = lift_field<uint8_t*>(self, 0x08);
+    if (reinterpret_cast<uintptr_t>(new_begin) > reinterpret_cast<uintptr_t>(new_end)) {
+        invalid_parameter();
+    }
+
+    uint8_t* result = new_begin + static_cast<ptrdiff_t>(index) * kElemSize;
+    if (reinterpret_cast<uintptr_t>(result) > reinterpret_cast<uintptr_t>(new_end) ||
+        reinterpret_cast<uintptr_t>(result) < reinterpret_cast<uintptr_t>(new_begin)) {
+        invalid_parameter();
+    }
+
+    return Vector44Iter{self, result};
+}
+} // namespace lift_0057F980
