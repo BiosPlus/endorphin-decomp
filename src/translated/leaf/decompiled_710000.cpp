@@ -3098,3 +3098,65 @@ extern void __fastcall fn_0071CD00(void* self, void* edx, double value)
     }
 }
 } // namespace lift_0071CD00
+
+// [0x00710220] sub_00710220 (203 bytes)
+namespace lift_00710220 {
+// Known callee 0x006E72A0: initWithInlineBuffer_006E72A0 (Sets the vtable word, initializes an embedded 20-byte sub-object at +0x04 with count 0x10 and value 4, and links its tail pointer at +0x18 to +0x14.)
+extern void* ext_006E72A0(void* self);
+// Known callee 0x006E72D0: sub_006E72D0 (Constructor initializing embedded buffer at +0x04, setting vtable 0x993ce0, and populating items from arg1.) fastcall: ecx=self, edx ignored, arg1 on stack.
+extern void* ext_006E72D0(void* self, void* edx, void* arg1);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void ext_006D2160(void* self);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// Data references from the original asm.
+extern int mem_00AABEF8;  // string/argument constant passed to the vtable fill method
+extern int mem_00993CE0;  // vtable address for the temporary list object
+
+// @name ListCopyAndRelease (sub_00710220)
+// @summary Builds a temporary list, copies it into self, then frees each element of the temporary list and resets it; returns self.
+// @field ListObj +0x00 void* vtable
+// @field ListObj +0x04 int32_t count
+// @field ListObj +0x14 void** items
+// @field ListObj +0x24 uint32_t ownedFlag
+void* fn_00710220(void* self) {
+    // Temporary list object (lives in the caller's stack frame in the original).
+    alignas(8) uint8_t list[0x28];
+
+    ext_006E72A0(list);
+
+    const int32_t count = lift_field<int32_t>(list, 0x04);
+    void** const vtable = lift_field<void**>(list, 0x00);
+
+    lift_field<uint32_t>(list, 0x24) = 1;
+
+    // vtable[2](list, count, &mem_00AABEF8, 0) -- thiscall with 3 stack args.
+    using FillFn = void (*)(void* self, int32_t n, const void* text, int32_t flag);
+    reinterpret_cast<FillFn>(vtable[2])(list, count, reinterpret_cast<const void*>(&mem_00AABEF8), 0);
+
+    // Construct self from the temporary list.
+    ext_006E72D0(self, nullptr, list);
+
+    lift_field<void*>(list, 0x00) = reinterpret_cast<void*>(&mem_00993CE0);
+
+    // Release every non-null element of the temporary list.
+    for (int32_t i = 0; i < lift_field<int32_t>(list, 0x04); ++i) {
+        void* item = lift_field<void**>(list, 0x14)[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(list + 0x04);
+    lift_field<uint8_t>(list, 0x24) = 0;
+    ext_006D2160(list + 0x04);
+
+    return self;
+}
+} // namespace lift_00710220
