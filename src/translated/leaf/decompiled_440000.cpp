@@ -3834,3 +3834,70 @@ void* __thiscall fn_00441630(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
 }
 } // namespace lift_00441330
 } // namespace lift_00441630
+
+// [0x00448810] sub_00448810 (271 bytes)
+namespace lift_00448810 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8(void* self);
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, void* arg);
+// Known callee 0x006B4440: sub_006B4440 (4B; returns an object pointer in eax, takes the object in ecx.)
+extern void* ext_006B4440(void* self);
+// IAT slots (MFC80 / USER32 imports), read by value and called through a function pointer.
+extern void* mem_009242FC; // MFC80!ord_310
+extern void* mem_00924300; // MFC80!ord_876
+extern void* mem_0092449C; // MFC80!ord_1482
+extern void* mem_009242F4; // MFC80!ord_578
+extern void* mem_00925694; // USER32!SendMessageA
+
+// @name Unknown::refreshEditSelection_00448810
+// @class Unknown
+// @summary When the flag argument is nonzero, refreshes the string/object state and posts EM_SETSEL and EM_SCROLLCARET to the control at this+0x7C.
+// @field Unknown +0x5C unsigned char field_0x5C[0x24]
+// @field Unknown +0x7C void* hwnd
+// @field Unknown +0xC8 void* obj
+void fn_00448810(void* self, int32_t flag, int32_t /*arg2: popped by ret 8, never read*/) {
+    ext_006A5EA8(self);
+    if (flag == 0) {
+        return;
+    }
+
+    // Stack-resident temporaries (asm esp-relative slots, entry-16 and entry-8).
+    unsigned char tmpB[8] = {};
+    unsigned char tmpA[8] = {};
+    auto* esi = static_cast<unsigned char*>(self) + 0x5C;
+
+    reinterpret_cast<void (*)(void*)>(mem_009242FC)(tmpA);
+    ext_006A5F4A(esi, tmpA);
+
+    void* obj = ext_006B4440(lift_field<void*>(self, 0xC8));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto vfn = reinterpret_cast<void* (*)(void*, void*)>(vtbl[2]);
+    void* r = vfn(obj, tmpB);
+
+    void* s = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r);
+    int32_t found = reinterpret_cast<int32_t (*)(void*, void*)>(mem_0092449C)(tmpA, s);
+    bool changed = (found != 0);
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpB);
+
+    if (changed) {
+        void* obj2 = ext_006B4440(lift_field<void*>(self, 0xC8));
+        void** vtbl2 = *reinterpret_cast<void***>(obj2);
+        auto vfn2 = reinterpret_cast<void* (*)(void*, void*)>(vtbl2[2]);
+        void* r2 = vfn2(obj2, tmpB);
+
+        void* s2 = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r2);
+        ext_006A5F50(esi, s2);
+        reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpB);
+
+        void* hwnd = lift_field<void*>(self, 0x7C);
+        auto sendMessage = reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694);
+        sendMessage(hwnd, 0xB1, 0, -1);  // EM_SETSEL
+        sendMessage(hwnd, 0xB7, 0, 0);   // EM_SCROLLCARET
+    }
+
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpA);
+}
+} // namespace lift_00448810
