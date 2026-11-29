@@ -3344,3 +3344,63 @@ extern void* fn_0055A390(void* src)
     return nullptr;
 }
 } // namespace lift_0055A390
+
+// [0x005591A0] sub_005591A0 (246 bytes)
+namespace lift_005591A0 {
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10(void);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_004C6F60(void* self);
+// Known callee 0x004C7200: StringExceptionWithMember::copy_ctor (Copy constructor: copies the base exception, sets the vtable, and copy-constructs two std::string members.)
+extern void* ext_004C7200(void* self, const void* other);
+// Known callee 0x00505D50: sub_00505D50 (Finds an element by key and returns a pointer to offset 0x1C of the element, or nullptr if not found.)
+extern void* ext_00505D50(void* self, void* key);
+extern void ext_0066AC90(void* p);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* info);
+// MSVCP80 std::string copy-constructor IAT slot (called indirectly at 0x0055920E).
+extern void* mem_00924FE0;
+// _CxxThrowException ThrowInfo descriptor (0x009E9404).
+extern char mem_009E9404;
+
+// @name DispatchByKeyOrThrow_005591A0
+// @summary Looks up key in the registry at this+0x04; if found, invokes the handler stored at the entry with arg2; otherwise throws a StringExceptionWithMember when flag is set.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x1C void* field_0x1c
+void* fn_005591A0(void* key, void* arg2, uint8_t flag) {
+    using HandlerFn = void* (*)(void*, void*);
+    using StrCopyFn = void (*)(void* self, const void* other);
+
+    void* container = ext_0043AB10();
+    void* found = ext_00505D50(static_cast<unsigned char*>(container) + 0x04, key);
+    if (found != nullptr) {
+        // Entry's first dword is a code pointer; the asm calls it with arg2 as both the
+        // register (ecx) and the stack argument.
+        HandlerFn handler = reinterpret_cast<HandlerFn>(*static_cast<void**>(found));
+        return handler(arg2, arg2);
+    }
+
+    if (flag == 0) {
+        return nullptr;
+    }
+
+    // Build the exception message: copy *key into a std::string, then format it.
+    alignas(8) unsigned char tmp_key[0x1C];
+    (*reinterpret_cast<StrCopyFn*>(&mem_00924FE0))(tmp_key, key);
+
+    alignas(8) unsigned char tmp_b[0x1C];
+    alignas(8) unsigned char tmp_c[0x1C];
+    ext_00430F30(tmp_c);
+    ext_0066AC90(tmp_b);
+
+    alignas(8) unsigned char a4_obj[0x1C];
+    void* other = ext_004C6F60(a4_obj);
+
+    alignas(8) unsigned char exc[0x94];
+    ext_004C7200(exc, other);
+    ext_006A6DD2(exc, &mem_009E9404);
+
+    return nullptr;
+}
+} // namespace lift_005591A0
