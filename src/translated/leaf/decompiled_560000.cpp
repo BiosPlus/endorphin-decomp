@@ -2699,3 +2699,59 @@ void fn_0056B2E0(void* self) {
     ext_0056AF60(base + 0x04);
 }
 } // namespace lift_0056B2E0
+
+// [0x0056B5D0] sub_0056B5D0 (145 bytes)
+namespace lift_0056B5D0 {
+// Known callee 0x0056B360: Unknown::resetState (Resets float/integer fields, clears two std::strings, truncates a vector/string range, and clears a flag byte.)
+extern void ext_0056B360(void* self);
+// MSVCP80 std::basic_string<char> default-constructor IAT slot.
+extern uintptr_t mem_00924FE8;
+
+// @name Unknown::ctor
+// @class Unknown
+// @summary Constructor: zero/initialise scalar fields, default-construct two std::string members, call resetState, return this.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C std::string field_0x3C
+// @field Unknown +0x58 std::string field_0x58
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+void* fn_0056B5D0(void* self) {
+    using StrDefaultCtor = void (*)(void*);
+
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<float>(self, 0x24) = 1.0f;
+    lift_field<float>(self, 0x28) = 1.0f;
+    lift_field<float>(self, 0x2C) = 1.0f;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+
+    auto str_default_ctor = reinterpret_cast<StrDefaultCtor>(mem_00924FE8);
+    str_default_ctor(&lift_field<uint8_t>(self, 0x3C));
+    str_default_ctor(&lift_field<uint8_t>(self, 0x58));
+
+    lift_field<uint32_t>(self, 0x78) = 0;
+    lift_field<uint32_t>(self, 0x7C) = 0;
+    lift_field<uint32_t>(self, 0x80) = 0;
+
+    ext_0056B360(self);
+    return self;
+}
+} // namespace lift_0056B5D0
