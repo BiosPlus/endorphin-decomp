@@ -3425,3 +3425,28 @@ extern void* __fastcall fn_0078CA30(void* self) {
     return self;
 }
 } // namespace lift_0078CA30
+
+// [0x0078BE60] sub_0078BE60 (89 bytes)
+namespace lift_0078BE60 {
+extern void __thiscall ext_00789620(void* self, void* a1, void* a2);
+extern unsigned int __thiscall ext_00789650(void* self);
+
+// @name Unknown::DispatchVirtual28WithMode
+// @class Unknown
+// @summary Calls virtual slot 0x28 with arg2 offset by field_0x1C (mode 1), by ext_00789650 result (mode 2), or unchanged.
+// @field Unknown +0x1C int field_0x1C
+void __thiscall fn_0078BE60(void* self, int mode, int value) {
+    typedef void(__thiscall* Fn)(void*, int);
+    void** vtbl = *(void***)self;
+    Fn fn = (Fn)vtbl[0x28 / 4];
+    if (mode == 1) {
+        fn(self, *(int*)((char*)self + 0x1C) + value);
+    } else if (mode == 2) {
+        ext_00789620(self, (void*)2, (void*)0);
+        int r = (int)ext_00789650(self);
+        fn(self, r + value);
+    } else {
+        fn(self, value);
+    }
+}
+} // namespace lift_0078BE60

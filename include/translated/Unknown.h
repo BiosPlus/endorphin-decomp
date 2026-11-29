@@ -901,6 +901,7 @@ struct Unknown_Fields {
     // +0x1C  StringArray              field_0x1C  (evidence: 0x0052F7D0, 0x005947B0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  WORD                     field_0x1C  (evidence: 0x005555D0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1C  (evidence: 0x004B10D0, 0x004B1100, 0x004CCC30, 0x004CF910, 0x0050E4E0, 0x00532BC0, 0x0054A070, 0x0055CD10, 0x005ACC50, 0x005ACEE0, 0x005B1B90, 0x005B3500, 0x00610C10, 0x0067B8D0, 0x007CAF70, 0x007CCAB0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int                      field_0x1C  (evidence: 0x0078BE60) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  field_0x1C  (evidence: 0x004030F0, 0x006FA4A0, 0x006FA830, 0x0078C280) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1C  (evidence: 0x006981A0, 0x00698200, 0x0069B5A0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::vector<std::string> field_0x1C  (evidence: 0x00475900) // CONFLICT: multiple definitions at +0x1C
