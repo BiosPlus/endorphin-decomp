@@ -7060,3 +7060,65 @@ bool fn_0043C070(void* self, uint32_t elem) {
     return true;
 }
 } // namespace lift_0043C070
+
+// [0x00435FF0]
+namespace lift_00435FF0 {
+// @name selectFirstType6SceneObject
+// @summary Iterates scene objects from the renderer, selects the first whose vtable+0xf8 returns 6, and returns true if found.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x34 void* field_0x34
+// @field Vector +0x04 void** begin
+// @field Vector +0x08 void** end
+
+
+extern int32_t __cdecl ext_00465B30(void);
+extern void* __thiscall ext_005B11F0(void* self);
+extern void __thiscall ext_00468F70(void* self, uint32_t arg);
+extern void(__cdecl* mem_00925134)(void);
+
+extern uint8_t __cdecl fn_00435FF0(void) {
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    void* f14 = lift_field<void*>(mgr, 0x14);
+    void* renderer = lift_field<void*>(f14, 0x34);
+    void* obj = ext_005B11F0(renderer);
+
+    using GetListFn = void* (__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* vec = reinterpret_cast<GetListFn>(vtbl[0x2C / 4])(obj);
+
+    void(__cdecl * invalid_param)(void) = mem_00925134;
+
+    void** it = lift_field<void**>(vec, 0x04);
+    if (it > lift_field<void**>(vec, 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        void** end = lift_field<void**>(vec, 0x08);
+        if (lift_field<void**>(vec, 0x04) > end) {
+            invalid_param();
+        }
+        if (it >= end) {
+            return 0;
+        }
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            invalid_param();
+        }
+
+        void* item = *it;
+        void** item_vtbl = *reinterpret_cast<void***>(item);
+        using GetTypeFn = int32_t(__thiscall*)(void*);
+        int32_t type = reinterpret_cast<GetTypeFn>(item_vtbl[0xF8 / 4])(item);
+        if (type == 6) {
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+            ext_00468F70(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+            return 1;
+        }
+
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+}
+} // namespace lift_00435FF0
