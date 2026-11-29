@@ -8,7 +8,7 @@
 // Recovered field layout for iter:
 namespace lifted_layout {
 struct iter_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x005F4570)
-    // +0x8   uint32_t                 end_ptr  (evidence: 0x005F3E70, 0x005F4570)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005F4570, 0x005F4750)
+    // +0x8   uint32_t                 end_ptr  (evidence: 0x005F3E70, 0x005F4570, 0x005F4750)
 };
 } // namespace lifted_layout

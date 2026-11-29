@@ -8,13 +8,13 @@
 // Recovered field layout for NMData::Object:
 namespace lifted_layout {
 struct NMData_Object_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x004CCF10)
-    // +0x4   void*                    field_0x04  (evidence: 0x004CCF10)
-    // +0x8   void*                    field_0x08  (evidence: 0x004CCF10)
-    // +0xC   void*                    field_0x0C  (evidence: 0x004CCF10)
-    // +0x150 void*                    field_0x150  (evidence: 0x004CCF10)
-    // +0x154 void*                    field_0x154  (evidence: 0x004CCF10)
-    // +0x158 void*                    field_0x158  (evidence: 0x004CCF10)
-    // +0x180 void*                    field_0x180  (evidence: 0x004CCF10)
+    // +0x0   void*                    field_0x00  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x4   void*                    field_0x04  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x8   void*                    field_0x08  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0xC   void*                    field_0x0C  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x150 void*                    field_0x150  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x154 void*                    field_0x154  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x158 void*                    field_0x158  (evidence: 0x004CCF10, 0x004CFB90)
+    // +0x180 void*                    field_0x180  (evidence: 0x004CCF10, 0x004CFB90)
 };
 } // namespace lifted_layout

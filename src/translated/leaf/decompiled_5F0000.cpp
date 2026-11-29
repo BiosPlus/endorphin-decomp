@@ -5,8 +5,10 @@
 #include <cstdint>
 #include <cstring>
 #include <cstddef>
+#include <cmath>
+#include <cstdlib>
 
-// [0x005FF000] sub_005FF000 (53 bytes)
+#include <cstdlib>
 namespace lift_005FF000 {
 // Known callee 0x005FD330: TreeNode_eraseSubtree (recursively erases a red-black subtree).
 extern void ext_005FD330(uint32_t self, uint32_t node);
@@ -4221,3 +4223,190 @@ void* fn_005F1390(void* p) {
     return ext_005F0D90(obj, cast);
 }
 } // namespace lift_005F1390
+
+// [0x005F1580] sub_005F1580 (66 bytes)
+namespace lift_005F1580 {
+// @name sub_005F1580
+// @summary Auto-lifted identical-shape clone of 0x005F14E0 (Object::initVtables).
+namespace lift_005F14E0 {
+extern void* __fastcall ext_005EF180(void* self, int edx_unused, void* a1);
+
+// @name Object::initVtables
+// @class Object
+// @summary Runs the base initializer on a1, then stamps six vtable pointers into this and returns this.
+// @field Object +0x00 uint32_t vtbl0
+// @field Object +0x04 uint32_t vtbl1
+// @field Object +0x08 uint32_t vtbl2
+// @field Object +0x0C uint32_t vtbl3
+// @field Object +0x150 uint32_t vtbl4
+// @field Object +0x154 uint32_t vtbl5
+extern void* __fastcall fn_005F1580(void* self, int edx_unused, void* a1) {
+    ext_005EF180(self, 0, a1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x96B3DCu;
+    lift_field<uint32_t>(self, 0x04) = 0x96B394u;
+    lift_field<uint32_t>(self, 0x08) = 0x96B354u;
+    lift_field<uint32_t>(self, 0x0C) = 0x96B304u;
+    lift_field<uint32_t>(self, 0x150) = 0x96B2F0u;
+    lift_field<uint32_t>(self, 0x154) = 0x96B2E8u;
+
+    return self;
+}
+} // namespace lift_005F14E0
+} // namespace lift_005F1580
+
+// [0x005F3570] sub_005F3570 (24 bytes)
+namespace lift_005F3570 {
+// @name sub_005F3570
+// @summary Auto-lifted identical-shape clone of 0x004E5970 (Unknown::resolveAndAssignFromKey_004E5970).
+namespace lift_004E5970 {
+// Callee 0x006798D0 takes (out-pointer, key) on the stack, callee-cleans (no add esp after call).
+extern void* __stdcall ext_006798D0(void* out, uint32_t key);
+// Known callee 0x004E5850: Unknown::assignFromInputAndForward (Builds a temp std::string from a literal, assigns the optional input string into the sub-object at +0x18 when non-null, forwards the temp to the sub-object at +0x08, stores the result in *out, destroys the temp, and returns out.)
+// The asm passes (out, p) on the stack; here they are the saved-slot pointer and the first stack argument of this function.
+extern void* __thiscall ext_005F34E0(void* self, void* out, const char* p);
+
+// @name Unknown::resolveAndAssignFromKey_004E5970
+// @summary Saves ECX in a stack slot, resolves it through ext_006798D0 with constant key 0x93e1b8, and calls ext_004E5850 on the resolved object with the slot as out-pointer and the stack argument p; the slot is then restored to the callee's written result.
+void fn_005F3570(void* self, const char* p) {
+    void* slot = self;  // push ecx ; lea eax,[esp] -> out-pointer to the saved value
+    void* resolved = ext_006798D0(&slot, 0x945310);
+    ext_005F34E0(resolved, &slot, p);
+}
+} // namespace lift_004E5970
+} // namespace lift_005F3570
+
+// [0x005F4750] sub_005F4750 (236 bytes)
+namespace lift_005F4750 {
+// @name sub_005F4750
+// @summary Auto-lifted identical-shape clone of 0x005F4570 (Unknown::forEachMatchInRange).
+namespace lift_005F4570 {
+// Known callee 0x005F3E70: std::binary_search_checked (lower_bound via ext_004AB940 with iterator validation; returns found flag)
+extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
+extern void (*mem_00925134)();   // _invalid_parameter_noinfo (IAT slot)
+extern int mem_00B46790;         // global pointer to iterator-container object
+
+namespace {
+inline void* u2p(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+} // namespace
+
+// @name Unknown::forEachMatchInRange
+// @class Unknown
+// @summary Walks the uint32 pointer range at this+0x2c; for each element, optionally verifies it via the global search container (ext_005F3E70) and calls its vtable slot 0x68 with the float argument.
+// @field Unknown +0x30 uint32_t range_begin
+// @field Unknown +0x34 uint32_t range_end
+// @field iter +0x04 uint32_t field_0x04
+// @field iter +0x08 uint32_t end_ptr
+void fn_005F4750(void* self, float x) {
+    void* const container = static_cast<uint8_t*>(self) + 0x2c;
+    uint32_t cur = lift_field<uint32_t>(container, 0x04);
+    const uint32_t end = lift_field<uint32_t>(container, 0x08);
+    if (cur > end) {
+        mem_00925134();
+    }
+
+    uint32_t xbits = 0;
+    std::memcpy(&xbits, &x, sizeof(xbits));
+
+    while (cur != end) {
+        if (container == nullptr) {
+            mem_00925134();
+        }
+
+        bool doCall = true;
+        const uint32_t g = static_cast<uint32_t>(mem_00B46790);
+        if (g != 0) {
+            if (cur >= end) {
+                mem_00925134();
+            }
+            void* const gp = u2p(g);
+            const uint32_t gFirst = lift_field<uint32_t>(gp, 0x04);
+            const uint32_t gLast = lift_field<uint32_t>(gp, 0x08);
+            if (gFirst > gLast) {
+                mem_00925134();
+            }
+            const uint32_t found = ext_005F3E70(gp, u2p(gFirst), gp, u2p(gLast), u2p(cur), u2p(xbits));
+            doCall = (found & 0xFFu) != 0;
+        }
+
+        if (doCall) {
+            if (container == nullptr) {
+                mem_00925134();
+            }
+            if (cur >= end) {
+                mem_00925134();
+            }
+            void* const obj = u2p(lift_field<uint32_t>(u2p(cur), 0));
+            const uint32_t vtable = lift_field<uint32_t>(obj, 0x00);
+            const uint32_t fnAddr = lift_field<uint32_t>(u2p(vtable), 0x70);
+            auto method = reinterpret_cast<void(__thiscall*)(void*, float)>(u2p(fnAddr));
+            method(obj, x);
+        }
+
+        if (cur >= end) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_005F4570
+} // namespace lift_005F4750
+
+// [0x005F5080] sub_005F5080 (136 bytes)
+namespace lift_005F5080 {
+// @name sub_005F5080
+// @summary Auto-lifted identical-shape clone of 0x004CE4B0 (Unknown::registerTriggeredEventNames).
+namespace lift_004CE4B0 {
+// Known callee 0x004CD7E0: Unknown::insertCStringUniqueWithThrowStatic_004CD7E0
+extern void ext_005F4EF0(void* self, const char* a1);
+// Known callee 0x004CD890: Unknown::insertCStringUniqueWithThrowStatic_004CD890
+extern void ext_005F4F70(void* self, const char* a1);
+// Known callee 0x004CDA70: Unknown::insertCStringUniqueWithThrowStatic_004CDA70
+extern void ext_005F4BF0(void* self, const char* name);
+// Known callee 0x004CDB20: Unknown::insertCStringUniqueWithThrowStatic_004CDB20
+extern void ext_005F4C70(void* self, const char* s);
+// Known callee 0x004CDBD0: Unknown::insertCStringUniqueWithThrowStatic_004CDBD0
+extern void ext_005F4CF0(void* self, const char* a1);
+// Known callee 0x004CDC80: CallWithNamedString
+extern void ext_005F4D70(void* self, const char* name);
+// Known callee 0x004CDD00: Unknown::ForwardStringToStaticObjectChild_004CDD00
+extern void ext_005F4DF0(void* self, const char* name);
+// Known callee 0x004CDD80: Unknown::insertCStringUniqueWithThrow_004CDD80
+extern void ext_005F4E70(void* self, const char* a1);
+// Known callee 0x004CE420: Unknown::SetStringAndLookup
+extern void ext_005F4FF0(void* self, void* edx, uint32_t* out, const char* value);
+// Callee 0x006798D0 (91B, unlifted): stdcall(out, str), returns the object pointer in eax
+extern void* ext_006798D0(void* out, const char* str);
+
+extern int mem_0096CC8C;
+extern int mem_0096CC7C;
+extern int mem_0096CC68;
+extern int mem_0096CC58;
+extern int mem_0093E0D8;
+extern int mem_0096CC44;
+extern int mem_0096CC34;
+extern int mem_0096CC20;
+extern int mem_0096CC0C;
+
+// @name Unknown::registerTriggeredEventNames
+// @class Unknown
+// @summary Registers the TriggeredEventData type name and the set of script method/property names with the global name tables.
+void fn_005F5080(void* self) {
+    // Scratch slot: the original `push ecx` saves the incoming `this`; every
+    // subsequent call passes the address of this slot as its `this`.
+    void* scratch = self;
+
+    void* obj = ext_006798D0(&scratch, reinterpret_cast<const char*>(&mem_0096CC8C));
+    ext_005F4FF0(obj, nullptr, nullptr, nullptr);
+
+    ext_005F4BF0(&scratch, reinterpret_cast<const char*>(&mem_0096CC7C));
+    ext_005F4C70(&scratch, reinterpret_cast<const char*>(&mem_0096CC68));
+    ext_005F4CF0(&scratch, reinterpret_cast<const char*>(&mem_0096CC58));
+    ext_005F4D70(&scratch, reinterpret_cast<const char*>(&mem_0093E0D8));
+    ext_005F4DF0(&scratch, reinterpret_cast<const char*>(&mem_0096CC44));
+    ext_005F4E70(&scratch, reinterpret_cast<const char*>(&mem_0096CC34));
+    ext_005F4EF0(&scratch, reinterpret_cast<const char*>(&mem_0096CC20));
+    ext_005F4F70(&scratch, reinterpret_cast<const char*>(&mem_0096CC0C));
+}
+} // namespace lift_004CE4B0
+} // namespace lift_005F5080

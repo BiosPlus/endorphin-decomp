@@ -1265,3 +1265,85 @@ __stdcall int32_t fn_0077A740(void* a1, void* a2, uint32_t a3) {
     return -1;
 }
 } // namespace lift_0077A740
+
+// [0x0077A7C0] sub_0077A7C0 (128 bytes)
+namespace lift_0077A7C0 {
+// @name sub_0077A7C0
+// @summary Auto-lifted identical-shape clone of 0x0077A740 (Unknown::FindEntryIndexByKey).
+namespace lift_0077A740 {
+// Known callee 0x006FA5A0 (63B): called with ecx = a1 and one stack arg (r1); returns table pointer.
+extern void* ext_006FA5A0(void* self, uint32_t key);
+// Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex (Returns field +0x0C of the entry at index arg1 in the table pointed to by mem_00B5E434->+0x10, or 0 if the table, entry, or index slot is null.)
+extern uint32_t ext_006FC6E0(uint32_t index);
+// Known callee 0x0070AB10: sub_0070AB10 (Returns global int32 value from mem_00B5EBA0.)
+extern int32_t ext_007021F0(void);
+
+// @name Unknown::FindEntryIndexByKey
+// @summary Looks up a 3-arg entry for a2/a3, resolves a key via ext_006FA5A0 and a virtual call on the slot object, then scans a 12-byte-entry table backwards for a matching (key1,key2) pair; returns its index or -1.
+// @field Unknown +0x18 void** field_0x18
+// @field Unknown +0x30 uint32_t* field_0x30
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field UnknownEntry +0x00 uint32_t field_0x00
+// @field UnknownEntry +0x04 uint32_t field_0x04
+__stdcall int32_t fn_0077A7C0(void* a1, void* a2, uint32_t a3) {
+    // eax = a2, edx = a3
+    uint32_t* idxArr = lift_field<uint32_t*>(a2, 0x30);
+    uint32_t slot = idxArr[a3];
+    void** ptrArr = lift_field<void**>(a2, 0x18);
+    void* esi = ptrArr[slot];
+
+    uint32_t r0 = ext_007021F0();
+    uint32_t r1 = ext_006FC6E0(r0);
+    void* table = ext_006FA5A0(a1, r1);
+
+    // virtual call esi->vtbl[3](esi)
+    using VFn = void* (*)(void*);
+    void** vtbl = *static_cast<void***>(esi);
+    void* r3 = reinterpret_cast<VFn>(vtbl[3])(esi);
+
+    int32_t count = lift_field<int32_t>(table, 0x14);
+    uint8_t* base = lift_field<uint8_t*>(table, 0x10);
+
+    // Key pair derived from r3 (both zero when r3 is null)
+    uint32_t k1 = 0;
+    uint32_t k2 = 0;
+    if (r3 != nullptr) {
+        void* p = lift_field<void*>(r3, 4);
+        k2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+        k1 = lift_field<uint32_t>(p, 0);
+    }
+
+    for (int32_t i = count - 1; i >= 0; --i) {
+        uint8_t* entry = base + 12 * static_cast<size_t>(i);
+        if (lift_field<uint32_t>(entry, 0) == k1 && lift_field<uint32_t>(entry, 4) == k2) {
+            return i;
+        }
+    }
+    return -1;
+}
+} // namespace lift_0077A740
+} // namespace lift_0077A7C0
+
+// [0x0077FED0] sub_0077FED0 (32 bytes)
+namespace lift_0077FED0 {
+// @name sub_0077FED0
+// @summary Auto-lifted identical-shape clone of 0x0077FEB0 (Table::readDoubleAt_0077FEB0).
+namespace lift_0077FEB0 {
+// Known callee 0x007802A0: sub_007802A0 (no arguments; returns a pointer in EAX to the object whose +4 holds the table base).
+extern void* ext_007802A0();
+
+// @name Table::readDoubleAt_0077FEB0
+// @class Table
+// @summary Calls ext_007802A0 to get the table object, then returns the double at (table->+0x04) + 304*index + 0x110 (index = stack arg).
+// @field Table +0x04 void* base (table data pointer)
+// @field Table +0x110 double entry0_value (element stride 304 bytes; index scaled as idx*19*16)
+double fn_0077FED0(int32_t index) {
+    void* obj = ext_007802A0();
+    uint32_t scaled = static_cast<uint32_t>(index) * 19u;  // lea edx,[ecx+8*ecx]; lea ecx,[ecx+2*edx]
+    scaled <<= 4;                                          // shl ecx,4
+    void* base = lift_field<void*>(obj, 0x04);
+    return lift_field<double>(base, static_cast<ptrdiff_t>(scaled) + 0x118);
+}
+} // namespace lift_0077FEB0
+} // namespace lift_0077FED0

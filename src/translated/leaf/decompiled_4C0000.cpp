@@ -40,8 +40,10 @@ void __thiscall fn_004CCDE0(uint8_t* self) {
 } // namespace lift_004CCDE0
 #include <cmath>
 #include <cstdint>
+#include <cstring>
+#include <cstdlib>
 
-// [0x004C1AC0] sub_004C1AC0 (37 bytes)
+#include <cstdlib>
 namespace lift_004C1AC0 {
 // Known callee 0x004C0340: SetGlobalObjectFlag4IfPresent (If the global object pointer mem_00AE29D0 is non-null, set the byte at its +0x04 offset to 1.)
 extern void ext_004C0340();
@@ -3666,3 +3668,408 @@ void fn_004C9AC0(void* arg, uint8_t flag) {
     string_dtor(arg);
 }
 } // namespace lift_004C9AC0
+
+// [0x004C2C60] sub_004C2C60 (383 bytes)
+namespace lift_004C2C60 {
+// @name sub_004C2C60
+// @summary Auto-lifted identical-shape clone of 0x004C2960 (createOrClone_004C2960).
+namespace lift_004C2960 {
+// @name createOrClone_004C2960
+// @summary Factory function: default-constructs a 0x50-byte object if arg is null, or dynamic_casts arg and copy-constructs it (throwing on cast failure), then sets final vtables.
+// @field Obj_004C2960 +0x00 uint32_t vtable_0x00
+// @field Obj_004C2960 +0x04 uint32_t vtable_0x04
+// @field Obj_004C2960 +0x18 uint32_t vtable_0x18
+
+
+void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+void* ext_006A5C62(uint32_t size);
+void* ext_004C2410(void* self, void* src);
+void* ext_004ED640(void* self);
+void* ext_0041CDA0(void* dst);
+void* ext_00403560(void* self, const void* src);
+[[noreturn]] void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint8_t mem_0092F9D4[];
+extern uint8_t mem_009D47A4[];
+extern uint8_t mem_00A2E2F8[];
+extern uint8_t mem_00A39920[];
+
+void* fn_004C2C60(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004ED640(obj);
+        lift_field<uint32_t>(obj, 0x00) = 0x944614u;
+        lift_field<uint32_t>(obj, 0x04) = 0x9445E8u;
+        lift_field<uint32_t>(obj, 0x18) = 0x9445D8u;
+        return obj;
+    }
+
+    void* casted = ext_006A6E9E(src, 0, mem_00A2E2F8, mem_00A39920, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004C2410(obj, casted);
+        lift_field<uint32_t>(obj, 0x00) = 0x944614u;
+        lift_field<uint32_t>(obj, 0x04) = 0x9445E8u;
+        lift_field<uint32_t>(obj, 0x18) = 0x9445D8u;
+        return obj;
+    }
+
+    alignas(8) uint8_t typeNameStr[0x1C];
+    alignas(8) uint8_t prefixStr[0x1C];
+    alignas(8) uint8_t fullMsgStr[0x1C];
+    alignas(8) uint8_t exceptionObj[0x28];
+
+    void* typeNamePtr = ext_0041CDA0(typeNameStr);
+
+    using StringCtorFn = void* (*)(void* self, const void* cstr);
+    auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    void* prefixPtr = stringCtor(prefixStr, mem_0092F9D4);
+
+    using StringConcatFn = void* (*)(void* out, const void* lhs, const void* rhs);
+    auto stringConcat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+    void* fullMsgPtr = stringConcat(fullMsgStr, prefixPtr, typeNamePtr);
+
+    ext_00403560(exceptionObj, fullMsgPtr);
+    ext_006A6DD2(exceptionObj, mem_009D47A4);
+}
+} // namespace lift_004C2960
+} // namespace lift_004C2C60
+
+// [0x004C2DE0] sub_004C2DE0 (383 bytes)
+namespace lift_004C2DE0 {
+// @name sub_004C2DE0
+// @summary Auto-lifted identical-shape clone of 0x004C2960 (createOrClone_004C2960).
+namespace lift_004C2960 {
+// @name createOrClone_004C2960
+// @summary Factory function: default-constructs a 0x50-byte object if arg is null, or dynamic_casts arg and copy-constructs it (throwing on cast failure), then sets final vtables.
+// @field Obj_004C2960 +0x00 uint32_t vtable_0x00
+// @field Obj_004C2960 +0x04 uint32_t vtable_0x04
+// @field Obj_004C2960 +0x18 uint32_t vtable_0x18
+
+
+void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+void* ext_006A5C62(uint32_t size);
+void* ext_004C2410(void* self, void* src);
+void* ext_004ED640(void* self);
+void* ext_0041CDA0(void* dst);
+void* ext_00403560(void* self, const void* src);
+[[noreturn]] void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint8_t mem_0092F9D4[];
+extern uint8_t mem_009D47A4[];
+extern uint8_t mem_00A2E2F8[];
+extern uint8_t mem_00A39944[];
+
+void* fn_004C2DE0(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004ED640(obj);
+        lift_field<uint32_t>(obj, 0x00) = 0x9446ACu;
+        lift_field<uint32_t>(obj, 0x04) = 0x944680u;
+        lift_field<uint32_t>(obj, 0x18) = 0x944670u;
+        return obj;
+    }
+
+    void* casted = ext_006A6E9E(src, 0, mem_00A2E2F8, mem_00A39944, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004C2410(obj, casted);
+        lift_field<uint32_t>(obj, 0x00) = 0x9446ACu;
+        lift_field<uint32_t>(obj, 0x04) = 0x944680u;
+        lift_field<uint32_t>(obj, 0x18) = 0x944670u;
+        return obj;
+    }
+
+    alignas(8) uint8_t typeNameStr[0x1C];
+    alignas(8) uint8_t prefixStr[0x1C];
+    alignas(8) uint8_t fullMsgStr[0x1C];
+    alignas(8) uint8_t exceptionObj[0x28];
+
+    void* typeNamePtr = ext_0041CDA0(typeNameStr);
+
+    using StringCtorFn = void* (*)(void* self, const void* cstr);
+    auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    void* prefixPtr = stringCtor(prefixStr, mem_0092F9D4);
+
+    using StringConcatFn = void* (*)(void* out, const void* lhs, const void* rhs);
+    auto stringConcat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+    void* fullMsgPtr = stringConcat(fullMsgStr, prefixPtr, typeNamePtr);
+
+    ext_00403560(exceptionObj, fullMsgPtr);
+    ext_006A6DD2(exceptionObj, mem_009D47A4);
+}
+} // namespace lift_004C2960
+} // namespace lift_004C2DE0
+
+// [0x004C90B0] sub_004C90B0 (347 bytes)
+namespace lift_004C90B0 {
+// @name sub_004C90B0
+// @summary Auto-lifted identical-shape clone of 0x004C8DF0 (TypedWrapper::createOrThrow).
+namespace lift_004C8DF0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004A6970: sub_004A6970 (thiscall, this in ecx, one stack argument; constructs the member at +0x04.)
+extern void* ext_004A6970(void* self, const void* src);
+// Known callee 0x004C7270: TypeInfoNameTempPassthrough_004C7270 (Fills the passed std::string with the type_info name and returns it unchanged.)
+extern void* ext_004C7270(void* arg);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string; returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+extern int mem_00A3A44C;   // global std::type_info object (source type)
+extern int mem_00A3A7A4;   // global std::type_info object (target type)
+extern int mem_0092F9D4;   // .rdata message prefix string
+extern int mem_009D47A4;   // _ThrowInfo for the thrown exception
+extern int mem_00924FE4;   // IAT: std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FD0;   // IAT: std::operator+(string, string)
+
+// @name TypedWrapper::createOrThrow
+// @class TypedWrapper
+// @summary Dynamic-casts arg to the target type and allocates a 0x14-byte wrapper around the cast sub-object; throws with a type-name message when the cast fails. A null arg yields a zeroed wrapper.
+// @field TypedWrapper +0x00 uint32_t vtable
+// @field TypedWrapper +0x04 uint8_t inner[0x10]
+// @field TypedWrapper +0x08 uint32_t field_0x08
+// @field TypedWrapper +0x0C uint32_t field_0x0C
+// @field TypedWrapper +0x10 uint32_t field_0x10
+void* fn_004C90B0(void* arg) {
+    if (arg == nullptr) {
+        auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        *reinterpret_cast<uint32_t*>(obj + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(obj) = 0x945C68u;
+        return obj;
+    }
+
+    void* cast = ext_006A6E9E(arg, 0, &mem_00A3A44C, &mem_00A3A7A4, 0);
+    if (cast == nullptr) {
+        // The original reaches the string ctor and operator+ through the IAT slots
+        // mem_00924FE4 / mem_00924FD0; std::string below performs the same work.
+        (void)&mem_00924FE4;
+        (void)&mem_00924FD0;
+        std::string info;
+        auto* src = static_cast<std::string*>(ext_004C7270(&info));
+        std::string prefix(reinterpret_cast<const char*>(&mem_0092F9D4));
+        std::string message = prefix + *src;
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);  // CxxThrowException does not return
+        return nullptr;
+    }
+
+    auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    auto* inner = static_cast<uint8_t*>(cast) + 0x04;
+    *reinterpret_cast<uint32_t*>(obj) = 0x00945C38u;
+    ext_004A6970(obj + 0x04, inner);
+    *reinterpret_cast<uint32_t*>(obj) = 0x945C68u;
+    return obj;
+}
+} // namespace lift_004C8DF0
+} // namespace lift_004C90B0
+
+// [0x004C9210] sub_004C9210 (347 bytes)
+namespace lift_004C9210 {
+// @name sub_004C9210
+// @summary Auto-lifted identical-shape clone of 0x004C8DF0 (TypedWrapper::createOrThrow).
+namespace lift_004C8DF0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004A6970: sub_004A6970 (thiscall, this in ecx, one stack argument; constructs the member at +0x04.)
+extern void* ext_004A6970(void* self, const void* src);
+// Known callee 0x004C7270: TypeInfoNameTempPassthrough_004C7270 (Fills the passed std::string with the type_info name and returns it unchanged.)
+extern void* ext_004C7270(void* arg);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string; returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+extern int mem_00A3A44C;   // global std::type_info object (source type)
+extern int mem_00A3A7CC;   // global std::type_info object (target type)
+extern int mem_0092F9D4;   // .rdata message prefix string
+extern int mem_009D47A4;   // _ThrowInfo for the thrown exception
+extern int mem_00924FE4;   // IAT: std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FD0;   // IAT: std::operator+(string, string)
+
+// @name TypedWrapper::createOrThrow
+// @class TypedWrapper
+// @summary Dynamic-casts arg to the target type and allocates a 0x14-byte wrapper around the cast sub-object; throws with a type-name message when the cast fails. A null arg yields a zeroed wrapper.
+// @field TypedWrapper +0x00 uint32_t vtable
+// @field TypedWrapper +0x04 uint8_t inner[0x10]
+// @field TypedWrapper +0x08 uint32_t field_0x08
+// @field TypedWrapper +0x0C uint32_t field_0x0C
+// @field TypedWrapper +0x10 uint32_t field_0x10
+void* fn_004C9210(void* arg) {
+    if (arg == nullptr) {
+        auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        *reinterpret_cast<uint32_t*>(obj + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(obj) = 0x945C70u;
+        return obj;
+    }
+
+    void* cast = ext_006A6E9E(arg, 0, &mem_00A3A44C, &mem_00A3A7CC, 0);
+    if (cast == nullptr) {
+        // The original reaches the string ctor and operator+ through the IAT slots
+        // mem_00924FE4 / mem_00924FD0; std::string below performs the same work.
+        (void)&mem_00924FE4;
+        (void)&mem_00924FD0;
+        std::string info;
+        auto* src = static_cast<std::string*>(ext_004C7270(&info));
+        std::string prefix(reinterpret_cast<const char*>(&mem_0092F9D4));
+        std::string message = prefix + *src;
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);  // CxxThrowException does not return
+        return nullptr;
+    }
+
+    auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    auto* inner = static_cast<uint8_t*>(cast) + 0x04;
+    *reinterpret_cast<uint32_t*>(obj) = 0x00945C38u;
+    ext_004A6970(obj + 0x04, inner);
+    *reinterpret_cast<uint32_t*>(obj) = 0x945C70u;
+    return obj;
+}
+} // namespace lift_004C8DF0
+} // namespace lift_004C9210
+
+// [0x004C96D0] sub_004C96D0 (211 bytes)
+namespace lift_004C96D0 {
+// @name sub_004C96D0
+// @summary Auto-lifted identical-shape clone of 0x005886F0 (Vector::InsertUniqueName).
+namespace lift_005886F0 {
+// Callees (names per liftwork callee metadata)
+extern void* __thiscall ext_004142E0(void* self, const void* a, const void* b);
+extern void* ext_004276B0(void* dst, const void* src);
+extern void* ext_004C73A0(void);
+extern bool __thiscall ext_005CD120(void* self, const void* value);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 std::string slots (IAT contents, see mem_ notes in liftwork metadata)
+extern int mem_00924FE0;  // basic_string copy ctor
+extern int mem_00924FF4;  // basic_string dtor
+
+// Typed views of the IAT slots (thiscall)
+using StrCopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+using StrDtorFn     = void  (__thiscall*)(void* self);
+
+// @name Vector::InsertUniqueName
+// @class Vector
+// @summary Inserts a copy of a std::string into the sorted vector if not already present; returns true when inserted. If not inserted and throwOnDup is set, throws an exception built from the name and a static string.
+bool fn_004C96D0(void* self, const void* name, bool throwOnDup) {
+    // Original reads the first dword of the name object (result stored to a dead local).
+    (void)*static_cast<const volatile uint32_t*>(name);
+
+    bool inserted;
+    {
+        // 24-byte MSVC std::string temporary (copy of *name)
+        alignas(8) unsigned char key[0x18];
+        auto copyCtor = reinterpret_cast<StrCopyCtorFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+        auto dtor = reinterpret_cast<StrDtorFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+        copyCtor(key, name);
+        inserted = ext_005CD120(self, key);
+        dtor(key);
+    }
+
+    if (inserted) {
+        return true;
+    }
+    if (!throwOnDup) {
+        return false;
+    }
+
+    // Build the exception message and throw.
+    alignas(8) unsigned char msg[0x18];
+    ext_004276B0(msg, name);
+    void* staticStr = ext_004C73A0();
+
+    alignas(8) unsigned char exc[0x18];
+    ext_004142E0(exc, staticStr, msg);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278)));
+    // Unreachable: _CxxThrowException never returns.
+    std::abort();
+}
+} // namespace lift_005886F0
+} // namespace lift_004C96D0
+
+// [0x004CFB90] sub_004CFB90 (153 bytes)
+namespace lift_004CFB90 {
+// @name sub_004CFB90
+// @summary Auto-lifted identical-shape clone of 0x004CCF10 (NMData::Object::destructorBody).
+namespace lift_004CCF10 {
+// Known callee 0x0046AC30: sub_0046AC30 (Pure jump thunk forwarding to sub_006246B0.)
+extern void __thiscall ext_004CE8D0(void* self);
+// Known callee 0x004C2330: sub_004C2330 (154B)
+extern void __thiscall ext_004C2330(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name NMData::Object::destructorBody
+// @class NMData::Object
+// @summary Resets the vtable pointers of this object, frees the optional buffer at +0x180 (via sub_0046AC30 and MFC80 ord_764), then runs the base teardown sub_004C2330.
+// @field NMData::Object +0x00 void* field_0x00
+// @field NMData::Object +0x04 void* field_0x04
+// @field NMData::Object +0x08 void* field_0x08
+// @field NMData::Object +0x0C void* field_0x0C
+// @field NMData::Object +0x150 void* field_0x150
+// @field NMData::Object +0x154 void* field_0x154
+// @field NMData::Object +0x158 void* field_0x158
+// @field NMData::Object +0x180 void* field_0x180
+extern void __thiscall fn_004CFB90(void* self) {
+    // Vtable pointer stores (MSVC EH frame setup/teardown around these is omitted;
+    // it has no portable equivalent and only guards the unwind state).
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(uintptr_t(0x94785C));
+    lift_field<void*>(self, 0x04) = reinterpret_cast<void*>(uintptr_t(0x947814));
+    lift_field<void*>(self, 0x08) = reinterpret_cast<void*>(uintptr_t(0x9477D4));
+    lift_field<void*>(self, 0x0C) = reinterpret_cast<void*>(uintptr_t(0x947784));
+    lift_field<void*>(self, 0x150) = reinterpret_cast<void*>(uintptr_t(0x94776C));
+    lift_field<void*>(self, 0x154) = reinterpret_cast<void*>(uintptr_t(0x94775C));
+    lift_field<void*>(self, 0x158) = reinterpret_cast<void*>(uintptr_t(0x947730));
+
+    void* obj = lift_field<void*>(self, 0x184);
+    if (obj != nullptr) {
+        ext_004CE8D0(obj);
+        ext_006A5C5C(obj);
+    }
+
+    ext_004C2330(self);
+}
+} // namespace lift_004CCF10
+} // namespace lift_004CFB90

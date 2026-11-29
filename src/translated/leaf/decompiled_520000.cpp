@@ -23,6 +23,7 @@ void* fn_0052EFC0() {
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
+#include <stdexcept>
 
 // [0x0052F020] sub_0052F020 (86 bytes)
 namespace lift_0052F020 {
@@ -3369,3 +3370,61 @@ void __thiscall sub_0052FB80(void* self)
     ext_0053A810(self);
 }
 } // namespace lift_0052FB80
+
+// [0x00520BD0] sub_00520BD0 (30 bytes)
+namespace lift_00520BD0 {
+// @name sub_00520BD0
+// @summary Auto-lifted identical-shape clone of 0x0040E820 (OpenCharacterDialog::vfunc_89).
+namespace lift_0040E820 {
+// @name OpenCharacterDialog::vfunc_89
+// @class OpenCharacterDialog
+// @summary Auto-lifted identical-shape clone of 0x0040E7E0 (AddCharacterDialog::vfunc_89).
+namespace lift_0040E7E0 {
+// Known callee 0x0040DA90: ListBox::addDefaultItems (Adds two default string items to the ListBox control.)
+extern void ext_0051E800(void* self);
+// Known callee 0x0040E780: sub_0040E780 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
+extern void ext_0051E940(void* self);
+// Known callee 0x0040E7C0: sub_0040E7C0 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
+extern void ext_0051E2C0(void* self);
+// Known callee 0x0040C330: Unknown::UpdateSelectionMarker_0040C330 (Sends message 0x18B to the control handle at +0xA4 and then message 0x186 with wParam 1 (count >= 2) or -1 (otherwise).)
+extern void ext_00520910(void* self);
+
+// @name AddCharacterDialog::vfunc_89
+// @class AddCharacterDialog
+// @summary Populates the dialog's list box with default items, runs two follow-up helpers on the same object, then tail-calls the selection-marker update.
+void fn_00520BD0(void* self) {
+    ext_0051E800(self);
+    ext_0051E940(self);
+    ext_0051E2C0(self);
+    ext_00520910(self);
+}
+} // namespace lift_0040E7E0
+} // namespace lift_0040E820
+} // namespace lift_00520BD0
+
+// [0x005274F0] sub_005274F0 (117 bytes)
+namespace lift_005274F0 {
+// @name sub_005274F0
+// @summary Auto-lifted identical-shape clone of 0x004FE000 (Unknown::CreateAndRegisterChild).
+namespace lift_004FE000 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __fastcall ext_00527310(void* self, void* edx, void* owner, uint32_t a1, uint32_t a2, uint32_t a3);
+extern int32_t __cdecl ext_00665870(void);
+extern void __fastcall ext_00666670(void* self, void* edx, void* obj);
+
+// @name Unknown::CreateAndRegisterChild
+// @class Unknown
+// @summary Allocates a 0x50-byte object, initializes it with this and three args, and registers it with the global manager.
+extern void __fastcall fn_005274F0(void* self, void* edx, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)edx;
+    void* mem = ext_006A5C62(0x28);
+    void* obj = nullptr;
+    if (mem) {
+        obj = ext_00527310(mem, nullptr, self, a1, a2, a3);
+    }
+    void* mgr = (void*)(uintptr_t)ext_00665870();
+    ext_00666670(mgr, nullptr, obj);
+}
+} // namespace lift_004FE000
+} // namespace lift_005274F0

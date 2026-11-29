@@ -3281,3 +3281,79 @@ void* fn_00428AB0(void* self, void* src) {
     return self;
 }
 } // namespace lift_00428AB0
+
+// [0x004246E0] sub_004246E0 (209 bytes)
+namespace lift_004246E0 {
+// @name sub_004246E0
+// @summary Auto-lifted identical-shape clone of 0x00424520 (SyncCheckStateAndPost).
+namespace lift_00424520 {
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+extern void ext_006A5F4A(uint32_t self, uint32_t arg);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(uint32_t self, uint32_t arg);
+// Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164.)
+extern void ext_006A5FDA(uint32_t self, uint32_t arg);
+// USER32!SendMessageA IAT slot.
+extern int mem_00925694;
+// MFC80!ord_876 IAT slot.
+extern int mem_00924300;
+
+// @name SyncCheckStateAndPost
+// @class Unknown
+// @summary Queries a virtual state check on the sub-object at +0x74; if it passes, reads the checked state of the control at +0x3F0/+0x4EC via SendMessageA (BM_GETCHECK) and forwards the result to the MFC80 helpers on the +0x2D4 sub-object.
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x7C uint8_t field_0x7C
+// @field Unknown +0x3F0 uint32_t field_0x3F0
+// @field Unknown +0x4EC uint32_t field_0x4EC
+void __thiscall fn_004246E0(void* self) {
+    using Addr = uint32_t;
+    const Addr S = static_cast<Addr>(reinterpret_cast<uintptr_t>(self));
+
+    auto ptr_of = [](Addr a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); };
+    auto word = [&](Addr base, ptrdiff_t off) -> Addr& {
+        return lift_field<Addr>(ptr_of(base), off);
+    };
+    auto byte_at = [&](Addr base, ptrdiff_t off) -> uint8_t& {
+        return lift_field<uint8_t>(ptr_of(base), off);
+    };
+    using FnSend = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    auto send_message = [](uint32_t hwnd, uint32_t msg, uint32_t wp, uint32_t lp) -> int32_t {
+        return (*reinterpret_cast<FnSend*>(&mem_00925694))(hwnd, msg, wp, lp);
+    };
+
+    // Virtual check on the object at +0x74 (vtable slot 54).
+    const Addr A = word(S, 0x74);
+    const Addr vt = word(A, 0);
+    using FnVirt = uint8_t(__thiscall*)(void*);
+    const uint8_t ok = reinterpret_cast<FnVirt>(static_cast<uintptr_t>(word(vt, 0xDC)))(ptr_of(A));
+    if (ok == 0) {
+        return;
+    }
+
+    if (byte_at(S, 0x7C) == 0) {
+        // BM_GETCHECK (0xF0) on the control at +0x3F0.
+        if (send_message(word(S, 0x498), 0xF0, 0, 0) != 0) {
+            // BM_GETCHECK on the control at +0x4EC; 1 == BST_CHECKED.
+            const int32_t state = send_message(word(S, 0x4EC), 0xF0, 0, 0);
+            if (state == 1) {
+                ext_006A5F50(S + 0x37C, 0x0092ECA0u);
+                return;
+            }
+            // Otherwise: MFC80!ord_876 on the sub-object at +0xC8, then forward it.
+            using FnThisRet = uint32_t(__thiscall*)(void*);
+            const Addr r = (*reinterpret_cast<FnThisRet*>(&mem_00924300))(ptr_of(S + 0xD0));
+            ext_006A5F50(S + 0x37C, r);
+            ext_006A5FDA(S + 0x37C, 1);
+            return;
+        }
+    }
+
+    // Fallback path: if the +0x4EC control is not checked, forward the +0xC8 sub-object.
+    if (send_message(word(S, 0x4EC), 0xF0, 0, 0) == 0) {
+        ext_006A5F4A(S + 0x37C, S + 0xD0);
+    }
+    ext_006A5F50(S + 0x37C, 0x0092ECA8u);
+    ext_006A5FDA(S + 0x37C, 0);
+}
+} // namespace lift_00424520
+} // namespace lift_004246E0

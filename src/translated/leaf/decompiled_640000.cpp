@@ -25,8 +25,10 @@ uint32_t fn_00648480(void* self) {
 #include <cstring>
 #include <stdexcept>
 #include <cmath>
+#include <cstddef>
+#include <cstdlib>
 
-// [0x00647F00] sub_00647F00 (18 bytes)
+#include <cstdlib>
 namespace lift_00647F00 {
 // @name sub_00647F00
 // @summary Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).
@@ -3397,3 +3399,167 @@ void* fn_00646BB0(void* src) {
     return ext_006461B0(obj, cast);
 }
 } // namespace lift_00646BB0
+
+// [0x00645630] sub_00645630 (60 bytes)
+namespace lift_00645630 {
+// @name sub_00645630
+// @summary Auto-lifted identical-shape clone of 0x005FC050 (makeFromTypeName_005FC050).
+namespace lift_005FC050 {
+// @name makeFromTypeName_005FC050
+// @summary Gets the type_info name of a static type and forwards it as std::string to sub_0066AC90, returning the sret result
+typedef const char*(__thiscall* TypeInfoNameFn)(void* self, void* node);
+typedef void(__thiscall* StringCtorFn)(void* self, const char* s);
+
+extern uint8_t mem_00925354[4];
+extern uint8_t mem_00924FE4[4];
+extern uint8_t mem_00A9BCCC[4];
+extern uint8_t mem_00B5CE94[4];
+extern void* __cdecl ext_0066AC90(void* out, std::string s);
+
+void* __cdecl fn_00645630(void* out)
+{
+    TypeInfoNameFn nameFn = *reinterpret_cast<TypeInfoNameFn*>(mem_00925354);
+    const char* name = nameFn(mem_00A9BCCC, mem_00B5CE94);
+    (void)&mem_00924FE4;
+    ext_0066AC90(out, std::string(name));
+    return out;
+}
+} // namespace lift_005FC050
+} // namespace lift_00645630
+
+// [0x00645730] sub_00645730 (182 bytes)
+namespace lift_00645730 {
+// @name sub_00645730
+// @summary Auto-lifted identical-shape clone of 0x00645880 (NullRelationship::vfunc_41).
+namespace lift_00645880 {
+extern int mem_00925134;
+
+// @name NullRelationship::vfunc_41
+// @class NullRelationship
+// @summary Stores the first three floats of the input vector as doubles into the
+//          element records at offsets +0x48, +0x60 and +0x78 of the buffer pointed to by
+//          this+0x10, validating that each element record range is non-empty and large enough.
+// @field NullRelationship +0x10 uint32_t field_0x10
+// @field NullRelationship +0x14 uint32_t field_0x14
+void fn_00645730(void* self, const float* v) {
+    // mem_00925134 holds the IAT slot of _invalid_parameter_noinfo (noreturn error handler).
+    auto invalid_parameter = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x10);
+    const uint32_t end = lift_field<uint32_t>(self, 0x14);
+
+    // Element count = (end - begin) / 12 (signed division), compared unsigned as in the original.
+    auto element_count = [](uint32_t b, uint32_t e) -> uint32_t {
+        const int32_t diff = static_cast<int32_t>(e - b);
+        return static_cast<uint32_t>(diff / 12);
+    };
+
+    auto store_double = [](uint32_t base, ptrdiff_t offset, float value) {
+        auto* dst = reinterpret_cast<double*>(static_cast<uintptr_t>(base) + static_cast<uintptr_t>(offset));
+        *dst = static_cast<double>(value);
+    };
+
+    // x -> element +0x48, requires count > 3
+    if (begin == 0 || element_count(begin, end) <= 3) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x50, v[0]);
+
+    // y -> element +0x60, requires count > 4
+    if (begin == 0 || element_count(begin, end) <= 4) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x68, v[1]);
+
+    // z -> element +0x78, requires count > 5
+    if (begin == 0 || element_count(begin, end) <= 5) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x80, v[2]);
+
+    (void)self;
+}
+} // namespace lift_00645880
+} // namespace lift_00645730
+
+// [0x00647120] sub_00647120 (90 bytes)
+namespace lift_00647120 {
+// @name sub_00647120
+// @summary Auto-lifted identical-shape clone of 0x00610480 (sub_00610480).
+namespace lift_00610480 {
+// @name sub_00610480
+// @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
+namespace lift_004C9860 {
+// TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
+extern DWORD mem_fs_0;
+// Guard word: bit 0 marks that the static object below has been initialized.
+extern DWORD mem_00B544B0;
+// Static object (global) whose address is returned; also the `this` passed to ext_004C94E0.
+extern DWORD mem_00B5448C;
+
+// __thiscall: ECX = &mem_00AE3D94, no stack arguments.
+extern void __thiscall ext_00646FC0(void* self);
+// __cdecl: one stack argument (0x00918AE0), caller pops.
+extern void ext_006A6C87(DWORD arg);
+
+// @name initStaticObjectOnce_004C9860
+// @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
+void* fn_00647120() {
+    // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
+    DWORD frame[3];
+    frame[0] = mem_fs_0;
+    frame[1] = 0x8AF6CEu;
+    frame[2] = 0xFFFFFFFFu;
+    mem_fs_0 = static_cast<DWORD>(reinterpret_cast<uintptr_t>(frame));
+
+    if ((mem_00B544B0 & 1u) == 0) {
+        mem_00B544B0 |= 1u;
+        frame[2] = 0;
+        ext_00646FC0(&mem_00B5448C);
+        ext_006A6C87(0x920920u);
+    }
+
+    mem_fs_0 = frame[0];
+    return &mem_00B5448C;
+}
+} // namespace lift_004C9860
+} // namespace lift_00610480
+} // namespace lift_00647120
+
+// [0x00647C70] sub_00647C70 (35 bytes)
+namespace lift_00647C70 {
+// @name sub_00647C70
+// @summary Auto-lifted identical-shape clone of 0x006AECA0 (GWCCategoryItem::vfunc_5).
+namespace lift_006AECA0 {
+// Known callee 0x006A7B90: sub_006A7B90 (7 bytes), takes the object pointer in ecx.
+extern void ext_0065A9B0(void* self);
+// Known callee 0x006ACDF0: GWCHotLinkItem::vfunc_5 (41 bytes), __thiscall with two stack arguments.
+extern void ext_00647AE0(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name GWCCategoryItem::vfunc_5
+// @class GWCCategoryItem
+// @summary Calls sub_006A7B90 on the object stored at field_0x14, then forwards the two argument words to GWCHotLinkItem::vfunc_5 on this.
+// @field GWCCategoryItem +0x14 void* field_0x14
+void fn_00647C70(void* self, uint32_t arg1, uint32_t arg2) {
+    ext_0065A9B0(lift_field<void*>(self, 0xA4));
+    ext_00647AE0(self, arg1, arg2);
+}
+} // namespace lift_006AECA0
+} // namespace lift_00647C70
+
+// [0x0064CB00] sub_0064CB00 (20 bytes)
+namespace lift_0064CB00 {
+// @name sub_0064CB00
+// @summary Auto-lifted identical-shape clone of 0x0064C950 (Unknown::forwardFloatToSubobject_0064C950).
+namespace lift_0064C950 {
+extern void ext_0064C970(void* target, float value);
+
+// @name Unknown::forwardFloatToSubobject_0064C950
+// @class Unknown
+// @summary Forwards a float argument, with this+0x6C as a pointer, to sub_0064BDE0; callee pops its args (ret 4 on caller side).
+void fn_0064CB00(void* self, float value) {
+    void* target = static_cast<uint8_t*>(self) + 0x6C;
+    ext_0064C970(target, value);
+}
+} // namespace lift_0064C950
+} // namespace lift_0064CB00

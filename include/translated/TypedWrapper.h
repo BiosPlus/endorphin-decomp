@@ -8,10 +8,10 @@
 // Recovered field layout for TypedWrapper:
 namespace lifted_layout {
 struct TypedWrapper_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x004C8DF0)
-    // +0x4   uint8_t                  inner[0x10]  (evidence: 0x004C8DF0)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x004C8DF0)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004C8DF0)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x004C8DF0)
+    // +0x0   uint32_t                 vtable  (evidence: 0x004C8DF0, 0x004C90B0, 0x004C9210)
+    // +0x4   uint8_t                  inner[0x10]  (evidence: 0x004C8DF0, 0x004C90B0, 0x004C9210)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004C8DF0, 0x004C90B0, 0x004C9210)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004C8DF0, 0x004C90B0, 0x004C9210)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004C8DF0, 0x004C90B0, 0x004C9210)
 };
 } // namespace lifted_layout

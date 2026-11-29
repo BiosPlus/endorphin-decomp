@@ -47,6 +47,7 @@ void sub_004B7030(float *out)
     out[2] = mem_00A384A4;
 }
 } // namespace lift_004B7030
+#include <iostream>
 
 // [0x004B4740] sub_004B4740 (37 bytes)
 namespace lift_004B4740 {
@@ -5104,3 +5105,47 @@ void __stdcall fn_004BB410(void* self, void* key) {
 }
 } // namespace lift_004BB300
 } // namespace lift_004BB410
+
+// [0x004B6A60] sub_004B6A60 (112 bytes)
+namespace lift_004B6A60 {
+// @name sub_004B6A60
+// @summary Auto-lifted identical-shape clone of 0x0046B120 (OwnedPointerRange::truncateFromIndex).
+namespace lift_0046B120 {
+extern void ext_004B69A0(void* self, uint32_t index, uint32_t arg);
+// Known callee 0x00536230: deleteRangeChecked
+extern void ext_004B6680(uint8_t* self, const void* owner, uint32_t* first, uint32_t* last);
+extern void* mem_00925134;
+
+// @name OwnedPointerRange::truncateFromIndex
+// @class OwnedPointerRange
+// @summary If index is within [begin, end), deletes the owned elements from begin+index to end, then calls sub_004B69A0(index, 0).
+// @field OwnedPointerRange +0x04 uint32_t begin
+// @field OwnedPointerRange +0x08 uint32_t end
+void fn_004B6A60(void* self, uint32_t index) {
+    auto* w = reinterpret_cast<uint32_t*>(self);
+
+    if (w[1] != 0) {
+        uint32_t begin = w[1];
+        uint32_t end = w[2];
+        if (index < ((end - begin) >> 2)) {
+            if (begin > end) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            uint32_t b = w[1];
+            if (b > w[2]) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            uint32_t pos = b + 4 * index;
+            if (pos > w[2] || pos < w[1]) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            ext_004B6680(static_cast<uint8_t*>(self),
+                         static_cast<const void*>(self),
+                         reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(pos)),
+                         reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(end)));
+        }
+    }
+    ext_004B69A0(self, index, 0);
+}
+} // namespace lift_0046B120
+} // namespace lift_004B6A60

@@ -70,6 +70,7 @@ void __stdcall sub_0050EE70(uint32_t begin, uint32_t end) {
 } // namespace lift_0050EE70
 #include <memory>
 #include <cstddef>
+#include <stdexcept>
 
 // [0x00503CA0] sub_00503CA0 (37 bytes)
 namespace lift_00503CA0 {
@@ -7026,3 +7027,66 @@ void fn_005039A0()
     ((void(*)(void*, const char*))ext_00502CE0)(&holder, mem_0094F048);
 }
 } // namespace lift_005039A0
+
+// [0x00509E30] sub_00509E30 (117 bytes)
+namespace lift_00509E30 {
+// @name sub_00509E30
+// @summary Auto-lifted identical-shape clone of 0x004FE000 (Unknown::CreateAndRegisterChild).
+namespace lift_004FE000 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __fastcall ext_00508D30(void* self, void* edx, void* owner, uint32_t a1, uint32_t a2, uint32_t a3);
+extern int32_t __cdecl ext_00665870(void);
+extern void __fastcall ext_00666670(void* self, void* edx, void* obj);
+
+// @name Unknown::CreateAndRegisterChild
+// @class Unknown
+// @summary Allocates a 0x50-byte object, initializes it with this and three args, and registers it with the global manager.
+extern void __fastcall fn_00509E30(void* self, void* edx, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)edx;
+    void* mem = ext_006A5C62(0x28);
+    void* obj = nullptr;
+    if (mem) {
+        obj = ext_00508D30(mem, nullptr, self, a1, a2, a3);
+    }
+    void* mgr = (void*)(uintptr_t)ext_00665870();
+    ext_00666670(mgr, nullptr, obj);
+}
+} // namespace lift_004FE000
+} // namespace lift_00509E30
+
+// [0x0050C0E0] sub_0050C0E0 (126 bytes)
+namespace lift_0050C0E0 {
+// @name sub_0050C0E0
+// @summary Auto-lifted identical-shape clone of 0x0050C060 (Unknown::allocAndInitIndexed_0050C060).
+namespace lift_0050C060 {
+// Known callee 0x0050B9B0: Unknown::InitIndexedVectorCount (returns self; stack args: vec, obj, v3, key, v5)
+extern void* __fastcall ext_0050BBD0(void* self, uint32_t edx_unused, void* vec, uint32_t obj, uint32_t v3, uint32_t key, uint32_t v5);
+// Known callee 0x00665870: sub_00665870 (cdecl, no args; returns global int32 mem_00B59420)
+extern int32_t ext_00665870(void);
+// Known callee 0x00666670: sub_00666670 (thiscall with one stack arg; ecx = self)
+extern void __fastcall ext_00666670(void* self, uint32_t edx_unused, uint32_t a1);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl allocator thunk; pushes size, returns pointer)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+
+// @name Unknown::allocAndInitIndexed_0050C060
+// @class Unknown
+// @summary Allocates a 0x28-byte object, initializes it via 0x0050B9B0 when allocation succeeds, passes the result to 0x00666670, and returns the second argument.
+extern uint32_t __fastcall fn_0050C0E0(void* self, uint32_t edx_unused, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    (void)edx_unused;
+    (void)a4;
+
+    void* obj = ext_006A5C62(0x28);
+    void* r = nullptr;
+    if (obj != nullptr) {
+        r = ext_0050BBD0(obj, 0, self, a1, a2, a3, a1);
+    }
+
+    uint32_t g = static_cast<uint32_t>(ext_00665870());
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(g)), 0,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r)));
+
+    return a2;
+}
+} // namespace lift_0050C060
+} // namespace lift_0050C0E0

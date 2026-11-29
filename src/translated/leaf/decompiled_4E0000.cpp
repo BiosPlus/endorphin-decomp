@@ -2959,3 +2959,83 @@ void fn_004E5970(void* self, const char* p) {
     ext_004E5850(resolved, &slot, p);
 }
 } // namespace lift_004E5970
+
+// [0x004E9110] sub_004E9110 (194 bytes)
+namespace lift_004E9110 {
+// @name sub_004E9110
+// @summary Auto-lifted identical-shape clone of 0x004E9040 (Unknown::eraseRangeAndDynCastEach_004E9040).
+namespace lift_004E9040 {
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+// Unlifted callee 0x0050ED40 (172B); signature inferred from call site: (self, count).
+extern void ext_0050ED40(void* self, int32_t count);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to __RTDynamicCast(inptr, vfDelta, srcType, targetType, isReference)).
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+// Unlifted callee 0x0041A920 (106B); signature inferred from call site: (self, void** slot).
+extern void ext_0041A920(void* self, void** slot);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern void* mem_00925134;
+// Type-descriptor addresses (pushed as immediates).
+extern char mem_00A2E914;
+extern char mem_00A2E2D8;
+
+static inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+static inline bool above(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) > reinterpret_cast<uintptr_t>(b);
+}
+
+static inline bool below(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) < reinterpret_cast<uintptr_t>(b);
+}
+
+// @name Unknown::eraseRangeAndDynCastEach_004E9040
+// @class Unknown
+// @summary Validates a [first,last) int32 range object, erases it via eraseInt32Range, then dynamic_casts each remaining element and invokes 0x0041A920 on each non-null match.
+// @field Unknown +0x04 void* first
+// @field Unknown +0x08 void* last
+void fn_004E9110(void* /*arg0 (unused)*/, void* self) {
+    if (above(lift_field<void*>(self, 0x4), lift_field<void*>(self, 0x8))) invalid_parameter_noinfo();
+    if (above(lift_field<void*>(self, 0x4), lift_field<void*>(self, 0x8))) invalid_parameter_noinfo();
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(self, out, self,
+                lift_field<int32_t*>(self, 0x4), self,
+                lift_field<int32_t*>(self, 0x8));
+
+    void* v = out[0];
+
+    int32_t count = 0;
+    if (lift_field<void*>(v, 0x4) != nullptr) {
+        int32_t bytes = static_cast<int32_t>(
+            reinterpret_cast<uintptr_t>(lift_field<void*>(v, 0x8)) -
+            reinterpret_cast<uintptr_t>(lift_field<void*>(v, 0x4)));
+        count = bytes >> 2;
+    }
+    ext_0050ED40(self, count);
+
+    uint8_t* esi = static_cast<uint8_t*>(lift_field<void*>(v, 0x4));
+    if (above(esi, lift_field<void*>(v, 0x8))) invalid_parameter_noinfo();
+
+    for (;;) {
+        void* end = lift_field<void*>(v, 0x8);
+        if (above(lift_field<void*>(v, 0x4), end)) invalid_parameter_noinfo();
+        if (static_cast<void*>(esi) == end) break;
+        if (!below(esi, lift_field<void*>(v, 0x8))) invalid_parameter_noinfo();
+
+        uint32_t elem = lift_field<uint32_t>(esi, 0);
+        void* res = ext_006A6E9E(reinterpret_cast<void*>(static_cast<uintptr_t>(elem)),
+                                 0, &mem_00A2E2D8, &mem_00A2E914, 0);
+        void* slot = res;
+        if (slot != nullptr) {
+            ext_0041A920(self, &slot);
+        }
+
+        if (!below(esi, lift_field<void*>(v, 0x8))) invalid_parameter_noinfo();
+        esi += 4;
+    }
+}
+} // namespace lift_004E9040
+} // namespace lift_004E9110

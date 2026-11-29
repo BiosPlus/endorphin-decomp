@@ -8,8 +8,8 @@
 // Recovered field layout for Obj_004C2960:
 namespace lifted_layout {
 struct Obj_004C2960_Fields {
-    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x004C2960)
-    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004C2960)
-    // +0x18  uint32_t                 vtable_0x18  (evidence: 0x004C2960)
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x004C2960, 0x004C2C60, 0x004C2DE0)
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004C2960, 0x004C2C60, 0x004C2DE0)
+    // +0x18  uint32_t                 vtable_0x18  (evidence: 0x004C2960, 0x004C2C60, 0x004C2DE0)
 };
 } // namespace lifted_layout

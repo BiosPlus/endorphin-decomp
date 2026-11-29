@@ -22,8 +22,10 @@ void* fn_0079DD30(void* self, uint32_t value) {
     return self;
 }
 } // namespace lift_0079DD30
+#include <new>
+#include <string>
 
-// [0x0079B140] sub_0079B140 (32 bytes)
+#include <string>
 namespace lift_0079B140 {
 extern int mem_00AAFC2C;
 
@@ -2472,3 +2474,105 @@ void fn_00790FA0(void* self, double x) {
     lift_field<uint32_t>(self, 0x5c) = 1;
 }
 } // namespace lift_00790FA0
+
+// [0x00790EA0] sub_00790EA0 (20 bytes)
+namespace lift_00790EA0 {
+// @name sub_00790EA0
+// @summary Auto-lifted identical-shape clone of 0x00790E40 (checkOrInitField64).
+namespace lift_00790E40 {
+// @name checkOrInitField64
+// @summary Checks field_0x60, calls ext_00791FF0 if non-zero, and returns byte field_0x64.
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint8_t field_0x64
+
+
+extern void ext_00791FF0(uint32_t);
+
+uint8_t __thiscall fn_00790EA0(void* self) {
+    uint32_t val = lift_field<uint32_t>(self, 0x60);
+    if (val != 0) {
+        ext_00791FF0(val);
+    }
+    return lift_field<uint8_t>(self, 0x67);
+}
+} // namespace lift_00790E40
+} // namespace lift_00790EA0
+
+// [0x0079E2E0] sub_0079E2E0 (304 bytes)
+namespace lift_0079E2E0 {
+// @name sub_0079E2E0
+// @summary Auto-lifted identical-shape clone of 0x0079E130 (Unknown::ForwardLocalByMode).
+namespace lift_0079E130 {
+void __thiscall ext_006D2370(void* self);
+void* __thiscall ext_006D2390(void* self, void* arg);
+void __thiscall ext_006D80A0(void* self);
+void* __thiscall ext_00714950(void* self, void* arg);
+void __thiscall ext_007873F0(void* self, void* value);
+
+// @name Unknown::ForwardLocalByMode
+// @class Unknown
+// @summary Builds a temp from one of three sub-objects of *this (selected by mode 0/1/2), passes it to 0x007873F0 on a local, then forwards arg1 via 0x006D2390 with that local and returns arg1.
+// @field Unknown +0x00 void* subobj
+void* __thiscall fn_0079E2E0(void* self, void* arg1, uint32_t mode) {
+    // Local object (frame offset +0x0c in the original), constructed by ext_006D2370
+    // and destroyed at the end.
+    uint8_t local[0x20];
+    ext_006D2370(local);
+
+    // *this is a sub-object pointer. Mode selects an offset into it:
+    //   mode 0 -> +0x00, mode 1 -> +0x48, mode 2 -> +0x90.
+    // Other modes skip the temp path entirely.
+    void* subobj = lift_field<void*>(self, 0x00);
+    switch (mode) {
+    case 0: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714950(subobj, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    case 1: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714950(static_cast<uint8_t*>(subobj) + 0x48, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    case 2: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714950(static_cast<uint8_t*>(subobj) + 0x90, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    default:
+        break;
+    }
+
+    ext_006D2390(arg1, local);
+    ext_006D80A0(local);
+    return arg1;
+}
+} // namespace lift_0079E130
+} // namespace lift_0079E2E0
+
+// [0x0079FD60] sub_0079FD60 (32 bytes)
+namespace lift_0079FD60 {
+// @name sub_0079FD60
+// @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
+namespace lift_007AF640 {
+// @name sub_007AF640
+// @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
+namespace lift_007AF730 {
+// Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
+// The call site pushes only two arguments (self, key constant); the third is not set here.
+extern int32_t ext_007B2A10(void* self, uint32_t key);
+
+// @name ForwardDispatchRecordByKey16Const
+// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
+int32_t fn_0079FD60(void* self) {
+    return ext_007B2A10(self, 0xB003u);
+}
+} // namespace lift_007AF730
+} // namespace lift_007AF640
+} // namespace lift_0079FD60
