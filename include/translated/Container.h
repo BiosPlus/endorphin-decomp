@@ -37,8 +37,8 @@ struct Container_Fields {
     // +0x74  uint8_t[0x14]            itemsArray  (evidence: 0x006A8760)
     // +0x78  void**                   itemsData  (evidence: 0x006A8760)
     // +0x7C  int32_t                  itemsCount  (evidence: 0x006A8760)
-    // +0xC0  int                      childCount  (evidence: 0x00784110)
-    // +0xD0  void**                   children  (evidence: 0x00784110)
+    // +0xC0  int                      childCount  (evidence: 0x00784110, 0x00784160)
+    // +0xD0  void**                   children  (evidence: 0x00784110, 0x00784160)
     // +0x214 uint32_t*                field_0x214  (evidence: 0x007AF580)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF580)
 };

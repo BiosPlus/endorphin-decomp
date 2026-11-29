@@ -23,8 +23,10 @@ extern "C" void* __fastcall fn_0072D620(void* self, int edx_unused, unsigned int
     return self;
 }
 #include <cmath>
+#include <bit>
+#include <cstdarg>
 
-// [0x00724FA0] sub_00724FA0 (16 bytes)
+#include <cstdarg>
 namespace lift_00724FA0 {
 // @name sub_00724FA0
 // @summary Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).
@@ -1786,3 +1788,56 @@ __thiscall bool fn_0072DAD0(void* self) {
     return false;
 }
 } // namespace lift_0072DAD0
+
+// [0x0072BBC0] sub_0072BBC0 (163 bytes)
+namespace lift_0072BBC0 {
+// @name sub_0072BBC0
+// @summary Auto-lifted identical-shape clone of 0x00710470 (Unknown::dispatchFilteredChildren).
+namespace lift_00710470 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+// Used as the destructor of the temporary string object.
+extern void ext_006B9D70(void* ecx);
+// Known callee 0x00711A50: Unknown::CompareArgWithTwo (Calls 0x00711A20 with self as this and the constant 2 as its stack argument, returning that result.)
+extern uint8_t ext_00711A50(void* self);
+// Known callee 0x00712000: getSubobjectField_00712000 (Calls fn_0071E680(self) and returns the uint32_t at offset +0x4 of the returned subobject.)
+extern uint32_t ext_00712000(void* self);
+// sub_006DD040 (400B, not yet lifted). Signature inferred from the call site: ecx=self, stack args (item, arg).
+extern void ext_006DD040(void* self, void* item, void* arg);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern int mem_008BCB18;
+
+// @name Unknown::dispatchFilteredChildren
+// @class Unknown
+// @summary For each child in the count-sized array of the subobject at +0xF4, if CompareArgWithTwo accepts it, build a temporary from its getSubobjectField value, call sub_006DD040 with (child, arg), then destroy the temporary.
+// @field Unknown +0xF4 void* field_0xF4
+// @field UnknownSubobject +0xC0 int32_t field_0xC0
+// @field UnknownSubobject +0xD0 void** field_0xD0
+void fn_0072BBC0(void* self, void* arg) {
+    // The SEH frame setup/teardown (fs:[0] chain, mem_008BCB18 scope table) is boilerplate
+    // and is not reproduced here.
+    int32_t count = lift_field<int32_t>(lift_field<void*>(self, 0xF0), 0xC0);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        // The original reloads the subobject and its child array on every iteration.
+        void** children = lift_field<void**>(lift_field<void*>(self, 0xF0), 0xD0);
+        void* child = children[i];
+
+        if (ext_00711A50(child) != 0) {
+            uint32_t value = ext_00712000(child);
+
+            // Temporary string object; its size is not recovered, so use a generous buffer.
+            alignas(8) uint8_t tmp[32] = {};
+            ext_006B9D80(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(value)));
+
+            ext_006DD040(self, child, arg);
+
+            ext_006B9D70(tmp);
+        }
+    }
+}
+} // namespace lift_00710470
+} // namespace lift_0072BBC0

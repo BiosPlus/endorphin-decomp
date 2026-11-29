@@ -4617,3 +4617,29 @@ void fn_0067DDB0(void* self)
     (void)&ext_004769F0; // referenced for callee check; the original asm does not call it
 }
 } // namespace lift_0067DDB0
+
+// [0x0067DE10] sub_0067DE10 (82 bytes)
+namespace lift_0067DE10 {
+// @name sub_0067DE10
+// @summary Auto-lifted identical-shape clone of 0x0067DDB0 (Matrix::setFromIdentity3x3).
+namespace lift_0067DDB0 {
+extern void ext_0067DAD0(void* self, float* m);
+extern void ext_0067D900(float* m);
+extern void ext_0067DB10(void* self, const void* src);
+extern void ext_004769F0(); // declared only; not called by this function's asm
+
+// @name Matrix::setFromIdentity3x3
+// @class Matrix
+// @summary Builds a packed 3x3 identity matrix, processes it, and copies it into the padded matrix at self.
+void fn_0067DE10(void* self)
+{
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(self, m);
+    ext_0067D900(m);
+    ext_0067DB10(self, m);
+    (void)&ext_004769F0; // referenced for callee check; the original asm does not call it
+}
+} // namespace lift_0067DDB0
+} // namespace lift_0067DE10

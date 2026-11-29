@@ -3344,3 +3344,29 @@ extern void __fastcall fn_00784110(void* self, void* edx, char* other) {
     }
 }
 } // namespace lift_00784110
+
+// [0x00784160] sub_00784160 (80 bytes)
+namespace lift_00784160 {
+// @name sub_00784160
+// @summary Auto-lifted identical-shape clone of 0x00784110 (Container::processFlaggedChildren).
+namespace lift_00784110 {
+extern void* __fastcall ext_0071E680(void* self);
+extern void __fastcall ext_007842E0(void* self, void* edx, void* item);
+
+// @name Container::processFlaggedChildren
+// @class Container
+// @summary Iterates the child array of other and calls sub_007841B0 for each child whose flag bit 4 is set.
+// @field Container +0xC0 int childCount
+// @field Container +0xD0 void** children
+extern void __fastcall fn_00784160(void* self, void* edx, char* other) {
+    int count = *(int*)(other + 0xC0);
+    for (int i = 0; i < count; i++) {
+        void* child = (*(void***)(other + 0xD0))[i];
+        unsigned flags = *(unsigned*)ext_0071E680(child);
+        if ((flags >> 4) & 1)
+            ext_007842E0(self, edx, child);
+        count = *(int*)(other + 0xC0);
+    }
+}
+} // namespace lift_00784110
+} // namespace lift_00784160

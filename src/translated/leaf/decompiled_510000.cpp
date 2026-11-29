@@ -3037,3 +3037,55 @@ int sub_0051F270(int first, int last, int dest)
     return count * 192 + dest;
 }
 } // namespace lift_0051F270
+
+// [0x00514A70] sub_00514A70 (174 bytes)
+namespace lift_00514A70 {
+// @name sub_00514A70
+// @summary Auto-lifted identical-shape clone of 0x00503FC0 (Unknown::resizeFill8).
+namespace lift_00503FC0 {
+// Known callee 0x00503BC0: sub_00508310 (Auto-lifted identical-shape clone of 0x0051C6D0 (NMData::RealChannel::vfunc_4).)
+extern void ext_0048EF80(const void* valptr, void* self, uint32_t first, void* self2, uint32_t last);
+extern void ext_00411280(void* self, uint32_t last, uint32_t count, const void* valptr);
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::resizeFill8
+// @class Unknown
+// @summary Vector-like resize of 8-byte elements in [begin,end): grows by n-size via ext_00503DF0 when n > size, erases [begin+n, end) via ext_00503BC0 when n < size, no-op when n == size or the buffer is empty. Element size is 8 (sar 3).
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_00514A70(void* self, uint32_t n, uint32_t value, uint32_t /*arg3: only used as scratch in the original*/) {
+    const uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    const uint32_t end   = lift_field<uint32_t>(self, 0x08);
+
+    // size = (end - begin) / 8 when begin != 0, else 0 (signed shift).
+    const uint32_t size = (begin != 0)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3)
+        : 0u;
+
+    // Grow path: n > size.
+    if (n > size) {
+        ext_00411280(self, end, n - size, &value);
+        return;
+    }
+
+    // Shrink path: n < size (n == size or empty buffer -> nothing to do).
+    if (begin == 0 || n >= size) {
+        return;
+    }
+
+    // _invalid_parameter_noinfo checks: begin <= end.
+    if (begin > end) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    const uint32_t newpos = begin + n * 8u;
+    if (newpos > end || newpos < begin) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    ext_0048EF80(&value, self, newpos, self, end);
+}
+} // namespace lift_00503FC0
+} // namespace lift_00514A70
