@@ -1,6 +1,7 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_4F0000.cpp
 #include "lift_compat.h"
 #include <stdexcept>
+#include <string>
 
 // [0x004F28C0] sub_004F28C0 (25 bytes)
 namespace lift_004F28C0 {
@@ -1920,3 +1921,155 @@ void fn_004F5170(void* self, float x) {
     ext_0067E410(self, 0, &frame[1]);
 }
 } // namespace lift_004F5170
+
+// [0x004F19C0] sub_004F19C0 (518 bytes)
+namespace lift_004F19C0 {
+// Known callee 0x00414510: std::operator+ (basic_string<char> forwarder) (Forwards its two string-operand arguments in order to MSVCP80 std::operator+ and returns the callee's result.)
+extern uint8_t ext_00414510(void* self, const void* lhs, const void* rhs);
+// Known callee 0x004F14A0: TreeMap::insertUniqueAt (Descends the std::map<std::string,...> tree to the insertion point for key; if key already exists returns {map, existingNode, false}, otherwise inserts a new node via ext_004F1010 and returns {map, newNode, true}.)
+extern void ext_004F14A0(void* self, void* out, const void* key);
+// Known callee 0x00666980 (unlifted, 42B): returns bool; takes the iterator node slot as this and a {map, head} pair.
+extern uint8_t ext_00666980(void* self, void* pair);
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+extern void ext_00666C00(void* self);
+// Known callee 0x00667030: advanceCursorSkipFlagged (Advances the cursor at self+0x04 past nodes whose byte at +0x39 is set, using the +0x04 and +0x08 links; calls the invalid-parameter handler when self+0x00 is null or the cursor node is flagged on entry.)
+extern void ext_00667030(void* self);
+// Known callee 0x004F1010: _Tree::insert_at_position (Insert a node at a position hint (throws length_error at max size), then red-black fixup; writes (self,node) to result.)
+extern void ext_004F1010(void* self, uint32_t a1, uint8_t insert_left, void* where, void* result);
+extern int mem_00925134;
+extern int mem_00924EF4;
+
+namespace lift_004F19C0 {
+
+typedef uint8_t (*StrLessFn)(const void* lhs, const void* rhs);
+
+static StrLessFn str_less_fn() {
+    return reinterpret_cast<StrLessFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+}
+
+static void invalid_parameter() {
+    typedef void (*InvalidFn)();
+    reinterpret_cast<InvalidFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+static bool key_less(const void* lhs, const void* rhs) {
+    return str_less_fn()(lhs, rhs) != 0;
+}
+
+static uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace lift_004F19C0
+
+// @name TreeMap::insertWithHint
+// @class TreeMap
+// @summary Inserts key into the std::map<std::string,...> tree using where as a position hint; writes the resulting {map, node, inserted} to out and returns out.
+// @field TreeMap +0x04 void* head
+// @field TreeMap +0x08 uint32_t size
+// @field TreeHead +0x00 void* leftmost
+// @field TreeHead +0x08 void* rightmost
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x39 uint8_t isnil
+void* fn_004F19C0(void* self, void* out, void* where_head, void* where_node, void* key) {
+    using namespace lift_004F19C0;
+
+    // Fallback: unique insertion through the full descent (ext_004F14A0), copying its
+    // returned pair into out.
+    auto insert_unique = [&]() -> void* {
+        unsigned char tmp[8];
+        ext_004F14A0(self, tmp, key);
+        lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(tmp, 0);
+        lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(tmp, 4);
+        return out;
+    };
+
+    // Empty tree: insert at the head sentinel.
+    if (lift_field<uint32_t>(self, 8) == 0) {
+        ext_004F1010(self, as_u32(out), 1, lift_field<void*>(self, 4), key);
+        return out;
+    }
+
+    if (where_head != self) {
+        invalid_parameter();
+    }
+
+    void* const head = lift_field<void*>(self, 4);
+    void* const leftmost = lift_field<void*>(head, 0);
+
+    if (where_node == leftmost) {
+        // Hint is the leftmost node: insert before it if key < hint.key.
+        if (key_less(key, &lift_field<unsigned char>(where_node, 0x0C))) {
+            ext_004F1010(self, as_u32(out), 1, where_node, key);
+            return out;
+        }
+        return insert_unique();
+    }
+
+    if (where_head != self) {
+        invalid_parameter();
+    }
+
+    if (where_node == head) {
+        // Hint is end(): insert after the rightmost node if rightmost.key < key.
+        void* const rightmost = lift_field<void*>(head, 8);
+        if (key_less(&lift_field<unsigned char>(rightmost, 0x0C), key)) {
+            ext_004F1010(self, as_u32(out), 0, rightmost, key);
+            return out;
+        }
+        return insert_unique();
+    }
+
+    // Hint is interior: check against the predecessor first when key < hint.key.
+    if (key_less(key, &lift_field<unsigned char>(where_node, 0x0C))) {
+        unsigned char iter[8];
+        lift_field<void*>(iter, 0) = where_head;
+        lift_field<void*>(iter, 4) = where_node;
+        ext_00666C00(iter);  // --iter
+        void* const pred = lift_field<void*>(iter, 4);
+
+        if (ext_00414510(self, &lift_field<unsigned char>(pred, 0x0C), key) != 0) {
+            void* const pred_right = lift_field<void*>(pred, 8);
+            if (lift_field<uint8_t>(pred_right, 0x39) == 0) {
+                ext_004F1010(self, as_u32(out), 1, where_node, key);
+            } else {
+                ext_004F1010(self, as_u32(out), 0, pred, key);
+            }
+            return out;
+        }
+    }
+
+    // Hint.key < key: check against the successor.
+    if (key_less(&lift_field<unsigned char>(where_node, 0x0C), key)) {
+        unsigned char iter[8];
+        lift_field<void*>(iter, 0) = where_head;
+        lift_field<void*>(iter, 4) = where_node;
+        ext_00667030(iter);  // advance past flagged nodes
+        unsigned char pair[8];
+        lift_field<void*>(pair, 0) = self;
+        lift_field<void*>(pair, 4) = head;
+
+        const bool at_end = ext_00666980(&lift_field<unsigned char>(iter, 4), pair) != 0;
+        void* const node = lift_field<void*>(iter, 4);
+
+        if (!at_end) {
+            if (ext_00414510(self, key, &lift_field<unsigned char>(node, 0x0C)) == 0) {
+                return insert_unique();
+            }
+        }
+
+        if (lift_field<uint8_t>(lift_field<void*>(where_node, 8), 0x39) == 0) {
+            ext_004F1010(self, as_u32(out), 1, node, key);
+        } else {
+            ext_004F1010(self, as_u32(out), 0, where_node, key);
+        }
+        return out;
+    }
+
+    return insert_unique();
+}
+} // namespace lift_004F19C0
