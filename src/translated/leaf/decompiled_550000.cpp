@@ -3828,3 +3828,63 @@ void fn_0055B020(void* key, uint8_t flag) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(key);
 }
 } // namespace lift_0055B020
+
+// [0x0055B120] sub_0055B120 (244 bytes)
+namespace lift_0055B120 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// Called cdecl as (out_str, 0x00A853A0); the second argument is a pointer-sized literal pushed by the caller.
+extern void ext_0066AD10();
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void ext_00430F30();
+extern void ext_006798D0();
+extern void ext_006790C0();
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10 (Copies the std::string arg1 and inserts it into the sorted vector; if it is a duplicate and arg3 is set, throws an exception built from the key at *arg2 and the global string.)
+extern void ext_0043AA10();
+extern void ext_0043A910();
+// MSVCP80 basic_string slots (IAT entries, called indirectly in the original).
+extern int mem_00924FEC; // basic_string::empty (thiscall)
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&) (thiscall)
+extern int mem_00924FF4; // basic_string::~basic_string (thiscall)
+
+typedef bool (__thiscall* StrEmptyFn)(void* self);
+typedef void* (__thiscall* StrAssignFn)(void* self, const void* rhs);
+typedef void (__thiscall* StrDtorFn)(void* self);
+
+// @name insertStringWithDefaultAndSecondaryInsert_0055B120
+// @summary Ensures the by-value std::string argument is non-empty (defaulting it from a built-in string), optionally runs a formatting pipeline when arg2 is set, then inserts the string into two sorted containers hanging off the static singleton and destroys the temporaries.
+void fn_0055B120(void* arg1, bool arg2) {
+    // arg1: the caller's by-value std::string (MSVC layout, 0x1C bytes) in the argument area.
+    // arg2: bool that the original reads at arg1 + 0x1C.
+    alignas(8) unsigned char tmp[0x1C];  // local std::string at [esp+0x00]
+    alignas(8) unsigned char str2[0x1C]; // local std::string at [esp+0x1C]
+    const void* key = reinterpret_cast<const void*>(0x0055A650); // literal key pointer, passed by address
+
+    // Build the default string into tmp.
+    reinterpret_cast<void* (*)(void*, const void*)>(&ext_0066AD10)(
+        tmp, reinterpret_cast<const void*>(0x00A853A0));
+
+    // If arg1 is empty, assign the default string to it.
+    if ((*reinterpret_cast<StrEmptyFn*>(&mem_00924FEC))(arg1)) {
+        (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(arg1, tmp);
+    }
+
+    if (arg2) {
+        void* p = reinterpret_cast<void* (*)(void*)>(&ext_00430F30)(str2);
+        void* r = reinterpret_cast<void* (*)(void*, void*)>(&ext_006798D0)(p, tmp);
+        reinterpret_cast<void (*)(void*)>(&ext_006790C0)(r);
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str2);
+    }
+
+    // Insert into the singleton's two containers (offsets +0x04 and +0x14).
+    void* obj = reinterpret_cast<void* (*)()>(&ext_0043AB10)();
+    reinterpret_cast<bool (*)(void*, const void*, const void*, bool)>(&ext_0043AA10)(
+        reinterpret_cast<unsigned char*>(obj) + 0x04, arg1, &key, true);
+    reinterpret_cast<void (*)(void*, const void*, const void*, bool)>(&ext_0043A910)(
+        reinterpret_cast<unsigned char*>(obj) + 0x14, arg1, tmp, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(arg1);
+}
+} // namespace lift_0055B120
