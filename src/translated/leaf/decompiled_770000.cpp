@@ -1972,3 +1972,38 @@ bool fn_007752E0(void* self, void* argA, int32_t argB) {
 }
 } // namespace lift_00755D70
 } // namespace lift_007752E0
+
+// [0x0077ED20]
+namespace lift_0077ED20 {
+// @name Unknown::configureMaterials_0077ED20
+// @class Unknown
+// @summary Iterates over two lists of material items from the argument object and configures each on this object.
+// @field Unknown +0xb4 void* field_0xb4
+
+
+extern int32_t __fastcall ext_006BC600(void* self);
+extern void* __thiscall ext_006BC610(void* self, int32_t index);
+extern int32_t __fastcall ext_006BC730(void* self);
+extern void* __thiscall ext_006BC740(void* self, int32_t index);
+extern uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+extern void __thiscall ext_0077EDA0(void* self, void* arg);
+
+extern void __thiscall fn_0077ED20(void* self, void* arg) {
+    int32_t count1 = ext_006BC730(arg);
+    void* objB4 = lift_field<void*>(self, 0xB4);
+    int32_t count2 = 0;
+    if (ext_0072CF10(objB4, 0, 8) != 0) {
+        count2 = ext_006BC600(arg);
+    }
+
+    for (int32_t i = 0; i < count1; ++i) {
+        void* item = ext_006BC740(arg, i);
+        ext_0077EDA0(self, item);
+    }
+
+    for (int32_t i = 0; i < count2; ++i) {
+        void* item = ext_006BC610(arg, i);
+        ext_0077EDA0(self, item);
+    }
+}
+} // namespace lift_0077ED20
