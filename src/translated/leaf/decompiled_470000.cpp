@@ -5415,3 +5415,51 @@ void __thiscall fn_0047B170(void* self, const float* value) {
                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value)));
 }
 } // namespace lift_0047B170
+
+// [0x0047D970] sub_0047D970 (107 bytes)
+namespace lift_0047D970 {
+// Known callee 0x0047D670: sub_0047D670 (Auto-lifted identical-shape clone of 0x0041E160 (SortedVector::insertUniqueOrThrow).)
+extern bool __thiscall ext_0047D670(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag);
+extern uint32_t mem_00925134; // IAT slot -> MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::insertElementKeys_0047D970
+// @class Unknown
+// @summary Walks the uint32 element range [+0x34, +0x38) of self; for each element, takes the uint32 at element+0x164 as a key and inserts it into target via ext_0047D670 (flag=1). Out-of-range iterator states call _invalid_parameter_noinfo.
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x164 uint32_t field_0x164 (on element object)
+void __thiscall fn_0047D970(void* self, void* target) {
+    auto invalid_param = []() {
+        reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uintptr_t cur = lift_field<uint32_t>(self, 0x34);
+    if (cur > lift_field<uint32_t>(self, 0x38)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uintptr_t end = lift_field<uint32_t>(self, 0x38);
+        if (lift_field<uint32_t>(self, 0x34) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= end) {
+            invalid_param();
+        }
+
+        auto* elem = reinterpret_cast<uint32_t*>(cur);
+        auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*elem));
+        uint32_t key = lift_field<uint32_t>(obj, 0x164);
+
+        (void)ext_0047D670(target, reinterpret_cast<const uint32_t*>(cur), &key, 1);
+
+        if (cur >= lift_field<uint32_t>(self, 0x38)) {
+            invalid_param();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_0047D970
