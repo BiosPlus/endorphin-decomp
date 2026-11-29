@@ -1924,3 +1924,101 @@ void* fn_004EED30(void* self, void* out, const char* p) {
     return out;
 }
 } // namespace lift_004EED30
+
+// [0x004E8F70] sub_004E8F70 (194 bytes)
+namespace lift_004E8F70 {
+// @name UnknownContainer::copyDynamicCastElements_004E8F70
+// @class UnknownContainer
+// @summary Clears self, reserves room for the source list a1, then pushes each source element that dynamic_casts to the target type into self.
+// @field UnknownContainer +0x04 uint32_t field_0x04
+// @field UnknownContainer +0x08 uint32_t field_0x08
+
+// Known callee 0x0041A920: sub_0041A920 (push-back style insert of one element pointer into self)
+extern void __thiscall ext_0041A920(void* self, void** elem);
+// Known callee 0x0050ED40: sub_0050ED40 (takes an element count; reserves capacity in self)
+extern void __thiscall ext_0050ED40(void* self, int32_t count);
+// Known callee 0x00596660: eraseInt32Range (erases [first,last) from self's 4-byte-element buffer; writes a 2-pointer result to out)
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, uint32_t* first, void* a4, uint32_t* last);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast)
+extern void* __cdecl ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+// Type descriptors passed to __RTDynamicCast
+extern int mem_00A2FBE4;
+extern int mem_00A2E2D8;
+
+namespace {
+
+inline void* addrOf(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// call dword ptr [0x925134]
+inline void invalidParameterNoinfo() {
+    using Handler = void (__cdecl*)();
+    reinterpret_cast<Handler>(*reinterpret_cast<void**>(&mem_00925134))();
+}
+
+} // namespace
+
+void fn_004E8F70(void* a1, void* self) {
+    // self (ebp): begin at +4, end at +8; begin must not exceed end
+    if (lift_field<uint32_t>(self, 0x4) > lift_field<uint32_t>(self, 0x8)) {
+        invalidParameterNoinfo();
+    }
+    if (lift_field<uint32_t>(self, 0x4) > lift_field<uint32_t>(self, 0x8)) {
+        invalidParameterNoinfo();
+    }
+
+    // Erase self's whole range [begin, end)
+    {
+        uint32_t first = lift_field<uint32_t>(self, 0x4);
+        uint32_t last = lift_field<uint32_t>(self, 0x8);
+        void* outTmp[2] = {nullptr, nullptr};
+        ext_00596660(self, outTmp, self,
+                     reinterpret_cast<uint32_t*>(addrOf(first)), self,
+                     reinterpret_cast<uint32_t*>(addrOf(last)));
+    }
+
+    // Reserve self for the count of elements in a1 ((end - begin) >> 2, or 0 if begin is null)
+    {
+        uint32_t aFirst = lift_field<uint32_t>(a1, 0x4);
+        int32_t count = 0;
+        if (aFirst != 0) {
+            count = static_cast<int32_t>(lift_field<uint32_t>(a1, 0x8) - aFirst) >> 2;
+        }
+        ext_0050ED40(self, count);
+    }
+
+    // Walk a1's elements; push each one whose dynamic type is the target type
+    uint32_t it = lift_field<uint32_t>(a1, 0x4);
+    if (it > lift_field<uint32_t>(a1, 0x8)) {
+        invalidParameterNoinfo();
+    }
+    for (;;) {
+        uint32_t aEnd = lift_field<uint32_t>(a1, 0x8);
+        if (lift_field<uint32_t>(a1, 0x4) > aEnd) {
+            invalidParameterNoinfo();
+        }
+        if (it == aEnd) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(a1, 0x8)) {
+            invalidParameterNoinfo();
+        }
+
+        uint32_t elem = lift_field<uint32_t>(addrOf(it), 0);
+        void* castResult = ext_006A6E9E(addrOf(elem), 0,
+                                        reinterpret_cast<const void*>(&mem_00A2E2D8),
+                                        reinterpret_cast<const void*>(&mem_00A2FBE4), 0);
+        if (castResult != nullptr) {
+            ext_0041A920(self, &castResult);
+        }
+
+        if (it >= lift_field<uint32_t>(a1, 0x8)) {
+            invalidParameterNoinfo();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_004E8F70
