@@ -4866,3 +4866,32 @@ void fn_0041A920(void* self, uint32_t valuePtr) {
     ext_0059A140(self, local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), end, valuePtr);
 }
 } // namespace lift_0041A920
+
+// [0x0041A830]
+namespace lift_0041A830 {
+// @name Unknown::getOrInsertEntry_0041A830
+// @class Unknown
+// @summary Looks up an entry in the tree at +0x18 by key, creating and inserting a new 8-byte object if absent, then forwards it to arg1.
+// @field Unknown +0x18 void* field_0x18
+
+
+extern uint32_t __thiscall ext_0041A530(void* self, uint32_t key);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006A61AE(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_0041A650(void* self, uint32_t key, uint32_t value);
+extern void __thiscall ext_006A61A8(void* self, uint32_t value);
+
+void __thiscall fn_0041A830(void* self, void* arg1, uint32_t key) {
+    void* tree = static_cast<uint8_t*>(self) + 0x18;
+    uint32_t val = ext_0041A530(tree, key);
+    if (val == 0) {
+        void* obj = ext_006A5C62(8);
+        if (obj != nullptr) {
+            obj = ext_006A61AE(obj, key);
+        }
+        val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj));
+        ext_0041A650(tree, key, val);
+    }
+    ext_006A61A8(arg1, val);
+}
+} // namespace lift_0041A830
