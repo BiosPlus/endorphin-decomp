@@ -2677,3 +2677,61 @@ extern void sub_007BC2D0(void* self, unsigned char* dst, int count)
     }
 }
 } // namespace lift_007BC2D0
+
+// [0x007B25C0] sub_007B25C0 (208 bytes)
+namespace lift_007B25C0 {
+// Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
+extern void ext_007B2C20(void** slot);
+// Known callee 0x007B2E50: sub_007B2E50 (159B), two stack args (a7, recsA).
+extern void ext_007B2E50(uint32_t a7, const void* recsA);
+// Known callee 0x007B3380: sub_007B3380 (1440B), one stack arg (out), returns the allocated object in EAX.
+extern void* ext_007B3380(void** out);
+// IAT slot for MSVCR80!malloc (call site: call dword ptr [0x925208]).
+// Portable port calls std::malloc; the slot is only referenced for traceability.
+extern int mem_00925208;
+
+// @name AllocRecordTable_007B25C0
+// @summary Validates args, allocates an object via 0x007B3380, and clones two source arrays into fresh heap buffers (28*count and 12*count bytes), then runs 0x007B2E50 on the second source.
+// @field Object +0x00 uint16_t flag16
+// @field Object +0x04 uint32_t field_0x04
+// @field Object +0x08 uint32_t field_0x08
+// @field Object +0x0C uint32_t count
+// @field Object +0x10 void* recordsA
+// @field Object +0x14 void* recordsB
+void fn_007B25C0(uint32_t count, void** out, const void* recordsA, uint32_t flag32,
+                 uint32_t unused_a5, const void* recordsB, uint32_t a7) {
+    (void)&mem_00925208;   // IAT slot for malloc (not a real access in the port)
+    (void)unused_a5;       // stack arg read by original only as part of frame layout
+
+    if (count < 1 || recordsA == nullptr || flag32 == 0) {
+        return;
+    }
+
+    // Slot is seeded with the count value (original passes the address of the first arg).
+    void* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(count));
+    ext_007B2C20(&slot);
+
+    lift_field<uint32_t>(out, 0) = 0xB020u;   // original: mov dword ptr [ecx], 0xb020
+
+    auto* obj = static_cast<unsigned char*>(ext_007B3380(out));
+
+    lift_field<uint16_t>(obj, 0x00) = static_cast<uint16_t>(flag32);
+    lift_field<uint32_t>(obj, 0x08) = 0;
+    lift_field<uint32_t>(obj, 0x04) = 0;
+    lift_field<uint32_t>(obj, 0x0C) = count;
+
+    // Buffer A: 7 dwords per element (28 bytes) cloned from recordsA.
+    const size_t bytesA = static_cast<size_t>(count) * 28u;
+    void* bufA = std::malloc(bytesA);
+    lift_field<void*>(obj, 0x10) = bufA;
+    std::memcpy(bufA, recordsA, bytesA);
+
+    // Buffer B: 3 dwords per element (12 bytes) cloned from recordsB.
+    const size_t bytesB = static_cast<size_t>(count) * 12u;
+    void* bufB = std::malloc(bytesB);
+    lift_field<void*>(obj, 0x14) = bufB;
+    std::memcpy(bufB, recordsB, bytesB);
+
+    ext_007B2E50(a7, recordsA);
+}
+} // namespace lift_007B25C0
