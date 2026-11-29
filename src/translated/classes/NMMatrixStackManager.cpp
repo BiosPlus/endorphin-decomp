@@ -190,3 +190,44 @@ void fn_0054EBB0(void* self, const float* src) {
     mem_009253D0(src[0], src[1], src[2]);
 }
 } // namespace lift_0054EBB0
+
+// [0x0054EEF0] NMMatrixStackManager::vfunc_2 (88 bytes)
+namespace lift_0054EEF0 {
+// Known callee 0x00484E90: Vector::PushBack64Block_00484E90 (Appends one 64-byte block to a Vector of 64-byte elements: if capacity allows, calls the slot helper at the end pointer and advances end by 0x40; otherwise validates the range and calls the grow/insert helper.)
+extern void ext_00484E90(void* self, const void* block);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (value read at runtime).
+extern int mem_00925134;
+
+// @name NMMatrixStackManager::vfunc_2
+// @class NMMatrixStackManager
+// @summary Copies the 64-byte matrix block at the window end (end-0x40) into a local and appends it to the embedded Vector at this+4, calling _invalid_parameter_noinfo on bad window bounds.
+// @field NMMatrixStackManager +0x08 uint32_t field_0x08
+// @field NMMatrixStackManager +0x0C uint32_t field_0x0C
+void fn_0054EEF0(void* self) {
+    auto invalid_parameter = reinterpret_cast<void (*)()>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)));
+
+    const uint32_t lower = lift_field<uint32_t>(self, 0x08);
+    const uint32_t end = lift_field<uint32_t>(self, 0x0C);
+
+    if (lower > end) {
+        invalid_parameter();
+    }
+
+    const uint32_t start = end - 0x40u;
+    if (start > end || start < lower) {
+        invalid_parameter();
+    }
+    if (start >= end) {
+        invalid_parameter();
+    }
+
+    uint32_t block[16];
+    std::memcpy(block,
+                reinterpret_cast<const void*>(static_cast<uintptr_t>(start)),
+                sizeof(block));
+
+    void* vec = static_cast<uint8_t*>(self) + 4;
+    ext_00484E90(vec, block);
+}
+} // namespace lift_0054EEF0
