@@ -5269,3 +5269,47 @@ void fn_00648AB0(void* self) {
     }
 }
 } // namespace lift_00648AB0
+
+// [0x00642530] sub_00642530 (141 bytes)
+namespace lift_00642530 {
+// Vtable / sub-object address constants referenced by the original asm.
+extern int mem_0097D880;
+extern int mem_0097D874;
+extern int mem_0097D81C;
+extern int mem_00928E8C;
+extern int mem_0093BF24;
+
+// Known callee 0x00642510: sub_00642510 (28 bytes), takes this in ECX.
+extern void __fastcall ext_00642510(void* self);
+// Known callee 0x00648AB0: releaseOwnedObjects_00648AB0 (tears down owned members), takes obj in ECX.
+extern void __fastcall ext_00648AB0(void* self);
+// Known callee 0x0065C660: sub_0065C660 (stores &mem_00928E8C into +0x0), takes this in ECX.
+extern void __fastcall ext_0065C660(void* self);
+// Known callee 0x0065F440: sub_0065F440 (stores &mem_0093BF24 into +0x0), takes this in ECX.
+extern void __fastcall ext_0065F440(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk to MFC80!ord_764), cdecl, one stack arg.
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name teardownOwnedMembers_00642530
+// @summary Installs this object's vtable pointers, runs the base teardown (sub_00642510), releases the owned object at +0x0c (if non-null), then tears down the embedded sub-object at +0x08 and resets the primary vtable.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0c void* field_0x0c
+void fn_00642530(void* self) {
+    lift_field<void*>(self, 0x00) = &mem_0097D880;
+    lift_field<void*>(self, 0x04) = &mem_0097D874;
+    lift_field<void*>(self, 0x08) = &mem_0097D81C;
+
+    ext_00642510(self);
+
+    void* owned = lift_field<void*>(self, 0x0c);
+    if (owned != nullptr) {
+        ext_00648AB0(owned);
+        ext_006A5C5C(owned);
+    }
+
+    ext_0065F440(&lift_field<void*>(self, 0x08));
+    ext_0065C660(self);
+}
+} // namespace lift_00642530
