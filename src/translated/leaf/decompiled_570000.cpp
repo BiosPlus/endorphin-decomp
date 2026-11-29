@@ -4568,3 +4568,18 @@ void fn_00573900(void* begin, DWORD count, DWORD p3, void* p4) {
     }
 }
 } // namespace lift_00573900
+
+// [0x005739A0] sub_005739A0 (56 bytes)
+namespace lift_005739A0 {
+// Known callee 0x00573900: constructElementRange (Runs the element constructor sub_006A729B over count 0x30-byte elements starting at begin (skipping null elements); on exception, destroys the already-constructed prefix via sub_00573490 and rethrows.)
+// Called with the caller-side 6-slot argument layout: (begin, count, p3, self, p3, flag=0).
+extern void ext_00573900(void* begin, DWORD count, DWORD p3, void* self, DWORD p3b, DWORD flag);
+
+// @name constructRangeAdvance_005739A0
+// @class <ClassName> (optional)
+// @summary Constructs count 0x30-byte elements starting at begin via ext_00573900 (flag 0) and returns begin + count*0x30 as the end pointer.
+void* fn_005739A0(void* self, void* begin, DWORD count, DWORD p3) {
+    ext_00573900(begin, count, p3, self, p3, 0);
+    return static_cast<uint8_t*>(begin) + static_cast<size_t>(count) * 0x30u;
+}
+} // namespace lift_005739A0
