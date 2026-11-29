@@ -5850,3 +5850,30 @@ void __thiscall fn_0050F420(void* self, const char* a1) {
 }
 } // namespace lift_0050F420
 } // namespace lift_0050F420
+
+// [0x0050C650] sub_0050C650 (111 bytes)
+namespace lift_0050C650 {
+// Known callee 0x005088D0: Unknown::initVtableAndDefaults_005088D0 (Sets the vtable, default-constructs a std::string at +0x04, and initializes two floats (+0x20 = 0.0f, +0x24 = 1.0f).)
+extern void ext_005088D0(void* self);
+// Callee 0x0050C060: sub_0050C060 (126B, unlifted). Thiscall: ecx = self, four stack args
+// in push order (lowest address first): a1, obj, a2, a3. Returns in eax.
+extern void* ext_0050C060(void* self, uintptr_t a1, uintptr_t obj, uintptr_t a2, uintptr_t a3);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 — allocator, called cdecl with size in bytes.)
+extern void* ext_006A5C62(uint32_t size);
+
+// @name Unknown::allocAndInitThenDispatch_0050C650
+// @class Unknown
+// @summary Allocates a 0x28-byte object, initializes it if allocation succeeded, then forwards it with the three stack arguments to sub_0050C060 and returns that result.
+//
+// The original SEH frame setup/teardown (push -1 / fs:[0] save and restore) is
+// omitted: it is exception-handling boilerplate with no portable equivalent.
+void* fn_0050C650(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3) {
+    void* obj = ext_006A5C62(0x28);
+    void* eax = nullptr;
+    if (obj != nullptr) {
+        ext_005088D0(obj);
+        eax = obj;
+    }
+    return ext_0050C060(self, a1, reinterpret_cast<uintptr_t>(eax), a2, a3);
+}
+} // namespace lift_0050C650
