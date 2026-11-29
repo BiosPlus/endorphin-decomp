@@ -4483,3 +4483,33 @@ void fn_006239A0(void* self, const void* src) {
     ext_00623500(static_cast<uint8_t*>(self) + 0x20, tmp);
 }
 } // namespace lift_006239A0
+
+// [0x006202B0] sub_006202B0 (60 bytes)
+namespace lift_006202B0 {
+extern void ext_0066AC90(void* self);
+extern int mem_00925354;  // IAT slot: type_info::_name_internal_method
+extern int mem_00924FE4;  // IAT slot: basic_string<char>::basic_string(const char*)
+extern int mem_00A97C60;  // global type_info object (used as this)
+extern int mem_00B5CE94;  // global type_info node (stack argument)
+
+// @name fn_006202B0
+// @summary Gets the type_info name for the global type_info object (mem_00A97C60), copies it into a temporary std::string, then forwards self to ext_0066AC90 and returns self.
+void* fn_006202B0(void* self) {
+    using NameFn = const char* (__thiscall*)(void* thisObj, void* node);
+    using StringCtorFn = void (__thiscall*)(void* thisObj, const char* s);
+
+    // type_info::_name_internal_method(node) on the global type_info object.
+    const char* name = (*reinterpret_cast<NameFn*>(&mem_00925354))(
+        reinterpret_cast<void*>(&mem_00A97C60),
+        reinterpret_cast<void*>(&mem_00B5CE94));
+
+    // Temporary std::string (MSVC 2005 layout, 0x1c bytes) built from the name.
+    // The asm never calls its destructor, so none is emitted here.
+    alignas(8) unsigned char tmpString[0x1c];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(
+        static_cast<void*>(tmpString), name);
+
+    ext_0066AC90(self);
+    return self;
+}
+} // namespace lift_006202B0
