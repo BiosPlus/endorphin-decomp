@@ -2581,3 +2581,70 @@ void* fn_00699AE0(void* first, void* last, void* dest_last) {
     return d;
 }
 } // namespace lift_00699AE0
+
+// [0x00699BD0] sub_00699BD0 (157 bytes)
+namespace lift_00699BD0 {
+extern void* mem_00924FDC;
+
+// @name copyRecordRange_00699BD0
+// @summary Copy-assigns a range of 0x2C-byte records (first..last) into dest, returns dest end.
+// @field Record +0x1C uint32_t field_0x1c
+// @field Record +0x20 uint32_t field_0x20
+// @field Record +0x24 void* field_0x24
+// @field Record +0x28 void* field_0x28
+void* fn_00699BD0(void* first, void* last, void* dest) {
+    if (first == last) {
+        return dest;
+    }
+
+    using StringAssignFn = void*(__thiscall*)(void* self, const void* rhs);
+    using SlotReleaseFn  = void(__thiscall*)(void* self, void** slot);
+    using SlotCloneFn    = void**(__thiscall*)(void* self, void** out, void** srcSlot);
+
+    unsigned char* src = static_cast<unsigned char*>(first);
+    unsigned char* srcEnd = static_cast<unsigned char*>(last);
+    unsigned char* dst = static_cast<unsigned char*>(dest);
+
+    do {
+        // Record +0x00: std::string copy-assign (MSVCP80 operator=, via IAT slot).
+        auto assign = *reinterpret_cast<StringAssignFn*>(&mem_00924FDC);
+        assign(dst, src);
+
+        lift_field<uint32_t>(dst, 0x1C) = lift_field<uint32_t>(src, 0x1C);
+        lift_field<uint32_t>(dst, 0x20) = lift_field<uint32_t>(src, 0x20);
+
+        void** srcSlot = &lift_field<void*>(src, 0x24);
+        void** dstSlot = &lift_field<void*>(dst, 0x24);
+
+        if (dstSlot != srcSlot) {
+            // Release the old object held in dst+0x28, if any.
+            void* oldObj = lift_field<void*>(dst, 0x28);
+            if (oldObj != nullptr) {
+                void** vtbl = *static_cast<void***>(oldObj);
+                auto release = reinterpret_cast<SlotReleaseFn>(vtbl[0x78 / sizeof(void*)]);
+                release(oldObj, dstSlot);
+            }
+
+            // Shallow-copy the object pointer from src+0x28.
+            void* srcObj = lift_field<void*>(src, 0x28);
+            lift_field<void*>(dst, 0x28) = srcObj;
+
+            // dst+0x24 = srcObj ? *srcObj->vfunc[0x70](&tmp, srcSlot) : nullptr
+            void* newSlot = nullptr;
+            if (srcObj != nullptr) {
+                void** vtbl = *static_cast<void***>(srcObj);
+                auto clone = reinterpret_cast<SlotCloneFn>(vtbl[0x70 / sizeof(void*)]);
+                void* tmp = nullptr;
+                void** ret = clone(srcObj, &tmp, srcSlot);
+                newSlot = *ret;
+            }
+            lift_field<void*>(dst, 0x24) = newSlot;
+        }
+
+        src += 0x2C;
+        dst += 0x2C;
+    } while (src != srcEnd);
+
+    return dst;
+}
+} // namespace lift_00699BD0

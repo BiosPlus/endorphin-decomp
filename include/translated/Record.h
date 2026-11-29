@@ -40,13 +40,17 @@ struct Record_Fields {
     // +0x1C  BYTE                     field_0x1C  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1c  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x1C
     // +0x1D  BYTE                     field_0x1D  (evidence: 0x00555100)
     // +0x1E  BYTE                     field_0x1E  (evidence: 0x00555100)
     // +0x20  float                    field_0x20  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x004060F0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x20
     // +0x21  uint8_t                  field_0x21  (evidence: 0x00492C60)
-    // +0x28  float                    field_0x28  (evidence: 0x005554B0)
+    // +0x24  void*                    field_0x24  (evidence: 0x00699BD0)
+    // +0x28  float                    field_0x28  (evidence: 0x005554B0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x28
     // +0x2C  BYTE                     field_0x2C  (evidence: 0x005554B0)
     // +0x2D  BYTE                     field_0x2D  (evidence: 0x005554B0)
     // +0x38  double                   field_0x38  (evidence: 0x00621040, 0x00622B40)
