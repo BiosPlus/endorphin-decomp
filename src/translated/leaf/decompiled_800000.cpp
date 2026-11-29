@@ -1655,3 +1655,19 @@ uint32_t fn_0080A480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits, 
 }
 } // namespace lift_00809480
 } // namespace lift_0080A480
+
+// [0x0080F890] sub_0080F890 (40 bytes)
+namespace lift_0080F890 {
+// Known callee 0x0080DC60: RunWithRequestBlock (Allocates a 0x5A00 scratch buffer, builds a 0x20-byte request block, runs two helpers, frees the buffer and returns a status.)
+extern uint32_t ext_0080DC60(uint32_t* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name RunWithRequestBlockWrapper_0080F890
+// @summary Calls RunWithRequestBlock (0x0080DC60) with a1 passed by address, a2/a3 forwarded with constant 0x0080F830 and 0, then clears the byte at a7.
+void fn_0080F890(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint8_t* a7) {
+    (void)a4;
+    (void)a5;
+    (void)a6;
+    (void)ext_0080DC60(&a1, 0, 0x0080F830u, a2, 0, a3);
+    *a7 = 0;
+}
+} // namespace lift_0080F890
