@@ -2804,3 +2804,65 @@ void* fn_005887D0(void* arg) {
     return nullptr;
 }
 } // namespace lift_005887D0
+
+// [0x00589590] sub_00589590 (244 bytes)
+namespace lift_00589590 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00584C30(void* a1);
+extern void* ext_006798D0(void* a1, void* a2);
+extern void* ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (One-time guarded initializer for the static instance at 0x00B3EBA4; returns its address.)
+extern void* ext_00589130();
+// Known callee 0x005886F0: Vector::InsertUniqueName (Inserts a copy of a std::string into the sorted vector if not already present; returns true when inserted. If not inserted and throwOnDup is set, throws an exception built from the name and a static string.)
+extern bool ext_005886F0(void* self, const void* name, bool throwOnDup);
+extern void ext_0043A910(void* self, void* a, void* b, int32_t c);
+// IAT slots (MSVCP80 std::string members, invoked thiscall through the slot)
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+// @name Unknown::registerNameIfNeeded_00589590
+// @summary Conditionally normalizes a name string via a helper, then inserts it into the vector at self+4 (throwing on duplicate) and into the list-like container at self+0x14.
+// @field Unknown +0x04 void* nameVector
+// @field Unknown +0x14 void* secondaryContainer
+void fn_00589590(void* name, uint8_t flag) {
+    // Local std::string-sized scratch objects (0x1C bytes each, MSVC ABI layout).
+    alignas(8) uint8_t tmp_a[0x1C];
+    alignas(8) uint8_t tmp_b[0x1C];
+    alignas(8) uint8_t tmp_c[0x1C];
+
+    auto iat_fn = [](int32_t slot) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+    };
+
+    // Build tmp_a from the literal constant at 0x00A2FC34.
+    ext_0066AD10(tmp_a, 0x00A2FC34u);
+
+    // if (name->empty()) *name = tmp_a;
+    using empty_fn = bool(__thiscall*)(void*);
+    using assign_fn = void*(__thiscall*)(void*, const void*);
+    using dtor_fn = void(__thiscall*)(void*);
+    if (reinterpret_cast<empty_fn>(iat_fn(mem_00924FEC))(name)) {
+        reinterpret_cast<assign_fn>(iat_fn(mem_00924FDC))(name, tmp_a);
+    }
+
+    // if (flag) { ... type_info-based name build; then destroy tmp_b }
+    if (flag != 0) {
+        void* r = ext_00584C30(tmp_b);
+        void* s = ext_006798D0(tmp_a, r);
+        ext_006790C0(s);
+        reinterpret_cast<dtor_fn>(iat_fn(mem_00924FF4))(tmp_b);
+    }
+
+    void* inst = ext_00589130();
+
+    ext_005886F0(static_cast<uint8_t*>(inst) + 4, name, true);
+    ext_0043A910(static_cast<uint8_t*>(inst) + 0x14, name, tmp_c, 1);
+
+    // Destroy temporaries.
+    reinterpret_cast<dtor_fn>(iat_fn(mem_00924FF4))(tmp_c);
+    reinterpret_cast<dtor_fn>(iat_fn(mem_00924FF4))(tmp_a);
+}
+} // namespace lift_00589590

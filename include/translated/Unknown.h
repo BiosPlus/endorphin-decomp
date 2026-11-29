@@ -312,6 +312,7 @@ struct Unknown_Fields {
     // +0x4   void*                    m_begin  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  member[0x28]  (evidence: 0x00466910) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x00503BC0, 0x005088D0, 0x005DC650) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    nameVector  (evidence: 0x00589590) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 next  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    obj_ptr  (evidence: 0x0058A960) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    object  (evidence: 0x0041CF00) // CONFLICT: multiple definitions at +0x4
@@ -716,6 +717,7 @@ struct Unknown_Fields {
     // +0x14  void*                    ownedObjectB  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 range2_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t*                 rangeBegin  (evidence: 0x00621B70) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    secondaryContainer  (evidence: 0x00589590) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t field_0x14 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    self_link_ptr  (evidence: 0x006F9DE0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 src_ptr_a3  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x14
