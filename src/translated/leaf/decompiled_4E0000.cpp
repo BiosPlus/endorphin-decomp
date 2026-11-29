@@ -2324,3 +2324,53 @@ void fn_004E4AD0(void* self, const char* arg1) {
                        true);
 }
 } // namespace lift_004E4AD0
+
+// [0x004E4B80]
+namespace lift_004E4B80 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00AE6490;
+extern int mem_00AE648C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004E4B80
+// @class Unknown
+// @summary Inserts a std::string built from arg1 into the sorted vector at self->field_0x00 (duplicate keys throw), using a function-local static std::string guarded by bit 0 of mem_00AE6490.
+// @field Unknown +0x00 void* field_0x00
+void fn_004E4B80(void* self, const char* arg1) {
+    // Function-local static guard: bit 0 of mem_00AE6490 marks initialization.
+    if (!(mem_00AE6490 & 1)) {
+        mem_00AE6490 |= 1;
+        ext_0067A670(&mem_00AE648C);
+        mem_00AE648C = 0x0094A544;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes). Its destructor runs
+    // on scope exit, including exceptional exit from the throwing insert below.
+    struct TempStr {
+        alignas(8) unsigned char buf[0x1C];
+        ~TempStr() {
+            using StrDtorFn = void(__thiscall*)(void*);
+            auto dtor = reinterpret_cast<StrDtorFn>(
+                static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FF4)));
+            dtor(buf);
+        }
+    } tmp;
+
+    // std::string::basic_string(const char*) via MSVCP80 IAT slot 0x00924FE4.
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    auto ctor = reinterpret_cast<StrCtorFn>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FE4)));
+    ctor(static_cast<void*>(tmp.buf), arg1);
+
+    // a2 is the address of a stack slot holding the static object's address.
+    void* staticSlot = &mem_00AE648C;
+    (void)ext_00475960(lift_field<void*>(self, 0),
+                       static_cast<const void*>(tmp.buf),
+                       static_cast<const void*>(&staticSlot),
+                       true);
+}
+} // namespace lift_004E4B80
