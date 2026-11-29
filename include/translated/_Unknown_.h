@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct _Unknown__Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0067EC70) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    vptr  (evidence: 0x006D7B50) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vptr  (evidence: 0x00610AB0, 0x00610AD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   <DWORD>                  vtable  (evidence: 0x004F4D20) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x006DE6E0) // CONFLICT: multiple definitions at +0x0

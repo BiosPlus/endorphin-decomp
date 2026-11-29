@@ -5037,3 +5037,23 @@ void fn_006DDAB0(void* self) {
 }
 } // namespace lift_006D76A0
 } // namespace lift_006DDAB0
+
+// [0x006D7B50] sub_006D7B50 (79 bytes)
+namespace lift_006D7B50 {
+// Known callee 0x006D7BE0: ResetTrailingState (Initializes a block of state fields at +0x1A8..+0x1C5 of the object to defaults (4 or 0).)
+extern void ext_006D7BE0(void* self);
+// Unlifted callee 0x0070CD30 (352B), called with `this` in ECX and no stack args.
+extern void ext_0070CD30(void* self);
+// Vtable address stored at 0x00993990 in .rdata (first entry points to 0x006D7BD0).
+extern int mem_00993990;
+
+// @name InitVtableAndResetState
+// @class <Unknown>
+// @summary Stores the vtable pointer 0x00993990 into the object, resets trailing state via fn_006D7BE0, then calls ext_0070CD30 on the object.
+// @field <Unknown> +0x00 DWORD vptr
+void fn_006D7B50(void* self) {
+    lift_field<DWORD>(self, 0x00) = 0x00993990;
+    ext_006D7BE0(self);
+    ext_0070CD30(self);
+}
+} // namespace lift_006D7B50
