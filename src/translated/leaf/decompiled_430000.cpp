@@ -6775,7 +6775,7 @@ namespace lift_00436F60 {
 extern void ext_00435EF0(uint32_t a0, uint32_t a1, uint32_t a2,
                              uint32_t a3, uint32_t a4, uint32_t a5);
 
-// @name descriptiveName: fn_00436F60 (stdcall 3-arg helper)
+// @name callSixArgsAndOffset_00436F60
 // @summary Calls ext_00435EF0 with (arg1, arg2, arg3, ecx, arg3, ecx & ~0xFF), then returns arg1 + 56 * arg2.
 // @field none
 uint32_t __stdcall fn_00436F60(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
