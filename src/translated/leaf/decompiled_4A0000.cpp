@@ -3947,3 +3947,71 @@ extern void __thiscall fn_004A0660(void* self, uint32_t arg0, uint32_t node, uin
     }
 }
 } // namespace lift_004A0660
+
+// [0x004A13D0] sub_004A13D0 (125 bytes)
+namespace lift_004A13D0 {
+// Known callees (call sites in 0x004A13D0):
+extern void* ext_0049CF20(void* self);  // sub_0049CF20 (29B): ecx = this on entry, returns a pointer in eax
+extern void ext_0049E910(void* self);   // sub_0049E910 (29B): only referenced by the unreachable tail
+// List::insertRangeAfterNode (0x004A0660), __thiscall, 7 stack args (see lifted/leaf/decompiled_4A0000.cpp)
+extern void __thiscall ext_004A0660(void* self, uint32_t arg0, uint32_t node, uint32_t container,
+                                    uint32_t iter, uint32_t expected, uint32_t end, uint32_t arg6);
+extern void ext_006A6DD2(void* obj, void* info);  // thunk_MSVCR80__CxxThrowException
+
+namespace {
+
+inline uint32_t u32_at(const void* base, uintptr_t off) {
+    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(base) + off);
+}
+
+inline void set_u32_at(void* base, uintptr_t off, uint32_t value) {
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(base) + off) = value;
+}
+
+inline uint32_t to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+}  // namespace
+
+// Dead code in the original: no instruction jumps to 0x4A143C, so fn_004A13D0 never reaches it.
+// Kept as an uncalled helper so the original calls stay accounted for. Not part of the live behaviour.
+[[maybe_unused]] static void unreachable_tail_004A143C(void* self) {
+    ext_0049E910(self);
+    ext_006A6DD2(nullptr, nullptr);  // throws
+}
+
+// @name List::initAndInsertRange
+// @class List
+// @summary Sets the list head to a fresh sentinel, zeroes the counter at +0x08, then calls List::insertRangeAfterNode over the source range.
+// @field List +0x04 void* field_0x04
+// @field List +0x08 uint32_t field_0x08
+// @field Unknown +0x04 uint32_t field_0x04
+// @field ListNode +0x00 uint32_t field_0x00
+void* __thiscall fn_004A13D0(void* self, void* src) {
+    // SEH frame setup/teardown (fs:[0] push/pop, scope table 0x887420) is boilerplate and not replicated.
+    void* sentinel = ext_0049CF20(self);            // eax
+    set_u32_at(self, 0x04, to_u32(sentinel));       // mov [esi+4], eax
+    set_u32_at(self, 0x08, 0);                      // mov [esi+8], 0
+
+    uint32_t end = u32_at(src, 0x04);               // edx = [src+4]
+    uint32_t iter = u32_at(as_ptr(end), 0x00);      // edi = [edx]
+    uint32_t node = u32_at(sentinel, 0x00);         // eax = [eax]
+
+    // Stack args in callee order (first pushed = last param): self, node, src, iter, src, end, src.
+    ext_004A0660(self,
+                 to_u32(self),
+                 node,
+                 to_u32(src),
+                 iter,
+                 to_u32(src),
+                 end,
+                 to_u32(src));
+
+    return self;  // mov eax, esi
+}
+} // namespace lift_004A13D0
