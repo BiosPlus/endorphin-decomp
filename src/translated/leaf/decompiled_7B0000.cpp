@@ -2797,3 +2797,63 @@ void fn_007B2690(uint32_t count, void** out, const void* recordsA, uint32_t flag
 }
 } // namespace lift_007B25C0
 } // namespace lift_007B2690
+
+// [0x007B2E50] sub_007B2E50 (159 bytes)
+namespace lift_007B2E50 {
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+extern uint32_t ext_007B7490(uint32_t key);
+extern uint8_t mem_00B61219;
+
+// @name SortedList::insertNode
+// @class SortedList
+// @summary Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.
+// @field SortedList +0x14 void* head
+// @field SortedListNode +0x00 uint32_t key
+// @field SortedListNode +0x10 void* next
+void fn_007B2E50(void* list, void* node) {
+    if (list == nullptr || node == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    const int32_t nodeKey = static_cast<int32_t>(
+        ext_007B7490(lift_field<uint32_t>(node, 0x00)));
+
+    void* cur = lift_field<void*>(list, 0x14);
+    if (cur == nullptr) {
+        lift_field<void*>(list, 0x14) = node;
+        return;
+    }
+
+    void* prev = nullptr;
+    while (lift_field<void*>(cur, 0x10) != nullptr) {
+        const int32_t curKey = static_cast<int32_t>(
+            ext_007B7490(lift_field<uint32_t>(cur, 0x00)));
+        if (nodeKey > curKey) {
+            break;
+        }
+        prev = cur;
+        cur = lift_field<void*>(cur, 0x10);
+    }
+
+    const int32_t lastKey = static_cast<int32_t>(
+        ext_007B7490(lift_field<uint32_t>(cur, 0x00)));
+    if (nodeKey <= lastKey) {
+        // Insert after cur.
+        lift_field<void*>(node, 0x10) = lift_field<void*>(cur, 0x10);
+        lift_field<void*>(cur, 0x10) = node;
+        return;
+    }
+
+    // Insert before cur.
+    lift_field<void*>(node, 0x10) = cur;
+    if (prev != nullptr) {
+        lift_field<void*>(prev, 0x10) = node;
+    } else {
+        lift_field<void*>(list, 0x14) = node;
+    }
+}
+} // namespace lift_007B2E50
