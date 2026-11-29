@@ -2011,3 +2011,176 @@ void fn_0085FCE0() {
 }
 } // namespace lift_0085FA70
 } // namespace lift_0085FCE0
+
+// [0x00853840]
+namespace lift_00853840 {
+// @name SHA1_Final
+// @summary Finalizes a SHA-1 hash computation, pads the message, outputs the 20-byte digest, and zeroes the context.
+// @field SHA1_CTX +0x00 uint32_t[5] state
+// @field SHA1_CTX +0x14 uint32_t count_lo
+// @field SHA1_CTX +0x18 uint32_t count_hi
+// @field SHA1_CTX +0x1c uint8_t[64] buffer
+
+
+extern void __cdecl ext_00853D30(void* ctx);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern uint32_t mem_00AB7A50;
+
+static inline void byte_swap_block(uint32_t* block) {
+    for (int i = 0; i < 16; ++i) {
+        uint32_t v = block[i];
+        block[i] = ((v >> 24) & 0x000000FFu) |
+                   ((v >> 8)  & 0x0000FF00u) |
+                   ((v << 8)  & 0x00FF0000u) |
+                   ((v << 24) & 0xFF000000u);
+    }
+}
+
+extern void __cdecl fn_00853840(uint8_t* digest, uint8_t* ctx) {
+    uint32_t count_hi = lift_field<uint32_t>(ctx, 0x18);
+    uint32_t count_lo = lift_field<uint32_t>(ctx, 0x14);
+
+    uint32_t idx = (count_lo >> 3) & 0x3Fu;
+    uint32_t pad_len = 0x3Fu - idx;
+    uint8_t* buf = ctx + 0x1c;
+    uint8_t* p = buf + idx;
+    *p++ = 0x80u;
+
+    if (static_cast<int32_t>(pad_len) < 8) {
+        ext_008692F0(p, 0, pad_len);
+        if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+            byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+        }
+        ext_00853D30(ctx);
+        ext_008692F0(buf, 0, 0x38u);
+    } else {
+        ext_008692F0(p, 0, pad_len - 8u);
+    }
+
+    if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+        byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+    }
+
+    lift_field<uint32_t>(ctx, 0x58) = count_hi;
+    lift_field<uint32_t>(ctx, 0x54) = count_lo;
+    ext_00853D30(ctx);
+
+    if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+        byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+    }
+
+    for (uint32_t i = 0; i < 5; ++i) {
+        uint32_t w = lift_field<uint32_t>(ctx, i * 4u);
+        digest[i * 4u + 0u] = static_cast<uint8_t>(w & 0xFFu);
+        digest[i * 4u + 1u] = static_cast<uint8_t>((w >> 8) & 0xFFu);
+        digest[i * 4u + 2u] = static_cast<uint8_t>((w >> 16) & 0xFFu);
+        digest[i * 4u + 3u] = static_cast<uint8_t>((w >> 24) & 0xFFu);
+    }
+
+    ext_008692F0(ctx, 0, 0x5Cu);
+}
+} // namespace lift_00853840
+
+// [0x00853A20]
+namespace lift_00853A20 {
+// @name HashContext::update
+// @class HashContext
+// @summary Updates a 64-byte block hash context with input data, byte-swapping blocks when needed and invoking the block transform.
+// @field HashContext +0x10 uint32_t bitCountLo
+// @field HashContext +0x14 uint32_t bitCountHi
+// @field HashContext +0x18 uint8_t[64] buffer
+
+
+    extern uint32_t mem_00AB7A50;
+    void ext_00855ED0(void* ctx);
+    void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+static inline void byteSwapBlock16(uint8_t* block) {
+    uint32_t* words = reinterpret_cast<uint32_t*>(block);
+    for (int i = 0; i < 16; ++i) {
+        uint32_t v = words[i];
+        words[i] = ((v & 0x000000FFu) << 24) |
+                   ((v & 0x0000FF00u) << 8)  |
+                   ((v & 0x00FF0000u) >> 8)  |
+                   ((v & 0xFF000000u) >> 24);
+    }
+}
+
+void sub_00853A20(uint8_t* ctx, const uint8_t* data, int32_t len) {
+    uint32_t bitLo = lift_field<uint32_t>(ctx, 0x10);
+    uint32_t bufOffset = (bitLo >> 3) & 0x3Fu;
+    uint32_t newBitLo = bitLo + (static_cast<uint32_t>(len) * 8u);
+
+    if (newBitLo < bitLo) {
+        lift_field<uint32_t>(ctx, 0x14) += 1u;
+    }
+
+    uint32_t bitHi = lift_field<uint32_t>(ctx, 0x14);
+    lift_field<uint32_t>(ctx, 0x10) = newBitLo;
+    lift_field<uint32_t>(ctx, 0x14) = bitHi + (static_cast<uint32_t>(len) >> 29);
+
+    uint8_t* buffer = ctx + 0x18;
+
+    if (bufOffset != 0) {
+        int32_t space = 0x40 - static_cast<int32_t>(bufOffset);
+        uint8_t* dst = buffer + bufOffset;
+        if (len < space) {
+            ext_00869310(dst, data, static_cast<uint32_t>(len));
+            return;
+        }
+        ext_00869310(dst, data, static_cast<uint32_t>(space));
+        if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+            byteSwapBlock16(buffer);
+        }
+        ext_00855ED0(ctx);
+        data += space;
+        len -= space;
+    }
+
+    if (len >= 0x40) {
+        uint32_t blocks = static_cast<uint32_t>(len) >> 6;
+        len -= static_cast<int32_t>(blocks << 6);
+        for (uint32_t i = 0; i < blocks; ++i) {
+            ext_00869310(buffer, data, 0x40u);
+            if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+                byteSwapBlock16(buffer);
+            }
+            ext_00855ED0(ctx);
+            data += 0x40;
+        }
+    }
+
+    ext_00869310(buffer, data, static_cast<uint32_t>(len));
+}
+} // namespace lift_00853A20
+
+// [0x00858AF0] sub_00858AF0 (105 bytes)
+namespace lift_00858AF0 {
+// Known callee 0x00853840: SHA1_Final (Finalizes a SHA-1 hash computation, pads the message, outputs the 20-byte digest, and zeroes the context.)
+extern void ext_00853840(uint8_t* digest, void* ctx);
+
+// @name sha1DigestDerivedWord
+// @summary Finalizes SHA-1 into a 20-byte digest, packs 16 table-indexed 2-bit lookups into a word, and XORs its bytes with digest[16..19].
+// @field ctx +0x5c uint8_t[256] lookupTable (indexed by digest[0..15] byte values; base offset only)
+uint32_t fn_00858AF0(void* ctx) {
+    uint8_t digest[20];
+    ext_00853840(digest, ctx);
+
+    // First pass: for i in 0..15, take lookup[digest[i]] & 3 and place it at bit 2*i.
+    uint32_t word = 0;
+    for (int i = 0; i < 16; ++i) {
+        uint8_t entry = lift_field<uint8_t>(ctx, 0x5c + static_cast<ptrdiff_t>(digest[i]));
+        uint32_t bits = static_cast<uint32_t>(entry) & 3u;
+        word |= bits << (2 * i);
+    }
+
+    // Second pass: XOR each byte of the packed word with digest[16 + k] (little-endian byte order).
+    uint32_t out = 0;
+    for (int k = 0; k < 4; ++k) {
+        uint32_t byte = (word >> (8 * k)) & 0xFFu;
+        byte ^= digest[16 + k];
+        out |= byte << (8 * k);
+    }
+    return out;
+}
+} // namespace lift_00858AF0
