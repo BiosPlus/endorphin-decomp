@@ -1671,3 +1671,19 @@ void fn_0080F890(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5
     *a7 = 0;
 }
 } // namespace lift_0080F890
+
+// [0x0080F7F0]
+namespace lift_0080F7F0 {
+// @name FormatToBuffer
+// @summary sprintf-style wrapper: runs the request-block helper with a vararg pointer, then NUL-terminates the output buffer.
+
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+void fn_0080F7F0(char* buf, const char* fmt, uint32_t arg0) {
+    uint32_t args = (uint32_t)(uintptr_t)&arg0;
+    char* bufp = buf;
+    ext_0080DC60((uint32_t)(uintptr_t)&bufp, 0, 0x0080F830u,
+                 (uint32_t)(uintptr_t)fmt, (uint32_t)(uintptr_t)&args, 0);
+    *bufp = 0;
+}
+} // namespace lift_0080F7F0
