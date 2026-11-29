@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_4F0000.cpp
 #include "lift_compat.h"
+#include <stdexcept>
 
 // [0x004F28C0] sub_004F28C0 (25 bytes)
 namespace lift_004F28C0 {
@@ -1742,3 +1743,155 @@ TreeIter_004F15A0* __thiscall fn_004F15A0(void* self, TreeIter_004F15A0* out,
     }
 }
 } // namespace lift_004F15A0
+
+// [0x004F1010] sub_004F1010 (508 bytes)
+namespace lift_004F1010 {
+// Callees (original calls preserved in the same order; arguments as pushed by the asm).
+extern void ext_0046FF90(void* self, void* node);                              // rotate-left helper (thiscall: ecx=self, arg=node)
+extern void ext_004EF730(void* self, void* node);                              // rotate-right helper (thiscall: ecx=self, arg=node)
+extern void* ext_004F09F0(void* head, void* where, void* head2, void* result, uint32_t zero); // allocate/link node at position
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+extern int mem_0088F4C2;
+extern int mem_0092C530;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_00928ECC;
+extern int mem_00928ED8;
+extern int mem_009CDF20;
+
+// Node colour: 0 = red, 1 = black. Sentinel/nil flag at +0x39.
+
+// @name _Tree::insert_at_position
+// @class _Tree
+// @summary Insert a node at a position hint (throws length_error at max size), then red-black fixup; writes (self,node) to result.
+// @field _Tree +0x04 void* field_0x04 (head/sentinel node pointer)
+// @field _Tree +0x08 uint32_t field_0x08 (element count)
+// @field _TreeNode +0x00 void* field_0x00 (left child; head: leftmost)
+// @field _TreeNode +0x04 void* field_0x04 (parent; head: root)
+// @field _TreeNode +0x08 void* field_0x08 (right child; head: rightmost)
+// @field _TreeNode +0x38 uint8_t field_0x38 (colour)
+// @field _TreeNode +0x39 uint8_t field_0x39 (is-nil flag)
+void fn_004F1010(void* self, uint32_t a1, uint8_t insert_left, void* where, void* result) {
+    (void)a1;
+    (void)&mem_0088F4C2;
+    (void)&mem_0092C530;
+    (void)&mem_00924FE4;
+    (void)&mem_009251C4;
+    (void)&mem_00924FE0;
+    (void)&mem_00928ECC;
+    (void)&mem_00928ED8;
+    (void)&mem_009CDF20;
+
+    if (lift_field<uint32_t>(self, 8) >= 0x5d1745cu) {
+        // Original: builds std::string("map/set<T> too long") and throws via the thunk.
+        (void)&ext_006A6DD2;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* const head = lift_field<void*>(self, 4);
+    void* const node = ext_004F09F0(head, where, head, result, 0);
+    lift_field<uint32_t>(self, 8) += 1;
+
+    if (where == head) {
+        // Empty tree: node becomes root, leftmost and rightmost.
+        lift_field<void*>(head, 4) = node;
+        lift_field<void*>(head, 0) = node;
+        lift_field<void*>(head, 8) = node;
+    } else if (insert_left != 0) {
+        lift_field<void*>(where, 0) = node;
+        if (where == lift_field<void*>(head, 0)) {
+            lift_field<void*>(head, 0) = node;
+        }
+    } else {
+        lift_field<void*>(where, 8) = node;
+        if (where == lift_field<void*>(head, 8)) {
+            lift_field<void*>(head, 8) = node;
+        }
+    }
+
+    // Red-black fixup: only needed when the parent is red.
+    void* x = node;
+    if (lift_field<uint8_t>(lift_field<void*>(x, 4), 0x38) == 0) {
+        for (;;) {
+            void* const p = lift_field<void*>(x, 4);
+            void* const g = lift_field<void*>(p, 4);
+
+            if (p == lift_field<void*>(g, 0)) {
+                // Parent is left child of grandparent.
+                void* const u = lift_field<void*>(g, 8);
+                if (lift_field<uint8_t>(u, 0x38) == 0) {
+                    // Uncle red: recolour and continue from grandparent.
+                    lift_field<uint8_t>(p, 0x38) = 1;
+                    lift_field<uint8_t>(u, 0x38) = 1;
+                    lift_field<uint8_t>(g, 0x38) = 0;
+                    x = g;
+                } else {
+                    if (x == lift_field<void*>(p, 8)) {
+                        x = p;
+                        ext_0046FF90(self, p);
+                    }
+                    void* const q = lift_field<void*>(x, 4);
+                    lift_field<uint8_t>(q, 0x38) = 1;
+                    void* const gg = lift_field<void*>(q, 4);
+                    lift_field<uint8_t>(gg, 0x38) = 0;
+                    ext_004EF730(self, gg);
+                }
+            } else {
+                // Parent is right child of grandparent.
+                void* const u = lift_field<void*>(g, 0);
+                if (lift_field<uint8_t>(u, 0x38) == 0) {
+                    lift_field<uint8_t>(p, 0x38) = 1;
+                    lift_field<uint8_t>(u, 0x38) = 1;
+                    lift_field<uint8_t>(g, 0x38) = 0;
+                    x = g;
+                } else {
+                    if (x == lift_field<void*>(p, 0)) {
+                        x = p;
+                        ext_004EF730(self, p);
+                    }
+                    void* const q = lift_field<void*>(x, 4);
+                    lift_field<uint8_t>(q, 0x38) = 1;
+                    void* const gg = lift_field<void*>(q, 4);
+                    lift_field<uint8_t>(gg, 0x38) = 0;
+
+                    // Inline rotate-left at gg.
+                    void* const r = lift_field<void*>(gg, 8);
+                    void* const rl = lift_field<void*>(r, 0);
+                    lift_field<void*>(gg, 8) = rl;
+                    if (lift_field<uint8_t>(rl, 0x39) == 0) {
+                        lift_field<void*>(rl, 4) = gg;
+                    }
+                    lift_field<void*>(r, 4) = lift_field<void*>(gg, 4);
+                    void* const h = lift_field<void*>(self, 4);
+                    if (gg == lift_field<void*>(h, 4)) {
+                        lift_field<void*>(h, 4) = r;
+                    } else {
+                        void* const gp = lift_field<void*>(gg, 4);
+                        if (gg == lift_field<void*>(gp, 0)) {
+                            lift_field<void*>(gp, 0) = r;
+                        } else {
+                            lift_field<void*>(gp, 8) = r;
+                        }
+                    }
+                    lift_field<void*>(r, 0) = gg;
+                    lift_field<void*>(gg, 4) = r;
+                }
+            }
+
+            // Continue while x's parent is red.
+            if (lift_field<uint8_t>(lift_field<void*>(x, 4), 0x38) != 0) {
+                break;
+            }
+        }
+    }
+
+    // Root is always black.
+    lift_field<uint8_t>(lift_field<void*>(lift_field<void*>(self, 4), 4), 0x38) = 1;
+
+    // Result: (self, node).
+    lift_field<void*>(result, 4) = node;
+    lift_field<void*>(result, 0) = self;
+}
+} // namespace lift_004F1010
