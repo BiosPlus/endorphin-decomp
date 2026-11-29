@@ -3045,3 +3045,59 @@ void fn_004CDBD0(void* self, const char* a1) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
 }
 } // namespace lift_004CDBD0
+
+// [0x004CDD80] sub_004CDD80 (165 bytes)
+namespace lift_004CDD80 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00AE451C;
+extern int mem_00AE4518;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004CDD80
+// @class Unknown
+// @summary Lazily constructs a function-local static object, copies a C string into a temporary std::string, inserts it uniquely into the vector at *self (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_004CDD80(void* self, const char* a1) {
+    using StringCtorFn = void (__thiscall*)(void* obj, const char* s);
+    using StringDtorFn = void (__thiscall*)(void* obj);
+    using InsertUniqueFn = bool (__thiscall*)(void* obj, const void* str, const void* slot, bool throwOnDup);
+    using StaticStoreFn = DWORD (__thiscall*)(void* obj, DWORD value);
+
+    // Function-local static guard (bit 0 of mem_00AE451C).
+    DWORD* guard = reinterpret_cast<DWORD*>(&mem_00AE451C);
+    if ((*guard & 1u) == 0u) {
+        *guard |= 1u;
+        // Constructor for the static object at mem_00AE4518. The stored stack value
+        // is overwritten by the vtable store below, so it is passed as 0.
+        auto init = reinterpret_cast<StaticStoreFn>(&ext_0067A670);
+        init(reinterpret_cast<void*>(&mem_00AE4518), 0u);
+        *reinterpret_cast<DWORD*>(&mem_00AE4518) = 0x00946244u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from a1.
+    alignas(8) unsigned char tmp[0x1C] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(tmp, a1);
+
+    // Destroys the temporary on scope exit (stands in for the SEH-frame unwind).
+    struct TmpDtor {
+        unsigned char* p;
+        ~TmpDtor() {
+            auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+            dtor(p);
+        }
+    } tmpGuard{tmp};
+
+    // Second argument: pointer to a dword holding the static object's address.
+    DWORD staticAddr = 0x00AE4518u;
+
+    auto insert = reinterpret_cast<InsertUniqueFn>(&ext_00475960);
+    void* vec = *reinterpret_cast<void**>(self);
+    insert(vec, tmp, &staticAddr, true);
+}
+} // namespace lift_004CDD80
