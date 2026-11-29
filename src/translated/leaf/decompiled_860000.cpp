@@ -1562,3 +1562,66 @@ int32_t fn_00864B80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
 }
 } // namespace lift_00864AF0
 } // namespace lift_00864B80
+
+// [0x0086F1A0]
+namespace lift_0086F1A0 {
+// @name mulLimbArrays20
+// @summary Multiplies two 20-entry 16-bit limb arrays (indices 10..19) into a 20-entry output limb array.
+
+
+extern void ext_0086F000(uint32_t* dst);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+
+void fn_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out) {
+    uint32_t tmp[20];
+    ext_0086F000(out);
+
+    for (int32_t i = 19; i > 9; --i) {
+        uint32_t ai = a[i];
+        ext_0086F000(tmp);
+
+        for (int32_t j = 19; j > 9; --j) {
+            int32_t idx = i + j - 19;
+            uint32_t prod = b[j] * ai + tmp[idx];
+            tmp[idx] = prod & 0xFFFFu;
+            tmp[idx - 1] = prod >> 16;
+        }
+
+        ext_0086F120(tmp, out, out);
+    }
+}
+} // namespace lift_0086F1A0
+
+// [0x0086FE40]
+namespace lift_0086FE40 {
+extern uint32_t ext_0085BC20(void* self);
+extern uint32_t ext_00859DD0(void* self);
+
+// @name ReadVarLengthUInt32
+// @summary Reads a variable-length big-endian uint32 (or -1 for 0x80) from the stream and returns bytes consumed.
+extern uint32_t fn_0086FE40(void* stream, uint32_t* out_value) {
+    uint32_t start_pos = ext_0085BC20(stream);
+    uint32_t first_byte = ext_00859DD0(stream);
+
+    if (first_byte != 0xFF00u) {
+        if (static_cast<int32_t>(first_byte) < 0x80) {
+            *out_value = first_byte;
+        } else if (first_byte == 0x80u) {
+            *out_value = 0xFFFFFFFFu;
+        } else {
+            int32_t count = static_cast<int32_t>(first_byte & 0x7Fu);
+            *out_value = 0;
+            while (count > 0) {
+                uint32_t next_byte = ext_00859DD0(stream);
+                if (next_byte == 0xFF00u) {
+                    break;
+                }
+                *out_value = (*out_value << 8) | next_byte;
+                --count;
+            }
+        }
+    }
+
+    return ext_0085BC20(stream) - start_pos;
+}
+} // namespace lift_0086FE40
