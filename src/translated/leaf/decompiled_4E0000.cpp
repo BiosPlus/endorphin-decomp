@@ -3039,3 +3039,32 @@ void fn_004E9110(void* /*arg0 (unused)*/, void* self) {
 }
 } // namespace lift_004E9040
 } // namespace lift_004E9110
+
+// [0x004E3D30]
+namespace lift_004E3D30 {
+extern void ext_004E1BA0(void* dst, int count, void* val, void* self, void* val2, int tag);
+extern void ext_004E3B60(void* self, void* outTmp, void* self2, void* pos, void* val);
+extern void (*mem_00925134)(void);
+
+// @name Vector8::push_back
+// @class Vector8
+// @summary push_back for an 8-byte-element vector: constructs in place if capacity remains, else calls the reallocating insert.
+// @field Vector8 +0x04 uint8_t* first
+// @field Vector8 +0x08 uint8_t* last
+// @field Vector8 +0x0C uint8_t* end
+extern void sub_004E3D30(void* thisp, void* value) {
+    uint8_t** self = (uint8_t**)thisp;
+    uint8_t* first = self[1];
+    uint8_t* last = self[2];
+    uint8_t* end = self[3];
+    unsigned size = first ? (unsigned)(last - first) >> 3 : 0;
+    if (first && size < (unsigned)(end - first) >> 3) {
+        ext_004E1BA0(last, 1, value, thisp, value, 0);
+        self[2] = last + 8;
+        return;
+    }
+    if (first > last) mem_00925134();
+    uint8_t tmp[8];
+    ext_004E3B60(thisp, tmp, thisp, last, value);
+}
+} // namespace lift_004E3D30
