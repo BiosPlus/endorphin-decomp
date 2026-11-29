@@ -1578,3 +1578,57 @@ void* fn_006AF9F0(void* self, void* arg1, void* arg2, void* arg3) {
 }
 } // namespace lift_006ABF00
 } // namespace lift_006AF9F0
+
+// [0x006AC230] sub_006AC230 (163 bytes)
+namespace lift_006AC230 {
+// Callee 0x006AB410: sub_006AB410 (thiscall; args: width, height)
+extern void ext_006AB410(void* self, int32_t width, int32_t height);
+// USER32 IAT slots: [0x92566C] GetClientRect, [0x925688] InvalidateRect
+extern void* mem_0092566C;
+extern void* mem_00925688;
+
+// @name ClampAndApplyClientValue
+// @summary Clamps a requested value (min 0x14) to the client-rect height minus chrome, stores it at +0xF8, and on change invalidates the window and calls sub_006AB410(width, height).
+// @field Self +0x20 HWND hwnd
+// @field Self +0xF8 int32_t field_0xf8
+// @field Self +0xFC uint8_t field_0xfc
+int32_t fn_006AC230(void* self, int32_t desired) {
+    if (desired < 0x14) {
+        desired = 0x14;
+    }
+
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    if (hwnd == nullptr) {
+        lift_field<int32_t>(self, 0xF8) = desired;
+        return desired;
+    }
+
+    using GetClientRectFn = int32_t(__stdcall*)(HWND, int32_t*);
+    using InvalidateRectFn = int32_t(__stdcall*)(HWND, const int32_t*, int32_t);
+
+    int32_t rc[4] = {0, 0, 0, 0};  // left, top, right, bottom
+    (*reinterpret_cast<GetClientRectFn*>(&mem_0092566C))(hwnd, rc);
+
+    int32_t height = rc[3] - rc[1];
+    if (height == 0) {
+        lift_field<int32_t>(self, 0xF8) = desired;
+        return desired;
+    }
+
+    // Reserve 0x1C pixels when the flag byte at +0xFC is nonzero.
+    int32_t adjust = (lift_field<uint8_t>(self, 0xFC) != 0) ? 0x1C : 0;
+    int32_t maxValue = rc[3] - adjust - rc[1] - 0x14;
+    if (desired > maxValue) {
+        desired = maxValue;
+    }
+
+    int32_t& stored = lift_field<int32_t>(self, 0xF8);
+    if (stored != desired) {
+        stored = desired;
+        (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, 1);
+        ext_006AB410(self, rc[2] - rc[0], rc[3] - rc[1]);
+    }
+
+    return lift_field<int32_t>(self, 0xF8);
+}
+} // namespace lift_006AC230

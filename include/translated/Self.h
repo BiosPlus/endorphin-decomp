@@ -102,6 +102,7 @@ struct Self_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00495AB0, 0x004AFE50, 0x004CDE30, 0x004FDAA0, 0x0065B550) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00610CB0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x0048F590, 0x006767D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x006AC230) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 items  (evidence: 0x007C8820) // CONFLICT: multiple definitions at +0x20
     // +0x20  uintptr_t                m_hWnd  (evidence: 0x00430FA0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    tree_base  (evidence: 0x005A71E0) // CONFLICT: multiple definitions at +0x20
@@ -177,9 +178,11 @@ struct Self_Fields {
     // +0xC8  uint8_t[0x54]            field_0xC8  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0xC8
     // +0xEC  uint32_t                 field_0xEC  (evidence: 0x005971D0)
     // +0xF6  uint8_t                  field_0xf6  (evidence: 0x00630510)
+    // +0xF8  int32_t                  field_0xf8  (evidence: 0x006AC230) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  std::string              field_0xf8  (evidence: 0x00551A20) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint8_t*                 field_0xf8  (evidence: 0x004736F0) // CONFLICT: multiple definitions at +0xF8
-    // +0xFC  int32_t                  field_0xfc  (evidence: 0x00533F50)
+    // +0xFC  int32_t                  field_0xfc  (evidence: 0x00533F50) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  uint8_t                  field_0xfc  (evidence: 0x006AC230) // CONFLICT: multiple definitions at +0xFC
     // +0x100 void*                    field_0x100  (evidence: 0x00430900)
     // +0x10C uint32_t                 field_0x10c  (evidence: 0x007025C0)
     // +0x110 uint32_t                 field_0x110  (evidence: 0x007025C0)
