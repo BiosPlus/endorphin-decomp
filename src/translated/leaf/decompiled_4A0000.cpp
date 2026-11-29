@@ -2559,3 +2559,25 @@ void fn_004A1270(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_004A1270
+
+// [0x004AD9C0] sub_004AD9C0 (81 bytes)
+namespace lift_004AD9C0 {
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void ext_00402800(void* self, void* src);
+// MSVCP80 import slot for std::basic_string<char> copy-constructor (thiscall: ECX = this, one stack arg = source string).
+extern int mem_00924FE0;
+
+// @name Unknown_004AD9C0::ctor
+// @class Unknown_004AD9C0
+// @summary Constructs a 0x20-byte object: copy-constructs a std::string from arg1 at +0x00, then copy-assigns an ArrayBlock from arg2 into +0x1C; returns this.
+// @field Unknown_004AD9C0 +0x00 char[28] field_0x00
+// @field Unknown_004AD9C0 +0x1C ArrayBlock items
+void* fn_004AD9C0(void* self, void* nameSrc, void* blockSrc) {
+    using StrCopyCtorFn = void (*)(void* self, const void* src);
+    auto strCopy = reinterpret_cast<StrCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+
+    strCopy(self, nameSrc);
+    ext_00402800(static_cast<uint8_t*>(self) + 0x1C, blockSrc);
+    return self;
+}
+} // namespace lift_004AD9C0
