@@ -3256,3 +3256,44 @@ void fn_006C3420(void* self, uint8_t value) {
     }
 }
 } // namespace lift_006C3420
+
+// [0x006C3F10] sub_006C3F10 (160 bytes)
+namespace lift_006C3F10 {
+// @name copyPartialDwords_006C3F10
+// @summary Copies 0x78 bytes worth of selected 32-bit fields from src to dst, skipping gaps (cdecl, void return).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+void fn_006C3F10(void* dst, const void* src) {
+    static constexpr ptrdiff_t kOffsets[] = {
+        0x00, 0x04, 0x08, 0x0C, 0x10, 0x14,
+        0x20, 0x24, 0x28, 0x2C, 0x30, 0x34,
+        0x40, 0x44, 0x48, 0x4C, 0x50, 0x54,
+        0x60, 0x64, 0x68, 0x6C, 0x70, 0x74,
+    };
+    for (ptrdiff_t off : kOffsets) {
+        lift_field<uint32_t>(dst, off) = lift_field<uint32_t>(src, off);
+    }
+}
+} // namespace lift_006C3F10
