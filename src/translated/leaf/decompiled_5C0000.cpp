@@ -4592,3 +4592,44 @@ void fn_005CD800(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_005CD800
+
+// [0x005CD8B0] sub_005CD8B0 (165 bytes)
+namespace lift_005CD8B0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00B4454C;
+extern int mem_00B44548;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueCString_005CD8B0
+// @class Unknown
+// @summary Builds a std::string copy of the C string a1 and inserts it into the sorted vector held at self+0 via ext_00475960 (duplicate-throw flag set).
+// @field Unknown +0x00 void* field_0x00
+void fn_005CD8B0(void* self, const char* a1) {
+    constexpr size_t kStdStringSize = 0x1C;   // MSVC 2005 std::string: 28 bytes
+
+    // One-time guarded init of the static object at mem_00B44548 (guard bit 0 in mem_00B4454C).
+    if ((lift_field<uint32_t>(&mem_00B4454C, 0) & 1u) == 0) {
+        lift_field<uint32_t>(&mem_00B4454C, 0) |= 1u;
+        ext_0067A670(&mem_00B44548);
+        lift_field<uint32_t>(&mem_00B44548, 0) = 0x009645ACu;
+    }
+
+    // Temporary std::string constructed from a1 (MSVCP80 basic_string(const char*) via IAT slot).
+    alignas(8) unsigned char tmp[kStdStringSize];
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(tmp, a1);
+
+    // The original stores the static object's address into a stack slot and passes its address as a2.
+    uint32_t slotValue = 0x00B44548u;
+    const void* a2 = &slotValue;
+
+    void* vec = lift_field<void*>(self, 0);
+    (void)ext_00475960(vec, tmp, a2, true);
+
+    // Destroy the temporary std::string (MSVCP80 ~basic_string via IAT slot).
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005CD8B0
