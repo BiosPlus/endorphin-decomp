@@ -3450,3 +3450,49 @@ void __thiscall fn_0078BE60(void* self, int mode, int value) {
     }
 }
 } // namespace lift_0078BE60
+
+// [0x00782D90]
+namespace lift_00782D90 {
+// @name StringMap::append
+// @class StringMap
+// @summary Appends a copied string key and 32-bit value pair, growing the backing array by chunkSize if full.
+// @field StringMap +0x00 void* entries
+// @field StringMap +0x04 uint32_t count
+// @field StringMap +0x08 uint32_t numChunks
+// @field StringMap +0x0c uint32_t chunkSize
+// @field StringMap +0x10 uint8_t dirty
+
+
+extern uint32_t mem_00925290;
+extern uint32_t mem_00925208;
+
+void __thiscall sub_00782D90(void* self, const char* key, uint32_t value) {
+    uint32_t numChunks = lift_field<uint32_t>(self, 0x08);
+    uint32_t chunkSize = lift_field<uint32_t>(self, 0x0c);
+    uint32_t count = lift_field<uint32_t>(self, 0x04);
+
+    if (count == numChunks * chunkSize) {
+        numChunks++;
+        lift_field<uint32_t>(self, 0x08) = numChunks;
+        auto realloc_fn = reinterpret_cast<void* (__cdecl*)(void*, uint32_t)>(mem_00925290);
+        void* old_entries = lift_field<void*>(self, 0x00);
+        lift_field<void*>(self, 0x00) = realloc_fn(old_entries, (numChunks * chunkSize) << 3);
+    }
+
+    uint32_t len = static_cast<uint32_t>(std::strlen(key)) + 1;
+    auto malloc_fn = reinterpret_cast<void* (__cdecl*)(uint32_t)>(mem_00925208);
+    char* copy = static_cast<char*>(malloc_fn(len));
+
+    uint8_t* entries = lift_field<uint8_t*>(self, 0x00);
+    count = lift_field<uint32_t>(self, 0x04);
+    *reinterpret_cast<char**>(entries + count * 8) = copy;
+    std::memcpy(copy, key, len);
+
+    entries = lift_field<uint8_t*>(self, 0x00);
+    count = lift_field<uint32_t>(self, 0x04);
+    *reinterpret_cast<uint32_t*>(entries + count * 8 + 4) = value;
+
+    lift_field<uint8_t>(self, 0x10) = 1;
+    lift_field<uint32_t>(self, 0x04) = count + 1;
+}
+} // namespace lift_00782D90
