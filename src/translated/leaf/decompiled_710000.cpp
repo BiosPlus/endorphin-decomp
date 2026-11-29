@@ -3270,3 +3270,38 @@ void fn_0071CD50(void* self, uint32_t lo, uint32_t hi) {
     ext_006CD330(result);
 }
 } // namespace lift_0071CD50
+
+// [0x007153B0] sub_007153B0 (125 bytes)
+namespace lift_007153B0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, takes a size and returns an allocation.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00714ED0: sub_00714ED0 (thiscall, operates on the newly allocated object passed in ecx; returns a value.)
+extern uint32_t __thiscall ext_00714ED0(void* self);
+// Known callee 0x007154B0: sub_007154B0 (thiscall, no stack args.)
+extern void __thiscall ext_007154B0(void* self);
+// Known callee 0x0077F9E0: sub_0077F9E0 (Constructor initializing vtable, zeroing +0x04, and storing argument at +0x08)
+extern uint32_t __thiscall ext_0077F9E0(void* self, uint32_t arg1);
+extern int mem_009962E0;
+
+// @name Unknown::constructWithHeapPayload_007153B0
+// @class Unknown
+// @summary Runs the base constructor, sets the vtable, allocates a 0x3B8-byte payload and initializes it when non-null, stores the result at +0x10, then calls sub_007154B0. Returns this. The MSVC SEH frame (fs:[0]) is not reproduced.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x10 uint32_t field_0x10
+void* __thiscall fn_007153B0(void* self, uint32_t arg1) {
+    ext_0077F9E0(self, arg1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009962E0u;
+    (void)&mem_009962E0;
+
+    void* payload = ext_006A5C62(0x3B8);
+    uint32_t result = 0;
+    if (payload != nullptr) {
+        result = ext_00714ED0(payload);
+    }
+    lift_field<uint32_t>(self, 0x10) = result;
+
+    ext_007154B0(self);
+    return self;
+}
+} // namespace lift_007153B0
