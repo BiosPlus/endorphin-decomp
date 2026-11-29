@@ -1783,3 +1783,23 @@ void sub_0080FA10(char* buf, uint32_t size, const char* fmt, ...)
     *dst = 0;
 }
 } // namespace lift_0080FA10
+
+// [0x0080F8C0]
+namespace lift_0080F8C0 {
+// @name formatToBuffer
+// @summary snprintf-style wrapper: formats (fmt, va_list of caller args) into buf via fn_0080DC60 with size-1 limit, then writes a 0 byte at buf[0] if size > 0.
+
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint8_t mem_0080F910[];
+
+extern uint32_t sub_0080F8C0(uint8_t* buf, uint32_t size, uint32_t fmt, uint32_t arg4) {
+    uint32_t args = (uint32_t)(uintptr_t)&arg4;
+    uint32_t limit = size > 0 ? size - 1 : 0;
+    uint32_t r = ext_0080DC60((uint32_t)(uintptr_t)buf, limit, (uint32_t)(uintptr_t)mem_0080F910, fmt,
+                              (uint32_t)(uintptr_t)&args, 0);
+    if (size > 0) {
+        *buf = 0;
+    }
+    return r;
+}
+} // namespace lift_0080F8C0
