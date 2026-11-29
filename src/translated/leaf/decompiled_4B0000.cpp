@@ -4810,3 +4810,55 @@ void fn_004B70B0_funclet(void* a1, void* self, void* frame18) {
     ext_006A6DD2(nullptr, nullptr);
 }
 } // namespace lift_004B70B0
+
+// [0x004BA670] sub_004BA670 (200 bytes)
+namespace lift_004BA670 {
+// Known callee 0x00435D00: sub_00435D00 (482 bytes, cdecl; takes one stream reference and returns a stream reference).
+extern void* ext_00435D00(void* stream);
+// Known callee 0x004B7540: InitOnceGlobalString_004B7540 (One-time initializer for global string at mem_00AE163C; returns its address.)
+extern void* ext_004B7540();
+// Listed in metadata as a callee of 0x004BA670, but the disassembly contains no call to 0x0052F540.
+// Only the address is taken below (no call), so behavior is unchanged; see the body.
+extern uint32_t ext_0052F540(uint32_t index);
+// Import slots (MSVCP80 IAT entries holding code addresses; read through the slot address below).
+extern int mem_00924E4C; // basic_ostringstream<char>::basic_ostringstream(openmode) (thiscall)
+extern int mem_00924E94; // std::operator<<(basic_ostream&, const basic_string&) (cdecl)
+extern int mem_00924E54; // basic_ostringstream<char>::str() const (thiscall, hidden sret)
+extern int mem_00924E58; // basic_ostringstream<char>::~basic_ostringstream() (thiscall)
+
+// @name FormatStreamedDescription_004BA670
+// @class Unknown
+// @summary Streams the global prefix string, the vtable-provided text of self, and a trailing marker into a temporary ostringstream and writes the resulting std::string into dst.
+// @field Unknown +0x00 void* vtable
+void* fn_004BA670(void* self, void* dst) {
+    using OstreamCtor = void(__thiscall*)(void* stream, int mode);
+    using ShiftFn     = void*(__cdecl*)(void* os, const void* value);
+    using VirtualFn   = const void*(__thiscall*)(void* self, const char* key);
+    using StrFn       = void(__thiscall*)(void* stream, void* sret);
+    using DtorFn      = void(__thiscall*)(void* stream);
+
+    // Address-only reference: not called in the original bytes; no runtime effect.
+    (void)&ext_0052F540;
+
+    // MSVC std::basic_ostringstream<char> storage (size inferred from the frame layout).
+    alignas(8) unsigned char oss[0x88];
+
+    reinterpret_cast<OstreamCtor>(static_cast<uintptr_t>(mem_00924E4C))(oss, 2 /* ios::out */);
+
+    // Virtual slot 9 (byte offset 0x24) of self's vtable, keyed by the RDATA string at 0x0092F140.
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto virt = reinterpret_cast<VirtualFn>(vtable[9]);
+    const void* text = virt(self, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F140)));
+
+    void* prefix = ext_004B7540();
+    void* os = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(oss, prefix);
+
+    void* r = ext_00435D00(os);
+    r = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(r, text);
+    ext_00435D00(r);
+
+    reinterpret_cast<StrFn>(static_cast<uintptr_t>(mem_00924E54))(oss, dst);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(oss);
+    return dst;
+}
+} // namespace lift_004BA670
