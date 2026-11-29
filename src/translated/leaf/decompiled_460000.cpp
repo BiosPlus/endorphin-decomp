@@ -3861,3 +3861,20 @@ void* fn_00466F00(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00466F00
+
+// [0x00467030] sub_00467030 (24 bytes)
+namespace lift_00467030 {
+// Known callee 0x00466F00: Unknown::copyConstructWithSubobjects_00466F00 (Copies the leading BYTE and three DWORD fields from src, then copy-constructs the subobjects at +0x10 and +0x38 via 0x00466B30 and 0x00466C30; returns this.)
+extern void* ext_00466F00(void* self, const void* src);
+
+// @name Unknown::initDwordAndCopySubobject_00467030
+// @class Unknown
+// @summary Stores the DWORD src into the first field of this, then copy-constructs the embedded subobject at +0x04 from src via 0x00466F00; returns this.
+// @field Unknown +0x00 DWORD field_0x00
+void* fn_00467030(void* self, DWORD src) {
+    *reinterpret_cast<DWORD*>(self) = src;
+    ext_00466F00(static_cast<unsigned char*>(self) + 0x04,
+                 reinterpret_cast<const void*>(static_cast<uintptr_t>(src)));
+    return self;
+}
+} // namespace lift_00467030
