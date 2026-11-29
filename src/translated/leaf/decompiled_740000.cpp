@@ -841,3 +841,29 @@ uint8_t fn_0074A670(void* self, void* owner, uint32_t n, void* recs, const float
 }
 } // namespace lift_0074A300
 } // namespace lift_0074A670
+
+// [0x0074B950] sub_0074B950 (94 bytes)
+namespace lift_0074B950 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl, one argument (0x7D4); the asm uses the returned eax as a pointer.
+extern void* ext_006A5C62(uint32_t arg);
+// Known callee 0x007ABF40: ObjectInitWithVtable_007ABF40 (Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.)
+// Called with self passed in ecx in the asm; lifted here as a plain pointer argument.
+extern void ext_007ABF40(void* self);
+
+// @name InitIfThreadObjectAvailable_0074B950
+// @summary Fetches a 0x7D4-keyed object via MFC80 ord_762; if non-null, runs ObjectInitWithVtable on it. Returns 0 when the object is null.
+// (No struct fields are accessed directly by this function; self is an unused stdcall argument.)
+// The fs:[0] SEH frame push/pop in the asm is not reproduced; it only guards the calls.
+// Return value: the asm leaves eax as whatever the callee chain left behind on the non-null path.
+// This lift returns the object pointer there, which is unverified against the binary.
+__stdcall void* fn_0074B950(void* unused_arg) {
+    (void)unused_arg;
+    void* obj = ext_006A5C62(0x7D4);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    ext_007ABF40(obj);
+    return obj;
+}
+} // namespace lift_0074B950
