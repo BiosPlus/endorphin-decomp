@@ -5410,3 +5410,26 @@ void* fn_006D2630(void* self, void* out, const void* other) {
     return out;
 }
 } // namespace lift_006D2630
+
+// [0x006D9800]
+namespace lift_006D9800 {
+// @name lookupExtensionByName
+// @summary Looks up an entry ID in a 12-entry table by matching either of two name strings, returning 6 if not found.
+
+
+extern uint32_t sub_006D9800(const char* name) {
+    constexpr uintptr_t kTableBase = 0x00B5D918;
+    for (int i = 0; i < 12; ++i) {
+        uintptr_t entry = kTableBase + static_cast<uintptr_t>(i) * 0x20;
+        const char* name1 = *reinterpret_cast<const char* const*>(entry);
+        if (std::strcmp(name1, name) == 0) {
+            return *reinterpret_cast<const uint32_t*>(entry + 0x04);
+        }
+        const char* name2 = *reinterpret_cast<const char* const*>(entry + 0x0C);
+        if (std::strcmp(name2, name) == 0) {
+            return *reinterpret_cast<const uint32_t*>(entry + 0x04);
+        }
+    }
+    return 6;
+}
+} // namespace lift_006D9800
