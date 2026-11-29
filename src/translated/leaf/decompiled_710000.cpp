@@ -4324,3 +4324,23 @@ extern void* __thiscall fn_0071C640(void* self, void* out) {
     return out;
 }
 } // namespace lift_0071C640
+
+// [0x00713020]
+namespace lift_00713020 {
+// @name registerInGlobalStringMap
+// @summary Looks up an object's name in the global trigger/object map, registers the object in mem_00B5FA68, and returns the previous lookup result.
+
+
+extern void* mem_00B5FA68;
+
+extern uint32_t ext_00712FC0(const char* name);
+extern int32_t __fastcall ext_00715550(void* self);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+
+uint32_t sub_00713020(void* obj) {
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00715550(obj))));
+    uint32_t prev = ext_00712FC0(name);
+    ext_00782D90(mem_00B5FA68, name, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    return prev;
+}
+} // namespace lift_00713020
