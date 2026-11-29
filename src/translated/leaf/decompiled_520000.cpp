@@ -3347,3 +3347,25 @@ void fn_005211D0(void* self, DWORD arg) {
                 end, arg);
 }
 } // namespace lift_005211D0
+
+// [0x0052FB80]
+namespace lift_0052FB80 {
+extern void __thiscall ext_00532B40(void* self);
+extern void __thiscall ext_00538CD0(void* self);
+extern void __thiscall ext_0053A810(void* self);
+
+// @name Unknown::dtor_0052FB80
+// @class Unknown
+// @summary Destructor: tears down sub-objects at +0x108, +0xEC, +0xC4, then base part.
+// @field Unknown +0xC4 uint8_t field_0xC4
+// @field Unknown +0xEC uint8_t field_0xEC
+// @field Unknown +0x108 uint8_t field_0x108
+void __thiscall sub_0052FB80(void* self)
+{
+    char* p = static_cast<char*>(self);
+    ext_00532B40(p + 0x108);
+    ext_00532B40(p + 0xEC);
+    ext_00538CD0(p + 0xC4);
+    ext_0053A810(self);
+}
+} // namespace lift_0052FB80
