@@ -5187,3 +5187,44 @@ void* fn_00679930() {
     return static_cast<void*>(mem_00B59EBC);
 }
 } // namespace lift_00679930
+
+// [0x0067B140]
+namespace lift_0067B140 {
+// @name UnknownClass::ctor_0067B140
+// @class UnknownClass
+// @summary Constructor that initializes vftable, member at +0x08, flags, and allocates/initializes a 0x18-byte handle-array object at +0x0C.
+// @field UnknownClass +0x00 uint32_t vftable
+// @field UnknownClass +0x04 uint8_t field_0x04
+// @field UnknownClass +0x08 uint32_t field_0x08
+// @field UnknownClass +0x0C void* field_0x0C
+
+
+extern void ext_0065C5F0(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0067B070(void* self);
+extern void ext_0067B090(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+void* __fastcall fn_0067B140(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = 0x0098C5C8u;
+    ext_0065C5F0(obj + 0x08);
+    *reinterpret_cast<uint32_t*>(obj + 0x0C) = 0u;
+    *reinterpret_cast<uint8_t*>(obj + 0x04) = 0u;
+
+    void* alloc = ext_006A5C62(0x18u);
+    void* next = nullptr;
+    if (alloc != nullptr) {
+        next = ext_0067B070(alloc);
+    }
+
+    void* prev = *reinterpret_cast<void**>(obj + 0x0C);
+    if (next != prev && prev != nullptr) {
+        ext_0067B090(prev);
+        ext_006A5C5C(prev);
+    }
+
+    *reinterpret_cast<void**>(obj + 0x0C) = next;
+    return self;
+}
+} // namespace lift_0067B140
