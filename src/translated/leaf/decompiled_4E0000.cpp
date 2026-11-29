@@ -2650,3 +2650,33 @@ void fn_004EB6B0(void* self, const char* name) {
     ext_00475960(lift_field<void*>(self, 0), str, &slot, true);
 }
 } // namespace lift_004EB6B0
+
+// [0x004EB760] sub_004EB760 (165 bytes)
+namespace lift_004EB760 {
+extern void __thiscall ext_0067A670(void* self);
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE7150;
+extern int mem_00AE714C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name InsertNameIntoSortedVector_004EB760
+// @summary Lazily initializes a static guard object, then inserts a copy of the std::string built from a1 into the sorted vector at *self (throws on duplicate).
+void fn_004EB760(void* self, const char* a1) {
+    // One-time construction of the static object at mem_00AE714C (guarded by bit 0 of mem_00AE7150).
+    if ((mem_00AE7150 & 1) == 0) {
+        mem_00AE7150 |= 1;
+        ext_0067A670(&mem_00AE714C);
+        mem_00AE714C = 0x0094B4E4;  // vtable pointer of the static object
+    }
+
+    // The original calls MSVCP80 basic_string ctor/dtor through these IAT slots;
+    // std::string below replaces them, so the slots are only referenced for the record.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string name(a1);
+    void* key = &mem_00AE714C;
+    ext_00475960(*static_cast<void**>(self), &name, &key, true);
+}
+} // namespace lift_004EB760
