@@ -8,6 +8,8 @@
 // Recovered field layout for UnknownEntry:
 namespace lifted_layout {
 struct UnknownEntry_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0077A740)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0077A740)
     // +0x8   int32_t                  id  (evidence: 0x007DD130)
     // +0x10  uint32_t                 flags  (evidence: 0x007DD130)
     // +0x1C  DWORD                    field_0x1c  (evidence: 0x007CCA00)
