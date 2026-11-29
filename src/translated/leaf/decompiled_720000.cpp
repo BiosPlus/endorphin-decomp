@@ -1982,3 +1982,114 @@ uint8_t* fn_00726E20(void* self, uint32_t* out) {
     return ext_0078C8C0(element, 0, newCount - 1, flag, out);
 }
 } // namespace lift_00726E20
+
+// [0x007287E0]
+namespace lift_007287E0 {
+// @name sub_007287E0
+// @summary Writes a string and newline to the stream at +0x10 if preconditions hold, updating error status at +0xef0.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0xef0 uint8_t field_0xef0
+
+
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __fastcall ext_00728570(void* self);
+
+extern void __fastcall fn_007287E0(void* self, void* /*edx*/, const char* text) {
+    uint8_t* status = reinterpret_cast<uint8_t*>(self) + 0xef0;
+    if (ext_006E7460(status) > -1) {
+        return;
+    }
+
+    void* stream = lift_field<void*>(self, 0x10);
+    if (!stream) {
+        ext_006E7440(status, 3);
+        return;
+    }
+
+    using CheckFn = uint8_t(__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(stream);
+    if (!reinterpret_cast<CheckFn>(vtable[0x2c / sizeof(void*)])(stream)) {
+        ext_006E7440(status, 3);
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        ext_00728570(self);
+        using WriteFn = void(__cdecl*)(void*, const char*);
+        if (text[0] != '\0') {
+            stream = lift_field<void*>(self, 0x10);
+            vtable = *reinterpret_cast<void***>(stream);
+            reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, reinterpret_cast<const char*>(0xaad0c0));
+
+            stream = lift_field<void*>(self, 0x10);
+            vtable = *reinterpret_cast<void***>(stream);
+            reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, text);
+        }
+        stream = lift_field<void*>(self, 0x10);
+        vtable = *reinterpret_cast<void***>(stream);
+        reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, reinterpret_cast<const char*>(0xaad034));
+    }
+
+    stream = lift_field<void*>(self, 0x10);
+    vtable = *reinterpret_cast<void***>(stream);
+    using StatusFn = int32_t(__thiscall*)(void*);
+    if (reinterpret_cast<StatusFn>(vtable[0x30 / sizeof(void*)])(stream) != 0) {
+        ext_006E7440(status, 0xb);
+    }
+}
+} // namespace lift_007287E0
+
+// [0x00724C60]
+namespace lift_00724C60 {
+// @name Unknown::writeHeaderAndCheckStatus_00724C60
+// @class Unknown
+// @summary Writes a header and clamped timeout/size value to stream at +0x10 if flag at +0x15 is set, then checks status via vtable +0x30 and assigns string index 11 on +0xEF0 on failure.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+
+
+extern void* ext_006E7440(void* self, uint32_t index);
+
+extern void fn_00724C60(void* self) {
+    uint8_t b6 = 0;
+    uint8_t b7 = 0x1a;
+    uint32_t v4 = lift_field<uint32_t>(self, 0x04);
+    uint8_t b5 = 0;
+    uint32_t val = (v4 < 0x1770) ? 0xbb8u : v4;
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        using WriteFn = void(__thiscall*)(void*, const void*, uint32_t);
+        void* obj = lift_field<void*>(self, 0x10);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, reinterpret_cast<const void*>(0x00AACDF4), 0x14);
+
+        obj = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b6, 1);
+
+        obj = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b7, 1);
+
+        obj = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(obj);
+        b5 = 0;
+        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b5, 1);
+
+        obj = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &val, 4);
+    }
+
+    void* obj = lift_field<void*>(self, 0x10);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using CheckFn = int(__thiscall*)(void*);
+    if (reinterpret_cast<CheckFn>(vtbl[0x30 / sizeof(void*)])(obj) != 0) {
+        ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0xef0, 0xb);
+    }
+}
+} // namespace lift_00724C60
