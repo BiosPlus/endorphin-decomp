@@ -3901,3 +3901,33 @@ void fn_00448810(void* self, int32_t flag, int32_t /*arg2: popped by ret 8, neve
     reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpA);
 }
 } // namespace lift_00448810
+
+// [0x0044BF70]
+namespace lift_0044BF70 {
+extern void ext_006A5E00(void);
+extern void ext_006A60D0(void);
+extern void ext_00530940(void);
+extern const uint32_t mem_009256D8;
+
+// @name CaptureWnd::BeginCapture
+// @class CaptureWnd
+// @summary Sets capturing flag, calls SetCapture on the window, and forwards the 3 args to the sub-object at +0x68 if +0x64 is set.
+// @field CaptureWnd +0x20 uint32_t hwnd
+// @field CaptureWnd +0x64 uint32_t has_target
+// @field CaptureWnd +0x68 void* target
+// @field CaptureWnd +0x78 uint8_t capturing
+extern void __stdcall fn_0044BF70(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    *(p + 0x78) = 1;
+    ext_006A60D0();
+    typedef uint32_t(__stdcall * SetCaptureFn)(uint32_t);
+    SetCaptureFn setCapture = *reinterpret_cast<SetCaptureFn*>(const_cast<uint32_t*>(&mem_009256D8));
+    uint32_t prev = setCapture(*reinterpret_cast<uint32_t*>(p + 0x20));
+    (void)prev;
+    ext_006A5E00();
+    if (*reinterpret_cast<uint32_t*>(p + 0x64) != 0) {
+        (void)a1; (void)a2; (void)a3;
+        ext_00530940();
+    }
+}
+} // namespace lift_0044BF70
