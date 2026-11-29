@@ -4493,3 +4493,41 @@ void __thiscall fn_004AD770(void* self, const char* name) {
     dtor(str_buf);
 }
 } // namespace lift_004AD770
+
+// [0x004AD8B0] sub_004AD8B0 (145 bytes)
+namespace lift_004AD8B0 {
+// Known callee 0x004AD820: sub_004AD820 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
+extern uint32_t* ext_004AD820(void* self, uint32_t* out, uint32_t key);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+// Known callee 0x004BE400: StringSet::InsertName (Builds a std::string from a C string and inserts it into the owned sorted vector, throwing on duplicate.)
+extern void ext_004BE400(void* self, const char* name, int unused);
+// Known callee 0x004AD770: StringSet::InsertName_004AD770 (Builds a std::string from a C string and inserts it into the owned sorted vector, throwing on duplicate.)
+extern void ext_004AD770(void* self, const char* name);
+extern uint32_t mem_00ADFA1C;
+extern uint32_t mem_00ADFA18;
+extern uint32_t mem_00A9F480;
+extern uint32_t mem_00A9FAD4;
+
+// @name initStaticNameEntry_004AD8B0
+// @summary One-time init: looks up a value via self, stores it into a guarded static object, then inserts two global names into the StringSet owned by the lookup result.
+void fn_004AD8B0(void* self) {
+    // Stack slot that receives the lookup output (originally [esp+4]); seeded with the incoming self value.
+    // The original SEH frame / try-level bookkeeping is omitted: portable C++ has no equivalent exception state.
+    uint32_t local = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_004AD820(self, &local, 0u);
+
+    // Function-local static guard: bit 0 of mem_00ADFA1C marks the init as done.
+    if ((mem_00ADFA1C & 1u) == 0) {
+        mem_00ADFA1C |= 1u;
+        ext_0067A670(&mem_00ADFA18, local);
+        mem_00ADFA18 = 0x00941B34u;
+    }
+
+    ext_004BE400(&local,
+                 reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F480)),
+                 0x00ADFA18);
+    ext_004AD770(&local,
+                 reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAD4)));
+}
+} // namespace lift_004AD8B0
