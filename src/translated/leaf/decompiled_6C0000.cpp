@@ -2542,3 +2542,17 @@ void fn_006C8F90(void* self) {
     }
 }
 } // namespace lift_006C8F90
+
+// [0x006C9FB0] sub_006C9FB0 (32 bytes)
+namespace lift_006C9FB0 {
+extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
+
+// @name Unknown::setFieldAt34AndInit
+// @class Unknown
+// @summary Stores the first stack argument at this+0x34, then calls ext_006D03E0(self, 0x10, -1) and returns its result.
+// @field Unknown +0x34 uint32_t field_0x34
+uint32_t fn_006C9FB0(void* self, uint32_t arg0) {
+    lift_field<uint32_t>(self, 0x34) = arg0;
+    return ext_006D03E0(self, 0x10, -1);
+}
+} // namespace lift_006C9FB0
