@@ -8,7 +8,10 @@
 // Recovered field layout for ByteVector:
 namespace lifted_layout {
 struct ByteVector_Fields {
-    // +0x4   uint32_t                 m_first  (evidence: 0x006989E0)
-    // +0x8   uint32_t                 m_last  (evidence: 0x006989E0)
+    // +0x4   char*                    first  (evidence: 0x0041A8B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 m_first  (evidence: 0x006989E0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   char*                    last  (evidence: 0x0041A8B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 m_last  (evidence: 0x006989E0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   char*                    end  (evidence: 0x0041A8B0)
 };
 } // namespace lifted_layout

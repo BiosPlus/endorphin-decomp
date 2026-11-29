@@ -4797,3 +4797,33 @@ void __thiscall fn_0041A700(void* self, uint32_t* out, void* arg2, uint32_t arg3
     lift_field<uint32_t>(out, 4) = newEnd;
 }
 } // namespace lift_0041A700
+
+// [0x0041A8B0]
+namespace lift_0041A8B0 {
+// @name ByteVector::push_back
+// @class ByteVector
+// @summary Appends one byte to the vector, falling back to the slow insert path when full.
+// @field ByteVector +0x04 char* first
+// @field ByteVector +0x08 char* last
+// @field ByteVector +0x0C char* end
+
+extern void ext_0041A700(void* self, void* out, void* a, char* pos, const char* val);
+extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo
+
+void sub_0041A8B0(void* self, const char* val) {
+    char** f = reinterpret_cast<char**>(self);
+    char*& first = f[1];
+    char*& last = f[2];
+    char*& endp = f[3];
+    unsigned size = first ? static_cast<unsigned>(last - first) : 0;
+    if (first && size < static_cast<unsigned>(endp - first)) {
+        *last = *val;
+        last = last + 1;
+        return;
+    }
+    char* pos = last;
+    if (first > pos) mem_00925134();
+    unsigned out[2];
+    ext_0041A700(self, out, self, pos, val);
+}
+} // namespace lift_0041A8B0
