@@ -2918,3 +2918,163 @@ void* fn_005994F0(void* self, void* out, uint32_t firstCont, uint32_t firstPtr,
     return out;
 }
 } // namespace lift_005994F0
+
+// [0x00596460] sub_00596460 (508 bytes)
+namespace lift_00596460 {
+// Rotation helpers (thiscall, one node argument). 0x594830 rotates left about the node, 0x594880 rotates right.
+extern void __thiscall ext_00594830(void* self, void* node);
+extern void __thiscall ext_00594880(void* self, void* node);
+// Known callee 0x00595B70: Obj::create (sub_00595B70) (Allocates a 0x34-byte Obj, stores three dwords, copy-constructs the string sub-object at +0x0C from rhs, and sets the trailing flag byte; returns the new object or null on allocation failure.)
+extern void* __stdcall ext_00595B70(uint32_t a, uint32_t b, uint32_t c, const void* rhs, uint8_t flag);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_0088F4C2;
+extern int mem_0092C530;
+extern int mem_00928ECC;
+extern int mem_00928ED8;
+extern int mem_009CDF20;
+
+// @name _Tree::InsertStringKeyAtHint
+// @class _Tree
+// @summary Inserts a new string-keyed node at the hint position of a red-black tree, rebalances the tree, and writes {tree, node} to the result pointer.
+// @field _Tree +0x04 uint32_t field_0x04
+// @field _Tree +0x08 uint32_t field_0x08
+// @field _TreeNode +0x00 uint32_t field_0x00
+// @field _TreeNode +0x04 uint32_t field_0x04
+// @field _TreeNode +0x08 uint32_t field_0x08
+// @field _TreeNode +0x30 uint8_t field_0x30
+// @field _TreeNode +0x31 uint8_t field_0x31
+void* __thiscall fn_00596460(void* self, void* result, uint8_t flag, void* hint_in, const void* key) {
+    // Addresses are stored as 32-bit values inside the tree and node structs.
+    auto addr_of = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    auto ptr_of = [](uint32_t a) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+    };
+    auto at32 = [&](uint32_t base, ptrdiff_t off) -> uint32_t& {
+        return lift_field<uint32_t>(ptr_of(base), off);
+    };
+    auto col = [&](uint32_t n) -> uint8_t& {
+        return lift_field<uint8_t>(ptr_of(n), 0x30);
+    };
+
+    if (lift_field<uint32_t>(self, 0x08) >= 0x71c71c6u) {
+        // "map/set<T> too long": original builds a std::string + std::exception and throws.
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_0088F4C2;
+        (void)&mem_0092C530;
+        (void)&mem_00928ECC;
+        (void)&mem_00928ED8;
+        (void)&mem_009CDF20;
+        ext_006A6DD2();
+    }
+
+    uint32_t hint = addr_of(hint_in);
+    uint32_t head = lift_field<uint32_t>(self, 0x04);
+    uint32_t node = addr_of(ext_00595B70(head, hint, head, key, 0));
+    lift_field<uint32_t>(self, 0x08) += 1;
+    head = lift_field<uint32_t>(self, 0x04);
+
+    // Link the new node in at the hint position.
+    if (hint == head) {
+        at32(head, 0x04) = node;
+        head = lift_field<uint32_t>(self, 0x04);
+        at32(head, 0x00) = node;
+        at32(head, 0x08) = node;
+    } else if (flag != 0) {
+        at32(hint, 0x00) = node;
+        if (hint == at32(head, 0x00)) {
+            at32(head, 0x00) = node;
+        }
+    } else {
+        at32(hint, 0x08) = node;
+        if (hint == at32(head, 0x08)) {
+            at32(head, 0x08) = node;
+        }
+    }
+
+    // Red-black fixup. Node color: 0 = red, nonzero = black.
+    bool finish = col(at32(node, 0x04)) != 0;
+    uint32_t x = node;
+    while (!finish) {
+        uint32_t p = at32(x, 0x04);
+        uint32_t g = at32(p, 0x04);
+        if (p == at32(g, 0x00)) {
+            // Parent is the left child of the grandparent; uncle is the right child.
+            uint32_t u = at32(g, 0x08);
+            if (col(u) == 0) {
+                col(p) = 1;
+                col(u) = 1;
+                col(g) = 0;
+                x = g;
+            } else {
+                if (x == at32(p, 0x08)) {
+                    x = p;
+                    ext_00594830(self, ptr_of(x));
+                }
+                uint32_t pp = at32(x, 0x04);
+                col(pp) = 1;
+                uint32_t gg = at32(pp, 0x04);
+                col(gg) = 0;
+                ext_00594880(self, ptr_of(gg));
+            }
+        } else {
+            // Parent is the right child of the grandparent; uncle is the left child.
+            uint32_t u = at32(g, 0x00);
+            if (col(u) == 0) {
+                col(p) = 1;
+                col(u) = 1;
+                col(g) = 0;
+                x = g;
+            } else {
+                if (x == at32(p, 0x00)) {
+                    x = p;
+                    ext_00594880(self, ptr_of(x));
+                }
+                uint32_t pp = at32(x, 0x04);
+                col(pp) = 1;
+                uint32_t gg = at32(pp, 0x04);
+                col(gg) = 0;
+                // Inline rotate-left about gg.
+                uint32_t y = at32(gg, 0x08);
+                at32(gg, 0x08) = at32(y, 0x00);
+                uint32_t yl = at32(y, 0x00);
+                if (lift_field<uint8_t>(ptr_of(yl), 0x31) == 0) {
+                    at32(yl, 0x04) = gg;
+                }
+                at32(y, 0x04) = at32(gg, 0x04);
+                uint32_t hd = lift_field<uint32_t>(self, 0x04);
+                if (gg == at32(hd, 0x04)) {
+                    at32(hd, 0x04) = y;
+                } else {
+                    uint32_t gp = at32(gg, 0x04);
+                    if (gg == at32(gp, 0x00)) {
+                        at32(gp, 0x00) = y;
+                    } else {
+                        at32(gp, 0x08) = y;
+                    }
+                }
+                at32(y, 0x00) = gg;
+                at32(gg, 0x04) = y;
+            }
+        }
+        // Continue while the parent of x is red.
+        finish = col(at32(x, 0x04)) != 0;
+    }
+
+    // Root is black.
+    uint32_t hd2 = lift_field<uint32_t>(self, 0x04);
+    col(at32(hd2, 0x04)) = 1;
+
+    // Result: {tree, node}; the callee returns the result pointer.
+    lift_field<uint32_t>(result, 0x00) = addr_of(self);
+    lift_field<uint32_t>(result, 0x04) = node;
+    return result;
+}
+} // namespace lift_00596460
