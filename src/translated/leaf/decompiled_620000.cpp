@@ -3596,3 +3596,71 @@ void* fn_0062D0F0(void* p) {
     return ext_0062CDE0(obj, casted);
 }
 } // namespace lift_0062D0F0
+
+// [0x0062D240] sub_0062D240 (329 bytes)
+namespace lift_0062D240 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x0062CE40: sub_0062CE40 (thiscall helper, takes the dynamic_cast result as its argument; return value is passed through.)
+extern void* ext_0062CE40(void* self, const void* arg);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+// Known callee 0x0063DAB0: sub_0063DAB0_init (Calls base constructor sub_0062CD30, sets vtable to 0x009792f4, zeroes float fields at +0x3C/+0x40/+0x44, returns this.)
+extern void* ext_0063DAB0(void* self);
+// IAT thunk 0x006A5C62: MFC80 ord_762 (operator new)
+extern void* ext_006A5C62(size_t size);
+// IAT thunk 0x006A6DD2: MSVCR80!_CxxThrowException (does not return)
+extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+// IAT thunk 0x006A6E9E: MSVCR80!__RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int32_t vf_delta, const void* src_type, const void* target_type, int32_t is_reference);
+// IAT slots (function pointers stored in .idata)
+extern uintptr_t mem_00924FE4; // MSVCP80 basic_string(const char*) ctor, __thiscall
+extern uintptr_t mem_00924FD0; // MSVCP80 operator+(const string&, const string&), returns by hidden pointer
+// Read-only data referenced by the original code
+extern const char mem_0092F9D4[];      // .rdata message literal
+extern const uint8_t mem_00A94FEC[];   // RTTI source type descriptor
+extern const uint8_t mem_00A989F8[];   // RTTI target type descriptor
+extern const uint8_t mem_009D47A4[];   // _ThrowInfo for the thrown exception
+
+// @name DynamicCastCreateOrThrow
+// @summary If p is null, creates the default object (sub_0063DAB0); otherwise dynamic_casts p and, on success, creates a helper object from the cast result; on failure throws a string exception built from the literal and the type name.
+void* fn_0062D240(void* p) {
+    using StringCtorCStrFn = void*(__thiscall*)(void* self, const char* s);
+    using StringConcatFn = void*(__cdecl*)(void* ret, void* lhs, void* rhs);
+
+    if (p == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0063DAB0(obj);
+    }
+
+    void* cast = ext_006A6E9E(p, 0, mem_00A94FEC, mem_00A989F8, 0);
+    if (cast == nullptr) {
+        // Cast failed: build "literal + type name" and throw it as a StringExceptionWithMember.
+        uint8_t type_name[0x1C] = {};
+        void* type_name_ptr = ext_0060E820(type_name);
+
+        auto string_ctor = reinterpret_cast<StringCtorCStrFn>(static_cast<uintptr_t>(mem_00924FE4));
+        auto string_concat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+
+        uint8_t literal_str[0x1C] = {};
+        string_ctor(literal_str, mem_0092F9D4);
+
+        uint8_t message[0x1C] = {};
+        string_concat(message, literal_str, type_name_ptr);
+
+        uint8_t exception_obj[0x20] = {};
+        ext_00403560(exception_obj, message);
+        ext_006A6DD2(exception_obj, mem_009D47A4);
+        return nullptr; // unreachable: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x48);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_0062CE40(obj, cast);
+}
+} // namespace lift_0062D240
