@@ -3869,3 +3869,26 @@ void fn_00589080(uint32_t thisp, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_00589080
+
+// [0x0058D010] sub_0058D010 (37 bytes)
+namespace lift_0058D010 {
+// Known callee 0x0058B600: sub_0058B600 (160B). Returns a pointer; the original reads a float at +0x04 of it.
+extern void* __cdecl ext_0058B600(void);
+// Known callee 0x00594000: sub_00594000. Returns a pointer (the original uses eax as the base for +0x2E0),
+// so it is modelled as returning void* rather than the int32 noted in the callee table.
+extern void* __cdecl ext_00594000(void);
+// Known callee 0x00678130: sub_00678130 (61B). thiscall (this in ecx), one float stack argument, callee-cleans.
+extern void __thiscall ext_00678130(void* self, float value);
+
+// @name ForwardFloatToSubobject2E0
+// @summary Reads a float at +0x04 of the pointer returned by ext_0058B600, calls ext_00594000 for a base pointer, then passes that float to ext_00678130 on base+0x2E0.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x2E0 void* field_0x2E0
+extern void __cdecl fn_0058D010(void) {
+    uint8_t* a = static_cast<uint8_t*>(ext_0058B600());
+    const float value = *reinterpret_cast<const float*>(a + 0x04);
+
+    uint8_t* base = static_cast<uint8_t*>(ext_00594000());
+    ext_00678130(base + 0x2E0, value);
+}
+} // namespace lift_0058D010
