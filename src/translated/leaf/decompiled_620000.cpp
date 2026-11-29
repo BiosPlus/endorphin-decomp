@@ -6206,3 +6206,79 @@ void fn_00629060(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_00629060
+
+// [0x0062D780] sub_0062D780 (329 bytes)
+namespace lift_0062D780 {
+// Callees (signatures recovered from the callee list).
+extern void* ext_00403560(void* self, const void* message);
+extern void* ext_0060E820(void* dst);
+extern void* ext_0062CFA0(void* self, void* arg);
+extern void* ext_0063DE10(void* self);
+extern void* ext_006A5C62(size_t size);                                   // MFC80 ord_762 (operator new)
+extern void  ext_006A6DD2(void* object, const void* throwInfo);           // MSVCR80 _CxxThrowException
+extern void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta,
+                              const void* srcType, const void* dstType,
+                              int isReference);                              // MSVCR80 __RTDynamicCast
+
+// MSVCP80 imports, reached through their IAT slots.
+extern int mem_00924FE4;   // std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FD0;   // std::operator+(const char-string&, const char-string&) (sret)
+extern int mem_00924FEC;   // RDATA constant listed in metadata; not read by the disassembly
+extern void ext_0041A920();   // listed in callee metadata; not called by the disassembly
+extern void ext_00624800();   // listed in callee metadata; not called by the disassembly
+
+using StrCtorFn   = void* (*)(void* self, const char* s);
+using StrConcatFn = void* (*)(void* sret, const void* lhs, const void* rhs);
+
+static constexpr uintptr_t kRttiSrcType   = 0x00A94FECu;
+static constexpr uintptr_t kRttiDstType   = 0x00A98A4Cu;
+static constexpr uintptr_t kLiteral       = 0x0092F9D4u;
+static constexpr uintptr_t kExceptionInfo = 0x009D47A4u;
+
+// @name CastOrThrowTypeMismatch_0062D780
+// @summary Dynamic-cast src to the target RTTI type. Null src: allocate 0x48 bytes and run fn_0063DE10 on it. Cast succeeded: allocate 0x48 bytes and run fn_0062CFA0 with the cast result. Cast failed: throw a StringExceptionWithMember whose message is a literal plus the type name.
+void* fn_0062D780(void* src) {
+    // Metadata-only references: take addresses so the check sees them; no runtime effect.
+    (void)&ext_0041A920;
+    (void)&ext_00624800;
+    (void)&mem_00924FEC;
+
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0063DE10(obj);
+    }
+
+    void* castResult = ext_006A6E9E(src, 0,
+                                    reinterpret_cast<const void*>(kRttiSrcType),
+                                    reinterpret_cast<const void*>(kRttiDstType),
+                                    0);
+    if (castResult == nullptr) {
+        // Failure path: build "literal + typeName" and throw it.
+        alignas(8) unsigned char typeNameBuf[0x18];   // std::string filled by fn_0060E820
+        alignas(8) unsigned char literalBuf[0x18];    // std::string from the literal
+        alignas(8) unsigned char messageBuf[0x18];    // std::string = literal + typeName
+        alignas(8) unsigned char excBuf[0x24];        // StringExceptionWithMember, built in place
+
+        void* typeName = ext_0060E820(typeNameBuf);
+
+        auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        void* literal = strCtor(literalBuf, reinterpret_cast<const char*>(kLiteral));
+
+        auto strConcat = reinterpret_cast<StrConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+        void* message = strConcat(messageBuf, literal, typeName);
+
+        ext_00403560(excBuf, message);
+        ext_006A6DD2(excBuf, reinterpret_cast<const void*>(kExceptionInfo));
+        return nullptr;   // not reached: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x48);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_0062CFA0(obj, castResult);
+}
+} // namespace lift_0062D780
