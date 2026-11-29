@@ -64,8 +64,10 @@ DWORD* __thiscall fn_0051E7D0(void* self, const DWORD* first, const DWORD* last,
 }
 } // namespace lift_0044C4D0
 } // namespace lift_0051E7D0
+#include <cstdio>
+#include <algorithm>
 
-// [0x00519D10]
+#include <algorithm>
 namespace lift_00519D10 {
 // @name checkStringMatchIndex
 // @summary Returns 0 if the string matches the first global string, 1 if it matches the second, or 0 otherwise.
@@ -4475,3 +4477,27 @@ uint32_t* fn_00658570(void* self, uint32_t* out, uint32_t key) {
 }
 } // namespace lift_0050E140
 } // namespace lift_00658570
+
+// [0x0051F670] sub_0051F670 (38 bytes)
+namespace lift_0051F670 {
+// @name sub_0051F670
+// @summary Auto-lifted identical-shape clone of 0x00559C50 (destroyStringPairRange).
+namespace lift_00559C50 {
+// Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
+extern void ext_0051EC40(void* self);
+
+// @name destroyStringPairRange
+// @summary Calls fn_00558B90 on each 0x2C-byte record in [first, last) and returns (stdcall, ret 8).
+void __stdcall fn_0051F670(void* first, void* last) {
+    auto* cur = static_cast<unsigned char*>(first);
+    auto* end = static_cast<unsigned char*>(last);
+    if (cur == end) {
+        return;
+    }
+    do {
+        ext_0051EC40(cur);
+        cur += 0xC0;
+    } while (cur != end);
+}
+} // namespace lift_00559C50
+} // namespace lift_0051F670

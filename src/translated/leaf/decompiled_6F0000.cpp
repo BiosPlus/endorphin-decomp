@@ -3254,3 +3254,189 @@ void fn_006E5EC0(uint32_t a, uint32_t b, uint32_t c) {
 }
 } // namespace lift_006E5EC0
 } // namespace lift_006FB5A0
+
+// [0x006FD480]
+namespace lift_006FD480 {
+void* __thiscall ext_006FDF70(void* self, int32_t arg1);
+    int32_t __fastcall ext_00715550(void* self);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006D2160(void* self);
+    int32_t __cdecl ext_007021F0(void);
+    uint32_t __cdecl ext_006FC6E0(uint32_t index);
+    void* __thiscall ext_006FA5A0(void* self, uint32_t arg1);
+
+    extern int32_t mem_00B5E400;
+
+namespace {
+struct LocalDynArray {
+    int32_t count;      // +0x00
+    int32_t field_04;   // +0x04
+    int32_t capacity;   // +0x08
+    int32_t elem_size;  // +0x0C
+    int32_t* data;      // +0x10
+    int32_t* inline_ptr;// +0x14
+};
+} // namespace
+
+// @name sub_006FD480
+// @summary Counts unique elements in a target array, clamped by a secondary object's +0x14 field.
+int32_t __thiscall fn_006FD480(void* self, int32_t arg1) {
+    void* found = ext_006FDF70(self, arg1);
+    if (!found) {
+        return 0;
+    }
+
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00715550(found)));
+    if (!target) {
+        return 0;
+    }
+
+    int32_t mode = lift_field<int32_t>(target, 0x04);
+    if (mode == 0 || mode == 2) {
+        return lift_field<int32_t>(target, 0x08);
+    }
+
+    LocalDynArray arr{};
+    ext_006D2130(&arr, 16, 4);
+    arr.inline_ptr = arr.data;
+
+    int32_t num_elems = lift_field<int32_t>(target, 0x20);
+    int32_t result = 0;
+
+    if (num_elems > 0) {
+        int32_t* elems = lift_field<int32_t*>(target, 0x30);
+        for (int32_t i = 0; i < num_elems; ++i) {
+            int32_t val = elems[i];
+            bool exists = false;
+            for (int32_t j = 0; j < arr.count; ++j) {
+                if (arr.data[j] == val) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists) {
+                ext_006D2170(&arr, arr.count, &val);
+            }
+        }
+    }
+
+    void* sub_obj = lift_field<void*>(self, 0x04);
+    if (sub_obj) {
+        using VFunc = void* (__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(sub_obj);
+        void* obj = reinterpret_cast<VFunc>(vtable[3])(sub_obj);
+
+        int32_t global_val = ext_007021F0();
+        if (global_val != -1 && global_val != mem_00B5E400) {
+            uint32_t entry_c = ext_006FC6E0(static_cast<uint32_t>(global_val));
+            void* res_obj = ext_006FA5A0(obj, entry_c);
+            result = lift_field<int32_t>(res_obj, 0x14);
+        } else {
+            result = lift_field<int32_t>(obj, 0x14);
+        }
+    }
+
+    if (result >= arr.count) {
+        result = arr.count;
+    }
+
+    ext_006D2160(&arr);
+    return result;
+}
+} // namespace lift_006FD480
+
+// [0x006FD980] sub_006FD980 (384 bytes)
+namespace lift_006FD980 {
+// @name sub_006FD980
+// @summary Auto-lifted identical-shape clone of 0x006FD480 (sub_006FD480).
+namespace lift_006FD480 {
+void* __thiscall ext_006FDF70(void* self, int32_t arg1);
+    int32_t __fastcall ext_006BC380(void* self);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006D2160(void* self);
+    int32_t __cdecl ext_0070AB10(void);
+    uint32_t __cdecl ext_006FC6E0(uint32_t index);
+    void* __thiscall ext_006FA5A0(void* self, uint32_t arg1);
+
+    extern int32_t mem_00B5E400;
+
+namespace {
+struct LocalDynArray {
+    int32_t count;      // +0x00
+    int32_t field_04;   // +0x04
+    int32_t capacity;   // +0x08
+    int32_t elem_size;  // +0x0C
+    int32_t* data;      // +0x10
+    int32_t* inline_ptr;// +0x14
+};
+} // namespace
+
+// @name sub_006FD480
+// @summary Counts unique elements in a target array, clamped by a secondary object's +0x14 field.
+int32_t __thiscall fn_006FD980(void* self, int32_t arg1) {
+    void* found = ext_006FDF70(self, arg1);
+    if (!found) {
+        return 0;
+    }
+
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(found)));
+    if (!target) {
+        return 0;
+    }
+
+    int32_t mode = lift_field<int32_t>(target, 0x04);
+    if (mode == 0 || mode == 2) {
+        return lift_field<int32_t>(target, 0x08);
+    }
+
+    LocalDynArray arr{};
+    ext_006D2130(&arr, 16, 4);
+    arr.inline_ptr = arr.data;
+
+    int32_t num_elems = lift_field<int32_t>(target, 0x20);
+    int32_t result = 0;
+
+    if (num_elems > 0) {
+        int32_t* elems = lift_field<int32_t*>(target, 0x30);
+        for (int32_t i = 0; i < num_elems; ++i) {
+            int32_t val = elems[i];
+            bool exists = false;
+            for (int32_t j = 0; j < arr.count; ++j) {
+                if (arr.data[j] == val) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists) {
+                ext_006D2170(&arr, arr.count, &val);
+            }
+        }
+    }
+
+    void* sub_obj = lift_field<void*>(self, 0x04);
+    if (sub_obj) {
+        using VFunc = void* (__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(sub_obj);
+        void* obj = reinterpret_cast<VFunc>(vtable[3])(sub_obj);
+
+        int32_t global_val = ext_0070AB10();
+        if (global_val != -1 && global_val != mem_00B5E400) {
+            uint32_t entry_c = ext_006FC6E0(static_cast<uint32_t>(global_val));
+            void* res_obj = ext_006FA5A0(obj, entry_c);
+            result = lift_field<int32_t>(res_obj, 0x14);
+        } else {
+            result = lift_field<int32_t>(obj, 0x14);
+        }
+    }
+
+    if (result >= arr.count) {
+        result = arr.count;
+    }
+
+    ext_006D2160(&arr);
+    return result;
+}
+} // namespace lift_006FD480
+} // namespace lift_006FD980

@@ -4015,3 +4015,104 @@ void* __thiscall fn_004A13D0(void* self, void* src) {
     return self;  // mov eax, esi
 }
 } // namespace lift_004A13D0
+
+// [0x004A18F0] sub_004A18F0 (279 bytes)
+namespace lift_004A18F0 {
+// @name sub_004A18F0
+// @summary Auto-lifted identical-shape clone of 0x004A0660 (List::insertRangeAfterNode).
+namespace lift_004A0660 {
+// Known callee 0x004A0580: Unknown::allocPairAndRun (allocates a 0xD4-byte node, stores arg1/arg2 in its first two dwords, calls sub_0049F300(arg3)).
+extern void* ext_004A17C0(uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x0049D050: BoundedAddToField08 (__thiscall; adds n to the uint32 at +0x08 with a headroom check).
+extern void ext_0049D0F0(void* self, uint32_t n);
+// Callees referenced only by the unreachable tail (see unreachable_tail_004A070A).
+extern uint8_t ext_0049AD40(void* self, const void* other);  // CompareSecondDword
+extern void* ext_0049B310(void* self);                      // sub_0049B310 (40B), returns pointer to a pair
+extern void** ext_004A1320(char* self, void* edx, void** out, void** container, void** node);  // List::erase
+extern void ext_0049B140(void* self);                       // sub_0049B140 (42B)
+extern void ext_006A6DD2(void* obj, void* info);            // thunk_MSVCR80__CxxThrowException
+// Loop-only helper data: SEH scope table (boilerplate, not replicated) and the IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern int mem_00887520;
+extern int mem_00925134;
+
+namespace {
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Calls MSVCR80!_invalid_parameter_noinfo through its IAT slot. Execution continues afterwards, as in the original.
+inline void invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+}  // namespace
+
+// Dead code in the original: no instruction jumps into 0x4A070A..0x4A075B, so fn_004A18F0 never reaches it.
+// Kept as an uncalled helper so the original calls stay accounted for. Not part of the live behaviour.
+[[maybe_unused]] static void unreachable_tail_004A070A(void* self, uint32_t arg0, uint32_t node,
+                                                       uint32_t container, uint32_t expected) {
+    uint32_t localContainer = container;  // [ebp-0x1c]
+    uint32_t containerSlot = container;   // [ebp+0x10] (address passed as `other`)
+    if (ext_0049AD40(&localContainer, &containerSlot) != 0) {
+        do {
+            uint32_t slot[2] = {arg0, node};  // [ebp+0x08], [ebp+0x0c]
+            void* pair = ext_0049B310(slot);
+            void* out[2] = {as_ptr(expected), nullptr};
+            ext_004A1320(static_cast<char*>(self), nullptr, out,
+                         reinterpret_cast<void**>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0))),
+                         reinterpret_cast<void**>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 4))));
+            ext_0049B140(&localContainer);
+        } while (ext_0049AD40(&localContainer, &containerSlot) != 0);
+    }
+    ext_006A6DD2(nullptr, nullptr);  // throws
+}
+
+// @name List::insertRangeAfterNode
+// @class List
+// @summary Walks source node range [iter, end), inserting a new node after `node` for each element, bumping the list counter at this+0x08.
+// @field List +0x04 uint32_t field_0x04
+// @field List +0x08 uint32_t field_0x08
+// @field ListNode +0x00 uint32_t field_0x00
+// @field ListNode +0x04 uint32_t field_0x04
+extern void __thiscall fn_004A0660(void* self, uint32_t arg0, uint32_t node, uint32_t container,
+                                       uint32_t iter, uint32_t expected, uint32_t end, uint32_t arg6) {
+    (void)arg0;
+    (void)arg6;
+    (void)&mem_00887520;  // SEH frame scope table: C++ exceptions propagate natively, no frame needed.
+
+    uint32_t iterCur = iter;
+    for (;;) {
+        // Assert: container is non-null and equals the expected container.
+        if (container == 0 || container != expected) {
+            invalid_parameter();
+        }
+        if (iterCur == end) {
+            break;
+        }
+        // Assert: container non-null and iterCur is not the container's end sentinel.
+        if (container == 0) {
+            invalid_parameter();
+        }
+        if (iterCur == lift_field<uint32_t>(as_ptr(container), 4)) {
+            invalid_parameter();
+        }
+
+        uint32_t n = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+            ext_004A17C0(node, lift_field<uint32_t>(as_ptr(node), 4), iterCur + 8)));
+        ext_0049D0F0(self, 1);
+
+        // Link the new node between `node` and its old successor.
+        lift_field<uint32_t>(as_ptr(node), 4) = n;
+        uint32_t next = lift_field<uint32_t>(as_ptr(n), 4);
+        lift_field<uint32_t>(as_ptr(next), 0) = n;
+
+        // Assert: iterCur is still not the container's end sentinel.
+        if (iterCur == lift_field<uint32_t>(as_ptr(container), 4)) {
+            invalid_parameter();
+        }
+        iterCur = lift_field<uint32_t>(as_ptr(iterCur), 0);
+    }
+}
+} // namespace lift_004A0660
+} // namespace lift_004A18F0

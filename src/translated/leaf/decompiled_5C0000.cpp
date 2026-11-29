@@ -3868,3 +3868,38 @@ void fn_005C1A70(void* self, const char* name) {
     ext_00475960(*static_cast<void**>(self), &key, &tag, true);
 }
 } // namespace lift_005C1A70
+
+// [0x005CC520] sub_005CC520 (124 bytes)
+namespace lift_005CC520 {
+// @name sub_005CC520
+// @summary Auto-lifted identical-shape clone of 0x005CC2F0 (NMData::CollisionModelData::ctor_005CC2F0).
+namespace lift_005CC2F0 {
+// Known callee 0x005C4020: NMData::CollisionModelData::vfunc_33 (Sets the string at +0x17C from a literal, clears the u32 at +0x198, sets three flag bytes to 1 and clears one, then chains to the base class vfunc_33.)
+extern void ext_005C44A0(void* self);
+extern void ext_005CC100(void* self);
+
+// @name NMData::CollisionModelData::ctor_005CC2F0
+// @class NMData::CollisionModelData
+// @summary Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).
+// @field NMData::CollisionModelData +0x00 uint32_t vptr_primary
+// @field NMData::CollisionModelData +0x04 uint32_t vptr_base1
+// @field NMData::CollisionModelData +0x08 uint32_t vptr_base2
+// @field NMData::CollisionModelData +0x0C uint32_t vptr_base3
+// @field NMData::CollisionModelData +0x150 uint32_t vptr_sub1
+// @field NMData::CollisionModelData +0x154 uint32_t vptr_sub2
+// @field NMData::CollisionModelData +0x158 uint32_t vptr_sub3
+void fn_005CC520(void* self) {
+    ext_005CC100(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x96590C;
+    lift_field<uint32_t>(self, 0x04) = 0x9658C4;
+    lift_field<uint32_t>(self, 0x08) = 0x965884;
+    lift_field<uint32_t>(self, 0x0C) = 0x965834;
+    lift_field<uint32_t>(self, 0x150) = 0x965820;
+    lift_field<uint32_t>(self, 0x154) = 0x965818;
+    lift_field<uint32_t>(self, 0x158) = 0x96580C;
+
+    ext_005C44A0(self);
+}
+} // namespace lift_005CC2F0
+} // namespace lift_005CC520

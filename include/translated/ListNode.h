@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct ListNode_Fields {
     // +0x0   uint16_t                 field_0x00  (evidence: 0x007B9050) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x004A0660, 0x004A13D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004A0660, 0x004A13D0, 0x004A18F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 field_0x00  (evidence: 0x007AF8F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   WORD                     index  (evidence: 0x007B8E30, 0x007BD640) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 key  (evidence: 0x007B2DF0, 0x007BD640) // CONFLICT: multiple definitions at +0x0
@@ -17,7 +17,7 @@ struct ListNode_Fields {
     // +0x0   uint32_t                 next  (evidence: 0x0049DB60) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    next  (evidence: 0x00456C70, 0x0049BEE0, 0x0049DBA0, 0x005BED50, 0x0080EFD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    prev  (evidence: 0x005E0060) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x004A0660) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004A0660, 0x004A18F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 field_0x04  (evidence: 0x007AF8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    next  (evidence: 0x005E0060) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t value (owner pointer stored in the node)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x4

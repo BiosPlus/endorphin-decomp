@@ -9,12 +9,12 @@
 namespace lifted_layout {
 struct _Node_Fields {
     // +0x0   uint32_t                 _Left  (evidence: 0x00625D10, 0x00679660) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    field_0x00  (evidence: 0x00641150) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0052A450, 0x00641150) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 _Parent  (evidence: 0x00625D10, 0x00679660) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x00641150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0052A450, 0x00641150) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 _Right  (evidence: 0x00625D10, 0x00679660) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    field_0x08  (evidence: 0x00641150) // CONFLICT: multiple definitions at +0x8
-    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x00641150)
-    // +0x2D  uint8_t                  field_0x2D  (evidence: 0x00641150)
+    // +0x8   void*                    field_0x08  (evidence: 0x0052A450, 0x00641150) // CONFLICT: multiple definitions at +0x8
+    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x0052A450, 0x00641150)
+    // +0x2D  uint8_t                  field_0x2D  (evidence: 0x0052A450, 0x00641150)
 };
 } // namespace lifted_layout

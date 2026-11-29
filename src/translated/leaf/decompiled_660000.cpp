@@ -6180,3 +6180,145 @@ uint32_t fn_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self) {
     return static_cast<uint32_t>(t + static_cast<int32_t>(static_cast<uint32_t>(t) >> 31));
 }
 } // namespace lift_00665570
+
+// [0x006655F0] sub_006655F0 (122 bytes)
+namespace lift_006655F0 {
+// @name sub_006655F0
+// @summary Auto-lifted identical-shape clone of 0x00665570 (Unknown::copyStringRangeAndCount).
+namespace lift_00665570 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t __thiscall ext_00406510(void* self, void* out_pair, void* a2, uint32_t a3, void* a4, uint32_t a5);
+// Unlifted callee 0x006652D0 (cdecl, four stack args, result unused here).
+extern void ext_00665380(uint32_t a1, uint32_t a2, uint32_t a3, void* a4);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+
+// @name Unknown::copyStringRangeAndCount
+// @class Unknown
+// @summary Validates the begin/end pair at self, copies the range via 0x00406510 and 0x006652D0, and returns (end - begin) / 28 (signed) or 0 when begin is 0.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+uint32_t fn_006655F0(uint32_t a1, uint32_t a2, uint32_t a3, void* self) {
+    // Calls MSVCR80!_invalid_parameter_noinfo through its IAT slot. Execution continues afterwards, as in the original.
+    auto invalid_parameter = [] {
+        using InvalidParamFn = void (*)();
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    (void)a3;
+
+    const uint32_t end0 = lift_field<uint32_t>(self, 0x08);
+    if (lift_field<uint32_t>(self, 0x04) > end0) {
+        invalid_parameter();
+    }
+    const uint32_t begin0 = lift_field<uint32_t>(self, 0x04);
+    if (begin0 > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t out_pair[2] = {0, 0};
+    ext_00406510(self, out_pair, self, begin0, self, end0);
+    ext_00665380(a1, a2, 0, self);
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    if (begin == 0) {
+        return 0;
+    }
+
+    // n = end - begin (end is re-read: 0x00406510 updates it).
+    const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - begin);
+
+    // Signed divide-by-28 sequence: high half of n * 0x92492493, add n, arithmetic shift 4,
+    // then add the sign bit (round toward zero).
+    const int64_t prod = static_cast<int64_t>(static_cast<int32_t>(0x92492493u)) * static_cast<int64_t>(n);
+    const int32_t hi = static_cast<int32_t>(prod >> 32);
+    const int32_t t = static_cast<int32_t>(static_cast<uint32_t>(hi) + static_cast<uint32_t>(n)) >> 4;
+    return static_cast<uint32_t>(t + static_cast<int32_t>(static_cast<uint32_t>(t) >> 31));
+}
+} // namespace lift_00665570
+} // namespace lift_006655F0
+
+// [0x00667390] sub_00667390 (248 bytes)
+namespace lift_00667390 {
+// @name sub_00667390
+// @summary Auto-lifted identical-shape clone of 0x0063F7B0 (std::_Tree::insertUniqueStringKey (sub_0063F7B0)).
+namespace lift_0063F7B0 {
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void ext_00666CE0(void* self);
+// Known callee 0x0063F150: tree insert helper; writes/returns a 2-word {iterator-tree, iterator-node} pair.
+extern void* ext_00667180(void* self, void** outSlot, int flag, void* node, const void* key);
+// MSVCP80 std::operator<(const std::string&, const std::string&) IAT slot (cdecl).
+extern int mem_00924EF4;
+
+namespace {
+
+// Two-word MSVC8 std::_Tree iterator as laid out on the stack: {container, node}.
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+} // namespace
+
+// @name std::_Tree::insertUniqueStringKey (sub_0063F7B0)
+// @class std::_Tree
+// @summary Finds the insertion point for a std::string key; returns {iterator, inserted} as pair<iterator,bool>.
+// @field std::_Tree +0x04 void* _Myhead
+// @field std::_Tree_node +0x00 void* _Left
+// @field std::_Tree_node +0x04 void* _Parent
+// @field std::_Tree_node +0x08 void* _Right
+// @field std::_Tree_node +0x0C std::string _Key
+// @field std::_Tree_node +0x2D bool _Isnil
+void fn_00667390(void* self, void* out, const void* key) {
+    using StrLess = bool (*)(const void*, const void*);
+    auto str_less = reinterpret_cast<StrLess>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = lift_field<void*>(head, 0x04);   // root = head->_Parent
+    void* last = head;
+    bool flag = true;
+
+    // Descend: go left when key < node.key, otherwise right, until nil.
+    while (lift_field<uint8_t>(node, 0xC1) == 0) {
+        last = node;
+        flag = str_less(key, static_cast<uint8_t*>(node) + 0x0C);
+        node = flag ? lift_field<void*>(node, 0x00) : lift_field<void*>(node, 0x08);
+    }
+
+    node = last;
+    TreeIter it{self, node};
+
+    // Shared tail: insert key relative to 'where' and write pair<iterator,bool>{result,true}.
+    auto insert_and_return = [&](void* where, int insertLeft) {
+        TreeIter slot{};
+        TreeIter* r = static_cast<TreeIter*>(
+            ext_00667180(self, reinterpret_cast<void**>(&slot), insertLeft, where, key));
+        lift_field<void*>(out, 0x00) = r->tree;
+        lift_field<void*>(out, 0x04) = r->node;
+        lift_field<uint8_t>(out, 0x08) = 1;
+    };
+
+    if (flag) {
+        if (last == lift_field<void*>(head, 0x00)) {
+            // Insert at leftmost position.
+            insert_and_return(last, 1);
+            return;
+        }
+        // Step back one node from the insertion point.
+        ext_00666CE0(&it);
+        node = it.node;
+    }
+
+    // Check whether the candidate's key is less than key.
+    if (!str_less(static_cast<uint8_t*>(node) + 0x0C, key)) {
+        // Equal key already present: return {candidate, false}.
+        lift_field<void*>(out, 0x00) = self;
+        lift_field<void*>(out, 0x04) = node;
+        lift_field<uint8_t>(out, 0x08) = 0;
+        return;
+    }
+
+    insert_and_return(node, flag ? 1 : 0);
+}
+} // namespace lift_0063F7B0
+} // namespace lift_00667390

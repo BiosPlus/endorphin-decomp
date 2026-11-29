@@ -10,7 +10,7 @@
 // Recovered field layout for VMCSModes::EditMode:
 namespace lifted_layout {
 struct VMCSModes_EditMode_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x004F2F90, 0x004F3220)
-    // +0x8   void*                    field_0x08  (evidence: 0x004F2F90, 0x004F3220, 0x004F38D0, 0x004F39F0, 0x004F3B10, 0x004F3C30, 0x004F3D50, 0x004F3E70, 0x004F48D0, 0x004F4970, 0x004F4A10, 0x004F4AB0)
+    // +0x0   void*                    vtable  (evidence: 0x004F2F90, 0x004F3220, 0x004F3330)
+    // +0x8   void*                    field_0x08  (evidence: 0x004F2F90, 0x004F3220, 0x004F3330, 0x004F38D0, 0x004F39F0, 0x004F3B10, 0x004F3C30, 0x004F3D50, 0x004F3E70, 0x004F48D0, 0x004F4970, 0x004F4A10, 0x004F4AB0)
 };
 } // namespace lifted_layout

@@ -3184,3 +3184,39 @@ void fn_006CC740(void* self, int32_t count, uint8_t flag) {
     }
 }
 } // namespace lift_006CC740
+
+// [0x006CC9E0] sub_006CC9E0 (112 bytes)
+namespace lift_006CC9E0 {
+// @name sub_006CC9E0
+// @summary Auto-lifted identical-shape clone of 0x006CC740 (Unknown::setTailFlagAndNotify).
+namespace lift_006CC740 {
+// Known callee 0x006CA060: sub_006CA060 (takes an index, returns the element pointer used as the next `this`).
+extern void* ext_006CA060(void* self, int32_t index);
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t ext_006CA6A0(void* self);
+// Known callee 0x006C9C30: sub_006C9C30 (Returns the low-nibble flag bits (mask 0x0E) of the dword at this+0x10.)
+extern uint32_t ext_006C9C30(void* self);
+// Known callee 0x006C9D30: Unknown::setMaskedBitsField10 (Replaces the bits of this+0x10 selected by (arg2 & 0x3000000) with the same bits of arg1; other bits are kept.)
+extern void ext_006C9D70(void* self, uint32_t value, uint32_t flags);
+// Known callee 0x006D03E0: sub_006D03E0 (112B, signature not yet established; called as (this, 0x10, count).)
+extern void ext_006D03E0(void* self, int32_t a, int32_t b);
+
+// @name Unknown::setTailFlagAndNotify
+// @class Unknown
+// @summary For count > 0: fetch the element at count-1, optionally touch element at count when below the +0x24 bound, and if its flag nibble equals 8 set/clear bit 0x2000000 from the flag byte and notify via ext_006D03E0(self, 0x10, count).
+void fn_006CC9E0(void* self, int32_t count, uint8_t flag) {
+    if (count > 0) {
+        void* elem = ext_006CA060(self, count - 1);
+        int32_t bound = ext_006CA6A0(self);
+        if (count < bound) {
+            (void)ext_006CA060(self, count);
+        }
+        if (ext_006C9C30(elem) == 8u) {
+            uint32_t value = flag ? 0x20000000u : 0u;
+            ext_006C9D70(elem, value, 0x20000000u);
+            ext_006D03E0(self, 0x10, count);
+        }
+    }
+}
+} // namespace lift_006CC740
+} // namespace lift_006CC9E0

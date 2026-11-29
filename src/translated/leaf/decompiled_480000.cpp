@@ -5002,3 +5002,52 @@ void fn_0048B200(void* ctx, void* range) {
 }
 } // namespace lift_0060B3A0
 } // namespace lift_0048B200
+
+// [0x0048DDA0] sub_0048DDA0 (143 bytes)
+namespace lift_0048DDA0 {
+extern void __thiscall ext_0048D390(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name sub_0048DDA0
+// @summary Auto-lifted identical-shape clone of 0x005CF340 (Unknown::replaceOwnedObject_005CF340).
+namespace lift_005CF340 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new; cdecl, takes size)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00648220: sub_00648220 (212B, __thiscall, returns pointer)
+extern void* __thiscall ext_0048D4C0(void* self);
+// Known callee 0x00648300: UnknownDerived::~UnknownDerived (__thiscall destructor)
+extern void __thiscall ext_0048D390(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete; cdecl, takes pointer)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00647C70: sub_00647C70 (__thiscall, two stack args)
+extern void __thiscall ext_0048D610(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::replaceOwnedObject_005CF340
+// @class Unknown
+// @summary Replaces the object owned at +0xac with a freshly allocated 0xa8-byte object, destroying and freeing the previous one, then calls the follow-up initializer.
+// @field Unknown +0xac void* ownedObject
+void __thiscall fn_0048DDA0(void* self, uint32_t arg1) {
+    // Allocate a new 0xa8-byte object (operator new).
+    void* newObj = ext_006A5C62(0x78);
+
+    // Initialize the new object if allocation succeeded; result becomes the new owned pointer.
+    void* newOwned = nullptr;
+    if (newObj != nullptr) {
+        newOwned = ext_0048D4C0(newObj);
+    }
+
+    // Destroy and free the previously owned object, if it differs and is non-null.
+    void* oldOwned = lift_field<void*>(self, 0x234);
+    if (newOwned != oldOwned && oldOwned != nullptr) {
+        ext_0048D390(oldOwned);
+        ext_006A5C5C(oldOwned);
+    }
+
+    // Store the new owned pointer, then run the follow-up call on the new object.
+    lift_field<void*>(self, 0x234) = newOwned;
+    ext_0048D610(newOwned,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                 arg1);
+}
+} // namespace lift_005CF340
+} // namespace lift_0048DDA0
