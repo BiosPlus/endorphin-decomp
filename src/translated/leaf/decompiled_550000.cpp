@@ -5705,3 +5705,39 @@ float* fn_00554DC0(void* self, float* out, float x, float y, float z) {
     return out;
 }
 } // namespace lift_00554DC0
+
+// [0x0055AEA0]
+namespace lift_0055AEA0 {
+// @name RecordWithArrays::copyConstruct
+// @class RecordWithArrays
+// @summary Copy-constructs a struct containing scalar fields, a RecordVector44 at +0x18, and an ArrayBlock at +0x28.
+// @field RecordWithArrays +0x00 uint32_t field_0x00
+// @field RecordWithArrays +0x04 uint32_t field_0x04
+// @field RecordWithArrays +0x08 uint32_t field_0x08
+// @field RecordWithArrays +0x0C uint32_t field_0x0C
+// @field RecordWithArrays +0x10 uint32_t field_0x10
+// @field RecordWithArrays +0x14 uint8_t field_0x14
+// @field RecordWithArrays +0x18 RecordVector44 field_0x18
+// @field RecordWithArrays +0x28 ArrayBlock field_0x28
+
+
+extern void* ext_00559CD0(void* self, void* src);
+extern void* ext_00402800(void* self, void* src);
+
+extern void* fn_0055AEA0(void* self, void* src) {
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* s = static_cast<uint8_t*>(src);
+
+    lift_field<uint32_t>(dst, 0x00) = lift_field<uint32_t>(s, 0x00);
+    lift_field<uint32_t>(dst, 0x04) = lift_field<uint32_t>(s, 0x04);
+    lift_field<uint32_t>(dst, 0x08) = lift_field<uint32_t>(s, 0x08);
+    lift_field<uint32_t>(dst, 0x0C) = lift_field<uint32_t>(s, 0x0C);
+    lift_field<uint32_t>(dst, 0x10) = lift_field<uint32_t>(s, 0x10);
+    lift_field<uint8_t>(dst, 0x14) = lift_field<uint8_t>(s, 0x14);
+
+    ext_00559CD0(dst + 0x18, s + 0x18);
+    ext_00402800(dst + 0x28, s + 0x28);
+
+    return self;
+}
+} // namespace lift_0055AEA0
