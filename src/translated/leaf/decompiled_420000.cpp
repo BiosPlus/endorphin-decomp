@@ -3357,3 +3357,155 @@ void __thiscall fn_004246E0(void* self) {
 }
 } // namespace lift_00424520
 } // namespace lift_004246E0
+
+// [0x0042FDF0]
+namespace lift_0042FDF0 {
+extern void __thiscall ext_00406640(void* self);
+extern void __thiscall ext_00406DC0(void* self, int arg);
+extern void __thiscall ext_006A5FA4(void* self);
+
+extern int mem_00924080;
+extern int mem_009242F0;
+extern int mem_009242F4;
+extern int mem_00924300;
+extern int mem_0092431C;
+extern int mem_00924EAC;
+extern int mem_00924FD8;
+extern int mem_00924FDC;
+extern int mem_00924FE4;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00925120;
+extern int mem_00879CBC;
+extern int mem_00ACDB24;
+extern int mem_00ACD9DC;
+extern int mem_00ACD9E0;
+extern int mem_00ACD9E4;
+extern int mem_00ACD9E8;
+extern int mem_00ACD9EC;
+extern int mem_00ACD9F0;
+extern int mem_00ACD9F4;
+extern int mem_00ACD9F8;
+extern int mem_00ACD9FC;
+extern int mem_00ACDA00;
+extern int mem_00ACDA04;
+extern int mem_00ACDA08;
+extern int mem_00ACDA0C;
+extern int mem_00ACDA10;
+extern int mem_00ACDA14;
+extern int mem_00ACDA18;
+extern int mem_00ACDA1C;
+extern int mem_00ACDA20;
+extern int mem_00ACDA24;
+extern int mem_00ACDA28;
+extern int mem_00ACDA2C;
+extern int mem_00ACDA30;
+extern int mem_00ACDA34;
+extern int mem_00ACDA38;
+extern int mem_00ACDA3C;
+extern int mem_00ACDA40;
+extern int mem_00ACDA44;
+extern int mem_00ACDA48;
+extern int mem_00ACDA4C;
+extern int mem_00ACDA50;
+extern int mem_00ACDA54;
+extern int mem_00ACDA58;
+extern int mem_00ACDA5C;
+extern int mem_00ACDA60;
+extern int mem_00ACDA64;
+extern int mem_00ACDA68;
+extern int mem_00ACDA6C;
+extern int mem_00ACDA70;
+extern int mem_00ACDA74;
+extern int mem_00ACDA78;
+extern int mem_00ACDA7C;
+extern int mem_00ACDA80;
+extern int mem_00ACDA84;
+extern int mem_00ACDA88;
+extern int mem_00ACDA8C;
+extern int mem_00ACDA90;
+extern int mem_00ACDA94;
+extern int mem_00ACDA98;
+extern int mem_00ACDA9C;
+extern int mem_00ACDAA0;
+extern int mem_00ACDAA4;
+extern int mem_00ACDAA8;
+extern int mem_00ACDAAC;
+
+// @name LocalObject_ConstructCallDestroy
+// @summary Constructs a 0x68C-byte stack object, invokes MFC80 ord_2020 on it, then destroys it.
+void sub_0042FDF0(void)
+{
+    (void)&mem_00924080;
+    (void)&mem_009242F0;
+    (void)&mem_009242F4;
+    (void)&mem_00924300;
+    (void)&mem_0092431C;
+    (void)&mem_00924EAC;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00925120;
+    (void)&mem_00879CBC;
+    (void)&mem_00ACDB24;
+    (void)&mem_00ACD9DC;
+    (void)&mem_00ACD9E0;
+    (void)&mem_00ACD9E4;
+    (void)&mem_00ACD9E8;
+    (void)&mem_00ACD9EC;
+    (void)&mem_00ACD9F0;
+    (void)&mem_00ACD9F4;
+    (void)&mem_00ACD9F8;
+    (void)&mem_00ACD9FC;
+    (void)&mem_00ACDA00;
+    (void)&mem_00ACDA04;
+    (void)&mem_00ACDA08;
+    (void)&mem_00ACDA0C;
+    (void)&mem_00ACDA10;
+    (void)&mem_00ACDA14;
+    (void)&mem_00ACDA18;
+    (void)&mem_00ACDA1C;
+    (void)&mem_00ACDA20;
+    (void)&mem_00ACDA24;
+    (void)&mem_00ACDA28;
+    (void)&mem_00ACDA2C;
+    (void)&mem_00ACDA30;
+    (void)&mem_00ACDA34;
+    (void)&mem_00ACDA38;
+    (void)&mem_00ACDA3C;
+    (void)&mem_00ACDA40;
+    (void)&mem_00ACDA44;
+    (void)&mem_00ACDA48;
+    (void)&mem_00ACDA4C;
+    (void)&mem_00ACDA50;
+    (void)&mem_00ACDA54;
+    (void)&mem_00ACDA58;
+    (void)&mem_00ACDA5C;
+    (void)&mem_00ACDA60;
+    (void)&mem_00ACDA64;
+    (void)&mem_00ACDA68;
+    (void)&mem_00ACDA6C;
+    (void)&mem_00ACDA70;
+    (void)&mem_00ACDA74;
+    (void)&mem_00ACDA78;
+    (void)&mem_00ACDA7C;
+    (void)&mem_00ACDA80;
+    (void)&mem_00ACDA84;
+    (void)&mem_00ACDA88;
+    (void)&mem_00ACDA8C;
+    (void)&mem_00ACDA90;
+    (void)&mem_00ACDA94;
+    (void)&mem_00ACDA98;
+    (void)&mem_00ACDA9C;
+    (void)&mem_00ACDAA0;
+    (void)&mem_00ACDAA4;
+    (void)&mem_00ACDAA8;
+    (void)&mem_00ACDAAC;
+    alignas(8) unsigned char obj[0x68C];
+    ext_00406DC0(obj, 0);
+    ext_006A5FA4(obj);
+    ext_00406640(obj);
+}
+} // namespace lift_0042FDF0
