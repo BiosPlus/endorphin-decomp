@@ -151,3 +151,77 @@ void fn_00650710(void* self, void* arg0) {
 }
 } // namespace lift_0065A590
 } // namespace lift_00650710
+
+// [0x00650040] SkeletalJoint::vfunc_8 (401 bytes)
+namespace lift_00650040 {
+// Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
+extern uint32_t ext_007D8700(uint32_t arg0);
+// Unlifted callee 0x007C93E0: cdecl, four stack args (value, mode, float* out0, float* out1); caller cleans up.
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1);
+// Unlifted callee 0x0067B7F0: thiscall on a 3-float vector; returns a pointer to a float[3] result.
+extern float* ext_0067B7F0(void* self);
+// Unlifted callee 0x00554490: thiscall on a 3-float vector with one stack float* out; callee cleans up.
+extern void ext_00554490(void* self, float* out);
+// Unlifted callee 0x00694B60: thiscall on a 3-float vector with (uint32 mode, float* out[3]); callee cleans up.
+extern void ext_00694B60(void* self, uint32_t mode, float* out);
+
+// @name SkeletalJoint::vfunc_8_00650040
+// @class SkeletalJoint
+// @summary Builds two cross-style 3-vectors from this+0x64 via callee helpers, then returns component arg0 (0..2) of a helper-produced vector.
+// @field SkeletalJoint +0x64 uint32_t field_0x64
+float __thiscall fn_00650040(void* self, uint32_t arg0) {
+    // Stack slots, named by their original frame offset. Initial values match the asm stores.
+    float a = 1.0f;          // [esp+0x40]: out0 of first 7C93E0 call
+    float b = 0.0f;          // [esp+0x4C]: out1 of first 7C93E0 call
+    float f44 = 0.0f;        // [esp+0x44]
+    float f48 = 0.0f;        // [esp+0x48]
+    float f50 = 1.0f;        // [esp+0x50]
+    float f54 = 0.0f;        // [esp+0x54]
+    float g28 = 0.0f;        // [esp+0x28]: out1 of second 7C93E0 call
+    const float s2C = 1.0f;  // [esp+0x2C]
+    const float s30 = 0.0f;  // [esp+0x30]
+
+    // v10 = [esp+0x10]: vector passed as `this` to 0067B7F0 and used in the products.
+    float v10[3] = {0.0f, 0.0f, 0.0f};
+    // v1C = [esp+0x1C]: v1C[0] is out0 of the second 7C93E0 call, v1C[1] = [esp+0x20], v1C[2] = [esp+0x24].
+    float v1C[3] = {1.0f, 0.0f, 0.0f};
+    // v04 = [esp+0x04]: output vector filled by 00694B60; the return value indexes it.
+    float v04[3] = {0.0f, 0.0f, 0.0f};
+
+    // First 7C93E0 call: value = this+0x64 passed through 7D8700.
+    const uint32_t value = lift_field<uint32_t>(self, 0x64);
+    const uint32_t ret1 = ext_007D8700(value);
+    ext_007C93E0(ret1, 0, &a, &b);
+
+    // Second 7C93E0 call with mode 1.
+    const uint32_t value2 = lift_field<uint32_t>(self, 0x64);
+    const uint32_t ret2 = ext_007D8700(value2);
+    ext_007C93E0(ret2, 1, &v1C[0], &g28);
+
+    // First product: v10 = {f44*f54 - f48*f50, f48*b - f54*a, f50*a - f44*b}.
+    v10[0] = f44 * f54 - f48 * f50;
+    v10[1] = f48 * b - f54 * a;
+    v10[2] = f50 * a - f44 * b;
+    // Result pointer is read but unused in the original (dead copies).
+    (void)ext_0067B7F0(v10);
+
+    // Second product: v10 = {C*D0 - A*B, A*g28 - D0*g1C, B*g1C - C*g28}
+    // with A = v1C[2], B = s2C, C = v1C[1], D0 = s30, g1C = v1C[0].
+    const float A = v1C[2];
+    const float B = s2C;
+    const float C = v1C[1];
+    const float D0 = s30;
+    const float g1C = v1C[0];
+    v10[0] = C * D0 - A * B;
+    v10[1] = A * g28 - D0 * g1C;
+    v10[2] = B * g1C - C * g28;
+    (void)ext_0067B7F0(v10);
+
+    // Helper on v1C with out pointer to slot a; then helper on v1C filling v04.
+    ext_00554490(v1C, &a);
+    ext_00694B60(v1C, 0u, v04);
+
+    // Return component arg0 of the produced vector (valid indices 0..2).
+    return v04[arg0];
+}
+} // namespace lift_00650040
