@@ -4381,3 +4381,22 @@ void* fn_0057CC10(void* self, void* out, const void* value) {
 }
 } // namespace lift_00505C00
 } // namespace lift_0057CC10
+
+// [0x00574AE0]
+namespace lift_00574AE0 {
+extern void* ext_005A35D0(void* self, void* child); // Owner::attachChild
+
+// @name Container::addChildIfNotRejected
+// @class Container
+// @summary Calls child's virtual slot 0x70; if it returns false, attaches child via the sub-object at +0x414.
+// @field Container +0x414 void* childOwner
+void Container_addChildIfNotRejected(void* self, void* child) {
+    typedef bool (*VirtFn)(void*);
+    void** vtbl = *reinterpret_cast<void***>(child);
+    VirtFn fn = reinterpret_cast<VirtFn>(vtbl[0x70 / sizeof(void*)]);
+    if (!fn(child)) {
+        void* owner = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x414);
+        ext_005A35D0(owner, child);
+    }
+}
+} // namespace lift_00574AE0

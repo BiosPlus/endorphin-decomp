@@ -47,5 +47,6 @@ struct Container_Fields {
     // +0xD0  void**                   children  (evidence: 0x00784110, 0x00784160)
     // +0x214 uint32_t*                field_0x214  (evidence: 0x007AF580)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF580)
+    // +0x414 void*                    childOwner  (evidence: 0x00574AE0)
 };
 } // namespace lifted_layout
