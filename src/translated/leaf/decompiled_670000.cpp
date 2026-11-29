@@ -5077,3 +5077,64 @@ void* __thiscall fn_00679770(void* self, uint8_t flag) {
     return self;
 }
 } // namespace lift_00679770
+
+// [0x00679820] sub_00679820 (163 bytes)
+namespace lift_00679820 {
+// Known callee 0x004EC1F0: StringMapTree::eraseRange (Erases the iterator range [first, last) from a StringMapTree (MSVC _Tree::erase(first,last)); clears the whole tree via eraseSubtree when the range is begin()..end(), otherwise erases node by node. Writes the resulting iterator (equal to last) to *out.)
+// Stack args after `this`: out, this-address, first.sentinel, first.node, this-address, head.
+extern void ext_004EC1F0(void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t arg);
+// Known callee 0x00679660: sub_00679660 (Auto-lifted identical-shape clone of 0x00625D10 (_Tree::erase(const_iterator first, const_iterator last)).)
+extern void ext_00679660(void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// Node address -> pointer. Guest addresses are 32-bit (endorphin.exe image).
+static inline void* node_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name SearchableMapPair::clearBothMaps
+// @class SearchableMapPair
+// @summary Sets both embedded SearchableMap vtables, erases all nodes of each map's tree (via eraseRange/erase over the full range), and resets each map's head and size fields to zero.
+// @field SearchableMapPair +0x04 uint32_t vtable_searchablemap_exprparser
+// @field SearchableMapPair +0x0C uint32_t field_0x0C
+// @field SearchableMapPair +0x10 uint32_t field_0x10
+// @field SearchableMapPair +0x14 uint32_t vtable_searchablemap_string
+// @field SearchableMapPair +0x18 uint32_t field_0x18
+// @field SearchableMapPair +0x1C uint32_t field_0x1C
+// @field SearchableMapPair +0x20 uint32_t field_0x20
+void fn_00679820(void* self) {
+    uint8_t* const self_p = static_cast<uint8_t*>(self);
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // First map: vtable at +0x14, tree header at +0x18 (head +0x1C, size +0x20).
+    lift_field<uint32_t>(self, 0x14) = 0x0094B890u;
+    void* const map1 = self_p + 0x18;
+    const uint32_t map1_addr = self_addr + 0x18;
+    {
+        const uint32_t head = lift_field<uint32_t>(self, 0x1C);
+        const uint32_t first = lift_field<uint32_t>(node_ptr(head), 0);
+        uint32_t out_slot[6] = {};
+        out_slot[4] = 0;
+        ext_004EC1F0(map1, out_slot, map1_addr, first, map1_addr, head);
+    }
+    ext_006A5C5C(lift_field<uint32_t>(self, 0x1C));
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+
+    // Second map: vtable at +0x04, tree header at +0x08 (head +0x0C, size +0x10).
+    lift_field<uint32_t>(self, 0x04) = 0x0098C47Cu;
+    void* const map2 = self_p + 0x08;
+    const uint32_t map2_addr = self_addr + 0x08;
+    {
+        const uint32_t head = lift_field<uint32_t>(self, 0x0C);
+        const uint32_t first = lift_field<uint32_t>(node_ptr(head), 0);
+        uint32_t out_slot[6] = {};
+        out_slot[4] = 0xFFFFFFFFu;
+        ext_00679660(map2, out_slot, map2_addr, first, map2_addr, head);
+    }
+    ext_006A5C5C(lift_field<uint32_t>(self, 0x0C));
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+}
+} // namespace lift_00679820
