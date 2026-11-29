@@ -3495,3 +3495,68 @@ void* fn_00589CC0(void* self) {
     return entry;
 }
 } // namespace lift_00589CC0
+
+// [0x00584C70] sub_00584C70 (335 bytes)
+namespace lift_00584C70 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ECX, src pushed; returns self)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (builds a std::string from the type_info name of mem_00A2E2BC into a1, returns a1)
+extern void* ext_00584C30(void* a1);
+// Known callee 0x005ABA70: sub_005ABA70 (thiscall ctor: self in ECX, one extra argument pushed)
+extern void* ext_005ABA70(void* self, void* arg);
+// Known callee 0x005ABD70: sub_005ABD70 (thiscall ctor: self in ECX)
+extern void* ext_005ABD70(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk; operator new(size))
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* p, long vfDelta, const void* srcType, const void* targetType, int isReference);
+
+extern int mem_00924FE4;  // IAT slot: basic_string(const char*) constructor (thiscall)
+extern int mem_00924FD0;  // IAT slot: operator+(const string&, const string&) (returns string via hidden pointer)
+extern int mem_00A2E2BC;  // .data type_info used as cast source
+extern int mem_00A30138;  // type_info used as cast target
+extern int mem_0092F9D4;  // C string literal used as the message prefix
+extern int mem_009D47A4;  // throw info for _CxxThrowException
+
+// @name createTypedObjectOrThrow_00584C70
+// @summary If a1 is non-null, dynamic_cast it to the target type; on success allocate 0x194 bytes and construct with the cast result, on cast failure build an error string from the source type name and throw it. If a1 is null, allocate 0x194 bytes and default-construct.
+void* fn_00584C70(void* a1) {
+    using CtorFromCStr = void* (__thiscall*)(void* self, const char* s);
+    using OpPlus = void* (__cdecl*)(void* ret, void* lhs, void* rhs);
+
+    if (a1 != nullptr) {
+        void* v = ext_006A6E9E(a1, 0,
+                               reinterpret_cast<const void*>(&mem_00A2E2BC),
+                               reinterpret_cast<const void*>(&mem_00A30138), 0);
+        if (v != nullptr) {
+            void* p = ext_006A5C62(0x194);
+            if (p == nullptr) {
+                return nullptr;
+            }
+            return ext_005ABA70(p, v);
+        }
+
+        // Cast failed: build "<prefix><type name>" and throw it.
+        alignas(8) unsigned char nameBuf[0x20];
+        alignas(8) unsigned char litBuf[0x20];
+        alignas(8) unsigned char sumBuf[0x20];
+        alignas(8) unsigned char excBuf[0x20];
+
+        void* name = ext_00584C30(nameBuf);
+        void* lit = (*reinterpret_cast<CtorFromCStr*>(&mem_00924FE4))(
+            litBuf, reinterpret_cast<const char*>(&mem_0092F9D4));
+        void* sum = (*reinterpret_cast<OpPlus*>(&mem_00924FD0))(sumBuf, lit, name);
+        ext_00403560(excBuf, sum);
+        ext_006A6DD2(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
+        return nullptr;  // not reached: _CxxThrowException does not return
+    }
+
+    void* p = ext_006A5C62(0x194);
+    if (p == nullptr) {
+        return nullptr;
+    }
+    return ext_005ABD70(p);
+}
+} // namespace lift_00584C70
