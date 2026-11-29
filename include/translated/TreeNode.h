@@ -43,6 +43,7 @@ struct TreeNode_Fields {
     // +0x8   uintptr_t                right  (evidence: 0x00666C00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    right  (evidence: 0x00402500, 0x004028E0, 0x004205B0, 0x004442E0, 0x0045E510, 0x00470090, 0x00472730, 0x00476050, 0x004774B0, 0x00478910, 0x00487C00, 0x00493330, 0x004F0FB0, 0x004F14A0, 0x0052A230, 0x0055C490, 0x00576B50, 0x00599210, 0x0059B290, 0x005A6220, 0x005AD010, 0x005FD330, 0x00624F10) // CONFLICT: multiple definitions at +0x8
     // +0xC   char[28]                 _Key  (evidence: 0x0052A650) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              field_0x0c  (evidence: 0x00596B80) // CONFLICT: multiple definitions at +0xC
     // +0xC   char[1]                  key  (evidence: 0x0052A230) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              key  (evidence: 0x004205B0, 0x00472730, 0x00476050, 0x004774B0, 0x00478910, 0x00487C00, 0x004F0FB0, 0x004F14A0, 0x0055C490, 0x0059B290, 0x005AD010, 0x00673F40) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 key  (evidence: 0x0041A190, 0x0045E510) // CONFLICT: multiple definitions at +0xC
