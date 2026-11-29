@@ -2201,3 +2201,150 @@ void fn_0063F150(void* self, void* out, uint8_t addLeft, void* where, const uint
     lift_field<void*>(out, 0x04) = node;
 }
 } // namespace lift_0063F150
+
+// [0x0063FAB0] sub_0063FAB0 (518 bytes)
+namespace lift_0063FAB0 {
+// Known callee 0x0063F150: _Tree::insertAt (MSVC8 std::_Tree::_Insert_at: rejects a full tree (size >= 0x7fffffe), allocates a node for the value, links it at the hint node (left or right side), rebalances the red-black tree, and returns the iterator {tree, node}.)
+// Stack args (callee pops): out, flag (1 = left of hint, 0 = right), hint node, value key.
+extern void* __thiscall ext_0063F150(void* self, void* out, int flag, void* hint, const void* value);
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void __thiscall ext_0059E220(void* self);
+// Known callee 0x00414510: string-compare forwarder (returns bool in al).
+extern bool __thiscall ext_00414510(void* self, const void* lhs, const void* rhs);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void __thiscall ext_00673C20(void* self);
+// Callee 0x00666980: sub_00666980 (42B), returns bool in al; compares iterator node slot against end pair.
+extern bool __thiscall ext_00666980(void* self, void* other);
+// Known callee 0x0063F7B0: std::_Tree::insertUniqueStringKey (sub_0063F7B0) (Finds the insertion point for a std::string key; returns {iterator, inserted} as pair<iterator,bool>.)
+extern void* __thiscall ext_0063F7B0(void* self, void* out, const void* key);
+// IAT slots (values resolved from .rdata): _invalid_parameter_noinfo and MSVCP80 std::operator< for basic_string.
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924EF4;
+
+namespace {
+
+struct TreeIter {
+    void* cont;  // iterator container (tree) pointer
+    void* node;  // iterator node pointer
+};
+
+inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+// MSVCP80 std::operator<(const basic_string&, const basic_string&), cdecl.
+inline bool string_less(const void* lhs, const void* rhs) {
+    using Fn = bool (*)(const void*, const void*);
+    return reinterpret_cast<Fn>(mem_00924EF4)(lhs, rhs);
+}
+
+inline void* key_of(void* node) {
+    return reinterpret_cast<uint8_t*>(node) + 0x0c;
+}
+
+// Flag byte at +0x2d of the object pointed to by node+0x08.
+inline bool entry_flag_set(void* node) {
+    void* entry = lift_field<void*>(node, 0x08);
+    return lift_field<uint8_t>(entry, 0x2d) != 0;
+}
+
+}  // namespace
+
+// @name std::_Tree::insertHintStringKey
+// @class _Tree
+// @summary MSVC8 std::map<string,...>::_Insert_hint: inserts a string key using a hint iterator, returning {iterator, inserted}-style result through out.
+// @field _Tree +0x04 void* _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _Tree_node +0x00 void* _Left
+// @field _Tree_node +0x08 void* field_0x08
+// @field _Tree_node +0x0c std::basic_string<char> key
+extern void* __thiscall fn_0063FAB0(void* self, void* out, void* hintCont, void* hintNode, const void* key) {
+    void* head = lift_field<void*>(self, 0x04);
+    uint32_t size = lift_field<uint32_t>(self, 0x08);
+
+    // Empty tree: insert at head on the left side.
+    if (size == 0) {
+        return ext_0063F150(self, out, 1, head, key);
+    }
+
+    if (hintCont != self) {
+        invalid_parameter_noinfo();
+    }
+
+    void* begin = lift_field<void*>(head, 0x00);
+    TreeIter it{};
+
+    if (hintNode == begin) {
+        // Hint is begin(): insert left of it if key < begin key, else unique insert.
+        if (string_less(key, key_of(hintNode))) {
+            return ext_0063F150(self, out, 1, hintNode, key);
+        }
+        goto unique_insert;
+    }
+
+    if (hintCont != self) {
+        invalid_parameter_noinfo();
+    }
+
+    if (hintNode == head) {
+        // Hint is end(): append on the right of max if max key < key.
+        void* maxNode = lift_field<void*>(head, 0x08);
+        if (string_less(key_of(maxNode), key)) {
+            return ext_0063F150(self, out, 0, maxNode, key);
+        }
+        goto check_upper;
+    }
+
+    if (!string_less(key, key_of(hintNode))) {
+        goto check_upper;
+    }
+
+    // key < hint key: step the hint back one and check the predecessor.
+    it.cont = hintCont;
+    it.node = hintNode;
+    ext_0059E220(&it);
+    {
+        void* pred = it.node;
+        if (!ext_00414510(self, key_of(pred), key)) {
+            goto check_upper;
+        }
+        if (entry_flag_set(pred)) {
+            return ext_0063F150(self, out, 0, pred, key);
+        }
+        return ext_0063F150(self, out, 1, hintNode, key);
+    }
+
+check_upper:
+    if (!string_less(key_of(hintNode), key)) {
+        goto unique_insert;
+    }
+
+    // hint key < key: advance the hint and test against end().
+    it.cont = hintCont;
+    it.node = hintNode;
+    ext_00673C20(&it);
+    {
+        TreeIter endPair{self, head};
+        bool atEnd = ext_00666980(&it.node, &endPair);
+        void* node = it.node;
+        if (!atEnd) {
+            if (!ext_00414510(self, key, key_of(node))) {
+                goto unique_insert;
+            }
+        }
+        if (entry_flag_set(hintNode)) {
+            return ext_0063F150(self, out, 0, hintNode, key);
+        }
+        return ext_0063F150(self, out, 1, node, key);
+    }
+
+unique_insert:
+    {
+        TreeIter result{};
+        void* pair = ext_0063F7B0(self, &result, key);
+        lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(pair, 0);
+        lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(pair, 4);
+        return out;
+    }
+}
+} // namespace lift_0063FAB0
