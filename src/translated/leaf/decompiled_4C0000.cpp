@@ -3000,3 +3000,48 @@ void fn_004CDB20(void* self, const char* s) {
     str_dtor(str);
 }
 } // namespace lift_004CDB20
+
+// [0x004CDBD0]
+namespace lift_004CDBD0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00AE4514;
+extern int mem_00AE4510;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 basic_string<char> ctor (from C string) and dtor, reached through IAT slots.
+typedef void(__thiscall* StrCtorFn)(void* self, const char* s);
+typedef void(__thiscall* StrDtorFn)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004CDBD0
+// @class Unknown
+// @summary Lazily initializes the function-static object at 0x00AE4510 (guard byte 0x00AE4514), then builds a std::string from a C string and inserts it uniquely (throwing on duplicate) into the vector pointed to by this->field_0x00, keyed against that static object.
+// @field Unknown +0x00 void* field_0x00
+void fn_004CDBD0(void* self, const char* a1) {
+    // One-time guarded initialization of the static object.
+    if ((mem_00AE4514 & 1) == 0) {
+        mem_00AE4514 |= 1;
+        // Constructor call (thiscall, ECX = &mem_00AE4510). The stack argument is
+        // unused here: the object's first DWORD is overwritten by the vtable store below.
+        reinterpret_cast<void (*)(void*, uint32_t)>(&ext_0067A670)(&mem_00AE4510, 0u);
+        *reinterpret_cast<uint32_t*>(&mem_00AE4510) = 0x94616cu;
+    }
+
+    // Static object pointer; its address is passed as a2 to the insert routine.
+    void* local_p = reinterpret_cast<void*>(&mem_00AE4510);
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) constructed from a1.
+    alignas(8) unsigned char str[0x1C];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str, a1);
+
+    // Vector pointer stored at this->field_0x00.
+    void* vec = *static_cast<void**>(self);
+    reinterpret_cast<bool (*)(void*, const void*, const void*, bool)>(&ext_00475960)(
+        vec, str, &local_p, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_004CDBD0
