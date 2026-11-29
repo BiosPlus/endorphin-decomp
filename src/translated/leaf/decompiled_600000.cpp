@@ -7369,3 +7369,25 @@ void sub_00609370() {
     ext_00609270(b, 1);
 }
 } // namespace lift_00609370
+
+// [0x0060F5E0] sub_0060F5E0 (96 bytes)
+namespace lift_0060F5E0 {
+extern void __thiscall ext_004026E0(void* this_ptr);
+extern void ext_0060EB90(void* self);
+extern int mem_00924FF4;
+
+using StringDtor = void(__thiscall*)(void* self);
+
+// @name Unknown::dtor_0060F5E0
+// @class Unknown
+// @summary Destructor body: destroys std::string at +0x190, tidies vector at +0x180, then runs base dtor 0x0060EB90.
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x190 uint8_t field_0x190
+void fn_0060F5E0(void* self) {
+    char* base = static_cast<char*>(self);
+    StringDtor dtor = *reinterpret_cast<StringDtor*>(&mem_00924FF4);
+    dtor(base + 0x190);
+    ext_004026E0(base + 0x180);
+    ext_0060EB90(self);
+}
+} // namespace lift_0060F5E0
