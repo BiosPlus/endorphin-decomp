@@ -3140,3 +3140,15 @@ void* fn_006E9680(void* self, const char* name) {
 }
 } // namespace lift_006E9460
 } // namespace lift_006E9680
+
+// [0x006E5EC0] sub_006E5EC0 (32 bytes)
+namespace lift_006E5EC0 {
+extern void ext_006E5EE0(uint32_t a, uint32_t zero, uint32_t b, uint32_t one, uint32_t c);
+
+// @name fn_006E5EC0
+// @summary Forwards three arguments to ext_006E5EE0 with literal flags 0 and 1 interleaved (args: a, 0, b, 1, c).
+// @field <ClassName> +0x00 <type> <fieldName>
+void fn_006E5EC0(uint32_t a, uint32_t b, uint32_t c) {
+    ext_006E5EE0(a, 0u, b, 1u, c);
+}
+} // namespace lift_006E5EC0
