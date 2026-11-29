@@ -4827,3 +4827,16 @@ void* fn_0048C920(void* begin, void* end, void* dst) {
     return out;
 }
 } // namespace lift_0048C920
+
+// [0x0048CA80]
+namespace lift_0048CA80 {
+extern void* ext_0048C920(void* begin, void* end, void* dst, void* dst2, int a, int b);
+
+// @name computeRangeStartBackward68
+// @summary Copies a range of 0x68-byte elements backward via ext_0048C920, then returns dst minus the range's byte size (dst - count*0x68).
+void* fn_0048CA80(char* begin, char* end, char* dst) {
+    ext_0048C920(begin, end, dst, dst, 0, 0);
+    int count = (int)(end - begin) / 0x68;
+    return dst - count * 0x68;
+}
+} // namespace lift_0048CA80
