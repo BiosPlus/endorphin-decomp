@@ -2339,3 +2339,51 @@ void fn_005DE150(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(mem_00924FF4)(temp);
 }
 } // namespace lift_005DE150
+
+// [0x005DE2B0] sub_005DE2B0 (165 bytes)
+namespace lift_005DE2B0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; disasm passes no stack argument)
+extern DWORD ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall ECX = sorted vector; stack args a1, a2, a3)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern DWORD mem_00B45ACC; // init guard flag (bit 0)
+extern DWORD mem_00B45AC8; // function-local static object (first DWORD is its vtable)
+extern DWORD mem_00924FE4; // IAT slot: std::string::basic_string(const char*)
+extern DWORD mem_00924FF4; // IAT slot: std::string::~basic_string()
+
+// @name Unknown::InsertNameIntoSortedVector_005DE2B0
+// @class Unknown
+// @summary Lazily initializes a static name object, builds a std::string from the argument, inserts it uniquely (throwing on duplicate) into the sorted vector at *this, then destroys the temporary.
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_005DE2B0(void* self, const char* name) {
+    using CtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using DtorFn = void(__thiscall*)(void* thisPtr);
+
+    // One-time initialization of the static object at 0xB45AC8.
+    if ((mem_00B45ACC & 1) == 0) {
+        mem_00B45ACC |= 1;
+        ext_0067A670(&mem_00B45AC8);
+        mem_00B45AC8 = 0x00966914;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes).
+    DWORD tmp[7] = {};
+    DWORD staticSlot = 0x00B45AC8; // a2: stack slot holding the static object pointer
+
+    auto ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    ctor(tmp, name);
+
+    try {
+        DWORD* vecHolder = reinterpret_cast<DWORD*>(self);
+        ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(*vecHolder)),
+                     tmp, &staticSlot, true);
+    } catch (...) {
+        dtor(tmp);
+        throw;
+    }
+
+    dtor(tmp);
+}
+} // namespace lift_005DE2B0
