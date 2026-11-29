@@ -22,6 +22,7 @@ float fn_005E2770(void* self) {
 } // namespace lift_005E2770
 #include <cmath>
 #include <cstdint>
+#include <stdexcept>
 
 // [0x005E2810] sub_005E2810 (27 bytes)
 namespace lift_005E2810 {
@@ -1838,3 +1839,154 @@ TreeIterRaw* fn_005ED680(void* self, TreeIterRaw* ret, void* firstCont, void* fi
     return ret;
 }
 } // namespace lift_005ED680
+
+// [0x005EC410] sub_005EC410 (508 bytes)
+namespace lift_005EC410 {
+// Known callee 0x005E4D90: CreateRecordFromArgs_005E4D90 (Allocates a 0x54-byte record and fills it from five stdcall arguments; returns it or null.)
+extern void* ext_005E4D90(uint32_t a1, uint32_t a2, uint32_t a3, const void* a4, uint8_t a5);
+// Known callee 0x005E2B30: sub_005E2B30 (78B) - tree rotation helper, thiscall(self, node).
+extern void ext_005E2B30(void* self, void* node);
+// Known callee 0x005E2B80: sub_005E2B80 (82B) - tree rotation helper, thiscall(self, node).
+extern void ext_005E2B80(void* self, void* node);
+// Metadata lists 0x005E2BE0 (TreeIterator::decrement) as a callee, but the bytes never call it.
+extern void ext_005E2BE0(void* self);
+// MSVCP80/MSVCR80 import slots used only by the original throw path (basic_string/exception ctors).
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+
+namespace {
+constexpr uint32_t kMaxSize = 0x03C3C3C2;
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+
+// Node layout: _Left +0x00, _Parent +0x04, _Right +0x08, _Color +0x50, _Isnil +0x51.
+inline uint8_t*& nodeLeft(void* n)   { return lift_field<uint8_t*>(n, 0x00); }
+inline uint8_t*& nodeParent(void* n) { return lift_field<uint8_t*>(n, 0x04); }
+inline uint8_t*& nodeRight(void* n)  { return lift_field<uint8_t*>(n, 0x08); }
+inline uint8_t& nodeColor(void* n)   { return lift_field<uint8_t>(n, 0x50); }
+inline uint8_t& nodeIsNil(void* n)   { return lift_field<uint8_t>(n, 0x51); }
+
+inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Left rotation about x, inlined in the original (no call). Root is head->_Parent.
+void rotateLeftInline(void* self, uint8_t* x) {
+    uint8_t* const y = nodeRight(x);
+    nodeRight(x) = nodeLeft(y);
+    if (!nodeIsNil(nodeLeft(y))) {
+        nodeParent(nodeLeft(y)) = x;
+    }
+    nodeParent(y) = nodeParent(x);
+
+    uint8_t* const head = lift_field<uint8_t*>(self, 0x04);
+    if (x == nodeParent(head)) {
+        nodeParent(head) = y;
+    } else if (x == nodeLeft(nodeParent(x))) {
+        nodeLeft(nodeParent(x)) = y;
+    } else {
+        nodeRight(nodeParent(x)) = y;
+    }
+    nodeLeft(y) = x;
+    nodeParent(x) = y;
+}
+} // namespace
+
+// @name _Tree::InsertNodeAtHint
+// @class _Tree
+// @summary Creates a node for value and links it under the hint node (addLeft selects the child slot), updates head leftmost/rightmost, runs red-black insert fixup, and returns {tree, node} through sret.
+// @field _Tree +0x04 uint8_t* _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _TreeNode +0x00 uint8_t* _Left
+// @field _TreeNode +0x04 uint8_t* _Parent
+// @field _TreeNode +0x08 uint8_t* _Right
+// @field _TreeNode +0x50 uint8_t _Color
+// @field _TreeNode +0x51 uint8_t _Isnil
+void* fn_005EC410(void* self, void* sret, uint8_t addLeft, void* where, const void* value) {
+    // Address-only references, no runtime effect (see the extern notes above).
+    (void)&ext_005E2BE0;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_009251C4;
+
+    if (lift_field<uint32_t>(self, 0x08) >= kMaxSize) {
+        throw std::length_error("map/set<T> too long");
+    }
+
+    uint8_t* const head = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const hint = static_cast<uint8_t*>(where);
+    uint8_t* const node = static_cast<uint8_t*>(
+        ext_005E4D90(addr32(head), addr32(hint), addr32(head), value, 0));
+
+    ++lift_field<uint32_t>(self, 0x08);
+
+    if (hint == head) {
+        // Empty tree: the new node becomes root and both ends.
+        nodeParent(head) = node;
+        nodeLeft(head) = node;
+        nodeRight(head) = node;
+    } else if (addLeft != 0) {
+        nodeLeft(hint) = node;
+        if (hint == nodeLeft(head)) {
+            nodeLeft(head) = node;
+        }
+    } else {
+        nodeRight(hint) = node;
+        if (hint == nodeRight(head)) {
+            nodeRight(head) = node;
+        }
+    }
+
+    // Red-black insert fixup: runs only while the parent is red.
+    uint8_t* z = node;
+    while (nodeColor(nodeParent(z)) == kRed) {
+        uint8_t* parent = nodeParent(z);
+        uint8_t* grand = nodeParent(parent);
+
+        if (parent == nodeLeft(grand)) {
+            uint8_t* const uncle = nodeRight(grand);
+            if (nodeColor(uncle) == kRed) {
+                nodeColor(parent) = kBlack;
+                nodeColor(uncle) = kBlack;
+                nodeColor(grand) = kRed;
+                z = grand;
+            } else {
+                if (z == nodeRight(parent)) {
+                    z = parent;
+                    ext_005E2B30(self, z);
+                }
+                parent = nodeParent(z);
+                nodeColor(parent) = kBlack;
+                grand = nodeParent(parent);
+                nodeColor(grand) = kRed;
+                ext_005E2B80(self, grand);
+            }
+        } else {
+            uint8_t* const uncle = nodeLeft(grand);
+            if (nodeColor(uncle) == kRed) {
+                nodeColor(parent) = kBlack;
+                nodeColor(uncle) = kBlack;
+                nodeColor(grand) = kRed;
+                z = grand;
+            } else {
+                if (z == nodeLeft(parent)) {
+                    z = parent;
+                    ext_005E2B80(self, z);
+                }
+                parent = nodeParent(z);
+                nodeColor(parent) = kBlack;
+                grand = nodeParent(parent);
+                nodeColor(grand) = kRed;
+                rotateLeftInline(self, grand);
+            }
+        }
+    }
+
+    nodeColor(nodeParent(head)) = kBlack;
+
+    lift_field<void*>(sret, 0x00) = self;
+    lift_field<void*>(sret, 0x04) = node;
+    return sret;
+}
+} // namespace lift_005EC410
