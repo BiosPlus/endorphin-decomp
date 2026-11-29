@@ -615,3 +615,40 @@ void fn_00534350(void* self, void* arg) {
     }
 }
 } // namespace lift_00534350
+
+// [0x00536E50] OglRenderer::vfunc_119 (33 bytes)
+namespace lift_00536E50 {
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
+extern void ext_00532DD0(void* self, void* arg);
+// Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
+extern void ext_00532DB0(void* self, void* arg);
+// IAT slot for OPENGL32!wglMakeCurrent (call dword ptr [0x9253e0]).
+extern void* mem_009253E0;
+
+using WglMakeCurrentFn = BOOL(__stdcall*)(HDC hdc, HGLRC hglrc);
+
+// @name OglRenderer::vfunc_119
+// @class OglRenderer
+// @summary Locks the renderer's critical section, then if the context-active flag at +0x30 is zero, calls wglMakeCurrent(+0x24 HDC, +0x28 HGLRC).
+// @field OglRenderer +0x10 void* field_0x10
+// @field OglRenderer +0x24 HDC field_0x24
+// @field OglRenderer +0x28 HGLRC field_0x28
+// @field OglRenderer +0x30 uint32_t field_0x30
+void fn_00536E50(void* self) {
+    // Lock the critical section embedded at this+0x10 (address only, passed on).
+    ext_0065C640(reinterpret_cast<uint8_t*>(self) + 0x10);
+
+    if (lift_field<uint32_t>(self, 0x30) == 0) {
+        HDC hdc = lift_field<HDC>(self, 0x24);
+        HGLRC hglrc = lift_field<HGLRC>(self, 0x28);
+        // Call through the IAT slot: dereference the slot to get the function pointer.
+        (*reinterpret_cast<WglMakeCurrentFn*>(&mem_009253E0))(hdc, hglrc);
+    }
+
+    // Metadata-only callee references (not called by this function's asm).
+    (void)&ext_00532DD0;
+    (void)&ext_00532DB0;
+}
+} // namespace lift_00536E50
