@@ -3277,3 +3277,42 @@ void fn_00577500(void* self, void* out, const void* key) {
     lift_field<uint8_t>(out, 0x08) = 1;
 }
 } // namespace lift_00577500
+
+// [0x0057CE30] sub_0057CE30 (112 bytes)
+namespace lift_0057CE30 {
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x0041FF30: sub_0041FF30 (314B, constructs the exception object; called with this = exception scratch, plus two stack args.)
+extern void ext_0041FF30(void* self, void* arg0, void* arg1);
+// Known callee 0x0057BCD0: GetOnceInitString_0057BCD0 (Lazily initializes the static object at mem_00B3D718 on first call (guarded by bit 0 of mem_00B3D734) and returns its address.)
+extern void* ext_0057BCD0();
+// Known callee 0x0057CDC0: SortedRange::LowerBoundNode (Runs the lower-bound search for key, checks range invariants (begin <= end, range back-pointer, node < end), and returns node+4, or 0 when the search hit end.)
+extern DWORD ext_0057CDC0(void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exception_object, void* throw_info);
+// ThrowInfo data referenced by the original push 0x009D3748.
+extern int mem_009D3748;
+
+// @name Unknown::findValueOrThrow_0057CE30
+// @summary Looks up the value for the key at *arg via ext_0057CDC0; returns the found node+4, or formats the key and throws a C++ exception when not found.
+// @field Unknown +0x00 DWORD key
+DWORD fn_0057CE30(void* arg) {
+    DWORD found = ext_0057CDC0(arg);
+    if (found != 0) {
+        return found;
+    }
+
+    // Miss path: format the key, fetch the once-initialized static, build and throw the exception.
+    int32_t key = lift_field<int32_t>(arg, 0);
+    DWORD out_buf[4] = {};               // stack scratch for formatIntToString (size inferred from frame)
+    void* key_str = ext_00404F00(out_buf, key);
+
+    void* once = ext_0057BCD0();
+
+    DWORD ex_scratch[12] = {};           // exception scratch region (esp+0x24 onward)
+    ext_0041FF30(&ex_scratch[1], once, key_str);
+
+    ext_006A6DD2(&ex_scratch[0], reinterpret_cast<void*>(&mem_009D3748));
+    return 0;                            // not reached: _CxxThrowException does not return
+}
+} // namespace lift_0057CE30

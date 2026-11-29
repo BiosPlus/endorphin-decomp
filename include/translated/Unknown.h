@@ -101,6 +101,7 @@ struct Unknown_Fields {
     // +0x0   DWORD                    innerPtr  (evidence: 0x006E8820) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    inner_first  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to inner object whose vtable slot 8 is invoked)  (evidence: 0x006616F0, 0x00661950) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    key  (evidence: 0x0057CE30) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              key  (evidence: 0x004C3940) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 key  (evidence: 0x004030F0, 0x00404E40) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    lo  (evidence: 0x006DBE10) // CONFLICT: multiple definitions at +0x0
