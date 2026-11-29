@@ -5907,3 +5907,69 @@ void fn_00509D60(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     ext_00666670(value, result);
 }
 } // namespace lift_00509D60
+
+// [0x00507540] sub_00507540 (329 bytes)
+namespace lift_00507540 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ECX, src std::string pointer on stack).
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x00504A30: ResolveTypeInfoNameAndForward_00504A30 (cdecl, returns its first argument).
+extern void* ext_00504A30(void* a1);
+// Known callee 0x005072E0: sub_005072E0 (thiscall, one stack arg; signature not recovered, returns eax).
+extern void* __thiscall ext_005072E0(void* self, void* arg);
+// Known callee 0x00528100: InterpreterSub::InterpreterSub (thiscall, returns this).
+extern void* __thiscall ext_00528100(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; called with size 0x4C).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (exc object, throw type info).
+extern void ext_006A6DD2(void* obj, const void* tinfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (inptr, vfdelta, src type info, target type info, isReference).
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+extern int mem_00924FE4;  // IAT slot: std::string::basic_string(const char*)
+extern int mem_00924FD0;  // IAT slot: operator+(const std::string&, const std::string&)
+extern int mem_0092F9D4;  // .rdata literal (message prefix)
+extern int mem_00A4090C;  // RTTI: source type info
+extern int mem_00A40DFC;  // RTTI: target type info
+extern int mem_009D47A4;  // RTTI: exception type info
+
+// @name castAndConstructOrThrow_00507540
+// @summary Dynamic-casts the argument; on success allocates a 0x4C object and initializes it via sub_005072E0. A null argument allocates and constructs an InterpreterSub instead. On cast failure builds an error message from a type_info name and throws it as a StringExceptionWithMember.
+void* fn_00507540(void* arg) {
+    // Stack frame of this routine, modelled as one buffer. Offsets follow the asm's
+    // temporaries: std::string from the callee, literal temp, message, exception object.
+    alignas(8) uint8_t frame[0x80] = {};
+    uint8_t* const nameStr = frame + 0x04;  // std::string filled by ext_00504A30
+    uint8_t* const litStr = frame + 0x20;   // std::string built from the .rdata literal
+    uint8_t* const msgStr = frame + 0x3C;   // lit + name result
+    uint8_t* const excObj = frame + 0x58;   // StringExceptionWithMember
+
+    using StrCtorFn = void*(__thiscall*)(void*, const char*);
+    using StrConcatFn = void*(__cdecl*)(void*, const void*, const void*);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FE4)));
+    auto strConcat = reinterpret_cast<StrConcatFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FD0)));
+
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x4C);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00528100(obj);
+    }
+
+    void* casted = ext_006A6E9E(arg, 0, &mem_00A4090C, &mem_00A40DFC, 0);
+    if (casted == nullptr) {
+        // Cast failed: build "literal + type name" and throw.
+        void* name = ext_00504A30(nameStr);
+        strCtor(litStr, reinterpret_cast<const char*>(&mem_0092F9D4));
+        strConcat(msgStr, litStr, name);
+        ext_00403560(excObj, msgStr);
+        ext_006A6DD2(excObj, &mem_009D47A4);
+        return nullptr;  // not reached: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x4C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_005072E0(obj, casted);
+}
+} // namespace lift_00507540
