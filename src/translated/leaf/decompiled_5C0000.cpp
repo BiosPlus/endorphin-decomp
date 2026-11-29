@@ -2649,3 +2649,35 @@ void fn_005C2590(void* self, const char* a1) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(str);
 }
 } // namespace lift_005C2590
+
+// [0x005C2610] sub_005C2610 (114 bytes)
+namespace lift_005C2610 {
+// Known callee 0x005B85A0: getStaticSingleton_005B85A0 (lazily initializes and returns the global singleton at 0x00B43CF4).
+extern void* ext_005B85A0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (inserts a copy of the std::string at a1 into sorted vector self).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// IAT slots holding MSVCP80 std::string constructor (const char*) and destructor.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+typedef void(__thiscall* StringCtorFn)(void* self, const char* s);
+typedef void(__thiscall* StringDtorFn)(void* self);
+
+// @name Unknown::SubmitNameUnique_005C2610
+// @class Unknown
+// @summary Builds a std::string from name and inserts it uniquely into the vector held at +0x00, throwing on duplicates.
+// @field Unknown +0x00 void* vectorPtr
+void fn_005C2610(void* self, const char* name) {
+    // MSVC 2005 (MSVCP80) std::string is 28 bytes on this target.
+    alignas(4) unsigned char str[28];
+
+    void* singleton = ext_005B85A0();
+
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(str, name);
+
+    void* vector = *reinterpret_cast<void**>(self);
+    ext_00475960(vector, str, &singleton, true);
+
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str);
+}
+} // namespace lift_005C2610
