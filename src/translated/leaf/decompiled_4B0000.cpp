@@ -5369,3 +5369,40 @@ void fn_004BE590(void* arg0) {
     ext_004BE010(&label, mem_00944244);
 }
 } // namespace lift_004BE590
+
+// [0x004B0060] sub_004B0060 (123 bytes)
+namespace lift_004B0060 {
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.)
+extern void* ext_006657F0(void* self, uint32_t arg);
+// Known callee 0x004E82C0: PtrVectorHolder::copyFrom_004E82C0 (Copy-constructs the PtrVector part from another holder via virtual slots (+0x08 gives the vector source), then copies two dwords and fetches two virtual values.)
+extern void* ext_004E82C0(void* self, void* other);
+
+// @name InitVtblAndHolders_004B0060
+// @class Unknown
+// @summary Thiscall init: base init, stores arg at +0x10, copy-constructs two PtrVectorHolder sub-objects (at +0x14 and +0x34), and sets +0x08 = arg + 0x210.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint32_t value_08
+// @field Unknown +0x10 uint32_t arg_10
+// @field Unknown +0x14 PtrVectorHolder holder_14
+// @field Unknown +0x34 PtrVectorHolder holder_34
+void* fn_004B0060(void* self, uint32_t arg) {
+    // Base init (vtable 0x00987A04, zero +0x08/+0x0C).
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x10) = arg;
+
+    lift_field<uint32_t>(self, 0x00) = 0x00941FB0u;
+
+    // Copy-construct holder at +0x14 from (arg + 8).
+    void* holder14 = &lift_field<uint8_t>(self, 0x14);
+    ext_004E82C0(holder14, reinterpret_cast<void*>(static_cast<uintptr_t>(arg + 8u)));
+
+    // Copy-construct holder at +0x34 from (arg + 0x264).
+    void* holder34 = &lift_field<uint8_t>(self, 0x34);
+    ext_004E82C0(holder34, reinterpret_cast<void*>(static_cast<uintptr_t>(arg + 0x264u)));
+
+    lift_field<uint32_t>(self, 0x08) = arg + 0x210u;
+
+    return self;
+}
+} // namespace lift_004B0060
