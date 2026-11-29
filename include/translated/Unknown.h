@@ -205,7 +205,7 @@ struct Unknown_Fields {
     // +0x0   void*                    vtable_ptr  (evidence: 0x007AE190) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtbl  (evidence: 0x00462D50, 0x0048E190, 0x0048E270, 0x004B4EE0, 0x004BA0D0, 0x004FDE10, 0x00508C30, 0x00508D30, 0x00527310, 0x00609970, 0x00792630) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtbl  (evidence: 0x006FC1E0, 0x0077FA70, 0x007D48A0, 0x007D4B10, 0x007D8470) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void**                   vtbl  (evidence: 0x00468190, 0x00648EA0, 0x006BB7C0, 0x0074F990, 0x0077FA30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtbl  (evidence: 0x00468190, 0x00468250, 0x00648EA0, 0x006BB7C0, 0x0074F990, 0x0077FA30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uintptr_t                vtbl0  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtbl_00  (evidence: 0x004D26B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (arg1 pair x; also arg2 table word, final subtract source for y)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x0
