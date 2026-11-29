@@ -3151,3 +3151,25 @@ extern void __fastcall fn_0061D990(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_0061D990
+
+// [0x0061D380] sub_0061D380 (107 bytes)
+namespace lift_0061D380 {
+// Known callee 0x005B1870: Geometry::~Geometry (Destructor: sets the Geometry vptr, destroys the embedded std::string at +0x28, deletes the object at +0x0C through its virtual deleting destructor (slot 0) if non-null, then runs the base-class teardown ext_0065F440.)
+extern void ext_005B1870(void* self);
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void ext_0065F440(void* self);
+// Known callee 0x00401D20: Object::~Object_scalar (Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.)
+extern void ext_00401D20(void* self);
+
+// @name Unknown::dtorCleanup_0061D380
+// @class Unknown
+// @summary Destroys the sub-objects at self+0x164 (Geometry at +0x184, then the +0x164 base reset) and then tears down self via Object::~Object_scalar.
+// @field Unknown +0x164 void* field_0x164
+// @field Unknown +0x184 Geometry geometry_0x184
+void fn_0061D380(void* self) {
+    void* sub = static_cast<uint8_t*>(self) + 0x164;
+    ext_005B1870(static_cast<uint8_t*>(sub) + 0x20);
+    ext_0065F440(sub);
+    ext_00401D20(self);
+}
+} // namespace lift_0061D380
