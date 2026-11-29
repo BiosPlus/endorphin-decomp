@@ -6916,3 +6916,34 @@ void* fn_005063B0(void* first, void* last, void* dest) {
     return reinterpret_cast<void*>(cur);
 }
 } // namespace lift_005063B0
+
+// [0x005064D0] sub_005064D0 (155 bytes)
+namespace lift_005064D0 {
+// Known callee 0x005060F0: sub_005060F0 (98B), __thiscall on self, one stack arg.
+extern void __thiscall ext_005060F0(void* self, void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (rethrow with NULL, NULL).
+extern void ext_006A6DD2();
+
+// @name constructElementsWithRollback
+// @summary Calls ext_005060F0 on each 0x68-byte element; on exception destroys the already-processed elements and rethrows.
+// @field Element +0x00 void* field_0x00 (vtable pointer, used for destructor dispatch)
+void fn_005064D0(void* self, uint32_t count, void* arg) {
+    uint8_t* const start = static_cast<uint8_t*>(self);
+    uint8_t* cur = start;
+
+    try {
+        for (uint32_t i = count; i != 0; --i, cur += 0x68) {
+            if (cur != nullptr) {
+                ext_005060F0(cur, arg);
+            }
+        }
+    } catch (...) {
+        // Destroy elements [start, cur): cur is the element whose construction failed.
+        for (uint8_t* p = start; p != cur; p += 0x68) {
+            void** vtbl = *reinterpret_cast<void***>(p);
+            reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[0])(p, 0);
+        }
+        ext_006A6DD2();
+    }
+}
+} // namespace lift_005064D0

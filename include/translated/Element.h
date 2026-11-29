@@ -10,6 +10,7 @@
 // Recovered field layout for Element:
 namespace lifted_layout {
 struct Element_Fields {
+    // +0x0   void* field_0x00 (vtable pointer, used for destructor dispatch)  (evidence: 0x005064D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              field_0x00  (evidence: 0x00575230, 0x00621090, 0x00621680) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00404EA0, 0x004DE370, 0x00555550, 0x006878E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  field_0x00[0x1C]  (evidence: 0x004C72D0, 0x004CF910) // CONFLICT: multiple definitions at +0x0
