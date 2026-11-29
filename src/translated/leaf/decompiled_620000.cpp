@@ -4901,3 +4901,37 @@ void* fn_00620710(void* arg) {
     return nullptr;  // unreachable: _CxxThrowException does not return
 }
 } // namespace lift_00620710
+
+// [0x006275A0] sub_006275A0 (104 bytes)
+namespace lift_006275A0 {
+// Callee 0x00647F20: thunk that loads self+0xA4 and tail-jumps to 0x0065A980.
+// The matrix pointer is pushed on the stack (thiscall-style), so it is passed through.
+extern void __thiscall ext_00647F20(void* self, void* matrix);
+// Callee 0x00554490: thiscall(this=matrix, arg), callee pops its stack argument.
+extern void __thiscall ext_00554490(void* self, void* arg);
+// Callee 0x00694840: thiscall(this=matrix, arg), callee pops its stack argument.
+extern void __thiscall ext_00694840(void* self, void* arg);
+
+// @name Unknown::setupIdentityAndDispatch_006275A0
+// @class Unknown
+// @summary Builds a 3x3 identity matrix on the stack, passes it to the subobject at +0x28->+0x158->+0xAC via 0x647F20, then calls 0x554490 and 0x694840 with the matrix as this and self+0x54 / self+0x78 as arguments; returns self+0x78.
+// @field Unknown +0x28 void* delegate_ptr
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x78 uint8_t field_0x78
+extern void* __fastcall fn_006275A0(void* self) {
+    // Local 3x3 float matrix, identity (row-major).
+    float matrix[9] = {1.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f};
+
+    void* sub = lift_field<void*>(self, 0x28);
+    void* sub2 = lift_field<void*>(sub, 0x158);
+    void* target = lift_field<void*>(sub2, 0xAC);
+    ext_00647F20(target, matrix);
+
+    ext_00554490(matrix, reinterpret_cast<uint8_t*>(self) + 0x54);
+    ext_00694840(matrix, reinterpret_cast<uint8_t*>(self) + 0x78);
+
+    return reinterpret_cast<uint8_t*>(self) + 0x78;
+}
+} // namespace lift_006275A0
