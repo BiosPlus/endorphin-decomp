@@ -2670,3 +2670,20 @@ DWORD fn_00712820(void* self, DWORD arg) {
     return ext_006FBD30(self, arg);
 }
 } // namespace lift_00712820
+
+// [0x00717D60] sub_00717D60 (79 bytes)
+namespace lift_00717D60 {
+extern void __fastcall ext_0070CD30(void* self);
+extern void __fastcall ext_00717DE0(void* self);
+extern int mem_00996310;
+
+// @name ObjectBase::destructor
+// @class ObjectBase
+// @summary Destructor: sets vtable to 0x00996310, calls ext_00717DE0 cleanup, then base destructor ext_0070CD30.
+// @field ObjectBase +0x00 void* vtable
+void fn_00717D60(void* self) {
+    *reinterpret_cast<void**>(self) = reinterpret_cast<void*>(&mem_00996310);
+    ext_00717DE0(self);
+    ext_0070CD30(self);
+}
+} // namespace lift_00717D60
