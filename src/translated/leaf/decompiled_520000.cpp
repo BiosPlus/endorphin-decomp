@@ -3188,3 +3188,41 @@ void fn_00524510(void* self) {
     ext_00524130(&slot, reinterpret_cast<const char*>(&mem_00952C14));
 }
 } // namespace lift_00524510
+
+// [0x00521110] sub_00521110 (180 bytes)
+namespace lift_00521110 {
+extern void ext_00520DF0();
+extern int mem_00925134;
+
+// @name ElementVector::insertOneAt
+// @class ElementVector
+// @summary Inserts one 0x168-byte element into the vector at the slot derived from arg3, and returns (self, slot address) through the out-pointer.
+// @field ElementVector +0x04 DWORD field_0x04
+// @field ElementVector +0x08 DWORD field_0x08
+void fn_00521110(void* self, DWORD* out, DWORD arg2, DWORD arg3, DWORD arg4) {
+    (void)&mem_00925134;  // _invalid_parameter_noinfo IAT slot guard; not a real access
+    constexpr DWORD kElemSize = 0x168;
+
+    DWORD begin = lift_field<DWORD>(self, 0x04);
+    DWORD end = lift_field<DWORD>(self, 0x08);
+
+    // Slot index: computed from arg3 only when the vector is non-empty
+    // (signed element count of (end - begin) is non-zero).
+    DWORD index = 0;
+    int32_t count = static_cast<int32_t>(end - begin) / static_cast<int32_t>(kElemSize);
+    if (begin != 0 && count != 0) {
+        index = static_cast<DWORD>(static_cast<int32_t>(arg3 - begin) / static_cast<int32_t>(kElemSize));
+    }
+
+    // Insert call: thiscall(self, arg2, arg3, 1, arg4).
+    reinterpret_cast<void(__thiscall*)(void*, DWORD, DWORD, DWORD, DWORD)>(
+        reinterpret_cast<void*>(&ext_00520DF0))(self, arg2, arg3, 1u, arg4);
+
+    // Reload begin after the insert; slot = begin + index * 0x168.
+    begin = lift_field<DWORD>(self, 0x04);
+    DWORD slot = begin + index * kElemSize;
+
+    out[0] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    out[1] = slot;
+}
+} // namespace lift_00521110
