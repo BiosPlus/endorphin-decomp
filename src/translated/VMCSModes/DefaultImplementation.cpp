@@ -1484,3 +1484,67 @@ extern uint32_t __thiscall fn_004FAF20(void* self) {
 }
 } // namespace lift_004FAEF0
 } // namespace lift_004FAF20
+
+// [0x004FB180] VMCSModes::DefaultImplementation::vfunc_49 (200 bytes)
+namespace lift_004FB180 {
+extern void ext_004667A0(void* self, uint32_t arg0);
+extern void ext_00472350(void* self);
+// Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
+extern void ext_00530290(void* self, uint32_t arg0);
+extern int mem_00AD89B4;
+
+// Invokes the virtual slot stored at byte offset `byteOffset` in obj's vtable (thiscall).
+template <typename Fn>
+inline Fn vslot(void* obj, ptrdiff_t byteOffset) {
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(obj);
+    return *reinterpret_cast<Fn*>(vtable + byteOffset);
+}
+
+// Scope guard for the nesting counter: on exit, if a target was registered on entry,
+// decrements the global counter and clears the flag at +0x153 when it reaches zero.
+struct DefaultImplNestingGuard {
+    void* target;
+    ~DefaultImplNestingGuard() {
+        if (target != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(target, 0x153) = 0;
+            }
+        }
+    }
+};
+
+// @name VMCSModes::DefaultImplementation::vfunc_49
+// @class VMCSModes::DefaultImplementation
+// @summary Calls two virtual hooks on self, then (under a nesting guard on the delegate's flag) runs the delegate's owner query and, if it yields an object, selects index 6 on it and invokes its slot 0x14 with arg 1.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004FB180(void* self) {
+    vslot<void (*)(void*)>(self, 0xF4)(self);
+    vslot<void (*)(void*)>(self, 0x8C)(self);
+
+    void* delegate = lift_field<void*>(self, 0x08);
+    void* edi = lift_field<void*>(delegate, 0x14);
+
+    DefaultImplNestingGuard guard{nullptr};
+    if (edi != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+        guard.target = edi;
+    }
+
+    ext_004667A0(lift_field<void*>(self, 0x04), 1);
+
+    void* owner = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), 0x30);
+    void* result = vslot<void* (*)(void*)>(owner, 0xB4)(owner);
+    if (result != nullptr) {
+        ext_00530290(result, 6);
+        void* sub = lift_field<void*>(result, 0x4C);
+        vslot<void (*)(void*, uint32_t)>(sub, 0x14)(sub, 1);
+    }
+}
+} // namespace lift_004FB180
