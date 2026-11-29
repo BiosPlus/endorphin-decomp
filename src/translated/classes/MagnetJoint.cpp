@@ -149,3 +149,56 @@ void fn_0065A0D0(void* self) {
 }
 } // namespace lift_00658B00
 } // namespace lift_0065A0D0
+
+// [0x0065A590] MagnetJoint::vfunc_47 (225 bytes)
+namespace lift_0065A590 {
+// Original calls with cdecl-style stack arguments (callers pop via the single
+// `add esp, 0x20` in the prologue region) and thiscall for the ecx-based helpers.
+extern void* __cdecl ext_007D8700(void* arg0);
+extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1);
+extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg);
+extern void* __thiscall ext_0067B7F0(float* self);
+extern void __thiscall ext_0067E7B0(void* self, float eps);
+extern void __thiscall ext_0067E880(void* self);
+extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0);
+extern const double mem_00A9EC08;
+
+// @name MagnetJoint::vfunc_47
+// @class MagnetJoint
+// @summary Computes the cross product of arg0's vectors at +0x00 and +0x10, transforms it through helper calls into arg0+0x20, and, if self+0x78 is set, replaces arg0's 64-byte block with a helper-produced matrix.
+// @field MagnetJoint +0x6C void* field_0x6c
+// @field MagnetJoint +0x78 void* field_0x78
+void fn_0065A590(void* self, void* arg0) {
+    // Original is thiscall (self in ecx) with one stack argument and `ret 4`.
+    auto* b = static_cast<float*>(arg0);                                        // arg0 +0x00 vec3
+    auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);     // arg0 +0x10 vec3
+
+    void* obj = lift_field<void*>(self, 0x6C);
+    void* id = ext_007D8700(obj);                 // identity helper; result reused as object pointer
+    ext_007C93E0(id, 0, b, e);
+    ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);
+
+    // Cross product: t = b x e (values read after the helper calls, as in the original).
+    float t[3];
+    t[0] = b[1] * e[2] - b[2] * e[1];
+    t[1] = b[2] * e[0] - b[0] * e[2];
+    t[2] = b[0] * e[1] - b[1] * e[0];
+
+    float* v = static_cast<float*>(ext_0067B7F0(t));
+    b[8]  = v[0];   // arg0 +0x20
+    b[9]  = v[1];   // arg0 +0x24
+    b[10] = v[2];   // arg0 +0x28
+
+    float eps = static_cast<float>(mem_00A9EC08);
+    ext_0067E7B0(arg0, eps);
+
+    void* mat = lift_field<void*>(self, 0x78);
+    if (mat != nullptr) {
+        uint32_t work[17];                        // work[0..15]: 64-byte copy; work[16]: scratch out slot
+        std::memcpy(work, mat, 16 * sizeof(uint32_t));
+        ext_0067E880(work);
+        void* out = ext_004875A0(work, &work[16], arg0);
+        std::memcpy(arg0, out, 16 * sizeof(uint32_t));
+    }
+}
+} // namespace lift_0065A590
