@@ -5433,3 +5433,96 @@ extern uint32_t sub_006D9800(const char* name) {
     return 6;
 }
 } // namespace lift_006D9800
+
+// [0x006DC3C0]
+namespace lift_006DC3C0 {
+extern const char* __thiscall ext_006C9330(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::selectItemByName_006DC3C0
+// @class Unknown
+// @summary Searches an array of items by name, stores the matching index at +0xe8 and returns true, or resets +0xe8 and returns false.
+// @field Unknown +0xb8 int32_t itemCount
+// @field Unknown +0xc8 void** items
+// @field Unknown +0xe8 int32_t selectedIndex
+// @field Unknown +0xec void* field_0xec
+extern bool __thiscall fn_006DC3C0(void* self, const char* targetName) {
+    int32_t count = lift_field<int32_t>(self, 0xb8);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = lift_field<void**>(self, 0xc8);
+        const char* itemName = ext_006C9330(items[i]);
+        if (std::strcmp(itemName, targetName) == 0) {
+            lift_field<int32_t>(self, 0xe8) = i;
+            return true;
+        }
+    }
+
+    void* subobj = lift_field<void*>(self, 0xec);
+    ext_006E7410(subobj, 0, 0x00aa93d4);
+    lift_field<int32_t>(self, 0xe8) = 0;
+    return false;
+}
+} // namespace lift_006DC3C0
+
+// [0x006DEAB0]
+namespace lift_006DEAB0 {
+// @name Unknown::ClearAndRelease
+// @class Unknown
+// @summary Clears indexed items via vtable, resets embedded buffer at +0x20, and releases/unlinks owned objects at +0x38, +0x3c, +0x40.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x20 uint8_t embeddedBuffer
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3c void* field_0x3c
+// @field Unknown +0x40 void* field_0x40
+
+
+    uint32_t __thiscall ext_006DEEA0(void* self);
+    void __thiscall ext_006D2250(void* self);
+    void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
+    void __thiscall ext_006DECE0(void* self, int32_t value);
+
+void __thiscall fn_006DEAB0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using ItemActionFn = void(__thiscall*)(void*, int32_t);
+
+    uint32_t flag = ext_006DEEA0(self);
+    void** vtable = *reinterpret_cast<void***>(base);
+    int32_t count = reinterpret_cast<GetCountFn>(vtable[5])(self);
+    size_t slot = (flag == 0) ? 4 : 3;
+
+    for (int32_t i = count - 1; i >= 0; --i) {
+        void** cur_vtable = *reinterpret_cast<void***>(base);
+        reinterpret_cast<ItemActionFn>(cur_vtable[slot])(self, i);
+    }
+
+    ext_006D2250(base + 0x20);
+
+    void* obj38 = lift_field<void*>(base, 0x38);
+    if (obj38 != nullptr) {
+        ext_006DE130(obj38, 0);
+    }
+    lift_field<void*>(base, 0x38) = nullptr;
+
+    uint8_t* obj40 = lift_field<uint8_t*>(base, 0x40);
+    if (obj40 != nullptr) {
+        int32_t ref = --lift_field<int32_t>(obj40, 0x1c);
+        if (ref <= 0) {
+            ext_006DE130(lift_field<void*>(base, 0x40), 0);
+        }
+    }
+    lift_field<void*>(base, 0x40) = nullptr;
+
+    ext_006DECE0(self, static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    uint8_t* obj3c = lift_field<uint8_t*>(base, 0x3c);
+    if (obj3c != nullptr) {
+        int32_t ref = --lift_field<int32_t>(obj3c, 0x1c);
+        if (ref <= 0) {
+            ext_006DE130(lift_field<void*>(base, 0x3c), 0);
+        }
+    }
+    lift_field<void*>(base, 0x3c) = nullptr;
+}
+} // namespace lift_006DEAB0
