@@ -2820,3 +2820,77 @@ uintptr_t fn_00640840(void* self) {
     return result;
 }
 } // namespace lift_00640840
+
+// [0x00641A40] sub_00641A40 (203 bytes)
+namespace lift_00641A40 {
+// Known callee 0x00641760: ChainNode::DestroyChain (Recursively processes a singly linked chain of nodes: recurses on each node's child, destroys its std::string, and calls ext_006A5C5C on it until a node with the stop flag set is reached.)
+extern void __thiscall ext_00641760(void* self, void* node);
+// Callee 0x00641490 (sub_00641490): per-node erase step, called as (this, out, cursor, last).
+extern void __thiscall ext_00641490(void* self, void* out, uint32_t cursor, uint32_t last);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).) Takes a pointer to the cursor slot and advances it in place.
+extern void __thiscall ext_00673C20(void* self);
+// MSVCR80!_invalid_parameter_noinfo, called through its import slot.
+extern int mem_00925134;
+
+// @name _Tree::eraseRange
+// @class _Tree
+// @summary Erases the range [first, last) from a tree. If the range covers the whole tree (first == leftmost, last == head) it destroys all nodes from the root, resets the head to a self-linked empty state, and sets size to 0; otherwise it walks the cursor with ext_00673C20 and erases each node through ext_00641490. Writes the resulting (container, iterator) pair to out.
+// @field _Tree +0x04 uint32_t field_0x04
+// @field _Tree +0x08 uint32_t field_0x08
+// @field TreeNode +0x00 uint32_t field_0x00
+// @field TreeNode +0x04 uint32_t field_0x04
+// @field TreeNode +0x08 uint32_t field_0x08
+void fn_00641A40(void* self, uint32_t* out, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    const uint32_t self_u = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    auto as_ptr = [](uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    // First container check: arg2 must be non-null and equal to this.
+    if (arg2 == 0 || arg2 != self_u) {
+        invalid_parameter();
+    }
+
+    // Whole-tree fast path: arg3 must be the leftmost node and arg5 the head.
+    uint32_t head_u = lift_field<uint32_t>(self, 0x04);
+    if (arg3 == lift_field<uint32_t>(as_ptr(head_u), 0x00)) {
+        if (arg4 == 0 || arg4 != self_u) {
+            invalid_parameter();
+        }
+        head_u = lift_field<uint32_t>(self, 0x04);
+        if (arg5 == head_u) {
+            // Destroy everything under the root, then reset head to self-linked empty.
+            const uint32_t root_u = lift_field<uint32_t>(as_ptr(head_u), 0x04);
+            ext_00641760(self, as_ptr(root_u));
+
+            head_u = lift_field<uint32_t>(self, 0x04);
+            lift_field<uint32_t>(as_ptr(head_u), 0x04) = head_u;   // parent/root = head
+            lift_field<uint32_t>(self, 0x08) = 0;                  // size = 0
+            lift_field<uint32_t>(as_ptr(head_u), 0x00) = head_u;   // leftmost = head
+            lift_field<uint32_t>(as_ptr(head_u), 0x08) = head_u;   // rightmost = head
+            const uint32_t left_u = lift_field<uint32_t>(as_ptr(head_u), 0x00);
+
+            out[0] = self_u;
+            out[1] = left_u;
+            return;
+        }
+    }
+
+    // General path: walk the cursor from arg2 until it reaches arg5.
+    uint32_t cursor = arg2;
+    for (;;) {
+        if (cursor == 0 || cursor != arg4) {
+            invalid_parameter();
+        }
+        if (arg3 == arg5) {
+            out[0] = cursor;
+            out[1] = arg3;
+            return;
+        }
+        ext_00673C20(&cursor);
+        uint32_t scratch[2] = {0, 0};
+        ext_00641490(self, scratch, cursor, arg3);
+    }
+}
+} // namespace lift_00641A40
