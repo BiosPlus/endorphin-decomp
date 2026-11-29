@@ -4368,3 +4368,44 @@ void __thiscall sub_004A02D0(void* self, uint32_t arg1, void* arg2)
     }
 }
 } // namespace lift_004A02D0
+
+// [0x004A1450]
+namespace lift_004A1450 {
+// @name List::List_copy
+// @class List
+// @summary Copy constructor for doubly-linked list, allocating sentinel head and inserting range from other list.
+// @field List +0x04 void* head
+// @field List +0x08 uint32_t size
+
+
+extern uint32_t __cdecl ext_0049CF40();
+extern void __thiscall ext_0049AD20(void* self);
+extern void __thiscall ext_004A18F0(
+    void* self,
+    void* list_a,
+    uint32_t pos_node,
+    void* first_list,
+    uint32_t first_node,
+    void* last_list,
+    uint32_t last_node,
+    void* src_list);
+extern void __stdcall ext_006A6DD2(uint32_t a, uint32_t b);
+
+extern void* __thiscall fn_004A1450(void* self, void* other) {
+    uint32_t head = ext_0049CF40();
+    lift_field<uint32_t>(self, 0x4) = head;
+    lift_field<uint32_t>(self, 0x8) = 0;
+
+    try {
+        uint32_t other_head = lift_field<uint32_t>(other, 0x4);
+        uint32_t other_first = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(other_head));
+        uint32_t self_first = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(head));
+        ext_004A18F0(self, self, self_first, other, other_first, other, other_head, other);
+    } catch (...) {
+        ext_0049AD20(self);
+        ext_006A6DD2(0, 0);
+    }
+
+    return self;
+}
+} // namespace lift_004A1450
