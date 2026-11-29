@@ -3296,3 +3296,36 @@ void fn_005F4BF0(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005F4BF0
+
+// [0x005F4C70]
+namespace lift_005F4C70 {
+// @name Unknown::InsertNameIntoStaticSortedVector_005F4C70
+// @class Unknown
+// @summary Builds a temporary std::string from name, inserts it into the sorted vector at *(this+0x00) using the address of a key pointer returned by sub_005F3790 (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* m_pSortedVector
+
+// MSVCP80 std::string import slots (IAT entries holding function addresses).
+extern uint32_t mem_00924FE4;  // basic_string(const char*) ctor
+extern uint32_t mem_00924FF4;  // basic_string dtor
+
+void* ext_005F3790();
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+void __thiscall fn_005F4C70(void* self, const char* name) {
+    // Key pointer returned by sub_005F3790; its address is passed to the vector insert.
+    void* keyRef = ext_005F3790();
+
+    // Temporary std::string copy of name (opaque MSVC std::string storage, 0x1C bytes).
+    alignas(8) unsigned char key[0x1C] = {};
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(key, name);
+
+    void* sortedVec = lift_field<void*>(self, 0x00);
+
+    ext_00475960(sortedVec, key, &keyRef, true);
+
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(key);
+}
+} // namespace lift_005F4C70
