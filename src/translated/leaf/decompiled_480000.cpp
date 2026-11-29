@@ -4722,3 +4722,52 @@ void __thiscall fn_0048BC80(void* self, void* src, void* out, void* arg) {
     }
 }
 } // namespace lift_0048BC80
+
+// [0x00482100] sub_00482100 (238 bytes)
+namespace lift_00482100 {
+// Known callee 0x00480D90: sub_00480D90 (63B) — 5-arg helper, called as (first, last, pred, 0, 0) for the heap-fallback path.
+extern void ext_00480D90(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t zero0, uint32_t zero1);
+// Known callee 0x004817E0: sub_004817E0 (631B) — partitions [first, last) around a pivot and writes the two split pointers to out[0] and out[1].
+extern void ext_004817E0(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t pred);
+// Known callee 0x00481A60: sub_00481A60 (235B) — final insertion-sort pass over a small range.
+extern void ext_00481A60(uint32_t* first, uint32_t* last, uint32_t pred);
+// Known callee 0x00481C90: SortHeapRange (Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.)
+extern void ext_00481C90(uint32_t* first, uint32_t* last, uint32_t pred);
+
+// @name IntroSortRange
+// @summary Introsort over 4-byte elements in [first, last): quicksort-style partitioning recursing on the smaller side, falling back to heap sort when the depth budget is exhausted, and finishing small ranges with insertion sort.
+void fn_00482100(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    while (last - first > 32) {
+        if (depth <= 0) {
+            if (last - first > 1) {
+                ext_00480D90(first, last, pred, 0, 0);
+            }
+            ext_00481C90(first, last, pred);
+            return;
+        }
+
+        uint32_t* split[2] = {nullptr, nullptr};
+        ext_004817E0(split, first, last, pred);
+        uint32_t* a = split[0];
+        uint32_t* b = split[1];
+
+        // depth' = depth/2 + (depth/2)/2  (signed halving, as the original cdq/sar sequence)
+        int32_t half = depth / 2;
+        depth = half + half / 2;
+
+        ptrdiff_t leftCount = a - first;
+        ptrdiff_t rightCount = last - b;
+        if (leftCount < rightCount) {
+            fn_00482100(first, a, depth, pred);
+            first = b;
+        } else {
+            fn_00482100(b, last, depth, pred);
+            last = a;
+        }
+    }
+
+    if (last - first > 1) {
+        ext_00481A60(first, last, pred);
+    }
+}
+} // namespace lift_00482100
