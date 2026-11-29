@@ -941,3 +941,17 @@ int fn_00743480(const char* arg) {
 }
 } // namespace lift_00743480
 } // namespace lift_00743630
+
+// [0x00743C80] sub_00743C80 (38 bytes)
+namespace lift_00743C80 {
+extern uint32_t ext_0079EC50(uint32_t arg0, uint32_t arg1);
+
+// @name Unknown::storeLookupAndTestArg_00743C80
+// @class Unknown
+// @summary Stores ext_0079EC50(arg, 0xAAB92C) into this+0xB8 and returns whether arg was non-zero.
+// @field Unknown +0xB8 uint32_t field_0xB8
+bool fn_00743C80(void* self, uint32_t arg) {
+    lift_field<uint32_t>(self, 0xB8) = ext_0079EC50(arg, 0x00AAB92Cu);
+    return arg != 0;
+}
+} // namespace lift_00743C80
