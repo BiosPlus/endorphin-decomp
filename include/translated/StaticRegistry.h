@@ -8,8 +8,8 @@
 // Recovered field layout for StaticRegistry:
 namespace lifted_layout {
 struct StaticRegistry_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x005F1FC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x005F1FC0, 0x0068EBE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    lookupTable  (evidence: 0x004C98C0, 0x0051D940, 0x0060DE00, 0x0060FF90, 0x00610630) // CONFLICT: multiple definitions at +0x4
-    // +0x14  void*                    field_0x14  (evidence: 0x005F1FC0)
+    // +0x14  void*                    field_0x14  (evidence: 0x005F1FC0, 0x0068EBE0)
 };
 } // namespace lifted_layout

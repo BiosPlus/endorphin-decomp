@@ -4024,3 +4024,68 @@ void fn_0068A0A0(void* self, const void* value) {
     ext_00689B90(iter_out, self, lift_ptr(end), value);
 }
 } // namespace lift_0068A0A0
+
+// [0x0068EBE0] sub_0068EBE0 (237 bytes)
+namespace lift_0068EBE0 {
+// Callees (cdecl unless marked __thiscall; __thiscall is a no-op on non-MSVC builds).
+// 0x0041CDA0: ExprParser::GetTypeNameInto (copies type_info name into dst, returns dst)
+extern void* ext_0041CDA0(void* dst);
+// 0x0041E540: sub_0041E540 (singleton accessor; returns object pointer)
+extern void* ext_0041E540();
+// 0x0043A910: thiscall helper, (self, str, tmp, flag)
+extern void __thiscall ext_0043A910(void* self, const void* str_arg, const void* tmp_arg, uint8_t flag);
+// 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0
+extern bool __thiscall ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+// 0x0066AD10: forwardMakeBoolString clone; fills out_str from the literal at arg.
+extern void* ext_0066AD10(void* out_str, uint32_t literal);
+// 0x006790C0: thiscall helper on the string-producing result.
+extern void __thiscall ext_006790C0(void* self);
+// 0x006798D0: cdecl helper (name_str, tmp_str) -> result object.
+extern void* ext_006798D0(void* name_str, const void* tmp_str);
+
+// MSVCP80 std::string thunks, stored in the IAT/.rdata slots.
+extern uint32_t mem_00924FDC; // std::string::operator=(const string&)
+extern uint32_t mem_00924FF4; // std::string::~string()
+
+using StringAssignFn = void* (__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+static inline void string_assign(void* dst, const void* src) {
+    reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+static inline void string_dtor(void* s) {
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// @name StaticRegistry::registerTypeNameEntry
+// @summary Builds a string from a literal, optionally assigns it into the by-value string argument when that argument's capacity field is zero, optionally builds a type-name entry when flag is set, then inserts the result into two sub-containers of the singleton returned by sub_0041E540.
+// @field std::string +0x14 uint32_t field_0x14
+// @field StaticRegistry +0x04 void* field_0x04
+// @field StaticRegistry +0x14 void* field_0x14
+void fn_0068EBE0(void* arg0, uint8_t flag) {
+    alignas(4) uint8_t tmp[0x1C];
+    alignas(4) uint8_t name[0x1C];
+
+    ext_0066AD10(tmp, 0x00AA3000u);
+
+    if (lift_field<uint32_t>(arg0, 0x14) == 0) {
+        string_assign(arg0, tmp);
+    }
+
+    if (flag != 0) {
+        void* name_ptr = ext_0041CDA0(name);
+        void* result = ext_006798D0(name_ptr, tmp);
+        ext_006790C0(result);
+        string_dtor(name);
+    }
+
+    void* obj = ext_0041E540();
+    uint32_t code = 0x0068E350u;
+    ext_004C34B0(static_cast<uint8_t*>(obj) + 0x04, arg0, &code, 1);
+    ext_0043A910(static_cast<uint8_t*>(obj) + 0x14, arg0, tmp, 1);
+
+    string_dtor(tmp);
+    string_dtor(arg0);
+}
+} // namespace lift_0068EBE0
