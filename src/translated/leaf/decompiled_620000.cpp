@@ -4935,3 +4935,36 @@ extern void* __fastcall fn_006275A0(void* self) {
     return reinterpret_cast<uint8_t*>(self) + 0x78;
 }
 } // namespace lift_006275A0
+
+// [0x006290E0] sub_006290E0 (140 bytes)
+namespace lift_006290E0 {
+extern void* __thiscall ext_00474F00(void* self, void* out, const char* s);
+extern uint32_t __thiscall ext_00476360(void* self, void* in);
+extern void __thiscall ext_00662610(void* self, void* out, const char* s);
+extern void* mem_00924FD4;
+extern void* mem_00924FF4;
+
+// @name Unknown::buildKeyStringAndStore_006290E0
+// @class Unknown
+// @summary Builds a temporary string from a literal (overwritten from the argument string when non-null), derives a DWORD from it, stores it through the out pointer and destroys the temporary.
+// @field Unknown +0x08 unknown field_0x08
+// @field Unknown +0x18 unknown field_0x18
+void* __thiscall fn_006290E0(void* self, void* out, const char* s) {
+    using ThisFn1 = void(__thiscall*)(void*);
+    alignas(8) unsigned char tmp[32]; // MSVC std::string temporary (opaque)
+
+    ext_00662610(self, tmp, reinterpret_cast<const char*>(uintptr_t{0x00A98308}));
+
+    if (s != nullptr) {
+        void* ref = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, tmp, s);
+        // Original asm: operator= called via IAT slot with ecx = returned reference.
+        (*reinterpret_cast<ThisFn1*>(&mem_00924FD4))(ref);
+    }
+
+    uint32_t result = ext_00476360(static_cast<unsigned char*>(self) + 0x08, tmp);
+    *static_cast<uint32_t*>(out) = result;
+
+    (*reinterpret_cast<ThisFn1*>(&mem_00924FF4))(tmp);
+    return out;
+}
+} // namespace lift_006290E0
