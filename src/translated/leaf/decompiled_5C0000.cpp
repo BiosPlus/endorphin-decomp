@@ -2618,3 +2618,34 @@ void fn_005C2510(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005C2510
+
+// [0x005C2590] sub_005C2590 (114 bytes)
+namespace lift_005C2590 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x005B8540: getOrInitStaticObjectSEH_005B8540 (Lazily initializes the static object at mem_00B43CEC once (guarded by bit 0 of mem_00B43CF0) inside an SEH-protected region and returns its address.)
+extern void ext_005B8540();
+// MSVCP80 std::string constructor / destructor IAT slots (thiscall)
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertNamedEntry_005C2590
+// @class Unknown
+// @summary Builds a std::string from the C string a1 and inserts it into the vector held at this->+0x00 using the static object returned by ext_005B8540 as the key; throws on duplicate when the internal flag is set.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C2590(void* self, const char* a1) {
+    // Key pointer returned by the lazily-initialized static object.
+    void* key = (*reinterpret_cast<void* (**)()>(&ext_005B8540))();
+
+    // Temporary MSVC 2005 std::string (28 bytes) constructed from a1.
+    alignas(8) unsigned char str[0x1C];
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(str, a1);
+
+    // Insert into the vector owned by *self; key is passed by address.
+    (*reinterpret_cast<bool (**)(void*, void*, const void*, bool)>(&ext_00475960))(
+        *static_cast<void**>(self), str, &key, true);
+
+    // Destroy the temporary string.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(str);
+}
+} // namespace lift_005C2590
