@@ -2940,3 +2940,89 @@ void* fn_00588BC0(void* a1) {
     return nullptr;
 }
 } // namespace lift_00588BC0
+
+// [0x00589690] sub_00589690 (244 bytes)
+namespace lift_00589690 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void ext_0066AD10(void* out_str, const void* arg);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern int32_t ext_00584C30(int32_t a1);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (One-time guarded initializer for the static instance at 0x00B3EBA4; returns its address.)
+extern void* ext_00589130();
+// Known callee 0x005886F0: Vector::InsertUniqueName (Inserts a copy of a std::string into the sorted vector if not already present; returns true when inserted. If not inserted and throwOnDup is set, throws an exception built from the name and a static string.)
+extern bool ext_005886F0(void* self, const void* name, void* out_flag, bool throwOnDup);
+extern void ext_0043A910(void* self, const void* a, const void* b, bool c);
+// IAT slots (MSVCP80 std::string members, called thiscall through the slot)
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+using StringEmptyFn  = bool (*)(void* self);
+using StringAssignFn = void* (*)(void* self, const void* rhs);
+using StringDtorFn   = void (*)(void* self);
+
+namespace {
+
+// MSVC 2005 std::string is opaque here: only its size is used.
+struct TempString {
+    alignas(8) uint8_t raw[0x18];
+};
+
+inline const void* va(uint32_t v) {
+    return reinterpret_cast<const void*>(static_cast<uintptr_t>(v));
+}
+
+inline bool string_empty(void* s) {
+    return (*reinterpret_cast<StringEmptyFn*>(&mem_00924FEC))(s);
+}
+
+inline void string_assign(void* dst, const void* src) {
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(dst, src);
+}
+
+inline void string_dtor(void* s) {
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(s);
+}
+
+}  // namespace
+
+// @name RegisterTypeName_00589690
+// @summary Builds a type-name string via the SEH-guarded helper, then inserts it into two containers of the static instance.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_00589690() {
+    // SEH frame setup/teardown and trylevel bookkeeping are compiler artifacts, not lifted.
+
+    TempString outStr{};    // frame +0x00 : filled by fn_0066AD10
+    TempString nameStr{};   // frame +0x1c : type-name string (only on the flag path)
+    TempString copyStr{};   // frame +0x48 : copy of outStr used by the inserts
+    uint32_t   slot64 = 0;  // frame +0x64 : byte checked before the name path; see notes
+
+    ext_0066AD10(outStr.raw, va(0x00A2FC50));
+
+    if (string_empty(copyStr.raw)) {
+        string_assign(copyStr.raw, outStr.raw);
+    }
+
+    if (*reinterpret_cast<uint8_t*>(&slot64) != 0) {
+        int32_t r = ext_00584C30(static_cast<int32_t>(reinterpret_cast<uintptr_t>(nameStr.raw)));
+        void* p = ext_006798D0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(r))), outStr.raw);
+        ext_006790C0(p);
+        string_dtor(nameStr.raw);
+    }
+
+    void* inst = ext_00589130();
+    auto* base = static_cast<uint8_t*>(inst);
+
+    // Writes the funclet pointer into the slot that is passed as the out flag.
+    *reinterpret_cast<uint32_t*>(&slot64) = 0x00588A70u;
+    ext_005886F0(base + 0x04, copyStr.raw, &slot64, true);
+
+    ext_0043A910(base + 0x14, copyStr.raw, outStr.raw, true);
+
+    string_dtor(outStr.raw);
+    string_dtor(copyStr.raw);
+}
+} // namespace lift_00589690
