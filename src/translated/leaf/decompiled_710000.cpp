@@ -4221,3 +4221,72 @@ extern void* __thiscall fn_00716070(void* self, void* out) {
     return out;
 }
 } // namespace lift_00716070
+
+// [0x0071A970]
+namespace lift_0071A970 {
+// @name sub_0071A970_dtor
+// @summary Destructor that resets vtable, invokes virtual method at +0x4 on member at +0xc, destroys subobjects, and calls base destructor.
+// @field Self +0x0 void* vtable
+// @field Self +0xc void* field_0xc
+
+extern uint8_t mem_00996604[];
+extern void ext_006D80A0(void);
+extern void ext_006B9D70(void);
+extern void __fastcall ext_0077FA20(void* self);
+
+extern void __fastcall fn_0071A970(void* self) {
+    lift_field<void*>(self, 0x0) = mem_00996604;
+
+    void* obj = lift_field<void*>(self, 0xc);
+    void** vtable = lift_field<void**>(obj, 0x0);
+    using vfn_t = void(__thiscall*)(void*, int32_t);
+    reinterpret_cast<vfn_t>(vtable[1])(obj, 0);
+
+    (void)(reinterpret_cast<uint8_t*>(self) + 0xf0);
+    ext_006D80A0();
+
+    (void)(reinterpret_cast<uint8_t*>(self) + 0x9c);
+    ext_006B9D70();
+
+    (void)(reinterpret_cast<uint8_t*>(self) + 0x50);
+    ext_006B9D70();
+
+    (void)(reinterpret_cast<uint8_t*>(self) + 0x30);
+    ext_006D80A0();
+
+    (void)(reinterpret_cast<uint8_t*>(self) + 0x10);
+    ext_006D80A0();
+
+    ext_0077FA20(self);
+}
+} // namespace lift_0071A970
+
+// [0x0071C110]
+namespace lift_0071C110 {
+extern double __thiscall ext_0071C250(void* self, double arg0, double arg1, double angleDeg);
+extern const double mem_0092A270;
+extern const double mem_00996638;
+
+// @name Unknown::SetClampedAngleScaledRatio
+// @class Unknown
+// @summary Clamps angle to [1, 179], computes scaled half-angle ratio, and stores it at field_0x0C+0x2F8.
+// @field Unknown +0x0C void* field_0x0C
+extern void __thiscall fn_0071C110(void* self, double angleDeg) {
+    double clamped;
+    if (angleDeg < mem_0092A270) {
+        clamped = 1.0;
+    } else if (angleDeg > mem_00996638) {
+        clamped = 179.0;
+    } else {
+        clamped = angleDeg;
+    }
+
+    void* inner = lift_field<void*>(self, 0x0C);
+    double arg0 = lift_field<double>(inner, 0xB90);
+    double arg1 = lift_field<double>(inner, 0xC18);
+    double result = ext_0071C250(self, arg0, arg1, clamped);
+
+    void* innerOut = lift_field<void*>(self, 0x0C);
+    lift_field<double>(innerOut, 0x2F8) = result;
+}
+} // namespace lift_0071C110
