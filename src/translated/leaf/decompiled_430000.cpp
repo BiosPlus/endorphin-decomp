@@ -6276,3 +6276,29 @@ void fn_0043BF00(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
     }
 }
 } // namespace lift_0043BF00
+
+// [0x00436C60]
+namespace lift_00436C60 {
+// @name sub_00436C60
+// @summary Calls sub_00436070, calls sub_00465B40 twice, invokes vtable slot 0x8c on the first object, then tail-dispatches vtable slot 0x54 on the second object.
+// @class (none)
+
+extern void ext_00436070(void);
+extern void* ext_00465B40(void);
+
+extern void* fn_00436C60(void) {
+    ext_00436070();
+
+    // First object: call vtable[0x8c] (thiscall, this = obj)
+    void* objA = ext_00465B40();
+    void** vtA = *reinterpret_cast<void***>(objA);
+    using MethodA = void* (*)(void*);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+
+    // Second object: tail-dispatch vtable[0x54] (this = obj)
+    void* objB = ext_00465B40();
+    void** vtB = *reinterpret_cast<void***>(objB);
+    using MethodB = void* (*)(void*);
+    return reinterpret_cast<MethodB>(vtB[0x54 / sizeof(void*)])(objB);
+}
+} // namespace lift_00436C60
