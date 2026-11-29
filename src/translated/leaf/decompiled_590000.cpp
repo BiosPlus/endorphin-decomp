@@ -2709,3 +2709,84 @@ void* fn_0059E340() {
     return &mem_00B4145C;
 }
 } // namespace lift_0059E340
+
+// [0x00599210] sub_00599210 (203 bytes)
+namespace lift_00599210 {
+// Known callee 0x00595AF0: TreeIterator::advanceToSuccessor (in-place ++ on iterator {container,node}; self = &iter)
+extern void ext_00595AF0(void* iter);
+// Known callee 0x005978F0: sub_005978F0 (destroys the subtree rooted at node; self = tree)
+extern void ext_005978F0(void* self, void* node);
+// Callee 0x00597980: sub_00597980 (erases the single node at iterator {container,node}; writes result to out)
+extern void ext_00597980(void* self, void* out, void* container, void* node);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+// @name _Tree::eraseRange
+// @class _Tree
+// @summary Erases the iterator range [first,last) from a red-black tree; a full-range erase clears the tree. Writes the resulting iterator pair through the hidden return pointer.
+// @field _Tree +0x04 void* head
+// @field _Tree +0x08 uint32_t size
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeIter +0x00 void* container
+// @field TreeIter +0x04 void* node
+// Signature (thiscall, hidden return pointer + 4 iterator fields on the stack; ret 0x14):
+//   out = return pointer, self = tree (ecx), first = {firstCont, firstNode}, last = {lastCont, lastNode}
+void fn_00599210(void* self, void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode) {
+    auto invalidParameterNoinfo = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    void* head = lift_field<void*>(self, 0x04);
+
+    if (firstCont == nullptr || firstCont != self) {
+        invalidParameterNoinfo();
+    }
+    void* begin = lift_field<void*>(head, 0x00);
+
+    if (firstNode == begin) {
+        if (lastCont == nullptr || lastCont != self) {
+            invalidParameterNoinfo();
+        }
+        if (lastNode == head) {
+            // Full-range erase: destroy the whole tree and reset the head sentinel.
+            void* root = lift_field<void*>(head, 0x04);
+            ext_005978F0(self, root);
+            lift_field<void*>(head, 0x04) = head;
+            lift_field<uint32_t>(self, 0x08) = 0;
+            lift_field<void*>(head, 0x00) = head;
+            lift_field<void*>(head, 0x08) = head;
+            void* newBegin = lift_field<void*>(head, 0x00);
+            lift_field<void*>(out, 0x00) = self;
+            lift_field<void*>(out, 0x04) = newBegin;
+            return;
+        }
+    }
+
+    // General range: walk [first,last), erasing each node after advancing past it.
+    // Loop invariant: the iterator at {firstCont,firstNode} is the live cursor.
+    struct Iter {
+        void* container;
+        void* node;
+    } cursor{firstCont, firstNode};
+    Iter endIt{lastCont, lastNode};
+
+    for (;;) {
+        if (cursor.container == nullptr || cursor.container != endIt.container) {
+            invalidParameterNoinfo();
+        }
+        if (cursor.node == endIt.node) {
+            break;
+        }
+        void* oldNode = cursor.node;
+        void* oldCont = cursor.container;
+        ext_00595AF0(&cursor);
+        void* tmp[1] = {nullptr};
+        ext_00597980(self, tmp, oldCont, oldNode);
+    }
+
+    lift_field<void*>(out, 0x00) = cursor.container;
+    lift_field<void*>(out, 0x04) = cursor.node;
+}
+} // namespace lift_00599210
