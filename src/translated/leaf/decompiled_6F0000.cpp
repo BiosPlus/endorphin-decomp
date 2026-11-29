@@ -3856,3 +3856,20 @@ void fn_006FB670(void* self, uint32_t arg1, uint32_t arg2) {
     ext_006FB5A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), arg1, arg2);
 }
 } // namespace lift_006FB670
+
+// [0x006FB650] sub_006FB650 (32 bytes)
+namespace lift_006FB650 {
+// Known callee 0x006FB5A0: sub_006FB5A0 (Auto-lifted identical-shape clone of 0x006E5EC0 (fn_006E5EC0).)
+// Cdecl-style three-argument callee: (a, b, c).
+extern void ext_006FB5A0(uint32_t a, uint32_t b, uint32_t c);
+
+// @name fn_006FB650
+// @summary Forwards two stack arguments to ext_006FB5A0 as (arg1, incoming ECX, arg2); the original is stdcall with ret 8.
+// The original reads the incoming ECX register and passes it as the middle argument.
+// ecx_in carries that value and must be supplied by the caller. Stack cleanup of the two
+// stack arguments (ret 8) is the caller's responsibility in this C++ form.
+uint32_t fn_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in) {
+    ext_006FB5A0(a1, ecx_in, a2);
+    return 0;
+}
+} // namespace lift_006FB650
