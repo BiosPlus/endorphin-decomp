@@ -251,6 +251,7 @@ struct Unknown_Fields {
     // +0x4   void*                    child_a  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    container  (evidence: 0x00524A60) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  count  (evidence: 0x006BB540, 0x006E8BF0, 0x007159B0, 0x0077F4E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    cursor  (evidence: 0x005943D0, 0x00667030, 0x00673C20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer to subobject, dereferenced)  (evidence: 0x00661A40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (link -> flags dword)  (evidence: 0x00810200) // CONFLICT: multiple definitions at +0x4
@@ -413,6 +414,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t field_0x08      (end)  (evidence: 0x0051DE50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08         (end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD vtable1 (set to 0x00951F3C, then 0x0095200C)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t field_0x08 (inner container end pointer; count = (end - begin) / 4)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (child pointer table base; element i at +0x08 + 60*i)  (evidence: 0x00540D00) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08[] (Vector sub-object, passed as this to Vector_destroyAndReset)  (evidence: 0x004B5610) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 arg  (evidence: 0x004F0A90) // CONFLICT: multiple definitions at +0x8
@@ -618,6 +620,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t field_0x0C (vector capacity-end pointer)  (evidence: 0x0041A920) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t* field_0x0C (self capacity end pointer)  (evidence: 0x0065DAD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0C (sub-object pointer)  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0c (inner container pointer)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 rangeFirst  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0c (address taken only; no type information recovered)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  rectRight  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0xC

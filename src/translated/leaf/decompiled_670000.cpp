@@ -4843,3 +4843,41 @@ DWORD __thiscall fn_00678E10(void* self, const void* arg1, const void* arg2, con
     return *static_cast<const DWORD*>(found);
 }
 } // namespace lift_00678E10
+
+// [0x0067B280] sub_0067B280 (90 bytes)
+namespace lift_0067B280 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+// Win32 import slot 0x00924264 holds the address of KERNEL32!CreateEventA.
+extern uint32_t mem_00924264;
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+
+// @name Unknown::createEventAndPushHandle_0067B280
+// @class Unknown
+// @summary Creates a Win32 event (manualReset = arg byte); on failure returns -1. Otherwise pushes the handle into the inner container at self+0x0C via ext_0041A920 and returns the element count (0 if the container was empty/unallocated).
+// @field Unknown +0x0C void* field_0x0c (inner container pointer)
+// @field Unknown +0x04 uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)
+// @field Unknown +0x08 uint32_t field_0x08 (inner container end pointer; count = (end - begin) / 4)
+uint32_t __thiscall fn_0067B280(void* self, uint8_t manualReset) {
+    using CreateEventAFn = void*(__stdcall*)(void* lpAttributes, int bManualReset, int bInitialState, const char* lpName);
+    auto createEventA = reinterpret_cast<CreateEventAFn>(static_cast<uintptr_t>(mem_00924264));
+
+    void* handle = createEventA(nullptr, manualReset, 0, nullptr);
+    if (handle == nullptr) {
+        return 0xFFFFFFFFu;
+    }
+
+    void* inner = lift_field<void*>(self, 0x0C);
+    uint32_t begin = lift_field<uint32_t>(inner, 0x04);
+
+    if (begin == 0) {
+        ext_0041A920(inner, &handle);
+        return 0;
+    }
+
+    uint32_t end = lift_field<uint32_t>(inner, 0x08);
+    // Count is captured before the push, matching the original (esi held it across the call).
+    uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+    ext_0041A920(inner, &handle);
+    return count;
+}
+} // namespace lift_0067B280
