@@ -6737,3 +6737,56 @@ void* fn_00668090(void* self, const void* name, const void* treeSrc) {
     return self;
 }
 } // namespace lift_00668090
+
+// [0x006609B0]
+namespace lift_006609B0 {
+// @name Unknown::ctor_006609B0
+// @class Unknown
+// @summary Constructor that initializes vtable, field_0x4, copies field_0x8 from the last element of global vector mem_00B5907C if non-empty, and appends this to mem_00B5907C.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x4
+// @field Unknown +0x08 uint32_t field_0x8
+
+
+extern uint32_t mem_00987730;
+extern uint32_t mem_00B5907C;
+extern uint32_t mem_00B59080;
+extern uint32_t mem_00B59084;
+extern uint32_t mem_00925134;
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+
+void* __thiscall fn_006609B0(void* self, uint32_t arg1) {
+    lift_field<uint32_t>(self, 0x00) = (uint32_t)(uintptr_t)&mem_00987730;
+    lift_field<uint32_t>(self, 0x04) = arg1;
+    lift_field<uint32_t>(self, 0x08) = 0;
+
+    uint32_t first = mem_00B59080;
+    if (first != 0) {
+        uint32_t last = mem_00B59084;
+        if (((int32_t)(last - first) >> 2) != 0) {
+            auto invalid_param = (void(__cdecl*)())(uintptr_t)mem_00925134;
+            uint32_t esi = last;
+            if (first > last) {
+                invalid_param();
+                last = mem_00B59084;
+                first = mem_00B59080;
+            }
+            uint32_t elem_ptr = esi - 4;
+            if (elem_ptr > last || elem_ptr < first) {
+                invalid_param();
+            }
+            esi -= 4;
+            if (esi >= mem_00B59084) {
+                invalid_param();
+            }
+            uint32_t prev_obj = *(uint32_t*)(uintptr_t)esi;
+            lift_field<uint32_t>(self, 0x08) = lift_field<uint32_t>((void*)(uintptr_t)prev_obj, 0x08);
+        }
+    }
+
+    uint32_t self_val = (uint32_t)(uintptr_t)self;
+    ext_0041A920(&mem_00B5907C, (uint32_t)(uintptr_t)&self_val);
+    return self;
+}
+} // namespace lift_006609B0
