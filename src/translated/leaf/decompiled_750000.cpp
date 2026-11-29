@@ -366,3 +366,20 @@ bool __thiscall fn_0075B310(void* self, void* arg)
 }
 } // namespace lift_00738C70
 } // namespace lift_0075B310
+
+// [0x00757150] sub_00757150 (48 bytes)
+namespace lift_00757150 {
+extern void ext_007573E0(void* arg);
+extern void ext_00757180(void* self, void* arg);
+// Known callee 0x00757520: Unknown::refreshSubobjectIfValid_00757520 (Gets a value from arg via fn_006BC7D0, validates it via fn_006E8810; if positive, runs five update calls on the subobject at this+0xAC+4 (plus fn_00757590 with arg).)
+extern void ext_00757520(void* self, void* arg);
+
+// @name Unknown::runSubobjectUpdates_00757150
+// @class Unknown
+// @summary Forwards one stack argument to a free helper (0x007573E0) and to two thiscall helpers (0x00757180, 0x00757520) on the same this pointer.
+void fn_00757150(void* self, void* arg) {
+    ext_007573E0(arg);
+    ext_00757180(self, arg);
+    ext_00757520(self, arg);
+}
+} // namespace lift_00757150
