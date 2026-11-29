@@ -3721,3 +3721,43 @@ void* sub_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5)
     return result;
 }
 } // namespace lift_005275A0
+
+// [0x00521FD0] sub_00521FD0 (32 bytes)
+namespace lift_00521FD0 {
+// Known callee 0x00521ED0: sub_00521ED0 (Auto-lifted identical-shape clone of 0x005F22C0 (insertTypeNameIfNotEmpty_005F22C0).)
+extern void ext_00521ED0();
+// .rdata IAT slot holding MSVCP80 std::basic_string<char>::basic_string(const char*) (thiscall)
+extern int mem_00924FE4;
+// .rdata C string literal passed to the string constructor
+extern int mem_00928B5D;
+
+// Metadata-only references: listed in CALLEES / RDATA_CONSTANTS but not called or read in the disasm.
+// Declared, and referenced only by address below (no runtime effect).
+extern void ext_00521C50();
+extern void ext_00521FF0();
+extern int mem_00952780;
+
+// @name ConstructLiteralStringAndCall_00521FD0
+// @summary Builds a local std::string from a .rdata literal on the stack, saves its frame address in the frame slot at +0x20, then calls sub_00521ED0 (no arguments).
+void fn_00521FD0() {
+    // push ecx; push 0; sub esp,0x1c  => 0x24-byte frame; the std::string lives at frame+0
+    alignas(8) unsigned char frame[0x24];
+
+    // Metadata-only references (see note above); address-of only, no call or read.
+    (void)&ext_00521C50;
+    (void)&ext_00521FF0;
+    (void)&mem_00952780;
+
+    // mov [esp+0x20], esp  (saves frame address into the frame slot at +0x20)
+    *reinterpret_cast<uint32_t*>(frame + 0x20) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame));
+
+    // push 0x928b5d; call dword ptr [0x924fe4]  (thiscall: this = frame, arg = literal)
+    using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+    StringCtorFn string_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    string_ctor(static_cast<void*>(frame), reinterpret_cast<const char*>(&mem_00928B5D));
+
+    // call 0x521ed0
+    ext_00521ED0();
+}
+} // namespace lift_00521FD0
