@@ -4801,3 +4801,29 @@ void* fn_00482990(void* self, const void* src) {
 }
 } // namespace lift_00466B30
 } // namespace lift_00482990
+
+// [0x0048C920] sub_0048C920 (59 bytes)
+namespace lift_0048C920 {
+extern void __thiscall ext_0048C8A0(void* self, void* src);
+
+// @name copyBackward68ByteRange_0048C920
+// @summary Copy-backward over 0x68-byte elements: copies the leading DWORD of each element from [begin,end) to the range ending at dst, then calls ext_0048C8A0 on the +4 sub-object; returns the new output cursor.
+void* fn_0048C920(void* begin, void* end, void* dst) {
+    auto first = static_cast<uint8_t*>(begin);
+    auto last = static_cast<uint8_t*>(end);
+    auto out = static_cast<uint8_t*>(dst);
+
+    if (first == last) {
+        return dst;
+    }
+
+    do {
+        last -= 0x68;
+        out -= 0x68;
+        *reinterpret_cast<uint32_t*>(out) = *reinterpret_cast<const uint32_t*>(last);
+        ext_0048C8A0(out + 4, last + 4);
+    } while (last != first);
+
+    return out;
+}
+} // namespace lift_0048C920
