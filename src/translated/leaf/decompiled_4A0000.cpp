@@ -3342,3 +3342,59 @@ void* fn_004A90B0(void* self, const void* keySrc, const void* msgSrc) {
     return static_cast<unsigned char*>(second) + 0x28;
 }
 } // namespace lift_004A90B0
+
+// [0x004AE040] sub_004AE040 (195 bytes)
+namespace lift_004AE040 {
+extern void ext_004AE040(void* self, void* node);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// IAT slot 0x00924FF4: MSVCP80 basic_string<char>::~basic_string (thiscall).
+extern int mem_00924FF4;
+
+// @name eraseTreeSubtree_004AE040
+// @class TreeNode
+// @summary Recursively erases a tree node: recurses into the child at +0x08, destroys the
+//          vector<string> at +0x2c..+0x34 and the string at +0x0c, frees the node, then
+//          iterates to the sibling at +0x00 while its is-nil flag at +0x39 is clear.
+// @field TreeNode +0x00 void* field_0x00
+// @field TreeNode +0x08 void* field_0x08
+// @field TreeNode +0x0c char field_0x0c
+// @field TreeNode +0x2c char* field_0x2c
+// @field TreeNode +0x30 char* field_0x30
+// @field TreeNode +0x34 char* field_0x34
+// @field TreeNode +0x39 uint8_t field_0x39
+void __thiscall fn_004AE040(void* self, void* node) {
+    uint8_t* cur = static_cast<uint8_t*>(node);
+    if (lift_field<uint8_t>(cur, 0x39) != 0) {
+        return;
+    }
+    for (;;) {
+        ext_004AE040(self, lift_field<void*>(cur, 0x08));
+
+        uint8_t* next = static_cast<uint8_t*>(lift_field<void*>(cur, 0x00));
+
+        uint8_t* begin = lift_field<uint8_t*>(cur, 0x2c);
+        uint8_t* end = lift_field<uint8_t*>(cur, 0x30);
+        if (begin != nullptr) {
+            auto strDtor = *reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4);
+            for (uint8_t* e = begin; e != end; e += 0x1c) {
+                strDtor(e);
+            }
+            ext_006A5C5C(begin);
+        }
+        lift_field<uint8_t*>(cur, 0x2c) = nullptr;
+        lift_field<uint8_t*>(cur, 0x30) = nullptr;
+        lift_field<uint8_t*>(cur, 0x34) = nullptr;
+
+        auto strDtor = *reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4);
+        strDtor(cur + 0x0c);
+
+        ext_006A5C5C(cur);
+
+        if (lift_field<uint8_t>(next, 0x39) != 0) {
+            return;
+        }
+        cur = next;
+    }
+}
+} // namespace lift_004AE040
