@@ -861,3 +861,16 @@ bool fn_007F1530()
     return true;
 }
 } // namespace lift_007F1530
+
+// [0x007FA050] sub_007FA050 (158 bytes)
+namespace lift_007FA050 {
+// @name dotProductFloat_007FA050
+// @summary Returns the single-precision dot product of two float arrays of length n (sum of a[i]*b[i], accumulated in order; 0 when n <= 0).
+float fn_007FA050(int32_t n, const float* a, const float* b) {
+    float sum = 0.0f;
+    for (int32_t i = 0; i < n; ++i) {
+        sum += a[i] * b[i];
+    }
+    return sum;
+}
+} // namespace lift_007FA050
