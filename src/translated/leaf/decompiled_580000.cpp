@@ -2607,3 +2607,85 @@ DWORD* fn_00589FF0(void* self, DWORD* out, const char* a2) {
     return out;
 }
 } // namespace lift_00589FF0
+
+// [0x00589490] sub_00589490 (244 bytes)
+namespace lift_00589490 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// Called as ext_0066AD10(out_string, 0x00A30158): the second argument is a literal pointer.
+extern void* ext_0066AD10(void* out_str, const void* arg);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00584C30(void* a1);
+// sub_006798D0 (91B): called with (a1, string) and returns the object passed as this to ext_006790C0.
+extern void* ext_006798D0(void* a, void* b);
+// sub_006790C0 (122B): called on the object returned by ext_006798D0 (thiscall).
+extern void ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (One-time guarded initializer for the static instance at 0x00B3EBA4; returns its address.)
+extern void* ext_00589130();
+// Known callee 0x005886F0: Vector::InsertUniqueName. The asm pushes three stack arguments (name, pointer to a function-address slot, 1) in addition to ECX = self.
+extern bool ext_005886F0(void* self, void* name, void* fnSlot, bool throwOnDup);
+// sub_0043A910 (245B): thiscall with ECX = self and three stack arguments (string, string, 1).
+extern void ext_0043A910(void* self, void* a, void* b, bool flag);
+// IAT slots (MSVCP80 std::string members). Read through the slot address, not by name.
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+// RDATA entry listed in the metadata; not referenced by this disassembly.
+extern int mem_00924FE8;
+
+// @name registerTypeNameEntry_00589490
+// @class Unknown
+// @summary Builds a string, assigns it when empty, optionally applies the type_info name, then inserts into the static instance's vectors.
+// @field Unknown +0x04 void* field_0x04 (receiver of InsertUniqueName; first subobject of the static instance)
+// @field Unknown +0x14 void* field_0x14 (receiver of sub_0043A910; second subobject of the static instance)
+void fn_00589490() {
+    // Stack frame of the original function (offsets from the frame base):
+    //   +0x00 std::string sa      filled by ext_0066AD10
+    //   +0x1C std::string sd      built only on the flag path
+    //   +0x40 unwind state        SEH bookkeeping; not needed in portable C++
+    //   +0x48 std::string sb      assigned from sa when empty
+    //   +0x64 flag byte           read before the call; later reused as a DWORD slot
+    alignas(8) uint8_t frame[0x68] = {};
+
+    uint8_t* sa = frame + 0x00;
+    uint8_t* sd = frame + 0x1C;
+    uint8_t* sb = frame + 0x48;
+    uint8_t* slot = frame + 0x64;
+
+    ext_0066AD10(sa, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A30158u)));
+
+    // if (sb.empty()) sb = sa;
+    {
+        using FnEmpty = bool (*)(void*);
+        using FnAssign = void* (*)(void*, const void*);
+        bool isEmpty = (*reinterpret_cast<FnEmpty*>(&mem_00924FEC))(sb);
+        if (isEmpty) {
+            (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(sb, sa);
+        }
+    }
+
+    // if (flag) { sd = typeName(); sd-based apply; sd.~basic_string(); }
+    if (*slot != 0) {
+        using FnDtor = void (*)(void*);
+        void* a1 = ext_00584C30(sd);
+        void* obj = ext_006798D0(a1, sa);
+        ext_006790C0(obj);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(sd);
+    }
+
+    void* inst = ext_00589130();
+    uint8_t* instBytes = static_cast<uint8_t*>(inst);
+
+    // The asm overwrites the flag slot with a code address and passes its address on.
+    lift_field<uint32_t>(frame, 0x64) = 0x005887D0u;
+    ext_005886F0(instBytes + 0x04, sb, slot, true);
+    ext_0043A910(instBytes + 0x14, sb, sa, true);
+
+    {
+        using FnDtor = void (*)(void*);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(sa);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(sb);
+    }
+
+    (void)&mem_00924FE8;
+}
+} // namespace lift_00589490
