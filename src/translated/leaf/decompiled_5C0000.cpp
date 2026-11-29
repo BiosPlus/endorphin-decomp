@@ -3947,3 +3947,49 @@ void __thiscall fn_005C1B20(void* self, const char* a1) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_005C1B20
+
+// [0x005C1BD0] sub_005C1BD0 (165 bytes)
+namespace lift_005C1BD0 {
+// Callee 0x0067A670: thiscall, ECX = &mem_00B43D74 (one-time static constructor).
+extern void ext_0067A670(void* self);
+// Callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; self = vector, a1 = std::string*, a2 = void** slot, a3 = throw-on-duplicate flag).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Function-local static guard byte (bit 0 = initialized) and the static object it guards.
+extern int mem_00B43D78;
+extern int mem_00B43D74;
+// MSVCP80 std::string(const char*) constructor IAT slot (thiscall, one stack arg).
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor IAT slot (thiscall, no stack args).
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005C1BD0
+// @class Unknown
+// @summary Lazily initializes a guarded static object, builds a temporary MSVC std::string from the C-string arg, inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the throw flag set, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C1BD0(void* self, const char* arg) {
+    // SEH unwind-state bookkeeping (fs:[0] frame, state -1/0) is compiler
+    // scaffolding and is omitted; it has no program semantics.
+
+    // One-time initialization of the guarded static object at mem_00B43D74.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B43D78);
+    if ((*guard & 0x01) == 0) {
+        *guard |= 0x01;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B43D74));
+        *reinterpret_cast<uint32_t*>(&mem_00B43D74) = 0x00962B14u;
+    }
+
+    // Slot whose value is the address of the guarded static (passed by pointer below).
+    void* slot = reinterpret_cast<void*>(&mem_00B43D74);
+
+    // Temporary MSVC std::string (28 bytes) copy of arg, built via the IAT ctor.
+    constexpr size_t kStdStringSize = 0x1C;
+    alignas(8) unsigned char tmp[kStdStringSize];
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(tmp, arg);
+
+    // Vector ECX is the first field of this.
+    ext_00475960(lift_field<void*>(self, 0x00), tmp, &slot, true);
+
+    // Destroy the temporary std::string.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005C1BD0
