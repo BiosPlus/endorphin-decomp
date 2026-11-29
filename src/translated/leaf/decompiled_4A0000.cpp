@@ -3278,3 +3278,67 @@ void fn_004AF570(void* self, DWORD value) {
     ext_004AF300(self, local, self, end, value);
 }
 } // namespace lift_004AF570
+
+// [0x004A90B0] sub_004A90B0 (242 bytes)
+namespace lift_004A90B0 {
+// @name TreeMap::insertKeyOrThrow_004A90B0
+// @class TreeMap
+// @summary Copies a key string, inserts it into the map at this+0x04 (unique insert), and throws if the key already existed; returns a pointer to the mapped value at node+0x28.
+// @field TreeMap +0x04 void* field_0x04
+extern void ext_004142E0(void* self, void* arg);
+extern void ext_0048C080(void* self, const void* arg);
+extern void* ext_004A5DC0(void* self);
+extern void* ext_004A8FB0(void* self, void* ret, const void* val);
+extern void ext_005B0D90(void* self);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+void* fn_004A90B0(void* self, const void* keySrc, const void* msgSrc) {
+    // Local MSVC std::string-sized (0x1C) buffers.
+    alignas(8) unsigned char key[0x1c];
+    alignas(8) unsigned char msg[0x1c];
+    alignas(8) unsigned char ret[0x0c];
+    alignas(8) unsigned char excCtor[0x1c];
+    alignas(8) unsigned char excObj[0x04];
+
+    // Copy-construct key from keySrc via MSVCP80 basic_string copy ctor.
+    reinterpret_cast<void (*)(void*, const void*)>(
+        static_cast<uintptr_t>(mem_00924FE0))(key, keySrc);
+
+    // Construct msg from msgSrc.
+    ext_0048C080(msg, msgSrc);
+
+    // Unique-insert key into the tree at this+0x04.
+    ext_004A8FB0(static_cast<unsigned char*>(self) + 0x04, ret, key);
+
+    // Destroy msg.
+    ext_005B0D90(msg);
+
+    // Destroy key via MSVCP80 basic_string dtor.
+    reinterpret_cast<void (*)(void*)>(
+        static_cast<uintptr_t>(mem_00924FF4))(key);
+
+    void* first = lift_field<void*>(ret, 0);
+    void* second = lift_field<void*>(ret, 4);
+    uint8_t inserted = lift_field<uint8_t>(ret, 8);
+
+    if (!inserted) {
+        // Duplicate key: build and throw an exception.
+        void* ensured = ext_004A5DC0(const_cast<void*>(keySrc));
+        ext_004142E0(excCtor, ensured);
+        ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    // Parameter validation (MSVCR80 _invalid_parameter_noinfo) on the iterator.
+    if (first == nullptr) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+    if (second == lift_field<void*>(first, 4)) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    return static_cast<unsigned char*>(second) + 0x28;
+}
+} // namespace lift_004A90B0
