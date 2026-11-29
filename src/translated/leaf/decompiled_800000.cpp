@@ -14,6 +14,7 @@ uint32_t fn_0080FC40(uint32_t size) {
     return ext_008596E0(size);
 }
 } // namespace lift_0080FC40
+#include <cstdarg>
 
 // [0x0080B530] sub_0080B530 (16 bytes)
 namespace lift_0080B530 {
@@ -1891,3 +1892,30 @@ uint32_t sub_0080F9C0(char* buf, uint32_t size, const char* fmt, ...)
     return r;
 }
 } // namespace lift_0080F9C0
+
+// [0x0080FA60]
+namespace lift_0080FA60 {
+extern uint32_t ext_0080FBC0(const char* str);
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern BOOL ext_0080FB10(void* self);
+extern uint32_t ext_0080FAF0(uint32_t* self);
+extern void ext_0080FAC0(void* self);
+
+// @name FormatToHeapBuffer
+// @summary Formats a varargs string into a growable block via the 0x80FC70 callback and returns the detached buffer's first dword.
+uint32_t fn_0080FA60(const char* fmt, ...)
+{
+    uint32_t result = 0;
+    uint32_t rec = ext_0080FBC0(reinterpret_cast<const char*>(0x00B83EACu));
+    if (rec != 0) {
+        va_list ap;
+        va_start(ap, fmt);
+        ext_0080DC60(rec, 0, 0x0080FC70u, (uint32_t)(uintptr_t)fmt, (uint32_t)(uintptr_t)&ap, 0);
+        va_end(ap);
+        ext_0080FB10(reinterpret_cast<void*>(rec));
+        result = ext_0080FAF0(reinterpret_cast<uint32_t*>(rec));
+        ext_0080FAC0(reinterpret_cast<void*>(rec));
+    }
+    return result;
+}
+} // namespace lift_0080FA60
