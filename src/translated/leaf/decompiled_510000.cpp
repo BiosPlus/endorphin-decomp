@@ -2893,3 +2893,36 @@ void fn_00518390(void* ret_out, void* unused_a2, uint32_t first, void* unused_a4
 }
 } // namespace lift_00508180
 } // namespace lift_00518390
+
+// [0x005150D0] sub_005150D0 (165 bytes)
+namespace lift_005150D0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; initializes the guarded static object).
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (inserts a copy of the string at a1 into the sorted vector self; throws on duplicate when a3 is set).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AEBE38;
+extern int mem_00AEBE34;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertNameOnce_005150D0
+// @summary Lazily initializes a guarded static object, then inserts a copy of the name string into the vector reached through self->first (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005150D0(void* self, const char* name) {
+    // Import-thunk slots (MSVCP80 string ctor/dtor) are metadata-only here; the string ops are done by std::string.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    // One-time initialization of the function-local static object (guard bit 0 of mem_00AEBE38).
+    if ((mem_00AEBE38 & 1) == 0) {
+        mem_00AEBE38 |= 1;
+        ext_0067A670(&mem_00AEBE34);
+        mem_00AEBE34 = 0x95172c; // vtable pointer of the static object
+    }
+
+    std::string tmp(name);
+    void* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00AEBE34u));
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &tmp, &slot, true);
+}
+} // namespace lift_005150D0
