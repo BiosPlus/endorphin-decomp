@@ -853,6 +853,7 @@ struct Unknown_Fields {
     // +0x18  std::string              name  (evidence: 0x005327F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  field_0x18 (sub-object passed as this to sub_00474F00 when flag is non-null)  (evidence: 0x004BE470) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t nameLen (arg    object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t field_0x18 (embedded vector object, passed as self to push_back; address only)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x18
     // +0x18  StringPairList           pairs  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    quadric  (evidence: 0x0054A0E0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 range2_end  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x18
@@ -1052,6 +1053,7 @@ struct Unknown_Fields {
     // +0x28  int32_t                  limit_b  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    m22  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::string field_0x28 (compared against "" via MSVCP80 operator!=)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint8_t field_0x28 (address only, stored into out+0x0C)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    owner  (evidence: 0x00627530, 0x00627610, 0x006297B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (vector first element pointer)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (vector begin slot)  (evidence: 0x004B56D0) // CONFLICT: multiple definitions at +0x28
@@ -1176,6 +1178,7 @@ struct Unknown_Fields {
     // +0x38  uint8_t                  flag38  (evidence: 0x004F09F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void* field_0x38 (subobject whose vtable slot 0x74 is invoked)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x38
     // +0x38  float                    m32  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint8_t field_0x38 (address only, stored into out+0x10)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    ownedObject  (evidence: 0x0053B090) // CONFLICT: multiple definitions at +0x38
     // +0x38  OwnedPointerRange        range  (evidence: 0x005180D0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  recordCopy[0x40]  (evidence: 0x004DE330) // CONFLICT: multiple definitions at +0x38
@@ -1341,6 +1344,7 @@ struct Unknown_Fields {
     // +0x54  uint32_t                 field_0x54  (evidence: 0x004030F0, 0x0040BE90, 0x00415F97, 0x0053B1F0, 0x00622B40, 0x006296D0, 0x006B4FF0, 0x006B6290, 0x006BB5D0, 0x006BB5F0, 0x006F99B0, 0x00709F90, 0x0078D7A0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t                  field_0x54  (evidence: 0x00610D10, 0x006275A0, 0x006B6320, 0x006D0370) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    field_0x54  (evidence: 0x004584C0, 0x00458650, 0x00458670, 0x00458840, 0x00458A00, 0x0045C130, 0x006A92F0, 0x006AAC90, 0x006B0EC0, 0x006B4CB0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint8_t field_0x54 (embedded StringMapTree, passed as self to insertNewOrThrow; address only)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x54
     // +0x54  DWORD*                   stringTable  (evidence: 0x006E7440) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 vec_proxy  (evidence: 0x0042ECC0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    vtable2  (evidence: 0x0056D840, 0x00571DD0, 0x00573180, 0x00579890, 0x006B6090) // CONFLICT: multiple definitions at +0x54

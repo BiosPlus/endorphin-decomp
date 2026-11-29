@@ -7464,3 +7464,33 @@ void __thiscall fn_00624950(void* self, uint32_t key, void* arg2) {
     }
 }
 } // namespace lift_00624950
+
+// [0x00624990] sub_00624990 (52 bytes)
+namespace lift_00624990 {
+// Known callee 0x00624730: StringMapTree::insertNewOrThrow_00624730 (Throws if the key already exists in the tree (via lookupValue); otherwise inserts a copy of the key with insertUnique and returns the key argument.)
+extern void* ext_00624730(void* self, const void* key, void* out);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+
+// @name Unknown::registerKeyRefs_00624990
+// @class Unknown
+// @summary Pushes the address of the out-slot onto the vector at +0x18, inserts key into the string map at +0x54, then writes &this+0x28 and &this+0x38 into *out.
+// @field Unknown +0x18 uint8_t field_0x18 (embedded vector object, passed as self to push_back; address only)
+// @field Unknown +0x28 uint8_t field_0x28 (address only, stored into out+0x0C)
+// @field Unknown +0x38 uint8_t field_0x38 (address only, stored into out+0x10)
+// @field Unknown +0x54 uint8_t field_0x54 (embedded StringMapTree, passed as self to insertNewOrThrow; address only)
+void fn_00624990(void* self, void* out, const void* key) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // push_back(this+0x18, <address of out-slot>)
+    const uint32_t outSlot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out));
+    ext_0041A920(base + 0x18, outSlot);
+
+    // insertNewOrThrow(this+0x54, key, out)
+    ext_00624730(base + 0x54, key, out);
+
+    // out->+0x0C = this+0x28 ; out->+0x10 = this+0x38
+    lift_field<void*>(out, 0x0C) = base + 0x28;
+    lift_field<void*>(out, 0x10) = base + 0x38;
+}
+} // namespace lift_00624990
