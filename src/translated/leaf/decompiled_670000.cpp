@@ -3555,3 +3555,39 @@ void __thiscall fn_0067CD30(void* self, uint32_t arg1, uint32_t arg2) {
     ext_0067CD10(self, &frame[9], &frame[0]);
 }
 } // namespace lift_0067CD30
+
+// [0x0067C940] sub_0067C940 (235 bytes)
+namespace lift_0067C940 {
+extern void ext_006951A0(void* self, ...);
+extern void* ext_005542B0(void* self, void* a, void* b);
+extern void ext_00554490(void* self, void* p);
+extern void ext_00694840(void* self, void* p);
+
+// @name ObjectInitWithSeededFloatFrame_0067C940
+// @class Unknown
+// @summary Builds a 0x80-byte float frame (1.0/0.0 seeds), copies a 9-dword record from ext_005542B0, then runs helper calls on the frame and self.
+// @field Unknown +0x00 void* self
+void fn_0067C940(void* self, uint32_t stackArg0) {
+    // Frame base B = esp after prologue. float slot k lives at byte offset 4*k from B.
+    alignas(4) float frame[0x20] = {};
+    auto at = [&](uint32_t off) -> float& { return frame[off / 4]; };
+    auto addr = [&](uint32_t off) -> void* { return reinterpret_cast<uint8_t*>(frame) + off; };
+
+    // Seed frame: 1.0 at 0x10,0x20,0x30,0x34,0x44,0x54,0x58,0x68,0x78; everything else 0.0.
+    for (uint32_t off : {0x10u, 0x20u, 0x30u, 0x34u, 0x44u, 0x54u, 0x58u, 0x68u, 0x78u}) {
+        at(off) = 1.0f;
+    }
+
+    // Copy 9 dwords from the record returned by ext_005542B0 into frame+0x0c.
+    void* rec = ext_005542B0(addr(0x14), addr(0x30), addr(0x7c));
+    uint32_t words[9];
+    std::memcpy(words, rec, sizeof(words));
+    std::memcpy(addr(0x0c), words, sizeof(words));
+
+    ext_006951A0(addr(0x10));
+    ext_006951A0(addr(0x34), stackArg0);
+    ext_006951A0(addr(0x58), stackArg0);
+    ext_00554490(addr(0x10), addr(0x54));
+    ext_00694840(addr(0x10), self);
+}
+} // namespace lift_0067C940
