@@ -10,6 +10,6 @@
 // Recovered field layout for MetaBodySelection:
 namespace lifted_layout {
 struct MetaBodySelection_Fields {
-    // +0x24  uint8_t                  field_0x24  (evidence: 0x004EE010)
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x004EE010, 0x004EE030)
 };
 } // namespace lifted_layout

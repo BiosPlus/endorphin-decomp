@@ -11,5 +11,6 @@
 namespace lifted_layout {
 struct CollisionSelection_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x004EC860)
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x004EE030)
 };
 } // namespace lifted_layout

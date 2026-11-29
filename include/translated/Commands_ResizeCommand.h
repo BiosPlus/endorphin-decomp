@@ -11,9 +11,13 @@
 namespace lifted_layout {
 struct Commands_ResizeCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x00480220)
-    // +0x50  uint8_t                  field_0x50  (evidence: 0x00485ED0)
-    // +0x70  uint8_t                  field_0x70  (evidence: 0x00485ED0)
-    // +0x90  uint8_t                  field_0x90  (evidence: 0x00485ED0)
-    // +0xB0  uint8_t                  field_0xB0  (evidence: 0x00485ED0)
+    // +0x50  uint8_t                  field_0x50  (evidence: 0x00485EB0, 0x00485ED0)
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x00485EB0)
+    // +0x70  uint8_t                  field_0x70  (evidence: 0x00485EB0, 0x00485ED0)
+    // +0x80  uint8_t                  field_0x80  (evidence: 0x00485EB0)
+    // +0x90  uint8_t                  field_0x90  (evidence: 0x00485EB0, 0x00485ED0)
+    // +0xA0  uint8_t                  field_0xA0  (evidence: 0x00485EB0)
+    // +0xB0  uint8_t                  field_0xB0  (evidence: 0x00485EB0, 0x00485ED0)
+    // +0xB4  uint8_t                  field_0xB4  (evidence: 0x00485EB0)
 };
 } // namespace lifted_layout

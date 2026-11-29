@@ -3239,3 +3239,18 @@ void fn_006FFFC0(void* self) {
 }
 } // namespace lift_006D76A0
 } // namespace lift_006FFFC0
+
+// [0x006FB5A0] sub_006FB5A0 (32 bytes)
+namespace lift_006FB5A0 {
+// @name sub_006FB5A0
+// @summary Auto-lifted identical-shape clone of 0x006E5EC0 (fn_006E5EC0).
+namespace lift_006E5EC0 {
+extern void ext_006FAF30(uint32_t a, uint32_t zero, uint32_t b, uint32_t one, uint32_t c);
+
+// @name fn_006FB5A0
+// @summary Forwards three arguments to ext_006E5EE0 with literal flags 0 and 1 interleaved (args: a, 0, b, 1, c).
+void fn_006E5EC0(uint32_t a, uint32_t b, uint32_t c) {
+    ext_006FAF30(a, 0u, b, 0u, c);
+}
+} // namespace lift_006E5EC0
+} // namespace lift_006FB5A0
