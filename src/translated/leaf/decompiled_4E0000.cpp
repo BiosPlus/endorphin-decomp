@@ -3282,3 +3282,28 @@ void __thiscall fn_004E5180(void* ecx) {
 }
 } // namespace lift_0049E8D0
 } // namespace lift_004E5180
+
+// [0x004EB950]
+namespace lift_004EB950 {
+extern void* ext_004EB8C0(void* self, void* out, void* arg);
+extern void ext_004EB600(void* self, const char* text);
+extern void ext_004EB6B0(void* self, const char* name);
+extern void ext_004EB760(void* self, const char* a1);
+extern void ext_004EB810(void* self, const char* name);
+extern uint32_t mem_00A9F6A8;
+extern uint32_t mem_00A9F574;
+extern uint32_t mem_00A9F6A4;
+extern uint32_t mem_00A9F8BC;
+
+// @name Unknown::registerDefaultNames_004EB950
+// @summary Looks up a named value via 004EB8C0 into a local, then inserts four global C-string names into it.
+void fn_004EB950(void* self)
+{
+    void* local = nullptr;
+    ext_004EB8C0(self, &local, (void*)0x0094B83C);
+    ext_004EB600(&local, (const char*)mem_00A9F6A8);
+    ext_004EB6B0(&local, (const char*)mem_00A9F574);
+    ext_004EB760(&local, (const char*)mem_00A9F6A4);
+    ext_004EB810(&local, (const char*)mem_00A9F8BC);
+}
+} // namespace lift_004EB950
