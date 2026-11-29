@@ -5373,3 +5373,45 @@ void fn_0047C0B0(void* self)
     ext_0047AA50(first, last, (int32_t)(last - first), comp);
 }
 } // namespace lift_0047C0B0
+
+// [0x0047B170] sub_0047B170 (107 bytes)
+namespace lift_0047B170 {
+// Known callee 0x0047A9C0: sub_0047A9C0 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void __thiscall ext_0047A9C0(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+// IAT slot holding the function pointer for _invalid_parameter_noinfo (MSVCR80).
+extern void* mem_00925134;
+
+// @name FloatVector::push_back_float
+// @class FloatVectorLike
+// @summary Appends *value to a float vector: fast path stores in spare capacity; otherwise calls the grow helper ext_0047A9C0.
+// @field FloatVectorLike +0x04 float* field_0x04
+// @field FloatVectorLike +0x08 float* field_0x08
+// @field FloatVectorLike +0x0C float* field_0x0C
+void __thiscall fn_0047B170(void* self, const float* value) {
+    float* begin = lift_field<float*>(self, 0x04);
+    float* end = lift_field<float*>(self, 0x08);
+    float* cap_end = lift_field<float*>(self, 0x0C);
+
+    if (begin != nullptr) {
+        ptrdiff_t size = end - begin;
+        ptrdiff_t cap = cap_end - begin;
+        if (size < cap) {
+            *end = *value;
+            lift_field<float*>(self, 0x08) = end + 1;
+            return;
+        }
+    }
+
+    if (begin > end) {
+        // _invalid_parameter_noinfo; the original does not inspect the result.
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    uint32_t out_buf[2] = {0, 0};
+    ext_0047A9C0(self,
+                 out_buf,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value)));
+}
+} // namespace lift_0047B170
