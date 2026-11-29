@@ -1758,3 +1758,28 @@ uint32_t fn_0080F980(uint32_t buf, uint32_t size, uint32_t a3, uint32_t a4)
     return r;
 }
 } // namespace lift_0080F980
+
+// [0x0080FA10]
+namespace lift_0080FA10 {
+// @name appendFormatted
+// @summary Appends a printf-style formatted string to the NUL-terminated buffer, bounded by the total buffer size.
+
+extern uint32_t ext_0080F700(const char* str);
+extern void ext_0080F910(uintptr_t arg0, uint32_t arg1);
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+void sub_0080FA10(char* buf, uint32_t size, const char* fmt, ...)
+{
+    uint32_t len = ext_0080F700(buf);
+    char* dst = buf + len;
+    // va_list is the address of the first variadic arg (original passes &arg3)
+    uint32_t* args = reinterpret_cast<uint32_t*>(&fmt) + 1;
+    ext_0080DC60((uint32_t)(uintptr_t)&dst,
+                 size - len - 1,
+                 0x0080F910u,
+                 (uint32_t)(uintptr_t)fmt,
+                 (uint32_t)(uintptr_t)args,
+                 0);
+    *dst = 0;
+}
+} // namespace lift_0080FA10
