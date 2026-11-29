@@ -4559,3 +4559,17 @@ void __thiscall fn_0067BD30(void* self, uint32_t arg) {
     ext_00694B60(m, 0, self);
 }
 } // namespace lift_0067BD30
+
+// [0x0067BE20]
+namespace lift_0067BE20 {
+extern void __thiscall ext_00694A70(void* self, int a1, uint32_t a2);
+extern void __thiscall ext_00694840(void* self, void* a1);
+
+// @name Unknown::applyIdentityMatrix
+// @summary Builds a 3x3 identity float matrix on the stack, calls ext_00694A70 on it with (0, arg), then ext_00694840 with this.
+void __thiscall sub_0067BE20(void* self, uint32_t arg) {
+    float m[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    ext_00694A70(m, 0, arg);
+    ext_00694840(m, self);
+}
+} // namespace lift_0067BE20
