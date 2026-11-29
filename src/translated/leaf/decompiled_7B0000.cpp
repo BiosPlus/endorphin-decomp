@@ -2657,3 +2657,23 @@ void fn_007BD160(void* self, void* src, int32_t count) {
 }
 } // namespace lift_007BCFF0
 } // namespace lift_007BD160
+
+// [0x007BC2D0]
+namespace lift_007BC2D0 {
+extern void ext_007BB610(void* src, void* out);
+extern void ext_007BAFC0(void* in, void* dst);
+
+// @name convertColorArray
+// @summary Converts count entries from a pointer table into 3-byte records via two helper calls.
+extern void sub_007BC2D0(void* self, unsigned char* dst, int count)
+{
+    void** table = *(void***)((char*)self + 0xc);
+    for (int i = 0; i < count; ++i) {
+        float tmp[3];
+        ext_007BB610(*table, tmp);
+        ++table;
+        ext_007BAFC0(tmp, dst);
+        dst += 3;
+    }
+}
+} // namespace lift_007BC2D0
