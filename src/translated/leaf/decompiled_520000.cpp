@@ -3876,3 +3876,41 @@ void __thiscall fn_0052EB20(void* self, void* outVector) {
     }
 }
 } // namespace lift_0052EB20
+
+// [0x0052ED40]
+namespace lift_0052ED40 {
+// @name sub_0052ED40_dtor
+// @summary Destructor that clears a global pointer, erases and frees a TreeMap at +0x8, and calls sub_0065C660.
+// @field sub_0052ED40_obj +0x00 uint32_t vftable_0x0
+// @field sub_0052ED40_obj +0x04 uint32_t vftable_0x4
+// @field sub_0052ED40_obj +0x08 void* tree_0x8
+// @field sub_0052ED40_obj +0x0c uint32_t tree_head
+// @field sub_0052ED40_obj +0x10 uint32_t tree_size
+
+
+extern uint32_t mem_00953938;
+extern uint32_t mem_00953930;
+extern uint32_t mem_00AED9D0;
+
+extern void __fastcall ext_0052AEB0(void* self, uint32_t* retp, void* first_tree, uint32_t first_node, void* last_tree, uint32_t last_node);
+extern void __cdecl ext_006A5C5C(uint32_t ptr);
+extern void __fastcall ext_0065C660(void* self);
+
+extern void __fastcall fn_0052ED40(void* self) {
+    lift_field<uint32_t>(self, 0x0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00953938));
+    mem_00AED9D0 = 0;
+    uint8_t* tree = static_cast<uint8_t*>(self) + 0x8;
+    lift_field<uint32_t>(self, 0x4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00953930));
+
+    uint32_t head = lift_field<uint32_t>(tree, 0x4);
+    uint32_t first_node = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(head));
+    uint32_t ret_pair[2] = {0, 0};
+    ext_0052AEB0(tree, ret_pair, tree, first_node, tree, head);
+
+    ext_006A5C5C(lift_field<uint32_t>(tree, 0x4));
+    lift_field<uint32_t>(tree, 0x4) = 0;
+    lift_field<uint32_t>(tree, 0x8) = 0;
+
+    ext_0065C660(self);
+}
+} // namespace lift_0052ED40
