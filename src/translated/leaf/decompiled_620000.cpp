@@ -4118,3 +4118,70 @@ bool fn_006204D0(void* self, const void* key, const uint32_t* value, uint8_t thr
     return false;
 }
 } // namespace lift_006204D0
+
+// [0x00625D10] sub_00625D10 (203 bytes)
+namespace lift_00625D10 {
+// Known callee 0x005FD330: Tree::_Erase (Recursively erases a red-black tree subtree and frees nodes via MFC80!ord_764.)
+extern void ext_005FD330(uint32_t self, uint32_t node);
+// Known callee 0x00624DC0: TreeConstIterator::operator++ (Debug-checked MSVC std::_Tree const iterator increment: advances to the in-order successor node.)
+extern void ext_00624DC0(uint32_t iterAddr);
+// Known callee 0x00625650: _Tree::erase(const_iterator) (Erases the node at the iterator from an MSVC std::map/set red-black tree, rebalances, updates head links and size, and returns {successor iterator, erased node}.)
+extern void ext_00625650(uint32_t self, uint32_t retAddr, uint32_t iterCont, uint32_t iterNode);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (called on failed debug iterator checks; omitted below).
+extern int mem_00925134;
+
+static inline void* node_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name _Tree::erase(const_iterator first, const_iterator last)
+// @class _Tree
+// @summary Erases the range [first, last) from an MSVC std::map/set tree; clears the whole tree when the range is begin()..end(), otherwise erases node by node. Returns the iterator {container, last node}.
+// @field _Tree +0x04 uint32_t _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _Node +0x00 uint32_t _Left
+// @field _Node +0x04 uint32_t _Parent
+// @field _Node +0x08 uint32_t _Right
+void fn_00625D10(void* self, void* ret, uint32_t firstCont, uint32_t firstNode,
+                 uint32_t lastCont, uint32_t lastNode) {
+    // Debug iterator container checks (_invalid_parameter_noinfo via IAT slot) are omitted;
+    // the slot is referenced only to keep the metadata complete.
+    (void)&mem_00925134;
+
+    const uint32_t selfAddr = addr_of(self);
+    const uint32_t head = lift_field<uint32_t>(self, 0x4);
+    const uint32_t begin = lift_field<uint32_t>(node_ptr(head), 0x0);
+
+    if (firstNode == begin && lastNode == head) {
+        // Whole tree: erase everything from the root, then reset the head sentinel.
+        const uint32_t root = lift_field<uint32_t>(node_ptr(head), 0x4);
+        ext_005FD330(selfAddr, root);
+
+        lift_field<uint32_t>(node_ptr(head), 0x4) = head;   // _Parent = head (empty)
+        lift_field<uint32_t>(self, 0x8) = 0;                // _Mysize = 0
+        lift_field<uint32_t>(node_ptr(head), 0x0) = head;   // _Left  = head
+        lift_field<uint32_t>(node_ptr(head), 0x8) = head;   // _Right = head
+
+        lift_field<uint32_t>(ret, 0x0) = selfAddr;
+        lift_field<uint32_t>(ret, 0x4) = head;
+        return;
+    }
+
+    // Range erase: post-increment the first iterator, then erase the old position.
+    uint32_t it[2] = {firstCont, firstNode};
+    uint32_t eraseRet[2] = {0, 0};
+    while (it[1] != lastNode) {
+        const uint32_t oldCont = it[0];
+        const uint32_t oldNode = it[1];
+        ext_00624DC0(addr_of(it));
+        ext_00625650(selfAddr, addr_of(eraseRet), oldCont, oldNode);
+    }
+
+    lift_field<uint32_t>(ret, 0x0) = it[0];
+    lift_field<uint32_t>(ret, 0x4) = it[1];
+}
+} // namespace lift_00625D10
