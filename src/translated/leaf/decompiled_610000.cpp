@@ -2871,3 +2871,38 @@ void* fn_00610630(void* key, void* arg2, uint8_t throwIfNotFound) {
 }
 } // namespace lift_004C98C0
 } // namespace lift_00610630
+
+// [0x006105E0] sub_006105E0 (68 bytes)
+namespace lift_006105E0 {
+// Known callee 0x005FFFB0: getSingleton_00B47078 (Lazily constructs and returns the static singleton instance at 0x00B47078, registering its destructor via atexit.)
+extern void* ext_005FFFB0();
+// Known callee 0x0060F3B0: sub_0060F3B0 (Auto-lifted identical-shape clone of 0x00501140 (ValidatedCursorAdvance_00501140).)
+extern void* ext_0060F3B0(void* self, DWORD arg);
+
+// Import slot: MSVCP80 std::basic_string<char> copy constructor (const basic_string&).
+extern uint32_t mem_00924FE0;
+// Import slot: MSVCP80 std::basic_string<char> constructor (const char*).
+extern uint32_t mem_00924FE4;
+// Read-only literal "" in .rdata; the asm pushes its address (0x00928B5D), not its contents.
+extern uint8_t mem_00928B5D;
+
+// @name GetSingletonStringOrEmpty
+// @summary Gets a pointer from the singleton's +0x14 subobject via 0x0060F3B0; if non-null, copy-constructs out from it, otherwise constructs out from "". Returns out.
+// @field Singleton_00B47078 +0x14 uint8_t field_0x14
+void* fn_006105E0(void* out, DWORD arg) {
+    void* singleton = ext_005FFFB0();
+    void* self = &lift_field<uint8_t>(singleton, 0x14);
+    void* src = ext_0060F3B0(self, arg);
+
+    if (src != nullptr) {
+        using CopyCtorFn = void (*)(void* thisObj, const void* src);
+        auto copyCtor = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+        copyCtor(out, src);
+    } else {
+        using CharCtorFn = void (*)(void* thisObj, const char* s);
+        auto charCtor = reinterpret_cast<CharCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        charCtor(out, reinterpret_cast<const char*>(&mem_00928B5D));
+    }
+    return out;
+}
+} // namespace lift_006105E0
