@@ -3047,3 +3047,23 @@ void* fn_005479D0(void* self, void* a1) {
 }
 } // namespace lift_00547900
 } // namespace lift_005479D0
+
+// [0x00543BC0]
+namespace lift_00543BC0 {
+extern void ext_005417E0(void* self, float scale);
+
+// @name Unknown::scaleDoubledShortToTarget
+// @class Unknown
+// @summary Doubles a short argument, multiplies by a scale factor and forwards it to the object at +0x84.
+// @field Unknown +0x84 void* target
+// @field Unknown +0xC0 float scale
+int fn_00543BC0(void* self, short value) {
+    char* base = reinterpret_cast<char*>(self);
+    int doubled = static_cast<int>(value) * 2;
+    float scale = *reinterpret_cast<float*>(base + 0xC0);
+    void* target = *reinterpret_cast<void**>(base + 0x84);
+    float result = static_cast<float>(doubled) * scale;
+    ext_005417E0(target, result);
+    return 1;
+}
+} // namespace lift_00543BC0
