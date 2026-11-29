@@ -3777,3 +3777,128 @@ void* __thiscall fn_0057EEA0(void* self, void* other) {
     return self;
 }
 } // namespace lift_0057EEA0
+
+// [0x00578450] sub_00578450 (747 bytes)
+namespace lift_00578450 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00553E60: sub_00553E60 (Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).)
+extern int32_t ext_00553E60(void* self);
+// Known callee 0x00553EA0: allocStride84ArrayChecked (Allocates count * 0x54 bytes via MFC80 ord_762 with overflow check; throws std::exception on overflow.)
+extern void* ext_00553EA0(uint32_t count);
+// Known callee 0x00553F00: ThreeStringsCopyCtor (Copy-constructs a struct containing three std::string fields at +0x00, +0x1c, and +0x38)
+extern void* ext_00553F00(void* self, const void* other);
+// Known callee 0x00555980: CopyConstructRangeWithRollback (Copy-constructs 0x54-byte records from [src_begin, src_end) into dst_begin onward; on exception destroys the already-built records and rethrows. Returns the one-past-last destination pointer.)
+extern uint8_t* ext_00555980(void* src_begin, void* src_end, void* dst_begin);
+// Known callee 0x005566D0: destroyStringArray_005566D0 (Destroys each 0x54-byte element in [begin, end) by calling the IAT-bound std::string destructor on its three string members (+0x38, +0x1C, +0x00), in that order.)
+extern void ext_005566D0(void* begin, void* end);
+// Known callee 0x005571E0: sub_005571E0 (Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).)
+extern void ext_005571E0(void* self, uint32_t a1, uint32_t a2);
+// sub_00575120 (75B): range fill of 0x54-byte records; signature inferred from call site (first, last, value).
+extern void ext_00575120(void* first, void* last, const void* value);
+// Known callee 0x00576D80: sub_00576D80 (Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).)
+extern uint32_t ext_00576D80(uint32_t begin, uint32_t end, uint32_t value);
+// Known callee 0x00577AA0: sub_00577AA0 (Auto-lifted identical-shape clone of 0x0054F2C0 (ComputeRecordAddress).)
+extern uint8_t* ext_00577AA0(void* self, uint8_t* base, uint32_t index, const void* arg2);
+// Known callee 0x00578050: sub_00578050 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern uint8_t* ext_00578050(void* self, const void* first, const void* last, void* out);
+// Known callee 0x00663060: sub_00663060_dtor (Destroys three std::string members at offsets +0x38, +0x1c, and +0x00)
+extern void ext_00663060(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* info, void* unused);
+
+namespace {
+constexpr uint32_t kRecordSize = 0x54;          // 84-byte records
+constexpr uint32_t kMaxRecords = 0x030C30C3u;   // max element count (size limit)
+
+inline uint8_t* P(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+inline uint32_t A(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+// (last - first) / 0x54, signed, as in the original.
+inline int32_t RecordCount(uint32_t first, uint32_t last) {
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kRecordSize);
+}
+}  // namespace
+
+// @name Unknown::insertCopiesAt_00578450
+// @class Unknown
+// @summary Vector-style insert of `count` copies of a 0x54-byte record at position `pos` (reallocating when capacity is short); the value is copied to a local temp first and destroyed on exit.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0C uint32_t end_of_storage
+void fn_00578450(void* self, uint32_t unusedRet, uint32_t pos, uint32_t count, const void* value) {
+    (void)unusedRet;
+    alignas(4) uint8_t temp[kRecordSize];
+    ext_00553F00(temp, value);
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end   = lift_field<uint32_t>(self, 0x08);
+    uint32_t cap   = lift_field<uint32_t>(self, 0x0C);
+
+    uint32_t oldCap = begin ? static_cast<uint32_t>(RecordCount(begin, cap)) : 0u;
+
+    if (count != 0) {
+        uint32_t oldSize = begin ? static_cast<uint32_t>(RecordCount(begin, end)) : 0u;
+        if (kMaxRecords - oldSize < count) {
+            ext_00405FB0(self);
+        }
+        const uint32_t newSize = oldSize + count;
+
+        if (oldCap >= newSize) {
+            // In-place insert: enough capacity.
+            const uint32_t elemsAfter = static_cast<uint32_t>(RecordCount(pos, end));
+            if (elemsAfter >= count) {
+                // Move the last `count` records to the end, shift the rest back, fill the hole.
+                uint8_t* tailStart = P(end) - count * kRecordSize;
+                uint8_t* newEnd = ext_00578050(self, tailStart, P(end), P(end));
+                lift_field<uint32_t>(self, 0x08) = A(newEnd);
+                ext_00576D80(pos, A(tailStart), end);
+                ext_00575120(P(pos), P(pos) + count * kRecordSize, temp);
+            } else {
+                // Copy the tail past the insertion point, fill the overlap, then fill the new slots.
+                const uint32_t countBytes = count * kRecordSize;
+                ext_00578050(self, P(pos), P(end), P(pos) + countBytes);
+                const uint32_t fillCount = count - elemsAfter;
+                uint8_t* filled = ext_00577AA0(self, P(end), fillCount, temp);
+                (void)filled;
+                lift_field<uint32_t>(self, 0x08) = end + countBytes;
+                ext_00575120(P(pos), P(end), temp);
+            }
+        } else {
+            // Reallocate: compute new capacity (grow by 1.5x, else exact).
+            const uint32_t half = oldCap >> 1;
+            uint32_t newCap = (kMaxRecords - half >= oldCap) ? oldCap + half : 0u;
+            if (newCap < newSize) {
+                newCap = static_cast<uint32_t>(ext_00553E60(self)) + count;
+            }
+            uint8_t* newBuf = static_cast<uint8_t*>(ext_00553EA0(newCap));
+
+            try {
+                uint8_t* prefixEnd = ext_00555980(P(begin), P(pos), newBuf);
+                uint8_t* filledEnd = ext_00577AA0(self, prefixEnd, count, temp);
+                ext_00555980(P(pos), P(end), filledEnd);
+            } catch (...) {
+                ext_005571E0(self, A(newBuf), A(newBuf));
+                ext_006A5C5C(newBuf);
+                ext_006A6DD2(nullptr, nullptr);
+            }
+
+            if (begin != 0) {
+                ext_005566D0(P(begin), P(end));
+                ext_006A5C5C(P(begin));
+            }
+
+            lift_field<uint32_t>(self, 0x04) = A(newBuf);
+            lift_field<uint32_t>(self, 0x08) = A(newBuf + newSize * kRecordSize);
+            lift_field<uint32_t>(self, 0x0C) = A(newBuf + newCap * kRecordSize);
+        }
+    }
+
+    ext_00663060(temp);
+}
+} // namespace lift_00578450
