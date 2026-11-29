@@ -2519,3 +2519,64 @@ extern void* __stdcall sub_0069E810(void* dest, uint32_t count, const void* src)
     return static_cast<char*>(dest) + count * 0x50;
 }
 } // namespace lift_0069E810
+
+// [0x00699AE0] sub_00699AE0 (157 bytes)
+namespace lift_00699AE0 {
+// IAT slot for MSVCP80 basic_string<char>::operator=(const basic_string&).
+extern int mem_00924FDC;
+
+// @name std_copy_backward_elem44
+// @summary Copy-backward over 44-byte records (std::copy_backward style): assigns each record's string and copies fields 0x1C..0x28 from the source end toward the destination end, returning the new destination begin.
+// @field  +0x00 std::string name
+// @field  +0x1C uint32_t field_0x1C
+// @field  +0x20 uint32_t field_0x20
+// @field  +0x24 uint32_t field_0x24
+// @field  +0x28 void* field_0x28
+void* fn_00699AE0(void* first, void* last, void* dest_last) {
+    if (first == last) {
+        return dest_last;
+    }
+
+    auto* lo = static_cast<uint8_t*>(first);
+    auto* s = static_cast<uint8_t*>(last);
+    auto* d = static_cast<uint8_t*>(dest_last);
+
+    do {
+        s -= 0x2c;
+        d -= 0x2c;
+
+        // basic_string operator= (this = dst record, arg = src record).
+        (*reinterpret_cast<void (**)(void*, void*)>(&mem_00924FDC))(d, s);
+
+        lift_field<uint32_t>(d, 0x1C) = lift_field<uint32_t>(s, 0x1C);
+        lift_field<uint32_t>(d, 0x20) = lift_field<uint32_t>(s, 0x20);
+
+        if (d + 0x24 != s + 0x24) {
+            // Release the old object held at dst+0x28 (virtual slot 30).
+            void* old_obj = lift_field<void*>(d, 0x28);
+            if (old_obj != nullptr) {
+                void** vt = *reinterpret_cast<void***>(old_obj);
+                reinterpret_cast<void (*)(void*, void*)>(vt[30])(old_obj, d + 0x24);
+            }
+
+            // Shallow-copy the object pointer.
+            lift_field<void*>(d, 0x28) = lift_field<void*>(s, 0x28);
+
+            // Clone the src object's value at +0x24 via virtual slot 28, which
+            // returns a pointer to a 32-bit result; zero if the src object is null.
+            uint32_t result = 0;
+            void* src_obj = lift_field<void*>(s, 0x28);
+            if (src_obj != nullptr) {
+                uint32_t out = 0;
+                void** vt = *reinterpret_cast<void***>(src_obj);
+                auto* ret = reinterpret_cast<uint32_t* (*)(void*, uint32_t*, void*)>(vt[28])(
+                    src_obj, &out, s + 0x24);
+                result = *ret;
+            }
+            lift_field<uint32_t>(d, 0x24) = result;
+        }
+    } while (s != lo);
+
+    return d;
+}
+} // namespace lift_00699AE0
