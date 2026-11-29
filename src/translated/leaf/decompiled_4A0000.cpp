@@ -2739,3 +2739,124 @@ void fn_004A5420(void* self, const char* name) {
     // tmp is destroyed here (end of scope).
 }
 } // namespace lift_004A5420
+
+// [0x004A8DA0]
+namespace lift_004A8DA0 {
+// Externals used by this function.
+extern void* ext_004A8D00(void* a0, void* a1, void* a2, const void* a3, uint8_t flag);
+extern void ext_004A5C60(void* self, void* node);
+extern void ext_004A5CC0(void* self, void* node);
+// MSVCP80/MSVCR80 IAT slots used only by the original exception-throw path.
+extern void* mem_00924FE0;   // MSVCP80 basic_string(const basic_string&) ctor slot
+extern void* mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor slot
+extern void* mem_009251C4;   // MSVCR80 std::exception() ctor slot
+
+// @name _Tree::InsertAtHint
+// @class _Tree
+// @summary Inserts a new node (built by ext_004A8D00) next to hint, updates head leftmost/rightmost/size, runs red-black fixup, and returns the (tree, node) pair through the sret pointer.
+// @field _Tree +0x4 void* _Head
+// @field _Tree +0x8 uint32_t _Size
+// @field _Tree_node +0x0 void* _Left
+// @field _Tree_node +0x4 void* _Parent
+// @field _Tree_node +0x8 void* _Right
+// @field _Tree_node +0xAC uint8_t _Color
+// @field _Tree_node +0xAD uint8_t _Isnil
+void* fn_004A8DA0(void* self, void* ret, uint8_t leftFlag, void* hint, const void* value) {
+    auto lnk = [](void* n, ptrdiff_t off) -> void*& { return lift_field<void*>(n, off); };
+    auto clr = [](void* n) -> uint8_t& { return lift_field<uint8_t>(n, 0xAC); };
+    auto nil = [](void* n) -> uint8_t& { return lift_field<uint8_t>(n, 0xAD); };
+
+    if (lift_field<uint32_t>(self, 8) >= 0x1999998u) {
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* node = ext_004A8D00(lnk(self, 4), hint, lnk(self, 4), value, 0);
+    lift_field<uint32_t>(self, 8) += 1;
+
+    void* head = lnk(self, 4);
+    if (hint == head) {
+        lnk(head, 4) = node;   // head->_Parent = node (root)
+        lnk(head, 0) = node;   // head->_Left   = node (leftmost)
+        lnk(head, 8) = node;   // head->_Right  = node (rightmost)
+    } else if (leftFlag != 0) {
+        lnk(hint, 0) = node;
+        if (hint == lnk(head, 0)) {
+            lnk(head, 0) = node;
+        }
+    } else {
+        lnk(hint, 8) = node;
+        if (hint == lnk(head, 8)) {
+            lnk(head, 8) = node;
+        }
+    }
+
+    void* x = node;
+    while (clr(lnk(x, 4)) == 0) {
+        void* p = lnk(x, 4);
+        void* g = lnk(p, 4);
+        if (p == lnk(g, 0)) {
+            void* u = lnk(g, 8);
+            if (clr(u) == 0) {
+                clr(p) = 1;
+                clr(u) = 1;
+                clr(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == lnk(p, 8)) {
+                x = p;
+                ext_004A5C60(self, x);
+            }
+            clr(lnk(x, 4)) = 1;
+            clr(lnk(lnk(x, 4), 4)) = 0;
+            ext_004A5CC0(self, lnk(lnk(x, 4), 4));
+        } else {
+            void* u = lnk(g, 0);
+            if (clr(u) == 0) {
+                clr(p) = 1;
+                clr(u) = 1;
+                clr(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == lnk(p, 0)) {
+                x = p;
+                ext_004A5CC0(self, x);
+            }
+            clr(lnk(x, 4)) = 1;
+            void* G = lnk(lnk(x, 4), 4);
+            clr(G) = 0;
+
+            // Inlined left rotation at G; C is G->right.
+            void* C = lnk(G, 8);
+            lnk(G, 8) = lnk(C, 0);
+            void* CL = lnk(C, 0);
+            if (nil(CL) == 0) {
+                lnk(CL, 4) = G;
+            }
+            lnk(C, 4) = lnk(G, 4);
+            void* h = lnk(self, 4);
+            if (G == lnk(h, 4)) {
+                lnk(h, 4) = C;
+            } else {
+                void* GP = lnk(G, 4);
+                if (G == lnk(GP, 0)) {
+                    lnk(GP, 0) = C;
+                } else {
+                    lnk(GP, 8) = C;
+                }
+            }
+            lnk(C, 0) = G;
+            lnk(G, 4) = C;
+        }
+    }
+
+    clr(lnk(lnk(self, 4), 4)) = 1;   // root is black
+    lnk(ret, 4) = node;
+    lnk(ret, 0) = self;
+    return ret;
+}
+} // namespace lift_004A8DA0
