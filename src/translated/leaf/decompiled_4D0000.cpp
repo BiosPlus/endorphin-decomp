@@ -1323,3 +1323,47 @@ void __thiscall fn_004DB5B0(void* self, const char* a1) {
     str_dtor(key);
 }
 } // namespace lift_004DB5B0
+
+// [0x004DB660] sub_004DB660 (165 bytes)
+namespace lift_004DB660 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern unsigned char mem_00AE5D8C;
+extern unsigned char mem_00AE5D88[];
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB660
+// @class Unknown
+// @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled, using a one-time-initialized static object at mem_00AE5D88 as the a2 reference.
+// @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
+void fn_004DB660(void* self, const char* a1) {
+    // One-time initialization of the static object at mem_00AE5D88.
+    if ((mem_00AE5D8C & 1) == 0) {
+        mem_00AE5D8C |= 1;
+        ext_0067A670(static_cast<void*>(mem_00AE5D88));
+        *reinterpret_cast<uint32_t*>(mem_00AE5D88) = 0x00948F54u;
+    }
+
+    // Temporary MSVC std::string (0x18 bytes) built from a1.
+    alignas(8) unsigned char key[0x18];
+    auto str_ctor = reinterpret_cast<void (__thiscall*)(void*, const char*)>(static_cast<intptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<void (__thiscall*)(void*)>(static_cast<intptr_t>(mem_00924FF4));
+    str_ctor(key, a1);
+
+    // Stack slot holding the pointer to the static object; its address is passed as a2.
+    void* static_ref = static_cast<void*>(mem_00AE5D88);
+
+    void* vec = lift_field<void*>(self, 0x0);
+    try {
+        ext_00475960(vec, static_cast<const void*>(key), static_cast<const void*>(&static_ref), true);
+    } catch (...) {
+        // Destructor runs on unwind, matching the original SEH cleanup.
+        str_dtor(key);
+        throw;
+    }
+    str_dtor(key);
+}
+} // namespace lift_004DB660
