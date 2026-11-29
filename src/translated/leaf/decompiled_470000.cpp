@@ -4924,3 +4924,154 @@ bool fn_0047C8F0(void* self, uint32_t arg1) {
     return true;
 }
 } // namespace lift_0047C8F0
+
+// [0x00479C80] sub_00479C80 (901 bytes)
+namespace lift_00479C80 {
+// Addresses are kept as uint32_t (the original 32-bit VA space); `self` is the
+// host pointer to the vector object. Argument order for every helper follows the
+// asm push sequence at each call site.
+
+// Known callee 0x005A0380: sub_005A0380 (Auto-lifted identical-shape clone of 0x0046A4D0 (advanceIteratorCounted).)
+extern void ext_005A0380(uint32_t it, uint32_t last, uint32_t guard, uint32_t end, uint32_t* counter);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+extern uint32_t ext_00401AC0(void* self);
+// Known callee 0x00401E80: allocArray28 (Allocates an array of 28-byte elements via MFC80::operator new, throwing std::bad_alloc on size overflow.)
+extern uint32_t ext_00401E80(uint32_t count);
+extern uint32_t ext_0040E230(uint32_t a0, uint32_t a1, uint32_t a2, void* self, uint32_t a4, uint32_t a5);
+// Known callee 0x005A2CB0: sub_005A2CB0 (Auto-lifted identical-shape clone of 0x00599BD0 (thunkCopyTreeRangeStringValues_00599BD0).)
+extern uint32_t ext_005A2CB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_004026B0(void* self, uint32_t first, uint32_t last);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(uint32_t a, uint32_t b);
+extern uint32_t ext_0040D9F0(void* self, ...);
+// Known callee 0x0040E860: sub_0040E860 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern uint32_t ext_0040E860(void* self, uint32_t first, uint32_t last, uint32_t out);
+// Known callee 0x00410D10: Range::get (Zeroes out[0], checks self->+0x04 <= self->+0x08 (unsigned, else invalid-parameter), then writes {self, self->+0x08} to out and returns out.)
+extern uint32_t* ext_00410D10(void* self, uint32_t* out, void* p0);
+extern void ext_005A0BB0(void* it, uint32_t k);
+// Known callee 0x005A0200: copyStringRangeFromTreeIteratorWrapper (Argument-shuffling forwarder to copyStringRangeFromTreeIterator (0x0059FDE0); returns its result unchanged.)
+extern void ext_005A0200(uint32_t container, uint32_t node, uint32_t expectedContainer, uint32_t endNode, uint32_t out);
+// Known callee 0x0040E6C0: sub_0040E6C0 (Auto-lifted identical-shape clone of 0x00406290 (copyStringRange_00406290).)
+extern uint32_t ext_0040E6C0(uint32_t first, uint32_t last, uint32_t dest);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (call dword ptr [0x925134]).
+extern void* mem_00925134;
+
+namespace {
+
+constexpr uint32_t kElemSize = 28u;          // sizeof(element)
+constexpr uint32_t kMaxElems = 0x09249249u;  // max_size = UINT_MAX / 28
+
+// (to - from) / 28 with signed truncation, as the magic-multiply sequence in the asm.
+inline uint32_t elemCount(uint32_t from, uint32_t to) {
+    return static_cast<uint32_t>(static_cast<int32_t>(to - from) / static_cast<int32_t>(kElemSize));
+}
+
+// Pair passed by address to ext_0040D9F0: {vector*, position}.
+struct ItPair {
+    void* vec;
+    uint32_t pos;
+};
+
+}  // namespace
+
+// @name StringVector::insertRange
+// @class StringVector
+// @summary Inserts n elements (advanced from the source range) into a 28-byte-element vector at the given position, growing geometrically or shifting the tail in place, and throws "vector too long" when size + n exceeds max_size.
+// @field StringVector +0x04 uint32_t _First
+// @field StringVector +0x08 uint32_t _Last
+// @field StringVector +0x0C uint32_t _End
+void fn_00479C80(void* self, uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5) {
+    uint32_t n = 0;
+    ext_005A0380(p2, p3, p4, p5, &n);
+    if (n == 0) {
+        return;
+    }
+
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t cap = (first != 0) ? elemCount(first, lift_field<uint32_t>(self, 0x0C)) : 0u;
+    uint32_t size = (first != 0) ? elemCount(first, last) : 0u;
+
+    if (kMaxElems - size < n) {
+        ext_00405FB0(self);  // "vector too long"
+    }
+
+    if (cap < size + n) {
+        // ---- reallocate path ----
+        uint32_t newcap = (kMaxElems - (cap >> 1) >= cap) ? cap + (cap >> 1) : 0u;
+        if (newcap < size + n) {
+            newcap = ext_00401AC0(self) + n;
+        }
+        uint32_t newbuf = ext_00401E80(newcap);
+        uint32_t end18 = newbuf;  // tracks [ebp-0x18] for the unwind funclet
+
+        try {
+            uint32_t oldFirst = lift_field<uint32_t>(self, 0x04);
+            uint32_t r1 = ext_0040E230(oldFirst, p1, newbuf, self, p3, 0u);
+            end18 = r1;
+            uint32_t r3 = ext_005A2CB0(self, p2, p3, p4, p5, r1);
+            end18 = r3;
+            (void)ext_0040E230(p1, last, r3, self, 0u, 0u);
+        } catch (...) {
+            // 479E8D: destroy [newbuf, end18), free newbuf, rethrow
+            ext_004026B0(self, newbuf, end18);
+            ext_006A5C5C(newbuf);
+            ext_006A6DD2(0u, 0u);
+        }
+
+        uint32_t cur = lift_field<uint32_t>(self, 0x04);
+        n += (cur != 0) ? elemCount(cur, last) : 0u;
+        if (cur != 0) {
+            ext_004026B0(self, cur, last);
+            ext_006A5C5C(cur);
+        }
+
+        lift_field<uint32_t>(self, 0x0C) = newbuf + kElemSize * newcap;
+        lift_field<uint32_t>(self, 0x08) = newbuf + kElemSize * n;
+        lift_field<uint32_t>(self, 0x04) = newbuf;
+        return;
+    }
+
+    // ---- in-place path (capacity suffices) ----
+    if (first > last) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+
+    ItPair it{self, last};
+    uint32_t k = ext_0040D9F0(&it, &p0);
+    uint32_t bytes = kElemSize * n;
+
+    if (k < n) {
+        ext_0040E860(self, p1, last, p1 + bytes);
+
+        uint32_t sv[2] = {p2, p3};
+        uint32_t range20[2] = {0u, 0u};
+        uint32_t* out = ext_00410D10(self, range20, &p0);
+        uint32_t k2 = ext_0040D9F0(out);
+        ext_005A0BB0(sv, k2);
+        ext_005A2CB0(self, sv[0], sv[1], p4, p5, lift_field<uint32_t>(self, 0x08));
+
+        lift_field<uint32_t>(self, 0x08) += bytes;
+        ext_005A0200(p2, p3, sv[0], sv[1], p1);
+        return;
+    }
+
+    // ---- tail path (k >= n) ----
+    uint32_t tailEnd = lift_field<uint32_t>(self, 0x08);
+    uint32_t from = tailEnd - bytes;
+    try {
+        uint32_t newLast = ext_0040E860(self, from, tailEnd, tailEnd);
+        lift_field<uint32_t>(self, 0x08) = newLast;
+        ext_0040E6C0(p1, from, tailEnd);
+        ext_005A0200(p2, p3, p4, p5, p1);
+    } catch (...) {
+        // 479F7D: destroy [p1 + 28n, last + 28n), rethrow
+        uint32_t lastNow = lift_field<uint32_t>(self, 0x08);
+        ext_004026B0(self, p1 + bytes, lastNow + bytes);
+        ext_006A6DD2(0u, 0u);
+    }
+}
+} // namespace lift_00479C80

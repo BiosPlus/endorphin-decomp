@@ -8,6 +8,9 @@
 // Recovered field layout for StringVector:
 namespace lifted_layout {
 struct StringVector_Fields {
-    // +0x8   uint8_t*                 end_ptr  (evidence: 0x0043E5D0, 0x00660870)
+    // +0x4   uint32_t                 _First  (evidence: 0x00479C80)
+    // +0x8   uint32_t                 _Last  (evidence: 0x00479C80) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end_ptr  (evidence: 0x0043E5D0, 0x00660870) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 _End  (evidence: 0x00479C80)
 };
 } // namespace lifted_layout
