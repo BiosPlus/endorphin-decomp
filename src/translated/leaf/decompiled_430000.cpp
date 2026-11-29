@@ -7196,3 +7196,43 @@ BOOL __thiscall fn_0043BCA0(void* self, uint32_t value) {
     return TRUE;
 }
 } // namespace lift_0043BCA0
+
+// [0x0043C0F0] sub_0043C0F0 (101 bytes)
+namespace lift_0043C0F0 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, void* valuePtr);
+// Known callee 0x0043BCA0: Unknown::removeFirstMatchAndCompact (Linear-searches the 32-bit element range [begin, end) for value; if found, erases it by shifting the tail down, shrinks end by 4, clears value->+0x44 and returns TRUE. Returns FALSE if not found.)
+extern void ext_0043BCA0(void* self, void* item);
+// Known callee 0x0043BF00: IntrosortLoop (Introsort partition loop over uint32_t range [first,last) with depth limit; falls back to heap sort at depth 0 and finishes small ranges with insertion sort.)
+extern void ext_0043BF00(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+// IAT slot for _invalid_parameter_noinfo (called only when end > cap).
+extern int mem_00925134;
+
+// @name Unknown::removeAndPushSorted_0043C0F0
+// @class Unknown
+// @summary Removes the first match of item from the list at self, pushes a slot onto the self+0x14 vector, sets item->+0x44 = self, then introsorts the [end, cap) range.
+// @field Unknown +0x18 uint32_t* end
+// @field Unknown +0x1C uint32_t* cap
+void fn_0043C0F0(void* self, void* item) {
+    ext_0043BCA0(self, item);
+
+    void* vec = static_cast<uint8_t*>(self) + 0x14;
+    uint32_t local = 0;
+    ext_0041A920(vec, &local);
+    // Original asm clears the low byte of the out-slot after push_back.
+    reinterpret_cast<uint8_t*>(&local)[0] = 0;
+
+    lift_field<void*>(item, 0x44) = self;
+
+    uint32_t* end = lift_field<uint32_t*>(self, 0x18);
+    uint32_t* cap = lift_field<uint32_t*>(self, 0x1C);
+
+    if (end > cap) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    int32_t depth = static_cast<int32_t>(reinterpret_cast<uintptr_t>(cap) -
+                                         reinterpret_cast<uintptr_t>(end)) >> 2;
+    ext_0043BF00(end, cap, depth, local);
+}
+} // namespace lift_0043C0F0

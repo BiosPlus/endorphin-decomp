@@ -870,6 +870,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 defaultValue  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::uint32_t            elemScale  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    embedded  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t*                end  (evidence: 0x0043C0F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  DWORD                    entryCount  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (container, ext_00474F00)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (subobject; passed by address to ext_00474F00)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x18
@@ -936,6 +937,7 @@ struct Unknown_Fields {
     // +0x1C  int32_t                  arrayCount  (evidence: 0x006E8EF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t[0x1C] m_str1 (std::string copy of arg b)  (evidence: 0x006738D0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void* field_0x1c (std::string, copy-constructed from b)  (evidence: 0x0046FB20) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t*                cap  (evidence: 0x0043C0F0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  count  (evidence: 0x006E8E20) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t count (DynArray element count)  (evidence: 0x006E8F70) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    criticalSection  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x1C
