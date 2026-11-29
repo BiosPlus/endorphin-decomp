@@ -35,6 +35,7 @@ struct Obj_Fields {
     // +0x4   uint32_t                 vtable_4  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
     // +0x8   float                    field_0x08  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int                      field_0x08  (evidence: 0x004C8B30) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              field_0x08  (evidence: 0x00507D70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00524540, 0x00524610, 0x0052EC80, 0x0052F7D0, 0x00595B70, 0x00661B50, 0x0068BDF0, 0x006AD290, 0x0077F9E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x08  (evidence: 0x0046C560) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::string              name  (evidence: 0x00687150) // CONFLICT: multiple definitions at +0x8
@@ -54,6 +55,7 @@ struct Obj_Fields {
     // +0x14  float                    field_0x14  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007D6290, 0x007D8470) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    field_0x18  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  std::string              field_0x18  (evidence: 0x00507D70) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x006AD290) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    tree2_head  (evidence: 0x004AEAC0) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    field_0x1C  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x1C

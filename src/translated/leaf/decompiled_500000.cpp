@@ -4675,3 +4675,28 @@ bool fn_00506660(void* self, const void* arg, uint8_t flag) {
     return false;
 }
 } // namespace lift_00506660
+
+// [0x00507D70] sub_00507D70 (140 bytes)
+namespace lift_00507D70 {
+// Known callee 0x00662610: sub_00662610 (51 bytes; initializes a std::string temporary from the C string literal at 0x00A40E68)
+extern void ext_00662610();
+// Known callee 0x00474F00: sub_00474F00 (207 bytes; returns a std::string* built from the self+0x18 member and the argument)
+extern void ext_00474F00();
+// Known callee 0x00476360: sub_00476360 (208 bytes; builds a result object from the self+0x08 member and a std::string temporary)
+extern void ext_00476360();
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+// @name Obj_AssignStringFromArg_00507D70
+// @class Obj
+// @summary Builds a temporary string from the argument, copies it into the self+0x18 member when nonzero, then stores the result from self+0x08 into the out pointer and returns it.
+// @field Obj +0x08 std::string field_0x08
+// @field Obj +0x18 std::string field_0x18
+void fn_00507D70(void* self) {
+    ext_00662610();
+    ext_00474F00();
+    ext_00476360();
+    (void)&mem_00924FD4;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_00507D70
