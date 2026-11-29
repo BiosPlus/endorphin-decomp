@@ -2873,3 +2873,45 @@ void fn_004EE4E0(void* self, const char* name) {
     reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpStr);
 }
 } // namespace lift_004EE4E0
+
+// [0x004EE6B0] sub_004EE6B0 (165 bytes)
+namespace lift_004EE6B0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00AE79F0;
+extern int mem_00AE79EC;
+// MSVCP80 std::string ctor/dtor IAT slots (function pointers live at these addresses).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+typedef void(__thiscall* StringCtorFn)(void* self, const char* s);
+typedef void(__thiscall* StringDtorFn)(void* self);
+
+// @name UnknownOwner::insertUniqueNameOrThrow
+// @class UnknownOwner
+// @summary Lazily initializes a static guard object, then inserts a copy of the given name into the sorted vector owned by self (throwing if it is already present).
+// @field UnknownOwner +0x00 void* field_0x00
+void fn_004EE6B0(void* self, const char* name) {
+    // One-time initialization of the static object at mem_00AE79EC, guarded by bit 0 of mem_00AE79F0.
+    if ((mem_00AE79F0 & 1) == 0) {
+        mem_00AE79F0 |= 1;
+        // Stack argument is not meaningful here: the first dword is overwritten by the vtable store below.
+        ext_0067A670(&mem_00AE79EC, 0);
+        lift_field<uint32_t>(static_cast<void*>(&mem_00AE79EC), 0) = 0x0094BB24u;
+    }
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    StringCtorFn strCtor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    StringDtorFn strDtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+    strCtor(static_cast<void*>(tmp), name);
+
+    void* vec = lift_field<void*>(self, 0);
+    void* key = static_cast<void*>(&mem_00AE79EC);
+    ext_00475960(vec, tmp, &key, true);
+
+    strDtor(static_cast<void*>(tmp));
+}
+} // namespace lift_004EE6B0
