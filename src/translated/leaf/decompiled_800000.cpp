@@ -2055,3 +2055,46 @@ void* fn_0080AC50() {
     return block;
 }
 } // namespace lift_0080AC50
+
+// [0x0080ACF0]
+namespace lift_0080ACF0 {
+// @name CriticalSectionDispatch_0080ACF0
+// @summary Dispatches operations (1, 2, 3) under the global critical section mem_00B73C40, initializing it if needed.
+
+
+extern uint8_t mem_00B73C40[24];
+extern uint32_t mem_00B73C84;
+extern void (*mem_009242E0)(void* lpCriticalSection);
+extern void (*mem_009241BC)(void* lpCriticalSection);
+
+extern void ext_0080AD90(void);
+extern void ext_00814CE2(uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0081E087(uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern uint32_t ext_00833D11(uint32_t arg1);
+
+uint16_t fn_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    if (mem_00B73C84 == 0) {
+        ext_0080AD90();
+    }
+
+    mem_009242E0(mem_00B73C40);
+
+    uint32_t result = op;
+    switch (op) {
+        case 1:
+            result = ext_00833D11(arg1);
+            break;
+        case 2:
+            ext_0081E087(arg1, arg2, arg3);
+            break;
+        case 3:
+            ext_00814CE2(arg1, arg2, arg3);
+            break;
+        default:
+            break;
+    }
+
+    mem_009241BC(mem_00B73C40);
+    return static_cast<uint16_t>(result);
+}
+} // namespace lift_0080ACF0
