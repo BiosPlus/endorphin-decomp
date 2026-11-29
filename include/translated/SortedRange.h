@@ -8,9 +8,9 @@
 // Recovered field layout for SortedRange:
 namespace lifted_layout {
 struct SortedRange_Fields {
-    // +0x4   DWORD                    field_0x04  (evidence: 0x0057CB50, 0x00686030) // CONFLICT: multiple definitions at +0x4
+    // +0x4   DWORD                    field_0x04  (evidence: 0x0057CB50, 0x0057CDC0, 0x00686030) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004206F0) // CONFLICT: multiple definitions at +0x4
-    // +0x8   DWORD                    field_0x08  (evidence: 0x0057CB50, 0x00686030) // CONFLICT: multiple definitions at +0x8
+    // +0x8   DWORD                    field_0x08  (evidence: 0x0057CB50, 0x0057CDC0, 0x00686030) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x004206F0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

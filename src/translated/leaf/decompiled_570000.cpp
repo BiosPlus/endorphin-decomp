@@ -3151,3 +3151,47 @@ L_a65:
     return out;
 }
 } // namespace lift_00572890
+
+// [0x0057CDC0] sub_0057CDC0 (102 bytes)
+namespace lift_0057CDC0 {
+// Known callee 0x0057CB50: SortedRangeLowerBound (thiscall, 2 stack args: out ptr, key; writes {range, node} to out)
+extern void ext_0057CB50(void* self, DWORD* out, DWORD key);
+// _invalid_parameter_noinfo IAT slot (MSVCR80)
+extern void (*mem_00925134)();
+
+// @name SortedRange::LowerBoundNode
+// @class SortedRange
+// @summary Runs the lower-bound search for key, checks range invariants (begin <= end, range back-pointer, node < end), and returns node+4, or 0 when the search hit end.
+// @field SortedRange +0x04 DWORD field_0x04
+// @field SortedRange +0x08 DWORD field_0x08
+DWORD fn_0057CDC0(void* self, DWORD key) {
+    DWORD out[2] = {0, 0};
+    ext_0057CB50(self, out, key);
+
+    auto* base = static_cast<uint8_t*>(self);
+    const DWORD selfId = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    const DWORD begin = *reinterpret_cast<const DWORD*>(base + 0x04);
+    const DWORD end = *reinterpret_cast<const DWORD*>(base + 0x08);
+
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    if (out[0] == 0) {
+        mem_00925134();
+    } else if (out[0] != selfId) {
+        mem_00925134();
+    }
+
+    const DWORD node = out[1];
+    if (node == end) {
+        return 0;
+    }
+
+    if (node >= end) {
+        mem_00925134();
+    }
+
+    return node + 4;
+}
+} // namespace lift_0057CDC0
