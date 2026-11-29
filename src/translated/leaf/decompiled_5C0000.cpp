@@ -4712,3 +4712,45 @@ void fn_005CDC10(void* self, const char* a1) {
         static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_005CDC10
+
+// [0x005CDCC0] sub_005CDCC0 (165 bytes)
+namespace lift_005CDCC0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00B44564;
+extern int mem_00B44560;
+// MSVCP80 IAT slots (function pointers): std::string(const char*) ctor and std::string dtor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::insertStaticNameUnique_005CDCC0
+// @class Unknown
+// @summary Lazily initializes a function-local static (guard bit 0 of mem_00B44564), builds a temporary std::string from name, inserts it into the sorted vector at *self via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
+// @field Unknown +0x00 void* sortedVector
+void fn_005CDCC0(void* self, const char* name) {
+    using StringCtorFn = void (*)(void* thisPtr, const char* s);
+    using StringDtorFn = void (*)(void* thisPtr);
+
+    // Function-local static guard (one-time init of the object at mem_00B44560).
+    if ((mem_00B44564 & 1) == 0) {
+        mem_00B44564 |= 1;
+        ext_0067A670(&mem_00B44560);
+        mem_00B44560 = 0x0096490C;
+    }
+
+    // Temporary std::string object (MSVC 2005 layout is 0x1C bytes).
+    alignas(8) uint8_t tmp[0x1C];
+    reinterpret_cast<StringCtorFn>(mem_00924FE4)(tmp, name);
+
+    // Pointer-to-pointer argument: a2 is the address of a slot holding &mem_00B44560.
+    const void* staticSlot = static_cast<const void*>(&mem_00B44560);
+    const void* const* a2 = &staticSlot;
+
+    const void* vec = lift_field<const void*>(self, 0x00);
+    ext_00475960(const_cast<void*>(vec), tmp, a2, true);
+
+    reinterpret_cast<StringDtorFn>(mem_00924FF4)(tmp);
+}
+} // namespace lift_005CDCC0
