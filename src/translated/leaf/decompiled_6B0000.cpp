@@ -3648,3 +3648,34 @@ void fn_006B6600(void* self, int32_t flag, int32_t /*arg2: popped by ret 8, neve
 }
 } // namespace lift_00448810
 } // namespace lift_006B6600
+
+// [0x006BA0C0] sub_006BA0C0 (128 bytes)
+namespace lift_006BA0C0 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006B9F80: sub_006B9F80 (192B, cdecl, three stack arguments)
+extern void ext_006B9F80(void* a, void* b, void* c);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.) Takes its object in ecx (thiscall).
+extern void ext_006B9D70(void* self);
+
+// @name callWithTempCString
+// @summary Builds a temporary from the C string arg3, forwards (arg1, arg2, temp) to ext_006B9F80, tears down the guard object, and returns arg1.
+void* fn_006BA0C0(void* arg1, void* arg2, const char* arg3) {
+    // 0x5c-byte local frame (the original sub esp, 0x50 plus saved SEH/return words).
+    // The MSVC SEH frame link (fs:[0] push/restore and handler 0x008b93df) is omitted:
+    // it only exists for unwinding and cannot be expressed portably.
+    alignas(8) uint8_t frame[0x5c] = {};
+
+    // Temporary object at frame+0x0c; the callee returns it as this.
+    void* tmp = ext_006B9D80(frame + 0x0c, arg3);
+
+    lift_field<uint32_t>(frame, 0x58) = 1;
+    ext_006B9F80(arg1, arg2, tmp);
+
+    lift_field<uint32_t>(frame, 0x00) = 1;
+    lift_field<uint8_t>(frame, 0x58) = 0;
+    ext_006B9D70(frame + 0x04);
+
+    return arg1;
+}
+} // namespace lift_006BA0C0
