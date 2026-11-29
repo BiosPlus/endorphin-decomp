@@ -10,6 +10,7 @@
 // Recovered field layout for NewCharacterDialog:
 namespace lifted_layout {
 struct NewCharacterDialog_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x0040E040)
     // +0x3B4 void*                    field_0x3b4  (evidence: 0x0040B7B0)
     // +0x428 void*                    field_0x428  (evidence: 0x0040B7B0)
     // +0x49C uint8_t                  field_0x49C  (evidence: 0x0040B780)
