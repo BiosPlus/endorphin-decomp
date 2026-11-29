@@ -1910,3 +1910,41 @@ extern uint32_t __thiscall fn_005DFD20(void* self, KeyArg arg) {
     return arg.tag;
 }
 } // namespace lift_005DFD20
+
+// [0x005DC480] sub_005DC480 (66 bytes)
+namespace lift_005DC480 {
+// Known callee 0x00552940: sub_00552940 (thiscall, no args)
+extern void ext_00552940();
+// Known callees listed for this function (not directly used in the 66-byte body)
+extern void ext_005DF720();
+extern void ext_005DF840();
+extern void ext_006A5C5C();
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00925134;
+
+// @name Unknown::invokeTargetVirtual50WithNodeValue
+// @class Unknown
+// @summary If a target at +0x4 exists, validates the iterator at +0x0 (+8) and calls target vslot 0x50 with the node value at +0x8; otherwise tail-calls sub_00552940.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* target
+void fn_005DC480(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    (void)&ext_005DF720; (void)&ext_005DF840; (void)&ext_006A5C5C;
+    uint8_t* target = *reinterpret_cast<uint8_t**>(base + 0x4);
+    if (target == nullptr) {
+        reinterpret_cast<void(__thiscall*)(void*)>(&ext_00552940)(self);
+        return;
+    }
+    auto invalid = reinterpret_cast<void(*)()>(mem_00925134);
+    uint8_t* it = *reinterpret_cast<uint8_t**>(base) + 8;
+    if (*reinterpret_cast<uint32_t*>(it) == 0) invalid();
+    uint8_t* head = *reinterpret_cast<uint8_t**>(it);
+    uint8_t* cur = *reinterpret_cast<uint8_t**>(it + 4);
+    if (cur == *reinterpret_cast<uint8_t**>(head + 4)) invalid();
+    uint8_t* node = *reinterpret_cast<uint8_t**>(it + 4);
+    uint32_t value = *reinterpret_cast<uint32_t*>(node + 8);
+    uint8_t* vtbl = *reinterpret_cast<uint8_t**>(target);
+    auto fn = *reinterpret_cast<void(__thiscall**)(void*, uint32_t)>(vtbl + 0x50);
+    fn(target, value);
+}
+} // namespace lift_005DC480
