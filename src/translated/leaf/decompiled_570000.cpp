@@ -2972,3 +2972,182 @@ void __thiscall fn_00572A90(void* self, void* ret, const void* key) {
     insertAt(comp, y);
 }
 } // namespace lift_00572A90
+
+// [0x00572890] sub_00572890 (508 bytes)
+namespace lift_00572890 {
+// Known callee 0x00572720: Unknown::createWithCopiedString (Allocates a 0x3C-byte record, stores three dwords, copies a string into the embedded sub-object, sets a flag byte, and returns the record (NULL on allocation failure).)
+extern uint32_t ext_00572720(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t src, uint8_t flag);
+extern int mem_0092C530;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+
+// Tree rotation helpers (thiscall in the original: this = tree, node = pivot).
+extern void ext_0046FF90(uint32_t self, uint32_t node);
+extern void ext_004EF730(uint32_t self, uint32_t node);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exception_object, uint32_t throw_info);
+
+namespace {
+
+// 32-bit guest addresses are held as Addr values; they are materialised as host pointers only at access.
+using Addr = uint32_t;
+
+inline void* ptr_of(Addr a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline Addr& word(Addr base, ptrdiff_t off) {
+    return lift_field<Addr>(ptr_of(base), off);
+}
+
+inline uint8_t& byte_at(Addr base, ptrdiff_t off) {
+    return lift_field<uint8_t>(ptr_of(base), off);
+}
+
+} // namespace
+
+// @name _Tree::InsertStringNodeAtHint
+// @class _Tree
+// @summary Allocates a string node via ext_00572720, links it at hint (or head when hint is end), rebalances the red-black tree, and writes {tree, node} to out.
+// @field _Tree +0x04 void* _Head
+// @field _Tree +0x08 uint32_t _Size
+// @field _TreeNode +0x00 void* _Left
+// @field _TreeNode +0x04 void* _Parent
+// @field _TreeNode +0x08 void* _Right
+// @field _TreeNode +0x38 uint8_t _Color
+// @field _TreeNode +0x39 uint8_t _Isnil
+uint32_t fn_00572890(void* self, uint32_t out, uint32_t flag, uint32_t hint, uint32_t src) {
+    const Addr S = static_cast<Addr>(reinterpret_cast<uintptr_t>(self));
+    Addr H = 0, node = 0, z = 0, loc = 0, P = 0, G = 0, U = 0, X = 0, T = 0, TL = 0, R = 0, Z = 0, Pp = 0;
+
+    // Size limit check: std::length_error("map/set<T> too long").
+    if (word(S, 0x08) >= 0x05D1745Cu) {
+        // Message string 0x0092C530 and exception vtable slots 0x00928ECC / 0x00928ED8 are
+        // carried as VA constants; the MSVCP80/MSVCR80 import slots (0x00924FE0, 0x00924FE4,
+        // 0x009251C4) are not called in portable code.
+        (void)&mem_0092C530;
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        void* exc_obj[2] = {ptr_of(0x00928ECCu), ptr_of(0x00928ED8u)};
+        ext_006A6DD2(exc_obj, 0x009CDF20u);
+    }
+
+    node = ext_00572720(word(S, 4), hint, word(S, 4), src, 0);
+    word(S, 0x08) += 1;
+    H = word(S, 4);
+
+    if (hint == H) {
+        word(H, 4) = node;
+        word(word(S, 4), 0) = node;
+        word(word(S, 4), 8) = node;
+    } else if ((flag & 0xFFu) != 0) {
+        word(hint, 0) = node;
+        if (hint == word(word(S, 4), 0)) {
+            word(word(S, 4), 0) = node;
+        }
+    } else {
+        word(hint, 8) = node;
+        if (hint == word(word(S, 4), 8)) {
+            word(word(S, 4), 8) = node;
+        }
+    }
+
+    // Fixup phase.
+    z = node;
+    if (byte_at(word(node, 4), 0x38) != 0) {
+        goto L_a65;
+    }
+    loc = node + 4;
+
+L980:
+    P = word(loc, 0);
+    G = word(P, 4);
+    if (P != word(G, 0)) {
+        goto L9DA;
+    }
+    U = word(G, 8);
+    if (byte_at(U, 0x38) != 0) {
+        goto L9AB;
+    }
+    // Uncle black, mirrored recolor.
+    byte_at(P, 0x38) = 1;
+    byte_at(U, 0x38) = 1;
+    byte_at(word(P, 4), 0x38) = 0;
+    z = word(P, 4);
+    goto L_a55;
+
+L9AB:
+    if (z == word(P, 8)) {
+        z = P;
+        ext_0046FF90(S, z);
+    }
+    X = word(z, 4);
+    byte_at(X, 0x38) = 1;
+    G = word(word(z, 4), 4);
+    byte_at(G, 0x38) = 0;
+    G = word(word(z, 4), 4);
+    ext_004EF730(S, G);
+    goto L_a55;
+
+L9DA:
+    U = word(G, 0);
+    if (byte_at(U, 0x38) != 0) {
+        goto L9F8;
+    }
+    byte_at(P, 0x38) = 1;
+    byte_at(U, 0x38) = 1;
+    byte_at(word(P, 4), 0x38) = 0;
+    z = word(P, 4);
+    goto L_a55;
+
+L9F8:
+    if (z == word(P, 0)) {
+        z = P;
+        ext_004EF730(S, z);
+    }
+
+L_a06:
+    X = word(z, 4);
+    byte_at(X, 0x38) = 1;
+    G = word(word(z, 4), 4);
+    byte_at(G, 0x38) = 0;
+    G = word(word(z, 4), 4);
+    T = word(G, 8);
+    word(G, 8) = word(T, 0);
+    TL = word(T, 0);
+    if (byte_at(TL, 0x39) == 0) {
+        word(TL, 4) = G;
+    }
+    word(T, 4) = word(G, 4);
+    R = word(S, 4);
+    if (G == word(R, 4)) {
+        word(R, 4) = T;
+    } else {
+        Pp = word(G, 4);
+        if (G == word(Pp, 0)) {
+            word(Pp, 0) = T;
+        } else {
+            word(Pp, 8) = T;
+        }
+    }
+    word(T, 0) = G;
+    word(G, 4) = T;
+
+L_a55:
+    Z = word(z, 4);
+    loc = z + 4;
+    if (byte_at(Z, 0x38) == 0) {
+        goto L980;
+    }
+
+L_a65:
+    R = word(S, 4);
+    X = word(R, 4);
+    byte_at(X, 0x38) = 1;
+    word(out, 4) = node;
+    word(out, 0) = S;
+    return out;
+}
+} // namespace lift_00572890
