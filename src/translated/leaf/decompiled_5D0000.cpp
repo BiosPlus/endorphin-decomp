@@ -1790,3 +1790,46 @@ void* fn_005DEFA0(void* self, uint32_t* out, const void* arg2) {
     return out;
 }
 } // namespace lift_005DEFA0
+
+// [0x005DFEB0] sub_005DFEB0 (40 bytes)
+namespace lift_005DFEB0 {
+// MSVCP80 std::string copy-ctor import slot (thiscall; receiver in ecx, source pointer on stack).
+extern int mem_00924FE0;
+// MSVC x86 std::string layout (0x1C bytes); used only as the by-value temporary.
+struct StdString28 {
+    uint8_t bytes[0x1C];
+};
+
+// Callee 0x005DFD20: thiscall on this+4, takes a 28-byte std::string by value and a dword arg.
+extern void ext_005DFD20(void* self, StdString28 tmp, uint32_t a1);
+
+namespace {
+
+inline void* addr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// std::string copy-construct via the MSVCP80 import slot (thiscall emulated with a plain call).
+inline void string_copy_construct(void* dst, const void* src) {
+    using CopyCtorFn = void (*)(void* self, const void* other);
+    reinterpret_cast<CopyCtorFn>(addr(static_cast<uint32_t>(mem_00924FE0)))(dst, src);
+}
+
+}  // namespace
+
+// @name forwardStringToSubobject_005DFEB0
+// @summary Copy-constructs a temporary std::string from the string referenced by arg2 and forwards it by value, together with arg1, to sub_005DFD20 on the embedded subobject at self+0x04.
+// @field <Class> +0x04 void* field_0x04 (embedded subobject; address only, passed as this to sub_005DFD20)
+// Stack args: a1 (uint32_t, forwarded unchanged) and a2 (const std::string*, copy source). ret 8.
+void fn_005DFEB0(void* self, uint32_t a1, const void* a2) {
+    // Temporary std::string built from *a2 (lives on the stack in the original).
+    StdString28 tmp{};
+    string_copy_construct(&tmp, a2);
+
+    // Original stores the temp's address into the caller's a1 arg slot; that slot is never
+    // read again, so it is a dead store and is omitted here.
+
+    // Subobject at self+0x04 is passed as this; temp and a1 are forwarded as stack args.
+    ext_005DFD20(static_cast<uint8_t*>(self) + 0x04, tmp, a1);
+}
+} // namespace lift_005DFEB0
