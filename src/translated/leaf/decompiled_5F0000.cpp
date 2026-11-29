@@ -3079,3 +3079,62 @@ void fn_005F23C0(void* self) {
     msvc_string_dtor(str_c);
 }
 } // namespace lift_005F23C0
+
+// [0x005F24C0] sub_005F24C0 (244 bytes)
+namespace lift_005F24C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+// Known callee 0x006798D0: sub_006798D0 (91B)
+extern void* ext_006798D0(void* a, void* b);
+// Known callee 0x006790C0: sub_006790C0 (122B)
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520; returns the object's address.)
+extern void* ext_004CDEE0(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; throws if duplicate and throw_on_dup is set.)
+extern bool ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+// Known callee 0x0043A910: sub_0043A910 (245B)
+extern void ext_0043A910(void* self, void* a, void* b, uint32_t c);
+
+// MSVCP80 std::string slots (IAT): empty(), operator=(const string&), ~string()
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name Lifted_005F24C0
+// @class <ClassName> (optional)
+// @summary Builds a bool-string, conditionally stores it, and inserts a copy into a sorted vector on a static object.
+// @field  (arg block) +0x00 std::string <name_unknown>
+void fn_005F24C0(uint8_t* args) {
+    // Stack-argument block: args points at the caller-pushed area (frame +0x48).
+    // Layout recovered from the disassembly; string objects are 0x1C bytes (MSVC 2005 std::string).
+    alignas(8) uint8_t s_tmp[0x1C] = {};
+    alignas(8) uint8_t s_out[0x1C] = {};
+    uint8_t* arg_str = args;
+    uint8_t* arg_out = args + 4;
+    uint8_t* arg_flag = args + 0x1C;
+
+    ext_0066AD10(s_tmp, 0xA85488u);
+
+    bool arg_empty = reinterpret_cast<bool (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FEC))(arg_str);
+    if (arg_empty) {
+        reinterpret_cast<void* (__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC))(arg_out, s_tmp);
+    }
+
+    if (*arg_flag != 0) {
+        void* name = ext_004CA3E0(s_out);
+        void* r = ext_006798D0(name, s_tmp);
+        ext_006790C0(r);
+        reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s_out);
+    }
+
+    void* obj = ext_004CDEE0();
+    uint8_t* vec = static_cast<uint8_t*>(obj);
+    ext_005F1010(vec + 4, s_tmp, reinterpret_cast<const uint32_t*>(s_out), 1);
+    ext_0043A910(vec + 0x14, s_tmp, s_out, 1);
+
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s_out);
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s_tmp);
+}
+} // namespace lift_005F24C0
