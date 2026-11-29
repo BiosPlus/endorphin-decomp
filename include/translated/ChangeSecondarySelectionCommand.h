@@ -11,5 +11,9 @@
 namespace lifted_layout {
 struct ChangeSecondarySelectionCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x004AFDE0)
+    // +0x10  void*                    child  (evidence: 0x004AFE10)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x004AFE10)
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x004AFE10)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x004AFE10)
 };
 } // namespace lifted_layout

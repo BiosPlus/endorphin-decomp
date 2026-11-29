@@ -28,3 +28,24 @@ void* __thiscall fn_004AFDE0(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_004AFDE0
+
+// [0x004AF870] sub_004AF870: thiscall helper; ecx = this+0x10, args (this+0x14, this+0x74, this+0x54); callee pops args.
+namespace lift_004AFE10 {
+extern void __thiscall ext_004AF870(void* self, void* a14, uint32_t v74, void* a54);
+
+// [0x004AFE10] ChangeSecondarySelectionCommand::vfunc_1 (21 bytes)
+// @name ChangeSecondarySelectionCommand::vfunc_1
+// @class ChangeSecondarySelectionCommand
+// @summary Forwards the sub-objects at +0x14 and +0x54 and the dword at +0x74 to ext_004AF870, called on the object at +0x10.
+// @field ChangeSecondarySelectionCommand +0x10 void* child
+// @field ChangeSecondarySelectionCommand +0x14 uint8_t field_0x14
+// @field ChangeSecondarySelectionCommand +0x54 uint8_t field_0x54
+// @field ChangeSecondarySelectionCommand +0x74 uint32_t field_0x74
+void __thiscall fn_004AFE10(void* self) {
+    void* child = lift_field<void*>(self, 0x10);
+    void* a14 = reinterpret_cast<uint8_t*>(self) + 0x14;
+    void* a54 = reinterpret_cast<uint8_t*>(self) + 0x54;
+    uint32_t v74 = lift_field<uint32_t>(self, 0x74);
+    ext_004AF870(child, a14, v74, a54);
+}
+} // namespace lift_004AFE10
