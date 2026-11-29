@@ -3413,3 +3413,30 @@ uint32_t* fn_00713510(uint32_t* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00713510
+
+// [0x007156E0] sub_007156E0 (48 bytes)
+namespace lift_007156E0 {
+// Callees. Conventions inferred from the asm:
+//  - ext_006DC460: this in ecx, returns 32-bit value in eax (Unknown::GetValueIfCountPositive)
+//  - ext_006C9600: this in ecx, one float stack argument (callee-cleaned), returns pointer in eax
+//  - ext_006CD330: this in ecx, no stack arguments
+extern uint32_t ext_006DC460(void* self);
+extern void*    ext_006C9600(void* self, float arg);
+extern void     ext_006CD330(void* self);
+
+// @name Unknown::ForwardFloatIfTypeTwo
+// @class Unknown
+// @summary If this->field_0x0C == 2, gets the value from the sub-object at this->field_0x04 via sub_006DC460, passes (float)arg to sub_006C9600 on that result, then calls sub_006CD330 on its return value.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C int32_t field_0x0C
+void fn_007156E0(void* self, double arg) {
+    if (lift_field<int32_t>(self, 0x0C) != 2) {
+        return;
+    }
+    void* inner = lift_field<void*>(self, 0x04);
+    const uint32_t value = ext_006DC460(inner);
+    void* target = ext_006C9600(reinterpret_cast<void*>(static_cast<uintptr_t>(value)),
+                                static_cast<float>(arg));
+    ext_006CD330(target);
+}
+} // namespace lift_007156E0
