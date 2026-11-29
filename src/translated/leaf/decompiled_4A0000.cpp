@@ -3113,3 +3113,41 @@ L79C:
 }
 } // namespace lift_00667490
 } // namespace lift_004A6350
+
+// [0x004A54D0] sub_004A54D0 (165 bytes)
+namespace lift_004A54D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern int mem_00ADE130;   // function-static guard word (bit 0 = initialized)
+extern int mem_00ADE12C;   // function-static object (vtable pointer at +0)
+extern int mem_00924FE4;   // MSVCP80 IAT slot: std::string(const char*) ctor
+extern int mem_00924FF4;   // MSVCP80 IAT slot: std::string dtor
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* text);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::insertCStringIntoSortedVector
+// @class UnknownClass
+// @summary Lazily initializes a function-static object, copies the C string arg into a temporary std::string, inserts it into the sorted vector held at *self (throwing on duplicate), then destroys the temporary.
+// @field UnknownClass +0x00 void* field_0x00 (pointer to the sorted Vector)
+void __thiscall fn_004A54D0(void* self, const char* arg) {
+    // Function-local static initialization guard (bit 0 of mem_00ADE130).
+    if ((static_cast<uint32_t>(mem_00ADE130) & 0x1u) == 0) {
+        mem_00ADE130 = static_cast<int>(static_cast<uint32_t>(mem_00ADE130) | 0x1u);
+        // Base-constructor call on the static object, then install its vtable.
+        ext_0067A670(&mem_00ADE12C, 0);
+        *reinterpret_cast<uint32_t*>(&mem_00ADE12C) = 0x940E1Cu;
+    }
+
+    // Temporary std::string (MSVCP80 layout is 0x1C bytes).
+    alignas(4) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(tmp, arg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &mem_00ADE12C, true);
+
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_004A54D0
