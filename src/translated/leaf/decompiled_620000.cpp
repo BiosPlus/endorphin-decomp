@@ -5846,3 +5846,72 @@ void fn_00628E60(void* self, const char* a1) {
     ext_00475960(vec, tmp, &staticObj, true);
 }
 } // namespace lift_00628E60
+
+// [0x0062FC30] sub_0062FC30 (244 bytes)
+namespace lift_0062FC30 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow (Copies *name into a temporary std::string and inserts it into this's sorted unique string vector; returns true if inserted. If not inserted and throwOnDuplicate is set, builds an exception string from the global bool-string and throws it via CxxThrowException.)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+extern void ext_0043A910(void* self, const void* name, const void* str, bool flag);
+// MSVCP80 std::string slots (IAT): empty(), operator=, ~basic_string
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// Opaque MSVC std::string (28 bytes) frame layout for this function.
+struct Frame {
+    alignas(4) uint8_t text[0x1C];  // +0x00: string written by ext_0066AD10
+    alignas(4) uint8_t tmp[0x1C];   // +0x1C: temporary string for ext_0060E820
+    uint8_t unk38[0x08];            // +0x38: not touched directly here (EH bookkeeping)
+    alignas(4) uint8_t g[0x1C];     // +0x48: guarded string
+    uint32_t flagCell;              // +0x64: byte tested before use; holds 0x0062F810 later
+};
+
+static inline bool strEmpty(const void* s) {
+    return (*reinterpret_cast<bool (**)(const void*)>(&mem_00924FEC))(s);
+}
+static inline void strAssign(void* dst, const void* src) {
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FDC))(dst, src);
+}
+static inline void strDtor(void* s) {
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(s);
+}
+
+// @name Unknown::registerBoolStringKey
+// @class Unknown
+// @summary Builds a bool-string into a guarded temporary, then registers the key 0x0062F810 in the shared container at this+0x04 (throwing on duplicate).
+// @field Unknown +0x04 Container registry
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_0062FC30() {
+    Frame f{};
+
+    ext_0066AD10(&f.text, static_cast<uint8_t>(0xF4));
+
+    if (strEmpty(f.g)) {
+        strAssign(f.g, f.text);
+    }
+
+    if (*reinterpret_cast<uint8_t*>(&f.flagCell) != 0) {
+        void* p = ext_0060E820(f.tmp);
+        void* r = ext_006798D0(p, f.text);
+        ext_006790C0(r);
+        strDtor(f.tmp);
+    }
+
+    uint8_t* self = static_cast<uint8_t*>(ext_00610480());
+    uint32_t value = 0x0062F810u;
+    f.flagCell = value;
+    ext_0062D010(self + 0x04, f.g, &f.flagCell, true);
+    ext_0043A910(self + 0x14, f.g, f.text, true);
+
+    strDtor(f.text);
+    strDtor(f.g);
+}
+} // namespace lift_0062FC30
