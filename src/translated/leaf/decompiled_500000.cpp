@@ -7472,3 +7472,38 @@ void fn_0050E2F0(void* self) {
     ext_0050E2B0(self);
 }
 } // namespace lift_0050E2F0
+
+// [0x0050F900] sub_0050F900 (110 bytes)
+namespace lift_0050F900 {
+// Known callee 0x0050F220: Unknown::insertCStringUniqueWithThrow_0050F220
+extern void ext_0050F220(void* this_ptr, uint32_t arg0);
+// Known callee 0x0050F2A0: Unknown::insertCStringUniqueWithThrow_0050F2A0
+extern void ext_0050F2A0(void* this_ptr, uint32_t arg0);
+// Known callee 0x0050F320: Unknown::insertCStringUniqueWithThrow_0050F320
+extern void ext_0050F320(void* this_ptr, uint32_t arg0);
+// Known callee 0x0050F3A0: Unknown::insertCStringUniqueWithThrow_0050F3A0
+extern void ext_0050F3A0(void* this_ptr, uint32_t arg0);
+// Known callee 0x0050F420: Unknown::insertCStringUniqueThrow_0050F420
+extern void ext_0050F420(void* self, uint32_t a1);
+// Known callee 0x0050F4A0: Owner::insertUniqueName_0050F4A0
+extern void ext_0050F4A0(void* self, const char* msg);
+// Known callee 0x0050F870: sub_0050F870
+extern void* ext_0050F870(void* self, void* out, const char* arg);
+extern uint32_t mem_00A9FA08;
+extern uint32_t mem_00A9F998;
+extern uint32_t mem_00A9FA30;
+extern uint32_t mem_00A9F960;
+
+// @name Unknown::insertAllCStringsUnique_0050F900
+// @summary Builds a temporary slot via ext_0050F870, then inserts six constant strings/pointers into it through the 0x0050F220..0x0050F4A0 insert helpers.
+void fn_0050F900(void* self) {
+    uint32_t slot = 0;
+    ext_0050F870(self, &slot, nullptr);
+    ext_0050F220(&slot, 0x950A4C);
+    ext_0050F2A0(&slot, mem_00A9FA08);
+    ext_0050F320(&slot, mem_00A9F998);
+    ext_0050F3A0(&slot, mem_00A9FA30);
+    ext_0050F420(&slot, mem_00A9F960);
+    ext_0050F4A0(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x950A3C)));
+}
+} // namespace lift_0050F900
