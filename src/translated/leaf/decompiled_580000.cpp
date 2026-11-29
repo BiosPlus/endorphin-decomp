@@ -2302,3 +2302,61 @@ void* fn_00589190(void* key, void* arg2, uint8_t flag) {
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00589190
+
+// [0x005886F0] sub_005886F0 (211 bytes)
+namespace lift_005886F0 {
+// Callees (names per liftwork callee metadata)
+extern void* __thiscall ext_004142E0(void* self, const void* a, const void* b);
+extern void* ext_004276B0(void* dst, const void* src);
+extern void* ext_00585270(void);
+extern bool __thiscall ext_005CD120(void* self, const void* value);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 std::string slots (IAT contents, see mem_ notes in liftwork metadata)
+extern int mem_00924FE0;  // basic_string copy ctor
+extern int mem_00924FF4;  // basic_string dtor
+
+// Typed views of the IAT slots (thiscall)
+using StrCopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+using StrDtorFn     = void  (__thiscall*)(void* self);
+
+// @name Vector::InsertUniqueName
+// @class Vector
+// @summary Inserts a copy of a std::string into the sorted vector if not already present; returns true when inserted. If not inserted and throwOnDup is set, throws an exception built from the name and a static string.
+bool fn_005886F0(void* self, const void* name, bool throwOnDup) {
+    // Original reads the first dword of the name object (result stored to a dead local).
+    (void)*static_cast<const volatile uint32_t*>(name);
+
+    bool inserted;
+    {
+        // 24-byte MSVC std::string temporary (copy of *name)
+        alignas(8) unsigned char key[0x18];
+        auto copyCtor = reinterpret_cast<StrCopyCtorFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+        auto dtor = reinterpret_cast<StrDtorFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+        copyCtor(key, name);
+        inserted = ext_005CD120(self, key);
+        dtor(key);
+    }
+
+    if (inserted) {
+        return true;
+    }
+    if (!throwOnDup) {
+        return false;
+    }
+
+    // Build the exception message and throw.
+    alignas(8) unsigned char msg[0x18];
+    ext_004276B0(msg, name);
+    void* staticStr = ext_00585270();
+
+    alignas(8) unsigned char exc[0x18];
+    ext_004142E0(exc, staticStr, msg);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278)));
+    // Unreachable: _CxxThrowException never returns.
+    std::abort();
+}
+} // namespace lift_005886F0
