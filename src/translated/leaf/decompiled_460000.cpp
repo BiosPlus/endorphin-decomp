@@ -3878,3 +3878,21 @@ void* fn_00467030(void* self, DWORD src) {
     return self;
 }
 } // namespace lift_00467030
+
+// [0x0046F810]
+namespace lift_0046F810 {
+extern void ext_0067AFB0(void* self);
+extern void __thiscall ext_0067AE00(void* self, uint32_t mode);
+extern void ext_00661620();
+
+// @name Unknown::startWorkerThreadLowestPriority_0046F810
+// @class Unknown
+// @summary Starts the worker thread at +0x128 and sets its priority to lowest (mode 2).
+// @field Unknown +0x128 uint8_t[] field_0x128
+void __thiscall sub_0046F810(void* self) {
+    (void)&ext_00661620;
+    void* thread_ctrl = static_cast<uint8_t*>(self) + 0x128;
+    ext_0067AFB0(thread_ctrl);
+    ext_0067AE00(thread_ctrl, 2);
+}
+} // namespace lift_0046F810
