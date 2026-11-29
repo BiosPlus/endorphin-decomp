@@ -1862,6 +1862,7 @@ struct Unknown_Fields {
     // +0xAC  FILE*                    file  (evidence: 0x0074F990) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    file_handle  (evidence: 0x00772150) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the child at +0x158; becomes `this` for the forward)  (evidence: 0x005B7040) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  std::string              modelName  (evidence: 0x00564E60) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    ownedObject  (evidence: 0x0048DDA0, 0x005CF340) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
@@ -2733,7 +2734,7 @@ struct Unknown_Fields {
     // +0x480 uint32_t                 field_0x480  (evidence: 0x004030F0)
     // +0x490 DWORD                    field_0x490  (evidence: 0x00702780)
     // +0x494 void*                    field_0x494  (evidence: 0x00565120) // CONFLICT: multiple definitions at +0x494
-    // +0x494 void*                    scene  (evidence: 0x00564FE0, 0x00565060) // CONFLICT: multiple definitions at +0x494
+    // +0x494 void*                    scene  (evidence: 0x00564E60, 0x00564FE0, 0x00565060) // CONFLICT: multiple definitions at +0x494
     // +0x4A0 int32_t                  field_0x4A0  (evidence: 0x00537250)
     // +0x4C4 uint32_t                 field_0x4C4  (evidence: 0x004030F0, 0x00408050, 0x0040BE90)
     // +0x4C8 void*                    field_0x4C8  (evidence: 0x006C3420)

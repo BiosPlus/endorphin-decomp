@@ -2808,3 +2808,51 @@ int fn_00564530(void* self, int n, int m) {
     return n;
 }
 } // namespace lift_00564530
+
+// [0x00564E60] sub_00564E60 (165 bytes)
+namespace lift_00564E60 {
+// Known callee 0x007C56CA: thunk_XSIFtk-3.6.2.1_?Root@CSLScene@@QAEPAVCSLModel@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?Root@CSLScene@@QAEPAVCSLModel@@XZ.)
+extern void* ext_007C56CA(void* scene);
+// Known callee 0x007C56D0: thunk_XSIFtk-3.6.2.1_?FindModel@CSLScene@@QAEPAVCSLModel@@PAD@Z (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?FindModel@CSLScene@@QAEPAVCSLModel@@PAD@Z.)
+extern void* ext_007C56D0(void* scene, const char* name);
+
+// MSVCP80 import slots and rdata/data operands. The std::string operations are
+// expressed with portable std::string, so these slots are referenced metadata-only.
+extern int mem_00924FE0;
+extern int mem_009250F4;
+extern int mem_00924FD4;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern std::string mem_00B39B5C;   // global std::string compared against the name
+extern const char mem_00928B5D[];  // string literal used as the fallback name
+
+// @name Unknown::findModelOrRoot_00564E60
+// @class Unknown
+// @summary Look up the model named by the string at +0xAC in the scene at +0x494; fall back to the scene root when the lookup returns null.
+// @field Unknown +0xAC std::string modelName
+// @field Unknown +0x494 void* scene
+void* fn_00564E60(void* self) {
+    // Copy of the std::string stored at +0xAC.
+    std::string name = lift_field<std::string>(self, 0xAC);
+
+    // If the name differs from the global comparison string, use the fallback literal.
+    if (name.compare(mem_00B39B5C) != 0) {
+        name = mem_00928B5D;
+    }
+
+    void* scene = lift_field<void*>(self, 0x494);
+    void* model = ext_007C56D0(scene, name.c_str());
+    if (model == nullptr) {
+        model = ext_007C56CA(scene);
+    }
+
+    // Metadata-only references to the original import slots (no call emitted).
+    (void)&mem_00924FE0;
+    (void)&mem_009250F4;
+    (void)&mem_00924FD4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    return model;
+}
+} // namespace lift_00564E60
