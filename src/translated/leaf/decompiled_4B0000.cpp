@@ -5149,3 +5149,64 @@ void fn_004B6A60(void* self, uint32_t index) {
 }
 } // namespace lift_0046B120
 } // namespace lift_004B6A60
+
+// [0x004BC5B0] sub_004BC5B0 (282 bytes)
+namespace lift_004BC5B0 {
+// Known callee 0x00500340: lowerBoundByVirtualKey (Binary lower_bound over an array of object pointers; each element's virtual slot 9 yields a key compared against value via mem_00924EF4.)
+extern void* ext_00500340(void** first, void** last, const void* value);
+// Known callee 0x004B7540: InitOnceGlobalString_004B7540 (One-time initializer for global string at mem_00AE163C; returns its address.)
+extern void* ext_004B7540();
+// Callee 0x004142E0 (302B): thiscall string-construct helper, ecx = destination, arg = source string.
+extern void ext_004142E0(void* dst, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* info);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void ext_0059A140(void* self, void* out, void* a2, void* a3, void* a4);
+extern int mem_0088A3A8;
+extern int mem_00925134;
+extern int mem_00924FC4;
+extern int mem_009D1278;
+
+// @name Unknown::findKeyOrThrow_004BC5B0
+// @class Unknown
+// @summary Looks up a keyed object in the [begin,end) array via lower_bound, throws if its key equals the value, otherwise inserts into the range helper; returns out.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+void* fn_004BC5B0(void* self, void* out, uint32_t unused_arg2) {
+    (void)unused_arg2;
+    // The original's MSVCR80!_invalid_parameter_noinfo guards (mem_00925134) are
+    // debug-only CRT range checks on unreachable paths; they are elided here.
+    (void)&mem_00925134;
+
+    // out->vtbl[9]() -> value used as the search key.
+    void* v = reinterpret_cast<void* (*)(void*)>(
+        (*reinterpret_cast<void***>(out))[9])(out);
+
+    void** begin = lift_field<void**>(self, 0x04);
+    void** end   = lift_field<void**>(self, 0x08);
+
+    void** it = static_cast<void**>(ext_00500340(begin, end, v));
+
+    if (it != lift_field<void**>(self, 0x08)) {
+        void* obj = *it;
+        // obj->vtbl[9](v) -> key
+        void* key = reinterpret_cast<void* (*)(void*, const void*)>(
+            (*reinterpret_cast<void***>(obj))[9])(obj, v);
+
+        // operator==(const std::string&, const std::string&) through IAT slot.
+        auto str_eq = reinterpret_cast<bool (*)(const void*, const void*)>(
+            static_cast<uintptr_t>(mem_00924FC4));
+
+        if (str_eq(key, v)) {
+            alignas(8) uint8_t exc[32] = {};
+            void* s = ext_004B7540();
+            ext_004142E0(exc, s);
+            ext_006A6DD2(exc, &mem_009D1278);
+            // ext_006A6DD2 is _CxxThrowException; does not return.
+        }
+    }
+
+    ext_0059A140(self, out, self, it, &v);
+    return out;
+}
+} // namespace lift_004BC5B0
