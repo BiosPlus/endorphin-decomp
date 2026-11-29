@@ -4290,3 +4290,37 @@ extern void __thiscall fn_0071C110(void* self, double angleDeg) {
     lift_field<double>(innerOut, 0x2F8) = result;
 }
 } // namespace lift_0071C110
+
+// [0x0071C640]
+namespace lift_0071C640 {
+// @name Unknown::getChildTransform_0071C640
+// @class Unknown
+// @summary Finds a child by name at 0x00AA8D70, queries its vtable +0x88 method into a 32-byte buffer, and copies it to out.
+// @field Unknown +0x0C void* field_0x0c
+
+extern void __cdecl ext_006D80A0(void);
+extern void* __fastcall ext_00708000(void* self, const char* name);
+extern void* __thiscall ext_0077FB40(void* self);
+extern const char mem_00AA8D70[];
+
+extern void* __thiscall fn_0071C640(void* self, void* out) {
+    uint32_t local_buf[8];
+    ext_0077FB40(local_buf);
+
+    void* container = lift_field<void*>(self, 0x0C);
+    void* child = ext_00708000(container, mem_00AA8D70);
+
+    using VFn88 = void (__thiscall*)(void* self, void* buf, uint32_t a, uint32_t b, uint32_t c);
+    void** vtable = *reinterpret_cast<void***>(child);
+    auto fn88 = reinterpret_cast<VFn88>(vtable[0x88 / 4]);
+    fn88(child, local_buf, 0, 0, 0);
+
+    uint32_t* dst = static_cast<uint32_t*>(out);
+    for (int i = 0; i < 8; ++i) {
+        dst[i] = local_buf[i];
+    }
+
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_0071C640
