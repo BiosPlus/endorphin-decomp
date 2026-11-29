@@ -3324,3 +3324,61 @@ void* fn_007143D0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_007143D0
+
+// [0x007159B0] sub_007159B0 (203 bytes)
+namespace lift_007159B0 {
+// Known callee 0x006E72A0: initWithInlineBuffer_006E72A0 (Sets the vtable word, initializes an embedded 20-byte sub-object at +0x04 with count 0x10 and value 4, and links its tail pointer at +0x18 to +0x14.)
+extern void __fastcall ext_006E72A0(void* self);
+// Known callee 0x006E72D0: sub_006E72D0 (Constructor initializing embedded buffer at +0x04, setting vtable 0x993ce0, and populating items from arg1.)
+extern void* __fastcall ext_006E72D0(void* self, void* edx_unused, void* arg1);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __fastcall ext_006D2160(void* self);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void __fastcall ext_006D2250(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name buildFromTempListAndFreeItems_007159B0
+// @class Unknown
+// @summary Builds the output object from a temporary list, then destroys and frees each non-null item of the temporary list and resets its buffer; returns the output object (stdcall, ret 4).
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x04 int32_t count
+// @field Unknown +0x14 void** items
+extern void* __stdcall fn_007159B0(void* self) {
+    // Temporary list object. Layout: +0x00 vptr, +0x04 embedded 20-byte
+    // sub-object (+0x00 count, +0x10 item buffer -> +0x14 here).
+    alignas(8) unsigned char a[0x20] = {};
+
+    ext_006E72A0(a);
+
+    // Virtual call through vtable slot 2 (vptr + 8) on the temp list:
+    // args are (count, 0xaac354, 0), as pushed by the original code.
+    {
+        using VSlot2 = void(__fastcall*)(void* self, void* edx, int32_t count, uint32_t tag, uint32_t zero);
+        void* vptr = lift_field<void*>(a, 0);
+        auto fn = reinterpret_cast<VSlot2>(reinterpret_cast<void**>(vptr)[2]);
+        fn(a, nullptr, lift_field<int32_t>(a, 4), 0xAAC354u, 0u);
+    }
+
+    ext_006E72D0(self, nullptr, a);
+
+    // Restore the vtable word of the temp list to 0x993ce0.
+    lift_field<void*>(a, 0) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x993CE0u));
+
+    // Destroy and free each non-null item; count is re-read every iteration.
+    for (int32_t i = 0; i < lift_field<int32_t>(a, 4); ++i) {
+        void* item = lift_field<void**>(a, 0x14)[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(a + 4);
+    ext_006D2160(a + 4);
+
+    return self;
+}
+} // namespace lift_007159B0
