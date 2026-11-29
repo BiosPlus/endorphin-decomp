@@ -33,5 +33,6 @@ struct Owner_Fields {
     // +0x454 void*                    vec28  (evidence: 0x004D40E0)
     // +0x458 uint8_t*                 field_0x458  (evidence: 0x004D40E0)
     // +0x45C uint8_t*                 field_0x45C  (evidence: 0x004D40E0)
+    // +0x5A4 uint8_t                  sub_object  (evidence: 0x005A35D0)
 };
 } // namespace lifted_layout

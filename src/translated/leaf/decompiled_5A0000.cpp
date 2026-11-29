@@ -4516,3 +4516,30 @@ void* sub_005A2F30(void* self, const MsvcString* name, void* out) {
     return nullptr;
 }
 } // namespace lift_005A2F30
+
+// [0x005A35D0]
+namespace lift_005A35D0 {
+struct MsvcString { uint8_t raw[0x1c]; };
+
+extern void* ext_005A1C90(void* self, void* out, MsvcString arg_str); // ext_005A1C90
+extern uint32_t mem_00924FE0; // IAT: basic_string copy ctor
+
+// @name Owner::attachChild
+// @class Owner
+// @summary Sets child's owner back-pointer to this, then copies child's string (vtable slot 9) and forwards it to sub_005A1C90 on the sub-object at +0x5A4.
+// @field Owner +0x5A4 uint8_t sub_object
+// @field Child +0x18C Owner* owner
+void* Owner_attachChild(void* self, void* child)
+{
+    if (!child) return nullptr;
+    void** vtbl = *(void***)child;
+    using GetStrFn = const void* (*)(void* thisp, void* arg);
+    const void* src = ((GetStrFn)vtbl[0x24 / 4])(child, child);
+    *(void**)((char*)child + 0x18c) = self;
+
+    MsvcString tmp;
+    using CopyCtor = void* (*)(void* thisp, const void* other);
+    ((CopyCtor)(uintptr_t)mem_00924FE0)(&tmp, src);
+    return ext_005A1C90((char*)self + 0x5a4, nullptr, tmp);
+}
+} // namespace lift_005A35D0
