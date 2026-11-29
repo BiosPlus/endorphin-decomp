@@ -3242,3 +3242,40 @@ int32_t fn_006E8910(void* self, uint8_t flag) {
     return result;
 }
 } // namespace lift_006E8910
+
+// [0x006E6E60]
+namespace lift_006E6E60 {
+// @name Unknown::getNameOrValue_006E6E60
+// @class Unknown
+// @summary Builds a temporary string/value from field +0x0 or +0x8, copies it to out, cleans up the temporary, and returns out.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+
+
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void __thiscall ext_006B9D70(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+uint32_t __fastcall ext_00712000(void* self);
+
+extern void* __thiscall fn_006E6E60(void* self, void* out) {
+    uint8_t local[0x4C];
+    ext_006B9D10(local);
+
+    void* f0 = lift_field<void*>(self, 0x00);
+    if (f0 != nullptr) {
+        uint32_t str_val = ext_00712000(f0);
+        ext_006B9EC0(local, reinterpret_cast<const char*>(static_cast<uintptr_t>(str_val)));
+    } else {
+        void* f8 = lift_field<void*>(self, 0x08);
+        if (f8 != nullptr) {
+            ext_006B9E60(local, f8);
+        }
+    }
+
+    ext_006B9D20(out, local);
+    ext_006B9D70(local);
+    return out;
+}
+} // namespace lift_006E6E60
