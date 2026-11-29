@@ -4387,3 +4387,49 @@ uint8_t fn_00710B70(void* slot) {
     return 1;
 }
 } // namespace lift_00710B70
+
+// [0x00712EB0] sub_00712EB0 (144 bytes)
+namespace lift_00712EB0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl, one stack argument (push 0x14 / add esp,4); returns allocated pointer in eax.
+extern void* ext_006A5C62(DWORD size);
+// Known callee 0x00782D00: sub_00782D00 (thiscall: reset object state, store one DWORD argument) (Zeroes the dword fields at +0x00/+0x04/+0x08 and byte flags at +0x10/+0x11, stores the stack argument at +0x0C, then returns (ret 4).)
+// thiscall: this in ecx, one stack argument, callee cleans (ret 4).
+extern void ext_00782D00(void* self, DWORD arg);
+// Known callee 0x00713020: registerInGlobalStringMap (Looks up an object's name in the global trigger/object map, registers the object in mem_00B5FA68, and returns the previous lookup result.)
+// cdecl, one stack argument (push esi / add esp,4); result in eax is discarded here.
+extern DWORD ext_00713020(void* obj);
+extern int mem_00B5FA68;
+
+// @name Unknown::initObjectRegisterOnce_00712EB0
+// @class Unknown
+// @summary Initializes an object (vtable 0x009960C8, zeroed link fields, stores the stack argument at +0x0C, self at +0x10), lazily allocates a shared 0x14-byte record into mem_00B5FA68 on first use, then registers the object in the global string map. Returns self.
+// @field Unknown +0x00 DWORD vtable
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD arg_0x0C
+// @field Unknown +0x10 DWORD self_ptr
+void* fn_00712EB0(void* self, DWORD arg) {
+    // The original SEH frame setup/teardown (fs:[0] push/restore, -1 state slots)
+    // is compiler/runtime bookkeeping and has no portable equivalent; it is omitted.
+    // Its only observable effect is the saved-frame pointer restore, which is a no-op here.
+    lift_field<DWORD>(self, 0x00) = 0x009960C8u; // vtable
+    lift_field<DWORD>(self, 0x04) = 0;
+    lift_field<DWORD>(self, 0x08) = 0;
+    lift_field<DWORD>(self, 0x0C) = arg;
+    lift_field<DWORD>(self, 0x10) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+
+    if (mem_00B5FA68 == 0) {
+        DWORD result = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_006A5C62(0x14)));
+        if (result != 0) {
+            ext_00782D00(reinterpret_cast<void*>(static_cast<uintptr_t>(result)), 0x14);
+        } else {
+            result = 0;
+        }
+        mem_00B5FA68 = static_cast<int>(result);
+    }
+
+    (void)ext_00713020(self);
+    return self;
+}
+} // namespace lift_00712EB0
