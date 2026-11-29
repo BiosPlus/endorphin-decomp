@@ -1350,7 +1350,7 @@ struct Unknown_Fields {
     // +0x60  std::string              field_0x60  (evidence: 0x0060C4C0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint32_t                 field_0x60  (evidence: 0x00410290, 0x00468F50, 0x00468F70, 0x00468F90, 0x0048FB20, 0x004ED750, 0x005DA130, 0x005DA150, 0x005DC430, 0x0060CCC0, 0x006B4FF0, 0x0078D7A0, 0x00790E40, 0x007911E0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t                  field_0x60  (evidence: 0x0052A370, 0x006B7380, 0x006C1580) // CONFLICT: multiple definitions at +0x60
-    // +0x60  void*                    field_0x60  (evidence: 0x00790E60) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void*                    field_0x60  (evidence: 0x00790E60, 0x00790E80) // CONFLICT: multiple definitions at +0x60
     // +0x60  DWORD                    field_60  (evidence: 0x007AEEB0) // CONFLICT: multiple definitions at +0x60
     // +0x60  void*                    field_60  (evidence: 0x0070EAB0, 0x0070EB00) // CONFLICT: multiple definitions at +0x60
     // +0x60  BYTE                     flag  (evidence: 0x006B0E30, 0x006BA780) // CONFLICT: multiple definitions at +0x60
@@ -1382,7 +1382,7 @@ struct Unknown_Fields {
     // +0x64  void* field_0x64 (child object pointer; type unknown)  (evidence: 0x00441C10, 0x0044B220) // CONFLICT: multiple definitions at +0x64
     // +0x65  BYTE                     field_0x65  (evidence: 0x006722B0, 0x00672490, 0x00673B80) // CONFLICT: multiple definitions at +0x65
     // +0x65  uint8_t                  field_0x65  (evidence: 0x0078D7A0, 0x00790E60) // CONFLICT: multiple definitions at +0x65
-    // +0x66  uint8_t                  field_0x66  (evidence: 0x0078D7A0)
+    // +0x66  uint8_t                  field_0x66  (evidence: 0x0078D7A0, 0x00790E80)
     // +0x67  uint8_t                  field_0x67  (evidence: 0x0078D7A0)
     // +0x68  float                    block_0x68[14]  (evidence: 0x00547E50) // CONFLICT: multiple definitions at +0x68
     // +0x68  void*                    childObject  (evidence: 0x0044BFB0, 0x0044C070, 0x0044C130) // CONFLICT: multiple definitions at +0x68

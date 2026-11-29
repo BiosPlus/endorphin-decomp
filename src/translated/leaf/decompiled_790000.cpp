@@ -2350,3 +2350,20 @@ void fn_00791610(void* self) {
     }
 }
 } // namespace lift_00791610
+
+// [0x00790E80] sub_00790E80 (20 bytes)
+namespace lift_00790E80 {
+extern void ext_00791FF0(void* self);
+
+// @name sub_00790E80
+// @class Unknown
+// @summary If field +0x60 is non-null, invoke ext_00791FF0 on self; then return the byte at +0x66.
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x66 uint8_t field_0x66
+uint8_t fn_00790E80(void* self) {
+    if (lift_field<void*>(self, 0x60) != nullptr) {
+        ext_00791FF0(self);
+    }
+    return lift_field<uint8_t>(self, 0x66);
+}
+} // namespace lift_00790E80
