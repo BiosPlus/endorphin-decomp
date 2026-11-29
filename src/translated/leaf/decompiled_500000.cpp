@@ -6456,3 +6456,49 @@ void fn_0050DA10(void* self, const char* text) {
     ext_00475960(vecPtr, addr32(tmp), addr32(&slot), true);
 }
 } // namespace lift_0050DA10
+
+// [0x0050DFF0] sub_0050DFF0 (165 bytes)
+namespace lift_0050DFF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+
+// MSVCP80 std::string IAT slots: basic_string(const char*) ctor and basic_string dtor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+// One-time init guard byte (bit 0) and the static DWORD it guards.
+extern BYTE mem_00AEBCD0;
+extern DWORD mem_00AEBCCC;
+
+// Local std::string storage (MSVCP80 std::string is 0x1C bytes). The dtor is run
+// on scope exit, matching the original SEH cleanup.
+struct LocalStdString {
+    alignas(4) unsigned char bytes[0x1C];
+    void (__thiscall* dtor)(void*);
+
+    ~LocalStdString() { dtor(bytes); }
+};
+
+// @name Unknown::insertUniqueName_0050DFF0
+// @class Unknown
+// @summary Lazily initializes a static DWORD guard, then inserts a copy of the string a1 into the vector held at this+0x00 (throws on duplicate).
+// @field Unknown +0x00 void* vectorPtr
+void fn_0050DFF0(void* self, const char* a1) {
+    if ((mem_00AEBCD0 & 0x1) == 0) {
+        mem_00AEBCD0 |= 0x1;
+        ext_0067A670(&mem_00AEBCCC, DWORD(reinterpret_cast<uintptr_t>(self)));
+        mem_00AEBCCC = 0x95000C;
+    }
+
+    using StrCtor = void (__thiscall*)(void*, const char*);
+    using StrDtor = void (__thiscall*)(void*);
+
+    LocalStdString tmp{};
+    tmp.dtor = *reinterpret_cast<StrDtor*>(&mem_00924FF4);
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(tmp.bytes, a1);
+
+    void* slot = &mem_00AEBCCC;
+    ext_00475960(lift_field<void*>(self, 0), tmp.bytes, &slot, true);
+}
+} // namespace lift_0050DFF0
