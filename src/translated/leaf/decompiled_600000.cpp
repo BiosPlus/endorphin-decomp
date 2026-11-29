@@ -7640,3 +7640,41 @@ void* __thiscall sub_00607D50(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00607D50
+
+// [0x00607F90] sub_00607F90 (127 bytes)
+namespace lift_00607F90 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+// Known callee 0x00607D50: sub_00607D50_copy_ctor (Copy-constructs object at this from another instance and sets vtable to 0x0096f8a4.)
+extern void* ext_00607D50(void* self, const void* src);
+
+// @name CopyConstructDerivedObject
+// @class Unknown
+// @summary Copy-constructs a derived object: base copy via ext_00607D50, sets vtable 0x009718a4, copies scalar fields and an embedded PtrVector at +0x6C.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C PtrVector embeddedVector
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 float field_0x84
+void* fn_00607F90(void* self, const void* src) {
+    ext_00607D50(self, src);
+    lift_field<uint32_t>(self, 0x00) = 0x009718a4u;
+
+    lift_field<float>(self, 0x60) = lift_field<const float>(src, 0x60);
+    lift_field<float>(self, 0x64) = lift_field<const float>(src, 0x64);
+    lift_field<uint32_t>(self, 0x68) = lift_field<const uint32_t>(src, 0x68);
+
+    void* inner = reinterpret_cast<uint8_t*>(self) + 0x6C;
+    const void* innerSrc = reinterpret_cast<const uint8_t*>(src) + 0x6C;
+    ext_004A6970(inner, innerSrc);
+
+    lift_field<uint32_t>(inner, 0x10) = lift_field<const uint32_t>(innerSrc, 0x10);
+    lift_field<uint32_t>(inner, 0x14) = lift_field<const uint32_t>(innerSrc, 0x14);
+    lift_field<float>(inner, 0x18) = lift_field<const float>(innerSrc, 0x18);
+
+    return self;
+}
+} // namespace lift_00607F90
