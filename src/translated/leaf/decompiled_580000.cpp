@@ -3560,3 +3560,63 @@ void* fn_00584C70(void* a1) {
     return ext_005ABD70(p);
 }
 } // namespace lift_00584C70
+
+// [0x00584DC0] sub_00584DC0 (335 bytes)
+namespace lift_00584DC0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00584C30(void* a1);
+// sub_005DCDA0: thiscall object initializer taking one stack argument; returns its result in eax.
+extern void* ext_005DCDA0(void* self, void* arg);
+// sub_005DDAE0: thiscall object initializer with no extra argument.
+extern void* ext_005DDAE0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* obj, void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int vfDelta, void* srcType, void* dstType, int isReference);
+
+extern int mem_00A2E2BC;     // .data type_info used as the cast source type
+extern int mem_00A2FC74;     // type_info used as the cast target type
+extern char mem_0092F9D4[];  // .rdata string literal prefixed to the error message
+extern int mem_009D47A4;     // throw info for the exception
+// MSVCP80 IAT slots used by the original std::string ctor (0x00924FE4) and operator+ (0x00924FD0).
+// The portable code below expresses them with std::string; these are metadata-only references.
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+// @name createFromDynamicCast_00584DC0
+// @summary Null input: allocate and initialize a 0x2C8-byte object. Otherwise dynamic_cast the input to the target type; on failure build an error message and throw, on success allocate a 0x2C8-byte object initialized from the cast result. Returns the new object or null.
+void* fn_00584DC0(void* a1) {
+    constexpr size_t kObjSize = 0x2C8;
+    (void)&mem_00924FE4;  // std::string(const char*) via IAT
+    (void)&mem_00924FD0;  // std::string operator+ via IAT
+
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(kObjSize);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005DDAE0(obj);
+    }
+
+    void* casted = ext_006A6E9E(a1, 0, &mem_00A2E2BC, &mem_00A2FC74, 0);
+    if (casted == nullptr) {
+        std::string typeName;
+        void* nameRef = ext_00584C30(&typeName);
+        std::string msg = std::string(mem_0092F9D4) + *static_cast<std::string*>(nameRef);
+        alignas(8) unsigned char exc[0x30];
+        ext_00403560(exc, &msg);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        return nullptr;  // not reached: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(kObjSize);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_005DCDA0(obj, casted);
+}
+} // namespace lift_00584DC0
