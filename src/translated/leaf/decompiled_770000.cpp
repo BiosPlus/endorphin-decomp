@@ -1191,3 +1191,22 @@ void fn_0077C990(void* a1, void* a2, void* a3) {
 }
 } // namespace lift_00763910
 } // namespace lift_0077C990
+
+// [0x0077FEB0] sub_0077FEB0 (32 bytes)
+namespace lift_0077FEB0 {
+// Known callee 0x007802A0: sub_007802A0 (no arguments; returns a pointer in EAX to the object whose +4 holds the table base).
+extern void* ext_007802A0();
+
+// @name Table::readDoubleAt_0077FEB0
+// @class Table
+// @summary Calls ext_007802A0 to get the table object, then returns the double at (table->+0x04) + 304*index + 0x110 (index = stack arg).
+// @field Table +0x04 void* base (table data pointer)
+// @field Table +0x110 double entry0_value (element stride 304 bytes; index scaled as idx*19*16)
+double fn_0077FEB0(int32_t index) {
+    void* obj = ext_007802A0();
+    uint32_t scaled = static_cast<uint32_t>(index) * 19u;  // lea edx,[ecx+8*ecx]; lea ecx,[ecx+2*edx]
+    scaled <<= 4;                                          // shl ecx,4
+    void* base = lift_field<void*>(obj, 0x04);
+    return lift_field<double>(base, static_cast<ptrdiff_t>(scaled) + 0x110);
+}
+} // namespace lift_0077FEB0
