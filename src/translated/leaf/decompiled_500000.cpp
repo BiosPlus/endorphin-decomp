@@ -4473,3 +4473,43 @@ void* fn_00500E70(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint3
     return self;
 }
 } // namespace lift_00500E70
+
+// [0x00502A60] sub_00502A60 (114 bytes)
+namespace lift_00502A60 {
+// Known callee 0x004FFB20: getOrInitStaticSingleton_004FFB20 (Returns the address of the global singleton at 0x00AEB29C, initializing it once (guarded by bit 0 of 0x00AEB2A0).)
+extern void* ext_004FFB20();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: basic_string(const char*) ctor and basic_string dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+using StrDtorFn = void(__thiscall*)(void* thisPtr);
+
+// @name Unknown::insertCStrUniqueOrThrow_00502A60
+// @class Unknown
+// @summary Builds a temporary std::string from a C string and inserts it into the sorted vector held at self+0x00 (throwing on duplicate when requested by the callee).
+// @field Unknown +0x00 void* field_0x00
+void fn_00502A60(void* self, const char* a1) {
+    // Global singleton pointer (stored on the stack; its address is passed as a2).
+    void* singleton = ext_004FFB20();
+
+    // Temporary std::string constructed from a1 (MSVC std::string is 0x1C bytes).
+    alignas(8) unsigned char str[0x1C];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str, a1);
+
+    // Insert into the vector whose pointer is stored at self+0x00 (thiscall ECX).
+    void* vec = lift_field<void*>(self, 0x00);
+
+    // Destroy the temporary string on normal return and on unwinding
+    // (mirrors the original MSVC EH cleanup that calls the string dtor).
+    try {
+        ext_00475960(vec, str, &singleton, true);
+    } catch (...) {
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+        throw;
+    }
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_00502A60
