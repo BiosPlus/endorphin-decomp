@@ -4735,3 +4735,24 @@ extern void __thiscall fn_00702CE0(
     ext_006D80A0(buf);
 }
 } // namespace lift_00702CE0
+
+// [0x00702DE0]
+namespace lift_00702DE0 {
+// @name SubmitPoint2D_00702DE0
+// @summary Constructs a 4-double point/vector (a0..a3, 1.0, 1.0) and submits it to a child via ext_00702950.
+
+
+extern uint32_t* __thiscall ext_006D23B0(
+    uint32_t* self,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_00702950(void* self, void* point);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern void __thiscall fn_00702DE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint32_t buf[8];
+    ext_006D23B0(buf, a0, a1, a2, a3, 0, 0x3ff00000u, 0, 0x3ff00000u);
+    ext_00702950(self, buf);
+    ext_006D80A0(buf);
+}
+} // namespace lift_00702DE0
