@@ -4123,3 +4123,23 @@ void* __thiscall fn_004481F0(void* self, uint32_t parent) {
     return self;
 }
 } // namespace lift_004481F0
+
+// [0x0044C0A0]
+namespace lift_0044C0A0 {
+// @name Unknown::forwardLockedScale
+// @class Unknown
+// @summary Forwards four arguments to the +0x68 subobject via ext_00530370 when +0x64 is non-zero, returning 0.
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 void* field_0x68
+
+
+extern void ext_00530370(void* self, int a1, int a2, int a3, int a4);
+
+int sub_0044C0A0(void* self, int a1, int a2, int a3, int a4) {
+    if (lift_field<uint32_t>(self, 0x64) != 0) {
+        void* target = lift_field<void*>(self, 0x68);
+        ext_00530370(target, a1, a2, a3, a4);
+    }
+    return 0;
+}
+} // namespace lift_0044C0A0
