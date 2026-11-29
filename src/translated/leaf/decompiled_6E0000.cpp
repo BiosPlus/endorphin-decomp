@@ -3015,3 +3015,24 @@ void fn_006EA4F0(void) {
 }
 } // namespace lift_006E9DE0
 } // namespace lift_006EA4F0
+
+// [0x006EA030] sub_006EA030 (30 bytes)
+namespace lift_006EA030 {
+extern void ext_007052F0();
+extern int mem_00993D2C;
+
+// @name Unknown::initWithValue
+// @class Unknown
+// @summary Calls base-init helper sub_007052F0 on this, stores vtable pointer 0x00993D2C at +0x00, stores arg at +0xE0, returns this (thiscall, 1 stack arg, ret 4).
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xE0 uint32_t field_0xE0
+void* fn_006EA030(void* self, uint32_t arg) {
+    // mov esi, ecx: self is preserved in esi across the call.
+    // call sub_007052F0 takes self in ecx (thiscall); no stack args, return value unused.
+    (void)&mem_00993D2C;  // vtable address referenced by the original `mov [esi], imm32`
+    ext_007052F0();
+    lift_field<uint32_t>(self, 0x00) = 0x00993D2C;
+    lift_field<uint32_t>(self, 0xE0) = arg;
+    return self;
+}
+} // namespace lift_006EA030
