@@ -2513,3 +2513,65 @@ extern void* fn_005F1BD0(void* a1) {
     return ext_005F14E0(obj, 0, cast);
 }
 } // namespace lift_005F1BD0
+
+// [0x005F1D20] sub_005F1D20 (335 bytes)
+namespace lift_005F1D20 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (self = exception object, src = std::string to copy from)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (fills the std::string at self with the decorated name of mem_00A2FBBC; returns self)
+extern void* ext_004CA3E0(void* self);
+// Known callee 0x0055DDE0: default constructor for the 0x2F8-byte object (thiscall, ecx = object)
+extern void* ext_0055DDE0(void* self);
+// Known callee 0x005F1530: constructs the new 0x2F8-byte object from the cast pointer (thiscall, ecx = object)
+extern void* ext_005F1530(void* self, void* arg);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new, forwards to MFC80!ord_762)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (noreturn)
+extern void ext_006A6DD2(void* exc, const void* throw_info) [[noreturn]];
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int vf_delta, const void* src_type, const void* dst_type, int is_reference);
+
+// Data referenced by address in the original asm.
+extern const unsigned char mem_00A2FBBC[];   // source type_info
+extern const unsigned char mem_00A36694[];   // target type_info
+extern const unsigned char mem_009D47A4[];   // throw info
+extern const char mem_0092F9D4[];            // message literal
+// IAT slots (indirect calls through these pointers).
+extern void* mem_00924FE4;                   // MSVCP80 basic_string::basic_string(const char*)
+extern void* mem_00924FD0;                   // MSVCP80 operator+(const string&, const string&)
+
+// @name CreateDerivedFromPointer_005F1D20
+// @summary Allocates a 0x2F8-byte object. Null input: default-constructs it. Non-null input that dynamic_casts to mem_00A36694: constructs it from the cast pointer. Otherwise throws a StringExceptionWithMember built from the source type name and a literal message.
+void* fn_005F1D20(void* p) {
+    if (p == nullptr) {
+        void* obj = ext_006A5C62(0x2F8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0055DDE0(obj);
+    }
+
+    void* cast = ext_006A6E9E(p, 0, mem_00A2FBBC, mem_00A36694, 0);
+    if (cast != nullptr) {
+        void* obj = ext_006A5C62(0x2F8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005F1530(obj, cast);
+    }
+
+    // Cast failed: build the message and throw.
+    alignas(8) unsigned char type_name[0x1C];
+    void* name_str = ext_004CA3E0(type_name);
+
+    alignas(8) unsigned char msg_str[0x1C];
+    reinterpret_cast<void* (*)(void*, const char*)>(mem_00924FE4)(msg_str, mem_0092F9D4);
+
+    alignas(8) unsigned char combined[0x1C];
+    reinterpret_cast<void* (*)(void*, void*, void*)>(mem_00924FD0)(combined, msg_str, name_str);
+
+    alignas(8) unsigned char exc[0x28];
+    ext_00403560(exc, combined);
+    ext_006A6DD2(exc, mem_009D47A4);
+}
+} // namespace lift_005F1D20
