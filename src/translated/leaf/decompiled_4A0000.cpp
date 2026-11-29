@@ -4330,3 +4330,41 @@ void sub_004A71F0(void* self)
     ext_004A6E20(self, out[0]);
 }
 } // namespace lift_004A71F0
+
+// [0x004A02D0]
+namespace lift_004A02D0 {
+// @name Unknown::collectMatchingChildren
+// @class Unknown
+// @summary Walks the intrusive list at +0xC4 and appends each element whose virtual predicate (vtbl+0x54) accepts arg1 to the vector arg2.
+// @field Unknown +0xC4 void* list_0xC4
+// @field Unknown +0xC8 void* listHead
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo (iterator-debug fallback, never taken)
+
+struct ListNode {
+    ListNode* next;
+    ListNode* prev;
+    void* vtbl_obj; // object at +8 (its first dword is a vtable)
+};
+
+void __thiscall sub_004A02D0(void* self, uint32_t arg1, void* arg2)
+{
+    volatile uint32_t invalidParamHandler = mem_00925134; (void)invalidParamHandler;
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* head = *reinterpret_cast<uint8_t**>(base + 0xC8);
+    uint8_t* node = *reinterpret_cast<uint8_t**>(head);
+    while (node != head) {
+        void* obj = node + 8;
+        uint32_t* vtbl = *reinterpret_cast<uint32_t**>(obj);
+        typedef uint8_t(__thiscall * Fn)(void*, uint32_t);
+        Fn fn = reinterpret_cast<Fn>(vtbl[0x54 / 4]);
+        if (fn(obj, arg1)) {
+            uint32_t local = (uint32_t)(uintptr_t)obj;
+            ext_0041A920(arg2, (uint32_t)(uintptr_t)&local);
+        }
+        node = *reinterpret_cast<uint8_t**>(node);
+    }
+}
+} // namespace lift_004A02D0
