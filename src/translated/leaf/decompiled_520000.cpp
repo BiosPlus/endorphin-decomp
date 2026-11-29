@@ -3226,3 +3226,72 @@ void fn_00521110(void* self, DWORD* out, DWORD arg2, DWORD arg3, DWORD arg4) {
     out[1] = slot;
 }
 } // namespace lift_00521110
+
+// [0x00520440] sub_00520440 (177 bytes)
+namespace lift_00520440 {
+// @name Unknown::insertAndGetIterator
+// @class Unknown
+// @summary Inserts one value at pos (validated against owner) into the element array and writes {self, iterator} to out.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+
+extern void ext_0051FEF0(void* self, void* owner, uint8_t* pos, int count, uint32_t value);
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo IAT slot (failure path only)
+
+namespace {
+
+constexpr std::intptr_t kElemSize = 0xC0; // 192-byte elements
+
+inline std::uintptr_t addr(const void* p) {
+    return reinterpret_cast<std::uintptr_t>(p);
+}
+
+inline uint8_t* at_addr(std::uintptr_t a) {
+    return reinterpret_cast<uint8_t*>(a);
+}
+
+} // namespace
+
+void fn_00520440(void* self, void* out, void* owner, uint8_t* pos, uint32_t value) {
+    (void)&mem_00925134; // metadata only: the original calls this slot on invariant failure
+
+    // Phase 1: compute the insertion index of pos relative to begin.
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    std::intptr_t index = 0;
+
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        std::intptr_t count = (static_cast<std::intptr_t>(addr(end)) -
+                               static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        if (count != 0) {
+            if (addr(begin) > addr(end)) {
+                std::abort(); // range invariant violated
+            }
+            if (owner == nullptr || owner != self) {
+                std::abort(); // owner must be the container itself
+            }
+            index = (static_cast<std::intptr_t>(addr(pos)) -
+                     static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        }
+    }
+
+    // Phase 2: perform the insertion.
+    ext_0051FEF0(self, owner, pos, 1, value);
+
+    // Phase 3: re-read the range and rebuild the iterator from the index.
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end = lift_field<uint8_t*>(self, 0x08);
+    if (addr(new_begin) > addr(new_end)) {
+        std::abort();
+    }
+
+    uint8_t* result = at_addr(addr(new_begin) + static_cast<std::uintptr_t>(index * kElemSize));
+    if (addr(result) > addr(new_end) || addr(result) < addr(new_begin)) {
+        std::abort();
+    }
+
+    // Result pair: {container, iterator}.
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<uint8_t*>(out, 0x04) = result;
+}
+} // namespace lift_00520440
