@@ -7383,3 +7383,59 @@ void fn_00629B10(void* self) {
 }
 } // namespace lift_006298B0
 } // namespace lift_00629B10
+
+// [0x0062B2E0]
+namespace lift_0062B2E0 {
+// @name Unknown::shrinkVectorAndCacheBegin_0062B2E0
+// @class Unknown
+// @summary Zeroes the float at +0x48, runs the vector at +0x30 through erase/resize helpers, and caches the vector pointer and begin value at +0x40/+0x44.
+// @field Unknown +0x34 uint32_t vec_begin
+// @field Unknown +0x38 uint32_t vec_end
+// @field Unknown +0x40 void* vec_self
+// @field Unknown +0x44 uint32_t cached_begin
+// @field Unknown +0x48 float zero_f
+
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo
+extern unsigned char mem_00925134[];
+
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_004909E0(void* self, uint32_t n, void* value);
+
+// ret 4: the single stack argument is popped by the callee and never read.
+void fn_0062B2E0(void* self, uint32_t stackArg) {
+    (void)stackArg;
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<float*>(base + 0x48) = 0.0f;
+
+    uint8_t* vec = base + 0x30;
+
+    // begin (+0x04) must not exceed end (+0x08)
+    uint32_t end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+    if (*reinterpret_cast<uint32_t*>(vec + 0x04) > end) {
+        (*reinterpret_cast<void (**)()>(mem_00925134))();
+    }
+    uint32_t begin = *reinterpret_cast<uint32_t*>(vec + 0x04);
+    if (begin > *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+        (*reinterpret_cast<void (**)()>(mem_00925134))();
+    }
+
+    // erase/validate step; writes a 2-pointer result into out
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin)), vec,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end)));
+
+    // resize to out[0]; the 0.0f value pushed by the asm has all-zero bits == nullptr
+    uint32_t n = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out[0]));
+    ext_004909E0(vec, n, nullptr);
+
+    uint32_t newBegin = *reinterpret_cast<uint32_t*>(vec + 0x04);
+    if (newBegin > *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+        (*reinterpret_cast<void (**)()>(mem_00925134))();
+    }
+
+    *reinterpret_cast<void**>(base + 0x40) = vec;
+    *reinterpret_cast<uint32_t*>(base + 0x44) = newBegin;
+}
+} // namespace lift_0062B2E0
