@@ -6127,3 +6127,56 @@ extern TreeIter* __thiscall fn_00668A90(void* self, TreeIter* ret, void* firstCo
 } // namespace lift_0046A810
 } // namespace lift_004A6AF0
 } // namespace lift_00668A90
+
+// [0x00665570] sub_00665570 (122 bytes)
+namespace lift_00665570 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t __thiscall ext_00406510(void* self, void* out_pair, void* a2, uint32_t a3, void* a4, uint32_t a5);
+// Unlifted callee 0x006652D0 (cdecl, four stack args, result unused here).
+extern void ext_006652D0(uint32_t a1, uint32_t a2, uint32_t a3, void* a4);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+
+// @name Unknown::copyStringRangeAndCount
+// @class Unknown
+// @summary Validates the begin/end pair at self, copies the range via 0x00406510 and 0x006652D0, and returns (end - begin) / 28 (signed) or 0 when begin is 0.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+uint32_t fn_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self) {
+    // Calls MSVCR80!_invalid_parameter_noinfo through its IAT slot. Execution continues afterwards, as in the original.
+    auto invalid_parameter = [] {
+        using InvalidParamFn = void (*)();
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    (void)a3;
+
+    const uint32_t end0 = lift_field<uint32_t>(self, 0x08);
+    if (lift_field<uint32_t>(self, 0x04) > end0) {
+        invalid_parameter();
+    }
+    const uint32_t begin0 = lift_field<uint32_t>(self, 0x04);
+    if (begin0 > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t out_pair[2] = {0, 0};
+    ext_00406510(self, out_pair, self, begin0, self, end0);
+    ext_006652D0(a1, a2, 0, self);
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    if (begin == 0) {
+        return 0;
+    }
+
+    // n = end - begin (end is re-read: 0x00406510 updates it).
+    const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - begin);
+
+    // Signed divide-by-28 sequence: high half of n * 0x92492493, add n, arithmetic shift 4,
+    // then add the sign bit (round toward zero).
+    const int64_t prod = static_cast<int64_t>(static_cast<int32_t>(0x92492493u)) * static_cast<int64_t>(n);
+    const int32_t hi = static_cast<int32_t>(prod >> 32);
+    const int32_t t = static_cast<int32_t>(static_cast<uint32_t>(hi) + static_cast<uint32_t>(n)) >> 4;
+    return static_cast<uint32_t>(t + static_cast<int32_t>(static_cast<uint32_t>(t) >> 31));
+}
+} // namespace lift_00665570
