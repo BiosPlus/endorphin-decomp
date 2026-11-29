@@ -4367,3 +4367,109 @@ bool __thiscall fn_005046C0(void* self, const void* name, const uint32_t* key, b
     return false;
 }
 } // namespace lift_005046C0
+
+// [0x00500E70] sub_00500E70 (326 bytes)
+namespace lift_00500E70 {
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (thiscall-style: self in ecx, one stack arg, returns self)
+extern void* ext_006657F0(void* self, uint32_t arg);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args -> MSVCR80!__RTDynamicCast)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (0x00925134)
+extern uint32_t mem_00925134;
+
+// @name Unknown::InitVtblCastAndIndex
+// @class Unknown
+// @summary Constructor: base-init via ext_006657F0, sets vtable 0x0094EE64, stores arg1 at +0x10 and RTDynamicCast(arg2) at +0x14 (arg2 copied to +0x08 when the cast fails), stores arg3 at +0x18/+0x1c and arg5 at +0x24, then computes the count at +0x20 from the index of arg4 in the vector at +0x10 (or its size when arg4 is 0), clamped to that size; returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+
+// Converts a 32-bit guest address to a host pointer (target is 32-bit MSVC).
+static inline void* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Calls through the MSVCR80!_invalid_parameter_noinfo IAT slot; execution then continues as in the asm.
+static inline void call_invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// The original MSVC SEH frame (fs:[0] push/pop, scope table 0x008929F8, state slot) is not modeled;
+// no unwind cleanup exists in the normal path.
+void* fn_00500E70(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094EE64u;
+    lift_field<uint32_t>(self, 0x10) = arg1;
+
+    // __RTDynamicCast(arg2, 0, 0x00A2F4F4, 0x00A40528, 0)
+    uint32_t castResult = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+        ext_006A6E9E(lift_ptr(arg2), 0, lift_ptr(0x00A2F4F4u), lift_ptr(0x00A40528u), 0)));
+    lift_field<uint32_t>(self, 0x14) = castResult;
+    lift_field<uint32_t>(self, 0x18) = arg3;
+    lift_field<uint32_t>(self, 0x1C) = arg3;
+    lift_field<uint32_t>(self, 0x24) = arg5;
+    if (castResult == 0) {
+        lift_field<uint32_t>(self, 0x08) = arg2;
+    }
+
+    if (arg4 != 0) {
+        // Find arg4 in the element range [begin, end) of the vector at +0x10.
+        uint32_t vec = lift_field<uint32_t>(self, 0x10);
+        uint32_t begin = lift_field<uint32_t>(lift_ptr(vec), 0x04);
+        uint32_t end = lift_field<uint32_t>(lift_ptr(vec), 0x08);
+        if (begin > end) {
+            call_invalid_parameter();
+        }
+
+        uint32_t it = begin;
+        if (it != end) {
+            do {
+                if (lift_field<uint32_t>(lift_ptr(it), 0) == arg4) {
+                    break;
+                }
+                it += 4;
+            } while (it != end);
+        }
+
+        if (vec == 0) {
+            call_invalid_parameter();
+        }
+
+        // Index of the found element (or end) relative to begin, 1-based.
+        int32_t index = static_cast<int32_t>(it - begin) >> 2;
+        lift_field<int32_t>(self, 0x20) = index + 1;
+    } else {
+        // arg4 == 0: count is the vector size (0 when begin is null).
+        uint32_t vec = lift_field<uint32_t>(self, 0x10);
+        uint32_t begin = lift_field<uint32_t>(lift_ptr(vec), 0x04);
+        int32_t size = 0;
+        if (begin != 0) {
+            uint32_t end = lift_field<uint32_t>(lift_ptr(vec), 0x08);
+            size = static_cast<int32_t>(end - begin) >> 2;
+        }
+        lift_field<int32_t>(self, 0x20) = size;
+    }
+
+    // Clamp count at +0x20 to the vector size (unsigned compare, as in the asm).
+    {
+        uint32_t vec = lift_field<uint32_t>(self, 0x10);
+        uint32_t begin = lift_field<uint32_t>(lift_ptr(vec), 0x04);
+        int32_t size = 0;
+        if (begin != 0) {
+            uint32_t end = lift_field<uint32_t>(lift_ptr(vec), 0x08);
+            size = static_cast<int32_t>(end - begin) >> 2;
+        }
+        if (static_cast<uint32_t>(lift_field<int32_t>(self, 0x20)) > static_cast<uint32_t>(size)) {
+            lift_field<int32_t>(self, 0x20) = size;
+        }
+    }
+
+    return self;
+}
+} // namespace lift_00500E70
