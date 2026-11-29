@@ -76,3 +76,59 @@ void __stdcall sub_00505B30(uint32_t* vec_ptr, void* visitor) {
     }
 }
 } // namespace lift_00505B30
+
+// [0x0050AD30] Properties::SequenceType<std::vector<NMData::TaskParam, std::allocator<NMData::TaskParam>>, Properties::GetPropertySource, DeRefValue>::vfunc_3 (206 bytes)
+namespace lift_0050AD30 {
+extern void (*mem_00925134)(void);  // import slot: _invalid_parameter_noinfo (MSVCR80)
+extern void* __stdcall ext_00494FF0(void* out, uint32_t arg2);  // initWithOneAndArg: returns arg1
+extern void __thiscall ext_00493D90(void* self);                // AddCharacterDialog::vfunc_3 (1 byte, ret only)
+
+// @name Properties::SequenceType::vfunc_3
+// @class Properties::SequenceType<std::vector<NMData::TaskParam, std::allocator<NMData::TaskParam>>, Properties::GetPropertySource, DeRefValue>
+// @summary Walks the inner range from begin to end in 0x24-byte TaskParam steps, passing each element's pair to the visitor's vfunc_0 until it returns false; invalid-parameter handler is called on bounds violations.
+// @field Properties::SequenceType +0x00 uint32_t field_0x00
+// @field range +0x04 uint32_t field_0x04
+// @field range +0x08 uint32_t field_0x08
+void __stdcall fn_0050AD30(void* holder, void* visitor) {
+    // holder->+0x00 is a 32-bit pointer to the inner range object.
+    uint8_t* range = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(holder, 0x00)));
+
+    // range->+0x04 = begin cursor, range->+0x08 = end.
+    uint32_t cur = lift_field<uint32_t>(range, 0x04);
+    if (cur > lift_field<uint32_t>(range, 0x08)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(range, 0x08);
+        if (lift_field<uint32_t>(range, 0x04) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            mem_00925134();
+        }
+
+        // Scratch object: obj+0 is the callee's `this` slot, obj+4 receives the pair.
+        uint8_t obj[16]{};
+        uint32_t* pair = reinterpret_cast<uint32_t*>(ext_00494FF0(&obj[4], cur));
+
+        // Visitor vfunc_0(pair[0], pair[1]) with this = visitor.
+        void** vtable = *reinterpret_cast<void***>(visitor);
+        auto visit = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0]);
+        uint8_t keep_going = visit(visitor, pair[0], pair[1]);
+
+        ext_00493D90(obj);
+
+        if (!keep_going) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            mem_00925134();
+        }
+        cur += 0x24;
+    }
+}
+} // namespace lift_0050AD30
