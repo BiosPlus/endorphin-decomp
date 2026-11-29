@@ -4895,3 +4895,42 @@ void __thiscall fn_0041A830(void* self, void* arg1, uint32_t key) {
     ext_006A61A8(arg1, val);
 }
 } // namespace lift_0041A830
+
+// [0x0041A790] sub_0041A790 (157 bytes)
+namespace lift_0041A790 {
+// Known callee 0x0041A530: Unknown::lowerBoundValue_0041A530 (thiscall, key -> 32-bit value at node+0x10, 0 if none).
+extern uint32_t ext_0041A530(void* self, uint32_t key);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, one size arg, returns pointer in eax).
+extern uint32_t ext_006A5C62(uint32_t size);
+// Known callee 0x006A6148: thunk_MFC80_ord_502 (IAT jump thunk forwarding to MFC80!ord_502; ecx = new object, 3 stack args, callee-cleaned, returns eax).
+extern uint32_t ext_006A6148(void* self, uint32_t flag, uint32_t arg3, uint32_t arg2);
+// Known callee 0x0041A5A0: Unknown::insertUniqueOrThrow_0041A5A0 (thiscall, key/value insert; throws on duplicate).
+extern uint32_t ext_0041A5A0(void* self, uint32_t key, uint32_t value);
+// Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641; ecx = arg1, one stack arg, callee-cleaned).
+extern void ext_006A610C(void* self, uint32_t value);
+
+static inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::getOrInsertValue_0041A790
+// @class Unknown
+// @summary Looks up a key derived from three args in the tree; if absent, allocates an 8-byte object, constructs it from the args, inserts it under the key, then notifies the arg1 owner with the resulting value.
+void __thiscall fn_0041A790(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    // Key packs a3 into the top byte, OR-ed with a2 and a4 (as in the original shl/or sequence).
+    const uint32_t key = (a3 << 24) | a2 | a4;
+
+    uint32_t value = ext_0041A530(self, key);
+    if (value == 0) {
+        const uint32_t obj = ext_006A5C62(8);
+        value = 0;
+        if (obj != 0) {
+            const uint32_t flag = (a4 != 0) ? 2u : 0u;
+            value = ext_006A6148(guest_ptr(obj), flag, a3, a2);
+        }
+        ext_0041A5A0(self, key, value);
+    }
+
+    ext_006A610C(guest_ptr(a1), value);
+}
+} // namespace lift_0041A790
