@@ -3947,3 +3947,44 @@ extern void* fn_006FE570(void* out_str, const char* path) {
     return out_str;
 }
 } // namespace lift_006FE570
+
+// [0x006FA790]
+namespace lift_006FA790 {
+extern void* (*mem_00925290)(void*, size_t);
+extern void* (*mem_0092528C)(void*, const void*, size_t);
+
+// @name insertElement
+// @summary Reallocates array, shifts elements from index, and inserts a 12-byte entry
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+void __thiscall sub_006FA790(void* self, int32_t index, void* a2, uint32_t a3) {
+    int32_t count = lift_field<int32_t>(self, 0x4);
+    int32_t extra = lift_field<int32_t>(self, 0x8);
+    size_t new_size = static_cast<size_t>(count + extra + 1) * 12;
+
+    void* data = mem_00925290(lift_field<void*>(self, 0x0), new_size);
+    lift_field<void*>(self, 0x0) = data;
+
+    int32_t move_count = lift_field<int32_t>(self, 0x4) - index + lift_field<int32_t>(self, 0x8);
+    if (move_count >= 0) {
+        char* base = static_cast<char*>(data);
+        char* src = base + index * 12;
+        char* dst = base + (index + 1) * 12;
+        mem_0092528C(dst, src, static_cast<size_t>(move_count) * 12);
+    }
+
+    char* elem = static_cast<char*>(lift_field<void*>(self, 0x0)) + index * 12;
+    if (a2 != nullptr) {
+        uint32_t val = lift_field<uint32_t>(a2, 0x4);
+        lift_field<uint32_t>(elem, 0x4) = val;
+        lift_field<uint32_t>(elem, 0x0) = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(val));
+    } else {
+        lift_field<uint32_t>(elem, 0x0) = 0;
+        lift_field<uint32_t>(elem, 0x4) = 0;
+    }
+
+    lift_field<uint32_t>(elem, 0x8) = a3;
+    lift_field<int32_t>(self, 0x4) = lift_field<int32_t>(self, 0x4) + 1;
+}
+} // namespace lift_006FA790
