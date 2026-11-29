@@ -1592,3 +1592,75 @@ extern void __fastcall fn_004FE000(void* self, void* edx, uint32_t a1, uint32_t 
     ext_00666670(mgr, nullptr, obj);
 }
 } // namespace lift_004FE000
+
+// [0x004F14A0] sub_004F14A0 (243 bytes)
+namespace lift_004F14A0 {
+// Known callee 0x004F1010: sub_004F1010 (thiscall on the tree; args = (out iterator scratch, insert-left flag, hint node, key);
+// returns pointer to a {container, node} iterator). Signature derived from the call sites in this function.
+extern void* ext_004F1010(void* self, void* scratch, int insert_left, void* hint, const void* key);
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+// Operates on a {container, node} iterator passed by pointer.
+extern void ext_00666C00(void* iter);
+// Import slot 0x00924EF4 holds the address of the string operator< (cdecl, (lhs, rhs) -> bool in al).
+extern int mem_00924EF4;
+
+// @name TreeMap::insertUniqueAt
+// @class TreeMap
+// @summary Descends the std::map<std::string,...> tree to the insertion point for key; if key already exists returns {map, existingNode, false}, otherwise inserts a new node via ext_004F1010 and returns {map, newNode, true}.
+// @field TreeMap +0x04 void* header
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x39 uint8_t isNil
+void fn_004F14A0(void* self, void* out, const void* key) {
+    typedef uint8_t (*StrLessFn)(const void* lhs, const void* rhs);
+    const StrLessFn str_less = reinterpret_cast<StrLessFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+
+    unsigned char scratch[16];
+
+    // Descend from the root, remembering the last visited node (y) and last comparison (flag).
+    void* head = lift_field<void*>(self, 0x04);
+    void* y = head;
+    void* x = lift_field<void*>(head, 0x04);
+    uint8_t flag = 1;
+    while (!lift_field<uint8_t>(x, 0x39)) {
+        y = x;
+        flag = str_less(key, &lift_field<unsigned char>(x, 0x0C));
+        x = flag ? lift_field<void*>(x, 0x00) : lift_field<void*>(x, 0x08);
+    }
+
+    void* node = y;
+    if (flag) {
+        // key < y.key: insert before y, unless y is the leftmost node.
+        if (y == lift_field<void*>(head, 0x00)) {
+            void* r = ext_004F1010(self, scratch, 1, y, key);
+            lift_field<void*>(out, 0x00) = lift_field<void*>(r, 0x00);
+            lift_field<void*>(out, 0x04) = lift_field<void*>(r, 0x04);
+            lift_field<uint8_t>(out, 0x08) = 1;
+            return;
+        }
+        // Step to predecessor of y.
+        unsigned char it[16];
+        lift_field<void*>(it, 0x00) = self;
+        lift_field<void*>(it, 0x04) = y;
+        ext_00666C00(it);
+        node = lift_field<void*>(it, 0x04);
+    }
+
+    // Compare predecessor/y against key: node.key < key ?
+    if (!str_less(&lift_field<unsigned char>(node, 0x0C), key)) {
+        // Not less: key already present at node (or node is not a valid predecessor) -> no insert.
+        lift_field<void*>(out, 0x00) = self;
+        lift_field<void*>(out, 0x04) = node;
+        lift_field<uint8_t>(out, 0x08) = 0;
+        return;
+    }
+
+    void* r = ext_004F1010(self, scratch, flag, y, key);
+    lift_field<void*>(out, 0x00) = lift_field<void*>(r, 0x00);
+    lift_field<void*>(out, 0x04) = lift_field<void*>(r, 0x04);
+    lift_field<uint8_t>(out, 0x08) = 1;
+}
+} // namespace lift_004F14A0
