@@ -3746,3 +3746,43 @@ void fn_004AF300(void* self, uint32_t* out, uint32_t p, uint32_t pos, uint32_t n
     out[1] = cursor;
 }
 } // namespace lift_004AF300
+
+// [0x004A0580] sub_004A0580 (147 bytes)
+namespace lift_004A0580 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Used as operator new(0xd4): one stack arg, caller cleans, returns allocation in eax.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0049F300: sub_0049F300 (395 bytes), one stack arg (arg3).
+extern void ext_0049F300(uint32_t arg);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Used as operator delete(ptr) in the unwind path.
+extern void ext_006A5C5C(void* ptr);
+
+// @name Unknown::allocPairAndRun
+// @summary Allocates a 0xD4-byte block, stores arg1 and arg2 in its first two dwords, calls sub_0049F300(arg3) and returns the block (freed and rethrown if that call throws).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+void* fn_004A0580(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    // Stack args: [ebp+8]=arg1, [ebp+0xc]=arg2, [ebp+0x10]=arg3; stdcall, ret 0xc.
+    // The cursor writes to [ebp+8]/[ebp+0xc] (esi+8) are dead stores on
+    // locals and are not observable, so they are omitted.
+    void* obj = ext_006A5C62(0xd4);
+
+    if (obj) {
+        // [esi] = arg1
+        *reinterpret_cast<uint32_t*>(obj) = arg1;
+        // [esi+4] = arg2 (original tests esi+4 for nonzero; always true for a non-null obj)
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(obj) + 4) = arg2;
+
+        try {
+            ext_0049F300(arg3);
+        } catch (...) {
+            // Unwind funclet at 0x004A05FE: free obj, then rethrow.
+            ext_006A5C5C(obj);
+            throw;
+        }
+    }
+
+    return obj;
+}
+} // namespace lift_004A0580
