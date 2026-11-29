@@ -28,3 +28,23 @@ void* __thiscall fn_00480250(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_00480250
+
+// [0x00486020] Commands::ReshapeCommand::vfunc_2 (21 bytes)
+namespace lift_00486020 {
+// Helper sub_00484CA0: __fastcall (ecx=self, edx=second arg), three stack args, callee pops 12 (ret 0xC).
+extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c);
+
+// @name Commands::ReshapeCommand::vfunc_2
+// @class Commands::ReshapeCommand
+// @summary Forwards the addresses of three embedded sub-objects (+0x50, +0x70, +0x90) to helper sub_00484CA0.
+// @field Commands::ReshapeCommand +0x50 void* field_0x50
+// @field Commands::ReshapeCommand +0x70 void* field_0x70
+// @field Commands::ReshapeCommand +0x90 void* field_0x90
+void __fastcall fn_00486020(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+    void* p50 = base + 0x50;
+    void* p70 = base + 0x70;
+    void* p90 = base + 0x90;
+    ext_00484CA0(self, p70, p50, p70, p90);
+}
+} // namespace lift_00486020
