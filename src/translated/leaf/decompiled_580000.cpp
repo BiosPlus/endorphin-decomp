@@ -2493,3 +2493,73 @@ void fn_00589290(void* self) {
     strDtor(strB);
 }
 } // namespace lift_00589290
+
+// [0x00589390] sub_00589390 (244 bytes)
+namespace lift_00589390 {
+// Callees. Signatures follow the original call sites: cdecl callers clean up,
+// __stdcall/__thiscall callees with stack args clean up themselves.
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* flag_arg);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name, forwards it, returns a1.)
+extern void* ext_00584C30(void* a1);
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (returns the address of the static instance.)
+extern void* ext_00589130(void);
+// Known callee 0x005886F0: Vector::InsertUniqueName (inserts a std::string into the sorted vector if absent.)
+extern bool __thiscall ext_005886F0(void* self, const void* name, void* out, bool throwOnDup);
+extern void __thiscall ext_0043A910(void* self, const void* name, void* out, bool flag);
+
+// IAT slots (MSVCP80 basic_string members), called through the slot contents.
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+using StrEmptyFn  = uint8_t (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* src);
+using StrDtorFn   = void (__thiscall*)(void* self);
+
+template <typename Fn>
+inline Fn iat_fn(int slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+// @name RegisterTypeNameOnce_00589390
+// @summary Builds a type-name string into a local std::string, and when the local key string is empty, copies it there; then, if the flag dword is set, builds a name via sub_00584C30/sub_006798D0, inserts a copy of the key into the vector at the static instance +4 and into the object at +0x14, and destroys the temporaries.
+void fn_00589390(void) {
+    // Frame of the original (F = frame base). Exception-handler state and the saved FS:[0]
+    // chain are not modelled; the frame is zero-initialised.
+    alignas(4) uint8_t frame[0x68] = {};
+    uint8_t* const outStr  = frame + 0x00;  // filled by ext_0066AD10
+    uint8_t* const nameStr = frame + 0x1c;  // filled by ext_00584C30
+    uint8_t* const keyStr  = frame + 0x48;  // checked with empty() and assigned from outStr
+
+    ext_0066AD10(outStr, reinterpret_cast<const void*>(uintptr_t{0x00A34978u}));
+    lift_field<uint8_t>(frame, 0x40) = 1;
+
+    if (iat_fn<StrEmptyFn>(mem_00924FEC)(keyStr) != 0) {
+        iat_fn<StrAssignFn>(mem_00924FDC)(keyStr, outStr);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        ext_00584C30(nameStr);
+        lift_field<uint8_t>(frame, 0x40) = 2;
+        void* built = ext_006798D0(nameStr, outStr);
+        ext_006790C0(built);
+        lift_field<uint8_t>(frame, 0x40) = 1;
+        iat_fn<StrDtorFn>(mem_00924FF4)(nameStr);
+    }
+
+    void* instance = ext_00589130();
+
+    // The original stores 0x00588E60 into the dword at F+0x64 before the call (passed by pointer).
+    lift_field<uint32_t>(frame, 0x64) = 0x00588E60u;
+    ext_005886F0(static_cast<uint8_t*>(instance) + 0x04, keyStr, frame + 0x64, true);
+
+    ext_0043A910(static_cast<uint8_t*>(instance) + 0x14, keyStr, outStr, true);
+
+    lift_field<uint8_t>(frame, 0x40) = 0;
+    iat_fn<StrDtorFn>(mem_00924FF4)(outStr);
+    iat_fn<StrDtorFn>(mem_00924FF4)(keyStr);
+}
+} // namespace lift_00589390
