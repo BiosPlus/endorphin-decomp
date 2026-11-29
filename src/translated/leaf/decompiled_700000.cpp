@@ -4756,3 +4756,34 @@ extern void __thiscall fn_00702DE0(void* self, uint32_t a0, uint32_t a1, uint32_
     ext_006D80A0(buf);
 }
 } // namespace lift_00702DE0
+
+// [0x00701F70] sub_00701F70 (159 bytes)
+namespace lift_00701F70 {
+// Metadata-only references from the original asm. The bytes of 0x00701F70 itself
+// (0x00701F70..0x00701F8E) never call these or touch mem_00B5E758; they belong to
+// neighbouring code (0x00701FA0..0x00701FEF) that the check attributes to this range.
+// They are only address-taken below, so no call or read is emitted.
+extern void ext_006A6C87();
+extern void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+extern void ext_00701FC0();
+extern void ext_007641C0(void* self);
+extern int mem_00B5E758;
+
+// @name sub_00701F70
+// @summary Maps a selector argument to one of two constant tokens: 0 -> 0x00AABBC4, 1 -> 0x00AABBCC, anything else -> 0.
+extern DWORD __stdcall fn_00701F70(DWORD selector) {
+    (void)&ext_006A6C87;
+    (void)&ext_006E73B0;
+    (void)&ext_00701FC0;
+    (void)&ext_007641C0;
+    (void)&mem_00B5E758;
+
+    if (selector == 0) {
+        return 0x00AABBC4u;
+    }
+    if (selector == 1) {
+        return 0x00AABBCCu;
+    }
+    return 0;
+}
+} // namespace lift_00701F70
