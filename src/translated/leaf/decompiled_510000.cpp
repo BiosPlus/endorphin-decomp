@@ -3021,3 +3021,19 @@ uint32_t fn_0051F6F0(uint32_t ecxIn, uint32_t a1, uint32_t a2, uint32_t a3) {
     return a1 + a2 * 192u;
 }
 } // namespace lift_0051F6F0
+
+// [0x0051F270]
+namespace lift_0051F270 {
+// @name copyRangeAdvance192
+// @summary Calls sub_0051EF70 on a range, then returns dest advanced by element count of 192-byte items.
+
+extern void ext_0051EF70(int a, int b, int c, int d, int e, int f);
+
+int sub_0051F270(int first, int last, int dest)
+{
+    ext_0051EF70(first, last, dest, dest, 0, 0);
+    int count = (int)(((long long)(last - first) * 0x2aaaaaabLL) >> 32) >> 5;
+    count += (unsigned)count >> 31;
+    return count * 192 + dest;
+}
+} // namespace lift_0051F270
