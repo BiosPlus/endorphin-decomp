@@ -8,6 +8,7 @@
 // Recovered field layout for StringKeyTree:
 namespace lifted_layout {
 struct StringKeyTree_Fields {
-    // +0x4   void*                    head  (evidence: 0x0052AB70)
+    // +0x4   void*                    _Myhead  (evidence: 0x00572A90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    head  (evidence: 0x0052AB70) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout

@@ -2883,3 +2883,92 @@ void* fn_0057CB50(void* self, void* out, const void* key) {
     return out;
 }
 } // namespace lift_0057CB50
+
+// [0x00572A90] sub_00572A90 (243 bytes)
+namespace lift_00572A90 {
+extern void* ext_00572890(void* self, void* retBuf, bool insertLeft, void* parent, const void* key);
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+extern void ext_00666C00(void* self);
+extern int mem_00924EF4;
+
+namespace lift_00572A90 {
+
+// Guest (32-bit) address <-> host pointer helpers for the MSVC tree layout.
+static inline DWORD to_guest(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+static inline void* from_guest(DWORD v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+// Node key (std::string) lives at node+0x0C.
+static inline const void* node_key(const void* node) {
+    return static_cast<const uint8_t*>(node) + 0x0C;
+}
+
+// MSVC std::string operator<(const string&, const string&), __cdecl, via the mem_ slot.
+using KeyLessFn = bool (__cdecl*)(const void* lhs, const void* rhs);
+
+} // namespace lift_00572A90
+
+// @name StringKeyTree::insertUniqueByLowerBound
+// @class StringKeyTree
+// @summary Finds the insertion point for a string key in the tree; returns {iterator, inserted}, inserting a new node when the key is absent.
+// @field StringKeyTree +0x04 void* _Myhead
+// @field StringKeyTreeNode +0x00 void* _Left
+// @field StringKeyTreeNode +0x04 void* _Parent
+// @field StringKeyTreeNode +0x08 void* _Right
+// @field StringKeyTreeNode +0x0C std::string _Key
+// @field StringKeyTreeNode +0x39 bool _Isnil
+void __thiscall fn_00572A90(void* self, void* ret, const void* key) {
+    using namespace lift_00572A90;
+
+    const KeyLessFn keyLess = reinterpret_cast<KeyLessFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+
+    void* head = from_guest(lift_field<DWORD>(self, 0x04));
+    void* root = from_guest(lift_field<DWORD>(head, 0x04));
+
+    // Descend from the root to find the last node visited (y) and the last comparison result.
+    void* y = head;
+    bool comp = true;
+    void* x = root;
+    while (lift_field<uint8_t>(x, 0x39) == 0) {
+        y = x;
+        comp = keyLess(key, node_key(x));
+        x = comp ? from_guest(lift_field<DWORD>(x, 0x00))
+                 : from_guest(lift_field<DWORD>(x, 0x08));
+    }
+
+    // Writes {a, b, inserted} into the hidden return buffer.
+    auto insertAt = [&](bool insertLeft, void* parent) {
+        DWORD resBuf[2] = {0, 0};
+        void* res = ext_00572890(self, resBuf, insertLeft, parent, key);
+        lift_field<DWORD>(ret, 0x00) = lift_field<DWORD>(res, 0x00);
+        lift_field<DWORD>(ret, 0x04) = lift_field<DWORD>(res, 0x04);
+        lift_field<uint8_t>(ret, 0x08) = 1;
+    };
+
+    void* j = y;
+    if (comp) {
+        void* leftmost = from_guest(lift_field<DWORD>(head, 0x00));
+        if (y == leftmost) {
+            insertAt(true, y);
+            return;
+        }
+        // Step to the predecessor of y.
+        DWORD iter[2] = {to_guest(self), to_guest(y)};
+        ext_00666C00(iter);
+        j = from_guest(iter[1]);
+    }
+
+    if (!keyLess(node_key(j), key)) {
+        // Key already present: return {iterator(self, j), false}.
+        lift_field<DWORD>(ret, 0x00) = to_guest(self);
+        lift_field<DWORD>(ret, 0x04) = to_guest(j);
+        lift_field<uint8_t>(ret, 0x08) = 0;
+        return;
+    }
+
+    insertAt(comp, y);
+}
+} // namespace lift_00572A90
