@@ -58,3 +58,22 @@ bool __stdcall sub_004EBA60(void* self, uint32_t unused_arg) {
     return false;
 }
 } // namespace lift_004EBA60
+
+// [0x0049E550] GuiBaseElement::vfunc_21 (33 bytes)
+namespace lift_0049E550 {
+extern void ext_004990C0(void* self);
+
+// @name GuiBaseElement::vfunc_21
+// @class GuiBaseElement
+// @summary Calls virtual slot 2 on self with a 16-byte scratch buffer and arg, then passes the returned object to ext_004990C0.
+// @field GuiBaseElement +0x00 void* vptr
+void fn_0049E550(void* self, uint32_t arg) {
+    typedef void* (*VSlot2Fn)(void* self, void* out, uint32_t value);
+
+    uint32_t scratch[4] = {0, 0, 0, 0};
+    void** vtbl = *reinterpret_cast<void***>(self);
+    VSlot2Fn fn = reinterpret_cast<VSlot2Fn>(vtbl[2]);
+    void* result = fn(self, scratch, arg);
+    ext_004990C0(result);
+}
+} // namespace lift_0049E550
