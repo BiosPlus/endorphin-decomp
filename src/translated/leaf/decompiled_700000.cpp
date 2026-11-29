@@ -4715,3 +4715,23 @@ void* fn_0070FBF0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0070FBF0
+
+// [0x00702CE0]
+namespace lift_00702CE0 {
+extern uint32_t* __thiscall ext_006D23B0(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_007028A0(void* self, void* vec4);
+extern void __thiscall ext_006D80A0(void* self);
+
+// @name Unknown::SubmitPoint3DWithOne_00702CE0
+// @class Unknown
+// @summary Constructs a 4-double vector (x, y, z, 1.0) on the stack and submits it to ext_007028A0.
+extern void __thiscall fn_00702CE0(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    uint32_t buf[8];
+    ext_006D23B0(buf, a0, a1, a2, a3, a4, a5, 0x00000000u, 0x3FF00000u);
+    ext_007028A0(self, buf);
+    ext_006D80A0(buf);
+}
+} // namespace lift_00702CE0
