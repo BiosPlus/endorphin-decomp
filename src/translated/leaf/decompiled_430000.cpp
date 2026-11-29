@@ -7415,3 +7415,53 @@ int32_t fn_0043B400(void* self) {
     return ext_00412D70(reinterpret_cast<void*>(static_cast<uintptr_t>(value)), self_bits);
 }
 } // namespace lift_0043B400
+
+// [0x0043B420] sub_0043B420 (47 bytes)
+namespace lift_0043B420 {
+// Known callee 0x00412D70: Unknown::indexOfNonZeroValue (Returns the element index of `value` within the [+0x08, +0x0C) uint32 range (0 if value is 0 or not found).)
+extern int32_t ext_00412D70(void* self, uint32_t value);
+
+// Metadata-listed callees that the bytes at 0x0043B420 do not call (declared only, see address references below).
+extern void ext_00430370(void);
+extern void ext_00465B30(void);
+extern void ext_0046F880(void);
+extern void ext_0046F890(void);
+extern void ext_0046F8A0(void);
+extern void ext_0046F8B0(void);
+
+// @name Unknown::childOkAndNotIndexed
+// @class Unknown
+// @summary Returns 1 if the child pointer at +0x10 is non-null, its vtable slot 3 returns FALSE, and ext_00412D70(child, self) returns 0; otherwise returns 0.
+// @field Unknown +0x10 void* field_0x10
+uint8_t fn_0043B420(void* self) {
+    // Metadata-only references: address taken, never called (the original bytes do not call these).
+    (void)&ext_00430370;
+    (void)&ext_00465B30;
+    (void)&ext_0046F880;
+    (void)&ext_0046F890;
+    (void)&ext_0046F8A0;
+    (void)&ext_0046F8B0;
+
+    // Child pointer at self+0x10 (guest 32-bit address, dereferenced as in other leaf lifts).
+    const uint32_t child_addr = lift_field<uint32_t>(self, 0x10);
+    if (child_addr == 0) {
+        return 0;
+    }
+    void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(child_addr));
+
+    // Vtable slot 3 (byte offset +0x0C) invoked with child as `this`.
+    void** vtbl = *reinterpret_cast<void***>(child);
+    using SlotFn = uint8_t (*)(void*);
+    auto slot3 = reinterpret_cast<SlotFn>(vtbl[3]);
+    if (slot3(child) != 0) {
+        return 0;
+    }
+
+    // Index lookup on the child, with `self` passed as the value argument.
+    const int32_t index = ext_00412D70(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+    if (index != 0) {
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_0043B420
