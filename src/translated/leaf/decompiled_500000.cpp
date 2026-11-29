@@ -6260,3 +6260,34 @@ void* fn_00505420(void* self, void* a2, void* a3, void* a4) {
     return acc;
 }
 } // namespace lift_00505420
+
+// [0x00507CC0] sub_00507CC0 (67 bytes)
+namespace lift_00507CC0 {
+// Known callee 0x00506B70: initStaticObject_00AEBB94 (Lazily constructs static object at 0x00AEBB94 (guarded by bit 0 of 0x00AEBBB8), registers its atexit cleanup 0x00919D10, and returns its address.)
+extern void* ext_00506B70(void);
+// Known callee 0x00507750: ExprParser::RegisterTypeNameEntry (Builds a string via ext_0066AD10, conditionally assigns it into a temporary, registers it into the static object at ext_00506B70 via ext_00506660/ext_0043A910, and destroys the temporaries.)
+extern void ext_00507750(void);
+// Known callee 0x00507A50: RegisterTypeName_00507A50 (Builds a type-name string via ext_0066AD10, assigns it when empty, and if the flag byte at +0x64 is set, resolves the type_info name and forwards it through ext_006798D0/ext_006790C0; then inserts the string into the static registry object (from ext_00506B70) at +0x04 and +0x14.)
+extern void ext_00507A50(void);
+// IAT slot for MSVCP80 basic_string<char>::basic_string(const char*) (thiscall)
+extern void* mem_00924FE4;
+// .rdata C string literal passed to the string constructor
+extern const char mem_00928B5D[];
+
+// @name RegisterTypeNames_00507CC0
+// @summary Ensures the static registry exists, then registers two type-name strings (built from the same literal) via ext_00507750 and ext_00507A50.
+void fn_00507CC0(void) {
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    const StrCtorFn str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+
+    (void)ext_00506B70();
+
+    alignas(8) unsigned char str0[0x1C];
+    str_ctor(str0, mem_00928B5D);
+    ext_00507750();
+
+    alignas(8) unsigned char str1[0x1C];
+    str_ctor(str1, mem_00928B5D);
+    ext_00507A50();
+}
+} // namespace lift_00507CC0
