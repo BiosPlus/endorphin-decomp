@@ -1009,3 +1009,20 @@ uint32_t* fn_004DDB40(void* self, uint32_t* out, uint32_t key) {
 }
 } // namespace lift_0049A930
 } // namespace lift_004DDB40
+
+// [0x004D3910] sub_004D3910 (24 bytes)
+namespace lift_004D3910 {
+// Known callee 0x004D3880: sub_004D3880 (Auto-lifted identical-shape clone of 0x0049A930 (Unknown::lookupStringKeyedValue_0049A930).)
+// Callee 0x006798D0 takes (out-pointer, key) on the stack, callee-cleans (no add esp after call).
+extern void* __stdcall ext_006798D0(void* out, uint32_t key);
+extern uint32_t* __thiscall ext_004D3880(void* self);
+
+// @name Unknown::resolveViaKey_004D3910
+// @class Unknown
+// @summary Saves the incoming this value in a stack slot, resolves it through ext_006798D0 with constant key 0x93e1b8, and forwards the result as `this` to ext_004D3880, returning its result.
+uint32_t* fn_004D3910(void* self) {
+    void* slot = self;  // push ecx ; lea eax,[esp] -> out-pointer to the saved value
+    void* resolved = ext_006798D0(&slot, 0x93e1b8);
+    return ext_004D3880(resolved);
+}
+} // namespace lift_004D3910
