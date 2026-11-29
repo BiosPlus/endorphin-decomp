@@ -1681,6 +1681,7 @@ struct Unknown_Fields {
     // +0x84  void**                   field_0x84  (evidence: 0x00586540, 0x00587110) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    target  (evidence: 0x00543BC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  float                    vec4_y  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void**                   vec_begin  (evidence: 0x0043DA60) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t*                vec_end  (evidence: 0x005863A0) // CONFLICT: multiple definitions at +0x84
     // +0x86  BYTE                     field_0x86  (evidence: 0x00530740)
     // +0x88  float                    f88  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x88
@@ -1696,6 +1697,7 @@ struct Unknown_Fields {
     // +0x88  ptr field_0x88 (pointer to child object; owner class not identified)  (evidence: 0x005434C0) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint32_t                 lastIndex  (evidence: 0x00530290) // CONFLICT: multiple definitions at +0x88
     // +0x88  float                    vec4_z  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x88
+    // +0x88  void**                   vec_end  (evidence: 0x0043DA60) // CONFLICT: multiple definitions at +0x88
     // +0x89  uint8_t                  field_0x89  (evidence: 0x004408B0, 0x00441C10)
     // +0x8C  void**                   elements  (evidence: 0x006E97C0) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  float                    f8c  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x8C

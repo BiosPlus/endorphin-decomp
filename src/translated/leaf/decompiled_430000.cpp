@@ -7465,3 +7465,35 @@ uint8_t fn_0043B420(void* self) {
     return 1;
 }
 } // namespace lift_0043B420
+
+// [0x0043DA60] sub_0043DA60 (110 bytes)
+namespace lift_0043DA60 {
+// Known callee 0x0043D9B0: removePointerFromVec80 (Clears flag on arg0 via ext_00440990 and removes arg0 from the pointer vector at +0x80 if present.)
+// Thiscall: self in ecx, item pushed on the stack; the callee cleans up its own argument.
+extern bool __thiscall ext_0043D9B0(void* self, void* item);
+// IAT slot for _invalid_parameter_noinfo (iterator range checks).
+extern void (*mem_00925134)();
+
+// @name removeAllFromVec80
+// @class Unknown
+// @summary Repeatedly takes the first pointer in the vector at +0x80 (begin +0x84, end +0x88) and passes it to removePointerFromVec80 until the vector is empty.
+// @field Unknown +0x84 void** vec_begin
+// @field Unknown +0x88 void** vec_end
+void fn_0043DA60(void* self) {
+    for (;;) {
+        // Re-read the range each pass: removePointerFromVec80 may modify the vector.
+        void** const end = lift_field<void**>(self, 0x88);
+        void** const begin = lift_field<void**>(self, 0x84);
+
+        if (begin > end) {
+            mem_00925134();
+        }
+        if (begin == end) {
+            break;
+        }
+
+        void* const item = *begin;
+        ext_0043D9B0(self, item);
+    }
+}
+} // namespace lift_0043DA60
