@@ -3088,3 +3088,65 @@ __thiscall void fn_0042C770(void* self, DWORD* out, DWORD firstContainer, DWORD 
     }
 }
 } // namespace lift_0042C770
+
+// [0x00424600] sub_00424600 (209 bytes)
+namespace lift_00424600 {
+// Callees: IAT jump thunks forwarding into MFC80. All are thiscall with one stack argument.
+extern void __thiscall ext_006A5F50(void* self, uintptr_t arg); // thunk_MFC80_ord_6067
+extern void __thiscall ext_006A5FDA(void* self, uintptr_t arg); // thunk_MFC80_ord_2164
+extern void __thiscall ext_006A5F4A(void* self, uintptr_t arg); // thunk_MFC80_ord_3761
+
+// IAT slots: USER32!SendMessageA (0x925694) and MFC80!ord_876 (0x924300).
+extern uint32_t mem_00925694;
+extern uint32_t mem_00924300;
+
+// @name updateCheckStateDisplay
+// @class Unknown
+// @summary Queries the object at +0x74 through vtable slot 0xDC and, if it reports true, syncs the two BM_GETCHECK controls at +0x444/+0x4EC into the sub-object at +0x328 via MFC80 thunks; otherwise falls through to a second sync path.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x7C uint8_t field_0x7c
+// @field Unknown +0xCC uint8_t field_0xcc
+// @field Unknown +0x328 uint8_t field_0x328
+// @field Unknown +0x444 HWND field_0x444
+// @field Unknown +0x4EC HWND field_0x4ec
+void fn_00424600(void* self) {
+    using SendMessageFn = LRESULT(__stdcall*)(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+    using Ord876Fn = uint32_t(__thiscall*)(void* self);
+    using PredicateFn = uint8_t(__thiscall*)(void* self);
+    constexpr UINT kBmGetCheck = 0x00F0;
+
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto ord876 = reinterpret_cast<Ord876Fn>(static_cast<uintptr_t>(mem_00924300));
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* obj74 = lift_field<void*>(base, 0x74);
+    void* vtbl = lift_field<void*>(obj74, 0x00);
+    auto predicate = reinterpret_cast<PredicateFn>(lift_field<void*>(vtbl, 0xDC));
+    if (predicate(obj74) == 0) {
+        return;
+    }
+
+    if (lift_field<uint8_t>(base, 0x7C) == 0) {
+        HWND first = lift_field<HWND>(base, 0x444);
+        if (sendMessage(first, kBmGetCheck, 0, 0) != 0) {
+            HWND second = lift_field<HWND>(base, 0x4EC);
+            if (sendMessage(second, kBmGetCheck, 0, 0) == 1) {
+                ext_006A5F50(base + 0x328, 0x0092ECA0u);
+                return;
+            }
+            uint32_t text = ord876(base + 0xCC);
+            ext_006A5F50(base + 0x328, text);
+            ext_006A5FDA(base + 0x328, 1);
+            return;
+        }
+    }
+
+    HWND second = lift_field<HWND>(base, 0x4EC);
+    if (sendMessage(second, kBmGetCheck, 0, 0) == 0) {
+        ext_006A5F4A(base + 0x328, reinterpret_cast<uintptr_t>(base + 0xCC));
+    }
+    ext_006A5F50(base + 0x328, 0x0092ECA8u);
+    ext_006A5FDA(base + 0x328, 0);
+}
+} // namespace lift_00424600
