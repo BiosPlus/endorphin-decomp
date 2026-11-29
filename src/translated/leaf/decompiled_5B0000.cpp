@@ -2076,3 +2076,54 @@ extern void __thiscall fn_005B6E00(void* self, float a1) {
 }
 } // namespace lift_005B6D20
 } // namespace lift_005B6E00
+
+// [0x005B1CA0]
+namespace lift_005B1CA0 {
+// @name Unknown::updateWithLockedVirtualCall_005B1CA0
+// @class Unknown
+// @summary Locks a handle from the global-owned object, optionally calls vslot+4 on field_0x48 with a 4-float vector, stores arg into field_0x14, sets field_0x04, dispatches via ext_00493EE0, then unlocks.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x48 void* field_0x48
+
+extern int32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern void* ext_00493EE0(void* ecx);
+
+extern void __thiscall fn_005B1CA0(void* self, float arg) {
+    using VSlotFn = void* (__thiscall*)(void* self);
+    using VecMethodFn = void (__thiscall*)(void* self, float* v);
+
+    uint8_t* global = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void** slotAddr = reinterpret_cast<void**>(global + 0x258);
+    void* dispatchObj = *slotAddr;
+    void* dispatchVtbl = *reinterpret_cast<void**>(dispatchObj);
+    void* handle = reinterpret_cast<VSlotFn>(lift_field<void*>(dispatchVtbl, 0x1d8))(dispatchObj);
+
+    ext_0065C640(handle);
+
+    float v[4];
+    v[0] = lift_field<float>(self, 0x10);
+    v[1] = arg;
+    v[2] = lift_field<float>(self, 0x18);
+    v[3] = lift_field<float>(self, 0x1c);
+
+    void* obj48 = lift_field<void*>(self, 0x48);
+    if (obj48 != nullptr) {
+        void* vtbl48 = *reinterpret_cast<void**>(obj48);
+        reinterpret_cast<VecMethodFn>(lift_field<void*>(vtbl48, 0x4))(obj48, v);
+    }
+
+    lift_field<float>(self, 0x14) = arg;
+    lift_field<uint8_t>(self, 0x04) = 1;
+
+    ext_00493EE0(slotAddr);
+
+    ext_0065C650(handle);
+}
+} // namespace lift_005B1CA0
