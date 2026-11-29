@@ -3340,3 +3340,78 @@ extern void* fn_004C2AE0(void* arg) {
     return nullptr; // not reached: CxxThrowException does not return
 }
 } // namespace lift_004C2AE0
+
+// [0x004C8F50] sub_004C8F50 (347 bytes)
+namespace lift_004C8F50 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+// __RTDynamicCast(void* in, LONG VfDelta, void* SrcType, void* DstType, BOOL isReference)
+extern void* ext_006A6E9E(void* obj, ptrdiff_t vfDelta, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004A6970: sub_004A6970 (152B) - base-class constructor, thiscall (this in ecx, one stack arg).
+extern void* ext_004A6970(void* self, void* arg);
+// Known callee 0x004C7270: TypeInfoNameTempPassthrough_004C7270 - returns its argument unchanged.
+extern void* ext_004C7270(void* arg);
+// Known callee 0x00403560: StringExceptionWithMember::ctor - thiscall (self in ecx, src string on stack); returns self.
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// IAT slots: the slot value is the function pointer; read it through &mem_X.
+extern void* mem_00924FE4;  // MSVCP80 std::basic_string<char>::basic_string(const char*)
+extern void* mem_00924FD0;  // MSVCP80 operator+(const basic_string&, const basic_string&)
+// RTTI / throw / rdata references used by this function.
+extern int mem_00A3A44C;          // type_info (source type for dynamic_cast)
+extern int mem_00A3A774;          // type_info (target type for dynamic_cast)
+extern int mem_009D47A4;          // _ThrowInfo for the thrown exception
+extern const char mem_0092F9D4[]; // string literal used as the left operand of the concatenation
+
+// @name CreateWrapperFromDynamicCast_004C8F50
+// @summary Allocates a 0x14-byte wrapper object. With a null input it zero-fills the payload and sets the
+//          base vtable; otherwise it dynamic_casts the input to the target type, throws a string-built
+//          exception if the cast fails, or constructs the sub-object at +4 and returns the wrapper.
+void* fn_004C8F50(void* a) {
+    // Null input: allocate, zero the payload fields, install the vtable.
+    if (a == nullptr) {
+        void* obj = ext_006A5C62(0x14);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        lift_field<uint32_t>(obj, 0x08) = 0;
+        lift_field<uint32_t>(obj, 0x0C) = 0;
+        lift_field<uint32_t>(obj, 0x10) = 0;
+        lift_field<uint32_t>(obj, 0x00) = 0x00945C60u;
+        return obj;
+    }
+
+    void* casted = ext_006A6E9E(a, 0, &mem_00A3A44C, &mem_00A3A774, 0);
+    if (casted == nullptr) {
+        // Cast failed: build std::string(prefix + arg) and throw it wrapped in the exception object.
+        alignas(8) unsigned char strArg[0x1C];
+        alignas(8) unsigned char strPrefix[0x1C];
+        alignas(8) unsigned char strConcat[0x1C];
+        alignas(8) unsigned char exc[0x20];
+
+        void* arg = ext_004C7270(strArg);
+        using CtorFn = void* (*)(void* self, const char* s);
+        using ConcatFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+        void* prefix = (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(strPrefix, mem_0092F9D4);
+        void* concat = (*reinterpret_cast<ConcatFn*>(&mem_00924FD0))(strConcat, prefix, arg);
+        ext_00403560(exc, concat);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        // Not reached: _CxxThrowException does not return.
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0x14);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    // Sub-object at +4 is constructed from the cast pointer advanced by 4.
+    void* sub = static_cast<unsigned char*>(casted) + 4;
+    lift_field<uint32_t>(obj, 0x00) = 0x00945C38u;
+    ext_004A6970(static_cast<unsigned char*>(obj) + 4, sub);
+    lift_field<uint32_t>(obj, 0x00) = 0x00945C60u;
+    return obj;
+}
+} // namespace lift_004C8F50
