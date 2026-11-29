@@ -7045,3 +7045,22 @@ char* fn_0066A980(void* self, const char* src) {
     return lift_field<char*>(self, 0x00);
 }
 } // namespace lift_0066A980
+
+// [0x0066AA10] sub_0066AA10 (33 bytes)
+namespace lift_0066AA10 {
+// Known callee 0x0066A980: Unknown::appendCString (Appends a NUL-terminated string to the owned char buffer, growing it via EnsureCapacityGrow when needed; returns the (possibly reallocated) buffer pointer.)
+extern char* ext_0066A980(void* self, const char* src);
+
+// @name Unknown::resetAndAppendCString
+// @class Unknown
+// @summary Resets the owned buffer to an empty string and length 0, then appends src via appendCString; returns self.
+// @field Unknown +0x00 char* buffer
+// @field Unknown +0x04 uint32_t length
+void* fn_0066AA10(void* self, const char* src) {
+    char* buffer = lift_field<char*>(self, 0x00);
+    lift_field<uint32_t>(self, 0x04) = 0;
+    buffer[0] = '\0';
+    ext_0066A980(self, src);
+    return self;
+}
+} // namespace lift_0066AA10
