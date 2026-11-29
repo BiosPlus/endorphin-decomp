@@ -3676,3 +3676,53 @@ void* fn_005CC920(void* arg) {
     return obj;
 }
 } // namespace lift_005CC920
+
+// [0x005C1910] sub_005C1910 (165 bytes)
+namespace lift_005C1910 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (metadata); called here with ECX = &mem_00B43D54 and no stack args during the static guard init.
+extern void __thiscall ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall: ECX = this->field_0x00, pushes a1, a2, a3 = 1).
+extern void __thiscall ext_00475960(void* self, void* a1, void* a2, DWORD a3);
+extern int mem_00B43D58;
+extern int mem_00B43D54;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertLiteralIntoSortedVector
+// @class Unknown
+// @summary Lazily initializes a function-local static std::string, builds a temporary std::string from the stack argument, inserts it into the sorted vector at this->field_0x00 (throwing on duplicates via ext_00475960), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C1910(void* self, const char* arg) {
+    // SEH frame setup/teardown (fs:[0] push/pop, unwind states) is omitted:
+    // it is compiler bookkeeping, not program semantics.
+
+    // Function-local static guard (bit 0 of mem_00B43D58).
+    if ((mem_00B43D58 & 1) == 0) {
+        mem_00B43D58 |= 1;
+        ext_0067A670(&mem_00B43D54);      // thiscall, ECX = &static object, no stack args
+        mem_00B43D54 = 0x00962454;        // post-construction store into the static's first DWORD
+    }
+
+    // Frame scratch mirroring the asm stack layout:
+    //   frame+0 : address passed as a2
+    //   frame+4 : slot holding the static object's address, passed as a1
+    //   frame+8 : temporary std::string (MSVC 2005 layout, 0x1C bytes)
+    alignas(8) unsigned char frame[0x24] = {};
+    using StrCtor = void (__thiscall*)(void* self, const char* s);
+    using StrDtor = void (__thiscall*)(void* self);
+    auto strCtor = reinterpret_cast<StrCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    unsigned char* tmpStr = frame + 8;
+    strCtor(tmpStr, arg);
+
+    void** slot = reinterpret_cast<void**>(frame + 4);
+    *slot = &mem_00B43D54;
+
+    // ECX = *(DWORD*)self; stack: a1 = slot, a2 = frame, a3 = 1.
+    void* thisObj = lift_field<void*>(self, 0);
+    ext_00475960(thisObj, slot, frame, 1);
+
+    strDtor(tmpStr);
+}
+} // namespace lift_005C1910
