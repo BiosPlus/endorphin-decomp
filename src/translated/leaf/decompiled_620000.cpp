@@ -5515,3 +5515,65 @@ void fn_0062DC20() {
     (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(strC);
 }
 } // namespace lift_0062DC20
+
+// [0x0062DD20] sub_0062DD20 (244 bytes)
+namespace lift_0062DD20 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// cdecl; the original pushes the 32-bit constant 0x00A98994 as the second argument, so it is passed unnarrowed.
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+// sub_006798D0 (91B): stdcall (callee pops both arguments), returns a pointer in eax.
+extern void* ext_006798D0(void* a, void* b);
+// sub_006790C0 (122B): thiscall, one implicit this argument, no stack arguments.
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow (thiscall, three stack args, callee pops).
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+// sub_0043A910 (245B): thiscall, three stack args (callee pops).
+extern void ext_0043A910(void* self, const void* name, const void* other, bool flag);
+// MSVCP80 basic_string import slots (thiscall members called through the IAT).
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern bool ext_00924FEC(void* self);                  // basic_string::empty
+extern void* ext_00924FDC(void* self, const void* src); // basic_string::operator=(const basic_string&)
+extern void ext_00924FF4(void* self);                  // basic_string::~basic_string
+
+// @name forwardBoolStringAndRegisterEntry_0062DD20
+// @summary Builds a bool-string via forwardMakeBoolString into a local std::string, conditionally assigns it into a second local and, when a flag byte is set, converts and forwards it; then obtains a sub-object and registers the local name in its unique string container (and in a sorted-string vector), destroying the temporaries.
+void fn_0062DD20() {
+    // Frame of the original, addressed by its esp-relative offsets (E = frame):
+    //   +0x00 std::string (forwardMakeBoolString output)
+    //   +0x1C std::string (conversion temporary)
+    //   +0x48 std::string (name registered into the container)
+    //   +0x64 uint32 slot: holds 0x0062D4E0 for insertUniqueStringOrThrow; its low byte is also tested as a flag.
+    // The SEH frame setup/teardown of the original is dropped (no portable equivalent); the destructors still run on the normal path.
+    alignas(8) uint8_t frame[0x68] = {};
+
+    lift_field<uint32_t>(frame, 0x48) = 0u;
+
+    ext_0066AD10(frame + 0x00, 0x00A98994u);
+
+    if (ext_00924FEC(frame + 0x48)) {
+        ext_00924FDC(frame + 0x4C, frame + 0x00);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* conv = ext_0060E820(frame + 0x1C);
+        void* obj = ext_006798D0(conv, frame + 0x00);
+        ext_006790C0(obj);
+        ext_00924FF4(frame + 0x1C);
+    }
+
+    void* registry = ext_00610480();
+    lift_field<uint32_t>(frame, 0x64) = 0x0062D4E0u;
+    ext_0062D010(static_cast<uint8_t*>(registry) + 0x04, frame + 0x48, &lift_field<uint32_t>(frame, 0x64), true);
+
+    ext_0043A910(static_cast<uint8_t*>(registry) + 0x14, frame + 0x48, frame + 0x00, true);
+
+    ext_00924FF4(frame + 0x00);
+    ext_00924FF4(frame + 0x48);
+}
+} // namespace lift_0062DD20
