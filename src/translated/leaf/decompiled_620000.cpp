@@ -5311,3 +5311,70 @@ void fn_00620AC0() {
     (void)&ext_0062D010;
 }
 } // namespace lift_00620AC0
+
+// [0x0062DA20] sub_0062DA20 (244 bytes)
+namespace lift_0062DA20 {
+// Known callee 0x0066AD10: fn_0066AD10 (Auto-lifted clone of 0x00497860 forwardMakeBoolString): writes a bool-string into out_str.
+extern void* ext_0066AD10(void* out_str, const void* flagStr);
+// Known callee 0x0060E820: fn_0060E820 (Auto-lifted clone of 0x0041CDA0 ExprParser::GetTypeNameInto).
+extern void* ext_0060E820(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: fn_00610480 (Auto-lifted clone of 0x004C9860 initStaticObjectOnce_004C9860).
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow.
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+extern void ext_0043A910(void* self, void* a, void* b, bool c);
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// MSVCP80 std::string<char> member functions, reached through IAT slots.
+using string_empty_fn = bool(__thiscall*)(void* self);
+using string_assign_fn = void*(__thiscall*)(void* self, void* src);
+using string_dtor_fn = void(__thiscall*)(void* self);
+
+static inline void* iat_slot(const int& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+// @name InsertBoolStringNameChecked_0062DA20
+// @summary Builds a bool-string via forwardMakeBoolString, conditionally assigns it into the argument string, optionally derives a second string when the flag byte is set, then inserts the argument name into two containers of the singleton (the first insert throws on duplicate).
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x1C uint8_t field_0x1C
+void fn_0062DA20(void* argStr) {
+    // Temporary std::string (28 bytes) filled by forwardMakeBoolString.
+    unsigned char out[0x1C];
+    ext_0066AD10(out, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A989C8)));
+
+    // if (argStr.empty()) skip; else argStr+0x04 = out.
+    if (!reinterpret_cast<string_empty_fn>(iat_slot(mem_00924FEC))(argStr)) {
+        reinterpret_cast<string_assign_fn>(iat_slot(mem_00924FDC))(
+            static_cast<unsigned char*>(argStr) + 0x04, out);
+    }
+
+    // if (argStr.flag) build a second string from out and run the derived-string chain.
+    if (lift_field<uint8_t>(argStr, 0x1C) != 0) {
+        unsigned char tmp[0x1C];
+        void* p = ext_0060E820(tmp);
+        ext_006798D0(p, out);
+        ext_006790C0(p);
+        reinterpret_cast<string_dtor_fn>(iat_slot(mem_00924FF4))(tmp);
+    }
+
+    // Insert the name into the singleton's sorted vector.
+    void* self = ext_00610480();
+    // valueRef slot (argStr+0x1C) is overwritten with the static dword 0x0062D0F0 before the call.
+    lift_field<uint32_t>(argStr, 0x1C) = 0x0062D0F0u;
+    ext_0062D010(lift_field<void*>(self, 0x04), argStr,
+                 &lift_field<uint32_t>(argStr, 0x1C), true);
+
+    // Second insert into the container at self+0x14.
+    ext_0043A910(lift_field<void*>(self, 0x14), argStr, out, true);
+
+    // Destroy temporaries.
+    reinterpret_cast<string_dtor_fn>(iat_slot(mem_00924FF4))(out);
+    reinterpret_cast<string_dtor_fn>(iat_slot(mem_00924FF4))(
+        static_cast<unsigned char*>(argStr) + 0x04);
+}
+} // namespace lift_0062DA20
