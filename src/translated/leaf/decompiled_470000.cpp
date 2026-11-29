@@ -3403,3 +3403,86 @@ void fn_0047AA50(uint32_t* first, uint32_t* last, int32_t depth, uint32_t comp) 
     }
 }
 } // namespace lift_0047AA50
+
+// [0x00478910] sub_00478910 (243 bytes)
+namespace lift_00478910 {
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void ext_0059E220(void* self);
+// Callee 0x00478210: sub_00478210 (hint-based node insert; writes {tree,node} into tmp and returns a pointer to it)
+extern void* ext_00478210(void* self, void* tmp, int insertLeft, void* parent, const void* key);
+// MSVCP80 std::operator< (basic_string<char>) import slot; called indirectly through the slot value.
+extern int mem_00924EF4;
+
+using StringLessFn = bool(__cdecl*)(const void*, const void*);
+
+struct TreeIterator {
+    void* tree;
+    void* node;
+};
+
+static inline void* node_left(void* n)    { return lift_field<void*>(n, 0x00); }
+static inline void* node_right(void* n)   { return lift_field<void*>(n, 0x08); }
+static inline bool  node_isnil(void* n)   { return lift_field<uint8_t>(n, 0x2D) != 0; }
+static inline void* node_key(void* n)    { return static_cast<uint8_t*>(n) + 0x0C; }
+
+static inline void write_insert_result(void* out, void* r) {
+    void* first  = lift_field<void*>(r, 0x00);
+    void* second = lift_field<void*>(r, 0x04);
+    lift_field<void*>(out, 0x04) = second;
+    lift_field<uint8_t>(out, 0x08) = 1;
+    lift_field<void*>(out, 0x00) = first;
+}
+
+// @name StringMapTree::insertUnique_00478910
+// @class StringMapTree
+// @summary Unique-key insert into a string-keyed red-black tree: descends from the root by key comparison, then either returns the existing node (inserted=false) or inserts a new node via sub_00478210 (inserted=true); result {iterator, bool} is written to out.
+// @field StringMapTree +0x04 void* head
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x2D uint8_t field_0x2D
+void fn_00478910(void* self, void* out, const void* key) {
+    StringLessFn less = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(mem_00924EF4));
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = lift_field<void*>(head, 0x04);   // root
+    void* parent = head;                          // last visited node
+    bool keyLess = true;
+
+    // Descend: go left when key < node, otherwise right, until a nil node is reached.
+    if (!node_isnil(node)) {
+        do {
+            parent = node;
+            keyLess = less(key, node_key(node));
+            node = keyLess ? node_left(node) : node_right(node);
+        } while (!node_isnil(node));
+    }
+
+    TreeIterator it{self, parent};
+    node = parent;
+
+    if (keyLess) {
+        void* leftmost = lift_field<void*>(head, 0x00);
+        if (parent == leftmost) {
+            void* r = ext_00478210(self, &it, 1, parent, key);
+            write_insert_result(out, r);
+            return;
+        }
+        ext_0059E220(&it);
+        node = it.node;
+    }
+
+    bool nodeLess = less(node_key(node), key);
+    if (!nodeLess) {
+        // Key already present at (or adjacent to) node: no insert.
+        lift_field<void*>(out, 0x00) = it.tree;
+        lift_field<void*>(out, 0x04) = node;
+        lift_field<uint8_t>(out, 0x08) = 0;
+        return;
+    }
+
+    void* r = ext_00478210(self, &it, keyLess ? 1 : 0, parent, key);
+    write_insert_result(out, r);
+}
+} // namespace lift_00478910
