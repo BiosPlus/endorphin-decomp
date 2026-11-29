@@ -7435,3 +7435,40 @@ void __cdecl fn_0050E260(uint32_t arg0)
     ext_0050DDF0(&local, (const char*)(uintptr_t)mem_00A9FA90);
 }
 } // namespace lift_0050E260
+
+// [0x0050E2F0] sub_0050E2F0 (82 bytes)
+namespace lift_0050E2F0 {
+// Known callee 0x0050E1D0: Unknown::assignStringFromSource (Builds a temporary std::string, optionally assigns it from a source C string into this->+0x18, then stores the result of this->+0x08 processing of the temporary into *out and returns out.)
+extern void* __thiscall ext_0050E1D0(void* self, void** out, const char* src);
+// Known callee 0x0050DF70: Unknown::insertCStringUniqueWithThrow_0050DF70 (Gets a context pointer via ext_005095A0, builds a temporary std::string from the C string argument, inserts it uniquely into the sorted vector at *this via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.)
+extern void __thiscall ext_0050DF70(void* self, const char* arg);
+// Known callee 0x0050DFF0: Unknown::insertUniqueName_0050DFF0 (Lazily initializes a static DWORD guard, then inserts a copy of the string a1 into the vector held at this+0x00 (throws on duplicate).)
+extern void __thiscall ext_0050DFF0(void* self, const char* arg);
+// Known callee 0x0050DA10: Unknown::insertCStringUnique_0050DA10 (Lazily initializes a static marker object, copies text into a temporary MSVC std::string, and calls ext_00475960 to insert it into the sorted vector reached through self's first field (throwing on duplicates).)
+extern void __thiscall ext_0050DA10(void* self, uint32_t value);
+// Known callee 0x0050E260: registerDefaultStrings (Builds a local object via sub_0050E0B0 and inserts three static strings into it.)
+extern void __cdecl ext_0050E260(void* arg0);
+// Known callee 0x0050E2B0: registerDefaultNames_0050E2B0 (Looks up a value from the given object, then inserts two static C-string names into the resulting container.)
+extern void ext_0050E2B0(void* self);
+extern int mem_00950460;
+extern int mem_00950450;
+extern int mem_00A9F438;
+
+// @name registerDefaultTaskNames_0050E2F0
+// @summary Inserts the "numTasks" and "randomizeTasks" default names, then runs the two default registration helpers on self.
+void fn_0050E2F0(void* self) {
+    void* out_slot = nullptr;
+    alignas(8) uint8_t temp[64] = {};
+
+    ext_0050E1D0(self, &out_slot, nullptr);
+
+    ext_0050DF70(temp, reinterpret_cast<const char*>(&mem_00950460));
+    ext_0050DFF0(temp, reinterpret_cast<const char*>(&mem_00950450));
+
+    uint32_t value = static_cast<uint32_t>(mem_00A9F438);
+    ext_0050DA10(temp, value);
+
+    ext_0050E260(self);
+    ext_0050E2B0(self);
+}
+} // namespace lift_0050E2F0
