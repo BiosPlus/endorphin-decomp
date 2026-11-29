@@ -4275,3 +4275,49 @@ void* fn_00687FC0(void* srcFirst, void* srcLast, void* dstFirst) {
     return reinterpret_cast<void*>(dst);
 }
 } // namespace lift_00687FC0
+
+// [0x006887E0] sub_006887E0 (158 bytes)
+namespace lift_006887E0 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// IAT slots: MSVCP80 basic_string copy-ctor (0x924FE0) and basic_string dtor (0x924FF4).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name copyConstructStringRecords
+// @summary Copy-constructs `count` 0x24-byte string records from `src` into consecutive slots starting at `dst`; on exception destroys the records already built and rethrows.
+// @field StringRecord +0x00 uint32_t field_0x00
+// @field StringRecord +0x04 uint8_t field_0x04
+// @field StringRecord +0x08 std::string field_0x08
+void fn_006887E0(void* dst, uint32_t count, const void* src) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* other);
+    using StringDtor = void(__thiscall*)(void* self);
+
+    constexpr uintptr_t kRecordSize = 0x24;
+
+    const uint32_t copyCtorAddr = *reinterpret_cast<const uint32_t*>(&mem_00924FE0);
+    const uint32_t dtorAddr = *reinterpret_cast<const uint32_t*>(&mem_00924FF4);
+    const auto copyCtor = reinterpret_cast<StringCopyCtor>(static_cast<uintptr_t>(copyCtorAddr));
+    const auto dtor = reinterpret_cast<StringDtor>(static_cast<uintptr_t>(dtorAddr));
+
+    auto* const base = static_cast<uint8_t*>(dst);
+    uint8_t* cursor = base;
+
+    try {
+        while (count != 0) {
+            if (cursor != nullptr) {
+                lift_field<uint32_t>(cursor, 0) = lift_field<uint32_t>(src, 0);
+                lift_field<uint8_t>(cursor, 4) = lift_field<uint8_t>(src, 4);
+                copyCtor(cursor + 8, static_cast<const uint8_t*>(src) + 8);
+            }
+            --count;
+            cursor += kRecordSize;
+        }
+    } catch (...) {
+        for (uint8_t* p = base; p != cursor; p += kRecordSize) {
+            dtor(p + 8);
+        }
+        throw;
+    }
+}
+} // namespace lift_006887E0

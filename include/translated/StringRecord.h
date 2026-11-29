@@ -9,9 +9,11 @@
 namespace lifted_layout {
 struct StringRecord_Fields {
     // +0x0   std::string              field_0x00  (evidence: 0x0041CDE0, 0x005752C0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00687330) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00687330)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x00687330)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00687330, 0x006887E0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00687330) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x006887E0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::string              field_0x08  (evidence: 0x006887E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00687330) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00687330)
     // +0x10  std::string              field_0x10  (evidence: 0x00687330)
     // +0x1C  std::string              field_0x1C  (evidence: 0x005752C0) // CONFLICT: multiple definitions at +0x1C
