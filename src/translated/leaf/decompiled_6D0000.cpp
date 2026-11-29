@@ -5057,3 +5057,56 @@ void fn_006D7B50(void* self) {
     ext_0070CD30(self);
 }
 } // namespace lift_006D7B50
+
+// [0x006D37E0] sub_006D37E0 (160 bytes)
+namespace lift_006D37E0 {
+// Literal pointer pushed as the second argument of sub_006D57D0 (0x00AA86EC).
+extern uint32_t mem_00AA86EC;
+
+// sub_006D57D0 (368B): stack args (out_buf, literal, arg); returns the object pointer.
+extern void* ext_006D57D0(void* out, const void* lit, uint32_t arg);
+// Known callee 0x006E7460: sub_006E7460 (getter returning int32_t at offset +0x0)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (pure jump thunk forwarding to sub_006B9970)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006D2170: DynamicArray::InsertAt(self, index, elem)
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::lookupAndInsertIfFound
+// @class Unknown
+// @summary Builds a key from arg via sub_006D57D0/sub_006E7460, looks it up through vtable slot +0x34 on this, releases the object at +0x1b8 (vtable slot +8) if non-null, and inserts the found pointer into the DynamicArray at +0x64; returns the found pointer.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x1b8 void* field_0x1b8
+// @field Unknown +0x64 DynamicArray field_0x64
+void* __thiscall fn_006D37E0(void* self, uint32_t arg) {
+    // Stack temporary passed to sub_006D57D0 as its output buffer (frame is 0x4c bytes).
+    alignas(8) uint8_t temp[0x40] = {};
+
+    // SEH frame setup/teardown (push 0x8BCB18 / fs:[0]) is compiler boilerplate; omitted.
+
+    void* vt = lift_field<void*>(self, 0x0);
+    void* obj = ext_006D57D0(temp, reinterpret_cast<const void*>(&mem_00AA86EC), arg);
+    int32_t key = ext_006E7460(obj);
+    using VirtLookupFn = void*(__thiscall*)(void*, int32_t);
+    auto lookup = reinterpret_cast<VirtLookupFn>(lift_field<void*>(vt, 0x34));
+    void* found = lookup(self, key);
+
+    ext_006B9D70(temp);
+
+    if (found != nullptr) {
+        void* releaser = lift_field<void*>(self, 0x1b8);
+        if (releaser != nullptr) {
+            void* releaser_vt = lift_field<void*>(releaser, 0x0);
+            using ReleaseFn = void(__thiscall*)(void*, void*);
+            auto release = reinterpret_cast<ReleaseFn>(lift_field<void*>(releaser_vt, 0x8));
+            release(releaser, static_cast<uint8_t*>(found) + 0x4);
+        }
+
+        int32_t index = lift_field<int32_t>(self, 0x64);
+        void* elem = found;
+        ext_006D2170(static_cast<uint8_t*>(self) + 0x64, index, &elem);
+    }
+
+    return found;
+}
+} // namespace lift_006D37E0
