@@ -3322,3 +3322,25 @@ void fn_0078C000(void* self, int32_t arg1, int32_t arg2) {
 }
 } // namespace lift_0078BFD0
 } // namespace lift_0078C000
+
+// [0x00784110] sub_00784110 (80 bytes)
+namespace lift_00784110 {
+extern void* __fastcall ext_0071E680(void* self);
+extern void __fastcall ext_007841B0(void* self, void* edx, void* item);
+
+// @name Container::processFlaggedChildren
+// @class Container
+// @summary Iterates the child array of other and calls sub_007841B0 for each child whose flag bit 4 is set.
+// @field Container +0xC0 int childCount
+// @field Container +0xD0 void** children
+extern void __fastcall fn_00784110(void* self, void* edx, char* other) {
+    int count = *(int*)(other + 0xC0);
+    for (int i = 0; i < count; i++) {
+        void* child = (*(void***)(other + 0xD0))[i];
+        unsigned flags = *(unsigned*)ext_0071E680(child);
+        if ((flags >> 4) & 1)
+            ext_007841B0(self, edx, child);
+        count = *(int*)(other + 0xC0);
+    }
+}
+} // namespace lift_00784110
