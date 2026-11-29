@@ -2294,3 +2294,17 @@ void fn_005E2200(void* self, float value) {
     ext_005E1F70(self, &local);
 }
 } // namespace lift_005E2200
+
+// [0x005E1F10] sub_005E1F10 (34 bytes)
+namespace lift_005E1F10 {
+extern void __thiscall ext_005E1E10(void* self, float* out);
+
+// @name Unknown::zeroThenReadViaHelper_005E1F10
+// @summary Zero a local float, have helper 005E1E10 write into it through its address, and return the resulting float.
+// The original asm pushes three dead float zeros onto the stack that the callee never reads; they are omitted here.
+float __thiscall fn_005E1F10(void* self) {
+    float local = 0.0f;
+    ext_005E1E10(self, &local);
+    return local;
+}
+} // namespace lift_005E1F10
