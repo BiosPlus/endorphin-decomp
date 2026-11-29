@@ -3411,3 +3411,40 @@ void fn_005F4D70(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005F4D70
+
+// [0x005F4DF0] sub_005F4DF0 (114 bytes)
+namespace lift_005F4DF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x005F38B0: sub_005F38B0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void ext_005F38B0();
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVectorChecked_005F4DF0
+// @class Unknown
+// @summary Builds a std::string from a C name and inserts it into the sorted vector at *self with the duplicate-throw flag set.
+// @field Unknown +0x00 void* field_0x00
+void fn_005F4DF0(void* self, const char* a1) {
+    // Local MSVC std::string (28 bytes) constructed from a1 via MSVCP80 ctor slot.
+    alignas(4) unsigned char str[28];
+    // Frame slot holding the object returned by sub_005F38B0.
+    void* obj = nullptr;
+    // Frame slot holding the saved this pointer.
+    void* saved_self = self;
+
+    obj = reinterpret_cast<void* (*)()>(ext_005F38B0)();
+
+    using StrCtor = void (__thiscall*)(void* /*this*/, const char* /*s*/);
+    auto ctor = reinterpret_cast<StrCtor>(*reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(str, a1);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    using InsertFn = bool (*)(void* /*self*/, const void* /*a1*/, const void* /*a2*/, bool /*a3*/);
+    reinterpret_cast<InsertFn>(ext_00475960)(vec, &obj, &saved_self, true);
+
+    using StrDtor = void (__thiscall*)(void* /*this*/);
+    auto dtor = reinterpret_cast<StrDtor>(*reinterpret_cast<void**>(&mem_00924FF4));
+    dtor(str);
+}
+} // namespace lift_005F4DF0
