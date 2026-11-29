@@ -5140,3 +5140,19 @@ void* fn_00666D80() {
     return reinterpret_cast<void*>(&mem_00B59484);
 }
 } // namespace lift_00666D80
+
+// [0x00669A90] sub_00669A90 (50 bytes)
+namespace lift_00669A90 {
+extern DWORD __thiscall ext_00669140(void* self, DWORD zero, DWORD a2, DWORD a3, DWORD a1, void* sub);
+extern void __thiscall ext_00669370(void* self);
+
+// @name SubobjectDispatch_00669A90
+// @summary Forwards three arguments plus the subobject at this+0x48 to ext_00669140, then passes its result to ext_00669370, and returns the first argument.
+// @class Unknown
+DWORD fn_00669A90(void* self, DWORD a1, DWORD a2, DWORD a3) {
+    void* sub = static_cast<uint8_t*>(self) + 0x48;
+    DWORD result = ext_00669140(self, 0, a2, a3, a1, sub);
+    ext_00669370(reinterpret_cast<void*>(static_cast<uintptr_t>(result)));
+    return a1;
+}
+} // namespace lift_00669A90
