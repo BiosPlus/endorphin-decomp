@@ -2037,3 +2037,24 @@ void __fastcall fn_005EFFB0(void* self) {
     ext_005EF450(self);
 }
 } // namespace lift_005EFFB0
+
+// [0x005E00D0] sub_005E00D0 (82 bytes)
+namespace lift_005E00D0 {
+// Known callee 0x005DFEE0: sub_005DFEE0 (126B), thiscall on the subobject at self+0x04.
+extern void __fastcall ext_005DFEE0(void* self);
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void __fastcall ext_0065F440(void* self);
+// Vtable address written into the object at +0x00 (0x00968DF4).
+extern const char mem_00968DF4[];
+
+// @name Unknown::InitVtableAndSubobject
+// @class Unknown
+// @summary Sets the vtable, initializes the subobject at +0x04 via ext_005DFEE0, then runs ext_0065F440 on this. The original MSVC SEH frame setup/teardown (fs:[0] chain, state slot) is compiler-managed and omitted.
+// @field Unknown +0x00 const void* vtable
+void fn_005E00D0(void* self) {
+    lift_field<const void*>(self, 0x00) = &mem_00968DF4;
+
+    ext_005DFEE0(static_cast<uint8_t*>(self) + 0x04);
+    ext_0065F440(self);
+}
+} // namespace lift_005E00D0
