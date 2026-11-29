@@ -3270,3 +3270,16 @@ void* fn_00646E50(void* arg) {
     return ext_00646570(obj, cast);
 }
 } // namespace lift_00646E50
+
+// [0x0064C950] sub_0064C950 (20 bytes)
+namespace lift_0064C950 {
+extern void ext_0064BDE0(void* target, float value);
+
+// @name Unknown::forwardFloatToSubobject_0064C950
+// @class Unknown
+// @summary Forwards a float argument, with this+0x6C as a pointer, to sub_0064BDE0; callee pops its args (ret 4 on caller side).
+void fn_0064C950(void* self, float value) {
+    void* target = static_cast<uint8_t*>(self) + 0x6C;
+    ext_0064BDE0(target, value);
+}
+} // namespace lift_0064C950
