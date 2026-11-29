@@ -576,3 +576,36 @@ void fn_0070F8B0(void) {
     mem_00B5EFC8 = src[0]; mem_00B5EFCC = src[1];
 }
 } // namespace lift_0070F8B0
+
+// [0x0070FE20] sub_0070FE20 (95 bytes)
+namespace lift_0070FE20 {
+// Known callee 0x00712580: sub_00712580 (Destructor tail-call: restores vtable mem_00995FE8 and tail-calls base destructor sub_00711220.)
+extern void __fastcall ext_00712580(void* self);
+// Callee 0x00705450: sub_00705450 (384B)
+extern void __fastcall ext_00705450(void* self);
+// Callee 0x006FC3A0: sub_006FC3A0 (460B) -- referenced in metadata only; not called by this function's asm.
+extern void __fastcall ext_006FC3A0(void* self);
+// RDATA/global references from metadata; not accessed by the asm, kept as address-only references.
+extern int mem_00B5EB60;
+extern int mem_00B5EB78;
+extern int mem_00B5EBA0;
+extern int mem_00B5EEB8;
+
+// @name ResetSubobjectsAndBase
+// @class Unknown
+// @summary Tears down two embedded subobjects (this+0x178, this+0xE8) via sub_00712580, then calls sub_00705450 on this.
+// @field Unknown +0x178 unknown field_0x178
+// @field Unknown +0xE8 unknown field_0xE8
+void fn_0070FE20(void* self) {
+    // The MSVC SEH frame (fs:[0] push, state stores at [esp+0x10]) is unwind bookkeeping only; omitted.
+    ext_00712580(static_cast<char*>(self) + 0x178);
+    ext_00712580(static_cast<char*>(self) + 0xE8);
+    ext_00705450(self);
+    // Address-only references (no access) so metadata-listed symbols are present.
+    (void)&ext_006FC3A0;
+    (void)&mem_00B5EB60;
+    (void)&mem_00B5EB78;
+    (void)&mem_00B5EBA0;
+    (void)&mem_00B5EEB8;
+}
+} // namespace lift_0070FE20
