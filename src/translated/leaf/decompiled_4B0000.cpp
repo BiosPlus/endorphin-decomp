@@ -5264,3 +5264,78 @@ void StringSet_InsertName_004BE400(void* self, const char* name, int unused)
     ext_00475960(vec, &s, &name, true);
 }
 } // namespace lift_004BE400
+
+// [0x004B65F0]
+namespace lift_004B65F0 {
+// @name Unknown::registerStringEntries_004B65F0
+// @summary Builds a string result from arg0 and registers eight string entries into it.
+
+
+extern uint32_t mem_00A9FA88;
+
+extern uint32_t* ext_004B6560(void* self, uint32_t* out, const char* arg2);
+extern void ext_004B5BD0(void* self, const char* arg);
+extern void ext_004B5C80(void* self, const char* arg);
+extern void ext_004B5D30(void* self, const char* name);
+extern void ext_004B5DE0(void* self, const char* a1);
+extern void ext_004B5E90(void* self, const char* arg);
+extern void ext_004B5F40(void* self, const char* name);
+extern void ext_004B5FF0(void* self, const char* name);
+extern void ext_004B60A0(void* self, const char* arg1);
+
+void fn_004B65F0(void* arg0) {
+    uint32_t local_var = 0;
+    ext_004B6560(arg0, &local_var, nullptr);
+    ext_004B5BD0(&local_var, reinterpret_cast<const char*>(0x0093E8E4));
+    ext_004B5C80(&local_var, reinterpret_cast<const char*>(0x0093E8DC));
+    ext_004B5D30(&local_var, reinterpret_cast<const char*>(0x0093E8D4));
+    ext_004B5DE0(&local_var, reinterpret_cast<const char*>(0x0093E8CC));
+    ext_004B5E90(&local_var, reinterpret_cast<const char*>(0x00943378));
+    ext_004B5F40(&local_var, reinterpret_cast<const char*>(0x00943368));
+    ext_004B5FF0(&local_var, reinterpret_cast<const char*>(0x00943354));
+    ext_004B60A0(&local_var, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA88)));
+}
+} // namespace lift_004B65F0
+
+// [0x004BF570]
+namespace lift_004BF570 {
+// @name RegisterDefaultNamedKeys
+// @summary Initializes the static registry and registers four default named keys from global strings.
+
+extern void* ext_004BEFC0();
+extern void ext_004BF470(void* arg);
+extern void ext_004BF020(void* arg);
+extern void ext_004BF120(void* arg);
+extern void ext_004BF220(void* arg);
+
+extern uintptr_t mem_00924FE4; // MSVCP80!std::basic_string<char>::basic_string(const char*)
+extern const char* mem_00A9F2B8;
+extern const char* mem_00A9F23C;
+extern const char* mem_00A9EEA0;
+extern const char* mem_00A9EFC0;
+
+namespace {
+
+struct NamedKeyArg {
+    uint8_t name[0x1C];
+    uint32_t flag;
+};
+
+void register_key(const char* name, void (*fn)(void*)) {
+    NamedKeyArg arg{};
+    arg.flag = 0;
+    auto ctor = reinterpret_cast<void (*)(void*, const char*)>(mem_00924FE4);
+    ctor(arg.name, name);
+    fn(&arg);
+}
+
+} // namespace
+
+void fn_004BF570() {
+    ext_004BEFC0();
+    register_key(mem_00A9F2B8, ext_004BF470);
+    register_key(mem_00A9F23C, ext_004BF020);
+    register_key(mem_00A9EEA0, ext_004BF120);
+    register_key(mem_00A9EFC0, ext_004BF220);
+}
+} // namespace lift_004BF570
