@@ -992,3 +992,25 @@ std::intptr_t sendMessage0x1009FromField2E4(std::uint8_t* self) {
     return ext_SendMessageA_slot()(hwnd, 0x1009u, 0u, 0);
 }
 } // namespace lift_00463950
+
+// [0x00469180] sub_00469180 (23 bytes)
+namespace lift_00469180 {
+// Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
+extern void ext_004B0820(void* self, DWORD arg);
+
+// @name Unknown::forwardToSubobject_00469180
+// @class Unknown
+// @summary If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x34 void* field_0x34
+void fn_00469180(void* self, DWORD arg) {
+    auto* base = static_cast<uint8_t*>(self);
+    if (*(base + 0x10) == 0) {
+        return;
+    }
+    auto* mid = *reinterpret_cast<uint8_t**>(base + 0x14);
+    auto* inner = *reinterpret_cast<uint8_t**>(mid + 0x34);
+    ext_004B0820(inner + 8, arg);
+}
+} // namespace lift_00469180
