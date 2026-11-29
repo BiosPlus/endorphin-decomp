@@ -10,7 +10,7 @@ namespace lifted_layout {
 struct _Tree_Fields {
     // +0x4   DWORD                    _Head  (evidence: 0x0055C5D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 _Head  (evidence: 0x0045E770, 0x00493270, 0x005ED200) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    _Head  (evidence: 0x004A8DA0, 0x00572890, 0x006232B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    _Head  (evidence: 0x0042BED0, 0x004A8DA0, 0x00572890, 0x006232B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 _Myhead  (evidence: 0x005ED2C0, 0x00625650, 0x00625D10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 _Myhead  (evidence: 0x005EC410) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    _Myhead  (evidence: 0x00492D00, 0x005994F0, 0x0063FAB0) // CONFLICT: multiple definitions at +0x4
@@ -23,7 +23,7 @@ struct _Tree_Fields {
     // +0x4   uint32_t field_0x04 (head/sentinel node pointer)  (evidence: 0x005ED680) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 _Mysize  (evidence: 0x00492D00, 0x005994F0, 0x005EC410, 0x00625650, 0x00625D10, 0x0063FAB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    _Size  (evidence: 0x0055C5D0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 _Size  (evidence: 0x004A8DA0, 0x00572890) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 _Size  (evidence: 0x0042BED0, 0x004A8DA0, 0x00572890) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 _size  (evidence: 0x00622DE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t field_0x08 (element count, zeroed on full clear)  (evidence: 0x005ED680) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00596460, 0x0063F150, 0x00641150, 0x00641A40, 0x00667C70) // CONFLICT: multiple definitions at +0x8

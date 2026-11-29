@@ -2845,3 +2845,169 @@ void* fn_0042BE30(DWORD a, DWORD b, DWORD c, DWORD d, BYTE e) {
     return obj;
 }
 } // namespace lift_0042BE30
+
+// [0x0042BED0] sub_0042BED0 (508 bytes)
+namespace lift_0042BED0 {
+// Thiscall helpers (MSVC std::_Tree tree-balancing primitives).
+extern void ext_00427390(void* self, uint32_t node);   // rotate right at node
+extern void ext_00427760(void* self, uint32_t node);   // rotate left at node
+extern uint32_t ext_0042BE30(void* self, uint32_t head, uint32_t pos, uint32_t head2, uint32_t val, uint32_t zero); // allocates node
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* info);
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor slot
+extern int mem_009251C4;   // MSVCR80 exception() ctor slot
+extern int mem_00924FE0;   // MSVCP80 basic_string(const basic_string&) ctor slot
+extern int mem_0088F4C2;   // SEH handler (EH frame only; not reproduced)
+extern int mem_0092C530;   // "map/set<T> too long"
+extern int mem_00928ECC;   // exception vtable
+extern int mem_00928ED8;   // exception vtable (secondary)
+extern int mem_009CDF20;   // throw info
+
+namespace {
+
+// Raw 32-bit address access (game is 32-bit; addresses fit in uint32_t).
+inline uint32_t& W(uint32_t base, uint32_t off) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(base + off));
+}
+inline uint8_t& B(uint32_t base, uint32_t off) {
+    return *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(base + off));
+}
+
+// Load a function pointer out of an IAT slot (global symbol address is the slot).
+template <class F>
+inline F slot_fn(const void* slot) {
+    return reinterpret_cast<F>(static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(slot)));
+}
+
+} // namespace
+
+// Tree node layout (MSVC VC8 _Tree): +0 _Left, +4 _Parent, +8 _Right, +0x58 _Color (0=red,1=black), +0x59 _Isnil.
+// Tree header layout: [self+4] = head node (root at head+4, leftmost head+0, rightmost head+8), [self+8] = element count.
+
+// @name std::_Tree::_Insert_at (insert node at position with red-black fixup)
+// @class _Tree
+// @summary Inserts a new node before pos (or as root/leftmost/rightmost), rebalances, and returns an (tree, node) pair via out.
+// @field _Tree +0x04 void* _Head
+// @field _Tree +0x08 uint32_t _Size
+void* fn_0042BED0(void* self_p, void* out_p, uint8_t flag, uint32_t pos, uint32_t val) {
+    const uint32_t self = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self_p));
+    const uint32_t out  = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_p));
+
+    if (W(self, 8) >= 0x35E50D6u) {
+        // "map/set<T> too long" length error: build string, exception, and throw.
+        alignas(8) uint8_t str1[0x20] = {};
+        alignas(8) uint8_t exc[0x20] = {};
+        alignas(8) uint8_t str2[0x20] = {};
+
+        slot_fn<void (*)(void*, const char*)>(&mem_00924FE4)(str1,
+            reinterpret_cast<const char*>(&mem_0092C530));
+        slot_fn<void (*)(void*)>(&mem_009251C4)(exc);
+        W(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(exc)), 0) =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00928ECC));
+        slot_fn<void (*)(void*, const void*)>(&mem_00924FE0)(str2, str1);
+        W(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str2)), 0) =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00928ED8));
+        ext_006A6DD2(str2, &mem_009CDF20);
+        return out_p;
+    }
+
+    // Allocate the new node.
+    const uint32_t head0 = W(self, 4);
+    const uint32_t node = ext_0042BE30(self_p, head0, pos, head0, val, 0);
+    W(self, 8) += 1;
+
+    const uint32_t head = W(self, 4);
+    if (pos == head) {
+        // Empty tree or insert at end: new node becomes root, leftmost and rightmost.
+        W(head, 4) = node;
+        W(head, 0) = node;
+        W(head, 8) = node;
+    } else if (flag) {
+        W(pos, 0) = node;
+        if (pos == W(W(self, 4), 0)) {
+            W(W(self, 4), 0) = node;
+        }
+    } else {
+        W(pos, 8) = node;
+        if (pos == W(W(self, 4), 8)) {
+            W(W(self, 4), 8) = node;
+        }
+    }
+
+    // Red-black fixup: while parent(node) is red.
+    uint32_t cur = node;
+    while (B(W(cur, 4), 0x58) == 0) {
+        const uint32_t p = W(cur, 4);
+        const uint32_t gp = W(p, 4);
+
+        if (p == W(gp, 0)) {
+            // Parent is left child of grandparent.
+            const uint32_t uncle = W(gp, 8);
+            if (B(uncle, 0x58) == 0) {
+                // Red uncle: recolor and move up.
+                B(p, 0x58) = 1;
+                B(uncle, 0x58) = 1;
+                B(gp, 0x58) = 0;
+                cur = gp;
+                continue;
+            }
+            // Black uncle.
+            if (cur == W(p, 8)) {
+                cur = p;
+                ext_00427760(self_p, cur);
+            }
+            B(W(cur, 4), 0x58) = 1;
+            B(W(W(cur, 4), 4), 0x58) = 0;
+            ext_00427390(self_p, W(W(cur, 4), 4));
+        } else {
+            // Parent is right child of grandparent.
+            const uint32_t uncle = W(gp, 0);
+            if (B(uncle, 0x58) == 0) {
+                B(p, 0x58) = 1;
+                B(uncle, 0x58) = 1;
+                B(gp, 0x58) = 0;
+                cur = gp;
+                continue;
+            }
+            // Black uncle.
+            if (cur == W(p, 0)) {
+                cur = p;
+                ext_00427390(self_p, cur);
+            }
+            const uint32_t par = W(cur, 4);
+            B(par, 0x58) = 1;
+            const uint32_t g = W(par, 4);
+            B(g, 0x58) = 0;
+
+            // Inline rotate-left at g.
+            const uint32_t r = W(g, 8);
+            const uint32_t x = W(r, 0);
+            W(g, 8) = x;
+            if (B(x, 0x59) == 0) {
+                W(x, 4) = g;
+            }
+            W(r, 4) = W(g, 4);
+            const uint32_t head_now = W(self, 4);
+            if (g == W(head_now, 4)) {
+                W(head_now, 4) = r;
+            } else {
+                const uint32_t gpp = W(g, 4);
+                if (g == W(gpp, 0)) {
+                    W(gpp, 0) = r;
+                } else {
+                    W(gpp, 8) = r;
+                }
+            }
+            W(r, 0) = g;
+            W(g, 4) = r;
+        }
+    }
+
+    // Root is always black.
+    B(W(W(self, 4), 4), 0x58) = 1;
+
+    W(out, 4) = node;
+    W(out, 0) = self;
+    return out_p;
+}
+} // namespace lift_0042BED0
