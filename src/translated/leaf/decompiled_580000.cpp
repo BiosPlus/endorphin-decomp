@@ -2243,3 +2243,62 @@ void* fn_00587C00(void* self) {
     return self;
 }
 } // namespace lift_00587C00
+
+// [0x00589190] sub_00589190 (246 bytes)
+namespace lift_00589190 {
+// @name LookupAndInvokeOrThrow
+// @summary Looks up a key in the guarded static registry; invokes the found entry's callback, else optionally throws a StringExceptionWithMember built from the key.
+
+// Guarded one-time initializer for the static instance at 0x00B3EBA4; returns its address.
+extern void* ext_00589130();
+// sub_00505D50: thiscall (ECX = self, stack = key); returns element+0x1C or nullptr.
+extern void* ext_00505D50(void* self, void* key);
+// sub_004C6F60: thiscall (ECX = self); returns a pointer used as the exception copy source.
+extern void* ext_004C6F60(void* self);
+// StringExceptionWithMember::copy_ctor (self, other).
+extern void* ext_004C7200(void* self, const void* other);
+// TypeNameStringApply_00584C30: builds a std::string into its argument.
+extern void* ext_00584C30(void* a1);
+// sub_0066AC90 (cdecl, one argument).
+extern void ext_0066AC90(void* a1);
+// IAT jump thunk forwarding to MSVCR80!_CxxThrowException(obj, type_info).
+extern void ext_006A6DD2(void* obj, const void* tinfo);
+
+// IAT slot: basic_string copy constructor (MSVCP80).
+extern int mem_00924FE0;
+// RDATA type_info passed to the throw.
+extern int mem_009E9404;
+
+void* fn_00589190(void* key, void* arg2, uint8_t flag) {
+    void* registry = ext_00589130();
+    void* found = ext_00505D50(static_cast<unsigned char*>(registry) + 4, key);
+    if (found != nullptr) {
+        // Entry's first dword is a callback; it is invoked with arg2 as both
+        // receiver (ECX) and the single stack argument.
+        auto cb = *reinterpret_cast<void* (**)(void*, void*)>(found);
+        return cb(arg2, arg2);
+    }
+    if (flag == 0) {
+        return nullptr;
+    }
+
+    // Three std::string-sized (0x1C) temporaries from the original frame.
+    alignas(8) unsigned char str_a[0x1C];
+    alignas(8) unsigned char str_b[0x1C];
+    alignas(8) unsigned char str_c[0x1C];
+    alignas(8) unsigned char scratch[0x40];
+    alignas(8) unsigned char exc[0x40];
+
+    using StrCopyFn = void* (*)(void* self, const void* src);
+    auto str_copy = reinterpret_cast<StrCopyFn>(*reinterpret_cast<void* const*>(&mem_00924FE0));
+    str_copy(str_a, key);
+
+    ext_00584C30(str_c);
+    ext_0066AC90(str_b);
+
+    void* src = ext_004C6F60(scratch);
+    ext_004C7200(exc, src);
+    ext_006A6DD2(exc, &mem_009E9404);
+    return nullptr;  // not reached: _CxxThrowException does not return
+}
+} // namespace lift_00589190
