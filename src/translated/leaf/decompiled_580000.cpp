@@ -3095,3 +3095,71 @@ void fn_0058ABC0(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_0058ABC0
+
+// [0x00588D10] sub_00588D10 (335 bytes)
+namespace lift_00588D10 {
+extern void* ext_00587E30(void* self);
+extern void* ext_00587EA0(void* self);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00584C30(void* out);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (store c_str() as exception message, set vtable, copy-construct std::string at +0x0C; returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (noreturn)
+extern void ext_006A6DD2(void* obj, void* throw_info);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int vfdelta, void* src_type, void* dst_type, int is_reference);
+extern int mem_00924FE4;  // IAT slot: basic_string(const char*) constructor
+extern int mem_00924FD0;  // IAT slot: operator+(string, string) returning string by hidden pointer
+extern int mem_00A2E2BC;  // .data type_info object used as the source type
+extern int mem_00B5CE94;  // metadata-only reference
+extern int mem_00924FE8;  // metadata-only reference
+extern int mem_00925134;  // metadata-only reference
+
+using StringCtorFn = void* (*)(void* self, const char* text);
+using StringConcatFn = void* (*)(void* ret, void* lhs, void* rhs);
+
+// @name dynamicCastOrThrowTypedObject_00588D10
+// @summary Null input or a successful RTDynamicCast from a1 allocates a 0x154-byte object and initializes it (sub_00587EA0 for null input, sub_00587E30 otherwise); on cast failure it builds an error string from the type_info name and throws it as a StringExceptionWithMember.
+void* fn_00588D10(void* a1) {
+    (void)&mem_00B5CE94;
+    (void)&mem_00924FE8;
+    (void)&mem_00925134;
+
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00587EA0(obj);
+    }
+
+    void* cast = ext_006A6E9E(a1, 0, &mem_00A2E2BC,
+                              reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A85CF4u)), 0);
+    if (cast != nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00587E30(obj);
+    }
+
+    // Cast failed: build the message and throw.
+    alignas(8) unsigned char name_buf[0x18];
+    void* name = ext_00584C30(name_buf);
+
+    alignas(8) unsigned char prefix_buf[0x18];
+    auto string_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    void* prefix = string_ctor(prefix_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F9D4u)));
+
+    alignas(8) unsigned char concat_buf[0x18];
+    auto string_concat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+    void* concat = string_concat(concat_buf, prefix, name);
+
+    alignas(8) unsigned char exc[0x28];
+    ext_00403560(exc, concat);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+    return nullptr;  // not reached: _CxxThrowException does not return
+}
+} // namespace lift_00588D10
