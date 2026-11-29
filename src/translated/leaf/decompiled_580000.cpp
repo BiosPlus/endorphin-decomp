@@ -3987,3 +3987,72 @@ void fn_00581500(void* dst, DWORD count, const void* src) {
     }
 }
 } // namespace lift_00581500
+
+// [0x0058ACA0] sub_0058ACA0 (218 bytes)
+namespace lift_0058ACA0 {
+// @name Unknown::dispatchUnderCriticalSection_0058ACA0
+// @class Unknown
+// @summary Fetches a global object, calls its slot-0x1d8 accessor, brackets vtable dispatch on self's embedded sub-object and the returned lock with CriticalSectionLock enter/leave, then runs follow-up dispatch helpers.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xF0 uint32_t field_0xF0
+
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x0065C640: CriticalSectionLock::enter
+extern void ext_0065C640(void* self);
+// Known callee 0x006619D0: Unknown::copyFieldsFrom
+extern void* ext_006619D0(void* self, const void* src);
+extern void ext_00586D00(void* self);
+// Known callee 0x00493F00: Unknown::forwardDispatchViaFirstField
+extern uint32_t ext_00493F00(void* self);
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject
+extern void* ext_00493EE0(void* ecx);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+extern void ext_0065C650(void* self);
+extern int mem_00B40644;
+extern int mem_00B40640;
+
+// The stack float argument is loaded and stored to an unused local; it has no effect.
+void fn_0058ACA0(void* self, float arg) {
+    (void)arg;
+
+    // Out-slot passed to the two embedded-object virtual calls; never read afterwards.
+    uint8_t outBuf[0x40] = {};
+
+    // obj = global object returned by sub_00594000
+    uint8_t* obj = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // p = obj->[0x258]; lock = vtable slot 0x1d8 of p, called with this = p
+    void* p = lift_field<void*>(obj, 0x258);
+    void* lockObj = reinterpret_cast<void* (*)(void*)>(
+        lift_field<void*>(lift_field<void*>(p, 0), 0x1d8))(p);
+
+    ext_0065C640(lockObj);
+
+    void* selfVal = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40640)));
+    void* srcVal  = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40644)));
+    ext_006619D0(selfVal, srcVal);
+
+    uint8_t* s = static_cast<uint8_t*>(self);
+    void* emb = s + 0x04;
+    uint32_t c = lift_field<uint32_t>(s, 0xF0);
+    uint32_t b = static_cast<uint32_t>(mem_00B40640);
+
+    // Virtual call: slot 4 of embedded object, args (out, c, b)
+    using Slot4Fn = void (*)(void* self, void* out, uint32_t c, uint32_t b);
+    reinterpret_cast<Slot4Fn>(
+        lift_field<void*>(lift_field<void*>(emb, 0), 0x10))(emb, outBuf, c, b);
+
+    // Virtual call: slot 0 of embedded object, args (c, out, b)
+    using Slot0Fn = void (*)(void* self, uint32_t c, void* out, uint32_t b);
+    reinterpret_cast<Slot0Fn>(
+        lift_field<void*>(lift_field<void*>(emb, 0), 0))(emb, c, outBuf, b);
+
+    ext_00586D00(self);
+    ext_00493F00(obj + 0x258);
+    ext_00493EE0(obj + 0x258);
+
+    ext_0065C650(lockObj);
+}
+} // namespace lift_0058ACA0
