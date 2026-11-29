@@ -21,7 +21,7 @@ struct TreeNode_Fields {
     // +0x4   uint32_t field_0x04      (link)  (evidence: 0x00594330) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    _Parent  (evidence: 0x0052A650) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0041A200, 0x00641A40, 0x007D4AA0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x004028E0, 0x00414E00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x004028E0, 0x00402D70, 0x00414E00) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                parent  (evidence: 0x005DF300, 0x00624D30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 parent  (evidence: 0x0041A190, 0x0042C770, 0x005AC8C0, 0x005DF840, 0x005FF000, 0x00624DC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                parent  (evidence: 0x00666C00) // CONFLICT: multiple definitions at +0x4
@@ -53,7 +53,7 @@ struct TreeNode_Fields {
     // +0xC   std::string              value  (evidence: 0x00596B20) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t next_sibling (VA, 0 = end)  (evidence: 0x007B2D80) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x005DF940, 0x007A74E0) // CONFLICT: multiple definitions at +0x10
-    // +0x10  void*                    field_0x10  (evidence: 0x0041A200) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00402D70, 0x0041A200) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 key_lo  (evidence: 0x00624F10) // CONFLICT: multiple definitions at +0x10
     // +0x14  BYTE                     color  (evidence: 0x00402500) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  color  (evidence: 0x005DF300) // CONFLICT: multiple definitions at +0x14

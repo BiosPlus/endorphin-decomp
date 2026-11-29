@@ -3425,3 +3425,41 @@ void fn_00406AD0(void* self, void* sret_unused, void* pos, uint32_t count, const
     }
 }
 } // namespace lift_00406AD0
+
+// [0x00402D70] sub_00402D70 (94 bytes)
+namespace lift_00402D70 {
+// Known callee 0x00402CF0: sub_00402CF0 (Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).)
+extern void ext_00402CF0(void* self);
+// Known callee 0x00419F50: sub_00419F50 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
+extern void ext_00419F50(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot 0x00925134 holding _invalid_parameter_noinfo; called on invalid iterator state.
+extern void (*mem_00925134)(void);
+
+// @name WalkNodeRange_00402D70
+// @class TreeNode
+// @summary Walks an iterator slot (a1) toward end sentinel a4, invalidating on bad state and calling per-node hooks on a2->next.
+// @field TreeNode +0x04 void* field_0x04
+// @field TreeNode +0x10 void* field_0x10
+void fn_00402D70(void* a1, void* a2, void* a3, void* a4) {
+    for (;;) {
+        void* esi = a1;
+        if (esi == nullptr || esi != a3) {
+            mem_00925134();
+        }
+        if (a2 == a4) {
+            return;
+        }
+        ext_00419F50(&a1);
+        if (esi == nullptr || a2 == lift_field<void*>(esi, 0x04)) {
+            mem_00925134();
+        }
+        void* next = lift_field<void*>(a2, 0x10);
+        if (next != nullptr) {
+            ext_00402CF0(next);
+            ext_006A5C5C(next);
+        }
+    }
+}
+} // namespace lift_00402D70
