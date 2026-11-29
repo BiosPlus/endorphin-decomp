@@ -4968,3 +4968,30 @@ void fn_0059D080(void* self) {
     reinterpret_cast<InsertFn>(&ext_0059C6C0)(frame, reinterpret_cast<const char*>(&mem_0095DC80));
 }
 } // namespace lift_0059D080
+
+// [0x0059DBA0]
+namespace lift_0059DBA0 {
+// @name SetTargetAndAssignIndexedString
+// @summary Stores a pointer/value at +0x5f8 and, if non-null and ext_00599F30 returns != -1, assigns a string from mem_00A87628[idx % 7] to +0x4f8.
+// @field Self +0x4f8 void field_0x4f8
+// @field Self +0x5f8 int32_t field_0x5f8
+
+extern int32_t __cdecl ext_00599F30(void* self);
+extern void __thiscall ext_005B18E0(void* self, const std::string& src);
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern const char* mem_00A87628[];
+
+void __thiscall sub_0059DBA0(void* self, int32_t arg1) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    lift_field<int32_t>(self, 0x5f8) = arg1;
+    if (arg1 != 0) {
+        int32_t idx = ext_00599F30(self);
+        if (idx != -1) {
+            std::string tmp(mem_00A87628[idx % 7]);
+            ext_005B18E0(static_cast<char*>(self) + 0x4f8, tmp);
+        }
+    }
+}
+} // namespace lift_0059DBA0
