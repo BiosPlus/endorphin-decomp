@@ -4827,3 +4827,42 @@ void sub_0041A8B0(void* self, const char* val) {
     ext_0041A700(self, out, self, pos, val);
 }
 } // namespace lift_0041A8B0
+
+// [0x0041A920] sub_0041A920 (106 bytes)
+namespace lift_0041A920 {
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void (*mem_00925134)();
+
+// @name Unknown::push_back_0041A920
+// @class Unknown
+// @summary Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.
+// @field Unknown +0x04 uint32_t field_0x04 (vector begin pointer)
+// @field Unknown +0x08 uint32_t field_0x08 (vector end pointer)
+// @field Unknown +0x0C uint32_t field_0x0C (vector capacity-end pointer)
+void fn_0041A920(void* self, uint32_t valuePtr) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x4);
+    uint32_t end = lift_field<uint32_t>(self, 0x8);
+    uint32_t capEnd = lift_field<uint32_t>(self, 0xC);
+
+    if (begin != 0) {
+        int32_t size = static_cast<int32_t>(end - begin) >> 2;
+        int32_t cap = static_cast<int32_t>(capEnd - begin) >> 2;
+        if (size < cap) {
+            // Fast path: room available; store element at end and bump end.
+            uint32_t src = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(valuePtr));
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(end)) = src;
+            lift_field<uint32_t>(self, 0x8) = end + 4;
+            return;
+        }
+    }
+
+    // Slow path: begin > end is an invalid state; report it, then delegate.
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    uint32_t local[2] = {0, 0};
+    ext_0059A140(self, local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), end, valuePtr);
+}
+} // namespace lift_0041A920
