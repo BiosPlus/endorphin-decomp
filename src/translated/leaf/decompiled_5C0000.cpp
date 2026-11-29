@@ -2722,3 +2722,37 @@ void** fn_005C2CF0(void* self, void** out, const void* arg) {
     return out;
 }
 } // namespace lift_005C2CF0
+
+// [0x005C28A0] sub_005C28A0 (114 bytes)
+namespace lift_005C28A0 {
+// Known callee 0x005B8600: lazyInitStaticVtableObject_005B8600 (One-time guarded init of the global object at mem_00B43CFC; returns its address.)
+extern void* ext_005B8600();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if already present and a3 is set, throws; otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+// MSVCP80 std::string ctor(const char*) / dtor IAT slots (called via the slot value).
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVector_005C28A0
+// @class Unknown
+// @summary Builds a std::string from the stack argument and inserts it into the sorted vector at self->field_0x00 (uniqueness check, may throw).
+// @field Unknown +0x00 void* field_0x00
+void fn_005C28A0(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    // 28-byte MSVC std::string storage (VS2005 layout) used as a raw buffer.
+    alignas(8) unsigned char str[0x1c];
+
+    // Lazy-init the global object; its address is kept in a local slot and passed by pointer.
+    void* obj = ext_005B8600();
+    void* objSlot = obj;
+
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str, name);
+
+    (void)ext_00475960(*reinterpret_cast<void**>(self), str, &objSlot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_005C28A0
