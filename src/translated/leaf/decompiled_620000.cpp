@@ -7494,3 +7494,27 @@ void fn_00624990(void* self, void* out, const void* key) {
     lift_field<void*>(out, 0x10) = base + 0x38;
 }
 } // namespace lift_00624990
+
+// [0x00620350]
+namespace lift_00620350 {
+extern void* ext_0049EEE0(void* self, void* src);
+extern char mem_0096EAEC[];
+
+// @name Unknown::copyConstruct_00620350
+// @class Unknown
+// @summary Copy constructor: sets vtable, copies 8-byte range at +4 from src, then copies two doubles at +0x18 and +0x20.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* range_0x04
+// @field Unknown +0x18 double value_0x18
+// @field Unknown +0x20 double value_0x20
+void* sub_00620350(void* self, void* src)
+{
+    char* d = static_cast<char*>(self);
+    char* s = static_cast<char*>(src);
+    *reinterpret_cast<void**>(d) = mem_0096EAEC;
+    ext_0049EEE0(d + 4, s + 4);
+    *reinterpret_cast<double*>(d + 0x18) = *reinterpret_cast<double*>(s + 0x18);
+    *reinterpret_cast<double*>(d + 0x20) = *reinterpret_cast<double*>(s + 0x20);
+    return self;
+}
+} // namespace lift_00620350
