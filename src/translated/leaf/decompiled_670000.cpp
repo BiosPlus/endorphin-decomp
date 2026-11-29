@@ -3625,3 +3625,17 @@ void* fn_00679C60(DWORD arg) {
     return ext_00679A60(obj);
 }
 } // namespace lift_00679C60
+
+// [0x0067A350] sub_0067A350 (22 bytes)
+namespace lift_0067A350 {
+extern void __stdcall ext_0067A260(void* subobject, DWORD a1, DWORD a2);
+
+// @name Unknown::forwardToSubobject_0067A350
+// @class Unknown
+// @summary Thiscall forwarder: passes (this+0x14, a1, a2) to sub_0067A260 and returns, cleaning its 8 stack bytes.
+// @field Unknown +0x14 BYTE field_0x14
+extern void __thiscall fn_0067A350(void* self, DWORD a1, DWORD a2) {
+    void* subobject = static_cast<void*>(static_cast<unsigned char*>(self) + 0x14);
+    ext_0067A260(subobject, a1, a2);
+}
+} // namespace lift_0067A350
