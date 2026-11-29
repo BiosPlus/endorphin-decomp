@@ -3037,3 +3037,29 @@ extern void __thiscall sub_006CC890(void* self, int32_t count, float value) {
     }
 }
 } // namespace lift_006CC890
+
+// [0x006CC8F0]
+namespace lift_006CC8F0 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA060(void* self, int32_t index);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+
+// @name Unknown::setSlotParam2IfFlagged
+// @class Unknown
+// @summary Sets param 2 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.
+void __thiscall sub_006CC8F0(void* self, int32_t index, float value)
+{
+    int32_t count = ext_006CA6A0(self) - 1;
+    if (index < count) {
+        void* slot = ext_006CA060(self, index);
+        if (ext_006C9C30(slot) == 8) {
+            ext_006C9D30(slot, 0x1000000, 0x1000000);
+            ext_006C9DF0(slot, 2, value);
+        }
+        ext_006D03E0(self, 0x10, index);
+    }
+}
+} // namespace lift_006CC8F0
