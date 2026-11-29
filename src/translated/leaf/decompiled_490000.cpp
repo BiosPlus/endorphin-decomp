@@ -3698,3 +3698,18 @@ void* fn_0049EEE0(void* self, void* src) {
     return self;
 }
 } // namespace lift_0049EEE0
+
+// [0x004915C0]
+namespace lift_004915C0 {
+extern int ext_00491380(int a, int b, int c, int d, int e, int f);
+
+// @name remainderAfterStride124
+// @summary Calls sub_00491380 then returns arg3 minus 124 * ((arg2 - arg1) / 124).
+int sub_004915C0(int a1, int a2, int a3)
+{
+    unsigned char zero = 0;
+    ext_00491380(a1, a2, a3, a3, (int)zero, (int)zero);
+    int q = (a2 - a1) / 124;
+    return a3 - q * 124;
+}
+} // namespace lift_004915C0
