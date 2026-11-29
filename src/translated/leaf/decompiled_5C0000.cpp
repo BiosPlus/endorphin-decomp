@@ -2473,3 +2473,44 @@ void fn_005C2260(void* self, const char* arg1) {
     ext_00475960(vecObj, tmp.buf, &slot, true);
 }
 } // namespace lift_005C2260
+
+// [0x005C22E0] sub_005C22E0 (114 bytes)
+namespace lift_005C22E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B83C0: getStaticObject_005B83C0 (Lazily initializes and returns a pointer to the static singleton object at 0x00B43CCC.)
+extern void* __thiscall ext_005B83C0();
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_005C22E0
+// @class Unknown
+// @summary Builds a temporary std::string from arg1 and inserts it into the sorted vector at self->field_0x00, passing the singleton from ext_005B83C0 as a2 and throwing on duplicates (a3 = true).
+// @field Unknown +0x00 void* field_0x00
+void fn_005C22E0(void* self, const char* arg1) {
+    // Singleton pointer, stored in a stack slot whose address is passed as a2.
+    void* slot = ext_005B83C0();
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes). Its destructor runs
+    // on scope exit, including exceptional exit from the throwing insert below.
+    struct TempStr {
+        alignas(8) unsigned char buf[0x1C];
+        ~TempStr() {
+            using StrDtorFn = void(__thiscall*)(void*);
+            auto dtor = reinterpret_cast<StrDtorFn>(
+                static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FF4)));
+            dtor(buf);
+        }
+    } tmp;
+
+    // std::string(const char*) constructor, resolved through the import slot.
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    auto ctor = reinterpret_cast<StrCtorFn>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FE4)));
+    ctor(tmp.buf, arg1);
+
+    // ECX = *(void**)self is the vector object; a1 = &tmp, a2 = &slot, a3 = true.
+    void* vecObj = lift_field<void*>(self, 0);
+    ext_00475960(vecObj, tmp.buf, &slot, true);
+}
+} // namespace lift_005C22E0
