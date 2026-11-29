@@ -2554,3 +2554,35 @@ void fn_005C2410(void* self, const char* name) {
     dtor(f.str);
 }
 } // namespace lift_005C2410
+
+// [0x005C2490] sub_005C2490 (114 bytes)
+namespace lift_005C2490 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B8480: getOrInitStaticObject_005B8480 (Lazily initializes the static object at mem_00B43CDC once (guarded by bit 0 of mem_00B43CE0) and returns its address.)
+extern void* ext_005B8480();
+// MSVCP80 std::string constructor IAT slot (thiscall, one stack arg: const char*)
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor IAT slot (thiscall)
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueRegisteredName_005C2490
+// @class Unknown
+// @summary Builds a std::string from name, inserts it into the vector at *self via InsertUniqueOrThrow (throwing on duplicate), and destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C2490(void* self, const char* name) {
+    // Static object pointer, stored in the frame by the original (passed by address as a2).
+    void* staticObj = ext_005B8480();
+
+    // Temporary MSVC 2005 std::string (28 bytes) constructed from name.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(tmp, name);
+
+    // Insert the temporary into the vector stored at *self; throw-on-duplicate flag is true.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &staticObj, true);
+
+    // Destroy the temporary string.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005C2490
