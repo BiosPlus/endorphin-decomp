@@ -1841,3 +1841,50 @@ void fn_0072BBC0(void* self, void* arg) {
 }
 } // namespace lift_00710470
 } // namespace lift_0072BBC0
+
+// [0x00726900] sub_00726900 (64 bytes)
+namespace lift_00726900 {
+extern uint32_t __thiscall ext_00789BB0(void* self);
+extern uint32_t __thiscall ext_0078CBE0(void* self);
+extern uint32_t __thiscall ext_0078C3A0(void* self);
+
+// @name Unknown::getIndexedEntryValue
+// @class Unknown
+// @summary Looks up an entry via the object at +0x250 and returns its value, or 0 if absent.
+// @field Unknown +0x250 void* lookupSource
+uint32_t fn_00726900(void* self) {
+    void* src = *(void**)((char*)self + 0x250);
+    void* entry = (void*)ext_00789BB0(src);
+    if (!entry) return 0;
+    if (!ext_0078CBE0(entry)) return 0;
+    void* inner = (void*)ext_0078CBE0(entry);
+    return ext_0078C3A0(inner);
+}
+} // namespace lift_00726900
+
+// [0x00726980]
+namespace lift_00726980 {
+uint32_t ext_00789BB0(void* self);
+uint32_t ext_0078CBE0(void* self);
+uint8_t ext_0078C410(const void* self, int32_t index);
+
+// @name Unknown::getCurrentEntryLastByte
+// @class Unknown
+// @summary Looks up the entry via field 0x250 and returns the last byte of the string at its indexed position, or 'S' if unavailable.
+// @field Unknown +0x250 void* lookupSource
+uint8_t sub_00726980(void* self)
+{
+    void* src = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x250);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00789BB0(src)));
+    if (obj == nullptr) {
+        return 'S';
+    }
+    if (ext_0078CBE0(obj) == 0) {
+        return 'S';
+    }
+    uint32_t first = ext_0078CBE0(obj);
+    int32_t index = *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(first) + 0x1c);
+    uint32_t table = ext_0078CBE0(obj);
+    return ext_0078C410(reinterpret_cast<const void*>(static_cast<uintptr_t>(table)), index);
+}
+} // namespace lift_00726980
