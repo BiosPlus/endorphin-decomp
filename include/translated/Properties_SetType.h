@@ -8,6 +8,6 @@
 // Recovered field layout for Properties::SetType:
 namespace lifted_layout {
 struct Properties_SetType_Fields {
-    // +0x0   void*                    container  (evidence: 0x004BBD10)
+    // +0x0   void*                    container  (evidence: 0x004BBD10, 0x004BBD60)
 };
 } // namespace lifted_layout

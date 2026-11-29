@@ -8,10 +8,10 @@
 // Recovered field layout for FormatArgs:
 namespace lifted_layout {
 struct FormatArgs_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007133F0)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x007133F0)
-    // +0x8   double                   field_0x08  (evidence: 0x007133F0)
-    // +0x10  double                   field_0x10  (evidence: 0x007133F0)
-    // +0x18  double                   field_0x18  (evidence: 0x007133F0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007133F0, 0x00713620)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007133F0, 0x00713620)
+    // +0x8   double                   field_0x08  (evidence: 0x007133F0, 0x00713620)
+    // +0x10  double                   field_0x10  (evidence: 0x007133F0, 0x00713620)
+    // +0x18  double                   field_0x18  (evidence: 0x007133F0, 0x00713620)
 };
 } // namespace lifted_layout

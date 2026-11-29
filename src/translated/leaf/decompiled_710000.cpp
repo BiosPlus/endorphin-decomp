@@ -3939,3 +3939,62 @@ BOOLEAN __stdcall fn_007133F0(char* dst, int size, const FormatArgs* args) {
     return 1;
 }
 } // namespace lift_007133F0
+
+// [0x00713620] sub_00713620 (150 bytes)
+namespace lift_00713620 {
+// @name sub_00713620
+// @summary Auto-lifted identical-shape clone of 0x007133F0 (formatArgsIntoBuffer).
+namespace lift_007133F0 {
+// Known callee 0x00713120: sub_00713120 (153 bytes, returns a value in EAX; used as the first varargs value for a one-time sprintf).
+extern DWORD ext_00713120();
+
+// Once-init flag byte, IAT slots for MSVCR80 sprintf/strncpy, one-time format string and global output buffer.
+extern uint8_t mem_00B5FA6F;
+extern void* mem_00925218;
+extern void* mem_009252D0;
+extern const char mem_00AAC1A0[];
+extern char mem_00B5F8B4[];
+
+using SprintfFn = int(__cdecl*)(char*, const char*, ...);
+using StrncpyFn = char*(__cdecl*)(char*, const char*, size_t);
+
+// Argument block read through the third stdcall parameter.
+struct FormatArgs {
+    uint32_t field_0x00;
+    uint32_t field_0x04;
+    double   field_0x08;
+    double   field_0x10;
+    double   field_0x18;
+};
+
+// @name formatArgsIntoBuffer
+// @summary Formats two ints and three doubles from an argument block with sprintf into a local buffer, then copies at most size-1 bytes into dst and NUL-terminates it.
+// @field FormatArgs +0x00 uint32_t field_0x00
+// @field FormatArgs +0x04 uint32_t field_0x04
+// @field FormatArgs +0x08 double field_0x08
+// @field FormatArgs +0x10 double field_0x10
+// @field FormatArgs +0x18 double field_0x18
+BOOLEAN __stdcall fn_00713620(char* dst, int size, const FormatArgs* args) {
+    SprintfFn sprintf_fn = *reinterpret_cast<SprintfFn*>(&mem_00925218);
+    StrncpyFn strncpy_fn = *reinterpret_cast<StrncpyFn*>(&mem_009252D0);
+
+    // One-time initialisation of the global buffer.
+    if (mem_00B5FA6F == 0) {
+        DWORD r = ext_00713120();
+        sprintf_fn(reinterpret_cast<char*>(mem_00B5F8B4),
+                   mem_00AAC1A0, r, r, r, r);
+        mem_00B5FA6F = 1;
+    }
+
+    // Local formatting buffer; the original frame reserves 0x4E0 bytes for it.
+    char buf[0x4E0];
+    sprintf_fn(buf, reinterpret_cast<const char*>(mem_00B5F8B4),
+               args->field_0x00, args->field_0x04,
+               args->field_0x08, args->field_0x10, args->field_0x18);
+
+    strncpy_fn(dst, buf, static_cast<size_t>(size - 1));
+    dst[size - 1] = 0;
+    return 1;
+}
+} // namespace lift_007133F0
+} // namespace lift_00713620

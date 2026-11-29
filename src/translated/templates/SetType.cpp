@@ -390,3 +390,36 @@ int fn_004BBD10(void** arg1, unsigned int key) {
     return node[1] == ref;
 }
 } // namespace lift_004BBD10
+
+// [0x004BBD60] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_12 (78 bytes)
+namespace lift_004BBD60 {
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_12
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
+// @summary Auto-lifted identical-shape clone of 0x004BBD10 (Properties::SetType::vfunc_12).
+// @field Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource> +0x0 void* container
+namespace lift_004BBD10 {
+extern unsigned int* ext_004BB230(void* self, void* out, unsigned int key);
+extern void (*mem_00925134)();
+extern void* ext_004BA920(void*, unsigned int);
+extern void ext_00493D90();
+
+// @name Properties::SetType::vfunc_12
+// @class Properties::SetType
+// @summary Looks up a key in the set container and returns whether the found node's value equals the container's field at +0x8.
+// @field Properties::SetType +0x00 void* container
+// @field Container +0x04 unsigned int field_0x04
+// @field Container +0x08 unsigned int field_0x08
+// @field Node +0x00 void* owner
+// @field Node +0x04 unsigned int field_0x04
+int fn_004BBD60(void** arg1, unsigned int key) {
+    (void)&ext_004BA920; (void)&ext_00493D90;
+    unsigned int* cont = (unsigned int*)*arg1;
+    unsigned int ref = cont[2];
+    if (!(cont[1] <= ref)) mem_00925134();
+    unsigned int local[2];
+    unsigned int* node = ext_004BB230(cont, local, key);
+    if (node[0] == 0 || (unsigned int*)(uintptr_t)node[0] != cont) mem_00925134();
+    return node[1] == ref;
+}
+} // namespace lift_004BBD10
+} // namespace lift_004BBD60

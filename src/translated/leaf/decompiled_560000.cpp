@@ -2027,3 +2027,50 @@ void fn_00565CF0(void* self, uint32_t arg1, uint32_t arg2) {
     ext_00566020(self, last, effector);
 }
 } // namespace lift_00565CF0
+
+// [0x00565260] sub_00565260 (146 bytes)
+namespace lift_00565260 {
+// @name sub_00565260
+// @summary Auto-lifted identical-shape clone of 0x00565CF0 (ikRootDispatchJoints).
+namespace lift_00565CF0 {
+// Callees (thiscall: ECX = this, stack args cleaned by callee where ret N).
+extern uint8_t ext_00563220(void* self, uint32_t arg);
+extern uint32_t ext_005651B0(void* self, uint32_t a, uint32_t b);
+extern void ext_00565B20(void* self, uint32_t a, uint32_t b);
+// Known callee 0x007C5622: thunk_XSIFtk-3.6.2.1_?Primitive@CSLModel@@QAEPAVCSLPrimitive@@XZ
+extern uint32_t ext_007C5622(void* self);
+// Known callee 0x007C563A: thunk_XSIFtk-3.6.2.1_?GetJointCount@CSLIKRoot@@QAEHXZ
+extern int32_t ext_007C563A(void* self);
+// Known callee 0x007C5640: thunk_XSIFtk-3.6.2.1_?GetEffector@CSLIKRoot@@QAEPAVCSLModel@@XZ
+extern uint32_t ext_007C5640(void* self);
+// Known callee 0x007C5646: thunk_XSIFtk-3.6.2.1_?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ
+extern uint32_t ext_007C5646(void* self);
+
+// @name ikRootDispatchJoints
+// @summary If sub_00563220(arg2) succeeds, gets the IK root from arg2 and, for each joint in the list, calls sub_00565BF0 and sub_00566020; then does one more pass with the effector.
+// (no direct field accesses: `this` is only forwarded to callees)
+void fn_00565260(void* self, uint32_t arg1, uint32_t arg2) {
+    if (ext_00563220(self, arg2) == 0) return;
+
+    uint32_t root = ext_007C5622(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)));
+    void* rootPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(root));
+
+    uint32_t joints = ext_007C5646(rootPtr);
+    uint32_t effector = ext_007C5640(rootPtr);
+    int32_t count = ext_007C563A(rootPtr);
+
+    uint32_t acc = arg1;
+    if (count > 0) {
+        const uint32_t* list = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(joints));
+        for (int32_t i = 0; i < count; ++i) {
+            uint32_t joint = list[i];
+            acc = ext_005651B0(self, acc, joint);
+            ext_00565B20(self, acc, joint);
+        }
+    }
+
+    uint32_t last = ext_005651B0(self, acc, effector);
+    ext_00565B20(self, last, effector);
+}
+} // namespace lift_00565CF0
+} // namespace lift_00565260

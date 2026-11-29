@@ -2821,3 +2821,30 @@ extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
     ext_006FB650(esi, 0, edi, 0);
 }
 } // namespace lift_006C2B60
+
+// [0x006C2CE0] sub_006C2CE0 (80 bytes)
+namespace lift_006C2CE0 {
+// @name sub_006C2CE0
+// @summary Auto-lifted identical-shape clone of 0x006C2B60 (Unknown::SyncChildByName_006C2B60).
+namespace lift_006C2B60 {
+extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
+extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
+extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
+
+// @name Unknown::SyncChildByName_006C2B60
+// @class Unknown
+// @summary Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.
+// @field Unknown +0xF0 void* field_0xF0
+extern void __fastcall fn_006C2CE0(void* self, int edx_unused, void* arg)
+{
+    if (!arg) return;
+    void* edi = *(void**)((char*)arg + 0xF0);
+    if (!edi) return;
+    void* container = *(void**)((char*)self + 0xF0);
+    void* esi = (void*)ext_00708000(container, 0, (const char*)0xAA8920);
+    if (!esi) return;
+    if (ext_006FC200(esi, 0, edi)) return;
+    ext_006FB650(esi, 0, edi, 0);
+}
+} // namespace lift_006C2B60
+} // namespace lift_006C2CE0
