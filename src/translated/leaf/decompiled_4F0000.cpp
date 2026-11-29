@@ -2114,3 +2114,21 @@ void* fn_004F09F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5
     return obj;
 }
 } // namespace lift_004F09F0
+
+// [0x004F4F80]
+namespace lift_004F4F80 {
+extern void ext_0067DAD0(float* m);
+extern void ext_00694B60(void* self, int a, float* m);
+
+// @name buildIdentityAndGetElement1
+// @summary Builds a 12-float matrix (1.0 at indices 3,7,11), calls helpers on it, returns element [1].
+float sub_004F4F80()
+{
+    float m[12] = {0.0f, 0.0f, 0.0f, 1.0f,
+                   0.0f, 0.0f, 0.0f, 1.0f,
+                   0.0f, 0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(&m[3]);
+    ext_00694B60(&m[3], 0, &m[0]);
+    return m[1];
+}
+} // namespace lift_004F4F80
