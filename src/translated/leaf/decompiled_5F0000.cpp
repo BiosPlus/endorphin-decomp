@@ -2889,3 +2889,62 @@ void fn_005F4660(void* self, float x) {
     }
 }
 } // namespace lift_005F4660
+
+// [0x005F21C0] sub_005F21C0 (244 bytes)
+namespace lift_005F21C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_004CDEE0(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+extern void ext_0043A910(void* self, const void* value, const void* src, uint8_t flag);
+extern void* mem_00924FEC;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+// @name registerCachedTypeNameEntry_005F21C0
+// @summary Builds a bool-flavoured string, caches it into a frame string when that string is empty, optionally derives a type-name entry from it, then inserts the cached string into the static registry object and its sibling vector.
+void fn_005F21C0(void) {
+    using EmptyFn = bool (__thiscall*)(void*);
+    using AssignFn = void* (__thiscall*)(void*, const void*);
+    using DtorFn = void (__thiscall*)(void*);
+
+    // Emulated stack frame. Offsets match the original [esp+NN] references (frame base = F).
+    // The MSVC SEH scaffolding (fs:[0] frame, unwind state, ownership flags at F+0x40/F+0x44)
+    // is replaced by ordinary scope lifetime below.
+    alignas(8) unsigned char frame[0x68] = {};
+    void* const str_out = frame;           // F+0x00: out_str filled by ext_0066AD10
+    void* const str_name = frame + 0x1c;   // F+0x1c: type-name string
+    void* const str_cache = frame + 0x48;  // F+0x48: cached string
+
+    ext_0066AD10(str_out, 0x00A3065Cu);
+
+    // if (cache.empty()) cache = out;
+    if ((*reinterpret_cast<EmptyFn*>(&mem_00924FEC))(str_cache)) {
+        (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(str_cache, str_out);
+    }
+
+    // if (flag at F+0x64) { derive type-name entry from name string }
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* name = ext_004CA3E0(str_name);
+        void* entry = ext_006798D0(name, str_out);
+        ext_006790C0(entry);
+        (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str_name);
+    }
+
+    // Insert cached string into the static registry object (+0x04) and the sibling (+0x14).
+    void* registry = ext_004CDEE0();
+    lift_field<uint32_t>(frame, 0x64) = 0x005F1A80u;
+    ext_005F1010(static_cast<unsigned char*>(registry) + 0x04, str_cache,
+                 &lift_field<uint32_t>(frame, 0x64), 1);
+    ext_0043A910(static_cast<unsigned char*>(registry) + 0x14, str_cache, str_out, 1);
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str_out);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str_cache);
+}
+} // namespace lift_005F21C0
