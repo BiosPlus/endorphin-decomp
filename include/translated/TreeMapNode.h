@@ -8,9 +8,9 @@
 // Recovered field layout for TreeMapNode:
 namespace lifted_layout {
 struct TreeMapNode_Fields {
-    // +0x0   void*                    left  (evidence: 0x00472780, 0x005590D0)
-    // +0x4   void*                    parent  (evidence: 0x00472780)
-    // +0x8   void*                    right  (evidence: 0x00472780, 0x005590D0)
+    // +0x0   void*                    left  (evidence: 0x00472780, 0x004F15A0, 0x005590D0)
+    // +0x4   void*                    parent  (evidence: 0x00472780, 0x004F15A0)
+    // +0x8   void*                    right  (evidence: 0x00472780, 0x004F15A0, 0x005590D0)
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x00472780) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  payload  (evidence: 0x005590D0) // CONFLICT: multiple definitions at +0xC
     // +0x38  uint8_t                  color  (evidence: 0x005590D0)

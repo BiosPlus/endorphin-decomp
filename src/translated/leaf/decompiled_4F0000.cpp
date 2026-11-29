@@ -1664,3 +1664,81 @@ void fn_004F14A0(void* self, void* out, const void* key) {
     lift_field<uint8_t>(out, 0x08) = 1;
 }
 } // namespace lift_004F14A0
+
+// [0x004F15A0] sub_004F15A0 (203 bytes)
+namespace lift_004F15A0 {
+// Known callee 0x004F0700: sub_004F0700 (741 bytes). Thiscall, callee pops 3 stack args.
+extern void __thiscall ext_004F0700(void* self, void* out, void* container, void* node);
+// Known callee 0x004F0FB0: TreeMap::eraseSubtree (Recursively erases a red-black tree node and its left/right subtrees, freeing associated value buffer and string key.)
+extern void __thiscall ext_004F0FB0(void* self, void* node);
+// Known callee 0x00667030: advanceCursorSkipFlagged (Advances the cursor at self+0x04 past nodes whose byte at +0x39 is set, using the +0x04 and +0x08 links; calls the invalid-parameter handler when self+0x00 is null or the cursor node is flagged on entry.)
+extern void __fastcall ext_00667030(void* self);
+// CRT _invalid_parameter_noinfo import slot (IAT at 0x00925134).
+extern int mem_00925134;
+
+// Iterator pair returned through the out-pointer: {container, node}.
+struct TreeIter_004F15A0 {
+    void* container;
+    void* node;
+};
+
+// @name TreeMap::eraseRange
+// @class TreeMap
+// @summary Erases the node range [first,last) from a red-black tree; clears the whole tree when the range is begin()..end(), and writes the resulting end-iterator pair to out (ret 0x14).
+// @field TreeMap +0x04 void* head
+// @field TreeMap +0x08 DWORD field_0x08
+// @field TreeMapNode +0x00 void* left
+// @field TreeMapNode +0x04 void* parent
+// @field TreeMapNode +0x08 void* right
+TreeIter_004F15A0* __thiscall fn_004F15A0(void* self, TreeIter_004F15A0* out,
+                                          void* firstContainer, void* firstNode,
+                                          void* lastContainer, void* lastNode) {
+    void* head = lift_field<void*>(self, 0x04);
+    void* begin = lift_field<void*>(head, 0x00);
+
+    // Iterator container validity: first must belong to this tree.
+    if (firstContainer != self) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo (CRT abort path; not reached for valid input)
+    }
+
+    if (firstNode == begin) {
+        // Full-tree erase fast path: last must be end() of this tree.
+        if (lastContainer != self) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (lastNode == head) {
+            void* root = lift_field<void*>(head, 0x04);
+            ext_004F0FB0(self, root);
+
+            lift_field<void*>(head, 0x04) = head;   // head->parent = head
+            lift_field<DWORD>(self, 0x08) = 0;      // element count = 0
+            lift_field<void*>(head, 0x00) = head;   // head->left = head
+            lift_field<void*>(head, 0x08) = head;   // head->right = head
+
+            out->container = self;
+            out->node = head;
+            return out;
+        }
+    }
+
+    // General path: erase nodes one at a time until first reaches last.
+    TreeIter_004F15A0 first{firstContainer, firstNode};
+    for (;;) {
+        if (first.container == nullptr || first.container != lastContainer) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (first.node == lastNode) {
+            out->container = first.container;
+            out->node = first.node;
+            return out;
+        }
+
+        // Step the cursor past flagged nodes, then erase the node it was on.
+        TreeIter_004F15A0 current = first;
+        ext_00667030(&first);
+
+        TreeIter_004F15A0 tmp{nullptr, nullptr};
+        ext_004F0700(self, &tmp, current.container, current.node);
+    }
+}
+} // namespace lift_004F15A0
