@@ -3713,3 +3713,66 @@ int sub_004915C0(int a1, int a2, int a3)
     return a3 - q * 124;
 }
 } // namespace lift_004915C0
+
+// [0x004909E0] sub_004909E0 (183 bytes)
+namespace lift_004909E0 {
+// Known callee 0x00479AC0: unlifted helper (grow path). Thiscall: self in ecx,
+// stack args (self, end, count, value_ref).
+extern void ext_00479AC0(void* self, void* stack_self, uint32_t end, uint32_t count, void* value_ref);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern int mem_00925134;
+
+// @name vectorResize_004909E0
+// @class (none)
+// @summary Resizes a 4-byte-element vector (begin at +0x04, end at +0x08) to n elements: grows via ext_00479AC0, shrinks by erasing the tail via ext_00596660.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_004909E0(void* self, uint32_t n, void* value) {
+    // Current element count (begin == 0 means empty).
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    uint32_t size = 0;
+    if (begin != 0) {
+        size = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+    }
+
+    if (size < n) {
+        // Grow path.
+        if (begin > end) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ext_00479AC0(self, self, end, n - size, value);
+        return;
+    }
+
+    // Shrink path (size >= n).
+    if (begin == 0) {
+        return;
+    }
+    if (n >= size) {
+        return; // already exactly n elements
+    }
+
+    end = lift_field<uint32_t>(self, 0x08);
+    if (begin > end) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > end) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    uint32_t last = begin + n * 4u;
+    if (last > end || last < begin) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(self,
+                 out,
+                 self,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(last)),
+                 self,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end)));
+}
+} // namespace lift_004909E0
