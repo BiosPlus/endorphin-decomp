@@ -3844,3 +3844,50 @@ void fn_005A6800(void* self, const char* arg) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmpStr);
 }
 } // namespace lift_005A6800
+
+// [0x005AC030] sub_005AC030 (165 bytes)
+namespace lift_005AC030 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+
+extern uint32_t mem_00B4226C;  // function-local static init guard (bit 0)
+extern uint32_t mem_00B42268;  // function-local static object (first DWORD = data pointer)
+extern uintptr_t mem_00924FE4; // IAT slot: MSVCP80 basic_string(const char*) constructor
+extern uintptr_t mem_00924FF4; // IAT slot: MSVCP80 basic_string destructor
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name InsertCStrIntoSortedVectorChecked_005AC030
+// @class Unknown
+// @summary Lazily initializes the static std::string guard object, builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by self (+0x00) via ext_00475960, which throws on duplicates; the temporary is destroyed on both paths.
+// @field Unknown +0x00 void* field_0x00
+void fn_005AC030(void* self, const char* s) {
+    if ((mem_00B4226C & 1u) == 0) {
+        mem_00B4226C |= 1u;
+        // The original passes the caller's ESI as the stack argument here; the
+        // first DWORD of the object is overwritten immediately below, so only
+        // the callee's side effects matter and the value is not observable.
+        (void)ext_0067A670(&mem_00B42268, 0);
+        mem_00B42268 = 0x0095EF64u;
+    }
+
+    alignas(8) unsigned char tmp[0x20]; // MSVCP80 std::string temporary (28 bytes used)
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, s);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    auto destroy_tmp = [&tmp]() {
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+    };
+
+    try {
+        (void)ext_00475960(vec, tmp, &mem_00B42268, true);
+    } catch (...) {
+        destroy_tmp();
+        throw;
+    }
+    destroy_tmp();
+}
+} // namespace lift_005AC030
