@@ -2186,3 +2186,45 @@ void __thiscall fn_004E48C0(void* self, const char* name) {
     ext_00475960(vec, &key, &staticRef, true);
 }
 } // namespace lift_004E48C0
+
+// [0x004E4970] sub_004E4970 (165 bytes)
+namespace lift_004E4970 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: stores its stack arg into the first DWORD of self, returns it).
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall: inserts a copy of the std::string at a1 into the sorted vector self; throws if present and a3).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE6478;   // function-local static init guard (bit 0)
+extern int mem_00AE6474;   // function-local static object
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4;   // MSVCP80 basic_string::~basic_string IAT slot
+
+// @name Unknown::insertCStringUniqueWithThrow_004E4970
+// @class Unknown
+// @summary Lazily initialises a static guard object, then builds a std::string from the C-string argument and inserts it uniquely (throwing on duplicate) into the vector pointed to by *self.
+// @field Unknown +0x00 void* field_0x00
+void fn_004E4970(void* self, const char* s) {
+    // One-time initialisation of the static object at mem_00AE6474.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00AE6478) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00AE6478) |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00AE6474),
+                     static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        *reinterpret_cast<uint32_t*>(&mem_00AE6474) = 0x0094A034u;
+    }
+
+    // Temporary std::string copy of s (28 bytes on MSVC 2005).
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FE4))(tmp, s);
+
+    // Destroys tmp on every exit path, including when the insert throws.
+    struct StringDtor {
+        unsigned char* p;
+        ~StringDtor() { (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(p); }
+    } dtor{tmp};
+
+    // Second argument is a pointer to a slot holding &mem_00AE6474.
+    const uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE6474));
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_004E4970
