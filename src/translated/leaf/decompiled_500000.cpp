@@ -6623,3 +6623,111 @@ extern void* fn_0050BBD0(void* self, void* a1, void* a2, void* a3, void* a4, voi
     return self;
 }
 } // namespace lift_0050BBD0
+
+// [0x0050D360] sub_0050D360 (326 bytes)
+namespace lift_0050D360 {
+// Known callee 0x0050BFF0: Unknown::replaceRecordRange_0050BFF0 (Copies a 0x24-byte record range into the member buffer, destroys the previous tail records, and reports the (begin, first) pair through out.)
+extern void ext_0050BFF0(void* self, void** out, const void* begin, const void* first, const void* begin_check, const void* last);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* self);
+// Known callee 0x00508740: UnknownClass_0094F92C::UnknownClass_0094F92C (Constructor that initializes base vtable, sets vtable 0x0094F92C, default-constructs std::string at +0x04, and zeroes float at +0x20.)
+extern void* ext_00508740(void* self);
+// Known callee 0x00508790: ClassName::~ClassName (Destructor: resets vtable, destroys the std::string member at +0x04, then runs base cleanup via ext_0065F440.)
+extern void ext_00508790(void* self);
+// Unlabelled callee 0x00508B00 (61B): copy-initialises the record at self from src (called with a 0x24-byte record).
+extern void ext_00508B00(void* self, const void* src);
+// Known callee 0x0050D2B0: ElementVector_PushBack_0050D2B0 (Appends a copy of a 0x24-byte element to the vector at this: in-place copy-construct when spare capacity exists, otherwise delegates to the grow path.)
+extern void ext_0050D2B0(void* self, const void* value);
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot (used via recordNameEquals).
+extern int mem_00924FC0;
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+
+// @name appendRecordsMatchingNameFromRange_0050D360
+// @class RangeOwner
+// @summary Re-seats vec's record range via ext_0050BFF0, then walks owner's cursor range and push-backs a copy of each record whose name equals name (every record when name is NULL).
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field RangeOwner +0x2c uint32_t field_0x2c
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// CRT _invalid_parameter_noinfo path: the original calls it on a failed range check and it does not return.
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Element record (0x24 bytes): MSVC std::string name at +0x04 (SSO buffer when _Myres < 16, else heap pointer at +0x04).
+// Portable equivalent of the operator==(std::string const&, char const*) call through mem_00924FC0.
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+void fn_0050D360(void* owner, void* vec, const char* name) {
+    // vec's range must be ordered: first <= last
+    if (lift_field<uint32_t>(vec, 0x04) > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_0050BFF0(vec, out, vec,
+                 as_ptr(lift_field<uint32_t>(vec, 0x04)), vec,
+                 as_ptr(lift_field<uint32_t>(vec, 0x08)));
+
+    // owner+0x24 is a range proxy: its +0x04 is owner+0x28 (cursor), +0x08 is owner+0x2c (end)
+    const uint32_t proxy = as_u32(owner) + 0x24;
+
+    uint32_t it1[3] = {proxy, proxy, lift_field<uint32_t>(owner, 0x28)};
+    if (it1[2] > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+    ext_00427A60(it1);
+
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+    uint32_t it2[3] = {proxy, proxy, lift_field<uint32_t>(owner, 0x2c)};
+    ext_00427A60(it2);
+
+    for (;;) {
+        uint32_t base = it1[1];
+        if (base == 0 || base != it2[1]) {
+            invalid_parameter();
+        }
+
+        uint32_t cur = it1[2];
+        if (cur >= it2[2]) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(as_ptr(base), 0x08)) {
+            invalid_parameter();
+        }
+
+        // cursor points at a slot holding a pointer to a 0x24-byte record
+        void* rec = as_ptr(lift_field<uint32_t>(as_ptr(cur), 0x00));
+        if (name == nullptr || recordNameEquals(rec, name)) {
+            uint32_t tmp[9];  // 0x24-byte scratch record
+            ext_00508740(tmp);
+            ext_00508B00(tmp, rec);
+            ext_0050D2B0(vec, tmp);
+            ext_00508790(tmp);
+        }
+
+        it1[2] = cur + 4;
+        ext_00427A60(it1);
+    }
+}
+} // namespace lift_0050D360
