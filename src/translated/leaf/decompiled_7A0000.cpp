@@ -1959,3 +1959,58 @@ int32_t fn_007A2560(void* self) {
 } // namespace lift_007AF730
 } // namespace lift_007AF640
 } // namespace lift_007A2560
+
+// [0x007A8B20]
+namespace lift_007A8B20 {
+// @name initDefaultStruct48
+// @summary Allocates (if null) and initializes a 48-byte structure with default float and integer values.
+// @field Struct48 +0x00 uint32_t field_0x00
+// @field Struct48 +0x08 uint32_t field_0x08
+// @field Struct48 +0x0c uint32_t field_0x0c
+// @field Struct48 +0x10 uint16_t field_0x10
+// @field Struct48 +0x14 uint32_t field_0x14
+// @field Struct48 +0x18 uint32_t field_0x18
+// @field Struct48 +0x1c uint32_t field_0x1c
+// @field Struct48 +0x20 uint32_t field_0x20
+// @field Struct48 +0x24 uint32_t field_0x24
+// @field Struct48 +0x28 uint32_t field_0x28
+// @field Struct48 +0x2c uint32_t field_0x2c
+
+
+extern void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern void* (*mem_00925208)(size_t);
+
+void fn_007A8B20(void** out_ptr) {
+    if (!out_ptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*out_ptr == nullptr) {
+        void* allocated = mem_00925208(0x30);
+        *out_ptr = allocated;
+        if (allocated == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+    }
+
+    uint8_t* p = reinterpret_cast<uint8_t*>(*out_ptr);
+    lift_field<uint32_t>(p, 0x00) = 0x3F800000u;
+    lift_field<uint32_t>(p, 0x08) = 0x3F800000u;
+    lift_field<uint32_t>(p, 0x0C) = 0x3F800000u;
+    lift_field<uint16_t>(p, 0x10) = 0x0200u;
+    lift_field<uint32_t>(p, 0x14) = 0x40400000u;
+    lift_field<uint32_t>(p, 0x20) = 0x3EC8C932u;
+    lift_field<uint32_t>(p, 0x1C) = 0x3EC8C932u;
+    lift_field<uint32_t>(p, 0x18) = 0x3EC8C932u;
+    lift_field<uint32_t>(p, 0x2C) = 0u;
+    lift_field<uint32_t>(p, 0x28) = 0u;
+    lift_field<uint32_t>(p, 0x24) = 0u;
+}
+} // namespace lift_007A8B20
