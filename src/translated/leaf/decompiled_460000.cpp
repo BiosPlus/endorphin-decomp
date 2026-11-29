@@ -3448,3 +3448,31 @@ void sub_0046BF30(void* self) {
     ext_0046B190(self, out[0]);
 }
 } // namespace lift_0046BF30
+
+// [0x00462BE0]
+namespace lift_00462BE0 {
+extern DWORD __thiscall ext_00447530(void* self, DWORD arg);
+extern DWORD __thiscall ext_00447540(void* self, DWORD arg);
+extern DWORD __thiscall ext_00462A20(void* self, void* str, DWORD arg);
+extern DWORD __thiscall ext_00462860(void* self, void* str);
+extern DWORD mem_00924FF0;
+
+// @name Handler::processString
+// @class Handler
+// @summary Validates a string via two callback checks; if the second fails, dispatches to sub_00462A20 with a value from the sub-object.
+// @field Handler +0x00 void* callbackTarget
+// @field Handler +0x04 void* subObject
+void __thiscall sub_00462BE0(void* self, void* str)
+{
+    typedef const char* (__thiscall *CStrFn)(void*);
+    CStrFn c_str = *(CStrFn*)&mem_00924FF0;
+
+    if ((uint8_t)ext_00462860(self, str) == 0) return;
+    void* target = *(void**)self;
+    if ((uint8_t)ext_00447530(target, (DWORD)(uintptr_t)c_str(str)) == 0) return;
+    target = *(void**)self;
+    if ((uint8_t)ext_00447540(target, (DWORD)(uintptr_t)c_str(str)) != 0) return;
+    char* sub = *(char**)((char*)self + 4);
+    ext_00462A20(self, str, *(DWORD*)(sub + 8));
+}
+} // namespace lift_00462BE0
