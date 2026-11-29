@@ -2681,3 +2681,44 @@ void fn_005C2610(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str);
 }
 } // namespace lift_005C2610
+
+// [0x005C2CF0] sub_005C2CF0 (140 bytes)
+namespace lift_005C2CF0 {
+// Known callee 0x00662610: sub_00662610 (51B) — constructs a temp string from a literal (dst, src).
+extern void ext_00662610(void* dst, const void* src);
+// Known callee 0x00474F00: sub_00474F00 (207B) — thiscall(self=this+0x18, tmp, arg); returns a string-slot pointer.
+extern void* ext_00474F00(void* self, void* tmp, const void* arg);
+// Known callee 0x00476360: sub_00476360 (208B) — thiscall(self=this+0x8, tmp); returns a result value.
+extern void* ext_00476360(void* self, void* tmp);
+// Import slots (MSVCP80 std::string operator= and ~basic_string), called through the slot value.
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+// Literal passed as the second argument to ext_00662610 (0xA8AF20).
+extern uint8_t mem_00A8AF20[];
+
+static void call_thiscall_slot(uint32_t slot, void* thisp) {
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(slot))(thisp);
+}
+
+// @name Unknown::BuildNameFromLiteral_005C2CF0
+// @class Unknown
+// @summary Builds a temp string from a literal, optionally updates self+0x18, then stores self+0x8 result into *out and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+void** fn_005C2CF0(void* self, void** out, const void* arg) {
+    // 0x1C-byte temp std::string (MSVC80 layout) at esp+0x4.
+    alignas(8) uint8_t tmp[0x1c];
+    ext_00662610(tmp, mem_00A8AF20);
+
+    if (arg != nullptr) {
+        void* slot = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, tmp, arg);
+        call_thiscall_slot(mem_00924FD4, slot);
+    }
+
+    void* result = ext_00476360(static_cast<uint8_t*>(self) + 0x8, tmp);
+    *out = result;
+
+    call_thiscall_slot(mem_00924FF4, tmp);
+    return out;
+}
+} // namespace lift_005C2CF0
