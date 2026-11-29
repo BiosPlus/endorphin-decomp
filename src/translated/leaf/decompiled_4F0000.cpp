@@ -2132,3 +2132,22 @@ float sub_004F4F80()
     return m[1];
 }
 } // namespace lift_004F4F80
+
+// [0x004F51F0] sub_004F51F0 (113 bytes)
+namespace lift_004F51F0 {
+extern void ext_0067DAD0();
+extern void ext_00694B60();
+extern void ext_0067E410();
+
+// @name sub_004F51F0
+// @summary Builds a local identity-like float block, sets element 1 to the argument, and passes it to a callee on this.
+void fn_004F51F0(void* self, float value) {
+    float m[12] = {0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    typedef void(__attribute__((thiscall)) * F1)(void*, float*);
+    typedef void(__attribute__((thiscall)) * F2)(void*, int, float*);
+    reinterpret_cast<F1>(&ext_0067DAD0)(self, &m[3]);
+    reinterpret_cast<F2>(&ext_00694B60)(&m[3], 0, m);
+    m[1] = value;
+    reinterpret_cast<F2>(&ext_0067E410)(self, 0, m);
+}
+} // namespace lift_004F51F0
