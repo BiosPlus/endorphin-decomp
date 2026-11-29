@@ -2860,3 +2860,256 @@ void* fn_004A8DA0(void* self, void* ret, uint8_t leftFlag, void* hint, const voi
     return ret;
 }
 } // namespace lift_004A8DA0
+
+// [0x004A6350] sub_004A6350 (887 bytes)
+namespace lift_004A6350 {
+// @name sub_004A6350
+// @summary Auto-lifted identical-shape clone of 0x00667490 (Unknown::eraseNodeFromTree).
+namespace lift_00667490 {
+extern void ext_004A5920(void* self);
+extern void* ext_004A5900(void* self);
+extern void ext_005B0D90(void* self);
+extern void ext_004A5C60(void* self, void* node);
+extern void ext_004A5CC0(void* self, void* node);
+extern void* ext_004A58E0(void* node);
+extern void ext_006A5C5C(void* node);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00929218;
+extern int mem_00928ECC;
+extern int mem_00928EE4;
+extern int mem_009CE164;
+
+// Tree node layout: +0x00 left, +0x04 parent, +0x08 right, +0xC0 color, +0xC1 isnil.
+// Tree header (this): +0x04 head node pointer, +0x08 element count.
+namespace {
+inline void*& nLeft(void* n)     { return lift_field<void*>(n, 0x00); }
+inline void*& nParent(void* n)   { return lift_field<void*>(n, 0x04); }
+inline void*& nRight(void* n)    { return lift_field<void*>(n, 0x08); }
+inline uint8_t& nColor(void* n)  { return lift_field<uint8_t>(n, 0xAC); }
+inline uint8_t& nIsNil(void* n)  { return lift_field<uint8_t>(n, 0xAD); }
+}
+
+// @name Unknown::eraseNodeFromTree
+// @class Unknown
+// @summary Red-black tree erase-by-iterator: unlinks and rebalances the node, advances the iterator to its successor (returned via hidden buffer {it, where}), deletes the node and decrements the element count.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+void fn_004A6350(void* self, void** ret, void* it, void* where) {
+    void* n = where;
+    void* head;
+    void* eax;
+    void* edi;
+    void* esi;
+    void* edx;
+    void* ecx;
+
+    head = lift_field<void*>(self, 0x04);
+
+    // Invalid iterator (header/sentinel): MSVC throws "invalid map<K, T> iterator".
+    if (nIsNil(where) != 0) {
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_00929218;
+        (void)&mem_00928ECC;
+        (void)&mem_00928EE4;
+        ext_006A6DD2(nullptr, &mem_009CE164);
+        return;
+    }
+
+    ext_004A5920(&it);            // advance iterator to in-order successor
+    eax = nLeft(n);
+    if (nIsNil(eax) != 0) {
+        edi = nRight(n);
+        goto L54E;
+    }
+    edx = nRight(n);
+    if (nIsNil(edx) == 0) goto L543;
+    edi = eax;
+    goto L54E;
+
+L543:
+    ecx = where;
+    edi = nRight(ecx);
+    if (ecx != n) goto L5C6;
+
+L54E:
+    esi = nParent(n);
+    if (nIsNil(edi) == 0) nParent(edi) = esi;
+
+    // Re-link successor into the parent of n.
+    eax = head;
+    if (nParent(eax) == n) {
+        nParent(eax) = edi;
+    } else if (nLeft(esi) == n) {
+        nLeft(esi) = edi;
+    } else {
+        nRight(esi) = edi;
+    }
+
+    // Leftmost fixup.
+    if (nLeft(head) == n) {
+        if (nIsNil(edi) == 0) {
+            eax = ext_004A5900(edi);
+        } else {
+            eax = esi;
+        }
+        nLeft(head) = eax;
+    }
+
+    // Rightmost fixup.
+    if (nRight(head) == n) {
+        if (nIsNil(edi) == 0) {
+            nRight(head) = ext_004A58E0(edi);
+        } else {
+            nRight(head) = esi;
+        }
+    }
+    goto L62C;
+
+L5C6:
+    // Successor is not the immediate right child: splice successor out of its place.
+    nParent(eax) = ecx;
+    edx = nLeft(n);
+    nLeft(ecx) = edx;
+    if (ecx == nRight(n)) {
+        esi = ecx;
+    } else {
+        esi = nParent(ecx);
+        if (nIsNil(edi) == 0) nParent(edi) = esi;
+        nLeft(esi) = edi;
+        eax = nRight(n);
+        nRight(ecx) = eax;
+        edx = nRight(n);
+        nParent(edx) = ecx;
+    }
+
+    eax = head;
+    if (nParent(eax) == n) {
+        nParent(eax) = ecx;
+    } else {
+        eax = nParent(n);
+        if (nLeft(eax) == n) {
+            nLeft(eax) = ecx;
+        } else {
+            nRight(eax) = ecx;
+        }
+    }
+    eax = nParent(n);
+    nParent(ecx) = eax;
+    {
+        uint8_t dl = nColor(n);
+        uint8_t al = nColor(ecx);
+        nColor(ecx) = dl;
+        nColor(n) = al;
+    }
+
+L62C:
+    eax = n;
+    if (nColor(n) != 1) goto L79C;
+    ecx = head;
+    if (edi == nParent(ecx)) goto L796;
+
+L650:
+    if (nColor(edi) != 1) goto L796;
+    eax = nLeft(esi);
+    if (edi != eax) goto L6FB;
+    eax = nRight(esi);
+    if (nColor(eax) != 0) goto L68A;
+    nColor(eax) = 1;
+    nColor(esi) = 0;
+    ext_004A5C60(self, esi);
+    eax = nRight(esi);
+
+L68A:
+    if (nIsNil(eax) != 0) goto L740;
+    edx = nLeft(eax);
+    if (nColor(edx) != 1) goto L6B0;
+    ecx = nRight(eax);
+    if (nColor(ecx) == 1) goto L739;
+
+L6B0:
+    ecx = nRight(eax);
+    if (nColor(ecx) != 1) goto L6D3;
+    nColor(edx) = 1;
+    nColor(eax) = 0;
+    ext_004A5CC0(self, eax);
+    eax = nRight(esi);
+
+L6D3:
+    {
+        uint8_t cl = nColor(esi);
+        nColor(eax) = cl;
+    }
+    nColor(esi) = 1;
+    edx = nRight(eax);
+    nColor(edx) = 1;
+    ext_004A5C60(self, esi);
+    goto L796;
+
+L6FB:
+    if (nColor(eax) != 0) goto L71B;
+    nColor(eax) = 1;
+    nColor(esi) = 0;
+    ext_004A5CC0(self, esi);
+    eax = nLeft(esi);
+
+L71B:
+    if (nIsNil(eax) != 0) goto L740;
+    edx = nRight(eax);
+    if (nColor(edx) != 1) goto L753;
+    ecx = nLeft(eax);
+    if (nColor(ecx) != 1) goto L753;
+
+L739:
+    nColor(eax) = 0;
+
+L740:
+    edx = head;
+    edi = esi;
+    {
+        bool atHeadParent = (edi == nParent(edx));
+        esi = nParent(esi);
+        if (!atHeadParent) goto L650;
+    }
+    goto L796;
+
+L753:
+    ecx = nLeft(eax);
+    if (nColor(ecx) != 1) goto L774;
+    nColor(edx) = 1;
+    nColor(eax) = 0;
+    ext_004A5C60(self, eax);
+    eax = nLeft(esi);
+
+L774:
+    {
+        uint8_t cl = nColor(esi);
+        nColor(eax) = cl;
+    }
+    nColor(esi) = 1;
+    edx = nLeft(eax);
+    nColor(edx) = 1;
+    ext_004A5CC0(self, esi);
+
+L796:
+    nColor(edi) = 1;
+
+L79C:
+    esi = static_cast<char*>(n) + 0x0C;
+    ext_005B0D90(static_cast<char*>(esi) + 0x1C);
+    (void)&mem_00924FF4;          // MSVCP80 basic_string dtor on key at n+0x0C (IAT call, not modeled)
+    ext_006A5C5C(n);              // operator delete(n)
+    {
+        uint32_t& count = lift_field<uint32_t>(self, 0x08);
+        if (count != 0) count = count - 1;
+    }
+    ret[0] = it;
+    ret[1] = where;
+}
+} // namespace lift_00667490
+} // namespace lift_004A6350
