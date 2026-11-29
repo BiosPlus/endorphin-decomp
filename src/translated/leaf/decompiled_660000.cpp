@@ -6419,3 +6419,35 @@ void* fn_00667AB0(void* self, const void* arg1, const void* arg2) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(elemAddr + 0x28));
 }
 } // namespace lift_00667AB0
+
+// [0x00668F50]
+namespace lift_00668F50 {
+extern void* ext_00668EF0();
+extern void* __thiscall ext_006678A0(void* self, uint32_t index, const void* key, void* owner);
+extern void* __thiscall ext_00668D80(void* self, const void* key);
+extern void* __thiscall ext_00667F10(void* self, const void* key);
+extern void (*mem_00925134)(void);
+
+// @name lookupIndexedEntryCached
+// @summary Looks up key in the map at self + index*16 + 8, then in owner or its first list entry; falls back to the static singleton's lookupIndexedEntry.
+// @field Owner +0x14 uint32_t field_0x14
+// @field Result +0x08 void* field_0x08
+// @field Result +0x0C uint32_t field_0x0C
+void* __thiscall fn_00668F50(void* self, uint32_t index, const void* key, void* owner)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* r = static_cast<uint8_t*>(ext_00668D80(base + index * 16 + 8, key));
+    if (r) {
+        if (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(owner) + 0x14) != 0) {
+            void* r2 = ext_00667F10(r, owner);
+            if (r2) return r2;
+        } else if (*reinterpret_cast<uint32_t*>(r + 0xC) != 0) {
+            void* head = *reinterpret_cast<void**>(r + 0x8);
+            uint8_t* first = *reinterpret_cast<uint8_t**>(head);
+            if (first == head) mem_00925134();
+            return first + 0x28;
+        }
+    }
+    return ext_006678A0(ext_00668EF0(), index, key, owner);
+}
+} // namespace lift_00668F50
