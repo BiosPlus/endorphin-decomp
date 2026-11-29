@@ -4672,3 +4672,43 @@ void fn_005CD960(void* self, const char* a1) {
     (void)ext_00475960(lift_field<void*>(self, 0), tmp, &staticRef, true);
 }
 } // namespace lift_005CD960
+
+// [0x005CDC10] sub_005CDC10 (165 bytes)
+namespace lift_005CDC10 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B4455C;
+extern int mem_00B44558;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertNameUnique_005CDC10
+// @class Unknown
+// @summary Lazily initializes a static std::string, then inserts a copy of the C string a1 into the sorted vector owned by self (*self).
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_005CDC10(void* self, const char* a1) {
+    // One-time initialization of the static string object at mem_00B44558.
+    if ((mem_00B4455C & 1) == 0) {
+        mem_00B4455C |= 1;
+        reinterpret_cast<void(__thiscall*)(void*)>(ext_0067A670)(&mem_00B44558);
+        mem_00B44558 = 0x0096475C;
+    }
+
+    // Temporary MSVC std::string built from a1 (ctor/dtor are imported via IAT slots).
+    alignas(8) unsigned char tmp[0x1C];
+    reinterpret_cast<void(__thiscall*)(void*, const char*)>(
+        static_cast<uintptr_t>(mem_00924FE4))(tmp, a1);
+
+    // Second out-slot passed as a2 (uninitialized in the original stack frame).
+    DWORD a2Slot = 0;
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)reinterpret_cast<bool(__thiscall*)(void*, const void*, const void*, bool)>(
+        ext_00475960)(vec, tmp, &a2Slot, true);
+
+    reinterpret_cast<void(__thiscall*)(void*)>(
+        static_cast<uintptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_005CDC10
