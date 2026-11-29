@@ -5107,3 +5107,81 @@ void __thiscall fn_00483450(void* self, uint32_t value) {
     ext_0059A140(vec, out_iter, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), first, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
 }
 } // namespace lift_00483450
+
+// [0x00485E40] sub_00485E40 (110 bytes)
+namespace lift_00485E40 {
+// Known callee 0x00484E90: Vector::PushBack64Block_00484E90 (Appends one 64-byte block to a Vector of 64-byte elements: if capacity allows, calls the slot helper at the end pointer and advances end by 0x40; otherwise validates the range and calls the grow/insert helper.)
+extern void ext_00484E90(void* self, uint32_t value);
+extern int mem_00925134;
+extern int mem_00B40640;
+
+namespace {
+
+inline uint8_t* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+[[noreturn]] inline void lift_invalid_parameter() {
+    // Original calls MSVCR80!_invalid_parameter_noinfo (does not return).
+    (void)&mem_00925134;
+    std::abort();
+}
+
+}  // namespace
+
+// @name Unknown::pushEachElementIntoVector_00485E40
+// @class Unknown
+// @summary Walks a source Vector of 4-byte element pointers (obtained via a virtual getter at +0x10) and pushes each element's result as a 64-byte block into the Vector embedded at +0x50.
+// @field Unknown +0x10 void* source
+// @field Unknown +0x50 Vector dest
+// @field Vector +0x04 uint32_t begin
+// @field Vector +0x08 uint32_t end
+void fn_00485E40(void* self) {
+    uint8_t* const selfBytes = static_cast<uint8_t*>(self);
+
+    // edi = source->vtable[0x10 / 4](source) : virtual getter returning the Vector.
+    uint8_t* const srcObj = lift_ptr(lift_field<uint32_t>(self, 0x10));
+    const uint32_t srcVtbl = lift_field<uint32_t>(srcObj, 0);
+    const uint32_t getterSlot = lift_field<uint32_t>(lift_ptr(srcVtbl), 0x10);
+    using GetterFn = uint32_t (*)(void* thisPtr);
+    const uint32_t vecAddr = reinterpret_cast<GetterFn>(static_cast<uintptr_t>(getterSlot))(srcObj);
+    uint8_t* const vec = lift_ptr(vecAddr);
+
+    // esi = begin (vec+4); ebx = end (vec+8).
+    // Each invalid-range check from the original is a noreturn CRT call.
+    uint32_t cur = lift_field<uint32_t>(vec, 0x04);
+    if (!(cur <= lift_field<uint32_t>(vec, 0x08))) {
+        lift_invalid_parameter();
+    }
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        if (!(lift_field<uint32_t>(vec, 0x04) <= end)) {
+            lift_invalid_parameter();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (!(cur < lift_field<uint32_t>(vec, 0x08))) {
+            lift_invalid_parameter();
+        }
+
+        // elem = *cur; call elem->subobject(+4)->vtable[3](global), then push result.
+        const uint32_t elem = lift_field<uint32_t>(lift_ptr(cur), 0);
+        const uint32_t globalArg = static_cast<uint32_t>(mem_00B40640);
+        const uint32_t subobj = elem + 0x04;
+        const uint32_t subVtbl = lift_field<uint32_t>(lift_ptr(subobj), 0);
+        const uint32_t elemSlot = lift_field<uint32_t>(lift_ptr(subVtbl), 0x0C);
+        using ElemFn = uint32_t (*)(void* thisPtr, uint32_t arg);
+        const uint32_t pushed = reinterpret_cast<ElemFn>(static_cast<uintptr_t>(elemSlot))(lift_ptr(subobj), globalArg);
+
+        // Original: ecx = self + 0x50; call sub_00484E90(pushed).
+        ext_00484E90(selfBytes + 0x50, pushed);
+
+        if (!(cur < lift_field<uint32_t>(vec, 0x08))) {
+            lift_invalid_parameter();
+        }
+        cur += 0x04;
+    }
+}
+} // namespace lift_00485E40

@@ -706,6 +706,7 @@ struct Unknown_Fields {
     // +0x10  int32_t                  rectBottom  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    selfRef  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    source  (evidence: 0x00485E40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    sourceObject  (evidence: 0x00724610) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 srcField0  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x10
     // +0x10  int32_t                  state  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0x10
@@ -1298,6 +1299,7 @@ struct Unknown_Fields {
     // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007AF180, 0x007AF200) // CONFLICT: multiple definitions at +0x4E
     // +0x50  uint32_t                 blockA[8]  (evidence: 0x006EA740) // CONFLICT: multiple definitions at +0x50
     // +0x50  float                    comp2  (evidence: 0x0062E2D0) // CONFLICT: multiple definitions at +0x50
+    // +0x50  Vector                   dest  (evidence: 0x00485E40) // CONFLICT: multiple definitions at +0x50
     // +0x50  DWORD*                   entryTable  (evidence: 0x0070CE90, 0x0070CF10) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint8_t block50[0x20] (constructed via ext_006D2370)  (evidence: 0x006EA6D0) // CONFLICT: multiple definitions at +0x50
     // +0x50  <opaque subobject>       field_0x50  (evidence: 0x00474EE0, 0x004758A0, 0x004758C0, 0x004758E0, 0x00485150, 0x004B01C0, 0x004B0820, 0x00676C70, 0x00678110) // CONFLICT: multiple definitions at +0x50
