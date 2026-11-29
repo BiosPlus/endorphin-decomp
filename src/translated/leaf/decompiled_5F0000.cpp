@@ -2703,3 +2703,58 @@ std::uint32_t* fn_005FBEB0(void* self, std::uint32_t* out, const char* arg) {
     return out;
 }
 } // namespace lift_005FBEB0
+
+// [0x005F1FC0] sub_005F1FC0 (244 bytes)
+namespace lift_005F1FC0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* literal);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC into a std::string and returns self.)
+extern void* ext_004CA3E0(void* self);
+// Known callee 0x006798D0: sub_006798D0 (91B), cdecl (lhs, rhs) -> combined string.
+extern void* ext_006798D0(void* lhs, const void* rhs);
+// Known callee 0x006790C0: sub_006790C0 (122B), thiscall; consumes the combined message and raises it.
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520.)
+extern void* ext_004CDEE0();
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (thiscall; inserts a std::string copy into a sorted vector.)
+extern bool ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+// Known callee 0x0043A910: sub_0043A910 (245B), thiscall (self, name, key, flag).
+extern void ext_0043A910(void* self, const void* name, const void* key, uint8_t flag);
+
+// Data: literal string address passed to forwardMakeBoolString.
+extern int mem_00A8F54C;
+// MSVCP80 IAT slots used by the original asm for std::string empty/assign/dtor.
+// Metadata-only: std::string ops below are written natively; these keep the refs visible.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name registerStaticEntryOrThrow_005F1FC0
+// @summary Registers a name (falling back to a default key when empty) into the static registry, throwing on duplicate when requested.
+// @field StaticRegistry +0x04 void* field_0x04
+// @field StaticRegistry +0x14 void* field_0x14
+void fn_005F1FC0(std::string name, bool throwOnDup) {
+    (void)&mem_00924FEC;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    std::string key;
+    ext_0066AD10(&key, reinterpret_cast<const void*>(&mem_00A8F54C));
+
+    if (name.empty()) {
+        name = key;
+    }
+
+    if (throwOnDup) {
+        std::string typeName;
+        void* typeNamePtr = ext_004CA3E0(&typeName);
+        void* message = ext_006798D0(typeNamePtr, &key);
+        ext_006790C0(message);
+    }
+
+    void* registry = ext_004CDEE0();
+    uint32_t srcWord = 0x005F10F0u;
+    ext_005F1010(static_cast<uint8_t*>(registry) + 0x04, &name, &srcWord, 1);
+    ext_0043A910(static_cast<uint8_t*>(registry) + 0x14, &name, &key, 1);
+}
+} // namespace lift_005F1FC0
