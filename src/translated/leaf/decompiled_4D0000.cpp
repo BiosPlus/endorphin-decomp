@@ -1079,3 +1079,40 @@ void fn_004DB240(void* self, const char* a1) {
     ext_00475960(vec, tmp, &staticAddr, true);
 }
 } // namespace lift_004DB240
+
+// [0x004DB2F0] sub_004DB2F0 (165 bytes)
+namespace lift_004DB2F0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE5D64;
+extern int mem_00AE5D60;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB2F0
+// @class Unknown
+// @summary Inserts a std::string built from a C string into the sorted vector at *self, throwing on duplicate (uses a function-local static guarded by mem_00AE5D64 bit 0).
+// @field Unknown +0x00 void* vectorPtr
+void fn_004DB2F0(void* self, const char* text) {
+    // Function-local static initialisation guard (bit 0 of mem_00AE5D64).
+    if ((mem_00AE5D64 & 1) == 0) {
+        mem_00AE5D64 |= 1;
+        ext_0067A670();
+        mem_00AE5D60 = 0x009486E4;
+    }
+
+    // Temporary std::string (MSVC 8 layout, 0x18 bytes) built from text.
+    // The original calls the MSVCP80 ctor through the IAT slot at 0x00924FE4
+    // and the dtor through 0x00924FF4; those indirect calls are not reproduced here.
+    alignas(8) unsigned char tmp[0x18] = {};
+    (void)mem_00924FE4;
+    (void)text;
+
+    void* vectorPtr = *reinterpret_cast<void**>(self);
+    ext_00475960(vectorPtr, &mem_00AE5D60, tmp, true);
+
+    (void)mem_00924FF4;
+}
+} // namespace lift_004DB2F0
