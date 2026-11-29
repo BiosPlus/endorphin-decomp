@@ -3382,3 +3382,22 @@ int32_t fn_00469150(void) {
 }
 } // namespace lift_00469130
 } // namespace lift_00469150
+
+// [0x0046A320] sub_0046A320 (39 bytes)
+namespace lift_0046A320 {
+extern void __thiscall ext_00451670(void* self, DWORD* value);
+
+// @name ForwardGuardedArg_0046A320
+// @summary If self+0x10 is nonzero, forwards the address of the stack argument to ext_00451670 on self+0x14->+0x34 +0x22C.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x34 void* field_0x34
+void __thiscall fn_0046A320(void* self, DWORD arg0) {
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+    void* parent = lift_field<void*>(self, 0x14);
+    void* sub = lift_field<void*>(parent, 0x34);
+    ext_00451670(static_cast<uint8_t*>(sub) + 0x22C, &arg0);
+}
+} // namespace lift_0046A320
