@@ -4037,3 +4037,24 @@ void __fastcall fn_004470D0(void* self)
     ext_00451AE0(recv, nullptr, arg);
 }
 } // namespace lift_004470D0
+
+// [0x0044BD20]
+namespace lift_0044BD20 {
+extern int32_t __cdecl ext_00465B30(void);
+void __thiscall ext_0046A320(void* self, DWORD arg0);
+void ext_004691A0(void* self, DWORD arg);
+
+// @name Unknown::forwardSubobjectAddrs_0044BD20
+// @class Unknown
+// @summary Forwards addresses of this+0x5c and this+0x60 (or 0 if this is null) to two global-object calls.
+// @field Unknown +0x5c int32_t field_0x5c
+// @field Unknown +0x60 int32_t field_0x60
+void __thiscall sub_0044BD20(void* self)
+{
+    char* p = static_cast<char*>(self);
+    DWORD a = p ? (DWORD)(uintptr_t)(p + 0x5c) : 0;
+    ext_0046A320((void*)(intptr_t)ext_00465B30(), a);
+    DWORD b = p ? (DWORD)(uintptr_t)(p + 0x60) : 0;
+    ext_004691A0((void*)(intptr_t)ext_00465B30(), b);
+}
+} // namespace lift_0044BD20
