@@ -3818,3 +3818,61 @@ extern void* __fastcall fn_00520740(uint32_t ecx, void* /*edx*/, void* base, uin
 }
 } // namespace lift_00491890
 } // namespace lift_00520740
+
+// [0x0052EB20]
+namespace lift_0052EB20 {
+// @name TreeContainer::collectActiveNames
+// @class TreeContainer
+// @summary Iterates a red-black tree and appends names of nodes with non-zero flag at +0x5C to an output string vector.
+// @field TreeContainer +0x08 void* tree_proxy
+// @field TreeContainer +0x0C void* tree_head
+
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void __thiscall ext_0052A1C0(void* self);
+extern void (*mem_00925134)();
+
+namespace {
+struct TreeIterator {
+    void* cont;
+    void* ptr;
+};
+} // namespace
+
+void __thiscall fn_0052EB20(void* self, void* outVector) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* tree = base + 0x08;
+    void* head = *reinterpret_cast<void**>(base + 0x0C);
+
+    TreeIterator it;
+    it.cont = tree;
+    it.ptr = *reinterpret_cast<void**>(head);
+
+    for (;;) {
+        void* current_head = *reinterpret_cast<void**>(tree + 0x04);
+        if (it.cont == nullptr || it.cont != tree) {
+            mem_00925134();
+        }
+        if (it.ptr == current_head) {
+            break;
+        }
+
+        auto invalid_param = mem_00925134;
+        if (it.cont == nullptr) {
+            invalid_param();
+        }
+        if (it.ptr == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.cont) + 0x04)) {
+            invalid_param();
+        }
+
+        uint8_t* node = static_cast<uint8_t*>(it.ptr);
+        if (node[0x5C] != 0) {
+            if (it.ptr == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.cont) + 0x04)) {
+                invalid_param();
+            }
+            ext_0040ECB0(outVector, node + 0x0C);
+        }
+
+        ext_0052A1C0(&it);
+    }
+}
+} // namespace lift_0052EB20

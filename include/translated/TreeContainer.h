@@ -11,6 +11,8 @@ struct TreeContainer_Fields {
     // +0x4   void*                    head  (evidence: 0x004C4650) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    headNode  (evidence: 0x00596A70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    myhead  (evidence: 0x0059FDE0) // CONFLICT: multiple definitions at +0x4
-    // +0xC   uint32_t                 value  (evidence: 0x004C4650)
+    // +0x8   void*                    tree_proxy  (evidence: 0x0052EB20)
+    // +0xC   void*                    tree_head  (evidence: 0x0052EB20) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 value  (evidence: 0x004C4650) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
