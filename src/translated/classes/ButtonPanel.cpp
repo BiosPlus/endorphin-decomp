@@ -64,3 +64,19 @@ extern uint32_t __thiscall fn_00455C30(
     return vfn(self, arg0, arg1, arg5, arg6);
 }
 } // namespace lift_00455C30
+
+// [0x004582F0] ButtonPanel::vfunc_81 (35 bytes)
+namespace lift_004582F0 {
+// Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (thiscall, 2 stack args)
+extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006A5FE0: thunk_MFC80_ord_6237 (IAT jump thunk forwarding to MFC80!ord_6237.)
+extern void ext_006A5FE0(void* self, int32_t arg1, int32_t arg2);
+
+// @name ButtonPanel::vfunc_81
+// @class ButtonPanel
+// @summary Forwards its two stack arguments and the this pointer to CSizingControlBarG::vfunc_81, then to the MFC80 ordinal 6237 thunk.
+void fn_004582F0(void* self, int32_t arg1, int32_t arg2) {
+    ext_00454DB0(self, arg1, arg2);
+    ext_006A5FE0(self, arg1, arg2);
+}
+} // namespace lift_004582F0
