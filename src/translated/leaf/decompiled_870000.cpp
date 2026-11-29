@@ -709,3 +709,43 @@ void fn_00870A50(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_00870A50
+
+// [0x00870FE0] sub_00870FE0 (163 bytes)
+namespace lift_00870FE0 {
+// Reads the next character from the text cursor (advances the cursor).
+uint8_t ext_00870E90();
+// Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
+void ext_00870EF0();
+
+// @name ReadHexUInt32
+// @summary Reads a run of hex digits from a text cursor, accumulating them into *out; returns 1 if at least one digit was read (pushing back the terminator), otherwise 0.
+uint8_t fn_00870FE0(uint32_t* out) {
+    auto is_hex = [](uint8_t ch) -> bool {
+        return static_cast<uint8_t>(ch - '0') <= 9 ||
+               (ch >= 'a' && ch <= 'f') ||
+               (ch >= 'A' && ch <= 'F');
+    };
+
+    uint8_t ch = ext_00870E90();
+    if (!is_hex(ch)) {
+        return 0;
+    }
+
+    *out = 0;
+    while (is_hex(ch)) {
+        uint32_t digit;
+        if (ch >= '0' && ch <= '9') {
+            digit = static_cast<uint32_t>(ch - '0');
+        } else if (ch >= 'a' && ch <= 'f') {
+            digit = static_cast<uint32_t>(ch - 'a') + 10;
+        } else {
+            digit = static_cast<uint32_t>(ch - 'A') + 10;
+        }
+        *out = (*out << 4) + digit;
+        ch = ext_00870E90();
+    }
+
+    ext_00870EF0();
+    return 1;
+}
+} // namespace lift_00870FE0
