@@ -3517,3 +3517,41 @@ void fn_0067DC60(void* self, float angle) {
     std::memcpy(self, result, 9 * sizeof(uint32_t));
 }
 } // namespace lift_0067DC60
+
+// [0x0067CD30] sub_0067CD30 (134 bytes)
+namespace lift_0067CD30 {
+extern void __thiscall ext_0067CD10(void* self, void* a, void* b);
+extern void __thiscall ext_006951A0(void* self, uint32_t arg);
+
+// @name Unknown::buildIdentityPairAndDispatch_0067CD30
+// @summary Builds two 3x3 identity matrices on the stack, adjusts both via ext_006951A0 using the first stack argument, then passes the second matrix's row pointers and the argument slot to ext_0067CD10 with this.
+void __thiscall fn_0067CD30(void* self, uint32_t arg1, uint32_t arg2) {
+    (void)arg2; // second stack argument is never read by the original code
+
+    // Stack frame laid out as in the original (B = frame base after `sub esp,0x48`):
+    //   frame[0]     @ B-8  : arg1 spill slot
+    //   frame[1]     @ B-4  : saved ecx (self) slot, aliased as matrix element 0 by the second call
+    //   frame[2..10] @ B+0  : matrix M1 (3x3 identity, row-major)
+    //   frame[11..19]@ B+0x24: matrix M2 (3x3 identity, row-major)
+    float frame[20];
+    frame[0] = std::bit_cast<float>(arg1);
+    frame[1] = std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    const float identity[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    for (int i = 0; i < 9; ++i) {
+        frame[2 + i]  = identity[i]; // M1
+        frame[11 + i] = identity[i]; // M2
+    }
+
+    // sub_006951A0(M2, arg1)
+    ext_006951A0(&frame[11], arg1);
+    // sub_006951A0(&frame[1], arg1): this points at the saved-ecx slot
+    ext_006951A0(&frame[1], arg1);
+    // sub_0067CD10(self, &M1[7], &arg1 slot)
+    ext_0067CD10(self, &frame[9], &frame[0]);
+}
+} // namespace lift_0067CD30
