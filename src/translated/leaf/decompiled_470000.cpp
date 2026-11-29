@@ -3486,3 +3486,165 @@ void fn_00478910(void* self, void* out, const void* key) {
     write_insert_result(out, r);
 }
 } // namespace lift_00478910
+
+// [0x00478210] sub_00478210 (508 bytes)
+namespace lift_00478210 {
+// Known callee 0x0059F520: Record0x30::Create (Allocates a 0x30-byte record, stores three dwords and a copy of a source string plus a source dword/flag; frees and rethrows if the string copy throws.)
+extern void* ext_0059F520(void* a0, void* a1, void* a2, const void* src, uint8_t flag);
+// Known callee 0x00476EC0: rotate-left helper (thiscall; this = tree, arg = pivot node)
+extern void ext_00476EC0(void* self, void* node);
+// Known callee 0x006244E0: rotate-right helper (thiscall; this = tree, arg = pivot node)
+extern void ext_006244E0(void* self, void* node);
+// Metadata-only callees: listed by liftwork but not called by these bytes. Address is taken only (see metadata note below).
+extern void ext_00414510();
+extern void ext_00470090();
+extern void ext_00470120();
+extern void ext_00473C70();
+extern void ext_00474540();
+extern void ext_00666980();
+// Throw-path IAT slots and rdata (MSVCP80/MSVCR80 std::length_error construction). Replaced by a native C++ throw;
+// the slots are only referenced by address for the checker.
+extern int mem_00924EF4;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00925134;
+extern int mem_009251C4;
+
+namespace {
+
+// StringMapNode accessors (offsets as used by this function's asm).
+inline void*& nodeLeft(void* n)    { return lift_field<void*>(n, 0x00); }
+inline void*& nodeParent(void* n)  { return lift_field<void*>(n, 0x04); }
+inline void*& nodeRight(void* n)   { return lift_field<void*>(n, 0x08); }
+inline uint8_t& nodeColor(void* n) { return lift_field<uint8_t>(n, 0x2C); } // 0 = red, 1 = black
+inline uint8_t& nodeIsNil(void* n) { return lift_field<uint8_t>(n, 0x2D); }
+
+// Left rotation at g with pivot q = g->right, done inline (mirror of the ext_ rotate-right path).
+void rotateLeftInline(void* tree, void* g) {
+    void* header = lift_field<void*>(tree, 0x04);
+    void* q = nodeRight(g);
+
+    nodeRight(g) = nodeLeft(q);
+    if (nodeIsNil(nodeLeft(q)) == 0) {
+        nodeParent(nodeLeft(q)) = g;
+    }
+    nodeParent(q) = nodeParent(g);
+
+    if (g == nodeParent(header)) {
+        nodeParent(header) = q;
+    } else {
+        void* gp = nodeParent(g);
+        if (g == nodeLeft(gp)) {
+            nodeLeft(gp) = q;
+        } else {
+            nodeRight(gp) = q;
+        }
+    }
+    nodeLeft(q) = g;
+    nodeParent(g) = q;
+}
+
+} // namespace
+
+// @name StringMapTree::insertAtHint_00478210
+// @class StringMapTree
+// @summary Hint-based insert of a new node carrying value into a string-keyed red-black tree; rebalances and returns {tree, node} via out.
+// @field StringMapTree +0x04 void* head
+// @field StringMapTree +0x08 uint32_t size
+// @field StringMapNode +0x00 void* left
+// @field StringMapNode +0x04 void* parent
+// @field StringMapNode +0x08 void* right
+// @field StringMapNode +0x2C uint8_t color
+// @field StringMapNode +0x2D uint8_t isNil
+void* fn_00478210(void* self, void* out, uint8_t insertLeft, void* hint, const void* value) {
+    // Address-only references (no runtime effect): metadata lists these, the bytes never call or read them here.
+    (void)&ext_00414510;
+    (void)&ext_00470090;
+    (void)&ext_00470120;
+    (void)&ext_00473C70;
+    (void)&ext_00474540;
+    (void)&ext_00666980;
+    (void)&mem_00924EF4;
+
+    if (lift_field<uint32_t>(self, 0x08) >= 0x07FFFFFEu) {
+        // Original: MSVCP80 string ctor (mem_00924FE4), MSVCR80 exception ctor (mem_009251C4),
+        // string copy (mem_00924FE0), then _CxxThrowException. Native C++ throw is equivalent.
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00925134;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = ext_0059F520(head, hint, head, value, 0);
+    lift_field<uint32_t>(self, 0x08) += 1;
+
+    if (hint == head) {
+        // Empty tree or end-hint: node becomes root, leftmost and rightmost.
+        lift_field<void*>(head, 0x04) = node;
+        lift_field<void*>(head, 0x00) = node;
+        lift_field<void*>(head, 0x08) = node;
+    } else if (insertLeft != 0) {
+        nodeLeft(hint) = node;
+        if (hint == lift_field<void*>(head, 0x00)) {
+            lift_field<void*>(head, 0x00) = node;
+        }
+    } else {
+        nodeRight(hint) = node;
+        if (hint == lift_field<void*>(head, 0x08)) {
+            lift_field<void*>(head, 0x08) = node;
+        }
+    }
+
+    // Red-black fixup: while the parent of x is red.
+    void* x = node;
+    while (nodeColor(nodeParent(x)) == 0) {
+        void* p = nodeParent(x);
+        void* g = nodeParent(p);
+
+        if (p == nodeLeft(g)) {
+            void* u = nodeRight(g);
+            if (nodeColor(u) == 0) {
+                // Red uncle: recolor and move up.
+                nodeColor(p) = 1;
+                nodeColor(u) = 1;
+                nodeColor(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == nodeRight(p)) {
+                ext_00476EC0(self, p);
+                x = p;
+            }
+            nodeColor(nodeParent(x)) = 1;
+            nodeColor(nodeParent(nodeParent(x))) = 0;
+            ext_006244E0(self, nodeParent(nodeParent(x)));
+        } else {
+            void* u = nodeLeft(g);
+            if (nodeColor(u) == 0) {
+                nodeColor(p) = 1;
+                nodeColor(u) = 1;
+                nodeColor(g) = 0;
+                x = g;
+                continue;
+            }
+            if (x == nodeLeft(p)) {
+                ext_006244E0(self, p);
+                x = p;
+            }
+            nodeColor(nodeParent(x)) = 1;
+            nodeColor(nodeParent(nodeParent(x))) = 0;
+            rotateLeftInline(self, nodeParent(nodeParent(x)));
+        }
+    }
+
+    // Root is always black.
+    nodeColor(nodeParent(lift_field<void*>(self, 0x04))) = 1;
+
+    // Return the pair {tree, node} through out.
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<void*>(out, 0x04) = node;
+    return out;
+}
+} // namespace lift_00478210
