@@ -1895,3 +1895,28 @@ void fn_004F1010(void* self, uint32_t a1, uint8_t insert_left, void* where, void
     lift_field<void*>(result, 0) = self;
 }
 } // namespace lift_004F1010
+
+// [0x004F5170] sub_004F5170 (113 bytes)
+namespace lift_004F5170 {
+extern void __thiscall ext_0067DAD0(void* self, float* p);
+extern void __thiscall ext_0067E410(void* self, int zero, float* p);
+extern void __thiscall ext_00694B60(void* self, int zero, float* p);
+
+// @name Unknown::initFromScalar_004F5170
+// @class Unknown
+// @summary Builds a 3-float local frame (1.0 slots at 4/8/12) from a float argument, calls three helpers, and returns (ret 4).
+void fn_004F5170(void* self, float x) {
+    // Local frame: frame[k] corresponds to the original stack slot at 4*k
+    // from the post-prologue esp. Slot 1 holds x only after the first two calls.
+    float frame[13] = {};
+    frame[4] = 1.0f;
+    frame[8] = 1.0f;
+    frame[12] = 1.0f;
+
+    ext_0067DAD0(self, &frame[4]);
+    ext_00694B60(&frame[4], 0, &frame[1]);
+
+    frame[1] = x;
+    ext_0067E410(self, 0, &frame[1]);
+}
+} // namespace lift_004F5170
