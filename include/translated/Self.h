@@ -209,7 +209,8 @@ struct Self_Fields {
     // +0x26C uint32_t                 field_0x26C  (evidence: 0x005947B0)
     // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0)
     // +0x564 uint8_t*                 vec_begin  (evidence: 0x004053C0)
-    // +0x568 uint8_t*                 vec_end  (evidence: 0x004053C0)
+    // +0x568 void*                    field_0x568  (evidence: 0x005A7320) // CONFLICT: multiple definitions at +0x568
+    // +0x568 uint8_t*                 vec_end  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x568
     // +0x5F8 uint32_t                 field_0x5F8  (evidence: 0x005947B0, 0x0059E060)
     // +0x61C uint32_t result (written with the return value of ext_00661A90)  (evidence: 0x005947B0, 0x0059DC60)
     // +0x684 uint32_t                 index  (evidence: 0x004053C0)

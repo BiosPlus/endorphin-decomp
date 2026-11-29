@@ -4543,3 +4543,34 @@ void* Owner_attachChild(void* self, void* child)
     return ext_005A1C90((char*)self + 0x5a4, nullptr, tmp);
 }
 } // namespace lift_005A35D0
+
+// [0x005A7320]
+namespace lift_005A7320 {
+// @name insertNamedEntry
+// @summary Inserts or updates a named entry in the map at +0x568, allocating a new node if item is null
+// @field Self +0x568 void* field_0x568
+// @field Node +0x04 MsvcString name
+
+
+struct MsvcString {
+    uint8_t data[0x1c];
+};
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005A71E0(void* self);
+extern void* ext_005A2040(void* self, void* out, MsvcString arg_str);
+
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+
+extern void __thiscall sub_005A7320(void* self, const MsvcString* name, void* item) {
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    if (!item) {
+        void* mem = ext_006A5C62(0x2c);
+        item = mem ? ext_005A71E0(mem) : nullptr;
+    }
+    lift_field<MsvcString>(item, 0x04) = *name;
+    ext_005A2040(static_cast<uint8_t*>(self) + 0x568, item, *name);
+}
+} // namespace lift_005A7320
