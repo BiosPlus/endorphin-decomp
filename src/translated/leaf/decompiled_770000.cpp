@@ -1674,3 +1674,22 @@ bool fn_00779280(void* self, void* other) {
 }
 } // namespace lift_0075F810
 } // namespace lift_00779280
+
+// [0x0077EA70]
+namespace lift_0077EA70 {
+extern int32_t __fastcall ext_00715550(void* self);
+extern void* __thiscall ext_006BC440(void* self, int32_t index);
+extern void __thiscall ext_0077EAB0(void* self, void* arg);
+
+// @name Unknown::configureAllMaterials_0077EA70
+// @class Unknown
+// @summary Iterates over every entry of the given container and calls configureMaterial on each.
+void __thiscall sub_0077EA70(void* self, void* container)
+{
+    int32_t count = ext_00715550(container);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BC440(container, i);
+        ext_0077EAB0(self, item);
+    }
+}
+} // namespace lift_0077EA70
