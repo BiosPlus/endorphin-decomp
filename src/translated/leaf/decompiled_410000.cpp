@@ -4686,3 +4686,65 @@ uint32_t __thiscall fn_0041A650(void* self, uint32_t key, uint32_t value) {
 }
 } // namespace lift_0041A5A0
 } // namespace lift_0041A650
+
+// [0x0041FDA0] sub_0041FDA0 (223 bytes)
+namespace lift_0041FDA0 {
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+extern void* __stdcall ext_006A5EDE(uint32_t* out);
+// Known callee 0x006A63D0: thunk_MFC80_ord_6752 (IAT jump thunk forwarding to MFC80!ord_6752.)
+extern uint32_t __stdcall ext_006A63D0(uint32_t arg);
+// Known callee 0x0041FD70: sub_0041FD70 (Auto-lifted identical-shape clone of 0x006A7FF0 (Unknown::GetOrResolveProcAddress).)
+extern void ext_0041FD70(void* self, void** out);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
+extern void __stdcall ext_006A60EE(void);
+// Known callee 0x006A63CA: thunk_MFC80_ord_6754 (IAT jump thunk forwarding to MFC80!ord_6754.)
+extern void __stdcall ext_006A63CA(uint32_t handle, uint32_t flags);
+// Win32 IAT slots (KERNEL32!GetLastError / KERNEL32!SetLastError), read as function pointers.
+extern uintptr_t mem_00924204;
+extern uintptr_t mem_0092420C;
+
+typedef int32_t (__stdcall* PfnInvoke3)(uint32_t, uint32_t, uint32_t);
+
+// @name Unknown::invokeResolvedProcWithLastError_0041FDA0
+// @class Unknown
+// @summary Resolves a proc via GetOrResolveProcAddress, calls the function pointer at this+0x2c with three stack args, and on -1 saves/restores GetLastError around a cleanup call.
+// @field Unknown +0x2c PfnInvoke3 pfnInvoke3
+int32_t fn_0041FDA0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
+    uint32_t handle = 0;       // [ebp-0x20]
+    void* resolved = nullptr;  // [ebp-0x28]
+    int32_t result = -1;       // [ebp-0x1c]
+
+    // Acquire the object at the thread-state pointer and read its +0x9c word.
+    void* state = ext_006A5EDE(&handle);
+    uint32_t status = ext_006A63D0(lift_field<uint32_t>(state, 0x9c));  // [ebp-0x24]
+
+    if (status == 0) {
+        return -1;
+    }
+
+    ext_0041FD70(self, &resolved);
+
+    PfnInvoke3 fn = lift_field<PfnInvoke3>(self, 0x2c);
+    if (fn == nullptr) {
+        ext_006A60EE();
+    }
+
+    result = fn(a0, a1, a2);
+
+    // Cleanup path (0x41FE49): skipped entirely when status == 0 above.
+    if (status != 2) {
+        bool failed = (result == -1);
+        uint32_t lastError = 0;
+        if (failed) {
+            lastError = static_cast<uint32_t>(
+                reinterpret_cast<uint32_t(__stdcall*)()>(mem_00924204)());  // KERNEL32!GetLastError
+        }
+        ext_006A63CA(handle, 0);
+        if (failed) {
+            reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_0092420C)(lastError);  // KERNEL32!SetLastError
+        }
+    }
+
+    return result;
+}
+} // namespace lift_0041FDA0

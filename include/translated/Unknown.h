@@ -1032,6 +1032,7 @@ struct Unknown_Fields {
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    m23  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  PfnInvoke3               pfnInvoke3  (evidence: 0x0041FDA0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void* field_0x2c (vector last element pointer)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t entriesBase (address of array of 32-bit entry pointers)  (evidence: 0x006E8E50, 0x006E9030, 0x006E9210) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 record_array  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x2C
