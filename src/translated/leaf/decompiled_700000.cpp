@@ -3698,3 +3698,45 @@ void* __thiscall fn_0070F240(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_0070F240
+
+// [0x0070F270] sub_0070F270 (48 bytes)
+namespace lift_0070F270 {
+// @name sub_0070F270
+// @summary Auto-lifted identical-shape clone of 0x0070F240 (SubobjectInitHelper::initSubobjects).
+namespace lift_0070F240 {
+extern void __thiscall ext_00717570(void* self, void* a1, void* a2, void* a3);
+
+// @name SubobjectInitHelper::initSubobjects
+// @class SubobjectInitHelper
+// @summary Passes the three embedded sub-objects at +0x1A8, +0x1C8, +0x1E8 plus the argument object to ext_00717570, then returns the argument.
+// @field SubobjectInitHelper +0x1A8 uint8_t[0x20] field_0x1a8
+// @field SubobjectInitHelper +0x1C8 uint8_t[0x20] field_0x1c8
+// @field SubobjectInitHelper +0x1E8 uint8_t[0x20] field_0x1e8
+void* __thiscall fn_0070F270(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00717570(arg, base + 0x208, base + 0x228, base + 0x248);
+    return arg;
+}
+} // namespace lift_0070F240
+} // namespace lift_0070F270
+
+// [0x0070F2A0] sub_0070F2A0 (48 bytes)
+namespace lift_0070F2A0 {
+// @name sub_0070F2A0
+// @summary Auto-lifted identical-shape clone of 0x0070F240 (SubobjectInitHelper::initSubobjects).
+namespace lift_0070F240 {
+extern void __thiscall ext_00717570(void* self, void* a1, void* a2, void* a3);
+
+// @name SubobjectInitHelper::initSubobjects
+// @class SubobjectInitHelper
+// @summary Passes the three embedded sub-objects at +0x1A8, +0x1C8, +0x1E8 plus the argument object to ext_00717570, then returns the argument.
+// @field SubobjectInitHelper +0x1A8 uint8_t[0x20] field_0x1a8
+// @field SubobjectInitHelper +0x1C8 uint8_t[0x20] field_0x1c8
+// @field SubobjectInitHelper +0x1E8 uint8_t[0x20] field_0x1e8
+void* __thiscall fn_0070F2A0(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00717570(arg, base + 0x270, base + 0x290, base + 0x2B0);
+    return arg;
+}
+} // namespace lift_0070F240
+} // namespace lift_0070F2A0

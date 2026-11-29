@@ -1,8 +1,10 @@
 // Lifted C++ translation unit: lifted/clones/auto_clones_750000.cpp
 #include "lift_compat.h"
 #include <string>
+#include <cstdint>
+#include <cstring>
 
-// [0x00755270] sub_00755270 (74 bytes)
+#include <cstring>
 namespace lift_00755270 {
 extern DWORD mem_00925284; // holds address of the MSVCR80 _HUGE double
 extern DWORD mem_00B60460;
@@ -143,3 +145,71 @@ void* fn_007554F0(void* self, DWORD arg1, DWORD arg2) {
     return self;
 }
 } // namespace lift_007554F0
+
+// [0x00755310] sub_00755310 (278 bytes)
+namespace lift_00755310 {
+// @name sub_00755310
+// @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
+namespace lift_0070F8B0 {
+// Pointer (stored as u32 in .rdata) to the 8-byte source value.
+extern uint32_t mem_00925284;
+
+// Global 128-byte block, 32 dword slots (16 qword copies).
+extern uint32_t mem_00B604A0;
+extern uint32_t mem_00B604A4;
+extern uint32_t mem_00B604A8;
+extern uint32_t mem_00B604AC;
+extern uint32_t mem_00B604B0;
+extern uint32_t mem_00B604B4;
+extern uint32_t mem_00B604B8;
+extern uint32_t mem_00B604BC;
+extern uint32_t mem_00B604C0;
+extern uint32_t mem_00B604C4;
+extern uint32_t mem_00B604C8;
+extern uint32_t mem_00B604CC;
+extern uint32_t mem_00B604D0;
+extern uint32_t mem_00B604D4;
+extern uint32_t mem_00B604D8;
+extern uint32_t mem_00B604DC;
+extern uint32_t mem_00B604E0;
+extern uint32_t mem_00B604E4;
+extern uint32_t mem_00B604E8;
+extern uint32_t mem_00B604EC;
+extern uint32_t mem_00B604F0;
+extern uint32_t mem_00B604F4;
+extern uint32_t mem_00B604F8;
+extern uint32_t mem_00B604FC;
+extern uint32_t mem_00B60500;
+extern uint32_t mem_00B60504;
+extern uint32_t mem_00B60508;
+extern uint32_t mem_00B6050C;
+extern uint32_t mem_00B60510;
+extern uint32_t mem_00B60514;
+extern uint32_t mem_00B60518;
+extern uint32_t mem_00B6051C;
+
+// @name FillGlobalBlockFromPointedQword
+// @summary Reads the 8-byte value at the pointer stored in mem_00925284 and writes it into each of the 16 consecutive 8-byte slots starting at mem_00B5EF50.
+void fn_00755310(void) {
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+
+    // Each block re-reads the source pair, as the original does.
+    mem_00B604A0 = src[0]; mem_00B604A4 = src[1];
+    mem_00B604A8 = src[0]; mem_00B604AC = src[1];
+    mem_00B604B0 = src[0]; mem_00B604B4 = src[1];
+    mem_00B604B8 = src[0]; mem_00B604BC = src[1];
+    mem_00B604C0 = src[0]; mem_00B604C4 = src[1];
+    mem_00B604C8 = src[0]; mem_00B604CC = src[1];
+    mem_00B604D0 = src[0]; mem_00B604D4 = src[1];
+    mem_00B604D8 = src[0]; mem_00B604DC = src[1];
+    mem_00B604E0 = src[0]; mem_00B604E4 = src[1];
+    mem_00B604E8 = src[0]; mem_00B604EC = src[1];
+    mem_00B604F0 = src[0]; mem_00B604F4 = src[1];
+    mem_00B604F8 = src[0]; mem_00B604FC = src[1];
+    mem_00B60500 = src[0]; mem_00B60504 = src[1];
+    mem_00B60508 = src[0]; mem_00B6050C = src[1];
+    mem_00B60510 = src[0]; mem_00B60514 = src[1];
+    mem_00B60518 = src[0]; mem_00B6051C = src[1];
+}
+} // namespace lift_0070F8B0
+} // namespace lift_00755310

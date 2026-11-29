@@ -377,7 +377,7 @@ struct Unknown_Fields {
     // +0x8   void* field_0x08 (payload passed to recursive call)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 capacity  (evidence: 0x006B9A00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child  (evidence: 0x0041C710, 0x00441020, 0x0044B660, 0x0044B680, 0x0044B760, 0x0053A5E0, 0x005A2BD0, 0x00682DE0, 0x00687230) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    child08  (evidence: 0x007895F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    child08  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  childCountA  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child_b  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  chunkSize  (evidence: 0x007BFC90) // CONFLICT: multiple definitions at +0x8
@@ -658,7 +658,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t field_0x14 (vtable pointer 0x955BD4)  (evidence: 0x0053C910) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 castResult  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    castResult  (evidence: 0x004B4EE0, 0x004BB6C0, 0x00517600, 0x0060ACD0) // CONFLICT: multiple definitions at +0x14
-    // +0x14  void*                    child14  (evidence: 0x007895F0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    child14  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  count  (evidence: 0x006FC200, 0x007D4720) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    current  (evidence: 0x00543220) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    dynCastResult  (evidence: 0x00527310) // CONFLICT: multiple definitions at +0x14
@@ -1974,7 +1974,7 @@ struct Unknown_Fields {
     // +0x15C uint32_t field_0x15c (pointer; its +0xC dword is the shift count)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x15C
     // +0x15C int32_t                  field_0x15C  (evidence: 0x007648F0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15C  (evidence: 0x00434A00) // CONFLICT: multiple definitions at +0x15C
-    // +0x15C uint8_t                  field_0x15C  (evidence: 0x007C5D00) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  field_0x15C  (evidence: 0x007C5D00, 0x007C9BC0, 0x007C9C60) // CONFLICT: multiple definitions at +0x15C
     // +0x15C float                    field_0x15c  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15c  (evidence: 0x007642D0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C void*                    field_0x15c  (evidence: 0x005C3C00) // CONFLICT: multiple definitions at +0x15C
