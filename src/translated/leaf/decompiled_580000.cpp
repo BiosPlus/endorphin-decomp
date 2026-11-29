@@ -4146,3 +4146,55 @@ void sub_0058B190(void* self, float value)
     ext_0058A8A0(self, base + 0x12C);
 }
 } // namespace lift_0058B190
+
+// [0x00582100] sub_00582100 (211 bytes)
+namespace lift_00582100 {
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x004142E0: sub_004142E0 (302B)
+extern void ext_004142E0(void* this_ptr, void* arg1, void* arg2);
+// Known callee 0x0055AEA0: sub_0055AEA0 (121B)
+extern void ext_0055AEA0(void* this_ptr, void* arg1);
+// Known callee 0x0055B720: Unknown::ResetContainers (Destroys the string vector at +0x28 and the record vector at +0x18 (SEH cleanup frame omitted).)
+extern void ext_0055B720(void* this_ptr);
+// Known callee 0x0057BCD0: GetOnceInitString_0057BCD0 (Lazily initializes the static object at mem_00B3D718 on first call (guarded by bit 0 of mem_00B3D734) and returns its address.)
+extern void* ext_0057BCD0();
+// Known callee 0x00581F60: Unknown::findAndMaybeInsert_00581F60 (Range-search the object's [+4,+8) window for *key via sub_0057BE60; if the result is the end or *key < *result, call sub_00581B40 and return true, else false.)
+extern bool ext_00581F60(void* self, int32_t* key);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+extern uint32_t mem_009D1278;
+
+// @name Unknown::insertOrThrow_00582100
+// @class Unknown
+// @summary Inserts a key/value entry into the container; if already present and throw_if_exists is set, formats the key and throws an exception.
+
+bool __thiscall fn_00582100(void* this_ptr, int32_t* key_ptr, void* val, uint8_t throw_if_exists) {
+    struct Entry {
+        int32_t key;
+        uint8_t payload[0x40];
+    } entry;
+
+    entry.key = *key_ptr;
+    ext_0055AEA0(entry.payload, val);
+
+    bool inserted = ext_00581F60(this_ptr, &entry.key);
+    ext_0055B720(entry.payload);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (throw_if_exists != 0) {
+        uint8_t tmp_str[0x20];
+        uint8_t exc_obj[0x30];
+        void* key_str = ext_00404F00(tmp_str, *key_ptr);
+        void* prefix = ext_0057BCD0();
+        ext_004142E0(exc_obj, prefix, key_str);
+        ext_006A6DD2(exc_obj, &mem_009D1278);
+    }
+
+    return false;
+}
+} // namespace lift_00582100
