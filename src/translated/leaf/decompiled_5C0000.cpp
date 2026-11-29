@@ -2315,3 +2315,48 @@ void fn_005C2060(void* self, const char* a1) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_005C2060
+
+// [0x005C20E0] sub_005C20E0 (114 bytes)
+namespace lift_005C20E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B8240: getStaticSingleton_005B8240 (Lazily initializes and returns a pointer to the static singleton at 0x00B43CAC.)
+extern void* ext_005B8240();
+// MSVCP80 std::string IAT slots (thiscall).
+extern int mem_00924FE4;  // basic_string::basic_string(const char*)
+extern int mem_00924FF4;  // basic_string::~basic_string()
+
+namespace {
+
+inline void* iat_slot(const void* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+// Scope guard that runs the MSVCP80 std::string destructor on exit (also on unwind).
+struct StringDtorGuard {
+    uint8_t* bytes;
+    ~StringDtorGuard() {
+        using DtorFn = void(__thiscall*)(void* self);
+        reinterpret_cast<DtorFn>(iat_slot(&mem_00924FF4))(bytes);
+    }
+};
+
+} // namespace
+
+// @name Unknown::insertCStringUniqueWithThrow_005C20E0
+// @class Unknown
+// @summary Builds a temporary std::string from the C string argument, fetches the static singleton, and inserts the string into the sorted vector referenced by this+0x00 (unique; throws if it is already present).
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_005C20E0(void* self, const char* name) {
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    (void)&mem_00924FF4;  // dtor slot, invoked by StringDtorGuard
+
+    void* singleton = ext_005B8240();
+
+    alignas(4) uint8_t key[0x1C];
+    reinterpret_cast<CtorFn>(iat_slot(&mem_00924FE4))(key, name);
+    StringDtorGuard guard{key};
+
+    (void)ext_00475960(lift_field<void*>(self, 0x00), key, &singleton, true);
+}
+} // namespace lift_005C20E0
