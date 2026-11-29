@@ -2563,3 +2563,47 @@ void fn_00589390(void) {
     iat_fn<StrDtorFn>(mem_00924FF4)(keyStr);
 }
 } // namespace lift_00589390
+
+// [0x00589FF0] sub_00589FF0 (140 bytes)
+namespace lift_00589FF0 {
+// sub_00662610: builds a std::string in the caller-provided buffer from a C string (ecx = this, stack: buffer, const char*).
+extern void ext_00662610(void* self, void* buffer, const char* text);
+// sub_00474F00: thiscall on the string member at +0x18 with one buffer argument; returns the string object to assign into.
+extern void* ext_00474F00(void* self, void* buffer);
+// sub_00476360: thiscall on the string member at +0x08 with one buffer argument; returns a DWORD result.
+extern DWORD ext_00476360(void* self, void* buffer);
+// sub_00662610 is the only callee that receives a literal; the literal's address is 0x00A85D18.
+// MSVCP80 std::string::operator=(const char*) via the .rdata slot at 0x00924FD4 (slot value = function address).
+extern uint32_t mem_00924FD4;
+// MSVCP80 std::string::~string() via the .rdata slot at 0x00924FF4 (slot value = function address).
+extern uint32_t mem_00924FF4;
+
+using StringAssignFn = void* (*)(void* self, const char* text);
+using StringDtorFn = void (*)(void* self);
+
+// @name Unknown::buildStringAndStore_00589FF0
+// @class Unknown
+// @summary Builds a temporary std::string from a fixed literal, optionally assigns the string member at +0x18 from a2, stores the result of the +0x08 string helper into *out, and returns out.
+// @field Unknown +0x08 BYTE field_0x08
+// @field Unknown +0x18 BYTE field_0x18
+DWORD* fn_00589FF0(void* self, DWORD* out, const char* a2) {
+    // Temporary std::string (0x1C bytes on MSVC 2005 layout); SEH frame and unwind state are not reproduced.
+    alignas(8) unsigned char tmp[0x1C] = {};
+
+    ext_00662610(self, tmp, reinterpret_cast<const char*>(uintptr_t{0xA85D18}));
+
+    if (a2 != nullptr) {
+        void* target = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, tmp);
+        auto assign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+        assign(target, a2);
+    }
+
+    DWORD result = ext_00476360(static_cast<uint8_t*>(self) + 0x08, tmp);
+    *out = result;
+
+    auto destroy = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    destroy(tmp);
+
+    return out;
+}
+} // namespace lift_00589FF0
