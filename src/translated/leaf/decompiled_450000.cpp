@@ -2481,3 +2481,45 @@ void __thiscall fn_0045F550(void* self) {
     lift_field<uint32_t>(base, 0x08) = 0;
 }
 } // namespace lift_0045F550
+
+// [0x00455680] sub_00455680 (159 bytes)
+namespace lift_00455680 {
+// Known callee 0x0040FD00: sub_0040FD00 (Destructor tail-call: restores vtable mem_0092B9D4 and tail-calls base destructor thunk_MFC80_ord_587.)
+extern void ext_0040FD00(void* self);
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E(void* self, int32_t flags);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x006A6760: thunk_MFC80_ord_730 (IAT jump thunk forwarding to MFC80!ord_730.)
+extern void ext_006A6760(void* self, int32_t flags);
+// Imported MSVCP80 std::basic_string<char> dtor, called via IAT slot (thiscall).
+extern void (*mem_00924FF4)(void* self);
+
+// @name Unknown::initMembersAndDestroyStringAt13C_00455680
+// @class Unknown
+// @summary Sets the vtable to 0x936A9C, initialises the sub-objects at +0x164/+0x15C via thunk ord_1934, destroys the std::string at +0x13C, runs the destructor at +0xC8 and thunk ord_730 at +0x74, then finishes with thunk ord_605 on self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 void* member74
+// @field Unknown +0xC8 void* member_c8
+// @field Unknown +0x13C std::string str13C
+// @field Unknown +0x15C uint32_t member15C
+// @field Unknown +0x164 uint32_t member164
+void fn_00455680(void* self) {
+    // SEH frame setup/teardown (fs:[0] push/pop, state slots) is compiler boilerplate and omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x936A9Cu;
+
+    lift_field<uint32_t>(self, 0x164) = 0x92A23Cu;
+    ext_006A5FF2(lift_field<void*>(self, 0x164));
+
+    lift_field<uint32_t>(self, 0x15C) = 0x92A23Cu;
+    ext_006A5FF2(lift_field<void*>(self, 0x15C));
+
+    mem_00924FF4(lift_field<void*>(self, 0x13C));
+
+    ext_0040FD00(lift_field<void*>(self, 0xC8));
+
+    ext_006A6760(lift_field<void*>(self, 0x74), 0);
+
+    ext_006A5F6E(self, -1);
+}
+} // namespace lift_00455680
