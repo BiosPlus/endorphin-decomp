@@ -8,8 +8,9 @@
 // Recovered field layout for RecordWithArrays:
 namespace lifted_layout {
 struct RecordWithArrays_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x0055AEA0)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x0055AEA0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0055AEA0, 0x00581610)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0055AEA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t[0x38]            field_0x04  (evidence: 0x00581610) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0055AEA0)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x0055AEA0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0055AEA0)

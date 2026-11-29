@@ -4265,3 +4265,44 @@ void fn_005879A0(void* self, void* arg) {
     }
 }
 } // namespace lift_005879A0
+
+// [0x00581610] sub_00581610 (155 bytes)
+namespace lift_00581610 {
+// Known callee 0x0055AEA0: RecordWithArrays::copyConstruct (Copy-constructs a struct containing scalar fields, a RecordVector44 at +0x18, and an ArrayBlock at +0x28.)
+extern void* ext_0055AEA0(void* self, void* src);
+// Known callee 0x0055B720: Unknown::ResetContainers (Destroys the string vector at +0x28 and the record vector at +0x18 (SEH cleanup frame omitted).)
+extern void ext_0055B720(void* this_ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+
+// @name RecordWithArrays::copyConstructRange
+// @summary Copy-constructs 0x3C-byte records from [srcBegin, srcEnd) into dstBegin, returning one past the last constructed element; on exception destroys the already-constructed records and rethrows.
+// @field RecordWithArrays +0x00 uint32_t field_0x00
+// @field RecordWithArrays +0x04 uint8_t[0x38] field_0x04
+extern void* fn_00581610(void* srcBegin, void* srcEnd, void* dstBegin) {
+    const uintptr_t kStride = 0x3C;
+    uintptr_t src = reinterpret_cast<uintptr_t>(srcBegin);
+    const uintptr_t end = reinterpret_cast<uintptr_t>(srcEnd);
+    uintptr_t dst = reinterpret_cast<uintptr_t>(dstBegin);
+    const uintptr_t dstStart = dst;
+
+    try {
+        while (src != end) {
+            if (dst != 0) {
+                *reinterpret_cast<uint32_t*>(dst) = *reinterpret_cast<const uint32_t*>(src);
+                ext_0055AEA0(reinterpret_cast<void*>(dst + 4),
+                             reinterpret_cast<void*>(src + 4));
+            }
+            dst += kStride;
+            src += kStride;
+        }
+    } catch (...) {
+        for (uintptr_t p = dstStart; p != dst; p += kStride) {
+            ext_0055B720(reinterpret_cast<void*>(p + 4));
+        }
+        throw;
+    }
+
+    return reinterpret_cast<void*>(dst);
+}
+} // namespace lift_00581610
