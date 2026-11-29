@@ -5378,3 +5378,65 @@ void fn_0062DA20(void* argStr) {
         static_cast<unsigned char*>(argStr) + 0x04);
 }
 } // namespace lift_0062DA20
+
+// [0x0062DB20] sub_0062DB20 (244 bytes)
+namespace lift_0062DB20 {
+// Known callee 0x0043A910: sub_0043A910 (245B, not lifted yet). Vector-style insert taking (name, outStr, throwOnDuplicate).
+extern void ext_0043A910(void* self, const void* name, void* outStr, bool throwOnDuplicate);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow (Copies *name into a temporary std::string and inserts it into this's sorted unique string vector; returns true if inserted. If not inserted and throwOnDuplicate is set, builds an exception string from the global bool-string and throws it via CxxThrowException.)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* outStr, uint32_t flag);
+// Known callee 0x006790C0: sub_006790C0 (122B, not lifted yet). Thiscall on the value returned by ext_006798D0.
+extern void ext_006790C0(void* self);
+// Known callee 0x006798D0: sub_006798D0 (91B, not lifted yet). Two stack args; returns a pointer used as this for ext_006790C0.
+extern void* ext_006798D0(void* a, void* b);
+// MSVCP80 std::string import slots (IAT): operator empty(), operator=, ~basic_string.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameOrBoolStringChecked_0062DB20
+// @class Unknown
+// @summary Takes a std::string name by value (28 bytes). If it is empty it is replaced with a bool-string built by ext_0066AD10. Then, when flag is set, a temporary description is built and combined via ext_006798D0/ext_006790C0. Finally the name is inserted into the singleton's Container at +0x04 (throwing on duplicate) and into its sorted vector at +0x14, and both temporaries are destroyed.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+// SEH frame bookkeeping (fs:[0] push/pop and state slots) is omitted; it does not affect data flow.
+void fn_0062DB20(void* name, uint8_t flag) {
+    using EmptyFn = bool(__thiscall*)(void* obj);
+    using AssignFn = void*(__thiscall*)(void* obj, const void* rhs);
+    using DtorFn = void(__thiscall*)(void* obj);
+    const auto strEmpty = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    const auto strAssign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    const auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Bool-string result of ext_0066AD10 (std::string, 28 bytes).
+    alignas(8) uint8_t s0[0x1C] = {};
+    ext_0066AD10(s0, 0x00A989F8u);
+
+    // Fall back to the bool-string when the name is empty.
+    if (strEmpty(name)) {
+        strAssign(name, s0);
+    }
+
+    if (flag != 0) {
+        alignas(8) uint8_t s1[0x1C] = {};
+        void* r = ext_0060E820(s1);
+        ext_006790C0(ext_006798D0(r, s0));
+        strDtor(s1);
+    }
+
+    // Value slot passed by address; it holds the constant 0x0062D240.
+    uint32_t tagValue = 0x0062D240u;
+    auto* singleton = static_cast<uint8_t*>(ext_00610480());
+    ext_0062D010(singleton + 0x04, name, &tagValue, true);
+    ext_0043A910(singleton + 0x14, name, s0, true);
+
+    strDtor(s0);
+    strDtor(name);
+}
+} // namespace lift_0062DB20
