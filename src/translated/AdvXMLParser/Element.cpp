@@ -112,3 +112,102 @@ void* fn_0063EEF0(void* self, void* ret) {
     return ret;
 }
 } // namespace lift_0063EEF0
+
+// [0x00640FA0] AdvXMLParser::Element::vfunc_5 (304 bytes)
+namespace lift_00640FA0 {
+// Known callees from the original asm (direct calls, __thiscall lowered to plain C).
+extern void ext_00640CB0(void* ecx);            // IncrementAndFlushOnce(writer)
+extern void ext_00640930(void* self);           // decrement counter at +0x0C, set flag at +0x10
+extern void ext_00640EE0(void* self, void* arg); // NodeContainer::vfunc_5(this, writer): children
+extern void ext_00640CD0(void* self);           // flushOnceAndDecrementCount(writer)
+
+// IAT slots used by the original asm. Only the string-builder append operators and the
+// MSVCR80 invalid-parameter handler are referenced; they are reached through typed casts below.
+extern int mem_00924EC0;  // std::string::operator+=(char)
+extern int mem_00924ED0;  // std::string::operator+=(const char*)
+extern int mem_00924FD8;  // std::string::operator+=(const std::string&)
+extern int mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
+
+namespace {
+
+// MSVC 2005 std::string member operators, thiscall (self = std::string*).
+using AppendCharFn  = void* (*)(void* self, char c);
+using AppendCStrFn  = void* (*)(void* self, const char* s);
+using AppendStrFn   = void* (*)(void* self, const void* rhs);
+// Virtual slot 5 (vtable +0x14) on an attribute/child node: self = child, arg = writer.
+using NodeVfn5      = void (*)(void* self, void* writer);
+using InvalidParamFn = void (*)();
+
+}  // namespace
+
+// @name AdvXMLParser::Element::vfunc_5
+// @class AdvXMLParser::Element
+// @summary Serializes the element into the writer's std::string as "<name" + " "+attr.vfunc_5 per attribute, then "/>" when there are no children, or ">" + children + "</name>" otherwise.
+// @field AdvXMLParser::Element +0x04 std::string name
+// @field AdvXMLParser::Element +0x28 void** childrenBegin
+// @field AdvXMLParser::Element +0x2C void** childrenEnd
+// @field AdvXMLParser::Element +0x40 void** attrBegin
+// @field AdvXMLParser::Element +0x44 void** attrEnd
+void fn_00640FA0(void* self, void* writer) {
+    // Writer layout (accessed here, class not yet named):
+    //   writer+0x08  std::string* output buffer that every append targets
+    //   writer+0x11  uint8_t "last write pending" flag, cleared before each append
+
+    // Writer bookkeeping (counter/flush). Runs before any output is appended.
+    ext_00640CB0(writer);
+
+    void* name = static_cast<unsigned char*>(self) + 0x04;  // this+0x04 std::string
+
+    auto builder = [&]() -> void* { return lift_field<void*>(writer, 0x08); };
+    auto clear_flag = [&]() { lift_field<uint8_t>(writer, 0x11) = 0; };
+    auto append_char = [&](char c) {
+        clear_flag();
+        (*reinterpret_cast<AppendCharFn*>(&mem_00924EC0))(builder(), c);
+    };
+    auto append_cstr = [&](const char* s) {
+        clear_flag();
+        (*reinterpret_cast<AppendCStrFn*>(&mem_00924ED0))(builder(), s);
+    };
+    auto append_name = [&]() {
+        clear_flag();
+        (*reinterpret_cast<AppendStrFn*>(&mem_00924FD8))(builder(), name);
+    };
+
+    // Opening tag: "<" + name.
+    append_char('<');
+    append_name();
+
+    // Attributes: for each entry in [this+0x40, this+0x44): " " then entry->vfunc_5(writer).
+    void** cur = lift_field<void**>(self, 0x40);
+    void** attr_last = lift_field<void**>(self, 0x44);
+    if (!(cur <= attr_last)) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+    while (cur < lift_field<void**>(self, 0x44)) {
+        append_char(' ');
+        void* attr = *cur;
+        void** vtbl = *reinterpret_cast<void***>(attr);
+        auto vfn5 = reinterpret_cast<NodeVfn5>(vtbl[5]);
+        vfn5(attr, writer);
+        ++cur;
+    }
+
+    // Children: present when the child range at this+0x28 is non-null and non-empty.
+    void** child_begin = lift_field<void**>(self, 0x28);
+    void** child_end = lift_field<void**>(self, 0x2C);
+    if (child_begin == nullptr || child_end == child_begin) {
+        // No children: self-closing tag, then finish the writer's pending state.
+        append_cstr("/>");
+        ext_00640930(writer);
+        return;
+    }
+
+    // Children present: ">" + children + flush + "</" + name + ">".
+    append_char('>');
+    ext_00640EE0(self, writer);
+    ext_00640CD0(writer);
+    append_cstr("</");
+    append_name();
+    append_char('>');
+}
+} // namespace lift_00640FA0

@@ -10,8 +10,11 @@
 // Recovered field layout for AdvXMLParser::Element:
 namespace lifted_layout {
 struct AdvXMLParser_Element_Fields {
-    // +0x28  void**                   childrenBegin  (evidence: 0x0063EEF0)
-    // +0x2C  void**                   childrenEnd  (evidence: 0x0063EEF0)
+    // +0x4   std::string              name  (evidence: 0x00640FA0)
+    // +0x28  void**                   childrenBegin  (evidence: 0x0063EEF0, 0x00640FA0)
+    // +0x2C  void**                   childrenEnd  (evidence: 0x0063EEF0, 0x00640FA0)
+    // +0x40  void**                   attrBegin  (evidence: 0x00640FA0)
+    // +0x44  void**                   attrEnd  (evidence: 0x00640FA0)
     // +0x4C  uint8_t                  field_0x4C  (evidence: 0x0063EEF0)
 };
 } // namespace lifted_layout
