@@ -5164,3 +5164,72 @@ uint32_t* fn_0062B5F0(void* self, uint32_t* out, const char* str) {
     return out;
 }
 } // namespace lift_0062B5F0
+
+// [0x006209C0] sub_006209C0 (244 bytes)
+namespace lift_006209C0 {
+// Direct callees. Calling conventions are taken from the original asm:
+//   ext_0066AD10: cdecl (caller pops 8 bytes)
+//   ext_006202B0: cdecl (caller pops 4 bytes), returns its self argument
+//   ext_006798D0: callee pops its arguments, returns eax
+//   ext_006790C0: thiscall with ecx = result of ext_006798D0
+//   ext_00620860: returns the address of the global object at 0xB49E44
+//   ext_006204D0: thiscall (ecx = obj+4), callee pops 3 stack args
+//   ext_0043A910: thiscall (ecx = obj+0x14), callee pops 3 stack args
+extern void* ext_0066AD10(void* out, const void* arg);
+extern void* ext_006202B0(void* self);
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_00620860();
+extern bool ext_006204D0(void* self, const void* key, const uint32_t* value, uint8_t throw_on_dup);
+extern void ext_0043A910(void* self, void* key, void* out, uint8_t flag);
+
+// IAT slots for MSVCP80 std::string members used by this function.
+extern void* mem_00924FEC;  // basic_string::empty()
+extern void* mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern void* mem_00924FF4;  // basic_string::~basic_string()
+
+using StrEmptyFn  = bool (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StrDtorFn   = void (__thiscall*)(void* self);
+
+// @name RegisterTypeNameIntoStaticVectors_006209C0
+// @class Unknown (global object returned by initOnceAndGetB49E44; the function takes no receiver)
+// @summary Builds a name string from a fixed string literal, optionally derives a second name from the type_info of mem_00A97C60, and inserts both into the two sorted vectors of the global object at 0xB49E44 (value 0x006205B0 is the payload for the first insert).
+// @field Unknown +0x04 unsigned char field_0x04
+// @field Unknown +0x14 unsigned char field_0x14
+//
+// Notes:
+//   The original runs inside an MSVC SEH frame (fs:[0] save/restore, state bytes at
+//   frame+0x40/+0x44). That bookkeeping only matters for exception unwinding, so the
+//   normal path is kept and the SEH state is dropped.
+//   frame+0x00, +0x04, +0x1C, +0x48, +0x4C, +0x64 are stack slots whose contents are
+//   not written by this function on every path; the frame is zero-initialised here, so
+//   differential testing must confirm the empty()/operator= path matches the original.
+void fn_006209C0() {
+    alignas(8) unsigned char frame[0x70] = {};
+
+    ext_0066AD10(frame + 0x00, reinterpret_cast<const void*>(uintptr_t{0x00A97CCCu}));
+
+    if ((*reinterpret_cast<StrEmptyFn*>(&mem_00924FEC))(frame + 0x48)) {
+        (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(frame + 0x4c, frame + 0x00);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* name = ext_006202B0(frame + 0x1c);
+        void* result = ext_006798D0(name, frame + 0x00);
+        ext_006790C0(result);
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x1c);
+    }
+
+    unsigned char* obj = static_cast<unsigned char*>(ext_00620860());
+
+    lift_field<uint32_t>(frame, 0x68) = 0x006205B0u;
+    uint32_t* value = &lift_field<uint32_t>(frame, 0x68);
+    ext_006204D0(obj + 0x04, frame + 0x4c, value, 1);
+
+    ext_0043A910(obj + 0x14, frame + 0x4c, frame + 0x04, 1);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x04);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x4c);
+}
+} // namespace lift_006209C0
