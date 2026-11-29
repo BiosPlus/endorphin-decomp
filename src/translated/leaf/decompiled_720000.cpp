@@ -1728,3 +1728,61 @@ extern uint32_t __thiscall fn_00726B40(void* self, uint32_t key, uint32_t defaul
 }
 } // namespace lift_00726AA0
 } // namespace lift_00726B40
+
+// [0x0072DAD0] sub_0072DAD0 (162 bytes)
+namespace lift_0072DAD0 {
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+// Callee 0x00723920 (48B, no name recovered): returns bool in al; called with this = pending + 4.
+extern uint8_t __thiscall ext_00723920(void* self);
+// Known callee 0x00728D40: This-adjustor thunk (this += 0xEF0) that tail-calls sub_006E7460. Caller compares its eax result against 3.
+extern uint32_t __fastcall ext_00728D40(void* self);
+// Known callee 0x00728D50: This-adjustor thunk (this += 0xEF0) that tail-calls sub_00755000. Caller uses its eax result as the second forwarded argument.
+extern uint32_t __fastcall ext_00728D50(void* self);
+
+// @name Unknown::releasePendingSubobject_0072DAD0
+// @class Unknown
+// @summary Releases the pending subobject at +0xAC (virtual slot 0 with arg 1, then clears the pointer), first issuing an assignStringByIndex call on self+8 whose index depends on the subobject's state; returns true only when the subobject was ready and released directly.
+// @field Unknown +0xAC void* pending_subobject
+// Note: 0x72DAD0 is a thiscall with no stack args (ret 0). The subobject at pending+4 has a vtable whose slot 0 is called with stack arg 1 (virtual release).
+// Note: ext_00728D40 / ext_00728D50 are declared returning uint32_t because the caller reads eax from them; the thunks' recovered signatures are void.
+__thiscall bool fn_0072DAD0(void* self) {
+    auto at = [](void* base, ptrdiff_t off) {
+        return static_cast<void*>(static_cast<uint8_t*>(base) + off);
+    };
+    // Releases the subobject at +0xAC if non-null, then clears +0xAC.
+    auto release_pending = [&]() {
+        void* pending = lift_field<void*>(self, 0x00AC);
+        if (pending != nullptr) {
+            void* sub = at(pending, 0x04);
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            auto release_fn = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(vtbl[0]);
+            release_fn(sub, 1);
+        }
+        lift_field<void*>(self, 0x00AC) = nullptr;
+    };
+
+    void* pending = lift_field<void*>(self, 0x00AC);
+    if (pending == nullptr) {
+        ext_006E7440(at(self, 0x08), 3);
+        return false;
+    }
+
+    if (ext_00723920(at(pending, 0x04)) != 0) {
+        release_pending();
+        return true;
+    }
+
+    if (ext_00728D40(at(pending, 0x04)) == 3) {
+        ext_006E7440(at(self, 0x08), 3);
+    } else {
+        const uint32_t r = ext_00728D50(at(lift_field<void*>(self, 0x00AC), 0x04));
+        ext_006E7410(at(self, 0x08), 7, r);
+    }
+
+    release_pending();
+    return false;
+}
+} // namespace lift_0072DAD0
