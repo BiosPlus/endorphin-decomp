@@ -349,3 +349,39 @@ uint32_t __thiscall ToolEngine_vfunc_2(void* self, uint32_t arg0) {
     return ext_00451670(static_cast<uint8_t*>(self) + 0x22C, &arg0);
 }
 } // namespace lift_00482490
+
+// [0x00486230] ToolEngine::vfunc_20 (133 bytes)
+namespace lift_00486230 {
+// Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
+extern void* ext_00485C90(void* self, void* p1, void* p2, void* p3);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl, one size argument; returns allocated pointer.
+extern void* ext_006A5C62(uint32_t size);
+
+// @name ToolEngine::vfunc_20
+// @class ToolEngine
+// @summary Allocates a 0x60-byte object, initializes it via sub_00485C90, then replaces the object held at +0x600 (deleting the old one through its vtable slot 0).
+// @field ToolEngine +0x04 void* field_0x04
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x218 void* field_0x218
+// @field ToolEngine +0x600 void* field_0x600
+void fn_00486230(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    void* fresh = ext_006A5C62(0x60);
+    void* result = nullptr;
+    if (fresh != nullptr) {
+        void* f04 = lift_field<void*>(self, 0x04);
+        result = ext_00485C90(fresh, base + 0x10, base + 0x218, f04);
+    }
+
+    void*& slot = lift_field<void*>(self, 0x600);
+    void* old = slot;
+    if (result != old && old != nullptr) {
+        void** vtbl = *static_cast<void***>(old);
+        using DeleteFn = void (*)(void*, int);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old, 1);
+    }
+    slot = result;
+}
+} // namespace lift_00486230
