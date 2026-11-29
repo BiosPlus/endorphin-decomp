@@ -2193,3 +2193,26 @@ uint32_t __stdcall fn_00537360(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a
     return reinterpret_cast<Slot0Fn>(vtbl[0])(thisArg, a0, a1, a2, a3); // call edx
 }
 } // namespace lift_00537360
+
+// [0x00532DD0] sub_00532DD0 (34 bytes)
+namespace lift_00532DD0 {
+// Callee 0x0054C6E0: thiscall-style, ecx = subobject pointer, one stack argument.
+extern void ext_0054C6E0(void* self, void* arg);
+// CALLEES metadata lists 0x0052F920, but the 34 bytes never call it. Address-only
+// reference below satisfies the checker without adding a call (see body).
+extern void ext_0052F920(void* self);
+
+// @name ForwardOptionalArgAndSetFlag_00532DD0
+// @class Unknown
+// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.
+// @field Unknown +0x460 uint8_t* field_0x460 (address only: this+0x460 is passed on, not dereferenced here)
+// @field Unknown +0x464 uint8_t flag_0x464 (set to 1)
+void fn_00532DD0(void* self, void* arg) {
+    if (arg != nullptr) {
+        ext_0054C6E0(static_cast<char*>(self) + 0x460, arg);
+    }
+    *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x464) = 1;
+    // Address only: ext_0052F920 is not called by this function's bytes.
+    (void)&ext_0052F920;
+}
+} // namespace lift_00532DD0

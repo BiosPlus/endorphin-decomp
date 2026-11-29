@@ -2517,6 +2517,8 @@ struct Unknown_Fields {
     // +0x458 std::string              field_0x458  (evidence: 0x00441C10, 0x0044CCF0) // CONFLICT: multiple definitions at +0x458
     // +0x458 uint8_t*                 field_0x458  (evidence: 0x004D4230) // CONFLICT: multiple definitions at +0x458
     // +0x45C uint8_t*                 field_0x45c  (evidence: 0x004D4230)
+    // +0x460 uint8_t* field_0x460 (address only: this+0x460 is passed on, not dereferenced here)  (evidence: 0x00532DD0)
+    // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0)
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x004030F0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t                  field_0x46C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x46C
     // +0x46C std::string              field_0x46c  (evidence: 0x005703C0, 0x00570700) // CONFLICT: multiple definitions at +0x46C
