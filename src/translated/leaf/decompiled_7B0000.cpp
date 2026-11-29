@@ -3110,3 +3110,35 @@ void fn_007B2B10(void* self, uint32_t* out) {
     *out = result;
 }
 } // namespace lift_007B2B10
+
+// [0x007B2340]
+namespace lift_007B2340 {
+extern void* ext_006A5C62(uint32_t size);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_007B2090(void* self, void* arg, uint32_t flag);
+extern uint8_t __thiscall ext_007B2210(void* self, void* arg);
+
+// @name Unknown::addIfAbsent_007B2340
+// @class Unknown
+// @summary Searches the dynamic array at +0x8 for an element matching arg; if none matches, allocates a 0x50-byte object, initializes it with (arg, flag), and appends it.
+// @field Unknown +0x08 int32_t count
+// @field Unknown +0x18 void** items
+void __thiscall fn_007B2340(void* self, void* arg, uint32_t flag) {
+    int32_t* countPtr = reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(self) + 0x8);
+    int32_t count = *countPtr;
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = lift_field<void**>(self, 0x18);
+        if (ext_007B2210(items[i], arg) != 0) {
+            return;
+        }
+        count = *countPtr;
+    }
+
+    void* obj = ext_006A5C62(0x50);
+    void* elem = nullptr;
+    if (obj != nullptr) {
+        elem = ext_007B2090(obj, arg, flag);
+    }
+    ext_006D2170(countPtr, *countPtr, &elem);
+}
+} // namespace lift_007B2340
