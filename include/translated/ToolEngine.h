@@ -11,17 +11,19 @@
 namespace lifted_layout {
 struct ToolEngine_Fields {
     // +0x0   void*                    vptr  (evidence: 0x00480100, 0x00482480, 0x00535610, 0x00545B80, 0x005FF1C0)
-    // +0x4   void*                    field_0x04  (evidence: 0x00480F60, 0x00486230)
-    // +0x10  void*                    field_0x10  (evidence: 0x00480060, 0x00480E40, 0x00480EA0, 0x00480F60, 0x004812B0, 0x00486230)
+    // +0x4   void*                    field_0x04  (evidence: 0x00480F60, 0x00486230, 0x004866B0, 0x00486780)
+    // +0x10  void*                    field_0x10  (evidence: 0x00480060, 0x00480E40, 0x00480EA0, 0x00480F60, 0x004812B0, 0x00486230, 0x004866B0, 0x00486780)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x004809E0)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x004809E0)
     // +0x30  uint8_t                  field_0x30  (evidence: 0x004809E0)
     // +0x108 uint8_t                  field_0x108  (evidence: 0x00480F60)
-    // +0x218 void*                    field_0x218  (evidence: 0x00482420, 0x00486230)
+    // +0x218 void*                    field_0x218  (evidence: 0x00482420, 0x00486230, 0x004866B0, 0x00486780)
     // +0x22C uint8_t                  field_0x22C  (evidence: 0x00482490)
     // +0x36C uint8_t                  field_0x36C  (evidence: 0x00482420)
     // +0x3B0 void*                    field_0x3B0  (evidence: 0x004800E0, 0x00480160, 0x004801A0)
     // +0x3B4 void*                    delegate_0x3B4  (evidence: 0x00480590, 0x004805D0, 0x004805F0, 0x00480600, 0x00480610, 0x00480620, 0x00480630, 0x00480640, 0x00480650, 0x00480660, 0x00480670, 0x004806A0, 0x004806B0, 0x00480EA0, 0x00535610, 0x00545B80, 0x005FF1C0)
-    // +0x600 void*                    field_0x600  (evidence: 0x00486230, 0x004862C0)
+    // +0x600 void*                    field_0x600  (evidence: 0x00486230, 0x004862C0, 0x004866B0, 0x00486740, 0x00486780, 0x00486810)
+    // +0x604 void*                    field_0x604  (evidence: 0x00486780, 0x00486810)
+    // +0x608 void*                    field_0x608  (evidence: 0x004866B0, 0x00486740)
 };
 } // namespace lifted_layout
