@@ -3063,3 +3063,30 @@ void __thiscall sub_006CC8F0(void* self, int32_t index, float value)
     }
 }
 } // namespace lift_006CC8F0
+
+// [0x006C4BB0] sub_006C4BB0 (214 bytes)
+namespace lift_006C4BB0 {
+extern bool __stdcall ext_006C4C90(int64_t* a, int64_t* b);
+
+// @name clampInt64PairBounds
+// @summary If ext_006C4C90 accepts the bounds {INT64_MAX, 0x8000000000000001}, clamp *p down to the upper bound and *q up to the lower bound (signed 64-bit); otherwise leave both untouched.
+void __stdcall fn_006C4BB0(int64_t* p, int64_t* q) {
+    // Stack-resident bounds, passed by address to the helper (which may read or rewrite them).
+    int64_t hi = static_cast<int64_t>(0x7FFFFFFFFFFFFFFFULL);
+    int64_t lo = static_cast<int64_t>(0x8000000000000001ULL);
+
+    if (!ext_006C4C90(&hi, &lo)) {
+        return;
+    }
+
+    // *p = min(*p, hi)  (signed 64-bit)
+    if (*p > hi) {
+        *p = hi;
+    }
+
+    // *q = max(*q, lo)  (signed 64-bit)
+    if (*q < lo) {
+        *q = lo;
+    }
+}
+} // namespace lift_006C4BB0
