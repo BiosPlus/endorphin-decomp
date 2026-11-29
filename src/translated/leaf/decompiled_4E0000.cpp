@@ -3463,3 +3463,81 @@ void* fn_004ECA90(void* self, int32_t index, void* value) {
     return ext_0041CF50(element, value);
 }
 } // namespace lift_004ECA90
+
+// [0x004E3AB0]
+namespace lift_004E3AB0 {
+void ext_00490960(void* self, void* out, uint32_t first, uint32_t dest, uint32_t check, uint32_t last);
+void ext_004E1F50(void* self);
+void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void (*mem_00925134)();
+
+// @name clearSubobjectListsAndReset
+// @summary Drains subobject lists, erases three vector ranges, and zeroes fields at +0x30 and +0x34.
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 uint32_t field_0x08
+// @field Self +0x14 uint32_t field_0x14
+// @field Self +0x18 uint32_t field_0x18
+// @field Self +0x24 uint32_t field_0x24
+// @field Self +0x28 uint32_t field_0x28
+// @field Self +0x30 uint32_t field_0x30
+// @field Self +0x34 uint32_t field_0x34
+void fn_004E3AB0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* out[2];
+
+    ext_004E1F50(self);
+
+    uint32_t end0 = lift_field<uint32_t>(base, 0x08);
+    if (lift_field<uint32_t>(base, 0x04) > end0) {
+        mem_00925134();
+    }
+    uint32_t begin0 = lift_field<uint32_t>(base, 0x04);
+    if (begin0 > lift_field<uint32_t>(base, 0x08)) {
+        mem_00925134();
+    }
+    ext_00596660(
+        self,
+        out,
+        self,
+        reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin0)),
+        self,
+        reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end0)));
+
+    uint8_t* vec2 = base + 0x20;
+    uint32_t end2 = lift_field<uint32_t>(base, 0x28);
+    if (lift_field<uint32_t>(base, 0x24) > end2) {
+        mem_00925134();
+    }
+    uint32_t begin2 = lift_field<uint32_t>(vec2, 0x04);
+    if (begin2 > lift_field<uint32_t>(vec2, 0x08)) {
+        mem_00925134();
+    }
+    ext_00490960(
+        vec2,
+        out,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2)),
+        begin2,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2)),
+        end2);
+
+    uint8_t* vec1 = base + 0x10;
+    uint32_t end1 = lift_field<uint32_t>(base, 0x18);
+    if (lift_field<uint32_t>(base, 0x14) > end1) {
+        mem_00925134();
+    }
+    uint32_t begin1 = lift_field<uint32_t>(vec1, 0x04);
+    if (begin1 > lift_field<uint32_t>(vec1, 0x08)) {
+        mem_00925134();
+    }
+    ext_00490960(
+        vec1,
+        out,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)),
+        begin1,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)),
+        end1);
+
+    lift_field<uint32_t>(base, 0x30) = 0;
+    lift_field<uint32_t>(base, 0x34) = 0;
+}
+} // namespace lift_004E3AB0
