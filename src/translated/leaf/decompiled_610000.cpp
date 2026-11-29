@@ -3173,3 +3173,25 @@ void fn_0061D380(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_0061D380
+
+// [0x00610390] sub_00610390 (101 bytes)
+namespace lift_00610390 {
+extern void* ext_0060FF30();
+extern void ext_00610090(std::string arg, uint32_t flag);
+extern void ext_00610190(std::string arg, uint32_t flag);
+extern void ext_00610290(std::string arg, uint32_t flag);
+extern uint32_t mem_00A9F268;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00A9EDD8;
+extern uint32_t mem_00A9ED44;
+
+// @name registerTypeNames_00610390
+// @summary Initializes static object, then registers three type-name strings into the static registry.
+void fn_00610390() {
+    (void)mem_00924FE4; // std::string(const char*) ctor import slot
+    ext_0060FF30();
+    ext_00610090(std::string(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F268))), 0);
+    ext_00610190(std::string(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDD8))), 0);
+    ext_00610290(std::string(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED44))), 0);
+}
+} // namespace lift_00610390
