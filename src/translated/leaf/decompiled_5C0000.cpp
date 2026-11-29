@@ -3042,3 +3042,73 @@ void fn_005CD3D0(void* self, const char* name) {
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
 }
 } // namespace lift_005CD3D0
+
+// [0x005CE110] sub_005CE110 (244 bytes)
+namespace lift_005CE110 {
+// Callees (signatures from callee metadata / observed argument pushes).
+extern void* ext_0066AD10(void* out_str, const void* literal);
+extern void* ext_005C3390(void* out_str);
+extern void* ext_006798D0(void* arg1, void* arg2);
+extern void ext_006790C0(void* self);
+extern void* ext_005CDFB0();
+extern bool ext_005CDE20(void* self, const void* value, const void* codeArg, unsigned char throwIfDuplicate);
+extern void ext_0043A910(void* self, const void* value, void* out, unsigned char flag);
+
+// MSVCP80 std::string member imports (IAT slots). Slot contents are the function pointers.
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+namespace {
+template <typename Fn>
+inline Fn import_fn(const void* slot) {
+    return reinterpret_cast<Fn>(*static_cast<void* const*>(slot));
+}
+
+using StrEmptyFn  = bool (*)(void* self);
+using StrAssignFn = void* (*)(void* self, const void* rhs);
+using StrDtorFn   = void (*)(void* self);
+}  // namespace
+
+// @name registerStaticStringEntry_005CE110
+// @summary Builds a string from a literal via ext_0066AD10; if the copy is non-empty, formats it through the type-name helpers, then inserts it into the static singleton's sorted vector (+0x04) and calls ext_0043A910 on the singleton's +0x14 member.
+// @field Singleton_00B44578 +0x04 uint8_t field_0x04
+// @field Singleton_00B44578 +0x14 uint8_t field_0x14
+void fn_005CE110() {
+    // Local frame mirrors the original stack slots; MSVC std::string objects are 0x1C bytes.
+    alignas(8) uint8_t frame[0x70] = {};
+
+    // ext_0066AD10(&frame[0x00], literal 0x00A2FBE4)
+    ext_0066AD10(frame, reinterpret_cast<const void*>(0x00A2FBE4u));
+    lift_field<uint8_t>(frame, 0x40) = 1;  // unwind state: frame[0x00] live
+
+    // if (frame[0x48].empty()) frame[0x4C] = frame[0x00];
+    if (import_fn<StrEmptyFn>(&mem_00924FEC)(frame + 0x48)) {
+        import_fn<StrAssignFn>(&mem_00924FDC)(frame + 0x4C, frame);
+    }
+
+    // if (frame[0x64] != 0) { format via type-name helpers; release temp at frame[0x1C] }
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* name = ext_005C3390(frame + 0x1C);
+        lift_field<uint8_t>(frame, 0x40) = 2;
+        void* formatted = ext_006798D0(name, frame);
+        ext_006790C0(formatted);
+        lift_field<uint8_t>(frame, 0x40) = 1;
+        import_fn<StrDtorFn>(&mem_00924FF4)(frame + 0x1C);
+    }
+
+    // Insert frame[0x4C] into the singleton's sorted vector (+0x04).
+    void* singleton = ext_005CDFB0();
+    lift_field<uint32_t>(frame, 0x68) = 0x005CC920u;  // DWORD referenced by codeArg
+    ext_005CDE20(static_cast<uint8_t*>(singleton) + 0x04, frame + 0x4C, frame + 0x68, 1);
+
+    // Second helper on the singleton's +0x14 member, output into frame[0x04].
+    ext_0043A910(static_cast<uint8_t*>(singleton) + 0x14, frame + 0x4C, frame + 0x04, 1);
+
+    // Cleanup: frame[0x04] then frame[0x4C].
+    lift_field<uint8_t>(frame, 0x44) = 0;
+    import_fn<StrDtorFn>(&mem_00924FF4)(frame + 0x04);
+    lift_field<int32_t>(frame, 0x44) = -1;
+    import_fn<StrDtorFn>(&mem_00924FF4)(frame + 0x4C);
+}
+} // namespace lift_005CE110
