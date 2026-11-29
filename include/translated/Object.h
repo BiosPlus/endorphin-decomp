@@ -110,7 +110,8 @@ struct Object_Fields {
     // +0x44  float                    field_0x44  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint32_t                 field_0x44  (evidence: 0x007C2E50) // CONFLICT: multiple definitions at +0x44
     // +0x48  float                    field_0x48  (evidence: 0x00645E20)
-    // +0x4C  float                    field_0x4c  (evidence: 0x00645E20)
+    // +0x4C  float                    field_0x4c  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  std::string              field_0x4c  (evidence: 0x00574A30) // CONFLICT: multiple definitions at +0x4C
     // +0x50  float                    field_0x50  (evidence: 0x00645E20)
     // +0x54  float                    field_0x54  (evidence: 0x00645E20)
     // +0x58  float                    field_0x58  (evidence: 0x00645E20, 0x007D8470)

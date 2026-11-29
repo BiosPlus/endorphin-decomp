@@ -4583,3 +4583,87 @@ void* fn_005739A0(void* self, void* begin, DWORD count, DWORD p3) {
     return static_cast<uint8_t*>(begin) + static_cast<size_t>(count) * 0x30u;
 }
 } // namespace lift_005739A0
+
+// [0x00574A30]
+namespace lift_00574A30 {
+// @name sub_00574A30
+// @summary Updates an object's string property and +0x4c field from a looked-up item if its +0x24 name matches 0x928B5D.
+// @field Object +0x4c std::string field_0x4c
+
+
+extern uint8_t* __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+
+extern uint32_t mem_00924E48;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint8_t mem_00928B5D[];
+extern uint8_t mem_00B3D27C[];
+
+void __stdcall sub_00574A30(uint8_t* obj, uint8_t* registry) {
+    using GetNameFn = uint8_t* (__thiscall*)(uint8_t*);
+    using CompareFn = int (__thiscall*)(uint8_t*, const char*);
+    using CStrFn = const char* (__thiscall*)(uint8_t*);
+    using GetValFn = void (__thiscall*)(uint8_t*, uint8_t*);
+    using SetValFn = void (__thiscall*)(uint8_t*, uint8_t*);
+    using AssignStrFn = uint8_t* (__thiscall*)(uint8_t*, uint8_t*);
+    using DtorStrFn = void (__thiscall*)(uint8_t*);
+
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(obj);
+    uint8_t* name_str = reinterpret_cast<GetNameFn>(vtable[0x24 / 4])(obj);
+
+    if (reinterpret_cast<CompareFn>(mem_00924E48)(name_str, reinterpret_cast<const char*>(mem_00928B5D)) != 0) {
+        return;
+    }
+
+    const char* key = reinterpret_cast<CStrFn>(mem_00924FF0)(mem_00B3D27C);
+    uint8_t* item = ext_0063EFE0(registry, key);
+
+    uint8_t temp_str[28];
+    uint32_t* item_vtable = *reinterpret_cast<uint32_t**>(item);
+    reinterpret_cast<GetValFn>(item_vtable[0x8 / 4])(item, temp_str);
+
+    vtable = *reinterpret_cast<uint32_t**>(obj);
+    reinterpret_cast<SetValFn>(vtable[0x5c / 4])(obj, temp_str);
+
+    reinterpret_cast<AssignStrFn>(mem_00924FDC)(obj + 0x4c, temp_str);
+    reinterpret_cast<DtorStrFn>(mem_00924FF4)(temp_str);
+}
+} // namespace lift_00574A30
+
+// [0x0057E420]
+namespace lift_0057E420 {
+// @name uninitialized_copy_28B_vec3_strings
+// @summary Copy-constructs a range of 28-byte elements (3 floats + std::vector<std::string>) into uninitialized memory, tidying and rethrowing on exception.
+
+void* __thiscall ext_00402800(void* self, void* src);
+void __thiscall ext_004026E0(void* self);
+void ext_006A6DD2(void);
+
+void* fn_0057E420(void* first, void* last, void* dst) {
+    char* src = static_cast<char*>(first);
+    char* end = static_cast<char*>(last);
+    char* out = static_cast<char*>(dst);
+    char* orig_out = out;
+
+    try {
+        while (src != end) {
+            if (out != nullptr) {
+                *reinterpret_cast<float*>(out + 0x0) = *reinterpret_cast<float*>(src + 0x0);
+                *reinterpret_cast<float*>(out + 0x4) = *reinterpret_cast<float*>(src + 0x4);
+                *reinterpret_cast<float*>(out + 0x8) = *reinterpret_cast<float*>(src + 0x8);
+                ext_00402800(out + 0xc, src + 0xc);
+            }
+            out += 0x1c;
+            src += 0x1c;
+        }
+    } catch (...) {
+        for (char* p = orig_out; p != out; p += 0x1c) {
+            ext_004026E0(p + 0xc);
+        }
+        ext_006A6DD2();
+    }
+
+    return out;
+}
+} // namespace lift_0057E420
