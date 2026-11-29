@@ -3686,3 +3686,20 @@ void fn_0040EBF0(void* self, void* out, void* owner, void* arg3, uint32_t arg4) 
     lift_field<uint32_t>(out, 0x4) = result_ptr;
 }
 } // namespace lift_0040EBF0
+
+// [0x00402CE0] sub_00402CE0 (15 bytes)
+namespace lift_00402CE0 {
+// Known callee 0x004027B0: Container::assignRange (Loops over a range, validating the iterator against the end and calling the per-element handler.)
+extern void __fastcall ext_004027B0(void* self, void* edx, void* it, void* cur, void* itCheck, void* last);
+
+// @name Container::assignRangeFromTail
+// @class Container
+// @summary Reads the tail pointer stored at +0x04, dereferences it, and forwards both to Container::assignRange.
+// @field Container +0x04 void* field_0x04
+void fn_00402CE0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* last = *reinterpret_cast<void**>(base + 0x04);
+    void* cur = *static_cast<void**>(last);
+    ext_004027B0(self, cur, self, cur, self, last);
+}
+} // namespace lift_00402CE0
