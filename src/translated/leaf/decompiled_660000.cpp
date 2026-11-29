@@ -6539,3 +6539,27 @@ void __thiscall fn_00667D40(void* self, void* src) {
     lift_field<void*>(h, 0x08) = rightmost;
 }
 } // namespace lift_00667D40
+
+// [0x00668740] sub_00668740 (61 bytes)
+namespace lift_00668740 {
+// Known callee 0x00668000: sub_00668000 (Destructor-like cleanup: sets vptr/field at +0x1c, erases and frees the _Tree at +0x20, and destroys the std::string base at +0x00.)
+extern void ext_00668000(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl, one pointer arg, frees the node.)
+extern void ext_006A5C5C(void* p);
+
+// @name eraseTreeSubtree_00668740
+// @summary Recursively destroys a binary tree node subtree: recurses on the right child (+0x08), destroys the node payload at +0x0c, frees the node, and iterates down the left child (+0x00) until the nil sentinel (+0x39 != 0). The self pointer (ecx) is only forwarded to the recursive call.
+// @field TreeNode +0x00 void* field_0x00
+// @field TreeNode +0x08 void* field_0x08
+// @field TreeNode +0x39 uint8_t field_0x39
+void fn_00668740(void* self, void* node) {
+    void* cur = node;
+    while (lift_field<uint8_t>(cur, 0x39) == 0) {
+        fn_00668740(self, lift_field<void*>(cur, 0x08));
+        void* next = lift_field<void*>(cur, 0x00);
+        ext_00668000(static_cast<uint8_t*>(cur) + 0x0c);
+        ext_006A5C5C(cur);
+        cur = next;
+    }
+}
+} // namespace lift_00668740
