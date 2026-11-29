@@ -263,6 +263,7 @@ struct Unknown_Fields {
     // +0x4   uint8_t field_0x04 (sub-object, copy-constructed via ext_0051CD30)  (evidence: 0x0048CAE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (sub-object: sorted name vector, passed as this to ext_005886F0)  (evidence: 0x00589890) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* subObject (passed as this to ext_006B9D10)  (evidence: 0x006EA6D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t field_0x04 (sub-object; its address is passed to ext_006E7440)  (evidence: 0x006D6EF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string field_0x04 (destroyed via ext_00924FF4)  (evidence: 0x0063E0F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    f1  (evidence: 0x0066A4E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_04  (evidence: 0x00665BD0) // CONFLICT: multiple definitions at +0x4
@@ -1688,7 +1689,7 @@ struct Unknown_Fields {
     // +0xA8  uint8_t                  field_0xA8  (evidence: 0x006B6290, 0x006B6320) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  double                   field_0xa8  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  int32_t                  field_0xa8  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xA8
-    // +0xA8  uint32_t                 field_0xa8  (evidence: 0x0043DCF0) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  uint32_t                 field_0xa8  (evidence: 0x0043DCF0, 0x006D6EF0) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint8_t                  field_0xa8  (evidence: 0x006C83D0) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    field_0xa8  (evidence: 0x00544130, 0x006C8440, 0x007C2E50, 0x007C9480) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  flag  (evidence: 0x00441C10, 0x0044CEC0)
@@ -1702,7 +1703,7 @@ struct Unknown_Fields {
     // +0xAC  DWORD                    field_0xac  (evidence: 0x00772050, 0x00774A70) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  float                    field_0xac  (evidence: 0x00608350, 0x00611100) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  int32_t                  field_0xac  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  uint32_t                 field_0xac  (evidence: 0x005B6FC0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  uint32_t                 field_0xac  (evidence: 0x005B6FC0, 0x005B7040, 0x006D6EF0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t*                field_0xac  (evidence: 0x006BA780, 0x006BB0C0, 0x006BB150) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xac  (evidence: 0x0070EB40) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xac  (evidence: 0x005B6980, 0x005CE8D0, 0x007721B0) // CONFLICT: multiple definitions at +0xAC
@@ -1715,6 +1716,7 @@ struct Unknown_Fields {
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00)
     // +0xAE  uint8_t                  field_0xae  (evidence: 0x0074A300, 0x0074A670)
+    // +0xB0  uint8_t field_0xb0 (sub-object; its address is passed to ext_006B9960 and ext_00755020)  (evidence: 0x006D6EF0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  DWORD                    field_0xB0  (evidence: 0x006D59C0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint32_t                 field_0xB0  (evidence: 0x006EA740, 0x007554F0, 0x007C58E0, 0x007C8690, 0x007CAF70, 0x007CC5D0, 0x007D48A0, 0x007D8470, 0x007D8710, 0x007DADA0, 0x007DEC80) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8                    field_0xB0  (evidence: 0x00687230) // CONFLICT: multiple definitions at +0xB0

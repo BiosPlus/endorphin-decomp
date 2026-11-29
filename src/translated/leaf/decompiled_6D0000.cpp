@@ -5209,3 +5209,60 @@ void* __thiscall fn_006D3900(void* self, int32_t arg) {
     return found;
 }
 } // namespace lift_006D3900
+
+// [0x006D6EF0] sub_006D6EF0 (256 bytes)
+namespace lift_006D6EF0 {
+// Known callee 0x006B9960: sub_006B9960 (Auto-lifted identical-shape clone of 0x006B9D10 (Unknown::InitAndReturnSelf).)
+extern void* ext_006B9960(void* self);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (thiscall, one stack index arg)
+extern void* ext_006E7440(void* self, DWORD index);
+// Known callee 0x00755020: sub_00755020 (16B, thiscall, one stack arg)
+extern void ext_00755020(void* self, void* arg1);
+// Known callee 0x007554F0: Unknown::initWithTwoArgs_007554F0 (thiscall, one stack arg)
+extern void* ext_007554F0(void* self, DWORD arg1);
+// Known callee 0x007555B0: sub_007555B0 (121B, thiscall, no stack args)
+extern void ext_007555B0(void* self);
+// Known callee 0x007558D0: sub_007558D0 (1184B, thiscall, two stack args; returns BOOL in al)
+extern uint8_t ext_007558D0(void* self, DWORD arg1, DWORD arg2);
+
+// @name Unknown::initAndDispatch_006D6EF0
+// @class Unknown
+// @summary Builds a helper object from this+0xA8; if arg1 and arg2 are nonzero, stores arg1 in this+0xAC and runs the setup path, otherwise reports an error code through ext_006E7440 on this+4. Returns the setup result (al).
+// @field Unknown +0x04 uint8_t field_0x04 (sub-object; its address is passed to ext_006E7440)
+// @field Unknown +0xA8 uint32_t field_0xa8
+// @field Unknown +0xAC uint32_t field_0xac
+// @field Unknown +0xB0 uint8_t field_0xb0 (sub-object; its address is passed to ext_006B9960 and ext_00755020)
+uint8_t fn_006D6EF0(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
+    // Stack-local helper object (size not recovered); constructed from this+0xA8.
+    alignas(8) uint8_t tmp[0x20] = {};
+    ext_007554F0(tmp, lift_field<DWORD>(self, 0xa8));
+
+    if (arg1 == 0 || arg2 == 0) {
+        // arg1 == 0 -> error code 10; arg2 == 0 -> error code 4.
+        DWORD code = (arg1 == 0) ? 10u : 4u;
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, code);
+        ext_007555B0(tmp);
+        return 0;
+    }
+
+    lift_field<DWORD>(self, 0xac) = arg1;
+
+    alignas(8) uint8_t tmp2[0x20] = {};
+    uint8_t ok = ext_007558D0(tmp2, arg3, arg1);
+
+    void* sub = static_cast<uint8_t*>(self) + 0xB0;
+    ext_006B9960(sub);
+
+    alignas(8) uint8_t tmp3[0x20] = {};
+    ext_00755020(tmp3, sub);
+
+    lift_field<DWORD>(self, 0xac) = 0;
+
+    if (ok == 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, 5);
+    }
+
+    ext_007555B0(tmp);
+    return ok;
+}
+} // namespace lift_006D6EF0
