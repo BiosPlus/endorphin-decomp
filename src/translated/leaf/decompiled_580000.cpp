@@ -4306,3 +4306,43 @@ extern void* fn_00581610(void* srcBegin, void* srcEnd, void* dstBegin) {
     return reinterpret_cast<void*>(dst);
 }
 } // namespace lift_00581610
+
+// [0x005821E0]
+namespace lift_005821E0 {
+// @name Unknown::getOrInsertDefault_005821E0
+// @class Unknown
+// @summary Looks up a key in the container at +0xE4; if missing, lazily initializes a static default entry, inserts it, and returns the found value.
+// @field Unknown +0xE4 uint8_t[1] container_0xE4
+
+
+extern DWORD __thiscall ext_0057CDC0(void* self, DWORD key);
+extern DWORD __thiscall ext_0057CE30(void* self, void* arg);
+extern void* __thiscall ext_0057FD10(void* self);
+extern bool __thiscall ext_00582100(void* this_ptr, int32_t* key_ptr, void* val, uint8_t throw_if_exists);
+extern int __cdecl ext_006A6C87(void* fn);
+
+extern uint32_t mem_00B3D8C0;
+extern uint8_t mem_00B3D888[];
+extern uint8_t mem_0091CE20[];
+extern uint8_t mem_00925134[];
+extern uint8_t mem_00B40640[];
+
+DWORD __thiscall fn_005821E0(void* self, int32_t key) {
+    (void)mem_00925134;
+    (void)mem_00B40640;
+    void* container = reinterpret_cast<uint8_t*>(self) + 0xE4;
+    DWORD found = ext_0057CDC0(container, static_cast<DWORD>(reinterpret_cast<uintptr_t>(&key)));
+    if (found != 0) {
+        return found;
+    }
+
+    if ((mem_00B3D8C0 & 1u) == 0) {
+        mem_00B3D8C0 |= 1u;
+        ext_0057FD10(mem_00B3D888);
+        ext_006A6C87(mem_0091CE20);
+    }
+
+    ext_00582100(container, &key, mem_00B3D888, 1);
+    return ext_0057CE30(container, &key);
+}
+} // namespace lift_005821E0
