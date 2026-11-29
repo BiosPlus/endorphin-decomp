@@ -5461,3 +5461,21 @@ void fn_00665F60(void* self) {
     ext_00665CA0(self);
 }
 } // namespace lift_00665F60
+
+// [0x00662080] sub_00662080 (16 bytes)
+namespace lift_00662080 {
+// Known callee 0x00661F70 (sub_00661F70): thiscall, receives the same `this` and one int32 argument.
+extern void __thiscall ext_00661F70(void* self, int32_t value);
+
+// @name sub_00662080
+// @class <unknown>
+// @summary Reads the pointer at self+0x04, loads the int32 at that object's +0x130, and forwards it as the argument to ext_00661F70 using the original self as `this`.
+// @field <unknown> +0x04 void* field_0x04
+// @field <unknown> +0x130 int32_t field_0x130
+void __thiscall fn_00662080(void* self) {
+    uint8_t* const self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* const sub = *reinterpret_cast<uint8_t**>(self_bytes + 0x04);
+    const int32_t value = *reinterpret_cast<const int32_t*>(sub + 0x130);
+    ext_00661F70(self, value);
+}
+} // namespace lift_00662080
