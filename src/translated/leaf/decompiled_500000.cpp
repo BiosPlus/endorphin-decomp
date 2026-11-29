@@ -4996,3 +4996,105 @@ void fn_00502C60(void* self, const char* a1) {
     reinterpret_cast<void (*)(void*)>(mem_00924FF4)(str);
 }
 } // namespace lift_00502C60
+
+// [0x00508370] sub_00508370 (362 bytes)
+namespace lift_00508370 {
+// Known callee 0x00504990: Unknown::GetCountFromBeginEnd (Returns (end - begin) / 36 when begin (+0x04) is non-null, otherwise 0.)
+extern int32_t ext_00504990(const void* self);
+// Known callee 0x005053D0: reserveRecordArray_005053D0 (Clears three pointer slots, then if count is nonzero allocates count records of 0x68 bytes; returns true on success.)
+extern bool ext_005053D0(void* self, uint32_t count);
+// Known callee 0x00506740: sub_00506740 (cdecl, 3 stack args; returns a 32-bit address.)
+extern uint32_t ext_00506740(uint32_t first, uint32_t last, uint32_t out);
+// Known callee 0x00506CD0: sub_00506CD0 (Vector::clear clone; thiscall, no args.)
+extern void ext_00506CD0(void* self);
+// Known callee 0x00506D10: sub_00506D10 (DWORD_RangeCopy_thiscall clone; thiscall, 3 stack args; returns out-end address.)
+extern uint32_t ext_00506D10(void* self, uint32_t first, uint32_t last, uint32_t out);
+// Callee 0x00536290: sub_00536290 (38B, no metadata). Signature inferred from call sites: thiscall, 2 stack args (a, b).
+extern void ext_00536290(void* self, uint32_t a, uint32_t b);
+// IAT jump thunk 0x006A5C5C: thunk_MFC80_ord_764 (cdecl, one pointer arg; releases the record buffer.)
+extern void ext_006A5C5C(uint32_t p);
+
+static inline uint32_t lift_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* lift_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// Signed element count of a [begin, end) range of 0x68-byte records.
+static inline int32_t record_count(uint32_t begin, uint32_t end) {
+    return static_cast<int32_t>(end - begin) / 0x68;
+}
+
+// @name RecordVector104::assignFrom
+// @class RecordVector104
+// @summary Copy-assigns *this from src (0x68-byte records), reusing or reallocating storage as needed; returns this.
+// @field RecordVector104 +0x04 uint32_t begin
+// @field RecordVector104 +0x08 uint32_t end
+// @field RecordVector104 +0x0C uint32_t cap_end
+void* fn_00508370(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    if (lift_field<uint32_t>(src, 0x04) == 0) {
+        ext_00506CD0(self);
+        return self;
+    }
+    const int32_t src_count =
+        record_count(lift_field<uint32_t>(src, 0x04), lift_field<uint32_t>(src, 0x08));
+    if (src_count == 0) {
+        ext_00506CD0(self);
+        return self;
+    }
+
+    const uint32_t t_begin = lift_field<uint32_t>(self, 0x04);
+    const int32_t dst_count =
+        (t_begin != 0) ? record_count(t_begin, lift_field<uint32_t>(self, 0x08)) : 0;
+
+    if (src_count <= dst_count) {
+        // Assign over existing elements, then destroy the tail and fix up end.
+        const uint32_t r = ext_00506740(lift_field<uint32_t>(src, 0x04),
+                                        lift_field<uint32_t>(src, 0x08), t_begin);
+        ext_00536290(self, r, lift_field<uint32_t>(self, 0x08));
+
+        const uint32_t sb = lift_field<uint32_t>(src, 0x04);
+        const int32_t n = (sb == 0) ? 0 : record_count(sb, lift_field<uint32_t>(src, 0x08));
+        lift_field<uint32_t>(self, 0x08) =
+            lift_field<uint32_t>(self, 0x04) + static_cast<uint32_t>(n) * 0x68u;
+        return self;
+    }
+
+    const int32_t cap_count =
+        (t_begin != 0) ? record_count(t_begin, lift_field<uint32_t>(self, 0x0C)) : 0;
+
+    if (src_count <= cap_count) {
+        // Fits in capacity: copy the overlapping prefix, then append the rest.
+        const int32_t this_count = ext_00504990(self);
+        const uint32_t sb = lift_field<uint32_t>(src, 0x04);
+        const uint32_t mid = sb + static_cast<uint32_t>(this_count) * 0x68u;
+        ext_00506740(sb, mid, t_begin);
+
+        const uint32_t r = ext_00506D10(self, mid, lift_field<uint32_t>(src, 0x08),
+                                        lift_field<uint32_t>(self, 0x08));
+        lift_field<uint32_t>(self, 0x08) = r;
+        return self;
+    }
+
+    // Needs reallocation: destroy and free the old buffer, then reallocate.
+    if (t_begin != 0) {
+        ext_00536290(self, t_begin, lift_field<uint32_t>(self, 0x08));
+        ext_006A5C5C(lift_field<uint32_t>(self, 0x04));
+    }
+
+    const int32_t sc = ext_00504990(src);
+    if (ext_005053D0(self, static_cast<uint32_t>(sc))) {
+        const uint32_t out = lift_field<uint32_t>(self, 0x04);
+        const uint32_t r = ext_00506D10(self, lift_field<uint32_t>(src, 0x04),
+                                        lift_field<uint32_t>(src, 0x08), out);
+        lift_field<uint32_t>(self, 0x08) = r;
+    }
+    return self;
+}
+} // namespace lift_00508370
