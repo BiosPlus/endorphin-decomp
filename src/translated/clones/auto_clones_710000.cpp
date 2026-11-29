@@ -2687,3 +2687,27 @@ void fn_00717D60(void* self) {
     ext_0070CD30(self);
 }
 } // namespace lift_00717D60
+
+// [0x007152D0] sub_007152D0 (143 bytes)
+namespace lift_007152D0 {
+extern void __fastcall ext_00705450(void* self);
+extern void __fastcall ext_00711220(void* self);
+
+// @name fn_007152D0_destroy_subobjects
+// @summary Destroys five embedded subobjects (+0xE0, +0x168, +0x1F0, +0x290, +0x318) via ext_00711220 in reverse order of declaration, then runs base cleanup ext_00705450 on self.
+// @class Unknown
+// @field Unknown +0x0E0 uint8_t field_0xE0
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1F0 uint8_t field_0x1F0
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x318 uint8_t field_0x318
+extern void __fastcall fn_007152D0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00711220(base + 0x318);
+    ext_00711220(base + 0x290);
+    ext_00711220(base + 0x1F0);
+    ext_00711220(base + 0x168);
+    ext_00711220(base + 0xE0);
+    ext_00705450(self);
+}
+} // namespace lift_007152D0
