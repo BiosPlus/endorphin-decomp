@@ -3278,3 +3278,38 @@ void fn_005CD650(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924FF4, 0)))(str);
 }
 } // namespace lift_005CD650
+
+// [0x005CD780] sub_005CD780 (114 bytes)
+namespace lift_005CD780 {
+// Known callee 0x005C71C0: sub_005C71C0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C71C0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 std::string ctor(const char*) and dtor, reached through their IAT slots.
+using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
+using std_string_dtor_fn = void (__thiscall*)(void*);
+
+// @name Unknown::insertNamedStringUnique_005CD780
+// @class Unknown
+// @summary Fetches the static-init slot via ext_005C71C0, builds a temporary std::string from the C string argument, inserts it into the vector at this->[0] with flag true, then destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_005CD780(void* self, const char* name) {
+    // Static-init value, held in a local slot whose address is passed on.
+    void* init_slot = ext_005C71C0();
+
+    // Temporary std::string built from the caller-supplied C string.
+    uint8_t str_buf[0x20];
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        static_cast<void*>(str_buf), name);
+
+    // Target vector is the first dword of *this.
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, static_cast<const void*>(str_buf), static_cast<const void*>(&init_slot), true);
+
+    reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(
+        static_cast<void*>(str_buf));
+}
+} // namespace lift_005CD780
