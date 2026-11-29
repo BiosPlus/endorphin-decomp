@@ -4811,3 +4811,35 @@ void fn_005CDD70(void* self, const char* name) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_005CDD70
+
+// [0x005CDF00]
+namespace lift_005CDF00 {
+extern uint32_t mem_00B44574;
+extern uint32_t mem_00B44570;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+void __thiscall ext_0067A670(void* self);
+bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+// @name insertUniqueStringWithDefaultObj
+// @summary Initializes a static object if needed, constructs a std::string from the argument, and inserts it uniquely into the vector at +0x00.
+// @field Self +0x00 void* vec
+void __thiscall fn_005CDF00(void* self, const char* name) {
+    if ((mem_00B44574 & 0x1u) == 0) {
+        mem_00B44574 |= 0x1u;
+        ext_0067A670(&mem_00B44570);
+        mem_00B44570 = 0x00964ABCu;
+    }
+
+    uint8_t str_buf[28];
+    void* obj_ptr = &mem_00B44570;
+
+    using StringCtor = void(__thiscall*)(void*, const char*);
+    using StringDtor = void(__thiscall*)(void*);
+
+    reinterpret_cast<StringCtor>(mem_00924FE4)(str_buf, name);
+    ext_00475960(lift_field<void*>(self, 0x00), str_buf, &obj_ptr, true);
+    reinterpret_cast<StringDtor>(mem_00924FF4)(str_buf);
+}
+} // namespace lift_005CDF00
