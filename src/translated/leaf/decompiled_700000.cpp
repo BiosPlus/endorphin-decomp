@@ -4695,3 +4695,23 @@ void* fn_0070A030(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t
     return self;
 }
 } // namespace lift_0070A030
+
+// [0x0070FBF0]
+namespace lift_0070FBF0 {
+// Known callee 0x0070FB00: sub_0070FB00 (Auto-lifted identical-shape clone of 0x006EA030 (Unknown::initWithValue).)
+extern void* ext_0070FB00(void* self, uint32_t arg);
+
+// @name Unknown::initWithValueAndDefaults_0070FBF0
+// @class Unknown
+// @summary Calls the base initWithValue helper, then sets the vtable pointer and two default fields.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xE8 uint32_t field_0xE8
+// @field Unknown +0xEC float field_0xEC
+void* fn_0070FBF0(void* self, uint32_t arg) {
+    ext_0070FB00(self, arg);
+    lift_field<uint32_t>(self, 0xE8) = 0u;
+    lift_field<uint32_t>(self, 0x00) = 0x995CACu;
+    lift_field<float>(self, 0xEC) = std::bit_cast<float>(0x40490000u);
+    return self;
+}
+} // namespace lift_0070FBF0
