@@ -6916,3 +6916,31 @@ void fn_0066A770(void* self, uint32_t minCapacity) {
     lift_field<char*>(self, 0x00) = newBuf;
 }
 } // namespace lift_0066A770
+
+// [0x00662FB0]
+namespace lift_00662FB0 {
+extern void* (__thiscall* mem_00924FE0)(void* self, const void* other);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+struct MsvcString28 {
+    uint8_t data[28];
+};
+
+// @name sub_00662FB0
+// @summary Constructs an object with three std::string fields and a byte flag, then destroys the by-value string arguments.
+// @field Unknown +0x00 MsvcString28 field_0x00
+// @field Unknown +0x1C MsvcString28 field_0x1C
+// @field Unknown +0x38 MsvcString28 field_0x38
+// @field Unknown +0x54 uint8_t field_0x54
+void* __thiscall sub_00662FB0(void* self, MsvcString28 arg0, MsvcString28 arg1, MsvcString28 arg2, uint8_t arg3) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    mem_00924FE0(base + 0x00, &arg0);
+    mem_00924FE0(base + 0x1C, &arg1);
+    mem_00924FE0(base + 0x38, &arg2);
+    lift_field<uint8_t>(self, 0x54) = arg3;
+    mem_00924FF4(&arg0);
+    mem_00924FF4(&arg1);
+    mem_00924FF4(&arg2);
+    return self;
+}
+} // namespace lift_00662FB0
