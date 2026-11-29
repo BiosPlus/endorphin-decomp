@@ -2916,3 +2916,29 @@ extern void fn_0063F3B0(void* self) {
     ext_0063E0F0(self);
 }
 } // namespace lift_0063F3B0
+
+// [0x0063F750] sub_0063F750 (91 bytes)
+namespace lift_0063F750 {
+// Known callee 0x0063F3B0: PtrVectorOwner::~PtrVectorOwner (Derived destructor: deletes each pointer in the owned vector at +0x28..+0x2c, frees the buffer, zeroes the vector, then runs the base destructor.)
+extern void ext_0063F3B0(void* self);
+// IAT slot for MSVCP80 std::basic_string<char>::~basic_string (thiscall).
+extern int mem_00924FF4;
+
+// @name Unknown::destroyStringsThenBase_0063F750
+// @class Unknown
+// @summary Destroys two std::string members (+0x58, then +0x3c) and then runs the base-class destructor ext_0063F3B0.
+// @field Unknown +0x3c std::string field_0x3c
+// @field Unknown +0x58 std::string field_0x58
+void fn_0063F750(void* self) {
+    using StringDtor = void (__thiscall*)(void*);
+    auto* bytes = static_cast<unsigned char*>(self);
+
+    // Read the IAT slot contents exactly as `call dword ptr [0x924ff4]` does.
+    const uint32_t slot = *reinterpret_cast<const uint32_t*>(&mem_00924FF4);
+    auto string_dtor = reinterpret_cast<StringDtor>(static_cast<uintptr_t>(slot));
+
+    string_dtor(bytes + 0x58);   // ~basic_string() on field +0x58
+    string_dtor(bytes + 0x3c);   // ~basic_string() on field +0x3c
+    ext_0063F3B0(self);          // base destructor (PtrVectorOwner)
+}
+} // namespace lift_0063F750
