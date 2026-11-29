@@ -6835,3 +6835,17 @@ int32_t Acclaim2MotionIO_vfunc_57(void* self) {
     return empty ? 2 : 3;
 }
 } // namespace lift_00582BA0
+
+// [0x005356F0] OglRenderer::vfunc_115 (9 bytes)
+namespace lift_005356F0 {
+extern void ext_00534F30(void* self);
+
+// @name OglRenderer::vfunc_115
+// @class OglRenderer
+// @summary Clears the byte flag at this+0x37, then tail-calls sub_00534F30 with the same this.
+// @field OglRenderer +0x37 uint8_t field_0x37
+void fn_005356F0(void* self) {
+    lift_field<uint8_t>(self, 0x37) = 0;
+    ext_00534F30(self);
+}
+} // namespace lift_005356F0
