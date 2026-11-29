@@ -2734,3 +2734,56 @@ void fn_0051DC40(void* self) {
     ext_0051DB40(str_tmp);
 }
 } // namespace lift_0051DC40
+
+// [0x00514F70] sub_00514F70 (165 bytes)
+namespace lift_00514F70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(uint32_t self, uint32_t value);
+// MSVCP80 std::basic_string<char> ctor (from c-string) and dtor import slots.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+inline uint32_t lift_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Absolute-address access to an image global (VA `va`).
+template <typename T>
+inline T& lift_abs(uint32_t va) {
+    return *reinterpret_cast<T*>(static_cast<uintptr_t>(va));
+}
+} // namespace
+
+// @name insertStaticStringUnique_00514F70
+// @class Unknown
+// @summary On first use, initializes the static object at 0xAEBE24 (guard bit 0 of 0xAEBE28); then builds a std::string from a1 and inserts it into the sorted vector at self->[0] with the static object as second argument and a3 = true, and destroys the temporary.
+// @field Unknown +0x00 uint32_t vectorPtr
+void fn_00514F70(void* self, const char* a1) {
+    using str_ctor_fn = void(__thiscall*)(uint32_t, const char*);
+    using str_dtor_fn = void(__thiscall*)(uint32_t);
+
+    const uint32_t kGuardVa = 0x00AEBE28;
+    const uint32_t kStaticVa = 0x00AEBE24;
+
+    // One-time initialization of the static object guarded by bit 0.
+    if ((lift_abs<uint8_t>(kGuardVa) & 1) == 0) {
+        lift_abs<uint8_t>(kGuardVa) |= 1;
+        // Stored value is overwritten immediately below, so only the call's side effect matters.
+        ext_0067A670(kStaticVa, 0);
+        lift_abs<uint32_t>(kStaticVa) = 0x009513CC;
+    }
+
+    // Temporary std::string (MSVCP80 layout) constructed from a1.
+    uint8_t str_buf[0x1C];
+    uint32_t str_ptr = lift_addr(str_buf);
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, a1);
+
+    uint32_t vec = *reinterpret_cast<uint32_t*>(self);
+    ext_00475960(vec, str_ptr, kStaticVa, 1);
+
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
+}
+} // namespace lift_00514F70
