@@ -5370,3 +5370,43 @@ int32_t fn_006D2B30(void* self, int32_t start, const void* value) {
     return -1;
 }
 } // namespace lift_006D2B30
+
+// [0x006D2630] sub_006D2630 (160 bytes)
+namespace lift_006D2630 {
+// Known callee 0x006D23B0: Fill8DwordsReturnSelf (Copies eight 32-bit stack arguments into the buffer at the hidden pointer and returns that pointer.)
+uint32_t* ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+// Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
+void* ext_006D2390(void* self, uint32_t arg1);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+void ext_006D80A0();
+
+// @name Vec4d::componentwiseDifference
+// @class Vec4d
+// @summary Computes the componentwise difference self - other of two 4-double vectors, passes the 32-byte result to ext_006D23B0/ext_006D2390, calls ext_006D80A0, and returns out.
+// @field Vec4d +0x00 double field_0x00
+// @field Vec4d +0x08 double field_0x08
+// @field Vec4d +0x10 double field_0x10
+// @field Vec4d +0x18 double field_0x18
+void* fn_006D2630(void* self, void* out, const void* other) {
+    const double d0 = lift_field<double>(self, 0x00) - lift_field<double>(other, 0x00);
+    const double d1 = lift_field<double>(self, 0x08) - lift_field<double>(other, 0x08);
+    const double d2 = lift_field<double>(self, 0x10) - lift_field<double>(other, 0x10);
+    const double d3 = lift_field<double>(self, 0x18) - lift_field<double>(other, 0x18);
+
+    const uint64_t b0 = std::bit_cast<uint64_t>(d0);
+    const uint64_t b1 = std::bit_cast<uint64_t>(d1);
+    const uint64_t b2 = std::bit_cast<uint64_t>(d2);
+    const uint64_t b3 = std::bit_cast<uint64_t>(d3);
+
+    alignas(8) uint32_t buf[8] = {};
+    uint32_t* filled = ext_006D23B0(buf,
+        static_cast<uint32_t>(b0), static_cast<uint32_t>(b0 >> 32),
+        static_cast<uint32_t>(b1), static_cast<uint32_t>(b1 >> 32),
+        static_cast<uint32_t>(b2), static_cast<uint32_t>(b2 >> 32),
+        static_cast<uint32_t>(b3), static_cast<uint32_t>(b3 >> 32));
+
+    ext_006D2390(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(filled)));
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_006D2630
