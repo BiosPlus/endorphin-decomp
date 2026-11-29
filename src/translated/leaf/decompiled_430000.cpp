@@ -6986,3 +6986,21 @@ void __thiscall fn_00438F30(void* self, uint32_t a1_unused, uint8_t* where, uint
     ext_0046FAD0(tmp);
 }
 } // namespace lift_00438F30
+
+// [0x00436740] sub_00436740 (25 bytes)
+namespace lift_00436740 {
+extern unsigned char ext_0042FED0(void* self);
+extern void ext_00435920(void* self);
+// Known callee 0x00435380: resetChildAndSyncDefaultFlags (Releases child at +0x100 if active, then ensures global bit flags 0, 1, 5 are set and 2, 4, 12 are cleared, forwarding updates to self.)
+extern void ext_00435380(void* self);
+
+// @name Dispatch_00436740
+// @summary Calls the predicate at 0x42FED0 on self; tail-calls 0x435380 if it returns nonzero, otherwise tail-calls 0x435920.
+void fn_00436740(void* self) {
+    if (ext_0042FED0(self) != 0) {
+        ext_00435380(self);
+        return;
+    }
+    ext_00435920(self);
+}
+} // namespace lift_00436740
