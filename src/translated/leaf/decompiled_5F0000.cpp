@@ -3257,3 +3257,42 @@ void fn_005F26C0(void) {
     mem_00924FF4(copy);
 }
 } // namespace lift_005F26C0
+
+// [0x005F4BF0]
+namespace lift_005F4BF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005F3730: sub_005F3730 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005F3730();
+// MSVCP80 IAT slots: basic_string(const char*) ctor and ~basic_string() dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005F4BF0
+// @class Unknown
+// @summary Runs the one-time static initialiser, then inserts a temporary std::string built from the argument into the sorted vector held at self+0 (no-throw on duplicate; the temporary is destroyed afterwards).
+// @field Unknown +0x00 void* field_0x00
+void fn_005F4BF0(void* self, const char* name) {
+    using StringCtorFn = void (*)(void* self, const char* s);
+    using StringDtorFn = void (*)(void* self);
+
+    const auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    const auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Static-initialiser result is passed to the insert call as its a2 argument.
+    void* initResult = ext_005F3730();
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    ctor(tmp, name);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    try {
+        ext_00475960(vec, tmp, &initResult, true);
+    } catch (...) {
+        dtor(tmp);
+        throw;
+    }
+    dtor(tmp);
+}
+} // namespace lift_005F4BF0
