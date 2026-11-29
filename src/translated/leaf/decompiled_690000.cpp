@@ -2114,3 +2114,47 @@ extern void* __cdecl fn_0069E6C0(const void* first, const void* last, void* dest
     return dst;
 }
 } // namespace lift_0069E6C0
+
+// [0x0069EC30] sub_0069EC30 (161 bytes)
+namespace lift_0069EC30 {
+// Known callee 0x0069E750: UninitializedFillN_0x50 (Copy-constructs count 0x50-byte elements at dest from src (uninitialized_fill_n); on exception destroys constructed elements and rethrows.)
+// Called with six stack arguments in the original code: (end, 1, value, self, value, 0).
+extern void ext_0069E750(void* dest, uint32_t count, const void* src, void* self, const void* src2, uint32_t flag);
+// Called as sub_0069EB70(self, &value_slot, end, value) (reallocate-and-insert slow path).
+extern void ext_0069EB70(void* self, const void** value_slot, void* end, const void* value);
+// _invalid_parameter_noinfo IAT slot; referenced only for its address (metadata), never dereferenced here.
+extern int mem_00925134;
+
+// @name Array0x50::PushBackCopy
+// @class Array0x50
+// @summary Appends a copy of a 0x50-byte element at the end of a vector-like container, reallocating when begin/end/capacity are exhausted.
+// @field Array0x50 +0x04 uint8_t* begin
+// @field Array0x50 +0x08 uint8_t* end
+// @field Array0x50 +0x0C uint8_t* end_of_storage
+void fn_0069EC30(void* self, const void* value) {
+    constexpr ptrdiff_t kElemSize = 0x50;
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x4);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x8);
+    uint8_t* cap_end = lift_field<uint8_t*>(self, 0xC);
+
+    if (begin != nullptr) {
+        ptrdiff_t size = (end - begin) / kElemSize;
+        ptrdiff_t capacity = (cap_end - begin) / kElemSize;
+        if (size < capacity) {
+            // Fast path: construct the new element in place at end, then bump end.
+            ext_0069E750(end, 1, value, self, value, 0);
+            lift_field<uint8_t*>(self, 0x8) = end + kElemSize;
+            return;
+        }
+    }
+
+    // Slow path.
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        // Original calls _invalid_parameter_noinfo here (CRT diagnostic, returns in release).
+        (void)&mem_00925134;
+    }
+    const void* value_slot = value;
+    ext_0069EB70(self, &value_slot, end, value);
+}
+} // namespace lift_0069EC30
