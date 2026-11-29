@@ -10,9 +10,16 @@
 // Recovered field layout for EvolveEngine:
 namespace lifted_layout {
 struct EvolveEngine_Fields {
-    // +0x4   uint8_t                  field_0x04  (evidence: 0x0067AF30)
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x005032D0, 0x0067AF30)
     // +0x8   uint8_t                  field_0x08  (evidence: 0x0067AF30)
     // +0xC   void*                    field_0x0c  (evidence: 0x0067AF30)
+    // +0x14  void*                    field_0x14  (evidence: 0x005032D0)
+    // +0x18  void*                    field_0x18  (evidence: 0x005032D0)
+    // +0x1C  void*                    field_0x1c  (evidence: 0x005032D0)
+    // +0x44  uint8_t                  field_0x44  (evidence: 0x005032D0)
+    // +0x48  void*                    field_0x48  (evidence: 0x005032D0)
+    // +0x58  int32_t                  field_0x58  (evidence: 0x005032D0)
     // +0x68  uint8_t field_0x158 (sub-object; only its address is field_0x68  (evidence: 0x005013A0)
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x005032D0)
 };
 } // namespace lifted_layout
