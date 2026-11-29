@@ -2448,3 +2448,129 @@ void* __thiscall fn_005651B0(void* this_ptr, void* arg1, void* arg2) {
     return obj;
 }
 } // namespace lift_005651B0
+
+// [0x005661E0] sub_005661E0 (415 bytes)
+namespace lift_005661E0 {
+// @name sub_005661E0
+// @summary Auto-lifted identical-shape clone of 0x00566580 (Unknown::flushRangeAndDispatchNodes).
+namespace lift_00566580 {
+// Known callee 0x00566380: sub_00566380 (Auto-lifted identical-shape clone of 0x005AAD10 (ObjectWithChild::SetValueFromStringKey).)
+extern void ext_00565E70(void* self, const void* key);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern uint32_t ext_00594000();
+// Known callee 0x00661E80: Unknown::advanceCursorAndDispatch (returns false when the cursor range is exhausted.)
+extern bool ext_00661E80(void* self);
+// Known callee 0x00661F70: sub_00661F70 (thiscall on ecx, one stack argument).
+extern void ext_00661F70(void* self, uint32_t arg);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+
+// @name Unknown::flushRangeAndDispatchNodes
+// @class Unknown
+// @summary Gated on byte +0x46C: walks the range at the global object's +0x26C (or the +0x414/+0x1B8/+0x1B9 keys) dispatching each node through ext_00566380, then loops over the +0x420 cursor via ext_00661E80 until the +0x170 index is reached.
+// @field Unknown +0x16C uint32_t field_0x16C
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x1B8 uint8_t field_0x1B8
+// @field Unknown +0x1B9 uint8_t field_0x1B9
+// @field Unknown +0x1BA uint8_t field_0x1BA
+// @field Unknown +0x414 uint32_t field_0x414
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x424 uint32_t field_0x424
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x470 uint32_t field_0x470
+void fn_005661E0(void* self) {
+    // Cursor pair kept in the stack frame and passed to ext_00673C20.
+    struct Cursor {
+        uint32_t hdr;
+        uint32_t node;
+    };
+
+    auto invalid_parameter = [] {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    auto addr = [](uint32_t v) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+    auto rd = [&](uint32_t base, ptrdiff_t off) -> uint32_t& {
+        return lift_field<uint32_t>(addr(base), off);
+    };
+
+    if (lift_field<uint8_t>(self, 0x46C) == 0) {
+        return;
+    }
+
+    // Global object g: vector at g+0x238 with begin at +0x23C and end at +0x240.
+    uint32_t g = ext_00594000();
+    uint32_t begin = rd(g, 0x23C);
+    if (begin == 0 || (static_cast<int32_t>(rd(g, 0x240) - begin) >> 2) == 0) {
+        invalid_parameter();
+    }
+    uint32_t key0 = rd(begin, 0) + 0x160;
+
+    ext_00661F70(addr(lift_field<uint32_t>(self, 0x420)), lift_field<uint32_t>(self, 0x16C) + 1);
+    lift_field<uint32_t>(self, 0x470) = 0;
+
+    for (;;) {
+        // Virtual call slot 0 on the object at self+0x424.
+        uint32_t vobj = lift_field<uint32_t>(self, 0x424);
+        if (vobj != 0) {
+            uint32_t vtbl = rd(vobj, 0);
+            uint32_t fn = rd(vtbl, 0);
+            reinterpret_cast<void (*)(void*)>(addr(fn))(addr(vobj));
+        }
+
+        if (lift_field<uint8_t>(self, 0x1BA) != 0) {
+            uint32_t g2 = ext_00594000();
+            uint32_t obj = rd(g2, 0x26C);
+            Cursor cur{obj + 0x18, rd(rd(obj, 0x1C), 0)};
+            for (;;) {
+                if (cur.hdr == 0 || cur.hdr != obj + 0x18) {
+                    invalid_parameter();
+                }
+                uint32_t sentinel = rd(obj, 0x1C);
+                if (cur.node == sentinel) {
+                    break;
+                }
+                if (cur.hdr == 0) {
+                    invalid_parameter();
+                }
+                if (cur.node == rd(cur.hdr, 4)) {
+                    invalid_parameter();
+                }
+                ext_00565E70(self, addr(rd(cur.node, 0x28) + 0x160));
+                ext_00673C20(&cur);
+            }
+            ext_00565E70(self, addr(key0));
+        } else {
+            if (lift_field<uint8_t>(self, 0x1B8) != 0) {
+                ext_00565E70(self, addr(lift_field<uint32_t>(self, 0x414) + 0x160));
+            }
+            if (lift_field<uint8_t>(self, 0x1B9) != 0) {
+                ext_00565E70(self, addr(key0));
+            }
+        }
+
+        uint32_t r = lift_field<uint32_t>(self, 0x420);
+        lift_field<uint32_t>(self, 0x470) += 1;
+        uint32_t q = r + 8;
+        if (rd(q, 0) == 0) {
+            invalid_parameter();
+        }
+        uint32_t x = rd(q, 0);
+        if (rd(q, 4) == rd(x, 4)) {
+            invalid_parameter();
+        }
+        uint32_t limit = lift_field<uint32_t>(self, 0x170) + 1;
+        uint32_t y = rd(q, 4);
+        if (static_cast<int32_t>(rd(y, 8)) >= static_cast<int32_t>(limit)) {
+            return;
+        }
+        if (!ext_00661E80(addr(lift_field<uint32_t>(self, 0x420)))) {
+            return;
+        }
+    }
+}
+} // namespace lift_00566580
+} // namespace lift_005661E0

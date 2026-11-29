@@ -338,3 +338,31 @@ extern void fn_00757590(void* self, void* obj) {
     ext_007283B0(section());
 }
 } // namespace lift_00757590
+
+// [0x0075B310] sub_0075B310 (64 bytes)
+namespace lift_0075B310 {
+// @name sub_0075B310
+// @summary Auto-lifted identical-shape clone of 0x00738C70 (Class_0073xxxx::InitSubsystems).
+namespace lift_00738C70 {
+// Thiscall callees: `self` goes in ECX, `arg` is pushed on the stack (callee cleans up, ret 4).
+extern void __thiscall ext_0075B350(void* self, void* arg);
+extern void __thiscall ext_0075B3A0(void* self, void* arg);
+extern void __thiscall ext_0075D230(void* self, void* arg);
+extern void __thiscall ext_0075D2E0(void* self, void* arg);
+extern void __thiscall ext_00777FC0(void* self, void* arg);
+
+// @name Class_0073xxxx::InitSubsystems
+// @class Class_0073xxxx
+// @summary Forwards one stack argument to five sibling initialization routines on the same object, then returns TRUE.
+// @field Class_0073xxxx +0x00 void* self (implicit this; no fields accessed directly)
+bool __thiscall fn_0075B310(void* self, void* arg)
+{
+    ext_0075B350(self, arg);
+    ext_0075B3A0(self, arg);
+    ext_0075D230(self, arg);
+    ext_0075D2E0(self, arg);
+    ext_00777FC0(self, arg);
+    return true;
+}
+} // namespace lift_00738C70
+} // namespace lift_0075B310

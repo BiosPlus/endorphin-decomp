@@ -8,7 +8,7 @@
 // Recovered field layout for Registrar:
 namespace lifted_layout {
 struct Registrar_Fields {
-    // +0x15C uint8_t                  name_slot  (evidence: 0x005BF400)
-    // +0x164 void*                    owner_unused  (evidence: 0x005BF400)
+    // +0x15C uint8_t                  name_slot  (evidence: 0x005BF400, 0x005BF510)
+    // +0x164 void*                    owner_unused  (evidence: 0x005BF400, 0x005BF510)
 };
 } // namespace lifted_layout

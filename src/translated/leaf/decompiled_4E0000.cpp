@@ -46,6 +46,7 @@ DWORD* __thiscall fn_004E31A0(void* self, const DWORD* first, const DWORD* last,
 } // namespace lift_0044C4D0
 } // namespace lift_004E31A0
 #include <cstddef>
+#include <cstring>
 
 // [0x004ECA40]
 namespace lift_004ECA40 {
@@ -3068,3 +3069,129 @@ extern void sub_004E3D30(void* thisp, void* value) {
     ext_004E3B60(thisp, tmp, thisp, last, value);
 }
 } // namespace lift_004E3D30
+
+// [0x004E9630] sub_004E9630 (130 bytes)
+namespace lift_004E9630 {
+extern void ext_004E8AB0(void* a, void* out);
+extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+extern int mem_0087BA98;
+
+// @name Unknown::buildAndFree
+// @class Unknown
+// @summary Runs sub_004E8AB0 on arg1, calls sub_004E91E0 with a zeroed 3-word local buffer, then frees the buffer's first word if non-null.
+extern void __fastcall fn_004E9630(void* self, int edx_unused, void* a1, int a2, int a3, int a4) {
+    (void)edx_unused;
+    void* tmp = nullptr;
+    void* buf[3] = {nullptr, nullptr, nullptr};
+    ext_004E8AB0(a1, &tmp);
+    ext_004E91E0(self, 0, buf, 0, a2, a3, a3, a4, 0);
+    if (buf[0] != nullptr) {
+        ext_006A5C5C(buf[0]);
+    }
+}
+} // namespace lift_004E9630
+
+// [0x004E89E0] sub_004E89E0 (199 bytes)
+namespace lift_004E89E0 {
+// @name sub_004E89E0
+// @summary Auto-lifted identical-shape clone of 0x004DA820 (Unknown::castRangeInsert_004DA820).
+namespace lift_004DA820 {
+// Known callee 0x0041A920: sub_0041A920 (thiscall, 1 stack arg: pointer to result slot)
+extern void ext_0041A920(void* self, void** slot);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, void* first, void* a4, void* last);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern int mem_00925134;
+extern int mem_00A2E2D8;
+extern int mem_00A2E2F8;
+
+// @name Unknown::castRangeInsert_004DA820
+// @class Unknown
+// @summary Erases arg2's full range, then for each 28-byte element of arg1 calls a vtable[6] lookup, dynamic-casts the result, and forwards non-null casts to sub_0041A920.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+void fn_004E89E0(void* self, void* arg1, void* arg2, void* arg3) {
+    // Original CRT invalid-parameter trap (IAT slot mem_00925134). Portable equivalent: abort.
+    auto invalid_param = []() {
+        (void)&mem_00925134;
+        std::abort();
+    };
+
+    // Range check on arg2 (begin <= end), then erase arg2's whole range.
+    uint8_t* c_begin = lift_field<uint8_t*>(arg2, 0x04);
+    uint8_t* c_end = lift_field<uint8_t*>(arg2, 0x08);
+    if (c_begin > c_end) {
+        invalid_param();
+    }
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(arg2, out, arg2, c_begin, arg2, c_end);
+
+    // Range check on arg1 (begin <= end); iterate its 28-byte elements.
+    uint8_t* elem = lift_field<uint8_t*>(arg1, 0x04);
+    if (elem > lift_field<uint8_t*>(arg1, 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint8_t* end = lift_field<uint8_t*>(arg1, 0x08);
+        if (lift_field<uint8_t*>(arg1, 0x04) > end) {
+            invalid_param();
+        }
+        if (elem == end) {
+            break;
+        }
+        if (elem >= lift_field<uint8_t*>(arg1, 0x08)) {
+            invalid_param();
+        }
+
+        // vtable[6](this, elem, arg3, 0, 0): stack args are (elem, arg3, 0, 0), callee ret 0x10.
+        using VirtualLookup = void* (*)(void* self, void* elem, void* arg3, int32_t z1, int32_t z2);
+        void** vtbl = *reinterpret_cast<void***>(self);
+        VirtualLookup lookup = reinterpret_cast<VirtualLookup>(vtbl[6]);
+        void* obj = lookup(self, elem, arg3, 0, 0);
+
+        // RTDynamicCast(obj, 0, &mem_00A2E2F8, &mem_00A2FB54, 0).
+        void* slot = ext_006A6E9E(obj, 0, &mem_00A2E2F8, &mem_00A2E2D8, 0);
+        if (slot != nullptr) {
+            ext_0041A920(arg2, &slot);
+        }
+
+        if (elem >= lift_field<uint8_t*>(arg1, 0x08)) {
+            invalid_param();
+        }
+        elem += 0x1c;
+    }
+}
+} // namespace lift_004DA820
+} // namespace lift_004E89E0
+
+// [0x004E96C0] sub_004E96C0 (130 bytes)
+namespace lift_004E96C0 {
+// @name sub_004E96C0
+// @summary Auto-lifted identical-shape clone of 0x004E9630 (Unknown::buildAndFree).
+namespace lift_004E9630 {
+extern void ext_00483750(void* a, void* out);
+extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+extern int mem_0087BA98;
+
+// @name Unknown::buildAndFree
+// @class Unknown
+// @summary Runs sub_004E8AB0 on arg1, calls sub_004E91E0 with a zeroed 3-word local buffer, then frees the buffer's first word if non-null.
+extern void __fastcall fn_004E96C0(void* self, int edx_unused, void* a1, int a2, int a3, int a4) {
+    (void)edx_unused;
+    void* tmp = nullptr;
+    void* buf[3] = {nullptr, nullptr, nullptr};
+    ext_00483750(a1, &tmp);
+    ext_004E91E0(self, 0, buf, 0, a2, a3, a3, a4, 0);
+    if (buf[0] != nullptr) {
+        ext_006A5C5C(buf[0]);
+    }
+}
+} // namespace lift_004E9630
+} // namespace lift_004E96C0

@@ -4742,3 +4742,61 @@ DWORD fn_006752D0(void* self, DWORD value) {
 }
 } // namespace lift_004BC4B0
 } // namespace lift_006752D0
+
+// [0x0067C810] sub_0067C810 (170 bytes)
+namespace lift_0067C810 {
+extern void ext_00552A90();
+extern void ext_005542B0();
+extern void ext_00694880();
+extern void ext_006951E0();
+
+typedef void (__attribute__((thiscall)) *InitFn)(void* thisp, void* arg);
+typedef void (__attribute__((thiscall)) *SetFn)(void* thisp, void* a1, float a2);
+typedef void* (__attribute__((thiscall)) *CombineFn)(void* thisp, void* out, void* rhs);
+typedef void (__attribute__((thiscall)) *ApplyFn)(void* thisp, void* owner);
+
+// @name Transform3x3::applyRotation
+// @class Transform3x3
+// @summary Builds two identity 3x3 matrices, sets the second from (arg, angle), combines them into the first, then applies it to this.
+void fn_0067C810(void* self, void* arg1, float arg2) {
+    float a[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float b[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float tmp[9] = {};
+    ((InitFn)(void*)ext_006951E0)(a, self);
+    ((SetFn)(void*)ext_00552A90)(b, arg1, arg2);
+    float* r = (float*)((CombineFn)(void*)ext_005542B0)(a, tmp, b);
+    for (int i = 0; i < 9; i++) a[i] = r[i];
+    ((ApplyFn)(void*)ext_00694880)(a, self);
+}
+} // namespace lift_0067C810
+
+// [0x0067C760] sub_0067C760 (170 bytes)
+namespace lift_0067C760 {
+// @name sub_0067C760
+// @summary Auto-lifted identical-shape clone of 0x0067C810 (Transform3x3::applyRotation).
+namespace lift_0067C810 {
+extern void ext_00552A90();
+extern void ext_005542B0();
+extern void ext_00694840();
+extern void ext_006951A0();
+
+typedef void (__attribute__((thiscall)) *InitFn)(void* thisp, void* arg);
+typedef void (__attribute__((thiscall)) *SetFn)(void* thisp, void* a1, float a2);
+typedef void* (__attribute__((thiscall)) *CombineFn)(void* thisp, void* out, void* rhs);
+typedef void (__attribute__((thiscall)) *ApplyFn)(void* thisp, void* owner);
+
+// @name Transform3x3::applyRotation
+// @class Transform3x3
+// @summary Builds two identity 3x3 matrices, sets the second from (arg, angle), combines them into the first, then applies it to this.
+void fn_0067C760(void* self, void* arg1, float arg2) {
+    float a[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float b[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float tmp[9] = {};
+    ((InitFn)(void*)ext_006951A0)(a, self);
+    ((SetFn)(void*)ext_00552A90)(b, arg1, arg2);
+    float* r = (float*)((CombineFn)(void*)ext_005542B0)(a, tmp, b);
+    for (int i = 0; i < 9; i++) a[i] = r[i];
+    ((ApplyFn)(void*)ext_00694840)(a, self);
+}
+} // namespace lift_0067C810
+} // namespace lift_0067C760

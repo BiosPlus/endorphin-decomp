@@ -6338,3 +6338,23 @@ int __thiscall fn_00669AD0(void* self, int arg1, int arg2, int arg3) {
     return arg1;
 }
 } // namespace lift_00669AD0
+
+// [0x00669B10] sub_00669B10 (50 bytes)
+namespace lift_00669B10 {
+// @name sub_00669B10
+// @summary Auto-lifted identical-shape clone of 0x00669AD0 (Unknown::forwardTo_00669140).
+namespace lift_00669AD0 {
+extern void* __fastcall ext_00669140(void* self, void* edx, int a, int b, int c, int d, void* e);
+extern void __fastcall ext_00669370(void* self);
+
+// @name Unknown::forwardTo_00669140
+// @class Unknown
+// @summary Calls sub_00669140(1, arg2, arg3, arg1, this+0x48), runs sub_00669370 on its result, returns arg1.
+// @field Unknown +0x48 uint8_t field_0x48
+int __thiscall fn_00669B10(void* self, int arg1, int arg2, int arg3) {
+    void* r = ext_00669140(self, nullptr, 2, arg2, arg3, arg1, (char*)self + 0x48);
+    ext_00669370(r);
+    return arg1;
+}
+} // namespace lift_00669AD0
+} // namespace lift_00669B10

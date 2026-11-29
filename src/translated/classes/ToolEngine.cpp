@@ -678,3 +678,66 @@ void fn_00485320(void* self, void* arg1, void* arg2) {
     ext_00531AE0(vecBuf);
 }
 } // namespace lift_00485320
+
+// [0x00485430] ToolEngine::vfunc_57 (267 bytes)
+namespace lift_00485430 {
+// @name ToolEngine::vfunc_57
+// @class ToolEngine
+// @summary Auto-lifted identical-shape clone of 0x00485320 (ToolEngine::vfunc_58).
+namespace lift_00485320 {
+extern void ext_0041A920(void* self, void* value);
+extern void ext_00483D20(void* self, void* a, void* b);
+// Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
+extern void ext_00531AE0(void* self);
+// Known callee 0x005B0E60: getTypeName (Constructs a std::string from a name lookup table indexed by field_0x08.)
+extern void ext_005B0E60(void* self, void* out_str);
+// Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
+extern void ext_005B18E0(void* self, const void* src);
+extern void ext_005C3690(void* self, void* arg);
+// Known callee 0x005CC2F0: NMData::CollisionModelData::ctor_005CC2F0 (Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).)
+extern void ext_005CC520(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+extern int mem_00A9F664;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name ToolEngine::vfunc_58
+// @class ToolEngine
+// @summary Allocates a 0x1A0-byte object, builds a name string from a global default, dispatches a virtual call on the new object, then hands the result to ToolEngine.
+void fn_00485430(void* self, void* arg1, void* arg2) {
+    // Local pointer vector (begin/end/capacity) on the stack.
+    alignas(8) unsigned char vecBuf[0x14] = {};
+
+    void* obj = ext_006A5C62(0x19C);
+    void* newObj = nullptr;
+    if (obj != nullptr) {
+        ext_005CC520(obj);
+        newObj = obj;
+    }
+
+    // std::string built from the default name pointer stored at mem_00A9F570.
+    alignas(8) unsigned char nameStr[0x18] = {};
+    const char* defName = *reinterpret_cast<const char* const*>(&mem_00A9F664);
+    (void)defName;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+
+    ext_005B18E0(arg1, nameStr);
+    ext_005C3690(newObj, arg1);
+    ext_005B0E60(arg1, nameStr);
+
+    // Virtual call on the new object: vtable slot 0x5C / 4 = 23.
+    if (newObj != nullptr) {
+        auto** vtbl = *reinterpret_cast<void***>(newObj);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x5C / sizeof(void*)]);
+        fn(newObj, arg1);
+    }
+
+    void* elem = static_cast<unsigned char*>(newObj) + 0x0C;
+    ext_0041A920(vecBuf, elem);
+    ext_00483D20(self, vecBuf, arg2);
+    ext_00531AE0(vecBuf);
+}
+} // namespace lift_00485320
+} // namespace lift_00485430

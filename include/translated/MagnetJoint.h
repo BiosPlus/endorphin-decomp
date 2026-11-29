@@ -15,7 +15,7 @@ struct MagnetJoint_Fields {
     // +0x1C  uint32_t                 field_0x1C[16]  (evidence: 0x00645520)
     // +0x5C  void*                    field_0x5C  (evidence: 0x00645520)
     // +0x6C  uint32_t                 field_0x6C  (evidence: 0x0065A0D0) // CONFLICT: multiple definitions at +0x6C
-    // +0x6C  void*                    field_0x6c  (evidence: 0x0065A590) // CONFLICT: multiple definitions at +0x6C
-    // +0x78  void*                    field_0x78  (evidence: 0x0065A590)
+    // +0x6C  void*                    field_0x6c  (evidence: 0x00650710, 0x0065A590) // CONFLICT: multiple definitions at +0x6C
+    // +0x78  void*                    field_0x78  (evidence: 0x00650710, 0x0065A590)
 };
 } // namespace lifted_layout

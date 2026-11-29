@@ -8,6 +8,6 @@
 // Recovered field layout for Class_0073xxxx:
 namespace lifted_layout {
 struct Class_0073xxxx_Fields {
-    // +0x0   void* self (implicit this; no fields accessed directly)  (evidence: 0x00738C70)
+    // +0x0   void* self (implicit this; no fields accessed directly)  (evidence: 0x00738C70, 0x0075B310)
 };
 } // namespace lifted_layout
