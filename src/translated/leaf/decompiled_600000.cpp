@@ -7528,3 +7528,68 @@ void fn_00603090(void* self, float outSlot) {
     lift_field<float>(self, 0x2C) = result;
 }
 } // namespace lift_00603090
+
+// [0x0060E4A0] sub_0060E4A0 (160 bytes)
+namespace lift_0060E4A0 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0060DE00: sub_0060DE00 (Auto-lifted identical-shape clone of 0x004C98C0 (findAndInvokeFactory_004C98C0).)
+extern void* ext_0060DE00(void* key, void* arg2, uint8_t throwIfNotFound);
+// Known callee 0x00405FB0: throwErrorFromLiteral. Not called by these bytes (metadata mismatch); address taken only below.
+extern void ext_00405FB0(void* self);
+// Known callee 0x004A59A0: allocate_u32_array. Not called by these bytes (metadata mismatch); address taken only below.
+extern void* ext_004A59A0(uint32_t count);
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+// MSVCP80 std::string member signatures, reached through the IAT slots above.
+using StdStringEmptyFn  = bool (__thiscall*)(const void* self);
+using StdStringAssignFn = void* (__thiscall*)(void* self, const char* text);
+using StdStringDtorFn   = void (__thiscall*)(void* self);
+using ItemKeyGetterFn   = void (__thiscall*)(void* self, void* outKey);
+using FactoryInvokeFn   = void (__thiscall*)(void* self, void* arg);
+
+}  // namespace
+
+// @name dispatchNamedItemFactory_0060E4A0
+// @summary Looks up an item by the global name at 0x00A9FA6C, reads its key string via vtable slot 2 (falling back to literal 0x009719FC when empty), resolves a factory for that key, invokes factory vtable slot 13 with self, and returns the factory.
+void* fn_0060E4A0(void* self) {
+    // Local MSVCP80 std::string (0x18 bytes). Its destructor runs on every exit path, like the SEH cleanup in the original.
+    struct KeyString {
+        alignas(8) unsigned char bytes[0x18];
+        ~KeyString() {
+            reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(this);
+        }
+    } key;
+
+    // Address-only reference to a callee listed in metadata but not called by these bytes (no runtime effect).
+    (void)&ext_00405FB0;
+    (void)&ext_004A59A0;
+
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C));
+    void* item = ext_0063EFE0(self, name);
+
+    // item->vtable[2](&key): fill the key string.
+    void** itemVtable = *reinterpret_cast<void***>(item);
+    reinterpret_cast<ItemKeyGetterFn>(itemVtable[2])(item, &key);
+
+    // if (key.empty()) key = "<literal at 0x009719FC>";
+    bool keyEmpty = reinterpret_cast<StdStringEmptyFn>(static_cast<uintptr_t>(mem_00924FEC))(&key);
+    if (keyEmpty) {
+        reinterpret_cast<StdStringAssignFn>(static_cast<uintptr_t>(mem_00924FD4))(
+            &key, reinterpret_cast<const char*>(uintptr_t{0x009719FC}));
+    }
+
+    void* factory = ext_0060DE00(&key, nullptr, 1);
+
+    // factory->vtable[13](self)
+    void** factoryVtable = *reinterpret_cast<void***>(factory);
+    reinterpret_cast<FactoryInvokeFn>(factoryVtable[13])(factory, self);
+
+    return factory;
+}
+} // namespace lift_0060E4A0
