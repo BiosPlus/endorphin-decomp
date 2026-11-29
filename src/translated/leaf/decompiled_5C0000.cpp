@@ -4212,3 +4212,58 @@ void fn_005C2740(void* self, const char* name) {
     ((void(*)(void*))(uintptr_t)mem_00924FF4)(str);
 }
 } // namespace lift_005C2740
+
+// [0x005C27F0] sub_005C27F0 (165 bytes)
+namespace lift_005C27F0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B43DA0;
+extern int mem_00B43D9C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+constexpr uint32_t kStaticObjVTable = 0x00960954;
+constexpr size_t kMsvcStdStringSize = 0x1C;
+
+// Temporary MSVC std::string. Its destructor (IAT slot mem_00924FF4) runs on
+// scope exit, which mirrors the cleanup the original SEH unwind performed.
+struct TempStdString {
+    alignas(8) unsigned char bytes[kMsvcStdStringSize];
+
+    ~TempStdString() {
+        auto dtor = *reinterpret_cast<void (* const*)(void*)>(&mem_00924FF4);
+        dtor(bytes);
+    }
+};
+
+}  // namespace
+
+// @name Unknown::insertStaticNameKey_005C27F0
+// @class Unknown
+// @summary Lazily constructs a static std::string at 0x00B43D9C, then inserts a copy of the given C string into the sorted vector at self->field_0x00 (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005C27F0(void* self, const char* name) {
+    // One-time construction of the static object (guard bit 0 at 0x00B43DA0).
+    uint8_t& guard = *reinterpret_cast<uint8_t*>(&mem_00B43DA0);
+    if ((guard & 0x01) == 0) {
+        guard |= 0x01;
+        ext_0067A670(&mem_00B43D9C);
+        *reinterpret_cast<uint32_t*>(&mem_00B43D9C) = kStaticObjVTable;
+    }
+
+    // Build a temporary std::string from the C string argument.
+    TempStdString tmp;
+    (void)&mem_00924FF4;  // temp's destructor (IAT slot) runs on scope exit
+    auto ctor = *reinterpret_cast<void (* const*)(void*, const char*)>(&mem_00924FE4);
+    ctor(tmp.bytes, name);
+
+    // Second argument is a pointer to a cell holding the static object's address.
+    const void* staticRef = &mem_00B43D9C;
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp.bytes, &staticRef, true);
+}
+} // namespace lift_005C27F0
