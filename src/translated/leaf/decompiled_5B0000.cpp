@@ -2387,3 +2387,66 @@ uint32_t sub_005B4070(uint32_t vec, uint32_t a2, uint32_t a3, uint32_t a4) {
     return ebp;
 }
 } // namespace lift_005B4070
+
+// [0x005B70E0] sub_005B70E0 (241 bytes)
+namespace lift_005B70E0 {
+// @name Unknown::transformPointToStaticVec4
+// @class Unknown
+// @summary Transforms a 3D point by a sub-object matrix and stores the result in a static Vec4 (returned as pointer)
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x158 void* field_0x158
+
+extern void ext_005CE8B0(void* self, void* out, const void* in);
+extern void* ext_006943B0(void* self, void* out, uint32_t arg0);
+extern void ext_00694480(void* self, uint32_t arg0);
+extern void ext_006A6C87(void* fn);
+
+extern uint32_t mem_00B43C60;
+extern float mem_00B43C5C;
+extern float mem_00B43C58;
+extern float mem_00B43C54;
+extern float mem_00B43C50;
+extern uint32_t mem_00B40640;
+
+extern void* fn_005B70E0(void* self, const float* pt) {
+    if ((mem_00B43C60 & 1u) == 0) {
+        mem_00B43C60 |= 1u;
+        mem_00B43C5C = 0.0f;
+        mem_00B43C58 = 0.0f;
+        mem_00B43C54 = 0.0f;
+        mem_00B43C50 = 0.0f;
+        ext_006A6C87(reinterpret_cast<void*>(0x0091DF20));
+    }
+
+    mem_00B43C5C = 0.0f;
+    mem_00B43C58 = 0.0f;
+    mem_00B43C54 = 0.0f;
+    mem_00B43C50 = 0.0f;
+
+    float vec[4];
+    vec[0] = pt[0];
+    vec[1] = pt[1];
+    vec[2] = pt[2];
+    vec[3] = 1.0f;
+
+    void* sub = lift_field<void*>(self, 0x04);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    using Vfn = uint32_t(__thiscall*)(void*, uint32_t);
+    uint32_t handle = reinterpret_cast<Vfn>(vtbl[0x14 / 4])(sub, mem_00B40640);
+
+    ext_00694480(vec, handle);
+
+    void* obj = lift_field<void*>(self, 0x158);
+    if (obj != nullptr) {
+        ext_005CE8B0(obj, &mem_00B43C50, vec);
+    }
+
+    float tmp[4];
+    float* res = reinterpret_cast<float*>(ext_006943B0(&mem_00B43C50, tmp, handle));
+    mem_00B43C50 = res[0];
+    mem_00B43C54 = res[1];
+    mem_00B43C58 = res[2];
+    mem_00B43C5C = res[3];
+    return &mem_00B43C50;
+}
+} // namespace lift_005B70E0
