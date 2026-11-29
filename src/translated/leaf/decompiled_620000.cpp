@@ -3523,3 +3523,76 @@ void* fn_00622BA0() {
     return &mem_00B4AACC;
 }
 } // namespace lift_00622BA0
+
+// [0x0062D0F0] sub_0062D0F0 (329 bytes)
+namespace lift_0062D0F0 {
+// Callees
+// 0x00403560: StringExceptionWithMember::ctor(self, src) -> self
+extern void* ext_00403560(void* self, const void* src);
+// 0x0062CDE0: unlifted helper, thiscall(ecx=self) with one stack arg
+extern void* ext_0062CDE0(void* self, void* arg);
+// 0x0060E820: fills dst, returns pointer to the resulting object
+extern void* ext_0060E820(void* dst);
+// 0x0063D970: NotifyAndReturnSubobjectF8(self) -> subobject address
+extern void* ext_0063D970(void* self);
+// 0x006A5C62: IAT thunk to MFC80!ord_762 (operator new)
+extern void* ext_006A5C62(size_t size);
+// 0x006A6DD2: IAT thunk to MSVCR80!_CxxThrowException
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// 0x006A6E9E: IAT thunk to MSVCR80!__RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType,
+                              const void* dstType, int isReference);
+
+// Data / IAT slots
+// mem_00924FE4: pointer slot -> MSVCP80 basic_string(const char*) ctor
+extern void* mem_00924FE4;
+// mem_00924FD0: pointer slot -> MSVCP80 operator+(const string&, const string&)
+extern void* mem_00924FD0;
+// Literal / RTTI / throw-info addresses
+extern const char mem_0092F9D4;   // message prefix string literal
+extern const char mem_00A989C8;   // target type descriptor
+extern const char mem_00A94FEC;   // source type descriptor
+extern const char mem_009D47A4;   // throw info
+
+using StrCtorFn   = void* (*)(void* self, const char* s);
+using StrConcatFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+
+// @name CastOrAllocOrThrow
+// @summary Allocates a 0x48-byte object for a non-null input that dynamic-casts successfully, or delegates for null input; otherwise builds a message string and throws it.
+// @field <none> (no member field accesses in this function)
+void* fn_0062D0F0(void* p) {
+    if (p == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0063D970(obj);
+    }
+
+    void* casted = ext_006A6E9E(p, 0, &mem_00A94FEC, &mem_00A989C8, 0);
+    if (casted == nullptr) {
+        // Cast failed: build "prefix + msg" and throw a StringExceptionWithMember.
+        alignas(8) unsigned char msgBuf[0x20];
+        void* msg = ext_0060E820(msgBuf);
+
+        alignas(8) unsigned char prefix[0x18];
+        void* prefixRet = reinterpret_cast<StrCtorFn>(mem_00924FE4)(
+            prefix, reinterpret_cast<const char*>(&mem_0092F9D4));
+
+        alignas(8) unsigned char combined[0x18];
+        void* combinedRet = reinterpret_cast<StrConcatFn>(mem_00924FD0)(
+            combined, prefixRet, msg);
+
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, combinedRet);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        return nullptr; // not reached: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x48);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_0062CDE0(obj, casted);
+}
+} // namespace lift_0062D0F0
