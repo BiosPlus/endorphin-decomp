@@ -3459,3 +3459,57 @@ Vector44Iter fn_0057F980(void* self, void* where_owner, uint8_t* where_ptr, cons
     return Vector44Iter{self, result};
 }
 } // namespace lift_0057F980
+
+// [0x0057B050] sub_0057B050 (174 bytes)
+namespace lift_0057B050 {
+// Known callee 0x0057A800: sub_0057A800 (815 bytes). Thiscall; takes (where.cont, where.ptr, count, value ptr).
+extern void ext_0057A800(void* self, uint32_t where_cont, uint32_t where_ptr, uint32_t count, uint32_t val);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (no-return on failed container checks)
+extern int mem_00925134;
+
+// @name Unknown::insertValue_0057B050
+// @class Unknown
+// @summary Vector<20-byte element>::insert(const_iterator where, const T& value): computes the insertion index from where relative to begin, performs the insert via ext_0057A800, and returns an iterator to begin + index*20 through the hidden return pointer.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_0057B050(void* self, uint32_t* ret, uint32_t where_cont, uint32_t where_ptr, uint32_t value) {
+    auto* s = static_cast<uint8_t*>(self);
+    auto field = [&](uint32_t off) -> uint32_t& {
+        return *reinterpret_cast<uint32_t*>(s + off);
+    };
+    auto invalid_param = []() {
+        using fn_t = void(__cdecl*)();
+        reinterpret_cast<fn_t>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+    };
+
+    uint32_t index = 0;
+    uint32_t where = where_ptr;
+
+    const uint32_t begin = field(4);
+    int32_t count_before = 0;
+    if (begin != 0) {
+        count_before = static_cast<int32_t>(field(8) - begin) / 20;
+    }
+
+    if (begin != 0 && count_before != 0) {
+        // Container must be consistent: begin <= end, and where must belong to this container.
+        if (begin > field(8)) invalid_param();
+        if (where_cont == 0 || where_cont != reinterpret_cast<uintptr_t>(self)) invalid_param();
+        index = static_cast<uint32_t>(static_cast<int32_t>(where_ptr - begin) / 20);
+    } else {
+        index = 0;
+    }
+
+    // Perform the insertion: insert one element (count = 1) at `where`.
+    ext_0057A800(self, where_cont, where, 1, value);
+
+    // Recompute the result pointer: begin + index * 20.
+    const uint32_t new_begin = field(4);
+    if (new_begin > field(8)) invalid_param();
+    const uint32_t result = new_begin + index * 20u;
+    if (result > field(8) || result < field(4)) invalid_param();
+
+    ret[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ret[1] = result;
+}
+} // namespace lift_0057B050
