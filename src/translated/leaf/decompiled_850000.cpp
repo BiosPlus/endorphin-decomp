@@ -2249,3 +2249,102 @@ extern int32_t __cdecl fn_0085C390(const void* a, const void* b) {
     return 0;
 }
 } // namespace lift_0085C390
+
+// [0x0085E300]
+namespace lift_0085E300 {
+// @name resolveAndRegisterHost
+// @summary Normalizes a host string, resolves it as an IPv4 address or hostname, and registers each address with port 0x1db.
+// @field HostEntry +0x0c uint8_t** h_addr_list
+
+
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_0085DE10(void);
+extern void ext_0085E3A0(void* self);
+extern void ext_0085E470(uint32_t key, uint16_t value);
+
+extern uint32_t (*mem_00BC6658)(void*);
+extern void* (*mem_00BC671C)(void*);
+
+void fn_0085E300(void* host) {
+    ext_0085E3A0(host);
+    uint32_t addr = mem_00BC6658(host);
+    if (addr != 0xFFFFFFFFu) {
+        ext_0085E470(addr, 0x1db);
+        return;
+    }
+
+    ext_0085DE10();
+    uint8_t* hostent = static_cast<uint8_t*>(mem_00BC671C(host));
+    if (hostent == nullptr) {
+        return;
+    }
+
+    uint8_t** addr_list = lift_field<uint8_t**>(hostent, 0x0c);
+    if (addr_list[0] == nullptr) {
+        return;
+    }
+
+    for (size_t i = 0; addr_list[i] != nullptr; ++i) {
+        ext_0085D530(reinterpret_cast<uint8_t*>(&addr), addr_list[i], 4);
+        ext_0085E470(addr, 0x1db);
+        addr_list = lift_field<uint8_t**>(hostent, 0x0c);
+    }
+}
+} // namespace lift_0085E300
+
+// [0x0085F270]
+namespace lift_0085F270 {
+// @name ParseUInt32
+// @summary Parses an unsigned 32-bit integer from a decimal or 0x-prefixed hexadecimal string.
+
+extern uint32_t ext_0085E1F0(const char* str);
+extern uint8_t ext_0085E690(uint8_t ch);
+extern int32_t ext_0085E6A0(const char* a, const char* b);
+extern const char mem_00AC055C[];
+
+uint32_t fn_0085F270(const char* str, const char** endptr, uint32_t mode) {
+    uint32_t result = 0;
+    if (mode != 0) {
+        return 0;
+    }
+
+    const char* p = str;
+    uint32_t base = 10;
+    if (ext_0085E1F0(p) >= 2) {
+        if (ext_0085E6A0(p, mem_00AC055C) == 0) {
+            base = 16;
+        }
+    }
+
+    while (*p != '\0') {
+        uint8_t ch = ext_0085E690(static_cast<uint8_t>(*p));
+        if (base == 16) {
+            if (!((ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'F'))) {
+                break;
+            }
+        } else {
+            if (ch < '0' || ch > '9') {
+                break;
+            }
+        }
+
+        uint32_t digit = static_cast<uint32_t>(ch) - '0';
+        if (digit > 9) {
+            digit -= 7;
+        }
+
+        if ((result & 0xF0000000u) != 0) {
+            break;
+        }
+
+        result = result * base + digit;
+        p++;
+    }
+
+    if (endptr != nullptr) {
+        *endptr = p;
+    }
+
+    return result;
+}
+} // namespace lift_0085F270
