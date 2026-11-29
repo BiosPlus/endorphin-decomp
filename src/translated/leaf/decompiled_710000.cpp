@@ -3199,3 +3199,35 @@ void* fn_00713360(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00713360
+
+// [0x0071BFD0] sub_0071BFD0 (79 bytes)
+namespace lift_0071BFD0 {
+// Known callee 0x0071B920: sub_0071B920 (1592B, called with a 0 argument after the store)
+extern void ext_0071B920();
+// .rdata constant 0x0099DEC8: double 0.0001 (lower clamp threshold)
+extern double mem_0099DEC8;
+
+// @name setFieldClampedMin0_0001
+// @class <ClassName> (unknown; field accessed through this->+0x0C)
+// @summary Stores the double argument into obj(this->+0x0C)->+0xB90 unless it already equals that value; values <= 0.0001 are clamped to 0.0001. Then calls sub_0071B920.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0xB90 double field_0xB90
+void fn_0071BFD0(void* self, double v) {
+    void* obj = lift_field<void*>(self, 0x0C);
+    double& stored = lift_field<double>(obj, 0xB90);
+
+    // Equal (or unordered) -> nothing to do.
+    if (!(v < stored) && !(v > stored)) {
+        return;
+    }
+
+    // v <= 0.0001 (or unordered) -> store the clamp value, otherwise store v.
+    if (!(v > mem_0099DEC8)) {
+        stored = mem_0099DEC8;
+    } else {
+        stored = v;
+    }
+
+    ext_0071B920();
+}
+} // namespace lift_0071BFD0
