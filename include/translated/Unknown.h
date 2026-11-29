@@ -101,6 +101,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 header_word  (evidence: 0x0086D210) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 heldObject  (evidence: 0x00468630) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    heldPtr  (evidence: 0x00401DE0, 0x004030F0, 0x0040A910, 0x0040BE90, 0x004693D0, 0x004693F0, 0x00480750, 0x004A5BE0, 0x004AECE0, 0x004D2C70, 0x004DA800, 0x00594790, 0x005947B0, 0x005C4780, 0x005CEA30, 0x00648200, 0x00648510, 0x00648A20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    impl  (evidence: 0x006BB900) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    index  (evidence: 0x006E7440) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      index  (evidence: 0x00543220) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (object kind word; low byte used as index)  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0x0

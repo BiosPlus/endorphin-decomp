@@ -3944,3 +3944,60 @@ uint32_t fn_006BA4D0(void* self, const CHAR* s) {
     }
 }
 } // namespace lift_006BA4D0
+
+// [0x006BB900] sub_006BB900 (160 bytes)
+namespace lift_006BB900 {
+// Known callee 0x00772040: sub_00772040 (Pure jump thunk forwarding to sub_006B9D70.)
+extern void ext_00772040(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t arg);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+
+// Globals listed in the original asm metadata; this body does not access them.
+extern int mem_00925284;
+extern int mem_00B5D2C8;
+extern int mem_00B5D2D0;
+extern int mem_00B5D2D4;
+
+// @name Unknown::clearElementsAndReset_006BB900
+// @class Unknown
+// @summary Walks the Buffer156 element array in reverse, calling 0x00772040 and 0x006A5C5C on each non-null element, resets the buffer via 0x006D2250, then sets Impl+0x24 to -1.
+// @field Unknown +0x00 void* impl
+// @field Impl +0x0c Buffer156 buffer
+// @field Impl +0x24 int32_t field_0x24
+// @field Buffer156 +0x00 int32_t count
+// @field Buffer156 +0x10 uint32_t* items
+void fn_006BB900(void* self) {
+    (void)&mem_00925284;
+    (void)&mem_00B5D2C8;
+    (void)&mem_00B5D2D0;
+    (void)&mem_00B5D2D4;
+
+    // edi = *(this) + 0x0c : the Buffer156 sub-object inside the Impl struct.
+    uint8_t* impl = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    void* buffer = impl + 0x0c;
+
+    uint32_t count = lift_field<uint32_t>(buffer, 0x00);
+    // Original loop: esi = count; while (esi != 0) { esi--; process items[esi]; }
+    for (uint32_t i = count; i != 0; --i) {
+        // Re-read the items pointer each pass, as the original does via [edi+0x10].
+        uint32_t items = lift_field<uint32_t>(buffer, 0x10);
+        uint32_t elem = lift_field<uint32_t>(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(items)), 4 * (i - 1));
+        if (elem != 0) {
+            ext_00772040(reinterpret_cast<void*>(static_cast<uintptr_t>(elem))); // thiscall: ecx = elem
+            ext_006A5C5C(elem);                                                  // cdecl: push elem
+        }
+    }
+
+    // ecx = edi (Buffer156 sub-object).
+    ext_006D2250(buffer);
+
+    // ecx = [this] (Impl); [ecx + 0x24] = -1.
+    uint8_t* impl2 = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    lift_field<int32_t>(impl2, 0x24) = -1;
+}
+} // namespace lift_006BB900
