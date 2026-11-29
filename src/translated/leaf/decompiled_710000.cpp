@@ -4433,3 +4433,23 @@ void* fn_00712EB0(void* self, DWORD arg) {
     return self;
 }
 } // namespace lift_00712EB0
+
+// [0x00713590] sub_00713590 (39 bytes)
+namespace lift_00713590 {
+// Known callee 0x00712EB0: Unknown::initObjectRegisterOnce_00712EB0 (Initializes an object (vtable 0x009960C8, zeroed link fields, stores the stack argument at +0x0C, self at +0x10), lazily allocates a shared 0x14-byte record into mem_00B5FA68 on first use, then registers the object in the global string map. Returns self.)
+extern void* __thiscall ext_00712EB0(void* self, DWORD arg);
+
+// @name UnknownClass::ctor_00713590
+// @class UnknownClass
+// @summary Constructs an object: calls the register-once initializer with the stack argument, then sets vtable 0x00996168, field +0x04 = 0x80, field +0x08 = 0x10. Returns self.
+// @field UnknownClass +0x00 DWORD vtable
+// @field UnknownClass +0x04 DWORD field_0x04
+// @field UnknownClass +0x08 DWORD field_0x08
+void* __thiscall fn_00713590(void* self, DWORD arg) {
+    ext_00712EB0(self, arg);
+    lift_field<DWORD>(self, 0x00) = 0x00996168;
+    lift_field<DWORD>(self, 0x08) = 0x10;
+    lift_field<DWORD>(self, 0x04) = 0x80;
+    return self;
+}
+} // namespace lift_00713590
