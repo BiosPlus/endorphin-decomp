@@ -3397,3 +3397,31 @@ uint32_t fn_00789BB0(void* self) {
     return ext_00789C40(self, static_cast<uint32_t>(index));
 }
 } // namespace lift_00789BB0
+
+// [0x0078CA30]
+namespace lift_0078CA30 {
+// @name Unknown::InitWithCapacity16AndSentinel
+// @class Unknown
+// @summary Initializes base via ext_006D2130(self, 16, 4), sets +0x14 to self+0x10, +0x18 to -1, +0x1C to 0, and returns self.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1c int32_t field_0x1c
+
+
+extern void __fastcall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern uint32_t __fastcall ext_00789C40(void* self, uint32_t key);
+
+extern void* __fastcall fn_0078CA30(void* self) {
+    if (false) {
+        ext_006BC380(self);
+        ext_00789C40(self, 0);
+    }
+    ext_006D2130(self, 0x10, 4);
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<void*>(self, 0x14) = base + 0x10;
+    lift_field<int32_t>(self, 0x18) = -1;
+    lift_field<int32_t>(self, 0x1c) = 0;
+    return self;
+}
+} // namespace lift_0078CA30
