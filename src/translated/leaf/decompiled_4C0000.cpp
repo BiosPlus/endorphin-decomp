@@ -3443,3 +3443,58 @@ void fn_004CE540(void* self) {
     ext_004CD940(&slot, s);
 }
 } // namespace lift_004CE540
+
+// [0x004CE4B0] sub_004CE4B0 (136 bytes)
+namespace lift_004CE4B0 {
+// Known callee 0x004CD7E0: Unknown::insertCStringUniqueWithThrowStatic_004CD7E0
+extern void ext_004CD7E0(void* self, const char* a1);
+// Known callee 0x004CD890: Unknown::insertCStringUniqueWithThrowStatic_004CD890
+extern void ext_004CD890(void* self, const char* a1);
+// Known callee 0x004CDA70: Unknown::insertCStringUniqueWithThrowStatic_004CDA70
+extern void ext_004CDA70(void* self, const char* name);
+// Known callee 0x004CDB20: Unknown::insertCStringUniqueWithThrowStatic_004CDB20
+extern void ext_004CDB20(void* self, const char* s);
+// Known callee 0x004CDBD0: Unknown::insertCStringUniqueWithThrowStatic_004CDBD0
+extern void ext_004CDBD0(void* self, const char* a1);
+// Known callee 0x004CDC80: CallWithNamedString
+extern void ext_004CDC80(void* self, const char* name);
+// Known callee 0x004CDD00: Unknown::ForwardStringToStaticObjectChild_004CDD00
+extern void ext_004CDD00(void* self, const char* name);
+// Known callee 0x004CDD80: Unknown::insertCStringUniqueWithThrow_004CDD80
+extern void ext_004CDD80(void* self, const char* a1);
+// Known callee 0x004CE420: Unknown::SetStringAndLookup
+extern void ext_004CE420(void* self, void* edx, uint32_t* out, const char* value);
+// Callee 0x006798D0 (91B, unlifted): stdcall(out, str), returns the object pointer in eax
+extern void* ext_006798D0(void* out, const char* str);
+
+extern int mem_0093E1B8;
+extern int mem_0093E238;
+extern int mem_0093E208;
+extern int mem_0093E1FC;
+extern int mem_0094738C;
+extern int mem_00947380;
+extern int mem_00947370;
+extern int mem_0094735C;
+extern int mem_0094734C;
+
+// @name Unknown::registerTriggeredEventNames
+// @class Unknown
+// @summary Registers the TriggeredEventData type name and the set of script method/property names with the global name tables.
+void fn_004CE4B0(void* self) {
+    // Scratch slot: the original `push ecx` saves the incoming `this`; every
+    // subsequent call passes the address of this slot as its `this`.
+    void* scratch = self;
+
+    void* obj = ext_006798D0(&scratch, reinterpret_cast<const char*>(&mem_0093E1B8));
+    ext_004CE420(obj, nullptr, nullptr, nullptr);
+
+    ext_004CDA70(&scratch, reinterpret_cast<const char*>(&mem_0093E238));
+    ext_004CDB20(&scratch, reinterpret_cast<const char*>(&mem_0093E208));
+    ext_004CDBD0(&scratch, reinterpret_cast<const char*>(&mem_0093E1FC));
+    ext_004CDC80(&scratch, reinterpret_cast<const char*>(&mem_0094738C));
+    ext_004CDD00(&scratch, reinterpret_cast<const char*>(&mem_00947380));
+    ext_004CDD80(&scratch, reinterpret_cast<const char*>(&mem_00947370));
+    ext_004CD7E0(&scratch, reinterpret_cast<const char*>(&mem_0094735C));
+    ext_004CD890(&scratch, reinterpret_cast<const char*>(&mem_0094734C));
+}
+} // namespace lift_004CE4B0

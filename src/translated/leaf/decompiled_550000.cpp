@@ -5382,3 +5382,37 @@ uint32_t* __thiscall fn_00556500(void* self, uint32_t* out, const uint32_t* val)
 }
 } // namespace lift_005977A0
 } // namespace lift_00556500
+
+// [0x00559B60] sub_00559B60 (130 bytes)
+namespace lift_00559B60 {
+extern void* ext_00555470(void* self);
+extern void ext_005595A0(void* self, void* arg);
+extern void ext_004F1D50(void* self);
+extern void ext_006A6DD2(void);
+
+// @name Unknown::initHeadNode
+// @class Unknown
+// @summary Allocates a head node, marks it active, self-links its pointers, registers it via ext_005595A0; on exception destroys self and rethrows.
+// @field Unknown +0x04 void* headNode
+// @field Unknown +0x08 void* field_0x08
+void* fn_00559B60(void* self, void* arg) {
+    auto* const base = static_cast<std::uint8_t*>(self);
+    try {
+        void* const node = ext_00555470(self);
+        *reinterpret_cast<void**>(base + 0x04) = node;
+
+        auto* const n = static_cast<std::uint8_t*>(node);
+        n[0x39] = 1;
+        *reinterpret_cast<void**>(n + 0x04) = node;
+        *reinterpret_cast<void**>(n + 0x00) = node;
+        *reinterpret_cast<void**>(n + 0x08) = node;
+
+        *reinterpret_cast<void**>(base + 0x08) = nullptr;
+        ext_005595A0(self, arg);
+    } catch (...) {
+        ext_004F1D50(self);
+        throw;
+    }
+    return self;
+}
+} // namespace lift_00559B60
