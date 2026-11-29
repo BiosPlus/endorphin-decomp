@@ -221,3 +221,100 @@ bool __thiscall fn_00738C70(void* self, void* arg)
     return true;
 }
 } // namespace lift_00738C70
+
+// [0x007336A0] sub_007336A0 (576 bytes)
+namespace lift_007336A0 {
+extern uint8_t mem_00AAD6AC[];
+
+// Known callee 0x006B9950: returns bool (test al after call), receives object pointer in ecx.
+extern bool __thiscall ext_006B9950(void* self);
+// Known callee 0x006B9D70: destructor-style thunk on temporary object.
+extern void __thiscall ext_006B9D70(void* self);
+// Known callee 0x006B9D80: zero-initializes object, assigns C string, returns this.
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+// Known callee 0x006E7460: thiscall with three stack args (caller cleans), returns int32.
+extern int32_t __thiscall ext_006E7460(void* self, DWORD a, DWORD* b, DWORD* c);
+// Known callee 0x006F7700: GetGlobalDwordTableEntry(index) (cdecl).
+extern DWORD __cdecl ext_006F7700(DWORD index);
+// Known callee 0x006F7710: cdecl (arg2, index) -> DWORD.
+extern DWORD __cdecl ext_006F7710(DWORD table, DWORD index);
+// Known callee 0x006F7770: cdecl (int32) -> bool.
+extern bool __cdecl ext_006F7770(int32_t value);
+// Known callee 0x00726690: sub_00726690 (ForwardToSubobject158 clone).
+extern void __thiscall ext_00726690(void* self);
+// Callee 0x007338E0 (928B, not lifted): thiscall with two stack args, callee cleans.
+extern void __thiscall ext_007338E0(void* self, DWORD a, DWORD b);
+// Known callee 0x00726770: selectAndClearSubobjectField (thiscall, one stack arg).
+extern bool __thiscall ext_00726770(void* self, DWORD key);
+// Known callee 0x00726A40: sub_00726A40 (returns a C string pointer).
+extern const char* __thiscall ext_00726A40(void* self);
+// Known callee 0x00726840: sub_00726840 (void, no args).
+extern void __thiscall ext_00726840(void* self);
+// Known callee 0x00726860: sub_00726860 (bool, no args).
+extern bool __thiscall ext_00726860(void* self);
+// Known callee 0x007268D0: sub_007268D0 (void, no args).
+extern void __thiscall ext_007268D0(void* self);
+
+// @name Unknown::processIndexedEntries_007336A0
+// @class Unknown
+// @summary Walks the subobject at this+0xAC+4 and, for each entry from table[arg2], calls 0x007338E0 with arg1 while the key lookup succeeds.
+// @field Unknown +0xAC DWORD field_0xAC
+void fn_007336A0(void* self, DWORD arg1, DWORD arg2) {
+    // Subobject pointer: *(self+0xAC) + 4.
+    void* const sub = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<DWORD>(self, 0xAC) + 4));
+    const DWORD key = static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00AAD6AC));
+
+    if (ext_00726770(sub, key)) {
+        DWORD buf1[4] = {};
+        ext_006B9D80(buf1, ext_00726A40(sub));
+        ext_00726840(sub);
+        ext_00726690(sub);
+
+        DWORD tmp14[4] = {};
+        const bool ok = ext_006B9950(tmp14);
+        ext_006B9D70(tmp14);
+
+        if (!ok) {
+            // Path C: iterate with per-entry string object.
+            if (!ext_00726770(sub, key)) {
+                return;
+            }
+            do {
+                DWORD buf2[4] = {};
+                ext_006B9D80(buf2, ext_00726A40(sub));
+
+                DWORD tmp10 = 0;
+                DWORD a2 = arg2;
+                const int32_t r = ext_006E7460(buf2, 1, &a2, &tmp10);
+                if (ext_006F7770(r)) {
+                    if (ext_00726860(sub)) {
+                        ext_007338E0(self, ext_006F7710(a2, tmp10), arg1);
+                        ext_007268D0(sub);
+                    }
+                }
+                ext_00726840(sub);
+                ext_006B9D70(buf2);
+            } while (ext_00726770(sub, key));
+            return;
+        }
+    }
+
+    // Path B: iterate over count = table[arg2] entries.
+    const int32_t count = static_cast<int32_t>(ext_006F7700(arg2));
+    int32_t index = 0;
+    if (!ext_00726770(sub, key)) {
+        return;
+    }
+    do {
+        if (ext_00726860(sub)) {
+            if (index < count) {
+                ext_007338E0(self, ext_006F7710(arg2, static_cast<DWORD>(index)), arg1);
+            }
+            ext_007268D0(sub);
+        }
+        ext_00726840(sub);
+        ++index;
+    } while (ext_00726770(sub, key));
+}
+} // namespace lift_007336A0
