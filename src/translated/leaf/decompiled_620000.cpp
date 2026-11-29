@@ -4818,3 +4818,22 @@ void* fn_006203F0(void* self) {
     return self;
 }
 } // namespace lift_006203F0
+
+// [0x00620860] sub_00620860 (90 bytes)
+namespace lift_00620860 {
+extern void ext_006203F0(void* self);
+extern void ext_006A6C87(const void* arg);
+extern int mem_00B49E68;
+extern unsigned char mem_00B49E44[];
+
+// @name initOnceAndGetB49E44
+// @summary One-time guarded initialization of the global object at 0xB49E44; returns its address.
+void* fn_00620860() {
+    if ((mem_00B49E68 & 1) == 0) {
+        mem_00B49E68 |= 1;
+        ext_006203F0(static_cast<void*>(mem_00B49E44));
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0091ED80u)));
+    }
+    return static_cast<void*>(mem_00B49E44);
+}
+} // namespace lift_00620860
