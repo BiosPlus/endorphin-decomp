@@ -2076,3 +2076,74 @@ void fn_004C3640(std::string arg, uint32_t flag) {
     ext_0043A910(singleton + 0x14, &arg, &out, 1);
 }
 } // namespace lift_004C3640
+
+// [0x004C8DF0] sub_004C8DF0 (347 bytes)
+namespace lift_004C8DF0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004A6970: sub_004A6970 (thiscall, this in ecx, one stack argument; constructs the member at +0x04.)
+extern void* ext_004A6970(void* self, const void* src);
+// Known callee 0x004C7270: TypeInfoNameTempPassthrough_004C7270 (Fills the passed std::string with the type_info name and returns it unchanged.)
+extern void* ext_004C7270(void* arg);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string; returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+extern int mem_00A3A44C;   // global std::type_info object (source type)
+extern int mem_00A3A74C;   // global std::type_info object (target type)
+extern int mem_0092F9D4;   // .rdata message prefix string
+extern int mem_009D47A4;   // _ThrowInfo for the thrown exception
+extern int mem_00924FE4;   // IAT: std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FD0;   // IAT: std::operator+(string, string)
+
+// @name TypedWrapper::createOrThrow
+// @class TypedWrapper
+// @summary Dynamic-casts arg to the target type and allocates a 0x14-byte wrapper around the cast sub-object; throws with a type-name message when the cast fails. A null arg yields a zeroed wrapper.
+// @field TypedWrapper +0x00 uint32_t vtable
+// @field TypedWrapper +0x04 uint8_t inner[0x10]
+// @field TypedWrapper +0x08 uint32_t field_0x08
+// @field TypedWrapper +0x0C uint32_t field_0x0C
+// @field TypedWrapper +0x10 uint32_t field_0x10
+void* fn_004C8DF0(void* arg) {
+    if (arg == nullptr) {
+        auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        *reinterpret_cast<uint32_t*>(obj + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(obj + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(obj) = 0x00945C58u;
+        return obj;
+    }
+
+    void* cast = ext_006A6E9E(arg, 0, &mem_00A3A44C, &mem_00A3A74C, 0);
+    if (cast == nullptr) {
+        // The original reaches the string ctor and operator+ through the IAT slots
+        // mem_00924FE4 / mem_00924FD0; std::string below performs the same work.
+        (void)&mem_00924FE4;
+        (void)&mem_00924FD0;
+        std::string info;
+        auto* src = static_cast<std::string*>(ext_004C7270(&info));
+        std::string prefix(reinterpret_cast<const char*>(&mem_0092F9D4));
+        std::string message = prefix + *src;
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);  // CxxThrowException does not return
+        return nullptr;
+    }
+
+    auto* obj = static_cast<uint8_t*>(ext_006A5C62(0x14));
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    auto* inner = static_cast<uint8_t*>(cast) + 0x04;
+    *reinterpret_cast<uint32_t*>(obj) = 0x00945C38u;
+    ext_004A6970(obj + 0x04, inner);
+    *reinterpret_cast<uint32_t*>(obj) = 0x00945C58u;
+    return obj;
+}
+} // namespace lift_004C8DF0
