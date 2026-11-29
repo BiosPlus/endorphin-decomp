@@ -3554,3 +3554,36 @@ uint8_t* __thiscall fn_0049FD50(uint8_t* self, uint8_t* in) {
     return self;
 }
 } // namespace lift_0049FD50
+
+// [0x00491FE0] sub_00491FE0 (177 bytes)
+namespace lift_00491FE0 {
+extern void ext_00491CA0(void* self, void* arg2, char* arg3, uint32_t one, uint32_t arg4);
+extern int mem_00925134;
+
+// @name Vector124::insert_one
+// @class Vector124
+// @summary Single-element insert into a 124-byte-element vector (debug-checked); writes {self, new iterator} to out.
+// @field Vector124 +0x04 void* field_0x04
+// @field Vector124 +0x08 void* field_0x08
+void fn_00491FE0(void* self, void** out, void* arg2, char* arg3, uint32_t arg4) {
+    (void)&mem_00925134;  // metadata-only: IAT slot for _invalid_parameter_noinfo (iterator-debug range checks omitted)
+
+    // Element index of the insert position, relative to the current begin.
+    // Only computed when the vector is non-empty; otherwise the index is 0.
+    ptrdiff_t index = 0;
+    char* begin = lift_field<char*>(self, 4);
+    char* end = lift_field<char*>(self, 8);
+    if (begin != nullptr && (end - begin) / 124 != 0) {
+        index = (arg3 - begin) / 124;
+    }
+
+    ext_00491CA0(self, arg2, arg3, 1, arg4);
+
+    // Re-read begin, since the callee may have reallocated the storage.
+    char* newBegin = lift_field<char*>(self, 4);
+    char* result = newBegin + index * 124;
+
+    out[0] = self;
+    out[1] = result;
+}
+} // namespace lift_00491FE0
