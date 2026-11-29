@@ -3761,3 +3761,21 @@ void fn_00521FD0() {
     ext_00521ED0();
 }
 } // namespace lift_00521FD0
+
+// [0x00527250]
+namespace lift_00527250 {
+// @name Unknown::initStaticSortedKeys_00527250
+// @summary Resolves a literal key into a sorted-vector handle via ext_00527170, then inserts a second static name into that vector via ext_00526B30.
+
+extern uint32_t mem_00A9EFF4; // const char* literal key passed to ext_00527170
+extern uint32_t mem_00A9F838; // const char* name inserted by ext_00526B30
+
+uint32_t* ext_00527170(void* self, uint32_t* out, const void* in);
+void ext_00526B30(void* self, const void* name);
+
+void fn_00527250(void* self) {
+    uint32_t slot = 0; // local: receives the sorted-vector handle from ext_00527170
+    ext_00527170(self, &slot, (const void*)(uintptr_t)mem_00A9EFF4);
+    ext_00526B30(&slot, (const void*)(uintptr_t)mem_00A9F838);
+}
+} // namespace lift_00527250
