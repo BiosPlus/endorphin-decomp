@@ -3892,3 +3892,28 @@ extern void __cdecl fn_0058D010(void) {
     ext_00678130(base + 0x2E0, value);
 }
 } // namespace lift_0058D010
+
+// [0x00587D80]
+namespace lift_00587D80 {
+extern void* ext_0058F2F0(void* self, void* arg);
+
+// @name DerivedObject::DerivedObject
+// @class DerivedObject
+// @summary Constructor: runs base init with arg, then installs vtable pointers and a final field at +0x150.
+// @field DerivedObject +0x00 uint32_t vtbl0
+// @field DerivedObject +0x04 uint32_t vtbl1
+// @field DerivedObject +0x08 uint32_t vtbl2
+// @field DerivedObject +0x0C uint32_t vtbl3
+// @field DerivedObject +0x150 uint32_t field_0x150
+extern void* sub_00587D80(void* thisptr, void* arg) {
+    ext_0058F2F0(thisptr, arg);
+    uint8_t* p = reinterpret_cast<uint8_t*>(thisptr);
+    *reinterpret_cast<uint32_t*>(p + 0x150) = 0x928eac;
+    *reinterpret_cast<uint32_t*>(p) = 0x95ae44;
+    *reinterpret_cast<uint32_t*>(p + 0x4) = 0x95adfc;
+    *reinterpret_cast<uint32_t*>(p + 0x8) = 0x95adbc;
+    *reinterpret_cast<uint32_t*>(p + 0xc) = 0x95ad6c;
+    *reinterpret_cast<uint32_t*>(p + 0x150) = 0x95ad54;
+    return thisptr;
+}
+} // namespace lift_00587D80
