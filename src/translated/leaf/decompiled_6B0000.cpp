@@ -4070,3 +4070,29 @@ int fn_006B3FB0(void* a1, double* a2) {
     return 1;
 }
 } // namespace lift_006B3FB0
+
+// [0x006B42B0] sub_006B42B0 (90 bytes)
+namespace lift_006B42B0 {
+// Known callee 0x006B3FB0: DecimalRoundTripCheck (Converts the DECIMAL at a1 to a double via OLEAUT32 ord_184 (stored into *a2), converts it back via ord_185, and returns 1 only if the checked words match the original; returns 0 on any conversion failure or mismatch.)
+extern int ext_006B3FB0(void* a1, double* a2);
+// Known callee 0x006B40A0: time64ToSystemTime (Converts a 64-bit time_t value to a Windows SYSTEMTIME structure via _localtime64_s.)
+extern uint8_t __thiscall ext_006B40A0(void* self, void* out_system_time);
+
+// @name convertTime64ThenDecimalRoundTrip
+// @summary Converts a 64-bit time_t to SYSTEMTIME, round-trips the SYSTEMTIME through DecimalRoundTripCheck, sets this+0x08 to 0 on success or 1 on failure, and returns this.
+// @field UnknownClass +0x08 DWORD field_0x08
+void* __thiscall fn_006B42B0(void* self, const void* time64) {
+    int64_t t = *static_cast<const int64_t*>(time64);
+    uint8_t systemTime[16] = {};
+
+    if (ext_006B40A0(&t, systemTime) != 0) {
+        if (ext_006B3FB0(systemTime, static_cast<double*>(self)) != 0) {
+            lift_field<uint32_t>(self, 0x08) = 0;
+            return self;
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x08) = 1;
+    return self;
+}
+} // namespace lift_006B42B0
