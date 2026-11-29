@@ -2300,3 +2300,31 @@ void fn_005BF330(void* self) {
 }
 } // namespace lift_005BF060
 } // namespace lift_005BF330
+
+// [0x005BF400] sub_005BF400
+namespace lift_005BF400 {
+extern void ext_00587920(void* self, void* obj, int flag);
+extern void ext_005BE710(void* dst, void* name);
+extern void ext_005BEE60(void* self);
+extern uint32_t mem_00924FE0; // IAT: std::string copy constructor
+
+// @name Registrar::attach
+// @class Registrar
+// @summary Registers an object: stores its name in the member at +0x15c, sets its owner back-pointer to this, and adds it.
+// @field Registrar +0x15c uint8_t name_slot
+// @field Registrar +0x164 void* owner_unused
+void fn_005BF400(void* self, void** obj) {
+    if (!obj) return;
+    using GetName = void* (*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    GetName getName = reinterpret_cast<GetName>(vtbl[0x24 / 4]);
+    void* slot = static_cast<char*>(self) + 0x15c;
+    ext_005BE710(slot, getName(obj));
+    void* nm = reinterpret_cast<void* (*)(void*)>((*reinterpret_cast<void***>(obj))[0x24 / 4])(obj);
+    alignas(4) char tmp[0x1c];
+    reinterpret_cast<void (*)(void*, void*)>(static_cast<uintptr_t>(mem_00924FE0))(tmp, nm);
+    ext_005BEE60(slot);
+    lift_field<void*>(obj, 0x164) = self;
+    ext_00587920(self, obj, 0);
+}
+} // namespace lift_005BF400
