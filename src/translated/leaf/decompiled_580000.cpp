@@ -4346,3 +4346,62 @@ DWORD __thiscall fn_005821E0(void* self, int32_t key) {
     return ext_0057CE30(container, &key);
 }
 } // namespace lift_005821E0
+
+// [0x00587AF0]
+namespace lift_00587AF0 {
+extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void (*mem_00925134)();
+
+// @name std_transform_push_back_00587AF0
+// @summary Iterates a pointer range [begin, end), calls vtable+0x44 on each element's +0xC subobject, and pushes results into a vector.
+// @field Vector +0x04 uint32_t* first
+// @field Vector +0x08 uint32_t* last
+// @field Vector +0x0C uint32_t* end
+void* __cdecl fn_00587AF0(void** out, uint32_t arg1, uint32_t* begin, uint32_t arg3, uint32_t* end, void* vec) {
+    (void)arg3;
+    if (begin == end) {
+        *out = vec;
+        return out;
+    }
+
+    uint32_t* it = begin;
+    do {
+        uint8_t* obj = reinterpret_cast<uint8_t*>(*it);
+        void* subobj = obj + 0xC;
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        typedef uint32_t (__thiscall* VFunc)(void*);
+        VFunc fn = reinterpret_cast<VFunc>(vtable[0x44 / 4]);
+        uint32_t val = fn(subobj);
+
+        uint32_t* first = lift_field<uint32_t*>(vec, 0x4);
+        int32_t size = 0;
+        if (first != nullptr) {
+            uint32_t* last = lift_field<uint32_t*>(vec, 0x8);
+            size = static_cast<int32_t>(last - first);
+        }
+
+        if (first != nullptr) {
+            uint32_t* end_cap = lift_field<uint32_t*>(vec, 0xC);
+            int32_t cap = static_cast<int32_t>(end_cap - first);
+            if (static_cast<uint32_t>(size) < static_cast<uint32_t>(cap)) {
+                uint32_t* last = lift_field<uint32_t*>(vec, 0x8);
+                *last = val;
+                lift_field<uint32_t*>(vec, 0x8) = last + 1;
+                ++it;
+                continue;
+            }
+        }
+
+        uint32_t* last = lift_field<uint32_t*>(vec, 0x8);
+        if (first > last) {
+            mem_00925134();
+        }
+        uint32_t tmp_out = arg1;
+        ext_0059A140(vec, &tmp_out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+        ++it;
+    } while (it != end);
+
+    *out = vec;
+    return out;
+}
+} // namespace lift_00587AF0
