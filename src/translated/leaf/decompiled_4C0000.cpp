@@ -2351,3 +2351,73 @@ void fn_004C3940(void* key) {
     str_dtor(key);
 }
 } // namespace lift_004C3940
+
+// [0x004C3A40] sub_004C3A40 (244 bytes)
+namespace lift_004C3A40 {
+// @name InsertTypeNameEntry_004C3A40
+// @class StrCodeArg
+// @summary Optionally fills a string from the type name, inserts the string into a singleton's sorted set and a secondary container, then destroys its temporaries.
+// @field StrCodeArg +0x00 std::string name
+// @field StrCodeArg +0x1c uint32_t code
+
+extern void* __cdecl ext_0066AD10(void* out_str, uint32_t arg);
+extern void* __cdecl ext_0041CDA0(void* dst);
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* __cdecl ext_0041E540();
+extern bool __thiscall ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+extern void __thiscall ext_0043A910(void* self, const void* name, const void* out, uint8_t flag);
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+namespace {
+
+using StrEmptyFn = bool (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StrDtorFn = void (__thiscall*)(void* self);
+
+// std::string member calls go through the MSVCP80 import slots.
+inline bool str_empty(void* s) {
+    return reinterpret_cast<StrEmptyFn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+inline void str_assign(void* dst, const void* src) {
+    reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+inline void str_dtor(void* s) {
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+} // namespace
+
+void fn_004C3A40(void* arg) {
+    alignas(8) uint8_t out_str[0x18] = {};
+    alignas(8) uint8_t type_name[0x18] = {};
+
+    void* name = arg; // +0x00 std::string
+    uint32_t& code = lift_field<uint32_t>(arg, 0x1c);
+
+    ext_0066AD10(out_str, 0x00A3A0A8u);
+
+    if (str_empty(name)) {
+        str_assign(name, out_str);
+    }
+
+    if (lift_field<uint8_t>(arg, 0x1c) != 0) {
+        void* dst = ext_0041CDA0(type_name);
+        void* x = ext_006798D0(dst, out_str);
+        ext_006790C0(x);
+        str_dtor(type_name);
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(ext_0041E540());
+    code = 0x004C2F60u;
+    ext_004C34B0(obj + 0x04, name, &code, 1);
+    ext_0043A910(obj + 0x14, name, out_str, 1);
+
+    str_dtor(out_str);
+    str_dtor(name);
+}
+} // namespace lift_004C3A40
