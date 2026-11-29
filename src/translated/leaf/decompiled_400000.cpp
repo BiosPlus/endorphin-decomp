@@ -3746,3 +3746,42 @@ void __stdcall fn_004025B0(void* container, void* node)
     }
 }
 } // namespace lift_004025B0
+
+// [0x0040D6E0]
+namespace lift_0040D6E0 {
+// @name selectListBoxItemByField340
+// @summary Prepends a space to the string at +0x340, finds it in the listbox at +0xA4, and selects it.
+// @field Self +0xA4 uint32_t hwndListBox
+// @field Self +0x340 char[0x1C] field_0x340
+
+extern uintptr_t __stdcall ext_0040B220(uintptr_t out_ptr, uintptr_t rhs_ptr);
+
+extern uintptr_t mem_00924FF0; // std::string::c_str
+extern uintptr_t mem_00924FF4; // std::string::~basic_string
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+
+void __thiscall fn_0040D6E0(void* self) {
+    uint8_t local_str[0x1C];
+    ext_0040B220(reinterpret_cast<uintptr_t>(local_str), reinterpret_cast<uintptr_t>(self) + 0x340);
+
+    using c_str_fn = const char* (__thiscall*)(void*);
+    using dtor_fn = void (__thiscall*)(void*);
+    using send_msg_fn = intptr_t (__stdcall*)(uintptr_t, uint32_t, uintptr_t, intptr_t);
+
+    auto c_str = reinterpret_cast<c_str_fn>(mem_00924FF0);
+    auto dtor = reinterpret_cast<dtor_fn>(mem_00924FF4);
+    auto send_msg = reinterpret_cast<send_msg_fn>(mem_00925694);
+
+    const char* text = c_str(local_str);
+    uint32_t hwnd = lift_field<uint32_t>(self, 0xA4);
+
+    intptr_t idx = send_msg(hwnd, 0x1A2, static_cast<uintptr_t>(-1), reinterpret_cast<intptr_t>(text));
+    if (idx != -1) {
+        send_msg(lift_field<uint32_t>(self, 0xA4), 0x186, static_cast<uintptr_t>(idx), 0);
+    } else {
+        send_msg(lift_field<uint32_t>(self, 0xA4), 0x186, static_cast<uintptr_t>(-1), 0);
+    }
+
+    dtor(local_str);
+}
+} // namespace lift_0040D6E0
