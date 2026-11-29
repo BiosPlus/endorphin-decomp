@@ -3238,3 +3238,43 @@ void fn_004A5630(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_004A5630
+
+// [0x004AF570] sub_004AF570 (131 bytes)
+namespace lift_004AF570 {
+extern void ext_004AF300(void* thisp, void* out, void* self, DWORD end, DWORD value);
+extern void ext_00596300(DWORD end, DWORD count, DWORD value, void* self, DWORD value2, DWORD flag);
+extern int mem_00925134;
+
+// @name Unknown::pushBack_004AF570
+// @class Unknown
+// @summary Appends a DWORD to an 8-byte-element vector at self (fast path when spare capacity exists); otherwise delegates to sub_004AF300.
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+void fn_004AF570(void* self, DWORD value) {
+    DWORD begin = lift_field<DWORD>(self, 0x04);
+    DWORD end = lift_field<DWORD>(self, 0x08);
+    DWORD capEnd = lift_field<DWORD>(self, 0x0C);
+
+    if (begin != 0) {
+        DWORD size = static_cast<DWORD>(static_cast<int32_t>(end - begin) >> 3);
+        DWORD capacity = static_cast<DWORD>(static_cast<int32_t>(capEnd - begin) >> 3);
+        if (size < capacity) {
+            // Fast path: construct one element at end, then advance end by 8.
+            DWORD flag = 0; // local byte set to 0 (asm reads it back as a dword)
+            ext_00596300(end, 1, value, self, value, flag);
+            end += 8;
+            lift_field<DWORD>(self, 0x08) = end;
+            return;
+        }
+    }
+
+    // Slow path.
+    if (begin > end) {
+        // call dword ptr [mem_00925134] (_invalid_parameter_noinfo IAT slot)
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    alignas(4) uint8_t local[8] = {};
+    ext_004AF300(self, local, self, end, value);
+}
+} // namespace lift_004AF570
