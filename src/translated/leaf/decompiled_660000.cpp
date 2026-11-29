@@ -6944,3 +6944,47 @@ void* __thiscall sub_00662FB0(void* self, MsvcString28 arg0, MsvcString28 arg1, 
     return self;
 }
 } // namespace lift_00662FB0
+
+// [0x00662440] sub_00662440 (163 bytes)
+namespace lift_00662440 {
+// MSVC CRT / MSVCP80 imports, called through their IAT slots.
+extern void* mem_00925354; // MSVCR80 type_info::_name_internal_method
+extern void* mem_00924FE4; // MSVCP80 basic_string::basic_string(const char*)
+extern void* mem_00924EAC; // MSVCP80 basic_string::size
+extern void* mem_00924EC4; // MSVCP80 basic_string::npos (pointer to the static)
+extern void* mem_00925120; // MSVCP80 basic_string::substr(size_t, size_t)
+extern void* mem_00924FE0; // MSVCP80 basic_string::basic_string(const basic_string&)
+extern void* mem_00924FF4; // MSVCP80 basic_string::~basic_string
+
+// @name TypeInfo::nameWithoutClassPrefix
+// @class TypeInfo
+// @summary Copies the type_info name into *out, dropping the first 6 chars ("class ") when longer than 6.
+void* fn_00662440(void* out, void* typeinfo) {
+    using NameFn   = const char* (__thiscall*)(void* self, void* node);
+    using CtorCStr = void (__thiscall*)(void* self, const char* s);
+    using SizeFn   = size_t (__thiscall*)(void* self);
+    using SubstrFn = void (__thiscall*)(void* self, void* sret, size_t off, size_t count);
+    using CopyFn   = void (__thiscall*)(void* self, const void* src);
+    using DtorFn   = void (__thiscall*)(void* self);
+
+    // Local std::string (MSVC 2005 layout, 0x1C bytes).
+    alignas(8) unsigned char s[0x1C];
+
+    size_t* npos_ptr = *reinterpret_cast<size_t**>(&mem_00924EC4);
+    const size_t npos = *npos_ptr;
+
+    const char* raw = (*reinterpret_cast<NameFn*>(&mem_00925354))(
+        typeinfo, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5CE94)));
+    (*reinterpret_cast<CtorCStr*>(&mem_00924FE4))(s, raw);
+
+    const size_t len = (*reinterpret_cast<SizeFn*>(&mem_00924EAC))(s);
+    if (len > 6) {
+        (*reinterpret_cast<SubstrFn*>(&mem_00925120))(s, out, 6, npos);
+    } else {
+        (*reinterpret_cast<CopyFn*>(&mem_00924FE0))(out, s);
+    }
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(s);
+    return out;
+}
+} // namespace lift_00662440
