@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct _Tree_Fields {
     // +0x4   DWORD                    _Head  (evidence: 0x0055C5D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 _Head  (evidence: 0x00493270) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 _Myhead  (evidence: 0x005ED2C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    _Myhead  (evidence: 0x00492D00) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                head  (evidence: 0x005DF300) // CONFLICT: multiple definitions at +0x4

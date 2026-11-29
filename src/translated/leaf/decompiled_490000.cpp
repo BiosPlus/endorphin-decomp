@@ -3401,3 +3401,77 @@ void* fn_00492D00(void* self, void* out, BYTE left, void* hint, const DWORD* src
     return out;
 }
 } // namespace lift_00492D00
+
+// [0x00493270] sub_00493270 (185 bytes)
+namespace lift_00493270 {
+// Known callee 0x00492B30: TreeIterator::decrement (Decrements a red-black tree iterator to the previous node, validating against nil/begin.)
+extern void ext_00492B30(void* self);
+// Known callee 0x00492D00: _Tree::InsertAtHint (Inserts a red-black node (value copied from src) next to hint in a std::map/set-style tree, rebalances, and writes {tree, node} to out.)
+extern void* ext_00492D00(void* self, void* slot, uint32_t flag, uint32_t hint, uint32_t keyAddr);
+
+namespace {
+// Guest addresses are 32-bit values stored in lifted memory; convert at the boundary.
+inline void* gptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+inline uint32_t gaddr(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+} // namespace
+
+// @name _Tree::insertUniqueAtHint
+// @class _Tree
+// @summary Searches the tree for *key; if absent, inserts it (via InsertAtHint) and returns {node, true}, else returns {lower node, false} into out.
+// @field _Tree +0x4 uint32_t _Head
+//
+// Node layout used here (_TreeNode): +0x0 _Left, +0x4 _Parent, +0x8 _Right, +0xC _Key, +0x21 _Isnil.
+// Result slot (out): +0x0 container (self), +0x4 node, +0x8 bool inserted.
+void fn_00493270(void* self, void* out, void* keyArg) {
+    const uint32_t keyAddr = gaddr(keyArg);
+    const uint32_t key = lift_field<uint32_t>(keyArg, 0);
+
+    const uint32_t head = lift_field<uint32_t>(self, 0x4);
+    uint32_t node = head;
+    uint8_t wentLeft = 1;
+
+    // Walk from root toward the insertion point while the child is not nil.
+    const uint32_t root = lift_field<uint32_t>(gptr(head), 0x4);
+    if (lift_field<uint8_t>(gptr(root), 0x21) == 0) {
+        uint32_t cur = root;
+        do {
+            node = cur;
+            wentLeft = key < lift_field<uint32_t>(gptr(cur), 0xC) ? 1 : 0;
+            cur = wentLeft ? lift_field<uint32_t>(gptr(cur), 0x0)
+                           : lift_field<uint32_t>(gptr(cur), 0x8);
+        } while (lift_field<uint8_t>(gptr(cur), 0x21) == 0);
+    }
+
+    // Iterator {container, node}.
+    uint32_t it[2] = { gaddr(self), node };
+
+    if (wentLeft) {
+        const uint32_t leftmost = lift_field<uint32_t>(gptr(head), 0x0);
+        if (node == leftmost) {
+            // Insert at the leftmost position using the iterator as hint.
+            void* r = ext_00492D00(self, it, 1, node, keyAddr);
+            lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(r, 0);
+            lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(r, 4);
+            lift_field<uint8_t>(out, 8) = 1;
+            return;
+        }
+        // Step the iterator back to the predecessor.
+        ext_00492B30(it);
+        node = it[1];
+    }
+
+    // Existing key at or above *key: no insertion.
+    if (lift_field<uint32_t>(gptr(node), 0xC) >= key) {
+        lift_field<uint32_t>(out, 0) = it[0];
+        lift_field<uint32_t>(out, 4) = node;
+        lift_field<uint8_t>(out, 8) = 0;
+        return;
+    }
+
+    // Insert next to the hint node.
+    void* r = ext_00492D00(self, out, wentLeft, node, keyAddr);
+    lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(r, 0);
+    lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(r, 4);
+    lift_field<uint8_t>(out, 8) = 1;
+}
+} // namespace lift_00493270
