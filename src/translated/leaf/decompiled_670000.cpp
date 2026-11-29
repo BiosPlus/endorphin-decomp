@@ -5138,3 +5138,27 @@ void fn_00679820(void* self) {
     lift_field<uint32_t>(self, 0x10) = 0;
 }
 } // namespace lift_00679820
+
+// [0x006798D0] sub_006798D0 (91 bytes)
+namespace lift_006798D0 {
+// Known callee 0x00679770: initDualTreeContainer (Initializes a container with a byte flag, two vtable/header fields, and two empty red-black tree maps.)
+extern void* ext_00679770(void* self, uint8_t flag);
+// Known callee 0x006A6C87: sub_006A6C87 (18B)
+extern void ext_006A6C87(const void* arg);
+extern int mem_00B59EB8;
+
+// @name sub_006798D0
+// @summary One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.
+// @field mem_00B59EB8 +0x00 int guardBits
+void* fn_006798D0() {
+    // The original SEH frame setup/teardown (fs:[0] push/restore) is exception-handling
+    // boilerplate and is intentionally not reproduced in portable C++.
+    constexpr uintptr_t kContainer = 0x00B59E94u;
+    if ((mem_00B59EB8 & 1) == 0) {
+        mem_00B59EB8 |= 1;
+        ext_00679770(reinterpret_cast<void*>(kContainer), 0);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00921A20u)));
+    }
+    return reinterpret_cast<void*>(kContainer);
+}
+} // namespace lift_006798D0
