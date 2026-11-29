@@ -5339,3 +5339,34 @@ extern void* __thiscall fn_006D2590(void* self, void* ret, const void* a)
     return ret;
 }
 } // namespace lift_006D2590
+
+// [0x006D2B30] sub_006D2B30 (160 bytes)
+namespace lift_006D2B30 {
+// Known callee 0x006D2940: VectorApproxEqual (Returns 1 if the x, y and z doubles of two Vec3d values each differ by at most 1e-6 (NaN differences count as equal, matching the x87 fcomp/C0|C3 test); otherwise 0.)
+bool ext_006D2940(const void* self, const void* other);
+// Known callee 0x006D2AA0: ForwardIndexedElementToCallee (Computes the address of element `index` (32-byte stride) in the table at self+0x10, forwards it to ext_006D2390 on obj, and returns obj.)
+void* ext_006D2AA0(void* self, void* obj, uint32_t index);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).) Called as the temp object's cleanup.
+void ext_006D80A0();
+// SEH frame setup/teardown (push mem_008C08E8, fs:[0] chain) is compiler boilerplate and omitted.
+
+// @name Unknown::findApproxEqualVec3d
+// @class Unknown
+// @summary Scans indices start+1..count-1 of the table at this, returning the first index whose element (via ext_006D2AA0) approx-equals the 24-byte Vec3d value at the stack argument; returns -1 if none.
+// @field Unknown +0x00 int32_t elementCount
+int32_t fn_006D2B30(void* self, int32_t start, const void* value) {
+    int32_t i = start + 1;
+    while (i < lift_field<int32_t>(self, 0x00)) {
+        alignas(8) uint8_t temp[24];
+        void* obj = ext_006D2AA0(self, temp, static_cast<uint32_t>(i));
+        const bool equal = ext_006D2940(obj, value);
+        ext_006D80A0();
+        if (equal) {
+            return i;
+        }
+        ++i;
+    }
+    ext_006D80A0();
+    return -1;
+}
+} // namespace lift_006D2B30

@@ -51,6 +51,7 @@ struct Unknown_Fields {
     // +0x0   char*                    data  (evidence: 0x006B9A00) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 data  (evidence: 0x0085BB40) // CONFLICT: multiple definitions at +0x0
     // +0x0   float field_0x00 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  elementCount  (evidence: 0x006D2B30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t*                elementsA  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t[19]             entries  (evidence: 0x0086BF40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vptr (vtable pointer of both objects returned by ext_00465B40)  (evidence: 0x0042FC90) // CONFLICT: multiple definitions at +0x0
