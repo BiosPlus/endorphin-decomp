@@ -2827,3 +2827,69 @@ void fn_00515020(void* self, const char* a1) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_00515020
+
+// [0x00518390] sub_00518390 (144 bytes)
+namespace lift_00518390 {
+// @name sub_00518390
+// @summary Auto-lifted identical-shape clone of 0x00508180 (appendConvertedRange_00508180).
+namespace lift_00508180 {
+// Known callee 0x00506E10: sub_00506E10 (16B). Takes the element value in ecx, returns the converted value in eax.
+extern uint32_t __thiscall ext_00508310(uint32_t element);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern int mem_00925134;
+
+// @name appendConvertedRange_00508180
+// @summary For each 4-byte element in [first,last), converts it via ext_00506E10 and appends the result to the vector-like object: fast path stores at end when spare capacity exists, otherwise calls the insert helper ext_0059A140. Writes the vector pointer to *ret_out.
+// @field Unknown +0x04 uint32_t vec_begin
+// @field Unknown +0x08 uint32_t vec_end
+// @field Unknown +0x0C uint32_t vec_cap_end
+void fn_00518390(void* ret_out, void* unused_a2, uint32_t first, void* unused_a4, uint32_t last, void* vec) {
+    (void)unused_a2;
+    (void)unused_a4;
+
+    const uint32_t self = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+
+    if (first != last) {
+        uint32_t cur = first;
+        do {
+            const uint32_t converted = ext_00508310(lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), 0));
+
+            uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+            uint32_t size = 0;
+            if (begin != 0) {
+                size = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x08) - begin) >> 2);
+            }
+
+            bool appended = false;
+            if (begin != 0) {
+                const uint32_t capacity = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x0C) - begin) >> 2);
+                if (size < capacity) {
+                    // Spare capacity: construct the element at end, then bump end by one slot.
+                    const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+                    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(end)), 0) = converted;
+                    lift_field<uint32_t>(vec, 0x08) = end + 4;
+                    appended = true;
+                }
+            }
+
+            if (!appended) {
+                // Slow path: begin must not be above end.
+                const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+                if (begin > end) {
+                    (void)&mem_00925134; // _invalid_parameter_noinfo
+                }
+
+                uint32_t value_slot = converted;
+                uint32_t out_pair[2] = {0, 0};
+                ext_0059A140(vec, out_pair, self, end, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value_slot)));
+            }
+
+            cur += 4;
+        } while (cur != last);
+    }
+
+    lift_field<uint32_t>(ret_out, 0x00) = self;
+}
+} // namespace lift_00508180
+} // namespace lift_00518390

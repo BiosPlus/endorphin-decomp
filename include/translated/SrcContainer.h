@@ -8,6 +8,6 @@
 // Recovered field layout for SrcContainer:
 namespace lifted_layout {
 struct SrcContainer_Fields {
-    // +0x24  void*                    elementsVec  (evidence: 0x0047B6A0)
+    // +0x24  void*                    elementsVec  (evidence: 0x0047B370, 0x0047B6A0, 0x0047BE70)
 };
 } // namespace lifted_layout

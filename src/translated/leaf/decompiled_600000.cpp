@@ -7144,3 +7144,21 @@ void fn_0060C070(const int32_t* a, const int32_t* b, const char* name) {
 }
 } // namespace lift_004769F0
 } // namespace lift_0060C070
+
+// [0x00602F40] sub_00602F40 (9 bytes)
+namespace lift_00602F40 {
+// @name sub_00602F40
+// @summary Auto-lifted identical-shape clone of 0x0058CFD0 (Unknown::getSubobjectFloat_0058CFD0).
+namespace lift_0058CFD0 {
+extern void* ext_00602F20(void);
+
+// @name Unknown::getSubobjectFloat_0058CFD0
+// @class Unknown
+// @summary Calls ext_0058B230 to obtain a pointer and returns the float at its +0x08 offset.
+// @field Unknown +0x08 float field_0x08
+float fn_00602F40(void) {
+    void* obj = ext_00602F20();
+    return lift_field<float>(obj, 0x8);
+}
+} // namespace lift_0058CFD0
+} // namespace lift_00602F40

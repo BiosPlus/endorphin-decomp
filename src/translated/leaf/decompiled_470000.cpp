@@ -27,8 +27,10 @@ DWORD* __thiscall fn_0047A010(void* self, const DWORD* first, const DWORD* last,
 #include <stdexcept>
 #include <memory>
 #include <utility>
+#include <iostream>
+#include <streambuf>
 
-// [0x00479A90]
+#include <streambuf>
 namespace lift_00479A90 {
 // @name fill_n_float
 // @summary Fills count floats starting at dst with *value and returns dst + count.
@@ -4458,3 +4460,315 @@ void fn_004784F0(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t cmp) 
     out[1] = Q;
 }
 } // namespace lift_004784F0
+
+// [0x0047A9C0] sub_0047A9C0 (141 bytes)
+namespace lift_0047A9C0 {
+// @name sub_0047A9C0
+// @summary Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).
+namespace lift_0044CAF0 {
+extern void ext_00479AC0(void* self, uint32_t pos, uint32_t count, int flag, uint32_t value);
+extern int mem_00925134;
+
+// @name vectorRangeInsertHelper_0044CAF0
+// @class (none)
+// @summary Validates a [first,last) range inside a 4-byte-element buffer, calls the insert helper ext_0044C540, then writes the (self, new_end) pair into the out parameter.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0047A9C0(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value) {
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t ebx = 0;
+
+    if (first != 0 && last != first) {
+        if (first > last) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (pos != self_addr) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ebx = static_cast<uint32_t>(static_cast<int32_t>(count - first) >> 2);
+    }
+
+    first = lift_field<uint32_t>(self, 0x04);
+    ext_00479AC0(self, pos, count, 1, value);
+
+    last = lift_field<uint32_t>(self, 0x08);
+    first = lift_field<uint32_t>(self, 0x04);
+    if (first > last) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    uint32_t new_end = first + ebx * 4;
+    if (new_end > last || new_end < first) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    lift_field<uint32_t>(out, 0x00) = self_addr;
+    lift_field<uint32_t>(out, 0x04) = new_end;
+}
+} // namespace lift_0044CAF0
+} // namespace lift_0047A9C0
+
+// [0x0047B370] sub_0047B370 (390 bytes)
+namespace lift_0047B370 {
+// @name sub_0047B370
+// @summary Auto-lifted identical-shape clone of 0x0047B6A0 (collectMatchingElements).
+namespace lift_0047B6A0 {
+// @name collectMatchingElements
+// @summary Iterates a filtered vector at src+0x24, clones matching elements by name into 0x18C-byte objects, and appends them to dstVec.
+// @field SrcContainer +0x24 void* elementsVec
+// @field Element +0x04 std::string name
+
+void __thiscall ext_0041A920(void* self, void* itemPtr);
+void __thiscall ext_00427A60(void* self);
+void* __thiscall ext_004CF9D0(void* self, void* strArg);
+void __thiscall ext_0050BE20(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924FC0;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+
+namespace {
+struct CheckedVectorIter {
+    void* container0;
+    void* container1;
+    uintptr_t cur;
+};
+} // namespace
+
+extern void __cdecl fn_0047B370(void* src, void* dstVec, const char* nameFilter, uint8_t clearFirst) {
+    using InvalidParamFn = void(__cdecl*)();
+    using StrEqCstrFn = bool(__cdecl*)(const void*, const char*);
+    using StrCtorCstrFn = void*(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using VFunc54Fn = void(__thiscall*)(void*, void*);
+
+    auto invalidParam = [&]() {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    };
+
+    if (clearFirst != 0) {
+        ext_0050BE20(dstVec);
+    }
+
+    uint8_t* srcVec = static_cast<uint8_t*>(src) + 0x24;
+
+    uintptr_t beginPtr = lift_field<uintptr_t>(srcVec, 0x04);
+    if (beginPtr > lift_field<uintptr_t>(srcVec, 0x08)) {
+        invalidParam();
+    }
+    CheckedVectorIter it{ srcVec, srcVec, beginPtr };
+    ext_00427A60(&it);
+
+    uintptr_t endPtr = lift_field<uintptr_t>(srcVec, 0x08);
+    if (lift_field<uintptr_t>(srcVec, 0x04) > endPtr) {
+        invalidParam();
+    }
+    CheckedVectorIter endIt{ srcVec, srcVec, endPtr };
+    ext_00427A60(&endIt);
+
+    for (;;) {
+        void* container = it.container1;
+        if (container == nullptr || container != endIt.container1) {
+            invalidParam();
+        }
+        uintptr_t cur = it.cur;
+        if (cur >= endIt.cur) {
+            break;
+        }
+        if (container == nullptr) {
+            invalidParam();
+        }
+        if (cur >= lift_field<uintptr_t>(container, 0x08)) {
+            invalidParam();
+        }
+
+        void* elem = *reinterpret_cast<void**>(cur);
+        const void* elemName = static_cast<const uint8_t*>(elem) + 0x04;
+        if (reinterpret_cast<StrEqCstrFn>(mem_00924FC0)(elemName, nameFilter)) {
+            void* raw = ext_006A5C62(0x190);
+            void* obj = nullptr;
+            if (raw != nullptr) {
+                alignas(4) uint8_t tmpStr[0x1c];
+                reinterpret_cast<StrCtorCstrFn>(mem_00924FE4)(
+                    tmpStr,
+                    reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
+                obj = ext_004CF9D0(raw, tmpStr);
+                reinterpret_cast<StrDtorFn>(mem_00924FF4)(tmpStr);
+            }
+
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / sizeof(void*)])(obj, elem);
+
+            void* pushed = obj;
+            ext_0041A920(dstVec, &pushed);
+        }
+
+        if (cur >= lift_field<uintptr_t>(container, 0x08)) {
+            invalidParam();
+        }
+        it.cur = cur + sizeof(void*);
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0047B6A0
+} // namespace lift_0047B370
+
+// [0x0047BE70] sub_0047BE70 (390 bytes)
+namespace lift_0047BE70 {
+// @name sub_0047BE70
+// @summary Auto-lifted identical-shape clone of 0x0047B6A0 (collectMatchingElements).
+namespace lift_0047B6A0 {
+// @name collectMatchingElements
+// @summary Iterates a filtered vector at src+0x24, clones matching elements by name into 0x18C-byte objects, and appends them to dstVec.
+// @field SrcContainer +0x24 void* elementsVec
+// @field Element +0x04 std::string name
+
+void __thiscall ext_0041A920(void* self, void* itemPtr);
+void __thiscall ext_00427A60(void* self);
+void* __thiscall ext_004E6940(void* self, void* strArg);
+void __thiscall ext_0050BE20(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924FC0;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+
+namespace {
+struct CheckedVectorIter {
+    void* container0;
+    void* container1;
+    uintptr_t cur;
+};
+} // namespace
+
+extern void __cdecl fn_0047BE70(void* src, void* dstVec, const char* nameFilter, uint8_t clearFirst) {
+    using InvalidParamFn = void(__cdecl*)();
+    using StrEqCstrFn = bool(__cdecl*)(const void*, const char*);
+    using StrCtorCstrFn = void*(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using VFunc54Fn = void(__thiscall*)(void*, void*);
+
+    auto invalidParam = [&]() {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    };
+
+    if (clearFirst != 0) {
+        ext_0050BE20(dstVec);
+    }
+
+    uint8_t* srcVec = static_cast<uint8_t*>(src) + 0x24;
+
+    uintptr_t beginPtr = lift_field<uintptr_t>(srcVec, 0x04);
+    if (beginPtr > lift_field<uintptr_t>(srcVec, 0x08)) {
+        invalidParam();
+    }
+    CheckedVectorIter it{ srcVec, srcVec, beginPtr };
+    ext_00427A60(&it);
+
+    uintptr_t endPtr = lift_field<uintptr_t>(srcVec, 0x08);
+    if (lift_field<uintptr_t>(srcVec, 0x04) > endPtr) {
+        invalidParam();
+    }
+    CheckedVectorIter endIt{ srcVec, srcVec, endPtr };
+    ext_00427A60(&endIt);
+
+    for (;;) {
+        void* container = it.container1;
+        if (container == nullptr || container != endIt.container1) {
+            invalidParam();
+        }
+        uintptr_t cur = it.cur;
+        if (cur >= endIt.cur) {
+            break;
+        }
+        if (container == nullptr) {
+            invalidParam();
+        }
+        if (cur >= lift_field<uintptr_t>(container, 0x08)) {
+            invalidParam();
+        }
+
+        void* elem = *reinterpret_cast<void**>(cur);
+        const void* elemName = static_cast<const uint8_t*>(elem) + 0x04;
+        if (reinterpret_cast<StrEqCstrFn>(mem_00924FC0)(elemName, nameFilter)) {
+            void* raw = ext_006A5C62(0xB7C);
+            void* obj = nullptr;
+            if (raw != nullptr) {
+                alignas(4) uint8_t tmpStr[0x1c];
+                reinterpret_cast<StrCtorCstrFn>(mem_00924FE4)(
+                    tmpStr,
+                    reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
+                obj = ext_004E6940(raw, tmpStr);
+                reinterpret_cast<StrDtorFn>(mem_00924FF4)(tmpStr);
+            }
+
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / sizeof(void*)])(obj, elem);
+
+            void* pushed = obj;
+            ext_0041A920(dstVec, &pushed);
+        }
+
+        if (cur >= lift_field<uintptr_t>(container, 0x08)) {
+            invalidParam();
+        }
+        it.cur = cur + sizeof(void*);
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0047B6A0
+} // namespace lift_0047BE70
+
+// [0x0047D670] sub_0047D670 (161 bytes)
+namespace lift_0047D670 {
+// @name sub_0047D670
+// @summary Auto-lifted identical-shape clone of 0x0041E160 (SortedVector::insertUniqueOrThrow).
+namespace lift_0041E160 {
+// Known callee 0x0041D980: GetStaticObject_0041D980 (cdecl, no args, returns object address)
+extern void* ext_00477030();
+// Known callee 0x0041DFC0: SortedVector::insertUnique (__thiscall(self, const uint32_t* val) -> bool)
+extern bool __thiscall ext_0041DFC0(void* self, const uint32_t* val);
+// Known callee 0x00664C30: auto-lifted clone of forwardMakeBoolString (cdecl(out_str, flag) -> void*)
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Known callee 0x004142E0: __thiscall(this, a, b), two stack args (order: arg1 = D980 result, arg2 = 664C30 result)
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0041E160 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name SortedVector::insertUniqueOrThrow
+// @class SortedVector
+// @summary Inserts *a into the sorted vector if absent (returns true); otherwise returns false, or when flag is set builds a message from *a and throws.
+bool __thiscall fn_0047D670(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag) {
+    // Local copy of *a used as the insertion key.
+    uint32_t key = *a;
+    if (ext_0041DFC0(self, &key)) {
+        return true;
+    }
+
+    // Original asm reads *b unconditionally and stores it in a stack slot; the value is not otherwise used.
+    (void)*b;
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *a, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *a);
+    void* singleton = ext_00477030();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0041E160);
+    return false;
+}
+} // namespace lift_0041E160
+} // namespace lift_0047D670

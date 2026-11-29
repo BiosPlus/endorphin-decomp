@@ -270,3 +270,21 @@ void fn_00687260(void* self, const std::string* src, std::string* dst, uint32_t 
     }
 }
 } // namespace lift_00687260
+
+// [0x0068B7E0] sub_0068B7E0 (9 bytes)
+namespace lift_0068B7E0 {
+// @name sub_0068B7E0
+// @summary Auto-lifted identical-shape clone of 0x005356F0 (OglRenderer::vfunc_115).
+namespace lift_005356F0 {
+extern void ext_0068AE30(void* self);
+
+// @name OglRenderer::vfunc_115
+// @class OglRenderer
+// @summary Clears the byte flag at this+0x37, then tail-calls sub_00534F30 with the same this.
+// @field OglRenderer +0x37 uint8_t field_0x37
+void fn_0068B7E0(void* self) {
+    lift_field<uint8_t>(self, 0x50) = 1;
+    ext_0068AE30(self);
+}
+} // namespace lift_005356F0
+} // namespace lift_0068B7E0
