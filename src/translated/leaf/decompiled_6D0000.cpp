@@ -5297,3 +5297,45 @@ extern void __fastcall fn_006DE140(void* self)
     }
 }
 } // namespace lift_006DE140
+
+// [0x006D2590] sub_006D2590 (160 bytes)
+namespace lift_006D2590 {
+// Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
+extern void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+// Known callee 0x006D23B0: Fill8DwordsReturnSelf (Copies eight 32-bit stack arguments into the buffer at the hidden pointer and returns that pointer.)
+extern void* __thiscall ext_006D23B0(void* self,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void __cdecl ext_006D80A0(void);
+
+// @name Vec4d::addAndForwardToRet
+// @class unknown
+// @summary Adds four doubles from self and a (component-wise), stores the sum as eight dwords via ext_006D23B0, forwards the stack buffer to ext_006D2390 on ret, and returns ret.
+// @field unknown +0x00 double field_0x00
+// @field unknown +0x08 double field_0x08
+// @field unknown +0x10 double field_0x10
+// @field unknown +0x18 double field_0x18
+extern void* __thiscall fn_006D2590(void* self, void* ret, const void* a)
+{
+    double sum[4];
+    sum[0] = lift_field<double>(a, 0x00) + lift_field<double>(self, 0x00);
+    sum[1] = lift_field<double>(a, 0x08) + lift_field<double>(self, 0x08);
+    sum[2] = lift_field<double>(a, 0x10) + lift_field<double>(self, 0x10);
+    sum[3] = lift_field<double>(a, 0x18) + lift_field<double>(self, 0x18);
+
+    uint32_t w[8];
+    for (int i = 0; i < 4; ++i) {
+        const uint64_t bits = std::bit_cast<uint64_t>(sum[i]);
+        w[2 * i]     = static_cast<uint32_t>(bits);
+        w[2 * i + 1] = static_cast<uint32_t>(bits >> 32);
+    }
+
+    uint32_t hidden[8]{};
+    ext_006D23B0(hidden, w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]);
+
+    ext_006D2390(ret, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sum[1])));
+    ext_006D80A0();
+    return ret;
+}
+} // namespace lift_006D2590
