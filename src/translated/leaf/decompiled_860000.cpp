@@ -1661,3 +1661,60 @@ extern uint32_t fn_0086FEE0(void* stream, uint32_t* out_value) {
     return ext_0085BC20(stream) - start_pos;
 }
 } // namespace lift_0086FEE0
+
+// [0x0086CD20] sub_0086CD20 (144 bytes)
+namespace lift_0086CD20 {
+// Known callee 0x0085BC20: GetField08 (Returns the 32-bit value at offset +0x08 of the object pointed to by the first stack argument.)
+extern uint32_t ext_0085BC20(uint32_t self_ptr);
+// Known callee 0x0085BF70: CloneStreamHandle (Allocates a stream handle, optionally dereferences the source's inner buffer, increments its refcount, and initializes the clone's fields.)
+extern void* ext_0085BF70(void* src);
+// Known callee 0x00859E00: streamSeek (Seeks within a stream or buffer object using mode 0 (relative to current), 1 (relative to end), or 2 (absolute), returning 0 on success or 0x1d if out of bounds.)
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+// Known callee 0x0086FEE0: ReadTaggedVarInt (Decodes a 3-bit-tagged variable-length integer from a byte stream into out_value and returns bytes consumed.)
+extern uint32_t ext_0086FEE0(void* stream, uint32_t* out_value);
+// Known callee 0x0086FE40: ReadVarLengthUInt32 (Reads a variable-length big-endian uint32 (or -1 for 0x80) from the stream and returns bytes consumed.)
+extern uint32_t ext_0086FE40(void* stream, uint32_t* out_value);
+
+// Guest (32-bit) address of a host pointer, used for values stored into guest-layout fields.
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name StreamState::initFromSource
+// @class Unknown
+// @summary Fills a stream-state record from a source stream: clones the handle, reads a tagged int and a varint, seeks if the flag bit is clear, and returns the GetField08 delta from entry.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+uint32_t fn_0086CD20(void* src, uint32_t arg2, uint32_t arg3, void* out) {
+    (void)arg2;
+    (void)arg3;
+
+    const uint32_t base = ext_0085BC20(addr_of(src));
+    void* clone = ext_0085BF70(src);
+    lift_field<uint32_t>(out, 0x04) = addr_of(clone);
+
+    if (clone != nullptr) {
+        lift_field<uint32_t>(out, 0x10) = ext_0085BC20(addr_of(src));
+        ext_0086FEE0(src, reinterpret_cast<uint32_t*>(out));
+        ext_0086FE40(src, &lift_field<uint32_t>(out, 0x0c));
+        lift_field<uint32_t>(out, 0x08) = ext_0085BC20(addr_of(src));
+        lift_field<uint32_t>(out, 0x18) |= 1u;
+
+        // Bit 0x20 of the top byte of field_0x00 suppresses the seek.
+        if (((lift_field<uint32_t>(out, 0x00) >> 24) & 0x20u) == 0) {
+            ext_00859E00(src, lift_field<uint32_t>(out, 0x0c), 0);
+        }
+
+        const uint32_t cur = ext_0085BC20(addr_of(src));
+        const uint32_t delta = lift_field<uint32_t>(out, 0x0c) - lift_field<uint32_t>(out, 0x10);
+        lift_field<uint32_t>(out, 0x14) = cur + delta;
+    }
+
+    return ext_0085BC20(addr_of(src)) - base;
+}
+} // namespace lift_0086CD20
