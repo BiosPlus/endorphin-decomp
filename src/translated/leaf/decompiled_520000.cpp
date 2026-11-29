@@ -3949,3 +3949,59 @@ void* fn_00521D00(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00521D00
+
+// [0x00521B70]
+namespace lift_00521B70 {
+// @name UnknownClass::operator=
+// @class UnknownClass
+// @summary Copy-assigns two tree containers, a 64-byte block, a std::string, and a 32-bit field.
+// @field UnknownClass +0x08 void* tree_0x08
+// @field UnknownClass +0x18 void* tree_0x18
+// @field UnknownClass +0x24 uint8_t[0x40] data_0x24
+// @field UnknownClass +0x64 std::string str_0x64
+// @field UnknownClass +0x80 uint32_t field_0x80
+
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern TreeIter* __thiscall ext_0048AC80(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void __thiscall ext_0048AC00(void* self, const void* other);
+extern uint32_t mem_00924FDC;
+
+void* __thiscall fn_00521B70(void* self, const void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    void* dst_tree1 = dst + 0x08;
+    const void* src_tree1 = src + 0x08;
+    if (dst_tree1 != src_tree1) {
+        void* head = *reinterpret_cast<void**>(dst + 0x0C);
+        void* first = *reinterpret_cast<void**>(head);
+        TreeIter tmp;
+        ext_0048AC80(dst_tree1, &tmp, dst_tree1, first, dst_tree1, head);
+        ext_0048AC00(dst_tree1, src_tree1);
+    }
+
+    void* dst_tree2 = dst + 0x18;
+    const void* src_tree2 = src + 0x18;
+    if (dst_tree2 != src_tree2) {
+        void* head = *reinterpret_cast<void**>(dst + 0x1C);
+        void* first = *reinterpret_cast<void**>(head);
+        TreeIter tmp;
+        ext_0048AC80(dst_tree2, &tmp, dst_tree2, first, dst_tree2, head);
+        ext_0048AC00(dst_tree2, src_tree2);
+    }
+
+    std::memcpy(dst + 0x24, src + 0x24, 0x40);
+
+    using StringAssignFn = void* (__thiscall*)(void*, const void*);
+    reinterpret_cast<StringAssignFn>(mem_00924FDC)(dst + 0x64, src + 0x64);
+
+    *reinterpret_cast<uint32_t*>(dst + 0x80) = *reinterpret_cast<const uint32_t*>(src + 0x80);
+
+    return self;
+}
+} // namespace lift_00521B70
