@@ -3965,3 +3965,24 @@ void fn_0049A9C0(void* self) {
     ext_0049A880(&slot, mem_0093F900);
 }
 } // namespace lift_0049A9C0
+
+// [0x00495250] sub_00495250 (80 bytes)
+namespace lift_00495250 {
+// Known callee 0x00401D20: Object::~Object_scalar (Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.)
+extern void ext_00401D20(void* thisPtr);
+// MSVCP80 IAT slot (std::basic_string<char> destructor); called through the slot.
+extern void* mem_00924FF4;
+
+// @name Unknown::destructStringAndBase_00495250
+// @class Unknown
+// @summary Destructor body: destroys the std::string at +0x170 via its MSVCP80 IAT slot, then runs the base Object destructor. The SEH frame setup/teardown is dropped in the portable form.
+// @field Unknown +0x170 std::string field_0x170
+void fn_00495250(void* self) {
+    // Destroy member std::string at this+0x170 (asm: lea ecx,[esi+0x170]; call [mem_00924FF4]).
+    auto strDtor = *reinterpret_cast<void(**)(void*)>(&mem_00924FF4);
+    strDtor(static_cast<unsigned char*>(self) + 0x170);
+
+    // Base-class destructor (asm: mov ecx,esi; call sub_00401D20).
+    ext_00401D20(self);
+}
+} // namespace lift_00495250
