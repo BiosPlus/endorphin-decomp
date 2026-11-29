@@ -7604,3 +7604,28 @@ void* __thiscall fn_0062B250(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     return self;
 }
 } // namespace lift_0062B250
+
+// [0x0062CD80] sub_0062CD80 (87 bytes)
+namespace lift_0062CD80 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+// Known callee 0x00620350: Unknown::copyConstruct_00620350 (Copy constructor: sets vtable, copies 8-byte range at +4 from src, then copies two doubles at +0x18 and +0x20.)
+extern void* ext_00620350(void* self, void* src);
+
+// @name Unknown::copyConstruct_0062CD80
+// @class Unknown
+// @summary Copy constructor: copies base at +0x00 from src, then sets vtable and copy-constructs the PtrVector sub-object at +0x28.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x28 PtrVector ptrVector
+void fn_0062CD80(void* self, void* src) {
+    // Base copy: ext_00620350(this, src)
+    ext_00620350(self, src);
+
+    // Sub-object at +0x28: vtable slot, then PtrVector copy from src+0x28.
+    void* selfSub = static_cast<uint8_t*>(self) + 0x28;
+    const void* srcSub = static_cast<const uint8_t*>(src) + 0x28;
+
+    lift_field<uint32_t>(self, 0x00) = 0x009791A4u;
+    ext_004A6970(selfSub, srcSub);
+}
+} // namespace lift_0062CD80
