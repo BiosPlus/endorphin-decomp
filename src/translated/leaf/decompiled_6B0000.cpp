@@ -3403,3 +3403,57 @@ int32_t fn_006BC540(void* self, int32_t arg1) {
 }
 } // namespace lift_006BC630
 } // namespace lift_006BC540
+
+// [0x006BA9B0] sub_006BA9B0 (160 bytes)
+namespace lift_006BA9B0 {
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __thiscall ext_006B9D70(void* self);
+// Import slot holding the address of MSVCR80!toupper.
+extern uint32_t mem_009252F4;
+
+// @name Unknown::upperCaseCopy_006BA9B0
+// @class Unknown
+// @summary Initializes a temporary string from self's char buffer, upper-cases every character of it with toupper into the temporary's buffer, initializes out from the temporary, destroys the temporary and returns out.
+// @field Unknown +0x00 const char* field_0x00
+void* __thiscall fn_006BA9B0(void* self, void* out) {
+    // Temporary string object. The original reserves a larger stack region; the
+    // object's size is not recovered, so this buffer is deliberately generous.
+    struct Temp {
+        uint32_t flag;      // original [A-4]: 0 before first init, 1 after out init
+        uint8_t  obj[0x40]; // temporary object A: buffer pointer at +0, length at +4
+    } tmp{};
+    void* a = tmp.obj;
+
+    tmp.flag = 0;
+    ext_006B9D20(a, self);
+
+    // Destroy the temporary on unwind once it is constructed (original SEH state 1).
+    struct Guard {
+        void* obj;
+        bool armed;
+        ~Guard() {
+            if (armed) ext_006B9D70(obj);
+        }
+    } guard{a, true};
+
+    using ToUpperFn = int(__cdecl*)(int);
+    auto toupper_slot = reinterpret_cast<ToUpperFn>(static_cast<uintptr_t>(mem_009252F4));
+
+    uint32_t len = lift_field<uint32_t>(a, 0x04);
+    for (uint32_t i = 0; i < len; ++i) {
+        const char* src = lift_field<const char*>(self, 0x00);
+        int c = toupper_slot(static_cast<int>(src[i]));
+        uint8_t* dst = lift_field<uint8_t*>(a, 0x00);
+        dst[i] = static_cast<uint8_t>(c);
+    }
+
+    ext_006B9D20(out, a);
+    tmp.flag = 1;
+
+    guard.armed = false;
+    ext_006B9D70(a);
+    return out;
+}
+} // namespace lift_006BA9B0
