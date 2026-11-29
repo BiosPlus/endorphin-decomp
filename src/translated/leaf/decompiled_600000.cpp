@@ -6989,3 +6989,61 @@ void* fn_0060F190(void* self, void* out, const void* value) {
 }
 } // namespace lift_00505C00
 } // namespace lift_0060F190
+
+// [0x0060B0F0] sub_0060B0F0 (238 bytes)
+namespace lift_0060B0F0 {
+// @name sub_0060B0F0
+// @summary Auto-lifted identical-shape clone of 0x005192B0 (introsortLoop_005192B0).
+namespace lift_005192B0 {
+// Result of unguarded partition: out[0] = first part end, out[1] = second part start.
+struct UnguardedPartitionResult {
+    uint32_t* first;
+    uint32_t* second;
+};
+
+// Known callee 0x00518D70: sub_00518D70 (Auto-lifted identical-shape clone of 0x00518B00 (unguardedPartition).)
+extern UnguardedPartitionResult* ext_0060A770(UnguardedPartitionResult* out, uint32_t* first, uint32_t* last, void* pred);
+// Callee 0x00518F30: final insertion-sort pass over [first, last).
+extern void ext_0060AB90(uint32_t* first, uint32_t* last, uint32_t pred);
+// Callee 0x00519020: heap-build step used by the depth-exhausted path (5 args, last two are 0).
+extern void ext_0060A600(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t extra0, uint32_t extra1);
+// Known callee 0x005190B0: sub_005190B0 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
+extern void ext_0060AF10(uint32_t* first, uint32_t* last, uint32_t pred);
+extern void ext_005192B0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+
+// @name introsortLoop_005192B0
+// @summary Introsort driver over a uint32_t range: partitions while the range is larger than 32 elements (recursing on the smaller side), falls back to heap sort when depth is exhausted, and finishes with insertion sort.
+void fn_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    while (last - first > 32) {
+        if (depth <= 0) {
+            if ((last - first) * static_cast<ptrdiff_t>(sizeof(uint32_t)) > 4) {
+                ext_0060A600(first, last, pred, 0, 0);
+            }
+            ext_0060AF10(first, last, pred);
+            return;
+        }
+
+        UnguardedPartitionResult mid{};
+        ext_0060A770(&mid, first, last, reinterpret_cast<void*>(static_cast<uintptr_t>(pred)));
+
+        // depth = depth/2 + (depth/2)/2 (truncating signed division, as in the original).
+        int32_t newDepth = depth / 2;
+        newDepth += newDepth / 2;
+
+        const ptrdiff_t leftSize = mid.first - first;
+        const ptrdiff_t rightSize = last - mid.second;
+        if (leftSize >= rightSize) {
+            ext_005192B0(mid.second, last, newDepth, pred);
+            last = mid.first;
+        } else {
+            ext_005192B0(first, mid.first, newDepth, pred);
+            first = mid.second;
+        }
+    }
+
+    if (last - first > 1) {
+        ext_0060AB90(first, last, pred);
+    }
+}
+} // namespace lift_005192B0
+} // namespace lift_0060B0F0
