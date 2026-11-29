@@ -8,7 +8,7 @@
 // Recovered field layout for createFromSource:
 namespace lifted_layout {
 struct createFromSource_Fields {
-    // +0x0   void*                    vtable0  (evidence: 0x0055A390)
-    // +0x4   void*                    vtable1  (evidence: 0x0055A390)
+    // +0x0   void*                    vtable0  (evidence: 0x0055A390, 0x0055A7A0, 0x0055A910, 0x0055ABD0)
+    // +0x4   void*                    vtable1  (evidence: 0x0055A390, 0x0055A7A0, 0x0055A910, 0x0055ABD0)
 };
 } // namespace lifted_layout

@@ -8,6 +8,6 @@
 // Recovered field layout for Singleton_00B47078:
 namespace lifted_layout {
 struct Singleton_00B47078_Fields {
-    // +0x14  uint8_t                  field_0x14  (evidence: 0x006105E0)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x006105E0, 0x00610730)
 };
 } // namespace lifted_layout
