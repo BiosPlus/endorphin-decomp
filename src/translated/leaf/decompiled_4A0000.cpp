@@ -4305,3 +4305,28 @@ void __cdecl fn_004A1100(void* a, void* self, const char* name) {
     }
 }
 } // namespace lift_004A1100
+
+// [0x004A71F0]
+namespace lift_004A71F0 {
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_004A6E20(void* self, void* arg);
+extern uint32_t mem_00925134;
+
+// @name eraseAllInt32Vec
+// @summary Erases the whole [begin,end) range of a 4-byte-element vector, then dispatches on the erase result.
+// @field Vec32 +0x04 int32_t* begin
+// @field Vec32 +0x08 int32_t* end
+void sub_004A71F0(void* self)
+{
+    typedef void (*InvalidParamFn)();
+    InvalidParamFn invalid = (InvalidParamFn)(uintptr_t)mem_00925134;
+    uint8_t* p = (uint8_t*)self;
+    int32_t* end = *(int32_t**)(p + 0x8);
+    if (*(uint32_t*)(p + 0x4) > (uint32_t)(uintptr_t)end) invalid();
+    int32_t* begin = *(int32_t**)(p + 0x4);
+    if ((uint32_t)(uintptr_t)begin > *(uint32_t*)(p + 0x8)) invalid();
+    void* out[2];
+    ext_00596660(self, out, self, begin, self, end);
+    ext_004A6E20(self, out[0]);
+}
+} // namespace lift_004A71F0
