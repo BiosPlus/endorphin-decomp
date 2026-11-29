@@ -136,6 +136,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t field_0x00 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711A20, 0x007155B0, 0x0071F070) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    self_0  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string copy (MSVCP80 basic_string copy ctor, via mem_00924FE0 IAT slot)  (evidence: 0x00475840, 0x004A82D0, 0x004ADA20, 0x0052A140, 0x00557200, 0x005588C0, 0x00595C90, 0x00666BA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    sortedVector  (evidence: 0x0050DDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    src_x  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0

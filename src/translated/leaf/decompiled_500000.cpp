@@ -5342,3 +5342,30 @@ void __thiscall fn_0050DD70(void* self, const char* name) {
     (void)ext_00475960(vec, str, &init_result, true);
 }
 } // namespace lift_0050DD70
+
+// [0x0050DDF0] sub_0050DDF0 (114 bytes)
+namespace lift_0050DDF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x00509420: sub_00509420 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void ext_00509420();
+// IAT slots for MSVCP80 std::string ctor/dtor; the portable std::string below replaces them.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueStringFromCString
+// @class Unknown
+// @summary Copies a C string into a std::string and inserts it into the sorted vector referenced by *this, throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0050DDF0(void* self, const char* a) {
+    using Ext509420Fn = void* (*)();
+    using Ext475960Fn = bool (*)(void* self, const void* a1, const void* a2, bool a3);
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    void* slot = reinterpret_cast<Ext509420Fn>(&ext_00509420)();
+    std::string key(a);
+    void* vec = *static_cast<void**>(self);
+    reinterpret_cast<Ext475960Fn>(&ext_00475960)(vec, &key, &slot, true);
+}
+} // namespace lift_0050DDF0
