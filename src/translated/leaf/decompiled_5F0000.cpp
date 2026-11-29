@@ -2659,3 +2659,47 @@ std::uint32_t* fn_005F4FF0(void* self, std::uint32_t* out, const char* src) {
     return out;
 }
 } // namespace lift_005F4FF0
+
+// [0x005FBEB0] sub_005FBEB0 (140 bytes)
+namespace lift_005FBEB0 {
+// Direct callees (signatures inferred from the asm; bodies are lifted elsewhere).
+extern void ext_00662610(void* tmp, const char* src);                 // builds tmp from literal
+extern void* ext_00474F00(void* self, void* tmp, const char* arg);    // thiscall (this = self+0x18)
+extern std::uint32_t ext_00476360(void* self, void* tmp);             // thiscall (this = self+0x08)
+
+// Import slots (MSVCP80 IAT entries). Called through the slot, never by name.
+extern void* mem_00924FD4; // std::basic_string::operator=(const char*)
+extern void* mem_00924FF4; // std::basic_string::~basic_string()
+
+// Literal passed by the asm as the second argument to ext_00662610.
+extern const char mem_00A92C58[];
+
+using StringAssignFn = void* (*)(void* self, const char* src);
+using StringDtorFn   = void (*)(void* self);
+
+// @name Unknown::buildStringResultFromLiteral_005FBEB0
+// @class Unknown
+// @summary Builds a temporary std::string from a literal and optional source string, assigns it through this+0x18 when arg is non-null, stores the this+0x08 result via ext_00476360 into *out, and returns out.
+// @field Unknown +0x08 uint8_t field_0x08 (sub-object passed by address to ext_00476360; type unknown)
+// @field Unknown +0x18 uint8_t field_0x18 (sub-object passed by address to ext_00474F00 / operator=; type unknown)
+std::uint32_t* fn_005FBEB0(void* self, std::uint32_t* out, const char* arg) {
+    // Temporary std::string (0x1c bytes on MSVC x86) on the stack.
+    alignas(8) unsigned char tmp[0x1c] = {};
+
+    ext_00662610(tmp, mem_00A92C58);
+
+    if (arg != nullptr) {
+        unsigned char* sub18 = static_cast<unsigned char*>(self) + 0x18;
+        void* assigned = ext_00474F00(sub18, tmp, arg);
+        (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(assigned, arg);
+    }
+
+    unsigned char* sub08 = static_cast<unsigned char*>(self) + 0x08;
+    const std::uint32_t result = ext_00476360(sub08, tmp);
+
+    *out = result;
+
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+    return out;
+}
+} // namespace lift_005FBEB0
