@@ -1919,3 +1919,45 @@ uint32_t fn_0080FA60(const char* fmt, ...)
     return result;
 }
 } // namespace lift_0080FA60
+
+// [0x0080FCF0]
+namespace lift_0080FCF0 {
+// @name FormatAllocString
+// @summary Formats a printf-style string into a newly allocated buffer via a growable string record.
+
+
+extern uint8_t mem_00B83EB4[];
+uint32_t ext_0080FBC0(const char* str);
+void ext_0080FAC0(void* self);
+uint32_t ext_0080FAF0(uint32_t* self);
+int32_t ext_0080FB10(void* self);
+uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+void ext_0080FC70(void* self, uint8_t value);
+
+int32_t fn_0080FCF0(uint32_t* out_str, const char* fmt, ...) {
+    *out_str = 0;
+    uint32_t rec = ext_0080FBC0(reinterpret_cast<const char*>(mem_00B83EB4));
+    if (rec == 0) {
+        return -6;
+    }
+
+    va_list ap;
+    va_start(ap, fmt);
+    int32_t result = static_cast<int32_t>(ext_0080DC60(
+        rec,
+        0,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ext_0080FC70)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fmt)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ap)),
+        0));
+    va_end(ap);
+
+    if (result >= 0) {
+        ext_0080FB10(reinterpret_cast<void*>(static_cast<uintptr_t>(rec)));
+        *out_str = ext_0080FAF0(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(rec)));
+    }
+
+    ext_0080FAC0(reinterpret_cast<void*>(static_cast<uintptr_t>(rec)));
+    return result;
+}
+} // namespace lift_0080FCF0
