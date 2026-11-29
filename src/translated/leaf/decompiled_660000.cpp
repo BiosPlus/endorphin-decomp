@@ -5387,3 +5387,77 @@ void fn_00667900(void* self_) {
     }
 }
 } // namespace lift_00667900
+
+// [0x00665F60] sub_00665F60 (216 bytes)
+namespace lift_00665F60 {
+// Known callee 0x00435CC0: AllocTriple (Allocates a 12-byte block and fills it with two dwords and the dword that a3 points to; returns the block or null.)
+extern void* ext_00435CC0(uint32_t a1, uint32_t a2, const uint32_t* a3);
+// Known callee 0x006658A0: hasField0x18 (Returns 1 if the 32-bit field at offset 0x18 is non-zero, otherwise 0.)
+extern uint32_t ext_006658A0(void* self);
+// Known callee 0x006658F0: sub_006658F0 (Auto-lifted identical-shape clone of 0x0049D050 (BoundedAddToField08).)
+extern void ext_006658F0(void* self, uint32_t n);
+// Known callee 0x00665990: StdList::erase (Removes a node from a doubly-linked list and returns an iterator to the next node.)
+extern void* ext_00665990(void* self, void* ret_iter, void* cont, void* node);
+// Known callee 0x00665CA0: Unknown::DrainFront_00665CA0 (While index at +0x8 is not -1 and count at +0x18 exceeds it, unlinks the front list node, frees it, releases its value via virtual slot 0, then tail-calls ReleaseElements_00665B80.)
+extern void ext_00665CA0(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+static inline void* addr_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::relinkFrontNode_00665F60
+// @class Unknown
+// @summary If hasField0x18(self), erases the front node of the list at self+0x14, calls two virtual slots (+8, +0x10) on its value, allocates a triple block into self+0x20's list, and drains the front of self.
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+void fn_00665F60(void* self) {
+    if ((ext_006658A0(self) & 0xFFu) == 0) return;
+
+    auto invalid_param = [] {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    uint8_t* const list = static_cast<uint8_t*>(self) + 0x10;
+
+    uint32_t sentinel = lift_field<uint32_t>(self, 0x14);
+    uint32_t node = lift_field<uint32_t>(addr_ptr(sentinel), 4);
+    if (node == sentinel) invalid_param();
+    if (node == lift_field<uint32_t>(list, 4)) invalid_param();
+    uint32_t value = lift_field<uint32_t>(addr_ptr(node), 8);
+
+    uint32_t head = lift_field<uint32_t>(list, 4);
+    uint32_t first = lift_field<uint32_t>(addr_ptr(head), 4);
+    if (first == head) invalid_param();
+
+    uint32_t ret_iter[2] = {0, 0};
+    ext_00665990(list, ret_iter, list, addr_ptr(first));
+
+    // Two virtual calls on the value object: slot +8, then slot +0x10.
+    void* obj = addr_ptr(value);
+    uint32_t vt = lift_field<uint32_t>(obj, 0);
+    uint32_t slot8 = lift_field<uint32_t>(addr_ptr(vt), 8);
+    reinterpret_cast<void (*)(void*)>(addr_ptr(slot8))(obj);
+
+    vt = lift_field<uint32_t>(obj, 0);
+    uint32_t slot16 = lift_field<uint32_t>(addr_ptr(vt), 0x10);
+    reinterpret_cast<void (*)(void*)>(addr_ptr(slot16))(obj);
+
+    uint32_t x = lift_field<uint32_t>(self, 0x20);
+    uint32_t x_next = lift_field<uint32_t>(addr_ptr(x), 4);
+    uint32_t value_slot = value;
+    void* block = ext_00435CC0(x, x_next, &value_slot);
+
+    void* field_1c = static_cast<uint8_t*>(self) + 0x1c;
+    ext_006658F0(field_1c, 1);
+
+    uint32_t block_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block));
+    lift_field<uint32_t>(addr_ptr(x), 4) = block_addr;
+    uint32_t blk_next = lift_field<uint32_t>(addr_ptr(block_addr), 4);
+    lift_field<uint32_t>(addr_ptr(blk_next), 0) = block_addr;
+
+    ext_00665CA0(self);
+}
+} // namespace lift_00665F60
