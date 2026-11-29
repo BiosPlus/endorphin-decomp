@@ -4030,3 +4030,40 @@ void* sub_005CC390(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_005CC390
+
+// [0x005C1C80] sub_005C1C80 (165 bytes)
+namespace lift_005C1C80 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern DWORD mem_00B43D80;
+extern DWORD mem_00B43D7C;
+// MSVCP80 std::string ctor/dtor import slots (called indirectly through the IAT).
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+// @name InsertStaticTaggedStringIntoVector
+// @summary Lazily initializes the static std::string at 0xB43D7C, builds a temporary std::string from the C-string argument, and inserts it into the sorted vector owned by self (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005C1C80(void* self, const char* arg) {
+    // Guard-initialize the static string object (bit 0 of the guard DWORD).
+    if ((mem_00B43D80 & 1u) == 0) {
+        mem_00B43D80 |= 1u;
+        ext_0067A670(&mem_00B43D7C);
+        mem_00B43D7C = 0x962cc4u;
+    }
+
+    // Temporary std::string built from the argument (MSVC x86 std::string is 0x1C bytes).
+    alignas(4) unsigned char tmp[0x1C];
+    mem_00924FE4(tmp, arg);
+
+    // Context slot: a stack DWORD holding the address of the static object.
+    DWORD slot = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B43D7C));
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    mem_00924FF4(tmp);
+}
+} // namespace lift_005C1C80
