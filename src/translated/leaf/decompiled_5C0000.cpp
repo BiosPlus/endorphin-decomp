@@ -3726,3 +3726,38 @@ void fn_005C1910(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_005C1910
+
+// [0x005C19C0] sub_005C19C0 (165 bytes)
+namespace lift_005C19C0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, self = ECX; stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall, self = ECX; a1 = std::string*, a2 = const void* key slot; a3 = throw-on-duplicate flag.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Static object guarded by the one-time-init flag byte at mem_00B43D60 (bit 0).
+extern int mem_00B43D60;
+extern int mem_00B43D5C;
+// MSVCP80 std::string ctor/dtor IAT slots used by the original; replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameOnce_005C19C0
+// @class Unknown
+// @summary One-time initializes a static object (guard bit 0 of mem_00B43D60), then inserts a copy of the given std::string into the sorted vector at self+0x00 with duplicate-throwing semantics.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C19C0(void* self, const char* name) {
+    auto* guard = reinterpret_cast<uint8_t*>(&mem_00B43D60);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B43D5C, 0);
+        // Install the static object's vtable pointer (value from the original code).
+        *reinterpret_cast<DWORD*>(&mem_00B43D5C) = 0x00962604;
+    }
+
+    (void)&mem_00924FE4;  // metadata-only: original std::string ctor slot
+    (void)&mem_00924FF4;  // metadata-only: original std::string dtor slot
+    std::string tmp(name);
+    const void* slot = &mem_00B43D5C;
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &tmp, &slot, true);
+}
+} // namespace lift_005C19C0
