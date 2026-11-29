@@ -2181,3 +2181,56 @@ void fn_005C06E0(void* self) {
     lift_field<DWORD>(self, 0x08) = 0;
 }
 } // namespace lift_005C06E0
+
+// [0x005CDE20] sub_005CDE20 (211 bytes)
+namespace lift_005CDE20 {
+// Known callee 0x004276B0: copy-constructs a std::string at dst from src (cdecl); returns dst.
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005C7D20: lazily initializes the global string at 0x00B444F0 once and returns its address.
+extern void* ext_005C7D20(void);
+// Known callee 0x005CD120: Vector::InsertSortedUnique (thiscall, one stack arg); returns true if inserted.
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x004142E0 (sub_004142E0): constructs the exception object (thiscall, one stack arg).
+extern void ext_004142E0(void* self, const void* arg);
+// IAT jump thunk forwarding to MSVCR80!_CxxThrowException.
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// IAT slot holding the std::string copy-ctor (replaced by RAII std::string; referenced for metadata only).
+extern int mem_00924FE0;
+// IAT slot holding the std::string dtor (replaced by RAII std::string; referenced for metadata only).
+extern int mem_00924FF4;
+// _ThrowInfo passed to _CxxThrowException.
+extern int mem_009D1278;
+
+// @name Vector::insertSortedUniqueOrThrow_005CDE20
+// @class Vector
+// @summary Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and throwIfDuplicate is set, throws an exception built from the DWORD at codeArg.
+bool fn_005CDE20(void* self, const std::string* value, const void* codeArg, unsigned char throwIfDuplicate) {
+    (void)&mem_00924FE0; // boilerplate IAT slot: std::string copy-ctor
+    (void)&mem_00924FF4; // boilerplate IAT slot: std::string dtor
+
+    const DWORD code = lift_field<DWORD>(codeArg, 0);
+
+    bool inserted;
+    {
+        std::string key(*value);
+        inserted = ext_005CD120(self, &key);
+    }
+    if (inserted) {
+        return true;
+    }
+    if (throwIfDuplicate == 0) {
+        return false;
+    }
+
+    // Duplicate with throw requested: the asm builds a temporary copy of *value, then
+    // constructs the exception object (its first DWORD holds the code) and throws it.
+    alignas(8) unsigned char msg[0x18] = {};
+    ext_004276B0(msg, value);
+
+    alignas(8) unsigned char exc[0x20] = {};
+    lift_field<DWORD>(exc, 0) = code;
+    ext_004142E0(exc + 4, ext_005C7D20());
+    ext_006A6DD2(exc, &mem_009D1278);
+    return false; // unreachable: _CxxThrowException does not return
+}
+} // namespace lift_005CDE20
