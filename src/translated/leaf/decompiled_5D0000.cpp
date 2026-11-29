@@ -1836,17 +1836,16 @@ void fn_005DFEB0(void* self, uint32_t a1, const void* a2) {
 
 // [0x005DFD20] sub_005DFD20 (271 bytes)
 namespace lift_005DFD20 {
-// MSVC 2005 std::string (MSVCP80) is 0x18 bytes; it is kept opaque here and only
-// manipulated through the imported copy/ctor/dtor slots.
+// MSVC x86 std::string (MSVCP80) is 0x1C bytes; kept opaque and only manipulated
+// through the imported copy/ctor/dtor slots.
 struct MsvcString {
-    uint8_t raw[0x18];
+    uint8_t raw[0x1C];
 };
 
 // Stack argument block (0x20 bytes, popped by `ret 0x20`).
 struct KeyArg {
-    MsvcString key;      // +0x00 key string, passed by value
-    uint32_t   field_18; // +0x18 not read by this function
-    uint32_t   tag;      // +0x1C returned to the caller
+    MsvcString key; // +0x00 key string, passed by value
+    uint32_t   tag; // +0x1C returned to the caller
 };
 
 // Known callees (see CALLEES metadata).
