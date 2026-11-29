@@ -6678,3 +6678,28 @@ void fn_00434500(void* self, void* obj) {
 }
 } // namespace lift_00434450
 } // namespace lift_00434500
+
+// [0x00437300] sub_00437300 (33 bytes)
+namespace lift_00437300 {
+// Known callee 0x00465B30: get_global_field_0x58 (returns a pointer-sized object used by this lift; dereferenced at +0x14)
+extern void* __fastcall ext_00465B30(void* self);
+// Known callee 0x0046F890: sub_0046F890 (takes the value at +0x14 in ECX, returns a bool in AL)
+extern uint8_t __fastcall ext_0046F890(void* self);
+// Known callee 0x00436BE0: sub_00436BE0 (tail-called with ECX = this)
+extern void* __fastcall ext_00436BE0(void* self);
+// Known callee 0x00436C90: sub_00436C90 (tail-called with ECX = this)
+extern void* __fastcall ext_00436C90(void* self);
+
+// @name Unknown::dispatchOnGlobalField14
+// @summary Fetches the object from ext_00465B30, passes its +0x14 value to ext_0046F890, then tail-dispatches to ext_00436BE0 or ext_00436C90 on the returned flag.
+// @field Unknown +0x14 uint32_t field_0x14
+extern void* __fastcall fn_00437300(void* self) {
+    void* global_obj = ext_00465B30(self);
+    uint32_t value = lift_field<uint32_t>(global_obj, 0x14);
+    uint8_t flag = ext_0046F890(reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
+    if (flag != 0) {
+        return ext_00436BE0(self);
+    }
+    return ext_00436C90(self);
+}
+} // namespace lift_00437300
