@@ -5339,3 +5339,33 @@ void fn_004BF570() {
     register_key(mem_00A9EFC0, ext_004BF220);
 }
 } // namespace lift_004BF570
+
+// [0x004BE590]
+namespace lift_004BE590 {
+uint32_t* ext_004BE470(void* self, uint32_t* out, const void* flag);
+    void ext_0067A670(void* self);
+    void ext_004BE400(void* self, const char* name, uint32_t arg);
+    void ext_004BE010(void* self, const char* arg);
+
+    extern uint32_t mem_00AE16E0;
+    extern uint32_t mem_00AE16DC;
+    extern uint32_t mem_009440B4;
+    extern const char mem_00944258[];
+    extern const char mem_00944244[];
+
+// @name registerPairInteractionDisplayName
+// @summary Registers the "pairInteraction" handler and "generateDisplayName" property on a label derived from the argument.
+void fn_004BE590(void* arg0) {
+    uint32_t label = 0;
+    ext_004BE470(arg0, &label, nullptr);
+
+    if ((mem_00AE16E0 & 1) == 0) {
+        mem_00AE16E0 |= 1;
+        ext_0067A670(&mem_00AE16DC);
+        mem_00AE16DC = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_009440B4));
+    }
+
+    ext_004BE400(&label, mem_00944258, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE16DC)));
+    ext_004BE010(&label, mem_00944244);
+}
+} // namespace lift_004BE590
