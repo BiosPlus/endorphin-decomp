@@ -6005,3 +6005,76 @@ extern uint32_t __fastcall fn_0050C060(void* self, uint32_t edx_unused, uint32_t
     return a2;
 }
 } // namespace lift_0050C060
+
+// [0x00507900] sub_00507900 (335 bytes)
+namespace lift_00507900 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00504A30: ResolveTypeInfoNameAndForward_00504A30 (Gets the name of the global type_info node, builds a std::string from it, passes that string plus the first argument to ext_0066AC90, and returns the first argument.)
+extern void* ext_00504A30(void* a1);
+extern void* ext_00507690(void* self, void* src);
+// Known callee 0x00523220: constructInterpreter_vtable94F74C (Derived-class constructor: runs InterpreterSubclass base ctor (ext_00526DC0), installs vtable 0x0094F74C, zeroes the nine trailing fields at +0xC0..+0xE8, returns this. The MSVC SEH frame (fs:[0] push/pop) is dropped; it only matters on unwind.)
+extern void* ext_00523220(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(const void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+// MSVCP80 IAT slots: basic_string(const char*) and operator+(string, string).
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+namespace {
+
+inline const void* image_ptr(uintptr_t va) {
+    return reinterpret_cast<const void*>(va);
+}
+
+// Address of an IAT slot's current function pointer.
+template <typename Fn>
+inline Fn iat_slot(const int& slot) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<void* const*>(&slot));
+}
+
+}  // namespace
+
+// @name ObjectFactoryOrThrowTypeMismatch_00507900
+// @summary If a1 is null, allocate a 0xEC-byte interpreter and construct it. Otherwise dynamic_cast a1 to the expected type; on success allocate, construct via ext_00507690 and return that result; on failure build a message from the type name and throw it.
+void* fn_00507900(void* a1) {
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(0xEC);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00523220(obj);
+    }
+
+    void* cast = ext_006A6E9E(a1, 0, image_ptr(0x00A4090Cu), image_ptr(0x00A40E4Cu), 0);
+    if (cast == nullptr) {
+        // Type mismatch: build "<literal><type name>" and throw it.
+        alignas(8) unsigned char name_str[0x20];
+        alignas(8) unsigned char literal_str[0x20];
+        alignas(8) unsigned char concat_str[0x18];
+        alignas(8) unsigned char exc[0x28];
+
+        void* name = ext_00504A30(name_str);
+
+        using StrCtorFn = void* (*)(void*, const char*);
+        using StrConcatFn = void* (*)(void*, void*, void*);
+        iat_slot<StrCtorFn>(mem_00924FE4)(literal_str,
+                                          reinterpret_cast<const char*>(image_ptr(0x0092F9D4u)));
+        void* combined = iat_slot<StrConcatFn>(mem_00924FD0)(concat_str, literal_str, name);
+
+        ext_00403560(exc, combined);
+        ext_006A6DD2(exc, image_ptr(0x009D47A4u));
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0xEC);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00507690(obj, cast);
+}
+} // namespace lift_00507900
