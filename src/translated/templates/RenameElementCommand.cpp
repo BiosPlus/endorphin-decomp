@@ -198,3 +198,50 @@ void fn_004BC940(void* self) {
 }
 } // namespace lift_004BC900
 } // namespace lift_004BC940
+
+// [0x004BA4C0] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_3 (191 bytes)
+namespace lift_004BA4C0 {
+// Helper that formats two name fields of the command into a temporary string.
+extern void* ext_00435D00(void* out, const void* fmtA, void* fieldA, const void* fmtB, void* fieldB);
+// MSVCP80 import slots (IAT entries); the values are read at runtime, never called directly.
+extern int mem_00924E4C;  // basic_ostringstream ctor
+extern int mem_00924E94;  // operator<<(ostream&, const string&)
+extern int mem_00924E54;  // basic_ostringstream::str()
+extern int mem_00924E58;  // basic_ostringstream dtor
+
+// @name PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_3
+// @class PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand
+// @summary Builds a rename description string from the command's name fields and returns the argument unchanged.
+// @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x18 void* field_0x18
+// @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x34 void* field_0x34
+void* fn_004BA4C0(void* self, void* arg) {
+    // Opaque storage for the MSVC std::ostringstream temporary (0x90 bytes on the stack).
+    alignas(8) unsigned char stream_buf[0x90] = {};
+
+    using CtorFn = void (*)(void* stream, int mode);
+    using ShlFn  = void* (*)(void* stream, void* str);
+    using DtorFn = void (*)(void* stream);
+
+    auto ctor = *reinterpret_cast<CtorFn*>(&mem_00924E4C);
+    auto shl  = *reinterpret_cast<ShlFn*>(&mem_00924E94);
+    auto dtor = *reinterpret_cast<DtorFn*>(&mem_00924E58);
+
+    ctor(stream_buf, 1);
+
+    void* self18 = static_cast<unsigned char*>(self) + 0x18;
+    void* self34 = static_cast<unsigned char*>(self) + 0x34;
+
+    alignas(8) unsigned char tmp[0x20] = {};
+    void* s1 = ext_00435D00(tmp, reinterpret_cast<const void*>(0x0094419C), self18,
+                            reinterpret_cast<const void*>(0x009441A4), self34);
+    shl(stream_buf, s1);
+
+    void* s2 = ext_00435D00(tmp, reinterpret_cast<const void*>(0x0094419C), self18,
+                            reinterpret_cast<const void*>(0x009441A4), self34);
+    shl(stream_buf, s2);
+
+    (void)&mem_00924E54;  // ostringstream::str() import; result is unused here
+    dtor(stream_buf);
+    return arg;
+}
+} // namespace lift_004BA4C0
