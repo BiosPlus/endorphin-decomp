@@ -5046,3 +5046,78 @@ void* __thiscall fn_0062A460(void* self, void** out, const char* arg2) {
     return out;
 }
 } // namespace lift_0062A460
+
+// [0x0062F970] sub_0062F970 (348 bytes)
+namespace lift_0062F970 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ecx, src on stack; returns self)
+extern void ext_00403560();
+// Known callee 0x0060E820: sub_0060E820 (returns a pointer to a string object for the given dst)
+extern void ext_0060E820();
+// Known callee 0x0062E380: sub_0062E380 (18B; thiscall with this=ecx)
+extern void ext_0062E380();
+// Known callee 0x0062F5D0: sub_0062F5D0 (141B; thiscall with this=ecx, one stack arg)
+extern void ext_0062F5D0();
+// IAT thunks
+extern void ext_006A5C62();  // thunk_MFC80_ord_762 (operator new)
+extern void ext_006A6DD2();  // thunk_MSVCR80__CxxThrowException
+extern void ext_006A6E9E();  // thunk_MSVCR80___RTDynamicCast
+// IAT slots in .rdata (indirect calls through pointer)
+extern int mem_00924FE4;     // MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FD0;     // MSVCP80 operator+(string, string)
+
+namespace {
+using NewFn      = void* (*)(size_t);
+using ThisFn1    = void* (*)(void* self);
+using ThisFn2    = void* (*)(void* self, const void* arg);
+using CastFn     = void* (*)(const void* obj, ptrdiff_t vfDelta, const void* srcType, const void* dstType, int isRef);
+using ThrowFn    = void (*)(void* obj, const void* typeInfo);
+
+template <typename F>
+inline F as(const int& slot) {
+    return reinterpret_cast<F>(*reinterpret_cast<void* const*>(&slot));
+}
+}  // namespace
+
+// @name StringExceptionOrNew_0062F970
+// @summary Cross-cast src via __RTDynamicCast to the expected type; on success allocate 0x90 bytes, construct the object with sub_0062F5D0 and set its vtable to 0x979694. On failure throw a StringExceptionWithMember built from a message string. Null src yields a freshly constructed default object (or null when allocation fails).
+// @field StringExceptionWithMember +0x00 void* vtable
+void* fn_0062F970(const void* src) {
+    if (src == nullptr) {
+        void* obj = reinterpret_cast<NewFn>(ext_006A5C62)(0x90);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return reinterpret_cast<ThisFn1>(ext_0062E380)(obj);
+    }
+
+    void* dyn = reinterpret_cast<CastFn>(ext_006A6E9E)(
+        src, 0,
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A94FEC)),
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A98B28)),
+        0);
+
+    if (dyn == nullptr) {
+        // Build message: literal + *sub_0060E820(&tmp), then throw.
+        alignas(8) unsigned char tmp[0x20] = {};
+        void* nameStr = reinterpret_cast<ThisFn2>(ext_0060E820)(tmp, nullptr);
+        alignas(8) unsigned char lit[0x20] = {};
+        as<ThisFn2>(mem_00924FE4)(lit, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0092F9D4)));
+        alignas(8) unsigned char msg[0x20] = {};
+        reinterpret_cast<void* (*)(void*, const void*, const void*)>(
+            *reinterpret_cast<void* const*>(&mem_00924FD0))(msg, lit, nameStr);
+        alignas(8) unsigned char exc[0x20] = {};
+        reinterpret_cast<ThisFn2>(ext_00403560)(exc, msg);
+        reinterpret_cast<ThrowFn>(ext_006A6DD2)(
+            exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4)));
+        return nullptr;
+    }
+
+    void* obj = reinterpret_cast<NewFn>(ext_006A5C62)(0x90);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    reinterpret_cast<ThisFn2>(ext_0062F5D0)(obj, dyn);
+    *reinterpret_cast<void**>(obj) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00979694));
+    return obj;
+}
+} // namespace lift_0062F970
