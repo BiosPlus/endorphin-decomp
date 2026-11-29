@@ -2619,3 +2619,63 @@ void fn_004C3D40() {
     string_dtor(s1);
 }
 } // namespace lift_004C3D40
+
+// [0x004C3E40]
+namespace lift_004C3E40 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x006798D0: sub_006798D0 (91B)
+extern void* ext_006798D0(void* arg1, void* arg2);
+// Known callee 0x006790C0: sub_006790C0 (122B)
+extern void ext_006790C0(void* self);
+// Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0041E540();
+// Known callee 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0 (Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and flag is set, throws an exception built from *code_arg.)
+extern bool ext_004C34B0(void* self, const void* arg1, const void* arg2, uint8_t arg3);
+// Known callee 0x0043A910: sub_0043A910 (245B)
+extern void ext_0043A910(void* self, const void* arg1, const void* arg2, uint8_t arg3);
+// MSVCP80 IAT slots (std::string members, __thiscall).
+extern uint32_t mem_00924FEC; // basic_string::empty
+extern uint32_t mem_00924FDC; // basic_string::operator=
+extern uint32_t mem_00924FF4; // basic_string::~basic_string
+
+// @name registerBoolStringEntries_004C3E40
+// @summary Builds a bool-derived string via 0x0066AD10 into a temporary; if the caller's string is empty it takes that value; if the flag byte at frame+0x64 is set, normalises it through 0x0041CDA0/0x006798D0/0x006790C0; then inserts the string into two sorted vectors on the object returned by 0x0041E540 (+0x04 and +0x14).
+// @field Unknown +0x04 Vector field_0x04
+// @field Unknown +0x14 Vector field_0x14
+void fn_004C3E40() {
+    // Stack frame of the original (0x44 bytes after SEH setup). Offsets are relative to the
+    // original esp; SEH unwind-state stores are omitted (no effect on results).
+    alignas(8) uint8_t frame[0x70] = {};
+
+    ext_0066AD10(frame + 0x00, 0x00A32AA8u);
+
+    using EmptyFn  = bool (*)(void* self);
+    using AssignFn = void* (*)(void* self, const void* src);
+    using DtorFn   = void (*)(void* self);
+
+    if (reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC))(frame + 0x48)) {
+        reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(frame + 0x48, frame + 0x00);
+    }
+
+    if (frame[0x64] != 0) {
+        void* s = ext_0041CDA0(frame + 0x1C);
+        void* r = ext_006798D0(s, frame + 0x00);
+        ext_006790C0(r);
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x1C);
+    }
+
+    void* self = ext_0041E540();
+
+    // Code slot: reuses the frame+0x64 word (the flag byte was consumed above) and holds 0x004C00F0.
+    *reinterpret_cast<uint32_t*>(frame + 0x64) = 0x004C00F0u;
+    ext_004C34B0(static_cast<uint8_t*>(self) + 0x04, frame + 0x48, frame + 0x64, 1);
+
+    ext_0043A910(static_cast<uint8_t*>(self) + 0x14, frame + 0x48, frame + 0x00, 1);
+
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x00);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x48);
+}
+} // namespace lift_004C3E40
