@@ -2240,3 +2240,113 @@ void fn_00791210(void* self, const void* src) {
     lift_field<double>(self, 0x1b8) = lift_field<double>(self, 0xd0) + lift_field<double>(self, 0xd0);
 }
 } // namespace lift_00791210
+
+// [0x00791610] sub_00791610 (556 bytes)
+namespace lift_00791610 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+extern double mem_0092A278; // loop start parameter t0 (fld qword)
+extern double mem_0092A270; // 1.0 (fdivr qword)
+
+namespace {
+inline void store_f64(char* dst, double v) {
+    std::memcpy(dst, &v, sizeof(v));
+}
+} // namespace
+
+// @name Unknown::buildSampleTables_00791610
+// @class Unknown
+// @summary Reallocates two sample buffers of (n+1) entries and fills them by evaluating
+//          cubic/quadratic polynomials in t, where t runs from mem_0092A278 in steps of 1/n.
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x68 double field_0x68
+// @field Unknown +0x70 double field_0x70
+// @field Unknown +0x78 double field_0x78
+// @field Unknown +0x80 double field_0x80
+// @field Unknown +0x88 double field_0x88
+// @field Unknown +0x90 double field_0x90
+// @field Unknown +0x98 double field_0x98
+// @field Unknown +0xa0 double field_0xa0
+// @field Unknown +0xa8 double field_0xa8
+// @field Unknown +0xb0 double field_0xb0
+// @field Unknown +0xb8 double field_0xb8
+// @field Unknown +0xc0 double field_0xc0
+// @field Unknown +0xc8 double field_0xc8
+// @field Unknown +0xd0 double field_0xd0
+// @field Unknown +0xd8 double field_0xd8
+// @field Unknown +0xe0 double field_0xe0
+// @field Unknown +0x168 double field_0x168
+// @field Unknown +0x170 double field_0x170
+// @field Unknown +0x178 double field_0x178
+// @field Unknown +0x180 double field_0x180
+// @field Unknown +0x188 double field_0x188
+// @field Unknown +0x190 double field_0x190
+// @field Unknown +0x198 double field_0x198
+// @field Unknown +0x1a0 double field_0x1a0
+// @field Unknown +0x1a8 double field_0x1a8
+// @field Unknown +0x1b0 double field_0x1b0
+// @field Unknown +0x1b8 double field_0x1b8
+// @field Unknown +0x1c0 double field_0x1c0
+// @field Unknown +0x228 uint32_t field_0x228
+// @field Unknown +0x234 void* field_0x234
+// @field Unknown +0x23c void* field_0x23c
+void fn_00791610(void* self) {
+    auto d = [self](ptrdiff_t off) -> double { return lift_field<double>(self, off); };
+
+    uint32_t n = static_cast<uint32_t>(lift_field<int32_t>(self, 0x20)) *
+                 static_cast<uint32_t>(lift_field<int32_t>(self, 0x18));
+
+    if (void* old = lift_field<void*>(self, 0x234)) {
+        ext_006A5C5C(old);
+    }
+    if (void* old = lift_field<void*>(self, 0x23c)) {
+        ext_006A5C5C(old);
+    }
+
+    uint32_t count = n + 1;
+    lift_field<uint32_t>(self, 0x228) = count * 4u;
+    uint32_t bytes = count * 32u; // (4*count) << 3
+
+    char* a = static_cast<char*>(ext_006A5C62(bytes));
+    lift_field<void*>(self, 0x234) = a;
+    char* b = static_cast<char*>(ext_006A5C62(bytes));
+    lift_field<void*>(self, 0x23c) = b;
+
+    double r = mem_0092A270 / static_cast<double>(n); // 1.0 / n
+    double t = mem_0092A278;
+
+    char* e = a + 16; // first buffer: 16-byte stride, four doubles written at e-16..e+8
+    for (uint32_t k = 0; k < count; ++k) {
+        double t2 = t * t;
+        double t3 = t2 * t;
+
+        double x8 = ((d(0x68) * t3 + d(0x78) * t) + d(0x70) * t2) + d(0x80);
+        double x1 = ((d(0x88) * t3 + d(0x90) * t2) + d(0x98) * t) + d(0xa0);
+        double x2 = ((d(0xa8) * t3 + d(0xb8) * t) + d(0xb0) * t2) + d(0xc0);
+        double x3 = ((d(0xc8) * t3 + d(0xd0) * t2) + d(0xd8) * t) + d(0xe0);
+
+        store_f64(e - 16, x8);
+        store_f64(e - 8, x1);
+        store_f64(e, x2);
+        store_f64(e + 8, x3);
+        e += 16;
+
+        // second buffer: 32-byte stride, quadratic polynomials
+        double v4 = (d(0x168) * t2 + d(0x170) * t) + d(0x178);
+        double v5 = (d(0x180) * t2 + d(0x188) * t) + d(0x190);
+        double v6 = (d(0x198) * t2 + d(0x1a0) * t) + d(0x1a8);
+        double v7 = (d(0x1b0) * t2 + d(0x1b8) * t) + d(0x1c0);
+
+        store_f64(b + 0, v4);
+        store_f64(b + 8, v5);
+        store_f64(b + 16, v6);
+        store_f64(b + 24, v7);
+        b += 32;
+
+        t = t + r;
+    }
+}
+} // namespace lift_00791610
