@@ -356,6 +356,7 @@ struct Unknown_Fields {
     // +0x4   uint8_t* field_0x04 (self begin pointer)  (evidence: 0x0065DAD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer to subobject; its +0xC holds a function pointer)  (evidence: 0x005F56E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (vector begin, iterated as uint32 pointers)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    provider  (evidence: 0x0071C2A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ptrToSrcPlus14  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ptrToSubobject  (evidence: 0x007155B0, 0x00715710) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 range1_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x4
@@ -1135,6 +1136,7 @@ struct Unknown_Fields {
     // +0x34  uint8_t                  field_0x34  (evidence: 0x004622F0, 0x005327F0, 0x00532870, 0x007126A0, 0x00712780, 0x007155B0, 0x0078C280) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    field_0x34  (evidence: 0x00441C10, 0x00469180, 0x004691A0, 0x0046A320, 0x0046BE90, 0x00473390, 0x004734D0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void**                   field_0x34  (evidence: 0x00477FA0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint8_t                  flags  (evidence: 0x00712740) // CONFLICT: multiple definitions at +0x34
     // +0x34  BYTE field_0x34 (bit 0x2 gates the forward)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t field_0x34 (embedded DynamicArray; its leading dword is read as the insert index/count)  (evidence: 0x006D3600) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynArray                 items  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x34
@@ -2104,7 +2106,8 @@ struct Unknown_Fields {
     // +0x14C uint8_t                  field_0x14c  (evidence: 0x0072BA60) // CONFLICT: multiple definitions at +0x14C
     // +0x14C void**                   field_0x14c  (evidence: 0x006D4F10) // CONFLICT: multiple definitions at +0x14C
     // +0x14C BYTE field_0x14C[] (indexed by arg index; byte store target)  (evidence: 0x006D74E0) // CONFLICT: multiple definitions at +0x14C
-    // +0x14F uint8_t                  field_0x14F  (evidence: 0x006D6CB0)
+    // +0x14F uint8_t                  field_0x14F  (evidence: 0x006D6CB0) // CONFLICT: multiple definitions at +0x14F
+    // +0x14F uint8_t                  flag_0x14f  (evidence: 0x007648B0) // CONFLICT: multiple definitions at +0x14F
     // +0x150 uint16_t field_0x150 (compared against 0x4D4D)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x150
     // +0x150 int32_t                  arg_field_0x150  (evidence: 0x00759D40, 0x00777B90) // CONFLICT: multiple definitions at +0x150
     // +0x150 int32_t                  field_0x150  (evidence: 0x0072BC70) // CONFLICT: multiple definitions at +0x150

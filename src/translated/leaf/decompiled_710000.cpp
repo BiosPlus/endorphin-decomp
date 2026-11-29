@@ -4116,3 +4116,53 @@ void fn_00714990(Unknown* self, uint8_t value) {
     }
 }
 } // namespace lift_00714990
+
+// [0x00712740]
+namespace lift_00712740 {
+extern uint32_t ext_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in);
+extern void ext_006FB670(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::callVirtualD0AndDispatch_00712740
+// @class Unknown
+// @summary Calls virtual slot 0xD0, then forwards arg to one of two helpers depending on flag bit 0 at +0x34; returns low byte.
+// @field Unknown +0x34 uint8_t flags
+uint32_t fn_00712740(void* self, uint32_t arg)
+{
+    char* p = reinterpret_cast<char*>(self);
+    void** vtbl = *reinterpret_cast<void***>(p);
+    using Fn = void (*)(void*);
+    reinterpret_cast<Fn>(vtbl[0xd0 / 4])(self);
+    uint8_t flags = *reinterpret_cast<uint8_t*>(p + 0x34);
+    if (flags & 1) {
+        return ext_006FB650(arg, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) & 0xff;
+    }
+    ext_006FB670(self, arg, 0);
+    return 0;
+}
+} // namespace lift_00712740
+
+// [0x0071C2A0]
+namespace lift_0071C2A0 {
+extern uint32_t ext_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in);
+extern uint8_t ext_006FC200(uint32_t ecx_in, uint32_t a1);
+
+// @name Unknown::resolveAndApply
+// @class Unknown
+// @summary Resolves objects via vtable slot 3 on the argument and on member +0x4, then applies ext_006FB650 unless ext_006FC200 returns nonzero.
+// @field Unknown +0x04 void* provider
+extern void sub_0071C2A0(void* self, void* arg) {
+    if (!arg) return;
+    using Fn = uintptr_t (*)(void*);
+    auto vcall = [](void* obj) -> uintptr_t {
+        void** vt = *reinterpret_cast<void***>(obj);
+        return reinterpret_cast<Fn>(vt[3])(obj);
+    };
+    uintptr_t edi = vcall(arg);
+    if (!edi) return;
+    void* provider = lift_field<void*>(self, 0x4);
+    uintptr_t esi = vcall(provider);
+    if (!esi) return;
+    if (ext_006FC200((uint32_t)esi, (uint32_t)edi)) return;
+    ext_006FB650((uint32_t)edi, 0, (uint32_t)esi);
+}
+} // namespace lift_0071C2A0
