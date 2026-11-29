@@ -1278,3 +1278,48 @@ void fn_004DB500(void* self, const char* a1) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_004DB500
+
+// [0x004DB5B0] (165 bytes)
+namespace lift_004DB5B0 {
+extern void __thiscall ext_0067A670(void* self);
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern unsigned char mem_00AE5D84;
+extern unsigned char mem_00AE5D80[];
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB5B0
+// @class Unknown
+// @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled.
+// @field Unknown +0x0 void* field_0x00 (pointer to the sorted vector object)
+void __thiscall fn_004DB5B0(void* self, const char* a1) {
+    // One-time initialization of the static object at mem_00AE5D80.
+    if ((mem_00AE5D84 & 1) == 0) {
+        mem_00AE5D84 |= 1;
+        ext_0067A670(static_cast<void*>(mem_00AE5D80));
+        *reinterpret_cast<uint32_t*>(mem_00AE5D80) = 0x00948DA4u;
+    }
+
+    // Temporary MSVC std::string (0x18 bytes) built from a1.
+    alignas(8) unsigned char key[0x18];
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<intptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<intptr_t>(mem_00924FF4));
+    str_ctor(key, a1);
+
+    // Stack slot holding the pointer to the static object; its address is passed as a2.
+    void* static_ref = static_cast<void*>(mem_00AE5D80);
+
+    void* vec = lift_field<void*>(self, 0x0);
+    try {
+        ext_00475960(vec, static_cast<const void*>(key), static_cast<const void*>(&static_ref), true);
+    } catch (...) {
+        // Destructor runs on unwind, matching the original SEH cleanup.
+        str_dtor(key);
+        throw;
+    }
+    str_dtor(key);
+}
+} // namespace lift_004DB5B0
