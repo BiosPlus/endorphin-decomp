@@ -3316,3 +3316,69 @@ void fn_00589890() {
     string_dtor(f + 0x48);
 }
 } // namespace lift_00589890
+
+// [0x00589990] sub_00589990 (244 bytes)
+namespace lift_00589990 {
+// @name RegisterTypeNameOnce_00589990
+// @class StaticTypeRegistry
+// @summary Copies a type-name string (flag-gated builds it via 0x584C30), inserts it into the registry's unique-name vector (throwing on duplicate), and records the name in the registry's second container.
+// @field StaticTypeRegistry +0x04 void* field_0x04
+// @field StaticTypeRegistry +0x14 void* field_0x14
+
+// MSVCP80 std::string storage (VS2005 layout, 0x1C bytes).
+struct LiftStdString {
+    alignas(4) uint8_t raw[0x1C];
+};
+
+// Real callees (original addresses; the ext_ names keep the link to the asm).
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+extern void* ext_00584C30(void* a1);
+extern void* ext_006798D0(void* a, void* b);
+extern void  ext_006790C0(void* self);
+extern void* ext_00589130();
+extern bool  ext_005886F0(void* self, void* name, void* info, bool throwOnDup);
+extern void  ext_0043A910(void* self, void* name, void* value, bool flag);
+
+// MSVCP80 IAT slots (called through the slot's stored function pointer).
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+template <typename Fn>
+static inline Fn iat_fn(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(&slot)));
+}
+
+// Stack layout: name (by value) at arg+0, flag at arg+0x1C.
+void fn_00589990(LiftStdString name, uint8_t flag) {
+    using EmptyFn  = bool (*)(void* self);
+    using AssignFn = void (*)(void* self, void* rhs);
+    using DtorFn   = void (*)(void* self);
+
+    LiftStdString a{};
+    LiftStdString b{};
+
+    ext_0066AD10(&a, 0x00A85CD4u);
+
+    if (iat_fn<EmptyFn>(mem_00924FEC)(&name)) {
+        iat_fn<AssignFn>(mem_00924FDC)(&name, &a);
+    }
+
+    if (flag != 0) {
+        ext_00584C30(&b);
+        void* p = ext_006798D0(&b, &a);
+        ext_006790C0(p);
+        iat_fn<DtorFn>(mem_00924FF4)(&b);
+    }
+
+    void* obj = ext_00589130();
+    uint8_t* base = static_cast<uint8_t*>(obj);
+
+    uint32_t info = 0x00588BC0u;
+    ext_005886F0(base + 0x04, &name, &info, true);
+    ext_0043A910(base + 0x14, &name, &a, true);
+
+    iat_fn<DtorFn>(mem_00924FF4)(&a);
+    iat_fn<DtorFn>(mem_00924FF4)(&name);
+}
+} // namespace lift_00589990
