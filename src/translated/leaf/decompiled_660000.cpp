@@ -7080,3 +7080,62 @@ void __thiscall fn_0066AA40(void* self, int32_t n, uint8_t ch) {
     }
 }
 } // namespace lift_0066AA40
+
+// [0x0066A8B0] sub_0066A8B0 (148 bytes)
+namespace lift_0066A8B0 {
+// Known callee 0x0066A770: Unknown::EnsureCapacityGrow (Ensures the owned char buffer holds at least minCapacity bytes: doubles capacity (default 0x80) until it exceeds the request, reallocates, copies the old NUL-terminated string and frees the old buffer.)
+extern void ext_0066A770(void* self, uint32_t minCapacity);
+extern void* mem_009252FC;          // IAT slot: MSVCR80!_vsnprintf
+extern const uint64_t mem_0092A270; // .rdata double 1.0
+extern const uint32_t mem_0092F678; // .rdata u32 0x4F800000 (2^32 as float)
+extern const uint32_t mem_00924FE0; // .rdata u32 0x0062916E (metadata-only; not dereferenced in asm)
+
+// @name Unknown::appendFormat
+// @class Unknown
+// @summary printf-style append into the owned char buffer: vsnprintf at the current end; on failure (-1) grows the buffer via EnsureCapacityGrow with 2*capacity-1 and retries. Returns the buffer pointer.
+// @field Unknown +0x00 char* buffer
+// @field Unknown +0x04 uint32_t length
+// @field Unknown +0x08 uint32_t capacity
+char* fn_0066A8B0(void* self, const char* fmt, ...) {
+    using VsnprintfFn = int(__cdecl*)(char*, size_t, const char*, va_list);
+    const auto vsnprintf_fn = *reinterpret_cast<VsnprintfFn*>(&mem_009252FC);
+    (void)&mem_00924FE0;
+
+    lift_field<uint32_t>(self, 0x04) = 0;
+
+    va_list ap;
+    va_start(ap, fmt);
+    for (;;) {
+        const uint32_t len = lift_field<uint32_t>(self, 0x04);
+        const uint32_t cap = lift_field<uint32_t>(self, 0x08);
+        char* buf = lift_field<char*>(self, 0x00);
+
+        // Each attempt gets a fresh copy of the argument list, matching the
+        // original code which passes the same va pointer on every retry.
+        va_list cp;
+        va_copy(cp, ap);
+        const int n = vsnprintf_fn(buf + len, static_cast<size_t>(cap - len - 1), fmt, cp);
+        va_end(cp);
+
+        if (n != -1) {
+            lift_field<uint32_t>(self, 0x04) = len + static_cast<uint32_t>(n);
+            break;
+        }
+
+        // Grow: minCapacity = (uint32)trunc(2.0 * (unsigned)cap - 1.0).
+        // Signed cap < 0 is corrected by adding 2^32 (mem_0092F678) first.
+        const int32_t capSigned = static_cast<int32_t>(cap);
+        double capD = static_cast<double>(capSigned);
+        if (capSigned < 0) {
+            capD += static_cast<double>(std::bit_cast<float>(mem_0092F678));
+        }
+        const double doubled = capD + capD;
+        const double adjusted = doubled - std::bit_cast<double>(mem_0092A270);
+        const uint32_t minCapacity = static_cast<uint32_t>(static_cast<int64_t>(adjusted));
+        ext_0066A770(self, minCapacity);
+    }
+    va_end(ap);
+
+    return lift_field<char*>(self, 0x00);
+}
+} // namespace lift_0066A8B0
