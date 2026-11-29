@@ -4344,3 +4344,46 @@ uint32_t sub_00713020(void* obj) {
     return prev;
 }
 } // namespace lift_00713020
+
+// [0x00710B70] sub_00710B70 (128 bytes)
+namespace lift_00710B70 {
+// Known callee 0x00708C10: findAndSelectItem (Searches an array of 32-bit items at +0xD0 (count at +0xC0) for a matching value and invokes vtable +0xE8 with its index.)
+extern void ext_00708C10(DWORD value);
+extern void ext_006A5C62();
+extern void ext_00713020();
+extern void ext_00782D00();
+extern int mem_00B5FA68;
+extern int mem_00B5F218;
+extern int mem_00B5F21C;
+extern int mem_00B5F210;
+extern int mem_00925284;
+
+// @name Unknown::takeAndClearHandle
+// @class Unknown
+// @summary If the slot pointer and the DWORD it holds are non-null, passes that DWORD to findAndSelectItem, zeroes the slot and returns true; otherwise returns false.
+// @field Unknown +0x00 uint32_t field_0x00
+uint8_t fn_00710B70(void* slot) {
+    if (slot == nullptr) {
+        return 0;
+    }
+    DWORD& field0 = lift_field<DWORD>(slot, 0);
+    DWORD value = field0;
+    if (value == 0) {
+        return 0;
+    }
+    ext_00708C10(value);
+    field0 = 0;
+    // Metadata-only references: address taken, never called or read. ext_006A5C62 / ext_00713020 /
+    // ext_00782D00 / mem_00B5FA68 do not appear in the 0x00710B70 bytes; mem_00925284 / mem_00B5F210 /
+    // mem_00B5F218 / mem_00B5F21C are used by the 0x00710BB0 / 0x00710BE0 entries in this blob, not this one.
+    (void)&ext_006A5C62;
+    (void)&ext_00713020;
+    (void)&ext_00782D00;
+    (void)&mem_00B5FA68;
+    (void)&mem_00925284;
+    (void)&mem_00B5F210;
+    (void)&mem_00B5F218;
+    (void)&mem_00B5F21C;
+    return 1;
+}
+} // namespace lift_00710B70
