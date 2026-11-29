@@ -6358,3 +6358,64 @@ int __thiscall fn_00669B10(void* self, int arg1, int arg2, int arg3) {
 }
 } // namespace lift_00669AD0
 } // namespace lift_00669B10
+
+// [0x00667AB0] sub_00667AB0 (242 bytes)
+namespace lift_00667AB0 {
+// Known callee 0x006668B0: ReleaseFiveStringMembers_006668B0 (Destroys five std::string members (at +0x74, +0x54, +0x38, +0x1C, +0x00) in reverse order via the MSVCP80 basic_string destructor import.)
+extern void ext_006668B0(void* self);
+// Callee 0x006669B0: sub_006669B0 (167B) - constructs the 5-string record at the given this from arg2.
+extern void ext_006669B0(void* self, const void* src);
+// Known callee 0x00666D80: initOnceAndGetStatic_00666D80 (One-time guarded init of the global object at 0xB59484 (construct from 0xA9FBB8, register its exit destructor), then returns its address.)
+extern void* ext_00666D80(const void* arg);
+// Known callee 0x00667390: sub_00667390 (Auto-lifted identical-shape clone of 0x0063F7B0 (std::_Tree::insertUniqueStringKey (sub_0063F7B0)).)
+extern void ext_00667390(void* self, void* out, const void* key);
+// Callee 0x004142E0: sub_004142E0 (302B) - constructs the exception message string at the given this.
+extern void ext_004142E0(void* self, void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// IAT slots (MSVCP80 string copy ctor / dtor, MSVCR80 _invalid_parameter_noinfo).
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+// ThrowInfo descriptor for the exception thrown on a duplicate key.
+extern int mem_009D1278;
+
+// @name Unknown::insertUniqueStringKeyOrThrow_00667AB0
+// @class Unknown
+// @summary Copies the std::string at arg1, builds a 5-string record from arg2, inserts the key into the tree at this+0x04 via sub_00667390; destroys the temporaries; throws if the key was not newly inserted, otherwise returns the inserted element pointer +0x28.
+// @field Unknown +0x04 uint8_t field_0x04 (address of the embedded tree passed as `this` to sub_00667390)
+void* fn_00667AB0(void* self, const void* arg1, const void* arg2) {
+    using StringCopyFn = void (*)(void* thisPtr, const void* src);
+    using StringDtorFn = void (*)(void* thisPtr);
+    using InvalidParamFn = void (*)();
+
+    alignas(8) uint8_t key[0x1C];   // std::string copy of *arg1 (MSVCP80 layout)
+    alignas(8) uint8_t record[0x90]; // five-string record built from arg2
+    alignas(8) uint8_t out[12];     // { node ptr @+0, elem ptr @+4, inserted flag @+8 }
+
+    (*reinterpret_cast<StringCopyFn*>(&mem_00924FE0))(key, arg1);
+    ext_006669B0(record, arg2);
+    ext_00667390(static_cast<uint8_t*>(self) + 0x04, out, key);
+    ext_006668B0(record);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(key);
+
+    if (lift_field<uint8_t>(out, 8) == 0) {
+        // Duplicate key: build the exception object and throw.
+        alignas(8) uint8_t exc[8];
+        void* msgSource = ext_00666D80(arg1);
+        ext_004142E0(exc + 4, msgSource);
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    const uint32_t nodeAddr = lift_field<uint32_t>(out, 0);
+    if (nodeAddr == 0) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+    const uint8_t* node = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(nodeAddr));
+    const uint32_t elemAddr = lift_field<uint32_t>(out, 4);
+    if (elemAddr == lift_field<uint32_t>(node, 4)) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(elemAddr + 0x28));
+}
+} // namespace lift_00667AB0
