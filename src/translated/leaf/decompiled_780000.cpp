@@ -3595,3 +3595,32 @@ void __thiscall fn_007865D0(void* self) {
     ext_007857F0(self);
 }
 } // namespace lift_007865D0
+
+// [0x00789CA0]
+namespace lift_00789CA0 {
+// @name getOrCreateEntryAndInsert
+// @summary Looks up a string key in the map at +0x04, creates and appends a new 0x20-byte entry if missing, inserts a new item into it, and returns the entry.
+// @field Unknown +0x04 uint8_t field_0x04
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern void* __fastcall ext_0078CA30(void* self);
+extern void* __fastcall ext_0078CAF0(void* self);
+
+void* __thiscall fn_00789CA0(void* self, const char* key) {
+    void* map = static_cast<uint8_t*>(self) + 0x04;
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_00782E70(map, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key)), nullptr)));
+
+    if (!entry) {
+        void* mem = ext_006A5C62(0x20);
+        entry = mem ? ext_0078CA30(mem) : nullptr;
+        ext_00782D90(map, key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)));
+    }
+
+    ext_0078CAF0(entry);
+    return entry;
+}
+} // namespace lift_00789CA0
