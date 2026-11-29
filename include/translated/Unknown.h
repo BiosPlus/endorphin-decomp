@@ -2120,7 +2120,7 @@ struct Unknown_Fields {
     // +0x164 void*                    field_0x164  (evidence: 0x005C3030, 0x005C38F0, 0x005C3970) // CONFLICT: multiple definitions at +0x164
     // +0x164 void*                    subObject  (evidence: 0x005C2FF0) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 subobject164  (evidence: 0x005C3930) // CONFLICT: multiple definitions at +0x164
-    // +0x164 uint8_t                  subobject_0x164  (evidence: 0x00544F30) // CONFLICT: multiple definitions at +0x164
+    // +0x164 uint8_t                  subobject_0x164  (evidence: 0x00544F30, 0x0061D990) // CONFLICT: multiple definitions at +0x164
     // +0x168 double                   field_0x168  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x168
     // +0x168 float                    field_0x168  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x168
     // +0x168 uint32_t                 field_0x168  (evidence: 0x00477FA0, 0x00486AD0) // CONFLICT: multiple definitions at +0x168
@@ -2320,6 +2320,7 @@ struct Unknown_Fields {
     // +0x218 uint32_t                 ownerIndex  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x218
     // +0x21C uint32_t                 field_0x21c  (evidence: 0x00799010)
     // +0x220 uint32_t                 field_0x220  (evidence: 0x007990F0)
+    // +0x224 uint8_t                  subobject_0x224  (evidence: 0x0061D990)
     // +0x228 uint32_t                 field_0x228  (evidence: 0x00791610)
     // +0x230 uint8_t                  field_0x230  (evidence: 0x00644F00) // CONFLICT: multiple definitions at +0x230
     // +0x230 void* field_0x230 (embedded CWnd passed to getWindowTextAsFloat)  (evidence: 0x0045B580, 0x0045B620) // CONFLICT: multiple definitions at +0x230

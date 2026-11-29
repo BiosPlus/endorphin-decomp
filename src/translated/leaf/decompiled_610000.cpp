@@ -3133,3 +3133,21 @@ void* fn_00610400(void* self) {
 }
 } // namespace lift_00589CC0
 } // namespace lift_00610400
+
+// [0x0061D990] sub_0061D990 (95 bytes)
+namespace lift_0061D990 {
+extern void __fastcall ext_00401D20(void* self);
+extern void __fastcall ext_00610D10(void* self);
+
+// @name Unknown::DestructTwoSubobjectsAndBase
+// @class Unknown
+// @summary Destroys embedded subobjects at +0x224 and +0x164, then runs the base destructor (SEH frame omitted).
+// @field Unknown +0x164 uint8_t subobject_0x164
+// @field Unknown +0x224 uint8_t subobject_0x224
+extern void __fastcall fn_0061D990(void* self) {
+    char* p = static_cast<char*>(self);
+    ext_00610D10(p + 0x224);
+    ext_00610D10(p + 0x164);
+    ext_00401D20(self);
+}
+} // namespace lift_0061D990
