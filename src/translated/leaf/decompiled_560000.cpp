@@ -1938,3 +1938,23 @@ extern void __cdecl fn_00569190(void* begin, void* end, void* arg) {
     }
 }
 } // namespace lift_00569190
+
+// [0x00566020] sub_00566020 (35 bytes)
+namespace lift_00566020 {
+// @name sub_00566020
+// @summary Auto-lifted identical-shape clone of 0x004582F0 (ButtonPanel::vfunc_81).
+namespace lift_004582F0 {
+// Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (thiscall, 2 stack args)
+extern void ext_00565CF0(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006A5FE0: thunk_MFC80_ord_6237 (IAT jump thunk forwarding to MFC80!ord_6237.)
+extern void ext_00566050(void* self, int32_t arg1, int32_t arg2);
+
+// @name ButtonPanel::vfunc_81
+// @class ButtonPanel
+// @summary Forwards its two stack arguments and the this pointer to CSizingControlBarG::vfunc_81, then to the MFC80 ordinal 6237 thunk.
+void fn_00566020(void* self, int32_t arg1, int32_t arg2) {
+    ext_00565CF0(self, arg1, arg2);
+    ext_00566050(self, arg1, arg2);
+}
+} // namespace lift_004582F0
+} // namespace lift_00566020

@@ -2149,3 +2149,28 @@ void fn_0053BA10(void* self) {
     ext_0053A810(self);
 }
 } // namespace lift_0053BA10
+
+// [0x0053C060] sub_0053C060 (33 bytes)
+namespace lift_0053C060 {
+// @name sub_0053C060
+// @summary Auto-lifted identical-shape clone of 0x0053BA10 (Unknown::releaseQuadricAndForward_0053BA10).
+namespace lift_0053BA10 {
+// Known callee 0x0063E006: thunk_GLU32_gluDeleteQuadric (IAT jump thunk forwarding to GLU32!gluDeleteQuadric.)
+extern void ext_0063E006(void* quadric);
+extern void ext_0053A810(void* self);
+
+// @name Unknown::releaseQuadricAndForward_0053BA10
+// @class Unknown
+// @summary Installs two vtable pointers, deletes the GLU quadric at +0x48, then tail-forwards to sub_0053A810 with self.
+// @field Unknown +0x00 uintptr_t vtbl0
+// @field Unknown +0x14 uintptr_t vtbl1
+// @field Unknown +0x48 void* quadric
+void fn_0053C060(void* self) {
+    void* quadric = lift_field<void*>(self, 0x48);
+    lift_field<uintptr_t>(self, 0x00) = 0x955A5Cu;
+    lift_field<uintptr_t>(self, 0x14) = 0x955A54u;
+    ext_0063E006(quadric);
+    ext_0053A810(self);
+}
+} // namespace lift_0053BA10
+} // namespace lift_0053C060

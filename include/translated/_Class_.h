@@ -13,7 +13,7 @@ struct _Class__Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00433680) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x006E0900) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    rootPtr  (evidence: 0x005C06E0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void* field_0x04 (embedded subobject; address only, passed as this to sub_005DFD20)  (evidence: 0x005DFEB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (embedded subobject; address only, passed as this to sub_005DFD20)  (evidence: 0x005DFEB0, 0x005E0130) // CONFLICT: multiple definitions at +0x4
     // +0x8   float field_0x08 (written: abs-like result of the float argument)  (evidence: 0x007C9D00) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x005C06E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006E0900) // CONFLICT: multiple definitions at +0x8

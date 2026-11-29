@@ -1450,3 +1450,37 @@ extern uint32_t __thiscall fn_004FAEF0(void* self) {
     return tail(inner);
 }
 } // namespace lift_004FAEF0
+
+// [0x004FAF20] VMCSModes::DefaultImplementation::vfunc_24 (37 bytes)
+namespace lift_004FAF20 {
+// @name VMCSModes::DefaultImplementation::vfunc_24
+// @class VMCSModes::DefaultImplementation
+// @summary Auto-lifted identical-shape clone of 0x004FAEF0 (VMCSModes::DefaultImplementation::vfunc_23).
+// @field VMCSModes::DefaultImplementation +0x0 void* vtable
+// @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
+namespace lift_004FAEF0 {
+extern void __thiscall ext_004667A0(void* self, int flag);
+
+typedef uint32_t (__thiscall* VMethodNoArgs)(void* self);
+
+// @name VMCSModes::DefaultImplementation::vfunc_23
+// @class VMCSModes::DefaultImplementation
+// @summary Calls vmethod at vtable+0x8c on self, calls sub_004667A0(delegate, 1), then tail-calls vmethod at vtable+0x5c on delegate->+0xc.
+// @field VMCSModes::DefaultImplementation +0x0 void* vtable
+// @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
+extern uint32_t __thiscall fn_004FAF20(void* self) {
+    void* vt = lift_field<void*>(self, 0x0);
+    VMethodNoArgs first = reinterpret_cast<VMethodNoArgs>(lift_field<void*>(vt, 0x8c));
+    (void)first(self);
+
+    void* delegate = lift_field<void*>(self, 0x4);
+    ext_004667A0(delegate, 1);
+
+    void* delegate2 = lift_field<void*>(self, 0x4);
+    void* inner = lift_field<void*>(delegate2, 0xc);
+    void* inner_vt = lift_field<void*>(inner, 0x0);
+    VMethodNoArgs tail = reinterpret_cast<VMethodNoArgs>(lift_field<void*>(inner_vt, 0x60));
+    return tail(inner);
+}
+} // namespace lift_004FAEF0
+} // namespace lift_004FAF20

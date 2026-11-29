@@ -2208,3 +2208,26 @@ void* __thiscall fn_00459260(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
 }
 } // namespace lift_00441330
 } // namespace lift_00459260
+
+// [0x00451AF0] sub_00451AF0 (40 bytes)
+namespace lift_00451AF0 {
+// @name sub_00451AF0
+// @summary Auto-lifted identical-shape clone of 0x006870A0 (SymbolContainer::vfunc_1).
+namespace lift_006870A0 {
+// @name SymbolContainer::vfunc_1
+// @class SymbolContainer
+// @summary Copies the incoming string argument into a temporary and forwards it, with this+0x28 as the receiver, to ext_005DF5C0.
+// @field SymbolContainer +0x28 void* field_0x28
+
+extern void ext_005DF5C0(void* self28, void* tmp);
+// MSVCP80 basic_string copy-constructor IAT slot: (this, src)
+extern void (*mem_00924FE0)(void* self, const void* src);
+
+void fn_00451AF0(void* self, const void* arg) {
+    // Temporary std::string-sized (0x1C) buffer; copy-constructed from *arg.
+    alignas(8) uint8_t tmp[0x1C];
+    mem_00924FE0(tmp, arg);
+    ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x598, tmp);
+}
+} // namespace lift_006870A0
+} // namespace lift_00451AF0

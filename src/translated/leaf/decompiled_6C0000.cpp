@@ -2776,3 +2776,25 @@ uint8_t __stdcall fn_006C9900(uint32_t a, uint32_t b, uint32_t c) {
     return ext_006CA6A0(obj) != 0 ? 1 : 0;
 }
 } // namespace lift_006C9900
+
+// [0x006C9930] sub_006C9930 (48 bytes)
+namespace lift_006C9930 {
+// @name sub_006C9930
+// @summary Auto-lifted identical-shape clone of 0x006C9900 (ForwardCheckGetter_006C9900).
+namespace lift_006C9900 {
+// Known callee 0x006C9960: sub_006C9960 (112B), stdcall with 3 DWORD args, returns object pointer or 0.
+extern void* __stdcall ext_006C99D0(uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24), __fastcall, ECX = self.
+extern int32_t __fastcall ext_006CA6A0(void* self);
+
+// @name ForwardCheckGetter_006C9900
+// @summary Calls 0x006C9960 with the three stack args; if it yields a non-null object, returns whether its +0x24 getter is non-zero.
+uint8_t __stdcall fn_006C9930(uint32_t a, uint32_t b, uint32_t c) {
+    void* obj = ext_006C99D0(a, b, c);
+    if (obj == nullptr) {
+        return 0;
+    }
+    return ext_006CA6A0(obj) != 0 ? 1 : 0;
+}
+} // namespace lift_006C9900
+} // namespace lift_006C9930

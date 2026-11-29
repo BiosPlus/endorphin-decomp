@@ -4238,3 +4238,20 @@ uint32_t fn_0070FBA0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
     return ext_00707A90(a0, a1, a2, a3, a4, a5, a6);
 }
 } // namespace lift_0070FBA0
+
+// [0x0070FE80] sub_0070FE80 (43 bytes)
+namespace lift_0070FE80 {
+// @name sub_0070FE80
+// @summary Auto-lifted identical-shape clone of 0x0070FBA0 (forwardSevenArgsTo_00707A90).
+namespace lift_0070FBA0 {
+extern uint32_t ext_0070FBA0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                                 uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name forwardSevenArgsTo_00707A90
+// @summary Stdcall wrapper that forwards its seven stack arguments, in order, to ext_00707A90 and returns its result.
+uint32_t fn_0070FE80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                     uint32_t a4, uint32_t a5, uint32_t a6) {
+    return ext_0070FBA0(a0, a1, a2, a3, a4, a5, a6);
+}
+} // namespace lift_0070FBA0
+} // namespace lift_0070FE80
