@@ -4481,3 +4481,47 @@ bool __thiscall fn_0059B400(void* self, const uint32_t* a, const uint32_t* b, ui
 }
 } // namespace lift_0041E160
 } // namespace lift_0059B400
+
+// [0x00592900] sub_00592900 (165 bytes)
+namespace lift_00592900 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t mem_00B3F9A8;  // function-local static guard flags
+extern uint32_t mem_00B3F9A4;  // function-local static object (first DWORD = vtable)
+extern uint32_t mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor slot
+extern uint32_t mem_00924FF4;  // MSVCP80 basic_string dtor slot
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00592900
+// @class Unknown
+// @summary Lazily initialises the static object at 0x00B3F9A4 once, then inserts a copy of the std::string built from name into the sorted vector whose pointer is at this+0x00 (duplicate insertion throws).
+// @field Unknown +0x00 void* m_pSortedVector
+
+using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+void fn_00592900(void* self, const char* name) {
+    // One-time init of the static object at 0x00B3F9A4 (guard bit 0 of 0x00B3F9A8).
+    if ((mem_00B3F9A8 & 1u) == 0u) {
+        mem_00B3F9A8 |= 1u;
+        ext_0067A670(&mem_00B3F9A4, 0u);
+        lift_field<uint32_t>(&mem_00B3F9A4, 0) = 0x0095C10Cu;
+    }
+
+    // Temporary MSVC std::string (opaque 0x20-byte buffer) built from name.
+    alignas(8) uint8_t tmp[0x20] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, name);
+
+    // Second argument: a local holding the address of the static object.
+    void* obj = &mem_00B3F9A4;
+    const void* a2 = &obj;
+
+    // ECX for the callee is the vector pointer stored at this+0x00.
+    ext_00475960(lift_field<void*>(self, 0), tmp, a2, true);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_00592900
