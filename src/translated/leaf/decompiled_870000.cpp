@@ -677,3 +677,35 @@ void* __thiscall fn_00870AD0(void* self, uint32_t arg) {
 }
 } // namespace lift_008709B0
 } // namespace lift_00870AD0
+
+// [0x00870A50] sub_00870A50 (117 bytes)
+namespace lift_00870A50 {
+// Known callee 0x00401D20: Object::~Object_scalar (Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.)
+extern void __thiscall ext_00401D20(void* self);
+// MSVCP80 std::basic_string<char> destructor, reached through its IAT slot.
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::dtorResetVtblsAndString_00870A50
+// @class Unknown
+// @summary Destructor body: re-points the object's vtable slots at +0x00/+0x04/+0x08/+0x0C and +0x150, destroys the std::string member at +0x154 through the MSVCP80 IAT slot, then tail-calls the base destructor ext_00401D20.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 std::string field_0x154
+void fn_00870A50(void* self) {
+    using StringDtor = void(__thiscall*)(void* self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095B204u;
+    lift_field<uint32_t>(self, 0x04) = 0x0095B1BCu;
+    lift_field<uint32_t>(self, 0x08) = 0x0095B17Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095B12Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0095B114u;
+
+    auto strDtor = reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4));
+    strDtor(static_cast<uint8_t*>(self) + 0x154);
+
+    ext_00401D20(self);
+}
+} // namespace lift_00870A50
