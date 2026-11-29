@@ -7686,3 +7686,41 @@ void fn_0062CF60(void* self, void* src) {
     lift_field<uint32_t>(self, 0x00) = 0x00979214u;
 }
 } // namespace lift_0062CF60
+
+// [0x0062B760] sub_0062B760 (160 bytes)
+namespace lift_0062B760 {
+// @name Unknown::copyPairFromTwoSources_0062B760
+// @class Unknown
+// @summary Thiscall copy: writes a 16-byte pair at this from two source objects. Each source at +0x4 (if non-null) is queried through vtable slot 28 (out-param); a null pointer yields 0. Layout: [0]=query(src1), [4]=src1+4, [8]=query(src2), [0xC]=src2+4. Returns this.
+// @field Unknown +0x00 uint32_t field_00
+// @field Unknown +0x04 uint32_t field_04
+// @field Unknown +0x08 uint32_t field_08
+// @field Unknown +0x0C uint32_t field_0C
+
+using QueryFn = void(__thiscall*)(void* self, uint32_t* out, void* src);
+
+static uint32_t queryInnerSlot28(uint32_t innerRaw, void* src) {
+    uint32_t value = 0;
+    if (innerRaw != 0) {
+        void* inner = reinterpret_cast<void*>(static_cast<uintptr_t>(innerRaw));
+        void** vtbl = *reinterpret_cast<void***>(inner);
+        QueryFn fn = reinterpret_cast<QueryFn>(vtbl[28]);
+        fn(inner, &value, src);
+    }
+    return value;
+}
+
+void* __thiscall fn_0062B760(void* self, void* src1, void* src2) {
+    uint32_t* dst = reinterpret_cast<uint32_t*>(self);
+
+    uint32_t inner1 = lift_field<uint32_t>(src1, 0x4);
+    dst[0] = queryInnerSlot28(inner1, src1);
+    dst[1] = lift_field<uint32_t>(src1, 0x4);
+
+    uint32_t inner2 = lift_field<uint32_t>(src2, 0x4);
+    dst[2] = queryInnerSlot28(inner2, src2);
+    dst[3] = lift_field<uint32_t>(src2, 0x4);
+
+    return self;
+}
+} // namespace lift_0062B760
