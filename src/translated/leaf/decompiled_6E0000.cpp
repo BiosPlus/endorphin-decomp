@@ -2817,3 +2817,69 @@ void* __thiscall fn_006E9210(void* self) {
 }
 } // namespace lift_006E8E50
 } // namespace lift_006E9210
+
+// [0x006E64F0] sub_006E64F0 (278 bytes)
+namespace lift_006E64F0 {
+extern uint32_t mem_00B5DE10;
+extern uint32_t mem_00B5DE14;
+extern uint32_t mem_00B5DE18;
+extern uint32_t mem_00B5DE1C;
+extern uint32_t mem_00B5DE20;
+extern uint32_t mem_00B5DE24;
+extern uint32_t mem_00B5DE28;
+extern uint32_t mem_00B5DE2C;
+extern uint32_t mem_00B5DE30;
+extern uint32_t mem_00B5DE34;
+extern uint32_t mem_00B5DE38;
+extern uint32_t mem_00B5DE3C;
+extern uint32_t mem_00B5DE40;
+extern uint32_t mem_00B5DE44;
+extern uint32_t mem_00B5DE48;
+extern uint32_t mem_00B5DE4C;
+extern uint32_t mem_00B5DE50;
+extern uint32_t mem_00B5DE54;
+extern uint32_t mem_00B5DE58;
+extern uint32_t mem_00B5DE5C;
+extern uint32_t mem_00B5DE60;
+extern uint32_t mem_00B5DE64;
+extern uint32_t mem_00B5DE68;
+extern uint32_t mem_00B5DE6C;
+extern uint32_t mem_00B5DE70;
+extern uint32_t mem_00B5DE74;
+extern uint32_t mem_00B5DE78;
+extern uint32_t mem_00B5DE7C;
+extern uint32_t mem_00B5DE80;
+extern uint32_t mem_00B5DE84;
+extern uint32_t mem_00B5DE88;
+extern uint32_t mem_00B5DE8C;
+extern uint32_t mem_00925284; // holds address of the CRT _HUGE double constant
+
+// @name copyHugeConstantTo16Slots
+// @summary Loads the 8-byte CRT _HUGE constant (via the pointer stored at 0x925284) and copies it into 16 consecutive 8-byte global slots at 0xB5DE10..0xB5DE8C.
+// (no class; no struct field offsets accessed)
+void fn_006E64F0(void* self) {
+    (void)self;
+    // Source is the CRT _HUGE double; its two dwords are read once (the constant is never written).
+    const uint32_t* src =
+        reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    mem_00B5DE10 = lo; mem_00B5DE14 = hi;
+    mem_00B5DE18 = lo; mem_00B5DE1C = hi;
+    mem_00B5DE20 = lo; mem_00B5DE24 = hi;
+    mem_00B5DE28 = lo; mem_00B5DE2C = hi;
+    mem_00B5DE30 = lo; mem_00B5DE34 = hi;
+    mem_00B5DE38 = lo; mem_00B5DE3C = hi;
+    mem_00B5DE40 = lo; mem_00B5DE44 = hi;
+    mem_00B5DE48 = lo; mem_00B5DE4C = hi;
+    mem_00B5DE50 = lo; mem_00B5DE54 = hi;
+    mem_00B5DE58 = lo; mem_00B5DE5C = hi;
+    mem_00B5DE60 = lo; mem_00B5DE64 = hi;
+    mem_00B5DE68 = lo; mem_00B5DE6C = hi;
+    mem_00B5DE70 = lo; mem_00B5DE74 = hi;
+    mem_00B5DE78 = lo; mem_00B5DE7C = hi;
+    mem_00B5DE80 = lo; mem_00B5DE84 = hi;
+    mem_00B5DE88 = lo; mem_00B5DE8C = hi;
+}
+} // namespace lift_006E64F0
