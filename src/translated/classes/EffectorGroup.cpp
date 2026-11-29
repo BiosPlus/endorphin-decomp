@@ -178,3 +178,58 @@ void __thiscall fn_005F4390(void* self, float arg) {
 }
 } // namespace lift_005F40C0
 } // namespace lift_005F4390
+
+// [0x005F3FD0] EffectorGroup::vfunc_15 (233 bytes)
+namespace lift_005F3FD0 {
+// Known callee 0x005F3E70: std::binary_search_checked (lower_bound with MSVC80 iterator validation; returns found flag)
+extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
+extern void (*mem_00925134)();   // _invalid_parameter_noinfo slot
+extern void* mem_00B46790;       // global filter set (range object: +0x4 first, +0x8 last)
+
+// @name EffectorGroup::vfunc_15
+// @class EffectorGroup
+// @summary Forwards vfunc_15(float) to each child pointer in the group's vector, filtered by the global set mem_00B46790 through ext_005F3E70 when that set is non-null.
+// @field EffectorGroup +0x30 void** field_0x30
+// @field EffectorGroup +0x34 void** field_0x34
+void __thiscall fn_005F3FD0(void* self, float arg) {
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x2c;
+    void** it = *reinterpret_cast<void***>(vec + 0x4);
+    void** end = *reinterpret_cast<void***>(vec + 0x8);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    while (it != end) {
+        void* filter = mem_00B46790;
+        bool should_call = true;
+        if (filter != nullptr) {
+            if (!(it < end)) {
+                mem_00925134();
+            }
+            uint8_t* fb = static_cast<uint8_t*>(filter);
+            void* first = *reinterpret_cast<void**>(fb + 0x4);
+            void* last = *reinterpret_cast<void**>(fb + 0x8);
+            if (first > last) {
+                mem_00925134();
+            }
+            uint32_t pred_bits = std::bit_cast<uint32_t>(arg);
+            uint32_t found = ext_005F3E70(filter, first, filter, last, it,
+                                          reinterpret_cast<void*>(static_cast<uintptr_t>(pred_bits)));
+            should_call = (static_cast<uint8_t>(found) != 0);
+        }
+        if (should_call) {
+            if (!(it < end)) {
+                mem_00925134();
+            }
+            void* child = *it;
+            void** vtable = *reinterpret_cast<void***>(child);
+            auto vfunc = reinterpret_cast<void(__thiscall*)(void*, float)>(vtable[15]);  // slot 15 (+0x3c in 32-bit vtable)
+            vfunc(child, arg);
+        }
+        if (!(it < end)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005F3FD0
