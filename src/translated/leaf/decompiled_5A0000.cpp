@@ -4211,3 +4211,51 @@ uint32_t fn_005A0AC0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 }
 } // namespace lift_005A09D0
 } // namespace lift_005A0AC0
+
+// [0x005A2240] sub_005A2240 (254 bytes)
+namespace lift_005A2240 {
+// Callees (direct call syntax, signatures recovered from call sites).
+extern int ext_005DF5C0(void* self);
+extern void ext_004142E0(void* self, const void* a, const void* b);
+// 0x006A6DD2: thunk to MSVCR80!_CxxThrowException (cdecl, noreturn).
+extern void ext_006A6DD2(const void* exc, const void* throwInfo);
+// 0x00478910: StringMapTree::insertUnique (result {iterator, bool} written to out).
+extern void ext_00478910(void* self, void* out, const void* key);
+
+// Data referenced by the original asm.
+extern int mem_00A2E46C;   // .data: pointer to a message literal
+extern int mem_00924FE0;   // MSVCP80 basic_string copy ctor import slot
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor import slot
+extern int mem_00924FF4;   // MSVCP80 basic_string dtor import slot
+
+// @name StringMapTree::insertUniqueKey_005A2240
+// @class StringMapTree
+// @summary Validates the tree via ext_005DF5C0 (throws a std::string-built exception on failure), then inserts the string key into the map and returns the passed-in value.
+// (No direct field accesses: `this` is only forwarded to callees, so no @field lines.)
+uint32_t fn_005A2240(void* self, std::string key, uint32_t value) {
+    // MSVCP80 string-ctor/dtor import slots: the std::string ops above stand in for these.
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string keyCopy(key);
+
+    if (ext_005DF5C0(self) != 0) {
+        // Message literal pointer stored in mem_00A2E46C (32-bit VA, truncated on purpose).
+        const char* msg = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A2E46C)));
+        std::string text(msg);
+        std::string extra;
+        unsigned char exc[0x10] = {};
+        ext_004142E0(exc, &text, &extra);
+        // ThrowInfo for the exception type at VA 0x009D1278.
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    // {iterator, bool} result of the unique insert.
+    unsigned char result[8] = {};
+    ext_00478910(self, result, &keyCopy);
+
+    return value;
+}
+} // namespace lift_005A2240
