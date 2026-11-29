@@ -28,3 +28,21 @@ void* __thiscall fn_00480220(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_00480220
+
+// [0x00485ED0] Commands::ResizeCommand::vfunc_2 (28 bytes)
+namespace lift_00485ED0 {
+// Callee takes four sub-object addresses (passed on the stack in the original).
+extern void ext_00484A70(void* a, void* b, void* c, void* d);
+
+// @name Commands::ResizeCommand::vfunc_2
+// @class Commands::ResizeCommand
+// @summary Forwards the addresses of four embedded sub-objects (+0x50, +0x70, +0x90, +0xB0) to ext_00484A70.
+// @field Commands::ResizeCommand +0x50 uint8_t field_0x50
+// @field Commands::ResizeCommand +0x70 uint8_t field_0x70
+// @field Commands::ResizeCommand +0x90 uint8_t field_0x90
+// @field Commands::ResizeCommand +0xB0 uint8_t field_0xB0
+void fn_00485ED0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00484A70(base + 0x50, base + 0x70, base + 0x90, base + 0xB0);
+}
+} // namespace lift_00485ED0
