@@ -2022,3 +2022,85 @@ void fn_004E8F70(void* a1, void* self) {
     }
 }
 } // namespace lift_004E8F70
+
+// [0x004EC1F0] sub_004EC1F0 (203 bytes)
+namespace lift_004EC1F0 {
+// Known callee 0x00470120: sub_00470120 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
+extern void ext_00470120(void* self);
+// Unnamed callee 0x004EBE70 (740B): erases one node; args are (out, cont, node), self in ecx.
+extern void ext_004EBE70(void* self, void* out, void* cont, void* node);
+// Known callee 0x004EC160: StringMapTree::eraseSubtree (Recursively erases a red-black tree subtree of std::string key-value nodes)
+extern void ext_004EC160(void* self, void* nodePtr);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot, as in the original).
+extern void* mem_00925134;
+
+// MSVCR80 _invalid_parameter_noinfo CRT check (noreturn).
+[[noreturn]] static void invalid_parameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+    std::abort();
+}
+
+// @name StringMapTree::eraseRange
+// @class StringMapTree
+// @summary Erases the iterator range [first, last) from a StringMapTree (MSVC _Tree::erase(first,last)); clears the whole tree via eraseSubtree when the range is begin()..end(), otherwise erases node by node. Writes the resulting iterator (equal to last) to *out.
+// @field StringMapTree +0x04 void* header
+// @field StringMapTree +0x08 uint32_t size
+// @field StringMapTreeNode +0x00 void* left
+// @field StringMapTreeNode +0x04 void* parent
+// @field StringMapTreeNode +0x08 void* right
+void fn_004EC1F0(void* self, void* out, void* firstCont, void* firstNode,
+                 void* lastCont, void* lastNode) {
+    void* head = lift_field<void*>(self, 0x04);
+    void* begin = lift_field<void*>(head, 0x00);
+
+    if (firstCont == nullptr || firstCont != self) {
+        invalid_parameter();
+    }
+
+    // Fast path: [begin(), end()) covers the whole tree.
+    if (firstNode == begin) {
+        if (lastCont == nullptr || lastCont != self) {
+            invalid_parameter();
+        }
+        if (lastNode == head) {
+            void* root = lift_field<void*>(head, 0x04);
+            ext_004EC160(self, root);
+
+            lift_field<void*>(head, 0x04) = head;   // parent = head (empty tree)
+            lift_field<uint32_t>(self, 0x08) = 0;   // size = 0
+            lift_field<void*>(head, 0x00) = head;   // leftmost = head
+            lift_field<void*>(head, 0x08) = head;   // rightmost = head
+
+            lift_field<void*>(out, 0x00) = self;
+            lift_field<void*>(out, 0x04) = head;
+            return;
+        }
+    }
+
+    // General path: erase node by node until the iterator reaches last.
+    struct Iter {
+        void* cont;
+        void* node;
+    } it{firstCont, firstNode};
+
+    while (true) {
+        if (it.cont == nullptr || it.cont != lastCont) {
+            invalid_parameter();
+        }
+        if (it.node == lastNode) {
+            break;
+        }
+
+        // Advance the iterator first, then erase the element it previously pointed at.
+        void* oldCont = it.cont;
+        void* oldNode = it.node;
+        ext_00470120(&it);
+
+        void* tmp[2] = {nullptr, nullptr};
+        ext_004EBE70(self, tmp, oldCont, oldNode);
+    }
+
+    lift_field<void*>(out, 0x00) = it.cont;
+    lift_field<void*>(out, 0x04) = it.node;
+}
+} // namespace lift_004EC1F0
