@@ -5210,3 +5210,36 @@ void* fn_004BC5B0(void* self, void* out, uint32_t unused_arg2) {
     return out;
 }
 } // namespace lift_004BC5B0
+
+// [0x004BE620]
+namespace lift_004BE620 {
+extern uint32_t* __thiscall ext_004BE500(uint8_t* self, uint32_t* out, uint32_t arg2);
+extern void ext_004BE090(void* self, const char* a1);
+extern void ext_004BE140(void* self, const char* a1);
+extern void ext_004BE1F0(void* self, const char* a1);
+extern void ext_004BE2A0(void* this_ptr, uint32_t arg0);
+extern void ext_004BE350(void* self, uint32_t arg0);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+extern uint32_t mem_00A9F688;
+extern uint32_t mem_00A9FA80;
+extern uint32_t mem_00A9FA84;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::buildLiteralSet_004BE620
+// @summary Builds a local keyed container from the argument and inserts five unique string keys into it.
+void fn_004BE620(uint8_t* arg)
+{
+    uint32_t local = 0;
+    ext_004BE500(arg, &local, 0);
+    ext_004BE090(&local, reinterpret_cast<const char*>(mem_00A9F688));
+    ext_004BE140(&local, reinterpret_cast<const char*>(0x0093BE8C));
+    ext_004BE1F0(&local, reinterpret_cast<const char*>(0x00944268));
+    ext_004BE2A0(&local, mem_00A9FA80);
+    ext_004BE350(&local, mem_00A9FA84);
+    (void)ext_00475960;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+}
+} // namespace lift_004BE620
