@@ -8,7 +8,7 @@
 // Recovered field layout for Record:
 namespace lifted_layout {
 struct Record_Fields {
-    // +0x0   DWORD                    field_0x00  (evidence: 0x00555100, 0x005554B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    field_0x00  (evidence: 0x00555100, 0x005554B0, 0x00581500) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  field_0x00  (evidence: 0x0074F7A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              field_0x00  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x004060F0, 0x00492C60, 0x0079A230) // CONFLICT: multiple definitions at +0x0

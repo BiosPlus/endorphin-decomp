@@ -3951,3 +3951,39 @@ void __thiscall fn_005872C0(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_005872C0
+
+// [0x00581500] sub_00581500 (153 bytes)
+namespace lift_00581500 {
+// Known callee 0x0055AEA0: sub_0055AEA0 (121B). Thiscall: this = record+4, one stack arg = src+4.
+extern void ext_0055AEA0(void* self, const void* arg);
+// Known callee 0x0055B720: Unknown::ResetContainers (Destroys the string vector at +0x28 and the record vector at +0x18 (SEH cleanup frame omitted).)
+extern void ext_0055B720(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// The original rethrows via this thunk; the portable equivalent is `throw;` inside the catch block.
+extern void ext_006A6DD2();
+
+// @name constructRecordArray
+// @summary Constructs count 0x3C-byte records at dst, each with a DWORD header copied from *src and a sub-object built from src+4; on failure destroys the records already built and rethrows.
+// @field Record +0x00 DWORD field_0x00
+void fn_00581500(void* dst, DWORD count, const void* src) {
+    constexpr size_t kRecordSize = 0x3C;
+    BYTE* const base = static_cast<BYTE*>(dst);
+    BYTE* cur = base;
+
+    try {
+        for (DWORD remaining = count; remaining != 0; --remaining) {
+            if (cur != nullptr) {
+                lift_field<DWORD>(cur, 0x00) = *static_cast<const DWORD*>(src);
+                ext_0055AEA0(cur + 4, static_cast<const BYTE*>(src) + 4);
+            }
+            cur += kRecordSize;
+        }
+    } catch (...) {
+        // Destroy fully constructed records [base, cur).
+        for (BYTE* p = base; p != cur; p += kRecordSize) {
+            ext_0055B720(p + 4);
+        }
+        throw;
+    }
+}
+} // namespace lift_00581500
