@@ -2208,3 +2208,44 @@ uint32_t sub_00858A80(uint8_t* ctx)
     return result;
 }
 } // namespace lift_00858A80
+
+// [0x0085C390]
+namespace lift_0085C390 {
+// @name compareStringsCaseInsensitive
+// @summary Compares two string objects case-insensitively using a character lookup table.
+
+
+extern const void* __cdecl ext_0086CCC0(const void* self);
+extern uint32_t __cdecl ext_008599F0(const void* s);
+extern const int8_t mem_00AC3940[];
+
+extern int32_t __cdecl fn_0085C390(const void* a, const void* b) {
+    if (a == b) {
+        return 0;
+    }
+
+    const char* strA = static_cast<const char*>(ext_0086CCC0(a));
+    const char* strB = static_cast<const char*>(ext_0086CCC0(b));
+    uint32_t lenA = ext_008599F0(a);
+    uint32_t lenB = ext_008599F0(b);
+
+    for (uint32_t i = 0; i < lenA && i < lenB; ++i) {
+        int32_t cA = static_cast<int8_t>(strA[i]);
+        int32_t cB = static_cast<int8_t>(strB[i]);
+        int32_t tA = mem_00AC3940[cA];
+        int32_t tB = mem_00AC3940[cB];
+        int32_t diff = tB - tA;
+        if (diff != 0) {
+            return diff;
+        }
+    }
+
+    if (lenA < lenB) {
+        return -1;
+    }
+    if (lenA > lenB) {
+        return 1;
+    }
+    return 0;
+}
+} // namespace lift_0085C390
