@@ -6792,3 +6792,57 @@ uint32_t __stdcall fn_00436F60(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return arg1 + 8u * seven_times;
 }
 } // namespace lift_00436F60
+
+// [0x0043A4C0] sub_0043A4C0 (184 bytes)
+namespace lift_0043A4C0 {
+extern void ext_00438F30(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern int mem_00925134;
+
+namespace {
+
+// CRT _invalid_parameter_noinfo slot (0x925134). Only reached on bad input.
+[[noreturn]] void lift_invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+} // namespace
+
+// @name Unknown::makeIterator_0043A4C0
+// @class Unknown
+// @summary Builds a {container, element pointer} iterator from a position pointer, after calling ext_00438F30 to refresh the container.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0043A4C0(void* self, void* out, uint32_t a2, uint32_t pos, uint32_t container) {
+    (void)a2;
+    constexpr int32_t kElemSize = 56;
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    int32_t off = 0;
+
+    if (begin != 0) {
+        int32_t cnt = static_cast<int32_t>(end - begin) / kElemSize;
+        if (cnt != 0) {
+            if (begin > end) lift_invalid_parameter();
+            if (container == 0) lift_invalid_parameter();
+            if (container != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)))
+                lift_invalid_parameter();
+            off = static_cast<int32_t>(pos - begin) / kElemSize;
+        }
+    }
+
+    ext_00438F30(self, container, pos, 1, container);
+
+    uint32_t begin2 = lift_field<uint32_t>(self, 0x04);
+    uint32_t end2 = lift_field<uint32_t>(self, 0x08);
+    if (begin2 > end2) lift_invalid_parameter();
+
+    uint32_t res = begin2 + static_cast<uint32_t>(off) * static_cast<uint32_t>(kElemSize);
+    if (res > end2) lift_invalid_parameter();
+    if (res < begin2) lift_invalid_parameter();
+
+    lift_field<void*>(out, 0) = self;
+    lift_field<uint32_t>(out, 4) = res;
+}
+} // namespace lift_0043A4C0
