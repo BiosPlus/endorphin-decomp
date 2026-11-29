@@ -1563,3 +1563,57 @@ TreeIter* __fastcall fn_005DF300(Tree* self, void* /*edx*/, TreeIter* ret, void*
     return ret;
 }
 } // namespace lift_005DF300
+
+// [0x005DF210] sub_005DF210 (95 bytes)
+namespace lift_005DF210 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Callee 0x006A6C87 (18B, unlifted): registers the destructor for the static object.
+extern void ext_006A6C87(void* fn);
+
+// Metadata-only callee references (CALLEES list; not called by these bytes, address taken only).
+extern void ext_004275E0();
+extern void ext_00427640();
+extern void ext_0046C0A0();
+extern void ext_004974E0();
+extern void ext_004B7060();
+extern void ext_0053F5F0();
+extern void ext_0063EFE0();
+extern void ext_0063F530();
+
+extern int mem_00B45B74;
+extern int mem_00B45B58;
+// Metadata-only RDATA references (not dereferenced by these bytes).
+extern int mem_00A9F148;
+extern int mem_00A9F238;
+extern int mem_00A9F644;
+extern int mem_00A9F684;
+extern int mem_00A9F688;
+extern int mem_00A9FA20;
+extern int mem_00B53A34;
+extern int mem_00B53A70;
+extern int mem_00B53AB0;
+extern int mem_00B53AF0;
+extern int mem_00B53B30;
+
+// @name guardedStaticObjectAccessor
+// @summary Lazily constructs the function-local static object at mem_00B45B58 exactly once (guarded by bit 0 of mem_00B45B74), registers its destructor, and returns its address.
+void* fn_005DF210() {
+    // Address-only references to metadata callees/globals. No runtime effect.
+    (void)&ext_004275E0; (void)&ext_00427640; (void)&ext_0046C0A0;
+    (void)&ext_004974E0; (void)&ext_004B7060; (void)&ext_0053F5F0;
+    (void)&ext_0063EFE0; (void)&ext_0063F530;
+    (void)&mem_00A9F148; (void)&mem_00A9F238; (void)&mem_00A9F644;
+    (void)&mem_00A9F684; (void)&mem_00A9F688; (void)&mem_00A9FA20;
+    (void)&mem_00B53A34; (void)&mem_00B53A70; (void)&mem_00B53AB0;
+    (void)&mem_00B53AF0; (void)&mem_00B53B30;
+
+    // Thread-safe-static guard: construct only on the first call.
+    if ((mem_00B45B74 & 1) == 0) {
+        mem_00B45B74 |= 1;
+        ext_0066AD10(static_cast<void*>(&mem_00B45B58), static_cast<uint8_t>(0x00A43218u));
+        ext_006A6C87(reinterpret_cast<void*>(static_cast<uintptr_t>(0x0091E2E0u)));
+    }
+    return static_cast<void*>(&mem_00B45B58);
+}
+} // namespace lift_005DF210
