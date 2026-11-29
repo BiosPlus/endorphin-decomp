@@ -4622,3 +4622,56 @@ void* fn_00503860(void* self, uint32_t* out, const void* arg) {
     return out;
 }
 } // namespace lift_00503860
+
+// [0x00506660] sub_00506660 (211 bytes)
+namespace lift_00506660 {
+// Known callee 0x00504C90: GetStaticBoolString (Lazily builds a process-lifetime bool string once and returns its storage address.)
+extern void* ext_00504C90();
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (Inserts a std::string into the sorted vector unless an equal element exists; returns true if inserted.)
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x004276B0: StdStringCopyConstruct (Copy-constructs a std::string at dst from src via the MSVCP80 copy constructor; returns dst.)
+extern void* ext_004276B0(void* dst, const void* src);
+extern void ext_004142E0(void* self, const void* msg, const void* dst);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// Import-slot thunks (thiscall in the original; callee cleans nothing extra here).
+using ThisCopyFn = void (*)(void* self, const void* src);
+using ThisDtorFn = void (*)(void* self);
+
+// @name InsertUniqueOrThrowIfFlagged_00506660
+// @summary Inserts a copy of *arg into the sorted vector at self; returns true if inserted, otherwise throws when flag is set and returns false.
+bool fn_00506660(void* self, const void* arg, uint8_t flag) {
+    // Local scratch frame mirroring the original esp-relative slots.
+    alignas(8) uint8_t frame[0x80] = {};
+
+    // Copy-construct the local std::string at frame+0x2c from *arg (MSVCP80 copy ctor import).
+    (*reinterpret_cast<ThisCopyFn*>(&mem_00924FE0))(frame + 0x2c, arg);
+
+    // Store the first dword of *arg into the frame slot at +0x44.
+    lift_field<uint32_t>(frame, 0x44) = *reinterpret_cast<const uint32_t*>(arg);
+
+    // Insert the value into self's sorted vector.
+    const bool inserted = ext_005CD120(self, frame + 0x28);
+
+    // Destroy the temporary string at frame+0x28 (MSVCP80 dtor import).
+    (*reinterpret_cast<ThisDtorFn*>(&mem_00924FF4))(frame + 0x28);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Flagged duplicate: build a message and throw.
+    void* dst = ext_004276B0(frame + 0x0c, arg);
+    void* msg = ext_00504C90();
+    ext_004142E0(frame + 0x50, msg, dst);
+    ext_006A6DD2(frame + 0x4c, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    return false;
+}
+} // namespace lift_00506660
