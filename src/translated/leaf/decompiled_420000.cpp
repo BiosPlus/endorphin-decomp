@@ -3190,3 +3190,22 @@ uint32_t fn_004278C0(void* self, void* arg) {
     return 0;
 }
 } // namespace lift_004278C0
+
+// [0x004291F0] sub_004291F0 (82 bytes)
+namespace lift_004291F0 {
+extern void ext_00428FF0(void* self, const void* other);
+extern uint32_t mem_00924FE0;
+
+// @name StringPairObject::StringPairObject
+// @class StringPairObject
+// @summary Copy constructor: copy-constructs a std::string at +0x00, then copies the sub-object at +0x1C.
+// @field StringPairObject +0x00 std::string name
+// @field StringPairObject +0x1C field_0x1C sub_object
+void* fn_004291F0(void* self, const void* other) {
+    using StringCopyCtor = void (*)(void*, const void*);
+    auto string_copy = reinterpret_cast<StringCopyCtor>(static_cast<uintptr_t>(mem_00924FE0));
+    string_copy(self, other);
+    ext_00428FF0(static_cast<char*>(self) + 0x1c, static_cast<const char*>(other) + 0x1c);
+    return self;
+}
+} // namespace lift_004291F0
