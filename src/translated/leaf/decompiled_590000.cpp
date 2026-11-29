@@ -3166,3 +3166,37 @@ void* __thiscall fn_005976A0(void* self, void* out, const void* key) {
     return out;
 }
 } // namespace lift_005976A0
+
+// [0x0059C340] sub_0059C340 (114 bytes)
+namespace lift_0059C340 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x00595850: sub_00595850 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void ext_00595850();
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 basic_string<char> ctor (from C string) and dtor, reached through IAT slots.
+typedef void(__thiscall* StrCtorFn)(void* self, const char* s);
+typedef void(__thiscall* StrDtorFn)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C340
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it uniquely (throwing on duplicate) into the vector pointed to by this->field_0x00.
+// @field Unknown +0x00 void* field_0x00
+void fn_0059C340(void* self, const char* a1) {
+    // Static object pointer; its address is passed as a2 to the insert routine.
+    void* local_p = reinterpret_cast<void* (*)()>(&ext_00595850)();
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) constructed from a1.
+    alignas(8) unsigned char str[0x1C];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str, a1);
+
+    // Vector pointer stored at this->field_0x00.
+    void* vec = *static_cast<void**>(self);
+    reinterpret_cast<bool (*)(void*, const void*, const void*, bool)>(&ext_00475960)(
+        vec, str, &local_p, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
+}
+} // namespace lift_0059C340
