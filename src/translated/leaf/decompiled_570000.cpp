@@ -3902,3 +3902,51 @@ void fn_00578450(void* self, uint32_t unusedRet, uint32_t pos, uint32_t count, c
     ext_00663060(temp);
 }
 } // namespace lift_00578450
+
+// [0x0057FA30] sub_0057FA30 (174 bytes)
+namespace lift_0057FA30 {
+// Callee: thiscall-style, receives (self, whereContainer, wherePtr, count, value).
+extern void ext_0057F010(void* self, uint32_t whereContainer, uint32_t wherePtr, uint32_t count, uint32_t value);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the pointer).
+extern void* mem_00925134;
+
+// @name Unknown::insertOneReturnIterator_0057FA30
+// @class Unknown
+// @summary Inserts one element at a debug iterator position in a 20-byte-element vector-like container, returns the resulting iterator via out.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0057FA30(void* self, uint32_t* out, uint32_t whereContainer, uint32_t wherePtr, uint32_t value) {
+    const uint32_t selfAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t first = lift_field<uint32_t>(self, 0x4);
+    const uint32_t last = lift_field<uint32_t>(self, 0x8);
+
+    // Element index of the insertion point (0 when the container is empty).
+    uint32_t index = 0;
+    const bool nonEmpty = first != 0 && static_cast<int32_t>(last - first) / 20 != 0;
+    if (nonEmpty) {
+        if (first > last) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+        // Iterator container must be this container (and non-null).
+        if (whereContainer == 0 || whereContainer != selfAddr) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+        index = static_cast<uint32_t>(static_cast<int32_t>(wherePtr - first) / 20);
+    }
+
+    ext_0057F010(self, whereContainer, wherePtr, 1, value);
+
+    // Recompute the new element address: first + index * 20.
+    const uint32_t newFirst = lift_field<uint32_t>(self, 0x4);
+    if (newFirst > lift_field<uint32_t>(self, 0x8)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    const uint32_t newPos = newFirst + index * 20;
+    if (newPos > lift_field<uint32_t>(self, 0x8) || newPos < lift_field<uint32_t>(self, 0x4)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    out[0] = selfAddr;
+    out[1] = newPos;
+}
+} // namespace lift_0057FA30
