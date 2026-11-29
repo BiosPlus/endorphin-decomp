@@ -2040,3 +2040,35 @@ void fn_005DFC00(void* container, void* node) {
     reinterpret_cast<void (*)(uint32_t)>(&ext_006A5C5C)(tree_u);
 }
 } // namespace lift_005DFC00
+
+// [0x005DFCD0]
+namespace lift_005DFCD0 {
+// @name Unknown::eraseRange_005DFCD0
+// @class Unknown
+// @summary Erases elements in [first, last) from an associative tree container, validating iterators and advancing before each erasure.
+
+extern void ext_005DFC00(void* self, void* container, void* node);
+extern void ext_00673C20(void* iter);
+extern void (*mem_00925134)(void);
+
+struct TreeIter_005DFCD0 {
+    void* container;
+    void* node;
+};
+
+void fn_005DFCD0(void* self, void* first_container, void* first_node, void* last_container, void* last_node) {
+    TreeIter_005DFCD0 first{first_container, first_node};
+    for (;;) {
+        if (first.container == nullptr || first.container != last_container) {
+            mem_00925134();
+        }
+        if (first.node == last_node) {
+            break;
+        }
+        void* old_container = first.container;
+        void* old_node = first.node;
+        ext_00673C20(&first);
+        ext_005DFC00(self, old_container, old_node);
+    }
+}
+} // namespace lift_005DFCD0
