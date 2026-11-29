@@ -2705,3 +2705,28 @@ void sub_0079FCC0(void** ptr_ref) {
     *ptr_ref = nullptr;
 }
 } // namespace lift_0079FCC0
+
+// [0x0079E8C0]
+namespace lift_0079E8C0 {
+// @name dispatchSingletonEvent_0079E8C0
+// @summary Gets singleton at 0x00B61144, invokes vtable[0](3, 0), and calls vtable[2] on the returned object with (0x34538402, arg1, arg2, 0x7fffffff).
+
+
+extern void* ext_0079E800(void);
+
+void fn_0079E8C0(uint32_t arg1, uint32_t arg2) {
+    void* obj = ext_0079E800();
+    if (!obj) {
+        return;
+    }
+
+    obj = ext_0079E800();
+    void** vtable1 = *reinterpret_cast<void***>(obj);
+    using Vfn0 = void* (__thiscall*)(void*, uint32_t, uint32_t);
+    void* target = reinterpret_cast<Vfn0>(vtable1[0])(obj, 3, 0);
+
+    void** vtable2 = *reinterpret_cast<void***>(target);
+    using Vfn2 = void (__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<Vfn2>(vtable2[2])(target, 0x34538402u, arg1, arg2, 0x7fffffffu);
+}
+} // namespace lift_0079E8C0
