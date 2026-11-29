@@ -3566,7 +3566,6 @@ extern void ext_00694840(void* self, void* p);
 // @name ObjectInitWithSeededFloatFrame_0067C940
 // @class Unknown
 // @summary Builds a 0x80-byte float frame (1.0/0.0 seeds), copies a 9-dword record from ext_005542B0, then runs helper calls on the frame and self.
-// @field Unknown +0x00 void* self
 void fn_0067C940(void* self, uint32_t stackArg0) {
     // Frame base B = esp after prologue. float slot k lives at byte offset 4*k from B.
     alignas(4) float frame[0x20] = {};
