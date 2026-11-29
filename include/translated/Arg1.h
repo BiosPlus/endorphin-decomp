@@ -11,6 +11,7 @@ struct Arg1_Fields {
     // +0x4   int32_t                  count  (evidence: 0x006E7340) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004B2070, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x4  (evidence: 0x004A3140, 0x004CB250) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              key  (evidence: 0x0051DD20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 typeDescriptor  (evidence: 0x0046E840, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x14  void**                   items  (evidence: 0x006E7340)
     // +0x24  struct                   vec_0x24  (evidence: 0x0050CE30)

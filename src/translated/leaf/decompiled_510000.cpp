@@ -3149,3 +3149,27 @@ void* fn_0051DC90(uint32_t index) {
     return ext_0051D940(&key, nullptr, 1);
 }
 } // namespace lift_0051DC90
+
+// [0x0051DD20]
+namespace lift_0051DD20 {
+extern void* ext_0051D940(void* key, void* arg2, uint8_t throwIfNotFound);
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FF4;
+
+// @name createAndInitFromKey
+// @summary Looks up/creates an object via factory using a string key at arg1+0x04, invokes vtable[1](arg1, arg2), and returns the object.
+// @field Arg1 +0x04 std::string key
+void* fn_0051DD20(void* arg1, float arg2) {
+    using StringCopyCtor = void (__thiscall *)(void*, const void*);
+    using StringDtor = void (__thiscall *)(void*);
+    using Vfn = void (__thiscall *)(void*, void*, float);
+
+    uint8_t key[28];
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(key, reinterpret_cast<const uint8_t*>(arg1) + 0x04);
+    void* obj = ext_0051D940(key, nullptr, 1);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Vfn>(vtable[1])(obj, arg1, arg2);
+    reinterpret_cast<StringDtor>(mem_00924FF4)(key);
+    return obj;
+}
+} // namespace lift_0051DD20
