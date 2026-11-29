@@ -141,7 +141,7 @@ struct Unknown_Fields {
     // +0x0   float                    self_0  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string copy (MSVCP80 basic_string copy ctor, via mem_00924FE0 IAT slot)  (evidence: 0x00475840, 0x004A82D0, 0x004ADA20, 0x0052A140, 0x00557200, 0x005588C0, 0x00595C90, 0x00666BA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 sortedVecPtr  (evidence: 0x0050DA10) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    sortedVector  (evidence: 0x004DB7C0, 0x004EE430, 0x0050DDF0, 0x0050DEF0, 0x0059C540, 0x0059C5C0, 0x0059C640, 0x005CD650, 0x0063C400, 0x0063C480, 0x0063C500, 0x0063C580, 0x0063C600, 0x0063C680, 0x0063C700, 0x0063C780, 0x0063CCE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    sortedVector  (evidence: 0x004DB7C0, 0x004EE430, 0x0050DDF0, 0x0050DEF0, 0x00524130, 0x0059C540, 0x0059C5C0, 0x0059C640, 0x005CD650, 0x0063C400, 0x0063C480, 0x0063C500, 0x0063C580, 0x0063C600, 0x0063C680, 0x0063C700, 0x0063C780, 0x0063CCE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    sortedVectorPtr  (evidence: 0x004B5D30, 0x005CDB10) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    src_x  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
