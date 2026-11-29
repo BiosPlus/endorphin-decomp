@@ -5406,3 +5406,70 @@ void* fn_004B0060(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_004B0060
+
+// [0x004BF760] sub_004BF760 (158 bytes)
+namespace lift_004BF760 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00466F00: Unknown::copyConstructWithSubobjects_00466F00 (Copies the leading BYTE and three DWORD fields from src, then copy-constructs the subobjects at +0x10 and +0x38 via 0x00466B30 and 0x00466C30; returns this.)
+extern void* ext_00466F00(void* self, const void* src);
+// Known callee 0x006619D0: Unknown::copyFieldsFrom (Copy-assigns the three DWORD fields from src into self (skipping self-assignment) and sets the flag byte at +0x00 to 1; returns self.)
+extern void* ext_006619D0(void* self, const void* src);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (read as a DWORD, then called).
+extern int mem_00925134;
+
+// Interpret a 32-bit guest address as a host pointer.
+static inline void* at(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Calls through the IAT slot at 0x00925134 (the original "call ebx").
+static inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+// @name Unknown::initFromSource
+// @class Unknown
+// @summary Initializes this from src: stores a computed pointer at +0x00, copy-constructs/copies the subobject at +0x04, copies src DWORDs into +0x64/+0x68/+0x70, sets flag +0x74, and computes +0x6c from the linked record; returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint8_t field_0x74
+void* fn_004BF760(void* self, const void* src) {
+    // base = sub_00594000() + 0x1c8; stored at this+0x00
+    const uint32_t base = static_cast<uint32_t>(ext_00594000()) + 0x1c8u;
+    lift_field<uint32_t>(self, 0x00) = base;
+
+    // Subobject at this+0x04 is initialized from base.
+    void* const sub = static_cast<uint8_t*>(self) + 0x04;
+    ext_00466F00(sub, at(base));
+
+    // Copy src fields into this.
+    const uint32_t src0 = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(self, 0x64) = src0;
+    lift_field<uint32_t>(self, 0x70) = src0;
+    lift_field<uint8_t>(self, 0x74) = 1;
+    lift_field<uint32_t>(self, 0x68) = lift_field<uint32_t>(src, 0x04);
+
+    ext_006619D0(sub, at(base));
+
+    // edi = base + 8: pointer to a record { ptr rec; ptr cnt; } with validity checks.
+    const uint32_t edi_addr = base + 8u;
+    if (lift_field<uint32_t>(at(edi_addr), 0x00) == 0) {
+        invalid_parameter_noinfo();
+    }
+    const uint32_t rec = lift_field<uint32_t>(at(edi_addr), 0x00);
+    const uint32_t cnt = lift_field<uint32_t>(at(edi_addr), 0x04);
+    if (cnt == lift_field<uint32_t>(at(rec), 0x04)) {
+        invalid_parameter_noinfo();
+    }
+    const uint32_t link = lift_field<uint32_t>(at(edi_addr), 0x04);
+    const uint32_t off = lift_field<uint32_t>(at(link), 0x08);
+    lift_field<uint32_t>(self, 0x6c) = off + lift_field<uint32_t>(self, 0x68);
+
+    return self;
+}
+} // namespace lift_004BF760
