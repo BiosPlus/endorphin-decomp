@@ -3993,3 +3993,40 @@ void fn_005C1BD0(void* self, const char* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005C1BD0
+
+// [0x005CC390]
+namespace lift_005CC390 {
+void ext_005CC100(void* self);
+void ext_005C86A0(void* self, uint32_t arg);
+extern uint8_t mem_00965704[];
+extern uint8_t mem_009656BC[];
+extern uint8_t mem_0096567C[];
+extern uint8_t mem_0096562C[];
+extern uint8_t mem_00965614[];
+extern uint8_t mem_0096560C[];
+extern uint8_t mem_00965600[];
+
+// @name SubObject::construct
+// @class SubObject
+// @summary Constructor: runs base init, installs vtable and string/callback pointers, then calls follow-up init with the argument.
+// @field SubObject +0x00 uint32_t vtable
+// @field SubObject +0x04 uint32_t field_0x04
+// @field SubObject +0x08 uint32_t field_0x08
+// @field SubObject +0x0C uint32_t field_0x0C
+// @field SubObject +0x150 uint32_t field_0x150
+// @field SubObject +0x154 uint32_t field_0x154
+// @field SubObject +0x158 uint32_t field_0x158
+void* sub_005CC390(void* self, uint32_t arg) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_005CC100(self);
+    *reinterpret_cast<uint32_t*>(p + 0x00) = (uint32_t)(uintptr_t)mem_00965704;
+    *reinterpret_cast<uint32_t*>(p + 0x04) = (uint32_t)(uintptr_t)mem_009656BC;
+    *reinterpret_cast<uint32_t*>(p + 0x08) = (uint32_t)(uintptr_t)mem_0096567C;
+    *reinterpret_cast<uint32_t*>(p + 0x0C) = (uint32_t)(uintptr_t)mem_0096562C;
+    *reinterpret_cast<uint32_t*>(p + 0x150) = (uint32_t)(uintptr_t)mem_00965614;
+    *reinterpret_cast<uint32_t*>(p + 0x154) = (uint32_t)(uintptr_t)mem_0096560C;
+    *reinterpret_cast<uint32_t*>(p + 0x158) = (uint32_t)(uintptr_t)mem_00965600;
+    ext_005C86A0(self, arg);
+    return self;
+}
+} // namespace lift_005CC390
