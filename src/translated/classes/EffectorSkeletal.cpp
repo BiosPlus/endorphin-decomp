@@ -128,3 +128,51 @@ void __thiscall fn_006309E0(void* self, float scale) {
     lift_field<float>(self, 0xD8) *= scale;
 }
 } // namespace lift_006309E0
+
+// [0x00630A70] EffectorSkeletal::vfunc_22 (168 bytes)
+namespace lift_00630A70 {
+// MSVCP80 std::string(const char*) ctor / dtor import slots (thiscall).
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+// Literal "Normal" in .rdata.
+extern const char mem_00979AF8[];
+// Helper at 0x005DFAD0: thiscall(this = self+0x0C, arg0 = self+0x08, arg1 = &str), returns object pointer.
+extern void* __thiscall ext_005DFAD0(void* self, void* arg0, void* arg1);
+
+// @name EffectorSkeletal::vfunc_22
+// @class EffectorSkeletal
+// @summary Builds a "Normal" std::string, looks up an object via ext_005DFAD0, and stores its three float results (vfunc +0x38/+0x34/+0x30) scaled by the argument into +0xEC/+0xE8/+0xE4.
+// @field EffectorSkeletal +0x08 void* field_0x08
+// @field EffectorSkeletal +0x0C void* field_0x0C
+// @field EffectorSkeletal +0xE4 float field_0xE4
+// @field EffectorSkeletal +0xE8 float field_0xE8
+// @field EffectorSkeletal +0xEC float field_0xEC
+void __thiscall fn_00630A70(void* self, float scale) {
+    // MSVC std::string is 0x1C bytes; treat as opaque storage.
+    alignas(8) unsigned char str[0x1C];
+    mem_00924FE4(str, mem_00979AF8);
+
+    void* obj = ext_005DFAD0(lift_field<void*>(self, 0x0C),
+                             lift_field<void*>(self, 0x08),
+                             str);
+
+    mem_00924FF4(str);
+
+    if (obj == nullptr) {
+        return;
+    }
+
+    // Vtable slots at +0x38 / +0x34 / +0x30 (32-bit layout, read via byte offsets).
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    using VFloatFn = float(__thiscall*)(void*);
+
+    float a = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x38))(obj);
+    lift_field<float>(self, 0xEC) = a * scale;
+
+    float b = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x34))(obj);
+    lift_field<float>(self, 0xE8) = b * scale;
+
+    float c = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x30))(obj);
+    lift_field<float>(self, 0xE4) = c * scale;
+}
+} // namespace lift_00630A70
