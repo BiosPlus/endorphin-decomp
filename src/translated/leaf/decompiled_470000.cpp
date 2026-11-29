@@ -4108,3 +4108,109 @@ void* fn_00479990(void* self, const void* key, void* out) {
     return out;
 }
 } // namespace lift_00479990
+
+// [0x0047BCE0] sub_0047BCE0 (390 bytes)
+namespace lift_0047BCE0 {
+extern void ext_0041A920(void* ctx, void** out);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* iter);
+extern void* ext_0048DAB0(void* obj, void* strArg);
+// Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
+extern void ext_0050BE20(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+extern int mem_00925134;
+extern int mem_00924FC0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+struct LiftIter {
+    void* owner;
+    void* cur;
+    void* last;
+};
+
+// Compares a MSVC std::string (SSO buffer at +0x0, size at +0x10) against a C string.
+bool stringEquals(const void* str, const char* text) {
+    const char* data = nullptr;
+    if (lift_field<uint32_t>(str, 0x14) >= 16) {
+        data = lift_field<const char*>(str, 0);
+    } else {
+        data = reinterpret_cast<const char*>(str);
+    }
+    return std::strcmp(data, text) == 0;
+}
+
+}  // namespace
+
+// @name Vector_matchAndInsertElement
+// @class Owner
+// @summary Scans a checked pointer vector at +0x24 and, for the element whose name matches, allocates and initializes a 0x238-byte object that is handed to ext_0041A920.
+// @field Owner +0x24 void* elemVector
+void fn_0047BCE0(void* self, void* owner, void* ctx, uintptr_t nameOrFlag) {
+    // The original routes string equality, string construction and destruction through
+    // MSVCP80 IAT slots (0x924FC0 / 0x924FE4 / 0x924FF4). They are replaced by stringEquals()
+    // and the plain temporary below, so the slots are only referenced for ABI bookkeeping.
+    (void)&mem_00924FC0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    if ((nameOrFlag & 0xFFu) != 0) {
+        ext_0050BE20(owner);
+    }
+
+    void* vec = reinterpret_cast<uint8_t*>(self) + 0x24;
+    void* vecBegin = lift_field<void*>(vec, 0);
+    void* vecEnd = lift_field<void*>(vec, 4);
+    void* vecCap = lift_field<void*>(vec, 8);
+
+    if (!(vecBegin <= vecEnd)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    LiftIter it1{vec, vecBegin, vecEnd};
+    ext_00427A60(&it1);
+    void* container = it1.cur;
+
+    LiftIter it2{vec, vecBegin, vecCap};
+    ext_00427A60(&it2);
+
+    if (container == nullptr || container != it2.cur) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    void** pos = reinterpret_cast<void**>(it1.last);
+    if (!(pos < reinterpret_cast<void**>(it2.last))) {
+        return;
+    }
+
+    while (true) {
+        if (!(pos < reinterpret_cast<void**>(lift_field<void*>(container, 8)))) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        void* elem = *pos;
+        const char* name = reinterpret_cast<const char*>(nameOrFlag);
+        if (stringEquals(reinterpret_cast<uint8_t*>(elem) + 4, name)) {
+            void* obj = ext_006A5C62(0x238);
+            void* pending = obj;
+            if (obj != nullptr) {
+                void* strTmp[4] = {};
+                pending = ext_0048DAB0(obj, strTmp);
+            }
+            void* out = pending;
+            ext_0041A920(ctx, &out);
+        }
+
+        ++pos;
+        it1.last = pos;
+        if (!(pos < reinterpret_cast<void**>(it2.last))) {
+            break;
+        }
+        ext_00427A60(&it1);
+        container = it1.cur;
+    }
+}
+} // namespace lift_0047BCE0
