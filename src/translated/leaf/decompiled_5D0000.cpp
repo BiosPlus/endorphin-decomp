@@ -2978,3 +2978,39 @@ void fn_005DEC50(void* self, const char* name) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
 }
 } // namespace lift_005DEC50
+
+// [0x005DEA40] sub_005DEA40 (165 bytes)
+namespace lift_005DEA40 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B45B24;
+extern int mem_00B45B20;
+// MSVCP80 import slots (std::string ctor from const char* / dtor), read as function pointers.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorChecked_005DEA40
+// @class Unknown
+// @summary Lazily initializes the static object at 0xB45B20 once, then inserts a std::string copy of name into the sorted vector held at *self, passing a pointer to the static as context with throw-on-duplicate enabled.
+// @field Unknown +0x00 void* field_0x00
+void fn_005DEA40(void* self, const char* name) {
+    if ((mem_00B45B24 & 1) == 0) {
+        mem_00B45B24 |= 1;
+        (void)ext_0067A670(&mem_00B45B20, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        mem_00B45B20 = 0x967ba4;
+    }
+
+    // Temporary std::string (MSVC layout, 0x18 bytes) built from name; destroyed at end of scope.
+    alignas(8) unsigned char key[0x18];
+    using StrCtor = void* (__thiscall*)(void* self_, const char* s);
+    using StrDtor = void (__thiscall*)(void* self_);
+    reinterpret_cast<StrCtor>(mem_00924FE4)(key, name);
+
+    void* ctx = &mem_00B45B20;
+    (void)ext_00475960(*static_cast<void**>(self), key, &ctx, true);
+
+    reinterpret_cast<StrDtor>(mem_00924FF4)(key);
+}
+} // namespace lift_005DEA40
