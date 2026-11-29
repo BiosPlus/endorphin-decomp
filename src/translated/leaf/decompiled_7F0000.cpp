@@ -874,3 +874,38 @@ float fn_007FA050(int32_t n, const float* a, const float* b) {
     return sum;
 }
 } // namespace lift_007FA050
+
+// [0x007FA200] sub_007FA200 (96 bytes)
+namespace lift_007FA200 {
+// Known callee 0x007FA050: dotProductFloat_007FA050 (Returns the single-precision dot product of two float arrays of length n (sum of a[i]*b[i], accumulated in order; 0 when n <= 0).)
+extern float ext_007FA050(int32_t n, const float* a, const float* b);
+// Known callee 0x007F9F30: scaleFloatArray (Writes dst[i] = src[i] * scale for i in [0, count) (cdecl; count<=0 writes nothing).)
+extern void ext_007F9F30(int32_t count, float* dst, const float* src, float scale);
+// Known callee 0x007F9E30: vec_add_f32 (Add src float array into dst float array element-wise)
+extern void ext_007F9E30(int32_t count, float* dst, const float* src);
+
+extern int32_t mem_00B61F9C;   // element count
+extern float mem_00B61F8C[];   // scale source vector
+extern float mem_00B61F7C[];   // added after scaling
+extern uint32_t mem_00B61FA4;  // indirect callee: void (*)(float* out, const float* in)
+
+// @name scaleAddInvokeDot_007FA200
+// @summary Computes buf[i] = mem_00B61F8C[i]*x + mem_00B61F7C[i] (n = mem_00B61F9C), passes buf through the function pointer at mem_00B61FA4 into a second buffer, and returns the dot product of that buffer with mem_00B61F8C.
+float fn_007FA200(float x) {
+    const int32_t n = mem_00B61F9C;
+
+    // The original frame is 0x20 bytes: buf occupies its start, and the
+    // second working array begins 4 floats in (overlap preserved as in asm).
+    float frame[8];
+    float* buf = frame;
+    float* out = frame + 4;
+
+    ext_007F9F30(n, buf, mem_00B61F8C, x);
+    ext_007F9E30(n, buf, mem_00B61F7C);
+
+    using IndirectFn = void (*)(float* out, const float* in);
+    reinterpret_cast<IndirectFn>(static_cast<uintptr_t>(mem_00B61FA4))(out, buf);
+
+    return ext_007FA050(n, out, mem_00B61F8C);
+}
+} // namespace lift_007FA200
