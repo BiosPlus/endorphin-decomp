@@ -4058,3 +4058,36 @@ void __thiscall sub_0044BD20(void* self)
     ext_004691A0((void*)(intptr_t)ext_00465B30(), b);
 }
 } // namespace lift_0044BD20
+
+// [0x0044B080]
+namespace lift_0044B080 {
+// @name Destructor_0044B080
+// @summary Restores four vtable pointers on self, unregisters subobjects at +0x5C and +0x60, and calls MFC80!ord_756.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+
+
+extern int32_t __cdecl ext_00465B30(void);
+void __thiscall ext_0046A320(void* self, DWORD arg0);
+void __thiscall ext_004691A0(void* self, DWORD arg);
+extern void ext_006A6688(void);
+
+void __thiscall fn_0044B080(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00934C14u;
+    *reinterpret_cast<uint32_t*>(base + 0x58) = 0x00934C0Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x5C) = 0x00934C04u;
+    *reinterpret_cast<uint32_t*>(base + 0x60) = 0x00934BFCu;
+
+    void* obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00465B30())));
+    ext_0046A320(obj1, static_cast<DWORD>(reinterpret_cast<uintptr_t>(base + 0x5C)));
+
+    void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00465B30())));
+    ext_004691A0(obj2, static_cast<DWORD>(reinterpret_cast<uintptr_t>(base + 0x60)));
+
+    ext_006A6688();
+}
+} // namespace lift_0044B080
