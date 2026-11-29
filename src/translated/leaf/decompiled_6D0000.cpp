@@ -5153,3 +5153,59 @@ void* fn_006D90D0(void* self, void* out)
     return out;
 }
 } // namespace lift_006D90D0
+
+// [0x006D3900] sub_006D3900 (176 bytes)
+namespace lift_006D3900 {
+// Known callee 0x006D57D0: sub_006D57D0 (builds a key object into buf from prefix + arg; returns the key object)
+extern void ext_006D57D0();
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern void ext_006E7460();
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70();
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern void ext_006D2170();
+extern int mem_00AA86F8;
+
+// @name Texture::lookupAndRegister
+// @class Texture
+// @summary Builds the key "Texture::"+arg, resolves it via virtual slot 15 on self; if found, notifies the object at +0x1bc (vtbl slot 2) and appends the result to the DynamicArray at +0x94. Returns the found object or null.
+// @field Texture +0x00 void** vtable
+// @field Texture +0x94 DynamicArray namedArray
+// @field Texture +0x1bc void* notifyTarget
+void* __thiscall fn_006D3900(void* self, int32_t arg) {
+    using BuildKeyFn = void* (__cdecl*)(void* buf, const char* prefix, int32_t arg);
+    using GetKeyIdFn = int32_t (__fastcall*)(void* key);
+    using LookupFn = void* (__thiscall*)(void* self, int32_t key_id);
+    using DtorFn = void (__thiscall*)(void* self);
+    using NotifyFn = void (__thiscall*)(void* self, void* target);
+    using InsertFn = int32_t (__thiscall*)(void* self, int32_t index, const void* elem);
+
+    // Temporary key string object; size inferred from the frame layout (unverified).
+    uint8_t name_tmp[0x20];
+
+    void* key = reinterpret_cast<BuildKeyFn>(ext_006D57D0)(
+        name_tmp, reinterpret_cast<const char*>(&mem_00AA86F8), arg);
+    int32_t key_id = reinterpret_cast<GetKeyIdFn>(ext_006E7460)(key);
+
+    void** vtbl = lift_field<void**>(self, 0x00);
+    void* found = reinterpret_cast<LookupFn>(vtbl[15])(self, key_id);
+
+    reinterpret_cast<DtorFn>(ext_006B9D70)(name_tmp);
+
+    if (found == nullptr) {
+        return found;
+    }
+
+    void* notify = lift_field<void*>(self, 0x1bc);
+    if (notify != nullptr) {
+        void** notify_vtbl = lift_field<void**>(notify, 0x00);
+        reinterpret_cast<NotifyFn>(notify_vtbl[2])(notify, static_cast<uint8_t*>(found) + 4);
+    }
+
+    int32_t index = lift_field<int32_t>(self, 0x94);
+    void* elem = found;
+    reinterpret_cast<InsertFn>(ext_006D2170)(static_cast<uint8_t*>(self) + 0x94, index, &elem);
+
+    return found;
+}
+} // namespace lift_006D3900
