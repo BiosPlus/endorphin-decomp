@@ -4117,3 +4117,32 @@ extern void __cdecl fn_0058D040(void) {
 }
 } // namespace lift_0058D010
 } // namespace lift_0058D040
+
+// [0x0058B190]
+namespace lift_0058B190 {
+// @name UpdateOrientationFromMatrix
+// @class Unknown
+// @summary Queries a virtual getter on sub-object +0x4, builds a 3x3 matrix, post-processes it, stores a scalar arg at +0x130 and notifies.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x12c uint8_t field_0x12c
+// @field Unknown +0x130 float field_0x130
+
+extern void* mem_00B40640;
+extern void* ext_0067E110(const void* self, void* out);
+extern void ext_00694B60(void* self);
+extern void ext_0058A8A0(void* self, void* arg);
+
+void sub_0058B190(void* self, float value)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* sub = *reinterpret_cast<void**>(base + 0x4);
+    void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sub) + 0xC);
+    float buf[9];
+    using Fn = void* (*)(void* thisp, void* a, void* b, int c, void* d);
+    void* r = reinterpret_cast<Fn>(fn)(base + 0x4, mem_00B40640, buf, 0, base + 0x12C);
+    void* m = ext_0067E110(r, buf);
+    ext_00694B60(m);
+    *reinterpret_cast<float*>(base + 0x130) = value;
+    ext_0058A8A0(self, base + 0x12C);
+}
+} // namespace lift_0058B190
