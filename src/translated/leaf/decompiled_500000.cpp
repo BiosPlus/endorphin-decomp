@@ -6395,3 +6395,64 @@ bool fn_00502060(void* self, uint32_t extra) {
     return true;
 }
 } // namespace lift_00502060
+
+// [0x0050DA10] sub_0050DA10 (165 bytes)
+namespace lift_0050DA10 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(uint32_t self, uint32_t a1, uint32_t a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (called with ECX only; the disassembly pushes no stack argument)
+extern void __thiscall ext_0067A670(uint32_t self);
+// Static-init guard word (bit 0 = initialized).
+extern uint32_t mem_00AEBCC8;
+// Function-local static object; its first dword is the vtable pointer written after construction.
+extern uint32_t mem_00AEBCC4;
+// MSVCP80 IAT slots: basic_string(const char*) constructor and basic_string destructor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+namespace lift_0050DA10 {
+
+constexpr uint32_t kStaticObjAddr = 0x00AEBCC4u;
+constexpr uint32_t kStaticObjVtable = 0x00950134u;
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* text);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace lift_0050DA10
+
+// @name Unknown::insertCStringUnique_0050DA10
+// @summary Lazily initializes a static marker object, copies text into a temporary MSVC std::string, and calls ext_00475960 to insert it into the sorted vector reached through self's first field (throwing on duplicates).
+// @field Unknown +0x00 uint32_t sortedVecPtr
+void fn_0050DA10(void* self, const char* text) {
+    using namespace lift_0050DA10;
+
+    if ((mem_00AEBCC8 & 1u) == 0) {
+        mem_00AEBCC8 |= 1u;
+        ext_0067A670(kStaticObjAddr);
+        mem_00AEBCC4 = kStaticObjVtable;
+    }
+
+    const uint32_t vecPtr = lift_field<uint32_t>(self, 0);
+
+    // Temporary MSVC std::string (0x1C bytes). Constructed/destroyed via the MSVCP80 IAT slots
+    // so the layout matches what ext_00475960 expects.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(tmp, text);
+
+    // Destroys the temporary on every exit path, including a throw from ext_00475960.
+    struct TempStringDtor {
+        unsigned char* obj;
+        ~TempStringDtor() {
+            (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(obj);
+        }
+    } tempGuard{tmp};
+
+    // The original stores the static object address into a stack slot and passes a pointer to that slot.
+    uint32_t slot = kStaticObjAddr;
+    ext_00475960(vecPtr, addr32(tmp), addr32(&slot), true);
+}
+} // namespace lift_0050DA10
