@@ -7724,3 +7724,48 @@ void* __thiscall fn_0062B760(void* self, void* src1, void* src2) {
     return self;
 }
 } // namespace lift_0062B760
+
+// [0x0062B800]
+namespace lift_0062B800 {
+// @name sub_0062B800
+// @summary Copy-constructs a pair of 8-byte smart/virtual-cloned elements into this
+// @field Self +0x00 uint32_t field_0x00
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 uint32_t field_0x08
+// @field Self +0x0c uint32_t field_0x0c
+
+
+void* __thiscall sub_0062B800(void* self, const void* src) {
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+    uint32_t tmp0 = 0;
+    uint32_t* p0 = &tmp0;
+
+    uint32_t obj0 = *reinterpret_cast<const uint32_t*>(s + 0x4);
+    if (obj0 != 0) {
+        using Fn = uint32_t* (__thiscall*)(uint32_t, uint32_t*, const uint8_t*);
+        uint32_t vtbl = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(obj0));
+        Fn fn = *reinterpret_cast<const Fn*>(static_cast<uintptr_t>(vtbl + 0x70));
+        p0 = fn(obj0, &tmp0, s);
+    }
+
+    lift_field<uint32_t>(self, 0x00) = *p0;
+    lift_field<uint32_t>(self, 0x04) = *reinterpret_cast<const uint32_t*>(s + 0x4);
+
+    s += 0x8;
+    uint32_t tmp1 = 0;
+    uint32_t* p1 = &tmp1;
+
+    uint32_t obj1 = *reinterpret_cast<const uint32_t*>(s + 0x4);
+    if (obj1 != 0) {
+        using Fn = uint32_t* (__thiscall*)(uint32_t, uint32_t*, const uint8_t*);
+        uint32_t vtbl = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(obj1));
+        Fn fn = *reinterpret_cast<const Fn*>(static_cast<uintptr_t>(vtbl + 0x70));
+        p1 = fn(obj1, &tmp1, s);
+    }
+
+    lift_field<uint32_t>(self, 0x08) = *p1;
+    lift_field<uint32_t>(self, 0x0c) = *reinterpret_cast<const uint32_t*>(s + 0x4);
+
+    return self;
+}
+} // namespace lift_0062B800
