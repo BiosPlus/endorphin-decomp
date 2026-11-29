@@ -3668,3 +3668,29 @@ void fn_005FFDB0(void* this_obj, const char* name) {
     mem_00924FF4(str_obj);
 }
 } // namespace lift_005FFDB0
+
+// [0x005FFE30] sub_005FFE30 (114 bytes)
+namespace lift_005FFE30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005FD1B0: sub_005FD1B0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005FD1B0();
+// MSVCP80 import slot [0x924FE4]: std::basic_string<char>::basic_string(const char*) (thiscall).
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+// MSVCP80 import slot [0x924FF4]: std::basic_string<char>::~basic_string() (thiscall).
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+// @name Unknown::insertUniqueStringFromCStr_005FFE30
+// @class Unknown
+// @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector held at self+0x00 (throwing on duplicate, flag=true); the helper result is passed by address as a2.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_005FFE30(void* self, const char* a1) {
+    void* slot = ext_005FD1B0();
+    unsigned char str[0x18];
+
+    mem_00924FE4(str, a1);
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, str, &slot, true);
+    mem_00924FF4(str);
+}
+} // namespace lift_005FFE30
