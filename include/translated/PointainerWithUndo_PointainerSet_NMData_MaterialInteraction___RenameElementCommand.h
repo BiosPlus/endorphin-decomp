@@ -11,5 +11,8 @@
 namespace lifted_layout {
 struct PointainerWithUndo_PointainerSet_NMData_MaterialInteraction___RenameElementCommand_Fields {
     // +0x8   void*                    field_0x08  (evidence: 0x004B77C0)
+    // +0x10  void*                    container  (evidence: 0x004BC900)
+    // +0x14  void*                    target_string  (evidence: 0x004BC900)
+    // +0x34  void*                    field_0x34  (evidence: 0x004BC900)
 };
 } // namespace lifted_layout
