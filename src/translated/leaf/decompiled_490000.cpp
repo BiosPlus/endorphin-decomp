@@ -4090,3 +4090,63 @@ void* __thiscall fn_00495420(void* self, int32_t arg) {
         static_cast<int32_t>(0x00A30138u));
 }
 } // namespace lift_00495420
+
+// [0x004931C0] sub_004931C0 (165 bytes)
+namespace lift_004931C0 {
+extern int mem_00925134;
+
+// @name UnknownClass::clearFlag8dInTwoPointerVectors
+// @class UnknownClass
+// @summary Walks two pointer vectors (at +0x30 and +0x40) and zeroes the byte at element+0x8d for each pointed-to object.
+// @field UnknownClass +0x34 uint32_t field_0x34
+// @field UnknownClass +0x38 uint32_t field_0x38
+// @field UnknownClass +0x44 uint32_t field_0x44
+// @field UnknownClass +0x48 uint32_t field_0x48
+
+namespace {
+
+using InvalidParamFn = void (*)();
+
+// Iterates the pointer vector whose begin/end words live at vec+0x04 / vec+0x08,
+// clearing byte +0x8d of each element object. Bounds failures call _invalid_parameter_noinfo
+// and execution continues, mirroring the original.
+void clearFlag8dInPointerVector(uint8_t* vec, InvalidParamFn invalid_param) {
+    const uint32_t begin = *reinterpret_cast<uint32_t*>(vec + 0x04);
+    if (begin > *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+        invalid_param();
+    }
+
+    uint32_t cursor = begin;
+    for (;;) {
+        const uint32_t end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+        if (begin > end) {
+            invalid_param();
+        }
+        if (cursor == end) {
+            break;
+        }
+        if (!(cursor < *reinterpret_cast<uint32_t*>(vec + 0x08))) {
+            invalid_param();
+        }
+
+        uint8_t* element = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(cursor));
+        element[0x8d] = 0;
+
+        if (!(cursor < *reinterpret_cast<uint32_t*>(vec + 0x08))) {
+            invalid_param();
+        }
+        cursor += 4;
+    }
+}
+
+} // namespace
+
+void fn_004931C0(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    InvalidParamFn invalid_param =
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    clearFlag8dInPointerVector(obj + 0x30, invalid_param);
+    clearFlag8dInPointerVector(obj + 0x40, invalid_param);
+}
+} // namespace lift_004931C0
