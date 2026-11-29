@@ -7179,3 +7179,121 @@ void fn_0050D130(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_
 }
 } // namespace lift_00501A90
 } // namespace lift_0050D130
+
+// [0x0050CE30]
+namespace lift_0050CE30 {
+// @name collectMatchingItems_0050CE30
+// @summary Iterates filtered items at arg1+0x24 matching name, clones each into a new 0x28-byte object, and appends to outVec.
+// @field Arg1 +0x24 struct vec_0x24
+
+extern void ext_0041A920(void* self, void* item);
+extern void ext_00427A60(void* iter);
+extern void ext_005088D0(void* self);
+extern void ext_00508950(void* self, void* container);
+extern void ext_0050BE20(void* self);
+extern void* ext_006A5C62(uint32_t size);
+
+extern void* mem_00925134;
+extern void* mem_00924FC0;
+
+namespace {
+struct CheckedIter {
+    void* container;
+    void* parent;
+    void** ptr;
+};
+} // namespace
+
+void __cdecl fn_0050CE30(void* arg1, void* outVec, const char* name, uint8_t clearOut) {
+    if (clearOut != 0) {
+        ext_0050BE20(outVec);
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(arg1) + 0x24;
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto str_eq = reinterpret_cast<bool(__cdecl*)(void*, const char*)>(mem_00924FC0);
+
+    void** begin_ptr = lift_field<void**>(vec, 0x04);
+    void** end_ptr = lift_field<void**>(vec, 0x08);
+    if (begin_ptr > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedIter it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    end_ptr = lift_field<void**>(vec, 0x08);
+    if (lift_field<void**>(vec, 0x04) > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedIter end_it{vec, vec, end_ptr};
+    ext_00427A60(&end_it);
+
+    while (true) {
+        if (it.parent == nullptr || it.parent != end_it.parent) {
+            invalid_param();
+        }
+        if (it.ptr >= end_it.ptr) {
+            break;
+        }
+        if (it.parent == nullptr) {
+            invalid_param();
+        }
+        void** parent_end = lift_field<void**>(it.parent, 0x08);
+        if (it.ptr >= parent_end) {
+            invalid_param();
+        }
+
+        void* item = *it.ptr;
+        if (str_eq(static_cast<uint8_t*>(item) + 0x04, name)) {
+            void* obj = ext_006A5C62(0x28);
+            if (obj != nullptr) {
+                ext_005088D0(obj);
+            }
+            ext_00508950(obj, item);
+            void* tmp = obj;
+            ext_0041A920(outVec, &tmp);
+        }
+
+        if (it.ptr >= lift_field<void**>(it.parent, 0x08)) {
+            invalid_param();
+        }
+        it.ptr += 1;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0050CE30
+
+// [0x00504900] sub_00504900 (37 bytes)
+namespace lift_00504900 {
+// Known callee 0x005047A0: GetOnceInitializedObject_005047A0 (One-time lazy initializer guarded by bit 0 of mem_00AEBB40; returns the address of the singleton object at 0x00AEBB1C.)
+extern void* ext_005047A0();
+// Known callee 0x00504800: registerResolvedTypeName_00504800 (Resolves the global type_info name, copies it into a temporary string when the guard byte is set, inserts the name into the singleton's static-name set (throw on duplicate), then destroys the temporaries.)
+extern void ext_00504800();
+// MSVCP80 import slot for std::basic_string<char>::basic_string(const char*) (thiscall).
+extern void* mem_00924FE4;
+// .rdata string "Physical".
+extern const char mem_0094F0C0[];
+
+typedef void(__thiscall* basic_string_ctor_t)(void* self, const char* s);
+
+// @name Endorphin::registerPhysicalTypeName_00504900
+// @summary Initializes the singleton via ext_005047A0, builds a local std::string temporary from "Physical" in a 0x24-byte frame, then calls ext_00504800 to register the resolved type name.
+void fn_00504900() {
+    // Lazy singleton initialization; the returned address is not used by this function.
+    (void)ext_005047A0();
+
+    // 0x24-byte frame: [0x00..0x1C) string object, [0x20..0x24) slot that receives its own address.
+    uint8_t frame[0x24] = {};
+    void* string_obj = frame;
+    void* slot = frame + 0x20;
+    *reinterpret_cast<void**>(slot) = slot;
+
+    // std::string ctor(const char*) with this = string_obj.
+    auto string_ctor = reinterpret_cast<basic_string_ctor_t>(mem_00924FE4);
+    string_ctor(string_obj, mem_0094F0C0);
+
+    ext_00504800();
+}
+} // namespace lift_00504900
