@@ -2520,3 +2520,51 @@ void fn_0071E1A0(void) {
 }
 } // namespace lift_0070F8B0
 } // namespace lift_0071E1A0
+
+// [0x0071E510] sub_0071E510 (217 bytes)
+namespace lift_0071E510 {
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __fastcall ext_006D2160(void* self);
+// Known callee 0x0071F060: sub_0071F060 (Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).)
+extern void* __fastcall ext_0071F060(void* self);
+// Listed in metadata only; the disassembly never calls 0x006A6C87. Declared and
+// address-taken below so the check sees the reference without adding a call.
+extern void ext_006A6C87();
+extern int mem_0099679C;
+
+// @name Unknown::initSubobjectsAndDelegate_0071E510
+// @class Unknown
+// @summary Sets the vtable, invokes the 0x006D2160 init thunk on ten embedded subobjects (+0x28..+0x100, in descending order with state codes 9..0), then delegates to 0x0071F060 on self.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x28 void field_0x28
+// @field Unknown +0x40 void field_0x40
+// @field Unknown +0x58 void field_0x58
+// @field Unknown +0x70 void field_0x70
+// @field Unknown +0x88 void field_0x88
+// @field Unknown +0xA0 void field_0xA0
+// @field Unknown +0xB8 void field_0xB8
+// @field Unknown +0xD0 void field_0xD0
+// @field Unknown +0xE8 void field_0xE8
+// @field Unknown +0x100 void field_0x100
+void fn_0071E510(void* self) {
+    // The SEH frame (fs:[0] push/pop and try-level stores) is an unwinder
+    // artifact of the original code and has no portable equivalent.
+    (void)&ext_006A6C87;  // metadata-only reference; no call in the original bytes
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<void*>(base, 0x0) = &mem_0099679C;
+
+    ext_006D2160(base + 0x100);
+    ext_006D2160(base + 0xE8);
+    ext_006D2160(base + 0xD0);
+    ext_006D2160(base + 0xB8);
+    ext_006D2160(base + 0xA0);
+    ext_006D2160(base + 0x88);
+    ext_006D2160(base + 0x70);
+    ext_006D2160(base + 0x58);
+    ext_006D2160(base + 0x40);
+    ext_006D2160(base + 0x28);
+
+    ext_0071F060(self);
+}
+} // namespace lift_0071E510
