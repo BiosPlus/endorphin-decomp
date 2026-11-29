@@ -74,3 +74,64 @@ void fn_00640F50(void* self, void* arg) {
     (void)&mem_00925134;
 }
 } // namespace lift_00640F50
+
+// [0x0063EE20] AdvXMLParser::Attribute::vfunc_1 (205 bytes)
+namespace lift_0063EE20 {
+// Known callee 0x00641E90: trimWhitespace. Not called by these bytes; referenced only as metadata.
+extern void ext_00641E90();
+
+// MSVCP80 / MSVCR80 IAT slots (called through the slot value, see fn body).
+extern void* mem_00924FE8;  // std::string::basic_string()           (ctor)
+extern void* mem_00924FD8;  // std::string::operator+=(const string&)
+extern void* mem_00924FF4;  // std::string::~basic_string()          (dtor)
+extern void* mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
+
+// @name AdvXMLParser::Attribute::vfunc_1
+// @class AdvXMLParser::Attribute
+// @summary Returns a std::string built by appending vfunc_1() of each child pointer in the vector at +0x28..+0x2C.
+// @field AdvXMLParser::Attribute +0x28 void** field_0x28
+// @field AdvXMLParser::Attribute +0x2C void** field_0x2C
+
+namespace {
+
+// sizeof(std::string) under MSVC 2005 (16-byte buffer union + size + capacity).
+constexpr size_t kMsvc80StdStringSize = 0x18;
+
+using StrCtorFn   = void (*)(void* self);
+using StrAppendFn = void* (*)(void* self, void* rhs);
+using StrDtorFn   = void (*)(void* self);
+using InvalidFn   = void (*)();
+// thiscall virtual slot 1: self = child, sret = temporary string; returns the sret pointer.
+using ChildVfn1   = void* (*)(void* self, void* sret);
+
+}  // namespace
+
+void* fn_0063EE20(void* self, void* ret) {
+    (void)&ext_00641E90;  // metadata-only reference; the bytes never call trimWhitespace
+
+    // Construct the return string in the sret slot.
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(ret);
+
+    alignas(8) unsigned char tmp[kMsvc80StdStringSize];
+    void** cur  = lift_field<void**>(self, 0x28);
+    void** last = lift_field<void**>(self, 0x2C);
+
+    if (!(cur <= last)) {
+        (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+    }
+
+    while (cur < last) {
+        void* child = *cur;
+        void** vtbl = *reinterpret_cast<void***>(child);
+        auto vfn1 = reinterpret_cast<ChildVfn1>(vtbl[1]);
+
+        void* r = vfn1(child, tmp);
+        (*reinterpret_cast<StrAppendFn*>(&mem_00924FD8))(ret, r);
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+
+        ++cur;
+    }
+
+    return ret;
+}
+} // namespace lift_0063EE20
