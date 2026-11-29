@@ -2947,3 +2947,71 @@ void fn_006E9DE0(void) {
     mem_00B5E020 = s[0]; mem_00B5E024 = s[1];
 }
 } // namespace lift_006E9DE0
+
+// [0x006EA4F0] sub_006EA4F0 (278 bytes)
+namespace lift_006EA4F0 {
+// @name sub_006EA4F0
+// @summary Auto-lifted identical-shape clone of 0x006E9DE0 (copyHugeConstantTable).
+namespace lift_006E9DE0 {
+// @name copyHugeConstantTable
+// @summary Copies the 8-byte value at *(*mem_00925284) into 16 consecutive 8-byte slots (mem_00B5DFA8..mem_00B5E024).
+
+extern uint32_t mem_00925284;
+
+extern uint32_t mem_00B5E140;
+extern uint32_t mem_00B5E144;
+extern uint32_t mem_00B5E148;
+extern uint32_t mem_00B5E14C;
+extern uint32_t mem_00B5E150;
+extern uint32_t mem_00B5E154;
+extern uint32_t mem_00B5E158;
+extern uint32_t mem_00B5E15C;
+extern uint32_t mem_00B5E160;
+extern uint32_t mem_00B5E164;
+extern uint32_t mem_00B5E168;
+extern uint32_t mem_00B5E16C;
+extern uint32_t mem_00B5E170;
+extern uint32_t mem_00B5E174;
+extern uint32_t mem_00B5E178;
+extern uint32_t mem_00B5E17C;
+extern uint32_t mem_00B5E180;
+extern uint32_t mem_00B5E184;
+extern uint32_t mem_00B5E188;
+extern uint32_t mem_00B5E18C;
+extern uint32_t mem_00B5E190;
+extern uint32_t mem_00B5E194;
+extern uint32_t mem_00B5E198;
+extern uint32_t mem_00B5E19C;
+extern uint32_t mem_00B5E1A0;
+extern uint32_t mem_00B5E1A4;
+extern uint32_t mem_00B5E1A8;
+extern uint32_t mem_00B5E1AC;
+extern uint32_t mem_00B5E1B0;
+extern uint32_t mem_00B5E1B4;
+extern uint32_t mem_00B5E1B8;
+extern uint32_t mem_00B5E1BC;
+
+void fn_006EA4F0(void) {
+    // Source pointer is stored in .rdata at 0x925284 (points to the MSVCR80 _HUGE value).
+    // Each block re-reads the source qword, matching the original asm.
+    const uint32_t* s = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+
+    mem_00B5E140 = s[0]; mem_00B5E144 = s[1];
+    mem_00B5E148 = s[0]; mem_00B5E14C = s[1];
+    mem_00B5E150 = s[0]; mem_00B5E154 = s[1];
+    mem_00B5E158 = s[0]; mem_00B5E15C = s[1];
+    mem_00B5E160 = s[0]; mem_00B5E164 = s[1];
+    mem_00B5E168 = s[0]; mem_00B5E16C = s[1];
+    mem_00B5E170 = s[0]; mem_00B5E174 = s[1];
+    mem_00B5E178 = s[0]; mem_00B5E17C = s[1];
+    mem_00B5E180 = s[0]; mem_00B5E184 = s[1];
+    mem_00B5E188 = s[0]; mem_00B5E18C = s[1];
+    mem_00B5E190 = s[0]; mem_00B5E194 = s[1];
+    mem_00B5E198 = s[0]; mem_00B5E19C = s[1];
+    mem_00B5E1A0 = s[0]; mem_00B5E1A4 = s[1];
+    mem_00B5E1A8 = s[0]; mem_00B5E1AC = s[1];
+    mem_00B5E1B0 = s[0]; mem_00B5E1B4 = s[1];
+    mem_00B5E1B8 = s[0]; mem_00B5E1BC = s[1];
+}
+} // namespace lift_006E9DE0
+} // namespace lift_006EA4F0
