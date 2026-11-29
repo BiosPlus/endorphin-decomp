@@ -5502,3 +5502,74 @@ void* fn_00559890(void* self, void* in) {
     return self;
 }
 } // namespace lift_00559890
+
+// [0x00559CD0] sub_00559CD0 (237 bytes)
+namespace lift_00559CD0 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x005596D0: sub_005596D0 (158B). Six cdecl args, pushed in order:
+// (srcBegin, srcEnd, base, self, argBits, argBits) -> returns new end pointer.
+extern uint32_t ext_005596D0(uint32_t srcBegin, uint32_t srcEnd, uint32_t base,
+                                 uint32_t self, uint32_t argBitsA, uint32_t argBitsB);
+// Known callee 0x00559C80: destroyRecordVectorAndReset (Destroys each 0x2C-byte record in the vector at [+4, +8), releases the buffer via MFC80 ord_764 when it is non-null, then clears the three vector pointers.)
+extern void ext_00559C80(void* self);
+// Known callee 0x00699810: allocArray44_00699810 (Allocates an array of `count` 44-byte (0x2C) elements via the MFC80 allocator; throws if count*0x2C would overflow.)
+// Caller pushes a trailing zero argument; kept for ABI fidelity.
+extern uint32_t ext_00699810(uint32_t count, uint32_t trailingZero);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called via pointer at 0x925134).
+extern void* mem_00925134;
+
+// @name RecordVector44::assignFromRange
+// @class RecordVector44
+// @summary Resets a 0x2C-record vector and reallocates it for the element count of a source range, then copies the range via sub_005596D0.
+// @field RecordVector44 +0x04 uint32_t begin
+// @field RecordVector44 +0x08 uint32_t end
+// @field RecordVector44 +0x0C uint32_t capEnd
+void* fn_00559CD0(void* self, void* src) {
+    try {
+        const uint32_t srcBegin0 = lift_field<uint32_t>(src, 0x4);
+        uint32_t count = 0;
+        if (srcBegin0 != 0) {
+            const int32_t diff = static_cast<int32_t>(lift_field<uint32_t>(src, 0x8) - srcBegin0);
+            count = static_cast<uint32_t>(diff / 0x2C);
+        }
+
+        lift_field<uint32_t>(self, 0x4) = 0;
+        lift_field<uint32_t>(self, 0x8) = 0;
+        lift_field<uint32_t>(self, 0xC) = 0;
+        if (count == 0) {
+            return self;
+        }
+
+        if (count > 0x5D1745Du) {
+            ext_00405FB0(nullptr);
+        }
+        const uint32_t base = ext_00699810(count, 0);
+        lift_field<uint32_t>(self, 0x4) = base;
+        lift_field<uint32_t>(self, 0x8) = base;
+        lift_field<uint32_t>(self, 0xC) = base + count * 0x2C;
+
+        const uint32_t srcEnd = lift_field<uint32_t>(src, 0x8);
+        if (lift_field<uint32_t>(src, 0x4) > srcEnd) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+        const uint32_t srcBegin = lift_field<uint32_t>(src, 0x4);
+        if (srcBegin > lift_field<uint32_t>(src, 0x8)) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        // The original zeroes the low byte of the stack argument slot before pushing it.
+        const uint32_t argBits =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)) & 0xFFFFFF00u;
+        const uint32_t selfBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        const uint32_t newEnd = ext_005596D0(srcBegin, srcEnd,
+                                             lift_field<uint32_t>(self, 0x4),
+                                             selfBits, argBits, argBits);
+        lift_field<uint32_t>(self, 0x8) = newEnd;
+        return self;
+    } catch (...) {
+        ext_00559C80(self);
+        throw;
+    }
+}
+} // namespace lift_00559CD0
