@@ -3415,3 +3415,51 @@ void* fn_004E82C0(void* self, void* other) {
     return self;
 }
 } // namespace lift_004E82C0
+
+// [0x004ECA90] sub_004ECA90 (164 bytes)
+namespace lift_004ECA90 {
+extern void* ext_00403560(void* self, const void* src);
+extern void* ext_0041CF50(void* self, void* other);
+extern void ext_006A6DD2(void* exception, const void* throwInfo);
+extern void* mem_00925134;   // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924FE4;   // IAT slot: MSVCP80 std::string(const char*) ctor
+extern const char mem_0094BB04[];  // .rdata literal passed to the string ctor
+extern const char mem_009D47A4[];  // throw info (type descriptor) for CxxThrowException
+
+// @name Unknown::assignAtChecked_004ECA90
+// @class Unknown
+// @summary Bounds-checked indexed assign: if index is past the element count, throws a std::exception-style error; otherwise copy-assigns other into element[index] of the 8-byte-stride array at +0x0C and returns that call's result.
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void* fn_004ECA90(void* self, int32_t index, void* value) {
+    const uint32_t begin = lift_field<uint32_t>(self, 0x0C);
+    const uint32_t end = lift_field<uint32_t>(self, 0x10);
+
+    // Element count: (end - begin) / 8 when begin is non-null, else 0.
+    const int32_t count = (begin != 0) ? (static_cast<int32_t>(end - begin) >> 3) : 0;
+
+    if (index >= count) {
+        // Out of range: build a temporary std::string, wrap it in an exception object, and throw.
+        alignas(8) uint8_t message[0x1C] = {};
+        alignas(8) uint8_t exception[0x28] = {};
+
+        using StringCtorFn = void*(__cdecl*)(void* self, const char* text);
+        (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(message, mem_0094BB04);
+
+        ext_00403560(exception, message);
+        ext_006A6DD2(exception, mem_009D47A4);
+        return nullptr;
+    }
+
+    if (begin == 0 || static_cast<uint32_t>(index) >= static_cast<uint32_t>(count)) {
+        // Unreachable in practice: CRT invalid-parameter handler, then fall through as the asm does.
+        using InvalidParamFn = void(__cdecl*)(void);
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+
+    // Element address = begin + index * 8; forward the copy to the element's assign routine.
+    const uint32_t elementAddr = lift_field<uint32_t>(self, 0x0C) + static_cast<uint32_t>(index) * 8u;
+    void* element = reinterpret_cast<void*>(static_cast<uintptr_t>(elementAddr));
+    return ext_0041CF50(element, value);
+}
+} // namespace lift_004ECA90
