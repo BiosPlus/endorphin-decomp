@@ -4309,3 +4309,47 @@ extern void fn_004B5E90(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_004B5E90
+
+// [0x004B5F40] sub_004B5F40 (165 bytes)
+namespace lift_004B5F40 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00AE0DBC;
+extern int mem_00AE0DB8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVC std::string<char> is 0x1C bytes on x86.
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004B5F40
+// @class Unknown
+// @summary Lazily initializes a function-local static std::string, copies the C string argument into a temporary std::string, inserts it uniquely (throwing on duplicate) into the vector referenced by self, then destroys the temporary.
+// @field Unknown +0x00 void* vectorPtr
+void fn_004B5F40(void* self, const char* name) {
+    // Function-local static guard (bit 0 of mem_00AE0DBC) and one-time construction of the static at mem_00AE0DB8.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00AE0DBC) & 1u) == 0) {
+        *reinterpret_cast<DWORD*>(&mem_00AE0DBC) |= 1u;
+        ext_0067A670();
+        *reinterpret_cast<DWORD*>(&mem_00AE0DB8) = 0x942f3cu;
+    }
+
+    // Temporary std::string built from the argument.
+    alignas(8) unsigned char tmp[0x1c];
+    auto ctor = reinterpret_cast<StrCtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+    auto dtor = reinterpret_cast<StrDtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+    ctor(tmp, name);
+
+    // Pointer-to-static stored in a local slot; its address is passed as a2.
+    void* staticStr = &mem_00AE0DB8;
+    void* slot = staticStr;
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    dtor(tmp);
+}
+} // namespace lift_004B5F40
