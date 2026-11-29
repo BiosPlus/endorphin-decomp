@@ -4409,3 +4409,38 @@ extern void* __thiscall fn_004A1450(void* self, void* other) {
     return self;
 }
 } // namespace lift_004A1450
+
+// [0x004A5770]
+namespace lift_004A5770 {
+// @name registerDefaultEntries_004A5770
+// @summary Looks up the default vector (key 0) via ext_004A56E0 and registers seven standard C-string entries into it.
+
+
+uint32_t* __thiscall ext_004A56E0(void* self, uint32_t* out, uint32_t key);
+void __thiscall ext_004A5210(void* self, const char* name);
+void __thiscall ext_004A52C0(void* self, const char* arg);
+void __thiscall ext_004A5370(void* self, const char* a1);
+void __thiscall ext_004A5420(void* self, const char* name);
+void __thiscall ext_004A54D0(void* self, const char* arg);
+void __thiscall ext_004A5580(void* self, const char* name);
+void __thiscall ext_004A5630(void* self, const char* a1);
+
+extern const char* mem_00A9F5E4;
+extern const char* mem_00A9F5D4;
+extern const char* mem_00A9F5E0;
+extern const char* mem_00A9F5DC;
+extern const char* mem_00A9F5D8;
+extern const char* mem_00A9F674;
+
+void fn_004A5770(void* self) {
+    uint32_t out = 0;
+    ext_004A56E0(self, &out, 0);
+    ext_004A5210(&out, mem_00A9F5E4);
+    ext_004A52C0(&out, mem_00A9F5D4);
+    ext_004A5370(&out, mem_00A9F5E0);
+    ext_004A5420(&out, mem_00A9F5DC);
+    ext_004A54D0(&out, mem_00A9F5D8);
+    ext_004A5580(&out, mem_00A9F674);
+    ext_004A5630(&out, reinterpret_cast<const char*>(0x00940740));
+}
+} // namespace lift_004A5770
