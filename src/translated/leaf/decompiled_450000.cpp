@@ -2231,3 +2231,27 @@ void fn_00451AF0(void* self, const void* arg) {
 }
 } // namespace lift_006870A0
 } // namespace lift_00451AF0
+
+// [0x0045E830] sub_0045E830 (106 bytes)
+namespace lift_0045E830 {
+// Known callee 0x0045E510: Tree::EqualRange (thiscall, stack args {outPair*, key}; writes {self, lower_bound, self, upper_bound} to the out pair.)
+extern void ext_0045E510(void* self, uint32_t* out, uint32_t key);
+// Known callee 0x0045E4C0: sub_0045E4C0 (cdecl, identical-shape clone of 0x0046A4D0 (advanceIteratorCounted); 6 pushed slots, the 6th is an unused zero.)
+extern void ext_0045E4C0(uint32_t it, uint32_t last, uint32_t guard, uint32_t end, int32_t* counter, int32_t unused);
+// Known callee 0x005DF840: Tree::eraseRange (stdcall, 5 stack args; clears the whole tree when [first,last) spans it, otherwise erases node by node from first up to last)
+extern void ext_005DF840(void* self, uint32_t* out, uint32_t first, uint32_t last, uint32_t guard, uint32_t end);
+
+// @name Tree::eraseEqualRange
+// @class Tree
+// @summary Computes the equal_range for a dword key, advances the lower bound to the upper bound counting steps, then erases that range from the tree and returns the step count.
+int32_t fn_0045E830(void* self, uint32_t key) {
+    uint32_t out[4] = {0, 0, 0, 0};
+    int32_t counter = 0;
+
+    ext_0045E510(self, out, key);
+    ext_0045E4C0(out[0], out[1], out[2], out[3], &counter, 0);
+    ext_005DF840(self, out, out[0], out[1], out[2], out[3]);
+
+    return counter;
+}
+} // namespace lift_0045E830
