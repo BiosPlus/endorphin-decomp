@@ -2800,3 +2800,40 @@ uint32_t* fn_005CE260(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_005CE260
+
+// [0x005CD1D0] sub_005CD1D0 (114 bytes)
+namespace lift_005CD1D0 {
+// Known callee 0x005C6E00: sub_005C6E00 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C6E00();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// IAT slots for MSVCP80 std::string constructor (from const char*) and destructor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+using StringCtorFromCStrFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+}
+
+// @name Unknown::InsertUniqueStringOrThrow_005CD1D0
+// @class Unknown
+// @summary Copies a C string into a std::string temporary and inserts it uniquely into the sorted vector at *this (throws if duplicate and a3 set).
+// @field Unknown +0x00 void* field_0x00
+void fn_005CD1D0(void* self, const char* name) {
+    // std::string temporary (MSVCP80 basic_string layout is 0x1C bytes).
+    alignas(8) unsigned char str[0x1C];
+
+    void* key = ext_005C6E00();
+
+    // basic_string::basic_string(const char*) via IAT slot.
+    reinterpret_cast<StringCtorFromCStrFn>(static_cast<uintptr_t>(mem_00924FE4))(str, name);
+
+    // Vector::InsertUniqueOrThrow(*self, &str, &key, true)
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, str, &key, true);
+
+    // basic_string::~basic_string() via IAT slot.
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str);
+}
+} // namespace lift_005CD1D0
