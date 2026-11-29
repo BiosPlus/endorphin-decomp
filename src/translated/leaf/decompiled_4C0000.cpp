@@ -3101,3 +3101,69 @@ void fn_004CDD80(void* self, const char* a1) {
     insert(vec, tmp, &staticAddr, true);
 }
 } // namespace lift_004CDD80
+
+// [0x004C6B10] sub_004C6B10 (199 bytes)
+namespace lift_004C6B10 {
+// Known callee 0x0041A920: sub_0041A920 (thiscall: ecx=self, one stack arg)
+extern void ext_0041A920(void* self, void* arg);
+// Known callee 0x00596660: eraseInt32Range
+extern void* ext_00596660(void* self, void* out_iter, uint32_t first_container, uint32_t first_ptr, uint32_t last_container, uint32_t last_ptr);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (range checks; reaching them is a fatal path)
+extern uint32_t mem_00925134;
+// Type-descriptor addresses passed by value to the dynamic cast / vtable slot
+extern uint32_t mem_00A2FB78;
+extern uint32_t mem_00A2E2F8;
+
+namespace {
+using lift_vfn8_t = void* (*)(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                              uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+
+inline void* as_ptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+inline uint32_t as_u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+} // namespace
+
+// @name Unknown::submitRangeToChildren_004C6B10
+// @class Unknown
+// @summary Validates a [first,last) range, erases it via ext_00596660, then walks the out-range calling vtable slot 0x18 per element and forwards each dynamic_cast hit to ext_0041A920.
+// @field Unknown +0x00 void* vtable
+void fn_004C6B10(void* self, void* out_range, void* range, uint32_t value) {
+    (void)&mem_00925134;
+    (void)&mem_00A2FB78;
+    (void)&mem_00A2E2F8;
+
+    // Range invariants: [range+4] <= [range+8]
+    uint32_t first = lift_field<uint32_t>(range, 4);
+    uint32_t last = lift_field<uint32_t>(range, 8);
+    if (first > last) std::abort();
+
+    // Erase [first,last) from range's container; the returned pair is discarded.
+    void* outLocal[2] = {nullptr, nullptr};
+    ext_00596660(range, outLocal, as_u32(range), first, as_u32(range), last);
+
+    // Walk the out-range supplied by the caller.
+    uint32_t cur = lift_field<uint32_t>(out_range, 4);
+    if (cur > lift_field<uint32_t>(out_range, 8)) std::abort();
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(out_range, 8);
+        if (lift_field<uint32_t>(out_range, 4) > end) std::abort();
+        if (cur == end) break;
+        if (cur >= end) std::abort();
+
+        void* vtbl = lift_field<void*>(self, 0);
+        void* slot = lift_field<void*>(vtbl, 0x18);
+        auto fn = reinterpret_cast<lift_vfn8_t>(slot);
+        void* result = fn(self, cur, value, 0, 0, 0, 0xA2E2F8u, 0xA2FB78u, 0);
+
+        void* casted = ext_006A6E9E(result, 0, 0xA2FB78u, 0xA2E2F8u, 0);
+        if (casted != nullptr) {
+            ext_0041A920(range, &casted);
+        }
+
+        if (cur >= lift_field<uint32_t>(out_range, 8)) std::abort();
+        cur += 0x1c;
+    }
+}
+} // namespace lift_004C6B10
