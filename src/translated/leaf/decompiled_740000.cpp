@@ -955,3 +955,41 @@ bool fn_00743C80(void* self, uint32_t arg) {
     return arg != 0;
 }
 } // namespace lift_00743C80
+
+// [0x00747F00]
+namespace lift_00747F00 {
+extern void* __fastcall ext_006BC370(void* self);
+extern void __fastcall ext_006C27E0(void* self, void* edx, void* arg);
+extern unsigned char __fastcall ext_00747FA0(void* self, void* edx, void* item, const char** pName);
+
+// @name Unknown::processEntries
+// @class Unknown
+// @summary Iterates entries, resolving a target object and calling sub_006C27E0 for each entry not handled by sub_00747FA0.
+// @field Unknown +0xB5 uint8_t flag_b5
+// @field Unknown +0x110 uint32_t count
+// @field Unknown +0x124 char** names
+// @field Unknown +0x13C void** items
+// @field Unknown +0x148 void* target
+extern unsigned char __fastcall fn_00747F00(void* self, void* edx, void* arg) {
+    char* base = (char*)self;
+    void* target;
+    if (*(unsigned char*)(base + 0xB5) != 0) {
+        target = *(void**)(base + 0x148);
+    } else {
+        target = ext_006BC370(arg);
+    }
+    for (unsigned int i = 0; i < *(unsigned int*)(base + 0x110); ++i) {
+        const char* name = *(char**)(*(char***)(base + 0x124) + i) + 0xB;
+        void* item = (*(void***)(base + 0x13C))[i];
+        if (std::strlen(name) == 0) {
+            ext_006C27E0(target, nullptr, item);
+        } else {
+            const char* local = name;
+            if (ext_00747FA0(self, nullptr, item, &local) != 1) {
+                ext_006C27E0(target, nullptr, (*(void***)(base + 0x13C))[i]);
+            }
+        }
+    }
+    return 1;
+}
+} // namespace lift_00747F00
