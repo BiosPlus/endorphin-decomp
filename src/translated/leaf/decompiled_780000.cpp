@@ -3370,3 +3370,30 @@ extern void __fastcall fn_00784160(void* self, void* edx, char* other) {
 }
 } // namespace lift_00784110
 } // namespace lift_00784160
+
+// [0x00789BB0] sub_00789BB0 (48 bytes)
+namespace lift_00789BB0 {
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t __fastcall ext_006BC380(void* self);
+// Known callee 0x00789C40: sub_00789C40 (Auto-lifted identical-shape clone of 0x00736C90 (Unknown::FindInEmbeddedSortedArray).)
+extern uint32_t __thiscall ext_00789C40(void* self, uint32_t key);
+
+// @name Unknown::lookupIfInRange_00789BB0
+// @class Unknown
+// @summary Returns 0 if the stored index is negative or >= the getter's count; otherwise forwards the index to the sorted-array lookup.
+// @field Unknown +0x00 int32_t field_0x00
+uint32_t fn_00789BB0(void* self) {
+    // push esi; mov esi, ecx; push edi; mov eax,[esi]; cmp eax,-1; jle ret0
+    const int32_t index = *static_cast<int32_t*>(self);
+    if (index <= -1) {
+        return 0;
+    }
+    // call sub_006BC380 (ecx still == self on entry)
+    const int32_t count = ext_006BC380(self);
+    if (index >= count) {
+        return 0;
+    }
+    // push edi; mov ecx, esi; call sub_00789C40
+    return ext_00789C40(self, static_cast<uint32_t>(index));
+}
+} // namespace lift_00789BB0
