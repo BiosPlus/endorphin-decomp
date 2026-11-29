@@ -2604,3 +2604,49 @@ void fn_004EB600(void* self, const char* text) {
     reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpStr);
 }
 } // namespace lift_004EB600
+
+// [0x004EB6B0] sub_004EB6B0 (165 bytes)
+namespace lift_004EB6B0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern DWORD mem_00AE7148;  // init-guard flag word (bit 0 = initialised)
+extern DWORD mem_00AE7144;  // function-local static object (4 bytes)
+extern DWORD mem_00924FE4;  // MSVCP80 IAT slot: std::string(const char*) ctor
+extern DWORD mem_00924FF4;  // MSVCP80 IAT slot: std::string dtor
+
+// MSVCP80 std::string ABI: thiscall, 0x1C-byte object.
+using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+// @name Unknown::insertUniqueName_004EB6B0
+// @class Unknown
+// @summary Copies the name argument into a temporary std::string and inserts it into the sorted vector at self (duplicate handling via a3=true); a static is initialised on first call.
+// @field Unknown +0x00 void* field_0x00
+void fn_004EB6B0(void* self, const char* name) {
+    // One-time initialisation of the function-local static.
+    if ((mem_00AE7148 & 1u) == 0) {
+        mem_00AE7148 |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00AE7144));
+        mem_00AE7144 = 0x0094B334u;
+    }
+
+    // Temporary std::string (0x1C bytes); destroyed by the guard below on every exit path.
+    alignas(8) uint8_t str[0x1C];
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(str, name);
+
+    struct StringGuard {
+        uint8_t* obj;
+        ~StringGuard() {
+            auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+            dtor(obj);
+        }
+    } guard{str};
+
+    // a2 is the address of a slot holding the static's address.
+    void* slot = reinterpret_cast<void*>(&mem_00AE7144);
+    ext_00475960(lift_field<void*>(self, 0), str, &slot, true);
+}
+} // namespace lift_004EB6B0
