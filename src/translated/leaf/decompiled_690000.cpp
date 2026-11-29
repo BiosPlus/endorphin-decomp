@@ -2648,3 +2648,34 @@ void* fn_00699BD0(void* first, void* last, void* dest) {
     return dst;
 }
 } // namespace lift_00699BD0
+
+// [0x006952F0] sub_006952F0 (160 bytes)
+namespace lift_006952F0 {
+extern uint32_t mem_00B5BDB4;
+
+// @name hashBytes16_006952F0
+// @summary Mixes 16 by-value stack bytes into a 32-bit hash, XORs with a second partial hash, and bumps a global call counter
+struct Bytes16_006952F0 {
+    uint8_t b[16];
+};
+
+uint32_t __cdecl fn_006952F0(Bytes16_006952F0 args) {
+    // args.b[i] == byte at [esp + 4 + i] in the original cdecl frame.
+    const uint8_t* a = args.b;
+
+    uint32_t t = ((static_cast<uint32_t>(a[4]) * 257u + a[5]) * 257u + a[6]) * 257u;
+    uint32_t sum = t
+        + static_cast<uint32_t>(a[0]) * 0x23150701u
+        + static_cast<uint32_t>(a[1]) * 0x140f0601u
+        + static_cast<uint32_t>(a[2]) * 0x0a0a0501u
+        + static_cast<uint32_t>(a[3]) * 0x04060401u
+        + a[7];
+
+    uint32_t h2 = ((static_cast<uint32_t>(a[8]) * 257u + a[9]) * 257u + a[10]) * 257u + a[11];
+
+    uint32_t counter = mem_00B5BDB4;
+    uint32_t result = (sum + counter) ^ h2;
+    mem_00B5BDB4 = counter + 1u;
+    return result;
+}
+} // namespace lift_006952F0
