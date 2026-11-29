@@ -4754,3 +4754,60 @@ void fn_005CDCC0(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(mem_00924FF4)(tmp);
 }
 } // namespace lift_005CDCC0
+
+// [0x005CDD70] sub_005CDD70 (165 bytes)
+namespace lift_005CDD70 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern DWORD mem_00B4456C;
+extern DWORD mem_00B44568;
+// MSVCP80 IAT slots: holds the target address of basic_string(const char*) and ~basic_string().
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+namespace {
+
+// MSVC 32-bit std::string is 0x1C bytes.
+constexpr std::size_t kMsvcStringSize = 0x1C;
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Destroys the temporary string on every exit path, including exceptions thrown by the insert.
+struct TempStringGuard {
+    void* str;
+    StringDtorFn dtor;
+    ~TempStringGuard() {
+        dtor(str);
+    }
+};
+
+} // namespace
+
+// @name Unknown::registerStaticName_005CDD70
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B44568, then inserts a temporary std::string built from the argument into the sorted vector pointed to by the first DWORD of self.
+// @field Unknown +0x00 void* vectorPtr
+void fn_005CDD70(void* self, const char* name) {
+    // One-time guard: initialize the static object at mem_00B44568 on first use.
+    if ((mem_00B4456C & 1u) == 0u) {
+        mem_00B4456C |= 1u;
+        ext_0067A670(&mem_00B44568, 0u);
+        mem_00B44568 = 0x00963244u;
+    }
+
+    // Build the temporary std::string from the argument (MSVC layout).
+    alignas(8) unsigned char tmp[kMsvcStringSize];
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, name);
+    StringDtorFn dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    TempStringGuard guard{tmp, dtor};
+
+    // Second argument is the address of a DWORD holding the static object's address.
+    DWORD slot = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B44568));
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_005CDD70
