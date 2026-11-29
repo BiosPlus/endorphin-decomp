@@ -2323,3 +2323,67 @@ extern void* __fastcall fn_005F14E0(void* self, int edx_unused, void* a1) {
     return self;
 }
 } // namespace lift_005F14E0
+
+// [0x005F1A80] sub_005F1A80 (335 bytes)
+namespace lift_005F1A80 {
+// @name createCheckedObject_005F1A80
+// @summary Dynamic-casts arg0 to the target RTTI type; on failure throws a StringExceptionWithMember naming the source type, on success allocates 0x2FC bytes and constructs the object from the cast pointer. A null arg0 allocates and runs the default ctor path instead.
+
+// Callees. Thiscall callees take self as the first parameter; the callee's
+// return value (eax after the call) is the function's result where the asm
+// returns it.
+extern void* ext_00403560(void* self, const void* src);          // StringExceptionWithMember::ctor
+extern void* ext_004CA3E0(void* self);                            // typeinfo name -> std::string
+extern void* ext_00584F10(void* self);
+extern void* ext_005851E0(void* self, void* arg0);                // sub_005851E0_ctor
+extern void* ext_006A5C62(size_t size);                           // operator new (MFC80 ord_762)
+extern void ext_006A6DD2(void* exc, const void* throwInfo); // _CxxThrowException (never returns)
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType,
+                              const void* targetType, int isReference);    // __RTDynamicCast
+
+// Data / IAT slots.
+extern int mem_00A2FBBC;   // source type_info
+extern int mem_00A3065C;   // target type_info
+extern int mem_009D47A4;   // _ThrowInfo for StringExceptionWithMember
+extern int mem_0092F9D4;   // string literal prefix for the error message
+extern int mem_00924FE4;   // MSVCP80 IAT slot: basic_string(const char*)
+extern int mem_00924FD0;   // MSVCP80 IAT slot: operator+(string const&, string const&)
+
+// MSVC-ABI std::string is 0x18 bytes on this target; treated as opaque storage.
+using MsvcStringCtorFn = void* (*)(void* self, const char* s);
+using MsvcStringConcatFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+
+void* fn_005F1A80(void* arg0) {
+    if (arg0 != nullptr) {
+        void* typed = ext_006A6E9E(arg0, 0, &mem_00A2FBBC, &mem_00A3065C, 0);
+        if (typed == nullptr) {
+            // Cast failed: message = "<literal>" + typeName(source); throw.
+            unsigned char typeName[0x18];
+            unsigned char literal[0x18];
+            unsigned char message[0x18];
+            unsigned char exc[0x24];  // exception object storage (vtable + what + string at +0x0C)
+
+            void* typeNameStr = ext_004CA3E0(typeName);
+            auto strCtor = *reinterpret_cast<MsvcStringCtorFn*>(&mem_00924FE4);
+            auto strConcat = *reinterpret_cast<MsvcStringConcatFn*>(&mem_00924FD0);
+            void* lit = strCtor(literal, reinterpret_cast<const char*>(&mem_0092F9D4));
+            void* msg = strConcat(message, lit, typeNameStr);
+            ext_00403560(exc, msg);
+            ext_006A6DD2(exc, &mem_009D47A4);  // does not return
+            return nullptr;                    // unreachable
+        }
+
+        void* obj = ext_006A5C62(0x2FC);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005851E0(obj, typed);
+    }
+
+    void* obj = ext_006A5C62(0x2FC);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00584F10(obj);
+}
+} // namespace lift_005F1A80
