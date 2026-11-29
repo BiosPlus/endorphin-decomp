@@ -6586,3 +6586,47 @@ extern void* fn_00436C90(void) {
 }
 } // namespace lift_00436C60
 } // namespace lift_00436C90
+
+// [0x00434450] sub_00434450 (167 bytes)
+namespace lift_00434450 {
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the int32_t field at offset +0x58.)
+extern int32_t __cdecl ext_00465B30(void);
+// Known callee 0x0046F890 / 0x0046F880 / 0x0046F8A0: thiscall-style helpers taking self in ECX.
+extern uint8_t ext_0046F890(void* self);
+extern uint8_t ext_0046F880(void* self);
+extern BOOL ext_0046F8A0(void* self);
+// Known callee 0x0046F8B0: Unknown::IsReadyAndFlagSet (Returns TRUE if ext_0046F8A0 succeeds and the byte at self+0x295 is nonzero; otherwise FALSE.)
+extern BOOL ext_0046F8B0(void* self);
+// Known callee 0x00430370: CheckFieldAt60IsZero (Calls sub_004658C0 to get an object pointer, returns 1 if its int32 at +0x60 is zero, else 0.)
+extern uint8_t ext_00430370(void);
+
+// Virtual slot signature: thiscall with one stack argument (callee pops 4 bytes, `ret 4`).
+using VirtualSlotFn = void (*)(void* self, uint32_t arg);
+
+// Returns the object pointer stored at +0x14 of the global object from ext_00465B30.
+static void* get_global_object_field14() {
+    uint8_t* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00465B30())));
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(lift_field<int32_t>(base, 0x14))));
+}
+
+// @name Unknown::DispatchVirtualSlot1ByFlags
+// @class Unknown
+// @summary Queries four global-object helpers, calls vtable slot 0 with the result of ext_00430370, then calls vtable slot 1 with 1 if (h1 && !h2 && h3 && h4) else 0.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x14 int32_t field_0x14
+void fn_00434450(void* self, void* obj) {
+    (void)self; // ECX is consumed only as pass-through to ext_00430370, which ignores it.
+
+    const uint8_t h1 = ext_0046F890(get_global_object_field14());
+    const uint8_t h2 = ext_0046F880(get_global_object_field14());
+    const uint8_t h3 = static_cast<uint8_t>(ext_0046F8A0(get_global_object_field14()));
+    const uint8_t h4 = static_cast<uint8_t>(ext_0046F8B0(get_global_object_field14()));
+
+    void** vtbl = *static_cast<void***>(obj);
+    const uint8_t flag = ext_00430370();
+    reinterpret_cast<VirtualSlotFn>(vtbl[0])(obj, static_cast<uint32_t>(flag));
+
+    const uint32_t arg = (h1 != 0 && h2 == 0 && h3 != 0 && h4 != 0) ? 1u : 0u;
+    reinterpret_cast<VirtualSlotFn>(vtbl[1])(obj, arg);
+}
+} // namespace lift_00434450
