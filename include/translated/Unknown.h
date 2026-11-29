@@ -391,6 +391,7 @@ struct Unknown_Fields {
     // +0x4   const char*              src  (evidence: 0x006408F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (arg2: inner object pointer whose vtable slot 6 yields src)  (evidence: 0x0066B860) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    src_y  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  started  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              str0  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              strMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   const char*              str_ptr  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x4
@@ -508,6 +509,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 last  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    last  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    list_head  (evidence: 0x0079E620) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    lock  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    m02  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 m_end  (evidence: 0x004F06C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    m_end  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x8
@@ -660,6 +662,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t                 subobjectValue  (evidence: 0x00712010) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  tag  (evidence: 0x007155B0, 0x00715710) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  tail_value  (evidence: 0x0086D210) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    threadState  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 tree  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    treeSize  (evidence: 0x006828F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 tree_size  (evidence: 0x00682860) // CONFLICT: multiple definitions at +0xC

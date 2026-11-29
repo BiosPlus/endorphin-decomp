@@ -4983,3 +4983,47 @@ void fn_006782E0(void* self, void* in) {
     reinterpret_cast<DtorFn>(slot(&mem_00924FF4))(in);
 }
 } // namespace lift_006782E0
+
+// [0x0067AFB0]
+namespace lift_0067AFB0 {
+// @name Unknown::startWorkerThreadOnce_0067AFB0
+// @class Unknown
+// @summary Under the lock at +0x08, if the worker thread is not yet started, marks +0x04 as started and spawns it via _beginthreadex, storing the handle at the thread-state object's +0x10.
+// @field Unknown +0x04 uint8_t started
+// @field Unknown +0x08 void* lock
+// @field Unknown +0x0C void* threadState
+
+extern void ext_0065C640(void* self);   // CriticalSectionLock::enter
+extern bool ext_0067AE20(void* self);   // check under lock: field +0x10 non-zero
+extern void ext_0065C650(void* self);   // CriticalSectionLock::leave
+extern int ext_0067ADB0(void* self);    // thread entry (Unknown::invokeVirtualSlots1And2)
+
+using BeginThreadexFn = std::uintptr_t (*)(void* security,
+                                           unsigned stackSize,
+                                           int (*startAddress)(void*),
+                                           void* arglist,
+                                           unsigned initFlag,
+                                           unsigned* thrdAddr);
+
+void fn_0067AFB0(void* self) {
+    auto* base = static_cast<std::uint8_t*>(self);
+    void* lock = base + 0x08;
+
+    ext_0065C640(lock);
+
+    if (!ext_0067AE20(self)) {
+        base[0x04] = 1;
+
+        auto* threadState = *reinterpret_cast<std::uint8_t**>(base + 0x0C);
+        auto beginthreadex =
+            *reinterpret_cast<BeginThreadexFn*>(static_cast<std::uintptr_t>(0x00925308));
+        std::uintptr_t handle = beginthreadex(nullptr, 0,
+                                              &ext_0067ADB0,
+                                              self, 0,
+                                              reinterpret_cast<unsigned*>(threadState + 0x14));
+        *reinterpret_cast<std::uintptr_t*>(threadState + 0x10) = handle;
+    }
+
+    ext_0065C650(lock);
+}
+} // namespace lift_0067AFB0
