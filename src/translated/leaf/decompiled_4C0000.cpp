@@ -2812,7 +2812,7 @@ void fn_004CD7E0(void* self, const char* a1) {
         *guard |= 1;
         // thiscall ctor-like init of the static (ECX = staticStr, no stack args).
         reinterpret_cast<void (*)(void*)>(ext_0067A670)(staticStr);
-        *reinterpret_cast<DWORD*>(&mem_00AE44E8) = 0x009469DCu;
+        *reinterpret_cast<uint32_t*>(&mem_00AE44E8) = 0x009469DCu;
     }
 
     // Temporary std::string built from a1 (MSVCP80 basic_string(const char*) import).
