@@ -195,3 +195,51 @@ void* fn_006265C0(void* self) {
     return static_cast<void*>(&mem_00B4B7D8);
 }
 } // namespace lift_006265C0
+
+// [0x00626510] TransformRefNode::vfunc_29 (170 bytes)
+namespace lift_00626510 {
+// @name TransformRefNode::vfunc_29
+// @class TransformRefNode
+// @summary Forwards to the child at +0x94 (vtable slot 29) when present, then appends a suffix-stripped copy of the string at +0x14 into the output string.
+// @field TransformRefNode +0x14 std::string field_0x14
+// @field TransformRefNode +0x94 void* field_0x94
+
+extern void* mem_00924ED0; // MSVCP80 basic_string::operator=(const char*)
+extern void* mem_00924FE0; // MSVCP80 basic_string copy constructor
+extern void* mem_00925014; // MSVCP80 basic_string::find(const char*, size_t)
+extern void* mem_00925100; // MSVCP80 basic_string::erase(size_t, size_t)
+extern void* mem_00924FD8; // MSVCP80 basic_string::operator=(const basic_string&)
+extern void* mem_00924FF4; // MSVCP80 basic_string destructor
+extern char mem_0092AB70[]; // .rdata literal passed to operator=(const char*)
+extern char mem_00968EC8[]; // .rdata literal searched for by find()
+
+void __thiscall fn_00626510(void* self, void* outStr) {
+    using AssignCStrFn = void*(__thiscall*)(void*, const char*);
+    using CopyCtorFn   = void(__thiscall*)(void*, const void*);
+    using FindFn       = size_t(__thiscall*)(void*, const char*, size_t);
+    using EraseFn      = void*(__thiscall*)(void*, size_t, size_t);
+    using AssignStrFn  = void*(__thiscall*)(void*, const void*);
+    using DtorFn       = void(__thiscall*)(void*);
+
+    void* child = lift_field<void*>(self, 0x94);
+    if (child != nullptr) {
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(child);
+        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x74 / 4]);
+        vfunc(child, outStr);
+    }
+
+    (*reinterpret_cast<AssignCStrFn*>(&mem_00924ED0))(outStr, mem_0092AB70);
+
+    // Local copy of the source string at self+0x14 (MSVC basic_string, 0x1C bytes).
+    alignas(8) uint8_t tmp[0x1c];
+    void* src = static_cast<uint8_t*>(self) + 0x14;
+    (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(tmp, src);
+
+    size_t pos = (*reinterpret_cast<FindFn*>(&mem_00925014))(tmp, mem_00968EC8, 0);
+    size_t size = lift_field<size_t>(tmp, 0x14);
+    (*reinterpret_cast<EraseFn*>(&mem_00925100))(tmp, pos, size - pos);
+
+    (*reinterpret_cast<AssignStrFn*>(&mem_00924FD8))(outStr, tmp);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_00626510

@@ -10,6 +10,8 @@
 // Recovered field layout for TransformRefNode:
 namespace lifted_layout {
 struct TransformRefNode_Fields {
-    // +0x14  void*                    field_0x14  (evidence: 0x006ACF10)
+    // +0x14  std::string              field_0x14  (evidence: 0x00626510) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x006ACF10) // CONFLICT: multiple definitions at +0x14
+    // +0x94  void*                    field_0x94  (evidence: 0x00626510)
 };
 } // namespace lifted_layout
