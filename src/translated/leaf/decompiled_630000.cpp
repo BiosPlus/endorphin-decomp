@@ -2866,3 +2866,53 @@ void fn_0063CDF0(void* self) {
 }
 } // namespace lift_00527280
 } // namespace lift_0063CDF0
+
+// [0x0063F3B0]
+namespace lift_0063F3B0 {
+// @name PtrVectorOwner::~PtrVectorOwner
+// @class PtrVectorOwner
+// @summary Derived destructor: deletes each pointer in the owned vector at +0x28..+0x2c, frees the buffer, zeroes the vector, then runs the base destructor.
+// @field PtrVectorOwner +0x00 uint32_t field_0x00 (vtable VA written as 0x0097CC44; overwritten by base dtor)
+// @field PtrVectorOwner +0x28 uint32_t field_0x28 (vector begin)
+// @field PtrVectorOwner +0x2c uint32_t field_0x2c (vector end)
+// @field PtrVectorOwner +0x30 uint32_t field_0x30 (vector capacity end, zeroed)
+
+// IAT thunk forwarding to MFC80 operator delete (ord_764).
+extern void ext_006A5C5C(void* p);
+// Base-class destructor (stores its own vtable and destroys the string at +0x04).
+extern void ext_0063E0F0(void* self);
+
+// Polymorphic element base: `delete` through this performs the same
+// scalar-deleting-destructor call the original made via vtable slot 0 with flag 1.
+struct LiftPolymorphic {
+    virtual ~LiftPolymorphic() = default;
+};
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (SCL bounds checks; not reproduced).
+extern char mem_00925134[];
+
+extern void fn_0063F3B0(void* self) {
+    (void)&mem_00925134;
+    lift_field<uint32_t>(self, 0x00) = 0x0097CC44u;
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x28);
+    uint32_t end = lift_field<uint32_t>(self, 0x2c);
+
+    for (uint32_t cur = begin; cur < end; cur += 4) {
+        uint32_t elem = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+        if (elem != 0) {
+            delete reinterpret_cast<LiftPolymorphic*>(static_cast<uintptr_t>(elem));
+        }
+    }
+
+    if (begin != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(begin)));
+    }
+
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2c) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+
+    ext_0063E0F0(self);
+}
+} // namespace lift_0063F3B0
