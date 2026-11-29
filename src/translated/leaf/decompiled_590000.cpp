@@ -4645,3 +4645,46 @@ void fn_00592B10(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_00592B10
+
+// [0x00592BC0] sub_00592BC0 (165 bytes)
+namespace lift_00592BC0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B3F9C8;
+extern int mem_00B3F9C4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_00592BC0
+// @class Unknown
+// @summary Lazily initializes the static tag object at mem_00B3F9C4 (once, guarded by bit 0 of mem_00B3F9C8), builds a temporary std::string from the C string argument, inserts it into the sorted vector at this->+0x00 with the duplicate-throw flag set, then destroys the temporary.
+// @field Unknown +0x00 void* sortedVector
+
+// Stack-slot frame for SEH bookkeeping is omitted; it does not affect data flow.
+// std::string (MSVC 2005 layout, 28 bytes) temporary.
+void __thiscall fn_00592BC0(void* self, const char* name) {
+    // One-time static initialization of the tag object.
+    if ((mem_00B3F9C8 & 1) == 0) {
+        mem_00B3F9C8 |= 1;
+        // The stack argument is stored into self[0] and then overwritten below, so its value is unobservable.
+        ext_0067A670(&mem_00B3F9C4, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B3F9C4) = 0x0095C7CCu;
+    }
+
+    // Build the temporary std::string from name via the MSVCP80 constructor import.
+    alignas(8) uint8_t tmp[0x1C] = {};
+    using StrCtorFn = void(__thiscall*)(void* obj, const char* s);
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, name);
+
+    // Holder slot passed by address; it contains the address of the static tag object.
+    void* holder = &mem_00B3F9C4;
+    void* sortedVec = lift_field<void*>(self, 0x00);
+    ext_00475960(sortedVec, tmp, &holder, true);
+
+    // Destroy the temporary std::string.
+    using StrDtorFn = void(__thiscall*)(void* obj);
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_00592BC0
