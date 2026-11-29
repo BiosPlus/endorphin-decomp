@@ -4590,3 +4590,35 @@ extern uint32_t fn_0050FB20(uint32_t arg0) {
     return 0;
 }
 } // namespace lift_0050FB20
+
+// [0x00503860] sub_00503860 (140 bytes)
+namespace lift_00503860 {
+extern void __thiscall ext_00662610(void* self, void* str, const void* literal);
+extern void* __thiscall ext_00474F00(void* self, void* str, const void* arg);
+extern uint32_t __thiscall ext_00476360(void* self, void* str);
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+// @name Unknown::resolveWithLiteralKey
+// @class Unknown
+// @summary Builds a temporary string from a literal, optionally folds arg into the subobject at +0x18, stores the subobject at +0x8 lookup result to *out, releases the temporary, and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+void* fn_00503860(void* self, uint32_t* out, const void* arg) {
+    constexpr uintptr_t kLiteralAddr = 0x00A4084C;
+    using AssignFn = void(__thiscall*)(void*);
+    using DtorFn = void(__thiscall*)(void*);
+
+    alignas(8) unsigned char str[0x18];
+    ext_00662610(self, str, reinterpret_cast<const void*>(kLiteralAddr));
+
+    if (arg != nullptr) {
+        void* assigned = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, str, arg);
+        (*reinterpret_cast<AssignFn*>(&mem_00924FD4))(assigned);
+    }
+
+    *out = ext_00476360(static_cast<unsigned char*>(self) + 0x08, str);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
+    return out;
+}
+} // namespace lift_00503860
