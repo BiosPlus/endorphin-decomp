@@ -3494,3 +3494,49 @@ extern void* __fastcall fn_0059CFF0(void* self, int edx_unused, void* out, const
     return out;
 }
 } // namespace lift_0059CFF0
+
+// [0x0059B3C0] sub_0059B3C0 (59 bytes)
+namespace lift_0059B3C0 {
+// Known callee 0x005994F0: _Tree::EraseRange (Erases the iterator range [first,last) from an MSVC-layout std::_Tree; clears the whole tree when the range is begin()..end(); returns the resulting iterator via out.)
+// Stack/register order from disasm: self=ecx(tree), out, firstCont, firstPtr, lastCont, lastPtr.
+extern void* ext_005994F0(void* self, void* out, uint32_t firstCont, uint32_t firstPtr,
+                              uint32_t lastCont, uint32_t lastPtr);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Disasm pushes one argument (the head node pointer) before the call.
+extern void ext_006A5C5C(uint32_t arg);
+
+static inline uint32_t u32Of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* ptrOf(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name _Tree::clearAll
+// @class _Tree
+// @summary Erases the whole tree (begin()..head), frees the head node via MFC80 ord_764, and zeroes the head/size fields; also stores vtable 0x0095DA28 in the owner at +0x00.
+// @field _Tree +0x04 uint32_t head
+// @field _Tree +0x08 uint32_t size
+void fn_0059B3C0(void* self) {
+    // Owner object vptr (self+0x00). Stored as a raw value, not a callable pointer.
+    lift_field<uint32_t>(self, 0x00) = 0x0095DA28u;
+
+    // _Tree lives at self+0x04 (esi in the disassembly).
+    void* tree = static_cast<uint8_t*>(self) + 0x04;
+    const uint32_t treeU = u32Of(tree);
+    const uint32_t headU = lift_field<uint32_t>(tree, 0x04);
+    const uint32_t beginU = lift_field<uint32_t>(ptrOf(headU), 0x00);
+
+    // Iterator out-slot passed to EraseRange.
+    uint32_t outSlot[2] = {0, 0};
+    ext_005994F0(tree, outSlot, treeU, beginU, treeU, headU);
+
+    // Re-read head after erase, then release it.
+    const uint32_t headAfter = lift_field<uint32_t>(tree, 0x04);
+    ext_006A5C5C(headAfter);
+
+    lift_field<uint32_t>(tree, 0x04) = 0;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+}
+} // namespace lift_0059B3C0
