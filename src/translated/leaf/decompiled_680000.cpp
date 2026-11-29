@@ -4154,3 +4154,49 @@ void* fn_00682860(void* self) {
     return self;
 }
 } // namespace lift_00682860
+
+// [0x006828F0] sub_006828F0 (156 bytes)
+namespace lift_006828F0 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// Known callee 0x005AEC70: sub_005AEC70 (Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).)
+extern void* ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+extern uint32_t mem_00B5ACB8;
+extern uint32_t mem_00B5ACBC;
+
+// @name Unknown::destroyStringVectorAndTree
+// @class Unknown
+// @summary Pops one slot from the global pointer stack when non-empty, tidies the string vector at +0x10, sets the vtable, erases every node of the tree at +0x04, frees its header node, and zeroes the tree's head/size fields.
+// @field Unknown +0x00 DWORD vftable
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 void* treeHead
+// @field Unknown +0x0C DWORD treeSize
+// @field Unknown +0x10 void* stringVector
+void fn_006828F0(void* self) {
+    // Global pointer stack: if begin != 0 and end != begin, drop the top entry.
+    uint32_t begin = mem_00B5ACB8;
+    if (begin != 0 && (static_cast<int32_t>(mem_00B5ACBC - begin) >> 2) != 0) {
+        mem_00B5ACBC -= 4;
+    }
+
+    // Tidy the string vector embedded at +0x10.
+    void* vec = static_cast<uint8_t*>(self) + 0x10;
+    ext_004026E0(vec);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0098CE7Cu;
+
+    // Erase the whole tree: range [begin(), end()) using the header node.
+    void* tree = static_cast<uint8_t*>(self) + 0x04;
+    void* header = lift_field<void*>(self, 0x08);
+    void* firstNode = *static_cast<void**>(header);
+    void* retSlot = nullptr;
+    ext_005AEC70(tree, &retSlot, tree, firstNode, tree, header);
+
+    // Free the header node and reset the tree's head/size.
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+}
+} // namespace lift_006828F0
