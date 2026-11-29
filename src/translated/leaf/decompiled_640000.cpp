@@ -5187,3 +5187,36 @@ void* fn_00646D00(void* arg) {
 }
 } // namespace lift_00585CF0
 } // namespace lift_00646D00
+
+// [0x00647A70] sub_00647A70 (110 bytes)
+namespace lift_00647A70 {
+// Known callee 0x00647180: sub_00647180 (Auto-lifted identical-shape clone of 0x00589190 (LookupAndInvokeOrThrow).)
+void* ext_00647180(void* key, void* arg2, uint8_t flag);
+extern int mem_00924FF4;
+
+// @name ObjectLookupAndAttach
+// @summary Asks self for a key through vtable slot +0xEC, looks it up via ext_00647180 (flag=1, no arg2), destroys the temporary std::string used for the key, then stores self at result+0x60 and returns the result.
+// @field Object +0x00 void* vtable
+// @field Result +0x60 void* field_0x60
+void* fn_00647A70(void* self) {
+    // Virtual call through vtable slot 0xEC: thiscall(this=self, out=&tmp).
+    using VirtGetKeyFn = void* (__thiscall*)(void* self, void* out);
+    void* vtable = lift_field<void*>(self, 0x00);
+    auto get_key = reinterpret_cast<VirtGetKeyFn>(lift_field<void*>(vtable, 0xEC));
+
+    // 0x1C-byte std::string temporary (MSVC std::string layout).
+    alignas(8) unsigned char tmp[0x1C];
+    void* key = get_key(self, tmp);
+
+    void* result = ext_00647180(key, nullptr, 1);
+
+    // Destroy the temporary via the IAT slot holding ~basic_string<char>.
+    using StringDtorFn = void(__thiscall*)(void*);
+    auto string_dtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    string_dtor(tmp);
+
+    lift_field<void*>(result, 0x60) = self;
+    return result;
+}
+} // namespace lift_00647A70

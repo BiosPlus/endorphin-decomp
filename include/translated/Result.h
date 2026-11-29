@@ -10,5 +10,6 @@ namespace lifted_layout {
 struct Result_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00499130)
     // +0x4   void*                    field_0x04  (evidence: 0x00499130)
+    // +0x60  void*                    field_0x60  (evidence: 0x00647A70)
 };
 } // namespace lifted_layout
