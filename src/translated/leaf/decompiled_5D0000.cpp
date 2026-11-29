@@ -1977,3 +1977,66 @@ extern void fn_005DFC70(void** self) {
     ext_006A5C5C(node);
 }
 } // namespace lift_005DFC70
+
+// [0x005DFC00] sub_005DFC00 (112 bytes)
+namespace lift_005DFC00 {
+// Known callee 0x005DF720: Unknown::forEachAdvanceInvoke_005DF720 (Walks a cursor from slot1 toward end (arg4), advancing it each step and invoking ext_006A5C5C on the element at field +0x10 of the current node; reports invalid parameters via the CRT handler.)
+extern void ext_005DF720();
+// Known callee 0x005DF840: Tree::eraseRange (Range erase(first, last): clears the whole tree when [first,last) spans it, otherwise erases node by node from first up to last)
+extern void ext_005DF840();
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C();
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00925134;
+
+// @name Unknown::eraseOwnedTree_005DFC00
+// @summary Guards container and node (invalid-parameter handler on failure), then walks the tree owned at node+0x28 via ext_005DF720, erases its contents via ext_005DF840, releases the owned head via ext_006A5C5C, zeroes its +0x04/+0x08 fields and releases the tree object itself.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x28 uint32_t field_0x28
+void fn_005DFC00(void* container, void* node) {
+    // Guest word -> host pointer and back (repo convention for 32-bit guest values).
+    auto to_ptr = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    auto to_word = [](const void* p) -> uint32_t { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+    auto invalid = [&]() { reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))(); };
+
+    if (container == nullptr) {
+        invalid();
+        return; // original code would fault on container+0x04 here
+    }
+    if (to_word(node) == lift_field<uint32_t>(container, 0x04)) {
+        invalid();
+    }
+    if (node == nullptr) {
+        return; // original code would fault on node+0x28 here
+    }
+
+    uint32_t tree_w = lift_field<uint32_t>(node, 0x28);
+    if (tree_w == 0) {
+        return;
+    }
+    void* tree = to_ptr(tree_w);
+
+    // First walk: ext_005DF720(this=tree, tree, *head, tree, head)
+    uint32_t head_w = lift_field<uint32_t>(tree, 0x04);
+    uint32_t first_w = *reinterpret_cast<const uint32_t*>(to_ptr(head_w));
+    reinterpret_cast<void (*)(void*, void*, void*, void*)>(&ext_005DF720)(
+        tree, to_ptr(first_w), tree, to_ptr(head_w));
+
+    // Second pass: ext_005DF840(this=tree, &slot, tree, *head, tree, head)
+    // &slot is a stack copy of the first argument (container), as the original lea pointed at it.
+    head_w = lift_field<uint32_t>(tree, 0x04);
+    first_w = *reinterpret_cast<const uint32_t*>(to_ptr(head_w));
+    uint32_t arg_slot = to_word(container);
+    uint32_t tree_u = to_word(tree);
+    reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&ext_005DF840)(
+        tree_u, to_word(&arg_slot), tree_u, first_w, tree_u, head_w);
+
+    // Release the owned head, clear the fields, then release the tree object.
+    uint32_t owned_w = lift_field<uint32_t>(tree, 0x04);
+    reinterpret_cast<void (*)(uint32_t)>(&ext_006A5C5C)(owned_w);
+    lift_field<uint32_t>(tree, 0x04) = 0;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+    reinterpret_cast<void (*)(uint32_t)>(&ext_006A5C5C)(tree_u);
+}
+} // namespace lift_005DFC00
