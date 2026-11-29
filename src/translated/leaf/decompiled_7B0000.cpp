@@ -3142,3 +3142,35 @@ void __thiscall fn_007B2340(void* self, void* arg, uint32_t flag) {
     ext_006D2170(countPtr, *countPtr, &elem);
 }
 } // namespace lift_007B2340
+
+// [0x007B2220] sub_007B2220 (107 bytes)
+namespace lift_007B2220 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x0079E8C0: dispatchSingletonEvent_0079E8C0 (Gets singleton at 0x00B61144, invokes vtable[0](3, 0), and calls vtable[2] on the returned object with (0x34538402, arg1, arg2, 0x7fffffff).)
+extern void ext_0079E8C0(void* arg1, uint32_t arg2);
+
+// @name initSubobjectAndDispatch
+// @summary Sets vtable/flag, initializes the embedded sub-object at +0x08 with (0x10, 4), links its self-pointer at +0x1C to +0x18, then re-sets the vtable and dispatches to the singleton event handler with this and SEH-handler arg 0x007B2320. Returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t flag
+// @field Unknown +0x1C void* selfLink
+void* fn_007B2220(void* self) {
+    // Initial vtable (0x00995080) and flag byte.
+    lift_field<uint32_t>(self, 0x00) = 0x00995080u;
+    lift_field<uint8_t>(self, 0x04) = 0x01;
+
+    // Embedded sub-object at this+0x08: InitClampedMin1(arg1 = 0x10, arg2 = 4).
+    void* sub = static_cast<uint8_t*>(self) + 0x08;
+    ext_006D2130(sub, 0x10, 4);
+
+    // Self-link: [sub+0x14] = sub+0x10 (i.e. this+0x1C = this+0x18).
+    lift_field<void*>(self, 0x1C) = static_cast<uint8_t*>(self) + 0x18;
+
+    // Final vtable (0x009994E4), then dispatch.
+    lift_field<uint32_t>(self, 0x00) = 0x009994E4u;
+    ext_0079E8C0(self, 0x007B2320u);
+
+    return self;
+}
+} // namespace lift_007B2220
