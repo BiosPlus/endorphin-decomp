@@ -3016,3 +3016,51 @@ void fn_00524130(void* self, const char* name) {
     (*reinterpret_cast<dtor_t*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_00524130
+
+// [0x005269D0] sub_005269D0 (165 bytes)
+namespace lift_005269D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD mem_00AED2D8;
+extern DWORD mem_00AED2D4;
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name InsertStaticNameIntoSortedVector_005269D0
+// @class Unknown
+// @summary Inserts a copy of the C string argument into the sorted vector referenced by self+0x00, after one-time initialization of a static guarded object at 0x00AED2D4.
+// @field Unknown +0x00 void* sortedVector
+void fn_005269D0(void* self, const char* name) {
+    // One-time init guard (bit 0 of 0x00AED2D8). First call constructs the static object
+    // at 0x00AED2D4 via ext_0067A670 and stores its vtable-like DWORD 0x00952DE4.
+    if ((mem_00AED2D8 & 1) == 0) {
+        mem_00AED2D8 |= 1;
+        // The original pushed no explicit stack value here; the DWORD is overwritten
+        // immediately below, so 0 is passed.
+        ext_0067A670(&mem_00AED2D4, 0);
+        mem_00AED2D4 = 0x00952DE4;
+    }
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    using ctor_t = void(__thiscall*)(void*, const char*);
+    using dtor_t = void(__thiscall*)(void*);
+    (*reinterpret_cast<ctor_t*>(&mem_00924FE4))(tmp, name);
+
+    // Slot holding the static object's address constant (original stored 0x00AED2D4 on the
+    // stack and passed its address as a2).
+    DWORD objSlot = 0x00AED2D4u;
+
+    // Insert: self's first DWORD is the sorted vector pointer (ECX = [self]); a3 = true.
+    // The temporary string is destroyed on both normal and exceptional exit.
+    try {
+        ext_00475960(lift_field<void*>(self, 0x00), tmp, &objSlot, true);
+    } catch (...) {
+        (*reinterpret_cast<dtor_t*>(&mem_00924FF4))(tmp);
+        throw;
+    }
+    (*reinterpret_cast<dtor_t*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005269D0
