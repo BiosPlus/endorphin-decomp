@@ -2758,3 +2758,64 @@ void fn_005F1FC0(std::string name, bool throwOnDup) {
     ext_0043A910(static_cast<uint8_t*>(registry) + 0x14, &name, &key, 1);
 }
 } // namespace lift_005F1FC0
+
+// [0x005F20C0] sub_005F20C0 (244 bytes)
+namespace lift_005F20C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uintptr_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+// Callee 0x006798D0 (91B): stdcall, two pointer args, returns a pointer.
+extern void* __stdcall ext_006798D0(void* a, void* b);
+// Callee 0x006790C0 (122B): thiscall, no stack args, result unused.
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_004CDEE0(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool __thiscall ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+// Callee 0x0043A910 (245B): thiscall, three stack args, result unused.
+extern void __thiscall ext_0043A910(void* self, const void* value, const void* src, uint8_t flag);
+// MSVCP80 std::string member imports, read through their IAT slots.
+extern bool (__thiscall* mem_00924FEC)(void* self);                 // basic_string::empty
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src); // basic_string::operator=(const basic_string&)
+extern void (__thiscall* mem_00924FF4)(void* self);                 // basic_string::~basic_string
+
+// @name buildStaticRegistryEntry_005F20C0
+// @summary Builds a string key from fn_0066AD10, copies it into a local string when empty, optionally derives a type name, and inserts the key into the static registry object (ext_005F1010 and ext_0043A910).
+void fn_005F20C0(void) {
+    // Stack frame of the original function, as byte offsets (F = frame base).
+    // F+0x00: std::string key produced by fn_0066AD10.
+    // F+0x1c: temporary std::string for the type-name path.
+    // F+0x48: std::string copy of the key (inserted into the registry).
+    // F+0x64: flag byte inside the copy (S2+0x1c); also the src dword used by ext_005F1010.
+    // Frame is zero-initialised, matching a default-constructed local string.
+    alignas(8) uint8_t frame[0x68] = {};
+    uint8_t* const F = frame;
+    uint8_t* const key = F;
+    uint8_t* const tmp = F + 0x1c;
+    uint8_t* const copy = F + 0x48;
+
+    ext_0066AD10(key, 0x00A30680u);
+
+    if (mem_00924FEC(copy)) {
+        mem_00924FDC(copy, key);
+    }
+
+    if (lift_field<uint8_t>(F, 0x64) != 0) {
+        void* name = ext_004CA3E0(tmp);
+        void* result = ext_006798D0(name, F);
+        ext_006790C0(result);
+        mem_00924FF4(tmp);
+    }
+
+    uint8_t* const obj = static_cast<uint8_t*>(ext_004CDEE0());
+
+    lift_field<uint32_t>(F, 0x64) = 0x005F1930u;
+    (void)ext_005F1010(obj + 0x04, copy, reinterpret_cast<const uint32_t*>(F + 0x64), 1);
+
+    ext_0043A910(obj + 0x14, copy, key, 1);
+
+    mem_00924FF4(key);
+    mem_00924FF4(copy);
+}
+} // namespace lift_005F20C0
