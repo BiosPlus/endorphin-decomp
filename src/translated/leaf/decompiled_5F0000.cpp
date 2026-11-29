@@ -4131,3 +4131,93 @@ void fn_005FBDB0(void* name, uint8_t flag) {
     str_dtor(name);
 }
 } // namespace lift_005FBDB0
+
+// [0x005F1390] sub_005F1390 (335 bytes)
+namespace lift_005F1390 {
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+// cdecl, one stack arg: pointer to the caller-owned std::string buffer; returns that pointer.
+extern void* ext_004CA3E0(void* self);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+// thiscall: ecx = self, one stack arg = source std::string.
+extern void* ext_00403560(void* self, const void* src);
+extern void* ext_005F0AE0(void* self);
+extern void* ext_005F0D90(void* self, void* arg);
+// IAT jump thunk forwarding to MFC80!ord_762 (operator new), cdecl, one arg.
+extern void* ext_006A5C62(size_t size);
+// IAT jump thunk forwarding to MSVCR80!_CxxThrowException (does not return).
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+// Known callee 0x005FBDB0: registerTypedObjectCreator_005FBDB0 (metadata-only; not called by this function's bytes.)
+extern void ext_005FBDB0();
+
+// IAT slots (MSVCP80): std::string(const char*) ctor and std::operator+ on strings.
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+// RTTI type_info objects and the throw-info block used by the cast/throw paths.
+extern int mem_00A2FBBC;   // source type_info
+extern int mem_00A30634;   // target type_info
+extern int mem_009D47A4;   // _ThrowInfo for StringExceptionWithMember
+// Literal prefix for the cast-failure message.
+extern int mem_0092F9D4;
+// Metadata-only data references (not touched by this function's bytes).
+extern int mem_00A9F944;
+extern int mem_00A9FA6C;
+extern int mem_00A9EDD0;
+extern int mem_00A9FAD4;
+extern int mem_00A9F1B0;
+extern int mem_00A9F150;
+
+// @name createObjectFromDynamicCast_005F1390
+// @summary Dynamic-casts p to the target RTTI type and constructs a 0x318-byte object from the cast result (throws a StringExceptionWithMember naming the source type if the cast fails); with null p it constructs a default object instead.
+void* fn_005F1390(void* p) {
+    // Metadata-only references: take addresses, emit no code.
+    (void)&ext_005FBDB0;
+    (void)&mem_00A9F944;
+    (void)&mem_00A9FA6C;
+    (void)&mem_00A9EDD0;
+    (void)&mem_00A9FAD4;
+    (void)&mem_00A9F1B0;
+    (void)&mem_00A9F150;
+
+    if (p == nullptr) {
+        // Null input: allocate and default-construct.
+        void* obj = ext_006A5C62(0x318);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005F0AE0(obj);
+    }
+
+    void* cast = ext_006A6E9E(p, 0, &mem_00A2FBBC, &mem_00A30634, 0);
+    if (cast == nullptr) {
+        // Cast failed: message = "<prefix>" + decorated name of the source type, then throw.
+        // The SEH frame of the original is not reproduced; no destructors run on the normal paths.
+        alignas(8) uint8_t type_name[0x18];
+        ext_004CA3E0(type_name);
+
+        using StrCtorFn = void* (__thiscall*)(void* self, const char* s);
+        using StrConcatFn = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+        alignas(8) uint8_t prefix[0x18];
+        const char* literal = reinterpret_cast<const char*>(&mem_0092F9D4);
+        void* lhs = (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(prefix, literal);
+
+        alignas(8) uint8_t message[0x18];
+        (*reinterpret_cast<StrConcatFn*>(&mem_00924FD0))(message, lhs, type_name);
+
+        alignas(8) uint8_t exc[0x30];
+        ext_00403560(exc, message);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        // _CxxThrowException does not return.
+        std::abort();
+    }
+
+    // Cast succeeded: allocate and construct from the cast result.
+    void* obj = ext_006A5C62(0x318);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_005F0D90(obj, cast);
+}
+} // namespace lift_005F1390
