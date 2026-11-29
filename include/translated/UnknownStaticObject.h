@@ -9,6 +9,8 @@
 namespace lifted_layout {
 struct UnknownStaticObject_Fields {
     // +0x0   DWORD                    field_0x00  (evidence: 0x00487FF0)
-    // +0x4   void*                    field_0x04  (evidence: 0x004CDF40, 0x006993A0)
+    // +0x4   Vector                   field_0x04  (evidence: 0x005F23C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x004CDF40, 0x006993A0) // CONFLICT: multiple definitions at +0x4
+    // +0x14  void*                    field_0x14  (evidence: 0x005F23C0)
 };
 } // namespace lifted_layout

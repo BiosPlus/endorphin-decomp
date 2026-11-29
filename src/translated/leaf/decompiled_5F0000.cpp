@@ -3004,3 +3004,78 @@ void fn_005F22C0() {
     reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L + 0x48);
 }
 } // namespace lift_005F22C0
+
+// [0x005F23C0] sub_005F23C0 (244 bytes)
+namespace lift_005F23C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+extern void* ext_006798D0(void* a, const void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_004CDEE0(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+extern void ext_0043A910(void* self, const void* a, const void* b, uint8_t flag);
+// MSVCP80 std::string member IAT slots (empty / operator= / ~basic_string).
+extern void* mem_00924FEC;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+// MSVC x86 std::string (0x1C bytes) member calls through the IAT slots.
+using MsvcStrEmptyFn  = bool (*)(void*);
+using MsvcStrAssignFn = void* (*)(void*, const void*);
+using MsvcStrDtorFn   = void (*)(void*);
+
+static inline bool msvc_string_empty(void* s) {
+    return (*reinterpret_cast<MsvcStrEmptyFn*>(&mem_00924FEC))(s);
+}
+static inline void msvc_string_assign(void* dst, const void* src) {
+    (*reinterpret_cast<MsvcStrAssignFn*>(&mem_00924FDC))(dst, src);
+}
+static inline void msvc_string_dtor(void* s) {
+    (*reinterpret_cast<MsvcStrDtorFn*>(&mem_00924FF4))(s);
+}
+
+// @name populateStaticTypeNameRegistry
+// @summary Builds a string via forwardMakeBoolString, fills the static string slot if empty, optionally appends a decorated type name, then registers the static object's entries.
+// @field UnknownStaticObject +0x04 Vector field_0x04
+// @field UnknownStaticObject +0x14 void* field_0x14
+void fn_005F23C0(void* self) {
+    (void)self; // The asm never reads the incoming register/stack arguments.
+
+    // Stack frame of the original function (0x68 bytes). Zero-initialised so
+    // the reads below are defined; the asm reads whatever was on the stack.
+    alignas(8) uint8_t frame[0x68] = {};
+    uint8_t* const str_a = frame + 0x00; // local std::string A
+    uint8_t* const str_d = frame + 0x1C; // local std::string D
+    uint8_t* const str_c = frame + 0x48; // local std::string C (static slot)
+
+    // The pushed dword is 0x00A36694; ext_0066AD10 reads only its low byte as uint8_t flag.
+    ext_0066AD10(str_a, static_cast<uint8_t>(0xA36694u));
+
+    // if (str_c.empty()) str_c = str_a;
+    if (msvc_string_empty(str_c)) {
+        msvc_string_assign(str_c, str_a);
+    }
+
+    // if (frame[0x64] != 0) { register decorated type name; destruct str_d }
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* d_self = ext_004CA3E0(str_d);
+        void* r = ext_006798D0(d_self, str_a);
+        ext_006790C0(r);
+        msvc_string_dtor(str_d);
+    }
+
+    // obj = static object; insert str_c into obj->+0x04 (throw on dup); call obj->+0x14.
+    void* obj = ext_004CDEE0();
+    lift_field<uint32_t>(frame, 0x64) = 0x005F1D20u; // src_ptr target (reuses the flag byte slot)
+    ext_005F1010(static_cast<uint8_t*>(obj) + 0x04, str_c,
+                 reinterpret_cast<const uint32_t*>(frame + 0x64), 1);
+    ext_0043A910(static_cast<uint8_t*>(obj) + 0x14, str_c, str_a, 1);
+
+    msvc_string_dtor(str_a);
+    msvc_string_dtor(str_c);
+}
+} // namespace lift_005F23C0
