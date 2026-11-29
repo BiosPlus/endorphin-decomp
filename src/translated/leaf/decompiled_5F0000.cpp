@@ -3140,3 +3140,56 @@ void fn_005F24C0(uint8_t* args) {
     reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s_tmp);
 }
 } // namespace lift_005F24C0
+
+// [0x005F25C0] sub_005F25C0 (244 bytes)
+namespace lift_005F25C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// Asm passes (out_str, literal pointer 0x00A8F318).
+extern void* ext_0066AD10(void* out_str, const void* text);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+extern void* ext_006798D0(void* a, void* b);
+// thiscall(this) in asm; no stack args.
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_004CDEE0(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool ext_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+// sub_0043A910 (245B), thiscall(this, value, out, flag).
+extern void ext_0043A910(void* self, const void* value, const void* out, uint8_t flag);
+// MSVCP80 std::string IAT slots (empty / operator= / ~basic_string) used by the asm.
+// The portable lift uses std::string operations directly; references kept for the differential harness.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name RegisterNamedEntry_005F25C0
+// @class StaticRegistry_00AE4520
+// @summary Ensures a name string (defaulting to forwardMakeBoolString output when empty), optionally adds the decorated type name, then inserts it into the static registry's sorted vector (throwing on duplicates) and registers it with the secondary container.
+// @field StaticRegistry_00AE4520 +0x04 std::vector<std::string> sortedNames
+// @field StaticRegistry_00AE4520 +0x14 void* field_0x14
+void fn_005F25C0(std::string name, bool flag) {
+    (void)&mem_00924FEC;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    std::string out;
+    ext_0066AD10(&out, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A8F318u)));
+
+    if (name.empty()) {
+        name = out;
+    }
+
+    if (flag) {
+        std::string typeName;
+        void* typeNamePtr = ext_004CA3E0(&typeName);
+        void* result = ext_006798D0(typeNamePtr, &out);
+        ext_006790C0(result);
+    }
+
+    auto* obj = reinterpret_cast<uint8_t*>(ext_004CDEE0());
+    uint32_t throwInfo = static_cast<uint32_t>(0x005F1240u);
+    ext_005F1010(obj + 0x04, &name, &throwInfo, 1);
+    ext_0043A910(obj + 0x14, &name, &out, 1);
+}
+} // namespace lift_005F25C0
