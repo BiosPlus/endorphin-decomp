@@ -2184,3 +2184,27 @@ uint32_t fn_00858AF0(void* ctx) {
     return out;
 }
 } // namespace lift_00858AF0
+
+// [0x00858A80]
+namespace lift_00858A80 {
+extern void ext_00853840(uint8_t* digest, void* ctx);
+
+// @name sha1FinalToKey
+// @summary Finalizes SHA-1 of ctx, folds 16 digest bytes through a 256-entry table at ctx+0x5c into a 32-bit value, then XORs in the last 4 digest bytes big-endian.
+// @field Context +0x5c uint8_t[256] lookup_table
+uint32_t sub_00858A80(uint8_t* ctx)
+{
+    uint8_t digest[20];
+    ext_00853840(digest, ctx);
+
+    uint32_t result = 0;
+    for (uint32_t i = 0, shift = 0; shift < 32; ++i, shift += 2) {
+        uint32_t v = ctx[digest[i] + 0x5c];
+        result |= ((v >> 3) & 3u) << shift;
+    }
+    for (uint32_t i = 0; i < 4; ++i) {
+        result ^= (uint32_t)digest[16 + i] << (8 * (3 - i));
+    }
+    return result;
+}
+} // namespace lift_00858A80

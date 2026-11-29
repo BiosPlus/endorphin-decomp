@@ -8,6 +8,7 @@
 // Recovered field layout for Context:
 namespace lifted_layout {
 struct Context_Fields {
+    // +0x5C  uint8_t[256]             lookup_table  (evidence: 0x00858A80)
     // +0x1CC void*                    field_0x1cc  (evidence: 0x007BF930)
 };
 } // namespace lifted_layout
