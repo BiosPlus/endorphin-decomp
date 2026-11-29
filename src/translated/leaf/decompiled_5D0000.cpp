@@ -1750,3 +1750,43 @@ void* __thiscall fn_005DEF10(void* self, uint32_t* out, const void* arg) {
     return out;
 }
 } // namespace lift_005DEF10
+
+// [0x005DEFA0] sub_005DEFA0 (140 bytes)
+namespace lift_005DEFA0 {
+// Known callee 0x00662610: cdecl (void* dst, const char* src); builds a 28-byte std::string-like local from a literal.
+extern void ext_00662610(void* dst, const void* src);
+// Known callee 0x00474F00: thiscall (this = self+0x18, stack: tmp, s); callee-cleans, returns a pointer.
+extern void* ext_00474F00(void* self, void* tmp, const void* s);
+// Known callee 0x00476360: thiscall (this = self+0x08, stack: tmp); callee-cleans, returns a 32-bit value.
+extern uint32_t ext_00476360(void* self, void* tmp);
+// IAT slot 0x00924FD4: MSVCP80 basic_string::operator=(const char*) (called with ecx only, no stack args in asm).
+extern int mem_00924FD4;
+// IAT slot 0x00924FF4: MSVCP80 basic_string::~basic_string() (thiscall, ecx only).
+extern int mem_00924FF4;
+// String literal at 0x00A8F230 passed to ext_00662610.
+extern const char mem_00A8F230[];
+
+// @name Unknown::initTempStringAndStoreResult
+// @class Unknown
+// @summary Builds a temporary string from a literal, optionally assigns arg2 into a sub-object, stores a 32-bit result from another sub-object into *out, and returns out.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+void* fn_005DEFA0(void* self, uint32_t* out, const void* arg2) {
+    // 28-byte MSVC std::string-sized local (sub esp, 0x1c).
+    alignas(8) uint8_t tmp[0x1c];
+    ext_00662610(tmp, mem_00A8F230);
+
+    if (arg2 != nullptr) {
+        void* r = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, tmp, arg2);
+        auto assign = *reinterpret_cast<void* (* const*)(void*)>(&mem_00924FD4);
+        assign(r);
+    }
+
+    uint32_t v = ext_00476360(static_cast<uint8_t*>(self) + 0x08, tmp);
+    *out = v;
+
+    auto dtor = *reinterpret_cast<void (* const*)(void*)>(&mem_00924FF4);
+    dtor(tmp);
+    return out;
+}
+} // namespace lift_005DEFA0
