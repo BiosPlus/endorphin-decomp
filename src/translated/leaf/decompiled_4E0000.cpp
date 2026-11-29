@@ -3372,3 +3372,46 @@ void fn_004E58E0(void* self) {
     ext_004E4D90(&out, reinterpret_cast<const char*>(0x0093E1AC));
 }
 } // namespace lift_004E58E0
+
+// [0x004E82C0] sub_004E82C0 (116 bytes)
+namespace lift_004E82C0 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, void* other);
+
+// @name PtrVectorHolder::copyFrom_004E82C0
+// @class PtrVectorHolder
+// @summary Copy-constructs the PtrVector part from another holder via virtual slots (+0x08 gives the vector source), then copies two dwords and fetches two virtual values.
+// @field PtrVectorHolder +0x10 uint32_t field_0x10
+// @field PtrVectorHolder +0x14 uint32_t field_0x14
+// @field PtrVectorHolder +0x18 uint32_t field_0x18
+// @field PtrVectorHolder +0x1C uint8_t  field_0x1c
+void* fn_004E82C0(void* self, void* other) {
+    // Virtual slots are read from the source object's vtable by byte offset.
+    // The vtable is a pointer array, so slot offsets are taken as raw bytes.
+    void* const* vtbl = *reinterpret_cast<void* const* const*>(other);
+    auto slot = [vtbl](std::ptrdiff_t off) {
+        return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(vtbl) + off);
+    };
+
+    // vtable +0x08 returns the argument for the base copy constructor.
+    using GetArgFn = void* (__thiscall*)(void* self);
+    void* arg = reinterpret_cast<GetArgFn>(slot(0x08))(other);
+
+    // Base copy construction: ext_004A6970(this, arg).
+    ext_004A6970(self, arg);
+
+    // vtable +0x54 result goes to this+0x10.
+    using GetDwordFn = uint32_t (__thiscall*)(void* self);
+    lift_field<uint32_t>(self, 0x10) = reinterpret_cast<GetDwordFn>(slot(0x54))(other);
+
+    // Copy two source dwords into this+0x14 and this+0x18.
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(other, 0x18);
+    lift_field<uint32_t>(self, 0x18) = lift_field<uint32_t>(other, 0x1C);
+
+    // vtable +0x50 returns a byte stored at this+0x1C.
+    using GetByteFn = uint8_t (__thiscall*)(void* self);
+    lift_field<uint8_t>(self, 0x1C) = reinterpret_cast<GetByteFn>(slot(0x50))(other);
+
+    return self;
+}
+} // namespace lift_004E82C0
