@@ -1693,3 +1693,21 @@ void __thiscall sub_0077EA70(void* self, void* container)
     }
 }
 } // namespace lift_0077EA70
+
+// [0x0077EB80]
+namespace lift_0077EB80 {
+extern int32_t __fastcall ext_006BC3F0(void* self, void* edx, int32_t type);
+extern void* __fastcall ext_006BC410(void* self, void* edx, int32_t index, int32_t type);
+extern void __thiscall ext_0077EBC0(void* self, void* arg);
+
+// @name Unknown::processAllItems_0077EB80
+// @summary Iterates all type-0 items of the container arg and calls sub_0077EBC0 on this for each.
+extern void __fastcall fn_0077EB80(void* self, void* /*edx*/, void* container)
+{
+    int32_t count = ext_006BC3F0(container, nullptr, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BC410(container, nullptr, i, 0);
+        ext_0077EBC0(self, item);
+    }
+}
+} // namespace lift_0077EB80
