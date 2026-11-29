@@ -6829,3 +6829,39 @@ void __fastcall fn_00668E30(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_00668E30
+
+// [0x006681D0] sub_006681D0 (147 bytes)
+namespace lift_006681D0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new, MFC80!ord_762). Called with 0x3C.
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete, MFC80!ord_764).
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (rethrow with null exception object).
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+// Known callee 0x006680F0: UnknownHolder::UnknownHolder(const UnknownHolder& src) (self = ecx, src = stack arg).
+extern void* ext_006680F0(void* self, void* src);
+
+// @name AllocHolderRecord
+// @summary Allocates a 0x3C-byte record, stores three dwords and an UnknownHolder copy at +0x0C, plus a flag byte at +0x38; deletes and rethrows if the copy throws.
+void* fn_006681D0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    void* obj = ext_006A5C62(0x3C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+
+    try {
+        lift_field<uint32_t>(obj, 0x00) = a0;
+        lift_field<uint32_t>(obj, 0x04) = a1;
+        lift_field<uint32_t>(obj, 0x08) = a2;
+        ext_006680F0(static_cast<uint8_t*>(obj) + 0x0C,
+                     reinterpret_cast<void*>(static_cast<uintptr_t>(a3)));
+        lift_field<uint8_t>(obj, 0x38) = static_cast<uint8_t>(a4);
+        lift_field<uint8_t>(obj, 0x39) = 0;
+    } catch (...) {
+        ext_006A5C5C(obj);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    return obj;
+}
+} // namespace lift_006681D0
