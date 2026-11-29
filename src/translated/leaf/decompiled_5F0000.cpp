@@ -2240,3 +2240,59 @@ void fn_005F4570(void* self, float x) {
     }
 }
 } // namespace lift_005F4570
+
+// [0x005FFB60] sub_005FFB60 (211 bytes)
+namespace lift_005FFB60 {
+// Known callee 0x004276B0: StdStringCopyConstruct (Copy-constructs a std::string at dst from src via the MSVCP80 copy constructor; returns dst.)
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (Inserts a std::string into the sorted vector unless an equal element exists; returns true if inserted.)
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x005FD2D0: GetOnceInitString_005FD2D0 (Lazily initializes the static string object at mem_00B47058 exactly once and returns its address.)
+extern void* ext_005FD2D0();
+// Unlifted callee 0x004142E0 (sub_004142E0, 302 bytes); thiscall, constructs the exception object in place.
+extern void ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 IAT slots: the slot value is the function pointer.
+extern void* mem_00924FE0; // std::basic_string copy constructor (thiscall, 1 arg)
+extern void* mem_00924FF4; // std::basic_string destructor (thiscall, no args)
+// _CxxThrowException type info for the thrown exception.
+extern char mem_009D1278;
+
+// @name Vector::InsertUniqueStringOrThrow
+// @summary Inserts a copy of a std::string into the sorted vector; if it is already present and throwOnDup is set, throws an exception built from a static string and the copy.
+bool fn_005FFB60(void* self, const void* name, const uint32_t* key, bool throwOnDup) {
+    // Local std::string copy of *name (thiscall copy constructor through the IAT slot).
+    alignas(8) unsigned char s1[0x18];
+    reinterpret_cast<void (*)(void*, const void*)>(mem_00924FE0)(s1, name);
+
+    // The key value is read but never used afterwards in the original code.
+    uint32_t keyCopy = *key;
+    (void)keyCopy;
+
+    bool inserted = ext_005CD120(self, s1);
+
+    // Destroy the local string (thiscall destructor through the IAT slot).
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(s1);
+
+    if (inserted) {
+        return true;
+    }
+    if (!throwOnDup) {
+        return false;
+    }
+
+    // Duplicate and throwing requested: build a temp copy and throw.
+    alignas(8) unsigned char tmp[0x18];
+    ext_004276B0(tmp, name);
+    void* prefix = ext_005FD2D0();
+
+    alignas(8) unsigned char exc[0x18]; // exception object; size not recovered
+    ext_004142E0(exc, prefix, tmp);
+    ext_006A6DD2(exc, &mem_009D1278);
+
+    // Unreachable: _CxxThrowException does not return.
+    return false;
+}
+} // namespace lift_005FFB60
