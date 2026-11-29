@@ -6640,3 +6640,41 @@ void* fn_00667E10(void* self, void* src) {
     return self;
 }
 } // namespace lift_00667E10
+
+// [0x00668C90] sub_00668C90 (62 bytes)
+namespace lift_00668C90 {
+// Known callee 0x00668740: eraseTreeSubtree_00668740 (Recursively destroys a binary tree node subtree: recurses on the right child (+0x08), destroys the node payload at +0x0c, frees the node, and iterates down the left child (+0x00) until the nil sentinel (+0x39 != 0). The self pointer (ecx) is only forwarded to the recursive call.)
+extern void __thiscall ext_00668740(void* self, void* node);
+
+// @name resetFourTreeHeaders_00668C90
+// @summary Destroys the subtree hanging off each of four tree headers at self+0x10/0x20/0x30/0x40, then re-points each header's sentinel links at itself.
+// @field self +0x10 void* field_0x10
+// @field self +0x14 uint32_t field_0x14
+// @field self +0x20 void* field_0x20
+// @field self +0x24 uint32_t field_0x24
+// @field self +0x30 void* field_0x30
+// @field self +0x34 uint32_t field_0x34
+// @field self +0x40 void* field_0x40
+// @field self +0x44 uint32_t field_0x44
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* field_0x04
+// @field TreeNode +0x08 void* right
+void fn_00668C90(void* self) {
+    for (ptrdiff_t off = 0x10; off < 0x50; off += 0x10) {
+        // Destroy the subtree rooted at this header's root link (+0x04 of the header node).
+        void* root = lift_field<void*>(self, off);
+        ext_00668740(static_cast<uint8_t*>(self) + off - 0x04, lift_field<void*>(root, 0x04));
+
+        // Re-point the header node's links at itself (sentinel reset).
+        root = lift_field<void*>(self, off);
+        lift_field<void*>(root, 0x04) = root;
+
+        root = lift_field<void*>(self, off);
+        lift_field<uint32_t>(self, off + 0x04) = 0;
+        lift_field<void*>(root, 0x00) = root;
+
+        root = lift_field<void*>(self, off);
+        lift_field<void*>(root, 0x08) = root;
+    }
+}
+} // namespace lift_00668C90
