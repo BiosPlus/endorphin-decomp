@@ -2832,3 +2832,47 @@ void fn_004CD7E0(void* self, const char* a1) {
     dtor(tmp);
 }
 } // namespace lift_004CD7E0
+
+// [0x004CD890] sub_004CD890 (165 bytes)
+namespace lift_004CD890 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00AE44F4;
+extern int mem_00AE44F0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004CD890
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it uniquely into the vector at *self, using a function-local static guarded by bit 0 of mem_00AE44F4; SEH frame setup/teardown is dropped.
+// @field Unknown +0x00 void* vectorPtr
+void fn_004CD890(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of mem_00AE44F4) and static object at mem_00AE44F0.
+    auto* guard = reinterpret_cast<unsigned char*>(&mem_00AE44F4);
+    void* staticObj = reinterpret_cast<void*>(&mem_00AE44F0);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        // thiscall init of the static object (ECX = staticObj, no stack args pushed).
+        reinterpret_cast<void (*)(void*)>(ext_0067A670)(staticObj);
+        *reinterpret_cast<uint32_t*>(&mem_00AE44F0) = 0x00946B8Cu;
+    }
+
+    // Temporary std::string built from a1 (MSVCP80 basic_string(const char*, alloc) import).
+    alignas(8) unsigned char tmp[0x18];
+    auto ctor = reinterpret_cast<void (*)(void*, const char*, void*)>(
+        *reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(tmp, a1, staticObj);
+
+    // Vector object pointer is stored at self+0x00.
+    void* vec = *reinterpret_cast<void**>(self);
+    auto insertUnique = reinterpret_cast<bool (*)(void*, const void*, const void*, bool)>(
+        ext_00475960);
+    insertUnique(vec, tmp, &a1, true);
+
+    // Destroy the temporary (MSVCP80 basic_string dtor import).
+    auto dtor = reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(&mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_004CD890
