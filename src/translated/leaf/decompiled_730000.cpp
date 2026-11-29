@@ -197,3 +197,27 @@ extern BOOL __fastcall fn_00731BE0(void* self, int edx_unused, void* arg) {
     return 1;
 }
 } // namespace lift_00731BE0
+
+// [0x00738C70] sub_00738C70 (64 bytes)
+namespace lift_00738C70 {
+// Thiscall callees: `self` goes in ECX, `arg` is pushed on the stack (callee cleans up, ret 4).
+extern void __thiscall ext_0073A080(void* self, void* arg);
+extern void __thiscall ext_0073A120(void* self, void* arg);
+extern void __thiscall ext_0073A1D0(void* self, void* arg);
+extern void __thiscall ext_0073A260(void* self, void* arg);
+extern void __thiscall ext_0073A380(void* self, void* arg);
+
+// @name Class_0073xxxx::InitSubsystems
+// @class Class_0073xxxx
+// @summary Forwards one stack argument to five sibling initialization routines on the same object, then returns TRUE.
+// @field Class_0073xxxx +0x00 void* self (implicit this; no fields accessed directly)
+bool __thiscall fn_00738C70(void* self, void* arg)
+{
+    ext_0073A080(self, arg);
+    ext_0073A120(self, arg);
+    ext_0073A1D0(self, arg);
+    ext_0073A260(self, arg);
+    ext_0073A380(self, arg);
+    return true;
+}
+} // namespace lift_00738C70
