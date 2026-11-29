@@ -2469,3 +2469,22 @@ void fn_004C3B40(std::string arg, uint32_t flag) {
     ext_0043A910(singleton + 0x14, &arg, &out, 1);
 }
 } // namespace lift_004C3B40
+
+// [0x004CA2B0] sub_004CA2B0 (36 bytes)
+namespace lift_004CA2B0 {
+// Known callee 0x004CA220: BuildKeyString_004CA220 (Builds a std::string from a literal, optionally reassigns it through self+0x18 when arg2 is nonzero, stores ext_00476360(self+0x08, str) into *out, destroys the string, and returns out.)
+extern void* ext_004CA220(void* self, uint32_t* out, uint32_t arg2);
+// Callee 0x004C97B0: sub_004C97B0 (165B), thiscall: ecx = this, one stack arg (const char* key).
+extern void ext_004C97B0(void* self, const char* key);
+extern const char mem_0093E1B8[];
+extern const char mem_00945F28[];
+
+// @name BuildTriggeredEventSevType_004CA2B0
+// @summary Builds the "TriggeredEventData" key into a local slot via sub_004CA220, then calls sub_004C97B0 on that slot with the "severType" literal.
+void fn_004CA2B0(void* self) {
+    uint32_t local = 0;
+    ext_004CA220(self, &local,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0093E1B8)));
+    ext_004C97B0(&local, mem_00945F28);
+}
+} // namespace lift_004CA2B0
