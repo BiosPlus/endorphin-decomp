@@ -5099,3 +5099,44 @@ void fn_0055C120(std::string arg, uint32_t flag) {
 }
 } // namespace lift_004C3640
 } // namespace lift_0055C120
+
+// [0x00555A10] sub_00555A10 (157 bytes)
+namespace lift_00555A10 {
+// Known callee 0x00553FF0: Unknown::destroyStringAt54AndMembers (Destroys std::string at this+0x54, then calls ext_00663060 to destroy the remaining string members.)
+extern void ext_00553FF0(void* self);
+// Known callee 0x00554040: sub_00554040 (202 bytes). Thiscall: ECX = dst element, one stack arg = src element.
+extern void ext_00554040(void* self, void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// Called with two zero args (cdecl) to rethrow the active exception.
+extern void ext_006A6DD2(void* a, void* b);
+
+// @name copyElementsWithRollback_00555A10
+// @summary Walks [srcBegin, srcEnd) in 0xA0-byte steps, calling ext_00554040(dst, src) for each pair (skipped when dst is null); if a call throws, destroys the already-built dst elements via ext_00553FF0 and rethrows. Returns the dst position after the last element.
+void* fn_00555A10(void* srcBegin, void* srcEnd, void* dstBegin) {
+    constexpr std::size_t kElemSize = 0xA0;
+
+    char* src = static_cast<char*>(srcBegin);
+    char* const srcLast = static_cast<char*>(srcEnd);
+    char* dst = static_cast<char*>(dstBegin);
+    char* const dstFirst = dst;
+
+    try {
+        while (src != srcLast) {
+            if (dst != nullptr) {
+                ext_00554040(dst, src);
+            }
+            dst += kElemSize;
+            src += kElemSize;
+        }
+    } catch (...) {
+        // Unwind: destroy every element that was fully built before the failure.
+        for (char* p = dstFirst; p != dst; p += kElemSize) {
+            ext_00553FF0(p);
+        }
+        ext_006A6DD2(nullptr, nullptr);  // rethrow; does not return
+        return nullptr;
+    }
+
+    return dst;
+}
+} // namespace lift_00555A10
