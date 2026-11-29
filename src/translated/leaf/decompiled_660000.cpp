@@ -5117,3 +5117,26 @@ void fn_00667C70(void* self, uint32_t* ret, uint32_t firstC, uint32_t firstN, ui
     ret[1] = first[1];
 }
 } // namespace lift_00667C70
+
+// [0x00666D80] sub_00666D80 (95 bytes)
+namespace lift_00666D80 {
+// Known callee 0x00662610: sub_00662610 (51B). Called as cdecl(dst, src) to construct the global at 0xB59484 from the string at 0xA9FBB8.
+extern void ext_00662610(void* dst, const void* src);
+// Known callee 0x006A6C87: sub_006A6C87 (18B). Registers the destructor 0x00921640 for exit-time teardown (atexit-style).
+extern void ext_006A6C87(const void* fn);
+extern int mem_00B594A0;
+extern int mem_00B59484;
+
+// @name initOnceAndGetStatic_00666D80
+// @summary One-time guarded init of the global object at 0xB59484 (construct from 0xA9FBB8, register its exit destructor), then returns its address.
+void* fn_00666D80() {
+    // Guard: bit 0 of mem_00B594A0 marks the one-time init as done.
+    if ((mem_00B594A0 & 1) == 0) {
+        mem_00B594A0 |= 1;
+        ext_00662610(reinterpret_cast<void*>(&mem_00B59484),
+                     reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A9FBB8u)));
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00921640u)));
+    }
+    return reinterpret_cast<void*>(&mem_00B59484);
+}
+} // namespace lift_00666D80
