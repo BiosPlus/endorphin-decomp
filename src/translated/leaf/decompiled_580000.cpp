@@ -3163,3 +3163,72 @@ void* fn_00588D10(void* a1) {
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00588D10
+
+// [0x00589790] sub_00589790 (244 bytes)
+namespace lift_00589790 {
+// Callees and imports referenced by the original disassembly.
+// Argument lists follow the pushes in the original code (self in the first parameter).
+extern void ext_0066AD10(void* out_str, uint32_t flag);
+extern int32_t ext_00584C30(int32_t a1);
+extern void* __stdcall ext_006798D0(int32_t a, void* b);
+extern void ext_006790C0(void* self);
+extern void* ext_00589130();
+// Three stack args plus this: name, a pointer to a static-string slot, throwOnDup.
+extern bool ext_005886F0(void* self, const void* name, const void* scratch, bool throwOnDup);
+// Same shape as ext_005886F0: name, a scratch string, throwOnDup.
+extern bool ext_0043A910(void* self, const void* name, const void* scratch, bool throwOnDup);
+extern int mem_00924FEC;  // IAT slot: std::string::empty
+extern int mem_00924FDC;  // IAT slot: std::string::operator=(const std::string&)
+extern int mem_00924FF4;  // IAT slot: std::string::~string
+
+namespace {
+using EmptyFn  = bool (*)(void* self);
+using AssignFn = void (*)(void* self, const void* rhs);
+using DtorFn   = void (*)(void* self);
+
+inline EmptyFn strEmpty() {
+    return reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FEC)));
+}
+inline AssignFn strAssign() {
+    return reinterpret_cast<AssignFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+}
+inline DtorFn strDtor() {
+    return reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+}
+} // namespace
+
+// @name RegisterTypeNameInSingletonVectors
+// @summary Builds a name string via forwardMakeBoolString, optionally derives a type-name string when the flag at +0x64 is set, then inserts the name into both sorted vectors of the singleton at 0x00B3EBA4 (+0x04 and +0x14); the first insert throws on duplicates.
+void fn_00589790() {
+    // Local frame of the original function (0x70 bytes covers the highest slot used).
+    // Layout: +0x00 string s0, +0x1c string s1, +0x48 string g, +0x64 flag / static-string slot.
+    // Zero-initialised here; the original leaves +0x48 and +0x64 unset before reading them.
+    // The MSVC exception-frame link (fs:[0]) and guard bytes are not modelled.
+    alignas(8) uint8_t frame[0x70] = {};
+
+    ext_0066AD10(frame + 0x00, 0x00A3065Cu);
+
+    // if (g.empty()) g = s0;
+    if (strEmpty()(frame + 0x48)) {
+        strAssign()(frame + 0x48, frame + 0x00);
+    }
+
+    // if (flag) { s1 = ...; obj = fn_006798D0(a, s0); fn_006790C0(obj); s1.~string(); }
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        int32_t a = ext_00584C30(static_cast<int32_t>(reinterpret_cast<uintptr_t>(frame + 0x1c)));
+        void* obj = ext_006798D0(a, frame + 0x00);
+        ext_006790C0(obj);
+        strDtor()(frame + 0x1c);
+    }
+
+    // Singleton at 0x00B3EBA4: insert the name into its two sorted vectors.
+    uint8_t* inst = static_cast<uint8_t*>(ext_00589130());
+    lift_field<uint32_t>(frame, 0x64) = 0x00585CF0u;  // static string the exception path uses
+    ext_005886F0(inst + 0x04, frame + 0x48, frame + 0x64, true);
+    ext_0043A910(inst + 0x14, frame + 0x48, frame + 0x00, true);
+
+    // Destroy the two local strings (s0 first, then g).
+    strDtor()(frame + 0x00);
+    strDtor()(frame + 0x48);
+}
+} // namespace lift_00589790
