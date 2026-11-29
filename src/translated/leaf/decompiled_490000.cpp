@@ -40,6 +40,7 @@ void __thiscall fn_00495A20(uint8_t* self) {
 } // namespace lift_00495A20
 #include <cstdint>
 #include <cstdlib>
+#include <stdexcept>
 
 // [0x004940D0] sub_004940D0 (8 bytes)
 namespace lift_004940D0 {
@@ -3228,3 +3229,175 @@ void fn_0049A880(void* self, const char* a1) {
     ext_00475960(vec, &name, &mem_00ADD184, true);
 }
 } // namespace lift_0049A880
+
+// [0x00492D00] sub_00492D00 (508 bytes)
+namespace lift_00492D00 {
+// Known callee 0x00492C60: AllocRecordFromParts (Allocates a 0x24-byte record, stores three dwords, copies five dwords from src into the record, and stores a flag byte followed by a zero byte. Returns the record, or nullptr if allocation fails.)
+extern void* __stdcall ext_00492C60(void* a1, void* a2, void* a3, const DWORD* src, BYTE flag);
+// Known callee 0x00492A80 (sub_00492A80): rotate-left about node, `this` in ecx.
+extern void __thiscall ext_00492A80(void* self, void* node);
+// Known callee 0x00492AD0 (sub_00492AD0): rotate-right about node, `this` in ecx.
+extern void __thiscall ext_00492AD0(void* self, void* node);
+
+// Original MSVC import slots / rdata used by the throw path (std::string + exception ctors).
+// Replaced by std::length_error below; referenced only so the metadata matches the asm.
+extern int mem_0088F4C2;
+extern int mem_0092C530;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_00928ECC;
+extern int mem_00928ED8;
+extern int mem_009CDF20;
+
+// @name _Tree::InsertAtHint
+// @class _Tree
+// @summary Inserts a red-black node (value copied from src) next to hint in a std::map/set-style tree, rebalances, and writes {tree, node} to out.
+// @field _Tree +0x04 void* _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _TreeNode +0x00 void* _Left
+// @field _TreeNode +0x04 void* _Parent
+// @field _TreeNode +0x08 void* _Right
+// @field _TreeNode +0x20 uint8_t _Color
+// @field _TreeNode +0x21 uint8_t _Isnil
+
+namespace {
+
+// Pointers are 32-bit slots in the original (x86) layout.
+inline void* PtrAt(void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+inline void SetPtrAt(void* base, ptrdiff_t off, void* v) {
+    lift_field<uint32_t>(base, off) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v));
+}
+
+inline uint8_t ColorOf(void* node) {
+    return lift_field<uint8_t>(node, 0x20);
+}
+
+inline void SetColor(void* node, uint8_t c) {
+    lift_field<uint8_t>(node, 0x20) = c;
+}
+
+inline uint8_t IsNilOf(void* node) {
+    return lift_field<uint8_t>(node, 0x21);
+}
+
+constexpr ptrdiff_t kHeadOff = 0x4;   // _Tree::_Myhead
+constexpr ptrdiff_t kSizeOff = 0x8;   // _Tree::_Mysize
+constexpr ptrdiff_t kLeft    = 0x0;   // _TreeNode::_Left
+constexpr ptrdiff_t kParent  = 0x4;   // _TreeNode::_Parent
+constexpr ptrdiff_t kRight   = 0x8;   // _TreeNode::_Right
+
+} // namespace
+
+void* fn_00492D00(void* self, void* out, BYTE left, void* hint, const DWORD* src) {
+    if (lift_field<uint32_t>(self, kSizeOff) >= 0x0CCCCCCBu) {
+        (void)&mem_0088F4C2;
+        (void)&mem_0092C530;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_00928ECC;
+        (void)&mem_00928ED8;
+        (void)&mem_009CDF20;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* head = PtrAt(self, kHeadOff);
+    void* n = ext_00492C60(head, hint, head, src, 0);
+    lift_field<uint32_t>(self, kSizeOff) += 1;
+
+    head = PtrAt(self, kHeadOff);
+    if (hint == head) {
+        SetPtrAt(head, kParent, n);
+        SetPtrAt(head, kLeft, n);
+        SetPtrAt(PtrAt(self, kHeadOff), kRight, n);
+    } else if (left != 0) {
+        SetPtrAt(hint, kLeft, n);
+        if (PtrAt(head, kLeft) == hint) {
+            SetPtrAt(head, kLeft, n);
+        }
+    } else {
+        SetPtrAt(hint, kRight, n);
+        if (PtrAt(head, kRight) == hint) {
+            SetPtrAt(head, kRight, n);
+        }
+    }
+
+    // Red-black fixup: loop while the parent of z is red.
+    void* z = n;
+    while (ColorOf(PtrAt(z, kParent)) == 0) {
+        void* P = PtrAt(z, kParent);
+        void* G = PtrAt(P, kParent);
+
+        if (P == PtrAt(G, kLeft)) {
+            void* U = PtrAt(G, kRight);
+            if (ColorOf(U) != 0) {
+                if (z == PtrAt(P, kRight)) {
+                    z = P;
+                    ext_00492A80(self, z);
+                }
+                void* Pp = PtrAt(z, kParent);
+                SetColor(Pp, 1);
+                void* GG = PtrAt(Pp, kParent);
+                SetColor(GG, 0);
+                ext_00492AD0(self, GG);
+            } else {
+                SetColor(P, 1);
+                SetColor(U, 1);
+                void* G2 = PtrAt(PtrAt(z, kParent), kParent);
+                SetColor(G2, 0);
+                z = G2;
+            }
+        } else {
+            void* U = PtrAt(G, kLeft);
+            if (ColorOf(U) != 0) {
+                if (z == PtrAt(P, kLeft)) {
+                    z = P;
+                    ext_00492AD0(self, z);
+                }
+                void* Pp = PtrAt(z, kParent);
+                SetColor(Pp, 1);
+                void* GG = PtrAt(Pp, kParent);
+                SetColor(GG, 0);
+
+                // Inline rotate-left about GG.
+                void* X = PtrAt(GG, kRight);
+                SetPtrAt(GG, kRight, PtrAt(X, kLeft));
+                void* XL = PtrAt(X, kLeft);
+                if (IsNilOf(XL) == 0) {
+                    SetPtrAt(XL, kParent, GG);
+                }
+                SetPtrAt(X, kParent, PtrAt(GG, kParent));
+                if (PtrAt(PtrAt(self, kHeadOff), kParent) == GG) {
+                    SetPtrAt(PtrAt(self, kHeadOff), kParent, X);
+                } else {
+                    void* Gp = PtrAt(GG, kParent);
+                    if (PtrAt(Gp, kLeft) == GG) {
+                        SetPtrAt(Gp, kLeft, X);
+                    } else {
+                        SetPtrAt(Gp, kRight, X);
+                    }
+                }
+                SetPtrAt(X, kLeft, GG);
+                SetPtrAt(GG, kParent, X);
+            } else {
+                SetColor(P, 1);
+                SetColor(U, 1);
+                void* G2 = PtrAt(PtrAt(z, kParent), kParent);
+                SetColor(G2, 0);
+                z = G2;
+            }
+        }
+    }
+
+    // Root is black.
+    SetColor(PtrAt(PtrAt(self, kHeadOff), kParent), 1);
+
+    SetPtrAt(out, 0x0, self);
+    SetPtrAt(out, 0x4, n);
+    return out;
+}
+} // namespace lift_00492D00
