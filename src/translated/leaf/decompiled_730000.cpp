@@ -358,3 +358,96 @@ extern BOOL __fastcall fn_00731C60(void* self, int edx_unused, void* arg) {
 }
 } // namespace lift_00731BE0
 } // namespace lift_00731C60
+
+// [0x007391F0] sub_007391F0 (496 bytes)
+namespace lift_007391F0 {
+// Allocator thunk (thunk_MFC80_ord_762, IAT jump to MFC80 operator new). Cdecl, one size argument, returns the block.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+// Unlifted callee 0x00726AE0 (96B): returns a 32-bit value.
+extern uint32_t ext_00726AE0(void* self);
+// Unlifted callee 0x00726860 (112B): returns bool.
+extern bool ext_00726860(void* self);
+// Known callee 0x00726B40: sub_00726B40 (Auto-lifted identical-shape clone of 0x00726AA0 (selectKeyAndFetchOrDefault).)
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x00726AA0: selectKeyAndFetchOrDefault (If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.)
+extern uint32_t ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+// Unlifted callee 0x00726900 (64B): returns a signed count.
+extern int32_t ext_00726900(void* self);
+// Unlifted callee 0x007268D0 (48B): void.
+extern void ext_007268D0(void* self);
+// Known callee 0x00743480: fn_00743480 (Compares the string argument against four constant strings (0xaadfe0, 0xaae0d4, 0xaadfd4, 0xaadfcc) in order and returns 1, 2, 3 for the first three matches; the fourth yields 4 on match, else 0.)
+extern int fn_00743480(const char* arg);
+// Known callee 0x007435A0: matchStringOption (Returns 1 if input equals mem_00AAE5C0, 2 if it equals mem_00AAE5B0, else 0.)
+extern int ext_007435A0(const char* str);
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Unlifted callee 0x00726840 (32B): void.
+extern void ext_00726840(void* self);
+
+// @name Unknown::buildOptionRecords_007391F0
+// @class Unknown
+// @summary Repeatedly allocates a 0x38-byte option record, fills two clamped arrays and two string-match codes from the subobject at self+0xAC+4, and appends each record to the container argument while selection key 0xAADBC8 succeeds.
+// @field Unknown +0xAC void* field_0xAC
+bool __thiscall fn_007391F0(void* self, void* container) {
+    // The receiver for every subobject call is *(self+0xAC) + 4; it is reloaded each time, as the original does.
+    auto recv = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (!ext_00726770(recv(), 0x00AADBC8u)) {
+        return true;
+    }
+
+    do {
+        // MFC operator new throws on failure, so the returned block is always valid.
+        uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x38));
+
+        lift_field<uint32_t>(obj, 0x00) = 0;
+        lift_field<uint32_t>(obj, 0x04) = 0;
+
+        uint8_t* arrA = obj + 0x08;
+        ext_006D2130(arrA, 0x10, 4);
+        lift_field<void*>(arrA, 0x14) = arrA + 0x10;
+
+        uint8_t* arrB = obj + 0x20;
+        ext_006D2130(arrB, 0x10, 4);
+        lift_field<void*>(arrB, 0x14) = arrB + 0x10;
+
+        ext_00726AE0(recv());
+
+        if (ext_00726860(recv())) {
+            ext_00726B40(recv(), 0x00AACD0Cu, 0);
+
+            uint32_t first = ext_00726AA0(recv(), 0x00AADC2Cu, 0x00B5D2C0u);
+            uint32_t second = ext_00726AA0(recv(), 0x00AADC10u, 0x00B5D2C0u);
+
+            lift_field<int32_t>(obj, 0x00) = fn_00743480(
+                reinterpret_cast<const char*>(static_cast<uintptr_t>(first)));
+            lift_field<int32_t>(obj, 0x04) = ext_007435A0(
+                reinterpret_cast<const char*>(static_cast<uintptr_t>(second)));
+
+            if (ext_00726770(recv(), 0x00AADC04u)) {
+                int32_t count = ext_00726900(recv());
+                if (count > 0) {
+                    for (int32_t n = count; n > 0; --n) {
+                        uint32_t elem = ext_00726AE0(recv());
+                        ext_006D2170(arrB, lift_field<int32_t>(arrB, 0x00), &elem);
+                    }
+                }
+                ext_00726840(recv());
+            }
+            ext_007268D0(recv());
+        }
+        ext_00726840(recv());
+
+        void* objRef = obj;
+        ext_006D2170(container, lift_field<int32_t>(container, 0x00), &objRef);
+    } while (ext_00726770(recv(), 0x00AADBC8u));
+
+    return true;
+}
+} // namespace lift_007391F0
