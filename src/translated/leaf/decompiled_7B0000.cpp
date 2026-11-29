@@ -2857,3 +2857,35 @@ void fn_007B2E50(void* list, void* node) {
     }
 }
 } // namespace lift_007B2E50
+
+// [0x007BC360] sub_007BC360 (159 bytes)
+namespace lift_007BC360 {
+// Known callee 0x00872828: thunk_MSVCR80__ftol (IAT jump thunk forwarding to MSVCR80!_ftol.)
+extern void ext_00872828();
+extern const double mem_00999B50;
+extern const double mem_00999B60;
+extern const double mem_00993828;
+
+// @name Unknown::packBytePairsToWords_007BC360
+// @class Unknown
+// @summary For each uint32 in a source array: writes (src>>16) as u16, then two u16 values from the low two bytes, each ((b+0.5)/410)*32768 truncated toward zero.
+// @field Unknown +0x0c uint32_t* srcData
+void fn_007BC360(void* self, uint16_t* out, int32_t count) {
+    // (ext_00872828 is MSVCR80!_ftol: float->int64 truncation; replaced by C cast.)
+    auto* const src = *reinterpret_cast<uint32_t* const*>(static_cast<char*>(self) + 0x0c);
+    const double k = mem_00999B50;   // 1/410
+    const double scale = mem_00999B60; // 32768
+    const double half = mem_00993828; // 0.5
+
+    for (int32_t i = 0; i < count; ++i) {
+        const uint32_t v = src[i];
+        *out++ = static_cast<uint16_t>(v >> 16);
+        const uint32_t b0 = v & 0xFFu;
+        const uint32_t b1 = (v >> 8) & 0xFFu;
+        const double t1 = (static_cast<double>(b1) + half) * k * scale;
+        const double t0 = (static_cast<double>(b0) + half) * k * scale;
+        *out++ = static_cast<uint16_t>(static_cast<int64_t>(t1));
+        *out++ = static_cast<uint16_t>(static_cast<int64_t>(t0));
+    }
+}
+} // namespace lift_007BC360

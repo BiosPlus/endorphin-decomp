@@ -647,6 +647,7 @@ struct Unknown_Fields {
     // +0xC   float                    self_3  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 size  (evidence: 0x005E0060) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              sourceString  (evidence: 0x004327F0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t*                srcData  (evidence: 0x007BC360) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 srcField4  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0c (embedded std::string)  (evidence: 0x00685890) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t node_pool_base (pointer to 8-byte node storage)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0xC
