@@ -93,3 +93,20 @@ void __stdcall fn_006ACF60(char* self, uint32_t value)
     fn(self, value);
 }
 } // namespace lift_006ACF60
+
+// [0x006AECA0] GWCCategoryItem::vfunc_5 (32 bytes)
+namespace lift_006AECA0 {
+// Known callee 0x006A7B90: sub_006A7B90 (7 bytes), takes the object pointer in ecx.
+extern void ext_006A7B90(void* self);
+// Known callee 0x006ACDF0: GWCHotLinkItem::vfunc_5 (41 bytes), __thiscall with two stack arguments.
+extern void ext_006ACDF0(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name GWCCategoryItem::vfunc_5
+// @class GWCCategoryItem
+// @summary Calls sub_006A7B90 on the object stored at field_0x14, then forwards the two argument words to GWCHotLinkItem::vfunc_5 on this.
+// @field GWCCategoryItem +0x14 void* field_0x14
+void fn_006AECA0(void* self, uint32_t arg1, uint32_t arg2) {
+    ext_006A7B90(lift_field<void*>(self, 0x14));
+    ext_006ACDF0(self, arg1, arg2);
+}
+} // namespace lift_006AECA0
