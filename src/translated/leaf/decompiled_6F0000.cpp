@@ -3919,3 +3919,31 @@ void* __thiscall fn_006FCE70(void* self, const void* src) {
     return self;
 }
 } // namespace lift_006FCE70
+
+// [0x006FE570]
+namespace lift_006FE570 {
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern const char* (*mem_00925278)(const char*, int);
+extern const char mem_00B5D2C0[];
+
+// @name getFileExtension
+// @summary Extracts the file extension (without leading dot) from a path into out_str, or empty string if none.
+extern void* fn_006FE570(void* out_str, const char* path) {
+    char buf[1024];
+    std::strcpy(buf, path);
+
+    const char* dot = mem_00925278(buf, '.');
+    const char* ext = mem_00B5D2C0;
+    if (dot != nullptr) {
+        const char* fwd_slash = mem_00925278(buf, '/');
+        const char* back_slash = mem_00925278(buf, '\\');
+        if ((fwd_slash == nullptr || fwd_slash < dot) &&
+            (back_slash == nullptr || back_slash < dot)) {
+            ext = dot + 1;
+        }
+    }
+
+    ext_006B9D80(out_str, ext);
+    return out_str;
+}
+} // namespace lift_006FE570
