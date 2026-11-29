@@ -2697,3 +2697,47 @@ void fn_005DE570(void* self, const char* a1) {
     reinterpret_cast<StrDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)))(tmp);
 }
 } // namespace lift_005DE570
+
+// [0x005DE830] sub_005DE830 (165 bytes)
+namespace lift_005DE830 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD mem_00B45B0C; // guard word for the static init (bit 0)
+extern DWORD mem_00B45B08; // static object (first DWORD becomes its vtable 0x967694)
+extern DWORD mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
+extern DWORD mem_00924FF4; // std::string dtor thunk (IAT slot)
+
+using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
+using std_string_dtor_fn = void (__thiscall*)(void*);
+
+// @name Unknown::InsertNameIntoSortedVector_005DE830
+// @class Unknown
+// @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by *this, using the static object at mem_00B45B08 as the second argument; the static object is lazily initialised on first use.
+// @field Unknown +0x00 DWORD field_0x00
+void fn_005DE830(void* self, const char* name) {
+    // One-time init of the static object at mem_00B45B08, guarded by bit 0 of mem_00B45B0C.
+    // The original SEH frame (fs:[0] push/restore and try-state bookkeeping) is dropped as non-portable.
+    if ((mem_00B45B0C & 1u) == 0) {
+        mem_00B45B0C |= 1u;
+        // The stack argument the original pushed here is overwritten by the vtable store below.
+        ext_0067A670(&mem_00B45B08, 0);
+        mem_00B45B08 = 0x967694u;
+    }
+
+    // Temporary std::string built from the caller-supplied C string (MSVC layout, 0x20 bytes is enough).
+    alignas(8) uint8_t str_buf[0x20];
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_buf, name);
+
+    // Slot holding the address of the static object; its address is passed as a2.
+    DWORD static_slot = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B45B08));
+
+    // ECX for the thiscall is the first dword of *this.
+    DWORD self_ecx = lift_field<DWORD>(self, 0);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)),
+                 str_buf, &static_slot, true);
+
+    reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
+}
+} // namespace lift_005DE830
