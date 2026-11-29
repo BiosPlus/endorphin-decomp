@@ -1617,3 +1617,99 @@ void* fn_005DF210() {
     return static_cast<void*>(&mem_00B45B58);
 }
 } // namespace lift_005DF210
+
+// [0x005DF840] sub_005DF840 (203 bytes)
+namespace lift_005DF840 {
+// Known callee 0x00419F50: sub_00419F50 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
+extern void ext_00419F50(void* self);
+// Known callee 0x005DF270: Tree_eraseSubtree (Recursively erases and frees all non-nil nodes in a red-black tree subtree)
+extern void ext_005DF270(void* self, uint32_t node);
+// Known callee 0x005DF300: _Tree::erase (Red-black tree erase(iterator): unlinks node, rebalances, frees it, decrements size, returns successor iterator.)
+extern void ext_005DF300(void* self, void* edx, uint32_t* ret, uint32_t cont, uint32_t where);
+// MSVCR80!_invalid_parameter_noinfo, called through its IAT slot.
+extern uintptr_t mem_00925134;
+
+static inline uint32_t lift_005DF840_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline uint32_t& lift_005DF840_w32(uint32_t base, ptrdiff_t off) {
+    return lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(base)), off);
+}
+
+static inline void lift_005DF840_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+// @name Tree::eraseRange
+// @class Tree
+// @summary Range erase(first, last): clears the whole tree when [first,last) spans it, otherwise erases node by node from first up to last
+// @field Tree +0x04 uint32_t head
+// @field Tree +0x08 uint32_t size
+// @field TreeNode +0x00 uint32_t left
+// @field TreeNode +0x04 uint32_t parent
+// @field TreeNode +0x08 uint32_t right
+// @field TreeIter +0x00 uint32_t cont
+// @field TreeIter +0x04 uint32_t node
+extern void __thiscall fn_005DF840(void* self, uint32_t* ret, uint32_t cont1, uint32_t node1,
+                                       uint32_t cont2, uint32_t node2) {
+    const uint32_t esi = lift_005DF840_addr(self);
+
+    // first/last iterators live in the caller-pushed argument slots; the
+    // increment helper updates `first` in place.
+    uint32_t first[2] = {cont1, node1};
+    uint32_t last[2] = {cont2, node2};
+
+    // first.cont must be non-null and equal to this.
+    if (first[0] == 0 || first[0] != esi) {
+        lift_005DF840_invalid_parameter();
+    }
+
+    uint32_t ebp = lift_005DF840_w32(lift_005DF840_w32(esi, 4), 0);  // leftmost node
+
+    if (first[1] == ebp) {
+        // Candidate for full clear: check last.cont, then last.node == head.
+        if (last[0] == 0 || last[0] != esi) {
+            lift_005DF840_invalid_parameter();
+        }
+        uint32_t head = lift_005DF840_w32(esi, 4);
+        if (last[1] == head) {
+            // Clear: erase every node under root, then reset head to empty.
+            ext_005DF270(self, lift_005DF840_w32(head, 4));
+            head = lift_005DF840_w32(esi, 4);
+            lift_005DF840_w32(head, 4) = head;   // root = head (empty)
+            lift_005DF840_w32(esi, 8) = 0;       // size = 0
+            head = lift_005DF840_w32(esi, 4);
+            lift_005DF840_w32(head, 0) = head;   // leftmost = head
+            head = lift_005DF840_w32(esi, 4);
+            lift_005DF840_w32(head, 8) = head;   // rightmost = head
+            head = lift_005DF840_w32(esi, 4);
+            ret[0] = esi;
+            ret[1] = lift_005DF840_w32(head, 0);
+            return;
+        }
+    }
+
+    // General case: walk from first to last, erasing each node.
+    for (;;) {
+        if (first[0] == 0 || first[0] != last[0]) {
+            lift_005DF840_invalid_parameter();
+        }
+        if (first[1] == last[1]) {
+            break;
+        }
+
+        const uint32_t cur_cont = first[0];
+        const uint32_t cur_node = first[1];
+
+        // Advance first past the node about to be erased.
+        ext_00419F50(first);
+
+        uint32_t tmp[2] = {0, 0};
+        ext_005DF300(self, nullptr, tmp, cur_cont, cur_node);
+    }
+
+    ret[0] = first[0];
+    ret[1] = first[1];
+}
+} // namespace lift_005DF840
