@@ -2264,3 +2264,37 @@ void fn_005DDE90(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005DDE90
+
+// [0x005DDF40] sub_005DDF40 (165 bytes)
+namespace lift_005DDF40 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45AA4;
+extern int mem_00B45AA0;
+// MSVCP80 std::string ctor/dtor IAT slots used by the original asm; the portable
+// std::string below replaces them. Referenced here only so the global set matches the asm.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005DDF40
+// @class Unknown
+// @summary Function-local static-init guard, then inserts a std::string copy of name into the sorted vector held in self's first dword (throws on duplicate).
+// @field Unknown +0x00 void* sortedVector
+void fn_005DDF40(void* self, const char* name) {
+    // Function-local static: guard bit 0 of mem_00B45AA4, object at mem_00B45AA0.
+    if ((mem_00B45AA4 & 1) == 0) {
+        mem_00B45AA4 |= 1;
+        ext_0067A670(&mem_00B45AA0);
+        // Store the object's vtable pointer (first dword).
+        lift_field<DWORD>(&mem_00B45AA0, 0) = 0x009660A4u;
+    }
+
+    (void)&mem_00924FE4;  // std::string ctor IAT slot (replaced by std::string)
+    (void)&mem_00924FF4;  // std::string dtor IAT slot (replaced by RAII)
+    std::string key(name);
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, &key, &mem_00B45AA0, true);
+}
+} // namespace lift_005DDF40
