@@ -3435,3 +3435,57 @@ void __thiscall fn_005CDB90(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(str);
 }
 } // namespace lift_005CDB90
+
+// [0x005C17B0] sub_005C17B0 (165 bytes)
+namespace lift_005C17B0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// MSVCP80 import slots (RDATA): std::basic_string<char>::basic_string(const char*) and ::~basic_string().
+// Used through their slot values as function pointers, as in the other lifted callers.
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+
+namespace {
+// Absolute-address view of the image globals at 0x00B43D44 (static object) and 0x00B43D48 (its init guard).
+inline void* image_addr(uint32_t va) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(va));
+}
+} // namespace
+
+// @name Unknown::insertCStrWithStaticKeyIntoVector_005C17B0
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B43D44 (guard bit 0 at 0x00B43D48, vtable 0x009620F4), builds a temporary std::string from the argument, inserts it into the vector at this->[0] via sub_00475960 with the static object as the key slot and flag 1, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C17B0(void* self, const char* arg) {
+    using StringCtor = void(__thiscall*)(void*, const char*);
+    using StringDtor = void(__thiscall*)(void*);
+    using StaticInit = uint32_t(__thiscall*)(void*, uint32_t);
+    using Insert = bool(__thiscall*)(void*, const void*, const void*, bool);
+
+    // One-time initialization of the static object guarded by bit 0 of 0x00B43D48.
+    uint8_t* const guard = static_cast<uint8_t*>(image_addr(0x00B43D48));
+    void* const staticObj = image_addr(0x00B43D44);
+    if ((*guard & 1u) == 0) {
+        *guard |= 1u;
+        // Original passed no value; the stored value is overwritten by the vtable store below,
+        // so only the callee's side effects on the object matter here.
+        reinterpret_cast<StaticInit>(&ext_0067A670)(staticObj, 0u);
+        *static_cast<uint32_t*>(staticObj) = 0x009620F4u;
+    }
+
+    // Temporary MSVC std::string (0x1C bytes) in the local frame, built from the argument.
+    alignas(8) unsigned char str[0x1C];
+    reinterpret_cast<StringCtor>(mem_00924FE4)(str, arg);
+
+    // Key slot: pointer to the static object, passed by address as the second argument.
+    void* keySlot = staticObj;
+
+    // Receiver is the first dword of self (original: mov ecx, [esi]).
+    void* const receiver = lift_field<void*>(self, 0);
+    reinterpret_cast<Insert>(&ext_00475960)(receiver, str, &keySlot, true);
+
+    reinterpret_cast<StringDtor>(mem_00924FF4)(str);
+}
+} // namespace lift_005C17B0
