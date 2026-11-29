@@ -3923,3 +3923,69 @@ extern void* __fastcall fn_005F1530(void* self, int edx_unused, void* a1) {
     return self;
 }
 } // namespace lift_005F1530
+
+// [0x005F1E70] sub_005F1E70 (335 bytes)
+namespace lift_005F1E70 {
+// Callees (lifted or unlifted).
+extern void* fn_00403560(void* self, const void* src);
+extern void* ext_004CA3E0(void* self);
+extern void* __thiscall ext_005EF640(void* self);
+extern void* __thiscall ext_005F1580(void* self, void* typed);
+extern void* ext_006A5C62(std::size_t size);                    // MFC80 ord_762 (operator new)
+extern void* ext_006A6DD2(void* obj, const void* throwInfo);    // MSVCR80 _CxxThrowException
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType,
+                              const void* targetType, int isReference); // MSVCR80 __RTDynamicCast
+
+// Data / IAT slots.
+extern const char mem_00A2FBBC;   // type_info (source type)
+extern const char mem_00A85488;   // type_info (target type)
+extern const char mem_009D47A4;   // _ThrowInfo for exception object
+extern const char mem_0092F9D4;   // string literal (message prefix)
+extern uintptr_t  mem_00924FE4;   // MSVCP80 basic_string::basic_string(const char*)
+extern uintptr_t  mem_00924FD0;   // MSVCP80 std::operator+(const string&, const string&)
+
+using StrCtorFn   = void* (__thiscall*)(void* self, const char* s);
+using StrConcatFn = void* (__cdecl*)(void* sret, const void* lhs, const void* rhs);
+
+// @name ConstructFromTypedArg
+// @class <none>
+// @summary Dynamic-casts arg to the target type; on success constructs a 0x2F8-byte object
+//          from it, on failure throws an exception carrying a type-name message. A null arg
+//          constructs a 0x2F8-byte object with no cast.
+void* fn_005F1E70(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x2F8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005EF640(obj);
+    }
+
+    void* typed = ext_006A6E9E(arg, 0, &mem_00A2FBBC, &mem_00A85488, 0);
+    if (typed != nullptr) {
+        void* obj = ext_006A5C62(0x2F8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005F1580(obj, typed);
+    }
+
+    // Cast failed: build "<prefix><type name>" and throw it.
+    alignas(8) unsigned char typeName[0x18];
+    alignas(8) unsigned char prefix[0x18];
+    alignas(8) unsigned char message[0x18];
+    alignas(8) unsigned char exc[0x28];
+
+    ext_004CA3E0(typeName);
+
+    auto ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    ctor(prefix, &mem_0092F9D4);
+
+    auto concat = reinterpret_cast<StrConcatFn>(mem_00924FD0);
+    concat(message, prefix, typeName);
+
+    fn_00403560(exc, message);
+    ext_006A6DD2(exc, &mem_009D47A4);
+    return nullptr;  // not reached: _CxxThrowException does not return
+}
+} // namespace lift_005F1E70
