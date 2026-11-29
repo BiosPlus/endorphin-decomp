@@ -2942,3 +2942,52 @@ void fn_0063F750(void* self) {
     ext_0063F3B0(self);          // base destructor (PtrVectorOwner)
 }
 } // namespace lift_0063F750
+
+// [0x0063DA00] sub_0063DA00 (163 bytes)
+namespace lift_0063DA00 {
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (read as a function pointer).
+extern void* mem_00925134;
+
+using Vec3Getter = float* (*)(void* self);
+
+// Virtual call through vtable slot +0x38 (index 14), returning a pointer to a vec3.
+static inline float* call_vec3_getter(void* obj) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Vec3Getter>(vtbl[14])(obj);
+}
+
+// @name Sensors::SensorAbsoluteDifference::computeDifference
+// @class Sensors::SensorAbsoluteDifference
+// @summary Stores (child[0] vec3 - child[1] vec3) into self+0x3c..0x44; calls invalid_parameter if fewer than 2 children.
+// @field Sensors::SensorAbsoluteDifference +0x2c void* field_0x2c
+// @field Sensors::SensorAbsoluteDifference +0x30 void* field_0x30
+// @field Sensors::SensorAbsoluteDifference +0x3c float diff_x
+// @field Sensors::SensorAbsoluteDifference +0x40 float diff_y
+// @field Sensors::SensorAbsoluteDifference +0x44 float diff_z
+void fn_0063DA00(void* self) {
+    // Original code treats this as a no-return CRT call on the failing path.
+    auto invalid_param = [] { reinterpret_cast<void (*)()>(mem_00925134)(); };
+
+    void** begin = static_cast<void**>(lift_field<void*>(self, 0x2c));
+    if (begin == nullptr) {
+        invalid_param();
+        return;
+    }
+    void** end = static_cast<void**>(lift_field<void*>(self, 0x30));
+    ptrdiff_t count = end - begin;  // element count (sizeof(void*) units)
+    if (count >= 0 && count <= 1) {
+        invalid_param();
+        return;
+    }
+
+    void* child1 = begin[1];
+    void* child0 = begin[0];
+
+    float* q = call_vec3_getter(child1);
+    float* p = call_vec3_getter(child0);
+
+    lift_field<float>(self, 0x3c) = p[0] - q[0];
+    lift_field<float>(self, 0x40) = p[1] - q[1];
+    lift_field<float>(self, 0x44) = p[2] - q[2];
+}
+} // namespace lift_0063DA00
