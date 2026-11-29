@@ -830,3 +830,143 @@ void fn_004F4260(void* self, void* arg) {
     ext_005B1870(geom);
 }
 } // namespace lift_004F4260
+
+// [0x004F3020]
+namespace lift_004F3020 {
+// @name VMCSModes::EditMode::vfunc_118
+// @class VMCSModes::EditMode
+// @summary Refreshes the edit mode view/selection state while holding a re-entrancy/stop-request guard on the context object.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_009542B8;
+
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern void ext_00485A10(void* self);
+extern void ext_00530290(void* self, uint32_t arg0);
+extern void ext_0046F930(void* self);
+
+void fn_004F3020(void* self) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* f08 = lift_field<void*>(self, 0x08);
+    void* ctx = lift_field<void*>(f08, 0x14);
+    void* obj30 = lift_field<void*>(ctx, 0x30);
+
+    uint32_t sel_idx = mem_009542B8;
+    void* edi = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj30, 0x00) + 0xB4))(obj30);
+    if (edi != nullptr) {
+        sel_idx = lift_field<uint32_t>(edi, 0x38);
+    }
+
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, 0x00) + 0xD4))(self);
+
+    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* obj38 = lift_field<void*>(f08_2, 0x38);
+    ext_00666120(obj38);
+
+    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* ctx_3 = lift_field<void*>(f08_3, 0x14);
+    void* obj34 = lift_field<void*>(ctx_3, 0x34);
+
+    (*reinterpret_cast<void (**)(void*, uint32_t)>(lift_field<uint8_t*>(obj34, 0x00) + 0x38))(obj34, 1);
+    ext_00485A10(obj34);
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj34, 0x00) + 0x3C))(obj34);
+
+    if (edi != nullptr) {
+        ext_00530290(edi, sel_idx);
+    }
+
+    if (guard_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+            ext_0046F930(guard_obj);
+        }
+    }
+}
+} // namespace lift_004F3020
+
+// [0x004F3120] VMCSModes::EditMode::vfunc_119 (246 bytes)
+namespace lift_004F3120 {
+// @name VMCSModes::EditMode::vfunc_119
+// @class VMCSModes::EditMode
+// @summary Auto-lifted identical-shape clone of 0x004F3020 (VMCSModes::EditMode::vfunc_118).
+// @field VMCSModes::EditMode +0x8 void* field_0x08
+namespace lift_004F3020 {
+// @name VMCSModes::EditMode::vfunc_118
+// @class VMCSModes::EditMode
+// @summary Refreshes the edit mode view/selection state while holding a re-entrancy/stop-request guard on the context object.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_009542B8;
+
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern void ext_004857A0(void* self);
+extern void ext_00530290(void* self, uint32_t arg0);
+extern void ext_0046F930(void* self);
+
+void fn_004F3120(void* self) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* f08 = lift_field<void*>(self, 0x08);
+    void* ctx = lift_field<void*>(f08, 0x14);
+    void* obj30 = lift_field<void*>(ctx, 0x30);
+
+    uint32_t sel_idx = mem_009542B8;
+    void* edi = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj30, 0x00) + 0xB4))(obj30);
+    if (edi != nullptr) {
+        sel_idx = lift_field<uint32_t>(edi, 0x38);
+    }
+
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, 0x00) + 0xD4))(self);
+
+    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* obj38 = lift_field<void*>(f08_2, 0x38);
+    ext_00666120(obj38);
+
+    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* ctx_3 = lift_field<void*>(f08_3, 0x14);
+    void* obj34 = lift_field<void*>(ctx_3, 0x34);
+
+    (*reinterpret_cast<void (**)(void*, uint32_t)>(lift_field<uint8_t*>(obj34, 0x00) + 0x38))(obj34, 1);
+    ext_004857A0(obj34);
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj34, 0x00) + 0x3C))(obj34);
+
+    if (edi != nullptr) {
+        ext_00530290(edi, sel_idx);
+    }
+
+    if (guard_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+            ext_0046F930(guard_obj);
+        }
+    }
+}
+} // namespace lift_004F3020
+} // namespace lift_004F3120
