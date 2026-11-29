@@ -2584,3 +2584,42 @@ void fn_005DE360(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005DE360
+
+// [0x005DE4C0] sub_005DE4C0 (165 bytes)
+namespace lift_005DE4C0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+extern int mem_00B45AE4;
+extern int mem_00B45AE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueName_005DE4C0
+// @class Unknown
+// @summary Lazily initializes a function-local static string, copies a C string into a temporary std::string and inserts it into the sorted vector owned by self (throwing on duplicates).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE4C0(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of guard byte).
+    if ((mem_00B45AE4 & 1) == 0) {
+        mem_00B45AE4 |= 1;
+        ext_0067A670();                 // constructs static object at &mem_00B45AE0
+        mem_00B45AE0 = 0x966E24;        // first DWORD of static object set after ctor
+    }
+
+    // Temporary std::string built from the C string argument. The original calls
+    // the MSVCP80 ctor/dtor through IAT slots mem_00924FE4 / mem_00924FF4; the
+    // portable std::string below replaces those calls, so reference the slots as metadata only.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(a1);
+
+    // Vector insert: the vector pointer is the first DWORD of self (passed as ECX).
+    void* vec = lift_field<void*>(self, 0x00);
+    (void)vec;
+    ext_00475960();
+
+    // ~std::string() runs at scope exit, matching the original cleanup call.
+}
+} // namespace lift_005DE4C0
