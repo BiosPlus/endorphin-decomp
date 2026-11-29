@@ -2821,3 +2821,48 @@ uint32_t* fn_005270E0(void* self, uint32_t* out, const char* arg2) {
     return out;
 }
 } // namespace lift_005270E0
+
+// [0x00527170] sub_00527170 (140 bytes)
+namespace lift_00527170 {
+// Known callee 0x00662610: sub_00662610 (cdecl, ECX = self on entry). Fills the std::string temp from literal 0x00A43E7C.
+extern void ext_00662610(void* tmp, uint32_t lit);
+// Known callee 0x00474F00: sub_00474F00 (thiscall, callee pops 8 bytes). Called on this+0x18 with (temp, in); returns a string reference.
+extern void* ext_00474F00(void* self, void* tmp, const void* in);
+// Known callee 0x00476360: sub_00476360 (thiscall, one stack arg). Called on this+0x08 with the temp string; returns a 32-bit value.
+extern uint32_t ext_00476360(void* self, void* tmp);
+// IAT slot: MSVCP80 std::string::operator=(const char*)
+extern int mem_00924FD4;
+// IAT slot: MSVCP80 std::string::~string
+extern int mem_00924FF4;
+
+// @name Unknown::resolveStringKey_00527170
+// @class Unknown
+// @summary Builds a std::string temp from a literal, optionally assigns the input string into the object at +0x18, then stores the result of the object at +0x08 applied to the temp into *out.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+
+using StrAssignFn = void*(__thiscall*)(void*, const char*);
+using StrDtorFn = void(__thiscall*)(void*);
+
+uint32_t* fn_00527170(void* self, uint32_t* out, const void* in) {
+    // MSVC8 std::string temporary (0x1C bytes). Its first dword is the char* data pointer.
+    alignas(4) uint8_t tmp[0x1C] = {};
+
+    ext_00662610(tmp, 0x00A43E7Cu);
+
+    if (in != nullptr) {
+        void* ref = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, tmp, in);
+        auto strAssign = reinterpret_cast<StrAssignFn>(
+            static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(&mem_00924FD4)));
+        strAssign(ref, *reinterpret_cast<const char* const*>(tmp));
+    }
+
+    *out = ext_00476360(static_cast<uint8_t*>(self) + 0x08, tmp);
+
+    auto strDtor = reinterpret_cast<StrDtorFn>(
+        static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(&mem_00924FF4)));
+    strDtor(tmp);
+
+    return out;
+}
+} // namespace lift_00527170
