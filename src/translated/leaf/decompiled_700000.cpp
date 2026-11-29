@@ -4085,3 +4085,40 @@ void __thiscall fn_00702950(void* self, const double* v) {
 }
 } // namespace lift_007027F0
 } // namespace lift_00702950
+
+// [0x0070EED0] sub_0070EED0 (208 bytes)
+namespace lift_0070EED0 {
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+// Callees take the source object as `this` (ecx) plus one out-pointer; return a value in eax.
+extern void* ext_00716070(void* self, void* out);
+extern void* ext_00716110(void* self, void* out);
+extern void* ext_007165E0(void* self, void* out);
+// Member setter on a subobject: this = subobject, one value argument.
+extern void ext_007873F0(void* self, void* value);
+
+// @name Unknown::initThreeSubobjects_0070EED0
+// @class Unknown
+// @summary Fills three embedded subobjects (+0x168, +0x148, +0x188) with values produced from the source object; 6D80A0 is a no-op temp destructor.
+// @field Unknown +0x148 uint8_t field_0x148
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x188 uint8_t field_0x188
+void fn_0070EED0(void* self, void* src) {
+    // Temporaries live in the frame at esp+8 and esp+0x28; size inferred from frame layout (0x20 each).
+    unsigned char tmp1[0x20];
+    unsigned char tmp2[0x20];
+    auto* base = static_cast<unsigned char*>(self);
+
+    void* r1 = ext_00716110(src, tmp1);
+    ext_007873F0(base + 0x168, r1);
+    ext_006D80A0();                 // destructor of tmp1 (no-op)
+
+    void* r2 = ext_00716070(src, tmp1);
+    ext_007873F0(base + 0x148, r2);
+    ext_006D80A0();                 // destructor of tmp1 (no-op)
+
+    void* r3 = ext_007165E0(src, tmp2);
+    ext_007873F0(base + 0x188, r3);
+    ext_006D80A0();                 // destructor of tmp2 (no-op)
+}
+} // namespace lift_0070EED0
