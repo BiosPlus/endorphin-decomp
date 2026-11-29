@@ -1475,6 +1475,7 @@ struct Unknown_Fields {
     // +0x74  void*                    field_0x74  (evidence: 0x004188C0, 0x004197A0, 0x00424600, 0x00441C10, 0x00447E30) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 itemData  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void* vfn_74 (virtual method invoked with out pointer)  (evidence: 0x006992E0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    subobject  (evidence: 0x004609C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void**                   table  (evidence: 0x006E9430) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    vfptr_secondary  (evidence: 0x0041B480) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 vftable_secondary  (evidence: 0x00447F20) // CONFLICT: multiple definitions at +0x74

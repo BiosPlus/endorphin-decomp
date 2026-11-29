@@ -3753,3 +3753,25 @@ void fn_004652C0(void* self) {
 }
 } // namespace lift_00465290
 } // namespace lift_004652C0
+
+// [0x004609C0] sub_004609C0 (37 bytes)
+namespace lift_004609C0 {
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870(void);
+// Known callee 0x00665C10: sub_00665C10 (Auto-lifted identical-shape clone of 0x00451AE0 (ForwardSubobjectArg_00451AE0).)
+// Callee takes self in ECX and one stack argument (ret 4).
+extern void ext_00665C10(void* self, void* arg);
+
+// @name ForwardSubobjectArg_004609C0
+// @class Unknown
+// @summary If self is non-null, forwards self+0x74 as the argument to 0x00665C10 with the object returned by 0x00665870; otherwise forwards NULL.
+// @field Unknown +0x74 void* subobject
+void fn_004609C0(void* self) {
+    void* arg = nullptr;
+    if (self != nullptr) {
+        arg = static_cast<unsigned char*>(self) + 0x74;
+    }
+    const int32_t target = ext_00665870();
+    ext_00665C10(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(target))), arg);
+}
+} // namespace lift_004609C0
