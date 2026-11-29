@@ -3801,3 +3801,33 @@ void fn_00465350(void* self) {
     }
 }
 } // namespace lift_00465350
+
+// [0x00465380] sub_00465380 (48 bytes)
+namespace lift_00465380 {
+// @name sub_00465380
+// @summary Auto-lifted identical-shape clone of 0x00465350 (UnknownClass::gatedInitAndDispatch).
+namespace lift_00465350 {
+extern uint8_t __fastcall ext_004651F0(void* self);
+// Known callee 0x004658C0: sub_004658C0 (Returns global int32 value from mem_00AD6C80.)
+extern int32_t __cdecl ext_004658C0(void);
+// Known callee 0x00467320: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
+extern void ext_00467330();
+extern void __fastcall ext_00439FD0(void* self);
+extern int mem_00ACDB40;
+
+// @name UnknownClass::gatedInitAndDispatch
+// @class UnknownClass
+// @summary If ext_004651F0(self) succeeds, set self->field_0xB4 = 5, then call fn_004658C0 and fn_00467320 and tail-dispatch ext_00439FD0 with the global mem_00ACDB40 as its this/arg.
+// @field UnknownClass +0xB4 int32_t field_0xB4
+void fn_00465380(void* self) {
+    auto* const base = static_cast<uint8_t*>(self);
+    if (ext_004651F0(self) != 0) {
+        *reinterpret_cast<int32_t*>(base + 0xB4) = 6;
+        const int32_t v = ext_004658C0();
+        (void)v;
+        ext_00467330();
+        ext_00439FD0(reinterpret_cast<void*>(static_cast<intptr_t>(mem_00ACDB40)));
+    }
+}
+} // namespace lift_00465350
+} // namespace lift_00465380

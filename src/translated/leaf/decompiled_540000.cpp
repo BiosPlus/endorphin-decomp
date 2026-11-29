@@ -2977,3 +2977,73 @@ void* fn_00547900(void* self, void* a1) {
     return a1;
 }
 } // namespace lift_00547900
+
+// [0x005479D0] sub_005479D0 (217 bytes)
+namespace lift_005479D0 {
+// @name sub_005479D0
+// @summary Auto-lifted identical-shape clone of 0x00547900 (Unknown::initChildrenFromArg_00547900).
+namespace lift_00547900 {
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+extern void ext_00427550(void* self, const char* name);
+extern void* ext_00640110(void* self, void* arg);
+extern void* ext_006404E0(void* self, void* arg);
+extern void ext_0067C620(void* self, void* arg);
+extern uint32_t mem_00A9F1B0;
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F054;
+extern uint32_t mem_00A9F37C;
+extern uint32_t mem_00A9EE44;
+
+// @name Unknown::initChildrenFromArg_00547900
+// @class Unknown
+// @summary Calls the object's vtable slot 2 with the argument, then runs a series of ext_006404E0 lookups on the argument, forwards the results into child/sub-object initializers (ext_00640110, ext_00427550, ext_0067C620) and copies float triples from this+0x48, +0x58 into ext_0067C620; returns the argument.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x30 void* subobjectA
+// @field Unknown +0x3c void* subobjectB
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4c float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5c float field_0x5c
+// @field Unknown +0x60 float field_0x60
+void* fn_005479D0(void* self, void* a1) {
+    // vtable slot 2 (+0x08) called as a thiscall with the argument.
+    void** vtbl = *reinterpret_cast<void***>(self);
+    using VSlot2 = void (*)(void*, void*);
+    reinterpret_cast<VSlot2>(vtbl[2])(self, a1);
+
+    void* r1 = ext_006404E0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F1B0)));
+    ext_0067C620(static_cast<char*>(self) + 0x68, r1);
+
+    void* t = ext_00640110(r1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9FA6C)));
+    // The original overwrote the stack argument slot with the result and passed its address as this.
+    void* slot = t;
+    ext_00427550(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00956C80)));
+
+    void* r2 = ext_006404E0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F054)));
+    {
+        float obj[3] = {
+            lift_field<float>(self, 0x80),
+            lift_field<float>(self, 0x84),
+            lift_field<float>(self, 0x88),
+        };
+        ext_0067C620(obj, r2);
+    }
+
+    void* r4 = ext_006404E0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F37C)));
+    {
+        float obj[3] = {
+            lift_field<float>(self, 0x90),
+            lift_field<float>(self, 0x94),
+            lift_field<float>(self, 0x98),
+        };
+        ext_0067C620(obj, r4);
+    }
+
+    void* r5 = ext_006404E0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9EE44)));
+    ext_0067C620(static_cast<char*>(self) + 0x74, r5);
+
+    return a1;
+}
+} // namespace lift_00547900
+} // namespace lift_005479D0

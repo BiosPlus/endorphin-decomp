@@ -4326,3 +4326,58 @@ void __thiscall fn_0057EBB0(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     }
 }
 } // namespace lift_0057EBB0
+
+// [0x0057CC10] sub_0057CC10 (198 bytes)
+namespace lift_0057CC10 {
+// @name sub_0057CC10
+// @summary Auto-lifted identical-shape clone of 0x00505C00 (RangeFindStringKey).
+namespace lift_00505C00 {
+// Known callee 0x0051A670: std::lower_bound over std::string elements (32-byte stride) (Binary search for the first std::string in [first, last) that is not less than value, using operator<.)
+extern uint32_t ext_0057BF20(uint32_t first, uint32_t last, uint32_t value);
+extern int mem_00925134;
+extern int mem_00924EF4;
+
+// @name RangeFindStringKey
+// @class Unknown
+// @summary Lower-bounds value in the std::string range [self+4, self+8); writes {self, match-or-end} to out and returns out.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void* fn_0057CC10(void* self, void* out, const void* value) {
+    // Guest addresses are kept as 32-bit values to match the original layout.
+    auto guest = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    // MSVCR80!_invalid_parameter_noinfo via its IAT slot.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    // MSVCP80 std::operator< for std::string, via its IAT slot. Returns bool (al).
+    auto string_less = [](uint32_t a, uint32_t b) -> uint8_t {
+        return reinterpret_cast<uint8_t (*)(uint32_t, uint32_t)>(
+            static_cast<uintptr_t>(mem_00924EF4))(a, b);
+    };
+
+    const uint32_t value_addr = guest(value);
+    const uint32_t begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t end = lift_field<uint32_t>(self, 0x8);
+    if (begin > end) {
+        invalid_parameter();
+    }
+
+    const uint32_t iter = ext_0057BF20(begin, end, value_addr);
+
+    bool found = false;
+    if (iter != end) {
+        if (iter >= end) {
+            invalid_parameter();
+        }
+        // Found when !(value < *iter).
+        found = string_less(value_addr, iter) == 0;
+    }
+
+    lift_field<uint32_t>(out, 0x0) = guest(self);
+    lift_field<uint32_t>(out, 0x4) = found ? iter : end;
+    return out;
+}
+} // namespace lift_00505C00
+} // namespace lift_0057CC10

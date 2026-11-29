@@ -4374,3 +4374,122 @@ void __thiscall fn_005A4FE0(void* self, void* arg) {
     }
 }
 } // namespace lift_005A4FE0
+
+// [0x005A5110] sub_005A5110 (297 bytes)
+namespace lift_005A5110 {
+// @name sub_005A5110
+// @summary Auto-lifted identical-shape clone of 0x005A4FE0 (Unknown::rebuildFromRange_005A4FE0).
+namespace lift_005A4FE0 {
+extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4);
+// Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
+extern void ext_005AE480(void* self, void* chain);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* self);
+extern void* ext_00610400(void* elem);
+// Known callee 0x005A3500: sub_005A3500 (Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).)
+extern void ext_005A34C0(void* self, void* arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
+extern int mem_00925134;
+
+namespace lift_005A4FE0 {
+namespace {
+// Checked iterator layout used by advanceIteratorUntilMatch: owner, owner copy, element cursor.
+struct CheckedIter {
+    void* owner;   // +0x00
+    void* owner2;  // +0x04 (must match between the begin and end iterators)
+    void* cur;     // +0x08
+};
+
+void InvalidParameter() {
+    auto handler = *reinterpret_cast<void (**)()>(&mem_00925134);
+    handler();
+}
+
+uintptr_t Addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+// Asserts first <= last (as the original checked-range compare does).
+void CheckRange(void* first, void* last) {
+    if (Addr(first) > Addr(last)) {
+        InvalidParameter();
+    }
+}
+
+bool IsSentinel(void* p) {
+    switch (Addr(p)) {
+        case 0xb53a34:
+        case 0xb53b30:
+        case 0xb53ab0:
+        case 0xb53a70:
+        case 0xb53af0:
+            return true;
+        default:
+            return false;
+    }
+}
+} // namespace
+
+// @name Unknown::rebuildFromRange_005A4FE0
+// @class Unknown
+// @summary Resets the list head at this+0x560 (sentinel links and size), then unless arg is one of five sentinel values, walks the vector at arg+0x24 with a checked iterator pair and forwards each element's ext_0060E4A0 result to ext_005A3500(this, ...).
+// @field Unknown +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)
+// @field Unknown +0x560 void* field_0x560
+// @field Unknown +0x564 uint32_t field_0x564
+} // namespace lift_005A4FE0
+
+void __thiscall fn_005A5110(void* self, void* arg) {
+    using namespace lift_005A4FE0;
+    void* sentinel = static_cast<uint8_t*>(self) + 0x550;
+
+    void* head = lift_field<void*>(self, 0x554);
+    ext_005A0910(sentinel, sentinel, lift_field<void*>(head, 0), sentinel, head);
+
+    head = lift_field<void*>(self, 0x554);
+    ext_005AE480(sentinel, lift_field<void*>(head, 4));
+
+    head = lift_field<void*>(self, 0x554);
+    lift_field<void*>(head, 4) = head;
+
+    head = lift_field<void*>(self, 0x554);
+    lift_field<uint32_t>(self, 0x564) = 0;
+    lift_field<void*>(head, 0) = head;
+    lift_field<void*>(head, 8) = head;
+
+    if (IsSentinel(arg)) {
+        return;
+    }
+
+    void* vec = static_cast<uint8_t*>(arg) + 0x24;
+
+    CheckRange(lift_field<void*>(vec, 4), lift_field<void*>(vec, 8));
+    CheckedIter it{vec, vec, lift_field<void*>(vec, 4)};
+    ext_00427A60(&it);
+
+    CheckRange(lift_field<void*>(vec, 4), lift_field<void*>(vec, 8));
+    CheckedIter end{vec, vec, lift_field<void*>(vec, 8)};
+    ext_00427A60(&end);
+
+    for (;;) {
+        if (it.owner2 == nullptr || it.owner2 != end.owner2) {
+            InvalidParameter();
+        }
+        if (Addr(it.cur) >= Addr(end.cur)) {
+            break;
+        }
+        if (!(Addr(it.cur) < Addr(lift_field<void*>(it.owner2, 8)))) {
+            InvalidParameter();
+        }
+        void* elem = *static_cast<void**>(it.cur);
+        void* forwarded = ext_00610400(elem);
+        ext_005A34C0(self, forwarded);
+
+        if (!(Addr(it.cur) < Addr(lift_field<void*>(it.owner2, 8)))) {
+            InvalidParameter();
+        }
+        it.cur = static_cast<uint8_t*>(it.cur) + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_005A4FE0
+} // namespace lift_005A5110
