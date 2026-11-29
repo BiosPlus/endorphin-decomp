@@ -5123,7 +5123,7 @@ void* fn_0050B9B0(void* self, uint32_t vec, uint32_t obj, uint32_t v3, uint32_t 
     auto ptr = [](uint32_t addr) {
         return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
     };
-    auto fail = []() [[noreturn]] {
+    auto fail = [] {
         (void)&mem_00925134;
         std::abort();
     };
