@@ -3064,3 +3064,55 @@ void fn_005269D0(void* self, const char* name) {
     (*reinterpret_cast<dtor_t*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005269D0
+
+// [0x00526A80] sub_00526A80 (165 bytes)
+namespace lift_00526A80 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00AED2E0; // static-local init guard (bit 0)
+extern int mem_00AED2DC; // static std::string object storage
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
+
+namespace lift_00526A80 {
+using StringCtorFn = void (*)(void* self, const char* s);
+using StringDtorFn = void (*)(void* self);
+} // namespace lift_00526A80
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00526A80
+// @class Unknown
+// @summary Lazily constructs a function-local static std::string, then inserts a temporary std::string built from the argument into the sorted vector held at self+0; the temporary is destroyed afterwards.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_00526A80(void* self, const char* name) {
+    using lift_00526A80::StringCtorFn;
+    using lift_00526A80::StringDtorFn;
+
+    // Function-local static initialisation guard.
+    if ((mem_00AED2E0 & 1) == 0) {
+        mem_00AED2E0 |= 1;
+        // Stack argument of the initialiser is never set by the caller; its
+        // only effect (storing into the object's first dword) is overwritten below.
+        ext_0067A670(&mem_00AED2DC, 0);
+        mem_00AED2DC = 0x00952F94;
+    }
+
+    const auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    const auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    ctor(tmp, name);
+
+    uint32_t outSlot = 0;
+    void* vec = lift_field<void*>(self, 0x00);
+    try {
+        ext_00475960(vec, tmp, &outSlot, true);
+    } catch (...) {
+        dtor(tmp);
+        throw;
+    }
+    dtor(tmp);
+}
+} // namespace lift_00526A80
