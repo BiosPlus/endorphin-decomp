@@ -46,6 +46,7 @@ __thiscall void* fn_0063E240(void* self, DWORD arg1, DWORD arg2) {
 }
 } // namespace lift_004F27E0
 } // namespace lift_0063E240
+#include <stdexcept>
 
 // [0x0063F600] sub_0063F600 (32 bytes)
 namespace lift_0063F600 {
@@ -2065,3 +2066,138 @@ void fn_0063F7B0(void* self, void* out, const void* key) {
     insert_and_return(node, flag ? 1 : 0);
 }
 } // namespace lift_0063F7B0
+
+// [0x0063F150] sub_0063F150 (508 bytes)
+namespace lift_0063F150 {
+// Known callee 0x0063EB70: Record0x30::CreateWithString (Allocates a 0x30-byte record, stores three dwords, copy-constructs a std::string at +0x0c from src, copies one byte from src+0x1c, and stores a flag byte; returns the record or null.)
+extern void* ext_0063EB70(void* a1, void* a2, void* a3, const uint8_t* src, uint8_t flag);
+// Known callees referenced by name only (not called on this path): 0x00414510, 0x0059E220, 0x0063F7B0, 0x00666980, 0x00673C20.
+extern void ext_00414510();
+extern void ext_0059E220();
+extern void ext_0063F7B0();
+extern void ext_00666980();
+extern void ext_00673C20();
+// Known data refs (rdata/IAT slots, metadata-only): 0x00924EF4, 0x00924FE0, 0x00924FE4, 0x00925134, 0x009251C4.
+extern int mem_00924EF4;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00925134;
+extern int mem_009251C4;
+// Known callee 0x00476EC0: sub_00476EC0 (78B) - left rotation at a node, thiscall(self, node).
+extern void ext_00476EC0(void* self, void* node);
+// Known callee 0x006244E0: sub_006244E0 (82B) - right rotation at a node, thiscall(self, node).
+extern void ext_006244E0(void* self, void* node);
+
+namespace {
+
+// MSVC8 _Tree node layout (0x30-byte record): +0 left, +4 parent, +8 right,
+// +0x2c color (0 = red, 1 = black), +0x2d isnil.
+inline void*& NodeLink(void* n, ptrdiff_t off) { return lift_field<void*>(n, off); }
+inline uint8_t& NodeColor(void* n) { return lift_field<uint8_t>(n, 0x2c); }
+inline uint8_t& NodeIsNil(void* n) { return lift_field<uint8_t>(n, 0x2d); }
+
+} // namespace
+
+// @name _Tree::insertAt
+// @class _Tree
+// @summary MSVC8 std::_Tree::_Insert_at: rejects a full tree (size >= 0x7fffffe), allocates a node for the value, links it at the hint node (left or right side), rebalances the red-black tree, and returns the iterator {tree, node}.
+// @field _Tree +0x04 void* field_0x04
+// @field _Tree +0x08 uint32_t field_0x08
+void fn_0063F150(void* self, void* out, uint8_t addLeft, void* where, const uint8_t* val) {
+    if (lift_field<uint32_t>(self, 0x08) >= 0x7fffffe) {
+        throw std::length_error("map/set<T> too long");
+    }
+
+    // Metadata-only references (not real accesses; the CRT/IAT slots these pointed at are replaced by the code below).
+    (void)&ext_00414510; (void)&ext_0059E220; (void)&ext_0063F7B0; (void)&ext_00666980; (void)&ext_00673C20;
+    (void)&mem_00924EF4; (void)&mem_00924FE0; (void)&mem_00924FE4; (void)&mem_00925134; (void)&mem_009251C4;
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = ext_0063EB70(head, where, head, val, 0);
+    lift_field<uint32_t>(self, 0x08) += 1;
+
+    if (where == head) {
+        // Empty tree: node becomes root, leftmost and rightmost.
+        NodeLink(head, 0x04) = node;
+        NodeLink(head, 0x00) = node;
+        NodeLink(head, 0x08) = node;
+    } else if (addLeft != 0) {
+        NodeLink(where, 0x00) = node;
+        if (where == NodeLink(head, 0x00)) {
+            NodeLink(head, 0x00) = node;
+        }
+    } else {
+        NodeLink(where, 0x08) = node;
+        if (where == NodeLink(head, 0x08)) {
+            NodeLink(head, 0x08) = node;
+        }
+    }
+
+    // Red-black fixup: while the parent of the current node is red.
+    void* cur = node;
+    while (NodeColor(NodeLink(cur, 0x04)) == 0) {
+        void* p = NodeLink(cur, 0x04);
+        void* g = NodeLink(p, 0x04);
+
+        if (p == NodeLink(g, 0x00)) {
+            void* u = NodeLink(g, 0x08);
+            if (NodeColor(u) == 0) {
+                NodeColor(p) = 1;
+                NodeColor(u) = 1;
+                NodeColor(g) = 0;
+                cur = g;
+                continue;
+            }
+            if (cur == NodeLink(p, 0x08)) {
+                cur = p;
+                ext_00476EC0(self, p);
+            }
+            NodeColor(NodeLink(cur, 0x04)) = 1;
+            void* gg = NodeLink(NodeLink(cur, 0x04), 0x04);
+            NodeColor(gg) = 0;
+            ext_006244E0(self, gg);
+        } else {
+            void* u = NodeLink(g, 0x00);
+            if (NodeColor(u) == 0) {
+                NodeColor(p) = 1;
+                NodeColor(u) = 1;
+                NodeColor(g) = 0;
+                cur = g;
+                continue;
+            }
+            if (cur == NodeLink(p, 0x00)) {
+                cur = p;
+                ext_006244E0(self, p);
+            }
+            NodeColor(NodeLink(cur, 0x04)) = 1;
+            void* gg = NodeLink(NodeLink(cur, 0x04), 0x04);
+            NodeColor(gg) = 0;
+
+            // Inline left rotation at gg (pivot x = gg->right).
+            void* x = NodeLink(gg, 0x08);
+            NodeLink(gg, 0x08) = NodeLink(x, 0x00);
+            void* xl = NodeLink(x, 0x00);
+            if (NodeIsNil(xl) == 0) {
+                NodeLink(xl, 0x04) = gg;
+            }
+            NodeLink(x, 0x04) = NodeLink(gg, 0x04);
+            if (gg == NodeLink(lift_field<void*>(self, 0x04), 0x04)) {
+                NodeLink(lift_field<void*>(self, 0x04), 0x04) = x;
+            } else if (gg == NodeLink(NodeLink(gg, 0x04), 0x00)) {
+                NodeLink(NodeLink(gg, 0x04), 0x00) = x;
+            } else {
+                NodeLink(NodeLink(gg, 0x04), 0x08) = x;
+            }
+            NodeLink(x, 0x00) = gg;
+            NodeLink(gg, 0x04) = x;
+        }
+    }
+
+    // Root is always black.
+    NodeColor(NodeLink(lift_field<void*>(self, 0x04), 0x04)) = 1;
+
+    // Return iterator {tree, node}.
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<void*>(out, 0x04) = node;
+}
+} // namespace lift_0063F150
