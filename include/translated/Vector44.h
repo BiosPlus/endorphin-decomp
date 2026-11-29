@@ -8,7 +8,8 @@
 // Recovered field layout for Vector44:
 namespace lifted_layout {
 struct Vector44_Fields {
-    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0057F980, 0x00689B90, 0x0069A700)
-    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0057F980, 0x00689B90, 0x0069A700)
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700)
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700)
+    // +0xC   uint8_t*                 field_0x0C  (evidence: 0x0068A0A0)
 };
 } // namespace lifted_layout

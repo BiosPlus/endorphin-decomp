@@ -3963,3 +3963,64 @@ uint32_t fn_006810D0(uint32_t begin, uint32_t end, uint32_t dst) {
 }
 } // namespace lift_00569150
 } // namespace lift_006810D0
+
+// [0x0068A0A0] sub_0068A0A0 (161 bytes)
+namespace lift_0068A0A0 {
+// Helper 0x00688730 (sub_00688730): cdecl, 6 dword args. Used on the in-capacity fast path
+// as a single-element construct at the current end pointer. Matches the signature in
+// lifted/leaf/decompiled_680000.cpp.
+extern void ext_00688730(std::uintptr_t a0, std::uint32_t a1, std::uint32_t a2,
+                             std::uint32_t a3, std::uint32_t a4, std::uint32_t a5);
+
+// Known callee 0x00689B90: sub_00689B90 (Auto-lifted identical-shape clone of 0x0057F980
+// (Vector44::insert_one)). Thiscall with ecx = self; the original pushes a stack return
+// buffer for the returned iterator, then where_owner (self), where_ptr (end), and value.
+extern void ext_00689B90(void* out_iter, void* where_owner, std::uint8_t* where_ptr,
+                             const void* value);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot).
+extern void* mem_00925134;
+
+static inline std::uint32_t lift_addr(const void* p) {
+    return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(p));
+}
+
+static inline std::uint8_t* lift_ptr(std::uint32_t a) {
+    return reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(a));
+}
+
+// @name Vector44::push_back
+// @class Vector44
+// @summary Appends one 44-byte element (pointed to by value) to the vector: constructs in place when
+//          size < capacity, otherwise grows through the insert_one helper; returns nothing (ret 4).
+// @field Vector44 +0x04 uint8_t* field_0x04
+// @field Vector44 +0x08 uint8_t* field_0x08
+// @field Vector44 +0x0C uint8_t* field_0x0C
+void fn_0068A0A0(void* self, const void* value) {
+    const std::uint32_t begin = lift_field<std::uint32_t>(self, 0x04);
+    const std::uint32_t end   = lift_field<std::uint32_t>(self, 0x08);
+    const std::uint32_t cap   = lift_field<std::uint32_t>(self, 0x0C);
+    const std::uint32_t arg   = lift_addr(value);
+
+    if (begin != 0) {
+        const std::int32_t size      = static_cast<std::int32_t>(end - begin) / 44;
+        const std::int32_t cap_count = static_cast<std::int32_t>(cap - begin) / 44;
+        if (static_cast<std::uint32_t>(size) < static_cast<std::uint32_t>(cap_count)) {
+            // Fast path: construct one element at end; the helper's flag argument is the
+            // zeroed low byte (the original stores 0 into a byte slot and passes the dword).
+            ext_00688730(static_cast<std::uintptr_t>(end), 1u, arg,
+                         lift_addr(self), arg, 0u);
+            lift_field<std::uint32_t>(self, 0x08) = end + 0x2Cu;
+            return;
+        }
+    }
+
+    // Slow path: original checks begin <= end, calling the invalid-parameter IAT slot otherwise.
+    if (begin > end) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    std::uint32_t iter_out[2] = {0u, 0u};
+    ext_00689B90(iter_out, self, lift_ptr(end), value);
+}
+} // namespace lift_0068A0A0
