@@ -2552,3 +2552,70 @@ void fn_004C3C40(void* arg_str, uint8_t flag) {
     reinterpret_cast<StrDtorFn>(iat_slot(&mem_00924FF4))(arg_str);
 }
 } // namespace lift_004C3C40
+
+// [0x004C3D40] sub_004C3D40 (244 bytes)
+namespace lift_004C3D40 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* arg);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0041E540();
+// Known callee 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0 (Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and flag is set, throws an exception built from *code_arg.)
+extern bool ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+extern void ext_0043A910(void* self, const void* a, const void* b, uint8_t flag);
+// MSVCP80 IAT slots (std::string empty / operator= / dtor), called through the slot value.
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+static bool string_empty(void* s) {
+    using Fn = bool (*)(void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+static void* string_assign(void* dst, const void* src) {
+    using Fn = void* (*)(void*, const void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+static void string_dtor(void* s) {
+    using Fn = void (*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// @name registerTypeNameEntry
+// @summary Builds a key string via ext_0066AD10; sets it into a temp if empty; optionally appends the type name (flag at +0x64) through ext_006798D0/ext_006790C0; then inserts the key into two static-object containers (+0x04 sorted vector, +0x14 map) and releases the temporaries.
+// @field UnknownClass +0x04 uint8_t field_0x04
+// @field UnknownClass +0x14 uint8_t field_0x14
+void fn_004C3D40() {
+    // Stack frame: 0x00 key string, 0x1c temp string, 0x48 saved key string, 0x64 flag byte.
+    uint8_t frame[0x68] = {};
+    void* s0 = frame;
+    void* tmp = frame + 0x1c;
+    void* s1 = frame + 0x48;
+
+    ext_0066AD10(s0, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A32978u)));
+
+    if (string_empty(s1)) {
+        string_assign(s1, s0);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        ext_0041CDA0(tmp);
+        void* r = ext_006798D0(tmp, s0);
+        ext_006790C0(r);
+        string_dtor(tmp);
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(ext_0041E540());
+    const uint32_t code = 0x004BFF60u;
+    ext_004C34B0(obj + 0x04, s1, &code, 1);
+    ext_0043A910(obj + 0x14, s1, s0, 1);
+
+    string_dtor(s0);
+    string_dtor(s1);
+}
+} // namespace lift_004C3D40
