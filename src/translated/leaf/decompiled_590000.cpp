@@ -4914,3 +4914,57 @@ void fn_0059A9F0(void* self, uint32_t arg1, uint32_t arg2) {
                  &a);
 }
 } // namespace lift_0059A9F0
+
+// [0x0059D080] sub_0059D080 (147 bytes)
+namespace lift_0059D080 {
+extern void ext_0059C2C0();
+extern void ext_0059C340();
+extern void ext_0059C3C0();
+extern void ext_0059C440();
+extern void ext_0059C4C0();
+extern void ext_0059C540();
+extern void ext_0059C5C0();
+extern void ext_0059C640();
+extern void ext_0059C6C0();
+extern void ext_0059CFF0();
+extern void ext_006798D0();
+
+extern int mem_0095DCE8;
+extern int mem_0095DCDC;
+extern int mem_0095DCD0;
+extern int mem_0095DA88;
+extern int mem_0095DCC4;
+extern int mem_0095DCB8;
+extern int mem_0095DCAC;
+extern int mem_0095DC98;
+extern int mem_0095DC80;
+
+// @name Unknown::registerSimulationNameKeys_0059D080
+// @class Unknown
+// @summary Obtains the global container via sub_006798D0 and sub_0059CFF0, then inserts nine fixed simulation key strings into it.
+void fn_0059D080(void* self) {
+    using ContainerFn = void* (*)(void*, int);
+    using BuildFn = void* (*)(void*, int, void*, const void*);
+    using InsertFn = void (*)(void*, const char*);
+
+    // Original `push ecx` saves the incoming register value on the stack.
+    void* saved_self = self;
+
+    // Frame object handed to the insert routines in place of the `lea ecx,[esp+4]` stack address.
+    void* frame[2] = {nullptr, nullptr};
+
+    void* container = reinterpret_cast<ContainerFn>(&ext_006798D0)(&saved_self, 0);
+    frame[0] = container;
+    reinterpret_cast<BuildFn>(&ext_0059CFF0)(container, 0, &saved_self, nullptr);
+
+    reinterpret_cast<InsertFn>(&ext_0059C2C0)(frame, reinterpret_cast<const char*>(&mem_0095DCE8));
+    reinterpret_cast<InsertFn>(&ext_0059C340)(frame, reinterpret_cast<const char*>(&mem_0095DCDC));
+    reinterpret_cast<InsertFn>(&ext_0059C3C0)(frame, reinterpret_cast<const char*>(&mem_0095DCD0));
+    reinterpret_cast<InsertFn>(&ext_0059C440)(frame, reinterpret_cast<const char*>(&mem_0095DA88));
+    reinterpret_cast<InsertFn>(&ext_0059C4C0)(frame, reinterpret_cast<const char*>(&mem_0095DCC4));
+    reinterpret_cast<InsertFn>(&ext_0059C540)(frame, reinterpret_cast<const char*>(&mem_0095DCB8));
+    reinterpret_cast<InsertFn>(&ext_0059C5C0)(frame, reinterpret_cast<const char*>(&mem_0095DCAC));
+    reinterpret_cast<InsertFn>(&ext_0059C640)(frame, reinterpret_cast<const char*>(&mem_0095DC98));
+    reinterpret_cast<InsertFn>(&ext_0059C6C0)(frame, reinterpret_cast<const char*>(&mem_0095DC80));
+}
+} // namespace lift_0059D080
