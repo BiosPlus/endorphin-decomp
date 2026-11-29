@@ -10,6 +10,12 @@
 // Recovered field layout for CColorCheck:
 namespace lifted_layout {
 struct CColorCheck_Fields {
-    // +0x54  uint32_t                 field_0x54  (evidence: 0x0040FD10, 0x0040FD20, 0x00535610, 0x00545B80, 0x005FF1C0)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x0040FD10, 0x0040FD20, 0x0040FEE0, 0x00535610, 0x00545B80, 0x005FF1C0)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x0040FEE0)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x0040FEE0)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x0040FEE0)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x0040FEE0)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x0040FEE0)
+    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0040FEE0)
 };
 } // namespace lifted_layout
