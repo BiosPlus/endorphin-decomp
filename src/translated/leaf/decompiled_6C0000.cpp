@@ -2990,3 +2990,50 @@ uint32_t fn_006C2D30(void* self) {
 }
 } // namespace lift_006C2BB0
 } // namespace lift_006C2D30
+
+// [0x006CC7B0]
+namespace lift_006CC7B0 {
+extern int32_t ext_006CA6A0(void* self);
+extern void* ext_006CA060(void* self, int32_t index);
+extern uint32_t ext_006C9C30(void* self);
+extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+extern void ext_006D03E0(void* self, int32_t a, int32_t b);
+
+// @name Unknown::setSlotFlag24IfMode8
+// @class Unknown
+// @summary If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x1000000 and notifies.
+extern void sub_006CC7B0(void* self, int32_t index, uint8_t flag) {
+    int32_t count = ext_006CA6A0(self);
+    if (index < count - 1) {
+        void* slot = ext_006CA060(self, index);
+        if (ext_006C9C30(slot) == 8) {
+            uint32_t v = flag ? 0x1000000u : 0u;
+            ext_006C9D30(slot, v, 0x1000000u);
+            ext_006D03E0(self, 0x10, index);
+        }
+    }
+}
+} // namespace lift_006CC7B0
+
+// [0x006CC890]
+namespace lift_006CC890 {
+extern void* __stdcall ext_006CA060(int32_t index);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+
+// @name Unknown::applyCountWithSlotFlag
+// @class Unknown
+// @summary For count > 0, looks up slot count-1, and if its flag bits equal 8 sets a masked bit and param 3; then forwards (0x10, count) to sub_006D03E0.
+extern void __thiscall sub_006CC890(void* self, int32_t count, float value) {
+    if (count > 0) {
+        void* slot = ext_006CA060(count - 1);
+        if (ext_006C9C30(slot) == 8) {
+            ext_006C9D30(slot, 0x2000000, 0x2000000);
+            ext_006C9DF0(slot, 3, value);
+        }
+        ext_006D03E0(self, 0x10, count);
+    }
+}
+} // namespace lift_006CC890
