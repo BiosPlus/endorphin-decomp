@@ -3089,3 +3089,42 @@ void fn_00514A70(void* self, uint32_t n, uint32_t value, uint32_t /*arg3: only u
 }
 } // namespace lift_00503FC0
 } // namespace lift_00514A70
+
+// [0x0051C640]
+namespace lift_0051C640 {
+extern void* (__thiscall* mem_00924FE0)(void* self, const void* src);
+extern void* __thiscall ext_0049EEE0(void* self, const void* src);
+extern uint32_t mem_0095219C;
+extern uint32_t mem_00952574;
+
+// @name Unknown::copyCtor_0051C640
+// @class Unknown
+// @summary Copy constructor initializing base string, scalar fields, 8-byte range at +0x2c, and zeroing +0x3c/+0x40.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t[0x1c] name_str
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint8_t[0x10] range_0x2c
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+void* __thiscall fn_0051C640(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095219C));
+    mem_00924FE0(
+        static_cast<uint8_t*>(self) + 0x04,
+        static_cast<const uint8_t*>(src) + 0x04);
+
+    lift_field<uint32_t>(self, 0x20) = lift_field<uint32_t>(src, 0x20);
+    lift_field<uint32_t>(self, 0x24) = lift_field<uint32_t>(src, 0x24);
+    lift_field<uint32_t>(self, 0x28) = lift_field<uint32_t>(src, 0x28);
+
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00952574));
+    ext_0049EEE0(
+        static_cast<uint8_t*>(self) + 0x2c,
+        static_cast<const uint8_t*>(src) + 0x2c);
+
+    lift_field<uint32_t>(self, 0x3c) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    return self;
+}
+} // namespace lift_0051C640
