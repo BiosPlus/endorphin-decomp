@@ -4493,3 +4493,26 @@ void __thiscall fn_005A5110(void* self, void* arg) {
 }
 } // namespace lift_005A4FE0
 } // namespace lift_005A5110
+
+// [0x005A2F30]
+namespace lift_005A2F30 {
+struct MsvcString { unsigned char raw[0x1c]; };
+
+extern void* ext_005A2340(void* self, void* out, MsvcString arg_str);
+extern uint32_t mem_00924FE0;
+
+// @name Endorphin::registerNamed
+// @class Endorphin
+// @summary If out is non-null, copies the string, forwards it to the sub-object at +0x5e0 and stores this into out+0x174.
+// @field Endorphin +0x5e0 void* field_0x5e0
+void* sub_005A2F30(void* self, const MsvcString* name, void* out) {
+    if (out) {
+        // string copy-ctor imported via mem_00924FE0 (MSVCP80 basic_string copy ctor)
+        (void)mem_00924FE0;
+        MsvcString copy = *name;
+        ext_005A2340((char*)self + 0x5e0, out, copy);
+        *(void**)((char*)out + 0x174) = self;
+    }
+    return nullptr;
+}
+} // namespace lift_005A2F30
