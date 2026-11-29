@@ -4881,3 +4881,60 @@ uint32_t __thiscall fn_0067B280(void* self, uint8_t manualReset) {
     return count;
 }
 } // namespace lift_0067B280
+
+// [0x00672380] sub_00672380 (117 bytes)
+namespace lift_00672380 {
+// Known callee 0x004769F0: assertIntsEqualOrThrow (If *a != *b, builds a diagnostic object from both ints (as strings) and the name, then throws it.)
+// Thiscall: ecx = ctx, stack = (a, b, name).
+extern void __thiscall ext_004769F0(void* ctx, const uint32_t* a, const uint32_t* b, const char* name);
+
+namespace {
+
+// Virtual slots are read by byte offset from the vtable (x86 target, 4-byte pointers).
+using GetterFn = uint32_t(__thiscall*)(void* obj);
+// Slot 0xC8: thiscall with ecx = obj, stack = (self, arg1, arg2, arg3).
+using VirtualFn4 = void(__thiscall*)(void* obj, void* self, void* arg1, uint32_t arg2, uint32_t arg3);
+
+inline void* vtable_slot(void* obj, size_t byte_offset) {
+    uint8_t* vtbl = *reinterpret_cast<uint8_t**>(obj);
+    return *reinterpret_cast<void**>(vtbl + byte_offset);
+}
+
+} // namespace
+
+// @name compareChildrenThenForward_00672380
+// @summary Compares the getter values of self->child and arg1->child (or their raw pointers when either is null), asserts equality via 0x004769F0, then forwards to the child's virtual slot 0xC8.
+// @field Unknown +0x04 void* child
+// @field Unknown +0x04 void* (arg1) child
+void __thiscall fn_00672380(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
+    // Both children are read unconditionally in the original (arg1->+4 is loaded on every path).
+    void* const p_child = lift_field<void*>(self, 0x04);
+    void* const q_child = lift_field<void*>(arg1, 0x04);
+
+    uint32_t a_val;
+    uint32_t b_val;
+    const char* name;
+
+    if (p_child != nullptr && q_child != nullptr) {
+        // Both present: compare the values returned by their getter at vtable slot 0x30.
+        const uint32_t q_value = reinterpret_cast<GetterFn>(vtable_slot(q_child, 0x30))(q_child);
+        const uint32_t p_value = reinterpret_cast<GetterFn>(vtable_slot(p_child, 0x30))(p_child);
+        b_val = q_value;
+        a_val = p_value;
+        name = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0098BEF8u));
+    } else {
+        // Either missing: compare the raw pointer values instead.
+        a_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p_child));
+        b_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(q_child));
+        name = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0098BEF0u));
+    }
+
+    // Throws if the two values differ.
+    uint32_t ctx_slot = arg2; // stands in for the stack-slot address the original passes as ecx
+    ext_004769F0(static_cast<void*>(&ctx_slot), &a_val, &b_val, name);
+
+    // Forward to the current child's virtual slot 0xC8 with (self, arg1, arg2, arg3) on the stack.
+    void* const fwd = lift_field<void*>(self, 0x04);
+    reinterpret_cast<VirtualFn4>(vtable_slot(fwd, 0xC8))(fwd, self, arg1, arg2, arg3);
+}
+} // namespace lift_00672380
