@@ -3316,3 +3316,36 @@ DWORD fn_0057CE30(void* arg) {
     return 0;                            // not reached: _CxxThrowException does not return
 }
 } // namespace lift_0057CE30
+
+// [0x00576DB0] sub_00576DB0 (147 bytes)
+namespace lift_00576DB0 {
+// Known callee 0x00553FF0: Unknown::destroyStringAt54AndMembers (thiscall, one implicit this arg)
+extern void ext_00553FF0(void* self);
+// Known callee 0x00554040: sub_00554040 (202B). Called as thiscall(this=element, arg).
+extern void ext_00554040(void* self, uint32_t arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (rethrow with null args)
+extern void ext_006A6DD2(void);
+
+// @name Unknown::forEachElementStride0xA0InitOrUnwind
+// @summary Calls ext_00554040 on each non-null 0xA0-byte element of an array; on exception, destroys the elements already processed via ext_00553FF0 and rethrows.
+void fn_00576DB0(uint8_t* begin, uint32_t count, uint32_t arg) {
+    uint8_t* start = begin;
+    uint8_t* cur = begin;
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                ext_00554040(cur, arg);
+            }
+            count--;
+            cur += 0xA0;
+        }
+    } catch (...) {
+        // Unwind funclet: destroy the elements in [start, cur), then rethrow.
+        for (uint8_t* p = start; p != cur; p += 0xA0) {
+            ext_00553FF0(p);
+        }
+        ext_006A6DD2();
+        return;
+    }
+}
+} // namespace lift_00576DB0
