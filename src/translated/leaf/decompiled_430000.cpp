@@ -6732,3 +6732,39 @@ extern void* __fastcall fn_004372D0(void* self) {
 }
 } // namespace lift_00437300
 } // namespace lift_004372D0
+
+// [0x0043DE60] sub_0043DE60 (55 bytes)
+namespace lift_0043DE60 {
+// Known callee 0x004132D0: fn_004132D0 (SetFlagAndRunVectorSummaries), __thiscall(this, flag byte).
+extern void __thiscall ext_004132D0(void* self, uint8_t flag);
+// Unlifted callee 0x0043DC90 (38B), __thiscall(this, int arg).
+extern void ext_0043DC90(void* self, int arg);
+
+// USER32 IAT slots: mem_00925688 = USER32!InvalidateRect, mem_0092568C = USER32!UpdateWindow.
+extern const uint32_t mem_00925688;
+extern const uint32_t mem_0092568C;
+
+using InvalidateRectFn = int(__stdcall*)(HWND hWnd, const RECT* rect, int erase);
+using UpdateWindowFn = int(__stdcall*)(HWND hWnd);
+
+// @name Unknown::refreshWindowAfterFlag
+// @class Unknown
+// @summary If the stack argument is non-null, calls fn_004132D0 on it with flag 0; then invalidates (erase=TRUE) and updates the window handle at +0x20, and calls ext_0043DC90(this, -1).
+// @field Unknown +0x20 HWND field_0x20
+void __thiscall fn_0043DE60(void* self, void* target) {
+    if (target != nullptr) {
+        ext_004132D0(target, 0);
+    }
+
+    const HWND hwnd = lift_field<HWND>(self, 0x20);
+    auto invalidateRect = reinterpret_cast<InvalidateRectFn>(
+        static_cast<uintptr_t>(mem_00925688));
+    invalidateRect(hwnd, nullptr, TRUE);
+
+    auto updateWindow = reinterpret_cast<UpdateWindowFn>(
+        static_cast<uintptr_t>(mem_0092568C));
+    updateWindow(hwnd);
+
+    ext_0043DC90(self, -1);
+}
+} // namespace lift_0043DE60

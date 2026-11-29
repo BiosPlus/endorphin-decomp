@@ -927,7 +927,7 @@ struct Unknown_Fields {
     // +0x20  DWORD*                   field_0x20  (evidence: 0x006FC200, 0x006FDF30) // CONFLICT: multiple definitions at +0x20
     // +0x20  DynArray                 field_0x20  (evidence: 0x006DE570) // CONFLICT: multiple definitions at +0x20
     // +0x20  HMODULE                  field_0x20  (evidence: 0x00441020, 0x0044B6A0) // CONFLICT: multiple definitions at +0x20
-    // +0x20  HWND                     field_0x20  (evidence: 0x004030F0, 0x00407850, 0x0040A910, 0x0040BE90, 0x00410310, 0x00415430, 0x00415540, 0x0043CD80, 0x00454B20, 0x004561C0, 0x004586A0, 0x004586C0, 0x00458DF0, 0x0045BED0, 0x006AAC90, 0x006B4CB0, 0x006B8B20) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     field_0x20  (evidence: 0x004030F0, 0x00407850, 0x0040A910, 0x0040BE90, 0x00410310, 0x00415430, 0x00415540, 0x0043CD80, 0x0043DE60, 0x00454B20, 0x004561C0, 0x004586A0, 0x004586C0, 0x00458DF0, 0x0045BED0, 0x006AAC90, 0x006B4CB0, 0x006B8B20) // CONFLICT: multiple definitions at +0x20
     // +0x20  UnknownContainer         field_0x20  (evidence: 0x00506090) // CONFLICT: multiple definitions at +0x20
     // +0x20  char[28]                 field_0x20  (evidence: 0x0050E4E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  const uint8_t*           field_0x20  (evidence: 0x0078C830) // CONFLICT: multiple definitions at +0x20
