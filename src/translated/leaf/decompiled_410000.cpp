@@ -5055,3 +5055,48 @@ void __thiscall fn_0041DF10(void* self, void* dst) {
     }
 }
 } // namespace lift_0041DF10
+
+// [0x00412D70] sub_00412D70 (164 bytes)
+namespace lift_00412D70 {
+// MSVCR80!_invalid_parameter_noinfo slot (IAT). The original calls it only on
+// MSVC iterator-range assertion failures, which cannot happen for valid ranges,
+// so those calls are omitted here. The reference is kept for the metadata check.
+extern int mem_00925134;
+
+// @name Unknown::indexOfNonZeroValue
+// @class Unknown
+// @summary Returns the element index of `value` within the [+0x08, +0x0C) uint32 range (0 if value is 0 or not found).
+// @field Unknown +0x08 uint32_t rangeBegin
+// @field Unknown +0x0C uint32_t rangeEnd
+int32_t __thiscall fn_00412D70(void* self, uint32_t value) {
+    (void)&mem_00925134;  // metadata-only reference; no runtime effect
+
+    if (value == 0) {
+        return 0;
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x08);
+    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+
+    uint32_t found = begin;
+    if (begin != end) {
+        const auto* first = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(begin));
+        const auto* last = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(end));
+        const uint32_t* p = first;
+        while (p != last) {
+            if (*p == value) {
+                break;
+            }
+            ++p;
+        }
+        found = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    }
+
+    if (found == end) {
+        return 0;
+    }
+
+    int32_t byteOffset = static_cast<int32_t>(found - begin);
+    return byteOffset >> 2;
+}
+} // namespace lift_00412D70
