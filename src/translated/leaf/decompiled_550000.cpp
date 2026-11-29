@@ -5416,3 +5416,89 @@ void* fn_00559B60(void* self, void* arg) {
     return self;
 }
 } // namespace lift_00559B60
+
+// [0x00559890] sub_00559890 (238 bytes)
+namespace lift_00559890 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x005597C0: clearStringVectorRecord (Thiscall: if field_0x04 is non-null, destroys the range [field_0x04, field_0x08) via ext_00558F20, releases field_0x04 via ext_006A5C5C, then zeroes fields 0x04, 0x08 and 0x0C.)
+extern void ext_005597C0(void* self);
+// Known callee 0x006226A0: allocateElements20 (Allocates count * 20 bytes via MFC operator new, throwing std::bad_alloc on 32-bit overflow)
+extern void* ext_006226A0(uint32_t count);
+// Unnamed callee 0x0057E380 (cdecl, 6 stack args, returns the new end pointer)
+extern void* ext_0057E380(void* begin, void* end, void* buf, void* self, uint32_t v1, uint32_t v2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// IAT slot for MSVCR80!_invalid_parameter_noinfo; called via the slot pointer.
+extern void* mem_00925134;
+
+// @name copyRangeIntoStringVectorRecord
+// @class Unknown
+// @summary Thiscall(self in ECX, one stack arg `in` = 20-byte-element range with begin/end at +0x04/+0x08). Resets self's begin/end/cap, allocates count*20 bytes for the range, then fills self via the 6-arg helper 0x0057E380 and returns self. On any exception, clears self and rethrows.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+void* fn_00559890(void* self, void* in) {
+    using InvalidParamFn = void (*)();
+    auto invalid_parameter = []() {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    };
+
+    try {
+        // Range of `in` (begin at +0x04, end at +0x08).
+        uint8_t* inBegin = lift_field<uint8_t*>(in, 0x04);
+        uint8_t* inEnd = lift_field<uint8_t*>(in, 0x08);
+
+        // count = (end - begin) / 20 (signed), or 0 when begin is null.
+        int32_t count = 0;
+        if (inBegin != nullptr) {
+            count = static_cast<int32_t>(inEnd - inBegin) / 20;
+        }
+
+        // Reset self's begin/end/cap.
+        lift_field<void*>(self, 0x04) = nullptr;
+        lift_field<void*>(self, 0x08) = nullptr;
+        lift_field<void*>(self, 0x0C) = nullptr;
+
+        if (count == 0) {
+            return self;
+        }
+
+        // Overflow guard: count * 20 must fit in 32 bits.
+        if (static_cast<uint32_t>(count) > 0x0CCCCCCCu) {
+            ext_00405FB0(nullptr);  // ecx == 0 at this call site; throws
+        }
+
+        uint8_t* buf = static_cast<uint8_t*>(
+            ext_006226A0(static_cast<uint32_t>(count)));
+
+        lift_field<uint8_t*>(self, 0x04) = buf;
+        lift_field<uint8_t*>(self, 0x08) = buf;
+        lift_field<uint8_t*>(self, 0x0C) = buf + static_cast<ptrdiff_t>(count) * 20;
+
+        // Range sanity checks: begin must not exceed end (both checks in the asm).
+        if (lift_field<uint8_t*>(in, 0x04) > lift_field<uint8_t*>(in, 0x08)) {
+            invalid_parameter();
+        }
+        if (lift_field<uint8_t*>(in, 0x04) > lift_field<uint8_t*>(in, 0x08)) {
+            invalid_parameter();
+        }
+
+        uint8_t* selfBegin = lift_field<uint8_t*>(self, 0x04);
+
+        // The asm overwrites the low byte of its stack arg with 0 and passes
+        // that value twice to the helper.
+        uint32_t argClean = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(in)) & 0xFFFFFF00u;
+
+        void* newEnd = ext_0057E380(inBegin, inEnd, selfBegin, self, argClean, argClean);
+        lift_field<void*>(self, 0x08) = newEnd;
+    } catch (...) {
+        // SEH cleanup funclet: clear self, then rethrow.
+        ext_005597C0(self);
+        (void)&ext_006A6DD2;  // original rethrow thunk; replaced by `throw;`
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_00559890
