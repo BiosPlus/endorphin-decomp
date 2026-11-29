@@ -4854,3 +4854,73 @@ void fn_0047C000(void* self, uint32_t* out, uint32_t arg2, uint32_t arg3, uint32
     out[1] = newPos;
 }
 } // namespace lift_0047C000
+
+// [0x0047C8F0] sub_0047C8F0 (168 bytes)
+namespace lift_0047C8F0 {
+extern uint32_t ext_004779E0(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+extern void ext_0047C000(void* self, uint32_t* out, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern int mem_00925134;
+
+// @name Unknown::insertIfLessThanIter_0047C8F0
+// @class Unknown
+// @summary Validates a [first,last] range in the object, calls ext_004779E0 to locate an iterator, and if the iterator is valid and *arg1 is not less than *iterator returns false, otherwise calls ext_0047C000 to insert and returns true.
+// @field Unknown +0x04 uint32_t first
+// @field Unknown +0x08 uint32_t last
+
+// Stands in for the CRT _invalid_parameter_noinfo IAT slot (mem_00925134).
+[[noreturn]] static void invalidParameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Reads a 32-bit value at a target-process address.
+static inline uint32_t load32(uint32_t addr) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+// Calling convention: this in ecx, one stack arg (arg1, a pointer to a uint32),
+// callee cleans up 4 bytes (ret 4). Returns al (bool).
+bool fn_0047C8F0(void* self, uint32_t arg1) {
+    const uint32_t selfAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // Stack byte at [esp+0xc] is zeroed; the original then reads the dword
+    // covering it as the 4th argument to ext_004779E0. Only the low byte is
+    // defined here; the upper bytes in the original are stale stack contents.
+    uint32_t flagSlot = 0;
+
+    const uint32_t firstInit = lift_field<uint32_t>(self, 0x4);
+    const uint32_t lastInit = lift_field<uint32_t>(self, 0x8);
+    if (firstInit > lastInit) {
+        invalidParameter();
+    }
+
+    const uint32_t first = lift_field<uint32_t>(self, 0x4);
+    if (first > lift_field<uint32_t>(self, 0x8)) {
+        invalidParameter();
+    }
+
+    const uint32_t iter = ext_004779E0(first, lastInit, arg1, flagSlot, 0);
+
+    uint32_t last = lift_field<uint32_t>(self, 0x8);
+    if (lift_field<uint32_t>(self, 0x4) > last) {
+        invalidParameter();
+    }
+    if (selfAddr == 0) {
+        invalidParameter();
+    }
+
+    if (iter != last) {
+        if (iter >= lift_field<uint32_t>(self, 0x8)) {
+            invalidParameter();
+        }
+        if (load32(arg1) >= load32(iter)) {
+            return false;
+        }
+    }
+
+    // Insert path (original: label 0x47C97E).
+    uint32_t out[2] = {0, 0};
+    ext_0047C000(self, out, selfAddr, iter, arg1);
+    return true;
+}
+} // namespace lift_0047C8F0
