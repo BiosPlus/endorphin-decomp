@@ -3440,3 +3440,112 @@ int32_t __thiscall fn_006FD980(void* self, int32_t arg1) {
 }
 } // namespace lift_006FD480
 } // namespace lift_006FD980
+
+// [0x006FD600] sub_006FD600 (320 bytes)
+namespace lift_006FD600 {
+extern void* __thiscall ext_006FDF70(void* self, int32_t arg1);
+extern int32_t __fastcall ext_00715550(void* self);
+extern int32_t __cdecl ext_007021F0(void);
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg1);
+extern int32_t mem_00B5E400;
+extern int32_t mem_00B5EB78;
+
+namespace {
+
+// The original reaches these paths via `xor ecx,ecx; mov edx,[ecx]` (virtual call
+// on a null `this`) and faults. Modeled as a hard abort.
+[[noreturn]] void fault_null_vcall() {
+    std::abort();
+}
+
+// ext_00715550 returns a 32-bit pointer-sized value in eax.
+void* ptr_from_int32(int32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+} // namespace
+
+// @name Unknown::LookupIndexedValue_006FD600
+// @class Unknown
+// @summary Resolves a key via a lookup object; returns an indexed value from it, or validates a 12-byte table entry and forwards to a virtual method on the resolved object.
+// @field Unknown +0x04 void* field_0x04
+int32_t fn_006FD600(void* self, int32_t index, int32_t key) {
+    void* found = ext_006FDF70(self, key);
+    if (!found) {
+        return 0;
+    }
+
+    void* r = ptr_from_int32(ext_00715550(found));
+    if (!r) {
+        return 0;
+    }
+
+    // r+0x04: mode. Modes 0 and 2 index directly into r's int32 array at +0x18.
+    int32_t mode = lift_field<int32_t>(r, 0x04);
+    if (mode == 0 || mode == 2) {
+        if (index < 0 || index >= lift_field<int32_t>(r, 0x08)) {
+            return 0;
+        }
+        int32_t* arr = lift_field<int32_t*>(r, 0x18);
+        return arr[index];
+    }
+
+    void* s = lift_field<void*>(self, 0x04);
+    if (!s) {
+        return 0;
+    }
+    // vtable slot +0x0C (index 3), no args.
+    void** vtS = *reinterpret_cast<void***>(s);
+    void* n = reinterpret_cast<void* (__thiscall*)(void*)>(vtS[3])(s);
+
+    // Limit: n+0x14, or the same field on ext_006FA5A0(n, ext_006FC6E0(gv)).
+    int32_t gv = ext_007021F0();
+    int32_t limit;
+    if (gv == -1 || gv == mem_00B5E400) {
+        limit = lift_field<int32_t>(n, 0x14);
+    } else {
+        void* q = ext_006FA5A0(n, ext_006FC6E0(static_cast<uint32_t>(gv)));
+        limit = lift_field<int32_t>(q, 0x14);
+    }
+    if (index >= limit) {
+        return 0;
+    }
+
+    // Entry table: n+0x10 (or q2+0x10), 12-byte entries {int32 key; void* p;}.
+    int32_t gv2 = ext_007021F0();
+    uint8_t* table;
+    if (gv2 == -1 || gv2 == mem_00B5E400) {
+        table = lift_field<uint8_t*>(n, 0x10);
+    } else {
+        void* q2 = ext_006FA5A0(n, ext_006FC6E0(static_cast<uint32_t>(gv2)));
+        table = lift_field<uint8_t*>(q2, 0x10);
+    }
+    uint8_t* entry = table + static_cast<ptrdiff_t>(index) * 12;
+
+    void* P = lift_field<void*>(entry, 0x04);
+    if (!P || lift_field<int32_t>(P, 0x00) != lift_field<int32_t>(entry, 0x00)) {
+        fault_null_vcall();
+    }
+
+    // P+0x04 = Q; Q vtable slot +0x14 (index 5) takes mem_00B5EB78 and returns bool.
+    void* Q = lift_field<void*>(P, 0x04);
+    if (!Q) {
+        fault_null_vcall();
+    }
+    void** vtQ = *reinterpret_cast<void***>(Q);
+    uint8_t ok = reinterpret_cast<uint8_t (__thiscall*)(void*, int32_t)>(vtQ[5])(Q, mem_00B5EB78);
+    if (!ok) {
+        fault_null_vcall();
+    }
+
+    // R = Q+0x04; S = R+0x04; return S->vtable[+0x12C] (index 75).
+    void* R = lift_field<void*>(Q, 0x04);
+    if (!R) {
+        fault_null_vcall();
+    }
+    void* S = lift_field<void*>(R, 0x04);
+    void** vtS2 = *reinterpret_cast<void***>(S);
+    return reinterpret_cast<int32_t (__thiscall*)(void*)>(vtS2[75])(S);
+}
+} // namespace lift_006FD600
