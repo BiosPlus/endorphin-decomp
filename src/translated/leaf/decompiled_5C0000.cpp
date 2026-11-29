@@ -3489,3 +3489,60 @@ void fn_005C17B0(void* self, const char* arg) {
     reinterpret_cast<StringDtor>(mem_00924FF4)(str);
 }
 } // namespace lift_005C17B0
+
+// [0x005CC7D0] sub_005CC7D0 (335 bytes)
+namespace lift_005CC7D0 {
+// Known callee 0x005CC2F0 (124B): initializes the freshly allocated object (thiscall, ECX = self); returns eax.
+extern void* __thiscall ext_005CC2F0(void* self);
+// Known callee 0x005CC390 (131B): thiscall, ECX = self, one stack arg (the RTDynamicCast result); returns eax.
+extern void* __thiscall ext_005CC390(void* self, void* arg);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast).
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates the 0x1A0-byte object).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x005C3390: getTypeNameWrapped (fills a std::string with the type_info name and returns a pointer to it).
+extern void* ext_005C3390(void* outStr);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall; stores c_str() as the message, sets vtable, copies the std::string; returns self).
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException).
+extern void ext_006A6DD2(void* obj, uint32_t throwInfo);
+// MSVCP80 std::string constructor from const char* (IAT slot 0x00924FE4), thiscall.
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* str);
+// MSVCP80 std::string operator+ (IAT slot 0x00924FD0): hidden return buffer, lhs, rhs.
+extern void* (__cdecl* mem_00924FD0)(void* ret, const void* lhs, const void* rhs);
+
+// @name descriptiveName_005CC7D0
+// @summary If arg is null, allocates a 0x1A0-byte object and returns ext_005CC2F0 on it (or null on allocation failure). Otherwise dynamic-casts arg; on success allocates a 0x1A0-byte object and returns ext_005CC390(obj, castResult). On cast failure builds a "<type name>"-based message and throws a StringExceptionWithMember.
+void* fn_005CC7D0(void* arg) {
+    // The MSVC SEH frame (fs:[0] chain, try-state writes) is compiler bookkeeping with no
+    // portable equivalent and is omitted; the data flow is kept.
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x1A0u);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005CC2F0(obj);
+    }
+
+    void* castResult = ext_006A6E9E(arg, 0, 0x00A8AFF4u, 0x00A2FC0Cu, 0);
+    if (castResult != nullptr) {
+        void* obj = ext_006A5C62(0x1A0u);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005CC390(obj, castResult);
+    }
+
+    alignas(4) uint8_t typeName[0x1C];
+    alignas(4) uint8_t literal[0x1C];
+    alignas(4) uint8_t concat[0x1C];
+    alignas(4) uint8_t excObj[0x20];
+
+    void* typeNameStr = ext_005C3390(typeName);
+    mem_00924FE4(literal, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F9D4u)));
+    mem_00924FD0(concat, literal, typeNameStr);
+    ext_00403560(excObj, concat);
+    ext_006A6DD2(excObj, 0x009D47A4u);
+    return nullptr;
+}
+} // namespace lift_005CC7D0
