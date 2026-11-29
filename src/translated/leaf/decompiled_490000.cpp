@@ -4030,3 +4030,33 @@ void* __thiscall fn_00495320(void* self, int32_t index) {
     return result;
 }
 } // namespace lift_00495320
+
+// [0x004921E0] sub_004921E0 (37 bytes)
+namespace lift_004921E0 {
+// Known callee 0x004916B0: InvokeWithStaticInitAndStringArg (Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).)
+extern void ext_004916B0(void* self, const char* arg0);
+// Known callee 0x00492150: LoadNamedString (Builds a temp string from literal 0x00A34588, optionally assigns arg-derived text into self+0x18, then stores the result of ext_00476360(self+0x08) into *out and returns out.)
+extern void* ext_00492150(void* self, uint32_t* out, const char* arg);
+// Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.)
+extern void* ext_006798D0();
+extern uint32_t mem_00A9FAE8;
+
+// @name sub_004921E0
+// @summary Saves the incoming ECX in a stack slot, fetches the guarded global container, calls LoadNamedString on it, then invokes InvokeWithStaticInitAndStringArg with &slot and the string at mem_00A9FAE8.
+void fn_004921E0(void* self) {
+    // push ecx: the incoming ECX is saved in a local dword slot.
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // The original passes (0, &slot) to sub_006798D0 (callee-cleaned); the lifted callee takes no arguments.
+    void* container = ext_006798D0();
+
+    // mov ecx, eax; call sub_00492150 (thiscall, ECX = container).
+    ext_00492150(container, &slot, nullptr);
+
+    // push dword ptr [mem_00A9FAE8]; lea ecx, [esp+4]; call sub_004916B0.
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAE8));
+    ext_004916B0(&slot, name);
+
+    // pop ecx; ret
+}
+} // namespace lift_004921E0
