@@ -5179,3 +5179,55 @@ void fn_00473390(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_00473390
+
+// [0x004732F0] sub_004732F0 (145 bytes)
+namespace lift_004732F0 {
+// Known callee 0x00472350: sub_00472350 (205 bytes, thiscall on self)
+extern void __thiscall ext_00472350(void* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void __thiscall ext_0065C640(void* self);
+// Known callee 0x00662080: sub_00662080 (Reads the pointer at self+0x04, loads the int32 at that object's +0x130, and forwards it as the argument to ext_00661F70 using the original self as `this`.)
+extern void __thiscall ext_00662080(void* self);
+// Known callee 0x005973F0: sub_005973F0 (121 bytes, thiscall on self)
+extern void __thiscall ext_005973F0(void* self);
+// Known callee 0x00472BA0: sub_00472BA0 (226 bytes, thiscall on self)
+extern void __thiscall ext_00472BA0(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void __thiscall ext_0065C650(void* self);
+
+namespace {
+
+using vfunc_getlock_t = void*(__thiscall*)(void* self);
+using vfunc_void_t = void(__thiscall*)(void* self);
+
+} // namespace
+
+// @name Unknown::lockedDispatch_004732F0
+// @summary Calls sub_00472350, acquires the lock returned by vtable slot 0x1D8 of the object at +0x30, runs sub_00662080 and sub_005973F0 on the self fields, calls sub_00472BA0, then calls vtable slot 0x154 of the +0x30 object and releases the lock.
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xF8 void* field_0xF8
+void __thiscall fn_004732F0(void* self) {
+    ext_00472350(self);
+
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void** vtbl30 = lift_field<void**>(obj30, 0);
+    auto getLock = lift_field<vfunc_getlock_t>(vtbl30, 0x1D8);
+    void* lock = getLock(obj30);
+
+    ext_0065C640(lock);
+
+    void* f0xF8 = lift_field<void*>(self, 0xF8);
+    ext_00662080(reinterpret_cast<uint8_t*>(f0xF8) + 0xCC);
+
+    void* fieldCC = lift_field<void*>(self, 0xCC);
+    ext_005973F0(fieldCC);
+
+    ext_00472BA0(self);
+
+    auto vfunc154 = lift_field<vfunc_void_t>(vtbl30, 0x154);
+    vfunc154(obj30);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_004732F0
