@@ -4586,3 +4586,51 @@ bool __thiscall fn_0041E160(void* self, const uint32_t* a, const uint32_t* b, ui
     return false;
 }
 } // namespace lift_0041E160
+
+// [0x0041A5A0] sub_0041A5A0 (172 bytes)
+namespace lift_0041A5A0 {
+// Known callee 0x0041A530: Unknown::lowerBoundValue_0041A530 (thiscall, key -> 32-bit value at node+0x10, 0 if none).
+extern uint32_t ext_0041A530(void* self, uint32_t key);
+// Known callee 0x00414410: exception-object ctor (this=exc, msg string, &key).
+extern void ext_00414410(void* self, void* msg, const uint32_t* key);
+// Known callee 0x0045E770: sub_0045E770 (Auto-lifted clone of 0x00493270 _Tree::insertUniqueAtHint; this, out, pair*).
+extern void ext_0045E770(void* self, void* out, void* pair);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
+extern void ext_006A6DD2(void* exc, const void* info);
+// Metadata-only thunks (listed in CALLEES, absent from the asm bytes).
+extern void ext_006A610C();
+extern void ext_006A6148();
+// .data slot holding the guest address of the throw message literal (0x0092D4EC).
+extern int mem_00A2EDD4;
+// IAT slot for MSVCP80 basic_string(const char*) ctor.
+extern int mem_00924FE4;
+
+using StringCtorFn = void (*)(void* self, const char* s);
+
+// @name Unknown::insertUniqueOrThrow_0041A5A0
+// @class Unknown
+// @summary Throws if the tree already has a nonzero value for key; otherwise inserts the (key,value) pair via insertUniqueAtHint and returns value.
+uint32_t __thiscall fn_0041A5A0(void* self, uint32_t key, uint32_t value) {
+    if (ext_0041A530(self, key) != 0) {
+        // Duplicate key: build the message std::string and throw (noreturn in the original).
+        alignas(8) uint8_t msg[0x1C];
+        alignas(8) uint8_t exc[0x18];
+        const char* text = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A2EDD4)));
+        StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+        str_ctor(msg, text);
+        ext_00414410(exc, msg, &key);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    // Insert path: out slot (written by callee) and the {key,value} pair on the stack.
+    uint32_t out = 0;
+    uint32_t pair[2] = {key, value};
+    ext_0045E770(self, &out, pair);
+    // Original returns the value argument (eax = edi).
+    // Metadata-only callees (not called in the asm bytes): address-take only, no call emitted.
+    (void)&ext_006A610C;
+    (void)&ext_006A6148;
+    return value;
+}
+} // namespace lift_0041A5A0
