@@ -2848,3 +2848,72 @@ extern void __fastcall fn_006C2CE0(void* self, int edx_unused, void* arg)
 }
 } // namespace lift_006C2B60
 } // namespace lift_006C2CE0
+
+// [0x006C2BB0] Unknown::invokeNamedChildEntry_006C2BB0 (176 bytes)
+namespace lift_006C2BB0 {
+extern uint32_t ext_00708000(void* self, const char* name);
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* ext_006FA5A0(void* self, uint32_t arg);
+extern uint32_t ext_006C1B30(void* self);
+extern int mem_00B5D448;
+extern int mem_00B5E400;
+
+// Reinterpret a 32-bit guest address value as a host pointer.
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::invokeNamedChildEntry_006C2BB0
+// @class Unknown
+// @summary Looks up a named child under self->+0xF0, validates a list head against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0xF0 uint32_t field_0xF0
+uint32_t fn_006C2BB0(void* self) {
+    const uint32_t root = lift_field<uint32_t>(self, 0xF0);
+    const uint32_t child = ext_00708000(
+        as_ptr(root),
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA8934u)));
+    if (child == 0) {
+        return 0;
+    }
+
+    int32_t key = mem_00B5D448;
+    int32_t count;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(child), ext_006FC6E0(static_cast<uint32_t>(key)));
+        count = lift_field<int32_t>(entry, 0x14);
+        key = mem_00B5D448;
+    } else {
+        count = lift_field<int32_t>(as_ptr(child), 0x14);
+    }
+    if (count <= 0) {
+        return 0;
+    }
+
+    uint32_t list_head;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(child), ext_006FC6E0(static_cast<uint32_t>(key)));
+        list_head = lift_field<uint32_t>(entry, 0x10);
+    } else {
+        list_head = lift_field<uint32_t>(as_ptr(child), 0x10);
+    }
+
+    const uint32_t node = lift_field<uint32_t>(as_ptr(list_head), 0x04);
+    if (node == 0) {
+        return 0;
+    }
+    if (lift_field<uint32_t>(as_ptr(node), 0x00) !=
+        lift_field<uint32_t>(as_ptr(list_head), 0x00)) {
+        return 0;
+    }
+
+    const uint32_t target = lift_field<uint32_t>(as_ptr(node), 0x04);
+    if (target == 0) {
+        return 0;
+    }
+    return ext_006C1B30(as_ptr(target));
+}
+} // namespace lift_006C2BB0
