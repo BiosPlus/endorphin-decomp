@@ -3393,3 +3393,23 @@ uint32_t fn_0071B070(uint32_t arg0, uint32_t arg1) {
     return ext_0071CDA0(arg0, arg1);
 }
 } // namespace lift_0071B070
+
+// [0x00713510]
+namespace lift_00713510 {
+// @name Unknown::initAndReturnSelf_00713510
+// @class Unknown
+// @summary Calls sub_00712EB0 with the stack argument, sets vptr to 0x009960F0, clears +0x08, sets +0x04 to 8, and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+
+extern void ext_00712EB0(uint32_t arg);
+
+uint32_t* fn_00713510(uint32_t* self, uint32_t arg) {
+    ext_00712EB0(arg);
+    self[0] = 0x009960F0u;  // vtable
+    self[2] = 0u;           // +0x08
+    self[1] = 8u;           // +0x04
+    return self;
+}
+} // namespace lift_00713510
