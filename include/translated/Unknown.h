@@ -300,7 +300,7 @@ struct Unknown_Fields {
     // +0x4   void**                   field_0x04  (evidence: 0x0043D710) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04[0x14]  (evidence: 0x006E72D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   unknown                  field_0x4  (evidence: 0x005CFEC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x4  (evidence: 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x005B70E0, 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    fileRecord  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 first  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x4
@@ -1698,7 +1698,7 @@ struct Unknown_Fields {
     // +0xAC  int32_t                  field_0xAC  (evidence: 0x007CDB70) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 field_0xAC  (evidence: 0x005CE940, 0x0072DB80, 0x007554F0, 0x00757590, 0x00776A90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00441C10, 0x0044CE90) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    field_0xAC  (evidence: 0x005B67C0, 0x005B7000, 0x005B7020, 0x007391F0, 0x00739E90, 0x00757520, 0x00759D40, 0x00776A20, 0x00777B90, 0x0077E760, 0x0077E880, 0x0077E9A0, 0x0077EAB0, 0x0077EBC0, 0x0077EDA0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    field_0xAC  (evidence: 0x005B67C0, 0x005B7000, 0x005B7020, 0x007391F0, 0x00739E90, 0x00757520, 0x00759D40, 0x0075B400, 0x00776A20, 0x00777B90, 0x0077E760, 0x0077E880, 0x0077E9A0, 0x0077EAB0, 0x0077EBC0, 0x0077EDA0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  DWORD                    field_0xac  (evidence: 0x00772050, 0x00774A70) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  float                    field_0xac  (evidence: 0x00608350, 0x00611100) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  int32_t                  field_0xac  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xAC
@@ -2117,7 +2117,7 @@ struct Unknown_Fields {
     // +0x158 float                    field_0x158  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint32_t                 field_0x158  (evidence: 0x00434A00, 0x005B6B90, 0x005B6FC0, 0x005B6FE0, 0x005B7040, 0x006C3150, 0x006C31E0) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint8_t                  field_0x158  (evidence: 0x00455410) // CONFLICT: multiple definitions at +0x158
-    // +0x158 void*                    field_0x158  (evidence: 0x005B67A0, 0x005B67C0, 0x005B6980, 0x005B6A10, 0x005B6A80, 0x005B6AF0, 0x005B6B60, 0x005B6BF0, 0x005B6C20, 0x005B6C50, 0x005B6D20, 0x005B6D90, 0x005B6E00, 0x005B7000, 0x005B7020, 0x005B7040, 0x005B7260, 0x005B72A0, 0x005C3070, 0x005C30D0, 0x006C3040, 0x006C3120, 0x006C3180, 0x006C31B0) // CONFLICT: multiple definitions at +0x158
+    // +0x158 void*                    field_0x158  (evidence: 0x005B67A0, 0x005B67C0, 0x005B6980, 0x005B6A10, 0x005B6A80, 0x005B6AF0, 0x005B6B60, 0x005B6BF0, 0x005B6C20, 0x005B6C50, 0x005B6D20, 0x005B6D90, 0x005B6E00, 0x005B7000, 0x005B7020, 0x005B7040, 0x005B70E0, 0x005B7260, 0x005B72A0, 0x005C3070, 0x005C30D0, 0x006C3040, 0x006C3120, 0x006C3180, 0x006C31B0) // CONFLICT: multiple definitions at +0x158
     // +0x158 void*                    field_158  (evidence: 0x005B6BC0) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint8_t                  flag  (evidence: 0x00455B50) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint32_t field_0x158 (child pointer; non-null selects the forward path)  (evidence: 0x005B7040) // CONFLICT: multiple definitions at +0x158

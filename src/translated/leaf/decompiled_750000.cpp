@@ -383,3 +383,25 @@ void fn_00757150(void* self, void* arg) {
     ext_00757520(self, arg);
 }
 } // namespace lift_00757150
+
+// [0x0075B400] sub_0075B400 (47 bytes)
+namespace lift_0075B400 {
+extern void ext_007275F0(void* self, const char* name);
+extern void ext_00727C80(void* self, int32_t value);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+
+extern const char mem_00AACD0C[];
+
+// @name Unknown::initShadowSectionDefaults_0075B400
+// @class Unknown
+// @summary Takes the sub-object at this+0xAC+4, applies the string name at mem_00AACD0C and value 0xC2 to it, refreshes it via conditionalRefresh_007283B0, and returns true.
+// @field Unknown +0xAC void* field_0xAC
+bool fn_0075B400(void* self) {
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, mem_00AACD0C);
+    ext_00727C80(sub, 0xC2);
+    ext_007283B0(sub);
+    return true;
+}
+} // namespace lift_0075B400
