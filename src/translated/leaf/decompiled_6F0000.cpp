@@ -3549,3 +3549,81 @@ int32_t fn_006FD600(void* self, int32_t index, int32_t key) {
     return reinterpret_cast<int32_t (__thiscall*)(void*)>(vtS2[75])(S);
 }
 } // namespace lift_006FD600
+
+// [0x006FD870] sub_006FD870 (272 bytes)
+namespace lift_006FD870 {
+// Known callee 0x006FDF70: sub_006FDF70 (32B). Stdcall, one arg, returns handle/object pointer.
+extern uint32_t __stdcall ext_006FDF70(uint32_t handle);
+// Known callee 0x00715550: sub_00715550 (Getter returning int32_t field at offset +0xC.)
+extern int32_t __fastcall ext_00715550(void* self);
+// Unknown callee 0x006D57D0: sub_006D57D0 (368B). Cdecl, 3 args; builds the key object in dst.
+extern void ext_006D57D0(void* dst, const void* fmt, uint32_t key);
+// Known callee 0x006BADB0: this-adjustor thunk (+0x4 to this), returns eax which is used as a pointer.
+extern uint32_t __fastcall ext_006BADB0(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006B9D70: pure jump thunk; used as the destructor of the key object (ecx = this).
+extern void __fastcall ext_006B9D70(void* self);
+// Data constant 0x00AA86F8: format string passed to ext_006D57D0.
+extern const uint8_t mem_00AA86F8[];
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Equality of two NUL-terminated byte strings (same result as strcmp(a, b) == 0).
+static inline bool cstr_equal(const unsigned char* a, const unsigned char* b) {
+    while (*a != 0) {
+        if (*a != *b) return false;
+        ++a;
+        ++b;
+    }
+    return *b == 0;
+}
+
+// @name FindEntryIndexByKey
+// @summary Resolves handle arg2 to an entry list and returns the index of the first entry whose name string equals the key string built from arg1, or -1 if none matches.
+// @field Unknown +0x08 int32_t count
+// @field Unknown +0x18 uint32_t items
+int32_t __stdcall fn_006FD870(uint32_t key, uint32_t handle) {
+    int32_t result = -1;
+
+    uint32_t r = ext_006FDF70(handle);
+    if (r == 0) {
+        return -1;
+    }
+
+    uint32_t list = static_cast<uint32_t>(ext_00715550(as_ptr(r)));
+    if (list == 0) {
+        return -1;
+    }
+
+    // Stack-resident key object (frame slot at esp+0x14 in the original; size is the
+    // remaining frame room, so this is an upper bound).
+    alignas(8) uint8_t obj[0x4C];
+    ext_006D57D0(obj, mem_00AA86F8, key);
+
+    if (key != 0) {
+        int32_t count = lift_field<int32_t>(as_ptr(list), 0x08);
+        uint32_t items = lift_field<uint32_t>(as_ptr(list), 0x18);
+        const uint32_t* item_arr = reinterpret_cast<const uint32_t*>(as_ptr(items));
+
+        for (int32_t i = 0; i < count; ++i) {
+            uint32_t entry = item_arr[i];
+            uint32_t entry_name_obj = ext_006BADB0(as_ptr(entry));
+            const unsigned char* entry_name =
+                reinterpret_cast<const unsigned char*>(as_ptr(static_cast<uint32_t>(ext_006E7460(obj))));
+            const unsigned char* entry_str =
+                reinterpret_cast<const unsigned char*>(as_ptr(entry_name_obj));
+
+            if (cstr_equal(entry_name, entry_str)) {
+                result = i;
+                break;
+            }
+        }
+    }
+
+    ext_006B9D70(obj);
+    return result;
+}
+} // namespace lift_006FD870
