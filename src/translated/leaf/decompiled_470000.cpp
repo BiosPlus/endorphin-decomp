@@ -4347,3 +4347,27 @@ void* fn_00475160(void* self, void* src) {
     return self;
 }
 } // namespace lift_00475160
+
+// [0x00475900] sub_00475900 (81 bytes)
+namespace lift_00475900 {
+// Known callee 0x00475160: StdVectorString::copyAssignFromRange_00475160 (Resets a std::vector<std::string> and copy-constructs the 0x20-byte string elements of the source vector's [first,last) range into freshly allocated storage (no-op when the source range is empty).)
+extern void* ext_00475160(void* self, void* src);
+// MSVCP80 basic_string copy-constructor import slot (IAT entry at 0x00924FE0).
+extern void* mem_00924FE0;
+
+// @name Unknown::copyConstruct_00475900
+// @class Unknown
+// @summary Copy-constructs a two-part object: copies the leading std::string from src, then copy-assigns the vector<std::string> range at +0x1C from src; returns self.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C std::vector<std::string> field_0x1C
+void* fn_00475900(void* self, void* src) {
+    using StringCopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+    // Indirect call through the IAT slot, as the original `call dword ptr [0x924fe0]`.
+    const StringCopyCtorFn copyCtor = *reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0);
+    copyCtor(self, src);
+
+    // The original passes this+0x1C (ECX) and the same src argument to the vector range copy.
+    ext_00475160(static_cast<unsigned char*>(self) + 0x1C, src);
+    return self;
+}
+} // namespace lift_00475900
