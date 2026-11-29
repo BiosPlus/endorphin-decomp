@@ -6489,3 +6489,53 @@ void __thiscall fn_00668000(void* self) {
     dtor(base);
 }
 } // namespace lift_00668000
+
+// [0x00667D40]
+namespace lift_00667D40 {
+// @name Unknown::copyTree_00667D40
+// @class Unknown
+// @summary Copies an RB-tree from src into self, updating size and leftmost/rightmost sentinel pointers
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+
+
+extern void* __thiscall ext_00667BB0(void* self, void* node, void* parent);
+
+void __thiscall fn_00667D40(void* self, void* src) {
+    void* selfHead = lift_field<void*>(self, 0x04);
+    void* srcHead = lift_field<void*>(src, 0x04);
+    void* srcRoot = lift_field<void*>(srcHead, 0x04);
+
+    void* newRoot = ext_00667BB0(self, srcRoot, selfHead);
+    lift_field<void*>(selfHead, 0x04) = newRoot;
+
+    lift_field<uint32_t>(self, 0x08) = lift_field<uint32_t>(src, 0x08);
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* root = lift_field<void*>(head, 0x04);
+
+    if (lift_field<uint8_t>(root, 0xC1) != 0) {
+        lift_field<void*>(head, 0x00) = head;
+        void* h = lift_field<void*>(self, 0x04);
+        lift_field<void*>(h, 0x08) = h;
+        return;
+    }
+
+    void* leftmost = root;
+    void* left = lift_field<void*>(leftmost, 0x00);
+    while (lift_field<uint8_t>(left, 0xC1) == 0) {
+        leftmost = left;
+        left = lift_field<void*>(leftmost, 0x00);
+    }
+    lift_field<void*>(head, 0x00) = leftmost;
+
+    void* h = lift_field<void*>(self, 0x04);
+    void* rightmost = lift_field<void*>(h, 0x04);
+    void* right = lift_field<void*>(rightmost, 0x08);
+    while (lift_field<uint8_t>(right, 0xC1) == 0) {
+        rightmost = right;
+        right = lift_field<void*>(rightmost, 0x08);
+    }
+    lift_field<void*>(h, 0x08) = rightmost;
+}
+} // namespace lift_00667D40
