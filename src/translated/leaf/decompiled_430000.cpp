@@ -6846,3 +6846,22 @@ void fn_0043A4C0(void* self, void* out, uint32_t a2, uint32_t pos, uint32_t cont
     lift_field<uint32_t>(out, 4) = res;
 }
 } // namespace lift_0043A4C0
+
+// [0x0043E6F0]
+namespace lift_0043E6F0 {
+extern void ext_0043E3D0(uint32_t a, uint32_t z0, uint32_t b0, uint32_t c0,
+                             uint32_t z1, uint32_t b1, uint32_t c1,
+                             uint32_t z2, uint32_t b2, uint32_t c2,
+                             uint32_t d0, uint32_t d1, uint32_t d2);
+
+// @name expandArgsAndForward
+// @summary Forwards its args to sub_0043E3D0, expanding them into three {0,x,y} triples plus three copies of arg1; returns arg1.
+uint32_t sub_0043E6F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                      uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8,
+                      uint32_t a9, uint32_t a10)
+{
+    (void)a2; (void)a5; (void)a8;
+    ext_0043E3D0(a1, 0, a3, a4, 0, a6, a7, 0, a9, a10, a1, a1, a1);
+    return a1;
+}
+} // namespace lift_0043E6F0
