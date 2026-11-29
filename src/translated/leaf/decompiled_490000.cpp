@@ -3633,3 +3633,68 @@ void __thiscall fn_004920A0(void* self, uint32_t arg) {
     ext_00491FE0(self, out, self, end, arg);
 }
 } // namespace lift_004920A0
+
+// [0x0049EEE0] sub_0049EEE0 (219 bytes)
+namespace lift_0049EEE0 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Callee 0x004148F0 (43B): range copy helper; returns end pointer of the copied range.
+extern void* ext_004148F0(void* srcBegin, void* srcEnd, void* dstBegin, void* self, uint32_t slotA, uint32_t slotB);
+// Callee 0x00436F30 (42B): destroys partially constructed self during unwind.
+extern void ext_00436F30(void* self);
+// Known callee 0x00519D50: allocate_8byte_elements (Allocates an array of 8-byte elements with overflow check, throwing std::bad_alloc on overflow.)
+extern void* ext_00519D50(uint32_t count);
+// IAT slot 0x925134: MSVCR80!_invalid_parameter_noinfo
+extern void (*mem_00925134)(void);
+
+// @name Unknown::copyEightByteRange_0049EEE0
+// @class Unknown
+// @summary Thiscall copy of an 8-byte-element range [begin,end) from src into a fresh buffer owned by self; zeroes self first, and on exception destroys self and rethrows.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0c void* field_0x0c
+void* fn_0049EEE0(void* self, void* src) {
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0c) = nullptr;
+
+    void* srcBegin = lift_field<void*>(src, 0x04);
+    void* srcEnd = lift_field<void*>(src, 0x08);
+
+    uint32_t count = 0;
+    if (srcBegin != nullptr) {
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(reinterpret_cast<uintptr_t>(srcEnd) -
+                                 reinterpret_cast<uintptr_t>(srcBegin)) >> 3);
+    }
+
+    if (count != 0) {
+        if (count > 0x1fffffffu) {
+            ext_00405FB0(self);
+        }
+        void* buf = ext_00519D50(count);
+        lift_field<void*>(self, 0x04) = buf;
+        lift_field<void*>(self, 0x08) = buf;
+        lift_field<void*>(self, 0x0c) =
+            reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(buf) + static_cast<uintptr_t>(count) * 8u);
+
+        try {
+            // Both IAT-guarded range checks (begin > end) collapse to one comparison.
+            if (reinterpret_cast<uintptr_t>(srcBegin) > reinterpret_cast<uintptr_t>(srcEnd)) {
+                mem_00925134();
+            }
+
+            void* dst = lift_field<void*>(self, 0x04);
+            // Original writes the low byte of the src argument slot to 0 and passes that slot twice.
+            uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)) & 0xFFFFFF00u;
+            void* end = ext_004148F0(srcBegin, srcEnd, dst, self, slot, slot);
+            lift_field<void*>(self, 0x08) = end;
+        } catch (...) {
+            ext_00436F30(self);
+            throw;
+        }
+    }
+
+    return self;
+}
+} // namespace lift_0049EEE0
