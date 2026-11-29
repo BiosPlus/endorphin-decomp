@@ -2932,3 +2932,43 @@ void* fn_00521D80(void* src) {
     return ext_00521D00(obj);
 }
 } // namespace lift_00521D80
+
+// [0x00521C50] sub_00521C50 (165 bytes)
+namespace lift_00521C50 {
+// MSVCP80 std::basic_string<char> ctor/dtor, reached through their import slots
+// (mem_00924FE4 / mem_00924FF4). The string object is a 0x1C-byte buffer.
+using StringCtorFn = void(__thiscall*)(void* self, const char* text);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00AECC58;
+extern int mem_00AECC54;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00521C50
+// @class Unknown
+// @summary Lazily constructs the function-local static object at mem_00AECC54 (guarded by bit 0 of mem_00AECC58), then inserts a copy of the C string a1 into the sorted vector held at self+0x00 via ext_00475960, allowing duplicate rejection to throw.
+// @field Unknown +0x00 void* field_0x00
+extern void __thiscall fn_00521C50(void* self, const char* a1) {
+    uint8_t& guard = *reinterpret_cast<uint8_t*>(&mem_00AECC58);
+    if ((guard & 1u) == 0) {
+        guard |= 1u;
+        ext_0067A670(&mem_00AECC54);
+        lift_field<uint32_t>(&mem_00AECC54, 0) = 0x0095278Cu;
+    }
+
+    alignas(8) uint8_t name[0x1C];
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+    ctor(name, a1);
+
+    void* context = &mem_00AECC54;
+    (void)ext_00475960(lift_field<void*>(self, 0), name, &context, true);
+
+    dtor(name);
+}
+} // namespace lift_00521C50
