@@ -6282,3 +6282,28 @@ void* fn_0062D780(void* src) {
     return ext_0062CFA0(obj, castResult);
 }
 } // namespace lift_0062D780
+
+// [0x00627610]
+namespace lift_00627610 {
+extern void __thiscall ext_00647F20(void* self, void* arg);
+extern void __thiscall ext_00554490(void* self, void* arg);
+extern void __thiscall ext_00694880(void* self, void* arg);
+
+// @name Unknown::buildIdentityAndApply
+// @class Unknown
+// @summary Builds a 3x3 identity matrix, passes it to the sub-object's handler, then calls two helpers with this+0x54 and this+0x78; returns this+0x78.
+// @field Unknown +0x28 void* owner
+// @field Unknown +0x54 char field_0x54
+// @field Unknown +0x78 char field_0x78
+extern void* __fastcall fn_00627610(void* self) {
+    float m[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    char* p = (char*)self;
+    char* owner = *(char**)(p + 0x28);
+    char* a = *(char**)(owner + 0x158);
+    void* sub = *(void**)(a + 0xac);
+    ext_00647F20(sub, m);
+    ext_00554490(m, p + 0x54);
+    ext_00694880(m, p + 0x78);
+    return p + 0x78;
+}
+} // namespace lift_00627610
