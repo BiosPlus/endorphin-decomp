@@ -2679,3 +2679,33 @@ uint32_t __cdecl fn_006952F0(Bytes16_006952F0 args) {
     return result;
 }
 } // namespace lift_006952F0
+
+// [0x006953F0]
+namespace lift_006953F0 {
+// @name generateTimeSeed_006953F0
+// @summary Hashes the current 64-bit time and processor clock ticks into a 32-bit seed.
+
+
+struct Bytes16_006952F0 {
+    uint32_t w0;
+    uint32_t w1;
+    uint32_t w2;
+    uint32_t w3;
+};
+
+extern uint32_t __cdecl ext_006952F0(Bytes16_006952F0 args);
+extern int64_t(__cdecl* mem_00925310)(int64_t* timer);
+extern int32_t(__cdecl* mem_00925314)();
+
+uint32_t __cdecl fn_006953F0() {
+    uint64_t t = static_cast<uint64_t>(mem_00925310(nullptr));
+    uint32_t c = static_cast<uint32_t>(mem_00925314());
+    Bytes16_006952F0 args{
+        static_cast<uint32_t>(t),
+        static_cast<uint32_t>(t >> 32),
+        c,
+        0u,
+    };
+    return ext_006952F0(args);
+}
+} // namespace lift_006953F0
