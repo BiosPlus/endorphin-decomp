@@ -3714,3 +3714,178 @@ void* fn_006BA140(void* arg1, void* arg2, const char* arg3) {
 }
 } // namespace lift_006BA0C0
 } // namespace lift_006BA140
+
+// [0x006BD760] sub_006BD760 (912 bytes)
+namespace lift_006BD760 {
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern uintptr_t ext_006B99C0(void* self);
+// Known callee 0x006C3030: sub_006C3030 (Getter returning int32_t field at offset +0x158.)
+extern uintptr_t ext_006C3030(void* self);
+// Known callee 0x006C30F0: Unknown::GetSubobject158IfVirtualReturns4
+extern uintptr_t ext_006C30F0(void* self);
+// Known callee 0x006C3120: Unknown::getFieldObjIfStatus5
+extern uintptr_t ext_006C3120(void* self);
+// Known callee 0x006C3150: CheckChildReturnsSix_006C3150
+extern uintptr_t ext_006C3150(void* self);
+// Known callee 0x0070AB10: sub_0070AB10 (Returns global int32 value from mem_00B5EBA0.)
+extern int32_t ext_0070AB10();
+// Known callee 0x006FDF30: Unknown::CountMatchingByIndex
+extern int32_t ext_006FDF30(void* self, uint32_t index);
+// Known callee 0x006FDF90: Unknown::FindNthMatchingEntry
+extern uintptr_t ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern uintptr_t ext_006BC380(void* self);
+// Known callee 0x006BDAF0: Unknown::MatchesLinkedTag
+extern int32_t ext_006BDAF0(void* self);
+// Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex
+extern uintptr_t ext_006FC6E0(uint32_t index);
+// Callee 0x006FA5A0 (63B): thiscall(self, key) -> table entry object; obj+0x10 / obj+0x14 used by caller.
+extern uintptr_t ext_006FA5A0(void* self, uintptr_t key);
+// Known callee 0x006FB520: Unknown::loadPairViaPointer (pair.f0 = *src, pair.f4 = src; zeroed if src null.)
+extern void ext_006FB520(void* pair, void* src);
+// Known callee 0x006D2170: DynamicArray::InsertAt
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern int mem_00B5E400;
+extern int mem_00B5EB78;
+
+namespace {
+
+struct Pair8 {
+    void* first;   // pair +0: *src
+    void* second;  // pair +4: src
+};
+
+// Virtual call helper: slot = vtable byte offset / 4.
+template <typename R, typename... A>
+R vcall(void* obj, std::size_t slot, A... args) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<R (*)(void*, A...)>(vt[slot])(obj, args...);
+}
+
+// Selects child from pair (src must satisfy *src == pair.first, which
+// is how the original compares), then calls its vtable slot 0x12c/4.
+void* selectAndCall(const Pair8& pr) {
+    void* src = pr.second;
+    if (!src || *static_cast<void**>(src) != pr.first) return nullptr;
+    void* cand = lift_field<void*>(src, 4);
+    if (!cand) return nullptr;
+    return vcall<void*>(cand, 0x12c / 4);
+}
+
+// Linked record at rec: if MatchesLinkedTag(rec), candidate = rec->+4->+4;
+// the candidate must satisfy vtbl[5](cand, mem_00B5EB78) to be kept.
+uintptr_t linkedCandidate(void* rec) {
+    if (!ext_006BDAF0(rec)) return 0;
+    void* p = lift_field<void*>(rec, 4);
+    uintptr_t q = lift_field<uintptr_t>(p, 4);
+    if (q == 0) return 0;
+    if (!(vcall<uint8_t>(reinterpret_cast<void*>(q), 0x14 / 4,
+                         static_cast<int32_t>(mem_00B5EB78)) & 0xFF)) {
+        return 0;
+    }
+    return q;
+}
+
+}  // namespace
+
+// @name Unknown::collectMatchingChildren_006BD760
+// @class Unknown
+// @summary For each child in the list at self->+4->+0x14 whose +0x158 subobject yields a selector, walks matching entries and appends linked results into their dynamic arrays.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x30 int32_t* field_0x30
+void fn_006BD760(void* self) {
+    const int32_t total = static_cast<int32_t>(
+        ext_006B99C0(reinterpret_cast<void*>(ext_006B99C0(self))));
+
+    for (int32_t i = 0; i < total; ++i) {
+        void* t = reinterpret_cast<void*>(ext_006B99C0(self));
+        void** arr = lift_field<void**>(t, 0x14);
+        void* item = arr[i];
+
+        const uintptr_t f158 = ext_006C3030(item);
+        void* k = vcall<void*>(item, 0xC / 4);
+        const int32_t g = ext_0070AB10();
+        if (f158 == 0) continue;
+
+        const int32_t sel_kind = vcall<int32_t>(reinterpret_cast<void*>(f158), 0);
+        uintptr_t sel = 0;
+        switch (sel_kind) {
+            case 4: sel = ext_006C30F0(item); break;
+            case 5: sel = ext_006C3120(item); break;
+            case 6: sel = ext_006C3150(item); break;
+            default: continue;
+        }
+        if (sel == 0) continue;
+        void* selObj = reinterpret_cast<void*>(sel);
+
+        const int32_t cnt = ext_006FDF30(selObj, 2);
+        for (int32_t j = 0; j < cnt; ++j) {
+            void* e = reinterpret_cast<void*>(ext_006FDF90(selObj, static_cast<uint32_t>(j), 2));
+            void* ent = reinterpret_cast<void*>(ext_006BC380(e));
+            const uintptr_t kind = lift_field<uintptr_t>(ent, 4);
+            const bool special = (g == -1) || (g == mem_00B5E400);
+
+            if (kind == 0) {
+                // Path A: append linked results into ent+8 until it reaches the limit.
+                void* dyn = static_cast<uint8_t*>(ent) + 8;
+                for (;;) {
+                    const int32_t idx = lift_field<int32_t>(dyn, 0);
+                    void* limObj = special
+                        ? k
+                        : reinterpret_cast<void*>(ext_006FA5A0(k, ext_006FC6E0(static_cast<uint32_t>(g))));
+                    const int32_t limit = lift_field<int32_t>(limObj, 0x14);
+                    if (idx >= limit) break;
+
+                    void* baseObj = special
+                        ? k
+                        : reinterpret_cast<void*>(ext_006FA5A0(k, ext_006FC6E0(static_cast<uint32_t>(g))));
+                    uint8_t* rec = lift_field<uint8_t*>(baseObj, 0x10) + 12 * static_cast<std::ptrdiff_t>(idx);
+
+                    const uintptr_t y = linkedCandidate(rec);
+                    Pair8 pr{};
+                    ext_006FB520(&pr, reinterpret_cast<void*>(y));
+                    void* r = selectAndCall(pr);
+                    ext_006D2170(dyn, idx, &r);
+                }
+            } else if (kind == 2) {
+                // Path B: for each m in [0, limit), locate slot == m in ent+0x30 and fill matching slots.
+                void* limObj = special
+                    ? k
+                    : reinterpret_cast<void*>(ext_006FA5A0(k, ext_006FC6E0(static_cast<uint32_t>(g))));
+                const int32_t limit = lift_field<int32_t>(limObj, 0x14);
+                for (int32_t m = 0; m < limit; ++m) {
+                    void* baseObj = special
+                        ? k
+                        : reinterpret_cast<void*>(ext_006FA5A0(k, ext_006FC6E0(static_cast<uint32_t>(g))));
+                    uint8_t* rec = lift_field<uint8_t*>(baseObj, 0x10) + 12 * static_cast<std::ptrdiff_t>(m);
+
+                    const uintptr_t y = linkedCandidate(rec);
+                    Pair8 pr{};
+                    ext_006FB520(&pr, reinterpret_cast<void*>(y));
+
+                    const int32_t slotCnt = lift_field<int32_t>(ent, 0x20);
+                    int32_t* slots = lift_field<int32_t*>(ent, 0x30);
+                    int32_t found = -1;
+                    for (int32_t s = 0; s < slotCnt; ++s) {
+                        if (slots[s] == m) { found = s; break; }
+                    }
+                    if (found < 0) continue;
+
+                    void* r = selectAndCall(pr);
+                    void* dyn = static_cast<uint8_t*>(ent) + 8;
+                    const int32_t ret = ext_006D2170(dyn, lift_field<int32_t>(dyn, 0), &r);
+                    if (ret != m) {
+                        for (int32_t s = 0; s < slotCnt; ++s) {
+                            if (slots[s] == m) slots[s] = ret;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+} // namespace lift_006BD760
