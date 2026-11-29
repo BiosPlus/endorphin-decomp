@@ -3305,3 +3305,22 @@ void* __thiscall fn_007153B0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_007153B0
+
+// [0x007143D0] sub_007143D0 (34 bytes)
+namespace lift_007143D0 {
+// Known callee 0x00713360: Unknown::initObject (Calls ext_00712EB0 with the first stack argument, stamps a vtable pointer and two fields into this, and returns this.)
+extern void* ext_00713360(void* self, uint32_t arg);
+extern uint32_t mem_00AAC090;
+
+// @name Unknown::initWithVtable_007143D0
+// @class Unknown
+// @summary Initializes this via initObject(arg), then stamps vtable 0x0099617C and stores the global at mem_00AAC090 into +0x10; returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x10 uint32_t field_0x10
+void* fn_007143D0(void* self, uint32_t arg) {
+    ext_00713360(self, arg);
+    lift_field<uint32_t>(self, 0x00) = 0x0099617Cu;
+    lift_field<uint32_t>(self, 0x10) = mem_00AAC090;
+    return self;
+}
+} // namespace lift_007143D0
