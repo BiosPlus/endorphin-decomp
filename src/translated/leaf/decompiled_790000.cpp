@@ -2730,3 +2730,32 @@ void fn_0079E8C0(uint32_t arg1, uint32_t arg2) {
     reinterpret_cast<Vfn2>(vtable2[2])(target, 0x34538402u, arg1, arg2, 0x7fffffffu);
 }
 } // namespace lift_0079E8C0
+
+// [0x0079E900]
+namespace lift_0079E900 {
+extern void* ext_0079E800(void);
+extern void* __thiscall ext_0079E5E0(void* self, uint32_t mode, uint32_t unused);
+
+// @name dispatchSingletonAction_0079E900
+// @summary Fetches the singleton, selects mode 3 via vtable[0], and invokes vtable[3] with 0x34538402 and two arguments.
+uint32_t __cdecl fn_0079E900(uint32_t arg1, uint32_t arg2) {
+    void* obj = ext_0079E800();
+    if (!obj) {
+        return 0;
+    }
+
+    obj = ext_0079E800();
+    using Vfn0 = void* (__thiscall*)(void*, uint32_t, uint32_t);
+    void** vtable0 = *reinterpret_cast<void***>(obj);
+    void* target = reinterpret_cast<Vfn0>(vtable0[0])(obj, 3, 0);
+
+    using Vfn3 = uint32_t (__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+    void** vtable3 = *reinterpret_cast<void***>(target);
+    return reinterpret_cast<Vfn3>(vtable3[3])(target, 0x34538402u, arg1, arg2);
+}
+
+// Adjustor thunk at 0x0079E930
+void* __thiscall fn_0079E900_thunk(void* self, uint32_t mode, uint32_t unused) {
+    return ext_0079E5E0(reinterpret_cast<uint8_t*>(self) - 4, mode, unused);
+}
+} // namespace lift_0079E900
