@@ -1408,3 +1408,59 @@ void __thiscall fn_004DB710(void* self, const char* a1) {
     str_dtor(key);
 }
 } // namespace lift_004DB710
+
+// [0x004DB7C0] sub_004DB7C0 (165 bytes)
+namespace lift_004DB7C0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00AE5D9C;
+extern int mem_00AE5D98;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// Vtable pointer written into the function-local static object (mem_00AE5D98).
+constexpr uint32_t kStaticVtable = 0x009492B4u;
+
+// MSVC (MSVCP80) std::string layout: 16-byte buffer + size + capacity.
+constexpr size_t kStdStringSize = 0x18;
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Destroys the temporary std::string on scope exit (mirrors the SEH cleanup).
+struct TempStringGuard {
+    unsigned char* str;
+    StringDtorFn dtor;
+    ~TempStringGuard() { dtor(str); }
+};
+
+}  // namespace
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB7C0
+// @class Unknown
+// @summary Builds a std::string from msg and inserts it into the sorted vector at *self; one-time-initialises a static object at mem_00AE5D98 first.
+// @field Unknown +0x00 void* sortedVector
+void fn_004DB7C0(void* self, const char* msg) {
+    // One-time initialisation of the static object guarded by bit 0 of mem_00AE5D9C.
+    auto* guardByte = reinterpret_cast<unsigned char*>(&mem_00AE5D9C);
+    if ((*guardByte & 1u) == 0) {
+        *guardByte |= 1u;
+        ext_0067A670();
+        *reinterpret_cast<uint32_t*>(&mem_00AE5D98) = kStaticVtable;
+    }
+
+    // Temporary std::string constructed from msg.
+    alignas(8) unsigned char tmp[kStdStringSize];
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+    auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+    ctor(tmp, msg);
+    TempStringGuard cleanup{tmp, dtor};
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, tmp, &mem_00AE5D98, true);
+}
+} // namespace lift_004DB7C0
