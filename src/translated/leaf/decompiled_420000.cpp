@@ -3509,3 +3509,18 @@ void sub_0042FDF0(void)
     ext_00406640(obj);
 }
 } // namespace lift_0042FDF0
+
+// [0x00428A40] sub_00428A40 (18 bytes)
+namespace lift_00428A40 {
+// Known callee 0x00428050: findOrThrow_00428050 (Looks up an entry by key via ext_00505D50 and returns its value pointer, or constructs and throws an exception if not found.)
+extern void* ext_00428050(void* self, void* key);
+
+// @name Container::getValueByKey
+// @class Container
+// @summary Looks up key in the sub-table at this+0x14 and returns the 32-bit value stored at the found entry.
+// (No direct field dereference of self: only the address self+0x14 is passed to the callee.)
+uint32_t fn_00428A40(void* self, void* key) {
+    void* entry = ext_00428050(static_cast<uint8_t*>(self) + 0x14, key);
+    return *static_cast<uint32_t*>(entry);
+}
+} // namespace lift_00428A40
