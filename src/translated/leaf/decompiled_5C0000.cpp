@@ -2837,3 +2837,31 @@ void fn_005CD1D0(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str);
 }
 } // namespace lift_005CD1D0
+
+// [0x005CD250] sub_005CD250 (114 bytes)
+namespace lift_005CD250 {
+// Known callee 0x005C6E60: sub_005C6E60 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void ext_005C6E60();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// MSVCP80 std::string ctor/dtor IAT slots: now implicit in std::string below (metadata-only reference).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUnique_005CD250
+// @class Unknown
+// @summary Builds a std::string from the C string argument and inserts it into the sorted vector at self->+0x00 (throwing on duplicate), passing a fresh value from ext_005C6E60 as the second argument.
+// @field Unknown +0x00 void* field_0x00
+void fn_005CD250(void* self, const char* text) {
+    using GetFn = void* (*)();
+    using InsertFn = bool (*)(void* vec, const std::string* key, void* const* extra, bool throwOnDup);
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    void* extra = reinterpret_cast<GetFn>(ext_005C6E60)();
+    std::string key(text);
+    void* vec = lift_field<void*>(self, 0x00);
+    reinterpret_cast<InsertFn>(ext_00475960)(vec, &key, &extra, true);
+}
+} // namespace lift_005CD250
