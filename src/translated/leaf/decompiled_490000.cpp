@@ -4060,3 +4060,33 @@ void fn_004921E0(void* self) {
     // pop ecx; ret
 }
 } // namespace lift_004921E0
+
+// [0x00495420] sub_00495420 (54 bytes)
+namespace lift_00495420 {
+// Known callee 0x00495320: Unknown::getObjectAt (Looks up the string key at index, resolves the corresponding object from field_0x28, and dynamic-casts it.)
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+// Callee 0x00586140 (134B), not yet lifted. Called with this=object and five stack args; the caller pops them.
+extern void* __thiscall ext_00586140(void* self, int32_t a1, int32_t a2, uint32_t a3, uint32_t a4, int32_t a5);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vf_delta, void* src_type, void* target_type, int32_t is_reference);
+
+// @name descriptiveName_00495420
+// @class Unknown
+// @summary Fetches the object at index field+0x04 via getObjectAt; returns null if none, otherwise resolves it through sub_00586140 and returns the __RTDynamicCast result.
+// @field Unknown +0x04 int32_t field_0x04
+void* __thiscall fn_00495420(void* self, int32_t arg) {
+    const int32_t index = lift_field<int32_t>(self, 0x04);
+    void* obj = ext_00495320(self, index);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+
+    void* raw = ext_00586140(obj, arg, 0, 0x00A2E2BCu, 0x00A30138u, 0);
+    return ext_006A6E9E(
+        raw,
+        arg,
+        nullptr,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BCu)),
+        static_cast<int32_t>(0x00A30138u));
+}
+} // namespace lift_00495420
