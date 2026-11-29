@@ -2104,3 +2104,50 @@ void fn_004EC1F0(void* self, void* out, void* firstCont, void* firstNode,
     lift_field<void*>(out, 0x04) = it.node;
 }
 } // namespace lift_004EC1F0
+
+// [0x004E81D0] sub_004E81D0 (238 bytes)
+namespace lift_004E81D0 {
+// Callees (cdecl, arguments pushed right-to-left, caller cleans up).
+// ext_004E7B80: partition around pivot; writes {cut_left, cut_right} to out.
+extern void ext_004E7B80(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t pred);
+// ext_004E7670: heap build helper (5 args; trailing two are zero in the original).
+extern void ext_004E7670(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t zero0, uint32_t zero1);
+// ext_004E7D40: insertion sort for small ranges.
+extern void ext_004E7D40(uint32_t* first, uint32_t* last, uint32_t pred);
+// Known callee 0x004E7DF0: sub_004E7DF0 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
+extern void ext_004E7DF0(uint32_t* first, uint32_t* last, uint32_t pred);
+
+// @name IntrosortLoop
+// @summary Introsort partition loop: recurse on the smaller side, iterate on the larger, fall back to heapsort when depth runs out, insertion sort for small ranges.
+void fn_004E81D0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    while (last - first > 32) {
+        if (depth <= 0) {
+            if (last - first > 1) {
+                ext_004E7670(first, last, pred, 0, 0);
+            }
+            ext_004E7DF0(first, last, pred);
+            return;
+        }
+        depth = depth / 2 + depth / 4;
+
+        uint32_t* cut[2] = {nullptr, nullptr};
+        ext_004E7B80(cut, first, last, pred);
+        uint32_t* cutLeft = cut[0];
+        uint32_t* cutRight = cut[1];
+
+        ptrdiff_t leftSize = cutLeft - first;
+        ptrdiff_t rightSize = last - cutRight;
+        if (leftSize < rightSize) {
+            fn_004E81D0(first, cutLeft, depth, pred);
+            first = cutRight;
+        } else {
+            fn_004E81D0(cutRight, last, depth, pred);
+            last = cutLeft;
+        }
+    }
+
+    if (last - first > 1) {
+        ext_004E7D40(first, last, pred);
+    }
+}
+} // namespace lift_004E81D0
