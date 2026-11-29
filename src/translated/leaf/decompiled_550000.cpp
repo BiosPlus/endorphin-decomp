@@ -3706,3 +3706,72 @@ void fn_005594A0(MsvcString arg0, bool flag) {
     string_dtor(&arg0);
 }
 } // namespace lift_005594A0
+
+// [0x0055AF20] sub_0055AF20 (244 bytes)
+namespace lift_0055AF20 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10 (Copies the std::string arg1 and inserts it into the sorted vector; if it is a duplicate and arg3 is set, throws an exception built from the key at *arg2 and the global string.)
+extern void ext_0043AA10(void* self, void* arg1, const void* arg2, bool arg3);
+extern void ext_0043A910(void* self, void* arg1, void* arg2, bool arg3);
+// MSVCP80 std::string slots (IAT): empty, operator=, ~basic_string (all thiscall)
+extern void* mem_00924FEC;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+namespace {
+typedef bool (__thiscall* StrEmptyFn)(void* self);
+typedef void* (__thiscall* StrAssignFn)(void* self, const void* rhs);
+typedef void (__thiscall* StrDtorFn)(void* self);
+
+inline bool str_empty(void* s) {
+    return reinterpret_cast<StrEmptyFn>(mem_00924FEC)(s);
+}
+inline void str_assign(void* dst, const void* src) {
+    (void)reinterpret_cast<StrAssignFn>(mem_00924FDC)(dst, src);
+}
+inline void str_dtor(void* s) {
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(s);
+}
+} // namespace
+
+// @name Unknown::insertFormattedStringUnique_0055AF20
+// @class Unknown
+// @summary Builds a formatted string into a local, optionally replaces an empty by-value std::string argument with it, then inserts the argument into the sorted vector at this+0x04 and the local into the one at this+0x14 (both via the singleton from fn_0043AB10); the local strings and the argument are destroyed on return.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_0055AF20(void* arg_str) {
+    // arg_str is the by-value std::string argument (24 bytes) at the start of the
+    // stack argument block; the flag byte lives at +0x1c of that block.
+    uint8_t* arg = static_cast<uint8_t*>(arg_str);
+    alignas(8) uint8_t a_buf[0x18]; // local std::string filled by forwardMakeBoolString
+    alignas(8) uint8_t c_buf[0x18]; // local std::string used only when the flag is set
+
+    ext_0066AD10(a_buf, 0x00A85378u);
+
+    if (str_empty(arg)) {
+        str_assign(arg, a_buf);
+    }
+
+    if (lift_field<uint8_t>(arg_str, 0x1c) != 0) {
+        void* dst = ext_00430F30(c_buf);
+        void* r = ext_006798D0(dst, a_buf);
+        ext_006790C0(r);
+        str_dtor(c_buf);
+    }
+
+    uint8_t* self = static_cast<uint8_t*>(ext_0043AB10());
+    uint32_t key = 0x0055A390u; // key slot passed by address to the insert routine
+    ext_0043AA10(self + 0x04, arg, &key, true);
+    ext_0043A910(self + 0x14, arg, a_buf, true);
+
+    str_dtor(a_buf);
+    str_dtor(arg);
+}
+} // namespace lift_0055AF20
