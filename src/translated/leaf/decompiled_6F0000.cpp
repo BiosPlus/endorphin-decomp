@@ -37,8 +37,10 @@ uint32_t sub_006F90D0(int32_t idx) {
 }
 } // namespace lift_006F90D0
 #include <cmath>
+#include <cstdarg>
+#include <bit>
 
-// [0x006F8AF0] sub_006F8AF0 (32 bytes)
+#include <bit>
 namespace lift_006F8AF0 {
 // @name Unknown::ResetHeaderState
 // @class Unknown
@@ -3012,3 +3014,228 @@ extern void* __stdcall fn_006F98D0(void* out_obj) {
 }
 } // namespace lift_006EA230
 } // namespace lift_006F98D0
+
+// [0x006F8890] sub_006F8890 (278 bytes)
+namespace lift_006F8890 {
+// @name sub_006F8890
+// @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
+namespace lift_006D76A0 {
+extern int mem_00B5E2D8;
+extern int mem_00B5E2DC;
+extern int mem_00B5E2E0;
+extern int mem_00B5E2E4;
+extern int mem_00B5E2E8;
+extern int mem_00B5E2EC;
+extern int mem_00B5E2F0;
+extern int mem_00B5E2F4;
+extern int mem_00B5E2F8;
+extern int mem_00B5E2FC;
+extern int mem_00B5E300;
+extern int mem_00B5E304;
+extern int mem_00B5E308;
+extern int mem_00B5E30C;
+extern int mem_00B5E310;
+extern int mem_00B5E314;
+extern int mem_00B5E318;
+extern int mem_00B5E31C;
+extern int mem_00B5E320;
+extern int mem_00B5E324;
+extern int mem_00B5E328;
+extern int mem_00B5E32C;
+extern int mem_00B5E330;
+extern int mem_00B5E334;
+extern int mem_00B5E338;
+extern int mem_00B5E33C;
+extern int mem_00B5E340;
+extern int mem_00B5E344;
+extern int mem_00B5E348;
+extern int mem_00B5E34C;
+extern int mem_00B5E350;
+extern int mem_00B5E354;
+extern int mem_00925284;
+
+// @name CopyHugeToRdataSlots_006D76A0
+// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
+
+static inline void store_dword(int& dst, uint32_t value) {
+    std::memcpy(&dst, &value, sizeof value);
+}
+
+void fn_006F8890(void* self) {
+    (void)self;
+    // mem_00925284 holds the 32-bit address of the 8-byte source value.
+    const auto src_addr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284));
+    const auto* src = reinterpret_cast<const uint32_t*>(src_addr);
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Same value is stored to all 16 slots (the asm re-reads the same source each time).
+    store_dword(mem_00B5E2D8, lo); store_dword(mem_00B5E2DC, hi);
+    store_dword(mem_00B5E2E0, lo); store_dword(mem_00B5E2E4, hi);
+    store_dword(mem_00B5E2E8, lo); store_dword(mem_00B5E2EC, hi);
+    store_dword(mem_00B5E2F0, lo); store_dword(mem_00B5E2F4, hi);
+    store_dword(mem_00B5E2F8, lo); store_dword(mem_00B5E2FC, hi);
+    store_dword(mem_00B5E300, lo); store_dword(mem_00B5E304, hi);
+    store_dword(mem_00B5E308, lo); store_dword(mem_00B5E30C, hi);
+    store_dword(mem_00B5E310, lo); store_dword(mem_00B5E314, hi);
+    store_dword(mem_00B5E318, lo); store_dword(mem_00B5E31C, hi);
+    store_dword(mem_00B5E320, lo); store_dword(mem_00B5E324, hi);
+    store_dword(mem_00B5E328, lo); store_dword(mem_00B5E32C, hi);
+    store_dword(mem_00B5E330, lo); store_dword(mem_00B5E334, hi);
+    store_dword(mem_00B5E338, lo); store_dword(mem_00B5E33C, hi);
+    store_dword(mem_00B5E340, lo); store_dword(mem_00B5E344, hi);
+    store_dword(mem_00B5E348, lo); store_dword(mem_00B5E34C, hi);
+    store_dword(mem_00B5E350, lo); store_dword(mem_00B5E354, hi);
+}
+} // namespace lift_006D76A0
+} // namespace lift_006F8890
+
+// [0x006FD1C0] sub_006FD1C0 (278 bytes)
+namespace lift_006FD1C0 {
+// @name sub_006FD1C0
+// @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
+namespace lift_006D76A0 {
+extern int mem_00B5E4C0;
+extern int mem_00B5E4C4;
+extern int mem_00B5E4C8;
+extern int mem_00B5E4CC;
+extern int mem_00B5E4D0;
+extern int mem_00B5E4D4;
+extern int mem_00B5E4D8;
+extern int mem_00B5E4DC;
+extern int mem_00B5E4E0;
+extern int mem_00B5E4E4;
+extern int mem_00B5E4E8;
+extern int mem_00B5E4EC;
+extern int mem_00B5E4F0;
+extern int mem_00B5E4F4;
+extern int mem_00B5E4F8;
+extern int mem_00B5E4FC;
+extern int mem_00B5E500;
+extern int mem_00B5E504;
+extern int mem_00B5E508;
+extern int mem_00B5E50C;
+extern int mem_00B5E510;
+extern int mem_00B5E514;
+extern int mem_00B5E518;
+extern int mem_00B5E51C;
+extern int mem_00B5E520;
+extern int mem_00B5E524;
+extern int mem_00B5E528;
+extern int mem_00B5E52C;
+extern int mem_00B5E530;
+extern int mem_00B5E534;
+extern int mem_00B5E538;
+extern int mem_00B5E53C;
+extern int mem_00925284;
+
+// @name CopyHugeToRdataSlots_006D76A0
+// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
+
+static inline void store_dword(int& dst, uint32_t value) {
+    std::memcpy(&dst, &value, sizeof value);
+}
+
+void fn_006FD1C0(void* self) {
+    (void)self;
+    // mem_00925284 holds the 32-bit address of the 8-byte source value.
+    const auto src_addr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284));
+    const auto* src = reinterpret_cast<const uint32_t*>(src_addr);
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Same value is stored to all 16 slots (the asm re-reads the same source each time).
+    store_dword(mem_00B5E4C0, lo); store_dword(mem_00B5E4C4, hi);
+    store_dword(mem_00B5E4C8, lo); store_dword(mem_00B5E4CC, hi);
+    store_dword(mem_00B5E4D0, lo); store_dword(mem_00B5E4D4, hi);
+    store_dword(mem_00B5E4D8, lo); store_dword(mem_00B5E4DC, hi);
+    store_dword(mem_00B5E4E0, lo); store_dword(mem_00B5E4E4, hi);
+    store_dword(mem_00B5E4E8, lo); store_dword(mem_00B5E4EC, hi);
+    store_dword(mem_00B5E4F0, lo); store_dword(mem_00B5E4F4, hi);
+    store_dword(mem_00B5E4F8, lo); store_dword(mem_00B5E4FC, hi);
+    store_dword(mem_00B5E500, lo); store_dword(mem_00B5E504, hi);
+    store_dword(mem_00B5E508, lo); store_dword(mem_00B5E50C, hi);
+    store_dword(mem_00B5E510, lo); store_dword(mem_00B5E514, hi);
+    store_dword(mem_00B5E518, lo); store_dword(mem_00B5E51C, hi);
+    store_dword(mem_00B5E520, lo); store_dword(mem_00B5E524, hi);
+    store_dword(mem_00B5E528, lo); store_dword(mem_00B5E52C, hi);
+    store_dword(mem_00B5E530, lo); store_dword(mem_00B5E534, hi);
+    store_dword(mem_00B5E538, lo); store_dword(mem_00B5E53C, hi);
+}
+} // namespace lift_006D76A0
+} // namespace lift_006FD1C0
+
+// [0x006FFFC0] sub_006FFFC0 (278 bytes)
+namespace lift_006FFFC0 {
+// @name sub_006FFFC0
+// @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
+namespace lift_006D76A0 {
+extern int mem_00B5E658;
+extern int mem_00B5E65C;
+extern int mem_00B5E660;
+extern int mem_00B5E664;
+extern int mem_00B5E668;
+extern int mem_00B5E66C;
+extern int mem_00B5E670;
+extern int mem_00B5E674;
+extern int mem_00B5E678;
+extern int mem_00B5E67C;
+extern int mem_00B5E680;
+extern int mem_00B5E684;
+extern int mem_00B5E688;
+extern int mem_00B5E68C;
+extern int mem_00B5E690;
+extern int mem_00B5E694;
+extern int mem_00B5E698;
+extern int mem_00B5E69C;
+extern int mem_00B5E6A0;
+extern int mem_00B5E6A4;
+extern int mem_00B5E6A8;
+extern int mem_00B5E6AC;
+extern int mem_00B5E6B0;
+extern int mem_00B5E6B4;
+extern int mem_00B5E6B8;
+extern int mem_00B5E6BC;
+extern int mem_00B5E6C0;
+extern int mem_00B5E6C4;
+extern int mem_00B5E6C8;
+extern int mem_00B5E6CC;
+extern int mem_00B5E6D0;
+extern int mem_00B5E6D4;
+extern int mem_00925284;
+
+// @name CopyHugeToRdataSlots_006D76A0
+// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
+
+static inline void store_dword(int& dst, uint32_t value) {
+    std::memcpy(&dst, &value, sizeof value);
+}
+
+void fn_006FFFC0(void* self) {
+    (void)self;
+    // mem_00925284 holds the 32-bit address of the 8-byte source value.
+    const auto src_addr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284));
+    const auto* src = reinterpret_cast<const uint32_t*>(src_addr);
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Same value is stored to all 16 slots (the asm re-reads the same source each time).
+    store_dword(mem_00B5E658, lo); store_dword(mem_00B5E65C, hi);
+    store_dword(mem_00B5E660, lo); store_dword(mem_00B5E664, hi);
+    store_dword(mem_00B5E668, lo); store_dword(mem_00B5E66C, hi);
+    store_dword(mem_00B5E670, lo); store_dword(mem_00B5E674, hi);
+    store_dword(mem_00B5E678, lo); store_dword(mem_00B5E67C, hi);
+    store_dword(mem_00B5E680, lo); store_dword(mem_00B5E684, hi);
+    store_dword(mem_00B5E688, lo); store_dword(mem_00B5E68C, hi);
+    store_dword(mem_00B5E690, lo); store_dword(mem_00B5E694, hi);
+    store_dword(mem_00B5E698, lo); store_dword(mem_00B5E69C, hi);
+    store_dword(mem_00B5E6A0, lo); store_dword(mem_00B5E6A4, hi);
+    store_dword(mem_00B5E6A8, lo); store_dword(mem_00B5E6AC, hi);
+    store_dword(mem_00B5E6B0, lo); store_dword(mem_00B5E6B4, hi);
+    store_dword(mem_00B5E6B8, lo); store_dword(mem_00B5E6BC, hi);
+    store_dword(mem_00B5E6C0, lo); store_dword(mem_00B5E6C4, hi);
+    store_dword(mem_00B5E6C8, lo); store_dword(mem_00B5E6CC, hi);
+    store_dword(mem_00B5E6D0, lo); store_dword(mem_00B5E6D4, hi);
+}
+} // namespace lift_006D76A0
+} // namespace lift_006FFFC0

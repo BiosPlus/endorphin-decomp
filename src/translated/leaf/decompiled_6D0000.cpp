@@ -4761,3 +4761,279 @@ void fn_006D76A0(void* self) {
     store_dword(mem_00B5D870, lo); store_dword(mem_00B5D874, hi);
 }
 } // namespace lift_006D76A0
+
+// [0x006D5300] sub_006D5300 (238 bytes)
+namespace lift_006D5300 {
+// @name sub_006D5300
+// @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
+namespace lift_006D5210 {
+extern void __fastcall ext_006B9D70(void* self);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
+extern void* ext_006E7440(void* self, DWORD index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char mem_00AA86EC[];
+
+// @name findNthItemByFormattedName
+// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
+// @field Unknown +0x1C int32_t itemCount
+// @field Unknown +0x2C void** items
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+extern void* __fastcall fn_006D5300(void* self, void* /*edx*/, int32_t nameArg, int32_t nth)
+{
+    uint8_t local[0x40];
+    uint8_t* s = (uint8_t*)self;
+    ext_006D57D0(local, mem_00AA86EC, nameArg);
+    int32_t count = 0;
+    for (int32_t i = 0; i < *(int32_t*)(s + 0x64); ++i) {
+        void* item = (*(void***)(s + 0x74))[i];
+        const char* a = (const char*)(uintptr_t)ext_006E7460(local);
+        const char* b = (const char*)ext_006BADB0(item);
+        if (std::strcmp(b, a) == 0) {
+            if (count == nth) {
+                ext_006B9D70(local);
+                return item;
+            }
+            ++count;
+        }
+    }
+    ext_006E7440(s + 0x1C4, 0);
+    ext_006B9D70(local);
+    return nullptr;
+}
+} // namespace lift_006D5210
+} // namespace lift_006D5300
+
+// [0x006D53F0] sub_006D53F0 (247 bytes)
+namespace lift_006D53F0 {
+// @name sub_006D53F0
+// @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
+namespace lift_006D5210 {
+extern void __fastcall ext_006B9D70(void* self);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
+extern void* ext_006E7440(void* self, DWORD index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char mem_00AA86F8[];
+
+// @name findNthItemByFormattedName
+// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
+// @field Unknown +0x1C int32_t itemCount
+// @field Unknown +0x2C void** items
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+extern void* __fastcall fn_006D53F0(void* self, void* /*edx*/, int32_t nameArg, int32_t nth)
+{
+    uint8_t local[0x40];
+    uint8_t* s = (uint8_t*)self;
+    ext_006D57D0(local, mem_00AA86F8, nameArg);
+    int32_t count = 0;
+    for (int32_t i = 0; i < *(int32_t*)(s + 0x94); ++i) {
+        void* item = (*(void***)(s + 0xA4))[i];
+        const char* a = (const char*)(uintptr_t)ext_006E7460(local);
+        const char* b = (const char*)ext_006BADB0(item);
+        if (std::strcmp(b, a) == 0) {
+            if (count == nth) {
+                ext_006B9D70(local);
+                return item;
+            }
+            ++count;
+        }
+    }
+    ext_006E7440(s + 0x1C4, 0);
+    ext_006B9D70(local);
+    return nullptr;
+}
+} // namespace lift_006D5210
+} // namespace lift_006D53F0
+
+// [0x006D54F0] sub_006D54F0 (247 bytes)
+namespace lift_006D54F0 {
+// @name sub_006D54F0
+// @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
+namespace lift_006D5210 {
+extern void __fastcall ext_006B9D70(void* self);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
+extern void* ext_006E7440(void* self, DWORD index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char mem_00AA86E4[];
+
+// @name findNthItemByFormattedName
+// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
+// @field Unknown +0x1C int32_t itemCount
+// @field Unknown +0x2C void** items
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+extern void* __fastcall fn_006D54F0(void* self, void* /*edx*/, int32_t nameArg, int32_t nth)
+{
+    uint8_t local[0x40];
+    uint8_t* s = (uint8_t*)self;
+    ext_006D57D0(local, mem_00AA86E4, nameArg);
+    int32_t count = 0;
+    for (int32_t i = 0; i < *(int32_t*)(s + 0xAC); ++i) {
+        void* item = (*(void***)(s + 0xBC))[i];
+        const char* a = (const char*)(uintptr_t)ext_006E7460(local);
+        const char* b = (const char*)ext_006BADB0(item);
+        if (std::strcmp(b, a) == 0) {
+            if (count == nth) {
+                ext_006B9D70(local);
+                return item;
+            }
+            ++count;
+        }
+    }
+    ext_006E7440(s + 0x1C4, 0);
+    ext_006B9D70(local);
+    return nullptr;
+}
+} // namespace lift_006D5210
+} // namespace lift_006D54F0
+
+// [0x006DC020] sub_006DC020 (278 bytes)
+namespace lift_006DC020 {
+// @name sub_006DC020
+// @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
+namespace lift_006D76A0 {
+extern int mem_00B5DB10;
+extern int mem_00B5DB14;
+extern int mem_00B5DB18;
+extern int mem_00B5DB1C;
+extern int mem_00B5DB20;
+extern int mem_00B5DB24;
+extern int mem_00B5DB28;
+extern int mem_00B5DB2C;
+extern int mem_00B5DB30;
+extern int mem_00B5DB34;
+extern int mem_00B5DB38;
+extern int mem_00B5DB3C;
+extern int mem_00B5DB40;
+extern int mem_00B5DB44;
+extern int mem_00B5DB48;
+extern int mem_00B5DB4C;
+extern int mem_00B5DB50;
+extern int mem_00B5DB54;
+extern int mem_00B5DB58;
+extern int mem_00B5DB5C;
+extern int mem_00B5DB60;
+extern int mem_00B5DB64;
+extern int mem_00B5DB68;
+extern int mem_00B5DB6C;
+extern int mem_00B5DB70;
+extern int mem_00B5DB74;
+extern int mem_00B5DB78;
+extern int mem_00B5DB7C;
+extern int mem_00B5DB80;
+extern int mem_00B5DB84;
+extern int mem_00B5DB88;
+extern int mem_00B5DB8C;
+extern int mem_00925284;
+
+// @name CopyHugeToRdataSlots_006D76A0
+// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
+
+static inline void store_dword(int& dst, uint32_t value) {
+    std::memcpy(&dst, &value, sizeof value);
+}
+
+void fn_006DC020(void* self) {
+    (void)self;
+    // mem_00925284 holds the 32-bit address of the 8-byte source value.
+    const auto src_addr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284));
+    const auto* src = reinterpret_cast<const uint32_t*>(src_addr);
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Same value is stored to all 16 slots (the asm re-reads the same source each time).
+    store_dword(mem_00B5DB10, lo); store_dword(mem_00B5DB14, hi);
+    store_dword(mem_00B5DB18, lo); store_dword(mem_00B5DB1C, hi);
+    store_dword(mem_00B5DB20, lo); store_dword(mem_00B5DB24, hi);
+    store_dword(mem_00B5DB28, lo); store_dword(mem_00B5DB2C, hi);
+    store_dword(mem_00B5DB30, lo); store_dword(mem_00B5DB34, hi);
+    store_dword(mem_00B5DB38, lo); store_dword(mem_00B5DB3C, hi);
+    store_dword(mem_00B5DB40, lo); store_dword(mem_00B5DB44, hi);
+    store_dword(mem_00B5DB48, lo); store_dword(mem_00B5DB4C, hi);
+    store_dword(mem_00B5DB50, lo); store_dword(mem_00B5DB54, hi);
+    store_dword(mem_00B5DB58, lo); store_dword(mem_00B5DB5C, hi);
+    store_dword(mem_00B5DB60, lo); store_dword(mem_00B5DB64, hi);
+    store_dword(mem_00B5DB68, lo); store_dword(mem_00B5DB6C, hi);
+    store_dword(mem_00B5DB70, lo); store_dword(mem_00B5DB74, hi);
+    store_dword(mem_00B5DB78, lo); store_dword(mem_00B5DB7C, hi);
+    store_dword(mem_00B5DB80, lo); store_dword(mem_00B5DB84, hi);
+    store_dword(mem_00B5DB88, lo); store_dword(mem_00B5DB8C, hi);
+}
+} // namespace lift_006D76A0
+} // namespace lift_006DC020
+
+// [0x006DDAB0] sub_006DDAB0 (278 bytes)
+namespace lift_006DDAB0 {
+// @name sub_006DDAB0
+// @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
+namespace lift_006D76A0 {
+extern int mem_00B5DC90;
+extern int mem_00B5DC94;
+extern int mem_00B5DC98;
+extern int mem_00B5DC9C;
+extern int mem_00B5DCA0;
+extern int mem_00B5DCA4;
+extern int mem_00B5DCA8;
+extern int mem_00B5DCAC;
+extern int mem_00B5DCB0;
+extern int mem_00B5DCB4;
+extern int mem_00B5DCB8;
+extern int mem_00B5DCBC;
+extern int mem_00B5DCC0;
+extern int mem_00B5DCC4;
+extern int mem_00B5DCC8;
+extern int mem_00B5DCCC;
+extern int mem_00B5DCD0;
+extern int mem_00B5DCD4;
+extern int mem_00B5DCD8;
+extern int mem_00B5DCDC;
+extern int mem_00B5DCE0;
+extern int mem_00B5DCE4;
+extern int mem_00B5DCE8;
+extern int mem_00B5DCEC;
+extern int mem_00B5DCF0;
+extern int mem_00B5DCF4;
+extern int mem_00B5DCF8;
+extern int mem_00B5DCFC;
+extern int mem_00B5DD00;
+extern int mem_00B5DD04;
+extern int mem_00B5DD08;
+extern int mem_00B5DD0C;
+extern int mem_00925284;
+
+// @name CopyHugeToRdataSlots_006D76A0
+// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
+
+static inline void store_dword(int& dst, uint32_t value) {
+    std::memcpy(&dst, &value, sizeof value);
+}
+
+void fn_006DDAB0(void* self) {
+    (void)self;
+    // mem_00925284 holds the 32-bit address of the 8-byte source value.
+    const auto src_addr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284));
+    const auto* src = reinterpret_cast<const uint32_t*>(src_addr);
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    // Same value is stored to all 16 slots (the asm re-reads the same source each time).
+    store_dword(mem_00B5DC90, lo); store_dword(mem_00B5DC94, hi);
+    store_dword(mem_00B5DC98, lo); store_dword(mem_00B5DC9C, hi);
+    store_dword(mem_00B5DCA0, lo); store_dword(mem_00B5DCA4, hi);
+    store_dword(mem_00B5DCA8, lo); store_dword(mem_00B5DCAC, hi);
+    store_dword(mem_00B5DCB0, lo); store_dword(mem_00B5DCB4, hi);
+    store_dword(mem_00B5DCB8, lo); store_dword(mem_00B5DCBC, hi);
+    store_dword(mem_00B5DCC0, lo); store_dword(mem_00B5DCC4, hi);
+    store_dword(mem_00B5DCC8, lo); store_dword(mem_00B5DCCC, hi);
+    store_dword(mem_00B5DCD0, lo); store_dword(mem_00B5DCD4, hi);
+    store_dword(mem_00B5DCD8, lo); store_dword(mem_00B5DCDC, hi);
+    store_dword(mem_00B5DCE0, lo); store_dword(mem_00B5DCE4, hi);
+    store_dword(mem_00B5DCE8, lo); store_dword(mem_00B5DCEC, hi);
+    store_dword(mem_00B5DCF0, lo); store_dword(mem_00B5DCF4, hi);
+    store_dword(mem_00B5DCF8, lo); store_dword(mem_00B5DCFC, hi);
+    store_dword(mem_00B5DD00, lo); store_dword(mem_00B5DD04, hi);
+    store_dword(mem_00B5DD08, lo); store_dword(mem_00B5DD0C, hi);
+}
+} // namespace lift_006D76A0
+} // namespace lift_006DDAB0

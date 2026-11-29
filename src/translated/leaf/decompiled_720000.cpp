@@ -1552,3 +1552,81 @@ extern void* __cdecl fn_00722CA0(uint32_t* out, int32_t arg1, void* src, int32_t
     return out;
 }
 } // namespace lift_00722CA0
+
+// [0x00722D00] sub_00722D00 (95 bytes)
+namespace lift_00722D00 {
+// @name sub_00722D00
+// @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
+namespace lift_00722CA0 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
+extern void* __cdecl ext_007222D0(void* out, int32_t arg1, void* b, void* a);
+
+// @name computePairFromSource
+// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
+extern void* __cdecl fn_00722D00(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
+{
+    uint32_t a[2];
+    uint32_t b[2];
+    if (ext_006CA6A0(src) > 0) {
+        ext_007221A0(b, a, src, arg3);
+        return ext_007222D0(out, arg1, b, a);
+    }
+    out[0] = 0;
+    out[1] = 0;
+    return out;
+}
+} // namespace lift_00722CA0
+} // namespace lift_00722D00
+
+// [0x00722D60] sub_00722D60 (95 bytes)
+namespace lift_00722D60 {
+// @name sub_00722D60
+// @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
+namespace lift_00722CA0 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
+extern void* __cdecl ext_00722A50(void* out, int32_t arg1, void* b, void* a);
+
+// @name computePairFromSource
+// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
+extern void* __cdecl fn_00722D60(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
+{
+    uint32_t a[2];
+    uint32_t b[2];
+    if (ext_006CA6A0(src) > 0) {
+        ext_007221A0(b, a, src, arg3);
+        return ext_00722A50(out, arg1, b, a);
+    }
+    out[0] = 0;
+    out[1] = 0;
+    return out;
+}
+} // namespace lift_00722CA0
+} // namespace lift_00722D60
+
+// [0x00722DC0] sub_00722DC0 (95 bytes)
+namespace lift_00722DC0 {
+// @name sub_00722DC0
+// @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
+namespace lift_00722CA0 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
+extern void* __cdecl ext_007227B0(void* out, int32_t arg1, void* b, void* a);
+
+// @name computePairFromSource
+// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
+extern void* __cdecl fn_00722DC0(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
+{
+    uint32_t a[2];
+    uint32_t b[2];
+    if (ext_006CA6A0(src) > 0) {
+        ext_007221A0(b, a, src, arg3);
+        return ext_007227B0(out, arg1, b, a);
+    }
+    out[0] = 0;
+    out[1] = 0;
+    return out;
+}
+} // namespace lift_00722CA0
+} // namespace lift_00722DC0

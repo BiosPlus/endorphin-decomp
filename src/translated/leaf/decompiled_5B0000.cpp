@@ -1819,3 +1819,90 @@ void __thiscall fn_005BF460(void* self, void* obj)
     ext_005BEF60(reinterpret_cast<uint8_t*>(self) + 0x15C, key_buf);
 }
 } // namespace lift_005BF460
+
+// [0x005BF4A0] sub_005BF4A0 (59 bytes)
+namespace lift_005BF4A0 {
+// @name sub_005BF4A0
+// @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
+namespace lift_005BF460 {
+extern void __stdcall ext_00587470(void* obj);
+void __thiscall ext_005BF060(void* self, uint8_t key_buf[28]);
+extern uint32_t mem_00924FE0;
+
+typedef void* (__thiscall* GetNameFn)(void* self);
+typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
+
+// @name Owner::removeObjectByName
+// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
+// @field Owner +0x15C TreeMap nameMap
+void __thiscall fn_005BF4A0(void* self, void* obj)
+{
+    if (obj == nullptr)
+        return;
+    ext_00587470(obj);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* name = reinterpret_cast<GetNameFn>(vtbl[9])(obj);
+    uint8_t key_buf[28];
+    reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
+    ext_005BF060(reinterpret_cast<uint8_t*>(self) + 0x15C, key_buf);
+}
+} // namespace lift_005BF460
+} // namespace lift_005BF4A0
+
+// [0x005BF570] sub_005BF570 (59 bytes)
+namespace lift_005BF570 {
+// @name sub_005BF570
+// @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
+namespace lift_005BF460 {
+extern void __stdcall ext_00587470(void* obj);
+void __thiscall ext_005BF230(void* self, uint8_t key_buf[28]);
+extern uint32_t mem_00924FE0;
+
+typedef void* (__thiscall* GetNameFn)(void* self);
+typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
+
+// @name Owner::removeObjectByName
+// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
+// @field Owner +0x15C TreeMap nameMap
+void __thiscall fn_005BF570(void* self, void* obj)
+{
+    if (obj == nullptr)
+        return;
+    ext_00587470(obj);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* name = reinterpret_cast<GetNameFn>(vtbl[9])(obj);
+    uint8_t key_buf[28];
+    reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
+    ext_005BF230(reinterpret_cast<uint8_t*>(self) + 0x168, key_buf);
+}
+} // namespace lift_005BF460
+} // namespace lift_005BF570
+
+// [0x005BF5B0] sub_005BF5B0 (59 bytes)
+namespace lift_005BF5B0 {
+// @name sub_005BF5B0
+// @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
+namespace lift_005BF460 {
+extern void __stdcall ext_00587470(void* obj);
+void __thiscall ext_005BF330(void* self, uint8_t key_buf[28]);
+extern uint32_t mem_00924FE0;
+
+typedef void* (__thiscall* GetNameFn)(void* self);
+typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
+
+// @name Owner::removeObjectByName
+// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
+// @field Owner +0x15C TreeMap nameMap
+void __thiscall fn_005BF5B0(void* self, void* obj)
+{
+    if (obj == nullptr)
+        return;
+    ext_00587470(obj);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* name = reinterpret_cast<GetNameFn>(vtbl[9])(obj);
+    uint8_t key_buf[28];
+    reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
+    ext_005BF330(reinterpret_cast<uint8_t*>(self) + 0x168, key_buf);
+}
+} // namespace lift_005BF460
+} // namespace lift_005BF5B0
