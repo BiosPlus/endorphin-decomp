@@ -352,3 +352,35 @@ uint32_t fn_00545290(void* self, uint32_t arg0, uint32_t arg1) {
     return 1;
 }
 } // namespace lift_00545290
+
+// [0x00545470]
+namespace lift_00545470 {
+extern void* ext_005371F0(void);
+extern void ext_0053F740(void* self, void* arg);
+
+// @name PoseTool::vfunc_31
+// @class PoseTool
+// @summary If arg1 == 0x1C00, call virtual slot 31 on the object at +0xA0, then if the singleton's entry count (+0x194) equals its limit (+0x198), forward the entry at +0xA4 + 60*index to the member at +0x254.
+// @field PoseTool +0xA0 void* obj
+// @field PoseTool +0x254 void* field_0x254
+void fn_00545470(void* self, uint32_t arg1, uint32_t arg2) {
+    typedef void (*VSlot31Fn)(void* self, uint32_t a, uint32_t b);
+
+    void* obj = lift_field<void*>(self, 0xA0);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VSlot31Fn>(vtbl[31])(obj, arg1, arg2);
+
+    if (arg1 != 0x1C00) {
+        return;
+    }
+
+    void* inst = ext_005371F0();
+    uint32_t count = lift_field<uint32_t>(inst, 0x194);
+    if (count != lift_field<uint32_t>(inst, 0x198)) {
+        return;
+    }
+
+    void* entry = static_cast<uint8_t*>(inst) + 0xA4 + static_cast<size_t>(count) * 60;
+    ext_0053F740(static_cast<uint8_t*>(self) + 0x254, entry);
+}
+} // namespace lift_00545470

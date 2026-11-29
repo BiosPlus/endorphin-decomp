@@ -15,8 +15,9 @@ struct PoseTool_Fields {
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x00535610, 0x005451A0, 0x00545290, 0x00545320, 0x005454D0, 0x00545B80, 0x005FF1C0)
     // +0xA0  void*                    field_0xA0  (evidence: 0x004584A0, 0x004584B0, 0x00535610, 0x00543210, 0x005451E0, 0x005454D0, 0x005455F0, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  void*                    field_0xa0  (evidence: 0x00401730, 0x00401960, 0x00535610, 0x00545320, 0x00545600, 0x00545610, 0x00545B80, 0x005E1350, 0x005E2C70, 0x005FF1C0, 0x006452C0, 0x006452D0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  void*                    obj  (evidence: 0x00545470) // CONFLICT: multiple definitions at +0xA0
     // +0x16C void*                    field_0x16c  (evidence: 0x00545290)
-    // +0x254 void*                    field_0x254  (evidence: 0x00545290, 0x00545370)
+    // +0x254 void*                    field_0x254  (evidence: 0x00545290, 0x00545370, 0x00545470)
     // +0x2B8 uint32_t                 field_0x2b8  (evidence: 0x005453D0)
     // +0x338 uint8_t                  field_0x338  (evidence: 0x00545290, 0x00545370)
     // +0x350 uint32_t                 field_0x350  (evidence: 0x00535610, 0x00545290, 0x00545370, 0x005453B0, 0x00545B80)
