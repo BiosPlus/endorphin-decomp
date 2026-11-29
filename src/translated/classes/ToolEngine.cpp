@@ -385,3 +385,33 @@ void fn_00486230(void* self) {
     slot = result;
 }
 } // namespace lift_00486230
+
+// [0x004862C0] ToolEngine::vfunc_21 (49 bytes)
+namespace lift_004862C0 {
+// Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
+extern void ext_00485E40(void* ecx);
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870();
+// Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
+extern void ext_00666670(void* ecx);
+
+// @name ToolEngine::vfunc_21
+// @class ToolEngine
+// @summary If the object at +0x600 is non-null, releases it via sub_00485E40, clears the slot, and passes the int32 global result to sub_00666670.
+// @field ToolEngine +0x600 void* field_0x600
+void fn_004862C0(void* self) {
+    void*& slot = lift_field<void*>(self, 0x600);
+    void* current = slot;
+    if (current == nullptr) {
+        return;
+    }
+
+    ext_00485E40(current);
+
+    // The asm pushes the re-read +0x600 value as an argument to ext_00665870, which declares no parameters; it is dropped here.
+    slot = nullptr;
+
+    int32_t global = ext_00665870();
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global))));
+}
+} // namespace lift_004862C0
