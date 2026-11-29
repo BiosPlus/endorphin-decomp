@@ -3209,3 +3209,75 @@ void* fn_004291F0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004291F0
+
+// [0x00428AB0] sub_00428AB0 (238 bytes)
+namespace lift_00428AB0 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x004277B0: std_allocate_36byte_array (Allocates an array of 36-byte elements with overflow check, throwing std::bad_alloc on overflow.)
+extern void* ext_004277B0(uint32_t count);
+// Unlifted callee 0x004279B0 (172B): range-copies 36-byte elements [first, last) into dst; returns new end.
+extern uint32_t ext_004279B0(uint32_t first, uint32_t last, uint32_t dst, void* self, uint32_t slotA, uint32_t slotB);
+// Known callee 0x00428A60: Vector_Tidy_0x24 (Destroys elements (each 0x24 bytes with a std::string at +0x8), frees buffer, and resets vector pointers.)
+extern void ext_00428A60(void* self);
+// Import slot 0x00925134 holds MSVCR80!_invalid_parameter_noinfo (called via IAT).
+extern int mem_00925134;
+
+// @name Vector_0x24::copyConstruct_00428AB0
+// @class Vector_0x24
+// @summary Resets *this (vector of 36-byte elements) and copies the range [src.begin, src.end) into newly allocated storage; returns this.
+// @field Vector_0x24 +0x04 void* begin
+// @field Vector_0x24 +0x08 void* end
+// @field Vector_0x24 +0x0C void* capEnd
+void* fn_00428AB0(void* self, void* src) {
+    // Source range (same layout: begin at +0x4, end at +0x8).
+    uint32_t srcFirst = lift_field<uint32_t>(src, 0x04);
+    uint32_t srcLast  = lift_field<uint32_t>(src, 0x08);
+
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+
+    // Element count = (srcLast - srcFirst) / 36 (signed), or 0 if source is null.
+    uint32_t count = 0;
+    if (srcFirst != 0) {
+        int32_t bytes = static_cast<int32_t>(srcLast - srcFirst);
+        count = static_cast<uint32_t>(bytes / 36);
+    }
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x071C71C7u) {
+        ext_00405FB0(nullptr); // throws length error
+    }
+
+    uint32_t base = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_004277B0(count)));
+    lift_field<uint32_t>(self, 0x04) = base;
+    lift_field<uint32_t>(self, 0x08) = base;
+    lift_field<uint32_t>(self, 0x0C) = base + count * 36u;
+
+    try {
+        // Two identical CRT parameter checks in the original: begin <= end.
+        if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+        if (lift_field<uint32_t>(src, 0x04) > lift_field<uint32_t>(src, 0x08)) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        // The original zeroes the low byte of its source-pointer argument slot and
+        // passes that slot's value twice to the copy helper.
+        uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)) & ~0xFFu;
+
+        uint32_t newEnd = ext_004279B0(srcFirst, srcLast, base, self, slot, slot);
+        lift_field<uint32_t>(self, 0x08) = newEnd;
+    } catch (...) {
+        ext_00428A60(self);
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_00428AB0
