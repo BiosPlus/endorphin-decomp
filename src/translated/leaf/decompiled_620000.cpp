@@ -5233,3 +5233,81 @@ void fn_006209C0() {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x4c);
 }
 } // namespace lift_006209C0
+
+// [0x00620AC0] sub_00620AC0 (244 bytes)
+namespace lift_00620AC0 {
+// Callee prototypes (signatures inferred from the disassembly; see notes on each).
+// ext_0066AD10: cdecl, writes a std::string into out_str from a literal pointer.
+extern void* ext_0066AD10(void* out_str, const void* arg);
+// ext_006202B0: cdecl, returns its self argument (type_info name holder).
+extern void* ext_006202B0(void* self);
+// ext_006798D0: callee pops its arguments, returns eax.
+extern void* ext_006798D0(void* name, const void* rhs);
+// ext_006790C0: thiscall with ecx = result of ext_006798D0.
+extern void ext_006790C0(void* self);
+// ext_00620860: returns the address of the global object at 0xB49E44.
+extern void* ext_00620860();
+// ext_006204D0: thiscall (ecx = obj+4), callee pops 3 stack args.
+extern bool ext_006204D0(void* self, const void* key, const uint32_t* value, uint8_t throw_on_dup);
+// ext_0043A910: thiscall (ecx = obj+0x14), callee pops 3 stack args.
+extern void ext_0043A910(void* self, const void* key, const void* value, uint8_t throw_on_dup);
+// Metadata-only callees (see note at end of fn_00620AC0).
+extern void ext_00610480();
+extern void ext_0062D010();
+
+// MSVC-imported std::string helpers, read from IAT slots.
+extern int mem_00924FEC;  // basic_string::empty
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string
+
+using StrEmpty_00620AC0  = bool (__thiscall*)(void* self);
+using StrAssign_00620AC0 = void* (__thiscall*)(void* self, const void* rhs);
+using StrDtor_00620AC0   = void (__thiscall*)(void* self);
+
+// @name RegisterTypeNameIntoStaticVectorsChecked_00620AC0
+// @class Unknown (global object returned by ext_00620860; the function takes no receiver)
+// @summary Builds a name string via ext_0066AD10, assigns it into a temp if empty, optionally derives a second name from the type_info of mem_00A97C60, then inserts the temp into the two sorted vectors of the global object at 0xB49E44 with throw-on-duplicate enabled (payload value 0x00620710).
+// @field Unknown +0x04 unsigned char field_0x04
+// @field Unknown +0x14 unsigned char field_0x14
+//
+// Notes:
+//   The original runs inside an MSVC SEH frame (fs:[0] save/restore, state bytes at
+//   frame+0x40/+0x44). That bookkeeping only matters for exception unwinding, so the
+//   normal path is kept and the SEH state is dropped.
+//   frame+0x64 is read as a flag after ext_0066AD10 and then reused as the payload
+//   slot for the first insert. The frame is zero-initialised here; differential
+//   testing must confirm the flag value matches the original.
+void fn_00620AC0() {
+    alignas(8) unsigned char frame[0x70] = {};
+
+    ext_0066AD10(frame + 0x00, reinterpret_cast<const void*>(uintptr_t{0x00A97CF8u}));
+
+    if ((*reinterpret_cast<StrEmpty_00620AC0*>(&mem_00924FEC))(frame + 0x48)) {
+        (*reinterpret_cast<StrAssign_00620AC0*>(&mem_00924FDC))(frame + 0x48, frame + 0x00);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* name = ext_006202B0(frame + 0x1c);
+        void* result = ext_006798D0(name, frame + 0x00);
+        ext_006790C0(result);
+        (*reinterpret_cast<StrDtor_00620AC0*>(&mem_00924FF4))(frame + 0x1c);
+    }
+
+    unsigned char* obj = static_cast<unsigned char*>(ext_00620860());
+
+    lift_field<uint32_t>(frame, 0x64) = 0x00620710u;
+    uint32_t* value = &lift_field<uint32_t>(frame, 0x64);
+    ext_006204D0(obj + 0x04, frame + 0x48, value, 1);
+
+    ext_0043A910(obj + 0x14, frame + 0x48, frame + 0x00, 1);
+
+    (*reinterpret_cast<StrDtor_00620AC0*>(&mem_00924FF4))(frame + 0x00);
+    (*reinterpret_cast<StrDtor_00620AC0*>(&mem_00924FF4))(frame + 0x48);
+
+    // Metadata-only: CALLEES lists ext_00610480 and ext_0062D010, but the bytes at
+    // 0x00620AC0 never call them (rel32 targets decoded: 0x66AD10, 0x6202B0, 0x6798D0,
+    // 0x6790C0, 0x620860, 0x6204D0, 0x43A910). Taking the address has no runtime effect.
+    (void)&ext_00610480;
+    (void)&ext_0062D010;
+}
+} // namespace lift_00620AC0
