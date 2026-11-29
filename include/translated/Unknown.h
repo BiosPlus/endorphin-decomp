@@ -113,7 +113,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 next_or_head  (evidence: 0x00783800, 0x00783820, 0x00788E50) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    object  (evidence: 0x00493EA0, 0x00666170) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the array-owning object)  (evidence: 0x0077FF70, 0x0077FFB0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void* field_0x00 (pointer to the sorted vector object)  (evidence: 0x004DB5B0, 0x004DB660) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* field_0x00 (pointer to the sorted vector object)  (evidence: 0x004DB5B0, 0x004DB660, 0x004DB710) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (arg        object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   double[] array (base pointer in ecx; element i at byte offset 8*i, dynamic index so no fixed offset)  (evidence: 0x006D2400) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x0

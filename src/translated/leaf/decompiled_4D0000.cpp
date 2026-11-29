@@ -1367,3 +1367,44 @@ void fn_004DB660(void* self, const char* a1) {
     str_dtor(key);
 }
 } // namespace lift_004DB660
+
+// [0x004DB710] sub_004DB710 (165 bytes)
+namespace lift_004DB710 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern unsigned char mem_00AE5D94;   // one-time init guard (bit 0)
+extern unsigned char mem_00AE5D90[]; // static object storage
+extern int mem_00924FE4;             // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4;             // MSVCP80 ~basic_string() IAT slot
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrow_004DB710
+// @class Unknown
+// @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled.
+// @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
+void __thiscall fn_004DB710(void* self, const char* a1) {
+    // One-time initialization of the static object at mem_00AE5D90.
+    if ((mem_00AE5D94 & 1) == 0) {
+        mem_00AE5D94 |= 1;
+        ext_0067A670(static_cast<void*>(mem_00AE5D90));
+        *reinterpret_cast<uint32_t*>(mem_00AE5D90) = 0x00949104u;
+    }
+
+    // Temporary MSVC std::string (0x18 bytes) built from a1.
+    alignas(8) unsigned char key[0x18];
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<intptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<intptr_t>(mem_00924FF4));
+    str_ctor(key, a1);
+
+    // Stack slot holding the pointer to the static object; its address is passed as a2.
+    void* obj = static_cast<void*>(mem_00AE5D90);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, key, &obj, true);
+
+    str_dtor(key);
+}
+} // namespace lift_004DB710
