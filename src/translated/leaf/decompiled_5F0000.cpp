@@ -2387,3 +2387,63 @@ void* fn_005F1A80(void* arg0) {
     return ext_00584F10(obj);
 }
 } // namespace lift_005F1A80
+
+// [0x005F1930] sub_005F1930 (335 bytes)
+namespace lift_005F1930 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+// Callee 0x00584F80 (80B): initializes the freshly allocated object with the cast pointer.
+extern void* ext_00584F80(void* self, void* arg);
+// Callee 0x005F0960 (118B): default-initializes the freshly allocated object.
+extern void* ext_005F0960(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+// MSVCP80 IAT slots used by the original std::string ctor / operator+ calls; replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern const char mem_0092F9D4;
+extern int mem_00A2FBBC;
+extern int mem_00A30680;
+extern int mem_009D47A4;
+
+// @name createFromCastOrDefault_005F1930
+// @summary If src is non-null and dynamically castable to the target type, allocates a 0x2FC-byte object initialized from the cast pointer; if src is null, allocates one default-initialized; if the cast fails, throws a StringExceptionWithMember built from the source type name.
+void* fn_005F1930(void* src) {
+    // Metadata-only references to the MSVCP80 IAT slots (not real accesses; std::string below replaces them).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x2FC);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005F0960(obj);
+    }
+
+    void* casted = ext_006A6E9E(src, 0, &mem_00A2FBBC, &mem_00A30680, 0);
+    if (casted == nullptr) {
+        // Cast failed: build "<prefix><type name>" and throw it.
+        std::string typeName;
+        ext_004CA3E0(&typeName);
+        std::string message = std::string(&mem_0092F9D4) + typeName;
+        // Exception object storage; size inferred from the stack layout (not verified).
+        alignas(8) unsigned char exc[0x20] = {};
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);  // _CxxThrowException never returns
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0x2FC);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00584F80(obj, casted);
+}
+} // namespace lift_005F1930
