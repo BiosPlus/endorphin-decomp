@@ -2444,3 +2444,27 @@ void __cdecl fn_0051A780(void* range, void* iter, float x, float y) {
     }
 }
 } // namespace lift_0051A780
+
+// [0x0065ADF0]
+namespace lift_0065ADF0 {
+// @name FloatPairHolder::InitFromFloatArray
+// @class FloatPairHolder
+// @summary Reads floats [0],[1] from the given array object, allocates an object via a global's sub-object, and stores the processed result in this[0].
+// @field FloatPairHolder +0x00 void* result
+
+extern void* mem_00B55748;
+extern void* ext_007CB890(void* self, float a2, float a3);
+extern float ext_005B11E0(void* self, int32_t index);
+extern void* ext_007C7100(void* obj);
+
+void __thiscall fn_0065ADF0(void* self, void* arr)
+{
+    char* g = (char*)mem_00B55748;
+    void* sub = *(void**)(g + 0x2C);
+    void* edi = *(void**)((char*)sub + 0x10);
+    float f1 = ext_005B11E0(arr, 1);
+    float f0 = ext_005B11E0(arr, 0);
+    void* obj = ext_007CB890(edi, f0, f1);
+    *(void**)self = ext_007C7100(obj);
+}
+} // namespace lift_0065ADF0
