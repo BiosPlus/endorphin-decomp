@@ -3951,3 +3951,72 @@ void* fn_004797D0(void* self, const void* key, const void* second) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(aux + 0x28u));
 }
 } // namespace lift_004797D0
+
+// [0x0047AC10] sub_0047AC10 (205 bytes)
+namespace lift_0047AC10 {
+// Known callee 0x00477D90: make_heap_dword (Builds a heap in place over a 32-bit element range by sifting down each parent from n/2-1 to 0.)
+extern void ext_00477D90(uint32_t* first, uint32_t* last);
+// Known callee 0x00477DD0: insertionSortInt32Range (Insertion sort of an int32 array in [begin, end); a key smaller than the first element shifts the prefix with memmove_s.)
+extern void ext_00477DD0(int32_t* begin, int32_t* end);
+// Known callee 0x00478760: sub_00478760 (308B, unlifted). Partition step; writes the two result pointers into out[0] and out[1].
+extern void ext_00478760(int32_t** out, int32_t* first, int32_t* last);
+// Known callee 0x00478D00: SortHeapRange (Heap-sort tail loop over a uint32 range: repeatedly moves the max to the end and re-sifts the shrinking heap via ext_00477280.)
+extern void ext_00478D00(uint32_t* first, uint32_t* last);
+
+// Metadata-only references (listed in the original metadata, never called or read
+// by these bytes). Address-only, so there is no runtime effect.
+extern void ext_0046FAD0();
+extern void ext_0046FB20();
+extern void ext_00472780();
+extern void ext_00474A00();
+extern int mem_00924EF4;
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+// @name introsortInt32Range_0047AC10
+// @summary Introsort of an int32 range [first,last): partitions around a median pivot via sub_00478760, recurses into the smaller side, heap-sorts when the depth budget is exhausted, and insertion-sorts ranges of 32 or fewer elements.
+void fn_0047AC10(int32_t* first, int32_t* last, int depth) {
+    (void)&ext_0046FAD0;
+    (void)&ext_0046FB20;
+    (void)&ext_00472780;
+    (void)&ext_00474A00;
+    (void)&mem_00924EF4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    while ((last - first) > 32) {
+        if (depth <= 0) {
+            if ((last - first) * 4 > 4) {
+                ext_00477D90(reinterpret_cast<uint32_t*>(first),
+                             reinterpret_cast<uint32_t*>(last));
+            }
+            ext_00478D00(reinterpret_cast<uint32_t*>(first),
+                         reinterpret_cast<uint32_t*>(last));
+            return;
+        }
+
+        int32_t* out[2] = {nullptr, nullptr};
+        ext_00478760(out, first, last);
+        int32_t* a = out[0];
+        int32_t* cut = out[1];
+
+        // depth' = d/2 + (d/2)/2 (signed, d > 0 here)
+        int half = depth / 2;
+        depth = half + half / 2;
+
+        if ((a - first) * 4 < (last - cut) * 4) {
+            fn_0047AC10(first, a, depth);
+            first = cut;
+        } else {
+            fn_0047AC10(cut, last, depth);
+            last = a;
+        }
+    }
+
+    if ((last - first) > 1) {
+        ext_00477DD0(first, last);
+    }
+}
+} // namespace lift_0047AC10
