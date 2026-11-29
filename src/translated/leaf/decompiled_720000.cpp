@@ -1686,3 +1686,22 @@ extern void* __stdcall fn_00726520(void* a1, void* a2) {
 }
 } // namespace lift_007264F0
 } // namespace lift_00726520
+
+// [0x00726AA0]
+namespace lift_00726AA0 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint32_t __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+// @name selectKeyAndFetchOrDefault
+// @summary If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.
+extern uint32_t __thiscall fn_00726AA0(void* self, uint32_t key, uint32_t defaultValue)
+{
+    if (ext_00726770(self, key)) {
+        uint32_t result = ext_00726A40(self);
+        ext_00726840(self);
+        return result;
+    }
+    return defaultValue;
+}
+} // namespace lift_00726AA0
