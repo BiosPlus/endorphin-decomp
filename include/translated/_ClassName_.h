@@ -16,6 +16,7 @@ struct _ClassName__Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00450AB0, 0x00492590, 0x005EFFB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00661920) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  flag0  (evidence: 0x004B0F50) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vectorPtr  (evidence: 0x004E4CE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x005FF8A0, 0x0063D970, 0x0063DAB0, 0x0063DDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00518030) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0  (evidence: 0x004ED640) // CONFLICT: multiple definitions at +0x0
