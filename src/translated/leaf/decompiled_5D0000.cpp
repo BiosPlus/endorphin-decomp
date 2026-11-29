@@ -2072,3 +2072,43 @@ void fn_005DFCD0(void* self, void* first_container, void* first_node, void* last
     }
 }
 } // namespace lift_005DFCD0
+
+// [0x005DFEE0] sub_005DFEE0 (126 bytes)
+namespace lift_005DFEE0 {
+// Known callee 0x005AEC70: sub_005AEC70 (Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).)
+extern void* ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+// Known callee 0x005DFCD0: Unknown::eraseRange_005DFCD0 (Erases elements in [first, last) from an associative tree container, validating iterators and advancing before each erasure.)
+extern void ext_005DFCD0(void* self, void* first_container, void* first_node, void* last_container, void* last_node);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::clear_005DFEE0
+// @class Unknown
+// @summary Erases every element of the tree (first = head->first, last = head), frees the head sentinel node, and zeroes the head pointer and size.
+// @field Unknown +0x04 void* field_0x04 (head sentinel node pointer; its first word is the first element)
+// @field Unknown +0x08 uint32_t field_0x08 (element count, reset to 0)
+void fn_005DFEE0(void* self) {
+    // Sentinel head node stored at this+0x04.
+    void* head = lift_field<void*>(self, 0x04);
+    // First element is the first pointer stored in the sentinel node.
+    void* firstNode = *static_cast<void**>(head);
+
+    // Erase the whole range [firstNode, head) (result discarded).
+    ext_005DFCD0(self, self, firstNode, self, head);
+
+    // Second erase pass re-reads head and its first element before calling
+    // the iterator-returning variant; its hidden TreeIter return buffer
+    // (cont + node, 8 bytes) is discarded.
+    head = lift_field<void*>(self, 0x04);
+    firstNode = *static_cast<void**>(head);
+    alignas(4) uint8_t iterBuf[8] = {};
+    ext_005AEC70(self, iterBuf, self, firstNode, self, head);
+
+    // Free the sentinel head node.
+    ext_006A5C5C(head);
+
+    // Reset the tree header.
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<uint32_t>(self, 0x08) = 0u;
+}
+} // namespace lift_005DFEE0

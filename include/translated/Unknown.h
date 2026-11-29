@@ -260,6 +260,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t field_0x04 (link -> flags dword)  (evidence: 0x00810200) // CONFLICT: multiple definitions at +0x4
     // +0x4   DynamicArray             dynArray  (evidence: 0x0078C3B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float field_0x04 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (head sentinel node pointer; its first word is the first element)  (evidence: 0x005DFEE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entries  (evidence: 0x007B3120) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    entries  (evidence: 0x0085BEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
@@ -419,6 +420,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t value           (b)  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t field_0x08      (end)  (evidence: 0x0051DE50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08         (end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t field_0x08 (element count, reset to 0)  (evidence: 0x005DFEE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD vtable1 (set to 0x00951F3C, then 0x0095200C)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t field_0x08 (inner container end pointer; count = (end - begin) / 4)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (child pointer table base; element i at +0x08 + 60*i)  (evidence: 0x00540D00) // CONFLICT: multiple definitions at +0x8
@@ -1941,6 +1943,7 @@ struct Unknown_Fields {
     // +0xE0  void*                    field_0xe0  (evidence: 0x00431330, 0x004313A0, 0x004313D0, 0x00433260, 0x00434380, 0x00434640, 0x00434680, 0x004346C0, 0x00434900) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  DWORD                    listEnd  (evidence: 0x0049F040) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t field_0xe0 (embedded object; its address is passed as `this` to the thunk)  (evidence: 0x0041B9E0) // CONFLICT: multiple definitions at +0xE0
+    // +0xE4  uint8_t[1]               container_0xE4  (evidence: 0x005821E0) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  Unknown                  field_0xE4  (evidence: 0x0072B130) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  void*                    field_0xE4  (evidence: 0x006DC200) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  uint8_t[0x4c]            field_0xe4  (evidence: 0x0072AF80) // CONFLICT: multiple definitions at +0xE4
