@@ -8,8 +8,11 @@
 // Recovered field layout for StdVectorString:
 namespace lifted_layout {
 struct StdVectorString_Fields {
-    // +0x4   uint32_t                 first  (evidence: 0x00672D10)
-    // +0x8   uint32_t                 last  (evidence: 0x00672D10)
-    // +0xC   uint32_t                 end  (evidence: 0x00672D10)
+    // +0x4   uint32_t                 first  (evidence: 0x00672D10) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    first  (evidence: 0x00475160) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 last  (evidence: 0x00672D10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    last  (evidence: 0x00475160) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 end  (evidence: 0x00672D10) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    endOfStorage  (evidence: 0x00475160) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

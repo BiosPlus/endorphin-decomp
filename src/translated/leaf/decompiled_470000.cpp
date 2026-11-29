@@ -4275,3 +4275,75 @@ void fn_004769F0(const int32_t* a, const int32_t* b, const char* name) {
     ext_006A6DD2(obj, reinterpret_cast<const void*>(kThrowInfoAddr));
 }
 } // namespace lift_004769F0
+
+// [0x00475160] sub_00475160 (221 bytes)
+namespace lift_00475160 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00472870: CopyStringElementRange (Copy-constructs a range of 0x20-byte string elements into dst; destroys partial copy and rethrows on failure. Returns end of dst range.)
+extern void* ext_00472870(void* src_first, void* src_last, void* dst);
+// Known callee 0x005C35E0: allocArray32Checked (Allocate count*32 bytes through the CRT allocator; throws if count*32 overflows a DWORD.)
+extern void* ext_005C35E0(uint32_t count);
+// Known callee 0x00672D10: StdVectorStringTidy (Destroys all std::string elements in a vector, frees its buffer, and zeroes its pointers.)
+extern void ext_00672D10(void* self);
+// IAT slot 0x925134: MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+// @name StdVectorString::copyAssignFromRange_00475160
+// @class StdVectorString
+// @summary Resets a std::vector<std::string> and copy-constructs the 0x20-byte string elements of the source vector's [first,last) range into freshly allocated storage (no-op when the source range is empty).
+// @field StdVectorString +0x04 void* first
+// @field StdVectorString +0x08 void* last
+// @field StdVectorString +0x0C void* endOfStorage
+void* fn_00475160(void* self, void* src) {
+    auto* d = static_cast<unsigned char*>(self);
+    auto* s = static_cast<unsigned char*>(src);
+    void** dFirst = reinterpret_cast<void**>(d + 0x04);
+    void** dLast  = reinterpret_cast<void**>(d + 0x08);
+    void** dEnd   = reinterpret_cast<void**>(d + 0x0C);
+    void** sFirst = reinterpret_cast<void**>(s + 0x04);
+    void** sLast  = reinterpret_cast<void**>(s + 0x08);
+
+    // count = (src.last - src.first) >> 5 when src.first != null, else 0
+    int32_t count = 0;
+    if (*sFirst != nullptr) {
+        uint32_t diff = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*sLast))
+                      - static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*sFirst));
+        count = static_cast<int32_t>(diff) >> 5;
+    }
+
+    *dFirst = nullptr;
+    *dLast = nullptr;
+    *dEnd = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    // Overflow guard: count must be <= 0x7FFFFFF (count*32 fits in a DWORD).
+    if (static_cast<uint32_t>(count) > 0x7FFFFFFu) {
+        ext_00405FB0(nullptr); // throws
+    }
+
+    void* block = ext_005C35E0(static_cast<uint32_t>(count));
+    *dFirst = block;
+    *dLast = block;
+    *dEnd = static_cast<unsigned char*>(block) + (static_cast<uint32_t>(count) << 5);
+
+    // Source range sanity check (begin > end is invalid); MSVCR80 invalid_parameter_noinfo.
+    if (reinterpret_cast<uintptr_t>(*sFirst) > reinterpret_cast<uintptr_t>(*sLast)) {
+        (*reinterpret_cast<void (__cdecl**)()>(&mem_00925134))();
+    }
+
+    // Copy-construct elements. On failure the callee destroys its partial copy;
+    // we tidy the vector and rethrow (original funclet: StdVectorStringTidy + CxxThrowException(0,0)).
+    try {
+        *dLast = ext_00472870(*sFirst, *sLast, *dFirst);
+    } catch (...) {
+        ext_00672D10(self);
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_00475160
