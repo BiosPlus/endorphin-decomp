@@ -2953,3 +2953,50 @@ void fn_004CDA70(void* self, const char* name) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004CDA70
+
+// [0x004CDB20] sub_004CDB20 (165 bytes)
+namespace lift_004CDB20 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00AE450C;
+extern int mem_00AE4508;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 std::string ctor/dtor reached through the IAT slots.
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004CDB20
+// @class Unknown
+// @summary Inserts a std::string built from the C string s into the vector referenced by self (through the static-local guard at mem_00AE4508), throwing if it is already present.
+// @field Unknown +0x00 void* field_0x00
+void fn_004CDB20(void* self, const char* s) {
+    // Function-local static guard: first call runs the static initializer.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00AE450C) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00AE450C) |= 1u;
+        ext_0067A670(&mem_00AE4508);
+        *reinterpret_cast<uint32_t*>(&mem_00AE4508) = 0x00946094u;
+    }
+
+    // Temporary std::string built from s (MSVCP80 ctor via IAT slot).
+    alignas(8) unsigned char str[0x1c];
+    auto str_ctor = reinterpret_cast<StrCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+    str_ctor(str, s);
+
+    // Vector pointer is stored at +0x00 of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    void* const ref = &mem_00AE4508;
+
+    try {
+        ext_00475960(vec, str, &ref, true);
+    } catch (...) {
+        str_dtor(str);
+        throw;
+    }
+    str_dtor(str);
+}
+} // namespace lift_004CDB20
