@@ -3503,3 +3503,23 @@ extern void __thiscall sub_00621CA0(void* self, const void* val) {
     ext_00621BF0(self, out_iter, self, last, val);
 }
 } // namespace lift_00621CA0
+
+// [0x00622BA0] sub_00622BA0 (95 bytes)
+namespace lift_00622BA0 {
+extern void ext_00662610(void* self, const void* arg);
+extern void ext_006A6C87(const void* arg);
+extern uint32_t mem_00B4AAE8;
+extern int mem_00B4AACC;
+
+// @name GuardedStaticInit_00622BA0
+// @summary One-time guarded initializer for the static object at mem_00B4AACC; returns its address.
+// The original SEH frame setup (fs:[0] push/pop) is dropped; the bit-0 guard in mem_00B4AAE8 is kept.
+void* fn_00622BA0() {
+    if ((mem_00B4AAE8 & 1u) == 0) {
+        mem_00B4AAE8 |= 1u;
+        ext_00662610(&mem_00B4AACC, reinterpret_cast<const void*>(uintptr_t{0x00A43218}));
+        ext_006A6C87(reinterpret_cast<const void*>(uintptr_t{0x0091EF70}));
+    }
+    return &mem_00B4AACC;
+}
+} // namespace lift_00622BA0
