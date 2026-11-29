@@ -2592,3 +2592,21 @@ uint32_t fn_006CA000(void* self, uint32_t arg0) {
 }
 } // namespace lift_006C9FB0
 } // namespace lift_006CA000
+
+// [0x006C3250] sub_006C3250 (48 bytes)
+namespace lift_006C3250 {
+extern void* ext_006BB1A0(uintptr_t arg);
+extern void ext_006E6C30(void* self, void* a, void* b, void* c);
+
+// @name Unknown::initPairIfReady_006C3250
+// @summary Calls ext_006BB1A0(0xAA88EC); if it yields a non-null object, forwards self and two sub-object addresses (self+0x8, self+0x10) to ext_006E6C30 on that object. Always returns self.
+// @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
+void* fn_006C3250(void* self) {
+    void* obj = ext_006BB1A0(0x00AA88ECu);
+    if (obj != nullptr) {
+        uint8_t* base = reinterpret_cast<uint8_t*>(self);
+        ext_006E6C30(obj, self, base + 0x08, base + 0x10);
+    }
+    return self;
+}
+} // namespace lift_006C3250
