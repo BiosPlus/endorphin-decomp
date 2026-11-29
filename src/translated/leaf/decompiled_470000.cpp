@@ -4795,3 +4795,62 @@ extern uint32_t sub_0047A4A0(void* self, const std::string& name) {
     return ext_005DF5C0(base + 0x18, std::string(name));
 }
 } // namespace lift_0047A4A0
+
+// [0x0047C000] sub_0047C000 (172 bytes)
+namespace lift_0047C000 {
+extern void ext_0047ACE0();
+extern int mem_00925134;
+
+// @name Unknown::insertIteratorAtIndex_0047C000
+// @class Unknown
+// @summary Validates an insertion iterator against a 12-byte-element buffer, calls ext_0047ACE0 to insert/grow, then returns an iterator to the same index in the updated buffer.
+// @field Unknown +0x04 uint32_t first
+// @field Unknown +0x08 uint32_t last
+
+// Stands in for the CRT _invalid_parameter_noinfo IAT slot (mem_00925134).
+[[noreturn]] static void invalidParameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Calling convention: this in ecx, stack args (out, arg2, arg3, arg4), callee
+// cleans up 0x10 bytes. All addresses are 32-bit values of the target process.
+// out[0] receives the container pointer, out[1] receives the iterator pointer.
+void fn_0047C000(void* self, uint32_t* out, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    const uint32_t selfAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t first = lift_field<uint32_t>(self, 0x4);
+    const uint32_t last = lift_field<uint32_t>(self, 0x8);
+
+    uint32_t index = 0;
+    if (first != 0 && static_cast<int32_t>(last - first) / 12 != 0) {
+        if (first > arg2) {
+            invalidParameter();
+        }
+        if (arg2 == 0 || arg2 != selfAddr) {
+            invalidParameter();
+        }
+        index = static_cast<uint32_t>(static_cast<int32_t>(arg3 - first) / 12);
+    }
+
+    // Direct call to the insert/grow helper; original pushes (arg2, arg3, 1, arg4)
+    // with this in ecx. Arguments are carried by the lifted ABI shim.
+    (void)arg4;
+    ext_0047ACE0();
+
+    const uint32_t newFirst = lift_field<uint32_t>(self, 0x4);
+    if (newFirst > lift_field<uint32_t>(self, 0x8)) {
+        invalidParameter();
+    }
+
+    const uint32_t newPos = newFirst + index * 12;
+    if (newPos > lift_field<uint32_t>(self, 0x8)) {
+        invalidParameter();
+    }
+    if (newPos < lift_field<uint32_t>(self, 0x4)) {
+        invalidParameter();
+    }
+
+    out[0] = selfAddr;
+    out[1] = newPos;
+}
+} // namespace lift_0047C000
