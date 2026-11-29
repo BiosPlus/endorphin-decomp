@@ -6563,3 +6563,42 @@ void fn_00668740(void* self, void* node) {
     }
 }
 } // namespace lift_00668740
+
+// [0x006647A0] sub_006647A0 (157 bytes)
+namespace lift_006647A0 {
+// IAT slot: MSVCR80!_snprintf (cdecl)
+extern int (__cdecl* mem_009251E0)(char* buffer, size_t count, const char* format, ...);
+// IAT slot: MSVCR80!strchr (cdecl)
+extern char* (__cdecl* mem_009252DC)(const char* s, int c);
+// IAT slot: MSVCP80 std::string(const char*) constructor (thiscall)
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+// IAT slot: MSVCP80 std::string() default constructor (thiscall)
+extern void* (__thiscall* mem_00924FE8)(void* self);
+// .rdata format string passed to _snprintf
+extern const char mem_009879C0[];
+
+// @name formatDoubleToString
+// @summary Formats a double with _snprintf (50-byte buffer), strips trailing zeros after the first '.' (keeping at least one digit after it), and assigns the result to the std::string at out; on snprintf failure assigns an empty string. Returns out.
+void* fn_006647A0(void* out, double value) {
+    char buf[0x32] = {};
+    int n = mem_009251E0(buf, 0x32, mem_009879C0, value);
+    if (n < 0) {
+        mem_00924FE8(out);
+        return out;
+    }
+
+    char* dot = mem_009252DC(buf, '.');
+    // Matches the original: when no '.' is found, strchr's NULL result + 1 yields 1.
+    uintptr_t limit = reinterpret_cast<uintptr_t>(dot) + 1;
+
+    size_t len = std::strlen(buf);
+    char* last = buf + (len - 1);
+    while (reinterpret_cast<uintptr_t>(last) > limit && *last == '0') {
+        *last = '\0';
+        --last;
+    }
+
+    mem_00924FE4(out, buf);
+    return out;
+}
+} // namespace lift_006647A0
