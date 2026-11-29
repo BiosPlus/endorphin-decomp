@@ -2568,3 +2568,105 @@ void fn_0071E510(void* self) {
     ext_0071F060(self);
 }
 } // namespace lift_0071E510
+
+// [0x00712820] sub_00712820 (49 bytes)
+namespace lift_00712820 {
+// Known callee 0x006FBD30: Unknown::GetPayloadForSlotKey (Selects table entry (field_0x14 + index) of 12-byte records at field_0x10; if its record pointer is non-null and the record's first DWORD matches the entry's first DWORD, forwards the record's second DWORD to ext_006FBC50, otherwise forwards 0.)
+extern DWORD ext_006FBD30(void* self, DWORD index);
+// Callee 0x006FBD70 takes the receiver in ecx (thiscall) plus one stack argument.
+extern DWORD ext_006FBD70(void* self, DWORD arg);
+
+// Metadata-only data references from the original asm (not accessed by the code path).
+extern int mem_00925284;
+extern int mem_00B5F078;
+extern int mem_00B5F07C;
+extern int mem_00B5F080;
+extern int mem_00B5F084;
+extern int mem_00B5F088;
+extern int mem_00B5F08C;
+extern int mem_00B5F228;
+extern int mem_00B5F22C;
+extern int mem_00B5F230;
+extern int mem_00B5F234;
+extern int mem_00B5F238;
+extern int mem_00B5F23C;
+extern int mem_00B5F8F8;
+extern int mem_00B5F8FC;
+extern int mem_00B5F900;
+extern int mem_00B5F904;
+extern int mem_00B5F908;
+extern int mem_00B5F90C;
+extern int mem_00B5FA98;
+extern int mem_00B5FA9C;
+extern int mem_00B5FAA0;
+extern int mem_00B5FAA4;
+extern int mem_00B5FAA8;
+extern int mem_00B5FAAC;
+extern int mem_00B5FCB0;
+extern int mem_00B5FCB4;
+extern int mem_00B5FCB8;
+extern int mem_00B5FCBC;
+extern int mem_00B5FCC0;
+extern int mem_00B5FCC4;
+extern int mem_00B5FE48;
+extern int mem_00B5FE4C;
+extern int mem_00B5FE50;
+extern int mem_00B5FE54;
+extern int mem_00B5FE58;
+extern int mem_00B5FE5C;
+
+typedef DWORD (*lift_vcall_t)(void* self);
+
+// @name Unknown::ForwardByFlag34
+// @class Unknown
+// @summary Invokes vtable slot 52 (offset 0xD0) on self, then forwards arg to ext_006FBD70 if the flag bit 0x01 at self+0x34 is set, otherwise to ext_006FBD30; returns the callee's result.
+// @field Unknown +0x34 BYTE field_0x34
+DWORD fn_00712820(void* self, DWORD arg) {
+    (void)&mem_00925284;
+    (void)&mem_00B5F078;
+    (void)&mem_00B5F07C;
+    (void)&mem_00B5F080;
+    (void)&mem_00B5F084;
+    (void)&mem_00B5F088;
+    (void)&mem_00B5F08C;
+    (void)&mem_00B5F228;
+    (void)&mem_00B5F22C;
+    (void)&mem_00B5F230;
+    (void)&mem_00B5F234;
+    (void)&mem_00B5F238;
+    (void)&mem_00B5F23C;
+    (void)&mem_00B5F8F8;
+    (void)&mem_00B5F8FC;
+    (void)&mem_00B5F900;
+    (void)&mem_00B5F904;
+    (void)&mem_00B5F908;
+    (void)&mem_00B5F90C;
+    (void)&mem_00B5FA98;
+    (void)&mem_00B5FA9C;
+    (void)&mem_00B5FAA0;
+    (void)&mem_00B5FAA4;
+    (void)&mem_00B5FAA8;
+    (void)&mem_00B5FAAC;
+    (void)&mem_00B5FCB0;
+    (void)&mem_00B5FCB4;
+    (void)&mem_00B5FCB8;
+    (void)&mem_00B5FCBC;
+    (void)&mem_00B5FCC0;
+    (void)&mem_00B5FCC4;
+    (void)&mem_00B5FE48;
+    (void)&mem_00B5FE4C;
+    (void)&mem_00B5FE50;
+    (void)&mem_00B5FE54;
+    (void)&mem_00B5FE58;
+    (void)&mem_00B5FE5C;
+
+    void* vtable = lift_field<void*>(self, 0);
+    lift_vcall_t slot = reinterpret_cast<lift_vcall_t>(lift_field<void*>(vtable, 0xD0));
+    (void)slot(self);
+
+    if ((lift_field<BYTE>(self, 0x34) & 0x01u) != 0) {
+        return ext_006FBD70(self, arg);
+    }
+    return ext_006FBD30(self, arg);
+}
+} // namespace lift_00712820
