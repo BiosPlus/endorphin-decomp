@@ -3866,3 +3866,204 @@ void* fn_0062F810(void* src) {
     return ext_0062E360(mem);
 }
 } // namespace lift_0062F810
+
+// [0x00625650] sub_00625650 (696 bytes)
+namespace lift_00625650 {
+// Tree-node helpers: MSVC 32-bit std::_Tree node layout (_Left +0, _Parent +4, _Right +8,
+// _Color +0x18 (red=0, black=1), _Isnil +0x19). Addresses are carried as uint32_t.
+namespace {
+constexpr ptrdiff_t kNodeLeft = 0x00;
+constexpr ptrdiff_t kNodeParent = 0x04;
+constexpr ptrdiff_t kNodeRight = 0x08;
+constexpr ptrdiff_t kNodeColor = 0x18;
+constexpr ptrdiff_t kNodeIsNil = 0x19;
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+constexpr ptrdiff_t kTreeHead = 0x04;
+constexpr ptrdiff_t kTreeSize = 0x08;
+
+inline void* node_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+inline uint32_t& link(uint32_t node, ptrdiff_t off) {
+    return lift_field<uint32_t>(node_ptr(node), off);
+}
+inline uint8_t& byte_at(uint32_t node, ptrdiff_t off) {
+    return lift_field<uint8_t>(node_ptr(node), off);
+}
+inline bool is_nil(uint32_t node) { return byte_at(node, kNodeIsNil) != 0; }
+inline bool is_black(uint32_t node) { return byte_at(node, kNodeColor) == kBlack; }
+}  // namespace
+
+extern void ext_00624C90(void* self, uint32_t node);
+extern uint32_t ext_00624CF0(uint32_t node);
+extern uint32_t ext_00624D10(uint32_t node);
+extern void ext_00624DC0(uint32_t* it);
+extern void ext_00624F50(void* self, uint32_t node);
+extern void ext_006A5C5C(uint32_t node);
+extern void ext_006A6DD2();
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00924FE0;
+extern int mem_0088F4C2;
+extern int mem_00929218;
+extern int mem_00928ECC;
+extern int mem_00928EE4;
+extern int mem_009CE164;
+
+// @name _Tree::erase(const_iterator)
+// @class _Tree
+// @summary Erases the node at the iterator from an MSVC std::map/set red-black tree, rebalances, updates head links and size, and returns {successor iterator, erased node}.
+// @field _Tree +0x04 uint32_t _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _TreeNode +0x00 uint32_t _Left
+// @field _TreeNode +0x04 uint32_t _Parent
+// @field _TreeNode +0x08 uint32_t _Right
+// @field _TreeNode +0x18 uint8_t _Color
+// @field _TreeNode +0x19 uint8_t _Isnil
+void fn_00625650(void* self, uint32_t* ret, uint32_t it, uint32_t where) {
+    (void)&mem_0088F4C2;  // EH frame handler (fs:[0] setup/teardown is compiler boilerplate)
+
+    if (is_nil(where)) {
+        // "invalid map/set<T> iterator": MSVC constructs a std::exception-derived object
+        // from the rdata message and throws it via the CxxThrowException thunk.
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_00928ECC;
+        (void)&mem_00928EE4;
+        (void)&mem_009CE164;
+        (void)reinterpret_cast<const char*>(&mem_00929218);
+        ext_006A6DD2();
+    }
+
+    const uint32_t x = where;
+    ext_00624DC0(&it);  // advance the iterator slot to the successor
+
+    // Pick the node y that takes x's place. Both-children case uses x->right
+    // (the comparison against the iterator slot is always equal in the asm).
+    const uint32_t left = link(x, kNodeLeft);
+    const uint32_t right = link(x, kNodeRight);
+    uint32_t cur;  // edi
+    if (is_nil(left)) {
+        cur = right;
+    } else if (is_nil(right)) {
+        cur = left;
+    } else {
+        cur = right;
+    }
+
+    const uint32_t xp = link(x, kNodeParent);  // esi
+    if (!is_nil(cur)) {
+        link(cur, kNodeParent) = xp;
+    }
+
+    // Relink parent (or root) to point at y.
+    if (link(lift_field<uint32_t>(self, kTreeHead), kNodeParent) == x) {
+        link(lift_field<uint32_t>(self, kTreeHead), kNodeParent) = cur;
+    } else if (link(xp, kNodeLeft) == x) {
+        link(xp, kNodeLeft) = cur;
+    } else {
+        link(xp, kNodeRight) = cur;
+    }
+
+    // Maintain leftmost (head->left) and rightmost (head->right).
+    if (link(lift_field<uint32_t>(self, kTreeHead), kNodeLeft) == x) {
+        uint32_t leftmost;
+        if (is_nil(cur)) {
+            leftmost = xp;
+        } else {
+            leftmost = ext_00624D10(cur);
+        }
+        link(lift_field<uint32_t>(self, kTreeHead), kNodeLeft) = leftmost;
+    }
+    if (link(lift_field<uint32_t>(self, kTreeHead), kNodeRight) == x) {
+        uint32_t rightmost;
+        if (is_nil(cur)) {
+            rightmost = xp;
+        } else {
+            rightmost = ext_00624CF0(cur);
+        }
+        link(lift_field<uint32_t>(self, kTreeHead), kNodeRight) = rightmost;
+    }
+
+    // Rebalance when a black node was removed.
+    if (is_black(x)) {
+        uint32_t parent = xp;  // esi
+        for (;;) {
+            if (cur == link(lift_field<uint32_t>(self, kTreeHead), kNodeParent) || !is_black(cur)) {
+                break;
+            }
+            if (cur == link(parent, kNodeLeft)) {
+                uint32_t w = link(parent, kNodeRight);
+                if (!is_black(w)) {  // red sibling: rotate it up
+                    byte_at(w, kNodeColor) = kBlack;
+                    byte_at(parent, kNodeColor) = kRed;
+                    ext_00624F50(self, parent);
+                    w = link(parent, kNodeRight);
+                }
+                if (!is_nil(w)) {
+                    const uint32_t wl = link(w, kNodeLeft);
+                    const uint32_t wr = link(w, kNodeRight);
+                    if (is_black(wl) && is_black(wr)) {
+                        byte_at(w, kNodeColor) = kRed;
+                    } else {
+                        if (is_black(wr)) {
+                            byte_at(wl, kNodeColor) = kBlack;
+                            byte_at(w, kNodeColor) = kRed;
+                            ext_00624C90(self, w);
+                            w = link(parent, kNodeRight);
+                        }
+                        byte_at(w, kNodeColor) = byte_at(parent, kNodeColor);
+                        byte_at(parent, kNodeColor) = kBlack;
+                        byte_at(link(w, kNodeRight), kNodeColor) = kBlack;
+                        ext_00624F50(self, parent);
+                        break;
+                    }
+                }
+            } else {
+                uint32_t w = link(parent, kNodeLeft);
+                if (!is_black(w)) {  // red sibling: rotate it up
+                    byte_at(w, kNodeColor) = kBlack;
+                    byte_at(parent, kNodeColor) = kRed;
+                    ext_00624C90(self, parent);
+                    w = link(parent, kNodeLeft);
+                }
+                if (!is_nil(w)) {
+                    const uint32_t wr = link(w, kNodeRight);
+                    const uint32_t wl = link(w, kNodeLeft);
+                    if (is_black(wr) && is_black(wl)) {
+                        byte_at(w, kNodeColor) = kRed;
+                    } else {
+                        if (is_black(wl)) {
+                            byte_at(wr, kNodeColor) = kBlack;
+                            byte_at(w, kNodeColor) = kRed;
+                            ext_00624F50(self, w);
+                            w = link(parent, kNodeLeft);
+                        }
+                        byte_at(w, kNodeColor) = byte_at(parent, kNodeColor);
+                        byte_at(parent, kNodeColor) = kBlack;
+                        byte_at(link(w, kNodeLeft), kNodeColor) = kBlack;
+                        ext_00624C90(self, parent);
+                        break;
+                    }
+                }
+            }
+            // Walk up one level.
+            cur = parent;
+            parent = link(parent, kNodeParent);
+        }
+        byte_at(cur, kNodeColor) = kBlack;
+    }
+
+    ext_006A5C5C(x);  // operator delete on the erased node
+
+    uint32_t& size = lift_field<uint32_t>(self, kTreeSize);
+    if (size != 0) {
+        --size;
+    }
+
+    ret[0] = it;
+    ret[1] = where;
+}
+} // namespace lift_00625650
