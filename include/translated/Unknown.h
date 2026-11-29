@@ -2387,6 +2387,7 @@ struct Unknown_Fields {
     // +0x244 uint32_t                 field_0x244  (evidence: 0x0078D7A0)
     // +0x248 BYTE                     field_0x248  (evidence: 0x00544E20) // CONFLICT: multiple definitions at +0x248
     // +0x248 uint32_t                 field_0x248  (evidence: 0x0078D7A0) // CONFLICT: multiple definitions at +0x248
+    // +0x248 void*                    field_0x248  (evidence: 0x00599E40) // CONFLICT: multiple definitions at +0x248
     // +0x249 BYTE                     field_0x249  (evidence: 0x00544E20)
     // +0x24C uint32_t                 field_0x24C  (evidence: 0x0078D7A0)
     // +0x250 int32_t                  field_0x250  (evidence: 0x004407A0, 0x007266A0, 0x0072B180) // CONFLICT: multiple definitions at +0x250

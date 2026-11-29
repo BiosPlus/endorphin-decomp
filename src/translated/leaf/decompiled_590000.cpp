@@ -4868,3 +4868,24 @@ void fn_00598ED0(void* self, const void* key) {
     ext_005AE1B0(head, erase_out, proxy, node);
 }
 } // namespace lift_00598ED0
+
+// [0x00599E40] sub_00599E40 (42 bytes)
+namespace lift_00599E40 {
+// Known callee 0x00598ED0: TreeMap::eraseRequired (Finds key in the tree; throws if it is absent (node == end sentinel), otherwise erases the found node.)
+extern void ext_00598ED0(void* self, const void* key);
+
+// @name Unknown::eraseIfFound_00599E40
+// @class Unknown
+// @summary If the embedded tree at this+0x248 reports key present via its vtable slot 0, erase it via eraseRequired.
+// @field Unknown +0x248 void* field_0x248
+void fn_00599E40(void* self, const void* key) {
+    // Embedded container object lives at this+0x248; its first member is a vtable pointer.
+    void* container = static_cast<uint8_t*>(self) + 0x248;
+    void* vtable = *static_cast<void**>(container);
+    using Slot0Fn = int (__thiscall*)(void* self, const void* key);
+    Slot0Fn lookup = reinterpret_cast<Slot0Fn>(static_cast<void**>(vtable)[0]);
+    if (lookup(container, key) != 0) {
+        ext_00598ED0(container, key);
+    }
+}
+} // namespace lift_00599E40
