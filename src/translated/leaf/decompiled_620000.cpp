@@ -4464,3 +4464,22 @@ void* fn_00622DE0(void* self, void* ret, uint8_t insertLeft, void* hint, uint32_
     return ret;
 }
 } // namespace lift_00622DE0
+
+// [0x006239A0] sub_006239A0 (37 bytes)
+namespace lift_006239A0 {
+// Callee 0x00623500: receives this = self+0x20 and a pointer to a temporary MSVC8 std::string.
+extern void ext_00623500(void* self, const void* tmp);
+// Import thunk slot 0x00924FE0 (MSVCP80 basic_string copy constructor, thiscall, one stack arg).
+extern void* (*mem_00924FE0)(void* self, const void* other);
+
+// @name Unknown::copyStringAndForward
+// @class Unknown
+// @summary Copy-constructs a temporary std::string from the argument and passes it to sub_00623500 on the member at +0x20.
+// @field Unknown +0x20 uint8_t field_0x20
+void fn_006239A0(void* self, const void* src) {
+    // MSVC8 std::string is 0x1C bytes.
+    alignas(4) uint8_t tmp[0x1C];
+    mem_00924FE0(tmp, src);
+    ext_00623500(static_cast<uint8_t*>(self) + 0x20, tmp);
+}
+} // namespace lift_006239A0
