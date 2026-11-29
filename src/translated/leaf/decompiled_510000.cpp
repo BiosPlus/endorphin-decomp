@@ -2787,3 +2787,43 @@ void fn_00514F70(void* self, const char* a1) {
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_00514F70
+
+// [0x00515020] sub_00515020 (165 bytes)
+namespace lift_00515020 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AEBE30;
+extern int mem_00AEBE2C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertStaticNameOnce_00515020
+// @class Unknown
+// @summary Lazily initializes the static object at mem_00AEBE2C once (guard bit 0 of mem_00AEBE30), then inserts a std::string built from a1 into the vector whose pointer is at self+0x00 via ext_00475960 with a3=true.
+// @field Unknown +0x00 void* field_0x00
+void fn_00515020(void* self, const char* a1) {
+    // Function-local static guard: init the object at mem_00AEBE2C on first call.
+    if ((mem_00AEBE30 & 1) == 0) {
+        mem_00AEBE30 |= 1;
+        ext_0067A670(&mem_00AEBE2C, 0);
+        mem_00AEBE2C = 0x0095157C;
+    }
+
+    // Temp string built from a1 (destroyed at scope exit, as in the original).
+    std::string name(a1);
+
+    // Second argument: a 28-byte temp whose first DWORD is the address 0x00AEBE2C.
+    alignas(8) unsigned char second[32] = {};
+    lift_field<uint32_t>(second, 0) = 0x00AEBE2Cu;
+
+    // Vector object pointer is the first DWORD of self.
+    void* vec = lift_field<void*>(self, 0);
+    (void)ext_00475960(vec, &name, second, true);
+
+    // Keep the MSVCP80 import slots referenced (metadata only; not real accesses).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_00515020
