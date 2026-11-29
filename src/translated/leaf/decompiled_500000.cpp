@@ -5305,3 +5305,40 @@ extern void fn_0050DCF0(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_0050DCF0
+
+// [0x0050DD70] sub_0050DD70 (114 bytes)
+namespace lift_0050DD70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005093C0: sub_005093C0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* __cdecl ext_005093C0();
+// .rdata IAT slots (MSVCP80): std::string ctor from const char*, and std::string dtor
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name UnknownClass::insertUniqueStringOrThrow
+// @class UnknownClass
+// @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector at this->field_0x00 (flag set), then destroys the temporary.
+// @field UnknownClass +0x00 void* field_0x00
+void __thiscall fn_0050DD70(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    const auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    const auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    void* init_result = ext_005093C0();
+
+    alignas(8) uint8_t str[0x1C];
+    str_ctor(str, name);
+
+    // Destroys the temporary string on every exit path, mirroring the original unwind handler.
+    struct TempStringGuard {
+        uint8_t* s;
+        StrDtorFn dtor;
+        ~TempStringGuard() { dtor(s); }
+    } guard{str, str_dtor};
+
+    void* vec = lift_field<void*>(self, 0x00);
+    (void)ext_00475960(vec, str, &init_result, true);
+}
+} // namespace lift_0050DD70
