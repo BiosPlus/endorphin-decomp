@@ -3398,3 +3398,70 @@ void __thiscall fn_004AE040(void* self, void* node) {
     }
 }
 } // namespace lift_004AE040
+
+// [0x004AE4F0] sub_004AE4F0 (208 bytes)
+namespace lift_004AE4F0 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void __thiscall ext_004026E0(void* self);
+// Known callee 0x00472730: Tree::lowerBound (MSVC-style std::_Tree lower_bound: walks from the root to the first node whose key is not less than the argument; returns the head (end) sentinel if none.)
+extern void* __thiscall ext_00472730(void* self, const void* key);
+// Known callee 0x004AD970: Unknown::DestroyStringAndArray (Releases the StringArray at +0x1c, then runs the std::string destructor on the object itself.)
+extern void __thiscall ext_004AD970(void* self);
+// Known callee 0x004AD9C0: Unknown_004AD9C0::ctor (Constructs a 0x20-byte object: copy-constructs a std::string from arg1 at +0x00, then copy-assigns an ArrayBlock from arg2 into +0x1C; returns this.)
+extern void* __thiscall ext_004AD9C0(void* self, const void* nameSrc, const void* blockSrc);
+// Known callee 0x004AE210: TreeMap::insertHint (Inserts a key-value element into a red-black tree map using an iterator hint, falling back to full tree insertion if the hint does not bracket the key.)
+extern void* __thiscall ext_004AE210(void* self, void* ret, void* whereContainer, void* whereNode, const void* val);
+// MSVCP80 std::operator<(const basic_string&, const basic_string&) (cdecl, returns bool) via IAT slot.
+extern void* mem_00924EF4;
+// MSVCR80!_invalid_parameter_noinfo via IAT slot.
+extern void* mem_00925134;
+
+// @name TreeMap::findOrInsertValue
+// @class TreeMap
+// @summary Returns a pointer to the mapped value (node +0x28) for key, inserting a new pair<key, ArrayBlock> via insertHint when the key is absent.
+// @field TreeMap +0x04 void* head
+void* fn_004AE4F0(void* self, const void* key) {
+    alignas(8) uint8_t iterBuf[8];    // TreeIterator ret: {container, node}
+    alignas(8) uint8_t blockSrc[0x10]; // ArrayBlock source for the pair ctor
+    alignas(8) uint8_t pair[0x20];     // temporary pair<std::string, ArrayBlock>
+
+    void* lb = ext_00472730(self, key);  // lower_bound(key)
+    if (self == nullptr) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+
+    void* tree = self;
+    void* node = lb;
+    void* head = lift_field<void*>(self, 4);
+
+    // Insert when lb is the head sentinel, or key < lb->key (node key at +0x0c).
+    bool needInsert = (lb == head);
+    if (!needInsert) {
+        auto keyLess = reinterpret_cast<bool (*)(const void*, const void*)>(
+            *reinterpret_cast<void**>(&mem_00924EF4));
+        needInsert = keyLess(key, static_cast<uint8_t*>(lb) + 0x0c);
+    }
+
+    if (needInsert) {
+        lift_field<uint32_t>(blockSrc, 4) = 0;
+        lift_field<uint32_t>(blockSrc, 8) = 0;
+        lift_field<uint32_t>(blockSrc, 12) = 0;
+
+        ext_004AD9C0(pair, key, blockSrc);
+        void* r = ext_004AE210(self, iterBuf, self, lb, pair);
+        tree = lift_field<void*>(r, 0);
+        node = lift_field<void*>(r, 4);
+
+        ext_004AD970(pair);
+        ext_004026E0(blockSrc);
+    }
+
+    if (tree == nullptr) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+    if (node == lift_field<void*>(tree, 4)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+    return static_cast<uint8_t*>(node) + 0x28;
+}
+} // namespace lift_004AE4F0
