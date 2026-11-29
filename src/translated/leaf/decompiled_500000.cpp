@@ -7883,3 +7883,55 @@ void fn_0050BF30(void* first, void* mid, void* last) {
     }
 }
 } // namespace lift_0050BF30
+
+// [0x0050B3E0] sub_0050B3E0 (164 bytes)
+namespace lift_0050B3E0 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+// MSVCP80 basic_string copy-constructor IAT slot (called thiscall, one stack argument).
+extern void* mem_00924FE0;
+
+// @name copyStringFloatEntryRange
+// @summary Copy-constructs 0x24-byte entries from [src_begin, src_end) into dst_begin: sets the vptr to 0x0094F92C, copy-constructs the std::string at +0x04 via the MSVCP80 IAT slot, and copies the float at +0x20. Null destination slots are skipped. On exception it destroys the entries already built and rethrows. Returns one-past-the-last destination entry.
+// @field StringFloatEntry +0x00 uint32_t field_0x00
+// @field StringFloatEntry +0x04 unsigned char field_0x04
+// @field StringFloatEntry +0x20 float field_0x20
+void* fn_0050B3E0(void* src_begin, void* src_end, void* dst_begin) {
+    typedef void(__thiscall* StringCopyFn)(void* self, const void* src);
+    typedef void(__thiscall* DtorFn)(void* self, int flags);
+
+    const uintptr_t src_end_addr = reinterpret_cast<uintptr_t>(src_end);
+    uintptr_t src_cur = reinterpret_cast<uintptr_t>(src_begin);
+    uintptr_t dst_cur = reinterpret_cast<uintptr_t>(dst_begin);
+    const uintptr_t dst_start = dst_cur;
+
+    try {
+        while (src_cur != src_end_addr) {
+            if (dst_cur != 0) {
+                void* elem = reinterpret_cast<void*>(dst_cur);
+                const void* src = reinterpret_cast<const void*>(src_cur);
+
+                lift_field<uint32_t>(elem, 0) = 0x0094F92Cu;
+                (*reinterpret_cast<StringCopyFn*>(&mem_00924FE0))(
+                    static_cast<uint8_t*>(elem) + 4,
+                    static_cast<const uint8_t*>(src) + 4);
+                lift_field<float>(elem, 0x20) = lift_field<float>(src, 0x20);
+            }
+            dst_cur += 0x24;
+            src_cur += 0x24;
+        }
+    } catch (...) {
+        // Destroy the fully constructed entries [dst_start, dst_cur) through their vtable slot 0.
+        for (uintptr_t p = dst_start; p != dst_cur; p += 0x24) {
+            void* elem = reinterpret_cast<void*>(p);
+            void* vtbl = *reinterpret_cast<void**>(elem);
+            DtorFn dtor = *reinterpret_cast<DtorFn*>(vtbl);
+            dtor(elem, 0);
+        }
+        // Rethrow the current exception (same as MSVC `throw;`, i.e. _CxxThrowException(0, 0)).
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    return reinterpret_cast<void*>(dst_cur);
+}
+} // namespace lift_0050B3E0
