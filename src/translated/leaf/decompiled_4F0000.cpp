@@ -2073,3 +2073,44 @@ void* fn_004F19C0(void* self, void* out, void* where_head, void* where_node, voi
     return insert_unique();
 }
 } // namespace lift_004F19C0
+
+// [0x004F09F0] sub_004F09F0 (147 bytes)
+namespace lift_004F09F0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Used as operator new(size): returns the allocated block (null on failure).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004F0140: sub_004F0140 (thiscall: ecx = this, one stack argument).
+extern void ext_004F0140(void* self, uint32_t arg);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Used as operator delete(ptr); run on the unwind path when construction throws.
+extern void ext_006A5C5C(void* p);
+
+// @name createObjectWithSubobject
+// @summary Allocates a 0x3C-byte object, stores three dwords and a sub-object init argument, then sets a flag byte; frees the block and rethrows if sub-object init throws. Returns the object (or null if allocation fails).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* subObject
+// @field Unknown +0x38 uint8_t flag38
+// @field Unknown +0x39 uint8_t flag39
+void* fn_004F09F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5) {
+    void* obj = ext_006A5C62(0x3C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+
+    try {
+        lift_field<uint32_t>(obj, 0x00) = a1;
+        lift_field<uint32_t>(obj, 0x04) = a2;
+        lift_field<uint32_t>(obj, 0x08) = a3;
+        ext_004F0140(&lift_field<uint8_t>(obj, 0x0C), a4);
+        lift_field<uint8_t>(obj, 0x38) = a5;
+        lift_field<uint8_t>(obj, 0x39) = 0;
+    } catch (...) {
+        ext_006A5C5C(obj);
+        throw;
+    }
+
+    return obj;
+}
+} // namespace lift_004F09F0
