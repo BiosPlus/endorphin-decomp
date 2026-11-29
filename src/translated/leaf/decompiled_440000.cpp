@@ -4091,3 +4091,35 @@ void __thiscall fn_0044B080(void* self) {
     ext_006A6688();
 }
 } // namespace lift_0044B080
+
+// [0x004481F0]
+namespace lift_004481F0 {
+extern void __thiscall ext_006A5FC2(void* self, uint32_t id, uint32_t parent);
+extern void __thiscall ext_006A5C6E(void* self);
+extern int32_t __cdecl ext_00465B30(void);
+extern void ext_004691A0(void* self, uint32_t arg);
+extern void __thiscall ext_0046A320(void* self, uint32_t arg0);
+
+// @name UnknownDialog_ctor_004481F0
+// @class UnknownDialog
+// @summary Constructs dialog object (template 0x16a), initializes vtables and two embedded subobjects at +0x78 and +0xcc.
+// @field UnknownDialog +0x00 uint32_t vtable_0x00
+// @field UnknownDialog +0x74 uint32_t vtable_0x74
+// @field UnknownDialog +0x78 uint32_t subobj_0x78
+// @field UnknownDialog +0xcc uint32_t subobj_0xcc
+void* __thiscall fn_004481F0(void* self, uint32_t parent) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    ext_006A5FC2(self, 0x16a, parent);
+    *reinterpret_cast<uint32_t*>(p + 0x74) = 0x93331c;
+    *reinterpret_cast<uint32_t*>(p + 0x00) = 0x933064;
+    *reinterpret_cast<uint32_t*>(p + 0x74) = 0x93304c;
+    ext_006A5C6E(p + 0x78);
+    *reinterpret_cast<uint32_t*>(p + 0x78) = 0x9331d4;
+    ext_006A5C6E(p + 0xcc);
+    *reinterpret_cast<uint32_t*>(p + 0xcc) = 0x929b6c;
+    (void)&ext_00465B30;
+    (void)&ext_004691A0;
+    (void)&ext_0046A320;
+    return self;
+}
+} // namespace lift_004481F0
