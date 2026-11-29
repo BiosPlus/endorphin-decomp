@@ -2564,7 +2564,7 @@ inline bool string_less(const void* lhs, const void* rhs) {
 } // namespace
 
 // Returns pair<TreeIterator, bool> through the hidden return pointer `ret`.
-void fn_0052AB70(void* self, void* ret, const void* key) {
+void* fn_0052AB70(void* self, void* ret, const void* key) {
     void* head = lift_field<void*>(self, 0x04);
     void* leftmost = lift_field<void*>(head, 0x00);
 
@@ -2592,7 +2592,7 @@ void fn_0052AB70(void* self, void* ret, const void* key) {
             lift_field<void*>(ret, 0x00) = r->container;
             lift_field<void*>(ret, 0x04) = r->node;
             lift_field<uint8_t>(ret, 0x08) = 1;
-            return;
+            return ret;
         }
         // Step to the in-order predecessor of parent.
         ext_0052A280(&it);
@@ -2604,7 +2604,7 @@ void fn_0052AB70(void* self, void* ret, const void* key) {
         lift_field<void*>(ret, 0x00) = self;
         lift_field<void*>(ret, 0x04) = cur;
         lift_field<uint8_t>(ret, 0x08) = 0;
-        return;
+        return ret;
     }
 
     // Otherwise insert at parent on the side given by goLeft.
@@ -2614,5 +2614,6 @@ void fn_0052AB70(void* self, void* ret, const void* key) {
     lift_field<void*>(ret, 0x00) = r->container;
     lift_field<void*>(ret, 0x04) = r->node;
     lift_field<uint8_t>(ret, 0x08) = 1;
+    return ret;
 }
 } // namespace lift_0052AB70
