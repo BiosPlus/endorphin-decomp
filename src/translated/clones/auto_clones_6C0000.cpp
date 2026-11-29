@@ -119,3 +119,45 @@ extern void fn_006C2020(void* self) {
     (void)&mem_00B5D63C;
 }
 } // namespace lift_006C2020
+
+// [0x006C1580] sub_006C1580 (230 bytes)
+namespace lift_006C1580 {
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+
+// @name Unknown::clearSubobjects_006C1580
+// @class Unknown
+// @summary Invokes the empty helper ext_006D80A0 once per embedded subobject at this+0x00..0x168 (12 calls, 0x20-byte stride with a 0x168 tail), in the original order, inside an SEH-framed prologue/epilogue.
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0xA0 uint8_t field_0xA0
+// @field Unknown +0xC0 uint8_t field_0xC0
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x168 uint8_t field_0x168
+void fn_006C1580(void* self) {
+    // The original SEH frame (fs:[0] push/restore), the stack-local
+    // indices stored at [esp+0x10], and the argument slot writes have no
+    // effect on the observable behaviour: the callee is an empty void()
+    // function, so each call is reduced to a direct invocation.
+    // The subobject pointers (self + offset) are only passed as `ecx`
+    // (thiscall), which the empty callee never reads.
+    (void)self;
+    ext_006D80A0(); // this+0x168
+    ext_006D80A0(); // this+0x140
+    ext_006D80A0(); // this+0x120
+    ext_006D80A0(); // this+0x100
+    ext_006D80A0(); // this+0xE0
+    ext_006D80A0(); // this+0xC0
+    ext_006D80A0(); // this+0xA0
+    ext_006D80A0(); // this+0x80
+    ext_006D80A0(); // this+0x60
+    ext_006D80A0(); // this+0x40
+    ext_006D80A0(); // this+0x20
+    ext_006D80A0(); // this+0x00
+}
+} // namespace lift_006C1580
