@@ -1670,3 +1670,28 @@ int fn_004D8D70(void* self, const void* param) {
 }
 } // namespace lift_004D8C30
 } // namespace lift_004D8D70
+
+// [0x004D26B0] sub_004D26B0 (56 bytes)
+namespace lift_004D26B0 {
+extern void __fastcall ext_005ABA70(void* self, int edx_unused, uint32_t arg);
+
+// @name Unknown::constructWithVtables_004D26B0
+// @class Unknown
+// @summary Forwards its stack argument to sub_005ABA70 on this, then installs four vtable-style
+//          pointers at +0x00..+0x0C and a fifth at +0x150; returns this.
+// @field Unknown +0x00 uint32_t vtbl_00
+// @field Unknown +0x04 uint32_t vtbl_04
+// @field Unknown +0x08 uint32_t vtbl_08
+// @field Unknown +0x0C uint32_t vtbl_0C
+// @field Unknown +0x150 uint32_t vtbl_150
+extern void* __fastcall fn_004D26B0(void* self, int edx_unused, uint32_t arg) {
+    (void)edx_unused;
+    ext_005ABA70(self, 0, arg);
+    lift_field<uint32_t>(self, 0x00) = 0x0093EE24;
+    lift_field<uint32_t>(self, 0x04) = 0x0093EDDC;
+    lift_field<uint32_t>(self, 0x08) = 0x0093ED9C;
+    lift_field<uint32_t>(self, 0x0C) = 0x0093ED4C;
+    lift_field<uint32_t>(self, 0x150) = 0x0093ED38;
+    return self;
+}
+} // namespace lift_004D26B0
