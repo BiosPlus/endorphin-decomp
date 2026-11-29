@@ -2112,3 +2112,23 @@ uint8_t __thiscall fn_00790E40(void* self) {
     return lift_field<uint8_t>(self, 0x64);
 }
 } // namespace lift_00790E40
+
+// [0x00790E60] sub_00790E60 (20 bytes)
+namespace lift_00790E60 {
+// Known callee 0x00791FF0: sub_00791FF0 (thiscall helper; receives the same `this` in ECX).
+extern void ext_00791FF0(void* self);
+
+// @name sub_00790E60
+// @class Unknown
+// @summary If the pointer at +0x60 is non-null, calls ext_00791FF0(self); then returns the byte at +0x65.
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x65 uint8_t field_0x65
+uint8_t fn_00790E60(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* p = *reinterpret_cast<void* const*>(base + 0x60);
+    if (p != nullptr) {
+        ext_00791FF0(self);
+    }
+    return *(base + 0x65);
+}
+} // namespace lift_00790E60
