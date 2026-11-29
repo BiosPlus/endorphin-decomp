@@ -3946,3 +3946,61 @@ void fn_0055B220(void* arg1, bool arg2) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(arg1);
 }
 } // namespace lift_0055B220
+
+// [0x0055B320] sub_0055B320 (244 bytes)
+namespace lift_0055B320 {
+// @name Vector::AddStringWithDefaultKey_0055B320
+// @class Unknown
+// @summary Takes a std::string key by value; if it is empty, replaces it with a default string built by ext_0066AD10, optionally rebuilds it via ext_00430F30/ext_006798D0/ext_006790C0, then inserts it into two sorted-unique vectors at this+0x04 and this+0x14 (singleton from ext_0043AB10).
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+
+extern void* ext_0066AD10(void* out_str, const void* flag);
+extern void* ext_00430F30(void* dst);
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_0043AB10();
+extern bool __thiscall ext_0043AA10(void* self, const void* arg1, const void* arg2, bool arg3);
+extern bool __thiscall ext_0043A910(void* self, const void* arg1, const void* arg2, bool arg3);
+extern int mem_00924FEC;  // MSVCP80 std::string::empty (thiscall, import slot)
+extern int mem_00924FDC;  // MSVCP80 std::string::operator= (thiscall, import slot)
+extern int mem_00924FF4;  // MSVCP80 std::string::~string (thiscall, import slot)
+
+namespace {
+// Reads the function pointer stored in an IAT slot.
+inline void* import_slot(const void* slot_addr) {
+    return *static_cast<void* const*>(slot_addr);
+}
+}  // namespace
+
+void fn_0055B320(void* key, bool flag) {
+    // Local std::string objects (MSVC std::string is 0x1C bytes).
+    alignas(4) uint8_t a[0x1C];
+    alignas(4) uint8_t b[0x1C];
+
+    using EmptyFn  = bool(__thiscall*)(void* self);
+    using AssignFn = void*(__thiscall*)(void* self, const void* src);
+    using DtorFn   = void(__thiscall*)(void* self);
+
+    ext_0066AD10(a, reinterpret_cast<const void*>(0x00A853DCu));
+
+    if (reinterpret_cast<EmptyFn>(import_slot(&mem_00924FEC))(key)) {
+        reinterpret_cast<AssignFn>(import_slot(&mem_00924FDC))(key, a);
+    }
+
+    if (flag) {
+        void* r = ext_00430F30(b);
+        void* obj = ext_006798D0(r, a);
+        ext_006790C0(obj);
+        reinterpret_cast<DtorFn>(import_slot(&mem_00924FF4))(b);
+    }
+
+    void* self = ext_0043AB10();
+    void* fn_slot = reinterpret_cast<void*>(0x0055A910u);
+    ext_0043AA10(static_cast<uint8_t*>(self) + 0x04, key, &fn_slot, true);
+    ext_0043A910(static_cast<uint8_t*>(self) + 0x14, key, a, true);
+
+    reinterpret_cast<DtorFn>(import_slot(&mem_00924FF4))(a);
+    reinterpret_cast<DtorFn>(import_slot(&mem_00924FF4))(key);
+}
+} // namespace lift_0055B320
