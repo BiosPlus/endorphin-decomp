@@ -2660,3 +2660,73 @@ void* fn_0042C600(void* self, const std::string* name, const void* value) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
 }
 } // namespace lift_0042C600
+
+// [0x004206F0] sub_004206F0 (190 bytes)
+namespace lift_004206F0 {
+extern uintptr_t ext_00427810(uintptr_t last, uintptr_t cur_end, void* val_ptr, uint32_t flag, uint32_t zero);
+extern int mem_00925134;
+
+namespace {
+
+// Guest-address helpers: 32-bit guest addresses are carried as uint32_t and
+// converted to host pointers only at dereference.
+inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t& u32(void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+// Failed guard -> _invalid_parameter_noinfo in the original (IAT slot mem_00925134).
+// Treated as a fatal path here; the slot is referenced only to keep the dependency visible.
+[[noreturn]] void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Writes the (range, position) pair to the caller's output slot.
+inline void* write_pair(void* out, void* self, uint32_t pos) {
+    u32(out, 0x0) = addr_of(self);
+    u32(out, 0x4) = pos;
+    return out;
+}
+
+} // namespace
+
+// @name SortedRange::findPosition
+// @class SortedRange
+// @summary Validates the [field_0x04, field_0x08) bounds, asks ext_00427810 for the position of key, and writes the (range, position) pair to out.
+// @field SortedRange +0x04 uint32_t field_0x04
+// @field SortedRange +0x08 uint32_t field_0x08
+void* fn_004206F0(void* self, void* out, void* key) {
+    if (self == nullptr) invalid_parameter();
+
+    if (!(u32(self, 0x4) <= u32(self, 0x8))) invalid_parameter();
+
+    uint32_t flag = 0; // original reads a dword whose low byte was set to 0
+    uint32_t ebx = static_cast<uint32_t>(
+        ext_00427810(u32(self, 0x4), u32(self, 0x8), key, flag, 0));
+
+    uint32_t end = u32(self, 0x8);
+    if (!(u32(self, 0x4) <= end)) invalid_parameter();
+
+    if (ebx != end) {
+        if (!(ebx < u32(self, 0x8))) invalid_parameter();
+
+        // Found a candidate: accept it when key < *pos.
+        if (!(u32(key, 0) < u32(ptr_of(ebx), 0))) {
+            return write_pair(out, self, ebx);
+        }
+    }
+
+    // Fallback: position is the end of the range.
+    ebx = u32(self, 0x8);
+    if (!(u32(self, 0x4) <= ebx)) invalid_parameter();
+    return write_pair(out, self, ebx);
+}
+} // namespace lift_004206F0
