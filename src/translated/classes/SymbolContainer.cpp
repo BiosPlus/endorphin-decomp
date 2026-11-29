@@ -36,3 +36,22 @@ void fn_00687100(void* self, void* arg) {
 }
 } // namespace lift_005A5400
 } // namespace lift_00687100
+
+// [0x006870A0] SymbolContainer::vfunc_1 (37 bytes)
+namespace lift_006870A0 {
+// @name SymbolContainer::vfunc_1
+// @class SymbolContainer
+// @summary Copies the incoming string argument into a temporary and forwards it, with this+0x28 as the receiver, to ext_005DF5C0.
+// @field SymbolContainer +0x28 void* field_0x28
+
+extern void ext_005DF5C0(void* self28, void* tmp);
+// MSVCP80 basic_string copy-constructor IAT slot: (this, src)
+extern void (*mem_00924FE0)(void* self, const void* src);
+
+void fn_006870A0(void* self, const void* arg) {
+    // Temporary std::string-sized (0x1C) buffer; copy-constructed from *arg.
+    alignas(8) uint8_t tmp[0x1C];
+    mem_00924FE0(tmp, arg);
+    ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x28, tmp);
+}
+} // namespace lift_006870A0

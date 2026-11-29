@@ -10,7 +10,7 @@
 // Recovered field layout for SymbolContainer:
 namespace lifted_layout {
 struct SymbolContainer_Fields {
-    // +0x28  void*                    field_0x28  (evidence: 0x00687100)
+    // +0x28  void*                    field_0x28  (evidence: 0x006870A0, 0x00687100)
     // +0x2C  void*                    field_0x2C  (evidence: 0x00687100)
 };
 } // namespace lifted_layout
