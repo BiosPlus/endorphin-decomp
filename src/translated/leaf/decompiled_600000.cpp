@@ -7593,3 +7593,50 @@ void* fn_0060E4A0(void* self) {
     return factory;
 }
 } // namespace lift_0060E4A0
+
+// [0x00607D50]
+namespace lift_00607D50 {
+// @name sub_00607D50_copy_ctor
+// @summary Copy-constructs object at this from another instance and sets vtable to 0x0096f8a4.
+// @field Class +0x00 uint32_t vtable
+// @field Class +0x04 uint32_t field_0x04
+// @field Class +0x08 uint32_t field_0x08
+// @field Class +0x0c uint32_t field_0x0c
+// @field Class +0x10 uint32_t field_0x10
+// @field Class +0x14 float field_0x14
+// @field Class +0x18 float field_0x18
+// @field Class +0x1c float field_0x1c
+// @field Class +0x20 float field_0x20
+// @field Class +0x24 float field_0x24
+// @field Class +0x28 float field_0x28
+// @field Class +0x2c float field_0x2c
+// @field Class +0x30 float field_0x30
+// @field Class +0x34 uint32_t field_0x34
+// @field Class +0x38 uint32_t field_0x38
+// @field Class +0x3c uint32_t field_0x3c
+// @field Class +0x40 uint32_t field_0x40
+// @field Class +0x44 uint32_t field_0x44
+// @field Class +0x48 uint32_t field_0x48
+// @field Class +0x4c uint32_t field_0x4c
+// @field Class +0x50 uint32_t field_0x50
+// @field Class +0x54 uint32_t field_0x54
+// @field Class +0x58 uint32_t field_0x58
+// @field Class +0x5c uint32_t field_0x5c
+
+
+void* __thiscall sub_00607D50(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = 0x0096f8a4u;
+
+    for (size_t off = 0x04; off <= 0x10; off += 4) {
+        lift_field<uint32_t>(self, off) = lift_field<const uint32_t>(src, off);
+    }
+    for (size_t off = 0x14; off <= 0x30; off += 4) {
+        lift_field<float>(self, off) = lift_field<const float>(src, off);
+    }
+    for (size_t off = 0x34; off <= 0x5c; off += 4) {
+        lift_field<uint32_t>(self, off) = lift_field<const uint32_t>(src, off);
+    }
+
+    return self;
+}
+} // namespace lift_00607D50
