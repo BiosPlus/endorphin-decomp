@@ -7481,3 +7481,50 @@ void fn_0060E400(void* self) {
     }
 }
 } // namespace lift_0060E400
+
+// [0x00603090] sub_00603090 (158 bytes)
+namespace lift_00603090 {
+extern float mem_00A93710;
+extern float mem_0093F7B8;
+extern double mem_0092A270;
+extern double mem_00993828;
+
+// @name Unknown::blendChildRange_00603090
+// @class Unknown
+// @summary Samples child vtable slots 0x9C and 0x98 (offset by +/-0.001), calls slot 0x2C to produce a parameter in [-1,1] mapped to t=(x+1)/2, stores x into this+0x58 and lerps the two samples into this+0x2C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x2C float field_0x2c
+// @field Unknown +0x34 int32_t field_0x34
+// @field Unknown +0x58 float field_0x58
+void fn_00603090(void* self, float outSlot) {
+    using FloatSlotFn = float (*)(void* self, int32_t arg);
+    using VoidSlotFn = void (*)(void* self, float* out, float lo, float hi);
+
+    void* child = lift_field<void*>(self, 0x04);
+    void** vtbl = *reinterpret_cast<void***>(child);
+    const int32_t arg = lift_field<int32_t>(self, 0x34);
+    const float eps = mem_00A93710;
+
+    // First sample: vtable slot 0x9C, result + eps.
+    float a = reinterpret_cast<FloatSlotFn>(vtbl[0x9C / sizeof(void*)])(child, arg) + eps;
+
+    // Second sample: vtable slot 0x98, result - eps.
+    float b = reinterpret_cast<FloatSlotFn>(vtbl[0x98 / sizeof(void*)])(child, arg) - eps;
+
+    // Slot 0x2C writes a float into the out slot (the function's own stack argument).
+    float* out = &outSlot;
+    reinterpret_cast<VoidSlotFn>(vtbl[0x2C / sizeof(void*)])(child, out, mem_0093F7B8, 1.0f);
+
+    float x = outSlot;
+    lift_field<float>(self, 0x58) = x;
+
+    // t = (x + 1) * 0.5, stored back through the out slot and reloaded at float precision.
+    double c = (static_cast<double>(x) + mem_0092A270) * mem_00993828;
+    outSlot = static_cast<float>(c);
+    float t = outSlot;
+
+    // Lerp: a + (b - a) * t.
+    float result = (b - a) * t + a;
+    lift_field<float>(self, 0x2C) = result;
+}
+} // namespace lift_00603090
