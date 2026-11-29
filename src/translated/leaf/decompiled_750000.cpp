@@ -450,3 +450,73 @@ bool fn_00756F80(void* self, void* arg) {
     return true;
 }
 } // namespace lift_00756F80
+
+// [0x0075F810] sub_0075F810 (400 bytes)
+namespace lift_0075F810 {
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0(void* self);
+// Known callee 0x006D7A90: sub_006D7A90 (Getter returning int32_t field at offset +0x28.)
+extern int32_t ext_006D7A90(void* self);
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t ext_006DEEC0(void* self);
+// Known callee 0x0070E390: sub_0070A1D0 (MSVC scalar deleting destructor: calls sub_0070A1F0 and frees memory when (flags & 1) is set.)
+extern void ext_0070E390(void* self, void* arg);
+// Known callee 0x00714570: sub_00714570 (Auto-lifted identical-shape clone of 0x006B9D10 (Unknown::InitAndReturnSelf).)
+extern void* ext_00714570(void* self);
+extern void ext_007275F0(void* self, const char* name);
+extern void ext_00727FE0(void* self, double value);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+extern void ext_008BCCEB();
+extern const char mem_00AADFB8[];
+
+// @name emitTransformedVertices_0075F810
+// @summary Transforms each vertex of `other` by a 4x4 matrix built in a local, and appends the three transformed coordinates to the sub-object at this+0xAC+4 under the "Vertices" channel.
+// @field Self +0xAC void* field_0xac
+bool fn_0075F810(void* self, void* other) {
+    // Local 4x4 matrix (0x80 bytes), filled by ext_0070E390 and used as the transform.
+    // SEH frame handler from the prologue (0x008BCCEB); exception unwinding is not modelled.
+    (void)&ext_008BCCEB;
+
+    double m[16] = {};
+    ext_00714570(m);
+
+    ext_0070E390(other, m);
+
+    auto subobj = [self]() -> void* {
+        return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007275F0(subobj(), mem_00AADFB8);
+
+    int32_t count = ext_006D7A90(other);
+    if (count > 0) {
+        int32_t i = 0;
+        int32_t off = 0;
+        do {
+            const uint32_t base = static_cast<uint32_t>(ext_006DEEC0(other));
+            void* v = reinterpret_cast<void*>(static_cast<uintptr_t>(base + static_cast<uint32_t>(off)));
+            const double a = lift_field<double>(v, 0);
+            const double b = lift_field<double>(v, 8);
+            const double c = lift_field<double>(v, 16);
+
+            // out_j = m[j]*a + m[4+j]*b + m[8+j]*c + m[12+j], grouped as the original x87 sequence.
+            const double r0 = (((m[8] * c) + (m[4] * b)) + (m[0] * a)) + m[12];
+            const double r1 = (((m[9] * c) + (m[5] * b)) + (m[1] * a)) + m[13];
+            const double r2 = (((m[10] * c) + (m[6] * b)) + (m[2] * a)) + m[14];
+
+            ext_00727FE0(subobj(), r0);
+            ext_00727FE0(subobj(), r1);
+            ext_00727FE0(subobj(), r2);
+
+            ++i;
+            off += 0x20;
+            count = ext_006D7A90(other);
+        } while (i < count);
+    }
+
+    ext_007283B0(subobj());
+    ext_006D80A0(m);
+    return true;
+}
+} // namespace lift_0075F810
