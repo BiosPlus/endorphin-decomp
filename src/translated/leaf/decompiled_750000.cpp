@@ -405,3 +405,48 @@ bool fn_0075B400(void* self) {
     return true;
 }
 } // namespace lift_0075B400
+
+// [0x00756F80] sub_00756F80 (143 bytes)
+namespace lift_00756F80 {
+extern int32_t ext_006C2860(void* self, int32_t index);
+extern void* ext_006C28D0(void* self, int32_t index);
+// Known callee 0x0075B310: sub_0075B310 (Auto-lifted identical-shape clone of 0x00738C70 (Class_0073xxxx::InitSubsystems).)
+extern bool ext_0075B310(void* self, void* arg);
+extern double mem_009334D8;
+
+// @name Unknown::visitChildrenRecursive
+// @class Unknown
+// @summary Recursively walks the children of arg (count via ext_006C2860, child via ext_006C28D0), bumps the counter at self+0xBC, reports old*100/self+0xC0 through vtbl[2] of the object at self+0xB0, then recurses into each child.
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xC0 int32_t field_0xC0
+bool fn_00756F80(void* self, void* arg) {
+    // Counter: old value is used for the ratio, then stored back incremented.
+    int32_t old_counter = lift_field<int32_t>(self, 0xBC);
+    lift_field<int32_t>(self, 0xBC) = old_counter + 1;
+
+    // ratio = (float)(old_counter * 100.0 / self->field_0xC0)
+    void* obj = lift_field<void*>(self, 0xB0);
+    double scaled = static_cast<double>(old_counter) * mem_009334D8;
+    float ratio = static_cast<float>(scaled / static_cast<double>(lift_field<int32_t>(self, 0xC0)));
+
+    // vtbl[2](obj, 0, 0, 0, ratio) -- four stack args, value last.
+    using NotifyFn = int32_t (*)(void* self, int32_t a0, int32_t a1, int32_t a2, float value);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[2]);
+    (void)notify(obj, 0, 0, 0, ratio);
+
+    int32_t i = 0;
+    int32_t count = ext_006C2860(arg, 0);
+    if (count > 0) {
+        do {
+            void* child = ext_006C28D0(arg, i);
+            ext_0075B310(self, child);
+            fn_00756F80(self, child);
+            ++i;
+            count = ext_006C2860(arg, 0);
+        } while (i < count);
+    }
+    return true;
+}
+} // namespace lift_00756F80
