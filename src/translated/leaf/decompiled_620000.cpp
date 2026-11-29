@@ -4067,3 +4067,54 @@ void fn_00625650(void* self, uint32_t* ret, uint32_t it, uint32_t where) {
     ret[1] = where;
 }
 } // namespace lift_00625650
+
+// [0x006204D0] sub_006204D0 (211 bytes)
+namespace lift_006204D0 {
+// Known callee 0x004142E0: exception-object constructor (thiscall, 2 args).
+extern void ext_004142E0(void* self, void* a1, void* a2);
+// Known callee 0x004276B0: StdStringCopyConstruct (cdecl; copy-constructs std::string at dst from src; returns dst).
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (thiscall; returns true if inserted).
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x006202F0: GetOnceInitString_006202F0 (cdecl; returns address of global string).
+extern void* ext_006202F0();
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (cdecl; forwards to _CxxThrowException).
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+// MSVCP80 std::string copy-ctor / dtor (imported via IAT slots).
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FF4;
+
+// @name Vector::InsertUniqueStringOrThrow_006204D0
+// @class Vector
+// @summary Inserts a (std::string, uint32_t) entry into a sorted unique vector; if the key already exists and throw_on_dup is set, throws a duplicate-key exception.
+bool fn_006204D0(void* self, const void* key, const uint32_t* value, uint8_t throw_on_dup) {
+    using CopyCtorFn = void(__thiscall*)(void*, const void*);
+    using DtorFn = void(__thiscall*)(void*);
+
+    struct Entry {
+        uint8_t str[0x1C];
+        uint32_t val;
+    } entry;
+
+    reinterpret_cast<CopyCtorFn>(mem_00924FE0)(entry.str, key);
+    entry.val = *value;
+
+    bool inserted = ext_005CD120(self, &entry);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(entry.str);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (throw_on_dup != 0) {
+        uint8_t tmp_str[0x1C];
+        uint8_t exc_obj[0x28];
+        void* s1 = ext_004276B0(tmp_str, key);
+        void* s2 = ext_006202F0();
+        ext_004142E0(exc_obj, s2, s1);
+        ext_006A6DD2(exc_obj, reinterpret_cast<void*>(0x009D1278));
+    }
+
+    return false;
+}
+} // namespace lift_006204D0
