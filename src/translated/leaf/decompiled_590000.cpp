@@ -4772,3 +4772,49 @@ void __thiscall fn_00592D20(void* self, const char* name) {
     reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_00592D20
+
+// [0x0059C6C0] sub_0059C6C0 (165 bytes)
+namespace lift_0059C6C0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B41410;
+extern int mem_00B4140C;
+// Import slot for MSVCP80 std::string(const char*) constructor (thiscall, one stack arg).
+extern int mem_00924FE4;
+// Import slot for MSVCP80 std::string destructor (thiscall, no stack args).
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_0059C6C0
+// @class Unknown
+// @summary Lazily initializes a static guarded object, then builds a temporary std::string from the C string argument and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the throw flag set; destroys the temporary afterwards.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_0059C6C0(void* self, const char* arg) {
+    // SEH frame setup/teardown (fs:[0] push/pop, unwind states) is omitted:
+    // it is compiler bookkeeping, not program semantics.
+
+    // One-time initialization guarded by bit 0 of mem_00B41410.
+    if ((mem_00B41410 & 1) == 0) {
+        mem_00B41410 |= 1;
+        // Original pushes no stack argument; the value is overwritten below, so pass 0.
+        ext_0067A670(&mem_00B4140C, 0);
+        mem_00B4140C = 0x0095D914;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from arg.
+    alignas(8) unsigned char tmpStr[0x1C];
+    using StrCtor = void (__thiscall*)(void* self, const char* s);
+    using StrDtor = void (__thiscall*)(void* self);
+    auto strCtor = reinterpret_cast<StrCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    strCtor(tmpStr, arg);
+
+    // ECX = *(void**)self; args: &tmpStr, &mem_00B4140C (static object), true.
+    void* thisObj = lift_field<void*>(self, 0x00);
+    ext_00475960(thisObj, tmpStr, &mem_00B4140C, true);
+
+    strDtor(tmpStr);
+}
+} // namespace lift_0059C6C0
