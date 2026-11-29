@@ -6710,3 +6710,30 @@ void* fn_006680F0(void* self, void* src) {
     return self;
 }
 } // namespace lift_006680F0
+
+// [0x00668090] sub_00668090 (91 bytes)
+namespace lift_00668090 {
+// Known callee 0x00667E10: Unknown::Unknown(const Unknown& src) (tree copy constructor) (Allocates a sentinel node, copies the RB-tree from src into self, and on exception runs cleanup then rethrows.)
+extern void* __thiscall ext_00667E10(void* self, const void* src);
+extern int mem_00924FE0;
+
+// @name Unknown::Unknown
+// @class Unknown
+// @summary Constructs a string-named tree holder: copies the std::string name from arg1, stamps the vtable at +0x1C, then copy-constructs the RB-tree at +0x20 from the tree embedded at arg2+4.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x20 Unknown field_0x20
+void* fn_00668090(void* self, const void* name, const void* treeSrc) {
+    // Imported std::string copy constructor (thiscall, one stack arg), via IAT slot.
+    using StringCopyFn = void(__thiscall*)(void* self, const void* src);
+    auto string_copy = reinterpret_cast<StringCopyFn>(static_cast<uintptr_t>(mem_00924FE0));
+    string_copy(self, name);
+
+    lift_field<uint32_t>(self, 0x1C) = 0x00987A3C;
+
+    const auto* tree_src = static_cast<const unsigned char*>(treeSrc) + 4;
+    ext_00667E10(static_cast<unsigned char*>(self) + 0x20, tree_src);
+
+    return self;
+}
+} // namespace lift_00668090
