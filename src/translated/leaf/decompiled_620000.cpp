@@ -7553,3 +7553,54 @@ extern void __fastcall fn_006200A0(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_006200A0
+
+// [0x0062B250]
+namespace lift_0062B250 {
+// @name MetaBodySensorSub_0062B250::MetaBodySensorSub_0062B250
+// @class MetaBodySensorSub_0062B250
+// @summary Constructor: initializes MetaBodySensor base, sets vtable 0x00978F64, initializes a 1-element zeroed FloatArray at +0x30, and sets iterator/float fields at +0x40..+0x48.
+// @field MetaBodySensorSub_0062B250 +0x00 uint32_t vtable
+// @field MetaBodySensorSub_0062B250 +0x30 uint32_t field_0x30
+// @field MetaBodySensorSub_0062B250 +0x34 uint32_t field_0x34
+// @field MetaBodySensorSub_0062B250 +0x38 uint32_t field_0x38
+// @field MetaBodySensorSub_0062B250 +0x40 uint32_t field_0x40
+// @field MetaBodySensorSub_0062B250 +0x44 uint32_t field_0x44
+// @field MetaBodySensorSub_0062B250 +0x48 float field_0x48
+
+extern void __thiscall ext_005FF240(void* self, uint32_t arg);
+extern void __thiscall ext_00607F20(void* self, uint32_t count, uint32_t value_ptr);
+extern void ext_004909E0(void* self, uint32_t n, void* value);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void (*mem_00925134)(void);
+
+void* __thiscall fn_0062B250(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    (void)ext_004909E0;
+    (void)ext_00596660;
+
+    ext_005FF240(self, arg0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00978F64;
+
+    float zero = 0.0f;
+    void* arr = reinterpret_cast<uint8_t*>(self) + 0x30;
+    ext_00607F20(arr, 1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&zero)));
+
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<float>(self, 0x48) = 0.0f;
+
+    uint32_t arr_begin = lift_field<uint32_t>(arr, 0x04);
+    uint32_t arr_end = lift_field<uint32_t>(arr, 0x08);
+    if (arr_begin > arr_end) {
+        mem_00925134();
+    }
+
+    lift_field<uint32_t>(self, 0x40) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr));
+    lift_field<uint32_t>(self, 0x44) = arr_begin;
+
+    return self;
+}
+} // namespace lift_0062B250
