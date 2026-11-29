@@ -5404,3 +5404,83 @@ void fn_0050DE70(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_0050DE70
+
+// [0x00504800]
+namespace lift_00504800 {
+// Known callee 0x0043A910 (sub_0043A910): thiscall(self, a, b, c), callee pops its args.
+extern void ext_0043A910(void* self, void* a, void* b, uint32_t c);
+// Known callee 0x00503A30: ResolveTypeInfoName_00503A30 (Gets the type_info name for the global type descriptor, builds a std::string from it, passes that string to ext_0066AC90, and returns the string pointer.)
+extern void* ext_00503A30(void* str);
+// Known callee 0x005046C0: Unknown::insertStaticNameOrThrow_005046C0 (Inserts a copy of the std::string name into the sorted unique vector at self; returns true if inserted, otherwise, when throw_on_dup is set, builds an error message and raises an exception carrying *key, and returns false.)
+extern bool ext_005046C0(void* self, const void* name, const uint32_t* key, uint32_t throw_on_dup);
+// Known callee 0x005047A0: GetOnceInitializedObject_005047A0 (One-time lazy initializer guarded by bit 0 of mem_00AEBB40; returns the address of the singleton object at 0x00AEBB1C.)
+extern void* ext_005047A0();
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x006798D0 (sub_006798D0): stdcall(a, b), returns eax.
+extern void* ext_006798D0(void* a, void* b);
+// Known callee 0x006790C0 (sub_006790C0): thiscall(self).
+extern void ext_006790C0(void* self);
+
+// MSVCP80 imports reached through their IAT slots (function pointers stored at these addresses).
+extern void* mem_00924FEC; // std::basic_string::empty
+extern void* mem_00924FDC; // std::basic_string::operator=
+extern void* mem_00924FF4; // std::basic_string::~basic_string
+
+namespace {
+// Stack-frame model: f[N] stands for the original [esp+N] slot at the frame base.
+constexpr size_t kFrameBytes = 0x80;
+
+inline bool string_empty(void* s) {
+    return reinterpret_cast<bool (*)(void*)>(mem_00924FEC)(s);
+}
+inline void string_assign(void* dst, const void* src) {
+    reinterpret_cast<void* (*)(void*, const void*)>(mem_00924FDC)(dst, src);
+}
+inline void string_dtor(void* s) {
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(s);
+}
+} // namespace
+
+// @name registerResolvedTypeName_00504800
+// @class Unknown
+// @summary Resolves the global type_info name, copies it into a temporary string when the guard byte is set, inserts the name into the singleton's static-name set (throw on duplicate), then destroys the temporaries.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_00504800(void* self) {
+    (void)self;
+
+    // Frame slots (original [esp+N] offsets). Inputs at 0x48..0x6b are not set by this
+    // function; they are zero-initialised here.
+    alignas(8) uint8_t f[kFrameBytes] = {};
+
+    // Build the name string at f+0x00 via sub_0066AD10 (flag constant 0xA408C0).
+    ext_0066AD10(f + 0x00, 0xA408C0u);
+
+    // Copy it into f+0x48 when that string is empty.
+    if (string_empty(f + 0x48)) {
+        string_assign(f + 0x48, f + 0x00);
+    }
+
+    if (f[0x64] != 0) {
+        // Resolve the type_info name into f+0x1c and build the registration string.
+        void* name = ext_00503A30(f + 0x1c);
+        void* res = ext_006798D0(name, f + 0x00);
+        ext_006790C0(res);
+        string_dtor(f + 0x1c);
+    }
+
+    // Singleton (0x00AEBB1C) registration of the name with key 0x005040E0.
+    void* singleton = ext_005047A0();
+    const uint32_t key = 0x005040E0u;
+    std::memcpy(f + 0x64, &key, sizeof(key));
+    ext_005046C0(static_cast<uint8_t*>(singleton) + 0x04, f + 0x48, reinterpret_cast<const uint32_t*>(f + 0x64), 1u);
+
+    // Second registration into the singleton subobject at +0x14.
+    ext_0043A910(static_cast<uint8_t*>(singleton) + 0x14, f + 0x48, f + 0x00, 1u);
+
+    // Destroy the temporaries (f+0x00 and f+0x48).
+    string_dtor(f + 0x00);
+    string_dtor(f + 0x48);
+}
+} // namespace lift_00504800
