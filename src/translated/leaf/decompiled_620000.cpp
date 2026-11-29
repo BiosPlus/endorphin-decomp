@@ -7769,3 +7769,36 @@ void* __thiscall sub_0062B800(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0062B800
+
+// [0x0062B680] sub_0062B680 (79 bytes)
+namespace lift_0062B680 {
+// Direct callees. Calling conventions taken from the original asm:
+// ext_006798D0: 2 stack args (scratch slot, 0), callee pops them; returns the container address in eax.
+extern void* __stdcall ext_006798D0(void* a, void* b);
+// ext_0062B5F0: thiscall (ecx = container), no stack args.
+extern void __thiscall ext_0062B5F0(void* self);
+// ext_0062B3F0 / ext_0062B470 / ext_0062B4F0 / ext_0062B570: thiscall (ecx = scratch slot), 1 stack arg, callee pops.
+extern void __thiscall ext_0062B3F0(void* self, const char* msg);
+extern void __thiscall ext_0062B470(void* self, const char* msg);
+extern void __thiscall ext_0062B4F0(void* self, const char* msg);
+extern void __thiscall ext_0062B570(void* self, const char* msg);
+// Global holding the u32 constant 0x00986480 (passed as the first message).
+extern int mem_00A9F278;
+
+// @name Unknown::initGlobalContainerAndSeedStrings
+// @summary Runs the guarded global-container init, then feeds one global constant and three string literals to helpers using a stack slot as this.
+void fn_0062B680(void* self) {
+    // The entry ecx is saved in a stack dword, and that slot's address is used as `this` for the helper calls.
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    void* container = ext_006798D0(&slot, nullptr);
+    ext_0062B5F0(container);
+
+    const char* first = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F278)));
+    ext_0062B3F0(&slot, first);
+    ext_0062B470(&slot, reinterpret_cast<const char*>(uintptr_t{0x00978FD4}));
+    ext_0062B4F0(&slot, reinterpret_cast<const char*>(uintptr_t{0x00978FD0}));
+    ext_0062B570(&slot, reinterpret_cast<const char*>(uintptr_t{0x0094F89C}));
+}
+} // namespace lift_0062B680
