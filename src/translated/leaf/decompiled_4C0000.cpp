@@ -4374,3 +4374,47 @@ void fn_004C9FC0() {
 }
 } // namespace lift_005F22C0
 } // namespace lift_004C9FC0
+
+// [0x004C2330]
+namespace lift_004C2330 {
+// @name sub_004C2330
+// @summary Destructor that resets vtable pointers, tidies a std::string vector at +0x16C, destroys subobject at +0x158, and runs base Object destructor.
+// @field Object +0x00 void* vtable_0
+// @field Object +0x04 void* vtable_4
+// @field Object +0x08 void* vtable_8
+// @field Object +0x0C void* vtable_C
+// @field Object +0x150 void* vtable_150
+// @field Object +0x154 void* vtable_154
+// @field Object +0x158 void* vtable_158
+// @field Object +0x16C std::vector<std::string> field_0x16C
+
+
+extern uint8_t mem_00944FF4[];
+extern uint8_t mem_00944FAC[];
+extern uint8_t mem_00944F6C[];
+extern uint8_t mem_00944F1C[];
+extern uint8_t mem_00944F08[];
+extern uint8_t mem_00944EF8[];
+extern uint8_t mem_00944ECC[];
+
+extern void __fastcall ext_004026E0(void* this_ptr);
+extern void __fastcall ext_0065C660(void* self);
+extern void __fastcall ext_00401D20(void* this_ptr);
+
+void __fastcall fn_004C2330(void* this_ptr) {
+    uint8_t* self = static_cast<uint8_t*>(this_ptr);
+    uint8_t* subobj = self + 0x158;
+
+    lift_field<uint8_t*>(self, 0x0) = mem_00944FF4;
+    lift_field<uint8_t*>(self, 0x4) = mem_00944FAC;
+    lift_field<uint8_t*>(self, 0x8) = mem_00944F6C;
+    lift_field<uint8_t*>(self, 0xC) = mem_00944F1C;
+    lift_field<uint8_t*>(self, 0x150) = mem_00944F08;
+    lift_field<uint8_t*>(self, 0x154) = mem_00944EF8;
+    lift_field<uint8_t*>(subobj, 0x0) = mem_00944ECC;
+
+    ext_004026E0(self + 0x16C);
+    ext_0065C660(subobj);
+    ext_00401D20(self);
+}
+} // namespace lift_004C2330
