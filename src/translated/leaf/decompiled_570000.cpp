@@ -4400,3 +4400,41 @@ void Container_addChildIfNotRejected(void* self, void* child) {
     }
 }
 } // namespace lift_00574AE0
+
+// [0x0057E380] sub_0057E380 (155 bytes)
+namespace lift_0057E380 {
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void* ext_00402800(void* self, void* src);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// Rethrow of the active exception is expressed with `throw;` below.
+
+// @name uninitializedCopyBlocks_0057E380
+// @summary Copy-constructs a range of 20-byte elements (float + ArrayBlock) from [first, last) into dest, advancing dest; on failure destroys the already-built prefix and rethrows. Returns the one-past-last dest pointer.
+// @field BlockElement +0x00 float value
+// @field BlockElement +0x04 ArrayBlock arrayBlock
+void* uninitializedCopyBlocks_0057E380(void* first, void* last, void* dest) {
+    uint8_t* src = static_cast<uint8_t*>(first);
+    uint8_t* const end = static_cast<uint8_t*>(last);
+    uint8_t* out = static_cast<uint8_t*>(dest);
+    uint8_t* const begin = out;
+    try {
+        while (src != end) {
+            if (out != nullptr) {
+                lift_field<float>(out, 0x0) = lift_field<float>(src, 0x0);
+                ext_00402800(out + 0x4, src + 0x4);
+            }
+            out += 0x14;
+            src += 0x14;
+        }
+    } catch (...) {
+        // Unwind handler: destroy the fully constructed prefix [begin, out).
+        for (uint8_t* p = begin; p != out; p += 0x14) {
+            ext_004026E0(p + 0x4);
+        }
+        throw;
+    }
+    return out;
+}
+} // namespace lift_0057E380
