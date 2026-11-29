@@ -3889,3 +3889,58 @@ void fn_006BD760(void* self) {
     }
 }
 } // namespace lift_006BD760
+
+// [0x006BA4D0] sub_006BA4D0 (160 bytes)
+namespace lift_006BA4D0 {
+// Known callee 0x006B9940: Unknown::IsNotTypeTag_B5D2BC (Returns 1 if the first dword of *this differs from the constant 0xB5D2BC (global mem_00B5D2BC), else 0.)
+extern uint32_t ext_006B9940(void* self);
+// Known callee 0x006B9CE0: StrContainsChar_006B9CE0 (Returns TRUE if byte c occurs in the NUL-terminated string s (c == 0 never matches; NULL s returns FALSE).)
+extern BOOLEAN __stdcall ext_006B9CE0(CHAR c, const CHAR* s);
+
+static inline CHAR lift_byte_at(uint32_t addr) {
+    return *reinterpret_cast<const CHAR*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::countRunsNotInSet_006BA4D0
+// @class Unknown
+// @summary Counts maximal runs of bytes in the range [begin, begin+length) that are not contained in the string s, after the IsNotTypeTag_B5D2BC gate; returns 0 if the gate fails or the range is empty.
+// @field Unknown +0x00 uint32_t rangeBegin
+// @field Unknown +0x04 uint32_t rangeLength
+uint32_t fn_006BA4D0(void* self, const CHAR* s) {
+    if (ext_006B9940(self) == 0) {
+        return 0;
+    }
+
+    uint32_t p = lift_field<uint32_t>(self, 0x00);
+    const uint32_t end = p + lift_field<uint32_t>(self, 0x04);
+    if (p >= end) {
+        return 0;
+    }
+
+    uint32_t count = 0;
+    for (;;) {
+        // p < end here.
+        if (!ext_006B9CE0(lift_byte_at(p), s)) {
+            ++count;
+            // Consume the run of bytes not contained in s.
+            for (;;) {
+                ++p;
+                if (p >= end) {
+                    return count;
+                }
+                if (ext_006B9CE0(lift_byte_at(p), s)) {
+                    break;
+                }
+            }
+        }
+
+        // Skip the run of bytes contained in s.
+        while (p < end && ext_006B9CE0(lift_byte_at(p), s)) {
+            ++p;
+        }
+        if (p >= end) {
+            return count;
+        }
+    }
+}
+} // namespace lift_006BA4D0

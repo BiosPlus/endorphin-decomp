@@ -140,6 +140,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 ptrToSrcPlus8  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr_0x00  (evidence: 0x006E86E0, 0x006E8790) // CONFLICT: multiple definitions at +0x0
     // +0x0   double field_0x00[] (indexed by arg, stride 8; element type inferred from fld qword)  (evidence: 0x0077FAE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 rangeBegin  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float* field_0x00 (pointer to the float value to read)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  records  (evidence: 0x008635C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 selector  (evidence: 0x007155B0, 0x0071A790) // CONFLICT: multiple definitions at +0x0
@@ -376,6 +377,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 ptrToSrcPlus14  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ptrToSubobject  (evidence: 0x007155B0, 0x00715710) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 range1_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 rangeLength  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                rangeStartB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    range_0x04  (evidence: 0x00620350) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  rectLeft  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x4
