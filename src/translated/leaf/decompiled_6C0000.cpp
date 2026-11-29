@@ -2798,3 +2798,26 @@ uint8_t __stdcall fn_006C9930(uint32_t a, uint32_t b, uint32_t c) {
 }
 } // namespace lift_006C9900
 } // namespace lift_006C9930
+
+// [0x006C2B60]
+namespace lift_006C2B60 {
+extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
+extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
+extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
+
+// @name Unknown::SyncChildByName_006C2B60
+// @class Unknown
+// @summary Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.
+// @field Unknown +0xF0 void* field_0xF0
+extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
+{
+    if (!arg) return;
+    void* edi = *(void**)((char*)arg + 0xF0);
+    if (!edi) return;
+    void* container = *(void**)((char*)self + 0xF0);
+    void* esi = (void*)ext_00708000(container, 0, (const char*)0x00AA8934);
+    if (!esi) return;
+    if (ext_006FC200(esi, 0, edi)) return;
+    ext_006FB650(esi, 0, edi, 0);
+}
+} // namespace lift_006C2B60
