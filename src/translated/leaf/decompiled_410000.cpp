@@ -4934,3 +4934,44 @@ void __thiscall fn_0041A790(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     ext_006A610C(guest_ptr(a1), value);
 }
 } // namespace lift_0041A790
+
+// [0x00417190] sub_00417190 (158 bytes)
+namespace lift_00417190 {
+// Known callee 0x00416C30: readIntFromAccessor (Fetches a string through thunk_MFC80_ord_3761 into a temporary string object and returns atoi() of it.)
+extern int ext_00416C30(void* obj);
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, const char* s);
+// MSVCP80 IAT slots: [0x924FF0] = basic_string::c_str, [0x924FF4] = basic_string::~basic_string
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+
+// @name readIntFieldOrFormatString_00417190
+// @class <unknown>
+// @summary Reads an int via ext_00416C30 into obj->field_0x174 on success; on failure formats the stored int to a string and passes its c_str to ext_006A5F50.
+// @field <unknown> +0x88 void* field_0x88
+// @field <unknown> +0x174 int32_t field_0x174
+// @field <unknown> +0x1DC void* field_0x1DC
+void fn_00417190(void* self) {
+    // self (ECX) -> string member at +0x1DC; +0x88 holds a pointer to an object with an int at +0x174.
+    void* strMember = static_cast<uint8_t*>(self) + 0x1dc;
+    int32_t result = ext_00416C30(strMember);
+    uint8_t* obj = lift_field<uint8_t*>(self, 0x88);
+
+    if (result >= 0) {
+        lift_field<int32_t>(obj, 0x174) = result;
+        return;
+    }
+
+    int32_t value = lift_field<int32_t>(obj, 0x174);
+    alignas(8) uint8_t tmp[0x1c];  // temporary std::string (MSVC80 layout)
+    void* strObj = ext_00404F00(tmp, value);
+
+    using CStrFn = const char* (*)(void*);
+    using DtorFn = void (*)(void*);
+    const char* s = reinterpret_cast<CStrFn>(mem_00924FF0)(strObj);
+    ext_006A5F50(strMember, s);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(tmp);
+}
+} // namespace lift_00417190
