@@ -6132,3 +6132,90 @@ void fn_00501A90(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_
     out_ptr[0] = self_addr;
 }
 } // namespace lift_00501A90
+
+// [0x00506A80] sub_00506A80 (237 bytes)
+namespace lift_00506A80 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (throws; ecx == 0 at the call site)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00486EA0: allocObjectArrayChecked_00486EA0 (count * 0x68 bytes, overflow-checked)
+extern void* ext_00486EA0(uint32_t count);
+// Known callee 0x00505D00: Unknown::DestroyElementsAndFreeStorage_00505D00 (cleanup on unwind)
+extern void ext_00505D00(void* self);
+// Callee 0x005063B0 (148B, cdecl, 6 stack args): copies the source range into the new storage
+extern void* ext_005063B0(void* srcBegin, void* srcEnd, void* dstBegin, void* self,
+                              uint32_t flagHi, uint32_t flagLo);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (called as rethrow, args 0,0)
+extern void ext_006A6DD2(uint32_t a, uint32_t b);
+// IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+// @name Unknown::AssignFromRange_00506A80
+// @class Unknown
+// @summary Resets this range (begin/end/capEnd) and reallocates storage for the source element count (each element 0x68 bytes), then copies the source range into it.
+// @field Unknown +0x04 void* begin
+// @field Unknown +0x08 void* end
+// @field Unknown +0x0C void* capEnd
+void* fn_00506A80(void* self, void* src) {
+    // Clear begin/end/capEnd first (asm stores these before the count test).
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    // Element count from the source range: (end - begin) / 0x68, 0 when begin is null.
+    ptrdiff_t count = 0;
+    void* const srcBegin0 = lift_field<void*>(src, 0x04);
+    if (srcBegin0 != nullptr) {
+        ptrdiff_t bytes = static_cast<uint8_t*>(lift_field<void*>(src, 0x08)) -
+                          static_cast<uint8_t*>(srcBegin0);
+        count = bytes / 0x68;   // signed, truncating: matches the imul/sar sequence
+    }
+    if (count == 0) {
+        return self;
+    }
+
+    // Unsigned compare: negative counts also take the overflow path.
+    const uint32_t n = static_cast<uint32_t>(count);
+    if (n > 0x2762762u) {
+        ext_00405FB0(nullptr);
+    }
+
+    void* const buf = ext_00486EA0(n);
+    lift_field<void*>(self, 0x04) = buf;
+    lift_field<void*>(self, 0x08) = buf;
+    lift_field<void*>(self, 0x0C) =
+        static_cast<uint8_t*>(buf) + static_cast<size_t>(n) * 0x68;
+
+    // Protected region: copy the range; on exception destroy the new storage and rethrow.
+    try {
+        void* const srcBegin = lift_field<void*>(src, 0x04);
+        void* const srcEnd = lift_field<void*>(src, 0x08);
+
+        // Range sanity checks (asm repeats the same test; both call invalid_parameter_noinfo).
+        auto invalidParameter = []() {
+            using InvalidParamFn = void (*)();
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        };
+        if (reinterpret_cast<uintptr_t>(srcBegin) > reinterpret_cast<uintptr_t>(srcEnd)) {
+            invalidParameter();
+        }
+        if (reinterpret_cast<uintptr_t>(srcBegin) > reinterpret_cast<uintptr_t>(srcEnd)) {
+            invalidParameter();
+        }
+
+        // The asm writes 0 into the low byte of its stack argument slot and reads the
+        // slot back twice, so both flag args are the source pointer with its low byte cleared.
+        const uint32_t flag =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)) & 0xFFFFFF00u;
+
+        void* const dstBegin = lift_field<void*>(self, 0x04);
+        void* const result =
+            ext_005063B0(srcBegin, srcEnd, dstBegin, self, flag, flag);
+        lift_field<void*>(self, 0x08) = result;
+    } catch (...) {
+        ext_00505D00(self);
+        ext_006A6DD2(0, 0);   // rethrow of the active exception
+    }
+
+    return self;
+}
+} // namespace lift_00506A80
