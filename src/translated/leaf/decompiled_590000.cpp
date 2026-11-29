@@ -2790,3 +2790,37 @@ void fn_00599210(void* self, void* out, void* firstCont, void* firstNode, void* 
     lift_field<void*>(out, 0x04) = cursor.node;
 }
 } // namespace lift_00599210
+
+// [0x0059B250] sub_0059B250 (59 bytes)
+namespace lift_0059B250 {
+// Known callee 0x00599210: _Tree::eraseRange (Erases the iterator range [first,last) from a red-black tree; a full-range erase clears the tree. Writes the resulting iterator pair through the hidden return pointer.)
+extern void ext_00599210(void* self, void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) -- operator delete, cdecl, one argument.
+extern void ext_006A5C5C(void* p);
+
+// @name clearTreeAndFreeHead
+// @class (none)
+// @summary Sets the vtable at +0x00, erases the full range of the embedded tree at +0x04 (via ext_00599210), frees its head node (ext_006A5C5C), and nulls the root and size fields.
+// @field <self> +0x00 uint32_t vtable (written with 0x0095DA20)
+// @field <self> +0x08 void* treeHead
+// @field <self> +0x0C void* treeField_0x0C (zeroed)
+void fn_0059B250(void* self) {
+    // Vtable pointer written at the start of the object.
+    lift_field<uint32_t>(self, 0x00) = 0x0095DA20u;
+
+    // Embedded tree lives at self+4 (the `this` passed to eraseRange).
+    void* tree = static_cast<uint8_t*>(self) + 0x04;
+    void* head = lift_field<void*>(self, 0x08);
+    void* firstNode = *static_cast<void**>(head);
+
+    // Hidden return iterator pair (two dwords written by the callee).
+    void* out[2] = {nullptr, nullptr};
+    ext_00599210(tree, out, tree, firstNode, tree, head);
+
+    // Free the head node (reloaded after the erase).
+    ext_006A5C5C(lift_field<void*>(self, 0x08));
+
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+}
+} // namespace lift_0059B250

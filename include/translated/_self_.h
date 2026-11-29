@@ -8,6 +8,9 @@
 // Recovered field layout for <self>:
 namespace lifted_layout {
 struct _self__Fields {
+    // +0x0   uint32_t vtable (written with 0x0095DA20)  (evidence: 0x0059B250)
+    // +0x8   void*                    treeHead  (evidence: 0x0059B250)
+    // +0xC   void* treeField_0x0C     (zeroed)  (evidence: 0x0059B250)
     // +0x1C  uint8_t flag (written: 1 if sumA <= (sumB >> 2), else 0)  (evidence: 0x007C53C0)
     // +0x8C  uint16_t word_8c (u16 read, stride 4, 7 entries: +0x8c..+0xa4, accumulated into sumA)  (evidence: 0x007C53C0)
     // +0xA8  uint16_t word_a8 (u16 read, stride 4, 121 entries: +0xa8..+0x288, accumulated into sumB)  (evidence: 0x007C53C0)
