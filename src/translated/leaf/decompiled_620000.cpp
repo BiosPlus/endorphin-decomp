@@ -5728,3 +5728,46 @@ void fn_0062DF20() {
     strDtor(strT);
 }
 } // namespace lift_0062DF20
+
+// [0x0062E020]
+namespace lift_0062E020 {
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+extern void* ext_0060E820(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void  ext_006790C0(void* self);
+extern void* ext_00610480();
+extern bool  ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+extern void  ext_0043A910(void* self, const void* name, const void* b, bool c);
+extern uint32_t mem_00924FEC, mem_00924FDC, mem_00924FF4;
+extern uint8_t mem_00A98A80;
+
+// @name registerNamedEntry
+// @class Registry
+// @summary Registers a name (defaulting if empty) in the global registry's string containers.
+// @field Registry +0x04 uint8_t names
+// @field Registry +0x14 uint8_t entries
+void registerNamedEntry(void* nameStr, uint8_t flag) {
+    uint8_t s0[0x1c];
+    uint8_t s1c[0x1c];
+    ext_0066AD10(s0, (uint8_t)mem_00A98A80);
+    typedef bool (__thiscall *EmptyFn)(void*);
+    typedef void* (__thiscall *AssignFn)(void*, const void*);
+    typedef void (__thiscall *DtorFn)(void*);
+    EmptyFn str_empty = (EmptyFn)(uintptr_t)mem_00924FEC;
+    AssignFn str_assign = (AssignFn)(uintptr_t)mem_00924FDC;
+    DtorFn str_dtor = (DtorFn)(uintptr_t)mem_00924FF4;
+    if (str_empty(nameStr)) str_assign(nameStr, s0);
+    if (flag) {
+        void* t = ext_0060E820(s1c);
+        void* r = ext_006798D0(t, s0);
+        ext_006790C0(r);
+        str_dtor(s1c);
+    }
+    uint8_t* obj = (uint8_t*)ext_00610480();
+    uint32_t value = 0x0062D8D0;
+    ext_0062D010(obj + 4, nameStr, &value, true);
+    ext_0043A910(obj + 0x14, nameStr, s0, true);
+    str_dtor(s0);
+    str_dtor(nameStr);
+}
+} // namespace lift_0062E020
