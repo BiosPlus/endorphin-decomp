@@ -1888,3 +1888,33 @@ uint8_t sub_00726980(void* self)
     return ext_0078C410(reinterpret_cast<const void*>(static_cast<uintptr_t>(table)), index);
 }
 } // namespace lift_00726980
+
+// [0x00726AE0]
+namespace lift_00726AE0 {
+extern uint32_t __fastcall ext_00789BB0(void* self);
+extern uint32_t __fastcall ext_0078CBE0(void* self);
+extern int32_t __thiscall ext_0078C690(void* self, int32_t index, uint8_t flag);
+
+// @name Unknown::advanceAndReadIndexedValue
+// @class Unknown
+// @summary Advances the cursor (+0x1C) of the current indexed object and returns the value at the previous index, or 0 if unavailable.
+// @field Unknown +0x16 uint8_t flag
+// @field Unknown +0x250 void* source
+int32_t __thiscall sub_00726AE0(void* self)
+{
+    uint8_t* base = (uint8_t*)self;
+    void* esi = (void*)(uintptr_t)ext_00789BB0(*(void**)(base + 0x250));
+    if (!esi) return 0;
+    if (!ext_0078CBE0(esi)) return 0;
+
+    uint8_t* obj = (uint8_t*)(uintptr_t)ext_0078CBE0(esi);
+    *(int32_t*)(obj + 0x1C) = *(int32_t*)(obj + 0x1C) + 1;
+
+    obj = (uint8_t*)(uintptr_t)ext_0078CBE0(esi);
+    int32_t idx = *(int32_t*)(obj + 0x1C) - 1;
+    uint8_t flag = *(base + 0x16);
+
+    void* target = (void*)(uintptr_t)ext_0078CBE0(esi);
+    return ext_0078C690(target, idx, flag);
+}
+} // namespace lift_00726AE0
