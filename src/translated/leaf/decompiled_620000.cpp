@@ -5577,3 +5577,68 @@ void fn_0062DD20() {
     ext_00924FF4(frame + 0x48);
 }
 } // namespace lift_0062DD20
+
+// [0x0062DE20] sub_0062DE20 (244 bytes)
+namespace lift_0062DE20 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// cdecl: void* fn(void* out_str, uint8_t flag)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+// cdecl: void* fn(void* dst)
+extern void* ext_0060E820(void* dst);
+// 0x006798D0 (91B): cdecl, (void* a, void* b) -> void* (result is thiscall self for ext_006790C0)
+extern void* ext_006798D0(void* a, void* b);
+// 0x006790C0 (122B): thiscall, self in ecx
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+// cdecl: void* fn(void)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow
+// thiscall: bool fn(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+// 0x0043A910 (245B): thiscall, self in ecx, three stack args (name, out, flag)
+extern void ext_0043A910(void* self, const void* name, void* out, uint8_t flag);
+
+// MSVCP80 std::string member slots (IAT). Slot contents are the function pointers.
+extern void* mem_00924FEC; // basic_string::empty  (thiscall, returns bool)
+extern void* mem_00924FDC; // basic_string::operator=(const string&)  (thiscall)
+extern void* mem_00924FF4; // basic_string::~basic_string  (thiscall)
+
+// @name Unknown::registerBoolStringOrThrow_0062DE20
+// @class StaticObject_00610480
+// @summary Builds a bool-string via ext_0066AD10; if the by-value name is empty it takes that string, optionally wraps a type name into a scratch string, then inserts name into the static object's sorted vector (+0x04, throws on duplicate) and calls ext_0043A910 on its +0x14 member.
+// @field StaticObject_00610480 +0x04 unsigned char field_0x04
+// @field StaticObject_00610480 +0x14 unsigned char field_0x14
+// Note: the MSVC by-value std::string parameter is modeled as a 28-byte object pointer (name);
+// flag is the byte that follows it on the stack (arg offset 0x20).
+void fn_0062DE20(void* name, bool flag) {
+    using StrEmptyFn  = bool (*)(void* self);
+    using StrAssignFn = void* (*)(void* self, const void* rhs);
+    using StrDtorFn   = void (*)(void* self);
+
+    alignas(8) unsigned char strA[0x1C];   // 28-byte MSVC std::string, filled by ext_0066AD10
+    // 0xA98960 is pushed as a 32-bit immediate; the uint8_t parameter receives its low byte.
+    ext_0066AD10(strA, static_cast<uint8_t>(0xA98960u));
+
+    if ((*reinterpret_cast<StrEmptyFn*>(&mem_00924FEC))(name)) {
+        (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(name, strA);
+    }
+
+    if (flag) {
+        alignas(8) unsigned char strB[0x1C];   // scratch std::string
+        void* const typeName = ext_0060E820(strB);
+        void* const wrapped = ext_006798D0(typeName, strA);
+        ext_006790C0(wrapped);
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(strB);
+    }
+
+    void* const obj = ext_00610480();
+    const uint32_t valueRef = 0x0062D630u; // codeArg DWORD passed to Container::insertUniqueStringOrThrow
+
+    ext_0062D010(static_cast<unsigned char*>(obj) + 0x04, name, &valueRef, true);
+    ext_0043A910(static_cast<unsigned char*>(obj) + 0x14, name, strA, 1);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(strA);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(name);
+}
+} // namespace lift_0062DE20
