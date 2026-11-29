@@ -2298,3 +2298,44 @@ void fn_005DDF40(void* self, const char* name) {
     ext_00475960(vec, &key, &mem_00B45AA0, true);
 }
 } // namespace lift_005DDF40
+
+// [0x005DE150] sub_005DE150 (165 bytes)
+namespace lift_005DE150 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45ABC;
+extern int mem_00B45AB8;
+extern void* mem_00924FE4; // IAT slot: MSVCP80 basic_string<char>::basic_string(const char*)
+extern void* mem_00924FF4; // IAT slot: MSVCP80 basic_string<char>::~basic_string()
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005DE150
+// @class Unknown
+// @summary Lazily builds a function-local static std::string at mem_00B45AB8 and inserts a temporary std::string copy of the argument into the sorted vector at self (first pointer member), with a3 = true.
+// @field Unknown +0x00 void* vectorPtr
+void fn_005DE150(void* self, const char* name) {
+    using StringCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StringDtorFn = void(__thiscall*)(void* thisPtr);
+
+    // Function-local static guard (bit 0 of mem_00B45ABC).
+    if ((mem_00B45ABC & 1) == 0) {
+        mem_00B45ABC |= 1;
+        ext_0067A670();                 // constructs the static object at &mem_00B45AB8
+        mem_00B45AB8 = 0x009665B4;      // vtable pointer of the static object
+    }
+
+    // Temporary std::string (MSVC 2005 layout is 28 bytes) built from the argument.
+    alignas(4) unsigned char temp[28];
+    reinterpret_cast<StringCtorFn>(mem_00924FE4)(temp, name);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    try {
+        ext_00475960(vec, temp, &mem_00B45AB8, true);
+    } catch (...) {
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(temp);
+        throw;
+    }
+    reinterpret_cast<StringDtorFn>(mem_00924FF4)(temp);
+}
+} // namespace lift_005DE150
