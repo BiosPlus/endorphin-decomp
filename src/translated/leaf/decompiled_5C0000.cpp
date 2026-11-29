@@ -2865,3 +2865,39 @@ void fn_005CD250(void* self, const char* text) {
     reinterpret_cast<InsertFn>(ext_00475960)(vec, &key, &extra, true);
 }
 } // namespace lift_005CD250
+
+// [0x005CD2D0] sub_005CD2D0 (114 bytes)
+namespace lift_005CD2D0 {
+// Known callee 0x005C6EC0: sub_005C6EC0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C6EC0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// IAT slots (MSVCP80): std::string(const char*) ctor and std::string dtor.
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+
+namespace {
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Destroys the temporary std::string on scope exit (also on exception unwind).
+struct StringGuard {
+    void* str;
+    StringDtorFn dtor;
+    ~StringGuard() { dtor(str); }
+};
+}  // namespace
+
+// @name InsertUniqueCString_005CD2D0
+// @summary Builds a std::string from the C string argument and inserts it into the sorted vector at this->[+0x00] via ext_00475960 (a3=true: throws on duplicate); the string temp is destroyed on exit.
+void __thiscall fn_005CD2D0(void* self, const char* name) {
+    void* slot = ext_005C6EC0();
+
+    alignas(8) unsigned char tmp[0x1C];  // sizeof(std::string) in MSVCP80
+    reinterpret_cast<StringCtorFn>(mem_00924FE4)(tmp, name);
+    StringGuard guard{tmp, reinterpret_cast<StringDtorFn>(mem_00924FF4)};
+
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_005CD2D0
