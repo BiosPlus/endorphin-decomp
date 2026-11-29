@@ -3917,3 +3917,37 @@ extern void* sub_00587D80(void* thisptr, void* arg) {
     return thisptr;
 }
 } // namespace lift_00587D80
+
+// [0x005872C0] sub_005872C0 (143 bytes)
+namespace lift_005872C0 {
+extern void __thiscall ext_00587210(void* self, uint32_t arg, uint32_t value);
+extern void __thiscall ext_005872C0(void* self, uint32_t arg);
+extern int mem_00925134; // IAT slot for _invalid_parameter_noinfo (CRT guard; omitted, metadata only)
+
+// @name Unknown::propagateToChildren
+// @class Unknown
+// @summary Walks the child-pointer array [+0x80, +0x84) of self; for each child whose vtable[46] predicate returns true, calls its vtable[36] with arg, then ext_00587210(child, arg, 2), then recurses into the child.
+// @field Unknown +0x80 uint8_t* field_0x80
+// @field Unknown +0x84 uint8_t* field_0x84
+void __thiscall fn_005872C0(void* self, uint32_t arg) {
+    (void)&mem_00925134; // CRT invalid-parameter guards elided; slot referenced for metadata only
+    auto* base = static_cast<uint8_t*>(self);
+    uint8_t* cur = *reinterpret_cast<uint8_t**>(base + 0x80);
+
+    // end is re-read every iteration: callees may modify the child array.
+    while (cur != *reinterpret_cast<uint8_t**>(base + 0x84)) {
+        void* child = *reinterpret_cast<void**>(cur);
+        void** vtbl = *reinterpret_cast<void***>(child);
+
+        auto predicate = reinterpret_cast<bool (__thiscall*)(void*)>(vtbl[46]);
+        if (predicate(child)) {
+            auto notify = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(vtbl[36]);
+            notify(child, arg);
+            ext_00587210(child, arg, 2);
+            ext_005872C0(child, arg);
+        }
+
+        cur += sizeof(void*);
+    }
+}
+} // namespace lift_005872C0
