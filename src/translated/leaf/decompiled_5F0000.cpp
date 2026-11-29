@@ -2447,3 +2447,69 @@ void* fn_005F1930(void* src) {
     return ext_00584F80(obj, casted);
 }
 } // namespace lift_005F1930
+
+// [0x005F1BD0] sub_005F1BD0 (335 bytes)
+namespace lift_005F1BD0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ecx, src on stack). Stores c_str() as the message, sets vtable, copy-constructs std::string at +0x0C.
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (cdecl, one stack arg). Writes the decorated type name of mem_00A2FBBC into a std::string at self and returns self.
+extern void* ext_004CA3E0(void* self);
+// Known callee 0x005EFEE0 (114B): thiscall, this in ecx, no stack args.
+extern void* __thiscall ext_005EFEE0(void* self);
+// Known callee 0x005F14E0: Object::initVtables (fastcall: self in ecx, edx unused, a1 on stack). Returns this.
+extern void* __fastcall ext_005F14E0(void* self, int edx_unused, void* a1);
+// IAT thunk 0x006A5C62: thunk_MFC80_ord_762 (allocator; called with size 0x2f8).
+extern void* ext_006A5C62(size_t size);
+// IAT thunk 0x006A6DD2: thunk_MSVCR80__CxxThrowException (noreturn).
+extern void ext_006A6DD2(void* exc, const void* throw_info) [[noreturn]];
+// IAT thunk 0x006A6E9E: thunk_MSVCR80___RTDynamicCast.
+extern void* ext_006A6E9E(void* volptr, ptrdiff_t vf_delta, const void* src_type, const void* target_type, int is_reference);
+
+// Type-info / ThrowInfo / string-literal data referenced by address.
+extern char mem_00A2FBBC[];   // source RTTI type_info
+extern char mem_00A91218[];   // target RTTI type_info
+extern char mem_009D47A4[];   // _ThrowInfo for the exception
+extern const char mem_0092F9D4[]; // string literal prefix for the exception message
+
+// MSVCP80 IAT slots (indirect calls through the import table).
+extern uint32_t mem_00924FE4; // std::basic_string<char>::basic_string(const char*) (thiscall)
+extern uint32_t mem_00924FD0; // std::operator+(const string&, const string&) (cdecl, sret)
+
+// @name createObjectFromCastSource
+// @summary Dynamic-casts a1 to the target RTTI type; on success allocates a 0x2f8-byte object and initializes it from the cast result; if a1 is null allocates and default-constructs one; if the cast fails throws a StringExceptionWithMember built from a message prefix and the decorated type name.
+extern void* fn_005F1BD0(void* a1) {
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(0x2f8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005EFEE0(obj);
+    }
+
+    void* cast = ext_006A6E9E(a1, 0, mem_00A2FBBC, mem_00A91218, 0);
+    if (cast == nullptr) {
+        uint8_t name_buf[0x20] = {};
+        uint8_t prefix[0x20] = {};
+        uint8_t combined[0x20] = {};
+        uint8_t exc[0x40] = {};
+
+        void* type_name = ext_004CA3E0(name_buf);
+
+        using BasicStringCtorFn = void*(__thiscall*)(void* self, const char* s);
+        using StringConcatFn = void*(__cdecl*)(void* sret, const void* lhs, const void* rhs);
+        auto string_ctor = reinterpret_cast<BasicStringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        auto string_concat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+
+        void* lhs = string_ctor(prefix, mem_0092F9D4);
+        string_concat(combined, lhs, type_name);
+        ext_00403560(exc, combined);
+        ext_006A6DD2(exc, mem_009D47A4);
+    }
+
+    void* obj = ext_006A5C62(0x2f8);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_005F14E0(obj, 0, cast);
+}
+} // namespace lift_005F1BD0
