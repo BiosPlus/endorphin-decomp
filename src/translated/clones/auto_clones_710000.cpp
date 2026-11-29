@@ -2117,3 +2117,72 @@ void __cdecl fn_0071E070(void)
 }
 } // namespace lift_0072D210
 } // namespace lift_0071E070
+
+// [0x007106C0] sub_007106C0 (278 bytes)
+namespace lift_007106C0 {
+extern int mem_00925284;
+extern int mem_00B5F0E8;
+extern int mem_00B5F0EC;
+extern int mem_00B5F0F0;
+extern int mem_00B5F0F4;
+extern int mem_00B5F0F8;
+extern int mem_00B5F0FC;
+extern int mem_00B5F100;
+extern int mem_00B5F104;
+extern int mem_00B5F108;
+extern int mem_00B5F10C;
+extern int mem_00B5F110;
+extern int mem_00B5F114;
+extern int mem_00B5F118;
+extern int mem_00B5F11C;
+extern int mem_00B5F120;
+extern int mem_00B5F124;
+extern int mem_00B5F128;
+extern int mem_00B5F12C;
+extern int mem_00B5F130;
+extern int mem_00B5F134;
+extern int mem_00B5F138;
+extern int mem_00B5F13C;
+extern int mem_00B5F140;
+extern int mem_00B5F144;
+extern int mem_00B5F148;
+extern int mem_00B5F14C;
+extern int mem_00B5F150;
+extern int mem_00B5F154;
+extern int mem_00B5F158;
+extern int mem_00B5F15C;
+extern int mem_00B5F160;
+extern int mem_00B5F164;
+
+// @name copyHugeValueToGlobals
+// @summary Copies the 8-byte value pointed to by the pointer stored at mem_00925284 (_HUGE) into 16 consecutive 8-byte globals at 0xB5F0E8..0xB5F164.
+
+// Reads the 8-byte value at *src as two dwords (lo at +0, hi at +4) and stores them.
+static inline void copy_qword_from_src(int& dst_lo, int& dst_hi, const uint32_t* src) {
+    dst_lo = static_cast<int>(src[0]);
+    dst_hi = static_cast<int>(src[1]);
+}
+
+void fn_007106C0(void* self) {
+    (void)self;
+    // mem_00925284 holds a pointer (the _HUGE double's address); the source is re-read each block as in the original.
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284)));
+
+    copy_qword_from_src(mem_00B5F0E8, mem_00B5F0EC, src);
+    copy_qword_from_src(mem_00B5F0F0, mem_00B5F0F4, src);
+    copy_qword_from_src(mem_00B5F0F8, mem_00B5F0FC, src);
+    copy_qword_from_src(mem_00B5F100, mem_00B5F104, src);
+    copy_qword_from_src(mem_00B5F108, mem_00B5F10C, src);
+    copy_qword_from_src(mem_00B5F110, mem_00B5F114, src);
+    copy_qword_from_src(mem_00B5F118, mem_00B5F11C, src);
+    copy_qword_from_src(mem_00B5F120, mem_00B5F124, src);
+    copy_qword_from_src(mem_00B5F128, mem_00B5F12C, src);
+    copy_qword_from_src(mem_00B5F130, mem_00B5F134, src);
+    copy_qword_from_src(mem_00B5F138, mem_00B5F13C, src);
+    copy_qword_from_src(mem_00B5F140, mem_00B5F144, src);
+    copy_qword_from_src(mem_00B5F148, mem_00B5F14C, src);
+    copy_qword_from_src(mem_00B5F150, mem_00B5F154, src);
+    copy_qword_from_src(mem_00B5F158, mem_00B5F15C, src);
+    copy_qword_from_src(mem_00B5F160, mem_00B5F164, src);
+}
+} // namespace lift_007106C0
