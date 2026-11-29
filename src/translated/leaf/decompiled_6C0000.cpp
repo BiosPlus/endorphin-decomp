@@ -3220,3 +3220,18 @@ void fn_006CC9E0(void* self, int32_t count, uint8_t flag) {
 }
 } // namespace lift_006CC740
 } // namespace lift_006CC9E0
+
+// [0x006C9340] sub_006C9340 (32 bytes)
+namespace lift_006C9340 {
+// Known callee 0x006E5150: sub_006E5150 (Auto-lifted identical-shape clone of 0x006C4BB0 (clampInt64PairBounds).)
+extern void __stdcall ext_006E5150(int64_t* p, int64_t* q);
+
+// @name Unknown::forwardInt64PairToClamp
+// @summary Reads this+0x4c (value unused), then forwards the two stack arguments to 0x006E5150 (stdcall, callee pops 8 bytes).
+// @field Unknown +0x4c uint32_t field_0x4c
+void fn_006C9340(void* self, int64_t* p, int64_t* q) {
+    // Original loads this->field_0x4c into ecx and never uses it; keep the read for fidelity.
+    (void)lift_field<uint32_t>(self, 0x4c);
+    ext_006E5150(p, q);
+}
+} // namespace lift_006C9340
