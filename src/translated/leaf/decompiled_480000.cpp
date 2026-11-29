@@ -5239,3 +5239,52 @@ void* fn_00482640(void* self, const void* first, const void* second) {
     return self;
 }
 } // namespace lift_00482640
+
+// [0x00489390]
+namespace lift_00489390 {
+extern uint32_t ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(uint32_t ptr);
+extern void ext_006A6DD2(uint32_t exception_object, uint32_t throw_info);
+extern void* mem_00924FE0;
+
+// @name allocNode0x6C
+// @summary Allocates a 0x6C-byte node, initializes header fields, copy-constructs std::string at +0x0C, copies 0x40 bytes at +0x28, and sets flags at +0x68/+0x69.
+// @field Node +0x00 uint32_t field_0x00
+// @field Node +0x04 uint32_t field_0x04
+// @field Node +0x08 uint32_t field_0x08
+// @field Node +0x0C uint8_t[0x1C] field_0x0C
+// @field Node +0x28 uint32_t[0x10] field_0x28
+// @field Node +0x68 uint8_t field_0x68
+// @field Node +0x69 uint8_t field_0x69
+extern uint32_t __stdcall fn_00489390(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t* arg3, uint8_t arg4) {
+    uint32_t node = ext_006A5C62(0x6C);
+    if (node == 0) {
+        return 0;
+    }
+
+    try {
+        uint8_t* ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(node));
+        lift_field<uint32_t>(ptr, 0x00) = arg0;
+        lift_field<uint32_t>(ptr, 0x04) = arg1;
+        lift_field<uint32_t>(ptr, 0x08) = arg2;
+
+        using StringCopyCtor = void(__thiscall*)(void*, const void*);
+        auto copy_ctor = reinterpret_cast<StringCopyCtor>(mem_00924FE0);
+        copy_ctor(ptr + 0x0C, arg3);
+
+        const uint32_t* src = reinterpret_cast<const uint32_t*>(arg3 + 0x1C);
+        uint32_t* dst = reinterpret_cast<uint32_t*>(ptr + 0x28);
+        for (int i = 0; i < 0x10; ++i) {
+            dst[i] = src[i];
+        }
+
+        lift_field<uint8_t>(ptr, 0x68) = arg4;
+        lift_field<uint8_t>(ptr, 0x69) = 0;
+    } catch (...) {
+        ext_006A5C5C(node);
+        ext_006A6DD2(0, 0);
+    }
+
+    return node;
+}
+} // namespace lift_00489390
