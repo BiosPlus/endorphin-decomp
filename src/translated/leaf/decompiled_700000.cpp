@@ -4295,3 +4295,37 @@ extern bool __thiscall fn_007023A0(void* self, const char* s) {
 }
 } // namespace lift_00702360
 } // namespace lift_007023A0
+
+// [0x0070BE00] sub_0070BE00 (128 bytes)
+namespace lift_0070BE00 {
+// ecx=this, stdcall-style one float arg, result in eax
+extern void* ext_006C98D0(float v);
+// ecx=this, no stack args
+extern void ext_006CD330(void* self);
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern int32_t ext_006DC460(void* self);
+extern int mem_0092A278;
+extern int mem_0092A270;
+
+// @name Unknown::ClampAndForward
+// @class Unknown
+// @summary Calls GetValueIfCountPositive on self, clamps x to [0.0, 1.0] (NaN and negatives become 0.0), then forwards the float result through ext_006C98D0 into ext_006CD330.
+void fn_0070BE00(void* self, double x) {
+    ext_006DC460(self);
+
+    const double lo = *reinterpret_cast<const double*>(&mem_0092A278);
+    const double hi = *reinterpret_cast<const double*>(&mem_0092A270);
+
+    float v;
+    if (!(x >= lo)) {
+        v = static_cast<float>(lo);
+    } else if (x > hi) {
+        v = static_cast<float>(hi);
+    } else {
+        v = static_cast<float>(x);
+    }
+
+    void* r = reinterpret_cast<void*>(ext_006C98D0(v));
+    ext_006CD330(r);
+}
+} // namespace lift_0070BE00
