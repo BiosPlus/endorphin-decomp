@@ -6291,3 +6291,40 @@ void fn_00507CC0(void) {
     ext_00507A50();
 }
 } // namespace lift_00507CC0
+
+// [0x00506850] sub_00506850 (165 bytes)
+namespace lift_00506850 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00AEBB90;
+extern int mem_00AEBB8C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Vector::insertStringOnce_00506850
+// @class Vector
+// @summary Lazily initializes a static string object once, then inserts the std::string built from the argument into the sorted vector self via InsertUniqueOrThrow (throwing on duplicates).
+// @field Vector +0x00 void* impl
+void fn_00506850(void* self, const char* arg) {
+    // One-time initialization guard for the static object at mem_00AEBB8C.
+    unsigned char* guard = reinterpret_cast<unsigned char*>(&mem_00AEBB90);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00AEBB8C, 0);
+        mem_00AEBB8C = 0x94f124;
+    }
+
+    // Temporary std::string built from the argument (MSVC basic_string ctor/dtor imports).
+    using StrCtorFn = void(__thiscall*)(void* self_str, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self_str);
+    alignas(4) unsigned char tmp[0x1c] = {};
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, arg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &mem_00AEBB8C, true);
+
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_00506850
