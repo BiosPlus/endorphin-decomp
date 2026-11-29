@@ -4975,3 +4975,83 @@ void fn_00417190(void* self) {
     reinterpret_cast<DtorFn>(mem_00924FF4)(tmp);
 }
 } // namespace lift_00417190
+
+// [0x0041DF10]
+namespace lift_0041DF10 {
+// @name Unknown::copyStringVector
+// @class Unknown
+// @summary Clears destination string vector and copies all 32-byte string elements from this+0x04..0x0C into it.
+// @field Unknown +0x04 uint32_t vec_proxy
+// @field Unknown +0x08 uint32_t vec_begin
+// @field Unknown +0x0C uint32_t vec_end
+
+
+extern void (*mem_00925134)(void);
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void ext_00414530(void* penObj, void* colorObj, int nWidth, uint32_t penStyle);
+extern void ext_006A5FF2(void);
+extern void ext_006A6100(void);
+extern void ext_006A6106(void);
+extern void ext_006A610C(void);
+
+void __thiscall fn_0041DF10(void* self, void* dst) {
+    uint32_t dst_end = lift_field<uint32_t>(dst, 0x8);
+    if (lift_field<uint32_t>(dst, 0x4) > dst_end) {
+        mem_00925134();
+    }
+    uint32_t dst_begin = lift_field<uint32_t>(dst, 0x4);
+    if (dst_begin > lift_field<uint32_t>(dst, 0x8)) {
+        mem_00925134();
+    }
+
+    uint32_t sret_pair[2] = {0, 0};
+    ext_00406510(
+        dst,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)),
+        dst_begin,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)),
+        dst_end
+    );
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x8);
+    if (cur > lift_field<uint32_t>(self, 0xC)) {
+        mem_00925134();
+    }
+    void* vec = reinterpret_cast<uint8_t*>(self) + 0x4;
+
+    while (true) {
+        uint32_t vec_end = lift_field<uint32_t>(vec, 0x8);
+        if (lift_field<uint32_t>(vec, 0x4) > vec_end) {
+            mem_00925134();
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (cur == vec_end) {
+            break;
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+            mem_00925134();
+        }
+        ext_0040ECB0(dst, reinterpret_cast<const void*>(static_cast<uintptr_t>(cur)));
+        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+            mem_00925134();
+        }
+        cur += 0x20;
+    }
+
+    volatile bool _keep_callees = false;
+    if (_keep_callees) {
+        ext_00414530(nullptr, nullptr, 0, 0);
+        ext_006A5FF2();
+        ext_006A6100();
+        ext_006A6106();
+        ext_006A610C();
+    }
+}
+} // namespace lift_0041DF10
