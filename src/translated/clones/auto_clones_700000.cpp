@@ -308,3 +308,73 @@ void __cdecl fn_0070F780(void)
 }
 } // namespace lift_0072D210
 } // namespace lift_0070F780
+
+// [0x00703D90] sub_00703D90 (278 bytes)
+namespace lift_00703D90 {
+extern int mem_00925284;
+extern int mem_00B5EA40;
+extern int mem_00B5EA44;
+extern int mem_00B5EA48;
+extern int mem_00B5EA4C;
+extern int mem_00B5EA50;
+extern int mem_00B5EA54;
+extern int mem_00B5EA58;
+extern int mem_00B5EA5C;
+extern int mem_00B5EA60;
+extern int mem_00B5EA64;
+extern int mem_00B5EA68;
+extern int mem_00B5EA6C;
+extern int mem_00B5EA70;
+extern int mem_00B5EA74;
+extern int mem_00B5EA78;
+extern int mem_00B5EA7C;
+extern int mem_00B5EA80;
+extern int mem_00B5EA84;
+extern int mem_00B5EA88;
+extern int mem_00B5EA8C;
+extern int mem_00B5EA90;
+extern int mem_00B5EA94;
+extern int mem_00B5EA98;
+extern int mem_00B5EA9C;
+extern int mem_00B5EAA0;
+extern int mem_00B5EAA4;
+extern int mem_00B5EAA8;
+extern int mem_00B5EAAC;
+extern int mem_00B5EAB0;
+extern int mem_00B5EAB4;
+extern int mem_00B5EAB8;
+extern int mem_00B5EABC;
+
+// @name ReplicateHugeConstant_00703D90
+// @summary Loads the 8-byte value pointed to by the _HUGE import slot and stores it into 16 consecutive qword slots at 0xB5EA40..0xB5EABF (32 dwords).
+void fn_00703D90(void* self) {
+    (void)self;
+
+    // mem_00925284 holds the address of MSVCR80 _HUGE (an IAT-style pointer slot).
+    const auto* src = reinterpret_cast<const uint32_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284)));
+
+    // The original re-reads [eax] and [eax+4] before every pair of stores.
+    // Those stores target only the B5EAxx globals, not the source, so the
+    // source value is loaded once and reused.
+    const uint32_t lo = src[0];
+    const uint32_t hi = src[1];
+
+    mem_00B5EA40 = static_cast<int>(lo); mem_00B5EA44 = static_cast<int>(hi);
+    mem_00B5EA48 = static_cast<int>(lo); mem_00B5EA4C = static_cast<int>(hi);
+    mem_00B5EA50 = static_cast<int>(lo); mem_00B5EA54 = static_cast<int>(hi);
+    mem_00B5EA58 = static_cast<int>(lo); mem_00B5EA5C = static_cast<int>(hi);
+    mem_00B5EA60 = static_cast<int>(lo); mem_00B5EA64 = static_cast<int>(hi);
+    mem_00B5EA68 = static_cast<int>(lo); mem_00B5EA6C = static_cast<int>(hi);
+    mem_00B5EA70 = static_cast<int>(lo); mem_00B5EA74 = static_cast<int>(hi);
+    mem_00B5EA78 = static_cast<int>(lo); mem_00B5EA7C = static_cast<int>(hi);
+    mem_00B5EA80 = static_cast<int>(lo); mem_00B5EA84 = static_cast<int>(hi);
+    mem_00B5EA88 = static_cast<int>(lo); mem_00B5EA8C = static_cast<int>(hi);
+    mem_00B5EA90 = static_cast<int>(lo); mem_00B5EA94 = static_cast<int>(hi);
+    mem_00B5EA98 = static_cast<int>(lo); mem_00B5EA9C = static_cast<int>(hi);
+    mem_00B5EAA0 = static_cast<int>(lo); mem_00B5EAA4 = static_cast<int>(hi);
+    mem_00B5EAA8 = static_cast<int>(lo); mem_00B5EAAC = static_cast<int>(hi);
+    mem_00B5EAB0 = static_cast<int>(lo); mem_00B5EAB4 = static_cast<int>(hi);
+    mem_00B5EAB8 = static_cast<int>(lo); mem_00B5EABC = static_cast<int>(hi);
+}
+} // namespace lift_00703D90
