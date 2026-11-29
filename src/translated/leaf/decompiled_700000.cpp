@@ -3740,3 +3740,25 @@ void* __thiscall fn_0070F2A0(void* self, void* arg) {
 }
 } // namespace lift_0070F240
 } // namespace lift_0070F2A0
+
+// [0x0070D8A0] sub_0070D8A0 (64 bytes)
+namespace lift_0070D8A0 {
+// Known callee 0x0070CF00: sub_0070CF00 (Getter returning int32_t field at offset +0x58.)
+extern int32_t __fastcall ext_0070CF00(void* self);
+// Known callee 0x0070D8E0: sub_0070D8E0 (448 bytes, unlifted). thiscall: ecx = self, two stack args (arg, index), callee pops 8.
+extern void __thiscall ext_0070D8E0(void* self, DWORD arg, int32_t index);
+
+// @name Unknown::invokeForEachIndex_0070D8A0
+// @class Unknown
+// @summary If this+0x04 is nonzero, calls ext_0070D8E0(self, arg, i) for each i in [0, ext_0070CF00(self)); returns void. Callee cleans its stack (ret 4).
+// @field Unknown +0x04 uint32_t field_0x04
+void __thiscall fn_0070D8A0(void* self, DWORD arg) {
+    if (lift_field<uint32_t>(self, 0x4) == 0) {
+        return;
+    }
+    int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0070D8E0(self, arg, i);
+    }
+}
+} // namespace lift_0070D8A0
