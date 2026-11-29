@@ -4633,3 +4633,42 @@ void fn_005CD8B0(void* self, const char* a1) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005CD8B0
+
+// [0x005CD960] sub_005CD960 (165 bytes)
+namespace lift_005CD960 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD mem_00B44554;          // init-guard flags (bit 0 = initialized)
+extern BYTE mem_00B44550[];         // function-local static object storage
+extern DWORD mem_00924FE4;          // IAT slot: std::string(const char*) ctor (MSVCP80)
+extern DWORD mem_00924FF4;          // IAT slot: std::string dtor (MSVCP80)
+
+// @name Unknown::insertUniqueCStringThrowOnDup_005CD960
+// @class Unknown
+// @summary Lazily initializes a static object, copies a1 into a temporary std::string, inserts it into the sorted vector at self->[0] (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_005CD960(void* self, const char* a1) {
+    if ((mem_00B44554 & 1u) == 0) {
+        mem_00B44554 |= 1u;
+        ext_0067A670(mem_00B44550, 0u);
+        lift_field<DWORD>(mem_00B44550, 0) = 0x00964684u;
+    }
+
+    // std::string temporary, MSVC 2005 layout (0x18 bytes); sits at [esp+8] in the asm frame.
+    alignas(8) BYTE tmp[0x18];
+    (*reinterpret_cast<void(__thiscall**)(void*, const char*)>(&mem_00924FE4))(tmp, a1);
+    // RAII holder: destroys the temporary on normal return and on exception unwind (the asm's SEH frame does this).
+    struct TempStdString {
+        BYTE* p;
+        ~TempStdString() {
+            (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4))(p);
+        }
+    } guard{tmp};
+
+    void* staticRef = mem_00B44550;
+    (void)ext_00475960(lift_field<void*>(self, 0), tmp, &staticRef, true);
+}
+} // namespace lift_005CD960
