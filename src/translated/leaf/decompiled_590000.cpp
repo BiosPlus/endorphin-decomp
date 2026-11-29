@@ -4889,3 +4889,28 @@ void fn_00599E40(void* self, const void* key) {
     }
 }
 } // namespace lift_00599E40
+
+// [0x0059A9F0]
+namespace lift_0059A9F0 {
+// @name Unknown::pushAndInsert_0059A9F0
+// @class Unknown
+// @summary Pushes arg1 onto the vector at this+0x2bc, then calls the keyed insert helper on the sub-object at this+0x248 with arg2 as key and &arg1 as second.
+// @field Unknown +0x248 uint8_t field_0x248 (sub-object, passed by address)
+// @field Unknown +0x2bc uint8_t field_0x2bc (sub-object, passed by address)
+
+void ext_0041A920(void* self, uint32_t valuePtr);
+void* ext_00598E10(void* self, const void* key, const void* second);
+
+void fn_0059A9F0(void* self, uint32_t arg1, uint32_t arg2) {
+    uint32_t a = arg1;
+
+    // push_back takes the element by address (asm passes &arg1 as a 32-bit value).
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x2bc,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a)));
+
+    // Original reads arg1 back from its stack slot after the call; `a` is that slot.
+    ext_00598E10(static_cast<uint8_t*>(self) + 0x248,
+                 reinterpret_cast<const void*>(static_cast<uintptr_t>(arg2)),
+                 &a);
+}
+} // namespace lift_0059A9F0
