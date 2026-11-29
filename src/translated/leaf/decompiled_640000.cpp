@@ -3211,3 +3211,62 @@ void* fn_00646A60(void* arg) {
     return nullptr;  // _CxxThrowException does not return
 }
 } // namespace lift_00646A60
+
+// [0x00646E50] sub_00646E50 (329 bytes)
+namespace lift_00646E50 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ecx, std::string const* on stack; returns self)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00645630: sub_00645630 (60B, unlifted). Called with a pointer to a scratch slot; returns a const std::string* used as the rhs of operator+.
+extern void* ext_00645630(void* out);
+// Known callee 0x00646570: sub_00646570 (77B, unlifted). thiscall: self in ecx, one stack argument; returns eax.
+extern void* ext_00646570(void* self, void* arg);
+// Known callee 0x0065A820: sub_0065A820 (130B, unlifted). thiscall on freshly allocated object; returns eax.
+extern void* ext_0065A820(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder; size in bytes).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (never returns).
+[[noreturn]] void ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast(in, vfDelta, srcType, dstType, isReference).
+extern void* ext_006A6E9E(void* obj, ptrdiff_t vfDelta, const void* srcType, const void* dstType, int isReference);
+// IAT slot 0x00924FE4: MSVCP80 std::string::basic_string(const char*) (thiscall, called indirectly).
+extern void* (*mem_00924FE4)(void* self, const char* s);
+// IAT slot 0x00924FD0: MSVCP80 operator+(const std::string& lhs, const std::string& rhs) (cdecl, sret in first arg, called indirectly).
+extern void* (*mem_00924FD0)(void* sret, const void* lhs, const void* rhs);
+
+// @name dynamicCastAndAllocCopy_00646E50
+// @summary If arg is null, allocates a 0x7C object and runs its init; otherwise dynamic_casts arg to the target type and, on failure, throws a StringExceptionWithMember built from a message string; on success allocates a 0x7C object and copy-constructs it from the cast pointer.
+void* fn_00646E50(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x7C);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0065A820(obj);
+    }
+
+    void* cast = ext_006A6E9E(arg, 0,
+                              reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A9BCCCu)),
+                              reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A9BDE4u)),
+                              0);
+    if (cast == nullptr) {
+        // Build message = std::string("<literal @0x0092F9D4>") + *lhs, then throw.
+        uint32_t scratch = 0;
+        void* lhs = ext_00645630(&scratch);
+
+        alignas(8) unsigned char lit[0x20];
+        alignas(8) unsigned char msg[0x20];
+        alignas(8) unsigned char exc[0x40];
+
+        mem_00924FE4(lit, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F9D4u)));
+        void* msgRef = mem_00924FD0(msg, lit, lhs);
+        ext_00403560(exc, msgRef);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
+    }
+
+    void* obj = ext_006A5C62(0x7C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00646570(obj, cast);
+}
+} // namespace lift_00646E50
