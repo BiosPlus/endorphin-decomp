@@ -5035,3 +5035,85 @@ L79C:
     ret[1] = where;
 }
 } // namespace lift_00667490
+
+// [0x00667C70] sub_00667C70 (203 bytes)
+namespace lift_00667C70 {
+// Known callee 0x004442E0: TreeIterator::operator++ (advances the iterator in place to its in-order successor).
+extern void ext_004442E0(uint32_t* iter);
+// Known callee 0x00667490: Unknown::eraseNodeFromTree (unlinks/rebalances and deletes one node; hidden out buffer receives the successor iterator).
+extern void ext_00667490(void* self, uint32_t* hiddenOut, uint32_t container, uint32_t node);
+// Known callee 0x00667810: Unknown::destroyNodeList (recursively destroys a node subtree starting at root).
+extern void ext_00667810(void* self, uint32_t root);
+// MSVCR80!_invalid_parameter_noinfo, reached through its IAT slot.
+extern void* mem_00925134;
+
+static inline uint8_t* as_node_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+// @name _Tree::erase
+// @class _Tree
+// @summary Erases the range [first, last) from the tree. Fast path clears the whole tree when the range is begin()..end(); otherwise erases node by node, advancing first each step, and returns the final iterator through the hidden out pointer.
+// @field _Tree +0x04 uint32_t field_0x04
+// @field _Tree +0x08 uint32_t field_0x08
+// @field _TreeNode +0x00 uint32_t field_0x00
+// @field _TreeNode +0x04 uint32_t field_0x04
+// @field _TreeNode +0x08 uint32_t field_0x08
+void fn_00667C70(void* self, uint32_t* ret, uint32_t firstC, uint32_t firstN, uint32_t lastC, uint32_t lastN) {
+    uint8_t* const tree = static_cast<uint8_t*>(self);
+    const uint32_t selfVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    const uint32_t head = lift_field<uint32_t>(tree, 0x04);
+    uint8_t* const headNode = as_node_ptr(head);
+    const uint32_t begin = lift_field<uint32_t>(headNode, 0x00);
+
+    if (firstC == 0 || firstC != selfVal) {
+        invalid_parameter();
+    }
+
+    if (firstN == begin) {
+        if (lastC == 0 || lastC != selfVal) {
+            invalid_parameter();
+        }
+        if (lastN == head) {
+            // Whole-tree clear: destroy all nodes below the root, then reset the sentinel head.
+            const uint32_t root = lift_field<uint32_t>(headNode, 0x04);
+            ext_00667810(self, root);
+
+            lift_field<uint32_t>(headNode, 0x04) = head;  // head->parent = head
+            lift_field<uint32_t>(tree, 0x08) = 0;         // size = 0
+            lift_field<uint32_t>(headNode, 0x00) = head;  // head->left = head
+            lift_field<uint32_t>(headNode, 0x08) = head;  // head->right = head
+
+            ret[0] = selfVal;
+            ret[1] = lift_field<uint32_t>(headNode, 0x00);
+            return;
+        }
+    }
+
+    // General range erase: loop until first reaches last.
+    uint32_t first[2] = {firstC, firstN};
+    for (;;) {
+        if (first[0] == 0 || first[0] != lastC) {
+            invalid_parameter();
+        }
+        if (first[1] == lastN) {
+            break;
+        }
+
+        const uint32_t eraseContainer = first[0];
+        const uint32_t eraseNode = first[1];
+        ext_004442E0(first);
+
+        uint32_t discarded[2] = {0, 0};
+        ext_00667490(self, discarded, eraseContainer, eraseNode);
+    }
+
+    ret[0] = first[0];
+    ret[1] = first[1];
+}
+} // namespace lift_00667C70
