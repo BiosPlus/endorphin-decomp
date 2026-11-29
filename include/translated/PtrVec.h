@@ -8,7 +8,7 @@
 // Recovered field layout for PtrVec:
 namespace lifted_layout {
 struct PtrVec_Fields {
-    // +0x4   uint32_t                 begin  (evidence: 0x0048B200, 0x004A6E20, 0x0060B3A0)
-    // +0x8   uint32_t                 end  (evidence: 0x0048B200, 0x004A6E20, 0x0060B3A0)
+    // +0x4   uint32_t                 begin  (evidence: 0x0048B200, 0x004A6E20, 0x0060B3A0, 0x0060B460)
+    // +0x8   uint32_t                 end  (evidence: 0x0048B200, 0x004A6E20, 0x0060B3A0, 0x0060B460)
 };
 } // namespace lifted_layout

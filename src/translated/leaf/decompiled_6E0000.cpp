@@ -24,6 +24,7 @@ void* fn_006E7390(void* self, uint32_t arg1) {
 #include <cstdlib>
 #include <cmath>
 #include <cstddef>
+#include <cstdio>
 
 // [0x006E67C0]
 namespace lift_006E67C0 {
@@ -3173,3 +3174,34 @@ extern void __fastcall sub_006EA190(void* self)
     ext_006DC2C0(self);
 }
 } // namespace lift_006EA190
+
+// [0x006E5150] sub_006E5150 (224 bytes)
+namespace lift_006E5150 {
+// @name sub_006E5150
+// @summary Auto-lifted identical-shape clone of 0x006C4BB0 (clampInt64PairBounds).
+namespace lift_006C4BB0 {
+extern bool __stdcall ext_006E5590(int64_t* a, int64_t* b);
+
+// @name clampInt64PairBounds
+// @summary If ext_006C4C90 accepts the bounds {INT64_MAX, 0x8000000000000001}, clamp *p down to the upper bound and *q up to the lower bound (signed 64-bit); otherwise leave both untouched.
+void __stdcall fn_006E5150(int64_t* p, int64_t* q) {
+    // Stack-resident bounds, passed by address to the helper (which may read or rewrite them).
+    int64_t hi = static_cast<int64_t>(0x7FFFFFFFFFFFFFFFULL);
+    int64_t lo = static_cast<int64_t>(0x8000000000000001ULL);
+
+    if (!ext_006E5590(&hi, &lo)) {
+        return;
+    }
+
+    // *p = min(*p, hi)  (signed 64-bit)
+    if (*p > hi) {
+        *p = hi;
+    }
+
+    // *q = max(*q, lo)  (signed 64-bit)
+    if (*q < lo) {
+        *q = lo;
+    }
+}
+} // namespace lift_006C4BB0
+} // namespace lift_006E5150

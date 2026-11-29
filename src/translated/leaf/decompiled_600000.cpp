@@ -7233,3 +7233,71 @@ void fn_0060B3A0(void* ctx, void* range) {
     }
 }
 } // namespace lift_0060B3A0
+
+// [0x0060B460] sub_0060B460 (225 bytes)
+namespace lift_0060B460 {
+// @name sub_0060B460
+// @summary Auto-lifted identical-shape clone of 0x004A6E20 (dispatchPtrVecDynamicCast).
+namespace lift_004A6E20 {
+// Known callee 0x0048B200: sub_0048B200 (Auto-lifted identical-shape clone of 0x0060B3A0 (PtrVec::dispatchDynamicCast).)
+extern void ext_0060B3A0(void* self, uint32_t addr);
+// Callee 0x005A6300: sub_005A6300 (119B, not lifted). Called with this=self and a pointer to the matched result.
+extern void ext_005A6300(void* self, uint32_t* matched);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern uint32_t ext_006A6E9E(uint32_t obj, int32_t vfDelta, uint32_t srcType, uint32_t dstType, int32_t isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo; only the CRT iterator-debug guards reference it, which are dropped.
+extern int mem_00925134;
+
+namespace {
+
+// Type descriptors used by the dynamic_cast sites (.data addresses in endorphin.exe).
+constexpr uint32_t kSrcTypeInfo = 0x00A2E2BC;
+constexpr uint32_t kDstTypeInfo = 0xA2FC0C;
+
+inline void* addrToPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// dynamic_cast-style probe: returns non-zero if obj is castable to the target type.
+inline uint32_t dynCastToTarget(uint32_t obj) {
+    return ext_006A6E9E(obj, 0, kSrcTypeInfo, kDstTypeInfo, 0);
+}
+
+}  // namespace
+
+// @name dispatchPtrVecDynamicCast
+// @summary Walks a PtrVec of object pointers; for each object tries a dynamic cast to the target type (including the 0x94 parent chain) and dispatches the matched result, else falls back to the 0x7C sub-object.
+// @field PtrVec +0x04 uint32_t begin
+// @field PtrVec +0x08 uint32_t end
+// @field Unknown +0x94 uint32_t field_0x94
+void fn_0060B460(void* self, void* vec) {
+    (void)&mem_00925134;  // Referenced only by the dropped CRT guards; keeps the data link recorded.
+    uint32_t it = lift_field<uint32_t>(vec, 0x04);
+    while (it != lift_field<uint32_t>(vec, 0x08)) {
+        const uint32_t elem = lift_field<uint32_t>(addrToPtr(it), 0);
+
+        uint32_t matched = dynCastToTarget(elem);
+        if (matched == 0) {
+            // Walk the 0x94 link chain until a cast succeeds or the chain ends.
+            uint32_t link = elem;
+            while (link != 0) {
+                link = lift_field<uint32_t>(addrToPtr(link), 0x94);
+                matched = dynCastToTarget(link);
+                if (matched != 0) {
+                    break;
+                }
+            }
+        }
+
+        if (matched != 0) {
+            ext_005A6300(self, &matched);
+        } else {
+            // No match: forward the sub-object at element + 0x7C.
+            ext_0060B3A0(self, elem + 0x7C);
+        }
+
+        it += 4;
+    }
+}
+} // namespace lift_004A6E20
+} // namespace lift_0060B460

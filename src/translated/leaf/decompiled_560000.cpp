@@ -2213,3 +2213,77 @@ void* fn_0056F150(void* self, const std::string& key, const void* range) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(r.node + 0x28));
 }
 } // namespace lift_0056F150
+
+// [0x0056AE60] sub_0056AE60 (248 bytes)
+namespace lift_0056AE60 {
+// @name sub_0056AE60
+// @summary Auto-lifted identical-shape clone of 0x0056AD60 (constructAndAppendRange_0056AD60).
+namespace lift_0056AD60 {
+// Known callee 0x0056A000: sub_0056A000 (178B). Thiscall-style: this = freshly allocated element storage, one stack arg = source element value; returns the constructed element in eax.
+extern uint32_t ext_0056A0C0(void* self, uint32_t elem);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, used as operator new(size)).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern int mem_00925134;
+
+// @name constructAndAppendRange_0056AD60
+// @summary For each 4-byte source value in [first,last), allocates a 0xA4-byte object, constructs it from the value, and appends the pointer to the vector-like object: fast path stores at end when spare capacity exists, otherwise calls the insert helper ext_0059A140. Writes the vector pointer to *ret_out.
+// @field Unknown +0x04 uint32_t vec_begin
+// @field Unknown +0x08 uint32_t vec_end
+// @field Unknown +0x0C uint32_t vec_cap_end
+void fn_0056AE60(void* ret_out, void* unused_a2, uint32_t first, void* unused_a4, uint32_t last, void* vec) {
+    (void)unused_a2;
+    (void)unused_a4;
+
+    const uint32_t self = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+
+    if (first != last) {
+        uint32_t cur = first;
+        do {
+            const uint32_t elem = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), 0);
+
+            uint32_t obj = 0;
+            void* mem = ext_006A5C62(0x20C);
+            if (mem != nullptr) {
+                obj = ext_0056A0C0(mem, elem);
+            }
+
+            uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+            uint32_t size = 0;
+            if (begin != 0) {
+                size = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x08) - begin) >> 2);
+            }
+
+            bool appended = false;
+            if (begin != 0) {
+                const uint32_t capacity = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x0C) - begin) >> 2);
+                if (size < capacity) {
+                    // Spare capacity: store the element at end, then bump end by one slot.
+                    const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+                    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(end)), 0) = obj;
+                    lift_field<uint32_t>(vec, 0x08) = end + 4;
+                    appended = true;
+                }
+            }
+
+            if (!appended) {
+                // Slow path: begin must not be above end.
+                const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+                if (begin > end) {
+                    (void)&mem_00925134; // _invalid_parameter_noinfo
+                }
+
+                uint32_t value_slot = obj;
+                uint32_t out_pair[2] = {0, 0};
+                ext_0059A140(vec, out_pair, self, end, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value_slot)));
+            }
+
+            cur += 4;
+        } while (cur != last);
+    }
+
+    lift_field<uint32_t>(ret_out, 0x00) = self;
+}
+} // namespace lift_0056AD60
+} // namespace lift_0056AE60

@@ -8,8 +8,8 @@
 // Recovered field layout for CircularNode:
 namespace lifted_layout {
 struct CircularNode_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x004C4500, 0x005A09D0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004C4500, 0x005A09D0, 0x005A0AC0)
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004C4500)
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x004C4500, 0x005A09D0)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x004C4500, 0x005A09D0, 0x005A0AC0)
 };
 } // namespace lifted_layout

@@ -4666,3 +4666,79 @@ void* fn_00679DB0()
     return mem_00B59F0C;
 }
 } // namespace lift_00679DB0
+
+// [0x006752D0] sub_006752D0 (253 bytes)
+namespace lift_006752D0 {
+// @name sub_006752D0
+// @summary Auto-lifted identical-shape clone of 0x004BC4B0 (Container::findOrInsertString).
+namespace lift_004BC4B0 {
+// Known callee 0x004BA340: lowerBoundStringPtr_004BA340 (std::lower_bound-style binary search over a DWORD array using the indirect comparator; returns first element not less than value.)
+// The original pushes five stack arguments (first, last, value, value copy, 0).
+extern DWORD* ext_004BA340(DWORD* first, DWORD* last, DWORD value, DWORD value_copy, DWORD zero);
+// Known callee 0x004B74E0: InitOnceGlobalString_004B74E0 (One-time guarded initializer for the global object at 0x00AE161C; registers its teardown via ext_006A6C87 and returns the global's address.)
+extern void* ext_00674770(DWORD value);
+// Known callee 0x004142E0: sub_004142E0 (302B) — thiscall, ecx = exception object, one stack arg.
+extern void ext_004142E0(void* self, void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* info);
+// Known callee 0x0059A140: sub_0059A140 — thiscall, ecx = self, stack args (out, owner, pos, tmp).
+extern void ext_0059A140(void* self, void* out, void* owner, DWORD pos, void* tmp);
+extern int mem_008B42C8;
+extern int mem_00924FC4;
+extern int mem_009D1278;
+// MSVCR80!_invalid_parameter_noinfo IAT slot; original calls it on failed asserts (replaced by std::abort below).
+extern int mem_00925134;
+
+namespace {
+
+// MSVCP80 operator==(const std::string&, const std::string&) IAT slot at mem_00924FC4.
+using StrEqFn = bool (*)(const void*, const void*);
+
+inline DWORD* as_ptr(DWORD v) {
+    return reinterpret_cast<DWORD*>(static_cast<uintptr_t>(v));
+}
+
+} // namespace
+
+// @name Container::findOrInsertString
+// @class Container
+// @summary Binary-searches the sorted DWORD string-pointer array for value; throws if already present, otherwise inserts value via sub_0059A140.
+// @field Container +0x04 DWORD begin
+// @field Container +0x08 DWORD end
+DWORD fn_006752D0(void* self, DWORD value) {
+    // Original asserts begin <= end (MSVCR80 _invalid_parameter_noinfo otherwise).
+    DWORD begin = lift_field<DWORD>(self, 0x4);
+    DWORD end = lift_field<DWORD>(self, 0x8);
+    (void)&mem_00925134;
+    if (begin > end) {
+        std::abort();
+    }
+
+    DWORD it = reinterpret_cast<uintptr_t>(
+        ext_004BA340(as_ptr(begin), as_ptr(end), value, value, 0));
+
+    if (it != end) {
+        // Original asserts it < end before dereferencing.
+        if (!(it < lift_field<DWORD>(self, 0x8))) {
+            std::abort();
+        }
+
+        DWORD elem = *as_ptr(it);
+        StrEqFn str_eq = *reinterpret_cast<StrEqFn*>(&mem_00924FC4);
+        if (str_eq(as_ptr(elem), as_ptr(value))) {
+            // Duplicate: construct exception object and throw.
+            void* global = ext_00674770(value);
+            alignas(8) unsigned char exc[16] = {};
+            ext_004142E0(exc, global);
+            ext_006A6DD2(exc, &mem_009D1278);
+            std::abort(); // not reached: exception thrown above
+        }
+    }
+
+    DWORD out_local = 0;
+    DWORD tmp = value;
+    ext_0059A140(self, &out_local, self, it, &tmp);
+    return value;
+}
+} // namespace lift_004BC4B0
+} // namespace lift_006752D0
