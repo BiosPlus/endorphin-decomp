@@ -1948,3 +1948,32 @@ void fn_005DC480(void* self) {
     fn(target, value);
 }
 } // namespace lift_005DC480
+
+// [0x005DFC70]
+namespace lift_005DFC70 {
+extern void ext_005DF720(void* slot1, void* slot2, void* slot3, void* end);
+extern void ext_005DF840(void* out, void* a, void* b, void* c, void* d);
+extern void ext_006A5C5C(void* p);
+
+// @name Container::destroyAll
+// @class Container
+// @summary Tears down a node-based container: erases all elements, frees the sentinel and head nodes, and clears the pointer.
+// @field Container +0x00 void* head
+// @field Container +0x04 void* sentinel
+// @field Container +0x08 uint32_t field_0x08
+extern void fn_005DFC70(void** self) {
+    char* node = (char*)*self;
+    if (!node) return;
+    void* tmp[2];
+    void* sentinel = *(void**)(node + 4);
+    void* first = *(void**)sentinel;
+    ext_005DF720(node, first, node, sentinel);
+    sentinel = *(void**)(node + 4);
+    first = *(void**)sentinel;
+    ext_005DF840(tmp, node, first, node, sentinel);
+    ext_006A5C5C(*(void**)(node + 4));
+    *(uint32_t*)(node + 4) = 0;
+    *(uint32_t*)(node + 8) = 0;
+    ext_006A5C5C(node);
+}
+} // namespace lift_005DFC70
