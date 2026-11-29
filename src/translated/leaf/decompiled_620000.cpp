@@ -5440,3 +5440,78 @@ void fn_0062DB20(void* name, uint8_t flag) {
     strDtor(name);
 }
 } // namespace lift_0062DB20
+
+// [0x0062DC20] sub_0062DC20 (244 bytes)
+namespace lift_0062DC20 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// cdecl: void* fn(void* out_str, uint8_t flag)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+// cdecl: void* fn(void* dst)
+extern void* ext_0060E820(void* dst);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+// cdecl: void* fn(void)
+extern void* ext_00610480(void);
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow
+// thiscall: bool fn(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, uint8_t throwOnDuplicate);
+// Known callee 0x0043A910: sub_0043A910 (245B). thiscall: self in ecx, three stack args.
+extern void ext_0043A910(void* self, void* strC, void* strA, uint8_t flag);
+// 0x006798D0 (91B): cdecl, (void* a, void* b) -> void*, result passed as thiscall self to ext_006790C0
+extern void* ext_006798D0(void* a, void* b);
+// 0x006790C0 (122B): thiscall, self in ecx
+extern void ext_006790C0(void* self);
+
+// MSVC CRT std::string slots (IAT). Called through the slot value, per the win32-import convention.
+extern void* mem_00924FEC; // basic_string::empty  (thiscall, returns bool)
+extern void* mem_00924FDC; // basic_string::operator=(const string&)  (thiscall)
+extern void* mem_00924FF4; // basic_string::~basic_string  (thiscall)
+
+namespace {
+using FnEmpty  = bool (*)(void* self);
+using FnAssign = void* (*)(void* self, const void* src);
+using FnDtor   = void (*)(void* self);
+}
+
+// @name insertDefaultedNameAndTypeEntry_0062DC20
+// @summary Builds a default name via ext_0066AD10 (used when the by-value name is empty), optionally formats a type name into a temporary and combines it, then inserts the name into the static object's sorted vector at +0x04 (throw-on-duplicate with value 0x0062D390) and into the +0x14 registry via ext_0043A910.
+// @field StaticObject_610480 +0x04 Container insertContainer
+// @field StaticObject_610480 +0x14 unsigned char field_0x14
+void fn_0062DC20() {
+    // Frame layout (asm stack offsets, from the function's locals base):
+    //   strA  = +0x00 (28-byte MSVC std::string, filled by ext_0066AD10)
+    //   strB  = +0x1C (28-byte std::string, temporary for ext_0060E820)
+    //   strC  = +0x48 (28-byte std::string; the asm reads it from the caller's stack region)
+    //   +0x64 = byte flag read below; then overwritten with the DWORD 0x0062D390 (valueRef)
+    // The SEH state writes in the asm only serve exception unwinding and are not modeled.
+    alignas(8) unsigned char frame[0x68] = {};
+    unsigned char* const strA = frame + 0x00;
+    unsigned char* const strB = frame + 0x1C;
+    unsigned char* const strC = frame + 0x48;
+
+    // 0xA98A1C is pushed as a 32-bit immediate; the uint8_t parameter receives its low byte.
+    ext_0066AD10(strA, static_cast<uint8_t>(0xA98A1Cu));
+
+    const bool strCEmpty = (*reinterpret_cast<FnEmpty*>(&mem_00924FEC))(strC);
+    if (strCEmpty) {
+        (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(strC, strA);
+    }
+
+    if (*(frame + 0x64) != 0) {
+        void* const typeName = ext_0060E820(strB);
+        void* const wrapped = ext_006798D0(typeName, strA);
+        ext_006790C0(wrapped);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(strB);
+    }
+
+    void* const obj = ext_00610480();
+    *reinterpret_cast<uint32_t*>(frame + 0x64) = 0x0062D390u; // valueRef DWORD
+
+    ext_0062D010(static_cast<unsigned char*>(obj) + 0x04, strC,
+                 reinterpret_cast<const uint32_t*>(frame + 0x64), 1);
+    ext_0043A910(static_cast<unsigned char*>(obj) + 0x14, strC, strA, 1);
+
+    (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(strA);
+    (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(strC);
+}
+} // namespace lift_0062DC20
