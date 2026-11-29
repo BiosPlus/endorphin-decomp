@@ -2216,3 +2216,37 @@ void fn_00532DD0(void* self, void* arg) {
     (void)&ext_0052F920;
 }
 } // namespace lift_00532DD0
+
+// [0x00531B70]
+namespace lift_00531B70 {
+// @name AddNamedEntry_00531B70
+// @class Owner
+// @summary Gets name string from arg via vtable+0x1c, copies it and passes it to sub-object at (this+0x10)+0x9c+0x10c.
+// @field Owner +0x10 void* field_0x10
+
+struct MsvcString { char raw[0x1c]; };
+
+extern void* mem_00924FE0;
+extern void ext_005A6650(void* self);
+extern void ext_006A6D5C();
+extern void ext_005319E0(void* self, MsvcString s);
+
+typedef void* (__thiscall *StrCopyCtor)(void* self, const void* src);
+typedef void* (__thiscall *GetNameFn)(void* self, void* arg);
+
+void __thiscall sub_00531B70(void* self, void* arg) {
+    char* base = *(char**)((char*)self + 0x10) + 0x9c;
+    if (arg == nullptr) return;
+    void** vtbl = *(void***)arg;
+    void* name = ((GetNameFn)vtbl[0x1c / 4])(arg, arg);
+    MsvcString tmp;
+    ((StrCopyCtor)mem_00924FE0)(&tmp, name);
+    try {
+        ext_005319E0(base + 0x10c, tmp);
+    } catch (...) {
+        ext_005A6650(base);
+        ext_006A6D5C();
+        throw;
+    }
+}
+} // namespace lift_00531B70

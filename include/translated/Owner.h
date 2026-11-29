@@ -13,7 +13,8 @@ struct Owner_Fields {
     // +0x0   void*                    vtable  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    subobject  (evidence: 0x0058A9E0)
     // +0x8   void*                    field_0x08  (evidence: 0x007DD040)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00531B70) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007DD040)
     // +0x20  void*                    field_0x20  (evidence: 0x007CAF70)
     // +0x24  void*                    elemVector  (evidence: 0x0047BCE0)
