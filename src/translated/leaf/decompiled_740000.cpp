@@ -897,3 +897,23 @@ __stdcall void* fn_0074F9F0(void* unused_arg) {
 }
 } // namespace lift_0074B950
 } // namespace lift_0074F9F0
+
+// [0x00743480] sub_00743480 (288 bytes)
+namespace lift_00743480 {
+// @name fn_00743480
+// @summary Compares the string argument against four constant strings (0xaadfe0, 0xaae0d4, 0xaadfd4, 0xaadfcc) in order and returns 1, 2, 3 for the first three matches; the fourth yields 4 on match, else 0.
+// (Function has no member context and accesses no struct fields; only the argument string and constant data are read.)
+int fn_00743480(const char* arg) {
+    // Data tables at fixed image addresses; read as NUL-terminated strings.
+    static const char* const kStr1 = reinterpret_cast<const char*>(uintptr_t{0xaadfe0});
+    static const char* const kStr2 = reinterpret_cast<const char*>(uintptr_t{0xaae0d4});
+    static const char* const kStr3 = reinterpret_cast<const char*>(uintptr_t{0xaadfd4});
+    static const char* const kStr4 = reinterpret_cast<const char*>(uintptr_t{0xaadfcc});
+
+    if (std::strcmp(arg, kStr1) == 0) return 1;
+    if (std::strcmp(arg, kStr2) == 0) return 2;
+    if (std::strcmp(arg, kStr3) == 0) return 3;
+    if (std::strcmp(arg, kStr4) == 0) return 4;
+    return 0;
+}
+} // namespace lift_00743480
