@@ -3101,3 +3101,35 @@ void* fn_00610730(void* out, DWORD arg) {
 }
 } // namespace lift_006105E0
 } // namespace lift_00610730
+
+// [0x00610400] sub_00610400 (118 bytes)
+namespace lift_00610400 {
+// @name sub_00610400
+// @summary Auto-lifted identical-shape clone of 0x00589CC0 (LookupAndInvokeWithStringKey_00589CC0).
+namespace lift_00589CC0 {
+// Known callee 0x00589190: LookupAndInvokeOrThrow (Looks up a key in the guarded static registry; invokes the found entry's callback, else optionally throws a StringExceptionWithMember built from the key.)
+extern void* ext_0060FF90(void* key, void* arg2, uint8_t flag);
+
+// MSVCP80 IAT slots: std::string copy-constructor and destructor (thiscall).
+extern void (__thiscall* mem_00924FE0)(void* self, const void* src);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+// @name LookupAndInvokeWithStringKey_00589CC0
+// @summary Copies the std::string at self+0x04 into a temporary, looks it up via ext_00589190, invokes the entry's vtable slot 21 with self, destroys the temporary, and returns the entry.
+// @field field_0x04 +0x04 std::string key
+void* fn_00610400(void* self) {
+    unsigned char key_str[0x1c];
+    mem_00924FE0(key_str, static_cast<unsigned char*>(self) + 0x04);
+
+    void* entry = ext_0060FF90(key_str, nullptr, 1);
+
+    unsigned char* vtbl = *reinterpret_cast<unsigned char**>(entry);
+    using VirtualFn = void(__thiscall*)(void* self, void* arg);
+    auto fn = *reinterpret_cast<VirtualFn*>(vtbl + 0x54);
+    fn(entry, self);
+
+    mem_00924FF4(key_str);
+    return entry;
+}
+} // namespace lift_00589CC0
+} // namespace lift_00610400

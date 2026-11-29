@@ -13,7 +13,7 @@ struct field_0x04_Fields {
     // +0x4   std::string              field_0x04  (evidence: 0x00433320) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00639730, 0x00695740) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t flags (dword read from inner->+0x4)  (evidence: 0x00810350) // CONFLICT: multiple definitions at +0x4
-    // +0x4   std::string              key  (evidence: 0x00589CC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              key  (evidence: 0x00589CC0, 0x00610400) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (pointer-sized value loaded when the check passes)  (evidence: 0x0086CCC0, 0x0086EFD0) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
