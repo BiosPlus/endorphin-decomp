@@ -4505,3 +4505,19 @@ void fn_00672D60(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
 }
 } // namespace lift_005192B0
 } // namespace lift_00672D60
+
+// [0x0067CD10] sub_0067CD10 (29 bytes)
+namespace lift_0067CD10 {
+// Known callee 0x0067C8C0: Vec3::assignMulMat3 (Multiplies this vector by a 3x3 matrix via Vec3::mulMat3 and copies the 3-float result back into self.)
+void ext_0067C8C0(void* self, const float* mat);
+// Unnamed callee 0x0067C8F0 (74B); receives this and one stack DWORD.
+void ext_0067C8F0(void* self, uint32_t arg);
+
+// @name Vec3::assignMulMat3Then_0067C8F0
+// @class Vec3
+// @summary Applies Vec3::assignMulMat3 with the first stack argument, then forwards the second stack DWORD to ext_0067C8F0 on the same object.
+void fn_0067CD10(void* self, const float* mat, uint32_t arg2) {
+    ext_0067C8C0(self, mat);
+    ext_0067C8F0(self, arg2);
+}
+} // namespace lift_0067CD10
