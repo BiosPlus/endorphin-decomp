@@ -4840,3 +4840,39 @@ void* fn_0048CA80(char* begin, char* end, char* dst) {
     return dst - count * 0x68;
 }
 } // namespace lift_0048CA80
+
+// [0x0048CAE0] sub_0048CAE0 (155 bytes)
+namespace lift_0048CAE0 {
+// Known callee 0x0048C960: Unknown::releaseFieldAndResetSubObject (If field +0x34 is non-null, pass it to MFC80 ord_764; then zero +0x34/+0x38/+0x3C and run the string destructor on the sub-object at +0x04.)
+extern void ext_0048C960(void* self, void* elem);
+// Known callee 0x0051CD30: sub_0051CD30 (164B) — copy-constructs the sub-object at this (ecx) from the source sub-object.
+extern void ext_0051CD30(void* self, void* src_sub);
+
+// @name Unknown::copyConstructRange
+// @class Unknown
+// @summary Copy-constructs 0x68-byte elements from [src, src_end) into dst, advancing both; on exception destroys the already-constructed elements and rethrows. Returns the one-past-last dst cursor.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04 (sub-object, copy-constructed via ext_0051CD30)
+uint8_t* fn_0048CAE0(uint8_t* src, uint8_t* src_end, uint8_t* dst, void* ctx) {
+    uint8_t* const dst_begin = dst;
+    uint8_t* cursor = dst;
+
+    try {
+        while (src != src_end) {
+            if (cursor != nullptr) {
+                *reinterpret_cast<uint32_t*>(cursor) = *reinterpret_cast<uint32_t*>(src);
+                ext_0051CD30(cursor + 0x04, src + 0x04);
+            }
+            src += 0x68;
+            cursor += 0x68;
+        }
+    } catch (...) {
+        for (uint8_t* p = dst_begin; p != cursor; p += 0x68) {
+            ext_0048C960(ctx, p);
+        }
+        throw;
+    }
+
+    return cursor;
+}
+} // namespace lift_0048CAE0
