@@ -3344,3 +3344,139 @@ void* fn_00674F40(void* vec, void* a2, void* a3, void* a4, void* a5) {
 }
 } // namespace lift_0050AFA0
 } // namespace lift_00674F40
+
+// [0x00673F40] sub_00673F40 (518 bytes)
+namespace lift_00673F40 {
+// Known callee 0x00478210: StringMapTree::insertAtHint_00478210 (thiscall; out, insertLeft, parent, key; returns out)
+extern void* ext_00478210(void* self, void* out, int insertLeft, void* parent, const void* key);
+// Known callee 0x00478910: StringMapTree::insertUnique_00478910 (thiscall; tmp pair, key; returns pointer to {iterator, bool}-shaped pair)
+extern void* ext_00478910(void* self, void* tmp, const void* key);
+// Known callee 0x0059E220: TreeConstIterator::decrement (thiscall; self = iterator)
+extern void ext_0059E220(void* self);
+// Known callee 0x00414510: StringMapTree key-less comparator forwarder (thiscall; returns bool in al)
+extern uint8_t ext_00414510(void* self, const void* lhs, const void* rhs);
+// Callee 0x00666980: iterator end-comparison helper (thiscall on &iter.node; one stack arg = end pair)
+extern uint8_t ext_00666980(void* self, const void* end);
+// Known callee 0x00673C20: iterator advance (thiscall; self = iterator)
+extern void ext_00673C20(void* self);
+
+// Import slots (read through the IAT slot value; see liftwork-win32-imports-use-iat-slots)
+extern void* mem_00925134; // MSVCR80 _invalid_parameter_noinfo
+extern void* mem_00924EF4; // MSVCP80 std::operator<(const basic_string<char>&, const basic_string<char>&), cdecl
+
+using InvalidParamFn = void(__cdecl*)();
+using StringLessFn = bool(__cdecl*)(const void*, const void*);
+
+struct TreeIterator {
+    void* tree;
+    void* node;
+};
+
+struct TreeEnd {
+    void* self;
+    void* head;
+};
+
+static inline void invalid_parameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+static inline bool string_less(const void* lhs, const void* rhs) {
+    return (*reinterpret_cast<StringLessFn*>(&mem_00924EF4))(lhs, rhs);
+}
+
+// Address of a node's std::string key.
+static inline void* node_key(void* node) {
+    return static_cast<uint8_t*>(node) + 0x0C;
+}
+
+// Unique-key insert: copies the {iterator, bool} pair produced by insertUnique into out.
+static void* insert_unique(void* self, void* out, const void* key) {
+    TreeIterator tmp{nullptr, nullptr};
+    auto* res = static_cast<TreeIterator*>(ext_00478910(self, &tmp, key));
+    auto* dst = static_cast<TreeIterator*>(out);
+    dst->tree = res->tree;
+    dst->node = res->node;
+    return out;
+}
+
+// @name StringMapTree::insertWithHint
+// @class StringMapTree
+// @summary Inserts key into the string-keyed tree using a const_iterator hint (tree, node); falls back to unique insert when the hint is not valid. Writes {iterator, bool} to out and returns out.
+// @field StringMapTree +0x04 void* sentinel
+// @field StringMapTree +0x08 uint32_t size
+// @field TreeNode +0x08 void* field_0x08
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x2D uint8_t field_0x2D
+void* fn_00673F40(void* self, void* out, void* hintTree, void* hintNode, const void* key) {
+    void* head = lift_field<void*>(self, 0x04);
+
+    // Empty tree: insert as the only node under the head.
+    if (lift_field<uint32_t>(self, 0x08) == 0) {
+        ext_00478210(self, out, 1, head, key);
+        return out;
+    }
+
+    if (hintTree != nullptr && hintTree != self) {
+        invalid_parameter();
+    }
+
+    void* leftmost = lift_field<void*>(head, 0x00);
+    if (hintNode == leftmost) {
+        if (string_less(key, node_key(hintNode))) {
+            ext_00478210(self, out, 1, hintNode, key);
+            return out;
+        }
+        return insert_unique(self, out, key);
+    }
+
+    if (hintNode == head) {
+        void* rightmost = lift_field<void*>(head, 0x08);
+        if (string_less(node_key(rightmost), key)) {
+            ext_00478210(self, out, 0, rightmost, key);
+            return out;
+        }
+        return insert_unique(self, out, key);
+    }
+
+    // Hint is interior: check the predecessor first when key < hint.key.
+    if (string_less(key, node_key(hintNode))) {
+        TreeIterator it{hintTree, hintNode};
+        ext_0059E220(&it);
+        void* prev = it.node;
+        if (ext_00414510(self, node_key(prev), key)) {
+            uint8_t prevRightNil = lift_field<uint8_t>(lift_field<void*>(prev, 0x08), 0x2D);
+            if (prevRightNil == 0) {
+                ext_00478210(self, out, 1, hintNode, key);
+            } else {
+                ext_00478210(self, out, 0, prev, key);
+            }
+            return out;
+        }
+    }
+
+    // Check the successor side: hint.key < key, then the successor must be past key.
+    if (!string_less(node_key(hintNode), key)) {
+        return insert_unique(self, out, key);
+    }
+
+    TreeIterator it{hintTree, hintNode};
+    ext_00673C20(&it);
+    TreeEnd end{self, head};
+    if (!ext_00666980(&it.node, &end)) {
+        void* succ = it.node;
+        if (!ext_00414510(self, node_key(succ), key)) {
+            return insert_unique(self, out, key);
+        }
+    }
+
+    void* succ = it.node;
+    uint8_t hintRightNil = lift_field<uint8_t>(lift_field<void*>(hintNode, 0x08), 0x2D);
+    if (hintRightNil == 0) {
+        ext_00478210(self, out, 1, succ, key);
+    } else {
+        ext_00478210(self, out, 0, hintNode, key);
+    }
+    return out;
+}
+} // namespace lift_00673F40
