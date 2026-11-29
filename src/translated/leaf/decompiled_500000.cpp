@@ -5808,3 +5808,45 @@ void fn_0050F3A0(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_0050F3A0
+
+// [0x0050F420] sub_0050F420 (114 bytes)
+namespace lift_0050F420 {
+// Known callee 0x0050E930: sub_0050E930 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+void* __cdecl ext_0050E930(void);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+// .idata IAT slots: MSVCP80 std::basic_string ctor(const char*) and dtor.
+extern const char mem_00924FE4[];  // MSVCP80!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+extern const char mem_00924FF4[];  // MSVCP80!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+
+namespace lift_0050F420 {
+// @name Unknown::insertCStringUniqueThrow_0050F420
+// @class Unknown
+// @summary Builds a std::string from a C string, inserts it into the sorted vector at this->field_0x00 (unique, throwing on duplicate via ext_00475960), then destroys the temporary string.
+// @field Unknown +0x00 void* field_0x00
+
+using StringCtorFn = void (*)(void* self, const char* s);
+using StringDtorFn = void (*)(void* self);
+
+void __thiscall fn_0050F420(void* self, const char* a1) {
+    // call sub_0050E930 (result kept in a local slot, passed by address as a2)
+    void* slot = ext_0050E930();
+
+    // std::string temp(a1) via the IAT-bound MSVCP80 constructor (28-byte object)
+    alignas(4) unsigned char str[28];
+    auto ctor = reinterpret_cast<StringCtorFn>(
+        static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(mem_00924FE4)));
+    ctor(str, a1);
+
+    // ext_00475960(this->field_0x00, &str, &slot, true)
+    void* vec = lift_field<void*>(self, 0x0);
+    (void)ext_00475960(vec, str, &slot, true);
+
+    // ~std::string via the IAT-bound MSVCP80 destructor
+    auto dtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(mem_00924FF4)));
+    dtor(str);
+}
+} // namespace lift_0050F420
+} // namespace lift_0050F420
