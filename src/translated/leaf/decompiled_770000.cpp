@@ -1711,3 +1711,264 @@ extern void __fastcall fn_0077EB80(void* self, void* /*edx*/, void* container)
     }
 }
 } // namespace lift_0077EB80
+
+// [0x007752E0] sub_007752E0 (1712 bytes)
+namespace lift_007752E0 {
+// @name sub_007752E0
+// @summary Auto-lifted identical-shape clone of 0x00755D70 (Unknown::resolveChildLabels_00755D70).
+namespace lift_00755D70 {
+// Callee prototypes (signatures inferred from the call sites in the original code).
+void ext_006A5C5C(void* p);                                  // IAT thunk -> MFC80 ord_764 (free-like, cdecl)
+uint8_t ext_006B9950(void* self);                            // returns bool (uint8)
+void ext_006B9D70(void* self);                               // destructor thunk -> sub_006B9970
+void* ext_006B9D80(void* self, const char* s);               // String: assign C string, returns this
+void* ext_006B9DA0(void* self, int32_t value);               // init + assign int, returns this
+int32_t ext_006BA2F0(void* self, int32_t c);                 // last index of char c, or -1
+int32_t ext_006BA660(void* self, const char* other);         // String compare (0 == equal)
+void ext_006BA800(void* self, void* dst, int32_t start);     // substring into dst from start
+const char* ext_006BADB0(void* self);                        // this-adjustor thunk -> sub_006E6340 (name string)
+void* ext_006BC370(void* self, int32_t arg);                 // member forwarder -> subobject
+int32_t ext_006BC7B0(void* self);                            // getter +0xDC
+int32_t ext_006BC960(void* self);                            // this-adjustor thunk -> 6E7460
+void ext_006BC970(void* self, void* out);                    // fills out-array (count @+0, data @+0x10)
+void* ext_006BCEE0(void* self, void* arg);                   // findFirstMatch in +0xD4 array
+int32_t ext_006C2860(void* self);                            // returns int from object
+int32_t ext_006E7460(void* self);                            // getter +0x0
+int32_t ext_006F9DA0(void* self);                            // getter +0x114
+int32_t ext_00715550(void* self);                            // getter +0xC
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);   // container init (capacity, elemSize)
+void ext_006D2160(void* self);                               // thunk -> 6D2250
+void ext_006D2250(void* self);                               // free data buffer @+0x10 and zero
+uint8_t ext_007254A0(void* self, int32_t arg);               // bool query
+void ext_007275F0(void* self, const char* name);              // add named string entry
+void ext_00727C80(void* self, int32_t value);                // set int entry
+void ext_007283B0(void* self);                               // conditional refresh
+void ext_00728410(void* self);
+void ext_007284D0(void* self);
+void ext_00725940(void* self);
+void ext_00728200(void* self, int32_t v0, int32_t v1, int32_t v2, int32_t v3); // 16-byte by-value arg
+void ext_007279A0(void* self, int32_t value);
+void ext_00724BF0(void* self, const char* name);
+void ext_0072F760(void* self, int32_t value);
+void ext_007785B0(void* self, int32_t value);
+
+// Read-only string literals / data referenced by address in the original code.
+extern const char mem_00AAD320[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD258[];
+extern const char mem_00AAD314[];
+extern const char mem_00AAD300[];
+extern const char mem_00AAD2F0[];
+extern const char mem_00AAD264[];
+extern const char mem_00AAD250[];
+extern const char mem_00AAA374[];
+extern const char mem_00AAA380[];
+extern const char mem_00AAD21C[];
+extern const char mem_00AAD214[];
+extern const char mem_00AAD2D0[];
+extern const char mem_00AAD2C8[];
+extern const char mem_00AA8CB0[];
+extern const char mem_00AAD2C0[];
+extern const char mem_00AAD2A8[];
+extern const char mem_00AAD29C[];
+extern const char mem_00AAD28C[];
+
+// Pointer to the subobject at self+0xAC, offset by +4 (the receiver used by most calls below).
+static inline void* subq(void* self) {
+    return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+// @name Unknown::resolveChildLabels_00755D70
+// @class Unknown
+// @summary Builds a label list from the child array of argA, matches a ':'-suffix literal to set the flag at config +0x1A8, pushes state into the subobject at +0xAC, and returns false if the initial query fails.
+// @field Unknown +0xAC void* subobjHolder
+// @field Unknown +0xB4 void* configPtr
+// Calling convention: ecx = self; stack args: argA (ebx), argB; returns bool in al.
+bool fn_007752E0(void* self, void* argA, int32_t argB) {
+    // Local label array (count @+0, data pointer @+0x10).
+    alignas(8) uint8_t arr[0x18] = {};
+    ext_006D2130(arr, 0x10, 4);
+    lift_field<uint8_t*>(arr, 0x14) = static_cast<uint8_t*>(arr) + 0x10;
+
+    if (!ext_007254A0(subq(self), 0)) {
+        ext_006D2160(arr);
+        return false;
+    }
+
+    ext_007275F0(subq(self), mem_00AAD320);
+    ext_00728410(subq(self));
+    ext_007275F0(subq(self), mem_00AACD0C);
+    ext_00727C80(subq(self), 0x65);
+    ext_007283B0(subq(self));
+
+    // Per-child scan: match ':'-suffixed label against mem_00AAD258.
+    uint8_t* cfg = lift_field<uint8_t*>(self, 0xB4);
+    lift_field<uint8_t>(cfg, 0x1a8) = 0;
+
+    int32_t count = lift_field<int32_t>(lift_field<uint8_t*>(argA, 4), 4);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* container = lift_field<uint8_t*>(argA, 4);
+        void** items = lift_field<void**>(container, 0x14);
+        const char* name = ext_006BADB0(items[i]);
+
+        alignas(8) uint8_t label[0x4c] = {};
+        alignas(8) uint8_t tail[0x4c] = {};
+        ext_006B9D80(label, name);
+        int32_t colon = ext_006BA2F0(label, ':');
+        ext_006BA800(label, tail, colon + 1);
+
+        if (ext_006BA660(tail, mem_00AAD258) == 0) {
+            lift_field<uint8_t>(cfg, 0x1a8) = 1;
+            ext_006B9D70(tail);
+            ext_006B9D70(label);
+            break;
+        }
+        ext_006B9D70(tail);
+        ext_006B9D70(label);
+    }
+
+    // Push the match flag into the subobject.
+    uint8_t flag = lift_field<uint8_t>(lift_field<uint8_t*>(self, 0xB4), 0x1a8);
+    ext_007275F0(subq(self), mem_00AAD314);
+    ext_00727C80(subq(self), flag);
+    ext_007283B0(subq(self));
+
+    // Secondary flag: config +0x158 set and config +0x15C object not ok.
+    int32_t secondary = 0;
+    {
+        uint8_t* cfg3 = lift_field<uint8_t*>(self, 0xB4);
+        if (lift_field<uint8_t>(cfg3, 0x158) != 0) {
+            secondary = ext_006B9950(cfg3 + 0x15c) ? 0 : 1;
+        }
+    }
+    ext_007275F0(subq(self), mem_00AAD300);
+    ext_00727C80(subq(self), secondary & 0xff);
+    ext_007283B0(subq(self));
+    ext_007275F0(subq(self), mem_00AAD2F0);
+    ext_00728410(subq(self));
+
+    // Temporary 0x4C object initialised with 100.
+    alignas(8) uint8_t tmp4c[0x4c];
+    ext_006B9DA0(tmp4c, 100);
+
+    ext_00724BF0(subq(self), mem_00AACD0C);
+    int32_t r2 = ext_006C2860(ext_006BC370(argA, 1));
+    ext_007275F0(subq(self), mem_00AAD264);
+    ext_00727C80(subq(self), r2);
+    ext_007283B0(subq(self));
+    ext_007275F0(subq(self), mem_00AAD250);
+    ext_00727C80(subq(self), 0);
+    ext_007283B0(subq(self));
+    int32_t r3 = ext_00715550(argA);
+    ext_007275F0(subq(self), mem_00AAA374);
+    ext_00727C80(subq(self), r3);
+    ext_007283B0(subq(self));
+    ext_007275F0(subq(self), mem_00AAA380);
+    ext_00727C80(subq(self), 0);
+    ext_007283B0(subq(self));
+    int32_t r4 = ext_00715550(argA);
+    ext_007275F0(subq(self), mem_00AAD21C);
+    ext_00727C80(subq(self), r4);
+    ext_007283B0(subq(self));
+    ext_007275F0(subq(self), mem_00AAD214);
+    ext_00727C80(subq(self), argB);
+    ext_007283B0(subq(self));
+    ext_007284D0(subq(self));
+    ext_007283B0(subq(self));
+    int32_t r5 = ext_006BC7B0(argA);
+    ext_007785B0(self, r5);
+    ext_007275F0(subq(self), mem_00AAD2D0);
+    ext_00728410(subq(self));
+    ext_007275F0(subq(self), mem_00AACD0C);
+    ext_00727C80(subq(self), 0x65);
+    ext_007283B0(subq(self));
+    int32_t r6 = ext_006BC960(argA);
+    ext_007275F0(subq(self), mem_00AAD2C8);
+    ext_007279A0(subq(self), r6);
+    ext_007283B0(subq(self));
+
+    ext_006BC970(argA, arr);
+
+    // Iterate the filled array: skip entries matching mem_00AA8CB0, process the rest.
+    int32_t n = lift_field<int32_t>(arr, 0);
+    for (int32_t i = 0; i < n; ++i) {
+        void** data = lift_field<void**>(arr, 0x10);
+        void* elem = data[i];
+        if (ext_006BA660(elem, mem_00AA8CB0) == 0) {
+            continue;
+        }
+        void* m = ext_006BCEE0(argA, elem);
+        if (m == nullptr) {
+            continue;
+        }
+        if (lift_field<uint8_t>(m, 0xE4) == 0) {
+            continue;
+        }
+
+        ext_007275F0(subq(self), mem_00AAD2C0);
+        int32_t r7 = ext_006E7460(m);
+        ext_007279A0(subq(self), r7);
+        ext_00728410(subq(self));
+
+        uint8_t* p98 = static_cast<uint8_t*>(m) + 0x98;
+        if (!ext_006B9950(p98)) {
+            int32_t r8 = ext_006E7460(p98);
+            ext_007275F0(subq(self), mem_00AAD2A8);
+            ext_007279A0(subq(self), r8);
+            ext_007283B0(subq(self));
+        }
+
+        {
+            // 16-byte by-value copy from m+0xE8.
+            uint8_t* src = static_cast<uint8_t*>(m) + 0xE8;
+            int32_t s0 = lift_field<int32_t>(src, 0);
+            int32_t s1 = lift_field<int32_t>(src, 4);
+            int32_t s2 = lift_field<int32_t>(src, 8);
+            int32_t s3 = lift_field<int32_t>(src, 12);
+            ext_007275F0(subq(self), mem_00AAD29C);
+            ext_00728200(subq(self), s0, s1, s2, s3);
+            ext_007283B0(subq(self));
+        }
+        {
+            // 16-byte by-value copy from m+0xF8.
+            uint8_t* src = static_cast<uint8_t*>(m) + 0xF8;
+            int32_t s0 = lift_field<int32_t>(src, 0);
+            int32_t s1 = lift_field<int32_t>(src, 4);
+            int32_t s2 = lift_field<int32_t>(src, 8);
+            int32_t s3 = lift_field<int32_t>(src, 12);
+            ext_007275F0(subq(self), mem_00AAD28C);
+            ext_00728200(subq(self), s0, s1, s2, s3);
+            ext_007283B0(subq(self));
+        }
+
+        if (ext_006F9DA0(m) != 0) {
+            int32_t r10 = ext_006F9DA0(m);
+            ext_0072F760(self, r10);
+        }
+        ext_007284D0(subq(self));
+        ext_007283B0(subq(self));
+    }
+
+    ext_007284D0(subq(self));
+    ext_007283B0(subq(self));
+    ext_007284D0(subq(self));
+    ext_007283B0(subq(self));
+    ext_00725940(subq(self));
+
+    // Release array elements (walk backwards), then reset the array.
+    int32_t cnt = lift_field<int32_t>(arr, 0);
+    void** data2 = lift_field<void**>(arr, 0x10);
+    while (cnt != 0) {
+        --cnt;
+        void* e = data2[cnt];
+        if (e != nullptr) {
+            ext_006B9D70(e);
+            ext_006A5C5C(e);
+        }
+    }
+    ext_006D2250(arr);
+    ext_006D2160(arr);
+    return true;
+}
+} // namespace lift_00755D70
+} // namespace lift_007752E0

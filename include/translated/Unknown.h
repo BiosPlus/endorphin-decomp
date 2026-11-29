@@ -1738,7 +1738,7 @@ struct Unknown_Fields {
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00)
     // +0xAE  uint8_t                  field_0xae  (evidence: 0x0074A300, 0x0074A670)
     // +0xB0  uint8_t field_0xb0 (sub-object; its address is passed to ext_006B9960 and ext_00755020)  (evidence: 0x006D6EF0) // CONFLICT: multiple definitions at +0xB0
@@ -1763,7 +1763,7 @@ struct Unknown_Fields {
     // +0xB2  uint8_t                  field_0xb2  (evidence: 0x006872E0, 0x0074A300, 0x0074A670)
     // +0xB3  uint8_t                  field_0xb3  (evidence: 0x006872E0)
     // +0xB4  uint32_t field_0xB4      (zeroed)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0xB4
-    // +0xB4  void*                    configPtr  (evidence: 0x00755D70) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  void*                    configPtr  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void* field_0xB4 (sub-object passed as self to ext_006D3530)  (evidence: 0x006F9A10) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  float                    field_0xB4  (evidence: 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  int32_t                  field_0xB4  (evidence: 0x00465290, 0x004652C0) // CONFLICT: multiple definitions at +0xB4

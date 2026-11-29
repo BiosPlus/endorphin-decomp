@@ -3799,3 +3799,22 @@ void sub_00527200(void* arg)
     ext_00526A80(&local, reinterpret_cast<const char*>(0x009532EC));
 }
 } // namespace lift_00527200
+
+// [0x00520740] sub_00520740 (58 bytes)
+namespace lift_00520740 {
+// @name sub_00520740
+// @summary Auto-lifted identical-shape clone of 0x00491890 (computeIndexedElementPtr).
+namespace lift_00491890 {
+extern void __cdecl ext_00520500(void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void ext_0065E350();
+
+// @name computeIndexedElementPtr
+// @summary Calls sub_004917B0 with the three args (plus ecx and a zeroed flag byte), then returns base + index * 0x7c.
+extern void* __fastcall fn_00520740(uint32_t ecx, void* /*edx*/, void* base, uint32_t index, uint32_t arg3) {
+    (void)&ext_0065E350;
+    uint32_t flag = ecx & 0xFFFFFF00u;
+    ext_00520500(base, index, arg3, ecx, arg3, flag);
+    return static_cast<uint8_t*>(base) + index * 0x168;
+}
+} // namespace lift_00491890
+} // namespace lift_00520740
