@@ -5346,3 +5346,30 @@ void fn_004734D0(void* self) {
 }
 } // namespace lift_00473390
 } // namespace lift_004734D0
+
+// [0x0047C0B0]
+namespace lift_0047C0B0 {
+extern void ext_0047AA50(uint32_t* first, uint32_t* last, int32_t depth, uint32_t comp);
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo (import slot)
+
+// @name DwordVector::sort
+// @class DwordVector
+// @summary Sorts the dword range [begin,end) of the vector at this+0x30 using introsort with iterator-validity checks.
+// @field DwordVector +0x34 uint32_t* begin
+// @field DwordVector +0x38 uint32_t* end
+void fn_0047C0B0(void* self)
+{
+    typedef void (*invalid_fn_t)(void);
+    invalid_fn_t invalid = (invalid_fn_t)mem_00925134;
+    uint8_t* vec = (uint8_t*)self + 0x30;
+    uint32_t* first = *(uint32_t**)(vec + 4);
+    uint32_t* last = *(uint32_t**)(vec + 8);
+    uint32_t comp = 0;
+
+    if (first > last) invalid();
+    first = *(uint32_t**)(vec + 4);
+    if (first > *(uint32_t**)(vec + 8)) invalid();
+
+    ext_0047AA50(first, last, (int32_t)(last - first), comp);
+}
+} // namespace lift_0047C0B0

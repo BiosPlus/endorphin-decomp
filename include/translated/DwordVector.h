@@ -8,6 +8,7 @@
 // Recovered field layout for DwordVector:
 namespace lifted_layout {
 struct DwordVector_Fields {
-    // +0x8   uint32_t* end (one past the last element)  (evidence: 0x004A6020)
+    // +0x34  uint32_t*                begin  (evidence: 0x0047C0B0)
+    // +0x38  uint32_t*                end  (evidence: 0x0047C0B0)
 };
 } // namespace lifted_layout
