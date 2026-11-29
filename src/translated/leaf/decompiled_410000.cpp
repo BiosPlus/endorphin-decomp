@@ -5125,3 +5125,51 @@ int32_t __thiscall fn_00412F50(void* self, const POINT* pt) {
     return 1;
 }
 } // namespace lift_00412F50
+
+// [0x00419C20]
+namespace lift_00419C20 {
+// @name fn_00419C20
+// @summary Constructor initializing base class, CString members, fields, and shell folder location.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C void* field_0x6C
+
+extern void __thiscall ext_006A5C6E(void* self);
+extern void* __stdcall ext_00419BF0(void* arg);
+
+extern void* (__thiscall* mem_009242FC)(void* self);
+extern void* (__thiscall* mem_00924494)(void* self, const char* str);
+
+void* __thiscall fn_00419C20(
+    void* self,
+    uint32_t arg0,
+    const char* arg1,
+    const char* arg2,
+    uint32_t arg3,
+    void* arg4)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_006A5C6E(base);
+    *reinterpret_cast<uint32_t*>(base) = 0x0092D39Cu;
+
+    mem_009242FC(base + 0x54);
+
+    *reinterpret_cast<uint32_t*>(base + 0x58) = arg3;
+    mem_00924494(base + 0x5C, arg2);
+
+    *reinterpret_cast<uint32_t*>(base + 0x60) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x64) = arg0;
+    mem_00924494(base + 0x68, arg1);
+
+    *reinterpret_cast<void**>(base + 0x6C) = nullptr;
+    *reinterpret_cast<void**>(base + 0x6C) = ext_00419BF0(arg4);
+
+    return base;
+}
+} // namespace lift_00419C20
