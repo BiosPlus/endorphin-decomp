@@ -5225,3 +5225,17 @@ void* fn_0048C080(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0048C080
+
+// [0x00482640] sub_00482640 (28 bytes)
+namespace lift_00482640 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+
+// @name fn_00482640_initPtrVectorPair
+// @summary Stores the first argument in the object's leading pointer slot, then copy-constructs a PtrVector at +0x04 from the second argument; returns this.
+void* fn_00482640(void* self, const void* first, const void* second) {
+    *static_cast<const void**>(self) = first;
+    ext_004A6970(static_cast<unsigned char*>(self) + 0x04, second);
+    return self;
+}
+} // namespace lift_00482640
