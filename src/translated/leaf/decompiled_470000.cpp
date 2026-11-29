@@ -4772,3 +4772,26 @@ bool __thiscall fn_0047D670(void* self, const uint32_t* a, const uint32_t* b, ui
 }
 } // namespace lift_0041E160
 } // namespace lift_0047D670
+
+// [0x0047A4A0]
+namespace lift_0047A4A0 {
+extern uint32_t ext_005DF5C0(void* self, std::string name);
+extern const uint32_t mem_00924FC0;
+extern const uint32_t mem_00924FE0;
+extern const char mem_00934424[];
+
+// @name Object::getByName
+// @class Object
+// @summary Returns field at +0x24 for "background", else forwards a copy of the name to sub_005DF5C0 on the sub-object at +0x18.
+// @field Object +0x18 uint8_t sub_0x18
+// @field Object +0x24 uint32_t background
+extern uint32_t sub_0047A4A0(void* self, const std::string& name) {
+    (void)mem_00924FC0;  // MSVCP80 operator==(string, const char*) import slot
+    (void)mem_00924FE0;  // MSVCP80 basic_string copy-ctor import slot
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    if (name == "background") {
+        return *reinterpret_cast<uint32_t*>(base + 0x24);
+    }
+    return ext_005DF5C0(base + 0x18, std::string(name));
+}
+} // namespace lift_0047A4A0
