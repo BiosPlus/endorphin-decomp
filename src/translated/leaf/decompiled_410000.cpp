@@ -4541,3 +4541,48 @@ void fn_004115D0(void* self, IterResult* out, void* a2, uint8_t* a3, uint32_t a4
     out->container = self;
 }
 } // namespace lift_004115D0
+
+// [0x0041E160] sub_0041E160 (161 bytes)
+namespace lift_0041E160 {
+// Known callee 0x0041D980: GetStaticObject_0041D980 (cdecl, no args, returns object address)
+extern void* ext_0041D980();
+// Known callee 0x0041DFC0: SortedVector::insertUnique (__thiscall(self, const uint32_t* val) -> bool)
+extern bool __thiscall ext_0041DFC0(void* self, const uint32_t* val);
+// Known callee 0x00664C30: auto-lifted clone of forwardMakeBoolString (cdecl(out_str, flag) -> void*)
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Known callee 0x004142E0: __thiscall(this, a, b), two stack args (order: arg1 = D980 result, arg2 = 664C30 result)
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0041E160 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name SortedVector::insertUniqueOrThrow
+// @class SortedVector
+// @summary Inserts *a into the sorted vector if absent (returns true); otherwise returns false, or when flag is set builds a message from *a and throws.
+bool __thiscall fn_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag) {
+    // Local copy of *a used as the insertion key.
+    uint32_t key = *a;
+    if (ext_0041DFC0(self, &key)) {
+        return true;
+    }
+
+    // Original asm reads *b unconditionally and stores it in a stack slot; the value is not otherwise used.
+    (void)*b;
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *a, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *a);
+    void* singleton = ext_0041D980();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0041E160);
+    return false;
+}
+} // namespace lift_0041E160
