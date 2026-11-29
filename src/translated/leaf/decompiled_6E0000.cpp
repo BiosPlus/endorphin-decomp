@@ -3205,3 +3205,40 @@ void __stdcall fn_006E5150(int64_t* p, int64_t* q) {
 }
 } // namespace lift_006C4BB0
 } // namespace lift_006E5150
+
+// [0x006E8910] sub_006E8910 (159 bytes)
+namespace lift_006E8910 {
+// Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
+extern void* ext_006D2390(void* self, uint32_t arg1);
+// Known callee 0x006E89B0: DynamicArray::insertAt_006E89B0 (Thin EH-guarded wrapper that forwards (index, element-pointer) to DynamicArray::InsertAt and returns its result.)
+extern int32_t ext_006E89B0(void* self, int32_t index);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+
+// @name DynamicArray::insertFlagged_006E8910
+// @class DynamicArray
+// @summary Builds two 0x20-byte temporaries seeded from a flag byte, forwards them through ext_006D2390, inserts the array's first dword (index) via ext_006E89B0, and returns that result.
+// @field DynamicArray +0x00 int32_t index
+int32_t fn_006E8910(void* self, uint8_t flag) {
+    // 0x48-byte scratch frame (originally on the stack); flag lives at byte 0.
+    alignas(8) unsigned char frame[0x48] = {};
+    frame[0] = flag;
+
+    // Two temporaries inside the frame, each forwarded through ext_006D2390.
+    // Their stack arguments in the original are addresses of frame-local slots.
+    uint32_t tmpA = 0;
+    uint32_t tmpB = 1;
+    ext_006D2390(frame + 0x08, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmpA)));
+    ext_006D2390(frame + 0x28, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmpB)));
+
+    // Insert: original reads the dword at this+0x00 and passes it as the stack argument.
+    const int32_t index = *reinterpret_cast<const int32_t*>(self);
+    const int32_t result = ext_006E89B0(self, index);
+
+    // Empty destructor-style calls (no-ops in the original).
+    ext_006D80A0();
+    ext_006D80A0();
+
+    return result;
+}
+} // namespace lift_006E8910
