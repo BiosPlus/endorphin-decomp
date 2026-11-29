@@ -4537,3 +4537,34 @@ uint8_t* fn_005734B0(const uint8_t* first, const uint8_t* last, uint8_t* out, vo
     return dst;
 }
 } // namespace lift_005734B0
+
+// [0x00573900] sub_00573900 (158 bytes)
+namespace lift_00573900 {
+extern void __stdcall ext_006A729B(void* elem, DWORD p2, DWORD p3, DWORD p4, const char* p5, const char* p6);
+extern void __thiscall ext_00573490(void* self, void* elem);
+extern uint8_t mem_004A6970;
+extern uint8_t mem_00436F30;
+
+// @name constructElementRange
+// @summary Runs the element constructor sub_006A729B over count 0x30-byte elements starting at begin (skipping null elements); on exception, destroys the already-constructed prefix via sub_00573490 and rethrows.
+// @field none (no direct member offsets accessed; elements are only passed to callees)
+void fn_00573900(void* begin, DWORD count, DWORD p3, void* p4) {
+    uint8_t* const first = static_cast<uint8_t*>(begin);
+    uint8_t* cur = first;
+    try {
+        for (DWORD remaining = count; remaining != 0; --remaining) {
+            if (cur != nullptr) {
+                ext_006A729B(cur, p3, 0x10, 3,
+                             reinterpret_cast<const char*>(&mem_004A6970),
+                             reinterpret_cast<const char*>(&mem_00436F30));
+            }
+            cur += 0x30;
+        }
+    } catch (...) {
+        for (uint8_t* p = first; p != cur; p += 0x30) {
+            ext_00573490(p4, p);
+        }
+        throw;
+    }
+}
+} // namespace lift_00573900
