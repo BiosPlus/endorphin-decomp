@@ -5771,3 +5771,38 @@ void registerNamedEntry(void* nameStr, uint8_t flag) {
     str_dtor(nameStr);
 }
 } // namespace lift_0062E020
+
+// [0x0062CAE0]
+namespace lift_0062CAE0 {
+extern void* ext_0062B8F0(void* self);
+extern void ext_0040ECB0(void* self, const void* value);
+extern uint32_t mem_00924FF4; // .rdata: std::string destructor import (0x00628FF0)
+
+// @name Unknown::ConstructAndRegisterTypeName
+// @class Unknown
+// @summary Constructor: sets vtable, zeroes fields, registers a type-name string into global vector at 0xB5962C.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+void* fn_0062CAE0(void* self) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(p + 0x00) = 0x979170;
+    *reinterpret_cast<uint32_t*>(p + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x1C) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x20) = 0;
+
+    uint8_t str[28];
+    void* r = ext_0062B8F0(str);
+    ext_0040ECB0(reinterpret_cast<void*>(0xB5962C), r);
+    typedef void(__thiscall* DtorFn)(void*);
+    (*reinterpret_cast<DtorFn*>(0x924FF4))(str);
+    return self;
+}
+} // namespace lift_0062CAE0
