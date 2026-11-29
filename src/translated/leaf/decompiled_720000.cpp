@@ -1918,3 +1918,30 @@ int32_t __thiscall sub_00726AE0(void* self)
     return ext_0078C690(target, idx, flag);
 }
 } // namespace lift_00726AE0
+
+// [0x00726B80] sub_00726B80 (96 bytes)
+namespace lift_00726B80 {
+extern uint64_t __fastcall ext_0078C830(void* self, int, int32_t index, uint8_t swap);
+extern uint32_t __fastcall ext_00789BB0(void* self);
+extern uint32_t __fastcall ext_0078CBE0(void* self);
+
+// @name Unknown::readLastCounted64
+// @class Unknown
+// @summary Looks up a sub-object, increments its counter at +0x1C, then reads the 64-bit value at the previous index.
+// @field Unknown +0x16 uint8_t swap
+// @field Unknown +0x250 void* lookup
+uint64_t fn_00726B80(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* lookup = *reinterpret_cast<void**>(base + 0x250);
+    void* obj = reinterpret_cast<void*>(ext_00789BB0(lookup));
+    if (!obj) return 0;
+    if (!ext_0078CBE0(obj)) return 0;
+    uint8_t* p = reinterpret_cast<uint8_t*>(ext_0078CBE0(obj));
+    *reinterpret_cast<int32_t*>(p + 0x1C) += 1;
+    p = reinterpret_cast<uint8_t*>(ext_0078CBE0(obj));
+    int32_t idx = *reinterpret_cast<int32_t*>(p + 0x1C) - 1;
+    uint8_t swap = base[0x16];
+    void* q = reinterpret_cast<void*>(ext_0078CBE0(obj));
+    return ext_0078C830(q, 0, idx, swap);
+}
+} // namespace lift_00726B80
