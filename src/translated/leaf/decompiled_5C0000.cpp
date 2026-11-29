@@ -3112,3 +3112,35 @@ void fn_005CE110() {
     import_fn<StrDtorFn>(&mem_00924FF4)(frame + 0x4C);
 }
 } // namespace lift_005CE110
+
+// [0x005CD450] sub_005CD450 (114 bytes)
+namespace lift_005CD450 {
+// Known callee 0x005C6FE0: sub_005C6FE0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C6FE0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string(const char*) constructor, called through its IAT slot.
+extern int mem_00924FE4;
+// MSVCP80 std::string destructor, called through its IAT slot.
+extern int mem_00924FF4;
+
+// @name Vector::InsertStringFromCString_005CD450
+// @class Vector
+// @summary Builds a temporary std::string from the const char* argument and inserts it into the sorted vector at *self via ext_00475960 with a3=true, then destroys the temporary.
+// @field Vector +0x00 void* field_0x00
+void __thiscall fn_005CD450(void* self, const char* name) {
+    // Frame-local slot that captures the result of the static-init helper.
+    void* const tag = ext_005C6FE0();
+
+    // Temporary std::string (28 bytes on MSVC x86), constructed from the C string.
+    unsigned char str_tmp[0x1C];
+    (*reinterpret_cast<void(__thiscall**)(void*, const char*)>(&mem_00924FE4))(str_tmp, name);
+
+    // Insert into the sorted vector owned by *self; throws on duplicate.
+    void* const vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, str_tmp, &tag, true);
+
+    // Destroy the temporary std::string.
+    (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4))(str_tmp);
+}
+} // namespace lift_005CD450
