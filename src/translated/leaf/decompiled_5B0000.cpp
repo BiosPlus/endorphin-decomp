@@ -1992,3 +1992,87 @@ extern void __thiscall fn_005B6D20(void* self, float a1) {
     ext_00647FB0(target, m);
 }
 } // namespace lift_005B6D20
+
+// [0x005B6D90] sub_005B6D90 (98 bytes)
+namespace lift_005B6D90 {
+// @name sub_005B6D90
+// @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
+namespace lift_005B6D20 {
+// @name Unknown::updateIdentityTransform
+// @class Unknown
+// @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
+// @field Unknown +0x158 void* field_0x158
+
+extern void __thiscall ext_006951E0(void* self, float a1);
+extern void __thiscall ext_00647FB0(void* self, float* m);
+extern void __thiscall ext_005CE8C0(void* self);
+extern void __thiscall ext_00694480(void* self);
+extern int mem_00B40640;
+
+extern void __thiscall fn_005B6D90(void* self, float a1) {
+    // Metadata-only references: these targets are listed for this function but
+    // the disassembly never calls them. Taking the address does not change behavior.
+    (void)&ext_005CE8C0;
+    (void)&ext_00694480;
+    (void)&mem_00B40640;  // metadata-only reference from original asm; not a real access
+    char* base = static_cast<char*>(self);
+    if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {
+        return;
+    }
+
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_006951E0(m, a1);
+
+    // Re-read +0x158 after the call, as the original does.
+    char* obj = static_cast<char*>(*reinterpret_cast<void**>(base + 0x158));
+    void* target = *reinterpret_cast<void**>(obj + 0xAC);
+    ext_00647FB0(target, m);
+}
+} // namespace lift_005B6D20
+} // namespace lift_005B6D90
+
+// [0x005B6E00] sub_005B6E00 (98 bytes)
+namespace lift_005B6E00 {
+// @name sub_005B6E00
+// @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
+namespace lift_005B6D20 {
+// @name Unknown::updateIdentityTransform
+// @class Unknown
+// @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
+// @field Unknown +0x158 void* field_0x158
+
+extern void __thiscall ext_00694C10(void* self, float a1);
+extern void __thiscall ext_00647FB0(void* self, float* m);
+extern void __thiscall ext_005CE8C0(void* self);
+extern void __thiscall ext_00694480(void* self);
+extern int mem_00B40640;
+
+extern void __thiscall fn_005B6E00(void* self, float a1) {
+    // Metadata-only references: these targets are listed for this function but
+    // the disassembly never calls them. Taking the address does not change behavior.
+    (void)&ext_005CE8C0;
+    (void)&ext_00694480;
+    (void)&mem_00B40640;  // metadata-only reference from original asm; not a real access
+    char* base = static_cast<char*>(self);
+    if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {
+        return;
+    }
+
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_00694C10(m, a1);
+
+    // Re-read +0x158 after the call, as the original does.
+    char* obj = static_cast<char*>(*reinterpret_cast<void**>(base + 0x158));
+    void* target = *reinterpret_cast<void**>(obj + 0xAC);
+    ext_00647FB0(target, m);
+}
+} // namespace lift_005B6D20
+} // namespace lift_005B6E00

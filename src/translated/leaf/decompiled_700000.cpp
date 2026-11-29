@@ -3799,3 +3799,137 @@ void fn_00700B60(void* self, double value) {
     fn(child, value);
 }
 } // namespace lift_00700B60
+
+// [0x00700AC0] sub_00700AC0 (80 bytes)
+namespace lift_00700AC0 {
+// @name sub_00700AC0
+// @summary Auto-lifted identical-shape clone of 0x00700B60 (Unknown::ForwardValueToNamedChild).
+namespace lift_00700B60 {
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern void* ext_006DC460(void* self);
+// Callee 0x006C9510 (sub_006C9510, 15B): takes this, a float, and a pointer-sized argument; returns an object pointer.
+extern void* ext_006C94F0(void* self, float value, void* extra);
+// Callee 0x006CD330 (sub_006CD330, 32B): takes this only.
+extern void ext_006CD330(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern void* ext_00708000(void* self, const char* name);
+// String literal at 0x00AA8D0C passed as the lookup name.
+extern char mem_00AA8CF4;
+
+// @name Unknown::ForwardValueToNamedChild
+// @class Unknown
+// @summary If field +0x04 is set, forwards the value through it; then invokes the double-taking virtual method (slot +0x80) of the child named "mem_00AA8D0C" under field +0x0C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void fn_00700AC0(void* self, double value) {
+    void* first = lift_field<void*>(self, 0x04);
+    if (first != nullptr) {
+        void* r = ext_006DC460(first);
+        void* p = ext_006C94F0(r, static_cast<float>(value), first);
+        ext_006CD330(p);
+    }
+
+    void* child = ext_00708000(lift_field<void*>(self, 0x0C),
+                               reinterpret_cast<const char*>(&mem_00AA8CF4));
+
+    // Virtual call through vtable slot at byte offset 0x80, taking a double.
+    using VirtualFn = void (*)(void*, double);
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(child);
+    VirtualFn fn = *reinterpret_cast<VirtualFn*>(vtable + 0x80);
+    fn(child, value);
+}
+} // namespace lift_00700B60
+} // namespace lift_00700AC0
+
+// [0x00700B10] sub_00700B10 (80 bytes)
+namespace lift_00700B10 {
+// @name sub_00700B10
+// @summary Auto-lifted identical-shape clone of 0x00700B60 (Unknown::ForwardValueToNamedChild).
+namespace lift_00700B60 {
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern void* ext_006DC460(void* self);
+// Callee 0x006C9510 (sub_006C9510, 15B): takes this, a float, and a pointer-sized argument; returns an object pointer.
+extern void* ext_006C9500(void* self, float value, void* extra);
+// Callee 0x006CD330 (sub_006CD330, 32B): takes this only.
+extern void ext_006CD330(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern void* ext_00708000(void* self, const char* name);
+// String literal at 0x00AA8D0C passed as the lookup name.
+extern char mem_00AA8D00;
+
+// @name Unknown::ForwardValueToNamedChild
+// @class Unknown
+// @summary If field +0x04 is set, forwards the value through it; then invokes the double-taking virtual method (slot +0x80) of the child named "mem_00AA8D0C" under field +0x0C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void fn_00700B10(void* self, double value) {
+    void* first = lift_field<void*>(self, 0x04);
+    if (first != nullptr) {
+        void* r = ext_006DC460(first);
+        void* p = ext_006C9500(r, static_cast<float>(value), first);
+        ext_006CD330(p);
+    }
+
+    void* child = ext_00708000(lift_field<void*>(self, 0x0C),
+                               reinterpret_cast<const char*>(&mem_00AA8D00));
+
+    // Virtual call through vtable slot at byte offset 0x80, taking a double.
+    using VirtualFn = void (*)(void*, double);
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(child);
+    VirtualFn fn = *reinterpret_cast<VirtualFn*>(vtable + 0x80);
+    fn(child, value);
+}
+} // namespace lift_00700B60
+} // namespace lift_00700B10
+
+// [0x0070DC80] sub_0070DC80 (64 bytes)
+namespace lift_0070DC80 {
+// @name sub_0070DC80
+// @summary Auto-lifted identical-shape clone of 0x0070D8A0 (Unknown::invokeForEachIndex_0070D8A0).
+namespace lift_0070D8A0 {
+// Known callee 0x0070CF00: sub_0070CF00 (Getter returning int32_t field at offset +0x58.)
+extern int32_t __fastcall ext_0070CF00(void* self);
+// Known callee 0x0070D8E0: sub_0070D8E0 (448 bytes, unlifted). thiscall: ecx = self, two stack args (arg, index), callee pops 8.
+extern void __thiscall ext_0070DDB0(void* self, DWORD arg, int32_t index);
+
+// @name Unknown::invokeForEachIndex_0070D8A0
+// @class Unknown
+// @summary If this+0x04 is nonzero, calls ext_0070D8E0(self, arg, i) for each i in [0, ext_0070CF00(self)); returns void. Callee cleans its stack (ret 4).
+// @field Unknown +0x04 uint32_t field_0x04
+void __thiscall fn_0070DC80(void* self, DWORD arg) {
+    if (lift_field<uint32_t>(self, 0x4) == 0) {
+        return;
+    }
+    int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0070DDB0(self, arg, i);
+    }
+}
+} // namespace lift_0070D8A0
+} // namespace lift_0070DC80
+
+// [0x0070DCC0] sub_0070DCC0 (64 bytes)
+namespace lift_0070DCC0 {
+// @name sub_0070DCC0
+// @summary Auto-lifted identical-shape clone of 0x0070D8A0 (Unknown::invokeForEachIndex_0070D8A0).
+namespace lift_0070D8A0 {
+// Known callee 0x0070CF00: sub_0070CF00 (Getter returning int32_t field at offset +0x58.)
+extern int32_t __fastcall ext_0070CF00(void* self);
+// Known callee 0x0070D8E0: sub_0070D8E0 (448 bytes, unlifted). thiscall: ecx = self, two stack args (arg, index), callee pops 8.
+extern void __thiscall ext_0070E160(void* self, DWORD arg, int32_t index);
+
+// @name Unknown::invokeForEachIndex_0070D8A0
+// @class Unknown
+// @summary If this+0x04 is nonzero, calls ext_0070D8E0(self, arg, i) for each i in [0, ext_0070CF00(self)); returns void. Callee cleans its stack (ret 4).
+// @field Unknown +0x04 uint32_t field_0x04
+void __thiscall fn_0070DCC0(void* self, DWORD arg) {
+    if (lift_field<uint32_t>(self, 0x4) == 0) {
+        return;
+    }
+    int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0070E160(self, arg, i);
+    }
+}
+} // namespace lift_0070D8A0
+} // namespace lift_0070DCC0
