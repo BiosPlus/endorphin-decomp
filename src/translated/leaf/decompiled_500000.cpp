@@ -6537,3 +6537,89 @@ void fn_0050F4A0(void* self, const char* msg) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_0050F4A0
+
+// [0x0050BBD0] sub_0050BBD0 (326 bytes)
+namespace lift_0050BBD0 {
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (stores vtable 0x00987A04, stack arg at +0x04, zeroes +0x08/+0x0C; returns self)
+extern void* ext_006657F0(void* self, uint32_t arg);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast)
+extern void* ext_006A6E9E(void* inPtr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+// IAT slot 0x00925134 holding MSVCR80!_invalid_parameter_noinfo (called on failed range checks)
+extern void (*mem_00925134)(void);
+
+// Range/vector-like header referenced from Unknown +0x10: first at +0x04, last at +0x08.
+struct RangeVec {
+    uint8_t field_0x00[0x04];
+    void**  first;
+    void**  last;
+};
+
+static inline void invalidParameterIf(bool bad) {
+    if (bad) {
+        mem_00925134();
+    }
+}
+
+static inline uintptr_t addrOf(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+static inline int32_t rangeSize(const RangeVec* r) {
+    return r->first == nullptr ? 0 : static_cast<int32_t>(r->last - r->first);
+}
+
+// @name Unknown::initRangeCursor
+// @class Unknown
+// @summary Initializes self (vtable, range pointer, cast result, a3, a5), then sets the +0x20 index to the 1-based position of a4 in the range (or the range size when a4 is null), clamped to the range size.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x10 RangeVec* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x24 void* field_0x24
+extern void* fn_0050BBD0(void* self, void* a1, void* a2, void* a3, void* a4, void* a5) {
+    ext_006657F0(self, 0);
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x009502F8u));
+    lift_field<void*>(self, 0x10) = a1;
+    lift_field<void*>(self, 0x14) = ext_006A6E9E(
+        a2, 0,
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2F4F4u)),
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A416D0u)),
+        0);
+    lift_field<void*>(self, 0x18) = a3;
+    lift_field<void*>(self, 0x1C) = a3;
+    lift_field<void*>(self, 0x24) = a5;
+    if (lift_field<void*>(self, 0x14) == nullptr) {
+        lift_field<void*>(self, 0x08) = a2;
+    }
+
+    RangeVec* range = static_cast<RangeVec*>(lift_field<void*>(self, 0x10));
+    int32_t index;
+    if (a4 != nullptr) {
+        void** first = range->first;
+        void** last = range->last;
+        invalidParameterIf(addrOf(first) > addrOf(last));
+
+        void** cur = first;
+        while (cur != last && *cur != a4) {
+            ++cur;
+        }
+
+        invalidParameterIf(range == nullptr);
+        index = static_cast<int32_t>(cur - first) + 1;
+    } else {
+        index = rangeSize(range);
+    }
+
+    lift_field<int32_t>(self, 0x20) = index;
+    int32_t size = rangeSize(range);
+    if (lift_field<int32_t>(self, 0x20) > size) {
+        lift_field<int32_t>(self, 0x20) = size;
+    }
+
+    return self;
+}
+} // namespace lift_0050BBD0
