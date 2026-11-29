@@ -4609,3 +4609,41 @@ void* __thiscall fn_004A6970(void* self, const void* other) {
     (void)&ext_006A5C5C;
 }
 } // namespace lift_004A6970
+
+// [0x004AEB60]
+namespace lift_004AEB60 {
+// @name sub_004AEB60_destroyTwoTrees
+// @summary Destroys two embedded _Tree containers at +0x14 and +0x04 by erasing all nodes and freeing their head nodes.
+// @field Self +0x00 uint32_t vtable_0x00
+// @field Self +0x04 void* tree0_head
+// @field Self +0x08 uint32_t tree0_size
+// @field Self +0x10 uint32_t vtable_0x10
+// @field Self +0x14 void* tree1_head
+// @field Self +0x18 uint32_t tree1_size
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern TreeIter* __thiscall ext_004AE420(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* ptr);
+
+static void destroy_tree(void* tree) {
+    void* head = lift_field<void*>(tree, 0x4);
+    void* begin_node = lift_field<void*>(head, 0x0);
+    TreeIter ret{};
+    ext_004AE420(tree, &ret, tree, begin_node, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x4));
+    lift_field<uint32_t>(tree, 0x4) = 0;
+    lift_field<uint32_t>(tree, 0x8) = 0;
+}
+
+extern void __thiscall fn_004AEB60(void* self) {
+    lift_field<uint32_t>(self, 0x10) = 0x00941F10u;
+    destroy_tree(static_cast<uint8_t*>(self) + 0x14);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00941F10u;
+    destroy_tree(static_cast<uint8_t*>(self) + 0x04);
+}
+} // namespace lift_004AEB60
