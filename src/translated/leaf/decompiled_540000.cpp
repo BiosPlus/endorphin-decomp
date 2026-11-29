@@ -3067,3 +3067,60 @@ int fn_00543BC0(void* self, short value) {
     return 1;
 }
 } // namespace lift_00543BC0
+
+// [0x005442D0] sub_005442D0 (164 bytes)
+namespace lift_005442D0 {
+// Known callee 0x00480430: initIdentity3x3IntoPadded
+extern void __thiscall ext_00480430(void* self);
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt. The original passes and returns the
+// value in ST0; that convention has no C++ form, so the sqrt itself is modeled with std::sqrt.
+extern void ext_006A7250();
+extern double mem_0092C508; // (double)0.1f
+extern float mem_0093F8EC;  // 0.1f
+
+// @name Unknown::updateClampedScaleFromVectorLength
+// @class Unknown
+// @summary Calls vtable slot +0x80, computes s = sqrt(sqrt(len(f8,f4,fC)) / fA0), clamps it to [0.1, 1.0] into +0xC4, refreshes ext_00480430(this+4), then tail-calls vtable slot +0x68 of the object at +0xA8 and returns its result.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0xA0 float field_0xA0
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0xC4 float field_0xC4
+uint32_t __thiscall fn_005442D0(void* self) {
+    // Virtual call through vtable slot +0x80, no arguments, result discarded.
+    void* vtable = lift_field<void*>(self, 0);
+    auto pre = reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(vtable, 0x80));
+    pre(self);
+
+    // Euclidean length of (+0x08, +0x04, +0x0C). The x87 code keeps intermediates in
+    // extended precision and rounds to float only at each fstp; double mirrors that.
+    const double a = lift_field<float>(self, 0x08);
+    const double b = lift_field<float>(self, 0x04);
+    const double c = lift_field<float>(self, 0x0C);
+    const double sumsq = a * a + b * b + c * c;
+    const float len = static_cast<float>(std::sqrt(sumsq));
+
+    // len / +0xA0, rounded to float, then sqrt rounded to float.
+    const double divided = static_cast<double>(len) / static_cast<double>(lift_field<float>(self, 0xA0));
+    const float root = static_cast<float>(std::sqrt(static_cast<double>(static_cast<float>(divided))));
+
+    // Clamp to [0.1f, 1.0f]. NaN passes through unchanged, as in the original fcom/jp sequence.
+    float value = root;
+    if (static_cast<double>(value) < mem_0092C508) {
+        value = mem_0093F8EC;
+    } else if (1.0 < static_cast<double>(value)) {
+        value = 1.0f;
+    }
+    lift_field<float>(self, 0xC4) = value;
+
+    // Refresh the 3x3 block at this+0x04.
+    ext_00480430(static_cast<uint8_t*>(self) + 4);
+
+    // Tail call: vtable slot +0x68 of the object at +0xA8, with that object as this.
+    void* child = lift_field<void*>(self, 0xA8);
+    void* childVtable = lift_field<void*>(child, 0);
+    auto post = reinterpret_cast<uint32_t(__thiscall*)(void*)>(lift_field<void*>(childVtable, 0x68));
+    return post(child);
+}
+} // namespace lift_005442D0
