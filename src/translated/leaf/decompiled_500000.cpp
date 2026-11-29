@@ -6219,3 +6219,44 @@ void* fn_00506A80(void* self, void* src) {
     return self;
 }
 } // namespace lift_00506A80
+
+// [0x00505420] sub_00505420 (186 bytes)
+namespace lift_00505420 {
+extern void* ext_006404E0(void* ecx_this, void* arg);
+extern void ext_005114D0(void* ecx_this, void* arg);
+extern int mem_00925134;  // CRT _invalid_parameter_noinfo slot (boilerplate, metadata-only)
+
+// @name forEachStride104_00505420
+// @summary Walks the 0x68-byte-stride element range [begin,end) of self, calling ext_005114D0 per element; returns the running accumulator, or sentinel 0x00B53B30 when the range is empty.
+// @field Unknown +0x04 uintptr_t field_0x04
+// @field Unknown +0x08 uintptr_t field_0x08
+void* fn_00505420(void* self, void* a2, void* a3, void* a4) {
+    (void)&mem_00925134;
+    const uintptr_t begin = lift_field<uintptr_t>(self, 0x04);
+    const uintptr_t end = lift_field<uintptr_t>(self, 0x08);
+
+    // Signed element count = (end - begin) / 0x68; empty or null begin -> sentinel.
+    const int32_t diff = static_cast<int32_t>(end - begin);
+    const int32_t count = (begin == 0) ? 0 : diff / 0x68;
+    if (count == 0) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53B30));
+    }
+
+    void* acc = a2;
+    if (a3 != nullptr) {
+        acc = ext_006404E0(a2, a3);
+    }
+
+    for (uintptr_t cur = begin; cur != end; cur += 0x68) {
+        if (cur >= end) {
+            std::abort();  // original: _invalid_parameter_noinfo (never returns)
+        }
+        void* arg = acc;
+        if (a4 != nullptr) {
+            arg = ext_006404E0(acc, a4);
+        }
+        ext_005114D0(reinterpret_cast<void*>(cur), arg);
+    }
+    return acc;
+}
+} // namespace lift_00505420
