@@ -2301,3 +2301,32 @@ void fn_00536A30(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_00536A30
+
+// [0x00537250] sub_00537250 (53 bytes)
+namespace lift_00537250 {
+// Known callee 0x0067AFB0: Unknown::startWorkerThreadOnce_0067AFB0 (Under the lock at +0x08, if the worker thread is not yet started, marks +0x04 as started and spawns it via _beginthreadex, storing the handle at the thread-state object's +0x10.)
+extern void ext_0067AFB0(void* self);
+// Known callee 0x0067AE70: Unknown_WaitForHandleAtIndex (If index >= 0, waits infinitely on the HANDLE at element `index` of the handle array held at this+0x0C (out-of-range index calls the CRT invalid-parameter handler).)
+extern void ext_0067AE70(void* self, int32_t index);
+// Known callee 0x005371F0: InitOnceGuarded_005371F0 (Run one-time initializer for the object at 0x00AEEF60 guarded by bit 0 of mem_00AEF41C, then return the object address.)
+extern void* ext_005371F0();
+
+// @name GetInitOnceObjectAndKickWorker
+// @summary Fetch the init-once singleton; if its flag at +0x34 is clear, start the worker thread at +0x08 and wait on the handle at index +0x4A0; then invoke vtable slot 1 on the object and return it.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x4A0 int32_t field_0x4A0
+void* fn_00537250() {
+    void* esi = ext_005371F0();
+    if (lift_field<uint8_t>(esi, 0x34) == 0) {
+        void* edi = static_cast<char*>(esi) + 0x08;
+        ext_0067AFB0(edi);
+        int32_t index = lift_field<int32_t>(esi, 0x4A0);
+        ext_0067AE70(edi, index);
+    }
+    void** vtbl = lift_field<void**>(esi, 0x00);
+    auto slot1 = reinterpret_cast<void (*)(void*)>(vtbl[1]);
+    slot1(esi);
+    return esi;
+}
+} // namespace lift_00537250
