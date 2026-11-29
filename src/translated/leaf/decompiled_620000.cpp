@@ -6122,3 +6122,48 @@ void fn_00628FE0(void* self, const char* name) {
     }
 }
 } // namespace lift_00628FE0
+
+// [0x00624730] sub_00624730 (194 bytes)
+namespace lift_00624730 {
+// Known callee 0x00624640: TreeMap::lookupValue (returns node value or 0; nonzero means key already present)
+extern void* __thiscall ext_00624640(void* self, const void* key);
+// Known callee 0x004142E0: sub_004142E0 (302B) - builds the exception object from a message string and key
+extern void __thiscall ext_004142E0(void* self, const void* msg, const void* key);
+// Known callee 0x00478910: StringMapTree::insertUnique_00478910 (unique-key insert; writes {iterator,bool} to out)
+extern void __thiscall ext_00478910(void* self, void* out, const void* key);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException)
+extern void __cdecl ext_006A6DD2(void* exc, const void* throwInfo);
+
+// Message C-string pointer (value stored at this address)
+extern int mem_00B4B120;
+// MSVCP80 std::string IAT slots
+extern void* mem_00924FE4; // basic_string(const char*)
+extern void* mem_00924FE0; // basic_string(const basic_string&)
+extern void* mem_00924FF4; // ~basic_string()
+// _CxxThrowException ThrowInfo
+extern int mem_009D1278;
+
+// @name StringMapTree::insertNewOrThrow_00624730
+// @class StringMapTree
+// @summary Throws if the key already exists in the tree (via lookupValue); otherwise inserts a copy of the key with insertUnique and returns the key argument.
+extern void* __thiscall fn_00624730(void* self, const void* key, void* out) {
+    if (ext_00624640(self, key) != nullptr) {
+        using StrFromCStr = void(__thiscall*)(void*, const char*);
+        alignas(8) unsigned char msg[0x1C];
+        alignas(8) unsigned char exc[0x10];
+        const char* text = *reinterpret_cast<const char* const*>(&mem_00B4B120);
+        (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(msg, text);
+        ext_004142E0(exc, msg, key);
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    using StrCopy = void(__thiscall*)(void*, const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    alignas(8) unsigned char keycopy[0x1C];
+    alignas(8) unsigned char pair[0x8];
+    (*reinterpret_cast<StrCopy*>(&mem_00924FE0))(keycopy, key);
+    ext_00478910(self, pair, keycopy);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(keycopy);
+    return out;
+}
+} // namespace lift_00624730
