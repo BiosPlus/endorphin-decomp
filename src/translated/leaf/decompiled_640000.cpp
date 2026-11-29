@@ -5220,3 +5220,52 @@ void* fn_00647A70(void* self) {
     return result;
 }
 } // namespace lift_00647A70
+
+// [0x00648AB0] sub_00648AB0 (131 bytes)
+namespace lift_00648AB0 {
+// Known callee 0x0065B550: destroyTreeAndVectors (Destroys a tree at +0x28, frees a buffer at +0x1c, and tidies a string vector at +0x08.)
+extern void ext_0065B550(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+extern int mem_00B55748;
+
+namespace {
+
+// Virtual slot 0 is the scalar deleting destructor: obj->vtbl[0](obj, flags).
+using ScalarDeletingDtor = void (*)(void* self, int flags);
+
+inline void call_virtual_dtor0(void* obj) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<ScalarDeletingDtor>(vtbl[0])(obj, 1);
+}
+
+}  // namespace
+
+// @name releaseOwnedObjects_00648AB0
+// @class Unknown
+// @summary Tears down three owned members: a tree at +0x30 (via destroyTreeAndVectors and MFC80 thunk), then deletes the objects at +0x2c and +0x28 through their vtable slot 0.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x30 void* field_0x30
+void fn_00648AB0(void* self) {
+    // SEH frame setup/teardown from the original is omitted: it only saves and
+    // restores fs:[0] and has no effect on the portable semantics.
+    mem_00B55748 = 0;
+
+    void* tree = lift_field<void*>(self, 0x30);
+    if (tree != nullptr) {
+        ext_0065B550(tree);
+        ext_006A5C5C(tree);
+    }
+
+    void* obj2c = lift_field<void*>(self, 0x2c);
+    if (obj2c != nullptr) {
+        call_virtual_dtor0(obj2c);
+    }
+
+    void* obj28 = lift_field<void*>(self, 0x28);
+    if (obj28 != nullptr) {
+        call_virtual_dtor0(obj28);
+    }
+}
+} // namespace lift_00648AB0
