@@ -5005,3 +5005,44 @@ uint32_t* fn_0062A3D0(void* self, uint32_t* out, const char* arg2) {
     return out;
 }
 } // namespace lift_0062A3D0
+
+// [0x0062A460] sub_0062A460 (140 bytes)
+namespace lift_0062A460 {
+// Known callee 0x00662610: sub_00662610 (51B). Builds the local string from the literal at 0x00A98628.
+extern void ext_00662610(void* local, const char* text);
+// Known callee 0x00474F00: sub_00474F00 (207B). thiscall on self+0x18 with (local, text); returns a string reference.
+extern void* ext_00474F00(void* self, void* local, const char* text);
+// Known callee 0x00476360: sub_00476360 (208B). thiscall on self+0x08 with (local); returns a result value.
+extern void* ext_00476360(void* self, void* local);
+// MSVCP80 IAT slots (metadata-only; called through the slot pointers below).
+extern int mem_00924FD4; // std::basic_string::operator= (IAT)
+extern int mem_00924FF4; // std::basic_string::~basic_string (IAT)
+
+// @name Unknown::makeLabelString_0062A460
+// @class Unknown
+// @summary Builds a local string from a literal, optionally assigns the optional argument into the member at +0x18, then stores the result from the +0x08 helper into *out and returns out.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+void* __thiscall fn_0062A460(void* self, void** out, const char* arg2) {
+    // SEH frame setup/teardown (fs:[0] push/restore) is omitted: it is MSVC EH bookkeeping only.
+    alignas(8) unsigned char local[0x1c];
+    ext_00662610(local, reinterpret_cast<const char*>(0x00A98628));
+
+    // The original zeroes the unwind state word here; that is EH bookkeeping and is omitted.
+    if (arg2 != nullptr) {
+        // Helper returns a string reference; the asm then calls operator= on it with ecx only.
+        void* assigned = ext_00474F00(&lift_field<unsigned char>(self, 0x18), local, arg2);
+        using AssignFn = void*(__thiscall*)(void* self_str);
+        (*reinterpret_cast<AssignFn*>(&mem_00924FD4))(assigned);
+    }
+
+    void* result = ext_00476360(&lift_field<unsigned char>(self, 0x08), local);
+    *out = result;
+
+    // Destroy the local string via its IAT destructor slot.
+    using DtorFn = void(__thiscall*)(void* self_str);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(local);
+
+    return out;
+}
+} // namespace lift_0062A460
