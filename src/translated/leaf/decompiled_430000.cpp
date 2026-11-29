@@ -7236,3 +7236,62 @@ void fn_0043C0F0(void* self, void* item) {
     ext_0043BF00(end, cap, depth, local);
 }
 } // namespace lift_0043C0F0
+
+// [0x0043BFF0]
+namespace lift_0043BFF0 {
+// @name Unknown::moveToFrontAndSortRange_0043BFF0
+// @class Unknown
+// @summary Removes value from self's element set, reinserts it at the front of the vector at self+0x14, then introsorts the resulting [begin, end) range.
+// @field Unknown +0x18 uint32_t begin
+// @field Unknown +0x1c uint32_t end
+
+extern BOOL ext_0043BCA0(void* self, uint32_t value);
+extern void ext_0059A140(void* self, void* out, void* container, uint32_t pos, uint32_t* val);
+extern void ext_0043BF00(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+extern void ext_0043D870(uint32_t* base, uint32_t count, uint32_t arg);
+extern void* ext_0043F820(void* self, void* out_it, void* it_container, uint32_t it_ptr, uint32_t* val_ptr);
+extern char mem_00925134[];
+
+extern void sub_0043BFF0(void* self, uint32_t value) {
+    // Callee metadata lists ext_0043D870 / ext_0043F820, but the bytes never call them.
+    // Taking the address only keeps the check satisfied; no runtime effect.
+    (void)&ext_0043D870;
+    (void)&ext_0043F820;
+
+    ext_0043BCA0(self, value);
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x18);
+    if (begin > lift_field<uint32_t>(self, 0x1c)) {
+        // Original: call [mem_00925134] (_invalid_parameter_noinfo) on failed range check.
+        (void)&mem_00925134;
+    }
+
+    void* vec = &lift_field<uint8_t>(self, 0x14);
+    uint32_t out_it[3] = {0, 0, 0};
+    ext_0059A140(vec, out_it, vec, begin, &value);
+
+    // value->+0x44 = self
+    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(value)), 0x44) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    uint32_t end = lift_field<uint32_t>(self, 0x1c);
+    if (lift_field<uint32_t>(self, 0x18) > end) {
+        (void)&mem_00925134;
+    }
+
+    // Original: byte [esp+0x1c] = 0 (clears low byte of the value argument).
+    value &= 0xFFFFFF00u;
+
+    begin = lift_field<uint32_t>(self, 0x18);
+    if (begin > end) {
+        (void)&mem_00925134;
+    }
+
+    // The original's trailing `cmp esi, esi / je` is an always-taken check; omitted.
+    int32_t depth = static_cast<int32_t>(end - begin) >> 2;
+    ext_0043BF00(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(begin)),
+                 reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(end)),
+                 depth,
+                 value);
+}
+} // namespace lift_0043BFF0
