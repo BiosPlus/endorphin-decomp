@@ -3816,3 +3816,56 @@ void __thiscall fn_00588FD0(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(key);
 }
 } // namespace lift_00588FD0
+
+// [0x00589080] sub_00589080 (165 bytes)
+namespace lift_00589080 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t mem_00B3EBA0;
+extern uint32_t mem_00B3EB9C;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// Guest-address helpers (32-bit guest addresses held in uint32_t).
+static inline uint32_t& word_at(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+static inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00589080
+// @class Unknown
+// @summary Lazily initialises the static object at 0x00B3EB9C once, then inserts a copy of the std::string built from name into the sorted vector whose pointer is at this+0x00 (duplicate insertion throws).
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_00589080(uint32_t thisp, const char* name) {
+    using StringCtorFn = void*(__thiscall*)(void*, const char*);
+    using StringDtorFn = void(__thiscall*)(void*);
+
+    // One-time init guard for the static object at 0x00B3EB9C.
+    if ((mem_00B3EBA0 & 1u) == 0u) {
+        mem_00B3EBA0 |= 1u;
+        // The asm passes no explicit stack argument here (it forwards the caller's ESI);
+        // the value is dead because the vtable word is overwritten right after.
+        ext_0067A670(guest_ptr(0x00B3EB9Cu), 0u);
+        word_at(0x00B3EB9Cu) = 0x0095A7FCu;
+    }
+    (void)&mem_00B3EB9C;
+
+    // Temporary MSVC std::string (0x1C bytes) built from the argument via the MSVCP80 IAT slot.
+    alignas(8) uint8_t tmp[0x20] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, name);
+
+    // Second argument: a local holding the static object's address.
+    uint32_t key = 0x00B3EB9Cu;
+    const void* a2 = &key;
+
+    ext_00475960(guest_ptr(word_at(thisp)), tmp, a2, true);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_00589080
