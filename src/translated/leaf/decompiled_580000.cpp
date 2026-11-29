@@ -4211,3 +4211,57 @@ void* __stdcall fn_00581710(void* dst, DWORD count, const void* src)
     return (char*)dst + count * 0x3C;
 }
 } // namespace lift_00581710
+
+// [0x005879A0] sub_005879A0 (116 bytes)
+namespace lift_005879A0 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_005879A0(void* self, void* arg);
+extern int mem_00925134;
+
+// @name Unknown::collectStringsRecursive_005879A0
+// @class Unknown
+// @summary Appends this object's string (via vtable slot 9) to arg, then recurses into each child pointer in the vector at +0x80..+0x84 with the same arg.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x80 void** childBegin
+// @field Unknown +0x84 void** childEnd
+void fn_005879A0(void* self, void* arg) {
+    // Virtual call: this->vtable[9](this) -> string value.
+    void** const vtable = *reinterpret_cast<void***>(self);
+    auto getValue = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[9]);
+    const void* value = getValue(self);
+
+    // push_back the value onto arg.
+    ext_0040ECB0(arg, value);
+
+    // Failure handler is stored in an import slot (MSVCR80 _invalid_parameter_noinfo).
+    auto invalidParameter = *reinterpret_cast<void (**)()>(&mem_00925134);
+
+    // Child vector: begin at +0x80, end at +0x84.
+    void** it = lift_field<void**>(self, 0x80);
+    if (!(it <= lift_field<void**>(self, 0x84))) {
+        invalidParameter();
+    }
+
+    for (;;) {
+        void** end = lift_field<void**>(self, 0x84);
+        if (lift_field<void**>(self, 0x80) > end) {
+            invalidParameter();
+        }
+        if (it == end) {
+            break;
+        }
+        if (!(it < lift_field<void**>(self, 0x84))) {
+            invalidParameter();
+        }
+
+        // Recurse into the child object with the same arg.
+        ext_005879A0(*it, arg);
+
+        if (!(it < lift_field<void**>(self, 0x84))) {
+            invalidParameter();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005879A0
