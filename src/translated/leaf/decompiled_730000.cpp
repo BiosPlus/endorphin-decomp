@@ -161,3 +161,39 @@ void fn_00735CD0(void* self, void* root) {
     ext_006D2160(listA);
 }
 } // namespace lift_00735CD0
+
+// [0x00731BE0] sub_00731BE0 (128 bytes)
+namespace lift_00731BE0 {
+// Known callee 0x00782F70: sub_00782F70 (175B). Called on the embedded object at this+0xCC with no stack args.
+extern void __fastcall ext_00782F70(void* self, int edx_unused);
+// Known callee 0x00782F00: sub_00782F00 (32B). Element accessor on this+0xCC; takes index, returns pointer to slot.
+extern void* __fastcall ext_00782F00(void* self, int edx_unused, int32_t index);
+// Known callee 0x00782EC0: sub_00782EC0 (64B). Takes index and out-pointer (int32 written to *out).
+extern void __fastcall ext_00782EC0(void* self, int edx_unused, int32_t index, int32_t* out);
+// Known callee 0x006C2990: sub_006C2990 (464B). Called with arg as this; stack args (out, 1, 0); returns a value.
+extern void* __fastcall ext_006C2990(void* self, int edx_unused, int32_t out, int32_t one, int32_t zero);
+// Known callee 0x006C2B60: Unknown::SyncChildByName_006C2B60 (Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.)
+extern void __fastcall ext_006C2B60(void* self, int edx_unused, void* arg);
+
+// @name Unknown::applyToIndexedChildren_00731BE0
+// @class Unknown
+// @summary Refreshes the embedded container at +0xCC, then for each of the +0xD0 entries looks up the element, computes a value from arg via sub_006C2990 and applies it to the element through sub_006C2B60; returns TRUE.
+// @field Unknown +0xCC EmbeddedObject field_0xCC
+// @field Unknown +0xD0 int32_t count
+extern BOOL __fastcall fn_00731BE0(void* self, int edx_unused, void* arg) {
+    (void)edx_unused;
+    void* cc = static_cast<char*>(self) + 0xCC;
+    ext_00782F70(cc, 0);
+
+    int32_t count = lift_field<int32_t>(self, 0xD0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* slot = ext_00782F00(cc, 0, i);
+        void* obj = *static_cast<void**>(slot);
+        int32_t out = 0;
+        ext_00782EC0(cc, 0, i, &out);
+        void* r = ext_006C2990(arg, 0, out, 1, 0);
+        ext_006C2B60(obj, 0, r);
+    }
+    return 1;
+}
+} // namespace lift_00731BE0
