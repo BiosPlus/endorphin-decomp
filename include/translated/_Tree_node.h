@@ -8,9 +8,11 @@
 // Recovered field layout for _Tree_node:
 namespace lifted_layout {
 struct _Tree_node_Fields {
-    // +0x0   void*                    _Left  (evidence: 0x004A8DA0)
-    // +0x4   void*                    _Parent  (evidence: 0x004A8DA0)
-    // +0x8   void*                    _Right  (evidence: 0x004A8DA0)
+    // +0x0   void*                    _Left  (evidence: 0x004A8DA0, 0x006232B0)
+    // +0x4   void*                    _Parent  (evidence: 0x004A8DA0, 0x006232B0)
+    // +0x8   void*                    _Right  (evidence: 0x004A8DA0, 0x006232B0)
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x006232B0)
+    // +0x39  uint8_t                  _Isnil  (evidence: 0x006232B0)
     // +0xAC  uint8_t                  _Color  (evidence: 0x004A8DA0)
     // +0xAD  uint8_t                  _Isnil  (evidence: 0x004A8DA0)
 };

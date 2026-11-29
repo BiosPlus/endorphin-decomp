@@ -4250,3 +4250,76 @@ void* fn_0062D8D0(void* p) {
     return nullptr;  // not reached: CxxThrowException does not return
 }
 } // namespace lift_0062D8D0
+
+// [0x006232B0] sub_006232B0 (243 bytes)
+namespace lift_006232B0 {
+// Tree insert helper (sub_00622DE0): builds the insertion result under `parent`.
+// Writes into `out` and returns a pointer to the {tree, node} pair it produced.
+extern void* ext_00622DE0(void* self, void* out, uint8_t insert_left, void* parent, const void* key);
+// Known callee 0x00666C00: TreeIterator::operator-- (Decrements a red-black tree iterator to the previous node, validating against nil/end.)
+extern void ext_00666C00(void* self);
+// IAT slot for MSVCP80 std::operator<(const std::string&, const std::string&).
+extern int mem_00924EF4;
+
+// @name _Tree::FindInsertUnique
+// @class _Tree
+// @summary Upper-bound style search for a std::string key; returns {iterator, inserted} via sret, inserting if the key is absent.
+// @field _Tree +0x04 void* _Head
+// @field _Tree_node +0x00 void* _Left
+// @field _Tree_node +0x04 void* _Parent
+// @field _Tree_node +0x08 void* _Right
+// @field _Tree_node +0x0C uint8_t field_0x0C
+// @field _Tree_node +0x39 uint8_t _Isnil
+void* fn_006232B0(void* self, void* ret, const void* key) {
+    using StrLessFn = bool (__cdecl*)(const void*, const void*);
+    auto str_less = [](const void* a, const void* b) -> bool {
+        return reinterpret_cast<StrLessFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)))(a, b);
+    };
+
+    void* head = lift_field<void*>(self, 0x04);
+
+    // Walk from root; y tracks the last visited node, al the last comparison (key < node).
+    void* x = lift_field<void*>(head, 0x04);
+    void* y = head;
+    uint8_t al = 1;
+    while (lift_field<uint8_t>(x, 0x39) == 0) {
+        y = x;
+        al = str_less(key, static_cast<const void*>(&lift_field<const uint8_t>(x, 0x0C))) ? 1 : 0;
+        x = al ? lift_field<void*>(x, 0x00) : lift_field<void*>(x, 0x08);
+    }
+
+    // Iterator {tree, node} starts at (self, y).
+    struct TreeIter {
+        void* tree;
+        void* node;
+    };
+    TreeIter it{self, y};
+    uint8_t slot[12] = {};
+
+    if (al != 0) {
+        if (y == lift_field<void*>(head, 0x00)) {
+            // Leftmost: insert directly as left child of y.
+            void* r = ext_00622DE0(self, slot, 1, y, key);
+            lift_field<void*>(ret, 0x00) = lift_field<void*>(r, 0x00);
+            lift_field<void*>(ret, 0x04) = lift_field<void*>(r, 0x04);
+            lift_field<uint8_t>(ret, 0x08) = 1;
+            return ret;
+        }
+        ext_00666C00(&it);
+    }
+
+    // Predecessor (or y itself) must be strictly less than key to insert; otherwise it's a duplicate.
+    if (!str_less(static_cast<const void*>(&lift_field<const uint8_t>(it.node, 0x0C)), key)) {
+        lift_field<void*>(ret, 0x00) = it.tree;
+        lift_field<void*>(ret, 0x04) = it.node;
+        lift_field<uint8_t>(ret, 0x08) = 0;
+        return ret;
+    }
+
+    void* r = ext_00622DE0(self, slot, al, y, key);
+    lift_field<void*>(ret, 0x00) = lift_field<void*>(r, 0x00);
+    lift_field<void*>(ret, 0x04) = lift_field<void*>(r, 0x04);
+    lift_field<uint8_t>(ret, 0x08) = 1;
+    return ret;
+}
+} // namespace lift_006232B0
