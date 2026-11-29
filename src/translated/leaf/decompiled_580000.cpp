@@ -3774,3 +3774,45 @@ extern void* fn_00588A70(void* a1) {
     return reinterpret_cast<void*>(static_cast<intptr_t>(ext_00587C80(obj, casted)));
 }
 } // namespace lift_00588A70
+
+// [0x00588FD0]
+namespace lift_00588FD0 {
+// @name Unknown::InsertStaticNameIntoSortedVector_00588FD0
+// @class Unknown
+// @summary Lazily builds a static key object, then inserts a copy of name into the sorted vector at this+0x00 (throwing on duplicate).
+// @field Unknown +0x00 void* m_pSortedVector
+
+// Static key object and its init guard (MSVC function-local static).
+extern uint8_t mem_00B3EB98;
+extern uint32_t mem_00B3EB94;
+
+// MSVCP80 std::string import slots (IAT entries holding function addresses).
+extern uint32_t mem_00924FE4;  // basic_string(const char*) ctor
+extern uint32_t mem_00924FF4;  // basic_string dtor
+
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+void ext_0067A670(void* self);
+
+using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+void __thiscall fn_00588FD0(void* self, const char* name) {
+    // One-time construction of the static key object.
+    if ((mem_00B3EB98 & 1) == 0) {
+        mem_00B3EB98 |= 1;
+        ext_0067A670(&mem_00B3EB94);
+        lift_field<uint32_t>(&mem_00B3EB94, 0) = 0x0095A64Cu;
+    }
+
+    // Temporary std::string copy of name (opaque MSVC std::string storage, 0x1C bytes).
+    alignas(8) unsigned char key[0x1C] = {};
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(key, name);
+
+    const uint32_t staticRef = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3EB94));
+    void* sortedVec = lift_field<void*>(self, 0x00);
+
+    ext_00475960(sortedVec, key, &staticRef, true);
+
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(key);
+}
+} // namespace lift_00588FD0
