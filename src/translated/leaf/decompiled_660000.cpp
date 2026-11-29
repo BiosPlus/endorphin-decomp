@@ -6865,3 +6865,54 @@ void* fn_006681D0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a
     return obj;
 }
 } // namespace lift_006681D0
+
+// [0x0066A770] sub_0066A770 (163 bytes)
+namespace lift_0066A770 {
+// Known callee 0x006A6118: thunk_MFC80_ord_266 (IAT jump thunk forwarding to MFC80!ord_266.)
+extern void ext_006A6118(void* p);
+// Known callee 0x006A611E: thunk_MFC80_ord_265 (IAT jump thunk forwarding to MFC80!ord_265.)
+extern void* ext_006A611E(uint32_t size);
+extern const double mem_0092C510;  // .rdata double 2.0
+extern const float mem_0092F678;   // .rdata u32 0x4F800000 (== 2^32 as float)
+
+// @name Unknown::EnsureCapacityGrow
+// @class Unknown (object type not identified; offsets +0x00 and +0x08 are accessed)
+// @summary Ensures the owned char buffer holds at least minCapacity bytes: doubles capacity (default 0x80) until it exceeds the request, reallocates, copies the old NUL-terminated string and frees the old buffer.
+// @field Unknown +0x00 char* field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0066A770(void* self, uint32_t minCapacity) {
+    uint32_t cap = lift_field<uint32_t>(self, 0x08);
+    if (cap == 0) {
+        cap = 0x80;
+    }
+
+    // Grow: while cap <= minCapacity (unsigned), cap = cap * 2.
+    // The asm does this through x87 with a 2^32 bias for values with the sign bit set.
+    if (cap <= minCapacity) {
+        do {
+            double d = static_cast<double>(static_cast<int32_t>(cap));
+            if (static_cast<int32_t>(cap) < 0) {
+                d += static_cast<double>(mem_0092F678);
+            }
+            cap = static_cast<uint32_t>(static_cast<int64_t>(d * mem_0092C510));
+            lift_field<uint32_t>(self, 0x08) = cap;
+        } while (cap <= minCapacity);
+    }
+
+    // Allocate the new buffer and terminate both ends.
+    char* dst = static_cast<char*>(ext_006A611E(cap));
+    char* const newBuf = dst;
+    dst[0] = 0;
+    dst[cap - 1] = 0;
+
+    // Copy the old NUL-terminated string, byte by byte, including the terminator.
+    char* old = lift_field<char*>(self, 0x00);
+    const char* src = old;
+    while ((*dst++ = *src++) != 0) {
+    }
+
+    // Release the old buffer and adopt the new one.
+    ext_006A6118(old);
+    lift_field<char*>(self, 0x00) = newBuf;
+}
+} // namespace lift_0066A770
