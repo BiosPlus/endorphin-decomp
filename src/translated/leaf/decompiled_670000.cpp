@@ -4541,3 +4541,21 @@ void fn_0067EB90(void* self, const float* mat, uint32_t arg2) {
 }
 } // namespace lift_0067CD10
 } // namespace lift_0067EB90
+
+// [0x0067BD30]
+namespace lift_0067BD30 {
+// Callee 0x006951A0: thiscall, ecx = 3x3 float matrix, one stack argument.
+extern void __thiscall ext_006951A0(void* mat3, uint32_t arg);
+// Callee 0x00694B60: thiscall, ecx = 3x3 float matrix, two stack arguments (0, this).
+extern void __thiscall ext_00694B60(void* mat3, uint32_t zero, void* self);
+
+// @name sub_0067BD30
+// @summary Builds a 3x3 identity matrix on the stack, passes it with the stack argument to ext_006951A0, then to ext_00694B60 with 0 and this.
+void __thiscall fn_0067BD30(void* self, uint32_t arg) {
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    ext_006951A0(m, arg);
+    ext_00694B60(m, 0, self);
+}
+} // namespace lift_0067BD30
