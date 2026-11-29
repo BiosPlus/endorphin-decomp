@@ -5208,3 +5208,31 @@ void* __thiscall fn_00559A50(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00559A50
+
+// [0x0055D600] sub_0055D600 (59 bytes)
+namespace lift_0055D600 {
+// Known callee 0x00402D70: WalkNodeRange_00402D70 (Walks an iterator slot (a1) toward end sentinel a4, invalidating on bad state and calling per-node hooks on a2->next.)
+extern void ext_00402D70(void* a1, void* a2, void* a3, void* a4);
+// Known callee 0x005DF270: Tree_eraseSubtree (Recursively erases and frees all non-nil nodes in a red-black tree subtree)
+extern void __thiscall ext_005DF270(void* self, uint32_t node);
+
+// @name Tree_clear_0055D600
+// @class TreeNode
+// @summary Walks the container's head range, erases the root subtree, then resets the head node to self-loops with size 0.
+// @field TreeNode +0x00 void* _Left
+// @field TreeNode +0x04 void* _Parent
+// @field TreeNode +0x08 void* _Right
+// Container (self, not a TreeNode): +0x04 = head node pointer, +0x08 = element count (zeroed).
+void fn_0055D600(void* self) {
+    void* head = lift_field<void*>(self, 0x04);
+    ext_00402D70(self, lift_field<void*>(head, 0x00), self, head);
+    ext_005DF270(self, lift_field<uint32_t>(lift_field<void*>(self, 0x04), 0x04));
+    head = lift_field<void*>(self, 0x04);
+    lift_field<void*>(head, 0x04) = head;
+    head = lift_field<void*>(self, 0x04);
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<void*>(head, 0x00) = head;
+    head = lift_field<void*>(self, 0x04);
+    lift_field<void*>(head, 0x08) = head;
+}
+} // namespace lift_0055D600
