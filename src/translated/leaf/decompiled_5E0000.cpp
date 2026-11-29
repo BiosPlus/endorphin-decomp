@@ -2279,3 +2279,18 @@ void fn_005EE720(void* self) {
 } // namespace lift_00493970
 } // namespace lift_0053FB40
 } // namespace lift_005EE720
+
+// [0x005E2200] sub_005E2200 (57 bytes)
+namespace lift_005E2200 {
+extern void ext_005E1E10(void* self, float* out);
+extern void ext_005E1F70(void* self, float* value);
+
+// @name Unknown::passZeroThenValueToHelpers_005E2200
+// @summary Zero a local float, pass its address to helper 005E1E10, then store the float argument into it and pass its address to helper 005E1F70.
+void fn_005E2200(void* self, float value) {
+    float local = 0.0f;
+    ext_005E1E10(self, &local);
+    local = value;
+    ext_005E1F70(self, &local);
+}
+} // namespace lift_005E2200
