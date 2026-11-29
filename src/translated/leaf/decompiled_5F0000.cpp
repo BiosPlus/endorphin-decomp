@@ -3511,3 +3511,41 @@ void fn_005F4EF0(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_005F4EF0
+
+// [0x005F4F70] sub_005F4F70 (114 bytes)
+namespace lift_005F4F70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; inserts a copy of the std::string at a1 into the sorted vector self; throws if present and a3).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005F39D0: sub_005F39D0 (auto-lifted clone of initStaticObjectOnce; returns a pointer).
+extern void* ext_005F39D0();
+// MSVCP80 std::string(const char*) ctor and dtor, read through their IAT slots.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005F4F70
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it into the sorted vector at *this (throwing on duplicate).
+// @field Unknown +0x00 void* sortedVector
+void fn_005F4F70(void* self, const char* a1) {
+    // Emulated stack frame: frame[0] corresponds to esp just after `push esi` (asm esp = E-48).
+    // The SEH prologue/epilogue (fs:[0] chain, state-word writes) is omitted; there is no
+    // exception frame to maintain in the portable translation.
+    alignas(8) unsigned char frame[0x28] = {};
+
+    *reinterpret_cast<void**>(frame + 0x00) = self;                 // push esi (this)
+    void* slot = ext_005F39D0();                                    // call sub_005F39D0
+    *reinterpret_cast<void**>(frame + 0x04) = slot;                 // mov [esp+4], eax
+
+    // std::string ctor from a1 (thiscall, this = frame+0x08); the object is constructed in place.
+    using StrCtorFn = void (*)(void* thisPtr, const char* s);
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(frame + 0x08, a1);
+
+    // ext_00475960(*self, a1 = frame+0x04, a2 = frame+0x00, a3 = true)
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, frame + 0x04, frame + 0x00, true);
+
+    // std::string dtor (thiscall, this = frame+0x04), as in the original asm.
+    using StrDtorFn = void (*)(void* thisPtr);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(frame + 0x04);
+}
+} // namespace lift_005F4F70
