@@ -4513,3 +4513,76 @@ void* fn_006202B0(void* self) {
     return self;
 }
 } // namespace lift_006202B0
+
+// [0x0062D010] sub_0062D010 (211 bytes)
+namespace lift_0062D010 {
+// Callees (names kept as in the original asm; see annotations).
+// ext_004142E0: sub_004142E0 (302B). thiscall(this=excStr) with 2 stack args (global string ptr, dst string).
+extern void ext_004142E0();
+// Known callee 0x004276B0: StdStringCopyConstruct (cdecl-style, dst/src on stack, returns dst).
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (thiscall: self=ecx, value on stack).
+extern void ext_005CD120();
+// Known callee 0x0062CC90: getGlobalBoolStringOnce (no args, returns &mem_00B522E4).
+extern void* ext_0062CC90(void);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk, cdecl (obj, info)).
+extern void ext_006A6DD2();
+
+// MSVCP80 IAT slots holding std::string copy-constructor and destructor addresses.
+extern uintptr_t mem_00924FE0;  // basic_string copy ctor (thiscall: this, src)
+extern uintptr_t mem_00924FF4;  // basic_string dtor (thiscall: this)
+
+// RTTI/ThrowInfo descriptor for the thrown exception (static .data address in endorphin.exe).
+static constexpr uintptr_t kThrowInfo_009D1278 = 0x009D1278;
+
+// Size of a 32-bit MSVC std::string object.
+static constexpr size_t kStdStringSize = 0x1C;
+
+// @name Container::insertUniqueStringOrThrow
+// @class Container
+// @summary Copies *name into a temporary std::string and inserts it into this's sorted unique string vector; returns true if inserted. If not inserted and throwOnDuplicate is set, builds an exception string from the global bool-string and throws it via CxxThrowException.
+// (No `this` field offsets are accessed directly: `self` is forwarded unchanged to the vector insert/call.)
+bool fn_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate) {
+    // Stack frame string slots (see original frame offsets: +0x0C, +0x28, +0x48).
+    alignas(8) unsigned char dstStr[kStdStringSize];   // frame +0x0C
+    alignas(8) unsigned char valueStr[kStdStringSize]; // frame +0x28
+    alignas(8) unsigned char excStr[kStdStringSize];   // frame +0x48
+
+    // Read the uint32 argument (kept for fidelity; the original stores it in the
+    // frame slot at +0x44 and never reads it back).
+    const uint32_t value = *valueRef;
+    (void)value;
+
+    // valueStr = std::string(*name) via MSVCP80 copy constructor (IAT slot).
+    auto strCopyCtor = reinterpret_cast<void* (__thiscall*)(void*, const void*)>(mem_00924FE0);
+    strCopyCtor(valueStr, name);
+
+    // Insert into the sorted vector: thiscall(self), one stack arg (&valueStr).
+    auto insertSorted = reinterpret_cast<bool (__thiscall*)(void*, const void*)>(ext_005CD120);
+    const bool inserted = insertSorted(self, valueStr);
+
+    // Destroy the temporary via MSVCP80 destructor (IAT slot), thiscall(this).
+    auto strDtor = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+    strDtor(valueStr);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (!throwOnDuplicate) {
+        return false;
+    }
+
+    // Copy *name into dstStr, fetch the global bool-string, then build excStr.
+    void* dst = ext_004276B0(dstStr, name);
+    void* global = ext_0062CC90();
+    auto buildExc = reinterpret_cast<void (__thiscall*)(void*, void*, void*)>(ext_004142E0);
+    buildExc(excStr, global, dst);
+
+    // Throw: CxxThrowException(excStr, &ThrowInfo). Does not return.
+    auto throwFn = reinterpret_cast<void (*)(void*, const void*)>(ext_006A6DD2);
+    throwFn(excStr, reinterpret_cast<const void*>(kThrowInfo_009D1278));
+
+    return false;
+}
+} // namespace lift_0062D010
