@@ -2942,3 +2942,20 @@ void fn_004E75C0(void** first, void** mid, void** last, void* unused) {
     ext_004E74D0(first + s, mid, last - s);
 }
 } // namespace lift_004E75C0
+
+// [0x004E5970] sub_004E5970 (24 bytes)
+namespace lift_004E5970 {
+// Callee 0x006798D0 takes (out-pointer, key) on the stack, callee-cleans (no add esp after call).
+extern void* __stdcall ext_006798D0(void* out, uint32_t key);
+// Known callee 0x004E5850: Unknown::assignFromInputAndForward (Builds a temp std::string from a literal, assigns the optional input string into the sub-object at +0x18 when non-null, forwards the temp to the sub-object at +0x08, stores the result in *out, destroys the temp, and returns out.)
+// The asm passes (out, p) on the stack; here they are the saved-slot pointer and the first stack argument of this function.
+extern void* __thiscall ext_004E5850(void* self, void* out, const char* p);
+
+// @name Unknown::resolveAndAssignFromKey_004E5970
+// @summary Saves ECX in a stack slot, resolves it through ext_006798D0 with constant key 0x93e1b8, and calls ext_004E5850 on the resolved object with the slot as out-pointer and the stack argument p; the slot is then restored to the callee's written result.
+void fn_004E5970(void* self, const char* p) {
+    void* slot = self;  // push ecx ; lea eax,[esp] -> out-pointer to the saved value
+    void* resolved = ext_006798D0(&slot, 0x93e1b8);
+    ext_004E5850(resolved, &slot, p);
+}
+} // namespace lift_004E5970
