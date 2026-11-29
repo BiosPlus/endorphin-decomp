@@ -2420,3 +2420,55 @@ void fn_00792630(void* self, uint32_t mode) {
     reinterpret_cast<VirtualSlot4>(static_cast<uintptr_t>(slot4))(self, 4);
 }
 } // namespace lift_00792630
+
+// [0x00790FA0] sub_00790FA0 (275 bytes)
+namespace lift_00790FA0 {
+// Known callee 0x00790D80: sub_00790D80 (32B). Called as ext_00790D80(self, 4).
+extern void ext_00790D80(void* self, uint32_t value);
+// Known callee 0x00790E00: sub_00790E00 (32B). Called as ext_00790E00(self, 1).
+extern void ext_00790E00(void* self, uint32_t value);
+// Known callee 0x00791210: Unknown::copyAndDeriveFromSource_00791210 (Copies 32 dwords from src into self+0x68..+0xe7, then stores derived doubles (3x and 2x of copied values) and qword copies at +0x168..+0x1c7.)
+extern void ext_00791210(void* self, const void* src);
+extern const double mem_009324A8; // -0.5
+extern const double mem_00993828; // 0.5
+extern const double mem_0092C510; // 2.0
+extern const double mem_00993840; // 3.0
+
+// @name Unknown::setScalarAndDeriveTable_00790FA0
+// @class Unknown
+// @summary Stores a scalar at self+0x38, builds a 128-byte stack table of scalar-derived doubles, passes it to copyAndDeriveFromSource_00791210, then calls ext_00790D80(4) and ext_00790E00(1) and sets the flag at +0x5c.
+// @field Unknown +0x38 double field_0x38
+// @field Unknown +0x5c uint32_t field_0x5c
+void fn_00790FA0(void* self, double x) {
+    const double neg_half = mem_009324A8;
+    const double half = mem_00993828;
+    const double two = mem_0092C510;
+    const double three = mem_00993840;
+
+    lift_field<double>(self, 0x38) = x;
+
+    // Scratch table (16 doubles = 128 bytes) read by ext_00791210 as 32 dwords.
+    double table[16] = {};
+    table[0] = x * neg_half;
+    table[1] = x;
+    table[2] = x * neg_half;
+    table[3] = 0.0;
+    table[4] = two - x * half;
+    table[5] = x * half - three;
+    table[6] = 0.0;
+    table[7] = 1.0;
+    table[8] = x * half - two;
+    table[9] = three - x;
+    table[10] = x * half;
+    table[11] = 0.0;
+    table[12] = x * half;
+    table[13] = x * neg_half;
+    table[14] = 0.0;
+    table[15] = 0.0;
+
+    ext_00791210(self, table);
+    ext_00790D80(self, 4);
+    ext_00790E00(self, 1);
+    lift_field<uint32_t>(self, 0x5c) = 1;
+}
+} // namespace lift_00790FA0
