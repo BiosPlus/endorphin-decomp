@@ -2743,3 +2743,33 @@ void fn_00526CC0(void* self, const char* key) {
                  true);
 }
 } // namespace lift_00526CC0
+
+// [0x00526D40] sub_00526D40 (114 bytes)
+namespace lift_00526D40 {
+// Known callee 0x005247B0: sub_005247B0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005247B0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string constructor / destructor IAT slots.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_00526D40
+// @class Unknown
+// @summary Builds a temporary std::string from a C string argument, inserts it into the sorted Vector at self+0 (throwing if already present), then destroys the temporary.
+// @field Unknown +0x00 Vector* vector
+void fn_00526D40(void* self, const char* s) {
+    using StrCtor = void(__thiscall*)(void* str, const char* text);
+    using StrDtor = void(__thiscall*)(void* str);
+
+    void* key = ext_005247B0();
+
+    // Storage for a MSVC std::string (28 bytes on VS2005 / MSVCP80).
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(tmp, s);
+
+    ext_00475960(lift_field<void*>(self, 0), tmp, &key, true);
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_00526D40
