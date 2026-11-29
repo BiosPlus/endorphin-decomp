@@ -2915,3 +2915,30 @@ void fn_004EE6B0(void* self, const char* name) {
     strDtor(static_cast<void*>(tmp));
 }
 } // namespace lift_004EE6B0
+
+// [0x004E75C0] sub_004E75C0 (162 bytes)
+namespace lift_004E75C0 {
+// Known callee 0x004E74D0: medianOfThreeObjects. Leaf signature is (first, mid, last).
+// The asm pushes a 4th argument at every call site, but the callee never reads it.
+extern void ext_004E74D0(void** first, void** mid, void** last);
+
+// @name sortPivotNinther
+// @summary Orders first/mid/last by median-of-three when the range has <= 41 pointers; otherwise places a ninther (median of medians) pivot in mid.
+void fn_004E75C0(void** first, void** mid, void** last, void* unused) {
+    (void)unused; // 4th stack argument is forwarded by the asm but never read.
+
+    const std::ptrdiff_t count = last - first; // element count minus one, as in the asm (sar 2)
+    if (count <= 40) {
+        ext_004E74D0(first, mid, last);
+        return;
+    }
+
+    // s = (count + 1) / 8 (signed, truncating, matches the asm's cdq/and 7/sar 3 sequence).
+    const std::ptrdiff_t s = (count + 1) / 8;
+
+    ext_004E74D0(first, first + s, first + 2 * s);
+    ext_004E74D0(mid - s, mid, mid + s);
+    ext_004E74D0(last - 2 * s, last - s, last);
+    ext_004E74D0(first + s, mid, last - s);
+}
+} // namespace lift_004E75C0
