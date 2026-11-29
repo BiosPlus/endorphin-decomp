@@ -2659,3 +2659,41 @@ void fn_005DE780(void* self, const char* a1) {
     ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
 }
 } // namespace lift_005DE780
+
+// [0x005DE570] sub_005DE570 (165 bytes)
+namespace lift_005DE570 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45AEC;
+extern int mem_00B45AE8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertStaticNameIntoSortedVector_005DE570
+// @class Unknown
+// @summary Lazily constructs a function-local static object (guard bit in mem_00B45AEC), then inserts a std::string built from a1 into the sorted vector at self->+0x00 (throwing on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE570(void* self, const char* a1) {
+    // Function-local static guard: construct the static object once.
+    if ((static_cast<uint32_t>(mem_00B45AEC) & 1u) == 0) {
+        mem_00B45AEC = static_cast<int>(static_cast<uint32_t>(mem_00B45AEC) | 1u);
+        ext_0067A670(&mem_00B45AE8);
+        mem_00B45AE8 = 0x966fd4;
+    }
+
+    // Temporary std::string built from a1 (MSVC std::string constructor imported via IAT slot).
+    alignas(8) unsigned char tmp[0x18];
+    using StrCtor = void (*)(void* self_str, const char* s);
+    using StrDtor = void (*)(void* self_str);
+    reinterpret_cast<StrCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)))(tmp, a1);
+
+    // Pointer-to-static argument passed by address to the insert routine.
+    void* staticSlot = reinterpret_cast<void*>(&mem_00B45AE8);
+    void* sortedVector = lift_field<void*>(self, 0x00);
+    ext_00475960(sortedVector, tmp, &staticSlot, true);
+
+    reinterpret_cast<StrDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)))(tmp);
+}
+} // namespace lift_005DE570
