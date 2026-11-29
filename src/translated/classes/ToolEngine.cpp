@@ -741,3 +741,66 @@ void fn_00485430(void* self, void* arg1, void* arg2) {
 }
 } // namespace lift_00485320
 } // namespace lift_00485430
+
+// [0x004810B0]
+namespace lift_004810B0 {
+// @name ToolEngine::vfunc_22
+// @class ToolEngine
+// @summary Iterates over vector elements from field_0x10->vfunc_4(), calling vfunc_3 at +0xC on each, then invokes vfunc_0 on field_0x04 if non-null.
+// @field ToolEngine +0x04 void* field_0x04
+// @field ToolEngine +0x10 void* field_0x10
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0065D120(void* self);
+extern void* mem_00925134;
+
+extern void __thiscall fn_004810B0(void* self, int32_t arg0, int32_t arg1, float arg2) {
+    int32_t g = ext_00594000();
+    ext_0065D120(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(g))) + 0xfc);
+
+    void* sub = reinterpret_cast<uint8_t*>(self) + 0x10;
+    void* sub_vptr = *reinterpret_cast<void**>(sub);
+    using GetVecFn = void* (__thiscall*)(void*);
+    void* vec = (*reinterpret_cast<GetVecFn*>(reinterpret_cast<uint8_t*>(sub_vptr) + 0x10))(sub);
+
+    using InvalidParamFn = void (__cdecl*)(void);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uintptr_t* it = lift_field<uintptr_t*>(vec, 0x4);
+    if (it > lift_field<uintptr_t*>(vec, 0x8)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uintptr_t* end = lift_field<uintptr_t*>(vec, 0x8);
+        if (lift_field<uintptr_t*>(vec, 0x4) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uintptr_t*>(vec, 0x8)) {
+            invalid_param();
+        }
+
+        uint8_t* elem = reinterpret_cast<uint8_t*>(*it);
+        void* elem_sub = elem + 0xc;
+        void* elem_vptr = *reinterpret_cast<void**>(elem_sub);
+        using ElemFn = void (__thiscall*)(void*, int32_t, int32_t, float);
+        (*reinterpret_cast<ElemFn*>(reinterpret_cast<uint8_t*>(elem_vptr) + 0xc))(elem_sub, arg0, arg1, arg2);
+
+        if (it >= lift_field<uintptr_t*>(vec, 0x8)) {
+            invalid_param();
+        }
+        ++it;
+    }
+
+    void* f4 = lift_field<void*>(self, 0x4);
+    if (f4 != nullptr) {
+        void* f4_vptr = *reinterpret_cast<void**>(f4);
+        using VFunc0 = void (__thiscall*)(void*);
+        (*reinterpret_cast<VFunc0*>(f4_vptr))(f4);
+    }
+}
+} // namespace lift_004810B0
