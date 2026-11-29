@@ -67,3 +67,54 @@ uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
 
 } // namespace lift_00645A80
 } // namespace lift_00645A80
+
+// [0x00645880] NullRelationship::vfunc_41 (179 bytes)
+namespace lift_00645880 {
+extern int mem_00925134;
+
+// @name NullRelationship::vfunc_41
+// @class NullRelationship
+// @summary Stores the first three floats of the input vector as doubles into the
+//          element records at offsets +0x48, +0x60 and +0x78 of the buffer pointed to by
+//          this+0x10, validating that each element record range is non-empty and large enough.
+// @field NullRelationship +0x10 uint32_t field_0x10
+// @field NullRelationship +0x14 uint32_t field_0x14
+void fn_00645880(void* self, const float* v) {
+    // mem_00925134 holds the IAT slot of _invalid_parameter_noinfo (noreturn error handler).
+    auto invalid_parameter = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x10);
+    const uint32_t end = lift_field<uint32_t>(self, 0x14);
+
+    // Element count = (end - begin) / 12 (signed division), compared unsigned as in the original.
+    auto element_count = [](uint32_t b, uint32_t e) -> uint32_t {
+        const int32_t diff = static_cast<int32_t>(e - b);
+        return static_cast<uint32_t>(diff / 12);
+    };
+
+    auto store_double = [](uint32_t base, ptrdiff_t offset, float value) {
+        auto* dst = reinterpret_cast<double*>(static_cast<uintptr_t>(base) + static_cast<uintptr_t>(offset));
+        *dst = static_cast<double>(value);
+    };
+
+    // x -> element +0x48, requires count > 3
+    if (begin == 0 || element_count(begin, end) <= 3) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x48, v[0]);
+
+    // y -> element +0x60, requires count > 4
+    if (begin == 0 || element_count(begin, end) <= 4) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x60, v[1]);
+
+    // z -> element +0x78, requires count > 5
+    if (begin == 0 || element_count(begin, end) <= 5) {
+        invalid_parameter();
+    }
+    store_double(begin, 0x78, v[2]);
+
+    (void)self;
+}
+} // namespace lift_00645880
