@@ -15,13 +15,17 @@ struct Struct_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0069B680)
     // +0x14  float                    field_0x14  (evidence: 0x007C2E50)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x007D8470)
-    // +0x30  void*                    field_0x30  (evidence: 0x007A1940)
-    // +0x34  void*                    field_0x34  (evidence: 0x007A1940)
+    // +0x30  void*                    field_0x30  (evidence: 0x0079FCC0, 0x007A1940)
+    // +0x34  void*                    field_0x34  (evidence: 0x0079FCC0, 0x007A1940)
     // +0x40  uint16_t                 field_0x40  (evidence: 0x007BD310) // CONFLICT: multiple definitions at +0x40
-    // +0x40  void*                    field_0x40  (evidence: 0x007A1940) // CONFLICT: multiple definitions at +0x40
+    // +0x40  void*                    field_0x40  (evidence: 0x0079FCC0, 0x007A1940) // CONFLICT: multiple definitions at +0x40
     // +0x42  uint16_t                 field_0x42  (evidence: 0x007BD310)
-    // +0x44  void*                    field_0x44  (evidence: 0x007A1940)
+    // +0x44  void*                    field_0x44  (evidence: 0x0079FCC0, 0x007A1940)
     // +0x46  uint16_t                 field_0x46  (evidence: 0x007BD310)
     // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007BD310)
+    // +0x50  void*                    field_0x50  (evidence: 0x0079FCC0)
+    // +0x54  void*                    field_0x54  (evidence: 0x0079FCC0)
+    // +0x78  void*                    field_0x78  (evidence: 0x0079FCC0)
+    // +0x7C  void*                    field_0x7c  (evidence: 0x0079FCC0)
 };
 } // namespace lifted_layout
