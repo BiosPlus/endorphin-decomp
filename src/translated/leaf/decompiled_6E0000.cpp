@@ -3036,3 +3036,53 @@ void* fn_006EA030(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_006EA030
+
+// [0x006E9460] sub_006E9460 (160 bytes)
+namespace lift_006E9460 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (zero-inits the object, sets vtable, returns it)
+extern void* __thiscall ext_006B9D10(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (pure jump thunk; used here as the temp's destructor)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (assigns a C string into the temp)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006BA7C0: String::equals (1 if equal, 0 otherwise)
+extern int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+// Known callee 0x006BADB0: sub_006BADB0 (this-adjustor thunk: this+4, tail-calls sub_006E6340; yields a C string)
+extern const char* __fastcall ext_006BADB0(void* self);
+
+// Address-to-pointer helper: the target is a 32-bit image, so addresses are stored as uint32_t.
+template <typename T>
+inline T* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::findEntryByName_006E9460
+// @class Unknown
+// @summary Scans the entry array (count at +0x64, array at +0x74); returns the first entry object whose name thunk equals `name`, else null.
+// @field Unknown +0x64 int32_t field_0x64
+// @field Unknown +0x74 uint32_t field_0x74
+void* fn_006E9460(void* self, const char* name) {
+    // Stack temporary (original frame slot esp+0x14..esp+0x68) used as a String.
+    alignas(8) unsigned char tmp[0x54] = {};
+    (void)ext_006B9D10(tmp);
+
+    uint32_t result = 0;
+    const int32_t count = lift_field<int32_t>(self, 0x64);
+    for (int32_t i = 0; i < count; ++i) {
+        const uint32_t entries = lift_field<uint32_t>(self, 0x74);
+        const uint32_t elemAddr = *lift_ptr<uint32_t>(entries + 4u * static_cast<uint32_t>(i));
+        const uint32_t objAddr = *lift_ptr<uint32_t>(elemAddr);
+
+        const char* entryName = ext_006BADB0(lift_ptr<void>(objAddr));
+        (void)ext_006B9EC0(tmp, entryName);
+
+        if ((ext_006BA7C0(reinterpret_cast<const char* const*>(tmp), name) & 0xFF) != 0) {
+            result = objAddr;
+            break;
+        }
+    }
+
+    ext_006B9D70(tmp);
+    return lift_ptr<void>(result);
+}
+} // namespace lift_006E9460
