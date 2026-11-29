@@ -4267,3 +4267,57 @@ void fn_005C27F0(void* self, const char* name) {
     ext_00475960(vec, tmp.bytes, &staticRef, true);
 }
 } // namespace lift_005C27F0
+
+// [0x005C2920] sub_005C2920 (165 bytes)
+namespace lift_005C2920 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B43DA8;
+extern int mem_00B43DA4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// IAT slots: the linker places the imported function pointer at the address named by mem_X.
+template <class F>
+F importAt(int& slot) {
+    return *reinterpret_cast<F*>(&slot);
+}
+
+// MSVCP80 std::basic_string<char> ctor (const char*) and dtor, __thiscall: this = first arg.
+using StringCtorFn = void (*)(void* self, const char* s);
+using StringDtorFn = void (*)(void* self);
+
+} // namespace
+
+// @name insertNameIntoSortedVector_005C2920
+// @summary One-time guarded init of the static object at mem_00B43DA4, then builds a temporary std::string from the argument and inserts it (throwing on duplicate) into the vector referenced by self's first pointer, destroying the temporary afterwards.
+// @field Unknown +0x00 void* sortedVecPtr
+void fn_005C2920(void* self, const char* name) {
+    // Guard bit 0 of mem_00B43DA8: run the static initializer only once.
+    if ((mem_00B43DA8 & 1) == 0) {
+        mem_00B43DA8 |= 1;
+        // The original passes an uninitialised stack slot here; it is overwritten below, so 0 is passed.
+        ext_0067A670(&mem_00B43DA4, 0);
+        mem_00B43DA4 = 0x961D94;
+    }
+
+    // Temporary std::string (MSVC80 layout, opaque storage) built from the argument.
+    alignas(8) unsigned char tmp[0x20] = {};
+    StringCtorFn stringCtor = importAt<StringCtorFn>(mem_00924FE4);
+    stringCtor(tmp, name);
+
+    // The original stores the address of mem_00B43DA4 into a stack slot and passes its address as a2.
+    uintptr_t staticAddr = reinterpret_cast<uintptr_t>(&mem_00B43DA4);
+    uint32_t slot = static_cast<uint32_t>(staticAddr);
+
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    StringDtorFn stringDtor = importAt<StringDtorFn>(mem_00924FF4);
+    stringDtor(tmp);
+}
+} // namespace lift_005C2920
