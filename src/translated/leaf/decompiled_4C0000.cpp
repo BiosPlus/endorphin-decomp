@@ -4418,3 +4418,54 @@ void __fastcall fn_004C2330(void* this_ptr) {
     ext_00401D20(self);
 }
 } // namespace lift_004C2330
+
+// [0x004C46D0]
+namespace lift_004C46D0 {
+extern void ext_00673C20(void* self);
+extern uintptr_t mem_00925134;
+
+namespace {
+struct ListIter {
+    void* container;
+    void* node;
+};
+} // namespace
+
+// @name List::maxElementValue
+// @summary Iterates over a list of objects and returns the maximum float value from vtable[7] (0x1C), starting from 0.0f.
+// @field List +0x04 void* head
+float fn_004C46D0(void* self) {
+    float maxVal = 0.0f;
+    void* head = lift_field<void*>(self, 0x04);
+    ListIter iter{self, lift_field<void*>(head, 0x00)};
+
+    while (true) {
+        void* endNode = lift_field<void*>(self, 0x04);
+        if (!iter.container || iter.container != self) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (iter.node == endNode) {
+            break;
+        }
+        if (!iter.container) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (iter.node == lift_field<void*>(iter.container, 0x04)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+
+        void* obj = lift_field<void*>(iter.node, 0x28);
+        void** vtable = lift_field<void**>(obj, 0x00);
+        using GetValFn = float(__thiscall*)(void*);
+        float val = reinterpret_cast<GetValFn>(vtable[7])(obj);
+
+        if (maxVal < val) {
+            maxVal = val;
+        }
+
+        ext_00673C20(&iter);
+    }
+
+    return maxVal;
+}
+} // namespace lift_004C46D0
