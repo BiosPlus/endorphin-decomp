@@ -3011,3 +3011,80 @@ void* fn_0042BED0(void* self_p, void* out_p, uint8_t flag, uint32_t pos, uint32_
     return out_p;
 }
 } // namespace lift_0042BED0
+
+// [0x0042C770] sub_0042C770 (203 bytes)
+namespace lift_0042C770 {
+// Known callee 0x00420680: TreeIterator::increment (Advances a red-black tree iterator to the next in-order node.)
+// sub_00420680: thiscall, self = pointer to iterator {container, node}; advances node in place.
+extern void __thiscall ext_00420680(void* self);
+// sub_0042C1D0: thiscall, one tmp-out pointer + iterator {container, node}; erases one node.
+extern void __thiscall ext_0042C1D0(void* self, DWORD* tmpOut, DWORD container, DWORD node);
+// sub_0042C510: thiscall, one stack arg (subtree root); destroys the subtree (callee cleans stack).
+extern void __thiscall ext_0042C510(void* self, DWORD root);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern int mem_00925134;
+
+// Guest-address helpers: tree nodes are addressed by 32-bit guest pointers.
+static inline DWORD& guest_field(DWORD addr, ptrdiff_t off) {
+    return lift_field<DWORD>(reinterpret_cast<void*>(static_cast<uintptr_t>(addr)), off);
+}
+
+static inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name Tree::eraseRange_0042C770
+// @class Tree
+// @summary Range erase on a red-black tree: if the range spans begin()..end() it clears the tree, otherwise it erases each node in [first, last) and returns last.
+// @field Tree +0x04 uint32_t head
+// @field Tree +0x08 uint32_t size
+// @field TreeNode +0x00 uint32_t left
+// @field TreeNode +0x04 uint32_t parent
+// @field TreeNode +0x08 uint32_t right
+__thiscall void fn_0042C770(void* self, DWORD* out, DWORD firstContainer, DWORD firstNode,
+                            DWORD lastContainer, DWORD lastNode) {
+    const DWORD thisAddr = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+
+    if (firstContainer == 0 || firstContainer != thisAddr) {
+        invalid_parameter_noinfo();
+    }
+
+    DWORD header = lift_field<DWORD>(self, 0x04);
+    if (firstNode == guest_field(header, 0x00)) {
+        // first == begin(): check last's container before testing last == end().
+        if (lastContainer == 0 || lastContainer != thisAddr) {
+            invalid_parameter_noinfo();
+        }
+        header = lift_field<DWORD>(self, 0x04);
+        if (lastNode == header) {
+            // Full range: destroy the whole tree and reset the header to empty.
+            ext_0042C510(self, guest_field(header, 0x04));
+            guest_field(header, 0x04) = header;
+            lift_field<DWORD>(self, 0x08) = 0;
+            guest_field(header, 0x00) = header;
+            guest_field(header, 0x08) = header;
+            out[0] = thisAddr;
+            out[1] = guest_field(header, 0x00);
+            return;
+        }
+    }
+
+    // Element-wise erase loop over [first, last).
+    DWORD first[2] = {firstContainer, firstNode};
+    for (;;) {
+        if (first[0] == 0 || first[0] != lastContainer) {
+            invalid_parameter_noinfo();
+        }
+        if (first[1] == lastNode) {
+            out[0] = first[0];
+            out[1] = first[1];
+            return;
+        }
+        const DWORD oldContainer = first[0];
+        const DWORD oldNode = first[1];
+        ext_00420680(first);                       // advance first to its successor
+        DWORD tmp[2] = {0, 0};
+        ext_0042C1D0(self, tmp, oldContainer, oldNode);  // erase the node that was current
+    }
+}
+} // namespace lift_0042C770
