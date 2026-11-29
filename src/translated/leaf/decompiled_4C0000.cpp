@@ -3600,3 +3600,69 @@ void fn_004C99C0(MsvcString28 name, uint32_t flag) {
     str_dtor(&name);
 }
 } // namespace lift_004C99C0
+
+// [0x004C9AC0] sub_004C9AC0 (244 bytes)
+namespace lift_004C9AC0 {
+// MSVCP80 std::basic_string<char> member imports (IAT slots; the slot value is the function address).
+extern int mem_00924FEC;  // std::basic_string::empty() const, thiscall, returns bool
+extern int mem_00924FDC;  // std::basic_string::operator=(const string&), thiscall
+extern int mem_00924FF4;  // std::basic_string::~basic_string(), thiscall
+
+// Known callees (signatures taken from call-site stack layout).
+extern void* ext_0066AD10(void* out_str, uint32_t arg);        // cdecl, 2 args, caller cleans
+extern void* ext_004C7270(void* arg);                           // cdecl, returns arg unchanged
+extern void* __stdcall ext_006798D0(void* a, void* b);          // stdcall, returns object used as this
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_004C9860();                                    // returns address of static object
+extern void __thiscall ext_004C96D0(void* self, void* a, void* b, uint32_t c);
+extern void __thiscall ext_0043A910(void* self, void* a, void* b, uint32_t c);
+
+using StdStringEmptyFn  = bool (__thiscall*)(void* self);
+using StdStringAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StdStringDtorFn   = void (__thiscall*)(void* self);
+
+static inline bool string_empty(void* s) {
+    return reinterpret_cast<StdStringEmptyFn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+static inline void* string_assign(void* dst, const void* src) {
+    return reinterpret_cast<StdStringAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+static inline void string_dtor(void* s) {
+    reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// @name registerNamedStringEntry
+// @summary Fills an empty by-value std::string argument from a fallback string, optionally runs the type_info-name path on a scratch string, then registers the argument with the static object's subobjects at +0x04 and +0x14.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_004C9AC0(void* arg, uint8_t flag) {
+    // Portable form of the original 0x38-byte stack frame: tmp at +0x00, scratch at +0x1C
+    // (each an MSVC-layout std::string). The SEH trylevel bookkeeping is not reproduced.
+    alignas(8) uint8_t frame[0x38];
+    void* tmp = frame;
+    void* scratch = frame + 0x1C;
+
+    ext_0066AD10(tmp, 0x00A3A6ECu);
+
+    if (string_empty(arg)) {
+        string_assign(arg, tmp);
+    }
+
+    if (flag != 0) {
+        void* r = ext_004C7270(scratch);
+        void* self2 = ext_006798D0(r, tmp);
+        ext_006790C0(self2);
+        string_dtor(scratch);
+    }
+
+    void* obj = ext_004C9860();
+    uint32_t cb = 0x004C8B30u;  // value the original stores into the flag slot before passing its address
+    ext_004C96D0(static_cast<uint8_t*>(obj) + 0x04, arg, &cb, 1);
+    ext_0043A910(static_cast<uint8_t*>(obj) + 0x14, arg, tmp, 1);
+
+    string_dtor(tmp);
+    string_dtor(arg);
+}
+} // namespace lift_004C9AC0
