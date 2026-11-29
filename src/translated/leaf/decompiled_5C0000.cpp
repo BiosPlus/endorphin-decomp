@@ -4185,3 +4185,30 @@ void sub_005CE210()
     ext_005CE110(b, 1);
 }
 } // namespace lift_005CE210
+
+// [0x005C2740] sub_005C2740 (165 bytes)
+namespace lift_005C2740 {
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t mem_00B43D98;
+extern uint32_t mem_00B43D94;
+extern uint32_t mem_00924FE4; // import: basic_string(const char*)
+extern uint32_t mem_00924FF4; // import: ~basic_string()
+
+// @name Registry::AddUniqueName
+// @class Registry
+// @summary Inserts a string built from the given C string into the sorted vector at *this, throwing if already present.
+// @field Registry +0x00 void* names
+void fn_005C2740(void* self, const char* name) {
+    if (!(mem_00B43D98 & 1)) {
+        mem_00B43D98 |= 1;
+        ext_0067A670(&mem_00B43D94, 0);
+        mem_00B43D94 = 0x961be4;
+    }
+    alignas(8) char str[32];
+    ((void(*)(void*, const char*))(uintptr_t)mem_00924FE4)(str, name);
+    const void* slot = &mem_00B43D94;
+    ext_00475960(*(void**)self, str, &slot, true);
+    ((void(*)(void*))(uintptr_t)mem_00924FF4)(str);
+}
+} // namespace lift_005C2740

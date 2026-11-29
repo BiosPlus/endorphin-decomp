@@ -8,7 +8,8 @@
 // Recovered field layout for Registry:
 namespace lifted_layout {
 struct Registry_Fields {
-    // +0x0   void*                    nameVector  (evidence: 0x005FFF30)
+    // +0x0   void*                    nameVector  (evidence: 0x005FFF30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    names  (evidence: 0x005C2740) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t                  names  (evidence: 0x0062E020)
     // +0x14  uint8_t                  entries  (evidence: 0x0062E020)
 };
