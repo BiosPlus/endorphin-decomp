@@ -3673,3 +3673,16 @@ void fn_00576B50(void* self, void* out, bool addLeft, void* where, const void* v
     lift_field<void*>(out, 0x04) = x;
 }
 } // namespace lift_00576B50
+
+// [0x00577A60] sub_00577A60 (56 bytes)
+namespace lift_00577A60 {
+// Known callee 0x00576DB0: Unknown::forEachElementStride0xA0InitOrUnwind (Calls ext_00554040 on each non-null 0xA0-byte element of an array; on exception, destroys the elements already processed via ext_00553FF0 and rethrows.)
+extern void ext_00576DB0(uint8_t* begin, uint32_t count, uint32_t arg);
+
+// @name Unknown::forEachElementStride0xA0InitOrUnwindEnd
+// @summary Runs forEachElementStride0xA0InitOrUnwind over count 0xA0-byte elements starting at begin and returns the one-past-end pointer.
+uint8_t* fn_00577A60(uint8_t* begin, uint32_t count, uint32_t arg) {
+    ext_00576DB0(begin, count, arg);
+    return begin + static_cast<size_t>(count) * 0xA0u;
+}
+} // namespace lift_00577A60
