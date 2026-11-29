@@ -30,6 +30,7 @@ struct Unknown_Fields {
     // +0x0   void*                    __vfptr  (evidence: 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F7930, 0x006FC200) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t[0x1C] m_str0 (std::string copy of arg a)  (evidence: 0x006738D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (std::string, copy-constructed from a)  (evidence: 0x0046FB20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  active  (evidence: 0x006620E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t entries_base (pointer to 20-byte entry array, stored as 32-bit address)  (evidence: 0x007F0B60) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t* data_ptr (current buffer pointer; replaced by allocBuffer)  (evidence: 0x006B9B90) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 first dword, overwritten from* arg  (evidence: 0x006F8AD0) // CONFLICT: multiple definitions at +0x0
@@ -363,6 +364,7 @@ struct Unknown_Fields {
     // +0x4   std::string              str0  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              strMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   const char*              str_ptr  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subObject  (evidence: 0x006620E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subVptr  (evidence: 0x0079ADA0, 0x0079C1F0, 0x0079DCE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   ptr                      subobject  (evidence: 0x00486980, 0x006721D0, 0x006722B0, 0x006722D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 subobjectVtable  (evidence: 0x004F0A90) // CONFLICT: multiple definitions at +0x4
@@ -666,6 +668,7 @@ struct Unknown_Fields {
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  ownsObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t table_ptr (pointer to array of entry pointers)  (evidence: 0x006FC6E0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  rangeHolder  (evidence: 0x006620E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 rangeLast  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 rangePtr  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (bit 16 read)  (evidence: 0x006C9F50) // CONFLICT: multiple definitions at +0x10

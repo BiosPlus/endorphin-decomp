@@ -5479,3 +5479,28 @@ void __thiscall fn_00662080(void* self) {
     ext_00661F70(self, value);
 }
 } // namespace lift_00662080
+
+// [0x006620E0] sub_006620E0 (28 bytes)
+namespace lift_006620E0 {
+// Known callee 0x00466BA0: DispatchRangeWithDefault (Dispatches arg1 (or self->+0x24 when arg1 is 0) to every object pointer in the [+0x18, +0x1C) range, then forwards arg2 to ext_00678D70.)
+extern void ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+// Callee 0x0065EEB0 (366B, not lifted yet); takes this in ecx and one stack argument.
+extern void ext_0065EEB0(void* self, void* arg);
+
+// @name Unknown::InitRangeAndMarkActive_006620E0
+// @class Unknown
+// @summary Runs ext_0065EEB0 on the sub-object at +0x04, sets the active byte at +0x00 to 1, then dispatches the object range at +0x10 via fn_00466BA0 with arg1=0 and arg2=self.
+// @field Unknown +0x00 uint8_t active
+// @field Unknown +0x04 void* subObject
+// @field Unknown +0x10 uint8_t rangeHolder
+void fn_006620E0(void* self) {
+    void* sub = lift_field<void*>(self, 0x04);
+    ext_0065EEB0(sub, self);
+
+    lift_field<uint8_t>(self, 0x00) = 1;
+
+    void* range = static_cast<uint8_t*>(self) + 0x10;
+    // arg2 is the 32-bit value of self, matching the original uint32 stack argument.
+    ext_00466BA0(range, 0u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+}
+} // namespace lift_006620E0
