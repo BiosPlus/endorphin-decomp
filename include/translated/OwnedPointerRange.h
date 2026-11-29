@@ -9,10 +9,10 @@
 namespace lifted_layout {
 struct OwnedPointerRange_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x008703A0)
-    // +0x4   uint32_t                 begin  (evidence: 0x006246B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 begin  (evidence: 0x0046B120, 0x006246B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004EFE80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x004A6A10, 0x0056AF60, 0x0056B040) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t                 end  (evidence: 0x006246B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 end  (evidence: 0x0046B120, 0x006246B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x004EFE80) // CONFLICT: multiple definitions at +0x8
     // +0x8   void**                   field_0x08  (evidence: 0x004A5F70, 0x004EFA50, 0x0056AC20, 0x00675240) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    last  (evidence: 0x004A6A10, 0x0056AF60, 0x0056B040) // CONFLICT: multiple definitions at +0x8

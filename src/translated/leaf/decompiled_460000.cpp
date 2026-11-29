@@ -3618,3 +3618,43 @@ void fn_00468250() {
 }
 } // namespace lift_00468190
 } // namespace lift_00468250
+
+// [0x0046B120] sub_0046B120 (112 bytes)
+namespace lift_0046B120 {
+extern void ext_004B69A0(void* self, uint32_t index, uint32_t arg);
+// Known callee 0x00536230: deleteRangeChecked
+extern void ext_00536230(uint8_t* self, const void* owner, uint32_t* first, uint32_t* last);
+extern void* mem_00925134;
+
+// @name OwnedPointerRange::truncateFromIndex
+// @class OwnedPointerRange
+// @summary If index is within [begin, end), deletes the owned elements from begin+index to end, then calls sub_004B69A0(index, 0).
+// @field OwnedPointerRange +0x04 uint32_t begin
+// @field OwnedPointerRange +0x08 uint32_t end
+void fn_0046B120(void* self, uint32_t index) {
+    auto* w = reinterpret_cast<uint32_t*>(self);
+
+    if (w[1] != 0) {
+        uint32_t begin = w[1];
+        uint32_t end = w[2];
+        if (index < ((end - begin) >> 2)) {
+            if (begin > end) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            uint32_t b = w[1];
+            if (b > w[2]) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            uint32_t pos = b + 4 * index;
+            if (pos > w[2] || pos < w[1]) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            ext_00536230(static_cast<uint8_t*>(self),
+                         static_cast<const void*>(self),
+                         reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(pos)),
+                         reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(end)));
+        }
+    }
+    ext_004B69A0(self, index, 0);
+}
+} // namespace lift_0046B120
