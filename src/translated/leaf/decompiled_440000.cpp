@@ -3811,3 +3811,26 @@ void* __thiscall fn_00441330(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
     return self;
 }
 } // namespace lift_00441330
+
+// [0x00441630] sub_00441630 (144 bytes)
+namespace lift_00441630 {
+// @name sub_00441630
+// @summary Auto-lifted identical-shape clone of 0x00441330 (Unknown::initWithFloatRectAndDispatch_00441330).
+namespace lift_00441330 {
+extern void __thiscall ext_00440EE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_00493D90(void* self);
+
+// @name Unknown::initWithFloatRectAndDispatch_00441330
+// @class Unknown
+// @summary Packs four floats into a local temp, forwards five dwords to sub_00440EE0, installs vtable 0x932424 on self, then calls ext_00493D90 on the temp and returns self.
+// @field Unknown +0x00 void* vptr
+void* __thiscall fn_00441630(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             float f0, float f1, float f2, float f3) {
+    float tmp[4] = {f0, f1, f2, f3};
+    ext_00440EE0(self, a0, a1, a2, a3, a4);
+    *reinterpret_cast<uint32_t*>(self) = 0x93243C;
+    ext_00493D90(tmp);
+    return self;
+}
+} // namespace lift_00441330
+} // namespace lift_00441630
