@@ -3609,3 +3609,19 @@ void fn_0067DE70(void* self, float angle) {
     ext_0067DB10(self, m);
 }
 } // namespace lift_0067DE70
+
+// [0x00679C60] sub_00679C60 (18 bytes)
+namespace lift_00679C60 {
+// Known callee 0x00679A60: sub_00679A60 (279B). Receives the result of the previous call in ECX (__thiscall-style).
+extern void* __thiscall ext_00679A60(void* self);
+// Known callee 0x00679BE0: sub_00679BE0 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00679BE0();
+
+// @name sub_00679C60
+// @summary Calls the static-object initializer 0x00679BE0 and then passes its result as `this` to 0x00679A60.
+void* fn_00679C60(DWORD arg) {
+    (void)arg;
+    void* obj = ext_00679BE0();
+    return ext_00679A60(obj);
+}
+} // namespace lift_00679C60
