@@ -2250,3 +2250,54 @@ void __thiscall sub_00531B70(void* self, void* arg) {
     }
 }
 } // namespace lift_00531B70
+
+// [0x00530370]
+namespace lift_00530370 {
+extern void ext_0065C640(void* self);
+extern int ext_00543BC0(void* self, short value);
+extern void ext_0065C650(void* self);
+extern int mem_008A56C8;
+
+// @name Unknown::callLockedScale
+// @class Unknown
+// @summary Locks the critical section from owner's vfunc +0x1d8, forwards a scaled value to +0x64 object, calls owner's vfunc +0x154, then unlocks.
+// @field Unknown +0x10 void* owner
+// @field Unknown +0x64 void* scaleTarget
+void sub_00530370(void* self, int a1, int a2, int a3, int a4) {
+    (void)a1; (void)a3; (void)a4;
+    char* base = reinterpret_cast<char*>(self);
+    void* owner = *reinterpret_cast<void**>(base + 0x10);
+    void** vtbl = *reinterpret_cast<void***>(owner);
+    using GetLockFn = void* (*)(void*);
+    using VoidFn = void (*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vtbl[0x1d8 / 4])(owner);
+    ext_0065C640(lock);
+    ext_00543BC0(*reinterpret_cast<void**>(base + 0x64), static_cast<short>(a2));
+    owner = *reinterpret_cast<void**>(base + 0x10);
+    vtbl = *reinterpret_cast<void***>(owner);
+    reinterpret_cast<VoidFn>(vtbl[0x154 / 4])(owner);
+    ext_0065C650(lock);
+}
+} // namespace lift_00530370
+
+// [0x00536A30] sub_00536A30 (118 bytes)
+namespace lift_00536A30 {
+extern void ext_00493D90(void* self);
+extern void ext_005A6650(void* self);
+extern void ext_006A6D5C(void* obj, uint32_t size, uint32_t count, uintptr_t cb);
+extern void ext_0065C660(void* self);
+
+// @name Unknown::destroy_00536A30
+// @class Unknown
+// @summary Destructor: tears down members at +0x118, +0x10c and the array at +0x8, then runs base cleanup.
+// @field Unknown +0x08 uint8_t array_0x08
+// @field Unknown +0x10c uint8_t field_0x10c
+// @field Unknown +0x118 uint8_t field_0x118
+void fn_00536A30(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00493D90(base + 0x118);
+    ext_005A6650(base + 0x10c);
+    ext_006A6D5C(base + 0x8, 0x3c, 0x04, 0x00532C70u);
+    ext_0065C660(self);
+}
+} // namespace lift_00536A30
