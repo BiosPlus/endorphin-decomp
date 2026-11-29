@@ -3026,3 +3026,72 @@ void fn_00589690() {
     string_dtor(copyStr.raw);
 }
 } // namespace lift_00589690
+
+// [0x0058ABC0] sub_0058ABC0 (218 bytes)
+namespace lift_0058ABC0 {
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
+extern void* ext_00493EE0(void* self);
+// Known callee 0x00493F00: Unknown::forwardDispatchViaFirstField (Loads the pointer at self+0x00; if non-null, calls its vtable slot 45 and tail-dispatches the returned value to ext_005304E0 with it as `this`.)
+extern uint32_t ext_00493F00(void* self);
+// Known callee 0x00586D00: sub_00586D00 (74B, unlifted; thiscall with ecx = self)
+extern void ext_00586D00(void* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+// Known callee 0x006619D0: Unknown::copyFieldsFrom (Copy-assigns the three DWORD fields from src into self (skipping self-assignment) and sets the flag byte at +0x00 to 1; returns self.)
+extern void* ext_006619D0(void* self, const void* src);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+extern void* mem_00B40644;
+extern void* mem_00B40640;
+
+// Note: `ret 0x4` -> callee pops one stack argument that is never read; the function is thiscall (ecx = self).
+// Note: the object returned by ext_00594000 (not self) has +0x258 used as a pointer slot; its class is unknown.
+// @name Unknown::runLockedVtableSequence_0058ABC0
+// @class Unknown
+// @summary Under a CriticalSection lock taken on a lock object returned by a vtable method on the pointer in global object's slot +0x258, copies the global pair, calls two vtable methods on the embedded subobject at self+0x04, then calls helpers on self and on the slot, and finally leaves the lock.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xF0 uintptr_t field_0xF0
+void fn_0058ABC0(void* self) {
+    // Object pointer from the global-accessed helper.
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // slot = &obj->+0x258 ; P = *slot ; lock = P->vtable[+0x1d8](P)
+    void* slot = static_cast<uint8_t*>(obj) + 0x258;
+    void* P = lift_field<void*>(obj, 0x258);
+    void* vtP = lift_field<void*>(P, 0);
+    auto slot118 = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtP, 0x1d8));
+    void* lock = slot118(P);
+
+    ext_0065C640(lock);
+    ext_006619D0(mem_00B40640, mem_00B40644);
+
+    // Embedded subobject E = self+0x04; its first dword is its vtable pointer.
+    void* E = static_cast<uint8_t*>(self) + 0x04;
+    void* vtE = lift_field<void*>(E, 0);
+
+    // Local out buffer (the callee writes its result through the first stack arg).
+    alignas(4) uint8_t out[0x60] = {};
+
+    // E->vtable[+0x10](E, &out, self->+0xF0, mem_00B40640)
+    {
+        auto slot4 = reinterpret_cast<void (*)(void*, void*, uintptr_t, uintptr_t)>(lift_field<void*>(vtE, 0x10));
+        slot4(E, out, lift_field<uintptr_t>(self, 0xF0), reinterpret_cast<uintptr_t>(mem_00B40640));
+    }
+    float f = lift_field<float>(out, 0x50);
+    lift_field<float>(out, 0x30) = f;
+
+    // E->vtable[+0x00](E, &out, self->+0xF0, mem_00B40640)
+    {
+        auto slot0 = reinterpret_cast<void (*)(void*, void*, uintptr_t, uintptr_t)>(lift_field<void*>(vtE, 0));
+        slot0(E, out, lift_field<uintptr_t>(self, 0xF0), reinterpret_cast<uintptr_t>(mem_00B40640));
+    }
+
+    ext_00586D00(self);
+    ext_00493F00(slot);
+    ext_00493EE0(slot);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_0058ABC0
