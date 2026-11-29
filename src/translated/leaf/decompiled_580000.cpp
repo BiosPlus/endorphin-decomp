@@ -3620,3 +3620,80 @@ void* fn_00584DC0(void* a1) {
     return ext_005DCDA0(obj, casted);
 }
 } // namespace lift_00584DC0
+
+// [0x00588920] sub_00588920 (335 bytes)
+namespace lift_00588920 {
+// MFC80!ord_762 (operator new): called with allocation size, returns block or null.
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: self in ecx, src on stack); returns self.
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00584C30: builds a std::string from the type_info name of mem_00A2E2BC into a1; returns a1.
+extern void* ext_00584C30(void* a1);
+// Known callee 0x00587EE0: one-argument thiscall initializer on the block from operator new; returns its eax.
+extern void* ext_00587EE0(void* self);
+// Known callee 0x00870AD0: thiscall with one stack arg on the block from operator new; returns its eax.
+extern void* ext_00870AD0(void* self, const void* arg);
+// Known callee 0x006A6E9E: IAT thunk forwarding to MSVCR80!__RTDynamicCast.
+extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
+// Known callee 0x006A6DD2: IAT thunk forwarding to MSVCR80!_CxxThrowException (does not return).
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// .data object used as RTTI source type (pushed as an immediate).
+extern int mem_00A2E2BC;
+// RTTI target type_info (pushed as an immediate).
+extern int mem_00A2FC34;
+// RDATA string literal used as the message prefix (pushed as an immediate).
+extern int mem_0092F9D4;
+// _ThrowInfo passed to _CxxThrowException.
+extern int mem_009D47A4;
+// IAT slot: MSVCP80 basic_string(const char*) constructor.
+extern int mem_00924FE4;
+// IAT slot: MSVCP80 std::operator+(basic_string, basic_string).
+extern int mem_00924FD0;
+// RDATA entry listed in the metadata; not referenced by the disassembly (address-only, no runtime effect).
+extern int mem_00924FE8;
+
+// @name createTypedObjectOrThrow_00588920
+// @summary Returns a new 0x178-byte object initialized from a1 when a1 is null or dynamic-castable to the target RTTI type; otherwise builds an exception message from the type name and throws it.
+void* fn_00588920(void* a1) {
+    (void)&mem_00924FE8;
+
+    // Null input: allocate and run the default initializer.
+    if (a1 == nullptr) {
+        void* obj = ext_006A5C62(0x178);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00587EE0(obj);
+    }
+
+    // Non-null input: dynamic_cast to the target type.
+    void* matched = ext_006A6E9E(a1, 0, &mem_00A2E2BC, &mem_00A2FC34, 0);
+    if (matched != nullptr) {
+        void* obj = ext_006A5C62(0x178);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00870AD0(obj, matched);
+    }
+
+    // Cast failed: build "<literal><type name>" and throw a StringExceptionWithMember.
+    // Each std::string buffer is 0x20 bytes, matching the original stack slots.
+    alignas(8) unsigned char typeName[0x20];
+    void* typeNameStr = ext_00584C30(typeName);
+
+    alignas(8) unsigned char prefix[0x20];
+    (*reinterpret_cast<void* (**)(void*, const char*)>(&mem_00924FE4))(
+        prefix, reinterpret_cast<const char*>(&mem_0092F9D4));
+
+    alignas(8) unsigned char message[0x20];
+    void* msgResult = (*reinterpret_cast<void* (**)(void*, const void*, const void*)>(&mem_00924FD0))(
+        message, prefix, typeNameStr);
+
+    alignas(8) unsigned char exc[0x28];
+    ext_00403560(exc, msgResult);
+    ext_006A6DD2(exc, &mem_009D47A4);
+
+    // Unreachable: _CxxThrowException does not return.
+    return nullptr;
+}
+} // namespace lift_00588920
