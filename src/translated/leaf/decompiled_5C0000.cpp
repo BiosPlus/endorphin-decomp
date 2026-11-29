@@ -2514,3 +2514,43 @@ void fn_005C22E0(void* self, const char* arg1) {
     ext_00475960(vecObj, tmp.buf, &slot, true);
 }
 } // namespace lift_005C22E0
+
+// [0x005C2410] sub_005C2410 (114 bytes)
+namespace lift_005C2410 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B8420: getStaticObject_005B8420 (One-time guarded initializer for the static object at 0x00B43CD4 (guard bit 0 of 0x00B43CD8); sets its first DWORD to vtable 0x009611C4 and returns its address.)
+extern void* ext_005B8420();
+extern int mem_00924FE4; // MSVCP80 std::string(const char*) ctor, IAT slot
+extern int mem_00924FF4; // MSVCP80 std::string dtor, IAT slot
+
+// @name Unknown::insertCStringUniqueWithThrow_005C2410
+// @class Unknown
+// @summary Builds a temporary std::string from the C-string argument and inserts it into the vector at *this via ext_00475960 (throw-on-duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C2410(void* self, const char* name) {
+    // Stack frame, offsets relative to the entry-ESP-0x30 base used by the original:
+    //   +0x00 saved this (esi), +0x04 static object pointer, +0x08 temporary std::string (0x18 bytes)
+    struct Frame {
+        void* savedThis;
+        void* staticObj;
+        alignas(4) unsigned char str[0x18];
+    };
+    Frame f{};
+    f.savedThis = self;
+
+    using CtorFn = void(__thiscall*)(void* str, const char* s);
+    using DtorFn = void(__thiscall*)(void* str);
+
+    f.staticObj = ext_005B8420();
+
+    auto ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(f.str, name);
+
+    void* thisInner = *reinterpret_cast<void**>(self);
+    ext_00475960(thisInner, &f.staticObj, &f.savedThis, true);
+
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(f.str);
+}
+} // namespace lift_005C2410
