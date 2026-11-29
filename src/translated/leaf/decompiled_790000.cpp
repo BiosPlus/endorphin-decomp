@@ -2132,3 +2132,57 @@ uint8_t fn_00790E60(void* self) {
     return *(base + 0x65);
 }
 } // namespace lift_00790E60
+
+// [0x0079E130] sub_0079E130 (304 bytes)
+namespace lift_0079E130 {
+void __thiscall ext_006D2370(void* self);
+void* __thiscall ext_006D2390(void* self, void* arg);
+void __thiscall ext_006D80A0(void* self);
+void* __thiscall ext_00714920(void* self, void* arg);
+void __thiscall ext_007873F0(void* self, void* value);
+
+// @name Unknown::ForwardLocalByMode
+// @class Unknown
+// @summary Builds a temp from one of three sub-objects of *this (selected by mode 0/1/2), passes it to 0x007873F0 on a local, then forwards arg1 via 0x006D2390 with that local and returns arg1.
+// @field Unknown +0x00 void* subobj
+void* __thiscall fn_0079E130(void* self, void* arg1, uint32_t mode) {
+    // Local object (frame offset +0x0c in the original), constructed by ext_006D2370
+    // and destroyed at the end.
+    uint8_t local[0x20];
+    ext_006D2370(local);
+
+    // *this is a sub-object pointer. Mode selects an offset into it:
+    //   mode 0 -> +0x00, mode 1 -> +0x48, mode 2 -> +0x90.
+    // Other modes skip the temp path entirely.
+    void* subobj = lift_field<void*>(self, 0x00);
+    switch (mode) {
+    case 0: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714920(subobj, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    case 1: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714920(static_cast<uint8_t*>(subobj) + 0x48, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    case 2: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714920(static_cast<uint8_t*>(subobj) + 0x90, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    default:
+        break;
+    }
+
+    ext_006D2390(arg1, local);
+    ext_006D80A0(local);
+    return arg1;
+}
+} // namespace lift_0079E130
