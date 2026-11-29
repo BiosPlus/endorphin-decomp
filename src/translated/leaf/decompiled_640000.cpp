@@ -4882,3 +4882,67 @@ void fn_0064D9E0(void* self, const char* msg) {
 }
 } // namespace lift_005CDA10
 } // namespace lift_0064D9E0
+
+// [0x006467C0] sub_006467C0 (335 bytes)
+namespace lift_006467C0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x00645630: sub_00645630 (Auto-lifted identical-shape clone of 0x005FC050 (makeFromTypeName_005FC050).) cdecl, one out-pointer arg; returns a pointer to a std::string.
+extern void* ext_00645630(void* out);
+// Known callee 0x00645FB0: sub_00645FB0 (115B). ecx = new object, one stack arg = cast result. Signature not recovered; returns eax.
+extern void* ext_00645FB0(void* self, void* arg);
+// Known callee 0x00659D20: sub_00659D20 (132B). ecx = new object, no stack args; returns eax.
+extern void* ext_00659D20(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder; called with size 0xF8).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
+
+// Data references (MSVCP80 IAT slots, rdata literal, RTTI type descriptors, _ThrowInfo).
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) IAT slot (replaced by std::string)
+extern int mem_00924FD0;   // MSVCP80 operator+(string, string) IAT slot (replaced by std::string)
+extern const char mem_0092F9D4;   // literal prefix for the thrown message
+extern const char mem_00A9BCCC;   // source type_info for __RTDynamicCast
+extern const char mem_00A9BD30;   // target type_info for __RTDynamicCast
+extern const char mem_009D47A4;   // _ThrowInfo passed to _CxxThrowException
+
+// @name CastToTypedObjectOrThrow_006467C0
+// @summary Dynamic-cast arg to the target type; if arg is null build a default object via sub_00659D20; if the cast fails throw a message-carrying exception built from a literal prefix and a type name; otherwise allocate 0xF8 bytes and initialise them from the cast result via sub_00645FB0.
+// @field none (no direct member offsets accessed; only stack temporaries and the cast result are used)
+void* fn_006467C0(void* arg) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+
+    if (arg == nullptr) {
+        // Null path: allocate and initialise a default object.
+        void* obj = ext_006A5C62(0xF8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00659D20(obj);
+    }
+
+    void* casted = ext_006A6E9E(arg, 0, &mem_00A9BCCC, &mem_00A9BD30, 0);
+    if (casted == nullptr) {
+        // Cast failed: build "<prefix><type name>" and throw it wrapped in an exception object.
+        // out_slot is the 0x20-byte scratch region the original passed by address to sub_00645630.
+        alignas(8) unsigned char out_slot[0x20];
+        std::string* typeName = static_cast<std::string*>(ext_00645630(out_slot));
+        std::string message = std::string(&mem_0092F9D4) + *typeName;
+        // Exception object: vtable at +0, std::string member at +0x0C (0x1C bytes) -> 0x28 bytes.
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        // Not reached: _CxxThrowException does not return.
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0xF8);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_00645FB0(obj, casted);
+}
+} // namespace lift_006467C0
