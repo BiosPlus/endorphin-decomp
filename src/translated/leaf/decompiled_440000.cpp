@@ -3747,3 +3747,48 @@ void fn_0044BB40(void* self) {
 }
 } // namespace lift_0044B7E0
 } // namespace lift_0044BB40
+
+// [0x0044CAF0] sub_0044CAF0 (141 bytes)
+namespace lift_0044CAF0 {
+extern void ext_0044C540(void* self, uint32_t pos, uint32_t count, int flag, uint32_t value);
+extern int mem_00925134;
+
+// @name vectorRangeInsertHelper_0044CAF0
+// @class (none)
+// @summary Validates a [first,last) range inside a 4-byte-element buffer, calls the insert helper ext_0044C540, then writes the (self, new_end) pair into the out parameter.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0044CAF0(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value) {
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t ebx = 0;
+
+    if (first != 0 && last != first) {
+        if (first > last) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (pos != self_addr) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ebx = static_cast<uint32_t>(static_cast<int32_t>(count - first) >> 2);
+    }
+
+    first = lift_field<uint32_t>(self, 0x04);
+    ext_0044C540(self, pos, count, 1, value);
+
+    last = lift_field<uint32_t>(self, 0x08);
+    first = lift_field<uint32_t>(self, 0x04);
+    if (first > last) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    uint32_t new_end = first + ebx * 4;
+    if (new_end > last || new_end < first) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    lift_field<uint32_t>(out, 0x00) = self_addr;
+    lift_field<uint32_t>(out, 0x04) = new_end;
+}
+} // namespace lift_0044CAF0
