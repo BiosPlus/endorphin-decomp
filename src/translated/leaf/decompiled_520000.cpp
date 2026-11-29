@@ -2652,3 +2652,44 @@ uint32_t* fn_00521FF0(void* self, uint32_t* out, uint32_t p) {
     return out;
 }
 } // namespace lift_00521FF0
+
+// [0x00524480] sub_00524480 (140 bytes)
+namespace lift_00524480 {
+extern void ext_00662610(void* self, void* buf, const char* lit);
+extern void* ext_00474F00(void* self, void* buf, const char* p);
+extern uint32_t ext_00476360(void* self, void* buf);
+
+// MSVCP80 std::string assign / destructor thunks (IAT slots).
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+
+// @name ResolveStringIntoOut
+// @class <ClassName>
+// @summary Builds a std::string via ext_00662610 (literal 0xA438A8), optionally assigns through ext_00474F00 when p != null, stores ext_00476360's result into *out, destroys the string, returns out.
+// @field <ClassName> +0x08 <object> subobject passed to ext_00476360
+// @field <ClassName> +0x18 <object> subobject passed to ext_00474F00
+uint32_t* fn_00524480(void* self, uint32_t* out, const char* p) {
+    unsigned char* base = static_cast<unsigned char*>(self);
+
+    alignas(8) unsigned char buf[0x1c]; // std::string-sized local (MSVCP80 layout)
+
+    const char* lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00A438A8u));
+    ext_00662610(self, buf, lit);
+
+    if (p != nullptr) {
+        void* s = ext_00474F00(base + 0x18, buf, p);
+        using AssignFn = void (*)(void*);
+        auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+        assign(s);
+    }
+
+    uint32_t r = ext_00476360(base + 0x08, buf);
+    *out = r;
+
+    using DtorFn = void (*)(void*);
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(buf);
+
+    return out;
+}
+} // namespace lift_00524480
