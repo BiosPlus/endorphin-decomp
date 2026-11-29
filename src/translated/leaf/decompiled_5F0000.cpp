@@ -3374,3 +3374,40 @@ void fn_005F4CF0(void* self, const char* name) {
     ext_00475960(vec, &str, &result, true);
 }
 } // namespace lift_005F4CF0
+
+// [0x005F4D70] sub_005F4D70 (114 bytes)
+namespace lift_005F4D70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005F3850: sub_005F3850 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005F3850();
+extern uint32_t mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor slot
+extern uint32_t mem_00924FF4;  // MSVCP80 basic_string dtor slot
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005F4D70
+// @class Unknown
+// @summary Fetches the static object from ext_005F3850, builds a temporary std::string from name, inserts it into the sorted vector at this+0x00 (duplicate insertion throws), then destroys the temporary.
+// @field Unknown +0x00 void* m_pSortedVector
+
+using StringCtorFn = void (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+void fn_005F4D70(void* self, const char* name) {
+    // Result of the static-object accessor; its address is passed as a2.
+    void* obj = ext_005F3850();
+
+    // Temporary MSVC std::string (opaque 0x20-byte buffer) built from name.
+    alignas(8) uint8_t tmp[0x20] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, name);
+
+    // a2 is the address of the local holding obj.
+    const void* a2 = &obj;
+
+    // ECX for the callee is the vector pointer stored at this+0x00.
+    ext_00475960(lift_field<void*>(self, 0), tmp, a2, true);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_005F4D70
