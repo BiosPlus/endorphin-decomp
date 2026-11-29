@@ -1984,3 +1984,84 @@ void* fn_0063F6B0(void* self) {
     return self;
 }
 } // namespace lift_0063F6B0
+
+// [0x0063F7B0] sub_0063F7B0 (243 bytes)
+namespace lift_0063F7B0 {
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void ext_0059E220(void* self);
+// Known callee 0x0063F150: tree insert helper; writes/returns a 2-word {iterator-tree, iterator-node} pair.
+extern void* ext_0063F150(void* self, void** outSlot, int flag, void* node, const void* key);
+// MSVCP80 std::operator<(const std::string&, const std::string&) IAT slot (cdecl).
+extern int mem_00924EF4;
+
+namespace {
+
+// Two-word MSVC8 std::_Tree iterator as laid out on the stack: {container, node}.
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+} // namespace
+
+// @name std::_Tree::insertUniqueStringKey (sub_0063F7B0)
+// @class std::_Tree
+// @summary Finds the insertion point for a std::string key; returns {iterator, inserted} as pair<iterator,bool>.
+// @field std::_Tree +0x04 void* _Myhead
+// @field std::_Tree_node +0x00 void* _Left
+// @field std::_Tree_node +0x04 void* _Parent
+// @field std::_Tree_node +0x08 void* _Right
+// @field std::_Tree_node +0x0C std::string _Key
+// @field std::_Tree_node +0x2D bool _Isnil
+void fn_0063F7B0(void* self, void* out, const void* key) {
+    using StrLess = bool (*)(const void*, const void*);
+    auto str_less = reinterpret_cast<StrLess>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* node = lift_field<void*>(head, 0x04);   // root = head->_Parent
+    void* last = head;
+    bool flag = true;
+
+    // Descend: go left when key < node.key, otherwise right, until nil.
+    while (lift_field<uint8_t>(node, 0x2D) == 0) {
+        last = node;
+        flag = str_less(key, static_cast<uint8_t*>(node) + 0x0C);
+        node = flag ? lift_field<void*>(node, 0x00) : lift_field<void*>(node, 0x08);
+    }
+
+    node = last;
+    TreeIter it{self, node};
+
+    // Shared tail: insert key relative to 'where' and write pair<iterator,bool>{result,true}.
+    auto insert_and_return = [&](void* where, int insertLeft) {
+        TreeIter slot{};
+        TreeIter* r = static_cast<TreeIter*>(
+            ext_0063F150(self, reinterpret_cast<void**>(&slot), insertLeft, where, key));
+        lift_field<void*>(out, 0x00) = r->tree;
+        lift_field<void*>(out, 0x04) = r->node;
+        lift_field<uint8_t>(out, 0x08) = 1;
+    };
+
+    if (flag) {
+        if (last == lift_field<void*>(head, 0x00)) {
+            // Insert at leftmost position.
+            insert_and_return(last, 1);
+            return;
+        }
+        // Step back one node from the insertion point.
+        ext_0059E220(&it);
+        node = it.node;
+    }
+
+    // Check whether the candidate's key is less than key.
+    if (!str_less(static_cast<uint8_t*>(node) + 0x0C, key)) {
+        // Equal key already present: return {candidate, false}.
+        lift_field<void*>(out, 0x00) = self;
+        lift_field<void*>(out, 0x04) = node;
+        lift_field<uint8_t>(out, 0x08) = 0;
+        return;
+    }
+
+    insert_and_return(node, flag ? 1 : 0);
+}
+} // namespace lift_0063F7B0
