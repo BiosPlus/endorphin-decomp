@@ -4531,3 +4531,81 @@ void fn_004AD8B0(void* self) {
                  reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAD4)));
 }
 } // namespace lift_004AD8B0
+
+// [0x004A6970]
+namespace lift_004A6970 {
+// @name PtrVector::PtrVector
+// @class PtrVector
+// @summary Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.
+// @field PtrVector +0x04 void* begin
+// @field PtrVector +0x08 void* end
+// @field PtrVector +0x0c void* cap
+
+
+extern void ext_00405FB0(void* self);
+extern void* ext_004A59A0(uint32_t count);
+extern void ext_0046B190(void* self);
+extern void* ext_00480700(uint32_t addr);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_006A5C5C(void);
+extern void (*mem_00925134)(void);
+extern int (*mem_009251EC)(void* dst, size_t dst_size, const void* src, size_t count);
+
+void* __thiscall fn_004A6970(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    uintptr_t o_begin = lift_field<uintptr_t>(o, 0x04);
+    uint32_t count = 0;
+    if (o_begin != 0) {
+        uintptr_t o_end = lift_field<uintptr_t>(o, 0x08);
+        count = static_cast<uint32_t>(static_cast<int32_t>(o_end - o_begin) >> 2);
+    }
+
+    lift_field<uintptr_t>(s, 0x04) = 0;
+    lift_field<uintptr_t>(s, 0x08) = 0;
+    lift_field<uintptr_t>(s, 0x0C) = 0;
+
+    if (count != 0) {
+        if (count > 0x3FFFFFFFu) {
+            ext_00405FB0(nullptr);
+        }
+
+        void* buf = ext_004A59A0(count);
+        uintptr_t buf_addr = reinterpret_cast<uintptr_t>(buf);
+        lift_field<uintptr_t>(s, 0x04) = buf_addr;
+        lift_field<uintptr_t>(s, 0x08) = buf_addr;
+        lift_field<uintptr_t>(s, 0x0C) = buf_addr + static_cast<uintptr_t>(count) * 4u;
+
+        uintptr_t end_addr = lift_field<uintptr_t>(o, 0x08);
+        if (lift_field<uintptr_t>(o, 0x04) > end_addr) {
+            mem_00925134();
+        }
+        uintptr_t begin_addr = lift_field<uintptr_t>(o, 0x04);
+        if (begin_addr > lift_field<uintptr_t>(o, 0x08)) {
+            mem_00925134();
+        }
+
+        uint32_t copy_count = static_cast<uint32_t>(static_cast<int32_t>(end_addr - begin_addr) >> 2);
+        size_t copy_bytes = static_cast<size_t>(copy_count) * 4u;
+        uintptr_t dst_addr = lift_field<uintptr_t>(s, 0x04);
+        uintptr_t new_end = dst_addr + copy_bytes;
+
+        if (copy_bytes != 0) {
+            mem_009251EC(
+                reinterpret_cast<void*>(dst_addr),
+                copy_bytes,
+                reinterpret_cast<const void*>(begin_addr),
+                copy_bytes
+            );
+        }
+        lift_field<uintptr_t>(s, 0x08) = new_end;
+    }
+
+    return self;
+    (void)&ext_0046B190;
+    (void)&ext_00480700;
+    (void)&ext_00596660;
+    (void)&ext_006A5C5C;
+}
+} // namespace lift_004A6970
