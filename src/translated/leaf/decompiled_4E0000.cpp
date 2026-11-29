@@ -2797,3 +2797,38 @@ void fn_004E9040(void* /*arg0 (unused)*/, void* self) {
     }
 }
 } // namespace lift_004E9040
+
+// [0x004EE430] sub_004EE430 (165 bytes)
+namespace lift_004EE430 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00AE79E0;
+extern int mem_00AE79DC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::registerNameOnce_004EE430
+// @class Unknown
+// @summary Lazily initializes a function-static sentinel object, then inserts a copy of the given name string into the sorted vector held at +0x00 (throws on duplicate).
+// @field Unknown +0x00 void* sortedVector
+void fn_004EE430(void* self, const char* name) {
+    // Function-local static guard (bit 0 of mem_00AE79E0).
+    if ((mem_00AE79E0 & 1) == 0) {
+        mem_00AE79E0 |= 1;
+        ext_0067A670(&mem_00AE79DC);
+        mem_00AE79DC = 0x0094BBFC;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 28 bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FE4))(tmp, name);
+
+    const void* slot = &mem_00AE79DC;
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, tmp, &slot, true);
+
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_004EE430
