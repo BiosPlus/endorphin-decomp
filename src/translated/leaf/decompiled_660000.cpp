@@ -6988,3 +6988,28 @@ void* fn_00662440(void* out, void* typeinfo) {
     return out;
 }
 } // namespace lift_00662440
+
+// [0x0066A9D0] sub_0066A9D0 (49 bytes)
+namespace lift_0066A9D0 {
+// Known callee 0x0066A770: Unknown::EnsureCapacityGrow (Ensures the owned char buffer holds at least minCapacity bytes: doubles capacity (default 0x80) until it exceeds the request, reallocates, copies the old NUL-terminated string and frees the old buffer.)
+extern void ext_0066A770(void* self, uint32_t minCapacity);
+
+// @name Unknown::appendChar_0066A9D0
+// @class Unknown
+// @summary Appends one byte to the owned NUL-terminated char buffer (growing it first if needed) and re-terminates the string.
+// @field Unknown +0x00 char* buffer
+// @field Unknown +0x04 uint32_t length
+// @field Unknown +0x08 uint32_t capacity
+char* fn_0066A9D0(void* self, uint8_t ch) {
+    uint32_t newLen = lift_field<uint32_t>(self, 0x04) + 1;
+    if (newLen >= lift_field<uint32_t>(self, 0x08)) {
+        ext_0066A770(self, newLen);
+    }
+    char* buf = lift_field<char*>(self, 0x00);
+    buf[lift_field<uint32_t>(self, 0x04)] = static_cast<char>(ch);
+    lift_field<uint32_t>(self, 0x04) = newLen;
+    buf = lift_field<char*>(self, 0x00);
+    buf[newLen] = '\0';
+    return lift_field<char*>(self, 0x00);
+}
+} // namespace lift_0066A9D0
