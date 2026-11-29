@@ -1763,3 +1763,58 @@ int fn_007D5F50(void* self, uint32_t mode) {
     return result;
 }
 } // namespace lift_007D5F50
+
+// [0x007D5A40] sub_007D5A40 (159 bytes)
+namespace lift_007D5A40 {
+// @name Unknown::transformPointByMatrix_007D5A40
+// @class Unknown
+// @summary Calls a vtable-dispatched helper to get a 3-float point, then writes its 4x4 (column-major) transform into out[0..2].
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x00 uintptr_t field_0x00_vtbl
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x00 float field_0x00_m
+// @field Unknown +0x04 float field_0x04_m
+// @field Unknown +0x08 float field_0x08_m
+// @field Unknown +0x10 float field_0x10_m
+// @field Unknown +0x14 float field_0x14_m
+// @field Unknown +0x18 float field_0x18_m
+// @field Unknown +0x20 float field_0x20_m
+// @field Unknown +0x24 float field_0x24_m
+// @field Unknown +0x28 float field_0x28_m
+// @field Unknown +0x30 float field_0x30_m
+// @field Unknown +0x34 float field_0x34_m
+// @field Unknown +0x38 float field_0x38_m
+void fn_007D5A40(void* self, float* out, uint32_t arg3) {
+    // self points at a slot holding the first object (obj); self+4 holds a 4x4 float matrix.
+    void* obj = lift_field<void*>(self, 0x00);
+
+    // Dispatch: low byte of obj's vtable pointer indexes a 40-byte-stride table
+    // located at (obj->field_0x0c->field_0x20); fn pointer is at entry+8.
+    uintptr_t vtbl = lift_field<uintptr_t>(obj, 0x00);
+    void* sub = lift_field<void*>(obj, 0x0c);
+    void* table = lift_field<void*>(sub, 0x20);
+    uintptr_t idx = vtbl & 0xff;
+    auto fn = reinterpret_cast<int (*)(void*, float*, uint32_t)>(
+        lift_field<uintptr_t>(table, static_cast<ptrdiff_t>(8 + idx * 40)));
+
+    float tmp[3] = {0.0f, 0.0f, 0.0f};
+    if (fn(obj, tmp, arg3) == 0) {
+        return;
+    }
+
+    void* m = lift_field<void*>(self, 0x04);
+    const float t0 = tmp[0];
+    const float t1 = tmp[1];
+    const float t2 = tmp[2];
+
+    // Same accumulation order as the x87 original: ((a*t0 + b*t1) + c*t2) + d
+    out[0] = lift_field<float>(m, 0x00) * t0 + lift_field<float>(m, 0x10) * t1
+           + lift_field<float>(m, 0x20) * t2 + lift_field<float>(m, 0x30);
+    out[1] = lift_field<float>(m, 0x04) * t0 + lift_field<float>(m, 0x14) * t1
+           + lift_field<float>(m, 0x24) * t2 + lift_field<float>(m, 0x34);
+    out[2] = lift_field<float>(m, 0x08) * t0 + lift_field<float>(m, 0x18) * t1
+           + lift_field<float>(m, 0x28) * t2 + lift_field<float>(m, 0x38);
+}
+} // namespace lift_007D5A40
