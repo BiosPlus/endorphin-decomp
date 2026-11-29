@@ -2205,3 +2205,48 @@ void __cdecl fn_0080A6A0(const char* src) {
     ext_0080B610(buf, src);
 }
 } // namespace lift_0080A6A0
+
+// [0x0080A800]
+namespace lift_0080A800 {
+// @name logFormattedToTlsBuffer
+// @summary Appends formatted output to the per-thread TLS buffer, flushing via sub_0080A720 if needed and truncating if still too large.
+// @field TlsBufferDesc +0x00 uint32_t capacity
+// @field TlsBufferDesc +0x04 uint32_t buffer
+
+
+extern uint32_t mem_00B62020;
+
+void* ext_0080AC50();
+void ext_0080A720(void* desc);
+uint32_t ext_0080B670(uint32_t str);
+void ext_0080F7F0(uint32_t buf, uint32_t fmt, uint32_t arg1);
+uint32_t ext_0080F8C0(uint32_t buf, uint32_t size, uint32_t fmt, uint32_t arg1);
+
+void fn_0080A800(uint32_t fmt, uint32_t arg1) {
+    if (mem_00B62020 == 0) {
+        return;
+    }
+
+    uint8_t* desc = static_cast<uint8_t*>(ext_0080AC50());
+    uint32_t cur_len = ext_0080B670(lift_field<uint32_t>(desc, 0x04));
+    uint32_t fmt_len = ext_0080B670(fmt);
+    uint32_t capacity = lift_field<uint32_t>(desc, 0x00);
+
+    if (fmt_len + cur_len + 0x0A >= capacity) {
+        ext_0080A720(desc);
+        fmt_len = ext_0080B670(fmt);
+        capacity = lift_field<uint32_t>(desc, 0x00);
+        if (fmt_len + cur_len + 0x0A >= capacity) {
+            uint32_t buf = lift_field<uint32_t>(desc, 0x04);
+            ext_0080F8C0(buf + cur_len, capacity - cur_len, fmt, arg1);
+            uint32_t cap2 = lift_field<uint32_t>(desc, 0x00);
+            uint32_t buf2 = lift_field<uint32_t>(desc, 0x04);
+            *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(buf2 + cap2 - 1)) = 0;
+            return;
+        }
+    }
+
+    uint32_t buf = lift_field<uint32_t>(desc, 0x04);
+    ext_0080F7F0(buf + cur_len, fmt, arg1);
+}
+} // namespace lift_0080A800
