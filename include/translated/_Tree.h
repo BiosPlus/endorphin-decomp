@@ -15,6 +15,7 @@ struct _Tree_Fields {
     // +0x4   void*                    _Myhead  (evidence: 0x00492D00, 0x005994F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00596460) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                head  (evidence: 0x005DF300) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 head  (evidence: 0x005976A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x0046A810, 0x0046A970, 0x0046AB70, 0x0048AC80, 0x004A6AF0, 0x004AE420, 0x00599210, 0x005A5690, 0x005AE4E0, 0x005AEC70) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (head/sentinel node pointer)  (evidence: 0x005ED680) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 _Mysize  (evidence: 0x00492D00, 0x005994F0) // CONFLICT: multiple definitions at +0x8

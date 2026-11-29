@@ -3078,3 +3078,91 @@ void* __thiscall fn_00596460(void* self, void* result, uint8_t flag, void* hint_
     return result;
 }
 } // namespace lift_00596460
+
+// [0x005976A0] sub_005976A0 (243 bytes)
+namespace lift_005976A0 {
+// Known callee 0x005948E0: TreeIterator::decrement (Decrements a red-black tree iterator to the previous node, invoking _invalid_parameter_noinfo on invalid state.)
+extern void __thiscall ext_005948E0(void* self);
+// Known callee 0x00596460: _Tree::InsertStringKeyAtHint (Inserts a new string-keyed node at the hint position of a red-black tree, rebalances the tree, and writes {tree, node} to the result pointer.)
+extern void* __thiscall ext_00596460(void* self, void* result, uint8_t flag, void* hint_in, const void* key);
+// MSVCP80 import slot: std::operator<(const std::string&, const std::string&) -> bool, __cdecl.
+extern void* mem_00924EF4;
+
+namespace {
+
+// Pointer slots are 32-bit in the original (x86) layout.
+inline void* ptr_at(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+inline uint32_t to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void set_ptr_at(void* base, ptrdiff_t off, const void* v) {
+    lift_field<uint32_t>(base, off) = to_u32(v);
+}
+
+inline bool string_less(const void* a, const void* b) {
+    using StrLessFn = bool (__cdecl*)(const void*, const void*);
+    return reinterpret_cast<StrLessFn>(mem_00924EF4)(a, b);
+}
+
+// Copies an insert result {node, tree} from ret into out as pair<iterator, bool(true)>.
+inline void* store_inserted(void* out, void* ret) {
+    set_ptr_at(out, 0x0, ptr_at(ret, 0x0));
+    set_ptr_at(out, 0x4, ptr_at(ret, 0x4));
+    lift_field<uint8_t>(out, 0x8) = 1;
+    return out;
+}
+
+}  // namespace
+
+// @name _Tree::InsertStringKeyUnique
+// @class _Tree
+// @summary Searches a string-keyed red-black tree for key; if absent, inserts it at the hint and returns {tree, node, true}, otherwise returns {tree, node, false}.
+// @field _Tree +0x04 uint32_t head
+// @field _TreeNode +0x00 uint32_t left
+// @field _TreeNode +0x04 uint32_t parent
+// @field _TreeNode +0x08 uint32_t right
+// @field _TreeNode +0x0C std::string key
+// @field _TreeNode +0x31 uint8_t isnil
+void* __thiscall fn_005976A0(void* self, void* out, const void* key) {
+    void* head = ptr_at(self, 0x4);
+    void* parent = head;
+    void* node = ptr_at(head, 0x4);  // root
+    uint8_t comp = 1;
+
+    // Descend to the insertion leaf; parent is the last real node visited.
+    while (!lift_field<uint8_t>(node, 0x31)) {
+        parent = node;
+        comp = string_less(key, static_cast<uint8_t*>(node) + 0xC) ? 1 : 0;
+        node = ptr_at(node, comp ? 0x0 : 0x8);
+    }
+
+    void* hit = parent;
+    if (comp) {
+        void* leftmost = ptr_at(head, 0x0);
+        if (parent == leftmost) {
+            // key precedes all existing keys: insert as left child of parent.
+            void* ret = ext_00596460(self, out, 1, parent, key);
+            return store_inserted(out, ret);
+        }
+        // Step the iterator {tree, parent} back to its predecessor.
+        uint32_t it[2] = {to_u32(self), to_u32(parent)};
+        ext_005948E0(it);
+        hit = ptr_at(it, 0x4);
+    }
+
+    if (string_less(static_cast<uint8_t*>(hit) + 0xC, key)) {
+        void* ret = ext_00596460(self, out, comp, parent, key);
+        return store_inserted(out, ret);
+    }
+
+    // Key already present.
+    set_ptr_at(out, 0x0, self);
+    set_ptr_at(out, 0x4, hit);
+    lift_field<uint8_t>(out, 0x8) = 0;
+    return out;
+}
+} // namespace lift_005976A0
