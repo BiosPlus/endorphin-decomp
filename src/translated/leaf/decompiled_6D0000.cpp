@@ -5526,3 +5526,21 @@ void __thiscall fn_006DEAB0(void* self) {
     lift_field<void*>(base, 0x3c) = nullptr;
 }
 } // namespace lift_006DEAB0
+
+// [0x006D2AD0]
+namespace lift_006D2AD0 {
+extern void* __thiscall ext_006D2390(void* self, const void* arg1);
+extern int32_t __thiscall ext_006D2B30(void* self, int32_t start, const void* value);
+extern void __cdecl ext_006D80A0(void);
+
+// @name Unknown::findApproxEqualVec3dFromStart
+// @class Unknown
+// @summary Copies the 32-byte argument into a temporary buffer, calls ext_006D2B30 with start=-1, runs cleanup, and returns the index.
+int32_t __thiscall fn_006D2AD0(void* self, const void* value) {
+    uint8_t buf[32];
+    ext_006D2390(buf, value);
+    int32_t result = ext_006D2B30(self, -1, buf);
+    ext_006D80A0();
+    return result;
+}
+} // namespace lift_006D2AD0
