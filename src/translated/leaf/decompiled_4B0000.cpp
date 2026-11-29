@@ -4688,3 +4688,71 @@ DWORD fn_004BBC20(void* self, DWORD arg) {
     return *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(it));
 }
 } // namespace lift_004BBC20
+
+// [0x004B56D0] sub_004B56D0 (327 bytes)
+namespace lift_004B56D0 {
+// Known callee 0x0041A920: thiscall insert of a pointer into the output container.
+extern void __thiscall ext_0041A920(void* self, void* arg);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x004B0F50: StringFlagsInit (sets four flag bytes, default-constructs the string at +0x04, returns this)
+extern void* __thiscall ext_004B0F50(void* self);
+// Known callee 0x004B0F80: deserializeProps (deserializes string/int/bool properties from src into self)
+extern void __thiscall ext_004B0F80(void* self, void* src);
+// Known callee 0x004B51F0: sub_004B51F0 (Auto-lifted identical-shape clone of 0x0050BE20 (Vector_eraseTailChecked).)
+extern void __thiscall ext_004B51F0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new)
+extern void* __cdecl ext_006A5C62(size_t size);
+// Import slot for MSVCR80!_invalid_parameter_noinfo; holds the target address.
+extern int mem_00925134;
+// Import slot for MSVCP80 operator==(const basic_string&, const char*); holds the target address.
+extern int mem_00924FC0;
+
+// Checked vector iterator layout used by advanceIteratorUntilMatch: {owner, container, element slot}.
+struct CheckedVecIter {
+    void* owner;
+    void* container;
+    void* ptr;
+};
+
+// @name Unknown::cloneNamedEntriesInto_004B56D0
+// @class Unknown
+// @summary Optionally erases the tail of `out` first, then walks the checked vector embedded at self+0x24 (using the predicate-advancing iterator helper); for each entry whose string at +0x04 equals `name`, allocates a 0x24-byte object, deserializes it from that entry, and appends it to `out`.
+// @field Unknown +0x24 uint8_t[8] field_0x24 (embedded checked vector header; only its address is taken)
+// @field Unknown +0x28 void* field_0x28 (vector begin slot)
+// @field Unknown +0x2C void* field_0x2c (vector end slot)
+void fn_004B56D0(void* self, void* out, const char* name, bool clear) {
+    if (clear) {
+        ext_004B51F0(out);
+    }
+
+    void* vec = static_cast<uint8_t*>(self) + 0x24;
+    void* begin = lift_field<void*>(vec, 4);
+    void* end = lift_field<void*>(vec, 8);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        // checked-iterator range invariant violated: call _invalid_parameter_noinfo via its slot
+        auto invalid_param = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+        invalid_param();
+    }
+
+    CheckedVecIter it{vec, vec, begin};
+    ext_00427A60(&it);
+    CheckedVecIter last{vec, vec, end};
+    ext_00427A60(&last);
+
+    using StrEqFn = bool (*)(const void* str, const char* rhs);
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+
+    while (reinterpret_cast<uintptr_t>(it.ptr) < reinterpret_cast<uintptr_t>(last.ptr)) {
+        void* entry = *reinterpret_cast<void**>(it.ptr);
+        if (str_eq(static_cast<uint8_t*>(entry) + 4, name)) {
+            void* obj = ext_006A5C62(0x24);
+            void* made = obj ? ext_004B0F50(obj) : nullptr;
+            ext_004B0F80(made, entry);
+            ext_0041A920(out, &obj);
+        }
+        it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_004B56D0
