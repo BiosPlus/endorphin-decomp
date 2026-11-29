@@ -3565,3 +3565,33 @@ void* __thiscall fn_00789A30(
     return self;
 }
 } // namespace lift_00789A30
+
+// [0x007865D0]
+namespace lift_007865D0 {
+// @name sub_007865D0
+// @summary Initializes fields at +0x78 and +0x80 from global helpers, then calls sub_007857F0 on self.
+// @field Unknown +0x78 double field_0x78
+// @field Unknown +0x80 uint8_t field_0x80
+
+extern double ext_00722170(void);
+extern uint8_t ext_00722180(void);
+extern void __thiscall ext_007857F0(void* self);
+extern void ext_006A5C5C(void);
+extern void ext_006CD310(void);
+extern void ext_00789A30(void);
+extern void ext_0078CEF0(void);
+extern uint32_t mem_009242E4;
+extern const char mem_009251D8[];
+
+void __thiscall fn_007865D0(void* self) {
+    (void)ext_006A5C5C;
+    (void)ext_006CD310;
+    (void)ext_00789A30;
+    (void)ext_0078CEF0;
+    (void)mem_009242E4;
+    (void)mem_009251D8;
+    lift_field<double>(self, 0x78) = ext_00722170();
+    lift_field<uint8_t>(self, 0x80) = ext_00722180();
+    ext_007857F0(self);
+}
+} // namespace lift_007865D0
