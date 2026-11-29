@@ -4062,3 +4062,90 @@ void fn_0055B420(void* arg_str) {
     reinterpret_cast<DtorFn>(iat_slot(&mem_00924FF4))(arg_str);
 }
 } // namespace lift_0055B420
+
+// [0x0055B520]
+namespace lift_0055B520 {
+// Known callee 0x0066AD10: fn_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x00430F30: fn_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x0043AB10: fn_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10
+extern bool ext_0043AA10(void* self, const void* arg1, const void* arg2, bool arg3);
+// Known callee 0x0043A910 (sorted-container insert, same shape as the 0x0043AA10 caller pattern).
+extern void ext_0043A910(void* self, const void* key, const void* value, uint8_t throw_on_dup);
+// MSVCP80 IAT slots (std::string basic ops, called through `call dword ptr [slot]`).
+extern int mem_00924FEC; // std::string::empty (thiscall)
+extern int mem_00924FDC; // std::string::operator= (thiscall)
+extern int mem_00924FF4; // std::string::~string (thiscall)
+
+namespace {
+
+using StrEmptyFn  = bool (*)(void* self);
+using StrAssignFn = void (*)(void* self, const void* src);
+using StrDtorFn   = void (*)(void* self);
+
+inline void* iat_slot(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+inline bool string_empty(void* s) {
+    return reinterpret_cast<StrEmptyFn>(iat_slot(&mem_00924FEC))(s);
+}
+
+inline void string_assign(void* dst, const void* src) {
+    reinterpret_cast<StrAssignFn>(iat_slot(&mem_00924FDC))(dst, src);
+}
+
+inline void string_dtor(void* s) {
+    reinterpret_cast<StrDtorFn>(iat_slot(&mem_00924FF4))(s);
+}
+
+// Destroys a std::string on scope exit (covers the exception path too).
+struct StringGuard {
+    void* s;
+    ~StringGuard() { string_dtor(s); }
+};
+
+} // namespace
+
+// @name Unknown::insertKeyWithOptionalTypeName_0055B520
+// @class Unknown
+// @summary Takes a by-value key block (std::string at +0x00, flag byte at +0x1C); if the key is empty it is replaced by the 0x66AD10 key; if flag is set a type-name key is also built and logged; the key is then inserted into the singleton's sorted containers at +0x04 and +0x14, and the key string is destroyed.
+// @field Unknown +0x04 void* field_0x04 (sorted-container sub-object; target of 0x0043AA10)
+// @field Unknown +0x14 void* field_0x14 (sorted-container sub-object; target of 0x0043A910)
+void fn_0055B520(void* arg_block) {
+    auto* const arg_str = static_cast<uint8_t*>(arg_block);
+    // Declared first so the argument string is destroyed last (original order: str_a, then arg).
+    StringGuard guard_arg{arg_str};
+
+    // str_a = fn_0066AD10(out, 0x00A85404)
+    uint8_t str_a[0x1C];
+    ext_0066AD10(str_a, static_cast<uint8_t>(0x00A85404u));
+    StringGuard guard_a{str_a};
+
+    // if (arg.empty()) arg = str_a;
+    if (string_empty(arg_str)) {
+        string_assign(arg_str, str_a);
+    }
+
+    // if (flag) { tmp = type name; ext_006790C0(ext_006798D0(tmp, str_a)); ~tmp; }
+    if (lift_field<uint8_t>(arg_str, 0x1C) != 0) {
+        uint8_t tmp[0x1C];
+        StringGuard guard_tmp{tmp};
+        void* name = ext_00430F30(tmp);
+        void* obj = ext_006798D0(name, str_a);
+        ext_006790C0(obj);
+    }
+
+    // singleton = fn_0043AB10(); insert arg into singleton+0x04 (overwrites the flag slot with key 0x0055ABD0);
+    // then insert into singleton+0x14 with throw-on-duplicate.
+    auto* const singleton = static_cast<uint8_t*>(ext_0043AB10());
+    lift_field<uint32_t>(arg_str, 0x1C) = 0x0055ABD0u;
+    ext_0043AA10(singleton + 0x04, arg_str, arg_str + 0x1C, true);
+    ext_0043A910(singleton + 0x14, arg_str, str_a, 1);
+}
+} // namespace lift_0055B520
