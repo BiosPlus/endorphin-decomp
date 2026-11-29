@@ -1803,3 +1803,47 @@ extern uint32_t sub_0080F8C0(uint8_t* buf, uint32_t size, uint32_t fmt, uint32_t
     return r;
 }
 } // namespace lift_0080F8C0
+
+// [0x0080FD70] sub_0080FD70 (106 bytes)
+namespace lift_0080FD70 {
+// Known callee 0x0080FBC0: AllocStringRecord (Allocates a 12-byte record holding a copy of str (+0x0), its length (+0x4), and length+1 (+0x8); returns the record or 0 on allocation failure.)
+extern uint32_t ext_0080FBC0(const char* str);
+// Known callee 0x0080FC70: ByteWriter::AppendByteCounted (Appends a byte to the embedded growable block when the counter at +0x1c is zero (bumping the +0x14 count), and always bumps the +0x10 count.)
+extern void ext_0080FC70(void* self, uint8_t value);
+// Known callee 0x0080DC60: RunWithRequestBlock (Allocates a 0x5A00 scratch buffer, builds a 0x20-byte request block, runs two helpers, frees the buffer and returns a status.)
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+// Known callee 0x0080FB10: GrowableBlock::AppendZeroByte (Appends a zero byte to the growable block by forwarding to AppendByte(self, 0) and returning its result.)
+extern BOOL ext_0080FB10(void* self);
+// Known callee 0x0080FAF0: ResetDwordTripleReturnFirst (Zeroes three dwords at +0x00, +0x04 and +0x08 of the target block and returns the previous value of +0x00.)
+extern uint32_t ext_0080FAF0(uint32_t* self);
+// Known callee 0x0080FAC0: GlobalFreeIfNonNullWithOwnedHandle (If the argument pointer is non-null, releases the handle stored at its first dword via ext_0080FAE0, then frees the argument itself via GlobalFree wrapper ext_00859730.)
+extern void ext_0080FAC0(void* self);
+extern int mem_00B83EB8;
+
+// @name BuildStringRecordAndWriteResult
+// @summary Builds a string record from a constant, runs the request helper with a byte-append callback, and writes the reset result to *out on success; returns -6 if allocation fails.
+// @field Unknown +0x00 uint32_t field_0x00
+int32_t fn_0080FD70(uint32_t* out, uint32_t a2, uint32_t a3) {
+    *out = 0;
+
+    uint32_t rec = ext_0080FBC0(reinterpret_cast<const char*>(&mem_00B83EB8));
+    if (rec == 0) {
+        return -6;
+    }
+
+    void* recPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(rec));
+    uint32_t callbackAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ext_0080FC70));
+    uint32_t a3Addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a3));
+
+    int32_t status = static_cast<int32_t>(
+        ext_0080DC60(rec, 0, callbackAddr, a2, a3Addr, 0));
+
+    if (status >= 0) {
+        ext_0080FB10(recPtr);
+        *out = ext_0080FAF0(static_cast<uint32_t*>(recPtr));
+    }
+
+    ext_0080FAC0(recPtr);
+    return status;
+}
+} // namespace lift_0080FD70
