@@ -7392,3 +7392,26 @@ bool __thiscall fn_0043D9B0(void* self, void* item) {
     return true;
 }
 } // namespace lift_0043D9B0
+
+// [0x0043B400] sub_0043B400 (19 bytes)
+namespace lift_0043B400 {
+// Known callee 0x00412D70: Unknown::indexOfNonZeroValue (Returns the element index of `value` within the [+0x08, +0x0C) uint32 range (0 if value is 0 or not found).)
+// The caller loads the value into ecx and pushes `this` as the single stack argument,
+// so the register/stack roles are: first parameter = ecx, second parameter = stack.
+extern int32_t __thiscall ext_00412D70(void* self, uint32_t value);
+
+// @name Unknown::indexOfField10NonZero
+// @class Unknown
+// @summary Returns 0 if this->field_0x10 is zero, otherwise forwards field_0x10 and this to ext_00412D70 and returns its result.
+// @field Unknown +0x10 uint32_t field_0x10
+int32_t fn_0043B400(void* self) {
+    const uint32_t value = lift_field<uint32_t>(self, 0x10);
+    if (value == 0) {
+        return 0;
+    }
+
+    // ecx = value (first parameter), stack = this (second parameter).
+    const uint32_t self_bits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    return ext_00412D70(reinterpret_cast<void*>(static_cast<uintptr_t>(value)), self_bits);
+}
+} // namespace lift_0043B400
