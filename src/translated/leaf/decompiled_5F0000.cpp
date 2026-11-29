@@ -4441,3 +4441,47 @@ void __fastcall fn_005F09E0(void* self) {
 }
 } // namespace lift_005EFFB0
 } // namespace lift_005F09E0
+
+// [0x005F28D0] sub_005F28D0 (154 bytes)
+namespace lift_005F28D0 {
+// Known callee 0x004CDF40: dispatchKeyedOrThrow_004CDF40 (Looks up key in the static registry; if found, calls the element's stored function pointer with value; otherwise, if flag is set, builds a decorated StringExceptionWithMember and throws it.)
+// Returns the static object's address in eax (the original asm keeps it in esi).
+extern void* ext_004CDF40(void* key, void* value, bool flag);
+// IAT slot 0x00924FE0: MSVCP80 std::string copy constructor (thiscall)
+extern int mem_00924FE0;
+// IAT slot 0x00924FF4: MSVCP80 std::string destructor (thiscall)
+extern int mem_00924FF4;
+
+// @name Unknown::initFromKeyedRecord_005F28D0
+// @class Unknown
+// @summary Copies the std::string at arg+0x04 into a temporary, looks up the static registry entry keyed by it, stores arg2/arg3 into the entry at +0x18C/+0x190 (copying the byte at arg3+0x178 into +0x178 when arg3 is non-null), then invokes the entry's vtable slot 0x54 with arg1; returns the entry.
+// @field Unknown +0x178 uint8_t field_0x178
+// @field Unknown +0x18c void* field_0x18c
+// @field Unknown +0x190 void* field_0x190
+void* fn_005F28D0(void* arg1, void* arg2, void* arg3) {
+    // Temporary std::string (MSVC std::string is 0x1C bytes).
+    unsigned char key[0x1c];
+
+    // std::string copy-construct from arg1+0x04.
+    reinterpret_cast<void (__thiscall*)(void*, const void*)>(
+        static_cast<uintptr_t>(mem_00924FE0))(key, static_cast<unsigned char*>(arg1) + 0x04);
+
+    void* entry = ext_004CDF40(key, nullptr, true);
+
+    lift_field<void*>(entry, 0x18c) = arg2;
+    lift_field<void*>(entry, 0x190) = arg3;
+    if (arg3 != nullptr) {
+        lift_field<uint8_t>(entry, 0x178) = lift_field<uint8_t>(arg3, 0x178);
+    }
+
+    // Virtual call: vtable slot at +0x54 with (entry as this, arg1 as the single argument).
+    void* vtbl = *reinterpret_cast<void**>(entry);
+    void* slot = lift_field<void*>(vtbl, 0x54);
+    reinterpret_cast<void (__thiscall*)(void*, void*)>(slot)(entry, arg1);
+
+    // Destroy the temporary std::string.
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(key);
+
+    return entry;
+}
+} // namespace lift_005F28D0
