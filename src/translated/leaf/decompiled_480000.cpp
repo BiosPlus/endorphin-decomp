@@ -5198,7 +5198,7 @@ extern void* mem_00924FE0;
 // @summary Copy constructor: sets the PoseData vtables, initializes the two SubObject members at +0x8 and +0x18 from the source, copies the 64-byte block at +0x24, copy-constructs the std::string at +0x64, and copies the dword at +0x80.
 // @field NMData::PoseData +0x00 uint32_t vtable
 // @field NMData::PoseData +0x04 uint32_t field_0x04
-// @field NMData::PoseData +0x08 uint8_t subObject8[0x10]
+// @field NMData::PoseData +0x08 uint8_t subObject8[0x0C]
 // @field NMData::PoseData +0x14 uint32_t field_0x14
 // @field NMData::PoseData +0x18 uint8_t subObject18[0x0C]
 // @field NMData::PoseData +0x24 uint8_t block24[0x40]
