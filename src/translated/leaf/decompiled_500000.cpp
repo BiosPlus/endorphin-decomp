@@ -7613,3 +7613,54 @@ void fn_005038F0(void* self) {
     ext_00502A60(&slot, mem_00A9F7E8);
 }
 } // namespace lift_005038F0
+
+// [0x005084E0]
+namespace lift_005084E0 {
+extern uint32_t mem_00925134;
+extern uint32_t __thiscall ext_00508370(void* self, const void* src);
+
+// @name copyChannelDataFrom
+// @summary Copies RecordVector104 elements (at +0x20 of each pointer in +0x14..+0x18) and scalar fields (+0x20 double, +0x28 uint8_t) from src into *this.
+// @field Self +0x14 uint8_t** vec_begin
+// @field Self +0x18 uint8_t** vec_end
+// @field Self +0x20 double field_0x20
+// @field Self +0x28 uint8_t field_0x28
+void __thiscall sub_005084E0(void* self, const void* src) {
+    uint32_t i = 0;
+    while (true) {
+        uint8_t** dst_begin = lift_field<uint8_t**>(self, 0x14);
+        if (dst_begin == nullptr) {
+            break;
+        }
+        uint8_t** dst_end = lift_field<uint8_t**>(self, 0x18);
+        uint32_t dst_count = static_cast<uint32_t>(dst_end - dst_begin);
+        if (i >= dst_count) {
+            break;
+        }
+
+        uint8_t** src_begin = lift_field<uint8_t**>(src, 0x14);
+        uint8_t** src_end = lift_field<uint8_t**>(src, 0x18);
+        uint32_t src_count = static_cast<uint32_t>(src_end - src_begin);
+        if (src_begin == nullptr || i >= src_count) {
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+            src_begin = lift_field<uint8_t**>(src, 0x14);
+        }
+        const void* src_elem = src_begin[i] + 0x20;
+
+        dst_begin = lift_field<uint8_t**>(self, 0x14);
+        dst_end = lift_field<uint8_t**>(self, 0x18);
+        dst_count = static_cast<uint32_t>(dst_end - dst_begin);
+        if (dst_begin == nullptr || i >= dst_count) {
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+            dst_begin = lift_field<uint8_t**>(self, 0x14);
+        }
+        void* dst_elem = dst_begin[i] + 0x20;
+
+        ext_00508370(dst_elem, src_elem);
+        ++i;
+    }
+
+    lift_field<double>(self, 0x20) = lift_field<double>(src, 0x20);
+    lift_field<uint8_t>(self, 0x28) = lift_field<uint8_t>(src, 0x28);
+}
+} // namespace lift_005084E0
