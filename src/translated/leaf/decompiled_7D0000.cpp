@@ -1854,3 +1854,79 @@ void fn_007DEB50(float* out, const float* a, const float* b) {
     }
 }
 } // namespace lift_007DEB50
+
+// [0x007DCB00] sub_007DCB00 (164 bytes)
+namespace lift_007DCB00 {
+// Known callee 0x007D6220: sub_007D6220 (53B, not yet lifted). cdecl, three stack args; caller cleans.
+extern void ext_007D6220(void* obj, uint32_t flag, void* owner);
+// Known callee 0x007D6290: setOwnedState (Updates state at +0x10 and invokes cleanup callback if transitioning from 1 while unowned)
+extern void ext_007D6290(void* obj, uint32_t new_val);
+// Known callee 0x007DCA30: allocTaggedPow2Array (Allocates a 12-byte header and a zeroed uint32 array whose capacity is the largest power of two <= count (minimum 1), using the allocator's function pointer at offset 0.)
+extern void* ext_007DCA30(uint32_t tag, int32_t count, void* allocator);
+// Known callee 0x007D62D0: MemoryChunk::resize (Resizes a memory chunk to at least new_size, reallocating via its allocator if needed.)
+extern void ext_007D62D0(void* self, int32_t new_size);
+// IAT-style slot at 0x00AB28B8 holding a cdecl 5-argument array initializer (pointer value 0x007D4680).
+extern int mem_00AB28B8;
+
+using ArrayInitFn = void (*)(void* base, int32_t count, uint32_t elem_size, uint32_t zero, void* owner);
+
+// Calls the allocator stored at offset 0 of owner (cdecl, one uint32 size argument).
+static void* allocViaOwner(void* owner, uint32_t size) {
+    using AllocFn = void* (*)(uint32_t);
+    AllocFn alloc = reinterpret_cast<AllocFn>(lift_field<void*>(owner, 0x00));
+    return alloc(size);
+}
+
+// @name Unknown::construct_007DCB00
+// @class Unknown
+// @summary Allocates a 0x68-byte object through owner's allocator, fills two arg3-count arrays (elem sizes 0x14 and 0x20), allocates a tagged pow2 array sized arg3/10, links a self-referential sentinel at +0x14, initializes an embedded chunk at +0x44, and returns the object.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x64 void* field_0x64
+void* fn_007DCB00(void* /*arg0_unused*/, void* owner, int32_t count) {
+    // Object of 0x68 bytes from owner's allocator.
+    void* obj = allocViaOwner(owner, 0x68);
+    lift_field<void*>(obj, 0x64) = owner;
+
+    // Two 0x20-byte buffers, each initialized as an array of `count` elements.
+    void* buf_a = allocViaOwner(owner, 0x20);
+    lift_field<void*>(obj, 0x30) = buf_a;
+    auto init_a = *reinterpret_cast<ArrayInitFn*>(&mem_00AB28B8);
+    init_a(buf_a, count, 0x14, 0, owner);
+
+    void* buf_b = allocViaOwner(owner, 0x20);
+    lift_field<void*>(obj, 0x2c) = buf_b;
+    init_a(buf_b, count, 0x20, 0, owner);
+
+    lift_field<uint32_t>(obj, 0x3c) = 0;
+    lift_field<uint32_t>(obj, 0x38) = 0;
+    lift_field<uint32_t>(obj, 0x40) = 0;
+
+    // Tagged pow2 array; tag = count, capacity count = count / 10 (signed).
+    const int32_t sized = count / 10;
+    lift_field<void*>(obj, 0x28) = ext_007DCA30(static_cast<uint32_t>(count), sized, owner);
+
+    // Self-linked sentinel at +0x14; +0x18 points at it.
+    void* sentinel = static_cast<uint8_t*>(obj) + 0x14;
+    lift_field<void*>(obj, 0x18) = sentinel;
+    lift_field<void*>(sentinel, 0x00) = sentinel;
+    lift_field<void*>(obj, 0x04) = obj;
+    lift_field<void*>(obj, 0x00) = obj;
+
+    // Embedded chunk at +0x44.
+    void* chunk = static_cast<uint8_t*>(obj) + 0x44;
+    ext_007D6220(chunk, 0, owner);
+    ext_007D6290(chunk, 1);
+    ext_007D62D0(chunk, static_cast<int32_t>(static_cast<uint32_t>(count) * 4u));
+
+    return obj;
+}
+} // namespace lift_007DCB00
