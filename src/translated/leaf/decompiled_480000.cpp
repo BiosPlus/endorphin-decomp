@@ -5185,3 +5185,43 @@ void fn_00485E40(void* self) {
     }
 }
 } // namespace lift_00485E40
+
+// [0x0048C080] sub_0048C080 (156 bytes)
+namespace lift_0048C080 {
+// Known callee 0x0048B6A0: SubObject::InitAndLinkRecord (thiscall: ecx = self, one stack argument; returns self).
+extern void* ext_0048B6A0(void* self, const void* arg);
+// MSVCP80 IAT slot for std::basic_string copy constructor (thiscall, 1 arg; slot value is the function pointer).
+extern void* mem_00924FE0;
+
+// @name NMData::PoseData::PoseData(const PoseData&)
+// @class NMData::PoseData
+// @summary Copy constructor: sets the PoseData vtables, initializes the two SubObject members at +0x8 and +0x18 from the source, copies the 64-byte block at +0x24, copy-constructs the std::string at +0x64, and copies the dword at +0x80.
+// @field NMData::PoseData +0x00 uint32_t vtable
+// @field NMData::PoseData +0x04 uint32_t field_0x04
+// @field NMData::PoseData +0x08 uint8_t subObject8[0x10]
+// @field NMData::PoseData +0x14 uint32_t field_0x14
+// @field NMData::PoseData +0x18 uint8_t subObject18[0x0C]
+// @field NMData::PoseData +0x24 uint8_t block24[0x40]
+// @field NMData::PoseData +0x64 std::string name
+// @field NMData::PoseData +0x80 uint32_t field_0x80
+void* fn_0048C080(void* self, const void* src) {
+    constexpr uint32_t kVtable = 0x0093E184;
+    constexpr uint32_t kBaseVtable = 0x0093E17C;
+
+    lift_field<uint32_t>(self, 0x00) = kVtable;
+    lift_field<uint32_t>(self, 0x04) = kBaseVtable;
+    ext_0048B6A0(&lift_field<uint8_t>(self, 0x08), &lift_field<const uint8_t>(src, 0x08));
+
+    lift_field<uint32_t>(self, 0x14) = kBaseVtable;
+    ext_0048B6A0(&lift_field<uint8_t>(self, 0x18), &lift_field<const uint8_t>(src, 0x18));
+
+    std::memcpy(&lift_field<uint8_t>(self, 0x24), &lift_field<const uint8_t>(src, 0x24), 0x40);
+
+    // Copy-construct the std::string at +0x64 through the IAT slot (thiscall, 1 arg).
+    reinterpret_cast<void (*)(void*, const void*)>(reinterpret_cast<uintptr_t>(mem_00924FE0))(
+        &lift_field<uint8_t>(self, 0x64), &lift_field<const uint8_t>(src, 0x64));
+
+    lift_field<uint32_t>(self, 0x80) = lift_field<const uint32_t>(src, 0x80);
+    return self;
+}
+} // namespace lift_0048C080
