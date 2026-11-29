@@ -3588,3 +3588,41 @@ void fn_005FFCB0(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_005FFCB0
+
+// [0x005FFD30] sub_005FFD30 (114 bytes)
+namespace lift_005FFD30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005FD0F0: sub_005FD0F0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005FD0F0();
+
+extern uintptr_t mem_00924FE4; // IAT slot: MSVCP80 basic_string(const char*) constructor
+extern uintptr_t mem_00924FF4; // IAT slot: MSVCP80 basic_string destructor
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005FFD30
+// @class Unknown
+// @summary Fetches a static pointer via ext_005FD0F0, builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by self (+0x00) via ext_00475960 (which throws on duplicates); the temporary is destroyed on both paths.
+// @field Unknown +0x00 void* field_0x00
+void fn_005FFD30(void* self, const char* s) {
+    void* staticPtr = ext_005FD0F0();
+
+    alignas(8) unsigned char tmp[0x20]; // MSVCP80 std::string temporary (28 bytes used)
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, s);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    auto destroy_tmp = [&tmp]() {
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+    };
+
+    try {
+        (void)ext_00475960(vec, tmp, &staticPtr, true);
+    } catch (...) {
+        destroy_tmp();
+        throw;
+    }
+    destroy_tmp();
+}
+} // namespace lift_005FFD30
