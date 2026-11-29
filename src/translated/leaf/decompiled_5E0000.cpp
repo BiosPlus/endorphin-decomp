@@ -2355,3 +2355,18 @@ void fn_005E0130(void* self, uint32_t a1, const void* a2) {
 }
 } // namespace lift_005DFEB0
 } // namespace lift_005E0130
+
+// [0x005E2240]
+namespace lift_005E2240 {
+extern void __thiscall ext_005E1E10(void* self, float* out);
+extern void __thiscall ext_005E1F70(void* self, float* value);
+
+// @name Unknown::setVec3YViaHelpers_005E2240
+// @summary Zero a 3-float vector, read it via helper 005E1E10, set its Y to the argument, and pass it to helper 005E1F70.
+void __thiscall fn_005E2240(void* self, float y) {
+    float v[3] = {0.0f, 0.0f, 0.0f};
+    ext_005E1E10(self, v);
+    v[1] = y;
+    ext_005E1F70(self, v);
+}
+} // namespace lift_005E2240
