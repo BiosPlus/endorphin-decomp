@@ -2507,3 +2507,51 @@ void fn_007B7DE0(float* out) {
     }
 }
 } // namespace lift_007B7DE0
+
+// [0x007B7AF0] sub_007B7AF0 (176 bytes)
+namespace lift_007B7AF0 {
+// Known callee 0x007B7A90: FillFlagBytesUntilZero (Fills buf[0..n] with ext_007B7750() results until a zero byte is produced (or n bytes are written); buf[0] is cleared first. If all n bytes are nonzero and mem_00B61218/mem_00B61219 gating allows, calls fn_007AA510(13).)
+extern void ext_007B7A90(uint8_t* buf, uint32_t n);
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// IAT slots: malloc (0x925208) and free (0x9251D8), read as function pointers.
+extern uint32_t mem_009251D8;
+extern uint32_t mem_00925208;
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name fillAndDupString
+// @summary Allocates n+1 bytes, fills them via ext_007B7A90, then copies the NUL-terminated result into a fresh allocation stored at *out and frees the temporary buffer.
+void fn_007B7AF0(char** out, uint32_t n) {
+    using MallocFn = void* (*)(size_t);
+    using FreeFn = void (*)(void*);
+    auto malloc_fn = reinterpret_cast<MallocFn>(static_cast<uintptr_t>(mem_00925208));
+    auto free_fn = reinterpret_cast<FreeFn>(static_cast<uintptr_t>(mem_009251D8));
+
+    uint8_t* buf = static_cast<uint8_t*>(malloc_fn(static_cast<size_t>(n) + 1));
+    if (buf == nullptr) {
+        ext_007AA510(1);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B7A90(buf, n + 1);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    size_t size = std::strlen(reinterpret_cast<const char*>(buf)) + 1;
+    char* dst = static_cast<char*>(malloc_fn(size));
+    *out = dst;
+    if (dst == nullptr) {
+        ext_007AA510(1);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    std::memcpy(dst, buf, size);
+    free_fn(buf);
+}
+} // namespace lift_007B7AF0
