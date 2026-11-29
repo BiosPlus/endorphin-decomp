@@ -6678,3 +6678,35 @@ void fn_00668C90(void* self) {
     }
 }
 } // namespace lift_00668C90
+
+// [0x006680F0] sub_006680F0 (89 bytes)
+namespace lift_006680F0 {
+// Known callee 0x00667E10: Unknown::Unknown(const Unknown& src) (tree copy constructor)
+extern void* ext_00667E10(void* self, void* src);
+// IAT slot holding the MSVCP80 basic_string copy constructor (thiscall, one stack arg).
+extern int mem_00924FE0;
+
+// @name UnknownHolder::UnknownHolder(const UnknownHolder& src)
+// @class UnknownHolder
+// @summary Copy-constructs the 0x1C-byte std::string at +0x00 from src, stores vtable 0x00987A3C at +0x1C, and tree-copies src+0x20 into self+0x20 via ext_00667E10; returns self.
+// @field UnknownHolder +0x00 uint8_t field_0x00[0x1C]
+// @field UnknownHolder +0x1C uint32_t field_0x1C
+// @field UnknownHolder +0x20 void* field_0x20
+void* fn_006680F0(void* self, void* src) {
+    using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+
+    // call [0x924fe0]: basic_string(const basic_string&) on self, from src (+0x00).
+    const auto string_copy = *reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0);
+    string_copy(self, src);
+
+    // mov dword ptr [esi+0x1c], 0x987a3c
+    lift_field<uint32_t>(self, 0x1C) = 0x00987A3C;
+
+    // ecx = esi+0x20 (dest tree); push src+0x20 (source tree); call 0x667e10
+    void* const dst_tree = static_cast<uint8_t*>(self) + 0x20;
+    void* const src_tree = static_cast<uint8_t*>(src) + 0x20;
+    ext_00667E10(dst_tree, src_tree);
+
+    return self;
+}
+} // namespace lift_006680F0
