@@ -4073,3 +4073,20 @@ void fn_00710470(void* self, void* arg) {
     }
 }
 } // namespace lift_00710470
+
+// [0x0071AF70] sub_0071AF70 (32 bytes)
+namespace lift_0071AF70 {
+// Known callee 0x006C3210: Unknown::forwardSixFieldsIfKeyed_006C3210 (If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.)
+extern void ext_006C3210(void* self);
+
+// @name Unknown::forwardArgIfFieldSet_0071AF70
+// @class Unknown
+// @summary If this->+0x04 is nonzero, forwards the stack argument to ext_006C3210 (the callee takes it as its single stdcall argument); otherwise returns.
+// @field Unknown +0x04 void* field_0x04
+__thiscall void fn_0071AF70(void* self, void* arg) {
+    void* gate = lift_field<void*>(self, 0x04);
+    if (gate != nullptr) {
+        ext_006C3210(arg);
+    }
+}
+} // namespace lift_0071AF70
