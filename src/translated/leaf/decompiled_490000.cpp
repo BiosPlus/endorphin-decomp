@@ -3854,3 +3854,33 @@ extern void* __fastcall fn_00491890(uint32_t ecx, void* /*edx*/, void* base, uin
     return static_cast<uint8_t*>(base) + index * 0x7c;
 }
 } // namespace lift_00491890
+
+// [0x00491910]
+namespace lift_00491910 {
+extern uint32_t ext_00491470(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+extern void ext_00491730(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern void (*mem_00925134)();
+
+// @name Container::insertRange
+// @class Container
+// @summary Validates args, inserts a range into the container buffer, and writes result pair.
+// @field Container +0x08 uint32_t buffer
+void __stdcall sub_00491910(void* thisPtr, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
+{
+    // thisPtr arrives in ecx; a1 = out pointer
+    uint8_t* self = reinterpret_cast<uint8_t*>(thisPtr);
+    uint32_t* out = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a1));
+    if (a1 == 0 || a1 != a4) {
+        mem_00925134();
+    }
+    if (a3 != a5) {
+        uint32_t* bufField = reinterpret_cast<uint32_t*>(self + 0x8);
+        uint32_t flag = a2 & ~0xFFu;
+        uint32_t r = ext_00491470(a5, *bufField, a3, a1, a1, flag);
+        ext_00491730(r, *bufField, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), a1);
+        *bufField = r;
+    }
+    out[0] = a1;
+    out[1] = a3;
+}
+} // namespace lift_00491910
