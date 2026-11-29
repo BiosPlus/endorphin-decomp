@@ -3700,3 +3700,49 @@ void fn_004ADD20(void* self, void** out, void* a2, void* z) {
     out[1] = iter[1];
 }
 } // namespace lift_004ADD20
+
+// [0x004AF300] sub_004AF300 (141 bytes)
+namespace lift_004AF300 {
+extern void ext_004AF060(void* self, uint32_t p, uint32_t flag, uint32_t pos, uint32_t n);
+extern int mem_00925134;
+
+// @name ArrayOf8::insertRangeIterator
+// @class ArrayOf8
+// @summary Inserts n 8-byte elements at pos via sub_004AF060, then returns {self, begin + index*8} through out.
+// @field ArrayOf8 +0x04 uint32_t begin
+// @field ArrayOf8 +0x08 uint32_t end
+void fn_004AF300(void* self, uint32_t* out, uint32_t p, uint32_t pos, uint32_t n) {
+    // Stands in for the MSVCR80 _invalid_parameter_noinfo call (returns, no effect).
+    auto invalid_parameter = []() { (void)&mem_00925134; };
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t begin = lift_field<uint32_t>(self, 4);
+    const uint32_t end = lift_field<uint32_t>(self, 8);
+
+    uint32_t index = 0;
+    if (begin != 0 && end != begin) {
+        if (begin > end) {
+            invalid_parameter();
+        }
+        if (p == 0 || p != self_addr) {
+            invalid_parameter();
+        }
+        index = static_cast<uint32_t>(static_cast<int32_t>(pos - begin) >> 3);
+    }
+
+    ext_004AF060(self, p, 1, pos, n);
+
+    begin = lift_field<uint32_t>(self, 4);
+    if (begin > lift_field<uint32_t>(self, 8)) {
+        invalid_parameter();
+    }
+
+    const uint32_t cursor = begin + index * 8u;
+    if (cursor > lift_field<uint32_t>(self, 8) || cursor < begin) {
+        invalid_parameter();
+    }
+
+    out[0] = self_addr;
+    out[1] = cursor;
+}
+} // namespace lift_004AF300
