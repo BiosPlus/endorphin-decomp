@@ -3424,3 +3424,27 @@ void __thiscall fn_0046BE90(void* self, DWORD arg0) {
 }
 } // namespace lift_0046A320
 } // namespace lift_0046BE90
+
+// [0x0046BF30]
+namespace lift_0046BF30 {
+// @name Int32Vector::clear
+// @class Int32Vector
+// @summary Clears the vector by erasing the whole [begin,end) range of 4-byte elements and then calling a post-erase helper.
+// @field Int32Vector +0x04 int32_t* begin
+// @field Int32Vector +0x08 int32_t* end
+
+extern void (*mem_00925134)();
+extern void ext_0046B190(void* self, void* it);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+
+void sub_0046BF30(void* self) {
+    auto base = reinterpret_cast<uint8_t*>(self);
+    int32_t* end = *reinterpret_cast<int32_t**>(base + 8);
+    if (*reinterpret_cast<int32_t**>(base + 4) > end) mem_00925134();
+    int32_t* begin = *reinterpret_cast<int32_t**>(base + 4);
+    if (begin > *reinterpret_cast<int32_t**>(base + 8)) mem_00925134();
+    void* out[2];
+    ext_00596660(self, out, self, begin, self, end);
+    ext_0046B190(self, out[0]);
+}
+} // namespace lift_0046BF30
