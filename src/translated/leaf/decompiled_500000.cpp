@@ -7297,3 +7297,100 @@ void fn_00504900() {
     ext_00504800();
 }
 } // namespace lift_00504900
+
+// [0x005061A0] sub_005061A0 (208 bytes)
+namespace lift_005061A0 {
+// Known callee 0x0041A920: sub_0041A920 (thiscall, takes one pointer to a {obj, result} pair; appends it to self).
+extern void ext_0041A920();
+// Known callee 0x00505290: Sub_00505290::Sub_00505290 (Constructor: sets vtable to 0x0094F484, copies DWORDs at +0x04/+0x08 and the std::string at +0x0C from the source object.)
+extern void ext_00505290();
+// Known callee 0x0050ED40: sub_0050ED40 (thiscall, one count argument; reserves capacity on self).
+extern void ext_0050ED40();
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; used as cdecl operator new).
+extern void ext_006A5C62();
+// MSVCR80 import slot for _invalid_parameter_noinfo (.rdata/IAT pointer value).
+extern void* mem_00925134;
+
+namespace {
+
+using push_pair_t = void(__thiscall*)(void* self, void* pair);
+using reserve_t = void(__thiscall*)(void* self, uint32_t count);
+using ctor_t = void*(__thiscall*)(void* self, const void* src);
+using new_t = void*(__cdecl*)(size_t size);
+using invalid_param_t = void(__cdecl*)();
+
+// Elements are 32-bit pointers in the original layout.
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Mirrors the "call _invalid_parameter_noinfo" guard branches.
+inline void invalid_parameter() {
+    reinterpret_cast<invalid_param_t>(mem_00925134)();
+}
+
+struct PairSlot {
+    void* obj;
+    void* result;
+};
+
+} // namespace
+
+// @name Unknown::copyPointerListFrom_005061A0
+// @class Unknown
+// @summary Resets self's pointer list to the source list's element count, then for each source element allocates a 0x28-byte node, copy-constructs it from the element (via ext_00505290) and appends it to self (via ext_0041A920). Returns self; no-op when self == src.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void* fn_005061A0(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    // Count = (last - first) / 4, or 0 when the source list is empty (first == 0).
+    uint32_t first = lift_field<uint32_t>(src, 0x04);
+    int32_t count = 0;
+    if (first != 0) {
+        count = static_cast<int32_t>(lift_field<uint32_t>(src, 0x08) - first) >> 2;
+    }
+    reinterpret_cast<reserve_t>(&ext_0050ED40)(self, static_cast<uint32_t>(count));
+
+    uint32_t it = lift_field<uint32_t>(src, 0x04);
+    for (;;) {
+        uint32_t last = lift_field<uint32_t>(src, 0x08);
+        if (it > last) {
+            invalid_parameter();
+        }
+        if (lift_field<uint32_t>(src, 0x04) > last) {
+            invalid_parameter();
+        }
+        if (it == last) {
+            break;
+        }
+
+        if (it >= lift_field<uint32_t>(src, 0x08)) {
+            invalid_parameter();
+        }
+
+        // operator new(0x28)
+        void* obj = reinterpret_cast<new_t>(&ext_006A5C62)(0x28);
+        void* result = nullptr;
+        if (obj != nullptr) {
+            if (it >= lift_field<uint32_t>(src, 0x08)) {
+                invalid_parameter();
+            }
+            uint32_t elem = *reinterpret_cast<const uint32_t*>(as_ptr(it));
+            result = reinterpret_cast<ctor_t>(&ext_00505290)(obj, as_ptr(elem));
+        }
+
+        PairSlot pair{obj, result};
+        reinterpret_cast<push_pair_t>(&ext_0041A920)(self, &pair);
+
+        if (it >= lift_field<uint32_t>(src, 0x08)) {
+            invalid_parameter();
+        }
+        it += 4;
+    }
+
+    return self;
+}
+} // namespace lift_005061A0
