@@ -4772,3 +4772,49 @@ void* fn_00625A30(void* self, void* outIter, bool addLeft, void* where, const ui
     return outIter;
 }
 } // namespace lift_00625A30
+
+// [0x006203F0] sub_006203F0 (128 bytes)
+namespace lift_006203F0 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x006202B0: fn_006202B0 (Gets the type_info name for the global type_info object (mem_00A97C60), copies it into a temporary std::string, then forwards self to ext_0066AC90 and returns self.)
+extern void* ext_006202B0(void* self);
+extern int mem_00924FF4;  // IAT slot: MSVCP80 basic_string<char> destructor
+extern int mem_00B5962C;  // global vector-like container used as this for ext_0040ECB0
+
+// @name Unknown::ctor_006203F0
+// @class Unknown
+// @summary Zero-initialises an object (vftable 0x976CA0 at +0x00, fields to +0x20), builds a temporary std::string from the type_info name via ext_006202B0, pushes it into the global container mem_00B5962C via ext_0040ECB0, destroys the temporary and returns self.
+// @field Unknown +0x00 void* vftable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+void* fn_006203F0(void* self) {
+    // The original SEH frame (fs:[0] push/pop, EH state bytes) is compiler
+    // bookkeeping for the temporary's unwind and has no portable equivalent.
+    auto* obj = static_cast<unsigned char*>(self);
+
+    lift_field<uint32_t>(obj, 0x00) = 0x00976CA0u;  // vftable pointer
+    lift_field<uint32_t>(obj, 0x08) = 0;
+    lift_field<uint32_t>(obj, 0x0C) = 0;
+    lift_field<uint32_t>(obj, 0x10) = 0;
+    lift_field<uint32_t>(obj, 0x18) = 0;
+    lift_field<uint32_t>(obj, 0x1C) = 0;
+    lift_field<uint32_t>(obj, 0x20) = 0;
+
+    // Temporary std::string (28 bytes) on the stack.
+    alignas(8) unsigned char tmp[0x1C];
+
+    void* str = ext_006202B0(tmp);
+    ext_0040ECB0(&mem_00B5962C, str);
+
+    // Destroy the temporary via the imported MSVCP80 destructor (thiscall, this = tmp).
+    using DtorFn = void (*)(void*);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
+
+    return self;
+}
+} // namespace lift_006203F0
