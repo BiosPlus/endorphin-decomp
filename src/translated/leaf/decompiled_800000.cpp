@@ -1715,3 +1715,46 @@ uint32_t fn_0080F7B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return ext_0080DC60((uint32_t)(uintptr_t)local, 0, 0x0080F720u, a3, 0, a4);
 }
 } // namespace lift_0080F7B0
+
+// [0x0080F940]
+namespace lift_0080F940 {
+extern uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void ext_0080F910(uintptr_t arg0, uint32_t arg1);
+
+// @name snprintfLike
+// @summary snprintf-style formatter: formats into buf (capacity n-1) via the stream-buffer callback and NUL-terminates.
+uint32_t sub_0080F940(char* buf, uint32_t n, const char* fmt, ...)
+{
+    // The cursor structure handed to the formatter is the address of the buf argument slot,
+    // so the callback advances 'buf' as it writes.
+    uint32_t cap = (n > 0) ? n - 1 : 0;
+    char** cursor = &buf;
+    // Variadic args start right after fmt on the stack.
+    uintptr_t args = reinterpret_cast<uintptr_t>(&fmt) + sizeof(fmt);
+    ext_0080DC60(reinterpret_cast<uintptr_t>(cursor), cap,
+                 reinterpret_cast<uintptr_t>(&ext_0080F910),
+                 reinterpret_cast<uintptr_t>(fmt), args, 0);
+    if (n > 0) {
+        *buf = 0;
+    }
+    return 0;
+}
+} // namespace lift_0080F940
+
+// [0x0080F980]
+namespace lift_0080F980 {
+// @name RunWithRequestBlockTerminated
+// @summary Calls RunWithRequestBlock with a pointer to the buffer-pointer arg and length-1 limit, then NUL-terminates the buffer if size > 0.
+
+uint32_t ext_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+uint32_t fn_0080F980(uint32_t buf, uint32_t size, uint32_t a3, uint32_t a4)
+{
+    uint32_t limit = size ? size - 1 : 0;
+    uint32_t r = ext_0080DC60((uint32_t)(uintptr_t)&buf, limit, 0x0080F910, a3, 0, a4);
+    if (size) {
+        *(uint8_t*)(uintptr_t)buf = 0;
+    }
+    return r;
+}
+} // namespace lift_0080F980
