@@ -2360,3 +2360,44 @@ void __thiscall fn_005C20E0(void* self, const char* name) {
     (void)ext_00475960(lift_field<void*>(self, 0x00), key, &singleton, true);
 }
 } // namespace lift_005C20E0
+
+// [0x005C2160] sub_005C2160 (114 bytes)
+namespace lift_005C2160 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005B82A0: getSingleton_005B82A0 (Lazily initializes and returns the singleton object at 0x00B43CB4.)
+extern void* ext_005B82A0();
+// MSVCP80 std::string IAT slots (thiscall).
+extern int mem_00924FE4;  // basic_string::basic_string(const char*)
+extern int mem_00924FF4;  // basic_string::~basic_string()
+
+// @name Unknown::insertCStringUniqueWithThrow_005C2160
+// @class Unknown
+// @summary Builds a temporary std::string from a1, inserts it uniquely into the vector at *self passing the lazily-fetched singleton's address as a2 with the throw-on-duplicate flag set, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_005C2160(void* self, const char* a1) {
+    using StringCtorFn = void (*)(void* obj, const char* s);
+    using StringDtorFn = void (*)(void* obj);
+
+    // Singleton pointer, stored in a local whose address is passed as a2.
+    void* slot = ext_005B82A0();
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from a1.
+    alignas(8) unsigned char tmp[0x1C] = {};
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    ctor(tmp, a1);
+
+    // Destroys the temporary on scope exit (stands in for the SEH-frame unwind).
+    struct TmpDtor {
+        unsigned char* p;
+        ~TmpDtor() {
+            auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+            dtor(p);
+        }
+    } tmpGuard{tmp};
+
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_005C2160
