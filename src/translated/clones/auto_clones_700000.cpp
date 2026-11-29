@@ -445,3 +445,70 @@ void fn_0070A3D0(void) {
     mem_00B5ECB0 = lo; mem_00B5ECB4 = hi;
 }
 } // namespace lift_0070A3D0
+
+// [0x0070CA10] sub_0070CA10 (278 bytes)
+namespace lift_0070CA10 {
+extern int mem_00925284;
+extern int mem_00B5EDB8;
+extern int mem_00B5EDBC;
+extern int mem_00B5EDC0;
+extern int mem_00B5EDC4;
+extern int mem_00B5EDC8;
+extern int mem_00B5EDCC;
+extern int mem_00B5EDD0;
+extern int mem_00B5EDD4;
+extern int mem_00B5EDD8;
+extern int mem_00B5EDDC;
+extern int mem_00B5EDE0;
+extern int mem_00B5EDE4;
+extern int mem_00B5EDE8;
+extern int mem_00B5EDEC;
+extern int mem_00B5EDF0;
+extern int mem_00B5EDF4;
+extern int mem_00B5EDF8;
+extern int mem_00B5EDFC;
+extern int mem_00B5EE00;
+extern int mem_00B5EE04;
+extern int mem_00B5EE08;
+extern int mem_00B5EE0C;
+extern int mem_00B5EE10;
+extern int mem_00B5EE14;
+extern int mem_00B5EE18;
+extern int mem_00B5EE1C;
+extern int mem_00B5EE20;
+extern int mem_00B5EE24;
+extern int mem_00B5EE28;
+extern int mem_00B5EE2C;
+extern int mem_00B5EE30;
+extern int mem_00B5EE34;
+
+// @name CopyHugeValueToGlobalTable
+// @summary Reads the 8-byte value pointed to by the pointer stored at mem_00925284 (_HUGE) and replicates it into 16 consecutive 8-byte slots starting at mem_00B5EDB8.
+void fn_0070CA10(void* self) {
+    (void)self;
+
+    // mem_00925284 holds a pointer (the asm's eax) to the source 8-byte value.
+    const uintptr_t src = static_cast<uintptr_t>(
+        *reinterpret_cast<const uint32_t*>(&mem_00925284));
+    const uint32_t lo = *reinterpret_cast<const uint32_t*>(src);
+    const uint32_t hi = *reinterpret_cast<const uint32_t*>(src + 4);
+
+    // 16 identical 8-byte copies, written as lo/hi dword pairs in asm order.
+    mem_00B5EDB8 = static_cast<int>(lo); mem_00B5EDBC = static_cast<int>(hi);
+    mem_00B5EDC0 = static_cast<int>(lo); mem_00B5EDC4 = static_cast<int>(hi);
+    mem_00B5EDC8 = static_cast<int>(lo); mem_00B5EDCC = static_cast<int>(hi);
+    mem_00B5EDD0 = static_cast<int>(lo); mem_00B5EDD4 = static_cast<int>(hi);
+    mem_00B5EDD8 = static_cast<int>(lo); mem_00B5EDDC = static_cast<int>(hi);
+    mem_00B5EDE0 = static_cast<int>(lo); mem_00B5EDE4 = static_cast<int>(hi);
+    mem_00B5EDE8 = static_cast<int>(lo); mem_00B5EDEC = static_cast<int>(hi);
+    mem_00B5EDF0 = static_cast<int>(lo); mem_00B5EDF4 = static_cast<int>(hi);
+    mem_00B5EDF8 = static_cast<int>(lo); mem_00B5EDFC = static_cast<int>(hi);
+    mem_00B5EE00 = static_cast<int>(lo); mem_00B5EE04 = static_cast<int>(hi);
+    mem_00B5EE08 = static_cast<int>(lo); mem_00B5EE0C = static_cast<int>(hi);
+    mem_00B5EE10 = static_cast<int>(lo); mem_00B5EE14 = static_cast<int>(hi);
+    mem_00B5EE18 = static_cast<int>(lo); mem_00B5EE1C = static_cast<int>(hi);
+    mem_00B5EE20 = static_cast<int>(lo); mem_00B5EE24 = static_cast<int>(hi);
+    mem_00B5EE28 = static_cast<int>(lo); mem_00B5EE2C = static_cast<int>(hi);
+    mem_00B5EE30 = static_cast<int>(lo); mem_00B5EE34 = static_cast<int>(hi);
+}
+} // namespace lift_0070CA10
