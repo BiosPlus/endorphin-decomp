@@ -3873,3 +3873,49 @@ uint32_t fn_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in) {
     return 0;
 }
 } // namespace lift_006FB650
+
+// [0x006FCE70]
+namespace lift_006FCE70 {
+// @name Unknown::Assign
+// @class Unknown
+// @summary Copies two scalar fields and deep-copies two DynamicArray members from another instance.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 DynamicArray field_0x08
+// @field Unknown +0x20 DynamicArray field_0x20
+
+
+void __thiscall ext_006D2250(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+void* __thiscall fn_006FCE70(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(self, 0x04) = lift_field<uint32_t>(src, 0x04);
+
+    void* dst_arr1 = static_cast<uint8_t*>(self) + 0x08;
+    ext_006D2250(dst_arr1);
+    lift_field<uint32_t>(dst_arr1, 0x08) = lift_field<uint32_t>(src, 0x10);
+    int32_t count1 = lift_field<int32_t>(src, 0x08);
+    if (count1 > 0) {
+        const uint32_t* data1 = lift_field<const uint32_t*>(src, 0x18);
+        for (int32_t i = 0; i < count1; ++i) {
+            uint32_t elem = data1[i];
+            ext_006D2170(dst_arr1, lift_field<int32_t>(dst_arr1, 0x00), &elem);
+        }
+    }
+
+    void* dst_arr2 = static_cast<uint8_t*>(self) + 0x20;
+    ext_006D2250(dst_arr2);
+    lift_field<uint32_t>(dst_arr2, 0x08) = lift_field<uint32_t>(src, 0x28);
+    int32_t count2 = lift_field<int32_t>(src, 0x20);
+    if (count2 > 0) {
+        const uint32_t* data2 = lift_field<const uint32_t*>(src, 0x30);
+        for (int32_t i = 0; i < count2; ++i) {
+            uint32_t elem = data2[i];
+            ext_006D2170(dst_arr2, lift_field<int32_t>(dst_arr2, 0x00), &elem);
+        }
+    }
+
+    return self;
+}
+} // namespace lift_006FCE70
