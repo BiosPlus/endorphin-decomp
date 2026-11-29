@@ -1767,3 +1767,34 @@ void fn_004DA820(void* self, void* arg1, void* arg2, void* arg3) {
     }
 }
 } // namespace lift_004DA820
+
+// [0x004DE180] sub_004DE180 (48 bytes)
+namespace lift_004DE180 {
+// Known callee 0x004C46D0: List::maxElementValue (Iterates over a list of objects and returns the maximum float value from vtable[7] (0x1C), starting from 0.0f.)
+extern float ext_004C46D0(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x006A6DE0: sub_006A6DE0 (171B; double on FPU stack, returns int in eax.)
+extern int32_t ext_006A6DE0(double value);
+
+// @name Unknown::ScaleMaxElementIntoField
+// @class Unknown
+// @summary Multiplies the max element of the sub-list at +0x18C by a float field of the object at global pointer, stores the int conversion result at +0x9D0.
+// @field Unknown +0x18C List listObj
+// @field Unknown +0x9D0 int32_t resultInt
+void fn_004DE180(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // eax = ext_00594000(); the returned int32 is used as an object pointer.
+    const uint32_t objBits = static_cast<uint32_t>(ext_00594000());
+    auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(objBits));
+
+    // Field at obj+0x234 (float); the max element is read from the sub-list at self+0x18C.
+    const float field = *reinterpret_cast<const float*>(obj + 0x234);
+    const float maxVal = ext_004C46D0(base + 0x18C);
+    const float product = maxVal * field;
+
+    const int32_t result = ext_006A6DE0(static_cast<double>(product));
+    *reinterpret_cast<int32_t*>(base + 0x9D0) = result;
+}
+} // namespace lift_004DE180
