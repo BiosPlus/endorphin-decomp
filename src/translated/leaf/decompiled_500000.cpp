@@ -4513,3 +4513,80 @@ void fn_00502A60(void* self, const char* a1) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
 }
 } // namespace lift_00502A60
+
+// [0x0050FB20] sub_0050FB20 (329 bytes)
+namespace lift_0050FB20 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall: ecx=self, src on stack)
+extern uint32_t ext_00403560(uint32_t self, uint32_t src);
+// Known callee 0x00518080: Unknown::InitStateWithDefaults_00518080 (thiscall: ecx=self, returns self)
+extern uint32_t ext_00518080(uint32_t self);
+// Known callee 0x0050E3B0: ForwardTypeNameString_0050E3B0 (fills caller out-string, returns it)
+extern uint32_t ext_0050E3B0(uint32_t out);
+// Known callee 0x00518030: sub_005136C0 (thiscall: ecx=self; only self is set at the call site)
+extern uint32_t ext_00518030(uint32_t self);
+// thunk_MFC80_ord_762: operator new (size) -> pointer
+extern uint32_t ext_006A5C62(uint32_t size);
+// thunk_MSVCR80__CxxThrowException (object, throw info)
+extern void ext_006A6DD2(uint32_t object, uint32_t info);
+// thunk_MSVCR80___RTDynamicCast (ptr, vfDelta, srcType, targetType, isReference)
+extern uint32_t ext_006A6E9E(uint32_t ptr, uint32_t vf_delta, uint32_t src_type, uint32_t target_type, uint32_t is_reference);
+
+// MSVCP80 IAT slots
+extern uint32_t mem_00924FE4;  // basic_string(const char*) ctor, thiscall
+extern uint32_t mem_00924FD0;  // operator+(const string&, const string&), cdecl, sret
+
+// Data referenced by the function
+extern uint8_t mem_00A41B00[];   // type_info (source type for RTTI cast)
+extern uint8_t mem_00A41DA8[];   // type_info (target type for RTTI cast)
+extern uint8_t mem_009D47A4[];   // _ThrowInfo
+extern const char mem_0092F9D4[]; // string literal pushed at 0x0092F9D4
+
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name CreateFromTypeCheckOrThrow_0050FB20
+// @summary If arg is null, allocates a 0x48-byte object and initializes it via sub_005136C0; otherwise dynamic-casts arg to the Unknown type and either allocates+initializes a 0x48-byte object via sub_00518080, or (on cast failure) builds a diagnostic std::string and throws it as a StringExceptionWithMember.
+extern uint32_t fn_0050FB20(uint32_t arg0) {
+    // Original SEH frame (fs:[0] push/pop, scope table 0x008A870A) is omitted; it is
+    // exception-handling boilerplate with no portable equivalent.
+
+    if (arg0 == 0) {
+        uint32_t obj = ext_006A5C62(0x48);
+        if (obj == 0) {
+            return 0;
+        }
+        return ext_00518030(obj);
+    }
+
+    uint32_t casted = ext_006A6E9E(arg0, 0, addr_of(mem_00A41B00), addr_of(mem_00A41DA8), 0);
+    if (casted != 0) {
+        uint32_t obj = ext_006A5C62(0x48);
+        if (obj == 0) {
+            return 0;
+        }
+        return ext_00518080(obj);
+    }
+
+    // Cast failed: build a message string and throw it.
+    uint8_t type_name_buf[0x20];
+    uint32_t type_name = ext_0050E3B0(addr_of(type_name_buf));
+
+    using str_ctor_fn = uint32_t(__thiscall*)(uint32_t self, const char* s);
+    uint8_t lit_buf[0x20];
+    uint32_t lit = reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        addr_of(lit_buf), mem_0092F9D4);
+
+    using str_plus_fn = uint32_t(__cdecl*)(uint32_t sret, uint32_t lhs, uint32_t rhs);
+    uint8_t concat_buf[0x18];
+    uint32_t concat = reinterpret_cast<str_plus_fn>(static_cast<uintptr_t>(mem_00924FD0))(
+        addr_of(concat_buf), lit, type_name);
+
+    uint8_t exc_buf[0x28];
+    ext_00403560(addr_of(exc_buf), concat);
+    ext_006A6DD2(addr_of(exc_buf), addr_of(mem_009D47A4));
+
+    // _CxxThrowException does not return.
+    return 0;
+}
+} // namespace lift_0050FB20
