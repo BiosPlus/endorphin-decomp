@@ -7064,3 +7064,19 @@ void* fn_0066AA10(void* self, const char* src) {
     return self;
 }
 } // namespace lift_0066AA10
+
+// [0x0066AA40] sub_0066AA40 (37 bytes)
+namespace lift_0066AA40 {
+// Known callee 0x0066A9D0: Unknown::appendChar_0066A9D0 (Appends one byte to the owned NUL-terminated char buffer (growing it first if needed) and re-terminates the string.)
+extern void __thiscall ext_0066A9D0(void* self, uint8_t ch);
+
+// @name Unknown::appendCharsUntilLength
+// @class Unknown
+// @summary Repeatedly appends ch to the owned string until the field at +0x04 reaches the requested length n.
+// @field Unknown +0x04 int32_t field_0x04
+void __thiscall fn_0066AA40(void* self, int32_t n, uint8_t ch) {
+    while (lift_field<int32_t>(self, 0x04) < n) {
+        ext_0066A9D0(self, ch);
+    }
+}
+} // namespace lift_0066AA40
