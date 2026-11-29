@@ -7664,3 +7664,32 @@ void __thiscall sub_005084E0(void* self, const void* src) {
     lift_field<uint8_t>(self, 0x28) = lift_field<uint8_t>(src, 0x28);
 }
 } // namespace lift_005084E0
+
+// [0x00506930] sub_00506930 (121 bytes)
+namespace lift_00506930 {
+// Known callee 0x0049FD50: CopyRangeIntoFreshStorage (Builds a 36-byte-element vector in *this from the range [in->begin, in->end): allocates count = (end-begin)/36 slots (throwing on overflow), zeroes the vector, copy-constructs the elements, and on exception releases the vector and rethrows. Returns this.)
+extern void* ext_0049FD50(void* self, const void* in);
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+
+// @name Unknown::copyConstruct_00506930
+// @class Unknown
+// @summary Copy-constructs a 0x41-byte aggregate: four container members at +0x00/+0x10 (36-byte elements) and +0x20/+0x30 (4-byte elements), plus a trailing byte at +0x40; returns this.
+// @field Unknown +0x00 uint8_t[0x10] field_0x00
+// @field Unknown +0x10 uint8_t[0x10] field_0x10
+// @field Unknown +0x20 uint8_t[0x10] field_0x20
+// @field Unknown +0x30 uint8_t[0x10] field_0x30
+// @field Unknown +0x40 uint8_t field_0x40
+void* fn_00506930(void* self, const void* in) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(in);
+
+    ext_0049FD50(dst + 0x00, src + 0x00);
+    ext_0049FD50(dst + 0x10, src + 0x10);
+    ext_004A6970(dst + 0x20, src + 0x20);
+    ext_004A6970(dst + 0x30, src + 0x30);
+    dst[0x40] = src[0x40];
+
+    return self;
+}
+} // namespace lift_00506930
