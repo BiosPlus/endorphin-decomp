@@ -4053,3 +4053,81 @@ void* fn_005FB2D0(void* arg) {
     return ext_005F98A0(obj, typed);
 }
 } // namespace lift_005FB2D0
+
+// [0x005FBDB0] sub_005FBDB0 (244 bytes)
+namespace lift_005FBDB0 {
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0041E540();
+// Callee 0x0043A910 (245B): thiscall, three stack args, callee-cleaned.
+extern void __thiscall ext_0043A910(void* self, void* name, void* tmp, uint8_t flag);
+// Known callee 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0 (Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and flag is set, throws an exception built from *code_arg.)
+extern bool __thiscall ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+// Second argument is pushed as a 32-bit immediate (0x00A36F20), so it is typed uintptr_t here.
+extern void* ext_0066AD10(void* out_str, uintptr_t arg);
+// Known callee 0x005FB2D0: createTypedObjectOrThrow. Referenced by address only (stored as a creator code value).
+extern void* ext_005FB2D0(void* arg);
+// Callee 0x006790C0 (122B): thiscall on the object returned by ext_006798D0.
+extern void __thiscall ext_006790C0(void* self);
+// Callee 0x006798D0 (91B): stdcall (callee-cleaned), returns object pointer.
+extern void* __stdcall ext_006798D0(void* a, void* b);
+// MSVCP80 IAT slots: basic_string::empty, basic_string::operator=, basic_string::~basic_string.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+namespace {
+
+using StrEmptyFn  = bool (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StrDtorFn   = void (__thiscall*)(void* self);
+
+// std::string (MSVC layout, 0x1C bytes) helpers that dispatch through the IAT slots.
+inline bool str_empty(void* s) {
+    return reinterpret_cast<StrEmptyFn>(*reinterpret_cast<void* const*>(&mem_00924FEC))(s);
+}
+
+inline void str_assign(void* dst, const void* src) {
+    reinterpret_cast<StrAssignFn>(*reinterpret_cast<void* const*>(&mem_00924FDC))(dst, src);
+}
+
+inline void str_dtor(void* s) {
+    reinterpret_cast<StrDtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4))(s);
+}
+
+} // namespace
+
+// @name Unknown::registerTypedObjectCreator_005FBDB0
+// @class Unknown
+// @summary Fills the by-value name string from a type-name temp when empty, optionally builds a second name when flag is set, then inserts the name into the singleton's sorted vector (+0x04) and a second collection (+0x14).
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_005FBDB0(void* name, uint8_t flag) {
+    // name: by-value std::string argument (0x1C bytes, callee-destroyed).
+    alignas(8) unsigned char tmp[0x1C];
+    ext_0066AD10(tmp, 0x00A36F20u);
+    if (str_empty(name)) {
+        str_assign(name, tmp);
+    }
+
+    if (flag) {
+        alignas(8) unsigned char dst[0x1C];
+        void* s = ext_0041CDA0(dst);
+        ext_006790C0(ext_006798D0(s, tmp));
+        str_dtor(dst);
+    }
+
+    void* obj = ext_0041E540();
+    uint8_t* base = static_cast<uint8_t*>(obj);
+
+    // Creator code value stored for the insert call: the address of createTypedObjectOrThrow.
+    uint32_t code = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ext_005FB2D0));
+    ext_004C34B0(base + 0x04, name, &code, 1);
+    ext_0043A910(base + 0x14, name, tmp, 1);
+
+    str_dtor(tmp);
+    str_dtor(name);
+}
+} // namespace lift_005FBDB0
