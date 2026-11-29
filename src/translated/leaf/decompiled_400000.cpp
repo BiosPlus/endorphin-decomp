@@ -3301,3 +3301,127 @@ void* fn_00402C00(void* self, const void* src) {
     (void)&ext_006A6DD2;
 }
 } // namespace lift_00402C00
+
+// [0x00406AD0] sub_00406AD0 (747 bytes)
+namespace lift_00406AD0 {
+// Known callee 0x00404CD0: sub_00404CD0 (Destroys three std::string members at offsets +0x3c, +0x20, and +0x04)
+extern void ext_00404CD0(void* self);
+// Known callee 0x00404D50: ElementCountFromRange (Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).)
+extern int32_t ext_00404D50(void* self);
+// Known callee 0x00404D70: UnknownClass::UnknownClass (Copy-constructs fields from a source struct; returns this.)
+extern void* ext_00404D70(void* self, const void* src);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal and throws it.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00406030: allocateObjectArray_00406030 (Allocates count * 0x58 bytes; throws if the byte count overflows 32 bits.)
+extern void* ext_00406030(uint32_t count);
+// Known callee 0x004060F0: fillRecordRangeFromPrototype (Copy-assigns the prototype record to every record in [first, last).)
+extern void ext_004060F0(void* first, void* last, void* proto);
+// Known callee 0x004062C0: copyConstructRange (Copy-constructs records from [first, last) into dest; returns end of written range.)
+extern void* ext_004062C0(const void* first, const void* last, void* dest);
+// Known callee 0x00406350: sub_00406350 (Auto-lifted identical-shape clone of 0x0054F290.)
+extern uint32_t ext_00406350(uint32_t begin, uint32_t end, uint32_t value);
+// Known callee 0x00406380: std::_Destroy_range_strings (destroys each record in [begin, end)).
+extern void ext_00406380(void* begin, void* end, void* self, uint32_t count);
+// Known callee 0x004064B0: sub_004064B0 (Auto-lifted identical-shape clone of 0x005694F0.)
+extern void ext_004064B0(void* self, int edx_unused, int a1, int a2);
+// Known callee 0x004064D0: sub_004064D0 (Auto-lifted identical-shape clone of 0x0054F2C0 (ComputeRecordAddress).)
+extern uint8_t* __stdcall ext_004064D0(uint8_t* base, uint32_t index, uint32_t arg2);
+// Known callee 0x00406610: sub_00406610 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern DWORD* __thiscall ext_00406610(void* self, const DWORD* first, const DWORD* last, DWORD* out);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* buffer);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+
+namespace {
+constexpr uint32_t kRecordSize = 0x58;
+constexpr uint32_t kMaxElements = 0x2E8BA2E;
+} // namespace
+
+// @name UnknownClass vector insert-n (InsertCountCopies)
+// @class UnknownClass
+// @summary Inserts count copies of a 0x58-byte UnknownClass value at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); grows the buffer when needed and throws on overflow.
+// @field UnknownClass +0x04 uint8_t* field_0x04
+// @field UnknownClass +0x08 uint8_t* field_0x08
+// @field UnknownClass +0x0C uint8_t* field_0x0c
+void fn_00406AD0(void* self, void* sret_unused, void* pos, uint32_t count, const void* value) {
+    (void)sret_unused;
+
+    // Local temporary copy of *value (ebp-0x74); destroyed on every exit path.
+    struct TempRecord {
+        uint8_t bytes[kRecordSize];
+        ~TempRecord() { ext_00404CD0(bytes); }
+    } tmp;
+    ext_00404D70(tmp.bytes, value);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint8_t*& begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& capEnd = lift_field<uint8_t*>(self, 0x0C);
+    uint8_t* const at = static_cast<uint8_t*>(pos);
+
+    const uint32_t size = static_cast<uint32_t>(ext_00404D50(self));
+    if (kMaxElements - size < count) {
+        ext_00405FB0(self);
+    }
+
+    const uint32_t cap = begin ? static_cast<uint32_t>((capEnd - begin) / kRecordSize) : 0u;
+    const uint32_t newSize = size + count;
+
+    if (cap >= newSize) {
+        // Fits in existing capacity.
+        const uint32_t afterCount = begin ? static_cast<uint32_t>((end - at) / kRecordSize) : 0u;
+        if (afterCount >= count) {
+            // Tail move: copy-construct the last `count` records past end, move the rest up,
+            // then copy-assign the prototype into the vacated slots.
+            uint8_t* const oldEnd = end;
+            ext_004062C0(oldEnd - count * kRecordSize, oldEnd, oldEnd);
+            end = oldEnd + count * kRecordSize;
+            ext_00406610(self, reinterpret_cast<const DWORD*>(at),
+                         reinterpret_cast<const DWORD*>(oldEnd - count * kRecordSize),
+                         reinterpret_cast<DWORD*>(at + count * kRecordSize));
+            ext_004060F0(at, at + count * kRecordSize, tmp.bytes);
+        } else {
+            // Extra copies go past the old end (copy-constructed from the temporary);
+            // the old tail [at, oldEnd) is then relocated and the prefix assigned.
+            uint8_t* const oldEnd = end;
+            const uint32_t extra = count - afterCount;
+            for (uint32_t i = 0; i < extra; ++i) {
+                ext_004062C0(tmp.bytes, tmp.bytes + kRecordSize, oldEnd + i * kRecordSize);
+            }
+            end = oldEnd + extra * kRecordSize;
+            ext_00406350(reinterpret_cast<uintptr_t>(at), reinterpret_cast<uintptr_t>(oldEnd), count);
+            ext_004060F0(at, oldEnd, tmp.bytes);
+        }
+    } else {
+        // Grow: allocate, copy prefix [begin, at), fill count copies, copy suffix, free old.
+        uint32_t newCap = cap + cap / 2;
+        if (newCap > kMaxElements || newCap < newSize) {
+            newCap = newSize;
+        }
+        if (newCap > kMaxElements) {
+            ext_006A6DD2();
+        }
+        uint8_t* const newBuf = static_cast<uint8_t*>(ext_00406030(newCap));
+        uint8_t* const prefixEnd = static_cast<uint8_t*>(ext_004062C0(begin, at, newBuf));
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_004062C0(tmp.bytes, tmp.bytes + kRecordSize, prefixEnd + i * kRecordSize);
+        }
+        // Record address one past the `count` filled records (ComputeRecordAddress).
+        uint8_t* const suffixDst = ext_004064D0(prefixEnd, count, 0);
+        uint8_t* const newEnd = static_cast<uint8_t*>(ext_004062C0(at, end, suffixDst));
+
+        if (begin) {
+            ext_00406380(begin, end, self, static_cast<uint32_t>((end - begin) / kRecordSize));
+            ext_004064B0(self, 0, reinterpret_cast<uintptr_t>(begin), static_cast<int>(count));
+            ext_006A5C5C(begin);
+        }
+        begin = newBuf;
+        end = newEnd;
+        capEnd = newBuf + newCap * kRecordSize;
+    }
+}
+} // namespace lift_00406AD0
