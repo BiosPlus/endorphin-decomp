@@ -1930,3 +1930,35 @@ void* fn_007DCB00(void* /*arg0_unused*/, void* owner, int32_t count) {
     return obj;
 }
 } // namespace lift_007DCB00
+
+// [0x007DC7D0]
+namespace lift_007DC7D0 {
+// @name ForEachEntryMatrixMul
+// @summary If obj's tag byte is 8, then for each entry index below the count from sub_007DB720, multiply a by obj into a 4x4 temp and pass the entry value and temp to sub_007CCA80.
+// @field Unknown +0x00 uint8_t field_0x00
+
+
+uint32_t ext_007DB720(void* self);
+uint32_t ext_007DB740(const void* obj, int32_t index);
+void* ext_007DB760(void* self, int32_t index);
+void ext_007DEB50(float* out, const float* a, const float* b);
+void ext_007CCA80(uint32_t value, float* out);
+
+void fn_007DC7D0(void* obj, const float* a) {
+    if (*static_cast<const uint8_t*>(obj) != 8) {
+        return;
+    }
+    int32_t n = static_cast<int32_t>(ext_007DB720(obj));
+    if (n <= 0) {
+        return;
+    }
+    for (int32_t i = 0; i < n; ++i) {
+        uint32_t value = ext_007DB740(obj, i);
+        (void)ext_007DB760(obj, i);
+        alignas(16) float out[16];
+        ext_007DEB50(out, a, static_cast<const float*>(obj));
+        ext_007CCA80(value, out);
+        n = static_cast<int32_t>(ext_007DB720(obj));
+    }
+}
+} // namespace lift_007DC7D0
