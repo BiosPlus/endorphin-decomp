@@ -2352,6 +2352,7 @@ struct Unknown_Fields {
     // +0x178 uint8_t                  field_0x178  (evidence: 0x005F28D0) // CONFLICT: multiple definitions at +0x178
     // +0x178 unknown                  field_0x178  (evidence: 0x0070FE20) // CONFLICT: multiple definitions at +0x178
     // +0x179 uint8_t                  field_0x179  (evidence: 0x004928A0)
+    // +0x17A uint8_t                  field_0x17A  (evidence: 0x004C78A0)
     // +0x17C Unknown                  field_0x17C  (evidence: 0x0072B130) // CONFLICT: multiple definitions at +0x17C
     // +0x17C uint8_t                  field_0x17C  (evidence: 0x004CEAC0, 0x004CF910) // CONFLICT: multiple definitions at +0x17C
     // +0x17C std::string              field_0x17c  (evidence: 0x0041FC70) // CONFLICT: multiple definitions at +0x17C
@@ -2548,6 +2549,7 @@ struct Unknown_Fields {
     // +0x220 uint32_t                 field_0x220  (evidence: 0x007990F0)
     // +0x224 uint8_t                  subobject_0x224  (evidence: 0x0061D990)
     // +0x228 uint32_t                 field_0x228  (evidence: 0x00791610)
+    // +0x22C void*                    field_0x22C  (evidence: 0x004C78A0)
     // +0x230 uint8_t                  field_0x230  (evidence: 0x00644F00) // CONFLICT: multiple definitions at +0x230
     // +0x230 void* field_0x230 (embedded CWnd passed to getWindowTextAsFloat)  (evidence: 0x0045B580, 0x0045B620) // CONFLICT: multiple definitions at +0x230
     // +0x234 void*                    child  (evidence: 0x005E12F0, 0x005E2C70) // CONFLICT: multiple definitions at +0x234
