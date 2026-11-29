@@ -3034,3 +3034,55 @@ void* fn_007B2570(uint32_t value, void* list) {
     return slot;
 }
 } // namespace lift_007B2570
+
+// [0x007BF6D0] sub_007BF6D0 (140 bytes)
+namespace lift_007BF6D0 {
+// Known callee 0x007BF630: ConfigureRowDecoder (Validates the row's sample mode at +0x1cc->+0x00 and fills the output record (+0x04 multiplier, +0x08 row byte size); reports bad modes via the hook and returns 0, else returns 1.)
+extern uint32_t ext_007BF630(void* self);
+
+// @name Unknown::bindRowSampleMode_007BF6D0
+// @class Unknown
+// @summary Calls the sub-object's vtable check at +0x2c, validates the row via ConfigureRowDecoder, then selects the sub-object's mode handler (0x8 or 0x10 pointer) and swaps the row's +0x1a4/+0x1ac/+0x1b4 handler slots.
+// @field Unknown +0x1a4 uint32_t field_0x1a4
+// @field Unknown +0x1ac uint32_t field_0x1ac
+// @field Unknown +0x1b4 uint32_t field_0x1b4
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x40 uint16_t field_0x40
+uint32_t fn_007BF6D0(void* self) {
+    void* edi = lift_field<void*>(self, 0x1cc);
+
+    using VtblFn = uint32_t (*)(void*);
+    VtblFn check = lift_field<VtblFn>(edi, 0x2c);
+    if (check(self) == 0) {
+        return 0;
+    }
+
+    if (ext_007BF630(self) == 0) {
+        return 0;
+    }
+
+    if (lift_field<uint32_t>(edi, 0x00) != 2) {
+        return 1;
+    }
+
+    uint32_t mode = lift_field<uint16_t>(self, 0x40);
+    if (mode == 0x08) {
+        lift_field<uint32_t>(edi, 0x0c) = 0x007BFA70;
+    } else if (mode == 0x10) {
+        lift_field<uint32_t>(edi, 0x0c) = 0x007BFBD0;
+    }
+
+    lift_field<uint32_t>(edi, 0x10) = lift_field<uint32_t>(self, 0x1a4);
+    uint32_t ecx = lift_field<uint32_t>(self, 0x1ac);
+    lift_field<uint32_t>(self, 0x1a4) = 0x007BFC60;
+    lift_field<uint32_t>(edi, 0x14) = ecx;
+
+    uint32_t edx = lift_field<uint32_t>(self, 0x1b4);
+    uint32_t eax = 0x007BFC90;
+    lift_field<uint32_t>(self, 0x1ac) = eax;
+    lift_field<uint32_t>(edi, 0x18) = edx;
+    lift_field<uint32_t>(self, 0x1b4) = eax;
+
+    return 1;
+}
+} // namespace lift_007BF6D0
