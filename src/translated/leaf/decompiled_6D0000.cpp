@@ -5266,3 +5266,34 @@ uint8_t fn_006D6EF0(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
     return ok;
 }
 } // namespace lift_006D6EF0
+
+// [0x006DE140]
+namespace lift_006DE140 {
+extern void* ext_006CA0E0();
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern uint32_t ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+
+// @name Node::ensureDefaultField38Recursive
+// @class Node
+// @summary Recursively walks children; for each leaf node with null +0x38, assigns a default value.
+extern void __fastcall fn_006DE140(void* self)
+{
+    using GetCountFn = int32_t(__fastcall*)(void*);
+    using GetChildFn = void*(__stdcall*)(void*, int32_t);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    auto getCount = reinterpret_cast<GetCountFn>(vtbl[0x14 / 4]);
+
+    int32_t count = getCount(self);
+    if (count == 0) {
+        if (ext_006DEEC0(self) == 0) {
+            ext_006DEED0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006CA0E0())), 0);
+        }
+        return;
+    }
+    for (int32_t i = 0; i < getCount(self); ++i) {
+        void** vt = *reinterpret_cast<void***>(self);
+        void* child = reinterpret_cast<void*(__thiscall*)(void*, int32_t)>(vt[0x18 / 4])(self, i);
+        fn_006DE140(child);
+    }
+}
+} // namespace lift_006DE140
