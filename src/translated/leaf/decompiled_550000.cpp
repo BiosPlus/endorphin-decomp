@@ -5812,3 +5812,64 @@ uint8_t* fn_005558E0(uint8_t* src, uint8_t* src_end, uint8_t* dst) {
     return cursor;
 }
 } // namespace lift_005558E0
+
+// [0x00553520] sub_00553520 (135 bytes)
+namespace lift_00553520 {
+// Known callee 0x0066A720: Unknown::AllocCountedBuffer (Allocates a count-byte buffer into this, sets length 0 and capacity count, and NUL-terminates both ends (count==0 clears the record).)
+extern void ext_0066A720(void* self, DWORD count);
+// Known callee 0x0066A760: sub_0066A760 (Auto-lifted identical-shape clone of 0x0046FAC0 (sub_0046FAC0).)
+extern void ext_0066A760(void* self);
+// Known callee 0x0066A8B0: Unknown::appendFormat (printf-style append into the owned char buffer: vsnprintf at the current end; on failure (-1) grows the buffer via EnsureCapacityGrow with 2*capacity-1 and retries. Returns the buffer pointer.)
+extern char* ext_0066A8B0(void* self, const char* fmt, ...);
+// IAT slot: MSVCP80 std::string::operator=(const std::string&)
+extern const uint32_t mem_00924FDC;
+// IAT slot: MSVCP80 std::string::c_str() const
+extern const uint32_t mem_00924FF0;
+// .rdata: low dword of the double 2.000000000000057, read as a DWORD count
+extern const uint32_t mem_00987B44;
+
+namespace {
+
+using StringAssignFn = void* (__thiscall*)(void* self, const void* rhs);
+using StringCStrFn = const char* (__thiscall*)(void* self);
+
+// Unknown scratch record (16 bytes). Cleaned up explicitly via ext_0066A760
+// on the normal path (the original's SEH unwind path is not modeled).
+struct ScratchRecord {
+    alignas(4) uint8_t bytes[0x10];
+
+    uint32_t length() const {
+        uint32_t v;
+        std::memcpy(&v, bytes + 0x04, sizeof v);
+        return v;
+    }
+};
+
+}  // namespace
+
+// @name Unknown::assignNameAndFormat
+// @class Unknown
+// @summary Assigns the source string into this+0x20, then formats it into a scratch record via appendFormat and stores that record's length at this+0x3C.
+// @field Unknown +0x20 std::string name
+// @field Unknown +0x3C uint32_t field_0x3C
+void fn_00553520(void* self, const void* src) {
+    auto assign = *reinterpret_cast<const StringAssignFn*>(&mem_00924FDC);
+    auto cstr = *reinterpret_cast<const StringCStrFn*>(&mem_00924FF0);
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* nameObj = base + 0x20;
+    assign(nameObj, src);
+
+    const DWORD count = mem_00987B44;
+
+    ScratchRecord rec{};
+    ext_0066A720(rec.bytes, count);
+
+    const char* text = cstr(nameObj);
+    ext_0066A8B0(rec.bytes, text, 1);
+
+    const uint32_t len = rec.length();
+    std::memcpy(base + 0x3C, &len, sizeof len);
+    ext_0066A760(rec.bytes);
+}
+} // namespace lift_00553520
