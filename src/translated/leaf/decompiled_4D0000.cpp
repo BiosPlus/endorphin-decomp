@@ -1695,3 +1695,75 @@ extern void* __fastcall fn_004D26B0(void* self, int edx_unused, uint32_t arg) {
     return self;
 }
 } // namespace lift_004D26B0
+
+// [0x004DA820] sub_004DA820 (199 bytes)
+namespace lift_004DA820 {
+// Known callee 0x0041A920: sub_0041A920 (thiscall, 1 stack arg: pointer to result slot)
+extern void ext_0041A920(void* self, void** slot);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, void* first, void* a4, void* last);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern int mem_00925134;
+extern int mem_00A2FB54;
+extern int mem_00A2E2F8;
+
+// @name Unknown::castRangeInsert_004DA820
+// @class Unknown
+// @summary Erases arg2's full range, then for each 28-byte element of arg1 calls a vtable[6] lookup, dynamic-casts the result, and forwards non-null casts to sub_0041A920.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+void fn_004DA820(void* self, void* arg1, void* arg2, void* arg3) {
+    // Original CRT invalid-parameter trap (IAT slot mem_00925134). Portable equivalent: abort.
+    auto invalid_param = []() {
+        (void)&mem_00925134;
+        std::abort();
+    };
+
+    // Range check on arg2 (begin <= end), then erase arg2's whole range.
+    uint8_t* c_begin = lift_field<uint8_t*>(arg2, 0x04);
+    uint8_t* c_end = lift_field<uint8_t*>(arg2, 0x08);
+    if (c_begin > c_end) {
+        invalid_param();
+    }
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(arg2, out, arg2, c_begin, arg2, c_end);
+
+    // Range check on arg1 (begin <= end); iterate its 28-byte elements.
+    uint8_t* elem = lift_field<uint8_t*>(arg1, 0x04);
+    if (elem > lift_field<uint8_t*>(arg1, 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint8_t* end = lift_field<uint8_t*>(arg1, 0x08);
+        if (lift_field<uint8_t*>(arg1, 0x04) > end) {
+            invalid_param();
+        }
+        if (elem == end) {
+            break;
+        }
+        if (elem >= lift_field<uint8_t*>(arg1, 0x08)) {
+            invalid_param();
+        }
+
+        // vtable[6](this, elem, arg3, 0, 0): stack args are (elem, arg3, 0, 0), callee ret 0x10.
+        using VirtualLookup = void* (*)(void* self, void* elem, void* arg3, int32_t z1, int32_t z2);
+        void** vtbl = *reinterpret_cast<void***>(self);
+        VirtualLookup lookup = reinterpret_cast<VirtualLookup>(vtbl[6]);
+        void* obj = lookup(self, elem, arg3, 0, 0);
+
+        // RTDynamicCast(obj, 0, &mem_00A2E2F8, &mem_00A2FB54, 0).
+        void* slot = ext_006A6E9E(obj, 0, &mem_00A2E2F8, &mem_00A2FB54, 0);
+        if (slot != nullptr) {
+            ext_0041A920(arg2, &slot);
+        }
+
+        if (elem >= lift_field<uint8_t*>(arg1, 0x08)) {
+            invalid_param();
+        }
+        elem += 0x1c;
+    }
+}
+} // namespace lift_004DA820
