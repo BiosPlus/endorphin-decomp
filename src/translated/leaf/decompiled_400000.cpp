@@ -3626,3 +3626,21 @@ void __fastcall fn_004027B0(void* self, void* /*edx*/, void* it, void* cur, void
     }
 }
 } // namespace lift_004027B0
+
+// [0x0040CE60] sub_0040CE60 (85 bytes)
+namespace lift_0040CE60 {
+extern void __fastcall ext_0040C1D0(void* self);
+extern void __fastcall ext_0040FD00(void* self);
+extern int mem_0092AE0C;
+
+// @name Object::destructor
+// @class Object
+// @summary Destructor: sets vtable to 0x92AE0C, destroys the member at +0x340, then calls base cleanup sub_0040C1D0.
+// @field Object +0x00 void* vtable
+// @field Object +0x340 uint8_t member_0x340
+extern void __fastcall fn_0040CE60(void* self) {
+    lift_field<void*>(self, 0x0) = &mem_0092AE0C;
+    ext_0040FD00(static_cast<char*>(self) + 0x340);
+    ext_0040C1D0(self);
+}
+} // namespace lift_0040CE60
