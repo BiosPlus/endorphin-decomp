@@ -2475,3 +2475,59 @@ void* fn_00517600(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4, uint
 }
 } // namespace lift_004BB6C0
 } // namespace lift_00517600
+
+// [0x005191C0]
+namespace lift_005191C0 {
+// @name introSortRange_005191C0
+// @summary Introsort driver over uint32_t range [first,last): partitions recursively with depth limit, heapsorts when ideal depth exhausted, insertion-sorts small leftovers (MSVC std::_Sort shape).
+
+struct UnguardedPartitionResult {
+    uint32_t* first;
+    uint32_t* second;
+};
+
+UnguardedPartitionResult* ext_00518B00(UnguardedPartitionResult* out, uint32_t* first, uint32_t* last, void* pred);
+void ext_00518CC0(uint32_t* first, uint32_t* last, void* pred);
+void ext_00518FE0(uint32_t* first, uint32_t* last, void* pred, uint32_t a, uint32_t b);
+void ext_00519060(uint32_t* first, uint32_t* last, uint32_t pred);
+
+void fn_005191C0(uint32_t* first, uint32_t* last, int32_t ideal, void* pred) {
+    for (;;) {
+        int32_t count = static_cast<int32_t>(last - first);
+        if (count <= 32) {
+            break;
+        }
+        if (ideal <= 0) {
+            // Depth limit reached: heapsort the range.
+            int32_t bytes = static_cast<int32_t>(reinterpret_cast<uintptr_t>(last) - reinterpret_cast<uintptr_t>(first)) & ~3;
+            if (bytes > 4) {
+                ext_00518FE0(first, last, pred, 0, 0);
+            }
+            ext_00519060(first, last, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pred)));
+            return;
+        }
+
+        UnguardedPartitionResult mid{};
+        ext_00518B00(&mid, first, last, pred);
+        uint32_t* mid1 = mid.first;
+        uint32_t* mid2 = mid.second;
+
+        ideal = (ideal / 2) + ((ideal / 2) / 2);
+
+        int32_t leftBytes = static_cast<int32_t>(reinterpret_cast<uintptr_t>(mid1) - reinterpret_cast<uintptr_t>(first)) & ~3;
+        int32_t rightBytes = static_cast<int32_t>(reinterpret_cast<uintptr_t>(last) - reinterpret_cast<uintptr_t>(mid2)) & ~3;
+        if (leftBytes >= rightBytes) {
+            fn_005191C0(mid2, last, ideal, pred);
+            last = mid1;
+        } else {
+            fn_005191C0(first, mid1, ideal, pred);
+            first = mid2;
+        }
+    }
+
+    int32_t count = static_cast<int32_t>(last - first);
+    if (count > 1) {
+        ext_00518CC0(first, last, pred);
+    }
+}
+} // namespace lift_005191C0
