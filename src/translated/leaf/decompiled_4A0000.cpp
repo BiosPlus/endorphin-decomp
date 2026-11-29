@@ -2621,3 +2621,50 @@ void fn_004A5210(void* self, const char* name) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004A5210
+
+// [0x004A52C0] sub_004A52C0 (165 bytes)
+namespace lift_004A52C0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern DWORD mem_00ADE118;
+extern DWORD mem_00ADE114;
+// MSVCP80 import slots (the slot value is the function address).
+extern void* mem_00924FE4; // std::basic_string<char>::basic_string(const char*)
+extern void* mem_00924FF4; // std::basic_string<char>::~basic_string()
+
+// @name Unknown::insertUniqueCString
+// @class Unknown
+// @summary Lazily initializes the static object at 0xADE114 on first use, builds a std::string from the C string arg, and inserts it into the sorted vector at self+0x00 (throwing on duplicate); the temporary string is destroyed afterwards.
+// @field Unknown +0x00 void* field_0x00
+void fn_004A52C0(void* self, const char* arg) {
+    using StrCtorFn = void (*)(void* thisp, const char* s);
+    using StrDtorFn = void (*)(void* thisp);
+
+    // One-time init of the static object at 0xADE114 (guard = bit 0 of 0xADE118).
+    if ((mem_00ADE118 & 1u) == 0) {
+        mem_00ADE118 |= 1u;
+        ext_0067A670(&mem_00ADE114, 0);
+        mem_00ADE114 = 0x94090cu;
+    }
+
+    // Scratch frame (asm frame base = esp after prologue - 4):
+    //   frame+0x00 : pointer passed as callee a2
+    //   frame+0x04 : slot holding &mem_00ADE114, passed as callee a1
+    //   frame+0x08 : std::string temporary (MSVC layout, 0x18 bytes)
+    uint8_t frame[0x30] = {};
+    uint8_t* const a2 = frame + 0x00;
+    uint8_t* const a1 = frame + 0x04;
+    uint8_t* const tmp = frame + 0x08;
+
+    lift_field<uint32_t>(frame, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00ADE114));
+
+    reinterpret_cast<StrCtorFn>(mem_00924FE4)(tmp, arg);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, a1, a2, true);
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(a1);
+}
+} // namespace lift_004A52C0
