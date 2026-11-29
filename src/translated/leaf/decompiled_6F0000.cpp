@@ -3627,3 +3627,23 @@ int32_t __stdcall fn_006FD870(uint32_t key, uint32_t handle) {
     return result;
 }
 } // namespace lift_006FD870
+
+// [0x006F96B0]
+namespace lift_006F96B0 {
+extern void __fastcall ext_006D2160(void* self);
+extern void __fastcall ext_00705450(void* self);
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00712580(void* self);
+
+// @name sub_006F96B0
+// @summary Destructor body: destroys member subobjects at +0x2a0,+0x288,+0x1f8,+0x170,+0xe8 in reverse order, then calls base destructor.
+extern void __fastcall fn_006F96B0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_006D2160(p + 0x2a0);
+    ext_006D2160(p + 0x288);
+    ext_00712580(p + 0x1f8);
+    ext_00711220(p + 0x170);
+    ext_00711220(p + 0xe8);
+    ext_00705450(self);
+}
+} // namespace lift_006F96B0
