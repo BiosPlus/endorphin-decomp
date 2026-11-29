@@ -5027,3 +5027,53 @@ void fn_0067AFB0(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_0067AFB0
+
+// [0x00679770]
+namespace lift_00679770 {
+// @name initDualTreeContainer
+// @summary Initializes a container with a byte flag, two vtable/header fields, and two empty red-black tree maps.
+// @field Container +0x00 uint8_t field_0x00
+// @field Container +0x04 uint32_t field_0x04
+// @field Container +0x0C void* tree1_head
+// @field Container +0x10 uint32_t tree1_size
+// @field Container +0x14 uint32_t field_0x14
+// @field Container +0x1C void* tree2_head
+// @field Container +0x20 uint32_t tree2_size
+
+
+void* ext_00555470();
+void* ext_004EBE30();
+
+void* __thiscall fn_00679770(void* self, uint8_t flag) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    *base = flag;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0098C47Cu;
+
+    uint8_t* tree1 = base + 0x08;
+    void* node1 = ext_00555470();
+    *reinterpret_cast<void**>(tree1 + 0x04) = node1;
+    *(static_cast<uint8_t*>(node1) + 0x39) = 1;
+    node1 = *reinterpret_cast<void**>(tree1 + 0x04);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(node1) + 0x04) = node1;
+    node1 = *reinterpret_cast<void**>(tree1 + 0x04);
+    *reinterpret_cast<void**>(node1) = node1;
+    node1 = *reinterpret_cast<void**>(tree1 + 0x04);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(node1) + 0x08) = node1;
+    *reinterpret_cast<uint32_t*>(tree1 + 0x08) = 0;
+
+    uint8_t* tree2 = base + 0x18;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0x0094B890u;
+    void* node2 = ext_004EBE30();
+    *reinterpret_cast<void**>(tree2 + 0x04) = node2;
+    *(static_cast<uint8_t*>(node2) + 0x45) = 1;
+    node2 = *reinterpret_cast<void**>(tree2 + 0x04);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(node2) + 0x04) = node2;
+    node2 = *reinterpret_cast<void**>(tree2 + 0x04);
+    *reinterpret_cast<void**>(node2) = node2;
+    node2 = *reinterpret_cast<void**>(tree2 + 0x04);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(node2) + 0x08) = node2;
+    *reinterpret_cast<uint32_t*>(tree2 + 0x08) = 0;
+
+    return self;
+}
+} // namespace lift_00679770
