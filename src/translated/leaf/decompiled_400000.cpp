@@ -3785,3 +3785,51 @@ void __thiscall fn_0040D6E0(void* self) {
     dtor(local_str);
 }
 } // namespace lift_0040D6E0
+
+// [0x0040B7B0] sub_0040B7B0 (164 bytes)
+namespace lift_0040B7B0 {
+// Helpers reached by direct thiscall (this in ecx, one stack argument).
+extern void __thiscall ext_0040FD30(void* self, int arg);
+extern void __thiscall ext_0040FD40(void* self, int arg);
+extern void __thiscall ext_0040FD50(void* self, int arg);
+extern void __thiscall ext_006A7BC0(void* self, int arg);
+// Known callee 0x004090C0: sub_004090C0 (Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.)
+extern void ext_004090C0();
+extern int mem_0093A0C4;
+extern int mem_0093A0CC;
+extern int mem_0093A0C8;
+extern int mem_0093A0D0;
+
+// @name NewCharacterDialog::configureSubobjects
+// @class NewCharacterDialog
+// @summary Calls vtable slot +0x144 on two embedded subobjects (args 1 and 0), then applies four helper calls with rdata constants to each subobject.
+// @field NewCharacterDialog +0x3b4 void* field_0x3b4
+// @field NewCharacterDialog +0x428 void* field_0x428
+void fn_0040B7B0(void* self) {
+    using VSlotFn = void(__thiscall*)(void* self, int arg);
+
+    // Metadata-only reference: 0x004090C0 is not called by these bytes. Taking the
+    // address emits no code and makes no call (see project note on callee metadata).
+    (void)&ext_004090C0;
+
+    // Subobject A at self+0x3b4; its first dword is the vtable pointer.
+    void* const sub_a = &lift_field<uint8_t>(self, 0x3b4);
+    void* const vptr_a = lift_field<void*>(self, 0x3b4);
+    reinterpret_cast<VSlotFn>(lift_field<void*>(vptr_a, 0x144))(sub_a, 1);
+
+    // Subobject B at self+0x428.
+    void* const sub_b = &lift_field<uint8_t>(self, 0x428);
+    void* const vptr_b = lift_field<void*>(self, 0x428);
+    reinterpret_cast<VSlotFn>(lift_field<void*>(vptr_b, 0x144))(sub_b, 0);
+
+    ext_0040FD30(sub_a, mem_0093A0C4);
+    ext_0040FD40(sub_a, mem_0093A0CC);
+    ext_006A7BC0(sub_a, mem_0093A0C8);
+    ext_0040FD50(sub_a, mem_0093A0D0);
+
+    ext_0040FD30(sub_b, mem_0093A0C4);
+    ext_0040FD40(sub_b, mem_0093A0CC);
+    ext_006A7BC0(sub_b, mem_0093A0C8);
+    ext_0040FD50(sub_b, mem_0093A0D0);
+}
+} // namespace lift_0040B7B0
