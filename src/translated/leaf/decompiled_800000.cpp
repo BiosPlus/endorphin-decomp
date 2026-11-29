@@ -1425,3 +1425,29 @@ BOOL fn_0080FB10(void* self) {
     return ext_0080FB20(self, 0);
 }
 } // namespace lift_0080FB10
+
+// [0x0080DC20] sub_0080DC20 (60 bytes)
+namespace lift_0080DC20 {
+extern uint32_t ext_0080DC60(void* args, void* unused0, void* constAddr, uint32_t a3, void* frame, void* unused1);
+
+// @name callWithPackedFrame_0080DC20
+// @summary Packs the first two arguments and a pointer to the fourth into a stack frame and forwards it with a3 to ext_0080DC60, returning that call's result.
+uint32_t fn_0080DC20(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    struct Frame {
+        uint32_t* a4Ref;  // &a4, the address of the fourth argument
+        uint32_t a1;
+        uint32_t a2;
+    };
+    Frame frame{};
+    frame.a4Ref = &a4;
+    frame.a1 = a1;
+    frame.a2 = a2;
+
+    return ext_0080DC60(&frame.a1,
+                        nullptr,
+                        reinterpret_cast<void*>(static_cast<uintptr_t>(0x0080F720u)),
+                        a3,
+                        &frame,
+                        nullptr);
+}
+} // namespace lift_0080DC20
