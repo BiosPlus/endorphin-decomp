@@ -2527,11 +2527,12 @@ extern int mem_00924FDC;
 
 // @name std_copy_backward_elem44
 // @summary Copy-backward over 44-byte records (std::copy_backward style): assigns each record's string and copies fields 0x1C..0x28 from the source end toward the destination end, returning the new destination begin.
-// @field  +0x00 std::string name
-// @field  +0x1C uint32_t field_0x1C
-// @field  +0x20 uint32_t field_0x20
-// @field  +0x24 uint32_t field_0x24
-// @field  +0x28 void* field_0x28
+// @class Unknown
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* field_0x28
 void* fn_00699AE0(void* first, void* last, void* dest_last) {
     if (first == last) {
         return dest_last;
