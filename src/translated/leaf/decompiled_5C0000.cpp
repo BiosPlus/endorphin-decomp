@@ -3792,3 +3792,45 @@ void fn_005CC2F0(void* self) {
     ext_005C4020(self);
 }
 } // namespace lift_005CC2F0
+
+// [0x005CF340] sub_005CF340 (146 bytes)
+namespace lift_005CF340 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new; cdecl, takes size)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00648220: sub_00648220 (212B, __thiscall, returns pointer)
+extern void* __thiscall ext_00648220(void* self);
+// Known callee 0x00648300: UnknownDerived::~UnknownDerived (__thiscall destructor)
+extern void __thiscall ext_00648300(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete; cdecl, takes pointer)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00647C70: sub_00647C70 (__thiscall, two stack args)
+extern void __thiscall ext_00647C70(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::replaceOwnedObject_005CF340
+// @class Unknown
+// @summary Replaces the object owned at +0xac with a freshly allocated 0xa8-byte object, destroying and freeing the previous one, then calls the follow-up initializer.
+// @field Unknown +0xac void* ownedObject
+void __thiscall fn_005CF340(void* self, uint32_t arg1) {
+    // Allocate a new 0xa8-byte object (operator new).
+    void* newObj = ext_006A5C62(0xa8);
+
+    // Initialize the new object if allocation succeeded; result becomes the new owned pointer.
+    void* newOwned = nullptr;
+    if (newObj != nullptr) {
+        newOwned = ext_00648220(newObj);
+    }
+
+    // Destroy and free the previously owned object, if it differs and is non-null.
+    void* oldOwned = lift_field<void*>(self, 0xac);
+    if (newOwned != oldOwned && oldOwned != nullptr) {
+        ext_00648300(oldOwned);
+        ext_006A5C5C(oldOwned);
+    }
+
+    // Store the new owned pointer, then run the follow-up call on the new object.
+    lift_field<void*>(self, 0xac) = newOwned;
+    ext_00647C70(newOwned,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                 arg1);
+}
+} // namespace lift_005CF340
