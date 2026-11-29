@@ -3644,3 +3644,45 @@ extern void __fastcall fn_0040CE60(void* self) {
     ext_0040C1D0(self);
 }
 } // namespace lift_0040CE60
+
+// [0x0040EBF0] sub_0040EBF0 (184 bytes)
+namespace lift_0040EBF0 {
+// Known callee 0x0040E8D0 (786B): thiscall, 4 stack args (owner, out, 1, arg4).
+extern void ext_0040E8D0(void* self, void* owner, void* out, uint32_t one, uint32_t arg4);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (CRT debug checks, omitted below).
+extern int mem_00925134;
+
+// @name Unknown::insertReturnIterator_0040EBF0
+// @class Unknown
+// @summary Calls ext_0040E8D0 to insert at the position given by the out pointer, then writes {container, begin + index*28} into out.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+//
+// Notes: elements are 28 bytes. The MSVC _invalid_parameter_noinfo range/identity
+// checks are CRT debug boilerplate and are omitted. arg3 is never read by the asm.
+void fn_0040EBF0(void* self, void* out, void* owner, void* arg3, uint32_t arg4) {
+    (void)arg3;
+    (void)&mem_00925134;  // metadata-only: CRT check slot, not a real access
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t end   = lift_field<uint32_t>(self, 0x8);
+
+    // edi in the asm: element index of 'out' relative to begin (0 when container empty).
+    int32_t index = 0;
+
+    if (begin != 0 && static_cast<int32_t>(end - begin) / 28 != 0) {
+        const uint32_t out_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out));
+        index = static_cast<int32_t>(out_addr - begin) / 28;
+    }
+
+    ext_0040E8D0(self, owner, out, 1, arg4);
+
+    // Recompute the element pointer from the (possibly reallocated) begin.
+    const uint32_t new_begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t result_ptr = new_begin + static_cast<uint32_t>(index) * 28u;
+
+    lift_field<uint32_t>(out, 0x0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    lift_field<uint32_t>(out, 0x4) = result_ptr;
+}
+} // namespace lift_0040EBF0
