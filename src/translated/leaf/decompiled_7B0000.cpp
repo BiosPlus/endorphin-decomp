@@ -3174,3 +3174,28 @@ void* fn_007B2220(void* self) {
     return self;
 }
 } // namespace lift_007B2220
+
+// [0x007B2040] sub_007B2040 (51 bytes)
+namespace lift_007B2040 {
+extern void ext_006A6C87(void* arg);
+// Known callee 0x007B2220: initSubobjectAndDispatch (Sets vtable/flag, initializes the embedded sub-object at +0x08 with (0x10, 4), links its self-pointer at +0x1C to +0x18, then re-sets the vtable and dispatches to the singleton event handler with this and SEH-handler arg 0x007B2320. Returns this.)
+extern void* ext_007B2220(void* self);
+extern int mem_00B61D90;
+extern int mem_00B61D98;
+
+// @name initOnceAndRegister_007B2040
+// @summary One-time initializer guarded by the bit0 flag at mem_00B61D90; on first call sets the flag, runs ext_007B2220 on mem_00B61D98, then calls ext_006A6C87 with 0x007B2080. Always returns &mem_00B61D98.
+void* fn_007B2040() {
+    uint8_t* flag = reinterpret_cast<uint8_t*>(&mem_00B61D90);
+    void* const obj = reinterpret_cast<void*>(&mem_00B61D98);
+
+    if (*flag & 1) {
+        return obj;
+    }
+
+    *flag = static_cast<uint8_t>(*flag | 1);
+    ext_007B2220(obj);
+    ext_006A6C87(reinterpret_cast<void*>(0x007B2080));
+    return obj;
+}
+} // namespace lift_007B2040
