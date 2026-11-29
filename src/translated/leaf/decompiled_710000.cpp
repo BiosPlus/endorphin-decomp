@@ -3180,3 +3180,22 @@ void* __thiscall fn_00714260(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00714260
+
+// [0x00713360] sub_00713360 (39 bytes)
+namespace lift_00713360 {
+extern void ext_00712EB0(uint32_t arg);
+
+// @name Unknown::initObject
+// @class Unknown
+// @summary Calls ext_00712EB0 with the first stack argument, stamps a vtable pointer and two fields into this, and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void* fn_00713360(void* self, uint32_t arg) {
+    ext_00712EB0(arg);
+    lift_field<uint32_t>(self, 0x00) = 0x0099617Cu;
+    lift_field<uint32_t>(self, 0x08) = 4u;
+    lift_field<uint32_t>(self, 0x04) = 0x20u;
+    return self;
+}
+} // namespace lift_00713360
