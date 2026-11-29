@@ -3480,3 +3480,40 @@ void* fn_00673F40(void* self, void* out, void* hintTree, void* hintNode, const v
     return out;
 }
 } // namespace lift_00673F40
+
+// [0x0067DC60] sub_0067DC60 (98 bytes)
+namespace lift_0067DC60 {
+// Callee: thiscall-style, ecx = self; stack args (a, b); returns pointer in eax.
+extern void* __thiscall ext_005542B0(void* self, void* a, void* b);
+// Callee: ecx = m (9-float buffer, filled in place); one float on the stack.
+extern void __thiscall ext_00658880(void* m, float angle);
+
+// @name Unknown::copyTransformedMatrix_0067DC60
+// @class Unknown
+// @summary Builds a 3x3 identity matrix, applies ext_00658880 with the float argument, transforms it via ext_005542B0 and copies the 9-dword result into self.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 DWORD field_0x20
+void fn_0067DC60(void* self, float angle) {
+    // Local 3x3 identity matrix (the original stored these as fldz/fld1 temporaries).
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    // Out-parameter slot passed to ext_005542B0 (uninitialised in the asm; zeroed here).
+    float scratch = 0.0f;
+
+    ext_00658880(m, angle);
+
+    // Original passed &m[8] as the first stack argument and &scratch as the second.
+    void* result = ext_005542B0(self, &m[8], &scratch);
+
+    // Original: rep movsd of 9 dwords from result into self.
+    std::memcpy(self, result, 9 * sizeof(uint32_t));
+}
+} // namespace lift_0067DC60
