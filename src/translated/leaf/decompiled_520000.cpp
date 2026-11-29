@@ -3779,3 +3779,23 @@ void fn_00527250(void* self) {
     ext_00526B30(&slot, (const void*)(uintptr_t)mem_00A9F838);
 }
 } // namespace lift_00527250
+
+// [0x00527200]
+namespace lift_00527200 {
+// @name buildAndPopulateNameVector_00527200
+// @summary Resolves a named value into a local, then inserts three names (two static, one literal) into the sorted vector it refers to.
+
+extern uint32_t* ext_005270E0(void* self, uint32_t* out, const char* arg2);
+extern void ext_00526CC0(void* self, const char* name);
+extern void ext_005269D0(void* self, const char* name);
+extern void ext_00526A80(void* self, const char* name);
+
+void sub_00527200(void* arg)
+{
+    uint32_t local = 0;
+    ext_005270E0(arg, &local, nullptr);
+    ext_00526CC0(&local, *reinterpret_cast<const char* const*>(0x00A9F838));
+    ext_005269D0(&local, *reinterpret_cast<const char* const*>(0x00A9F6E8));
+    ext_00526A80(&local, reinterpret_cast<const char*>(0x009532EC));
+}
+} // namespace lift_00527200
