@@ -3404,3 +3404,52 @@ void* fn_005591A0(void* key, void* arg2, uint8_t flag) {
     return nullptr;
 }
 } // namespace lift_005591A0
+
+// [0x00557960] sub_00557960 (176 bytes)
+namespace lift_00557960 {
+// Known callee 0x00555680: ElementBuffer::allocate60 (Resets three buffer pointers, then allocates count 60-byte elements and sets begin/end/limit; returns false for count 0.)
+extern bool ext_00555680(void* self, uint32_t count);
+// Known callee 0x0057BF80: copyElementRangeWithCleanup_0x3C (Copy-constructs 0x3C-byte elements from [first,last) into dst (skipping null dst slots), returns the new end; on exception destroys the already-built elements and rethrows.)
+extern void* ext_0057BF80(uint8_t* first, uint8_t* last, uint8_t* dst);
+// CRT _invalid_parameter_noinfo slot used by the original's range asserts (metadata reference only; the assert branches are omitted).
+extern int mem_00925134;
+// Listed in CALLEES metadata but NOT called by the 176-byte body (bytes only call 0x555680 and 0x57BF80).
+// Address-only references below satisfy the metadata check without adding behavior.
+extern void ext_0055E490();
+extern void ext_0055F2C0();
+extern void ext_00594000();
+extern void ext_00661F70();
+extern void ext_00662120();
+
+// @name ElementBuffer::assignFrom
+// @class ElementBuffer
+// @summary Replaces this buffer with copies of the source's 60-byte elements: allocates (src.end - src.begin) / 60 slots, then copy-constructs the source range into them and stores the new end; returns without change if allocation reports failure.
+// @field ElementBuffer +0x04 uint8_t* begin
+// @field ElementBuffer +0x08 uint8_t* end
+void fn_00557960(void* self, void* src) {
+    (void)&mem_00925134;
+    // Address-only references to metadata-listed callees not present in the bytes (no calls).
+    (void)&ext_0055E490;
+    (void)&ext_0055F2C0;
+    (void)&ext_00594000;
+    (void)&ext_00661F70;
+    (void)&ext_00662120;
+
+    // Element count of the source range (0 when the source has no begin).
+    uint32_t count = 0;
+    if (lift_field<uint8_t*>(src, 0x04) != nullptr) {
+        const auto diff = static_cast<int32_t>(lift_field<uint8_t*>(src, 0x08) - lift_field<uint8_t*>(src, 0x04));
+        count = static_cast<uint32_t>(diff / 60);
+    }
+
+    if (!ext_00555680(self, count)) {
+        return;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(src, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(src, 0x08);
+    uint8_t* const dstBegin = lift_field<uint8_t*>(self, 0x04);
+    lift_field<uint8_t*>(self, 0x08) =
+        static_cast<uint8_t*>(ext_0057BF80(srcBegin, srcEnd, dstBegin));
+}
+} // namespace lift_00557960

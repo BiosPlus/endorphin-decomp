@@ -8,8 +8,10 @@
 // Recovered field layout for ElementBuffer:
 namespace lifted_layout {
 struct ElementBuffer_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00555680)
-    // +0x8   void*                    field_0x08  (evidence: 0x00555680)
+    // +0x4   uint8_t*                 begin  (evidence: 0x00557960) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00555680) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 end  (evidence: 0x00557960) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00555680) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    field_0x0C  (evidence: 0x00555680)
 };
 } // namespace lifted_layout
