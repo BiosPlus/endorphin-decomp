@@ -4149,3 +4149,69 @@ void fn_0055B520(void* arg_block) {
     ext_0043A910(singleton + 0x14, arg_str, str_a, 1);
 }
 } // namespace lift_0055B520
+
+// [0x0055B620] sub_0055B620 (244 bytes)
+namespace lift_0055B620 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* arg);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10 (Copies the std::string arg1 and inserts it into the sorted vector; if it is a duplicate and arg3 is set, throws an exception built from the key at *arg2 and the global string.)
+extern void __thiscall ext_0043AA10(void* self, const void* arg1, const void* arg2, bool arg3);
+extern void __thiscall ext_0043A910(void* self, const void* arg1, const void* arg2, bool arg3);
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// MSVC std::string member thunks, reached through their import-address-table slots.
+using StringEmptyFn = bool(__thiscall*)(void* self);
+using StringAssignFn = void*(__thiscall*)(void* self, const void* rhs);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+template <typename Fn>
+inline Fn iat_fn(const void* slot) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<void* const*>(slot));
+}
+
+// @name Unknown::insertBoolStringIntoRegistry_0055B620
+// @class Unknown
+// @summary Builds a std::string from forwardMakeBoolString (plus a type name when the first string is empty), then inserts it into the two sorted-unique string vectors of the static registry at +0x04 and +0x14.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+void fn_0055B620(void) {
+    // Stack frame of the original: three std::string slots (0x00, 0x1C, 0x48) and a
+    // flag byte at 0x64 that gates the optional type-name branch.
+    alignas(8) unsigned char frame[0x70] = {};
+    void* const str_a = frame + 0x00;
+    void* const str_b = frame + 0x1C;
+    void* const str_c = frame + 0x48;
+
+    ext_0066AD10(str_a, reinterpret_cast<const void*>(uintptr_t{0x00A85418u}));
+
+    if (iat_fn<StringEmptyFn>(&mem_00924FEC)(str_c)) {
+        iat_fn<StringAssignFn>(&mem_00924FDC)(str_c, str_a);
+    }
+
+    if (frame[0x64] != 0) {
+        void* const type_name = ext_00430F30(str_b);
+        void* const result = ext_006798D0(type_name, str_a);
+        ext_006790C0(result);
+        iat_fn<StringDtorFn>(&mem_00924FF4)(str_b);
+    }
+
+    auto* const registry = static_cast<unsigned char*>(ext_0043AB10());
+
+    // The original stores the address of a global string constant into the slot that
+    // arg2 points at; the callee reads it as the key for the duplicate-error message.
+    *reinterpret_cast<uint32_t*>(frame + 0x64) = 0x0055AD40u;
+    ext_0043AA10(registry + 0x04, str_c, frame + 0x64, true);
+    ext_0043A910(registry + 0x14, str_c, str_a, true);
+
+    iat_fn<StringDtorFn>(&mem_00924FF4)(str_a);
+    iat_fn<StringDtorFn>(&mem_00924FF4)(str_c);
+}
+} // namespace lift_0055B620
