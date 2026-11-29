@@ -2623,3 +2623,39 @@ extern void fn_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bit
     ext_007C5570(self, src, v, 1);
 }
 } // namespace lift_007C3CB0
+
+// [0x007CA4F0]
+namespace lift_007CA4F0 {
+// @name computeSphereInertiaAndVolume
+// @summary Computes a sphere's 3x3 inertia tensor, 4x4 identity transform, and volume from its radius.
+// @field Sphere +0x10 float radius
+
+
+extern const double mem_009552D0;
+extern const double mem_0095FFC0;
+
+uint16_t __cdecl sub_007CA4F0(const void* self, float* outTransform, float* outInertia, float* outVolume) {
+    for (int i = 0; i < 9; ++i) {
+        outInertia[i] = 0.0f;
+    }
+
+    float r = lift_field<float>(self, 0x10);
+    double r_d = static_cast<double>(r);
+    double k = mem_009552D0;
+
+    outInertia[0] = static_cast<float>((k * r_d) * r_d);
+    outInertia[4] = static_cast<float>((r_d * k) * r_d);
+    outInertia[8] = static_cast<float>((k * r_d) * r_d);
+
+    for (int i = 0; i < 16; ++i) {
+        outTransform[i] = 0.0f;
+    }
+    outTransform[0] = 1.0f;
+    outTransform[5] = 1.0f;
+    outTransform[10] = 1.0f;
+    outTransform[15] = 1.0f;
+
+    *outVolume = static_cast<float>(((mem_0095FFC0 * r_d) * r_d) * r_d);
+    return 0;
+}
+} // namespace lift_007CA4F0
