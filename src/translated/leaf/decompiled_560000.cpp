@@ -2574,3 +2574,84 @@ void fn_005661E0(void* self) {
 }
 } // namespace lift_00566580
 } // namespace lift_005661E0
+
+// [0x0056B360]
+namespace lift_0056B360 {
+// @name Unknown::resetState
+// @class Unknown
+// @summary Resets float/integer fields, clears two std::strings, truncates a vector/string range, and clears a flag byte.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 void field_0x04
+// @field Unknown +0x14 void field_0x14
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c void field_0x3c
+// @field Unknown +0x58 void field_0x58
+// @field Unknown +0x74 void field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7c uint32_t field_0x7c
+// @field Unknown +0x84 uint8_t field_0x84
+
+    void __thiscall ext_0056B0C0(void* self);
+    void __thiscall ext_0056AFE0(void* self);
+    uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+    void __thiscall ext_004026E0(void* self);
+    void __thiscall ext_0056AF60(void* self);
+    void __thiscall ext_0056B040(void* self);
+
+    extern float mem_00959050;
+    extern void* mem_00924EA8;
+    extern void* mem_00925134;
+    extern void* mem_00924FF4;
+
+void __thiscall fn_0056B360(void* self) {
+    lift_field<float>(self, 0x00) = mem_00959050;
+    lift_field<float>(self, 0x28) = 1.0f;
+    lift_field<float>(self, 0x2c) = 1.0f;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<float>(self, 0x24) = 1.0f;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+
+    ext_0056B0C0(static_cast<char*>(self) + 0x14);
+    ext_0056AFE0(static_cast<char*>(self) + 0x04);
+
+    auto string_clear = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924EA8);
+    string_clear(static_cast<char*>(self) + 0x58);
+    string_clear(static_cast<char*>(self) + 0x3c);
+
+    void* range = static_cast<char*>(self) + 0x74;
+    uint32_t ebp = lift_field<uint32_t>(self, 0x7c);
+    if (lift_field<uint32_t>(self, 0x78) > ebp) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    uint32_t ebx = lift_field<uint32_t>(range, 0x04);
+    if (ebx > lift_field<uint32_t>(range, 0x08)) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    uint32_t sret[2];
+    ext_00406510(
+        range,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(range)),
+        ebx,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(range)),
+        ebp
+    );
+
+    lift_field<uint8_t>(self, 0x84) = 0;
+
+    // Unwind/EH-only references from original binary
+    if (false) {
+        ext_004026E0(self);
+        ext_0056AF60(self);
+        ext_0056B040(self);
+        (void)mem_00924FF4;
+    }
+}
+} // namespace lift_0056B360
