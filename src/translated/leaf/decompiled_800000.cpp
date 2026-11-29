@@ -2098,3 +2098,36 @@ uint16_t fn_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return static_cast<uint16_t>(result);
 }
 } // namespace lift_0080ACF0
+
+// [0x008070E0] sub_008070E0 (112 bytes)
+namespace lift_008070E0 {
+// Known callee 0x0080ACF0: CriticalSectionDispatch_0080ACF0 (Dispatches operations (1, 2, 3) under the global critical section mem_00B73C40, initializing it if needed.)
+extern uint32_t ext_0080ACF0(uint32_t a, void* obj);
+
+// @name BitStreamCtx::setupAndDispatch
+// @class BitStreamCtx
+// @summary Stores width/param and a bit-count split (byte count + extra bits) into the context, runs CriticalSectionDispatch(1, ctx), then returns the word at +0x1a.
+// @field BitStreamCtx +0x10 uint16_t width
+// @field BitStreamCtx +0x12 uint32_t param
+// @field BitStreamCtx +0x16 uint16_t byteCount
+// @field BitStreamCtx +0x18 uint16_t mode
+// @field BitStreamCtx +0x1a uint16_t result
+// @field BitStreamCtx +0x3e uint16_t extraBits
+uint16_t fn_008070E0(uint16_t op, uint8_t* ctx, uint16_t width, uint32_t bits, uint32_t param) {
+    *reinterpret_cast<uint16_t*>(ctx + 0x10) = width;
+    std::memcpy(ctx + 0x12, &param, sizeof(param));
+    if ((bits & 7u) != 0) {
+        *reinterpret_cast<uint16_t*>(ctx + 0x16) = static_cast<uint16_t>((bits >> 3) + 1u);
+        *reinterpret_cast<uint16_t*>(ctx + 0x3e) = static_cast<uint16_t>(8u - (bits & 7u));
+    } else {
+        *reinterpret_cast<uint16_t*>(ctx + 0x16) = static_cast<uint16_t>(bits >> 3);
+        *reinterpret_cast<uint16_t*>(ctx + 0x3e) = 0;
+    }
+    *reinterpret_cast<uint16_t*>(ctx + 0x18) = op;
+    ext_0080ACF0(1, ctx);
+    uint16_t result = *reinterpret_cast<uint16_t*>(ctx + 0x1a);
+    *reinterpret_cast<uint16_t*>(ctx + 0x3e) = 0;
+    *reinterpret_cast<uint16_t*>(ctx + 0x16) = 0;
+    return result;
+}
+} // namespace lift_008070E0
