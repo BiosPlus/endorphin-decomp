@@ -3329,3 +3329,48 @@ void __thiscall fn_005F4C70(void* self, const char* name) {
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(key);
 }
 } // namespace lift_005F4C70
+
+// [0x005F4CF0] sub_005F4CF0 (114 bytes)
+namespace lift_005F4CF0 {
+// Known callee 0x005F37F0: sub_005F37F0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005F37F0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+namespace {
+// MSVC std::string (VS2005 layout, 0x1C bytes).
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+// Runs the std::string destructor (MSVCP80 slot) when the scope exits,
+// including during exception unwinding.
+struct MsvcStringGuard {
+    MsvcString& str;
+    ~MsvcStringGuard() {
+        using DtorFn = void (*)(void*);
+        reinterpret_cast<DtorFn>(mem_00924FF4)(&str);
+    }
+};
+} // namespace
+
+// @name Unknown::InsertNameIntoStaticSortedVector_005F4CF0
+// @class Unknown
+// @summary Builds a std::string from the const char* argument and inserts it into the sorted vector owned by self (*self), with duplicate-throw enabled.
+// @field Unknown +0x00 void* sortedVector
+void fn_005F4CF0(void* self, const char* name) {
+    using CStrCtorFn = void (*)(void*, const char*);
+
+    void* result = ext_005F37F0();
+    (void)&mem_00924FF4; // dtor runs via MsvcStringGuard; metadata-only reference
+
+    MsvcString str{};
+    reinterpret_cast<CStrCtorFn>(mem_00924FE4)(&str, name);
+    MsvcStringGuard guard{str};
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &str, &result, true);
+}
+} // namespace lift_005F4CF0
