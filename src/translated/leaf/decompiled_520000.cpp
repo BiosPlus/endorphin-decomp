@@ -2512,3 +2512,107 @@ void fn_00527280(void* self) {
     ext_00526D40(&saved, &mem_009532F8);                  // push "tick"; lea ecx,[esp+4]; call
 }
 } // namespace lift_00527280
+
+// [0x0052AB70] sub_0052AB70 (243 bytes)
+namespace lift_0052AB70 {
+// Known callee 0x0052A280: TreeIterator::decrement (Decrements an MSVC std::_Tree iterator to the previous in-order node.)
+extern void ext_0052A280(void* self);
+// Known callee 0x0052A450: _Tree insert-at helper. thiscall (self in ecx); hidden return pointer
+// (retbuf) and then (addLeft, where, key). Returns a pointer to a {container, node} iterator.
+extern void* ext_0052A450(void* self, void* retbuf, bool addLeft, void* where, const void* key);
+// MSVCP80 std::operator<(const std::string&, const std::string&) via IAT slot (cdecl).
+extern int mem_00924EF4;
+
+// @name StringKeyTree::insertUnique
+// @class StringKeyTree
+// @summary Unique-key insert into an MSVC std::_Tree<std::string> returning pair<iterator, bool>.
+// @field StringKeyTree +0x04 void* head
+
+namespace {
+
+// Two-word MSVC _Tree iterator: {container, node}.
+struct TreeIterator {
+    void* container;
+    void* node;
+};
+
+// Node layout (MSVC std::_Tree): +0x00 left, +0x04 parent, +0x08 right, +0x0C key (std::string), +0x61 isnil.
+inline bool node_is_nil(const void* node) {
+    return lift_field<uint8_t>(node, 0x61) != 0;
+}
+
+inline void* node_left(void* node) {
+    return lift_field<void*>(node, 0x00);
+}
+
+inline void* node_right(void* node) {
+    return lift_field<void*>(node, 0x08);
+}
+
+inline const void* node_key(const void* node) {
+    return &lift_field<uint8_t>(node, 0x0C);
+}
+
+using StringLessFn = bool (*)(const void* lhs, const void* rhs);
+
+// operator<(lhs, rhs) for std::string keys, resolved through the MSVCP80 IAT slot.
+inline bool string_less(const void* lhs, const void* rhs) {
+    auto fn = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(mem_00924EF4));
+    return fn(lhs, rhs);
+}
+
+} // namespace
+
+// Returns pair<TreeIterator, bool> through the hidden return pointer `ret`.
+void fn_0052AB70(void* self, void* ret, const void* key) {
+    void* head = lift_field<void*>(self, 0x04);
+    void* leftmost = lift_field<void*>(head, 0x00);
+
+    // Walk down from the root to the insertion parent (last non-nil node visited).
+    void* parent = head;
+    bool goLeft = true;
+    void* node = lift_field<void*>(head, 0x04);
+    if (!node_is_nil(node)) {
+        do {
+            parent = node;
+            goLeft = string_less(key, node_key(node));
+            node = goLeft ? node_left(node) : node_right(node);
+        } while (!node_is_nil(node));
+    }
+
+    // Key is less than parent: check whether parent is the leftmost node.
+    TreeIterator it{self, parent};
+    void* cur = parent;
+    if (goLeft) {
+        if (parent == leftmost) {
+            // Insert as left child of parent (new minimum).
+            TreeIterator tmp{};
+            auto* r = static_cast<TreeIterator*>(
+                ext_0052A450(self, &tmp, true, parent, key));
+            lift_field<void*>(ret, 0x00) = r->container;
+            lift_field<void*>(ret, 0x04) = r->node;
+            lift_field<uint8_t>(ret, 0x08) = 1;
+            return;
+        }
+        // Step to the in-order predecessor of parent.
+        ext_0052A280(&it);
+        cur = it.node;
+    }
+
+    // Equal key at cur: report existing element, not inserted.
+    if (!string_less(node_key(cur), key)) {
+        lift_field<void*>(ret, 0x00) = self;
+        lift_field<void*>(ret, 0x04) = cur;
+        lift_field<uint8_t>(ret, 0x08) = 0;
+        return;
+    }
+
+    // Otherwise insert at parent on the side given by goLeft.
+    TreeIterator tmp{};
+    auto* r = static_cast<TreeIterator*>(
+        ext_0052A450(self, &tmp, goLeft, parent, key));
+    lift_field<void*>(ret, 0x00) = r->container;
+    lift_field<void*>(ret, 0x04) = r->node;
+    lift_field<uint8_t>(ret, 0x08) = 1;
+}
+} // namespace lift_0052AB70
