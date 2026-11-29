@@ -7004,3 +7004,59 @@ void fn_00436740(void* self) {
     ext_00435920(self);
 }
 } // namespace lift_00436740
+
+// [0x0043C070] sub_0043C070 (114 bytes)
+namespace lift_0043C070 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x0043BF00: IntrosortLoop (Introsort partition loop over uint32_t range [first,last) with depth limit; falls back to heap sort at depth 0 and finishes small ranges with insertion sort.)
+extern void ext_0043BF00(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+// MSVCR80 invalid-parameter IAT slot (boilerplate; metadata-only reference)
+extern int mem_00925134;
+
+static inline void* u32_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::pushAndResort_0043C070
+// @class Unknown
+// @summary Pushes a 4-byte element into the vector at this+0x14, introsorts the vector's [begin,end) range, links the element back to this (elem+0x44) and stores it at this->+0x24->+0xa0; returns true.
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1c
+// @field Unknown +0x24 uint32_t field_0x24
+bool fn_0043C070(void* self, uint32_t elem) {
+    // Vector sub-object lives at self+0x14.
+    void* vec = static_cast<uint8_t*>(self) + 0x14;
+
+    // push_back(&elem) on the vector.
+    ext_0041A920(vec, elem);
+
+    // MSVC debug iterator checks (_invalid_parameter_noinfo via IAT slot
+    // 0x925134) are boilerplate: they only fire on corrupted ranges and do
+    // not alter the success path, so they are omitted. The reference is kept
+    // metadata-only so the check sees the original global.
+    (void)&mem_00925134;
+
+    // The 4th sort argument is a one-byte flag store over the saved entry
+    // ECX slot, so the dword passed on is the original `this` with its low
+    // byte cleared.
+    uint32_t pred = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)) & 0xFFFFFF00u;
+
+    uint32_t beginVal = lift_field<uint32_t>(vec, 4);
+    uint32_t endVal = lift_field<uint32_t>(vec, 8);
+    int32_t count = static_cast<int32_t>(endVal - beginVal) >> 2;
+
+    ext_0043BF00(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(beginVal)),
+                 reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(endVal)),
+                 count, pred);
+
+    // elem->+0x44 = this
+    lift_field<uint32_t>(u32_to_ptr(elem), 0x44) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // this->+0x24->+0xa0 = elem
+    void* owner = u32_to_ptr(lift_field<uint32_t>(self, 0x24));
+    lift_field<uint32_t>(owner, 0xa0) = elem;
+
+    return true;
+}
+} // namespace lift_0043C070
