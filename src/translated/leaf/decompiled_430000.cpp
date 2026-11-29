@@ -7122,3 +7122,77 @@ extern uint8_t __cdecl fn_00435FF0(void) {
     }
 }
 } // namespace lift_00435FF0
+
+// [0x0043BCA0] sub_0043BCA0 (160 bytes)
+namespace lift_0043BCA0 {
+// IAT slots (MSVCR80 imports), called through the slot as in the original asm.
+extern void* mem_00925134; // _invalid_parameter_noinfo
+extern void* mem_009251EC; // memmove_s
+
+// @name Unknown::removeFirstMatchAndCompact
+// @class Unknown
+// @summary Linear-searches the 32-bit element range [begin, end) for value; if found, erases it by shifting the tail down, shrinks end by 4, clears value->+0x44 and returns TRUE. Returns FALSE if not found.
+// @field Unknown +0x18 uint32_t begin
+// @field Unknown +0x1c uint32_t end
+
+namespace {
+
+using invalid_parameter_fn = void (*)(void);
+using memmove_s_fn = int (*)(void* dst, size_t dstSize, const void* src, size_t srcSize);
+
+inline uint32_t* elementAt(uint32_t addr) {
+    return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+// Mirrors the CRT assertion sites: the original calls the IAT slot and then falls through.
+inline void invalidParameterIf(bool failed) {
+    if (failed) {
+        (*reinterpret_cast<invalid_parameter_fn*>(&mem_00925134))();
+    }
+}
+
+} // namespace
+
+BOOL __thiscall fn_0043BCA0(void* self, uint32_t value) {
+    // Range checks on [begin, end) (fields +0x18 / +0x1c).
+    invalidParameterIf(!(lift_field<uint32_t>(self, 0x18) <= lift_field<uint32_t>(self, 0x1c)));
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x18);
+    uint32_t end = lift_field<uint32_t>(self, 0x1c);
+    invalidParameterIf(!(begin <= end));
+
+    // Linear search for value in [begin, end).
+    uint32_t cur = begin;
+    if (cur != end) {
+        while (*elementAt(cur) != value) {
+            cur += 4;
+            if (cur == end) {
+                break;
+            }
+        }
+    }
+
+    end = lift_field<uint32_t>(self, 0x1c);
+    invalidParameterIf(!(lift_field<uint32_t>(self, 0x18) <= end));
+
+    // The original tests the this+0x14 base for null (never taken in practice).
+    invalidParameterIf(self == nullptr);
+
+    if (cur == end) {
+        return FALSE; // not found
+    }
+
+    // Shift the tail [cur+4, end) down over cur, then shrink end by one element.
+    int32_t count = static_cast<int32_t>(end - (cur + 4)) >> 2;
+    if (count > 0) {
+        size_t bytes = static_cast<size_t>(count) * 4;
+        (*reinterpret_cast<memmove_s_fn*>(&mem_009251EC))(
+            elementAt(cur), bytes, elementAt(cur + 4), bytes);
+    }
+    lift_field<uint32_t>(self, 0x1c) -= 4;
+
+    // The original writes 0 to value+0x44 (value is treated as a pointer here).
+    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(value)), 0x44) = 0;
+    return TRUE;
+}
+} // namespace lift_0043BCA0

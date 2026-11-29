@@ -854,6 +854,7 @@ struct Unknown_Fields {
     // +0x18  void*                    activeIterator  (evidence: 0x007839F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t* field_0x18 (begin of element-pointer array)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 arrayBase  (evidence: 0x00729A00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 begin  (evidence: 0x0043BCA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    chain  (evidence: 0x007839B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  count  (evidence: 0x00665CA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 count_18  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x18
@@ -931,6 +932,7 @@ struct Unknown_Fields {
     // +0x1C  void*                    criticalSection  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 default_value  (evidence: 0x0045E700) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  elementCount  (evidence: 0x006FA460) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 end  (evidence: 0x0043BCA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  entryCount  (evidence: 0x006E8E50, 0x006E9030, 0x006E9210) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  <unknown> field_0x1C (copy-initialized by ext_00532900)  (evidence: 0x00475840, 0x004A82D0, 0x004ADA20, 0x0052A140, 0x00557200, 0x005588C0, 0x00595C90, 0x00666BA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  DWORD                    field_0x1C  (evidence: 0x00622B40, 0x00624540, 0x0067DC60, 0x0067DCD0, 0x0067DD40, 0x007853D0) // CONFLICT: multiple definitions at +0x1C
