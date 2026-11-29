@@ -488,6 +488,7 @@ struct Unknown_Fields {
     // +0x8   void*                    subobject  (evidence: 0x004AECC0, 0x0067B1F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  subobject_0x08  (evidence: 0x00670FD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 uncastPtr  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   unsigned char field_0x08 (sub-object passed by address to ext_00476360; type unknown)  (evidence: 0x005F4FF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 value_a2  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    vec_begin  (evidence: 0x00412CE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 vec_begin  (evidence: 0x00413350) // CONFLICT: multiple definitions at +0x8
@@ -807,6 +808,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 stride  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x18
     // +0x18  StringPairList           stringPairs  (evidence: 0x004F0430) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  subobject_0x18  (evidence: 0x00540F80) // CONFLICT: multiple definitions at +0x18
+    // +0x18  unsigned char field_0x18 (sub-object passed by address to ext_00474F00 / operator=; type unknown)  (evidence: 0x005F4FF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 value  (evidence: 0x00790DC0) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    vec_x  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 vftable_18  (evidence: 0x004ED6B0) // CONFLICT: multiple definitions at +0x18
