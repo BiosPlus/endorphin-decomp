@@ -174,3 +174,41 @@ void fn_004F39F0(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_004F39F0
+
+// [0x004F48D0] VMCSModes::EditMode::vfunc_23 (159 bytes)
+namespace lift_004F48D0 {
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern void ext_004732F0(void* self);
+extern void ext_0046F930(void* self);
+extern int32_t mem_00AD89B4;
+
+// @name VMCSModes::EditMode::vfunc_23
+// @class VMCSModes::EditMode
+// @summary Reference-counted begin/end of an edit pass on the object at +0x08: the nested-depth counter at mem_00AD89B4 gates a start hook on entry and a RequestStop on exit when the outermost pass ends.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F48D0(void* self) {
+    // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
+    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+
+    if (target) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 1;
+            ext_00472350(target);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
+    ext_004732F0(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+
+    if (target) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 0;
+            ext_0046F930(target);
+        }
+    }
+}
+} // namespace lift_004F48D0
