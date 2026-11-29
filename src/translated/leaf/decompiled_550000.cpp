@@ -5873,3 +5873,41 @@ void fn_00553520(void* self, const void* src) {
     ext_0066A760(rec.bytes);
 }
 } // namespace lift_00553520
+
+// [0x005535B0] sub_005535B0 (138 bytes)
+namespace lift_005535B0 {
+// Known callee 0x0066A720: Unknown::AllocCountedBuffer (Allocates a count-byte buffer into this, sets length 0 and capacity count, and NUL-terminates both ends (count==0 clears the record).)
+extern void ext_0066A720(void* self, DWORD count);
+// Known callee 0x0066A8B0: Unknown::appendFormat (printf-style append into the owned char buffer: vsnprintf at the current end; on failure (-1) grows the buffer via EnsureCapacityGrow with 2*capacity-1 and retries. Returns the buffer pointer.)
+extern char* ext_0066A8B0(void* self, const char* fmt, ...);
+// Known callee 0x0066A760: sub_0066A760 (Auto-lifted identical-shape clone of 0x0046FAC0 (sub_0046FAC0).)
+extern void ext_0066A760(void* self);
+// IAT slot: MSVCP80 basic_string<char>::operator=(const basic_string&)
+extern void* mem_00924FDC;
+// IAT slot: MSVCP80 basic_string<char>::c_str() const
+extern void* mem_00924FF0;
+// .rdata dword 0x00987B44 (low half of a double; read as the AllocCountedBuffer byte count)
+extern const uint32_t mem_00987B44;
+// .rdata double 1.123456789 (passed as the vararg to appendFormat)
+extern const double mem_009576F8;
+
+// @name Unknown::assignFormatLength_005535B0
+// @summary Copies arg into the std::string at +0x00, formats that string through appendFormat with the vararg 1.123456789 into a counted scratch buffer, stores the resulting length at +0x1C, then frees the scratch buffer.
+// @field Unknown +0x00 uint8_t[0x1C] str0 (MSVC std::string; assigned from arg and read via c_str)
+// @field Unknown +0x1C DWORD field_0x1C (receives the scratch buffer length after appendFormat)
+void fn_005535B0(void* self, const void* arg) {
+    using AssignFn = void*(__thiscall*)(void* self, const void* rhs);
+    using CStrFn = const char*(__thiscall*)(void* self);
+
+    (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(self, arg);
+
+    alignas(4) uint8_t rec[12];
+    ext_0066A720(rec, mem_00987B44);
+
+    const char* fmt = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(self);
+    ext_0066A8B0(rec, fmt, mem_009576F8);
+    lift_field<DWORD>(self, 0x1C) = lift_field<DWORD>(rec, 0x04);
+
+    ext_0066A760(rec);
+}
+} // namespace lift_005535B0

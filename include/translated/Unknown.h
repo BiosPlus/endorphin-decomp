@@ -42,6 +42,7 @@ struct Unknown_Fields {
     // +0x0   char*                    buffer  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x0066AA10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 buffer  (evidence: 0x006B9B40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    buffer  (evidence: 0x00788E50) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t[0x1C] str0 (MSVC std::string; assigned from arg and read via c_str)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (container header pointer, passed through to compareIndexedElementsGreater)  (evidence: 0x00518700) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t ptr_0x00 (pointer value used as "self" for copyFieldsFrom)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      count  (evidence: 0x00564530, 0x007839B0) // CONFLICT: multiple definitions at +0x0
@@ -957,6 +958,7 @@ struct Unknown_Fields {
     // +0x1C  DWORD field_0x1c         (zeroed)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int16_t field_0x1C (int16 array; element idx at +0x18+2*idx for idx >= 2)  (evidence: 0x006C9DC0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    a_col1_row3  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  DWORD field_0x1C (receives the scratch buffer length after appendFormat)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 arg2Value  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  arrayCount  (evidence: 0x006E8EF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t[0x1C] m_str1 (std::string copy of arg b)  (evidence: 0x006738D0) // CONFLICT: multiple definitions at +0x1C
