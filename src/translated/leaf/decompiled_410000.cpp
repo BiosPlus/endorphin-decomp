@@ -5100,3 +5100,28 @@ int32_t __thiscall fn_00412D70(void* self, uint32_t value) {
     return byteOffset >> 2;
 }
 } // namespace lift_00412D70
+
+// [0x00412F50] sub_00412F50 (46 bytes)
+namespace lift_00412F50 {
+// Known callee 0x00412EC0: Unknown::FindElementContainingPoint (Linear scan over a [begin,end) pointer vector at self+0x08; returns the first element whose RECT at +0x30 contains the POINT, else nullptr.)
+extern void* ext_00412EC0(void* self, const POINT* pt);
+// Known callee 0x0043B400: Unknown::indexOfField10NonZero (Returns 0 if this->field_0x10 is zero, otherwise forwards field_0x10 and this to ext_00412D70 and returns its result.)
+extern int32_t ext_0043B400(void* self);
+
+// @name Unknown::isPointHitAvailable
+// @class Unknown
+// @summary Returns 1 when the POINT hits an element (via ext_00412EC0) whose ext_0043B400 result is zero and whose pt->x is below 15; otherwise 0.
+int32_t __thiscall fn_00412F50(void* self, const POINT* pt) {
+    void* element = ext_00412EC0(self, pt);
+    if (element == nullptr) {
+        return 0;
+    }
+    if (ext_0043B400(element) != 0) {
+        return 0;
+    }
+    if (pt->x >= 0xf) {
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_00412F50
