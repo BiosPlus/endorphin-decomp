@@ -3498,3 +3498,44 @@ void fn_004CE4B0(void* self) {
     ext_004CD890(&scratch, reinterpret_cast<const char*>(&mem_0094734C));
 }
 } // namespace lift_004CE4B0
+
+// [0x004CCF10] sub_004CCF10 (153 bytes)
+namespace lift_004CCF10 {
+// Known callee 0x0046AC30: sub_0046AC30 (Pure jump thunk forwarding to sub_006246B0.)
+extern void __thiscall ext_0046AC30(void* self);
+// Known callee 0x004C2330: sub_004C2330 (154B)
+extern void __thiscall ext_004C2330(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name NMData::Object::destructorBody
+// @class NMData::Object
+// @summary Resets the vtable pointers of this object, frees the optional buffer at +0x180 (via sub_0046AC30 and MFC80 ord_764), then runs the base teardown sub_004C2330.
+// @field NMData::Object +0x00 void* field_0x00
+// @field NMData::Object +0x04 void* field_0x04
+// @field NMData::Object +0x08 void* field_0x08
+// @field NMData::Object +0x0C void* field_0x0C
+// @field NMData::Object +0x150 void* field_0x150
+// @field NMData::Object +0x154 void* field_0x154
+// @field NMData::Object +0x158 void* field_0x158
+// @field NMData::Object +0x180 void* field_0x180
+extern void __thiscall fn_004CCF10(void* self) {
+    // Vtable pointer stores (MSVC EH frame setup/teardown around these is omitted;
+    // it has no portable equivalent and only guards the unwind state).
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(uintptr_t(0x9471C4));
+    lift_field<void*>(self, 0x04) = reinterpret_cast<void*>(uintptr_t(0x94717C));
+    lift_field<void*>(self, 0x08) = reinterpret_cast<void*>(uintptr_t(0x94713C));
+    lift_field<void*>(self, 0x0C) = reinterpret_cast<void*>(uintptr_t(0x9470EC));
+    lift_field<void*>(self, 0x150) = reinterpret_cast<void*>(uintptr_t(0x9470D4));
+    lift_field<void*>(self, 0x154) = reinterpret_cast<void*>(uintptr_t(0x9470C4));
+    lift_field<void*>(self, 0x158) = reinterpret_cast<void*>(uintptr_t(0x947098));
+
+    void* obj = lift_field<void*>(self, 0x180);
+    if (obj != nullptr) {
+        ext_0046AC30(obj);
+        ext_006A5C5C(obj);
+    }
+
+    ext_004C2330(self);
+}
+} // namespace lift_004CCF10
