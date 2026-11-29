@@ -2144,3 +2144,72 @@ void fn_0056AD60(void* ret_out, void* unused_a2, uint32_t first, void* unused_a4
     lift_field<uint32_t>(ret_out, 0x00) = self;
 }
 } // namespace lift_0056AD60
+
+// [0x0056F150] sub_0056F150 (227 bytes)
+namespace lift_0056F150 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (Thiscall copy of an 8-byte-element range from src into a fresh buffer owned by self.)
+extern void* __thiscall ext_0049EEE0(void* self, const void* src);
+// Known callee 0x0056F050: sub_0056F050 (Auto-lifted clone of TreeMap::insertUnique; stack args are (ret, val), returns through ret.)
+extern void* __thiscall ext_0056F050(void* self, void* ret, const void* val);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk to MFC80 operator delete.)
+extern void __cdecl ext_006A5C5C(void* p);
+// Known callee 0x0056DBE0: InitOnce_0056DBE0 (One-time guarded init; the asm pushes one argument before the call.)
+extern int* __stdcall ext_0056DBE0(const void* arg);
+extern void* __thiscall ext_004142E0(void* self, int* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk to _CxxThrowException.)
+extern void __cdecl ext_006A6DD2(void* obj, const void* throw_info);
+extern uint32_t mem_00925134; // IAT slot holding MSVCR80!_invalid_parameter_noinfo
+// MSVCP80 basic_string copy-ctor / dtor IAT slots; replaced by std::string below, referenced only for metadata.
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+
+// Guest-layout result of TreeMap::insertUnique (ret pointer passed to ext_0056F050).
+struct InsertResult {
+    uint32_t head;    // +0x00 map header
+    uint32_t node;    // +0x04 inserted/found node
+    uint8_t inserted; // +0x08 nonzero when the key was newly inserted
+};
+
+// @name Unknown::insertNamedEntry_0056F150
+// @class Unknown
+// @summary Inserts a copy of the string key into the map at +0x04 (throws on duplicate), validates the resulting node, and returns a pointer to its value slot at node+0x28.
+// @field Unknown +0x04 void* field_0x04
+void* fn_0056F150(void* self, const std::string& key, const void* range) {
+    using InvalidParamFn = void (*)();
+    auto invalid_parameter = [] {
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    (void)&mem_00924FE0; // string copy-ctor slot (std::string below)
+    (void)&mem_00924FF4; // string dtor slot (std::string below)
+
+    uint32_t vec[3] = {0, 0, 0};
+    InsertResult r{};
+    {
+        std::string name(key);
+        ext_0049EEE0(vec, range);
+        ext_0056F050(&lift_field<uint8_t>(self, 0x4), &r, &name);
+    }
+
+    if (vec[0] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[0])));
+    }
+
+    if (r.inserted == 0) {
+        // Duplicate key: build an exception object and throw.
+        int* init = ext_0056DBE0(&key);
+        uint8_t exc[0x10] = {};
+        ext_004142E0(exc, init);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    if (r.head == 0) {
+        invalid_parameter();
+    }
+    void* head = reinterpret_cast<void*>(static_cast<uintptr_t>(r.head));
+    if (r.node == lift_field<uint32_t>(head, 0x4)) {
+        invalid_parameter();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(r.node + 0x28));
+}
+} // namespace lift_0056F150
