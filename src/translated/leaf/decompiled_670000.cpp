@@ -4938,3 +4938,48 @@ void __thiscall fn_00672380(void* self, void* arg1, uint32_t arg2, uint32_t arg3
     reinterpret_cast<VirtualFn4>(vtable_slot(fwd, 0xC8))(fwd, self, arg1, arg2, arg3);
 }
 } // namespace lift_00672380
+
+// [0x006782E0] sub_006782E0 (159 bytes)
+namespace lift_006782E0 {
+// CRT std::string import slots (MSVCP80 IAT entries, read through the slot address).
+extern int mem_00924FE0;   // basic_string copy-ctor
+extern int mem_00924FDC;   // basic_string operator=
+extern int mem_00924FF4;   // basic_string dtor
+extern int mem_00924FF0;   // basic_string::c_str
+
+// @name assignStringAndNotify_006782E0
+// @summary Copies a 28-byte std::string argument into this+0x04, then calls virtual slot 8 on this with the argument's c_str(); the incoming string is destroyed on return.
+// @field Unknown +0x00 void* field_0x00 (vtable pointer)
+// @field Unknown +0x04 std::string field_0x04
+void fn_006782E0(void* self, void* in) {
+    using CopyCtorFn = void (*)(void* obj, const void* src);
+    using AssignFn   = void* (*)(void* obj, const void* src);
+    using DtorFn     = void (*)(void* obj);
+    using CStrFn     = const char* (*)(void* obj);
+    using NotifyFn   = void (*)(void* obj, const char* text);
+
+    auto slot = [](const int* addr) {
+        return *reinterpret_cast<void* const*>(addr);
+    };
+
+    auto* s = reinterpret_cast<char*>(self);
+    alignas(4) char tmp[0x1c];
+
+    // tmp = copy(in)
+    reinterpret_cast<CopyCtorFn>(slot(&mem_00924FE0))(tmp, in);
+
+    // this->str(+0x04) = tmp
+    reinterpret_cast<AssignFn>(slot(&mem_00924FDC))(s + 0x04, tmp);
+
+    // destroy tmp
+    reinterpret_cast<DtorFn>(slot(&mem_00924FF4))(tmp);
+
+    // vtable slot 8 (+0x20) on this, passing in.c_str()
+    const char* text = reinterpret_cast<CStrFn>(slot(&mem_00924FF0))(in);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    reinterpret_cast<NotifyFn>(vtbl[0x20 / sizeof(void*)])(self, text);
+
+    // destroy the incoming string (original: lea ecx,[esp+0x50] -> dtor)
+    reinterpret_cast<DtorFn>(slot(&mem_00924FF4))(in);
+}
+} // namespace lift_006782E0
