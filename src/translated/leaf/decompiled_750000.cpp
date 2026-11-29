@@ -219,3 +219,30 @@ unsigned char fn_007526D8(unsigned int index) {
 }
 } // namespace lift_00752160
 } // namespace lift_007526D8
+
+// [0x00757520] sub_00757520 (112 bytes)
+namespace lift_00757520 {
+extern int32_t ext_006BC7D0(void* self);
+extern uint32_t ext_006E8810(void* self);
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00728410(void* self);
+extern void ext_00757590(void* self, void* arg);
+extern void ext_007284D0(void* self);
+extern void ext_007283B0(void* self);
+
+// @name Unknown::refreshSubobjectIfValid_00757520
+// @class Unknown
+// @summary Gets a value from arg via fn_006BC7D0, validates it via fn_006E8810; if positive, runs five update calls on the subobject at this+0xAC+4 (plus fn_00757590 with arg).
+// @field Unknown +0xAC void* field_0xAC
+void fn_00757520(void* self, void* arg) {
+    int32_t v = ext_006BC7D0(arg);
+    uint32_t r = ext_006E8810(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v))));
+    if (static_cast<int32_t>(r) > 0) {
+        ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD494u);
+        ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_00757590(self, arg);
+        ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+}
+} // namespace lift_00757520
