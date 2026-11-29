@@ -5243,3 +5243,24 @@ void fn_004BE620(uint8_t* arg)
     (void)mem_00924FF4;
 }
 } // namespace lift_004BE620
+
+// [0x004BE400]
+namespace lift_004BE400 {
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern unsigned int mem_00924FE4; // &basic_string(const char*) ctor thunk
+extern unsigned int mem_00924FF4; // &basic_string dtor thunk
+
+// @name StringSet::InsertName
+// @class StringSet
+// @summary Builds a std::string from a C string and inserts it into the owned sorted vector, throwing on duplicate.
+// @field StringSet +0x00 void* vec
+void StringSet_InsertName_004BE400(void* self, const char* name, int unused)
+{
+    (void)unused;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    std::string s(name);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, &s, &name, true);
+}
+} // namespace lift_004BE400
