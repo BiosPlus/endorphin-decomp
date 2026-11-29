@@ -3648,3 +3648,112 @@ void* fn_00478210(void* self, void* out, uint8_t insertLeft, void* hint, const v
     return out;
 }
 } // namespace lift_00478210
+
+// [0x0047B9C0]
+namespace lift_0047B9C0 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
+extern void __thiscall ext_0050BE20(void* self);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void __thiscall ext_00427A60(void* iter);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new)
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_004C9380(void* self, const void* src);
+extern void __thiscall ext_0041A920(void* ctx, void** obj);
+
+// IAT slots (MSVCR80/MSVCP80 imports) and the string literal used by the asm.
+extern int mem_00925134;  // _invalid_parameter_noinfo
+extern int mem_00924FC0;  // std::operator==(const basic_string&, const char*)
+extern int mem_00924FE4;  // basic_string<char>::basic_string(const char*)
+extern int mem_00924FF4;  // basic_string<char>::~basic_string()
+extern const char mem_00928B5D[];
+
+// @name ForEachNamedElementCreate
+// @class Unknown
+// @summary Walks a checked vector of element pointers at self+0x24 and, for each element whose std::string name at +4 equals name, heap-allocates a 0x1A0-byte object, constructs it from a fixed literal string, invokes its vfunc +0x54 with the element, and reports the new object through ext_0041A920(ctx).
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+void fn_0047B9C0(void* self, void* erase_self, const char* name, bool flag, void* ctx) {
+    using InvalidParamFn = void(__cdecl*)();
+    using StrEqFn = bool(__cdecl*)(const void* lhs, const char* rhs);
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self);
+    using VFn54 = void(__thiscall*)(void* self, void* element);
+
+    // Iterator layout (12 bytes): {container, container, cur}
+    struct CheckedIter {
+        void* container;
+        void* container2;
+        void* cur;
+    };
+
+    if (flag) {
+        ext_0050BE20(erase_self);
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x24;
+
+    void* begin = lift_field<void*>(vec, 0x4);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+    CheckedIter a{vec, vec, begin};
+    ext_00427A60(&a);
+
+    void* end = lift_field<void*>(vec, 0x8);
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x4)) > reinterpret_cast<uintptr_t>(end)) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+    CheckedIter b{vec, vec, end};
+    ext_00427A60(&b);
+
+    for (;;) {
+        void* cont = a.container2;
+        if (cont == nullptr || cont != b.container2) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+
+        uintptr_t cur = reinterpret_cast<uintptr_t>(a.cur);
+        if (cur >= reinterpret_cast<uintptr_t>(b.cur)) {
+            break;
+        }
+
+        uintptr_t cont_end = reinterpret_cast<uintptr_t>(lift_field<void*>(cont, 0x8));
+        if (cur >= cont_end) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+
+        void* element = *reinterpret_cast<void**>(cur);
+        void* element_name = static_cast<uint8_t*>(element) + 0x4;
+
+        bool matched = (*reinterpret_cast<StrEqFn*>(&mem_00924FC0))(element_name, name);
+        if (matched) {
+            void* obj = ext_006A5C62(0x1A0);
+            void* newobj = nullptr;
+            if (obj != nullptr) {
+                // Temporary std::string (MSVC layout, 0x1C bytes) built from the literal, passed to the ctor, then destroyed.
+                alignas(8) uint8_t str_tmp[0x1C];
+                (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(str_tmp, mem_00928B5D);
+                newobj = ext_004C9380(obj, str_tmp);
+                (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str_tmp);
+            }
+            if (newobj == nullptr) {
+                // The asm dereferences newobj unconditionally; operator new throws on failure, so this is unreachable.
+                std::abort();
+            }
+
+            void** vtbl = *reinterpret_cast<void***>(newobj);
+            reinterpret_cast<VFn54>(vtbl[0x54 / sizeof(void*)])(newobj, element);
+
+            void* out_obj = newobj;
+            ext_0041A920(ctx, &out_obj);
+        }
+
+        if (cur >= cont_end) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+        cur += 0x4;
+        a.cur = reinterpret_cast<void*>(cur);
+        ext_00427A60(&a);
+    }
+}
+} // namespace lift_0047B9C0
