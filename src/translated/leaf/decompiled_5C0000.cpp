@@ -2401,3 +2401,34 @@ void fn_005C2160(void* self, const char* a1) {
     ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_005C2160
+
+// [0x005C21E0] sub_005C21E0 (114 bytes)
+namespace lift_005C21E0 {
+// Known callee 0x005B8300: getSingleton_005B8300 (Lazily initializes and returns a singleton object at 0x00B43CBC.)
+extern void* ext_005B8300();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall: inserts a copy of the std::string at a1 into the sorted vector self; throws if present and a3).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) IAT slot
+extern int mem_00924FF4;   // MSVCP80 basic_string::~basic_string IAT slot
+
+// @name Unknown::insertCStringUniqueWithThrow_005C21E0
+// @class Unknown
+// @summary Fetches the singleton from getSingleton_005B8300, builds a std::string from the C-string argument and inserts it uniquely (throwing on duplicate) into the vector pointed to by *self.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C21E0(void* self, const char* s) {
+    void* singleton = ext_005B8300();
+
+    // Temporary std::string copy of s (28 bytes on MSVC 2005).
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FE4))(tmp, s);
+
+    // Destroys tmp on every exit path, including when the insert throws.
+    struct StringDtor {
+        unsigned char* p;
+        ~StringDtor() { (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(p); }
+    } dtor{tmp};
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, singleton, true);
+}
+} // namespace lift_005C21E0
