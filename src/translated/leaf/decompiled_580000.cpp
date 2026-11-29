@@ -2740,3 +2740,67 @@ bool fn_00581F60(void* self, int32_t* key) {
     return false;
 }
 } // namespace lift_00581F60
+
+// [0x005887D0] sub_005887D0 (335 bytes)
+namespace lift_005887D0 {
+// @name TypeCastOrThrow_005887D0
+// @summary Dynamic-casts arg to the type at mem_00A30158; on success allocates a 0x154-byte object built from the cast result, on failure throws a StringExceptionWithMember naming the type; a null arg allocates a 0x154-byte object and passes it to ext_004953D0.
+
+// Callees (direct calls; signatures recovered from the disassembly).
+extern void* ext_006A5C62(size_t size);  // MFC80 ord_762 (operator new)
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* dstType, int isReference);  // MSVCR80 __RTDynamicCast
+extern void ext_006A6DD2(void* exc, const void* throwInfo);  // MSVCR80 _CxxThrowException
+extern void* ext_00450AB0(void* self_raw, void* arg);  // fn_00450AB0: construct object from arg, returns self
+extern void* ext_004953D0(void* self);  // sub_004953D0 (ECX = self)
+extern void* ext_00403560(void* self, const void* src);  // StringExceptionWithMember::ctor
+extern void* ext_00584C30(void* a1);  // TypeNameStringApply_00584C30: builds std::string into a1, returns a1
+
+// Globals / IAT slots referenced by the original code.
+extern int mem_00924FE4;  // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FD0;  // IAT slot: MSVCP80 operator+(string const&, string const&)
+extern int mem_00A2E2BC;  // .data object used as the source type_info for the cast
+extern int mem_00A30158;  // target type_info for the cast
+extern int mem_0092F9D4;  // string literal passed to the std::string ctor
+extern int mem_009D47A4;  // _ThrowInfo passed to _CxxThrowException
+
+using StringCtorFn = void* (*)(void* self, const char* s);
+using StringConcatFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+
+void* fn_005887D0(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_004953D0(obj);
+    }
+
+    void* castResult = ext_006A6E9E(arg, 0, &mem_00A2E2BC, &mem_00A30158, 0);
+    if (castResult != nullptr) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00450AB0(obj, castResult);
+    }
+
+    // Cast failed: build "<type name>" message and throw.
+    // Local layout mirrors the original stack slots: string 0x18 bytes each,
+    // exception object 0x24 bytes (vtable, message, std::string at +0x0C).
+    alignas(8) unsigned char nameBuf[0x18];
+    alignas(8) unsigned char tempStr[0x18];
+    alignas(8) unsigned char concatStr[0x18];
+    alignas(8) unsigned char exc[0x24];
+
+    void* nameStr = ext_00584C30(nameBuf);
+
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<intptr_t>(mem_00924FE4));
+    auto concat = reinterpret_cast<StringConcatFn>(static_cast<intptr_t>(mem_00924FD0));
+
+    void* litStr = ctor(tempStr, reinterpret_cast<const char*>(&mem_0092F9D4));
+    void* joined = concat(concatStr, litStr, nameStr);
+    ext_00403560(exc, joined);
+    ext_006A6DD2(exc, &mem_009D47A4);  // _CxxThrowException does not return
+    return nullptr;
+}
+} // namespace lift_005887D0
