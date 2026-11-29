@@ -1958,3 +1958,29 @@ void fn_00566020(void* self, int32_t arg1, int32_t arg2) {
 }
 } // namespace lift_004582F0
 } // namespace lift_00566020
+
+// [0x00569150] sub_00569150 (57 bytes)
+namespace lift_00569150 {
+// Known callee 0x00406940: sub_00406940 (386B)
+// Called with the destination block in ecx and the source block pointer as one stack argument;
+// the callee pops its stack argument (no caller cleanup after the call).
+extern void ext_00406940(void* dstBlock, const void* srcBlock);
+
+// @name Range::forEachBlock16AndGetAlignedEnd_00569150
+// @summary Walks [begin, end) in 16-byte steps, calling ext_00406940 for each block with the block shifted by (dst - begin); returns dst plus (end - begin) rounded down to a multiple of 16 (arithmetic shift).
+uint32_t fn_00569150(uint32_t begin, uint32_t end, uint32_t dst) {
+    // edi = dst + floor16(end - begin), returned in eax after the loop.
+    const int32_t rawSpan = static_cast<int32_t>(end - begin);
+    const uint32_t roundedSpan = static_cast<uint32_t>((rawSpan >> 4) << 4);
+    const uint32_t result = dst + roundedSpan;
+
+    // ebp = dst - begin; each block's destination is block + ebp.
+    const uint32_t delta = dst - begin;
+
+    for (uint32_t p = begin; p != end; p += 16) {
+        ext_00406940(reinterpret_cast<void*>(static_cast<uintptr_t>(p + delta)),
+                     reinterpret_cast<const void*>(static_cast<uintptr_t>(p)));
+    }
+    return result;
+}
+} // namespace lift_00569150
