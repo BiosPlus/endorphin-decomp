@@ -7418,3 +7418,66 @@ void fn_0060ED60(void* self) {
     ext_0060EB90(self);
 }
 } // namespace lift_0060ED60
+
+// [0x0060E400] sub_0060E400 (157 bytes)
+namespace lift_0060E400 {
+// Known callee 0x0060DDA0: sub_0060DDA0 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void ext_0060DDA0();
+// Known callee 0x0060DF00: sub_0060DF00 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0060DF00(void* arg);
+// Known callee 0x0060E000: sub_0060E000 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0060E000(void* arg);
+// Known callee 0x0060E100: sub_0060E100 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0060E100(void* arg);
+// Known callee 0x0060E200: sub_0060E200 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0060E200(void* arg);
+// Known callee 0x0060E300: sub_0060E300 (Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).)
+extern void ext_0060E300(void* arg);
+extern int mem_00924FE4;   // IAT slot: basic_string<char>::basic_string(const char*) (__thiscall)
+extern int mem_009719E4;   // .rdata "Skeletal"
+extern int mem_009719F0;   // .rdata "Standard"
+extern int mem_009719D8;   // .rdata "WithMemory"
+extern int mem_009719CC;   // .rdata "WithModes"
+extern int mem_009719FC;   // .rdata "Group"
+
+// Calls the basic_string(const char*) constructor through its IAT slot.
+// The string object is a 0x20-byte stack temporary; the callee receives its address.
+static void construct_string_from_literal(void* obj, const char* s) {
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    CtorFn ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(obj, s);
+}
+
+// @name registerDefaultStringKeys_0060E400
+// @summary Builds five temporary std::strings from .rdata literals and passes each to a registration helper, after a one-time static init.
+void fn_0060E400(void* self) {
+    (void)self;
+    ext_0060DDA0();
+
+    {
+        alignas(8) unsigned char tmp[0x20];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(&mem_009719E4));
+        ext_0060DF00(tmp);
+    }
+    {
+        alignas(8) unsigned char tmp[0x20];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(&mem_009719F0));
+        ext_0060E000(tmp);
+    }
+    {
+        alignas(8) unsigned char tmp[0x20];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(&mem_009719D8));
+        ext_0060E100(tmp);
+    }
+    {
+        alignas(8) unsigned char tmp[0x20];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(&mem_009719CC));
+        ext_0060E200(tmp);
+    }
+    {
+        alignas(8) unsigned char tmp[0x20];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(&mem_009719FC));
+        ext_0060E300(tmp);
+    }
+}
+} // namespace lift_0060E400
