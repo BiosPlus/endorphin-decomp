@@ -4438,3 +4438,38 @@ void* uninitializedCopyBlocks_0057E380(void* first, void* last, void* dest) {
     return out;
 }
 } // namespace lift_0057E380
+
+// [0x0057E5F0]
+namespace lift_0057E5F0 {
+// @name uninitialized_fill_n_KeyFrame20
+// @summary Uninitialized-fills count 20-byte elements at dst from src (float + ArrayBlock), cleaning up on exception.
+// @field KeyFrame20 +0x00 float field_0x00
+// @field KeyFrame20 +0x04 ArrayBlock field_0x04
+
+
+extern void ext_004026E0(void* this_ptr);
+extern void* ext_00402800(void* self, const void* src);
+extern void ext_006A6DD2(void);
+
+void fn_0057E5F0(void* dst, uint32_t count, const void* src) {
+    char* first = static_cast<char*>(dst);
+    char* cur = first;
+    const char* src_bytes = static_cast<const char*>(src);
+
+    try {
+        while (count > 0) {
+            if (cur != nullptr) {
+                *reinterpret_cast<float*>(cur) = *reinterpret_cast<const float*>(src_bytes);
+                ext_00402800(cur + 4, src_bytes + 4);
+            }
+            --count;
+            cur += 0x14;
+        }
+    } catch (...) {
+        for (char* p = first; p != cur; p += 0x14) {
+            ext_004026E0(p + 4);
+        }
+        ext_006A6DD2();
+    }
+}
+} // namespace lift_0057E5F0
