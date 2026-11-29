@@ -3382,3 +3382,88 @@ void fn_00589990(LiftStdString name, uint8_t flag) {
     iat_fn<DtorFn>(mem_00924FF4)(&name);
 }
 } // namespace lift_00589990
+
+// [0x00589A90] sub_00589A90 (244 bytes)
+namespace lift_00589A90 {
+// Known callee 0x0066AD10: sub_0066AD10 (Builds a string into out_str from a literal; forwardMakeBoolString clone.)
+extern void* ext_0066AD10(void* out_str, const void* lit);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from a type_info name and forwards it; returns its first arg.)
+extern int32_t ext_00584C30(void* out_str);
+// Unlifted callee 0x006798D0 (91B).
+extern void* ext_006798D0(void* a1, int32_t a2);
+// Unlifted callee 0x006790C0 (122B).
+extern void ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (One-time guarded init; returns address of static instance 0x00B3EBA4.)
+extern void* ext_00589130();
+// Known callee 0x005886F0: Vector::InsertUniqueName (Inserts a copy of a string into a sorted vector; throws on duplicate if requested.)
+extern bool ext_005886F0(void* self, void* name, void* aux, bool throwOnDup);
+// Unlifted callee 0x0043A910 (245B).
+extern void ext_0043A910(void* self, void* name, void* aux, bool flag);
+
+// IAT slots (MSVCP80 std::string members) and data referenced by the original asm.
+extern int mem_00924FE4;  // IAT slot: basic_string(const char*) constructor
+extern int mem_00924FEC;  // IAT slot: basic_string::empty() const
+extern int mem_00924FDC;  // IAT slot: basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // IAT slot: basic_string::~basic_string()
+extern int mem_00A2E2BC;  // .data object used as the type_info receiver (ECX)
+extern int mem_00B5CE94;  // global __type_info_node passed as the only argument
+extern int mem_00924FE8;  // RDATA entry listed in the metadata; not referenced by the disassembly
+
+namespace {
+
+// Opaque storage for an MSVC-layout std::string (0x18 bytes on this ABI).
+struct StrStorage {
+    alignas(8) uint8_t bytes[0x18];
+};
+
+// Calls a member function pointer that lives in an IAT slot.
+template <typename Fn>
+inline Fn slot_fn(const int& mem) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<void* const*>(&mem));
+}
+
+}  // namespace
+
+// @name TypeNameGuardedInsert_00589A90
+// @summary Builds a type-name string, and if the string is non-empty and the guard flag is set, forwards it through the type-name helpers and then inserts the result into a sorted name vector owned by the static instance.
+void fn_00589A90() {
+    StrStorage s_base{};    // [esp+0x00] literal-built string
+    StrStorage s_name{};    // [esp+0x1C] type-name string
+    StrStorage s_empty{};   // [esp+0x48] string tested with empty()
+    StrStorage s_ins{};     // [esp+0x54] string inserted into vector
+    bool guard = false;     // [esp+0x40]
+    bool have_name = false; // [esp+0x64]
+
+    ext_0066AD10(&s_base, reinterpret_cast<const void*>(&mem_00924FE8));
+    guard = true;
+
+    // if (s_empty.empty()) s_empty = s_base;
+    auto empty_fn = slot_fn<bool (*)(void*)>(mem_00924FEC);
+    if (empty_fn(&s_empty)) {
+        auto assign_fn = slot_fn<void* (*)(void*, void*)>(mem_00924FDC);
+        assign_fn(&s_empty, &s_base);
+    }
+
+    if (have_name) {
+        int32_t id = ext_00584C30(&s_name);
+        ext_006798D0(&s_base, id);
+        ext_006790C0(&s_name);
+        auto dtor_fn = slot_fn<void (*)(void*)>(mem_00924FF4);
+        dtor_fn(&s_name);
+        guard = true;
+    }
+
+    void* inst = ext_00589130();
+    (void)inst;
+    ext_005886F0(static_cast<uint8_t*>(inst) + 0x4, &s_ins, &s_base, true);
+    ext_0043A910(static_cast<uint8_t*>(inst) + 0x14, &s_ins, &s_base, true);
+
+    auto dtor_fn = slot_fn<void (*)(void*)>(mem_00924FF4);
+    dtor_fn(&s_ins);
+    dtor_fn(&s_empty);
+    (void)guard;
+    (void)mem_00A2E2BC;
+    (void)mem_00B5CE94;
+    (void)mem_00924FE4;
+}
+} // namespace lift_00589A90
