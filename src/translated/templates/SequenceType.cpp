@@ -132,3 +132,60 @@ void __stdcall fn_0050AD30(void* holder, void* visitor) {
     }
 }
 } // namespace lift_0050AD30
+
+// [0x00514820] Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::vfunc_3 (206 bytes)
+namespace lift_00514820 {
+// Known callee 0x005142F0: WrapPairInit_005142F0 (Forwards (self, pair) to ext_005136C0 with a zero DWORD and returns self.)
+extern void* __thiscall ext_005142F0(void* self, void* pair_out, uint32_t value);
+// Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (1B), invoked on a temporary as its destructor-like cleanup.
+extern void __thiscall ext_00493D90(void* self);
+// Import slot: _invalid_parameter_noinfo (MSVCR80)
+extern void (*mem_00925134)(void);
+
+// @name Properties::SequenceType::vfunc_3
+// @class Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>
+// @summary Walks the inner range [cur, end) in 8-byte steps, wraps each element into a pair via ext_005142F0, calls visitor vfunc_0(first, second), and stops when it returns false or cur reaches end; validates cur/end against the range (invalid-parameter handler on violation).
+// @field Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue> +0x00 void* range_ptr
+// @field Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue> +0x04 uint32_t range_cur
+// @field Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue> +0x08 uint32_t range_end
+void __stdcall fn_00514820(void* self, void* visitor) {
+    // self+0x00 holds the inner range object pointer (32-bit address).
+    uint8_t* range = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+
+    uint32_t cur = lift_field<uint32_t>(range, 0x04);
+    if (cur > lift_field<uint32_t>(range, 0x08)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(range, 0x08);
+        if (lift_field<uint32_t>(range, 0x04) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            mem_00925134();
+        }
+
+        // Temporary frame: byte 3 is the `this` for ext_005142F0, bytes 4..11 the out pair.
+        uint8_t frame[16]{};
+        uint32_t* pair = reinterpret_cast<uint32_t*>(
+            ext_005142F0(frame + 3, frame + 4, cur));
+
+        void** vtable = *reinterpret_cast<void***>(visitor);
+        auto visit_fn = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0]);
+        uint8_t keep_going = visit_fn(visitor, pair[0], pair[1]);
+        ext_00493D90(frame);
+
+        if (!keep_going) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            mem_00925134();
+        }
+        cur += 8;
+    }
+}
+} // namespace lift_00514820
