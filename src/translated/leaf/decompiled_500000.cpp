@@ -6995,3 +6995,34 @@ void fn_00503FC0(void* self, uint32_t n, uint32_t value, uint32_t /*arg3: only u
     ext_00503BC0(&value, self, newpos, self, end);
 }
 } // namespace lift_00503FC0
+
+// [0x005039A0]
+namespace lift_005039A0 {
+// @name FitnessKeys::registerStandardKeys
+// @summary Fetches a context object, resolves a key holder, then inserts the fitness/generation key strings into it.
+
+extern void* ext_006798D0();
+extern void* ext_00503860;
+extern void* ext_00502AE0;
+extern void* ext_00502B60;
+extern void* ext_00502BE0;
+extern void* ext_00502C60;
+extern void* ext_00502CE0;
+extern char mem_0094F054[];
+extern char mem_0094EF58[];
+extern char mem_0094EF48[];
+extern char mem_0094EF38[];
+extern char mem_0094F048[];
+
+void fn_005039A0()
+{
+    uint32_t holder;
+    void* obj = ext_006798D0();
+    ((void*(*)(void*, uint32_t*, const void*))ext_00503860)(obj, &holder, nullptr);
+    ((void(*)(void*, const char*))ext_00502AE0)(&holder, mem_0094F054);
+    ((void(*)(void*, const char*))ext_00502B60)(&holder, mem_0094EF58);
+    ((void(*)(void*, const char*))ext_00502BE0)(&holder, mem_0094EF48);
+    ((void(*)(void*, const char*))ext_00502C60)(&holder, mem_0094EF38);
+    ((void(*)(void*, const char*))ext_00502CE0)(&holder, mem_0094F048);
+}
+} // namespace lift_005039A0
