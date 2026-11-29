@@ -5273,3 +5273,44 @@ void fn_00553290(void* self, float* out, float x, float y, float z) {
     out[2] = z;
 }
 } // namespace lift_00553290
+
+// [0x005533A0] sub_005533A0 (163 bytes)
+namespace lift_005533A0 {
+// @name sub_005533A0
+// @summary Auto-lifted identical-shape clone of 0x00553290 (scaleVec3ByUnitMode_00553290).
+namespace lift_00553290 {
+extern double mem_0092A280;
+extern double mem_0092C528;
+extern double mem_009575B0;
+extern double mem_009575C0;
+extern double mem_009575D0;
+
+// @name scaleVec3ByUnitMode_00553290
+// @summary Reads an int mode at self+0x2c; for modes 1..5 multiplies the input x/y/z floats by the matching unit-conversion factor, then writes the three floats to out[0..2].
+// @field Unknown +0x2c int32_t field_0x2c
+void fn_005533A0(void* self, float* out, float x, float y, float z) {
+    const int32_t mode = lift_field<int32_t>(self, 0x2c);
+
+    double factor = 0.0;
+    bool scale = true;
+    switch (mode) {
+    case 1: factor = mem_0092A280; break;
+    case 2: factor = mem_0092C528; break;
+    case 3: factor = mem_009575B0; break;
+    case 4: factor = mem_009575C0; break;
+    case 5: factor = mem_009575D0; break;
+    default: scale = false; break;
+    }
+
+    if (scale) {
+        x = static_cast<float>(static_cast<double>(x) * factor);
+        y = static_cast<float>(static_cast<double>(y) * factor);
+        z = static_cast<float>(static_cast<double>(z) * factor);
+    }
+
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+}
+} // namespace lift_00553290
+} // namespace lift_005533A0
