@@ -2468,3 +2468,61 @@ void __thiscall fn_0065ADF0(void* self, void* arr)
     *(void**)self = ext_007C7100(obj);
 }
 } // namespace lift_0065ADF0
+
+// [0x00518CC0] sub_00518CC0 (174 bytes)
+namespace lift_00518CC0 {
+// Known callee 0x00518550: compareIndexedElementsGreater (Bounds-checks two indices (arg1, arg2) against the vector-like container reached through self->field_0x00, then returns 1 if the double at +0x20 of element[arg2] is greater than that of element[arg1] (NaN or unordered yields 0).)
+extern int ext_00518550(void* self, uint32_t idxA, uint32_t idxB);
+
+// Unlifted callee 0x00609850 (151B); called with (ptrA, ptrB, ptrC, 0, 0).
+extern void ext_00609850(uint32_t* a, uint32_t* b, uint32_t* c, uint32_t d, uint32_t e);
+
+// @name insertionSortIndexRange
+// @summary Insertion-sorts a uint32 index range [first,last) using compareIndexedElementsGreater on the container passed as the third argument; out-of-order runs are handed to ext_00609850.
+// Note: the callee's self pointer is the address of this function's third stack argument (lea ecx,[esp+0x24] at the call sites), so the container pointer is read through &container.
+void fn_00518CC0(uint32_t* first, uint32_t* last, void* container) {
+    if (first == last) {
+        return;
+    }
+    uint32_t* mid = first + 1;
+    if (mid == last) {
+        return;
+    }
+
+    void* self = &container;
+
+    for (; mid != last; ++mid) {
+        uint32_t* next = mid + 1;
+
+        if (ext_00518550(self, *mid, *first)) {
+            // Element at mid is ordered before *first: move the pair via ext_00609850.
+            if (first != mid && mid != next) {
+                ext_00609850(first, mid, next, 0, 0);
+            }
+            continue;
+        }
+
+        uint32_t* cur = mid - 1;
+        if (!ext_00518550(self, *mid, *cur)) {
+            continue;
+        }
+
+        // Shift loop: walk backwards while the comparator says *mid belongs earlier.
+        // Unguarded, as in the original (no lower-bound check against first).
+        uint32_t* hole = cur;
+        uint32_t* e = cur;
+        do {
+            uint32_t prev = e[-1];
+            hole = e;
+            e = e - 1;
+            if (!ext_00518550(self, *mid, prev)) {
+                break;
+            }
+        } while (true);
+
+        if (hole != mid) {
+            ext_00609850(hole, mid, next, 0, 0);
+        }
+    }
+}
+} // namespace lift_00518CC0
