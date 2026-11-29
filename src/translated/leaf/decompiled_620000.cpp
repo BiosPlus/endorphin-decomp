@@ -5954,3 +5954,72 @@ void fn_00628EE0(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_00628EE0
+
+// [0x0062FD30] sub_0062FD30 (244 bytes)
+namespace lift_0062FD30 {
+// @name Unknown::registerBoolStringKeyPair
+// @class Unknown
+// @summary Builds a bool-string value into a temp std::string, copies it into a second temp, registers the key into the singleton's string containers (+0x04 and +0x14), and destroys the temps.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow (Copies *name into a temporary std::string and inserts it into this's sorted unique string vector; returns true if inserted. If not inserted and throwOnDuplicate is set, builds an exception string from the global bool-string and throws it via CxxThrowException.)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+extern void ext_0043A910(void* self, void* a, void* b, uint32_t c);
+// MSVCP80 IAT slots (std::string::empty, operator=, ~basic_string). Kept as
+// references only; the portable code below uses std::string directly.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+void fn_0062FD30() {
+    (void)&mem_00924FEC;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    // esp+0x00: receives forwardMakeBoolString output.
+    std::string text;
+    ext_0066AD10(&text, 0x00A98B28u);
+
+    // esp+0x48: string checked for emptiness and passed by name to the insert.
+    std::string name;
+    bool owned = true;                 // esp+0x40 cleanup-state flag
+    if (name.empty()) {
+        // esp+0x4c: temp copy of `text`.
+        std::string copy;
+        copy = text;
+
+        // Format the copy into esp+0x1c via ExprParser::GetTypeNameInto-style helper.
+        std::string label;
+        void* dst = ext_0060E820(&label);
+        ext_006798D0(dst, &text);
+        ext_006790C0(&label);
+        owned = false;
+    }
+
+    // esp+0x64: bool flag checked before the optional insert; body is the
+    // insertion of the 0x0062F970 tag into the singleton's container at +0x04.
+    bool hasTag = (name.size() != 0);
+    if (hasTag) {
+        // (no-op: the flag only guards the cleanup path)
+    }
+
+    void* singleton = ext_00610480();
+    uint32_t tag = 0x0062F970u;
+    bool inserted = ext_0062D010(static_cast<uint8_t*>(singleton) + 0x04, &name, &tag, true);
+    (void)inserted;
+
+    ext_0043A910(static_cast<uint8_t*>(singleton) + 0x14, &name, &text, 1u);
+
+    // Cleanup of the local std::string temporaries happens on scope exit.
+    (void)owned;
+}
+} // namespace lift_0062FD30
