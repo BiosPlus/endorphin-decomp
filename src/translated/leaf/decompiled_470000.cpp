@@ -5075,3 +5075,52 @@ void fn_00479C80(void* self, uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3,
     }
 }
 } // namespace lift_00479C80
+
+// [0x0047AB40] sub_0047AB40 (205 bytes)
+namespace lift_0047AB40 {
+// Partition-pivot helper: writes the chosen cut pointer to *cut.
+extern void ext_00477660(float** cut, float* first, float* last);
+// Known callee 0x00477B70: HeapBuildFloats (Builds a heap over a float array in [first, last) by sifting down each parent node from n/2 to 1 via ext_00477210.)
+extern void ext_00477B70(float* first, float* last);
+// Insertion-sort helper over [first, last); flag is passed as 0 by this caller.
+extern void ext_00477BB0(float* first, float* last, int flag);
+// Known callee 0x00478CB0: SortFloatHeap_00478CB0 (Heapsort tail loop over a float range [first, last): repeatedly swaps the front element to the end and re-sifts the shrinking heap via ext_00477210.)
+extern void ext_00478CB0(float* first, float* last);
+// Recursive self-call target (original binary code).
+extern void ext_0047AB40(float* first, float* last, int depth);
+
+// @name introsortFloatRange_0047AB40
+// @summary Introsort over a float range [first, last) with depth limit; falls back to heapsort at depth 0, insertion sort for small ranges.
+void fn_0047AB40(float* first, float* last, int depth) {
+    for (;;) {
+        ptrdiff_t count = last - first;
+        if (count <= 32) {
+            break;
+        }
+        if (depth <= 0) {
+            if (count > 1) {
+                ext_00477B70(first, last);
+            }
+            ext_00478CB0(first, last);
+            return;
+        }
+        int half = depth / 2;
+        depth = half + half / 2;
+
+        float* cut = nullptr;
+        ext_00477660(&cut, first, last);
+
+        if ((cut - first) < (last - cut)) {
+            ext_0047AB40(first, cut, depth);
+            first = cut;
+        } else {
+            ext_0047AB40(cut, last, depth);
+            last = cut;
+        }
+    }
+
+    if ((last - first) > 1) {
+        ext_00477BB0(first, last, 0);
+    }
+}
+} // namespace lift_0047AB40
