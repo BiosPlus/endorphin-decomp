@@ -5187,3 +5187,43 @@ void* fn_0050B9B0(void* self, uint32_t vec, uint32_t obj, uint32_t v3, uint32_t 
     return self;
 }
 } // namespace lift_0050B9B0
+
+// [0x00502CE0] sub_00502CE0 (114 bytes)
+namespace lift_00502CE0 {
+// Known callee 0x004FFD00: initStaticObjectWithVtable_004FFD00 (One-time guarded init of global object at 0x00AEB2C4: runs ctor 0x0067A670 then sets vtable 0x0094EB0C; returns the object's address.)
+extern void* ext_004FFD00(void* unused);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string import slots (IAT): ctor(const char*) and dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+using StringCtorFromCStr = void(__thiscall*)(void* self, const char* s);
+using StringDtor = void(__thiscall*)(void* self);
+
+// @name UnknownClass::insertUniqueStringOrThrow
+// @class UnknownClass
+// @summary Builds a temporary std::string from the C-string arg, inserts it into the sorted vector at *this via InsertUniqueOrThrow (a3=true), then destroys the temporary.
+// @field UnknownClass +0x00 void* field_0x00
+void fn_00502CE0(void* self, const char* name) {
+    // Guarded one-time init of the global object; its address is passed to the callee as a2.
+    void* static_obj = ext_004FFD00(self);
+
+    // 0x1C-byte std::string temporary (MSVC80 layout).
+    alignas(4) unsigned char str[0x1C];
+    auto string_ctor = reinterpret_cast<StringCtorFromCStr>(
+        *reinterpret_cast<void* const*>(&mem_00924FE4));
+    auto string_dtor = reinterpret_cast<StringDtor>(
+        *reinterpret_cast<void* const*>(&mem_00924FF4));
+
+    string_ctor(str, name);
+    try {
+        void* vec = *static_cast<void**>(self);
+        ext_00475960(vec, str, &static_obj, true);
+    } catch (...) {
+        string_dtor(str);
+        throw;
+    }
+    string_dtor(str);
+}
+} // namespace lift_00502CE0
