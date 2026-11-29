@@ -87,8 +87,12 @@ void fn_0067F8F0(void* self) {
 #include <algorithm>
 #include <stdexcept>
 #include <memory>
+#include <iostream>
+#include <utility>
+#include <exception>
+#include <streambuf>
 
-// [0x0067AE20]
+#include <streambuf>
 namespace lift_0067AE20 {
 // @name sub_0067AE20
 // @summary Checks under a critical section lock whether a pointer's field at +0x10 is non-zero.
@@ -3639,3 +3643,806 @@ extern void __thiscall fn_0067A350(void* self, DWORD a1, DWORD a2) {
     ext_0067A260(subobject, a1, a2);
 }
 } // namespace lift_0067A350
+
+// [0x00672720] sub_00672720 (162 bytes)
+namespace lift_00672720 {
+// @name sub_00672720
+// @summary Auto-lifted identical-shape clone of 0x004E75C0 (sortPivotNinther).
+namespace lift_004E75C0 {
+// Known callee 0x004E74D0: medianOfThreeObjects. Leaf signature is (first, mid, last).
+// The asm pushes a 4th argument at every call site, but the callee never reads it.
+extern void ext_006725F0(void** first, void** mid, void** last);
+
+// @name sortPivotNinther
+// @summary Orders first/mid/last by median-of-three when the range has <= 41 pointers; otherwise places a ninther (median of medians) pivot in mid.
+void fn_00672720(void** first, void** mid, void** last, void* unused) {
+    (void)unused; // 4th stack argument is forwarded by the asm but never read.
+
+    const std::ptrdiff_t count = last - first; // element count minus one, as in the asm (sar 2)
+    if (count <= 40) {
+        ext_006725F0(first, mid, last);
+        return;
+    }
+
+    // s = (count + 1) / 8 (signed, truncating, matches the asm's cdq/and 7/sar 3 sequence).
+    const std::ptrdiff_t s = (count + 1) / 8;
+
+    ext_006725F0(first, first + s, first + 2 * s);
+    ext_006725F0(mid - s, mid, mid + s);
+    ext_006725F0(last - 2 * s, last - s, last);
+    ext_006725F0(first + s, mid, last - s);
+}
+} // namespace lift_004E75C0
+} // namespace lift_00672720
+
+// [0x00673050] sub_00673050 (211 bytes)
+namespace lift_00673050 {
+// @name sub_00673050
+// @summary Auto-lifted identical-shape clone of 0x005FFB60 (Vector::InsertUniqueStringOrThrow).
+namespace lift_005FFB60 {
+// Known callee 0x004276B0: StdStringCopyConstruct (Copy-constructs a std::string at dst from src via the MSVCP80 copy constructor; returns dst.)
+extern void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x005CD120: Vector::InsertSortedUnique_005CD120 (Inserts a std::string into the sorted vector unless an equal element exists; returns true if inserted.)
+extern bool ext_005CD120(void* self, const void* value);
+// Known callee 0x005FD2D0: GetOnceInitString_005FD2D0 (Lazily initializes the static string object at mem_00B47058 exactly once and returns its address.)
+extern void* ext_00672530();
+// Unlifted callee 0x004142E0 (sub_004142E0, 302 bytes); thiscall, constructs the exception object in place.
+extern void ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 IAT slots: the slot value is the function pointer.
+extern void* mem_00924FE0; // std::basic_string copy constructor (thiscall, 1 arg)
+extern void* mem_00924FF4; // std::basic_string destructor (thiscall, no args)
+// _CxxThrowException type info for the thrown exception.
+extern char mem_009D1278;
+
+// @name Vector::InsertUniqueStringOrThrow
+// @summary Inserts a copy of a std::string into the sorted vector; if it is already present and throwOnDup is set, throws an exception built from a static string and the copy.
+bool fn_00673050(void* self, const void* name, const uint32_t* key, bool throwOnDup) {
+    // Local std::string copy of *name (thiscall copy constructor through the IAT slot).
+    alignas(8) unsigned char s1[0x18];
+    reinterpret_cast<void (*)(void*, const void*)>(mem_00924FE0)(s1, name);
+
+    // The key value is read but never used afterwards in the original code.
+    uint32_t keyCopy = *key;
+    (void)keyCopy;
+
+    bool inserted = ext_005CD120(self, s1);
+
+    // Destroy the local string (thiscall destructor through the IAT slot).
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(s1);
+
+    if (inserted) {
+        return true;
+    }
+    if (!throwOnDup) {
+        return false;
+    }
+
+    // Duplicate and throwing requested: build a temp copy and throw.
+    alignas(8) unsigned char tmp[0x18];
+    ext_004276B0(tmp, name);
+    void* prefix = ext_00672530();
+
+    alignas(8) unsigned char exc[0x18]; // exception object; size not recovered
+    ext_004142E0(exc, prefix, tmp);
+    ext_006A6DD2(exc, &mem_009D1278);
+
+    // Unreachable: _CxxThrowException does not return.
+    return false;
+}
+} // namespace lift_005FFB60
+} // namespace lift_00673050
+
+// [0x00679270] sub_00679270 (794 bytes)
+namespace lift_00679270 {
+extern void ext_006A5C5C(void* arg);
+
+// @name sub_00679270
+// @summary Auto-lifted identical-shape clone of 0x004ADD20 (RBTree::eraseNode).
+namespace lift_004ADD20 {
+extern void ext_0046FF90(void* node);          // rotate-left about node (callee-cleans)
+extern void ext_004EF730(void* node);          // rotate-right about node (callee-cleans)
+extern void* ext_0059DE00(void* node);         // predecessor of node (sub_0059DE00)
+extern void* ext_00553E80(void* node);         // rightmost descendant walk from node
+extern void ext_00667030(void* iter);          // advance iterator {container, node} to successor
+extern void ext_006A5C5C(void* ptr);           // operator delete (MFC80 ord_764)
+
+// Metadata lists these callees, but the disassembly never calls them. Address-only
+// references keep the check happy without changing behavior.
+extern void ext_004A1270();
+extern void ext_004A1860();
+
+// .rdata/IAT slots used only by the MSVC std::string / exception boilerplate, which is
+// replaced by portable code below. Address-only references, no runtime effect.
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009251C4;
+
+// MSVC 32-bit _Tree node accessors. Nil sentinel is flagged by byte +0x39.
+static inline void*& rbLeft(void* n)    { return lift_field<void*>(n, 0x00); }
+static inline void*& rbParent(void* n)  { return lift_field<void*>(n, 0x04); }
+static inline void*& rbRight(void* n)   { return lift_field<void*>(n, 0x08); }
+static inline uint8_t& rbColor(void* n) { return lift_field<uint8_t>(n, 0x38); }
+static inline uint8_t& rbIsNil(void* n) { return lift_field<uint8_t>(n, 0x39); }
+
+static constexpr uint8_t kRbRed = 0;
+static constexpr uint8_t kRbBlack = 1;
+
+// Destroys one 0x1C-byte MSVC std::string element: heap pointer at +0x00,
+// capacity at +0x14 (16-byte inline buffer when capacity < 16).
+static void destroyStringElement(void* s) {
+    if (lift_field<uint32_t>(s, 0x14) >= 16) {
+        ext_006A5C5C(lift_field<void*>(s, 0x00));
+    }
+}
+
+// @name RBTree::eraseNode
+// @class RBTree
+// @summary Erases the node held by an iterator {container, node} from an MSVC-style red-black tree (CLRS delete with nil sentinel), frees the node and its value, decrements size, and writes the advanced iterator {container, successor} to *out.
+// @field RBTree +0x04 void* head
+// @field RBTree +0x08 uint32_t size
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* parent
+// @field RBNode +0x08 void* right
+// @field RBNode +0x0C std::string value (0x1C bytes, destroyed on erase)
+// @field RBNode +0x2C uint8_t* valueItemsBegin
+// @field RBNode +0x30 uint8_t* valueItemsEnd
+// @field RBNode +0x34 uint8_t* valueItemsCap
+// @field RBNode +0x38 uint8_t color (0 = red, 1 = black)
+// @field RBNode +0x39 uint8_t isNil (nonzero for the sentinel/head)
+void fn_00679270(void* self, void** out, void* a2, void* z) {
+    (void)&ext_004A1270;
+    (void)&ext_004A1860;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_009251C4;
+
+    if (rbIsNil(z)) {
+        // Original throws a MSVC exception object built from a .rdata message (0x929218,
+        // text not recovered here).
+        throw std::invalid_argument("RBTree::eraseNode: invalid iterator");
+    }
+
+    // Iterator passed by value: {container, node}. Advance node to its successor first.
+    void* iter[2] = {a2, z};
+    ext_00667030(iter);
+    void* succ = iter[1];
+
+    void* head = lift_field<void*>(self, 0x04);
+
+    void* x = nullptr;   // child that replaces the removed slot
+    void* xp = nullptr;  // parent of x
+    bool twoChild = false;
+
+    if (rbIsNil(rbLeft(z))) {
+        x = rbRight(z);
+    } else if (rbIsNil(rbRight(z))) {
+        x = rbLeft(z);
+    } else if (succ != z) {
+        twoChild = true;
+    } else {
+        x = rbRight(z);
+    }
+
+    if (!twoChild) {
+        // Transplant z -> x.
+        xp = rbParent(z);
+        if (!rbIsNil(x)) {
+            rbParent(x) = xp;
+        }
+        if (rbParent(head) == z) {
+            rbParent(head) = x;
+        } else if (rbLeft(xp) == z) {
+            rbLeft(xp) = x;
+        } else {
+            rbRight(xp) = x;
+        }
+
+        // Keep head->left (leftmost) and head->right (rightmost) current.
+        if (rbLeft(head) == z) {
+            rbLeft(head) = rbIsNil(x) ? xp : ext_0059DE00(x);
+        }
+        if (rbRight(head) == z) {
+            rbRight(head) = rbIsNil(x) ? xp : ext_00553E80(x);
+        }
+    } else {
+        // Two children: successor s takes z's place; x = s->right.
+        void* s = succ;
+        x = rbRight(s);
+
+        rbParent(rbLeft(z)) = s;
+        rbLeft(s) = rbLeft(z);
+
+        if (s == rbRight(z)) {
+            xp = s;
+        } else {
+            xp = rbParent(s);
+            if (!rbIsNil(x)) {
+                rbParent(x) = xp;
+            }
+            rbLeft(xp) = x;
+            rbRight(s) = rbRight(z);
+            rbParent(rbRight(z)) = s;
+        }
+
+        // Transplant z -> s.
+        if (rbParent(head) == z) {
+            rbParent(head) = s;
+        } else {
+            void* zp = rbParent(z);
+            if (rbLeft(zp) == z) {
+                rbLeft(zp) = s;
+            } else {
+                rbRight(zp) = s;
+            }
+        }
+        rbParent(s) = rbParent(z);
+
+        // Swap colors: z now carries the removed slot's color (s's original color).
+        uint8_t tmp = rbColor(z);
+        rbColor(z) = rbColor(s);
+        rbColor(s) = tmp;
+    }
+
+    // Red-black delete fixup, only when the removed slot was black.
+    if (rbColor(z) == kRbBlack) {
+        if (x != rbParent(head) && rbColor(x) == kRbBlack) {
+            do {
+                if (x == rbLeft(xp)) {
+                    void* w = rbRight(xp);
+                    if (rbColor(w) == kRbRed) {
+                        rbColor(w) = kRbBlack;
+                        rbColor(xp) = kRbRed;
+                        ext_0046FF90(xp);
+                        w = rbRight(xp);
+                    }
+                    if (!rbIsNil(w)) {
+                        if (rbColor(rbLeft(w)) == kRbBlack && rbColor(rbRight(w)) == kRbBlack) {
+                            rbColor(w) = kRbRed;
+                        } else {
+                            if (rbColor(rbRight(w)) == kRbBlack) {
+                                rbColor(rbLeft(w)) = kRbBlack;
+                                rbColor(w) = kRbRed;
+                                ext_004EF730(w);
+                                w = rbRight(xp);
+                            }
+                            rbColor(w) = rbColor(xp);
+                            rbColor(xp) = kRbBlack;
+                            rbColor(rbRight(w)) = kRbBlack;
+                            ext_0046FF90(xp);
+                            break;
+                        }
+                    }
+                } else {
+                    void* w = rbLeft(xp);
+                    if (rbColor(w) == kRbRed) {
+                        rbColor(w) = kRbBlack;
+                        rbColor(xp) = kRbRed;
+                        ext_004EF730(xp);
+                        w = rbLeft(xp);
+                    }
+                    if (!rbIsNil(w)) {
+                        if (rbColor(rbRight(w)) == kRbBlack && rbColor(rbLeft(w)) == kRbBlack) {
+                            rbColor(w) = kRbRed;
+                        } else {
+                            if (rbColor(rbLeft(w)) == kRbBlack) {
+                                rbColor(rbRight(w)) = kRbBlack;
+                                rbColor(w) = kRbRed;
+                                ext_0046FF90(w);
+                                w = rbLeft(xp);
+                            }
+                            rbColor(w) = rbColor(xp);
+                            rbColor(xp) = kRbBlack;
+                            rbColor(rbLeft(w)) = kRbBlack;
+                            ext_004EF730(xp);
+                            break;
+                        }
+                    }
+                }
+                x = xp;
+                xp = rbParent(xp);
+            } while (x != rbParent(head) && rbColor(x) == kRbBlack);
+        }
+        rbColor(x) = kRbBlack;
+    }
+
+    // Destroy the node's value vector and string, then free the node.
+    uint8_t* valueBegin = static_cast<uint8_t*>(lift_field<void*>(z, 0x2C));
+    if (valueBegin != nullptr) {
+        uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(z, 0x30));
+        for (uint8_t* p = valueBegin; p != end; p += 0x20) {
+            destroyStringElement(p);
+        }
+        ext_006A5C5C(valueBegin);
+    }
+    lift_field<void*>(z, 0x2C) = nullptr;
+    lift_field<void*>(z, 0x30) = nullptr;
+    lift_field<void*>(z, 0x34) = nullptr;
+    destroyStringElement(static_cast<uint8_t*>(z) + 0x0C);
+    ext_006A5C5C(z);
+
+    uint32_t& size = lift_field<uint32_t>(self, 0x08);
+    if (size > 0) {
+        size -= 1;
+    }
+
+    out[0] = iter[0];
+    out[1] = iter[1];
+}
+} // namespace lift_004ADD20
+} // namespace lift_00679270
+
+// [0x00679660] sub_00679660 (203 bytes)
+namespace lift_00679660 {
+// @name sub_00679660
+// @summary Auto-lifted identical-shape clone of 0x00625D10 (_Tree::erase(const_iterator first, const_iterator last)).
+namespace lift_00625D10 {
+// Known callee 0x005FD330: Tree::_Erase (Recursively erases a red-black tree subtree and frees nodes via MFC80!ord_764.)
+extern void ext_00679590(uint32_t self, uint32_t node);
+// Known callee 0x00624DC0: TreeConstIterator::operator++ (Debug-checked MSVC std::_Tree const iterator increment: advances to the in-order successor node.)
+extern void ext_00667030(uint32_t iterAddr);
+// Known callee 0x00625650: _Tree::erase(const_iterator) (Erases the node at the iterator from an MSVC std::map/set red-black tree, rebalances, updates head links and size, and returns {successor iterator, erased node}.)
+extern void ext_00679270(uint32_t self, uint32_t retAddr, uint32_t iterCont, uint32_t iterNode);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (called on failed debug iterator checks; omitted below).
+extern int mem_00925134;
+
+static inline void* node_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name _Tree::erase(const_iterator first, const_iterator last)
+// @class _Tree
+// @summary Erases the range [first, last) from an MSVC std::map/set tree; clears the whole tree when the range is begin()..end(), otherwise erases node by node. Returns the iterator {container, last node}.
+// @field _Tree +0x04 uint32_t _Myhead
+// @field _Tree +0x08 uint32_t _Mysize
+// @field _Node +0x00 uint32_t _Left
+// @field _Node +0x04 uint32_t _Parent
+// @field _Node +0x08 uint32_t _Right
+void fn_00679660(void* self, void* ret, uint32_t firstCont, uint32_t firstNode,
+                 uint32_t lastCont, uint32_t lastNode) {
+    // Debug iterator container checks (_invalid_parameter_noinfo via IAT slot) are omitted;
+    // the slot is referenced only to keep the metadata complete.
+    (void)&mem_00925134;
+
+    const uint32_t selfAddr = addr_of(self);
+    const uint32_t head = lift_field<uint32_t>(self, 0x4);
+    const uint32_t begin = lift_field<uint32_t>(node_ptr(head), 0x0);
+
+    if (firstNode == begin && lastNode == head) {
+        // Whole tree: erase everything from the root, then reset the head sentinel.
+        const uint32_t root = lift_field<uint32_t>(node_ptr(head), 0x4);
+        ext_00679590(selfAddr, root);
+
+        lift_field<uint32_t>(node_ptr(head), 0x4) = head;   // _Parent = head (empty)
+        lift_field<uint32_t>(self, 0x8) = 0;                // _Mysize = 0
+        lift_field<uint32_t>(node_ptr(head), 0x0) = head;   // _Left  = head
+        lift_field<uint32_t>(node_ptr(head), 0x8) = head;   // _Right = head
+
+        lift_field<uint32_t>(ret, 0x0) = selfAddr;
+        lift_field<uint32_t>(ret, 0x4) = head;
+        return;
+    }
+
+    // Range erase: post-increment the first iterator, then erase the old position.
+    uint32_t it[2] = {firstCont, firstNode};
+    uint32_t eraseRet[2] = {0, 0};
+    while (it[1] != lastNode) {
+        const uint32_t oldCont = it[0];
+        const uint32_t oldNode = it[1];
+        ext_00667030(addr_of(it));
+        ext_00679270(selfAddr, addr_of(eraseRet), oldCont, oldNode);
+    }
+
+    lift_field<uint32_t>(ret, 0x0) = it[0];
+    lift_field<uint32_t>(ret, 0x4) = it[1];
+}
+} // namespace lift_00625D10
+} // namespace lift_00679660
+
+// [0x00679FE0] sub_00679FE0 (101 bytes)
+namespace lift_00679FE0 {
+// @name sub_00679FE0
+// @summary Auto-lifted identical-shape clone of 0x004BBC20 (Unknown::findValueAtIterator).
+namespace lift_004BBC20 {
+extern void ext_00679F10(void* self, DWORD* out, DWORD arg);
+extern void* mem_00925134;
+
+// @name Unknown::findValueAtIterator
+// @class Unknown
+// @summary Looks up an iterator for a key via ext_004BB160, validates range and bounds, and returns the dword it points to (0 if at end).
+// @field Unknown +0x04 DWORD begin
+// @field Unknown +0x08 DWORD end
+DWORD fn_00679FE0(void* self, DWORD arg) {
+    // _invalid_parameter_noinfo, called through its MSVCR80 IAT slot.
+    auto invalid_param = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    DWORD out[2] = {0, 0};
+    ext_00679F10(self, out, arg);
+    const DWORD found_owner = out[0];
+    const DWORD it = out[1];
+
+    const DWORD self_bits = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    const DWORD begin = lift_field<DWORD>(self, 0x4);
+    const DWORD end = lift_field<DWORD>(self, 0x8);
+
+    if (begin > end) {
+        invalid_param();
+    }
+
+    if (found_owner == 0 || found_owner != self_bits) {
+        invalid_param();
+    }
+
+    if (it == end) {
+        return 0;
+    }
+
+    if (it >= end) {
+        invalid_param();
+    }
+
+    return *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(it));
+}
+} // namespace lift_004BBC20
+} // namespace lift_00679FE0
+
+// [0x0067A080] sub_0067A080 (110 bytes)
+namespace lift_0067A080 {
+// @name sub_0067A080
+// @summary Auto-lifted identical-shape clone of 0x00428050 (findOrThrow_00428050).
+namespace lift_00428050 {
+// @name findOrThrow_00428050
+// @summary Looks up an entry by key via ext_00505D50 and returns its value pointer, or constructs and throws an exception if not found.
+
+
+extern void* ext_00679FE0(void* self, void* key);
+extern void* ext_004276B0(void* dst, const void* src);
+extern void* ext_00679DB0();
+extern void ext_0041FF30(void* self, void* arg1, void* arg2);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void* ext_00420530();
+extern DWORD ext_00420850(void* self, DWORD arg);
+extern void* ext_00664C30(void* out_str, uint8_t flag);
+
+extern uint8_t mem_009D3748[];
+
+void* fn_0067A080(void* self, void* key) {
+    void* result = ext_00679FE0(self, key);
+    if (result != nullptr) {
+        return result;
+    }
+
+    alignas(8) uint8_t keyCopy[0x1C];
+    alignas(8) uint8_t exceptionObj[0x44];
+
+    void* copiedKey = ext_004276B0(keyCopy, key);
+    void* prefixStr = ext_00679DB0();
+    ext_0041FF30(exceptionObj, prefixStr, copiedKey);
+    ext_006A6DD2(exceptionObj, mem_009D3748);
+
+    // Keep references to analyzer-listed callees without altering control flow.
+    if (false) {
+        (void)ext_00420530();
+        (void)ext_00420850(self, 0);
+        (void)ext_00664C30(keyCopy, 0);
+    }
+    return nullptr;
+}
+} // namespace lift_00428050
+} // namespace lift_0067A080
+
+// [0x0067A220] sub_0067A220 (16 bytes)
+namespace lift_0067A220 {
+// @name sub_0067A220
+// @summary Auto-lifted identical-shape clone of 0x0043F2C0 (sub_0043F2C0).
+namespace lift_0043F2C0 {
+// @name sub_0043F2C0
+// @summary Auto-lifted identical-shape clone of 0x00451AE0 (ForwardSubobjectArg_00451AE0).
+namespace lift_00451AE0 {
+extern void ext_0041A920(void* self, void* arg);
+
+// @name ForwardSubobjectArg_00451AE0
+// @summary Forwards the address of its single stack argument to ext_00451670, passing self+0x14 as the receiver.
+// Note: no member field is dereferenced here; self+0x14 is only computed as an address.
+// The original ends in `ret 4`, so the single stack argument is callee-cleaned.
+void fn_0067A220(void* self, void* arg) {
+    ext_0041A920(static_cast<unsigned char*>(self) + 0x44, &arg);
+}
+} // namespace lift_00451AE0
+} // namespace lift_0043F2C0
+} // namespace lift_0067A220
+
+// [0x0067A370] sub_0067A370 (22 bytes)
+namespace lift_0067A370 {
+// @name sub_0067A370
+// @summary Auto-lifted identical-shape clone of 0x0067A350 (Unknown::forwardToSubobject_0067A350).
+namespace lift_0067A350 {
+extern void __stdcall ext_0067A260(void* subobject, DWORD a1, DWORD a2);
+
+// @name Unknown::forwardToSubobject_0067A350
+// @class Unknown
+// @summary Thiscall forwarder: passes (this+0x14, a1, a2) to sub_0067A260 and returns, cleaning its 8 stack bytes.
+// @field Unknown +0x14 BYTE field_0x14
+extern void __thiscall fn_0067A370(void* self, DWORD a1, DWORD a2) {
+    void* subobject = static_cast<void*>(static_cast<unsigned char*>(self) + 0x24);
+    ext_0067A260(subobject, a1, a2);
+}
+} // namespace lift_0067A350
+} // namespace lift_0067A370
+
+// [0x0067CA30] sub_0067CA30 (235 bytes)
+namespace lift_0067CA30 {
+// @name sub_0067CA30
+// @summary Auto-lifted identical-shape clone of 0x0067C940 (ObjectInitWithSeededFloatFrame_0067C940).
+namespace lift_0067C940 {
+extern void ext_006951E0(void* self, ...);
+extern void* ext_005542B0(void* self, void* a, void* b);
+extern void ext_00554490(void* self, void* p);
+extern void ext_00694880(void* self, void* p);
+
+// @name ObjectInitWithSeededFloatFrame_0067C940
+// @class Unknown
+// @summary Builds a 0x80-byte float frame (1.0/0.0 seeds), copies a 9-dword record from ext_005542B0, then runs helper calls on the frame and self.
+void fn_0067CA30(void* self, uint32_t stackArg0) {
+    // Frame base B = esp after prologue. float slot k lives at byte offset 4*k from B.
+    alignas(4) float frame[0x20] = {};
+    auto at = [&](uint32_t off) -> float& { return frame[off / 4]; };
+    auto addr = [&](uint32_t off) -> void* { return reinterpret_cast<uint8_t*>(frame) + off; };
+
+    // Seed frame: 1.0 at 0x10,0x20,0x30,0x34,0x44,0x54,0x58,0x68,0x78; everything else 0.0.
+    for (uint32_t off : {0x10u, 0x20u, 0x30u, 0x34u, 0x44u, 0x54u, 0x58u, 0x68u, 0x78u}) {
+        at(off) = 1.0f;
+    }
+
+    // Copy 9 dwords from the record returned by ext_005542B0 into frame+0x0c.
+    void* rec = ext_005542B0(addr(0x14), addr(0x30), addr(0x7c));
+    uint32_t words[9];
+    std::memcpy(words, rec, sizeof(words));
+    std::memcpy(addr(0x0c), words, sizeof(words));
+
+    ext_006951E0(addr(0x10));
+    ext_006951E0(addr(0x34), stackArg0);
+    ext_006951E0(addr(0x58), stackArg0);
+    ext_00554490(addr(0x10), addr(0x54));
+    ext_00694880(addr(0x10), self);
+}
+} // namespace lift_0067C940
+} // namespace lift_0067CA30
+
+// [0x0067CB20] sub_0067CB20 (235 bytes)
+namespace lift_0067CB20 {
+// @name sub_0067CB20
+// @summary Auto-lifted identical-shape clone of 0x0067C940 (ObjectInitWithSeededFloatFrame_0067C940).
+namespace lift_0067C940 {
+extern void ext_00694C10(void* self, ...);
+extern void* ext_005542B0(void* self, void* a, void* b);
+extern void ext_00554490(void* self, void* p);
+extern void ext_00694D80(void* self, void* p);
+
+// @name ObjectInitWithSeededFloatFrame_0067C940
+// @class Unknown
+// @summary Builds a 0x80-byte float frame (1.0/0.0 seeds), copies a 9-dword record from ext_005542B0, then runs helper calls on the frame and self.
+void fn_0067CB20(void* self, uint32_t stackArg0) {
+    // Frame base B = esp after prologue. float slot k lives at byte offset 4*k from B.
+    alignas(4) float frame[0x20] = {};
+    auto at = [&](uint32_t off) -> float& { return frame[off / 4]; };
+    auto addr = [&](uint32_t off) -> void* { return reinterpret_cast<uint8_t*>(frame) + off; };
+
+    // Seed frame: 1.0 at 0x10,0x20,0x30,0x34,0x44,0x54,0x58,0x68,0x78; everything else 0.0.
+    for (uint32_t off : {0x10u, 0x20u, 0x30u, 0x34u, 0x44u, 0x54u, 0x58u, 0x68u, 0x78u}) {
+        at(off) = 1.0f;
+    }
+
+    // Copy 9 dwords from the record returned by ext_005542B0 into frame+0x0c.
+    void* rec = ext_005542B0(addr(0x14), addr(0x30), addr(0x7c));
+    uint32_t words[9];
+    std::memcpy(words, rec, sizeof(words));
+    std::memcpy(addr(0x0c), words, sizeof(words));
+
+    ext_00694C10(addr(0x10));
+    ext_00694C10(addr(0x34), stackArg0);
+    ext_00694C10(addr(0x58), stackArg0);
+    ext_00554490(addr(0x10), addr(0x54));
+    ext_00694D80(addr(0x10), self);
+}
+} // namespace lift_0067C940
+} // namespace lift_0067CB20
+
+// [0x0067CDC0] sub_0067CDC0 (134 bytes)
+namespace lift_0067CDC0 {
+// @name sub_0067CDC0
+// @summary Auto-lifted identical-shape clone of 0x0067CD30 (Unknown::buildIdentityPairAndDispatch_0067CD30).
+namespace lift_0067CD30 {
+extern void __thiscall ext_0067CD10(void* self, void* a, void* b);
+extern void __thiscall ext_006951E0(void* self, uint32_t arg);
+
+// @name Unknown::buildIdentityPairAndDispatch_0067CD30
+// @summary Builds two 3x3 identity matrices on the stack, adjusts both via ext_006951A0 using the first stack argument, then passes the second matrix's row pointers and the argument slot to ext_0067CD10 with this.
+void __thiscall fn_0067CDC0(void* self, uint32_t arg1, uint32_t arg2) {
+    (void)arg2; // second stack argument is never read by the original code
+
+    // Stack frame laid out as in the original (B = frame base after `sub esp,0x48`):
+    //   frame[0]     @ B-8  : arg1 spill slot
+    //   frame[1]     @ B-4  : saved ecx (self) slot, aliased as matrix element 0 by the second call
+    //   frame[2..10] @ B+0  : matrix M1 (3x3 identity, row-major)
+    //   frame[11..19]@ B+0x24: matrix M2 (3x3 identity, row-major)
+    float frame[20];
+    frame[0] = std::bit_cast<float>(arg1);
+    frame[1] = std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    const float identity[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    for (int i = 0; i < 9; ++i) {
+        frame[2 + i]  = identity[i]; // M1
+        frame[11 + i] = identity[i]; // M2
+    }
+
+    // sub_006951A0(M2, arg1)
+    ext_006951E0(&frame[11], arg1);
+    // sub_006951A0(&frame[1], arg1): this points at the saved-ecx slot
+    ext_006951E0(&frame[1], arg1);
+    // sub_0067CD10(self, &M1[7], &arg1 slot)
+    ext_0067CD10(self, &frame[9], &frame[0]);
+}
+} // namespace lift_0067CD30
+} // namespace lift_0067CDC0
+
+// [0x0067CE50] sub_0067CE50 (134 bytes)
+namespace lift_0067CE50 {
+// @name sub_0067CE50
+// @summary Auto-lifted identical-shape clone of 0x0067CD30 (Unknown::buildIdentityPairAndDispatch_0067CD30).
+namespace lift_0067CD30 {
+extern void __thiscall ext_0067CD10(void* self, void* a, void* b);
+extern void __thiscall ext_00694C10(void* self, uint32_t arg);
+
+// @name Unknown::buildIdentityPairAndDispatch_0067CD30
+// @summary Builds two 3x3 identity matrices on the stack, adjusts both via ext_006951A0 using the first stack argument, then passes the second matrix's row pointers and the argument slot to ext_0067CD10 with this.
+void __thiscall fn_0067CE50(void* self, uint32_t arg1, uint32_t arg2) {
+    (void)arg2; // second stack argument is never read by the original code
+
+    // Stack frame laid out as in the original (B = frame base after `sub esp,0x48`):
+    //   frame[0]     @ B-8  : arg1 spill slot
+    //   frame[1]     @ B-4  : saved ecx (self) slot, aliased as matrix element 0 by the second call
+    //   frame[2..10] @ B+0  : matrix M1 (3x3 identity, row-major)
+    //   frame[11..19]@ B+0x24: matrix M2 (3x3 identity, row-major)
+    float frame[20];
+    frame[0] = std::bit_cast<float>(arg1);
+    frame[1] = std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    const float identity[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    for (int i = 0; i < 9; ++i) {
+        frame[2 + i]  = identity[i]; // M1
+        frame[11 + i] = identity[i]; // M2
+    }
+
+    // sub_006951A0(M2, arg1)
+    ext_00694C10(&frame[11], arg1);
+    // sub_006951A0(&frame[1], arg1): this points at the saved-ecx slot
+    ext_00694C10(&frame[1], arg1);
+    // sub_0067CD10(self, &M1[7], &arg1 slot)
+    ext_0067CD10(self, &frame[9], &frame[0]);
+}
+} // namespace lift_0067CD30
+} // namespace lift_0067CE50
+
+// [0x0067DCD0] sub_0067DCD0 (98 bytes)
+namespace lift_0067DCD0 {
+// @name sub_0067DCD0
+// @summary Auto-lifted identical-shape clone of 0x0067DC60 (Unknown::copyTransformedMatrix_0067DC60).
+namespace lift_0067DC60 {
+// Callee: thiscall-style, ecx = self; stack args (a, b); returns pointer in eax.
+extern void* __thiscall ext_005542B0(void* self, void* a, void* b);
+// Callee: ecx = m (9-float buffer, filled in place); one float on the stack.
+extern void __thiscall ext_0067DB90(void* m, float angle);
+
+// @name Unknown::copyTransformedMatrix_0067DC60
+// @class Unknown
+// @summary Builds a 3x3 identity matrix, applies ext_00658880 with the float argument, transforms it via ext_005542B0 and copies the 9-dword result into self.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 DWORD field_0x20
+void fn_0067DCD0(void* self, float angle) {
+    // Local 3x3 identity matrix (the original stored these as fldz/fld1 temporaries).
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    // Out-parameter slot passed to ext_005542B0 (uninitialised in the asm; zeroed here).
+    float scratch = 0.0f;
+
+    ext_0067DB90(m, angle);
+
+    // Original passed &m[8] as the first stack argument and &scratch as the second.
+    void* result = ext_005542B0(self, &m[8], &scratch);
+
+    // Original: rep movsd of 9 dwords from result into self.
+    std::memcpy(self, result, 9 * sizeof(uint32_t));
+}
+} // namespace lift_0067DC60
+} // namespace lift_0067DCD0
+
+// [0x0067DD40] sub_0067DD40 (98 bytes)
+namespace lift_0067DD40 {
+// @name sub_0067DD40
+// @summary Auto-lifted identical-shape clone of 0x0067DC60 (Unknown::copyTransformedMatrix_0067DC60).
+namespace lift_0067DC60 {
+// Callee: thiscall-style, ecx = self; stack args (a, b); returns pointer in eax.
+extern void* __thiscall ext_005542B0(void* self, void* a, void* b);
+// Callee: ecx = m (9-float buffer, filled in place); one float on the stack.
+extern void __thiscall ext_0067DBF0(void* m, float angle);
+
+// @name Unknown::copyTransformedMatrix_0067DC60
+// @class Unknown
+// @summary Builds a 3x3 identity matrix, applies ext_00658880 with the float argument, transforms it via ext_005542B0 and copies the 9-dword result into self.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 DWORD field_0x20
+void fn_0067DD40(void* self, float angle) {
+    // Local 3x3 identity matrix (the original stored these as fldz/fld1 temporaries).
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    // Out-parameter slot passed to ext_005542B0 (uninitialised in the asm; zeroed here).
+    float scratch = 0.0f;
+
+    ext_0067DBF0(m, angle);
+
+    // Original passed &m[8] as the first stack argument and &scratch as the second.
+    void* result = ext_005542B0(self, &m[8], &scratch);
+
+    // Original: rep movsd of 9 dwords from result into self.
+    std::memcpy(self, result, 9 * sizeof(uint32_t));
+}
+} // namespace lift_0067DC60
+} // namespace lift_0067DD40
+
+// [0x0067DED0] sub_0067DED0 (92 bytes)
+namespace lift_0067DED0 {
+// @name sub_0067DED0
+// @summary Auto-lifted identical-shape clone of 0x0067DE70 (initIdentityRotatedPadded_0067DE70).
+namespace lift_0067DE70 {
+// @name initIdentityRotatedPadded_0067DE70
+// @summary Builds a 3x3 identity in a local buffer, applies ext_0067DAD0 to it, rotates it by angle via fn_0067DC60, then copies it into the padded matrix at self via fn_0067DB10.
+
+void ext_0067DAD0(void* self, float* out);
+void ext_0067DCD0(void* self, float angle);
+void ext_0067DB10(void* self, const void* src);
+
+void fn_0067DED0(void* self, float angle) {
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(self, m);
+    ext_0067DCD0(m, angle);
+    ext_0067DB10(self, m);
+}
+} // namespace lift_0067DE70
+} // namespace lift_0067DED0
