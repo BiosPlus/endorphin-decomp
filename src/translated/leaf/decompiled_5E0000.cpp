@@ -1990,3 +1990,25 @@ void* fn_005EC410(void* self, void* sret, uint8_t addLeft, void* where, const vo
     return sret;
 }
 } // namespace lift_005EC410
+
+// [0x005E2620] sub_005E2620 (36 bytes)
+namespace lift_005E2620 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+extern float __thiscall ext_005E1EE0(void* self);
+extern int32_t __thiscall ext_00678130(void* self, float value);
+
+// @name Unknown::forwardGlobalObjectFloat
+// @class Unknown
+// @summary Takes the global object from fn_00594000, computes a float from self via ext_005E1EE0, and passes it to ext_00678130 on the global object's +0x2E0 subobject.
+int32_t fn_005E2620(void* self) {
+    // Global object pointer (32-bit value returned by fn_00594000).
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // Float result of ext_005E1EE0 (returned in st0 in the original asm).
+    float value = ext_005E1EE0(self);
+
+    // Thiscall on obj+0x2E0 with the float as the stack argument; callee cleans the argument.
+    return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
+}
+} // namespace lift_005E2620
