@@ -4600,3 +4600,48 @@ void fn_00592A60(void* self, const char* name) {
     ext_00475960(vec, &s, &key, true);
 }
 } // namespace lift_00592A60
+
+// [0x00592B10] sub_00592B10 (165 bytes)
+namespace lift_00592B10 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B3F9C0;
+extern int mem_00B3F9BC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 std::string<char> constructor / destructor, reached through IAT slots.
+using string_ctor_fn = void(__thiscall*)(void* self, const char* s);
+using string_dtor_fn = void(__thiscall*)(void* self);
+
+// @name Unknown::InsertNameIntoSortedVectorChecked_00592B10
+// @class Unknown
+// @summary Lazily initializes a static tag object, copies the name argument into a temporary std::string, and inserts it into the sorted vector owned by self (throws on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_00592B10(void* self, const char* name) {
+    // One-time initialization of the static tag object at mem_00B3F9BC (guard bit 0 of mem_00B3F9C0).
+    if ((mem_00B3F9C0 & 1) == 0) {
+        mem_00B3F9C0 |= 1;
+        ext_0067A670(&mem_00B3F9BC, 0);
+        mem_00B3F9BC = 0x0095C61C;
+    }
+
+    // Address of the static tag, stored in a local slot and passed by address.
+    const void* tagAddr = &mem_00B3F9BC;
+
+    // Temporary std::string (MSVC layout, 28 bytes) constructed from name.
+    unsigned char tmp[0x1C];
+    auto ctor = reinterpret_cast<string_ctor_fn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+    ctor(tmp, name);
+
+    // Insert into the vector referenced by self's first field.
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, tmp, &tagAddr, true);
+
+    // Destroy the temporary string.
+    auto dtor = reinterpret_cast<string_dtor_fn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_00592B10
