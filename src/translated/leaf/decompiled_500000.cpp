@@ -7394,3 +7394,21 @@ void* fn_005061A0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_005061A0
+
+// [0x0050E2B0]
+namespace lift_0050E2B0 {
+extern uint32_t mem_00A9FA04;
+extern uint32_t mem_00A9FAC0;
+extern uint32_t* ext_0050E140(void* self, uint32_t* out, uint32_t key);
+extern void ext_0050DE70(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0050DEF0(void* self, const char* name);
+
+// @name registerDefaultNames_0050E2B0
+// @summary Looks up a value from the given object, then inserts two static C-string names into the resulting container.
+void fn_0050E2B0(void* self) {
+    uint32_t local = 0;
+    ext_0050E140(self, &local, 0);
+    ext_0050DE70((uint32_t)(uintptr_t)&local, mem_00A9FA04);
+    ext_0050DEF0(&local, (const char*)(uintptr_t)mem_00A9FAC0);
+}
+} // namespace lift_0050E2B0
