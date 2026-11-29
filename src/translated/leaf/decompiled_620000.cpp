@@ -4185,3 +4185,68 @@ void fn_00625D10(void* self, void* ret, uint32_t firstCont, uint32_t firstNode,
     lift_field<uint32_t>(ret, 0x4) = it[1];
 }
 } // namespace lift_00625D10
+
+// [0x0062D8D0] sub_0062D8D0 (329 bytes)
+namespace lift_0062D8D0 {
+// Known callee 0x0062CFE0: sub_0062CFE0 (thiscall: ecx=obj, one stack arg)
+extern void* __thiscall ext_0062CFE0(void* self, void* arg);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+// Known callee 0x0063DDF0: Unknown::NotifyAndReturnSubobjectF8 (Calls ext_00630580 on self, passes its result to ext_00693F40 on the subobject at self+0xF8, and returns that subobject's address.)
+extern void* __thiscall ext_0063DDF0(void* self);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* in, int vfDelta, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// IAT slots: MSVCP80 basic_string(const char*) ctor (thiscall) and operator+(string const&, string const&) (cdecl, hidden return ptr)
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+// @name fn_0062D8D0 (dynamic-cast-or-throw factory)
+// @summary Returns a new 0x48-byte object built from the input when it is non-null and dynamic-castable; for a null input it builds one via NotifyAndReturnSubobjectF8; otherwise it throws a StringExceptionWithMember carrying the concatenated type-name message.
+void* fn_0062D8D0(void* p) {
+    typedef void* (__thiscall *StringCtorFn)(void* self, const char* s);
+    typedef void* (*StringPlusFn)(void* ret, void* lhs, void* rhs);
+
+    if (p == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0063DDF0(obj);
+    }
+
+    void* cast = ext_006A6E9E(p, 0,
+                              reinterpret_cast<const void*>(0x00A94FECu),
+                              reinterpret_cast<const void*>(0x00A98A80u),
+                              0);
+    if (cast != nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0062CFE0(obj, cast);
+    }
+
+    // Throw path: build "<literal> + <type name>" and throw it.
+    alignas(8) unsigned char typeName[0x18];
+    void* rhs = ext_0060E820(typeName);
+
+    alignas(8) unsigned char literalStr[0x18];
+    StringCtorFn ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    void* lhs = ctor(literalStr, reinterpret_cast<const char*>(0x0092F9D4u));
+
+    alignas(8) unsigned char sumStr[0x18];
+    StringPlusFn plus = *reinterpret_cast<StringPlusFn*>(&mem_00924FD0);
+    void* sum = plus(sumStr, lhs, rhs);
+
+    alignas(8) unsigned char exc[0x24];
+    ext_00403560(exc, sum);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(0x009D47A4u));
+    return nullptr;  // not reached: CxxThrowException does not return
+}
+} // namespace lift_0062D8D0
