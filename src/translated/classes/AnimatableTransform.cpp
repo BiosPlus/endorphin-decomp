@@ -303,3 +303,53 @@ void* __thiscall fn_0058A370(void* self, void* out, const void* name) {
 }
 } // namespace lift_005CFE70
 } // namespace lift_0058A370
+
+// [0x00593C80] AnimatableTransform::vfunc_14_off_4 (126 bytes)
+namespace lift_00593C80 {
+extern int mem_00B40640;
+
+// Callee 0x00480920: thiscall (this in ecx), no stack args, returns a value in eax.
+extern uint32_t ext_00480920(void* self);
+// Callee 0x00593D40: Unknown::SelectByKeyWithRecursion_00593D40, stdcall (callee pops 0x10).
+extern uint32_t ext_00593D40(uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4);
+// Callee 0x0067EB90: sub_0067EB90, thiscall with one stack arg (callee pops 4).
+extern void ext_0067EB90(void* self, const float* mat);
+
+// @name AnimatableTransform::vfunc_14_off_4
+// @class AnimatableTransform
+// @summary Normalizes a key (3 -> 2), and if it differs from the cached key at +0xE8, runs the two selector calls, a virtual dispatch through vtable slot 3, and a Vec3 transform, then caches the key.
+// @field AnimatableTransform +0x00 void* vtable
+// @field AnimatableTransform +0xE8 uint32_t field_0xE8
+void fn_00593C80(void* self, uint32_t* keyPtr, uint32_t a2, uint32_t a3) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t* cachedKey = reinterpret_cast<uint32_t*>(base + 0xE8);
+
+    uint32_t key = *keyPtr;
+    if (key == 3) {
+        key = 2;
+    }
+
+    if (key == *cachedKey) {
+        return;
+    }
+
+    uint32_t extra = ext_00480920(self);
+
+    // The asm overwrites the stack slot holding the first argument with the
+    // normalized key, then passes its address as p.
+    uint32_t keySlot = key;
+    uint32_t r1 = ext_00593D40(&keySlot, a2, a3, extra);
+    uint32_t r2 = ext_00593D40(cachedKey, a2, a3, extra);
+
+    // Virtual call: vtable slot 3 (offset 0x0C), thiscall with two stack args.
+    uint32_t* vtbl = *reinterpret_cast<uint32_t**>(self);
+    using VSlot3 = uint32_t (*)(void* self, uint32_t arg1, uint32_t arg2);
+    VSlot3 slot3 = reinterpret_cast<VSlot3>(static_cast<uintptr_t>(vtbl[3]));
+    uint32_t vret = slot3(self, static_cast<uint32_t>(mem_00B40640), r2);
+
+    ext_0067EB90(reinterpret_cast<void*>(static_cast<uintptr_t>(vret)),
+                 reinterpret_cast<const float*>(static_cast<uintptr_t>(r1)));
+
+    *cachedKey = keySlot;
+}
+} // namespace lift_00593C80
