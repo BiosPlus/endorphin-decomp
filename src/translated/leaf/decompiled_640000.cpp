@@ -3327,3 +3327,73 @@ uint32_t* fn_00644E00(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_00644E00
+
+// [0x00646BB0] sub_00646BB0 (335 bytes)
+namespace lift_00646BB0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// sub_00645630 (60B): takes an out-slot pointer, returns a std::string pointer.
+extern void* ext_00645630(void** out);
+// sub_006461B0 (68B): thiscall, self in ecx, one stack argument; returns eax.
+extern void* ext_006461B0(void* self, void* arg);
+// Known callee 0x006465F0: ConstructStateObjectDefaults (Runs the base constructor, installs three vtable pointers, and sets the default float/int state fields.)
+extern void ext_006465F0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vf_delta, const void* src_type,
+                              const void* target_type, int32_t is_reference);
+// IAT slots (MSVCP80): basic_string<char>(const char*) and operator+(string, string).
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+static inline void* lift_addr(uintptr_t a) {
+    return reinterpret_cast<void*>(a);
+}
+
+// @name createDynamicCastObjectOrThrow_00646BB0
+// @summary Allocates and initializes a 0xAC-byte object from a pointer: if null, default-constructs a new object; otherwise dynamic_casts the pointer and builds the object from the cast result, or throws a StringExceptionWithMember when the cast fails.
+void* fn_00646BB0(void* src) {
+    constexpr size_t kObjSize = 0xAC;
+
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(kObjSize);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_006465F0(obj);
+        return obj;
+    }
+
+    void* cast = ext_006A6E9E(src, 0, lift_addr(0x00A9BCCC), lift_addr(0x00A9BDA8), 0);
+    if (cast == nullptr) {
+        // Cast failed: build "<literal>" + *sub_00645630(&out) and throw it.
+        void* out = nullptr;
+        void* rhs = ext_00645630(&out);
+
+        unsigned char lit[0x20];
+        unsigned char joined[0x18];
+        unsigned char exc[0x28];
+
+        using StrCtorFn = void* (*)(void* self, const char* s);
+        using StrPlusFn = void* (*)(void* ret, void* lhs, void* rhs);
+        auto str_ctor = reinterpret_cast<StrCtorFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+        auto str_plus = reinterpret_cast<StrPlusFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FD0)));
+
+        void* lhs = str_ctor(lit, static_cast<const char*>(lift_addr(0x0092F9D4)));
+        void* joined_ptr = str_plus(joined, lhs, rhs);
+        ext_00403560(exc, joined_ptr);
+        ext_006A6DD2(exc, lift_addr(0x009D47A4));
+    }
+
+    void* obj = ext_006A5C62(kObjSize);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_006461B0(obj, cast);
+}
+} // namespace lift_00646BB0
