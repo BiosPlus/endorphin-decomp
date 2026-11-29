@@ -2409,3 +2409,42 @@ void fn_00566580(void* self) {
     }
 }
 } // namespace lift_00566580
+
+// [0x005651B0]
+namespace lift_005651B0 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_0058F200(void* this_ptr);
+extern void __thiscall ext_00587920(void* this_ptr, void* obj, int32_t flag);
+extern void __thiscall ext_00563740(void* this_ptr, void* target, void* src_obj);
+extern bool __stdcall ext_005631F0(void* model);
+extern void ext_00563220(void);
+extern int32_t __thiscall ext_00563280(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_007C5616(void);
+extern void ext_007C561C(void);
+
+// @name CreateAndInitObject_005651B0
+// @summary Allocates a 0x154-byte object, initializes its base and vtables, registers it with arg1, and sets its string property from arg2.
+void* __thiscall fn_005651B0(void* this_ptr, void* arg1, void* arg2) {
+    void* obj = ext_006A5C62(0x154);
+    if (obj != nullptr) {
+        ext_0058F200(obj);
+        lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+        lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+        lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+        lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+        lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+        lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+    } else {
+        obj = nullptr;
+    }
+
+    ext_00587920(arg1, obj, 1);
+    ext_00563740(this_ptr, obj, arg2);
+    (void)&ext_005631F0;
+    (void)&ext_00563220;
+    (void)&ext_00563280;
+    (void)&ext_007C5616;
+    (void)&ext_007C561C;
+    return obj;
+}
+} // namespace lift_005651B0
