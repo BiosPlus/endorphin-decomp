@@ -1906,3 +1906,51 @@ void __thiscall fn_005BF5B0(void* self, void* obj)
 }
 } // namespace lift_005BF460
 } // namespace lift_005BF5B0
+
+// [0x005B1BE0] sub_005B1BE0 (178 bytes)
+namespace lift_005B1BE0 {
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
+extern void* ext_00493EE0(void* ecx);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern void* ext_00594000();
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+// @name SomeClass::lockAndDispatchVec4
+// @class SomeClass
+// @summary Under a lock obtained from the global singleton, stores a float argument and dispatches a 4-float block to sub-objects.
+// @field SomeClass +0x04 uint8_t field_0x04
+// @field SomeClass +0x10 float field_0x10
+// @field SomeClass +0x14 float field_0x14
+// @field SomeClass +0x18 float field_0x18
+// @field SomeClass +0x1c float field_0x1c
+// @field SomeClass +0x48 void* field_0x48
+void fn_005B1BE0(void* self, float a1) {
+    void* base = ext_00594000();
+    void* obj = lift_field<void*>(base, 0x258);
+    // vtable at byte offset 0x1d8: returns lock object
+    void** vt0 = *reinterpret_cast<void***>(obj);
+    void* lock = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vt0, 0x1d8))(obj);
+    ext_0065C640(lock);
+
+    float vec[4];
+    vec[1] = lift_field<float>(self, 0x14);
+    vec[2] = lift_field<float>(self, 0x18);
+    vec[3] = lift_field<float>(self, 0x1c);
+    vec[0] = a1;
+
+    void* sub = lift_field<void*>(self, 0x48);
+    if (sub != nullptr) {
+        // vtable slot 1: virtual call taking pointer to the vec4
+        void** vt = *reinterpret_cast<void***>(sub);
+        reinterpret_cast<void (*)(void*, float*)>(lift_field<void*>(vt, 0x4))(sub, vec);
+    }
+
+    lift_field<float>(self, 0x10) = a1;
+    lift_field<uint8_t>(self, 0x04) = 1;
+    ext_00493EE0(reinterpret_cast<uint8_t*>(base) + 0x258);
+    ext_0065C650(lock);
+}
+} // namespace lift_005B1BE0

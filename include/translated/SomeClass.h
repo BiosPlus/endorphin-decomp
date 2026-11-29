@@ -8,7 +8,13 @@
 // Recovered field layout for SomeClass:
 namespace lifted_layout {
 struct SomeClass_Fields {
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x005B1BE0)
+    // +0x10  float                    field_0x10  (evidence: 0x005B1BE0)
+    // +0x14  float                    field_0x14  (evidence: 0x005B1BE0)
+    // +0x18  float                    field_0x18  (evidence: 0x005B1BE0)
+    // +0x1C  float                    field_0x1c  (evidence: 0x005B1BE0)
     // +0x20  void*                    hwnd  (evidence: 0x006B0DE0)
+    // +0x48  void*                    field_0x48  (evidence: 0x005B1BE0)
     // +0x54  void*                    selection  (evidence: 0x006B0DE0)
     // +0x58  void*                    selectionResult  (evidence: 0x006B0DE0)
     // +0x5C  uint32_t                 selectionResultField19C  (evidence: 0x006B0DE0)
