@@ -2755,3 +2755,56 @@ void* fn_0056B5D0(void* self) {
     return self;
 }
 } // namespace lift_0056B5D0
+
+// [0x00564530] sub_00564530 (164 bytes)
+namespace lift_00564530 {
+extern uintptr_t mem_00925818;
+extern uintptr_t mem_0092581C;
+
+// @name Unknown::reserveAndResize
+// @class Unknown
+// @summary Sets element count to n (thiscall, 2 args); if capacity < n, reallocates a buffer of n*m 8-byte elements via FTK_calloc, copies the old count elements, frees the old buffer via FTK_free, and updates capacity/inner stride. Returns n, or the old count if allocation fails.
+// @field Unknown +0x00 int count
+// @field Unknown +0x04 int capacity
+// @field Unknown +0x08 void* field_0x08
+int fn_00564530(void* self, int n, int m) {
+    using CallocFn = void* (*)(unsigned int, unsigned int);
+    using FreeFn = void (*)(void*);
+
+    int& count = lift_field<int>(self, 0x00);
+    int& capacity = lift_field<int>(self, 0x04);
+    void* inner = lift_field<void*>(self, 0x08);
+
+    // Inner object: +0x08 = 2 * count (stride in dwords), +0x10 = element buffer pointer.
+    if (capacity >= n) {
+        count = n;
+        lift_field<int>(inner, 0x08) = static_cast<int>(static_cast<uint32_t>(n) * 2u);
+        return count;
+    }
+
+    const uint32_t newCap = static_cast<uint32_t>(n) * static_cast<uint32_t>(m);
+    const uint32_t bytes = newCap * 2u;
+    void* buf = reinterpret_cast<CallocFn>(mem_00925818)(4u, bytes);
+    if (buf == nullptr) {
+        return count;
+    }
+
+    void* oldBuf = lift_field<void*>(inner, 0x10);
+    if (count > 0) {
+        auto* dst = static_cast<uint32_t*>(buf);
+        const auto* src = static_cast<const uint32_t*>(oldBuf);
+        for (int i = 0; i < count; ++i) {
+            dst[2 * i] = src[2 * i];
+            dst[2 * i + 1] = src[2 * i + 1];
+        }
+    }
+
+    reinterpret_cast<FreeFn>(mem_0092581C)(oldBuf);
+
+    lift_field<void*>(inner, 0x10) = buf;
+    lift_field<int>(inner, 0x08) = static_cast<int>(static_cast<uint32_t>(n) * 2u);
+    capacity = static_cast<int>(newCap);
+    count = n;
+    return n;
+}
+} // namespace lift_00564530
