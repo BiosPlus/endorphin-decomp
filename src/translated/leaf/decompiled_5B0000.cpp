@@ -2450,3 +2450,35 @@ extern void* fn_005B70E0(void* self, const float* pt) {
     return &mem_00B43C50;
 }
 } // namespace lift_005B70E0
+
+// [0x005B1AB0] sub_005B1AB0 (165 bytes)
+namespace lift_005B1AB0 {
+// @name Unknown::scaleByAbsComponents_005B1AB0
+// @class Unknown
+// @summary Scales four float fields by absolute components of a 3-float vector argument (mode 4/5 uses x,z,y for +0x10/+0x14/+0x18; otherwise x,y,z plus x into +0x1C); sets flag byte +0x04 to 1.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+extern void __fastcall fn_005B1AB0(void* self, int edx_unused, const float* v) {
+    (void)edx_unused;
+    const int32_t mode = lift_field<int32_t>(self, 0x08);
+    const float ax = std::fabs(v[0]);
+    const float ay = std::fabs(v[1]);
+    const float az = std::fabs(v[2]);
+
+    if (mode == 4 || mode == 5) {
+        lift_field<float>(self, 0x10) *= ax;
+        lift_field<float>(self, 0x14) *= az;
+        lift_field<float>(self, 0x18) *= ay;
+    } else {
+        lift_field<float>(self, 0x10) *= ax;
+        lift_field<float>(self, 0x14) *= ay;
+        lift_field<float>(self, 0x18) *= az;
+        lift_field<float>(self, 0x1C) *= ax;
+    }
+    lift_field<uint8_t>(self, 0x04) = 1;
+}
+} // namespace lift_005B1AB0
