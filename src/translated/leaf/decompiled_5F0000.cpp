@@ -3,6 +3,7 @@
 #include <string>
 #include <new>
 #include <cstdint>
+#include <cstring>
 
 // [0x005FF000] sub_005FF000 (53 bytes)
 namespace lift_005FF000 {
@@ -2167,3 +2168,75 @@ bool __thiscall fn_005F1010(void* self, const void* value, const uint32_t* src_p
     return false; // unreachable: _CxxThrowException does not return
 }
 } // namespace lift_005F1010
+
+// [0x005F4570] sub_005F4570 (236 bytes)
+namespace lift_005F4570 {
+// Known callee 0x005F3E70: std::binary_search_checked (lower_bound via ext_004AB940 with iterator validation; returns found flag)
+extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
+extern void (*mem_00925134)();   // _invalid_parameter_noinfo (IAT slot)
+extern int mem_00B46790;         // global pointer to iterator-container object
+
+namespace {
+inline void* u2p(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+} // namespace
+
+// @name Unknown::forEachMatchInRange
+// @class Unknown
+// @summary Walks the uint32 pointer range at this+0x2c; for each element, optionally verifies it via the global search container (ext_005F3E70) and calls its vtable slot 0x68 with the float argument.
+// @field Unknown +0x30 uint32_t range_begin
+// @field Unknown +0x34 uint32_t range_end
+// @field iter +0x04 uint32_t field_0x04
+// @field iter +0x08 uint32_t end_ptr
+void fn_005F4570(void* self, float x) {
+    void* const container = static_cast<uint8_t*>(self) + 0x2c;
+    uint32_t cur = lift_field<uint32_t>(container, 0x04);
+    const uint32_t end = lift_field<uint32_t>(container, 0x08);
+    if (cur > end) {
+        mem_00925134();
+    }
+
+    uint32_t xbits = 0;
+    std::memcpy(&xbits, &x, sizeof(xbits));
+
+    while (cur != end) {
+        if (container == nullptr) {
+            mem_00925134();
+        }
+
+        bool doCall = true;
+        const uint32_t g = static_cast<uint32_t>(mem_00B46790);
+        if (g != 0) {
+            if (cur >= end) {
+                mem_00925134();
+            }
+            void* const gp = u2p(g);
+            const uint32_t gFirst = lift_field<uint32_t>(gp, 0x04);
+            const uint32_t gLast = lift_field<uint32_t>(gp, 0x08);
+            if (gFirst > gLast) {
+                mem_00925134();
+            }
+            const uint32_t found = ext_005F3E70(gp, u2p(gFirst), gp, u2p(gLast), u2p(cur), u2p(xbits));
+            doCall = (found & 0xFFu) != 0;
+        }
+
+        if (doCall) {
+            if (container == nullptr) {
+                mem_00925134();
+            }
+            if (cur >= end) {
+                mem_00925134();
+            }
+            void* const obj = u2p(lift_field<uint32_t>(u2p(cur), 0));
+            const uint32_t vtable = lift_field<uint32_t>(obj, 0x00);
+            const uint32_t fnAddr = lift_field<uint32_t>(u2p(vtable), 0x68);
+            auto method = reinterpret_cast<void(__thiscall*)(void*, float)>(u2p(fnAddr));
+            method(obj, x);
+        }
+
+        if (cur >= end) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_005F4570
