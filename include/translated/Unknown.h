@@ -896,6 +896,7 @@ struct Unknown_Fields {
     // +0x20  float                    y  (evidence: 0x004B1130) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 zero20  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x20
     // +0x21  uint8_t                  field_0x21  (evidence: 0x00492CC0, 0x00503BC0, 0x00503CA0, 0x00504070, 0x00508BC0, 0x0050C4D0)
+    // +0x24  void* field_0x24 (vector header: first pointer at +0x4 of this field, last at +0x8)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 arg3  (evidence: 0x0043BB40) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 arg3Value  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 defaultArg  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x24
@@ -949,6 +950,7 @@ struct Unknown_Fields {
     // +0x28  float                    m22  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::string field_0x28 (compared against "" via MSVCP80 operator!=)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    owner  (evidence: 0x006297B0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void* field_0x28 (vector first element pointer)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t field_0x28 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x28
     // +0x29  uint8_t field_0x29 (flag byte)  (evidence: 0x00427370, 0x0043CB50, 0x0046FB80, 0x00476B80, 0x00486D40, 0x004928C0, 0x0052A1A0, 0x005AC820, 0x005E0AE0, 0x005E2C70, 0x00624CF0, 0x0065B120)
     // +0x2C  void* field_0x2C (read through the pointer at +0x1C)  (evidence: 0x007C15A0, 0x007CAF70) // CONFLICT: multiple definitions at +0x2C
@@ -978,6 +980,7 @@ struct Unknown_Fields {
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    m23  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void* field_0x2c (vector last element pointer)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t entriesBase (address of array of 32-bit entry pointers)  (evidence: 0x006E8E50, 0x006E9030, 0x006E9210) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 record_array  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void* field_0x2c (embedded std::string)  (evidence: 0x00685890) // CONFLICT: multiple definitions at +0x2C

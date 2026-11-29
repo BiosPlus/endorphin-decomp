@@ -3757,3 +3757,123 @@ void fn_0047B9C0(void* self, void* erase_self, const char* name, bool flag, void
     }
 }
 } // namespace lift_0047B9C0
+
+// [0x0047BB50] sub_0047BB50 (390 bytes)
+namespace lift_0047BB50 {
+// sub_0041A920 (106B): thiscall(self) + one stack arg (pointer to owning slot)
+void ext_0041A920(void* self, void** slot);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (thiscall on iterator)
+void ext_00427A60(void* iter);
+// sub_004DA8F0 (576B): thiscall(self) + one stack arg; returns this in eax
+void* ext_004DA8F0(void* self, const void* str);
+// Known callee 0x0050BE20: Vector_eraseTailChecked (thiscall(self))
+void ext_0050BE20(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new; one stack arg = size)
+void* ext_006A5C62(uint32_t size);
+
+// IAT slots (read through the slot address; see calls below)
+extern int mem_00925134;   // MSVCR80!_invalid_parameter_noinfo
+extern int mem_00924FC0;   // MSVCP80 operator==(basic_string, const char*)
+extern int mem_00924FE4;   // MSVCP80 basic_string::basic_string(const char*)
+extern int mem_00924FF4;   // MSVCP80 basic_string::~basic_string()
+extern char mem_00928B5D[]; // string literal pushed before the basic_string ctor
+
+namespace {
+
+// Calls through an IAT slot: the slot holds the real function pointer.
+template <typename FP>
+inline FP iat_fn(const void* slot) {
+    return *reinterpret_cast<const FP*>(slot);
+}
+
+inline void invalid_parameter() {
+    iat_fn<void (*)()>(&mem_00925134)();
+}
+
+}  // namespace
+
+// @name ContainerScan_CreateOnMatch_0047BB50
+// @summary Scans a checked pointer vector at self+0x24 for an element whose std::string at +4 equals key; on match, allocates and constructs a 0x464-byte object, invokes its vfunc +0x54 on the element, and registers it through sub_0041A920.
+// @field Unknown +0x24 void* field_0x24 (vector header: first pointer at +0x4 of this field, last at +0x8)
+// @field Unknown +0x28 void* field_0x28 (vector first element pointer)
+// @field Unknown +0x2c void* field_0x2c (vector last element pointer)
+void fn_0047BB50(void* self, void* a1, const char* key, bool flag) {
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x24;
+
+    if (flag) {
+        ext_0050BE20(a1);
+    }
+
+    // Checked iterators: {owner, container, position}. Position is a byte pointer
+    // into the element-pointer array (each slot is 4 bytes).
+    uint8_t* first = *reinterpret_cast<uint8_t**>(vec + 0x4);
+    if (first > *reinterpret_cast<uint8_t**>(vec + 0x8)) {
+        invalid_parameter();
+    }
+    uint8_t* it1[3] = {vec, vec, first};
+    ext_00427A60(it1);
+
+    uint8_t* last = *reinterpret_cast<uint8_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint8_t**>(vec + 0x4) > last) {
+        invalid_parameter();
+    }
+    uint8_t* it2[3] = {vec, vec, last};
+    ext_00427A60(it2);
+
+    uint8_t* container = it1[1];
+    if (container == nullptr || container != it2[1]) {
+        invalid_parameter();
+    }
+
+    uint8_t* pos = it1[2];
+    while (pos < it2[2]) {
+        if (container == nullptr) {
+            invalid_parameter();
+        }
+        uint8_t* end = *reinterpret_cast<uint8_t**>(container + 0x8);
+        if (!(pos < end)) {
+            invalid_parameter();
+        }
+
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(pos);
+        using EqFn = bool (*)(const void*, const char*);
+        bool matched = iat_fn<EqFn>(&mem_00924FC0)(elem + 0x4, key);
+
+        if (matched) {
+            using StrCtorFn = void (*)(void*, const char*);
+            using StrDtorFn = void (*)(void*);
+            using VFn = void (*)(void*, void*);
+
+            void* obj = ext_006A5C62(0x464);
+            void* slot = obj;                     // [esp+0x64]
+            void* esi = nullptr;
+            if (obj != nullptr) {
+                alignas(4) uint8_t tmp[0x1C];
+                iat_fn<StrCtorFn>(&mem_00924FE4)(tmp, mem_00928B5D);
+                esi = ext_004DA8F0(obj, tmp);
+                iat_fn<StrDtorFn>(&mem_00924FF4)(tmp);
+            }
+
+            // vfunc at +0x54 (index 0x54 / ptr size) on the new object, element as arg.
+            void** vtbl = *reinterpret_cast<void***>(esi);
+            reinterpret_cast<VFn>(vtbl[0x54 / sizeof(void*)])(esi, elem);
+
+            slot = esi;
+            ext_0041A920(self, &slot);
+        }
+
+        if (!(pos < *reinterpret_cast<uint8_t**>(container + 0x8))) {
+            invalid_parameter();
+        }
+        pos += 4;
+        it1[2] = pos;
+        ext_00427A60(it1);
+
+        container = it1[1];
+        if (container == nullptr || container != it2[1]) {
+            invalid_parameter();
+        }
+        pos = it1[2];
+    }
+}
+} // namespace lift_0047BB50
