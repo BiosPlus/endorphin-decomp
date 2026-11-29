@@ -156,7 +156,7 @@ struct Self_Fields {
     // +0x88  void*                    childObject  (evidence: 0x006B8190, 0x006BA780)
     // +0x9C  std::string              field_0x9c  (evidence: 0x0054C890)
     // +0xA8  DWORD                    field_0xA8  (evidence: 0x006B8190, 0x006BA780)
-    // +0xAC  void*                    field_0xAC  (evidence: 0x00401690, 0x00762ED0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    field_0xAC  (evidence: 0x00401690, 0x00762ED0, 0x0077BF50) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xac  (evidence: 0x0075F810, 0x00779280) // CONFLICT: multiple definitions at +0xAC
     // +0xB0  void*                    field_0xB0  (evidence: 0x00401690)
     // +0xB4  void*                    field_0xB4  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0xB4

@@ -8,8 +8,8 @@
 // Recovered field layout for ArgObj:
 namespace lifted_layout {
 struct ArgObj_Fields {
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x00762ED0)
-    // +0x38  uint8_t*                 field_0x38  (evidence: 0x00762ED0)
-    // +0xD0  uint8_t                  field_0xD0  (evidence: 0x00762ED0)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00762ED0, 0x0077BF50)
+    // +0x38  uint8_t*                 field_0x38  (evidence: 0x00762ED0, 0x0077BF50)
+    // +0xD0  uint8_t                  field_0xD0  (evidence: 0x00762ED0, 0x0077BF50)
 };
 } // namespace lifted_layout

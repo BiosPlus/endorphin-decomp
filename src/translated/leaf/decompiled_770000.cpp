@@ -2007,3 +2007,238 @@ extern void __thiscall fn_0077ED20(void* self, void* arg) {
     }
 }
 } // namespace lift_0077ED20
+
+// [0x0077BF50] sub_0077BF50 (2624 bytes)
+namespace lift_0077BF50 {
+extern void* __fastcall ext_006D2A30(void* self);
+
+// @name sub_0077BF50
+// @summary Auto-lifted identical-shape clone of 0x00762ED0 (sub_00762ED0).
+namespace lift_00762ED0 {
+// @name sub_00762ED0
+// @summary Compares two objects' row arrays and writes transformed position/velocity differences to a target stream.
+// @field Self +0xAC void* field_0xAC
+// @field ArgObj +0x28 uint32_t field_0x28
+// @field ArgObj +0x38 uint8_t* field_0x38
+// @field ArgObj +0xD0 uint8_t field_0xD0
+
+
+struct ArgBlock_00762ED0 {
+    uint8_t data[0x4C];
+};
+
+struct DynArray_00762ED0 {
+    int32_t count;      // +0x00
+    int32_t capacity;   // +0x04
+    uint32_t elem_size; // +0x08
+    uint32_t growth;    // +0x0C
+    void* data;         // +0x10
+    void* inline_ptr;   // +0x14
+};
+
+    void ext_006E3690(double* out_mat, void* src);
+    int32_t __fastcall ext_006E7460(void* self);
+    uint32_t __thiscall ext_006FDF90(void* self, uint32_t index, uint32_t ordinal);
+    int32_t* __fastcall ext_006B99C0(void* self);
+    void __thiscall ext_006B9D70(void* self);
+    void __thiscall ext_006C25B0(double* out_vec, const void* src);
+    void ext_006C7B60(double* out, const double* mat, const double* vec);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void __thiscall ext_006D2160(void* self);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006D2250(void* self);
+    uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+    uint32_t __thiscall ext_006D2A90(const void* self, uint32_t arg);
+    int32_t __thiscall ext_006D2BD0(void* self, uint32_t* args);
+    int32_t __fastcall ext_006D7A90(void* self);
+    void __thiscall ext_0077C990(void* self, void* a1, void* a2, void* a3);
+    void* __fastcall ext_006D2A30(void* self);
+    void __thiscall ext_007275F0(void* self, const void* str);
+    void __thiscall ext_007279A0(void* self, int32_t val);
+    void __thiscall ext_00728410(void* self);
+    void __thiscall ext_00727C80(void* self, int32_t val);
+    void __thiscall ext_007283B0(void* self);
+    void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+    void __thiscall ext_00727FE0(void* self, double val);
+    void __thiscall ext_007284D0(void* self);
+
+static void transform_diff_00762ED0(const double* mat, const double* p1, const double* p2, uint8_t* dst_row) {
+    double out0 = mat[0] * p1[0] + mat[4] * p1[1] + mat[8]  * p1[2] + mat[12];
+    double out1 = mat[1] * p1[0] + mat[5] * p1[1] + mat[9]  * p1[2] + mat[13];
+    double out2 = mat[2] * p1[0] + mat[6] * p1[1] + mat[10] * p1[2] + mat[14];
+
+    double ref0 = mat[0] * p2[0] + mat[4] * p2[1] + mat[8]  * p2[2] + mat[12];
+    double ref1 = mat[1] * p2[0] + mat[5] * p2[1] + mat[9]  * p2[2] + mat[13];
+    double ref2 = mat[2] * p2[0] + mat[6] * p2[1] + mat[10] * p2[2] + mat[14];
+
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst_row)), 0))) = out0 - ref0;
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst_row)), 1))) = out1 - ref1;
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst_row)), 2))) = out2 - ref2;
+}
+
+static void write_row_doubles_00762ED0(void* target, uint8_t* row, bool valid) {
+    for (uint32_t j = 0; j < 3; ++j) {
+        if (valid) {
+            double val = *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(row)), j)));
+            ext_00727FE0(target, val);
+        } else {
+            ext_00727FE0(target, 0.0);
+        }
+    }
+}
+
+uint8_t __thiscall fn_0077BF50(void* self, void* arg0, ArgBlock_00762ED0 arg1, void* arg2) {
+    double mat_f0[16] = {};
+    void* d0_ptr = ext_006D2A30(static_cast<uint8_t*>(arg2) + 0xD0);
+    ext_006E3690(mat_f0, d0_ptr);
+
+    DynArray_00762ED0 arr_68 = {};
+    ext_006D2130(&arr_68, 0x10, 0x4);
+    arr_68.inline_ptr = &arr_68.data;
+
+    bool flag_12 = true;
+    bool flag_13 = true;
+
+    int32_t id0 = ext_006D7A90(arg0);
+    int32_t id2 = ext_006D7A90(arg2);
+    if (id2 != id0) {
+        flag_12 = false;
+        int32_t zero = 0;
+        ext_006D2170(&arr_68, arr_68.count, &zero);
+    } else {
+        ext_0077C990(self, static_cast<uint8_t*>(arg2) + 0x28, static_cast<uint8_t*>(arg0) + 0x28, &arr_68);
+        if (arr_68.count == 0) {
+            flag_12 = false;
+            int32_t zero = 0;
+            ext_006D2170(&arr_68, 0, &zero);
+        }
+    }
+
+    int32_t count = arr_68.count;
+    void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+
+    ext_007275F0(target, reinterpret_cast<const void*>(0x00AABEBC));
+    int32_t val_e7460 = ext_006E7460(&arg1);
+    ext_007279A0(target, val_e7460);
+    ext_00728410(target);
+    ext_007275F0(target, reinterpret_cast<const void*>(0x00AAE518));
+
+    int32_t* indices = static_cast<int32_t*>(arr_68.data);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_00727C80(target, indices[i]);
+    }
+    ext_007283B0(target);
+
+    DynArray_00762ED0 arr_d8 = {};
+    ext_006D2130(&arr_d8, 0x10, 0x20);
+    arr_d8.inline_ptr = &arr_d8.data;
+
+    if (flag_12) {
+        uint8_t* arg0_28 = static_cast<uint8_t*>(arg0) + 0x28;
+        ext_006D2250(&arr_d8);
+        arr_d8.elem_size = lift_field<uint32_t>(arg0_28, 0x08);
+        int32_t n = lift_field<int32_t>(arg0_28, 0x00);
+        for (int32_t i = 0; i < n; ++i) {
+            uint32_t elem_ptr = ext_006D2A90(arg0_28, static_cast<uint32_t>(i));
+            uint32_t scratch[8];
+            ext_006D2390(scratch, elem_ptr);
+            ext_006D2BD0(&arr_d8, scratch);
+        }
+
+        uint8_t* arr_d8_data = static_cast<uint8_t*>(arr_d8.data);
+        uint8_t* arg2_38 = lift_field<uint8_t*>(arg2, 0x38);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t idx = indices[i];
+            uint8_t* row_d8 = arr_d8_data + (idx << 5);
+            uint8_t* row_b = arg2_38 + (idx << 5);
+
+            double pt1[4] = {};
+            double out1[4] = {};
+            ext_006C25B0(pt1, row_d8);
+            ext_006C7B60(out1, mat_f0, pt1);
+
+            double pt2[4] = {};
+            double out2[4] = {};
+            ext_006C25B0(pt2, row_b);
+            ext_006C7B60(out2, mat_f0, pt2);
+
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(row_d8)), 0))) = out1[1] - out2[1];
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(row_d8)), 1))) = out1[1] - out2[1];
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(row_d8)), 2))) = out1[2] - out2[2];
+        }
+    }
+
+    ext_007275F0(target, reinterpret_cast<const void*>(0x00AADFB8));
+    uint8_t* arr_d8_data = static_cast<uint8_t*>(arr_d8.data);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* row = flag_12 ? (arr_d8_data + (indices[i] << 5)) : nullptr;
+        write_row_doubles_00762ED0(target, row, flag_12);
+    }
+    ext_007283B0(target);
+
+    using VFn0 = int32_t (__thiscall*)(void*);
+    VFn0* vtable = *reinterpret_cast<VFn0**>(arg2);
+    if (vtable[0](arg2) == 4) {
+        DynArray_00762ED0 arr_c0 = {};
+        ext_006D2130(&arr_c0, 0x10, 0x20);
+        arr_c0.inline_ptr = &arr_c0.data;
+
+        uint32_t e2 = ext_006FDF90(arg2, 0, 1);
+        uint32_t e0 = ext_006FDF90(arg0, 0, 1);
+
+        bool match = false;
+        if (e2 != 0 && e0 != 0) {
+            int32_t* f2 = ext_006B99C0(reinterpret_cast<void*>(static_cast<uintptr_t>(e2)));
+            int32_t* f0 = ext_006B99C0(reinterpret_cast<void*>(static_cast<uintptr_t>(e0)));
+            if (f2[0] == 1 && f2[1] == 0 && f2[2] == lift_field<int32_t>(arg2, 0x28) &&
+                f0[0] == 1 && f0[1] == 0 && f0[2] == lift_field<int32_t>(arg0, 0x28)) {
+                match = true;
+            }
+        }
+
+        if (!match) {
+            flag_13 = false;
+        } else {
+            int32_t* f2 = ext_006B99C0(reinterpret_cast<void*>(static_cast<uintptr_t>(e2)));
+            int32_t* f0 = ext_006B99C0(reinterpret_cast<void*>(static_cast<uintptr_t>(e0)));
+            uint8_t* src_arr = reinterpret_cast<uint8_t*>(f0) + 0x08;
+            ext_006D2250(&arr_c0);
+            arr_c0.elem_size = lift_field<uint32_t>(src_arr, 0x08);
+            int32_t n = lift_field<int32_t>(src_arr, 0x00);
+            for (int32_t i = 0; i < n; ++i) {
+                uint32_t elem_ptr = ext_006D2A90(src_arr, static_cast<uint32_t>(i));
+                uint32_t scratch[8];
+                ext_006D2390(scratch, elem_ptr);
+                ext_006D2BD0(&arr_c0, scratch);
+            }
+
+            uint8_t* arr_c0_data = static_cast<uint8_t*>(arr_c0.data);
+            const uint8_t* f2_18 = lift_field<const uint8_t*>(f2, 0x18);
+            for (int32_t i = 0; i < count; ++i) {
+                int32_t idx = indices[i];
+                uint8_t* row_c0 = arr_c0_data + (idx << 5);
+                const uint8_t* row_f2 = f2_18 + (idx << 5);
+                transform_diff_00762ED0(mat_f0, reinterpret_cast<const double*>(row_c0), reinterpret_cast<const double*>(row_f2), row_c0);
+            }
+        }
+
+        ext_007275F0(target, reinterpret_cast<const void*>(0x00AADC44));
+        uint8_t* arr_c0_data = static_cast<uint8_t*>(arr_c0.data);
+        for (int32_t i = 0; i < count; ++i) {
+            uint8_t* row = flag_13 ? (arr_c0_data + (indices[i] << 5)) : nullptr;
+            write_row_doubles_00762ED0(target, row, flag_13);
+        }
+        ext_007283B0(target);
+        ext_006D2160(&arr_c0);
+    }
+
+    ext_007284D0(target);
+    ext_007283B0(target);
+    ext_006D2160(&arr_d8);
+    ext_006D2160(&arr_68);
+    ext_006B9D70(&arg1);
+
+    return 1;
+}
+} // namespace lift_00762ED0
+} // namespace lift_0077BF50
