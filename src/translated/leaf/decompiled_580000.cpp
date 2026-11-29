@@ -3232,3 +3232,87 @@ void fn_00589790() {
     strDtor()(frame + 0x48);
 }
 } // namespace lift_00589790
+
+// [0x00589890] sub_00589890 (244 bytes)
+namespace lift_00589890 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* arg);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00584C30(void* a1);
+extern void* ext_006798D0(void* a1, void* a2);
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (One-time guarded initializer for the static instance at 0x00B3EBA4; returns its address.)
+extern void* ext_00589130();
+// Known callee 0x005886F0: Vector::InsertUniqueName (Inserts a copy of a std::string into the sorted vector if not already present; returns true when inserted. If not inserted and throwOnDup is set, throws an exception built from the name and a static string.)
+extern bool __thiscall ext_005886F0(void* self, void* name, void* extra, bool throwOnDup);
+extern void __thiscall ext_0043A910(void* self, void* name, void* out, bool flag);
+// MSVCP80 std::basic_string<char> imports, reached through IAT slots.
+extern int mem_00924FEC;  // basic_string::empty() const
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string()
+
+namespace {
+
+// std::string is treated as an opaque 0x1C-byte MSVC object.
+constexpr ptrdiff_t kStringSize = 0x1C;
+
+bool string_empty(void* s) {
+    using Fn = bool(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FEC))(s);
+}
+
+void string_assign(void* dst, const void* src) {
+    using Fn = void*(__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+void string_dtor(void* s) {
+    using Fn = void(__thiscall*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+} // namespace
+
+// @name RegisterTypeNameStrings_00589890
+// @class Unknown
+// @summary Builds a type-name string (via ext_0066AD10 and ext_00584C30), inserts it into the singleton's
+//          sorted name vectors at +0x04 and +0x14 (throwing on duplicate), then destroys temporaries.
+// @field Unknown +0x04 void* field_0x04 (sub-object: sorted name vector, passed as this to ext_005886F0)
+// @field Unknown +0x14 void* field_0x14 (sub-object: sorted name vector, passed as this to ext_0043A910)
+void fn_00589890() {
+    // Stack frame of the original function: string temporaries at +0x00, +0x1C, +0x48,
+    // and a dword/byte scratch area at +0x64. The SEH record and unwind-state writes are dropped.
+    alignas(8) uint8_t frame[0x68] = {};
+    uint8_t* const f = frame;
+
+    // Fill the temporary string at +0x00 from the literal at 0x00A2FC74.
+    ext_0066AD10(f + 0x00, reinterpret_cast<const void*>(uintptr_t{0x00A2FC74}));
+
+    // If the scratch string at +0x48 is empty, copy the +0x00 string into it.
+    if (string_empty(f + 0x48)) {
+        string_assign(f + 0x48, f + 0x00);
+    }
+
+    // Conditional branch on the scratch byte at +0x64.
+    if (lift_field<uint8_t>(f, 0x64) != 0) {
+        void* const r = ext_00584C30(f + 0x1C);
+        void* const res = ext_006798D0(r, f + 0x00);
+        ext_006790C0(res);
+        string_dtor(f + 0x1C);
+    }
+
+    // Resolve the guarded singleton instance.
+    uint8_t* const inst = static_cast<uint8_t*>(ext_00589130());
+
+    // Store the code pointer 0x00584DC0 into the scratch dword at +0x64, then insert the name.
+    lift_field<uint32_t>(f, 0x64) = 0x00584DC0u;
+    ext_005886F0(inst + 0x04, f + 0x48, f + 0x64, true);
+
+    // Second insertion into the vector at +0x14, using the +0x00 string as the output.
+    ext_0043A910(inst + 0x14, f + 0x48, f + 0x00, true);
+
+    // Destroy the temporaries (+0x00 first, then +0x48).
+    string_dtor(f + 0x00);
+    string_dtor(f + 0x48);
+}
+} // namespace lift_00589890
