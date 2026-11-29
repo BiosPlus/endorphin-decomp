@@ -2072,3 +2072,139 @@ void fn_007A5E50(void** pObj) {
     lift_field<uint32_t>(obj, 0x34) = 0x447a0000;
 }
 } // namespace lift_007A5E50
+
+// [0x007AAA90]
+namespace lift_007AAA90 {
+// @name initContextStruct
+// @summary Allocates (if null) and zero-initializes a 0x3C-byte context struct, setting offset 0x10 to 0.5f (0x3F000000).
+// @field ContextStruct +0x00 uint32_t field_0x00
+// @field ContextStruct +0x04 uint32_t field_0x04
+// @field ContextStruct +0x08 uint32_t field_0x08
+// @field ContextStruct +0x0C uint32_t field_0x0C
+// @field ContextStruct +0x10 float field_0x10
+// @field ContextStruct +0x14 uint32_t field_0x14
+// @field ContextStruct +0x18 uint32_t field_0x18
+// @field ContextStruct +0x1C uint32_t field_0x1C
+// @field ContextStruct +0x20 uint32_t field_0x20
+// @field ContextStruct +0x24 uint32_t field_0x24
+// @field ContextStruct +0x28 uint32_t field_0x28
+// @field ContextStruct +0x2C uint32_t field_0x2C
+// @field ContextStruct +0x30 uint32_t field_0x30
+// @field ContextStruct +0x34 uint32_t field_0x34
+// @field ContextStruct +0x38 uint32_t field_0x38
+
+
+extern void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern void* (*mem_00925208)(uint32_t size);
+
+void fn_007AAA90(void** ctx_ptr) {
+    if (!ctx_ptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*ctx_ptr == nullptr) {
+        void* allocated = mem_00925208(0x3c);
+        *ctx_ptr = allocated;
+        if (allocated == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+    }
+
+    uint32_t* fields = reinterpret_cast<uint32_t*>(*ctx_ptr);
+    for (int i = 0; i < 15; ++i) {
+        fields[i] = 0;
+    }
+    fields[4] = 0x3f000000;
+}
+} // namespace lift_007AAA90
+
+// [0x007A3170]
+namespace lift_007A3170 {
+void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00997C31;
+
+// @name initStruct_007A3170
+// @summary Initializes a 0x84-byte struct with default flags, 0.0f/0, and 1.0f (0x3F800000) fields, reporting error 2 if null.
+// @field Struct +0x00 uint8_t field_0x00
+// @field Struct +0x10 uint32_t field_0x10
+// @field Struct +0x14 uint32_t field_0x14
+// @field Struct +0x18 uint8_t field_0x18
+// @field Struct +0x1C uint32_t field_0x1C
+// @field Struct +0x20 uint32_t field_0x20
+// @field Struct +0x24 uint8_t field_0x24
+// @field Struct +0x25 uint8_t field_0x25
+// @field Struct +0x28 uint32_t field_0x28
+// @field Struct +0x2C uint32_t field_0x2C
+// @field Struct +0x30 uint32_t field_0x30
+// @field Struct +0x34 uint32_t field_0x34
+// @field Struct +0x38 uint32_t field_0x38
+// @field Struct +0x3C uint32_t field_0x3C
+// @field Struct +0x40 uint32_t field_0x40
+// @field Struct +0x44 uint32_t field_0x44
+// @field Struct +0x48 uint32_t field_0x48
+// @field Struct +0x4C uint32_t field_0x4C
+// @field Struct +0x50 uint32_t field_0x50
+// @field Struct +0x54 uint32_t field_0x54
+// @field Struct +0x58 uint32_t field_0x58
+// @field Struct +0x5C uint32_t field_0x5C
+// @field Struct +0x60 uint32_t field_0x60
+// @field Struct +0x64 uint32_t field_0x64
+// @field Struct +0x68 uint32_t field_0x68
+// @field Struct +0x6C uint32_t field_0x6C
+// @field Struct +0x70 uint32_t field_0x70
+// @field Struct +0x74 uint32_t field_0x74
+// @field Struct +0x78 uint32_t field_0x78
+// @field Struct +0x7C uint32_t field_0x7C
+// @field Struct +0x80 uint32_t field_0x80
+void fn_007A3170(void* obj) {
+    if (!obj) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    auto* base = static_cast<uint8_t*>(obj);
+    lift_field<uint8_t>(base, 0x00) = 0;
+    lift_field<uint32_t>(base, 0x10) = 0;
+    lift_field<uint32_t>(base, 0x14) = 1;
+    lift_field<uint8_t>(base, 0x18) = mem_00997C31;
+    lift_field<uint32_t>(base, 0x1C) = 0;
+    lift_field<uint32_t>(base, 0x20) = 0;
+    lift_field<uint8_t>(base, 0x24) = mem_00997C31;
+    lift_field<uint8_t>(base, 0x25) = mem_00997C31;
+
+    constexpr uint32_t kOneFloatBits = 0x3F800000u;
+    lift_field<uint32_t>(base, 0x28) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x2C) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x30) = 0;
+    lift_field<uint32_t>(base, 0x34) = 0;
+    lift_field<uint32_t>(base, 0x38) = 0;
+    lift_field<uint32_t>(base, 0x3C) = 0;
+    lift_field<uint32_t>(base, 0x40) = 0;
+    lift_field<uint32_t>(base, 0x44) = 0;
+    lift_field<uint32_t>(base, 0x48) = 0;
+    lift_field<uint32_t>(base, 0x4C) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x50) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x54) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x58) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x5C) = 0;
+    lift_field<uint32_t>(base, 0x60) = 0;
+    lift_field<uint32_t>(base, 0x64) = 0;
+    lift_field<uint32_t>(base, 0x68) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x6C) = 0;
+    lift_field<uint32_t>(base, 0x70) = 0;
+    lift_field<uint32_t>(base, 0x74) = 0;
+    lift_field<uint32_t>(base, 0x78) = kOneFloatBits;
+    lift_field<uint32_t>(base, 0x7C) = 0;
+    lift_field<uint32_t>(base, 0x80) = 0;
+}
+} // namespace lift_007A3170
