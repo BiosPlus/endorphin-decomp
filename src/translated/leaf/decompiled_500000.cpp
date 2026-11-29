@@ -7539,3 +7539,41 @@ void* __thiscall fn_00506D40(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00506D40
+
+// [0x005072E0] sub_005072E0 (117 bytes)
+namespace lift_005072E0 {
+// Known callee 0x005061A0: Unknown::copyPointerListFrom_005061A0 (Resets self's pointer list to the source list's element count, then for each source element allocates a 0x28-byte node, copy-constructs it from the element (via ext_00505290) and appends it to self (via ext_0041A920). Returns self; no-op when self == src.)
+extern void* __thiscall ext_005061A0(void* self, const void* src);
+// Known callee 0x00506D40: Unknown::copyCtor_00506D40 (Copy-constructs this object from src: installs vtable 0x0094F564, copy-constructs the string at +0x04, assigns the range at +0x20 from src, copies the dwords at +0x30/+0x34, and returns this.)
+extern void* __thiscall ext_00506D40(void* self, const void* src);
+
+// Derived copy constructor: runs the base copy constructor, installs the derived
+// vtable, sets the +0x38 pointer, zeroes the list header at +0x3C..+0x48 and
+// copies the pointer list from src+0x3C. Returns this.
+// @name Unknown::copyCtorDerived_005072E0
+// @class Unknown
+// @summary Copy-constructs derived object from src: runs base copy ctor (ext_00506D40), installs vtable 0x0094F654, sets +0x38 to the rdata constant 0x0094F648, empties the pointer list at +0x3C and copies src's list via ext_005061A0; returns this.
+// @field Unknown +0x00 uint32_t vtablePtr
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+void* fn_005072E0(void* self, const void* src) {
+    ext_00506D40(self, src);
+
+    lift_field<uint32_t>(self, 0x38) = 0x0094F0DCu;
+    lift_field<uint32_t>(self, 0x00) = 0x0094F654u;
+    lift_field<uint32_t>(self, 0x38) = 0x0094F648u;
+
+    // Empty the pointer-list header embedded at +0x3C (its first/last/capEnd).
+    lift_field<uint32_t>(self, 0x40) = 0u;
+    lift_field<uint32_t>(self, 0x44) = 0u;
+    lift_field<uint32_t>(self, 0x48) = 0u;
+
+    void* list = static_cast<uint8_t*>(self) + 0x3C;
+    const void* srcList = static_cast<const uint8_t*>(src) + 0x3C;
+    ext_005061A0(list, srcList);
+
+    return self;
+}
+} // namespace lift_005072E0
