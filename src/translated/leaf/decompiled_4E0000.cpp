@@ -2680,3 +2680,44 @@ void fn_004EB760(void* self, const char* a1) {
     ext_00475960(*static_cast<void**>(self), &name, &key, true);
 }
 } // namespace lift_004EB760
+
+// [0x004EB810] sub_004EB810 (165 bytes)
+namespace lift_004EB810 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00AE7158;
+extern int mem_00AE7154;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertNamedKey_004EB810
+// @class Unknown
+// @summary Lazily initializes a function-local static string object at 0xAE7154, builds a temporary std::string from the C string argument, and inserts it (with throw-on-duplicate) into the sorted vector referenced by this+0x00.
+// @field Unknown +0x00 void* field_0x00
+void fn_004EB810(void* self, const char* name) {
+    using StrCtorFn = void (*)(void* thisStr, const char* s);
+    using StrDtorFn = void (*)(void* thisStr);
+
+    // Guard bit 0 of the static-init flag; first call constructs the static object.
+    if (!(mem_00AE7158 & 1)) {
+        mem_00AE7158 |= 1;
+        ext_0067A670(&mem_00AE7154);
+        mem_00AE7154 = 0x0094B694;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x18 bytes) built from the argument.
+    alignas(8) unsigned char tmpStr[0x18];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmpStr, name);
+
+    // Pointer-to-static stored in a stack slot and passed by address as a2.
+    void* staticSlot = reinterpret_cast<void*>(&mem_00AE7154);
+    const void* keyRef = &staticSlot;
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmpStr, keyRef, 1);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmpStr);
+}
+} // namespace lift_004EB810
