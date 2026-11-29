@@ -6451,3 +6451,41 @@ void* __thiscall fn_00668F50(void* self, uint32_t index, const void* key, void* 
     return ext_006678A0(ext_00668EF0(), index, key, owner);
 }
 } // namespace lift_00668F50
+
+// [0x00668000]
+namespace lift_00668000 {
+// @name sub_00668000
+// @summary Destructor-like cleanup: sets vptr/field at +0x1c, erases and frees the _Tree at +0x20, and destroys the std::string base at +0x00.
+// @field unknown +0x00 std::string base_string
+// @field unknown +0x1c uint32_t field_0x1c
+// @field unknown +0x20 uint8_t tree_0x20
+
+void __thiscall ext_00667C70(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr);
+void __cdecl ext_006A5C5C(void* ptr);
+extern uintptr_t mem_00924FF4;
+
+void __thiscall fn_00668000(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* tree = base + 0x20;
+
+    lift_field<uint32_t>(base, 0x1c) = 0x00987a3c;
+
+    uint32_t head_addr = lift_field<uint32_t>(tree, 0x04);
+    void* head = reinterpret_cast<void*>(static_cast<uintptr_t>(head_addr));
+    uint32_t first_addr = *reinterpret_cast<uint32_t*>(head);
+    void* first = reinterpret_cast<void*>(static_cast<uintptr_t>(first_addr));
+
+    uint8_t out_iter[8];
+    ext_00667C70(tree, out_iter, tree, first, tree, head);
+
+    void* head_to_free = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(tree, 0x04)));
+    ext_006A5C5C(head_to_free);
+
+    lift_field<uint32_t>(tree, 0x04) = 0;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+
+    using StringDtorFn = void(__thiscall*)(void*);
+    auto dtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+    dtor(base);
+}
+} // namespace lift_00668000
