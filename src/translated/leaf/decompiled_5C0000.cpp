@@ -4115,3 +4115,41 @@ void fn_005C2360(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_005C2360
+
+// [0x005C2690] sub_005C2690 (165 bytes)
+namespace lift_005C2690 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B43D90;
+extern int mem_00B43D8C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertNameOnce
+// @class Unknown
+// @summary Lazily initializes a function-local static object (guarded by bit 0 of mem_00B43D90), then builds a std::string from the C-string argument and inserts it into the sorted vector at this->field_0x00 with the duplicate-throw flag set.
+// @field Unknown +0x00 void* field_0x00
+void fn_005C2690(void* self, const char* a1) {
+    // One-time construction of the static object at mem_00B43D8C.
+    uint32_t& guard = lift_field<uint32_t>(&mem_00B43D90, 0);
+    if ((guard & 1u) == 0) {
+        guard |= 1u;
+        using InitFn = void (*)(void*);
+        reinterpret_cast<InitFn>(reinterpret_cast<void*>(&ext_0067A670))(&mem_00B43D8C);
+        lift_field<uint32_t>(&mem_00B43D8C, 0) = 0x961A34u;
+    }
+
+    // Import slots mem_00924FE4 / mem_00924FF4 (MSVCP80 basic_string ctor/dtor)
+    // are replaced here by RAII std::string construction and destruction.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(a1);
+
+    void* vec = lift_field<void*>(self, 0);
+    void* slot = reinterpret_cast<void*>(&mem_00B43D8C);
+    using InsertFn = bool (*)(void*, const void*, const void*, bool);
+    reinterpret_cast<InsertFn>(reinterpret_cast<void*>(&ext_00475960))(vec, &tmp, &slot, true);
+}
+} // namespace lift_005C2690
