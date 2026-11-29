@@ -1596,3 +1596,21 @@ uint32_t fn_00809480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits, 
     return ext_0080B060(r);
 }
 } // namespace lift_00809480
+
+// [0x0080F860] sub_0080F860 (40 bytes)
+namespace lift_0080F860 {
+// Callee 0x0080DC60: RunWithRequestBlock (allocates a 0x5A00 scratch buffer, builds a
+// 0x20-byte request block, runs two helpers, frees the buffer and returns a status).
+// Argument order follows the original push sequence (first pushed = last argument).
+extern uint32_t ext_0080DC60(void* out1, uint32_t zero1, uint32_t tag, uint32_t value,
+                                 void* out2, uint32_t zero2);
+
+// @name RunWithRequestBlockClearOutFlag
+// @summary Calls RunWithRequestBlock with a1 as an out-slot, then clears the byte at the pointer the callee left in a1.
+uint32_t fn_0080F860(uint32_t a1, uint32_t a2, uint32_t a3) {
+    // The callee writes through &a1 and &a3, so both must live in addressable locals.
+    uint32_t status = ext_0080DC60(&a1, 0u, 0x0080F830u, a2, &a3, 0u);
+    *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1)) = 0;
+    return status;
+}
+} // namespace lift_0080F860
