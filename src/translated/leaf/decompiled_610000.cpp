@@ -3167,8 +3167,8 @@ extern void ext_00401D20(void* self);
 // @field Unknown +0x164 void* field_0x164
 // @field Unknown +0x184 Geometry geometry_0x184
 void fn_0061D380(void* self) {
-    void* sub = static_cast<uint8_t*>(self) + 0x164;
-    ext_005B1870(static_cast<uint8_t*>(sub) + 0x20);
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x164;
+    ext_005B1870(sub + 0x20);
     ext_0065F440(sub);
     ext_00401D20(self);
 }
