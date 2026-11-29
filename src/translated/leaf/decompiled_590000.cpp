@@ -3420,3 +3420,40 @@ void fn_0059C640(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_0059C640
+
+// [0x00592DD0] sub_00592DD0 (140 bytes)
+namespace lift_00592DD0 {
+// Callees (direct-call syntax keeps the call sites visible to liftwork check).
+extern void* __thiscall ext_00474F00(void* self, void* local, const char* src);
+extern DWORD __thiscall ext_00476360(void* self, void* local);
+extern void ext_00662610(void* local, const char* literal);
+
+// Data: MSVCP80 IAT slots (called through the slot), and the string literal used to seed the local key.
+extern void* mem_00924FD4;
+extern void* mem_00924FF4;
+extern char mem_00A86F48[];
+
+using ThisCallVoidFn = void(__thiscall*)(void* self);
+
+// @name Unknown::lookupNameId_00592DD0
+// @class Unknown
+// @summary Builds a local std::string key from a literal, optionally stores src into this+0x18, then writes the id looked up in this+0x08 to *out and returns out.
+// @field Unknown +0x08 BYTE field_0x08
+// @field Unknown +0x18 std::string field_0x18
+DWORD* __thiscall fn_00592DD0(void* self, DWORD* out, const char* src) {
+    // Local MSVC std::string (0x18 bytes), seeded from the literal, destroyed at exit.
+    alignas(8) unsigned char local[0x18];
+    ext_00662610(local, mem_00A86F48);
+
+    if (src != nullptr) {
+        void* target = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, local, src);
+        (*reinterpret_cast<ThisCallVoidFn*>(&mem_00924FD4))(target);
+    }
+
+    DWORD id = ext_00476360(static_cast<unsigned char*>(self) + 0x08, local);
+    *out = id;
+
+    (*reinterpret_cast<ThisCallVoidFn*>(&mem_00924FF4))(local);
+    return out;
+}
+} // namespace lift_00592DD0
