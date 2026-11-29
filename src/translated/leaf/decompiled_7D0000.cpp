@@ -1818,3 +1818,39 @@ void fn_007D5A40(void* self, float* out, uint32_t arg3) {
            + lift_field<float>(m, 0x28) * t2 + lift_field<float>(m, 0x38);
 }
 } // namespace lift_007D5A40
+
+// [0x007DEB50] sub_007DEB50 (164 bytes)
+namespace lift_007DEB50 {
+// @name mat4MulColumnMajor_007DEB50
+// @summary Multiplies two column-major 4x4 float matrices (out = a * b); writes out one 16-byte column at a time, accumulating each dot product in double to match x87 53-bit precision.
+// @field Unknown +0x00 float a_col0_row0
+// @field Unknown +0x04 float a_col0_row1
+// @field Unknown +0x08 float a_col0_row2
+// @field Unknown +0x0C float a_col0_row3
+// @field Unknown +0x10 float a_col1_row0
+// @field Unknown +0x14 float a_col1_row1
+// @field Unknown +0x18 float a_col1_row2
+// @field Unknown +0x1C float a_col1_row3
+// @field Unknown +0x20 float a_col2_row0
+// @field Unknown +0x24 float a_col2_row1
+// @field Unknown +0x28 float a_col2_row2
+// @field Unknown +0x2C float a_col2_row3
+// @field Unknown +0x30 float a_col3_row0
+// @field Unknown +0x34 float a_col3_row1
+// @field Unknown +0x38 float a_col3_row2
+// @field Unknown +0x3C float a_col3_row3
+// Register inputs in the original: ecx = a (left matrix), eax = b (right matrix), edx = out.
+void fn_007DEB50(float* out, const float* a, const float* b) {
+    for (int k = 0; k < 4; ++k) {
+        const float* bc = b + 4 * k;   // column k of b
+        float* oc = out + 4 * k;       // column k of out
+        for (int r = 0; r < 4; ++r) {
+            double s = (double)a[r] * (double)bc[0];
+            s += (double)a[4 + r] * (double)bc[1];
+            s += (double)a[8 + r] * (double)bc[2];
+            s += (double)a[12 + r] * (double)bc[3];
+            oc[r] = (float)s;
+        }
+    }
+}
+} // namespace lift_007DEB50
