@@ -246,3 +246,95 @@ void fn_00757520(void* self, void* arg) {
     }
 }
 } // namespace lift_00757520
+
+// [0x00757590]
+namespace lift_00757590 {
+// @name Unknown::writeShadowPlanes_00757590
+// @class Unknown
+// @summary Writes the shadow-plane settings section (Version, Count, per-plane entries, UseShadow, ShadowIntensity) into the sub-object at this+0xAC+4, reading values from obj via its getter chain.
+// @field Unknown +0xAC uint32_t field_0xAC
+
+int32_t ext_006BC7D0(void* self);
+uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+uint8_t ext_006E87A0(void* self);
+double ext_006E8800(void* self);
+uint32_t ext_006E8810(void* self);
+void* ext_006E8820(void* self, DWORD index);
+void ext_007275F0(void* self, const char* name);
+void ext_00727C80(void* self, int32_t value);
+void ext_00727FE0(void* self, double value);
+void ext_007283B0(void* self);
+void ext_007287E0(void* self, const char* text);
+
+extern const char mem_00AAE950[];
+extern const char mem_00AAE8FC[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD48C[];
+extern const char mem_00AAD484[];
+extern const char mem_00AAD478[];
+extern const char mem_00AAD468[];
+
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+extern void fn_00757590(void* self, void* obj) {
+    // Sub-object at this+0xAC, offset +4 is the section target.
+    auto section = [&]() -> void* {
+        return ptr_of(lift_field<uint32_t>(self, 0xAC) + 4);
+    };
+    // Obtain the inner object from obj through its getter.
+    auto innerOf = [&]() -> void* {
+        return ptr_of(static_cast<uint32_t>(ext_006BC7D0(obj)));
+    };
+
+    const int32_t count = static_cast<int32_t>(ext_006E8810(innerOf()));
+
+    ext_007287E0(section(), mem_00AAE950);
+    ext_007287E0(section(), mem_00AAE8FC);
+
+    ext_007275F0(section(), mem_00AACD0C);
+    ext_00727C80(section(), 0x6C);
+    ext_007283B0(section());
+
+    ext_007275F0(section(), mem_00AAD48C);
+    ext_00727C80(section(), count);
+    ext_007283B0(section());
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* elem = ext_006E8820(innerOf(), static_cast<DWORD>(i));
+
+        ext_007275F0(section(), mem_00AAD484);
+
+        auto emitPair = [&](uint32_t base, uint32_t idx) {
+            uint32_t p = ext_006D23F0(base, idx);
+            ext_00727FE0(section(), lift_field<double>(ptr_of(p), 0));
+        };
+        const uint32_t firstArr = addr_of(elem) + 8;
+        for (uint32_t k = 0; k < 3; ++k) {
+            emitPair(firstArr, k);
+        }
+        const uint32_t secondArr = addr_of(elem) + 0x28;
+        for (uint32_t k = 0; k < 3; ++k) {
+            emitPair(secondArr, k);
+        }
+
+        ext_00727C80(section(), static_cast<int32_t>(lift_field<uint8_t>(elem, 0)));
+        ext_007283B0(section());
+    }
+
+    const uint8_t useShadow = ext_006E87A0(innerOf());
+    ext_007275F0(section(), mem_00AAD478);
+    ext_00727C80(section(), static_cast<int32_t>(useShadow));
+    ext_007283B0(section());
+
+    const double intensity = ext_006E8800(innerOf());
+    ext_007275F0(section(), mem_00AAD468);
+    ext_00727FE0(section(), intensity);
+    ext_007283B0(section());
+}
+} // namespace lift_00757590
