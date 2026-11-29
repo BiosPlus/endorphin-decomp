@@ -11,8 +11,8 @@
 namespace lifted_layout {
 struct EffectorSkeletal_Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x00630D00)
-    // +0x8   void*                    field_0x08  (evidence: 0x00630A70)
-    // +0xC   void*                    field_0x0C  (evidence: 0x00630A70)
+    // +0x8   void*                    field_0x08  (evidence: 0x00630A70, 0x00630B20)
+    // +0xC   void*                    field_0x0C  (evidence: 0x00630A70, 0x00630B20)
     // +0x2C  void*                    field_0x2C  (evidence: 0x00630D00, 0x00630D40)
     // +0x90  void*                    field_0x90  (evidence: 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00630D00, 0x00630D40, 0x00639730, 0x00695740)
     // +0x9C  float                    desiredPosition_x  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250, 0x006330E0) // CONFLICT: multiple definitions at +0x9C
@@ -24,11 +24,11 @@ struct EffectorSkeletal_Fields {
     // +0xAC  float                    desiredLinearVelocity_y  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250, 0x00633140)
     // +0xB0  float                    desiredLinearVelocity_z  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250, 0x00633140)
     // +0xCC  float                    field_0xCC  (evidence: 0x006309E0)
-    // +0xD0  float                    field_0xD0  (evidence: 0x006309E0)
+    // +0xD0  float                    field_0xD0  (evidence: 0x006309E0, 0x00630B20)
     // +0xD4  float                    field_0xD4  (evidence: 0x006309E0)
     // +0xD8  float                    field_0xD8  (evidence: 0x006309E0)
-    // +0xDC  float                    field_0xDC  (evidence: 0x006309E0)
-    // +0xE0  float                    field_0xE0  (evidence: 0x006309E0)
+    // +0xDC  float                    field_0xDC  (evidence: 0x006309E0, 0x00630B20)
+    // +0xE0  float                    field_0xE0  (evidence: 0x006309E0, 0x00630B20)
     // +0xE4  float                    field_0xE4  (evidence: 0x006309E0, 0x00630A70)
     // +0xE8  float                    field_0xE8  (evidence: 0x006309E0, 0x00630A70)
     // +0xEC  float                    field_0xEC  (evidence: 0x006309E0, 0x00630A70)

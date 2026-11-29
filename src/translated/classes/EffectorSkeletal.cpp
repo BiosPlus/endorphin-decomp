@@ -176,3 +176,63 @@ void __thiscall fn_00630A70(void* self, float scale) {
     lift_field<float>(self, 0xE4) = c * scale;
 }
 } // namespace lift_00630A70
+
+// [0x00630B20] EffectorSkeletal::vfunc_23 (168 bytes)
+namespace lift_00630B20 {
+// Callee 0x005DFAD0: thiscall(ecx = self->+0x0C, arg1 = self->+0x08, arg2 = &std::string("Normal")),
+// returns an effector object pointer (or null).
+extern void* __thiscall ext_005DFAD0(void* self, void* arg1, void* arg2);
+// IAT slots: MSVCP80 std::string ctor(const char*) and dtor, called through [mem_*].
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+// .rdata literal "Normal".
+extern int mem_00979AF8;
+
+// @name EffectorSkeletal::vfunc_23
+// @class EffectorSkeletal
+// @summary Looks up an effector via ext_005DFAD0 using self->+0x0C/+0x08 and the "Normal" string; if found, scales three of its float getters by the argument into self->+0xD0/+0xDC/+0xE0.
+// @field EffectorSkeletal +0x08 void* field_0x08
+// @field EffectorSkeletal +0x0C void* field_0x0C
+// @field EffectorSkeletal +0xD0 float field_0xD0
+// @field EffectorSkeletal +0xDC float field_0xDC
+// @field EffectorSkeletal +0xE0 float field_0xE0
+namespace {
+
+using StringCtorFn = void (__thiscall*)(void* self, const char* text);
+using StringDtorFn = void (__thiscall*)(void* self);
+using VFloatGetterFn = float (__thiscall*)(void* self);
+
+// Reads the 32-bit IAT slot named by a mem_ symbol and returns it as a callable address.
+inline uintptr_t iat_target(const void* slot) {
+    return static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(slot));
+}
+
+// Calls the float-returning virtual slot at byte offset `slot_off` of `obj`.
+inline float call_vfloat(void* obj, uint32_t slot_off) {
+    uint32_t vtbl = lift_field<uint32_t>(obj, 0);
+    uint32_t fn = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), slot_off);
+    return reinterpret_cast<VFloatGetterFn>(static_cast<uintptr_t>(fn))(obj);
+}
+
+}  // namespace
+
+void fn_00630B20(void* self, float scale) {
+    // Temporary std::string lives in the frame at [esp+0x08, esp+0x2C) of the original.
+    alignas(8) unsigned char name_str[0x24];
+
+    reinterpret_cast<StringCtorFn>(iat_target(&mem_00924FE4))(
+        name_str, reinterpret_cast<const char*>(&mem_00979AF8));
+
+    void* effector = ext_005DFAD0(lift_field<void*>(self, 0x0C),
+                                  lift_field<void*>(self, 0x08),
+                                  name_str);
+
+    reinterpret_cast<StringDtorFn>(iat_target(&mem_00924FF4))(name_str);
+
+    if (effector != nullptr) {
+        lift_field<float>(self, 0xD0) = call_vfloat(effector, 0x1C) * scale;
+        lift_field<float>(self, 0xDC) = call_vfloat(effector, 0x28) * scale;
+        lift_field<float>(self, 0xE0) = call_vfloat(effector, 0x2C) * scale;
+    }
+}
+} // namespace lift_00630B20
