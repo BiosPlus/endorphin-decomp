@@ -10,8 +10,19 @@
 // Recovered field layout for State:
 namespace lifted_layout {
 struct State_Fields {
-    // +0x24  uint32_t                 field_0x24  (evidence: 0x007C20C0)
-    // +0x34  uint32_t                 field_0x34  (evidence: 0x007C20C0)
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x007A5E50)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007A5E50)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007A5E50)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007A5E50)
+    // +0x18  float                    field_0x18  (evidence: 0x007A5E50)
+    // +0x1C  float                    field_0x1c  (evidence: 0x007A5E50)
+    // +0x20  float                    field_0x20  (evidence: 0x007A5E50)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x007A5E50, 0x007C20C0)
+    // +0x28  float                    field_0x28  (evidence: 0x007A5E50)
+    // +0x2C  uint8_t                  field_0x2c  (evidence: 0x007A5E50)
+    // +0x30  float                    field_0x30  (evidence: 0x007A5E50)
+    // +0x34  float                    field_0x34  (evidence: 0x007A5E50) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x007C20C0) // CONFLICT: multiple definitions at +0x34
     // +0x3C  uint16_t*                field_0x3c  (evidence: 0x007C20C0)
     // +0x40  uint32_t                 field_0x40  (evidence: 0x007C20C0)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x007C20C0)
