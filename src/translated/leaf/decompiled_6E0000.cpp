@@ -3279,3 +3279,36 @@ extern void* __thiscall fn_006E6E60(void* self, void* out) {
     return out;
 }
 } // namespace lift_006E6E60
+
+// [0x006E8860]
+namespace lift_006E8860 {
+// @name sub_006E8860
+// @summary Forwards a 0x48-byte flagged argument block to field_0x00->field_0x78 via ext_006E8910.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x78 uint8_t field_0x78
+
+extern int32_t __thiscall ext_006E8910(void* self, uint8_t flag);
+extern void* __thiscall ext_006D2390(void* self, const void* src);
+extern void __cdecl ext_006D80A0(void);
+
+struct FlaggedBlock_006E8860 {
+    uint8_t flag;
+    uint8_t pad[7];
+    uint8_t first[0x20];
+    uint8_t second[0x20];
+};
+
+extern int32_t __thiscall fn_006E8860(void* self, FlaggedBlock_006E8860 arg) {
+    FlaggedBlock_006E8860 tmp{};
+    tmp.flag = arg.flag;
+    ext_006D2390(tmp.first, arg.first);
+    ext_006D2390(tmp.second, arg.second);
+
+    void* inner = lift_field<void*>(self, 0x00);
+    int32_t result = ext_006E8910(static_cast<uint8_t*>(inner) + 0x78, tmp.flag);
+
+    ext_006D80A0();
+    ext_006D80A0();
+    return result;
+}
+} // namespace lift_006E8860
