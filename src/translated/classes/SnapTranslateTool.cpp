@@ -123,3 +123,36 @@ void fn_00544D80(void* self) {
     target(subThis);
 }
 } // namespace lift_00544D80
+
+// [0x00544EC0] SnapTranslateTool::vfunc_15 (97 bytes)
+namespace lift_00544EC0 {
+// Known callee 0x00544E20: ConditionalChildRefreshAndNotify (Gated child refresh: when flag bit0 set and +0x144 == 6, forces child flags, calls child vfunc +0x44 and thunk 0x53F690, then optionally calls self vfunc +0x68; returns byte at +0x260.)
+extern BYTE ext_00544E20(void* self, DWORD a1, DWORD a2);
+// Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (Latches 0x93..0x95 to 1 when the matching 0x90..0x92 flag bytes are set, then tail-calls virtual slot 15 on this.)
+extern DWORD ext_005434F0(void* self, DWORD a1, DWORD a2, DWORD a3);
+
+// @name SnapTranslateTool::vfunc_15
+// @class SnapTranslateTool
+// @summary Clears +0x260, returns 1 early if the gated child refresh handles the call; otherwise calls embedded object's virtual slot 15 and, if it returns 0, dispatches the +0x164 latch. Always returns 1.
+// @field SnapTranslateTool +0x9C void* field_0x9c
+// @field SnapTranslateTool +0x164 uint8_t field_0x164
+// @field SnapTranslateTool +0x260 uint8_t field_0x260
+DWORD fn_00544EC0(void* self, DWORD a1, DWORD a2, DWORD a3) {
+    lift_field<uint8_t>(self, 0x260) = 0;
+
+    if (ext_00544E20(self, a1, a2) != 0) {
+        return 1;
+    }
+
+    // Slot 15 of the vtable stored at +0x9c, invoked with this = self + 0x9c.
+    void** vtbl = lift_field<void**>(self, 0x9c);
+    using Slot15Fn = DWORD (*)(void*, DWORD, DWORD, DWORD);
+    auto slot15 = reinterpret_cast<Slot15Fn>(vtbl[15]);
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (slot15(base + 0x9c, a1, a2, a3) == 0) {
+        ext_005434F0(base + 0x164, a1, a2, a3);
+    }
+    return 1;
+}
+} // namespace lift_00544EC0
