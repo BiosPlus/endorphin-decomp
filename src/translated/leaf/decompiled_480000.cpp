@@ -5081,3 +5081,29 @@ void fn_004806E0(void* self, DWORD value) {
     (void)&mem_00925134;
 }
 } // namespace lift_004806E0
+
+// [0x00483450]
+namespace lift_00483450 {
+extern void (__cdecl *mem_00925134)();
+extern void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void* __thiscall ext_0048AC80(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+
+// @name pushBackVectorField_00483450
+// @summary Appends a 32-bit value to the std::vector at offset +0x18
+// @field self +0x18 uint32_t vec_begin
+// @field self +0x1c uint32_t vec_first
+// @field self +0x20 uint32_t vec_last
+void __thiscall fn_00483450(void* self, uint32_t value) {
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x18;
+    uint32_t first = lift_field<uint32_t>(vec, 0x4);
+    uint32_t last = lift_field<uint32_t>(vec, 0x8);
+    if (first > last) {
+        mem_00925134();
+    }
+    uint32_t out_iter[2];
+    if (self == nullptr) {
+        ext_0048AC80(vec, out_iter, vec, nullptr, vec, nullptr);
+    }
+    ext_0059A140(vec, out_iter, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), first, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
+}
+} // namespace lift_00483450
