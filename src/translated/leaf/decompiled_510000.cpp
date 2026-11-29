@@ -2585,3 +2585,51 @@ void fn_005192B0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
     }
 }
 } // namespace lift_005192B0
+
+// [0x00510050] partition helper: writes the two equal-range bounds into out[0] and out[1].
+namespace lift_00510920 {
+// @name IntrosortRange
+// @summary Recursive introsort over [first,last): partitions, recurses on the smaller side, falls back to heap sort at depth 0, and finishes ranges of <=32 elements with insertion sort.
+
+extern void ext_00510050(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t pred);
+// [0x0050FF20] heap sort helper (last two args are always 0 at this call site).
+extern void ext_0050FF20(uint32_t* first, uint32_t* last, uint32_t pred, int32_t zero_a, int32_t zero_b);
+// [0x005103B0] final insertion-sort pass for small ranges.
+extern void ext_005103B0(uint32_t* first, uint32_t* last, uint32_t pred);
+// Known callee 0x00510880: sub_00510880 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
+extern void ext_00510880(uint32_t* first, uint32_t* last, uint32_t pred);
+
+// [0x00510920] sub_00510920 (238 bytes)
+void fn_00510920(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    ptrdiff_t n = last - first;
+    while (n > 32) {
+        if (depth <= 0) {
+            if (n > 1) {
+                ext_0050FF20(first, last, pred, 0, 0);
+            }
+            ext_00510880(first, last, pred);
+            return;
+        }
+
+        uint32_t* bounds[2] = {nullptr, nullptr};
+        ext_00510050(bounds, first, last, pred);
+        uint32_t* a = bounds[0];
+        uint32_t* b = bounds[1];
+
+        // depth = depth/2 + (depth/2)/2  (signed, truncating division)
+        depth = depth / 2 + (depth / 2) / 2;
+
+        if ((a - first) < (last - b)) {
+            fn_00510920(first, a, depth, pred);
+            first = b;
+        } else {
+            fn_00510920(b, last, depth, pred);
+            last = a;
+        }
+        n = last - first;
+    }
+    if (n > 1) {
+        ext_005103B0(first, last, pred);
+    }
+}
+} // namespace lift_00510920
