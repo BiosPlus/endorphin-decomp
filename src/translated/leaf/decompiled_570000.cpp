@@ -2817,3 +2817,69 @@ Vector84Iter* __thiscall sub_00578FD0(
     return out_iter;
 }
 } // namespace lift_00578FD0
+
+// [0x0057CB50] sub_0057CB50 (190 bytes)
+namespace lift_0057CB50 {
+// Known callee 0x0057BE60: sub_0057BE60 (93B) - five stack args (caller cleans up); returns a guest node address.
+extern DWORD ext_0057BE60(DWORD a0, DWORD a1, DWORD a2, DWORD a3, DWORD a4);
+// MSVCR80!_invalid_parameter_noinfo IAT slot (the failing checks below are modeled as abort()).
+extern int mem_00925134;
+
+namespace lift_0057CB50 {
+// Guest (32-bit) address helpers. Tree and range links are stored as DWORD guest addresses.
+static inline DWORD guest_addr(const void* p) { return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p)); }
+static inline DWORD& dw(DWORD base, DWORD off) {
+    return *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(base + off));
+}
+// Mirrors the CRT _invalid_parameter_noinfo guard: any failed check aborts.
+static inline void require(bool ok) {
+    if (!ok) std::abort();
+}
+} // namespace lift_0057CB50
+
+// @name SortedRangeLowerBound
+// @class SortedRange
+// @summary Searches the range via callee 0x0057BE60 and writes {range, node} to out (or {range, end} when no node qualifies); returns out.
+// @field SortedRange +0x04 DWORD field_0x04
+// @field SortedRange +0x08 DWORD field_0x08
+void* fn_0057CB50(void* self, void* out, const void* key) {
+    using namespace lift_0057CB50;
+    (void)&mem_00925134;
+
+    const DWORD range = guest_addr(self);
+    DWORD* const o = static_cast<DWORD*>(out);
+
+    // Range invariant: +4 <= +8 (checked both before and after the search call).
+    require(dw(range, 4) <= dw(range, 8));
+    const DWORD first = dw(range, 4);
+    const DWORD last = dw(range, 8);
+    require(first <= last);
+
+    // The callee is passed {first, last, key, flag=0, 0}; the flag byte is always zero here.
+    const DWORD node = ext_0057BE60(first, last, guest_addr(key), 0u, 0u);
+
+    const DWORD end = dw(range, 8);
+    require(dw(range, 4) <= end);
+    require(range != 0);
+
+    if (node != end) {
+        require(range != 0);
+        require(node < dw(range, 8));
+
+        const int32_t keyVal = *static_cast<const int32_t*>(key);
+        const int32_t nodeKey = *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(node));
+        if (!(keyVal < nodeKey)) {
+            o[0] = range;
+            o[1] = node;
+            return out;
+        }
+    }
+
+    // No qualifying node: report the range end.
+    const DWORD tail = dw(range, 8);
+    require(dw(range, 4) <= tail);
+    o[0] = range;
+    o[1] = tail;
+    return out;
+}
+} // namespace lift_0057CB50
