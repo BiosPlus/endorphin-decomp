@@ -3350,3 +3350,28 @@ void fn_005CDA10(void* self, const char* msg) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
 } // namespace lift_005CDA10
+
+// [0x005CDA90] sub_005CDA90 (114 bytes)
+namespace lift_005CDA90 {
+// Known callee 0x005C7280: sub_005C7280 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C7280();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) import slot
+extern int mem_00924FF4; // MSVCP80 basic_string::~basic_string import slot
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005CDA90
+// @class Unknown
+// @summary Initialises a static object via sub_005C7280, builds a std::string from the const char* argument, and inserts it into the sorted vector referenced by self with the duplicate-throws flag set.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_005CDA90(void* self, const char* name) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    void* const initResult = ext_005C7280();
+    std::string tmp(name);
+    void* const slot = initResult;
+    void* const vec = *static_cast<void**>(self);
+    (void)ext_00475960(vec, &tmp, &slot, true);
+}
+} // namespace lift_005CDA90
