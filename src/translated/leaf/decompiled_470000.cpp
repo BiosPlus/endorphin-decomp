@@ -3341,3 +3341,65 @@ void* fn_00478A10(void* container, void* context, void* groupTag, void* itemTag,
     return targetContext;
 }
 } // namespace lift_00478A10
+
+// [0x0047AA50] sub_0047AA50 (238 bytes)
+namespace lift_0047AA50 {
+// Known callee 0x004784F0: sub_004784F0 (438 bytes). Partition step: writes a two-pointer
+// result (left_end, right_begin) through the hidden first argument (cdecl, args pushed right to left).
+// Known callee 0x004786B0: InsertionSortWithComparator (Insertion sort of a dword range [first,last) using a by-value comparator object; shifts via rotate helper.)
+// Known callee 0x00477B30: sub_00477B30 (63 bytes). Called with (first, last, comp, 0, 0) before heap fallback.
+// Known callee 0x00478C60: sub_00478C60 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
+struct PartitionPair {
+    uint32_t* left_end;
+    uint32_t* right_begin;
+};
+
+extern void ext_004784F0(PartitionPair* out, uint32_t* first, uint32_t* last, uint32_t comp);
+extern void ext_004786B0(uint32_t* first, uint32_t* last, uint32_t comp);
+extern void ext_00477B30(uint32_t* first, uint32_t* last, uint32_t comp, uint32_t zero_a, uint32_t zero_b);
+extern void ext_00478C60(uint32_t* first, uint32_t* last, uint32_t comp);
+
+// @name IntrosortDwordRange
+// @summary Introsort over a dword range [first,last): partition-and-recurse on the smaller side while depth budget remains, heap-sort fallback at depth 0, insertion-sort finish for small ranges.
+void fn_0047AA50(uint32_t* first, uint32_t* last, int32_t depth, uint32_t comp) {
+    for (;;) {
+        // Element count (asm: (last-first) sar 2).
+        ptrdiff_t count = last - first;
+        if (count <= 32) {
+            break;  // falls through to the final insertion sort
+        }
+
+        if (depth <= 0) {
+            // Depth budget exhausted: partial sort pass, then heap-sort the range.
+            ext_00477B30(first, last, comp, 0, 0);
+            ext_00478C60(first, last, comp);
+            return;
+        }
+
+        PartitionPair cut{};
+        ext_004784F0(&cut, first, last, comp);
+
+        // Depth budget update: d' = d/2 + (d/2)/2 (signed truncating division, as the asm's cdq/sar pairs compute).
+        int32_t half = depth / 2;
+        int32_t next_depth = half + half / 2;
+
+        // Compare left and right sizes (element counts; asm masks byte deltas with -4, a no-op on dword ranges).
+        ptrdiff_t left_size = cut.left_end - first;
+        ptrdiff_t right_size = last - cut.right_begin;
+        if (left_size >= right_size) {
+            fn_0047AA50(cut.right_begin, last, next_depth, comp);
+            last = cut.left_end;
+        } else {
+            fn_0047AA50(first, cut.left_end, next_depth, comp);
+            first = cut.right_begin;
+        }
+
+        depth = next_depth;
+    }
+
+    // Final insertion sort for ranges of more than one element.
+    if (last - first > 1) {
+        ext_004786B0(first, last, comp);
+    }
+}
+} // namespace lift_0047AA50
