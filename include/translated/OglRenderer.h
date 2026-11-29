@@ -70,6 +70,7 @@ struct OglRenderer_Fields {
     // +0x454 float                    field_0x454  (evidence: 0x005332A0, 0x00533340)
     // +0x458 float                    field_0x458  (evidence: 0x005332A0, 0x00533380)
     // +0x464 uint8_t                  field_0x464  (evidence: 0x00536D00)
+    // +0x491 uint8_t                  field_0x491  (evidence: 0x00534350)
     // +0x498 uint32_t                 field_0x498  (evidence: 0x00533D10)
 };
 } // namespace lifted_layout

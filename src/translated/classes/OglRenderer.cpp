@@ -591,3 +591,27 @@ void* fn_00535D20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
 }
 } // namespace lift_00534D70
 } // namespace lift_00535D20
+
+// [0x00534350] OglRenderer::vfunc_104 (34 bytes)
+namespace lift_00534350 {
+// Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
+extern void ext_00532DD0(void* self, void* arg);
+// Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
+extern void ext_00532DB0(void* self, void* arg);
+
+// @name OglRenderer::vfunc_104
+// @class OglRenderer
+// @summary If arg is non-null, tail-dispatch to 0x00532DD0 or 0x00532DB0 depending on the byte at this+0x491; otherwise return.
+// @field OglRenderer +0x491 uint8_t field_0x491
+void fn_00534350(void* self, void* arg) {
+    if (arg == nullptr) {
+        return;
+    }
+    const uint8_t flag = *reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(self) + 0x491);
+    if (flag == 0) {
+        ext_00532DB0(self, arg);
+    } else {
+        ext_00532DD0(self, arg);
+    }
+}
+} // namespace lift_00534350
