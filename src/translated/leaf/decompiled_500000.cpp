@@ -7090,3 +7090,92 @@ extern uint32_t __fastcall fn_0050C0E0(void* self, uint32_t edx_unused, uint32_t
 }
 } // namespace lift_0050C060
 } // namespace lift_0050C0E0
+
+// [0x0050C700] sub_0050C700 (111 bytes)
+namespace lift_0050C700 {
+// @name sub_0050C700
+// @summary Auto-lifted identical-shape clone of 0x0050C650 (Unknown::allocAndInitThenDispatch_0050C650).
+namespace lift_0050C650 {
+// Known callee 0x005088D0: Unknown::initVtableAndDefaults_005088D0 (Sets the vtable, default-constructs a std::string at +0x04, and initializes two floats (+0x20 = 0.0f, +0x24 = 1.0f).)
+extern void ext_0050C480(void* self);
+// Callee 0x0050C060: sub_0050C060 (126B, unlifted). Thiscall: ecx = self, four stack args
+// in push order (lowest address first): a1, obj, a2, a3. Returns in eax.
+extern void* ext_0050C0E0(void* self, uintptr_t a1, uintptr_t obj, uintptr_t a2, uintptr_t a3);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 — allocator, called cdecl with size in bytes.)
+extern void* ext_006A5C62(uint32_t size);
+
+// @name Unknown::allocAndInitThenDispatch_0050C650
+// @class Unknown
+// @summary Allocates a 0x28-byte object, initializes it if allocation succeeded, then forwards it with the three stack arguments to sub_0050C060 and returns that result.
+//
+// The original SEH frame setup/teardown (push -1 / fs:[0] save and restore) is
+// omitted: it is exception-handling boilerplate with no portable equivalent.
+void* fn_0050C700(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3) {
+    void* obj = ext_006A5C62(0x18);
+    void* eax = nullptr;
+    if (obj != nullptr) {
+        ext_0050C480(obj);
+        eax = obj;
+    }
+    return ext_0050C0E0(self, a1, reinterpret_cast<uintptr_t>(eax), a2, a3);
+}
+} // namespace lift_0050C650
+} // namespace lift_0050C700
+
+// [0x0050D130] sub_0050D130 (174 bytes)
+namespace lift_0050D130 {
+// @name sub_0050D130
+// @summary Auto-lifted identical-shape clone of 0x00501A90 (Unknown::insertAtIterator_00501A90).
+namespace lift_00501A90 {
+// Insert helper (743 bytes); thiscall with 4 stack args (ret 0x10).
+extern void ext_0050CB40(void* self, uint32_t owner, uint32_t val, uint32_t count, uint32_t extra);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
+extern void* mem_00925134;
+
+// @name Unknown::insertAtIterator_00501A90
+// @class Unknown
+// @summary Vector-style insert of one 36-byte element: validates begin/end/owner and the value pointer, calls ext_00501680 to insert, then writes the iterator {owner, element at the same index} to the hidden return slot.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0050D130(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_t extra) {
+    constexpr int32_t kElemSize = 36;
+
+    auto invalid_param = [] {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    };
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t index = 0;
+
+    if (begin != 0) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (static_cast<int32_t>(end - begin) / kElemSize != 0) {
+            if (begin > end) {
+                invalid_param();
+            }
+            if (owner == 0 || owner != self_addr) {
+                invalid_param();
+            }
+            index = static_cast<uint32_t>(static_cast<int32_t>(val - begin) / kElemSize);
+        }
+    }
+
+    ext_0050CB40(self, owner, val, 1, extra);
+
+    const uint32_t new_begin = lift_field<uint32_t>(self, 0x04);
+    if (new_begin > lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+    const uint32_t result = new_begin + index * static_cast<uint32_t>(kElemSize);
+    if (result > lift_field<uint32_t>(self, 0x08) || result < lift_field<uint32_t>(self, 0x04)) {
+        invalid_param();
+    }
+
+    auto* out_ptr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(out));
+    out_ptr[1] = result;
+    out_ptr[0] = self_addr;
+}
+} // namespace lift_00501A90
+} // namespace lift_0050D130

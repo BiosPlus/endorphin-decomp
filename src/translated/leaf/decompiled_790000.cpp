@@ -44,6 +44,7 @@ void fn_0079B140(uint32_t a1, uint32_t a2, uint32_t a3) {
     fn(a1, a2, &a3);
 }
 } // namespace lift_0079B140
+#include <cstddef>
 
 // [0x0079E5E0]
 namespace lift_0079E5E0 {
@@ -2576,3 +2577,27 @@ int32_t fn_0079FD60(void* self) {
 } // namespace lift_007AF730
 } // namespace lift_007AF640
 } // namespace lift_0079FD60
+
+// [0x0079C3F0] sub_0079C3F0 (32 bytes)
+namespace lift_0079C3F0 {
+// @name sub_0079C3F0
+// @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
+namespace lift_00704B00 {
+// @name sub_00704B00
+// @summary Auto-lifted identical-shape clone of 0x00704D60 (Unknown::forwardArgToMember_00704D60).
+namespace lift_00704D60 {
+// Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
+extern int32_t ext_00782E30(void* self, int32_t arg1);
+
+// @name Unknown::forwardArgToMember_00704D60
+// @class Unknown
+// @summary Forwards arg1 to fn_006D3B50 using the object pointer stored at this+0xb4 as its receiver; returns that call's result.
+// @field Unknown +0xb4 void* member
+int32_t fn_0079C3F0(void* self, int32_t arg1) {
+    // mov ecx, [ecx+0xb4]; push arg1; call fn_006D3B50; ret 4 (callee result left in eax)
+    void* inner = lift_field<void*>(self, 0xF64);
+    return ext_00782E30(inner, arg1);
+}
+} // namespace lift_00704D60
+} // namespace lift_00704B00
+} // namespace lift_0079C3F0

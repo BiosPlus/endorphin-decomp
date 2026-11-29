@@ -24,8 +24,10 @@ void* fn_0052EFC0() {
 #include <cstddef>
 #include <cstring>
 #include <stdexcept>
+#include <cmath>
+#include <cstdlib>
 
-// [0x0052F020] sub_0052F020 (86 bytes)
+#include <cstdlib>
 namespace lift_0052F020 {
 extern void* ext_006A5C62(size_t size);
 extern void* ext_0053B9C0(void* self);
@@ -3428,3 +3430,63 @@ extern void __fastcall fn_005274F0(void* self, void* edx, uint32_t a1, uint32_t 
 }
 } // namespace lift_004FE000
 } // namespace lift_005274F0
+
+// [0x00521ED0] sub_00521ED0 (244 bytes)
+namespace lift_00521ED0 {
+// @name sub_00521ED0
+// @summary Auto-lifted identical-shape clone of 0x005F22C0 (insertTypeNameIfNotEmpty_005F22C0).
+namespace lift_005F22C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_0041CDA0(void* self);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_0041E540(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool ext_004C34B0(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+extern void ext_0043A910(void* self, const void* a, const void* b, uint8_t c);
+// MSVCP80 std::string member slots (IAT): empty(), operator=, ~basic_string.
+extern void* mem_00924FEC;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+// @name insertTypeNameIfNotEmpty_005F22C0
+// @summary Builds a type-name string via ext_0066AD10, copies it into a scratch string when that is empty, then (if the flag byte at +0x64 is set) runs ext_005F1010 on the static object's embedded vector; always runs ext_0043A910 and destroys the temporaries.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_00521ED0() {
+    // Stack frame of the original function (L = frame base).
+    alignas(8) unsigned char L[0x68] = {};
+
+    // L+0x00: temporary std::string filled by ext_0066AD10.
+    ext_0066AD10(L, 0xA434B0u);
+
+    // L+0x48: scratch std::string; if empty, assign it from the temporary.
+    if (reinterpret_cast<bool (*)(void*)>(mem_00924FEC)(L + 0x48)) {
+        reinterpret_cast<void* (*)(void*, const void*)>(mem_00924FDC)(L + 0x48, L);
+    }
+
+    // Flag byte at L+0x64 gates the registration path.
+    if (lift_field<uint8_t>(L, 0x64) != 0) {
+        ext_0041CDA0(L + 0x1C);
+        void* obj = ext_006798D0(L + 0x1C, L);
+        ext_006790C0(obj);
+        reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L + 0x1C);
+    }
+
+    void* esi = ext_0041E540();
+
+    // Insert the scratch string into the vector at esi+4 (throw on duplicate).
+    lift_field<uint32_t>(L, 0x64) = 0x521D80u;
+    ext_004C34B0(static_cast<unsigned char*>(esi) + 0x04, L + 0x48,
+                 reinterpret_cast<const uint32_t*>(L + 0x64), 1);
+
+    ext_0043A910(static_cast<unsigned char*>(esi) + 0x14, L + 0x48, L, 1);
+
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L);
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L + 0x48);
+}
+} // namespace lift_005F22C0
+} // namespace lift_00521ED0

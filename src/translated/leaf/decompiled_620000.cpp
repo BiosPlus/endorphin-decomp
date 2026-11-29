@@ -93,6 +93,7 @@ void fn_00629F10(void* self, float arg) {
     lift_field<float>(self, 0x38) = value - arg;
 }
 } // namespace lift_00629F10
+#include <memory>
 
 // [0x00621720] sub_00621720 (27 bytes)
 namespace lift_00621720 {
@@ -6760,3 +6761,489 @@ void* fn_0062FAD0(const void* src) {
 }
 } // namespace lift_0062F970
 } // namespace lift_0062FAD0
+
+// [0x006208C0] sub_006208C0 (246 bytes)
+namespace lift_006208C0 {
+// @name sub_006208C0
+// @summary Auto-lifted identical-shape clone of 0x00589190 (LookupAndInvokeOrThrow).
+namespace lift_00589190 {
+// @name LookupAndInvokeOrThrow
+// @summary Looks up a key in the guarded static registry; invokes the found entry's callback, else optionally throws a StringExceptionWithMember built from the key.
+
+// Guarded one-time initializer for the static instance at 0x00B3EBA4; returns its address.
+extern void* ext_00620860();
+// sub_00505D50: thiscall (ECX = self, stack = key); returns element+0x1C or nullptr.
+extern void* ext_00505D50(void* self, void* key);
+// sub_004C6F60: thiscall (ECX = self); returns a pointer used as the exception copy source.
+extern void* ext_004C6F60(void* self);
+// StringExceptionWithMember::copy_ctor (self, other).
+extern void* ext_004C7200(void* self, const void* other);
+// TypeNameStringApply_00584C30: builds a std::string into its argument.
+extern void* ext_006202B0(void* a1);
+// sub_0066AC90 (cdecl, one argument).
+extern void ext_0066AC90(void* a1);
+// IAT jump thunk forwarding to MSVCR80!_CxxThrowException(obj, type_info).
+extern void ext_006A6DD2(void* obj, const void* tinfo);
+
+// IAT slot: basic_string copy constructor (MSVCP80).
+extern int mem_00924FE0;
+// RDATA type_info passed to the throw.
+extern int mem_009E9404;
+
+void* fn_006208C0(void* key, void* arg2, uint8_t flag) {
+    void* registry = ext_00620860();
+    void* found = ext_00505D50(static_cast<unsigned char*>(registry) + 4, key);
+    if (found != nullptr) {
+        // Entry's first dword is a callback; it is invoked with arg2 as both
+        // receiver (ECX) and the single stack argument.
+        auto cb = *reinterpret_cast<void* (**)(void*, void*)>(found);
+        return cb(arg2, arg2);
+    }
+    if (flag == 0) {
+        return nullptr;
+    }
+
+    // Three std::string-sized (0x1C) temporaries from the original frame.
+    alignas(8) unsigned char str_a[0x1C];
+    alignas(8) unsigned char str_b[0x1C];
+    alignas(8) unsigned char str_c[0x1C];
+    alignas(8) unsigned char scratch[0x40];
+    alignas(8) unsigned char exc[0x40];
+
+    using StrCopyFn = void* (*)(void* self, const void* src);
+    auto str_copy = reinterpret_cast<StrCopyFn>(*reinterpret_cast<void* const*>(&mem_00924FE0));
+    str_copy(str_a, key);
+
+    ext_006202B0(str_c);
+    ext_0066AC90(str_b);
+
+    void* src = ext_004C6F60(scratch);
+    ext_004C7200(exc, src);
+    ext_006A6DD2(exc, &mem_009E9404);
+    return nullptr;  // not reached: _CxxThrowException does not return
+}
+} // namespace lift_00589190
+} // namespace lift_006208C0
+
+// [0x00629170] sub_00629170 (91 bytes)
+namespace lift_00629170 {
+// @name sub_00629170
+// @summary Auto-lifted identical-shape clone of 0x005039A0 (FitnessKeys::registerStandardKeys).
+namespace lift_005039A0 {
+// @name FitnessKeys::registerStandardKeys
+// @summary Fetches a context object, resolves a key holder, then inserts the fitness/generation key strings into it.
+
+extern void* ext_006798D0();
+extern void* ext_006290E0;
+extern void* ext_00628E60;
+extern void* ext_00628EE0;
+extern void* ext_00628F60;
+extern void* ext_00628FE0;
+extern void* ext_00629060;
+extern char mem_00977F74[];
+extern char mem_00977F64[];
+extern char mem_00977F54[];
+extern char mem_00977F3C[];
+extern char mem_00977F30[];
+
+void fn_00629170()
+{
+    uint32_t holder;
+    void* obj = ext_006798D0();
+    ((void*(*)(void*, uint32_t*, const void*))ext_006290E0)(obj, &holder, nullptr);
+    ((void(*)(void*, const char*))ext_00628E60)(&holder, mem_00977F74);
+    ((void(*)(void*, const char*))ext_00628EE0)(&holder, mem_00977F64);
+    ((void(*)(void*, const char*))ext_00628F60)(&holder, mem_00977F54);
+    ((void(*)(void*, const char*))ext_00628FE0)(&holder, mem_00977F3C);
+    ((void(*)(void*, const char*))ext_00629060)(&holder, mem_00977F30);
+}
+} // namespace lift_005039A0
+} // namespace lift_00629170
+
+// [0x0062A2D0] sub_0062A2D0 (114 bytes)
+namespace lift_0062A2D0 {
+// @name sub_0062A2D0
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A110();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062A2D0(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A110();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062A2D0
+
+// [0x0062A350] sub_0062A350 (114 bytes)
+namespace lift_0062A350 {
+// @name sub_0062A350
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A170();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062A350(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A170();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062A350
+
+// [0x0062B3F0] sub_0062B3F0 (114 bytes)
+namespace lift_0062B3F0 {
+// @name sub_0062B3F0
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A5D0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062B3F0(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A5D0();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062B3F0
+
+// [0x0062B470] sub_0062B470 (114 bytes)
+namespace lift_0062B470 {
+// @name sub_0062B470
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A630();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062B470(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A630();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062B470
+
+// [0x0062B4F0] sub_0062B4F0 (114 bytes)
+namespace lift_0062B4F0 {
+// @name sub_0062B4F0
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A690();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062B4F0(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A690();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062B4F0
+
+// [0x0062B570] sub_0062B570 (114 bytes)
+namespace lift_0062B570 {
+// @name sub_0062B570
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062A6F0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062B570(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062A6F0();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062B570
+
+// [0x0062F710] sub_0062F710 (114 bytes)
+namespace lift_0062F710 {
+// @name sub_0062F710
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062EE00();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062F710(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062EE00();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062F710
+
+// [0x0062F790] sub_0062F790 (114 bytes)
+namespace lift_0062F790 {
+// @name sub_0062F790
+// @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
+namespace lift_005CDA10 {
+// Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_0062EE60();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name addUniqueStringToSortedVector_005CDA10
+// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
+
+namespace {
+// MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
+struct StdStringStorage {
+    alignas(8) unsigned char bytes[0x1c];
+};
+
+// __thiscall entry points imported through the IAT slots (mem_ are slot addresses, not values).
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+}  // namespace
+
+void fn_0062F790(void* self, const char* msg) {
+    // Original: calls sub_005C7220 first; its result is kept in a frame slot that is passed on.
+    void* slot = ext_0062EE60();
+
+    StdStringStorage tmp{};
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp.bytes, msg);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp.bytes, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
+}
+} // namespace lift_005CDA10
+} // namespace lift_0062F790
+
+// [0x0062FE30] sub_0062FE30 (244 bytes)
+namespace lift_0062FE30 {
+// @name sub_0062FE30
+// @summary Auto-lifted identical-shape clone of 0x005F22C0 (insertTypeNameIfNotEmpty_005F22C0).
+namespace lift_005F22C0 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_0060E820(void* self);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x004CDEE0: initStaticObjectOnce_004CDEE0 (One-time initializer for the static object at 0x00AE4520, guarded by bit 0 of the flag dword at 0x00AE4544; runs ext_004CD9F0 on the object and registers 0x00918C00 via ext_006A6C87, then returns the object's address.)
+extern void* ext_00610480(void);
+// Known callee 0x005F1010: Vector::InsertUniqueOrThrow_005F1010 (Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.)
+extern bool ext_0062D010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup);
+extern void ext_0043A910(void* self, const void* a, const void* b, uint8_t c);
+// MSVCP80 std::string member slots (IAT): empty(), operator=, ~basic_string.
+extern void* mem_00924FEC;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+// @name insertTypeNameIfNotEmpty_005F22C0
+// @summary Builds a type-name string via ext_0066AD10, copies it into a scratch string when that is empty, then (if the flag byte at +0x64 is set) runs ext_005F1010 on the static object's embedded vector; always runs ext_0043A910 and destroys the temporaries.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_0062FE30() {
+    // Stack frame of the original function (L = frame base).
+    alignas(8) unsigned char L[0x68] = {};
+
+    // L+0x00: temporary std::string filled by ext_0066AD10.
+    ext_0066AD10(L, 0xA98B5Cu);
+
+    // L+0x48: scratch std::string; if empty, assign it from the temporary.
+    if (reinterpret_cast<bool (*)(void*)>(mem_00924FEC)(L + 0x48)) {
+        reinterpret_cast<void* (*)(void*, const void*)>(mem_00924FDC)(L + 0x48, L);
+    }
+
+    // Flag byte at L+0x64 gates the registration path.
+    if (lift_field<uint8_t>(L, 0x64) != 0) {
+        ext_0060E820(L + 0x1C);
+        void* obj = ext_006798D0(L + 0x1C, L);
+        ext_006790C0(obj);
+        reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L + 0x1C);
+    }
+
+    void* esi = ext_00610480();
+
+    // Insert the scratch string into the vector at esi+4 (throw on duplicate).
+    lift_field<uint32_t>(L, 0x64) = 0x62FAD0u;
+    ext_0062D010(static_cast<unsigned char*>(esi) + 0x04, L + 0x48,
+                 reinterpret_cast<const uint32_t*>(L + 0x64), 1);
+
+    ext_0043A910(static_cast<unsigned char*>(esi) + 0x14, L + 0x48, L, 1);
+
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L);
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(L + 0x48);
+}
+} // namespace lift_005F22C0
+} // namespace lift_0062FE30
