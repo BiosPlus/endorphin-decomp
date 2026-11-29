@@ -4230,3 +4230,48 @@ void __cdecl fn_006812E0(void* dst, uint32_t count, void* src, void* alloc) {
     }
 }
 } // namespace lift_006812E0
+
+// [0x00687FC0] sub_00687FC0 (158 bytes)
+namespace lift_00687FC0 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+extern void* mem_00924FE0;  // MSVCP80 basic_string copy-constructor IAT slot
+extern void* mem_00924FF4;  // MSVCP80 basic_string destructor IAT slot
+
+// @name copyStringRecordRange_00687FC0
+// @summary Copy-constructs a range of 0x24-byte records (u32, u8, std::string) into dst; on throw, destroys built strings and rethrows
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 std::string field_0x08
+void* fn_00687FC0(void* srcFirst, void* srcLast, void* dstFirst) {
+    using StringCopyCtorFn = void (*)(void* self, const void* other);
+    using StringDtorFn = void (*)(void* self);
+    constexpr uintptr_t kRecordSize = 0x24;
+
+    const uint8_t* src = static_cast<const uint8_t*>(srcFirst);
+    const uint8_t* const srcEnd = static_cast<const uint8_t*>(srcLast);
+    const uintptr_t dstBegin = reinterpret_cast<uintptr_t>(dstFirst);
+    uintptr_t dst = dstBegin;
+
+    try {
+        while (src != srcEnd) {
+            if (dst != 0) {
+                uint8_t* out = reinterpret_cast<uint8_t*>(dst);
+                *reinterpret_cast<uint32_t*>(out) = *reinterpret_cast<const uint32_t*>(src);
+                out[4] = src[4];
+                (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(out + 8, src + 8);
+            }
+            dst += kRecordSize;
+            src += kRecordSize;
+        }
+    } catch (...) {
+        // Destroy every fully constructed string in [dstBegin, dst); the element under construction is excluded.
+        for (uintptr_t p = dstBegin; p != dst; p += kRecordSize) {
+            (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(reinterpret_cast<uint8_t*>(p) + 8);
+        }
+        ext_006A6DD2();  // rethrows the in-flight exception (original: _CxxThrowException(0, 0))
+    }
+
+    return reinterpret_cast<void*>(dst);
+}
+} // namespace lift_00687FC0
