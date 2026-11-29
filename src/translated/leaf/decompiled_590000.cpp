@@ -4525,3 +4525,45 @@ void fn_00592900(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_00592900
+
+// [0x005929B0] sub_005929B0 (165 bytes)
+namespace lift_005929B0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B3F9B0;
+extern int mem_00B3F9AC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorOrThrow_005929B0
+// @class Unknown
+// @summary Builds a std::string from the const char* argument (ECX = holder of the sorted vector pointer) and inserts it into that vector, throwing if it is already present; a function-local static object is initialised once on first call.
+// @field Unknown +0x00 void* sortedVector
+void fn_005929B0(void* self, const char* name) {
+    constexpr size_t kStdStringSize = 0x1C;   // MSVC 2005 std::string: 28 bytes
+    constexpr uintptr_t kStaticVtable = 0x0095C2BCu;
+
+    // One-time initialisation of the static object at mem_00B3F9AC, guarded by bit 0 of mem_00B3F9B0.
+    uint8_t& guard = *reinterpret_cast<uint8_t*>(&mem_00B3F9B0);
+    if ((guard & 1u) == 0) {
+        guard |= 1u;
+        // The original issues this call with no stack argument pushed; the stored value is overwritten below.
+        ext_0067A670(&mem_00B3F9AC, 0);
+        *reinterpret_cast<uintptr_t*>(&mem_00B3F9AC) = kStaticVtable;
+    }
+
+    // Temporary std::string constructed from name.
+    alignas(8) unsigned char tmp[kStdStringSize];
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(tmp, name);
+
+    // The original reads *a2 into a dead local; a zeroed dummy keeps the argument valid.
+    uint32_t dummy = 0;
+
+    // Insert into the vector referenced by *self; a3 = true so a duplicate throws.
+    ext_00475960(*reinterpret_cast<void**>(self), tmp, &dummy, true);
+
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005929B0
