@@ -32,6 +32,7 @@ uint8_t descriptiveName_00553960(void* arg) {
 #include <cmath>
 #include <cstdlib>
 #include <istream>
+#include <stdexcept>
 
 // [0x00554CE0] sub_00554CE0 (27 bytes)
 namespace lift_00554CE0 {
@@ -3502,3 +3503,128 @@ void __thiscall fn_00558660(void* self, void* arg) {
     }
 }
 } // namespace lift_00558660
+
+// [0x0055C5D0] sub_0055C5D0 (508 bytes)
+namespace lift_0055C5D0 {
+// Original exception-construction preamble IAT slots (replaced by a C++ throw; referenced for traceability only).
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+
+// Known callee 0x004EF970: AllocRecord18 (Allocates a 0x18-byte record, fills it from five arguments (three dwords, a dword pair read through a pointer, and a byte flag), zeroes the trailing byte, and returns the record or null on allocation failure.)
+extern void* ext_004EF970(DWORD a0, DWORD a1, DWORD a2, const DWORD* a3, BYTE a4);
+// Known callee 0x0045DB00: sub_0045DB00 (78B) - thiscall(this, node); rotates about node (left, inferred from call site).
+extern void ext_0045DB00(void* self, void* node);
+// Known callee 0x0041A0A0: sub_0041A0A0 (82B) - thiscall(this, node); rotates about node (right, inferred from call site).
+extern void ext_0041A0A0(void* self, void* node);
+
+// Guest (32-bit) address helpers. Tree links are stored as DWORD guest addresses.
+static inline void* guest_ptr(DWORD a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+static inline DWORD guest_addr(const void* p) { return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p)); }
+static inline DWORD& dw(DWORD base, ptrdiff_t off) { return lift_field<DWORD>(guest_ptr(base), off); }
+static inline BYTE& by(DWORD base, ptrdiff_t off) { return lift_field<BYTE>(guest_ptr(base), off); }
+
+// @name _Tree::InsertNodeAtHint
+// @class _Tree
+// @summary Allocates a red-black tree node and links it under a hint position (rebalancing as needed); writes {tree, node} to the out-iterator.
+// @field _Tree +0x04 DWORD _Head
+// @field _Tree +0x08 DWORD _Size
+void fn_0055C5D0(void* self, void* out, BYTE insertLeft, void* hint, const DWORD* value) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_009251C4;
+
+    const DWORD tree = guest_addr(self);
+    if (dw(tree, 8) >= 0x1FFFFFFEu) {
+        throw std::length_error("map/set<T> too long");
+    }
+
+    const DWORD hintAddr = guest_addr(hint);
+    const DWORD head = dw(tree, 4);
+    const DWORD node = guest_addr(ext_004EF970(head, hintAddr, head, value, 0));
+    dw(tree, 8) += 1;
+
+    // Node layout: +0 left, +4 parent, +8 right, +0x14 color (0 = red, 1 = black), +0x15 isnil.
+    // Head layout: +0 leftmost, +4 root, +8 rightmost.
+    if (hintAddr == head) {
+        dw(head, 4) = node;
+        dw(head, 0) = node;
+        dw(head, 8) = node;
+    } else if (insertLeft != 0) {
+        dw(hintAddr, 0) = node;
+        if (hintAddr == dw(head, 0)) dw(head, 0) = node;
+    } else {
+        dw(hintAddr, 8) = node;
+        if (hintAddr == dw(head, 8)) dw(head, 8) = node;
+    }
+
+    // Red-black fixup: runs only while the parent of the new node is red.
+    if (by(dw(node, 4), 0x14) == 0) {
+        DWORD z = node;
+        do {
+            const DWORD p = dw(z, 4);
+            const DWORD g = dw(p, 4);
+            if (p != dw(g, 0)) {
+                // p is the right child of g.
+                const DWORD u = dw(g, 0);
+                if (by(u, 0x14) == 0) {
+                    by(p, 0x14) = 1;
+                    by(u, 0x14) = 1;
+                    by(g, 0x14) = 0;
+                    z = g;
+                } else {
+                    if (z == dw(p, 0)) {
+                        z = p;
+                        ext_0041A0A0(self, guest_ptr(z));
+                    }
+                    by(dw(z, 4), 0x14) = 1;
+                    const DWORD gg = dw(dw(z, 4), 4);
+                    by(gg, 0x14) = 0;
+
+                    // Rotate left about gg (inlined).
+                    const DWORD pivot = dw(gg, 8);
+                    const DWORD inner = dw(pivot, 0);
+                    dw(gg, 8) = inner;
+                    if (by(inner, 0x15) == 0) dw(inner, 4) = gg;
+                    const DWORD ggp = dw(gg, 4);
+                    dw(pivot, 4) = ggp;
+                    if (gg == dw(head, 4)) {
+                        dw(head, 4) = pivot;
+                    } else if (gg == dw(ggp, 0)) {
+                        dw(ggp, 0) = pivot;
+                    } else {
+                        dw(ggp, 8) = pivot;
+                    }
+                    dw(pivot, 0) = gg;
+                    dw(gg, 4) = pivot;
+                }
+            } else {
+                // p is the left child of g.
+                const DWORD u = dw(g, 8);
+                if (by(u, 0x14) == 0) {
+                    by(p, 0x14) = 1;
+                    by(u, 0x14) = 1;
+                    by(g, 0x14) = 0;
+                    z = g;
+                } else {
+                    if (z == dw(p, 8)) {
+                        z = p;
+                        ext_0045DB00(self, guest_ptr(z));
+                    }
+                    by(dw(z, 4), 0x14) = 1;
+                    const DWORD gg = dw(dw(z, 4), 4);
+                    by(gg, 0x14) = 0;
+                    ext_0041A0A0(self, guest_ptr(gg));
+                }
+            }
+        } while (by(dw(z, 4), 0x14) == 0);
+    }
+
+    // Root is always black.
+    by(dw(dw(tree, 4), 4), 0x14) = 1;
+
+    // Out-iterator: {container, node}.
+    lift_field<DWORD>(out, 0) = tree;
+    lift_field<DWORD>(out, 4) = node;
+}
+} // namespace lift_0055C5D0
