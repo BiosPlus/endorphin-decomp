@@ -77,3 +77,33 @@ void fn_005ACC90(void* self) {
     ext_005BF4A0(ownerPtr, obj2);
 }
 } // namespace lift_005ACC90
+
+// [0x005ACCF0]
+namespace lift_005ACCF0 {
+extern void ext_005BF400(void* self, void* arg);
+extern void ext_00587180(void* self, void* arg);
+
+// @name Commands::RemoveCollisionModelCommand::vfunc_2
+// @class Commands::RemoveCollisionModelCommand
+// @summary If owner and previousObject are set, restores previousObject as object, clears it, and notifies owner.
+// @field Commands::RemoveCollisionModelCommand +0x10 void* object
+// @field Commands::RemoveCollisionModelCommand +0x14 void* owner
+// @field Commands::RemoveCollisionModelCommand +0x18 void* previousObject
+void RemoveCollisionModelCommand_vfunc_2(void* self)
+{
+    char* p = static_cast<char*>(self);
+    void*& object = *reinterpret_cast<void**>(p + 0x10);
+    void*& owner = *reinterpret_cast<void**>(p + 0x14);
+    void*& previousObject = *reinterpret_cast<void**>(p + 0x18);
+
+    if (owner != nullptr) {
+        void* prev = previousObject;
+        if (prev != nullptr) {
+            object = prev;
+            previousObject = nullptr;
+            ext_005BF400(owner, prev);
+            ext_00587180(owner, object);
+        }
+    }
+}
+} // namespace lift_005ACCF0
