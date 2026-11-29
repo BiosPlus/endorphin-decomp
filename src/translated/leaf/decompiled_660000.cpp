@@ -7139,3 +7139,21 @@ char* fn_0066A8B0(void* self, const char* fmt, ...) {
     return lift_field<char*>(self, 0x00);
 }
 } // namespace lift_0066A8B0
+
+// [0x0066AA70]
+namespace lift_0066AA70 {
+// @name Unknown::assignCString
+// @class Unknown
+// @summary Replaces the owned string with a copy of src: allocates strlen(src)+1 bytes, then resets and appends src; returns self.
+
+void* ext_0066A720(void* self, DWORD count);
+void* ext_0066AA10(void* self, const char* src);
+
+void* fn_0066AA70(void* self, const char* src)
+{
+    DWORD count = static_cast<DWORD>(std::strlen(src) + 1);
+    ext_0066A720(self, count);
+    ext_0066AA10(self, src);
+    return self;
+}
+} // namespace lift_0066AA70
