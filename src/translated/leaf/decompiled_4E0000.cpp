@@ -3339,3 +3339,36 @@ void fn_004E94C0(void* srcVec, void* dstVec) {
     }
 }
 } // namespace lift_004E94C0
+
+// [0x004E58E0]
+namespace lift_004E58E0 {
+// @name registerStaticStrings_004E58E0
+// @summary Initializes a local output handle via ext_004E5850 and registers 8 static C-string entries into it.
+
+
+extern const char* mem_00A9F554;
+extern const char* mem_00A9F9C4;
+
+extern void* __thiscall ext_004E5850(void* self, void* out, const char* p);
+extern void __thiscall ext_004E48C0(void* self, const char* name);
+extern void __thiscall ext_004E4970(void* self, const char* s);
+extern void __thiscall ext_004E4A20(void* self, const char* arg);
+extern void __thiscall ext_004E4AD0(void* self, const char* arg1);
+extern void __thiscall ext_004E4B80(void* self, const char* arg1);
+extern void __thiscall ext_004E4C30(void* self, const char* a1);
+extern void __thiscall ext_004E4CE0(void* self, const char* name);
+extern void __thiscall ext_004E4D90(void* self, const char* text);
+
+void fn_004E58E0(void* self) {
+    void* out = nullptr;
+    ext_004E5850(self, &out, reinterpret_cast<const char*>(0x0093E1B8));
+    ext_004E48C0(&out, mem_00A9F554);
+    ext_004E4970(&out, reinterpret_cast<const char*>(0x0094ADEC));
+    ext_004E4A20(&out, reinterpret_cast<const char*>(0x0094ADDC));
+    ext_004E4AD0(&out, mem_00A9F9C4);
+    ext_004E4B80(&out, reinterpret_cast<const char*>(0x0094ADC4));
+    ext_004E4C30(&out, reinterpret_cast<const char*>(0x0094ADAC));
+    ext_004E4CE0(&out, reinterpret_cast<const char*>(0x00948514));
+    ext_004E4D90(&out, reinterpret_cast<const char*>(0x0093E1AC));
+}
+} // namespace lift_004E58E0
