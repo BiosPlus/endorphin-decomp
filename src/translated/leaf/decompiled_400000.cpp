@@ -3703,3 +3703,20 @@ void fn_00402CE0(void* self) {
     ext_004027B0(self, cur, self, cur, self, last);
 }
 } // namespace lift_00402CE0
+
+// [0x00401D20]
+namespace lift_00401D20 {
+extern void ext_00401A70(void* thisPtr);
+extern void ext_006A6D5C(void* arr, unsigned elemSize, int count, void* dtor);
+
+// @name Object::~Object_scalar
+// @class Object
+// @summary Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.
+// @field Object +0xF4 void* field_0xF4
+void sub_00401D20(void* thisPtr)
+{
+    char* base = reinterpret_cast<char*>(thisPtr);
+    ext_006A6D5C(base + 0xF4, 8, 7, reinterpret_cast<void*>(0x00401CC0));
+    ext_00401A70(thisPtr);
+}
+} // namespace lift_00401D20
