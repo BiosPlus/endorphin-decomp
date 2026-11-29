@@ -6023,3 +6023,35 @@ void fn_0062FD30() {
     (void)owned;
 }
 } // namespace lift_0062FD30
+
+// [0x00628F60] sub_00628F60 (114 bytes)
+namespace lift_00628F60 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x00627850: sub_00627850 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_00627850();
+// MSVCP80 IAT slots: basic_string<char>(const char*) ctor and basic_string dtor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::insertStringUnique_00628F60
+// @class Unknown
+// @summary Builds a std::string from name, then inserts it into the sorted vector stored at +0x00 of self with the duplicate-throw flag set; the insert result is discarded.
+// @field Unknown +0x00 void* field_0x00
+void fn_00628F60(void* self, const char* name) {
+    using StrCtor = void (__thiscall*)(void* thisObj, const char* s);
+    using StrDtor = void (__thiscall*)(void* thisObj);
+
+    // Original: stores the result of sub_00627850() in a local slot, whose address is passed as a2.
+    void* slot = ext_00627850();
+
+    // std::string storage (MSVC x86 layout, 0x1C bytes); constructed/destroyed via the IAT slots.
+    alignas(8) unsigned char str[0x1C];
+    reinterpret_cast<StrCtor>(mem_00924FE4)(str, name);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, str, &slot, true);
+
+    reinterpret_cast<StrDtor>(mem_00924FF4)(str);
+}
+} // namespace lift_00628F60
