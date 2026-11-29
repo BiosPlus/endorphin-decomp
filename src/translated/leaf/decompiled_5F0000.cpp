@@ -3758,3 +3758,69 @@ void fn_005FFEB0(void* self, const char* a1) {
     (void)ext_00475960(vec, tmp, &slot, true);
 }
 } // namespace lift_005FFEB0
+
+// [0x005F10F0] sub_005F10F0 (335 bytes)
+namespace lift_005F10F0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x004CA3E0: Lifted_004CA3E0 (Gets the decorated type name of the type_info at mem_00A2FBBC, copies it to a std::string, passes it with self to ext_0066AC90, and returns self.)
+extern void* ext_004CA3E0(void* self);
+extern void* ext_005EF6D0(void* self);
+extern void* ext_005EF8E0(void* self, void* arg);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* info);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+extern int mem_00924FE4;   // IAT slot: MSVCP80 std::string(const char*) ctor
+extern int mem_00924FD0;   // IAT slot: MSVCP80 std::operator+(string, string)
+extern int mem_00A2FBBC;   // type_info (source type)
+extern int mem_00A8F54C;   // type_info (target type)
+extern int mem_0092F9D4;   // .rdata string literal
+extern int mem_009D47A4;   // _ThrowInfo for the exception type
+
+using StrCtorFn   = void* (*)(void* self, const char* s);
+using StrConcatFn = void* (*)(void* sret, const void* lhs, const void* rhs);
+
+// @name castOrCreateOrThrow_005F10F0
+// @class Unknown
+// @summary Dynamic-casts arg to the target type; if arg is null, allocates and default-initializes a new object; if the cast fails, throws an exception whose message is the decorated type name plus a fixed suffix.
+
+void* fn_005F10F0(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x2f8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005EF6D0(obj);
+    }
+
+    void* typed = ext_006A6E9E(arg, 0, &mem_00A2FBBC, &mem_00A8F54C, 0);
+    if (typed != nullptr) {
+        void* obj = ext_006A5C62(0x2f8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005EF8E0(obj, typed);
+    }
+
+    // Cast failed: build "<decorated type name><literal>" and throw it.
+    alignas(16) unsigned char frame[0x80];
+    unsigned char* name_buf = frame + 0x08;   // std::string holding decorated type name
+    unsigned char* tmp      = frame + 0x28;   // std::string from literal
+    unsigned char* joined   = frame + 0x48;   // operator+ result
+    unsigned char* exc      = frame + 0x60;   // exception object
+
+    void* name = ext_004CA3E0(name_buf);
+
+    auto strCtor   = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto strConcat = *reinterpret_cast<StrConcatFn*>(&mem_00924FD0);
+
+    void* tmpStr    = strCtor(tmp, reinterpret_cast<const char*>(&mem_0092F9D4));
+    void* joinedStr = strConcat(joined, tmpStr, name);
+    ext_00403560(exc, joinedStr);
+    ext_006A6DD2(exc, &mem_009D47A4);   // _CxxThrowException: does not return
+    return nullptr;
+}
+} // namespace lift_005F10F0
