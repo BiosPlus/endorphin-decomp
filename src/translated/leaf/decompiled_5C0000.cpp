@@ -3244,3 +3244,37 @@ void fn_005CD5D0(void* self, const char* name) {
     (void)ext_00475960(*static_cast<void**>(self), &frame.helperResult, &frame.savedThis, true);
 }
 } // namespace lift_005CD5D0
+
+// [0x005CD650] sub_005CD650 (114 bytes)
+namespace lift_005CD650 {
+// Known callee 0x005C7160: sub_005C7160 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005C7160();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// .idata IAT slots: MSVCP80 std::string(const char*) ctor and std::string dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueName_005CD650
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it into the sorted vector pointed to by self+0; throws if already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_005CD650(void* self, const char* name) {
+    typedef void(__thiscall* StringCtorFn)(void* thisPtr, const char* s);
+    typedef void(__thiscall* StringDtorFn)(void* thisPtr);
+
+    // self+0 holds the pointer to the sorted vector.
+    void* sortedVector = lift_field<void*>(self, 0x00);
+
+    // Tag value returned by the sub_005C7160 callee; its address is passed as a2.
+    void* tag = ext_005C7160();
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char str[0x1C];
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924FE4, 0)))(str, name);
+
+    ext_00475960(sortedVector, str, &tag, true);
+
+    reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924FF4, 0)))(str);
+}
+} // namespace lift_005CD650
