@@ -5227,3 +5227,46 @@ void fn_00502CE0(void* self, const char* name) {
     string_dtor(str);
 }
 } // namespace lift_00502CE0
+
+// [0x0050F870] sub_0050F870 (140 bytes)
+namespace lift_0050F870 {
+// cdecl: builds a std::string in `out` from a .rdata literal.
+extern void ext_00662610(void* out, const char* text);
+// thiscall (1 stack arg, callee-cleaned): returns a string& for this+0x18 keyed on tmp.
+extern void* ext_00474F00(void* self, void* tmp);
+// thiscall (1 stack arg, callee-cleaned): returns the string at this+0x8 keyed on tmp.
+extern void* ext_00476360(void* self, void* tmp);
+// IAT slots: MSVCP80 basic_string::operator=(const char*) and basic_string::~basic_string().
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+// .rdata literal passed to ext_00662610.
+extern const char mem_00A41D84[];
+
+// @name sub_0050F870
+// @summary Builds a temporary std::string from a literal, optionally assigns arg into this+0x18, then stores ext_00476360(this+0x8, tmp) into *out, destroys tmp and returns out.
+// @field UnknownClass +0x08 uint8_t field_0x08
+// @field UnknownClass +0x18 uint8_t field_0x18
+void* __thiscall fn_0050F870(void* self, void* out, const char* arg) {
+    // Temporary std::string (MSVC 8 layout, 0x1c-byte local buffer in the original frame).
+    alignas(8) unsigned char tmp[0x1c] = {};
+    ext_00662610(tmp, reinterpret_cast<const char*>(&mem_00A41D84));
+
+    if (arg != nullptr) {
+        // ecx = sub_00474F00(this + 0x18, &tmp); then string::operator=(arg) on the result.
+        void* target = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, tmp);
+        using AssignFn = void* (*)(void* self_str, const char* s);
+        auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+        assign(target, arg);
+    }
+
+    void* result = ext_00476360(static_cast<uint8_t*>(self) + 0x8, tmp);
+    *static_cast<void**>(out) = result;
+
+    // ~basic_string() on the temporary.
+    using DtorFn = void (*)(void* self_str);
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+
+    return out;
+}
+} // namespace lift_0050F870
