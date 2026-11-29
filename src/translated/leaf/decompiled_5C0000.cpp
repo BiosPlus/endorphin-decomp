@@ -3014,3 +3014,31 @@ void fn_005CE010() {
     (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(strC);
 }
 } // namespace lift_005CE010
+
+// [0x005CD3D0] sub_005CD3D0 (114 bytes)
+namespace lift_005CD3D0 {
+// sub_005C6F80: auto-lifted identical-shape clone of initStaticObjectOnce_004CAE30; returns a static object pointer.
+extern void* ext_005C6F80();
+// Vector::InsertUniqueOrThrow_00475960: thiscall(ecx=vec, a1=item, a2=out-ptr-slot, a3=throwOnDup) -> bool
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 std::string ctor/dtor IAT slots
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueName_005CD3D0
+// @class Unknown
+// @summary Builds a std::string from name, inserts it into the sorted vector at this+0 (throws on duplicate), then destroys the temp.
+// @field Unknown +0x00 void* vectorPtr
+void fn_005CD3D0(void* self, const char* name) {
+    using str_ctor_fn = void (__thiscall*)(void*, const char*);
+    using str_dtor_fn = void (__thiscall*)(void*);
+
+    alignas(8) uint8_t str_buf[0x1C];   // MSVC 2005 std::string, 28 bytes
+    void* static_obj = ext_005C6F80();
+
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_buf, name);
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, str_buf, &static_obj, true);
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
+}
+} // namespace lift_005CD3D0
