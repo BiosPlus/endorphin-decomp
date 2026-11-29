@@ -2429,3 +2429,35 @@ void fn_005DE200(void* self, const char* text) {
     strDtor(static_cast<void*>(tmp));
 }
 } // namespace lift_005DE200
+
+// [0x005DDFF0] sub_005DDFF0 (165 bytes)
+namespace lift_005DDFF0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45AAC;
+extern int mem_00B45AA8;
+// MSVCP80 basic_string ctor/dtor IAT slots used by the original; replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVector_005DDFF0
+// @class Unknown
+// @summary Lazily constructs the function-local static object at 0x00B45AA8 once, then inserts a std::string built from name into the sorted vector owned by this.
+// @field Unknown +0x00 void* sortedVector
+void fn_005DDFF0(void* self, const char* name) {
+    // One-time construction of the static object (guard bit 0 of mem_00B45AAC).
+    if ((mem_00B45AAC & 1) == 0) {
+        mem_00B45AAC |= 1;
+        ext_0067A670(&mem_00B45AA8);
+        mem_00B45AA8 = 0x00966254; // vtable pointer written into the static object
+    }
+
+    (void)&mem_00924FE4; // string ctor import (metadata-only; see std::string below)
+    (void)&mem_00924FF4; // string dtor import (metadata-only)
+    std::string tmp(name);
+    void* staticRef = &mem_00B45AA8;
+    ext_00475960(*static_cast<void**>(self), &tmp, &staticRef, true);
+}
+} // namespace lift_005DDFF0
