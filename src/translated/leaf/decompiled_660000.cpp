@@ -6602,3 +6602,41 @@ void* fn_006647A0(void* out, double value) {
     return out;
 }
 } // namespace lift_006647A0
+
+// [0x00667E10] sub_00667E10 (133 bytes)
+namespace lift_00667E10 {
+// Known callee 0x00667140: sub_00667140 (Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).)
+extern void* ext_00667140();
+// Known callee 0x00667D40: Unknown::copyTree_00667D40 (Copies an RB-tree from src into self, updating size and leftmost/rightmost sentinel pointers)
+extern void ext_00667D40(void* self, void* src);
+// Known callee 0x00667DD0: sub_00667DD0 (Auto-lifted identical-shape clone of 0x00493970 (ResetPtrFieldsAfterDispatch).)
+extern void ext_00667DD0(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+// SEH scope table for the unwind funclet (boilerplate frame setup; not used by portable code).
+extern int mem_008B3040;
+
+// @name Unknown::Unknown(const Unknown& src) (tree copy constructor)
+// @class Unknown
+// @summary Allocates a sentinel node, copies the RB-tree from src into self, and on exception runs cleanup then rethrows.
+// @field Unknown +0x04 void* sentinel
+// @field Unknown +0x08 uint32_t size
+void* fn_00667E10(void* self, void* src) {
+    (void)&mem_008B3040;
+    try {
+        void* node = ext_00667140();
+        lift_field<void*>(self, 0x04) = node;
+        lift_field<uint8_t>(node, 0xC1) = 1;
+        node = lift_field<void*>(self, 0x04);
+        lift_field<void*>(node, 0x04) = node;
+        lift_field<void*>(node, 0x00) = node;
+        lift_field<void*>(node, 0x08) = node;
+        lift_field<uint32_t>(self, 0x08) = 0;
+        ext_00667D40(self, src);
+    } catch (...) {
+        ext_00667DD0(self);
+        throw;
+    }
+    return self;
+}
+} // namespace lift_00667E10
