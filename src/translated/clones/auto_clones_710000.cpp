@@ -2186,3 +2186,65 @@ void fn_007106C0(void* self) {
     copy_qword_from_src(mem_00B5F160, mem_00B5F164, src);
 }
 } // namespace lift_007106C0
+
+// [0x00710D30]
+namespace lift_00710D30 {
+// @name sub_00710D30 (copy 8-byte constant into 16-slot global table)
+// @summary Reads the 8-byte value pointed to by mem_00925284 and stores it into 16 consecutive 8-byte slots starting at mem_00B5F298.
+
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B5F298;
+extern uint32_t mem_00B5F29C;
+extern uint32_t mem_00B5F2A0;
+extern uint32_t mem_00B5F2A4;
+extern uint32_t mem_00B5F2A8;
+extern uint32_t mem_00B5F2AC;
+extern uint32_t mem_00B5F2B0;
+extern uint32_t mem_00B5F2B4;
+extern uint32_t mem_00B5F2B8;
+extern uint32_t mem_00B5F2BC;
+extern uint32_t mem_00B5F2C0;
+extern uint32_t mem_00B5F2C4;
+extern uint32_t mem_00B5F2C8;
+extern uint32_t mem_00B5F2CC;
+extern uint32_t mem_00B5F2D0;
+extern uint32_t mem_00B5F2D4;
+extern uint32_t mem_00B5F2D8;
+extern uint32_t mem_00B5F2DC;
+extern uint32_t mem_00B5F2E0;
+extern uint32_t mem_00B5F2E4;
+extern uint32_t mem_00B5F2E8;
+extern uint32_t mem_00B5F2EC;
+extern uint32_t mem_00B5F2F0;
+extern uint32_t mem_00B5F2F4;
+extern uint32_t mem_00B5F2F8;
+extern uint32_t mem_00B5F2FC;
+extern uint32_t mem_00B5F300;
+extern uint32_t mem_00B5F304;
+extern uint32_t mem_00B5F308;
+extern uint32_t mem_00B5F30C;
+extern uint32_t mem_00B5F310;
+extern uint32_t mem_00B5F314;
+
+void sub_00710D30(void) {
+    // Source: the 8-byte value at the address stored in mem_00925284.
+    const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+
+    mem_00B5F298 = src[0]; mem_00B5F29C = src[1];
+    mem_00B5F2A0 = src[0]; mem_00B5F2A4 = src[1];
+    mem_00B5F2A8 = src[0]; mem_00B5F2AC = src[1];
+    mem_00B5F2B0 = src[0]; mem_00B5F2B4 = src[1];
+    mem_00B5F2B8 = src[0]; mem_00B5F2BC = src[1];
+    mem_00B5F2C0 = src[0]; mem_00B5F2C4 = src[1];
+    mem_00B5F2C8 = src[0]; mem_00B5F2CC = src[1];
+    mem_00B5F2D0 = src[0]; mem_00B5F2D4 = src[1];
+    mem_00B5F2D8 = src[0]; mem_00B5F2DC = src[1];
+    mem_00B5F2E0 = src[0]; mem_00B5F2E4 = src[1];
+    mem_00B5F2E8 = src[0]; mem_00B5F2EC = src[1];
+    mem_00B5F2F0 = src[0]; mem_00B5F2F4 = src[1];
+    mem_00B5F2F8 = src[0]; mem_00B5F2FC = src[1];
+    mem_00B5F300 = src[0]; mem_00B5F304 = src[1];
+    mem_00B5F308 = src[0]; mem_00B5F30C = src[1];
+    mem_00B5F310 = src[0]; mem_00B5F314 = src[1];
+}
+} // namespace lift_00710D30
