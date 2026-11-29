@@ -5765,3 +5765,50 @@ float* __thiscall fn_00554EB0(void* self, float* out, float x, float y, float z)
     return out;
 }
 } // namespace lift_00554EB0
+
+// [0x005558E0] sub_005558E0 (159 bytes)
+namespace lift_005558E0 {
+// Known callee 0x0046FAD0: sub_0046FAD0 (destroys two std::string members at +0x1c and +0x00 of one element)
+extern void __thiscall ext_0046FAD0(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+// IAT slot (MSVCP80 std::string copy-constructor): thiscall(self, const std::string& src).
+extern uint32_t mem_00924FE0;
+
+namespace {
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+constexpr uintptr_t kElemSize = 0x38;
+constexpr uintptr_t kSecondStringOff = 0x1c;
+} // namespace
+
+// @name copyConstructStringPairRange_005558E0
+// @summary Copy-constructs elements of 0x38 bytes from [src, src_end) into dst (skipping construction when dst is null, but still advancing); on exception destroys already-built elements and rethrows. Returns the advanced destination cursor.
+// @field StringPair56 +0x00 std_string_28B string0
+// @field StringPair56 +0x1c std_string_28B string1
+uint8_t* fn_005558E0(uint8_t* src, uint8_t* src_end, uint8_t* dst) {
+    uint8_t* const dst_begin = dst;
+    uint8_t* cursor = dst;
+
+    try {
+        while (src != src_end) {
+            if (cursor != nullptr) {
+                reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(
+                    cursor, src);
+                reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(
+                    cursor + kSecondStringOff, src + kSecondStringOff);
+            }
+            cursor += kElemSize;
+            src += kElemSize;
+        }
+    } catch (...) {
+        // Unwind: destroy every element fully built so far, then rethrow the active exception.
+        for (uint8_t* p = dst_begin; p != cursor; p += kElemSize) {
+            ext_0046FAD0(p);
+        }
+        ext_006A6DD2(nullptr, nullptr);
+        throw;
+    }
+
+    return cursor;
+}
+} // namespace lift_005558E0
