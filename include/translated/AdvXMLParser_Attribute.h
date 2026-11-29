@@ -11,7 +11,7 @@
 namespace lifted_layout {
 struct AdvXMLParser_Attribute_Fields {
     // +0x4   std::string              name  (evidence: 0x00640F50)
-    // +0x28  void**                   field_0x28  (evidence: 0x0063EE20)
-    // +0x2C  void**                   field_0x2C  (evidence: 0x0063EE20)
+    // +0x28  void**                   field_0x28  (evidence: 0x0063ED40, 0x0063EE20)
+    // +0x2C  void**                   field_0x2C  (evidence: 0x0063ED40, 0x0063EE20)
 };
 } // namespace lifted_layout

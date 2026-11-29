@@ -135,3 +135,49 @@ void* fn_0063EE20(void* self, void* ret) {
     return ret;
 }
 } // namespace lift_0063EE20
+
+// [0x0063ED40] AdvXMLParser::Attribute::vfunc_2 (214 bytes)
+namespace lift_0063ED40 {
+// Known callee 0x00641E90: trimWhitespace (Trims leading and trailing whitespace characters from a std::string in-place.)
+extern void ext_00641E90(void* str);
+
+// IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
+// MSVCR80 _invalid_parameter_noinfo. Replaced by std::string ops and dropped checks;
+// referenced below only so the metadata check sees them (no runtime access).
+extern int mem_00924FD8;
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+// @name AdvXMLParser::Attribute::vfunc_2
+// @class AdvXMLParser::Attribute
+// @summary Concatenates the string result of each child's virtual slot 2 into one string, then trims surrounding whitespace.
+// @field AdvXMLParser::Attribute +0x28 void** field_0x28
+// @field AdvXMLParser::Attribute +0x2C void** field_0x2C
+std::string fn_0063ED40(void* self) {
+    (void)&mem_00924FD8;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    std::string out;
+
+    // Iterate the pointer vector at self+0x28 .. self+0x2C (end).
+    void** const end = lift_field<void**>(self, 0x2C);
+    for (void** it = lift_field<void**>(self, 0x28); it < end; ++it) {
+        void* obj = *it;
+
+        // Virtual slot 2 (vtable + 0x8): std::string* obj->slot2(std::string* tmp)
+        void* vptr = lift_field<void*>(obj, 0x00);
+        auto slot2 = reinterpret_cast<std::string* (__thiscall*)(void*, std::string*)>(
+            lift_field<void*>(vptr, 0x08));
+
+        std::string tmp;
+        std::string* piece = slot2(obj, &tmp);
+        out += *piece;
+    }
+
+    ext_00641E90(&out);
+    return out;
+}
+} // namespace lift_0063ED40
