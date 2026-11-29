@@ -2655,3 +2655,47 @@ void __thiscall fn_0056B360(void* self) {
     }
 }
 } // namespace lift_0056B360
+
+// [0x0056B2E0] sub_0056B2E0 (118 bytes)
+namespace lift_0056B2E0 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// Known callee 0x0056B040: sub_0056B040 (Auto-lifted identical-shape clone of 0x004A6A10 (OwnedPointerRange::destroyAndReset).)
+extern void ext_0056B040(void* self);
+// Known callee 0x0056AF60: sub_0056AF60 (Auto-lifted identical-shape clone of 0x004A6A10 (OwnedPointerRange::destroyAndReset).)
+extern void ext_0056AF60(void* self);
+// Known callee 0x0056B360: Unknown::resetState (Resets float/integer fields, clears two std::strings, truncates a vector/string range, and clears a flag byte.)
+extern void ext_0056B360(void* self);
+// MSVCP80 IAT slot [0x924FF4] = basic_string<char>::~basic_string
+extern void* mem_00924FF4;
+extern int mem_00924FE8;
+
+// @name cleanupMembers_0056B2E0
+// @class <unknown>
+// @summary Tears down the vector<string> at +0x74, the std::string members at +0x58 and +0x3C, then runs ext_0056B040 on +0x14 and ext_0056AF60 on +0x04.
+// @field <unknown> +0x04 void* field_0x04
+// @field <unknown> +0x14 void* field_0x14
+// @field <unknown> +0x3C std::string field_0x3C
+// @field <unknown> +0x58 std::string field_0x58
+// @field <unknown> +0x74 std::vector<std::string> field_0x74
+void fn_0056B2E0(void* self) {
+    using DtorFn = void (*)(void*);
+    // Metadata-only references: 0x924FE8 (.rdata constant) and 0x56B360 (resetState) are not accessed on this path.
+    (void)&mem_00924FE8;
+    (void)&ext_0056B360;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Vector of strings at +0x74: destroy elements, free buffer, null pointers.
+    ext_004026E0(base + 0x74);
+
+    // std::string at +0x58: destructor via IAT slot.
+    reinterpret_cast<DtorFn>(mem_00924FF4)(base + 0x58);
+
+    // std::string at +0x3C: destructor via IAT slot.
+    reinterpret_cast<DtorFn>(mem_00924FF4)(base + 0x3C);
+
+    // Sub-objects at +0x14 and +0x04.
+    ext_0056B040(base + 0x14);
+    ext_0056AF60(base + 0x04);
+}
+} // namespace lift_0056B2E0
