@@ -5162,3 +5162,28 @@ void* fn_006798D0() {
     return reinterpret_cast<void*>(kContainer);
 }
 } // namespace lift_006798D0
+
+// [0x00679930] sub_00679930 (92 bytes)
+namespace lift_00679930 {
+// Known callee 0x00679770: initDualTreeContainer (thiscall; self in ecx, byte flag pushed)
+extern void* ext_00679770(void* self, uint8_t flag);
+// Callee 0x006A6C87 (cdecl): registers a teardown entry (see lifted/NMData/Marker.cpp).
+extern void ext_006A6C87(void* arg);
+// Init guard word at 0x00B59EE0 (bit 0 = initialized).
+extern uint32_t mem_00B59EE0;
+// Static container object at 0x00B59EBC (size not known here; only its address is used).
+extern uint8_t mem_00B59EBC[];
+
+// @name initDualTreeContainerOnce
+// @summary One-time initializer for the static dual-tree container at 0x00B59EBC, guarded by bit 0 of 0x00B59EE0; returns the container address.
+void* fn_00679930() {
+    // The MSVC SEH frame push/pop (fs:[0]) in the original only supports unwinding
+    // during initialization; it is not reproduced here.
+    if ((mem_00B59EE0 & 1u) == 0) {
+        mem_00B59EE0 |= 1u;
+        ext_00679770(static_cast<void*>(mem_00B59EBC), 0);
+        ext_006A6C87(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00921A30u)));
+    }
+    return static_cast<void*>(mem_00B59EBC);
+}
+} // namespace lift_00679930
