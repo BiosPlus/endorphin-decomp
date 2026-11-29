@@ -4033,3 +4033,90 @@ void fn_005AC930(void* self) {
     store(it, 0x04, p);
 }
 } // namespace lift_005AC930
+
+// [0x005A09D0] sub_005A09D0 (228 bytes)
+namespace lift_005A09D0 {
+// Known callee 0x006404E0: sub_006404E0 (thiscall-style: ecx = first arg, one stack arg, callee cleans).
+extern uint32_t ext_006404E0(uint32_t self, uint32_t arg);
+// Known callee 0x00673C20: sub_00673C20 (advanceCursorSkipFlagged). Takes the address of a cursor (container, node) pair.
+extern void ext_00673C20(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern void* mem_00925134;
+
+// Iterator pair advanced in place by ext_00673C20 (mirrors the stack slots [esp+0x14]/[esp+0x18]).
+struct LiftCursor {
+    uint32_t cont; // container (must equal the original argument)
+    uint32_t node; // current circular-list node
+};
+
+// Guest addresses are carried as uint32_t; bridge to host pointers.
+static inline void* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Invokes the CRT invalid-parameter handler through its IAT slot (does not return).
+static inline void invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name Unknown::DispatchToCircularNodesSlot58_005A09D0
+// @class Unknown
+// @summary Returns a2 (or sub_006404E0(a2, a3) when a3 is non-zero) if self+0x08 is non-zero, else returns 0x00B53B30; then walks the circular list at self+0x04, invoking vtable slot 22 (+0x58) on each node's object at +0x28 with the transformed value, releasing a5 via its vtable slot 0 when non-null, and advancing the cursor via ext_00673C20.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field CircularNode +0x00 uint32_t field_0x00
+// @field CircularNode +0x28 uint32_t field_0x28
+uint32_t fn_005A09D0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    if (lift_field<uint32_t>(lift_ptr(self), 0x08) == 0) {
+        return 0x00B53B30u;
+    }
+
+    uint32_t base = arg2;
+    if (arg3 != 0) {
+        base = ext_006404E0(arg2, arg3);
+    }
+
+    const uint32_t head = lift_field<uint32_t>(lift_ptr(self), 0x04);
+    const uint32_t first = lift_field<uint32_t>(lift_ptr(head), 0x00);
+
+    LiftCursor cursor{self, first};
+
+    for (;;) {
+        // Debug-checked iterator validity: container must be non-null and unchanged.
+        if (cursor.cont == 0 || cursor.cont != self) {
+            invalid_parameter();
+        }
+
+        if (cursor.node == head) {
+            break;
+        }
+
+        if (cursor.node == lift_field<uint32_t>(lift_ptr(cursor.cont), 0x04)) {
+            invalid_parameter();
+        }
+
+        // Object owned by the node; its vtable slot 22 (+0x58) receives the transformed value.
+        const uint32_t obj = lift_field<uint32_t>(lift_ptr(cursor.node), 0x28);
+        uint32_t value = base;
+        if (arg4 != 0) {
+            value = ext_006404E0(base, arg4);
+        }
+
+        using SlotFn = void (*)(uint32_t self, uint32_t arg);
+        const uint32_t vtbl = lift_field<uint32_t>(lift_ptr(obj), 0x00);
+        const uint32_t slot = lift_field<uint32_t>(lift_ptr(vtbl), 0x58);
+        reinterpret_cast<SlotFn>(static_cast<uintptr_t>(slot))(obj, value);
+
+        if (arg5 != 0) {
+            using ReleaseFn = void (*)(uint32_t self);
+            const uint32_t release_vtbl = lift_field<uint32_t>(lift_ptr(arg5), 0x00);
+            const uint32_t release_slot = lift_field<uint32_t>(lift_ptr(release_vtbl), 0x00);
+            reinterpret_cast<ReleaseFn>(static_cast<uintptr_t>(release_slot))(arg5);
+        }
+
+        ext_00673C20(&cursor);
+    }
+
+    return base;
+}
+} // namespace lift_005A09D0
