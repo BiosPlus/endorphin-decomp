@@ -47,6 +47,8 @@ __thiscall void* fn_0063E240(void* self, DWORD arg1, DWORD arg2) {
 } // namespace lift_004F27E0
 } // namespace lift_0063E240
 #include <stdexcept>
+#include <cmath>
+#include <cstdlib>
 
 // [0x0063F600] sub_0063F600 (32 bytes)
 namespace lift_0063F600 {
@@ -2348,3 +2350,519 @@ unique_insert:
     }
 }
 } // namespace lift_0063FAB0
+
+// [0x00630100] sub_00630100 (140 bytes)
+namespace lift_00630100 {
+// @name sub_00630100
+// @summary Auto-lifted identical-shape clone of 0x004C4070 (LiteralKeyedLookup).
+namespace lift_004C4070 {
+void* __thiscall ext_00474F00(void* self, void* scratch, uint32_t arg2);
+uint32_t __thiscall ext_00476360(void* self, void* scratch);
+void ext_00662610(void* scratch, const char* literal);
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+extern const char mem_00A98D08[];
+
+// @name LiteralKeyedLookup
+// @class UnknownClass
+// @summary Builds a scratch string from a literal, forwards it with arg2 to ext_00474F00 (+0x18) when arg2 is nonzero, stores ext_00476360(+0x08, scratch) into *out, destroys the scratch string and returns out.
+// @field UnknownClass +0x08 uint8_t field_0x08
+// @field UnknownClass +0x18 uint8_t field_0x18
+uint32_t* __thiscall fn_00630100(uint8_t* self, uint32_t* out, uint32_t arg2) {
+    alignas(8) uint8_t scratch[0x1C] = {};
+    ext_00662610(scratch, mem_00A98D08);
+
+    if (arg2 != 0) {
+        void* result = ext_00474F00(self + 0x18, scratch, arg2);
+        using AssignFn = void (*)(void*);
+        reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4))(result);
+    }
+
+    *out = ext_00476360(self + 0x08, scratch);
+
+    using DtorFn = void (*)(void*);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(scratch);
+    return out;
+}
+} // namespace lift_004C4070
+} // namespace lift_00630100
+
+// [0x0063C400] sub_0063C400 (114 bytes)
+namespace lift_0063C400 {
+// @name sub_0063C400
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632A20(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C400(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632A20(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C400
+
+// [0x0063C480] sub_0063C480 (114 bytes)
+namespace lift_0063C480 {
+// @name sub_0063C480
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632A80(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C480(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632A80(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C480
+
+// [0x0063C500] sub_0063C500 (114 bytes)
+namespace lift_0063C500 {
+// @name sub_0063C500
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632AE0(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C500(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632AE0(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C500
+
+// [0x0063C580] sub_0063C580 (114 bytes)
+namespace lift_0063C580 {
+// @name sub_0063C580
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632B40(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C580(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632B40(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C580
+
+// [0x0063C600] sub_0063C600 (114 bytes)
+namespace lift_0063C600 {
+// @name sub_0063C600
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632BA0(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C600(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632BA0(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C600
+
+// [0x0063C680] sub_0063C680 (114 bytes)
+namespace lift_0063C680 {
+// @name sub_0063C680
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632C00(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C680(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632C00(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C680
+
+// [0x0063C700] sub_0063C700 (114 bytes)
+namespace lift_0063C700 {
+// @name sub_0063C700
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632C60(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C700(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632C60(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C700
+
+// [0x0063C780] sub_0063C780 (114 bytes)
+namespace lift_0063C780 {
+// @name sub_0063C780
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00632CC0(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C780(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00632CC0(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063C780
+
+// [0x0063C800] sub_0063C800 (140 bytes)
+namespace lift_0063C800 {
+// @name sub_0063C800
+// @summary Auto-lifted identical-shape clone of 0x004C4070 (LiteralKeyedLookup).
+namespace lift_004C4070 {
+void* __thiscall ext_00474F00(void* self, void* scratch, uint32_t arg2);
+uint32_t __thiscall ext_00476360(void* self, void* scratch);
+void ext_00662610(void* scratch, const char* literal);
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+extern const char mem_00A9B014[];
+
+// @name LiteralKeyedLookup
+// @class UnknownClass
+// @summary Builds a scratch string from a literal, forwards it with arg2 to ext_00474F00 (+0x18) when arg2 is nonzero, stores ext_00476360(+0x08, scratch) into *out, destroys the scratch string and returns out.
+// @field UnknownClass +0x08 uint8_t field_0x08
+// @field UnknownClass +0x18 uint8_t field_0x18
+uint32_t* __thiscall fn_0063C800(uint8_t* self, uint32_t* out, uint32_t arg2) {
+    alignas(8) uint8_t scratch[0x1C] = {};
+    ext_00662610(scratch, mem_00A9B014);
+
+    if (arg2 != 0) {
+        void* result = ext_00474F00(self + 0x18, scratch, arg2);
+        using AssignFn = void (*)(void*);
+        reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4))(result);
+    }
+
+    *out = ext_00476360(self + 0x08, scratch);
+
+    using DtorFn = void (*)(void*);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(scratch);
+    return out;
+}
+} // namespace lift_004C4070
+} // namespace lift_0063C800
+
+// [0x0063CCE0] sub_0063CCE0 (114 bytes)
+namespace lift_0063CCE0 {
+// @name sub_0063CCE0
+// @summary Auto-lifted identical-shape clone of 0x0059C640 (Unknown::insertCStringUniqueWithThrow_0059C640).
+namespace lift_0059C640 {
+// Known callee 0x00595A90: sub_00595A90 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_0063CC00(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_0059C640
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00595A90 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063CCE0(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00595A90 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_0063CC00(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0059C640
+} // namespace lift_0063CCE0
+
+// [0x0063CD60] sub_0063CD60 (140 bytes)
+namespace lift_0063CD60 {
+// @name sub_0063CD60
+// @summary Auto-lifted identical-shape clone of 0x004C4070 (LiteralKeyedLookup).
+namespace lift_004C4070 {
+void* __thiscall ext_00474F00(void* self, void* scratch, uint32_t arg2);
+uint32_t __thiscall ext_00476360(void* self, void* scratch);
+void ext_00662610(void* scratch, const char* literal);
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+extern const char mem_00A9B104[];
+
+// @name LiteralKeyedLookup
+// @class UnknownClass
+// @summary Builds a scratch string from a literal, forwards it with arg2 to ext_00474F00 (+0x18) when arg2 is nonzero, stores ext_00476360(+0x08, scratch) into *out, destroys the scratch string and returns out.
+// @field UnknownClass +0x08 uint8_t field_0x08
+// @field UnknownClass +0x18 uint8_t field_0x18
+uint32_t* __thiscall fn_0063CD60(uint8_t* self, uint32_t* out, uint32_t arg2) {
+    alignas(8) uint8_t scratch[0x1C] = {};
+    ext_00662610(scratch, mem_00A9B104);
+
+    if (arg2 != 0) {
+        void* result = ext_00474F00(self + 0x18, scratch, arg2);
+        using AssignFn = void (*)(void*);
+        reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4))(result);
+    }
+
+    *out = ext_00476360(self + 0x08, scratch);
+
+    using DtorFn = void (*)(void*);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(scratch);
+    return out;
+}
+} // namespace lift_004C4070
+} // namespace lift_0063CD60
+
+// [0x0063CDF0] sub_0063CDF0 (35 bytes)
+namespace lift_0063CDF0 {
+// @name sub_0063CDF0
+// @summary Auto-lifted identical-shape clone of 0x00527280 (tickFromSavedSelf_00527280).
+namespace lift_00527280 {
+extern void* ext_006798D0(void* a, const void* b);
+extern void* ext_0063CD60(void* self);
+extern void ext_0063CCE0(void* self, const void* arg);
+extern int mem_0097C9EC;
+
+// @name tickFromSavedSelf_00527280
+// @summary Saves the incoming this pointer on the stack, resolves a helper from it, and forwards the "tick" string constant to a method.
+void fn_0063CDF0(void* self) {
+    void* saved = self;                                   // push ecx
+    void* helper = ext_006798D0(&saved, nullptr);         // lea eax,[esp]; push 0; push eax; call
+    (void)ext_0063CD60(helper);                           // mov ecx,eax; call
+    ext_0063CCE0(&saved, &mem_0097C9EC);                  // push "tick"; lea ecx,[esp+4]; call
+}
+} // namespace lift_00527280
+} // namespace lift_0063CDF0

@@ -3981,3 +3981,107 @@ void __thiscall fn_007027F0(void* self, const double* v) {
     method(child, frame, 0, 0, 0);
 }
 } // namespace lift_007027F0
+
+// [0x007028A0] sub_007028A0 (176 bytes)
+namespace lift_007028A0 {
+// @name sub_007028A0
+// @summary Auto-lifted identical-shape clone of 0x007027F0 (Unknown::SubmitPointToNamedChild_007027F0).
+namespace lift_007027F0 {
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern int32_t __thiscall ext_006DC460(void* self);
+extern void* __thiscall ext_006C9680(void* self, float v);
+extern void* __thiscall ext_006C96A0(void* self, float v);
+extern void* __thiscall ext_006C96C0(void* self, float v);
+extern void* __thiscall ext_006CD330(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern uint32_t __thiscall ext_00708000(void* self, const char* name);
+extern char mem_00AA8D9C;
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::SubmitPointToNamedChild_007027F0
+// @class Unknown
+// @summary Feeds the three doubles of a point to ext_006C9620/40/60 on the GetValueIfCountPositive object, then calls a vtable method (slot +0x8C) on the child named by mem_00AA8D90 with the homogeneous point (x, y, z, 1.0).
+// @field Unknown +0x268 void* field_0x268
+void __thiscall fn_007028A0(void* self, const double* v) {
+    void* obj = as_ptr(static_cast<uint32_t>(ext_006DC460(self)));
+
+    void* r = ext_006C9680(obj, static_cast<float>(v[0]));
+    ext_006CD330(r);
+    r = ext_006C96A0(obj, static_cast<float>(v[1]));
+    ext_006CD330(r);
+    r = ext_006C96C0(obj, static_cast<float>(v[2]));
+    ext_006CD330(r);
+
+    // Out-buffer passed to the vtable method. Byte 0..3 is never written by the
+    // original code; the homogeneous point doubles live at offsets 4, 12, 20, 28.
+    alignas(8) uint8_t frame[0x24];
+    lift_field<double>(frame, 4) = v[0];
+    lift_field<double>(frame, 12) = v[1];
+    lift_field<double>(frame, 20) = v[2];
+    lift_field<double>(frame, 28) = 1.0;
+
+    void* child = as_ptr(ext_00708000(lift_field<void*>(self, 0x268),
+                                      reinterpret_cast<const char*>(&mem_00AA8D9C)));
+
+    using ChildMethodFn = uint32_t(__thiscall*)(void* self, void* out, uint32_t a, uint32_t b, uint32_t c);
+    void* vtbl = lift_field<void*>(child, 0);
+    auto method = reinterpret_cast<ChildMethodFn>(lift_field<void*>(vtbl, 0x8c));
+    method(child, frame, 0, 0, 0);
+}
+} // namespace lift_007027F0
+} // namespace lift_007028A0
+
+// [0x00702950] sub_00702950 (176 bytes)
+namespace lift_00702950 {
+// @name sub_00702950
+// @summary Auto-lifted identical-shape clone of 0x007027F0 (Unknown::SubmitPointToNamedChild_007027F0).
+namespace lift_007027F0 {
+// Known callee 0x006DC460: Unknown::GetValueIfCountPositive (Returns *(this->field_0xC8) when this->field_0xB8 > 0, otherwise 0.)
+extern int32_t __thiscall ext_006DC460(void* self);
+extern void* __thiscall ext_006C96E0(void* self, float v);
+extern void* __thiscall ext_006C9700(void* self, float v);
+extern void* __thiscall ext_006C9720(void* self, float v);
+extern void* __thiscall ext_006CD330(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern uint32_t __thiscall ext_00708000(void* self, const char* name);
+extern char mem_00AA8DA8;
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::SubmitPointToNamedChild_007027F0
+// @class Unknown
+// @summary Feeds the three doubles of a point to ext_006C9620/40/60 on the GetValueIfCountPositive object, then calls a vtable method (slot +0x8C) on the child named by mem_00AA8D90 with the homogeneous point (x, y, z, 1.0).
+// @field Unknown +0x268 void* field_0x268
+void __thiscall fn_00702950(void* self, const double* v) {
+    void* obj = as_ptr(static_cast<uint32_t>(ext_006DC460(self)));
+
+    void* r = ext_006C96E0(obj, static_cast<float>(v[0]));
+    ext_006CD330(r);
+    r = ext_006C9700(obj, static_cast<float>(v[1]));
+    ext_006CD330(r);
+    r = ext_006C9720(obj, static_cast<float>(v[2]));
+    ext_006CD330(r);
+
+    // Out-buffer passed to the vtable method. Byte 0..3 is never written by the
+    // original code; the homogeneous point doubles live at offsets 4, 12, 20, 28.
+    alignas(8) uint8_t frame[0x24];
+    lift_field<double>(frame, 4) = v[0];
+    lift_field<double>(frame, 12) = v[1];
+    lift_field<double>(frame, 20) = v[2];
+    lift_field<double>(frame, 28) = 1.0;
+
+    void* child = as_ptr(ext_00708000(lift_field<void*>(self, 0x268),
+                                      reinterpret_cast<const char*>(&mem_00AA8DA8)));
+
+    using ChildMethodFn = uint32_t(__thiscall*)(void* self, void* out, uint32_t a, uint32_t b, uint32_t c);
+    void* vtbl = lift_field<void*>(child, 0);
+    auto method = reinterpret_cast<ChildMethodFn>(lift_field<void*>(vtbl, 0x8c));
+    method(child, frame, 0, 0, 0);
+}
+} // namespace lift_007027F0
+} // namespace lift_00702950
