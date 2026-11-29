@@ -2146,3 +2146,78 @@ void* fn_005B5AF0() {
     return &mem_00B435C8;
 }
 } // namespace lift_005B5AF0
+
+// [0x005BF060] sub_005BF060 (206 bytes)
+namespace lift_005BF060 {
+// Known callee 0x0041FF30: sub_0041FF30 (314B). thiscall(self, str, key_flag).
+extern void ext_0041FF30(void* self, void* msg_str, void* key_str);
+// Known callee 0x005A07A0: sub_005A07A0 (Auto-lifted identical-shape clone of 0x0059B2E0 (TreeMap::find).)
+extern void* ext_005A07A0(void* self, void* out_iter, const void* key);
+// Known callee 0x005AE1B0: sub_005AE1B0 (Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).)
+extern void* ext_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+// IAT slots / rdata constants used by the original.
+extern int mem_00925134;   // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern int mem_00A895A0;   // .data pointer value (message string address)
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor IAT slot
+extern int mem_00924FF4;   // MSVCP80 basic_string dtor IAT slot
+
+namespace {
+
+using StrCtor = void (*)(void* self, const char* s);
+using StrDtor = void (*)(void* self);
+using InvalidParamFn = void (*)();
+
+template <typename Fn>
+inline Fn iat(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot));
+}
+
+} // namespace
+
+// @name TreeMap::eraseEmptyKey
+// @class TreeMap
+// @summary Finds the empty-string key in a TreeMap; throws if the found index equals the map's stored value at +0x04, otherwise erases the found node.
+// @field TreeMap +0x04 uint32_t field_0x04
+void fn_005BF060(void* self) {
+    // Stack-local std::string key (zeroed) at frame slot E+0x84.
+    alignas(8) unsigned char key_str[32] = {};
+    // Out-iterator pair written by TreeMap::find at frame slot E+0x0c.
+    struct {
+        void* node;
+        uint32_t index;
+    } found = {};
+    // Scratch out-iterator for the erase call at frame slot E+0x14.
+    struct {
+        void* node;
+        uint32_t index;
+    } erase_out = {};
+
+    ext_005A07A0(self, &found, key_str);
+
+    void* node = found.node;
+    uint32_t self_index = lift_field<uint32_t>(self, 0x4);
+
+    // Original: if (node == nullptr || node != self) _invalid_parameter_noinfo();
+    if (node == nullptr || node != self) {
+        iat<InvalidParamFn>(mem_00925134)();
+    }
+
+    if (found.index == self_index) {
+        // Throw path: build message string, construct exception, throw.
+        alignas(8) unsigned char msg_str[32] = {};
+        iat<StrCtor>(mem_00924FE4)(msg_str,
+            reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A895A0)));
+        alignas(8) unsigned char exc_obj[16] = {};
+        key_str[0] = 1; // original marks the key string as live before the call
+        ext_0041FF30(exc_obj + 4, msg_str, key_str);
+        ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
+        return; // _CxxThrowException does not return
+    }
+
+    ext_005AE1B0(self, &erase_out, node, reinterpret_cast<void*>(static_cast<uintptr_t>(found.index)));
+
+    iat<StrDtor>(mem_00924FF4)(key_str);
+}
+} // namespace lift_005BF060
