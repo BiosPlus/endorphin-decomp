@@ -4198,3 +4198,16 @@ bool __thiscall fn_00582100(void* this_ptr, int32_t* key_ptr, void* val, uint8_t
     return false;
 }
 } // namespace lift_00582100
+
+// [0x00581710]
+namespace lift_00581710 {
+extern void ext_00581500(void* dst, DWORD count, const void* src);
+
+// @name constructRecordRange
+// @summary Constructs count 0x3C-byte records at dst from src and returns pointer past the last record.
+void* __stdcall fn_00581710(void* dst, DWORD count, const void* src)
+{
+    ext_00581500(dst, count, src);
+    return (char*)dst + count * 0x3C;
+}
+} // namespace lift_00581710
