@@ -6167,3 +6167,42 @@ extern void* __thiscall fn_00624730(void* self, const void* key, void* out) {
     return out;
 }
 } // namespace lift_00624730
+
+// [0x00629060] sub_00629060 (114 bytes)
+namespace lift_00629060 {
+// Known callee 0x00627910: sub_00627910 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+// Called thiscall with ECX = this (unchanged from entry); returns a void* stored in a local.
+extern void* __thiscall ext_00627910(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_00629060
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self (with the value from ext_00627910 passed as the second argument), throwing if it is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_00629060(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // Pointer result of ext_00627910 (ECX = this), kept in a local whose address is passed as a2.
+    void* slot = ext_00627910(self);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_00629060
