@@ -2387,3 +2387,45 @@ void fn_005DE2B0(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005DE2B0
+
+// [0x005DE200] sub_005DE200 (165 bytes)
+namespace lift_005DE200 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45AC4;
+extern int mem_00B45AC0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticStringIntoSortedVector_005DE200
+// @class Unknown
+// @summary Lazily builds a static std::string at 0xB45AC0 once, then inserts a std::string built from the argument into the sorted vector at self (throwing on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE200(void* self, const char* text) {
+    using StrCtorFn = void (*)(void* thisPtr, const char* s);
+    using StrDtorFn = void (*)(void* thisPtr);
+
+    // Function-local static guard (byte test of 0xB45AC4 bit 0).
+    if ((static_cast<uint32_t>(mem_00B45AC4) & 1u) == 0) {
+        mem_00B45AC4 = static_cast<int>(static_cast<uint32_t>(mem_00B45AC4) | 1u);
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B45AC0));
+        mem_00B45AC0 = 0x00966764;
+    }
+
+    // Temporary std::string built from the argument via the MSVCP80 import slot.
+    alignas(8) unsigned char tmp[32] = {};
+    auto strCtor = reinterpret_cast<StrCtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    strCtor(static_cast<void*>(tmp), text);
+
+    void* vec = *static_cast<void**>(self);   // self +0x00
+    ext_00475960(vec, static_cast<const void*>(tmp),
+                 reinterpret_cast<const void*>(&mem_00B45AC0), true);
+
+    auto strDtor = reinterpret_cast<StrDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    strDtor(static_cast<void*>(tmp));
+}
+} // namespace lift_005DE200
