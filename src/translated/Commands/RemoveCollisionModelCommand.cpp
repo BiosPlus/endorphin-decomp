@@ -28,3 +28,52 @@ void* __thiscall fn_005AC750(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_005AC750
+
+// [0x005ACC90] Commands::RemoveCollisionModelCommand::vfunc_1 (81 bytes)
+namespace lift_005ACC90 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
+extern void ext_00468F70(void* self, uint32_t arg);
+// Known callee 0x00528B60: sub_00528B60 (36B)
+extern void ext_00528B60(void* self);
+// Known callee 0x005BF4A0: sub_005BF4A0 (Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).)
+extern void ext_005BF4A0(void* self, void* obj);
+
+// @name Commands::RemoveCollisionModelCommand::vfunc_1
+// @class Commands::RemoveCollisionModelCommand
+// @summary Replaces the stored target object at +0x18 with the one at +0x10, then notifies the owner and removes the object at +0x10 from the owner at +0x14.
+// @field Commands::RemoveCollisionModelCommand +0x00 void** vptr
+// @field Commands::RemoveCollisionModelCommand +0x10 void* object
+// @field Commands::RemoveCollisionModelCommand +0x14 void* owner
+// @field Commands::RemoveCollisionModelCommand +0x18 void* previousObject
+void fn_005ACC90(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (*reinterpret_cast<void**>(base + 0x14) == nullptr) {
+        return;
+    }
+    void* obj = *reinterpret_cast<void**>(base + 0x10);
+    if (obj == nullptr) {
+        return;
+    }
+
+    int32_t g = ext_00468180();
+    ext_00468F70(reinterpret_cast<void*>(static_cast<intptr_t>(g)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+
+    void* edi = *reinterpret_cast<void**>(base + 0x10);
+    void* old = *reinterpret_cast<void**>(base + 0x18);
+    if (edi != old && old != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(old);
+        auto dtor = reinterpret_cast<void (*)(void*, int)>(vtbl[0]);
+        dtor(old, 1);
+    }
+    *reinterpret_cast<void**>(base + 0x18) = edi;
+
+    ext_00528B60(static_cast<uint8_t*>(obj) + 0x0c);
+
+    void* obj2 = *reinterpret_cast<void**>(base + 0x10);
+    void* ownerPtr = *reinterpret_cast<void**>(base + 0x14);
+    ext_005BF4A0(ownerPtr, obj2);
+}
+} // namespace lift_005ACC90

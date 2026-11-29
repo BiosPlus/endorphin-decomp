@@ -10,6 +10,9 @@
 // Recovered field layout for Commands::RemoveCollisionModelCommand:
 namespace lifted_layout {
 struct Commands_RemoveCollisionModelCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x005AC750)
+    // +0x0   void**                   vptr  (evidence: 0x005AC750, 0x005ACC90)
+    // +0x10  void*                    object  (evidence: 0x005ACC90)
+    // +0x14  void*                    owner  (evidence: 0x005ACC90)
+    // +0x18  void*                    previousObject  (evidence: 0x005ACC90)
 };
 } // namespace lifted_layout
