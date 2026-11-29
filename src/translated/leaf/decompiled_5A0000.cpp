@@ -3732,3 +3732,23 @@ void* fn_005AD060(void) {
     return &mem_00B428A4;
 }
 } // namespace lift_005AD060
+
+// [0x005A2CB0] sub_005A2CB0 (51 bytes)
+namespace lift_005A2CB0 {
+// @name sub_005A2CB0
+// @summary Auto-lifted identical-shape clone of 0x00599BD0 (thunkCopyTreeRangeStringValues_00599BD0).
+namespace lift_00599BD0 {
+// Known callee 0x00596B80: copyTreeRangeStringValues (Walks a red-black-tree range [iter, endNode), copy-constructing each node's std::string value (node+0x0c) into consecutive 0x1c-byte slots starting at out, advancing the iterator; returns the one-past-last output slot. On exception, destroys the slots already constructed and rethrows.)
+// Call site in 0x00599BD0 pushes 8 cdecl dwords (caller cleans up 36 bytes).
+extern void ext_005A03C0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             uint32_t a5, uint32_t self, uint32_t a5Again,
+                             uint32_t flagWord);
+
+// @name thunkCopyTreeRangeStringValues_00599BD0
+// @summary Thiscall-style forwarder: re-pushes 5 stack args plus self and a low-byte-cleared self word into ext_00596B80, then returns (ret 0x14).
+void fn_005A2CB0(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    // Argument order matches the asm: a1..a5, self, a5 (again), (self & ~0xFF).
+    ext_005A03C0(a1, a2, a3, a4, a5, self, a5, self & 0xFFFFFF00u);
+}
+} // namespace lift_00599BD0
+} // namespace lift_005A2CB0

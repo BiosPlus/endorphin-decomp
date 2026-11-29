@@ -1956,3 +1956,58 @@ void fn_0085FA70() {
     (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(block);
 }
 } // namespace lift_0085FA70
+
+// [0x0085FCE0] sub_0085FCE0 (208 bytes)
+namespace lift_0085FCE0 {
+// @name sub_0085FCE0
+// @summary Auto-lifted identical-shape clone of 0x0085FA70 (AllocScratchAndPoll_0085FA70).
+namespace lift_0085FA70 {
+// Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
+extern void* ext_0085D560(uint32_t size);
+extern int mem_00AB9880;
+extern int mem_00924248;
+extern int mem_00BC5C20;
+extern int mem_00BC70BC;
+extern int mem_00BC70F4;
+extern int mem_00924210;
+
+using SleepFn     = void(__stdcall*)(DWORD dwMilliseconds);
+using LocalFreeFn = void*(__stdcall*)(void* hMem);
+using PollFn      = int32_t(__stdcall*)(int32_t ctx, uint32_t* countPtr, uint32_t arg3, uint32_t arg4, uint32_t* outPtr);
+using SubmitFn    = int32_t(__stdcall*)(int32_t ctx, void* block, uint32_t arg3, uint32_t arg4, uint32_t* outPtr, uint32_t* sizePtr);
+
+// @name AllocScratchAndPoll_0085FA70
+// @summary If enabled, allocates a 2000-byte LocalAlloc block (retrying once after Sleep(5)), polls and submits it up to 100 times through IAT/global slots, then frees the block.
+void fn_0085FCE0() {
+    if (mem_00AB9880 == 0) {
+        return;
+    }
+
+    void* block = ext_0085D560(0x7d0);
+    if (block == nullptr) {
+        (*reinterpret_cast<SleepFn*>(&mem_00924248))(5);
+        block = ext_0085D560(0x7d0);
+        if (block == nullptr) {
+            return;
+        }
+    }
+
+    uint32_t iterations = 100;
+    do {
+        --iterations;
+        uint32_t count = 1;
+        uint32_t outA = 0;
+        int32_t ctx = mem_00BC5C20;
+        if ((*reinterpret_cast<PollFn*>(&mem_00BC70BC))(ctx, &count, 0, 0, &outA) == 0) {
+            break;
+        }
+        uint32_t size = 0x10;
+        uint32_t outQ = 0;
+        ctx = mem_00BC5C20;
+        (*reinterpret_cast<SubmitFn*>(&mem_00BC70F4))(ctx, block, 0x5fa, 0, &outQ, &size);
+    } while (iterations != 0);
+
+    (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(block);
+}
+} // namespace lift_0085FA70
+} // namespace lift_0085FCE0
