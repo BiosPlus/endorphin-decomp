@@ -111,3 +111,71 @@ void fn_0044C3A0(void* self, void* arg) {
     target(static_cast<uint8_t*>(self) - 0x5C);
 }
 } // namespace lift_0044C3A0
+
+// [0x0044BE60] RenderView::vfunc_27 (158 bytes)
+namespace lift_0044BE60 {
+// Known callee 0x006A672A: thunk_MFC80_ord_5174 (IAT jump thunk forwarding to MFC80!ord_5174.)
+extern uint32_t ext_006A672A(void* self);
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+extern uint32_t ext_006A5EDE();
+// Known callee 0x006A6724: thunk_MFC80_ord_1160 (IAT jump thunk forwarding to MFC80!ord_1160.)
+extern uint32_t ext_006A6724(void* wndclass);
+// Known callee 0x006A631C: thunk_MFC80_ord_1192 (IAT jump thunk forwarding to MFC80!ord_1192.)
+extern void ext_006A631C();
+extern int mem_00934DA0;
+extern int mem_009256C4;
+
+// @name RenderView::vfunc_27
+// @class RenderView
+// @summary Sets window-class flags on the view, then registers "NMGL_WINDOW_CLASS" (via GetClassInfoA/RegisterClass) if not already present; returns 1 on success, 0 if the MFC init hook fails.
+// @field RenderView +0x20 uint32_t field_0x20
+// @field RenderView +0x28 uint32_t field_0x28
+// @field RenderView +0x2c uint32_t field_0x2c
+int __stdcall fn_0044BE60(void* self) {
+    // Set bit 0x200 on the view's flags word at +0x2c.
+    lift_field<uint32_t>(self, 0x2c) |= 0x200u;
+
+    // Rewrite +0x20: clear bit 0x00800000, set bits 0x06000000.
+    uint32_t flags = lift_field<uint32_t>(self, 0x20);
+    flags = (flags & 0xff7fffffu) | 0x06000000u;
+    lift_field<uint32_t>(self, 0x20) = flags;
+
+    if (ext_006A672A(self) == 0) {
+        return 0;
+    }
+
+    // Instance handle from the object returned by ext_006A5EDE (+0x08).
+    void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A5EDE()));
+    uintptr_t hinst = lift_field<uint32_t>(owner, 0x08);
+
+    using GetClassInfoAFn = int(__stdcall*)(void*, const char*, void*);
+    auto GetClassInfoA = reinterpret_cast<GetClassInfoAFn>(static_cast<uintptr_t>(mem_009256C4));
+
+    const char* className = reinterpret_cast<const char*>(&mem_00934DA0);
+
+    // WNDCLASSA local (40 bytes).
+    alignas(4) uint8_t wc[0x28] = {};
+
+    if (GetClassInfoA(reinterpret_cast<void*>(hinst), className, wc) == 0) {
+        // Try the class name stored at +0x28 (set by a previous call).
+        uint32_t prevName = lift_field<uint32_t>(self, 0x28);
+        if (GetClassInfoA(reinterpret_cast<void*>(hinst),
+                          reinterpret_cast<const char*>(static_cast<uintptr_t>(prevName)),
+                          wc) != 0) {
+            lift_field<uint32_t>(wc, 0x00) |= 0x23u;                 // style
+            lift_field<uint32_t>(wc, 0x1c) = 0;                      // hbrBackground
+            lift_field<uint32_t>(wc, 0x24) =
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(className)); // lpszClassName
+            if (ext_006A6724(wc) == 0) {
+                ext_006A631C();
+            }
+        } else {
+            ext_006A631C();
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x28) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(className));
+    return 1;
+}
+} // namespace lift_0044BE60
