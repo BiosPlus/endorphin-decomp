@@ -4756,3 +4756,57 @@ void fn_004B56D0(void* self, void* out, const char* name, bool clear) {
     }
 }
 } // namespace lift_004B56D0
+
+// [0x004B70B0] sub_004B70B0 (164 bytes)
+namespace lift_004B70B0 {
+// Known callee 0x004B6C90: sub_004B6C90 (Auto-lifted identical-shape clone of 0x00622380 (NMData::SkeletalCalibrationVariables::vfunc_28).)
+extern void ext_004B6C90(void* thiz, void* self, void* out);
+extern void ext_0067C640(void* thiz, uint32_t a2, uint32_t f0, uint32_t f4);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* a, void* b);
+extern int mem_00924FEC;
+extern int mem_00924ED0;
+extern int mem_00924FD8;
+extern int mem_00924FDC;
+
+// @name Unknown::forwardToHelper_004B70B0
+// @class Unknown
+// @summary Thiscall wrapper: forwards (a1, a2) and this's two dwords to helper 0x0067C640; 0x004B7101 is its EH cleanup funclet (copies a string field and rethrows).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x1c std::string field_0x1c
+void fn_004B70B0(void* self, void* a1, uint32_t a2, uint32_t a3) {
+    (void)a3;
+    uint32_t f0 = lift_field<uint32_t>(self, 0x00);
+    uint32_t f4 = lift_field<uint32_t>(self, 0x04);
+    ext_0067C640(a1, a2, f0, f4);
+}
+
+// EH funclet at 0x004B7101 (reached only by the unwinder, not from the entry body).
+// a1: outer [ebp+8]; self: outer [ebp-0x14]; frame18: outer [ebp-0x18] (object whose +0x1c is a string).
+void fn_004B70B0_funclet(void* a1, void* self, void* frame18) {
+    uint8_t tmp[0x18] = {};
+
+    ext_004B6C90(a1, self, tmp);
+
+    uint8_t* esi = reinterpret_cast<uint8_t*>(frame18) + 0x1c;
+
+    using EmptyFn  = bool (*)(void*);
+    using AppendCs = void* (*)(void*, const char*);
+    using AppendS  = void* (*)(void*, void*);
+    using AssignS  = void* (*)(void*, void*);
+
+    auto empty_fn  = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    auto append_cs = reinterpret_cast<AppendCs>(static_cast<uintptr_t>(mem_00924ED0));
+    auto append_s  = reinterpret_cast<AppendS>(static_cast<uintptr_t>(mem_00924FD8));
+    auto assign_s  = reinterpret_cast<AssignS>(static_cast<uintptr_t>(mem_00924FDC));
+
+    if (!empty_fn(esi)) {
+        append_cs(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092AB70)));
+        append_s(tmp, esi);
+    }
+    assign_s(esi, tmp);
+
+    ext_006A6DD2(nullptr, nullptr);
+}
+} // namespace lift_004B70B0
