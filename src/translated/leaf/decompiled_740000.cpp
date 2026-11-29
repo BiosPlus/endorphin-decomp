@@ -693,3 +693,151 @@ uint8_t fn_0074A300(void* self, void* owner, uint32_t n, void* recs, const float
     return 1;
 }
 } // namespace lift_0074A300
+
+// [0x0074A670] sub_0074A670 (880 bytes)
+namespace lift_0074A670 {
+// @name sub_0074A670
+// @summary Auto-lifted identical-shape clone of 0x0074A300 (Unknown::ProcessRecordsAndDispatch).
+namespace lift_0074A300 {
+// Helpers: the original code is 32-bit; addresses are carried as uint32_t and
+// converted to real pointers only at the point of dereference.
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+template <typename T>
+static inline T& at(uint32_t a) {
+    return *reinterpret_cast<T*>(static_cast<uintptr_t>(a));
+}
+static inline uint32_t fbits(float f) {
+    return std::bit_cast<uint32_t>(f);
+}
+
+// Known callee 0x006C31E0: sub_006C31E0 (Returns field_0x158 if non-null and its vtable[0]() returns 9, otherwise 0.)
+extern uint32_t ext_006C3180(void* self);
+// Known callee 0x006C9500: sub_006C9500 (15B)
+extern void* ext_006C9520(void* self);
+// Known callee 0x006C9B70: Unknown::InitSixArgs_006C9B70 (Forwards six stack arguments to a sequence of field setters on this (bits, float array slots, flag setters).)
+extern void ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+// Known callee 0x006CA020: Unknown::getEntryPtr (Returns self->field_0x20[n / 100] + 40 * (n % 25), using signed division/modulo on the int argument n.)
+extern void* ext_006CA020(void* self, int n);
+// Known callee 0x006CA500: sub_006CA500 (32B)
+extern void ext_006CA500(void* self, uint32_t a);
+// Known callee 0x006CA540: Unknown::setValueAndEnable (Resets two range fields to sentinel values, bumps the counter at +0x18, stores the stack argument at +0x24, then calls ext_006D0370 with flag 1 and returns its result.)
+extern uint32_t ext_006CA540(void* self, uint32_t value);
+// Known callee 0x006D2370: sub_006D2370 (32B)
+extern void ext_006D2370(void* self);
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (Returns this + 8 * index (32-bit address of an 8-byte element in an array based at this); thiscall, one stack argument, callee pops 4.)
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0(void* self);
+// Known callee 0x006DA370: sub_006DA370 (1884B)
+extern void ext_006DA370(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+// Known callee 0x006DC480: Unknown::getIndexedEntryOrAssign_006DC480 (Returns entries[index] when index (+0xE8) is non-negative and below the getter limit (ext_006DC550); otherwise forwards +0xEC subobject with (0, 0xAA93EC) and returns 0.)
+extern int32_t ext_006DC480(void* self);
+// Known callee 0x00700B10: sub_00700B10 (Auto-lifted identical-shape clone of 0x00700B60 (Unknown::ForwardValueToNamedChild).)
+extern void ext_0071CC10(void* self, double value);
+// Known callee 0x007AB2F0: Unknown::construct_007AB2F0 (Constructs the object: initializes the sub-object with two static arguments, sets the vtable pointer, then runs the reset helper.)
+extern void* ext_007AB2F0(void* self);
+// Known callee 0x007AB370: sub_007AB370 (Destructor tail-call: restores vtable mem_00998398 and tail-calls base destructor sub_00785430.)
+extern void ext_007AB370(void* self);
+// Known callee 0x007AB450: sub_007AB450 (720B)
+extern void ext_007AB450(void* self, uint32_t a1, uint32_t a2);
+// Known callee 0x007AB740: sub_007AB740 (32B)
+extern void ext_007AB740(void* self, double a1);
+
+// @name Unknown::ProcessRecordsAndDispatch
+// @class Unknown
+// @summary Walks a 28-byte record array (key, flags, three floats) with a float scale array, feeds each record through the entry/field setters, then conditionally sends a default or scaled value and always returns true.
+// @field Unknown +0xae uint8_t field_0xae
+// @field Unknown +0xb2 uint8_t field_0xb2
+
+uint8_t fn_0074A670(void* self, void* owner, uint32_t n, void* recs, const float* scale) {
+    uint8_t tmp[0x40];          // local array object; 8-byte elements, addressed via ext_006D23F0
+    int32_t threshold = INT32_MIN;
+    uint32_t tmpAddr = addr_of(tmp);
+
+    ext_006D2370(tmp);
+
+    auto elem = [&](uint32_t idx) -> double& {
+        return at<double>(ext_006D23F0(tmpAddr, idx));
+    };
+
+    if (n > 1 && lift_field<uint8_t>(self, 0xAE) != 0) {
+        void* p = ext_006C9520(ptr_of(static_cast<uint32_t>(ext_006DC480(owner))));
+        ext_006CA500(p, n);
+
+        for (uint32_t i = 0; i < n; ++i) {
+            uint8_t* rec = static_cast<uint8_t*>(recs) + i * 0x1c;
+            int32_t key = lift_field<int32_t>(rec, 0);
+            if (key <= threshold) {
+                continue;
+            }
+            float scaleI = scale[i];
+
+            ext_006DA370(&threshold, 6, 0, static_cast<uint32_t>(key), fbits(scaleI), 0, 0);
+
+            elem(0) = 0.0;
+            elem(1) = 0.0;
+            elem(2) = 0.0;
+
+            uint16_t flags = lift_field<uint16_t>(rec, 4);
+            if (flags & 1) elem(0) = static_cast<double>(lift_field<float>(rec, 8));
+            if (flags & 2) elem(1) = static_cast<double>(lift_field<float>(rec, 0xC));
+            if (flags & 4) elem(2) = static_cast<double>(lift_field<float>(rec, 0x10));
+
+            void* entry = ext_006CA020(p, static_cast<int>(i));
+
+            ext_006C9B70(entry,
+                        0,  // stale stack slots (fst/ecx dwords) not recovered
+                        0,
+                        fbits(static_cast<float>(elem(2))),
+                        fbits(scaleI),
+                        fbits(static_cast<float>(elem(1))),
+                        fbits(static_cast<float>(elem(0))));
+        }
+
+        ext_006CA540(p, n);
+
+        if (lift_field<uint8_t>(self, 0xB2) != 0) {
+            uint8_t sub60[0x40];
+            uint8_t sub68[0x40];
+            ext_007AB2F0(sub60);
+            ext_007AB740(sub68, 1.0);
+            ext_007AB450(sub68, addr_of(p), 1);
+            ext_007AB370(sub60);
+        }
+    } else {
+        void* p = ext_006C9520(ptr_of(static_cast<uint32_t>(ext_006DC480(owner))));
+        ext_006CA500(p, 1);
+        void* entry = ext_006CA020(p, 0);
+
+        float s0 = scale ? scale[0] : 0.0f;
+        bool hasScale = scale != nullptr;
+
+        if (hasScale) {
+            ext_006C9B70(entry, 0, 0, fbits(static_cast<float>(elem(0))),
+                        fbits(static_cast<float>(elem(1))),
+                        fbits(static_cast<float>(elem(2))),
+                        fbits(s0));
+        } else {
+            ext_006C9B70(entry, 0, 0, fbits(static_cast<float>(elem(0))),
+                        fbits(static_cast<float>(elem(1))),
+                        fbits(static_cast<float>(elem(2))),
+                        fbits(45.0f));
+        }
+
+        if (ext_006C3180(owner) != 0) {
+            double v = hasScale ? static_cast<double>(s0) : 45.0;
+            ext_0071CC10(ptr_of(ext_006C3180(owner)), v);
+        }
+        ext_006CA540(p, 1);
+    }
+
+    ext_006D80A0(tmp);
+    return 1;
+}
+} // namespace lift_0074A300
+} // namespace lift_0074A670

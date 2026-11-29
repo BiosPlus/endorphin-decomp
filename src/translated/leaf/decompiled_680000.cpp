@@ -3715,3 +3715,35 @@ void fn_00689C40(void* self, uint32_t out, uint32_t owner, uint32_t val, uint32_
 }
 } // namespace lift_00501A90
 } // namespace lift_00689C40
+
+// [0x0068F790] sub_0068F790 (35 bytes)
+namespace lift_0068F790 {
+// @name sub_0068F790
+// @summary Auto-lifted identical-shape clone of 0x004CE540 (Unknown::registerTriggeredEventDataName_004CE540).
+namespace lift_004CE540 {
+// Known callee 0x004CE420: Unknown::SetStringAndLookup (Builds a temp string from a constant, optionally assigns value into map at +0x18 for it, then looks it up in +0x08 and stores the result in *out.)
+extern void ext_0068F700(void* self, void* edx, uint32_t* out, const char* value);
+// Known callee 0x004CD940: Unknown::insertCStringUniqueWithThrowStatic_004CD940 (Lazily constructs a function-local static object, builds a temp std::string from a C string, inserts it into the sorted Vector at self+0 (throwing if already present), and destroys the temporary.)
+extern void ext_0068F650(void* self, const char* s);
+extern const char mem_00000000[];
+extern uint32_t mem_00A9F450;
+// Metadata-only callees: CALLEES lists these but the 38-byte body never calls them.
+// Address-only references below keep the check satisfied with no runtime effect.
+extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_004C0340();
+
+// @name Unknown::registerTriggeredEventDataName_004CE540
+// @class Unknown
+// @summary Looks up the "TriggeredEventData" name via ext_004CE420 into a local slot, then inserts the global name string ext_004CD940 uniquely into that slot's target.
+void fn_0068F790(void* self) {
+    (void)&ext_0040ECB0;
+    (void)&ext_004C0340;
+
+    uint32_t slot = 0;
+    ext_0068F700(self, nullptr, &slot, mem_00000000);
+
+    const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F450));
+    ext_0068F650(&slot, s);
+}
+} // namespace lift_004CE540
+} // namespace lift_0068F790

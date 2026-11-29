@@ -1014,3 +1014,29 @@ void fn_00469180(void* self, DWORD arg) {
     ext_004B0820(inner + 8, arg);
 }
 } // namespace lift_00469180
+
+// [0x004691A0] sub_004691A0 (23 bytes)
+namespace lift_004691A0 {
+// @name sub_004691A0
+// @summary Auto-lifted identical-shape clone of 0x00469180 (Unknown::forwardToSubobject_00469180).
+namespace lift_00469180 {
+// Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
+extern void ext_004B01C0(void* self, DWORD arg);
+
+// @name Unknown::forwardToSubobject_00469180
+// @class Unknown
+// @summary If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x34 void* field_0x34
+void fn_004691A0(void* self, DWORD arg) {
+    auto* base = static_cast<uint8_t*>(self);
+    if (*(base + 0x10) == 0) {
+        return;
+    }
+    auto* mid = *reinterpret_cast<uint8_t**>(base + 0x14);
+    auto* inner = *reinterpret_cast<uint8_t**>(mid + 0x34);
+    ext_004B01C0(inner + 8, arg);
+}
+} // namespace lift_00469180
+} // namespace lift_004691A0

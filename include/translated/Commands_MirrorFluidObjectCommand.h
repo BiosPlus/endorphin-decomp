@@ -10,6 +10,8 @@
 // Recovered field layout for Commands::MirrorFluidObjectCommand:
 namespace lifted_layout {
 struct Commands_MirrorFluidObjectCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x005AC7C0)
+    // +0x0   void**                   vptr  (evidence: 0x005AC780, 0x005AC7C0)
+    // +0x10  void*                    field_0x10  (evidence: 0x005AC780)
+    // +0x14  void*                    field_0x14  (evidence: 0x005AC780)
 };
 } // namespace lifted_layout
