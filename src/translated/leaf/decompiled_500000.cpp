@@ -5098,3 +5098,92 @@ void* fn_00508370(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00508370
+
+// [0x0050B9B0] sub_0050B9B0 (326 bytes)
+namespace lift_0050B9B0 {
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.)
+extern void* ext_006657F0(void* self, uint32_t arg);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, uint32_t srcType, uint32_t dstType, int32_t isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (referenced only on the invalid-parameter path)
+extern int mem_00925134;
+
+// @name Unknown::InitIndexedVectorCount
+// @class Unknown
+// @summary Initializes the object (vtable 0x009502E0), caches a vector pointer and a cast result, and stores a clamped element count (index of key in the vector, or vector size) at +0x20; returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 uint32_t vecPtr
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t count
+// @field Unknown +0x24 uint32_t field_0x24
+void* fn_0050B9B0(void* self, uint32_t vec, uint32_t obj, uint32_t v3, uint32_t key, uint32_t v5) {
+    auto ptr = [](uint32_t addr) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+    };
+    auto fail = []() [[noreturn]] {
+        (void)&mem_00925134;
+        std::abort();
+    };
+
+    ext_006657F0(self, 0);
+    lift_field<uint32_t>(self, 0x00) = 0x009502E0u;
+    lift_field<uint32_t>(self, 0x10) = vec;
+
+    uint32_t cast = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+        ext_006A6E9E(ptr(obj), 0, 0x00A2F4F4u, 0x00A41420u, 0)));
+    lift_field<uint32_t>(self, 0x14) = cast;
+    lift_field<uint32_t>(self, 0x18) = v3;
+    lift_field<uint32_t>(self, 0x1c) = v3;
+    lift_field<uint32_t>(self, 0x24) = v5;
+    if (cast == 0) {
+        lift_field<uint32_t>(self, 0x08) = obj;
+    }
+
+    uint32_t vecAddr = lift_field<uint32_t>(self, 0x10);
+    uint32_t first = lift_field<uint32_t>(ptr(vecAddr), 4);
+
+    uint32_t count;
+    if (key != 0) {
+        uint32_t last = lift_field<uint32_t>(ptr(vecAddr), 8);
+        if (first > last) {
+            fail();
+        }
+        uint32_t iter = first;
+        while (iter != last && lift_field<uint32_t>(ptr(iter), 0) != key) {
+            iter += 4;
+        }
+        if (vecAddr == 0) {
+            fail();
+        }
+        count = static_cast<uint32_t>((static_cast<int32_t>(iter - obj) >> 2) + 1);
+    } else {
+        if (first == 0) {
+            count = 0;
+        } else {
+            uint32_t last = lift_field<uint32_t>(ptr(vecAddr), 8);
+            count = static_cast<uint32_t>(static_cast<int32_t>(last - first) >> 2);
+        }
+    }
+    lift_field<uint32_t>(self, 0x20) = count;
+
+    // Clamp count to the current vector size.
+    auto sizeOf = [&]() -> uint32_t {
+        uint32_t vAddr = lift_field<uint32_t>(self, 0x10);
+        uint32_t f = lift_field<uint32_t>(ptr(vAddr), 4);
+        if (f == 0) {
+            return 0;
+        }
+        uint32_t l = lift_field<uint32_t>(ptr(vAddr), 8);
+        return static_cast<uint32_t>(static_cast<int32_t>(l - f) >> 2);
+    };
+    uint32_t size = sizeOf();
+    if (lift_field<uint32_t>(self, 0x20) > size) {
+        lift_field<uint32_t>(self, 0x20) = size;
+    }
+
+    return self;
+}
+} // namespace lift_0050B9B0
