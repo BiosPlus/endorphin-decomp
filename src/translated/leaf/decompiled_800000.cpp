@@ -1871,3 +1871,23 @@ uint32_t fn_0080FCA0(uint32_t a1, uint32_t a2)
     return result;
 }
 } // namespace lift_0080FCA0
+
+// [0x0080F9C0]
+namespace lift_0080F9C0 {
+extern uint32_t ext_0080F700(const char* str);
+extern uint32_t ext_0080DC60(void* a1, uint32_t a2, void* a3, const char* a4, void* a5, uint32_t a6);
+extern int mem_0080F910;
+
+// @name formatAppend
+// @summary snprintf-style: appends formatted text (varargs) to the NUL-terminated buffer, bounded by size, and terminates it.
+uint32_t sub_0080F9C0(char* buf, uint32_t size, const char* fmt, ...)
+{
+    // pointer to the first variadic argument (&arg4)
+    void* va = reinterpret_cast<char*>(&fmt) + sizeof(void*);
+    uint32_t len = ext_0080F700(buf);
+    char* cur = buf + len;
+    uint32_t r = ext_0080DC60(&cur, size - len - 1, &mem_0080F910, fmt, &va, 0);
+    *cur = 0;
+    return r;
+}
+} // namespace lift_0080F9C0
