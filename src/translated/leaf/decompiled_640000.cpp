@@ -3146,3 +3146,68 @@ void* fn_00646670(void* src) {
     return nullptr;   // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00646670
+
+// [0x00646A60] sub_00646A60 (329 bytes)
+namespace lift_00646A60 {
+// @name castAndConstructOrThrow_00646A60
+// @summary Dynamic-casts arg to the target RTTI type; null arg constructs a default object; cast success constructs a 0x68-byte object bound to the cast result; cast failure throws a StringExceptionWithMember built from a literal and a helper string.
+
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* ext_00403560(void* self, const void* src);
+// Helper 0x00645630: returns a pointer to a std::string built into the caller's out buffer.
+extern void* ext_00645630(void* out);
+// Helper 0x00646150: thiscall on the new object; second arg is the cast result.
+extern void* ext_00646150(void* self, void* castResult);
+// Helper 0x00659E40: thiscall default init on the new object.
+extern void* ext_00659E40(void* self);
+// IAT jump thunk to MFC80!ord_762 (operator new, cdecl, one size arg).
+extern void* ext_006A5C62(size_t size);
+// IAT jump thunk to MSVCR80!_CxxThrowException (cdecl, obj + throw info).
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+// IAT jump thunk to MSVCR80!__RTDynamicCast (cdecl).
+extern void* ext_006A6E9E(void* in, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference);
+
+// Data references: RTTI type descriptors, the thrown-string literal, and MSVCP80 IAT slots.
+extern int mem_00A9BCCC;
+extern int mem_00A9BD7C;
+extern int mem_009D47A4;
+extern int mem_0092F9D4;
+extern int mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor slot
+extern int mem_00924FD0;  // MSVCP80 operator+(string, string) slot
+
+void* fn_00646A60(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x68);
+        if (obj != nullptr) {
+            return ext_00659E40(obj);
+        }
+        return nullptr;
+    }
+
+    void* castResult = ext_006A6E9E(arg, 0, &mem_00A9BCCC, &mem_00A9BD7C, 0);
+    if (castResult != nullptr) {
+        void* obj = ext_006A5C62(0x68);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00646150(obj, castResult);
+    }
+
+    // Cast failed: build "literal + helper string" and throw it.
+    alignas(8) unsigned char helperBuf[0x1C];
+    void* helper = ext_00645630(helperBuf);
+
+    alignas(8) unsigned char literalStr[0x1C];
+    auto strCtor = reinterpret_cast<void* (*)(void*, const char*)>(mem_00924FE4);
+    strCtor(literalStr, reinterpret_cast<const char*>(&mem_0092F9D4));
+
+    alignas(8) unsigned char messageStr[0x1C];
+    auto strConcat = reinterpret_cast<void* (*)(void*, void*, void*)>(mem_00924FD0);
+    strConcat(messageStr, literalStr, helper);
+
+    alignas(8) unsigned char exc[0x28];
+    ext_00403560(exc, messageStr);
+    ext_006A6DD2(exc, &mem_009D47A4);
+    return nullptr;  // _CxxThrowException does not return
+}
+} // namespace lift_00646A60
