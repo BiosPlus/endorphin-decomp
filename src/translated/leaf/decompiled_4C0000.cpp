@@ -3539,3 +3539,64 @@ extern void __thiscall fn_004CCF10(void* self) {
     ext_004C2330(self);
 }
 } // namespace lift_004CCF10
+
+// [0x004C99C0] sub_004C99C0 (244 bytes)
+namespace lift_004C99C0 {
+// MSVCP80 basic_string (28 bytes) members, reached through IAT slots.
+extern int mem_00924FEC;  // bool basic_string::empty() const
+extern int mem_00924FDC;  // basic_string& operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string()
+extern const char mem_00A3A6C8[];  // literal passed as second argument to ext_0066AD10
+
+// Callees (signatures inferred from call sites in the original asm).
+extern void* ext_0066AD10(void* out_str, uint32_t flag);          // cdecl
+extern void* ext_004C7270(void* arg);                              // cdecl, returns arg
+extern void* __stdcall ext_006798D0(void* a, void* b);             // stdcall (2 args)
+extern void __thiscall ext_006790C0(void* self);                   // thiscall
+extern void* ext_004C9860();                                       // cdecl, returns static object
+extern void __thiscall ext_004C96D0(void* self, void* a, void* b, uint32_t c);
+extern void __thiscall ext_0043A910(void* self, void* a, void* b, uint32_t c);
+
+using StrEmptyFn  = bool (__thiscall*)(void* self);
+using StrAssignFn = void* (__thiscall*)(void* self, const void* other);
+using StrDtorFn   = void (__thiscall*)(void* self);
+
+// A 28-byte MSVC std::string passed by value (copied onto the stack by the caller).
+struct MsvcString28 {
+    alignas(4) uint8_t raw[0x1C];
+};
+
+// @name registerNamedBoolEntry
+// @summary Builds a bool-derived string into a local, uses it as the name when the by-value name argument is empty, optionally prefixes it with the type_info name when flag is set, then registers the name with the static object returned by ext_004C9860.
+void fn_004C99C0(MsvcString28 name, uint32_t flag) {
+    alignas(4) uint8_t str1[0x1C];
+    alignas(4) uint8_t str2[0x1C];
+
+    auto str_empty  = *reinterpret_cast<StrEmptyFn*>(&mem_00924FEC);
+    auto str_assign = *reinterpret_cast<StrAssignFn*>(&mem_00924FDC);
+    auto str_dtor   = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    ext_0066AD10(str1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A3A6C8)));
+
+    if (str_empty(&name)) {
+        str_assign(&name, str1);
+    }
+
+    if (static_cast<uint8_t>(flag) != 0) {
+        void* s2 = ext_004C7270(str2);
+        void* obj = ext_006798D0(s2, str1);
+        ext_006790C0(obj);
+        str_dtor(str2);
+    }
+
+    void* registry = ext_004C9860();
+
+    // The original reuses the flag slot as a pointer target holding 0x004C89D0.
+    flag = 0x004C89D0u;
+    ext_004C96D0(static_cast<uint8_t*>(registry) + 0x04, &name, &flag, 1);
+    ext_0043A910(static_cast<uint8_t*>(registry) + 0x14, &name, str1, 1);
+
+    str_dtor(str1);
+    str_dtor(&name);
+}
+} // namespace lift_004C99C0
