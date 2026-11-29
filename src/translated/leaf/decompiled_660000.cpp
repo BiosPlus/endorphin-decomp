@@ -5294,3 +5294,96 @@ void* __thiscall fn_006663F0(void* self, void* out) {
     return out;
 }
 } // namespace lift_006663F0
+
+// [0x00667900] sub_00667900 (206 bytes)
+namespace lift_00667900 {
+// Known callee 0x004442E0: TreeIterator::operator++ (advance tree iterator to in-order successor).
+extern void ext_004442E0(void* self);
+// Known callee 0x00666CB0: sub_00666CB0 (fastcall-style, ecx = object; clears byte at +0x04 of *(ecx+0x94)).
+extern void ext_00666CB0(uint8_t* ecx);
+// Known callee 0x00667030: advanceCursorSkipFlagged (advances outer cursor past flagged nodes).
+extern void ext_00667030(void* self);
+// IAT slot holding the _invalid_parameter_noinfo function pointer (MSVCR80).
+extern uint32_t mem_00925134;
+
+namespace {
+
+using addr_t = uint32_t;  // 32-bit target address/pointer width
+
+inline uint8_t* P(addr_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+inline addr_t A(const void* p) {
+    return static_cast<addr_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline addr_t rd32(addr_t a) {
+    return *reinterpret_cast<const addr_t*>(static_cast<uintptr_t>(a));
+}
+
+// Two-word iterator frame laid out as on the stack: {+0 = container/ptr, +4 = current node}.
+struct Pair {
+    addr_t a;
+    addr_t b;
+};
+
+inline void call_invalid_param() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+}  // namespace
+
+// @name Unknown::walkNestedTrees_00667900
+// @class Unknown
+// @summary Walks an outer tree (header at self+0x10); for each outer node, walks its inner tree (header at node+0x30) calling sub_00666CB0 on node+0x28 and advancing the inner iterator, and advancing the outer cursor when the inner tree is exhausted.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 void* field_0x10
+void fn_00667900(void* self_) {
+    const addr_t self = A(self_);
+    const addr_t H = self + 0x0C;            // lea eax, [ecx+0x0C]
+    const addr_t S = rd32(H + 0x04);         // header/sentinel node
+    Pair outer{H, rd32(S)};                  // [esp+0x20]=H, [esp+0x24]=*S
+
+    for (;;) {
+        if (outer.a == 0 || outer.a != H) {
+            call_invalid_param();
+        }
+        if (outer.b == S) {
+            return;
+        }
+
+        const addr_t node = outer.b;
+        if (outer.a == 0) {
+            call_invalid_param();
+        }
+        if (outer.b == rd32(outer.a + 0x04)) {
+            call_invalid_param();
+        }
+
+        const addr_t inner_head = rd32(node + 0x30);  // edx
+        const addr_t C = node + 0x2C;                 // inner iterator base
+        Pair inner{C, rd32(inner_head)};              // [esp+0x18]=C, [esp+0x1c]=*inner_head
+
+        for (;;) {
+            const addr_t ebx_head = rd32(C + 0x04);   // == inner_head
+            if (inner.a == 0 || inner.a != C) {
+                call_invalid_param();
+            }
+            if (inner.b == ebx_head) {
+                // Inner tree exhausted: advance the outer cursor.
+                ext_00667030(&outer);
+                break;
+            }
+            if (inner.a == 0) {
+                call_invalid_param();
+            }
+            if (inner.b == rd32(inner.a + 0x04)) {
+                call_invalid_param();
+            }
+            ext_00666CB0(P(inner.b + 0x28));
+            ext_004442E0(&inner);
+        }
+    }
+}
+} // namespace lift_00667900
