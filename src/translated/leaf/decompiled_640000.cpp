@@ -3084,3 +3084,65 @@ bool fn_00647040(void* self, const void* name, const uint32_t* pval, bool flag) 
     return false;
 }
 } // namespace lift_00647040
+
+// [0x00646670] sub_00646670 (329 bytes)
+namespace lift_00646670 {
+// Runtime / MFC / MSVCP imports and sibling callees used by this function.
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference); // MSVCR80!__RTDynamicCast (IAT thunk)
+extern void* ext_006A5C62(size_t size);                                                                             // MFC80 ord_762 (operator new thunk)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);                                                          // MSVCR80!_CxxThrowException (IAT thunk)
+extern void* ext_00645F00(void* self, void* arg);                                                                    // sub_00645F00: init object from cast source
+extern void* ext_00659530(void* self);                                                                               // sub_00659530: default init of new object
+extern void* ext_00645630(void* out);                                                                                // sub_00645630: builds message string into out buffer
+extern void* ext_00403560(void* self, const void* src);                                                              // StringExceptionWithMember::ctor
+
+// MSVCP80 std::string IAT slots (ctor from const char*, and operator+ on two strings).
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+// Literal / RTTI / throw-info addresses referenced by this function.
+extern int mem_00A9BCCC;   // source type_info
+extern int mem_00A9BD10;   // target type_info
+extern int mem_0092F9D4;   // message literal prefix
+extern int mem_009D47A4;   // _ThrowInfo for exception type
+
+// @name CreateFromDynamicCast_00646670
+// @summary Factory: null src gives a default-initialized 0x70-byte object; otherwise dynamic_cast src to the target type and build a 0x70-byte object from the result, or throw a message exception when the cast fails.
+void* fn_00646670(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x70);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00659530(obj);
+    }
+
+    void* cast = ext_006A6E9E(src, 0,
+                              reinterpret_cast<const void*>(&mem_00A9BCCC),
+                              reinterpret_cast<const void*>(&mem_00A9BD10), 0);
+    if (cast != nullptr) {
+        void* obj = ext_006A5C62(0x70);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00645F00(obj, cast);
+    }
+
+    // Cast failed: build "<prefix><message>" std::string and throw it.
+    using StrCtorFn   = void* (*)(void* self, const char* s);
+    using StrConcatFn = void* (*)(void* sret, const void* lhs, const void* rhs);
+
+    unsigned char msgBuf[0x20];   // scratch the message builder writes into
+    unsigned char prefixBuf[0x18];
+    unsigned char joinedBuf[0x18];
+    unsigned char excBuf[0x28];   // exception object: string member at +0x0C
+
+    void* rhs = ext_00645630(msgBuf);
+    StrCtorFn ctor = reinterpret_cast<StrCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+    void* lhs = ctor(prefixBuf, reinterpret_cast<const char*>(&mem_0092F9D4));
+    StrConcatFn concat = reinterpret_cast<StrConcatFn>(*reinterpret_cast<void**>(&mem_00924FD0));
+    void* joined = concat(joinedBuf, lhs, rhs);
+    ext_00403560(excBuf, joined);
+    ext_006A6DD2(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
+    return nullptr;   // not reached: _CxxThrowException does not return
+}
+} // namespace lift_00646670
