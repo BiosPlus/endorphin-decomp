@@ -6055,3 +6055,22 @@ void fn_00628F60(void* self, const char* name) {
     reinterpret_cast<StrDtor>(mem_00924FF4)(str);
 }
 } // namespace lift_00628F60
+
+// [0x0062CBB0]
+namespace lift_0062CBB0 {
+extern uint32_t mem_00B51CB0; // guard flags for function-local statics
+extern uint8_t mem_00B51C8C[]; // static instance storage
+extern void* ext_0062CAE0(void* self);
+extern int ext_006A6C87(void* fn);
+
+// @name getStaticInstance
+// @summary Lazily constructs the static object at 0xB51C8C (thread-unsafe guard bit 0), registers its atexit cleanup, and returns it.
+void* sub_0062CBB0() {
+    if (!(mem_00B51CB0 & 1)) {
+        mem_00B51CB0 |= 1;
+        ext_0062CAE0(mem_00B51C8C);
+        ext_006A6C87(reinterpret_cast<void*>(0x00920150));
+    }
+    return mem_00B51C8C;
+}
+} // namespace lift_0062CBB0
