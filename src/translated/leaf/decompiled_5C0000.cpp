@@ -3591,3 +3591,88 @@ void fn_005C1860(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005C1860
+
+// [0x005CC920] sub_005CC920 (335 bytes)
+namespace lift_005CC920 {
+// ---------------------------------------------------------------------------
+// Callees (x86 MSVC 2005 ABI at each call site; prototypes typed to match args)
+// ---------------------------------------------------------------------------
+
+// Known callee 0x005C3390: getTypeNameWrapped. Fills out_str with the type name and returns out_str.
+extern void* ext_005C3390(void* out_str);
+// Known callee 0x005CC520: init for a freshly allocated 0x19c-byte object (thiscall, no stack args).
+extern void* ext_005CC520(void* self);
+// Known callee 0x005CC5C0: init for a freshly allocated 0x19c-byte object, taking the cast result.
+extern void* ext_005CC5C0(void* self, void* casted);
+// Known callee 0x00403560: StringExceptionWithMember::ctor. Stores c_str() of src and copy-constructs the string at +0x0C.
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new(size) in MFC80).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast.
+extern void* ext_006A6E9E(void* in, ptrdiff_t vfdelta, const void* src_type,
+                              const void* dst_type, int is_reference);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Never returns.
+[[noreturn]] void ext_006A6DD2(void* exc, const void* throw_info);
+
+// ---------------------------------------------------------------------------
+// Data references
+// ---------------------------------------------------------------------------
+
+// IAT slots: MSVCP80 basic_string(const char*) and operator+(string, string).
+extern void* mem_00924FE4;
+extern void* mem_00924FD0;
+// .rdata: string literal, RTTI type descriptors used by the cast and the throw.
+extern char mem_0092F9D4;
+extern char mem_00A8AFF4;
+extern char mem_00A2FBE4;
+extern char mem_009D47A4;
+
+// Opaque MSVC std::string (0x1C bytes, MSVCP80 layout). Only ever passed by address.
+struct MsvcString {
+    alignas(4) unsigned char raw[0x1C];
+};
+
+using StringCtorCStrFn = void* (__thiscall*)(void* self, const char* s);
+using StringConcatFn = void* (__cdecl*)(void* sret, const void* lhs, const void* rhs);
+
+// @name castOrCreateOrThrow_005CC920
+// @summary If arg is null, create and init a 0x19c-byte object; otherwise RTTI-cast arg to the target type and create+init an object from it, or throw a StringExceptionWithMember built from the source type name when the cast fails.
+void* fn_005CC920(void* arg) {
+    // Null-argument path (asm 005CCA1D..005CCA6E): allocate and init.
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x19c);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_005CC520(obj);
+        return obj;
+    }
+
+    // Cast path (asm 005CC947..005CC963): __RTDynamicCast(arg, 0, src, dst, 0).
+    void* casted = ext_006A6E9E(arg, 0, &mem_00A8AFF4, &mem_00A2FBE4, 0);
+    if (casted == nullptr) {
+        // Failure path (asm 005CC9BB..005CCA18): build message and throw.
+        MsvcString type_name;
+        void* type_name_ptr = ext_005C3390(&type_name);
+
+        MsvcString prefix;
+        void* prefix_ptr = (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(&prefix, &mem_0092F9D4);
+
+        MsvcString message;
+        void* message_ptr = (*reinterpret_cast<StringConcatFn*>(&mem_00924FD0))(&message, prefix_ptr, type_name_ptr);
+
+        // Exception object (asm frame slot at esp+0x60). Size not recovered; >= 0x28 covers the +0x0C string.
+        alignas(8) unsigned char exc[0x28];
+        ext_00403560(exc, message_ptr);
+        ext_006A6DD2(exc, &mem_009D47A4);
+    }
+
+    // Success path (asm 005CC965..005CC9A2): allocate and init from casted.
+    void* obj = ext_006A5C62(0x19c);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    ext_005CC5C0(obj, casted);
+    return obj;
+}
+} // namespace lift_005CC920
