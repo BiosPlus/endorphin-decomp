@@ -3448,3 +3448,27 @@ void fn_005F4DF0(void* self, const char* a1) {
     dtor(str);
 }
 } // namespace lift_005F4DF0
+
+// [0x005F4E70] sub_005F4E70 (114 bytes)
+namespace lift_005F4E70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x005F3910: sub_005F3910 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_005F3910();
+// IAT slots for the MSVC std::string constructor/destructor imports.
+// The portable std::string temporary below replaces both calls; the slots are only referenced here.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005F4E70
+// @summary Builds a std::string from the C-string a1 and inserts it into the sorted vector at this+0 via fn_00475960 with the duplicate-throw flag set; a1 is not otherwise touched.
+// @field Unknown +0x00 void* field_0x00
+void fn_005F4E70(void* self, const char* a1) {
+    static_cast<void>(&mem_00924FE4);
+    static_cast<void>(&mem_00924FF4);
+
+    void* slot = ext_005F3910();
+    std::string tmp(a1);
+    ext_00475960(lift_field<void*>(self, 0), &tmp, &slot, true);
+}
+} // namespace lift_005F4E70
