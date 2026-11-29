@@ -23,8 +23,11 @@ float fn_005E2770(void* self) {
 #include <cmath>
 #include <cstdint>
 #include <stdexcept>
+#include <cstdlib>
+#include <cstddef>
+#include <cstring>
 
-// [0x005E2810] sub_005E2810 (27 bytes)
+#include <cstring>
 namespace lift_005E2810 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
@@ -41,6 +44,7 @@ float fn_005E2810(void* self) {
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 2);
 }
 } // namespace lift_005E2810
+#include <bit>
 
 // [0x005E2860] sub_005E2860 (27 bytes)
 namespace lift_005E2860 {
@@ -2058,3 +2062,220 @@ void fn_005E00D0(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_005E00D0
+
+// [0x005E2690] sub_005E2690 (36 bytes)
+namespace lift_005E2690 {
+// @name sub_005E2690
+// @summary Auto-lifted identical-shape clone of 0x005E2620 (Unknown::forwardGlobalObjectFloat).
+namespace lift_005E2620 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+extern float __thiscall ext_005E1F10(void* self);
+extern int32_t __thiscall ext_00678130(void* self, float value);
+
+// @name Unknown::forwardGlobalObjectFloat
+// @class Unknown
+// @summary Takes the global object from fn_00594000, computes a float from self via ext_005E1EE0, and passes it to ext_00678130 on the global object's +0x2E0 subobject.
+int32_t fn_005E2690(void* self) {
+    // Global object pointer (32-bit value returned by fn_00594000).
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // Float result of ext_005E1EE0 (returned in st0 in the original asm).
+    float value = ext_005E1F10(self);
+
+    // Thiscall on obj+0x2E0 with the float as the stack argument; callee cleans the argument.
+    return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
+}
+} // namespace lift_005E2620
+} // namespace lift_005E2690
+
+// [0x005E2700] sub_005E2700 (36 bytes)
+namespace lift_005E2700 {
+// @name sub_005E2700
+// @summary Auto-lifted identical-shape clone of 0x005E2620 (Unknown::forwardGlobalObjectFloat).
+namespace lift_005E2620 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+extern float __thiscall ext_005E1F40(void* self);
+extern int32_t __thiscall ext_00678130(void* self, float value);
+
+// @name Unknown::forwardGlobalObjectFloat
+// @class Unknown
+// @summary Takes the global object from fn_00594000, computes a float from self via ext_005E1EE0, and passes it to ext_00678130 on the global object's +0x2E0 subobject.
+int32_t fn_005E2700(void* self) {
+    // Global object pointer (32-bit value returned by fn_00594000).
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // Float result of ext_005E1EE0 (returned in st0 in the original asm).
+    float value = ext_005E1F40(self);
+
+    // Thiscall on obj+0x2E0 with the float as the stack argument; callee cleans the argument.
+    return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
+}
+} // namespace lift_005E2620
+} // namespace lift_005E2700
+
+// [0x005ED200] sub_005ED200 (185 bytes)
+namespace lift_005ED200 {
+// @name sub_005ED200
+// @summary Auto-lifted identical-shape clone of 0x00493270 (_Tree::insertUniqueAtHint).
+namespace lift_00493270 {
+// Known callee 0x00492B30: TreeIterator::decrement (Decrements a red-black tree iterator to the previous node, validating against nil/begin.)
+extern void ext_005E2BE0(void* self);
+// Known callee 0x00492D00: _Tree::InsertAtHint (Inserts a red-black node (value copied from src) next to hint in a std::map/set-style tree, rebalances, and writes {tree, node} to out.)
+extern void* ext_005EC410(void* self, void* slot, uint32_t flag, uint32_t hint, uint32_t keyAddr);
+
+namespace {
+// Guest addresses are 32-bit values stored in lifted memory; convert at the boundary.
+inline void* gptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+inline uint32_t gaddr(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+} // namespace
+
+// @name _Tree::insertUniqueAtHint
+// @class _Tree
+// @summary Searches the tree for *key; if absent, inserts it (via InsertAtHint) and returns {node, true}, else returns {lower node, false} into out.
+// @field _Tree +0x4 uint32_t _Head
+//
+// Node layout used here (_TreeNode): +0x0 _Left, +0x4 _Parent, +0x8 _Right, +0xC _Key, +0x21 _Isnil.
+// Result slot (out): +0x0 container (self), +0x4 node, +0x8 bool inserted.
+void fn_005ED200(void* self, void* out, void* keyArg) {
+    const uint32_t keyAddr = gaddr(keyArg);
+    const uint32_t key = lift_field<uint32_t>(keyArg, 0);
+
+    const uint32_t head = lift_field<uint32_t>(self, 0x4);
+    uint32_t node = head;
+    uint8_t wentLeft = 1;
+
+    // Walk from root toward the insertion point while the child is not nil.
+    const uint32_t root = lift_field<uint32_t>(gptr(head), 0x4);
+    if (lift_field<uint8_t>(gptr(root), 0x51) == 0) {
+        uint32_t cur = root;
+        do {
+            node = cur;
+            wentLeft = key < lift_field<uint32_t>(gptr(cur), 0xC) ? 1 : 0;
+            cur = wentLeft ? lift_field<uint32_t>(gptr(cur), 0x0)
+                           : lift_field<uint32_t>(gptr(cur), 0x8);
+        } while (lift_field<uint8_t>(gptr(cur), 0x51) == 0);
+    }
+
+    // Iterator {container, node}.
+    uint32_t it[2] = { gaddr(self), node };
+
+    if (wentLeft) {
+        const uint32_t leftmost = lift_field<uint32_t>(gptr(head), 0x0);
+        if (node == leftmost) {
+            // Insert at the leftmost position using the iterator as hint.
+            void* r = ext_005EC410(self, it, 1, node, keyAddr);
+            lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(r, 0);
+            lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(r, 4);
+            lift_field<uint8_t>(out, 8) = 1;
+            return;
+        }
+        // Step the iterator back to the predecessor.
+        ext_005E2BE0(it);
+        node = it[1];
+    }
+
+    // Existing key at or above *key: no insertion.
+    if (lift_field<uint32_t>(gptr(node), 0xC) >= key) {
+        lift_field<uint32_t>(out, 0) = it[0];
+        lift_field<uint32_t>(out, 4) = node;
+        lift_field<uint8_t>(out, 8) = 0;
+        return;
+    }
+
+    // Insert next to the hint node.
+    void* r = ext_005EC410(self, out, wentLeft, node, keyAddr);
+    lift_field<uint32_t>(out, 0) = lift_field<uint32_t>(r, 0);
+    lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(r, 4);
+    lift_field<uint8_t>(out, 8) = 1;
+}
+} // namespace lift_00493270
+} // namespace lift_005ED200
+
+// [0x005ED5D0] sub_005ED5D0 (168 bytes)
+namespace lift_005ED5D0 {
+// @name sub_005ED5D0
+// @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
+namespace lift_00479620 {
+// Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
+extern void* __thiscall ext_005DF5C0(void* self);
+// Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
+extern void __thiscall ext_0041FF30(void* self, void* msg, void* other);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+
+// IAT slots (MSVCP80 std::string): copy-ctor, ctor(const char*), dtor.
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE4;
+// .data global holding a const char* used to build the message string.
+extern uint32_t mem_00A2E45C;
+
+namespace {
+using CopyCtorFn = void(__thiscall*)(void* self, const void* src);
+using CharCtorFn = void(__thiscall*)(void* self, const char* src);
+using DtorFn = void(__thiscall*)(void* self);
+} // namespace
+
+// @name ResolveOrThrowMissing
+// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
+void* fn_005ED5D0(void* self, const void* arg0) {
+    // Local frame, addressed with the same offsets as the original esp-relative slots:
+    //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
+    //   +0x70 unwind state, +0x78 string slot.
+    unsigned char frame[0x9C] = {};
+
+    reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(frame, arg0);
+
+    void* result = ext_005DF5C0(self);
+    if (result != nullptr) {
+        lift_field<int32_t>(frame, 0x70) = -1;
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x78);
+        return result;
+    }
+
+    const char* message = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A2E45C));
+    reinterpret_cast<CharCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(frame + 0x08, message);
+    lift_field<uint8_t>(frame, 0x70) = 1;
+    ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
+    // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
+    ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+}
+} // namespace lift_00479620
+} // namespace lift_005ED5D0
+
+// [0x005EE720] sub_005EE720 (52 bytes)
+namespace lift_005EE720 {
+// @name sub_005EE720
+// @summary Auto-lifted identical-shape clone of 0x0053FB40 (sub_0053FB40).
+namespace lift_0053FB40 {
+// @name sub_0053FB40
+// @summary Auto-lifted identical-shape clone of 0x00493970 (ResetPtrFieldsAfterDispatch).
+namespace lift_00493970 {
+// Stack-argument layout of the call at 0x00493986 (ecx = self is passed as the leading argument here).
+extern void ext_005ED680(void* self, void* out, DWORD value, void* self2, void* ptr);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(DWORD arg);
+
+// @name ResetPtrFieldsAfterDispatch
+// @class Unknown
+// @summary Passes self's +0x4 pointer and its dereferenced value to ext_004935F0, forwards the +0x4 value to ext_006A5C5C, then zeroes self+0x4 and self+0x8.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+void fn_005EE720(void* self) {
+    DWORD local[2] = {0, 0};
+    DWORD* fields = reinterpret_cast<DWORD*>(self);
+    DWORD* ptr = reinterpret_cast<DWORD*>(fields[1]);
+    DWORD value = *ptr;
+
+    ext_005ED680(self, local, value, self, reinterpret_cast<void*>(ptr));
+
+    ext_006A5C5C(fields[1]);
+
+    fields[1] = 0;
+    fields[2] = 0;
+}
+} // namespace lift_00493970
+} // namespace lift_0053FB40
+} // namespace lift_005EE720
