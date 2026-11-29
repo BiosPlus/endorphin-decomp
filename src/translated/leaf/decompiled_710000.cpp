@@ -3382,3 +3382,14 @@ extern void* __stdcall fn_007159B0(void* self) {
     return self;
 }
 } // namespace lift_007159B0
+
+// [0x0071B070] sub_0071B070 (32 bytes)
+namespace lift_0071B070 {
+extern uint32_t ext_0071CDA0(uint32_t arg0, uint32_t arg1);
+
+// @name Forwarder_0071B070
+// @summary Forwards its two stack arguments (in original order) to sub_0071CDA0 and returns that result.
+uint32_t fn_0071B070(uint32_t arg0, uint32_t arg1) {
+    return ext_0071CDA0(arg0, arg1);
+}
+} // namespace lift_0071B070
