@@ -3799,3 +3799,48 @@ void fn_005A6750(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_005A6750
+
+// [0x005A6800] sub_005A6800 (165 bytes)
+namespace lift_005A6800 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; inserts a copy of the std::string at a1 into the sorted vector self; throws if present and a3).
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall; ECX = self; stores the stack argument into the first DWORD of self).
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Guard byte / static object at 0xB414C4..0xB414C8 (bit 0 of the byte at 0xB414C8 is the one-time-init flag).
+extern int mem_00B414C8;
+extern int mem_00B414C4;
+// MSVCP80 std::string(const char*) ctor and dtor IAT slots (memory at these addresses holds the function pointers).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005A6800
+// @class Unknown
+// @summary One-time static init of the object at 0xB414C4, then builds a std::string from a C string and inserts it into the sorted vector at *this (throwing on duplicate).
+// @field Unknown +0x00 void* sortedVector
+void fn_005A6800(void* self, const char* arg) {
+    // SEH frame setup/teardown (fs:[0] chain, state-word writes) is compiler bookkeeping and is omitted.
+
+    // One-time initialisation of the static object at 0xB414C4 (guard = bit 0 of byte 0xB414C8).
+    if ((*reinterpret_cast<uint8_t*>(&mem_00B414C8) & 1) == 0) {
+        *reinterpret_cast<uint8_t*>(&mem_00B414C8) |= 1;
+        ext_0067A670(&mem_00B414C4, 0);                 // mov ecx, 0xb414c4; call 0x67a670 (value 0)
+        mem_00B414C4 = 0x0095E534;                      // mov [0xb414c4], 0x95e534
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from arg.
+    alignas(8) unsigned char tmpStr[0x1C];
+    using StrCtorFn = void (__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void (__thiscall*)(void* thisPtr);
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmpStr, arg);
+
+    // Slot holding the address of the static object (asm: mov [esp+8], 0xb414c4).
+    void* slot = &mem_00B414C4;
+
+    // ECX = *(DWORD*)self; stack: &slot-of-object, &tmpStr, 1  (a3 = true).
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmpStr, &slot, true);
+
+    // std::string dtor on the temporary.
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmpStr);
+}
+} // namespace lift_005A6800
