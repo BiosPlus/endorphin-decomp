@@ -193,3 +193,24 @@ void fn_007ABF40(void* self) {
     ext_007AC040(self);
 }
 } // namespace lift_007ABF40
+
+// [0x007AC1C0] sub_007AC1C0 (73 bytes)
+namespace lift_007AC1C0 {
+// @name sub_007AC1C0
+// @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
+namespace lift_007ABF40 {
+// Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
+extern void __fastcall ext_007AA710(void* self);
+// Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
+extern void __fastcall ext_007AC300(void* self);
+
+// @name ObjectInitWithVtable_007ABF40
+// @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
+// @field ObjectInitWithVtable +0x00 void* vptr
+void fn_007AC1C0(void* self) {
+    ext_007AA710(self);
+    *reinterpret_cast<std::uint32_t*>(self) = 0x99850Cu;
+    ext_007AC300(self);
+}
+} // namespace lift_007ABF40
+} // namespace lift_007AC1C0

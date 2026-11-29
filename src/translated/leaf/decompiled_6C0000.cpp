@@ -2686,3 +2686,75 @@ __stdcall void fn_006C3210(void* self) {
                  lift_field<DWORD>(self, 0x14));
 }
 } // namespace lift_006C3210
+
+// [0x006C3280] sub_006C3280 (64 bytes)
+namespace lift_006C3280 {
+// @name sub_006C3280
+// @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
+namespace lift_006C3210 {
+// sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
+extern void* __stdcall ext_006BB1A0(DWORD key);
+// sub_006E69A0: thiscall (this in ecx), six stack args, callee cleans stack.
+extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
+                                        DWORD a3, DWORD a4, DWORD a5);
+
+// @name Unknown::forwardSixFieldsIfKeyed_006C3210
+// @class Unknown
+// @summary If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0c
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+__stdcall void fn_006C3280(void* self) {
+    void* obj = ext_006BB1A0(0xAA88DCu);
+    if (obj == nullptr) {
+        return;
+    }
+    ext_006E69A0(obj,
+                 lift_field<DWORD>(self, 0x00),
+                 lift_field<DWORD>(self, 0x04),
+                 lift_field<DWORD>(self, 0x08),
+                 lift_field<DWORD>(self, 0x0C),
+                 lift_field<DWORD>(self, 0x10),
+                 lift_field<DWORD>(self, 0x14));
+}
+} // namespace lift_006C3210
+} // namespace lift_006C3280
+
+// [0x006C32F0] sub_006C32F0 (64 bytes)
+namespace lift_006C32F0 {
+// @name sub_006C32F0
+// @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
+namespace lift_006C3210 {
+// sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
+extern void* __stdcall ext_006BB1A0(DWORD key);
+// sub_006E69A0: thiscall (this in ecx), six stack args, callee cleans stack.
+extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
+                                        DWORD a3, DWORD a4, DWORD a5);
+
+// @name Unknown::forwardSixFieldsIfKeyed_006C3210
+// @class Unknown
+// @summary If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0c
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+__stdcall void fn_006C32F0(void* self) {
+    void* obj = ext_006BB1A0(0xAA88D0u);
+    if (obj == nullptr) {
+        return;
+    }
+    ext_006E69A0(obj,
+                 lift_field<DWORD>(self, 0x00),
+                 lift_field<DWORD>(self, 0x04),
+                 lift_field<DWORD>(self, 0x08),
+                 lift_field<DWORD>(self, 0x0C),
+                 lift_field<DWORD>(self, 0x10),
+                 lift_field<DWORD>(self, 0x14));
+}
+} // namespace lift_006C3210
+} // namespace lift_006C32F0

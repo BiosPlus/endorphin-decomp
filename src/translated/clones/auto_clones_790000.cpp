@@ -20,8 +20,10 @@ void fn_0079B8F0(void* self) {
     mem_00B60F54 = 0u;
 }
 } // namespace lift_0079B8F0
+#include <new>
+#include <string>
 
-// [0x0079B960]
+#include <string>
 namespace lift_0079B960 {
 // Globals written by this initializer (32-bit storage slots).
 extern DWORD mem_00B60FB0;
@@ -324,3 +326,24 @@ void fn_0079BCB0(void) {
 }
 } // namespace lift_0070F8B0
 } // namespace lift_0079BCB0
+
+// [0x0079F290] sub_0079F290 (73 bytes)
+namespace lift_0079F290 {
+// @name sub_0079F290
+// @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
+namespace lift_007ABF40 {
+// Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
+extern void __fastcall ext_007AA710(void* self);
+// Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
+extern void __fastcall ext_0079F390(void* self);
+
+// @name ObjectInitWithVtable_007ABF40
+// @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
+// @field ObjectInitWithVtable +0x00 void* vptr
+void fn_0079F290(void* self) {
+    ext_007AA710(self);
+    *reinterpret_cast<std::uint32_t*>(self) = 0x9977F0u;
+    ext_0079F390(self);
+}
+} // namespace lift_007ABF40
+} // namespace lift_0079F290

@@ -8,6 +8,6 @@
 // Recovered field layout for ObjectInitWithVtable:
 namespace lifted_layout {
 struct ObjectInitWithVtable_Fields {
-    // +0x0   void*                    vptr  (evidence: 0x007ABF40)
+    // +0x0   void*                    vptr  (evidence: 0x0079F290, 0x007ABF40, 0x007AC1C0)
 };
 } // namespace lifted_layout
