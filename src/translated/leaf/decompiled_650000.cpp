@@ -4501,3 +4501,32 @@ void __stdcall fn_0051F670(void* first, void* last) {
 }
 } // namespace lift_00559C50
 } // namespace lift_0051F670
+
+// [0x0051AC30]
+namespace lift_0051AC30 {
+extern void __cdecl ext_0051A780(void* range, void* iter, float x, float y);
+extern const uint32_t mem_0094CE80; // .rdata 0x358637BD (float epsilon)
+
+// @name FloatKeyTrack::seekAndDispatch
+// @class FloatKeyTrack
+// @summary Seeks the key cursor to the given time (plus epsilon) then calls the target object's virtual slot 3 with the key range and cursor.
+// @field FloatKeyTrack +0x28 void* target
+// @field FloatKeyTrack +0x2c uint8_t keyRange
+// @field FloatKeyTrack +0x3c uint32_t cursor
+// @field FloatKeyTrack +0x40 uint32_t cursor_1
+void __stdcall sub_0051AC30(void* self_, float x)
+{
+    uint8_t* self = reinterpret_cast<uint8_t*>(self_);
+    void* range = self + 0x2c;
+    uint32_t* iter = reinterpret_cast<uint32_t*>(self + 0x3c);
+    float eps;
+    __builtin_memcpy(&eps, &mem_0094CE80, sizeof(eps));
+
+    ext_0051A780(range, iter, x, eps);
+
+    void* target = *reinterpret_cast<void**>(self + 0x28);
+    void** vtbl = *reinterpret_cast<void***>(target);
+    using Fn = void(__thiscall*)(void*, void*, uint32_t, uint32_t, float);
+    reinterpret_cast<Fn>(vtbl[3])(target, range, iter[0], iter[1], x);
+}
+} // namespace lift_0051AC30
