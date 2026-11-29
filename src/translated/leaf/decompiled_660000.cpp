@@ -6790,3 +6790,42 @@ void* __thiscall fn_006609B0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_006609B0
+
+// [0x00668E30]
+namespace lift_00668E30 {
+// @name UnknownClass::dtor_00668E30
+// @class UnknownClass
+// @summary Destructor that clears a global pointer, destroys a sub-object at +0x84, destroys two std::string fields, destroys a 4-element array at +0x8, and calls base destructor.
+// @field UnknownClass +0x0 uint32_t vftable
+// @field UnknownClass +0x8 uint8_t[0x40] field_0x8
+// @field UnknownClass +0x48 uint8_t[0x1c] field_0x48
+// @field UnknownClass +0x64 uint8_t[0x1c] field_0x64
+// @field UnknownClass +0x84 void* field_0x84
+
+
+extern void __fastcall ext_00668DF0(void* self);
+extern void __stdcall ext_006A6D5C(void* ptr, uint32_t size, int count, void* dtor);
+extern void __fastcall ext_0065C660(void* self);
+
+extern uint32_t mem_00B5947C;
+extern void* mem_00924FF4;
+
+void __fastcall fn_00668E30(void* self) {
+    lift_field<uint32_t>(self, 0x0) = 0x00987A4Cu;
+    mem_00B5947C = 0;
+
+    void* obj = lift_field<void*>(self, 0x84);
+    if (obj != nullptr) {
+        using VdtorFn = void (__fastcall*)(void*, int, int);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<VdtorFn>(vtable[0])(obj, 0, 1);
+    }
+
+    using DtorFn = void (__fastcall*)(void*);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(static_cast<uint8_t*>(self) + 0x64);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(static_cast<uint8_t*>(self) + 0x48);
+
+    ext_006A6D5C(static_cast<uint8_t*>(self) + 0x8, 0x10, 4, reinterpret_cast<void*>(&ext_00668DF0));
+    ext_0065C660(self);
+}
+} // namespace lift_00668E30
