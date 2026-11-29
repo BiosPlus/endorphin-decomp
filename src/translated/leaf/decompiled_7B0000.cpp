@@ -2889,3 +2889,53 @@ void fn_007BC360(void* self, uint16_t* out, int32_t count) {
     }
 }
 } // namespace lift_007BC360
+
+// [0x007BC450] sub_007BC450 (159 bytes)
+namespace lift_007BC450 {
+// Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
+extern uint32_t ext_0079AF40(uint32_t size);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(...);
+// Known callee 0x007BC4F0: ClassifyKey (descriptive; packs three WORD fields into a 0x..-style key and maps it to a result code) (Packs WORD fields +0x28, +0x36, +0x2a into key=(a<<6)|(b<<3)|c, then maps key to 3/1/0/-1.)
+extern int32_t ext_007BC4F0(void* self);
+
+// @name Unknown::classifyAndAllocateBuffer
+// @class Unknown
+// @summary Lazily classifies the key at this+0x18 into the slot pointed to by this+0x1cc, selects a mode (4/2/1) from the slot state, and allocates a 2-byte-per-element buffer of count*elemSize bytes; returns 1 on success, 0 otherwise (after calling the optional hook on failure).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x1cc void* slot
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x50 uint32_t field_0x50
+int32_t fn_007BC450(void* self) {
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x18;
+    void* slot = lift_field<void*>(self, 0x1cc);
+
+    if (lift_field<int32_t>(slot, 0x00) == -1) {
+        lift_field<int32_t>(slot, 0x00) = ext_007BC4F0(sub);
+    }
+
+    int32_t state = lift_field<int32_t>(slot, 0x00);
+    if (state == 0) {
+        lift_field<int32_t>(slot, 0x08) = 4;
+    } else if (state == 1) {
+        lift_field<int32_t>(slot, 0x08) = 2;
+    } else if (state == 3) {
+        lift_field<int32_t>(slot, 0x08) = 1;
+    } else {
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB20CCu);
+        return 0;
+    }
+
+    uint32_t count = lift_field<uint32_t>(sub, 0x38) * lift_field<uint32_t>(sub, 0x0c);
+    lift_field<uint32_t>(slot, 0x10) = count;
+
+    uint32_t buffer = ext_0079AF40(count + count);
+    lift_field<uint32_t>(slot, 0x0c) = buffer;
+    if (buffer != 0) {
+        return 1;
+    }
+
+    ext_0079B140(0x009999F0u, 0x00AB20A0u, lift_field<uint32_t>(self, 0x00));
+    return 0;
+}
+} // namespace lift_007BC450
