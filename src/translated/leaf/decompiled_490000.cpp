@@ -3806,3 +3806,36 @@ extern void** __fastcall fn_0049E4E0(char* self, void* /*edx*/, void** out, void
     return out;
 }
 } // namespace lift_0049E4E0
+
+// [0x00496E80] sub_00496E80 (127 bytes)
+namespace lift_00496E80 {
+// Known callee 0x00496DF0: ResolveNameIntoOutput_00496DF0 (Builds a temporary string from a literal, optionally assigns arg s into a member string slot, then stores the subobject lookup result into *out and returns out.)
+extern void** ext_00496DF0(void* self, void** out, const char* s);
+// Callee 0x004BE400 (unlifted, 105B): takes a this-object plus two args.
+extern void ext_004BE400(void* self, const char* name, void* value);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD mem_00ADC4F0;   // init-guard flag word (bit 0 = initialized)
+extern DWORD mem_00ADC4EC;   // static slot filled with &mem_0093EC64
+extern DWORD mem_0093EC64;   // .rdata u32 0x00494D00 (address is used as a value)
+extern char  mem_0093F154;   // .rdata "rigTypeName" (address is used as a string)
+
+// @name Unknown::initRigTypeName_00496E80
+// @class Unknown
+// @summary One-time guarded init: resolves a temp object via ext_00496DF0, sets up static slot mem_00ADC4EC on first call, then runs ext_004BE400 on the temp with "rigTypeName".
+// Only passes self through to callees; no direct class field accesses in the original asm.
+void fn_00496E80(void* self) {
+    void* tmp = nullptr;
+    ext_00496DF0(self, &tmp, nullptr);
+
+    if ((mem_00ADC4F0 & 1u) == 0) {
+        mem_00ADC4F0 |= 1u;
+        ext_0067A670(&mem_00ADC4EC, 0);
+        mem_00ADC4EC = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_0093EC64));
+    }
+
+    ext_004BE400(&tmp,
+                 reinterpret_cast<const char*>(&mem_0093F154),
+                 &mem_00ADC4EC);
+}
+} // namespace lift_00496E80
