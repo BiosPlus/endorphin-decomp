@@ -2926,3 +2926,50 @@ void fn_005150D0(void* self, const char* name) {
     ext_00475960(vec, &tmp, &slot, true);
 }
 } // namespace lift_005150D0
+
+// [0x00516B30] sub_00516B30 (165 bytes)
+namespace lift_00516B30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(uint32_t self_ecx, uint32_t arg0);
+extern uint32_t mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
+extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
+
+using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
+using std_string_dtor_fn = void (__thiscall*)(uint32_t);
+
+// @name Unknown::InsertNameIntoStaticSortedVector_00516B30
+// @class Unknown
+// @summary One-time guarded init of the static at 0x00AEBEA8, then builds a temporary std::string from name and inserts it into the sorted vector at *this via ext_00475960 (throw-on-duplicate), and destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+extern void fn_00516B30(uint32_t this_ptr, uint32_t arg0) {
+    constexpr uintptr_t kGuardAddr = 0x00AEBEACu;
+    constexpr uintptr_t kStaticAddr = 0x00AEBEA8u;
+
+    // One-time init guard (bit 0 of the byte at 0x00AEBEAC).
+    auto* guard = reinterpret_cast<uint8_t*>(kGuardAddr);
+    if ((*guard & 1u) == 0) {
+        *guard = static_cast<uint8_t>(*guard | 1u);
+        // ECX = static object; stack argument = this.
+        ext_0067A670(static_cast<uint32_t>(kStaticAddr), this_ptr);
+        *reinterpret_cast<uint32_t*>(kStaticAddr) = 0x00951B4Cu;
+    }
+
+    // Slot holding the address of the static; its address is passed on.
+    uint32_t init_slot = static_cast<uint32_t>(kStaticAddr);
+    uint32_t init_slot_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&init_slot));
+
+    // Temporary std::string built from the caller-supplied C string.
+    uint8_t str_buf[0x20];
+    uint32_t str_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf));
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg0)));
+
+    // ECX for the thiscall is the first dword of *this.
+    uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
+    ext_00475960(self_ecx, str_ptr, init_slot_ptr, 1);
+
+    reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
+}
+} // namespace lift_00516B30
