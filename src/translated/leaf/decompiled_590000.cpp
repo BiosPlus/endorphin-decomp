@@ -4818,3 +4818,53 @@ void fn_0059C6C0(void* self, const char* arg) {
     strDtor(tmpStr);
 }
 } // namespace lift_0059C6C0
+
+// [0x00598ED0] sub_00598ED0 (111 bytes)
+namespace lift_00598ED0 {
+// Known callee 0x0041FF30: sub_0041FF30 (314B, unlifted; exception object constructor used on the throw path)
+extern void ext_0041FF30(void* self, void* arg);
+// Known callee 0x005949D0: getSingleton_005949D0 (Lazily constructs the global singleton at mem_00B4137C on first use (guarded by bit 0 of mem_00B41398), registers its destructor, and returns its address.)
+extern void* ext_005949D0(void);
+// Known callee 0x005A07A0: sub_005A07A0 (Auto-lifted identical-shape clone of 0x0059B2E0 (TreeMap::find).)
+extern void* ext_005A07A0(void* self, void* out_iter, const void* key);
+// Known callee 0x005AE1B0: sub_005AE1B0 (Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).)
+extern void* ext_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc_object, const void* throw_info);
+extern int mem_00925134;   // IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_009D3748;   // ThrowInfo descriptor for the thrown exception type
+
+// @name TreeMap::eraseRequired
+// @class TreeMap
+// @summary Finds key in the tree; throws if it is absent (node == end sentinel), otherwise erases the found node.
+// @field TreeMap +0x08 void* field_0x08
+void fn_00598ED0(void* self, const void* key) {
+    // Tree head sub-object (this+4) is the "self" passed to the tree helpers.
+    void* head = static_cast<uint8_t*>(self) + 0x4;
+
+    // find(key) writes an 8-byte iterator {proxy, node} into iter.
+    void* iter[2] = {nullptr, nullptr};
+    ext_005A07A0(head, iter, key);
+
+    void* proxy = iter[0];
+    void* end_node = lift_field<void*>(head, 0x4);   // [this+8]
+    if (proxy != head) {
+        // Original calls _invalid_parameter_noinfo through the IAT slot and continues.
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    void* node = iter[1];
+    if (node == end_node) {
+        // Not found: build exception object and throw it (noreturn).
+        alignas(8) uint8_t exc[0x10] = {};
+        void* singleton = ext_005949D0();
+        ext_0041FF30(exc, singleton);
+        ext_006A6DD2(exc, &mem_009D3748);
+        return;
+    }
+
+    // Found: erase the node.
+    void* erase_out[2] = {nullptr, nullptr};
+    ext_005AE1B0(head, erase_out, proxy, node);
+}
+} // namespace lift_00598ED0
