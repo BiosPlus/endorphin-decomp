@@ -4968,3 +4968,40 @@ void* __thiscall fn_006290E0(void* self, void* out, const char* s) {
     return out;
 }
 } // namespace lift_006290E0
+
+// [0x0062A3D0] sub_0062A3D0 (140 bytes)
+namespace lift_0062A3D0 {
+// Known callee 0x00474F00: sub_00474F00 (thiscall on self+0x18, takes the local string pointer, returns a string reference)
+extern void* __thiscall ext_00474F00(void* self, void* tmp);
+// Known callee 0x00476360: sub_00476360 (thiscall on self+0x08, takes the local string pointer, returns a DWORD)
+extern uint32_t __thiscall ext_00476360(void* self, void* tmp);
+// Known callee 0x00662610: sub_00662610 (cdecl, constructs the local std::string from a const char* literal)
+extern void __cdecl ext_00662610(void* tmp, const char* literal);
+// MSVCP80 IAT slots: operator=(const char*) and ~basic_string()
+extern void* mem_00924FD4;
+extern void* mem_00924FF4;
+
+// @name Unknown::assignStringAndStoreResult_0062A3D0
+// @class Unknown
+// @summary Builds a local std::string from a literal, optionally assigns arg2 into self+0x18, stores ext_00476360(self+0x08, local) into *out, destroys the local string, and returns out.
+// @field Unknown +0x08 bytes field_0x08
+// @field Unknown +0x18 bytes field_0x18
+uint32_t* fn_0062A3D0(void* self, uint32_t* out, const char* arg2) {
+    alignas(8) unsigned char tmp[0x1c];
+
+    ext_00662610(tmp, reinterpret_cast<const char*>(uintptr_t{0x00A985FC}));
+
+    if (arg2 != nullptr) {
+        void* str = ext_00474F00(static_cast<unsigned char*>(self) + 0x18, tmp);
+        using AssignFn = void*(__thiscall*)(void* self_, const char* s);
+        (*reinterpret_cast<AssignFn*>(&mem_00924FD4))(str, arg2);
+    }
+
+    *out = ext_00476360(static_cast<unsigned char*>(self) + 0x08, tmp);
+
+    using DtorFn = void(__thiscall*)(void* self_);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
+
+    return out;
+}
+} // namespace lift_0062A3D0
