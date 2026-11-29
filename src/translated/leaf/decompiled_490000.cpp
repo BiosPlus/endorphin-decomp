@@ -3587,3 +3587,49 @@ void fn_00491FE0(void* self, void** out, void* arg2, char* arg3, uint32_t arg4) 
     out[1] = result;
 }
 } // namespace lift_00491FE0
+
+// [0x004920A0] sub_004920A0 (166 bytes)
+namespace lift_004920A0 {
+extern void ext_004917B0(void* end, uint32_t one, uint32_t arg_a, void* self, uint32_t arg_b, uint32_t flag);
+// Known callee 0x00491FE0: Vector124::insert_one (Single-element insert into a 124-byte-element vector (debug-checked); writes {self, new iterator} to out.)
+void __thiscall ext_00491FE0(void* self, void** out, void* arg2, char* arg3, uint32_t arg4);
+extern uint32_t mem_00925134;
+
+// @name Vector124::push_back_or_insert_one
+// @class Vector124
+// @summary Appends one 124-byte element in place when spare capacity exists; otherwise falls back to insert_one.
+// @field Vector124 +0x04 char* field_0x04
+// @field Vector124 +0x08 char* field_0x08
+// @field Vector124 +0x0C char* field_0x0C
+void __thiscall fn_004920A0(void* self, uint32_t arg) {
+    constexpr ptrdiff_t kElemSize = 124;
+
+    char* begin = lift_field<char*>(self, 0x04);
+    char* end = lift_field<char*>(self, 0x08);
+    char* cap = lift_field<char*>(self, 0x0C);
+
+    // Current element count (0 when begin is null).
+    int32_t size = (begin != nullptr) ? static_cast<int32_t>((end - begin) / kElemSize) : 0;
+    int32_t capacity = (begin != nullptr)
+        ? static_cast<int32_t>((cap - begin) / kElemSize)
+        : 0;
+
+    if (begin != nullptr && size < capacity) {
+        // Spare capacity: construct the new element at end, then bump end.
+        uint32_t flag = 0;
+        ext_004917B0(end, 1, arg, self, arg, flag);
+        lift_field<char*>(self, 0x08) = end + kElemSize;
+        return;
+    }
+
+    // Slow path: debug range check, then delegate to insert_one.
+    using InvalidParamFn = void(__cdecl*)();
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+        invalid_param();
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00491FE0(self, out, self, end, arg);
+}
+} // namespace lift_004920A0
