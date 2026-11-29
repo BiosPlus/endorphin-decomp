@@ -3090,3 +3090,65 @@ void __stdcall fn_006C4BB0(int64_t* p, int64_t* q) {
     }
 }
 } // namespace lift_006C4BB0
+
+// [0x006C9960] sub_006C9960 (112 bytes)
+namespace lift_006C9960 {
+// Known callee 0x006DE7C0: sub_006DE7C0 (432B). Receiver in ECX, one stack argument.
+extern void* __thiscall ext_006DE7C0(void* self, void* arg);
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t __fastcall ext_006DEEC0(void* self);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+
+// @name Unknown::resolveChain_006C9960
+// @class Unknown
+// @summary Resolves up to three optional handles through this->field_0x4c and the ext_006DE7C0 lookup, then returns the int32 value from ext_006DEEC0 on the final handle; on failure, calls ext_006E7440 on this+0x50 with index 0 and returns 0.
+// @field Unknown +0x4c void* field_0x4c
+int32_t __thiscall fn_006C9960(void* self, void* a, void* b, void* c) {
+    int32_t result = 0;
+    bool failed = false;
+
+    void* cur = lift_field<void*>(self, 0x4c);
+
+    // Stage 1: optional lookup on a.
+    if (a != nullptr) {
+        cur = ext_006DE7C0(cur, a);
+    }
+    if (cur == nullptr && a != nullptr) {
+        failed = true;
+    }
+
+    // Stage 2: optional lookup on b.
+    if (!failed) {
+        if (b != nullptr) {
+            cur = ext_006DE7C0(cur, b);
+        }
+        if (cur == nullptr && b != nullptr) {
+            failed = true;
+        }
+    }
+
+    // Stage 3: optional lookup on c, then getter on the resolved handle.
+    if (!failed) {
+        if (c != nullptr) {
+            cur = ext_006DE7C0(cur, c);
+        }
+        if (cur == nullptr) {
+            failed = true;
+        } else {
+            result = ext_006DEEC0(cur);
+            if (result == 0) {
+                failed = true;
+            }
+        }
+    }
+
+    if (failed) {
+        // Fallback path: result is already 0 here; the callee's return value is discarded.
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x50, 0);
+        result = 0;
+    }
+
+    return result;
+}
+} // namespace lift_006C9960
