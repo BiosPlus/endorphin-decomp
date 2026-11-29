@@ -3585,3 +3585,44 @@ void fn_0040B8A0(void* self) {
 }
 } // namespace lift_0040B5B0
 } // namespace lift_0040B8A0
+
+// [0x00401A70]
+namespace lift_00401A70 {
+extern void ext_005877B0();
+extern void ext_0065F2A0();
+
+// @name Object::~Object
+// @class Object
+// @summary Destructor: destroys member at +0xE4, then runs base cleanup.
+// @field Object +0xE4 uint8_t member_0xE4
+void sub_00401A70(void* thisPtr) {
+    using Fn = void(__attribute__((thiscall)) *)(void*);
+    char* self = static_cast<char*>(thisPtr);
+    reinterpret_cast<Fn>(ext_0065F2A0)(self + 0xE4);
+    reinterpret_cast<Fn>(ext_005877B0)(self);
+}
+} // namespace lift_00401A70
+
+// [0x004027B0]
+namespace lift_004027B0 {
+extern void __fastcall ext_004025B0(void* self, void* edx, void* a, void* b);
+extern void __fastcall ext_00673C20(void* self);
+extern void (__stdcall* mem_00925134)();
+
+// @name Container::assignRange
+// @class Container
+// @summary Loops over a range, validating the iterator against the end and calling the per-element handler.
+void __fastcall fn_004027B0(void* self, void* /*edx*/, void* it, void* cur, void* itCheck, void* last)
+{
+    for (;;) {
+        if (it == nullptr || it != itCheck) {
+            mem_00925134();
+        }
+        if (cur == last) {
+            return;
+        }
+        ext_00673C20(&it);
+        ext_004025B0(self, nullptr, it, cur);
+    }
+}
+} // namespace lift_004027B0
