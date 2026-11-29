@@ -4226,3 +4226,26 @@ void* fn_005037D0(void* self, void** out, const void* src) {
     return out;
 }
 } // namespace lift_005037D0
+
+// [0x005029E0] sub_005029E0 (114 bytes)
+namespace lift_005029E0 {
+// Known callee 0x004FFAC0: getStaticSingleton_004FFAC0 (One-time guarded initializer for the static object at 0x00AEB294; returns its address.)
+extern void* ext_004FFAC0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// MSVC runtime IAT slots used by the original std::string ctor/dtor; replaced by real std::string.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name insertUniqueNamed_005029E0
+// @summary Fetches the static singleton, copies the name into a std::string, and inserts it into the sorted vector owned by this object (throws on duplicate via callee).
+// @field Unknown +0x00 void* field_0x00
+void fn_005029E0(void* self, const char* name) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    void* singleton = ext_004FFAC0();
+    std::string str(name);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, &str, &singleton, true);
+}
+} // namespace lift_005029E0
