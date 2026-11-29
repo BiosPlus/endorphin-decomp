@@ -4748,3 +4748,52 @@ int32_t fn_0041FDA0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
     return result;
 }
 } // namespace lift_0041FDA0
+
+// [0x0041A700] sub_0041A700 (134 bytes)
+namespace lift_0041A700 {
+extern void __thiscall ext_0041A260(void* self, void* p, uint32_t n, uint32_t flag, uint32_t x);
+extern void* mem_00925134;
+
+// @name RangeView::sliceInto
+// @class RangeView
+// @summary Validates the [begin,end) range, calls ext_0041A260 on it, then writes {this, newEnd} to *out.
+// @field RangeView +0x04 uint32_t field_0x04
+// @field RangeView +0x08 uint32_t field_0x08
+static void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void(__cdecl**)()>(&mem_00925134))();
+}
+
+void __thiscall fn_0041A700(void* self, uint32_t* out, void* arg2, uint32_t arg3, uint32_t arg4) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    uint32_t ebx = 0;
+
+    if (begin != 0 && end != begin) {
+        if (begin > end) {
+            invalid_parameter_noinfo();
+        }
+        if (arg2 == nullptr || arg2 != self) {
+            invalid_parameter_noinfo();
+        }
+        ebx = arg3 - begin;
+    }
+
+    ext_0041A260(self, arg2, arg3, 1, arg4);
+
+    begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter_noinfo();
+    }
+
+    uint32_t newEnd = begin + ebx;
+    if (newEnd > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter_noinfo();
+    }
+    if (newEnd < begin) {
+        invalid_parameter_noinfo();
+    }
+
+    lift_field<void*>(out, 0) = self;
+    lift_field<uint32_t>(out, 4) = newEnd;
+}
+} // namespace lift_0041A700
