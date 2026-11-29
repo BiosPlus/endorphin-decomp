@@ -2832,3 +2832,44 @@ void fn_004EE430(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004EE430
+
+// [0x004EE4E0] sub_004EE4E0 (165 bytes)
+namespace lift_004EE4E0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AE79E8;
+extern int mem_00AE79E4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name RegisterNameOnce_004EE4E0
+// @summary One-time init of the static object at 0xAE79E4 (guard bit 0 of 0xAE79E8), then builds a std::string from name and inserts it into the vector referenced by self, throwing on duplicate.
+// @field Unknown +0x00 void* field_0x00
+void fn_004EE4E0(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+
+    // One-time static initialization guarded by bit 0 of 0xAE79E8.
+    if ((lift_field<uint8_t>(&mem_00AE79E8, 0) & 1) == 0) {
+        lift_field<uint32_t>(&mem_00AE79E8, 0) |= 1u;
+        // The stack argument passed to ext_0067A670 is a dead register save; the
+        // first DWORD it writes is overwritten immediately below, so 0 is equivalent.
+        ext_0067A670(&mem_00AE79E4, 0);
+        lift_field<uint32_t>(&mem_00AE79E4, 0) = 0x0094BDACu;
+    }
+
+    // Build a temporary std::string from name (MSVCP80 ctor via IAT slot).
+    alignas(8) unsigned char tmpStr[0x1C];
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmpStr, name);
+
+    // a2 is a pointer to a stack slot holding the address of the static object.
+    void* slot = reinterpret_cast<void*>(&mem_00AE79E4);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmpStr, &slot, true);
+
+    // Destroy the temporary string (MSVCP80 dtor via IAT slot).
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpStr);
+}
+} // namespace lift_004EE4E0
