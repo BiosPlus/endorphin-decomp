@@ -2973,3 +2973,34 @@ extern void fn_00516B30(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_00516B30
+
+// [0x00516BE0] sub_00516BE0 (165 bytes)
+namespace lift_00516BE0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00AEBEB4;
+extern int mem_00AEBEB0;
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) import slot
+extern int mem_00924FF4; // MSVCP80 basic_string::~basic_string import slot
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00516BE0
+// @class Unknown
+// @summary Lazily initialises a static object, builds a std::string from the const char* argument, and inserts it into the sorted vector referenced by self with the duplicate-throws flag set.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_00516BE0(void* self, const char* name) {
+    if ((mem_00AEBEB4 & 1) == 0) {
+        mem_00AEBEB4 |= 1;
+        ext_0067A670(&mem_00AEBEB0);
+        mem_00AEBEB0 = 0x951c24;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(name);
+    void* const staticRef = &mem_00AEBEB0;
+    void* const vec = *static_cast<void**>(self);
+    (void)ext_00475960(vec, &tmp, &staticRef, true);
+}
+} // namespace lift_00516BE0
