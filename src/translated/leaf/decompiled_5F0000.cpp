@@ -3989,3 +3989,67 @@ void* fn_005F1E70(void* arg) {
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_005F1E70
+
+// [0x005FB2D0] sub_005FB2D0 (335 bytes)
+namespace lift_005FB2D0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (store c_str() as the message, set vtable, copy-construct std::string at +0x0C).
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (copies the type_info name of the global type object into dst, returns dst).
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x005F98A0: sub_005F98A0 (391B). Thiscall: this = new object, one stack arg = typed pointer from the dynamic cast.
+extern void* ext_005F98A0(void* self, void* typed);
+// Known callee 0x005FB060: sub_005FB060 (433B). Thiscall: this = new object, no stack args.
+extern void* ext_005FB060(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new; takes the allocation size, returns the block in eax).
+extern void* ext_006A5C62(DWORD size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (never returns).
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (obj, VFDelta, SrcType, TargetType, isReference).
+extern void* ext_006A6E9E(const void* obj, int vfDelta, const void* srcType, const void* dstType, int isReference);
+
+// IAT slots: MSVCP80 std::string ctor from const char* and std::string operator+ (both through the slot pointer).
+extern void* mem_00924FE4;
+extern void* mem_00924FD0;
+// Data / rdata references pushed as immediates in the original.
+extern const BYTE mem_0092F9D4[];
+extern const BYTE mem_009D47A4[];
+extern const BYTE mem_00A2E2F8[];
+extern const BYTE mem_00A36F20[];
+
+using CStrCtorFn = void* (*)(void* self, const char* s);
+using StrPlusFn = void* (*)(void* sret, const void* lhs, const void* rhs);
+
+// @name createTypedObjectOrThrow
+// @summary If arg is non-null, dynamic_cast it to the target type and return a new 0x230-byte object constructed from the cast result (throws an exception carrying a type-name message when the cast fails); if arg is null, return a new default-constructed 0x230-byte object. Returns null on allocation failure. The return value is the callee's eax on the success paths. SEH frame omitted.
+void* fn_005FB2D0(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x230);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_005FB060(obj);
+    }
+
+    void* typed = ext_006A6E9E(arg, 0, mem_00A2E2F8, mem_00A36F20, 0);
+    if (typed == nullptr) {
+        // Build "<prefix><type name>" and throw it wrapped in the exception object.
+        BYTE nameBuf[0x20];
+        BYTE prefixBuf[0x20];
+        BYTE combinedBuf[0x20];
+        BYTE excBuf[0x20];
+
+        void* typeName = ext_0041CDA0(nameBuf);
+        void* prefixStr = (*reinterpret_cast<CStrCtorFn*>(&mem_00924FE4))(prefixBuf, reinterpret_cast<const char*>(mem_0092F9D4));
+        void* combined = (*reinterpret_cast<StrPlusFn*>(&mem_00924FD0))(combinedBuf, prefixStr, typeName);
+        ext_00403560(excBuf, combined);
+        ext_006A6DD2(excBuf, mem_009D47A4);
+        return nullptr;  // unreachable: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x230);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_005F98A0(obj, typed);
+}
+} // namespace lift_005FB2D0
