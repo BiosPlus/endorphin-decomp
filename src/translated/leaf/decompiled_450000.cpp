@@ -2255,3 +2255,52 @@ int32_t fn_0045E830(void* self, uint32_t key) {
     return counter;
 }
 } // namespace lift_0045E830
+
+// [0x0045E8A0] sub_0045E8A0 (113 bytes)
+namespace lift_0045E8A0 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08; used here as a guest object pointer.)
+extern uint32_t ext_00594000(void);
+// Known callee 0x00451AE0: ForwardSubobjectArg_00451AE0 (Forwards the address of its single stack argument to ext_00451670, passing self+0x14 as the receiver.)
+extern void ext_00451AE0(void* self, void* arg);
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8; takes one stack argument, returns guest pointer.)
+extern uint32_t ext_00468180(uint32_t arg);
+// Known callee 0x00468F40: sub_00468F40 (Member forwarding thunk: loads subobject pointer at +0x2C and tail-calls sub_004AEC80.)
+extern void ext_00468F40(void* self);
+
+namespace {
+// Guest addresses are 32-bit values stored in lifted memory; convert at the boundary.
+inline void* gptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+inline uint32_t gaddr(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+} // namespace
+
+// @name Unknown::forwardSubobjects_0045E8A0
+// @class Unknown
+// @summary Forwards three subobject addresses (self+0x248/+0x24C/+0x250, or null if self is null) through the global object chain, then passes self+0x250 to sub_00468180 and forwards the result to sub_00468F40.
+// @field Unknown +0x248 uint8_t field_0x248 // subobject; only its address is taken
+// @field Unknown +0x24C uint8_t field_0x24C // subobject; only its address is taken
+// @field Unknown +0x250 uint8_t field_0x250 // subobject; only its address is taken
+void fn_0045E8A0(void* self) {
+    const uint32_t esi = gaddr(self);
+
+    // edi = self ? self+0x248 : 0
+    uint32_t edi = esi ? esi + 0x248u : 0u;
+    uint32_t eax = ext_00594000();
+    // ecx = [eax+0x2DC] of the global object
+    uint32_t ecx = lift_field<uint32_t>(gptr(eax), 0x2DC);
+    ext_00451AE0(gptr(ecx), gptr(edi));
+
+    // edi = self ? self+0x24C : 0
+    edi = esi ? esi + 0x24Cu : 0u;
+    eax = ext_00594000();
+    // eax = [eax+0x26C]; ecx = [eax+0x58]
+    eax = lift_field<uint32_t>(gptr(eax), 0x26C);
+    ecx = lift_field<uint32_t>(gptr(eax), 0x58);
+    ext_00451AE0(gptr(ecx), gptr(edi));
+
+    // arg = self ? self+0x250 : 0 (same result on both original paths)
+    uint32_t arg = esi ? esi + 0x250u : 0u;
+    eax = ext_00468180(arg);
+    ecx = eax;
+    ext_00468F40(gptr(ecx));
+}
+} // namespace lift_0045E8A0
