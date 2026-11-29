@@ -7855,3 +7855,31 @@ void fn_0050BE80(void* dest, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_0050BE80
+
+// [0x0050BF30]
+namespace lift_0050BF30 {
+// @name UnknownClass::medianOfThreeOrNinther_0050BF30
+// @summary Computes median-of-3 (or Tukey's ninther when count > 40) over 36-byte elements using ext_0050B6A0.
+
+extern void ext_0050B6A0(void* a, void* b, void* c);
+
+void fn_0050BF30(void* first, void* mid, void* last) {
+    char* p_first = static_cast<char*>(first);
+    char* p_mid = static_cast<char*>(mid);
+    char* p_last = static_cast<char*>(last);
+
+    int32_t count = static_cast<int32_t>(p_last - p_first) / 36;
+    if (count > 40) {
+        int32_t step = (count + 1) / 8;
+        int32_t esi = step * 36;
+        int32_t ebx = step * 72;
+
+        ext_0050B6A0(p_first, p_first + esi, p_first + ebx);
+        ext_0050B6A0(p_mid - esi, p_mid, p_mid + esi);
+        ext_0050B6A0(p_last - ebx, p_last - esi, p_last);
+        ext_0050B6A0(p_first + esi, p_mid, p_last - esi);
+    } else {
+        ext_0050B6A0(p_first, p_mid, p_last);
+    }
+}
+} // namespace lift_0050BF30
