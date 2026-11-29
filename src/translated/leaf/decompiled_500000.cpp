@@ -4927,3 +4927,45 @@ void fn_00502BE0(void* self, const char* a1) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_00502BE0
+
+// [0x0050E1D0] sub_0050E1D0 (140 bytes)
+namespace lift_0050E1D0 {
+extern void* ext_00662610(void* self, void* buf, const char* s);
+extern void* ext_00474F00(void* self, void* buf, const char* s);
+extern void* ext_00476360(void* self, void* buf);
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::assignStringFromSource
+// @class Unknown
+// @summary Builds a temporary std::string, optionally assigns it from a source C string into this->+0x18, then stores the result of this->+0x08 processing of the temporary into *out and returns out.
+// @field Unknown +0x08 void* field_0x08 (sub-object passed to ext_00476360)
+// @field Unknown +0x18 void* field_0x18 (sub-object passed to ext_00474F00)
+void** fn_0050E1D0(void* self, void** out, const char* src) {
+    alignas(8) uint8_t tmp[0x1C] = {};
+
+    // Construct temporary from the literal at .rdata 0x00A41A58.
+    const char* lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00A41A58));
+    ext_00662610(self, tmp, lit);
+
+    if (src != nullptr) {
+        void* sub = static_cast<uint8_t*>(self) + 0x18;
+        void* target = ext_00474F00(sub, tmp, src);
+
+        // Original: ecx = eax; call std::string::operator= via import slot (no stack args pushed).
+        using AssignFn = void* (*)(void* thisObj);
+        auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+        assign(target);
+    }
+
+    void* result = ext_00476360(static_cast<uint8_t*>(self) + 0x08, tmp);
+    *out = result;
+
+    // Destroy temporary string via import slot.
+    using DtorFn = void (*)(void* thisObj);
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+
+    return out;
+}
+} // namespace lift_0050E1D0
