@@ -2374,3 +2374,47 @@ void fn_004E4B80(void* self, const char* arg1) {
                        true);
 }
 } // namespace lift_004E4B80
+
+// [0x004E4C30] sub_004E4C30 (165 bytes)
+namespace lift_004E4C30 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: one-time constructor for the static object at mem_00AE6494 (called with ECX = object, no stack args at this call site)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00AE6498;  // guard word (bit 0 = initialized)
+extern int mem_00AE6494;  // static object storage; first dword is its vtable pointer
+// MSVCP80 import slots: std::basic_string<char> ctor(const char*) and dtor()
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004E4C30
+// @class Unknown
+// @summary Lazily initializes a static object, then inserts a std::string copy of a1 into the sorted vector at *this, throwing on duplicate.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_004E4C30(void* self, const char* a1) {
+    if ((mem_00AE6498 & 1) == 0) {
+        mem_00AE6498 |= 1;
+        ext_0067A670(&mem_00AE6494);
+        mem_00AE6494 = 0x0094A6F4;
+    }
+
+    using StrCtor = void(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    auto str_ctor = reinterpret_cast<StrCtor>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Temporary std::string (MSVC layout), destroyed on scope exit like the original SEH unwind.
+    alignas(8) unsigned char buf[32];
+    void* tmp = buf;
+    str_ctor(tmp, a1);
+    struct TmpGuard {
+        StrDtor dtor;
+        void* obj;
+        ~TmpGuard() { dtor(obj); }
+    } guard{str_dtor, tmp};
+
+    void* slot = &mem_00AE6494;
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+}
+} // namespace lift_004E4C30
