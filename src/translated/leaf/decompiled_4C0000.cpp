@@ -3167,3 +3167,91 @@ void fn_004C6B10(void* self, void* out_range, void* range, uint32_t value) {
     }
 }
 } // namespace lift_004C6B10
+
+// [0x004C4500] sub_004C4500 (228 bytes)
+namespace lift_004C4500 {
+// Known callee 0x006404E0: sub_006404E0 (thiscall-style: ecx = first arg, one stack arg, callee cleans).
+extern uint32_t ext_006404E0(uint32_t self, uint32_t arg);
+// Known callee 0x00673C20: sub_00673C20 (advanceCursorSkipFlagged). Takes the address of a cursor slot.
+extern void ext_00673C20(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern void* mem_00925134;
+
+namespace {
+
+// Guest addresses are carried as uint32_t; these helpers bridge to real host pointers.
+inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+inline uint32_t load_u32(uint32_t addr) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+} // namespace
+
+// @name Unknown::DispatchToCircularNodes_004C4500
+// @class Unknown
+// @summary Returns arg2 (or sub_006404E0(arg2, arg3) when arg3 is non-zero) if the list at self+0x04 is empty; otherwise walks the circular list, invoking virtual slot 2 on each node's object at +0x28 with the transformed value, then virtual slot 0 on arg5 when non-null. Returns 0x00B53B30 when self+0x08 is zero.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field CircularNode +0x00 uint32_t field_0x00
+// @field CircularNode +0x04 uint32_t field_0x04
+// @field CircularNode +0x28 uint32_t field_0x28
+extern uint32_t fn_004C4500(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    if (load_u32(self + 0x08) == 0) {
+        return 0x00B53B30u;
+    }
+
+    uint32_t result = arg2;
+    if (arg3 != 0) {
+        result = ext_006404E0(arg2, arg3);
+    }
+
+    const uint32_t head = load_u32(self + 0x04);
+    const uint32_t cur = load_u32(head);   // first node of the circular list
+    uint32_t cursor = self;                // advanced by ext_00673C20 each pass
+
+    while (true) {
+        if (cursor == 0 || cursor != self) {
+            invalid_parameter();
+        }
+
+        if (cur == head) {
+            break;
+        }
+
+        if (cur == load_u32(self + 0x04)) {
+            invalid_parameter();
+        }
+
+        // Object at node+0x28; its vtable is at [obj], and slot 2 is at [vtbl + 8].
+        const uint32_t obj = load_u32(cur + 0x28);
+        const uint32_t vtbl = load_u32(obj);
+
+        uint32_t value = result;
+        if (arg4 != 0) {
+            value = ext_006404E0(result, arg4);
+        }
+
+        using SlotFn = void(__thiscall*)(uint32_t self, uint32_t arg);
+        const uint32_t slot = load_u32(vtbl + 0x08);
+        reinterpret_cast<SlotFn>(static_cast<uintptr_t>(slot))(obj, value);
+
+        if (arg5 != 0) {
+            using ReleaseFn = void(__thiscall*)(uint32_t self);
+            const uint32_t release_vtbl = load_u32(arg5);
+            const uint32_t release_slot = load_u32(release_vtbl);
+            reinterpret_cast<ReleaseFn>(static_cast<uintptr_t>(release_slot))(arg5);
+        }
+
+        ext_00673C20(&cursor);
+    }
+
+    return result;
+}
+} // namespace lift_004C4500
