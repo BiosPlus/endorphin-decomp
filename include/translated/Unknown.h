@@ -142,6 +142,7 @@ struct Unknown_Fields {
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t* field_0x00 (pointer to range-holder struct)  (evidence: 0x0067A670, 0x0067F8F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* sortedVector (dereferenced; passed as ECX to sub_00475960)  (evidence: 0x00526CC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobject  (evidence: 0x006616C0, 0x0079E410) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    table  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    target  (evidence: 0x00466910) // CONFLICT: multiple definitions at +0x0

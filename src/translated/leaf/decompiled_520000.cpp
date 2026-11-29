@@ -2693,3 +2693,53 @@ uint32_t* fn_00524480(void* self, uint32_t* out, const char* p) {
     return out;
 }
 } // namespace lift_00524480
+
+// [0x00526CC0] sub_00526CC0 (114 bytes)
+namespace lift_00526CC0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x00524750: sub_00524750 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern void* ext_00524750();
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+using std_string_ctor_fn = void (*)(void* self_str, const char* s);
+using std_string_dtor_fn = void (*)(void* self_str);
+
+// Destroys the temporary std::string on scope exit (mirrors the original SEH unwind cleanup).
+struct TempStdStringGuard {
+    void* str;
+    std_string_dtor_fn dtor;
+    ~TempStdStringGuard() {
+        dtor(str);
+    }
+};
+
+} // namespace
+
+// @name Unknown::insertCStringUniqueWithThrowStaticSlot_00526CC0
+// @class Unknown
+// @summary Fetches a static slot via sub_00524750, builds a temporary std::string from the C-string argument, and inserts it into the sorted vector at *self with the throw-on-duplicate flag set.
+// @field Unknown +0x00 void* sortedVector (dereferenced; passed as ECX to sub_00475960)
+void fn_00526CC0(void* self, const char* key) {
+    // Slot holding the result of sub_00524750; its address is passed as a2.
+    uint32_t ctx_slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00524750()));
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from the C string.
+    alignas(4) uint8_t str_buf[0x1C];
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        static_cast<void*>(str_buf), key);
+    std_string_dtor_fn str_dtor =
+        reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4));
+    TempStdStringGuard str_guard{static_cast<void*>(str_buf), str_dtor};
+
+    // ECX for the thiscall is the first dword of *self.
+    uint32_t self_ecx = *reinterpret_cast<uint32_t*>(self);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)),
+                 static_cast<const void*>(str_buf),
+                 static_cast<const void*>(&ctx_slot),
+                 true);
+}
+} // namespace lift_00526CC0
