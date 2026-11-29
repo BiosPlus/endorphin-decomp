@@ -2171,3 +2171,47 @@ void fn_005D9E00(void* self, float a1) {
     ext_0065C650(lockObj);
 }
 } // namespace lift_005D9E00
+
+// [0x005DDDE0] sub_005DDDE0 (165 bytes)
+namespace lift_005DDDE0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// The call site pushes no stack argument, so only ECX (self) is passed.
+extern void ext_0067A670(void* self);
+extern int mem_00B45A94;
+extern int mem_00B45A90;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStrIntoSortedVectorChecked_005DDDE0
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B45A90 (guard bit 0 of mem_00B45A94), then builds a temporary std::string from a1 and inserts it into the sorted vector at *self via ext_00475960 with the throw flag set; destroys the temporary afterwards.
+// @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object; read as *self)
+void fn_005DDDE0(void* self, const char* a1) {
+    using StringCtorFn = void (*)(void* thisPtr, const char* s);
+    using StringDtorFn = void (*)(void* thisPtr);
+
+    // One-time guarded init of the static object at mem_00B45A90.
+    if ((*reinterpret_cast<uint32_t*>(&mem_00B45A94) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00B45A94) |= 1u;
+        ext_0067A670(&mem_00B45A90);
+        *reinterpret_cast<uint32_t*>(&mem_00B45A90) = 0x00965D44u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from a1
+    // through the MSVCP80 IAT slot.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(tmp, a1);
+
+    // Second argument: pointer to a local slot holding the address of the static object.
+    const void* keySlot = reinterpret_cast<const void*>(&mem_00B45A90);
+
+    // Sorted vector is the object pointed to by *self; insert with the throw flag set.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &keySlot, true);
+
+    // Destroy the temporary through the MSVCP80 IAT slot.
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005DDDE0
