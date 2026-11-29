@@ -3144,3 +3144,23 @@ void __thiscall fn_005CD450(void* self, const char* name) {
     (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4))(str_tmp);
 }
 } // namespace lift_005CD450
+
+// [0x005CD4D0] sub_005CD4D0 (114 bytes)
+namespace lift_005CD4D0 {
+extern void* ext_005C7040();
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00924FE4;  // std::string ctor IAT slot (metadata only)
+extern int mem_00924FF4;  // std::string dtor IAT slot (metadata only)
+
+// @name Unknown::insertUniqueKey_005CD4D0
+// @class Unknown
+// @summary Builds a std::string from text, inserts it into the vector held at this+0x00 with a3=true (duplicate throws), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005CD4D0(void* self, const char* text) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    void* key = ext_005C7040();
+    std::string tmp(text);
+    ext_00475960(lift_field<void*>(self, 0x00), &tmp, &key, true);
+}
+} // namespace lift_005CD4D0
