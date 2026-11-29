@@ -3170,3 +3170,21 @@ void fn_00526B30(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_00526B30
+
+// [0x00524510] sub_00524510 (36 bytes)
+namespace lift_00524510 {
+// Known callee 0x00524480: ResolveStringIntoOut (Builds a std::string via ext_00662610 (literal 0xA438A8), optionally assigns through ext_00474F00 when p != null, stores ext_00476360's result into *out, destroys the string, returns out.)
+extern uint32_t* ext_00524480(void* self, uint32_t* out, const char* p);
+// Known callee 0x00524130: InsertStaticNameIntoSortedVector_00524130 (Inserts a copy of the C string argument into the sorted vector referenced by self+0x00, after one-time initialization of a static guarded object at 0x00AED2A4.)
+extern void ext_00524130(void* self, const char* name);
+extern int mem_00952940;
+extern int mem_00952C14;
+
+// @name InsertNetworkConnectorNumHiddenNodes
+// @summary Resolves the "NetworkConnectorData" string via ext_00524480 into a stack slot, then inserts "numHiddenNodes" into the sorted vector at that slot via ext_00524130.
+void fn_00524510(void* self) {
+    uint32_t slot = 0; // original pushed the caller's ECX here; callee overwrites it with the result
+    ext_00524480(self, &slot, reinterpret_cast<const char*>(&mem_00952940));
+    ext_00524130(&slot, reinterpret_cast<const char*>(&mem_00952C14));
+}
+} // namespace lift_00524510
