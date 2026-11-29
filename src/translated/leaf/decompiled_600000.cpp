@@ -6905,3 +6905,32 @@ void* fn_0060ACD0(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4, uint
 }
 } // namespace lift_004BB6C0
 } // namespace lift_0060ACD0
+
+// [0x0060EB30] sub_0060EB30 (95 bytes)
+namespace lift_0060EB30 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+extern void ext_006A6C87(uint32_t arg);
+extern void ext_00609850();
+extern int mem_00B485B0;
+extern int mem_00B48594;
+extern int mem_00924EF4;
+extern int mem_00924FC4;
+
+// @name StaticInitOnce_0060EB30
+// @summary One-time guarded initializer: on first call sets bit 0 of mem_00B485B0, calls ext_0066AD10(&mem_00B48594, 0x00A9500C) and ext_006A6C87(0x0091EA10); always returns &mem_00B48594. The SEH frame push/pop on fs:[0] is runtime exception plumbing and is omitted.
+void* fn_0060EB30(void* self) {
+    (void)self;
+    // Metadata-only references: the original asm reads these rdata constants and
+    // lists ext_00609850 as a callee, but this path never calls or loads them.
+    (void)&mem_00924EF4;
+    (void)&mem_00924FC4;
+    (void)&ext_00609850;
+    if ((mem_00B485B0 & 1) == 0) {
+        mem_00B485B0 |= 1;
+        ext_0066AD10(&mem_00B48594, 0x00A9500Cu);
+        ext_006A6C87(0x0091EA10u);
+    }
+    return &mem_00B48594;
+}
+} // namespace lift_0060EB30
