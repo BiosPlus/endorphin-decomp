@@ -2180,3 +2180,25 @@ void* sub_004FB660(void* self, std::string name)
     return nullptr;
 }
 } // namespace lift_004FB660
+
+// [0x004F03D0] sub_004F03D0 (81 bytes)
+namespace lift_004F03D0 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void ext_004A6970(void* self, const void* arg);
+// MSVCP80 import slot (std::basic_string<char> copy constructor, __thiscall).
+extern int mem_00924FE0;
+
+// @name copyConstruct_004F03D0
+// @class Unknown
+// @summary Copy-constructs an object from a const source: copies a std::string at +0x00 and a PtrVector at +0x1c, returns this.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c PtrVector field_0x1c
+void* fn_004F03D0(void* self, const void* other) {
+    using StringCopyCtor = void* (__thiscall*)(void* self, const void* other);
+    auto string_copy_ctor = *reinterpret_cast<StringCopyCtor*>(&mem_00924FE0);
+
+    string_copy_ctor(self, other);
+    ext_004A6970(static_cast<uint8_t*>(self) + 0x1c, other);
+    return self;
+}
+} // namespace lift_004F03D0
