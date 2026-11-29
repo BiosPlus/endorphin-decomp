@@ -4153,3 +4153,35 @@ void fn_005C2690(void* self, const char* a1) {
     reinterpret_cast<InsertFn>(reinterpret_cast<void*>(&ext_00475960))(vec, &tmp, &slot, true);
 }
 } // namespace lift_005C2690
+
+// [0x005CE210]
+namespace lift_005CE210 {
+// 0x1c-byte MSVC8 std::string passed by value
+struct StdString28 { unsigned char raw[0x1c]; };
+
+extern void* ext_005CDFB0();
+extern void ext_005CE010(StdString28 s, int flag);
+extern void ext_005CE110(StdString28 s, int flag);
+extern void* mem_00A9EDCC;
+extern void* mem_00A9EF18;
+extern void* mem_00924FE4; // basic_string::basic_string(const char*) (thiscall, IAT)
+
+static void construct_string(StdString28* out, const char* src)
+{
+    typedef void (__thiscall *Ctor)(StdString28*, const char*);
+    (*(Ctor*)&mem_00924FE4)(out, src);
+}
+
+// @name registerStaticEntries_005CE210
+// @summary Initializes the static object, then registers two string entries via the helper register functions.
+void sub_005CE210()
+{
+    ext_005CDFB0();
+    StdString28 a;
+    construct_string(&a, *(const char**)&mem_00A9EDCC);
+    ext_005CE010(a, 1);
+    StdString28 b;
+    construct_string(&b, *(const char**)&mem_00A9EF18);
+    ext_005CE110(b, 1);
+}
+} // namespace lift_005CE210
