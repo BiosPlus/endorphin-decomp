@@ -5642,3 +5642,32 @@ void fn_0062DE20(void* name, bool flag) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(name);
 }
 } // namespace lift_0062DE20
+
+// [0x0062B8F0] sub_0062B8F0 (60 bytes)
+namespace lift_0062B8F0 {
+// Known callee 0x0066AC90: sub_0066AC90
+extern void ext_0066AC90(void*);
+extern int mem_00A950BC;
+extern int mem_00B5CE94;
+// IAT slots: MSVCR80 type_info::_name_internal_method, MSVCP80 basic_string(const char*)
+extern int mem_00925354;
+extern int mem_00924FE4;
+
+// @name passThroughArgAfterTypeNameString_0062B8F0
+// @summary Builds a std::string from type_info name of a global, calls sub_0066AC90 with the first argument, and returns that argument.
+void* fn_0062B8F0(void* self) {
+    typedef const char* (__thiscall* NameFn)(void* thisPtr, void* node);
+    typedef void* (__thiscall* StrCtorFn)(void* thisPtr, const char* s);
+
+    // call dword ptr [0x925354]: type_info::_name_internal_method, ecx = &mem_00A950BC
+    const char* typeName = (*reinterpret_cast<NameFn*>(&mem_00925354))(
+        reinterpret_cast<void*>(&mem_00A950BC), reinterpret_cast<void*>(&mem_00B5CE94));
+
+    // Temporary std::string (28 bytes, as reserved by the asm: sub esp, 0x1c). Never destroyed in the original.
+    unsigned char strObj[0x1c];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(strObj, typeName);
+
+    ext_0066AC90(self);
+    return self;
+}
+} // namespace lift_0062B8F0
