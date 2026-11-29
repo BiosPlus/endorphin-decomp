@@ -4787,3 +4787,76 @@ extern DWORD __stdcall fn_00701F70(DWORD selector) {
     return 0;
 }
 } // namespace lift_00701F70
+
+// [0x00707460] sub_00707460 (159 bytes)
+namespace lift_00707460 {
+// Known callee 0x007839F0: Unknown::dispatchCallbacksReverse (Iterates callbacks in reverse order with active iterator linking, stopping early if arg2+0x4 is non-zero.)
+extern uint32_t __fastcall ext_007839F0(void* self, int edx_unused, void* arg1, void* arg2);
+
+// Stack frame handed to ext_007839F0 by address (its arg2). Layout mirrors the
+// original local area at [esp+8 .. esp+0x28): offsets are the asm's.
+// Pointer-valued slots are void* (4 bytes on the 32-bit target).
+struct DispatchFrame {
+    uint32_t tag;        // +0x00  constant 0x52362
+    uint8_t  flag;       // +0x04  zeroed; callee stops early if the dword here is non-zero
+    uint8_t  pad_05[3];  // +0x05
+    void*    arg1;       // +0x08  copy of first stack arg (compared against self)
+    uint32_t field_0c;   // +0x0C  dword at *(self+0x04)
+    void*    field_10;   // +0x10  self+0x04 pointer
+    uint32_t field_14;   // +0x14  dword at *(node)
+    void*    field_18;   // +0x18  node pointer
+    uint32_t arg2;       // +0x1C  copy of second stack arg
+};
+
+// @name Unknown::dispatchIfSelfMatches_00707460
+// @class Unknown
+// @summary If arg1 equals self, gathers a small iterator state from self and a3 and dispatches to self+0x68 via ext_007839F0; always returns 1.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x68 void* field_0x68
+BOOLEAN __fastcall fn_00707460(void* self, int edx_unused, void* a1, uint32_t a2, void* a3, uint32_t a4_unused) {
+    (void)edx_unused;
+    (void)a4_unused;
+
+    if (a1 != self) {
+        return 1;
+    }
+
+    DispatchFrame f{};
+    f.tag = 0x52362;
+    f.flag = 0;
+    f.arg1 = a1;
+    f.arg2 = a2;
+
+    // self->+0x04 chain
+    if (self != nullptr) {
+        void* p4 = lift_field<void*>(self, 0x04);
+        f.field_0c = lift_field<uint32_t>(p4, 0x00);
+        f.field_10 = p4;
+    } else {
+        f.field_0c = 0;
+        f.field_10 = nullptr;
+    }
+
+    // a3 -> P -> Q -> R chain; R's dword and pointer are the last two slots
+    uint32_t node_val = 0;
+    void* node = nullptr;
+    void* p = lift_field<void*>(a3, 0x04);
+    if (p != nullptr && lift_field<uint32_t>(p, 0x00) == lift_field<uint32_t>(a3, 0x00)) {
+        void* q = lift_field<void*>(p, 0x04);
+        if (q != nullptr) {
+            void* r = lift_field<void*>(q, 0x04);
+            node_val = lift_field<uint32_t>(r, 0x00);
+            node = r;
+        }
+    }
+    f.field_14 = node_val;
+    f.field_18 = node;
+
+    void* callee_self = lift_field<void*>(self, 0x68);
+    if (callee_self != nullptr) {
+        ext_007839F0(callee_self, 0, nullptr, &f);
+    }
+
+    return 1;
+}
+} // namespace lift_00707460
