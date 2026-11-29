@@ -168,3 +168,35 @@ int32_t fn_004E88D0(void* self, void* a1) {
 }
 } // namespace lift_004E8810
 } // namespace lift_004E88D0
+
+// [0x004E8710] SelectionBuffer::vfunc_23 (127 bytes)
+namespace lift_004E8710 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+void __thiscall ext_0041A920(void* self, void* item);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+void ext_006A5C5C(void* ptr);
+
+// @name SelectionBuffer::vfunc_23
+// @class SelectionBuffer
+// @summary Pushes a non-null item into a temporary vector, calls vtable slot 24 to fill the vector's first slot, then releases that pointer if non-null.
+// @field SelectionBuffer +0x00 void* vtable
+void fn_004E8710(void* self, uint32_t item, uint32_t a2, uint32_t a3) {
+    if (item == 0) {
+        return;
+    }
+
+    // Local vector { begin, end, cap }, zero-initialised.
+    void* vec[3] = {nullptr, nullptr, nullptr};
+
+    ext_0041A920(vec, &item);
+
+    void** vtbl = *static_cast<void***>(self);
+    using vfunc24_fn = void(__thiscall*)(void*, void**, uint32_t, uint32_t, int32_t);
+    reinterpret_cast<vfunc24_fn>(vtbl[24])(self, &vec[0], a2, a3, 0);
+
+    void* released = vec[0];
+    if (released != nullptr) {
+        ext_006A5C5C(released);
+    }
+}
+} // namespace lift_004E8710
