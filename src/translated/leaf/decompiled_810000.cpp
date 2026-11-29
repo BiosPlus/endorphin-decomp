@@ -1,8 +1,10 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_810000.cpp
 #include "lift_compat.h"
 #include <cstdint>
+#include <cstring>
+#include <cstdio>
 
-// [0x008113C4] sub_008113C4 (28 bytes)
+#include <cstdio>
 namespace lift_008113C4 {
 // @name FlagTable_008113C4
 // @summary 18-byte 0/1 flag table at 0x008113C4 followed by 10 bytes of 0x90 padding; not executable code.
@@ -442,3 +444,33 @@ void fn_00811110() {
     }
 }
 } // namespace lift_00811110
+
+// [0x008106F0] sub_008106F0 (60 bytes)
+namespace lift_008106F0 {
+// @name sub_008106F0
+// @summary Auto-lifted identical-shape clone of 0x0080DC20 (callWithPackedFrame_0080DC20).
+namespace lift_0080DC20 {
+extern uint32_t ext_00810730(void* args, void* unused0, void* constAddr, uint32_t a3, void* frame, void* unused1);
+
+// @name callWithPackedFrame_0080DC20
+// @summary Packs the first two arguments and a pointer to the fourth into a stack frame and forwards it with a3 to ext_0080DC60, returning that call's result.
+uint32_t fn_008106F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    struct Frame {
+        uint32_t* a4Ref;  // &a4, the address of the fourth argument
+        uint32_t a1;
+        uint32_t a2;
+    };
+    Frame frame{};
+    frame.a4Ref = &a4;
+    frame.a1 = a1;
+    frame.a2 = a2;
+
+    return ext_00810730(&frame.a1,
+                        nullptr,
+                        reinterpret_cast<void*>(static_cast<uintptr_t>(0x8116B0u)),
+                        a3,
+                        &frame,
+                        nullptr);
+}
+} // namespace lift_0080DC20
+} // namespace lift_008106F0

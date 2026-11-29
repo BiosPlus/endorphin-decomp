@@ -3302,3 +3302,23 @@ void fn_0078BFD0(void* self, int32_t arg1, int32_t arg2) {
     ext_0078B450(base + 0x4C, base + 0x74, arg1, 0x80, arg2);
 }
 } // namespace lift_0078BFD0
+
+// [0x0078C000] sub_0078C000 (48 bytes)
+namespace lift_0078C000 {
+// @name sub_0078C000
+// @summary Auto-lifted identical-shape clone of 0x0078BFD0 (Unknown::forwardToSub_0078B450_0078BFD0).
+namespace lift_0078BFD0 {
+// Known callee 0x0078B450: sub_0078B450 (768B, cdecl, five stack arguments; semantics not yet identified).
+extern void ext_0078B750(void* a, void* b, int32_t c, int32_t d, int32_t e);
+
+// @name Unknown::forwardToSub_0078B450_0078BFD0
+// @class Unknown
+// @summary Thiscall forwarder: passes this+0x4C and this+0x74 addresses, arg1, constant 0x80 and arg2 to sub_0078B450.
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0x74 uint8_t field_0x74
+void fn_0078C000(void* self, int32_t arg1, int32_t arg2) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_0078B750(base + 0x4C, base + 0x74, arg1, 0x80, arg2);
+}
+} // namespace lift_0078BFD0
+} // namespace lift_0078C000

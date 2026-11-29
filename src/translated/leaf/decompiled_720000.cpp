@@ -1669,3 +1669,20 @@ extern void* __stdcall fn_007264F0(void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_007264F0
+
+// [0x00726520] sub_00726520 (48 bytes)
+namespace lift_00726520 {
+// @name sub_00726520
+// @summary Auto-lifted identical-shape clone of 0x007264F0 (passThroughArg1WithTag_007264F0).
+namespace lift_007264F0 {
+// 0x007262E0 (528B): __stdcall (callee pops its 4 args), returns void*; result ignored here.
+extern void* __stdcall ext_007262E0(uint32_t flags, void* a1, void* a2, uint32_t tag);
+
+// @name passThroughArg1WithTag_007264F0
+// @summary Calls ext_007262E0(0, a1, a2, 0xAACC5C) and returns a1 (__stdcall, 2 args, ret 8).
+extern void* __stdcall fn_00726520(void* a1, void* a2) {
+    ext_007262E0(0u, a1, a2, 0xAACFFCu);
+    return a1;
+}
+} // namespace lift_007264F0
+} // namespace lift_00726520

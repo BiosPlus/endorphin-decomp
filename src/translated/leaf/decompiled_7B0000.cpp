@@ -2630,3 +2630,30 @@ void fn_007BCFF0(void* self, void* src, int32_t count) {
     }
 }
 } // namespace lift_007BCFF0
+
+// [0x007BD160] sub_007BD160 (58 bytes)
+namespace lift_007BD160 {
+// @name sub_007BD160
+// @summary Auto-lifted identical-shape clone of 0x007BCFF0 (fillCallResults_007BCFF0).
+namespace lift_007BCFF0 {
+// Known callee 0x007BB700: sub_007BB700 (240B, cdecl, two stack arguments; returns a dword; semantics not yet identified).
+extern int32_t ext_007BB8E0(void* elem, int32_t value);
+
+// @name fillCallResults_007BCFF0
+// @summary Cdecl loop: for i in [0,count), stores ext_007BB700(src + i*12, self->+0x04) into the dword array at self->+0x0C.
+// @field self +0x04 int32_t field_0x04
+// @field self +0x0C uint32_t field_0x0C
+void fn_007BD160(void* self, void* src, int32_t count) {
+    // Output array address is a 32-bit pointer stored in the struct at +0x0C.
+    int32_t* out = reinterpret_cast<int32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x0C)));
+    uint8_t* in = static_cast<uint8_t*>(src);
+
+    for (int32_t i = 0; i < count; ++i) {
+        // The original reloads [self+0x04] on every iteration.
+        int32_t value = lift_field<int32_t>(self, 0x04);
+        out[i] = ext_007BB8E0(in + static_cast<size_t>(i) * 12, value);
+    }
+}
+} // namespace lift_007BCFF0
+} // namespace lift_007BD160
