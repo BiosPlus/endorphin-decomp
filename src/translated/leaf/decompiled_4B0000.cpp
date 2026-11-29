@@ -4353,3 +4353,59 @@ void fn_004B5F40(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_004B5F40
+
+// [0x004B5FF0] sub_004B5FF0 (165 bytes)
+namespace lift_004B5FF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (invoked with ECX = the static object at mem_00AE0DC0; no stack argument is pushed at this call site.)
+extern void* __thiscall ext_0067A670(void* self);
+extern int mem_00AE0DC4;
+extern int mem_00AE0DC0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// MSVC thiscall std::string(const char*) and ~std::string(), reached via their IAT slots.
+typedef void (__thiscall *StringCtorFn)(void* self, const char* s);
+typedef void (__thiscall *StringDtorFn)(void* self);
+
+// Locals of the original stack frame that are addressed by the call site.
+struct Frame004B5FF0 {
+    void* savedSelf;             // [esp+0x0] at the vector call: a2 points here
+    void* staticSlot;            // slot holding &mem_00AE0DC0: a1 points here
+    alignas(8) unsigned char str[0x18];  // temporary std::string
+};
+
+} // namespace
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004B5FF0
+// @class Unknown
+// @summary Lazily initializes the function-local static at mem_00AE0DC0, builds a temporary std::string from name, inserts it into the vector at self+0 via ext_00475960 with throw-on-duplicate, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_004B5FF0(void* self, const char* name) {
+    // Function-local static guard: bit 0 of mem_00AE0DC4.
+    if ((*reinterpret_cast<uint32_t*>(&mem_00AE0DC4) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00AE0DC4) |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00AE0DC0));
+        *reinterpret_cast<uint32_t*>(&mem_00AE0DC0) = 0x009430ECu;
+    }
+
+    Frame004B5FF0 f;
+    f.savedSelf = self;
+    f.staticSlot = reinterpret_cast<void*>(&mem_00AE0DC0);
+
+    // Temporary std::string constructed from name.
+    auto ctor = reinterpret_cast<StringCtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+    ctor(f.str, name);
+
+    // ECX = vector pointer stored at self+0; a1/a2 are pointers to the frame slots; a3 = true.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, &f.staticSlot, &f.savedSelf, true);
+
+    // Destroy the temporary std::string.
+    auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+    dtor(f.str);
+}
+} // namespace lift_004B5FF0
