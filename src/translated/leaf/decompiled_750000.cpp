@@ -520,3 +520,51 @@ bool fn_0075F810(void* self, void* other) {
     return true;
 }
 } // namespace lift_0075F810
+
+// [0x00756EE0] sub_00756EE0 (160 bytes)
+namespace lift_00756EE0 {
+// Known callee 0x006C2860: child count (self, index) -- called with index 0.
+extern int32_t ext_006C2860(void* self, int32_t index);
+// Known callee 0x006C28D0: child accessor (self, index) -> void*.
+extern void* ext_006C28D0(void* self, int32_t index);
+// Known callee 0x0075D360: 4-arg helper, called with ecx = this; args (child, arg2, "Model", 0).
+extern int32_t ext_0075D360(void* self, void* child, void* arg2, const char* name, int32_t flags);
+extern const double mem_009334D8;   // .rdata double 100.0
+extern const char mem_00AAD264[];   // .data "Model"
+
+// @name Unknown::notifyChildrenRecursive_00756EE0
+// @class Unknown
+// @summary Bumps the counter at self+0xBC, reports old*100/self+0xC0 through vtbl[2] of the object at self+0xB0, then for each child of obj calls ext_0075D360 on it and recurses into it.
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xC0 int32_t field_0xC0
+BOOLEAN fn_00756EE0(void* self, void* obj, void* arg2) {
+    // Counter: old value feeds the ratio, then is stored back incremented.
+    int32_t old_counter = lift_field<int32_t>(self, 0xBC);
+    lift_field<int32_t>(self, 0xBC) = old_counter + 1;
+
+    // ratio = (float)(old_counter * 100.0 / self->field_0xC0)
+    void* notifier = lift_field<void*>(self, 0xB0);
+    double scaled = static_cast<double>(old_counter) * mem_009334D8;
+    float ratio = static_cast<float>(scaled / static_cast<double>(lift_field<int32_t>(self, 0xC0)));
+
+    // vtbl[2](notifier, 0, 0, 0, ratio) -- four stack args, value last.
+    using NotifyFn = int32_t (*)(void* self, int32_t a0, int32_t a1, int32_t a2, float value);
+    void** vtable = *reinterpret_cast<void***>(notifier);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[2]);
+    (void)notify(notifier, 0, 0, 0, ratio);
+
+    int32_t i = 0;
+    int32_t count = ext_006C2860(obj, 0);
+    if (count > 0) {
+        do {
+            void* child = ext_006C28D0(obj, i);
+            (void)ext_0075D360(self, child, arg2, mem_00AAD264, 0);
+            (void)fn_00756EE0(self, child, arg2);
+            ++i;
+            count = ext_006C2860(obj, 0);
+        } while (i < count);
+    }
+    return 1;
+}
+} // namespace lift_00756EE0
