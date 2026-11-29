@@ -4157,3 +4157,42 @@ void __thiscall fn_004B5BD0(void* self, const char* arg) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_004B5BD0
+
+// [0x004B5C80] sub_004B5C80 (165 bytes)
+namespace lift_004B5C80 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+DWORD ext_0067A670(void* self, DWORD value);
+
+extern DWORD mem_00AE0D9C;
+extern DWORD mem_00AE0D98;
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::registerStringEntry_004B5C80
+// @class Unknown
+// @summary Lazily initializes a function-static object at 0x00AE0D98, then inserts a std::string copy of arg into the vector at this->field_0x00 (throwing on duplicates).
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_004B5C80(void* self, const char* arg) {
+    // Thread-safe guard for the function-local static at 0x00AE0D98 (guard bit in 0x00AE0D9C).
+    if ((mem_00AE0D9C & 1u) == 0) {
+        mem_00AE0D9C |= 1u;
+        ext_0067A670(&mem_00AE0D98, 0);
+        mem_00AE0D98 = 0x0094287Cu;
+    }
+
+    // Temporary std::string built from arg (MSVC temp in the original, destroyed on return).
+    std::string tmp(arg);
+
+    // Stack slot holding the address of the static object (0x00AE0D98).
+    const void* slot = &mem_00AE0D98;
+
+    void* vec = lift_field<void*>(self, 0);
+    ext_00475960(vec, &tmp, &slot, true);
+
+    // Import slots for the MSVCP80 string ctor/dtor; the std::string above replaces them.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_004B5C80
