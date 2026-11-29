@@ -7295,3 +7295,43 @@ extern void sub_0043BFF0(void* self, uint32_t value) {
                  value);
 }
 } // namespace lift_0043BFF0
+
+// [0x00435190]
+namespace lift_00435190 {
+// @name Unknown::runWithExceptionMessageBox
+// @class Unknown
+// @summary Calls sub_004332B0, invokes vfunc +0x1BC on the object returned by sub_00465B40 inside a try/catch showing an MFC message box on exception, then calls sub_004332D0.
+
+
+extern void __thiscall ext_004332B0(void* self);
+extern void __thiscall ext_004332D0(void* self);
+extern void* __cdecl ext_00465B40(void);
+extern void ext_00435216(void);
+extern int __cdecl ext_006A5E60(const char* text, unsigned int type, unsigned int idHelp);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+void __thiscall fn_00435190(void* self) {
+    ext_004332B0(self);
+
+    try {
+        void* obj = ext_00465B40();
+        using Vfunc1BC = void(__thiscall*)(void*);
+        auto** vtable = *reinterpret_cast<void***>(obj);
+        auto vfunc = reinterpret_cast<Vfunc1BC>(
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x1BC));
+        vfunc(obj);
+    } catch (const std::exception& ex) {
+        (void)mem_00924FE0;
+        (void)mem_00924FF0;
+        (void)mem_00924FF4;
+        (void)ext_00435216;
+        std::string msg(ex.what());
+        ext_006A5E60(msg.c_str(), 0, 0);
+    }
+
+    ext_004332D0(self);
+}
+} // namespace lift_00435190
