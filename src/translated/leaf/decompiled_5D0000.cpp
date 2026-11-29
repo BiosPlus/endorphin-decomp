@@ -1713,3 +1713,40 @@ extern void __thiscall fn_005DF840(void* self, uint32_t* ret, uint32_t cont1, ui
     ret[1] = first[1];
 }
 } // namespace lift_005DF840
+
+// [0x005DEF10] sub_005DEF10 (140 bytes)
+namespace lift_005DEF10 {
+// Known callee 0x00474F00: sub_00474F00 (207 bytes). Thiscall on this+0x18 with (temp, arg) on the stack; returns a string ref.
+extern void* ext_00474F00(void* self, void* temp, const void* arg);
+// Known callee 0x00476360: sub_00476360 (208 bytes). Thiscall on this+0x08 with (temp) on the stack; returns a 32-bit value.
+extern uint32_t ext_00476360(void* self, void* temp);
+// Known callee 0x00662610: sub_00662610 (51 bytes). Cdecl (temp, const char* literal at 0x00A8F20C).
+extern void ext_00662610(void* temp, uint32_t literal);
+
+// IAT slots for MSVCP80 std::string assign and destructor (thiscall, no stack args).
+extern void* mem_00924FD4;
+extern void* mem_00924FF4;
+
+// @name ConstructFromLiteralAndCopy
+// @class <unknown owner> (member; owner class not recovered)
+// @summary Builds a temporary string from literal 0x00A8F20C; if arg is non-null, assigns it into this+0x18 via 0x00474F00 and the string-assign import; then stores the result of 0x00476360 (this+0x08, temp) into *out and returns out.
+// @field <unknown owner> +0x08 void* field_0x08
+// @field <unknown owner> +0x18 void* field_0x18
+void* __thiscall fn_005DEF10(void* self, uint32_t* out, const void* arg) {
+    // 0x1C-byte temporary std::string (MSVCP80 layout) on the stack.
+    alignas(8) uint8_t temp[0x1C];
+
+    ext_00662610(temp, 0x00A8F20Cu);
+
+    if (arg != nullptr) {
+        void* str = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, temp, arg);
+        (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FD4))(str);
+    }
+
+    uint32_t value = ext_00476360(static_cast<uint8_t*>(self) + 0x08, temp);
+    *out = value;
+
+    (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4))(temp);
+    return out;
+}
+} // namespace lift_005DEF10
