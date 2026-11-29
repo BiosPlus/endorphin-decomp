@@ -3998,3 +3998,29 @@ BOOLEAN __stdcall fn_00713620(char* dst, int size, const FormatArgs* args) {
 }
 } // namespace lift_007133F0
 } // namespace lift_00713620
+
+// [0x00713D10] sub_00713D10 (160 bytes)
+namespace lift_00713D10 {
+extern void ext_006A6C87();
+extern void ext_007131E0(uint32_t arg);
+extern void ext_00713D50();
+extern void ext_00714060();
+extern uint32_t mem_00AAC08C;
+
+// @name SomeObject::init
+// @class SomeObject
+// @summary Initializes object: runs ext_007131E0 on the stack arg, sets vtable to 0x996104, stores global mem_00AAC08C at +0x10, returns self.
+// @field SomeObject +0x00 uint32_t vtable
+// @field SomeObject +0x10 uint32_t field_0x10
+void* fn_00713D10(void* self, uint32_t arg) {
+    ext_007131E0(arg);
+    // Metadata-only references: these callees belong to neighbouring entry points
+    // (0x713D50/0x713D60/0x713D70), not to this function. Address-only, no call emitted.
+    (void)&ext_006A6C87;
+    (void)&ext_00713D50;
+    (void)&ext_00714060;
+    lift_field<uint32_t>(self, 0x00) = 0x996104u;
+    lift_field<uint32_t>(self, 0x10) = mem_00AAC08C;
+    return self;
+}
+} // namespace lift_00713D10
