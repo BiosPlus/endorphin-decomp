@@ -5771,3 +5771,40 @@ void fn_0050F320(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_0050F320
+
+// [0x0050F3A0] sub_0050F3A0 (114 bytes)
+namespace lift_0050F3A0 {
+// Known callee 0x0050E8D0: sub_0050E8D0 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
+extern uint32_t ext_0050E8D0();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (inserts a copy of the std::string at a1 into the sorted vector self; throws on duplicate when a3 is set.)
+extern bool ext_00475960(uint32_t self_ecx, uint32_t a1, uint32_t a2, uint32_t a3);
+// MSVCP80 IAT slots: std::string(const char*) ctor and std::string dtor.
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+using std_string_ctor_fn = void(__thiscall*)(uint32_t, const char*);
+using std_string_dtor_fn = void(__thiscall*)(uint32_t);
+
+// @name Unknown::insertCStringUniqueWithThrow_0050F3A0
+// @class Unknown
+// @summary Gets a context pointer via ext_0050E8D0, builds a temporary std::string from the C string argument, inserts it uniquely into the sorted vector at *this via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
+// @field Unknown +0x00 uint32_t field_0x00
+void fn_0050F3A0(uint32_t this_ptr, uint32_t arg0) {
+    // Context pointer fetched before the string is built; its slot address is passed to the insert.
+    uint32_t ctx_value = ext_0050E8D0();
+    uint32_t ctx_slot = ctx_value;
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from the caller-supplied C string.
+    uint8_t str_buf[0x1C];
+    uint32_t str_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf));
+    reinterpret_cast<std_string_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg0)));
+
+    // ECX for the thiscall is the first dword of *this; insert with throw flag = 1.
+    uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
+    uint32_t ctx_slot_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ctx_slot));
+    ext_00475960(self_ecx, str_ptr, ctx_slot_addr, 1);
+
+    reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
+}
+} // namespace lift_0050F3A0
