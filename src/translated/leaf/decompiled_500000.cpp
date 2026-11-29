@@ -5877,3 +5877,33 @@ void* fn_0050C650(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3) {
     return ext_0050C060(self, a1, reinterpret_cast<uintptr_t>(eax), a2, a3);
 }
 } // namespace lift_0050C650
+
+// [0x00509D60] sub_00509D60 (117 bytes)
+namespace lift_00509D60 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762); called cdecl with one size arg.
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00508C30: sub_00508C30 (Auto-lifted identical-shape clone of 0x004BA0D0 (Unknown::InitWithDynamicCast).)
+// Thiscall: ECX = new object, four stack args (outer this, a1, a2, a3); callee pops them (ret 0x10).
+extern void* ext_00508C30(void* self, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4);
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870(void);
+// Known callee 0x00666670: sub_00666670 (292B). Called with ECX = int32 from ext_00665870, one stack arg (callee pops, ret 4).
+extern void ext_00666670(int32_t self, void* arg);
+
+// @name Unknown::allocAndConstruct_00509D60
+// @class Unknown
+// @summary Allocates a 0x28-byte object, constructs it via ext_00508C30 when the allocation succeeds (else result is null), then passes the result and the global int32 to ext_00666670.
+void fn_00509D60(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    void* obj = ext_006A5C62(0x28);
+
+    void* result = nullptr;
+    if (obj != nullptr) {
+        result = ext_00508C30(obj,
+                              static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                              a1, a2, a3);
+    }
+
+    int32_t value = ext_00665870();
+    ext_00666670(value, result);
+}
+} // namespace lift_00509D60
