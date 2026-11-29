@@ -2174,3 +2174,22 @@ void fn_0053C060(void* self) {
 }
 } // namespace lift_0053BA10
 } // namespace lift_0053C060
+
+// [0x00537360] sub_00537360 (17 bytes)
+namespace lift_00537360 {
+// Known callee 0x005371F0: InitOnceGuarded_005371F0 (Run one-time initializer for the object at 0x00AEEF60 guarded by bit 0 of mem_00AEF41C, then return the object address.)
+void* ext_005371F0();
+
+// @name CallSubobjectVirtualSlot0_00537360
+// @summary Gets the guarded singleton from fn_005371F0, then calls virtual slot 0 of the vtable pointed to by its +0x18 subobject (this = &obj->+0x18), forwarding the four stack arguments and returning the slot's result.
+// @field Unknown +0x18 ptr field_0x18
+
+uint32_t __stdcall fn_00537360(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint8_t* obj = static_cast<uint8_t*>(ext_005371F0());
+    void* thisArg = obj + 0x18;                                   // lea ecx, [eax + 0x18]
+    void* sub = *reinterpret_cast<void**>(thisArg);               // mov eax, [ecx]
+    void** vtbl = *reinterpret_cast<void***>(sub);                // mov edx, [eax]
+    using Slot0Fn = uint32_t(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t);
+    return reinterpret_cast<Slot0Fn>(vtbl[0])(thisArg, a0, a1, a2, a3); // call edx
+}
+} // namespace lift_00537360
