@@ -2589,3 +2589,37 @@ void fn_007CD780(float* dst, const float* src) {
     dst[8] = a2 - b2 - c2 + d2;
 }
 } // namespace lift_007CD780
+
+// [0x007C3CB0]
+namespace lift_007C3CB0 {
+// @name ByteBufferWriter::write3BitsAndBlock
+// @class ByteBufferWriter
+// @summary Writes a 3-bit value into the 16-bit bit buffer (flushing 2 bytes if > 13 bits) and then calls writeWordAndBytes with flag=1.
+// @field ByteBufferWriter +0x08 uint8_t* buffer
+// @field ByteBufferWriter +0x14 uint32_t position
+// @field ByteBufferWriter +0x16b0 uint16_t bitBuffer
+// @field ByteBufferWriter +0x16b4 int32_t bitCount
+
+
+extern void ext_007C5570(void* self, const uint8_t* src, uint32_t v, uint32_t flag);
+
+extern void fn_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits) {
+    int32_t bitCount = lift_field<int32_t>(self, 0x16B4);
+    if (bitCount > 13) {
+        lift_field<uint16_t>(self, 0x16B0) |= static_cast<uint16_t>(bits << (bitCount & 31));
+        uint8_t* buf = lift_field<uint8_t*>(self, 0x08);
+        uint32_t pos = lift_field<uint32_t>(self, 0x14);
+        uint16_t bitBuf = lift_field<uint16_t>(self, 0x16B0);
+        buf[pos] = static_cast<uint8_t>(bitBuf & 0xFF);
+        buf[pos + 1] = static_cast<uint8_t>((bitBuf >> 8) & 0xFF);
+        lift_field<uint32_t>(self, 0x14) = pos + 2;
+        uint8_t shift = static_cast<uint8_t>(16 - bitCount);
+        lift_field<uint16_t>(self, 0x16B0) = static_cast<uint16_t>(bits) >> (shift & 31);
+        lift_field<int32_t>(self, 0x16B4) = bitCount - 13;
+    } else {
+        lift_field<uint16_t>(self, 0x16B0) |= static_cast<uint16_t>(bits << (bitCount & 31));
+        lift_field<int32_t>(self, 0x16B4) = bitCount + 3;
+    }
+    ext_007C5570(self, src, v, 1);
+}
+} // namespace lift_007C3CB0
