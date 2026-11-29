@@ -7808,3 +7808,50 @@ void* __cdecl fn_00506E20(void* arg0) {
     return esi;
 }
 } // namespace lift_00506E20
+
+// [0x0050BE80] sub_0050BE80 (163 bytes)
+namespace lift_0050BE80 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(uint32_t, uint32_t);
+// IAT slot 0x924FE0: MSVCP80 std::basic_string<char> copy constructor (__thiscall).
+extern int mem_00924FE0;
+
+// @name CopyConstructStringElements
+// @summary Copy-constructs `count` 0x24-byte elements at dest from src (vtable, std::string at +0x04, float at +0x20); on exception destroys the constructed prefix and rethrows.
+// @field StringElement +0x00 uint32_t vtable
+// @field StringElement +0x04 uint8_t[0x1C] str
+// @field StringElement +0x20 float field_0x20
+void fn_0050BE80(void* dest, uint32_t count, const void* src) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* other);
+    using ElemDtor = void(__thiscall*)(void* self, uint32_t flags);
+
+    constexpr uintptr_t kElemSize = 0x24;
+    constexpr uint32_t kElemVtable = 0x0094F92C;
+
+    const uintptr_t start = reinterpret_cast<uintptr_t>(dest);
+    uintptr_t end = start;  // first element not yet fully constructed
+
+    try {
+        while (count != 0) {
+            if (end != 0) {
+                void* elem = reinterpret_cast<void*>(end);
+                lift_field<uint32_t>(elem, 0x00) = kElemVtable;
+                (*reinterpret_cast<StringCopyCtor*>(&mem_00924FE0))(
+                    static_cast<uint8_t*>(elem) + 0x04,
+                    static_cast<const uint8_t*>(src) + 0x04);
+                lift_field<float>(elem, 0x20) = lift_field<float>(src, 0x20);
+            }
+            --count;
+            end += kElemSize;
+        }
+    } catch (...) {
+        // Destroy every fully constructed element, then rethrow the current exception.
+        for (uintptr_t p = start; p != end; p += kElemSize) {
+            void* elem = reinterpret_cast<void*>(p);
+            void** vtbl = *reinterpret_cast<void***>(elem);
+            (reinterpret_cast<ElemDtor>(vtbl[0]))(elem, 0);
+        }
+        ext_006A6DD2(0, 0);
+    }
+}
+} // namespace lift_0050BE80
