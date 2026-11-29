@@ -3658,3 +3658,46 @@ void fn_0046B120(void* self, uint32_t index) {
     ext_004B69A0(self, index, 0);
 }
 } // namespace lift_0046B120
+
+// [0x00468790] sub_00468790 (123 bytes)
+namespace lift_00468790 {
+// Known callee 0x0048E120: Unknown::initWithVectorElement_0048E120 (Base-initializes self, installs vtable 0x0093E588, stores two args, and derives +0x08 from a vector element and +0x18 from the arg0 object.)
+void* fn_0048E120(void* self, uint32_t arg0, uint32_t arg1);
+#define ext_0048E120 fn_0048E120
+// Unlifted callee 0x00666670 (sub_00666670, 292B): thiscall, one stack arg, callee-cleans.
+extern void ext_00666670(void* self, void* arg0);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl; takes a size and returns a freshly allocated pointer (0x1C bytes requested here).
+extern void* ext_006A5C62(uint32_t size);
+
+// @name Unknown::replaceChildIfChanged_00468790
+// @class Unknown
+// @summary If the enabled flag at +0x10 is set and the child at +0x14 does not already hold arg0 at its +0x18, allocates a 0x1C object, initializes it from the child and arg0, then forwards the result to the handler at +0x38.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x38 uint32_t field_0x38
+void fn_00468790(void* self, uint32_t arg0) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    if (lift_field<uint8_t>(obj, 0x10) == 0) {
+        return;
+    }
+
+    const uint32_t childAddr = lift_field<uint32_t>(obj, 0x14);
+    uint8_t* child = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(childAddr));
+    if (lift_field<uint32_t>(child, 0x18) == arg0) {
+        return;
+    }
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x1C);
+    if (allocated != nullptr) {
+        result = ext_0048E120(allocated, childAddr, arg0);
+    }
+
+    const uint32_t handlerAddr = lift_field<uint32_t>(obj, 0x38);
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
+}
+} // namespace lift_00468790
