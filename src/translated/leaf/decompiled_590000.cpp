@@ -3457,3 +3457,40 @@ DWORD* __thiscall fn_00592DD0(void* self, DWORD* out, const char* src) {
     return out;
 }
 } // namespace lift_00592DD0
+
+// [0x0059CFF0] sub_0059CFF0 (140 bytes)
+namespace lift_0059CFF0 {
+extern void __cdecl ext_00662610(void* dst, const char* text);
+extern void* __fastcall ext_00474F00(void* self, int edx_unused, void* tmp, const void* arg2);
+extern uint32_t __fastcall ext_00476360(void* self, int edx_unused, void* tmp);
+extern uintptr_t mem_00924FD4;
+extern uintptr_t mem_00924FF4;
+
+// @name Unknown::BuildStringResult_0059CFF0
+// @class Unknown
+// @summary Builds a temporary string from literal 0x00A875F8 (and optional arg2 via sub_00474F00), stores sub_00476360's result into out, destroys the temporary and returns out.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+extern void* __fastcall fn_0059CFF0(void* self, int edx_unused, void* out, const void* arg2) {
+    (void)edx_unused;
+    unsigned char tmp[0x1C];
+
+    ext_00662610(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00A875F8u)));
+
+    if (arg2 != nullptr) {
+        void* sub = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, 0, tmp, arg2);
+        typedef void(__fastcall * AssignFn)(void* self, int edx_unused);
+        AssignFn assign = reinterpret_cast<AssignFn>(mem_00924FD4);
+        assign(sub, 0);
+    }
+
+    uint32_t result = ext_00476360(static_cast<uint8_t*>(self) + 0x08, 0, tmp);
+    lift_field<uint32_t>(out, 0) = result;
+
+    typedef void(__fastcall * DtorFn)(void* self, int edx_unused);
+    DtorFn dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    dtor(tmp, 0);
+
+    return out;
+}
+} // namespace lift_0059CFF0
