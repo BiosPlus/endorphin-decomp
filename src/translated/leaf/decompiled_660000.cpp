@@ -5504,3 +5504,24 @@ void fn_006620E0(void* self) {
     ext_00466BA0(range, 0u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
 }
 } // namespace lift_006620E0
+
+// [0x00668EF0]
+namespace lift_00668EF0 {
+extern void ext_00668FC0(void* self);
+extern int ext_006A6C87(void* fn);
+extern unsigned int mem_00B59540;
+extern char mem_00B594B8[];
+extern char mem_009216A0[];
+
+// @name getStaticSingleton_00B594B8
+// @summary Returns the lazily constructed function-local static at 0xB594B8, registering its destructor with atexit on first use.
+extern void* sub_00668EF0()
+{
+    if (!(mem_00B59540 & 1)) {
+        mem_00B59540 |= 1;
+        ext_00668FC0(mem_00B594B8);
+        ext_006A6C87(mem_009216A0);
+    }
+    return mem_00B594B8;
+}
+} // namespace lift_00668EF0
