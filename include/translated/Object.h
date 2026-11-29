@@ -41,6 +41,7 @@ struct Object_Fields {
     // +0x8   float                    vec4_x  (evidence: 0x00532900) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0097D954  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtbl2  (evidence: 0x005F14E0, 0x005F1530) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    data  (evidence: 0x006D90D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   const std::uint16_t*     field_0x0C  (evidence: 0x007BC120) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  field_0x0C  (evidence: 0x00533F10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x007C2E50) // CONFLICT: multiple definitions at +0xC

@@ -5136,3 +5136,20 @@ extern uint8_t __thiscall fn_006DCB60(void* self, uint32_t a, uint32_t b, uint32
     return result;
 }
 } // namespace lift_006DCB60
+
+// [0x006D90D0]
+namespace lift_006D90D0 {
+extern void ext_0077FB70(void* self, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned lo, unsigned hi);
+
+// @name Object::copyParamsWithUnitScale
+// @class Object
+// @summary Calls sub_0077FB70 on out with six dwords from this->ptr plus a double 1.0, and returns out.
+// @field Object +0x0c void* data
+void* fn_006D90D0(void* self, void* out)
+{
+    char* d = *(char**)((char*)self + 0xc);
+    ext_0077FB70(out, *(unsigned*)(d + 0x270), *(unsigned*)(d + 0x274), *(unsigned*)(d + 0x278),
+                 *(unsigned*)(d + 0x27c), *(unsigned*)(d + 0x280), *(unsigned*)(d + 0x284), 0u, 0x3ff00000u);
+    return out;
+}
+} // namespace lift_006D90D0
