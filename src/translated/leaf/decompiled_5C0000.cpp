@@ -4499,3 +4499,48 @@ void fn_005C2B30(void* self, const char* name) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(str);
 }
 } // namespace lift_005C2B30
+
+// [0x005CD6D0] sub_005CD6D0 (165 bytes)
+namespace lift_005CD6D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// Called with ECX = &mem_00B44538 and no stack arguments in the original asm.
+extern void ext_0067A670(void* self);
+extern int mem_00B4453C;
+extern int mem_00B44538;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name NameSetOwner::insertNameOnce
+// @class NameSetOwner
+// @summary Runs a one-time init of the static key object at 0xB44538, copies the C string a1 into a temporary std::string, inserts it into the owner's sorted vector (throwing on duplicate), and destroys the temporary on both normal and exceptional exit.
+// @field NameSetOwner +0x00 void* field_0x00
+void fn_005CD6D0(void* self, const char* a1) {
+    using StrCtor = void (__thiscall*)(void* thisp, const char* s);
+    using StrDtor = void (__thiscall*)(void* thisp);
+
+    // One-time initialization guard (bit 0 of the static flag byte).
+    if ((*reinterpret_cast<uint8_t*>(&mem_00B4453C) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00B4453C) |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B44538));
+        *reinterpret_cast<uint32_t*>(&mem_00B44538) = 0x009643FCu;
+    }
+
+    // Temporary std::string (MSVC80 layout, 0x1C bytes) built from a1.
+    alignas(8) uint8_t tmp[0x1C];
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(tmp, a1);
+
+    // Slot holding the address of the static key object, passed by pointer.
+    uint32_t keySlot = 0x00B44538u;
+
+    try {
+        void* vec = *reinterpret_cast<void**>(self);
+        ext_00475960(vec, tmp, &keySlot, true);
+    } catch (...) {
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
+        throw;
+    }
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005CD6D0
