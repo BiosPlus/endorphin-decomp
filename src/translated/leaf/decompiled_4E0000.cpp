@@ -2151,3 +2151,38 @@ void fn_004E81D0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
     }
 }
 } // namespace lift_004E81D0
+
+// [0x004E48C0] sub_004E48C0 (165 bytes)
+namespace lift_004E48C0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+// Function-local static guard byte and the static object (vtable-bearing) it guards.
+extern int mem_00AE6470;
+extern int mem_00AE646C;
+// MSVCP80 std::string ctor/dtor IAT slots used by the original; replaced by real std::string below (metadata-only reference).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrow_004E48C0
+// @class Unknown
+// @summary Inserts a std::string built from the C string argument into the vector held at this+0x00, throwing on duplicate.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_004E48C0(void* self, const char* name) {
+    // One-time initialization of the static object at mem_00AE646C.
+    if ((mem_00AE6470 & 1) == 0) {
+        mem_00AE6470 |= 1;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00AE646C), 0u);
+        *reinterpret_cast<uint32_t*>(&mem_00AE646C) = 0x00949E84u;
+    }
+
+    (void)&mem_00924FE4;  // std::string ctor (metadata-only)
+    (void)&mem_00924FF4;  // std::string dtor (metadata-only)
+    std::string key(name);
+    const void* staticRef = reinterpret_cast<const void*>(&mem_00AE646C);
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &key, &staticRef, true);
+}
+} // namespace lift_004E48C0
