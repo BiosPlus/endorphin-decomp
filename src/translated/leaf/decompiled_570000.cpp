@@ -4203,3 +4203,126 @@ void fn_00572C80(void* self) {
 } // namespace lift_0042E820
 } // namespace lift_0045FF80
 } // namespace lift_00572C80
+
+// [0x0057EBB0] sub_0057EBB0 (744 bytes)
+namespace lift_0057EBB0 {
+// Callee declarations (ABI as observed at each call site in the original asm).
+// Lifted helpers use their fn_ names; unlifted helpers keep their ext_ names.
+void __thiscall ext_00405FB0(void* self);                                   // throwErrorFromLiteral (throws)
+void* __thiscall ext_005588C0(void* self, const void* src);                 // copy-construct temp from *src
+void __thiscall ext_00558B90(void* self);                                   // destroy temp
+void __stdcall ext_00559C50(std::uint8_t* first, std::uint8_t* last);       // destroyStringPairRange
+std::uint8_t* ext_005596D0(std::uint8_t* srcBegin, std::uint8_t* srcEnd,
+                           std::uint8_t* base, void* self,
+                           std::uint32_t argA, std::uint32_t argB);        // relocate range, returns new end
+std::uint8_t* __stdcall ext_0057E7D0(std::uint8_t* base, std::uint32_t index,
+                                    const void* value);                    // fill `index` copies, returns end
+void ext_0057E810(std::uint8_t* begin, std::uint8_t* end, std::uint8_t* value);
+std::uint8_t* __thiscall ext_0057E840(void* self, const std::uint8_t* first,
+                                     const std::uint8_t* last, std::uint8_t* out);
+std::int32_t __thiscall ext_00675DB0(void* self);                           // current size (scaled range)
+void* ext_00699810(std::uint32_t count, std::uint32_t trailingZero);         // allocate count*0x2C bytes
+void ext_006A5C5C(void* p);                                                 // MFC80 ord_764 (operator delete)
+void ext_006A6DD2(void* exc, void* throwInfo);                              // _CxxThrowException
+void ext_0057E020(std::uint8_t* first, std::uint8_t* last, const void* value);
+
+// @name Unknown::insertCopiesOfRecord44
+// @class Unknown
+// @summary Inserts `count` copies of the 0x2C-byte record at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_0057EBB0(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxRecords = 0x05D1745Du;
+    constexpr std::size_t kRecordSize = 0x2Cu;
+    auto recordCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kRecordSize));
+    };
+
+    // Temporary copy of *value (0x3C bytes), destroyed on every exit path.
+    alignas(4) std::uint8_t tmp[0x3C];
+    ext_005588C0(tmp, value);
+    struct TempGuard {
+        std::uint8_t* p;
+        ~TempGuard() { ext_00558B90(p); }
+    } guard{tmp};
+
+    std::uint8_t* const oldBegin = lift_field<std::uint8_t*>(self, 0x04);
+    std::uint8_t* const oldEnd   = lift_field<std::uint8_t*>(self, 0x08);
+    std::uint8_t* const oldCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+    const std::uint32_t capCount = oldBegin ? recordCount(oldBegin, oldCap) : 0u;
+    const std::uint32_t size     = oldBegin ? recordCount(oldBegin, oldEnd) : 0u;
+
+    if (count == 0) {
+        return;
+    }
+    if (kMaxRecords - size < count) {
+        ext_00405FB0(nullptr);   // throws length error
+    }
+
+    const std::uint32_t newSize = size + count;
+
+    if (capCount >= newSize) {
+        // ---- Enough capacity: insert in place ----
+        const std::uint32_t numAfter = recordCount(pos, oldEnd);
+        const std::uint32_t bytes = count * 44u;
+        try {
+            if (numAfter < count) {
+                ext_0057E840(self, pos, oldEnd, pos + bytes);
+                std::uint8_t* curEnd = lift_field<std::uint8_t*>(self, 0x08);
+                ext_0057E7D0(curEnd, count - numAfter, tmp);
+                lift_field<std::uint8_t*>(self, 0x08) += bytes;
+                std::uint8_t* fillEnd = lift_field<std::uint8_t*>(self, 0x08) - bytes;
+                ext_0057E020(pos, fillEnd, tmp);
+            } else {
+                std::uint8_t* first = oldEnd - bytes;
+                std::uint8_t* ret = ext_0057E840(self, first, oldEnd, oldEnd);
+                lift_field<std::uint8_t*>(self, 0x08) = ret;
+                ext_0057E810(pos, first, oldEnd);
+                ext_0057E020(pos, pos + bytes, tmp);
+            }
+        } catch (...) {
+            ext_00559C50(pos + bytes, lift_field<std::uint8_t*>(self, 0x08) + bytes);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+    } else {
+        // ---- Reallocate ----
+        const std::uint32_t half = capCount >> 1;
+        std::uint32_t newCap = (kMaxRecords - half >= capCount) ? capCount + half : 0u;
+        if (newCap < newSize) {
+            newCap = static_cast<std::uint32_t>(ext_00675DB0(self)) + count;
+        }
+
+        std::uint8_t* newBase = static_cast<std::uint8_t*>(ext_00699810(newCap, 0u));
+        std::uint8_t* lastPtr = newBase;
+        try {
+            // Prefix [oldBegin, pos) -> new storage.
+            std::uint8_t* p1 = ext_005596D0(oldBegin, pos, newBase, self, count, 0u);
+            lastPtr = p1;
+            // Fill `count` copies of the value.
+            std::uint8_t* r1 = ext_0057E7D0(p1, count, tmp);
+            lastPtr = r1;
+            // Suffix [pos, oldEnd) -> after the inserted block.
+            // Caller stores the low byte of pos's stack slot as a flag; only its low byte is zero here.
+            const std::uint32_t suffixFlag =
+                static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pos)) & 0xFFFFFF00u;
+            lastPtr = ext_005596D0(pos, oldEnd, r1, self, count, suffixFlag);
+        } catch (...) {
+            ext_00559C50(newBase, lastPtr);
+            ext_006A5C5C(newBase);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+
+        // Commit: destroy and free old storage, install new pointers.
+        if (oldBegin) {
+            ext_00559C50(oldBegin, oldEnd);
+            ext_006A5C5C(oldBegin);
+        }
+        lift_field<std::uint8_t*>(self, 0x04) = newBase;
+        lift_field<std::uint8_t*>(self, 0x08) = newBase + static_cast<std::size_t>(newSize) * 44u;
+        lift_field<std::uint8_t*>(self, 0x0C) = newBase + static_cast<std::size_t>(newCap) * 44u;
+    }
+}
+} // namespace lift_0057EBB0
