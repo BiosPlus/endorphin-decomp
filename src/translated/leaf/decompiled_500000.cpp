@@ -7773,3 +7773,38 @@ void* fn_00509F70(void* vec, void* a2, void* a3, void* a4, void* a5) {
 }
 } // namespace lift_0050AFA0
 } // namespace lift_00509F70
+
+// [0x00506E20]
+namespace lift_00506E20 {
+// @name CreateAndInitObject_00506E20
+// @summary Looks up a named item on arg0, retrieves its string via vtable[2], dispatches a callback to obtain an object, assigns the string to obj+0x4, and invokes vtable[21](arg0).
+// @field Object +0x04 std::string name
+
+extern uint32_t* mem_00A9FA6C;
+extern void* mem_00924FE8;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void __cdecl ext_004275E0(void* dst, uint32_t obj);
+extern void* __cdecl ext_00506BD0(const void* key, const void* arg2, uint8_t flag);
+
+void* __cdecl fn_00506E20(void* arg0) {
+    alignas(std::string) uint8_t str[sizeof(std::string)];
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(str);
+
+    uint32_t item = ext_0063EFE0(arg0, *mem_00A9FA6C);
+    ext_004275E0(str, item);
+
+    void* esi = ext_00506BD0(str, nullptr, 1);
+    reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC)(
+        reinterpret_cast<uint8_t*>(esi) + 0x04, str);
+
+    void** vtable = *reinterpret_cast<void***>(esi);
+    auto vfn = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x54 / 4]);
+    vfn(esi, arg0);
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str);
+    return esi;
+}
+} // namespace lift_00506E20

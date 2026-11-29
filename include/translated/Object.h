@@ -32,6 +32,7 @@ struct Object_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00419990, 0x00602EC0, 0x007B25C0, 0x007B2690, 0x007D4800, 0x007D8470, 0x007DEC80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004AF390, 0x004AF430, 0x00810410) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 length  (evidence: 0x0080FBC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              name  (evidence: 0x00506E20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    recordBase  (evidence: 0x007DEC00) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (flags dword at target+0x4)  (evidence: 0x00810410) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0097D988  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x4
