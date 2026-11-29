@@ -2563,3 +2563,44 @@ void fn_004E7D40(uint32_t* begin, uint32_t* end) {
     }
 }
 } // namespace lift_004E7D40
+
+// [0x004EB600] sub_004EB600 (165 bytes)
+namespace lift_004EB600 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern uint32_t mem_00AE7140;
+extern uint32_t mem_00AE713C;
+// Import slots: MSVCP80 std::basic_string<char> ctor (from const char*) and dtor.
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::insertCStringUnique_004EB600
+// @class Unknown
+// @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector at self->vector; a function-local static (at mem_00AE713C) is lazily initialized on first use.
+// @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
+void fn_004EB600(void* self, const char* text) {
+    // One-time init of the function-local static object at 0x00AE713C.
+    if ((mem_00AE7140 & 1u) == 0) {
+        mem_00AE7140 |= 1u;
+        // The original pushes no argument here; the callee reads a stale stack slot,
+        // which is then overwritten by the vtable store below.
+        ext_0067A670(reinterpret_cast<void*>(&mem_00AE713C), 0u);
+        mem_00AE713C = 0x0094B184u;
+    }
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from text.
+    using StrCtorFn = void (*)(void* thisObj, const char* s);
+    using StrDtorFn = void (*)(void* thisObj);
+    alignas(8) unsigned char tmpStr[0x18];
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmpStr, text);
+
+    // Address of the static object, passed by pointer (a2).
+    uint32_t slot = 0x00AE713Cu;
+
+    ext_00475960(lift_field<void*>(self, 0x00), tmpStr, &slot, true);
+
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpStr);
+}
+} // namespace lift_004EB600
