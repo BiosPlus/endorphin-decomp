@@ -10,6 +10,8 @@
 // Recovered field layout for Commands::MirrorCollisionModelCommand:
 namespace lifted_layout {
 struct Commands_MirrorCollisionModelCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x005AC720)
+    // +0x0   void**                   vptr  (evidence: 0x005AC6E0, 0x005AC720)
+    // +0x10  void*                    field_0x10  (evidence: 0x005AC6E0)
+    // +0x14  void*                    field_0x14  (evidence: 0x005AC6E0)
 };
 } // namespace lifted_layout
