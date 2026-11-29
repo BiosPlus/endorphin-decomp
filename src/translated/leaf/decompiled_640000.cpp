@@ -5045,3 +5045,145 @@ void* __thiscall fn_0064DA60(void* self, void* out, const char* p) {
 }
 } // namespace lift_004E5850
 } // namespace lift_0064DA60
+
+// [0x00646910] sub_00646910 (335 bytes)
+namespace lift_00646910 {
+// @name sub_00646910
+// @summary Auto-lifted identical-shape clone of 0x00585CF0 (DynamicCastAllocOrThrow).
+namespace lift_00585CF0 {
+// @name DynamicCastAllocOrThrow
+// @summary dynamic_cast arg to the target type; on success allocate a 0x2FC object and construct it from the cast result, on failure build a type-name message and throw StringExceptionWithMember.
+
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00645630(void* a1);
+// Known callee 0x00584F10: sub_00584F10 (59B). Thiscall on the freshly allocated object; eax is passed through as the return value.
+extern void* __thiscall ext_0064D030(void* self);
+// Known callee 0x005851E0: sub_005851E0_ctor (Constructor that calls base sub_00584F80 and initializes vtable pointers.)
+extern void* __thiscall ext_00646070(void* self, void* arg0);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo) [[noreturn]];
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* srcType, const void* tgtType, int32_t isReference);
+
+// IAT slots (indirect calls through these).
+extern int mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FD0;  // MSVCP80 operator+(const string&, const string&), sret-returning
+// Data references.
+extern int mem_00A9BCCC;  // type_info of the dynamic_cast source type
+extern int mem_00A9BD54;  // type_info of the dynamic_cast target type
+extern int mem_009D47A4;  // _ThrowInfo for the exception
+extern const char mem_0092F9D4[];  // string literal appended to the type name
+
+// MSVC calling conventions; empty on non-MSVC via lift_compat.h.
+using StrCtorFn   = void* (__thiscall*)(void* self, const char* s);
+using StrConcatFn = void* (__cdecl*)(void* sret, const void* lhs, const void* rhs);
+
+void* fn_00646910(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x9C);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0064D030(obj);
+    }
+
+    void* casted = ext_006A6E9E(arg, 0, &mem_00A9BCCC, &mem_00A9BD54, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x9C);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00646070(obj, casted);
+    }
+
+    // Cast failed: build "<type name><literal>" and throw.
+    alignas(8) unsigned char nameBuf[0x18];      // std::string storage (MSVC: 0x18 bytes)
+    void* nameStr = ext_00645630(nameBuf);
+
+    alignas(8) unsigned char suffixBuf[0x18];
+    void* suffix = reinterpret_cast<StrCtorFn>(lift_field<void*>(&mem_00924FE4, 0))(suffixBuf, mem_0092F9D4);
+
+    alignas(8) unsigned char concatBuf[0x18];
+    void* msg = reinterpret_cast<StrConcatFn>(lift_field<void*>(&mem_00924FD0, 0))(concatBuf, suffix, nameStr);
+
+    alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
+    ext_00403560(excObj, msg);
+    ext_006A6DD2(excObj, &mem_009D47A4);
+}
+} // namespace lift_00585CF0
+} // namespace lift_00646910
+
+// [0x00646D00] sub_00646D00 (335 bytes)
+namespace lift_00646D00 {
+// @name sub_00646D00
+// @summary Auto-lifted identical-shape clone of 0x00585CF0 (DynamicCastAllocOrThrow).
+namespace lift_00585CF0 {
+// @name DynamicCastAllocOrThrow
+// @summary dynamic_cast arg to the target type; on success allocate a 0x2FC object and construct it from the cast result, on failure build a type-name message and throw StringExceptionWithMember.
+
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
+extern void* __thiscall ext_00403560(void* self, const void* src);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (Builds a std::string from the type_info name of mem_00A2E2BC, forwards it with a1 to ext_0066AC90, and returns a1.)
+extern void* ext_00645630(void* a1);
+// Known callee 0x00584F10: sub_00584F10 (59B). Thiscall on the freshly allocated object; eax is passed through as the return value.
+extern void* __thiscall ext_00656F10(void* self);
+// Known callee 0x005851E0: sub_005851E0_ctor (Constructor that calls base sub_00584F80 and initializes vtable pointers.)
+extern void* __thiscall ext_00646240(void* self, void* arg0);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo) [[noreturn]];
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* srcType, const void* tgtType, int32_t isReference);
+
+// IAT slots (indirect calls through these).
+extern int mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FD0;  // MSVCP80 operator+(const string&, const string&), sret-returning
+// Data references.
+extern int mem_00A9BCCC;  // type_info of the dynamic_cast source type
+extern int mem_00A9BDC8;  // type_info of the dynamic_cast target type
+extern int mem_009D47A4;  // _ThrowInfo for the exception
+extern const char mem_0092F9D4[];  // string literal appended to the type name
+
+// MSVC calling conventions; empty on non-MSVC via lift_compat.h.
+using StrCtorFn   = void* (__thiscall*)(void* self, const char* s);
+using StrConcatFn = void* (__cdecl*)(void* sret, const void* lhs, const void* rhs);
+
+void* fn_00646D00(void* arg) {
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0xB0);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00656F10(obj);
+    }
+
+    void* casted = ext_006A6E9E(arg, 0, &mem_00A9BCCC, &mem_00A9BDC8, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0xB0);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_00646240(obj, casted);
+    }
+
+    // Cast failed: build "<type name><literal>" and throw.
+    alignas(8) unsigned char nameBuf[0x18];      // std::string storage (MSVC: 0x18 bytes)
+    void* nameStr = ext_00645630(nameBuf);
+
+    alignas(8) unsigned char suffixBuf[0x18];
+    void* suffix = reinterpret_cast<StrCtorFn>(lift_field<void*>(&mem_00924FE4, 0))(suffixBuf, mem_0092F9D4);
+
+    alignas(8) unsigned char concatBuf[0x18];
+    void* msg = reinterpret_cast<StrConcatFn>(lift_field<void*>(&mem_00924FD0, 0))(concatBuf, suffix, nameStr);
+
+    alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
+    ext_00403560(excObj, msg);
+    ext_006A6DD2(excObj, &mem_009D47A4);
+}
+} // namespace lift_00585CF0
+} // namespace lift_00646D00

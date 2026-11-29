@@ -8,10 +8,10 @@
 // Recovered field layout for BitStreamCtx:
 namespace lifted_layout {
 struct BitStreamCtx_Fields {
-    // +0x10  uint16_t                 width  (evidence: 0x00809480)
-    // +0x12  uint32_t                 param  (evidence: 0x00809480)
-    // +0x16  uint16_t                 byteCount  (evidence: 0x00809480)
-    // +0x18  uint16_t                 mode  (evidence: 0x00809480)
-    // +0x3E  uint16_t                 extraBits  (evidence: 0x00809480)
+    // +0x10  uint16_t                 width  (evidence: 0x00809480, 0x0080A480)
+    // +0x12  uint32_t                 param  (evidence: 0x00809480, 0x0080A480)
+    // +0x16  uint16_t                 byteCount  (evidence: 0x00809480, 0x0080A480)
+    // +0x18  uint16_t                 mode  (evidence: 0x00809480, 0x0080A480)
+    // +0x3E  uint16_t                 extraBits  (evidence: 0x00809480, 0x0080A480)
 };
 } // namespace lifted_layout

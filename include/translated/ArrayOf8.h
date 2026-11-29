@@ -8,7 +8,7 @@
 // Recovered field layout for ArrayOf8:
 namespace lifted_layout {
 struct ArrayOf8_Fields {
-    // +0x4   uint32_t                 begin  (evidence: 0x004AF300)
-    // +0x8   uint32_t                 end  (evidence: 0x004AF300)
+    // +0x4   uint32_t                 begin  (evidence: 0x004AF300, 0x004E3B60)
+    // +0x8   uint32_t                 end  (evidence: 0x004AF300, 0x004E3B60)
 };
 } // namespace lifted_layout

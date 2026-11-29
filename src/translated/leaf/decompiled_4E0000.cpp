@@ -47,8 +47,10 @@ DWORD* __thiscall fn_004E31A0(void* self, const DWORD* first, const DWORD* last,
 } // namespace lift_004E31A0
 #include <cstddef>
 #include <cstring>
+#include <stdexcept>
+#include <iostream>
 
-// [0x004ECA40]
+#include <iostream>
 namespace lift_004ECA40 {
 extern uint32_t mem_00925134;
 
@@ -3195,3 +3197,88 @@ extern void __fastcall fn_004E96C0(void* self, int edx_unused, void* a1, int a2,
 }
 } // namespace lift_004E9630
 } // namespace lift_004E96C0
+
+// [0x004E3B60] sub_004E3B60 (141 bytes)
+namespace lift_004E3B60 {
+// @name sub_004E3B60
+// @summary Auto-lifted identical-shape clone of 0x004AF300 (ArrayOf8::insertRangeIterator).
+namespace lift_004AF300 {
+extern void ext_004E31D0(void* self, uint32_t p, uint32_t flag, uint32_t pos, uint32_t n);
+extern int mem_00925134;
+
+// @name ArrayOf8::insertRangeIterator
+// @class ArrayOf8
+// @summary Inserts n 8-byte elements at pos via sub_004AF060, then returns {self, begin + index*8} through out.
+// @field ArrayOf8 +0x04 uint32_t begin
+// @field ArrayOf8 +0x08 uint32_t end
+void fn_004E3B60(void* self, uint32_t* out, uint32_t p, uint32_t pos, uint32_t n) {
+    // Stands in for the MSVCR80 _invalid_parameter_noinfo call (returns, no effect).
+    auto invalid_parameter = []() { (void)&mem_00925134; };
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t begin = lift_field<uint32_t>(self, 4);
+    const uint32_t end = lift_field<uint32_t>(self, 8);
+
+    uint32_t index = 0;
+    if (begin != 0 && end != begin) {
+        if (begin > end) {
+            invalid_parameter();
+        }
+        if (p == 0 || p != self_addr) {
+            invalid_parameter();
+        }
+        index = static_cast<uint32_t>(static_cast<int32_t>(pos - begin) >> 3);
+    }
+
+    ext_004E31D0(self, p, 1, pos, n);
+
+    begin = lift_field<uint32_t>(self, 4);
+    if (begin > lift_field<uint32_t>(self, 8)) {
+        invalid_parameter();
+    }
+
+    const uint32_t cursor = begin + index * 8u;
+    if (cursor > lift_field<uint32_t>(self, 8) || cursor < begin) {
+        invalid_parameter();
+    }
+
+    out[0] = self_addr;
+    out[1] = cursor;
+}
+} // namespace lift_004AF300
+} // namespace lift_004E3B60
+
+// [0x004E5180] sub_004E5180 (62 bytes)
+namespace lift_004E5180 {
+// @name sub_004E5180
+// @summary Auto-lifted identical-shape clone of 0x0049E8D0 (StdListClear).
+namespace lift_0049E8D0 {
+void __thiscall ext_004E3480(void* ecx);
+void __cdecl ext_006A5C5C(void* ptr);
+
+// @name StdListClear
+// @summary Clears a doubly-linked list by unlinking its sentinel head, destroying each element, and freeing each node.
+// @field StdList +0x04 void* head
+// @field StdList +0x08 uint32_t size
+void __thiscall fn_004E5180(void* ecx) {
+    uint8_t* self = static_cast<uint8_t*>(ecx);
+    void** head = lift_field<void**>(self, 0x4);
+    void* node = head[0];
+    head[0] = head;
+    head = lift_field<void**>(self, 0x4);
+    head[1] = head;
+    lift_field<uint32_t>(self, 0x8) = 0;
+
+    if (node == lift_field<void*>(self, 0x4)) {
+        return;
+    }
+
+    do {
+        void* next = *static_cast<void**>(node);
+        ext_004E3480(static_cast<uint8_t*>(node) + 0x8);
+        ext_006A5C5C(node);
+        node = next;
+    } while (node != lift_field<void*>(self, 0x4));
+}
+} // namespace lift_0049E8D0
+} // namespace lift_004E5180

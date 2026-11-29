@@ -1614,3 +1614,44 @@ uint32_t fn_0080F860(uint32_t a1, uint32_t a2, uint32_t a3) {
     return status;
 }
 } // namespace lift_0080F860
+
+// [0x0080A480] sub_0080A480 (192 bytes)
+namespace lift_0080A480 {
+// @name sub_0080A480
+// @summary Auto-lifted identical-shape clone of 0x00809480 (BitStreamCtx::setup).
+namespace lift_00809480 {
+extern uint32_t ext_0080A800(uint32_t a, uint32_t b);
+extern uint32_t ext_0080ACF0(uint32_t a, void* obj);
+extern uint32_t ext_0080B060(uint32_t a);
+
+// @name BitStreamCtx::setup
+// @class BitStreamCtx
+// @summary Validates a 0xFFF1 request and configures bit-count fields, then runs read helpers and maps the result to a code.
+// @field BitStreamCtx +0x10 uint16_t width
+// @field BitStreamCtx +0x12 uint32_t param
+// @field BitStreamCtx +0x16 uint16_t byteCount
+// @field BitStreamCtx +0x18 uint16_t mode
+// @field BitStreamCtx +0x3e uint16_t extraBits
+uint32_t fn_0080A480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits, uint32_t unused, uint32_t param) {
+    (void)unused;
+    if (tag != 0xfff1) return 10;
+    if (width > 0x10 || bits > 0x10 || param == 0) return 1;
+    if (bits == 0) return 0;
+    *reinterpret_cast<uint16_t*>(ctx + 0x10) = static_cast<uint16_t>(width);
+    *reinterpret_cast<uint32_t*>(ctx + 0x12) = param;
+    if (bits & 7) {
+        *reinterpret_cast<uint16_t*>(ctx + 0x16) = static_cast<uint16_t>((bits >> 3) + 1);
+        *reinterpret_cast<uint16_t*>(ctx + 0x3e) = static_cast<uint16_t>(8 - (bits & 7));
+    } else {
+        *reinterpret_cast<uint16_t*>(ctx + 0x16) = static_cast<uint16_t>(bits >> 3);
+        *reinterpret_cast<uint16_t*>(ctx + 0x3e) = 0;
+    }
+    *reinterpret_cast<uint16_t*>(ctx + 0x18) = 0x138;
+    uint32_t r = ext_0080ACF0(1, ctx);
+    *reinterpret_cast<uint16_t*>(ctx + 0x3e) = 0;
+    *reinterpret_cast<uint16_t*>(ctx + 0x16) = 0;
+    ext_0080A800(0xAB5C08, r & 0xffff);
+    return ext_0080B060(r);
+}
+} // namespace lift_00809480
+} // namespace lift_0080A480
