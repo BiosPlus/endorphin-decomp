@@ -4473,3 +4473,87 @@ void fn_0070BF50(void* self, double x) {
 }
 } // namespace lift_0070BE00
 } // namespace lift_0070BF50
+
+// [0x00702220] sub_00702220 (160 bytes)
+namespace lift_00702220 {
+// sub_00704DB0 (255B): thiscall, one stack argument (the name pointer).
+extern void ext_00704DB0(void* self, const uint8_t* arg);
+// Known callee 0x00704EB0: ForwardToSubobjectVirtual154 (Tail-calls virtual slot 0x154 (index 85) of the subobject stored at this+0xF0, passing that subobject as this.)
+extern uint32_t ext_00704EB0(void* self);
+
+// @name DispatchIfNameDiffers
+// @class Unknown
+// @summary Resolves a child via virtual calls (slots 0x0C, 0x12C); if the child's name (from ext_00704EB0) differs from the stack argument, forwards the argument to ext_00704DB0.
+// @field Unknown +0x00 void** vtable
+// Other accessed offsets (belong to unrecovered classes, not annotated):
+//   obj1+0x14 (int32 count), obj2+0x10 (child ptr), child+0x04 (node ptr), node+0x00/+0x04.
+// Stack argument: ret 4, so the function takes one stack argument (name).
+void fn_00702220(void* self, const uint8_t* name) {
+    using VSlotRet = void* (__thiscall*)(void*);
+    using VSlotRetU32 = uint32_t (__thiscall*)(void*);
+
+    void** vt = *reinterpret_cast<void***>(self);
+
+    // call [vtable + 0x0C] -> obj1; if obj1->count <= 0, return.
+    void* obj1 = reinterpret_cast<VSlotRet>(vt[0x0C / sizeof(void*)])(self);
+    int32_t count = lift_field<int32_t>(obj1, 0x14);
+    if (count <= 0) {
+        return;
+    }
+
+    // call [vtable + 0x0C] again -> obj2.
+    void* obj2 = reinterpret_cast<VSlotRet>(vt[0x0C / sizeof(void*)])(self);
+
+    // obj3 = obj2->[0x10]; node = obj3->[0x04]; if node && node->[0] == obj3->[0], x = node->[0x04], else x = 0.
+    void* obj3 = lift_field<void*>(obj2, 0x10);
+    void* node = lift_field<void*>(obj3, 0x04);
+    void* x = nullptr;
+    if (node != nullptr && lift_field<uint32_t>(node, 0) == lift_field<uint32_t>(obj3, 0)) {
+        x = lift_field<void*>(node, 0x04);
+    }
+
+    // call [x->vtable + 0x12C] (slot 75) with this = x.
+    void** xvt = *reinterpret_cast<void***>(x);
+    void* target = reinterpret_cast<VSlotRet>(xvt[0x12C / sizeof(void*)])(x);
+    if (target == nullptr) {
+        return;
+    }
+
+    // s = ext_00704EB0(target): the candidate name string.
+    const uint8_t* s = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(ext_00704EB0(target)));
+
+    // Byte-wise compare of name vs s, two bytes per step.
+    // Result is 0 when equal, otherwise (name_byte < s_byte) ? -1 : 1.
+    const uint8_t* a = name;
+    const uint8_t* b = s;
+    int cmp = 0;
+    for (;;) {
+        uint8_t a0 = a[0];
+        uint8_t b0 = b[0];
+        if (a0 != b0) {
+            cmp = (a0 < b0) ? -1 : 1;
+            break;
+        }
+        if (a0 == 0) {
+            cmp = 0;
+            break;
+        }
+        uint8_t a1 = a[1];
+        uint8_t b1 = b[1];
+        if (a1 != b1) {
+            cmp = (a1 < b1) ? -1 : 1;
+            break;
+        }
+        if (a1 == 0) {
+            cmp = 0;
+            break;
+        }
+        a += 2;
+        b += 2;
+    }
+
+    if (cmp != 0) {
+        ext_00704DB0(target, name);
+    }
+}
+} // namespace lift_00702220
