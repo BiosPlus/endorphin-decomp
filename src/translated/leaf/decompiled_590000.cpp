@@ -4567,3 +4567,36 @@ void fn_005929B0(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005929B0
+
+// [0x00592A60] sub_00592A60 (165 bytes)
+namespace lift_00592A60 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B3F9B8;
+extern int mem_00B3F9B4;
+// MSVCP80 IAT slots for basic_string ctor/dtor; std::string handles these portably.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_00592A60
+// @class Unknown
+// @summary Inserts a std::string built from a const char* name into the sorted vector owned by self, keyed against a function-local static object (initialized once behind a guard byte).
+// @field Unknown +0x00 void* field_0x00
+void fn_00592A60(void* self, const char* name) {
+    // One-time initialization of the function-local static at mem_00B3F9B4 (guard bit 0 of mem_00B3F9B8).
+    if ((lift_field<uint8_t>(&mem_00B3F9B8, 0) & 1u) == 0) {
+        lift_field<uint8_t>(&mem_00B3F9B8, 0) |= 1u;
+        ext_0067A670(&mem_00B3F9B4, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        lift_field<uint32_t>(&mem_00B3F9B4, 0) = 0x0095C46Cu;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string s(name);
+    const void* key = &mem_00B3F9B4;
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, &s, &key, true);
+}
+} // namespace lift_00592A60
