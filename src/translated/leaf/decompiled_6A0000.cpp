@@ -1632,3 +1632,42 @@ int32_t fn_006AC230(void* self, int32_t desired) {
     return lift_field<int32_t>(self, 0xF8);
 }
 } // namespace lift_006AC230
+
+// [0x006A06E0] sub_006A06E0 (163 bytes)
+namespace lift_006A06E0 {
+extern uint32_t ext_004AB940(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void ext_0059A140(void* self, void* out);
+extern int mem_00925134;
+
+// @name vectorTryInsertIndexed
+// @class UnknownSelf
+// @summary Computes an index via ext_004AB940 from the (count, limit) pair at self+4/+8 and either inserts through ext_0059A140 or compares *arg1 against the element at the returned index; returns true only on the insert path.
+// @field UnknownSelf +0x04 uint32_t field_0x04
+// @field UnknownSelf +0x08 uint32_t field_0x08
+bool fn_006A06E0(void* self, uint32_t* arg1) {
+    // Debug-only _invalid_parameter_noinfo checks from the original are omitted:
+    // the original continued past them, so they are no-ops on the normal path.
+    (void)&mem_00925134;  // IAT slot for _invalid_parameter_noinfo (metadata only)
+    uint32_t count = lift_field<uint32_t>(self, 0x04);
+    uint32_t limit = lift_field<uint32_t>(self, 0x08);
+    uint32_t argBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+
+    uint32_t found = ext_004AB940(count, limit, argBits, argBits, 0);
+
+    limit = lift_field<uint32_t>(self, 0x08);
+    if (found == limit) {
+        uint32_t out[2] = {0, 0};
+        ext_0059A140(self, out);
+        return true;
+    }
+
+    uint32_t* elem = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(found));
+    if (*arg1 < *elem) {
+        uint32_t out[2] = {0, 0};
+        ext_0059A140(self, out);
+        return true;
+    }
+    return false;
+}
+} // namespace lift_006A06E0
