@@ -5655,3 +5655,28 @@ void fn_0055C570(void* self)
     }
 }
 } // namespace lift_0055C570
+
+// [0x005572F0]
+namespace lift_005572F0 {
+extern void* ext_00402800(void* self, void* src);
+extern void* mem_00924FE0(void* self, const void* src);
+
+// @name NamedBlock::NamedBlock
+// @class NamedBlock
+// @summary Copy constructor: copies 3 floats, a std::string, and an ArrayBlock from src.
+// @field NamedBlock +0x00 float x
+// @field NamedBlock +0x04 float y
+// @field NamedBlock +0x08 float z
+// @field NamedBlock +0x0C std::string name
+// @field NamedBlock +0x28 ArrayBlock array
+extern void* sub_005572F0(void* self, char* src)
+{
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<float*>(p + 0x00) = *reinterpret_cast<float*>(src + 0x00);
+    *reinterpret_cast<float*>(p + 0x04) = *reinterpret_cast<float*>(src + 0x04);
+    *reinterpret_cast<float*>(p + 0x08) = *reinterpret_cast<float*>(src + 0x08);
+    mem_00924FE0(p + 0x0C, src + 0x0C);
+    ext_00402800(p + 0x28, src + 0x28);
+    return self;
+}
+} // namespace lift_005572F0
