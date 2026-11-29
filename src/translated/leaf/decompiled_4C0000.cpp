@@ -2147,3 +2147,76 @@ void* fn_004C8DF0(void* arg) {
     return obj;
 }
 } // namespace lift_004C8DF0
+
+// [0x004C3740] sub_004C3740 (244 bytes)
+namespace lift_004C3740 {
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0041E540();
+// 0x0043A910: thiscall(this, const string& str, const string& alt, uint8_t flag)
+extern void ext_0043A910(void* self, const void* str, const void* alt, uint8_t flag);
+// Known callee 0x004C34B0: Vector::InsertSortedUniqueOrThrow_004C34B0 (Inserts a copy of a std::string into the sorted vector; returns true if inserted. If not inserted and flag is set, throws an exception built from *code_arg.)
+extern bool ext_004C34B0(void* self, const void* str_arg, const uint32_t* code_arg, uint8_t flag);
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint32_t flag);
+extern void ext_006790C0(void* self);
+extern void* ext_006798D0(void* a, const void* b);
+// MSVCP80 std::string imports, read through their IAT slots.
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+namespace {
+
+// Layout of MSVC VS2005 std::string (28 bytes), passed by value on the stack.
+struct StdString28 {
+    uint8_t raw[0x1C];
+};
+
+using FnEmpty  = bool (__thiscall*)(void* self);
+using FnAssign = void* (__thiscall*)(void* self, const void* rhs);
+using FnDtor   = void (__thiscall*)(void* self);
+
+inline bool string_empty(void* s) {
+    return (*reinterpret_cast<FnEmpty*>(&mem_00924FEC))(s);
+}
+inline void string_assign(void* s, const void* rhs) {
+    (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(s, rhs);
+}
+inline void string_dtor(void* s) {
+    (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(s);
+}
+
+} // namespace
+
+// @name Unknown::registerBoolTypeName_004C3740
+// @summary Ensures a std::string argument is populated from a bool-string, then inserts it into two sub-objects of a static singleton.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_004C3740(StdString28 name, uint8_t flag) {
+    StdString28 a{};   // original stack slot at esp+0x00
+    StdString28 c{};   // original stack slot at esp+0x1C
+
+    ext_0066AD10(&a, 0x00A398F4u);
+
+    if (string_empty(&name)) {
+        string_assign(&name, &a);
+    }
+
+    if (flag != 0) {
+        void* tn = ext_0041CDA0(&c);
+        void* obj = ext_006798D0(tn, &a);
+        ext_006790C0(obj);
+        string_dtor(&c);
+    }
+
+    void* self = ext_0041E540();
+    uint32_t code = 0x004C2AE0u;
+    ext_004C34B0(static_cast<uint8_t*>(self) + 0x04, &name, &code, 1);
+    ext_0043A910(static_cast<uint8_t*>(self) + 0x14, &name, &a, 1);
+
+    string_dtor(&a);
+    string_dtor(&name);
+}
+} // namespace lift_004C3740
