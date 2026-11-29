@@ -5973,3 +5973,35 @@ void* fn_00507540(void* arg) {
     return ext_005072E0(obj, casted);
 }
 } // namespace lift_00507540
+
+// [0x0050C060] sub_0050C060 (126 bytes)
+namespace lift_0050C060 {
+// Known callee 0x0050B9B0: Unknown::InitIndexedVectorCount (returns self; stack args: vec, obj, v3, key, v5)
+extern void* __fastcall ext_0050B9B0(void* self, uint32_t edx_unused, void* vec, uint32_t obj, uint32_t v3, uint32_t key, uint32_t v5);
+// Known callee 0x00665870: sub_00665870 (cdecl, no args; returns global int32 mem_00B59420)
+extern int32_t ext_00665870(void);
+// Known callee 0x00666670: sub_00666670 (thiscall with one stack arg; ecx = self)
+extern void __fastcall ext_00666670(void* self, uint32_t edx_unused, uint32_t a1);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl allocator thunk; pushes size, returns pointer)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+
+// @name Unknown::allocAndInitIndexed_0050C060
+// @class Unknown
+// @summary Allocates a 0x28-byte object, initializes it via 0x0050B9B0 when allocation succeeds, passes the result to 0x00666670, and returns the second argument.
+extern uint32_t __fastcall fn_0050C060(void* self, uint32_t edx_unused, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    (void)edx_unused;
+    (void)a4;
+
+    void* obj = ext_006A5C62(0x28);
+    void* r = nullptr;
+    if (obj != nullptr) {
+        r = ext_0050B9B0(obj, 0, self, a1, a2, a3, a1);
+    }
+
+    uint32_t g = static_cast<uint32_t>(ext_00665870());
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(g)), 0,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r)));
+
+    return a2;
+}
+} // namespace lift_0050C060
