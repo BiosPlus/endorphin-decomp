@@ -2894,3 +2894,141 @@ void fn_00641A40(void* self, uint32_t* out, uint32_t arg2, uint32_t arg3, uint32
     }
 }
 } // namespace lift_00641A40
+
+// [0x00641150] sub_00641150 (508 bytes)
+namespace lift_00641150 {
+// Known callee 0x00476EC0: sub_00476EC0 (thiscall, one stack arg: node). Left rotation about node (MSVC _Lrotate).
+extern void __thiscall ext_00476EC0(void* self, void* node);
+// Known callee 0x006244E0: sub_006244E0 (thiscall, one stack arg: node). Right rotation about node (MSVC _Rrotate).
+extern void __thiscall ext_006244E0(void* self, void* node);
+// Known callee 0x00640E40: Record0x30::CreateWithString (stdcall, 5 stack args). Allocates a 0x30-byte node, fills header fields, copies a length-prefixed string; returns the node or null.
+extern void* __stdcall ext_00640E40(void* a0, void* a1, void* a2, const uint8_t* a3, uint8_t a4);
+extern int mem_0092C530;  // .rdata "map/set<T> too long"
+// IAT/exception-ABI slots from the original throw path; replaced by a C++ throw (metadata only).
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+
+// @name _Tree::insertStringAt
+// @class _Tree
+// @summary Inserts a string-keyed node at a hint position (rejects a full tree with length_error), rebalances the red-black tree, and returns {tree, newNode} through the hidden return slot.
+// @field _Tree +0x04 void* field_0x04
+// @field _Tree +0x08 uint32_t field_0x08
+// @field _Node +0x00 void* field_0x00
+// @field _Node +0x04 void* field_0x04
+// @field _Node +0x08 void* field_0x08
+// @field _Node +0x2C uint8_t field_0x2C
+// @field _Node +0x2D uint8_t field_0x2D
+void fn_00641150(void* self, void* ret, uint8_t off, void* where, const uint8_t* val) {
+    // Node/tree accessors. Node +0x00/+0x04/+0x08 are link slots; +0x2C is a colour byte
+    // (0 = red, 1 = black, as written by the asm); +0x2D is a nil flag.
+    auto slot = [](void* n, uintptr_t o) -> void*& {
+        return *reinterpret_cast<void**>(static_cast<uint8_t*>(n) + o);
+    };
+    auto color = [](void* n) -> uint8_t& { return static_cast<uint8_t*>(n)[0x2C]; };
+    auto isNil = [](void* n) -> uint8_t& { return static_cast<uint8_t*>(n)[0x2D]; };
+    constexpr uint8_t kRed = 0;
+    constexpr uint8_t kBlack = 1;
+
+    uint32_t& size = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x08);
+    if (size >= 0x7FFFFFEu) {
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        throw std::length_error(reinterpret_cast<const char*>(&mem_0092C530));
+    }
+    void* head = slot(self, 0x04);
+
+    void* node = ext_00640E40(head, where, head, val, 0);
+    size += 1;
+
+    if (where == head) {
+        slot(head, 0x04) = node;
+        slot(head, 0x00) = node;
+        slot(head, 0x08) = node;
+    } else if (off != 0) {
+        slot(where, 0x00) = node;
+        if (where == slot(head, 0x00)) {
+            slot(head, 0x00) = node;
+        }
+    } else {
+        slot(where, 0x08) = node;
+        if (where == slot(head, 0x08)) {
+            slot(head, 0x08) = node;
+        }
+    }
+
+    void* z = node;
+    while (color(slot(z, 0x04)) == kRed) {
+        void* p = slot(z, 0x04);
+        void* g = slot(p, 0x04);
+        if (p == slot(g, 0x00)) {
+            void* u = slot(g, 0x08);
+            if (color(u) == kRed) {
+                color(p) = kBlack;
+                color(u) = kBlack;
+                color(g) = kRed;
+                z = g;
+                continue;
+            }
+            if (z == slot(p, 0x08)) {
+                ext_00476EC0(self, p);  // left-rotate at p
+                z = p;
+            }
+            void* q = slot(z, 0x04);
+            color(q) = kBlack;
+            void* gg = slot(q, 0x04);
+            color(gg) = kRed;
+            ext_006244E0(self, gg);  // right-rotate at gg
+            break;
+        } else {
+            void* u = slot(g, 0x00);
+            if (color(u) == kRed) {
+                color(p) = kBlack;
+                color(u) = kBlack;
+                color(g) = kRed;
+                z = g;
+                continue;
+            }
+            if (z == slot(p, 0x00)) {
+                ext_006244E0(self, p);  // right-rotate at p
+                z = p;
+            }
+            void* q = slot(z, 0x04);
+            color(q) = kBlack;
+            void* gg = slot(q, 0x04);
+            color(gg) = kRed;
+
+            // Left-rotate at gg, inlined in the asm.
+            void* r = slot(gg, 0x08);
+            void* rl = slot(r, 0x00);
+            slot(gg, 0x08) = rl;
+            if (isNil(rl) == 0) {
+                slot(rl, 0x04) = gg;
+            }
+            slot(r, 0x04) = slot(gg, 0x04);
+            void* headNode = slot(self, 0x04);
+            if (gg == slot(headNode, 0x04)) {
+                slot(headNode, 0x04) = r;
+            } else {
+                void* gp = slot(gg, 0x04);
+                if (gg == slot(gp, 0x00)) {
+                    slot(gp, 0x00) = r;
+                } else {
+                    slot(gp, 0x08) = r;
+                }
+            }
+            slot(r, 0x00) = gg;
+            slot(gg, 0x04) = r;
+            break;
+        }
+    }
+
+    // Root is always black after insertion.
+    color(slot(slot(self, 0x04), 0x04)) = kBlack;
+
+    void** out = reinterpret_cast<void**>(ret);
+    out[0] = self;
+    out[1] = node;
+}
+} // namespace lift_00641150
