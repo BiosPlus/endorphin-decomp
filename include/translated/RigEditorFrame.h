@@ -12,6 +12,8 @@ namespace lifted_layout {
 struct RigEditorFrame_Fields {
     // +0x4   void*                    delegate_0x4  (evidence: 0x00454500, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0xC   void*                    delegate_0xC  (evidence: 0x00453F30, 0x00453F40, 0x004544F0, 0x00535610, 0x00545B80, 0x005FF1C0)
-    // +0x150 uint32_t                 field_0x150  (evidence: 0x0044CD30, 0x0044D0C0, 0x00535610, 0x00545B80, 0x005FF1C0)
+    // +0x20  void*                    field_0x20  (evidence: 0x0044D0E0)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x0044CD30, 0x0044D0C0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x150
+    // +0x150 void*                    field_0x150  (evidence: 0x0044D0E0) // CONFLICT: multiple definitions at +0x150
 };
 } // namespace lifted_layout
