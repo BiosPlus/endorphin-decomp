@@ -2427,3 +2427,69 @@ void* fn_00585CF0(void* arg) {
     ext_006A6DD2(excObj, &mem_009D47A4);
 }
 } // namespace lift_00585CF0
+
+// [0x00589290] sub_00589290 (244 bytes)
+namespace lift_00589290 {
+// Known callee 0x0066AD10: sub_0066AD10 (cdecl). Builds a std::string into out from the 32-bit value passed (asm pushes 0x00A30138).
+extern void* __cdecl ext_0066AD10(void* out, uint32_t flag);
+// Known callee 0x00584C30: TypeNameStringApply_00584C30 (cdecl). Builds a std::string from the type_info name, returns a1.
+extern void* __cdecl ext_00584C30(void* a1);
+// Known callee 0x006798D0: sub_006798D0 (stdcall, callee pops 8 bytes). Returns a value used as ECX for ext_006790C0.
+extern void* __stdcall ext_006798D0(void* a, void* b);
+// Known callee 0x006790C0: sub_006790C0 (thiscall, no stack args).
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x005886F0: Vector::InsertUniqueName (thiscall). Args as pushed by the caller: name (B), a pointer to a slot holding 0x00584C70, and throwOnDup=1.
+extern bool __thiscall ext_005886F0(void* self, void* name, void* msgSlot, bool throwOnDup);
+// Known callee 0x00589130: GuardedStaticInstanceInit_00589130 (cdecl). Returns the address of the static instance at 0x00B3EBA4.
+extern void* ext_00589130();
+// Known callee 0x0043A910: sub_0043A910 (thiscall, callee pops 12 bytes).
+extern void __thiscall ext_0043A910(void* self, void* a, void* b, bool c);
+extern int mem_00924FEC;  // IAT slot: std::string::empty
+extern int mem_00924FDC;  // IAT slot: std::string::operator=(const std::string&)
+extern int mem_00924FF4;  // IAT slot: std::string::~string
+
+// @name registerTypeNameStringOnce_00589290
+// @summary Builds a std::string from a literal, optionally replaces it with a type_info-derived name when a flag byte is set, then inserts it into the static instance's vector (+0x04, throwing on duplicate) and forwards it to the object at +0x14.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_00589290(void* self) {
+    (void)self;
+
+    // Stack frame of this routine. The asm addresses offsets up to +0x78, past its
+    // 0x38-byte reservation; those slots are modelled here as locals.
+    // Zero-initialised: the asm reads these slots before writing them.
+    alignas(8) uint8_t frame[0x80] = {};
+    uint8_t* const str0 = frame + 0x00;  // std::string temp from ext_0066AD10
+    uint8_t* const str1 = frame + 0x1C;  // std::string temp used by the type_info branch
+    uint8_t* const strB = frame + 0x48;  // std::string copied from str0 when empty
+    uint32_t* const msgSlot = reinterpret_cast<uint32_t*>(frame + 0x64);
+
+    using EmptyFn = bool(__thiscall*)(void*);
+    using AssignFn = void*(__thiscall*)(void*, const void*);
+    using DtorFn = void(__thiscall*)(void*);
+    auto strEmpty = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FEC)));
+    auto strAssign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FDC)));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FF4)));
+
+    ext_0066AD10(str0, 0x00A30138u);
+
+    if (strEmpty(strB)) {
+        strAssign(strB, str0);
+    }
+
+    if (frame[0x64] != 0) {
+        void* r = ext_00584C30(str1);
+        void* s = ext_006798D0(r, str0);
+        ext_006790C0(s);
+        strDtor(str1);
+    }
+
+    void* inst = ext_00589130();
+    *msgSlot = 0x00584C70u;
+    ext_005886F0(static_cast<uint8_t*>(inst) + 0x04, strB, msgSlot, true);
+    ext_0043A910(static_cast<uint8_t*>(inst) + 0x14, strB, str0, true);
+
+    strDtor(str0);
+    strDtor(strB);
+}
+} // namespace lift_00589290
