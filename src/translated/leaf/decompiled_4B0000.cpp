@@ -4934,3 +4934,86 @@ DWORD fn_004BC4B0(void* self, DWORD value) {
     return value;
 }
 } // namespace lift_004BC4B0
+
+// [0x004BB300] sub_004BB300 (264 bytes)
+namespace lift_004BB300 {
+// Known callee 0x004BB160: sub_004BB160 (keyed lookup in the container's node tree; writes the owner/iterator pair to out and returns a pointer to it.)
+extern void* __thiscall ext_004BB160(void* self, void* out, void* key);
+extern int mem_00924EC4;  // IAT-adjacent slot: holds pointer to std::string::npos
+extern int mem_00924EC8;  // MSVCP80 basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;  // MSVCP80 basic_string::substr(size_t, size_t)
+extern int mem_009251E0;  // MSVCR80 _snprintf
+extern int mem_00924ECC;  // MSVCP80 operator+(const string&, const char*)
+extern int mem_00924FDC;  // MSVCP80 basic_string::operator=(const string&)
+extern int mem_00924FF4;  // MSVCP80 basic_string::~basic_string
+extern int mem_00925134;  // MSVCR80 _invalid_parameter_noinfo
+
+// @name Unknown::makeUniqueKeyWithIndexSuffix
+// @class Unknown
+// @summary Strips trailing delimiter-run from key, then rewrites key as prefix+index (index counting up from 1) until the container lookup reports no existing entry.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void __stdcall fn_004BB300(void* self, void* key) {
+    // Opaque MSVC (VC8) std::string storage; only accessed via MSVCP80 member thunks.
+    struct MsvcString {
+        uint8_t raw[0x1C];
+    };
+
+    using FnFindLastNotOf = size_t(__thiscall*)(void* self, const char* s, size_t pos);
+    using FnSubstr = void*(__thiscall*)(void* self, void* sret, size_t pos, size_t n);
+    using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+    using FnDtor = void(__thiscall*)(void* self);
+    using FnConcat = void*(__cdecl*)(void* sret, const void* lhs, const char* rhs);
+    using FnSnprintf = int(__cdecl*)(char* buf, size_t count, const char* fmt, ...);
+    using FnInvalidParam = void(__cdecl*)();
+
+    auto find_last_not_of = reinterpret_cast<FnFindLastNotOf>(&mem_00924EC8);
+    auto substr = reinterpret_cast<FnSubstr>(&mem_00925120);
+    auto assign = reinterpret_cast<FnAssign>(&mem_00924FDC);
+    auto dtor = reinterpret_cast<FnDtor>(&mem_00924FF4);
+    auto concat = reinterpret_cast<FnConcat>(&mem_00924ECC);
+    auto snprintf_fn = reinterpret_cast<FnSnprintf>(&mem_009251E0);
+    auto invalid_param = reinterpret_cast<FnInvalidParam>(&mem_00925134);
+
+    const char* delimiters = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3BCu));
+    const char* index_fmt = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3B4u));
+
+    // npos = *(size_t*)(*(uint32_t*)&mem_00924EC4)
+    const uint32_t npos_ptr = *reinterpret_cast<const uint32_t*>(&mem_00924EC4);
+    const size_t npos = *reinterpret_cast<const size_t*>(static_cast<uintptr_t>(npos_ptr));
+
+    // Prefix = key.substr(0, key.find_last_not_of(delimiters, npos) + 1)
+    const size_t last_kept = find_last_not_of(key, delimiters, npos);
+    MsvcString prefix{};
+    substr(key, &prefix, 0, last_kept + 1);
+
+    uint32_t index = 0;
+    uint32_t out[2] = {0, 0};
+    uint32_t end = 0;
+    uint32_t* node = nullptr;
+    do {
+        index += 1;
+
+        char buf[30];
+        snprintf_fn(buf, sizeof(buf), index_fmt, index);
+
+        // tmp = prefix + buf; *key = tmp; destroy tmp
+        MsvcString tmp{};
+        concat(&tmp, &prefix, buf);
+        assign(key, &tmp);
+        dtor(&tmp);
+
+        const uint32_t begin = lift_field<uint32_t>(self, 0x4);
+        end = lift_field<uint32_t>(self, 0x8);
+        if (begin > end) {
+            invalid_param();
+        }
+
+        node = reinterpret_cast<uint32_t*>(ext_004BB160(self, out, key));
+        const uint32_t owner = node[0];
+        if (owner != 0 && owner != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) {
+            invalid_param();
+        }
+    } while (node[1] != end);
+}
+} // namespace lift_004BB300
