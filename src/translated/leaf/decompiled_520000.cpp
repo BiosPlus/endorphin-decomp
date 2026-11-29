@@ -2773,3 +2773,51 @@ void fn_00526D40(void* self, const char* s) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_00526D40
+
+// [0x005270E0] sub_005270E0 (140 bytes)
+namespace lift_005270E0 {
+// Callee prototypes (thiscall: first parameter is the implicit `this` in ecx).
+extern void* ext_00474F00(void* self, void* out, const char* s);
+extern void ext_00662610(void* self, void* out, const char* s);
+extern uint32_t ext_00476360(void* self, void* in);
+
+// Import slots (MSVCP80 std::string operator= and ~basic_string).
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+
+// @name Unknown::resolveNamedValue_005270E0
+// @class Unknown
+// @summary Fills a temporary std::string from a literal via ext_00662610, optionally reassigns it from ext_00474F00 (into self+0x18) when arg2 is non-null, resolves the value through ext_00476360 on self+0x08, stores it to *out, and returns out.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+uint32_t* fn_005270E0(void* self, uint32_t* out, const char* arg2) {
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes). Its destructor runs
+    // on every exit path, matching the original SEH-guarded cleanup.
+    struct TempStr {
+        alignas(8) unsigned char buf[0x1C];
+        ~TempStr() {
+            using StrDtorFn = void(__thiscall*)(void*);
+            auto dtor = reinterpret_cast<StrDtorFn>(
+                static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FF4)));
+            dtor(buf);
+        }
+    } tmp;
+
+    // Literal string at .rdata 0x00A43E58.
+    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00A43E58));
+    ext_00662610(self, tmp.buf, literal);
+
+    if (arg2 != nullptr) {
+        void* r = ext_00474F00(static_cast<char*>(self) + 0x18, tmp.buf, arg2);
+
+        // operator= through the import slot, invoked on the returned object.
+        using StrAssignFn = void(__thiscall*)(void*);
+        auto assign = reinterpret_cast<StrAssignFn>(
+            static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FD4)));
+        assign(r);
+    }
+
+    *out = ext_00476360(static_cast<char*>(self) + 0x08, tmp.buf);
+    return out;
+}
+} // namespace lift_005270E0
