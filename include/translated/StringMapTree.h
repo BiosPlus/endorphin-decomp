@@ -12,6 +12,8 @@ struct StringMapTree_Fields {
     // +0x4   void*                    header  (evidence: 0x00476050, 0x004EC1F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    myhead  (evidence: 0x005A27F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sentinel  (evidence: 0x00673F40) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t                 size  (evidence: 0x00473C70, 0x00474A00, 0x00478210, 0x004EC1F0, 0x00673F40)
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x00624950) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 size  (evidence: 0x00473C70, 0x00474A00, 0x00478210, 0x004EC1F0, 0x00673F40) // CONFLICT: multiple definitions at +0x8
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x00624950)
 };
 } // namespace lifted_layout

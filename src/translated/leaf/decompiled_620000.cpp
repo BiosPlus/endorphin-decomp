@@ -7439,3 +7439,28 @@ void fn_0062B2E0(void* self, uint32_t stackArg) {
     *reinterpret_cast<uint32_t*>(base + 0x44) = newBegin;
 }
 } // namespace lift_0062B2E0
+
+// [0x00624950]
+namespace lift_00624950 {
+extern uint32_t mem_00924FEC;
+
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void* __thiscall ext_00624800(void* self, const void* key, void* out);
+
+// @name StringMapTree::pushThenInsertNonEmpty_00624950
+// @class StringMapTree
+// @summary Pushes a 4-byte key into the sub-container at +0x08, then inserts it into the map at +0x60 when the string argument is non-empty.
+// @field StringMapTree +0x08 uint8_t field_0x08
+// @field StringMapTree +0x60 uint8_t field_0x60
+void __thiscall fn_00624950(void* self, uint32_t key, void* arg2) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    ext_0041A920(s + 0x08, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
+
+    using EmptyFn = bool(__thiscall*)(void*);
+    EmptyFn empty = *reinterpret_cast<EmptyFn*>(&mem_00924FEC);
+    if (!empty(arg2)) {
+        ext_00624800(s + 0x60, reinterpret_cast<const void*>(static_cast<uintptr_t>(key)), arg2);
+    }
+}
+} // namespace lift_00624950
