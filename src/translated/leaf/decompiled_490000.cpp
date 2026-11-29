@@ -3839,3 +3839,18 @@ void fn_00496E80(void* self) {
                  &mem_00ADC4EC);
 }
 } // namespace lift_00496E80
+
+// [0x00491890]
+namespace lift_00491890 {
+extern void __cdecl ext_004917B0(void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void ext_0065E350();
+
+// @name computeIndexedElementPtr
+// @summary Calls sub_004917B0 with the three args (plus ecx and a zeroed flag byte), then returns base + index * 0x7c.
+extern void* __fastcall fn_00491890(uint32_t ecx, void* /*edx*/, void* base, uint32_t index, uint32_t arg3) {
+    (void)&ext_0065E350;
+    uint32_t flag = ecx & 0xFFFFFF00u;
+    ext_004917B0(base, index, arg3, ecx, arg3, flag);
+    return static_cast<uint8_t*>(base) + index * 0x7c;
+}
+} // namespace lift_00491890
