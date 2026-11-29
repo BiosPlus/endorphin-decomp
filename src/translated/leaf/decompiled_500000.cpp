@@ -5643,3 +5643,59 @@ void fn_0050F220(uint32_t this_ptr, uint32_t arg0) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
 } // namespace lift_0050F220
+
+// [0x00507A50]
+namespace lift_00507A50 {
+// Callee signatures below follow the stack/register layout in the disassembly
+// (cdecl/thiscall as pushed by the original call sites).
+extern void* ext_0066AD10(void* out_str, uint32_t flag_arg);
+extern void* ext_00504A30(void* a1);
+extern void* ext_006798D0(void* a1, void* a2);
+extern void ext_006790C0(void* self);
+extern void* ext_00506B70(void);
+extern bool ext_00506660(void* self, const void* arg, void* out, uint8_t flag);
+extern void ext_0043A910(void* self, const void* arg, void* out, uint8_t flag);
+extern int mem_00924FEC;  // MSVCP80 std::string::empty
+extern int mem_00924FDC;  // MSVCP80 std::string::operator=(const std::string&)
+extern int mem_00924FF4;  // MSVCP80 std::string::~std::string
+
+using ThisBoolFn   = bool (*)(void* self);
+using ThisAssignFn = void* (*)(void* self, const void* src);
+using ThisDtorFn   = void (*)(void* self);
+
+// @name RegisterTypeName_00507A50
+// @summary Builds a type-name string via ext_0066AD10, assigns it when empty, and if the flag byte at +0x64 is set, resolves the type_info name and forwards it through ext_006798D0/ext_006790C0; then inserts the string into the static registry object (from ext_00506B70) at +0x04 and +0x14.
+void fn_00507A50() {
+    // Local scratch frame; offsets match the original esp-relative slots.
+    alignas(8) uint8_t frame[0x80] = {};
+
+    // Call the string builder with out = frame+0x00 and the literal argument 0x00A40E4C.
+    lift_field<uint32_t>(frame, 0x40) = 0;
+    ext_0066AD10(frame + 0x00, 0x00A40E4Cu);
+
+    // if (frame+0x48).empty() then frame+0x48 = frame+0x00.
+    if ((*reinterpret_cast<ThisBoolFn*>(&mem_00924FEC))(frame + 0x48)) {
+        (*reinterpret_cast<ThisAssignFn*>(&mem_00924FDC))(frame + 0x48, frame + 0x00);
+    }
+
+    // Flag byte produced by the builder: resolve the type name and forward it.
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* name_str = ext_00504A30(frame + 0x1c);
+        void* result = ext_006798D0(name_str, frame + 0x00);
+        ext_006790C0(result);
+        (*reinterpret_cast<ThisDtorFn*>(&mem_00924FF4))(frame + 0x1c);
+    }
+
+    // Registry object: lazily constructed static at 0x00AEBB94.
+    uint8_t* const registry = static_cast<uint8_t*>(ext_00506B70());
+
+    // Store the cleanup-function value into the out slot consumed by the insert helper.
+    lift_field<uint32_t>(frame, 0x64) = 0x00507900u;
+    ext_00506660(registry + 0x04, frame + 0x48, frame + 0x64, 1);
+    ext_0043A910(registry + 0x14, frame + 0x48, frame + 0x00, 1);
+
+    // Destroy the two temporaries.
+    (*reinterpret_cast<ThisDtorFn*>(&mem_00924FF4))(frame + 0x00);
+    (*reinterpret_cast<ThisDtorFn*>(&mem_00924FF4))(frame + 0x48);
+}
+} // namespace lift_00507A50
