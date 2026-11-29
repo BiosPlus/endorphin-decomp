@@ -5233,3 +5233,64 @@ void* fn_00668780(void* self, void* out, const void* key) {
     return out;
 }
 } // namespace lift_00668780
+
+// [0x006663F0] sub_006663F0 (184 bytes)
+namespace lift_006663F0 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+// MSVCR80 _invalid_parameter_noinfo, called through its IAT slot (debug iterator check).
+extern int mem_00925134;
+// MSVCP80 std::string destructor, called through its IAT slot.
+extern int mem_00924FF4;
+
+// @name collectListStrings_006663F0
+// @class Unknown
+// @summary Clears the sret vector at out+4..+0xC, then walks the std::list of object pointers at self+0x14, calling each object's vtable slot 3 to get a std::string and push_back-ing it into out; returns out.
+// @field Unknown +0x14 void* field_0x14
+void* __thiscall fn_006663F0(void* self, void* out) {
+    // Reset the output vector's {begin,end,capacity} (+0x4,+0x8,+0xC).
+    lift_field<void*>(out, 0x4) = nullptr;
+    lift_field<void*>(out, 0x8) = nullptr;
+    lift_field<void*>(out, 0xC) = nullptr;
+
+    // List sentinel head; iteration runs from head->_Next until it returns to head.
+    void* const head = lift_field<void*>(self, 0x14);
+    void* node = lift_field<void*>(head, 0x0);
+
+    // Temporary std::string (28 bytes on MSVC x86).
+    unsigned char str_tmp[0x1C];
+
+    while (node != head) {
+        // Iterator debug check: node must not be the live list head.
+        if (node == lift_field<void*>(self, 0x14)) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        // Element is a pointer to an object at node+0x8.
+        void* const elem = lift_field<void*>(node, 0x8);
+
+        // Virtual call: vtable slot 3 (offset 0xC), this=elem, arg=&str_tmp, returns std::string* in eax.
+        void* const vtbl = *reinterpret_cast<void**>(elem);
+        auto get_string = reinterpret_cast<void* (__thiscall*)(void*, void*)>(
+            reinterpret_cast<void**>(vtbl)[3]);
+        void* const value = get_string(elem, str_tmp);
+
+        // push_back(out, value)
+        ext_0040ECB0(out, value);
+
+        // ~std::string(&str_tmp) via IAT slot.
+        auto str_dtor = *reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4);
+        str_dtor(str_tmp);
+
+        // Iterator debug check after the destructor (same test as above).
+        if (node == lift_field<void*>(self, 0x14)) {
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        // Advance to the next node.
+        node = lift_field<void*>(node, 0x0);
+    }
+
+    return out;
+}
+} // namespace lift_006663F0
