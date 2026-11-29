@@ -5671,3 +5671,60 @@ void* fn_0062B8F0(void* self) {
     return self;
 }
 } // namespace lift_0062B8F0
+
+// [0x0062DF20] sub_0062DF20 (244 bytes)
+namespace lift_0062DF20 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, uint8_t flag);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_0060E820(void* dst);
+extern void* ext_006798D0(void* a, void* b);
+extern void ext_006790C0(void* self);
+// Known callee 0x00610480: sub_00610480 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_00610480();
+// Known callee 0x0062D010: Container::insertUniqueStringOrThrow (Copies *name into a temporary std::string and inserts it into this's sorted unique string vector; returns true if inserted. If not inserted and throwOnDuplicate is set, builds an exception string from the global bool-string and throws it via CxxThrowException.)
+extern bool ext_0062D010(void* self, const void* name, const uint32_t* valueRef, bool throwOnDuplicate);
+extern void ext_0043A910(void* self, void* a, void* b, bool c);
+extern int mem_00924FEC;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name registerBoolStringEntry_0062DF20
+// @summary Builds a bool-string into a temp std::string, conditionally copies it into a local, then registers it with the singleton container (throwing on duplicate) and runs a follow-up registration.
+void fn_0062DF20() {
+    // Stack frame layout (MSVC std::string ABI preserved so callees see the same objects):
+    //   +0x00 std::string strA   (out of forwardMakeBoolString)
+    //   +0x1c std::string strB   (temp from sub_0060E820)
+    //   +0x48 std::string strT   (copy of strA when empty)
+    //   +0x64 uint32     valueRef
+    alignas(8) uint8_t frame[0x68] = {};
+    uint8_t* strA = frame + 0x00;
+    uint8_t* strB = frame + 0x1c;
+    uint8_t* strT = frame + 0x48;
+
+    auto strEmpty  = reinterpret_cast<bool (*)(void*)>(static_cast<uintptr_t>(mem_00924FEC));
+    auto strAssign = reinterpret_cast<void* (*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strDtor   = reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+
+    ext_0066AD10(strA, static_cast<uint8_t>(0xA98A4Cu));
+
+    if (strEmpty(strT)) {
+        strAssign(strT, strA);
+    }
+
+    if (lift_field<uint8_t>(frame, 0x64) != 0) {
+        void* dst = ext_0060E820(strB);
+        void* r = ext_006798D0(dst, strA);
+        ext_006790C0(r);
+        strDtor(strB);
+    }
+
+    uint8_t* singleton = static_cast<uint8_t*>(ext_00610480());
+    lift_field<uint32_t>(frame, 0x64) = 0x0062D780u;
+    ext_0062D010(singleton + 0x04, strT, &lift_field<uint32_t>(frame, 0x64), true);
+    ext_0043A910(singleton + 0x14, strT, strA, true);
+
+    strDtor(strA);
+    strDtor(strT);
+}
+} // namespace lift_0062DF20
