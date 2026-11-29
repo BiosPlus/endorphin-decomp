@@ -3736,3 +3736,68 @@ void* fn_0062D390(void* arg) {
     return nullptr;
 }
 } // namespace lift_0062D390
+
+// [0x0062D4E0] sub_0062D4E0 (329 bytes)
+namespace lift_0062D4E0 {
+// Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string.)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x0060E820: sub_0060E820 (Auto-lifted clone of ExprParser::GetTypeNameInto; fills dst, returns dst.)
+extern void* ext_0060E820(void* dst);
+// Known callee 0x0062CF00: sub_0062CF00 (57B; thiscall with one stack argument.)
+extern void* ext_0062CF00(void* self, void* arg);
+// Known callee 0x0063D950: constructWithZeroedFloats (Runs base ctor, installs vtable, zeroes floats; returns this.)
+extern void* ext_0063D950(void* self);
+// IAT thunk 0x006A5C62: MFC80!ord_762 (operator new; size on stack, returns block or 0.)
+extern void* ext_006A5C62(size_t size);
+// IAT thunk 0x006A6DD2: MSVCR80!_CxxThrowException
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+// IAT thunk 0x006A6E9E: MSVCR80!__RTDynamicCast
+extern void* ext_006A6E9E(void* inptr, long vf_delta, const void* src_type, const void* dst_type, int is_reference);
+
+// IAT slots (function pointers stored in .rdata)
+extern unsigned char mem_00924FE4[];  // std::string(const char*) ctor
+extern unsigned char mem_00924FD0[];  // std::operator+(const std::string&, const std::string&)
+
+// Data: string literal, RTTI type descriptors, throw info
+extern const char mem_0092F9D4[];
+extern const unsigned char mem_00A94FEC[];
+extern const unsigned char mem_00A98994[];
+extern const unsigned char mem_009D47A4[];
+
+// @name SafeCastOrCreate_0062D4E0
+// @summary Null src: allocates a 0x50-byte default object. Otherwise dynamic_casts src to the target type; on success allocates and constructs a 0x50-byte object from it, on failure throws a StringExceptionWithMember built from the type name.
+void* fn_0062D4E0(const void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0063D950(obj);
+    }
+
+    void* cast = ext_006A6E9E(const_cast<void*>(src), 0, mem_00A94FEC, mem_00A98994, 0);
+    if (cast == nullptr) {
+        // Build message: "<literal>" + type name, then throw.
+        alignas(8) unsigned char dst[0x20] = {};
+        alignas(8) unsigned char lit[0x20] = {};
+        alignas(8) unsigned char msg[0x20] = {};
+        alignas(8) unsigned char exc[0x20] = {};
+
+        ext_0060E820(dst);
+        auto str_ctor = *reinterpret_cast<void* (**)(void*, const char*)>(mem_00924FE4);
+        str_ctor(lit, mem_0092F9D4);
+        auto str_plus = *reinterpret_cast<void* (**)(void*, void*, void*)>(mem_00924FD0);
+        str_plus(msg, lit, dst);
+        ext_00403560(exc, msg);
+        ext_006A6DD2(exc, mem_009D47A4);
+        return nullptr;  // not reached: _CxxThrowException does not return
+    }
+
+    void* obj = ext_006A5C62(0x50);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    ext_0062CF00(obj, cast);
+    return obj;
+}
+} // namespace lift_0062D4E0
