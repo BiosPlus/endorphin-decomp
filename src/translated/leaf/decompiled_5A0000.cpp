@@ -3891,3 +3891,51 @@ void fn_005AC030(void* self, const char* s) {
     destroy_tmp();
 }
 } // namespace lift_005AC030
+
+// [0x005AC0E0]
+namespace lift_005AC0E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0. Here it is called thiscall with ECX = the static object and no stack argument.
+extern void __thiscall ext_0067A670(void* self);
+// MSVCP80 IAT slots: the value stored in each slot is the imported function address.
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+// Static object at 0x00B42270 (first dword holds 0x0095F114 once initialized) and its one-time-init guard flag byte at 0x00B42274 (bit 0).
+extern DWORD mem_00B42270;
+extern uint8_t mem_00B42274;
+
+// @name Unknown::insertCStringWithStaticKeyUnique_005AC0E0
+// @class Unknown
+// @summary Copies the C string a1 into a temporary std::string and inserts it into the sorted vector at *self, passing the address of a one-time-initialized static object (0x00B42270) as a2; throws if already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_005AC0E0(void* self, const char* a1) {
+    // SEH frame (fs:[0] push/pop and the state-slot bookkeeping) is runtime exception plumbing, not part of the logic, and is omitted.
+
+    // One-time initialization of the static object guarded by bit 0 of 0x00B42274.
+    if ((mem_00B42274 & 0x01) == 0) {
+        mem_00B42274 = static_cast<uint8_t>(mem_00B42274 | 0x01);
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B42270));
+        mem_00B42270 = 0x0095F114u;
+    }
+
+    // Pointer value 0x00B42270, kept in a local whose address is passed as a2.
+    void* slot = reinterpret_cast<void*>(&mem_00B42270);
+
+    // Temporary std::string (MSVCP80 layout, 0x18 bytes) built from a1.
+    alignas(4) unsigned char tmp[0x18];
+
+    using StrCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisPtr);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    strCtor(tmp, a1);
+
+    // ECX = *(void**)self, i.e. the vector object pointed to by the first dword of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_005AC0E0
