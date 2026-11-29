@@ -2915,3 +2915,41 @@ void fn_004CD940(void* self, const char* s) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_004CD940
+
+// [0x004CDA70] sub_004CDA70 (165 bytes)
+namespace lift_004CDA70 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00AE4504;
+extern int mem_00AE4500;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCStringUniqueWithThrowStatic_004CDA70
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00AE4500 (guarded by bit 0 of 0x00AE4504), builds a temporary std::string from the C string argument, inserts it into the sorted vector referenced by self (throwing on duplicate), and destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_004CDA70(void* self, const char* name) {
+    using StrCtorFn = void* (*)(void*, const char*);
+    using StrDtorFn = void (*)(void*);
+
+    // One-time initialization of the static object (function-local static guard).
+    if ((mem_00AE4504 & 1) == 0) {
+        mem_00AE4504 |= 1;
+        ext_0067A670(&mem_00AE4500, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        mem_00AE4500 = 0x00945FBC;
+    }
+
+    // Temporary std::string (MSVCP80 layout, 0x1c bytes) built from the argument.
+    alignas(4) unsigned char tmp[0x1c];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp, name);
+
+    // Pointer-to-static key passed by address, as in the original stack frame.
+    const void* slot = &mem_00AE4500;
+    ext_00475960(*static_cast<void**>(self), tmp, &slot, true);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_004CDA70
