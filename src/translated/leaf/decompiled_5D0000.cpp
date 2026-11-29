@@ -2893,3 +2893,44 @@ void fn_005DEAF0(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005DEAF0
+
+// [0x005DE620] sub_005DE620 (165 bytes)
+namespace lift_005DE620 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// Used here as the one-time constructor of the function-local static object at mem_00B45AF0 (ECX = &mem_00B45AF0, no stack argument is pushed by the caller).
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B45AF4;   // guard byte for the static object (bit 0 = initialized)
+extern int mem_00B45AF0;   // static object; first DWORD becomes a vtable pointer after construction
+extern int mem_00924FE4;   // MSVCP80 IAT slot: std::string::basic_string(const char*)
+extern int mem_00924FF4;   // MSVCP80 IAT slot: std::string::~basic_string()
+
+// @name Unknown::InsertStringIntoSortedVector_005DE620
+// @class Unknown
+// @summary Lazily constructs a function-local static tag object, then inserts a copy of the C string a1 into the sorted vector at *self (throws on duplicate when the flag is set).
+// @field Unknown +0x00 void* field_0x00
+void fn_005DE620(void* self, const char* a1) {
+    // Thread-safe-static style guard: construct the tag object once, then mark it initialized.
+    if ((mem_00B45AF4 & 1) == 0) {
+        mem_00B45AF4 |= 1;
+        ext_0067A670(&mem_00B45AF0);
+        mem_00B45AF0 = 0x967184;  // vtable pointer written after construction
+    }
+
+    // Temporary std::string (sizeof 0x1C on MSVC 2005), built from a1 via the MSVCP80 IAT slot.
+    // Calling convention is __thiscall (this in ECX); the exception-frame bookkeeping of the
+    // original (SEH state/handler slots) is not modeled.
+    using StrCtorFn = void (*)(void* thisptr, const char* s);
+    using StrDtorFn = void (*)(void* thisptr);
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp, a1);
+
+    // Insert: self->field_0x00 is the sorted vector; the tag address is passed by pointer-to-pointer.
+    void* tag = &mem_00B45AF0;
+    ext_00475960(lift_field<void*>(self, 0), tmp, &tag, true);
+
+    // Destroy the temporary string.
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005DE620
