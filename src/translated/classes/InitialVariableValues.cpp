@@ -80,3 +80,27 @@ void* fn_005272C0(void* self, void* out, void* a2, uint32_t index) {
     return out;
 }
 } // namespace lift_005272C0
+
+// [0x00527700] InitialVariableValues::vfunc_22 (49 bytes)
+namespace lift_00527700 {
+// Interpreter::vfunc_22 (thiscall, one stack arg, callee-cleans).
+extern void __thiscall ext_005058B0(void* self, void* a1);
+// Known callee 0x005275A0: PtrVector::applyToAll (cdecl, 5 stack args).
+extern void* ext_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5);
+extern uint32_t mem_00A9F3B0;
+extern uint32_t mem_00A9F3B4;
+
+// @name InitialVariableValues::vfunc_22
+// @class InitialVariableValues
+// @summary Applies the PtrVector at +0x3C to the argument using two global table pointers, then forwards the argument to Interpreter::vfunc_22.
+// @field InitialVariableValues +0x3C PtrVector field_0x3C
+void __thiscall fn_00527700(void* self, void* arg) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* vec = base + 0x3C;
+    void* a3 = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F3B4));
+    void* a4 = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F3B0));
+
+    ext_005275A0(vec, arg, a3, a4, nullptr);
+    ext_005058B0(self, arg);
+}
+} // namespace lift_00527700

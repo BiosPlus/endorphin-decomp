@@ -25,7 +25,8 @@ struct InitialVariableValues_Fields {
     // +0x30  float                    field_0x30  (evidence: 0x00543350)
     // +0x34  float                    field_0x34  (evidence: 0x00543350)
     // +0x38  float                    field_0x38  (evidence: 0x00543350)
-    // +0x3C  float                    field_0x3C  (evidence: 0x00543350)
+    // +0x3C  PtrVector                field_0x3C  (evidence: 0x00527700) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  float                    field_0x3C  (evidence: 0x00543350) // CONFLICT: multiple definitions at +0x3C
     // +0x40  float                    field_0x40  (evidence: 0x00543350) // CONFLICT: multiple definitions at +0x40
     // +0x40  void**                   field_0x40  (evidence: 0x005272C0) // CONFLICT: multiple definitions at +0x40
     // +0x44  float                    field_0x44  (evidence: 0x00543350) // CONFLICT: multiple definitions at +0x44
