@@ -4004,3 +4004,61 @@ void fn_0055B320(void* key, bool flag) {
     reinterpret_cast<DtorFn>(import_slot(&mem_00924FF4))(key);
 }
 } // namespace lift_0055B320
+
+// [0x0055B420] sub_0055B420 (244 bytes)
+namespace lift_0055B420 {
+// Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
+extern void* ext_0066AD10(void* out_str, const void* fmt);
+// Known callee 0x00430F30: sub_00430F30 (Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).)
+extern void* ext_00430F30(void* dst);
+extern void* ext_006798D0(void* r, void* str);
+extern void ext_006790C0(void* obj);
+// Known callee 0x0043AB10: sub_0043AB10 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
+extern void* ext_0043AB10();
+// Known callee 0x0043AA10: Vector::InsertSortedUniqueOrThrow_0043AA10 (Copies the std::string arg1 and inserts it into the sorted vector; if it is a duplicate and arg3 is set, throws an exception built from the key at *arg2 and the global string.)
+extern bool ext_0043AA10(void* self, const void* arg1, const void* arg2, bool arg3);
+extern void ext_0043A910(void* self, const void* arg1, const void* arg2, bool arg3);
+extern int mem_00924FEC;  // std::string::empty (thiscall, IAT slot)
+extern int mem_00924FDC;  // std::string::operator= (thiscall, IAT slot)
+extern int mem_00924FF4;  // std::string::~string (thiscall, IAT slot)
+
+static inline void* iat_slot(const void* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+// @name Vector::AddStringWithFlaggedDefault_0055B420
+// @summary Takes a by-value std::string (+0x00) and a flag byte (+0x1c); if the string is empty it is replaced by a formatted string, and when the flag is set a second formatted string is built and passed to a helper. The string is then inserted into the sorted vector at singleton+0x04 (unique, throws on duplicate) and into the one at singleton+0x14, and the by-value argument is destroyed.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_0055B420(void* arg_str) {
+    alignas(4) uint8_t a[0x1C]; // local std::string filled by forwardMakeBoolString
+    alignas(4) uint8_t c[0x1C]; // local std::string used only when the flag is set
+
+    using EmptyFn  = bool(__thiscall*)(void* self);
+    using AssignFn = void*(__thiscall*)(void* self, const void* src);
+    using DtorFn   = void(__thiscall*)(void* self);
+
+    const bool flag = lift_field<uint8_t>(arg_str, 0x1c) != 0;
+
+    ext_0066AD10(a, reinterpret_cast<const void*>(0x00A853F0u));
+
+    if (reinterpret_cast<EmptyFn>(iat_slot(&mem_00924FEC))(arg_str)) {
+        reinterpret_cast<AssignFn>(iat_slot(&mem_00924FDC))(arg_str, a);
+    }
+
+    if (flag) {
+        void* r = ext_00430F30(c);
+        void* obj = ext_006798D0(r, a);
+        ext_006790C0(obj);
+        reinterpret_cast<DtorFn>(iat_slot(&mem_00924FF4))(c);
+    }
+
+    void* self = ext_0043AB10();
+    void* fn_slot = reinterpret_cast<void*>(0x0055AA80u);
+    ext_0043AA10(static_cast<uint8_t*>(self) + 0x04, arg_str, &fn_slot, true);
+    ext_0043A910(static_cast<uint8_t*>(self) + 0x14, arg_str, a, true);
+
+    reinterpret_cast<DtorFn>(iat_slot(&mem_00924FF4))(a);
+    reinterpret_cast<DtorFn>(iat_slot(&mem_00924FF4))(arg_str);
+}
+} // namespace lift_0055B420
