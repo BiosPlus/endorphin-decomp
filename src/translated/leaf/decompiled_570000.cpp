@@ -4473,3 +4473,29 @@ void fn_0057E5F0(void* dst, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_0057E5F0
+
+// [0x00570570] sub_00570570 (101 bytes)
+namespace lift_00570570 {
+// Known callee 0x00554EB0: scaleVec3ByUnitModeInv_00554EB0 (Scales a 3D vector via ext_005533A0 and divides by (field_0x24 * field_0x10).)
+// Thiscall: self in ecx, then stack args (out, x, y, z); returns out.
+extern float* ext_00554EB0(void* self, float* out, float x, float y, float z);
+
+// @name addScaledVec3ToTarget_00570570
+// @class Unknown
+// @summary Scales the vector (x,y,z) through the helper at self+0x5c and adds the result into target +0x30/+0x34/+0x38.
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+void __thiscall fn_00570570(void* self, void* target, float x, float y, float z) {
+    float out[3] = {0.0f, 0.0f, 0.0f};
+    float* res = ext_00554EB0(static_cast<char*>(self) + 0x5c, out, x, y, z);
+
+    float d0 = res[0];
+    float d1 = res[1];
+    float d2 = res[2];
+
+    lift_field<float>(target, 0x30) += d0;
+    lift_field<float>(target, 0x34) += d1;
+    lift_field<float>(target, 0x38) += d2;
+}
+} // namespace lift_00570570
