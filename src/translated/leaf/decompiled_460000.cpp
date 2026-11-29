@@ -3476,3 +3476,31 @@ void __thiscall sub_00462BE0(void* self, void* str)
     ext_00462A20(self, str, *(DWORD*)(sub + 8));
 }
 } // namespace lift_00462BE0
+
+// [0x0046B190]
+namespace lift_0046B190 {
+extern unsigned int ext_004685A0(unsigned int v);
+extern void ext_005A6300(void* thisp, unsigned int* p);
+extern void (*mem_00925134)(void);
+
+// @name PtrVector::forEachProcess
+// @class PtrVector
+// @summary Iterates the [begin,end) dword array and, for each element whose converted value is nonzero, calls ext_005A6300 on the container.
+// @field PtrVector +0x04 unsigned int* begin
+// @field PtrVector +0x08 unsigned int* end
+void sub_0046B190(void* self)
+{
+    unsigned int** f = reinterpret_cast<unsigned int**>(self);
+    unsigned int* it = f[1];
+    if (it > f[2]) mem_00925134();
+    for (;;) {
+        unsigned int* last = f[2];
+        if (it == last) break;
+        unsigned int r = ext_004685A0(*it);
+        if (r != 0) {
+            ext_005A6300(self, &r);
+        }
+        it += 1;
+    }
+}
+} // namespace lift_0046B190
