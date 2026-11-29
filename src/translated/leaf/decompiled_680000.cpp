@@ -4200,3 +4200,33 @@ void fn_006828F0(void* self) {
     lift_field<uint32_t>(tree, 0x08) = 0;
 }
 } // namespace lift_006828F0
+
+// [0x006812E0]
+namespace lift_006812E0 {
+// @name uninitialized_fill_n_16B_006812E0
+// @summary Uninitialized fill of count 16-byte elements using ext_0049EEE0, destroying constructed elements on exception and rethrowing.
+
+extern void* __thiscall ext_0049EEE0(void* self, void* src);
+extern void __thiscall ext_00681140(void* self, void* elem);
+extern void ext_006A6DD2(void);
+
+void __cdecl fn_006812E0(void* dst, uint32_t count, void* src, void* alloc) {
+    uint8_t* first = static_cast<uint8_t*>(dst);
+    uint8_t* cur = first;
+    try {
+        while (count > 0) {
+            if (cur != nullptr) {
+                ext_0049EEE0(cur, src);
+            }
+            --count;
+            cur += 0x10;
+        }
+    } catch (...) {
+        for (uint8_t* p = first; p != cur; p += 0x10) {
+            ext_00681140(alloc, p);
+        }
+        ext_006A6DD2();
+        throw;
+    }
+}
+} // namespace lift_006812E0
