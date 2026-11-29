@@ -3105,7 +3105,9 @@ extern int mem_00924FF4;
 // @name Lifted_005F24C0
 // @class <ClassName> (optional)
 // @summary Builds a bool-string, conditionally stores it, and inserts a copy into a sorted vector on a static object.
-// @field  (arg block) +0x00 std::string <name_unknown>
+// @field args +0x00 uint8_t[0x1C] field_0x00
+// @field args +0x04 uint8_t[0x1C] field_0x04
+// @field args +0x1C uint8_t field_0x1C
 void fn_005F24C0(uint8_t* args) {
     // Stack-argument block: args points at the caller-pushed area (frame +0x48).
     // Layout recovered from the disassembly; string objects are 0x1C bytes (MSVC 2005 std::string).
