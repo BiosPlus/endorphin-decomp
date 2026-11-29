@@ -1758,7 +1758,7 @@ struct Unknown_Fields {
     // +0xB5  uint8_t                  flag_b5  (evidence: 0x00747F00, 0x00747FD0)
     // +0xB8  int32_t                  count  (evidence: 0x006DC370, 0x006DC560) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  int32_t field_0xB8 (result of ext_006D3530)  (evidence: 0x006F9A10) // CONFLICT: multiple definitions at +0xB8
-    // +0xB8  int32_t countGetter (read via ext_006DC550)  (evidence: 0x006DC510) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  int32_t countGetter (read via ext_006DC550)  (evidence: 0x006DC510, 0x006DCBB0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  Buffer                   field_0xB8  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  DWORD                    field_0xB8  (evidence: 0x00540F60) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  SortedArray              field_0xB8  (evidence: 0x00736C90, 0x00789C40) // CONFLICT: multiple definitions at +0xB8
@@ -1810,6 +1810,7 @@ struct Unknown_Fields {
     // +0xC8  uint32_t                 elementsPtr  (evidence: 0x006DC510) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  int32_t*                 entries  (evidence: 0x006DC480) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint32_t*                entries  (evidence: 0x006DC4C0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  uint32_t elementsPtr (read via ext_006DC510)  (evidence: 0x006DCBB0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  int32_t*                 field_0xC8  (evidence: 0x006DC460) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  void*                    field_0xC8  (evidence: 0x004486A0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  double                   field_0xc8  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0xC8

@@ -40,3 +40,42 @@ void fn_006D7DB0(void* self) {
     reinterpret_cast<ThisCallFn>(ext_0070CD30)(self);
 }
 } // namespace lift_006D7DB0
+
+// [0x006DCBB0] sub_006DCBB0 (79 bytes)
+namespace lift_006DCBB0 {
+// Known callee 0x006DC550: sub_006DC550 (Getter returning int32_t field at offset +0xB8.)
+extern int32_t __fastcall ext_006DC550(void* self);
+// Known callee 0x006DC510: Unknown::getElementByIndex_006DC510. Caller pushes four stack args
+// (index, a, b, c) with ECX = self, so the callee is declared with that shape.
+extern uint32_t __thiscall ext_006DC510(void* self, int32_t index, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x006C9930: sub_006C9930. Caller passes one value in ECX and returns a byte in AL.
+extern uint8_t __fastcall ext_006C9930(uint32_t value);
+// Listed in metadata but not invoked by the disassembly (address-only reference in body).
+extern void ext_0077FB70();
+
+// @name Unknown::testElementsFromIndex1_006DCBB0
+// @class Unknown
+// @summary Returns 1 if the element check 006C9930 passes for any element index in [1, count), stopping at the first pass; otherwise 0.
+// @field Unknown +0xB8 int32_t countGetter (read via ext_006DC550)
+// @field Unknown +0xC8 uint32_t elementsPtr (read via ext_006DC510)
+uint8_t __thiscall fn_006DCBB0(void* self, uint32_t a, uint32_t b, uint32_t c) {
+    // Listed callee 0x0077FB70 is not invoked in the disassembly; reference its address only.
+    (void)&ext_0077FB70;
+    uint8_t result = 0;
+    int32_t index = 1;
+    if (ext_006DC550(self) > index) {
+        for (;;) {
+            if (result != 0) {
+                break;
+            }
+            const uint32_t element = ext_006DC510(self, index, a, b, c);
+            result = ext_006C9930(element);
+            ++index;
+            if (!(index < ext_006DC550(self))) {
+                break;
+            }
+        }
+    }
+    return result;
+}
+} // namespace lift_006DCBB0
