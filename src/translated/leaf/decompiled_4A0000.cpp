@@ -4444,3 +4444,52 @@ void fn_004A5770(void* self) {
     ext_004A5630(&out, reinterpret_cast<const char*>(0x00940740));
 }
 } // namespace lift_004A5770
+
+// [0x004AD770]
+namespace lift_004AD770 {
+// @name StringSet::InsertName_004AD770
+// @class StringSet
+// @summary Builds a std::string from a C string and inserts it into the owned sorted vector, throwing on duplicate.
+// @field StringSet +0x00 void* vec
+
+
+    extern uint32_t mem_00ADFA14;
+    extern uint32_t mem_00ADFA10;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00A9F480;
+    extern uint32_t mem_00A9FAD4;
+    extern uint32_t mem_00ADFA18;
+    extern uint32_t mem_00ADFA1C;
+
+    void __thiscall ext_0067A670(void* self);
+    bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+    uint32_t* __thiscall ext_004AD820(void* self, uint32_t* out, uint32_t key);
+    void __thiscall ext_004BE400(void* self, const char* name, int unused);
+
+void __thiscall fn_004AD770(void* self, const char* name) {
+    (void)&ext_004AD820;
+    (void)&ext_004BE400;
+    (void)&mem_00A9F480;
+    (void)&mem_00A9FAD4;
+    (void)&mem_00ADFA18;
+    (void)&mem_00ADFA1C;
+    if ((mem_00ADFA14 & 1u) == 0) {
+        mem_00ADFA14 |= 1u;
+        ext_0067A670(&mem_00ADFA10);
+        mem_00ADFA10 = 0x00941624u;
+    }
+
+    uint8_t str_buf[28];
+    auto ctor = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+    void* err_ctx = &mem_00ADFA10;
+    ctor(str_buf, name);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, str_buf, &err_ctx, true);
+
+    dtor(str_buf);
+}
+} // namespace lift_004AD770

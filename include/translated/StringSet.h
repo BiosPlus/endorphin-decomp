@@ -8,6 +8,6 @@
 // Recovered field layout for StringSet:
 namespace lifted_layout {
 struct StringSet_Fields {
-    // +0x0   void*                    vec  (evidence: 0x004BE400)
+    // +0x0   void*                    vec  (evidence: 0x004AD770, 0x004BE400)
 };
 } // namespace lifted_layout
