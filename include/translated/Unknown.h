@@ -1972,6 +1972,7 @@ struct Unknown_Fields {
     // +0x15C uint32_t field_0x15c (pointer; its +0xC dword is the shift count)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x15C
     // +0x15C int32_t                  field_0x15C  (evidence: 0x007648F0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15C  (evidence: 0x00434A00) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  field_0x15C  (evidence: 0x007C5D00) // CONFLICT: multiple definitions at +0x15C
     // +0x15C float                    field_0x15c  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15c  (evidence: 0x007642D0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C void*                    field_0x15c  (evidence: 0x005C3C00) // CONFLICT: multiple definitions at +0x15C

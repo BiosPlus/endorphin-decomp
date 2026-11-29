@@ -2468,3 +2468,27 @@ void* fn_007C71C0(void* hMem) {
 }
 } // namespace lift_0080CA10
 } // namespace lift_007C71C0
+
+// [0x007C5D00] sub_007C5D00 (46 bytes)
+namespace lift_007C5D00 {
+extern void ext_007C5760(void* p, void* self);
+extern void* mem_00AB28C4;
+
+// @name sub_007C5D00
+// @class Unknown
+// @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
+// @field Unknown +0x15C uint8_t field_0x15C
+void* fn_007C5D00(void* self) {
+    // Address of the embedded subobject at this+0x15C is passed to the imported routine.
+    void* sub = static_cast<uint8_t*>(self) + 0x15C;
+
+    // Call through the IAT slot (cdecl, one argument).
+    using ImportFn = void*(__cdecl*)(void*);
+    void* p = (*reinterpret_cast<ImportFn*>(&mem_00AB28C4))(sub);
+
+    if (p != nullptr) {
+        ext_007C5760(p, self);
+    }
+    return p;
+}
+} // namespace lift_007C5D00
