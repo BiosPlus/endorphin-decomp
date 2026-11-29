@@ -1536,3 +1536,22 @@ void fn_006AF490(void* self) {
     reinterpret_cast<ThisCallFn>(ext_006AD3C0)(self);
 }
 } // namespace lift_006AF490
+
+// [0x006ABF00] sub_006ABF00 (97 bytes)
+namespace lift_006ABF00 {
+extern void* ext_006AA260(void* self, void* a, void* b, void* c);
+extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
+extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
+
+// @name wrapperWithTempString
+// @summary Builds a temporary MFC string from arg2, forwards to sub_006AA260 and destroys the temporary.
+void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
+    typedef void* (__attribute__((thiscall)) *CtorFn)(void*, void*);
+    typedef void (__attribute__((thiscall)) *DtorFn)(void*);
+    void* tmp = nullptr;
+    void* s = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_009242F0))(&tmp, arg2);
+    void* r = ext_006AA260(self, arg1, s, arg3);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(&tmp);
+    return r;
+}
+} // namespace lift_006ABF00
