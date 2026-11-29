@@ -4323,3 +4323,144 @@ void* fn_006232B0(void* self, void* ret, const void* key) {
     return ret;
 }
 } // namespace lift_006232B0
+
+// [0x00622DE0] sub_00622DE0 (508 bytes)
+namespace lift_00622DE0 {
+// _Tree::_Lrotate(node) / _Tree::_Rrotate(node): __thiscall helpers, one stack arg.
+extern void ext_0046FF90(void* self, void* node);
+extern void ext_004EF730(void* self, void* node);
+// Known callee 0x00622CA0: ObjectFactory::create_0x3C  (new-and-construct helper) (Allocates a 0x3C-byte object, runs ext_00622B40 on it with five stack args if allocation succeeded, and returns it; deletes it and rethrows if the constructor throws.)
+extern void* ext_00622CA0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// MSVC runtime IAT slots used by the original throw path (std::string / std::exception
+// construction). Replaced here by a native `throw`; referenced only so the asm's data refs match.
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name _Tree::InsertNodeAtHintReturnIter
+// @class _Tree
+// @summary Allocates a tree node via the node factory, links it at/after the hint (left or right side per flag), bumps size, red-black rebalances, and returns a (tree, node) iterator through the sret pointer.
+// @field _Tree +0x04 _TreeNode* _head
+// @field _Tree +0x08 uint32_t _size
+// @field _TreeNode +0x00 _TreeNode* _left
+// @field _TreeNode +0x04 _TreeNode* _parent
+// @field _TreeNode +0x08 _TreeNode* _right
+// @field _TreeNode +0x38 uint8_t _color
+// @field _TreeNode +0x39 uint8_t _isnil
+// @field _TreeIterator +0x00 _Tree* _tree
+// @field _TreeIterator +0x04 _TreeNode* _node
+void* fn_00622DE0(void* self, void* ret, uint8_t insertLeft, void* hint, uint32_t value) {
+    // Colors: red = 0, black = 1 (MSVC _Tree convention).
+    if (lift_field<uint32_t>(self, 8) >= 0x5d1745c) {
+        (void)&mem_00924FE0;
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        throw std::length_error("map/set<T> too long");
+    }
+
+    void* head = lift_field<void*>(self, 4);
+    void* node = ext_00622CA0(as_u32(head), as_u32(hint), as_u32(head), value, 0);
+    lift_field<uint32_t>(self, 8) += 1;
+
+    // Link the new node.
+    head = lift_field<void*>(self, 4);
+    if (hint == head) {
+        lift_field<void*>(head, 4) = node;  // head->_parent = root
+        lift_field<void*>(head, 0) = node;  // head->_left  = leftmost
+        lift_field<void*>(head, 8) = node;  // head->_right = rightmost
+    } else if (insertLeft == 0) {
+        lift_field<void*>(hint, 8) = node;
+        if (hint == lift_field<void*>(head, 8)) {
+            lift_field<void*>(head, 8) = node;
+        }
+    } else {
+        lift_field<void*>(hint, 0) = node;
+        if (hint == lift_field<void*>(head, 0)) {
+            lift_field<void*>(head, 0) = node;
+        }
+    }
+
+    // Inline single left rotation about X (Y = X->_right), used on the right-hand fixup path.
+    auto rotate_left_inline = [&](void* X) {
+        void* Y = lift_field<void*>(X, 8);
+        void* YL = lift_field<void*>(Y, 0);
+        lift_field<void*>(X, 8) = YL;
+        if (lift_field<uint8_t>(YL, 0x39) == 0) {
+            lift_field<void*>(YL, 4) = X;
+        }
+        void* XP = lift_field<void*>(X, 4);
+        lift_field<void*>(Y, 4) = XP;
+        void* h = lift_field<void*>(self, 4);
+        if (X == lift_field<void*>(h, 4)) {
+            lift_field<void*>(h, 4) = Y;
+        } else if (X == lift_field<void*>(XP, 0)) {
+            lift_field<void*>(XP, 0) = Y;
+        } else {
+            lift_field<void*>(XP, 8) = Y;
+        }
+        lift_field<void*>(Y, 0) = X;
+        lift_field<void*>(X, 4) = Y;
+    };
+
+    // Red-black fixup: while the parent of X is red.
+    void* X = node;
+    while (lift_field<uint8_t>(lift_field<void*>(X, 4), 0x38) == 0) {
+        void* P = lift_field<void*>(X, 4);
+        void* G = lift_field<void*>(P, 4);
+
+        if (P == lift_field<void*>(G, 0)) {
+            // P is the left child of G.
+            void* U = lift_field<void*>(G, 8);
+            if (lift_field<uint8_t>(U, 0x38) == 0) {
+                // Uncle red: recolor and continue upward.
+                lift_field<uint8_t>(P, 0x38) = 1;
+                lift_field<uint8_t>(U, 0x38) = 1;
+                lift_field<uint8_t>(G, 0x38) = 0;
+                X = G;
+            } else {
+                // Uncle black: rotate.
+                if (X == lift_field<void*>(P, 8)) {
+                    X = P;
+                    ext_0046FF90(self, X);  // lrotate(P)
+                }
+                void* XP = lift_field<void*>(X, 4);
+                lift_field<uint8_t>(XP, 0x38) = 1;
+                lift_field<uint8_t>(G, 0x38) = 0;
+                ext_004EF730(self, G);      // rrotate(G)
+            }
+        } else {
+            // P is the right child of G.
+            void* U = lift_field<void*>(G, 0);
+            if (lift_field<uint8_t>(U, 0x38) == 0) {
+                lift_field<uint8_t>(P, 0x38) = 1;
+                lift_field<uint8_t>(U, 0x38) = 1;
+                lift_field<uint8_t>(G, 0x38) = 0;
+                X = G;
+            } else {
+                if (X == lift_field<void*>(P, 0)) {
+                    X = P;
+                    ext_004EF730(self, X);  // rrotate(P)
+                }
+                void* XP = lift_field<void*>(X, 4);
+                lift_field<uint8_t>(XP, 0x38) = 1;
+                lift_field<uint8_t>(G, 0x38) = 0;
+                rotate_left_inline(G);      // lrotate(G)
+            }
+        }
+    }
+
+    // Root is black.
+    head = lift_field<void*>(self, 4);
+    lift_field<uint8_t>(lift_field<void*>(head, 4), 0x38) = 1;
+
+    // Return iterator (tree, node) through the sret pointer; eax = ret.
+    lift_field<void*>(ret, 0) = self;
+    lift_field<void*>(ret, 4) = node;
+    return ret;
+}
+} // namespace lift_00622DE0
