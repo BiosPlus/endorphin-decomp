@@ -3604,3 +3604,45 @@ uint32_t* __thiscall fn_005977A0(void* self, uint32_t* out, const uint32_t* val)
     return out;
 }
 } // namespace lift_005977A0
+
+// [0x00598FF0] sub_00598FF0 (102 bytes)
+namespace lift_00598FF0 {
+// Known callee 0x005977A0: Unknown::findIteratorInRange_005977A0 (Range search over {begin,end}: calls ext_00477A30 for a position, validates it, and writes {self, position} (or {self, end}) to the hidden return slot.)
+extern void ext_005977A0(void* self, uint32_t* out, const uint32_t* val);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (the original calls through it).
+extern int mem_00925134;
+
+// @name Unknown::advanceIteratorInRange_00598FF0
+// @class Unknown
+// @summary Locates val's position via ext_005977A0, validates it against the owner's {begin,end} range, and returns the address 4 bytes past that position, or null when the position is the end sentinel.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+uint32_t* fn_00598FF0(void* self, const uint32_t* val) {
+    // Hidden return slot passed to ext_005977A0: out[0] = owner, out[1] = position.
+    (void)&mem_00925134;
+    uint32_t out[2] = {0, 0};
+    ext_005977A0(self, out, val);
+
+    const uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t begin = lift_field<uint32_t>(self, 4);
+    const uint32_t end = lift_field<uint32_t>(self, 8);
+
+    // _invalid_parameter_noinfo paths in the original: abort the process.
+    if (begin > end) {
+        std::abort();
+    }
+    if (out[0] == 0 || out[0] != self_addr) {
+        std::abort();
+    }
+
+    const uint32_t pos = out[1];
+    if (pos == end) {
+        return nullptr;
+    }
+    if (pos >= end) {
+        std::abort();
+    }
+
+    return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(pos) + 4);
+}
+} // namespace lift_00598FF0
