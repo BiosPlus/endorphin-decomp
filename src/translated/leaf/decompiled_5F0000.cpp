@@ -2116,3 +2116,54 @@ void* fn_005FF8A0(void* self) {
     return self;
 }
 } // namespace lift_005FF8A0
+
+// [0x005F1010]
+namespace lift_005F1010 {
+// @name Vector::InsertUniqueOrThrow_005F1010
+// @class Vector
+// @summary Inserts a std::string copy into the sorted vector; if already present and throw_on_dup is set, throws an exception built from the static string.
+
+extern void fn_006A6DD2(void);
+void* ext_004276B0(void* dst, const void* src);
+bool ext_005CD120(void* self, const void* value);
+void* ext_005E46B0();
+void ext_004142E0(void* self, void* arg);
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+
+bool __thiscall fn_005F1010(void* self, const void* value, const uint32_t* src_ptr, uint8_t throw_on_dup) {
+    // Local std::string (MSVCP80 layout, 0x1C bytes) plus trailing dword.
+    alignas(4) uint8_t local_str[0x1C];
+    uint32_t src_word = *src_ptr;   // original reads *arg2 into a dead local; kept for fault parity
+    (void)src_word;
+
+    // Copy-construct local string from value (MSVCP80 copy ctor via IAT slot).
+    using copy_t = void (*)(void*, const void*);
+    reinterpret_cast<copy_t>(static_cast<uintptr_t>(mem_00924FE0))(local_str, value);
+
+    bool inserted = ext_005CD120(self, local_str);
+
+    // Destroy local string (MSVCP80 basic_string dtor via IAT slot).
+    using dtor_t = void (*)(void*);
+    reinterpret_cast<dtor_t>(static_cast<uintptr_t>(mem_00924FF4))(local_str);
+
+    if (inserted) {
+        return true;
+    }
+    if (throw_on_dup == 0) {
+        return false;
+    }
+
+    // Duplicate and throwing requested: build temp string copy, construct exception, throw.
+    alignas(4) uint8_t tmp_str[0x1C];
+    ext_004276B0(tmp_str, value);
+    void* static_str = ext_005E46B0();
+    alignas(4) uint8_t exc_obj[0x10];
+    ext_004142E0(exc_obj, static_str);
+
+    using throw_t = void (*)(void*, const void*);
+    const void* throw_info = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u));
+    reinterpret_cast<throw_t>(fn_006A6DD2)(exc_obj, throw_info);
+    return false; // unreachable: _CxxThrowException does not return
+}
+} // namespace lift_005F1010
