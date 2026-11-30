@@ -5125,3 +5125,160 @@ uint32_t fn_0079B160(void* self, uint32_t buf, uint32_t row, uint32_t plane) {
     return result;
 }
 } // namespace lift_0079B160
+
+// [0x0079EC50]
+namespace lift_0079EC50 {
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x0079EAE0: findEntryByName (Searches a global pointer array for an entry whose name at +0x04 matches the given string.)
+extern void* ext_0079EAE0(const char* name);
+// Known callee 0x0079EBF0: ObjectAlloc_0079EBF0 (Allocates a 0x1C-byte record into *out, zeroes it, and seeds two flag bytes; on malloc failure calls ext_007AA510(1) and bails unless mem_00B61219 is set.)
+extern void ext_0079EBF0(void** out);
+// Known callee 0x0079E9D0: CacheObjectInIndexTable (Lazily initialises the dword index table, claims the first free slot for obj (zero entry), stores that slot number at obj+0x0C, and advances mem_00B61150 when the slot equals it.)
+extern void ext_0079E9D0(void* obj);
+// Known callee 0x007B2480: StrDup (Heap-duplicates a NUL-terminated string (strlen + 1 bytes via malloc) and returns the copy.)
+extern char* ext_007B2480(const char* src);
+// Known callee 0x007B2430: fn_007B2430 (Bounded NUL-terminated string scan: returns index of first NUL within maxlen+1 bytes, reporting errors via ext_007AA510 on NULL input or unterminated string.)
+extern int ext_007B2430(const char* s, int maxlen);
+// Known callee 0x0079EFE0: ReopenTempFile (Closes a file stream, renames it to a temporary filename in the same directory, reopens it, and restores buffer and position.)
+extern void ext_0079EFE0(void* state);
+// Known callee 0x0079EF70: ClosePackedFileAndFree (Closes the stream at +0x00 (if open), removes its file when the flag at +0x18 is set, releases the object's slot via ext_0079EA60, frees the owned buffers at +0x04 and +0x10 and the object itself; if fclose failed, requests a slot cache entry (idx 12) via ext_007AA510.)
+extern void ext_0079EF70(void* self);
+
+extern uint8_t mem_00B61219;   // flag: continue even when a failure was reported
+extern uint8_t mem_00B61218;   // flag: failure reporting enabled
+extern uint32_t mem_00AAFF78;  // .data u32 0x00002000: stdio buffer size
+extern const char mem_00AAB92C[];  // fopen mode string (read)
+extern const char mem_00AAB934[];  // fopen mode string (write)
+extern const char mem_009251D8[];  // IAT slot: MSVCR80!free
+extern const char mem_009252A8[];  // IAT slot: MSVCR80!fopen
+extern const char mem_00925208[];  // IAT slot: MSVCR80!malloc
+extern const char mem_009251AC[];  // IAT slot: MSVCR80!setbuf
+
+using FnMalloc = void* (__cdecl*)(size_t);
+using FnFree = void (__cdecl*)(void*);
+using FnFopen = void* (__cdecl*)(const char*, const char*);
+using FnSetbuf = void (__cdecl*)(void*, char*);
+
+// @name PackedFile::openOrReuse
+// @class PackedFile
+// @summary Looks up an existing packed-file entry by name, builds a new entry with a copy of the name and access flags parsed from mode ('r' -> 1, 'w' -> 2), reuses or closes the existing entry, opens the file with fopen, and installs a stdio buffer; returns the entry or NULL on failure.
+// @field PackedFile +0x00 void* stream
+// @field PackedFile +0x04 char* path
+// @field PackedFile +0x08 uint32_t openFlags
+// @field PackedFile +0x10 void* buffer
+// @field PackedFile +0x14 uint32_t bufferSize
+void* __cdecl fn_0079EC50(const char* name, const char* mode) {
+    if (name == nullptr || mode == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return nullptr;
+        }
+    }
+
+    void* found = ext_0079EAE0(name);
+
+    void* rec = nullptr;
+    ext_0079EBF0(&rec);
+
+    if (mem_00B61218 != 0) {
+        ext_007AA510(10);
+        if (mem_00B61219 == 0) {
+            return nullptr;
+        }
+    }
+
+    ext_0079E9D0(rec);
+    lift_field<char*>(rec, 0x04) = ext_007B2480(name);
+
+    if (lift_field<char*>(rec, 0x04) == nullptr) {
+        if (mem_00B61218 != 0) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return nullptr;
+            }
+        }
+    }
+
+    {
+        const size_t len = std::strlen(name) + 1;
+        std::memcpy(lift_field<char*>(rec, 0x04), name, len);
+    }
+
+    const int count = ext_007B2430(mode, 30);
+    if (count > 0) {
+        for (int i = 0; i < count; ++i) {
+            const char c = mode[i];
+            if (c == 'r') {
+                lift_field<uint32_t>(rec, 0x08) |= 1u;
+                break;
+            }
+            if (c == 'w') {
+                lift_field<uint32_t>(rec, 0x08) |= 2u;
+                break;
+            }
+        }
+    }
+
+    if (lift_field<uint32_t>(rec, 0x08) == 0) {
+        ext_007AA510(10);
+        if (mem_00B61219 == 0) {
+            return nullptr;
+        }
+    }
+
+    if (found != nullptr) {
+        if (lift_field<uint32_t>(found, 0x08) == lift_field<uint32_t>(rec, 0x08)) {
+            auto freeFn = reinterpret_cast<FnFree>(reinterpret_cast<uintptr_t>(mem_009251D8));
+            freeFn(lift_field<void*>(rec, 0x04));
+            freeFn(rec);
+            return found;
+        }
+
+        if ((lift_field<uint32_t>(found, 0x08) & 1u) != 0) {
+            ext_0079EFE0(found);
+            if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+                return nullptr;
+            }
+        } else {
+            ext_0079EF70(found);
+        }
+    }
+
+    const uint32_t openFlags = lift_field<uint32_t>(rec, 0x08);
+    const char* path = lift_field<char*>(rec, 0x04);
+    auto fopenFn = reinterpret_cast<FnFopen>(reinterpret_cast<uintptr_t>(mem_009252A8));
+
+    void* fp = nullptr;
+    if (openFlags == 1) {
+        fp = fopenFn(path, mem_00AAB92C);
+    } else if (openFlags == 2) {
+        fp = fopenFn(path, mem_00AAB934);
+    } else if (openFlags == 3) {
+        fp = fopenFn(path, mem_00AAB92C);
+    }
+
+    if (fp == nullptr) {
+        ext_007AA510(11);
+        if (mem_00B61219 == 0) {
+            return nullptr;
+        }
+    }
+
+    lift_field<void*>(rec, 0x00) = fp;
+
+    const int32_t bufSize = static_cast<int32_t>(mem_00AAFF78);
+    if (bufSize > 0) {
+        auto mallocFn = reinterpret_cast<FnMalloc>(reinterpret_cast<uintptr_t>(mem_00925208));
+        void* buf = mallocFn(static_cast<size_t>(bufSize));
+        if (buf != nullptr) {
+            lift_field<void*>(rec, 0x10) = buf;
+            lift_field<uint32_t>(rec, 0x14) = mem_00AAFF78;
+            auto setbufFn = reinterpret_cast<FnSetbuf>(reinterpret_cast<uintptr_t>(mem_009251AC));
+            setbufFn(fp, static_cast<char*>(buf));
+        }
+    }
+
+    return rec;
+}
+} // namespace lift_0079EC50
