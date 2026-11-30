@@ -3536,3 +3536,100 @@ void sub_007B3060(uint32_t** out, uint32_t count) {
     } while (i < count);
 }
 } // namespace lift_007B3060
+
+// [0x007B3190] sub_007B3190 (192 bytes)
+namespace lift_007B3190 {
+extern void ext_007AA510(uint32_t idx);
+extern void* (*mem_00925208)(uint32_t);            // malloc import
+extern void* (*mem_0092522C)(uint32_t, uint32_t);  // calloc import
+extern uint32_t mem_00999700;                      // default capacity (5)
+extern uint8_t mem_00B61219;
+
+struct PtrArray {
+    uint32_t arg;      // +0x00
+    uint32_t capacity; // +0x04
+    uint32_t* items;   // +0x08
+};
+
+// @name PtrArray::init
+// @class PtrArray
+// @summary Allocates a 12-byte header and a zeroed array of capacity (arg or default) 32-bit entries, reporting failures via ext_007AA510.
+// @field PtrArray +0x00 uint32_t arg
+// @field PtrArray +0x04 uint32_t capacity
+// @field PtrArray +0x08 uint32_t* items
+extern void fn_007B3190(PtrArray** pp, uint32_t cap) {
+    if (pp == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) return;
+    }
+    if (*pp == nullptr) {
+        *pp = (PtrArray*)mem_00925208(0xC);
+        if (*pp == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) return;
+        }
+    }
+    uint32_t n = mem_00999700;
+    if (cap != 0) n = cap;
+    (*pp)->arg = cap;
+    (*pp)->items = nullptr;
+    (*pp)->capacity = n;
+    (*pp)->items = (uint32_t*)mem_0092522C(n, 4);
+    if ((*pp)->items == nullptr) {
+        ext_007AA510(1);
+        if (mem_00B61219 == 0) return;
+    }
+    for (uint32_t i = 0; i < n; i++) (*pp)->items[i] = 0;
+}
+} // namespace lift_007B3190
+
+// [0x007B32C0]
+namespace lift_007B32C0 {
+extern void ext_007AA510(uint32_t idx);
+extern char* ext_007B2480(const char* src);
+extern uint32_t mem_00999700;
+extern uint8_t mem_00B61219;
+extern void (*mem_009251D8)(void*);
+extern void* (*mem_0092522C)(size_t, size_t);
+
+struct StrVec {
+    uint32_t count;     // +0x00
+    uint32_t capacity;  // +0x04
+    char** data;        // +0x08
+};
+
+// @name StrVecPtr::push_back_strdup
+// @class StrVec
+// @summary Appends a heap copy of a string to a growable string array, growing it by a fixed step when full.
+// @field StrVec +0x00 uint32_t count
+// @field StrVec +0x04 uint32_t capacity
+// @field StrVec +0x08 char** data
+void fn_007B32C0(StrVec** pvec, const char* str)
+{
+    for (;;) {
+        if (pvec == nullptr) {
+            ext_007AA510(2);
+            if (mem_00B61219 == 0) return;
+        }
+        StrVec* v = *pvec;
+        if (v->count < v->capacity) {
+            v->data[v->count] = ext_007B2480(str);
+            v->count = v->count + 1;
+            return;
+        }
+        uint32_t newCap = v->capacity + mem_00999700;
+        char** nd = (char**)mem_0092522C(newCap, 4);
+        if (nd == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) return;
+        }
+        for (uint32_t i = 0; i < newCap; i++) {
+            if (i < v->count) nd[i] = (*pvec)->data[i];
+            else nd[i] = nullptr;
+        }
+        mem_009251D8((*pvec)->data);
+        (*pvec)->data = nd;
+        (*pvec)->capacity = newCap;
+    }
+}
+} // namespace lift_007B32C0
