@@ -9238,3 +9238,111 @@ fail:
     return out;
 }
 } // namespace lift_00677A60
+
+// [0x0067D5F0] sub_0067D5F0 (581 bytes)
+namespace lift_0067D5F0 {
+extern void* __cdecl ext_00662BF0(void* out);
+extern void* __cdecl ext_00662B70(void* out, const void* src);
+extern int __cdecl ext_006629B0(void* self);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern void __cdecl ext_00679C40(const void* msg);
+extern void __cdecl ext_00662F50(const void* msg);
+
+extern void* mem_00924ECC; // std::operator+(const std::string&, const char*)
+extern void* mem_00924FF4; // ~std::basic_string()
+extern void* mem_00924FF0; // std::basic_string::c_str()
+extern void* mem_00924E4C; // std::basic_ostringstream::basic_ostringstream(int)
+extern void* mem_00924E54; // std::basic_ostringstream::str()
+extern void* mem_00924E58; // ~std::basic_ostringstream()
+extern void* mem_00924E90; // std::endl
+extern void* mem_00924E94; // std::operator<<(ostream&, const std::string&)
+extern void* mem_00924E98; // std::basic_ostream::operator<<(ostream& (*)(ostream&))
+extern void* mem_00924FA0; // std::cout
+extern const char mem_0098C748[];
+extern const char mem_0092B4A8[];
+
+// @name loadFileFromCwdOrFallback
+// @summary Attempts to load a file from the current working directory, falling back to an alternate path if not found or on error.
+extern uint8_t __thiscall fn_0067D5F0(void* self, const char* filename, const char* fallbackPath) {
+    using StrConcatCStr = void*(__cdecl*)(void*, const void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using LoadFn = void(__thiscall*)(void*, const char*, int);
+
+    bool loaded = false;
+
+    try {
+        alignas(8) unsigned char dirStr[0x1C];
+        ext_00662BF0(dirStr);
+
+        alignas(8) unsigned char dirSlashStr[0x1C];
+        ext_00662B70(dirSlashStr, dirStr);
+
+        alignas(8) unsigned char fullPath[0x1C];
+        (*reinterpret_cast<StrConcatCStr*>(&mem_00924ECC))(fullPath, dirSlashStr, filename);
+
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(dirSlashStr);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(dirStr);
+
+        if (ext_006629B0(fullPath) != 0) {
+            const char* cstr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(fullPath);
+            void** vtable = *reinterpret_cast<void***>(self);
+            reinterpret_cast<LoadFn>(vtable[0x28 / sizeof(void*)])(self, cstr, 0);
+            loaded = true;
+        }
+
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(fullPath);
+    } catch (...) {
+        loaded = false;
+    }
+
+    if (!loaded && fallbackPath != nullptr) {
+        try {
+            void** vtable = *reinterpret_cast<void***>(self);
+            reinterpret_cast<LoadFn>(vtable[0x28 / sizeof(void*)])(self, fallbackPath, 0);
+            return 1;
+        } catch (const std::exception& ex) {
+            using OSSInit = void(__thiscall*)(void*, int, int);
+            using OSSStr = void*(__thiscall*)(void*, void*);
+            using OSSDtor = void(__thiscall*)(void*);
+            using OStreamStr = void*(__cdecl*)(void*, const void*);
+            using OStreamManip = void*(__thiscall*)(void*, void*);
+
+            alignas(8) unsigned char oss[0xAC];
+            (*reinterpret_cast<OSSInit*>(&mem_00924E4C))(oss, 2, 1);
+
+            const void* exMsg = reinterpret_cast<const char*>(&ex) + 0xC;
+            void* os = ext_00435D00(oss, mem_0098C748);
+            os = ext_00435D00(os, filename);
+            os = ext_00435D00(os, mem_0092B4A8);
+            (*reinterpret_cast<OStreamManip*>(&mem_00924E98))(os, mem_00924E90);
+            (*reinterpret_cast<OStreamStr*>(&mem_00924E94))(os, exMsg);
+
+            alignas(8) unsigned char logMsg[0x1C];
+            (*reinterpret_cast<OSSStr*>(&mem_00924E54))(oss, logMsg);
+            ext_00679C40(logMsg);
+            (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(logMsg);
+
+            alignas(8) unsigned char coutMsg[0x1C];
+            (*reinterpret_cast<OSSStr*>(&mem_00924E54))(oss, coutMsg);
+            void* coutRes = (*reinterpret_cast<OStreamStr*>(&mem_00924E94))(mem_00924FA0, coutMsg);
+            (*reinterpret_cast<OStreamManip*>(&mem_00924E98))(coutRes, mem_00924E90);
+            (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(coutMsg);
+
+            alignas(8) unsigned char oss2[0x100];
+            (*reinterpret_cast<OSSInit*>(&mem_00924E4C))(oss2, 2, 1);
+            (*reinterpret_cast<OStreamStr*>(&mem_00924E94))(oss2, exMsg);
+
+            alignas(8) unsigned char fatalMsg[0x1C];
+            (*reinterpret_cast<OSSStr*>(&mem_00924E54))(oss2, fatalMsg);
+            ext_00662F50(fatalMsg);
+            (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(fatalMsg);
+
+            (*reinterpret_cast<OSSDtor*>(&mem_00924E58))(oss2);
+            (*reinterpret_cast<OSSDtor*>(&mem_00924E58))(oss);
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_0067D5F0
