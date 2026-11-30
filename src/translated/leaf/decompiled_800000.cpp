@@ -3409,3 +3409,32 @@ uint32_t fn_0080B3F0(const uint8_t* in, uint32_t len, char** outBuf) {
     return 0;
 }
 } // namespace lift_0080B3F0
+
+// [0x00805980]
+namespace lift_00805980 {
+extern void ext_0080F7F0(char* buf, const char* fmt, ...);
+extern void ext_0080A6A0(const char* src);
+extern uint32_t ext_0080AE20(uint32_t day, uint32_t month, uint32_t year, uint16_t hour, uint16_t minute, uint16_t second, int64_t* out);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+
+extern const char mem_00AB37E8[];
+extern const char mem_00AB3834[];
+
+// @name hasp_datetime_to_hasptime
+// @class <none>
+// @summary Logs the entry dmy/hms values, converts them to Unix seconds via DateTimeToUnixChecked, logs the leave status, and returns that status.
+uint32_t fn_00805980(uint32_t day, uint32_t month, uint32_t year, uint32_t hour, uint32_t minute, uint32_t second, int64_t* out) {
+    char buf[0x200];
+    ext_0080F7F0(buf, mem_00AB37E8, day, month, year, hour, minute, second);
+    ext_0080A6A0(buf);
+    const uint32_t status = ext_0080AE20(day,
+                                         month,
+                                         year,
+                                         static_cast<uint16_t>(hour),
+                                         static_cast<uint16_t>(minute),
+                                         static_cast<uint16_t>(second),
+                                         out);
+    ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3834)), status);
+    return status;
+}
+} // namespace lift_00805980
