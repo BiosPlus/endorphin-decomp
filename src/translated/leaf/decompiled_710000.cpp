@@ -6172,3 +6172,47 @@ uint32_t __thiscall fn_007121A0(void* self, int32_t index) {
     return lift_field<uint32_t>(ptr, 0x4);
 }
 } // namespace lift_007121A0
+
+// [0x00715EB0]
+namespace lift_00715EB0 {
+// @name Matrix44d::Matrix44d
+// @class Matrix44d
+// @summary Constructs a 4x4 double matrix from translation, Euler angles (degrees), and scale.
+// @field Matrix44d +0x00 double m00
+// @field Matrix44d +0x08 double m01
+// @field Matrix44d +0x10 double m02
+// @field Matrix44d +0x20 double m10
+// @field Matrix44d +0x28 double m11
+// @field Matrix44d +0x30 double m12
+// @field Matrix44d +0x40 double m20
+// @field Matrix44d +0x48 double m21
+// @field Matrix44d +0x50 double m22
+// @field Matrix44d +0x60 double m30
+// @field Matrix44d +0x68 double m31
+// @field Matrix44d +0x70 double m32
+
+
+extern void* __thiscall ext_00714580(void* self);
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+
+void* __thiscall sub_00715EB0(void* self, const double* translation, const double* eulerDegrees, const double* scale) {
+    ext_00714580(self);
+
+    double rot[12] = {};
+    ext_006C4340(rot, eulerDegrees[0], eulerDegrees[1], eulerDegrees[2]);
+
+    double* m = reinterpret_cast<double*>(self);
+    for (int row = 0; row < 3; ++row) {
+        double s = scale[row];
+        m[row * 4 + 0] = rot[row * 4 + 0] * s;
+        m[row * 4 + 1] = rot[row * 4 + 1] * s;
+        m[row * 4 + 2] = rot[row * 4 + 2] * s;
+    }
+
+    m[12] = translation[0];
+    m[13] = translation[1];
+    m[14] = translation[2];
+
+    return self;
+}
+} // namespace lift_00715EB0
