@@ -303,3 +303,75 @@ void* __thiscall fn_00586C70(void* self, void* arg0) {
     return arg0;
 }
 } // namespace lift_00586C70
+
+// [0x00589E30]
+namespace lift_00589E30 {
+extern int mem_00A9F838;
+extern int mem_00A9F5C4;
+extern int mem_00A9F700;
+extern int mem_00A9F908;
+extern int mem_00A9FAD4;
+extern int mem_00A9EDAC;
+
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+extern void ext_004275E0(void* dst, void* obj);
+extern void ext_00427640(void* out, void* slot);
+extern uint32_t ext_0063F530(uint8_t* self, const char* name, uint32_t a, uint32_t b);
+extern void ext_00589D40(uint8_t* self, uint32_t arg);
+
+static inline const char* rdata_str(int raw) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
+}
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline bool is_sentinel(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+// @name IdentityNode::vfunc_21
+// @class IdentityNode
+// @summary Loads identity node string, flag, and child-range properties from the container.
+// @field IdentityNode +0x14 void* field_0x14
+// @field IdentityNode +0x30 void* field_0x30
+// @field IdentityNode +0x4c void* field_0x4c
+// @field IdentityNode +0x68 uint8_t field_0x68
+// @field IdentityNode +0x8c uint8_t field_0x8c
+void __thiscall fn_00589E30(uint8_t* self, uint8_t* container) {
+    using Vfunc33 = void(__thiscall*)(uint8_t*);
+    auto* vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<Vfunc33>(vtable[0x84 / 4])(self);
+
+    uint32_t item = ext_0063EFE0(container, rdata_str(mem_00A9F838));
+    ext_004275E0(self + 0x14, as_ptr(item));
+
+    if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9F5C4)))) {
+        item = ext_0063EFE0(container, rdata_str(mem_00A9F5C4));
+        ext_004275E0(self + 0x30, as_ptr(item));
+    }
+
+    if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9F700)))) {
+        item = ext_0063EFE0(container, rdata_str(mem_00A9F700));
+        ext_004275E0(self + 0x4C, as_ptr(item));
+    }
+
+    if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9F908)))) {
+        uint32_t slot = ext_0063EFE0(container, rdata_str(mem_00A9F908));
+        ext_00427640(self + 0x8C, &slot);
+    }
+
+    if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9FAD4)))) {
+        uint32_t slot = ext_0063EFE0(container, rdata_str(mem_00A9FAD4));
+        ext_00427640(self + 0x68, &slot);
+    }
+
+    uint32_t child_arg = ext_0063F530(container, rdata_str(mem_00A9EDAC), 0, 1);
+    if (is_sentinel(child_arg)) {
+        child_arg = 0x00B53B30u;
+    }
+    ext_00589D40(self, child_arg);
+}
+} // namespace lift_00589E30
