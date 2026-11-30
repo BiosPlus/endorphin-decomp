@@ -4894,3 +4894,142 @@ void* fn_0053CAA0(void* self) {
     return self;
 }
 } // namespace lift_0053CAA0
+
+// [0x00535880] sub_00535880 (573 bytes)
+namespace lift_00535880 {
+// Lifted callees (direct calls; return values mirror eax in the original asm).
+extern void* ext_006690D0();                                        // getStaticObject_00B59548
+extern void* ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3); // Unknown::forwardTo_00669140, returns arg1
+extern uint8_t* ext_0054EFF0(void* self, uint32_t index);           // Container::elementAt (stride 0x68)
+extern void ext_00534590(void* self, void* elem);                   // copies element into local (165B)
+extern void* ext_00534020(void* self, void* out);                   // selectVec4ByFloatSign, returns out
+extern void ext_00493D90(void* self);                               // AddCharacterDialog::vfunc_3 (1B)
+extern void* ext_00533FB0(void* self, void* out);                   // copies +0x08..+0x14, returns out
+extern void* ext_00533FE0(void* self, void* out);                   // selectVec4ByThreshold, returns out
+extern void* ext_00532C50(const void* self, void* out);             // copies +0x38..+0x44, returns out
+extern void ext_0054E360(void* self);                               // Unknown::initSubobjectsAndResetVptr
+
+// Import / data slots referenced by the original asm.
+extern void* mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor slot
+extern void* mem_00924FF0;  // MSVCP80 basic_string::c_str slot
+extern void* mem_00924FF4;  // MSVCP80 basic_string::~basic_string slot
+extern void* mem_00A9F02C;  // .data: pointer to a string literal
+extern void* mem_00925418;  // OPENGL32 glEnable slot
+extern void* mem_00925460;  // OPENGL32 glLightModelfv slot
+extern void* mem_0092545C;  // OPENGL32 glLightModeli slot
+extern void* mem_00925464;  // OPENGL32 glLightfv slot
+
+namespace {
+
+constexpr uint32_t kGlLight0          = 0x4000;
+constexpr uint32_t kGlLight7          = 0x4007;
+constexpr uint32_t kGlLightModelAmb   = 0x0B53;
+constexpr uint32_t kGlLightModelLocal = 0x0B51;
+constexpr uint32_t kGlLightModelTwoSd = 0x0B52;
+constexpr uint32_t kGlAmbient         = 0x1200;
+constexpr uint32_t kGlDiffuse         = 0x1201;
+constexpr uint32_t kGlSpecular        = 0x1202;
+constexpr uint32_t kGlPosition        = 0x1203;
+constexpr size_t   kElemStride        = 0x68;
+
+// MSVC thiscall-style slots: the object pointer is the first argument on this target.
+using StrCtorFn       = void (*)(void* self, const char* s);
+using StrCStrFn       = const char* (*)(void* self);
+using StrDtorFn       = void (*)(void* self);
+using VirtStrFn       = void (*)(void* self, const char* s);
+using GlLightfvFn     = void (*)(uint32_t light, uint32_t pname, const void* params);
+using GlLightModelFn  = void (*)(uint32_t pname, const void* params);
+using GlLightModeliFn = void (*)(uint32_t pname, int32_t param);
+using GlEnableFn      = void (*)(uint32_t cap);
+
+}  // namespace
+
+// @name Unknown::setupLightsFromContainer_00535880
+// @class Unknown
+// @summary For GL_LIGHT0..7, fetch the matching Container element, emit its ambient/diffuse/specular/position via glLightfv, enable the light when its flag is set, and reset the element; then set the light-model ambient and the two-sided/local-viewer flags.
+// @field Unknown +0x314 Container field_0x314
+// @field Unknown +0x318 float field_0x318
+// @field Unknown +0x329 uint8_t field_0x329
+// @field Unknown +0x32a uint8_t field_0x32a
+// @field Unknown +0x330 uint8_t* field_0x330
+// @field Unknown +0x334 uint8_t* field_0x334
+void fn_00535880(void* self) {
+    uint8_t* const selfBytes = static_cast<uint8_t*>(self);
+
+    // Two std::string temporaries (28 bytes each on MSVC 2005) and one output string.
+    alignas(8) uint8_t s0[0x1c];
+    alignas(8) uint8_t s1[0x1c];
+    alignas(8) uint8_t x[0x1c];
+
+    const char* emptyStr = "";  // literal at 0x009549B0 (contents not recovered)
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(s0, emptyStr);
+    const char* literal = static_cast<const char*>(mem_00A9F02C);
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(s1, literal);
+
+    void* staticObj = ext_006690D0();
+    void* outX = ext_00669AD0(staticObj, x, s1, s0);
+
+    // Virtual call on the Container at +0x314 (vtable slot 8), passing c_str(x).
+    void** containerVtbl = reinterpret_cast<void**>(lift_field<void*>(self, 0x314));
+    const char* xStr = (*reinterpret_cast<StrCStrFn*>(&mem_00924FF0))(outX);
+    reinterpret_cast<VirtStrFn>(containerVtbl[8])(selfBytes + 0x314, xStr);
+
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(x);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s1);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s0);
+
+    const auto glLightfv = *reinterpret_cast<GlLightfvFn*>(&mem_00925464);
+    const auto glEnable = *reinterpret_cast<GlEnableFn*>(&mem_00925418);
+
+    for (uint32_t light = kGlLight0; light <= kGlLight7; ++light) {
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x330);
+        if (begin == nullptr) {
+            break;
+        }
+        uint8_t* end = lift_field<uint8_t*>(self, 0x334);
+        int32_t count = static_cast<int32_t>(end - begin) / static_cast<int32_t>(kElemStride);
+        uint32_t index = light - kGlLight0;
+        if (index >= static_cast<uint32_t>(count)) {
+            break;
+        }
+
+        // Working copy of the element for this light.
+        alignas(16) uint8_t a[kElemStride];
+        uint8_t* elem = ext_0054EFF0(selfBytes + 0x314, index);
+        ext_00534590(a, elem);
+
+        alignas(16) uint8_t v4c[16];
+        glLightfv(light, kGlAmbient, ext_00534020(a, v4c));
+        ext_00493D90(v4c);
+
+        alignas(16) uint8_t v14[16];
+        glLightfv(light, kGlDiffuse, ext_00533FB0(a, v14));
+        ext_00493D90(v14);
+
+        alignas(16) uint8_t v30[16];
+        glLightfv(light, kGlSpecular, ext_00533FE0(a, v30));
+        ext_00493D90(v30);
+
+        alignas(16) uint8_t v68[16];
+        uint8_t* elem2 = ext_0054EFF0(selfBytes + 0x314, index);
+        glLightfv(light, kGlPosition, ext_00532C50(elem2, v68));
+
+        if (lift_field<uint8_t>(a, 4) != 0) {
+            glEnable(light);
+        }
+        ext_0054E360(a);
+    }
+
+    // Light-model state.
+    const auto glLightModelfv = *reinterpret_cast<GlLightModelFn*>(&mem_00925460);
+    const auto glLightModeli = *reinterpret_cast<GlLightModeliFn*>(&mem_0092545C);
+
+    glLightModelfv(kGlLightModelAmb, selfBytes + 0x318);
+    if (lift_field<uint8_t>(self, 0x32a) != 0) {
+        glLightModeli(kGlLightModelLocal, 1);
+    }
+    if (lift_field<uint8_t>(self, 0x329) != 0) {
+        glLightModeli(kGlLightModelTwoSd, 1);
+    }
+}
+} // namespace lift_00535880
