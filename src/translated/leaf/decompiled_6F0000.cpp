@@ -4148,3 +4148,80 @@ extern void __fastcall fn_006FC830(void* self) {
     }
 }
 } // namespace lift_006FC830
+
+// [0x006FAA90] sub_006FAA90 (176 bytes)
+namespace lift_006FAA90 {
+// @name Unknown::countMatchedEntriesUpTo_006FAA90
+// @class Unknown
+// @summary Validates index arg2 against other->count and self->count; then for each of self's 12-byte records resolves its value, scans other's records from a running cursor for an equal value, and returns the match count (or -1 on bad input).
+// @field Unknown +0x10 uint32_t entries (address of 12-byte records: key@+0, entry*@+4)
+// @field Unknown +0x14 int32_t count
+
+namespace {
+
+// Address stored in a 32-bit field of the original layout.
+inline const uint8_t* addr32(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<const uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+// Resolves a 12-byte record {key, entry*}: returns entry->value when entry->key == key, else 0.
+inline uint32_t resolveRecordValue(const uint8_t* rec) {
+    const uint32_t key = lift_field<uint32_t>(rec, 0);
+    const uint32_t entryAddr = lift_field<uint32_t>(rec, 4);
+    if (entryAddr == 0) {
+        return 0;
+    }
+    const uint8_t* entry = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(entryAddr));
+    if (lift_field<uint32_t>(entry, 0) != key) {
+        return 0;
+    }
+    return lift_field<uint32_t>(entry, 4);
+}
+
+} // namespace
+
+// Stack args: (other, limit); self in ecx; callee cleans 8 bytes.
+int32_t fn_006FAA90(void* self, void* other, int32_t limit) {
+    int32_t result = -1;
+
+    if (limit < 0) {
+        return result;
+    }
+    if (limit >= lift_field<int32_t>(other, 0x14)) {
+        return result;
+    }
+    const int32_t n = lift_field<int32_t>(self, 0x14);
+    if (n == 0) {
+        return result;
+    }
+
+    const uint8_t* selfRecs = addr32(self, 0x10);
+    const uint8_t* otherRecs = addr32(other, 0x10);
+
+    int32_t matches = 0;
+    int32_t j = 0;                       // cursor into other's records (persists across outer iterations)
+    const uint8_t* rec = selfRecs;       // current record of self
+
+    for (;;) {
+        const uint32_t wanted = resolveRecordValue(rec);
+
+        // Advance cursor until other[j] resolves to the same value.
+        // No upper bound here, matching the original code.
+        while (resolveRecordValue(otherRecs + static_cast<ptrdiff_t>(j) * 12) != wanted) {
+            ++j;
+        }
+
+        ++matches;
+        rec += 12;
+        ++j;
+
+        if (j > limit) {
+            return matches - 1;
+        }
+        if (matches >= n) {
+            return n;
+        }
+    }
+}
+} // namespace lift_006FAA90
