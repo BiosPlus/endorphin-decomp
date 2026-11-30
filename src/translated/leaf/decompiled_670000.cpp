@@ -5789,3 +5789,49 @@ void* fn_006775F0(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_006775F0
+
+// [0x00679F10] sub_00679F10 (203 bytes)
+namespace lift_00679F10 {
+// Known callee 0x00679EB0: lowerBoundByStringField10 (Binary searches a pointer range [first, last) for the first element whose std::string at +0x10 is not less than key.)
+extern uint32_t* ext_00679EB0(uint32_t* first, uint32_t* last, uint32_t key);
+// MSVCP80 std::operator<(const basic_string&, const basic_string&) import slot (called via slot value).
+extern int mem_00924EF4;
+// MSVCR80 _invalid_parameter_noinfo slot: only the bounds/null asserts called it; omitted (metadata-only reference).
+extern int mem_00925134;
+
+static inline uint32_t* as_ptr(uint32_t addr) {
+    return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t as_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name findLowerBoundByStringKey
+// @summary Lower-bound search over self's [begin, end) range by string key; writes {self, iter-or-end} to out and returns out.
+// @field <Container> +0x04 uint32_t field_0x04
+// @field <Container> +0x08 uint32_t field_0x08
+uint32_t* fn_00679F10(void* self, uint32_t* out, uint32_t key) {
+    (void)&mem_00925134;
+    const uint32_t begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t end = lift_field<uint32_t>(self, 0x8);
+
+    uint32_t iter = as_addr(ext_00679EB0(as_ptr(begin), as_ptr(end), key));
+
+    if (iter != end) {
+        // Element slot at iter holds a pointer to the element; its std::string is at +0x10.
+        const uint32_t elem = *as_ptr(iter);
+        auto string_less = reinterpret_cast<bool (*)(uint32_t, uint32_t)>(
+            static_cast<uintptr_t>(mem_00924EF4));
+        if (string_less(elem + 0x10, key)) {
+            iter = end;
+        }
+    } else {
+        iter = end;
+    }
+
+    out[0] = as_addr(self);
+    out[1] = iter;
+    return out;
+}
+} // namespace lift_00679F10
