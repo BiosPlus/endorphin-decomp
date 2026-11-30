@@ -6541,3 +6541,49 @@ void* __thiscall fn_004135C0(void* self, uint32_t a1, void* a2, uint32_t a3) {
     return self;
 }
 } // namespace lift_004135C0
+
+// [0x004114D0]
+namespace lift_004114D0 {
+// Callees
+extern void* ext_004135C0(void* self, uint32_t a1, void* a2, uint32_t a3);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0043BB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_00413710(void* self, void* obj);
+extern void ext_00410D40(void* self);
+
+// @name Unknown::ctor_004114D0
+// @class Unknown
+// @summary Constructor: runs base ctor ext_004135C0, sets vtable 0x92BE30, stores arg3 at +0x50, zeroes +0x58/+0x5C/+0x60, then allocates and initializes arg1 0x40-byte objects (each registered via ext_00413710), finishes via ext_00410D40; returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// Note: the original SEH frame setup/teardown (fs:[0] push/restore) and its
+// state-byte bookkeeping are not representable in portable C++ and are omitted.
+void* fn_004114D0(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4) {
+    (void)arg4;
+
+    ext_004135C0(self, arg1, arg2, arg3);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092BE30u;
+    lift_field<uint32_t>(self, 0x50) = arg3;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5c) = 0;
+    lift_field<uint32_t>(self, 0x60) = 0;
+
+    const int32_t count = static_cast<int32_t>(arg1);
+    for (int32_t i = count; i > 0; --i) {
+        void* mem = ext_006A5C62(0x40);
+        void* obj = nullptr;
+        if (mem != nullptr) {
+            const uint32_t selfBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+            obj = ext_0043BB40(mem, 0, selfBits, lift_field<uint32_t>(self, 0x50));
+        }
+        ext_00413710(self, obj);
+    }
+
+    ext_00410D40(self);
+    return self;
+}
+} // namespace lift_004114D0
