@@ -4243,3 +4243,50 @@ void* __stdcall fn_004951F0(const void* key, const void* unusedArg) {
                         0);
 }
 } // namespace lift_004951F0
+
+// [0x00490760] sub_00490760 (175 bytes)
+namespace lift_00490760 {
+// Known callee 0x00489880: CallChildVtableSlot1EIfPresent (If self->+0x04 is non-null, tail-calls child's vtable slot 0x78/4 with child as this and self as the argument; otherwise returns self.)
+extern void ext_00489880();
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+
+// @name CopyEntryRangeWithChildValues_00490760
+// @summary Walks 8-byte entries in [begin,end): for each entry with a non-null child at +0x04, the first dword of the copy is the result of the child's vtable slot 0x70/4 (else 0); the child pointer is copied to dst+0x04. Entries are skipped (dst not written) when dst is null. Returns the advanced dst.
+// @field CopyEntry +0x00 uint32_t field_0x00 (entry value; written to dst)
+// @field CopyEntry +0x04 void* child (child object; its vtable is read)
+void* fn_00490760(void* begin, void* end, void* dst, void* extra) {
+    (void)extra;
+    uint8_t* src = static_cast<uint8_t*>(begin);
+    uint8_t* const last = static_cast<uint8_t*>(end);
+    uint8_t* out = static_cast<uint8_t*>(dst);
+
+    while (src != last) {
+        if (out != nullptr) {
+            void* child = lift_field<void*>(src, 0x04);
+            uint32_t value = 0;
+            if (child != nullptr) {
+                void* vtbl = lift_field<void*>(child, 0x00);
+                using SlotFn = void* (*)(void* self, void* outTmp, void* arg);
+                auto slot = reinterpret_cast<SlotFn>(lift_field<void*>(vtbl, 0x70));
+                uint8_t tmp[8] = {};
+                void* ret = slot(child, tmp, src);
+                value = lift_field<uint32_t>(ret, 0x00);
+            }
+            lift_field<uint32_t>(out, 0x00) = value;
+            lift_field<void*>(out, 0x04) = child;
+        }
+        out += 8;
+        src += 8;
+    }
+
+    // Original asm 0x004907B9..0x004907D9 has no branch targeting it (dead code):
+    // it would call ext_00489880 per entry and then throw via ext_006A6DD2.
+    constexpr bool kUnreachable = false;
+    if (kUnreachable) {
+        ext_00489880();
+        ext_006A6DD2();
+    }
+    return out;
+}
+} // namespace lift_00490760
