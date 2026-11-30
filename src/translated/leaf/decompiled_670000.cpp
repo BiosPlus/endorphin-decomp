@@ -8526,3 +8526,83 @@ void fn_00679C40(const void* msg) {
     ext_00679A60(log_file, cstr);
 }
 } // namespace lift_00679C40
+
+// [0x006760B0]
+namespace lift_006760B0 {
+// @name sub_006760B0
+// @summary Resolves a symbol/object from arg, iterates its vector at +0x24/+0x28 via ext_00675B70 until ext_006616B0 succeeds, and finalizes into out via ext_00675C10.
+// @field Arg +0x00 void* field_0x00
+// @field Arg +0x04 uint8_t field_0x04
+// @field Arg +0x24 void** vec_begin
+// @field Arg +0x28 void** vec_end
+// @field Arg +0x30 void* field_0x30
+
+struct ObjPair_006760B0 {
+    uint32_t d0;
+    uint32_t d1;
+};
+
+extern void* ext_00660A50();
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void __thiscall ext_00661650(void* self, void* arg);
+extern uint8_t __thiscall ext_006616B0(void* self);
+extern ObjPair_006760B0* __thiscall ext_00675B70(void* self, void* out, uint32_t d0, uint32_t d1, void* elem);
+extern void __thiscall ext_00493D90(void* self);
+extern void* __stdcall ext_00675C10(void* out, uint32_t d0, uint32_t d1, void* arg3);
+extern void __cdecl ext_00925134();
+
+extern uint32_t mem_00A2E2D8;
+extern uint32_t mem_00A2E2F8;
+extern uint32_t mem_00B599BC;
+
+void* __thiscall fn_006760B0(void* self, void* out, void* arg) {
+    ObjPair_006760B0 local_pair{};
+    local_pair.d0 = 0;
+
+    void* obj = lift_field<void*>(arg, 0x00);
+    if (!obj) {
+        void* resolver = ext_00660A50();
+        using ResolveFn = void* (__thiscall*)(void*, void*);
+        void** vtable = *reinterpret_cast<void***>(resolver);
+        ResolveFn resolve_fn = reinterpret_cast<ResolveFn>(vtable[0x18 / 4]);
+        void* raw = resolve_fn(resolver, static_cast<uint8_t*>(arg) + 0x04);
+        obj = ext_006A6E9E(raw, 0, &mem_00A2E2F8, &mem_00A2E2D8, 0);
+        if (!obj) {
+            lift_field<uint32_t>(out, 0x00) = 0;
+            lift_field<uint32_t>(out, 0x04) = mem_00B599BC;
+            return out;
+        }
+    }
+
+    ext_00661650(&local_pair, obj);
+
+    uint32_t vec_begin = lift_field<uint32_t>(arg, 0x24);
+    int32_t count = 0;
+    if (vec_begin != 0) {
+        uint32_t vec_end = lift_field<uint32_t>(arg, 0x28);
+        count = static_cast<int32_t>(vec_end - vec_begin) >> 2;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (ext_006616B0(&local_pair) != 0) {
+            break;
+        }
+        uint32_t cur_begin = lift_field<uint32_t>(arg, 0x24);
+        if (cur_begin == 0 ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(arg, 0x28) - cur_begin) >> 2)) {
+            ext_00925134();
+        }
+        void* elem = reinterpret_cast<void**>(lift_field<uint32_t>(arg, 0x24))[i];
+        ObjPair_006760B0 temp_pair{};
+        ObjPair_006760B0* res = ext_00675B70(self, &temp_pair, local_pair.d0, local_pair.d1, elem);
+        local_pair.d0 = res->d0;
+        local_pair.d1 = res->d1;
+        ext_00493D90(&temp_pair);
+    }
+
+    void* arg3 = lift_field<void*>(arg, 0x30);
+    ext_00675C10(out, local_pair.d0, local_pair.d1, arg3);
+    ext_00493D90(&local_pair);
+    return out;
+}
+} // namespace lift_006760B0
