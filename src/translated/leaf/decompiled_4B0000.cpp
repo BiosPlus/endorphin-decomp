@@ -6456,3 +6456,96 @@ void* __thiscall fn_004BC2B0(void* self, void* out_str) {
     return out_str;
 }
 } // namespace lift_004BC2B0
+
+// [0x004B0A80]
+namespace lift_004B0A80 {
+// @name setAllFlags
+// @summary Sets or clears all 15 flag bits (0x7FFF) at offset 0x10 based on the given byte flag.
+// @field unknown +0x10 uint32_t field_0x10
+
+
+void __thiscall sub_004B0A80(void* this_ptr, uint8_t enable) {
+    static constexpr uint32_t kMasks[] = {
+        0x1, 0x2, 0x4000, 0x4, 0x8, 0x10, 0x20, 0x40,
+        0x80, 0x100, 0x400, 0x200, 0x800, 0x1000, 0x2000
+    };
+    for (uint32_t mask : kMasks) {
+        uint32_t val = lift_field<uint32_t>(this_ptr, 0x10);
+        uint8_t is_set = ((val & mask) == mask) ? 1 : 0;
+        if (is_set != enable) {
+            lift_field<uint32_t>(this_ptr, 0x10) = val ^ mask;
+        }
+    }
+}
+} // namespace lift_004B0A80
+
+// [0x004B6AD0]
+namespace lift_004B6AD0 {
+void __thiscall ext_004B6A60(void* self, uint32_t index);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_004F4D20(void* self, uintptr_t owner, uint32_t arg1);
+void* __thiscall ext_004F2DE0(void* self, uintptr_t owner, uint32_t arg1);
+void* __thiscall ext_004F2870(void* self, uintptr_t owner, uint32_t arg1);
+void* __thiscall ext_004F27E0(void* self, uintptr_t owner, uint32_t arg1);
+void __thiscall ext_004667A0(void* self, uint32_t index);
+extern void (*mem_00925134)(void);
+
+// @name sub_004B6AD0
+// @summary Initializes a 4-element owned pointer vector at +0x20, constructs four 12-byte sub-objects, and selects index 0.
+// @field self +0x00 uint32_t vtable
+// @field self +0x04 uint32_t selectedIndex
+// @field self +0x0C uint32_t field_0x0C
+// @field self +0x14 uint32_t field_0x14
+// @field self +0x18 uint32_t field_0x18
+// @field self +0x1C uint32_t field_0x1C
+// @field self +0x24 void** vecBegin
+// @field self +0x28 void** vecEnd
+// @field self +0x2C void* vecCapacity
+void* __thiscall fn_004B6AD0(void* self, uint32_t arg1) {
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+
+    void* vec = static_cast<uint8_t*>(self) + 0x20;
+    lift_field<uint32_t>(vec, 0x04) = 0;
+    lift_field<uint32_t>(vec, 0x08) = 0;
+    lift_field<uint32_t>(vec, 0x0C) = 0;
+
+    lift_field<uint32_t>(self, 0x04) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x00) = 0x0094339Cu;
+
+    ext_004B6A60(vec, 4);
+
+    auto check_index = [&](uint32_t idx) {
+        uintptr_t begin = lift_field<uintptr_t>(vec, 0x04);
+        uintptr_t end = lift_field<uintptr_t>(vec, 0x08);
+        if (begin == 0 || static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2) <= idx) {
+            mem_00925134();
+        }
+    };
+
+    void* p0 = ext_006A5C62(0x0C);
+    void* obj0 = p0 ? ext_004F4D20(p0, reinterpret_cast<uintptr_t>(self), arg1) : nullptr;
+    check_index(0);
+    lift_field<void**>(vec, 0x04)[0] = obj0;
+
+    void* p1 = ext_006A5C62(0x0C);
+    void* obj1 = p1 ? ext_004F2DE0(p1, reinterpret_cast<uintptr_t>(self), arg1) : nullptr;
+    check_index(1);
+    lift_field<void**>(vec, 0x04)[1] = obj1;
+
+    void* p2 = ext_006A5C62(0x0C);
+    void* obj2 = p2 ? ext_004F2870(p2, reinterpret_cast<uintptr_t>(self), arg1) : nullptr;
+    check_index(2);
+    lift_field<void**>(vec, 0x04)[2] = obj2;
+
+    void* p3 = ext_006A5C62(0x0C);
+    void* obj3 = p3 ? ext_004F27E0(p3, reinterpret_cast<uintptr_t>(self), arg1) : nullptr;
+    check_index(3);
+    lift_field<void**>(vec, 0x04)[3] = obj3;
+
+    ext_004667A0(self, 0);
+    return self;
+}
+} // namespace lift_004B6AD0
