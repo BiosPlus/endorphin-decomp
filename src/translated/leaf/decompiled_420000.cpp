@@ -3799,3 +3799,16 @@ uint8_t* fn_004279B0(uint8_t* first, uint8_t* last, uint8_t* dst) {
     return dst;
 }
 } // namespace lift_004279B0
+
+// [0x00427BB0] sub_00427BB0 (54 bytes)
+namespace lift_00427BB0 {
+// Known callee 0x00427900: Unknown::fillCopyConstructElements_00427900 (Copy-constructs `count` 0x24-byte elements at dst from one source element; on exception destroys the already-built strings and rethrows.)
+extern void ext_00427900(void* dst, uint32_t count, const void* src);
+
+// @name Unknown::fillCopyConstructElementsRange_00427BB0
+// @summary Copy-constructs `count` 0x24-byte elements at dst from src via ext_00427900 and returns dst + count * 0x24 (one past the last element).
+void* fn_00427BB0(void* dst, uint32_t count, const void* src) {
+    ext_00427900(dst, count, src);
+    return static_cast<uint8_t*>(dst) + static_cast<size_t>(count) * 0x24u;
+}
+} // namespace lift_00427BB0
