@@ -4098,3 +4098,38 @@ void fn_00468550(void* self, void* arg0) {
     reinterpret_cast<void (*)(void*)>(vtbl[1])(self);
 }
 } // namespace lift_00468550
+
+// [0x00462FF0]
+namespace lift_00462FF0 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572
+extern void ext_006A5C6E();
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354
+extern void ext_006A5FC2();
+
+// @name DialogBase::DialogBase
+// @class DialogBase
+// @summary Constructor (thiscall, ret 8): calls MFC80 ord_354(0x257, a2), sets vtable 0x938E5C, inits four 0x54-byte sub-objects at +0x74/+0xC8/+0x11C/+0x170 via MFC80 ord_572 and sets their vtable 0x929CB4, stores a1 at +0x1C4, returns this.
+// @field DialogBase +0x00 uint32_t vtable
+// @field DialogBase +0x74 uint32_t field_0x74
+// @field DialogBase +0xC8 uint32_t field_0xC8
+// @field DialogBase +0x11C uint32_t field_0x11C
+// @field DialogBase +0x170 uint32_t field_0x170
+// @field DialogBase +0x1C4 uint32_t field_0x1C4
+extern void* fn_00462FF0(void* self, uint32_t a1, uint32_t a2) {
+    reinterpret_cast<void (__stdcall*)(uint32_t, uint32_t)>(&ext_006A5FC2)(0x257u, a2);
+    lift_field<uint32_t>(self, 0x00) = 0x938E5Cu;
+
+    auto init_sub = [self](uint32_t off) {
+        reinterpret_cast<void (__fastcall*)(void*, void*)>(&ext_006A5C6E)(
+            static_cast<uint8_t*>(self) + off, nullptr);
+        lift_field<uint32_t>(self, off) = 0x929CB4u;
+    };
+    init_sub(0x74);
+    init_sub(0xC8);
+    init_sub(0x11C);
+    init_sub(0x170);
+
+    lift_field<uint32_t>(self, 0x1C4) = a1;
+    return self;
+}
+} // namespace lift_00462FF0
