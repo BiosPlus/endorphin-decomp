@@ -4095,3 +4095,64 @@ extern void* __stdcall fn_0040B300(void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_0040B300
+
+// [0x004012F0] sub_004012F0 (197 bytes)
+namespace lift_004012F0 {
+// Known callee 0x006A5DFA: thunk_MFC80_ord_587 (IAT jump thunk forwarding to MFC80!ord_587.)
+extern void __fastcall ext_006A5DFA(void* self);
+// Known callee 0x006A5E06: thunk_MFC80_ord_721 (IAT jump thunk forwarding to MFC80!ord_721.)
+extern void __fastcall ext_006A5E06(void* self);
+
+namespace {
+// Virtual slot 1 (offset +0x04) of a polymorphic object: scalar deleting destructor.
+using ScalarDeletingDtorSlot = void (*)(void* self, int32_t flags);
+
+// Release one owned pointer: if non-null, call its vtable slot 1 with flags = 1.
+void release_owned(void* self, uintptr_t offset) {
+    const uint32_t obj_addr = lift_field<uint32_t>(self, static_cast<ptrdiff_t>(offset));
+    if (obj_addr == 0) {
+        return;
+    }
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(obj_addr));
+
+    // mov eax, [obj]; mov edx, [eax+4]; push 1; call edx
+    const uint32_t vtbl_addr = lift_field<uint32_t>(obj, 0x00);
+    void* vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl_addr));
+    const uint32_t slot_addr = lift_field<uint32_t>(vtbl, 0x04);
+    auto slot = reinterpret_cast<ScalarDeletingDtorSlot>(static_cast<uintptr_t>(slot_addr));
+    slot(obj, 1);
+}
+} // namespace
+
+// @name Unknown::destructor_004012F0
+// @class Unknown
+// @summary Destructor: installs the class vtable, tears down the embedded members at +0x110 and +0xbc, releases the owned objects at +0xb8, +0xb4, +0xb0 and +0xac, then runs the base teardown via MFC80 ord_721.
+// @field Unknown +0x00 uint32_t vtbl
+// @field Unknown +0xac void* field_0xac
+// @field Unknown +0xb0 void* field_0xb0
+// @field Unknown +0xb4 void* field_0xb4
+// @field Unknown +0xb8 void* field_0xb8
+// @field Unknown +0xbc uint8_t field_0xbc
+// @field Unknown +0x110 uint8_t field_0x110
+void fn_004012F0(void* self) {
+    // mov dword ptr [esi], 0x92892c  -- install this class's vtable
+    lift_field<uint32_t>(self, 0x00) = 0x0092892Cu;
+
+    // lea ecx, [esi+0x110]; call ord_587  -- tear down embedded member
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x110);
+
+    // lea ecx, [esi+0xbc]; call ord_587  -- tear down embedded member
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0xbc);
+
+    // Release owned objects in the original order: +0xb8, +0xb4, +0xb0, +0xac.
+    release_owned(self, 0xb8);
+    release_owned(self, 0xb4);
+    release_owned(self, 0xb0);
+    release_owned(self, 0xac);
+
+    // mov ecx, esi; call ord_721  -- base teardown
+    // The SEH frame push/pop around this body is unwind bookkeeping for MSVC
+    // exception handling and has no portable equivalent, so it is omitted.
+    ext_006A5E06(self);
+}
+} // namespace lift_004012F0
