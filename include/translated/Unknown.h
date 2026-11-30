@@ -4014,8 +4014,10 @@ struct Unknown_Fields {
     // +0x5A0 DWORD                    field_0x5A0  (evidence: 0x007046E0)
     // +0x5A4 DWORD                    field_0x5A4  (evidence: 0x007046E0) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 TreeMap                  field_0x5a4  (evidence: 0x005A0F70) // CONFLICT: multiple definitions at +0x5A4
+    // +0x5A4 uint32_t                 field_0x5a4  (evidence: 0x005A1900) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 void*                    field_0x5a4  (evidence: 0x005A0FF0, 0x005A3DF0) // CONFLICT: multiple definitions at +0x5A4
-    // +0x5A8 void*                    field_0x5a8  (evidence: 0x005A3DF0)
+    // +0x5A8 uint32_t                 field_0x5a8  (evidence: 0x005A1900) // CONFLICT: multiple definitions at +0x5A8
+    // +0x5A8 void*                    field_0x5a8  (evidence: 0x005A3DF0) // CONFLICT: multiple definitions at +0x5A8
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40)
     // +0x5EC uint32_t                 enabledFlag  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x5EC
     // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600) // CONFLICT: multiple definitions at +0x5EC

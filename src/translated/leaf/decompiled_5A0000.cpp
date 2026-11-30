@@ -6316,3 +6316,88 @@ void* sub_005A2F70(void* self, const MsvcString* arg1, void* arg2) {
     return nullptr;
 }
 } // namespace lift_005A2F70
+
+// [0x005A1900] sub_005A1900 (194 bytes)
+namespace lift_005A1900 {
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0 (Copies a base subobject into a temp, seeks the list iterator to key 1, merges each entry in the [begin,end) range with a looked-up name, then copy-assigns the temp back into the base subobject and destroys it.)
+extern void ext_0059B5A0(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (holds a function pointer).
+extern void* mem_00925134;
+
+// @name Unknown::updateSubobjectFloats_005A1900
+// @class Unknown
+// @summary Walks the list headed at +0x5A4 until the sentinel at +0x5A8, copying three floats from each unflagged element's subobject into its result object, then tail-calls ext_0059B5A0 on the object from ext_00594000.
+// @field Unknown +0x5A4 uint32_t field_0x5a4
+// @field Unknown +0x5A8 uint32_t field_0x5a8
+void fn_005A1900(void* self) {
+    const uintptr_t base = reinterpret_cast<uintptr_t>(self);
+    const uintptr_t hdr = base + 0x5A4;
+
+    auto rd32 = [](uintptr_t a) -> uint32_t { return *reinterpret_cast<uint32_t*>(a); };
+    auto rd8 = [](uintptr_t a) -> uint8_t { return *reinterpret_cast<uint8_t*>(a); };
+    auto invalid_param = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+    // Virtual call: fn = vtbl[off], called with this = thisp, returns a 32-bit value.
+    auto vcall = [&rd32](uintptr_t vtbl, uintptr_t off, uintptr_t thisp) -> uintptr_t {
+        using VFn = uintptr_t (*)(uintptr_t);
+        auto fn = reinterpret_cast<VFn>(static_cast<uintptr_t>(rd32(vtbl + off)));
+        return fn(thisp);
+    };
+
+    // tmp = { owner, cur } list iterator; owner starts as the header, cur as the first node.
+    uint32_t tmp[2];
+    tmp[0] = static_cast<uint32_t>(hdr);
+    tmp[1] = rd32(rd32(base + 0x5A8));
+
+    for (;;) {
+        const uint32_t owner = tmp[0];
+        const uint32_t cur = tmp[1];
+
+        if (owner == 0 || owner != static_cast<uint32_t>(hdr)) {
+            invalid_param();
+        }
+        const uint32_t sentinel = rd32(base + 0x5A8);
+        if (cur == sentinel) {
+            break;
+        }
+        if (owner == 0) {
+            invalid_param();
+        }
+        if (cur == rd32(static_cast<uintptr_t>(owner) + 4)) {
+            invalid_param();
+        }
+
+        const uintptr_t x = rd32(static_cast<uintptr_t>(cur) + 0x28);
+        if (rd8(x + 0x179) == 0) {
+            if (cur == rd32(static_cast<uintptr_t>(owner) + 4)) {
+                invalid_param();
+            }
+            const uintptr_t xs = rd32(static_cast<uintptr_t>(cur) + 0x28);
+            const uintptr_t vt = rd32(xs + 4);
+            const uintptr_t dst = vcall(vt, 0x24, xs + 4);
+
+            if (cur == rd32(static_cast<uintptr_t>(owner) + 4)) {
+                invalid_param();
+            }
+            const uintptr_t xs2 = rd32(static_cast<uintptr_t>(cur) + 0x28);
+            const uintptr_t vt2 = rd32(xs2 + 4);
+            const uintptr_t src = vcall(vt2, 0x2C, xs2 + 4);
+
+            *reinterpret_cast<float*>(dst + 0x30) = *reinterpret_cast<float*>(src + 0x30);
+            *reinterpret_cast<float*>(dst + 0x34) = *reinterpret_cast<float*>(src + 0x34);
+            *reinterpret_cast<float*>(dst + 0x38) = *reinterpret_cast<float*>(src + 0x38);
+        }
+
+        // Advance the iterator (sub_00673C20 updates tmp in place).
+        ext_00673C20(static_cast<void*>(tmp));
+    }
+
+    const uintptr_t result = static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000()));
+    ext_0059B5A0(reinterpret_cast<void*>(result));
+}
+} // namespace lift_005A1900
