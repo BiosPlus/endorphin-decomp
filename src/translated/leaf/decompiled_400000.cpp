@@ -7269,3 +7269,62 @@ extern void __thiscall fn_004051A0(void* self) {
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(path_str);
 }
 } // namespace lift_004051A0
+
+// [0x00403980]
+namespace lift_00403980 {
+extern void ext_006A3466(void);
+extern int32_t __stdcall ext_006A3460(void* ppfile, const char* szFile, uint32_t uMode, void* pclsidHandler);
+extern void __thiscall ext_00403290(void* self);
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern void* mem_00924300;
+extern void* mem_00924FE4;
+
+// @name AviWriter_openFile
+// @summary Initializes AVIFile, opens the output AVI file for writing/creating, and throws StringExceptionWithMember on specific HRESULT errors.
+// @field AviWriter +0x46C void* avi_file
+// @field AviWriter +0x504 void* filename_cstr
+void __thiscall fn_00403980(void* self) {
+    ext_006A3466();
+
+    using cstr_get_t = const char*(__thiscall*)(void* cstr);
+    const char* filename = reinterpret_cast<cstr_get_t>(mem_00924300)(
+        reinterpret_cast<uint8_t*>(self) + 0x504);
+
+    int32_t hr = ext_006A3460(
+        reinterpret_cast<uint8_t*>(self) + 0x46C,
+        filename,
+        0x1001,
+        nullptr);
+
+    const char* msg = nullptr;
+    if (hr > static_cast<int32_t>(0x80044067)) {
+        if (hr == static_cast<int32_t>(0x8004406D)) {
+            msg = reinterpret_cast<const char*>(0x00929544);
+        } else if (hr == static_cast<int32_t>(0x8004406F)) {
+            msg = reinterpret_cast<const char*>(0x00929570);
+        } else {
+            return;
+        }
+    } else if (hr == static_cast<int32_t>(0x80044067)) {
+        msg = reinterpret_cast<const char*>(0x0092959C);
+    } else if (hr == static_cast<int32_t>(0x80040154)) {
+        msg = reinterpret_cast<const char*>(0x009295D4);
+    } else if (hr == static_cast<int32_t>(0x80044066)) {
+        msg = reinterpret_cast<const char*>(0x00929614);
+    } else {
+        return;
+    }
+
+    ext_00403290(self);
+
+    using string_ctor_t = void(__thiscall*)(void* str, const char* s);
+    uint8_t str_buf[28]{};
+    reinterpret_cast<string_ctor_t>(mem_00924FE4)(str_buf, msg);
+
+    uint8_t exc_buf[40]{};
+    ext_00403560(exc_buf, str_buf);
+    *reinterpret_cast<uint32_t*>(exc_buf) = 0x00928F28;
+    ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(0x009CE04C));
+}
+} // namespace lift_00403980
