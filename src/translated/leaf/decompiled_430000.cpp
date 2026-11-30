@@ -10501,3 +10501,34 @@ void __thiscall sub_00437DF0(void* self, void* arg0, void* arg1, void* arg2)
     ext_00437970(self, arg0, arg2, 0);
 }
 } // namespace lift_00437DF0
+
+// [0x00434120] sub_00434120 (111 bytes)
+namespace lift_00434120 {
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern void __thiscall ext_00493940(void* self, const void* str);
+extern unsigned int mem_00924FDC;
+extern unsigned int mem_00924FF4;
+
+struct StdStringArg_00434120 {
+    uint8_t data[0x1c];
+};
+
+// @name sub_00434120
+// @summary Assigns a std::string to self+0x18c, updates the status display via the global manager, and destroys the by-value string argument.
+// @field Unknown +0x18c std::string field_0x18c
+void __thiscall fn_00434120(void* self, StdStringArg_00434120 arg) {
+    typedef void* (__attribute__((thiscall)) *AssignFn)(void*, const void*);
+    typedef void (__attribute__((thiscall)) *DtorFn)(void*);
+
+    void* field_str = reinterpret_cast<uint8_t*>(self) + 0x18c;
+    reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(field_str, &arg);
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x26c);
+    void* target = ext_006AD940(sub);
+    ext_00493940(target, field_str);
+
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(&arg);
+}
+} // namespace lift_00434120

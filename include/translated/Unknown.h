@@ -720,7 +720,7 @@ struct Unknown_Fields {
     // +0x8   float                    field_0x08_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x8  (evidence: 0x004936C0, 0x006609B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x8  (evidence: 0x004821F0, 0x004E9CB0, 0x004EB8C0, 0x005329A0, 0x006C84B0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    field_0x8  (evidence: 0x00413750) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x8  (evidence: 0x00413750, 0x0070E410) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    floatArg  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t mode (compared with 1 to pick the stride/limit formula)  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    getterContext  (evidence: 0x007051F0) // CONFLICT: multiple definitions at +0x8
@@ -3908,6 +3908,7 @@ struct Unknown_Fields {
     // +0x18C void*                    field_0x18C  (evidence: 0x004D9780) // CONFLICT: multiple definitions at +0x18C
     // +0x18C float                    field_0x18c  (evidence: 0x004CFCE0, 0x004E5990, 0x004E5C40, 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x18C
     // +0x18C int32_t                  field_0x18c  (evidence: 0x0074EFF0) // CONFLICT: multiple definitions at +0x18C
+    // +0x18C std::string              field_0x18c  (evidence: 0x00434120) // CONFLICT: multiple definitions at +0x18C
     // +0x18C uint32_t                 field_0x18c  (evidence: 0x0043CF30, 0x005EE9A0, 0x00798570) // CONFLICT: multiple definitions at +0x18C
     // +0x18C uint8_t                  field_0x18c  (evidence: 0x00766730) // CONFLICT: multiple definitions at +0x18C
     // +0x18C void*                    field_0x18c  (evidence: 0x004D3290, 0x005EBC10, 0x005F28D0) // CONFLICT: multiple definitions at +0x18C
