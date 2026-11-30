@@ -4784,3 +4784,56 @@ int32_t __thiscall fn_006C2860(void* self, uint32_t recursive) {
     return total;
 }
 } // namespace lift_006C2860
+
+// [0x006C4C90]
+namespace lift_006C4C90 {
+// @name clampInt64PairBoundsRecursive
+// @summary Clamps a pair of int64_t bounds via ext_006DC7E0 on this node and recursively on all child nodes.
+
+
+bool __thiscall ext_006DC7E0(void* self, int64_t* p, int64_t* q);
+int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+bool __thiscall fn_006C4C90(void* self, int64_t* p, int64_t* q) {
+    bool res = ext_006DC7E0(self, p, q);
+    int32_t count = ext_006C2860(self, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(self, i);
+        if (fn_006C4C90(child, p, q)) {
+            res = true;
+        }
+        count = ext_006C2860(self, 0);
+    }
+    return res;
+}
+} // namespace lift_006C4C90
+
+// [0x006C59F0]
+namespace lift_006C59F0 {
+// @name hasFlagOrChildFlag_006C59F0
+// @summary Returns whether the node's byte flag at +0x4CC is set, optionally checking child nodes recursively.
+// @field Unknown +0x4CC uint8_t field_0x4CC
+
+
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+uint8_t __thiscall fn_006C59F0(void* self, uint8_t checkChildren) {
+    uint8_t flag = lift_field<uint8_t>(self, 0x4CC);
+    if (checkChildren == 0) {
+        return flag;
+    }
+    if (flag != 0) {
+        return 1;
+    }
+    int32_t count = ext_006C2860(self, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(self, i);
+        if (fn_006C59F0(child, 1) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+} // namespace lift_006C59F0
