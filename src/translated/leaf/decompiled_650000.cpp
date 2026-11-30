@@ -5250,3 +5250,37 @@ void* fn_0065DC10(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0065DC10
+
+// [0x0065B070]
+namespace lift_0065B070 {
+// @name Unknown::initStateFromParams
+// @class Unknown
+// @summary Resets a state block to defaults, applies six float parameters from a source struct, and sets mode 2.
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 float field_0x30
+
+
+void ext_007CCAB0(void* self);
+void ext_007CCB60(void* self, float value);
+void ext_007CCCD0(void* self, float value);
+void ext_007CCC30(void* self, float value);
+void ext_007CCC80(void* self, float value);
+void ext_007CCC00(void* self, float value);
+void ext_007CCBB0(void* self, float value);
+void ext_007CCB00(void* self, int32_t mode);
+
+void fn_0065B070(void* dst, const void* src) {
+    ext_007CCAB0(dst);
+    ext_007CCB60(dst, lift_field<float>(src, 0x1C));
+    ext_007CCCD0(dst, lift_field<float>(src, 0x20));
+    ext_007CCC30(dst, lift_field<float>(src, 0x24));
+    ext_007CCC80(dst, lift_field<float>(src, 0x28));
+    ext_007CCC00(dst, lift_field<float>(src, 0x2C));
+    ext_007CCBB0(dst, lift_field<float>(src, 0x30));
+    ext_007CCB00(dst, 2);
+}
+} // namespace lift_0065B070
