@@ -3676,3 +3676,37 @@ uint32_t fn_0079D740(void) {
     return method(obj, 0xc, 0);
 }
 } // namespace lift_0079D740
+
+// [0x00796B60]
+namespace lift_00796B60 {
+// @name bsplineBasis
+// @summary Evaluates the Cox-de Boor B-spline basis function N_{i,k}(t) over a knot vector.
+
+
+extern const double mem_0092A270;
+extern const double mem_0092A278;
+extern const double mem_00997100;
+
+extern double sub_00796B60(double t, int32_t i, uint32_t k, const double* knots) {
+    if (k <= 1) {
+        if (t >= knots[i] && t < knots[i + 1]) {
+            return mem_0092A270;
+        }
+        return mem_0092A278;
+    }
+
+    double term1 = 0.0;
+    double denom1 = knots[i + k - 1] - knots[i];
+    if (denom1 > mem_00997100) {
+        term1 = sub_00796B60(t, i, k - 1, knots) * ((t - knots[i]) / denom1);
+    }
+
+    double denom2 = knots[i + k] - knots[i + 1];
+    if (denom2 > mem_00997100) {
+        double term2 = sub_00796B60(t, i + 1, k - 1, knots) * ((knots[i + k] - t) / denom2);
+        return term1 + term2;
+    }
+
+    return mem_0092A278 + term1;
+}
+} // namespace lift_00796B60
