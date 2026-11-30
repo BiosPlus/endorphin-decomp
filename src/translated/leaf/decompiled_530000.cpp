@@ -3899,3 +3899,61 @@ void fn_005320B0(void* self) {
     ext_00493D90(vec4);
 }
 } // namespace lift_005320B0
+
+// [0x0053FFC0] sub_0053FFC0 (216 bytes)
+namespace lift_0053FFC0 {
+extern void ext_005436B0(void* self, uint32_t arg1, uint32_t arg4);
+extern void* ext_00538530(void* self);
+extern void ext_0053FBF0(void* self);
+extern void ext_00538550(void* self, float value, uint8_t byteA, uint8_t byteB);
+
+// @name InitialVariableValues::ctor
+// @class InitialVariableValues
+// @summary Constructs InitialVariableValues: base-initializes, sets vtables, initializes embedded subobject at +0x98, zeroes fields +0xbc..+0xe0, sets flags, calls ResetAndClamp, and configures subobject float/flags.
+// @field InitialVariableValues +0x00 uint32_t vtable
+// @field InitialVariableValues +0x98 uint32_t subobject_vtable
+// @field InitialVariableValues +0xb4 uint32_t field_0xb4
+// @field InitialVariableValues +0xb8 uint32_t field_0xb8
+// @field InitialVariableValues +0xbc uint32_t field_0xbc
+// @field InitialVariableValues +0xc0 uint32_t field_0xc0
+// @field InitialVariableValues +0xc4 uint32_t field_0xc4
+// @field InitialVariableValues +0xc8 uint32_t field_0xc8
+// @field InitialVariableValues +0xd0 uint32_t field_0xd0
+// @field InitialVariableValues +0xd4 uint32_t field_0xd4
+// @field InitialVariableValues +0xd8 uint32_t field_0xd8
+// @field InitialVariableValues +0xdc uint32_t field_0xdc
+// @field InitialVariableValues +0xe0 uint32_t field_0xe0
+// @field InitialVariableValues +0xe4 uint8_t field_0xe4
+// @field InitialVariableValues +0xe5 uint8_t field_0xe5
+void* fn_0053FFC0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_005436B0(self, arg1, arg4);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00955F94;
+
+    void* subobj = base + 0x98;
+    ext_00538530(subobj);
+    lift_field<uint32_t>(self, 0x98) = 0x00953B8C;
+
+    lift_field<uint32_t>(self, 0xb4) = arg2;
+    lift_field<uint32_t>(self, 0xb8) = arg3;
+
+    lift_field<uint32_t>(self, 0xc8) = 0;
+    lift_field<uint32_t>(self, 0xc4) = 0;
+    lift_field<uint32_t>(self, 0xc0) = 0;
+    lift_field<uint32_t>(self, 0xbc) = 0;
+    lift_field<uint32_t>(self, 0xd0) = 0;
+    lift_field<uint32_t>(self, 0xd4) = 0;
+    lift_field<uint32_t>(self, 0xd8) = 0;
+    lift_field<uint32_t>(self, 0xdc) = 0;
+    lift_field<uint32_t>(self, 0xe0) = 0;
+    lift_field<uint8_t>(self, 0xe4) = 1;
+    lift_field<uint8_t>(self, 0xe5) = 0;
+
+    ext_0053FBF0(self);
+    ext_00538550(subobj, 1.0f, 0, 1);
+
+    return self;
+}
+} // namespace lift_0053FFC0
