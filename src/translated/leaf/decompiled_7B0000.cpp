@@ -6583,3 +6583,105 @@ extern uint32_t fn_007BB8E0(const float* xyz, int dither) {
     return ((((uint32_t)l_val << 8) | u_q) << 8) | v_q;
 }
 } // namespace lift_007BB8E0
+
+// [0x007B0500]
+namespace lift_007B0500 {
+uint32_t ext_0079AF50(uint32_t hMem);
+    uint32_t ext_007B04C0(void* out, uint32_t size, uint32_t arg3);
+    uint32_t ext_00798840(uint8_t* self);
+    extern uint32_t mem_009993C8[];
+
+// @name UnknownClass::computeStripByteCounts
+// @class UnknownClass
+// @summary Allocates and populates strip/tile byte counts for an image, either from row byte size or remaining stream size.
+// @field UnknownClass +0x18 uint32_t flags
+// @field UnknownClass +0x28 uint32_t imageHeight
+// @field UnknownClass +0x44 uint16_t compression
+// @field UnknownClass +0x4e uint16_t samplesPerPixel
+// @field UnknownClass +0x50 uint32_t rowsPerStrip
+// @field UnknownClass +0x72 uint16_t planarConfiguration
+// @field UnknownClass +0xc8 uint32_t stripsPerImage
+// @field UnknownClass +0xcc uint32_t stripCount
+// @field UnknownClass +0xd0 uint32_t* stripOffsets
+// @field UnknownClass +0xd4 uint32_t* stripByteCounts
+// @field UnknownClass +0x1f8 uint32_t streamHandle
+// @field UnknownClass +0x20c uint32_t getStreamSizeFn
+void fn_007B0500(uint8_t* self, uint32_t /*arg2*/, uint32_t tagCount) {
+    uint32_t oldCounts = lift_field<uint32_t>(self, 0xd4);
+    if (oldCounts != 0) {
+        ext_0079AF50(oldCounts);
+    }
+
+    uint32_t stripCount = lift_field<uint32_t>(self, 0xcc);
+    uint32_t newCounts = ext_007B04C0(self, stripCount << 2, 0x00AB13E4);
+    lift_field<uint32_t>(self, 0xd4) = newCounts;
+
+    if (lift_field<uint16_t>(self, 0x44) == 1) {
+        uint32_t rowBytes = ext_00798840(self);
+        uint32_t count = lift_field<uint32_t>(self, 0xcc);
+        uint32_t rowsPerStrip = lift_field<uint32_t>(self, 0x28) / lift_field<uint32_t>(self, 0xc8);
+        uint32_t edx = 0;
+        if (count > 0) {
+            uint32_t stripBytes = rowsPerStrip * rowBytes;
+            uint32_t idx = 0;
+            do {
+                uint32_t* counts = reinterpret_cast<uint32_t*>(uintptr_t(lift_field<uint32_t>(self, 0xd4)));
+                counts[idx] = stripBytes;
+                edx++;
+                idx = edx & 0xffff;
+            } while (idx < lift_field<uint32_t>(self, 0xcc));
+        }
+    } else {
+        uint32_t edi = tagCount & 0xffff;
+        uint32_t var18 = 4 * (edi * 3) + 0xe;
+        uint32_t var14 = static_cast<uint32_t>(uintptr_t(self));
+        auto getSize = reinterpret_cast<uint32_t(*)(uint32_t)>(uintptr_t(lift_field<uint32_t>(self, 0x20c)));
+        uint32_t streamSize = getSize(lift_field<uint32_t>(self, 0x1f8));
+
+        if (static_cast<uint16_t>(tagCount) > 0) {
+            uint32_t ecx = var18 + 4;
+            do {
+                uint16_t typeIdx = *reinterpret_cast<uint16_t*>(uintptr_t(ecx - 2));
+                uint32_t entryBytes = mem_009993C8[typeIdx] * (*reinterpret_cast<uint32_t*>(uintptr_t(ecx)));
+                if (entryBytes > 4) {
+                    var14 += entryBytes;
+                }
+                ecx += 0xc;
+                edi--;
+            } while (edi != 0);
+        }
+
+        uint32_t byteSize = streamSize - var14;
+        if (lift_field<uint16_t>(self, 0x72) == 2) {
+            byteSize /= lift_field<uint16_t>(self, 0x4e);
+        }
+
+        uint32_t count = lift_field<uint32_t>(self, 0xcc);
+        uint32_t ecx = 0;
+        if (count > 0) {
+            uint32_t idx = 0;
+            do {
+                uint32_t* counts = reinterpret_cast<uint32_t*>(uintptr_t(lift_field<uint32_t>(self, 0xd4)));
+                ecx++;
+                counts[idx] = byteSize;
+                idx = ecx & 0xffff;
+            } while (idx < lift_field<uint32_t>(self, 0xcc));
+        }
+
+        uint32_t lastIdx = (ecx + 0xffff) & 0xffff;
+        uint32_t* counts = reinterpret_cast<uint32_t*>(uintptr_t(lift_field<uint32_t>(self, 0xd4)));
+        uint32_t* offsets = reinterpret_cast<uint32_t*>(uintptr_t(lift_field<uint32_t>(self, 0xd0)));
+        uint32_t lastCount = counts[lastIdx];
+        uint32_t lastOffset = offsets[lastIdx];
+        if (lastOffset + lastCount > streamSize) {
+            counts[lastIdx] = streamSize - lastOffset;
+        }
+    }
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x18) | 0x1000000;
+    lift_field<uint32_t>(self, 0x18) = flags;
+    if ((flags & 0x20000) == 0) {
+        lift_field<uint32_t>(self, 0x50) = lift_field<uint32_t>(self, 0x28);
+    }
+}
+} // namespace lift_007B0500
