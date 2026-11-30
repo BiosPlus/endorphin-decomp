@@ -8716,3 +8716,157 @@ void __thiscall fn_0055F3D0(void* self, void* dstNode, void* srcNode) {
     mem_00924FF4(nameStr);
 }
 } // namespace lift_0055F3D0
+
+// [0x005557A0]
+namespace lift_005557A0 {
+// @name fn_005557A0
+// @summary Recursively builds an AnimatableTransform node hierarchy from a source node's children vector, adding each created node as a child.
+// @field SourceNode +0x00 uint32_t vtable
+// @field SourceNode +0x80 uint32_t children_begin
+// @field SourceNode +0x84 uint32_t children_end
+// @field AnimatableTransform +0x00 uint32_t vtable_0
+// @field AnimatableTransform +0x04 uint32_t vtable_1
+// @field AnimatableTransform +0x08 uint32_t vtable_2
+// @field AnimatableTransform +0x0C uint32_t vtable_3
+// @field AnimatableTransform +0x150 uint32_t field_0x150
+
+
+extern void* ext_006A5C62(size_t size);
+extern void* __thiscall ext_0058F200(void* self);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
+extern int mem_00925134;
+
+void __thiscall fn_005557A0(void* self, void* srcNode, void* parentNode) {
+    (void)&mem_00925134;
+
+    uint32_t cur = lift_field<uint32_t>(srcNode, 0x80);
+    uint32_t end = lift_field<uint32_t>(srcNode, 0x84);
+
+    while (cur != end) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj != nullptr) {
+            ext_0058F200(obj);
+            lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+            lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+            lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+            lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+            lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+            lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+        }
+
+        void* childSrc = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        uint32_t childVtable = lift_field<uint32_t>(childSrc, 0x00);
+        auto vfunc24 = reinterpret_cast<void*(__thiscall*)(void*)>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(childVtable) + 0x24));
+        void* childData = vfunc24(childSrc);
+
+        uint32_t objVtable = lift_field<uint32_t>(obj, 0x00);
+        auto vfunc5C = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(objVtable) + 0x5C));
+        vfunc5C(obj, childData);
+
+        ext_00587920(parentNode, obj, 1);
+
+        void* casted = ext_006A6E9E(childSrc, 0, 0x00A2E2BCu, 0x00A2E264u, 0);
+        fn_005557A0(self, casted, obj);
+
+        cur += 4;
+    }
+}
+} // namespace lift_005557A0
+
+// [0x00558C10]
+namespace lift_00558C10 {
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FE4;
+
+void* __thiscall ext_00557380(void* self);
+void* __thiscall ext_0058F200(void* self);
+void* __thiscall ext_00553450(void* self);
+void* __thiscall ext_0055D280(void* self);
+void* __thiscall ext_006A0670(void* self);
+
+// @name Unknown::ctor_00558C10
+// @class Unknown
+// @summary Constructor that installs vtables, constructs std::string and subobject members, and initializes scalar fields.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x280 uint32_t field_0x280
+// @field Unknown +0x284 uint32_t field_0x284
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x3CC uint32_t field_0x3CC
+// @field Unknown +0x3D4 uint8_t field_0x3D4
+// @field Unknown +0x414 uint32_t field_0x414
+// @field Unknown +0x418 uint32_t field_0x418
+// @field Unknown +0x41C uint32_t field_0x41C
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x424 uint32_t field_0x424
+// @field Unknown +0x428 uint8_t field_0x428
+// @field Unknown +0x42C uint8_t field_0x42C
+// @field Unknown +0x438 uint32_t field_0x438
+// @field Unknown +0x43C uint8_t field_0x43C
+// @field Unknown +0x450 uint32_t field_0x450
+// @field Unknown +0x454 uint32_t field_0x454
+// @field Unknown +0x458 uint32_t field_0x458
+// @field Unknown +0x460 uint32_t field_0x460
+// @field Unknown +0x464 uint32_t field_0x464
+// @field Unknown +0x468 uint32_t field_0x468
+void* __thiscall fn_00558C10(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00928E84u;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00929244u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00929238u;
+
+    using StringDefaultCtor = void(__thiscall*)(void*);
+    using StringCStrCtor = void(__thiscall*)(void*, const char*);
+    auto str_default_ctor = reinterpret_cast<StringDefaultCtor>(static_cast<uintptr_t>(mem_00924FE8));
+    auto str_cstr_ctor = reinterpret_cast<StringCStrCtor>(static_cast<uintptr_t>(mem_00924FE4));
+
+    str_default_ctor(base + 0x08);
+    str_default_ctor(base + 0x24);
+    str_cstr_ctor(base + 0x40, reinterpret_cast<const char*>(0x00928B5Du));
+
+    ext_00557380(base + 0x5C);
+    ext_00557380(base + 0x16C);
+
+    uint8_t* sub = base + 0x27C;
+    ext_0058F200(sub);
+    *reinterpret_cast<uint32_t*>(sub + 0x150) = 0x00928EACu;
+    *reinterpret_cast<uint32_t*>(sub + 0x00) = 0x0092912Cu;
+    *reinterpret_cast<uint32_t*>(sub + 0x04) = 0x009290E4u;
+    *reinterpret_cast<uint32_t*>(sub + 0x08) = 0x009290A4u;
+    *reinterpret_cast<uint32_t*>(sub + 0x0C) = 0x00929054u;
+    *reinterpret_cast<uint32_t*>(sub + 0x150) = 0x00929040u;
+
+    ext_00553450(base + 0x3D4);
+
+    *reinterpret_cast<uint32_t*>(base + 0x414) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x418) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x41C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x420) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x424) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x428) = 1;
+
+    ext_0055D280(base + 0x42C);
+
+    *reinterpret_cast<uint32_t*>(base + 0x438) = 0;
+    ext_006A0670(base + 0x43C);
+
+    *reinterpret_cast<uint32_t*>(base + 0x450) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x454) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x458) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x460) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x464) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x468) = 0;
+
+    return self;
+}
+} // namespace lift_00558C10

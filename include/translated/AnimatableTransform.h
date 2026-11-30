@@ -15,7 +15,7 @@ struct AnimatableTransform_Fields {
     // +0x0   uint32_t*                vtable  (evidence: 0x005851B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00402060, 0x00585170, 0x0058A550, 0x0058A670, 0x00593C80, 0x0065F480) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x0065F550) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 vtable_0  (evidence: 0x0055F3D0, 0x0056BC30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0  (evidence: 0x005557A0, 0x0055F3D0, 0x0056BC30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x0058F200) // CONFLICT: multiple definitions at +0x0
     // +0x4   void**                   TransformInterface_vptr  (evidence: 0x00586EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    child  (evidence: 0x00528C10) // CONFLICT: multiple definitions at +0x4
@@ -23,17 +23,17 @@ struct AnimatableTransform_Fields {
     // +0x4   void*                    subobject  (evidence: 0x00528C30, 0x00535610) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    transformInterface_vtable  (evidence: 0x00585170, 0x0058A670, 0x005936B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0x04  (evidence: 0x0058F200) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 vtable_1  (evidence: 0x0056BC30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_1  (evidence: 0x005557A0, 0x0056BC30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_4  (evidence: 0x0055F3D0) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    animationInterface_vtable  (evidence: 0x0058A1A0, 0x0058A5F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0x08  (evidence: 0x0058F200) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 vtable_2  (evidence: 0x0056BC30) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vtable_2  (evidence: 0x005557A0, 0x0056BC30) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_8  (evidence: 0x0055F3D0) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    field_0x0C  (evidence: 0x00402050, 0x00486AF0, 0x005379F0, 0x00544980, 0x00544A90) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                renderObjectOwner_vtable  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 subobj_vtable_0xC  (evidence: 0x00402070, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x0058F200) // CONFLICT: multiple definitions at +0xC
-    // +0xC   uint32_t                 vtable_3  (evidence: 0x0056BC30) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vtable_3  (evidence: 0x005557A0, 0x0056BC30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable_C  (evidence: 0x0055F3D0) // CONFLICT: multiple definitions at +0xC
     // +0x10  void* subobject_0x10 (sub-object pointer read from field_0x04 + 0x10; class unknown)  (evidence: 0x00528C50)
     // +0x14  std::string              field_0x14  (evidence: 0x00584B60, 0x005884F0, 0x005885F0)
@@ -73,6 +73,6 @@ struct AnimatableTransform_Fields {
     // +0x140 float                    field_0x140  (evidence: 0x0058F200)
     // +0x144 float                    field_0x144  (evidence: 0x0058F200)
     // +0x148 uint8_t                  field_0x148  (evidence: 0x0058F200)
-    // +0x150 uint32_t                 field_0x150  (evidence: 0x0055F3D0, 0x0056BC30)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x005557A0, 0x0055F3D0, 0x0056BC30)
 };
 } // namespace lifted_layout

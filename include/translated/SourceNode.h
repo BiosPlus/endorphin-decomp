@@ -8,8 +8,11 @@
 // Recovered field layout for SourceNode:
 namespace lifted_layout {
 struct SourceNode_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x005557A0)
     // +0x8   uint8_t                  data_0x08  (evidence: 0x0056BC30)
     // +0x28  uint32_t                 children_begin  (evidence: 0x0056BC30)
     // +0x2C  uint32_t                 children_end  (evidence: 0x0056BC30)
+    // +0x80  uint32_t                 children_begin  (evidence: 0x005557A0)
+    // +0x84  uint32_t                 children_end  (evidence: 0x005557A0)
 };
 } // namespace lifted_layout
