@@ -5009,3 +5009,84 @@ void* fn_005201F0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_005201F0
+
+// [0x00520780] sub_00520780 (399 bytes)
+namespace lift_00520780 {
+extern void ext_0051EC00(void* self);
+extern uint32_t ext_0051E070(uint32_t a, uint32_t b, uint32_t c);
+extern void ext_0051E530(void* self, uint32_t first, uint32_t last);
+extern uint32_t ext_0051DE70(const void* self);
+extern uint32_t ext_0051E170(uint32_t first, uint32_t last, uint32_t dest);
+extern uint32_t ext_00520AB0(void* self, uint32_t first, uint32_t last, uint32_t out);
+extern void ext_006A5C5C(uint32_t p);
+extern bool ext_0051E120(void* self, uint32_t count);
+
+static inline int32_t record_count_360(uint32_t begin, uint32_t end) {
+    return static_cast<int32_t>(end - begin) / 0x168;
+}
+
+// @name RecordVector360::assignFrom
+// @class RecordVector360
+// @summary Copy-assigns *this from src (0x168-byte records), reusing or reallocating storage as needed; returns this.
+// @field RecordVector360 +0x04 uint32_t begin
+// @field RecordVector360 +0x08 uint32_t end
+// @field RecordVector360 +0x0C uint32_t cap_end
+void* fn_00520780(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    const uint32_t src_begin = lift_field<uint32_t>(src, 0x04);
+    if (src_begin == 0) {
+        ext_0051EC00(self);
+        return self;
+    }
+    const int32_t src_count = record_count_360(src_begin, lift_field<uint32_t>(src, 0x08));
+    if (src_count == 0) {
+        ext_0051EC00(self);
+        return self;
+    }
+
+    const uint32_t dst_begin = lift_field<uint32_t>(self, 0x04);
+    const int32_t dst_count =
+        (dst_begin != 0) ? record_count_360(dst_begin, lift_field<uint32_t>(self, 0x08)) : 0;
+
+    if (static_cast<uint32_t>(src_count) <= static_cast<uint32_t>(dst_count)) {
+        const uint32_t r = ext_0051E070(src_begin, lift_field<uint32_t>(src, 0x08), dst_begin);
+        ext_0051E530(self, r, lift_field<uint32_t>(self, 0x08));
+
+        const uint32_t sb = lift_field<uint32_t>(src, 0x04);
+        const int32_t new_count =
+            (sb != 0) ? record_count_360(sb, lift_field<uint32_t>(src, 0x08)) : 0;
+        lift_field<uint32_t>(self, 0x08) =
+            lift_field<uint32_t>(self, 0x04) + static_cast<uint32_t>(new_count) * 0x168u;
+        return self;
+    }
+
+    const int32_t dst_cap =
+        (dst_begin != 0) ? record_count_360(dst_begin, lift_field<uint32_t>(self, 0x0C)) : 0;
+    if (static_cast<uint32_t>(src_count) <= static_cast<uint32_t>(dst_cap)) {
+        const uint32_t cur_count = ext_0051DE70(self);
+        const uint32_t src_mid = src_begin + cur_count * 0x168u;
+        ext_0051E170(src_begin, src_mid, dst_begin);
+        const uint32_t new_end = ext_00520AB0(
+            self, src_mid, lift_field<uint32_t>(src, 0x08), lift_field<uint32_t>(self, 0x08));
+        lift_field<uint32_t>(self, 0x08) = new_end;
+        return self;
+    }
+
+    if (dst_begin != 0) {
+        ext_0051E530(self, dst_begin, lift_field<uint32_t>(self, 0x08));
+        ext_006A5C5C(lift_field<uint32_t>(self, 0x04));
+    }
+
+    const uint32_t n = ext_0051DE70(src);
+    if (ext_0051E120(self, n)) {
+        const uint32_t new_end = ext_00520AB0(self, lift_field<uint32_t>(src, 0x04),
+                                              lift_field<uint32_t>(src, 0x08),
+                                              lift_field<uint32_t>(self, 0x04));
+        lift_field<uint32_t>(self, 0x08) = new_end;
+    }
+    return self;
+}
+} // namespace lift_00520780
