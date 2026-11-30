@@ -9622,3 +9622,58 @@ void* __thiscall sub_006301E0(void* self) {
     return self;
 }
 } // namespace lift_006301E0
+
+// [0x006608E0] sub_006608E0 (205 bytes)
+namespace lift_006608E0 {
+struct KeyedPair {
+    uint8_t* first;
+    uint8_t* second;
+};
+
+extern void* ext_0065FFE0(void* out_pair, void* first, void* last);
+extern void ext_006608E0(void* first, void* last, int32_t depth);
+extern void ext_0065FD10(void* first, void* last, int32_t flag);
+extern void ext_00660180(void* begin, void* end, int32_t arg2, int32_t arg3);
+extern void ext_00660710(void* first, void* last);
+
+// @name introsortKeyedRange_006608E0
+// @summary Introsort over a range [first, last) of 32-byte keyed elements with depth limit; falls back to heapsort at depth 0 and insertion sort for small ranges.
+void fn_006608E0(void* first_, void* last_, int32_t depth) {
+    uint8_t* first = static_cast<uint8_t*>(first_);
+    uint8_t* last = static_cast<uint8_t*>(last_);
+
+    intptr_t count = (last - first) >> 5;
+    while (count > 32) {
+        if (depth <= 0) {
+            if (((last - first) & ~intptr_t(0x1F)) > 32) {
+                ext_00660180(first, last, 0, 0);
+            }
+            ext_00660710(first, last);
+            return;
+        }
+
+        KeyedPair mid{};
+        ext_0065FFE0(&mid, first, last);
+
+        int32_t half = depth / 2;
+        depth = half + half / 2;
+
+        intptr_t left_bytes = (mid.first - first) & ~intptr_t(0x1F);
+        intptr_t right_bytes = (last - mid.second) & ~intptr_t(0x1F);
+
+        if (left_bytes < right_bytes) {
+            ext_006608E0(first, mid.first, depth);
+            first = mid.second;
+        } else {
+            ext_006608E0(mid.second, last, depth);
+            last = mid.first;
+        }
+
+        count = (last - first) >> 5;
+    }
+
+    if (count > 1) {
+        ext_0065FD10(first, last, 0);
+    }
+}
+} // namespace lift_006608E0
