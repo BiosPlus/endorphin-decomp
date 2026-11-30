@@ -5053,3 +5053,28 @@ extern void __thiscall fn_00727FE0(void* self, double val) {
     }
 }
 } // namespace lift_00727FE0
+
+// [0x007281B0]
+namespace lift_007281B0 {
+// @name Unknown::writeInt64OrDouble_007281B0
+// @class Unknown
+// @summary Writes a 64-bit integer directly if version >= 2001, otherwise converts it via DivideQwordByConstant and writes it as a double.
+// @field Unknown +0x1c4 uint32_t field_0x1c4
+
+
+extern int32_t __stdcall ext_00725A60(uint32_t arg);
+extern void __thiscall ext_00727E30(void* self, int64_t val);
+extern double __fastcall ext_006DADE0(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+
+extern void __thiscall fn_007281B0(void* self, int64_t val) {
+    uint32_t field_1c4 = lift_field<uint32_t>(self, 0x1c4);
+    int32_t ver = ext_00725A60(field_1c4);
+    if (ver >= 0x7d1) {
+        ext_00727E30(self, val);
+    } else {
+        double d = ext_006DADE0(&val);
+        ext_00727FE0(self, d);
+    }
+}
+} // namespace lift_007281B0
