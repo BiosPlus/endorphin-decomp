@@ -10,6 +10,15 @@
 // Recovered field layout for HotkeyEditDialog:
 namespace lifted_layout {
 struct HotkeyEditDialog_Fields {
+    // +0x0   uint32_t vtable          (0x0092E5E4)  (evidence: 0x00421C10)
+    // +0x74  unknown                  field_0x74  (evidence: 0x00421C10)
     // +0x94  HWND                     field_0x94  (evidence: 0x00422130)
+    // +0xC8  unknown                  field_0xc8  (evidence: 0x00421C10)
+    // +0xE4  unknown                  field_0xe4  (evidence: 0x00421C10)
+    // +0x100 unknown                  field_0x100  (evidence: 0x00421C10)
+    // +0x11C unknown                  field_0x11c  (evidence: 0x00421C10)
+    // +0x170 unknown                  field_0x170  (evidence: 0x00421C10)
+    // +0x1C8 unknown                  field_0x1c8  (evidence: 0x00421C10)
+    // +0x1E8 unknown                  field_0x1e8  (evidence: 0x00421C10)
 };
 } // namespace lifted_layout

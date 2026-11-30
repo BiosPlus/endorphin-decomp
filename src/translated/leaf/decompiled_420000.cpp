@@ -4038,3 +4038,99 @@ void* fn_004200C0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_004200C0
+
+// [0x00421C10] sub_00421C10 (198 bytes)
+namespace lift_00421C10 {
+// Known callee 0x006A5EFC: thunk_MFC80_ord_741 (IAT jump thunk forwarding to MFC80!ord_741.)
+extern void ext_006A5EFC();
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E();
+// Known callee 0x006A641E: thunk_MFC80_ord_643 (IAT jump thunk forwarding to MFC80!ord_643.)
+extern void ext_006A641E();
+// IAT slot for MSVCP80 std::basic_string<char> destructor (~basic_string, thiscall).
+extern void* mem_00924FF4;
+// Metadata-only globals (listed for this VA; not accessed directly in the asm).
+extern int mem_00ACD9DC; extern int mem_00ACD9E0; extern int mem_00ACD9E4; extern int mem_00ACD9E8;
+extern int mem_00ACD9EC; extern int mem_00ACD9F0; extern int mem_00ACD9F4; extern int mem_00ACD9F8;
+extern int mem_00ACD9FC; extern int mem_00ACDA00; extern int mem_00ACDA04; extern int mem_00ACDA08;
+extern int mem_00ACDA0C; extern int mem_00ACDA10; extern int mem_00ACDA14; extern int mem_00ACDA18;
+extern int mem_00ACDA1C; extern int mem_00ACDA20; extern int mem_00ACDA24; extern int mem_00ACDA28;
+extern int mem_00ACDA2C; extern int mem_00ACDA30; extern int mem_00ACDA34; extern int mem_00ACDA38;
+extern int mem_00ACDA3C; extern int mem_00ACDA40; extern int mem_00ACDA44; extern int mem_00ACDA48;
+extern int mem_00ACDA4C; extern int mem_00ACDA50; extern int mem_00ACDA54; extern int mem_00ACDA58;
+extern int mem_00ACDA5C; extern int mem_00ACDA60; extern int mem_00ACDA64; extern int mem_00ACDA68;
+extern int mem_00ACDA6C; extern int mem_00ACDA70; extern int mem_00ACDA74; extern int mem_00ACDA78;
+extern int mem_00ACDA7C; extern int mem_00ACDA80; extern int mem_00ACDA84; extern int mem_00ACDA88;
+extern int mem_00ACDA8C; extern int mem_00ACDA90; extern int mem_00ACDA94; extern int mem_00ACDA98;
+extern int mem_00ACDA9C; extern int mem_00ACDAA0; extern int mem_00ACDAA4; extern int mem_00ACDAA8;
+extern int mem_00ACDAAC;
+
+// @name HotkeyEditDialog::HotkeyEditDialog
+// @class HotkeyEditDialog
+// @summary Constructor body: installs the HotkeyEditDialog vtable, initializes MFC member
+//          objects at +0x74/+0x170/+0x11c/+0x1e8, and tears down std::string members at
+//          +0x1c8/+0x100/+0xe4/+0xc8 before final MFC base teardown. SEH frame setup omitted.
+// @field HotkeyEditDialog +0x00 uint32_t vtable (0x0092E5E4)
+// @field HotkeyEditDialog +0x74 unknown field_0x74
+// @field HotkeyEditDialog +0xc8 unknown field_0xc8
+// @field HotkeyEditDialog +0xe4 unknown field_0xe4
+// @field HotkeyEditDialog +0x100 unknown field_0x100
+// @field HotkeyEditDialog +0x11c unknown field_0x11c
+// @field HotkeyEditDialog +0x170 unknown field_0x170
+// @field HotkeyEditDialog +0x1c8 unknown field_0x1c8
+// @field HotkeyEditDialog +0x1e8 unknown field_0x1e8
+void fn_00421C10(void* self) {
+    // SEH frame push/pop (fs:[0] chain, state indices -1..7) is MSVC unwind
+    // bookkeeping and is not modeled here.
+
+    // Metadata-only global references (no access in the asm; no code emitted).
+    (void)&mem_00ACD9DC; (void)&mem_00ACD9E0; (void)&mem_00ACD9E4; (void)&mem_00ACD9E8;
+    (void)&mem_00ACD9EC; (void)&mem_00ACD9F0; (void)&mem_00ACD9F4; (void)&mem_00ACD9F8;
+    (void)&mem_00ACD9FC; (void)&mem_00ACDA00; (void)&mem_00ACDA04; (void)&mem_00ACDA08;
+    (void)&mem_00ACDA0C; (void)&mem_00ACDA10; (void)&mem_00ACDA14; (void)&mem_00ACDA18;
+    (void)&mem_00ACDA1C; (void)&mem_00ACDA20; (void)&mem_00ACDA24; (void)&mem_00ACDA28;
+    (void)&mem_00ACDA2C; (void)&mem_00ACDA30; (void)&mem_00ACDA34; (void)&mem_00ACDA38;
+    (void)&mem_00ACDA3C; (void)&mem_00ACDA40; (void)&mem_00ACDA44; (void)&mem_00ACDA48;
+    (void)&mem_00ACDA4C; (void)&mem_00ACDA50; (void)&mem_00ACDA54; (void)&mem_00ACDA58;
+    (void)&mem_00ACDA5C; (void)&mem_00ACDA60; (void)&mem_00ACDA64; (void)&mem_00ACDA68;
+    (void)&mem_00ACDA6C; (void)&mem_00ACDA70; (void)&mem_00ACDA74; (void)&mem_00ACDA78;
+    (void)&mem_00ACDA7C; (void)&mem_00ACDA80; (void)&mem_00ACDA84; (void)&mem_00ACDA88;
+    (void)&mem_00ACDA8C; (void)&mem_00ACDA90; (void)&mem_00ACDA94; (void)&mem_00ACDA98;
+    (void)&mem_00ACDA9C; (void)&mem_00ACDAA0; (void)&mem_00ACDAA4; (void)&mem_00ACDAA8;
+    (void)&mem_00ACDAAC;
+
+    // mov dword ptr [esi], 0x92e5e4  -> vtable pointer
+    lift_field<uint32_t>(self, 0x00) = 0x0092E5E4u;
+
+    // ecx = self + 0x1e8
+    ext_006A5EFC();
+
+    // ecx = self + 0x1c8 ; call [IAT ~basic_string]
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(
+        static_cast<uint8_t*>(self) + 0x1c8);
+
+    // ecx = self + 0x170
+    ext_006A5EFC();
+
+    // ecx = self + 0x11c
+    ext_006A5EFC();
+
+    // ecx = self + 0x100 ; call [IAT ~basic_string]
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(
+        static_cast<uint8_t*>(self) + 0x100);
+
+    // ecx = self + 0xe4 ; call [IAT ~basic_string]
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(
+        static_cast<uint8_t*>(self) + 0xe4);
+
+    // ecx = self + 0xc8 ; call [IAT ~basic_string]
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(
+        static_cast<uint8_t*>(self) + 0xc8);
+
+    // ecx = self + 0x74
+    ext_006A641E();
+
+    // ecx = self
+    ext_006A5F6E();
+}
+} // namespace lift_00421C10
