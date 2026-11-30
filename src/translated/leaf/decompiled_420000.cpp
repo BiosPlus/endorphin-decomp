@@ -5215,3 +5215,133 @@ void __cdecl fn_004208C0(void* arg1, void* arg2) {
     mem_00924FF4(base_str);
 }
 } // namespace lift_004208C0
+
+// [0x00424C00] sub_00424C00 (485 bytes)
+namespace lift_00424C00 {
+extern void ext_006A5F4A(void* self, void* out_cstring);
+extern void ext_006A5FDA(void* self, int enable);
+extern uint32_t __thiscall ext_0045C5F0(void* self, uint32_t arg0);
+
+extern int mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern int mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern int mem_00924FE4; // MSVCP80!std::string::string(const char*)
+extern int mem_00924FF4; // MSVCP80!std::string::~string()
+extern int mem_00924FF0; // MSVCP80!std::string::c_str()
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925694; // USER32!SendMessageA
+
+namespace {
+
+using CStringCtorFn = void(__thiscall*)(void*);
+using CStringDtorFn = void(__thiscall*)(void*);
+using CStringCStrFn = const char*(__thiscall*)(void*);
+using StdStringCtorFn = void*(__thiscall*)(void*, const char*);
+using StdStringDtorFn = void(__thiscall*)(void*);
+using StdStringCStrFn = const char*(__thiscall*)(const void*);
+using InvalidParamFn = void(__cdecl*)();
+using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+using VCallVoidStrFn = void(__thiscall*)(void*, void*);
+using VCallIntStrFn = int(__thiscall*)(void*, void*);
+
+constexpr UINT kCbAddString = 0x143;
+constexpr UINT kCbSetCurSel = 0x14E;
+constexpr UINT kBmSetCheck = 0xF1;
+constexpr uintptr_t kStdStringSize = 0x1C;
+
+} // namespace
+
+// @name DialogPanel::refreshControls
+// @class DialogPanel
+// @summary Validates panel text against its controller and, on success, enables and populates the tree, combo box, and check button controls.
+// @field DialogPanel +0x0074 void* field_0x74
+// @field DialogPanel +0x0078 void* field_0x78
+// @field DialogPanel +0x0080 uint32_t field_0x80
+// @field DialogPanel +0x00BC char[1] field_0xBC
+// @field DialogPanel +0x0AB4 char[1] field_0xAB4
+// @field DialogPanel +0x0AD4 HWND field_0xAD4
+// @field DialogPanel +0x0B28 HWND field_0xB28
+// @field DialogPanel +0x0B5C char[1] field_0xB5C
+// @field DialogPanel +0x0BB0 char[1] field_0xBB0
+// @field DialogPanel +0x0C0C char[1] field_0xC0C
+void __thiscall fn_00424C00(void* self) {
+    auto cstring_ctor = *reinterpret_cast<CStringCtorFn*>(&mem_009242FC);
+    auto cstring_cstr = *reinterpret_cast<CStringCStrFn*>(&mem_00924300);
+    auto cstring_dtor = *reinterpret_cast<CStringDtorFn*>(&mem_009242F4);
+    auto str_ctor = *reinterpret_cast<StdStringCtorFn*>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<StdStringDtorFn*>(&mem_00924FF4);
+    auto str_cstr = *reinterpret_cast<StdStringCStrFn*>(&mem_00924FF0);
+    auto invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    auto send_msg = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+
+    alignas(8) uint8_t text_cstr[16] = {};
+    cstring_ctor(text_cstr);
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0xB5C, text_cstr);
+
+    alignas(8) uint8_t tmp_str[0x1C] = {};
+    void* str_obj = str_ctor(tmp_str, cstring_cstr(text_cstr));
+    void* target = lift_field<void*>(self, 0x74);
+    void* target_sub = static_cast<uint8_t*>(target) + 0x4;
+    void** target_sub_vtbl = *reinterpret_cast<void***>(target_sub);
+    reinterpret_cast<VCallVoidStrFn>(target_sub_vtbl[0])(target_sub, str_obj);
+    str_dtor(tmp_str);
+
+    str_obj = str_ctor(tmp_str, cstring_cstr(static_cast<uint8_t*>(self) + 0xBC));
+    target = lift_field<void*>(self, 0x74);
+    void** target_vtbl = *reinterpret_cast<void***>(target);
+    int status = reinterpret_cast<VCallIntStrFn>(target_vtbl[0x38 / 4])(target, str_obj);
+    str_dtor(tmp_str);
+
+    if (status == 0) {
+        void* tree_ctrl = static_cast<uint8_t*>(self) + 0xBB0;
+        ext_006A5FDA(tree_ctrl, 1);
+        ext_006A5FDA(static_cast<uint8_t*>(self) + 0xAB4, 1);
+        ext_0045C5F0(tree_ctrl, lift_field<uint32_t>(self, 0x80));
+
+        void* data_obj = lift_field<void*>(self, 0x78);
+        void* vec = static_cast<uint8_t*>(data_obj) + 0x38;
+        uintptr_t begin = lift_field<uintptr_t>(vec, 0x4);
+        uintptr_t end = lift_field<uintptr_t>(vec, 0x8);
+        if (begin > end) {
+            invalid_param();
+        }
+
+        uintptr_t it = begin + kStdStringSize;
+        if (it > end || it < begin) {
+            invalid_param();
+        }
+
+        HWND combo_hwnd = lift_field<HWND>(self, 0xB28);
+        while (true) {
+            uintptr_t cur_begin = lift_field<uintptr_t>(vec, 0x4);
+            uintptr_t cur_end = lift_field<uintptr_t>(vec, 0x8);
+            if (cur_begin > cur_end) {
+                invalid_param();
+            }
+            if (it == cur_end) {
+                break;
+            }
+            if (it >= cur_end) {
+                invalid_param();
+            }
+            const char* item_str = str_cstr(reinterpret_cast<const void*>(it));
+            send_msg(combo_hwnd, kCbAddString, 0, reinterpret_cast<LPARAM>(item_str));
+            if (it >= lift_field<uintptr_t>(vec, 0x8)) {
+                invalid_param();
+            }
+            it += kStdStringSize;
+        }
+
+        send_msg(combo_hwnd, kCbSetCurSel, 0, 0);
+
+        void* state_obj = lift_field<void*>(self, 0x78);
+        uint8_t checked = lift_field<uint8_t>(state_obj, 0x6C);
+        HWND check_hwnd = lift_field<HWND>(self, 0xAD4);
+        send_msg(check_hwnd, kBmSetCheck, checked != 0 ? 1 : 0, 0);
+
+        ext_006A5FDA(static_cast<uint8_t*>(self) + 0xC0C, 1);
+    }
+
+    cstring_dtor(text_cstr);
+}
+} // namespace lift_00424C00
