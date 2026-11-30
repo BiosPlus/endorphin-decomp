@@ -2659,3 +2659,30 @@ void fn_007A65C0(void** pObj) {
     *pObj = nullptr;
 }
 } // namespace lift_007A65C0
+
+// [0x007AD660]
+namespace lift_007AD660 {
+extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+extern void __thiscall ext_007AD6B0(void* self, void* ptr);
+extern void* mem_00B61680;
+
+// @name releaseIfUnused
+// @summary Releases a pool-allocated pointer held at +0x00 if its reference count at +0x08 is zero.
+// @field Self +0x00 void* ptr
+void __thiscall fn_007AD660(void* self) {
+    void** slot = reinterpret_cast<void**>(self);
+    void* ptr = *slot;
+    if (lift_field<uint32_t>(ptr, 0x8) != 0) {
+        return;
+    }
+
+    void* pool = mem_00B61680;
+    if (pool == nullptr) {
+        pool = ext_0078CD30(0x20000, 2, 0, 0x200000);
+        mem_00B61680 = pool;
+    }
+
+    ext_007AD6B0(pool, *slot);
+    *slot = nullptr;
+}
+} // namespace lift_007AD660
