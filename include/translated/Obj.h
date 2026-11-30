@@ -204,6 +204,7 @@ struct Obj_Fields {
     // +0x164 int32_t                  field_0x164  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0x164
     // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    field_0x168  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0x168
+    // +0x168 void*                    headNode  (evidence: 0x007C7750) // CONFLICT: multiple definitions at +0x168
     // +0x17C void*                    field_0x17C  (evidence: 0x0064F9B0)
     // +0x198 uint32_t                 field_0x198  (evidence: 0x007BDEF8)
     // +0x1A0 uint32_t                 field_0x1a0  (evidence: 0x007BDEF8)

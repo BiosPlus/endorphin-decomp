@@ -5120,3 +5120,81 @@ int32_t sub_007CC220(void* out_bounds, void* plane_b) {
     return 1;
 }
 } // namespace lift_007CC220
+
+// [0x007C7750]
+namespace lift_007C7750 {
+// @name sub_007C7750
+// @summary Iterates over a range of objects for a given index, traverses their +0x168/+0x5C linked lists, and invokes a debug-draw callback for flags 1 and 2.
+// @field ObjList +0x00 void** items
+// @field ObjList +0x04 int32_t* startIndices
+// @field ObjList +0x08 int32_t* counts
+// @field Obj +0x168 void* headNode
+// @field Node +0x5C void* next
+// @field CallbackCtx +0x20 void* fn
+// @field CallbackCtx +0x24 void* userData
+
+extern void* ext_007D8710(void* self);
+extern void ext_007D8450(const void* self, float* out);
+extern uint16_t ext_007D8470(void* self, float* out);
+extern float ext_007D8490(void* self);
+extern uint32_t ext_007D8700(void* arg0);
+extern uint32_t ext_007C9300(const void* self, uint32_t idx);
+extern void ext_007D8570(void* self, uint32_t flag, float* out);
+
+static constexpr double mem_00957450 = 50.0;
+static constexpr double mem_0092A270 = 1.0;
+
+void fn_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx) {
+    int32_t start = lift_field<int32_t*>(listPtr, 0x04)[listIdx];
+    int32_t count = lift_field<int32_t*>(listPtr, 0x08)[listIdx];
+    int32_t end = start + count;
+
+    for (int32_t i = start; i < end; ++i) {
+        void* rawItem = lift_field<void**>(listPtr, 0x00)[i];
+        void* obj = ext_007D8710(rawItem);
+        if (!obj) {
+            continue;
+        }
+
+        void* node = lift_field<void*>(obj, 0x168);
+        while (node) {
+            float pos[3];
+            ext_007D8450(node, pos);
+
+            if (flags & 1) {
+                float dir[3];
+                ext_007D8470(node, dir);
+                float val = ext_007D8490(node);
+                float scale = static_cast<float>(static_cast<double>(val) * mem_00957450 + mem_0092A270);
+                dir[0] = dir[0] * scale + pos[0];
+                dir[1] = dir[1] * scale + pos[1];
+                dir[2] = dir[2] * scale + pos[2];
+
+                using CbFn = void (*)(int32_t, float*, float*, void*);
+                auto fn = lift_field<CbFn>(cbCtx, 0x20);
+                void* userData = lift_field<void*>(cbCtx, 0x24);
+                fn(0, pos, dir, userData);
+            }
+
+            if (flags & 2) {
+                void* selfPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(obj)));
+                uint32_t idxVal = ext_007C9300(selfPtr, 0);
+                float vec[3];
+                ext_007D8570(node, idxVal == 0 ? 1u : 0u, vec);
+                vec[0] += pos[0];
+                vec[1] += pos[1];
+                vec[2] += pos[2];
+
+                using CbFn = void (*)(int32_t, float*, float*, void*);
+                auto fn = lift_field<CbFn>(cbCtx, 0x20);
+                void* userData = lift_field<void*>(cbCtx, 0x24);
+                fn(1, pos, vec, userData);
+            }
+
+            node = lift_field<void*>(node, 0x5C);
+        }
+
+        end = lift_field<int32_t*>(listPtr, 0x04)[listIdx] + lift_field<int32_t*>(listPtr, 0x08)[listIdx];
+    }
+}
+} // namespace lift_007C7750
