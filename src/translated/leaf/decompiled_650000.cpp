@@ -6972,3 +6972,21 @@ uint32_t __thiscall sub_0065B360(void* self, void* key) {
     return 0;
 }
 } // namespace lift_0065B360
+
+// [0x0065AEC0]
+namespace lift_0065AEC0 {
+// @name setField20FromLookup
+// @summary Looks up a key in the global manager's subobject at +0x30 and stores the result at +0x20 of self's subobject at +0x0.
+// @field unknown +0x0 void* field_0x0
+
+extern void* mem_00B55748;
+extern uint32_t ext_0065B360(void* self, void* key);
+extern void ext_007C70C0(void* self, uint32_t value);
+
+void fn_0065AEC0(void* self, void* key) {
+    void* manager = lift_field<void*>(mem_00B55748, 0x30);
+    uint32_t value = ext_0065B360(manager, key);
+    void* target = lift_field<void*>(self, 0x0);
+    ext_007C70C0(target, value);
+}
+} // namespace lift_0065AEC0

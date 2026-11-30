@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct unknown_Fields {
     // +0x0   std::string              base_string  (evidence: 0x00668000) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x0  (evidence: 0x0065AEC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    field_0x00  (evidence: 0x005EAF40) // CONFLICT: multiple definitions at +0x0
     // +0x0   double                   field_0x00  (evidence: 0x006D2590) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      field_0x00  (evidence: 0x004D0260) // CONFLICT: multiple definitions at +0x0
