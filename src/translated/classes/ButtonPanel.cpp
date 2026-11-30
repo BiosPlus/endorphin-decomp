@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/ButtonPanel.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x00455C30]
 namespace lift_00455C30 {
@@ -80,3 +81,67 @@ void fn_004582F0(void* self, int32_t arg1, int32_t arg2) {
     ext_006A5FE0(self, arg1, arg2);
 }
 } // namespace lift_004582F0
+
+// [0x00456CE0]
+namespace lift_00456CE0 {
+// @name ButtonPanel::vfunc_92
+// @class ButtonPanel
+// @summary Initializes background brush, registers window class, and creates the ButtonPanel control window.
+// @field ButtonPanel +0x80 uint32_t m_dwStyle
+// @field ButtonPanel +0xFC void* m_brush
+// @field ButtonPanel +0x100 void* m_hBrush
+// @field ButtonPanel +0x104 uint32_t m_bgColor
+
+
+extern void __thiscall ext_00455F10(void* self, uint32_t color);
+extern uintptr_t __stdcall ext_006A64AE(uint32_t style, uintptr_t hCursor, uintptr_t hBrush, uintptr_t hIcon);
+extern int32_t __thiscall ext_006A5CE6(void* self, uintptr_t lpszClassName, uintptr_t lpszWindowName, uint32_t dwStyle, const void* rect, uintptr_t pParentWnd, uint32_t nID, uintptr_t pContext);
+
+extern uintptr_t mem_0092571C;
+extern uintptr_t mem_009242F0;
+extern uintptr_t mem_00924300;
+extern uintptr_t mem_009242F4;
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+int32_t __thiscall fn_00456CE0(void* self, uintptr_t lpszWindowName, uintptr_t pParentWnd, uint32_t nID, uint32_t dwStyle) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x80) = dwStyle & 0x0040FFFFu;
+    uint32_t bgColor = *reinterpret_cast<uint32_t*>(base + 0x104);
+    ext_00455F10(self, bgColor);
+
+    void* brushObj = base + 0xFC;
+    uintptr_t hBrush = 0;
+    if (brushObj != nullptr) {
+        hBrush = *reinterpret_cast<uintptr_t*>(static_cast<uint8_t*>(brushObj) + 0x4);
+    }
+
+    auto loadCursorA = reinterpret_cast<uintptr_t(__stdcall*)(uintptr_t, uintptr_t)>(mem_0092571C);
+    uintptr_t hCursor = loadCursorA(0, 0x7F00);
+
+    uintptr_t className = ext_006A64AE(8, hCursor, hBrush, 0);
+
+    uint32_t cstrStorage = 0;
+    auto cstrCtor = reinterpret_cast<void(__thiscall*)(void*, uintptr_t)>(mem_009242F0);
+    cstrCtor(&cstrStorage, className);
+
+    Rect32 rect{0, 0, 0, 0};
+    uint32_t createStyle = (dwStyle & 0xFFBF0000u) | 0x02000000u;
+
+    auto cstrGet = reinterpret_cast<uintptr_t(__thiscall*)(void*)>(mem_00924300);
+    uintptr_t classNameStr = cstrGet(&cstrStorage);
+
+    int32_t created = ext_006A5CE6(self, classNameStr, lpszWindowName, createStyle, &rect, pParentWnd, nID, 0);
+
+    auto cstrDtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4);
+    cstrDtor(&cstrStorage);
+
+    return created != 0 ? 1 : 0;
+}
+} // namespace lift_00456CE0

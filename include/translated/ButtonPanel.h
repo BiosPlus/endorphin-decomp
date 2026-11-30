@@ -10,11 +10,15 @@
 // Recovered field layout for ButtonPanel:
 namespace lifted_layout {
 struct ButtonPanel_Fields {
+    // +0x80  uint32_t                 m_dwStyle  (evidence: 0x00456CE0)
     // +0x9C  int32_t                  m_szHorz_cx  (evidence: 0x00455C30)
     // +0xA0  int32_t                  m_szHorz_cy  (evidence: 0x00455C30)
     // +0xA4  int32_t                  m_szVert_cx  (evidence: 0x00455C30)
     // +0xA8  int32_t                  m_szVert_cy  (evidence: 0x00455C30)
     // +0xAC  int32_t                  m_szFloat_cx  (evidence: 0x00455C30)
     // +0xB0  int32_t                  m_szFloat_cy  (evidence: 0x00455C30)
+    // +0xFC  void*                    m_brush  (evidence: 0x00456CE0)
+    // +0x100 void*                    m_hBrush  (evidence: 0x00456CE0)
+    // +0x104 uint32_t                 m_bgColor  (evidence: 0x00456CE0)
 };
 } // namespace lifted_layout
