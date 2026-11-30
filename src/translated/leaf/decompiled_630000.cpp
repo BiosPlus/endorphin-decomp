@@ -4433,3 +4433,48 @@ void sub_0063FDA0(void) {
     str_dtor(key5);
 }
 } // namespace lift_0063FDA0
+
+// [0x00630600] sub_00630600 (319 bytes)
+namespace lift_00630600 {
+extern int mem_0093F7B8;
+
+// @name Unknown::storeClampedDelta_00630600
+// @class Unknown
+// @summary Clamps p[0..2] to [-1,1], scales by vtable+0x48 output, subtracts vtable+0x44 output, stores 3 floats at this+0x90
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+void __thiscall fn_00630600(void* self, float* p) {
+    // mem_0093F7B8 holds float -1.0f (0xBF800000); NaN inputs pass through unchanged.
+    const float lo = std::bit_cast<float>(static_cast<uint32_t>(mem_0093F7B8));
+    const float hi = 1.0f;
+    auto clamp1 = [lo, hi](float v) -> float {
+        if (v < lo) return lo;
+        if (v > hi) return hi;
+        return v;
+    };
+
+    float x = clamp1(p[0]);
+    float y = clamp1(p[1]);
+    float z = clamp1(p[2]);
+
+    void* obj = lift_field<void*>(self, 0x04);
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+
+    using VFn = void (__thiscall*)(void*, float*);
+
+    float o[3] = {0.0f, 0.0f, 0.0f};
+    reinterpret_cast<VFn>(vtable[0x48 / sizeof(uintptr_t)])(obj, o);
+    x *= o[0];
+    y *= o[1];
+    z *= o[2];
+
+    float q[3] = {0.0f, 0.0f, 0.0f};
+    reinterpret_cast<VFn>(vtable[0x44 / sizeof(uintptr_t)])(obj, q);
+
+    lift_field<float>(self, 0x90) = x - q[0];
+    lift_field<float>(self, 0x94) = y - q[1];
+    lift_field<float>(self, 0x98) = z - q[2];
+}
+} // namespace lift_00630600
