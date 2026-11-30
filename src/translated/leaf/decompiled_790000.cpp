@@ -3487,3 +3487,26 @@ uint32_t fn_0079B4C0(void* self) {
     return 1;
 }
 } // namespace lift_0079B4C0
+
+// [0x007994A0]
+namespace lift_007994A0 {
+extern uint32_t __cdecl ext_007994D0(void* self);
+
+// @name DecoderContext::ResetAndInit
+// @class DecoderContext
+// @summary Calls InitDecoderContext on self, zeroes several fields, sets two fields to -1, and returns 0.
+// @field DecoderContext +0x10 uint32_t field_0x10
+// @field DecoderContext +0x14 uint32_t field_0x14
+// @field DecoderContext +0x164 uint32_t field_0x164
+// @field DecoderContext +0x16c uint32_t field_0x16c
+// @field DecoderContext +0x170 uint32_t field_0x170
+uint32_t __cdecl sub_007994A0(void* self) {
+    ext_007994D0(self);
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x170) = 0;
+    lift_field<uint32_t>(self, 0x164) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0x16c) = 0xFFFFFFFFu;
+    return 0;
+}
+} // namespace lift_007994A0
