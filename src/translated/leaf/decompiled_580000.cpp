@@ -5055,3 +5055,34 @@ void fn_00586D00(void* self) {
     }
 }
 } // namespace lift_00586D00
+
+// [0x0058AF80] sub_0058AF80 (110 bytes)
+namespace lift_0058AF80 {
+extern void __thiscall ext_0067E510(void* self, const void* p);
+
+// @name buildTransformMatrix
+// @summary Evaluates a rotation/orientation via vtable +0x18 and three translation/scalar channels via vtable +0x04 into a 4x4 matrix.
+void __thiscall fn_0058AF80(void* self, void* out) {
+    using VSlot18Fn = const void*(__thiscall*)(void* obj, const void* param);
+    using VSlot04Fn = float(__thiscall*)(void* obj, const void* param);
+
+    void* const obj_rot = lift_field<void*>(self, 0x128);
+    void* const vptr_rot = lift_field<void*>(obj_rot, 0x0);
+    const void* const param_rot = &lift_field<uint8_t>(self, 0x124);
+    const void* const rot_res = reinterpret_cast<VSlot18Fn>(lift_field<void*>(vptr_rot, 0x18))(obj_rot, param_rot);
+
+    ext_0067E510(out, rot_res);
+
+    const uint32_t offsets[3] = {0x110, 0x118, 0x120};
+    const uint32_t param_offsets[3] = {0x10c, 0x114, 0x11c};
+    const uint32_t out_offsets[3] = {0x30, 0x34, 0x38};
+
+    for (int i = 0; i < 3; ++i) {
+        void* const obj = lift_field<void*>(self, offsets[i]);
+        void* const vptr = lift_field<void*>(obj, 0x0);
+        const void* const param = &lift_field<uint8_t>(self, param_offsets[i]);
+        lift_field<float>(out, out_offsets[i]) =
+            reinterpret_cast<VSlot04Fn>(lift_field<void*>(vptr, 0x4))(obj, param);
+    }
+}
+} // namespace lift_0058AF80
