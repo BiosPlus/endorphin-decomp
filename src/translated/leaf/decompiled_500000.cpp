@@ -8012,3 +8012,77 @@ void fn_0050FE70(uint32_t first, uint32_t mid, uint32_t last, uint32_t arg4) {
     ext_0050FCD0(first + off4, mid, last - off4, arg4);
 }
 } // namespace lift_0050FE70
+
+// [0x0050ED40] sub_0050ED40 (172 bytes)
+namespace lift_0050ED40 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0();
+// Known callee 0x004A59A0: allocate_u32_array (Allocates an array of 4-byte elements, throwing std::bad_alloc on overflow.)
+extern void ext_004A59A0();
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C();
+// IAT slots: MSVCR80!_invalid_parameter_noinfo and MSVCR80!memmove_s
+extern int mem_00925134;
+extern int mem_009251EC;
+
+// @name Unknown::reserveDwordVector_0050ED40
+// @class Unknown
+// @summary Grows a 4-byte-element vector (begin/end/capacity-end) to hold count elements, reallocating and copying the existing contents; throws when count exceeds 0x3FFFFFFF.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0C uint32_t capacityEnd
+void fn_0050ED40(void* self, uint32_t count) {
+    if (count > 0x3FFFFFFFu) {
+        reinterpret_cast<void(__fastcall*)(void*)>(&ext_00405FB0)(self);
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t capacity = 0;
+    if (begin != 0) {
+        capacity = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x0C) - begin) >> 2);
+    }
+    if (capacity >= count) {
+        return;
+    }
+
+    uintptr_t newBuf = reinterpret_cast<uintptr_t>(
+        reinterpret_cast<void* (*)(uint32_t, uint32_t)>(&ext_004A59A0)(count, 0));
+
+    if (lift_field<uint32_t>(self, 0x04) > lift_field<uint32_t>(self, 0x08)) {
+        reinterpret_cast<void(*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
+    if (oldBegin > lift_field<uint32_t>(self, 0x08)) {
+        reinterpret_cast<void(*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    uint32_t oldEnd = lift_field<uint32_t>(self, 0x08);
+    int32_t size = static_cast<int32_t>(oldEnd - oldBegin) >> 2;
+
+    if (size != 0) {
+        uint32_t bytes = static_cast<uint32_t>(size) * 4u;
+        reinterpret_cast<int(*)(void*, size_t, const void*, size_t)>(
+            static_cast<uintptr_t>(mem_009251EC))(
+            reinterpret_cast<void*>(newBuf),
+            bytes,
+            reinterpret_cast<const void*>(static_cast<uintptr_t>(oldBegin)),
+            bytes);
+    }
+
+    uint32_t curBegin = lift_field<uint32_t>(self, 0x04);
+    int32_t curSize = 0;
+    if (curBegin != 0) {
+        curSize = static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - curBegin) >> 2;
+        reinterpret_cast<void(*)(uint32_t)>(&ext_006A5C5C)(curBegin);
+    }
+
+    uint32_t newEnd = static_cast<uint32_t>(newBuf + static_cast<uintptr_t>(curSize) * 4u);
+    uint32_t newCapEnd = static_cast<uint32_t>(newBuf + static_cast<uintptr_t>(count) * 4u);
+
+    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(newBuf);
+    lift_field<uint32_t>(self, 0x0C) = newCapEnd;
+    lift_field<uint32_t>(self, 0x08) = newEnd;
+}
+} // namespace lift_0050ED40
