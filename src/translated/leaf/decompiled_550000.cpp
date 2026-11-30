@@ -8509,3 +8509,29 @@ void* __thiscall fn_00558420(void* self, const void* target_name) {
     return vec_out;
 }
 } // namespace lift_00558420
+
+// [0x0055DBD0]
+namespace lift_0055DBD0 {
+// @name getStrippedVirtualCodeString
+// @summary Initializes outStr with an empty string, and if obj is non-null, strips its virtual-code prefix and assigns the resulting C-string to outStr.
+
+
+extern void* (__thiscall* const mem_00924FE4)(void* self, const char* s);
+extern void* (__thiscall* const mem_00924FD4)(void* self, const char* s);
+extern void* __thiscall ext_006BADC0(void* self, void* out);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+void* __stdcall fn_0055DBD0(void* outStr, void* obj)
+{
+    mem_00924FE4(outStr, reinterpret_cast<const char*>(0x00928B5D));
+    if (obj != nullptr) {
+        uint8_t tmp[0x50];
+        void* res = ext_006BADC0(obj, tmp);
+        int32_t cstr = ext_006E7460(res);
+        mem_00924FD4(outStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(cstr))));
+        ext_006B9D70(tmp);
+    }
+    return outStr;
+}
+} // namespace lift_0055DBD0
