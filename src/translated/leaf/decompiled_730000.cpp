@@ -1848,3 +1848,35 @@ extern uint8_t __thiscall fn_0073CB50(void* self, void* target) {
     return 1;
 }
 } // namespace lift_0073CB50
+
+// [0x00736E20]
+namespace lift_00736E20 {
+// @name Unknown::readStringList_00736E20
+// @class Unknown
+// @summary Reads a sequence of non-empty strings from the subobject at +0xAC+4 and appends them to the target object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_006C5940(void* self, const char* s);
+extern void __thiscall ext_00726840(void* self);
+
+extern bool __thiscall fn_00736E20(void* self, void* target) {
+    uint8_t* sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    if (!ext_00726770(sub, 0x00AAD8F4u)) {
+        return true;
+    }
+
+    const char* s = ext_00726A40(sub);
+    while (std::strlen(s) != 0) {
+        ext_006C5940(target, s);
+        sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        s = ext_00726A40(sub);
+    }
+
+    sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_00726840(sub);
+    return true;
+}
+} // namespace lift_00736E20
