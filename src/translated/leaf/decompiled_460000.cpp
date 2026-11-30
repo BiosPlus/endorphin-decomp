@@ -4487,3 +4487,50 @@ void* fn_004685F0(void* self, void* a1, unsigned char a2) {
     return self;
 }
 } // namespace lift_004685F0
+
+// [0x00469F80] sub_00469F80 (80 bytes)
+namespace lift_00469F80 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t index);
+
+// @name Unknown::resetSlotsAndClearFlag
+// @class Unknown
+// @summary Selects index 0 on the object at +0x18 (if set), releases the objects at +0x2c (vtable slot 1), +0x14 and +0x1c (vtable slot 0) with arg 1, nulls those slots and clears the byte flag at +0x10.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x2c void* field_0x2c
+
+using VoidThisU32Fn = void(__thiscall*)(void*, uint32_t);
+
+void fn_00469F80(void* self) {
+    void* child18 = lift_field<void*>(self, 0x18);
+    if (child18 != nullptr) {
+        ext_004667A0(child18, 0);
+    }
+
+    void* obj2c = lift_field<void*>(self, 0x2c);
+    if (obj2c != nullptr) {
+        void** vt = *reinterpret_cast<void***>(obj2c);
+        reinterpret_cast<VoidThisU32Fn>(vt[1])(obj2c, 1);
+    }
+    lift_field<void*>(self, 0x2c) = nullptr;
+
+    void* obj14 = lift_field<void*>(self, 0x14);
+    if (obj14 != nullptr) {
+        void** vt = *reinterpret_cast<void***>(obj14);
+        reinterpret_cast<VoidThisU32Fn>(vt[0])(obj14, 1);
+    }
+    lift_field<void*>(self, 0x14) = nullptr;
+
+    void* obj1c = lift_field<void*>(self, 0x1c);
+    if (obj1c != nullptr) {
+        void** vt = *reinterpret_cast<void***>(obj1c);
+        reinterpret_cast<VoidThisU32Fn>(vt[0])(obj1c, 1);
+    }
+    lift_field<void*>(self, 0x1c) = nullptr;
+
+    lift_field<uint8_t>(self, 0x10) = 0;
+}
+} // namespace lift_00469F80
