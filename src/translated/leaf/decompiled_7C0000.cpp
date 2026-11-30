@@ -4219,3 +4219,69 @@ extern uint32_t fn_007C8C10(void* selfA, void* selfB) {
     return static_cast<uint32_t>(result);
 }
 } // namespace lift_007C8C10
+
+// [0x007C8890] sub_007C8890 (199 bytes)
+namespace lift_007C8890 {
+// Callee 0x007DC8F0: ReportMcdError (Formats "Mcd function %s (in file %s at line %d): %s%s" into a 512-byte local buffer)
+extern void ext_007DC8F0(int32_t arg1, const char* arg2, const char* arg3, int32_t arg4,
+                         uint8_t* arg5, int32_t arg6, void* arg7);
+// Callee 0x007D58E0: error reporter (level, owner, format, message); cdecl, 4 args.
+extern void ext_007D58E0(int32_t level, uint32_t owner, const char* fmt, const char* msg);
+
+extern const char mem_00AB29F8[];
+extern const char mem_0099D320[];
+extern const char mem_0099D308[];
+extern const char mem_0099D2E8[];
+extern const char mem_0099D2C4[];
+extern const char mem_0099D29C[];
+
+// @name McdTable_InsertEntry
+// @class McdTable
+// @summary Validates index against the table's capacity (reporting an error when out of range), then
+//          fills the 0x28-byte entry at base+index*0x28 with the eight supplied values and marks it used,
+//          incrementing the table count. If the entry is already in use, reports a duplicate error instead.
+// @field McdTable +0x00 int32_t field_0x00
+// @field McdTable +0x04 int32_t field_0x04
+// @field McdTable +0x20 uint8_t* field_0x20
+// @field McdTable +0xB0 uint32_t field_0xB0
+// @field McdEntry +0x00 uint32_t field_0x00
+// @field McdEntry +0x04 uint32_t field_0x04
+// @field McdEntry +0x08 uint32_t field_0x08
+// @field McdEntry +0x0C uint32_t field_0x0C
+// @field McdEntry +0x10 uint32_t field_0x10
+// @field McdEntry +0x18 uint32_t field_0x18
+// @field McdEntry +0x20 uint32_t field_0x20
+// @field McdEntry +0x24 uint32_t field_0x24
+void fn_007C8890(void* self, int16_t index, uint32_t arg3, uint32_t arg4, uint32_t arg5,
+                 uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9) {
+    const int32_t idx = index;
+
+    if (lift_field<int32_t>(self, 0x00) <= idx) {
+        ext_007DC8F0(static_cast<int32_t>(reinterpret_cast<intptr_t>(mem_00AB29F8)),
+                     reinterpret_cast<const char*>(static_cast<intptr_t>(0x15)),
+                     mem_0099D2E8,
+                     static_cast<int32_t>(reinterpret_cast<intptr_t>(mem_0099D308)),
+                     reinterpret_cast<uint8_t*>(const_cast<char*>(mem_0099D320)),
+                     0x1B5,
+                     reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xB0))));
+    }
+
+    uint8_t* base = lift_field<uint8_t*>(self, 0x20);
+    uint8_t* entry = base + static_cast<ptrdiff_t>(idx) * 0x28;
+
+    if (lift_field<uint32_t>(entry, 0x24) != 0) {
+        ext_007D58E0(3, lift_field<uint32_t>(self, 0xB0), mem_0099D29C, mem_0099D2C4);
+        return;
+    }
+
+    lift_field<uint32_t>(entry, 0x24) = 1;
+    lift_field<uint32_t>(entry, 0x00) = arg4;
+    lift_field<uint32_t>(entry, 0x04) = arg5;
+    lift_field<uint32_t>(entry, 0x08) = arg6;
+    lift_field<uint32_t>(entry, 0x0C) = arg7;
+    lift_field<uint32_t>(entry, 0x10) = arg8;
+    lift_field<uint32_t>(entry, 0x18) = arg9;
+    lift_field<uint32_t>(entry, 0x20) = arg3;
+    lift_field<int32_t>(self, 0x04) += 1;
+}
+} // namespace lift_007C8890
