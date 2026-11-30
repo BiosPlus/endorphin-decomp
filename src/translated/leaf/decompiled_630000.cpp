@@ -3435,3 +3435,33 @@ void fn_0063BB10(void* self, const char* a1) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(static_cast<void*>(tmp));
 }
 } // namespace lift_0063BB10
+
+// [0x00630190] sub_00630190 (68 bytes)
+namespace lift_00630190 {
+// Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.)
+extern void* ext_006798D0();
+// Known callee 0x00630100: sub_00630100 (Auto-lifted identical-shape clone of 0x004C4070 (LiteralKeyedLookup).)
+extern uint32_t* __thiscall ext_00630100(uint8_t* self, uint32_t* out, uint32_t arg2);
+// Known callee 0x0062F660: Unknown::InsertCStringIntoSortedVectorThrowing_0062F660 (Builds a std::string from the C string argument and inserts it into the sorted vector at self->field_0x00 with throw-on-duplicate; the static object at 0x00B5236C is lazily initialized on first use.)
+extern void ext_0062F660(void* self, const char* name);
+// Known callee 0x0062F710: sub_0062F710 (Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).)
+extern void ext_0062F710(void* self, const char* msg);
+// Known callee 0x0062F790: sub_0062F790 (Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).)
+extern void ext_0062F790(void* self, const char* msg);
+extern uint32_t mem_00A9EDD8;
+
+// @name Unknown::RegisterBuiltinNames_00630190
+// @summary Initializes the global container, runs the helper on a 4-byte stack slot, then inserts three fixed C strings into the sorted vector.
+void fn_00630190() {
+    // The original pushes the caller's ecx as a 4-byte stack slot; the helpers write through it.
+    uint32_t slot = 0;
+    uint32_t val = mem_00A9EDD8;
+
+    void* container = ext_006798D0();
+    ext_00630100(static_cast<uint8_t*>(container), &slot, val);
+
+    ext_0062F660(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00979ABCu)));
+    ext_0062F710(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00979AB0u)));
+    ext_0062F790(&slot, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00979AA4u)));
+}
+} // namespace lift_00630190
