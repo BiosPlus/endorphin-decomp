@@ -4740,3 +4740,73 @@ void fn_006B5200(void* self, void* arg) {
     ext_006A60D0(ctl2);
 }
 } // namespace lift_006B5200
+
+// [0x006B63B0] sub_006B63B0 (194 bytes)
+namespace lift_006B63B0 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8();
+// Known callee 0x006A6184: thunk_MFC80_ord_1554 (IAT jump thunk forwarding to MFC80!ord_1554.)
+extern void ext_006A6184();
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void ext_006A5E00();
+// Import slot for USER32!SendMessageA (stdcall call through [0x00925694]).
+extern uint32_t mem_00925694;
+
+typedef uint32_t (__stdcall *SendMessageAFn)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+typedef int (*IntNoArgFn)();
+typedef void (__thiscall *ThisCall4Fn)(void* self, uint32_t a0, void* a1, void* a2, uint32_t a3);
+typedef void (__stdcall *StdCall1Fn)(uint32_t a0);
+
+// @name Unknown::initWindowAndPostSetup
+// @class Unknown
+// @summary Calls an MFC80 init thunk (returns -1 early on failure), creates/initializes a child window via vtable slot 0x13c, then sends two SendMessageA calls and forwards the last result to an MFC80 thunk.
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x74 uint32_t hwnd
+// @field Unknown +0xa8 uint8_t field_0xa8
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x124 uint32_t field_0x124
+int __thiscall fn_006B63B0(void* self, uint32_t /*stackArg*/) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    int status = reinterpret_cast<IntNoArgFn>(&ext_006A5EA8)();
+    if (status == -1) {
+        return -1;
+    }
+
+    // 16-byte local scratch buffer (zeroed before each call).
+    uint32_t buf[4] = {0, 0, 0, 0};
+
+    uint8_t* embedded = base + 0xa8;
+    reinterpret_cast<ThisCall4Fn>(&ext_006A6184)(embedded, 0x50000000u, buf, base, 1u);
+
+    // Second call: vtable slot 0x13c of the object embedded at +0x54.
+    uint8_t* obj = base + 0x54;
+    uint8_t* vtbl = *reinterpret_cast<uint8_t**>(obj);
+    void* slotFn = *reinterpret_cast<void**>(vtbl + 0x13c);
+    buf[0] = buf[1] = buf[2] = buf[3] = 0;
+    reinterpret_cast<ThisCall4Fn>(slotFn)(obj, 0x50000022u, buf, base, 2u);
+
+    SendMessageAFn send = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+
+    // First SendMessageA: (field_0xc8, WM_SETFONT-style 0x30, optional field_0x124, 1).
+    uint32_t wParamA = 0;
+    if (base + 0x120 != nullptr) {
+        wParamA = *reinterpret_cast<uint32_t*>(base + 0x124);
+    }
+    send(*reinterpret_cast<uint32_t*>(base + 0xc8), 0x30u, wParamA, 1u);
+
+    // Value from embedded+0x20 (== field_0xc8), or 0 if the embedded pointer is null.
+    uint32_t wParamB = 0;
+    if (embedded != nullptr) {
+        wParamB = *reinterpret_cast<uint32_t*>(embedded + 0x20);
+    }
+
+    // Second SendMessageA: (hwnd, 0x469, wParamB, 0).
+    uint32_t hwnd = *reinterpret_cast<uint32_t*>(base + 0x74);
+    uint32_t result = send(hwnd, 0x469u, wParamB, 0u);
+
+    reinterpret_cast<StdCall1Fn>(&ext_006A5E00)(result);
+    return 0;
+}
+} // namespace lift_006B63B0
