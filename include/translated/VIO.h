@@ -11,9 +11,13 @@
 namespace lifted_layout {
 struct VIO_Fields {
     // +0xAC  std::string              <currentName>  (evidence: 0x0057B680)
+    // +0x16C int32_t                  field_0x16c  (evidence: 0x0057A040)
+    // +0x170 int32_t                  field_0x170  (evidence: 0x0057A040)
     // +0x27C field_0x27c              sub_object  (evidence: 0x0057A4B0)
+    // +0x414 void*                    field_0x414  (evidence: 0x0057A040)
     // +0x418 int32_t                  <initialized>  (evidence: 0x0057B680)
-    // +0x420 void*                    <subObjectA>  (evidence: 0x0057B680)
+    // +0x420 void*                    <subObjectA>  (evidence: 0x0057B680) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x0057A040) // CONFLICT: multiple definitions at +0x420
     // +0x424 void*                    <progressObject>  (evidence: 0x0057B680)
     // +0x48C void*                    <cursorStorage>  (evidence: 0x0057B680) // CONFLICT: multiple definitions at +0x48C
     // +0x48C field_0x48c              vector_base  (evidence: 0x0057A4B0) // CONFLICT: multiple definitions at +0x48C
