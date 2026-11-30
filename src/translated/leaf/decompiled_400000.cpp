@@ -4156,3 +4156,53 @@ void fn_004012F0(void* self) {
     ext_006A5E06(self);
 }
 } // namespace lift_004012F0
+
+// [0x00401860]
+namespace lift_00401860 {
+extern uint32_t mem_009241D4;
+extern uint32_t mem_009241D8;
+extern uint32_t mem_009241DC;
+
+// @name DynamicLibrary::load
+// @class DynamicLibrary
+// @summary LoadLibraryA a DLL, resolve six exports; free and clear on any failure
+// @field DynamicLibrary +0x00 uint32 proc0
+// @field DynamicLibrary +0x04 uint32 proc1
+// @field DynamicLibrary +0x08 uint32 proc2
+// @field DynamicLibrary +0x0C uint32 proc3
+// @field DynamicLibrary +0x10 uint32 proc4
+// @field DynamicLibrary +0x14 uint32 proc5
+// @field DynamicLibrary +0x18 uint8 loaded
+// @field DynamicLibrary +0x1C uint32 hModule
+void* sub_00401860(void* thisp) {
+    typedef uint32_t (__stdcall *LoadLibraryA_t)(const char*);
+    typedef uint32_t (__stdcall *GetProcAddress_t)(uint32_t, const char*);
+    typedef int (__stdcall *FreeLibrary_t)(uint32_t);
+
+    uint32_t* f = (uint32_t*)thisp;
+    LoadLibraryA_t pLoad = (LoadLibraryA_t)(uintptr_t)mem_009241D4;
+    GetProcAddress_t pGet = (GetProcAddress_t)(uintptr_t)mem_009241D8;
+    FreeLibrary_t pFree = (FreeLibrary_t)(uintptr_t)mem_009241DC;
+
+    uint32_t h = pLoad((const char*)(uintptr_t)0x928e38);
+    f[7] = h;
+    if (h != 0) {
+        f[0] = pGet(h, (const char*)(uintptr_t)0x928e2c);
+        f[1] = pGet(f[7], (const char*)(uintptr_t)0x928e20);
+        f[2] = pGet(f[7], (const char*)(uintptr_t)0x928e14);
+        f[3] = pGet(f[7], (const char*)(uintptr_t)0x928e08);
+        f[4] = pGet(f[7], (const char*)(uintptr_t)0x928dfc);
+        f[5] = pGet(f[7], (const char*)(uintptr_t)0x928df0);
+        if (f[0] == 0 || f[1] == 0 || f[2] == 0 || f[3] == 0 || f[4] == 0 || f[5] == 0) {
+            pFree(f[7]);
+            f[7] = 0;
+        }
+    }
+    ((uint8_t*)thisp)[0x18] = 1;
+    if (f[7] == 0) {
+        f[0] = 0; f[1] = 0; f[2] = 0; f[3] = 0; f[4] = 0; f[5] = 0;
+        ((uint8_t*)thisp)[0x18] = 0;
+    }
+    return thisp;
+}
+} // namespace lift_00401860
