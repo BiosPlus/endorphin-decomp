@@ -2080,3 +2080,69 @@ void fn_00866E50(void* self) {
     }
 }
 } // namespace lift_00866E50
+
+// [0x00861DF0] sub_00861DF0 (209 bytes)
+namespace lift_00861DF0 {
+// Data tables referenced by the original asm (not code, so no ext_ stubs).
+// mem_00861F60: byte index table, indexed by (arg + 0x0D), valid range 0x00..0xAC.
+// mem_00861EC4: jump table of dword code addresses, indexed by the byte value.
+extern const uint8_t  mem_00861F60[0xAD];
+extern const uint32_t mem_00861EC4[256];
+
+// @name lookupCode_00861DF0
+// @summary Maps (arg + 0x0D) through a byte index table and a dword jump table to a 16-bit code; returns the low word of arg when out of range or when the case leaves AX unchanged.
+uint16_t fn_00861DF0(uint32_t arg) {
+    const uint16_t orig = static_cast<uint16_t>(arg);
+
+    // lea ecx, [eax+0xd]; cmp ecx, 0xac; ja -> ret with AX unchanged
+    const uint32_t idx = arg + 0x0Du;
+    if (idx > 0xACu) {
+        return orig;
+    }
+
+    // xor edx, edx; mov dl, byte ptr [ecx+0x861f60]; jmp dword ptr [4*edx+0x861ec4]
+    const uint32_t k = mem_00861F60[idx];
+    const uint32_t target = mem_00861EC4[k];
+
+    // Each case block in the original is "mov ax, imm16; ret" (or a bare "ret").
+    switch (target) {
+        case 0x00861E12u: return orig;     // ret (AX unchanged)
+        case 0x00861E13u: return 0x000Bu;
+        case 0x00861E18u: return 0x000Au;
+        case 0x00861E1Du: return 0x002Eu;
+        case 0x00861E22u: return 0x0007u;
+        case 0x00861E27u: return 0x0018u;
+        case 0x00861E2Cu: return 0x0000u;  // xor ax, ax
+        case 0x00861E30u: return 0x0008u;
+        case 0x00861E35u: return 0x0007u;
+        case 0x00861E3Au: return 0x0040u;
+        case 0x00861E3Fu: return 0x0008u;
+        case 0x00861E44u: return 0x0007u;
+        case 0x00861E49u: return 0x0001u;
+        case 0x00861E4Eu: return 0x0008u;
+        case 0x00861E53u: return 0x0007u;
+        case 0x00861E58u: return 0x0041u;
+        case 0x00861E5Du: return 0x003Fu;
+        case 0x00861E62u: return 0x002Bu;
+        case 0x00861E67u: return 0x0042u;
+        case 0x00861E6Cu: return 0x0008u;
+        case 0x00861E71u: return 0x003Cu;
+        case 0x00861E76u: return 0x0007u;
+        case 0x00861E7Bu: return 0x001Bu;
+        case 0x00861E80u: return 0x0043u;
+        case 0x00861E85u: return 0x002Du;
+        case 0x00861E8Au: return 0x0007u;
+        case 0x00861E8Fu: return 0x0004u;
+        case 0x00861E94u: return 0x0041u;
+        case 0x00861E99u: return 0x0007u;
+        case 0x00861E9Eu: return 0x0041u;
+        case 0x00861EA3u: return 0x0042u;
+        case 0x00861EA8u: return 0x000Bu;
+        case 0x00861EADu: return 0x0007u;
+        case 0x00861EB2u: return 0x0018u;
+        case 0x00861EB7u: return 0x0044u;
+        case 0x00861EBCu: return 0x0045u;
+        default:          return orig;     // target not a known block; no value written
+    }
+}
+} // namespace lift_00861DF0
