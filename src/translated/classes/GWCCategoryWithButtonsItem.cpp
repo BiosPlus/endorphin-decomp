@@ -420,3 +420,138 @@ void fn_006B3750(void* self, void* dc, const int32_t* rect_ptr) {
     ext_006A5FF2(brush);
 }
 } // namespace lift_006B3750
+
+// [0x006B3380]
+namespace lift_006B3380 {
+extern int32_t ext_00626440(void* self);
+extern uint8_t ext_006A7C50(void* self);
+extern uint8_t ext_006A7C60(void* self);
+extern uint32_t ext_006A7BA0(void* self);
+extern void ext_006B1510(uint32_t rgb, double* h, double* s, double* l);
+extern uint32_t ext_006A7D30(void* self);
+extern int32_t ext_006B13F0(double h, double s, double l);
+extern void ext_006A6172(void* dc, const int32_t* rect, uint32_t color);
+extern uintptr_t ext_006A7C00(void* self);
+extern void* ext_006A5E00(void* hwnd);
+extern uint32_t ext_006A7D10(void* self);
+extern int32_t ext_006A7C40(void* self);
+extern uint8_t ext_006A7BE0(void* self);
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
+extern void* ext_006A610C(void* dc, void* gdi_obj);
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
+extern void ext_006A5FF2(void* gdi_obj);
+extern int32_t ext_006AF310(void* self, int32_t a, int32_t b, int32_t c, int32_t d);
+extern void* ext_006A7BF0(void* self);
+extern void ext_006A5FFE(void* cfont, void* hfont);
+
+extern double mem_00993828;
+extern void* (*mem_00925654)(void);
+extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd);
+extern uint8_t (*mem_00924FC8)(const void* str, const char* cstr);
+extern int32_t (*mem_00924094)(void* hgdiobj, int32_t cb_buffer, void* lpv_object);
+extern void* (*mem_009240D4)(const void* lplf);
+
+// @name GWCCategoryWithButtonsItem::vfunc_7
+// @class GWCCategoryWithButtonsItem
+// @summary Draws a category-with-buttons item row including blended background, selection, divider line, bold label, and value.
+// @field GWCCategoryWithButtonsItem +0x14 void* field_0x14
+// @field GWCCategoryWithButtonsItem +0x6C std::string field_0x6c
+void fn_006B3380(void* self, void* dc, int32_t rect_left, int32_t rect_top, int32_t rect_right, int32_t rect_bottom) {
+    int32_t local_rect[4] = {rect_left, rect_top, rect_right, rect_bottom};
+    void* ctrl = lift_field<void*>(self, 0x14);
+    local_rect[0] += ext_00626440(ctrl) + 1;
+
+    if (ext_006A7C50(lift_field<void*>(self, 0x14)) != 0 &&
+        ext_006A7C60(lift_field<void*>(self, 0x14)) != 0) {
+        double h1, s1, l1;
+        ext_006B1510(ext_006A7BA0(lift_field<void*>(self, 0x14)), &h1, &s1, &l1);
+        double h2, s2, l2;
+        ext_006B1510(ext_006A7D30(lift_field<void*>(self, 0x14)), &h2, &s2, &l2);
+        double avg_l = (l2 + l1) * mem_00993828;
+        int32_t blended = ext_006B13F0(h1, s1, avg_l);
+        ext_006A6172(dc, local_rect, static_cast<uint32_t>(blended));
+    }
+
+    if (ext_006A7C00(lift_field<void*>(self, 0x14)) == reinterpret_cast<uintptr_t>(self)) {
+        void* focus_hwnd = mem_00925654();
+        void* focus_wnd = ext_006A5E00(focus_hwnd);
+        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        uint32_t sel_color;
+        if (focus_wnd == cur_ctrl ||
+            mem_009256BC(lift_field<void*>(cur_ctrl, 0x20),
+                         focus_wnd ? lift_field<void*>(focus_wnd, 0x20) : nullptr) != 0) {
+            sel_color = ext_006A7D10(lift_field<void*>(self, 0x14));
+        } else {
+            sel_color = ext_006A7BA0(lift_field<void*>(self, 0x14));
+        }
+        int32_t sel_rect[4] = {local_rect[0], local_rect[1], local_rect[2], local_rect[3]};
+        if (ext_006A7C50(lift_field<void*>(self, 0x14)) == 0) {
+            sel_rect[2] = sel_rect[0] + ext_006A7C40(lift_field<void*>(self, 0x14));
+        }
+        ext_006A6172(dc, sel_rect, sel_color);
+    }
+
+    if (mem_00924FC8(reinterpret_cast<const char*>(self) + 0x6c, "") != 0 ||
+        (ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0 &&
+         ext_006A7C50(lift_field<void*>(self, 0x14)) == 0)) {
+        int32_t pad = ext_00626440(lift_field<void*>(self, 0x14));
+        int32_t width = ext_006A7C40(lift_field<void*>(self, 0x14));
+        local_rect[2] = pad + width + 1;
+    }
+
+    if (ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0 &&
+        ext_006A7C50(lift_field<void*>(self, 0x14)) == 0) {
+        uint32_t pen_color = ext_006A7BA0(lift_field<void*>(self, 0x14));
+        uint8_t pen[16] = {};
+        ext_006A6148(pen, 0, 1, pen_color);
+        void* old_pen = ext_006A610C(dc, pen);
+        uint8_t pt[8] = {};
+        ext_006A6106(dc, pt, local_rect[2], local_rect[1]);
+        ext_006A6100(dc, local_rect[2], local_rect[3]);
+        ext_006A610C(dc, old_pen);
+        ext_006A5FF2(pen);
+    }
+
+    local_rect[0] += ext_006AF310(self, rect_left, rect_top, rect_right, rect_bottom);
+
+    void* font_obj = ext_006A7BF0(lift_field<void*>(self, 0x14));
+    auto dc_select_font = reinterpret_cast<void* (*)(void*, void*)>(
+        lift_field<void**>(dc, 0x0)[0x30 / 4]);
+    void* old_font = dc_select_font(dc, font_obj);
+
+    void* hfont = lift_field<void*>(ext_006A7BF0(lift_field<void*>(self, 0x14)), 0x4);
+    uint8_t logfont[0x3c] = {};
+    mem_00924094(hfont, 0x3c, logfont);
+    *reinterpret_cast<int32_t*>(logfont + 0x10) = 0x2bc;
+    uint8_t bold_font[16] = {};
+    ext_006A5FFE(bold_font, mem_009240D4(logfont));
+
+    local_rect[2] -= 1;
+    auto vfunc_13 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
+        lift_field<void**>(self, 0x0)[0x34 / 4]);
+    vfunc_13(self, dc, local_rect);
+
+    if (mem_00924FC8(reinterpret_cast<const char*>(self) + 0x6c, "") != 0 &&
+        ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0) {
+        int32_t val_rect[4] = {rect_left, rect_top, rect_right, rect_bottom};
+        int32_t pad = ext_00626440(lift_field<void*>(self, 0x14));
+        int32_t width = ext_006A7C40(lift_field<void*>(self, 0x14));
+        val_rect[0] = val_rect[0] + width + pad + 1;
+        auto vfunc_15 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
+            lift_field<void**>(self, 0x0)[0x3c / 4]);
+        vfunc_15(self, dc, val_rect);
+    }
+
+    auto dc_restore_font = reinterpret_cast<void* (*)(void*, void*)>(
+        lift_field<void**>(dc, 0x0)[0x30 / 4]);
+    dc_restore_font(dc, old_font);
+
+    int32_t orig_rect[4] = {rect_left, rect_top, rect_right, rect_bottom};
+    auto vfunc_14 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
+        lift_field<void**>(self, 0x0)[0x38 / 4]);
+    vfunc_14(self, dc, orig_rect);
+
+    ext_006A5FF2(bold_font);
+}
+} // namespace lift_006B3380

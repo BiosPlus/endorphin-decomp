@@ -12,8 +12,9 @@ namespace lifted_layout {
 struct GWCCategoryWithButtonsItem_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00402060, 0x004C4DC0, 0x004CA300, 0x00646220, 0x006B0480) // CONFLICT: multiple definitions at +0x0
-    // +0x14  void*                    field_0x14  (evidence: 0x006B08E0, 0x006B0B60, 0x006B3750, 0x006B3980)
+    // +0x14  void*                    field_0x14  (evidence: 0x006B08E0, 0x006B0B60, 0x006B3380, 0x006B3750, 0x006B3980)
     // +0x58  int32_t                  field_0x58  (evidence: 0x006B3750)
+    // +0x6C  std::string              field_0x6c  (evidence: 0x006B3380)
     // +0x88  uint8_t                  field_0x88  (evidence: 0x006B08E0, 0x006B0AB0, 0x006B0B60)
     // +0x8C  uint32_t                 field_0x8c  (evidence: 0x006B08E0)
     // +0x90  uint8_t                  field_0x90  (evidence: 0x006B08E0, 0x006B0AB0, 0x006B0B60)
