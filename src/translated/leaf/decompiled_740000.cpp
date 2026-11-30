@@ -1149,3 +1149,41 @@ extern void sub_0074B0B0(void* self)
     ext_00784640(self);
 }
 } // namespace lift_0074B0B0
+
+// [0x0074B170]
+namespace lift_0074B170 {
+extern void* ext_006A5C62(uint32_t size);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+int ext_00784650(void* self, uint32_t value, uint32_t unused);
+extern uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+
+// @name SortedFlagTable::AddEntry
+// @class SortedFlagTable
+// @summary Finds or creates a bucket for a key, appends the flag pointer to it, and updates flag bytes and counter.
+// @field SortedFlagTable +0x14 uint8_t flag14
+// @field SortedFlagTable +0x15 uint8_t flag15
+// @field SortedFlagTable +0x16 uint8_t flag16
+// @field SortedFlagTable +0x17 uint8_t flag17
+// @field SortedFlagTable +0x18 int32_t counter
+void __thiscall fn_0074B170(void* self, uint8_t* flags, uint32_t key)
+{
+    uint8_t* base = (uint8_t*)self;
+    uint8_t* bucket = (uint8_t*)(uintptr_t)ext_007846D0(self, key, nullptr);
+    if (bucket == nullptr) {
+        bucket = (uint8_t*)ext_006A5C62(0x18);
+        if (bucket != nullptr) {
+            ext_006D2130(bucket, 0x10, 4);
+            *(uint32_t*)(bucket + 0x14) = (uint32_t)(uintptr_t)(bucket + 0x10);
+        }
+        ext_00784650(self, key, (uint32_t)(uintptr_t)bucket);
+    }
+    uint32_t elem = (uint32_t)(uintptr_t)flags;
+    ext_006D2170(bucket, *(int32_t*)bucket, &elem);
+    if (flags[0] == 0) base[0x14] = 0;
+    if (flags[1] == 0) base[0x15] = 0;
+    if (flags[2] != 0) base[0x17] = 1;
+    else base[0x16] = 0;
+    *(int32_t*)(base + 0x18) += 1;
+}
+} // namespace lift_0074B170
