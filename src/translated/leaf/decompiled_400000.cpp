@@ -4206,3 +4206,57 @@ void* sub_00401860(void* thisp) {
     return thisp;
 }
 } // namespace lift_00401860
+
+// [0x00409730] sub_00409730 (211 bytes)
+namespace lift_00409730 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// sub_004225E0 (89B): constructor-style helper; takes the new allocation in ecx and returns it in eax.
+extern void* ext_004225E0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates the 0x90-byte object, cdecl, returns pointer).
+extern void* ext_006A5C62(uint32_t size);
+
+// @name Unknown::createAndRegisterObject
+// @class Unknown
+// @summary Allocates a 0x90-byte object, initialises it with a vtable call and sentinel fields, then pushes it into the vector at +0x12c.
+// @field Unknown +0x12C void* field_0x12C
+void fn_00409730(void* self) {
+    // push 0x90 ; call ord_762 (allocation) ; add esp,4
+    void* allocated = ext_006A5C62(0x90);
+
+    // If allocation succeeded, construct it; otherwise the object pointer is null.
+    void* obj = nullptr;
+    if (allocated != nullptr) {
+        obj = ext_004225E0(allocated);
+    }
+
+    // Stack-local call block passed to the vtable method (zeroed, with -1 sentinel).
+    uint32_t block[0x10] = {};
+    block[9] = 0xFFFFFFFFu;
+
+    // vtable slot at +0x13C of the object's vtable.
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using VirtualInit = void (*)(void*, uint32_t, uint32_t, void*, void*, uint32_t);
+    auto init = reinterpret_cast<VirtualInit>(
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x13C));
+    init(obj, 0x928B5Du, 0x5000008Bu, block, self, 0x89u);
+
+    // Fields set on the new object.
+    lift_field<DWORD>(obj, 0x54) = 0x2EBu;
+    lift_field<DWORD>(obj, 0x58) = 0x2EBu;
+    lift_field<DWORD>(obj, 0x64) = 0x2EBu;
+    lift_field<DWORD>(obj, 0x5C) = 0x2EBu;
+    lift_field<DWORD>(obj, 0x60) = 0x2EBu;
+    lift_field<BYTE>(obj, 0x6C) = 1;
+    lift_field<DWORD>(obj, 0x70) = 0x2EAu;
+    lift_field<DWORD>(obj, 0x74) = 0x2EAu;
+    lift_field<DWORD>(obj, 0x78) = 0x2EAu;
+    lift_field<DWORD>(obj, 0x7C) = 0x2EAu;
+    lift_field<DWORD>(obj, 0x80) = 0x2EAu;
+
+    // Push the object into the vector at this+0x12C.
+    void* value = obj;
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x12C,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
+}
+} // namespace lift_00409730
