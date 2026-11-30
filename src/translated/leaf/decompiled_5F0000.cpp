@@ -5042,3 +5042,49 @@ void fn_005FBA40(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005FBA40
+
+// [0x005F59B0] sub_005F59B0 (205 bytes)
+namespace lift_005F59B0 {
+// Known callee 0x0067DE10: sub_0067DE10 (Auto-lifted identical-shape clone of 0x0067DDB0 (Matrix::setFromIdentity3x3).)
+extern void __thiscall ext_0067DE10(void* self);
+// Known callee 0x006A7250 (IAT thunk to MSVCR80!_CIsqrt) is replaced by std::sqrt.
+extern double mem_00A91848;   // .data double 9.999999999999999e-06
+extern uint32_t mem_00B40640; // argument passed to the virtual factory call
+
+// Virtual slot 3 of the embedded child object at +0x04: returns a pointer to a new 4x4 float block.
+using ChildFactoryFn = void*(__thiscall*)(void* self, uint32_t arg);
+
+// @name Unknown::makeFromDirectionOrIdentity
+// @class Unknown
+// @summary If |v| > 1e-5, writes v into a child-created block and identity-initializes a second child block; otherwise writes a 4x4 identity into one child block.
+// @field Unknown +0x04 void** child_vtbl
+void __thiscall fn_005F59B0(void* self, const float* v) {
+    const double x = v[0];
+    const double y = v[1];
+    const double z = v[2];
+    const float len = static_cast<float>(std::sqrt(x * x + y * y + z * z));
+    const float eps = static_cast<float>(mem_00A91848);
+
+    // Embedded child object at +0x04; its first dword is the vtable.
+    void** child_vtbl = lift_field<void**>(self, 4);
+    void* child = static_cast<uint8_t*>(self) + 4;
+    auto factory = reinterpret_cast<ChildFactoryFn>(child_vtbl[3]);
+
+    if (len <= eps) {
+        // Near-zero vector: new block becomes a 4x4 identity.
+        void* out = factory(child, mem_00B40640);
+        for (int i = 0; i < 16; ++i) {
+            lift_field<float>(out, i * 4) = (i % 5 == 0) ? 1.0f : 0.0f;
+        }
+        return;
+    }
+
+    void* out = factory(child, mem_00B40640);
+    lift_field<float>(out, 0x00) = v[0];
+    lift_field<float>(out, 0x04) = v[1];
+    lift_field<float>(out, 0x08) = v[2];
+
+    void* tmp = factory(child, mem_00B40640);
+    ext_0067DE10(tmp);
+}
+} // namespace lift_005F59B0
