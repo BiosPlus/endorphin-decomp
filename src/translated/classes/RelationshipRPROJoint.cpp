@@ -95,3 +95,42 @@ void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
     ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(f4_val)), idx);
 }
 } // namespace lift_00659770
+
+// [0x006596B0]
+namespace lift_006596B0 {
+// @name RelationshipRPROJoint::vfunc_8
+// @class RelationshipRPROJoint
+// @summary Computes an Euler angle component for the joint's transform by querying its 4x4 matrix, extracting its 3x3 rotation, and converting to Euler angles.
+
+
+void __thiscall ext_0067DAD0(void* self, float* outMat3);
+bool __thiscall ext_00694D80(void* self, float* outAngles);
+
+float __thiscall fn_006596B0(void* self, uint32_t index) {
+    float mat1[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0xBC / 4]);
+    vfunc(self, mat1);
+
+    if (index >= 3) {
+        return 0.0f;
+    }
+
+    float angles[3] = {0.0f, 0.0f, 0.0f};
+    float mat2[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+
+    ext_0067DAD0(mat1, mat2);
+    ext_00694D80(mat2, angles);
+    return angles[index];
+}
+} // namespace lift_006596B0
