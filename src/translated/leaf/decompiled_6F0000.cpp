@@ -5647,3 +5647,92 @@ extern bool __cdecl fn_006FBDB0(void* chainA, void* chainB, void* ownerA, void* 
     return true;
 }
 } // namespace lift_006FBDB0
+
+// [0x006FA5E0]
+namespace lift_006FA5E0 {
+// @name copyFilteredEntries
+// @summary Copies filtered entries from two sections of a 12-byte entry array into a destination object
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+
+
+    BOOL __thiscall ext_006FA990(void* self, DWORD arg, DWORD unused);
+    void __thiscall ext_006FA790(void* self, int32_t index, void* a2, uint32_t a3);
+    bool __thiscall ext_006FA9C0(void* self, DWORD arg);
+    extern void* (__cdecl *mem_00925290)(void*, size_t);
+    extern void* (__cdecl *mem_0092528C)(void*, const void*, size_t);
+
+struct Entry12 {
+    uint32_t tag;
+    void* ptr;
+    uint32_t data;
+};
+
+static inline void* resolveEntryObj(const Entry12* entry) {
+    if (entry->ptr != nullptr && *reinterpret_cast<const uint32_t*>(entry->ptr) == entry->tag) {
+        return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(entry->ptr) + 4);
+    }
+    return nullptr;
+}
+
+void __thiscall fn_006FA5E0(void* self, void* dst) {
+    int32_t count1 = lift_field<int32_t>(self, 0x14);
+    for (int32_t i = 0; i < count1; ++i) {
+        Entry12* entries = lift_field<Entry12*>(self, 0x10);
+        void* obj = resolveEntryObj(&entries[i]);
+        if (ext_006FA990(dst, static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj)), 0)) {
+            entries = lift_field<Entry12*>(self, 0x10);
+            Entry12* e = &entries[i];
+            void* resolved = resolveEntryObj(e);
+            int32_t dst_count1 = lift_field<int32_t>(dst, 0x14);
+            ext_006FA790(reinterpret_cast<uint8_t*>(dst) + 0x10, dst_count1, resolved, e->data);
+        }
+        count1 = lift_field<int32_t>(self, 0x14);
+    }
+
+    int32_t count2 = lift_field<int32_t>(self, 0x18);
+    for (int32_t i = 0; i < count2; ++i) {
+        int32_t idx = lift_field<int32_t>(self, 0x14) + i;
+        Entry12* entries = lift_field<Entry12*>(self, 0x10);
+        void* obj = resolveEntryObj(&entries[idx]);
+        if (ext_006FA9C0(dst, static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj)))) {
+            idx = lift_field<int32_t>(self, 0x14) + i;
+            entries = lift_field<Entry12*>(self, 0x10);
+            Entry12* e = &entries[idx];
+            uint32_t data = e->data;
+            void* resolved = resolveEntryObj(e);
+
+            int32_t dst_c2 = lift_field<int32_t>(dst, 0x18);
+            int32_t dst_c1 = lift_field<int32_t>(dst, 0x14);
+            int32_t new_cap = dst_c1 + dst_c2 + 1;
+            Entry12* dst_entries = static_cast<Entry12*>(
+                mem_00925290(lift_field<void*>(dst, 0x10), static_cast<size_t>(new_cap) * sizeof(Entry12))
+            );
+            lift_field<Entry12*>(dst, 0x10) = dst_entries;
+
+            int32_t d_c1 = lift_field<int32_t>(dst, 0x14);
+            int32_t d_c2 = lift_field<int32_t>(dst, 0x18);
+            int32_t insert_idx = dst_c2 + d_c1;
+            int32_t move_count = d_c2 - insert_idx + d_c1;
+            if (move_count >= 0) {
+                mem_0092528C(&dst_entries[insert_idx + 1], &dst_entries[insert_idx],
+                             static_cast<size_t>(move_count) * sizeof(Entry12));
+            }
+
+            Entry12* target = &dst_entries[insert_idx];
+            if (resolved != nullptr) {
+                void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resolved) + 4);
+                target->ptr = inner;
+                target->tag = *reinterpret_cast<uint32_t*>(inner);
+            } else {
+                target->tag = 0;
+                target->ptr = nullptr;
+            }
+            target->data = data;
+            lift_field<int32_t>(dst, 0x18) = lift_field<int32_t>(dst, 0x18) + 1;
+        }
+        count2 = lift_field<int32_t>(self, 0x18);
+    }
+}
+} // namespace lift_006FA5E0
