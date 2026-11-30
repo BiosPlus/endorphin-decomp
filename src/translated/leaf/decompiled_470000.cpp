@@ -6581,3 +6581,41 @@ void fn_0047C100(void* self) {
     lift_field<uint8_t>(self, 0x04) = 1;
 }
 } // namespace lift_0047C100
+
+// [0x0047CAD0] sub_0047CAD0 (85 bytes)
+namespace lift_0047CAD0 {
+extern void ext_0047C100(void* self);
+extern void* ext_005B8EA0(void* out_result, void* first_container, void* first_node,
+                          void* last_container, void* last_node, void* fn_ptr, uint32_t offset);
+extern void ext_004D0050(void* self);
+
+extern uint8_t mem_0064F920;
+
+// @name clearAndResetState_0047CAD0
+// @class Unknown
+// @summary Clears owned nodes/trees, invokes virtual +0x84 on field_0x24+4, iterates list at +0x18/+0x1c with callback mem_0064F920, and resets subobject at +0x238.
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x238 uint8_t field_0x238
+void fn_0047CAD0(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_0047C100(self);
+
+    uint8_t* sub24 = lift_field<uint8_t*>(obj, 0x24);
+    void* target = sub24 + 4;
+    void** vtable = *reinterpret_cast<void***>(target);
+    using Vfn84 = void (*)(void*);
+    Vfn84 vfn = reinterpret_cast<Vfn84>(vtable[0x84 / 4]);
+    vfn(target);
+
+    void* container = obj + 0x18;
+    void* last_node = lift_field<void*>(obj, 0x1C);
+    void* first_node = *reinterpret_cast<void**>(last_node);
+    uint32_t out_result[2] = {};
+    ext_005B8EA0(out_result, container, first_node, container, last_node, &mem_0064F920, 4);
+
+    ext_004D0050(obj + 0x238);
+}
+} // namespace lift_0047CAD0
