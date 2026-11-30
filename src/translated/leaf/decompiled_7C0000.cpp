@@ -3426,3 +3426,70 @@ void fn_007CD690(const float* esi, float* edi, float* ebx) {
     }
 }
 } // namespace lift_007CD690
+
+// [0x007C4750]
+namespace lift_007C4750 {
+// @name zlib_scan_tree
+// @summary Scans a Huffman tree to compute bit-length frequencies for zlib's bit-length tree (scan_tree)
+void __cdecl sub_007C4750(void* s, void* tree, int32_t max_code) {
+    uint8_t* state = reinterpret_cast<uint8_t*>(s);
+    uint8_t* tree_bytes = reinterpret_cast<uint8_t*>(tree);
+
+    int32_t curlen = 0;
+    int32_t nextlen = *reinterpret_cast<uint16_t*>(tree_bytes + 2);
+    int32_t count = 0;
+    int32_t prevlen = -1;
+    int32_t max_count = 7;
+    int32_t min_count = 4;
+
+    if (nextlen == 0) {
+        max_count = 138;
+        min_count = 3;
+    }
+
+    *reinterpret_cast<uint16_t*>(tree_bytes + 4 * max_code + 6) = 0xFFFF;
+    if (max_code < 0) {
+        return;
+    }
+
+    int32_t remaining = max_code + 1;
+    uint8_t* next_ptr = tree_bytes + 6;
+
+    do {
+        curlen = nextlen;
+        nextlen = *reinterpret_cast<uint16_t*>(next_ptr);
+        count++;
+
+        if (count >= max_count || curlen != nextlen) {
+            if (count < min_count) {
+                *reinterpret_cast<uint16_t*>(state + 4 * curlen + 0xA74) += static_cast<uint16_t>(count);
+            } else if (curlen != 0) {
+                if (curlen != prevlen) {
+                    *reinterpret_cast<uint16_t*>(state + 4 * curlen + 0xA74) += 1;
+                }
+                *reinterpret_cast<uint16_t*>(state + 0xAB4) += 1;
+            } else if (count <= 10) {
+                *reinterpret_cast<uint16_t*>(state + 0xAB8) += 1;
+            } else {
+                *reinterpret_cast<uint16_t*>(state + 0xABC) += 1;
+            }
+
+            count = 0;
+            prevlen = curlen;
+            if (nextlen == 0) {
+                max_count = 138;
+                min_count = 3;
+            } else if (curlen == nextlen) {
+                max_count = 6;
+                min_count = 3;
+            } else {
+                max_count = 7;
+                min_count = 4;
+            }
+        }
+
+        next_ptr += 4;
+        remaining--;
+    } while (remaining != 0);
+}
+} // namespace lift_007C4750
