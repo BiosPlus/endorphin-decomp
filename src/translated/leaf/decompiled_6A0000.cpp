@@ -3440,3 +3440,81 @@ void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t i
     ext_006A5EA8(self);
 }
 } // namespace lift_006ACC60
+
+// [0x006A7E00] sub_006A7E00 (295 bytes)
+namespace lift_006A7E00 {
+// Known callee 0x006AD070: sub_006AD070 (If `this` (ECX) is non-null, store the stack argument (dword) at this+0x20; stdcall-style, pops 4.)
+extern void ext_006AD070(void* self, uint32_t value);
+// Known callee 0x006AD080: Unknown::setField24IfNonNull (If the object pointer is non-null, store the single stack argument at +0x24; callee pops 4 bytes.)
+extern void ext_006AD080(void* self, uint32_t value);
+// NullRelationship::vfunc_49 (returns al as bool)
+extern uint8_t ext_006AEC90(void* self);
+// sub_006A7C10 (returns signed element count)
+extern int32_t ext_006A7C10(void* self);
+// Known callee 0x006AF8E0: getArrayElement (Bounds-checked 32-bit array element accessor returning 0 when index >= limit)
+extern uint32_t ext_006AF8E0(void* self, int32_t index);
+// Known callee 0x006AD090: sub_006AD090 (Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).)
+extern uint8_t ext_006AD090(void* self);
+// Known callee 0x006AEC60: GWCCategoryItem::vfunc_0 (Returns address of global mem_00991104.)
+extern uint32_t ext_006AEC60(void);
+// Known callee 0x006A63BE: thunk_MFC80_ord_3952 (IAT jump thunk forwarding to MFC80!ord_3952.)
+extern uint32_t ext_006A63BE(void* self, uint32_t arg);
+// SymbolContainer::vfunc_11 (returns next object pointer)
+extern uint32_t ext_006AD190(void* self);
+
+static inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::linkChildrenRecursive_006A7E00
+// @class Unknown
+// @summary Links a1/a2 pair into the child list, iterates a1's element list and recurses, then stores the result into this+0x5c when that slot equals a1.
+// @field Unknown +0x5c uint32_t field_0x5c
+uint32_t fn_006A7E00(void* self, uint32_t a1, uint32_t a2) {
+    uint32_t result = a1;
+
+    ext_006AD070(as_ptr(a1), a2);
+    ext_006AD080(as_ptr(a2), a1);
+
+    if (ext_006AEC90(as_ptr(a1)) == 0) {
+        return result;
+    }
+    if (ext_006A7C10(as_ptr(a1)) == 0) {
+        return result;
+    }
+
+    int32_t count = ext_006A7C10(as_ptr(a1));
+    if (count > 0) {
+        int32_t i = 0;
+        do {
+            uint32_t elem = ext_006AF8E0(as_ptr(a1), i);
+            if (ext_006AD090(as_ptr(elem)) != 0) {
+                ext_006AD070(as_ptr(result), elem);
+                ext_006AD080(as_ptr(elem), result);
+                result = elem;
+
+                uint32_t hook = ext_006A63BE(as_ptr(elem), ext_006AEC60());
+                if (hook != 0) {
+                    uint32_t p = ext_006AD190(as_ptr(elem));
+                    while (p != 0 && ext_006AD090(as_ptr(p)) == 0) {
+                        p = ext_006AD190(as_ptr(p));
+                    }
+                    uint32_t next = (p != 0) ? p : a2;
+                    result = fn_006A7E00(self, elem, next);
+                } else {
+                    ext_006AD070(as_ptr(elem), a2);
+                    ext_006AD080(as_ptr(a2), elem);
+                }
+            }
+            ++i;
+            count = ext_006A7C10(as_ptr(a1));
+        } while (i < count);
+    }
+
+    uint32_t& slot = lift_field<uint32_t>(self, 0x5c);
+    if (slot == a1) {
+        slot = result;
+    }
+    return result;
+}
+} // namespace lift_006A7E00
