@@ -9510,3 +9510,38 @@ void fn_0050A800(void* first, int32_t hole, int32_t bottom, Entry36 value) {
     ext_00508790(&value);
 }
 } // namespace lift_0050A800
+
+// [0x005089C0]
+namespace lift_005089C0 {
+// @name Unknown::saveNameAndFloatsToXML_005089C0
+// @class Unknown
+// @summary Writes the name string at self+0x04 and the floats at self+0x20 and self+0x24 as child nodes of xmlNode, then returns xmlNode.
+// @field Unknown +0x04 uint8_t field_0x4
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+
+void* __thiscall ext_00640110(void* self, uint32_t tag);
+void __thiscall ext_00427550(void* self, const char* name);
+void __cdecl ext_00640BC0(void* self, float value);
+
+extern uint32_t mem_00A9FA04;
+extern uint32_t mem_00A9F790;
+extern uint32_t mem_00A9FA90;
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+
+void* __thiscall fn_005089C0(void* self, void* xmlNode) {
+    void* childNode = ext_00640110(xmlNode, mem_00A9FA04);
+    const char* nameStr = mem_00924FF0(static_cast<uint8_t*>(self) + 0x4);
+    ext_00427550(&childNode, nameStr);
+
+    void* child1 = ext_00640110(xmlNode, mem_00A9F790);
+    float v1 = lift_field<float>(self, 0x20);
+    ext_00640BC0(child1, v1);
+
+    void* child2 = ext_00640110(xmlNode, mem_00A9FA90);
+    float v2 = lift_field<float>(self, 0x24);
+    ext_00640BC0(child2, v2);
+
+    return xmlNode;
+}
+} // namespace lift_005089C0
