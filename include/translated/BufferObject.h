@@ -8,8 +8,10 @@
 // Recovered field layout for BufferObject:
 namespace lifted_layout {
 struct BufferObject_Fields {
-    // +0x4   uint32_t                 data  (evidence: 0x00859F60)
-    // +0x8   uint32_t                 size  (evidence: 0x00859F60)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00859F60)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007984B0)
+    // +0xC   uint32_t                 flags  (evidence: 0x007984B0)
+    // +0x164 uint32_t                 field_0x164  (evidence: 0x007984B0)
+    // +0x1D8 uint32_t                 buffer  (evidence: 0x007984B0)
+    // +0x1DC uint32_t                 bufferSize  (evidence: 0x007984B0)
 };
 } // namespace lifted_layout

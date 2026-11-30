@@ -2759,3 +2759,51 @@ void* __thiscall fn_0079E900_thunk(void* self, uint32_t mode, uint32_t unused) {
     return ext_0079E5E0(reinterpret_cast<uint8_t*>(self) - 4, mode, unused);
 }
 } // namespace lift_0079E900
+
+// [0x007984B0]
+namespace lift_007984B0 {
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name BufferObject::SetBuffer
+// @class BufferObject
+// @summary Sets the object's data buffer to a caller buffer or a newly allocated 1KB-rounded block, freeing any owned one; returns 1 on success, 0 on alloc failure.
+// @field BufferObject +0x00 uint32_t field_0x00
+// @field BufferObject +0x0C uint32_t flags
+// @field BufferObject +0x164 uint32_t field_0x164
+// @field BufferObject +0x1D8 uint32_t buffer
+// @field BufferObject +0x1DC uint32_t bufferSize
+uint32_t fn_007984B0(uint32_t self, uint32_t buf, uint32_t size) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    uint32_t& flags = *reinterpret_cast<uint32_t*>(p + 0x0C);
+    uint32_t& buffer = *reinterpret_cast<uint32_t*>(p + 0x1D8);
+    uint32_t& bufSize = *reinterpret_cast<uint32_t*>(p + 0x1DC);
+
+    if (buffer != 0) {
+        if (flags & 0x200) {
+            ext_0079AF50(buffer);
+        }
+        buffer = 0;
+    }
+    uint32_t f;
+    if (buf != 0) {
+        buffer = buf;
+        bufSize = size;
+        f = flags & ~0x200u;
+    } else {
+        uint32_t rounded = ((size + 0x3FF) >> 10) << 10;
+        bufSize = rounded;
+        buffer = ext_0079AF40(rounded);
+        f = flags | 0x200u;
+    }
+    flags = f;
+    if (buffer == 0) {
+        ext_0079B140(0x0099743C, 0x00AAF988, *reinterpret_cast<uint32_t*>(p),
+                     *reinterpret_cast<uint32_t*>(p + 0x164));
+        bufSize = 0;
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_007984B0
