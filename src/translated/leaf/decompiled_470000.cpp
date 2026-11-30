@@ -6864,3 +6864,52 @@ void __thiscall fn_0047B000(void* self, const void* key) {
     }
 }
 } // namespace lift_0047B000
+
+// [0x00477C60]
+namespace lift_00477C60 {
+// @name std_sort_median_of_nine_pivot
+// @summary MSVC-style quicksort pivot selection: median-of-3 for ranges of <= 40 elements, otherwise median-of-9 (ninther) over int32 range first..last, leaving the pivot in *mid.
+void fn_00477C60(int32_t* first, int32_t* mid, int32_t* last) {
+    auto cs = [](int32_t* p, int32_t* q) {
+        if (*p < *q) {
+            int32_t t = *p;
+            *p = *q;
+            *q = t;
+        }
+    };
+
+    auto n = last - first;
+    if (n <= 40) {
+        cs(mid, first);
+        cs(last, mid);
+        cs(mid, first);
+        return;
+    }
+
+    auto m = (n + 1) >> 3;
+    int32_t* f1 = first + m;
+    int32_t* f2 = first + 2 * m;
+    int32_t* l1 = last - m;
+    int32_t* l2 = last - 2 * m;
+    int32_t* m1 = mid - m;
+    int32_t* m2 = mid + m;
+
+    // median-of-3 groups: (first, first+m, first+2m), (mid-m, mid, mid+m), (last-2m, last-m, last)
+    cs(f1, first);
+    cs(f2, f1);
+    cs(f1, first);
+
+    cs(mid, m1);
+    cs(m2, mid);
+    cs(mid, m1);
+
+    cs(l1, l2);
+    cs(last, l1);
+    cs(l1, l2);
+
+    // median of the three group medians, left at mid
+    cs(mid, f1);
+    cs(l1, mid);
+    cs(mid, f1);
+}
+} // namespace lift_00477C60
