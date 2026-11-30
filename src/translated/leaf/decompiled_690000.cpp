@@ -3804,3 +3804,61 @@ void __thiscall sub_00699FA0(void* self, int32_t min_idx) {
     }
 }
 } // namespace lift_00699FA0
+
+// [0x0069B6A0]
+namespace lift_0069B6A0 {
+extern void ext_00405FB0(void* self);
+extern void* ext_00699810(uint32_t count);
+extern uint8_t* ext_00699C70(uint8_t* first, uint8_t* last, uint8_t* dst);
+extern void ext_00672E70(void* self, uint32_t flag);
+extern void ext_006A6DD2(void);
+extern uintptr_t mem_00925134;
+
+// @name Vector44::Vector44
+// @class Vector44
+// @summary Copy constructor for a vector of 44-byte (0x2C) elements.
+// @field Vector44 +0x04 uint8_t* first
+// @field Vector44 +0x08 uint8_t* last
+// @field Vector44 +0x0C uint8_t* end
+void* __thiscall fn_0069B6A0(void* self, const void* other) {
+    uint8_t* other_first = lift_field<uint8_t*>(other, 0x04);
+    uint32_t count = 0;
+    if (other_first != nullptr) {
+        uint8_t* other_last = lift_field<uint8_t*>(other, 0x08);
+        count = static_cast<uint32_t>((other_last - other_first) / 0x2C);
+    }
+
+    lift_field<uint8_t*>(self, 0x04) = nullptr;
+    lift_field<uint8_t*>(self, 0x08) = nullptr;
+    lift_field<uint8_t*>(self, 0x0C) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x5D1745Du) {
+        ext_00405FB0(self);
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(ext_00699810(count));
+    lift_field<uint8_t*>(self, 0x04) = buf;
+    lift_field<uint8_t*>(self, 0x08) = buf;
+    lift_field<uint8_t*>(self, 0x0C) = buf + count * 0x2C;
+
+    try {
+        uint8_t* src_last = lift_field<uint8_t*>(other, 0x08);
+        uint8_t* src_first = lift_field<uint8_t*>(other, 0x04);
+        if (src_first > src_last) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x04);
+        lift_field<uint8_t*>(self, 0x08) = ext_00699C70(src_first, src_last, dst);
+    } catch (...) {
+        ext_00672E70(self, 0);
+        ext_006A6DD2();
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_0069B6A0

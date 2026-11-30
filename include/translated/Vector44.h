@@ -8,8 +8,11 @@
 // Recovered field layout for Vector44:
 namespace lifted_layout {
 struct Vector44_Fields {
-    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700)
-    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700)
-    // +0xC   uint8_t*                 field_0x0C  (evidence: 0x0068A0A0)
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 first  (evidence: 0x0069B6A0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0057F980, 0x00689B90, 0x0068A0A0, 0x0069A700) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 last  (evidence: 0x0069B6A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 end  (evidence: 0x0069B6A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0C  (evidence: 0x0068A0A0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
