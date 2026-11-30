@@ -8798,3 +8798,69 @@ void* fn_0062D630(void* src) {
     ext_006A6DD2(exceptionObj, mem_009D47A4);
 }
 } // namespace lift_0062D630
+
+// [0x00625DE0] sub_00625DE0 (338 bytes)
+namespace lift_00625DE0 {
+// Known callee 0x00648640: containsElement (Checks whether a 32-bit value is present in the vector at offset 0x48.)
+extern uint8_t ext_00648640(void* self, uint32_t value);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+extern int mem_00925134;
+
+namespace {
+
+inline void* G(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Iterator pair as laid out on the stack by the original code: {cur, nxt}.
+struct NodeIter {
+    uint32_t cur;
+    uint32_t nxt;
+};
+
+} // namespace
+
+// @name Unknown::markFlagIfPayloadContained
+// @class Unknown
+// @summary Clears this+0x30; for each entry in list A (this+0x34) whose payload flag at +0x46 is set, scans list B (this+0x28) for flagged payloads contained in A's entry vector; on first hit sets this+0x30 and returns.
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+void __thiscall fn_00625DE0(void* self) {
+    (void)&mem_00925134;
+
+    lift_field<uint8_t>(self, 0x30) = 0;
+
+    uint32_t a = lift_field<uint32_t>(self, 0x34);
+    uint32_t a_list = a + 0x15C;               // list-head sentinel of A
+    uint32_t a_end = lift_field<uint32_t>(G(a_list), 0x04);
+
+    NodeIter it1{a_list, lift_field<uint32_t>(G(a_end), 0x00)};
+    while (it1.nxt != a_end) {
+        uint32_t payload1 = lift_field<uint32_t>(G(it1.nxt), 0x28);
+        uint32_t vec1 = lift_field<uint32_t>(G(payload1), 0x16C);
+
+        if (lift_field<uint8_t>(G(vec1), 0x46) != 0) {
+            uint32_t b = lift_field<uint32_t>(self, 0x28);
+            uint32_t b_list = b + 0x15C;
+            uint32_t b_end = lift_field<uint32_t>(G(b), 0x160);
+
+            NodeIter it2{b_list, lift_field<uint32_t>(G(b_end), 0x00)};
+            while (it2.nxt != b_end) {
+                uint32_t payload2 = lift_field<uint32_t>(G(it2.nxt), 0x28);
+                uint32_t vec2 = lift_field<uint32_t>(G(payload2), 0x16C);
+
+                if (lift_field<uint8_t>(G(vec2), 0x46) != 0) {
+                    if (ext_00648640(G(vec1), vec2) != 0) {
+                        lift_field<uint8_t>(self, 0x30) = 1;
+                        return;
+                    }
+                }
+                ext_00673C20(&it2);
+            }
+        }
+        ext_00673C20(&it1);
+    }
+}
+} // namespace lift_00625DE0
