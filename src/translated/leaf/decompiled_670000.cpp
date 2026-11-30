@@ -5228,3 +5228,48 @@ void* __fastcall fn_0067B140(void* self) {
     return self;
 }
 } // namespace lift_0067B140
+
+// [0x00678C00] sub_00678C00 (165 bytes)
+namespace lift_00678C00 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: thiscall, ECX = the static object at mem_00B59E8C. Run once from the guarded init.
+extern void __thiscall ext_0067A670(void* self);
+// Win32/CRT IAT slots (MSVCP80 std::string ctor / dtor). Called through the slot.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern int mem_00B59E90;   // init-guard byte, bit 0
+extern int mem_00B59E8C;   // static object; first DWORD is set to vtable 0x0098C2AC
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticInit_00678C00
+// @class Unknown
+// @summary Guarded one-time init of a static object at mem_00B59E8C, then builds a std::string from the C string argument and inserts it into the sorted vector at *self (throwing on duplicate via ext_00475960 with a3=true).
+// @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object; dereferenced)
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+void __thiscall fn_00678C00(void* self, const char* name) {
+    // One-time guarded init of the static object.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B59E90);
+    if ((*guard & 1u) == 0u) {
+        *guard |= 1u;
+        ext_0067A670(&mem_00B59E8C);
+        *reinterpret_cast<uint32_t*>(&mem_00B59E8C) = 0x0098C2ACu;
+    }
+
+    // Temporary std::string (MSVC 8 layout, 0x18 bytes) built from the C string.
+    alignas(4) unsigned char tmp[0x18];
+    auto ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    ctor(tmp, name);
+
+    // Pointer-to-static-object passed as a2.
+    void* slot = &mem_00B59E8C;
+
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    auto dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+    dtor(tmp);
+}
+} // namespace lift_00678C00
