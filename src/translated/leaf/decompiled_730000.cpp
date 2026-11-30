@@ -1040,3 +1040,64 @@ extern bool __thiscall fn_0073C2A0(void* self, void* out) {
     return true;
 }
 } // namespace lift_0073C2A0
+
+// [0x0073C360] sub_0073C360 (192 bytes)
+namespace lift_0073C360 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726900: Unknown::getIndexedEntryValue (Looks up an entry via the object at +0x250 and returns its value, or 0 if absent.)
+extern uint32_t ext_00726900(void* self);
+// Known callee 0x006D7990: Unknown::getOrCreateEntryAndSetCount_006D7990 (Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, updates mode/count, and resizes its first container.)
+extern void __thiscall ext_006D7990(void* self, int32_t n);
+// Known callee 0x006D7AA0: Control::GetNestedFieldAt18 (Chains two ext_006FDF70 lookups through ext_006B99C0 with validity checks; returns the int32 at +0x18 of the final result, or 0 if any step fails.)
+extern int32_t __fastcall ext_006D7AA0(void* self);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0 (Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.)
+extern double __thiscall ext_00726BE0(void* self);
+// Known callee 0x00726840: sub_00726840 (32B)
+extern void __thiscall ext_00726840(void* self);
+// RDATA constant 0x00AADC44: .data string "Normals". Only its address is used as the lookup key.
+extern int mem_00AADC44;
+
+static inline void* lift_ptr32(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::fillNormalsTriples_0073C360
+// @class Unknown
+// @summary Looks up the "Normals" key in the subobject at this->+0xac+4; if found, sizes the arg-owned container from (value/3) entries and writes three doubles per 0x20-byte entry from ext_00726BE0; always returns true.
+// @field Unknown +0xac uint32_t field_0xac
+bool fn_0073C360(void* self, uint32_t arg) {
+    (void)&mem_00AADC44;
+    constexpr uint32_t kNormalsKey = 0x00AADC44u;
+
+    // Subobject pointer is re-read from this->+0xac each time, as the original does; the callee receives it plus 4.
+    auto subobj = [self]() {
+        return lift_ptr32(lift_field<uint32_t>(self, 0xac) + 4u);
+    };
+
+    if (!ext_00726770(subobj(), kNormalsKey)) {
+        return true;
+    }
+
+    // Entry count = signed (value / 3).
+    const uint32_t value = ext_00726900(subobj());
+    const int32_t count = static_cast<int32_t>(value) / 3;
+
+    ext_006D7990(lift_ptr32(arg), count);
+    const uint32_t base = static_cast<uint32_t>(ext_006D7AA0(lift_ptr32(arg)));
+
+    if (count > 0) {
+        uint32_t dst = base;
+        for (int32_t i = 0; i < count; ++i) {
+            for (int32_t j = 0; j < 3; ++j) {
+                const double v = ext_00726BE0(subobj());
+                lift_field<double>(lift_ptr32(dst), j * 8) = v;
+            }
+            dst += 0x20;
+        }
+    }
+
+    ext_00726840(subobj());
+    return true;
+}
+} // namespace lift_0073C360
