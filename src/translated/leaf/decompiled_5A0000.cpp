@@ -5536,3 +5536,62 @@ void fn_005AFA60(void* self, void* vec, void* src) {
     }
 }
 } // namespace lift_005AFA60
+
+// [0x005AFFD0]
+namespace lift_005AFFD0 {
+extern void (__cdecl *mem_00925134)();
+extern void __thiscall ext_005AF8E0(void* self, void* obj, void* arg3);
+extern void __thiscall ext_005AF940(void* self, void* vec, void* srcObj);
+extern void __thiscall ext_005AFA60(void* self, void* vec, void* src);
+
+// @name Unknown::appendObjectResolvedStringsIfNew
+// @class Unknown
+// @summary If obj is absent from the pointer vector, appends its resolved string and, when its vtable check passes and its +0x94 child is non-null, copies strings from that child and recurses.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+// @field Object +0x94 void* field_0x94
+void __thiscall fn_005AFFD0(void* self, void* vec, void* obj, void* arg3) {
+    uint8_t* v = reinterpret_cast<uint8_t*>(vec);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(v + 0x08);
+    uint32_t* it = *reinterpret_cast<uint32_t**>(v + 0x04);
+
+    if (it > end) {
+        mem_00925134();
+    }
+    if (*reinterpret_cast<uint32_t**>(v + 0x04) > *reinterpret_cast<uint32_t**>(v + 0x08)) {
+        mem_00925134();
+    }
+
+    const uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj));
+    while (it != end) {
+        if (*it == target) {
+            break;
+        }
+        ++it;
+    }
+
+    if (!vec) {
+        mem_00925134();
+    }
+    if (it == end) {
+        return;
+    }
+
+    ext_005AF8E0(self, obj, arg3);
+
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto check = *reinterpret_cast<bool (__thiscall**)(void*)>(reinterpret_cast<uint8_t*>(vtbl) + 0xC4);
+    if (!check(obj)) {
+        return;
+    }
+
+    uint8_t* o = reinterpret_cast<uint8_t*>(obj);
+    void* src = *reinterpret_cast<void**>(o + 0x94);
+    if (!src) {
+        return;
+    }
+
+    ext_005AF940(self, vec, src);
+    ext_005AFA60(self, vec, src);
+}
+} // namespace lift_005AFFD0
