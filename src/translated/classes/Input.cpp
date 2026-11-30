@@ -112,3 +112,123 @@ void __thiscall fn_005304B0(void* self) {
     }
 }
 } // namespace lift_005304B0
+
+// [0x005315F0]
+namespace lift_005315F0 {
+// @name Input::vfunc_1
+// @class Input
+// @summary Loads Input XML child elements, dispatching to sub-objects and initializing viewport/color state.
+// @field Input +0x38 uint8_t field_0x38
+// @field Input +0x4C void* field_0x4c
+// @field Input +0x64 void* field_0x64
+// @field Input +0x68 void* field_0x68
+
+extern void __thiscall ext_00427A60(void* self);
+extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00543220(void* self, uint32_t index, uint32_t flag);
+
+extern void* mem_00925134;
+extern void* mem_00A9F25C;
+extern void* mem_00924FC0;
+extern float mem_00AF140C;
+extern float mem_00AF1410;
+extern float mem_00AF1414;
+extern float mem_00AF1418;
+extern void* mem_00A9ED80;
+extern void* mem_00A9EF34;
+
+struct CheckedVecIter {
+    void* container;
+    void* container_ref;
+    void** ptr;
+};
+
+static bool is_known_type_tag(uint32_t val) {
+    return val == 0x00B53A34u || val == 0x00B53B30u || val == 0x00B53AB0u ||
+           val == 0x00B53A70u || val == 0x00B53AF0u;
+}
+
+void __thiscall fn_005315F0(void* self, void* xml_node) {
+    using invalid_param_fn = void(__cdecl*)();
+    using str_eq_fn = bool(__cdecl*)(void*, void*);
+    using vfunc_2_fn = void(__thiscall*)(void*, void*);
+
+    auto invalid_param = reinterpret_cast<invalid_param_fn>(mem_00925134);
+    auto str_eq = reinterpret_cast<str_eq_fn>(mem_00924FC0);
+
+    uint8_t* vec = static_cast<uint8_t*>(xml_node) + 0x24;
+    void** begin_ptr = lift_field<void**>(vec, 0x04);
+    void** end_ptr = lift_field<void**>(vec, 0x08);
+
+    if (begin_ptr > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedVecIter it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    end_ptr = lift_field<void**>(vec, 0x08);
+    if (lift_field<void**>(vec, 0x04) > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedVecIter end_it{vec, vec, end_ptr};
+    ext_00427A60(&end_it);
+
+    while (true) {
+        void* cont = it.container_ref;
+        if (!cont || cont != end_it.container_ref) {
+            invalid_param();
+        }
+        if (it.ptr >= end_it.ptr) {
+            break;
+        }
+        if (!cont) {
+            invalid_param();
+        }
+        if (it.ptr >= lift_field<void**>(cont, 0x08)) {
+            invalid_param();
+        }
+
+        void* elem = *it.ptr;
+        void* name_str = static_cast<uint8_t*>(elem) + 0x04;
+
+        if (str_eq(name_str, mem_00A9F25C)) {
+            void* obj = lift_field<void*>(self, 0x68);
+            void** vtable = *static_cast<void***>(obj);
+            reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
+
+            uint32_t tag = ext_0063F530(elem, reinterpret_cast<void*>(0x009542F0u), 0, 1);
+            if (is_known_type_tag(tag)) {
+                float vec4[4];
+                ext_0066A330(vec4, 1.0f, 1.0f, 1.0f, 1.0f);
+                mem_00AF140C = vec4[0];
+                mem_00AF1410 = vec4[1];
+                mem_00AF1414 = vec4[2];
+                mem_00AF1418 = vec4[3];
+                ext_00493D90(vec4);
+            }
+        } else if (str_eq(name_str, mem_00A9ED80)) {
+            void* obj = lift_field<void*>(self, 0x64);
+            void** vtable = *static_cast<void***>(obj);
+            reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
+        } else if (str_eq(name_str, mem_00A9EF34)) {
+            ext_00543220(static_cast<uint8_t*>(self) + 0x38, 7, 0);
+            void* obj = lift_field<void*>(self, 0x4C);
+            void** vtable = *static_cast<void***>(obj);
+            reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
+        }
+
+        void* cur_cont = it.container_ref;
+        if (it.ptr >= lift_field<void**>(cur_cont, 0x08)) {
+            invalid_param();
+        }
+        ++it.ptr;
+        ext_00427A60(&it);
+    }
+
+    ext_00543220(static_cast<uint8_t*>(self) + 0x38, 1, 0);
+}
+} // namespace lift_005315F0
