@@ -10,6 +10,9 @@
 // Recovered field layout for GWCPropInPlaceEdit:
 namespace lifted_layout {
 struct GWCPropInPlaceEdit_Fields {
-    // +0x20  void*                    m_hWnd  (evidence: 0x006B0D30)
+    // +0x20  void*                    m_hWnd  (evidence: 0x006B0D30, 0x006B0F60)
+    // +0x54  void*                    field_0x54  (evidence: 0x006B0F60)
+    // +0x58  void*                    field_0x58  (evidence: 0x006B0F60)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x006B0F60)
 };
 } // namespace lifted_layout

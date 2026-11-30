@@ -7675,3 +7675,129 @@ void __thiscall fn_006BD240(void* self) {
     }
 }
 } // namespace lift_006BD240
+
+// [0x006B0F60]
+namespace lift_006B0F60 {
+extern void __thiscall ext_006A5EA8(void* self);
+extern void* __thiscall ext_006B4440(void* self);
+extern uint32_t __thiscall ext_006A643C(void* self);
+extern void __thiscall ext_006A5F4A(void* self, void* strOut);
+extern void __thiscall ext_006A5F50(void* self, const char* text);
+extern void* __stdcall ext_006A5E00(void* hwnd);
+extern uintptr_t __thiscall ext_006AD940(void* self);
+
+extern uint32_t mem_00B5D200;
+extern uint32_t mem_00B5D208;
+extern int mem_00925650;  // IAT slot: USER32!GetParent
+extern int mem_009242FC;  // IAT slot: MFC80!ord_310 (CString::CString)
+extern int mem_00924494;  // IAT slot: MFC80!ord_297 (CString::CString(const CString&))
+extern int mem_00924300;  // IAT slot: MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
+extern int mem_00925688;  // IAT slot: USER32!InvalidateRect
+extern int mem_0092449C;  // IAT slot: MFC80!ord_1482 (CString::Compare)
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+
+using GetParentFn = void*(__stdcall*)(void* hwnd);
+using CStringDefaultCtorFn = void(__thiscall*)(void* self);
+using CStringCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using CStringGetStrFn = const char*(__thiscall*)(void* self);
+using CStringDtorFn = void(__thiscall*)(void* self);
+using CStringCompareFn = int(__thiscall*)(void* self, const char* other);
+using InvalidateRectFn = int(__stdcall*)(void* hwnd, const void* rect, int erase);
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using VfuncGetStrFn = void*(__thiscall*)(void* self, void* outStr);
+using VfuncSetStrFn = void(__thiscall*)(void* self, void* strByVal);
+
+// @name GWCPropInPlaceEdit::OnKillFocus
+// @class GWCPropInPlaceEdit
+// @summary Commits edited text to the property on kill focus, notifies the parent if changed or focus leaves, and resets selection.
+// @field GWCPropInPlaceEdit +0x20 void* m_hWnd
+// @field GWCPropInPlaceEdit +0x54 void* field_0x54
+// @field GWCPropInPlaceEdit +0x58 void* field_0x58
+// @field GWCPropInPlaceEdit +0x5C uint32_t field_0x5c
+void __thiscall fn_006B0F60(void* self, void* pNewWnd) {
+    ext_006A5EA8(self);
+
+    auto getParent = reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+    auto strDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    auto strGetCStr = reinterpret_cast<CStringGetStrFn>(static_cast<uintptr_t>(mem_00924300));
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+
+    void* selBuf = lift_field<void*>(self, 0x58);
+    if (lift_field<uint32_t>(self, 0x5c) == lift_field<uint32_t>(selBuf, 0x19c)) {
+        void* prop = ext_006B4440(lift_field<void*>(self, 0x54));
+        if (prop != nullptr) {
+            alignas(8) uint8_t oldStr[0x10]{};
+            void** propVtbl = *reinterpret_cast<void***>(prop);
+            reinterpret_cast<VfuncGetStrFn>(propVtbl[2])(prop, oldStr);
+
+            if ((ext_006A643C(self) & 0x800u) == 0) {
+                alignas(8) uint8_t curStr[0x10]{};
+                auto strCtor = reinterpret_cast<CStringDefaultCtorFn>(static_cast<uintptr_t>(mem_009242FC));
+                strCtor(curStr);
+                ext_006A5F4A(self, curStr);
+
+                void* prop2 = ext_006B4440(lift_field<void*>(self, 0x54));
+                void** prop2Vtbl = *reinterpret_cast<void***>(prop2);
+                alignas(8) uint8_t tmpStr[0x10]{};
+                auto strCopyCtor = reinterpret_cast<CStringCopyCtorFn>(static_cast<uintptr_t>(mem_00924494));
+                strCopyCtor(tmpStr, curStr);
+                reinterpret_cast<VfuncSetStrFn>(prop2Vtbl[3])(prop2, tmpStr);
+
+                void* prop3 = ext_006B4440(lift_field<void*>(self, 0x54));
+                void** prop3Vtbl = *reinterpret_cast<void***>(prop3);
+                alignas(8) uint8_t newStr[0x10]{};
+                void* newStrPtr = reinterpret_cast<VfuncGetStrFn>(prop3Vtbl[2])(prop3, newStr);
+                ext_006A5F50(self, strGetCStr(newStrPtr));
+
+                strDtor(newStr);
+                strDtor(curStr);
+            }
+
+            void* parentWnd = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+            auto invalidateRect = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
+            invalidateRect(lift_field<void*>(parentWnd, 0x20), nullptr, 1);
+
+            alignas(8) uint8_t afterStr[0x10]{};
+            void* afterStrPtr = reinterpret_cast<VfuncGetStrFn>(propVtbl[2])(prop, afterStr);
+            auto strCompare = reinterpret_cast<CStringCompareFn>(static_cast<uintptr_t>(mem_0092449C));
+            bool changed = strCompare(afterStrPtr, strGetCStr(oldStr)) != 0;
+            strDtor(afterStr);
+
+            if (changed) {
+                void* parentWnd2 = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+                uintptr_t propId = ext_006AD940(ext_006B4440(lift_field<void*>(self, 0x54)));
+                sendMessage(lift_field<void*>(parentWnd2, 0x20), mem_00B5D200, propId, 0);
+            }
+
+            strDtor(oldStr);
+        }
+    }
+
+    bool notifyKillFocus = true;
+    if (pNewWnd != nullptr) {
+        void* newHwnd = lift_field<void*>(pNewWnd, 0x38);
+        if (newHwnd == nullptr) {
+            newHwnd = getParent(lift_field<void*>(pNewWnd, 0x20));
+        }
+        void* newParent = ext_006A5E00(newHwnd);
+        void* selfParent = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+        if (newParent == selfParent) {
+            notifyKillFocus = false;
+        } else {
+            void* selfParent2 = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+            if (pNewWnd == selfParent2) {
+                notifyKillFocus = false;
+            }
+        }
+    }
+
+    if (notifyKillFocus) {
+        void* selfParent3 = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+        sendMessage(lift_field<void*>(selfParent3, 0x20), mem_00B5D208, reinterpret_cast<uintptr_t>(pNewWnd), 0);
+    }
+
+    sendMessage(lift_field<void*>(self, 0x20), 0xB1, 0, 0);
+    sendMessage(lift_field<void*>(self, 0x20), 0xB7, 0, 0);
+}
+} // namespace lift_006B0F60
