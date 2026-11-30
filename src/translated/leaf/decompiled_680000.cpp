@@ -6371,3 +6371,76 @@ void fn_00688D60(void* first_arg, void* last_arg) {
     } while (count > 1);
 }
 } // namespace lift_00688D60
+
+// [0x00688110] sub_00688110 (356 bytes)
+namespace lift_00688110 {
+// Callee 0x0057BDF0: range-copies [first,last) to out (shifts elements forward by one slot)
+extern void* ext_0057BDF0(const void* first, const void* last, void* out);
+
+// MSVCP80 IAT slots (indirect calls through the slot's stored function pointer)
+extern void* mem_00924EF4; // operator<(const basic_string&, const basic_string&)  cdecl
+extern void* mem_00924FE0; // basic_string(const basic_string&)                    thiscall
+extern void* mem_00924FDC; // basic_string::operator=(const basic_string&)        thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string()                       thiscall
+
+// @name InsertionSortRange56
+// @summary Insertion-sorts 56-byte elements in [first, last) by the std::string key at +0x00, carrying the std::string at +0x1c along with each key
+// @field Element +0x00 std::string field_0x00
+// @field Element +0x1c std::string field_0x1c
+void fn_00688110(void* first_, void* last_) {
+    constexpr int kElem  = 0x38;
+    constexpr int kStrB  = 0x1c;
+
+    using LessFn   = bool (*)(const void*, const void*);
+    using CopyFn   = void (*)(void* self, const void* other);
+    using AssignFn = void* (*)(void* self, const void* other);
+    using DtorFn   = void (*)(void* self);
+
+    auto less   = *reinterpret_cast<LessFn*>(&mem_00924EF4);
+    auto copy   = *reinterpret_cast<CopyFn*>(&mem_00924FE0);
+    auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+    auto dtor   = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+
+    uint8_t* first = static_cast<uint8_t*>(first_);
+    uint8_t* last  = static_cast<uint8_t*>(last_);
+
+    if (first == last) {
+        return;
+    }
+    if (first + kElem == last) {
+        return;
+    }
+
+    for (uint8_t* i = first + kElem; i != last; i += kElem) {
+        alignas(4) uint8_t key_a[0x1c];
+        alignas(4) uint8_t key_b[0x1c];
+        copy(key_a, i);
+        copy(key_b, i + kStrB);
+
+        if (less(key_a, first)) {
+            // Smaller than the first element: shift [first, i) forward by one slot,
+            // then store the key pair into the first slot.
+            ext_0057BDF0(first, i, i + kElem);
+            assign(first, key_a);
+            assign(first + kStrB, key_b);
+        } else {
+            // Walk back while key < *prev, moving elements up one slot.
+            uint8_t* cur  = i;
+            uint8_t* prev = i - kElem;
+            if (less(key_a, prev)) {
+                do {
+                    assign(cur, prev);
+                    assign(cur + kStrB, prev + kStrB);
+                    cur = prev;
+                    prev -= kElem;
+                } while (less(key_a, prev));
+            }
+            assign(cur, key_a);
+            assign(cur + kStrB, key_b);
+        }
+
+        dtor(key_b);
+        dtor(key_a);
+    }
+}
+} // namespace lift_00688110
