@@ -3789,3 +3789,45 @@ void* __thiscall fn_004F21C0(void* self, uint32_t arg1, uint32_t arg2, uint32_t 
     return self;
 }
 } // namespace lift_004F21C0
+
+// [0x004FFFA0] sub_004FFFA0 (52 bytes)
+namespace lift_004FFFA0 {
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E98;
+extern const char mem_0094EDD0[];
+
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_0067AFB0(void* self);
+
+// @name startWorkerThread_004FFFA0
+// @summary Marks the object as active at +0xA8, logs a message to std::cout with std::endl, and starts the worker thread once.
+// @field Unknown +0xA8 uint8_t field_0xA8
+void fn_004FFFA0(void* self) {
+    lift_field<uint8_t>(self, 0xA8) = 1;
+    void* os = ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)), mem_0094EDD0);
+    auto endl_op = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(static_cast<uintptr_t>(mem_00924E98));
+    endl_op(os, mem_00924E90);
+    ext_0067AFB0(self);
+}
+} // namespace lift_004FFFA0
+
+// [0x004FFF70] sub_004FFF70 (45 bytes)
+namespace lift_004FFF70 {
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E98;
+extern const char mem_0094EDBC[];
+
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_0067AFB0(void* self);
+
+// @name logAndStartWorkerThread_004FFF70
+// @summary Logs a string with std::endl to std::cout and tail-calls startWorkerThreadOnce_0067AFB0.
+void fn_004FFF70(void* self) {
+    void* os = ext_00435D00(mem_00924FA0, mem_0094EDBC);
+    using OstreamManipFn = void* (__thiscall*)(void*, void*);
+    reinterpret_cast<OstreamManipFn>(mem_00924E98)(os, mem_00924E90);
+    ext_0067AFB0(self);
+}
+} // namespace lift_004FFF70
