@@ -6543,3 +6543,41 @@ void __thiscall sub_0047A5C0(void* self) {
     }
 }
 } // namespace lift_0047A5C0
+
+// [0x0047C100]
+namespace lift_0047C100 {
+extern void ext_0047A5C0(void* self);
+extern void ext_005A0910(void* self, void* a0, void* a1, void* a2, void* a3);
+extern void ext_005AE480(void* self, void* first);
+
+static void clearTreeMember(void* tree) {
+    void* head = lift_field<void*>(tree, 0x4);
+    void* begin = *static_cast<void**>(head);
+    ext_005A0910(tree, tree, begin, tree, head);
+    ext_005AE480(tree, lift_field<void*>(lift_field<void*>(tree, 0x4), 0x4));
+
+    void* h = lift_field<void*>(tree, 0x4);
+    lift_field<void*>(h, 0x4) = h;
+    h = lift_field<void*>(tree, 0x4);
+    lift_field<uint32_t>(tree, 0x8) = 0;
+    lift_field<void*>(h, 0x0) = h;
+    h = lift_field<void*>(tree, 0x4);
+    lift_field<void*>(h, 0x8) = h;
+}
+
+// @name clearOwnedNodesAndTrees
+// @summary Clears owned nodes at +0x30, erases and resets the two tree members at +0x518 and +0x08, and sets flag +0x04 to 1.
+// @field Self +0x04 uint8_t field_0x04
+// @field Self +0x08 void* field_0x08
+// @field Self +0x0C void* field_0x0C
+// @field Self +0x10 uint32_t field_0x10
+// @field Self +0x518 void* field_0x518
+// @field Self +0x51C void* field_0x51C
+// @field Self +0x520 uint32_t field_0x520
+void fn_0047C100(void* self) {
+    ext_0047A5C0(self);
+    clearTreeMember(reinterpret_cast<uint8_t*>(self) + 0x518);
+    clearTreeMember(reinterpret_cast<uint8_t*>(self) + 0x08);
+    lift_field<uint8_t>(self, 0x04) = 1;
+}
+} // namespace lift_0047C100
