@@ -7570,3 +7570,98 @@ void* __thiscall fn_004AC5A0(void* self, const void* a1, uint32_t a2, uint32_t a
     return obj;
 }
 } // namespace lift_004AC5A0
+
+// [0x004AC8B0]
+namespace lift_004AC8B0 {
+extern int mem_00888C14;  // SEH scope table cookie (prologue push)
+extern int mem_00924FE8;  // std::string::basic_string()
+extern int mem_00924FE4;  // std::string::basic_string(const char*)
+extern int mem_00924FF4;  // std::string::~basic_string()
+extern int mem_00924FDC;  // std::string::operator=(const std::string&)
+extern int mem_00924FA0;  // std::cout
+extern int mem_00924E90;  // std::endl
+extern int mem_00924E94;  // operator<<(std::ostream&, const std::string&)
+extern int mem_00924E98;  // std::ostream::operator<<(manip)
+extern int mem_0093F96C;  // .rdata string literal "StateImport"
+extern int mem_0093F978;  // .rdata string literal "BehaviourImport"
+extern int mem_00AE29D0;  // global pointer; byte at +4 set to 1 when non-null
+
+extern void* ext_006690D0();
+extern bool __thiscall ext_00669B50(void* self, const void* primaryKey, const void* fallbackKey,
+                                    const void* owner, void* outPath);
+extern uint32_t __thiscall ext_004A9CE0(void* self);
+extern void __thiscall ext_004A9E00(void* self, uint32_t index, void* out);
+extern void __thiscall ext_004AC270(void* self);
+
+using StrDefCtorFn = void(__thiscall*)(void* obj);
+using StrCtorFn = void(__thiscall*)(void* obj, const char* s);
+using StrDtorFn = void(__thiscall*)(void* obj);
+using StrAssignFn = void*(__thiscall*)(void* obj, const void* rhs);
+using OstreamStrFn = void*(__cdecl*)(void* os, const void* s);
+using OstreamManipFn = void*(__thiscall*)(void* os, void* manip);
+
+static inline void* slotPtr(const int* addr) {
+    return *reinterpret_cast<void* const*>(addr);
+}
+
+// Exception-path handler (original funclet at 0x004AC9BE): prints the
+// std::string at this+0x0c to std::cout followed by endl, then returns
+// normally from the function. The original reads the object from [ebp-0x14],
+// which is not set on the normal path; `self` is used here instead (unverified).
+static void ehPrintName(void* self) {
+    void* os = reinterpret_cast<OstreamStrFn>(slotPtr(&mem_00924E94))(
+        slotPtr(&mem_00924FA0), static_cast<char*>(self) + 0x0c);
+    reinterpret_cast<OstreamManipFn>(slotPtr(&mem_00924E98))(os, slotPtr(&mem_00924E90));
+}
+
+// @name Unknown::registerImportedEntry_004AC8B0
+// @class Unknown
+// @summary Resolves the StateImport/BehaviourImport entry via the static object; on success stores the argument string at this+0x30c, copies the name from the entry list into this+0x30, calls ext_004AC270, and sets a flag byte in the global object.
+// @field Unknown +0x0c std::string field_0x0c
+// @field Unknown +0x30 std::string field_0x30
+// @field Unknown +0x30c std::string field_0x30c
+void __thiscall fn_004AC8B0(void* self, const void* name) {
+    (void)&mem_00888C14;
+
+    alignas(4) char strA[0x1c]; // [ebp-0x68]
+    alignas(4) char strB[0x1c]; // [ebp-0x4c]
+    alignas(4) char strC[0x1c]; // [ebp-0x30]
+
+    try {
+        void* obj = ext_006690D0();
+        reinterpret_cast<StrDefCtorFn>(slotPtr(&mem_00924FE8))(strA);
+        reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+            strB, reinterpret_cast<const char*>(&mem_0093F96C));
+        reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+            strC, reinterpret_cast<const char*>(&mem_0093F978));
+
+        bool found = ext_00669B50(obj, strC, strB, name, strA);
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strC);
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strB);
+
+        if (found) {
+            reinterpret_cast<StrAssignFn>(slotPtr(&mem_00924FDC))(
+                static_cast<char*>(self) + 0x30c, name);
+
+            uint32_t count = ext_004A9CE0(self);
+            ext_004A9E00(self, count, strB);
+
+            reinterpret_cast<StrAssignFn>(slotPtr(&mem_00924FDC))(
+                static_cast<char*>(self) + 0x30, strB);
+
+            ext_004AC270(self);
+
+            if (void* flagObj = slotPtr(&mem_00AE29D0)) {
+                *(static_cast<uint8_t*>(flagObj) + 4) = 1;
+            }
+
+            reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strB);
+        }
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strA);
+    } catch (...) {
+        ehPrintName(self);
+    }
+}
+} // namespace lift_004AC8B0
