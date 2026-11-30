@@ -5424,3 +5424,38 @@ void fn_0041B140(void* self)
     ext_0041ACE0(base);
 }
 } // namespace lift_0041B140
+
+// [0x004147C0]
+namespace lift_004147C0 {
+// @name drawStyledLine
+// @summary Creates a styled pen, selects it into the DC, draws a line between two points, restores the old pen and destroys the pen.
+
+extern void ext_00414530(void* penObj, void* colorObj, int nWidth, uint32_t penStyle);
+extern void* __thiscall ext_006A610C(void* self, void* obj);   // CDC::SelectObject(CPen*)
+extern void* __thiscall ext_006A6106(void* self, void* pt);    // CDC::MoveTo-like (x, y)
+extern void* __thiscall ext_006A6100(void* self, void* pt);    // CDC::LineTo-like (x, y)
+extern void __thiscall ext_006A5FF2(void* self);               // CPen destructor
+
+struct LinePoint { int x; int y; };
+
+void __stdcall fn_004147C0(void* pDC, const LinePoint* from, const LinePoint* to,
+                           void* color, int width, uint32_t style)
+{
+    struct { void* vtbl; void* hObject; } pen;
+    pen.vtbl = reinterpret_cast<void*>(0x0092B93C);
+    pen.hObject = nullptr;
+
+    ext_00414530(&pen, color, width, style);
+
+    void* oldPen = ext_006A610C(pDC, &pen);
+
+    LinePoint prev;
+    reinterpret_cast<void* (__thiscall*)(void*, void*, int, int)>(&ext_006A6106)(pDC, &prev, from->x, from->y);
+    reinterpret_cast<void* (__thiscall*)(void*, int, int)>(&ext_006A6100)(pDC, to->x, to->y);
+
+    ext_006A610C(pDC, oldPen);
+
+    pen.vtbl = reinterpret_cast<void*>(0x0092A23C);
+    ext_006A5FF2(&pen);
+}
+} // namespace lift_004147C0
