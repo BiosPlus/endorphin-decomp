@@ -2912,3 +2912,76 @@ void __thiscall fn_004F7160(void* self, float arg) {
     ext_004F5040(self, f1, f2, radians);
 }
 } // namespace lift_004F7160
+
+// [0x004F3690]
+namespace lift_004F3690 {
+// @name Unknown::runNestedEditTransaction_004F3690
+// @class Unknown
+// @summary Re-entrant edit transaction: bumps a global nesting counter, runs vtable-driven edit steps on the container reached through self+0x08, sets a flag on the object behind the global lookup, and clears the active flag when the outermost call unwinds.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 void* field_0x08
+
+extern int mem_00AD89B4;   // global nesting depth
+extern int mem_009542B8;   // rdata constant (low dword of 50.12387...)
+
+extern void ext_00472350(void* self);
+extern void ext_0046F930(void* self);
+extern void ext_00530290(void* self, uint32_t arg0);
+extern int32_t ext_00594000(void);
+extern void ext_00666120(void* self);
+extern void* ext_006AD190(void* self);
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+void fn_004F3690(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3) {
+    void* a   = lift_field<void*>(self, 0x08);   // self->field_0x08
+    void* ctx = lift_field<void*>(a, 0x14);      // a->+0x14
+
+    if (ctx) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 1;
+            ext_00472350(ctx);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // d = ctx->+0x30 -> vslot[0xB4]()  (may be null)
+    void* c = lift_field<void*>(ctx, 0x30);
+    void* d = reinterpret_cast<void* (*)(void*)>(vslot(c, 0xB4))(c);
+
+    int32_t ebx = mem_009542B8;
+    if (d)
+        ebx = lift_field<int32_t>(d, 0x38);
+
+    reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
+
+    ext_00666120(lift_field<void*>(a, 0x38));
+
+    // Global int32 is used as a 32-bit object address; load the pointer at +0x26C and set its byte +4.
+    int32_t g = ext_00594000();
+    void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g)));
+    void* obj = lift_field<void*>(base, 0x26C);
+    lift_field<uint8_t>(obj, 0x04) = 1;
+
+    void* s = ext_006AD190(ctx);
+    reinterpret_cast<void (*)(void*, uint32_t)>(vslot(s, 0x38))(s, arg2);
+    // arg3 == 0 selects slot 0xE8, otherwise slot 0xE4.
+    reinterpret_cast<void (*)(void*, uint32_t, int)>(vslot(s, arg3 ? 0xE4 : 0xE8))(s, arg1, 1);
+    reinterpret_cast<void (*)(void*)>(vslot(s, 0x3C))(s);
+
+    if (d)
+        ext_00530290(d, static_cast<uint32_t>(ebx));
+
+    if (ctx) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 0;
+            ext_0046F930(ctx);
+        }
+    }
+}
+} // namespace lift_004F3690
