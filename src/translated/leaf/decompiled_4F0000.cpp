@@ -2736,3 +2736,76 @@ DWORD* fn_004F9610(void* self, DWORD* dst, DWORD sel) {
     return dst;
 }
 } // namespace lift_004F9610
+
+// [0x004F40C0] Unknown::editSequence_004F40C0 (276 bytes)
+namespace lift_004F40C0 {
+// @name Unknown::editSequence_004F40C0
+// @class Unknown
+// @summary Re-entrant edit sequence: bumps a global nesting depth, enters the edit session on the context at self->+08->+14, runs vtable-driven edit steps on the session at ctx->+34, sets a flag on the object reached through the global lookup, and clears the active flag and requests stop when the outermost call unwinds.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 void* field_0x08
+
+extern int32_t mem_00AD89B4;   // global nesting depth
+extern int32_t mem_009542B8;   // rdata constant (low dword of 50.12387...)
+
+extern void ext_00472350(void* self);
+extern void ext_0046F930(void* self);
+extern void ext_00530290(void* self, uint32_t arg0);
+extern int32_t ext_00594000(void);
+extern void ext_00666120(void* self);
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// Stack args: a0 is the first (lowest-address) stack argument, a1 the second.
+void fn_004F40C0(void* self, uint32_t a0, uint32_t a1) {
+    void* a   = lift_field<void*>(self, 0x08);   // self->field_0x08
+    void* ctx = lift_field<void*>(a, 0x14);      // a->+0x14
+
+    if (ctx) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 1;
+            ext_00472350(ctx);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // c = ctx->+0x30; d = c->vslot[0xB4]()  (may be null)
+    void* c = lift_field<void*>(ctx, 0x30);
+    void* d = reinterpret_cast<void* (*)(void*)>(vslot(c, 0xB4))(c);
+
+    int32_t ebx = mem_009542B8;
+    if (d)
+        ebx = lift_field<int32_t>(d, 0x38);
+
+    reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
+
+    ext_00666120(lift_field<void*>(a, 0x38));
+
+    // Global int32 is used as a 32-bit object address; load the pointer at +0x26C and set its byte +4.
+    int32_t g = ext_00594000();
+    void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g)));
+    void* obj = lift_field<void*>(base, 0x26C);
+    lift_field<uint8_t>(obj, 0x04) = 1;
+
+    // s = ctx->+0x34; s->vslot[0x38](1 = a1); s->vslot[0xEC](a0); s->vslot[0x3C]()
+    void* s = lift_field<void*>(ctx, 0x34);
+    reinterpret_cast<void (*)(void*, uint32_t)>(vslot(s, 0x38))(s, a1);
+    reinterpret_cast<void (*)(void*, uint32_t)>(vslot(s, 0xEC))(s, a0);
+    reinterpret_cast<void (*)(void*)>(vslot(s, 0x3C))(s);
+
+    if (d)
+        ext_00530290(d, ebx);
+
+    if (ctx) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 0;
+            ext_0046F930(ctx);
+        }
+    }
+}
+} // namespace lift_004F40C0
