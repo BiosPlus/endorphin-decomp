@@ -1580,6 +1580,7 @@ struct Unknown_Fields {
     // +0x28  void*                    subObjA  (evidence: 0x00648B40) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    subObject  (evidence: 0x0069A7B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  float*                   tab28  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 tagBegin  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x28
     // +0x28  BYTE field_0x28 (embedded sub-object base; passed as this to ext_006D2250, real type unknown)  (evidence: 0x006D7E60) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t field_0x28 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x28
     // +0x29  uint8_t field_0x29 (flag byte)  (evidence: 0x00427370, 0x0043CB50, 0x0046FB80, 0x00476B80, 0x00486D40, 0x004928C0, 0x0052A1A0, 0x005AC820, 0x005E0AE0, 0x005E2C70, 0x00624CF0, 0x0065B120)
@@ -1639,6 +1640,7 @@ struct Unknown_Fields {
     // +0x2C  void*                    subObjB  (evidence: 0x00648B40) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t                  subobj_0x2C  (evidence: 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   table  (evidence: 0x006E8E20) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 tagEnd  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t field_0x2c (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x2C
     // +0x2D  BYTE                     field_0x2D  (evidence: 0x00556A00, 0x00557160, 0x005595A0)
     // +0x30  float field_30 (accessed on X, the object returned by S's vfunc +0x18)  (evidence: 0x00543640) // CONFLICT: multiple definitions at +0x30
@@ -1684,6 +1686,7 @@ struct Unknown_Fields {
     // +0x30  uint8_t                  subobj_0x30  (evidence: 0x004E5C40, 0x00587650) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    subobject30  (evidence: 0x004E5990) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    subobjectA  (evidence: 0x00547900, 0x005479D0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 tagCap  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 vec_proxy  (evidence: 0x0047C7F0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uintptr_t                vec_proxy  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 width  (evidence: 0x007AF240) // CONFLICT: multiple definitions at +0x30
@@ -2069,6 +2072,7 @@ struct Unknown_Fields {
     // +0x58  void*                    field_0x58  (evidence: 0x00441C10, 0x00486520, 0x005AF940, 0x00624B70, 0x006B5320, 0x006B53D0, 0x006B71B0, 0x006BA780, 0x00706E30) // CONFLICT: multiple definitions at +0x58
     // +0x58  void**                   field_0x58  (evidence: 0x0043E090) // CONFLICT: multiple definitions at +0x58
     // +0x58  DWORD                    field_58  (evidence: 0x007AEEB0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t                 itemBegin  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    listener  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              path  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    selfNode2  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x58
@@ -2106,6 +2110,7 @@ struct Unknown_Fields {
     // +0x5C  void**                   field_0x5c  (evidence: 0x0043E090) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  const char*              field_5c  (evidence: 0x0070EAB0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    field_5c  (evidence: 0x0070EB00) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint32_t                 itemEnd  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void**                   m_arrayData  (evidence: 0x006E92B0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 member_5c_vtable  (evidence: 0x006B5090) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 member_vftable  (evidence: 0x006B8210, 0x006BA780) // CONFLICT: multiple definitions at +0x5C

@@ -7011,3 +7011,94 @@ extern void __thiscall fn_00418870(void* self) {
     ext_00417650(self, reinterpret_cast<void*>(static_cast<uintptr_t>(flag)), flag);
 }
 } // namespace lift_00418870
+
+// [0x0041AB80] sub_0041AB80 (349 bytes)
+namespace lift_0041AB80 {
+// Known callee 0x0041A700: RangeView::sliceInto (Validates the [begin,end) range, calls ext_0041A260 on it, then writes {this, newEnd} to *out.)
+// thiscall: this=range, stack: out, range, end, val
+void __thiscall ext_0041A700(void* self, void* out, void* range, uint32_t end, uint8_t* val);
+// Known callee 0x0041A790: Unknown::getOrInsertValue_0041A790 (Looks up a key derived from three args in the tree; if absent, allocates an 8-byte object, constructs it from the args, inserts it under the key, then notifies the arg1 owner with the resulting value.)
+// thiscall: this=self, stack: owner, arg2, 1, 0
+uint32_t __thiscall ext_0041A790(void* self, void* owner, uint32_t arg2, uint32_t one, uint32_t zero);
+// Known callee 0x006A6322: thunk_MFC80_ord_5136 (IAT jump thunk forwarding to MFC80!ord_5136.)
+// thiscall: this=owner, stack: a, b, c
+void __thiscall ext_006A6322(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641.)
+void __thiscall ext_006A610C(void* self, uint32_t value);
+// Imported slot 0x00925134: MSVCR80!_invalid_parameter_noinfo
+extern void (*mem_00925134)();
+
+// @name Unknown::emitTagBytesAndNotify_0041AB80
+// @class Unknown
+// @summary Emits (count-of-items minus range-used)/2 pairs of tag bytes {0x06,0x02} into the byte range at +0x28, then reports the item range and lookup result to the owner arg1.
+// @field Unknown +0x28 uint32_t tagBegin
+// @field Unknown +0x2c uint32_t tagEnd
+// @field Unknown +0x30 uint32_t tagCap
+// @field Unknown +0x58 uint32_t itemBegin
+// @field Unknown +0x5c uint32_t itemEnd
+void __thiscall fn_0041AB80(void* self, void* arg1, uint32_t arg2) {
+    // Item vector (+0x58..+0x5c, 8-byte elements).
+    uint32_t itemBegin = lift_field<uint32_t>(self, 0x58);
+    uint32_t itemEnd = lift_field<uint32_t>(self, 0x5c);
+    if (itemBegin == 0) {
+        return;
+    }
+    int32_t count = static_cast<int32_t>(itemEnd - itemBegin) >> 3;
+    if (count == 0) {
+        return;
+    }
+
+    // Tag range object at this+0x24 (begin/end/cap at +0x28/+0x2c/+0x30).
+    void* range = static_cast<uint8_t*>(self) + 0x24;
+
+    uint32_t used = lift_field<uint32_t>(self, 0x28) != 0
+                        ? lift_field<uint32_t>(self, 0x2c) - lift_field<uint32_t>(self, 0x28)
+                        : 0u;
+    int32_t diff = static_cast<int32_t>(static_cast<uint32_t>(count) - used);
+    int32_t pairs = diff / 2;
+
+    auto emitTag = [&](uint8_t tag) {
+        uint8_t val = tag;
+        uint32_t begin = lift_field<uint32_t>(self, 0x28);
+        uint32_t curUsed = begin != 0 ? lift_field<uint32_t>(self, 0x2c) - begin : 0u;
+        if (begin != 0 && curUsed < lift_field<uint32_t>(self, 0x30) - begin) {
+            // Fast path: room in the tag buffer, append inline.
+            uint32_t end = lift_field<uint32_t>(self, 0x2c);
+            *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end)) = val;
+            lift_field<uint32_t>(self, 0x2c) = end + 1;
+            return;
+        }
+        // Slow path: grow via RangeView::sliceInto.
+        uint32_t end = lift_field<uint32_t>(self, 0x2c);
+        if (begin > end) {
+            mem_00925134();
+        }
+        uint32_t out[2] = {};
+        ext_0041A700(range, out, range, end, &val);
+    };
+
+    for (int32_t i = 0; i < pairs; ++i) {
+        emitTag(0x06);
+        emitTag(0x02);
+    }
+
+    uint32_t result = ext_0041A790(self, arg1, arg2, 1u, 0u);
+
+    uint32_t tagBegin = lift_field<uint32_t>(self, 0x28);
+    if (tagBegin == 0 || lift_field<uint32_t>(self, 0x2c) - tagBegin == 0) {
+        mem_00925134();
+    }
+
+    itemBegin = lift_field<uint32_t>(self, 0x58);
+    itemEnd = lift_field<uint32_t>(self, 0x5c);
+    if (itemBegin == 0 || (static_cast<int32_t>(itemEnd - itemBegin) >> 3) == 0) {
+        mem_00925134();
+    }
+
+    // Stack slot [esp+0x14] of the original frame is read here but never written
+    // by this function; kept as an explicit zero-initialized local.
+    uint32_t staleSlot = 0;
+    ext_006A6322(arg1, itemBegin, lift_field<uint32_t>(self, 0x28), staleSlot);
+    ext_006A610C(arg1, result);
+}
+} // namespace lift_0041AB80
