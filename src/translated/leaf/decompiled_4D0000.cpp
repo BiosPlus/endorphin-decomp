@@ -2159,3 +2159,71 @@ void* __thiscall fn_004D0100(void* self, void* arg1) {
     return node_a;
 }
 } // namespace lift_004D0100
+
+// [0x004DDBD0]
+namespace lift_004DDBD0 {
+uint32_t* ext_004DDB40(void* self, uint32_t* out, uint32_t key);
+void ext_0067A670(void* self);
+void ext_004BE400(void* self, const char* name, uint32_t arg);
+void ext_004DB240(void* self, const char* a1);
+void ext_004DB2F0(void* self, const char* a1);
+void ext_004DB3A0(void* self, const char* a1);
+void ext_004DB450(void* self, const char* a1);
+void ext_004DB500(void* self, const char* a1);
+void ext_004DB5B0(void* self, const char* a1);
+void ext_004DB660(void* self, const char* a1);
+void ext_004DB710(void* self, const char* a1);
+void ext_004DB7C0(void* self, const char* a1);
+void ext_004DB870(void* self, const char* a1);
+
+extern uint32_t mem_00A9F99C;
+extern uint32_t mem_00A9F6A0;
+extern uint32_t mem_00A9F690;
+extern uint32_t mem_00A9F914;
+extern uint32_t mem_00AE5DB0;
+extern uint32_t mem_00AE5DAC;
+extern uint32_t mem_00AE5DA8;
+extern const char mem_0093E1B8[];
+extern const char mem_0093F154[];
+extern const char mem_00948514[];
+extern const char mem_00949614[];
+extern const char mem_009496EC[];
+extern const char mem_00949C88[];
+extern const char mem_00949CA0[];
+extern const char mem_00949CB0[];
+extern const char mem_00949CC4[];
+extern const char mem_00949CD8[];
+extern const char mem_00949CF4[];
+
+// @name registerNamedStringSets_004DDBD0
+// @summary Builds a label from arg0, inserts ten static string entries into its sorted string sets, and lazily initializes two static string-set objects.
+void fn_004DDBD0(void* arg0) {
+    uint32_t label = 0;
+    ext_004DDB40(arg0, &label, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0093E1B8)));
+
+    ext_004DB240(&label, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F99C)));
+    ext_004DB2F0(&label, mem_00949CF4);
+    ext_004DB3A0(&label, mem_00949CD8);
+    ext_004DB450(&label, mem_00949CC4);
+    ext_004DB500(&label, mem_00949CB0);
+    ext_004DB5B0(&label, mem_00948514);
+    ext_004DB660(&label, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6A0)));
+    ext_004DB710(&label, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F690)));
+    ext_004DB7C0(&label, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F914)));
+
+    if ((mem_00AE5DB0 & 1u) == 0) {
+        mem_00AE5DB0 |= 1u;
+        ext_0067A670(&mem_00AE5DAC);
+        mem_00AE5DAC = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00949614));
+    }
+    ext_004BE400(&label, mem_0093F154, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE5DAC)));
+
+    if ((mem_00AE5DB0 & 2u) == 0) {
+        mem_00AE5DB0 |= 2u;
+        ext_0067A670(&mem_00AE5DA8);
+        mem_00AE5DA8 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_009496EC));
+    }
+    ext_004BE400(&label, mem_00949CA0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE5DA8)));
+    ext_004DB870(&label, mem_00949C88);
+}
+} // namespace lift_004DDBD0
