@@ -2198,3 +2198,112 @@ void fn_007DBA20(const float* self, const float* a, float* out) {
     ext_007DB560(self, tmp, out);
 }
 } // namespace lift_007DBA20
+
+// [0x007DDF30]
+namespace lift_007DDF30 {
+// @name sub_007DDF30
+// @summary Constructor-like initializer that allocates and zeroes a triangular buffer and initializes embedded list heads and fields.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x4c float field_0x4c
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7c uint8_t field_0x7c
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8c uint32_t field_0x8c
+// @field Unknown +0x90 uint8_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x9c float field_0x9c
+// @field Unknown +0xa0 uint32_t field_0xa0
+// @field Unknown +0xa4 uint8_t field_0xa4
+// @field Unknown +0xa8 uint32_t field_0xa8
+// @field Unknown +0xb0 uint32_t field_0xb0
+// @field Unknown +0xb8 uint32_t field_0xb8
+// @field Unknown +0xc0 uint32_t field_0xc0
+
+
+extern uint32_t mem_0099EBF0;
+void* ext_006A6E8C(void* dst, int val, uint32_t size);
+
+static inline void init_self_list(uint8_t* base, uint32_t offset) {
+    uint32_t addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + offset));
+    *reinterpret_cast<uint32_t*>(base + offset + 4) = addr;
+    *reinterpret_cast<uint32_t*>(base + offset) = addr;
+}
+
+extern void* __thiscall fn_007DDF30(void* this_ptr, int32_t arg0, uint32_t /*arg1*/, void* arg2) {
+    uint8_t* self = reinterpret_cast<uint8_t*>(this_ptr);
+
+    int32_t prod = ((arg0 - 1) * arg0) >> 1;
+    uint32_t size = (static_cast<uint32_t>(prod) & 1u) + (static_cast<uint32_t>(prod) >> 1);
+
+    *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0099EBF0));
+    *reinterpret_cast<uint32_t*>(self + 0x28) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2));
+    *reinterpret_cast<uint32_t*>(self + 0x24) = size;
+
+    using AllocFn = void* (__cdecl*)(uint32_t);
+    AllocFn alloc_fn = reinterpret_cast<AllocFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(arg2)));
+    void* buf = alloc_fn(size);
+
+    uint32_t buf_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf));
+    uint32_t end_addr = buf_addr + size;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = buf_addr;
+
+    if (buf_addr < end_addr) {
+        ext_006A6E8C(buf, 0, end_addr - buf_addr);
+    }
+
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = 0;
+    *reinterpret_cast<float*>(self + 0x38) = 0.0f;
+    *reinterpret_cast<uint8_t*>(self + 0x40) = 0;
+
+    *reinterpret_cast<float*>(self + 0x4c) = 0.0f;
+    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x54) = 0;
+
+    *reinterpret_cast<float*>(self + 0x60) = 0.0f;
+    *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x68) = 0;
+
+    init_self_list(self, 0x30);
+    init_self_list(self, 0x44);
+    init_self_list(self, 0x58);
+
+    *reinterpret_cast<float*>(self + 0x74) = 0.0f;
+    *reinterpret_cast<float*>(self + 0x88) = 0.0f;
+    *reinterpret_cast<uint32_t*>(self + 0x78) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x7c) = 0;
+
+    *reinterpret_cast<float*>(self + 0x9c) = 0.0f;
+    *reinterpret_cast<uint32_t*>(self + 0x8c) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x90) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0xa4) = 0;
+
+    init_self_list(self, 0x6c);
+    init_self_list(self, 0x80);
+    init_self_list(self, 0x94);
+
+    init_self_list(self, 0xb0);
+    init_self_list(self, 0xa8);
+    init_self_list(self, 0xb8);
+    init_self_list(self, 0xc0);
+
+    return this_ptr;
+}
+} // namespace lift_007DDF30
