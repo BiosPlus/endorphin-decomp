@@ -31,12 +31,16 @@ struct Element_Fields {
     // +0x8   float                    field_0x08  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::string              field_0x08  (evidence: 0x00427900, 0x006878E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006812A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    buffer  (evidence: 0x00491730) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    field_0x0c  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x006812A0) // CONFLICT: multiple definitions at +0xC
     // +0x10  std::string              field_0x10  (evidence: 0x00679EB0, 0x0067A670) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0x10
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x00555550)
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x00555550)
+    // +0x10  void*                    field_0x10  (evidence: 0x00491730) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x00491730) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0x18
+    // +0x18  char                     sub_0x18  (evidence: 0x00491730) // CONFLICT: multiple definitions at +0x18
     // +0x1C  int32_t                  field_0x1C  (evidence: 0x004C72D0, 0x004CF910) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1C  (evidence: 0x00575230) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00503B20) // CONFLICT: multiple definitions at +0x1C

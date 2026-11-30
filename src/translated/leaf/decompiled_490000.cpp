@@ -4449,3 +4449,31 @@ extern void fn_00490FD0(void* self)
     lift_field<uint32_t>(self, 0x14) = 0;
 }
 } // namespace lift_00490FD0
+
+// [0x00491730]
+namespace lift_00491730 {
+extern void ext_0048B4C0(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name destroyRange7C
+// @summary Destroys each 0x7C-byte element in [first, last): releases buffers at +0x18, frees pointer at +0xC, and clears +0xC/+0x10/+0x14.
+// @field Element +0x0C void* buffer
+// @field Element +0x10 void* field_0x10
+// @field Element +0x14 void* field_0x14
+// @field Element +0x18 char sub_0x18
+extern void fn_00491730(char* first, char* last)
+{
+    if (first == last)
+        return;
+    do {
+        ext_0048B4C0(first + 0x18);
+        void* buf = *(void**)(first + 0x0c);
+        if (buf != nullptr)
+            ext_006A5C5C(buf);
+        *(void**)(first + 0x0c) = nullptr;
+        *(void**)(first + 0x10) = nullptr;
+        *(void**)(first + 0x14) = nullptr;
+        first += 0x7c;
+    } while (first != last);
+}
+} // namespace lift_00491730
