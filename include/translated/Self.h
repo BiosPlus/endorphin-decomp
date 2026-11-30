@@ -246,11 +246,14 @@ struct Self_Fields {
     // +0x158 BYTE field_0x158 (address taken only, passed to ext_00661A90; not dereferenced here)  (evidence: 0x005947B0, 0x0059DC60) // CONFLICT: multiple definitions at +0x158
     // +0x15C DWORD                    field_0x15C  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15C  (evidence: 0x00697290) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  tree_base  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x15C
     // +0x160 DWORD                    field_0x160  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  field_0x160  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x160
     // +0x160 uintptr_t                m_nTimerID  (evidence: 0x00430FA0) // CONFLICT: multiple definitions at +0x160
+    // +0x160 void*                    tree_head  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x160
     // +0x164 float                    field_0x164  (evidence: 0x005AA890) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 field_0x164  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x164
+    // +0x164 uint32_t                 tree_size  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x164
     // +0x168 float                    field_0x168  (evidence: 0x005AA890) // CONFLICT: multiple definitions at +0x168
     // +0x168 uint32_t                 field_0x168  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x168
     // +0x16C uint32_t                 field_0x16C  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x16C

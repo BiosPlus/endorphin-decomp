@@ -2912,3 +2912,71 @@ void __thiscall fn_005BF4E0(void* self, const MsvcStringParam* key) {
     ext_005BF460(self, obj);
 }
 } // namespace lift_005BF4E0
+
+// [0x005BEC50]
+namespace lift_005BEC50 {
+void ext_0059E220(void* self);
+void ext_00673C20(void* self);
+void ext_005C40C0(void* self, void* peer);
+extern void (*mem_00925134)();
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+// @name PairwiseForwardTreePeers
+// @summary Iterates all unordered pairs of elements in the tree at +0x15C and forwards each pair's +0x28 payload via ext_005C40C0.
+// @field Self +0x15C uint8_t tree_base
+// @field Self +0x160 void* tree_head
+// @field Self +0x164 uint32_t tree_size
+void fn_005BEC50(void* self) {
+    if (lift_field<uint32_t>(self, 0x164) <= 1) {
+        return;
+    }
+
+    uint8_t* tree = static_cast<uint8_t*>(self) + 0x15C;
+    void* head = lift_field<void*>(self, 0x160);
+    void* begin_node = lift_field<void*>(head, 0x0);
+    void* end_node = lift_field<void*>(tree, 0x4);
+
+    TreeIter it_last{tree, end_node};
+    ext_0059E220(&it_last);
+
+    TreeIter it1{tree, begin_node};
+    while (true) {
+        if (!it1.cont || it1.cont != it_last.cont) {
+            mem_00925134();
+        }
+        if (it1.node == it_last.node) {
+            break;
+        }
+
+        TreeIter it2{it1.cont, it1.node};
+        ext_00673C20(&it2);
+
+        while (true) {
+            if (!it2.cont || it2.cont != tree) {
+                mem_00925134();
+            }
+            if (it2.node == end_node) {
+                break;
+            }
+            if (!it2.cont || it2.node == lift_field<void*>(it2.cont, 0x4)) {
+                mem_00925134();
+            }
+            if (!it1.cont || it1.node == lift_field<void*>(it1.cont, 0x4)) {
+                mem_00925134();
+            }
+
+            void* peer_a = lift_field<void*>(it1.node, 0x28);
+            void* peer_b = lift_field<void*>(it2.node, 0x28);
+            ext_005C40C0(peer_a, peer_b);
+
+            ext_00673C20(&it2);
+        }
+
+        ext_00673C20(&it1);
+    }
+}
+} // namespace lift_005BEC50
