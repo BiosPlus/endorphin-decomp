@@ -5771,3 +5771,105 @@ void* fn_00696E10(void* self) {
     return mem_00B5C854;
 }
 } // namespace lift_00696E10
+
+// [0x00694D80]
+namespace lift_00694D80 {
+// @name Unknown::toEulerAngles_00694D80
+// @class Unknown
+// @summary Converts a 2-vector pair (6 floats) into 3 Euler angles, returning true if gimbal-locked/collinear.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0c float field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+
+
+extern bool __thiscall ext_0067C170(void* self, void* outAxis, float* outAngle, void* other);
+extern void __thiscall ext_0067B7F0(void* self);
+extern float ext_006A7250(float x);
+extern bool ext_0056B670(double a, double b, double eps);
+extern void __thiscall ext_0067BA20(void* self, const float* axis, float angle);
+
+extern double mem_00993868;
+extern float mem_009324A4;
+extern float mem_0098C630;
+extern double mem_0098F3D8;
+extern double mem_00993830;
+extern double mem_00955090;
+extern double mem_009576E8;
+
+bool __thiscall fn_00694D80(void* self, float* outAngles) {
+    float unitZ[3] = {0.0f, 0.0f, 1.0f};
+    float axis1[3] = {0.0f, 0.0f, 0.0f};
+    bool collinear = ext_0067C170(unitZ, axis1, &outAngles[2], self);
+
+    float vec2[3];
+    vec2[0] = lift_field<float>(self, 0x0c);
+    vec2[1] = lift_field<float>(self, 0x10);
+    vec2[2] = lift_field<float>(self, 0x14);
+    ext_0067B7F0(vec2);
+
+    float f04 = lift_field<float>(self, 0x04);
+    float f08 = lift_field<float>(self, 0x08);
+    float len = ext_006A7250(f04 * f04 + f08 * f08);
+
+    if (len < mem_00993868) {
+        collinear = true;
+        if (outAngles[2] < mem_009324A4) {
+            outAngles[2] = 0.0f;
+        } else {
+            outAngles[2] = mem_0098C630;
+        }
+    }
+
+    float axis2[3] = {0.0f, 0.0f, 0.0f};
+    if (collinear) {
+        outAngles[1] = 0.0f;
+        if (ext_0056B670(static_cast<double>(outAngles[2]), 0.0, mem_0098F3D8)) {
+            outAngles[2] = 0.0f;
+            float unitY[3] = {0.0f, 1.0f, 0.0f};
+            if (!ext_0067C170(unitY, axis2, &outAngles[0], vec2)) {
+                outAngles[0] = -axis2[0] * outAngles[0];
+            }
+        } else {
+            outAngles[2] = mem_0098C630;
+            float unitY[3] = {0.0f, 1.0f, 0.0f};
+            float negVec2[3] = {
+                0.0f,
+                static_cast<float>(vec2[1] * mem_00993830),
+                static_cast<float>(vec2[2] * mem_00993830)
+            };
+            if (!ext_0067C170(unitY, axis2, &outAngles[0], negVec2)) {
+                outAngles[0] = outAngles[0] * axis2[0];
+            }
+        }
+    } else {
+        axis1[2] = 0.0f;
+        float unitX[3] = {1.0f, 0.0f, 0.0f};
+        if (!ext_0067C170(unitX, axis2, &outAngles[1], axis1)) {
+            outAngles[1] = -axis2[0] * outAngles[1];
+        }
+        ext_0067BA20(vec2, axis1, -outAngles[2]);
+        vec2[0] = 0.0f;
+        float unitY[3] = {0.0f, 1.0f, 0.0f};
+        if (!ext_0067C170(unitY, axis2, &outAngles[0], vec2)) {
+            outAngles[0] = -axis2[0] * outAngles[0];
+        }
+    }
+
+    if (outAngles[0] < 0.0f) {
+        outAngles[0] = static_cast<float>(outAngles[0] + mem_00955090);
+    }
+    if (outAngles[1] < 0.0f) {
+        outAngles[1] = static_cast<float>(outAngles[1] + mem_00955090);
+    }
+    if (outAngles[0] >= mem_009576E8) {
+        outAngles[0] = static_cast<float>(outAngles[0] - mem_00955090);
+    }
+    if (outAngles[1] > mem_009576E8) {
+        outAngles[1] = static_cast<float>(outAngles[1] - mem_00955090);
+    }
+
+    return collinear;
+}
+} // namespace lift_00694D80
