@@ -3423,3 +3423,67 @@ void* __thiscall fn_0079DFC0(void* self, void* arg1, uint32_t mode) {
     return arg1;
 }
 } // namespace lift_0079DFC0
+
+// [0x0079B4C0]
+namespace lift_0079B4C0 {
+// @name AllocPageTables
+// @summary Computes page/entry counts and allocates and zeroes two pointer tables at +0xd0 and +0xd4.
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x4e uint16_t field_0x4e
+// @field Unknown +0x72 uint16_t field_0x72
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0xd0 uint32_t field_0xd0
+// @field Unknown +0xd4 uint32_t field_0xd4
+
+
+extern uint32_t ext_007AF180(void* self);
+extern uint32_t ext_00798710(void* self);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+
+uint32_t fn_0079B4C0(void* self) {
+    uint32_t count;
+    if ((lift_field<uint32_t>(self, 0x0c) & 0x400u) != 0) {
+        if ((lift_field<uint8_t>(self, 0x18) & 0x04u) != 0 &&
+            lift_field<uint32_t>(self, 0x28) == 0) {
+            count = lift_field<uint16_t>(self, 0x4e);
+        } else {
+            count = ext_007AF180(self);
+        }
+    } else {
+        if ((lift_field<uint32_t>(self, 0x18) & 0x20000u) != 0 &&
+            lift_field<uint32_t>(self, 0x28) == 0) {
+            count = lift_field<uint16_t>(self, 0x4e);
+        } else {
+            count = ext_00798710(self);
+        }
+    }
+
+    lift_field<uint32_t>(self, 0xc8) = count;
+    lift_field<uint32_t>(self, 0xcc) = count;
+    if (lift_field<uint16_t>(self, 0x72) == 2) {
+        uint32_t divisor = lift_field<uint16_t>(self, 0x4e);
+        lift_field<uint32_t>(self, 0xc8) = count / divisor;
+    }
+
+    uint32_t table1 = ext_0079AF40(lift_field<uint32_t>(self, 0xcc) << 2);
+    lift_field<uint32_t>(self, 0xd0) = table1;
+    uint32_t table2 = ext_0079AF40(lift_field<uint32_t>(self, 0xcc) << 2);
+    lift_field<uint32_t>(self, 0xd4) = table2;
+
+    if (table1 == 0 || table2 == 0) {
+        return 0;
+    }
+
+    ext_0079AFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(table1)), 0,
+                 lift_field<uint32_t>(self, 0xcc) << 2);
+    ext_0079AFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(table2)), 0,
+                 lift_field<uint32_t>(self, 0xcc) << 2);
+
+    lift_field<uint32_t>(self, 0x18) |= 0x3000000u;
+    return 1;
+}
+} // namespace lift_0079B4C0
