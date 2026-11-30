@@ -386,3 +386,25 @@ void __thiscall fn_00630F80(void* self, float scale) {
     ext_00630CB0(self, callVf(0x3C));
 }
 } // namespace lift_00630F80
+
+// [0x00630F60] EffectorSkeletal::vfunc_16 (32 bytes)
+namespace lift_00630F60 {
+// Known callee 0x005DFBC0: Unknown::copyResolveDispatch_005DFBC0 (Copy the std::string argument into a local, resolve it via the subobject at +0x04, then dispatch the resolved pointer and the copied value through sub_005DFB10.)
+// Signature: DWORD __thiscall (void* self, void* hidden, const void* arg)
+extern uint32_t __thiscall ext_005DFBC0(uint32_t self, uint32_t hidden, uint32_t arg);
+// Signature: sub_00630D90 is __thiscall with one stack argument; result is unused here.
+extern uint32_t __thiscall ext_00630D90(uint32_t self, uint32_t arg);
+
+// @name EffectorSkeletal::vfunc_16
+// @class EffectorSkeletal
+// @summary Forwards its argument and this->+0x08 to ext_005DFBC0 using this->+0x10 as self, then passes the result to ext_00630D90 on this.
+// @field EffectorSkeletal +0x08 uint32_t field_0x08
+// @field EffectorSkeletal +0x10 void* field_0x10
+void fn_00630F60(uint32_t self, uint32_t arg) {
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self);
+    uint32_t hidden = *reinterpret_cast<uint32_t*>(obj + 0x08);
+    uint32_t subSelf = *reinterpret_cast<uint32_t*>(obj + 0x10);
+    uint32_t result = ext_005DFBC0(subSelf, hidden, arg);
+    ext_00630D90(self, result);
+}
+} // namespace lift_00630F60
