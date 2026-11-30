@@ -3084,7 +3084,7 @@ extern BOOL ext_00459100(void* self, void* hwnd, BOOL notifyParentIfChild);
 // @name CMessageReflector::CMessageReflector
 // @class CMessageReflector
 // @summary Constructor: sets the CMessageReflector vtable, calls ext_00458DF0, then subclasses hwnd via installSubclassWndProc(hwnd, FALSE) and returns this.
-// @field CMessageReflector +0x00 uint32_t vtable
+// @field CMessageReflector +0x00 void* vtable
 void* fn_00459000(void* self, void* hwnd) {
     // The MSVC SEH frame (push -1 / scope table / fs:[0] save and restore) is
     // exception-handling bookkeeping only and has no portable equivalent; it is omitted.
