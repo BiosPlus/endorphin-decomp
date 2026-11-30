@@ -10994,3 +10994,27 @@ extern PairResult_00660770* __thiscall fn_00660770(void* self, PairResult_006607
     return out;
 }
 } // namespace lift_00660770
+
+// [0x006690D0] sub_006690D0 (106 bytes)
+namespace lift_006690D0 {
+extern void* __thiscall ext_00668FC0(void* self, uint8_t arg1);
+extern int __cdecl ext_006A6C87(void* fn);
+extern void* mem_00B5947C;
+extern uint32_t mem_00B595D0;
+extern uint8_t mem_00B59548;
+
+// @name getStaticObject_00B59548
+// @summary One-time guarded init of the static object at 0xB59548 (ext_00668FC0 with arg 0, then atexit registration of 0x009216B0) cached in 0xB5947C; returns its address.
+void* fn_006690D0() {
+    if (mem_00B5947C != nullptr) {
+        return mem_00B5947C;
+    }
+    if ((mem_00B595D0 & 1u) == 0) {
+        mem_00B595D0 |= 1u;
+        ext_00668FC0(&mem_00B59548, 0u);
+        ext_006A6C87(reinterpret_cast<void*>(uintptr_t{0x009216B0u}));
+    }
+    mem_00B5947C = &mem_00B59548;
+    return mem_00B5947C;
+}
+} // namespace lift_006690D0
