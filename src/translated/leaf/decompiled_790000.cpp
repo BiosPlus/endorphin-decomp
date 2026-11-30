@@ -3710,3 +3710,20 @@ extern double sub_00796B60(double t, int32_t i, uint32_t k, const double* knots)
     return mem_0092A278 + term1;
 }
 } // namespace lift_00796B60
+
+// [0x0079E8A0]
+namespace lift_0079E8A0 {
+// @name dispatchGlobalEvent0x34538402
+// @summary Dispatches event 0x34538402 with two arguments to the global dispatcher if initialized.
+
+
+extern void* mem_00B61144;
+extern void __fastcall ext_0079E6F0(void* self, int edx_unused, uint32_t arg1, uint32_t arg2);
+
+extern void __cdecl fn_0079E8A0(uint32_t arg1, uint32_t arg2) {
+    void* dispatcher = mem_00B61144;
+    if (dispatcher != nullptr) {
+        ext_0079E6F0(dispatcher, 0, arg1, arg2);
+    }
+}
+} // namespace lift_0079E8A0
