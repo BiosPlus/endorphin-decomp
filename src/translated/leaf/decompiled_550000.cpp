@@ -7475,3 +7475,76 @@ uint32_t __thiscall fn_0055D040(void* self, uint32_t key, uint32_t value) {
     return value;
 }
 } // namespace lift_0055D040
+
+// [0x0055CC10]
+namespace lift_0055CC10 {
+// @name lookupTransformMatrixByKeyAndName
+// @summary Looks up a tree by key, searches for a named entry, and extracts its 4x4 transform matrix.
+// @field TreeMap +0x04 void* sentinel
+// @field TreeNode +0x28 void* childContainer
+
+extern void* __stdcall ext_0055CAC0(uint32_t key);
+extern void* __thiscall ext_005DF5C0(void* self, void* key);
+extern void* __thiscall ext_0055C7D0(void* self, void* targetName);
+extern void __thiscall ext_00673C20(void* self);
+extern void __thiscall ext_0055C450(void* self, void* outMatrix);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00925134;
+
+struct TreeIterator {
+    void* container;
+    void* node;
+};
+
+void* __stdcall fn_0055CC10(void* outMatrix, uint32_t key, void* targetName) {
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    void* tree = ext_0055CAC0(key);
+    (void)mem_00924FE0;
+    void* found = ext_005DF5C0(tree, targetName);
+    if (found != nullptr) {
+        ext_0055C450(found, mat);
+        std::memcpy(outMatrix, mat, sizeof(mat));
+        return outMatrix;
+    }
+
+    void* sentinel = lift_field<void*>(tree, 0x04);
+    TreeIterator it;
+    it.container = tree;
+    it.node = lift_field<void*>(sentinel, 0x00);
+
+    while (true) {
+        void* endNode = lift_field<void*>(tree, 0x04);
+        if (it.container == nullptr || it.container != tree) {
+            ((void(__cdecl*)())(uintptr_t)mem_00925134)();
+        }
+        if (it.node == endNode) {
+            break;
+        }
+        if (it.container == nullptr) {
+            ((void(__cdecl*)())(uintptr_t)mem_00925134)();
+        }
+        if (it.node == lift_field<void*>(it.container, 0x04)) {
+            ((void(__cdecl*)())(uintptr_t)mem_00925134)();
+        }
+
+        void* childContainer = lift_field<void*>(it.node, 0x28);
+        found = ext_0055C7D0(childContainer, targetName);
+        if (found != nullptr) {
+            ext_0055C450(found, mat);
+            break;
+        }
+
+        ext_00673C20(&it);
+    }
+
+    std::memcpy(outMatrix, mat, sizeof(mat));
+    return outMatrix;
+}
+} // namespace lift_0055CC10
