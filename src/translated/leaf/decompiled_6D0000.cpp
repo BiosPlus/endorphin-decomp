@@ -8459,3 +8459,64 @@ extern void __thiscall fn_006D68B0(void* self, void* src) {
     }
 }
 } // namespace lift_006D68B0
+
+// [0x006D4930]
+namespace lift_006D4930 {
+// @name Unknown::removeItem_006D4930
+// @class Unknown
+// @summary Finds an item in the array at +0x4, removes and destroys it, and optionally notifies via vtable +0x74.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x04 int32_t arrayCount
+// @field Unknown +0x14 void** arrayData
+// @field Unknown +0x1c4 uint8_t[1] statusReporter
+
+
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void* __thiscall ext_006BC370(void* self);
+extern void __thiscall ext_006D2200(void* self, int32_t index);
+extern void __thiscall ext_006BBE90(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint8_t __thiscall fn_006D4930(void* self, void* item, uint8_t notify) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* arrayPtr = base + 0x4;
+    int32_t count = lift_field<int32_t>(base, 0x4);
+
+    int32_t foundIndex = -1;
+    if (count > 0) {
+        void** data = lift_field<void**>(base, 0x14);
+        for (int32_t i = 0; i < count; ++i) {
+            if (data[i] == item) {
+                foundIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (foundIndex == -1) {
+        ext_006E7440(base + 0x1c4, 0);
+        return 0;
+    }
+
+    void* notifyArg = nullptr;
+    if (notify != 0) {
+        notifyArg = ext_006BC370(item);
+    }
+
+    ext_006D2200(arrayPtr, foundIndex);
+
+    if (item != nullptr) {
+        ext_006BBE90(item);
+        ext_006A5C5C(item);
+    }
+
+    if (notify != 0) {
+        void** vtable = lift_field<void**>(base, 0x0);
+        using VMethod74 = uint8_t(__thiscall*)(void*, void*, uint32_t);
+        auto fn = reinterpret_cast<VMethod74>(vtable[0x74 / 4]);
+        return fn(self, notifyArg, 1);
+    }
+
+    return 1;
+}
+} // namespace lift_006D4930
