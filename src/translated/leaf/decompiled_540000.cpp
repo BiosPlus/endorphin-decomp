@@ -3926,3 +3926,36 @@ void fn_0054ED50(void* self, uint32_t newCap) {
     lift_field<uint32_t>(self, 0x04) = newBase;
 }
 } // namespace lift_0054ED50
+
+// [0x0054EE80] sub_0054EE80 (100 bytes)
+namespace lift_0054EE80 {
+// Known callee 0x0054ED50: Block64Vector::reserve (reserves capacity for newCap 64-byte elements)
+// Known callee 0x00484E90: Vector::PushBack64Block_00484E90 (appends one 64-byte block)
+extern void ext_0054ED50(void* self, uint32_t newCap);
+extern uint32_t ext_00480920(void);
+extern void ext_00484E90(void* self, uint32_t value);
+
+// @name Unknown::ctorWithBlock64VectorAt04
+// @class Unknown
+// @summary Initializes the object: installs the vtable 0x00956FDC at +0x00, zeroes the three dwords at +0x04/+0x08/+0x0C, reserves 0x40 elements in the 64-byte block vector at +0x04, appends one block with the value returned by ext_00480920, and returns this. SEH frame setup/teardown omitted.
+// @field Unknown +0x00 DWORD vtable0 (set to 0x00956FDC)
+// @field Unknown +0x04 DWORD field_0x04 (zeroed; start of the block vector at this+0x04)
+// @field Unknown +0x08 DWORD field_0x08 (zeroed)
+// @field Unknown +0x0C DWORD field_0x0c (zeroed)
+void* fn_0054EE80(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* vec = obj + 0x04;
+
+    lift_field<DWORD>(obj, 0x00) = 0x00956FDC;
+    lift_field<DWORD>(vec, 0x00) = 0;
+    lift_field<DWORD>(vec, 0x04) = 0;
+    lift_field<DWORD>(vec, 0x08) = 0;
+
+    ext_0054ED50(vec, 0x40);
+
+    uint32_t value = ext_00480920();
+    ext_00484E90(vec, value);
+
+    return self;
+}
+} // namespace lift_0054EE80
