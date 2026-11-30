@@ -4704,3 +4704,46 @@ void fn_0057E060(void* begin, uint32_t count, void* src) {
     }
 }
 } // namespace lift_0057E060
+
+// [0x0057E690] sub_0057E690 (169 bytes)
+namespace lift_0057E690 {
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void* __thiscall ext_00402800(void* self, void* src);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void __thiscall ext_004026E0(void* self);
+
+// @name Unknown::fillRangeFromTemplate_0057E690
+// @class Unknown
+// @summary Fills count 0x1C-byte elements starting at dst with copies of the template element at src (float triple at +0x00, ArrayBlock copy-assign at +0x0C); if a copy throws, destroys the elements already built and rethrows.
+// @field Unknown +0x00 float x
+// @field Unknown +0x04 float y
+// @field Unknown +0x08 float z
+// @field Unknown +0x0C ArrayBlock items
+void fn_0057E690(void* dst, uint32_t count, const void* src) {
+    if (count == 0) {
+        return;
+    }
+
+    auto* begin = static_cast<unsigned char*>(dst);
+    auto* cur = begin;
+    auto* tmpl = static_cast<unsigned char*>(const_cast<void*>(src));
+
+    try {
+        for (; count != 0; --count, cur += 0x1C) {
+            if (cur == nullptr) {
+                continue;
+            }
+            lift_field<float>(cur, 0x00) = lift_field<float>(src, 0x00);
+            lift_field<float>(cur, 0x04) = lift_field<float>(src, 0x04);
+            lift_field<float>(cur, 0x08) = lift_field<float>(src, 0x08);
+            ext_00402800(cur + 0x0C, tmpl + 0x0C);
+        }
+    } catch (...) {
+        // Unwind: destroy every element fully built before the failing one, then rethrow.
+        for (unsigned char* p = begin; p != cur; p += 0x1C) {
+            ext_004026E0(p + 0x0C);
+        }
+        throw;
+    }
+}
+} // namespace lift_0057E690
