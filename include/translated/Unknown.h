@@ -2428,6 +2428,7 @@ struct Unknown_Fields {
     // +0x144 DWORD                    field_0x144  (evidence: 0x00544E20) // CONFLICT: multiple definitions at +0x144
     // +0x144 float                    field_0x144  (evidence: 0x00630420) // CONFLICT: multiple definitions at +0x144
     // +0x144 uint32_t                 field_0x144  (evidence: 0x0051E4B0) // CONFLICT: multiple definitions at +0x144
+    // +0x144 void*                    field_0x144  (evidence: 0x0043DCD0) // CONFLICT: multiple definitions at +0x144
     // +0x144 void*                    subobject  (evidence: 0x0043CCB0) // CONFLICT: multiple definitions at +0x144
     // +0x148 void* field_0x148 (of the child at +0x114)  (evidence: 0x004331D0) // CONFLICT: multiple definitions at +0x148
     // +0x148 uint8_t*                 elems_end  (evidence: 0x00688670) // CONFLICT: multiple definitions at +0x148

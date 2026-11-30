@@ -7846,3 +7846,24 @@ void fn_0043DC90(void* self, int32_t arg1) {
     ext_0043CC60(sub, value);
 }
 } // namespace lift_0043DC90
+
+// [0x0043DCD0] sub_0043DCD0 (24 bytes)
+namespace lift_0043DCD0 {
+// Known callee 0x0043DC90: sub_0043DC90 (If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.)
+extern void ext_0043DC90(void* self, int32_t arg1);
+
+// @name Unknown::refreshActiveEntrySum
+// @class Unknown
+// @summary If the object at this+0x144 exists and its +0x20 field is nonzero, calls ext_0043DC90 on it with arg -1 (re-sum active entries).
+// @field Unknown +0x144 void* field_0x144
+void fn_0043DCD0(void* self) {
+    auto* sub = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x144);
+    if (sub == nullptr) {
+        return;
+    }
+    if (*reinterpret_cast<int32_t*>(static_cast<char*>(sub) + 0x20) == 0) {
+        return;
+    }
+    ext_0043DC90(sub, -1);
+}
+} // namespace lift_0043DCD0
