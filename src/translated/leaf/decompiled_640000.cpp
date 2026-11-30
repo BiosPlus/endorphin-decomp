@@ -6261,3 +6261,40 @@ void fn_00640BC0(void* self, float value) {
     reinterpret_cast<str_dtor_fn>(mem_00924FF4)(str_storage);
 }
 } // namespace lift_00640BC0
+
+// [0x00640AD0]
+namespace lift_00640AD0 {
+// @name setDoubleValue
+// @summary Formats a double with trailing fractional zeros trimmed, clears owned objects on self, and assigns/creates a child with the resulting string.
+
+extern void __thiscall ext_0063F8D0(void* self);
+extern void __thiscall ext_00640270(void* self, void* name);
+
+extern int (__cdecl* mem_009251E0)(char* buffer, size_t count, const char* format, ...);
+extern char* (__cdecl* mem_009252DC)(const char* str, int c);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* str);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+void __cdecl fn_00640AD0(void* self, double value) {
+    char buf[0x1e] = {};
+    mem_009251E0(buf, sizeof(buf), reinterpret_cast<const char*>(0x0097CD18), value);
+
+    char* dot = mem_009252DC(buf, '.');
+    if (dot != nullptr) {
+        size_t len = std::strlen(buf);
+        char* end = buf + len - 1;
+        char* min_pos = dot + 1;
+        while (end > min_pos && *end == '0') {
+            *end = '\0';
+            --end;
+        }
+    }
+
+    ext_0063F8D0(self);
+
+    uint8_t str_storage[0x1c] = {};
+    mem_00924FE4(str_storage, buf);
+    ext_00640270(self, str_storage);
+    mem_00924FF4(str_storage);
+}
+} // namespace lift_00640AD0
