@@ -5054,3 +5054,30 @@ void fn_006B71B0(void* self, int32_t a1, int32_t a2, int32_t a3) {
     ext_006A5E5A(lift_field<void*>(self, 0x70), 1, w, a2 - 0x12, x, 0);
 }
 } // namespace lift_006B71B0
+
+// [0x006BAFB0]
+namespace lift_006BAFB0 {
+extern void* ext_006B9D10(void* ecx);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void ext_006B9D70(void);
+
+// @name buildStringFromCode
+// @summary Builds a temporary string from a 1..12 code's constant text, then initializes/copies it into the output object and returns it.
+// @field Unknown +0x00 void* field_0x00
+extern void* fn_006BAFB0(void* out, int code) {
+    alignas(8) unsigned char tmp[0x50];
+    ext_006B9D10(tmp);
+    static const unsigned addrs[12] = {
+        0xaa8704, 0xaa86f8, 0xaa86ec, 0xaa86e4, 0xaa86d8, 0xaa86c8,
+        0xb5d2c0, 0xaa86c0, 0xaa86ac, 0, 0, 0};
+    unsigned idx = (unsigned)(code - 1);
+    if (idx <= 0xb) {
+        const char* s = (const char*)(uintptr_t)addrs[idx];
+        if (s) ext_006B9EC0(tmp, s);
+    }
+    ext_006B9D20(out, tmp);
+    ext_006B9D70();
+    return out;
+}
+} // namespace lift_006BAFB0
