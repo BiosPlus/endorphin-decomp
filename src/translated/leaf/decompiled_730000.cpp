@@ -1101,3 +1101,76 @@ bool fn_0073C360(void* self, uint32_t arg) {
     return true;
 }
 } // namespace lift_0073C360
+
+// [0x0073CD30] sub_0073CD30 (256 bytes)
+namespace lift_0073CD30 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Callee 0x006FDF70: sub_006FDF70 (32B). Signature inferred from call site: thiscall, one stack arg, returns a 32-bit address.
+extern uint32_t ext_006FDF70(void* self, uint32_t arg);
+// Known callee 0x006FC930: sub_006FC930 (Getter returning int32_t field at offset +0x14.) Call site dereferences the result, so it is treated as an address.
+extern uint32_t ext_006FC930(void* self);
+// Known callee 0x00726900: Unknown::getIndexedEntryValue (Looks up an entry via the object at +0x250 and returns its value, or 0 if absent.) Call site uses signed arithmetic.
+extern int32_t ext_00726900(void* self);
+// Known callee 0x006D83C0: Unknown::getOrCreateEntryAndSetCount_006D83C0 (Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, then resets the child's first container and sets its count to n.)
+extern void ext_006D83C0(void* self, int32_t n);
+// Known callee 0x006D8520: sub_006D8520 (Auto-lifted identical-shape clone of 0x006D8550 (queryIntAt08ViaSubobject).) Result is used as an array base address.
+extern uint32_t ext_006D8520(void* self);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0 (Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.)
+extern double ext_00726BE0(void* self);
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (Returns this + 8 * index (32-bit address of an 8-byte element in an array based at this); thiscall, one stack argument, callee pops 4.)
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+// Callee 0x00726840: sub_00726840 (32B). Called with the subobject as this; return value unused.
+extern void ext_00726840(void* self);
+
+// Converts a 32-bit guest address to a host pointer.
+static inline void* addr_to_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::fillPairArrayFromSource_0073CD30
+// @class Unknown
+// @summary Checks two keyed lookups on the subobject at self+0xAC, derives a pair count from target+0x28 (or half of the indexed value), resets the target's array, then writes count {double,double} pairs from ext_00726BE0; always returns true.
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0x28 int32_t field_0x28 (read from the target argument, not self)
+bool fn_0073CD30(void* self, void* target) {
+    // Phase 1: try key 0xAAE03C, then 0xAAE030 on the same subobject.
+    bool ok = ext_00726770(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4), 0x00AAE03C);
+    if (!ok) {
+        ok = ext_00726770(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4), 0x00AAE030);
+        if (!ok) {
+            return true;
+        }
+    }
+
+    // Phase 2: determine the count.
+    int32_t count = lift_field<int32_t>(target, 0x28);
+    uint32_t p = ext_006FDF70(target, 0);
+    uint32_t q = ext_006FC930(addr_to_ptr(p));
+    if (lift_field<int32_t>(addr_to_ptr(q), 0) == 2) {
+        int32_t v = ext_00726900(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4));
+        count = v / 2;
+    }
+
+    // Phase 3: reset the target's array and fetch its base address.
+    ext_006D83C0(target, count);
+    uint32_t base = ext_006D8520(target);
+
+    // Phase 4: fill count elements, each 16 bytes: double at +0 and +8.
+    for (int32_t i = 0; i < count; ++i) {
+        double x = ext_00726BE0(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4));
+        uint32_t e0 = ext_006D23F0(base, 0);
+        lift_field<double>(addr_to_ptr(e0), 0) = x;
+
+        double y = ext_00726BE0(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4));
+        uint32_t e1 = ext_006D23F0(base, 1);
+        lift_field<double>(addr_to_ptr(e1), 0) = y;
+
+        base += 0x10;
+    }
+
+    // Phase 5: finalize the subobject.
+    ext_00726840(addr_to_ptr(lift_field<uint32_t>(self, 0xAC) + 4));
+    return true;
+}
+} // namespace lift_0073CD30

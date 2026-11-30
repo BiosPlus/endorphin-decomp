@@ -1526,6 +1526,7 @@ struct Unknown_Fields {
     // +0x28  void*                    quadric  (evidence: 0x00549F40) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 rangeEnd2  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  recordCount  (evidence: 0x0078C920) // CONFLICT: multiple definitions at +0x28
+    // +0x28  int32_t field_0x28 (read from the target argument, not self)  (evidence: 0x0073CD30) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    selfNode0  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (vector begin slot)  (evidence: 0x004B56D0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t*                 strEnd  (evidence: 0x00413480) // CONFLICT: multiple definitions at +0x28
@@ -2557,7 +2558,7 @@ struct Unknown_Fields {
     // +0xAC  FILE*                    field_0xAC  (evidence: 0x00751230) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  float                    field_0xAC  (evidence: 0x00499960, 0x00608010) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  int32_t                  field_0xAC  (evidence: 0x007CDB70) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  uint32_t                 field_0xAC  (evidence: 0x005CE940, 0x0072D520, 0x0072DB80, 0x007554F0, 0x00757590, 0x00759B50, 0x007641D0, 0x00776A90) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  uint32_t                 field_0xAC  (evidence: 0x005CE940, 0x0072D520, 0x0072DB80, 0x0073CD30, 0x007554F0, 0x00757590, 0x00759B50, 0x007641D0, 0x00776A90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00441C10, 0x0044CE90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xAC  (evidence: 0x005B67C0, 0x005B7000, 0x005B7020, 0x00737000, 0x007391F0, 0x00739E90, 0x0073C2A0, 0x0073CE30, 0x00757520, 0x00759D40, 0x0075B400, 0x00776A20, 0x00777B90, 0x00778030, 0x0077E760, 0x0077E880, 0x0077E9A0, 0x0077EAB0, 0x0077EBC0, 0x0077EDA0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  DWORD                    field_0xac  (evidence: 0x00772050, 0x00774A70) // CONFLICT: multiple definitions at +0xAC
