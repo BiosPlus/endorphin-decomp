@@ -3462,6 +3462,7 @@ struct Unknown_Fields {
     // +0x10C uint8_t                  field_0x10c  (evidence: 0x00536A30) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    field_0x10c  (evidence: 0x00541730, 0x00541AB0, 0x0058A6D0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C float                    field_0x10c[3]  (evidence: 0x007C9130) // CONFLICT: multiple definitions at +0x10C
+    // +0x10C void*                    listContainer  (evidence: 0x00541410) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint32_t                 subobj_0x10C_vtable  (evidence: 0x004605F0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint8_t                  treeMap  (evidence: 0x005430B0) // CONFLICT: multiple definitions at +0x10C
     // +0x110 float                    copiedMatrix[16]  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x110

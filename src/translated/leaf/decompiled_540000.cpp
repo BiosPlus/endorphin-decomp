@@ -5171,3 +5171,85 @@ void __thiscall fn_00540E40(void* self) {
     mem_00925404();
 }
 } // namespace lift_00540E40
+
+// [0x00541410]
+namespace lift_00541410 {
+extern void* __thiscall ext_004D01C0(void* self);
+extern void* __thiscall ext_00541260(void* self, void* outRecord);
+extern void* __thiscall ext_004D0530(void* self, void* arg1);
+extern bool __thiscall ext_00540D20(void* self, const void* str);
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_00547900(void* self, void* a1);
+extern void* __thiscall ext_005479D0(void* self, void* a1);
+extern void __thiscall ext_00673C20(void* self);
+extern void __stdcall ext_006A6D5C(void* arr, uint32_t elemSize, uint32_t count, void* dtor);
+
+extern int mem_00925134;
+extern int mem_00A9ED7C;
+extern int mem_00924FF4;
+
+// @name Unknown::exportAndInitChildren_00541410
+// @class Unknown
+// @summary Exports a record to a temporary buffer, serializes it into arg0, and initializes matching children from the list at +0x10C.
+// @field Unknown +0x10C void* listContainer
+// @field ListNode +0x28 void* targetObj
+extern void* __thiscall fn_00541410(void* self, void* arg0, uint8_t arg1) {
+    using VFn = const void* (__thiscall*)(void*);
+
+    auto invalid_parameter_noinfo = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    alignas(16) uint8_t localObj[0x2DC];
+    ext_004D01C0(localObj);
+    ext_00541260(self, localObj);
+    ext_004D0530(localObj, arg0);
+
+    uint8_t* listContainer = static_cast<uint8_t*>(self) + 0x10C;
+    struct Cursor {
+        void* cont;
+        void* node;
+    };
+    Cursor cur{
+        listContainer,
+        lift_field<void*>(lift_field<void*>(listContainer, 0x4), 0x0)
+    };
+
+    for (;;) {
+        void* head = lift_field<void*>(listContainer, 0x4);
+        if (cur.cont == nullptr || cur.cont != listContainer) {
+            invalid_parameter_noinfo();
+        }
+        if (cur.node == head) {
+            break;
+        }
+        if (cur.cont == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (cur.node == lift_field<void*>(cur.cont, 0x4)) {
+            invalid_parameter_noinfo();
+        }
+
+        void* targetObj = lift_field<void*>(cur.node, 0x28);
+        void** vtable = *reinterpret_cast<void***>(targetObj);
+        const void* namePtr = reinterpret_cast<VFn>(vtable[0x1C / sizeof(void*)])(targetObj);
+
+        if (ext_00540D20(self, namePtr)) {
+            const char* childName = *reinterpret_cast<const char**>(&mem_00A9ED7C);
+            void* child = ext_006404E0(arg0, childName);
+            if (arg1 != 0) {
+                ext_00547900(targetObj, child);
+            } else {
+                ext_005479D0(targetObj, child);
+            }
+        }
+
+        ext_00673C20(&cur);
+    }
+
+    ext_006A6D5C(localObj + 0x90, 0x54, 7, reinterpret_cast<void*>(0x00504A70));
+    ext_006A6D5C(localObj + 0x18, 0x1C, 4, *reinterpret_cast<void**>(&mem_00924FF4));
+
+    return arg0;
+}
+} // namespace lift_00541410
