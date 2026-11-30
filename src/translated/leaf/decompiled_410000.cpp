@@ -5774,3 +5774,50 @@ void fn_00413F90(void* self) {
     ext_00454BA0(self);
 }
 } // namespace lift_00413F90
+
+// [0x00415BD0] sub_00415BD0 (120 bytes)
+namespace lift_00415BD0 {
+// Known callee 0x00458DF0: sub_004543E0 (Returns the address of the read-only constant mem_00935E44 (initialised to 0x006A5FCE).)
+extern void ext_00458DF0();
+// Known callee 0x004157D0: CEditLog::vfunc_4 (If hwnd differs from the stored window at +0x1C (and that window is non-null) notifies it via ext_00458E10; then subclasses hwnd via ext_00459100 and, on success, sends WM_USER+0xC5 (0xC5) to hwnd. Returns the SendMessageA result, or 0 if subclassing failed.)
+extern void ext_004157D0(void* self, uint32_t hwnd);
+extern int mem_00875C24;
+extern int mem_0092C744;
+extern int mem_00924ED4;
+extern int mem_009241C0;
+
+// @name CEditLog::CEditLog
+// @class CEditLog
+// @summary Constructor: sets vtable, constructs string at +0x48, initialises critical section at +0x2C, stores arg2 at +0x24, calls vfunc_4(arg1) and returns this. SEH frame (fs:[0]) omitted.
+// @field CEditLog +0x00 void* vtable
+// @field CEditLog +0x20 uint32_t field_0x20
+// @field CEditLog +0x24 uint32_t field_0x24
+// @field CEditLog +0x28 uint8_t field_0x28
+// @field CEditLog +0x2C uint8_t field_0x2C
+// @field CEditLog +0x44 uint8_t field_0x44
+// @field CEditLog +0x48 uint8_t field_0x48
+void* fn_00415BD0(void* self, uint32_t arg1, uint32_t arg2) {
+    // Thiscall slot call: MSVCP80 basic_string default ctor on this+0x48.
+    using StringCtorFn = void (*)(void*);
+    using InitCsFn = void (*)(void*);
+
+    // Vtable store (original writes the address of mem_0092C744 into [this]).
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(&mem_0092C744);
+
+    // Helper call with no effect on the result (return value discarded).
+    ext_00458DF0();
+
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924ED4))(reinterpret_cast<uint8_t*>(self) + 0x48);
+
+    lift_field<uint8_t>(self, 0x28) = 0;
+    lift_field<uint8_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = arg2;
+
+    (*reinterpret_cast<InitCsFn*>(&mem_009241C0))(reinterpret_cast<uint8_t*>(self) + 0x2C);
+
+    ext_004157D0(self, arg1);
+
+    return self;
+}
+} // namespace lift_00415BD0
