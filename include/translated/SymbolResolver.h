@@ -14,5 +14,6 @@ struct SymbolResolver_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00660C90)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00660C90) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00660D10) // CONFLICT: multiple definitions at +0x8
+    // +0x18  vfunc_6 (resolved via    vtable)  (evidence: 0x00593F90)
 };
 } // namespace lifted_layout

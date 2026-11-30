@@ -6356,3 +6356,39 @@ void __thiscall fn_0059C150(void* self, int32_t targetState) {
     }
 }
 } // namespace lift_0059C150
+
+// [0x00593F90] sub_00593F90 (102 bytes)
+namespace lift_00593F90 {
+extern void* ext_00660A50(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern uint32_t* ext_005B64E0(void* self, uint32_t* out, void* name);
+extern void ext_00671F30(uint32_t* out);
+
+extern uint32_t mem_00A2E2F8;
+extern uint32_t mem_00A2FB78;
+
+// @name sub_00593F90
+// @summary Resolves a symbol via SymbolResolver, dynamic-casts it, and either queries it with sub_005B64E0 or initializes out with sub_00671F30.
+// @field SymbolResolver +0x18 vfunc_6 (resolved via vtable)
+uint32_t* __stdcall fn_00593F90(uint32_t* out, void* symbolName, void* name) {
+    void* resolver = ext_00660A50();
+    using VFunc6 = void* (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+    void** vtable = *reinterpret_cast<void***>(resolver);
+    VFunc6 vfunc6 = reinterpret_cast<VFunc6>(vtable[6]);
+    void* resolved = vfunc6(resolver, symbolName, 0, 0, 0);
+
+    void* cast = ext_006A6E9E(
+        resolved,
+        0,
+        reinterpret_cast<void*>(&mem_00A2E2F8),
+        reinterpret_cast<void*>(&mem_00A2FB78),
+        0);
+
+    if (cast != nullptr) {
+        ext_005B64E0(cast, out, name);
+    } else {
+        ext_00671F30(out);
+    }
+    return out;
+}
+} // namespace lift_00593F90
