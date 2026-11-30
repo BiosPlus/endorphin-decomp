@@ -13,9 +13,9 @@ struct SnapTranslateTool_Fields {
     // +0x0   void**                   vptr  (evidence: 0x00544D80)
     // +0x88  uint32_t                 field_0x88  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x88
     // +0x88  void*                    field_0x88  (evidence: 0x00544E10) // CONFLICT: multiple definitions at +0x88
-    // +0x9C  void*                    field_0x9C  (evidence: 0x00544CE0, 0x00544D30, 0x00544D80) // CONFLICT: multiple definitions at +0x9C
+    // +0x9C  void*                    field_0x9C  (evidence: 0x00544CE0, 0x00544D30, 0x00544D80, 0x00544DA0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    field_0x9c  (evidence: 0x00544EC0) // CONFLICT: multiple definitions at +0x9C
-    // +0x164 uint8_t                  field_0x164  (evidence: 0x00544CE0, 0x00544EC0) // CONFLICT: multiple definitions at +0x164
+    // +0x164 uint8_t                  field_0x164  (evidence: 0x00544CE0, 0x00544DA0, 0x00544EC0) // CONFLICT: multiple definitions at +0x164
     // +0x164 void*                    field_0x164  (evidence: 0x00544D30) // CONFLICT: multiple definitions at +0x164
     // +0x1C8 uint8_t                  field_0x1c8  (evidence: 0x00544C70)
     // +0x1C9 uint8_t                  field_0x1c9  (evidence: 0x00544C70)

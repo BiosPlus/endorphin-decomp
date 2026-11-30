@@ -156,3 +156,35 @@ DWORD fn_00544EC0(void* self, DWORD a1, DWORD a2, DWORD a3) {
     return 1;
 }
 } // namespace lift_00544EC0
+
+// [0x00544DA0]
+namespace lift_00544DA0 {
+extern void* ext_005371F0(void);
+extern void ext_0053F740(void* self, void* arg);
+
+// @name SnapTranslateTool::vfunc_31
+// @class SnapTranslateTool
+// @summary Forward (arg1, arg2) to virtual slot 31 of the object at +0x9C; if arg1 == 0x1C00 and the singleton's entry count (+0x194) equals its limit (+0x198), forward the entry at +0xA4 + 60*count to the member at +0x164.
+// @field SnapTranslateTool +0x9C void* field_0x9C
+// @field SnapTranslateTool +0x164 uint8_t field_0x164
+void fn_00544DA0(void* self, uint32_t arg1, uint32_t arg2) {
+    typedef void (*VSlot31Fn)(void* self, uint32_t a, uint32_t b);
+
+    void* obj = lift_field<void*>(self, 0x9C);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VSlot31Fn>(vtbl[31])(obj, arg1, arg2);
+
+    if (arg1 != 0x1C00) {
+        return;
+    }
+
+    void* inst = ext_005371F0();
+    uint32_t count = lift_field<uint32_t>(inst, 0x194);
+    if (count != lift_field<uint32_t>(inst, 0x198)) {
+        return;
+    }
+
+    void* entry = static_cast<uint8_t*>(inst) + 0xA4 + static_cast<size_t>(count) * 60;
+    ext_0053F740(static_cast<uint8_t*>(self) + 0x164, entry);
+}
+} // namespace lift_00544DA0
