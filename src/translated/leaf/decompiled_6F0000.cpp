@@ -4623,3 +4623,47 @@ bool fn_006FE870(const char* path) {
     return ok;
 }
 } // namespace lift_006FE870
+
+// [0x006FE3E0] sub_006FE3E0 (208 bytes)
+namespace lift_006FE3E0 {
+// Known callee 0x006B9D80: Unknown::initAssignCString (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* ecx, const char* s);
+// strrchr import slot (MSVCR80!strrchr) read from .rdata at 0x00925278
+extern int mem_00925278;
+
+// Portable strrchr through the import slot, matching the original indirect call.
+static char* lift_strrchr_slot(const char* s, int c) {
+    using strrchr_fn = char* (*)(const char*, int);
+    auto fn = reinterpret_cast<strrchr_fn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925278)));
+    return fn(s, c);
+}
+
+// @name pathStripExtensionAndAssign
+// @summary Copies src into a local buffer, truncates the extension at the last '.' when it lies after the last '/' and '\\', appends suffix, and assigns the result to obj via initAssignCString; returns obj.
+// @field <ClassName> +0x00 <type> <fieldName>
+void* fn_006FE3E0(void* obj, const char* src, const char* suffix) {
+    char buf[0x400];
+
+    // Copy src including its terminating NUL.
+    const size_t srcLen = std::strlen(src);
+    std::memcpy(buf, src, srcLen + 1);
+
+    char* dot = lift_strrchr_slot(buf, '.');
+    if (dot != nullptr) {
+        char* slash = lift_strrchr_slot(buf, '/');
+        char* back = lift_strrchr_slot(buf, '\\');
+        const uintptr_t dotAddr = reinterpret_cast<uintptr_t>(dot);
+        if (reinterpret_cast<uintptr_t>(slash) < dotAddr &&
+            reinterpret_cast<uintptr_t>(back) < dotAddr) {
+            *dot = '\0';
+        }
+    }
+
+    // Append suffix to the (possibly truncated) buffer.
+    std::strcat(buf, suffix);
+
+    ext_006B9D80(obj, buf);
+    return obj;
+}
+} // namespace lift_006FE3E0
