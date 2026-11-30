@@ -10,7 +10,11 @@ namespace lifted_layout {
 struct Control_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00404770) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 hwnd  (evidence: 0x006A8140, 0x006A8160) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    hwnd  (evidence: 0x006B5200) // CONFLICT: multiple definitions at +0x20
     // +0x60  uint32_t                 field_0x60  (evidence: 0x00404770)
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00404770)
+    // +0x68  void*                    subObject  (evidence: 0x006B5200)
+    // +0xDC  uint8_t                  flagA  (evidence: 0x006B5200)
+    // +0xDD  uint8_t                  flagB  (evidence: 0x006B5200)
 };
 } // namespace lifted_layout

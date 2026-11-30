@@ -4664,3 +4664,79 @@ extern void __fastcall fn_006BE7D0(void* self, void* edx)
     release(0);
 }
 } // namespace lift_006BE7D0
+
+// [0x006B5200] sub_006B5200 (196 bytes)
+namespace lift_006B5200 {
+// Known callee 0x006A663A: thunk_MFC80_ord_4888 (IAT jump thunk forwarding to MFC80!ord_4888.)
+// Stdcall-style: one stack argument, callee cleans up (no add esp after the call).
+extern void ext_006A663A(void* arg);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+// Stdcall-style: one stack argument, returns a pointer in eax.
+extern void* ext_006A5E00(void* arg);
+// Known callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk forwarding to MFC80!ord_5833.)
+// Thiscall-style: this pointer passed in ecx.
+extern void ext_006A60D0(void* thisPtr);
+extern int mem_00925650;
+extern int mem_00925694;
+
+// @name Control::selectAllAndScrollCaret
+// @class Control
+// @summary Gate on two flags at +0xdc/+0xdd; when the parent window of self's hwnd matches the parent of arg's hwnd, forwards to the sub-object at +0x68 and sends EM_SETSEL(0,-1) and EM_SCROLLCARET to self's hwnd; otherwise forwards to the sub-object or the parent-window lookup path.
+// @field Control +0x20 void* hwnd
+// @field Control +0x68 void* subObject
+// @field Control +0xdc uint8_t flagA
+// @field Control +0xdd uint8_t flagB
+void fn_006B5200(void* self, void* arg) {
+    using GetParentFn = void* (__stdcall*)(void*);
+    using SendMessageFn = intptr_t (__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+
+    ext_006A663A(arg);
+
+    GetParentFn getParent = *reinterpret_cast<GetParentFn*>(&mem_00925650);
+    SendMessageFn sendMessage = *reinterpret_cast<SendMessageFn*>(&mem_00925694);
+
+    if (lift_field<uint8_t>(self, 0xdc) == 0) {
+        if (lift_field<uint8_t>(self, 0xdd) == 0) {
+            void* hwnd = lift_field<void*>(self, 0x20);
+            void* parentWnd = getParent(hwnd);
+            void* ctl = ext_006A5E00(parentWnd);
+            ext_006A60D0(ctl);
+            return;
+        }
+        ext_006A60D0(&lift_field<uint8_t>(self, 0x68));
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0xdd) != 0) {
+        ext_006A60D0(&lift_field<uint8_t>(self, 0x68));
+        return;
+    }
+
+    void* argParent = nullptr;
+    if (arg != nullptr) {
+        argParent = lift_field<void*>(arg, 0x20);
+    }
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+    void* parentWnd = getParent(hwnd);
+    void* ctl = ext_006A5E00(parentWnd);
+    void* ctlHwnd = nullptr;
+    if (ctl != nullptr) {
+        ctlHwnd = lift_field<void*>(ctl, 0x20);
+    }
+
+    if (argParent == ctlHwnd) {
+        ext_006A60D0(&lift_field<uint8_t>(self, 0x68));
+        void* target = lift_field<void*>(self, 0x20);
+        sendMessage(target, 0xB1, 0, -1);
+        void* target2 = lift_field<void*>(self, 0x20);
+        sendMessage(target2, 0xB7, 0, 0);
+        return;
+    }
+
+    void* hwnd2 = lift_field<void*>(self, 0x20);
+    void* parentWnd2 = getParent(hwnd2);
+    void* ctl2 = ext_006A5E00(parentWnd2);
+    ext_006A60D0(ctl2);
+}
+} // namespace lift_006B5200
