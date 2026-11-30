@@ -4389,3 +4389,72 @@ void fn_006C25E0(void* self) {
     ext_006D80A0(buf1);
 }
 } // namespace lift_006C25E0
+
+// [0x006C7A10]
+namespace lift_006C7A10 {
+// @name Unknown::buildItemsIntoOut_006C7A10
+// @class Unknown
+// @summary Builds a temporary item list (from this->+0x158 virtual source or a fallback string ctor), constructs out_obj from it via ext_006E72D0, then frees both temporary item lists.
+// @field Unknown +0x158 void* source
+
+extern void* __thiscall ext_006E72A0(void* self);
+extern void* __thiscall ext_006E7390(void* self, uint32_t arg1);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+extern void* __fastcall ext_006E72D0(void* self, void* /*edx*/, void* arg1);
+
+extern void* __thiscall fn_006C7A10(void* self, void* out_obj) {
+    alignas(4) uint8_t local_obj[0x20]{};
+    alignas(4) uint8_t items_obj[0x20]{};
+
+    ext_006E72A0(local_obj);
+
+    uint8_t* source = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x158);
+    if (source != nullptr) {
+        uint32_t* src_vtable = *reinterpret_cast<uint32_t**>(source);
+        using VfnOut = uint32_t(__thiscall*)(void*, void*);
+        uint32_t v = reinterpret_cast<VfnOut>(src_vtable[8])(source, items_obj);
+
+        ext_006E7390(local_obj, v);
+
+        *reinterpret_cast<uint32_t*>(items_obj) = 0x00993CE0u;
+
+        for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(items_obj + 0x04); ++i) {
+            void** items = *reinterpret_cast<void***>(items_obj + 0x14);
+            void* item = items[i];
+            if (item != nullptr) {
+                ext_006B9D70(item);
+                ext_006A5C5C(item);
+            }
+        }
+
+        ext_006D2250(items_obj + 0x04);
+        ext_006D2160(items_obj + 0x04);
+    } else {
+        uint32_t* lo_vtable = *reinterpret_cast<uint32_t**>(local_obj);
+        uint32_t arg_val = *reinterpret_cast<uint32_t*>(local_obj + 0x04);
+        using Vfn2 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<Vfn2>(lo_vtable[2])(local_obj, arg_val, 0x00AA8CC4u, 0u);
+    }
+
+    ext_006E72D0(out_obj, nullptr, local_obj);
+
+    *reinterpret_cast<uint32_t*>(local_obj) = 0x00993CE0u;
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(local_obj + 0x04); ++i) {
+        void** items = *reinterpret_cast<void***>(local_obj + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(local_obj + 0x04);
+    ext_006D2160(local_obj + 0x04);
+
+    return out_obj;
+}
+} // namespace lift_006C7A10
