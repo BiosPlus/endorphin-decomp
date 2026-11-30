@@ -4694,3 +4694,150 @@ extern void __thiscall fn_00727C80(void* self, int32_t val) {
     }
 }
 } // namespace lift_00727C80
+
+// [0x0072BE10]
+namespace lift_0072BE10 {
+// @name sub_0072BE10
+// @summary Checks sibling objects in the +0xb4 list and self via ext_0072BEC0 when +0x14c is 'b'.
+// @field Self +0xb4 void* field_0xb4
+// @field Self +0x14c uint8_t field_0x14c
+
+
+extern int32_t __fastcall ext_006BC730(void* self);
+extern void* __thiscall ext_006BC740(void* self, int32_t index);
+extern bool __thiscall ext_0072BEC0(void* self, void* arg1, const void* arg2, int32_t* out_index);
+
+bool __thiscall fn_0072BE10(void* self, void* arg1, const void* arg2, int32_t* arg3) {
+    if (lift_field<uint8_t>(self, 0x14c) == 0x62) {
+        void* list = lift_field<void*>(self, 0xb4);
+        int32_t outer_count = lift_field<int32_t>(list, 0x4);
+        for (int32_t i = 0; i < outer_count; ++i) {
+            void** items = lift_field<void**>(list, 0x14);
+            void* item = items[i];
+            if (ext_006BC730(item) > 0) {
+                for (int32_t j = 0; j < ext_006BC730(item); ++j) {
+                    void* other = ext_006BC740(item, j);
+                    if (other != self && lift_field<uint8_t>(other, 0x14c) == 0x62) {
+                        int32_t local_idx = 0;
+                        if (!ext_0072BEC0(other, arg1, arg2, &local_idx)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ext_0072BEC0(self, arg1, arg2, arg3);
+}
+} // namespace lift_0072BE10
+
+// [0x00727E30]
+namespace lift_00727E30 {
+// @name Unknown::writeInt64_00727E30
+// @class Unknown
+// @summary Writes a 64-bit integer value to the stream in text or binary mode, updating counts and error state.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x25c int32_t field_0x25c
+// @field Unknown +0x260 int32_t field_0x260
+// @field Unknown +0x26c int32_t field_0x26c
+// @field Unknown +0x270 int32_t field_0x270
+// @field Unknown +0xee8 int32_t field_0xee8
+// @field Unknown +0xeec int32_t field_0xeec
+// @field Unknown +0xef0 uint8_t field_0xef0
+
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+extern int (__cdecl* mem_00925218)(char* buf, const char* fmt, ...);
+
+extern void __thiscall fn_00727E30(void* self, int64_t val) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* err_obj = base + 0xef0;
+
+    if (ext_006E7460(err_obj) > -1) {
+        return;
+    }
+
+    void* stream = *reinterpret_cast<void**>(base + 0x10);
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    using CanWriteFn = uint8_t(__thiscall*)(void*);
+    if (reinterpret_cast<CanWriteFn>(vtbl[0x2c / 4])(stream) == 0) {
+        return;
+    }
+
+    if (*reinterpret_cast<int32_t*>(base + 0x25c) == 0) {
+        ext_006E7410(err_obj, 0xa, 0xaad040);
+    }
+
+    if (*reinterpret_cast<uint8_t*>(base + 0x15) == 0) {
+        char buf[1024];
+        const char* fmt = (*reinterpret_cast<int32_t*>(base + 0x25c) > 1)
+                              ? reinterpret_cast<const char*>(0xaad098)
+                              : reinterpret_cast<const char*>(0xaa92d4);
+        mem_00925218(buf, fmt, val);
+
+        stream = *reinterpret_cast<void**>(base + 0x10);
+        vtbl = *reinterpret_cast<void***>(stream);
+        using WriteStrFn = void(__cdecl*)(void*, const char*);
+        reinterpret_cast<WriteStrFn>(vtbl[0x3c / 4])(stream, buf);
+
+        int32_t col = *reinterpret_cast<int32_t*>(base + 0xeec) + static_cast<int32_t>(std::strlen(buf));
+        *reinterpret_cast<int32_t*>(base + 0xeec) = col;
+        if (col > 0x78) {
+            stream = *reinterpret_cast<void**>(base + 0x10);
+            vtbl = *reinterpret_cast<void***>(stream);
+            reinterpret_cast<WriteStrFn>(vtbl[0x3c / 4])(stream, reinterpret_cast<const char*>(0xaad034));
+
+            for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(base + 0xee8); ++i) {
+                stream = *reinterpret_cast<void**>(base + 0x10);
+                vtbl = *reinterpret_cast<void***>(stream);
+                reinterpret_cast<WriteStrFn>(vtbl[0x3c / 4])(stream, reinterpret_cast<const char*>(0xaa9490));
+            }
+            *reinterpret_cast<int32_t*>(base + 0xeec) = *reinterpret_cast<int32_t*>(base + 0xee8);
+        }
+    } else {
+        using WriteBytesFn = void(__thiscall*)(void*, const void*, uint32_t);
+        stream = *reinterpret_cast<void**>(base + 0x10);
+        vtbl = *reinterpret_cast<void***>(stream);
+        uint8_t tag = 0x4c;
+        reinterpret_cast<WriteBytesFn>(vtbl[0x1c / 4])(stream, &tag, 1);
+
+        if (*reinterpret_cast<uint8_t*>(base + 0x16) != 0) {
+            uint64_t uval = static_cast<uint64_t>(val);
+            uint8_t be_bytes[8] = {
+                static_cast<uint8_t>((uval >> 56) & 0xff),
+                static_cast<uint8_t>((uval >> 48) & 0xff),
+                static_cast<uint8_t>((uval >> 40) & 0xff),
+                static_cast<uint8_t>((uval >> 32) & 0xff),
+                static_cast<uint8_t>((uval >> 24) & 0xff),
+                static_cast<uint8_t>((uval >> 16) & 0xff),
+                static_cast<uint8_t>((uval >> 8) & 0xff),
+                static_cast<uint8_t>(uval & 0xff)
+            };
+            stream = *reinterpret_cast<void**>(base + 0x10);
+            vtbl = *reinterpret_cast<void***>(stream);
+            reinterpret_cast<WriteBytesFn>(vtbl[0x1c / 4])(stream, be_bytes, 8);
+        } else {
+            stream = *reinterpret_cast<void**>(base + 0x10);
+            vtbl = *reinterpret_cast<void***>(stream);
+            reinterpret_cast<WriteBytesFn>(vtbl[0x1c / 4])(stream, &val, 8);
+        }
+
+        int32_t idx = *reinterpret_cast<int32_t*>(base + 0x260);
+        *reinterpret_cast<int32_t*>(base + 0x26c + idx * 16) += 1;
+        int32_t idx2 = *reinterpret_cast<int32_t*>(base + 0x260);
+        *reinterpret_cast<int32_t*>(base + 0x270 + idx2 * 16) += 9;
+    }
+
+    *reinterpret_cast<int32_t*>(base + 0x25c) += 1;
+    stream = *reinterpret_cast<void**>(base + 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    using GetErrFn = int32_t(__thiscall*)(void*);
+    if (reinterpret_cast<GetErrFn>(vtbl[0x30 / 4])(stream) != 0) {
+        ext_006E7440(err_obj, 0xb);
+    }
+}
+} // namespace lift_00727E30
