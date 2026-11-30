@@ -516,6 +516,7 @@ struct Unknown_Fields {
     // +0x8   void* field_0x08         (end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t field_0x08 (element count, reset to 0)  (evidence: 0x005DFEE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD vtable1 (set to 0x00951F3C, then 0x0095200C)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*[4] slot_0x08 (stride 0x3C)  (evidence: 0x00542740) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t* rangeEnd (on the range object returned by vtable slot 3)  (evidence: 0x004E77E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t field_0x08 (inner container end pointer; count = (end - begin) / 4)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (child pointer table base; element i at +0x08 + 60*i)  (evidence: 0x00540D00) // CONFLICT: multiple definitions at +0x8
@@ -2603,6 +2604,7 @@ struct Unknown_Fields {
     // +0x108 void*                    field_0x108  (evidence: 0x006A9290) // CONFLICT: multiple definitions at +0x108
     // +0x108 uint8_t                  flag  (evidence: 0x0072DBE0) // CONFLICT: multiple definitions at +0x108
     // +0x10C int32_t                  count  (evidence: 0x006D5010) // CONFLICT: multiple definitions at +0x10C
+    // +0x10C TreeMap                  entries  (evidence: 0x00542740) // CONFLICT: multiple definitions at +0x10C
     // +0x10C TreeMap                  entryMap  (evidence: 0x005426F0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint8_t field_0x10c (only its address is passed to ext_006B9E60)  (evidence: 0x0072DBE0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint32_t                 field_0x10C  (evidence: 0x007155B0, 0x0071C700) // CONFLICT: multiple definitions at +0x10C

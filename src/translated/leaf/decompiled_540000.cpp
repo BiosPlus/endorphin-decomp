@@ -3571,3 +3571,55 @@ void fn_005426F0(void* self, const void* key) {
     }
 }
 } // namespace lift_005426F0
+
+// [0x00542740]
+namespace lift_00542740 {
+void __thiscall ext_00540E10(void* self, int32_t value);
+void* __thiscall ext_00541580(void* self, const void* arg0);
+void __thiscall ext_00541630(void* self, uint8_t key_buf[28]);
+void* __thiscall ext_005DF5C0(void* self, uint8_t key[28]);
+
+extern void (__thiscall* mem_00924FE0)(void* dst, const void* src);
+extern void (__thiscall* mem_00924FE4)(void* dst, const char* src);
+extern const char* mem_00A44BB8[4];
+
+// @name Unknown::removeAndReplaceEntry
+// @class Unknown
+// @summary Looks up an object's name in a map at +0x10C, updates matching slots at +0x8..+0xF8 with fallback entries, and erases the object's entry.
+// @field Unknown +0x08 void*[4] slot_0x08 (stride 0x3C)
+// @field Unknown +0x10C TreeMap entries
+void __thiscall fn_00542740(void* self, void* obj) {
+    if (!obj) {
+        return;
+    }
+
+    using GetNameFn = const void* (__thiscall*)(void*);
+    auto get_name = [&]() -> const void* {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        return reinterpret_cast<GetNameFn>(vtable[7])(obj);
+    };
+
+    void* map = static_cast<uint8_t*>(self) + 0x10C;
+
+    uint8_t key_buf[28];
+    mem_00924FE0(key_buf, get_name());
+    if (!ext_005DF5C0(map, key_buf)) {
+        return;
+    }
+
+    uint8_t* slot = static_cast<uint8_t*>(self) + 0x8;
+    for (int i = 0; i < 4; ++i) {
+        if (*reinterpret_cast<void**>(slot) == obj) {
+            uint8_t fallback_key[28];
+            mem_00924FE4(fallback_key, mem_00A44BB8[i]);
+            void* fallback_val = ext_00541580(map, fallback_key);
+            ext_00540E10(slot, static_cast<int32_t>(reinterpret_cast<uintptr_t>(fallback_val)));
+        }
+        slot += 0x3C;
+    }
+
+    uint8_t erase_key[28];
+    mem_00924FE0(erase_key, get_name());
+    ext_00541630(map, erase_key);
+}
+} // namespace lift_00542740
