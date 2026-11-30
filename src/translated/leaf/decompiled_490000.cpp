@@ -5731,3 +5731,80 @@ void __thiscall fn_00496220(void* self) {
     }
 }
 } // namespace lift_00496220
+
+// [0x00491B60]
+namespace lift_00491B60 {
+extern void ext_00405FB0(void* self);
+extern void* ext_0048FB80(uint32_t count);
+extern char* ext_00491620(char* first, char* last, char* dest);
+extern void ext_00491730(char* first, char* last);
+extern void ext_006A5C5C(void* ptr);
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline char* addrToPtr(uint32_t a) {
+    return reinterpret_cast<char*>(static_cast<uintptr_t>(a));
+}
+} // namespace
+
+// @name Unknown::reserveElems124_00491B60
+// @class Unknown
+// @summary Reserves capacity for at least count 124-byte (0x7C) elements; copy-constructs existing elements into a new buffer, destroys and frees the old buffer, and throws std::length_error on count overflow.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0c uint32_t capEnd
+void fn_00491B60(void* self, uint32_t count) {
+    if (count > 0x2108421u) {
+        ext_00405FB0(self);
+    }
+
+    uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
+    uint32_t cap = 0;
+    if (oldBegin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x0c) - oldBegin) / 124);
+    }
+    if (cap >= count) {
+        return;
+    }
+
+    char* newBuf = static_cast<char*>(ext_0048FB80(count));
+    try {
+        uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (lift_field<uint32_t>(self, 0x04) > end) {
+            callInvalidParameter();
+        }
+        uint32_t first = lift_field<uint32_t>(self, 0x04);
+        if (first > lift_field<uint32_t>(self, 0x08)) {
+            callInvalidParameter();
+        }
+        ext_00491620(addrToPtr(first), addrToPtr(end), newBuf);
+    } catch (...) {
+        ext_006A5C5C(newBuf);
+        throw;
+    }
+
+    uint32_t oldCount = 0;
+    if (oldBegin != 0) {
+        oldCount = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - oldBegin) / 124);
+        ext_00491730(addrToPtr(oldBegin), addrToPtr(lift_field<uint32_t>(self, 0x08)));
+        ext_006A5C5C(addrToPtr(oldBegin));
+    }
+
+    uint32_t newAddr = ptrToAddr(newBuf);
+    lift_field<uint32_t>(self, 0x0c) = newAddr + count * 124u;
+    lift_field<uint32_t>(self, 0x08) = newAddr + oldCount * 124u;
+    lift_field<uint32_t>(self, 0x04) = newAddr;
+}
+} // namespace lift_00491B60
