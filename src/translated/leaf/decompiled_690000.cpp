@@ -3126,3 +3126,45 @@ void fn_00695390(void* self, uint32_t seed, uint8_t flag) {
     ext_00695240(self);
 }
 } // namespace lift_00695390
+
+// [0x0069B920]
+namespace lift_0069B920 {
+extern void ext_006A5C5C(void* p);
+void ext_0048A120(uint8_t* begin, uint8_t* end, void* extra);
+void ext_004026E0(void* self);
+void ext_00672D10(void* self);
+
+// @name SomeContainer::Destroy
+// @class SomeContainer
+// @summary Frees owned buffers (+0x74, +0x60 vector, +0x54), then tidies string vectors at +0x40, +0x30, +0x20.
+// @field SomeContainer +0x74 void* buf74
+// @field SomeContainer +0x78 void* buf78
+// @field SomeContainer +0x7c void* buf7c
+// @field SomeContainer +0x64 uint8_t* vecBegin
+// @field SomeContainer +0x68 uint8_t* vecEnd
+// @field SomeContainer +0x6c void* vecCap
+// @field SomeContainer +0x54 void* buf54
+// @field SomeContainer +0x58 void* buf58
+// @field SomeContainer +0x5c void* buf5c
+void fn_0069B920(void* self)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto f = [&](int off) -> void*& { return *reinterpret_cast<void**>(base + off); };
+
+    if (f(0x74)) ext_006A5C5C(f(0x74));
+    f(0x74) = nullptr; f(0x78) = nullptr; f(0x7c) = nullptr;
+
+    if (f(0x64)) {
+        ext_0048A120(static_cast<uint8_t*>(f(0x64)), static_cast<uint8_t*>(f(0x68)), base + 0x60);
+        ext_006A5C5C(f(0x64));
+    }
+    f(0x64) = nullptr; f(0x68) = nullptr; f(0x6c) = nullptr;
+
+    if (f(0x54)) ext_006A5C5C(f(0x54));
+    f(0x54) = nullptr; f(0x58) = nullptr; f(0x5c) = nullptr;
+
+    ext_004026E0(base + 0x40);
+    ext_00672D10(base + 0x30);
+    ext_00672D10(base + 0x20);
+}
+} // namespace lift_0069B920

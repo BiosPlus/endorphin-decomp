@@ -11,5 +11,14 @@ struct SomeContainer_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0041AFF0, 0x004F1BD0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0041AFF0, 0x004F1BD0)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x0041AFF0, 0x004F1BD0)
+    // +0x54  void*                    buf54  (evidence: 0x0069B920)
+    // +0x58  void*                    buf58  (evidence: 0x0069B920)
+    // +0x5C  void*                    buf5c  (evidence: 0x0069B920)
+    // +0x64  uint8_t*                 vecBegin  (evidence: 0x0069B920)
+    // +0x68  uint8_t*                 vecEnd  (evidence: 0x0069B920)
+    // +0x6C  void*                    vecCap  (evidence: 0x0069B920)
+    // +0x74  void*                    buf74  (evidence: 0x0069B920)
+    // +0x78  void*                    buf78  (evidence: 0x0069B920)
+    // +0x7C  void*                    buf7c  (evidence: 0x0069B920)
 };
 } // namespace lifted_layout
