@@ -852,3 +852,64 @@ extern void __thiscall fn_00586D50(void* self, uint32_t arg0, const void* arg1, 
     ext_00586D00(static_cast<char*>(self) - 4);
 }
 } // namespace lift_00586D50
+
+// [0x0058A3E0]
+namespace lift_0058A3E0 {
+extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx);
+extern void* __thiscall ext_004C48B0(void* self, const void* key, uint32_t typeIndex);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+
+extern void* mem_00924FF4;
+extern uint8_t mem_00B3F838;
+extern uint8_t mem_00B3F8E0;
+
+// @name AnimatableTransform::vfunc_0_off_8
+// @class AnimatableTransform
+// @summary Initializes or binds an animation channel/track object from the tree map for the given index.
+// @field AnimatableTransform +0xEC void* field_0xEC
+// @field AnimatableTransform +0x11C void* field_0x11C
+extern void __thiscall fn_0058A3E0(void* self, void* treeMap, int32_t idx, uint8_t force) {
+    char* base = reinterpret_cast<char*>(self) - 8;
+    if (force == 0) {
+        using CheckFn = uint8_t(__thiscall*)(void*, int32_t);
+        void** vtable = *reinterpret_cast<void***>(base);
+        auto check = reinterpret_cast<CheckFn>(vtable[0xDC / 4]);
+        if (check(base, idx) == 0) {
+            return;
+        }
+    }
+
+    using StrDtor = void(__thiscall*)(void*);
+    using ObjVfn20 = void*(__thiscall*)(void*, void*, const void*);
+    using ReleaseVfn78 = void(__thiscall*)(void*, void*);
+
+    alignas(8) unsigned char strBuf[0x1C];
+    void* pair[2] = {nullptr, nullptr};
+
+    if (idx == 6 || idx < 3) {
+        ext_0058A200(base, strBuf, 6);
+        void* obj = ext_004C48B0(treeMap, strBuf, 1);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strBuf);
+
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(obj) + 0x20) = 1;
+        void** objVtable = *reinterpret_cast<void***>(obj);
+        void* res = reinterpret_cast<ObjVfn20>(objVtable[0x20 / 4])(obj, pair, &mem_00B3F8E0);
+        ext_0041CF50(reinterpret_cast<char*>(self) + 0x11C, res);
+    } else {
+        ext_0058A200(base, strBuf, idx);
+        void* obj = ext_004C48B0(treeMap, strBuf, 0);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strBuf);
+
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(obj) + 0x20) = 1;
+        void** objVtable = *reinterpret_cast<void***>(obj);
+        const void* entry = &mem_00B3F838 + idx * 28;
+        void* res = reinterpret_cast<ObjVfn20>(objVtable[0x20 / 4])(obj, pair, entry);
+        ext_0041CF50(reinterpret_cast<char*>(self) + idx * 8 + 0xEC, res);
+    }
+
+    if (pair[1] != nullptr) {
+        void** pairVtable = *reinterpret_cast<void***>(pair[1]);
+        reinterpret_cast<ReleaseVfn78>(pairVtable[0x78 / 4])(pair[1], pair);
+    }
+}
+} // namespace lift_0058A3E0
