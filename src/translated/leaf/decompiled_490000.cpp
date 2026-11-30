@@ -4197,3 +4197,49 @@ void* fn_00495140(void* self, const void* key) {
     return result;
 }
 } // namespace lift_00495140
+
+// [0x004951F0] sub_004951F0 (86 bytes)
+namespace lift_004951F0 {
+// Known callee 0x00495140: Unknown::castFoundEntry_00495140 (stdcall, one stack arg, returns void*)
+extern void* __stdcall ext_00495140(const void* key);
+// Known callee 0x00586140: thiscall (self in ecx), one stack arg, returns void*
+extern void* __thiscall ext_00586140(void* self, const void* arg);
+// Known callee 0x006A6E9E: IAT jump thunk to MSVCR80!__RTDynamicCast (cdecl, 5 args)
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType,
+                                      const void* targetType, int32_t isReference);
+extern int mem_00A34650;
+extern int mem_00924FC8; // IAT slot: holds MSVCP80 string-compare function address
+extern int mem_00A30158; // RTTI type_info object (address is passed)
+extern int mem_00A2E2BC; // RTTI type_info object (address is passed)
+
+// @name Unknown::castFoundEntryChecked_004951F0
+// @class Unknown
+// @summary Looks up an entry by key; if found and the key matches the global string, dynamic_casts the entry's sub-object to the fixed RTTI type, otherwise returns the found entry (NULL if not found).
+// (no struct fields are accessed directly; `self` is an entry pointer, not a field of Unknown)
+void* __stdcall fn_004951F0(const void* key, const void* unusedArg) {
+    (void)unusedArg;
+
+    void* found = ext_00495140(key);
+    if (found == nullptr) {
+        return nullptr;
+    }
+
+    // Global compare value (the 32-bit value stored at mem_00A34650).
+    const void* compareValue =
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A34650)));
+    // IAT slot value is the address of the MSVCP80 comparison function (__cdecl, 2 args).
+    using StringCompareFn = bool(__cdecl*)(const void*, const void*);
+    auto stringCompare = reinterpret_cast<StringCompareFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC8)));
+
+    if (!stringCompare(key, compareValue)) {
+        return found;
+    }
+
+    void* sub = ext_00586140(found, key);
+    return ext_006A6E9E(sub, 0,
+                        reinterpret_cast<const void*>(&mem_00A2E2BC),
+                        reinterpret_cast<const void*>(&mem_00A30158),
+                        0);
+}
+} // namespace lift_004951F0
