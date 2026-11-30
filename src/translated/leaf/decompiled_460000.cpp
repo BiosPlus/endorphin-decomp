@@ -5363,3 +5363,62 @@ void __thiscall fn_00469410(void* self, uint32_t index) {
     ext_0065C650(lock);
 }
 } // namespace lift_00469410
+
+// [0x0046FC50] sub_0046FC50 (233 bytes)
+namespace lift_0046FC50 {
+// Callee 0x0046F860: thiscall, no stack args; leaves a double in st0 (consumed as first scale input).
+extern double fn_0046F860(void* self);
+// Known callee 0x00642620: member forwarding thunk; takes self only, returns float in st0 (from sub_006488F0).
+extern float ext_00642620(void* self);
+// Known callee 0x0067B2F0: InitInverseScalesAndZeroOffset (thiscall, two double args, callee pops 0x10).
+extern void ext_0067B2F0(void* self, double a, double b);
+// Known callee 0x0067B310: InitValueReciprocalZero (thiscall, value + divisor doubles, callee pops 0x10).
+extern void ext_0067B310(void* self, double value, double divisor);
+
+// @name InitScalesAndSubobjectCaches
+// @class Unknown
+// @summary Initializes inverse-scale sub-blocks at +0x1F8/+0x248/+0x1D0/+0x220 from self's int/float inputs, copies +0x27C->+0x218 and +0x270->+0x240, sets +0x1F0 to &self+0x180 and +0x178 to INT_MAX.
+// @field Unknown +0x0F8 void* field_0xF8
+// @field Unknown +0x178 int32_t field_0x178
+// @field Unknown +0x19C float field_0x19C
+// @field Unknown +0x1F0 void* field_0x1F0
+// @field Unknown +0x218 uint32_t field_0x218
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x280 uint32_t field_0x280
+// @field Unknown +0x288 int32_t field_0x288
+void fn_0046FC50(void* self) {
+    auto* const base = static_cast<uint8_t*>(self);
+
+    // First scale block: a = (double)int32 @+0x288, b = return value of sub_0046F860.
+    const double v0 = fn_0046F860(self);
+    ext_0067B2F0(base + 0x1F8, static_cast<double>(lift_field<int32_t>(self, 0x288)), v0);
+
+    lift_field<uint32_t>(self, 0x218) = lift_field<uint32_t>(self, 0x27C);
+
+    // Subobject at +0xF8 supplies a float scale; passed to the forwarding thunk (stack double is unused by it).
+    void* const sub_f8 = lift_field<void*>(self, 0xF8);
+    const float f_a = lift_field<float>(sub_f8, 0x138);
+    const float r_a = ext_00642620(base + 0xD4);
+
+    // Value/reciprocal block: value = thunk result, divisor = the same float scale loaded above.
+    ext_0067B310(base + 0x220, static_cast<double>(r_a), static_cast<double>(f_a));
+
+    lift_field<uint32_t>(self, 0x240) = lift_field<uint32_t>(self, 0x270);
+
+    // Second scale block: b = float scale re-read from the +0xF8 subobject.
+    void* const sub_f8b = lift_field<void*>(self, 0xF8);
+    const float g = lift_field<float>(sub_f8b, 0x138);
+    ext_0067B2F0(base + 0x248, static_cast<double>(lift_field<int32_t>(self, 0x288)), static_cast<double>(g));
+
+    // Third scale block: b = float @+0x19C; copies dword +0x280 -> +0x268.
+    const float h = lift_field<float>(self, 0x19C);
+    lift_field<uint32_t>(self, 0x268) = lift_field<uint32_t>(self, 0x280);
+    ext_0067B2F0(base + 0x1D0, static_cast<double>(lift_field<int32_t>(self, 0x288)), static_cast<double>(h));
+
+    lift_field<void*>(self, 0x1F0) = base + 0x180;
+    lift_field<int32_t>(self, 0x178) = 0x7FFFFFFF;
+}
+} // namespace lift_0046FC50
