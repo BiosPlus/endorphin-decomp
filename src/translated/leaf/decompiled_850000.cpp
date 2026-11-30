@@ -2659,3 +2659,68 @@ extern int32_t fn_0085A270(void* self, const void* str, uint32_t len, int32_t hi
     return static_cast<int32_t>(count);
 }
 } // namespace lift_0085A270
+
+// [0x0085E5C0] sub_0085E5C0 (201 bytes)
+namespace lift_0085E5C0 {
+// Known callee 0x0085E3A0: NormalizeStringInPlace (Strips leading control/space chars (<= 0x20) by shifting the string left, turns each ';' into NUL, then strips trailing control/space chars.)
+extern void ext_0085E3A0(void* self);
+// Known callee 0x0085E1F0: strlen (Returns the length of a NUL-terminated byte string (equivalent to C strlen).)
+extern uint32_t ext_0085E1F0(const char* str);
+// Known callee 0x0085E690: ToUpperAscii (Converts an ASCII lowercase letter (a-z) to uppercase; other values are returned unchanged. Result is in AL.)
+extern uint8_t ext_0085E690(uint8_t ch);
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x0085E6A0: StrCaseInsensitiveDiff (Compares two NUL-terminated ASCII strings ignoring case; returns 0 if equal, 1 otherwise.)
+extern int32_t ext_0085E6A0(const char* a, const char* b);
+// Known callee 0x0085E720: BuildPrintable16Ring (Walks len bytes of src, storing each as a printable char (control bytes < 0x20 become '.') into a 16-slot ring buffer that is NUL-terminated after each write.)
+extern void ext_0085E720(const char* src, int len);
+
+// Globals: 6-slot table of 8-byte entries at 0x00ABA970, live entry count at 0x00ABA9D4.
+extern int32_t mem_00ABA9D4;
+extern uint8_t mem_00ABA970[48];
+// Constant pushed as a third argument to ext_0085E720 (not read by its 2-parameter signature).
+extern const char mem_00AC02D0[];
+
+// @name RegisterUpperKeyIfAbsent
+// @summary Normalizes and truncates (max 7 chars) the string in place, uppercases it, and if no 8-byte table entry matches it case-insensitively and the count is <= 5, appends it to the table and logs the table via ext_0085E720.
+void fn_0085E5C0(char* str) {
+    if (mem_00ABA9D4 > 5) {
+        return;
+    }
+
+    ext_0085E3A0(str);
+
+    int32_t len = static_cast<int32_t>(ext_0085E1F0(str));
+    if (len < 1) {
+        return;
+    }
+    if (len > 7) {
+        str[7] = '\0';
+        len = 7;
+    }
+
+    for (int32_t i = 0; i < len; ++i) {
+        str[i] = static_cast<char>(ext_0085E690(static_cast<uint8_t>(str[i])));
+    }
+
+    // Search the 6 table slots for a case-insensitive match. The 8-byte slot is copied
+    // into a 12-byte local buffer (bytes 8..11 zeroed here; the original left them unset).
+    char entry[12] = {};
+    for (uint8_t* slot = mem_00ABA970; slot < mem_00ABA970 + 48; slot += 8) {
+        ext_0085D530(reinterpret_cast<uint8_t*>(entry), slot, 8);
+        if (ext_0085E6A0(entry, str) == 0) {
+            return; // already present
+        }
+    }
+
+    // Not found: append the normalized string at slot [count].
+    int32_t count = mem_00ABA9D4;
+    ext_0085D530(mem_00ABA970 + 8 * count,
+                 reinterpret_cast<const uint8_t*>(str),
+                 static_cast<uint32_t>(len));
+    mem_00ABA9D4 = count + 1;
+
+    (void)&mem_00AC02D0;
+    ext_0085E720(reinterpret_cast<const char*>(mem_00ABA970), 0x30);
+}
+} // namespace lift_0085E5C0
