@@ -7260,3 +7260,75 @@ void __stdcall sub_00708BD0(void* obj) {
     }
 }
 } // namespace lift_00708BD0
+
+// [0x007070D0]
+namespace lift_007070D0 {
+// @name sub_007070D0
+// @summary Matches a colon-delimited prefix of arg2 against a suffix of arg1 and writes the remaining suffix of arg2 into out.
+
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern uint32_t __thiscall ext_006B99C0(void* self);
+extern void* __thiscall ext_006BA920(void* self, void* dst, uint32_t count);
+extern uint8_t __thiscall ext_006BA780(void* self, void* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t* __thiscall ext_006BA2C0(void* self, uint32_t index);
+extern void* __thiscall ext_006B9960(void* self);
+extern void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+
+extern void* __cdecl fn_007070D0(void* arg1, void* arg2, void* out) {
+    uint8_t local_str[0x4c];
+    uint8_t tmp_buf[0x4c];
+    uint8_t tmp_buf2[0x4c];
+
+    ext_006B9D20(local_str, arg2);
+
+    while (!ext_006B9950(local_str)) {
+        uint32_t len1 = ext_006B99C0(arg1);
+        uint32_t len_local = ext_006B99C0(local_str);
+        if (len1 >= len_local) {
+            uint32_t count = ext_006B99C0(local_str);
+            void* tmp = ext_006BA920(arg1, tmp_buf, count);
+            uint8_t matched = ext_006BA780(tmp, local_str);
+            ext_006B9D70(tmp_buf);
+            if (matched) {
+                uint32_t len2 = ext_006B99C0(arg2);
+                uint32_t len_matched = ext_006B99C0(local_str);
+                if (len2 > len_matched) {
+                    uint32_t rem = len2 - len_matched - 1;
+                    void* tail = ext_006BA920(arg2, tmp_buf2, rem);
+                    ext_006B9E60(out, tail);
+                    ext_006B9D70(tmp_buf2);
+                } else {
+                    ext_006B9960(out);
+                }
+                ext_006B9D70(local_str);
+                return out;
+            }
+        }
+
+        uint32_t idx = ext_006B99C0(local_str) - 1;
+        bool found_colon = false;
+        while (idx != 0) {
+            if (*ext_006BA2C0(local_str, idx) == ':') {
+                found_colon = true;
+                break;
+            }
+            idx--;
+        }
+
+        if (found_colon && idx > 0) {
+            void* prefix = ext_006BA890(local_str, tmp_buf2, static_cast<int32_t>(idx));
+            ext_006B9E60(local_str, prefix);
+            ext_006B9D70(tmp_buf2);
+        } else {
+            ext_006B9960(local_str);
+        }
+    }
+
+    ext_006B9E60(out, arg2);
+    ext_006B9D70(local_str);
+    return out;
+}
+} // namespace lift_007070D0
