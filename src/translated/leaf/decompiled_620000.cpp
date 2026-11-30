@@ -8550,7 +8550,6 @@ namespace lift_00620BC0 {
 // @name Unknown::registerTypeNameStrings_00620BC0
 // @class Unknown (free function; no receiver)
 // @summary Builds two std::string temps from globals, passes them to the guarded container init/insert helper, then runs the two type-name registration helpers.
-// @field Unknown +0x00 void* vtable
 
 // Callees and IAT slots (kept from the original asm).
 extern void* __stdcall ext_006798D0(void* a, void* b);
