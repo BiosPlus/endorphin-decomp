@@ -8666,3 +8666,53 @@ extern void* __thiscall fn_0055DF80(void* self, const void* nameStr) {
     return matchedRoot ? rootObj : found;
 }
 } // namespace lift_0055DF80
+
+// [0x0055F3D0]
+namespace lift_0055F3D0 {
+// @name buildNodeHierarchyFromVirtualCode
+// @summary Sets a node's stripped virtual-code name and recursively constructs child AnimatableTransform nodes from a source node's children.
+// @field AnimatableTransform +0x00 uint32_t vtable_0
+// @field AnimatableTransform +0x04 uint32_t vtable_4
+// @field AnimatableTransform +0x08 uint32_t vtable_8
+// @field AnimatableTransform +0x0C uint32_t vtable_C
+// @field AnimatableTransform +0x150 uint32_t field_0x150
+
+
+void* __stdcall ext_0055DBD0(void* outStr, void* obj);
+int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0058F200(void* self);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+void* __thiscall ext_006C28D0(void* self, uint32_t index);
+extern void(__thiscall* mem_00924FF4)(void* self);
+
+void __thiscall fn_0055F3D0(void* self, void* dstNode, void* srcNode) {
+    uint8_t nameStr[28] = {};
+    ext_0055DBD0(nameStr, srcNode);
+
+    void** vtable = *reinterpret_cast<void***>(dstNode);
+    auto setName = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x5C / 4]);
+    setName(dstNode, nameStr);
+
+    int32_t count = ext_006C2860(srcNode, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006A5C62(0x154);
+        if (child != nullptr) {
+            ext_0058F200(child);
+            lift_field<uint32_t>(child, 0x150) = 0x00928EACu;
+            lift_field<uint32_t>(child, 0x00) = 0x0092912Cu;
+            lift_field<uint32_t>(child, 0x04) = 0x009290E4u;
+            lift_field<uint32_t>(child, 0x08) = 0x009290A4u;
+            lift_field<uint32_t>(child, 0x0C) = 0x00929054u;
+            lift_field<uint32_t>(child, 0x150) = 0x00929040u;
+        }
+
+        ext_00587920(dstNode, child, 1);
+        void* srcChild = ext_006C28D0(srcNode, static_cast<uint32_t>(i));
+        fn_0055F3D0(self, child, srcChild);
+        count = ext_006C2860(srcNode, 0);
+    }
+
+    mem_00924FF4(nameStr);
+}
+} // namespace lift_0055F3D0
