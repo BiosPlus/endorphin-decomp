@@ -4502,3 +4502,70 @@ void __thiscall fn_004242A0(void* self) {
     ext_00422CF0(self, checked);
 }
 } // namespace lift_004242A0
+
+// [0x0042EF30] sub_0042EF30 (283 bytes)
+namespace lift_0042EF30 {
+// @name Unknown::computeClientWidthPerItem
+// @class Unknown
+// @summary Copies a 28-byte-element range via 0x00406510/0x00665570, then stores client width divided by the element count (or the width alone when the range is empty) through the out pointer.
+// @field Unknown +0x20 HWND hwnd
+
+extern uint32_t ext_00406510(void* self, void* a1, void* a2, uint32_t a3, void* a4, uint32_t a5);
+extern uint32_t ext_00665570(void* a1, const void* a2, void* a3, void* self);
+extern int32_t ext_006A6DE0(double value);
+extern void* mem_00924300; // MFC80!ord_876 (IAT slot)
+extern void* mem_0092566C; // USER32!GetClientRect (IAT slot)
+extern void* mem_00924FE4; // MSVCP80 basic_string ctor (replaced by std::string)
+extern void* mem_00924FF4; // MSVCP80 basic_string dtor (replaced by std::string)
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+
+namespace {
+typedef const char* (*Ord876Fn)(void* self);
+typedef BOOL (*GetClientRectFn)(HWND hwnd, int32_t* rect);
+} // namespace
+
+void fn_0042EF30(void* self, void* arg1, void* range, int32_t* out) {
+    // range: 28-byte-element vector-like object, +0x04 = begin, +0x08 = end.
+    const uint32_t begin0 = lift_field<uint32_t>(range, 0x04);
+    const uint32_t end0 = lift_field<uint32_t>(range, 0x08);
+    if (begin0 > end0) {
+        // Original calls CRT _invalid_parameter_noinfo via mem_00925134 (boilerplate).
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    uint32_t pair[2] = {};
+    ext_00406510(range, pair, range, begin0, range, end0);
+
+    {
+        const char* name = (*reinterpret_cast<Ord876Fn*>(&mem_00924300))(arg1);
+        // std::string ctor/dtor (MSVCP80 mem_00924FE4 / mem_00924FF4) become RAII here.
+        (void)&mem_00924FE4;
+        (void)&mem_00924FF4;
+        std::string tmp(name);
+        ext_00665570(&tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00ACDB08u)), range, &tmp);
+    }
+
+    int32_t rc[4] = {}; // RECT: left, top, right, bottom
+    (*reinterpret_cast<GetClientRectFn*>(&mem_0092566C))(lift_field<HWND>(self, 0x20), rc);
+    const int32_t width = rc[2] - rc[0];
+
+    const uint32_t begin = lift_field<uint32_t>(range, 0x04);
+    if (begin == 0) {
+        *out = width;
+        return;
+    }
+
+    const uint32_t end = lift_field<uint32_t>(range, 0x08);
+    const int32_t count = static_cast<int32_t>(end - begin) / 28;
+    if (count == 0) {
+        *out = width;
+        return;
+    }
+
+    // Negative counts are treated as unsigned (+2^32), matching the x87 fixup.
+    const double divisor = static_cast<double>(static_cast<uint32_t>(count));
+    const double ratio = static_cast<double>(width) / divisor;
+    *out = ext_006A6DE0(ratio);
+}
+} // namespace lift_0042EF30
