@@ -6321,3 +6321,44 @@ void* fn_00403180(void* self, uint32_t arg0) {
     return self;
 }
 } // namespace lift_00403180
+
+// [0x00401F10] sub_00401F10 (168 bytes)
+namespace lift_00401F10 {
+// @name sub_00401F10
+// @summary Constructor calling base constructor, setting vtables, and allocating two sub-objects at +0x46C and +0x470.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x46C void* field_0x46C
+// @field Unknown +0x470 void* field_0x470
+
+
+extern void* __thiscall ext_00558C10(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004032D0(void* self, uint32_t arg1);
+extern void* __thiscall ext_00403380(void* self);
+extern int mem_00928F54;
+extern int mem_00928F48;
+
+void* __thiscall fn_00401F10(void* self) {
+    ext_00558C10(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x928F54u;
+    (void)&mem_00928F54;
+    lift_field<uint32_t>(self, 0x04) = 0x928F48u;
+    (void)&mem_00928F48;
+
+    void* obj1 = ext_006A5C62(0x510);
+    if (obj1 != nullptr) {
+        obj1 = ext_004032D0(obj1, 0);
+    }
+    lift_field<void*>(self, 0x46C) = obj1;
+
+    void* obj2 = ext_006A5C62(0xEC);
+    if (obj2 != nullptr) {
+        obj2 = ext_00403380(obj2);
+    }
+    lift_field<void*>(self, 0x470) = obj2;
+
+    return self;
+}
+} // namespace lift_00401F10
