@@ -50,6 +50,7 @@ uint32_t fn_00647F00(void* self) {
 }
 } // namespace lift_00648480
 } // namespace lift_00647F00
+#include <stdint.h>
 
 // [0x00647F30] sub_00647F30 (18 bytes)
 namespace lift_00647F30 {
@@ -5735,3 +5736,32 @@ void fn_006413D0(void* self, void* ret, const uint8_t* val) {
     out->inserted = 1;
 }
 } // namespace lift_006413D0
+
+// [0x00648B40]
+namespace lift_00648B40 {
+extern void* __fastcall ext_0063F530(void* self, int edx_unused, uint32_t key, int a, int b);
+extern uint32_t mem_00A9F418;
+extern uint32_t mem_00A9F2A0;
+
+static inline uint32_t pick(uint32_t v) {
+    if (v == 0xB53A34u || v == 0xB53B30u || v == 0xB53AB0u || v == 0xB53A70u || v == 0xB53AF0u)
+        return 0xB53B30u;
+    return v;
+}
+
+// @name Unknown::applyNamedEntriesToSubObjects
+// @class Unknown
+// @summary Looks up two named entries on arg and forwards each (normalized) result to vtable slot 1 of the objects at +0x28 and +0x2c.
+// @field Unknown +0x28 void* subObjA
+// @field Unknown +0x2c void* subObjB
+extern void __fastcall fn_00648B40(void* self, int edx_unused, void* arg) {
+    (void)edx_unused;
+    char* base = (char*)self;
+    void* objA = *(void**)(base + 0x28);
+    uint32_t r = pick((uint32_t)(uintptr_t)ext_0063F530(arg, 0, mem_00A9F418, 0, 1));
+    (*(void(__thiscall**)(void*, uint32_t))(*(char**)objA + 4))(objA, r);
+    void* objB = *(void**)(base + 0x2c);
+    r = pick((uint32_t)(uintptr_t)ext_0063F530(arg, 0, mem_00A9F2A0, 0, 1));
+    (*(void(__thiscall**)(void*, uint32_t))(*(char**)objB + 4))(objB, r);
+}
+} // namespace lift_00648B40
