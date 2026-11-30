@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct DynamicArray_Fields {
     // +0x0   void* self (not accessed directly; passed through to InsertAt)  (evidence: 0x006E89B0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   int32_t                  count  (evidence: 0x006C4D70, 0x006D2170, 0x007205F0, 0x00754760) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  count  (evidence: 0x006C4D70, 0x006D2170, 0x006E8DA0, 0x007205F0, 0x00754760) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  field_0x00  (evidence: 0x00763910, 0x0077C990) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  index  (evidence: 0x006E8910) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  num_blocks  (evidence: 0x006D2170)

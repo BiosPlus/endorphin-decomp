@@ -4458,3 +4458,37 @@ void __thiscall fn_006EF830(void* self, uint32_t index, uint32_t flagBit) {
     ext_006FA950(self, value, flagBit);
 }
 } // namespace lift_006EF830
+
+// [0x006E8DA0]
+namespace lift_006E8DA0 {
+extern void* __fastcall ext_006C3030(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+// @name collectMatchingNodes_006E8DA0
+// @summary Recursively collects nodes whose associated object's vfunc+0x00 matches targetType into a DynamicArray.
+// @field DynamicArray +0x00 int32_t count
+void __thiscall sub_006E8DA0(void* self, void* outArray, uint32_t targetType, void* node)
+{
+    if (!node) {
+        return;
+    }
+
+    if (ext_006C3030(node) != nullptr) {
+        void* obj = ext_006C3030(node);
+        using VFunc0 = uint32_t(__thiscall*)(void*);
+        VFunc0 vfunc0 = (*reinterpret_cast<VFunc0**>(obj))[0];
+        if (vfunc0(obj) == targetType) {
+            int32_t count = *reinterpret_cast<const int32_t*>(outArray);
+            ext_006D2170(outArray, count, &node);
+        }
+    }
+
+    int32_t childCount = ext_006C2860(node, 0);
+    for (int32_t i = 0; i < childCount; ++i) {
+        void* child = ext_006C28D0(node, i);
+        sub_006E8DA0(self, outArray, targetType, child);
+    }
+}
+} // namespace lift_006E8DA0
