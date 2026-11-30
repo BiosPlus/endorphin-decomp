@@ -6427,3 +6427,19 @@ void fn_006D73A0(void* self, void* target) {
     }
 }
 } // namespace lift_006D73A0
+
+// [0x006D2C90]
+namespace lift_006D2C90 {
+// @name initSubsystemAndBumpCounter_006D2C90
+// @summary Calls initSubsystemAndBumpRefCount_00728D90 and increments global counter mem_00B5D770.
+
+
+extern bool ext_00728D90(void);
+extern uint32_t mem_00B5D770;
+
+bool fn_006D2C90(void) {
+    bool res = ext_00728D90();
+    ++mem_00B5D770;
+    return res;
+}
+} // namespace lift_006D2C90
