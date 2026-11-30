@@ -8080,3 +8080,27 @@ void fn_0060B6A0(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_0060B6A0
+
+// [0x0060B890] sub_0060B890 (63 bytes)
+namespace lift_0060B890 {
+// Known callee 0x0060B620: sub_0060B620 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void ext_0060B620(void* this_ptr, uint32_t arg0);
+// Known callee 0x0060B6A0: Unknown::InsertNameIntoSortedVectorStaticInit_0060B6A0
+extern void ext_0060B6A0(void* self, const char* a1);
+// Known callee 0x0060B750: Unknown::InsertNameIntoSortedVectorThrowing_0060B750
+extern void ext_0060B750(void* self, const char* name);
+// Known callee 0x0060B800: sub_0060B800 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
+extern uint32_t* ext_0060B800(void* self, uint32_t* out, uint32_t key);
+extern uint32_t mem_00A9F554;
+
+// @name Unknown::InitTagAndInsertFixedNames_0060B890
+// @class Unknown
+// @summary Obtains a value via 0x0060B800 into a local slot, passes it with the global mem_00A9F554 to 0x0060B620, then inserts two fixed names into self's sorted vector.
+void fn_0060B890(void* self) {
+    uint32_t tmp = 0;
+    ext_0060B800(self, &tmp, 0);
+    ext_0060B620(&tmp, mem_00A9F554);
+    ext_0060B6A0(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009720A0)));
+    ext_0060B750(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00972080)));
+}
+} // namespace lift_0060B890
