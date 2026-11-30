@@ -4274,3 +4274,56 @@ void fn_006E6AF0(void* self, void* out) {
     }
 }
 } // namespace lift_006E6AF0
+
+// [0x006E6C30] sub_006E6C30 (320 bytes)
+namespace lift_006E6C30 {
+extern uint32_t ext_00711DB0(void* self);
+extern void* ext_0077FB40(void* self);
+extern void ext_006E6AF0(void* self, void* out);
+extern void ext_006D80A0();
+
+// @name Unknown::readPositionByType_006E6C30
+// @class Unknown
+// @summary Queries the target at self->field_0x00 by type: for 0xE/0xF fetches a 4-double record via ext_006E6AF0, for 0xD queries the target's vtable slot +0x88 for a 4-double vector; writes the first three doubles to the three out pointers.
+// @field Unknown +0x00 void* field_0x00
+void fn_006E6C30(void* self, double* outX, double* outY, double* outZ) {
+    void* target = *reinterpret_cast<void**>(self);
+    if (target == nullptr) {
+        return;
+    }
+
+    uint32_t type = ext_00711DB0(*reinterpret_cast<void**>(self));
+    bool useRecord = (type == 0xE);
+    if (!useRecord) {
+        type = ext_00711DB0(*reinterpret_cast<void**>(self));
+        useRecord = (type == 0xF);
+    }
+
+    if (useRecord) {
+        double rec[4];
+        ext_0077FB40(rec);
+        ext_006E6AF0(self, rec);
+        *outX = rec[0];
+        *outY = rec[1];
+        *outZ = rec[2];
+        ext_006D80A0();
+        return;
+    }
+
+    type = ext_00711DB0(*reinterpret_cast<void**>(self));
+    if (type != 0xD) {
+        return;
+    }
+
+    double buf[4] = {0.0, 0.0, 0.0, 1.0};
+    void* obj = *reinterpret_cast<void**>(self);
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    void* slot = *reinterpret_cast<void**>(static_cast<uint8_t*>(vtbl) + 0x88);
+    auto query = reinterpret_cast<void (*)(void*, double*, uint32_t, uint32_t, uint32_t)>(slot);
+    query(obj, buf, 0, 0, 0);
+
+    *outX = buf[0];
+    *outY = buf[1];
+    *outZ = buf[2];
+}
+} // namespace lift_006E6C30
