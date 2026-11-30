@@ -5553,3 +5553,121 @@ extern void* __thiscall fn_004EF310(void* self, void* src) {
     return self;
 }
 } // namespace lift_004EF310
+
+// [0x004E5990] sub_004E5990 (330 bytes)
+namespace lift_004E5990 {
+// Known callee 0x0048CCC0: UnknownElementVector::erase (Erases a checked iterator range [first, last) from a vector of 0x68-byte elements, shifting trailing elements and destroying the vacated tail.)
+extern void ext_0048CCC0(void* ecx, uint32_t* out, uint32_t owner, uint32_t first,
+                         uint32_t owner_expected, uint32_t last);
+// Known callee 0x004E3140: Vector_erase_range (Erases a range [first, last) from a vector-like container with checked iterators)
+extern uint32_t ext_004E3140(void* ecx, uint32_t* out, uint32_t first_cont, uint32_t first_ptr,
+                             uint32_t last_cont, uint32_t last_ptr);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
+extern void (*mem_00925134)(void);
+
+// Calls virtual slot `slot` of the object embedded at `obj` (thiscall, no args beyond this).
+static void call_vslot0(void* obj, std::size_t slot) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void (*)(void*)>(vtbl[slot])(obj);
+}
+
+// @name Unknown::resetState_004E5990
+// @class Unknown
+// @summary Releases two owned pointers at +0x1a4/+0x1a8, erases the ranges at +0x04..+0x08 and +0x10 subobject, releases three embedded subobjects, and resets the float/flag state block.
+// @field Unknown +0x04 uint32_t rangeBegin
+// @field Unknown +0x08 uint32_t rangeEnd
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 void* subobject30
+// @field Unknown +0x74 void* subobject74
+// @field Unknown +0xb8 void* subobjectB8
+// @field Unknown +0xfc void* subobjectFC
+// @field Unknown +0x160 bool field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 float field_0x168
+// @field Unknown +0x16c float field_0x16c
+// @field Unknown +0x170 float field_0x170
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x178 float field_0x178
+// @field Unknown +0x17c float field_0x17c
+// @field Unknown +0x180 float field_0x180
+// @field Unknown +0x184 float field_0x184
+// @field Unknown +0x188 float field_0x188
+// @field Unknown +0x18c float field_0x18c
+// @field Unknown +0x190 float field_0x190
+// @field Unknown +0x194 float field_0x194
+// @field Unknown +0x198 float field_0x198
+// @field Unknown +0x19c float field_0x19c
+// @field Unknown +0x1a0 float field_0x1a0
+// @field Unknown +0x1a4 void* ownedPtrA
+// @field Unknown +0x1a8 void* ownedPtrB
+void fn_004E5990(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint32_t self_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    // Release owned pointers at +0x1a4 and +0x1a8 (scalar deleting dtor, flag 1), then null them.
+    for (std::ptrdiff_t off : {0x1a4, 0x1a8}) {
+        void* owned = lift_field<void*>(self, off);
+        if (owned != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(owned);
+            reinterpret_cast<void (*)(void*, int)>(vtbl[0])(owned, 1);
+        }
+        lift_field<void*>(self, off) = nullptr;
+    }
+
+    // Erase range [+0x04, +0x08) on this.
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        mem_00925134();
+    }
+    begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    uint32_t out0[2] = {0, 0};
+    ext_0048CCC0(self, out0, self_addr, begin, self_addr, end);
+
+    // Release the three embedded subobjects at +0x30, +0x74, +0xb8, +0xfc via vtable slot 3.
+    // (The asm calls [+0x30]->vtbl[3] etc. with this = field address; the +0xfc one is last.)
+    call_vslot0(base + 0x30, 3);
+    call_vslot0(base + 0x74, 3);
+    call_vslot0(base + 0xb8, 3);
+    call_vslot0(base + 0xfc, 3);
+
+    // Flag and float state reset.
+    lift_field<uint8_t>(self, 0x160) = 0;
+    lift_field<float>(self, 0x164) = 1.0f;
+    lift_field<float>(self, 0x168) = 0.0f;
+    lift_field<float>(self, 0x16c) = 0.0f;
+    lift_field<float>(self, 0x170) = 0.0f;
+    lift_field<float>(self, 0x174) = 0.0f;
+    lift_field<float>(self, 0x178) = 1.0f;
+    lift_field<float>(self, 0x17c) = 0.0f;
+    lift_field<float>(self, 0x180) = 0.0f;
+    lift_field<float>(self, 0x184) = 0.0f;
+    lift_field<float>(self, 0x188) = 0.0f;
+    lift_field<float>(self, 0x18c) = 1.0f;
+    lift_field<float>(self, 0x190) = 0.0f;
+    lift_field<float>(self, 0x194) = 0.0f;
+    lift_field<float>(self, 0x198) = 0.0f;
+    lift_field<float>(self, 0x19c) = 0.0f;
+    lift_field<float>(self, 0x1a0) = 1.0f;
+
+    // Erase range [+0x14, +0x18) on the subobject at this+0x10.
+    void* sub = base + 0x10;
+    uint32_t sub_addr = self_addr + 0x10;
+    if (lift_field<uint32_t>(sub, 0x04) > lift_field<uint32_t>(sub, 0x08)) {
+        mem_00925134();
+    }
+    uint32_t sub_begin = lift_field<uint32_t>(sub, 0x04);
+    uint32_t sub_end = lift_field<uint32_t>(sub, 0x08);
+    uint32_t out1[2] = {0, 0};
+    ext_004E3140(sub, out1, sub_addr, sub_begin, sub_addr, sub_end);
+
+    lift_field<float>(self, 0x28) = 0.0f;
+    lift_field<float>(self, 0x2c) = 0.0f;
+    lift_field<uint32_t>(self, 0x20) = 0;
+}
+} // namespace lift_004E5990
