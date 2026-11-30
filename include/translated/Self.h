@@ -52,7 +52,7 @@ struct Self_Fields {
     // +0x4   uint8_t[0x1c]            field_0x04  (evidence: 0x00581C00) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                field_0x04  (evidence: 0x00661C90) // CONFLICT: multiple definitions at +0x4
     // +0x4   void                     field_0x04  (evidence: 0x0066EDB0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x004CDE30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x004CDE30, 0x005F5160) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              field_0x4  (evidence: 0x00678280) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                field_0x4  (evidence: 0x0068BB60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x4  (evidence: 0x00504B80) // CONFLICT: multiple definitions at +0x4
@@ -378,6 +378,7 @@ struct Self_Fields {
     // +0x1EC void*                    field_0x1EC  (evidence: 0x0041BAE0)
     // +0x1FA uint8_t                  field_0x1fa  (evidence: 0x004D9BC0)
     // +0x20C void*                    field_0x20c  (evidence: 0x004D9BC0, 0x005BF5F0)
+    // +0x220 Quaternion               field_0x220  (evidence: 0x005F5160)
     // +0x228 uint32_t*                vecBegin  (evidence: 0x004A6D20)
     // +0x22C uint32_t*                vecEnd  (evidence: 0x004A6D20)
     // +0x238 uint8_t[]                field_0x238  (evidence: 0x005963F0)

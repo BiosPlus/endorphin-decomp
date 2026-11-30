@@ -5358,3 +5358,29 @@ void fn_005F9A70(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_005F9A70
+
+// [0x005F5160]
+namespace lift_005F5160 {
+// @name sub_005F5160
+// @summary Queries a subobject via vtable+0x8 with global mem_00B40640 and converts the result into a Quaternion at +0x220.
+// @field Self +0x04 void* field_0x04
+// @field Self +0x220 Quaternion field_0x220
+
+
+extern uint32_t mem_00B40640;
+extern void __thiscall ext_006944D0(void* self, void* src);
+
+void* __thiscall fn_005F5160(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* subobj = base + 0x4;
+    void* out_quat = base + 0x220;
+
+    using Vfn = void* (__thiscall*)(void*, uint32_t);
+    void** vtable = *reinterpret_cast<void***>(subobj);
+    Vfn vfn = reinterpret_cast<Vfn>(vtable[2]);
+    void* src = vfn(subobj, mem_00B40640);
+
+    ext_006944D0(out_quat, src);
+    return out_quat;
+}
+} // namespace lift_005F5160
