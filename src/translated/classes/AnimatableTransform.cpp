@@ -1011,3 +1011,21 @@ void fn_0065F550(void* self, void* dst) {
     reinterpret_cast<DtorFn>(mem_00924FF4)(temp);
 }
 } // namespace lift_0065F550
+
+// [0x0058B0E0] AnimatableTransform::vfunc_5_off_8 (43 bytes)
+namespace lift_0058B0E0 {
+extern void ext_0058AE60(void* self, int index, void* arg1);
+
+// @name AnimatableTransform::vfunc_5_off_8
+// @class AnimatableTransform
+// @summary Calls vfunc_0 on the AnimationInterface subobject with (arg0, index, 1), then dispatches to ext_0058AE60 on the enclosing AnimatableTransform.
+// @field AnimationInterface +0x00 void** vtable
+void __thiscall fn_0058B0E0(void* self, void* arg0, int index, void* arg2) {
+    using VFunc0 = void(__thiscall*)(void*, void*, int, int);
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<VFunc0>(vtable[0])(self, arg0, index, 1);
+
+    uint8_t* animatable_transform = reinterpret_cast<uint8_t*>(self) - 8;
+    ext_0058AE60(animatable_transform, index, arg2);
+}
+} // namespace lift_0058B0E0

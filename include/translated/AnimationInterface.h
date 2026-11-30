@@ -10,6 +10,6 @@
 namespace lifted_layout {
 struct AnimationInterface_Fields {
     // +0x0   uint32_t*                vtable  (evidence: 0x0058A580) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void**                   vtable  (evidence: 0x005850A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x005850A0, 0x0058B0E0) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout
