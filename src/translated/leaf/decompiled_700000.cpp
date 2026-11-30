@@ -6858,3 +6858,50 @@ extern int32_t __thiscall fn_0070CF90(void* self, void* target, int32_t index) {
     return result;
 }
 } // namespace lift_0070CF90
+
+// [0x0070FC30]
+namespace lift_0070FC30 {
+extern void* __thiscall ext_0070FB00(void* self, uint32_t arg);
+extern void* __thiscall ext_007124C0(void* self);
+extern int32_t __thiscall ext_00708B00(void* self, void* item);
+extern void __thiscall ext_00712690(void* self, uint32_t arg);
+extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+extern int32_t __cdecl ext_006C0510(void);
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+
+// @name Unknown::ctorInitSrcModelSlots_0070FC30
+// @class Unknown
+// @summary Constructor-style init: calls base init ext_0070FB00, initializes two embedded subobjects at +0xE8 ("SrcModel") and +0x178 ("SrcModelReference"), sets vtable 0x995DE0, inserts and configures both subobjects, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xE8 uint8_t[0x90] srcModelSlot
+// @field Unknown +0x178 uint8_t[0x90] srcModelRefSlot
+
+static void initSubobjectSlot(void* self, void* sub, uint32_t nameAddr, uint32_t cb1, uint32_t cb2) {
+    ext_00708B00(self, sub);
+    ext_00712690(sub, 0);
+    ext_00711D40(sub, nameAddr, self, cb1, cb2);
+    uint32_t idx = static_cast<uint32_t>(ext_006C0510());
+    uint32_t entry = ext_006FC6E0(idx);
+    ext_006FA950(sub, entry, 0);
+    ext_00711DA0(sub, 9);
+    int32_t val = ext_006C0510();
+    using FnD4 = void(__thiscall*)(void*, uint32_t, int32_t);
+    auto vtbl = *reinterpret_cast<uint32_t**>(sub);
+    reinterpret_cast<FnD4>(static_cast<uintptr_t>(vtbl[0xD4 / 4]))(sub, 1, val);
+    lift_field<uint32_t>(sub, 0x34) = (lift_field<uint32_t>(sub, 0x34) & ~0x6u) | 0x1u;
+}
+
+void* __thiscall fn_0070FC30(void* self, uint32_t arg) {
+    ext_0070FB00(self, arg);
+    void* sub1 = reinterpret_cast<uint8_t*>(self) + 0xE8;
+    ext_007124C0(sub1);
+    void* sub2 = reinterpret_cast<uint8_t*>(self) + 0x178;
+    ext_007124C0(sub2);
+    lift_field<uint32_t>(self, 0x00) = 0x995DE0;
+    initSubobjectSlot(self, sub1, 0xAABEE4, 0x70FDA0, 0x70FD80);
+    initSubobjectSlot(self, sub2, 0xAA8774, 0x70FDE0, 0x70FDC0);
+    return self;
+}
+} // namespace lift_0070FC30
