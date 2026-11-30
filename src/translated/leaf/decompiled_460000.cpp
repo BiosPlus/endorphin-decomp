@@ -4211,3 +4211,39 @@ extern void __fastcall fn_0046AC80(void* this_ptr) {
     ext_0065C660(self);
 }
 } // namespace lift_0046AC80
+
+// [0x00462B10] sub_00462B10 (133 bytes)
+namespace lift_00462B10 {
+// Known callee 0x00462FF0: DialogBase::DialogBase (Constructor (thiscall, ret 8): calls MFC80 ord_354(0x257, a2), sets vtable 0x938E5C, inits four 0x54-byte sub-objects at +0x74/+0xC8/+0x11C/+0x170 via MFC80 ord_572 and sets their vtable 0x929CB4, stores a1 at +0x1C4, returns this.)
+extern void* ext_00462FF0(void* self, uint32_t a1, uint32_t a2);
+// Known callee 0x00462F60: sub_00462F60 (Destructor that sets vtable 0x00938E5C, destroys four 0x54-byte subobjects, and calls base destructor.)
+extern void ext_00462F60(void* self);
+// Known callee 0x00401970: fn_00401970 (tail-dispatch through function pointer at +0x14) (Loads the function pointer at this+0x14; if non-null, transfers control to it with this in ecx (thiscall), else returns.)
+extern void ext_00401970(void* self);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT jump thunk forwarding to MFC80!ord_2020.)
+extern void ext_006A5FA4(void* self);
+
+// @name runWithScopedDialog
+// @summary Constructs a dialog-scope object from self+0x04 on the stack, dispatches on the count stored at (self+0x04)->+0x04 (1: call fn at self+0x0C via ext_00401970; 2: call ext_006A5FA4 on the scope object; otherwise nothing), then destroys the scope object.
+// @field self +0x04 void* field_0x04
+// @field self +0x0C void* field_0x0C
+void fn_00462B10(void* self) {
+    // Object pointed to by self+0x04; its +0x04 field is a 32-bit count.
+    void* src = lift_field<void*>(self, 0x04);
+
+    // Stack-allocated scope object (frame offset +4 in the original; size 0x1C8 covers the
+    // constructor's writes up to +0x1C4 plus the stored a1).
+    alignas(8) uint8_t scope[0x1C8];
+    ext_00462FF0(scope, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)), 0u);
+
+    uint32_t count = lift_field<uint32_t>(src, 0x04);
+    if (count == 1) {
+        void* target = lift_field<void*>(self, 0x0C);
+        ext_00401970(target);
+    } else if (count == 2) {
+        ext_006A5FA4(scope);
+    }
+
+    ext_00462F60(scope);
+}
+} // namespace lift_00462B10
