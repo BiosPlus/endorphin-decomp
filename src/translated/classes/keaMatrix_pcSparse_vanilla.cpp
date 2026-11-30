@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/keaMatrix_pcSparse_vanilla.cpp
 #include "lift_compat.h"
+#include <cstring>
+#include <vector>
 
-// [0x007FEFF0]
+#include <vector>
 namespace lift_007FEFF0 {
 extern uint32_t ext_007D9680(uint32_t cursor, uint32_t n, uint32_t arg3, uint32_t arg4);
 
@@ -408,3 +410,116 @@ void __thiscall fn_007FFED0(
     }
 }
 } // namespace lift_007FFED0
+
+// [0x007FF8D0]
+namespace lift_007FF8D0 {
+extern void ext_006A6EC0(void);
+extern void ext_006A745E(void);
+extern uint32_t mem_00AA7E40;
+
+// @name keaMatrix_pcSparse_vanilla::vfunc_6
+// @class keaMatrix_pcSparse_vanilla
+// @summary Sparse Cholesky/LDL^T solve on 4x4 block-sparse matrix for selected columns
+// @field keaMatrix_pcSparse_vanilla +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_vanilla +0x18 float* field_0x18
+// @field keaMatrix_pcSparse_vanilla +0x20 float** field_0x20
+void __thiscall fn_007FF8D0(
+    void* self,
+    float* out,
+    int32_t* flags,
+    const int32_t* indices,
+    int32_t count,
+    int32_t stride) {
+    (void)mem_00AA7E40;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    std::vector<int32_t> work(count > 0 ? static_cast<size_t>(count) : 0);
+    int32_t work_count = 0;
+
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t idx = indices[i];
+        if (flags[idx] == 0) {
+            std::memset(&out[idx * stride], 0, static_cast<size_t>(stride) * 4);
+            work[work_count] = idx;
+            out[idx * (stride + 1)] = 1.0f;
+            flags[idx] = 1;
+            ++work_count;
+        }
+    }
+
+    int32_t num_blocks = lift_field<int32_t>(self, 0x14);
+    float* diag_blocks = lift_field<float*>(self, 0x18);
+    float** blocks = lift_field<float**>(self, 0x20);
+
+    // Forward substitution
+    for (int32_t i = 0; i < num_blocks; ++i) {
+        int32_t row_base = i * num_blocks;
+        for (int32_t j = 0; j < i; ++j) {
+            float* blk = blocks[row_base + j];
+            if (blk != nullptr) {
+                for (int32_t k = 0; k < work_count; ++k) {
+                    int32_t col = work[k];
+                    if ((col >> 2) <= j) {
+                        float* dst = &out[col * stride + 4 * i];
+                        float* src = &out[col * stride + 4 * j];
+                        for (int32_t c = 0; c < 4; ++c) {
+                            for (int32_t r = 0; r < 4; ++r) {
+                                dst[r] -= blk[c * 4 + r] * src[c];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        float* diag_blk = blocks[row_base + i];
+        for (int32_t k = 0; k < work_count; ++k) {
+            int32_t col = work[k];
+            if ((col >> 2) <= i) {
+                float* dst = &out[col * stride + 4 * i];
+                for (int32_t r = 0; r < 4; ++r) {
+                    dst[r] *= diag_blocks[4 * i + r];
+                    for (int32_t m = r + 1; m < 4; ++m) {
+                        dst[m] -= diag_blk[4 * r + m] * dst[r];
+                    }
+                }
+            }
+        }
+    }
+
+    // Backward substitution
+    for (int32_t i = num_blocks - 1; i >= 0; --i) {
+        int32_t blk_idx = (num_blocks - 1) * num_blocks + i;
+        for (int32_t j = num_blocks - 1; j > i; --j) {
+            float* blk = blocks[blk_idx];
+            if (blk != nullptr) {
+                for (int32_t k = 0; k < work_count; ++k) {
+                    int32_t col = work[k];
+                    float* dst = &out[col * stride + 4 * i];
+                    float* src = &out[col * stride + 4 * j];
+                    for (int32_t r = 0; r < 4; ++r) {
+                        float sum = src[0] * blk[r * 4 + 0]
+                                  + src[1] * blk[r * 4 + 1]
+                                  + src[2] * blk[r * 4 + 2]
+                                  + src[3] * blk[r * 4 + 3];
+                        dst[r] -= sum;
+                    }
+                }
+            }
+            blk_idx -= num_blocks;
+        }
+
+        float* diag_blk = blocks[blk_idx];
+        for (int32_t k = 0; k < work_count; ++k) {
+            int32_t col = work[k];
+            float* dst = &out[col * stride + 4 * i];
+            for (int32_t r = 3; r >= 0; --r) {
+                for (int32_t m = r + 1; m < 4; ++m) {
+                    dst[r] -= dst[m] * diag_blk[4 * r + m];
+                }
+                dst[r] *= diag_blocks[4 * i + r];
+            }
+        }
+    }
+}
+} // namespace lift_007FF8D0
