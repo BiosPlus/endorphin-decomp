@@ -1025,3 +1025,53 @@ void __thiscall fn_00480680(void* self, void* pivot, void* axis, float angle) {
     ext_004A8C60(delegate, pivot, axis, angle);
 }
 } // namespace lift_00480680
+
+// [0x004833B0]
+namespace lift_004833B0 {
+// @name ToolEngine::vfunc_62
+// @class ToolEngine
+// @summary Prunes delegate ranges, sorts and processes items from +0x10, notifies +0x04, and updates global state.
+// @field ToolEngine +0x04 void* field_0x04
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x3B4 void* delegate_0x3B4
+
+
+extern void* __thiscall ext_00482640(void* self, const void* first, const void* second);
+extern void __thiscall ext_004A6C70(void* self);
+extern uint8_t __thiscall ext_004831F0(void* self);
+extern int32_t __cdecl ext_00665870(void);
+extern void __thiscall ext_00666120(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+void __thiscall fn_004833B0(void* self) {
+    uint8_t localObj[0x14] = {};
+
+    void* sub10 = reinterpret_cast<uint8_t*>(self) + 0x10;
+    using VFunc4 = void* (__thiscall*)(void*);
+    void* item = (*reinterpret_cast<VFunc4**>(sub10))[4](sub10);
+
+    ext_00482640(localObj, self, item);
+
+    using VFunc0 = void (__thiscall*)(void*);
+    (*reinterpret_cast<VFunc0**>(self))[0](self);
+
+    void* delegate = lift_field<void*>(self, 0x3B4);
+    ext_004A6C70(delegate);
+
+    if (ext_004831F0(localObj) != 0) {
+        void* field04 = lift_field<void*>(self, 0x04);
+        if (field04 != nullptr) {
+            using VFunc1 = void (__thiscall*)(void*);
+            (*reinterpret_cast<VFunc1**>(field04))[1](field04);
+        }
+    }
+
+    int32_t globalObj = ext_00665870();
+    ext_00666120(reinterpret_cast<void*>(static_cast<uintptr_t>(globalObj)));
+
+    void* buf = lift_field<void*>(localObj, 0x08);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+}
+} // namespace lift_004833B0
