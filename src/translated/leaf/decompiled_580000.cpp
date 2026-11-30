@@ -4453,3 +4453,48 @@ void fn_00587470(void* self, uint32_t nodeAddr) {
     }
 }
 } // namespace lift_00587470
+
+// [0x0058A200] sub_0058A200 (168 bytes)
+namespace lift_0058A200 {
+// MSVCP80 IAT slots (std::string operators/destructor), called through the slot value.
+extern int mem_00924ECC; // MSVCP80 operator+(const string&, const char*)  -> sret string
+extern int mem_00924FD0; // MSVCP80 operator+(const string&, const string&) -> sret string
+extern int mem_00924FF4; // MSVCP80 ~basic_string()
+// Read-only literal and 28-byte (0x1C) std::string table at 0x00B3F838 (stride 28).
+extern const char mem_0092AB70[];
+extern uint8_t mem_00B3F838[];
+
+// Calling-convention shapes used by the IAT-slot calls (MSVC x86 ABI).
+using VirtSretFn = void* (__thiscall*)(void* self, void* sret, uint32_t arg);
+using PlusCStrFn = void* (__cdecl*)(void* sret, const void* lhs, const char* rhs);
+using PlusStrFn  = void* (__cdecl*)(void* sret, const void* lhs, const void* rhs);
+using StrDtorFn  = void (__thiscall*)(void* self);
+
+// @name Unknown::BuildLabelFromTableEntry_0058A200
+// @class Unknown
+// @summary Builds *out = (vfn3 result + literal) + table[idx] as std::string (28-byte entries) and returns out.
+// @field Unknown +0x00 void* vtable
+void* fn_0058A200(void* self, void* out, int32_t idx) {
+    // Note: the asm also passes the caller's esi as the vfn3 second argument; esi is not
+    // set in this function, so it is modeled as 0 here. Stack unwind (SEH frame) is not modeled.
+    alignas(4) uint8_t tmp[0x1C]; // sret of vfn3 (frame +0x24)
+    alignas(4) uint8_t s1[0x1C];  // first concatenation result (frame +0x08)
+
+    void** vtbl = lift_field<void**>(self, 0);
+    auto vfn3 = reinterpret_cast<VirtSretFn>(vtbl[3]);
+    vfn3(self, tmp, 0);
+
+    auto plus_cstr = *reinterpret_cast<PlusCStrFn*>(&mem_00924ECC);
+    plus_cstr(s1, tmp, mem_0092AB70);
+
+    // 28-byte table entry: 0x00B3F838 + 28 * idx
+    const void* entry = &mem_00B3F838[static_cast<uint32_t>(idx) * 28u];
+    auto plus_str = *reinterpret_cast<PlusStrFn*>(&mem_00924FD0);
+    plus_str(out, s1, entry);
+
+    auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    dtor(s1);
+    dtor(tmp);
+    return out;
+}
+} // namespace lift_0058A200
