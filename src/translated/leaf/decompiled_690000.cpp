@@ -4961,3 +4961,62 @@ extern uint32_t sub_0069E660(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return arg3 - static_cast<uint32_t>(count * 0x50);
 }
 } // namespace lift_0069E660
+
+// [0x00693DB0]
+namespace lift_00693DB0 {
+// @name Quaternion::slerp
+// @class Quaternion
+// @summary Spherical linear interpolation between two quaternions with shortest-path check
+// @field Quaternion +0x00 float x
+// @field Quaternion +0x04 float y
+// @field Quaternion +0x08 float z
+// @field Quaternion +0x0C float w
+
+
+extern float mem_0093F7B8;
+extern double mem_009453D8;
+
+extern float* ext_0053B470(void* self, float* out, float scale);
+extern void ext_006A7256(void);
+extern void ext_006A6EB0(void);
+extern float* ext_00547080(const float* a, float* out, const float* b);
+
+void fn_00693DB0(float* out, const float* q1, const float* q2, float t) {
+    float q_local[4] = {q2[0], q2[1], q2[2], q2[3]};
+    float tmp1[4];
+    float tmp2[4];
+    float tmp3[4];
+
+    float dot = q1[0] * q2[0] + q1[1] * q2[1] + q1[2] * q2[2] + q1[3] * q2[3];
+    if (dot < 0.0f) {
+        dot = -dot;
+        float* scaled = ext_0053B470(q_local, tmp1, mem_0093F7B8);
+        q_local[0] = scaled[0];
+        q_local[1] = scaled[1];
+        q_local[2] = scaled[2];
+        q_local[3] = scaled[3];
+    }
+
+    float s0;
+    float s1;
+    if (1.0 - static_cast<double>(dot) > mem_009453D8) {
+        (void)ext_006A7256;
+        (void)ext_006A6EB0;
+        float theta = std::acos(dot);
+        float sin_theta = std::sin(theta);
+        s0 = std::sin((1.0f - t) * theta) / sin_theta;
+        s1 = std::sin(t * theta) / sin_theta;
+    } else {
+        s0 = 1.0f - t;
+        s1 = t;
+    }
+
+    float* p1 = ext_0053B470(q_local, tmp1, s1);
+    float* p0 = ext_0053B470(const_cast<float*>(q1), tmp2, s0);
+    float* res = ext_00547080(p0, tmp3, p1);
+    out[0] = res[0];
+    out[1] = res[1];
+    out[2] = res[2];
+    out[3] = res[3];
+}
+} // namespace lift_00693DB0
