@@ -10357,3 +10357,29 @@ extern void* __cdecl fn_00663C00(void* dest, const char* path) {
     return dest;
 }
 } // namespace lift_00663C00
+
+// [0x006639E0]
+namespace lift_006639E0 {
+extern void* mem_00924FE8;
+extern void* mem_00924ECC;
+extern void* mem_00924FD0;
+extern void* mem_00924FF4;
+extern void* mem_0092AB70;
+
+extern void ext_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str);
+
+// @name getFileName
+// @summary Extracts and returns the filename with extension from a file path.
+std::string fn_006639E0(const char* path) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    std::string drive;
+    std::string dir;
+    std::string fname;
+    std::string ext;
+    ext_00663580(path, &drive, &dir, &fname, &ext);
+    return fname + reinterpret_cast<const char*>(&mem_0092AB70) + ext;
+}
+} // namespace lift_006639E0
