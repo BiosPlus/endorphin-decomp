@@ -4438,3 +4438,35 @@ void* fn_006BA800(void* self, void* dst, uint32_t offset) {
     return dst;
 }
 } // namespace lift_006BA800
+
+// [0x006BA920] sub_006BA920 (144 bytes)
+namespace lift_006BA920 {
+// Known callee 0x006B9A90: Unknown::copyRangeIntoAllocatedBuffer_006B9A90 (Validates a (count, offset) range against this->size, reallocates dst's buffer via allocBuffer, copies the clamped range from this->data+offset, then runs the MFC80 post-hook; returns 0 on success and 1 on error.)
+uint32_t __thiscall ext_006B9A90(void* self, void* dst, int32_t count, uint32_t offset);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+void* __thiscall ext_006B9D10(void* self);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970; destroys the temp at its ecx.)
+void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::copyTailInto_006BA920
+// @class Unknown
+// @summary Copies the last `count` bytes of this (clamped; offset = size - count, or 0 if count > size) into a temporary and initializes dst from that temporary; returns dst.
+// @field Unknown +0x04 uint32_t size
+void* fn_006BA920(void* self, void* dst, uint32_t count) {
+    // Stack-resident temporary (original temp occupied roughly 0x4C bytes of the frame).
+    alignas(8) uint8_t tmp[0x4C];
+
+    ext_006B9D10(tmp);
+
+    const uint32_t size = lift_field<uint32_t>(self, 0x04);
+    const uint32_t offset = (count <= size) ? (size - count) : 0u;
+
+    ext_006B9A90(self, tmp, static_cast<int32_t>(count), offset);
+    ext_006B9D20(dst, tmp);
+
+    ext_006B9D70(tmp);
+    return dst;
+}
+} // namespace lift_006BA920
