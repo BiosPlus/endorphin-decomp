@@ -3447,3 +3447,76 @@ void __stdcall fn_0072AE70(int32_t a, void* b, void* c, void* d) {
     free_p(arr);
 }
 } // namespace lift_0072AE70
+
+// [0x00724260] sub_00724260 (288 bytes)
+namespace lift_00724260 {
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void __thiscall ext_006D2250(void* self);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x00725340: ArchiveReader::readFooter (Seeks to an aligned footer near the end of a stream, validates a 16-byte magic signature, and outputs two decoded offsets.)
+extern uint8_t __thiscall ext_00725340(void* self, uint32_t end_offset, uint32_t* out_a, uint32_t* out_b);
+
+// @name ArchiveReader::rebuildOffsetTables
+// @class ArchiveReader
+// @summary Resets two DynamicArrays, seeds them from object +0x10 and self fields, then walks offset pairs from readFooter, appending them to the arrays; always returns true
+// @field ArchiveReader +0x04 uint32_t field_0x04
+// @field ArchiveReader +0x10 void* field_0x10
+// @field ArchiveReader +0x194 DynamicArray field_0x194
+// @field ArchiveReader +0x1a4 uint32_t* field_0x1a4
+// @field ArchiveReader +0x1ac DynamicArray field_0x1ac
+// @field ArchiveReader +0x1bc uint32_t* field_0x1bc
+uint8_t __thiscall fn_00724260(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* arrayA = base + 0x194;
+    void* arrayB = base + 0x1ac;
+    void* obj = *reinterpret_cast<void**>(base + 0x10);
+
+    ext_006D2250(arrayA);
+    ext_006D2250(arrayB);
+
+    // obj vtable slot 9 (+0x24 on the 32-bit target) returns a count
+    void** vt = *reinterpret_cast<void***>(obj);
+    int32_t value = reinterpret_cast<int32_t (__thiscall*)(void*)>(vt[9])(obj);
+    int32_t countA = *reinterpret_cast<int32_t*>(arrayA);
+    ext_006D2170(arrayA, countA, &value);
+
+    int32_t countB = *reinterpret_cast<int32_t*>(arrayB);
+    int32_t field04 = *reinterpret_cast<int32_t*>(base + 0x04);
+    ext_006D2170(arrayB, countB, &field04);
+
+    // obj vtable slot 8 (+0x20): called with (2, 0), return value unused
+    reinterpret_cast<void (__thiscall*)(void*, uint32_t, uint32_t)>(vt[8])(obj, 2, 0);
+
+    uint32_t end = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vt[9])(obj);
+    uint32_t outA = 0;
+    uint32_t outB = 0;
+
+    while (ext_00725340(self, end, &outA, &outB) != 0) {
+        if (outA >= end) {
+            break;
+        }
+        if (outA == 0) {
+            if (outB != 0) {
+                uint32_t* target = *reinterpret_cast<uint32_t**>(base + 0x1bc);
+                *target = outB;
+            }
+            break;
+        }
+
+        ext_006D2170(arrayA, 1, &outA);
+        if (outB != 0) {
+            ext_006D2170(arrayB, 1, &outB);
+        } else {
+            uint32_t fallback = 0xfa0;
+            ext_006D2170(arrayB, 1, &fallback);
+        }
+        end = outA;
+    }
+
+    uint32_t* p = *reinterpret_cast<uint32_t**>(base + 0x1a4);
+    uint32_t tailValue = *p;
+    reinterpret_cast<void (__thiscall*)(void*, uint32_t, uint32_t)>(vt[8])(obj, 0, tailValue);
+    return 1;
+}
+} // namespace lift_00724260

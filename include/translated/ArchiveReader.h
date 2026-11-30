@@ -8,7 +8,12 @@
 // Recovered field layout for ArchiveReader:
 namespace lifted_layout {
 struct ArchiveReader_Fields {
-    // +0x10  void*                    field_0x10  (evidence: 0x00725340)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00724260)
+    // +0x10  void*                    field_0x10  (evidence: 0x00724260, 0x00725340)
     // +0x16  uint8_t                  field_0x16  (evidence: 0x00725340)
+    // +0x194 DynamicArray             field_0x194  (evidence: 0x00724260)
+    // +0x1A4 uint32_t*                field_0x1a4  (evidence: 0x00724260)
+    // +0x1AC DynamicArray             field_0x1ac  (evidence: 0x00724260)
+    // +0x1BC uint32_t*                field_0x1bc  (evidence: 0x00724260)
 };
 } // namespace lifted_layout
