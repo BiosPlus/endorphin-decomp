@@ -5500,3 +5500,96 @@ std::string* fn_0040B250(std::string* out, int32_t mode) {
     return out;
 }
 } // namespace lift_0040B250
+
+// [0x004086E0]
+namespace lift_004086E0 {
+// @name sub_004086E0
+// @summary Initializes dialog tooltips, sends a message, records child window rect coordinates, and invokes a vtable method.
+// @field Unknown +0xb0 void* field_0xb0
+// @field Unknown +0xb8 void* field_0xb8
+// @field Unknown +0xd8 uint32_t field_0xd8
+// @field Unknown +0x198 void* field_0x198
+// @field Unknown +0x1ec void* field_0x1ec
+// @field Unknown +0x240 void* field_0x240
+// @field Unknown +0x294 void* field_0x294
+// @field Unknown +0x4a0 void* field_0x4a0
+// @field Unknown +0x4b0 void* field_0x4b0
+// @field Unknown +0x4b4 uint32_t* field_0x4b4
+// @field Unknown +0x4b8 uint32_t* field_0x4b8
+
+
+extern int32_t __thiscall ext_00407730(void* self, uint32_t arg0, uint32_t arg1);
+extern int32_t __thiscall ext_006A608E(void* self, uint32_t arg0);
+extern void __thiscall ext_006A6088(void* self, void* ctrl, const char* text, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_006A5E54(void* self, void* rect);
+extern void __thiscall ext_0041A920(void* self, const uint32_t* valuePtr);
+
+extern const char mem_0092A478[];
+extern const char mem_0092A468[];
+extern const char mem_0092A44C[];
+extern const char mem_0092A43C[];
+extern uint32_t mem_00925694;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00925690;
+
+int32_t __thiscall fn_004086E0(void* self, uint32_t arg0, uint32_t arg1) {
+    if (ext_00407730(self, arg0, arg1) == 0) {
+        return 0;
+    }
+    if (ext_006A608E(self, 0) == 0) {
+        return 0;
+    }
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* tooltip = base + 0xb8;
+    ext_006A6088(tooltip, base + 0x198, mem_0092A478, 0, 0);
+    ext_006A6088(tooltip, base + 0x294, mem_0092A468, 0, 0);
+    ext_006A6088(tooltip, base + 0x1ec, mem_0092A44C, 0, 0);
+    ext_006A6088(tooltip, base + 0x240, mem_0092A43C, 0, 0);
+
+    auto sendMessageA = reinterpret_cast<int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t)>(mem_00925694);
+    sendMessageA(lift_field<uint32_t>(self, 0xd8), 0x401, 1, 0);
+
+    auto invalidParam = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto getWindowRect = reinterpret_cast<int32_t(__stdcall*)(uint32_t, int32_t*)>(mem_00925690);
+
+    uint32_t* it = lift_field<uint32_t*>(self, 0x4b4);
+    void* vec = base + 0x4b0;
+    if (it > lift_field<uint32_t*>(self, 0x4b8)) {
+        invalidParam();
+    }
+
+    while (true) {
+        uint32_t* end = lift_field<uint32_t*>(vec, 0x8);
+        if (lift_field<uint32_t*>(vec, 0x4) > end) {
+            invalidParam();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t*>(vec, 0x8)) {
+            invalidParam();
+        }
+
+        void* item = reinterpret_cast<void*>(*it);
+        uint32_t hwnd = lift_field<uint32_t>(item, 0x20);
+        int32_t rect[4] = {};
+        getWindowRect(hwnd, rect);
+        ext_006A5E54(self, rect);
+
+        uint32_t val = static_cast<uint32_t>(rect[2]);
+        ext_0041A920(base + 0x4a0, &val);
+
+        if (it >= lift_field<uint32_t*>(vec, 0x8)) {
+            invalidParam();
+        }
+        ++it;
+    }
+
+    void* obj = base + 0xb0;
+    void** vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0])(obj, 0);
+
+    return 1;
+}
+} // namespace lift_004086E0
