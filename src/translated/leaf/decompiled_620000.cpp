@@ -9692,3 +9692,111 @@ void* __thiscall fn_006243B0(void* self, void* lookup_ctx) {
     return result;
 }
 } // namespace lift_006243B0
+
+// [0x00625FF0] sub_00625FF0 (511 bytes)
+namespace lift_00625FF0 {
+// @name Tree64::insertWithHint
+// @class Tree64
+// @summary Hint-based insert of a 64-bit key into an MSVC8 red-black tree, returning {tree, node} via out.
+// @field Tree64 +0x04 void* head
+// @field Tree64 +0x08 uint32_t size
+
+
+void* ext_00625A30(void* self, void* out, uint8_t insertLeft, void* where, const void* value);
+uint8_t ext_00624EE0(void* self, const void* a, const void* b);
+void ext_00624D30(void* self);
+void ext_00624DC0(void* self);
+uint8_t ext_00666980(void* self, const void* end);
+void* ext_00625C30(void* self, void* outIter, const void* key);
+
+extern int mem_00925134;
+
+namespace {
+
+using InvalidParamFn = void (__cdecl*)();
+
+inline void invalid_parameter() {
+    auto fn = reinterpret_cast<InvalidParamFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)));
+    fn();
+}
+
+inline const void* node_key(const void* node) {
+    return static_cast<const uint8_t*>(node) + 0x0C;
+}
+
+inline uint8_t node_is_nil(const void* node) {
+    return lift_field<uint8_t>(node, 0x19);
+}
+
+void* insert_fallback(void* self, void* out, const void* value) {
+    uint32_t scratch[3] = {0, 0, 0};
+    void* pair = ext_00625C30(self, scratch, value);
+    lift_field<void*>(out, 0x00) = lift_field<void*>(pair, 0x00);
+    lift_field<void*>(out, 0x04) = lift_field<void*>(pair, 0x04);
+    return out;
+}
+
+}  // namespace
+
+void* fn_00625FF0(void* self, void* out, void* hint_tree, void* hint_node, const void* value) {
+    if (lift_field<uint32_t>(self, 0x08) == 0) {
+        return ext_00625A30(self, out, 1, lift_field<void*>(self, 0x04), value);
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* leftmost = lift_field<void*>(head, 0x00);
+    if (hint_tree == nullptr || hint_tree != self) {
+        invalid_parameter();
+    }
+
+    if (hint_node == leftmost) {
+        uint32_t val_hi = lift_field<uint32_t>(value, 0x00);
+        uint32_t node_hi = lift_field<uint32_t>(hint_node, 0x0C);
+        if (node_hi > val_hi ||
+            (node_hi == val_hi && lift_field<uint32_t>(value, 0x04) < lift_field<uint32_t>(hint_node, 0x10))) {
+            return ext_00625A30(self, out, 1, hint_node, value);
+        }
+        return insert_fallback(self, out, value);
+    }
+
+    if (hint_tree == nullptr || hint_tree != self) {
+        invalid_parameter();
+    }
+
+    if (hint_node == head) {
+        void* rightmost = lift_field<void*>(head, 0x08);
+        if (ext_00624EE0(self, node_key(rightmost), value)) {
+            return ext_00625A30(self, out, 0, rightmost, value);
+        }
+        return insert_fallback(self, out, value);
+    }
+
+    if (ext_00624EE0(self, value, node_key(hint_node))) {
+        void* prev[2] = {hint_tree, hint_node};
+        ext_00624D30(prev);
+        void* prev_node = prev[1];
+        if (ext_00624EE0(self, node_key(prev_node), value)) {
+            if (node_is_nil(lift_field<void*>(prev_node, 0x08)) != 0) {
+                return ext_00625A30(self, out, 0, prev_node, value);
+            }
+            return ext_00625A30(self, out, 1, hint_node, value);
+        }
+    }
+
+    if (ext_00624EE0(self, node_key(hint_node), value)) {
+        void* next[2] = {hint_tree, hint_node};
+        void* end[2] = {self, head};
+        ext_00624DC0(next);
+        void* next_node = next[1];
+        if (ext_00666980(next, end) || ext_00624EE0(self, value, node_key(next_node))) {
+            if (node_is_nil(lift_field<void*>(hint_node, 0x08)) != 0) {
+                return ext_00625A30(self, out, 0, hint_node, value);
+            }
+            return ext_00625A30(self, out, 1, next_node, value);
+        }
+    }
+
+    return insert_fallback(self, out, value);
+}
+} // namespace lift_00625FF0
