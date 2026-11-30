@@ -5272,3 +5272,89 @@ extern void* __thiscall fn_005F9B90(void* self, uint32_t arg0) {
     return edi;
 }
 } // namespace lift_005F9B90
+
+// [0x005F9A70]
+namespace lift_005F9A70 {
+// Known callee 0x00594000: fn_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x006622F0: SubObject4C::forwardValue (forwards a DWORD by pointer on the this+0x4C sub-object.)
+extern void ext_006622F0(void* self, uint32_t arg);
+// Known callee 0x00661AC0: sub_00661AC0 (member forwarding thunk to sub_0065D2B0; asm pushes one stack argument.)
+extern void ext_00661AC0(void* self, uint32_t arg);
+// Known callee 0x00661AD0: sub_00661AD0 (member forwarding thunk to sub_0065D300; asm pushes one stack argument.)
+extern void ext_00661AD0(void* self, uint32_t arg);
+// Known callee 0x005B1870: Geometry::~Geometry (__thiscall destructor, no stack args.)
+extern void ext_005B1870(void* self);
+// Known callee 0x00532770: Unknown::resetVtableDestroyStringNotifyDialog_00532770 (__thiscall, no stack args.)
+extern void ext_00532770(void* self);
+// Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
+extern void ext_0065C660(void* self);
+// Known callee 0x00401D20: Object::~Object_scalar (destroys array at +0xF4, then base Object dtor.)
+extern void ext_00401D20(void* self);
+// Global pointer consulted before the forwarding thunks.
+extern uint32_t mem_00B40640;
+// IAT slot for MSVCP80 basic_string<char>::~basic_string (__thiscall, this in ecx).
+extern void* mem_00924FF4;
+
+static inline void* sub_at(void* self, uintptr_t off) {
+    return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + off);
+}
+
+// @name Unknown::destructor_005F9A70
+// @class Unknown
+// @summary Resets the vtables of this object and its embedded sub-objects, runs the forwarding/notify calls, then destroys the embedded sub-objects and strings and runs the Object base teardown.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1A0 uint32_t field_0x1A0
+// @field Unknown +0x1A4 uint8_t field_0x1A4
+// @field Unknown +0x1C0 uint8_t field_0x1C0
+// @field Unknown +0xE8 uint32_t field_0xE8
+//
+// The SEH frame and EH state slots from the original prologue/epilogue are not modeled.
+void fn_005F9A70(void* self) {
+    // Install vtables on this and the embedded sub-objects.
+    lift_field<uint32_t>(self, 0x00) = 0x96e48c;
+    lift_field<uint32_t>(self, 0x04) = 0x96e444;
+    lift_field<uint32_t>(self, 0x08) = 0x96e404;
+    lift_field<uint32_t>(self, 0x0C) = 0x96e3b4;
+    lift_field<uint32_t>(self, 0x150) = 0x96e3a0;
+    lift_field<uint32_t>(self, 0x154) = 0x96e374;
+    lift_field<uint32_t>(self, 0x158) = 0x96e368;
+    lift_field<uint32_t>(self, 0x15C) = 0x96e360;
+
+    // If the global query is non-zero, forward the sub-object at +0x15C to the subobject at (query+0x1C8).
+    if (ext_00594000() != 0) {
+        uint32_t base = static_cast<uint32_t>(ext_00594000());
+        ext_006622F0(sub_at(reinterpret_cast<void*>(static_cast<uintptr_t>(base)), 0x1C8),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x15C))));
+    }
+
+    // If the global pointer is set and +0xE8 is valid (not -1), forward +0xE8 through the thunk.
+    if (mem_00B40640 != 0) {
+        uint32_t idx = lift_field<uint32_t>(self, 0xE8);
+        if (idx < 0xFFFFFFFFu) {
+            ext_00661AC0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)), idx);
+        }
+    }
+
+    // If +0x1A0 is valid (not 0x7FFFFFFF), forward it through the second thunk.
+    uint32_t pending = lift_field<uint32_t>(self, 0x1A0);
+    if (pending != 0x7FFFFFFFu) {
+        ext_00661AD0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)), pending);
+    }
+
+    // Tear down embedded members in reverse order.
+    ext_005B1870(sub_at(self, 0x1C0));
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(sub_at(self, 0x1A4));
+    ext_00532770(sub_at(self, 0x168));
+    ext_0065C660(sub_at(self, 0x154));
+    ext_00401D20(self);
+}
+} // namespace lift_005F9A70
