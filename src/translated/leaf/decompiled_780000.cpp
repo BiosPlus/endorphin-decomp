@@ -5233,3 +5233,29 @@ void* fn_0078CF70(void* self, void* allocator, uint32_t size) {
     return block + 8;
 }
 } // namespace lift_0078CF70
+
+// [0x0078D0C0] sub_0078D0C0 (112 bytes)
+namespace lift_0078D0C0 {
+// Known callee 0x0078CF70: PoolAllocator::AllocAligned (Critical-section-guarded aligned allocation: pops a block from a per-bucket free list, otherwise takes memory from a backing allocator (vtable slot 1); writes a size/pad header before the returned pointer.)
+extern void* ext_0078CF70(void* self, void* allocator, uint32_t size);
+// Known callee 0x0078D130: PoolAllocator::deallocate (Returns a block to the pool free-list or delegates to the fallback allocator if out of range.)
+extern void __thiscall ext_0078D130(void* self, void* fallbackAllocator, void* ptr);
+
+// @name PoolAllocator::reallocate
+// @class PoolAllocator
+// @summary Allocates a new aligned block of newSize bytes, copies min(newSize, old block's header size) bytes from oldPtr, then returns oldPtr to the pool; a null oldPtr just allocates.
+void* __thiscall fn_0078D0C0(void* self, void* allocator, void* oldPtr, uint32_t newSize) {
+    void* result = ext_0078CF70(self, allocator, newSize);
+    if (oldPtr == nullptr) {
+        return result;
+    }
+
+    // Size header of the old block lives 8 bytes before the user pointer.
+    uint32_t oldSize = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(oldPtr) - 8);
+    uint32_t copyLen = newSize < oldSize ? newSize : oldSize;
+    std::memcpy(result, oldPtr, copyLen);
+
+    ext_0078D130(self, allocator, oldPtr);
+    return result;
+}
+} // namespace lift_0078D0C0
