@@ -7758,3 +7758,42 @@ void __thiscall fn_0064BDE0(void* self, float* axis, float angle) {
     reinterpret_cast<VFuncAC>(vtable[0xAC / 4])(self, mat4x4);
 }
 } // namespace lift_0064BDE0
+
+// [0x0064C970]
+namespace lift_0064C970 {
+// @name Unknown::rotateByLocalAxis_0064C970
+// @class Unknown
+// @summary Fetches the object's 4x4 transform via vtable+0xBC, inverts its 3x3 rotation part, transforms the vector at +0x6C, and applies a rotation by angle.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x6C float[3] field_0x6C
+
+extern void* __thiscall ext_0067E110(const void* self, void* out);
+extern bool __thiscall ext_00694900(void* self);
+extern void __thiscall ext_0067B7F0(void* self);
+extern float* __thiscall ext_006497C0(void* self, float* out, const float* in);
+extern void __thiscall ext_0064BDE0(void* self, float* axis, float angle);
+
+void __thiscall fn_0064C970(void* self, float /*unused*/, float angle) {
+    float mat4[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    using GetTransformFn = void(__thiscall*)(void*, float*);
+    reinterpret_cast<GetTransformFn>(vtable[0xBC / 4])(self, mat4);
+
+    float mat3[9];
+    ext_0067E110(mat4, mat3);
+    ext_00694900(mat3);
+
+    void* vec_ptr = reinterpret_cast<uint8_t*>(self) + 0x6C;
+    ext_0067B7F0(vec_ptr);
+
+    float local_vec[3];
+    ext_006497C0(mat3, local_vec, reinterpret_cast<const float*>(vec_ptr));
+    ext_0064BDE0(self, local_vec, angle);
+}
+} // namespace lift_0064C970
