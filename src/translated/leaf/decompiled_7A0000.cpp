@@ -3788,3 +3788,150 @@ void __thiscall fn_007AC300(void* self) {
     lift_field<uint32_t>(self, 0x7d4) = 0;
 }
 } // namespace lift_007AC300
+
+// [0x007AD9A0]
+namespace lift_007AD9A0 {
+// @name RangeNode::mergeSlotRange_007AD9A0
+// @class RangeNode
+// @summary Merges a source range buffer into a destination slot buffer via bitwise OR, expanding and copy-on-writing as needed, and removes the source slot if destination existed.
+// @field RangeNode +0x00 void* field_0x00
+// @field RangeNode +0x08 int32_t refcount
+
+void ext_007ADDF0(void* self);
+void ext_007AD3F0(void* self, void* range, uint32_t fill);
+void ext_007AD5E0(void* self);
+void ext_007ADD50(void* self, void* target);
+
+struct RangeSpan {
+    int32_t start;
+    int32_t count;
+};
+
+struct RangeBuffer {
+    int32_t start;
+    int32_t count;
+    int32_t refcount;
+    uint32_t data[1];
+};
+
+void __thiscall fn_007AD9A0(void* self, void* arg1, void* arg2, void* arg3) {
+    void** self_slot = reinterpret_cast<void**>(self);
+    void** src_slot = reinterpret_cast<void**>(arg2);
+    void** dst_slot_ptr = reinterpret_cast<void**>(arg3);
+
+    bool has_dst = false;
+    RangeSpan range = {0, 0};
+
+    void* dst_slot_val = *dst_slot_ptr;
+    if (dst_slot_val == nullptr) {
+        *dst_slot_ptr = arg2;
+        RangeSpan* arg_range = reinterpret_cast<RangeSpan*>(arg1);
+        range.start = arg_range->start;
+        range.count = arg_range->count;
+    } else {
+        has_dst = true;
+        RangeBuffer* dst_buf = *reinterpret_cast<RangeBuffer**>(dst_slot_val);
+        range.start = dst_buf->start;
+        range.count = dst_buf->count;
+    }
+
+    RangeBuffer* src_buf = *reinterpret_cast<RangeBuffer**>(src_slot);
+    int32_t src_start = src_buf->start;
+    int32_t new_start = (range.start > src_start) ? src_start : range.start;
+
+    int32_t src_end = src_buf->start + src_buf->count - 1;
+    int32_t range_end = range.start + range.count - 1;
+    int32_t new_end = (range_end < src_end) ? src_end : range_end;
+
+    range.start = new_start;
+    range.count = new_end - new_start + 1;
+
+    RangeBuffer* cur_dst_buf = *reinterpret_cast<RangeBuffer**>(*dst_slot_ptr);
+    int32_t cur_dst_start = cur_dst_buf->start;
+    bool covered = false;
+    if (new_start >= cur_dst_start) {
+        int32_t cur_dst_end = cur_dst_buf->count + cur_dst_start - 1;
+        if (new_end <= cur_dst_end) {
+            covered = true;
+        }
+    }
+    bool need_rebind = !covered;
+
+    uint8_t* old_node = reinterpret_cast<uint8_t*>(*self_slot);
+    if (old_node != nullptr && lift_field<int32_t>(old_node, 0x08) > 1) {
+        if (need_rebind || has_dst) {
+            ext_007ADDF0(self);
+            uint8_t* new_node = reinterpret_cast<uint8_t*>(*self_slot);
+            ptrdiff_t byte_diff = new_node - old_node;
+            *dst_slot_ptr = reinterpret_cast<uint8_t*>(*dst_slot_ptr) + byte_diff;
+            src_slot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(src_slot) + byte_diff);
+        }
+    }
+
+    if (need_rebind) {
+        ext_007AD3F0(*dst_slot_ptr, &range, 0);
+    }
+
+    void** dst_slot = reinterpret_cast<void**>(*dst_slot_ptr);
+    src_buf = *reinterpret_cast<RangeBuffer**>(src_slot);
+
+    if (dst_slot != src_slot) {
+        RangeBuffer* dst_buf = *reinterpret_cast<RangeBuffer**>(dst_slot);
+        if (dst_buf != src_buf) {
+            int32_t i = 0;
+            int32_t dst_idx = src_buf->start - dst_buf->start;
+            int32_t src_idx = 0;
+
+            bool need_cow_check = (dst_buf->refcount > 1);
+            if (!need_cow_check) {
+                uint8_t* cur_node = reinterpret_cast<uint8_t*>(*self_slot);
+                if (cur_node != nullptr && lift_field<int32_t>(cur_node, 0x08) > 1) {
+                    need_cow_check = true;
+                }
+            }
+
+            void** active_dst_slot = dst_slot;
+            if (need_cow_check && src_buf->count > 0) {
+                while (i < src_buf->count) {
+                    uint32_t dst_val = dst_buf->data[dst_idx];
+                    uint32_t combined = dst_val | src_buf->data[src_idx];
+                    if (combined != dst_val) {
+                        uint8_t* cur_node = reinterpret_cast<uint8_t*>(*self_slot);
+                        if (cur_node != nullptr && lift_field<int32_t>(cur_node, 0x08) > 1) {
+                            ext_007ADDF0(self);
+                            uint8_t* new_node = reinterpret_cast<uint8_t*>(*self_slot);
+                            active_dst_slot = reinterpret_cast<void**>(
+                                reinterpret_cast<uint8_t*>(dst_slot) + (new_node - cur_node));
+                        }
+                        RangeBuffer* active_dst_buf = *reinterpret_cast<RangeBuffer**>(active_dst_slot);
+                        if (active_dst_buf->refcount > 1) {
+                            ext_007AD5E0(active_dst_slot);
+                            active_dst_buf = *reinterpret_cast<RangeBuffer**>(active_dst_slot);
+                        }
+                        active_dst_buf->data[dst_idx] = combined;
+                        i++;
+                        dst_idx++;
+                        src_idx++;
+                        break;
+                    }
+                    i++;
+                    dst_idx++;
+                    src_idx++;
+                }
+            }
+
+            while (i < src_buf->count) {
+                RangeBuffer* active_dst_buf = *reinterpret_cast<RangeBuffer**>(active_dst_slot);
+                active_dst_buf->data[dst_idx] |= src_buf->data[src_idx];
+                i++;
+                dst_idx++;
+                src_idx++;
+            }
+        }
+    }
+
+    if (has_dst) {
+        ext_007ADD50(self, src_slot);
+    }
+}
+} // namespace lift_007AD9A0
