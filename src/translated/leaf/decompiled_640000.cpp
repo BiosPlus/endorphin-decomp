@@ -7266,3 +7266,134 @@ void __thiscall fn_00644F50(void* self, uint32_t mode) {
     lift_field<uint32_t>(self, 0x8) = mode;
 }
 } // namespace lift_00644F50
+
+// [0x006417A0] sub_006417A0 (446 bytes)
+namespace lift_006417A0 {
+// @name _Tree::insertByteKeyWithHint
+// @class _Tree
+// @summary Hint-based insert into a signed-byte-keyed red-black tree, falling back to unique-key insertion when the hint does not match.
+// @field _Tree +0x04 void* head
+// @field _Tree +0x08 uint32_t size
+// @field _TreeNode +0x00 void* left
+// @field _TreeNode +0x08 void* right
+// @field _TreeNode +0x0c int8_t key
+// @field _TreeNode +0x2d uint8_t isNil
+
+
+void* ext_00641150(void* self, void* ret, uint8_t off, void* where, const uint8_t* val);
+void ext_0059E220(void* self);
+void ext_00673C20(void* self);
+uint8_t ext_00666980(void* self, const void* end);
+void* ext_006413D0(void* self, void* scratch, const uint8_t* val);
+
+extern int mem_00925134;
+
+namespace {
+
+using InvalidParamFn = void (__cdecl*)();
+
+inline void invalid_parameter() {
+    auto fn = reinterpret_cast<InvalidParamFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)));
+    fn();
+}
+
+inline int8_t node_key(void* node) {
+    return lift_field<int8_t>(node, 0x0C);
+}
+
+inline void* node_right(void* node) {
+    return lift_field<void*>(node, 0x08);
+}
+
+inline uint8_t node_is_nil(void* node) {
+    return lift_field<uint8_t>(node, 0x2D);
+}
+
+void* insert_fallback(void* self, void* out, const uint8_t* val) {
+    void* scratch[2] = {nullptr, nullptr};
+    void* pair = ext_006413D0(self, scratch, val);
+    lift_field<void*>(out, 0x00) = lift_field<void*>(pair, 0x00);
+    lift_field<void*>(out, 0x04) = lift_field<void*>(pair, 0x04);
+    return out;
+}
+
+}  // namespace
+
+void* __thiscall fn_006417A0(void* self, void* out, void* hint_tree, void* hint_node, const uint8_t* val) {
+    if (lift_field<uint32_t>(self, 0x08) == 0) {
+        ext_00641150(self, out, 1, lift_field<void*>(self, 0x04), val);
+        return out;
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* leftmost = lift_field<void*>(head, 0x00);
+
+    if (hint_tree == nullptr || hint_tree != self) {
+        invalid_parameter();
+    }
+
+    int8_t key = static_cast<int8_t>(*val);
+
+    if (hint_node == leftmost) {
+        if (key < node_key(hint_node)) {
+            ext_00641150(self, out, 1, hint_node, val);
+            return out;
+        }
+        return insert_fallback(self, out, val);
+    }
+
+    if (hint_tree == nullptr || hint_tree != self) {
+        invalid_parameter();
+    }
+
+    head = lift_field<void*>(self, 0x04);
+    if (hint_node == head) {
+        void* rightmost = lift_field<void*>(head, 0x08);
+        if (node_key(rightmost) < key) {
+            ext_00641150(self, out, 0, rightmost, val);
+            return out;
+        }
+        return insert_fallback(self, out, val);
+    }
+
+    if (node_key(hint_node) > key) {
+        struct {
+            void* tree;
+            void* node;
+        } iter = {hint_tree, hint_node};
+
+        ext_0059E220(&iter);
+        void* prev_node = iter.node;
+        if (node_key(prev_node) < key) {
+            if (node_is_nil(node_right(prev_node)) != 0) {
+                ext_00641150(self, out, 0, prev_node, val);
+            } else {
+                ext_00641150(self, out, 1, hint_node, val);
+            }
+            return out;
+        }
+    }
+
+    if (node_key(hint_node) < key) {
+        struct {
+            void* tree;
+            void* node;
+        } end_iter = {self, lift_field<void*>(self, 0x04)},
+          iter = {hint_tree, hint_node};
+
+        ext_00673C20(&iter);
+        void* next_node = iter.node;
+        if (ext_00666980(&iter, &end_iter) != 0 || key < node_key(next_node)) {
+            if (node_is_nil(node_right(hint_node)) != 0) {
+                ext_00641150(self, out, 0, hint_node, val);
+            } else {
+                ext_00641150(self, out, 1, next_node, val);
+            }
+            return out;
+        }
+    }
+
+    return insert_fallback(self, out, val);
+}
+} // namespace lift_006417A0
