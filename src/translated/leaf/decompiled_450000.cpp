@@ -4198,3 +4198,90 @@ extern void* __fastcall fn_00454420(void* self, int edx_unused, void* arg) {
     return self;
 }
 } // namespace lift_00454420
+
+// [0x00451180] sub_00451180 (311 bytes)
+namespace lift_00451180 {
+// Known callee 0x00430370: CheckFieldAt60IsZero (Calls sub_004658C0 to get an object pointer, returns 1 if its int32 at +0x60 is zero, else 0.)
+extern uint8_t ext_00430370(void);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+// Signature: __RTDynamicCast(inptr, VfDelta, SrcType, TargetType, isReference)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+// Known callee 0x00430380: isGlobalObjectField60Is1 (Returns 1 if the int32 at +0x60 of the object returned by ext_004658C0 equals 1, else 0.)
+extern uint8_t ext_00430380(void);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+extern void* ext_006AD940(void* arg);
+extern void* ext_0052F600(void* self);
+// Known callee 0x0044CCF0: Unknown::IsNameMatchingGlobalIfNotVirtual (Returns 1 if virtual slot +0x28 returns false and the std::string at this+0x458 equals the global mem_00B41B80; otherwise 0.)
+extern int ext_0044CCF0(void* self);
+extern void ext_00494300(void* self, void* arg);
+// Known callee 0x0044E190: Unknown::updateParentWindowTitle (Updates the parent window title to the base title, appending " - " and the active document/item name from field_0x74 when applicable.)
+extern void ext_0044E190(void* self);
+extern int mem_00ACDB40;
+extern int mem_00A2E2BC;
+extern int mem_00A2E2D8;
+extern int mem_00A2FB54;
+extern int mem_00925134;
+
+// Calls the virtual slot at byte offset `slot` of obj's vtable (thiscall, returns bool in al).
+static inline uint8_t vcallU8(void* obj, ptrdiff_t slot) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    void* fn = lift_field<void*>(vtbl, slot);
+    return reinterpret_cast<uint8_t (*)(void*)>(fn)(obj);
+}
+
+// @name Unknown::updateActiveItemFromRange_00451180
+// @class Unknown
+// @summary Picks a candidate object from a [begin,end) pointer range (or from a global-gated fallback chain), stores it at +0x74 if it differs, refreshes the sub-object at +0x78 and the parent window title; returns true only when an update happened.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+uint8_t fn_00451180(void* self, void* range) {
+    void* candidate = nullptr;
+    (void)&mem_00ACDB40;
+    // Original bounds checks call MSVCR80!_invalid_parameter_noinfo via mem_00925134 (noreturn in release); omitted, reference kept for metadata.
+    (void)&mem_00925134;
+
+    if (ext_00430370()) {
+        uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(range, 8));
+        for (uint8_t* cur = static_cast<uint8_t*>(lift_field<void*>(range, 4)); cur != end; cur += 4) {
+            void* elem = *reinterpret_cast<void**>(cur);
+
+            void* obj = ext_006A6E9E(elem, 0, &mem_00A2E2D8, &mem_00A2E2BC, 0);
+            if (obj == nullptr || vcallU8(obj, 0xC0) == 0) {
+                continue;
+            }
+            if (candidate != nullptr) {
+                return 0;
+            }
+            void* obj2 = ext_006A6E9E(elem, 0, &mem_00A2E2D8, &mem_00A2FB54, 0);
+            if (obj2 != nullptr && vcallU8(obj2, 0x28) == 0) {
+                candidate = obj2;
+            }
+        }
+    } else {
+        if (ext_00430380() == 0) {
+            return 0;
+        }
+        void* root = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00594000()));
+        void* sub = ext_006AD940(lift_field<void*>(root, 0x26C));
+        candidate = ext_0052F600(sub);
+        if (candidate == nullptr) {
+            return 0;
+        }
+        if (ext_0044CCF0(candidate) != 0) {
+            return 0;
+        }
+    }
+
+    if (candidate == nullptr) {
+        return 0;
+    }
+    if (candidate == lift_field<void*>(self, 0x74)) {
+        return 0;
+    }
+    lift_field<void*>(self, 0x74) = candidate;
+    ext_00494300(static_cast<uint8_t*>(self) + 0x78, candidate);
+    ext_0044E190(self);
+    return 1;
+}
+} // namespace lift_00451180
