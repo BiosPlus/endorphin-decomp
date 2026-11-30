@@ -4165,3 +4165,63 @@ void* fn_006E8390(void* self) {
     return self;
 }
 } // namespace lift_006E8390
+
+// [0x006E69A0] sub_006E69A0 (304 bytes)
+namespace lift_006E69A0 {
+// Known callee 0x00711DB0: getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t ext_00711DB0(void* self);
+// Known callee 0x0077FB70: Color4d::Color4d (Constructs/initializes a 4-double color by clamping four double values to [0.0, 1.0] and storing them at offsets +0x00..+0x18, returning this.)
+extern void* ext_0077FB70(void* self, double r, double g, double b, double a);
+// Known callee 0x006E68B0: Node::applyPositionByType (If the target type is 0xE or 0xF, forwards a 3-vector (w=0 or 1) to the target's vtable +0x8C, then notifies the owner via vtable +0x128.)
+extern void ext_006E68B0(void* self, void* edx, const double* v);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+
+// @name Node::applyPositionIfTyped
+// @class Node
+// @summary Builds the position vector (x, y, z, 1.0) and applies it to self's target based on the target's type (0xE/0xF: applyPositionByType; 0xD: vtable forward plus owner notify).
+// @field Node +0x00 void* field_0x00
+// @field Node +0x04 void* field_0x04
+void fn_006E69A0(void* self, double x, double y, double z) {
+    const double v[4] = {x, y, z, 1.0};
+
+    void* target = lift_field<void*>(self, 0x00);
+    if (target == nullptr) {
+        return;
+    }
+
+    uint32_t type = ext_00711DB0(lift_field<void*>(self, 0x00));
+    bool colorPath = (type == 0xE);
+    if (!colorPath) {
+        type = ext_00711DB0(lift_field<void*>(self, 0x00));
+        colorPath = (type == 0xF);
+    }
+
+    if (colorPath) {
+        double color[4];
+        ext_0077FB70(color, v[0], v[1], v[2], v[3]);
+        ext_006E68B0(self, nullptr, color);
+        ext_006D80A0();
+        return;
+    }
+
+    type = ext_00711DB0(lift_field<void*>(self, 0x00));
+    if (type != 0xD) {
+        return;
+    }
+
+    void* obj = lift_field<void*>(self, 0x00);
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    auto forward = reinterpret_cast<void (*)(void*, const double*, uint32_t, uint32_t, uint32_t)>(
+        lift_field<void*>(vtbl, 0x8C));
+    forward(obj, v, 0, 0, 0);
+
+    void* owner = lift_field<void*>(self, 0x04);
+    if (owner == nullptr) {
+        return;
+    }
+    void* ownerVtbl = *reinterpret_cast<void**>(owner);
+    auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(ownerVtbl, 0x128));
+    notify(owner, self);
+}
+} // namespace lift_006E69A0
