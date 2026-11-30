@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
+#include <cstddef>
 
 // [0x004F9E50] VMCSModes::DefaultImplementation::vfunc_133 (16 bytes)
 namespace lift_004F9E50 {
@@ -3143,3 +3144,88 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
     return result;
 }
 } // namespace lift_004FBA80
+
+// [0x004FAC40] VMCSModes::DefaultImplementation::vfunc_8 (288 bytes)
+namespace lift_004FAC40 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer
+extern void ext_00472350(void* self);
+// sub_00469040 (28B), called with this = self->+0x08
+extern void ext_00469040(void* self);
+// sub_00472420 (280B), called with this = obj8->+0x14
+extern void ext_00472420(void* self);
+// sub_005A9110 (1890B), constructs the local temporary at [esp+0x10]
+extern void ext_005A9110(void* self);
+// AVIIO::vfunc_8 (737B), called with this = local at [esp+0x18], args (arg, 0)
+extern void ext_0065C830(void* self, void* a, int b);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern void* ext_00594000(void);
+// sub_00472F70 (240B), called with this = obj8->+0x14
+extern void ext_00472F70(void* self);
+// sub_004667A0: selects entry `index` on the object at self->+0x04
+extern void ext_004667A0(void* self, int index);
+// sub_005A9970: destructor for the local temporary
+extern void ext_005A9970(void* self);
+// Known callee 0x0046F930: Unknown::RequestStop
+extern void ext_0046F930(void* self);
+// nesting counter for the timer-release / RequestStop pair
+extern int mem_00AD89B4;
+
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name VMCSModes::DefaultImplementation::vfunc_8
+// @class VMCSModes::DefaultImplementation
+// @summary Nesting-counted timer release around a sequence of sub-object calls (ext_00469040/ext_00472420/ext_00472F70, vslot 0 on obj8->+0x14->+0x34, ext_004667A0 on self->+0x04, vslot 0x4C on a global-derived object with a temporary), then undoes the counter and calls RequestStop when it returns to zero.
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004FAC40(void* self, void* arg) {
+    void* obj8 = lift_field<void*>(self, 0x08);
+    void* edi  = lift_field<void*>(obj8, 0x14);
+
+    if (edi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00469040(obj8);
+
+    void* o14 = lift_field<void*>(obj8, 0x14);
+    void* x   = lift_field<void*>(o14, 0x34);
+    reinterpret_cast<void (*)(void*)>(vslot(x, 0x00))(x);
+
+    ext_00472420(o14);
+
+    // Local temporary (constructed and destroyed below); size inferred from the frame layout.
+    alignas(8) uint8_t tmp[8];
+    ext_005A9110(tmp);
+
+    // Second local object, used as `this` for the AVIIO call.
+    alignas(8) uint8_t tmp2[8];
+    ext_0065C830(tmp2, arg, 0);
+
+    void* p1  = ext_00594000();
+    void* q1  = lift_field<void*>(p1, 0x26C);
+    void* obj = lift_field<void*>(q1, 0x24);
+    reinterpret_cast<void (*)(void*, void*)>(vslot(obj, 0x4C))(obj, tmp);
+
+    ext_00472F70(o14);
+
+    void* s4 = lift_field<void*>(self, 0x04);
+    ext_004667A0(s4, 1);
+
+    ext_005A9970(tmp);
+
+    if (edi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 0;
+            ext_0046F930(edi);
+        }
+    }
+}
+} // namespace lift_004FAC40
