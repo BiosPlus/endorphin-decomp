@@ -4317,3 +4317,80 @@ void fn_00540890(void* self) {
     reinterpret_cast<GlIntFn>(static_cast<uintptr_t>(mem_009253D8))(0x1700);
 }
 } // namespace lift_00540890
+
+// [0x005447E0]
+namespace lift_005447E0 {
+extern void ext_005436B0(void* thisObj, uint32_t a1, uint32_t a3);
+extern void* ext_0054B6D0(void* self);
+extern void ext_00544240(void* self);
+extern void* ext_006A5C62(size_t size);
+extern void* ext_00546FA0(void* self, int edx_unused, uint32_t a1, uint32_t a2);
+extern void ext_005434E0(void* thisObj, void* arg);
+
+// .rdata constants / vtable slots referenced by the original asm.
+extern const uint8_t mem_0093C2E4[];
+extern const uint8_t mem_00956364[];
+extern const uint8_t mem_00956264[];
+extern const float mem_009563EC;
+extern const float mem_00940694;
+extern const double mem_0092C508;
+extern const float mem_0093F8EC;
+
+// @name constructRotateHelperPanel_005447E0
+// @summary Constructor: sets vtables and default float fields, builds the embedded handle graphic at +0xB0, allocates and constructs a 0xE8-byte RotateTool helper, swaps it into +0xA8 (releasing the old one), and clamps the value at +0xC4 into [0.1, 1.0].
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x98 void* field_0x98
+// @field Unknown +0x9C uint32_t field_0x9c
+// @field Unknown +0xA0 float field_0xa0
+// @field Unknown +0xA4 float field_0xa4
+// @field Unknown +0xA8 void* field_0xa8
+// @field Unknown +0xAC uint32_t field_0xac
+// @field Unknown +0xB0 uint8_t field_0xb0
+// @field Unknown +0xC4 float field_0xc4
+void* fn_005447E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    ext_005436B0(self, a1, a3);
+
+    // Field/vtable initialisation (the +0x98 store of mem_0093C2E4 is overwritten below, kept for fidelity).
+    lift_field<float>(self, 0xA0) = mem_009563EC;
+    lift_field<const void*>(self, 0x98) = mem_0093C2E4;
+    lift_field<float>(self, 0xA4) = mem_00940694;
+    lift_field<const void*>(self, 0x00) = mem_00956364;
+    lift_field<const void*>(self, 0x98) = mem_00956264;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+    lift_field<uint32_t>(self, 0xA8) = 0;
+    lift_field<uint32_t>(self, 0xAC) = a2;
+
+    // Embedded handle graphic at +0xB0.
+    void* embedded = static_cast<uint8_t*>(self) + 0xB0;
+    ext_0054B6D0(embedded);
+    ext_00544240(self);
+
+    void* created = ext_006A5C62(0xE8);
+    void* newObj = nullptr;
+    if (created != nullptr) {
+        newObj = ext_00546FA0(created, 0, a1, a3);
+    }
+
+    void* old = lift_field<void*>(self, 0xA8);
+    if (newObj != old && old != nullptr) {
+        using VFn1 = void(__thiscall*)(void* self, int flag);
+        void** vtbl = *reinterpret_cast<void***>(old);
+        reinterpret_cast<VFn1>(vtbl[1])(old, 1);
+    }
+
+    void* subobj98 = static_cast<uint8_t*>(self) + 0x98;
+    lift_field<void*>(self, 0xA8) = newObj;
+    ext_005434E0(newObj, subobj98);
+
+    // Clamp float at +0xC4 into [0.1, 1.0] (value is 1.0 on entry).
+    float v = 1.0f;
+    lift_field<float>(self, 0xC4) = v;
+    if (!(v >= mem_0092C508)) {
+        lift_field<float>(self, 0xC4) = mem_0093F8EC;
+    } else if (!(v >= lift_field<float>(self, 0xC4))) {
+        lift_field<float>(self, 0xC4) = v;
+    }
+
+    return self;
+}
+} // namespace lift_005447E0
