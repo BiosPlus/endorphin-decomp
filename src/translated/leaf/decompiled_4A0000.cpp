@@ -5328,3 +5328,44 @@ void fn_004AFEB0(void* self) {
     ext_00666670(ctx, result);
 }
 } // namespace lift_004AFEB0
+
+// [0x004AF870]
+namespace lift_004AF870 {
+// Known callee 0x004E8340: Unknown::copyFrom_004E8340 (resets self, copy-assigns u32 vector at +0x04 from src, copies scalars, then calls ext_004E7490).
+extern void ext_004E8340(void* self, const void* src);
+// Known callee 0x004E7970: Unknown::forEachRangeElementDispatch_004E7970 (dispatches slots 10 and 9 over a range container).
+extern void ext_004E7970(void* self, uint32_t arg1, uint32_t arg2);
+
+// Thiscall virtual slot taking one pointer-sized argument (ecx = object, arg on stack).
+using VSlotArgFn = void (*)(void* self, uintptr_t arg);
+// Thiscall virtual slot taking no arguments (ecx = object).
+using VSlotNoArgFn = void (*)(void* self);
+
+// @name Unknown::assignAndDispatch_004AF870
+// @class Unknown
+// @summary Copies a1 into the +0x08 sub-object, stores a1 at +0x04, copies a2 into the +0x104 sub-object, calls slot 1 on the object at +0x04 passing the +0x104 sub-object, then dispatches slots 10/9 on +0x104 with the u32 at +0x120.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x104 void* field_0x104
+// @field Unknown +0x120 uint32_t field_0x120
+void fn_004AF870(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    (void)a3;
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* sub08 = s + 0x08;
+
+    ext_004E8340(sub08, reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)));
+    void** vt08 = *reinterpret_cast<void***>(sub08);
+    reinterpret_cast<VSlotNoArgFn>(vt08[2])(sub08);
+
+    *reinterpret_cast<uint32_t*>(s + 0x04) = a1;
+
+    uint8_t* sub104 = s + 0x104;
+    ext_004E8340(sub104, reinterpret_cast<const void*>(static_cast<uintptr_t>(a2)));
+
+    void* obj = *reinterpret_cast<void**>(s + 0x04);
+    void** vtObj = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VSlotArgFn>(vtObj[1])(obj, reinterpret_cast<uintptr_t>(sub104));
+
+    ext_004E7970(sub104, *reinterpret_cast<uint32_t*>(s + 0x120), 0);
+}
+} // namespace lift_004AF870
