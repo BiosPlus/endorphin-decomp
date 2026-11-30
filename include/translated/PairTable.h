@@ -12,5 +12,10 @@ struct PairTable_Fields {
     // +0x0   uint16_t                 out  (evidence: 0x007C4660) // CONFLICT: multiple definitions at +0x0
     // +0x2   uint16_t                 index  (evidence: 0x007C4660)
     // +0x8   uint8_t*                 records  (evidence: 0x007CAF70, 0x007CCF20)
+    // +0x14  void*                    pending_list_head  (evidence: 0x007DCDD0)
+    // +0x28  void*                    hash_table  (evidence: 0x007DCDD0)
+    // +0x2C  void*                    entry_pool  (evidence: 0x007DCDD0)
+    // +0x30  void*                    node_pool  (evidence: 0x007DCDD0)
+    // +0x3C  int32_t                  active_count  (evidence: 0x007DCDD0)
 };
 } // namespace lifted_layout

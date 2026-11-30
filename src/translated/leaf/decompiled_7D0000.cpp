@@ -2501,3 +2501,81 @@ void fn_007DB8E0(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     }
 }
 } // namespace lift_007DB8E0
+
+// [0x007DCDD0]
+namespace lift_007DCDD0 {
+// @name PairTable_RemoveOrMarkEntry
+// @summary Looks up a pair key in arg0's hash table; if state==1 unlinks and frees it, if state==2 moves it to the pending list and sets state=3.
+// @field PairTable +0x14 void* pending_list_head
+// @field PairTable +0x28 void* hash_table
+// @field PairTable +0x2c void* entry_pool
+// @field PairTable +0x30 void* node_pool
+// @field PairTable +0x3c int32_t active_count
+// @field PairItem +0x20 uint32_t id
+// @field PairNode +0x00 void* next
+// @field PairNode +0x04 void* prev
+// @field PairNode +0x08 uint32_t key
+// @field PairNode +0x0c void* entry
+// @field PairNode +0x10 void* hash_next
+// @field PairEntry +0x08 uint32_t state
+
+
+extern uint32_t ext_007DCAC0(void* self, uint32_t key);
+extern void (*mem_00AB28C8)(void* pool, void* obj);
+
+uint32_t fn_007DCDD0(void* arg0, void* arg1, void* arg2) {
+    uint32_t id_a = lift_field<uint32_t>(arg1, 0x20);
+    uint32_t id_b = lift_field<uint32_t>(arg2, 0x20);
+
+    uint32_t mask = ((id_b - id_a) >> 31) - 1;
+    uint32_t low = (mask & id_b) | (~mask & id_a);
+    uint32_t high = (~mask & id_b) | (mask & id_a);
+    uint32_t key = (high << 16) | low;
+
+    void* table = lift_field<void*>(arg0, 0x28);
+    uint32_t bucket_idx = (static_cast<uint32_t>(static_cast<int32_t>(key) >> 16) ^ (key & 0xffff)) &
+                          (lift_field<uint32_t>(table, 0x8) - 1);
+    void** buckets = lift_field<void**>(table, 0x0);
+    void* node = buckets[bucket_idx];
+
+    while (node != nullptr) {
+        if (lift_field<uint32_t>(node, 0x8) == key) {
+            break;
+        }
+        node = lift_field<void*>(node, 0x10);
+    }
+
+    if (node == nullptr) {
+        return 1;
+    }
+
+    void* entry = lift_field<void*>(node, 0xc);
+    uint32_t state = lift_field<uint32_t>(entry, 0x8);
+    if (state == 1) {
+        ext_007DCAC0(table, key);
+
+        void* next = lift_field<void*>(node, 0x0);
+        void* prev = lift_field<void*>(node, 0x4);
+        lift_field<void*>(next, 0x4) = prev;
+        lift_field<void*>(prev, 0x0) = next;
+        lift_field<int32_t>(arg0, 0x3c) -= 1;
+
+        mem_00AB28C8(lift_field<void*>(arg0, 0x2c), lift_field<void*>(node, 0xc));
+        mem_00AB28C8(lift_field<void*>(arg0, 0x30), node);
+        return 1;
+    }
+
+    if (state == 2) {
+        void* list_head = static_cast<uint8_t*>(arg0) + 0x14;
+        void* first = lift_field<void*>(arg0, 0x14);
+        lift_field<void*>(node, 0x0) = first;
+        lift_field<void*>(node, 0x4) = list_head;
+        lift_field<void*>(first, 0x4) = node;
+        lift_field<void*>(list_head, 0x0) = node;
+        lift_field<uint32_t>(lift_field<void*>(node, 0xc), 0x8) = 3;
+        return 1;
+    }
+
+    return 0;
+}
+} // namespace lift_007DCDD0

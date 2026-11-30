@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct PairItem_Fields {
     // +0x4   std::string              first_str  (evidence: 0x0060A240)
-    // +0x20  std::string              second_str  (evidence: 0x0060A240)
+    // +0x20  uint32_t                 id  (evidence: 0x007DCDD0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  std::string              second_str  (evidence: 0x0060A240) // CONFLICT: multiple definitions at +0x20
 };
 } // namespace lifted_layout
