@@ -165,9 +165,10 @@ struct UnknownClass_Fields {
     // +0x74  uint32_t                 field_0x74  (evidence: 0x006B16F0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t[0x54]            field_0x74  (evidence: 0x00462F60) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 vtable_0x74  (evidence: 0x00419840) // CONFLICT: multiple definitions at +0x74
-    // +0x78  void*                    field_0x78  (evidence: 0x00417650)
+    // +0x78  void*                    field_0x78  (evidence: 0x00417650, 0x00422CF0)
     // +0x7C  HWND                     field_0x7C  (evidence: 0x006B87B0, 0x006BA780) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7C  (evidence: 0x00441C10, 0x00448950) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  uint8_t                  field_0x7c  (evidence: 0x00422CF0) // CONFLICT: multiple definitions at +0x7C
     // +0x80  uint32_t                 field_0x80  (evidence: 0x00521B70)
     // +0x84  uint32_t                 field_0x84  (evidence: 0x00705760) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_0x84  (evidence: 0x00417650, 0x00668E30) // CONFLICT: multiple definitions at +0x84
@@ -181,7 +182,8 @@ struct UnknownClass_Fields {
     // +0xBC  void*                    field_0xBC  (evidence: 0x004970A0, 0x00612460) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void**                   field_0xBC  (evidence: 0x00612410) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void**                   field_0xbc  (evidence: 0x006123C0) // CONFLICT: multiple definitions at +0xBC
-    // +0xC0  uint32_t                 field_0xC0  (evidence: 0x0043CC60)
+    // +0xC0  uint32_t                 field_0xC0  (evidence: 0x0043CC60) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  void*                    field_0xc0  (evidence: 0x00422CF0) // CONFLICT: multiple definitions at +0xC0
     // +0xC8  uint8_t[0x54]            field_0xC8  (evidence: 0x00462F60)
     // +0xD0  uint32_t field_0xD0 (on object referenced by +0x88)  (evidence: 0x0043CC60)
     // +0xD4  uint32_t                 field_0xd4  (evidence: 0x0049EFC0)
@@ -245,7 +247,8 @@ struct UnknownClass_Fields {
     // +0x1CC void**                   field_0x1cc  (evidence: 0x007BF9C0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC UnknownDebugInfo*        info  (evidence: 0x007BFD80) // CONFLICT: multiple definitions at +0x1CC
     // +0x1D0 uint32_t                 rowByteSize  (evidence: 0x007BD380)
-    // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x007BD640)
+    // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x007BD640) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 void*                    field_0x1d8  (evidence: 0x00422CF0) // CONFLICT: multiple definitions at +0x1D8
     // +0x1DC uint8_t                  field_0x1dc  (evidence: 0x00447590)
     // +0x1E4 uint32_t                 field_0x1e4  (evidence: 0x007BD640)
     // +0x1EC void*                    field_0x1ec  (evidence: 0x0041BA60)
