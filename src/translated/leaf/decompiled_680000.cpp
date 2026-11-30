@@ -6751,3 +6751,94 @@ void fn_00689CF0(void* first_arg, void* last_arg, int depth) {
     }
 }
 } // namespace lift_00689CF0
+
+// [0x00687BF0] sub_00687BF0 (455 bytes)
+namespace lift_00687BF0 {
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern uint32_t ext_0067A350(void* self, void* a1, uint32_t a2);
+extern uint32_t ext_0067A0F0(void* self, void* a1);
+extern void ext_0053F5F0(int32_t* out, void* prop);
+extern void ext_00687660(void* self, void* arg1, void* dst);
+
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F804;
+extern uint32_t mem_00A9F7EC;
+// MSVCP std::string ctor/dtor/operator== import slots; replaced by real std::string.
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FC0;
+
+static inline bool isSentinel(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+static inline const char* asCString(uint32_t addr) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+}
+
+static inline void* asPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name sub_00687BF0
+// @summary Initializes a 5-field object from property lookups on arg1, resolving a subobject via ext_0067A350/ext_0067A0F0 and parsing two integer fields and a string field at +0x10.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+// @field Unknown +0x10 std::string field_0x10
+void* __thiscall fn_00687BF0(void* self, void* arg1, uint32_t arg2, void* arg3, uint32_t arg4, uint32_t arg5) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FC0;
+
+    new (&lift_field<std::string>(self, 0x10)) std::string();
+
+    uint32_t r1 = ext_0063EFE0(arg1, asCString(mem_00A9F838));
+    if (isSentinel(r1)) {
+        uint32_t fallback = ext_0063EFE0(arg1, reinterpret_cast<const char*>(0x0098D8DC));
+        void* fallback_ptr = asPtr(fallback);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(fallback_ptr);
+        using GetStrFn = std::string* (__thiscall*)(void*, std::string*);
+        auto get_str = reinterpret_cast<GetStrFn>(vtbl[2]);
+        std::string tmp_str;
+        std::string* s = get_str(fallback_ptr, &tmp_str);
+        arg2 = ext_0067A0F0(asPtr(arg2), s);
+    } else {
+        arg2 = ext_0067A350(arg3, arg1, arg4);
+    }
+
+    uint32_t r2 = ext_0063EFE0(arg1, asCString(mem_00A9F804));
+    if (isSentinel(r2)) {
+        lift_field<int32_t>(self, 0x8) = 1;
+    } else {
+        void* prop = asPtr(r2);
+        ext_0053F5F0(&lift_field<int32_t>(self, 0x8), &prop);
+    }
+
+    uint32_t r3 = ext_0063EFE0(arg1, asCString(mem_00A9F7EC));
+    if (isSentinel(r3)) {
+        lift_field<int32_t>(self, 0xc) = 1;
+    } else {
+        void* r3_ptr = asPtr(r3);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(r3_ptr);
+        using GetStrFn = std::string* (__thiscall*)(void*, std::string*);
+        auto get_str = reinterpret_cast<GetStrFn>(vtbl[2]);
+        std::string tmp_str;
+        std::string* s = get_str(r3_ptr, &tmp_str);
+        bool is_inf = (*s == reinterpret_cast<const char*>(0x0098D8D0));
+        if (is_inf) {
+            lift_field<int32_t>(self, 0xc) = 0x7fffffff;
+        } else {
+            void* prop = r3_ptr;
+            ext_0053F5F0(&lift_field<int32_t>(self, 0xc), &prop);
+        }
+    }
+
+    ext_00687660(asPtr(arg2), arg1, &lift_field<std::string>(self, 0x10));
+    lift_field<uint32_t>(self, 0x0) = arg2;
+    lift_field<uint32_t>(self, 0x4) = arg5;
+    return self;
+}
+} // namespace lift_00687BF0
