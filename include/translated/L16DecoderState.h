@@ -8,9 +8,9 @@
 // Recovered field layout for L16DecoderState:
 namespace lifted_layout {
 struct L16DecoderState_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBDC0)
-    // +0x8   int32_t                  field_0x08  (evidence: 0x007BBDC0)
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BBDC0)
-    // +0x14  uint32_t                 flush_fn  (evidence: 0x007BBDC0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBDC0, 0x007BBFD0)
+    // +0x8   int32_t                  field_0x08  (evidence: 0x007BBDC0, 0x007BBFD0)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BBDC0, 0x007BBFD0)
+    // +0x14  uint32_t                 flush_fn  (evidence: 0x007BBDC0, 0x007BBFD0)
 };
 } // namespace lifted_layout
