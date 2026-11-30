@@ -2990,3 +2990,55 @@ void fn_007D6980(const void* srcMatrices, int32_t idx, void* ctx) {
     }
 }
 } // namespace lift_007D6980
+
+// [0x007DB390] sub_007DB390 (295 bytes)
+namespace lift_007DB390 {
+// @name Unknown::transformSegmentsAndDispatch_007DB390
+// @class Unknown
+// @summary For each segment in self's list with begin >= end, transform the two endpoint vertices by a 4x4 column-major matrix and pass them to the dispatcher object's callback.
+// @field Unknown +0x00 uint8_t type_tag
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 float* vertices
+// @field Unknown +0x20 uint8_t* field_0x20
+// @field Unknown +0x30 int32_t segment_count
+
+// Transforms point v (3 floats) by the column-major 4x4 matrix m
+// (translation in column 3, bytes 0x30..0x38), writing 3 floats to out.
+static void transform_point(const void* m, const float* v, float* out) {
+    for (int i = 0; i < 3; ++i) {
+        out[i] = ((v[1] * lift_field<float>(m, 0x10 + 4 * i) + v[0] * lift_field<float>(m, 4 * i))
+                  + v[2] * lift_field<float>(m, 0x20 + 4 * i))
+                 + lift_field<float>(m, 0x30 + 4 * i);
+    }
+}
+
+void fn_007DB390(void* self, const void* transform) {
+    if (lift_field<uint8_t>(self, 0x00) != 7) {
+        return;
+    }
+
+    const int32_t count = lift_field<int32_t>(self, 0x30);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* segment = lift_field<uint8_t*>(self, 0x20) + static_cast<ptrdiff_t>(i) * 0x14;
+        const int32_t begin = lift_field<int32_t>(segment, 0x04);
+        const int32_t end = lift_field<int32_t>(segment, 0x08);
+        if (begin < end) {
+            continue;
+        }
+
+        const float* vertices = lift_field<float*>(self, 0x10);
+        const float* v0 = vertices + 3 * static_cast<ptrdiff_t>(begin);
+        const float* v1 = vertices + 3 * static_cast<ptrdiff_t>(end);
+
+        float p0[3];
+        float p1[3];
+        transform_point(transform, v0, p0);
+        transform_point(transform, v1, p1);
+
+        void* dispatcher = lift_field<void*>(lift_field<void*>(self, 0x0C), 0xB0);
+        void* callback = lift_field<void*>(dispatcher, 0x20);
+        void* user = lift_field<void*>(dispatcher, 0x24);
+        reinterpret_cast<void (*)(int32_t, float*, float*, void*)>(callback)(4, p0, p1, user);
+    }
+}
+} // namespace lift_007DB390
