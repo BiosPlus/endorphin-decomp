@@ -5502,3 +5502,37 @@ void __thiscall sub_007024A0(void* self, uint32_t mode) {
     lift_field<uint32_t>(target, 0x380) = mapped;
 }
 } // namespace lift_007024A0
+
+// [0x00703BE0]
+namespace lift_00703BE0 {
+namespace lift_00703BE0 {
+
+extern uint32_t mem_00925284; // IAT: MSVCR80!_HUGE (pointer to double)
+extern uint32_t mem_00B5E9C8;
+extern uint32_t mem_00B5E9CC;
+extern double mem_00B5E9C0;
+
+// @name getFieldPtr_0x1F8
+// @summary Returns pointer to member at offset 0x1F8
+// @field Unknown +0x1F8 uint8_t field_0x1F8
+uint32_t __fastcall sub_00703BE0(uint32_t ecx, uint32_t edx)
+{
+    (void)edx;
+    return ecx + 0x1F8u;
+}
+
+void __cdecl initHugeValGlobal_00703C10()
+{
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5E9C8 = src[0];
+    mem_00B5E9CC = src[1];
+}
+
+void __cdecl initNegHugeValGlobal_00703C40()
+{
+    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5E9C0 = -(*src);
+}
+
+} // namespace lift_00703BE0
+} // namespace lift_00703BE0
