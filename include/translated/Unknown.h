@@ -797,6 +797,7 @@ struct Unknown_Fields {
     // +0xC   float                    m03  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    m_capacity  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    m_end  (evidence: 0x005205A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 mode  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              name  (evidence: 0x005A2BD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   CString                  name1  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
@@ -916,6 +917,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 grow_extra  (evidence: 0x0085BB40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   items  (evidence: 0x006F9F10, 0x0072ADA0, 0x007839F0) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD subtable_records (pointer to 16-byte records; first DWORD of each record is the key)  (evidence: 0x0078D510) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    list_head_container  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    m10  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 nodePoolCount  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
@@ -1014,6 +1016,7 @@ struct Unknown_Fields {
     // +0x14  void**                   items  (evidence: 0x007159B0, 0x0072BAF0, 0x0078C2F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t*                listC  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 listHead  (evidence: 0x007B2B10) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    list_head  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string field_0x14 (returned address when the +0x4C string equals the literal)  (evidence: 0x00584BD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  CriticalSectionLock      lock  (evidence: 0x006714E0, 0x006715C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x14
@@ -1081,6 +1084,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 begin  (evidence: 0x0043BCA0, 0x0043BFF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    chain  (evidence: 0x007839B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  count  (evidence: 0x00665CA0, 0x006FAB40) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 count  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 count_18  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 defaultValue  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::uint32_t            elemScale  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x18
