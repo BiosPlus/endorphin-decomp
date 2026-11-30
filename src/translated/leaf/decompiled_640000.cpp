@@ -5575,3 +5575,50 @@ void fn_00644A90(void* self, const char* name) {
     ext_00475960(vec, text.address(), &sentinel, true);
 }
 } // namespace lift_00644A90
+
+// [0x00644E90] sub_00644E90 (105 bytes)
+namespace lift_00644E90 {
+// Known callee 0x00644E00: Unknown::lookupStringKeyedValue (thiscall: ECX = self; stack args (uint32_t* out, uint32_t key); key=0 skips the this+0x18 path).
+extern uint32_t* ext_00644E00(void* self, uint32_t* out, uint32_t key);
+// Known callee 0x006449E0: Unknown::InsertCStringIntoSortedVectorStaticTag (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_006449E0(void* self, const char* a1);
+// Known callee 0x00644A90: Unknown::InsertCStringIntoSortedVectorThrowing_00644A90 (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_00644A90(void* self, const char* a1);
+// Known callee 0x00644B40: Unknown::InsertCStringIntoSortedVectorWithStaticTag_00644B40 (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_00644B40(void* self, const char* a1);
+// Known callee 0x00644BF0: Unknown::InsertCStringIntoSortedVectorUniqueOrThrow_00644BF0 (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_00644BF0(void* self, const char* a1);
+// Known callee 0x00644CA0: Unknown::InsertNameIntoSortedVectorWithStaticInit_00644CA0 (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_00644CA0(void* self, const char* a1);
+// Known callee 0x00644D50: Unknown::InsertCStringIntoSortedVectorStaticInit_00644D50 (thiscall: ECX = stack temp; one stack arg const char*).
+extern void ext_00644D50(void* self, const char* a1);
+// Data dword at 0x00A9F604 holding the C-string pointer 0x00985A98 pushed to ext_006449E0.
+extern uint32_t mem_00A9F604;
+
+// @name RegisterStaticStringKeys_00644E90
+// @summary Calls the key-lookup helper with key 0 on the incoming object, then inserts six C-string constants (one from mem_00A9F604, five literals) into the sorted vectors via the Insert* helpers.
+void fn_00644E90(void* self) {
+    // Key lookup on the incoming object with key 0 (result discarded; out-slot is a frame temp).
+    uint32_t lookupOut = 0;
+    ext_00644E00(self, &lookupOut, 0);
+
+    // Each insert helper is called with ECX pointing at a frame temp and one pushed C-string argument.
+    uint32_t tmp = 0;
+    ext_006449E0(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
+
+    tmp = 0;
+    ext_00644A90(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8DCu)));
+
+    tmp = 0;
+    ext_00644B40(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8CCu)));
+
+    tmp = 0;
+    ext_00644BF0(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8C0u)));
+
+    tmp = 0;
+    ext_00644CA0(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8B4u)));
+
+    tmp = 0;
+    ext_00644D50(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8A8u)));
+}
+} // namespace lift_00644E90
