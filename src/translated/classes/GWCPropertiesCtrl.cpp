@@ -81,3 +81,38 @@ void __thiscall fn_006A83E0(void* self) {
     ext_006A619C(dc);
 }
 } // namespace lift_006A83E0
+
+// [0x006AC160]
+namespace lift_006AC160 {
+// @name GWCPropertiesCtrl::vfunc_79
+// @class GWCPropertiesCtrl
+// @summary Updates selection or active state for a property item and invalidates the control window.
+// @field GWCPropertiesCtrl +0x20 void* m_hWnd
+// @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
+// @field GWCPropertiesCtrl +0x100 int32_t field_0x100
+
+extern void __thiscall ext_006A8980(void* self);
+extern void __thiscall ext_006AA920(void* self, uint32_t* pArg1);
+
+using InvalidateRect_t = int32_t(__stdcall*)(void* hWnd, const void* lpRect, int32_t bErase);
+extern InvalidateRect_t mem_00925688;
+
+void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
+    uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+    if (f54 == arg1) {
+        int32_t f100 = lift_field<int32_t>(self, 0x100);
+        if (arg2 == 0) {
+            if (f100 != 0) {
+                ext_006A8980(self);
+            }
+        } else {
+            if (f100 == 0) {
+                ext_006AA920(self, &arg1);
+            }
+        }
+    }
+
+    void* hWnd = lift_field<void*>(self, 0x20);
+    mem_00925688(hWnd, nullptr, 1);
+}
+} // namespace lift_006AC160
