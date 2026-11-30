@@ -4937,3 +4937,20 @@ void* fn_00575170(void* self, void* other) {
     return self;
 }
 } // namespace lift_00575170
+
+// [0x00576260] sub_00576260 (41 bytes)
+namespace lift_00576260 {
+// Known callee 0x00575170: ParamSet::operator= (Copy-assigns four std::string members and twelve float members from another instance.)
+extern void __thiscall ext_00575170(void* self, void* other);
+
+// @name ParamSet::assignRange
+// @class ParamSet
+// @summary Copy-assigns src into each 0xA0-byte ParamSet in the half-open range [first, last) by calling ParamSet::operator= on every element.
+void fn_00576260(void* first, void* last, void* src) {
+    for (uintptr_t p = reinterpret_cast<uintptr_t>(first);
+         p != reinterpret_cast<uintptr_t>(last);
+         p += 0xA0) {
+        ext_00575170(reinterpret_cast<void*>(p), src);
+    }
+}
+} // namespace lift_00576260
