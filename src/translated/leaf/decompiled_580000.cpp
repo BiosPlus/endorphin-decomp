@@ -4941,3 +4941,43 @@ void* __thiscall fn_00585FF0(void* self, void* arg0) {
     return arg0;
 }
 } // namespace lift_00585FF0
+
+// [0x0058AFF0]
+namespace lift_0058AFF0 {
+// @name forwardWithExceptionContext_0058AFF0
+// @summary Forwards to compareChildrenThenForward_00672380 and enriches any thrown exception message with context before rethrowing.
+// @field Self +0x00 void* child_a
+// @field Self +0x04 void* child_b
+
+extern void* ext_00672380(void* self, void* arg1, void* child_a, void* child_b);
+extern void* __stdcall ext_0058A170(void* self, void* arg2);
+extern void* ext_00476660(void* self, int32_t value);
+extern void ext_006A6DD2(void);
+extern uint32_t mem_00924ED0;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FF4;
+
+void* __stdcall fn_0058AFF0(void* self, void* arg1, void* arg2, [[maybe_unused]] void* arg3, int32_t arg4) {
+    void* child_a = lift_field<void*>(self, 0x00);
+    void* child_b = lift_field<void*>(self, 0x04);
+    try {
+        return ext_00672380(arg1, arg2, child_a, child_b);
+    } catch (...) {
+        (void)mem_00924ED0;
+        (void)mem_00924FD8;
+        (void)mem_00924FDC;
+        (void)mem_00924FEC;
+        (void)mem_00924FF4;
+        std::string msg;
+        ext_0058A170(&msg, self);
+        msg += reinterpret_cast<const char*>(0x0092F144);
+        std::string num_str;
+        ext_00476660(&num_str, arg4);
+        msg += num_str;
+        ext_006A6DD2();
+        return nullptr;
+    }
+}
+} // namespace lift_0058AFF0
