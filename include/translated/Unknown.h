@@ -2001,6 +2001,7 @@ struct Unknown_Fields {
     // +0x44  DWORD                    field_0x44  (evidence: 0x00444390, 0x00660B40, 0x006AD1D0, 0x006B43F0) // CONFLICT: multiple definitions at +0x44
     // +0x44  const char*              field_0x44  (evidence: 0x00747580) // CONFLICT: multiple definitions at +0x44
     // +0x44  float                    field_0x44  (evidence: 0x004BC800, 0x004E3A30, 0x00505770, 0x00506270, 0x00506570, 0x0051CCC0, 0x0051CD30, 0x0052FA40, 0x0053C4C0, 0x0054E340, 0x0054E400, 0x0055CD10, 0x00582010, 0x00622B40, 0x006267B0, 0x00627970, 0x006296D0, 0x0062CF60, 0x0063D950, 0x0063D970, 0x0063DB50, 0x0063DDF0, 0x007D48A0, 0x007D8590, 0x007D8EB0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  float*                   field_0x44  (evidence: 0x008029A0) // CONFLICT: multiple definitions at +0x44
     // +0x44  float[4]                 field_0x44  (evidence: 0x0043B450) // CONFLICT: multiple definitions at +0x44
     // +0x44  int32_t                  field_0x44  (evidence: 0x005DC650, 0x00660C10, 0x007052F0) // CONFLICT: multiple definitions at +0x44
     // +0x44  std::uint32_t            field_0x44  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x44

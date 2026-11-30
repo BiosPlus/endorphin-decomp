@@ -3695,3 +3695,50 @@ uint32_t fn_00806770(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
     return ext_0080B060(st2);
 }
 } // namespace lift_00806770
+
+// [0x008029A0]
+namespace lift_008029A0 {
+// @name sub_008029A0
+// @class Unknown
+// @summary Zeroes a range of dst, copies indexed elements from src2, accumulates indexed matrix-vector product, and copies indexed elements from field_0x44
+// @field Unknown +0x44 float* field_0x44
+
+
+void __thiscall fn_008029A0(
+    void* self,
+    float* dst,
+    const float* src2,
+    const float* mat,
+    const float* vec,
+    const int* idx5,
+    const int* idx6,
+    int count7,
+    int count8,
+    int start9,
+    int end10,
+    int stride11)
+{
+    std::memset(dst + start9, 0, static_cast<size_t>(end10 - start9) * sizeof(float));
+
+    for (int i = 0; i < count8; ++i) {
+        int d = idx6[i];
+        dst[d] = src2[d];
+    }
+
+    for (int j = 0; j < count7; ++j) {
+        int row = idx5[j];
+        float scale = vec[j];
+        const float* row_ptr = mat + row * stride11;
+        for (int i = 0; i < count8; ++i) {
+            int d = idx6[i];
+            dst[d] += row_ptr[d] * scale;
+        }
+    }
+
+    const float* field_0x44 = lift_field<const float*>(self, 0x44);
+    for (int j = 0; j < count7; ++j) {
+        int d = idx5[j];
+        dst[d] = field_0x44[d];
+    }
+}
+} // namespace lift_008029A0
