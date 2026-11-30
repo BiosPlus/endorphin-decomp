@@ -136,3 +136,144 @@ void __thiscall keaMatrix_pcSparse_SSE_vfunc_5(void* self, float* out, const flo
     }
 }
 } // namespace lift_00801380
+
+// [0x007FEDA0]
+namespace lift_007FEDA0 {
+// @name keaMatrix_pcSparse_SSE::vfunc_2
+// @class keaMatrix_pcSparse_SSE
+// @summary Initializes sparse SSE matrix block pointers and populates matrix rows from indexed input vectors.
+// @field keaMatrix_pcSparse_SSE +0x08 int32_t field_0x08
+// @field keaMatrix_pcSparse_SSE +0x10 float* field_0x10
+// @field keaMatrix_pcSparse_SSE +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_SSE +0x20 uint32_t* field_0x20
+// @field keaMatrix_pcSparse_SSE +0x2c int32_t* field_0x2c
+// @field keaMatrix_pcSparse_SSE +0x30 uint32_t* field_0x30
+
+void __thiscall fn_007FEDA0(
+    void* self,
+    float* arg1,
+    const float* arg2,
+    const float* arg3,
+    const float* arg4,
+    uint32_t arg5,
+    const int32_t* arg6,
+    uint32_t arg7,
+    int32_t arg8,
+    int32_t arg9)
+{
+    (void)arg5;
+    (void)arg7;
+
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    int32_t ebx = lift_field<int32_t>(self_bytes, 0x14);
+    int32_t ecx = lift_field<int32_t>(self_bytes, 0x08);
+    uint8_t* ptr10 = reinterpret_cast<uint8_t*>(lift_field<uint32_t>(self_bytes, 0x10));
+
+    if (ebx > 0) {
+        int32_t esi = 0;
+        uint32_t row_stride = static_cast<uint32_t>(ebx) << 6;
+        uint8_t* edx_outer = ptr10;
+        for (int32_t edi = 0; edi < ebx; ++edi) {
+            uint8_t* edx_inner = edx_outer;
+            int32_t esi_inner = esi;
+            uint8_t* field20 = reinterpret_cast<uint8_t*>(lift_field<uint32_t>(self_bytes, 0x20));
+            for (int32_t ebp = ebx; ebp > 0; --ebp) {
+                *reinterpret_cast<uint32_t*>(field20 + esi_inner) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edx_inner));
+                edx_inner += 0x40;
+                esi_inner += 4;
+            }
+            uint32_t* field30 = reinterpret_cast<uint32_t*>(lift_field<uint32_t>(self_bytes, 0x30));
+            field30[edi] = 0;
+            int32_t* field2c = reinterpret_cast<int32_t*>(lift_field<uint32_t>(self_bytes, 0x2c));
+            field2c[edi] = ebx - 1;
+            edx_outer += row_stride;
+            esi += 4 * ebx;
+        }
+    }
+
+    ebx = arg8;
+    int32_t eax = 0;
+    int32_t ebp = 0;
+    int32_t edx = static_cast<int32_t>(reinterpret_cast<uintptr_t>(arg6));
+
+    if (ebx > 0) {
+        float* p_arg1 = arg1;
+        for (int32_t i = 0; i < ebx; ++i) {
+            int32_t esi = arg6[i];
+            const float* edi_row = arg2 + esi * arg9;
+            int32_t j = 0;
+            float* f_ptr10 = reinterpret_cast<float*>(ptr10);
+
+            if (ebx >= 4) {
+                int32_t count = ((ebx - 4) >> 2) + 1;
+                j = count * 4;
+                for (int32_t k = 0; k < count; ++k) {
+                    int32_t idx = k * 4;
+                    f_ptr10[ebp + idx * 4 + 0] = edi_row[arg6[idx + 0]];
+                    f_ptr10[ebp + idx * 4 + 4] = edi_row[arg6[idx + 1]];
+                    f_ptr10[ebp + idx * 4 + 8] = edi_row[arg6[idx + 2]];
+                    f_ptr10[ebp + idx * 4 + 12] = edi_row[arg6[idx + 3]];
+                }
+            }
+
+            while (j < ebx) {
+                f_ptr10[ebp + 4 * j] = edi_row[arg6[j]];
+                ++j;
+            }
+
+            p_arg1[i] = arg3[esi] - arg4[esi];
+
+            if (j < ecx) {
+                int32_t rem = ecx - j;
+                float* z_ptr = f_ptr10 + ebp + 4 * j;
+                for (int32_t k = 0; k < rem; ++k) {
+                    z_ptr[k * 4] = 0.0f;
+                }
+                j = ecx;
+            }
+            edx = j;
+
+            ebp = (ebp + 1) & 3;
+            uint32_t adv = (static_cast<uint32_t>(ebp - 1) & static_cast<uint32_t>(ecx)) << 4;
+            ptr10 += adv;
+        }
+
+        if (ebp != 0 && ebp != 4) {
+            int32_t rem_lanes = 4 - ebp;
+            float* f_ptr10 = reinterpret_cast<float*>(ptr10) + ebp;
+            ebp += rem_lanes;
+            for (int32_t l = 0; l < rem_lanes; ++l) {
+                edx = 0;
+                if (ecx > 0) {
+                    edx = ecx;
+                    for (int32_t s = 0; s < ecx; ++s) {
+                        f_ptr10[s * 4] = 0.0f;
+                    }
+                }
+                f_ptr10 += 1;
+            }
+        }
+        eax = ebx;
+    }
+
+    if (eax < ecx) {
+        for (int32_t i = eax; i < ecx; ++i) {
+            arg1[i] = 0.0f;
+        }
+    }
+
+    int32_t tail_mod = ((ebx - 1) & 3) + 1;
+    edx -= 1;
+    ebp -= 1;
+    if (tail_mod < 4) {
+        int32_t cnt = 4 - tail_mod;
+        edx *= 4;
+        float* f_ptr10 = reinterpret_cast<float*>(ptr10);
+        for (int32_t i = 0; i < cnt; ++i) {
+            f_ptr10[edx + ebp] = 1.0f;
+            edx -= 4;
+            ebp -= 1;
+        }
+    }
+}
+} // namespace lift_007FEDA0
