@@ -9686,3 +9686,54 @@ extern uint8_t __thiscall sub_0043EAA0(void* self, void* rec) {
     return 1;
 }
 } // namespace lift_0043EAA0
+
+// [0x004339D0]
+namespace lift_004339D0 {
+extern void* mem_00AED9D0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+extern void* __thiscall ext_0052ADA0(void* self, void* str);
+extern uintptr_t __thiscall ext_0066A180(void* self);
+extern void __thiscall ext_0041D830(void* self, uintptr_t color);
+extern void __thiscall ext_0041D860(void* self, uintptr_t color);
+extern void __thiscall ext_0041D850(void* self, uintptr_t color);
+extern void __thiscall ext_0041D870(void* self, uintptr_t color);
+extern void __thiscall ext_0041D880(void* self, uintptr_t color);
+
+// @name initPropertyEditorColors
+// @summary Initializes frame, text, background, and selection colors on a property editor control from theme settings.
+// @field PropertyEditorPanel +0x120 void* field_0x120
+void __thiscall sub_004339D0(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using ColorSetterFn = void(__thiscall*)(void*, uintptr_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    void* theme_mgr = mem_00AED9D0;
+
+    struct ColorEntry {
+        const char* key;
+        ColorSetterFn setter;
+    };
+
+    const ColorEntry entries[] = {
+        {reinterpret_cast<const char*>(0x0092F9C8), ext_0041D830},
+        {reinterpret_cast<const char*>(0x0092F9BC), ext_0041D860},
+        {reinterpret_cast<const char*>(0x0092F9AC), ext_0041D850},
+        {reinterpret_cast<const char*>(0x0092F994), ext_0041D870},
+        {reinterpret_cast<const char*>(0x0092F980), ext_0041D880},
+    };
+
+    for (const auto& entry : entries) {
+        uint8_t str[0x1c];
+        str_ctor(str, entry.key);
+        void* color_obj = ext_0052ADA0(theme_mgr, str);
+        uintptr_t color = ext_0066A180(color_obj);
+        void* pe_ctrl = lift_field<void*>(self, 0x120);
+        entry.setter(pe_ctrl, color);
+        str_dtor(str);
+    }
+}
+} // namespace lift_004339D0
