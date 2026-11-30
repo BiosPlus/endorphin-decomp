@@ -7300,3 +7300,85 @@ extern void fn_006652D0(void* source, const void* delims, void* out) {
     }
 }
 } // namespace lift_006652D0
+
+// [0x00661D30] sub_00661D30 (170 bytes)
+namespace lift_00661D30 {
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through as a noreturn-style handler).
+extern int mem_00925134;
+
+// @name Unknown::invokeIndexedElement_00661D30
+// @class Unknown
+// @summary Validates an index against one of two tables selected by this+0x0C. If this+0x0C matches the key in *(this+0x04)->+0x64, it dispatches virtual slot 1 on the indexed element of the table at (this+0x04)+0x14; otherwise it returns the address of the indexed 12-byte record in the table at (this+0x0C)+0x20. Invalid index or null table calls the invalid-parameter handler.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown_Sub04 +0x14 void* field_0x14
+// @field Unknown_Sub04 +0x18 void* field_0x18
+// @field Unknown_Sub04 +0x64 void* field_0x64
+// @field Unknown_Sub08 +0x04 uint32_t field_0x04
+// @field Unknown_Sub0C +0x20 void* field_0x20
+// @field Unknown_Sub0C +0x24 void* field_0x24
+
+static void invalidParameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+void* fn_00661D30(void* self, uint32_t index) {
+    // Sub-object at this+0x04.
+    unsigned char* p = static_cast<unsigned char*>(lift_field<void*>(self, 0x04));
+    // First dword of the object pointed to by p+0x64 is the expected key.
+    uint32_t expected = *static_cast<uint32_t*>(lift_field<void*>(p, 0x64));
+
+    uintptr_t pAddr = reinterpret_cast<uintptr_t>(p);
+    uintptr_t m08 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08));
+    if (m08 == 0 || m08 != pAddr + 0x60) {
+        invalidParameter();
+    }
+
+    if (lift_field<uint32_t>(self, 0x0C) == expected) {
+        // Table at p+0x10: begin at p+0x14, end at p+0x18, element stride 4.
+        void** begin = lift_field<void**>(p, 0x14);
+        uintptr_t endAddr = reinterpret_cast<uintptr_t>(lift_field<void*>(p, 0x18));
+        uintptr_t beginAddr = reinterpret_cast<uintptr_t>(begin);
+        bool ok = false;
+        if (beginAddr != 0) {
+            int32_t count = static_cast<int32_t>(static_cast<uint32_t>(endAddr - beginAddr)) >> 2;
+            ok = index < static_cast<uint32_t>(count);
+        }
+        if (!ok) {
+            invalidParameter();
+        }
+
+        void* elem = begin[index];
+        // Virtual slot 1 on the element, called with the element as this.
+        void** vtbl = *static_cast<void***>(elem);
+        auto slot1 = reinterpret_cast<uintptr_t (__thiscall*)(void*)>(vtbl[1]);
+        return reinterpret_cast<void*>(slot1(elem));
+    }
+
+    // Otherwise: table selected by this+0x0C (sub-object q).
+    void* z = lift_field<void*>(self, 0x08);
+    if (z == nullptr) {
+        invalidParameter();
+        return nullptr;
+    }
+    if (lift_field<uint32_t>(self, 0x0C) == lift_field<uint32_t>(z, 0x04)) {
+        invalidParameter();
+    }
+
+    unsigned char* q = reinterpret_cast<unsigned char*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x0C)));
+    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(q, 0x20));
+    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(q, 0x24));
+    bool ok = false;
+    if (begin != 0) {
+        // 12-byte records.
+        int32_t count = static_cast<int32_t>(static_cast<uint32_t>(end - begin)) / 12;
+        ok = index < static_cast<uint32_t>(count);
+    }
+    if (!ok) {
+        invalidParameter();
+    }
+    return reinterpret_cast<void*>(begin + 12u * static_cast<uintptr_t>(index));
+}
+} // namespace lift_00661D30
