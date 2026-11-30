@@ -5509,3 +5509,56 @@ void* fn_006BA260(void* self, int value) {
     return result;
 }
 } // namespace lift_006BA260
+
+// [0x006B7BA0] sub_006B7BA0 (143 bytes)
+namespace lift_006B7BA0 {
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+// Called with two stack arguments (arg, 0x2AF9) and the callee pops them (no caller cleanup in asm).
+extern void __stdcall ext_006A5FC2(void* arg, uint32_t tag);
+// Known callee 0x006B8600: Unknown::initStringTables_006B8600 (Constructor-style init.)
+// Called thiscall with ecx = self + 0x88.
+extern void ext_006B8600(void* self);
+// MFC80!ord_310 (default constructor, thiscall, ecx = object). Slot is an IAT pointer.
+extern uintptr_t mem_009242FC;
+
+namespace {
+using ThisCallCtorFn = void (*)(void* self);
+}
+
+// @name Unknown::initObject_006B7BA0
+// @class Unknown
+// @summary Constructor-style initializer: sets vtable, default-constructs two MFC-backed members at +0x74/+0x78, zeroes counters, initializes the string-table sub-object at +0x88, and clears trailing state; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x1A4 uint32_t field_0x1A4
+// @field Unknown +0x1A8 uint8_t field_0x1A8
+void* fn_006B7BA0(void* self, void* arg) {
+    // Original asm also installs an SEH frame and writes EH state into the
+    // frame; that is compiler bookkeeping with no portable equivalent and is omitted.
+
+    ext_006A5FC2(arg, 0x2AF9u);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00992924u;  // vtable
+
+    // Default-construct the MFC-backed members at +0x74 and +0x78.
+    auto ctor = reinterpret_cast<ThisCallCtorFn>(static_cast<uintptr_t>(mem_009242FC));
+    ctor(static_cast<uint8_t*>(self) + 0x74);
+    ctor(static_cast<uint8_t*>(self) + 0x78);
+
+    lift_field<uint32_t>(self, 0x7C) = 0;
+    lift_field<uint32_t>(self, 0x80) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0x84) = 0;
+
+    ext_006B8600(static_cast<uint8_t*>(self) + 0x88);
+
+    lift_field<uint32_t>(self, 0x1A4) = 0;
+    lift_field<uint8_t>(self, 0x1A8) = 0;
+
+    return self;
+}
+} // namespace lift_006B7BA0
