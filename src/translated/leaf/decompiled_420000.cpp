@@ -5701,3 +5701,95 @@ void* __thiscall fn_00427BF0(void* self, void* arg0) {
     return arg0;
 }
 } // namespace lift_00427BF0
+
+// [0x00424320]
+namespace lift_00424320 {
+// @name sub_00424320
+// @summary Updates or restores edit control text and enabled state based on checkbox and target object state
+// @field Self +0x74 void* field_0x74
+// @field Self +0x7c uint8_t field_0x7c
+// @field Self +0xc8 uint32_t field_0xc8
+// @field Self +0xcc uint32_t field_0xcc
+// @field Self +0xd0 uint32_t field_0xd0
+// @field Self +0x2d4 uint8_t field_0x2d4
+// @field Self +0x328 uint8_t field_0x328
+// @field Self +0x37c uint8_t field_0x37c
+// @field Self +0x3f0 uint32_t field_0x3f0
+// @field Self +0x444 uint32_t field_0x444
+// @field Self +0x498 uint32_t field_0x498
+// @field Self +0x4ec uint32_t field_0x4ec
+
+
+void __thiscall ext_006A5F50(void* self, const void* text);
+void __thiscall ext_006A5FDA(void* self, int32_t enable);
+void __thiscall ext_006A5F4A(void* self, void* out_str);
+
+extern uint32_t mem_00925694;
+extern uint32_t mem_00924300;
+extern uint8_t mem_0092ECA0;
+
+namespace {
+
+using SendMessageAFn = int32_t(__stdcall*)(uint32_t hwnd, uint32_t msg, uint32_t wparam, int32_t lparam);
+using Ord876Fn = const void*(__thiscall*)(void* self);
+using VCallBoolFn = uint8_t(__thiscall*)(void* self);
+
+bool call_vfunc_bool(void* obj, uint32_t vtable_offset) {
+    auto* vtable = *reinterpret_cast<uint8_t* const*>(obj);
+    auto fn = *reinterpret_cast<const VCallBoolFn*>(vtable + vtable_offset);
+    return fn(obj) != 0;
+}
+
+bool is_checked(uint32_t hwnd) {
+    auto send_msg = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    return send_msg(hwnd, 0xf0u, 0u, 0) == 1;
+}
+
+void restore_control(uint8_t* base, uint32_t hwnd_off, uint32_t str_off, uint32_t ctrl_off) {
+    if (!is_checked(lift_field<uint32_t>(base, hwnd_off))) {
+        return;
+    }
+    auto ord_876 = reinterpret_cast<Ord876Fn>(static_cast<uintptr_t>(mem_00924300));
+    const void* str_ptr = ord_876(base + str_off);
+    void* ctrl = base + ctrl_off;
+    ext_006A5F50(ctrl, str_ptr);
+    ext_006A5FDA(ctrl, 1);
+}
+
+void clear_control(uint8_t* base, uint32_t hwnd_off, uint32_t str_off, uint32_t ctrl_off) {
+    if (!is_checked(lift_field<uint32_t>(base, hwnd_off))) {
+        return;
+    }
+    void* ctrl = base + ctrl_off;
+    ext_006A5F4A(ctrl, base + str_off);
+    ext_006A5F50(ctrl, &mem_0092ECA0);
+    ext_006A5FDA(ctrl, 0);
+}
+
+} // namespace
+
+void __thiscall fn_00424320(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    bool restore = (lift_field<uint8_t>(base, 0x7c) == 0) &&
+                   !is_checked(lift_field<uint32_t>(base, 0x4ec));
+
+    void* target = lift_field<void*>(base, 0x74);
+    if (restore) {
+        if (call_vfunc_bool(target, 0xd8)) {
+            restore_control(base, 0x3f0, 0xc8, 0x2d4);
+        }
+        if (call_vfunc_bool(target, 0xdc)) {
+            restore_control(base, 0x444, 0xcc, 0x328);
+            restore_control(base, 0x498, 0xd0, 0x37c);
+        }
+    } else {
+        if (call_vfunc_bool(target, 0xd8)) {
+            clear_control(base, 0x3f0, 0xc8, 0x2d4);
+        }
+        if (call_vfunc_bool(target, 0xdc)) {
+            clear_control(base, 0x444, 0xcc, 0x328);
+            clear_control(base, 0x498, 0xd0, 0x37c);
+        }
+    }
+}
+} // namespace lift_00424320
