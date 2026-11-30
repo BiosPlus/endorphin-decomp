@@ -7270,3 +7270,37 @@ void __cdecl fn_00466220(void) {
     ext_004936C0(target);
 }
 } // namespace lift_00466220
+
+// [0x00465E00] sub_00465E00 (125 bytes)
+namespace lift_00465E00 {
+struct StdStringArg_00465E00 {
+    uint8_t data[0x1c];
+};
+
+extern void __thiscall ext_00434120(void* self, StdStringArg_00465E00 arg);
+extern unsigned int mem_00924FDC;
+extern unsigned int mem_00924FE0;
+extern unsigned int mem_00924FF4;
+extern void* mem_00ACDB40;
+
+// @name sub_00465E00
+// @summary Assigns a std::string to self+0x68, forwards a copy to global object mem_00ACDB40 via ext_00434120 if active, and destroys the by-value argument.
+// @field Unknown +0x68 std::string field_0x68
+void __thiscall fn_00465E00(void* self, StdStringArg_00465E00 arg) {
+    typedef void* (__attribute__((thiscall)) *AssignFn)(void*, const void*);
+    typedef void* (__attribute__((thiscall)) *CopyCtorFn)(void*, const void*);
+    typedef void (__attribute__((thiscall)) *DtorFn)(void*);
+
+    void* field_str = reinterpret_cast<uint8_t*>(self) + 0x68;
+    reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(field_str, &arg);
+
+    void* global_obj = mem_00ACDB40;
+    if (global_obj != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(global_obj) + 0x20) != 0) {
+        StdStringArg_00465E00 copy_arg;
+        reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(&copy_arg, field_str);
+        ext_00434120(mem_00ACDB40, copy_arg);
+    }
+
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(&arg);
+}
+} // namespace lift_00465E00
