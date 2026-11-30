@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/NMCMultilineEditDlg.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x006B7D60] NMCMultilineEditDlg::vfunc_87 (40 bytes)
 namespace lift_006B7D60 {
@@ -30,3 +31,55 @@ void fn_006B7D60(void* self) {
     }
 }
 } // namespace lift_006B7D60
+
+// [0x006B7CA0]
+namespace lift_006B7CA0 {
+// @name NMCMultilineEditDlg::vfunc_84
+// @class NMCMultilineEditDlg
+// @summary Normalizes bare LF in the edit text to CRLF, counts lines, and updates the control with the text length.
+// @field NMCMultilineEditDlg +0x74 void* field_0x74
+// @field NMCMultilineEditDlg +0x7c int lineCount
+// @field NMCMultilineEditDlg +0x88 void* field_0x88
+
+extern void ext_006A5FC8(void);
+extern void ext_006A5F50(void);
+extern uint32_t mem_0092431C;
+extern uint32_t mem_00924CA0;
+extern uint32_t mem_00924CD8;
+extern uint32_t mem_00924300;
+
+extern int fn_006B7CA0(void* self) {
+    typedef int (__thiscall *GetLenFn)(void*);
+    typedef uint8_t (__thiscall *GetAtFn)(void*, int);
+    typedef void (__thiscall *InsertFn)(void*, int, int);
+    typedef int (__thiscall *Fn876)(void*);
+    char* base = (char*)self;
+    ext_006A5FC8();
+    void* str = base + 0x74;
+    auto getLen = *(GetLenFn*)&mem_0092431C;
+    auto getAt = *(GetAtFn*)&mem_00924CA0;
+    auto insert = *(InsertFn*)&mem_00924CD8;
+    auto fn876 = *(Fn876*)&mem_00924300;
+    int i = 0;
+    if (getLen(str) > 0) {
+        do {
+            if (getAt(str, i) == 0x0a) {
+                if (i > 0 && getAt(str, i - 1) == 0x0d && i != 0) {
+                    // already CRLF
+                } else {
+                    insert(str, i, 0x0d);
+                }
+            }
+            i++;
+        } while (i < getLen(str));
+    }
+    *(int*)(base + 0x7c) = 1;
+    for (i = 0; i < getLen(str); i++) {
+        if (getAt(str, i) == 0x0a) (*(int*)(base + 0x7c))++;
+    }
+    int v = fn876(str);
+    (void)v;
+    ext_006A5F50();
+    return 1;
+}
+} // namespace lift_006B7CA0
