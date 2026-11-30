@@ -8264,3 +8264,46 @@ void fn_00602DF0()
     ext_00630190();
 }
 } // namespace lift_00602DF0
+
+// [0x00609790] sub_00609790 (185 bytes)
+namespace lift_00609790 {
+// IAT slots (MSVCP80 std::basic_string<char> free operators; __cdecl, bool return).
+extern uint32_t mem_00924EF4; // operator<(const basic_string&, const basic_string&)
+extern uint32_t mem_00924FC4; // operator==(const basic_string&, const basic_string&)
+
+// @name sub_00609790
+// @summary Heap sift-up over an array of element pointers: moves the hole at index `hole` toward the root while the parent element orders before `value` (compares the std::string at +0x04, tie-broken by the std::string at +0x20), then stores `value` into the final hole.
+// @field Element +0x04 std::string field_0x04 (primary sort key)
+// @field Element +0x20 std::string field_0x20 (secondary sort key)
+void fn_00609790(void* first, int32_t hole, int32_t top, uint32_t value) {
+    using StrPredFn = bool (*)(const void*, const void*);
+    auto strLess = reinterpret_cast<StrPredFn>(static_cast<uintptr_t>(mem_00924EF4));
+    auto strEq = reinterpret_cast<StrPredFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto addr = [](uint32_t a) { return reinterpret_cast<const void*>(static_cast<uintptr_t>(a)); };
+
+    if (top >= hole) {
+        lift_field<uint32_t>(first, 4 * static_cast<ptrdiff_t>(hole)) = value;
+        return;
+    }
+
+    for (;;) {
+        int32_t parent = (hole - 1) / 2;
+        uint32_t parentElem = lift_field<uint32_t>(first, 4 * static_cast<ptrdiff_t>(parent));
+
+        bool move = strLess(addr(parentElem + 0x04), addr(value + 0x04))
+                    || (strEq(addr(parentElem + 0x04), addr(value + 0x04))
+                        && strLess(addr(parentElem + 0x20), addr(value + 0x20)));
+        if (!move) {
+            break;
+        }
+
+        lift_field<uint32_t>(first, 4 * static_cast<ptrdiff_t>(hole)) = parentElem;
+        hole = parent;
+        if (!(top < hole)) {
+            break;
+        }
+    }
+
+    lift_field<uint32_t>(first, 4 * static_cast<ptrdiff_t>(hole)) = value;
+}
+} // namespace lift_00609790

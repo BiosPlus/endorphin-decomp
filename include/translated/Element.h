@@ -24,6 +24,7 @@ struct Element_Fields {
     // +0x4   std::string              field_0x04  (evidence: 0x00404EA0, 0x00503BC0, 0x00508BC0, 0x00509C50, 0x0050C4D0, 0x005567D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x00427900, 0x006878E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004DE370, 0x006812A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string field_0x04 (primary sort key)  (evidence: 0x00609790) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x0047B370, 0x0047B6A0, 0x0047BE70, 0x00503BC0, 0x00508860, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x4
     // +0x5   uint8_t                  field_0x05  (evidence: 0x00427900)
     // +0x6   uint8_t                  field_0x06  (evidence: 0x00427900)
@@ -47,6 +48,7 @@ struct Element_Fields {
     // +0x1E  uint8_t                  field_0x1e  (evidence: 0x00555550)
     // +0x20  float                    field_0x20  (evidence: 0x00503BC0, 0x00508BC0, 0x00509C50, 0x0050C4D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x00404EA0, 0x005567D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  std::string field_0x20 (secondary sort key)  (evidence: 0x00609790) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t subobject (address passed to the virtual call)  (evidence: 0x00672C20)
     // +0x28  uint32_t owner (receiver of virtual call; skipped when null)  (evidence: 0x00672C20)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x006FA830)
