@@ -3635,3 +3635,47 @@ void fn_005EF450(void* self) {
     ext_00401D20(base);
 }
 } // namespace lift_005EF450
+
+// [0x005E0770]
+namespace lift_005E0770 {
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_0092510C;
+
+// @name stringToCollisionMaskOrType
+// @summary Maps a string name to a collision/type constant via MSVCP80 std::string::c_str and operator==.
+uint32_t __stdcall sub_005E0770(const void* str) {
+    using CStrFn = const char*(__thiscall*)(const void*);
+    using StrEqFn = uint8_t(__cdecl*)(const char*, const void*);
+    auto c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_0092510C));
+
+    struct Entry {
+        uintptr_t addr;
+        uint32_t value;
+    };
+    static constexpr Entry kTable[] = {
+        {0x00B465D0, 0x0},
+        {0x00B465EC, 0x1},
+        {0x00B46608, 0x2},
+        {0x00B46624, 0x4},
+        {0x00B46640, 0x100},
+        {0x00B4665C, 0x200},
+        {0x00B46678, 0x400},
+        {0x00B46694, 0x6},
+        {0x00B466B0, 0x7},
+        {0x00B466CC, 0x700},
+        {0x00B466E8, 0x701},
+        {0x00B46704, 0x702},
+        {0x00B46720, 0x704},
+        {0x00B4673C, 0x706},
+        {0x00B46758, 0x707},
+    };
+
+    for (const auto& entry : kTable) {
+        if (str_eq(c_str(str), reinterpret_cast<const void*>(entry.addr)) != 0) {
+            return entry.value;
+        }
+    }
+    return 0x700;
+}
+} // namespace lift_005E0770
