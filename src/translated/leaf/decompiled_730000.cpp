@@ -649,3 +649,41 @@ bool __thiscall fn_00739E90(void* self, void* container) {
 }
 } // namespace lift_007391F0
 } // namespace lift_00739E90
+
+// [0x00732BF0]
+namespace lift_00732BF0 {
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::loadConfigFromSubobject
+// @class Unknown
+// @summary Reads two string settings and three boolean flags from the config object at +0xAC into the output object.
+// @field Unknown +0xAC void* config
+extern void __thiscall fn_00732BF0(void* self, void* out) {
+    char* base = reinterpret_cast<char*>(self);
+    char* o = reinterpret_cast<char*>(out);
+    void* cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+
+    const char* s0 = reinterpret_cast<const char*>(ext_00726AA0(cfg, 0x00AAD558, 0x00B5D2C0));
+    ext_006B9EC0(out, s0);
+
+    cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+    const char* s1 = reinterpret_cast<const char*>(ext_00726AA0(cfg, 0x00AAD54C, 0x00B5D2C0));
+    ext_006B9EC0(o + 0x4C, s1);
+
+    cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+    if (ext_00726770(cfg, 0x00AAD53C)) {
+        cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+        *reinterpret_cast<uint8_t*>(o + 0x98) = ext_00726AE0(cfg) != 0;
+        cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+        *reinterpret_cast<uint8_t*>(o + 0x99) = ext_00726AE0(cfg) != 0;
+        cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+        *reinterpret_cast<uint8_t*>(o + 0x9A) = ext_00726AE0(cfg) != 0;
+        cfg = *reinterpret_cast<char**>(base + 0xAC) + 4;
+        ext_00726840(cfg);
+    }
+}
+} // namespace lift_00732BF0
