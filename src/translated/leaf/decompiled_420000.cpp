@@ -5345,3 +5345,82 @@ void __thiscall fn_00424C00(void* self) {
     cstring_dtor(text_cstr);
 }
 } // namespace lift_00424C00
+
+// [0x0042EA90]
+namespace lift_0042EA90 {
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_00924FE4; // MSVCP80!std::string::basic_string(const char*)
+extern uint32_t mem_00924FF0; // MSVCP80!std::string::c_str()
+extern uint32_t mem_009242F0; // MFC80!ord_304 (CString::CString(LPCTSTR))
+extern uint32_t mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern uint32_t mem_00924080; // GDI32!GetTextExtentPoint32A
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_00ACDB24; // global std::string (ellipsis "...")
+extern uint32_t mem_00924EAC; // MSVCP80!std::string::size()
+extern uint32_t mem_00925120; // MSVCP80!std::string::substr(pos, count)
+extern uint32_t mem_00924FDC; // MSVCP80!std::string::operator=(const std::string&)
+extern uint32_t mem_00924FF4; // MSVCP80!std::string::~basic_string()
+extern uint32_t mem_00924FD8; // MSVCP80!std::string::operator+=(const std::string&)
+
+// @name truncateTextWithEllipsis
+// @summary Truncates a CString to fit within maxWidth pixels on a CDC, appending an ellipsis if truncated.
+// @field CDC +0x08 HDC m_hAttribDC
+void* fn_0042EA90(void* outCString, void* pDC, void* inCString, int32_t maxWidth) {
+    using StrPtrFn = const char* (*)(void*);
+    using CtorStrFn = void (*)(void*, const char*);
+    using DtorStrFn = void (*)(void*);
+    using StrLenFn = int32_t (*)(void*, SIZE*);
+    using GetTextExtentFn = BOOL (*)(HDC, const char*, int32_t, SIZE*);
+    using StdStrSizeFn = uint32_t (*)(void*);
+    using StdStrSubstrFn = void* (*)(void*, void*, uint32_t, uint32_t);
+    using StdStrAssignFn = void* (*)(void*, void*);
+
+    auto* dcBase = static_cast<uint8_t*>(pDC);
+    HDC hdc = lift_field<HDC>(dcBase, 0x08);
+
+    const char* rawText = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924300))(inCString);
+    uint8_t textStr[32]{};
+    reinterpret_cast<CtorStrFn>(static_cast<uintptr_t>(mem_00924FE4))(textStr, rawText);
+
+    auto measureText = [&](const char* s) -> SIZE {
+        uint8_t tmpCString[sizeof(void*)]{};
+        SIZE sz{};
+        reinterpret_cast<CtorStrFn>(static_cast<uintptr_t>(mem_009242F0))(tmpCString, s);
+        int32_t len = reinterpret_cast<StrLenFn>(static_cast<uintptr_t>(mem_0092431C))(tmpCString, &sz);
+        const char* cstr = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924300))(tmpCString);
+        reinterpret_cast<GetTextExtentFn>(static_cast<uintptr_t>(mem_00924080))(hdc, cstr, len, &sz);
+        reinterpret_cast<DtorStrFn>(static_cast<uintptr_t>(mem_009242F4))(tmpCString);
+        return sz;
+    };
+
+    const char* curCStr = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924FF0))(textStr);
+    SIZE textSize = measureText(curCStr);
+
+    if (textSize.cx + 4 > maxWidth) {
+        const char* ellipsisCStr = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924FF0))(&mem_00ACDB24);
+        SIZE ellipsisSize = measureText(ellipsisCStr);
+        int32_t ellipsisWidth = ellipsisSize.cx;
+
+        while (textSize.cx + ellipsisWidth + 4 > maxWidth) {
+            uint32_t curLen = reinterpret_cast<StdStrSizeFn>(static_cast<uintptr_t>(mem_00924EAC))(textStr);
+            if (curLen == 0) {
+                break;
+            }
+            uint8_t subStr[32]{};
+            void* subPtr = reinterpret_cast<StdStrSubstrFn>(static_cast<uintptr_t>(mem_00925120))(textStr, subStr, 0, curLen - 1);
+            reinterpret_cast<StdStrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(textStr, subPtr);
+            reinterpret_cast<DtorStrFn>(static_cast<uintptr_t>(mem_00924FF4))(subStr);
+
+            curCStr = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924FF0))(textStr);
+            textSize = measureText(curCStr);
+        }
+
+        reinterpret_cast<StdStrAssignFn>(static_cast<uintptr_t>(mem_00924FD8))(textStr, &mem_00ACDB24);
+    }
+
+    const char* finalCStr = reinterpret_cast<StrPtrFn>(static_cast<uintptr_t>(mem_00924FF0))(textStr);
+    reinterpret_cast<CtorStrFn>(static_cast<uintptr_t>(mem_009242F0))(outCString, finalCStr);
+    reinterpret_cast<DtorStrFn>(static_cast<uintptr_t>(mem_00924FF4))(textStr);
+    return outCString;
+}
+} // namespace lift_0042EA90
