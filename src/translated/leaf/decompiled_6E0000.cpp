@@ -4443,3 +4443,18 @@ double* __cdecl sub_006E01F0(double* out, const double* mat, uint32_t flags)
     return out;
 }
 } // namespace lift_006E01F0
+
+// [0x006EF830]
+namespace lift_006EF830 {
+// @name lookupEntryAndUpdateFlag
+// @summary Looks up an entry by index via ext_006FC6E0 and updates the flag and parent via ext_006FA950.
+
+
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+
+void __thiscall fn_006EF830(void* self, uint32_t index, uint32_t flagBit) {
+    uint32_t value = ext_006FC6E0(index);
+    ext_006FA950(self, value, flagBit);
+}
+} // namespace lift_006EF830
