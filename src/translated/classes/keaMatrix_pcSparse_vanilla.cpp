@@ -79,3 +79,95 @@ void __thiscall fn_007FEFF0(void* self, int32_t n, uint32_t cursor, uint32_t arg
     lift_field<uint32_t>(self, 0x30) = r7;
 }
 } // namespace lift_007FEFF0
+
+// [0x007FF160]
+namespace lift_007FF160 {
+// @name keaMatrix_pcSparse_vanilla::multiply
+// @class keaMatrix_pcSparse_vanilla
+// @summary Symmetric block-sparse 4x4 matrix-vector multiply with 12-float output zero-padding
+// @field keaMatrix_pcSparse_vanilla +0x04 int32_t field_0x04
+// @field keaMatrix_pcSparse_vanilla +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_vanilla +0x1C float** field_0x1c
+
+
+void __thiscall fn_007FF160(void* self, float* out, const float* in) {
+    int32_t numBlocks = lift_field<int32_t>(self, 0x14);
+    float** blocks = lift_field<float**>(self, 0x1C);
+
+    for (int32_t i = 0; i < numBlocks; ++i) {
+        float sum0 = 0.0f;
+        float sum1 = 0.0f;
+        float sum2 = 0.0f;
+        float sum3 = 0.0f;
+
+        if (i > 0) {
+            float** row = blocks + i * numBlocks;
+            const float* x = in;
+            for (int32_t j = 0; j < i; ++j) {
+                const float* b = row[j];
+                if (b != nullptr) {
+                    float x0 = x[0];
+                    sum0 += b[0] * x0;
+                    sum1 += b[1] * x0;
+                    sum2 += b[2] * x0;
+                    sum3 += b[3] * x0;
+
+                    float x1 = x[1];
+                    sum0 += b[4] * x1;
+                    sum1 += b[5] * x1;
+                    sum2 += b[6] * x1;
+                    sum3 += b[7] * x1;
+
+                    float x2 = x[2];
+                    sum0 += b[8] * x2;
+                    sum1 += b[9] * x2;
+                    sum2 += b[10] * x2;
+                    sum3 += b[11] * x2;
+
+                    float x3 = x[3];
+                    sum0 += b[12] * x3;
+                    sum1 += b[13] * x3;
+                    sum2 += b[14] * x3;
+                    sum3 += b[15] * x3;
+                }
+                x += 4;
+            }
+        }
+
+        if (i < numBlocks) {
+            float** col = blocks + i * numBlocks + i;
+            const float* x = in + 4 * i;
+            for (int32_t j = i; j < numBlocks; ++j) {
+                const float* b = *col;
+                if (b != nullptr) {
+                    float x0 = x[0];
+                    float x1 = x[1];
+                    float x2 = x[2];
+                    float x3 = x[3];
+                    sum0 += b[1] * x1 + b[0] * x0 + b[2] * x2 + b[3] * x3;
+                    sum1 += b[4] * x0 + b[5] * x1 + b[6] * x2 + b[7] * x3;
+                    sum2 += b[8] * x0 + b[9] * x1 + b[10] * x2 + b[11] * x3;
+                    sum3 += b[12] * x0 + b[13] * x1 + b[14] * x2 + b[15] * x3;
+                }
+                col += numBlocks;
+                x += 4;
+            }
+        }
+
+        out[4 * i + 0] = sum0;
+        out[4 * i + 1] = sum1;
+        out[4 * i + 2] = sum2;
+        out[4 * i + 3] = sum3;
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x04);
+    int32_t padded = count;
+    int32_t rem = padded % 12;
+    if (rem != 0) {
+        padded = padded - rem + 12;
+    }
+    for (int32_t k = count; k < padded; ++k) {
+        out[k] = 0.0f;
+    }
+}
+} // namespace lift_007FF160

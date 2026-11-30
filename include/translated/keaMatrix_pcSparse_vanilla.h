@@ -10,13 +10,14 @@
 // Recovered field layout for keaMatrix_pcSparse_vanilla:
 namespace lifted_layout {
 struct keaMatrix_pcSparse_vanilla_Fields {
-    // +0x4   int32_t                  field_0x04  (evidence: 0x007FEFF0)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x007FEFF0, 0x007FF160)
     // +0x8   int32_t                  field_0x08  (evidence: 0x007FEFF0)
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007FEFF0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007FEFF0)
-    // +0x14  int32_t                  field_0x14  (evidence: 0x007FEFF0)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x007FEFF0, 0x007FF160)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x007FEFF0)
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007FEFF0)
+    // +0x1C  float**                  field_0x1c  (evidence: 0x007FF160) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x1C
     // +0x20  uint32_t                 field_0x20  (evidence: 0x007FEFF0)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x007FEFF0)
     // +0x28  uint32_t                 field_0x28  (evidence: 0x007FEFF0)
