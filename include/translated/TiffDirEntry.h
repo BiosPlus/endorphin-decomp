@@ -8,13 +8,13 @@
 // Recovered field layout for TiffDirEntry:
 namespace lifted_layout {
 struct TiffDirEntry_Fields {
-    // +0x0   uint16_t                 field_0x00  (evidence: 0x007B1130) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint16_t                 field_0x00  (evidence: 0x007B1130, 0x007B1660) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint16_t                 tag  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x0
-    // +0x2   uint16_t                 field_0x02  (evidence: 0x007B1030, 0x007B1590) // CONFLICT: multiple definitions at +0x2
+    // +0x2   uint16_t                 field_0x02  (evidence: 0x007B1030, 0x007B1590, 0x007B1660) // CONFLICT: multiple definitions at +0x2
     // +0x2   uint16_t                 type  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x2
     // +0x4   uint32_t                 count  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_04  (evidence: 0x007B10D0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x007B09C0, 0x007B1030, 0x007B1590) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007B09C0, 0x007B1030, 0x007B1590, 0x007B1660) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_08  (evidence: 0x007B10D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007B09C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 offset  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x8

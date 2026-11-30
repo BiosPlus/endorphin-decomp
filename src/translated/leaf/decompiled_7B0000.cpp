@@ -5486,3 +5486,58 @@ uint32_t fn_007B0840(void* ctx, void* entry) {
     return ok;
 }
 } // namespace lift_007B0840
+
+// [0x007B1660] sub_007B1660 (128 bytes)
+namespace lift_007B1660 {
+// Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
+extern uint32_t ext_0079AF40(uint32_t size);
+// Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf; other types fall back to TIFFWriteDirectoryEntryValue.)
+extern uint32_t ext_007B08E0(void* ctx, void* entry, void* buf);
+// Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (Writes the inline 32-bit value as 0, 1 or 2 16-bit words into out, honoring byte order; otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
+extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
+// Unnamed callee 0x00798FF0 (32B). Argument meaning inferred from the push sequence (ctx, tag word, count dword, buf).
+extern uint32_t ext_00798FF0(void* ctx, uint32_t tag, uint32_t count, void* buf);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+
+static inline void* AddrToPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name TiffDirEntryWriteValue
+// @summary Uses a 20-byte stack scratch buffer for entries with count <= 10, or a GlobalAlloc'd count*2 buffer otherwise; writes the entry through the type-dependent packer (type 1) or inline writer, then on success calls ext_00798FF0 with (ctx, tag, count, buf); frees a heap scratch buffer and returns the last result.
+// @field TiffDirEntry +0x00 uint16_t field_0x00
+// @field TiffDirEntry +0x02 uint16_t field_0x02
+// @field TiffDirEntry +0x04 uint32_t field_0x04
+uint32_t fn_007B1660(uint32_t arg1, uint32_t entry) {
+    void* ctx = AddrToPtr(arg1);
+    void* ent = AddrToPtr(entry);
+
+    uint8_t stackBuf[0x14];
+    void* buf = stackBuf;
+    uint32_t heap = 0;
+    const bool useHeap = lift_field<uint32_t>(ent, 0x04) > 10u;
+    if (useHeap) {
+        heap = ext_0079AF40(lift_field<uint32_t>(ent, 0x04) * 2u);
+        buf = AddrToPtr(heap);
+    }
+
+    uint32_t result;
+    if (lift_field<uint16_t>(ent, 0x02) == 1u) {
+        result = ext_007B08E0(ctx, ent, buf);
+    } else {
+        result = ext_007B09C0(ctx, ent, buf);
+    }
+
+    if (result != 0) {
+        const uint32_t tag = lift_field<uint16_t>(ent, 0x00);
+        const uint32_t count = lift_field<uint32_t>(ent, 0x04);
+        result = ext_00798FF0(ctx, tag, count, buf);
+    }
+
+    if (useHeap) {
+        ext_0079AF50(heap);
+    }
+    return result;
+}
+} // namespace lift_007B1660
