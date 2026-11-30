@@ -5913,3 +5913,73 @@ void __thiscall fn_00581C00(void* self) {
     dtor(base + 0x04);
 }
 } // namespace lift_00581C00
+
+// [0x00583AE0] (391 bytes)
+namespace lift_00583AE0 {
+extern void* ext_00580060(void* self, void* arg0, void* arg1);
+extern void* ext_0057CEE0(void* self, void* ret_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern void* ext_0057E170(void* vec, const void* key);
+extern std::string* ext_00664840(std::string* out, float value);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+extern const char mem_009591B4[];
+extern const char mem_009591B0[];
+extern const char mem_009591AC[];
+extern const char mem_009591A8[];
+extern const char mem_009591A4[];
+extern const char mem_009591A0[];
+extern const char mem_0095A110[];
+
+// @name sub_00583AE0
+// @summary Updates or populates named float-value entries in the vector returned by sub_00580060 from a vector of (kind, float) pairs.
+void fn_00583AE0(void* self, void* arg0, void* arg1, void* arg2) {
+    (void)&mem_00925134;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD4;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    void* vec_container = static_cast<uint8_t*>(self) + 0x46C;
+    void* vec = ext_00580060(vec_container, arg0, arg1);
+
+    if (lift_field<uint32_t>(self, 0x54C) == 0) {
+        void* first_ptr = lift_field<void*>(vec, 0x4);
+        void* last_ptr = lift_field<void*>(vec, 0x8);
+        uint8_t ret_iter[16];
+        ext_0057CEE0(vec, ret_iter, vec, first_ptr, vec, last_ptr);
+    }
+
+    const uint32_t begin = lift_field<uint32_t>(arg2, 0x4);
+    const uint32_t end = lift_field<uint32_t>(arg2, 0x8);
+
+    for (uint32_t it = begin; it != end; it += 8) {
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(it));
+        const uint32_t kind = lift_field<uint32_t>(elem, 0x0);
+
+        const char* label = mem_009591B4;
+        switch (kind) {
+            case 0: label = mem_009591B4; break;
+            case 1: label = mem_009591B0; break;
+            case 2: label = mem_009591AC; break;
+            case 3: label = mem_009591A8; break;
+            case 4: label = mem_009591A4; break;
+            case 5: label = mem_009591A0; break;
+            case 6: label = mem_0095A110; break;
+            default: break;
+        }
+
+        std::string key(label);
+        void* entry = ext_0057E170(vec, &key);
+
+        const float val = lift_field<float>(elem, 0x4);
+        std::string formatted;
+        ext_00664840(&formatted, val);
+        lift_field<std::string>(entry, 0x20) = formatted;
+    }
+}
+} // namespace lift_00583AE0
