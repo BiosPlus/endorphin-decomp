@@ -57,3 +57,34 @@ uint32_t __thiscall fn_00505900(uint32_t self, uint32_t out_ptr, uint32_t name_s
     return out_ptr;
 }
 } // namespace lift_00505900
+
+// [0x00507D10] Interpreter::vfunc_21 (86 bytes)
+namespace lift_00507D10 {
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.)
+extern uint32_t ext_0063F530(uint32_t ecx_arg, uint32_t stack0, uint32_t stack1, uint32_t stack2);
+// Known callee 0x00507B50: appendRecordsMatchingNameFromRange_00507B50 (Re-seats vec's record range via ext_005067A0, then walks owner's cursor range and push-backs a 0x68-byte converted copy of each record whose name equals name (every record when name is NULL).)
+// Asm args (cdecl, 3 stack args): (result, self+0x20, name).
+extern void ext_00507B50(uint32_t result, void* range, uint32_t name);
+extern uint32_t mem_00A9EDC4;
+extern uint32_t mem_00A9EDB4;
+
+// @name Interpreter::vfunc_21
+// @class Interpreter
+// @summary Resolves a named entry from the stack argument, canonicalizes five known sentinel IDs to 0xB53B30, then appends matching records from this+0x20.
+// @field Interpreter +0x20 uint32_t field_0x20
+void fn_00507D10(void* self, uint32_t name) {
+    uint32_t r = ext_0063F530(name, mem_00A9EDC4, 0u, 1u);
+    switch (r) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            r = 0x00B53B30u;
+            break;
+        default:
+            break;
+    }
+    ext_00507B50(r, static_cast<uint8_t*>(self) + 0x20, mem_00A9EDB4);
+}
+} // namespace lift_00507D10
