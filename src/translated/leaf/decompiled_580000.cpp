@@ -6667,3 +6667,90 @@ void* fn_00588E60(void* src) {
     ext_006A6DD2(exceptionObj, mem_009D47A4);
 }
 } // namespace lift_00588E60
+
+// [0x005839A0] sub_005839A0 (305 bytes)
+namespace lift_005839A0 {
+extern void* __thiscall ext_00558C10(void* self);
+extern void* __thiscall ext_00582010(void* self);
+extern void* __thiscall ext_0056C8B0(void* self);
+extern uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+extern void __thiscall ext_005535B0(void* self, const void* arg);
+extern uint32_t __thiscall ext_00553520(void* self, const void* arg);
+
+extern int mem_00924FE8;  // IAT slot: MSVCP80 basic_string() ctor
+extern int mem_00924FE4;  // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FF4;  // IAT slot: MSVCP80 basic_string dtor
+
+namespace {
+
+inline void* iat_target(const int& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+using StrDefaultCtorFn = void (__thiscall*)(void* self);
+using StrCtorFn = void (__thiscall*)(void* self, const char* s);
+using StrDtorFn = void (__thiscall*)(void* self);
+
+}  // namespace
+
+// @name ctor_005839A0
+// @class Unknown
+// @summary Constructs a derived object by calling base ctor, setting vtables, initializing scalar/string/subobject members, and formatting two strings at +0x3D4.
+// @field Unknown +0x00 uint32_t vtable_0
+// @field Unknown +0x04 uint32_t vtable_1
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7C
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x1E0 uint8_t field_0x1E0
+// @field Unknown +0x3D4 uint8_t field_0x3D4
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x564 uint32_t field_0x564
+// @field Unknown +0x568 uint8_t field_0x568
+// @field Unknown +0x584 uint8_t field_0x584
+void* __thiscall fn_005839A0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00558C10(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00958094u;
+    lift_field<uint32_t>(base, 0x04) = 0x00958088u;
+    ext_00582010(base + 0x46C);
+    reinterpret_cast<StrDefaultCtorFn>(iat_target(mem_00924FE8))(base + 0x568);
+    ext_0056C8B0(base + 0x584);
+
+    lift_field<float>(base, 0x78) = 1.0f;
+    lift_field<float>(base, 0x7C) = 1.0f;
+    lift_field<float>(base, 0x80) = 1.0f;
+    lift_field<float>(base, 0x6C) = 1.0f;
+    lift_field<uint32_t>(base, 0x84) = 0;
+    lift_field<uint32_t>(base, 0x88) = 3;
+    lift_field<uint32_t>(base, 0x8C) = 0;
+    lift_field<uint8_t>(base, 0x70) = 1;
+    lift_field<uint32_t>(base, 0xCC) = 1;
+
+    ext_00406FC0(base + 0x16C, base + 0x5C);
+    lift_field<uint8_t>(base, 0x1E0) = 1;
+
+    alignas(8) uint8_t str[0x18];
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
+        str, reinterpret_cast<const char*>(0x009590EC));
+    ext_005535B0(base + 0x3D4, str);
+    reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(str);
+
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
+        str, reinterpret_cast<const char*>(0x00957700));
+    ext_00553520(base + 0x3D4, str);
+    reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(str);
+
+    lift_field<uint32_t>(base, 0x564) = 1;
+    return self;
+}
+} // namespace lift_005839A0
