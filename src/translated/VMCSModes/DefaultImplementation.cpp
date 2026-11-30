@@ -1,6 +1,7 @@
 // Lifted C++ translation unit: lifted/VMCSModes/DefaultImplementation.cpp
 #include "lift_compat.h"
 #include <cstdint>
+#include <string>
 
 // [0x004F9E50] VMCSModes::DefaultImplementation::vfunc_133 (16 bytes)
 namespace lift_004F9E50 {
@@ -2190,3 +2191,68 @@ void __thiscall fn_004FBCA0(void* self) {
     }
 }
 } // namespace lift_004FBCA0
+
+// [0x004FC160]
+namespace lift_004FC160 {
+// @name VMCSModes::DefaultImplementation::vfunc_7
+// @class VMCSModes::DefaultImplementation
+// @summary Saves current state, ensures parent directories, serializes scene/data to a file, and restores state under a re-entrancy guard.
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_00924FE8; // MSVCP80!std::string::ctor
+extern uint32_t mem_00924FF4; // MSVCP80!std::string::dtor
+
+extern void ext_00472350(void* self);
+extern void* ext_00594000(void);
+extern void* ext_00466F00(void* self, const void* src);
+extern void ext_00662120(void* self);
+extern void ext_00663DB0(const char* path);
+extern void ext_00663110(const char* filename, const std::string* data);
+extern void ext_00466910(void* self);
+
+void fn_004FC160(void* self, const char* filename) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* global_obj = ext_00594000();
+    void* sub168 = static_cast<uint8_t*>(global_obj) + 0x168;
+
+    alignas(4) uint8_t saved_state[0x60]{};
+    *reinterpret_cast<void**>(saved_state) = sub168;
+    ext_00466F00(saved_state + 0x08, sub168);
+    ext_00662120(sub168);
+
+    ext_00663DB0(filename);
+
+    {
+        (void)mem_00924FE8;
+        std::string str;
+        void* global_obj2 = ext_00594000();
+        void* sub26c = lift_field<void*>(global_obj2, 0x26C);
+        void* obj24 = lift_field<void*>(sub26c, 0x24);
+        (*reinterpret_cast<void (**)(void*, std::string*, uint32_t)>(
+            lift_field<uint8_t*>(obj24, 0x00) + 0x10))(obj24, &str, 1);
+        ext_00663110(filename, &str);
+        (void)mem_00924FF4;
+    }
+
+    ext_00466910(saved_state);
+
+    if (guard_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FC160
