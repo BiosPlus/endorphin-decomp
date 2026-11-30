@@ -8595,3 +8595,79 @@ void fn_00620BC0() {
     ext_00620AC0();
 }
 } // namespace lift_00620BC0
+
+// [0x00623010]
+namespace lift_00623010 {
+// @name Unknown::rebuildChildEntries_00623010
+// @class Unknown
+// @summary Creates a child from the stack argument with a fixed name key, assigns this's name string to it, then walks the list at +0x20 calling vtable slot 0x68 on each entry's +0x28 object and attaching a rebuilt child to each entry's element.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 void* field_0x24
+
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void __thiscall ext_0063F8D0(void* self);
+extern void __thiscall ext_00640270(void* self, void* name);
+extern void __thiscall ext_00673C20(void* self);
+extern uint32_t mem_00A9ED74;
+extern uint32_t mem_00A9F838;
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void (*mem_00925134)(void);
+
+namespace {
+struct ListIter {
+    void* container;
+    void* node;
+};
+using VFnSlot68 = void* (__thiscall*)(void* self, void* arg);
+} // namespace
+
+void* __thiscall fn_00623010(void* self, void* parent) {
+    char* base = static_cast<char*>(self);
+
+    void* child = ext_006404E0(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED74)));
+    void* r1 = ext_00640110(child, mem_00A9F838);
+    ext_00427550(&r1, mem_00924FF0(base + 0x04));
+
+    void* head = *reinterpret_cast<void**>(base + 0x24);
+    ListIter it;
+    it.container = base + 0x20;
+    it.node = *reinterpret_cast<void**>(head);
+
+    void* result = child;
+    for (;;) {
+        if (it.container == nullptr || it.container != base + 0x20) {
+            mem_00925134();
+        }
+        if (it.node == head) {
+            break;
+        }
+        if (it.container == nullptr || it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        char* node = static_cast<char*>(it.node);
+        void* obj = *reinterpret_cast<void**>(node + 0x28);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        result = reinterpret_cast<VFnSlot68>(vtbl[0x68 / sizeof(void*)])(obj, child);
+
+        void* r2 = ext_00640110(result, mem_00A9F838);
+        char* elem = node + 0x0C;
+        const char* str = mem_00924FF0(elem);
+        ext_0063F8D0(r2);
+
+        alignas(8) uint8_t tmp[0x1C];
+        mem_00924FE4(tmp, str);
+        ext_00640270(r2, tmp);
+        mem_00924FF4(tmp);
+
+        ext_00673C20(&it);
+    }
+
+    return result;
+}
+} // namespace lift_00623010
