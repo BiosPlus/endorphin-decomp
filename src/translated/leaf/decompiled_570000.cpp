@@ -7324,3 +7324,53 @@ void fn_00578CB0(void* self, const char* input, std::string* outParts) {
     }
 }
 } // namespace lift_00578CB0
+
+// [0x005780C0] sub_005780C0 (134 bytes)
+namespace lift_005780C0 {
+extern void __thiscall ext_00577E40(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const uint8_t* val_ptr);
+extern void* mem_00925134;
+
+// @name VectorU8::insert
+// @class VectorU8
+// @summary Validates the iterator range, inserts one byte via ext_00577E40, and writes the resulting {self, new_ptr} iterator to *out.
+// @field VectorU8 +0x04 uint32_t begin
+// @field VectorU8 +0x08 uint32_t end
+static void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void(__cdecl**)()>(&mem_00925134))();
+}
+
+void* __thiscall fn_005780C0(void* self, uint32_t* out, void* iter_cont, uint8_t* where_ptr, const uint8_t* val_ptr) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    uint32_t offset = 0;
+
+    if (begin != 0 && end != begin) {
+        if (begin > end) {
+            invalid_parameter_noinfo();
+        }
+        if (iter_cont == nullptr || iter_cont != self) {
+            invalid_parameter_noinfo();
+        }
+        offset = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(where_ptr)) - begin;
+    }
+
+    ext_00577E40(self, iter_cont, where_ptr, 1, val_ptr);
+
+    begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter_noinfo();
+    }
+
+    uint32_t new_pos = begin + offset;
+    if (new_pos > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter_noinfo();
+    }
+    if (new_pos < lift_field<uint32_t>(self, 0x04)) {
+        invalid_parameter_noinfo();
+    }
+
+    lift_field<void*>(out, 0x00) = self;
+    lift_field<uint32_t>(out, 0x04) = new_pos;
+    return out;
+}
+} // namespace lift_005780C0
