@@ -3734,3 +3734,50 @@ void fn_004E35B0(void* self) {
     lift_field<uint32_t>(self, 0x0C) = 0;
 }
 } // namespace lift_004E35B0
+
+// [0x004EF680] sub_004EF680 (173 bytes)
+namespace lift_004EF680 {
+extern int mem_00925134;
+extern int mem_00924FB0;
+
+// @name Unknown::allStringsEqualFirst_004EF680
+// @class Unknown
+// @summary Returns true iff the element count at this+0x30 matches the array size of X (begin +0x04, end +0x08) and every element after the first compares equal (operator!=, via mem_00924FB0) to element 0's string at +0x1c; otherwise false.
+// @field Unknown +0x30 int32_t field_0x30
+extern bool __fastcall fn_004EF680(void* self, int edx_unused, void* X) {
+    (void)edx_unused;
+
+    using NotEqualFn = bool (*)(const void*, const void*);
+    auto notEqual = reinterpret_cast<NotEqualFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FB0)));
+    auto invalidParameter = reinterpret_cast<void (*)()>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)));
+
+    const int32_t n = lift_field<int32_t>(self, 0x30);
+
+    const uint32_t begin = lift_field<uint32_t>(X, 0x04);
+    int32_t count = 0;
+    if (begin != 0) {
+        count = static_cast<int32_t>(lift_field<uint32_t>(X, 0x08) - begin) >> 2;
+    }
+    if (count != n) {
+        return false;
+    }
+
+    if (begin == 0 || count == 0) {
+        invalidParameter();
+    }
+
+    auto elems = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(begin));
+    const uintptr_t first = static_cast<uintptr_t>(elems[0]) + 0x1c;
+
+    for (int32_t i = 1; i < n; ++i) {
+        const uintptr_t cur = static_cast<uintptr_t>(elems[i]) + 0x1c;
+        if (notEqual(reinterpret_cast<const void*>(first),
+                     reinterpret_cast<const void*>(cur))) {
+            return false;
+        }
+    }
+    return true;
+}
+} // namespace lift_004EF680
