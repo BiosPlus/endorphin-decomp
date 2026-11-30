@@ -3150,3 +3150,14 @@ extern int32_t __cdecl fn_0079EEC0(void) {
     return mem_00925184(stream);
 }
 } // namespace lift_0079EEC0
+
+// [0x00798FD0]
+namespace lift_00798FD0 {
+extern void ext_00798F10(uint32_t* slot, const void* src, uint32_t size);
+
+// @name ReplaceGlobalDwordBlock
+// @summary Replaces the global block held in *slot with count 32-bit elements copied from src.
+void fn_00798FD0(uint32_t* slot, const void* src, uint32_t count) {
+    ext_00798F10(slot, src, count * 4);
+}
+} // namespace lift_00798FD0
