@@ -120,3 +120,81 @@ void* fn_00548A20(void* self, void* props) {
     return props;
 }
 } // namespace lift_00548A20
+
+// [0x005490E0] Camera::vfunc_17 (200 bytes)
+namespace lift_005490E0 {
+extern float* __thiscall ext_0053B470(void* self, float* out_vec, float scale);
+// Known callee 0x00547820: Vec3::cross (out = self x rhs, w = 0; returns out)
+extern float* __thiscall ext_00547820(void* self, float* out_vec, const float* rhs);
+// Known callee 0x00540D60: Vec3::normalize (in place if length != 0; returns self)
+extern float* __thiscall ext_00540D60(void* self);
+// Known callee 0x006936A0: rotate self about axis by angle (thunk to rotateVec3ByAxisAngle_0067BA20)
+extern void __thiscall ext_006936A0(void* self, const float* axis, float angle);
+// Known callee 0x0047FFA0: Vector4Subtract, out[i] = a[i] - b[i]; caller consumes returned pointer
+extern float* __thiscall ext_0047FFA0(const void* self, float* out_vec, const float* in_vec);
+
+// @name Camera::vfunc_17
+// @class Camera
+// @summary Rebuilds the cached vec4 at +0xD8 from +0x74..+0x7C, rotates it by the cross-product axis (+0x90 x +0xD8) normalized, applies two axis-angle rotations, stores (+0x80 - vec at +0xD8) into +0xE8..+0xF4, and sets flag +0x2C.
+// @field Camera +0x2C uint8_t field_0x2C
+// @field Camera +0x68 float field_0x68
+// @field Camera +0x6C float field_0x6C
+// @field Camera +0x70 float field_0x70
+// @field Camera +0x74 float field_0x74
+// @field Camera +0x78 float field_0x78
+// @field Camera +0x7C float field_0x7C
+// @field Camera +0x80 float field_0x80
+// @field Camera +0x90 float field_0x90
+// @field Camera +0xD8 float field_0xD8
+// @field Camera +0xDC float field_0xDC
+// @field Camera +0xE0 float field_0xE0
+// @field Camera +0xE4 float field_0xE4
+// @field Camera +0xE8 float field_0xE8
+// @field Camera +0xEC float field_0xEC
+// @field Camera +0xF0 float field_0xF0
+// @field Camera +0xF4 float field_0xF4
+void __thiscall fn_005490E0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto fieldf = [base](uint32_t off) -> float& {
+        return *reinterpret_cast<float*>(base + off);
+    };
+
+    float* d8 = reinterpret_cast<float*>(base + 0xD8);
+    const float* axis = reinterpret_cast<const float*>(base + 0x90);
+
+    // d8 = (f74, f78, f7c, 0)
+    d8[0] = fieldf(0x74);
+    d8[1] = fieldf(0x78);
+    d8[2] = fieldf(0x7C);
+    d8[3] = 0.0f;
+
+    // d8 = ext_0053B470(d8, tmp, f70)
+    float tmp0[4];
+    float* r0 = ext_0053B470(d8, tmp0, fieldf(0x70));
+    d8[0] = r0[0];
+    d8[1] = r0[1];
+    d8[2] = r0[2];
+    d8[3] = r0[3];
+
+    // n = normalize(d8 x axis); keep f68 as the angle for the first rotation
+    const float angle0 = fieldf(0x68);
+    float tmp1[4];
+    float* cross = ext_00547820(d8, tmp1, axis);
+    float* n = ext_00540D60(cross);
+
+    // d8 = rotate(d8, n, f68)
+    ext_006936A0(d8, n, angle0);
+    // d8 = rotate(d8, axis, f6c)
+    ext_006936A0(d8, axis, fieldf(0x6C));
+
+    // out = (+0x80) - d8; store into +0xE8..+0xF4
+    float tmp2[4];
+    float* diff = ext_0047FFA0(base + 0x80, tmp2, d8);
+    fieldf(0xE8) = diff[0];
+    fieldf(0xEC) = diff[1];
+    fieldf(0xF0) = diff[2];
+    fieldf(0xF4) = diff[3];
+
+    *reinterpret_cast<uint8_t*>(base + 0x2C) = 1;
+}
+} // namespace lift_005490E0
