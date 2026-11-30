@@ -57,6 +57,7 @@ struct Object_Fields {
     // +0xC   uint32_t                 count  (evidence: 0x007B25C0, 0x007B2690) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    data  (evidence: 0x006D90D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   const std::uint16_t*     field_0x0C  (evidence: 0x007BC120) // CONFLICT: multiple definitions at +0xC
+    // +0xC   const std::uint32_t*     field_0x0C  (evidence: 0x007BC320) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  field_0x0C  (evidence: 0x00533F10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x007C2E50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0C  (evidence: 0x0041D330) // CONFLICT: multiple definitions at +0xC
