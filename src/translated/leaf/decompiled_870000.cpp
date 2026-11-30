@@ -1434,3 +1434,19 @@ void fn_00871D00(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_00871D00
+
+// [0x00871E00] sub_00871E00 (27 bytes)
+namespace lift_00871E00 {
+// Known callee 0x00871BD0: TextCursor::readXmlDeclarationBackward_00871BD0 (thiscall: self in ECX, one stack argument)
+extern void __thiscall ext_00871BD0(void* self, void* cursor);
+// Known callee 0x00871D00: StreamReader::skipNodesUntilFalse_00871D00 (thiscall: self in ECX, one stack argument)
+extern void __thiscall ext_00871D00(void* self, uint32_t arg1);
+
+// @name StreamReader::readXmlDeclarationThenSkipNodes_00871E00
+// @class StreamReader
+// @summary Calls readXmlDeclarationBackward_00871BD0 with the argument, then skipNodesUntilFalse_00871D00 with the same argument; stdcall-style return of 4 bytes.
+void __thiscall fn_00871E00(void* self, uint32_t arg1) {
+    ext_00871BD0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
+    ext_00871D00(self, arg1);
+}
+} // namespace lift_00871E00
