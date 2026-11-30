@@ -2785,3 +2785,75 @@ void fn_005ED470(void* self, void* obj) {
     }
 }
 } // namespace lift_005ED470
+
+// [0x005EDA00] sub_005EDA00 (187 bytes)
+namespace lift_005EDA00 {
+// Known callee 0x005ED330: TreeEraseSubtree (Recursively erases a red-black tree subtree starting from the given node.)
+extern void __thiscall ext_005ED330(void* self, uint32_t value);
+// Known callee 0x005ED470: Unknown::applyTreeDeltaOrRecurse_005ED470 (If obj's flag at +0x8D is set, looks up the lower-bound node for obj in self's tree at +0x2EC and applies its delta vec4 to obj; otherwise recurses into each pointer in obj's child vector [+0x1D4, +0x1D8).)
+extern void __thiscall ext_005ED470(void* self, uint32_t obj);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(uint32_t node);
+
+// MSVCR80!_invalid_parameter_noinfo IAT slot. The original calls it only on CRT bounds-check
+// failures (boilerplate); the portable lift omits those calls, so the slot is metadata-only.
+extern int mem_00925134;
+
+// Reads/writes a 32-bit word at a 32-bit guest address (lifted pointer-as-integer access).
+static inline uint32_t& word_at(uint32_t addr, ptrdiff_t off) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr) + off);
+}
+
+// Reads a byte at a 32-bit guest address plus offset (used for the tree node nil flag).
+static inline uint8_t byte_at(uint32_t addr, ptrdiff_t off) {
+    return *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr) + off);
+}
+
+// @name Unknown::processAndResetTree_005EDA00
+// @class Unknown
+// @summary If the tree size at +0x2F4 is nonzero, applies ext_005ED470 to each entry of the vector [+0x1D4, +0x1D8), then erases/notifies every tree node via ext_005ED330 and ext_006A5C5C, and finally resets the tree header to empty.
+// @field Unknown +0x1D4 uint32_t field_0x1d4
+// @field Unknown +0x1D8 uint32_t field_0x1d8
+// @field Unknown +0x2F0 uint32_t field_0x2f0
+// @field Unknown +0x2F4 uint32_t field_0x2f4
+void fn_005EDA00(void* self) {
+    (void)&mem_00925134;
+    if (lift_field<uint32_t>(self, 0x2f4) == 0) {
+        return;
+    }
+
+    // Phase 1: walk the vector [+0x1D4, +0x1D8) and apply ext_005ED470 to each entry.
+    uint32_t cur = lift_field<uint32_t>(self, 0x1d4);
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x1d8);
+        if (cur == end) {
+            break;
+        }
+        const uint32_t obj = word_at(cur, 0);
+        ext_005ED470(self, obj);
+        cur += 4;
+    }
+
+    // Phase 2: walk the tree rooted at header = [+0x2F0], calling ext_005ED330 on each
+    // node's value and ext_006A5C5C on the node itself, until the nil node is reached.
+    void* treeHead = static_cast<char*>(self) + 0x2ec;
+    const uint32_t header = lift_field<uint32_t>(self, 0x2f0);
+    uint32_t node = word_at(header, 4);
+    if (byte_at(node, 0x51) == 0) {
+        do {
+            ext_005ED330(treeHead, word_at(node, 8));
+            const uint32_t next = word_at(node, 0);
+            ext_006A5C5C(node);
+            node = next;
+        } while (byte_at(node, 0x51) == 0);
+    }
+
+    // Phase 3: reset the tree header to empty and clear the size.
+    const uint32_t h = lift_field<uint32_t>(self, 0x2f0);
+    word_at(h, 4) = h;
+    lift_field<uint32_t>(self, 0x2f4) = 0;
+    const uint32_t h2 = lift_field<uint32_t>(self, 0x2f0);
+    word_at(h2, 0) = h2;
+    word_at(h2, 8) = h2;
+}
+} // namespace lift_005EDA00
