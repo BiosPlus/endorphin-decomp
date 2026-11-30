@@ -7104,3 +7104,33 @@ void fn_004AFA00(void* self) {
     ext_004E8050(local_obj);
 }
 } // namespace lift_004AFA00
+
+// [0x004AFC20]
+namespace lift_004AFC20 {
+// sub_004AFC20
+// Unknown::dispatchElementRange
+extern void ext_004AFA00(void* self);
+// Unknown::resetAndDispatch_004AFBF0
+extern void ext_004AFBF0(void* self);
+// Unknown::copyFrom_004E8340
+extern void ext_004E8340(void* self, const void* src);
+// Unknown::scanChildrenForFlag
+extern void ext_004AFB60(void* self);
+// sub_004AF860 (this-adjustor thunk)
+extern void ext_004AF860(void* self);
+// Unknown::processSingleEntryRange_004AF8D0
+extern void ext_004AF8D0(void* self);
+
+// @name Unknown::initAndDispatch_004AFC20
+// @class Unknown
+// @summary Runs the element-dispatch, reset, copy-from-argument, child-scan, and range-processing steps in sequence on self.
+// @field Unknown +0x08 uint8_t field_0x08 (sub-object, passed by address to ext_004E8340)
+void fn_004AFC20(void* self, const void* src) {
+    ext_004AFA00(self);
+    ext_004AFBF0(self);
+    ext_004E8340(static_cast<uint8_t*>(self) + 0x08, src);
+    ext_004AFB60(self);
+    ext_004AF860(self);
+    ext_004AF8D0(self);
+}
+} // namespace lift_004AFC20

@@ -682,6 +682,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t field_0x08 (subobject; passed by address to ext_00476360)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (sub-object passed to ext_00476360)  (evidence: 0x0050E1D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (address only; passed as `out` to ext_004B56D0)  (evidence: 0x004B58C0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t field_0x08 (sub-object, passed by address to ext_004E8340)  (evidence: 0x004AFC20) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    f2  (evidence: 0x0066A4E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    fallbackPtr  (evidence: 0x004BB6C0, 0x00517600, 0x0060ACD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_08  (evidence: 0x0062B760) // CONFLICT: multiple definitions at +0x8
