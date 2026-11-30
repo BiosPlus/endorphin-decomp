@@ -8429,3 +8429,56 @@ void fn_00679A60(void* self, const char* msg) {
     (void)os;
 }
 } // namespace lift_00679A60
+
+// [0x00676230]
+namespace lift_00676230 {
+// @name formatObjectWithChildren
+// @summary Formats an object's name, its child list names, and an optional parent/extra node name into a string.
+// @field Object +0x04 std::string name
+// @field Object +0x24 uint8_t** children_begin
+// @field Object +0x28 uint8_t** children_end
+// @field Object +0x30 uint8_t* extra_node
+
+void __thiscall mem_00924E4C(void* oss, int mode, int is_vbase);
+void* __cdecl mem_00924E94(void* os, const void* str);
+void* __cdecl ext_00435D00(void* os, const char* str);
+void __cdecl mem_00925134();
+void __thiscall mem_00924E54(const void* oss, void* ret_str);
+void __thiscall mem_00924E58(void* oss);
+
+void* __thiscall fn_00676230(void* self, void* ret_str) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    alignas(16) uint8_t oss[0x80] = {};
+
+    mem_00924E4C(oss, 2, 1);
+
+    void* os = mem_00924E94(oss, obj + 0x04);
+    ext_00435D00(os, reinterpret_cast<const char*>(0x0098C158));
+
+    uint8_t** it = *reinterpret_cast<uint8_t***>(obj + 0x24);
+    uint8_t** end = *reinterpret_cast<uint8_t***>(obj + 0x28);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    for (; it != end; ++it) {
+        if (it >= end) {
+            mem_00925134();
+        }
+        uint8_t* elem = *it;
+        void* os2 = ext_00435D00(oss, reinterpret_cast<const char*>(0x0092AB70));
+        mem_00924E94(os2, elem + 0x10);
+    }
+
+    uint8_t* extra = *reinterpret_cast<uint8_t**>(obj + 0x30);
+    if (extra != nullptr) {
+        void* os3 = ext_00435D00(oss, reinterpret_cast<const char*>(0x0092AB70));
+        mem_00924E94(os3, extra + 0x10);
+    }
+
+    mem_00924E54(oss, ret_str);
+    mem_00924E58(oss);
+
+    return ret_str;
+}
+} // namespace lift_00676230
