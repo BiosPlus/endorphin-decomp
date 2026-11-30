@@ -6183,3 +6183,32 @@ extern void __thiscall fn_00584490(void* self) {
     ext_00558920(base);
 }
 } // namespace lift_00584490
+
+// [0x00581780]
+namespace lift_00581780 {
+extern uint32_t ext_005816B0(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+extern void ext_0055B780(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern void (*mem_00925134)();
+
+// @name Container::eraseRange_00581780
+// @class Container
+// @summary Validates args, erases/copies a range in the 0x3C-byte record container, and writes result pair.
+// @field Container +0x08 uint32_t buffer
+void __stdcall sub_00581780(void* thisPtr, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+{
+    uint8_t* self = reinterpret_cast<uint8_t*>(thisPtr);
+    uint32_t* out = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a1));
+    if (a1 == 0 || a1 != a4) {
+        mem_00925134();
+    }
+    if (a3 != a5) {
+        uint32_t* bufField = reinterpret_cast<uint32_t*>(self + 0x8);
+        uint32_t flag = a2 & ~0xFFu;
+        uint32_t r = ext_005816B0(a5, *bufField, a3, a1, a1, flag);
+        ext_0055B780(r, *bufField, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), a1);
+        *bufField = r;
+    }
+    out[0] = a1;
+    out[1] = a3;
+}
+} // namespace lift_00581780
