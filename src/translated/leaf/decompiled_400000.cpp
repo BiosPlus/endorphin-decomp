@@ -8135,3 +8135,70 @@ extern void __thiscall fn_0040B9A0(void* self) {
     strDtor(filterStr);
 }
 } // namespace lift_0040B9A0
+
+// [0x0040A9B0]
+namespace lift_0040A9B0 {
+extern void* ext_006690D0();
+extern void* ext_00669180(void* self, void* out, void* owner);
+extern void* ext_00430FC0(void* out_str, void* in_cstr);
+extern uint8_t ext_006629B0(void* self);
+
+extern void* ext_basic_string_assign(void* self, const void* src);       // mem_00924FDC
+extern void* ext_basic_string_assign_cstr(void* self, const char* src);  // mem_00924FD4
+extern void ext_basic_string_dtor(void* self);                           // mem_00924FF4
+extern uint8_t ext_basic_string_ne_cstr(const void* lhs, const char* rhs); // mem_00924FC8
+extern void* ext_mfc_cstring_ctor(void* self, const char* s);            // mem_009242F0
+extern void ext_mfc_cstring_dtor(void* self);                            // mem_009242F4
+
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_0093A094;
+extern int mem_009242F0;
+extern int mem_00ACDB40;
+extern int mem_009242F4;
+extern int mem_00924FC8;
+extern int mem_00924FD4;
+
+extern char mem_00AC8868[];
+extern const char mem_00928B5D[];
+
+// @name initDefaultFilePath_0040A9B0
+// @summary Initializes the std::string at +0x298 from static config index 3, formats a fallback path from 0x93A094 if non-empty, and clears it to "" if the file does not exist.
+// @field Unknown +0x298 std::string file_path
+void fn_0040A9B0(void* self) {
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_0093A094;
+    (void)&mem_009242F0;
+    (void)&mem_00ACDB40;
+    (void)&mem_009242F4;
+    (void)&mem_00924FC8;
+    (void)&mem_00924FD4;
+
+    void* field_path = static_cast<uint8_t*>(self) + 0x298;
+
+    alignas(8) uint8_t tmp_str[0x1C];
+    void* static_obj = ext_006690D0();
+    void* indexed_str = ext_00669180(static_obj, tmp_str, mem_00AC8868);
+    ext_basic_string_assign(field_path, indexed_str);
+    ext_basic_string_dtor(tmp_str);
+
+    alignas(8) uint8_t mfc_str[0x10];
+    const char* default_name = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_0093A094)));
+    ext_mfc_cstring_ctor(mfc_str, default_name);
+
+    alignas(8) uint8_t formatted_str[0x1C];
+    ext_00430FC0(formatted_str, mfc_str);
+    ext_mfc_cstring_dtor(mfc_str);
+
+    if (ext_basic_string_ne_cstr(formatted_str, mem_00928B5D) != 0) {
+        ext_basic_string_assign(field_path, formatted_str);
+    }
+
+    if (ext_006629B0(field_path) == 0) {
+        ext_basic_string_assign_cstr(field_path, mem_00928B5D);
+    }
+
+    ext_basic_string_dtor(formatted_str);
+}
+} // namespace lift_0040A9B0
