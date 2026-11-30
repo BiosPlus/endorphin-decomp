@@ -165,3 +165,33 @@ void __thiscall fn_006498A0(void* self, const float* src_mat) {
     ext_007C9AE0(target3, quat[0], quat[1], quat[2], quat[3], flag_u32);
 }
 } // namespace lift_006498A0
+
+// [0x0064C010]
+namespace lift_0064C010 {
+// @name RelationshipRPROMagnet::vfunc_47
+// @class RelationshipRPROMagnet
+// @summary Builds an orthonormalized padded transform matrix from subobject at +0x94 and forwards it with +0x30 offset.
+// @field RelationshipRPROMagnet +0x94 void* field_0x94
+
+
+extern double mem_00A9BEB0;
+extern float mem_00968ED8;
+
+void __cdecl ext_007C9A60(void* self, uint32_t flag, float* out);
+void __thiscall ext_0067E510(void* self, const void* p);
+void __thiscall ext_0067E7B0(void* self, float tol);
+uint8_t __thiscall ext_0064B900(void* self, float value);
+uint32_t __cdecl ext_007D8700(void* arg0);
+uint32_t __cdecl ext_007C9370(uint32_t self, void* arg2);
+
+void __thiscall fn_0064C010(void* self, void* out) {
+    float vec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    void* subobj = lift_field<void*>(self, 0x94);
+    ext_007C9A60(subobj, 0, vec);
+    ext_0067E510(out, vec);
+    ext_0067E7B0(out, static_cast<float>(mem_00A9BEB0));
+    ext_0064B900(out, mem_00968ED8);
+    uint32_t forwarded = ext_007D8700(lift_field<void*>(self, 0x94));
+    ext_007C9370(forwarded, static_cast<uint8_t*>(out) + 0x30);
+}
+} // namespace lift_0064C010
