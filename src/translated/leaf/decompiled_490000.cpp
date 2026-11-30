@@ -5540,3 +5540,82 @@ uint32_t fn_00497450(void* self, uint32_t arg) {
     return arg;
 }
 } // namespace lift_00497450
+
+// [0x00498E70] sub_00498E70 (272 bytes)
+namespace lift_00498E70 {
+// Callees (direct calls; leaf functions differentially tested against endorphin.exe).
+extern void* ext_006404E0(void* self, void* arg);
+extern void* ext_00640110(void* self, void* name);
+extern void ext_00640BC0(void* self, float value);
+
+// Data: names passed to ext_00640110 (pointer values stored at these slots).
+extern uint32_t mem_00A9FAE8;
+extern uint32_t mem_00A9FAEC;
+
+// Data: IAT slot for MSVCR80!_invalid_parameter_noinfo (called on bounds failures).
+extern int mem_00925134;
+
+// Calls through the IAT slot 0x00925134 (MSVCR80!_invalid_parameter_noinfo).
+static void call_invalid_parameter_noinfo() {
+    using Fn = void (*)();
+    Fn fn = *reinterpret_cast<Fn*>(&mem_00925134);
+    fn();
+}
+
+struct FloatPair {
+    // @field FloatPair +0x00 float x
+    float x;
+    // @field FloatPair +0x04 float y
+    float y;
+};
+
+// @name ApplyFloatPairChildren_00498E70
+// @summary Walks an 8-byte {float x, float y} vector; for each element, resolves named children of a base (or of a child created from a4 via sub_006404E0 when a4 is non-null) and sets their float values; returns the base (a2 or createChild(a2, a3)) or sentinel 0x00B53B30 when the vector is empty.
+// @field FloatVector +0x04 FloatPair* begin
+// @field FloatVector +0x08 FloatPair* end
+void* fn_00498E70(void* vec, void* a2, void* a3, void* a4) {
+    FloatPair* begin = lift_field<FloatPair*>(vec, 0x04);
+    FloatPair* end = lift_field<FloatPair*>(vec, 0x08);
+
+    // Empty (or null) range: sentinel. Element count is (end - begin) >> 3 with arithmetic shift.
+    int32_t span = static_cast<int32_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end)) -
+                                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(begin)));
+    if (begin == nullptr || (span >> 3) == 0) {
+        return reinterpret_cast<void*>(uintptr_t{0x00B53B30u});
+    }
+
+    // Base: createChild(a2, a3) when a3 is non-null, else a2.
+    void* base = a2;
+    if (a3 != nullptr) {
+        base = ext_006404E0(a2, a3);
+    }
+
+    if (begin > end) {
+        call_invalid_parameter_noinfo();
+    }
+
+    void* name1 = reinterpret_cast<void*>(uintptr_t{mem_00A9FAE8});
+    void* name2 = reinterpret_cast<void*>(uintptr_t{mem_00A9FAEC});
+
+    FloatPair* cur = begin;
+    while (cur != end) {
+        if (!(cur < end)) {
+            call_invalid_parameter_noinfo();
+        }
+        if (a4 != nullptr) {
+            void* child = ext_006404E0(base, a4);
+            void* c1 = ext_00640110(child, name1);
+            ext_00640BC0(c1, cur->x);
+            void* c2 = ext_00640110(child, name2);
+            ext_00640BC0(c2, cur->y);
+        } else {
+            void* c1 = ext_00640110(base, name1);
+            ext_00640BC0(c1, cur->x);
+            void* c2 = ext_00640110(base, name2);
+            ext_00640BC0(c2, cur->y);
+        }
+        ++cur;
+    }
+    return base;
+}
+} // namespace lift_00498E70
