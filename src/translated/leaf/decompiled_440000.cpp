@@ -4523,3 +4523,74 @@ void sub_00442CF0(int a1, uint8_t* obj, double x)
     }
 }
 } // namespace lift_00442CF0
+
+// [0x00446360] sub_00446360 (208 bytes)
+namespace lift_00446360 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+// Signature: void* __RTDynamicCast(void* obj, LONG vfDelta, void* srcType, void* dstType, BOOL isReference)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull) (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0 (callee pops 8 bytes).)
+extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
+// Known callee 0x00528C70: setFlagOnPointedObject (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
+extern void ext_00528C70(void* self);
+extern int mem_00A2E2BC;
+extern int mem_00A2FBBC;
+extern int mem_00925134;
+
+// Invalid-parameter trap (original calls MSVCR80!_invalid_parameter_noinfo via IAT slot mem_00925134).
+[[noreturn]] static void lift_invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Virtual call through vtable slot 0x20 (index 8 of 4-byte slots), thiscall with one stack arg.
+static void callVirtualSlot8(void* self, DWORD arg) {
+    void* vtbl = lift_field<void*>(self, 0);
+    void* target = lift_field<void*>(vtbl, 0x20);
+    reinterpret_cast<void(__thiscall*)(void*, DWORD)>(target)(self, arg);
+}
+
+// @name dispatchChildrenThenRecurseRange
+// @summary Casts obj to a dispatch target, notifies its children at +0x17C/+0x180 (virtual slot 0x20 + forwarders), then recurses over the DWORD range stored at obj+0x80..0x84.
+// @field Unknown +0x80 DWORD field_0x80
+// @field Unknown +0x84 DWORD field_0x84
+// @field Unknown +0x17C void* field_0x17c
+// @field Unknown +0x180 void* field_0x180
+void fn_00446360(void* self, void* obj, DWORD arg1) {
+    void* cast = ext_006A6E9E(obj, 0, (void*)&mem_00A2E2BC, (void*)&mem_00A2FBBC, 0);
+    if (cast) {
+        void* child0 = lift_field<void*>(cast, 0x17C);
+        if (child0) {
+            callVirtualSlot8((uint8_t*)child0 + 0xC, arg1);
+        }
+
+        void* sub = nullptr;
+        void* child1 = lift_field<void*>(cast, 0x180);
+        if (child1) {
+            sub = (uint8_t*)child1 + 0xC;
+            callVirtualSlot8(sub, arg1);
+        } else {
+            sub = (uint8_t*)cast + 0xC;
+        }
+        ext_00528BB0(sub, 0x20000, arg1);
+        ext_00528C70(sub);
+    }
+
+    // Range walk over DWORD elements in [obj+0x80, obj+0x84).
+    DWORD cur = lift_field<DWORD>(obj, 0x80);
+    if (!(cur <= lift_field<DWORD>(obj, 0x84))) lift_invalid_parameter();
+    for (;;) {
+        DWORD end = lift_field<DWORD>(obj, 0x84);
+        if (!(lift_field<DWORD>(obj, 0x80) <= end)) lift_invalid_parameter();
+        if (cur == end) break;
+        if (!(cur < end)) lift_invalid_parameter();
+
+        DWORD elem = *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(cur));
+        fn_00446360(self, reinterpret_cast<void*>(static_cast<uintptr_t>(elem)), arg1);
+
+        end = lift_field<DWORD>(obj, 0x84);
+        if (!(cur < end)) lift_invalid_parameter();
+        cur += 4;
+    }
+}
+} // namespace lift_00446360
