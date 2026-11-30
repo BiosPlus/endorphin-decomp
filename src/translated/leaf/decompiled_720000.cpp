@@ -3652,3 +3652,80 @@ void fn_00724D00(void* self) {
     ext_006B9D70(tmp);
 }
 } // namespace lift_00724D00
+
+// [0x00722E20]
+namespace lift_00722E20 {
+extern uint8_t mem_00996808[];
+extern uint8_t mem_00AACB4C[];
+
+void* ext_006B9D10(void* self);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void ext_00788C70(void* self);
+void ext_00782D00(void* self, DWORD arg);
+void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+void ext_00723A40(void* self);
+
+// @name Unknown::initSubobjects_00722E20
+// @class Unknown
+// @summary Initializes sub-objects at +0x18..+0x1EC (zero-init via 006B9D10; InitClampedMin1 at +0x194 and +0x1AC with self-pointers at +0x14), sets counter -1 at +0x1C4, inits +0x238 and +0xEF0, zeroes +0x24C..+0x258 and +0xF48, sets vtable 0x996808, runs resetState and returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0x148 uint8_t field_0x148
+// @field Unknown +0x194 uint8_t field_0x194
+// @field Unknown +0x1A8 void* field_0x1A8
+// @field Unknown +0x1AC uint8_t field_0x1AC
+// @field Unknown +0x1C0 void* field_0x1C0
+// @field Unknown +0x1C4 int32_t field_0x1C4
+// @field Unknown +0x1CC uint8_t field_0x1CC
+// @field Unknown +0x1EC uint8_t field_0x1EC
+// @field Unknown +0x238 uint8_t field_0x238
+// @field Unknown +0x24C uint32_t field_0x24C
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint8_t field_0x254
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+// @field Unknown +0xF48 uint8_t field_0xF48
+void* fn_00722E20(void* self) {
+    (void)&mem_00996808;
+    (void)&mem_00AACB4C;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x10) = 0;
+
+    ext_006B9D10(base + 0x18);
+    ext_006B9D10(base + 0x64);
+    ext_006B9D10(base + 0xB0);
+    ext_006B9D10(base + 0xFC);
+    ext_006B9D10(base + 0x148);
+
+    uint8_t* s194 = base + 0x194;
+    ext_006D2130(s194, 0x10, 4);
+    *reinterpret_cast<void**>(s194 + 0x14) = s194 + 0x10;
+
+    uint8_t* s1AC = base + 0x1AC;
+    ext_006D2130(s1AC, 0x10, 4);
+    *reinterpret_cast<void**>(s1AC + 0x14) = s1AC + 0x10;
+
+    *reinterpret_cast<int32_t*>(base + 0x1C4) = -1;
+    ext_00788C70(base + 0x1CC);
+    ext_006B9D10(base + 0x1EC);
+    ext_00782D00(base + 0x238, 0x14);
+
+    *reinterpret_cast<uint32_t*>(base + 0x24C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x250) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x254) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x258) = 0;
+    ext_006E73B0(base + 0xEF0, 0x00AACB4Cu, 0x0Du);
+
+    *reinterpret_cast<uint8_t*>(base + 0xF48) = 0;
+    *reinterpret_cast<uint32_t*>(base) = 0x00996808u;
+    ext_00723A40(self);
+    return self;
+}
+} // namespace lift_00722E20
