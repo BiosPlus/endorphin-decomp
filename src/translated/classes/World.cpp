@@ -74,3 +74,39 @@ void* fn_00594650(void* self, void* arg) {
     return ext_00586140(self, arg);
 }
 } // namespace lift_00594650
+
+// [0x0059AA30] World::vfunc_6
+namespace lift_0059AA30 {
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void __thiscall ext_00479C80(void* self, void* first, void* last, void* dest, void* p4, void* p5, void* p6);
+extern void (*mem_00925134)();
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern const char* mem_00A9EFF8;
+
+// @name World::vfunc_6
+// @class World
+// @summary Inserts the range [arg->field_0x04, arg->field_0x08) into the string vector at this+0x24C, then appends a std::string built from a global C string if this->field_0x270 is non-null.
+// @field World +0x24C void* field_0x24C
+// @field World +0x250 void** field_0x250
+// @field World +0x270 void* field_0x270
+void __thiscall fn_0059AA30(void* self, void* vec) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void** inner = *reinterpret_cast<void***>(base + 0x250);
+    void* innerVal = *inner;
+    void* member = base + 0x24C;
+    uint32_t* v = static_cast<uint32_t*>(vec);
+    void* last = reinterpret_cast<void*>(v[2]);
+    if (v[1] > v[2]) {
+        mem_00925134();
+    }
+    ext_00479C80(vec, vec, last, member, innerVal, member, inner);
+
+    if (*reinterpret_cast<void**>(base + 0x270) != nullptr) {
+        alignas(4) uint8_t str[28];
+        mem_00924FE4(str, mem_00A9EFF8);
+        ext_0040ECB0(vec, str);
+        mem_00924FF4(str);
+    }
+}
+} // namespace lift_0059AA30
