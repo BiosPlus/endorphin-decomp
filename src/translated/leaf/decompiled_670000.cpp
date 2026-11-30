@@ -5491,3 +5491,65 @@ void sub_0067D840(void* self) {
     ext_0067B7F0(b);
 }
 } // namespace lift_0067D840
+
+// [0x00670F10] sub_00670F10 (185 bytes)
+namespace lift_00670F10 {
+// Known callee 0x0065C620: sub_0065C620 (member call on this+0x14, thiscall; receives the sub-object in ecx).
+extern void ext_0065C620();
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl, one argument).
+extern void ext_006A5C5C(void* block);
+// IAT slots: MSVCR80!_invalid_parameter_noinfo and MSVCR80!_aligned_free.
+extern void* mem_00925134;
+extern void* mem_0092524C;
+
+// Calls _invalid_parameter_noinfo through its IAT slot (does not return on failure).
+static void crt_invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// Calls _aligned_free through its IAT slot.
+static void crt_aligned_free(void* block) {
+    (*reinterpret_cast<void (**)(void*)>(&mem_0092524C))(block);
+}
+
+// @name Unknown::freeAlignedBlocksAndReset_00670F10
+// @class Unknown
+// @summary Asserts the [first,last) range at this+0x8..0xC is valid, aligned-frees every block pointer in it, clears the sub-object at this+0x14, frees the first pointer's buffer via the MFC80 thunk, and zeroes this+0x8/0xC/0x10.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void fn_00670F10(void* self) {
+    // The SEH frame setup/teardown (fs:[0] push/restore) is compiler boilerplate and is omitted.
+    uint32_t first = lift_field<uint32_t>(self, 0x08);
+    const uint32_t last = lift_field<uint32_t>(self, 0x0C);
+
+    // Asserts: first <= last (the asm's second check, this+0x8 <= this+0xC, is the same condition).
+    if (first > last) {
+        crt_invalid_parameter_noinfo();
+    }
+
+    // Walk the array of 4-byte block pointers, freeing each block.
+    uint32_t cur = first;
+    while (cur != last) {
+        // Assert cur < last (the asm re-checks the same condition after the free call).
+        if (cur >= last) {
+            crt_invalid_parameter_noinfo();
+        }
+        auto* slot = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+        crt_aligned_free(reinterpret_cast<void*>(static_cast<uintptr_t>(*slot)));
+        cur += 4;
+    }
+
+    // Clear the sub-object at this+0x14 (thiscall; asm passes this+0x14 in ecx).
+    ext_0065C620();
+
+    // Release the original first-block pointer, if any.
+    if (first != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(first)));
+    }
+
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+}
+} // namespace lift_00670F10
