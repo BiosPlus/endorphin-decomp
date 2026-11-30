@@ -8570,3 +8570,49 @@ void fn_00506ED0(void* self, const void* key) {
     }
 }
 } // namespace lift_00506ED0
+
+// [0x005010D0] sub_005010D0 (101 bytes)
+namespace lift_005010D0 {
+// Known callee 0x004BB230: ObjectRange::findByVirtualKey (Lower-bounds the object-pointer range [+0x4, +0x8) for value; returns {self, element} when element's virtual key matches, else {self, end}.)
+struct FindResult {
+    void* self;
+    void** element;
+};
+extern void ext_004BB230(void* self, FindResult* out, const void* value);
+// IAT slot for _invalid_parameter_noinfo (MSVCR80); the asm calls it on guard failure.
+extern int mem_00925134;
+
+// @name ObjectRange::findByVirtualKeyChecked
+// @class ObjectRange
+// @summary Runs ObjectRange::findByVirtualKey on value, validates the result against the range bounds, and returns the first dword of the found element (0 when the lookup yields end).
+// @field ObjectRange +0x04 void** begin
+// @field ObjectRange +0x08 void** end
+static void invalid_param() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+DWORD fn_005010D0(void* self, const void* value) {
+    FindResult found{};
+    ext_004BB230(self, &found, value);
+
+    void** const begin = lift_field<void**>(self, 0x4);
+    void** const end = lift_field<void**>(self, 0x8);
+    const uintptr_t endAddr = reinterpret_cast<uintptr_t>(end);
+
+    if (reinterpret_cast<uintptr_t>(begin) > endAddr) {
+        invalid_param();
+    }
+    if (found.self == nullptr || found.self != self) {
+        invalid_param();
+    }
+    if (reinterpret_cast<uintptr_t>(found.element) == endAddr) {
+        return 0;
+    }
+    void** const selfEnd = lift_field<void**>(found.self, 0x8);
+    if (reinterpret_cast<uintptr_t>(found.element) >= reinterpret_cast<uintptr_t>(selfEnd)) {
+        invalid_param();
+    }
+    return lift_field<DWORD>(found.element, 0);
+}
+} // namespace lift_005010D0
