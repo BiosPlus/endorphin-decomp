@@ -7799,3 +7799,96 @@ void* __thiscall fn_006D8B10(void* self) {
     return self;
 }
 } // namespace lift_006D8B10
+
+// [0x006DE7C0]
+namespace lift_006DE7C0 {
+const char* __fastcall ext_006DE3B0(void* self);
+    uint32_t __fastcall ext_006DE3E0(void* self);
+    char* __cdecl mem_00925240(const char* str, const char* substr); // strstr
+    int __cdecl mem_009251D0(const char* s1, const char* s2);      // _stricmp
+    extern const char mem_00AA9444[]; // "/"
+    extern const char mem_00AA8CAC[]; // "T"
+    extern const char mem_00AA8C9C[]; // "R"
+    extern const char mem_00AA8C98[]; // "S"
+    extern uint32_t mem_00AAC100;
+    extern uint32_t mem_00AAC108;
+    extern uint32_t mem_00AAC104;
+
+// @name Node::FindByPath
+// @class Node
+// @summary Recursively searches a node hierarchy by slash-separated path, matching child names case-insensitively or by T/R/S type tags.
+// @field Node +0x00 void** vtable
+extern void* __fastcall fn_006DE7C0(void* self, char* path) {
+    using GetCountFn = int32_t (__thiscall*)(void*);
+    using GetChildFn = void* (__thiscall*)(void*, int32_t);
+
+    void* cur = self;
+    char* p = path;
+
+    while (true) {
+        char* sep = mem_00925240(p, mem_00AA9444);
+        if (sep != nullptr) {
+            *sep = '\0';
+        }
+
+        void** vtable = *reinterpret_cast<void***>(cur);
+        auto get_count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4]);
+        auto get_child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4]);
+
+        int32_t count = get_count(cur);
+        void* found = nullptr;
+        bool matched_direct = false;
+
+        for (int32_t i = 0; i < count; ++i) {
+            void* child = get_child(cur, i);
+            const char* name = ext_006DE3B0(child);
+            if (mem_009251D0(name, p) == 0) {
+                found = child;
+                matched_direct = true;
+                break;
+            }
+
+            if (std::strcmp(p, mem_00AA8CAC) == 0) {
+                if (ext_006DE3E0(get_child(cur, i)) == mem_00AAC100) {
+                    found = get_child(cur, i);
+                    matched_direct = true;
+                    break;
+                }
+            }
+            if (std::strcmp(p, mem_00AA8C9C) == 0) {
+                if (ext_006DE3E0(get_child(cur, i)) == mem_00AAC108) {
+                    found = get_child(cur, i);
+                    matched_direct = true;
+                    break;
+                }
+            }
+            if (std::strcmp(p, mem_00AA8C98) == 0) {
+                if (ext_006DE3E0(get_child(cur, i)) == mem_00AAC104) {
+                    found = get_child(cur, i);
+                    matched_direct = true;
+                    break;
+                }
+            }
+
+            void* sub = fn_006DE7C0(get_child(cur, i), p);
+            if (sub != nullptr) {
+                found = sub;
+                break;
+            }
+        }
+
+        if (found == nullptr) {
+            return nullptr;
+        }
+
+        if (sep == nullptr) {
+            return found;
+        }
+
+        *sep = '/';
+        p = sep + 1;
+        cur = found;
+        (void)matched_direct;
+    }
+}
+} // namespace lift_006DE7C0
