@@ -7223,3 +7223,35 @@ void fn_00677D40(void* self, const void* src) {
     }
 }
 } // namespace lift_00677D40
+
+// [0x00674590]
+namespace lift_00674590 {
+extern uint32_t mem_00A9FA04;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F628;
+
+extern void* __thiscall ext_00640110(void* self, uint32_t arg);
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+// @name Unknown::appendNameChildPair_00674590
+// @class Unknown
+// @summary Appends two named children to out; each child's name is the C string of a std::string member of self (+0x00 and +0x1c).
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c std::string field_0x1c
+void* __thiscall fn_00674590(void* self, void* out) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    auto c_str = reinterpret_cast<CStrFn>(mem_00924FF0);
+
+    uint32_t key1 = mem_00A9FA04;
+    void* child = ext_00640110(out, key1);
+    const char* name = c_str(self);
+    ext_00427550(&child, name);
+
+    uint32_t key2 = mem_00A9F628;
+    child = ext_00640110(out, key2);
+    const char* name2 = c_str(static_cast<uint8_t*>(self) + 0x1c);
+    ext_00427550(&child, name2);
+
+    return out;
+}
+} // namespace lift_00674590
