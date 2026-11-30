@@ -3299,7 +3299,7 @@ struct Unknown_Fields {
     // +0x16C int32_t                  field_0x16C  (evidence: 0x005654A0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint32_t                 field_0x16C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint8_t                  field_0x16C  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x16C
-    // +0x16C void*                    field_0x16C  (evidence: 0x00558920) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C void*                    field_0x16C  (evidence: 0x00558920, 0x005CCBD0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C void**                   field_0x16C  (evidence: 0x007648F0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C float                    field_0x16c  (evidence: 0x004E5C40) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint32_t                 field_0x16c  (evidence: 0x00564F10, 0x006A8800, 0x00798570) // CONFLICT: multiple definitions at +0x16C
@@ -3336,6 +3336,7 @@ struct Unknown_Fields {
     // +0x17A uint8_t                  flag_0x17A  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x17A
     // +0x17C void* field_0x17c (optional subobject; when non-null it is queried and vtable slot 8 is called)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C Unknown                  field_0x17C  (evidence: 0x0072B130) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C std::string              field_0x17C  (evidence: 0x005CCBD0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C uint8_t                  field_0x17C  (evidence: 0x004CEAC0, 0x004CF910) // CONFLICT: multiple definitions at +0x17C
     // +0x17C float                    field_0x17c  (evidence: 0x004E5C40) // CONFLICT: multiple definitions at +0x17C
     // +0x17C std::string              field_0x17c  (evidence: 0x0041FC70) // CONFLICT: multiple definitions at +0x17C

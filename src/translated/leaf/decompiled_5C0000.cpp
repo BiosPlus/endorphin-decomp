@@ -5036,3 +5036,80 @@ void fn_005C0230(void* self, void* vec) {
     }
 }
 } // namespace lift_005C0230
+
+// [0x005CCBD0] sub_005CCBD0 (279 bytes)
+namespace lift_005CCBD0 {
+// Known callee 0x00648500: sub_00648500 (Member forwarding thunk: loads subobject pointer at +0x5C and tail-calls sub_0065AEC0.)
+extern void ext_00648500(void* self, const void* arg);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds msg = arg1 + lit2 + arg2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, sets the vtable to 0x0092E2E0, copy-constructs the std::string at +0x28 from arg2. Returns self.)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* typeInfo);
+extern DWORD mem_00B44C0C;
+extern DWORD mem_00B44C08;
+extern DWORD mem_00925134;
+extern DWORD mem_00924FC4;
+extern DWORD mem_00924FDC;
+extern DWORD mem_00924FE4;
+
+using InvalidParamFn = void(__cdecl*)();
+using StrEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+using StrAssignFn = void(__thiscall*)(void* self, const void* rhs);
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+
+template <typename F>
+F fnAt(DWORD slot) {
+    return reinterpret_cast<F>(static_cast<uintptr_t>(slot));
+}
+
+// @name Unknown::lookupStringEntryAndAssign
+// @class Unknown
+// @summary Scans the global 28-byte entry table (mem_00B44C08..mem_00B44C0C) for an entry whose string equals arg; on a match assigns this+0x17C = arg and forwards arg to this+0x16C if non-null, otherwise builds an exception message and throws.
+// @field Unknown +0x16C void* field_0x16C
+// @field Unknown +0x17C std::string field_0x17C
+void fn_005CCBD0(void* self, const void* arg) {
+    auto invalidParam = fnAt<InvalidParamFn>(mem_00925134);
+    auto strEq = fnAt<StrEqFn>(mem_00924FC4);
+    auto strAssign = fnAt<StrAssignFn>(mem_00924FDC);
+    auto strCtor = fnAt<StrCtorFn>(mem_00924FE4);
+
+    uintptr_t cur = mem_00B44C08;
+    if (cur > static_cast<uintptr_t>(mem_00B44C0C)) {
+        invalidParam();
+    }
+
+    bool found = false;
+    for (;;) {
+        uintptr_t end = mem_00B44C0C;
+        if (static_cast<uintptr_t>(mem_00B44C08) > end) {
+            invalidParam();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= end) {
+            invalidParam();
+        }
+        if (strEq(reinterpret_cast<const void*>(cur), arg)) {
+            found = true;
+            break;
+        }
+        cur += 0x1C;
+    }
+
+    if (found) {
+        strAssign(static_cast<uint8_t*>(self) + 0x17C, arg);
+        void* sub = lift_field<void*>(self, 0x16C);
+        if (sub != nullptr) {
+            ext_00648500(sub, arg);
+        }
+        return;
+    }
+
+    alignas(8) uint8_t msg[0x20];
+    strCtor(msg, reinterpret_cast<const char*>(uintptr_t{0x00965A08}));
+    alignas(8) uint8_t exc[0x30];
+    ext_0041FF30(exc, msg, arg);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(uintptr_t{0x009D3748}));
+}
+} // namespace lift_005CCBD0
