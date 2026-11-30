@@ -3205,3 +3205,82 @@ void fn_004F1FF0(void* self) {
     }
 }
 } // namespace lift_004F1FF0
+
+// [0x004F1D90]
+namespace lift_004F1D90 {
+extern void ext_004EFF00(void* self);
+extern void ext_005DF840(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* arg);
+extern void ext_00673AB0(void* self);
+extern void ext_006895E0(void* self);
+extern void ext_004F15A0(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_004AEE60(void* self);
+extern void ext_004AEFF0(void* self);
+extern void ext_004F1BD0(void* self);
+extern void ext_004EFE80(void* self);
+
+static void erase_tree_at(void* self, size_t offset) {
+    uint32_t ret[4] = {};
+    void* tree = static_cast<uint8_t*>(self) + offset;
+    void* head = lift_field<void*>(tree, 0x04);
+    void* first = *static_cast<void**>(head);
+    ext_005DF840(tree, ret, tree, first, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+}
+
+// @name Unknown::destroy_004F1D90
+// @class Unknown
+// @summary Sets vtable, destroys the pointer vector at +0x24c, erases the range trees at +0x240/+0x234 and +0x60, disposes subobjects at +0x1c8/+0x70/+0x50/+0x38/+0x20/+0x10, zeroing range heads after each release.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x1c8 uint8_t field_0x1c8
+// @field Unknown +0x234 uint8_t field_0x234
+// @field Unknown +0x238 void* field_0x238
+// @field Unknown +0x23c uint32_t field_0x23c
+// @field Unknown +0x240 uint8_t field_0x240
+// @field Unknown +0x244 void* field_0x244
+// @field Unknown +0x248 uint32_t field_0x248
+// @field Unknown +0x24c uint8_t field_0x24c
+void fn_004F1D90(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x94c164u;
+    lift_field<uint32_t>(self, 0x04) = 0x94c15cu;
+
+    ext_004EFF00(static_cast<uint8_t*>(self) + 0x24c);
+
+    erase_tree_at(self, 0x240);
+    erase_tree_at(self, 0x234);
+
+    ext_00673AB0(static_cast<uint8_t*>(self) + 0x1c8);
+    ext_006895E0(static_cast<uint8_t*>(self) + 0x70);
+
+    {
+        uint32_t ret[4] = {};
+        void* tree = static_cast<uint8_t*>(self) + 0x60;
+        void* head = lift_field<void*>(tree, 0x04);
+        void* first = *static_cast<void**>(head);
+        ext_004F15A0(tree, ret, tree, first, tree, head);
+        ext_006A5C5C(lift_field<void*>(tree, 0x04));
+        lift_field<void*>(tree, 0x04) = nullptr;
+        lift_field<uint32_t>(tree, 0x08) = 0;
+    }
+
+    ext_004AEE60(static_cast<uint8_t*>(self) + 0x50);
+    ext_006A5C5C(lift_field<void*>(self, 0x54));
+    lift_field<void*>(self, 0x54) = nullptr;
+
+    ext_004AEFF0(static_cast<uint8_t*>(self) + 0x38);
+    ext_004F1BD0(static_cast<uint8_t*>(self) + 0x20);
+    ext_004EFE80(static_cast<uint8_t*>(self) + 0x10);
+}
+} // namespace lift_004F1D90
