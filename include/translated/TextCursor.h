@@ -8,7 +8,8 @@
 // Recovered field layout for TextCursor:
 namespace lifted_layout {
 struct TextCursor_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00870EF0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              name  (evidence: 0x008715E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 cursor  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00870EF0)
@@ -17,6 +18,8 @@ struct TextCursor_Fields {
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00870EF0)
     // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00871BD0)
     // +0x58  uint8_t                  field_0x58  (evidence: 0x00871BD0)
+    // +0x5C  uint32_t                 span_length  (evidence: 0x008715E0)
+    // +0x60  uint32_t                 saved_pos  (evidence: 0x008715E0)
     // +0x74  uint8_t                  standalone  (evidence: 0x00871BD0)
 };
 } // namespace lifted_layout

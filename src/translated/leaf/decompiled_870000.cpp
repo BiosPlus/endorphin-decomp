@@ -943,3 +943,80 @@ extern int64_t __stdcall fn_00872830(int64_t dividend, int64_t divisor) {
     return static_cast<int64_t>(result);
 }
 } // namespace lift_00872830
+
+// [0x008715E0] sub_008715E0 (220 bytes)
+namespace lift_008715E0 {
+// Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
+extern void __thiscall ext_00870E40(void* self, DWORD code);
+// Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
+extern BOOL __thiscall ext_00870F40(void* self, const char* str);
+// Known callee 0x00871090: TextCursor::ReadCharOrStepBack_00871090 (Reads one character; returns true if it equals the expected byte, otherwise steps the cursor back one line and returns false.)
+extern BOOL __thiscall ext_00871090(void* self, BYTE expected);
+// Known callee 0x008710B0: TextCursor::SkipBlankLinesBack_008710B0 (Reads backward past whitespace, steps back one line; return value is ignored by the caller.)
+extern void __thiscall ext_008710B0(void* self);
+// Known callee 0x00871130: TextCursor::ReadName (Scans an XML-style name token forward from the cursor and assigns it to dst; returns false if the first char is not a valid name start.)
+extern BOOL __thiscall ext_00871130(void* self, void* dst);
+
+// MSVCP80 imports, called through their IAT slots.
+extern int mem_00924FE8; // std::basic_string<char> default ctor
+extern int mem_00924FB0; // operator!=(const basic_string&, const basic_string&)
+extern int mem_00924FF4; // std::basic_string<char> dtor
+// Read-only literal at 0x0097CD50 is the expected prefix for matchString.
+extern const char mem_0097CD50[];
+
+namespace {
+
+// MSVC std::string (VS2005 layout) occupies 0x18 bytes.
+struct MsvcStringStorage {
+    alignas(8) uint8_t bytes[0x18];
+};
+
+void msvc_string_ctor(void* s) {
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(s);
+}
+
+void msvc_string_dtor(void* s) {
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+BOOL msvc_string_ne(const void* a, const void* b) {
+    return reinterpret_cast<BOOL(__cdecl*)(const void*, const void*)>(static_cast<uintptr_t>(mem_00924FB0))(a, b);
+}
+
+} // namespace
+
+// @name TextCursor::ParseClosingTag_008715E0
+// @class TextCursor
+// @summary Matches the literal at 0x0097CD50 on the cursor, reads a name into a temporary std::string, throws 0xD if it differs from the stored name at +0x04, skips blanks, records the cursor span at +0x5C/+0x60, and requires a closing '>' (throws 0xC otherwise); throws 0xA if no name can be read.
+// @field TextCursor +0x04 std::string name
+// @field TextCursor +0x5C uint32_t span_length
+// @field TextCursor +0x60 uint32_t saved_pos
+bool __thiscall fn_008715E0(void* self, void* cursor) {
+    if (!ext_00870F40(cursor, mem_0097CD50)) {
+        return false;
+    }
+
+    MsvcStringStorage name{};
+    msvc_string_ctor(name.bytes);
+
+    if (!ext_00871130(cursor, name.bytes)) {
+        ext_00870E40(cursor, 0x0A);
+    }
+
+    if (msvc_string_ne(name.bytes, static_cast<uint8_t*>(self) + 0x04) != 0) {
+        ext_00870E40(cursor, 0x0D);
+    }
+
+    ext_008710B0(cursor);
+
+    lift_field<uint32_t>(self, 0x60) = lift_field<uint32_t>(cursor, 0x10);
+    lift_field<uint32_t>(self, 0x5C) = lift_field<uint32_t>(cursor, 0x08) - lift_field<uint32_t>(cursor, 0x04);
+
+    if (!ext_00871090(cursor, 0x3E)) {
+        ext_00870E40(cursor, 0x0C);
+    }
+
+    msvc_string_dtor(name.bytes);
+    return true;
+}
+} // namespace lift_008715E0
