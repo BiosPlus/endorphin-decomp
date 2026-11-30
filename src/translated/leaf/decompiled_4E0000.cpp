@@ -4969,3 +4969,114 @@ void* __thiscall fn_004E1D10(void* self, int32_t arg) {
     return ext_00493EE0(obj);
 }
 } // namespace lift_004E1D10
+
+// [0x004E7F30] sub_004E7F30 (277 bytes)
+namespace lift_004E7F30 {
+// Known callee 0x004E7E90: Unknown::initDefaults (Zeroes the state words at +0x04..+0x10 and the flag byte at +0x1C, then sets +0x14 to 1 and +0x18 to 2.)
+extern void ext_004E7E90(void* self);
+
+// @name Unknown::ctor_004E7F30
+// @class Unknown
+// @summary Constructor: installs vtable 0x0094137C, runs initDefaults on the sub-object at +0x04, zeroes/initializes the fields below (flag bytes set to 1, +0xEC/+0xF0/+0xF4 set to 0.0f), reinstalls vtable 0x009413F4, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x3C uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint8_t field_0x48
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint8_t field_0x5c
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6c
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7C uint32_t field_0x7c
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x8C uint32_t field_0x8c
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint8_t field_0x98
+// @field Unknown +0xA0 uint32_t field_0xa0
+// @field Unknown +0xA4 uint32_t field_0xa4
+// @field Unknown +0xA8 uint32_t field_0xa8
+// @field Unknown +0xAC uint8_t field_0xac
+// @field Unknown +0xB4 uint32_t field_0xb4
+// @field Unknown +0xB8 uint32_t field_0xb8
+// @field Unknown +0xBC uint32_t field_0xbc
+// @field Unknown +0xC0 uint8_t field_0xc0
+// @field Unknown +0xC8 uint32_t field_0xc8
+// @field Unknown +0xCC uint32_t field_0xcc
+// @field Unknown +0xD0 uint32_t field_0xd0
+// @field Unknown +0xD4 uint8_t field_0xd4
+// @field Unknown +0xDC uint32_t field_0xdc
+// @field Unknown +0xE0 uint32_t field_0xe0
+// @field Unknown +0xE4 uint32_t field_0xe4
+// @field Unknown +0xE8 uint8_t field_0xe8
+// @field Unknown +0xEC float field_0xec
+// @field Unknown +0xF0 float field_0xf0
+// @field Unknown +0xF4 float field_0xf4
+// @field Unknown +0xF8 uint8_t field_0xf8
+void* fn_004E7F30(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0094137C;
+
+    // Sub-object at this+0x04 is initialized by initDefaults.
+    ext_004E7E90(static_cast<uint8_t*>(self) + 0x04);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009413F4;
+
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint8_t>(self, 0x34) = 1;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint8_t>(self, 0x48) = 1;
+    lift_field<uint32_t>(self, 0x50) = 0;
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint8_t>(self, 0x5C) = 1;
+    lift_field<uint32_t>(self, 0x64) = 0;
+    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint32_t>(self, 0x6C) = 0;
+    lift_field<uint8_t>(self, 0x70) = 1;
+    lift_field<uint32_t>(self, 0x78) = 0;
+    lift_field<uint32_t>(self, 0x7C) = 0;
+    lift_field<uint32_t>(self, 0x80) = 0;
+    lift_field<uint8_t>(self, 0x84) = 1;
+    lift_field<uint32_t>(self, 0x8C) = 0;
+    lift_field<uint32_t>(self, 0x90) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint8_t>(self, 0x98) = 1;
+    lift_field<uint32_t>(self, 0xA0) = 0;
+    lift_field<uint32_t>(self, 0xA4) = 0;
+    lift_field<uint32_t>(self, 0xA8) = 0;
+    lift_field<uint8_t>(self, 0xAC) = 1;
+    lift_field<uint32_t>(self, 0xB4) = 0;
+    lift_field<uint32_t>(self, 0xB8) = 0;
+    lift_field<uint32_t>(self, 0xBC) = 0;
+    lift_field<uint8_t>(self, 0xC0) = 1;
+    lift_field<uint32_t>(self, 0xC8) = 0;
+    lift_field<uint32_t>(self, 0xCC) = 0;
+    lift_field<uint32_t>(self, 0xD0) = 0;
+    lift_field<uint8_t>(self, 0xD4) = 1;
+    lift_field<uint32_t>(self, 0xDC) = 0;
+    lift_field<uint32_t>(self, 0xE0) = 0;
+    lift_field<uint32_t>(self, 0xE4) = 0;
+    lift_field<uint8_t>(self, 0xE8) = 1;
+    lift_field<float>(self, 0xEC) = 0.0f;
+    lift_field<float>(self, 0xF0) = 0.0f;
+    lift_field<float>(self, 0xF4) = 0.0f;
+    lift_field<uint8_t>(self, 0xF8) = 1;
+
+    // Original returns this in eax.
+    return self;
+}
+} // namespace lift_004E7F30
