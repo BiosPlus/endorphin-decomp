@@ -5415,3 +5415,134 @@ int32_t fn_006FD740(void* self, int32_t arg1, int32_t arg2) {
     return ext_006D2170(arr, index, &slot);
 }
 } // namespace lift_006FD740
+
+// [0x006FA030] sub_006FA030 (345 bytes)
+namespace lift_006FA030 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex (Returns field +0x0C of the entry at index arg1 in the table pointed to by mem_00B5E434->+0x10, or 0 if the table, entry, or index slot is null.)
+extern uint32_t ext_006FC6E0(uint32_t index);
+// Known callee 0x006F9E60: GetOrInitSingletonAndBumpCounter_006F9E60 (Ensures the singleton at mem_00B5E41C is created and initialized on first call, then increments the init counter mem_00B5E420.)
+extern void ext_006F9E60(void);
+// Known callee 0x006F9DE0: GetOrCreateSingleton_006F9DE0 (Lazily allocates a 0x24-byte Unknown object into mem_00B5E41C on first call and returns the global pointer.)
+extern void* ext_006F9DE0(void);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern int mem_00B5E428;
+extern int mem_00B5E424;
+extern int mem_009242E0;  // IAT slot: KERNEL32!EnterCriticalSection (stdcall)
+extern int mem_00AAB8E0;  // .data sentinel word 0x5A5A5A5A
+extern int mem_009241BC;  // IAT slot: KERNEL32!LeaveCriticalSection (stdcall)
+
+namespace {
+
+typedef void(__stdcall* CriticalSectionFn)(void*);
+
+// 32-bit guest address helpers: addresses stored in lifted object fields are 4 bytes wide.
+inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline uint8_t* ptr32(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+} // namespace
+
+// @name Unknown::ctorAcquirePoolNode_006FA030
+// @class Unknown
+// @summary Constructor: sets the vtable, zeroes header fields, inits the embedded DynamicArray (capacity 16, element size 4), stores GetEntryFieldC(-1) at +0x38, bumps the global pool counters, then pops a pool node under the pool's critical section (carving a new 1024-slot free-list block on demand), records the node at +0x04, and returns this.
+// @field Unknown +0x00 uint32_t vftable (0x00995080, then 0x0099500C)
+// @field Unknown +0x04 uint32_t node (pool node acquired by this constructor)
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C DynamicArray arr (embedded; initialized by InitClampedMin1 with capacity 16 and element size 4)
+// @field Unknown +0x30 uint32_t arr_data_ptr (arr+0x14, points to arr+0x10 inline storage)
+// @field Unknown +0x34 uint32_t field_0x34 (set to 3)
+// @field Unknown +0x38 uint32_t field_0x38 (GetEntryFieldC(-1) result)
+// @field Unknown +0x3C uint32_t field_0x3C
+void* fn_006FA030(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    // Base-level init.
+    lift_field<uint32_t>(obj, 0x00) = 0x00995080u;
+    lift_field<uint32_t>(obj, 0x08) = 0;
+    lift_field<uint32_t>(obj, 0x0C) = 0;
+    lift_field<uint32_t>(obj, 0x10) = 0;
+    lift_field<uint32_t>(obj, 0x14) = 0;
+    lift_field<uint32_t>(obj, 0x18) = 0;
+
+    // Embedded DynamicArray at +0x1C: capacity 16, element size 4; data pointer -> inline storage.
+    uint8_t* arr = obj + 0x1C;
+    ext_006D2130(arr, 0x10, 4);
+    lift_field<uint32_t>(obj, 0x30) = addr32(arr + 0x10);
+
+    lift_field<uint32_t>(obj, 0x34) = 3;
+    lift_field<uint32_t>(obj, 0x38) = ext_006FC6E0(0xFFFFFFFFu);
+    lift_field<uint32_t>(obj, 0x3C) = 0;
+    lift_field<uint32_t>(obj, 0x00) = 0x0099500Cu;
+
+    // Ensure the singleton exists, then bump the pool counters.
+    if (mem_00B5E428 == 0) {
+        ext_006F9E60();
+    }
+    const int32_t counter = mem_00B5E428 + 1;
+    const int32_t gen = mem_00B5E424 + 1;
+    mem_00B5E428 = counter;
+    mem_00B5E424 = gen;
+
+    uint8_t* mgr = static_cast<uint8_t*>(ext_006F9DE0());
+
+    const auto enterCs = reinterpret_cast<CriticalSectionFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242E0)));
+    const auto leaveCs = reinterpret_cast<CriticalSectionFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009241BC)));
+
+    const uint32_t lockA = lift_field<uint32_t>(mgr, 0x1C);
+    if (lockA != 0) {
+        enterCs(ptr32(lockA));
+    }
+
+    // Free list head at mgr+0x18. If empty, carve a 0x2000-byte block into 1024 8-byte slots
+    // (word0 = sentinel, word1 = link to next slot; last link -> previous head) and register it.
+    if (lift_field<uint32_t>(mgr, 0x18) == 0) {
+        uint8_t* blk = static_cast<uint8_t*>(ext_006A5C62(0x2000));
+        const uint32_t sentinel = static_cast<uint32_t>(mem_00AAB8E0);
+        for (uint32_t i = 0; i < 0x3FFu; ++i) {
+            uint8_t* slot = blk + 8 * i;
+            lift_field<uint32_t>(slot, 0) = sentinel;
+            lift_field<uint32_t>(slot, 4) = addr32(slot + 8);
+        }
+        lift_field<uint32_t>(blk, 0x1FF8) = sentinel;
+        lift_field<uint32_t>(blk, 0x1FFC) = lift_field<uint32_t>(mgr, 0x18);
+        lift_field<uint32_t>(mgr, 0x18) = addr32(blk);
+
+        uint32_t blockAddr = addr32(blk);
+        ext_006D2170(mgr, static_cast<int32_t>(lift_field<uint32_t>(mgr, 0x00)), &blockAddr);
+    }
+
+    // Pop the head node: head = node->next; node->gen = gen; node->owner = this.
+    uint32_t node = 0;
+    const uint32_t head = lift_field<uint32_t>(mgr, 0x18);
+    if (head != 0) {
+        node = head;
+        lift_field<uint32_t>(mgr, 0x18) = lift_field<uint32_t>(ptr32(node), 0x04);
+        lift_field<uint32_t>(ptr32(node), 0x00) = static_cast<uint32_t>(gen);
+        lift_field<uint32_t>(ptr32(node), 0x04) = addr32(obj);
+    }
+
+    const uint32_t lockB = lift_field<uint32_t>(mgr, 0x1C);
+    if (lockB != 0) {
+        leaveCs(ptr32(lockB));
+    }
+
+    lift_field<uint32_t>(obj, 0x04) = node;
+    return obj;
+}
+} // namespace lift_006FA030
