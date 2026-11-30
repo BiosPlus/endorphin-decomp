@@ -9,6 +9,11 @@
 namespace lifted_layout {
 struct SomeObject_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00713D10)
+    // +0x4   int32_t                  id  (evidence: 0x00569A40)
+    // +0x8   std::string              name  (evidence: 0x00569A40)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00713D10)
+    // +0x24  field_0x24               intVector  (evidence: 0x00569A40)
+    // +0x34  field_0x34               vectorB  (evidence: 0x00569A40)
+    // +0x44  field_0x44               vectorC  (evidence: 0x00569A40)
 };
 } // namespace lifted_layout

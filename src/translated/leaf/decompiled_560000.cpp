@@ -2856,3 +2856,50 @@ void* fn_00564E60(void* self) {
     return model;
 }
 } // namespace lift_00564E60
+
+// [0x00569A40]
+namespace lift_00569A40 {
+struct VectorIterator;
+extern void (*mem_00925134)();
+extern void (__thiscall *mem_00924FD4)(void*, const char*);
+extern const char mem_00928B5D[];
+
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern VectorIterator* __thiscall ext_00569830(void* self, VectorIterator* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+
+// @name SomeObject::reset
+// @class SomeObject
+// @summary Resets the name string to a constant, sets id to -1, and clears three container members.
+// @field SomeObject +0x04 int32_t id
+// @field SomeObject +0x08 std::string name
+// @field SomeObject +0x24 field_0x24 intVector
+// @field SomeObject +0x34 field_0x34 vectorB
+// @field SomeObject +0x44 field_0x44 vectorC
+void __thiscall fn_00569A40(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<int32_t*>(base + 0x4) = -1;
+    // name = constant string (rdata 0x928B5D)
+    mem_00924FD4(base + 0x8, mem_00928B5D);
+
+    uint8_t* v1 = base + 0x24;
+    auto chk = [](void* c) {
+        uint32_t b = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(c) + 4);
+        uint32_t e = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(c) + 8);
+        if (b > e) mem_00925134();
+    };
+    chk(v1);
+    void* out1[2];
+    ext_00596660(v1, out1, v1, *reinterpret_cast<int32_t**>(v1 + 4), v1, *reinterpret_cast<int32_t**>(v1 + 8));
+
+    uint8_t* v2 = base + 0x34;
+    chk(v2);
+    uint8_t it2[16];
+    ext_00569830(v2, reinterpret_cast<VectorIterator*>(it2), v2, *reinterpret_cast<void**>(v2 + 4), v2, *reinterpret_cast<void**>(v2 + 8));
+
+    uint8_t* v3 = base + 0x44;
+    chk(v3);
+    uint8_t it3[16];
+    ext_00569830(v3, reinterpret_cast<VectorIterator*>(it3), v3, *reinterpret_cast<void**>(v3 + 4), v3, *reinterpret_cast<void**>(v3 + 8));
+}
+} // namespace lift_00569A40
