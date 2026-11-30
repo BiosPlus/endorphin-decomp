@@ -5377,3 +5377,17 @@ void fn_0044C790(void* self, uint32_t index) {
     ext_004026E0(tmp);
 }
 } // namespace lift_0044C790
+
+// [0x0044C160] (43 bytes)
+namespace lift_0044C160 {
+extern void ext_0044C0F0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0044C130(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+
+// @name Unknown::forwardCaptureAndRelease_0044C160
+// @class Unknown
+// @summary Forwards its three stack arguments and this pointer to ext_0044C0F0 and then ext_0044C130.
+void fn_0044C160(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    ext_0044C0F0(self, arg1, arg2, arg3);
+    ext_0044C130(self, arg1, arg2, arg3);
+}
+} // namespace lift_0044C160
