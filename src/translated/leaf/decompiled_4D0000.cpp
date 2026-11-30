@@ -2447,3 +2447,47 @@ void fn_004D42A0(void* self, void* container) {
     (void)mem_00924FF4;
 }
 } // namespace lift_004D42A0
+
+// [0x004D3290] sub_004D3290 (189 bytes)
+namespace lift_004D3290 {
+extern void ext_004D3240(void* self);
+extern void ext_00495250(void* self);
+extern void ext_004D2B40(void* self);
+extern void ext_006A5C5C(void* arg);
+extern void ext_004C2330(void* self);
+
+// @name Unknown::destroy_004D3290
+// @class Unknown
+// @summary Destructor that resets vtable pointers, runs vfunc_87, destroys member at +0x198, releases owned subobject at +0x18c, and calls base destructor.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x08 uint32_t vftable_0x08
+// @field Unknown +0x0c uint32_t vftable_0x0c
+// @field Unknown +0x150 uint32_t vftable_0x150
+// @field Unknown +0x154 uint32_t vftable_0x154
+// @field Unknown +0x158 uint32_t vftable_0x158
+// @field Unknown +0x180 uint32_t vftable_0x180
+// @field Unknown +0x18c void* field_0x18c
+// @field Unknown +0x198 uint8_t field_0x198
+void fn_004D3290(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00948154U;
+    lift_field<uint32_t>(self, 0x04) = 0x0094810CU;
+    lift_field<uint32_t>(self, 0x08) = 0x009480CCU;
+    lift_field<uint32_t>(self, 0x0C) = 0x0094807CU;
+    lift_field<uint32_t>(self, 0x150) = 0x00948064U;
+    lift_field<uint32_t>(self, 0x154) = 0x00948054U;
+    lift_field<uint32_t>(self, 0x158) = 0x00948028U;
+    lift_field<uint32_t>(self, 0x180) = 0x0094801CU;
+
+    ext_004D3240(self);
+    ext_00495250(static_cast<uint8_t*>(self) + 0x198);
+
+    void* child = lift_field<void*>(self, 0x18C);
+    if (child != nullptr) {
+        ext_004D2B40(child);
+        ext_006A5C5C(child);
+    }
+
+    ext_004C2330(self);
+}
+} // namespace lift_004D3290
