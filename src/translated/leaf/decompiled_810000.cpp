@@ -493,3 +493,126 @@ void sub_00810250(void* obj, uint32_t enable) {
     }
 }
 } // namespace lift_00810250
+
+// [0x008111B0]
+namespace lift_008111B0 {
+// @name ParseInt64WithBase
+// @summary Parses a signed 64-bit integer in a given base from a stream/scanner context.
+// @field Scanner +0x04 void(*)(void*,int) next_char
+// @field Scanner +0x0c int32_t current_char
+// @field Scanner +0x10 int32_t position
+
+
+void* ext_00859740(void* dst, uint8_t value, uint32_t count);
+void ext_00810C30(void* self);
+int ext_008110F0(int c);
+uint64_t ext_00859360(uint64_t a, uint64_t b);
+
+extern uint32_t mem_00AB6B04;
+extern int32_t mem_00B73CA0[];
+extern const int8_t mem_0099F058[];
+extern const int8_t mem_0099F080[];
+extern const uint16_t mem_00AB8E00[];
+extern const int8_t mem_00AB6AC0[];
+
+int32_t fn_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_chars, int32_t base) {
+    uint64_t val = 0;
+    int32_t has_digits = 0;
+    int32_t is_negative = 0;
+
+    if (mem_00AB6B04 != 0) {
+        ext_00859740((void*)mem_00B73CA0, 0xFF, 0x200);
+        for (int32_t i = 0; i < 0x24; ++i) {
+            int32_t c1 = (int32_t)mem_0099F058[i];
+            int32_t c2 = (int32_t)mem_0099F080[i];
+            mem_00B73CA0[c1] = i;
+            mem_00B73CA0[c2] = i;
+        }
+        mem_00AB6B04 = 0;
+    }
+
+    auto next_char = *(void (**)(void*, int32_t))((char*)self + 0x04);
+    ext_00810C30(self);
+
+    if ((max_chars & 0x4000) == 0) {
+        int32_t ch = *(int32_t*)((char*)self + 0x0c);
+        if (ch == 0x2b) {
+            next_char(self, 0);
+        } else if (ch == 0x2d) {
+            next_char(self, 0);
+            is_negative = 1;
+        }
+    }
+
+    int32_t start_pos = *(int32_t*)((char*)self + 0x10);
+
+    if ((flags & 0x10) != 0 && (base == 2 || base == 16)) {
+        if (*(int32_t*)((char*)self + 0x0c) != 0x30) {
+            return 0;
+        }
+        next_char(self, 0);
+        int32_t ch = *(int32_t*)((char*)self + 0x0c);
+        if (ch != 0) {
+            if (base == 16) {
+                if (ext_008110F0(ch) == 0x58) {
+                    next_char(self, 0);
+                }
+            } else if (base == 2) {
+                if (ext_008110F0(ch) == 0x42) {
+                    next_char(self, 0);
+                }
+            }
+        }
+    }
+
+    while (true) {
+        if (max_chars != 0 && (*(int32_t*)((char*)self + 0x10) - start_pos) >= max_chars) {
+            break;
+        }
+        int32_t ch = *(int32_t*)((char*)self + 0x0c);
+        if (ch == -1) {
+            break;
+        }
+        if ((mem_00AB8E00[ch] & 8) != 0) {
+            break;
+        }
+        if ((uint32_t)ch < 0x80) {
+            int32_t digit = mem_00B73CA0[ch];
+            if (digit == -1 || digit >= base) {
+                break;
+            }
+            val = ext_00859360(val, (uint64_t)(int64_t)base) + (uint64_t)(int64_t)digit;
+            has_digits = 1;
+            next_char(self, 0);
+        } else {
+            if ((flags & 0x01000000) == 0) {
+                break;
+            }
+            int32_t idx = 0;
+            while (mem_00AB6AC0[idx] != 0) {
+                int32_t cur = *(int32_t*)((char*)self + 0x0c);
+                if (cur == 0 || (int32_t)mem_00AB6AC0[idx] != cur) {
+                    break;
+                }
+                next_char(self, 0);
+                ++idx;
+            }
+            if (mem_00AB6AC0[idx] != 0) {
+                break;
+            }
+        }
+    }
+
+    if (has_digits == 0) {
+        return 0;
+    }
+
+    if (out_val != nullptr) {
+        if (is_negative != 0) {
+            val = (uint64_t)(-(int64_t)val);
+        }
+        *out_val = val;
+    }
+    return 1;
+}
+} // namespace lift_008111B0

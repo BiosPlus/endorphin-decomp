@@ -8,7 +8,8 @@
 // Recovered field layout for Scanner:
 namespace lifted_layout {
 struct Scanner_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x008115A0)
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x008115A0)
+    // +0x4   void(*)(void*,int)       next_char  (evidence: 0x008111B0)
+    // +0xC   int32_t                  current_char  (evidence: 0x008111B0)
+    // +0x10  int32_t                  position  (evidence: 0x008111B0)
 };
 } // namespace lifted_layout
