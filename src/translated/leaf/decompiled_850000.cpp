@@ -3011,3 +3011,45 @@ uint32_t fn_0085C270(unsigned char* stream, void* self) {
     return total;
 }
 } // namespace lift_0085C270
+
+// [0x0085BA70] sub_0085BA70 (208 bytes)
+namespace lift_0085BA70 {
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+// @name writeUnsignedBE
+// @summary Encode an unsigned 32-bit value as the shortest big-endian form (1-5 bytes, with a leading 0 byte for values >= 0x80000000) and write it to a stream.
+unsigned fn_0085BA70(unsigned char* stream, unsigned value)
+{
+    uint8_t buf[5];
+    unsigned n;
+
+    if (value < 0x80u) {
+        buf[0] = static_cast<uint8_t>(value);
+        n = 1;
+    } else if (value < 0x8000u) {
+        buf[0] = static_cast<uint8_t>(value >> 8);
+        buf[1] = static_cast<uint8_t>(value);
+        n = 2;
+    } else if (value < 0x800000u) {
+        buf[0] = static_cast<uint8_t>(value >> 16);
+        buf[1] = static_cast<uint8_t>(value >> 8);
+        buf[2] = static_cast<uint8_t>(value);
+        n = 3;
+    } else if (value < 0x80000000u) {
+        buf[0] = static_cast<uint8_t>(value >> 24);
+        buf[1] = static_cast<uint8_t>(value >> 16);
+        buf[2] = static_cast<uint8_t>(value >> 8);
+        buf[3] = static_cast<uint8_t>(value);
+        n = 4;
+    } else {
+        buf[0] = 0;
+        buf[1] = static_cast<uint8_t>(value >> 24);
+        buf[2] = static_cast<uint8_t>(value >> 16);
+        buf[3] = static_cast<uint8_t>(value >> 8);
+        buf[4] = static_cast<uint8_t>(value);
+        n = 5;
+    }
+
+    return ext_0085B330(buf, n, 1, stream);
+}
+} // namespace lift_0085BA70
