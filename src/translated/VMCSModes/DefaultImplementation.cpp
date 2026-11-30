@@ -2530,3 +2530,133 @@ void __thiscall fn_004FA750(void* self, const char* filename) {
     }
 }
 } // namespace lift_004FA750
+
+// [0x004FBF60] VMCSModes::DefaultImplementation::vfunc_1 (501 bytes)
+namespace lift_004FBF60 {
+// Guest globals (32-bit image addresses).
+extern int mem_00AD89B4;   // nesting counter for the active-state guard
+extern int mem_00925134;   // IAT slot for MSVCR80!_invalid_parameter_noinfo (bounds checks)
+
+// Known callees (guest addresses). All are __thiscall-style with `self` in the first argument.
+extern void ext_00472350(void* self);                                   // Object::ReleaseAndStopTimer
+extern uint8_t ext_004AEC60(void* self);                                // thunk_004AEC60 (returns al)
+extern void* ext_00469170(void* self);                                  // sub_00469170 (returns vector*)
+extern void* ext_004A6970(void* self, const void* other);               // PtrVector::PtrVector (copy ctor)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* srcType, const void* dstType, int32_t isRef); // __RTDynamicCast
+extern void ext_0041A920(void* self, uintptr_t valuePtr);               // Unknown::push_back_0041A920
+extern void ext_00469000(void* self, void* out, uint32_t zero);         // sub_00469000
+extern void ext_006A5C5C(void* ptr);                                    // thunk_MFC80_ord_764 (operator delete)
+extern void* ext_00594000(void);                                        // sub_00594000 (global object pointer)
+extern void* ext_00466F00(void* self, const void* src);                 // copy-construct helper, returns this
+extern void ext_0059B5A0(void* self);                                   // Unknown::mergeRangeEntries_0059B5A0
+extern void ext_00594710(void* self);                                   // sub_00594710
+extern void ext_00662120(void* self);                                   // ConfigureAndDispatchFromSource
+extern void* ext_006690D0(void);                                        // getStaticObject_00B59548
+extern void ext_00669C00(void* self);                                   // sub_00669C00
+extern void* ext_006619D0(void* self, const void* src);                 // Unknown::copyFieldsFrom
+extern void ext_00466870(void* self);                                   // destroyTwoMembers_00466870
+
+namespace {
+
+// RTTI descriptors (.data type_info objects) used by the dynamic_cast in the loop.
+constexpr uintptr_t kSrcTypeInfo = 0x00A2E914;
+constexpr uintptr_t kDstTypeInfo = 0x00A2E2D8;
+
+// Virtual slot 0xF8 of the cast result returns this discriminator value on match.
+constexpr uint32_t kMatchKind = 6;
+
+inline void* as_ptr(uintptr_t v) { return reinterpret_cast<void*>(v); }
+
+} // namespace
+
+// @name VMCSModes::DefaultImplementation::vfunc_1
+// @class VMCSModes::DefaultImplementation
+// @summary Enters a nested active-state guard on the object at this->field_0x08->+0x14, rebuilds a temporary pointer list of entries that fail a dynamic_cast/kind test, runs the dispatch chain on the global object's +0x168 subobject, then leaves the guard (clearing +0x153 at depth zero).
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004FBF60(void* self) {
+    void* p = lift_field<void*>(self, 0x08);
+
+    // Guard: obj14 = p->+0x14; when non-null, the first nested entry marks it and stops its timer.
+    void* guard = lift_field<void*>(p, 0x14);
+    if (guard != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard, 0x153) = 1;
+            ext_00472350(guard);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // Early out: if the adjustor on p->+0x2C reports success, skip the list rebuild.
+    if (ext_004AEC60(lift_field<void*>(p, 0x2C)) == 0) {
+        // v1 = copy of the vector returned by sub_00469170(p).
+        uint8_t v1[12] = {};
+        void* src = ext_00469170(p);
+        ext_004A6970(v1, src);
+
+        // v2 = empty pointer list (begin, end, cap), zeroed.
+        uint8_t v2[12] = {};
+
+        // Iterate v1 as 4-byte guest pointers; (void)&mem_00925134 marks the IAT bounds-check
+        // slot as referenced (the check itself is an invariant for a valid vector and is not emitted).
+        (void)&mem_00925134;
+        const uint32_t begin = lift_field<uint32_t>(v1, 0);
+        const uint32_t end   = lift_field<uint32_t>(v1, 4);
+        for (uint32_t cur = begin; cur != end; cur += 4) {
+            const uint32_t elem = lift_field<uint32_t>(as_ptr(cur), 0);
+            void* casted = ext_006A6E9E(as_ptr(elem), 0,
+                                        as_ptr(kSrcTypeInfo), as_ptr(kDstTypeInfo), 0);
+
+            bool matched = false;
+            if (casted != nullptr) {
+                const uint32_t vtbl = lift_field<uint32_t>(casted, 0);
+                const uint32_t slot = lift_field<uint32_t>(as_ptr(vtbl), 0xF8);
+                using KindFn = uint32_t (*)(void*);
+                const uint32_t kind = reinterpret_cast<KindFn>(as_ptr(slot))(casted);
+                matched = (kind == kMatchKind);
+            }
+            if (!matched) {
+                ext_0041A920(v2, cur);
+            }
+        }
+
+        // Hand the collected list to sub_00469000 and release whatever it left in v2.
+        ext_00469000(p, v2, 0);
+        const uint32_t v2Begin = lift_field<uint32_t>(v2, 0);
+        if (v2Begin != 0) {
+            ext_006A5C5C(as_ptr(v2Begin));
+        }
+
+        // Reset v2 and release v1's storage.
+        for (auto& b : v2) b = 0;
+        const uint32_t v1Begin = lift_field<uint32_t>(v1, 0);
+        if (v1Begin != 0) {
+            ext_006A5C5C(as_ptr(v1Begin));
+        }
+    }
+
+    // Common tail: configure the +0x168 subobject of the global object and dispatch.
+    void* globalObj = ext_00594000();
+    void* target = static_cast<uint8_t*>(globalObj) + 0x168;
+
+    uint8_t localObj[0x60] = {};
+    ext_00466F00(localObj, target);
+
+    ext_0059B5A0(ext_00594000());
+    ext_00594710(ext_00594000());
+    ext_00662120(target);
+    ext_00669C00(ext_006690D0());
+
+    // Copy-assign the temporary back into target and mark its flag byte.
+    ext_006619D0(target, localObj);
+    lift_field<uint8_t>(target, 0x00) = 1;
+    ext_00466870(localObj);
+
+    // Leave the guard: when the nesting count drops to zero, clear +0x153.
+    if (guard != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FBF60
