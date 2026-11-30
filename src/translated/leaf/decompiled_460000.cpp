@@ -7707,3 +7707,23 @@ extern uint8_t fn_004660F0(void* self, uint32_t arg) {
     return bl;
 }
 } // namespace lift_004660F0
+
+// [0x00468B50] sub_00468B50 (28 bytes)
+namespace lift_00468B50 {
+// Known callee 0x00468310: applyPathPair_00468310 (Stdcall helper: fetches the static object, picks one of two key/owner literal pairs based on whether both int args exceed 3, resolves the result via ext_00669A90, and passes the resolved string to the static object's virtual slot 10 (flag 0).)
+extern void __stdcall ext_00468310(int32_t a1, int32_t a2);
+// Known callee 0x00468660: sub_00468660 (Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).)
+extern uint32_t __thiscall ext_00468660(void* self);
+
+// @name AVIIO::vfunc_tailDispatch_00468B50
+// @class AVIIO
+// @summary Calls ext_00468310(4, 4), resolves an object via ext_00468660(this), then tail-dispatches that object's vtable slot 0 with the object as this, returning its result.
+uint32_t __thiscall fn_00468B50(void* self) {
+    ext_00468310(4, 4);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(self)));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using SlotFn = uint32_t(__thiscall*)(void*);
+    auto slot = reinterpret_cast<SlotFn>(vtbl[0]);
+    return slot(obj);
+}
+} // namespace lift_00468B50
