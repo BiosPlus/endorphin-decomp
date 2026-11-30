@@ -1566,3 +1566,48 @@ void fn_007F5710(uint32_t arg1, const float* arg2, float* out) {
     out[2] = ((lift_field<float>(m, 0x08) * t0 + lift_field<float>(m, 0x18) * t1) + lift_field<float>(m, 0x28) * t2) + lift_field<float>(m, 0x38);
 }
 } // namespace lift_007F5710
+
+// [0x007F48F0] sub_007F48F0 (354 bytes)
+namespace lift_007F48F0 {
+// @name Block32::blendFourRowsInPlace
+// @class Block32
+// @summary For block index i (32-byte stride), adds a 4-weight blend of blocks i, i+2, i+4, i+6 from a second table into block i's float lanes 0-2 and 4-6, in place (lanes 3 and 7 untouched).
+// @field Block32 +0x00 float field_0x00
+// @field Block32 +0x04 float field_0x04
+// @field Block32 +0x08 float field_0x08
+// @field Block32 +0x10 float field_0x10
+// @field Block32 +0x14 float field_0x14
+// @field Block32 +0x18 float field_0x18
+// @field Weights4 +0x00 float weight0
+// @field Weights4 +0x04 float weight1
+// @field Weights4 +0x08 float weight2
+// @field Weights4 +0x0c float weight3
+void fn_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index) {
+    // Byte addresses are 32-bit; blocks are 0x20 bytes apart.
+    auto* dst = reinterpret_cast<float*>(static_cast<uintptr_t>(base + index * 0x20u));
+    const auto* w = reinterpret_cast<const float*>(static_cast<uintptr_t>(weights));
+
+    // Row pointer for block (index + 2*k) of the second table.
+    auto rowAt = [rows, index](uint32_t k) {
+        return reinterpret_cast<const float*>(static_cast<uintptr_t>(rows + (index + 2u * k) * 0x20u));
+    };
+
+    // Each lane: dst = dst + row0*w0 + row1*w1 + row2*w2 + row3*w3 (accumulated in order).
+    auto blendLane = [&](int lane) {
+        float acc = dst[lane];
+        acc += rowAt(0)[lane] * w[0];
+        acc += rowAt(1)[lane] * w[1];
+        acc += rowAt(2)[lane] * w[2];
+        acc += rowAt(3)[lane] * w[3];
+        dst[lane] = acc;
+    };
+
+    // Lanes 0..2 first, then 4..6, matching the original store ordering.
+    blendLane(0);
+    blendLane(1);
+    blendLane(2);
+    blendLane(4);
+    blendLane(5);
+    blendLane(6);
+}
+} // namespace lift_007F48F0
