@@ -4970,3 +4970,23 @@ extern void* __thiscall fn_004C2410(void* self, void* src) {
     return self;
 }
 } // namespace lift_004C2410
+
+// [0x004C4880]
+namespace lift_004C4880 {
+// @name TreeMap::findValueByRef
+// @class TreeMap
+// @summary Looks up a string key (passed by const reference) in the tree map and returns the associated pointer value or null.
+
+
+struct MsvcStringParam {
+    uint8_t bytes[0x1C];
+};
+
+extern uint32_t mem_00924FE0;
+extern void* ext_005DF5C0(void* self, MsvcStringParam key);
+
+void* __thiscall fn_004C4880(void* self, const MsvcStringParam* key) {
+    (void)mem_00924FE0;
+    return ext_005DF5C0(self, *key);
+}
+} // namespace lift_004C4880
