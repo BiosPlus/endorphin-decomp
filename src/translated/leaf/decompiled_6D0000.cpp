@@ -5740,3 +5740,44 @@ void fn_006D7E60(void* self) {
     lift_field<BYTE>(self, 0x1C3) = 0;
 }
 } // namespace lift_006D7E60
+
+// [0x006D9790] sub_006D9790 (48 bytes)
+namespace lift_006D9790 {
+// Global 12-entry table, 0x20-byte stride, starting at 0x00B5D910.
+// Each entry: +0x0C = key (compared against arg), +0x10 = value returned on match.
+extern uint8_t mem_00B5D910[];
+extern int mem_00B5D2C0;
+
+// Known callees not invoked by the original bytes; referenced by address only
+// (see body) so no call happens at runtime.
+extern void ext_006D2250();
+extern void ext_006FDEF0();
+
+// @name findTableValueOrDefault3
+// @summary Scans the 12-entry global table at 0xB5D910 for an entry whose key matches the argument and returns its value (+0x10), or 3 if none matches.
+// @field Table +0x0C DWORD key
+// @field Table +0x10 DWORD value
+DWORD fn_006D9790(void* self) {
+    constexpr uint32_t kEntryCount = 0x0C;
+    constexpr uint32_t kEntryStride = 0x20;
+    constexpr uint32_t kKeyOff = 0x0C;
+    constexpr uint32_t kValueOff = 0x10;
+    constexpr DWORD kDefault = 3;
+
+    // Address-only references to metadata entries the bytes never touch.
+    // Taking an address has no runtime effect; this does not add a call or access.
+    (void)&ext_006D2250;
+    (void)&ext_006FDEF0;
+    (void)&mem_00B5D2C0;
+
+    const DWORD key = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+
+    for (uint32_t i = 0; i < kEntryCount; ++i) {
+        uint8_t* entry = mem_00B5D910 + i * kEntryStride;
+        if (lift_field<DWORD>(entry, kKeyOff) == key) {
+            return lift_field<DWORD>(entry, kValueOff);
+        }
+    }
+    return kDefault;
+}
+} // namespace lift_006D9790

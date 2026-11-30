@@ -11,6 +11,8 @@ struct Table_Fields {
     // +0x0   uint32_t                 count  (evidence: 0x008597B0)
     // +0x4   uint32_t                 entriesPtr  (evidence: 0x008597B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* base (table data   pointer)  (evidence: 0x0077FEB0, 0x0077FED0) // CONFLICT: multiple definitions at +0x4
+    // +0xC   DWORD                    key  (evidence: 0x006D9790)
+    // +0x10  DWORD                    value  (evidence: 0x006D9790)
     // +0x110 double entry0_value (element stride 304 bytes; index scaled as idx*19*16)  (evidence: 0x0077FEB0, 0x0077FED0)
 };
 } // namespace lifted_layout
