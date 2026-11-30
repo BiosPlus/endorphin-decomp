@@ -87,3 +87,41 @@ uint32_t __thiscall fn_004EF460(uint32_t self, uint32_t a0, uint32_t a1, uint32_
     return reinterpret_cast<Slot0>(target)(elem, a0, a1, a2, a3);
 }
 } // namespace lift_004EF460
+
+// [0x004F0620]
+namespace lift_004F0620 {
+extern int32_t ext_004F01A0(uint32_t a, uint32_t b);
+extern uint32_t mem_00925134;
+
+// @name Properties::TargetSelectionProxy::vfunc_2
+// @class Properties::TargetSelectionProxy
+// @summary Returns the common value of all selected targets' slot-2 results if they match, else the fallback at +0x1c.
+// @field Properties::TargetSelectionProxy +0x10 uint32_t field_0x10
+// @field Properties::TargetSelectionProxy +0x14 uint32_t field_0x14
+uintptr_t TargetSelectionProxy_vfunc_2(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint32_t begin = *reinterpret_cast<uint32_t*>(base + 0x10);
+    uint32_t end = *reinterpret_cast<uint32_t*>(base + 0x14);
+    uintptr_t fallback = reinterpret_cast<uintptr_t>(base + 0x1c);
+    if (begin == 0 || ((end - begin) >> 2) == 0) return (uint32_t)fallback;
+    (void)mem_00925134;
+
+    auto call2 = [](uint32_t obj) -> uint32_t {
+        uint32_t vt = *reinterpret_cast<uint32_t*>(obj);
+        typedef uint32_t (*Fn)(uint32_t);
+        Fn f = *reinterpret_cast<Fn*>(vt + 8);
+        return f(obj);
+    };
+
+    uint32_t first = call2(*reinterpret_cast<uint32_t*>(begin));
+    for (uint32_t i = 1;; ++i) {
+        begin = *reinterpret_cast<uint32_t*>(base + 0x10);
+        if (begin == 0) break;
+        end = *reinterpret_cast<uint32_t*>(base + 0x14);
+        if (i >= ((end - begin) >> 2)) break;
+        uint32_t r = call2(*reinterpret_cast<uint32_t*>(begin + 4 * i));
+        if ((uint8_t)ext_004F01A0(first, r) == 0) return (uint32_t)fallback;
+    }
+    return first;
+}
+} // namespace lift_004F0620
