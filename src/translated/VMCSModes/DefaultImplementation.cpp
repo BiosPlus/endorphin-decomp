@@ -1667,3 +1667,31 @@ void __thiscall fn_004FB3C0(void* self, uint32_t arg) {
     ext_00468F90(lift_field<void*>(self, 0x08), arg);
 }
 } // namespace lift_004FB3C0
+
+// [0x004FAEC0] VMCSModes::DefaultImplementation::vfunc_22 (37 bytes)
+namespace lift_004FAEC0 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t index);
+
+// @name VMCSModes::DefaultImplementation::vfunc_22
+// @class VMCSModes::DefaultImplementation
+// @summary Calls vtable slot 35 (+0x8c) on self, selects index 1 via ext_004667A0 on self->field_0x04, then tail-dispatches vtable slot 22 (+0x58) of self->field_0x04->+0x0C.
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+uintptr_t fn_004FAEC0(void* self) {
+    // self->vtable[+0x8c]: notify self before selection (32-bit vtable: 4-byte slots, slot = 0x8c / 4 = 35).
+    void** vtable = lift_field<void**>(self, 0x00);
+    using VoidFn = void (*)(void*);
+    reinterpret_cast<VoidFn>(vtable[35])(self);
+
+    // ecx = self->field_0x04; push 1; call ext_004667A0 (thiscall, callee pops its args).
+    void* owner = lift_field<void*>(self, 0x04);
+    ext_004667A0(owner, 1);
+
+    // ecx = owner->+0x0C; edx = *ecx; jmp [edx + 0x58] with ecx as 'this' (slot 22).
+    // Original forwards the caller's stack arguments unchanged; they are not modelled here.
+    void* target = lift_field<void*>(owner, 0x0C);
+    void** target_vtable = lift_field<void**>(target, 0x00);
+    using TargetFn = uintptr_t (*)(void*);
+    return reinterpret_cast<TargetFn>(target_vtable[22])(target);
+}
+} // namespace lift_004FAEC0
