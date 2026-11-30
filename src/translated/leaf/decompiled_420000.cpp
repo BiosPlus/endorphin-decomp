@@ -64,6 +64,7 @@ extern void* fn_0042FB40() {
     return target(obj);
 }
 } // namespace lift_0042FB40
+#include <cstring>
 
 // [0x0042FB60] sub_0042FB60 (17 bytes)
 namespace lift_0042FB60 {
@@ -4928,3 +4929,74 @@ int fn_00425EE0(void* a0, void* first, void* last, void* a3, const void* key) {
     return found ? count : 1;
 }
 } // namespace lift_00425EE0
+
+// [0x00427EA0] sub_00427EA0 (308 bytes)
+namespace lift_00427EA0 {
+extern uint32_t mem_00924FE8;  // MSVCP80 basic_string default ctor slot
+extern uint32_t mem_00924FDC;  // MSVCP80 basic_string operator= slot
+extern uint32_t mem_00924FEC;  // MSVCP80 basic_string::empty slot
+extern uint32_t mem_00924FF0;  // MSVCP80 basic_string::c_str slot
+extern uint32_t mem_00924FF4;  // MSVCP80 basic_string dtor slot
+extern uint32_t mem_00925134;  // MSVCR80 _invalid_parameter_noinfo slot (debug iterator guard)
+extern uint32_t mem_00ACD9D8[];  // global table of 0x36 const char* keys
+
+namespace {
+
+using StrDefaultCtorFn = void (__thiscall*)(void* str);
+using StrAssignFn = void* (__thiscall*)(void* str, const void* src);
+using StrEmptyFn = bool (__thiscall*)(void* str);
+using StrCStrFn = const char* (__thiscall*)(void* str);
+using StrDtorFn = void (__thiscall*)(void* str);
+
+constexpr size_t kEntryStride = 0x20;   // element: std::string name @+0x00, key @+0x1C
+constexpr size_t kEntryKeyOffset = 0x1C;
+constexpr size_t kTableCount = 0x36;
+
+}  // namespace
+
+// @name Unknown::findNamedEntry_00427EA0
+// @class Unknown
+// @summary Scans a vector-like range of 0x20-byte entries for a matching key; if the entry's name is
+//          non-empty, returns the global table pointer whose C string equals that name (else 0).
+// @field Unknown +0x08 uint8_t* entriesBegin
+// @field Unknown +0x0C uint8_t* entriesEnd
+uint32_t __thiscall fn_00427EA0(void* self, uint32_t key) {
+    alignas(8) uint8_t name[0x18];  // MSVC std::string object (local)
+
+    auto strCtor = reinterpret_cast<StrDefaultCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strAssign = reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strEmpty = reinterpret_cast<StrEmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    auto strCStr = reinterpret_cast<StrCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // The original loads the invalid-parameter handler for MSVC debug iterator guards only;
+    // those branches are unreachable for valid ranges, so they are omitted. Metadata-only ref:
+    (void)&mem_00925134;
+
+    strCtor(name);
+
+    uint32_t result = 0;
+
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x0C);
+    for (; cur != end; cur += kEntryStride) {
+        if (lift_field<uint32_t>(cur, kEntryKeyOffset) == key) {
+            strAssign(name, cur);  // name = entry->name
+            break;
+        }
+    }
+
+    if (!strEmpty(name)) {
+        for (size_t i = 0; i < kTableCount; ++i) {
+            const char* candidate = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9D8[i]));
+            if (std::strcmp(strCStr(name), candidate) == 0) {
+                result = mem_00ACD9D8[i];
+                break;
+            }
+        }
+    }
+
+    strDtor(name);
+    return result;
+}
+} // namespace lift_00427EA0
