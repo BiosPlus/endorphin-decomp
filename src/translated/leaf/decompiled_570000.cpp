@@ -7404,3 +7404,67 @@ void sub_00578EA0(void* self, const char* val) {
     ext_005780C0(self, out, self, pos, val);
 }
 } // namespace lift_00578EA0
+
+// [0x00570A90] sub_00570A90 (284 bytes)
+namespace lift_00570A90 {
+extern void* ext_00435D00(void* os, const char* str);
+
+// IAT / data references
+extern void* mem_00924FC0; // std::operator==(const std::string&, const char*)
+extern void* mem_00924E90; // std::endl
+extern void* mem_00924FA0; // std::cout
+extern void* mem_00924E98; // std::ostream::operator<<(std::ostream& (*)(std::ostream&))
+extern void* mem_00924FE4; // std::string::basic_string(const char*)
+
+// String literals in .rdata
+extern const char mem_00959570[];
+extern const char mem_00959568[];
+extern const char mem_00959560[];
+extern const char mem_00959558[];
+extern const char mem_0095952C[];
+extern const char mem_00959524[];
+extern const char mem_00959518[];
+extern const char mem_009594EC[];
+extern const char mem_009594E4[];
+extern const char mem_009594B0[];
+extern const char mem_00956E78[];
+
+using StringEqFn = bool (*)(const void* str, const char* lit);
+using OstreamEndlFn = void* (__thiscall*)(void* os, void* manip);
+using StringCtorFn = void* (__thiscall*)(void* dst, const char* src);
+
+// @name sub_00570A90
+// @summary Maps a string field at +0x46c to one of three output strings, logging a message to std::cout for certain values or unknown inputs.
+// @field Unknown +0x46c std::string field_0x46c
+void* __thiscall fn_00570A90(void* self, void* dst) {
+    auto string_eq = reinterpret_cast<StringEqFn>(mem_00924FC0);
+    auto ostream_endl = reinterpret_cast<OstreamEndlFn>(mem_00924E98);
+    auto string_ctor = reinterpret_cast<StringCtorFn>(mem_00924FE4);
+
+    const void* field = static_cast<const uint8_t*>(self) + 0x46c;
+    const char* result_str = nullptr;
+
+    if (string_eq(field, mem_00959570)) {
+        result_str = mem_009594E4;
+    } else if (string_eq(field, mem_00959568)) {
+        result_str = mem_00956E78;
+    } else if (string_eq(field, mem_00959560)) {
+        result_str = mem_00959524;
+    } else if (string_eq(field, mem_00959558)) {
+        void* os = ext_00435D00(mem_00924FA0, mem_0095952C);
+        ostream_endl(os, mem_00924E90);
+        result_str = mem_00959524;
+    } else if (string_eq(field, mem_00959518)) {
+        void* os = ext_00435D00(mem_00924FA0, mem_009594EC);
+        ostream_endl(os, mem_00924E90);
+        result_str = mem_009594E4;
+    } else {
+        void* os = ext_00435D00(mem_00924FA0, mem_009594B0);
+        ostream_endl(os, mem_00924E90);
+        result_str = mem_00956E78;
+    }
+
+    string_ctor(dst, result_str);
+    return dst;
+}
+} // namespace lift_00570A90
