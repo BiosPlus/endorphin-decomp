@@ -5804,3 +5804,66 @@ void* fn_004BC800(void* self) {
     return self;
 }
 } // namespace lift_004BC800
+
+// [0x004B6D20] sub_004B6D20 (173 bytes)
+namespace lift_004B6D20 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern void* ext_0063EFE0(void* self, const char* name);
+// Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x0067EE80: Unknown::lookupFloatByName_0067EE80 (Looks up a named item; on a sentinel hit it parses a float via parseFloatFromString, otherwise it hex-parses the item's string and returns the bits as a float.)
+extern float ext_0067EE80(void* self, const char* name);
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F8FC;
+extern uint32_t mem_00A9F4DC;
+extern uint32_t mem_00A9F690;
+extern uint32_t mem_00A9F490;
+extern uint32_t mem_00A9F8B4;
+extern uint32_t mem_00A9F4D0;
+extern uint32_t mem_00A9F958;
+extern uint32_t mem_00A9F4E0;
+extern uint32_t mem_00A9F7C4;
+extern uint32_t mem_00A9F4B4;
+extern uint32_t mem_00A9F994;
+extern uint32_t mem_00A9F4E8;
+
+// @name Unknown::loadFloatsByName_004B6D20
+// @class Unknown
+// @summary Looks up six named float values in the lookup table (container at arg) and stores them into self at +0x1C..+0x30.
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 float field_0x30
+void fn_004B6D20(void* self, void* lookup) {
+    // Reinterprets a .data-held string-pointer value as a C string.
+    auto asCStr = [](uint32_t addr) {
+        return reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+    };
+
+    void* item = ext_0063EFE0(lookup, asCStr(mem_00A9F838));
+    ext_004275E0(self, item);
+
+    // Each float lookup pushes one extra dead stack argument (the first
+    // loaded value); the 2-parameter callee never reads it, so it is only
+    // loaded here to keep the memory references.
+    (void)mem_00A9F8FC;
+    lift_field<float>(self, 0x1c) = ext_0067EE80(lookup, asCStr(mem_00A9F4DC));
+
+    (void)mem_00A9F690;
+    lift_field<float>(self, 0x20) = ext_0067EE80(lookup, asCStr(mem_00A9F490));
+
+    (void)mem_00A9F8B4;
+    lift_field<float>(self, 0x24) = ext_0067EE80(lookup, asCStr(mem_00A9F4D0));
+
+    (void)mem_00A9F958;
+    lift_field<float>(self, 0x28) = ext_0067EE80(lookup, asCStr(mem_00A9F4E0));
+
+    (void)mem_00A9F7C4;
+    lift_field<float>(self, 0x2c) = ext_0067EE80(lookup, asCStr(mem_00A9F4B4));
+
+    (void)mem_00A9F994;
+    lift_field<float>(self, 0x30) = ext_0067EE80(lookup, asCStr(mem_00A9F4E8));
+}
+} // namespace lift_004B6D20
