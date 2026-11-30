@@ -1,0 +1,40 @@
+// Lifted C++ translation unit: lifted/classes/GWCFontPropertiesFactory.cpp
+#include "lift_compat.h"
+
+// [0x006B19D0] fn_006B19D0 (202 bytes)
+namespace lift_006B19D0 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006B43F0(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3);
+extern uint32_t mem_00991A2C;
+extern uint32_t mem_00991A30;
+
+// @name GWCFontPropertiesFactory::vfunc_1
+// @class GWCFontPropertiesFactory
+// @summary Allocates and initializes a 0x4C-byte font-properties object for selector 0x6E or 0x78, then calls its vtable slot 5 with (arg3, arg3 == 0); returns the object, or 0 for any other selector.
+void* __stdcall fn_006B19D0(uint32_t arg1, uint32_t selector, uint32_t arg3) {
+    uint8_t flag;
+    if (selector == mem_00991A2C) {
+        flag = 0;
+    } else if (selector == mem_00991A30) {
+        flag = 1;
+    } else {
+        return nullptr;
+    }
+
+    void* alloc = ext_006A5C62(0x4C);
+    if (alloc == nullptr) {
+        // Original dereferences the null result here; the lift bails out instead.
+        return nullptr;
+    }
+
+    void* self = ext_006B43F0(alloc, arg1, selector, flag);
+
+    // Virtual call: vtable = *self; slot at +0x14 (index 5).
+    void* vtable = lift_field<void*>(self, 0x00);
+    using VSlot5 = void (*)(void* self, uint32_t arg, uint32_t isZero);
+    auto slot5 = reinterpret_cast<VSlot5>(lift_field<void*>(vtable, 0x14));
+    slot5(self, arg3, arg3 == 0 ? 1u : 0u);
+
+    return self;
+}
+} // namespace lift_006B19D0
