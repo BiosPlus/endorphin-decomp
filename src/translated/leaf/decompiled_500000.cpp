@@ -8086,3 +8086,52 @@ void fn_0050ED40(void* self, uint32_t count) {
     lift_field<uint32_t>(self, 0x08) = newEnd;
 }
 } // namespace lift_0050ED40
+
+// [0x00505770] sub_00505770 (173 bytes)
+namespace lift_00505770 {
+// Import slot MSVCP80 basic_string copy constructor (IAT at 0x00924FE0), called __thiscall(this, const string& src).
+extern int mem_00924FE0;
+
+// @name Unknown::copyRecord_00505770
+// @class Unknown
+// @summary Copy-constructs a record from src: sets vtable slots, copy-constructs the embedded std::string at +0x08, then copies scalar/float fields +0x24..+0x50.
+// @field Unknown +0x00 u32 field_0x00
+// @field Unknown +0x04 u32 field_0x04
+// @field Unknown +0x08 std::string field_0x08
+// @field Unknown +0x24 u32 field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3C float field_0x3C
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C float field_0x4C
+// @field Unknown +0x50 u32 field_0x50
+void fn_00505770(void* self, const void* src) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* src);
+
+    uint8_t* const dst = static_cast<uint8_t*>(self);
+    const uint8_t* const s = static_cast<const uint8_t*>(src);
+
+    // Vtable-style slots (+0x04 first set to a secondary vtable, then both overwritten).
+    lift_field<uint32_t>(dst, 0x04) = 0x0093BFB4u;
+    lift_field<uint32_t>(dst, 0x00) = 0x0094F534u;
+    lift_field<uint32_t>(dst, 0x04) = 0x0094F4DCu;
+
+    // Copy-construct std::string at +0x08 from src+0x08 via the IAT slot.
+    StringCopyCtor string_copy_ctor = *reinterpret_cast<StringCopyCtor*>(&mem_00924FE0);
+    string_copy_ctor(dst + 0x08, s + 0x08);
+
+    // Copy scalar and float fields (bit-exact 32-bit copies).
+    lift_field<uint32_t>(dst, 0x24) = lift_field<const uint32_t>(s, 0x24);
+
+    for (ptrdiff_t off = 0x28; off <= 0x4C; off += 4) {
+        lift_field<uint32_t>(dst, off) = lift_field<const uint32_t>(s, off);
+    }
+
+    lift_field<uint32_t>(dst, 0x50) = lift_field<const uint32_t>(s, 0x50);
+}
+} // namespace lift_00505770
