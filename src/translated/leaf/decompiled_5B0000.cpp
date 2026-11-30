@@ -3891,3 +3891,147 @@ float __thiscall fn_005B7060(void* self, const float* pos) {
     return mem_0096091C;
 }
 } // namespace lift_005B7060
+
+// [0x005B0080]
+namespace lift_005B0080 {
+// @name Unknown::resolveAndProcessMappedPairs
+// @class Unknown
+// @summary Clears the vector at +0x78, iterates over strings in +0x68, looks each up in +0x4c, resolves original and replaced-string objects via +0x58, and dispatches by mode at +0x0.
+// @field Unknown +0x00 uint32_t mode
+// @field Unknown +0x4c void* nameSet
+// @field Unknown +0x50 void* nameSetHead
+// @field Unknown +0x58 void* objectMapVtable
+// @field Unknown +0x68 void* stringVec
+// @field Unknown +0x6c uint32_t stringVecBegin
+// @field Unknown +0x70 uint32_t stringVecEnd
+// @field Unknown +0x78 void* pairVec
+// @field Unknown +0x7c uint32_t pairVecBegin
+// @field Unknown +0x80 uint32_t pairVecEnd
+// @field Unknown +0x214 void* contextProvider
+
+void* ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr);
+void* ext_005AD010(void* self, const void* key);
+void* ext_005AC4D0(void* dst, void* src);
+void ext_005AF8E0(void* self, void* arg0, void* arg1);
+void ext_005AFFD0(void* self, void* vec, void* obj, void* arg3);
+void* ext_005AD060(void);
+void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+void ext_006A6DD2(void* exc, void* throw_info);
+
+extern void* mem_00925134;
+extern void* mem_00924EF4;
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+
+void __thiscall fn_005B0080(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    void* ctx_provider = *reinterpret_cast<void**>(obj + 0x214);
+    using GetCtxFn = void*(__thiscall*)(void*);
+    GetCtxFn get_ctx = reinterpret_cast<GetCtxFn>((*reinterpret_cast<void***>(ctx_provider))[3]);
+    void* ctx = get_ctx(ctx_provider);
+
+    using InvalidParamFn = void(__cdecl*)(void);
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint8_t* pair_vec = obj + 0x78;
+    uint32_t pair_end = *reinterpret_cast<uint32_t*>(obj + 0x80);
+    if (*reinterpret_cast<uint32_t*>(obj + 0x7c) > pair_end) {
+        invalid_param();
+    }
+    uint32_t pair_begin = *reinterpret_cast<uint32_t*>(pair_vec + 0x4);
+    if (pair_begin > *reinterpret_cast<uint32_t*>(pair_vec + 0x8)) {
+        invalid_param();
+    }
+    uint8_t ret_iter[8];
+    ext_0048EF80(pair_vec, ret_iter, pair_vec, pair_begin, pair_vec, pair_end);
+
+    uint32_t it = *reinterpret_cast<uint32_t*>(obj + 0x6c);
+    if (it > *reinterpret_cast<uint32_t*>(obj + 0x70)) {
+        invalid_param();
+    }
+
+    uint8_t* str_vec = obj + 0x68;
+    while (true) {
+        uint32_t end = *reinterpret_cast<uint32_t*>(obj + 0x70);
+        if (*reinterpret_cast<uint32_t*>(obj + 0x6c) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t*>(str_vec + 0x8)) {
+            invalid_param();
+        }
+
+        void* key = reinterpret_cast<void*>(static_cast<uintptr_t>(it));
+        void* set_ptr = obj + 0x4c;
+        void* set_head = *reinterpret_cast<void**>(obj + 0x50);
+        void* lb = ext_005AD010(set_ptr, key);
+        void* found = *reinterpret_cast<void**>(static_cast<uint8_t*>(set_ptr) + 0x4);
+        if (lb != found) {
+            using StrLessFn = bool(__cdecl*)(const void*, const void*);
+            StrLessFn str_less = reinterpret_cast<StrLessFn>(mem_00924EF4);
+            if (!str_less(key, static_cast<uint8_t*>(lb) + 0xc)) {
+                found = lb;
+            }
+        }
+
+        if (found != set_head) {
+            alignas(4) uint8_t temp_str[0x1c];
+            alignas(4) uint8_t replaced_str[0x1c];
+            using StrCopyFn = void(__thiscall*)(void*, const void*);
+            StrCopyFn str_copy = reinterpret_cast<StrCopyFn>(mem_00924FE0);
+            str_copy(temp_str, key);
+            ext_005AC4D0(replaced_str, temp_str);
+
+            void* map_ptr = obj + 0x58;
+            using LookupFn = void**(__thiscall*)(void*, const void*);
+            LookupFn lookup = reinterpret_cast<LookupFn>((*reinterpret_cast<void***>(map_ptr))[0]);
+
+            void** res1 = lookup(map_ptr, key);
+            if (!res1) {
+                alignas(4) uint8_t exc[0x44];
+                ext_0041FF30(exc, key, ext_005AD060());
+                ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+            }
+            void* obj1 = *res1;
+
+            void** res2 = lookup(map_ptr, replaced_str);
+            if (!res2) {
+                alignas(4) uint8_t exc[0x44];
+                ext_0041FF30(exc, replaced_str, ext_005AD060());
+                ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+            }
+            void* obj2 = *res2;
+
+            uint32_t mode = *reinterpret_cast<uint32_t*>(obj);
+            switch (mode) {
+                case 0:
+                    ext_005AF8E0(obj, obj1, obj2);
+                    break;
+                case 1:
+                    ext_005AF8E0(obj, obj2, obj1);
+                    break;
+                case 2:
+                    ext_005AFFD0(obj, ctx, obj1, obj2);
+                    break;
+                case 3:
+                    ext_005AFFD0(obj, ctx, obj2, obj1);
+                    break;
+                default:
+                    break;
+            }
+
+            using StrDtorFn = void(__thiscall*)(void*);
+            StrDtorFn str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+            str_dtor(replaced_str);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t*>(obj + 0x70)) {
+            invalid_param();
+        }
+        it += 0x1c;
+    }
+}
+} // namespace lift_005B0080
