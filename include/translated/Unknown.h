@@ -209,6 +209,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 vptr  (evidence: 0x00503BC0, 0x00602F70, 0x0067A670, 0x006E72A0, 0x00714260, 0x00789810, 0x0079E620) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vptr  (evidence: 0x004030F0, 0x0040A910, 0x0040BE90, 0x0040F0B0, 0x0041C750, 0x0042FAC0, 0x0042FAE0, 0x0042FE70, 0x00430C50, 0x00432520, 0x00433710, 0x0043C9B0, 0x0043C9D0, 0x00441330, 0x00441630, 0x004419A0, 0x00441C80, 0x00459260, 0x0046E780, 0x00493EA0, 0x00493EE0, 0x0054E360, 0x0054F3A0, 0x005760E0, 0x00584B10, 0x006118A0, 0x0063D970, 0x0063DDF0, 0x006B06A0, 0x006B51D0, 0x006BA780, 0x00700840, 0x007159B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vptr  (evidence: 0x004104E0, 0x00413020, 0x00432400) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vptr_0  (evidence: 0x00531BB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vptr_00  (evidence: 0x004493C0, 0x004ED750) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vptr_00  (evidence: 0x007AAA20) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vptr_0x00  (evidence: 0x00670FD0) // CONFLICT: multiple definitions at +0x0
@@ -444,6 +445,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 vftable_04  (evidence: 0x004ED6B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vptr_04  (evidence: 0x004ED750) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vptr_0x04  (evidence: 0x00670FD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vptr_4  (evidence: 0x00531BB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vptr_base1  (evidence: 0x0060EB90) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vptr_secondary  (evidence: 0x0079E620) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable1  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x4
@@ -595,6 +597,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 vec_end  (evidence: 0x00508180, 0x00518390, 0x0056AD60, 0x0056AE60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 vec_end  (evidence: 0x0044CB90) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    vec_z_base  (evidence: 0x008044A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vptr_8  (evidence: 0x00531BB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vptr_base2  (evidence: 0x0060EB90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable2  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtbl_08  (evidence: 0x004D26B0, 0x00620EB0) // CONFLICT: multiple definitions at +0x8
@@ -726,6 +729,7 @@ struct Unknown_Fields {
     // +0xC   uint8_t*                 vec_end  (evidence: 0x00413350) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0C (sub-object that receives the value via vfunc_8)  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vptr_base3  (evidence: 0x0060EB90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vptr_c  (evidence: 0x00531BB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtbl_0C  (evidence: 0x004D26B0, 0x00620EB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t field_0x0c (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0xC
     // +0xC   WriteFn                  writeChunk  (evidence: 0x007BFC90) // CONFLICT: multiple definitions at +0xC
@@ -1184,7 +1188,7 @@ struct Unknown_Fields {
     // +0x28  std::string              field_0x28  (evidence: 0x00441C10, 0x005B18E0, 0x005B3500, 0x005B7040) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::uint32_t            field_0x28  (evidence: 0x00518030) // CONFLICT: multiple definitions at +0x28
     // +0x28  struct_006D2130          field_0x28  (evidence: 0x006D7880) // CONFLICT: multiple definitions at +0x28
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x0041DDA0, 0x0043BB40, 0x0046F930, 0x0048F2F0, 0x0048F510, 0x0048F740, 0x004E3A30, 0x004F0250, 0x004F0A90, 0x0051C640, 0x0051CD30, 0x0054C570, 0x0056B900, 0x00572680, 0x005947B0, 0x005B51E0, 0x005DFC00, 0x0060B240, 0x0063F350, 0x0063F4E0, 0x006406D0, 0x0067FA00, 0x00685890, 0x00697840, 0x006C3F10, 0x0078D7A0, 0x00790DC0, 0x007911E0, 0x007AF180, 0x007CD510, 0x007CD530) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0041DDA0, 0x0043BB40, 0x0046F930, 0x0048F2F0, 0x0048F510, 0x0048F740, 0x004E3A30, 0x004F0250, 0x004F0A90, 0x0051C640, 0x0051CD30, 0x00531BB0, 0x0054C570, 0x0056B900, 0x00572680, 0x005947B0, 0x005B51E0, 0x005DFC00, 0x0060B240, 0x0063F350, 0x0063F4E0, 0x006406D0, 0x0067FA00, 0x00685890, 0x00697840, 0x006C3F10, 0x0078D7A0, 0x00790DC0, 0x007911E0, 0x007AF180, 0x007CD510, 0x007CD530) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00507F50, 0x00507F60, 0x0050E350, 0x0050F970, 0x006C83D0, 0x006D7970, 0x00798EA0) // CONFLICT: multiple definitions at +0x28
     // +0x28  unsigned char            field_0x28  (evidence: 0x006C2020) // CONFLICT: multiple definitions at +0x28
     // +0x28  void                     field_0x28  (evidence: 0x0071E510) // CONFLICT: multiple definitions at +0x28
@@ -1229,7 +1233,7 @@ struct Unknown_Fields {
     // +0x2C  const uint32_t*          field_0x2c  (evidence: 0x0078C830) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    field_0x2c  (evidence: 0x004B5820, 0x0056B360, 0x00602F70, 0x00603090, 0x00603130, 0x007C8490, 0x007CAF70, 0x007CCCD0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  int32_t                  field_0x2c  (evidence: 0x00553290, 0x005533A0) // CONFLICT: multiple definitions at +0x2C
-    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00468F50, 0x00468F70, 0x00468F90, 0x0056B900, 0x00597860, 0x005B51E0, 0x0060B240, 0x0063D990, 0x0063DAD0, 0x0063F350, 0x00697840, 0x00790D60, 0x00790F40, 0x007911E0, 0x007966D0, 0x0079ADA0, 0x0079DCE0, 0x007AF180) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00468F50, 0x00468F70, 0x00468F90, 0x00531BB0, 0x0056B900, 0x00597860, 0x005B51E0, 0x0060B240, 0x0063D990, 0x0063DAD0, 0x0063F350, 0x00697840, 0x00790D60, 0x00790F40, 0x007911E0, 0x007966D0, 0x0079ADA0, 0x0079DCE0, 0x007AF180) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t                  field_0x2c  (evidence: 0x0041CAB0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    field_0x2c  (evidence: 0x0058A9A0, 0x0058AA20, 0x006488A0, 0x00648AB0, 0x0074AEF0, 0x007DCB00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
@@ -1258,7 +1262,7 @@ struct Unknown_Fields {
     // +0x30  int32_t                  field_0x30  (evidence: 0x00413020, 0x006D8680, 0x006D8940, 0x0078C280) // CONFLICT: multiple definitions at +0x30
     // +0x30  int32_t*                 field_0x30  (evidence: 0x006BD760, 0x006D8280) // CONFLICT: multiple definitions at +0x30
     // +0x30  std::uint16_t            field_0x30  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x30
-    // +0x30  uint32_t                 field_0x30  (evidence: 0x0043BB40, 0x004B5820, 0x004E3A30, 0x00504070, 0x00506D40, 0x00533D50, 0x00533E00, 0x0053A810, 0x0056B360, 0x0056B5D0, 0x0057FD10, 0x005B51E0, 0x00622B40, 0x006293A0, 0x0063D990, 0x0063DAD0, 0x0063F350, 0x0067FA00, 0x00697840, 0x006C3F10, 0x0078D7A0, 0x007AF180, 0x007AF200) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0043BB40, 0x004B5820, 0x004E3A30, 0x00504070, 0x00506D40, 0x00531BB0, 0x00533D50, 0x00533E00, 0x0053A810, 0x0056B360, 0x0056B5D0, 0x0057FD10, 0x005B51E0, 0x00622B40, 0x006293A0, 0x0063D990, 0x0063DAD0, 0x0063F350, 0x0067FA00, 0x00697840, 0x006C3F10, 0x0078D7A0, 0x007AF180, 0x007AF200) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t*                field_0x30  (evidence: 0x0077A740, 0x0077A7C0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t                  field_0x30  (evidence: 0x00441C10, 0x00443960, 0x00515B20, 0x005CFB60, 0x005DC650) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t[0x10]            field_0x30  (evidence: 0x00506930) // CONFLICT: multiple definitions at +0x30
@@ -1366,7 +1370,7 @@ struct Unknown_Fields {
     // +0x3C  int32_t                  field_0x3c  (evidence: 0x00413020, 0x00629720) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              field_0x3c  (evidence: 0x0063F750) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::uint32_t            field_0x3c  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x3C
-    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x0051C640, 0x005B51E0, 0x007DCB00) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x0051C640, 0x00531BB0, 0x005B51E0, 0x007DCB00) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint8_t                  field_0x3c  (evidence: 0x004ED6B0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006AD580) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  void                     field_0x3c  (evidence: 0x0056B360) // CONFLICT: multiple definitions at +0x3C
@@ -1531,7 +1535,7 @@ struct Unknown_Fields {
     // +0x58  int32_t                  field_0x58  (evidence: 0x006AA890, 0x0070AD00, 0x0070E390, 0x0070E3B0, 0x0070EC70) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              field_0x58  (evidence: 0x004B6FF0, 0x0056B5D0, 0x0063F6B0, 0x0063F750) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::uint32_t            field_0x58  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x58
-    // +0x58  uint32_t                 field_0x58  (evidence: 0x00410290, 0x00419C20, 0x0044B080, 0x004ED750, 0x0067FA00, 0x006B4FF0, 0x0078D7A0, 0x007AEEE0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x00410290, 0x00419C20, 0x0044B080, 0x004ED750, 0x00531BB0, 0x0067FA00, 0x006B4FF0, 0x0078D7A0, 0x007AEEE0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint8_t                  field_0x58  (evidence: 0x006BB5D0, 0x006BB5F0) // CONFLICT: multiple definitions at +0x58
     // +0x58  void                     field_0x58  (evidence: 0x0056B360, 0x0071E510) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    field_0x58  (evidence: 0x00441C10, 0x006B5320, 0x006B53D0, 0x006BA780) // CONFLICT: multiple definitions at +0x58
@@ -1556,7 +1560,7 @@ struct Unknown_Fields {
     // +0x5C  DWORD                    field_0x5c  (evidence: 0x00422660, 0x006BA780) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    field_0x5c  (evidence: 0x00547900, 0x005479D0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  int32_t                  field_0x5c  (evidence: 0x0044BD20, 0x006AA890) // CONFLICT: multiple definitions at +0x5C
-    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004030F0, 0x00404720, 0x004ED750, 0x0051CD30, 0x00647F00, 0x00647F30, 0x006481C0, 0x006481E0, 0x00648480, 0x00648A20, 0x006B4FF0, 0x00790FA0, 0x00791210, 0x007BEDA0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004030F0, 0x00404720, 0x004ED750, 0x0051CD30, 0x00531BB0, 0x00647F00, 0x00647F30, 0x006481C0, 0x006481E0, 0x00648480, 0x00648A20, 0x006B4FF0, 0x00790FA0, 0x00791210, 0x007BEDA0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    field_0x5c  (evidence: 0x00441C10, 0x00448420, 0x00466E50, 0x006B8B20, 0x007BF2B0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void**                   field_0x5c  (evidence: 0x0043E090) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  const char*              field_5c  (evidence: 0x0070EAB0) // CONFLICT: multiple definitions at +0x5C
@@ -1578,7 +1582,7 @@ struct Unknown_Fields {
     // +0x60  int                      field_0x60  (evidence: 0x004663A0) // CONFLICT: multiple definitions at +0x60
     // +0x60  int32_t                  field_0x60  (evidence: 0x00430260, 0x00430370, 0x00430380, 0x0044BD20, 0x006AA890) // CONFLICT: multiple definitions at +0x60
     // +0x60  std::string              field_0x60  (evidence: 0x0060C4C0) // CONFLICT: multiple definitions at +0x60
-    // +0x60  uint32_t                 field_0x60  (evidence: 0x00410290, 0x00419C20, 0x0044B080, 0x00468F50, 0x00468F70, 0x00468F90, 0x0048FB20, 0x004ED750, 0x0051CD30, 0x005DA130, 0x005DA150, 0x005DC430, 0x0060CCC0, 0x006B4FF0, 0x006C3F10, 0x00716070, 0x0078D7A0, 0x00790E40, 0x00790EA0, 0x007911E0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x00410290, 0x00419C20, 0x0044B080, 0x00468F50, 0x00468F70, 0x00468F90, 0x0048FB20, 0x004ED750, 0x0051CD30, 0x00531BB0, 0x005DA130, 0x005DA150, 0x005DC430, 0x0060CCC0, 0x006B4FF0, 0x006C3F10, 0x00716070, 0x0078D7A0, 0x00790E40, 0x00790EA0, 0x007911E0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t                  field_0x60  (evidence: 0x0052A370, 0x006B7380, 0x006C1580) // CONFLICT: multiple definitions at +0x60
     // +0x60  void*                    field_0x60  (evidence: 0x00790E60, 0x00790E80) // CONFLICT: multiple definitions at +0x60
     // +0x60  DWORD                    field_60  (evidence: 0x007AEEB0) // CONFLICT: multiple definitions at +0x60
@@ -1849,7 +1853,7 @@ struct Unknown_Fields {
     // +0x98  Unknown                  field_0x98  (evidence: 0x00540130, 0x0072B130) // CONFLICT: multiple definitions at +0x98
     // +0x98  double                   field_0x98  (evidence: 0x00791610) // CONFLICT: multiple definitions at +0x98
     // +0x98  int32_t                  field_0x98  (evidence: 0x004584C0) // CONFLICT: multiple definitions at +0x98
-    // +0x98  uint32_t                 field_0x98  (evidence: 0x006751B0, 0x006DE3E0, 0x00700970, 0x00715570, 0x0071B0F0, 0x0071B4F0, 0x0071B6C0, 0x0071BF90, 0x0071BFA0, 0x0071C360, 0x0071C380, 0x0071C4C0, 0x0071C600, 0x0071C940, 0x0071C9A0, 0x007C8490, 0x007C97C0, 0x007CAF70, 0x007D8860) // CONFLICT: multiple definitions at +0x98
+    // +0x98  uint32_t                 field_0x98  (evidence: 0x00531BB0, 0x006751B0, 0x006DE3E0, 0x00700970, 0x00715570, 0x0071B0F0, 0x0071B4F0, 0x0071B6C0, 0x0071BF90, 0x0071BFA0, 0x0071C360, 0x0071C380, 0x0071C4C0, 0x0071C600, 0x0071C940, 0x0071C9A0, 0x007C8490, 0x007C97C0, 0x007CAF70, 0x007D8860) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint64_t                 field_0x98  (evidence: 0x00791210) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint8_t[0x4c]            field_0x98  (evidence: 0x0072AF80) // CONFLICT: multiple definitions at +0x98
     // +0x98  void*                    field_0x98  (evidence: 0x007C8490, 0x007C9370, 0x007CAF70) // CONFLICT: multiple definitions at +0x98

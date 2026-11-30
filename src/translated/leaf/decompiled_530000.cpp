@@ -2506,3 +2506,58 @@ void* fn_0053A3E0(void* self, void* src) {
     return self;
 }
 } // namespace lift_0053A3E0
+
+// [0x00531BB0] sub_00531BB0 (173 bytes)
+namespace lift_00531BB0 {
+extern void ext_0065C620(void* self);
+// Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
+extern void ext_0065C660(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
+extern void ext_00531AE0(void* self);
+
+// @name Unknown::resetAndReleaseMembers_00531BB0
+// @class Unknown
+// @summary Installs the four vtable pointers, tears down the sub-object at +0x98 via ext_0065C620, releases the pointer buffers at +0x58 and +0x28 (non-null only), destroys the PointerVector at +0x3c, then calls ext_0065C660 on self.
+// @field Unknown +0x00 uint32_t vptr_0
+// @field Unknown +0x04 uint32_t vptr_4
+// @field Unknown +0x08 uint32_t vptr_8
+// @field Unknown +0x0c uint32_t vptr_c
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x98 uint32_t field_0x98
+void fn_00531BB0(void* self) {
+    lift_field<std::uint32_t>(self, 0x00) = 0x954328u;
+    lift_field<std::uint32_t>(self, 0x04) = 0x954320u;
+    lift_field<std::uint32_t>(self, 0x08) = 0x95430Cu;
+    lift_field<std::uint32_t>(self, 0x0C) = 0x954304u;
+
+    ext_0065C620(lift_field<void*>(self, 0x98));
+
+    void* p58 = lift_field<void*>(self, 0x58);
+    if (p58 != nullptr) {
+        ext_006A5C5C(p58);
+    }
+    lift_field<std::uint32_t>(self, 0x58) = 0;
+    lift_field<std::uint32_t>(self, 0x5C) = 0;
+    lift_field<std::uint32_t>(self, 0x60) = 0;
+
+    ext_00531AE0(lift_field<void*>(self, 0x3C));
+
+    void* p28 = lift_field<void*>(self, 0x28);
+    if (p28 != nullptr) {
+        ext_006A5C5C(p28);
+    }
+    lift_field<std::uint32_t>(self, 0x28) = 0;
+    lift_field<std::uint32_t>(self, 0x2C) = 0;
+    lift_field<std::uint32_t>(self, 0x30) = 0;
+
+    ext_0065C660(self);
+}
+} // namespace lift_00531BB0
