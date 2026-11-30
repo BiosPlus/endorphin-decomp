@@ -4837,3 +4837,42 @@ uint8_t __thiscall fn_006C59F0(void* self, uint8_t checkChildren) {
     return 0;
 }
 } // namespace lift_006C59F0
+
+// [0x006C8200]
+namespace lift_006C8200 {
+// @name Mat33d::mul
+// @class Mat33d
+// @summary Multiplies two 3x3 double-precision matrices (with 32-byte row stride) as out = b * a, handling in-place aliasing.
+// @field Mat33d +0x00 double m00
+// @field Mat33d +0x08 double m01
+// @field Mat33d +0x10 double m02
+// @field Mat33d +0x20 double m10
+// @field Mat33d +0x28 double m11
+// @field Mat33d +0x30 double m12
+// @field Mat33d +0x40 double m20
+// @field Mat33d +0x48 double m21
+// @field Mat33d +0x50 double m22
+void __cdecl sub_006C8200(double* out, const double* a, const double* b) {
+    if (out == a) {
+        for (int col = 0; col < 3; ++col) {
+            double a0 = a[0 * 4 + col];
+            double a1 = a[1 * 4 + col];
+            double a2 = a[2 * 4 + col];
+            for (int row = 0; row < 3; ++row) {
+                out[row * 4 + col] =
+                    a2 * b[row * 4 + 2] + a1 * b[row * 4 + 1] + a0 * b[row * 4 + 0];
+            }
+        }
+    } else {
+        for (int row = 0; row < 3; ++row) {
+            double b0 = b[row * 4 + 0];
+            double b1 = b[row * 4 + 1];
+            double b2 = b[row * 4 + 2];
+            for (int col = 0; col < 3; ++col) {
+                out[row * 4 + col] =
+                    b0 * a[0 * 4 + col] + b1 * a[1 * 4 + col] + b2 * a[2 * 4 + col];
+            }
+        }
+    }
+}
+} // namespace lift_006C8200
