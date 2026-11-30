@@ -5941,3 +5941,58 @@ extern void* __thiscall fn_006BA570(void* self, void* sret, int32_t index, const
     return sret;
 }
 } // namespace lift_006BA570
+
+// [0x006B49C0] sub_006B49C0 (220 bytes)
+namespace lift_006B49C0 {
+// Known callee 0x006A5ECC: thunk_MFC80_ord_501 (CPaintDC::CPaintDC)
+extern void __thiscall ext_006A5ECC(void* self, void* pWnd);
+// Known callee 0x006A5EBA: thunk_MFC80_ord_709 (CPaintDC::~CPaintDC)
+extern void __thiscall ext_006A5EBA(void* self);
+// Known callee 0x006A6172: thunk_MFC80_ord_2264 (CDC::FillSolidRect)
+extern void __thiscall ext_006A6172(void* self, const RECT* lpRect, uint32_t clr);
+extern void* __thiscall ext_006AD1C0(void* self);
+extern uint32_t __thiscall ext_006A7D30(void* self);
+// Known callee 0x006ACFC0: sub_006ACFC0 (Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).)
+extern uint8_t __thiscall ext_006ACFC0(void* self);
+extern uint32_t __thiscall ext_006ACFA0(void* self);
+extern void* __thiscall ext_006B4440(void* self);
+// Known callee 0x006B48B0: CMemDC::CMemDC (Construct a memory device context for flicker-free drawing, or wrap a printing DC directly.)
+extern void* __thiscall ext_006B48B0(void* self, void* pDC);
+// Known callee 0x006AD890: Unknown::ForwardToChildOrSelf (Returns early for a null this; otherwise calls a1's vtable slot +0x38 with this->field_0x3C, then forwards (a1, *a2, a3, a4) to vtable slot +0x04 of this->field_0x30 (or of this itself when that child pointer is null).)
+extern void __thiscall ext_006AD890(void* self, void* a1, const RECT* a2, uint32_t a3, uint32_t a4);
+// Known callee 0x0041B860: BackBufferDC::~BackBufferDC (Destructor: blits saved background back to the DC, reselects the old GDI object, then destroys members and base.)
+extern void __thiscall ext_0041B860(void* self);
+// IAT slot: USER32!GetClientRect
+extern uint32_t mem_0092566C;
+
+// @name Unknown::onPaint
+// @class Unknown
+// @summary Handles WM_PAINT by wrapping CPaintDC in CMemDC, filling the client rect with the background color from field_0x54, forwarding the paint to field_0x54's child target, and tearing down the DCs.
+// @field Unknown +0x20 HWND m_hWnd
+// @field Unknown +0x54 void* field_0x54
+void __thiscall fn_006B49C0(void* self) {
+    alignas(4) uint8_t paintDC[0x54] = {};
+    ext_006A5ECC(paintDC, self);
+
+    alignas(4) uint8_t memDC[0x34] = {};
+    ext_006B48B0(memDC, paintDC);
+
+    RECT clientRect = {};
+    using GetClientRectFn = BOOL(__stdcall*)(HWND, RECT*);
+    auto getClientRect = reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C));
+    getClientRect(lift_field<HWND>(self, 0x20), &clientRect);
+
+    void* obj = lift_field<void*>(self, 0x54);
+    void* selObj = ext_006AD1C0(obj);
+    uint32_t bgColor = ext_006A7D30(selObj);
+    ext_006A6172(memDC, &clientRect, bgColor);
+
+    uint32_t arg4 = ext_006ACFC0(lift_field<void*>(self, 0x54));
+    uint32_t arg3 = ext_006ACFA0(lift_field<void*>(self, 0x54));
+    void* target = ext_006B4440(lift_field<void*>(self, 0x54));
+    ext_006AD890(target, memDC, &clientRect, arg3, arg4);
+
+    ext_0041B860(memDC);
+    ext_006A5EBA(paintDC);
+}
+} // namespace lift_006B49C0
