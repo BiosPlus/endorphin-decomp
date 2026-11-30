@@ -749,3 +749,49 @@ uint8_t fn_00870FE0(uint32_t* out) {
     return 1;
 }
 } // namespace lift_00870FE0
+
+// [0x008711F0] sub_008711F0 (171 bytes)
+namespace lift_008711F0 {
+// Known callee 0x0063E050: sub_0063E050 (Extracts a substring from a buffer range (minus trailing length) and assigns it to the destination std::string)
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+// Reads/advances one character from the text cursor (returns it in AL).
+extern uint8_t ext_00870E90(void* self);
+// Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
+extern void ext_00870EF0(void* self);
+
+static inline bool is_identifier_char(uint8_t c) {
+    // [a-z], [A-Z], [0-9], '_', '.', ':', '-'
+    if (c >= 'a' && c <= 'z') return true;
+    if (c >= 'A' && c <= 'Z') return true;
+    if (c >= '0' && c <= '9') return true;
+    return c == '_' || c == '.' || c == ':' || c == '-';
+}
+
+// @name TextCursor::ReadIdentifierToString_008711F0
+// @class TextCursor
+// @summary Reads a run of identifier characters (alnum, '_', '.', ':', '-') backward from the text cursor; if at least one matches, steps back one line and assigns the run (minus its trailing char) to dst; returns true, else steps back one line and returns false.
+// @field TextCursor +0x08 uint32_t field_0x08
+// @field TextCursor +0x10 uint32_t field_0x10
+// @field TextCursor +0x14 uint32_t field_0x14
+bool __thiscall fn_008711F0(void* self, void* dst) {
+    // Snapshot the cursor block (self, +0x08, +0x10, +0x14) taken at entry, as the asm does.
+    uint32_t block[4];
+    block[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    block[1] = lift_field<uint32_t>(self, 0x08);
+    block[2] = lift_field<uint32_t>(self, 0x10);
+    block[3] = lift_field<uint32_t>(self, 0x14);
+
+    uint8_t c = ext_00870E90(self);
+    if (!is_identifier_char(c)) {
+        ext_00870EF0(self);
+        return false;
+    }
+    do {
+        c = ext_00870E90(self);
+    } while (is_identifier_char(c));
+
+    ext_00870EF0(self);
+    ext_0063E050(block, dst, 0);
+    return true;
+}
+} // namespace lift_008711F0
