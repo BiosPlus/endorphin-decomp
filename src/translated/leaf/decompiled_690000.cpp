@@ -4008,3 +4008,98 @@ void* fn_00692F50(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_00692F50
+
+// [0x0069C220]
+namespace lift_0069C220 {
+// @name sub_0069C220
+// @summary Initializes object fields from 15 stack arguments and zeroes internal array/vector members
+// @field Obj +0x00 uint32_t field_0x00
+// @field Obj +0x04 uint32_t field_0x04
+// @field Obj +0x08 uint32_t field_0x08
+// @field Obj +0x0c uint32_t field_0x0c
+// @field Obj +0x10 uint32_t field_0x10
+// @field Obj +0x14 uint32_t field_0x14
+// @field Obj +0x18 uint32_t field_0x18
+// @field Obj +0x1c uint32_t field_0x1c
+// @field Obj +0x24 uint32_t field_0x24
+// @field Obj +0x28 uint32_t field_0x28
+// @field Obj +0x2c uint32_t field_0x2c
+// @field Obj +0x34 uint32_t field_0x34
+// @field Obj +0x38 uint32_t field_0x38
+// @field Obj +0x3c uint32_t field_0x3c
+// @field Obj +0x44 uint32_t field_0x44
+// @field Obj +0x48 uint32_t field_0x48
+// @field Obj +0x4c uint32_t field_0x4c
+// @field Obj +0x54 uint32_t field_0x54
+// @field Obj +0x58 uint32_t field_0x58
+// @field Obj +0x5c uint32_t field_0x5c
+// @field Obj +0x64 uint32_t field_0x64
+// @field Obj +0x68 uint32_t field_0x68
+// @field Obj +0x6c uint32_t field_0x6c
+// @field Obj +0x74 uint32_t field_0x74
+// @field Obj +0x78 uint32_t field_0x78
+// @field Obj +0x7c uint32_t field_0x7c
+// @field Obj +0x80 uint32_t field_0x80
+// @field Obj +0x84 uint32_t field_0x84
+// @field Obj +0x88 uint32_t field_0x88
+// @field Obj +0x8c uint32_t field_0x8c
+// @field Obj +0x90 uint8_t field_0x90
+// @field Obj +0x91 uint8_t field_0x91
+// @field Obj +0x92 uint8_t field_0x92
+// @field Obj +0x93 uint8_t field_0x93
+// @field Obj +0x94 uint32_t field_0x94
+// @field Obj +0x98 uint32_t field_0x98
+// @field Obj +0x9c uint32_t field_0x9c
+// @field Obj +0xa0 uint32_t field_0xa0
+// @field Obj +0xa4 uint32_t field_0xa4
+void* __thiscall sub_0069C220(
+    void* self,
+    uint32_t arg0,
+    uint32_t arg1,
+    uint32_t arg2,
+    uint32_t arg3,
+    uint32_t arg4,
+    uint32_t arg5,
+    uint32_t arg6,
+    uint32_t arg7,
+    uint32_t arg8,
+    uint32_t arg9,
+    uint32_t arg10,
+    uint32_t arg11,
+    uint32_t arg12,
+    uint32_t arg13,
+    uint32_t arg14) {
+    lift_field<uint32_t>(self, 0x00) = arg0;
+    lift_field<uint32_t>(self, 0x04) = arg7;
+    lift_field<uint32_t>(self, 0x08) = arg8;
+    lift_field<uint32_t>(self, 0x0c) = arg9;
+    lift_field<uint32_t>(self, 0x10) = arg10;
+    lift_field<uint32_t>(self, 0x14) = arg11;
+    lift_field<uint32_t>(self, 0x18) = arg12;
+    lift_field<uint32_t>(self, 0x1c) = arg13;
+
+    for (uint32_t off = 0x20; off <= 0x70; off += 0x10) {
+        lift_field<uint32_t>(self, off + 0x04) = 0;
+        lift_field<uint32_t>(self, off + 0x08) = 0;
+        lift_field<uint32_t>(self, off + 0x0c) = 0;
+    }
+
+    lift_field<uint32_t>(self, 0x80) = arg1;
+    lift_field<uint32_t>(self, 0x84) = arg14;
+    lift_field<uint32_t>(self, 0x88) = arg2;
+    lift_field<uint32_t>(self, 0x8c) = arg5;
+
+    lift_field<uint8_t>(self, 0x90) = static_cast<uint8_t>(arg3);
+    lift_field<uint8_t>(self, 0x91) = static_cast<uint8_t>(arg4);
+    lift_field<uint8_t>(self, 0x92) = static_cast<uint8_t>(arg6);
+    lift_field<uint8_t>(self, 0x93) = 0;
+
+    lift_field<uint32_t>(self, 0x94) = 0xffffffffu;
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9c) = 0;
+    lift_field<uint32_t>(self, 0xa0) = 0;
+    lift_field<uint32_t>(self, 0xa4) = 0;
+
+    return self;
+}
+} // namespace lift_0069C220
