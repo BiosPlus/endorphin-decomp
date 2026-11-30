@@ -6012,3 +6012,97 @@ void* fn_0068E350(void* src) {
 
 }  // namespace lift_0068E350
 } // namespace lift_0068E350
+
+// [0x00689E20]
+namespace lift_00689E20 {
+void* __thiscall ext_00689570(void* self);
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::ctor_00689E20
+// @class Unknown
+// @summary Constructor (two stack args) storing vtable 0x0098D8F4 and args at +0x4/+0x8, default-constructing std::string subobjects at +0x10/+0x2C/+0x54/+0x78/+0x94/+0xBC/+0xD8, calling ext_00689570 on +0xF8, and zeroing scalar fields and flag bytes.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x2C uint8_t field_0x2C
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xB1 uint8_t field_0xB1
+// @field Unknown +0xB2 uint8_t field_0xB2
+// @field Unknown +0xB3 uint8_t field_0xB3
+// @field Unknown +0xB4 uint8_t field_0xB4
+// @field Unknown +0xB5 uint8_t field_0xB5
+// @field Unknown +0xB6 uint8_t field_0xB6
+// @field Unknown +0xB7 uint8_t field_0xB7
+// @field Unknown +0xB8 uint8_t field_0xB8
+// @field Unknown +0xB9 uint8_t field_0xB9
+// @field Unknown +0xBA uint8_t field_0xBA
+// @field Unknown +0xBB uint8_t field_0xBB
+// @field Unknown +0xBC uint8_t field_0xBC
+// @field Unknown +0xD8 uint8_t field_0xD8
+// @field Unknown +0xF8 uint8_t field_0xF8
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C uint32_t field_0x13C
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint8_t field_0x154
+void* __thiscall fn_00689E20(void* self, uint32_t arg1, uint32_t arg2) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0098D8F4u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = arg1;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = arg2;
+
+    using StringDefaultCtor = void(__thiscall*)(void*);
+    auto ctor = reinterpret_cast<StringDefaultCtor>(static_cast<uintptr_t>(mem_00924FE8));
+    ctor(base + 0x10);
+    ctor(base + 0x2C);
+    ctor(base + 0x54);
+    ctor(base + 0x78);
+    ctor(base + 0x94);
+    ctor(base + 0xBC);
+    ctor(base + 0xD8);
+
+    ext_00689570(base + 0xF8);
+
+    *reinterpret_cast<uint32_t*>(base + 0x134) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x138) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x13C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x144) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x148) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x14C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x70) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x48) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x74) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+
+    *reinterpret_cast<uint8_t*>(base + 0x50) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB0) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB2) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB3) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB4) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB5) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB6) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB7) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB8) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB9) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xBA) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x154) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xB1) = 1;
+    *reinterpret_cast<uint8_t*>(base + 0xBB) = 1;
+
+    return self;
+}
+} // namespace lift_00689E20
