@@ -4802,3 +4802,22 @@ void fn_007CB470(void* self, const void* xform) {
     }
 }
 } // namespace lift_007CB470
+
+// [0x007C61F0]
+namespace lift_007C61F0 {
+// @name sub_007C61F0
+// @summary Copies a 4x4 matrix into offset +0x110 and converts its rotation part to a quaternion at offset +0xD0.
+// @field Unknown +0xD0 float[4] field_0xD0
+// @field Unknown +0x110 float[16] field_0x110
+
+
+extern void __cdecl ext_007D5170(float* out, const float* mat);
+
+void __cdecl fn_007C61F0(void* self, const float* mat) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* dstMat = reinterpret_cast<float*>(base + 0x110);
+    std::memcpy(dstMat, mat, 16 * sizeof(float));
+    auto* outQuat = reinterpret_cast<float*>(base + 0xD0);
+    ext_007D5170(outQuat, dstMat);
+}
+} // namespace lift_007C61F0
