@@ -2,8 +2,10 @@
 #include "lift_compat.h"
 #include <new>
 #include <string>
+#include <cmath>
+#include <cstdint>
 
-// [0x00401C30] AVIIO::vfunc_6 (35 bytes)
+#include <cstdint>
 namespace lift_00401C30 {
 extern const char* mem_00A9EE78;
 
@@ -95,3 +97,50 @@ void fn_00402300(void* self, int32_t arg1) {
     ext_00403420(p470b, edi);
 }
 } // namespace lift_00402300
+
+// [0x00558080]
+namespace lift_00558080 {
+void fn_006A6E92(void);
+int32_t __cdecl fn_006A6DE0(double val);
+bool __cdecl fn_0056B670(double a, double b, double eps);
+void __thiscall fn_0047B170(void* self, const float* value);
+
+#define ext_006A6E92 fn_006A6E92
+#define ext_006A6DE0 fn_006A6DE0
+#define ext_0056B670 fn_0056B670
+#define ext_0047B170 fn_0047B170
+
+extern double mem_00993828;
+extern uint32_t mem_0092520C;
+extern double mem_009575A8;
+
+// @name AVIIO::vfunc_33
+// @class AVIIO
+// @summary Computes near-integer divisors of count up to floor(count*0.5 + 0.5) and appends them to a FloatVector, returning -1.
+int32_t __thiscall fn_00558080(void* self, int32_t count, void* out_vector) {
+    (void)self;
+    (void)&ext_006A6E92;
+    (void)&ext_006A6DE0;
+    (void)&mem_0092520C;
+
+    float float_count = static_cast<float>(count);
+    float half_round = static_cast<float>(static_cast<double>(float_count) * mem_00993828 + mem_00993828);
+    int32_t limit = static_cast<int32_t>(std::floor(static_cast<double>(half_round)));
+
+    for (int32_t i = 1; i <= limit; ++i) {
+        float ratio = static_cast<float>(static_cast<double>(float_count) / static_cast<double>(i));
+        float ceil_ratio = static_cast<float>(std::ceil(static_cast<double>(ratio)));
+        if (ext_0056B670(static_cast<double>(ratio), static_cast<double>(ceil_ratio), mem_009575A8)) {
+            float val = static_cast<float>(std::ceil(static_cast<double>(ratio)));
+            ext_0047B170(out_vector, &val);
+        } else {
+            float floor_ratio = static_cast<float>(std::floor(static_cast<double>(ratio)));
+            if (ext_0056B670(static_cast<double>(ratio), static_cast<double>(floor_ratio), mem_009575A8)) {
+                ext_0047B170(out_vector, &floor_ratio);
+            }
+        }
+    }
+
+    return -1;
+}
+} // namespace lift_00558080
