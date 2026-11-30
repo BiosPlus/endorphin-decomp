@@ -7460,3 +7460,57 @@ void fn_005A7B30(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A7B30
+
+// [0x005A4150]
+namespace lift_005A4150 {
+// @name lookupNamedObject_005A4150
+// @class Unknown
+// @summary Looks up a string key in the object's tree map at +0x55C and returns the pointer at +0x3C, or logs to std::cout and throws an exception.
+// @field Unknown +0x55C TreeMap field_0x55C
+
+struct StringParam28 {
+    uint32_t words[7];
+};
+
+extern void* __thiscall ext_005DF5C0(void* self, StringParam28 key);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __cdecl ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern void* mem_00924FE0;
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E94;
+extern void* mem_00924E98;
+extern void* mem_00A9EE64;
+extern void* mem_00924FE4;
+
+using StringCopyCtor = void* (__thiscall*)(void* self, const void* other);
+using StringCstrCtor = void* (__thiscall*)(void* self, const char* s);
+using OstreamInsertStringFn = void* (__cdecl*)(void* os, const void* str);
+using OstreamManipFn = void* (__thiscall*)(void* os, void* manip);
+
+void* __thiscall fn_005A4150(void* self, const void* key) {
+    StringParam28 keyParam{};
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(&keyParam, key);
+
+    void* found = ext_005DF5C0(static_cast<uint8_t*>(self) + 0x55C, keyParam);
+    if (found != nullptr) {
+        return *reinterpret_cast<void**>(static_cast<uint8_t*>(found) + 0x3C);
+    }
+
+    void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x0095E78C));
+    os = reinterpret_cast<OstreamInsertStringFn>(mem_00924E94)(os, key);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0095E7A4));
+    reinterpret_cast<OstreamManipFn>(mem_00924E98)(os, mem_00924E90);
+
+    uint8_t msgBuf[0x1C]{};
+    reinterpret_cast<StringCstrCtor>(mem_00924FE4)(msgBuf, static_cast<const char*>(mem_00A9EE64));
+
+    uint8_t excBuf[0x60]{};
+    ext_0041FF30(excBuf, msgBuf, key);
+    ext_006A6DD2(excBuf, reinterpret_cast<void*>(0x009D3748));
+
+    return nullptr;
+}
+} // namespace lift_005A4150

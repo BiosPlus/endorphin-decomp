@@ -4726,6 +4726,7 @@ struct Unknown_Fields {
     // +0x550 uint32_t                 field_0x550  (evidence: 0x005A3C10) // CONFLICT: multiple definitions at +0x550
     // +0x554 uint32_t                 listB_ptr  (evidence: 0x005A3C10)
     // +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)  (evidence: 0x005A4FE0, 0x005A5110) // CONFLICT: multiple definitions at +0x55C
+    // +0x55C TreeMap                  field_0x55C  (evidence: 0x005A4150) // CONFLICT: multiple definitions at +0x55C
     // +0x55C void*                    field_0x55C  (evidence: 0x005A3F20) // CONFLICT: multiple definitions at +0x55C
     // +0x55C uint32_t                 field_0x55c  (evidence: 0x005A3C10) // CONFLICT: multiple definitions at +0x55C
     // +0x55C void*                    field_0x55c  (evidence: 0x005A3FE0) // CONFLICT: multiple definitions at +0x55C
