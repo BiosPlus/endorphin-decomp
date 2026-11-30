@@ -5144,3 +5144,31 @@ extern uint32_t fn_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out) {
     return r != 0 ? 1u : 0u;
 }
 } // namespace lift_007B10D0
+
+// [0x007B0E55] sub_007B0E55 (123 bytes)
+namespace lift_007B0E55 {
+// Known callee 0x007AEFF0: ByteSwap32InPlace (Reverses the four bytes at the given pointer in place (32-bit endian byte swap).)
+extern void ext_007AEFF0(void* ptr);
+// Known callee 0x0079B010: CopyMemoryForward (Forward copy of n bytes from src to dst (cdecl, 3 stack args, ret 0): copies n/4 dwords, then the n%4 trailing bytes (rep movsd + rep movsb).)
+extern void ext_0079B010(void* dst, const void* src, uint32_t count);
+// Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
+extern uint32_t ext_007B06F0(void* ctx, void* desc, void* dst);
+
+// @name TIFFWriteEntryValueInlineOrDelegate
+// @class TIFFContext (optional)
+// @summary Copies a directory entry's inline value (count <= 4) to dst, byte-swapping it when ctx flag 0x80 is set; otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on the inline path.
+// @field TIFFContext +0x0c uint8_t flags
+// @field TIFFEntryDesc +0x04 uint32_t count
+// @field TIFFEntryDesc +0x08 uint32_t inlineValue
+uint32_t fn_007B0E55(void* ctx, void* desc, void* dst) {
+    if (lift_field<uint32_t>(desc, 0x04) <= 4) {
+        uint32_t value = lift_field<uint32_t>(desc, 0x08);
+        if (lift_field<uint8_t>(ctx, 0x0c) & 0x80) {
+            ext_007AEFF0(&value);
+        }
+        ext_0079B010(dst, &value, lift_field<uint32_t>(desc, 0x04));
+        return 1;
+    }
+    return ext_007B06F0(ctx, desc, dst);
+}
+} // namespace lift_007B0E55
