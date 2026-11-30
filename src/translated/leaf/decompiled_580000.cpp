@@ -6376,3 +6376,81 @@ void __thiscall sub_00581D90(void* self) {
     erase_all(0xe4, reinterpret_cast<EraseRangeFn>(ext_00581780));
 }
 } // namespace lift_00581D90
+
+// [0x00582010] sub_00582010 (225 bytes)
+namespace lift_00582010 {
+extern void* ext_00696D90(void* self);
+extern void ext_00581D90(void* self);
+extern uintptr_t mem_00924FE8;
+
+// @name Unknown::ctor
+// @class Unknown
+// @summary Constructor: default-constructs three std::strings, initializes floats/vectors/subobject at +0x6C, calls reset, and returns self.
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 std::string field_0x20
+// @field Unknown +0x3C float field_0x3C
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x6C uint8_t field_0x6C
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0xA0 uint32_t field_0xA0
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 uint32_t field_0xC0
+// @field Unknown +0xC4 std::string field_0xC4
+// @field Unknown +0xE8 uint32_t field_0xE8
+// @field Unknown +0xEC uint32_t field_0xEC
+// @field Unknown +0xF0 uint32_t field_0xF0
+void* fn_00582010(void* self) {
+    using StrDefaultCtor = void (*)(void*);
+    auto str_default_ctor = reinterpret_cast<StrDefaultCtor>(mem_00924FE8);
+
+    str_default_ctor(&lift_field<uint8_t>(self, 0x04));
+    str_default_ctor(&lift_field<uint8_t>(self, 0x20));
+
+    lift_field<float>(self, 0x3C) = 1.0f;
+    lift_field<float>(self, 0x40) = 1.0f;
+    lift_field<float>(self, 0x44) = 1.0f;
+
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = 0;
+    lift_field<uint32_t>(self, 0x50) = 0;
+
+    ext_00696D90(&lift_field<uint8_t>(self, 0x6C));
+
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint32_t>(self, 0x8C) = 0;
+    lift_field<uint32_t>(self, 0x90) = 0;
+
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+    lift_field<uint32_t>(self, 0xA0) = 0;
+
+    lift_field<uint32_t>(self, 0xA8) = 0;
+    lift_field<uint32_t>(self, 0xAC) = 0;
+    lift_field<uint32_t>(self, 0xB0) = 0;
+
+    lift_field<uint32_t>(self, 0xB8) = 0;
+    lift_field<uint32_t>(self, 0xBC) = 0;
+    lift_field<uint32_t>(self, 0xC0) = 0;
+
+    str_default_ctor(&lift_field<uint8_t>(self, 0xC4));
+
+    lift_field<uint32_t>(self, 0xE8) = 0;
+    lift_field<uint32_t>(self, 0xEC) = 0;
+    lift_field<uint32_t>(self, 0xF0) = 0;
+
+    ext_00581D90(self);
+    return self;
+}
+} // namespace lift_00582010
