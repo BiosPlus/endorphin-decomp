@@ -7159,3 +7159,66 @@ void* __thiscall fn_006B0280(void* self, void* arg1, void* arg2, uint8_t arg3, u
     return self;
 }
 } // namespace lift_006B0280
+
+// [0x006BAC80]
+namespace lift_006BAC80 {
+// @name Unknown::setSubobjectNameFromType_006BAC80
+// @class Unknown
+// @summary Maps vfunc(+0x8) result to a prefix string, builds a path/name with arg1, and forwards it to subobject at +0x4.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x04 uint8_t field_0x4
+
+
+extern const char mem_00AA8704[];
+extern const char mem_00AA86F8[];
+extern const char mem_00AA86EC[];
+extern const char mem_00AA86E4[];
+extern const char mem_00AA86D8[];
+extern const char mem_00AA86C8[];
+extern const char mem_00B5D2C0[];
+extern const char mem_00AA86C0[];
+extern const char mem_00AA86AC[];
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern void* __thiscall ext_006E6350(void* self, uint32_t arg1);
+extern void ext_006B9D70(void);
+
+void __thiscall fn_006BAC80(void* self, const char* arg1) {
+    uint8_t tmp1[0x4C];
+    uint8_t tmp2[0x4C];
+
+    ext_006B9D10(tmp1);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    using VFunc8 = uint32_t(__thiscall*)(void*);
+    uint32_t kind = reinterpret_cast<VFunc8>(vtable[2])(self);
+
+    const char* prefix = nullptr;
+    switch (kind - 1) {
+        case 0: prefix = mem_00AA8704; break;
+        case 1: prefix = mem_00AA86F8; break;
+        case 2: prefix = mem_00AA86EC; break;
+        case 3: prefix = mem_00AA86E4; break;
+        case 4: prefix = mem_00AA86D8; break;
+        case 5: prefix = mem_00AA86C8; break;
+        case 6: prefix = mem_00B5D2C0; break;
+        case 7: prefix = mem_00AA86C0; break;
+        case 8: prefix = mem_00AA86AC; break;
+        default: break;
+    }
+    if (prefix != nullptr) {
+        ext_006B9EC0(tmp1, prefix);
+    }
+
+    const char* prefix_str = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tmp1))));
+    void* built = ext_006D57D0(tmp2, prefix_str, arg1);
+    uint32_t built_str = static_cast<uint32_t>(ext_006E7460(built));
+    ext_006E6350(static_cast<uint8_t*>(self) + 0x4, built_str);
+
+    ext_006B9D70();
+    ext_006B9D70();
+}
+} // namespace lift_006BAC80
