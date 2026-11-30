@@ -8904,3 +8904,43 @@ void* __thiscall fn_0055F6B0(void* self, uint32_t arg0) {
     return self;
 }
 } // namespace lift_0055F6B0
+
+// [0x005556D0]
+namespace lift_005556D0 {
+// @name vectorToExtendedChannelIndex
+// @summary Builds an axis-letter string ('X'/'Y'/'Z') from a vector of 8-byte entries and maps it to an extended channel index.
+// @field AxisVector +0x04 const uint8_t* begin
+// @field AxisVector +0x08 const uint8_t* end
+
+extern uint32_t __cdecl ext_00696260(const void* str, uint32_t* out_size);
+extern uint32_t mem_00924EC0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+uint32_t __stdcall sub_005556D0(const void* vec) {
+    (void)mem_00924EC0;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+
+    std::string str;
+    const uint8_t* it = lift_field<const uint8_t*>(vec, 0x04);
+    const uint8_t* end = lift_field<const uint8_t*>(vec, 0x08);
+
+    while (it != end) {
+        uint32_t axis = *reinterpret_cast<const uint32_t*>(it);
+        if (axis == 0) {
+            str += 'X';
+        } else if (axis == 1) {
+            str += 'Y';
+        } else if (axis == 2) {
+            str += 'Z';
+        }
+        it += 0x08;
+    }
+
+    uint32_t out_size = 0;
+    return ext_00696260(&str, &out_size);
+}
+} // namespace lift_005556D0
