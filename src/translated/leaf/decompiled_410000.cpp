@@ -5549,3 +5549,79 @@ extern void* __fastcall fn_00416CA0(void* self, int edx_unused) {
     return self;
 }
 } // namespace lift_00416CA0
+
+// [0x0041B070] sub_0041B070 (204 bytes)
+namespace lift_0041B070 {
+// Known callee 0x0043D780: AllocAndInitRecord (Allocates a 0x18-byte record, zeroes its three dword slots at +0x00/+0x04/+0x08, sets the flag bytes at +0x14=1 and +0x15=0, and returns the record.)
+extern void* ext_0043D780();
+
+// @name InitThreeSentinelRecords
+// @class InitThreeSentinelRecords
+// @summary Initializes three sentinel record heads (each self-linked, flag byte set) at +0x04/+0x10/+0x1C with zeroed companion dwords, and zeroes a block of trailing dword fields.
+// @field InitThreeSentinelRecords +0x04 void* field_0x04
+// @field InitThreeSentinelRecords +0x08 uint32_t field_0x08
+// @field InitThreeSentinelRecords +0x10 void* field_0x10
+// @field InitThreeSentinelRecords +0x14 uint32_t field_0x14
+// @field InitThreeSentinelRecords +0x1C void* field_0x1C
+// @field InitThreeSentinelRecords +0x20 uint32_t field_0x20
+// @field InitThreeSentinelRecords +0x28 uint32_t field_0x28
+// @field InitThreeSentinelRecords +0x2C uint32_t field_0x2C
+// @field InitThreeSentinelRecords +0x30 uint32_t field_0x30
+// @field InitThreeSentinelRecords +0x38 uint32_t field_0x38
+// @field InitThreeSentinelRecords +0x3C uint32_t field_0x3C
+// @field InitThreeSentinelRecords +0x40 uint32_t field_0x40
+// @field InitThreeSentinelRecords +0x48 uint32_t field_0x48
+// @field InitThreeSentinelRecords +0x4C uint32_t field_0x4C
+// @field InitThreeSentinelRecords +0x50 uint32_t field_0x50
+// @field InitThreeSentinelRecords +0x58 uint32_t field_0x58
+// @field InitThreeSentinelRecords +0x5C uint32_t field_0x5C
+// @field InitThreeSentinelRecords +0x60 uint32_t field_0x60
+void* __thiscall fn_0041B070(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Slot 0 at +0x04 / +0x08
+    void* head0 = ext_0043D780();
+    *reinterpret_cast<void**>(base + 0x04) = head0;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(head0) + 0x15) = 1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head0) + 0x04) = head0;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head0) + 0x00) = head0;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head0) + 0x08) = head0;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0;
+
+    // Slot 1 at +0x10 / +0x14
+    uint8_t* second = base + 0x0C;
+    void* head1 = ext_0043D780();
+    *reinterpret_cast<void**>(second + 0x04) = head1;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(head1) + 0x15) = 1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head1) + 0x04) = head1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head1) + 0x00) = head1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head1) + 0x08) = head1;
+    *reinterpret_cast<uint32_t*>(second + 0x08) = 0;
+
+    // Slot 2 at +0x1C / +0x20
+    uint8_t* third = base + 0x18;
+    void* head2 = ext_0043D780();
+    *reinterpret_cast<void**>(third + 0x04) = head2;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(head2) + 0x15) = 1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head2) + 0x04) = head2;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head2) + 0x00) = head2;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head2) + 0x08) = head2;
+    *reinterpret_cast<uint32_t*>(third + 0x08) = 0;
+
+    // Trailing zeroed dword fields
+    *reinterpret_cast<uint32_t*>(base + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x30) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x38) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x3C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x40) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x48) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x4C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x50) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x58) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x5C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x60) = 0;
+
+    return self;
+}
+} // namespace lift_0041B070
