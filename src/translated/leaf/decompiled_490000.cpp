@@ -7852,3 +7852,49 @@ extern void __thiscall fn_004996E0(void* self) {
     }
 }
 } // namespace lift_004996E0
+
+// [0x004936C0]
+namespace lift_004936C0 {
+// @name Unknown::resetStateAndUpdateDisplay
+// @class Unknown
+// @summary Clears fields at +0x00, +0x08, +0x0C, and +0x10, updates payload states, and updates the status display.
+// @field Unknown +0x00 uint32_t field_0x0
+// @field Unknown +0x08 uint32_t field_0x8
+// @field Unknown +0x0c uint32_t field_0xc
+// @field Unknown +0x10 uint32_t field_0x10
+
+
+extern void __thiscall ext_00493370(void* self);
+extern void __thiscall ext_00492610(void* self);
+
+void __thiscall fn_004936C0(uint8_t* self) {
+    lift_field<uint32_t>(self, 0x00) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    ext_00493370(self);
+    ext_00492610(self);
+}
+} // namespace lift_004936C0
+
+// [0x00493940]
+namespace lift_00493940 {
+// MSVCP80!std::string::operator=(const std::string&)
+extern void* mem_00924FDC;
+// updateStatusDisplay_00492610
+extern void ext_00492610(void* self);
+// Container::clear
+extern void ext_00493770(void* self);
+
+// @name Container::setStringAndClear_00493940
+// @class Container
+// @summary Assigns a std::string at +0x14, updates status display, and clears the container.
+// @field Container +0x14 uint8_t field_0x14 (std::string, address only)
+void fn_00493940(void* self, const void* str) {
+    using AssignStringFn = void* (__thiscall*)(void*, const void*);
+    auto assignString = reinterpret_cast<AssignStringFn>(mem_00924FDC);
+    assignString(static_cast<uint8_t*>(self) + 0x14, str);
+    ext_00492610(self);
+    ext_00493770(self);
+}
+} // namespace lift_00493940
