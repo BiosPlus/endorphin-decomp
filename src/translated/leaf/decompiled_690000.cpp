@@ -5285,3 +5285,19 @@ void __thiscall sub_00698E60(void* self, const void* str) {
     ext_006A3340(src, dst, &len);
 }
 } // namespace lift_00698E60
+
+// [0x00699000]
+namespace lift_00699000 {
+// @name VectorU8::pushBackVec3
+// @class VectorU8
+// @summary Appends a 3-component float vector (x, y, z) to a std::vector<uint8_t> buffer.
+
+
+extern void ext_00698F30(void* self, float value);
+
+void fn_00699000(void* self, const float* vec) {
+    ext_00698F30(self, vec[0]);
+    ext_00698F30(self, vec[1]);
+    ext_00698F30(self, vec[2]);
+}
+} // namespace lift_00699000
