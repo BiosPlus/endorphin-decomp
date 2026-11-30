@@ -4248,3 +4248,52 @@ bool __thiscall fn_007894D0(void* self, DWORD arg1, DWORD arg2) {
     return ok;
 }
 } // namespace lift_007894D0
+
+// [0x007855E0] sub_007855E0 (189 bytes)
+namespace lift_007855E0 {
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t __fastcall ext_006DEEC0(void* self);
+
+// @name Unknown::iterateAndDispatch_007855E0
+// @class Unknown
+// @summary Loops over obj->vt[0x14]() items, dispatches through obj->vt[0x18] and a callback table at arg, then optionally invokes self->vt[2] with a fetched pointer.
+// @field Unknown +0x0C void* field_0x0c
+uint8_t __thiscall fn_007855E0(void* self, void* obj, uint32_t arg) {
+    using CountFn    = int32_t (*)(void* self);
+    using ItemFn     = int32_t (*)(void* self, int32_t index, uint32_t value);
+    using CallbackFn = uint8_t (*)(void* self, int32_t result);
+    using DispatchFn = int32_t (*)(void* self, void* out, int32_t flag);
+
+    uint8_t flag = 1;
+
+    if (static_cast<uint8_t>(arg) != 0) {
+        void* const* objVt = lift_field<void* const*>(obj, 0);
+        int32_t i = 0;
+        while (i < reinterpret_cast<CountFn>(objVt[5])(obj)) {
+            int32_t result = reinterpret_cast<ItemFn>(objVt[6])(obj, i, arg);
+
+            void* const tbl = reinterpret_cast<void*>(static_cast<uintptr_t>(arg));
+            auto cb = reinterpret_cast<CallbackFn>(lift_field<void*>(tbl, 0xc));
+            uint8_t res = cb(self, result);
+            if (flag == 0) {
+                flag = res;
+            }
+            ++i;
+        }
+    }
+
+    void* p = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(ext_006DEEC0(obj)));
+    if (p == nullptr) {
+        return flag;
+    }
+
+    void* const* selfVt = lift_field<void* const*>(self, 0);
+    auto dispatch = reinterpret_cast<DispatchFn>(selfVt[2]);
+    int32_t r = dispatch(self, &p, 1);
+    if (flag != 0) {
+        return flag;
+    }
+    return static_cast<uint8_t>(r);
+}
+} // namespace lift_007855E0
