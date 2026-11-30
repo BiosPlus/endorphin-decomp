@@ -5943,3 +5943,83 @@ bool fn_00413750(void* self, uint32_t value, uint32_t count) {
     return true;
 }
 } // namespace lift_00413750
+
+// [0x004199B0] sub_004199B0 (222 bytes)
+namespace lift_004199B0 {
+// Known callee 0x006A62FE: thunk_MFC80_ord_1091 (IAT jump thunk forwarding to MFC80!ord_1091.)
+extern void* ext_006A62FE();
+
+// IAT slots (read through the slot address, see liftwork-win32-imports-use-iat-slots)
+extern void* mem_00925540;   // SHELL32!SHGetMalloc
+extern void* mem_00925544;   // SHELL32!SHBrowseForFolderA
+extern void* mem_00925548;   // SHELL32!SHGetPathFromIDListA
+extern void* mem_009242F8;   // MFC80!ord_784
+
+// @name BrowseForFolderToPath
+// @summary Shows the SHBrowseForFolder dialog (owner from the thunk object's +0x20 window handle, title from the stack argument); on success stores the chosen path into self via MFC80!ord_784. Returns non-zero if a folder was picked (or, on a failed SHGetMalloc, if the IMalloc pointer is non-null).
+BOOL fn_004199B0(void* self, LPCSTR title) {
+    // Layout of BROWSEINFOA as written by the original (32-bit field sizes preserved).
+    struct BrowseInfo {
+        DWORD hwndOwner;       // +0x00
+        DWORD pidlRoot;        // +0x04
+        DWORD pszDisplayName;  // +0x08
+        DWORD lpszTitle;       // +0x0C
+        DWORD ulFlags;         // +0x10
+        DWORD lpfn;            // +0x14
+        DWORD lParam;          // +0x18
+    };
+
+    using PFN_SHGetMalloc          = HRESULT(__stdcall*)(void**);
+    using PFN_SHBrowseForFolderA   = void*(__stdcall*)(BrowseInfo*);
+    using PFN_SHGetPathFromIDListA = BOOL(__stdcall*)(void*, char*);
+    using PFN_Ord784               = void(__thiscall*)(void*, char*);
+    using PFN_ThisBool             = BOOL(__thiscall*)(void*);
+    using PFN_StdcallFree          = void(__stdcall*)(void*, void*);
+    using PFN_StdcallRelease       = ULONG(__stdcall*)(void*);
+
+    void* pMalloc = nullptr;                       // [esp+0x08]
+    char  path[260];                               // [esp+0x2c] (MAX_PATH)
+    BrowseInfo bi{};                               // [esp+0x0c]
+
+    HRESULT hr = (*reinterpret_cast<PFN_SHGetMalloc*>(&mem_00925540))(&pMalloc);
+    if (hr != 0) {
+        return pMalloc != nullptr;
+    }
+
+    // Owner window: thunk returns an object; if its virtual slot 31 (+0x7C) reports true,
+    // take the window handle stored at object+0x20.
+    DWORD hwndOwner = 0;
+    void* wnd = ext_006A62FE();
+    if (wnd != nullptr) {
+        void** vt = *reinterpret_cast<void***>(wnd);
+        if (reinterpret_cast<PFN_ThisBool>(vt[31])(wnd)) {
+            hwndOwner = lift_field<DWORD>(wnd, 0x20);
+        }
+    }
+
+    bi.hwndOwner      = hwndOwner;
+    bi.pidlRoot       = 0;
+    bi.pszDisplayName = static_cast<DWORD>(reinterpret_cast<uintptr_t>(path));
+    bi.lpszTitle      = static_cast<DWORD>(reinterpret_cast<uintptr_t>(title));
+    bi.ulFlags        = 0x41;  // BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE
+    // Callback procedure at 0x00419990 (address only; not called directly here).
+    bi.lpfn           = static_cast<DWORD>(static_cast<uintptr_t>(0x00419990));
+    bi.lParam         = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+
+    void* pidl = (*reinterpret_cast<PFN_SHBrowseForFolderA*>(&mem_00925544))(&bi);
+    if (pidl != nullptr) {
+        auto** vt = *reinterpret_cast<void***>(pMalloc);
+        if ((*reinterpret_cast<PFN_SHGetPathFromIDListA*>(&mem_00925548))(pidl, path)) {
+            (*reinterpret_cast<PFN_Ord784*>(&mem_009242F8))(self, path);
+        }
+        // IMalloc::Free(pidl)  (vtable slot +0x14)
+        reinterpret_cast<PFN_StdcallFree>(vt[5])(pMalloc, pidl);
+    }
+
+    // IMalloc::Release()  (vtable slot +0x08)
+    void** vtRel = *reinterpret_cast<void***>(pMalloc);
+    reinterpret_cast<PFN_StdcallRelease>(vtRel[2])(pMalloc);
+
+    return pidl != nullptr;
+}
+} // namespace lift_004199B0
