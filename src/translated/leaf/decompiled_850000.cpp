@@ -3215,3 +3215,40 @@ uint32_t fn_0085B2E0(void* self) {
     return record;
 }
 } // namespace lift_0085B2E0
+
+// [0x0085BC30]
+namespace lift_0085BC30 {
+extern uint32_t ext_0085BC20(void* self);
+extern uint32_t ext_00859DD0(void* self);
+extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
+
+// @name Unknown::ReadSignedBigEndianInt64
+// @class Unknown
+// @summary Reads up to count big-endian bytes into a sign-extended 64-bit integer and returns bytes read.
+uint32_t fn_0085BC30(void* self, uint32_t count, int64_t* out_val) {
+    uint32_t start_pos = ext_0085BC20(self);
+    *out_val = 0;
+
+    if (count > 0) {
+        uint32_t first_byte = ext_00859DD0(self);
+        if (first_byte != 0xFF00) {
+            int64_t val = static_cast<int64_t>(static_cast<int32_t>(first_byte));
+            if ((val & 0x80) != 0) {
+                val |= ~0xFFLL;
+            }
+            *out_val = val;
+
+            for (uint32_t i = 1; i < count; ++i) {
+                uint32_t next_byte = ext_00859DD0(self);
+                if (next_byte == 0xFF00) {
+                    break;
+                }
+                uint64_t shifted = ext_0085BBC0(static_cast<uint64_t>(*out_val), 8);
+                *out_val = static_cast<int64_t>(shifted) | static_cast<int64_t>(static_cast<int32_t>(next_byte));
+            }
+        }
+    }
+
+    return ext_0085BC20(self) - start_pos;
+}
+} // namespace lift_0085BC30
