@@ -3502,3 +3502,51 @@ extern void* __fastcall fn_006CA140(void* self) {
     return self;
 }
 } // namespace lift_006CA140
+
+// [0x006CD6D0]
+namespace lift_006CD6D0 {
+// @name secantRootFind
+// @summary Secant method root-finder for a callback function over up to 15 iterations.
+extern const double mem_00993810; // 1e-06
+extern const uint32_t mem_0092A278; // 0x00000000
+
+float sub_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t),
+                   float x0, float x1,
+                   uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    float f0 = fn(x0, arg3, arg4, arg5);
+    float f1 = fn(x1, arg3, arg4, arg5);
+
+    float x_prev, f_prev, x_curr, f_curr;
+    if (std::fabs(f1) > std::fabs(f0)) {
+        x_prev = x0;
+        f_prev = f1;
+        x_curr = x1;
+        f_curr = f0;
+    } else {
+        x_prev = x1;
+        f_prev = f0;
+        x_curr = x0;
+        f_curr = f1;
+    }
+
+    for (int i = 1; i <= 15; ++i) {
+        float dx = x_curr - x_prev;
+        float step = (dx * f_curr) / (f_curr - f_prev);
+        f_prev = f_curr;
+        x_curr = x_prev;
+        float x_next = x_prev + step;
+        x_prev = x_next;
+        f_curr = fn(x_next, arg3, arg4, arg5);
+
+        double abs_f = std::fabs(static_cast<double>(f_curr));
+        if (abs_f < mem_00993810) {
+            break;
+        }
+        if (abs_f == static_cast<double>(mem_0092A278)) {
+            break;
+        }
+    }
+
+    return x_prev;
+}
+} // namespace lift_006CD6D0
