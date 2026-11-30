@@ -6621,3 +6621,52 @@ void* __thiscall fn_00576100(void* this_ptr, void* arg1, void* arg2) {
     return obj;
 }
 } // namespace lift_00576100
+
+// [0x00576400]
+namespace lift_00576400 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0058F200(void* self);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __stdcall ext_005749F0(void* obj, void* arg2);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint8_t mem_00B3D27C[];
+
+// @name CreateAndInitObject_00576400
+// @summary Allocates a 0x154-byte AnimatableTransform-derived object, registers it with arg1, looks up a property from arg2, and dispatches it via sub_005749F0.
+void* __thiscall fn_00576400(void* this_ptr, void* arg1, void* arg2) {
+    (void)this_ptr;
+    void* obj = ext_006A5C62(0x154);
+    if (obj != nullptr) {
+        ext_0058F200(obj);
+        lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+        lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+        lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+        lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+        lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+        lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+    } else {
+        obj = nullptr;
+    }
+
+    ext_00587920(arg1, obj, 1);
+
+    using c_str_fn = const char* (__thiscall*)(void*);
+    const char* name = reinterpret_cast<c_str_fn>(mem_00924FF0)(mem_00B3D27C);
+    void* item = ext_0063EFE0(arg2, name);
+
+    uint8_t str_buf[32]{};
+    using get_str_fn = void (__thiscall*)(void*, void*);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(item);
+    reinterpret_cast<get_str_fn>(vtable[2])(item, str_buf);
+
+    ext_005749F0(obj, str_buf);
+
+    using dtor_fn = void (__thiscall*)(void*);
+    reinterpret_cast<dtor_fn>(mem_00924FF4)(str_buf);
+
+    return obj;
+}
+} // namespace lift_00576400
