@@ -9301,3 +9301,117 @@ void fn_0062E120() {
     ext_0062FF30();
 }
 } // namespace lift_0062E120
+
+// [0x00623790]
+namespace lift_00623790 {
+// @name Unknown::deserialize_00623790
+// @class Unknown
+// @summary Deserializes a name string and child elements into a string-keyed map at +0x20.
+// @field Unknown +0x04 MsvcString field_0x04
+// @field Unknown +0x20 void* field_0x20
+
+
+struct CheckedVecIter {
+    void* container;
+    void* container2;
+    void** ptr;
+};
+
+struct MsvcStringStorage {
+    uint32_t data[7];
+};
+
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __thiscall ext_00427A60(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00622750(void* self);
+extern void* __thiscall ext_00622290(void* self);
+extern void* __thiscall ext_006233F0(void* self, MsvcStringStorage arg_str, void* out);
+
+extern void (__cdecl* mem_00925134)(void);
+extern void (__thiscall* mem_00924FE8)(void* str);
+extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall* mem_00924FF4)(void* str);
+extern bool (__cdecl* mem_00924FC0)(const void* str, const char* cstr);
+extern void* (__thiscall* mem_00924FE0)(void* dst, const void* src);
+
+extern const char* mem_00A9F838;
+extern const char* mem_00A9EE6C;
+extern const char* mem_00A9F27C;
+
+void __thiscall fn_00623790(void* self, void* arg0) {
+    void* name_node = ext_0063EFE0(arg0, mem_00A9F838);
+    ext_004275E0(static_cast<uint8_t*>(self) + 0x4, name_node);
+
+    uint8_t* vec = static_cast<uint8_t*>(arg0) + 0x24;
+    void** vec_begin = lift_field<void**>(vec, 0x4);
+    void** vec_end = lift_field<void**>(vec, 0x8);
+
+    if (vec_begin > vec_end) {
+        mem_00925134();
+    }
+    CheckedVecIter it{vec, vec, vec_begin};
+    ext_00427A60(&it);
+
+    vec_end = lift_field<void**>(vec, 0x8);
+    if (lift_field<void**>(vec, 0x4) > vec_end) {
+        mem_00925134();
+    }
+    CheckedVecIter end_it{vec, vec, vec_end};
+    ext_00427A60(&end_it);
+
+    while (true) {
+        if (!it.container2 || it.container2 != end_it.container2) {
+            mem_00925134();
+        }
+        if (it.ptr == end_it.ptr) {
+            break;
+        }
+        if (!it.container2 || it.ptr >= lift_field<void**>(it.container2, 0x8)) {
+            mem_00925134();
+        }
+
+        void* elem = *it.ptr;
+        MsvcStringStorage key;
+        mem_00924FE8(&key);
+
+        void* found = ext_0063EFE0(elem, mem_00A9F838);
+        MsvcStringStorage tmp_str;
+        auto vfunc2 = *reinterpret_cast<void* (__thiscall**)(void*, void*)>(
+            *reinterpret_cast<uint8_t**>(found) + 0x8);
+        void* tmp_ptr = vfunc2(found, &tmp_str);
+        mem_00924FDC(&key, tmp_ptr);
+        mem_00924FF4(&tmp_str);
+
+        void* obj = nullptr;
+        if (mem_00924FC0(static_cast<uint8_t*>(elem) + 0x4, mem_00A9EE6C)) {
+            void* mem = ext_006A5C62(0x10);
+            if (mem) {
+                obj = ext_00622750(mem);
+            }
+        } else if (mem_00924FC0(static_cast<uint8_t*>(elem) + 0x4, mem_00A9F27C)) {
+            void* mem = ext_006A5C62(0x2C);
+            if (mem) {
+                obj = ext_00622290(mem);
+            }
+        }
+
+        auto vfunc25 = *reinterpret_cast<void (__thiscall**)(void*, void*)>(
+            *reinterpret_cast<uint8_t**>(obj) + 0x64);
+        vfunc25(obj, elem);
+
+        MsvcStringStorage key_copy;
+        mem_00924FE0(&key_copy, &key);
+        ext_006233F0(static_cast<uint8_t*>(self) + 0x20, key_copy, obj);
+
+        mem_00924FF4(&key);
+
+        if (it.ptr >= lift_field<void**>(it.container2, 0x8)) {
+            mem_00925134();
+        }
+        ++it.ptr;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_00623790
