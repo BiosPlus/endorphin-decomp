@@ -10014,3 +10014,67 @@ void fn_0050D4B0(void* self, const void* src, int32_t arg2) {
     }
 }
 } // namespace lift_0050D4B0
+
+// [0x00501970] sub_00501970 (282 bytes)
+namespace lift_00501970 {
+// Known callee 0x00500340: lowerBoundByVirtualKey (Binary lower_bound over an array of object pointers; each element's virtual slot 9 yields a key compared against value via mem_00924EF4.)
+extern void** ext_00500340(void** first, void** last, const void* value);
+// Known callee 0x004FDD00: StaticInitOnce_004FDD00 (One-time initializer for a function-local static; returns the address of the static object at 0x00AEB24C.)
+extern void* ext_004FDD00();
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (Builds msg from two .rdata literals, constructs the exception-style object at self, sets its vtable to 0x0092C4C4. Returns self.)
+extern void* ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* info);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0.)
+extern void ext_0059A140(void* self, void* out, void* a2, void* a3, void* a4);
+extern int mem_0088A3A8;
+extern int mem_00925134;
+extern int mem_00924FC4;
+extern int mem_009D1278;
+
+// @name Unknown::insertUniqueKeyOrThrow_00501970
+// @class Unknown
+// @summary Lower-bounds the key of out within the [begin,end) array, throws if an equal key already exists, otherwise inserts via the range helper; returns out.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+void* fn_00501970(void* self, void* out, uint32_t unused_arg2) {
+    (void)unused_arg2;
+    // SEH scope table (mem_0088A3A8) and MSVCR80!_invalid_parameter_noinfo
+    // guards (mem_00925134) are CRT/debug scaffolding on unreachable paths; elided.
+    (void)&mem_0088A3A8;
+    (void)&mem_00925134;
+
+    // out->vtbl[9]() -> search key.
+    void* v = reinterpret_cast<void* (*)(void*)>(
+        (*reinterpret_cast<void***>(out))[9])(out);
+
+    void** begin = lift_field<void**>(self, 0x04);
+    void** end   = lift_field<void**>(self, 0x08);
+
+    void** it = ext_00500340(begin, end, v);
+
+    if (it != lift_field<void**>(self, 0x08)) {
+        void* obj = *it;
+        // obj->vtbl[9](v) -> key
+        void* key = reinterpret_cast<void* (*)(void*, const void*)>(
+            (*reinterpret_cast<void***>(obj))[9])(obj, v);
+
+        // operator==(const std::string&, const std::string&) via its IAT slot.
+        auto str_eq = *reinterpret_cast<bool (**)(const void*, const void*)>(&mem_00924FC4);
+
+        if (str_eq(key, v)) {
+            alignas(8) uint8_t exc[32] = {};
+            void* info_src = ext_004FDD00();
+            ext_004142E0(exc, info_src);
+            ext_006A6DD2(exc, &mem_009D1278);
+            // _CxxThrowException does not return.
+        }
+    }
+
+    // Stack-accurate argument order from the original call site: a zeroed local
+    // slot, then self, the lower_bound result, and the search key slot.
+    uint32_t zero = 0;
+    ext_0059A140(self, &zero, self, it, &v);
+    return out;
+}
+} // namespace lift_00501970
