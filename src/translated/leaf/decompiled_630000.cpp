@@ -4232,3 +4232,68 @@ extern void fn_0063F9C0(void* self)
     ext_0063F3B0(self);
 }
 } // namespace lift_0063F9C0
+
+// [0x0063DF00] sub_0063DF00 (206 bytes)
+namespace lift_0063DF00 {
+extern void ext_00630480();
+extern void ext_006946C0();
+extern int mem_00925134;
+extern int mem_0092F678;
+
+using Vec3GetterFn = const float* (*)(void* self);
+
+// @name Unknown::averageChildVec3
+// @class Unknown
+// @summary Zeroes the accumulator at this+0x38..+0x40, sums the float[3] vectors returned by virtual slot 14 of every child pointer in the [this+0x2C, this+0x30) array, then scales the sum by 1/count (count = element count, +2^32 if negative as unsigned).
+// @field Unknown +0x2C uint8_t* childrenFirst
+// @field Unknown +0x30 uint8_t* childrenLast
+// @field Unknown +0x38 float sumX
+// @field Unknown +0x3C float sumY
+// @field Unknown +0x40 float sumZ
+void fn_0063DF00(void* self) {
+    // Metadata-only references (no runtime effect): the original asm never calls
+    // ext_00630480/ext_006946C0, and mem_00925134 is only the CRT
+    // _invalid_parameter_noinfo IAT slot used by bounds-check boilerplate, which is dropped.
+    (void)&ext_00630480;
+    (void)&ext_006946C0;
+    (void)&mem_00925134;
+
+    lift_field<float>(self, 0x38) = 0.0f;
+    lift_field<float>(self, 0x3C) = 0.0f;
+    lift_field<float>(self, 0x40) = 0.0f;
+
+    // Accumulate child vectors. The end pointer is re-read every iteration,
+    // matching the original code, since a child call could modify it.
+    for (uint8_t* cur = lift_field<uint8_t*>(self, 0x2C);
+         cur != lift_field<uint8_t*>(self, 0x30);
+         cur += 4) {
+        void* child = *reinterpret_cast<void**>(cur);
+        void** vtbl = *reinterpret_cast<void***>(child);
+        auto getVec = reinterpret_cast<Vec3GetterFn>(vtbl[14]); // vtable +0x38
+        const float* v = getVec(child);
+
+        lift_field<float>(self, 0x38) = v[0] + lift_field<float>(self, 0x38);
+        lift_field<float>(self, 0x3C) = v[1] + lift_field<float>(self, 0x3C);
+        lift_field<float>(self, 0x40) = v[2] + lift_field<float>(self, 0x40);
+    }
+
+    // count = (last - first) / 4, signed; 0 if first is null.
+    uint8_t* first = lift_field<uint8_t*>(self, 0x2C);
+    int32_t count = 0;
+    if (first != nullptr) {
+        uintptr_t bytes = reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x30))
+                        - reinterpret_cast<uintptr_t>(first);
+        count = static_cast<int32_t>(static_cast<uint32_t>(bytes)) >> 2;
+    }
+
+    float n = static_cast<float>(count);
+    if (count < 0) {
+        n += std::bit_cast<float>(static_cast<uint32_t>(mem_0092F678)); // 4294967296.0f
+    }
+    float inv = 1.0f / n;
+
+    lift_field<float>(self, 0x38) = lift_field<float>(self, 0x38) * inv;
+    lift_field<float>(self, 0x3C) = lift_field<float>(self, 0x3C) * inv;
+    lift_field<float>(self, 0x40) = lift_field<float>(self, 0x40) * inv;
+}
+} // namespace lift_0063DF00
