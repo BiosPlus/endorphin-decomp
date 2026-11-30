@@ -611,3 +611,42 @@ void fn_007E9680(float* out, const float* in) {
     out[1] = static_cast<float>(ab - aj);
 }
 } // namespace lift_007E9680
+
+// [0x007E48D0]
+namespace lift_007E48D0 {
+// @name Matrix4x4::setRelativeRigid
+// @class Matrix4x4
+// @summary Sets this to a 3x3 block a*b^T and translation b*(a_t - b_t), row-major indexing (inferred from the asm; semantics unverified).
+// @field Matrix4x4 +0x00 float m00
+// @field Matrix4x4 +0x04 float m01
+// @field Matrix4x4 +0x08 float m02
+// @field Matrix4x4 +0x10 float m10
+// @field Matrix4x4 +0x14 float m11
+// @field Matrix4x4 +0x18 float m12
+// @field Matrix4x4 +0x20 float m20
+// @field Matrix4x4 +0x24 float m21
+// @field Matrix4x4 +0x28 float m22
+// @field Matrix4x4 +0x30 float m30
+// @field Matrix4x4 +0x34 float m31
+// @field Matrix4x4 +0x38 float m32
+void __attribute__((thiscall)) sub_007E48D0(float* self, const float* a, const float* b) {
+    // Rotation block: self[4r+c] = sum_k a[4r+k] * b[4c+k]
+    self[0]  = a[0] * b[0]  + a[1] * b[1]  + a[2] * b[2];
+    self[1]  = a[0] * b[4]  + a[1] * b[5]  + a[2] * b[6];
+    self[2]  = a[0] * b[8]  + a[1] * b[9]  + a[2] * b[10];
+    self[4]  = a[4] * b[0]  + a[5] * b[1]  + a[6] * b[2];
+    self[5]  = a[4] * b[4]  + a[5] * b[5]  + a[6] * b[6];
+    self[6]  = a[4] * b[8]  + a[5] * b[9]  + a[6] * b[10];
+    self[8]  = a[8] * b[0]  + a[9] * b[1]  + a[10] * b[2];
+    self[9]  = a[8] * b[4]  + a[9] * b[5]  + a[10] * b[6];
+    self[10] = a[8] * b[8]  + a[9] * b[9]  + a[10] * b[10];
+
+    // Translation: d = a_t - b_t; self_t[c] = sum_k b[4c+k] * d[k]
+    float t0 = a[12] - b[12];
+    float t1 = a[13] - b[13];
+    float t2 = a[14] - b[14];
+    self[12] = b[0] * t0 + b[1] * t1 + b[2] * t2;
+    self[13] = b[4] * t0 + b[5] * t1 + b[6] * t2;
+    self[14] = b[8] * t0 + b[9] * t1 + b[10] * t2;
+}
+} // namespace lift_007E48D0

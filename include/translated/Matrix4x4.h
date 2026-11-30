@@ -10,32 +10,32 @@ namespace lifted_layout {
 struct Matrix4x4_Fields {
     // +0x0   float                    field_0x00  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   float[16]                m  (evidence: 0x00582A70) // CONFLICT: multiple definitions at +0x0
-    // +0x0   float                    m00  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    m00  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x0
     // +0x4   float                    field_0x04  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x4
-    // +0x4   float                    m01  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    m01  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x4
     // +0x8   float                    field_0x08  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x8
-    // +0x8   float                    m02  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    m02  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    field_0x0C  (evidence: 0x004803F0)
     // +0x10  float                    field_0x10  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x10
-    // +0x10  float                    m10  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    m10  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    field_0x14  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x14
-    // +0x14  float                    m11  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x14
+    // +0x14  float                    m11  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    field_0x18  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x18
-    // +0x18  float                    m12  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  float                    m12  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    field_0x1C  (evidence: 0x004803F0)
     // +0x20  float                    field_0x20  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x20
-    // +0x20  float                    m20  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    m20  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x24
-    // +0x24  float                    m21  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x24
+    // +0x24  float                    m21  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x24
     // +0x28  float                    field_0x28  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x28
-    // +0x28  float                    m22  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x28
+    // +0x28  float                    m22  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x28
     // +0x2C  float                    field_0x2C  (evidence: 0x004803F0)
     // +0x30  float                    field_0x30  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x30
-    // +0x30  float                    m30  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x30
+    // +0x30  float                    m30  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x30
     // +0x34  float                    field_0x34  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x34
-    // +0x34  float                    m31  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x34
+    // +0x34  float                    m31  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x34
     // +0x38  float                    field_0x38  (evidence: 0x004803F0, 0x007CA7C0, 0x007CAF70) // CONFLICT: multiple definitions at +0x38
-    // +0x38  float                    m32  (evidence: 0x007E8F00) // CONFLICT: multiple definitions at +0x38
+    // +0x38  float                    m32  (evidence: 0x007E48D0, 0x007E8F00) // CONFLICT: multiple definitions at +0x38
     // +0x3C  float                    field_0x3C  (evidence: 0x004803F0)
 };
 } // namespace lifted_layout
