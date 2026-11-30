@@ -3913,3 +3913,66 @@ uint32_t fn_00798220(void* self, uint32_t idx, uint32_t dst, uint32_t n, uint32_
     return 0xFFFFFFFFu;
 }
 } // namespace lift_00798220
+
+// [0x0079B3B0] sub_0079B3B0 (272 bytes)
+namespace lift_0079B3B0 {
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0079B4C0: AllocPageTables (Computes page/entry counts and allocates and zeroes two pointer tables at +0xd0 and +0xd4.)
+extern uint32_t ext_0079B4C0(void* self);
+// Known callee 0x007AF2F0: Unknown::ComputeImageByteSizeFromHeightField (Computes image byte size using the height stored at +0x34 of the given object.)
+extern uint32_t ext_007AF2F0(const void* self);
+// Known callee 0x00798840: UnknownClass::computeRowByteSize (Returns the byte size of a row: (u16 +0x40 * u32 +0x24, times u16 +0x4e when word +0x72 == 1), rounded up to whole bytes.)
+extern uint32_t ext_00798840(void* self);
+
+// @name Unknown::validateAndInit_0079B3B0
+// @class Unknown
+// @summary Validates self against a mode argument and flag bits (reporting failures via the dispatch hook), otherwise lazily allocates page tables, derives two sizes, and sets flag 0x40.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0xd0 uint32_t field_0xd0
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x1d0 uint32_t field_0x1d0
+uint32_t fn_0079B3B0(void* self, uint32_t a2, uint32_t a3) {
+    if (lift_field<uint32_t>(self, 0x08) == 0) {
+        ext_0079B140(a3, 0x00AAFD98u, lift_field<uint32_t>(self, 0x00));
+        return 0;
+    }
+
+    uint32_t bit10 = (lift_field<uint32_t>(self, 0x0C) >> 10) & 1u;
+    if ((bit10 ^ a2) != 0) {
+        uint32_t msg = (a2 != 0) ? 0x00AAFD70u : 0x00AAFD44u;
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), msg, 0);
+        return 0;
+    }
+
+    if ((lift_field<uint32_t>(self, 0x18) & 0x2u) == 0) {
+        ext_0079B140(a3, 0x00AAFD14u, lift_field<uint32_t>(self, 0x00));
+        return 0;
+    }
+
+    if ((lift_field<uint32_t>(self, 0x18) & 0x100000u) == 0) {
+        ext_0079B140(a3, 0x00AAFCDCu, lift_field<uint32_t>(self, 0x00));
+        return 0;
+    }
+
+    if (lift_field<uint32_t>(self, 0xD0) == 0) {
+        uint32_t tables = ext_0079B4C0(self);
+        if (tables == 0) {
+            lift_field<uint32_t>(self, 0xCC) = tables;
+            // The original also pushes a 4th value here (0x00AAFCD4 or 0x00AAFCCC,
+            // chosen by flag bit 0x400 of +0x0c); the 3-parameter callee never reads it.
+            ext_0079B140(a3, 0x00AAFCB0u, lift_field<uint32_t>(self, 0x00));
+            return 0;
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x188) = ext_007AF2F0(self);
+    lift_field<uint32_t>(self, 0x1D0) = ext_00798840(self);
+    lift_field<uint32_t>(self, 0x0C) |= 0x40u;
+    return 1;
+}
+} // namespace lift_0079B3B0
