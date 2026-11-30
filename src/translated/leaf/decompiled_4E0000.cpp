@@ -4147,3 +4147,54 @@ void fn_004E84A0(void* self, void* container) {
     }
 }
 } // namespace lift_004E84A0
+
+// [0x004E1DC0]
+namespace lift_004E1DC0 {
+extern void* __cdecl ext_00493EE0(void* ecx);
+extern int32_t __cdecl ext_00594000(void);
+extern void (__cdecl* mem_00925134)(void);
+
+// @name Container::setFlagOnChildren
+// @class Container
+// @summary Stores a flag byte, forwards it via vtable slot 0x2c to each child in the list and to the primary object, then dispatches on global object+0x258.
+// @field Container +0x10 void* primary
+// @field Container +0x980 uint32_t vecProxy
+// @field Container +0x984 uint32_t** vecFirst
+// @field Container +0x988 uint32_t** vecLast
+// @field Container +0x990 uint8_t flag
+
+typedef void (__thiscall* SlotFn)(void* self, uint32_t mask, uint32_t flag);
+
+static inline void callSlot2c(void* obj, uint32_t mask, uint32_t flag) {
+    void** vt = *(void***)obj;
+    ((SlotFn)vt[0x2c / 4])(obj, mask, flag);
+}
+
+extern void* __fastcall sub_004E1DC0(char* self, void* /*edx*/, uint8_t arg) {
+    *(uint8_t*)(self + 0x990) = arg;
+    if (*(void**)(self + 0x10) != nullptr) {
+        char* vec = self + 0x980;
+        char** it = *(char***)(self + 0x984);
+        char** last = *(char***)(self + 0x988);
+        if (it > last) mem_00925134();
+        char** end = *(char***)(vec + 8);
+        if (*(char***)(vec + 4) > end) mem_00925134();
+        while (it != end) {
+            if (it >= *(char***)(vec + 8)) mem_00925134();
+            callSlot2c(*it, 0x80000, *(uint8_t*)(self + 0x990));
+            if (it >= *(char***)(vec + 8)) mem_00925134();
+            (*it)[4] = 1;
+            if (it >= *(char***)(vec + 8)) mem_00925134();
+            ++it;
+            if (it > *(char***)(vec + 8)) mem_00925134();
+            end = *(char***)(vec + 8);
+            if (*(char***)(vec + 4) > end) mem_00925134();
+        }
+        void* p = *(void**)(self + 0x10);
+        callSlot2c(p, 0x2000000, *(uint8_t*)(self + 0x990));
+        (*(char**)(self + 0x10))[4] = 1;
+    }
+    int32_t g = ext_00594000();
+    return ext_00493EE0((void*)(uintptr_t)(g + 0x258));
+}
+} // namespace lift_004E1DC0

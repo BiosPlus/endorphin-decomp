@@ -29,7 +29,8 @@ struct Container_Fields {
     // +0xC   uint32_t*                end  (evidence: 0x00412E60) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00410D40) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    tree1_head  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0xC
-    // +0x10  uint32_t                 tree1_size  (evidence: 0x00679770)
+    // +0x10  void*                    primary  (evidence: 0x004E1DC0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 tree1_size  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00517230, 0x00679770) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x14
     // +0x18  void**                   begin  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x18
@@ -82,5 +83,9 @@ struct Container_Fields {
     // +0x214 uint32_t*                field_0x214  (evidence: 0x007AF580)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF580)
     // +0x414 void*                    childOwner  (evidence: 0x00574AE0)
+    // +0x980 uint32_t                 vecProxy  (evidence: 0x004E1DC0)
+    // +0x984 uint32_t**               vecFirst  (evidence: 0x004E1DC0)
+    // +0x988 uint32_t**               vecLast  (evidence: 0x004E1DC0)
+    // +0x990 uint8_t                  flag  (evidence: 0x004E1DC0)
 };
 } // namespace lifted_layout
