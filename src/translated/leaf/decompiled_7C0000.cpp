@@ -4371,3 +4371,53 @@ void fn_007CE490(int32_t row, void* self, const void* src) {
     lift_field<int32_t>(table + rowOff, 0x3c) = value;
 }
 } // namespace lift_007CE490
+
+// [0x007CA5A0] sub_007CA5A0 (356 bytes)
+namespace lift_007CA5A0 {
+// Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
+extern float ext_007CB970(void* self);
+// Table of 24 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D340.
+extern float mem_0099D340[144];
+
+namespace {
+
+// Applies a 3x4 column-major affine matrix m (columns at float indices 0,4,8,12)
+// to the vector (v0, v1, v2) and stores the transformed point in out[0..2].
+inline void applyAffine3x4(const float* m, float v0, float v1, float v2, float* out) {
+    out[0] = ((m[0] * v0 + m[4] * v1) + m[8] * v2) + m[12];
+    out[1] = ((m[1] * v0 + m[5] * v1) + m[9] * v2) + m[13];
+    out[2] = ((m[2] * v0 + m[6] * v1) + m[10] * v2) + m[14];
+}
+
+} // namespace
+
+// @name applyTableTransformsAndDispatch
+// @summary Scales each of 24 table entries by a scalar from self's callee, transforms both halves through a 3x4 matrix and forwards them to a dispatch callback.
+// @field self +0x00 uint8_t field_0x00
+// @field self +0x0C void* field_0x0C
+void fn_007CA5A0(void* self, const void* xform) {
+    if (lift_field<uint8_t>(self, 0x00) != 1) {
+        return;
+    }
+
+    const float x = ext_007CB970(self);
+    const float* m = static_cast<const float*>(xform);
+    const float* tbl = mem_0099D340;
+
+    void* owner = lift_field<void*>(self, 0x0C);
+    void* target = lift_field<void*>(owner, 0xB0);
+    auto dispatch = lift_field<void (*)(int, float*, float*, int)>(target, 0x20);
+    const int32_t dispatchArg = lift_field<int32_t>(target, 0x24);
+
+    for (int k = 0; k < 24; ++k) {
+        const float* e = tbl + 6 * k;
+        float out1[3];
+        float out2[3];
+
+        applyAffine3x4(m, e[0] * x, e[1] * x, e[2] * x, out1);
+        applyAffine3x4(m, e[3] * x, e[4] * x, e[5] * x, out2);
+
+        dispatch(4, out1, out2, dispatchArg);
+    }
+}
+} // namespace lift_007CA5A0
