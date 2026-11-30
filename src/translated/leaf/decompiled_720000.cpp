@@ -5122,3 +5122,30 @@ const char* __thiscall sub_00726A40(void* self)
     return ext_0078C490(target, idx, swap);
 }
 } // namespace lift_00726A40
+
+// [0x00725440]
+namespace lift_00725440 {
+// @name resolveIndexedStringAndFlag
+// @summary Selects one of two keys via ext_00726770, assigns the indexed string (or fallback) to +0x1EC, and sets flag +0x1E8.
+// @field self +0x1E8 uint8_t field_0x1e8
+// @field self +0x1EC void* field_0x1ec
+
+
+bool __thiscall ext_00726770(void* self, uint32_t key);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+const char* __thiscall ext_00726A40(void* self);
+void __thiscall ext_00726840(void* self);
+
+extern void __thiscall fn_00725440(void* self) {
+    void* str_member = static_cast<uint8_t*>(self) + 0x1EC;
+    if (ext_00726770(self, 0x00AACF70u) || ext_00726770(self, 0x00AACF68u)) {
+        const char* s = ext_00726A40(self);
+        ext_006B9EC0(str_member, s);
+        ext_00726840(self);
+        lift_field<uint8_t>(self, 0x1E8) = 1;
+    } else {
+        ext_006B9EC0(str_member, reinterpret_cast<const char*>(0x00B5D2C0u));
+        lift_field<uint8_t>(self, 0x1E8) = 0;
+    }
+}
+} // namespace lift_00725440

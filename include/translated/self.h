@@ -126,6 +126,8 @@ struct self_Fields {
     // +0x1A0 DWORD slotA (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
     // +0x1A8 DWORD slotB (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
     // +0x1B0 DWORD slotC (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
+    // +0x1E8 uint8_t                  field_0x1e8  (evidence: 0x00725440)
+    // +0x1EC void*                    field_0x1ec  (evidence: 0x00725440)
     // +0x234 void*                    field_0x234  (evidence: 0x005E12D0, 0x005E2C70)
     // +0x270 uint32_t                 field_0x270  (evidence: 0x007151C0, 0x007155B0)
     // +0x274 uint32_t                 field_0x274  (evidence: 0x007151C0, 0x007155B0)
