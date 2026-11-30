@@ -6356,3 +6356,88 @@ void* fn_00577760(void* self, uint32_t arg0) {
     return result;
 }
 } // namespace lift_00577760
+
+// [0x0057D650] sub_0057D650 (415 bytes)
+namespace lift_0057D650 {
+extern void ext_0057CF80(void* self);
+extern void* ext_0057BEC0(const void* first, const void* last, void* dest);
+extern void ext_005567D0(void* first, void* last);
+extern uint32_t ext_00554110(void* self);
+extern uint32_t ext_0057C010(uint32_t first, uint32_t last, uint32_t dest);
+extern void* ext_0057CF50(void* self, const void* first, const void* last, void* out);
+extern void ext_00557360(void* self, int edx_unused, void* first, void* last);
+extern void ext_006A5C5C(void* ptr);
+extern bool ext_00555680(void* self, uint32_t count);
+
+namespace {
+
+constexpr std::ptrdiff_t kEntrySize = 0x3C;
+
+int32_t spanCount(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kEntrySize);
+}
+
+} // namespace
+
+// @name RecordVector::assign_0057D650
+// @class RecordVector
+// @summary Copy-assigns a 0x3C-byte record vector from other (self != other): clears on empty source, reuses or reallocates storage otherwise, and returns self.
+// @field RecordVector +0x04 uint8_t* entriesBegin
+// @field RecordVector +0x08 uint8_t* entriesEnd
+// @field RecordVector +0x0C uint8_t* entriesCap
+void* fn_0057D650(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(other, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(other, 0x08);
+    const int32_t srcCountSigned = spanCount(srcBegin, srcEnd);
+    if (srcBegin == nullptr || srcCountSigned == 0) {
+        ext_0057CF80(self);
+        return self;
+    }
+    const uint32_t srcCount = static_cast<uint32_t>(srcCountSigned);
+
+    uint8_t*& dstBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& dstEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& dstCap = lift_field<uint8_t*>(self, 0x0C);
+
+    const uint32_t dstSize = static_cast<uint32_t>(spanCount(dstBegin, dstEnd));
+    if (srcCount <= dstSize) {
+        void* const dest = ext_0057BEC0(srcBegin, srcEnd, dstBegin);
+        ext_005567D0(dest, dstEnd);
+        uint8_t* const curSrcBegin = lift_field<uint8_t*>(other, 0x04);
+        const int32_t curCount = (curSrcBegin == nullptr) ? 0 : spanCount(curSrcBegin, lift_field<uint8_t*>(other, 0x08));
+        dstEnd = dstBegin + static_cast<std::ptrdiff_t>(curCount) * kEntrySize;
+        return self;
+    }
+
+    const uint32_t dstCapCount = static_cast<uint32_t>(spanCount(dstBegin, dstCap));
+    if (srcCount <= dstCapCount) {
+        const uint32_t n = ext_00554110(self);
+        uint8_t* const mid = srcBegin + static_cast<std::ptrdiff_t>(n) * kEntrySize;
+        ext_0057C010(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(srcBegin)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mid)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dstBegin)));
+        dstEnd = static_cast<uint8_t*>(ext_0057CF50(self, mid, srcEnd, dstEnd));
+        return self;
+    }
+
+    if (dstBegin != nullptr) {
+        ext_00557360(self, 0, dstBegin, dstEnd);
+        ext_006A5C5C(dstBegin);
+    }
+
+    const uint32_t n = ext_00554110(other);
+    if (ext_00555680(self, n)) {
+        dstEnd = static_cast<uint8_t*>(
+            ext_0057CF50(self, srcBegin, srcEnd, dstBegin));
+    }
+    return self;
+}
+} // namespace lift_0057D650
