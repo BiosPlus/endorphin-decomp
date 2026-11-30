@@ -4028,3 +4028,18 @@ void __thiscall fn_0078CA60(void* self) {
     ext_006D2160(self);
 }
 } // namespace lift_0078CA60
+
+// [0x00789C60]
+namespace lift_00789C60 {
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+
+// @name Unknown::getPendingStringArrayFirstDword
+// @class Unknown
+// @summary Looks up the indexed element in the embedded array at +0x4 and returns its first dword (or the index itself if out of range).
+// @field Unknown +0x04 uint8_t embedded_array
+uint32_t __thiscall sub_00789C60(void* self, int32_t index) {
+    uint32_t value = static_cast<uint32_t>(index);
+    ext_00782EC0(static_cast<uint8_t*>(self) + 4, index, &value);
+    return value;
+}
+} // namespace lift_00789C60

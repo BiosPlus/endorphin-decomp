@@ -301,6 +301,7 @@ struct Unknown_Fields {
     // +0x4   DynamicArray             dynArray  (evidence: 0x0078C3B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float field_0x04 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (head sentinel node pointer; its first word is the first element)  (evidence: 0x005DFEE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  embedded_array  (evidence: 0x00789C60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entries  (evidence: 0x007B3120) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    entries  (evidence: 0x0085BEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
