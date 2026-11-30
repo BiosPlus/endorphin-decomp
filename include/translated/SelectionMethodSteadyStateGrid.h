@@ -11,9 +11,16 @@
 namespace lifted_layout {
 struct SelectionMethodSteadyStateGrid_Fields {
     // +0x0   const void*              vptr  (evidence: 0x00518030, 0x00519170)
+    // +0xC   void*                    field_0x0c  (evidence: 0x005196C0)
+    // +0x10  double                   field_0x10  (evidence: 0x005196C0)
+    // +0x30  uint8_t[16]              field_0x30  (evidence: 0x005196C0)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x00518030, 0x00519170)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x00518030, 0x00519170)
     // +0x3C  uint32_t                 field_0x3c  (evidence: 0x00518030, 0x00519170)
+    // +0x40  int32_t                  field_0x40  (evidence: 0x005196C0)
+    // +0x44  int32_t                  field_0x44  (evidence: 0x005196C0)
+    // +0x48  int32_t                  field_0x48  (evidence: 0x005196C0)
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x005196C0)
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00518030, 0x00519170)
     // +0x68  uint32_t                 field_0x68  (evidence: 0x00518030, 0x00519170)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00518030, 0x00519170)
