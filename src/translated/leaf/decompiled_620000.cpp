@@ -8265,3 +8265,59 @@ void fn_0062C600(void* self, uint32_t arg1) {
     ext_0062C550(self, &arg1, self_value, end, arg1);
 }
 } // namespace lift_0062C600
+
+// [0x00624B70] sub_00624B70 (245 bytes)
+namespace lift_00624B70 {
+extern void ext_005FF000(void);
+extern void* ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* arg);
+extern void ext_005A6650(void* self);
+extern void ext_005E01F0(void* self);
+extern void ext_005E00D0(void* self);
+extern void ext_006246B0(void* self);
+extern void ext_0065F440(void* self);
+
+static void destroy_tree_at(void* self, size_t offset) {
+    uint32_t ret[4] = {};
+    void* tree = static_cast<uint8_t*>(self) + offset;
+    void* head = lift_field<void*>(tree, 0x04);
+    void* first = *static_cast<void**>(head);
+    ext_005AEC70(tree, ret, tree, first, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+}
+
+// @name Unknown::destroy_00624B70
+// @class Unknown
+// @summary Sets vtable, clears global RbTree, destroys two tree members (+0x60, +0x54), releases subobjects (+0x48, +0x38, +0x28, +0x18, +0x08), and resets base vtable via ext_0065F440.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x48 uint8_t field_0x48
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+void fn_00624B70(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x977284u;
+
+    ext_005FF000();
+
+    destroy_tree_at(self, 0x60);
+    destroy_tree_at(self, 0x54);
+
+    ext_005A6650(static_cast<uint8_t*>(self) + 0x48);
+    ext_005E01F0(static_cast<uint8_t*>(self) + 0x38);
+    ext_005E00D0(static_cast<uint8_t*>(self) + 0x28);
+    ext_006246B0(static_cast<uint8_t*>(self) + 0x18);
+    ext_006246B0(static_cast<uint8_t*>(self) + 0x08);
+
+    ext_0065F440(self);
+}
+} // namespace lift_00624B70
