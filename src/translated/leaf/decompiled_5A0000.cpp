@@ -5218,3 +5218,34 @@ void fn_005A3F20(void* self, const void* key) {
     }
 }
 } // namespace lift_005A3F20
+
+// [0x005A3580]
+namespace lift_005A3580 {
+extern void* __thiscall ext_005A1C90(void* self, void* obj, uint8_t key_buf[28]);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern uint32_t mem_00924FE0;
+
+typedef void* (__thiscall* GetNameFn)(void* self);
+typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
+
+// @name Owner::addObject
+// @class Owner
+// @summary If obj is non-null, set its owner at +0x18C, insert it by name into the map at +0x58C, and add it as a child node at +0x4.
+// @field Owner +0x4 Node node
+// @field Owner +0x58C TreeMap nameMap
+// @field Object +0x18C void* owner
+void __thiscall fn_005A3580(void* self, void* obj)
+{
+    if (obj == nullptr)
+        return;
+
+    lift_field<void*>(obj, 0x18C) = self;
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* name = reinterpret_cast<GetNameFn>(vtbl[9])(obj);
+
+    uint8_t key_buf[28];
+    reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
+    ext_005A1C90(reinterpret_cast<uint8_t*>(self) + 0x58C, obj, key_buf);
+    ext_00587920(reinterpret_cast<uint8_t*>(self) + 0x4, obj, 0);
+}
+} // namespace lift_005A3580

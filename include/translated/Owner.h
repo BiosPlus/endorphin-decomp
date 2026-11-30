@@ -11,7 +11,8 @@ struct Owner_Fields {
     // +0x0   DWORD                    field_0x00  (evidence: 0x0067ECF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vector  (evidence: 0x0050F4A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x0
-    // +0x4   void*                    subobject  (evidence: 0x0058A9E0)
+    // +0x4   Node                     node  (evidence: 0x005A3580) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subobject  (evidence: 0x0058A9E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    field_0x08  (evidence: 0x007DD040)
     // +0xC   uint32_t field_0xc (guest address of function invoked with self as its single argument)  (evidence: 0x007C7310)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x10
@@ -48,6 +49,7 @@ struct Owner_Fields {
     // +0x454 void*                    vec28  (evidence: 0x004D40E0)
     // +0x458 uint8_t*                 field_0x458  (evidence: 0x004D40E0)
     // +0x45C uint8_t*                 field_0x45C  (evidence: 0x004D40E0)
+    // +0x58C TreeMap                  nameMap  (evidence: 0x005A3580)
     // +0x5A4 uint8_t                  sub_object  (evidence: 0x005A35D0)
 };
 } // namespace lifted_layout
