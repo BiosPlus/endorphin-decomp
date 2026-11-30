@@ -238,3 +238,72 @@ void __thiscall fn_005FB240(void* self, void* src) {
     }
 }
 } // namespace lift_005FB240
+
+// [0x005F5A80] HelperGraphic::vfunc_21 (274 bytes)
+namespace lift_005F5A80 {
+extern void __thiscall ext_0058F630(void* self, void* arg);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __cdecl ext_004275E0(void* dst, uint32_t obj);
+extern void __cdecl ext_0046C0A0(void* dst, void* src);
+extern uint32_t __thiscall ext_005F5240(void* self, const void* name);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void __thiscall ext_00532A10(void* self, uint32_t a, uint32_t b);
+
+extern int mem_00A9F944;
+extern int mem_00924FE8;
+extern int mem_00A9F06C;
+extern int mem_00924FF4;
+
+static uint32_t normalize_sentinel(uint32_t r) {
+    switch (r) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return 0x00B53B30u;
+        default:
+            return r;
+    }
+}
+
+// @name HelperGraphic::vfunc_21
+// @class HelperGraphic
+// @summary Loads HelperGraphic properties from an XML element node into member fields.
+// @field HelperGraphic +0x160 float field_0x160
+// @field HelperGraphic +0x168 uint8_t field_0x168
+// @field HelperGraphic +0x1A4 uint8_t field_0x1a4
+// @field HelperGraphic +0x210 uint32_t field_0x210
+extern void __thiscall fn_005F5A80(void* self, void* arg) {
+    char* const obj = static_cast<char*>(self);
+    alignas(4) uint8_t tmp[0x1C] = {};
+
+    ext_0058F630(self, arg);
+
+    uint32_t item1 = ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0096CCE0u));
+    ext_004275E0(obj + 0x1A4, item1);
+
+    const char* name2 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F944)));
+    uint32_t item2 = ext_0063EFE0(arg, name2);
+    ext_0046C0A0(obj + 0x160, &item2);
+
+    auto ctor = reinterpret_cast<void(__thiscall*)(void*)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
+    auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    ctor(tmp);
+
+    uint32_t item3 = ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0096CCD4u));
+    ext_004275E0(tmp, item3);
+
+    uint32_t idx = ext_005F5240(self, tmp);
+    *reinterpret_cast<uint32_t*>(obj + 0x210) = idx;
+
+    uint32_t r = normalize_sentinel(
+        ext_0063F530(arg, static_cast<uint32_t>(mem_00A9F06C), 0, 1));
+    ext_00532A10(obj + 0x168, r, 0);
+
+    dtor(tmp);
+}
+} // namespace lift_005F5A80
