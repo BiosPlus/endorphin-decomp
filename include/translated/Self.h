@@ -11,6 +11,7 @@ struct Self_Fields {
     // +0x0   void*                    child_a  (evidence: 0x0058AFF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    container  (evidence: 0x00568EA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  count  (evidence: 0x007C8820) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    ctx  (evidence: 0x0067F6C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  dirty  (evidence: 0x00662210) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  dirtyFlag  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0x0
     // +0x0   uintptr_t                field_0x0  (evidence: 0x0068BB60) // CONFLICT: multiple definitions at +0x0
@@ -136,6 +137,7 @@ struct Self_Fields {
     // +0x10  uint8_t*                 field_0x10  (evidence: 0x00692BA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t[0x28]            field_0x10  (evidence: 0x00466870) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 map1_size  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  int32_t                  tokenIndex  (evidence: 0x0067F6C0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 vtable_0x10  (evidence: 0x004AEB60) // CONFLICT: multiple definitions at +0x10
     // +0x14  int32_t                  base_index  (evidence: 0x007121A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  char[0x1C]               field_0x14  (evidence: 0x00427BF0) // CONFLICT: multiple definitions at +0x14

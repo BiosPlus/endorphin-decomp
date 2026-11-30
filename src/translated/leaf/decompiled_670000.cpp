@@ -8885,3 +8885,123 @@ void __thiscall fn_0067E880(void* self) {
     lift_field<float>(self, 0x24) = t12;
 }
 } // namespace lift_0067E880
+
+// [0x0067F6C0]
+namespace lift_0067F6C0 {
+// @name sub_0067F6C0
+// @summary Extracts a hyphen-delimited substring around the current token index and wraps it with prefix/suffix strings.
+// @field Self +0x00 void* ctx
+// @field Self +0x10 int32_t tokenIndex
+// @field Ctx +0x00 std_string text
+// @field Ctx +0x24 Vector8 tokens
+
+
+extern uint32_t __thiscall ext_004ECA40(void* self, uint32_t index);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924EAC; // MSVCP80!std::string::size
+extern void* mem_00925120; // MSVCP80!std::string::substr
+extern void* mem_00924FE4; // MSVCP80!std::string::string(const char*)
+extern void* mem_00924FD0; // MSVCP80!operator+(const std::string&, const std::string&)
+extern void* mem_00924ECC; // MSVCP80!operator+(const std::string&, const char*)
+extern void* mem_00924FF4; // MSVCP80!std::string::~string()
+
+void* __thiscall sub_0067F6C0(void* self, void* out_str) {
+    uint8_t* ctx = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* vec = ctx + 0x24;
+
+    uint8_t* begin = *reinterpret_cast<uint8_t**>(vec + 0x04);
+    uint8_t* end = *reinterpret_cast<uint8_t**>(vec + 0x08);
+    int32_t count = (begin != nullptr) ? static_cast<int32_t>(end - begin) >> 3 : 0;
+
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    auto check_bounds = [&](int32_t idx) {
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (b == nullptr) {
+            invalid_param();
+            return;
+        }
+        uint8_t* e = *reinterpret_cast<uint8_t**>(vec + 0x08);
+        uint32_t sz = static_cast<uint32_t>(static_cast<int32_t>(e - b) >> 3);
+        if (static_cast<uint32_t>(idx) >= sz) {
+            invalid_param();
+        }
+    };
+
+    int32_t left = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    if (left >= 0 && left < count) {
+        check_bounds(left);
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (*reinterpret_cast<int32_t*>(b + 8 * left) == 0x2D) {
+            --left;
+        }
+    } else {
+        invalid_param();
+        if (left >= count) {
+            --left;
+        }
+    }
+
+    while (left >= 0 && left < count) {
+        check_bounds(left);
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (*reinterpret_cast<int32_t*>(b + 8 * left) == 0x2D) {
+            break;
+        }
+        --left;
+    }
+
+    int32_t right = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    while (right >= 0 && right < count) {
+        check_bounds(right);
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (*reinterpret_cast<int32_t*>(b + 8 * right) == 0x2D) {
+            break;
+        }
+        ++right;
+    }
+
+    uint32_t start_pos = 0;
+    if (left >= 0 && left < count) {
+        check_bounds(left);
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (*reinterpret_cast<int32_t*>(b + 8 * left) == 0x2D) {
+            uint8_t* elem = reinterpret_cast<uint8_t*>(ext_004ECA40(vec, static_cast<uint32_t>(left)));
+            start_pos = *reinterpret_cast<uint32_t*>(elem + 0x04);
+        }
+    }
+
+    auto str_size = reinterpret_cast<uint32_t(__thiscall*)(void*)>(mem_00924EAC);
+    uint32_t end_pos = str_size(ctx);
+    if (right >= 0 && right < count) {
+        check_bounds(right);
+        uint8_t* b = *reinterpret_cast<uint8_t**>(vec + 0x04);
+        if (*reinterpret_cast<int32_t*>(b + 8 * right) == 0x2D) {
+            uint8_t* elem = reinterpret_cast<uint8_t*>(ext_004ECA40(vec, static_cast<uint32_t>(right)));
+            end_pos = *reinterpret_cast<uint32_t*>(elem + 0x04);
+        }
+    }
+
+    uint8_t sub_str[28];
+    uint8_t s1[28];
+    uint8_t s2[28];
+
+    auto str_substr = reinterpret_cast<void*(__thiscall*)(void*, void*, uint32_t, uint32_t)>(mem_00925120);
+    auto str_ctor = reinterpret_cast<void*(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    auto str_add_str = reinterpret_cast<void*(__cdecl*)(void*, void*, void*)>(mem_00924FD0);
+    auto str_add_cstr = reinterpret_cast<void*(__cdecl*)(void*, void*, const char*)>(mem_00924ECC);
+    auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+    void* p_sub = str_substr(ctx, sub_str, start_pos, end_pos - start_pos);
+    void* p_s1 = str_ctor(s1, reinterpret_cast<const char*>(0x0098CC04));
+    void* p_s2 = str_add_str(s2, p_s1, p_sub);
+    str_add_cstr(out_str, p_s2, reinterpret_cast<const char*>(0x0098CC00));
+
+    str_dtor(s2);
+    str_dtor(s1);
+    str_dtor(sub_str);
+
+    return out_str;
+}
+} // namespace lift_0067F6C0
