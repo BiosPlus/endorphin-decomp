@@ -41,6 +41,7 @@ struct Object_Fields {
     // +0x4   std::string              name  (evidence: 0x004C48B0, 0x00506E20, 0x00676230) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    recordBase  (evidence: 0x007DEC00) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (flags dword at target+0x4)  (evidence: 0x00810410) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    transformComponent  (evidence: 0x005CFFE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    vtable2  (evidence: 0x00682FD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0097D988  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0x04  (evidence: 0x005EF450) // CONFLICT: multiple definitions at +0x4
@@ -341,6 +342,7 @@ struct Object_Fields {
     // +0x248 void*                    field_0x248  (evidence: 0x00472EB0) // CONFLICT: multiple definitions at +0x248
     // +0x248 void*                    scaleInit  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x248
     // +0x250 void*                    field_0x250  (evidence: 0x007266C0)
+    // +0x25C uint32_t                 isActive  (evidence: 0x005CFFE0)
     // +0x264 uint32_t                 field_0x264  (evidence: 0x005D0670)
     // +0x268 std::uint32_t            field_0x268  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x268
     // +0x268 void*                    field_0x268  (evidence: 0x005D0670) // CONFLICT: multiple definitions at +0x268

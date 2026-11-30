@@ -5385,3 +5385,55 @@ void* fn_005C0E70(void* self) {
     return self;
 }
 } // namespace lift_005C0E70
+
+// [0x005CFFE0]
+namespace lift_005CFFE0 {
+float* __thiscall ext_00547820(const float* self, float* out, const float* rhs);
+    void __thiscall ext_0067E7B0(void* self, float tol);
+    extern uint32_t mem_00B40644;
+    extern double mem_00A8CAF0;
+    extern double mem_00996B98;
+
+// @name alignTransformXAxis_005CFFE0
+// @summary Aligns an object's transform matrix X-axis with a given direction vector and orthonormalizes the matrix.
+// @field Object +0x04 void* transformComponent
+// @field Object +0x25C uint32_t isActive
+void __thiscall fn_005CFFE0(void* self, const float* dir) {
+    if (lift_field<uint32_t>(self, 0x25C) == 0) {
+        return;
+    }
+
+    void* transform = static_cast<char*>(self) + 0x04;
+    void** vtable = *reinterpret_cast<void***>(transform);
+
+    using GetMatrixFn = const float* (__thiscall*)(void*, uint32_t);
+    auto getMatrix = reinterpret_cast<GetMatrixFn>(vtable[0x14 / 4]);
+    const float* srcMat = getMatrix(transform, mem_00B40644);
+
+    float mat[16];
+    for (int i = 0; i < 16; ++i) {
+        mat[i] = srcMat[i];
+    }
+
+    float tmp1[4];
+    ext_00547820(dir, tmp1, &mat[8]);
+    mat[0] = tmp1[0];
+    mat[1] = tmp1[1];
+    mat[2] = tmp1[2];
+    mat[3] = tmp1[3];
+
+    float tmp2[4];
+    float* res2 = ext_00547820(&mat[8], tmp2, tmp1);
+    mat[4] = res2[0];
+    mat[5] = res2[1];
+    mat[6] = res2[2];
+    mat[7] = res2[3];
+
+    float tol = static_cast<float>(static_cast<float>(mem_00A8CAF0) * mem_00996B98);
+    ext_0067E7B0(mat, tol);
+
+    using SetMatrixFn = void (__thiscall*)(void*, int, float*, uint32_t);
+    auto setMatrix = reinterpret_cast<SetMatrixFn>(vtable[0]);
+    setMatrix(transform, 0, mat, mem_00B40644);
+}
+} // namespace lift_005CFFE0
