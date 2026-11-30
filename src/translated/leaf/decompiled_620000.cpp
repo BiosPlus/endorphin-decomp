@@ -8461,3 +8461,60 @@ void* fn_00623600(void* self, const std::string* name, const void* value) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
 }
 } // namespace lift_00623600
+
+// [0x006233F0]
+namespace lift_006233F0 {
+// @name Unknown::insertUniqueOrThrow_006233F0
+// @summary Copies the key string, throws via ext_006A6DD2 if ext_005DF5C0(self) is nonzero, otherwise inserts the key into the string-keyed tree via ext_00478910 and returns out.
+// @class Unknown
+
+extern int32_t ext_005DF5C0(void* self);
+extern void* ext_004142E0(void* self, const void* a, const void* b);
+extern void* ext_00478910(void* self, void* out, void* str);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A5C5C(uint32_t arg);
+
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern const char* mem_00A97D5C;
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+} // namespace
+
+extern void* fn_006233F0(void* self, MsvcString arg_str, void* out) {
+    using CopyCtorFn = void (*)(void*, const void*);
+    using CStrCtorFn = void (*)(void*, const char*);
+    using DtorFn = void (*)(void*);
+
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto cstr_ctor = reinterpret_cast<CStrCtorFn>(mem_00924FE4);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    MsvcString tmp_a{};
+    copy_ctor(&tmp_a, &arg_str);
+
+    if (ext_005DF5C0(self) != 0) {
+        MsvcString lit{};
+        cstr_ctor(&lit, mem_00A97D5C);
+        uint8_t exc_buf[0x34]{};
+        ext_004142E0(exc_buf, &lit, &tmp_a);
+        ext_006A6DD2(exc_buf, 0x009D1278u);
+    }
+
+    MsvcString tmp_b{};
+    copy_ctor(&tmp_b, &tmp_a);
+
+    uint8_t local_out[0x2C]{};
+    *reinterpret_cast<void**>(local_out + 0x28) = out;
+    ext_00478910(self, local_out, &tmp_b);
+
+    dtor(&tmp_b);
+    ext_006A5C5C(0);
+    dtor(&tmp_a);
+    return out;
+}
+} // namespace lift_006233F0
