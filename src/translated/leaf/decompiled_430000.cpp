@@ -11495,3 +11495,153 @@ void fn_00436EB0(void* self) {
     reinterpret_cast<void (*)(void*, int32_t)>(lift_field<void*>(vt, 0x98))(obj, 5);
 }
 } // namespace lift_00436EB0
+
+// [0x004364D0]
+namespace lift_004364D0 {
+// @name Unknown::buildAndDispatchStrings_004364D0
+// @class Unknown
+// @summary Dispatches a renderer-derived string list into a temporary MFC/std::string pipeline, or shows an MFC error box when no renderer item is available.
+
+// IAT slots (MSVCP80 / MFC80 / MSVCR80 imports).
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_009242F8;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+extern void ext_004332B0(void* self);
+extern uint8_t ext_00430370(void* self);
+extern void* ext_00465B30(void);
+extern uint8_t ext_00430380(void* self);
+extern void* ext_00594000(void);
+extern void* ext_005B11F0(void* self);
+extern void* ext_006AD940(void* self, int32_t arg);
+extern int32_t ext_00492520(void* self);
+extern void ext_006A5E60(const char* msg, uint32_t type, uint32_t help_id);
+extern void ext_00469040(void* self);
+extern void* ext_00461EB0(void* self, uint32_t arg1);
+extern void* ext_00584A10(void* self);
+extern void* ext_006690D0(void);
+extern int32_t ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+extern void ext_006A5FA4(void* self);
+extern void ext_00433320(void* self);
+extern void ext_00461E20(void* self);
+extern void* ext_00468180(void);
+extern void ext_004332D0(void* self);
+
+void __thiscall fn_004364D0(void* self) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    using StrPbdFn = void (__thiscall*)(void*, const char*);
+    using StrDefFn = void (__thiscall*)(void*);
+    using MfcAssignFn = void (__thiscall*)(void*, const char*);
+    using GetVecFn = void* (__thiscall*)(void*);
+    using VCallFn = void* (__thiscall*)(void*);
+    using VCall3Fn = void (__thiscall*)(void*, const char*, uint32_t);
+    using DtorFn = void (__thiscall*)(void*);
+
+    auto c_str = [](void* s) -> const char* {
+        return reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(s);
+    };
+    auto str_ctor_pbd = [](void* s, const char* lit) {
+        reinterpret_cast<StrPbdFn>(static_cast<uintptr_t>(mem_00924FE4))(s, lit);
+    };
+    auto str_ctor_def = [](void* s) {
+        reinterpret_cast<StrDefFn>(static_cast<uintptr_t>(mem_00924FE8))(s);
+    };
+    auto str_dtor = [](void* s) {
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+    };
+    auto mfc_assign = [](void* o, const char* s) {
+        reinterpret_cast<MfcAssignFn>(static_cast<uintptr_t>(mem_009242F8))(o, s);
+    };
+
+    alignas(4) uint8_t obj_1bc[0x100]{};   // CWndDerived temporary
+    alignas(4) uint8_t wrap_3c[0x20]{};    // { vtable @+0x00, std::string @+0x04 }
+    alignas(4) uint8_t str_90[0x1C]{};     // std::string
+    alignas(4) uint8_t str_74[0x1C]{};     // std::string
+    alignas(4) uint8_t str_58[0x1C]{};     // std::string
+    alignas(4) uint8_t mfc_148[4]{};       // MFC string handle
+    alignas(4) uint8_t mfc_144[4]{};
+    alignas(4) uint8_t mfc_140[4]{};
+    alignas(4) uint8_t mfc_13c[4]{};
+
+    ext_004332B0(self);
+
+    // Resolve the source object: either the renderer vector path or the global-field path.
+    void* edi = nullptr;
+    if (ext_00430370(self) != 0) {
+        void* g = ext_00465B30();
+        void* r_owner = lift_field<void*>(g, 0x14);
+        void* renderer = ext_005B11F0(lift_field<void*>(r_owner, 0x34));
+        void** rvt = lift_field<void**>(renderer, 0x00);
+        auto get_vec = reinterpret_cast<GetVecFn>(rvt[0x1C / sizeof(void*)]);
+        void* vec = get_vec(renderer);
+        uint32_t vb = lift_field<uint32_t>(vec, 0x04);
+        uint32_t ve = lift_field<uint32_t>(vec, 0x08);
+        if (vb != 0 && (static_cast<int32_t>(ve - vb) >> 2) != 0) {
+            void* vec2 = get_vec(renderer);
+            uint32_t ib = lift_field<uint32_t>(vec2, 0x04);
+            uint32_t ie = lift_field<uint32_t>(vec2, 0x08);
+            if (!(ib < ie)) {
+                reinterpret_cast<void(__cdecl*)(void)>(static_cast<uintptr_t>(mem_00925134))();
+            }
+            edi = *reinterpret_cast<void**>(static_cast<uintptr_t>(ib));
+        }
+    } else if (ext_00430380(self) != 0) {
+        void* g = ext_00594000();
+        void* v = lift_field<void*>(g, 0x26C);
+        void* obj = ext_006AD940(v, 0);
+        edi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00492520(obj)));
+    }
+
+    if (edi == nullptr) {
+        ext_006A5E60(reinterpret_cast<const char*>(0x0092FAE0), 0x30, 0);
+    } else {
+        void* g2 = ext_00465B30();
+        ext_00469040(g2);
+        ext_00461EB0(obj_1bc, 0);
+
+        uint8_t* sub = static_cast<uint8_t*>(edi) + 0x04;
+        void** sub_vt = lift_field<void**>(sub, 0x00);
+        auto vcall = reinterpret_cast<VCallFn>(sub_vt[0x24 / sizeof(void*)]);
+        void* strobj = vcall(sub);
+        mfc_assign(mfc_148, c_str(strobj));
+
+        mfc_assign(mfc_144, c_str(ext_00584A10(sub)));
+
+        mfc_assign(mfc_140, c_str(static_cast<uint8_t*>(edi) + 0x458));
+
+        lift_field<uint32_t>(wrap_3c, 0x00) = 0x0092FA30;
+        str_ctor_def(wrap_3c + 0x04);
+
+        str_ctor_pbd(str_74, reinterpret_cast<const char*>(0x0092FACC));
+        str_ctor_pbd(str_58, reinterpret_cast<const char*>(0x0092FABC));
+
+        void* sobj = ext_006690D0();
+        int32_t ret = ext_00669AD0(sobj, str_90, str_58, str_74);
+        void* ret_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ret));
+        const char* s = c_str(ret_obj);
+
+        void** wvt = lift_field<void**>(wrap_3c, 0x00);
+        auto vfn = reinterpret_cast<VCall3Fn>(wvt[0x20 / sizeof(void*)]);
+        vfn(wrap_3c, s, 0);
+
+        str_dtor(str_90);
+        str_dtor(str_58);
+        str_dtor(str_74);
+
+        mfc_assign(mfc_13c, c_str(wrap_3c + 0x04));
+
+        ext_006A5FA4(obj_1bc);
+        ext_00433320(wrap_3c);
+        ext_00461E20(obj_1bc);
+    }
+
+    // Common cleanup: release the global service object and tail-dispatch on self.
+    void* g3 = ext_00468180();
+    void** g3vt = lift_field<void**>(g3, 0x00);
+    reinterpret_cast<DtorFn>(g3vt[0])(g3);
+    ext_004332D0(self);
+}
+} // namespace lift_004364D0
