@@ -6441,3 +6441,32 @@ void* fn_0057D650(void* self, void* other) {
     return self;
 }
 } // namespace lift_0057D650
+
+// [0x0057E020]
+namespace lift_0057E020 {
+// @name copyNamedRecordVectorRange
+// @summary For each 0x2C-byte element in [begin, end), assigns its std::string at +0x00 via basic_string::operator= and its record vector at +0x1C via RecordVector::assign_0057D650 from src.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C RecordVector field_0x1C
+
+extern uint32_t mem_00924FDC;
+extern void* __thiscall ext_0057D650(void* self, const void* other);
+
+using StringAssign_t = void(__thiscall*)(void* self, const void* rhs);
+
+extern void __cdecl fn_0057E020(uint32_t begin, uint32_t end, uint32_t src) {
+    if (begin == end) {
+        return;
+    }
+
+    auto assign = reinterpret_cast<StringAssign_t>(static_cast<uintptr_t>(mem_00924FDC));
+    uint32_t cur = begin;
+    do {
+        assign(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)),
+               reinterpret_cast<const void*>(static_cast<uintptr_t>(src)));
+        ext_0057D650(reinterpret_cast<void*>(static_cast<uintptr_t>(cur + 0x1C)),
+                     reinterpret_cast<const void*>(static_cast<uintptr_t>(src + 0x1C)));
+        cur += 0x2C;
+    } while (cur != end);
+}
+} // namespace lift_0057E020
