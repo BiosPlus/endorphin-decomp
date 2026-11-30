@@ -10,11 +10,13 @@
 // Recovered field layout for World:
 namespace lifted_layout {
 struct World_Fields {
+    // +0xF4  uint32_t                 field_0xF4  (evidence: 0x0059AFC0)
     // +0x248 void*                    field_0x248  (evidence: 0x00594650)
     // +0x24C void*                    field_0x24C  (evidence: 0x0059AA30)
     // +0x250 void**                   field_0x250  (evidence: 0x0059AA30)
     // +0x264 void*                    field_0x264  (evidence: 0x00594650)
     // +0x270 void*                    field_0x270  (evidence: 0x00594650, 0x0059AA30)
+    // +0x278 uint8_t                  field_0x278  (evidence: 0x0059AFC0)
     // +0x280 void*                    field_0x280  (evidence: 0x0059AAF0)
 };
 } // namespace lifted_layout

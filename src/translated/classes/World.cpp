@@ -142,3 +142,38 @@ void fn_0059AAF0(void* self, void* arg) {
     ext_0059A2D0(arg, arg, b, edi, local, edi, ebp, arg);
 }
 } // namespace lift_0059AAF0
+
+// [0x0059AFC0] World::vfunc_21 (165 bytes)
+namespace lift_0059AFC0 {
+extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2);
+extern void ext_0059AB50(void* self, uint32_t status);
+extern uint32_t ext_0059AE40(void* self, uint32_t status, uint32_t param);
+
+extern uint32_t mem_00A9F26C;
+extern uint32_t mem_00AA2390;
+extern uint32_t mem_00AA238C;
+
+static uint32_t normalizeStatus(uint32_t status) {
+    if (status == 0xB53A34u || status == 0xB53B30u || status == 0xB53AB0u ||
+        status == 0xB53A70u || status == 0xB53AF0u) {
+        return 0xB53B30u;
+    }
+    return status;
+}
+
+// @name World::vfunc_21
+// @class World
+// @summary Queries two named-entry statuses on arg (normalizing five known codes to 0xB53B30), forwards them to ext_0059AB50 and ext_0059AE40 (at +0x278), and sets field_0xF4 to 1.
+// @field World +0xF4 uint32_t field_0xF4
+// @field World +0x278 uint8_t field_0x278
+uint32_t fn_0059AFC0(void* self, void* arg) {
+    uint32_t status1 = normalizeStatus(ext_0063F530(arg, mem_00A9F26C, 0, 1));
+    ext_0059AB50(self, status1);
+
+    uint32_t status2 = normalizeStatus(ext_0063F530(arg, mem_00AA2390, 0, 1));
+    uint32_t result = ext_0059AE40(static_cast<uint8_t*>(self) + 0x278, status2, mem_00AA238C);
+
+    lift_field<uint32_t>(self, 0xF4) = 1;
+    return result;
+}
+} // namespace lift_0059AFC0
