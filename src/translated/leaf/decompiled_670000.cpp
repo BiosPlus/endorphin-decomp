@@ -8076,3 +8076,40 @@ void fn_0067DFA0(void* self, float x, float y, float z, float angle, uint32_t /*
     ext_0067DB10(self, &frame[2]);
 }
 } // namespace lift_0067DFA0
+
+// [0x0067E020]
+namespace lift_0067E020 {
+void ext_0047FFA0(const float* a, float* out, const float* b);
+void ext_006936A0(void* self, const float* axis, float angle);
+void ext_00547080(const float* a, float* out, const float* b);
+void ext_0067DFA0(void* self, float x, float y, float z, float angle, uint32_t unused);
+
+// @name TransformMatrix::rotateAroundPivotAxisAngle
+// @class TransformMatrix
+// @summary Rotates the transform's translation around a pivot point by an axis-angle and applies the rotation to its 3x3 matrix.
+// @field TransformMatrix +0x30 float tx
+// @field TransformMatrix +0x34 float ty
+// @field TransformMatrix +0x38 float tz
+// @field TransformMatrix +0x3c float tw
+void fn_0067E020(void* self, const float* pivot, const float* axis, float angle) {
+    float pos[4] = {
+        lift_field<float>(self, 0x30),
+        lift_field<float>(self, 0x34),
+        lift_field<float>(self, 0x38),
+        1.0f
+    };
+    float diff[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_0047FFA0(pos, diff, pivot);
+    ext_006936A0(diff, axis, angle);
+
+    float new_pos[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_00547080(diff, new_pos, pivot);
+
+    lift_field<float>(self, 0x30) = new_pos[0];
+    lift_field<float>(self, 0x34) = new_pos[1];
+    lift_field<float>(self, 0x38) = new_pos[2];
+    lift_field<float>(self, 0x3c) = 1.0f;
+
+    ext_0067DFA0(self, axis[0], axis[1], axis[2], angle, 0);
+}
+} // namespace lift_0067E020
