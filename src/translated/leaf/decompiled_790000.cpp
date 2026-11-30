@@ -2807,3 +2807,29 @@ uint32_t fn_007984B0(uint32_t self, uint32_t buf, uint32_t size) {
     return 1;
 }
 } // namespace lift_007984B0
+
+// [0x0079DE00] sub_0079DE00 (192 bytes)
+namespace lift_0079DE00 {
+extern void __thiscall ext_00714860(void* self, uint8_t a, uint8_t b, uint8_t c);
+extern void __thiscall ext_007148A0(void* self, uint8_t a, uint8_t b, uint8_t c);
+extern uint8_t __thiscall ext_007148E0(void* self);
+
+// @name Unknown::SetChannelFlag
+// @class Unknown
+// @summary For channel 0/1/2 (sub-block at +0x00/+0x48/+0x90 of the object at this[0]), if its flag state differs from the given value, runs two (1,1,1) update calls on it.
+// @field Unknown +0x00 void* block
+void __thiscall fn_0079DE00(void* self, int which, uint8_t value) {
+    char* base = *reinterpret_cast<char**>(self);
+    int off;
+    switch (which) {
+        case 0: off = 0x00; break;
+        case 1: off = 0x48; break;
+        case 2: off = 0x90; break;
+        default: return;
+    }
+    void* sub = base + off;
+    if (ext_007148E0(sub) == value) return;
+    ext_00714860(sub, 1, 1, 1);
+    ext_007148A0(sub, 1, 1, 1);
+}
+} // namespace lift_0079DE00
