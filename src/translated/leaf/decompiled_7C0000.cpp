@@ -6407,3 +6407,111 @@ uint8_t* fn_007C6C30(uint32_t extra_size) {
     return ext_007C5D30(obj, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(extra_size)));
 }
 } // namespace lift_007C6C30
+
+// [0x007C4150]
+namespace lift_007C4150 {
+// @name DeflateState::build_tree
+// @class DeflateState
+// @summary Constructs a Huffman tree from symbol frequencies, assigns bit lengths, and generates Huffman codes.
+// @field DeflateState +0xb34 uint16_t[] bl_count
+// @field DeflateState +0xb54 int32_t[] heap
+// @field DeflateState +0x1448 int32_t heap_len
+// @field DeflateState +0x144c int32_t heap_max
+// @field DeflateState +0x1450 uint8_t[] depth
+// @field DeflateState +0x16a0 int32_t opt_len
+// @field DeflateState +0x16a4 int32_t static_len
+
+extern void ext_007C4370(void* state, void* tree, int32_t k);
+extern void ext_007C4450(void* state, void* desc);
+extern void ext_007C4660(uint16_t* tree, int32_t max_code, const uint16_t* bl_count);
+
+void sub_007C4150(void* arg1, void* arg2) {
+    uint8_t* s = static_cast<uint8_t*>(arg1);
+    uint8_t* desc = static_cast<uint8_t*>(arg2);
+
+    uint16_t* tree = *reinterpret_cast<uint16_t**>(desc + 0x0);
+    uint8_t* stat_desc = *reinterpret_cast<uint8_t**>(desc + 0x8);
+    uint16_t* stree = *reinterpret_cast<uint16_t**>(stat_desc + 0x0);
+    int32_t elems = *reinterpret_cast<int32_t*>(stat_desc + 0xC);
+
+    int32_t max_code = -1;
+    int32_t* heap = reinterpret_cast<int32_t*>(s + 0xb54);
+    uint8_t* depth = s + 0x1450;
+
+    *reinterpret_cast<int32_t*>(s + 0x1448) = 0;
+    *reinterpret_cast<int32_t*>(s + 0x144c) = 0x23d;
+
+    for (int32_t n = 0; n < elems; ++n) {
+        if (tree[2 * n] != 0) {
+            int32_t heap_len = *reinterpret_cast<int32_t*>(s + 0x1448) + 1;
+            *reinterpret_cast<int32_t*>(s + 0x1448) = heap_len;
+            heap[heap_len] = n;
+            max_code = n;
+            depth[n] = 0;
+        } else {
+            tree[2 * n + 1] = 0;
+        }
+    }
+
+    while (*reinterpret_cast<int32_t*>(s + 0x1448) < 2) {
+        int32_t node;
+        if (max_code < 2) {
+            ++max_code;
+            node = max_code;
+        } else {
+            node = 0;
+        }
+        int32_t heap_len = *reinterpret_cast<int32_t*>(s + 0x1448) + 1;
+        *reinterpret_cast<int32_t*>(s + 0x1448) = heap_len;
+        heap[heap_len] = node;
+        tree[2 * node] = 1;
+        depth[node] = 0;
+        *reinterpret_cast<int32_t*>(s + 0x16a0) -= 1;
+        if (stree != nullptr) {
+            *reinterpret_cast<int32_t*>(s + 0x16a4) -= static_cast<int32_t>(stree[2 * node + 1]);
+        }
+    }
+
+    *reinterpret_cast<int32_t*>(desc + 0x4) = max_code;
+
+    for (int32_t n = *reinterpret_cast<int32_t*>(s + 0x1448) / 2; n >= 1; --n) {
+        ext_007C4370(s, tree, n);
+    }
+
+    int32_t node = elems;
+    do {
+        int32_t n = heap[1];
+        int32_t heap_len = *reinterpret_cast<int32_t*>(s + 0x1448);
+        heap[1] = heap[heap_len];
+        *reinterpret_cast<int32_t*>(s + 0x1448) = heap_len - 1;
+        ext_007C4370(s, tree, 1);
+
+        int32_t m = heap[1];
+
+        int32_t heap_max = *reinterpret_cast<int32_t*>(s + 0x144c) - 1;
+        *reinterpret_cast<int32_t*>(s + 0x144c) = heap_max;
+        heap[heap_max] = n;
+
+        heap_max -= 1;
+        *reinterpret_cast<int32_t*>(s + 0x144c) = heap_max;
+        heap[heap_max] = m;
+
+        tree[2 * node] = static_cast<uint16_t>(tree[2 * m] + tree[2 * n]);
+        uint8_t d = (depth[n] >= depth[m]) ? depth[n] : depth[m];
+        depth[node] = static_cast<uint8_t>(d + 1);
+        tree[2 * m + 1] = static_cast<uint16_t>(node);
+        tree[2 * n + 1] = static_cast<uint16_t>(node);
+
+        heap[1] = node;
+        ++node;
+        ext_007C4370(s, tree, 1);
+    } while (*reinterpret_cast<int32_t*>(s + 0x1448) >= 2);
+
+    int32_t heap_max = *reinterpret_cast<int32_t*>(s + 0x144c) - 1;
+    *reinterpret_cast<int32_t*>(s + 0x144c) = heap_max;
+    heap[heap_max] = heap[1];
+
+    ext_007C4450(s, desc);
+    ext_007C4660(tree, max_code, reinterpret_cast<const uint16_t*>(s + 0xb34));
+}
+} // namespace lift_007C4150

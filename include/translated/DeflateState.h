@@ -8,13 +8,17 @@
 // Recovered field layout for DeflateState:
 namespace lifted_layout {
 struct DeflateState_Fields {
-    // +0xB34 uint16_t[16]             bl_count  (evidence: 0x007C4450)
+    // +0xB34 uint16_t[16]             bl_count  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0xB34
+    // +0xB34 uint16_t[]               bl_count  (evidence: 0x007C4150) // CONFLICT: multiple definitions at +0xB34
     // +0xB54 int32_t[573]             heap  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0xB54
-    // +0xB54 int32_t[]                heap  (evidence: 0x007C4370) // CONFLICT: multiple definitions at +0xB54
-    // +0x1448 int32_t                  heap_len  (evidence: 0x007C4370)
-    // +0x144C int32_t                  heap_len  (evidence: 0x007C4450)
-    // +0x1450 uint8_t[]                depth  (evidence: 0x007C4370)
-    // +0x16A0 uint32_t                 opt_len  (evidence: 0x007C4450)
-    // +0x16A4 uint32_t                 static_len  (evidence: 0x007C4450)
+    // +0xB54 int32_t[]                heap  (evidence: 0x007C4150, 0x007C4370) // CONFLICT: multiple definitions at +0xB54
+    // +0x1448 int32_t                  heap_len  (evidence: 0x007C4150, 0x007C4370)
+    // +0x144C int32_t                  heap_len  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0x144C
+    // +0x144C int32_t                  heap_max  (evidence: 0x007C4150) // CONFLICT: multiple definitions at +0x144C
+    // +0x1450 uint8_t[]                depth  (evidence: 0x007C4150, 0x007C4370)
+    // +0x16A0 int32_t                  opt_len  (evidence: 0x007C4150) // CONFLICT: multiple definitions at +0x16A0
+    // +0x16A0 uint32_t                 opt_len  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0x16A0
+    // +0x16A4 int32_t                  static_len  (evidence: 0x007C4150) // CONFLICT: multiple definitions at +0x16A4
+    // +0x16A4 uint32_t                 static_len  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0x16A4
 };
 } // namespace lifted_layout
