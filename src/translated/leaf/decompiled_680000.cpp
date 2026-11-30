@@ -6546,3 +6546,39 @@ void* fn_006896F0(void* self, void* other) {
     return self;
 }
 } // namespace lift_006896F0
+
+// [0x00689F90]
+namespace lift_00689F90 {
+// @name Record56::assign_00689F90
+// @class Record56
+// @summary Copy-assigns a 0x38-byte record, including its nested 0x38-byte record vector at +0x20, and returns this.
+// @field Record56 +0x00 uint8_t field_0x00
+// @field Record56 +0x01 uint8_t field_0x01
+// @field Record56 +0x02 uint8_t field_0x02
+// @field Record56 +0x03 uint8_t field_0x03
+// @field Record56 +0x04 uint32_t field_0x04
+// @field Record56 +0x08 uint32_t field_0x08
+// @field Record56 +0x0c uint32_t field_0x0c
+// @field Record56 +0x10 double field_0x10
+// @field Record56 +0x18 double field_0x18
+// @field Record56 +0x20 uint8_t field_0x20
+// @field Record56 +0x30 double field_0x30
+
+
+extern void* __thiscall ext_006896F0(void* self, const void* other);
+
+void* __thiscall sub_00689F90(uint8_t* self, const uint8_t* other) {
+    lift_field<uint8_t>(self, 0x00) = lift_field<const uint8_t>(other, 0x00);
+    lift_field<uint8_t>(self, 0x01) = lift_field<const uint8_t>(other, 0x01);
+    lift_field<uint8_t>(self, 0x02) = lift_field<const uint8_t>(other, 0x02);
+    lift_field<uint8_t>(self, 0x03) = lift_field<const uint8_t>(other, 0x03);
+    lift_field<uint32_t>(self, 0x04) = lift_field<const uint32_t>(other, 0x04);
+    lift_field<uint32_t>(self, 0x08) = lift_field<const uint32_t>(other, 0x08);
+    lift_field<uint32_t>(self, 0x0c) = lift_field<const uint32_t>(other, 0x0c);
+    lift_field<double>(self, 0x10) = lift_field<const double>(other, 0x10);
+    lift_field<double>(self, 0x18) = lift_field<const double>(other, 0x18);
+    ext_006896F0(self + 0x20, other + 0x20);
+    lift_field<double>(self, 0x30) = lift_field<const double>(other, 0x30);
+    return self;
+}
+} // namespace lift_00689F90
