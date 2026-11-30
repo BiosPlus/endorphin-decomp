@@ -6571,3 +6571,27 @@ extern uint8_t __thiscall fn_006D6CF0(void* ecx, const char* s) {
     return ext_006D5AD0(ecx, s);
 }
 } // namespace lift_006D6CF0
+
+// [0x006D5940] sub_006D5940 (112 bytes)
+namespace lift_006D5940 {
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern const char mem_00AA8788[];  // "Cluster"
+extern const char mem_00AA8E7C[];  // "Deformer::"
+extern const char mem_00AA8794[];  // "SubDeformer::"
+
+// @name getDeformerPrefix_006D5940
+// @summary Returns "SubDeformer::" if the given name equals "Cluster" (case-insensitive), otherwise "Deformer::".
+const char* fn_006D5940(const char* name) {
+    alignas(4) uint8_t str[0x4c] = {};
+    ext_006B9D80(str, name);
+    const char* result = mem_00AA8E7C;
+    if (ext_006BA6C0(str, mem_00AA8788) == 0) {
+        result = mem_00AA8794;
+    }
+    ext_006B9D70(str);
+    return result;
+}
+} // namespace lift_006D5940
