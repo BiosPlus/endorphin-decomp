@@ -4736,3 +4736,29 @@ void* __thiscall fn_005A0F70(void* self, const MsvcStringParam* key) {
     return ext_005DF5C0(base + 0x58c, *key);
 }
 } // namespace lift_005A0F70
+
+// [0x005A19D0]
+namespace lift_005A19D0 {
+// @name SceneManager::removeObjectFromNamedOwner
+// @class SceneManager
+// @summary Looks up an owner by name in the map at +0x598 and removes an object by name from it.
+// @field SceneManager +0x598 TreeMap ownerMap
+
+struct MsvcStringParam {
+    uint32_t data[7];
+};
+
+extern void* mem_00924FE0;
+void* ext_005DF5C0(void* self, MsvcStringParam key);
+void __thiscall ext_005BF4E0(void* self, const MsvcStringParam* key);
+
+void __thiscall fn_005A19D0(void* self, const MsvcStringParam* ownerName, const MsvcStringParam* objectName) {
+    (void)mem_00924FE0;
+    void* ownerMap = static_cast<uint8_t*>(self) + 0x598;
+    if (!ext_005DF5C0(ownerMap, *ownerName)) {
+        return;
+    }
+    void* owner = ext_005DF5C0(ownerMap, *ownerName);
+    ext_005BF4E0(owner, objectName);
+}
+} // namespace lift_005A19D0
