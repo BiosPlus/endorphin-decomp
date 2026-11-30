@@ -189,3 +189,85 @@ void __stdcall fn_00514820(void* self, void* visitor) {
     }
 }
 } // namespace lift_00514820
+
+// [0x00522F00] Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue>::vfunc_3 (206 bytes)
+namespace lift_00522F00 {
+// Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2); returns arg1).
+extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2);
+// Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, no-op stub; invoked with ecx = frame temp).
+extern void ext_00493D90(void* self);
+// MSVCR80!_invalid_parameter_noinfo IAT slot (address held in the slot).
+extern int mem_00925134;
+
+static inline void* lift_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t lift_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Calls through the IAT slot (the original `call dword ptr [0x925134]`).
+static void lift_invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// Virtual slot 0 of the functor object (a2): returns bool, takes (this, arg1, arg2).
+typedef uint8_t (*FunctorSlot0Fn)(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Properties::SequenceType::vfunc_3
+// @class Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue>
+// @summary Walks the 40-byte element range [+0x04, +0x08) of the container, calling ext_00494FF0 on each element and feeding the resulting pair to functor slot 0 (a2); stops at the first false result.
+// @field Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue> +0x04 uint32_t field_0x04
+// @field Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue> +0x08 uint32_t field_0x08
+void fn_00522F00(void* a1, void* a2) {
+    // ebx = *a1: the container object.
+    void* const ebx = lift_ptr(lift_field<uint32_t>(a1, 0));
+    // esi = container +0x04 (iterator, stride 0x28).
+    uint32_t esi = lift_field<uint32_t>(ebx, 0x04);
+    if (!(esi <= lift_field<uint32_t>(ebx, 0x08))) {
+        lift_invalid_parameter();
+    }
+
+    // edi = functor object.
+    void* const edi = a2;
+    // Stack temporaries: frame[6] = esp+0x18 (dtor-ish temp), frame[7..8] = out pair at esp+0x1c.
+    uint32_t frame[12] = {};
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(ebx, 0x08);
+        if (!(lift_field<uint32_t>(ebx, 0x04) <= end)) {
+            lift_invalid_parameter();
+        }
+        if (esi == end) {
+            break;
+        }
+        if (!(esi < lift_field<uint32_t>(ebx, 0x08))) {
+            lift_invalid_parameter();
+        }
+
+        // eax = ext_00494FF0(&pair, esi); the pair is read back from the returned pointer.
+        const uint32_t retp = ext_00494FF0(lift_u32(&frame[7]), esi);
+        void* const pair = lift_ptr(retp);
+        const uint32_t pairFirst = lift_field<uint32_t>(pair, 0);
+        const uint32_t pairSecond = lift_field<uint32_t>(pair, 4);
+
+        // edx = vtable(edi)[0]; call it with (edi, pair[0], pair[1]).
+        void* const vtable = lift_ptr(lift_field<uint32_t>(edi, 0));
+        const uint32_t slot0 = lift_field<uint32_t>(vtable, 0);
+        const uint8_t bl = reinterpret_cast<FunctorSlot0Fn>(static_cast<uintptr_t>(slot0))(
+            edi, pairFirst, pairSecond);
+
+        // Temp cleanup call (AddCharacterDialog::vfunc_3) on esp+0x18.
+        ext_00493D90(&frame[6]);
+
+        if (bl == 0) {
+            break;
+        }
+        if (!(esi < lift_field<uint32_t>(ebx, 0x08))) {
+            lift_invalid_parameter();
+        }
+        esi += 0x28;
+    }
+}
+} // namespace lift_00522F00
