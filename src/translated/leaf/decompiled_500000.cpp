@@ -9124,3 +9124,79 @@ void* fn_00507690(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00507690
+
+// [0x00505F00] sub_00505F00 (293 bytes)
+namespace lift_00505F00 {
+// Known callee 0x00490920: sub_00490920 (Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).)
+extern void ext_00490920(void* self);
+// Callee 0x00490690: sub_00490690 (cdecl, 3 args: range first, range last, destination)
+extern void ext_00490690(const void* first, const void* last, void* dest);
+// Known callee 0x00599C10: sub_00599C10 (thiscall: self, first, last, out; returns new end pointer)
+extern void* ext_00599C10(void* self, const void* first, const void* last, void* out);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl, 1 arg)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00490640: Unknown::initElementRange8_00490640 (thiscall; returns false when count is 0)
+extern bool ext_00490640(void* self, uint32_t count);
+
+// @name Unknown::assignRangeFrom8ByteVector
+// @class Unknown
+// @summary Copy-assigns the 8-byte-element range vector `src` into self (begin/end/cap at +0x04/+0x08/+0x0C), reusing storage when it fits and reallocating otherwise; returns self.
+// @field Unknown +0x04 void* rangeBegin
+// @field Unknown +0x08 void* rangeEnd
+// @field Unknown +0x0C void* rangeCap
+static ptrdiff_t elemCount8(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return (reinterpret_cast<ptrdiff_t>(last) - reinterpret_cast<ptrdiff_t>(first)) / 8;
+}
+
+void* fn_00505F00(void* self, void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    uint8_t* srcBegin = lift_field<uint8_t*>(src, 0x04);
+    uint8_t* srcEnd = lift_field<uint8_t*>(src, 0x08);
+    ptrdiff_t srcCount = (srcBegin != nullptr) ? elemCount8(srcBegin, srcEnd) : 0;
+
+    if (srcBegin == nullptr || srcCount == 0) {
+        ext_00490920(self);
+        return self;
+    }
+
+    uint8_t* selfBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* selfEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* selfCap = lift_field<uint8_t*>(self, 0x0C);
+    ptrdiff_t selfSize = elemCount8(selfBegin, selfEnd);
+
+    if (srcCount <= selfSize) {
+        // Fits in current element count: copy into existing storage.
+        ext_00490690(srcBegin, srcEnd, selfBegin);
+        lift_field<uint8_t*>(self, 0x08) = selfBegin + srcCount * 8;
+        return self;
+    }
+
+    ptrdiff_t selfCapCount = elemCount8(selfBegin, selfCap);
+    if (srcCount <= selfCapCount) {
+        // Fits in capacity: overwrite the first selfSize elements, then append the rest.
+        uint8_t* mid = srcBegin + selfSize * 8;
+        ext_00490690(srcBegin, mid, selfBegin);
+        void* newEnd = ext_00599C10(self, mid, srcEnd, selfEnd);
+        lift_field<void*>(self, 0x08) = newEnd;
+        return self;
+    }
+
+    // Needs reallocation.
+    if (selfBegin != nullptr) {
+        ext_006A5C5C(selfBegin);
+    }
+    if (!ext_00490640(self, static_cast<uint32_t>(srcCount))) {
+        return self;
+    }
+    selfBegin = lift_field<uint8_t*>(self, 0x04);
+    void* newEnd = ext_00599C10(self, srcBegin, srcEnd, selfBegin);
+    lift_field<void*>(self, 0x08) = newEnd;
+    return self;
+}
+} // namespace lift_00505F00
