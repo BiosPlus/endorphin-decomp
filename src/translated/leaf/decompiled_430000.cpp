@@ -9336,3 +9336,55 @@ void* fn_0043CB90(void* self, void* a1) {
     return self;
 }
 } // namespace lift_0043CB90
+
+// [0x0043A910]
+namespace lift_0043A910 {
+extern bool ext_0043A840(void* self, const void* value);
+extern void* ext_004276B0(void* dst, const void* src);
+extern void* ext_00434C40();
+extern void ext_004142E0(void* self, const void* arg1, const void* arg2);
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009D1278;
+
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::insertUniqueOrThrow_0043A910
+// @class Unknown
+// @summary Copies the name and value strings, runs the uniqueness insert; on failure with throw_if_exists set, builds a prefixed message from the name and throws.
+
+bool __thiscall fn_0043A910(void* this_ptr, const void* name_ptr, const void* value_ptr, uint8_t throw_if_exists) {
+    uint8_t name_copy[0x1c];   // std::string (MSVCP80 layout)
+    uint8_t value_copy[0x1c];  // std::string (MSVCP80 layout)
+    uint8_t key_str[0x1c];     // std::string (MSVCP80 layout)
+    uint8_t exc_obj[0x30];
+
+    // MSVCP80 basic_string copy constructor via IAT slot.
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(name_copy, name_ptr);
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(value_copy, value_ptr);
+
+    bool inserted = ext_0043A840(this_ptr, name_copy);
+
+    // MSVCP80 basic_string destructor via IAT slot (reverse order).
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(value_copy);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(name_copy);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (throw_if_exists == 0) {
+        return false;
+    }
+
+    ext_004276B0(key_str, name_ptr);
+    void* prefix = ext_00434C40();
+    ext_004142E0(exc_obj, prefix, key_str);
+    ext_006A6DD2(exc_obj, &mem_009D1278);
+
+    return false;
+}
+} // namespace lift_0043A910
