@@ -6296,3 +6296,95 @@ void __thiscall sub_0047A7F0(void* self, void* /*unused*/, const void* key) {
     }
 }
 } // namespace lift_0047A7F0
+
+// [0x0047C7F0]
+namespace lift_0047C7F0 {
+// @name Unknown::collectMatchingObjects
+// @class Unknown
+// @summary Clears destination vector and appends pointers from this+0x30..0x38 whose vtable+0xF8 is 2 or 6 and +0x168 equals filterValue.
+// @field Unknown +0x30 uint32_t vec_proxy
+// @field Unknown +0x34 uint32_t vec_begin
+// @field Unknown +0x38 uint32_t vec_end
+
+extern void (*mem_00925134)(void);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+
+void __thiscall fn_0047C7F0(void* self, void* dst, uint32_t filterValue) {
+    uint32_t dst_end = lift_field<uint32_t>(dst, 0x8);
+    if (lift_field<uint32_t>(dst, 0x4) > dst_end) {
+        mem_00925134();
+    }
+    uint32_t dst_begin = lift_field<uint32_t>(dst, 0x4);
+    if (dst_begin > lift_field<uint32_t>(dst, 0x8)) {
+        mem_00925134();
+    }
+
+    void* sret_pair[2] = {nullptr, nullptr};
+    ext_00596660(
+        dst,
+        sret_pair,
+        dst,
+        reinterpret_cast<int32_t*>(static_cast<uintptr_t>(dst_begin)),
+        dst,
+        reinterpret_cast<int32_t*>(static_cast<uintptr_t>(dst_end))
+    );
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x34);
+    if (cur > lift_field<uint32_t>(self, 0x38)) {
+        mem_00925134();
+    }
+    void* vec = reinterpret_cast<uint8_t*>(self) + 0x30;
+
+    while (true) {
+        uint32_t vec_end = lift_field<uint32_t>(vec, 0x8);
+        if (lift_field<uint32_t>(vec, 0x4) > vec_end) {
+            mem_00925134();
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (cur == vec_end) {
+            break;
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+            mem_00925134();
+        }
+
+        void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        auto vfn = *reinterpret_cast<uint32_t(__thiscall**)(void*)>(*reinterpret_cast<uintptr_t*>(obj) + 0xF8);
+        uint32_t kind = vfn(obj);
+
+        bool match = (kind == 6);
+        if (!match) {
+            if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+                mem_00925134();
+            }
+            obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+            vfn = *reinterpret_cast<uint32_t(__thiscall**)(void*)>(*reinterpret_cast<uintptr_t*>(obj) + 0xF8);
+            match = (vfn(obj) == 2);
+        }
+
+        if (match) {
+            if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+                mem_00925134();
+            }
+            obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+            if (lift_field<uint32_t>(obj, 0x168) == filterValue) {
+                if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+                    mem_00925134();
+                }
+                ext_0041A920(dst, cur);
+            }
+        }
+
+        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_0047C7F0
