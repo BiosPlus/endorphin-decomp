@@ -5718,3 +5718,59 @@ uint32_t __thiscall fn_004111C0(void* self, int32_t index)
     return ext_00412E60(self, index);
 }
 } // namespace lift_004111C0
+
+// [0x00413F90] sub_00413F90 (210 bytes)
+namespace lift_00413F90 {
+// Known callee 0x00454BA0: sub_00454BA0 (Destructor tail-call: restores vtable mem_0093652C and tail-calls base destructor sub_00455EB0.)
+extern void ext_00454BA0(void* self);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+extern int mem_009242F4;
+extern int mem_0092C26C;
+extern int mem_0092A23C;
+
+// @name Unknown::destructWithMemberCleanup_00413F90
+// @class Unknown
+// @summary Derived-class destructor: sets vtables, releases owned sub-objects via their scalar-deleting dtor (slot 0), then tail-calls the base destructor.
+// @field Unknown +0x0 void* vptr
+// @field Unknown +0x12c uint8_t field_0x12c
+// @field Unknown +0x144 uint8_t field_0x144
+// @field Unknown +0x198 void* field_0x198
+// @field Unknown +0x1a0 void* field_0x1a0
+// @field Unknown +0x1a4 void* field_0x1a4
+// @field Unknown +0x1a8 void* field_0x1a8
+// @field Unknown +0x1b4 void* field_0x1b4
+void fn_00413F90(void* self) {
+    // Exception-frame (SEH) setup/teardown is not modeled; only the normal path is lifted.
+    lift_field<void*>(self, 0x0) = &mem_0092C26C;
+
+    // Sub-object at +0x1b4: set its vtable, then call thunk_MFC80_ord_1934 with it as `this`.
+    lift_field<void*>(self, 0x1b4) = &mem_0092A23C;
+    ext_006A5FF2(static_cast<uint8_t*>(self) + 0x1b4);
+
+    // Release three owned objects (if non-null) via vtable slot 0 with arg 1 (scalar deleting dtor).
+    for (ptrdiff_t off : {ptrdiff_t{0x1a8}, ptrdiff_t{0x1a4}, ptrdiff_t{0x1a0}}) {
+        void* obj = lift_field<void*>(self, off);
+        if (obj != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[0])(obj, 1);
+        }
+    }
+
+    // Sub-object at +0x198: set its vtable, then call thunk_MFC80_ord_1934 with it as `this`.
+    lift_field<void*>(self, 0x198) = &mem_0092A23C;
+    ext_006A5FF2(static_cast<uint8_t*>(self) + 0x198);
+
+    // Sub-object at +0x144: thunk_MFC80_ord_620 with it as `this`.
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x144);
+
+    // Sub-object at +0x12c: MFC80!ord_578 through its IAT slot, `this` = +0x12c.
+    // (The SEH state push of -1 in the asm is not an argument and is not modeled.)
+    (*reinterpret_cast<void(__thiscall**)(void*)>(&mem_009242F4))(static_cast<uint8_t*>(self) + 0x12c);
+
+    // Tail-call the base destructor with ecx = self.
+    ext_00454BA0(self);
+}
+} // namespace lift_00413F90
