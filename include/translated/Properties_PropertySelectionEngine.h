@@ -10,7 +10,7 @@
 // Recovered field layout for Properties::PropertySelectionEngine:
 namespace lifted_layout {
 struct Properties_PropertySelectionEngine_Fields {
-    // +0x8   void*                    field_0x08  (evidence: 0x004AEE40)
+    // +0x8   void*                    field_0x08  (evidence: 0x004AECA0, 0x004AEE40)
     // +0xC   void*                    field_0x0C  (evidence: 0x004AEE40)
 };
 } // namespace lifted_layout

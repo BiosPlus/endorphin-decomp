@@ -26,3 +26,19 @@ void fn_004AEE40(void* self, DWORD value) {
     lift_field<DWORD>(lift_field<void*>(self, 0x0C), 0x4C) = value;
 }
 } // namespace lift_004AEE40
+
+// [0x004AECA0]
+namespace lift_004AECA0 {
+// @name Properties::PropertySelectionEngine::vfunc_3
+// @class Properties::PropertySelectionEngine
+// @summary Forwards selection change notification to field_0x08 with booleanized third argument
+// @field Properties::PropertySelectionEngine +0x08 void* field_0x08
+
+
+extern int __thiscall ext_00677FB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+
+int __thiscall fn_004AECA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    void* target = lift_field<void*>(self, 0x08);
+    return ext_00677FB0(target, a1, a2, a3 != 0 ? 1u : 0u);
+}
+} // namespace lift_004AECA0
