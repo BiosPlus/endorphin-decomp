@@ -9006,3 +9006,68 @@ void* fn_006205B0(void* src) {
     return ext_00629DA0(mem);
 }
 } // namespace lift_006205B0
+
+// [0x006291D0]
+namespace lift_006291D0 {
+// @name MetaBodyOrientationSensor::MetaBodyOrientationSensor
+// @class MetaBodyOrientationSensor
+// @summary Constructor: initializes MetaBodySensor base, sets identity matrices at +0x30 and +0x54, and computes initial orientation matrix at +0x54 from body transform.
+// @field MetaBodyOrientationSensor +0x00 void* vtable
+// @field MetaBodyOrientationSensor +0x28 void* body
+// @field MetaBodyOrientationSensor +0x30 float[9] field_0x30
+// @field MetaBodyOrientationSensor +0x54 float[9] orientationMatrix
+
+
+extern uint32_t mem_00B40640;
+
+extern void __thiscall ext_005FF240(void* self, uint32_t arg);
+extern void* __thiscall ext_0067E110(const void* self, void* out);
+extern void __thiscall ext_00554490(void* self, const float* src);
+
+void* __thiscall fn_006291D0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    (void)arg2;
+    (void)arg3;
+    (void)arg4;
+
+    ext_005FF240(self, arg1);
+    *reinterpret_cast<uint32_t*>(self) = 0x00977FB4u;
+
+    float* mat30 = reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x30);
+    float* mat54 = reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x54);
+    for (int i = 0; i < 9; ++i) {
+        mat30[i] = 0.0f;
+        mat54[i] = 0.0f;
+    }
+    mat30[0] = 1.0f;
+    mat30[4] = 1.0f;
+    mat30[8] = 1.0f;
+    mat54[0] = 1.0f;
+    mat54[4] = 1.0f;
+    mat54[8] = 1.0f;
+
+    float tmp[9];
+    uint8_t* body = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x28);
+    void* iface = body + 0x04;
+    using GetTransformFn = const void* (__thiscall*)(void*, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(iface);
+    const void* xform = reinterpret_cast<GetTransformFn>(vtable[0x14 / 4])(iface, mem_00B40640);
+
+    const float* extracted = static_cast<const float*>(ext_0067E110(xform, tmp));
+    for (int i = 0; i < 9; ++i) {
+        mat54[i] = extracted[i];
+    }
+
+    body = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x28);
+    uint8_t* sub = *reinterpret_cast<uint8_t**>(body + 0x20C);
+    if (*reinterpret_cast<uint32_t*>(sub + 0x190) != 0) {
+        uint8_t* subObj = *reinterpret_cast<uint8_t**>(sub + 0x228);
+        void* subIface = subObj + 0x04;
+        auto subVtable = *reinterpret_cast<void***>(subIface);
+        const void* subXform = reinterpret_cast<GetTransformFn>(subVtable[0x14 / 4])(subIface, mem_00B40640);
+        ext_0067E110(subXform, tmp);
+        ext_00554490(mat54, tmp);
+    }
+
+    return self;
+}
+} // namespace lift_006291D0
