@@ -8200,3 +8200,30 @@ void fn_005AFD70(void* self) {
     erase_tree_at(self, 0x04, ext_005AE4E0);
 }
 } // namespace lift_005AFD70
+
+// [0x005A3D40] sub_005A3D40 (128 bytes)
+namespace lift_005A3D40 {
+// Known callee 0x005B0CA0: initNodeWithMapsAndMatrix (Initializes vtables, two empty tree/map sentinel nodes, a 4x4 identity matrix, a std::string, and a trailing dword.)
+extern void ext_005B0CA0(void* self);
+// Known callee 0x0065C830: AVIIO::vfunc_8 (Reads a file into a string, validates its trailing 16-byte key, strips it, then hands the result to the virtual load slot; falls back to alternate loaders on key mismatch.)
+extern uint8_t ext_0065C830(void* self, const char* path, const void* arg2);
+// Known callee 0x005A17D0: Unknown::applyNamedTransforms (Walks a node chain from p+0x1c, finds each node's named object, copies a 4x4 matrix into it, then copies a matrix into a subobject and refreshes the tree under self.)
+extern void ext_005A17D0(void* self, void* obj, uint32_t arg);
+// Known callee 0x005B0D90: Unknown::reset_005B0D90 (Sets vtables, destroys the std::string at +0x64, erases both tree-like members (heads at +0x1C and +0x0C), frees their header nodes, zeroes head/size, then calls ext_0065C660 on self.)
+extern void ext_005B0D90(void* self);
+extern int mem_00B40640;
+
+// @name Unknown::loadAndApplyTransforms
+// @class Unknown
+// @summary Initializes a local loader object, loads the file at path into it, applies the global transform arg to self, then tears the local object down.
+void fn_005A3D40(void* self, const char* path) {
+    // Local loader object lives in the frame at [ebp-0x9c]; its exact size is not
+    // recovered, so reserve the span up to the saved-state slots at [ebp-0x10].
+    alignas(8) unsigned char loader[0x8C];
+
+    ext_005B0CA0(loader);
+    ext_0065C830(loader, path, nullptr);
+    ext_005A17D0(self, loader, static_cast<uint32_t>(mem_00B40640));
+    ext_005B0D90(loader);
+}
+} // namespace lift_005A3D40
