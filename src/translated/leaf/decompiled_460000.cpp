@@ -6261,3 +6261,78 @@ bool fn_0046FD40(void* self) {
     return ext_00662140(cursor);
 }
 } // namespace lift_0046FD40
+
+// [0x00469CC0] sub_00469CC0 (366 bytes)
+namespace lift_00469CC0 {
+extern void __thiscall ext_00472350(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+extern void __thiscall ext_00469040(void* self);
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_0048E2E0(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00666670(void* self, void* arg);
+extern void __thiscall ext_006667D0(void* self);
+extern void __thiscall ext_0046F930(void* self);
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+// @name Unknown::dispatchAllEntries_00469CC0
+// @class Unknown
+// @summary Pauses/releases this->+0x14 via refcount mem_00AD89B4, iterates all entries in the global owner's +0x26c->[+0x34,+0x38) vector, constructs a 0x1c object for each, dispatches it through this->+0x38, and resumes this->+0x14 when the refcount hits zero.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x38 void* field_0x38
+// @field TimerState +0x153 uint8_t field_0x153
+void __thiscall fn_00469CC0(void* self) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    void* timer_obj = lift_field<void*>(self, 0x14);
+    if (timer_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(timer_obj, 0x153) = 1;
+            ext_00472350(timer_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    uint8_t* owner = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    uint8_t* sub = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(owner, 0x26C)));
+
+    const uint32_t begin0 = lift_field<uint32_t>(sub, 0x34);
+    if (begin0 != 0) {
+        const int32_t count0 = static_cast<int32_t>(lift_field<uint32_t>(sub, 0x38) - begin0) >> 2;
+        if (count0 != 0) {
+            alignas(8) uint8_t tmp_string[0x18] = {};
+            uint8_t acquired[0x8] = {};
+
+            ext_00666320(acquired, lift_field<void*>(self, 0x38), tmp_string);
+            ext_00469040(self);
+
+            uint32_t cur = lift_field<uint32_t>(sub, 0x34);
+            while (cur != lift_field<uint32_t>(sub, 0x38)) {
+                void* obj = ext_006A5C62(0x1C);
+                if (obj != nullptr) {
+                    const uint32_t entry = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+                    obj = ext_0048E2E0(obj, sub, entry);
+                }
+                ext_00666670(lift_field<void*>(self, 0x38), obj);
+                cur += 4;
+            }
+
+            ext_006667D0(acquired);
+        }
+    }
+
+    if (timer_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(timer_obj, 0x153) = 0;
+            ext_0046F930(timer_obj);
+        }
+    }
+}
+} // namespace lift_00469CC0
