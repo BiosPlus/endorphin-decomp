@@ -5832,3 +5832,67 @@ uint32_t fn_00682420(const void* key) {
     return 0;
 }
 } // namespace lift_00682420
+
+// [0x00688490] sub_00688490 (218 bytes)
+namespace lift_00688490 {
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30
+// (builds exception object at self from arg1 + literals + arg2; returns self)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (forwards to _CxxThrowException)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+
+// IAT slot for MSVCP80 basic_string operator== (replaced below by std::string ==).
+extern int mem_00924FC4;
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern int mem_00925134;
+// IAT slot for MSVCP80 basic_string(const char*) ctor.
+extern int mem_00924FE4;
+// .rdata literal "ChildElement".
+extern int mem_0098D8E0;
+// ThrowInfo for the exception thrown when no record matches.
+extern int mem_009D3748;
+
+// Bounds-failure path: the original calls MSVCR80!_invalid_parameter_noinfo
+// (IAT slot mem_00925134) and continues. Only the slot reference is kept.
+static void invalid_parameter_noinfo() {
+    (void)&mem_00925134;
+}
+
+// @name Unknown::FindChildElementRecord
+// @class Unknown
+// @summary Scans the 0x2c-byte record array bounded by field_0x134/field_0x138 for a record whose std::string at +0x10 equals the argument; returns that record's pointer, or throws an exception built from "ChildElement" if none match
+// @field Unknown +0x134 uint8_t* field_0x134
+// @field Unknown +0x138 uint8_t* field_0x138
+void* __thiscall fn_00688490(void* self, const void* name) {
+    (void)&mem_00924FC4;
+
+    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x134));
+    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x138));
+
+    if (begin > end) {
+        invalid_parameter_noinfo();
+    }
+
+    for (uintptr_t cur = begin; cur != end; cur += 0x2c) {
+        if (cur >= end) {
+            invalid_parameter_noinfo();
+        }
+
+        const auto& key = *reinterpret_cast<const std::string*>(
+            reinterpret_cast<const uint8_t*>(cur) + 0x10);
+        const auto& want = *static_cast<const std::string*>(name);
+        if (key == want) {
+            return reinterpret_cast<void*>(cur);
+        }
+    }
+
+    // Not found: build "ChildElement"-based exception object and throw it.
+    // IAT slot for std::string(const char*) ctor.
+    (void)&mem_00924FE4;
+    std::string child(reinterpret_cast<const char*>(&mem_0098D8E0));
+    alignas(8) unsigned char exc[0x40] = {};
+    ext_0041FF30(exc, &child, name);
+    ext_006A6DD2(exc, &mem_009D3748);
+    return nullptr;
+}
+} // namespace lift_00688490
