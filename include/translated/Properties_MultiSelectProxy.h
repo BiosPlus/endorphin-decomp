@@ -14,6 +14,8 @@ struct Properties_MultiSelectProxy_Fields {
     // +0x14  void**                   targets_begin  (evidence: 0x004EFC40)
     // +0x18  void**                   targets_end  (evidence: 0x004EFC40)
     // +0x30  int32_t                  target_count  (evidence: 0x004EFC40)
+    // +0x38  void*                    field_0x38  (evidence: 0x004F27A0)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x004F27A0)
     // +0x234 uint8_t                  prop_map  (evidence: 0x004EFC40)
 };
 } // namespace lifted_layout

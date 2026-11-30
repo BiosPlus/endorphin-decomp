@@ -99,3 +99,24 @@ void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
     ext_006667D0(&arg0);
 }
 } // namespace lift_004EFC40
+
+// [0x004F27A0]
+namespace lift_004F27A0 {
+// @name Properties::MultiSelectProxy::vfunc_0_off_4
+// @class Properties::MultiSelectProxy
+// @summary Event listener callback (offset +0x4) that forwards event type 1 to ext_004F2750.
+// @field Properties::MultiSelectProxy +0x38 void* field_0x38
+// @field Properties::MultiSelectProxy +0x48 uint32_t field_0x48
+
+
+extern void __thiscall ext_004F2750(void* self, void* arg1, uint32_t arg2);
+
+void __thiscall fn_004F27A0(void* self, uint32_t event_type) {
+    if (event_type == 1) {
+        uint32_t val = lift_field<uint32_t>(self, 0x44);
+        void* ptr = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + 0x34);
+        void* base_self = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) - 0x4);
+        ext_004F2750(base_self, ptr, val);
+    }
+}
+} // namespace lift_004F27A0
