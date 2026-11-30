@@ -6170,3 +6170,45 @@ void* __thiscall fn_004B4890(void* self, void* child) {
     return child;
 }
 } // namespace lift_004B4890
+
+// [0x004B1010]
+namespace lift_004B1010 {
+// @name Unknown::saveTagsAndFieldsToXML_004B1010
+// @class Unknown
+// @summary Creates child nodes under xmlNode for a tag, the name string at self+0x04, and the values at self+0x20 and self+0x01/0x02 (bytes), then returns xmlNode.
+// @field Unknown +0x01 uint8_t field_0x1
+// @field Unknown +0x02 uint8_t field_0x2
+// @field Unknown +0x04 std::string field_0x4
+// @field Unknown +0x20 int32_t field_0x20
+
+void* __thiscall ext_00640110(void* self, uint32_t tag);
+void __thiscall ext_00427550(void* self, const char* name);
+void __cdecl ext_00640A50(void* unused, int32_t a1);
+void __cdecl ext_00640A80(void* child, uint8_t flag);
+
+extern uint32_t mem_00A9F628;
+extern uint32_t mem_00A9F578;
+extern uint32_t mem_00A9F704;
+extern uint32_t mem_00A9F464;
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+
+void* __thiscall fn_004B1010(void* self, void* xmlNode) {
+    void* childNode = ext_00640110(xmlNode, mem_00A9F628);
+    const char* nameStr = mem_00924FF0(static_cast<uint8_t*>(self) + 0x4);
+    ext_00427550(&childNode, nameStr);
+
+    void* child1 = ext_00640110(xmlNode, mem_00A9F578);
+    int32_t v1 = lift_field<int32_t>(self, 0x20);
+    ext_00640A50(child1, v1);
+
+    void* child2 = ext_00640110(xmlNode, mem_00A9F704);
+    uint8_t f1 = lift_field<uint8_t>(self, 0x1);
+    ext_00640A80(child2, f1);
+
+    void* child3 = ext_00640110(xmlNode, mem_00A9F464);
+    uint8_t f2 = lift_field<uint8_t>(self, 0x2);
+    ext_00640A80(child3, f2);
+
+    return xmlNode;
+}
+} // namespace lift_004B1010
