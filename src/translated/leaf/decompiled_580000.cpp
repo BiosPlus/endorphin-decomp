@@ -6598,3 +6598,72 @@ void* __thiscall fn_00587EE0(void* self) {
     return self;
 }
 } // namespace lift_00587EE0
+
+// [0x00588E60]
+namespace lift_00588E60 {
+// @name createOrCloneOrThrow_00588E60
+// @summary Factory: if src is null, default-constructs a 0x194-byte AnimatableTransformSub-derived object; otherwise dynamic_casts src and constructs from the cast result. On cast failure, builds a message from a prefix and the target type name and throws an exception object.
+// @field Obj_00588E60 +0x00 uint32_t vtable_0x00
+// @field Obj_00588E60 +0x04 uint32_t vtable_0x04
+// @field Obj_00588E60 +0x08 uint32_t vtable_0x08
+// @field Obj_00588E60 +0x0C uint32_t vtable_0x0C
+// @field Obj_00588E60 +0x150 uint32_t vtable_0x150
+
+void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+void* ext_006A5C62(uint32_t size);
+void* ext_004D26B0(void* self, void* src);
+void* ext_00584C30(void* dst);
+void* ext_00403560(void* self, const void* src);
+[[noreturn]] void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+void* ext_005ABD70(void* self);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint8_t mem_0092F9D4[];
+extern uint8_t mem_009D47A4[];
+extern uint8_t mem_00A2E2BC[];
+extern uint8_t mem_00A34978[];
+
+void* fn_00588E60(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x194);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_005ABD70(obj);
+        lift_field<uint32_t>(obj, 0x00) = 0x0093EE24u;
+        lift_field<uint32_t>(obj, 0x04) = 0x0093EDDCu;
+        lift_field<uint32_t>(obj, 0x08) = 0x0093ED9Cu;
+        lift_field<uint32_t>(obj, 0x0C) = 0x0093ED4Cu;
+        lift_field<uint32_t>(obj, 0x150) = 0x0093ED38u;
+        return obj;
+    }
+
+    void* casted = ext_006A6E9E(src, 0, mem_00A2E2BC, mem_00A34978, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x194);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_004D26B0(obj, casted);
+        return obj;
+    }
+
+    alignas(8) uint8_t typeNameStr[0x1C];
+    alignas(8) uint8_t prefixStr[0x1C];
+    alignas(8) uint8_t fullMsgStr[0x1C];
+    alignas(8) uint8_t exceptionObj[0x28];
+
+    void* typeName = ext_00584C30(typeNameStr);
+
+    using StringCtorFn = void* (*)(void* self, const void* cstr);
+    using StringConcatFn = void* (*)(void* sret, void* lhs, void* rhs);
+    auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto stringConcat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+
+    void* prefixPtr = stringCtor(prefixStr, mem_0092F9D4);
+    void* fullMsgPtr = stringConcat(fullMsgStr, prefixPtr, typeName);
+    ext_00403560(exceptionObj, fullMsgPtr);
+    ext_006A6DD2(exceptionObj, mem_009D47A4);
+}
+} // namespace lift_00588E60
