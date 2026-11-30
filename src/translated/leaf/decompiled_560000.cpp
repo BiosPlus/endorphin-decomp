@@ -3402,3 +3402,74 @@ void fn_00569D10(void* self) {
     ext_00569BB0(self);
 }
 } // namespace lift_00569D10
+
+// [0x0056AC90] sub_0056AC90 (196 bytes)
+namespace lift_0056AC90 {
+// Known callee 0x00569BB0: destroyFieldsAndVectors (Destroys two vector-like containers, frees a third buffer, and destroys a std::string member.)
+// Called as a member on the element (ecx = element).
+extern void ext_00569BB0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Called cdecl with the element as its single argument.
+extern void ext_006A5C5C(void* p);
+// IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+// IAT slot: MSVCP80 std::basic_string<char>::~basic_string
+extern void* mem_00924FF4;
+
+namespace {
+
+[[noreturn]] void invalid_parameter() {
+    using Fn = void (*)();
+    (*reinterpret_cast<Fn*>(&mem_00925134))();
+    std::abort();
+}
+
+void string_dtor(void* str) {
+    using Fn = void(__thiscall*)(void*);
+    (*reinterpret_cast<Fn*>(&mem_00924FF4))(str);
+}
+
+uint8_t* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+} // namespace
+
+// @name DestroyOwnedElementRange
+// @summary Walks a guest pointer range [cur, end) of 4-byte element pointers owned by a container; for each non-null element destroys its two std::string members, runs its member cleanup (ext_00569BB0), and frees it (ext_006A5C5C). Asserts on bad container/iterator state.
+// @field PointerRangeOwner +0x08 uint32_t field_0x08
+// @field OwnedElement +0x54 std::string field_0x54
+// @field OwnedElement +0x70 std::string field_0x70
+void __stdcall fn_0056AC90(void* owner, uint32_t cur, void* owner_check, uint32_t end) {
+    for (;;) {
+        if (owner == nullptr || owner != owner_check) {
+            invalid_parameter();
+        }
+        if (cur == end) {
+            return;
+        }
+        if (owner == nullptr) {
+            invalid_parameter();
+        }
+        if (!(cur < lift_field<uint32_t>(owner, 8))) {
+            invalid_parameter();
+        }
+        const uint32_t slot = cur;
+        cur += 4;
+        if (!(slot < lift_field<uint32_t>(owner, 8))) {
+            invalid_parameter();
+        }
+
+        const uint32_t elem_addr = *reinterpret_cast<uint32_t*>(guest_ptr(slot));
+        if (elem_addr == 0) {
+            continue;
+        }
+
+        uint8_t* elem = guest_ptr(elem_addr);
+        string_dtor(elem + 0x70);
+        string_dtor(elem + 0x54);
+        ext_00569BB0(elem);
+        ext_006A5C5C(elem);
+    }
+}
+} // namespace lift_0056AC90
