@@ -5132,3 +5132,30 @@ void __thiscall fn_00706E30(void* self, const char* s) {
     lift_field<void*>(self, 0x58) = child;
 }
 } // namespace lift_00706E30
+
+// [0x00702130]
+namespace lift_00702130 {
+extern void ext_006D80A0(void* self);
+extern void ext_006B9D70(void* self);
+extern void ext_006DC2C0(void* self);
+
+// @name Unknown::destructor_00702130
+// @class Unknown
+// @summary Destructor: sets vtable, notifies the object at +0x268 via vtable slot 1, destroys embedded members, then runs base teardown.
+// @field Unknown +0x268 void* field_0x268
+void fn_00702130(void* self)
+{
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<unsigned int*>(p) = 0x0099549C;
+    void* obj = *reinterpret_cast<void**>(p + 0x268);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[1])(obj, 0);
+    ext_006D80A0(p + 0x258);
+    ext_006D80A0(p + 0x248);
+    ext_006B9D70(p + 0x1F8);
+    ext_006B9D70(p + 0x1AC);
+    ext_006B9D70(p + 0x160);
+    ext_006B9D70(p + 0x114);
+    ext_006DC2C0(self);
+}
+} // namespace lift_00702130
