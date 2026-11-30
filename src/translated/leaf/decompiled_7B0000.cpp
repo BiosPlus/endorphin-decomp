@@ -6095,3 +6095,49 @@ extern void sub_007BC400(void* self, unsigned char* dst, int count)
     }
 }
 } // namespace lift_007BC400
+
+// [0x007BFA70] sub_007BFA70 (328 bytes)
+namespace lift_007BFA70 {
+// @name Unknown::stridedByteDifferenceInPlace_007BFA70
+// @class Unknown
+// @summary In-place stride-k byte differencing: buf[i] -= buf[i-k] using original values for i in [k, n), where k = *(this->+0x1cc)+4; returns immediately if n <= k.
+// @field Unknown +0x1cc uint32_t field_0x1cc (32-bit pointer to a struct whose +0x4 dword is the stride k)
+void fn_007BFA70(void* self, int8_t* buf, int32_t n) {
+    auto* obj = static_cast<uint8_t*>(self);
+    auto* tbl = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(obj + 0x1cc)));
+    const int32_t k = *reinterpret_cast<int32_t*>(tbl + 0x4);
+
+    if (n <= k) {
+        return;
+    }
+    int32_t rem = n - k;
+
+    if (k == 3 || k == 4) {
+        // Forward walk; ring of original lag-k bytes so writes don't feed back.
+        int8_t prev[4] = {0, 0, 0, 0};
+        for (int32_t j = 0; j < k; ++j) {
+            prev[j] = buf[j];
+        }
+        int32_t i = k;
+        do {
+            for (int32_t j = 0; j < k; ++j, ++i) {
+                const int8_t orig = buf[i];
+                buf[i] = static_cast<int8_t>(orig - prev[i % k]);
+                prev[i % k] = orig;
+            }
+            rem -= k;
+        } while (rem > 0);
+        return;
+    }
+
+    // Generic path: walk backwards from the top, k bytes per pass.
+    int8_t* p = buf + rem - 1;
+    do {
+        for (int32_t j = 0; j < k; ++j, --p) {
+            p[k] = static_cast<int8_t>(p[k] - *p);
+        }
+        rem -= k;
+    } while (rem > 0);
+}
+} // namespace lift_007BFA70
