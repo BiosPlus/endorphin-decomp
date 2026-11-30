@@ -6974,3 +6974,76 @@ void __thiscall fn_0068ACB0(void* self, void* arg) {
     }
 }
 } // namespace lift_0068ACB0
+
+// [0x0068A990]
+namespace lift_0068A990 {
+extern void ext_00688E20();
+void fn_00688E20(void* self, void* out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last);
+
+extern void ext_00689FF0();
+void fn_00689FF0(void* self, void* val);
+
+extern void ext_invalid_parameter_noinfo();                          // mem_00925134
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);  // mem_00924FE4
+extern void* ext_basic_string_copy_ctor(void* self, const void* src);// mem_00924FE0
+extern void ext_basic_string_dtor(void* self);                       // mem_00924FF4
+
+extern int mem_00925134;
+extern int mem_00924FE4;
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+extern const char mem_00928B5D[];
+extern const char mem_0092F10C[];
+extern const char mem_0093A808[];
+
+namespace {
+
+void push_string_pair(void* vec, const char* first_cstr, const char* second_cstr) {
+    alignas(8) uint8_t s_second[0x1C];
+    alignas(8) uint8_t s_first[0x1C];
+    alignas(8) uint8_t pair[0x38];
+
+    ext_basic_string_ctor_cstr(s_second, second_cstr);
+    void* first_ret = ext_basic_string_ctor_cstr(s_first, first_cstr);
+    ext_basic_string_copy_ctor(pair, first_ret);
+    ext_basic_string_copy_ctor(pair + 0x1C, s_second);
+    (void)&ext_00689FF0;
+    fn_00689FF0(vec, pair);
+    ext_basic_string_dtor(pair + 0x1C);
+    ext_basic_string_dtor(pair);
+    ext_basic_string_dtor(s_first);
+    ext_basic_string_dtor(s_second);
+}
+
+}  // namespace
+
+// @name ResetAndAppendDefaultStringPairs_0068A990
+// @class unknown
+// @summary Clears the 0x38-byte string-pair vector at +0x20 and appends two default string pairs from .rdata literals.
+// @field unknown +0x20 uint8_t[12] string_pair_vector
+void fn_0068A990(void* self) {
+    (void)&mem_00925134;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x20;
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > last) {
+        ext_invalid_parameter_noinfo();
+    }
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    if (first > lift_field<uint32_t>(vec, 0x08)) {
+        ext_invalid_parameter_noinfo();
+    }
+
+    alignas(8) uint8_t out_iter[8];
+    uint32_t vec_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    (void)&ext_00688E20;
+    fn_00688E20(vec, out_iter, vec_addr, first, vec_addr, last);
+
+    push_string_pair(vec, mem_0092F10C, mem_00928B5D);
+    push_string_pair(vec, mem_0093A808, mem_00928B5D);
+}
+} // namespace lift_0068A990

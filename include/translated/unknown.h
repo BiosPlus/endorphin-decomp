@@ -75,6 +75,7 @@ struct unknown_Fields {
     // +0x20  std::string              field_0x20  (evidence: 0x004030F0, 0x00404C60, 0x00404CD0, 0x004BE680, 0x006096D0, 0x0060B910) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00642000) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t[]                field_0x20  (evidence: 0x0048F1D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t[12]              string_pair_vector  (evidence: 0x0068A990) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  tree_0x20  (evidence: 0x00668000) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t                 field_0x24  (evidence: 0x006AD110) // CONFLICT: multiple definitions at +0x24
     // +0x24  uintptr_t                field_0x24  (evidence: 0x0053AD70) // CONFLICT: multiple definitions at +0x24
