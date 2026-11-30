@@ -6236,3 +6236,26 @@ uint8_t fn_00472EB0(void* self) {
     return result;
 }
 } // namespace lift_00472EB0
+
+// [0x0047A580]
+namespace lift_0047A580 {
+extern void* ext_00479620(void* self, std::string name);
+extern const uint32_t mem_00924FC0;
+extern const uint32_t mem_00924FE0;
+extern const char mem_00934424[];
+
+// @name Object::getByNameOrThrow
+// @class Object
+// @summary Returns field at +0x24 for "background", else forwards a copy of the name to ResolveOrThrowMissing on the sub-object at +0x18.
+// @field Object +0x18 uint8_t sub_0x18
+// @field Object +0x24 void* background
+extern void* sub_0047A580(void* self, const std::string& name) {
+    (void)mem_00924FC0;  // MSVCP80 operator==(string, const char*) import slot
+    (void)mem_00924FE0;  // MSVCP80 basic_string copy-ctor import slot
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    if (name == mem_00934424) {
+        return *reinterpret_cast<void**>(base + 0x24);
+    }
+    return ext_00479620(base + 0x18, std::string(name));
+}
+} // namespace lift_0047A580
