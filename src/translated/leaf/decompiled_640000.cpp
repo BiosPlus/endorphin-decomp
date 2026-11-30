@@ -5844,3 +5844,84 @@ void* fn_006486B0(void* self) {
     return self;
 }
 } // namespace lift_006486B0
+
+// [0x00648220] sub_00648220 (212 bytes)
+namespace lift_00648220 {
+// Known callee 0x005B3500: Unknown::ctor_005B3500 (Runs ext_00661980 on this, sets flag +0x04, installs vtable 0x0095F88C, zeroes +0x0C/+0x48, default-constructs a std::string at +0x28, and zeroes the float block +0x10..+0x24.)
+extern void ext_005B3500(void* self);
+// Known callee 0x005CE4F0: sub_005CE4F0 (44B), called with this+0x6C as receiver.
+extern void ext_005CE4F0(void* self);
+// Known callee 0x0065A8B0: sub_0065A8B0 (Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).) Returns its result in eax.
+extern void* ext_0065A8B0(void* self);
+// Known callee 0x0065A9A0: sub_0065A9A0 (Pure jump thunk forwarding to sub_0065A8E0.)
+extern void ext_0065A9A0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t n);
+// IAT slot 0x00924FE8 holding MSVCP80 basic_string default-ctor pointer.
+extern void* mem_00924FE8;
+
+using StringCtorFn = void (*)(void*);
+
+// @name Unknown::initObjectWithFloatBlock_00648220
+// @class Unknown
+// @summary Runs the base ctor, default-constructs a std::string at +0x4C, zeroes the float block +0x6C..+0xA0, swaps the owned pointer at +0xA4 for a fresh 4-byte allocation (via ext_0065A8B0) and releases the old one, sets +0x68 to 1.0f, and returns this.
+// @field Unknown +0x4C std::string field_0x4C
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7C
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x8C float field_0x8C
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9C float field_0x9C
+// @field Unknown +0xA0 float field_0xA0
+// @field Unknown +0xA4 void* field_0xA4
+void* fn_00648220(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_005B3500(self);
+
+    // Default-construct std::string at +0x4C via the MSVCP80 IAT slot.
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(base + 0x4C);
+
+    // Zero the float block at +0x6C..+0xA0 (fst of fldz).
+    lift_field<float>(self, 0x6C) = 0.0f;
+    lift_field<float>(self, 0x70) = 0.0f;
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x7C) = 0.0f;
+    lift_field<float>(self, 0x80) = 0.0f;
+    lift_field<float>(self, 0x8C) = 0.0f;
+    lift_field<float>(self, 0x90) = 0.0f;
+    lift_field<float>(self, 0x94) = 0.0f;
+    lift_field<float>(self, 0x98) = 0.0f;
+    lift_field<float>(self, 0x9C) = 0.0f;
+    lift_field<float>(self, 0xA0) = 0.0f;
+    ext_005CE4F0(base + 0x6C);
+
+    // Clear the owned pointer, then allocate and initialise a replacement.
+    lift_field<void*>(self, 0xA4) = nullptr;
+    void* fresh = ext_006A5C62(4);
+    void* result = nullptr;
+    if (fresh != nullptr) {
+        result = ext_0065A8B0(fresh);
+    }
+
+    // Release the previous pointer if it differs from the new one.
+    void* old = lift_field<void*>(self, 0xA4);
+    if (result != old && old != nullptr) {
+        ext_0065A9A0(old);
+        ext_006A5C5C(old);
+    }
+
+    lift_field<void*>(self, 0xA4) = result;
+    lift_field<float>(self, 0x68) = 1.0f;
+    return self;
+}
+} // namespace lift_00648220
