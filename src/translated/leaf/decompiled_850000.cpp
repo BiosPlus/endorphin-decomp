@@ -3184,3 +3184,34 @@ uint32_t fn_0085AD60(uint32_t flag, void* self, void* target) {
     return 0;
 }
 } // namespace lift_0085AD60
+
+// [0x0085B2E0] sub_0085B2E0 (80 bytes)
+namespace lift_0085B2E0 {
+// Known callee 0x008599F0: lookupStringOrLength (If ext_0086CCE0(s) returns 1, returns the DWORD at s+8; otherwise returns strlen(s).)
+extern uint32_t ext_008599F0(const void* s);
+// Known callee 0x00859E90: Unknown::destroyTaggedNode (Frees a type-tagged node.)
+extern void ext_00859E90(void* node);
+// Known callee 0x00859F60: AllocDataRecord (Allocates a 16-byte record and optionally allocates a zeroed buffer of size arg1 when arg0 is null.)
+extern uint32_t ext_00859F60(uint32_t buf, uint32_t size);
+// Known callee 0x0086CCC0: ReturnSelfOrChainedPtrIfCheckPasses (Calls ext_0086CCE0(self); if it returns 1, returns the pointer stored at self+0x04, otherwise returns self.)
+extern void* ext_0086CCC0(void* self);
+// Known callee 0x0086D110: Buffer::RebuildIfFlagged (returns 0, or -2 if allocation fails.)
+extern int32_t ext_0086D110(void* self);
+
+// @name Unknown::allocRecordForSource
+// @summary Resolves a source pointer through ext_0086CCC0, allocates a record sized by ext_008599F0, rebuilds it via ext_0086D110, and on rebuild failure frees it via ext_00859E90 and returns 0; otherwise returns the record (or 0 if allocation failed).
+uint32_t fn_0085B2E0(void* self) {
+    void* resolved = ext_0086CCC0(self);
+    uint32_t size = ext_008599F0(self);
+    uint32_t record = ext_00859F60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(resolved)), size);
+    if (record == 0) {
+        return 0;
+    }
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(record));
+    if (ext_0086D110(node) != 0) {
+        ext_00859E90(node);
+        return 0;
+    }
+    return record;
+}
+} // namespace lift_0085B2E0
