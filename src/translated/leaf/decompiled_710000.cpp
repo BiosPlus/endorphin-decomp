@@ -4728,3 +4728,27 @@ void fn_00710FE0(void* self, const char* s) {
     ext_006B9D70(local);
 }
 } // namespace lift_00710FE0
+
+// [0x00710FB0] sub_00710FB0 (48 bytes)
+namespace lift_00710FB0 {
+// Known callee 0x00710FE0: Unknown::copyStringSkipDoubleQuotes (thiscall, this in ecx, string on stack; callee pops).
+extern void __thiscall ext_00710FE0(void* self, const char* s);
+// IAT slot 0x009251D8: MSVCR80 free (cdecl).
+extern uintptr_t mem_009251D8;
+
+// @name Unknown::resetStringSkipDoubleQuotes
+// @class Unknown
+// @summary If flag 0x20 is set in this->flags, frees the owned buffer at this+0x04; sets flag 0x20 and copies the argument string (dropping double quotes) via ext_00710FE0.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 char* field_0x04
+void __thiscall fn_00710FB0(void* self, const char* s) {
+    if (lift_field<uint32_t>(self, 0x00) & 0x20) {
+        void* buf = lift_field<void*>(self, 0x04);
+        if (buf != nullptr) {
+            reinterpret_cast<void (__cdecl*)(void*)>(mem_009251D8)(buf);
+        }
+    }
+    lift_field<uint32_t>(self, 0x00) |= 0x20;
+    ext_00710FE0(self, s);
+}
+} // namespace lift_00710FB0
