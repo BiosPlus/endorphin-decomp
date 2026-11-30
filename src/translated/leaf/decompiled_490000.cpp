@@ -41,6 +41,7 @@ void __thiscall fn_00495A20(uint8_t* self) {
 #include <cstdint>
 #include <cstdlib>
 #include <stdexcept>
+#include <cmath>
 
 // [0x004940D0] sub_004940D0 (8 bytes)
 namespace lift_004940D0 {
@@ -6440,3 +6441,69 @@ void __thiscall fn_00493370(void* self) {
     }
 }
 } // namespace lift_00493370
+
+// [0x004991E0]
+namespace lift_004991E0 {
+// @name sub_004991E0
+// @summary Computes a 2D offset position from the midpoint or extrema of the first and last Vec2 elements in a vector.
+// @field Unknown +0x88 uint32_t vec_begin
+// @field Unknown +0x8C uint32_t vec_end
+
+
+    uint32_t __thiscall ext_00497720(uint32_t this_ptr, uint32_t out_ptr, uint32_t other_ptr);
+
+    extern float mem_009324A4;
+    extern uint32_t mem_00925134;
+    extern double mem_0093F7A8;
+    extern double mem_0093F7A0;
+    extern double mem_0093F798;
+    extern double mem_0093F790;
+
+uint32_t __thiscall sub_004991E0(uint32_t this_ptr, uint32_t out_ptr) {
+    float* out = reinterpret_cast<float*>(static_cast<uintptr_t>(out_ptr));
+    void* self = reinterpret_cast<void*>(static_cast<uintptr_t>(this_ptr));
+    uint32_t vec_begin = lift_field<uint32_t>(self, 0x88);
+    uint32_t vec_end = lift_field<uint32_t>(self, 0x8C);
+
+    if (vec_begin == 0 || static_cast<int32_t>(vec_end - vec_begin) >> 3 == 0) {
+        float val = mem_009324A4;
+        out[0] = val;
+        out[1] = val;
+        return out_ptr;
+    }
+
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134));
+    if (vec_begin > vec_end) {
+        invalid_param();
+    }
+
+    uint32_t last_ptr = vec_end - 8;
+    if (last_ptr > vec_end || last_ptr < vec_begin) {
+        invalid_param();
+    }
+
+    float mid[2] = {0.0f, 0.0f};
+    ext_00497720(vec_begin, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mid)), last_ptr);
+
+    const float* first = reinterpret_cast<const float*>(static_cast<uintptr_t>(vec_begin));
+    const float* last = reinterpret_cast<const float*>(static_cast<uintptr_t>(last_ptr));
+
+    float diff_y = std::fabs(first[1] - last[1]);
+    if (static_cast<double>(diff_y) < mem_0093F7A8) {
+        float max_y = (last[1] <= first[1]) ? first[1] : last[1];
+        out[0] = static_cast<float>(static_cast<double>(mid[0]) - mem_0093F7A0);
+        out[1] = static_cast<float>(static_cast<double>(max_y) + mem_0093F798);
+        return out_ptr;
+    }
+
+    float diff_x = std::fabs(first[0] - last[0]);
+    if (static_cast<double>(diff_x) < mem_0093F7A8) {
+        out[0] = static_cast<float>(static_cast<double>(mid[0]) - mem_0093F7A0);
+    } else {
+        float max_x = (last[0] <= first[0]) ? first[0] : last[0];
+        out[0] = static_cast<float>(static_cast<double>(max_x) + mem_0093F798);
+    }
+    out[1] = static_cast<float>(static_cast<double>(mid[1]) - mem_0093F790);
+    return out_ptr;
+}
+} // namespace lift_004991E0
