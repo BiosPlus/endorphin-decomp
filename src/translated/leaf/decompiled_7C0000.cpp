@@ -6040,3 +6040,61 @@ extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float sc
     return self;
 }
 } // namespace lift_007C84E0
+
+// [0x007C3D50]
+namespace lift_007C3D50 {
+extern void ext_007C5460(void* self);
+
+namespace {
+
+inline void writeBits(uint8_t* base, uint16_t value, int32_t numBits) {
+    int32_t bitCount = lift_field<int32_t>(base, 0x16B4);
+    uint16_t acc = lift_field<uint16_t>(base, 0x16B0);
+    acc |= static_cast<uint16_t>(value << bitCount);
+    lift_field<uint16_t>(base, 0x16B0) = acc;
+
+    int32_t maxBeforeFlush = 16 - numBits;
+    if (bitCount > maxBeforeFlush) {
+        uint8_t* outBuf = lift_field<uint8_t*>(base, 0x08);
+        int32_t pos = lift_field<int32_t>(base, 0x14);
+        outBuf[pos++] = static_cast<uint8_t>(acc & 0xFF);
+        outBuf[pos++] = static_cast<uint8_t>((acc >> 8) & 0xFF);
+        lift_field<int32_t>(base, 0x14) = pos;
+
+        uint8_t shift = static_cast<uint8_t>(16 - bitCount);
+        lift_field<uint16_t>(base, 0x16B0) = static_cast<uint16_t>(value >> shift);
+        lift_field<int32_t>(base, 0x16B4) = bitCount - maxBeforeFlush;
+    } else {
+        lift_field<int32_t>(base, 0x16B4) = bitCount + numBits;
+    }
+}
+
+inline void emitSyncFrame(uint8_t* base) {
+    writeBits(base, 0x2, 3);
+    writeBits(base, 0x0, 7);
+    ext_007C5460(base);
+}
+
+} // namespace
+
+// @name BitWriter::writeSyncPadding
+// @class BitWriter
+// @summary Writes one or two 10-bit sync frames (3-bit 0x2 + 7-bit 0x0) and flushes bytes, then sets field_0x16ac to 7.
+// @field BitWriter +0x08 uint8_t* outBuf
+// @field BitWriter +0x14 int32_t outPos
+// @field BitWriter +0x16AC int32_t field_0x16ac
+// @field BitWriter +0x16B0 uint16_t bitAcc
+// @field BitWriter +0x16B4 int32_t bitCount
+void __cdecl sub_007C3D50(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    emitSyncFrame(base);
+
+    int32_t bitCount = lift_field<int32_t>(base, 0x16B4);
+    int32_t field16ac = lift_field<int32_t>(base, 0x16AC);
+    if ((field16ac - bitCount + 11) < 9) {
+        emitSyncFrame(base);
+    }
+
+    lift_field<int32_t>(base, 0x16AC) = 7;
+}
+} // namespace lift_007C3D50
