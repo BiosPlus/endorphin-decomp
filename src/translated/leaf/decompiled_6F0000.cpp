@@ -4587,3 +4587,39 @@ int32_t fn_006FCFB0(void* self, Blob32 arg) {
     return result;
 }
 } // namespace lift_006FCFB0
+
+// [0x006FE870] sub_006FE870 (208 bytes)
+namespace lift_006FE870 {
+// Known callee 0x007831E0: Unknown_007831E0::Unknown_007831E0 (Constructor that initializes an embedded subobject at +0x0C, sets the vtable to 0x00996E80, and allocates an 8-byte zero-initialized structure at +0x04.)
+extern void ext_007831E0(void* self);
+// Known callee 0x007833B0: Unknown::openFileAndStore_007833B0 (Opens path/mode via UTF8PathFopen into the record at this+0x04, stores the success flag at record+0x04, assigns path into this+0x0C, and returns the flag.)
+extern uint8_t ext_007833B0(void* self, const char* path, const char* mode);
+// Known callee 0x007833F0: FileStreamRef_CloseFile (If the FileStream behind this ref is marked open, clear its open flag and fclose its FILE*.)
+extern void ext_007833F0(void* self);
+// Known callee 0x00783270: FileStreamRefOwner::~FileStreamRefOwner (Destructor body: sets vtable, closes the FileStream ref at +0x00, releases the handle at +0x04, then tears down the sub-object at +0x0C.)
+extern void ext_00783270(void* self);
+
+// Data referenced by the original asm: 0x00B5D2C0 (path compared against with strcmp) and 0x00AAB92C (open mode string).
+extern char mem_00B5D2C0[];
+extern char mem_00AAB92C[];
+
+// @name fileOpenProbe
+// @summary Constructs a FileStreamRefOwner scratch object, tries to open path (rejected if NULL or equal to mem_00B5D2C0), closes it if the open succeeded, destroys the scratch object, and returns whether the open succeeded.
+bool fn_006FE870(const char* path) {
+    // Scratch object lives in the original frame slot [esp+4, esp+0x64).
+    alignas(8) unsigned char owner[0x60];
+
+    ext_007831E0(owner);
+
+    bool ok = false;
+    if (path != nullptr && std::strcmp(path, mem_00B5D2C0) != 0) {
+        if (ext_007833B0(owner, path, mem_00AAB92C) != 0) {
+            ext_007833F0(owner);
+            ok = true;
+        }
+    }
+
+    ext_00783270(owner);
+    return ok;
+}
+} // namespace lift_006FE870
