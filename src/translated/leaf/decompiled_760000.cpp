@@ -912,3 +912,86 @@ uint8_t __thiscall fn_00764740(void* self) {
     return 1;
 }
 } // namespace lift_00764740
+
+// [0x0076AA20] sub_0076AA20 (400 bytes)
+namespace lift_0076AA20 {
+struct Block32 {
+    uint32_t w[8];
+};
+
+extern void ext_007A6660(void** pObj);
+extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void ext_0076AD20(uint32_t dst,
+                         uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                         uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+extern void* ext_0077FB40(void* self);
+extern double* ext_00700990(void* self, double* out);
+extern float ext_007009E0(void* self);
+extern float ext_00700A00(void* self);
+extern void ext_006D80A0();
+
+extern int mem_009252D0;
+extern int mem_009939D8;
+
+// @name rebuildLightStateFromParams
+// @summary Rebuilds a 0x48-byte light state, copies a name (up to 10 bytes) into it, fills float fields from a forwarded vector, quad, and chained float getters, and returns the state.
+// @field LightState +0x00 char field_0x00[10]
+// @field LightState +0x0A uint8_t field_0x0A
+// @field LightState +0x0C float field_0x0C
+// @field LightState +0x10 float field_0x10
+// @field LightState +0x14 float field_0x14
+// @field LightState +0x18 float field_0x18
+// @field LightState +0x1C float field_0x1C
+// @field LightState +0x20 float field_0x20
+// @field LightState +0x24 float field_0x24
+// @field LightState +0x3C void* field_0x3C
+void* fn_0076AA20(void* self, void* target, Block32 block1, Block32 block2, const char* name) {
+    (void)self;
+    (void)block1;
+
+    void* state = nullptr;
+    ext_007A6660(&state);
+    uint8_t* s = static_cast<uint8_t*>(state);
+
+    const size_t len = std::strlen(name);
+    (void)&mem_009252D0;
+    if (len < 10) {
+        std::memcpy(s, name, len);
+    } else {
+        std::strncpy(reinterpret_cast<char*>(s), name, 10);
+    }
+    s[0x0A] = 0;
+
+    uint32_t fwd[8] = {};
+    ext_006D2390(fwd, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&block2)));
+
+    double vec[3] = {};
+    ext_0076AD20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+                 fwd[0], fwd[1], fwd[2], fwd[3],
+                 fwd[4], fwd[5], fwd[6], fwd[7]);
+
+    *reinterpret_cast<float*>(s + 0x0C) = static_cast<float>(vec[0]);
+    *reinterpret_cast<float*>(s + 0x10) = static_cast<float>(vec[1]);
+    *reinterpret_cast<float*>(s + 0x14) = static_cast<float>(vec[2]);
+
+    double quad[4] = {};
+    ext_0077FB40(quad);
+    ext_00700990(target, quad);
+
+    *reinterpret_cast<float*>(s + 0x18) = static_cast<float>(quad[0]);
+    *reinterpret_cast<float*>(s + 0x1C) = static_cast<float>(quad[1]);
+    *reinterpret_cast<float*>(s + 0x20) = static_cast<float>(quad[2]);
+
+    (void)&mem_009939D8;
+    *reinterpret_cast<float*>(s + 0x24) = static_cast<float>(static_cast<double>(ext_007009E0(target)) * 0.01);
+
+    uint8_t* sub = *reinterpret_cast<uint8_t**>(s + 0x3C);
+    *reinterpret_cast<float*>(sub + 0x0C) = ext_00700A00(target);
+
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+
+    return state;
+}
+} // namespace lift_0076AA20
