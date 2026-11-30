@@ -5069,3 +5069,87 @@ extern void* __thiscall fn_0049BD50(void* self, void* src) {
     return self;
 }
 } // namespace lift_0049BD50
+
+// [0x0049F7F0] sub_0049F7F0 (211 bytes)
+namespace lift_0049F7F0 {
+extern void ext_0050ED40();
+extern void ext_006A5C62();
+extern void ext_0049BD50();
+extern void ext_0041A920();
+extern void* mem_00925134;
+
+namespace {
+
+using push_pair_t = void(__thiscall*)(void* self, void* pair);
+using reserve_t = void(__thiscall*)(void* self, uint32_t count);
+using ctor_t = void*(__thiscall*)(void* self, const void* src);
+using new_t = void*(__cdecl*)(size_t size);
+using invalid_param_t = void(__cdecl*)();
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline void invalid_parameter() {
+    reinterpret_cast<invalid_param_t>(mem_00925134)();
+}
+
+struct PairSlot {
+    void* obj;
+    void* result;
+};
+
+} // namespace
+
+// @name Unknown::copyPointerListFrom_0049F7F0
+// @class Unknown
+// @summary Reserves self's pointer vector to match src's element count, then for each source element allocates a 0x90-byte object, copy-constructs it via ext_0049BD50, and appends it to self via ext_0041A920; no-op when self == src.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void* __thiscall fn_0049F7F0(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    uint32_t first = lift_field<uint32_t>(src, 0x04);
+    int32_t count = 0;
+    if (first != 0) {
+        count = static_cast<int32_t>(lift_field<uint32_t>(src, 0x08) - first) >> 2;
+    }
+    reinterpret_cast<reserve_t>(&ext_0050ED40)(self, static_cast<uint32_t>(count));
+
+    uint32_t it = lift_field<uint32_t>(src, 0x04);
+    if (it > lift_field<uint32_t>(src, 0x08)) {
+        invalid_parameter();
+    }
+
+    for (;;) {
+        uint32_t last = lift_field<uint32_t>(src, 0x08);
+        if (lift_field<uint32_t>(src, 0x04) > last) {
+            invalid_parameter();
+        }
+        if (it == last) {
+            break;
+        }
+
+        void* obj = reinterpret_cast<new_t>(&ext_006A5C62)(0x90);
+        PairSlot slot{obj, nullptr};
+        if (obj != nullptr) {
+            if (it >= lift_field<uint32_t>(src, 0x08)) {
+                invalid_parameter();
+            }
+            const void* elem = as_ptr(*reinterpret_cast<const uint32_t*>(as_ptr(it)));
+            slot.result = reinterpret_cast<ctor_t>(&ext_0049BD50)(obj, elem);
+        }
+
+        reinterpret_cast<push_pair_t>(&ext_0041A920)(self, &slot);
+
+        if (it >= lift_field<uint32_t>(src, 0x08)) {
+            invalid_parameter();
+        }
+        it += 4;
+    }
+
+    return self;
+}
+} // namespace lift_0049F7F0
