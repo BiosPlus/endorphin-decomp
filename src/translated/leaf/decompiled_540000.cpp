@@ -3660,3 +3660,57 @@ void __thiscall fn_00547D70(void* self, float arg0) {
     reinterpret_cast<Vfn0x44>(vtable[0x44 / sizeof(uintptr_t)])(self);
 }
 } // namespace lift_00547D70
+
+// [0x005427E0]
+namespace lift_005427E0 {
+extern bool __cdecl ext_00664B20(const void* a, const void* b);
+extern void __thiscall ext_005426F0(void* self, const void* key);
+extern int mem_00924FF4;  // MSVCP80!std::string::~basic_string
+
+struct MsvcString0x1C {
+    uint32_t words[7];
+};
+
+using GetNameFn = const void* (__thiscall*)(void* obj);
+using DtorFn = void (__thiscall*)(void* self);
+
+// @name Unknown::selectModeOrEntryByName
+// @class Unknown
+// @summary Matches a by-value std::string key against four sub-object names (at +0x44, +0x08, +0xBC, +0x80) to set mode at +0xF8 (1, 0, 3, 2), or falls back to selectEntryByName, then destroys the key.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x80 void* field_0x80
+// @field Unknown +0xBC void* field_0xBC
+// @field Unknown +0xF8 uint32_t field_0xF8
+void __thiscall fn_005427E0(void* self, MsvcString0x1C key) {
+    struct EntryMatch {
+        uint32_t offset;
+        uint32_t mode;
+    };
+    static constexpr EntryMatch kMatches[] = {
+        {0x44, 1},
+        {0x08, 0},
+        {0xBC, 3},
+        {0x80, 2},
+    };
+
+    bool matched = false;
+    for (const auto& m : kMatches) {
+        void* obj = lift_field<void*>(self, m.offset);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        auto get_name = reinterpret_cast<GetNameFn>(vtable[0x1C / sizeof(void*)]);
+        const void* name = get_name(obj);
+        if (ext_00664B20(name, &key)) {
+            lift_field<uint32_t>(self, 0xF8) = m.mode;
+            matched = true;
+            break;
+        }
+    }
+
+    if (!matched) {
+        ext_005426F0(self, &key);
+    }
+
+    reinterpret_cast<DtorFn>(*reinterpret_cast<uintptr_t*>(&mem_00924FF4))(&key);
+}
+} // namespace lift_005427E0
