@@ -4300,3 +4300,120 @@ int __thiscall fn_00535700(void* self) {
     return 1;
 }
 } // namespace lift_00535700
+
+// [0x00536AB0] sub_00536AB0 (491 bytes)
+namespace lift_00536AB0 {
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009253E8;
+
+extern void ext_00532F60(void* self);
+extern void ext_005365A0(void* self);
+extern void* ext_00435D00(void* os, const char* s);
+extern void ext_0067B050(void* self);
+extern void ext_0054C5E0(void* self);
+extern void ext_00532B40(void* self);
+extern void ext_0054C890(void* self);
+extern void ext_00536540(void* self);
+extern void ext_0052ED40(void* self);
+extern void ext_0054C760(void* self);
+extern void ext_00536A30(void* self);
+extern void ext_0067B450(void* self);
+extern void ext_0046FAC0(void* self);
+extern void ext_0067B1F0(void* self);
+
+// @name OglRenderer::~OglRenderer
+// @class OglRenderer
+// @summary Destroys OglRenderer: stops timers, releases display lists, tears down subobjects, strings, and base class.
+// @field OglRenderer +0x00 uint32_t vtable_0x00
+// @field OglRenderer +0x08 uint32_t vtable_0x08
+// @field OglRenderer +0x18 uint32_t vtable_0x18
+// @field OglRenderer +0x38 void* field_0x38
+// @field OglRenderer +0x3C uint8_t field_0x3C
+// @field OglRenderer +0x48 uint8_t field_0x48
+// @field OglRenderer +0x64 uint8_t field_0x64
+// @field OglRenderer +0x80 uint8_t field_0x80
+// @field OglRenderer +0x9C uint8_t field_0x9C
+// @field OglRenderer +0x1DC uint8_t field_0x1DC
+// @field OglRenderer +0x200 uint8_t field_0x200
+// @field OglRenderer +0x224 uint8_t field_0x224
+// @field OglRenderer +0x250 uint8_t field_0x250
+// @field OglRenderer +0x27C uint8_t field_0x27C
+// @field OglRenderer +0x2A8 uint8_t field_0x2A8
+// @field OglRenderer +0x2D4 uint8_t field_0x2D4
+// @field OglRenderer +0x300 uint8_t field_0x300
+// @field OglRenderer +0x314 uint8_t field_0x314
+// @field OglRenderer +0x33C uint8_t field_0x33C
+// @field OglRenderer +0x42C uint32_t field_0x42C
+// @field OglRenderer +0x45C uint32_t field_0x45C
+// @field OglRenderer +0x460 uint32_t field_0x460
+// @field OglRenderer +0x48C uint32_t field_0x48C
+void fn_00536AB0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    uint8_t* const sub8 = base + 0x08;
+
+    lift_field<uint32_t>(base, 0x00) = 0x00954B5Cu;
+    lift_field<uint32_t>(sub8, 0x00) = 0x00954B4Cu;
+    lift_field<uint32_t>(base, 0x18) = 0x00954B44u;
+
+    ext_00532F60(base);
+    ext_005365A0(base);
+
+    void* const os = ext_00435D00(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)),
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00954B2Cu)));
+    reinterpret_cast<void (*)(void*, uintptr_t)>(static_cast<uintptr_t>(mem_00924E98))(
+        os, static_cast<uintptr_t>(mem_00924E90));
+
+    ext_0067B050(sub8);
+
+    const auto gl_delete_lists =
+        reinterpret_cast<void (*)(uint32_t, uint32_t)>(static_cast<uintptr_t>(mem_009253E8));
+
+    const uint32_t list_48c = lift_field<uint32_t>(base, 0x48C);
+    lift_field<uint32_t>(base, 0x460) = 0x00954864u;
+    if (list_48c != 0u) {
+        gl_delete_lists(list_48c, 1u);
+    }
+    ext_0054C5E0(base + 0x460);
+
+    const uint32_t list_45c = lift_field<uint32_t>(base, 0x45C);
+    lift_field<uint32_t>(base, 0x42C) = 0x009547FCu;
+    if (list_45c != 0u) {
+        gl_delete_lists(list_45c, 1u);
+    }
+    ext_00532B40(base + 0x42C);
+
+    ext_0054C890(base + 0x33C);
+    ext_00536540(base + 0x314);
+    ext_0052ED40(base + 0x300);
+    ext_0054C5E0(base + 0x2D4);
+    ext_0054C5E0(base + 0x2A8);
+    ext_0054C5E0(base + 0x27C);
+    ext_0054C5E0(base + 0x250);
+    ext_0054C5E0(base + 0x224);
+    ext_0054C760(base + 0x200);
+    ext_0054C760(base + 0x1DC);
+    ext_00536A30(base + 0x9C);
+
+    const auto string_dtor =
+        reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+    string_dtor(base + 0x80);
+    string_dtor(base + 0x64);
+
+    ext_0067B450(base + 0x48);
+    ext_0046FAC0(base + 0x3C);
+
+    void* const obj_38 = lift_field<void*>(base, 0x38);
+    if (obj_38 != nullptr) {
+        uint32_t* const vtbl = *reinterpret_cast<uint32_t**>(obj_38);
+        reinterpret_cast<void (*)(void*, int)>(static_cast<uintptr_t>(vtbl[0]))(obj_38, 1);
+    }
+
+    ext_0067B1F0(sub8);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00954474u;
+}
+} // namespace lift_00536AB0
