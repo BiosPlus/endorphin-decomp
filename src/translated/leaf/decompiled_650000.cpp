@@ -7276,3 +7276,31 @@ extern void __thiscall fn_0065BBA0(void* self, void** alloc) {
     }
 }
 } // namespace lift_0065BBA0
+
+// [0x0065A9B0]
+namespace lift_0065A9B0 {
+// @name createAndRegisterRigidBody
+// @summary Allocates a rigid body, optionally initializes its extra payload, and registers it with a sequential ID.
+// @field PhysicsWorld +0x34 uint32_t nextBodyId
+// @field PhysicsWorld +0x40 uint32_t bodyExtraSize
+
+
+extern uint8_t* mem_00B55748;
+extern uint8_t* ext_007C6C30(uint32_t extra_size);
+extern int32_t ext_007C5F50(uint8_t* body);
+extern void ext_007C71D0(uint32_t extra_size, uint8_t* body);
+extern void ext_007C6610(void* self, void* key);
+
+void __thiscall fn_0065A9B0(uint8_t** out_body) {
+    uint8_t* world = lift_field<uint8_t*>(mem_00B55748, 0x28);
+    uint32_t extra_size = lift_field<uint32_t>(world, 0x40);
+    uint8_t* body = ext_007C6C30(extra_size);
+    *out_body = body;
+    if (ext_007C5F50(body) == 0) {
+        ext_007C71D0(lift_field<uint32_t>(world, 0x40), *out_body);
+    }
+    uint32_t next_id = lift_field<uint32_t>(world, 0x34);
+    lift_field<uint32_t>(world, 0x34) = next_id + 1;
+    ext_007C6610(*out_body, reinterpret_cast<void*>(static_cast<uintptr_t>(next_id)));
+}
+} // namespace lift_0065A9B0
