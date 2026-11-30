@@ -4699,3 +4699,40 @@ extern void* __thiscall fn_005A0FF0(void* self, const void* arg0) {
     return ext_005A0640(static_cast<char*>(self) + 0x58c, arg0);
 }
 } // namespace lift_005A0FF0
+
+// [0x005A0F70]
+namespace lift_005A0F70 {
+struct MsvcStringParam {
+    uint8_t raw[0x1C];
+    bool operator==(const MsvcStringParam& other) const;
+};
+
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FE0;
+void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+
+// @name findNamedObject
+// @summary Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x58c TreeMap field_0x58c
+// @field Unknown +0x5a4 TreeMap field_0x5a4
+void* __thiscall fn_005A0F70(void* self, const MsvcStringParam* key) {
+    (void)mem_00924FC4;
+    (void)mem_00924FE0;
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (void* found = ext_005DF5C0(base + 0x5a4, *key)) {
+        return found;
+    }
+
+    void* subobj = base + 0x160;
+    using GetNameFn = const MsvcStringParam* (__thiscall*)(void*);
+    auto vtable = *reinterpret_cast<void***>(subobj);
+    auto get_name = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+    const MsvcStringParam* name = get_name(subobj);
+    if (*name == *key && subobj != nullptr) {
+        return subobj;
+    }
+
+    return ext_005DF5C0(base + 0x58c, *key);
+}
+} // namespace lift_005A0F70
