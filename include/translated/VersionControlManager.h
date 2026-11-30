@@ -11,5 +11,10 @@
 namespace lifted_layout {
 struct VersionControlManager_Fields {
     // +0x0   void**                   vptr  (evidence: 0x004A96B0)
+    // +0x4   uint32_t                 field_0x4  (evidence: 0x004A97D0)
+    // +0x8   uint32_t                 field_0x8  (evidence: 0x004A97D0)
+    // +0xC   uint32_t                 field_0xC  (evidence: 0x004A97D0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004A97D0)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x004A97D0)
 };
 } // namespace lifted_layout
