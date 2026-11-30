@@ -2763,3 +2763,80 @@ void fn_005B0D90(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_005B0D90
+
+// [0x005BE8B0]
+namespace lift_005BE8B0 {
+// @name Unknown::notifyListeners_005BE8B0
+// @class Unknown
+// @summary Increments a global counter, iterates over observers in container +0x15c calling vfunc +0xfc, then updates +0x158 via ext_005CF340.
+// @field Unknown +0x04 void* subobj_0x04
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x15c void* container_0x15c
+// @field Unknown +0x160 void* head_0x160
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_005CF340(void* self, uint32_t arg1);
+extern void __thiscall ext_00673C20(void* self);
+extern void (*mem_00925134)(void);
+
+namespace {
+struct CheckedIter {
+    void* container;
+    void* node;
+};
+} // namespace
+
+void __thiscall fn_005BE8B0(void* self, uint32_t arg1) {
+    char* base = static_cast<char*>(self);
+    void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    char* g_sub = *reinterpret_cast<char**>(static_cast<char*>(g) + 0xf8);
+    int32_t counter = *reinterpret_cast<int32_t*>(g_sub + 0x14);
+    *reinterpret_cast<int32_t*>(g_sub + 0x14) = counter + 1;
+
+    void* head = *reinterpret_cast<void**>(base + 0x160);
+    CheckedIter iter;
+    iter.container = base + 0x15c;
+    iter.node = *reinterpret_cast<void**>(head);
+
+    for (;;) {
+        void* cur_head = *reinterpret_cast<void**>(base + 0x160);
+        void* expected_container = base + 0x15c;
+        if (iter.container == nullptr || iter.container != expected_container) {
+            mem_00925134();
+        }
+        if (iter.node == cur_head) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            mem_00925134();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        void* elem = *reinterpret_cast<void**>(static_cast<char*>(iter.node) + 0x28);
+        void* subobj = base + 0x4;
+        void** sub_vtbl = *reinterpret_cast<void***>(subobj);
+        using SubVfn2 = uint32_t(__thiscall*)(void*, uint32_t, int32_t);
+        SubVfn2 get_val = reinterpret_cast<SubVfn2>(sub_vtbl[0x14 / 4]);
+        uint32_t val = get_val(subobj, arg1, counter);
+
+        void** elem_vtbl = *reinterpret_cast<void***>(elem);
+        using ElemVfn = void(__thiscall*)(void*, void*, uint32_t);
+        ElemVfn on_notify = reinterpret_cast<ElemVfn>(elem_vtbl[0xfc / 4]);
+        on_notify(elem, *reinterpret_cast<void**>(base + 0x158), val);
+
+        ext_00673C20(&iter);
+    }
+
+    void* owned = *reinterpret_cast<void**>(base + 0x158);
+    if (owned != nullptr) {
+        void* subobj = base + 0x4;
+        void** sub_vtbl = *reinterpret_cast<void***>(subobj);
+        using SubVfn1 = uint32_t(__thiscall*)(void*, uint32_t);
+        SubVfn1 get_val = reinterpret_cast<SubVfn1>(sub_vtbl[0x14 / 4]);
+        uint32_t val = get_val(subobj, arg1);
+        ext_005CF340(owned, val);
+    }
+}
+} // namespace lift_005BE8B0
