@@ -5298,3 +5298,29 @@ void __thiscall fn_00706D00(void* self, const char* s) {
     lift_field<void*>(self, 0x50) = child;
 }
 } // namespace lift_00706D00
+
+// [0x0070D400] sub_0070D400 (46 bytes)
+namespace lift_0070D400 {
+// Known callee 0x006FE1C0: Unknown::releaseAllNestedByKeys_006FE1C0
+extern void ext_006FE1C0(void* self);
+// Known callee 0x0077FA70: Unknown::flushIndexedElements_0077FA70
+extern void ext_0077FA70(void* self);
+
+// @name Unknown::releaseAllThenFlushElements_0070D400
+// @class Unknown
+// @summary Releases nested keys for self, then for each pointer in the array at +0x68 (count at +0x58), then flushes indexed elements of self.
+// @field Unknown +0x58 int32_t elementCount
+// @field Unknown +0x68 void** elements
+void fn_0070D400(void* self) {
+    ext_006FE1C0(self);
+
+    const int32_t count = lift_field<int32_t>(self, 0x58);
+    for (int32_t i = 0; i < count; ++i) {
+        // Array base is re-read each iteration, matching the original code.
+        void** elements = lift_field<void**>(self, 0x68);
+        ext_006FE1C0(elements[i]);
+    }
+
+    ext_0077FA70(self);
+}
+} // namespace lift_0070D400

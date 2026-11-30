@@ -1710,6 +1710,7 @@ struct Unknown_Fields {
     // +0x58  void* field_58 (embedded object's vptr; slot 0 is called)  (evidence: 0x00441C10, 0x0044C230) // CONFLICT: multiple definitions at +0x58
     // +0x58  void**                   children_end  (evidence: 0x00469530) // CONFLICT: multiple definitions at +0x58
     // +0x58  int32_t                  count  (evidence: 0x006AF840) // CONFLICT: multiple definitions at +0x58
+    // +0x58  int32_t                  elementCount  (evidence: 0x0070D400) // CONFLICT: multiple definitions at +0x58
     // +0x58  BYTE                     field_0x58  (evidence: 0x0042BE30, 0x006B2AC0, 0x006B6C60) // CONFLICT: multiple definitions at +0x58
     // +0x58  Buffer                   field_0x58  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0x58
     // +0x58  DWORD                    field_0x58  (evidence: 0x00422660, 0x004BC800, 0x00660B40, 0x006B95F0, 0x006BA780) // CONFLICT: multiple definitions at +0x58
@@ -1819,6 +1820,7 @@ struct Unknown_Fields {
     // +0x68  uint8_t                  allocFlag  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x68
     // +0x68  float                    block_0x68[14]  (evidence: 0x00547E50) // CONFLICT: multiple definitions at +0x68
     // +0x68  void*                    childObject  (evidence: 0x0044BFB0, 0x0044C070, 0x0044C130) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void**                   elements  (evidence: 0x0070D400) // CONFLICT: multiple definitions at +0x68
     // +0x68  DWORD                    field_0x68  (evidence: 0x00422660, 0x004BC800, 0x006AECD0) // CONFLICT: multiple definitions at +0x68
     // +0x68  DynamicArray             field_0x68  (evidence: 0x006D0450) // CONFLICT: multiple definitions at +0x68
     // +0x68  double                   field_0x68  (evidence: 0x007177C0, 0x00766240, 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x68
