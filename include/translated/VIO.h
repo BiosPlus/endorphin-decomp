@@ -10,9 +10,16 @@
 // Recovered field layout for VIO:
 namespace lifted_layout {
 struct VIO_Fields {
+    // +0xAC  std::string              <currentName>  (evidence: 0x0057B680)
     // +0x27C field_0x27c              sub_object  (evidence: 0x0057A4B0)
-    // +0x48C field_0x48c              vector_base  (evidence: 0x0057A4B0)
+    // +0x418 int32_t                  <initialized>  (evidence: 0x0057B680)
+    // +0x420 void*                    <subObjectA>  (evidence: 0x0057B680)
+    // +0x424 void*                    <progressObject>  (evidence: 0x0057B680)
+    // +0x48C void*                    <cursorStorage>  (evidence: 0x0057B680) // CONFLICT: multiple definitions at +0x48C
+    // +0x48C field_0x48c              vector_base  (evidence: 0x0057A4B0) // CONFLICT: multiple definitions at +0x48C
     // +0x490 void*                    vec_begin  (evidence: 0x0057A4B0)
     // +0x494 void*                    vec_end  (evidence: 0x0057A4B0)
+    // +0x6B0 float                    <scale>  (evidence: 0x0057B680)
+    // +0x6B4 void*                    <rangeArray>  (evidence: 0x0057B680)
 };
 } // namespace lifted_layout
