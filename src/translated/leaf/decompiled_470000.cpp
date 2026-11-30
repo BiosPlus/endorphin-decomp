@@ -6995,3 +6995,51 @@ void* __thiscall fn_0047A6C0(void* self, const void* key) {
     return result;
 }
 } // namespace lift_0047A6C0
+
+// [0x0047D510]
+namespace lift_0047D510 {
+// Known callee 0x0041DFC0: SortedVector::insertUnique (__thiscall(self, const uint32_t* val) -> bool)
+extern bool __thiscall ext_0041DFC0(void* self, const uint32_t* val);
+// Known callee 0x00664C30: auto-lifted clone of forwardMakeBoolString (cdecl(out_str, flag) -> void*)
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Known callee 0x00476FD0: getStaticBoolString (cdecl(void) -> void*)
+extern void* ext_00476FD0();
+// Known callee 0x004142E0: __thiscall(this, a, b), two stack args (arg1 = 476FD0 result, arg2 = 664C30 result)
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Known callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0047D510 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name SortedVector::insertUniqueOrThrow_0047D510
+// @class SortedVector
+// @summary Inserts *a into the sorted vector if absent (returns true); otherwise returns false, or when the flag byte is set builds a message from *a and throws. SEH frame omitted.
+bool __thiscall fn_0047D510(void* self, const uint32_t* a, uint32_t arg2) {
+    // Asm loads the byte at [arg2] before the membership check; the value is never used afterwards.
+    const uint8_t* b = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(arg2));
+    (void)*b;
+
+    // Local copy of *a used as the insertion key.
+    uint32_t key = *a;
+    if (ext_0041DFC0(self, &key)) {
+        return true;
+    }
+
+    // Flag is the low byte of the same stack slot (asm: cmp byte ptr [esp+0x68], 0).
+    uint8_t flag = static_cast<uint8_t>(arg2 & 0xFFu);
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *a, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *a);
+    void* singleton = ext_00476FD0();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0047D510);
+    return false;
+}
+} // namespace lift_0047D510
