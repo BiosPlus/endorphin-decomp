@@ -1865,3 +1865,57 @@ void fn_004FB250(void* self) {
     }
 }
 } // namespace lift_004FB250
+
+// [0x004FA900]
+namespace lift_004FA900 {
+// @name VMCSModes::DefaultImplementation::vfunc_139
+// @class VMCSModes::DefaultImplementation
+// @summary Initializes output string to empty, queries renderer selection, and copies the first selected item's name or fallback string.
+// @field VMCSModes::DefaultImplementation +0x8 void* field_0x08
+
+
+extern void* __thiscall ext_00584A10(void* self);
+extern void* __thiscall ext_005B11F0(void* self);
+
+extern void* (__thiscall* const mem_00924FE4)(void* self, const char* str);
+extern void (__cdecl* const mem_00925134)();
+extern bool (__cdecl* const mem_00924FC8)(void* str, const char* cstr);
+extern void* (__thiscall* const mem_00924FDC)(void* self, void* other);
+
+void* __thiscall fn_004FA900(void* self, void* out_str) {
+    mem_00924FE4(out_str, reinterpret_cast<const char*>(0x00928B5D));
+
+    void* field_08 = lift_field<void*>(self, 0x8);
+    void* inner_14 = lift_field<void*>(field_08, 0x14);
+    void* renderer = lift_field<void*>(inner_14, 0x34);
+
+    void* obj = ext_005B11F0(renderer);
+    void* vec = (*(void* (__thiscall**)(void*))(*reinterpret_cast<uintptr_t*>(obj) + 0x1c))(obj);
+
+    void** begin = lift_field<void**>(vec, 0x4);
+    if (begin != nullptr) {
+        void** end = lift_field<void**>(vec, 0x8);
+        if ((reinterpret_cast<intptr_t>(end) - reinterpret_cast<intptr_t>(begin)) >> 2 != 0) {
+            if (begin > end) {
+                mem_00925134();
+            }
+            if (begin >= lift_field<void**>(vec, 0x8)) {
+                mem_00925134();
+            }
+            void* item = *begin;
+            if (item != nullptr) {
+                void* item_sub = reinterpret_cast<char*>(item) + 0x4;
+                void* str_ptr = ext_00584A10(item_sub);
+                if (mem_00924FC8(str_ptr, reinterpret_cast<const char*>(0x00928B5D))) {
+                    str_ptr = ext_00584A10(item_sub);
+                } else {
+                    str_ptr = (*(void* (__thiscall**)(void*))(*reinterpret_cast<uintptr_t*>(item_sub) + 0x24))(item_sub);
+                }
+                mem_00924FDC(out_str, str_ptr);
+            }
+        }
+    }
+
+    return out_str;
+}
+} // namespace lift_004FA900
