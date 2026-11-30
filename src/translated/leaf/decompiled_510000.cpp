@@ -3381,3 +3381,23 @@ void fn_00515710(uint32_t self) {
     ext_00515600(slot_addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_009518FC)));
 }
 } // namespace lift_00515710
+
+// [0x0051ECA0] sub_0051ECA0 (105 bytes)
+namespace lift_0051ECA0 {
+// Known callee 0x00490BC0: Unknown::copyConstructRecord_00490BC0 (Copy-constructs a record: copies a std::string at +0x00, two scalars, and three embedded sub-objects, then copies the trailing object pointer and its vtable-produced value from src.)
+extern void* ext_00490BC0(void* self, const void* src);
+
+// @name Unknown::copyAssign_0051ECA0
+// @class Unknown
+// @summary Copy-constructs the record at self from src, copy-constructs the sub-record at +0x5c the same way, copies the DWORDs at +0xb8 and +0xbc from src into self, and returns self.
+// @field Unknown +0xb8 DWORD field_0xb8
+// @field Unknown +0xbc DWORD field_0xbc
+void* fn_0051ECA0(void* self, const void* src) {
+    ext_00490BC0(self, src);
+    ext_00490BC0(static_cast<uint8_t*>(self) + 0x5c,
+                 static_cast<const uint8_t*>(src) + 0x5c);
+    lift_field<uint32_t>(self, 0xb8) = lift_field<uint32_t>(src, 0xb8);
+    lift_field<uint32_t>(self, 0xbc) = lift_field<uint32_t>(src, 0xbc);
+    return self;
+}
+} // namespace lift_0051ECA0
