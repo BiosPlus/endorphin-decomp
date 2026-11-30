@@ -6870,3 +6870,120 @@ void* __thiscall fn_00714ED0(void* self) {
     return self;
 }
 } // namespace lift_00714ED0
+
+// [0x0071ED70]
+namespace lift_0071ED70 {
+extern int32_t __fastcall ext_006D91C0(void* self);
+extern void* __thiscall ext_006FDF70(void* self, int32_t index);
+extern void* __fastcall ext_00715550(void* self);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* __thiscall ext_006E91E0(void* self, int32_t index);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name sub_0071ED70
+// @summary Collects elements from a container into +0xB8 or +0xD0 based on name matching and flag +0x23.
+// @field Unknown +0x23 uint8_t field_0x23
+// @field Unknown +0xB8 int32_t field_0xb8
+// @field Unknown +0xC8 void** field_0xc8
+// @field Unknown +0xD0 int32_t field_0xd0
+// @field Unknown +0x118 void* field_0x118
+extern uint8_t __thiscall fn_0071ED70(void* self, void* arg1) {
+    uint8_t result = 0;
+    int32_t outer_count = ext_006D91C0(arg1);
+    if (outer_count <= 0) {
+        return result;
+    }
+
+    for (int32_t i = 0; i < outer_count; ++i) {
+        void* item = ext_006FDF70(arg1, i);
+        void* obj = ext_00715550(item);
+        if (!obj || lift_field<int32_t>(obj, 0x4) == 1) {
+            continue;
+        }
+
+        int32_t inner_count = lift_field<int32_t>(obj, 0x8);
+        for (int32_t j = 0; j < inner_count; ++j) {
+            void** elems = lift_field<void**>(obj, 0x18);
+            void* elem_raw = elems[j];
+            void* v0 = (*reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(elem_raw) + 0xC))(elem_raw);
+            if (lift_field<int32_t>(v0, 0x14) <= 0) {
+                continue;
+            }
+
+            void* f10 = lift_field<void*>(v0, 0x10);
+            void* f10_4 = lift_field<void*>(f10, 0x4);
+            void* target = nullptr;
+            if (f10_4 != nullptr && lift_field<uint32_t>(f10_4, 0) == lift_field<uint32_t>(f10, 0)) {
+                target = lift_field<void*>(f10_4, 0x4);
+            }
+
+            void* elem = (*reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(target) + 0x12C))(target);
+            if (!elem) {
+                continue;
+            }
+
+            if (lift_field<uint8_t>(self, 0x23) == 0) {
+                void* elem_copy = elem;
+                void* arrB8 = static_cast<uint8_t*>(self) + 0xB8;
+                ext_006D2170(arrB8, lift_field<int32_t>(self, 0xB8), &elem_copy);
+                continue;
+            }
+
+            bool matched = false;
+            void* f118 = lift_field<void*>(self, 0x118);
+            if (f118) {
+                int32_t cnt118 = ext_006C9360(f118);
+                for (int32_t k = 0; k < cnt118; ++k) {
+                    void* other = ext_006E91E0(lift_field<void*>(self, 0x118), k);
+                    const char* s1 = ext_006BADB0(other);
+                    const char* s2 = ext_006BADB0(elem);
+                    if (std::strcmp(s2, s1) == 0) {
+                        void* elem_copy = elem;
+                        void* arrD0 = static_cast<uint8_t*>(self) + 0xD0;
+                        ext_006D2170(arrD0, lift_field<int32_t>(self, 0xD0), &elem_copy);
+                        result = 1;
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!matched && result == 0) {
+                int32_t cntB8 = lift_field<int32_t>(self, 0xB8);
+                for (int32_t k = 0; k < cntB8; ++k) {
+                    void* other = lift_field<void**>(self, 0xC8)[k];
+                    const char* s1 = ext_006BADB0(other);
+                    const char* s2 = ext_006BADB0(elem);
+                    if (std::strcmp(s2, s1) == 0) {
+                        void* elem_copy = elem;
+                        void* arrD0 = static_cast<uint8_t*>(self) + 0xD0;
+                        ext_006D2170(arrD0, lift_field<int32_t>(self, 0xD0), &elem_copy);
+                        result = 1;
+                        break;
+                    }
+                }
+            }
+
+            int32_t cntB8 = lift_field<int32_t>(self, 0xB8);
+            bool found = false;
+            if (cntB8 > 0) {
+                void** arr_data = lift_field<void**>(self, 0xC8);
+                for (int32_t k = 0; k < cntB8; ++k) {
+                    if (arr_data[k] == elem) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (!found) {
+                void* elem_copy = elem;
+                void* arrB8 = static_cast<uint8_t*>(self) + 0xB8;
+                ext_006D2170(arrB8, lift_field<int32_t>(self, 0xB8), &elem_copy);
+            }
+        }
+    }
+
+    return result;
+}
+} // namespace lift_0071ED70
