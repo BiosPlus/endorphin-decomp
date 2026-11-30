@@ -4133,3 +4133,38 @@ extern void* fn_00462FF0(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_00462FF0
+
+// [0x00465D00]
+namespace lift_00465D00 {
+extern void ext_006A6A18(void);
+extern void ext_006A6D5C(void* arr, unsigned size, unsigned count, void* dtor);
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00AD6C80;
+
+// @name CWndDerived::~CWndDerived
+// @class CWndDerived
+// @summary Destructor: destroys member array and string, deletes owned objects, then calls base CWnd dtor.
+// @field CWndDerived +0x00 uint32_t vtable
+// @field CWndDerived +0x54 void* field_0x54
+// @field CWndDerived +0x58 void* field_0x58
+// @field CWndDerived +0x5C void* field_0x5C
+// @field CWndDerived +0x68 uint8_t field_0x68
+// @field CWndDerived +0x84 uint8_t field_0x84
+extern void __fastcall sub_00465D00(void* self) {
+    char* p = (char*)self;
+    *(uint32_t*)p = 0x00939BB4;
+    uint32_t dtor = mem_00924FF4;
+    mem_00AD6C80 = 0;
+    ext_006A6D5C(p + 0x84, 0x1c, 3, (void*)(uintptr_t)dtor);
+    typedef void(__thiscall* DtorFn)(void*);
+    ((DtorFn)(uintptr_t)mem_00924FF4)(p + 0x68);
+    typedef void(__thiscall* VFn)(void*, int);
+    void* o = *(void**)(p + 0x5c);
+    if (o) (*(VFn**)o)[0](o, 1);
+    o = *(void**)(p + 0x58);
+    if (o) (*(VFn**)o)[2](o, 1);
+    o = *(void**)(p + 0x54);
+    if (o) (*(VFn**)o)[0](o, 1);
+    ext_006A6A18();
+}
+} // namespace lift_00465D00
