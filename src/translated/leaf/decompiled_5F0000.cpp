@@ -5384,3 +5384,69 @@ void* __thiscall fn_005F5160(void* self) {
     return out_quat;
 }
 } // namespace lift_005F5160
+
+// [0x005F54A0]
+namespace lift_005F54A0 {
+// @name UnknownClass::setModeByName
+// @class UnknownClass
+// @summary Assigns a mode name string, maps known mode names to float values at element 1 of field_0x1c0, and marks field_0x10 dirty.
+// @field UnknownClass +0x10 uintptr_t field_0x10
+// @field UnknownClass +0x1a4 uint8_t[28] field_0x1a4
+// @field UnknownClass +0x1c0 uint8_t[] field_0x1c0
+
+    extern uint32_t mem_00924FDC;
+    extern uint32_t mem_00924FC0;
+    extern float mem_00955998;
+    extern float mem_00993858;
+    extern float mem_0093C188;
+    extern float mem_00965D08;
+    extern float mem_0096CD10;
+    extern float mem_0096CCFC;
+    extern float mem_009518D8;
+    extern float mem_009518E0;
+    extern float mem_0096CCEC;
+
+    uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index);
+
+void __thiscall sub_005F54A0(uintptr_t self, uintptr_t name_str) {
+    using StringAssignFn = uintptr_t(__thiscall*)(uintptr_t, uintptr_t);
+    using StringEqFn = uint8_t(__cdecl*)(uintptr_t, uintptr_t);
+
+    uintptr_t str_field = self + 0x1a4;
+    reinterpret_cast<StringAssignFn>(mem_00924FDC)(str_field, name_str);
+
+    auto eq_fn = reinterpret_cast<StringEqFn>(mem_00924FC0);
+
+    struct ModeEntry {
+        uintptr_t str_addr;
+        float value;
+    };
+
+    const ModeEntry entries[] = {
+        { 0x0096CD5C, 0.0f },
+        { 0x0096CD4C, 1.0f },
+        { 0x0096CD3C, mem_00955998 },
+        { 0x0096CD2C, mem_00993858 },
+        { 0x0096CD24, mem_0093C188 },
+        { 0x0096CD14, mem_00965D08 },
+        { 0x00960900, mem_0096CD10 },
+        { 0x0096CD00, mem_0096CCFC },
+        { 0x0096CCF4, mem_009518D8 },
+        { 0x00960910, mem_009518E0 },
+        { 0x0096CCF0, mem_0096CCEC },
+    };
+
+    for (const auto& entry : entries) {
+        if (eq_fn(str_field, entry.str_addr) != 0) {
+            uint32_t* elem = ext_005B11D0(self + 0x1c0, 1);
+            *reinterpret_cast<float*>(elem) = entry.value;
+            break;
+        }
+    }
+
+    uintptr_t obj = lift_field<uintptr_t>(reinterpret_cast<void*>(self), 0x10);
+    if (obj != 0) {
+        *reinterpret_cast<uint8_t*>(obj + 0x4) = 1;
+    }
+}
+} // namespace lift_005F54A0
