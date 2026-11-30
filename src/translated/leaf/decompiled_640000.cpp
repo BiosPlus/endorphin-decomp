@@ -7640,3 +7640,43 @@ void __cdecl sub_00641C50(void* self, const void* src_str) {
     }
 }
 } // namespace lift_00641C50
+
+// [0x00648BE0]
+namespace lift_00648BE0 {
+extern void* (__cdecl ext_00435D00)(void* os, const char* str);
+
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+extern const char mem_0097E390[];
+extern const char mem_0097E39C[];
+extern const char mem_0097E3A8[];
+
+// @name meDefaultMessageHandler
+// @summary Logs a formatted MeInfo, MeWarning, or MeFatalError message to std::cout based on severity level.
+void __cdecl sub_00648BE0(int32_t level, const char* msg) {
+    const char* prefix = nullptr;
+    switch (level) {
+        case 0:
+            prefix = mem_0097E390;
+            break;
+        case 1:
+            prefix = mem_0097E39C;
+            break;
+        case 2:
+            prefix = mem_0097E3A8;
+            break;
+        default:
+            return;
+    }
+
+    void* endl_fn = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    void* cout_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    void* os = ext_00435D00(cout_obj, prefix);
+    os = ext_00435D00(os, msg);
+
+    using OstreamManipFn = void* (__thiscall*)(void*, void*);
+    auto op_shl = reinterpret_cast<OstreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+    op_shl(os, endl_fn);
+}
+} // namespace lift_00648BE0
