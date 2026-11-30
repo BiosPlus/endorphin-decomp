@@ -8520,3 +8520,50 @@ extern uint8_t __thiscall fn_006D4930(void* self, void* item, uint8_t notify) {
     return 1;
 }
 } // namespace lift_006D4930
+
+// [0x006D2D20]
+namespace lift_006D2D20 {
+// @name Unknown::ctorInitEighteenClampedLists_006D2D20
+// @class Unknown
+// @summary Constructor: initializes 18 embedded 0x18-byte list sub-objects at +0x04..+0x19C (count 16, arg 4) each self-linked at sub+0x14, zeroes +0x1B4..+0x1C0, initializes sub-object at +0x1C4, sets vtable 0x00993874, initializes subsystem if mem_00B5D770 is zero and increments it; returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint8_t field_0x04[0x18]
+// @field Unknown +0x1B4 uint32_t field_0x1B4
+// @field Unknown +0x1B8 uint32_t field_0x1B8
+// @field Unknown +0x1BC uint32_t field_0x1BC
+// @field Unknown +0x1C0 uint32_t field_0x1C0
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+
+
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+bool ext_00728D90(void);
+
+extern uint32_t mem_00B5D770;
+
+void* fn_006D2D20(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    for (int32_t i = 0; i < 18; ++i) {
+        uint8_t* sub = base + 0x04 + i * 0x18;
+        ext_006D2130(sub, 0x10, 4);
+        *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+    }
+
+    *reinterpret_cast<uint32_t*>(base + 0x1B4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1B8) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1BC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1C0) = 0;
+
+    ext_006E73B0(base + 0x1C4, 0x00AA8E58, 2);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00993874;
+
+    if (mem_00B5D770 == 0) {
+        ext_00728D90();
+    }
+    ++mem_00B5D770;
+
+    return self;
+}
+} // namespace lift_006D2D20
