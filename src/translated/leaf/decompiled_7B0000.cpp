@@ -4595,3 +4595,77 @@ uint32_t sub_007BBA50(void* obj, uint32_t arg2) {
     return 1;
 }
 } // namespace lift_007BBA50
+
+// [0x007BD4E0]
+namespace lift_007BD4E0 {
+// @name InitCodecContext
+// @summary Allocates a 0x78-byte state block at self+0x1cc, registers self, installs codec callbacks, and initializes snapshot records.
+// @field CodecContext +0x18c uint32_t field_0x18c
+// @field CodecContext +0x190 uint32_t field_0x190
+// @field CodecContext +0x194 uint32_t field_0x194
+// @field CodecContext +0x198 uint32_t field_0x198
+// @field CodecContext +0x19c uint32_t field_0x19c
+// @field CodecContext +0x1a0 uint32_t field_0x1a0
+// @field CodecContext +0x1a4 uint32_t field_0x1a4
+// @field CodecContext +0x1a8 uint32_t field_0x1a8
+// @field CodecContext +0x1ac uint32_t field_0x1ac
+// @field CodecContext +0x1b0 uint32_t field_0x1b0
+// @field CodecContext +0x1b4 uint32_t field_0x1b4
+// @field CodecContext +0x1c0 uint32_t field_0x1c0
+// @field CodecContext +0x1cc uint32_t field_0x1cc
+// @field CodecContext +0x21c uint32_t field_0x21c
+// @field CodecContext +0x220 uint32_t field_0x220
+
+
+    uint32_t ext_0079AF40(uint32_t size);
+    void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+    void ext_007AF420(void* obj, uintptr_t base, int32_t count);
+    int32_t ext_007BF4E0(void* self);
+
+int32_t fn_007BD4E0(void* self) {
+    uint32_t state_addr = ext_0079AF40(0x78);
+    lift_field<uint32_t>(self, 0x1cc) = state_addr;
+
+    if (state_addr == 0) {
+        ext_0079B140(0x00AB2218u, 0x00AB2224u, 0);
+        return 0;
+    }
+
+    void* state = reinterpret_cast<void*>(static_cast<uintptr_t>(state_addr));
+    lift_field<uint32_t>(state, 0x50) = 0;
+    lift_field<uint32_t>(state, 0x54) = 0;
+    lift_field<uint32_t>(state, 0x58) = 0;
+    lift_field<uint32_t>(state, 0x5c) = 0;
+
+    ext_007AF420(self, 0x00999BD8u, 1);
+
+    uint32_t prev_220 = lift_field<uint32_t>(self, 0x220);
+    lift_field<uint32_t>(state, 0x70) = prev_220;
+
+    uint32_t prev_21c = lift_field<uint32_t>(self, 0x21c);
+    lift_field<uint32_t>(self, 0x220) = 0x007BD9E0u;
+    lift_field<uint32_t>(state, 0x74) = prev_21c;
+    lift_field<uint32_t>(self, 0x21c) = 0x007BD960u;
+
+    lift_field<int32_t>(state, 0x68) = -1;
+    lift_field<uint32_t>(state, 0x6c) = 0;
+
+    lift_field<uint32_t>(self, 0x1a0) = 0x007BD670u;
+    lift_field<uint32_t>(self, 0x1a8) = 0x007BD670u;
+    lift_field<uint32_t>(self, 0x1b0) = 0x007BD670u;
+
+    lift_field<uint32_t>(self, 0x18c) = 0x007BD5E0u;
+    lift_field<uint32_t>(self, 0x190) = 0x007BD640u;
+    lift_field<uint32_t>(self, 0x194) = 0x007BD740u;
+    lift_field<uint32_t>(self, 0x198) = 0x007BD7A0u;
+    lift_field<uint32_t>(self, 0x19c) = 0x007BD870u;
+
+    lift_field<uint32_t>(self, 0x1a4) = 0x007BD7D0u;
+    lift_field<uint32_t>(self, 0x1ac) = 0x007BD7D0u;
+    lift_field<uint32_t>(self, 0x1b4) = 0x007BD7D0u;
+    lift_field<uint32_t>(self, 0x1c0) = 0x007BD910u;
+
+    ext_007BF4E0(self);
+    return 1;
+}
+} // namespace lift_007BD4E0
