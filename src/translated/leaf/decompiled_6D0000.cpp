@@ -5544,3 +5544,50 @@ int32_t __thiscall fn_006D2AD0(void* self, const void* value) {
     return result;
 }
 } // namespace lift_006D2AD0
+
+// [0x006D77D0] sub_006D77D0 (166 bytes)
+namespace lift_006D77D0 {
+// @name fn_006D77D0 (MSVCR _HUGE negated into 16 globals)
+// @summary Loads *_HUGE (double) once via the pointer in mem_00925284, then stores its negation into each of the 16 globals mem_00B5D878..mem_00B5D8F0 (stride 8).
+// mem_00925284: .rdata u32 holding the address of MSVCR80 _HUGE (0x0062D360).
+extern uint32_t mem_00925284;
+extern double mem_00B5D878;
+extern double mem_00B5D880;
+extern double mem_00B5D888;
+extern double mem_00B5D890;
+extern double mem_00B5D898;
+extern double mem_00B5D8A0;
+extern double mem_00B5D8A8;
+extern double mem_00B5D8B0;
+extern double mem_00B5D8B8;
+extern double mem_00B5D8C0;
+extern double mem_00B5D8C8;
+extern double mem_00B5D8D0;
+extern double mem_00B5D8D8;
+extern double mem_00B5D8E0;
+extern double mem_00B5D8E8;
+extern double mem_00B5D8F0;
+
+void fn_006D77D0(void) {
+    // The original reloads [mem_00925284] + fld/fchs/fstp for each store.
+    // The value is unchanged across stores, so the pointer and value are read
+    // identically on each pass; fchs is exact negation, so -(x) matches.
+    const double* huge = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5D878 = -(*huge);
+    mem_00B5D880 = -(*huge);
+    mem_00B5D888 = -(*huge);
+    mem_00B5D890 = -(*huge);
+    mem_00B5D898 = -(*huge);
+    mem_00B5D8A0 = -(*huge);
+    mem_00B5D8A8 = -(*huge);
+    mem_00B5D8B0 = -(*huge);
+    mem_00B5D8B8 = -(*huge);
+    mem_00B5D8C0 = -(*huge);
+    mem_00B5D8C8 = -(*huge);
+    mem_00B5D8D0 = -(*huge);
+    mem_00B5D8D8 = -(*huge);
+    mem_00B5D8E0 = -(*huge);
+    mem_00B5D8E8 = -(*huge);
+    mem_00B5D8F0 = -(*huge);
+}
+} // namespace lift_006D77D0
