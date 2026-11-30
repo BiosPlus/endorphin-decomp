@@ -8870,3 +8870,37 @@ void* __thiscall fn_00558C10(void* self) {
     return self;
 }
 } // namespace lift_00558C10
+
+// [0x0055F6B0]
+namespace lift_0055F6B0 {
+// @name Unknown::ctor_0055F6B0
+// @class Unknown
+// @summary Constructor that calls base constructor, sets vtables, constructs two std::string members, and zeroes four 32-bit fields
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x474 uint32_t field_0x474
+// @field Unknown +0x47C std::string field_0x47C
+// @field Unknown +0x498 std::string field_0x498
+// @field Unknown +0x4C4 uint32_t field_0x4C4
+// @field Unknown +0x4C8 uint32_t field_0x4C8
+// @field Unknown +0x4CC uint32_t field_0x4CC
+
+
+extern void* __thiscall ext_00558C10(void* self);
+extern uint32_t mem_00924FE8;
+
+void* __thiscall fn_0055F6B0(void* self, uint32_t arg0) {
+    (void)arg0;
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    ext_00558C10(obj);
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = 0x0095884Cu;
+    *reinterpret_cast<uint32_t*>(obj + 0x04) = 0x00958844u;
+    *reinterpret_cast<uint32_t*>(obj + 0x474) = 0;
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(obj + 0x47C);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(obj + 0x498);
+    *reinterpret_cast<uint32_t*>(obj + 0x4C4) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x4C8) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x4CC) = 0;
+    return self;
+}
+} // namespace lift_0055F6B0
