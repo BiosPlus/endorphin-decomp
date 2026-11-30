@@ -3312,3 +3312,41 @@ void* fn_00697290(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_00697290
+
+// [0x006943B0] sub_006943B0 (207 bytes)
+namespace lift_006943B0 {
+extern void __fastcall ext_00693D40(void* self);
+
+// @name Vec4::transformByMatrixCopy
+// @class Vec4
+// @summary Zeroes a 4-float output, copies a 4x4 float matrix (src) to a local temp, runs ext_00693D40 on the temp, then writes dest[r] = dot(temp row r, self[0..3]).
+// @field Vec4 +0x00 float field_0x00
+// @field Vec4 +0x04 float field_0x04
+// @field Vec4 +0x08 float field_0x08
+// @field Vec4 +0x0c float field_0x0c
+void __thiscall fn_006943B0(void* self, float* dest, const float* src) {
+    const float* b = static_cast<const float*>(self);
+
+    // Zero the destination first (asm: fst/fstp of 0.0 into dest[0..3]).
+    dest[0] = 0.0f;
+    dest[1] = 0.0f;
+    dest[2] = 0.0f;
+    dest[3] = 0.0f;
+
+    // Copy the 16-float (64-byte) source matrix into a local temp.
+    float tmp[16];
+    std::memcpy(tmp, src, sizeof(tmp));
+
+    // Callee takes the temp matrix pointer in ecx.
+    ext_00693D40(tmp);
+
+    // dest[r] = tmp[4r]*b[0] + tmp[4r+1]*b[1] + tmp[4r+2]*b[2] + tmp[4r+3]*b[3]
+    for (int r = 0; r < 4; ++r) {
+        float sum = tmp[4 * r + 0] * b[0];
+        sum += tmp[4 * r + 1] * b[1];
+        sum += tmp[4 * r + 2] * b[2];
+        sum += tmp[4 * r + 3] * b[3];
+        dest[r] = sum;
+    }
+}
+} // namespace lift_006943B0
