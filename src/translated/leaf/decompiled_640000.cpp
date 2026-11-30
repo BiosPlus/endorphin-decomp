@@ -7680,3 +7680,81 @@ void __cdecl sub_00648BE0(int32_t level, const char* msg) {
     op_shl(os, endl_fn);
 }
 } // namespace lift_00648BE0
+
+// [0x0064BDE0]
+namespace lift_0064BDE0 {
+// @name Unknown::rotateAndApplyTransform_0064BDE0
+// @class Unknown
+// @summary Computes a rotated 4x4 transform matrix from a vector of 3D coordinates and applies it via vtable+0xAC.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x10 void* vec_begin
+// @field Unknown +0x14 void* vec_end
+
+
+void __thiscall ext_0067B7F0(float* axis);
+void __thiscall ext_00552A90(void* self, const float* axis, float angle);
+void* __thiscall ext_0067E110(const void* self, void* out);
+float* __thiscall ext_005542B0(void* self, float* out, const float* m);
+void __thiscall ext_0067DB10(void* self, const void* src);
+extern void (*mem_00925134)();
+
+void __thiscall fn_0064BDE0(void* self, float* axis, float angle) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    float mat4x4[16] = {
+        0.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    float matA[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using VFuncBC = void(__thiscall*)(void*, float*);
+    reinterpret_cast<VFuncBC>(vtable[0xBC / 4])(self, matA);
+
+    uint8_t* vec_begin = *reinterpret_cast<uint8_t**>(obj + 0x10);
+    uint8_t* vec_end = *reinterpret_cast<uint8_t**>(obj + 0x14);
+    auto check_index = [&](uint32_t min_size) {
+        if (!vec_begin || static_cast<uint32_t>(static_cast<int32_t>(vec_end - vec_begin) / 24) <= min_size) {
+            mem_00925134();
+        }
+    };
+
+    check_index(5);
+    uint8_t* elem5 = vec_begin + 0x78;
+    check_index(4);
+    uint8_t* elem4 = vec_begin + 0x60;
+    check_index(3);
+
+    mat4x4[12] = static_cast<float>(*reinterpret_cast<double*>(vec_begin + 0x50));
+    mat4x4[13] = static_cast<float>(*reinterpret_cast<double*>(elem4 + 0x08));
+    mat4x4[14] = static_cast<float>(*reinterpret_cast<double*>(elem5 + 0x08));
+    mat4x4[15] = 1.0f;
+
+    float rot3x3[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+
+    ext_0067B7F0(axis);
+    ext_00552A90(rot3x3, axis, angle);
+
+    float tmp3x3[9];
+    float mul3x3[9];
+    void* extracted = ext_0067E110(matA, tmp3x3);
+    float* multiplied = ext_005542B0(extracted, mul3x3, rot3x3);
+    ext_0067DB10(mat4x4, multiplied);
+
+    vtable = *reinterpret_cast<void***>(obj);
+    using VFuncAC = void(__thiscall*)(void*, float*);
+    reinterpret_cast<VFuncAC>(vtable[0xAC / 4])(self, mat4x4);
+}
+} // namespace lift_0064BDE0
