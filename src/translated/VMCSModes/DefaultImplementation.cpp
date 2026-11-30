@@ -2451,3 +2451,82 @@ void fn_004F9970(void* self, void* arg) {
     }
 }
 } // namespace lift_004F9970
+
+// [0x004FA750]
+namespace lift_004FA750 {
+// @name VMCSModes::DefaultImplementation::vfunc_4
+// @class VMCSModes::DefaultImplementation
+// @summary Exports the first scene/renderer node to a file under a re-entrancy guard, or shows a message box if none exists.
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+extern void ext_00472350(void* self);
+extern void* ext_00594000(void);
+extern void ext_0065D120(void* self);
+extern void* ext_005B11F0(void* self);
+extern void ext_005B0CA0(void* map_base);
+extern void ext_005A3DF0(void* self, void* a, void* b);
+extern void ext_0065C6D0(void* self, void* edx, const char* filename, uint32_t flag);
+extern void ext_005B0D90(void* self);
+extern int32_t ext_00662F80(void* arg0, void* arg1);
+
+void __thiscall fn_004FA750(void* self, const char* filename) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* global_obj = ext_00594000();
+    ext_0065D120(static_cast<uint8_t*>(global_obj) + 0xFC);
+
+    void* renderer_owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* renderer = ext_005B11F0(lift_field<void*>(renderer_owner, 0x34));
+
+    alignas(4) uint8_t local_node[0x88]{};
+    ext_005B0CA0(local_node);
+
+    using GetVecFn = void* (__thiscall*)(void*);
+    void** renderer_vtable = lift_field<void**>(renderer, 0x00);
+    auto get_vec = reinterpret_cast<GetVecFn>(renderer_vtable[0x1C / sizeof(void*)]);
+    void* vec = get_vec(renderer);
+
+    uint32_t vec_begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t vec_end = lift_field<uint32_t>(vec, 0x08);
+
+    if (vec_begin != 0 && (static_cast<int32_t>(vec_end - vec_begin) >> 2) != 0) {
+        (void)mem_00925134;
+        void* vec2 = get_vec(renderer);
+        void** items = lift_field<void**>(vec2, 0x04);
+        void* first_item = items[0];
+        ext_005A3DF0(first_item, local_node, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)));
+        ext_0065C6D0(local_node, nullptr, filename, 1);
+        ext_005B0D90(local_node);
+    } else {
+        (void)mem_00924FE4;
+        std::string caption;
+        std::string text;
+        ext_00662F80(&text, &caption);
+        (void)mem_00924FF4;
+        ext_005B0D90(local_node);
+    }
+
+    if (guard_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FA750
