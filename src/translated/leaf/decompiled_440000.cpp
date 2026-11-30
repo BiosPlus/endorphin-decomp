@@ -5999,3 +5999,68 @@ void __thiscall fn_004425C0(void* self, uint32_t arg1, void* arg2) {
     ext_00412690(p2, &F[4]);
 }
 } // namespace lift_004425C0
+
+// [0x0044B3C0] sub_0044B3C0 (286 bytes)
+namespace lift_0044B3C0 {
+// Known callee 0x006A6712: thunk_MFC80_ord_4306 (IAT jump thunk forwarding to MFC80!ord_4306.) stdcall, 1 arg.
+extern int32_t ext_006A6712(int32_t arg);
+// Known callee 0x0052EDF0: sub_0052EDF0 (Pure jump thunk forwarding to sub_005379C0.) cdecl, 1 arg, returns object.
+extern void* ext_0052EDF0(void* arg);
+// Known callee 0x0066A330: Unknown::SetFloat4 (thiscall, four float args, callee pops 0x10).
+extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+// Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, thiscall, no args).
+extern void ext_00493D90(void* self);
+// IAT slot for USER32!GetSysColor.
+extern void* mem_00925680;
+// .rdata double 255.0
+extern const double mem_0092C518;
+
+// @name Unknown::applyBtnFaceColor
+// @class Unknown
+// @summary Reads COLOR_BTNFACE, normalizes it to RGBA floats, and applies it to the object at self+0x64.
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x68 void* field_0x68
+int32_t fn_0044B3C0(void* self, int32_t arg1) {
+    using GetSysColorFn = uint32_t(__stdcall*)(int32_t);
+    using ThisCall0 = void* (*)(void* self);
+    using ThisCallVoid1 = void (*)(void* self, void* arg);
+    using ThisCallVoidInt = void (*)(void* self, int32_t arg);
+
+    // Original SEH frame setup/teardown is dropped; the trylevel and frame
+    // scratch writes are compiler-generated and carry no semantics.
+    const int32_t status = ext_006A6712(arg1);
+    if (status == -1) {
+        return -1;
+    }
+
+    void* src = ext_0052EDF0(lift_field<void*>(self, 0x20));
+    lift_field<void*>(self, 0x64) = src;
+
+    void* srcVtbl = lift_field<void*>(src, 0);
+    void* ret = reinterpret_cast<ThisCall0>(lift_field<void*>(srcVtbl, 0xb4))(src);
+    lift_field<void*>(self, 0x68) = ret;
+    lift_field<void*>(ret, 0x78) = static_cast<void*>(static_cast<char*>(self) + 0x58);
+
+    const uint32_t colorref = (*reinterpret_cast<GetSysColorFn*>(&mem_00925680))(15);
+    const uint32_t r = colorref & 0xFFu;
+    const uint32_t g = (colorref >> 8) & 0xFFu;
+    const uint32_t b = (colorref >> 16) & 0xFFu;
+
+    const double scale = mem_0092C518;
+    float color[4] = {};
+    const float rf = static_cast<float>(static_cast<double>(r) / scale);
+    const float gf = static_cast<float>(static_cast<double>(g) / scale);
+    const float bf = static_cast<float>(static_cast<double>(b) / scale);
+    ext_0066A330(color, rf, gf, bf, 1.0f);
+
+    void* target = lift_field<void*>(self, 0x64);
+    void* targetVtbl = lift_field<void*>(target, 0);
+    reinterpret_cast<ThisCallVoid1>(lift_field<void*>(targetVtbl, 0x18))(target, color);
+    reinterpret_cast<ThisCallVoidInt>(lift_field<void*>(targetVtbl, 0xac))(target, 1);
+
+    ext_00493D90(color);
+    return 0;
+}
+} // namespace lift_0044B3C0
