@@ -2878,3 +2878,15 @@ void __thiscall sub_007129A0(void* self, uint32_t* out84, uint32_t* out80) {
     *out80 = lift_field<uint32_t>(self, 0x80);
 }
 } // namespace lift_007129A0
+
+// [0x0071FC20]
+namespace lift_0071FC20 {
+extern uint32_t mem_00B5FFC0;
+
+// @name setGlobal00B5FFC0
+// @summary Stores the 32-bit argument into mem_00B5FFC0 and returns it.
+uint32_t sub_0071FC20(uint32_t value) {
+    mem_00B5FFC0 = value;
+    return value;
+}
+} // namespace lift_0071FC20
