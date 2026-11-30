@@ -1078,3 +1078,39 @@ void* fn_0074AE40(void* self, int32_t a, int32_t b, int32_t c) {
     return self;
 }
 } // namespace lift_0074AE40
+
+// [0x0074AF50]
+namespace lift_0074AF50 {
+extern void __cdecl ext_006D80A0(void);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name TrackList::AddEntry
+// @class TrackList
+// @summary Appends a triple of values into three parallel arrays (clamping negative flags), bumping the entry count; fails if first arg is negative.
+// @field TrackList +0x00 uint8_t flag0
+// @field TrackList +0x01 uint8_t flag1
+// @field TrackList +0x04 int32_t count
+// @field TrackList +0x14 int32_t array0
+// @field TrackList +0x2c int32_t array1
+// @field TrackList +0x44 int32_t array2
+extern uint8_t __thiscall fn_0074AF50(void* self, int32_t a, int32_t b, int32_t c, int32_t unused)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    if (a < 0) {
+        ext_006D80A0();
+        return 0;
+    }
+    if (c < 0) *p = 0;
+    if (b < 0) *(p + 1) = 0;
+
+    int32_t tmp = a;
+    ext_006D2170(p + 0x14, *reinterpret_cast<int32_t*>(p + 0x14), &tmp);
+    tmp = c;
+    ext_006D2170(p + 0x44, *reinterpret_cast<int32_t*>(p + 0x44), &tmp);
+    tmp = b;
+    ext_006D2170(p + 0x2c, *reinterpret_cast<int32_t*>(p + 0x2c), &tmp);
+    *reinterpret_cast<int32_t*>(p + 4) += 1;
+    ext_006D80A0();
+    return 1;
+}
+} // namespace lift_0074AF50
