@@ -1163,3 +1163,77 @@ extern void __thiscall fn_00763A70(void* self, void* node) {
     }
 }
 } // namespace lift_00763A70
+
+// [0x00766040]
+namespace lift_00766040 {
+// @name sub_00766040
+// @summary Blends a target Vec4d array with weighted differences from indexed entry Vec4d arrays.
+
+
+struct Vec4d {
+    double v[4];
+};
+
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern int32_t __fastcall ext_006D7A90(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t elem_size, int32_t count, void* ctor, void* dtor);
+extern void* __fastcall ext_0070CF10(void* self, int32_t index);
+extern double __fastcall ext_0070D310(void* self, int32_t index);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void* __fastcall ext_006D2630(void* self, void* out, const void* other);
+extern void __fastcall ext_006D2410(void* self, void* out, uint32_t lo, uint32_t hi);
+extern void __cdecl ext_006D80A0(void);
+extern void __fastcall ext_006D26D0(double* self, const double* src);
+extern void __stdcall ext_006A6D5C(void* ptr, uint32_t elem_size, int32_t count, void* dtor);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern void __stdcall fn_00766040(void* obj, Vec4d* dst, int32_t /*unused*/) {
+    int32_t count1 = ext_0070CF00(obj);
+    int32_t count2 = ext_006D7A90(obj);
+
+    uint32_t byte_size = static_cast<uint32_t>(count2) * sizeof(Vec4d);
+    void* raw = ext_006A5C62(byte_size + 4);
+    Vec4d* temp = nullptr;
+    if (raw != nullptr) {
+        *reinterpret_cast<int32_t*>(raw) = count2;
+        temp = reinterpret_cast<Vec4d*>(static_cast<uint8_t*>(raw) + 4);
+        ext_006A6C99(temp, sizeof(Vec4d), count2, reinterpret_cast<void*>(0x006D2370), reinterpret_cast<void*>(0x006D80A0));
+    }
+
+    if (byte_size > 0 && temp != nullptr) {
+        std::memcpy(temp, dst, byte_size);
+    }
+
+    for (int32_t i = 0; i < count1; ++i) {
+        void* entry = ext_0070CF10(obj, i);
+        double weight = ext_0070D310(obj, i);
+
+        uint64_t bits = 0;
+        std::memcpy(&bits, &weight, sizeof(bits));
+        uint32_t lo = static_cast<uint32_t>(bits & 0xFFFFFFFFu);
+        uint32_t hi = static_cast<uint32_t>(bits >> 32);
+
+        for (int32_t j = 0; j < count2; ++j) {
+            Vec4d diff{};
+            Vec4d scaled{};
+            auto* entry_vecs = reinterpret_cast<Vec4d*>(static_cast<uintptr_t>(ext_006DEEC0(entry)));
+            void* diff_ptr = ext_006D2630(&entry_vecs[j], &diff, &dst[j]);
+            ext_006D2410(diff_ptr, &scaled, lo, hi);
+            ext_006D80A0();
+            ext_006D26D0(temp[j].v, scaled.v);
+            ext_006D80A0();
+        }
+    }
+
+    if (byte_size > 0 && temp != nullptr) {
+        std::memcpy(dst, temp, byte_size);
+    }
+
+    if (temp != nullptr) {
+        int32_t* cookie_ptr = reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(temp) - 4);
+        ext_006A6D5C(temp, sizeof(Vec4d), *cookie_ptr, reinterpret_cast<void*>(0x006D80A0));
+        ext_006A5C5C(cookie_ptr);
+    }
+}
+} // namespace lift_00766040
