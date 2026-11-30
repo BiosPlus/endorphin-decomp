@@ -6444,3 +6444,20 @@ void fn_00688110(void* first_, void* last_) {
     }
 }
 } // namespace lift_00688110
+
+// [0x0068BC30]
+namespace lift_0068BC30 {
+// @name Unknown::nextGaussian_0068BC30
+// @class Unknown
+// @summary Forwards to the MersenneTwister::nextGaussian sub-object at +0x10 and returns the result rounded to float.
+// @field Unknown +0x10 MersenneTwister field_0x10
+
+extern double ext_00695460(void* self);
+
+float fn_0068BC30(void* ecx) {
+    // push ecx; add ecx, 0x10; call ext_00695460; fstp/fld dword: round double result to float
+    double r = ext_00695460(static_cast<unsigned char*>(ecx) + 0x10);
+    volatile float rounded = static_cast<float>(r);
+    return rounded;
+}
+} // namespace lift_0068BC30
