@@ -3859,3 +3859,35 @@ extern float __thiscall fn_005B71E0(void* self, const float* pos) {
     return 0.0f;
 }
 } // namespace lift_005B71E0
+
+// [0x005B7060]
+namespace lift_005B7060 {
+extern void __thiscall ext_00694480(void* self, const float* mat);
+extern float __thiscall ext_005CE8B0(void* self, float* out, float* vec);
+
+extern uint32_t mem_00B40640;
+extern float mem_0096091C;
+
+// @name sub_005B7060
+// @summary Transforms a 3D point into local space and queries a child object, returning FLT_MAX if absent.
+// @field Self +0x04 void* field_0x04
+// @field Self +0x158 void* field_0x158
+float __thiscall fn_005B7060(void* self, const float* pos) {
+    float vec[4] = { pos[0], pos[1], pos[2], 1.0f };
+    float out[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+
+    void* subobj = static_cast<char*>(self) + 0x4;
+    void** vtable = *reinterpret_cast<void***>(subobj);
+    using GetMatrixFn = const float* (__thiscall*)(void*, uint32_t);
+    auto get_matrix = reinterpret_cast<GetMatrixFn>(vtable[5]);
+    const float* mat = get_matrix(subobj, mem_00B40640);
+
+    ext_00694480(vec, mat);
+
+    void* child = lift_field<void*>(self, 0x158);
+    if (child != nullptr) {
+        return ext_005CE8B0(child, out, vec);
+    }
+    return mem_0096091C;
+}
+} // namespace lift_005B7060
