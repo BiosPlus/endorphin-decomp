@@ -110,3 +110,35 @@ void __thiscall fn_0059AA30(void* self, void* vec) {
     }
 }
 } // namespace lift_0059AA30
+
+// [0x0059AAF0]
+namespace lift_0059AAF0 {
+// @name World::vfunc_7
+// @class World
+// @summary Calls AnimatableTransform::vfunc_7 on this, range-checks arg (+4 <= +8), then forwards arg and this-owned state to sub_0059A2D0.
+// @field World +0x280 void* field_0x280
+
+// Known callee 0x0065F550: AnimatableTransform::vfunc_7 (thiscall, one stack arg).
+extern void ext_0065F550(void* self, void* dst);
+// Known callee 0x0059A2D0: identical-shape clone of StringVector::insertRange (ecx + 7 stack args).
+extern void ext_0059A2D0(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
+                         void* a5, void* a6, void* a7);
+// MSVCR80!_invalid_parameter_noinfo (IAT slot)
+extern void (*mem_00925134)();
+
+void fn_0059AAF0(void* self, void* arg) {
+    ext_0065F550(self, arg);
+
+    void* ebp = lift_field<void*>(self, 0x280);        // this->+0x280
+    void* edi = static_cast<char*>(self) + 0x27c;      // this + 0x27c (address only)
+    uint32_t a = lift_field<uint32_t>(arg, 0x04);      // arg->+0x04
+    uint32_t b = lift_field<uint32_t>(arg, 0x08);      // arg->+0x08
+    uint32_t local = lift_field<uint32_t>(ebp, 0x00);  // ebp->+0x00
+
+    if (a > b) {
+        mem_00925134();  // _invalid_parameter_noinfo
+    }
+
+    ext_0059A2D0(arg, arg, b, edi, local, edi, ebp, arg);
+}
+} // namespace lift_0059AAF0

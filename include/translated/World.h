@@ -15,5 +15,6 @@ struct World_Fields {
     // +0x250 void**                   field_0x250  (evidence: 0x0059AA30)
     // +0x264 void*                    field_0x264  (evidence: 0x00594650)
     // +0x270 void*                    field_0x270  (evidence: 0x00594650, 0x0059AA30)
+    // +0x280 void*                    field_0x280  (evidence: 0x0059AAF0)
 };
 } // namespace lifted_layout
