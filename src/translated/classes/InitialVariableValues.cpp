@@ -174,3 +174,73 @@ void* fn_00527740(void* self, void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_00527740
+
+// [0x00527410] InitialVariableValues::vfunc_24 (209 bytes)
+namespace lift_00527410 {
+// Known callee 0x0066A820: Unknown::appendFormat (printf-style append into the owned char buffer at its current length; grows the buffer and retries when vsnprintf reports truncation.)
+extern void* ext_0066A820(void* self, const char* fmt, ...);
+
+// Data / import-slot globals.
+extern DWORD mem_00925134;  // MSVCR80!_invalid_parameter_noinfo import slot (bounds-check failure path)
+extern DWORD mem_00924FF0;  // MSVCP80 std::string::c_str import slot
+extern DWORD mem_00953358;  // printf format literal passed to appendFormat
+
+// @name InitialVariableValues::vfunc_24
+// @class InitialVariableValues
+// @summary For each entry in the pointer array at +0x40..+0x44, calls its virtual slot 9 with the double stored at index i of the vector reached through the element at +0x24, then appends the returned std::string's c_str via appendFormat into the output buffer.
+// @field InitialVariableValues +0x24 DWORD field_0x24 // begin of 104-byte element array; element 0 is used
+// @field InitialVariableValues +0x28 DWORD field_0x28 // end of 104-byte element array
+// @field InitialVariableValues +0x40 DWORD field_0x40 // begin of pointer array (void* elements)
+// @field InitialVariableValues +0x44 DWORD field_0x44 // end of pointer array
+void fn_00527410(void* self, void* out) {
+    // Original ABI: thiscall (this in ECX), one stack arg (out), ret 4.
+    using CStrFn = const char* (*)(const void* str);
+    using VFn = void* (*)(void* elem, double d);
+    using InvalidFn = void (*)();
+
+    auto c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto invalid_param = reinterpret_cast<InvalidFn>(static_cast<uintptr_t>(mem_00925134));
+    const char* const fmt = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00953358));
+
+    auto addr = [](DWORD v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+
+    for (uint32_t i = 0;; ++i) {
+        DWORD arr40 = lift_field<DWORD>(obj, 0x40);
+        if (arr40 == 0) break;
+
+        // Loop guard: i < (end44 - begin40) / 4 (unsigned compare, as in the original jae).
+        int32_t count40 = static_cast<int32_t>(lift_field<DWORD>(obj, 0x44) - arr40) >> 2;
+        if (i >= static_cast<uint32_t>(count40)) break;
+
+        DWORD elem_val = *static_cast<DWORD*>(addr(arr40 + 4 * i));
+
+        // Element array at +0x24: must be non-null and hold at least one 104-byte element.
+        DWORD begin24 = lift_field<DWORD>(obj, 0x24);
+        if (begin24 == 0 ||
+            static_cast<int32_t>(lift_field<DWORD>(obj, 0x28) - begin24) / 104 == 0) {
+            invalid_param();
+        }
+
+        // Element 0 is used unconditionally. Its inner vector lives at +8 (begin) / +12 (end), 8-byte doubles.
+        void* const p = addr(begin24);
+        DWORD inner_begin = lift_field<DWORD>(p, 8);
+        if (inner_begin == 0) invalid_param();
+        int32_t inner_count = static_cast<int32_t>(lift_field<DWORD>(p, 12) - inner_begin) >> 3;
+        if (i >= static_cast<uint32_t>(inner_count)) invalid_param();
+
+        double d = *static_cast<double*>(addr(inner_begin + 8 * i));
+
+        // Virtual slot 9 (offset 0x24) on the pointer-array element, thiscall with one double arg.
+        void** vtbl = *static_cast<void***>(addr(elem_val));
+        auto vfn = reinterpret_cast<VFn>(vtbl[9]);
+        void* str_obj = vfn(addr(elem_val), d);
+
+        const char* s = c_str(str_obj);
+
+        // Unknown::appendFormat(out, fmt, s).
+        ext_0066A820(out, fmt, s);
+    }
+}
+} // namespace lift_00527410
