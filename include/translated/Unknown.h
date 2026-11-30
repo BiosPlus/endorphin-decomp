@@ -135,6 +135,7 @@ struct Unknown_Fields {
     // +0x0   int32_t                  lo  (evidence: 0x006DBE30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 lo  (evidence: 0x006DBDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    m00  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    m_pData  (evidence: 0x006BB620) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    m_pSortedVector  (evidence: 0x00588FD0, 0x00592900, 0x005F4C70, 0x005F4D70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (written with mem_009326EC)  (evidence: 0x00441C10, 0x00442C40, 0x00443700) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to mem_0095651C)  (evidence: 0x00544920) // CONFLICT: multiple definitions at +0x0

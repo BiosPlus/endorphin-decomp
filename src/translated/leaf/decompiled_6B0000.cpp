@@ -5431,3 +5431,35 @@ void fn_006B8600(void* self) {
     (void)&mem_008B7DA0;
 }
 } // namespace lift_006B8600
+
+// [0x006BB620] sub_006BB620 (144 bytes)
+namespace lift_006BB620 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006BB730: Unknown::setStateRecordAndClear_006BB730 (Writes dwords 6, 1, 0 at offsets 0x0, 0x4, 0x8 of the object *this points to, then tail-calls ext_006BB900(this).)
+extern void ext_006BB730(void* self);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006E73B0: Unknown::initWithArgs_006E73B0 (Initializes the sub-object at +0x08, stores two constructor arguments at +0x04 and +0x54, runs the reset helper, and returns this.)
+extern void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+
+// @name Unknown::allocAndInit_006BB620
+// @class Unknown
+// @summary Allocates a 0x80-byte block, initializes its embedded sub-objects when allocation succeeds, stores the block pointer in *this, runs the state-reset helper on *this, and returns this.
+// @field Unknown +0x00 void* m_pData
+void* fn_006BB620(void* self) {
+    // Exception-frame setup/teardown and EH state slots are compiler boilerplate; omitted.
+    uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x80));
+
+    if (obj != nullptr) {
+        uint8_t* sub = obj + 0x0C;
+        ext_006D2130(sub, 0x10, 4);
+        lift_field<void*>(sub, 0x14) = sub + 0x10;
+        ext_006E73B0(obj + 0x28, 0xAA8714u, 1u);
+    }
+
+    lift_field<void*>(self, 0x00) = obj;
+    ext_006BB730(self);
+    return self;
+}
+} // namespace lift_006BB620
