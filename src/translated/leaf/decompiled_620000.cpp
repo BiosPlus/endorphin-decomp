@@ -9989,3 +9989,31 @@ void* fn_006262D0(const uint32_t* key) {
     return *slot;
 }
 } // namespace lift_006262D0
+
+// [0x006293D0]
+namespace lift_006293D0 {
+// @name Unknown::updateEulerAngles_006293D0
+// @class Unknown
+// @summary Extracts a 3x3 matrix from an indirect transform object, converts it to Euler angles at +0x30, and returns &this->field_0x30.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x30 float[3] field_0x30
+
+
+uint32_t __thiscall ext_00647F00(void* self);
+void* __thiscall ext_0067E110(const void* self, void* out);
+bool __thiscall ext_00694D80(void* self, float* outAngles);
+
+void* __thiscall fn_006293D0(void* self) {
+    void* obj28 = lift_field<void*>(self, 0x28);
+    void* obj158 = lift_field<void*>(obj28, 0x158);
+    void* objAC = lift_field<void*>(obj158, 0xAC);
+
+    float mat[9];
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00647F00(objAC)));
+    void* matPtr = ext_0067E110(target, mat);
+
+    float* outAngles = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x30);
+    ext_00694D80(matPtr, outAngles);
+    return outAngles;
+}
+} // namespace lift_006293D0
