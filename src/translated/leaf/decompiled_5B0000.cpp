@@ -3155,3 +3155,38 @@ void* sub_005B4800(const void* srcBegin, const void* srcEnd, const void* unusedA
     return (void*)((uintptr_t)dstBegin + (uintptr_t)byteOffset);
 }
 } // namespace lift_005B4800
+
+// [0x005B5170] sub_005B5170 (105 bytes)
+namespace lift_005B5170 {
+// Known callee 0x005B4800: assignBlockRangeAdvance48 (Copies a 48-byte block range via fn_005B47A0 and returns dst advanced by the element count of 48-byte blocks.)
+// cdecl: caller pushes six DWORDs and cleans up the stack.
+extern DWORD ext_005B4800(DWORD a0, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+// Known callee 0x005739E0: sub_005739E0 (43 bytes). Thiscall with two stack arguments (callee cleans up).
+extern void __thiscall ext_005739E0(void* self, DWORD arg1, DWORD arg2);
+// Invalid-parameter handler, called through an IAT slot (MSVCR80!_invalid_parameter_noinfo).
+extern void (*mem_00925134)();
+
+// @name Unknown::copyBlockRangeAndStore_005B5170
+// @class Unknown
+// @summary Validates the out-pointer pair, copies a 48-byte block range into the buffer at this+0x08 via ext_005B4800 when the range ends differ, updates the buffer pointer, and writes the out pair (a2, a3) to the out pointer a1.
+// @field Unknown +0x08 DWORD field_0x08
+void __thiscall fn_005B5170(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5)
+{
+    auto* field8 = reinterpret_cast<DWORD*>(static_cast<uint8_t*>(self) + 0x08);
+
+    if (a2 == 0 || a2 != a4) {
+        mem_00925134();
+    }
+
+    if (a3 != a5) {
+        DWORD flag = a2 & ~0xFFu;
+        DWORD r = ext_005B4800(a5, *field8, a3, a1, a1, flag);
+        ext_005739E0(self, r, *field8);
+        *field8 = r;
+    }
+
+    auto* out = reinterpret_cast<DWORD*>(static_cast<uintptr_t>(a1));
+    out[0] = a2;
+    out[1] = a3;
+}
+} // namespace lift_005B5170
