@@ -4605,3 +4605,56 @@ extern uint8_t __fastcall fn_007892F0(
     return 0;
 }
 } // namespace lift_007892F0
+
+// [0x007893E0]
+namespace lift_007893E0 {
+// @name Unknown_007893E0::open
+// @class Unknown_007893E0
+// @summary Opens a stream/file via an existing object at +0x08 or a newly allocated Unknown_007831E0 at +0x14, and sets mode state at +0x0C.
+// @field Unknown_007893E0 +0x08 void* field_0x08
+// @field Unknown_007893E0 +0x0C uint32_t field_0x0C
+// @field Unknown_007893E0 +0x14 void* field_0x14
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __fastcall ext_007831E0(void* ecx);
+extern const char* (__cdecl* mem_009252DC)(const char*, int);
+
+extern uint8_t __thiscall fn_007893E0(void* ecx, void* arg0, const char* arg1) {
+    void* obj8 = lift_field<void*>(ecx, 0x08);
+    uint8_t ok = 0;
+    if (obj8 != nullptr) {
+        using OpenFn = uint8_t (__thiscall*)(void*, void*, const char*);
+        void** vtbl = *reinterpret_cast<void***>(obj8);
+        ok = reinterpret_cast<OpenFn>(vtbl[2])(obj8, arg0, arg1);
+    } else {
+        void* obj14 = lift_field<void*>(ecx, 0x14);
+        if (obj14 != nullptr) {
+            using DtorFn = void (__thiscall*)(void*, int);
+            void** vtbl = *reinterpret_cast<void***>(obj14);
+            reinterpret_cast<DtorFn>(vtbl[0])(obj14, 1);
+        }
+        void* mem = ext_006A5C62(0x58);
+        void* new_obj = nullptr;
+        if (mem != nullptr) {
+            new_obj = ext_007831E0(mem);
+        }
+        lift_field<void*>(ecx, 0x14) = new_obj;
+        using OpenFn = uint8_t (__thiscall*)(void*, void*, const char*);
+        void** vtbl = *reinterpret_cast<void***>(new_obj);
+        ok = reinterpret_cast<OpenFn>(vtbl[1])(new_obj, arg0, arg1);
+    }
+
+    if (ok != 0) {
+        if (mem_009252DC(arg1, 'r') != nullptr) {
+            lift_field<uint32_t>(ecx, 0x0C) = 1;
+        } else {
+            lift_field<uint32_t>(ecx, 0x0C) = 2;
+        }
+        return 1;
+    }
+
+    lift_field<uint32_t>(ecx, 0x0C) = 0;
+    return 0;
+}
+} // namespace lift_007893E0
