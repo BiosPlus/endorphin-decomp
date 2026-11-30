@@ -6289,3 +6289,30 @@ void fn_005A9D50() {
     ext_005A6FE0(frame, 0x0095ED50);
 }
 } // namespace lift_005A9D50
+
+// [0x005A2F70]
+namespace lift_005A2F70 {
+struct MsvcString { unsigned char raw[0x1c]; };
+
+extern void* ext_005A1F90(void* self);
+extern void ext_00623970(void* self, const void* arg1, void* arg2);
+extern uint32_t mem_00924FE0;
+
+// @name Endorphin::forwardNamedEntry
+// @class Endorphin
+// @summary If arg2 is nonzero, copies the string arg1 into a temporary, resolves the sub-object at +0x568 and forwards the copy to ext_00623970.
+// @field Endorphin +0x568 void* field_0x568
+void* sub_005A2F70(void* self, const MsvcString* arg1, void* arg2) {
+    if (!arg2) {
+        return nullptr;
+    }
+    // MSVCP80 basic_string copy-ctor imported via mem_00924FE0
+    (void)mem_00924FE0;
+    MsvcString copy = *arg1;
+    void* sub = ext_005A1F90((char*)self + 0x568);
+    // Asm passes the value read from the temporary's +0x10 slot as the string argument.
+    const void* forwarded = *(const void* const*)(&copy.raw[0x10]);
+    ext_00623970(sub, forwarded, arg2);
+    return nullptr;
+}
+} // namespace lift_005A2F70
