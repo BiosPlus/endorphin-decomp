@@ -2,8 +2,10 @@
 #include "lift_compat.h"
 #include <stdexcept>
 #include <string>
+#include <cmath>
+#include <cstdint>
 
-// [0x004F28C0] sub_004F28C0 (25 bytes)
+#include <cstdint>
 namespace lift_004F28C0 {
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void __thiscall ext_0065C650(void* self);
@@ -2809,3 +2811,62 @@ void fn_004F40C0(void* self, uint32_t a0, uint32_t a1) {
     }
 }
 } // namespace lift_004F40C0
+
+// [0x004F5040] sub_004F5040 (289 bytes)
+namespace lift_004F5040 {
+// Callees (leaf functions are differentially tested against endorphin.exe).
+extern int32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern void ext_0067DE10(void* self);
+extern void ext_004C5010(void* self, float scale);
+extern void* ext_00493EE0(void* self);
+
+// @name Unknown::setFromSinCosAngles_004F5040
+// @class Unknown
+// @summary Under the lock of the object at global+0x258, writes three components from sin/cos of two angles and scales arg1, resets self via setFromIdentity3x3, scales via 004C5010, then dispatches the slot-0x154 call on that field.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x258 void* field_0x258
+
+extern void __thiscall fn_004F5040(void* self, float a, float b, float c) {
+    // SEH frame push/pop (fs:[0]) and state-cookie writes are omitted:
+    // they are compiler exception bookkeeping, not program logic.
+
+    // Global object pointer; the slot at +0x258 holds the object we work on.
+    uint8_t* global = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void** slot = &lift_field<void*>(global, 0x258);
+    void* obj = *slot;
+
+    // Virtual call: obj->vtable[0x1d8](obj) returns the lock object.
+    void* vtbl = lift_field<void*>(obj, 0);
+    void* lockObj = reinterpret_cast<void* (__thiscall*)(void*)>(
+        lift_field<void*>(vtbl, 0x1d8))(obj);
+
+    ext_0065C640(lockObj);
+
+    // The asm evaluates sin/cos through MSVCR80 _CIsin/_CIcos (x87 st0 thunks);
+    // they are plain sin/cos here.
+    float sinB = std::sin(b);
+    float cosB = std::cos(b);
+    float sinC = std::sin(c);
+    float cosC = std::cos(c);
+
+    float m0 = (a * sinB) * cosC;
+    float m1 = a * cosB;
+    float m2 = (a * sinB) * sinC;
+
+    lift_field<float>(self, 0x00) = m0;
+    lift_field<float>(self, 0x04) = m1;
+    lift_field<float>(self, 0x08) = m2;
+
+    ext_0067DE10(self);
+    ext_004C5010(self, a);
+
+    ext_00493EE0(slot);
+
+    ext_0065C650(lockObj);
+}
+} // namespace lift_004F5040
