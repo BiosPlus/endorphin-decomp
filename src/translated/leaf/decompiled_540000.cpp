@@ -3990,3 +3990,68 @@ extern void* fn_0054EF50(void* self) {
     return self;
 }
 } // namespace lift_0054EF50
+
+// [0x00548FC0] sub_00548FC0 (286 bytes)
+namespace lift_00548FC0 {
+// Known callee 0x005480F0: Unknown_GetOrComputeVec4_005480F0 (Tail-calls ext_005CFF60 on the child object at +0xA0 if non-null, otherwise returns pointer to +0x80.)
+extern void* ext_005480F0(void* self);
+// Known callee 0x005D0530: UnknownOwner::applyTranslationOffsetAndDispatch (Fetches a 4x4 matrix from sub-object vfunc 5, subtracts a vec4 offset from its translation row, and forwards it to sub-object vfunc 0.)
+extern void ext_005D0530(void* self, const float* offset);
+// CRT float->int32 truncation helper (_ftol2_sse): takes st0, returns int32 in eax.
+extern int32_t ext_006A6DE0(float value);
+
+// @name Unknown::applyOffsetAndDispatch
+// @class Unknown
+// @summary Builds a translation matrix from the vec4 returned by ext_005480F0, calls vfunc 10 with truncated float args, then forwards to child +0xA0 or subtracts the resulting vec4 from the stored offset floats and calls vfunc 17.
+// @field Unknown +0x24 uint8_t* flagPtr
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0xA0 void* field_0xA0
+void __thiscall fn_00548FC0(void* self, float arg1, float arg2) {
+    // Identity 4x4 (row-major); translation row (m[12..14]) is filled from ext_005480F0 result.
+    float m[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+    float v[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    const float* src = static_cast<const float*>(ext_005480F0(self));
+    m[12] = src[0];
+    m[13] = src[1];
+    m[14] = src[2];
+
+    // vfunc slot 10 (vtable +0x28): (self, (int)arg1, (int)arg2, &matrix, &vec4 out)
+    void** vtbl = *reinterpret_cast<void***>(self);
+    using Slot10Fn = void(__thiscall*)(void* thisPtr, int32_t a, int32_t b, const float* mat, float* out);
+    const int32_t truncArg2 = ext_006A6DE0(arg2);
+    const int32_t truncArg1 = ext_006A6DE0(arg1);
+    reinterpret_cast<Slot10Fn>(vtbl[10])(self, truncArg1, truncArg2, m, v);
+
+    void* child = lift_field<void*>(self, 0xA0);
+    if (child != nullptr) {
+        ext_005D0530(child, v);
+        return;
+    }
+
+    // Read the flag byte before any float store (matches original ordering).
+    const uint8_t* flagPtr = lift_field<uint8_t*>(self, 0x24);
+    const bool flagClear = (*flagPtr == 0);
+
+    lift_field<float>(self, 0x80) = lift_field<float>(self, 0x80) - v[0];
+    if (!flagClear) {
+        lift_field<float>(self, 0x84) = lift_field<float>(self, 0x84) - v[1];
+        lift_field<float>(self, 0x88) = lift_field<float>(self, 0x88) - v[2];
+    } else {
+        lift_field<float>(self, 0x84) = lift_field<float>(self, 0x84) - v[2];
+        lift_field<float>(self, 0x88) = lift_field<float>(self, 0x88) + v[1];
+    }
+
+    // vfunc slot 17 (vtable +0x44): (self)
+    void** vtbl2 = *reinterpret_cast<void***>(self);
+    using Slot17Fn = void(__thiscall*)(void* thisPtr);
+    reinterpret_cast<Slot17Fn>(vtbl2[17])(self);
+}
+} // namespace lift_00548FC0
