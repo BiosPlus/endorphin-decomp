@@ -8642,3 +8642,52 @@ void* fn_0060CFC0(void* src) {
     return mem;
 }
 } // namespace lift_0060CFC0
+
+// [0x00609590]
+namespace lift_00609590 {
+extern void* ext_006798D0();
+extern uint32_t* ext_006093C0(void* self, uint32_t* out, uint32_t key);
+extern void ext_00608990(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608A10(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608A90(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608B10(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608B90(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608C10(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608C90(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608D10(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608D90(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608E10(uint32_t this_ptr, uint32_t arg0);
+extern void ext_00608E90(uint32_t this_ptr, uint32_t arg0);
+extern void ext_006094E0(void* self);
+extern void ext_005F5080(void* self);
+extern void ext_0063C890();
+
+extern uint32_t mem_00A9EE28;
+extern uint32_t mem_00A9F17C;
+
+// @name registerBuiltinNames_00609590
+// @summary Initializes the global container, seeds a stack-slot object with fixed C strings, then runs the registration helpers.
+void fn_00609590()
+{
+    uint32_t slot = 0;
+    void* container = ext_006798D0();
+    ext_006093C0(container, &slot, 0);
+    uint32_t slot_ptr = (uint32_t)(uintptr_t)&slot;
+    ext_00608990(slot_ptr, 0x0096312C);
+    ext_00608A10(slot_ptr, 0x00963120);
+    ext_00608A90(slot_ptr, 0x00971ABC);
+    ext_00608B10(slot_ptr, 0x00971AB0);
+    ext_00608B90(slot_ptr, 0x00971AA4);
+    ext_00608C10(slot_ptr, 0x00971A94);
+    ext_00608C90(slot_ptr, 0x0093E0EC);
+    ext_00608D10(slot_ptr, 0x0093E0FC);
+    ext_00608D90(slot_ptr, 0x00971A74);
+    ext_00608E10(slot_ptr, 0x0093E0D8);
+    ext_00608E90(slot_ptr, 0x0093E0C4);
+    ext_00608C10(slot_ptr, mem_00A9EE28);
+    ext_00608C90(slot_ptr, mem_00A9F17C);
+    ext_006094E0(&slot);
+    ext_005F5080(&slot);
+    ext_0063C890();
+}
+} // namespace lift_00609590
