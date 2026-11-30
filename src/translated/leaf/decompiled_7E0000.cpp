@@ -544,3 +544,70 @@ void fn_007ECCD0(void* edi, void* ebx, float** outCursor, float arg) {
     }
 }
 } // namespace lift_007ECCD0
+
+// [0x007E9680] sub_007E9680 (318 bytes)
+namespace lift_007E9680 {
+// Known callee 0x006A6EAA: thunk_MSVCR80__CIcos (IAT jump thunk forwarding to MSVCR80!_CIcos.)
+// Known callee 0x006A6EB0: thunk_MSVCR80__CIsin (IAT jump thunk forwarding to MSVCR80!_CIsin.)
+// The x87 CIcos/CIsin thunks are replaced by std::cos/std::sin (same convention as SetRotationYMatrix).
+extern float mem_00B61F74;
+extern float mem_00B61F70;
+extern float mem_00B61F54;
+extern float mem_00B61F50;
+extern float mem_00B61F68;
+extern float mem_00B61F6C;
+extern float mem_00B61F60;
+extern float mem_00B61F64;
+extern float mem_00B61F5C;
+extern float mem_00B61F58;
+
+// Original: cdecl, arg1 = float out[2] (eax), arg2 = const float in[2] (esi); ret 0.
+// @name SinCosCombineXY
+// @summary Maps an (angle_x, angle_y) pair to two output floats via sin/cos of each angle combined with .rdata coefficients.
+void fn_007E9680(float* out, const float* in) {
+    const float x = in[0];
+    const float y = in[1];
+
+    // Each fstp dword in the original rounds to float.
+    const float c1 = static_cast<float>(std::cos(static_cast<double>(x)));
+    const float s1 = static_cast<float>(std::sin(static_cast<double>(x)));
+    const float c2 = static_cast<float>(std::cos(static_cast<double>(y)));
+    const float s2 = static_cast<float>(std::sin(static_cast<double>(y)));
+
+    // qword-stored intermediates in the original are kept as double; the rest stay wide.
+    const double q1 = static_cast<double>(c2) * c1;
+    const double p1 = static_cast<double>(s2) * c1;
+    const double r1 = static_cast<double>(c2) * s1;
+    const double t = static_cast<double>(s1) * s2;
+    const double m1 = static_cast<double>(mem_00B61F74) * mem_00B61F70;
+
+    const double a = static_cast<double>(c1) * mem_00B61F54;
+    const double b = static_cast<double>(mem_00B61F50) * s1;
+    const double d = a - b;
+    const double e = d * -static_cast<double>(mem_00B61F70);
+
+    const double f = static_cast<double>(mem_00B61F68) * q1;
+    const double g = static_cast<double>(mem_00B61F6C) * p1;
+    const double h = f + g;
+    const double i = r1 * mem_00B61F60;
+    const double j = h - i;
+    const double u = static_cast<double>(mem_00B61F64) * t;
+    const double v = j - u;
+    const double w = v * m1;
+    out[0] = static_cast<float>(e - w);
+
+    const double y1 = static_cast<double>(c2) * mem_00B61F5C;
+    const double z = static_cast<double>(s2) * mem_00B61F58;
+    const double aa = y1 - z;
+    const double ab = aa * mem_00B61F74;
+    const double ac = static_cast<double>(mem_00B61F6C) * r1;
+    const double ad = q1 * mem_00B61F64;
+    const double ae = ac + ad;
+    const double af = p1 * mem_00B61F60;
+    const double ag = ae - af;
+    const double ah = t * mem_00B61F68;
+    const double ai = ag - ah;
+    const double aj = ai * m1;
+    out[1] = static_cast<float>(ab - aj);
+}
+} // namespace lift_007E9680
