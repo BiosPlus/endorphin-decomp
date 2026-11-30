@@ -2412,3 +2412,68 @@ extern void __fastcall fn_005E01F0(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_005E01F0
+
+// [0x005ECBA0] sub_005ECBA0 (167 bytes)
+namespace lift_005ECBA0 {
+// Known callee 0x004A6020: EraseDwordAtPos (Removes the DWORD at pos by shifting the tail down, shrinks end by 4, and writes (value, pos) to the out pair.)
+// Call site pushes (out, range, pos) in that order.
+extern void* ext_004A6020(void* out, void* range, void* pos);
+// Known callee 0x00587470: Unknown::detachNodeAndResetDepth_00587470 (Removes a node pointer from the range at self+0x7C, resets the node's depth and sibling index, then erases it from the pointer vector at self+0x6C if present.)
+extern void ext_00587470(void* self, uint32_t nodeAddr);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern void* mem_00925134;
+
+// @name Unknown::detachNodeFromRange_005ECBA0
+// @class Unknown
+// @summary Detaches the node at arg from its range at +0x1D0 (after detaching its parent link when set), then erases its first matching entry from that range.
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x1D4 uint32_t field_0x1d4
+// @field Unknown +0x1D8 uint32_t field_0x1d8
+void fn_005ECBA0(void* self, uint32_t value) {
+    if (value == 0) {
+        return;
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x1d4);
+    if (begin == 0) {
+        return;
+    }
+    uint32_t end = lift_field<uint32_t>(self, 0x1d8);
+    if (static_cast<int32_t>(end - begin) >> 2 == 0) {
+        return;
+    }
+
+    if (lift_field<uint32_t>(self, 0x94) != 0) {
+        void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(value));
+        uint32_t parent = lift_field<uint32_t>(node, 0x17c);
+        if (parent != 0) {
+            void* parentObj = reinterpret_cast<void*>(static_cast<uintptr_t>(parent));
+            ext_00587470(self, lift_field<uint32_t>(parentObj, 0x94));
+        }
+        ext_00587470(self, value);
+    }
+    // Note: the second detach above is the unconditional one; the first is gated on self+0x94.
+    // The range may have changed across the calls, so the bounds are re-read below.
+
+    uint32_t curEnd = lift_field<uint32_t>(self, 0x1d8);
+    if (lift_field<uint32_t>(self, 0x1d4) > curEnd) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+    uint32_t it = lift_field<uint32_t>(self, 0x1d4);
+    if (it > lift_field<uint32_t>(self, 0x1d8)) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    uint32_t pos = it;
+    while (pos != curEnd) {
+        if (*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(pos)) == value) {
+            break;
+        }
+        pos += 4;
+    }
+
+    uint32_t outPair[2] = {0, it};
+    void* range = static_cast<uint8_t*>(self) + 0x1d0;
+    ext_004A6020(outPair, range, reinterpret_cast<void*>(static_cast<uintptr_t>(pos)));
+}
+} // namespace lift_005ECBA0
