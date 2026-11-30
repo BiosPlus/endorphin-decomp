@@ -8,8 +8,12 @@
 // Recovered field layout for U32Buffer:
 namespace lifted_layout {
 struct U32Buffer_Fields {
-    // +0x4   uint32_t*                data  (evidence: 0x0043E200)
-    // +0x8   uint32_t                 size  (evidence: 0x0043E200)
-    // +0xC   uint32_t                 capacityBytes  (evidence: 0x0043E200)
+    // +0x4   uint32_t**               blocks  (evidence: 0x0043E550) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t*                data  (evidence: 0x0043E200) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 blockCount  (evidence: 0x0043E550) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 size  (evidence: 0x0043E200) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 capacity  (evidence: 0x0043E550) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 capacityBytes  (evidence: 0x0043E200) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 used  (evidence: 0x0043E550)
 };
 } // namespace lifted_layout

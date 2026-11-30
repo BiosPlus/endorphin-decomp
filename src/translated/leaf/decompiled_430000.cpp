@@ -9587,3 +9587,48 @@ void fn_0043E200(void* self, uint32_t n) {
     lift_field<uint8_t*>(self, 0x04) = newBuf;
 }
 } // namespace lift_0043E200
+
+// [0x0043E550] sub_0043E550 (118 bytes)
+namespace lift_0043E550 {
+// Known callee 0x0043E200: U32Buffer::appendZeroed (Appends n zero-filled uint32 elements: reallocates to size+n (growing n geometrically when small), copies old contents, zero-fills, frees the old block.)
+extern void ext_0043E200(void* self, uint32_t n);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t bytes);
+
+// @name U32Buffer::setSlotFromPtr
+// @class U32Buffer
+// @summary Stores *value into the next free uint32 slot, growing the buffer first when the block table is nearly full and allocating a 16-byte block on demand.
+// @field U32Buffer +0x04 uint32_t** blocks
+// @field U32Buffer +0x08 uint32_t blockCount
+// @field U32Buffer +0x0C uint32_t capacity
+// @field U32Buffer +0x10 uint32_t used
+void fn_0043E550(void* self, const uint32_t* value) {
+    if ((lift_field<uint8_t>(self, 0x0C) & 3u) == 0) {
+        const uint32_t used = lift_field<uint32_t>(self, 0x10);
+        if (lift_field<uint32_t>(self, 0x08) <= ((used + 4u) >> 2)) {
+            ext_0043E200(self, 1u);
+        }
+    }
+
+    uint32_t idx = lift_field<uint32_t>(self, 0x0C);
+    if (idx == 0) {
+        idx = lift_field<uint32_t>(self, 0x08) * 4u;
+    }
+
+    uint32_t** blocks = lift_field<uint32_t**>(self, 0x04);
+    idx -= 1u;
+    const uint32_t blockIdx = idx >> 2;
+
+    if (blocks[blockIdx] == nullptr) {
+        blocks[blockIdx] = static_cast<uint32_t*>(ext_006A5C62(16));
+    }
+
+    uint32_t* slot = blocks[blockIdx] + (idx & 3u);
+    if (slot != nullptr) {
+        *slot = *value;
+    }
+
+    lift_field<uint32_t>(self, 0x10) += 1u;
+    lift_field<uint32_t>(self, 0x0C) = idx;
+}
+} // namespace lift_0043E550
