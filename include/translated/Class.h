@@ -16,11 +16,13 @@ struct Class_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   field_0x04  (evidence: 0x00458860) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x4  (evidence: 0x0054C700, 0x00661710) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 begin  (evidence: 0x0050AB00) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00441020, 0x0044B6A0, 0x00607D50) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                field_0x08  (evidence: 0x00458860) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x0050E350) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x8  (evidence: 0x0054C700) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vec1_proxy  (evidence: 0x00699FA0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 end  (evidence: 0x0050AB00) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 vec1_begin  (evidence: 0x00699FA0) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00458DF0, 0x00607D50) // CONFLICT: multiple definitions at +0x10

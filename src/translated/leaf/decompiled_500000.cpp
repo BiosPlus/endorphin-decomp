@@ -10591,3 +10591,78 @@ void* fn_00500050(void* self, void* dst) {
     return dst;
 }
 } // namespace lift_00500050
+
+// [0x0050AB00]
+namespace lift_0050AB00 {
+// @name applyVectorEntries
+// @summary Iterates over a vector of 36-byte entries, resolves symbols, and invokes virtual methods with float parameters.
+// @field Class +0x08 uint8_t* begin
+// @field Class +0x0C uint8_t* end
+
+
+extern void* __cdecl ext_00660A50();
+extern void __thiscall ext_00672080(void* self, float val);
+extern uint32_t mem_00B599BC;
+extern void (__cdecl *mem_00925134)();
+
+void __fastcall fn_0050AB00(void* self) {
+    uint8_t* ebp = static_cast<uint8_t*>(self) + 0x4;
+    uint8_t* esi = lift_field<uint8_t*>(ebp, 0x4);
+    if (esi > lift_field<uint8_t*>(ebp, 0x8)) {
+        if (mem_00925134) mem_00925134();
+    }
+
+    while (true) {
+        uint8_t* edi_end = lift_field<uint8_t*>(ebp, 0x8);
+        if (lift_field<uint8_t*>(ebp, 0x4) > edi_end) {
+            if (mem_00925134) mem_00925134();
+        }
+        if (esi == edi_end) {
+            break;
+        }
+
+        void* resolver = ext_00660A50();
+        if (esi >= lift_field<uint8_t*>(ebp, 0x8)) {
+            if (mem_00925134) mem_00925134();
+        }
+
+        void* local_1c = nullptr;
+        void* local_24 = nullptr;
+        uint32_t local_20 = 0;
+        uint32_t local_18 = 0;
+
+        using Vfn14 = void (__thiscall*)(void*, void**, void*, uint32_t, uint32_t);
+        auto vfn14 = reinterpret_cast<Vfn14>(lift_field<void*>(*reinterpret_cast<void**>(resolver), 0x14));
+        vfn14(resolver, &local_1c, esi + 0x4, 0, 0);
+
+        if (local_1c != nullptr && reinterpret_cast<uintptr_t>(local_1c) != mem_00B599BC) {
+            if (esi >= lift_field<uint8_t*>(ebp, 0x8)) {
+                if (mem_00925134) mem_00925134();
+            }
+            float fval = lift_field<float>(esi, 0x20);
+            ext_00672080(&local_24, fval);
+
+            using VfnA4 = void (__thiscall*)(void*, uint32_t*, uint32_t*);
+            auto vfnA4 = reinterpret_cast<VfnA4>(lift_field<void*>(*reinterpret_cast<void**>(local_1c), 0xa4));
+            vfnA4(local_1c, &local_18, &local_20);
+
+            if (local_24 != nullptr) {
+                using Vfn78 = void (__thiscall*)(void*, uint32_t*);
+                auto vfn78 = reinterpret_cast<Vfn78>(lift_field<void*>(*reinterpret_cast<void**>(local_24), 0x78));
+                vfn78(local_24, &local_20);
+            }
+        }
+
+        if (local_1c != nullptr) {
+            using Vfn78 = void (__thiscall*)(void*, uint32_t*);
+            auto vfn78 = reinterpret_cast<Vfn78>(lift_field<void*>(*reinterpret_cast<void**>(local_1c), 0x78));
+            vfn78(local_1c, &local_18);
+        }
+
+        if (esi >= lift_field<uint8_t*>(ebp, 0x8)) {
+            if (mem_00925134) mem_00925134();
+        }
+        esi += 0x24;
+    }
+}
+} // namespace lift_0050AB00
