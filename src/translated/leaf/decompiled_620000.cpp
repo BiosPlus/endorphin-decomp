@@ -9625,3 +9625,70 @@ extern void* __thiscall fn_00624130(void* self, void* arg0) {
     return map;
 }
 } // namespace lift_00624130
+
+// [0x006243B0]
+namespace lift_006243B0 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005A4150(void* self, const void* key);
+extern bool __thiscall ext_006242F0(void* self, const int32_t* key_ptr, const float* vec, uint8_t flag);
+extern void __thiscall ext_00667030(void* self);
+extern void (*mem_00925134)(void);
+
+// @name buildIdToVec4Map_006243B0
+// @summary Allocates a 16-byte map/container and populates it by resolving each node's string key via lookupNamedObject_005A4150 and inserting its 4-float vector.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+void* __thiscall fn_006243B0(void* self, void* lookup_ctx) {
+    uint8_t* result = static_cast<uint8_t*>(ext_006A5C62(0x10));
+    if (result != nullptr) {
+        *reinterpret_cast<uint32_t*>(result + 0x04) = 0;
+        *reinterpret_cast<uint32_t*>(result + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(result + 0x0c) = 0;
+    }
+
+    uint8_t* container = static_cast<uint8_t*>(self) + 0x28;
+    void* head = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x2c);
+    void* node = *static_cast<void**>(head);
+
+    struct TreeIter {
+        void* container;
+        void* node;
+    } iter{container, node};
+
+    for (;;) {
+        void* end_node = *reinterpret_cast<void**>(container + 0x04);
+        if (iter.container == nullptr || iter.container != container) {
+            mem_00925134();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            mem_00925134();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(iter.container) + 0x04)) {
+            mem_00925134();
+        }
+
+        uint8_t* node_bytes = static_cast<uint8_t*>(iter.node);
+        void* resolved = ext_005A4150(lookup_ctx, node_bytes + 0x0c);
+
+        if (iter.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(iter.container) + 0x04)) {
+            mem_00925134();
+        }
+
+        float vec[4];
+        vec[0] = *reinterpret_cast<const float*>(node_bytes + 0x28);
+        vec[1] = *reinterpret_cast<const float*>(node_bytes + 0x2c);
+        vec[2] = *reinterpret_cast<const float*>(node_bytes + 0x30);
+        vec[3] = *reinterpret_cast<const float*>(node_bytes + 0x34);
+
+        int32_t key_val = static_cast<int32_t>(reinterpret_cast<uintptr_t>(resolved));
+        ext_006242F0(result, &key_val, vec, 1);
+
+        ext_00667030(&iter);
+    }
+
+    return result;
+}
+} // namespace lift_006243B0
