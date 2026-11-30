@@ -8102,3 +8102,88 @@ void fn_00472C90(void* self) {
     }
 }
 } // namespace lift_00472C90
+
+// [0x00474300]
+namespace lift_00474300 {
+// @name PlaybackController::start
+// @class PlaybackController
+// @summary Starts playback either synchronously in a tight loop (if synchronous and period <= 9ms) or via a periodic multimedia timer.
+// @field PlaybackController +0x30 void* field_0x30
+// @field PlaybackController +0xf8 void* field_0xf8
+// @field PlaybackController +0x108 std::int32_t frameIndex
+// @field PlaybackController +0x10c MultimediaTimer timer
+// @field PlaybackController +0x174 std::int32_t totalFrames
+// @field PlaybackController +0x17c std::uint8_t isSynchronous
+// @field PlaybackController +0x278 std::uint32_t field_0x278
+// @field PlaybackController +0x288 std::int32_t fps
+// @field PlaybackController +0x290 std::uint8_t isActive
+// @field PlaybackController +0x291 std::uint8_t field_0x291
+// @field PlaybackController +0x292 std::uint8_t field_0x292
+// @field PlaybackController +0x293 std::uint8_t field_0x293
+// @field PlaybackController +0x294 std::uint8_t field_0x294
+// @field PlaybackController +0x295 std::uint8_t field_0x295
+
+extern double mem_00928E78;
+extern double mem_0092BD70;
+
+void __thiscall ext_00472350(void* self);
+void __thiscall ext_00473280(void* self, std::uint32_t arg1);
+void __thiscall ext_0065D110(void* self);
+void __thiscall ext_0046FC50(void* self);
+void __thiscall ext_00472C90(void* self);
+void __thiscall ext_0067B3D0(void* self, std::uint32_t arg1, std::uint32_t arg2, std::uint32_t arg3);
+void __thiscall ext_0067B530(void* self);
+void __cdecl ext_0067ADD0(std::uint32_t ms);
+
+void __thiscall fn_00474300(void* self, std::uint8_t synchronous) {
+    ext_00472350(self);
+
+    if (lift_field<std::uint8_t>(self, 0x293) == 0) {
+        ext_00473280(self, 1);
+    }
+
+    ext_0065D110(lift_field<void*>(self, 0xf8));
+
+    void* obj_30 = lift_field<void*>(self, 0x30);
+    lift_field<std::uint8_t>(self, 0x290) = 1;
+    lift_field<std::uint8_t>(self, 0x291) = 1;
+    lift_field<std::uint8_t>(self, 0x292) = 0;
+    lift_field<std::uint32_t>(self, 0x108) = 0;
+
+    using VFunc138 = std::uint8_t(__thiscall*)(void*);
+    auto vtable = *reinterpret_cast<VFunc138**>(obj_30);
+    lift_field<std::uint8_t>(self, 0x294) = vtable[0x138 / 4](obj_30);
+
+    if (lift_field<std::int32_t>(self, 0x288) > 0x78) {
+        lift_field<std::int32_t>(self, 0x288) = 0x78;
+    }
+
+    ext_0046FC50(self);
+
+    double interval_ms = mem_00928E78 / static_cast<double>(lift_field<std::int32_t>(self, 0x288)) + mem_0092BD70;
+    std::int32_t period = static_cast<std::int32_t>(std::lrint(interval_ms));
+
+    lift_field<std::uint8_t>(self, 0x17c) = synchronous;
+
+    if (synchronous != 0 && period <= 9) {
+        while (lift_field<std::int32_t>(self, 0x108) < lift_field<std::int32_t>(self, 0x174)) {
+            ext_00472C90(self);
+        }
+        ext_00472350(self);
+        return;
+    }
+
+    std::uint32_t arg_278 = lift_field<std::uint32_t>(self, 0x278);
+    void* timer = static_cast<std::uint8_t*>(self) + 0x10c;
+    lift_field<std::uint8_t>(self, 0x295) = 1;
+
+    ext_0067B3D0(timer, static_cast<std::uint32_t>(period), arg_278, 4);
+    ext_0067B530(timer);
+
+    if (synchronous != 0) {
+        while (lift_field<std::uint8_t>(self, 0x290) != 0) {
+            ext_0067ADD0(10);
+        }
+    }
+}
+} // namespace lift_00474300
