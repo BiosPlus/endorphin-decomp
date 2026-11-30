@@ -5206,3 +5206,43 @@ int fn_00444390(void* self, DWORD a, DWORD b, DWORD c) {
     return result;
 }
 } // namespace lift_00444390
+
+// [0x00447590]
+namespace lift_00447590 {
+// @name UnknownClass::dtor_00447590
+// @class UnknownClass
+// @summary Destructor that resets vtable, destroys member controls/objects, and calls base destructor.
+// @field UnknownClass +0x00 uint32_t vftable
+// @field UnknownClass +0x8c uint8_t field_0x8c
+// @field UnknownClass +0xe0 uint8_t field_0xe0
+// @field UnknownClass +0x134 uint8_t field_0x134
+// @field UnknownClass +0x188 uint8_t field_0x188
+// @field UnknownClass +0x1dc uint8_t field_0x1dc
+// @field UnknownClass +0x230 uint8_t field_0x230
+// @field UnknownClass +0x284 uint8_t field_0x284
+// @field UnknownClass +0x2d8 uint8_t field_0x2d8
+// @field UnknownClass +0x32c uint8_t field_0x32c
+// @field UnknownClass +0x380 uint8_t field_0x380
+
+
+extern void ext_006A5DFA(void* self);
+extern void ext_006A5F38(void* self);
+extern void ext_006A61D2(void* self);
+
+extern void fn_00447590(void* self) {
+    lift_field<uint32_t>(self, 0x0) = 0x00932c8c;
+
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x380);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x32c);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x2d8);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x284);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x230);
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x1dc);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x188);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x134);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0xe0);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x8c);
+
+    ext_006A61D2(self);
+}
+} // namespace lift_00447590
