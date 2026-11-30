@@ -5203,3 +5203,137 @@ extern void* __cdecl fn_00528EC0(void* src_dib, uint8_t keep_bgr) {
     return dst;
 }
 } // namespace lift_00528EC0
+
+// [0x0052AF80]
+namespace lift_0052AF80 {
+// @name Unknown::populateMapFromEntries_0052AF80
+// @class Unknown
+// @summary Iterates matching entries in a source vector and inserts or updates them in the map at +0x04
+// @field Unknown +0x04 uint32_t field_0x04
+
+extern void __thiscall ext_00427A60(void* self);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void __thiscall ext_00532A10(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_00532AD0(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_0052ADB0(void* self, void* key, const void* val);
+extern void __thiscall ext_00532770(void* self);
+extern void* __cdecl ext_0052A310(void* self);
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __stdcall ext_006A6DD2(void* exc, uint32_t throw_info);
+
+extern uint32_t mem_00A9F06C;
+extern uint32_t mem_00A9F838;
+extern void (__cdecl *mem_00925134)();
+extern void (__thiscall *mem_00924FE8)(void* str);
+extern uint8_t (__cdecl *mem_00924FC0)(const void* str, uint32_t cstr);
+extern void* (__thiscall *mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall *mem_00924FF4)(void* str);
+
+struct CheckedVecIter_0052AF80 {
+    uint32_t container0;
+    uint32_t container1;
+    uint32_t ptr;
+};
+
+void __thiscall fn_0052AF80(void* self, void* src, uint32_t arg2) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+    uint8_t* vec = static_cast<uint8_t*>(src) + 0x24;
+
+    uint32_t begin_ptr = lift_field<uint32_t>(vec, 0x04);
+    uint32_t end_ptr = lift_field<uint32_t>(vec, 0x08);
+    if (begin_ptr > end_ptr) {
+        mem_00925134();
+    }
+
+    CheckedVecIter_0052AF80 it;
+    it.container0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    it.container1 = it.container0;
+    it.ptr = begin_ptr;
+    ext_00427A60(&it);
+
+    uint32_t end_val = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > end_val) {
+        mem_00925134();
+    }
+
+    CheckedVecIter_0052AF80 end_it;
+    end_it.container0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    end_it.container1 = end_it.container0;
+    end_it.ptr = end_val;
+    ext_00427A60(&end_it);
+
+    uint8_t key_str[28];
+    mem_00924FE8(key_str);
+
+    while (true) {
+        uint32_t cont = it.container1;
+        if (cont == 0 || cont != end_it.container1) {
+            mem_00925134();
+        }
+
+        uint32_t cur = it.ptr;
+        if (cur >= end_it.ptr) {
+            break;
+        }
+
+        if (cont == 0) {
+            mem_00925134();
+        }
+        if (cur >= lift_field<uint32_t>(reinterpret_cast<void*>(cont), 0x08)) {
+            mem_00925134();
+        }
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(cur);
+        if (mem_00924FC0(reinterpret_cast<void*>(elem + 0x04), mem_00A9F06C)) {
+            if (cur >= lift_field<uint32_t>(reinterpret_cast<void*>(cont), 0x08)) {
+                mem_00925134();
+            }
+
+            uint32_t found = ext_0063EFE0(reinterpret_cast<void*>(*reinterpret_cast<uint32_t*>(cur)), mem_00A9F838);
+            uint8_t tmp_str[28];
+            using VFunc8 = void* (__thiscall*)(void*, void*);
+            void* found_vtbl = *reinterpret_cast<void**>(found);
+            void* res_str = reinterpret_cast<VFunc8*>(found_vtbl)[2](reinterpret_cast<void*>(found), tmp_str);
+            mem_00924FDC(key_str, res_str);
+            mem_00924FF4(tmp_str);
+
+            uint8_t* map_obj = self_b + 0x04;
+            using VFunc0 = void* (__thiscall*)(void*, void*);
+            void* map_vtbl = *reinterpret_cast<void**>(map_obj);
+            VFunc0 lookup = reinterpret_cast<VFunc0*>(map_vtbl)[0];
+            void* existing = lookup(map_obj, key_str);
+
+            if (existing != nullptr) {
+                if (cur >= lift_field<uint32_t>(reinterpret_cast<void*>(cont), 0x08)) {
+                    mem_00925134();
+                }
+                uint32_t elem_val = *reinterpret_cast<uint32_t*>(cur);
+                void* existing2 = lookup(map_obj, key_str);
+                if (existing2 == nullptr) {
+                    void* msg = ext_0052A310(key_str);
+                    uint8_t exc_obj[64];
+                    ext_0041FF30(exc_obj, msg, key_str);
+                    ext_006A6DD2(exc_obj, 0x009D3748);
+                }
+                ext_00532A10(existing2, elem_val, arg2);
+            } else {
+                if (cur >= lift_field<uint32_t>(reinterpret_cast<void*>(cont), 0x08)) {
+                    mem_00925134();
+                }
+                uint8_t temp_obj[64];
+                void* constructed = ext_00532AD0(temp_obj, *reinterpret_cast<uint32_t*>(cur), arg2);
+                ext_0052ADB0(map_obj, key_str, constructed);
+                ext_00532770(temp_obj);
+            }
+        }
+
+        if (cur >= lift_field<uint32_t>(reinterpret_cast<void*>(cont), 0x08)) {
+            mem_00925134();
+        }
+        it.ptr = cur + 4;
+        ext_00427A60(&it);
+    }
+
+    mem_00924FF4(key_str);
+}
+} // namespace lift_0052AF80
