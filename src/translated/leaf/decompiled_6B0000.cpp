@@ -4834,3 +4834,61 @@ void* fn_006BA040(void* unused, void* out, void* a) {
     return out;
 }
 } // namespace lift_006BA040
+
+// [0x006B5410] sub_006B5410 (195 bytes)
+namespace lift_006B5410 {
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+// Reads the control text into the CString passed as the out pointer (this in ecx).
+extern void ext_006A5F4A(void* self, void* out_cstring);
+
+// IAT slots (indirect calls through the import table).
+extern uintptr_t mem_0092566C; // USER32!GetClientRect
+extern uintptr_t mem_009242FC; // MFC80!ord_310   (CString ctor)
+extern uintptr_t mem_0092431C; // MFC80!ord_2902
+extern uintptr_t mem_00924300; // MFC80!ord_876
+extern uintptr_t mem_00924080; // GDI32!GetTextExtentPoint32A
+extern uintptr_t mem_009242F4; // MFC80!ord_578   (CString dtor)
+
+using GetClientRectFn = int32_t(__stdcall*)(void* hwnd, RECT* rc);
+using Ord310Fn = void (*)(void* self);
+using Ord2902Fn = void* (*)(void* self, void* p);
+using Ord876Fn = void* (*)(void* self, void* arg);
+using Ord578Fn = void (*)(void* self);
+using GetTextExtentPoint32AFn = int32_t(__stdcall*)(void* hdc, void* str, int32_t count, SIZE* size);
+
+// @name ClientRectTextAdjust
+// @class CWnd
+// @summary Fills a RECT with the client rect; if flag +0xDE is set, left = right - 16, else left = right - measured text width - 4.
+// @field CWnd +0x20 HWND m_hWnd
+// @field CWnd +0xDE BYTE field_0xde
+// (SEH frame setup/teardown and MSVC scratch-slot writes are not modelled.)
+RECT* fn_006B5410(void* self, RECT* out, uint32_t arg2) {
+    (void)arg2; // second stack argument (ret 8); unused by the body
+
+    reinterpret_cast<GetClientRectFn>(mem_0092566C)(lift_field<void*>(self, 0x20), out);
+
+    if (lift_field<uint8_t>(self, 0xDE) != 0) {
+        out->left = out->right - 16;
+        return out;
+    }
+
+    // Two MFC temporaries at cs[0] and cs[1] (ecx = &cs[0] and &cs[1] in the asm).
+    uint32_t cs[3] = {};
+
+    reinterpret_cast<Ord310Fn>(mem_009242FC)(cs);
+    ext_006A5F4A(self, cs);
+
+    SIZE sz{};
+    void* r1 = reinterpret_cast<Ord2902Fn>(mem_0092431C)(cs, &sz);
+    void* r2 = reinterpret_cast<Ord876Fn>(mem_00924300)(&cs[1], r1);
+
+    // hdc is read from out->+0x8 in the original (ecx = out; edx = [ecx+8]).
+    void* hdc = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(out->right)));
+    reinterpret_cast<GetTextExtentPoint32AFn>(mem_00924080)(hdc, r2, static_cast<int32_t>(reinterpret_cast<uintptr_t>(r1)), &sz);
+
+    out->left = out->right - sz.cx - 4;
+
+    reinterpret_cast<Ord578Fn>(mem_009242F4)(cs);
+    return out;
+}
+} // namespace lift_006B5410
