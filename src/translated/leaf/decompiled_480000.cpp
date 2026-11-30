@@ -6175,3 +6175,20 @@ void __thiscall fn_00483550(void* self, void* node)
     }
 }
 } // namespace lift_00483550
+
+// [0x0048F1D0]
+namespace lift_0048F1D0 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __stdcall ext_0048F0F0(uint8_t* dst, uint8_t* src);
+
+// @name copyGlobalTreeMapToMember
+// @summary Copies a tree map from a global object (+0x26c + 0x8) into this+0x20.
+// @field unknown +0x20 uint8_t[] field_0x20
+void __thiscall fn_0048F1D0(uint8_t* this_ptr) {
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    uint8_t* src_base = lift_field<uint8_t*>(global_obj, 0x26c);
+    uint8_t* src = src_base + 0x8;
+    uint8_t* dst = this_ptr + 0x20;
+    ext_0048F0F0(dst, src);
+}
+} // namespace lift_0048F1D0
