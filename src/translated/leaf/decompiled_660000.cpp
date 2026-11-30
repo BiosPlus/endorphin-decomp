@@ -7842,3 +7842,44 @@ void* fn_00664040(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint3
                         arg3);
 }
 } // namespace lift_00664040
+
+// [0x00669E80] sub_00669E80 (211 bytes)
+namespace lift_00669E80 {
+extern const double mem_00999B40; // 6.0
+extern const double mem_009357C0; // 1.5
+extern const double mem_00987B20; // 2/3 (stored as 0.6666666865348816)
+
+// @name HueToRgbChannel
+// @summary HSL hue-to-channel helper: wraps t into [0,1), then returns p, q, or a linear ramp between them.
+extern float __stdcall fn_00669E80(float p, float q, float t) {
+    // Wrap t into [0,1). NaN passes through unchanged (ordered compares are false).
+    if (t <= 0.0f) {
+        t = t + 1.0f;
+    }
+    if (t >= 1.0f) {
+        t = t - 1.0f;
+    }
+
+    const double x = static_cast<double>(t);
+    const double a = static_cast<double>(p);
+    const double b = static_cast<double>(q);
+    const double six = mem_00999B40;
+    const double one_point_five = mem_009357C0;
+    const double two_thirds = mem_00987B20;
+
+    // t < 1/6: p + (q - p) * 6 * t
+    if (six * x <= 1.0) {
+        return static_cast<float>(a + ((b - a) * six) * x);
+    }
+    // t < 1/2: q
+    if (2.0 * x <= 1.0) {
+        return static_cast<float>(b);
+    }
+    // t < 2/3: p + (q - p) * 6 * (2/3 - t)
+    if (one_point_five * x <= 1.0) {
+        return static_cast<float>(a + (two_thirds - x) * (six * (b - a)));
+    }
+    // t >= 2/3: p
+    return static_cast<float>(a);
+}
+} // namespace lift_00669E80
