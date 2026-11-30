@@ -34,6 +34,7 @@ struct ListNode_Fields {
     // +0x8   void*                    next  (evidence: 0x007F6830) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    object  (evidence: 0x00456C70) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    value  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t                  keyString  (evidence: 0x00624130) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 list  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    next  (evidence: 0x00677900) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    prev  (evidence: 0x007F6830) // CONFLICT: multiple definitions at +0xC
@@ -48,6 +49,7 @@ struct ListNode_Fields {
     // +0x28  void*                    ownerObject  (evidence: 0x00541B50, 0x005A1710) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    peer  (evidence: 0x005BED50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    target  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    targetObj  (evidence: 0x00624130) // CONFLICT: multiple definitions at +0x28
     // +0x2D  uint8_t                  isNil  (evidence: 0x005E0060)
 };
 } // namespace lifted_layout

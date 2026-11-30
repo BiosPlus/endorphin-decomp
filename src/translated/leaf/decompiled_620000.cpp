@@ -9551,3 +9551,77 @@ void* __thiscall fn_006295E0(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     return self;
 }
 } // namespace lift_006295E0
+
+// [0x00624130] sub_00624130 (261 bytes)
+namespace lift_00624130 {
+extern void* ext_006A5C62(size_t size);
+extern void* ext_0043D780();
+extern uint32_t __thiscall ext_005A4150(void* self, const void* key);
+extern uint32_t __thiscall ext_006236D0(void* self, uint32_t key, uint32_t value);
+extern void __thiscall ext_00673C20(void* self);
+extern int mem_00925134;
+
+// @name buildRemappedMap_00624130
+// @summary Allocates a 0xC-byte tree map, iterates the list at self+0x20, maps each node's +0x0C name via arg0 and +0x28 vfunc +0x6C, and inserts into the new map.
+// @field Unknown +0x20 void* listContainer
+// @field ListNode +0x0C uint8_t keyString
+// @field ListNode +0x28 void* targetObj
+extern void* __thiscall fn_00624130(void* self, void* arg0) {
+    using VFn = uint32_t (__thiscall*)(void*);
+
+    auto invalid_parameter_noinfo = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    void* map = ext_006A5C62(0xC);
+    if (map != nullptr) {
+        void* head = ext_0043D780();
+        lift_field<void*>(map, 0x4) = head;
+        lift_field<uint8_t>(head, 0x15) = 1;
+        lift_field<void*>(head, 0x4) = head;
+        lift_field<void*>(head, 0x0) = head;
+        lift_field<void*>(head, 0x8) = head;
+        lift_field<uint32_t>(map, 0x8) = 0;
+    }
+
+    void* listContainer = static_cast<uint8_t*>(self) + 0x20;
+    struct Cursor {
+        void* cont;
+        void* node;
+    };
+    Cursor cur{
+        listContainer,
+        lift_field<void*>(lift_field<void*>(listContainer, 0x4), 0x0)
+    };
+
+    for (;;) {
+        void* head = lift_field<void*>(listContainer, 0x4);
+        if (cur.cont == nullptr || cur.cont != listContainer) {
+            invalid_parameter_noinfo();
+        }
+        if (cur.node == head) {
+            break;
+        }
+        if (cur.cont == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (cur.node == lift_field<void*>(cur.cont, 0x4)) {
+            invalid_parameter_noinfo();
+        }
+
+        uint32_t key = ext_005A4150(arg0, static_cast<uint8_t*>(cur.node) + 0x0C);
+
+        if (cur.node == lift_field<void*>(cur.cont, 0x4)) {
+            invalid_parameter_noinfo();
+        }
+
+        void* obj = lift_field<void*>(cur.node, 0x28);
+        uint32_t val = lift_field<VFn>(*reinterpret_cast<void**>(obj), 0x6C)(obj);
+        ext_006236D0(map, key, val);
+
+        ext_00673C20(&cur);
+    }
+
+    return map;
+}
+} // namespace lift_00624130

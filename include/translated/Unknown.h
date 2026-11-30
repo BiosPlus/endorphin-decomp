@@ -1522,6 +1522,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t                 index  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  initialized  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 iterEnd  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    listContainer  (evidence: 0x00624130) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    listHeader  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    m20  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    m22  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x20
