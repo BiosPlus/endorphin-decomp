@@ -5944,3 +5944,48 @@ void fn_0065FD10(void* first_, void* last_) {
     }
 }
 } // namespace lift_0065FD10
+
+// [0x006501E0]
+namespace lift_006501E0 {
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1);
+extern float* __thiscall ext_0067B7F0(void* self);
+extern void __thiscall ext_00554490(void* self, const float* src);
+
+// @name SkeletalJoint::vfunc_006501E0
+// @class SkeletalJoint
+// @summary Builds two orthonormal-style 3x3 frames from this+0x64 via callee helpers and multiplies out by the transposed local frame.
+// @field SkeletalJoint +0x64 uint32_t field_0x64
+void __thiscall fn_006501E0(void* self, float* out) {
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    float v[3] = {0.0f, 0.0f, 0.0f};
+
+    const uint32_t val1 = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+    ext_007C93E0(val1, 1, &mat[0], &mat[3]);
+
+    const uint32_t val2 = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+    ext_007C93E0(val2, 0, out, out + 3);
+
+    v[0] = mat[1] * mat[5] - mat[2] * mat[4];
+    v[1] = mat[2] * mat[3] - mat[5] * mat[0];
+    v[2] = mat[0] * mat[4] - mat[3] * mat[1];
+    float* res1 = ext_0067B7F0(v);
+    mat[6] = res1[0];
+    mat[7] = res1[1];
+    mat[8] = res1[2];
+
+    v[0] = out[1] * out[5] - out[2] * out[4];
+    v[1] = out[2] * out[3] - out[5] * out[0];
+    v[2] = out[0] * out[4] - out[3] * out[1];
+    float* res2 = ext_0067B7F0(v);
+    out[6] = res2[0];
+    out[7] = res2[1];
+    out[8] = res2[2];
+
+    ext_00554490(out, mat);
+}
+} // namespace lift_006501E0

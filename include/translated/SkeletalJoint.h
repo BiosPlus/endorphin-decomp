@@ -10,7 +10,7 @@
 // Recovered field layout for SkeletalJoint:
 namespace lifted_layout {
 struct SkeletalJoint_Fields {
-    // +0x64  uint32_t                 field_0x64  (evidence: 0x0064E380, 0x0064E3F0, 0x00650040) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x0064E380, 0x0064E3F0, 0x00650040, 0x006501E0) // CONFLICT: multiple definitions at +0x64
     // +0x64  void*                    field_0x64  (evidence: 0x0064FAA0, 0x00650710, 0x00650980) // CONFLICT: multiple definitions at +0x64
     // +0x68  uint32_t                 field_0x68  (evidence: 0x0064FAA0)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0064FAA0)
