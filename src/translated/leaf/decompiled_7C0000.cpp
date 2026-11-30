@@ -3509,3 +3509,79 @@ int32_t sub_007CC3D0(void* arg0, float* outVec, float* outMax) {
     return 1;
 }
 } // namespace lift_007CC3D0
+
+// [0x007C6DE0]
+namespace lift_007C6DE0 {
+// @name initListNodeAndExtent
+// @summary Links a node into its parent's circular doubly-linked list, initializes fields, resets its embedded extent bounds, and binds data to its embedded tree node.
+// @field Node +0x00 void* parent
+// @field Node +0x04 void* prev
+// @field Node +0x08 void* next
+// @field Node +0x0C uint32_t field_0x0C
+// @field Node +0x10 uint32_t field_0x10
+// @field Node +0x14 uint32_t field_0x14
+// @field Node +0x18 uint32_t field_0x18
+// @field Node +0x1C float field_0x1C
+// @field Node +0x20 uint32_t field_0x20
+// @field Node +0x24 uint16_t field_0x24
+// @field Node +0x28 uint32_t field_0x28
+// @field Node +0x2C uint32_t field_0x2C
+// @field Node +0x30 uint32_t field_0x30
+// @field Node +0x34 uint32_t field_0x34
+// @field Node +0x38 uint32_t field_0x38
+// @field Node +0x3C uint32_t field_0x3C
+// @field Node +0x40 uint32_t field_0x40
+// @field Node +0x44 uint8_t[0x38] extentAndTreeNode
+// @field Node +0x7C uint32_t field_0x7C
+
+
+extern void* ext_007CC9F0(void* self);
+extern void ext_007D59C0(void* self);
+extern void ext_007D5CB0(void* self, void* data);
+
+void* fn_007C6DE0(void* self, void* data) {
+    uint8_t* node = static_cast<uint8_t*>(self);
+    uint8_t* parent = static_cast<uint8_t*>(ext_007CC9F0(data));
+
+    void* head = lift_field<void*>(parent, 0x08);
+    lift_field<uint32_t>(parent, 0x18) += 1;
+
+    if (head == nullptr) {
+        lift_field<void*>(node, 0x04) = node;
+        lift_field<void*>(node, 0x08) = node;
+    } else {
+        uint8_t* prev = lift_field<uint8_t*>(head, 0x04);
+        lift_field<void*>(node, 0x04) = prev;
+        uint8_t* next = lift_field<uint8_t*>(parent, 0x08);
+        lift_field<void*>(node, 0x08) = next;
+        lift_field<void*>(prev, 0x08) = node;
+        lift_field<void*>(next, 0x04) = node;
+    }
+
+    float parent_val = lift_field<float>(parent, 0x8C);
+    lift_field<void*>(parent, 0x08) = node;
+    lift_field<void*>(node, 0x00) = parent;
+    lift_field<float>(node, 0x1C) = parent_val;
+
+    lift_field<uint32_t>(node, 0x34) = 0;
+    lift_field<uint32_t>(node, 0x38) = 0;
+    lift_field<uint32_t>(node, 0x28) = 0;
+    lift_field<uint32_t>(node, 0x2C) = 0;
+    lift_field<uint32_t>(node, 0x0C) = 0;
+    lift_field<uint32_t>(node, 0x20) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(node, 0x7C) = 0;
+    lift_field<uint32_t>(node, 0x10) = 0x0099D160u;
+    lift_field<uint32_t>(node, 0x14) = 0x0099D160u;
+    lift_field<uint32_t>(node, 0x18) = 0x0099D160u;
+    lift_field<uint32_t>(node, 0x30) = 0;
+    lift_field<uint16_t>(node, 0x24) = 0;
+    lift_field<uint32_t>(node, 0x3C) = 0;
+    lift_field<uint32_t>(node, 0x40) = 0;
+
+    void* embedded = node + 0x44;
+    ext_007D59C0(embedded);
+    ext_007D5CB0(embedded, data);
+
+    return self;
+}
+} // namespace lift_007C6DE0
