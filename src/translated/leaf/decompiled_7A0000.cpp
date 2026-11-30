@@ -2409,3 +2409,31 @@ extern uint8_t __thiscall fn_007AB380(void* self, void* src, uint8_t recurse) {
     return result;
 }
 } // namespace lift_007AB380
+
+// [0x007A24A0] sub_007A24A0 (192 bytes)
+namespace lift_007A24A0 {
+extern void (*mem_009251D8)(void*);
+
+// @name freeOwnedBuffers
+// @summary Frees the heap buffers owned by a struct, then the struct itself, and nulls the owning pointer.
+// @field Holder +0x60 void* buf60
+// @field Holder +0x64 void* buf64
+// @field Holder +0x70 void* buf70
+// @field Holder +0x74 void* buf74
+// @field Holder +0x80 void* buf80
+// @field Holder +0x84 void* buf84
+// @field Holder +0x90 void* buf90
+// @field Holder +0x94 void* buf94
+// @field Holder +0xA0 void* bufA0
+void fn_007A24A0(void* self) {
+    uint8_t** pp = (uint8_t**)self;
+    if (*pp == nullptr) return;
+    static const int offs[] = {0x60, 0x64, 0x70, 0x74, 0x80, 0x84, 0x90, 0x94, 0xA0};
+    for (int off : offs) {
+        void* p = *(void**)(*pp + off);
+        if (p) mem_009251D8(p);
+    }
+    mem_009251D8(*pp);
+    *pp = nullptr;
+}
+} // namespace lift_007A24A0
