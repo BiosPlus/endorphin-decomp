@@ -4906,3 +4906,24 @@ void fn_0070DD00(void* self) {
     releaseEntryList(self, 0xB8);
 }
 } // namespace lift_0070DD00
+
+// [0x00704D00]
+namespace lift_00704D00 {
+extern void ext_006DC2C0();
+extern int mem_008BBD58;
+extern int mem_00995708;
+
+// @name Unknown::destroyWithOwnedObject_00704D00
+// @class Unknown
+// @summary Destructor: sets vtable, calls vtable slot 1 (arg 0) on owned object at +0xF0, then runs base teardown 0x6DC2C0.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 void* field_0xF0
+void fn_00704D00(void* self) {
+    (void)&mem_008BBD58;
+    lift_field<uint32_t>(self, 0) = 0x995708;
+    void* obj = lift_field<void*>(self, 0xF0);
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void (*)(void*, int)>(vt[1])(obj, 0);
+    reinterpret_cast<void (*)(void*)>(&ext_006DC2C0)(self);
+}
+} // namespace lift_00704D00
