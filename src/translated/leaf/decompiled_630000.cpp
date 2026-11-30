@@ -4192,3 +4192,43 @@ void fn_00630740(void* self) {
     lift_field<float>(self, 0x174) = sum[2] / v1[2];
 }
 } // namespace lift_00630740
+
+// [0x0063F9C0]
+namespace lift_0063F9C0 {
+extern void ext_006A5C5C(void* p);
+extern void ext_0063F3B0(void* self);
+extern unsigned char mem_00925134[];
+
+// @name PtrVectorOwnerDerived::~PtrVectorOwnerDerived
+// @class PtrVectorOwnerDerived
+// @summary Destructor: sets vtable, deletes each pointer in vector at +0x3c, frees buffer, zeroes vector, runs base destructor.
+// @field PtrVectorOwnerDerived +0x00 void* vtable
+// @field PtrVectorOwnerDerived +0x3c int field_0x3c
+// @field PtrVectorOwnerDerived +0x40 void** vec_begin
+// @field PtrVectorOwnerDerived +0x44 void** vec_end
+// @field PtrVectorOwnerDerived +0x48 void** vec_cap
+extern void fn_0063F9C0(void* self)
+{
+    (void)&mem_00925134;
+    unsigned char* base = (unsigned char*)self;
+    *(unsigned int*)base = 0x0097ccb0;
+
+    void** it = *(void***)(base + 0x40);
+    void** end = *(void***)(base + 0x44);
+    for (; it < end; ++it) {
+        void* obj = *it;
+        if (obj) {
+            void** vt = *(void***)obj;
+            ((void(__thiscall*)(void*, int))vt[0])(obj, 1);
+        }
+    }
+    void* buf = *(void**)(base + 0x40);
+    if (buf) {
+        ext_006A5C5C(buf);
+    }
+    *(void**)(base + 0x40) = 0;
+    *(void**)(base + 0x44) = 0;
+    *(void**)(base + 0x48) = 0;
+    ext_0063F3B0(self);
+}
+} // namespace lift_0063F9C0
