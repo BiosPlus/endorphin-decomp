@@ -4590,3 +4590,64 @@ void __cdecl sub_006E0390(double* out, double a0, double a1, double a2, uint32_t
     }
 }
 } // namespace lift_006E0390
+
+// [0x006E7D50]
+namespace lift_006E7D50 {
+// @name Unknown::setTargetName_006E7D50
+// @class Unknown
+// @summary Validates a target name against built-in keywords or child entries, assigning it if valid or resetting by index otherwise.
+// @field Unknown +0x00 void* field_0x00
+
+
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void* __fastcall ext_006BC370(void* self);
+extern void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+
+extern char mem_00AA9554[];
+extern char mem_00AA9544[];
+extern char mem_00AA9534[];
+extern char mem_00AA9524[];
+extern char mem_00AA9514[];
+extern char mem_00AA9504[];
+extern char mem_00AA94F4[];
+extern char mem_00AA873C[];
+
+extern uint8_t __thiscall fn_006E7D50(void* self, const char* name) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0x0);
+    if (name == nullptr) {
+        ext_006E7440(obj + 0x90, 0);
+        return 0;
+    }
+
+    const char* const keywords[] = {
+        mem_00AA9554,
+        mem_00AA9544,
+        mem_00AA9534,
+        mem_00AA9524,
+        mem_00AA9514,
+        mem_00AA9504,
+        mem_00AA94F4,
+        mem_00AA873C,
+    };
+
+    bool matched = false;
+    for (const char* kw : keywords) {
+        if (std::strcmp(name, kw) == 0) {
+            matched = true;
+            break;
+        }
+    }
+
+    if (!matched) {
+        void* sub = ext_006BC370(lift_field<void*>(obj, 0x4));
+        if (ext_006C2990(sub, name, 1, 0) == nullptr) {
+            ext_006E7440(lift_field<uint8_t*>(self, 0x0) + 0x90, 1);
+            return 0;
+        }
+    }
+
+    ext_006B9EC0(lift_field<uint8_t*>(self, 0x0) + 0x8, name);
+    return 1;
+}
+} // namespace lift_006E7D50
