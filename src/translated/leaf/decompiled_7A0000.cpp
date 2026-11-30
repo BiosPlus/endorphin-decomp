@@ -3586,3 +3586,58 @@ void fn_007AC960(void* self, uint32_t mask) {
     clear_if(mem_0099887C, 0x1C);
 }
 } // namespace lift_007AC960
+
+// [0x007ACAC0] sub_007ACAC0 (143 bytes)
+namespace lift_007ACAC0 {
+// Known callee 0x007AC960: Unknown::releaseOptionalSlots_007AC960 (Frees and nulls each pointer slot whose flag bit (low 16 bits) is set in mask; the 0x0008 flag also frees an array of 0x18-byte records and its base.)
+extern void ext_007AC960(void* self, uint32_t mask);
+extern int mem_00998870;
+extern int mem_00998872;
+extern int mem_00998874;
+extern int mem_00998876;
+extern int mem_00998878;
+extern int mem_0099887A;
+extern int mem_0099887C;
+extern int mem_009251D8;
+
+// @name Unknown::releaseAllOptionalSlots_007ACAC0
+// @class Unknown
+// @summary Releases every optional slot of the object at *self by calling releaseOptionalSlots with each of the seven flag masks 0x0001..0x0040, then frees the pointer held in *self and nulls it.
+// @field Unknown +0x00 void* field_0x00 (object pointer; *self is the slot released via free and nulled)
+void fn_007ACAC0(void* self) {
+    // Original asm dereferences self unconditionally at the final store,
+    // so a null self has no defined behaviour; return early instead.
+    if (self == nullptr) {
+        return;
+    }
+    void** slot = reinterpret_cast<void**>(self);
+    using FreeFn = void (*)(void*);
+
+    if (*slot != nullptr) {
+        // Masks come from 16-bit rdata words: 0x0001, 0x0002, 0x0004, 0x0008,
+        // 0x0010, 0x0020, 0x0040. *slot is re-read before each call.
+        const uint16_t masks[7] = {
+            *reinterpret_cast<const uint16_t*>(&mem_00998870),
+            *reinterpret_cast<const uint16_t*>(&mem_00998872),
+            *reinterpret_cast<const uint16_t*>(&mem_00998874),
+            *reinterpret_cast<const uint16_t*>(&mem_00998876),
+            *reinterpret_cast<const uint16_t*>(&mem_00998878),
+            *reinterpret_cast<const uint16_t*>(&mem_0099887A),
+            *reinterpret_cast<const uint16_t*>(&mem_0099887C),
+        };
+        for (uint16_t mask : masks) {
+            if (*slot == nullptr) {
+                break;
+            }
+            ext_007AC960(*slot, static_cast<uint32_t>(mask));
+        }
+
+        if (*slot != nullptr) {
+            FreeFn free_fn = *reinterpret_cast<FreeFn*>(&mem_009251D8);
+            free_fn(*slot);
+        }
+    }
+
+    *slot = nullptr;
+}
+} // namespace lift_007ACAC0

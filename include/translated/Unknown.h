@@ -161,6 +161,7 @@ struct Unknown_Fields {
     // +0x0   void*                    next  (evidence: 0x0048A8F0, 0x005A2BD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 next_or_head  (evidence: 0x00783800, 0x00783820, 0x00788E50) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 node  (evidence: 0x007ADD50) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* field_0x00 (object pointer; *self is the slot released via free and nulled)  (evidence: 0x007ACAC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    object  (evidence: 0x00493EA0, 0x00666170) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the array-owning object)  (evidence: 0x0077FF70, 0x0077FFB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the sorted vector object)  (evidence: 0x004DB5B0, 0x004DB660, 0x004DB710, 0x004DB870, 0x004EB600) // CONFLICT: multiple definitions at +0x0
