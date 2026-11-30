@@ -4682,3 +4682,63 @@ void __thiscall fn_005311E0(void* self) {
     lift_field<uint8_t>(self, 0x7e) = 0;
 }
 } // namespace lift_005311E0
+
+// [0x00531400]
+namespace lift_00531400 {
+// @name Unknown::updateAndDispatch_00531400
+// @class Unknown
+// @summary Updates flags and sub-objects, dispatches vtable slot 17 calls, and handles state transitions.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x7c uint8_t field_0x7c
+// @field Unknown +0x7e uint8_t field_0x7e
+// @field Unknown +0x7f uint8_t field_0x7f
+// @field Unknown +0x80 uint32_t field_0x80
+
+
+extern void ext_00530740(void* self, uint32_t flags);
+extern uint32_t ext_00543550(void* self, uint32_t arg0, uint32_t arg1);
+extern void ext_005311E0(void* self);
+
+void fn_00531400(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    (void)arg2;
+    void* obj10 = lift_field<void*>(self, 0x10);
+    (*(void (**)(void*))(*(uintptr_t*)obj10 + 0x1dc))(obj10);
+
+    ext_00530740(self, arg0);
+
+    void* obj4c = lift_field<void*>(self, 0x4c);
+    lift_field<uint8_t>(self, 0x7f) = 1;
+    lift_field<uint32_t>(self, 0x80) = 1;
+    lift_field<uint8_t>(self, 0x7c) = 0;
+
+    uint8_t v2c = (*(uint8_t (**)(void*))(*(uintptr_t*)obj4c + 0x2c))(obj4c);
+    obj4c = lift_field<void*>(self, 0x4c);
+    uint8_t v1c = (*(uint8_t (**)(void*))(*(uintptr_t*)obj4c + 0x1c))(obj4c);
+    obj4c = lift_field<void*>(self, 0x4c);
+
+    if (ext_00543550(obj4c, (uint32_t)(uintptr_t)&arg1, arg0) == 0) {
+        if (v1c != 0 && v2c == 0) {
+            void* obj68 = lift_field<void*>(self, 0x68);
+            lift_field<uint8_t>(obj68, 0xe4) = 1;
+        }
+        void* obj68 = lift_field<void*>(self, 0x68);
+        ext_00543550(obj68, (uint32_t)(uintptr_t)&arg1, arg0);
+        obj4c = lift_field<void*>(self, 0x4c);
+        ext_00543550(obj4c, (uint32_t)(uintptr_t)&arg1, arg0);
+    }
+
+    obj10 = lift_field<void*>(self, 0x10);
+    (*(void (**)(void*))(*(uintptr_t*)obj10 + 0x1e0))(obj10);
+
+    if (lift_field<uint8_t>(self, 0x7e) != 0) {
+        ext_005311E0(self);
+    }
+
+    obj10 = lift_field<void*>(self, 0x10);
+    (*(void (**)(void*, uint32_t))(*(uintptr_t*)obj10 + 0x158))(obj10, 0);
+
+    lift_field<uint8_t>(self, 0x7f) = 0;
+}
+} // namespace lift_00531400
