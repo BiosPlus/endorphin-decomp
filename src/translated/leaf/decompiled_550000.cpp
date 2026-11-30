@@ -9125,3 +9125,38 @@ void* __thiscall sub_0055A220(void* self, const void* other) {
     return base;
 }
 } // namespace lift_0055A220
+
+// [0x00559FC0]
+namespace lift_00559FC0 {
+extern void* (__thiscall* ext_00402E50)(void* self, const void* other);
+extern void* (__thiscall* ext_004A6970)(void* self, const void* other);
+extern void* (__thiscall* ext_00559B60)(void* self, const void* other);
+extern uint8_t mem_009579CC[];
+extern uint8_t mem_009579C0[];
+extern uint8_t mem_009577C8[];
+
+// @name sub_00559FC0
+// @summary Copy-constructs a derived composite object with vtables, a PtrVector at +0x46c, and a head-node container at +0x480.
+// @field CompositeObject +0x00 void* vftable
+// @field CompositeObject +0x04 void* vftable_0x4
+// @field CompositeObject +0x46c PtrVector field_0x46c
+// @field CompositeObject +0x47c void* vftable_0x47c
+// @field CompositeObject +0x480 void* field_0x480
+void* __thiscall sub_00559FC0(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    ext_00402E50(s, o);
+
+    *reinterpret_cast<uintptr_t*>(s) = reinterpret_cast<uintptr_t>(mem_009579CC);
+    *reinterpret_cast<uintptr_t*>(s + 0x4) = reinterpret_cast<uintptr_t>(mem_009579C0);
+
+    ext_004A6970(s + 0x46c, o + 0x46c);
+
+    *reinterpret_cast<uintptr_t*>(s + 0x47c) = reinterpret_cast<uintptr_t>(mem_009577C8);
+
+    ext_00559B60(s + 0x480, o + 0x480);
+
+    return self;
+}
+} // namespace lift_00559FC0

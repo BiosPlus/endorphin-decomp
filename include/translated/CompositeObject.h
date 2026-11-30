@@ -8,14 +8,17 @@
 // Recovered field layout for CompositeObject:
 namespace lifted_layout {
 struct CompositeObject_Fields {
-    // +0x0   void*                    vftable  (evidence: 0x0055A070) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vftable  (evidence: 0x00559FC0, 0x0055A070) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00460490) // CONFLICT: multiple definitions at +0x0
-    // +0x4   void*                    vftable_0x4  (evidence: 0x0055A070)
+    // +0x4   void*                    vftable_0x4  (evidence: 0x00559FC0, 0x0055A070)
     // +0xAC  void*                    ownedB  (evidence: 0x00460490)
     // +0xB0  void*                    ownedA  (evidence: 0x00460490)
     // +0xB8  uint8_t                  field_0xB8  (evidence: 0x00460490)
     // +0x10C uint8_t                  field_0x10C  (evidence: 0x00460490)
     // +0x160 uint8_t                  field_0x160  (evidence: 0x00460490)
-    // +0x46C std::string              field_0x46c  (evidence: 0x0055A070)
+    // +0x46C PtrVector                field_0x46c  (evidence: 0x00559FC0) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C std::string              field_0x46c  (evidence: 0x0055A070) // CONFLICT: multiple definitions at +0x46C
+    // +0x47C void*                    vftable_0x47c  (evidence: 0x00559FC0)
+    // +0x480 void*                    field_0x480  (evidence: 0x00559FC0)
 };
 } // namespace lifted_layout
