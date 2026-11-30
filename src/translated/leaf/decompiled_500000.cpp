@@ -9659,3 +9659,42 @@ void* fn_0050A060(void* range, void* a2, void* a3, void* a4) {
     return acc;
 }
 } // namespace lift_0050A060
+
+// [0x0050B490] sub_0050B490 (189 bytes)
+namespace lift_0050B490 {
+// Known callee 0x0050A800: adjustHeapEntry_0050A800 (Sift-down heap adjust for 36-byte entries keyed by std::string at +0x04: walks the larger child down to the hole, places the last leaf if needed, then pushes value up via pushHeapEntry.)
+extern int mem_00924FE0;
+
+// By-value 36-byte heap entry (std::string key at +0x04, float at +0x20).
+struct Entry36 {
+    uint8_t raw[36];
+};
+
+extern void ext_0050A800(void* first, int32_t hole, int32_t bottom, Entry36 value);
+
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+
+// @name makeHeapEntries_0050B490
+// @summary Floyd-style heap construction over 36-byte entries keyed by std::string at +0x04: sifts down every internal node from the last parent to the root by copying each node's value and calling adjustHeapEntry_0050A800.
+// @field Entry36 +0x04 std::string field_0x04
+// @field Entry36 +0x20 float field_0x20
+void fn_0050B490(void* first, void* last) {
+    auto* base = static_cast<uint8_t*>(first);
+    const auto strCopy = *reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0);
+
+    const int32_t count = static_cast<int32_t>(
+        static_cast<uint8_t*>(last) - base) / 36;
+    int32_t hole = count / 2;
+
+    while (hole > 0) {
+        --hole;
+        uint8_t* entry = base + static_cast<ptrdiff_t>(hole) * 36;
+
+        Entry36 value{};
+        strCopy(value.raw + 4, entry + 4);
+        lift_field<float>(&value, 0x20) = lift_field<float>(entry, 0x20);
+
+        ext_0050A800(base, hole, count, value);
+    }
+}
+} // namespace lift_0050B490

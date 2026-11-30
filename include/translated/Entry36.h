@@ -8,8 +8,8 @@
 // Recovered field layout for Entry36:
 namespace lifted_layout {
 struct Entry36_Fields {
-    // +0x4   std::string              field_0x04  (evidence: 0x0050A800) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              field_0x04  (evidence: 0x0050A800, 0x0050B490) // CONFLICT: multiple definitions at +0x4
     // +0x4   StdString                key  (evidence: 0x0050A930) // CONFLICT: multiple definitions at +0x4
-    // +0x20  float                    field_0x20  (evidence: 0x0050A800, 0x0050A930)
+    // +0x20  float                    field_0x20  (evidence: 0x0050A800, 0x0050A930, 0x0050B490)
 };
 } // namespace lifted_layout
