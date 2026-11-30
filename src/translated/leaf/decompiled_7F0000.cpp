@@ -1231,3 +1231,90 @@ void fn_007FC2D0(float* dst, const float* src) {
     dst[10] = a2 - b2 - c2 + d2;
 }
 } // namespace lift_007FC2D0
+
+// [0x007F2330]
+namespace lift_007F2330 {
+// @name sub_007F2330
+// @summary Distributes pairs of 32-bit values and doubled indices into 4-slot buckets based on a weight array.
+void __cdecl sub_007F2330(
+    int32_t* arg1,
+    int32_t* arg2,
+    uint32_t* arg3,
+    int32_t* arg4,
+    const uint32_t* arg5,
+    int32_t arg6,
+    int32_t arg7,
+    const int32_t* arg8,
+    int32_t arg9,
+    int32_t arg10,
+    int32_t arg11,
+    int32_t arg12,
+    int32_t arg13)
+{
+    (void)arg6;
+    (void)arg7;
+    (void)arg9;
+    (void)arg10;
+    (void)arg12;
+
+    int32_t edi = 0;
+    *arg2 = 0;
+
+    int32_t idx = *arg1;
+    uint32_t val0 = arg5[2 * idx];
+    uint32_t val1 = arg5[2 * idx + 1];
+
+    uint32_t* out3_base = arg3;
+    int32_t* out4_base = arg4;
+    uint32_t* out3 = arg3;
+    int32_t* out4 = arg4;
+
+    if (arg11 == 0) {
+        return;
+    }
+
+    int32_t count = arg11;
+    do {
+        *arg2 += 2;
+        out3[0] = val0;
+        out3[1] = val1;
+        out3 += 2;
+
+        int32_t cur_idx = *arg1;
+        out4[0] = cur_idx * 2;
+        out4[1] = cur_idx * 2 + 1;
+        out4 += 2;
+
+        int32_t ebp = arg8[cur_idx] + edi;
+        if (ebp > 4) {
+            out3_base += 8;
+            out4_base += 8;
+            arg2 += 1;
+            edi -= 4;
+            *arg2 = 0;
+            out3 = out3_base;
+            out4 = out4_base;
+        } else {
+            if (ebp == 4) {
+                edi = 0;
+                out3_base += 8;
+                out4_base += 8;
+                arg2 += 1;
+                *arg2 = 0;
+                out3 = out3_base;
+                out4 = out4_base;
+                cur_idx = *arg1;
+            } else {
+                edi = ebp;
+            }
+            if (cur_idx < arg13 - 1) {
+                cur_idx += 1;
+                *arg1 = cur_idx;
+                val0 = arg5[2 * cur_idx];
+                val1 = arg5[2 * cur_idx + 1];
+            }
+        }
+        count -= 1;
+    } while (count != 0);
+}
+} // namespace lift_007F2330
