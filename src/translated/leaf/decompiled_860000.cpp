@@ -3267,3 +3267,81 @@ void sub_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t 
     }
 }
 } // namespace lift_00869FE0
+
+// [0x008686E0]
+namespace lift_008686E0 {
+// @name aesKeySchedule
+// @summary Expands an AES cipher key into round keys using the S-box and Rcon tables.
+
+
+extern const uint8_t mem_ac0680[];
+extern const uint8_t mem_ac3880[];
+
+int __cdecl sub_008686E0(const uint32_t* key, uint32_t* rk, int rounds) {
+    int nk = rounds - 6;
+    uint32_t tk[8];
+    for (int i = 0; i < nk; ++i) {
+        tk[i] = key[i];
+    }
+
+    int t = 0;
+    int j = 0;
+    int i = 0;
+    int total_rounds = rounds + 1;
+
+    while (i < nk && t < total_rounds) {
+        while (i < nk && j < 4) {
+            rk[t * 4 + j] = tk[i];
+            ++i;
+            ++j;
+        }
+        if (j == 4) {
+            ++t;
+            j = 0;
+        }
+    }
+
+    const uint8_t* rcon = mem_ac3880;
+    while (t < total_rounds) {
+        uint8_t* tk_bytes = reinterpret_cast<uint8_t*>(tk);
+        const uint8_t* last = tk_bytes + (nk - 1) * 4;
+        tk_bytes[0] ^= mem_ac0680[last[1]] ^ *rcon;
+        tk_bytes[1] ^= mem_ac0680[last[2]];
+        tk_bytes[2] ^= mem_ac0680[last[3]];
+        tk_bytes[3] ^= mem_ac0680[last[0]];
+        rcon += 4;
+
+        if (nk != 8) {
+            for (int k = 1; k < nk; ++k) {
+                tk[k] ^= tk[k - 1];
+            }
+        } else {
+            for (int k = 1; k < 4; ++k) {
+                tk[k] ^= tk[k - 1];
+            }
+            tk_bytes[16] ^= mem_ac0680[tk_bytes[12]];
+            tk_bytes[17] ^= mem_ac0680[tk_bytes[13]];
+            tk_bytes[18] ^= mem_ac0680[tk_bytes[14]];
+            tk_bytes[19] ^= mem_ac0680[tk_bytes[15]];
+            for (int k = 5; k < 8; ++k) {
+                tk[k] ^= tk[k - 1];
+            }
+        }
+
+        i = 0;
+        while (i < nk && t < total_rounds) {
+            while (i < nk && j < 4) {
+                rk[t * 4 + j] = tk[i];
+                ++i;
+                ++j;
+            }
+            if (j == 4) {
+                ++t;
+                j = 0;
+            }
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_008686E0
