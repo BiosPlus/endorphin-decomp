@@ -8890,3 +8890,46 @@ void __fastcall sub_0043DB90(char *self, void *edx_unused, char *pDC)
     }
 }
 } // namespace lift_0043DB90
+
+// [0x00437F80]
+namespace lift_00437F80 {
+struct TreeIter {
+    void* proxy;
+    void* node;
+};
+
+    TreeIter* __cdecl ext_00437E80(TreeIter* out, void* first_proxy, void* first_node, void* last_proxy, void* last_node, const uint32_t* val_ptr, int unused);
+    extern void (__cdecl* mem_00925134)();
+
+// @name std::binary_search_tree
+// @summary Binary searches a sorted RB-tree iterator range [first, last) for *val_ptr.
+uint32_t __cdecl sub_00437F80(void* first_proxy, void* first_node, void* last_proxy, void* last_node, const uint32_t* val_ptr) {
+    TreeIter out;
+    ext_00437E80(&out, first_proxy, first_node, last_proxy, last_node, val_ptr, 0);
+
+    void* proxy = out.proxy;
+    void* node = out.node;
+
+    if (proxy == nullptr || proxy != last_proxy) {
+        mem_00925134();
+    }
+
+    if (node == last_node) {
+        return 0;
+    }
+
+    if (proxy == nullptr) {
+        mem_00925134();
+    }
+
+    if (node == lift_field<void*>(proxy, 0x04)) {
+        mem_00925134();
+    }
+
+    if (*val_ptr < lift_field<uint32_t>(node, 0x0C)) {
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_00437F80
