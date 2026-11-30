@@ -3742,3 +3742,118 @@ void __thiscall fn_008029A0(
     }
 }
 } // namespace lift_008029A0
+
+// [0x0080B210]
+namespace lift_0080B210 {
+uint32_t ext_0080B670(const char* s);
+uint32_t ext_0080B650(const void* a, const void* b, uint32_t n);
+void* ext_0080B530(uint32_t size);
+void* ext_0080B560(void* p);
+uint32_t ext_008595B0(uint8_t* dst, uint32_t* outLen, const uint8_t* src, uint32_t srcLen);
+
+extern const char mem_00AB5C80[];
+extern const char mem_00AB5C8C[];
+extern const char mem_00AB5C98[];
+extern const char mem_00AB5CA0[];
+extern const char mem_00AB5CA8[];
+extern const char mem_00AB5CB0[];
+
+// @name extractAndDecodeHaspV2c
+// @summary Extracts base64-encoded <v2c>...</v2c> content inside <hasp_info> from XML, strips whitespace, and decodes it.
+extern uint32_t fn_0080B210(const char* xmlStr, uint8_t** outBuf, uint32_t* outLen) {
+    uint32_t len = ext_0080B670(xmlStr);
+    if (len < 0x23) {
+        return 0x13;
+    }
+
+    uint32_t limit = len - 0xb;
+    uint32_t pos = 0;
+    bool found = false;
+    while (pos < limit) {
+        const char* cur = xmlStr + pos;
+        if ((int32_t)(int8_t)*cur == (int32_t)(int8_t)mem_00AB5C80[0]) {
+            if (ext_0080B650(cur, mem_00AB5C8C, 0xb) == 0) {
+                found = true;
+                break;
+            }
+        }
+        ++pos;
+    }
+    if (!found) {
+        return 0x13;
+    }
+
+    pos += 0xb;
+    limit = len - 5;
+    found = false;
+    while (pos < limit) {
+        const char* cur = xmlStr + pos;
+        if ((int32_t)(int8_t)*cur == (int32_t)(int8_t)mem_00AB5C98[0]) {
+            if (ext_0080B650(cur, mem_00AB5CA0, 5) == 0) {
+                found = true;
+                break;
+            }
+        }
+        ++pos;
+    }
+    if (!found) {
+        return 0x13;
+    }
+
+    pos += 5;
+    const char* startPtr = xmlStr + pos;
+    limit = len - 6;
+    found = false;
+    while (pos < limit) {
+        const char* cur = xmlStr + pos;
+        if ((int32_t)(int8_t)*cur == (int32_t)(int8_t)mem_00AB5CA8[0]) {
+            if (ext_0080B650(cur, mem_00AB5CB0, 6) == 0) {
+                found = true;
+                break;
+            }
+        }
+        ++pos;
+    }
+    if (!found) {
+        return 0x13;
+    }
+
+    const char* endPtr = xmlStr + pos;
+    uint32_t rawLen = (uint32_t)(endPtr - startPtr);
+    uint8_t* tmp = (uint8_t*)ext_0080B530(rawLen + 0x64);
+    if (!tmp) {
+        return 3;
+    }
+
+    uint32_t cleanLen = 0;
+    for (const char* p = startPtr; p < endPtr; ++p) {
+        uint8_t c = (uint8_t)*p;
+        if (c != '\r' && c != '\n' && c != ' ' && c != '\t') {
+            tmp[cleanLen++] = c;
+        }
+    }
+
+    uint32_t maxOut = (cleanLen * 3 + 4) >> 2;
+    uint8_t* dst = (uint8_t*)ext_0080B530(maxOut);
+    *outBuf = dst;
+    if (!dst) {
+        ext_0080B560(tmp);
+        return 3;
+    }
+
+    uint32_t decodedLen = 0;
+    if (ext_008595B0(dst, &decodedLen, tmp, cleanLen) != 0) {
+        ext_0080B560(tmp);
+        return 0x13;
+    }
+
+    if (decodedLen > maxOut) {
+        ext_0080B560(tmp);
+        return 0x2bb;
+    }
+
+    *outLen = decodedLen;
+    ext_0080B560(tmp);
+    return 0;
+}
+} // namespace lift_0080B210
