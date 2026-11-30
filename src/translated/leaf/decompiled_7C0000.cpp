@@ -3264,3 +3264,43 @@ void fn_007CBB80(void* a, const float* b, float* out) {
     out[2] = out[2] + b[2] * s2;
 }
 } // namespace lift_007CBB80
+
+// [0x007C4370]
+namespace lift_007C4370 {
+// @name pqdownheap
+// @summary Sifts down element k in the deflate min-heap using tree frequencies and depth tie-breaking.
+// @field DeflateState +0xb54 int32_t[] heap
+// @field DeflateState +0x1448 int32_t heap_len
+// @field DeflateState +0x1450 uint8_t[] depth
+
+
+static inline bool smaller(const uint8_t* state, const uint8_t* tree, int32_t n, int32_t m) {
+    uint16_t fn = *reinterpret_cast<const uint16_t*>(tree + 4 * n);
+    uint16_t fm = *reinterpret_cast<const uint16_t*>(tree + 4 * m);
+    if (fn < fm) return true;
+    if (fn > fm) return false;
+    uint8_t dn = state[0x1450 + n];
+    uint8_t dm = state[0x1450 + m];
+    return dn <= dm;
+}
+
+extern void sub_007C4370(uint8_t* state, const uint8_t* tree, int32_t k) {
+    int32_t* heap = reinterpret_cast<int32_t*>(state + 0xb54);
+    int32_t heap_len = *reinterpret_cast<int32_t*>(state + 0x1448);
+    int32_t v = heap[k];
+    int32_t j = k << 1;
+
+    while (j <= heap_len) {
+        if (j < heap_len && smaller(state, tree, heap[j + 1], heap[j])) {
+            j++;
+        }
+        if (smaller(state, tree, v, heap[j])) {
+            break;
+        }
+        heap[k] = heap[j];
+        k = j;
+        j <<= 1;
+    }
+    heap[k] = v;
+}
+} // namespace lift_007C4370
