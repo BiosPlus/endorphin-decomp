@@ -1466,6 +1466,7 @@ struct Unknown_Fields {
     // +0x30  uint32_t                 strVec_begin  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    subObject  (evidence: 0x004DE330) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    subobjectA  (evidence: 0x00547900, 0x005479D0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 vec_proxy  (evidence: 0x0047C7F0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uintptr_t                vec_proxy  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 width  (evidence: 0x007AF240) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t field_0x30 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x30
@@ -1511,7 +1512,7 @@ struct Unknown_Fields {
     // +0x34  uint32_t                 strVec_end  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x34
     // +0x34  std::string              str_b  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 value  (evidence: 0x00622B40, 0x00624E50) // CONFLICT: multiple definitions at +0x34
-    // +0x34  uint32_t                 vec_begin  (evidence: 0x0062B2E0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 vec_begin  (evidence: 0x0047C7F0, 0x0062B2E0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uintptr_t*               vec_first  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t field_0x34 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x34
     // +0x37  uint8_t                  field_0x37  (evidence: 0x00412C20) // CONFLICT: multiple definitions at +0x37
@@ -1552,7 +1553,7 @@ struct Unknown_Fields {
     // +0x38  float                    sumX  (evidence: 0x0063DF00) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 tableBase  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  value_38  (evidence: 0x004C2410) // CONFLICT: multiple definitions at +0x38
-    // +0x38  uint32_t                 vec_end  (evidence: 0x0062B2E0) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 vec_end  (evidence: 0x0047C7F0, 0x0062B2E0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uintptr_t*               vec_last  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 vtableSecondary  (evidence: 0x00528040) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t field_0x38 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x38

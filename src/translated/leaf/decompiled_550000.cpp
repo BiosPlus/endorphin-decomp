@@ -7327,3 +7327,50 @@ void fn_00558920(void* self) {
     ext_0065C660(base);
 }
 } // namespace lift_00558920
+
+// [0x0055E9D0]
+namespace lift_0055E9D0 {
+// @name Unknown::copyFloat3ArrayToGrid_0055E9D0
+// @class Unknown
+// @summary Initializes a grid/array subobject on field_0x46C, copies arg2*arg3 float3 elements to double, and attaches it to arg1.
+// @field Unknown +0x46C void* field_0x46C
+
+
+    void* __thiscall ext_006D3720(void* self);
+    void __thiscall ext_006D7C40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+    void __thiscall ext_006D7C80(void* self, uint32_t a1, uint32_t a2);
+    void __thiscall ext_006D7CA0(void* self, uint8_t a, uint8_t b);
+    uint8_t* __thiscall ext_006DEEC0(void* self);
+    void* __thiscall ext_006D23F0(void* self, uint32_t index);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    void __thiscall ext_006C2F10(void* self, int32_t value);
+    extern void (*mem_00925134)(void);
+
+extern void __thiscall fn_0055E9D0(void* self, void* vec, void* target, int32_t rows, int32_t cols, int32_t mode) {
+    void* obj = ext_006D3720(lift_field<void*>(self, 0x46C));
+    ext_006D7C40(obj, static_cast<uint32_t>(cols), 3, static_cast<uint32_t>(rows), 3);
+    ext_006D7C80(obj, 4, 4);
+    ext_006D7CA0(obj, 1, (mode != 4) ? 1 : 0);
+
+    uint8_t* dst = ext_006DEEC0(obj);
+    int32_t count = rows * cols;
+    for (int32_t i = 0; i < count; ++i) {
+        for (int32_t j = 0; j < 3; ++j) {
+            uint8_t* begin = lift_field<uint8_t*>(vec, 0x4);
+            uint8_t* end = lift_field<uint8_t*>(vec, 0x8);
+            if (!begin || static_cast<uint32_t>(i) >= static_cast<uint32_t>((end - begin) / 12)) {
+                mem_00925134();
+                begin = lift_field<uint8_t*>(vec, 0x4);
+            }
+            const float* src = reinterpret_cast<const float*>(begin + i * 12);
+            double val = static_cast<double>(src[j]);
+            double* out = static_cast<double*>(ext_006D23F0(dst, static_cast<uint32_t>(j)));
+            *out = val;
+        }
+        dst += 0x20;
+    }
+
+    ext_006C2F50(target, obj);
+    ext_006C2F10(target, 1);
+}
+} // namespace lift_0055E9D0
