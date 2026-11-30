@@ -6401,3 +6401,21 @@ void* fn_004CD3C0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3,
     return self;
 }
 } // namespace lift_004CD3C0
+
+// [0x004C6E30]
+namespace lift_004C6E30 {
+// @name Unknown::submitAndCopyFloat_004C6E30
+// @class Unknown
+// @summary Resolves the active symbol resolver, forwards a sub-object range at +0x16c to ext_004C6B10, and copies a float from arg1+0x180 to this+0x14.
+// @field Unknown +0x14 float field_0x14
+
+
+extern void* __cdecl ext_00660A50();
+extern void __thiscall ext_004C6B10(void* self, void* range, void* target, uint32_t flags);
+
+void __thiscall fn_004C6E30(void* self, void* arg1) {
+    void* resolver = ext_00660A50();
+    ext_004C6B10(resolver, static_cast<uint8_t*>(arg1) + 0x16c, self, 0);
+    lift_field<float>(self, 0x14) = lift_field<float>(arg1, 0x180);
+}
+} // namespace lift_004C6E30
