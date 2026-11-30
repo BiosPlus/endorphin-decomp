@@ -3877,3 +3877,61 @@ void* __thiscall fn_00409320(void* self) {
     return self;
 }
 } // namespace lift_00409320
+
+// [0x00409120] sub_00409120 (172 bytes)
+namespace lift_00409120 {
+// Known callee 0x004090C0: sub_004090C0 (Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.)
+extern int ext_004090C0(void* self);
+
+// @name Unknown::updateIndexPairs_00409120
+// @class Unknown
+// @summary Computes a derived index value from the ints at +0x130/+0x134 and stores it, paired with 0x2A, into twelve int slots; the flag from ext_004090C0 selects which half of each pair gets the derived value and which of +0xEC/+0xF0 is zeroed.
+// @field Unknown +0x9c int32_t field_0x9c
+// @field Unknown +0xa0 int32_t field_0xa0
+// @field Unknown +0xa4 int32_t field_0xa4
+// @field Unknown +0xa8 int32_t field_0xa8
+// @field Unknown +0xac int32_t field_0xac
+// @field Unknown +0xb0 int32_t field_0xb0
+// @field Unknown +0xb4 int32_t field_0xb4
+// @field Unknown +0xb8 int32_t field_0xb8
+// @field Unknown +0xbc int32_t field_0xbc
+// @field Unknown +0xc0 int32_t field_0xc0
+// @field Unknown +0xc4 int32_t field_0xc4
+// @field Unknown +0xc8 int32_t field_0xc8
+// @field Unknown +0xec int32_t field_0xec
+// @field Unknown +0xf0 int32_t field_0xf0
+// @field Unknown +0x130 int32_t field_0x130
+// @field Unknown +0x134 int32_t field_0x134
+void fn_00409120(void* self) {
+    const bool flagged = ext_004090C0(self) != 0;
+
+    // Derived value: 0 if +0x130 is 0, else ((+0x134 - +0x130) >> 2), then (v << 5) + 2.
+    const int32_t t130 = lift_field<int32_t>(self, 0x130);
+    int32_t v = 0;
+    if (t130 != 0) {
+        const int32_t diff = static_cast<int32_t>(
+            static_cast<uint32_t>(lift_field<int32_t>(self, 0x134)) - static_cast<uint32_t>(t130));
+        v = diff >> 2;
+    }
+    v = static_cast<int32_t>(static_cast<uint32_t>(v) << 5) + 2;
+
+    int32_t first;
+    int32_t second;
+    if (!flagged) {
+        lift_field<int32_t>(self, 0xec) = 0;
+        first = v;
+        second = 0x2a;
+    } else {
+        lift_field<int32_t>(self, 0xf0) = 0;
+        first = 0x2a;
+        second = v;
+    }
+
+    // Six (first, second) pairs of int slots.
+    constexpr ptrdiff_t kPairOffsets[] = {0xc4, 0xac, 0xb4, 0x9c, 0xbc, 0xa4};
+    for (ptrdiff_t off : kPairOffsets) {
+        lift_field<int32_t>(self, off) = first;
+        lift_field<int32_t>(self, off + 4) = second;
+    }
+}
+} // namespace lift_00409120
