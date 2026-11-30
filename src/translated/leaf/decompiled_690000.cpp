@@ -3094,3 +3094,35 @@ void fn_00695240(void* self) {
     lift_field<uint32_t>(self, 0x9C0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
 }
 } // namespace lift_00695240
+
+// [0x00695390] sub_00695390 (92 bytes)
+namespace lift_00695390 {
+// Known callee 0x00695240: Unknown::twistMersenneState_00695240 (MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.)
+extern void ext_00695240(void* self);
+
+// @name Unknown::seedMersenneState_00695390
+// @class Unknown
+// @summary Seeds the 624-word MT19937 state from a 32-bit seed, optionally sets a flag byte, clears a double and counter, then regenerates via twist.
+// @field Unknown +0x000 uint32_t state[624]
+// @field Unknown +0x9C8 double accumulator
+// @field Unknown +0x9D0 uint32_t counter
+// @field Unknown +0x9D4 uint8_t flag
+void fn_00695390(void* self, uint32_t seed, uint8_t flag) {
+    if (flag != 0) {
+        lift_field<uint8_t>(self, 0x9D4) = 1;
+    }
+    lift_field<double>(self, 0x9C8) = 0.0;
+    lift_field<uint32_t>(self, 0x9D0) = 0;
+
+    uint32_t* state = static_cast<uint32_t*>(self);
+    state[0] = seed;
+
+    // Knuth-style initialization: state[i] = 1812433253 * (state[i-1] ^ (state[i-1] >> 30)) + i
+    for (uint32_t i = 1; i < 624; ++i) {
+        const uint32_t prev = state[i - 1];
+        state[i] = (prev ^ (prev >> 30)) * 0x6C078965u + i;
+    }
+
+    ext_00695240(self);
+}
+} // namespace lift_00695390
