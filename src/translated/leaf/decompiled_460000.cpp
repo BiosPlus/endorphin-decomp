@@ -4534,3 +4534,31 @@ void fn_00469F80(void* self) {
     lift_field<uint8_t>(self, 0x10) = 0;
 }
 } // namespace lift_00469F80
+
+// [0x00469FD0] sub_00469FD0 (43 bytes)
+namespace lift_00469FD0 {
+// Known callee 0x00469130: Global_CheckThenTailCall_00469130 (If ext_004690C0 returns true, loads global object's +0x270 subobject and tail-calls ext_004FFFE0 with its +0x140 value; otherwise returns.)
+extern void ext_00469130();
+// Known callee 0x00469530: Unknown::dispatchToChildAtIndex (Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.)
+extern void ext_00469530(void* self, unsigned int index, int arg);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x00469F80: Unknown::resetSlotsAndClearFlag (Selects index 0 on the object at +0x18 (if set), releases the objects at +0x2c (vtable slot 1), +0x14 and +0x1c (vtable slot 0) with arg 1, nulls those slots and clears the byte flag at +0x10.)
+extern void ext_00469F80(void* self);
+
+// @name Unknown::initAndResetChildren
+// @class Unknown
+// @summary Sets flag +0x11, dispatches index 3 to a child, runs the global check, releases the object at +0x14 if non-null, then tail-calls the slot reset routine.
+// @field Unknown +0x11 uint8_t field_0x11
+// @field Unknown +0x14 void* field_0x14
+void fn_00469FD0(void* self) {
+    lift_field<uint8_t>(self, 0x11) = 1;
+    ext_00469530(self, 3u, 0);
+    ext_00469130();
+    void* child = lift_field<void*>(self, 0x14);
+    if (child != nullptr) {
+        ext_00472350(child);
+    }
+    ext_00469F80(self);
+}
+} // namespace lift_00469FD0
