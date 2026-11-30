@@ -3319,3 +3319,45 @@ void __cdecl sub_0085D510(uint8_t* dst, uint8_t val, uint32_t count) {
     }
 }
 } // namespace lift_0085D510
+
+// [0x0085F310]
+namespace lift_0085F310 {
+// @name setUpperTokenAndBuildRing
+// @summary Clears a 100-byte buffer, copies up to 7 bytes from src, uppercases them, and builds a printable ring buffer.
+
+
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+uint8_t ext_0085E690(uint8_t ch);
+void ext_0085E720(const uint8_t* src, int32_t len, const char* pad);
+
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00ABA9D8[0x64];
+extern uint32_t mem_00ABAA3C;
+extern const char mem_00AC0560[];
+
+uint32_t fn_0085F310(const uint8_t* src, uint32_t len) {
+    mem_00AB98EC = 0;
+    ext_0085D510(mem_00ABA9D8, 0, 0x64);
+    mem_00ABAA3C = 0;
+
+    if (len == 0) {
+        return 0;
+    }
+
+    if (len > 7u) {
+        mem_00AB98EC = 0x96;
+        return 1;
+    }
+
+    mem_00ABAA3C = 1;
+    ext_0085D530(mem_00ABA9D8, src, len);
+
+    for (int32_t i = 0; i < static_cast<int32_t>(len); ++i) {
+        mem_00ABA9D8[i] = ext_0085E690(mem_00ABA9D8[i]);
+    }
+
+    ext_0085E720(mem_00ABA9D8, 0x30, mem_00AC0560);
+    return 0;
+}
+} // namespace lift_0085F310
