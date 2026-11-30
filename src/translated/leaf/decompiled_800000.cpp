@@ -3056,3 +3056,80 @@ uint32_t fn_0080DB30(uint32_t a1, uint32_t a2, uint32_t* outRoot, uint32_t* outC
     return 0;
 }
 } // namespace lift_0080DB30
+
+// [0x0080D6E0] sub_0080D6E0 (315 bytes)
+namespace lift_0080D6E0 {
+// Known callee 0x0085B2C0: sub_0085B2C0 (32B) - returns a context handle (0 on failure)
+extern void* ext_0085B2C0(void* a1, void* a2);
+// Known callee 0x00859BB0: StreamTree::readNodeIntoSlot_wrapper_00859BB0 (Forwards (ctx, slot) to readNodeIntoSlot with limit 0 and returns its stream-offset delta.)
+extern uint32_t ext_00859BB0(void* ctx, void** slot);
+// Known callee 0x00859A90: releaseRefCountedBuffer (Decrements a reference-counted buffer's refcount and frees it (and optionally its linked buffer) when zero.)
+extern void ext_00859A90(void* node);
+// Known callee 0x0085BE80: sub_0085BE80 (32B) - returns a handle (0 on failure)
+extern void* ext_0085BE80();
+// Known callee 0x0085BEA0: sub_0085BEA0 (32B) - releases a handle from ext_0085BE80
+extern void ext_0085BEA0(void* handle);
+// Known callee 0x0085BFB0: sub_0085BFB0 (48B) - returns a state object (0 on failure)
+extern void* ext_0085BFB0();
+// Known callee 0x00859AF0: destroyTreeNode (Recursively destroys a node's right/child (+0x20 if flag 0x20000000 set) and left/next (+0x1c) pointers, then frees the node.)
+extern void ext_00859AF0(void* node);
+// Known callee 0x0085BFF0: walkRecordChain_0085BFF0 (Walks a chain of 100-byte records from state->index, calling visit(code, state) on non-matching records and recursing into a saved copy of the state for type-0x0a records; returns a status code.)
+extern int ext_0085BFF0(void* state, int (*visit)(int, void*));
+// Visit callback address 0x0080D270 (pushed as an immediate, not called; not lifted yet)
+extern int fn_0080D270(int code, void* state);
+// Known callee 0x0085BFE0: GlobalFreeForwarder_0085BFE0 (Forwards its single stack argument (an HGLOBAL) to ext_00859730 (GlobalFree wrapper) and returns the result.)
+extern uint32_t ext_0085BFE0(void* hMem);
+
+// @name openAndWalkNodeChain_0080D6E0
+// @summary Sets up a context and state, reads an initial node, walks its record chain with ext_0080D270, then releases everything; returns a status code (0xDD if *out already set, 0xC/0x20 on failure).
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+uint32_t fn_0080D6E0(void* a1, void* a2, uint32_t a3, uint32_t* out) {
+    if (*out != 0) {
+        return 0xDD;
+    }
+
+    void* ctx = ext_0085B2C0(a1, a2);
+    if (ctx == nullptr) {
+        return 0xC;
+    }
+
+    void* node = nullptr;
+    uint32_t r = ext_00859BB0(ctx, &node);
+    ext_00859A90(ctx);
+    if (r == 0) {
+        return 0x20;
+    }
+
+    void* handle = ext_0085BE80();
+    if (handle == nullptr) {
+        return 0xC;
+    }
+
+    if (node == nullptr) {
+        ext_0085BEA0(handle);
+        return 0xC;
+    }
+
+    void* state = ext_0085BFB0();
+    if (state == nullptr) {
+        ext_0085BEA0(handle);
+        ext_00859AF0(node);
+        return 0xC;
+    }
+
+    lift_field<uint32_t>(state, 0x04) = a3;
+    lift_field<void*>(state, 0x14) = &node;
+
+    int status = ext_0085BFF0(state, fn_0080D270);
+    if (status == 0) {
+        *out = lift_field<uint32_t>(state, 0x10);
+    }
+
+    ext_0085BFE0(state);
+    ext_0085BEA0(handle);
+    ext_00859AF0(node);
+    return static_cast<uint32_t>(status);
+}
+} // namespace lift_0080D6E0
