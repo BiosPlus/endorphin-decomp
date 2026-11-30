@@ -7003,3 +7003,87 @@ bool __thiscall fn_007097C0(void* self) {
     return true;
 }
 } // namespace lift_007097C0
+
+// [0x00706FE0]
+namespace lift_00706FE0 {
+// @name Unknown::PropagateFlagToLinkedEntries
+// @class Unknown
+// @summary Sets flag +0x64 and propagates arg1 via vfunc +0xA0 to matching linked entries.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x64 uint8_t field_0x64
+
+
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B5EB78;
+
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern uint8_t __thiscall ext_006BDAF0(void* self);
+
+void __thiscall fn_00706FE0(void* self, uint32_t arg1) {
+    lift_field<uint8_t>(self, 0x64) = 1;
+
+    using VFunc84 = uint32_t(__thiscall*)(void*);
+    uint32_t id = reinterpret_cast<VFunc84>((*reinterpret_cast<void***>(self))[0x84 / 4])(self);
+
+    if (static_cast<uint8_t>(arg1) == 0 || id == static_cast<uint32_t>(-1)) {
+        return;
+    }
+
+    int32_t idx = 0;
+    uint32_t offset = 0;
+
+    while (true) {
+        int32_t limit = 0;
+        if (id != mem_00B5E400) {
+            uint32_t val = ext_006FC6E0(id);
+            void* obj = ext_006FA5A0(self, val);
+            limit = lift_field<int32_t>(obj, 0x14);
+        } else {
+            limit = lift_field<int32_t>(self, 0x14);
+        }
+
+        if (idx >= limit) {
+            break;
+        }
+
+        void* target = nullptr;
+        bool valid = false;
+
+        if (id != mem_00B5E400) {
+            uint32_t val = ext_006FC6E0(id);
+            void* obj = ext_006FA5A0(self, val);
+            uint8_t* entry = lift_field<uint8_t*>(obj, 0x10) + offset;
+            if (ext_006BDAF0(entry) != 0) {
+                target = lift_field<void*>(entry, 0x04);
+                valid = true;
+            }
+        } else {
+            uint8_t* entry = lift_field<uint8_t*>(self, 0x10) + offset;
+            target = lift_field<void*>(entry, 0x04);
+            if (target != nullptr && lift_field<uint32_t>(target, 0x00) == lift_field<uint32_t>(entry, 0x00)) {
+                valid = true;
+            }
+        }
+
+        if (valid) {
+            void* esi = lift_field<void*>(target, 0x04);
+            if (esi != nullptr) {
+                using VFunc14 = uint8_t(__thiscall*)(void*, uint32_t);
+                if (reinterpret_cast<VFunc14>((*reinterpret_cast<void***>(esi))[0x14 / 4])(esi, mem_00B5EB78) != 0) {
+                    void* esi2 = lift_field<void*>(esi, 0x04);
+                    if (esi2 != nullptr) {
+                        void* ecx2 = lift_field<void*>(esi2, 0x04);
+                        using VFuncA0 = void(__thiscall*)(void*, uint32_t);
+                        reinterpret_cast<VFuncA0>((*reinterpret_cast<void***>(ecx2))[0xA0 / 4])(ecx2, arg1);
+                    }
+                }
+            }
+        }
+
+        idx++;
+        offset += 0x0C;
+    }
+}
+} // namespace lift_00706FE0
