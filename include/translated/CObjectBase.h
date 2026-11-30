@@ -9,9 +9,15 @@
 namespace lifted_layout {
 struct CObjectBase_Fields {
     // +0x74  void*                    field_0x74  (evidence: 0x006B7D90, 0x006BA780)
-    // +0x88  void*                    field_0x88  (evidence: 0x006B7D90, 0x006BA780)
+    // +0x80  int32_t                  counter80  (evidence: 0x006B8090)
+    // +0x84  int32_t                  counter84  (evidence: 0x006B8090)
+    // +0x88  void*                    field_0x88  (evidence: 0x006B7D90, 0x006BA780) // CONFLICT: multiple definitions at +0x88
+    // +0x88  void*                    subobject88  (evidence: 0x006B8090) // CONFLICT: multiple definitions at +0x88
+    // +0xA8  void*                    hwnd  (evidence: 0x006B8090)
     // +0x1A4 uint32_t field_0x1A4 (non-zero check; tested as dword, used as a pointer by the callee)  (evidence: 0x006B8170) // CONFLICT: multiple definitions at +0x1A4
     // +0x1A4 void*                    field_0x1A4  (evidence: 0x006B7D90, 0x006BA780) // CONFLICT: multiple definitions at +0x1A4
-    // +0x1A8 uint8_t field_0x1A8 (enable flag)  (evidence: 0x006B8170)
+    // +0x1A4 void*                    subobjectVtbl  (evidence: 0x006B8090) // CONFLICT: multiple definitions at +0x1A4
+    // +0x1A8 BYTE                     doneFlag  (evidence: 0x006B8090) // CONFLICT: multiple definitions at +0x1A8
+    // +0x1A8 uint8_t field_0x1A8 (enable flag)  (evidence: 0x006B8170) // CONFLICT: multiple definitions at +0x1A8
 };
 } // namespace lifted_layout

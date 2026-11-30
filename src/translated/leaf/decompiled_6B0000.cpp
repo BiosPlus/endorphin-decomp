@@ -5633,3 +5633,65 @@ int32_t fn_006B75F0(void* self) {
     return 0;
 }
 } // namespace lift_006B75F0
+
+// [0x006B8090] sub_006B8090 (211 bytes)
+namespace lift_006B8090 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8();
+// Known callee 0x006B7D90: CObjectBase::UpdateSubobjects (Calls the thunk on the embedded subobject at +0x88 (passing +0x74 as the argument), then invokes vtable slot 0 of the object at +0x1A4 if it is set.)
+extern void ext_006B7D90(void* self);
+// Known callee 0x008727EA: thunk_MFC80_ord_3762 (IAT jump thunk forwarding to MFC80!ord_3762.)
+extern DWORD ext_008727EA(void* self);
+// USER32!SendMessageA IAT slot.
+extern void* mem_00925694;
+
+using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+
+// @name CObjectBase::RefreshSubobjectCounters
+// @class CObjectBase
+// @summary Calls ext_006A5EA8, then if arg is not the embedded subobject at +0x88 it runs UpdateSubobjects when +0x1A4 is set; otherwise it refreshes the counters at +0x80/+0x84 via SendMessageA and sets the done flag at +0x1A8.
+// @field CObjectBase +0x80 int32_t counter80
+// @field CObjectBase +0x84 int32_t counter84
+// @field CObjectBase +0x88 void* subobject88
+// @field CObjectBase +0xA8 void* hwnd
+// @field CObjectBase +0x1A4 void* subobjectVtbl
+// @field CObjectBase +0x1A8 BYTE doneFlag
+void fn_006B8090(void* self, void* arg) {
+    ext_006A5EA8();
+
+    void* subobj = static_cast<uint8_t*>(self) + 0x88;
+
+    if (arg != subobj) {
+        if (lift_field<void*>(self, 0x1A4) != nullptr) {
+            ext_006B7D90(self);
+        }
+        return;
+    }
+
+    if (lift_field<BYTE>(self, 0x1A8) != 0) {
+        lift_field<BYTE>(self, 0x1A8) = 1;
+        return;
+    }
+
+    auto send = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+
+    LRESULT r = send(lift_field<HWND>(self, 0xA8), 0xC9, 0,
+                     static_cast<LPARAM>(lift_field<int32_t>(self, 0x84)) + 1);
+    if (r > 0) {
+        lift_field<int32_t>(self, 0x84) = static_cast<int32_t>(ext_008727EA(subobj));
+    }
+
+    r = send(lift_field<HWND>(self, 0xA8), 0xC9, 0,
+             static_cast<LPARAM>(lift_field<int32_t>(self, 0x80)) + 1);
+    if (r > 0) {
+        lift_field<int32_t>(self, 0x80) = static_cast<int32_t>(ext_008727EA(subobj));
+    }
+
+    send(lift_field<HWND>(self, 0xA8), 0xB1,
+         static_cast<WPARAM>(lift_field<int32_t>(self, 0x80)),
+         static_cast<LPARAM>(lift_field<int32_t>(self, 0x84)));
+    send(lift_field<HWND>(self, 0xA8), 0xB7, 0, 0);
+
+    lift_field<BYTE>(self, 0x1A8) = 1;
+}
+} // namespace lift_006B8090
