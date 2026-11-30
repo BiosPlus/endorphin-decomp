@@ -10,17 +10,18 @@
 // Recovered field layout for SkeletalJoint:
 namespace lifted_layout {
 struct SkeletalJoint_Fields {
-    // +0x64  uint32_t                 field_0x64  (evidence: 0x0064E380, 0x0064E3F0, 0x00650040, 0x006501E0) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x0064E380, 0x0064E3F0, 0x00650040, 0x006501E0, 0x00650320) // CONFLICT: multiple definitions at +0x64
     // +0x64  void*                    field_0x64  (evidence: 0x0064E430, 0x0064FAA0, 0x00650710, 0x00650980, 0x00650AF0) // CONFLICT: multiple definitions at +0x64
-    // +0x68  uint32_t                 field_0x68  (evidence: 0x0064FAA0)
-    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0064FAA0)
-    // +0x70  float                    field_0x70  (evidence: 0x0064E560)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x0064FAA0, 0x00650320)
+    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0064FAA0, 0x00650320)
+    // +0x70  float                    field_0x70  (evidence: 0x0064E560) // CONFLICT: multiple definitions at +0x70
+    // +0x70  uint32_t                 field_0x70  (evidence: 0x00650320) // CONFLICT: multiple definitions at +0x70
     // +0x74  float                    field_0x74  (evidence: 0x0064E560)
     // +0x78  float                    field_0x78  (evidence: 0x0064E560)
-    // +0x7C  float                    field_0x7c  (evidence: 0x0064E560, 0x00650AF0)
-    // +0x80  float                    field_0x80  (evidence: 0x0064E560, 0x00650AF0)
-    // +0x84  float                    field_0x84  (evidence: 0x0064E560, 0x00650AF0)
-    // +0x88  void*                    field_0x88  (evidence: 0x00650710)
+    // +0x7C  float                    field_0x7c  (evidence: 0x0064E560, 0x00650320, 0x00650AF0)
+    // +0x80  float                    field_0x80  (evidence: 0x0064E560, 0x00650320, 0x00650AF0)
+    // +0x84  float                    field_0x84  (evidence: 0x0064E560, 0x00650320, 0x00650AF0)
+    // +0x88  void*                    field_0x88  (evidence: 0x00650320, 0x00650710)
     // +0x98  float                    field_0x98  (evidence: 0x0064FAA0)
     // +0x9C  float                    field_0x9c  (evidence: 0x0064FAA0)
     // +0xA0  float                    field_0xa0  (evidence: 0x0064FAA0)

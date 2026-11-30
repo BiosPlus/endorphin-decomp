@@ -506,3 +506,131 @@ bool __fastcall fn_00656D90(void* self) {
     return ok;
 }
 } // namespace lift_00656D90
+
+// [0x00650320]
+namespace lift_00650320 {
+// @name SkeletalJoint::vfunc_52
+// @class SkeletalJoint
+// @summary Updates skeletal joint state, basis vectors, anchors, orientation, and resets buffered fields
+// @field SkeletalJoint +0x64 uint32_t field_0x64
+// @field SkeletalJoint +0x68 uint32_t field_0x68
+// @field SkeletalJoint +0x6c uint32_t field_0x6c
+// @field SkeletalJoint +0x70 uint32_t field_0x70
+// @field SkeletalJoint +0x7c float field_0x7c
+// @field SkeletalJoint +0x80 float field_0x80
+// @field SkeletalJoint +0x84 float field_0x84
+// @field SkeletalJoint +0x88 void* field_0x88
+
+
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_007C5A20(void* self, uint32_t value);
+extern void ext_007C5C30(void* self, uint32_t val1, uint32_t val2);
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
+extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2);
+extern void ext_007C9490(uint8_t* self, int32_t flag, float x, float y, float z);
+extern void __thiscall ext_0067DAD0(void* self, void* out_buf);
+extern void __thiscall ext_00694880(void* self, void* out_ptr);
+extern void __thiscall ext_00645A00(void* self);
+
+static uint32_t read_nested_u32(uint8_t* ptr) {
+    if (!ptr) return 0;
+    uint8_t* p1 = *reinterpret_cast<uint8_t**>(ptr + 0x158);
+    uint8_t* p2 = *reinterpret_cast<uint8_t**>(p1 + 0xAC);
+    uint32_t* p3 = *reinterpret_cast<uint32_t**>(p2 + 0xA4);
+    return *p3;
+}
+
+void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* a0 = static_cast<uint8_t*>(arg0);
+
+    *reinterpret_cast<uint32_t*>(s + 0x6C) = 1;
+
+    uint32_t valA = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x228));
+    *reinterpret_cast<uint32_t*>(s + 0x68) = valA;
+
+    uint32_t valB = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x22C));
+
+    uint32_t f64 = *reinterpret_cast<uint32_t*>(s + 0x64);
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f64))), valB, valA);
+
+    typedef uint32_t (__thiscall *VFunc0xF8)(void*);
+    uintptr_t* vtable_a0 = *reinterpret_cast<uintptr_t**>(a0);
+    VFunc0xF8 vf_f8 = reinterpret_cast<VFunc0xF8>(vtable_a0[0xF8 / 4]);
+    uint32_t res_f8 = vf_f8(a0);
+
+    ext_007C5A20(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x64))), res_f8);
+    ext_007C5C30(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x64))), 0, 0);
+
+    typedef void* (__thiscall *VFuncArg1)(void*, uint32_t);
+    uint8_t* obj180 = *reinterpret_cast<uint8_t**>(a0 + 0x180);
+    void* sub180 = obj180 + 0x4;
+    uintptr_t* vtable_180 = *reinterpret_cast<uintptr_t**>(sub180);
+    *reinterpret_cast<void**>(s + 0x88) = reinterpret_cast<VFuncArg1>(vtable_180[0x8 / 4])(sub180, arg1);
+
+    uintptr_t mat1 = reinterpret_cast<uintptr_t>(reinterpret_cast<VFuncArg1>(vtable_180[0x14 / 4])(sub180, arg1));
+
+    uint8_t* obj17c = *reinterpret_cast<uint8_t**>(a0 + 0x17C);
+    void* sub17c = obj17c + 0x4;
+    uintptr_t* vtable_17c = *reinterpret_cast<uintptr_t**>(sub17c);
+    uintptr_t mat2 = reinterpret_cast<uintptr_t>(reinterpret_cast<VFuncArg1>(vtable_17c[0x14 / 4])(sub17c, arg1));
+
+    uint32_t handle = ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64));
+
+    float r1_a[4], r1_b[4], r1_c[4];
+    float r0_a[4], r0_b[4], r0_c[4];
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r1_a), 1);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r1_b), 1);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r1_c), 1);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_a), 0);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_b), 0);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_c), 0);
+    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), 0,
+                 r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2]);
+
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r1_a), 1);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r1_b), 1);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r1_c), 1);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_a), 0);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_b), 0);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_c), 0);
+    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), 1,
+                 r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2]);
+
+    float r3_a[4], r3_b[4], r3_c[4];
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r3_a), 3);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r3_b), 3);
+    ext_00552130(mat1, reinterpret_cast<uintptr_t>(r3_c), 3);
+    uint32_t h2 = ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64));
+    ext_007C9490(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(h2)), 0, r3_c[0], r3_b[1], r3_a[2]);
+
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r3_a), 3);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r3_b), 3);
+    ext_00552130(mat2, reinterpret_cast<uintptr_t>(r3_c), 3);
+    uint32_t h3 = ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64));
+    ext_007C9490(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(h3)), 1, r3_c[0], r3_b[1], r3_a[2]);
+
+    uint8_t* obj184 = *reinterpret_cast<uint8_t**>(a0 + 0x184);
+    void* sub184 = obj184 + 0x4;
+    uintptr_t* vtable_184 = *reinterpret_cast<uintptr_t**>(sub184);
+    void* res184 = reinterpret_cast<VFuncArg1>(vtable_184[0x8 / 4])(sub184, arg1);
+
+    float buf[12] = {};
+    buf[1] = 1.0f;
+    buf[5] = 1.0f;
+    buf[9] = 1.0f;
+    ext_0067DAD0(res184, buf);
+    ext_00694880(buf, s + 0x70);
+
+    *reinterpret_cast<float*>(s + 0x7C) = *reinterpret_cast<float*>(obj184 + 0x154);
+    *reinterpret_cast<float*>(s + 0x80) = *reinterpret_cast<float*>(obj184 + 0x158);
+    *reinterpret_cast<float*>(s + 0x84) = *reinterpret_cast<float*>(obj184 + 0x15C);
+
+    ext_00645A00(s);
+
+    typedef void (__thiscall *VFunc0xCC)(void*, void*);
+    uintptr_t* vtable_s = *reinterpret_cast<uintptr_t**>(s);
+    reinterpret_cast<VFunc0xCC>(vtable_s[0xCC / 4])(s, a0);
+}
+} // namespace lift_00650320
