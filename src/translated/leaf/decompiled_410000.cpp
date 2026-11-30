@@ -8274,3 +8274,85 @@ extern void __thiscall fn_00417750(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_00417750
+
+// [0x00411280]
+namespace lift_00411280 {
+// @name VectorU64::_Insert_n
+// @class VectorU64
+// @summary Inserts count copies of a 64-bit value into a std::vector<uint64_t> at the given iterator position.
+// @field VectorU64 +0x04 uint64_t* _Myfirst
+// @field VectorU64 +0x08 uint64_t* _Mylast
+// @field VectorU64 +0x0C uint64_t* _Myend
+
+extern void ext_00405FB0(void* self);
+extern void* ext_00519D50(uint32_t count);
+extern uint64_t* ext_004148F0(const uint64_t* first, const uint64_t* last, uint64_t* out, void* self, uint32_t count, uint32_t unused);
+extern uint64_t* __thiscall ext_0069B640(void* self, uint64_t* dst, uint32_t count, const uint64_t* val);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern uint64_t* __thiscall ext_00599C10(void* self, const uint64_t* first, const uint64_t* last, uint64_t* out);
+extern void ext_005AD1C0(uint64_t* first, uint64_t* last, const uint64_t* val);
+extern uint64_t* ext_004788D0(uint64_t* first, uint64_t* last, uint64_t* d_last);
+
+void __thiscall fn_00411280(void* self, void* /*iter_cont*/, uint64_t* where_ptr, uint32_t count, const uint64_t* val_ptr) {
+    uint64_t val = *val_ptr;
+    uint64_t* first = lift_field<uint64_t*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x0C) - first);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+    if (0x1FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x1FFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        uint64_t* new_buf = static_cast<uint64_t*>(ext_00519D50(new_cap));
+        try {
+            uint64_t* cur_first = lift_field<uint64_t*>(self, 0x04);
+            uint64_t* ptr = ext_004148F0(cur_first, where_ptr, new_buf, self, count, 0u);
+            ptr = ext_0069B640(self, ptr, count, &val);
+            ext_004148F0(where_ptr, lift_field<uint64_t*>(self, 0x08), ptr, self, count, 0u);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2();
+        }
+
+        uint64_t* old_first = lift_field<uint64_t*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - old_first);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<uint64_t*>(self, 0x0C) = new_buf + new_cap;
+        lift_field<uint64_t*>(self, 0x08) = new_buf + new_size;
+        lift_field<uint64_t*>(self, 0x04) = new_buf;
+    } else {
+        uint64_t* old_last = lift_field<uint64_t*>(self, 0x08);
+        uint32_t tail_count = static_cast<uint32_t>(old_last - where_ptr);
+        if (tail_count < count) {
+            ext_00599C10(self, where_ptr, old_last, where_ptr + count);
+            uint64_t* cur_last = lift_field<uint64_t*>(self, 0x08);
+            ext_0069B640(self, cur_last, count - static_cast<uint32_t>(cur_last - where_ptr), &val);
+            lift_field<uint64_t*>(self, 0x08) += count;
+            ext_005AD1C0(where_ptr, lift_field<uint64_t*>(self, 0x08) - count, &val);
+        } else {
+            uint64_t* new_last = ext_00599C10(self, old_last - count, old_last, old_last);
+            lift_field<uint64_t*>(self, 0x08) = new_last;
+            ext_004788D0(where_ptr, old_last - count, old_last);
+            ext_005AD1C0(where_ptr, where_ptr + count, &val);
+        }
+    }
+}
+} // namespace lift_00411280
