@@ -5227,3 +5227,41 @@ bool __thiscall fn_0057FF70(void* self, const void* name, const void* src, uint8
     return false;
 }
 } // namespace lift_0057FF70
+
+// [0x0057A280] sub_0057A280 (153 bytes)
+namespace lift_0057A280 {
+extern void* ext_00557820(void* self, const void* other);
+extern void ext_00559680(void* self);
+extern void ext_006A6DD2(void);
+
+// @name Unknown::constructRecordVectorArray
+// @class Unknown
+// @summary Initializes count 0x14-byte elements starting at self: each non-null element gets src[0] stored at +0x00 and its +0x04 record vector copy-constructed from src+4; on exception the already-built elements are destroyed and the exception is rethrown.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+void fn_0057A280(void* self, uint32_t count, const void* src, void* ctx) {
+    constexpr uintptr_t kElementStride = 0x14;
+
+    auto* const base = static_cast<uint8_t*>(self);
+    uint8_t* cur = base;
+
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                const auto* const s = static_cast<const uint8_t*>(src);
+                *reinterpret_cast<uint32_t*>(cur) = *reinterpret_cast<const uint32_t*>(s);
+                ext_00557820(cur + 4, s + 4);
+            }
+            --count;
+            cur += kElementStride;
+        }
+    } catch (...) {
+        for (uint8_t* p = base; p != cur; p += kElementStride) {
+            ext_00559680(p);
+        }
+        throw;
+    }
+    (void)ctx;
+    (void)&ext_006A6DD2;
+}
+} // namespace lift_0057A280
