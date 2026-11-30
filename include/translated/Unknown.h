@@ -484,7 +484,7 @@ struct Unknown_Fields {
     // +0x8   char* field_0x08 (owned string pointer, replaced on each call)  (evidence: 0x007110C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (payload passed to recursive call)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 capacity  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x006B9A00) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    child  (evidence: 0x0041C710, 0x00441020, 0x0044B660, 0x0044B680, 0x0044B760, 0x0048A8F0, 0x0053A5E0, 0x005A2BD0, 0x00682DE0, 0x00687230) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    child  (evidence: 0x0041C710, 0x00441020, 0x0044B660, 0x0044B680, 0x0044B760, 0x0048A8F0, 0x0053A5E0, 0x005A2BD0, 0x00682DE0, 0x00687230, 0x006FADF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child08  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  childCountA  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child_b  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x8
@@ -1325,7 +1325,7 @@ struct Unknown_Fields {
     // +0x34  void*                    field_0x34  (evidence: 0x00435FF0, 0x00441C10, 0x00469180, 0x004691A0, 0x0046A320, 0x0046BE90, 0x00473390, 0x004734D0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void**                   field_0x34  (evidence: 0x00477FA0) // CONFLICT: multiple definitions at +0x34
     // +0x34  float                    field_0x34_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x34
-    // +0x34  uint8_t                  flags  (evidence: 0x00712740) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint8_t                  flags  (evidence: 0x006FADF0, 0x00712740) // CONFLICT: multiple definitions at +0x34
     // +0x34  BYTE field_0x34 (bit 0x2 gates the forward)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 glListId  (evidence: 0x0053A810) // CONFLICT: multiple definitions at +0x34
     // +0x34  PtrVectorHolder          holder_34  (evidence: 0x004B0060) // CONFLICT: multiple definitions at +0x34
@@ -1379,6 +1379,7 @@ struct Unknown_Fields {
     // +0x3C  uint32_t field_0x3C (embedded subobject; vtable pointer written to 0x953a14)  (evidence: 0x0052F690) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float                    a_col3_row3  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  void*                    cachedProc  (evidence: 0x0041FD70, 0x00444360, 0x006A7FF0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    delegate  (evidence: 0x006FADF0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  DynamicArray             elements  (evidence: 0x006BA780, 0x006BC6F0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint32_t                 embeddedBufferPtr  (evidence: 0x006D7880) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  DWORD                    field_0x3C  (evidence: 0x00518030, 0x0051C5A0) // CONFLICT: multiple definitions at +0x3C

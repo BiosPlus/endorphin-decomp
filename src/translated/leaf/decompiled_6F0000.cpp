@@ -4246,3 +4246,50 @@ extern void __fastcall fn_006F9830(void* self) {
     ext_006DC2C0(self);
 }
 } // namespace lift_006F9830
+
+// [0x006FADF0] sub_006FADF0 (176 bytes)
+namespace lift_006FADF0 {
+// Known callee 0x006FAEA0: ForwardToChildThenDispatchVirtual40 (Returns 0 for null p; otherwise calls the same routine on p->child (result discarded), then returns the result of virtual slot 0x40 on p->obj with args a2..a8.)
+extern uint32_t ext_006FAEA0(void* p, uint32_t a2, uint32_t a3, uint32_t a4,
+                                 uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+
+// Virtual slot at vtable+0x40: thiscall, 7 stack args, callee cleans up.
+typedef uint32_t(__thiscall* VirtualSlot40)(void* self, uint32_t a2, uint32_t a3,
+                                            uint32_t a4, uint32_t a5, uint32_t a6,
+                                            uint32_t a7, uint32_t a8);
+
+// @name DispatchVirtual40OrDelegate
+// @class Unknown
+// @summary If +0x08 is set and +0x34 bit 0x10 is clear, dispatch virtual slot 0x40 on +0x08 with a2 passed by pointer; otherwise forward to +0x3c (calls ext_006FAEA0 on its child, then virtual slot 0x40 on its obj) and return 1.
+// @field Unknown +0x08 void* child
+// @field Unknown +0x34 uint8_t flags
+// @field Unknown +0x3c void* delegate
+uint32_t fn_006FADF0(void* self, uint32_t a2, uint32_t a3, uint32_t a4,
+                     uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8) {
+    void* child = lift_field<void*>(self, 0x08);
+    if (child != nullptr && (lift_field<uint8_t>(self, 0x34) & 0x10) == 0) {
+        // a2 is passed to the slot by address (pointer to a local copy).
+        uint32_t a2_local = a2;
+        void* vtbl = lift_field<void*>(child, 0x00);
+        uintptr_t target = lift_field<uint32_t>(vtbl, 0x40);
+        auto slot = reinterpret_cast<VirtualSlot40>(target);
+        return slot(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&a2_local)),
+                    a3, a4, a5, a6, a7, a8);
+    }
+
+    void* delegate = lift_field<void*>(self, 0x3c);
+    if (delegate == nullptr) {
+        return 1;
+    }
+
+    void* p = lift_field<void*>(delegate, 0x04);
+    (void)ext_006FAEA0(p, a2, a3, a4, a5, a6, a7, a8);
+
+    void* obj = lift_field<void*>(delegate, 0x00);
+    void* vtbl = lift_field<void*>(obj, 0x00);
+    uintptr_t target = lift_field<uint32_t>(vtbl, 0x40);
+    auto slot = reinterpret_cast<VirtualSlot40>(target);
+    (void)slot(obj, a2, a3, a4, a5, a6, a7, a8);
+    return 1;
+}
+} // namespace lift_006FADF0
