@@ -5125,3 +5125,46 @@ void fn_005870B0(void* self, uint32_t a1) {
     ext_00586D00(self);
 }
 } // namespace lift_005870B0
+
+// [0x00587020]
+namespace lift_00587020 {
+extern void ext_005850C0(void* self, uint32_t arg);
+extern void ext_00586D00(void* self);
+extern int32_t mem_00B40640;
+
+// @name TransformOwner::updateMatrixAndSync
+// @class TransformOwner
+// @summary Applies ext_005850C0 to the transform matrix via vtable slots 4 and 0, marks subtree flag, and copies 64-byte matrix if slot 7 returns true.
+// @field TransformOwner +0x04 void** TransformInterface_vptr
+void fn_00587020(void* self, uint32_t arg) {
+    using VFnSlot4 = void (*)(void* self, void* out, int32_t zero, int32_t g);
+    using VFnSlot0 = void (*)(void* self, int32_t zero, void* out, int32_t g);
+    using VFnSlot7 = uint8_t (*)(void* self);
+    using VFnSlot3 = void* (*)(void* self, int32_t g);
+    using VFnSlot11 = void* (*)(void* self);
+
+    uint8_t* ti = reinterpret_cast<uint8_t*>(self) + 4;
+    alignas(4) uint8_t out[64] = {};
+
+    {
+        void** vt = lift_field<void**>(self, 4);
+        reinterpret_cast<VFnSlot4>(vt[4])(ti, out, 0, mem_00B40640);
+    }
+
+    ext_005850C0(out, arg);
+
+    {
+        void** vt = lift_field<void**>(self, 4);
+        reinterpret_cast<VFnSlot0>(vt[0])(ti, 0, out, mem_00B40640);
+    }
+
+    ext_00586D00(self);
+
+    void** vt = lift_field<void**>(self, 4);
+    if (reinterpret_cast<VFnSlot7>(vt[7])(ti) != 0) {
+        void* src = reinterpret_cast<VFnSlot3>(vt[3])(ti, mem_00B40640);
+        void* dst = reinterpret_cast<VFnSlot11>(vt[11])(ti);
+        std::memcpy(dst, src, 64);
+    }
+}
+} // namespace lift_00587020
