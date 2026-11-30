@@ -1399,3 +1399,31 @@ void __thiscall ToolEngine_vfunc_55(void* self) {
     ext_00483D20(self, field_3cc, 1);
 }
 } // namespace lift_004852F0
+
+// [0x00481CE0]
+namespace lift_00481CE0 {
+extern uint32_t __cdecl ext_004E9540(void* vec, uint32_t flags, void* outVec);
+extern void ext_004800A0(void* self, uint8_t arg);
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
+extern void __cdecl ext_006A5C5C(void* p);
+
+// @name ToolEngine::vfunc_18
+// @class ToolEngine
+// @summary Filters objects into a temporary vector, updates field_0x3E0 from flags, and forwards to sub_004B07E0 on this+0x8.
+// @field ToolEngine +0x08 uint8_t field_0x08
+// @field ToolEngine +0x3DC uint8_t field_0x3DC
+// @field ToolEngine +0x3E8 uint8_t field_0x3E8
+extern void fn_00481CE0(void* self, void* vec, uint32_t flags) {
+    uint32_t outVec[4] = {0, 0, 0, 0};
+
+    uint32_t mode = ext_004E9540(vec, flags, outVec);
+    ext_004800A0(self, static_cast<uint8_t>(flags));
+
+    char* base = reinterpret_cast<char*>(self);
+    ext_004B07E0(base + 0x8, outVec, 0, mode, base + 0x3DC, base + 0x3E8);
+
+    if (outVec[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(outVec[1])));
+    }
+}
+} // namespace lift_00481CE0
