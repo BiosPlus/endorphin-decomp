@@ -4309,3 +4309,57 @@ void fn_004634C0(void* self) {
     (void)self;
 }
 } // namespace lift_004634C0
+
+// [0x00461EB0] sub_00461EB0 (202 bytes)
+namespace lift_00461EB0 {
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void ext_006A5FC2();
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E();
+// IAT slot 0x009242F0: MFC80!ord_304 (__thiscall, one stack arg, callee-clean)
+extern int mem_009242F0;
+
+typedef void(__thiscall* PFN_MfcOrd304)(void* self, const char* text);
+
+// @name CWndDerived::CWndDerived (ctor body with one stack arg)
+// @class CWndDerived
+// @summary Constructor body: runs base init (ext_006A5FC2), sets vtable at +0x00, constructs four MFC string-like members at +0x74..+0x80 from a constant literal, and constructs two sub-objects at +0x84 and +0xD8 via ext_006A5C6E, each with its own vtable; returns this.
+// @field CWndDerived +0x00 uint32_t vtable
+// @field CWndDerived +0x74 uint32_t field_0x74
+// @field CWndDerived +0x78 uint32_t field_0x78
+// @field CWndDerived +0x7c uint32_t field_0x7c
+// @field CWndDerived +0x80 uint32_t field_0x80
+// @field CWndDerived +0x84 uint32_t vtable_0x84
+// @field CWndDerived +0xd8 uint32_t vtable_0xd8
+//
+// Notes:
+//  - The MSVC SEH frame setup/teardown (fs:[0] chain, state slot at [esp+0x18]/[esp+0x14])
+//    is compiler plumbing and is intentionally not reproduced.
+//  - ext_006A5FC2 is called thiscall with ECX = self and two stack args (arg1, 0x317);
+//    the void(void) extern signature cannot express those, so the differential
+//    leaf test remains the authority for that call.
+//  - ext_006A5C6E is called with ECX = self+0x84 and ECX = self+0xD8; likewise not expressible.
+//  - The four ord_304 calls take ECX = self+0x74/0x78/0x7c/0x80 and the literal 0x00928B5D.
+void* fn_00461EB0(void* self, uint32_t arg1) {
+    (void)arg1;                                       // passed as stack arg to ext_006A5FC2 (see Notes)
+
+    ext_006A5FC2();                                   // base init on self (thiscall, ECX = self)
+
+    lift_field<uint32_t>(self, 0x00) = 0x009389D4;    // vtable
+
+    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+    auto ord304 = *reinterpret_cast<PFN_MfcOrd304*>(&mem_009242F0);
+    ord304(static_cast<uint8_t*>(self) + 0x74, literal);
+    ord304(static_cast<uint8_t*>(self) + 0x78, literal);
+    ord304(static_cast<uint8_t*>(self) + 0x7C, literal);
+    ord304(static_cast<uint8_t*>(self) + 0x80, literal);
+
+    ext_006A5C6E();                                   // sub-object at self+0x84 (ECX = self+0x84)
+    lift_field<uint32_t>(self, 0x84) = 0x00929B6C;    // sub-object vtable
+
+    ext_006A5C6E();                                   // sub-object at self+0xD8 (ECX = self+0xD8)
+    lift_field<uint32_t>(self, 0xD8) = 0x009287E4;    // sub-object vtable
+
+    return self;                                      // original returns this in EAX
+}
+} // namespace lift_00461EB0

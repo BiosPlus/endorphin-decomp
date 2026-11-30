@@ -8,12 +8,18 @@
 // Recovered field layout for CWndDerived:
 namespace lifted_layout {
 struct CWndDerived_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00465D00)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00461EB0, 0x00465D00)
     // +0x54  void*                    field_0x54  (evidence: 0x00465D00)
     // +0x58  void*                    field_0x58  (evidence: 0x00465D00)
     // +0x5C  void*                    field_0x5C  (evidence: 0x00465D00)
     // +0x68  uint8_t                  field_0x68  (evidence: 0x00465D00)
-    // +0x84  uint8_t                  field_0x84  (evidence: 0x00465D00)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x00461EB0)
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x00461EB0)
+    // +0x7C  uint32_t                 field_0x7c  (evidence: 0x00461EB0)
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x00461EB0)
+    // +0x84  uint8_t                  field_0x84  (evidence: 0x00465D00) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t                 vtable_0x84  (evidence: 0x00461EB0) // CONFLICT: multiple definitions at +0x84
+    // +0xD8  uint32_t                 vtable_0xd8  (evidence: 0x00461EB0)
     // +0x168 UINT                     field_0x168  (evidence: 0x00441C10, 0x004429C0)
 };
 } // namespace lifted_layout
