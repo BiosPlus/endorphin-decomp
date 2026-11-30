@@ -6397,3 +6397,95 @@ void __thiscall fn_0065C3F0(void* self, const float* src_mat) {
     );
 }
 } // namespace lift_0065C3F0
+
+// [0x0065F940]
+namespace lift_0065F940 {
+// @name sub_0065F940
+// @summary Resolves a named property or node via vtable lookups, dynamic_cast, and Pair_004ECB40 helpers.
+// @field Unknown +0x48 Pair_0065F940 field_0x48
+// @field Unknown +0x54 void* field_0x54
+
+struct Pair_0065F940 {
+    uint32_t val;
+    void* obj;
+};
+
+extern void* __thiscall ext_0041CF00(void* self, void* src);
+extern Pair_0065F940* __thiscall ext_004ECB40(const void* self, Pair_0065F940* out);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* targetType, uint32_t isReference);
+
+extern uint32_t mem_008B2698;
+extern uint32_t mem_00A9FB04;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00A9FB34;
+extern uint32_t mem_00A31114;
+
+static void release_pair_0065F940(Pair_0065F940* pair) {
+    if (pair->obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(pair->obj);
+        using ReleaseFn = void(__thiscall*)(void*, Pair_0065F940*);
+        reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(pair->obj, pair);
+    }
+}
+
+void* __thiscall fn_0065F940(void* self, void* arg1, void* arg2) {
+    (void)mem_008B2698;
+    using StrEqFn = bool(__cdecl*)(void*, uint32_t);
+    StrEqFn str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+    if (str_eq(arg2, mem_00A9FB04)) {
+        void** vtable = *reinterpret_cast<void***>(arg1);
+        using Vfunc10 = void*(__thiscall*)(void*, uint32_t);
+        return reinterpret_cast<Vfunc10>(vtable[0x10 / 4])(arg1, 0);
+    }
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(base + 0x54) = arg1;
+
+    void** arg1_vtable = *reinterpret_cast<void***>(arg1);
+    using Vfunc04 = void*(__thiscall*)(void*, void*);
+    void* res = reinterpret_cast<Vfunc04>(arg1_vtable[0x04 / 4])(arg1, arg2);
+    if (res != nullptr) {
+        *reinterpret_cast<void**>(base + 0x54) = res;
+        return res;
+    }
+
+    Pair_0065F940 pair1{0, nullptr};
+    Pair_0065F940 pair2{0, nullptr};
+    Pair_0065F940 pair3{0, nullptr};
+
+    using Vfunc08 = void(__thiscall*)(void*, void**, void*);
+    reinterpret_cast<Vfunc08>(arg1_vtable[0x08 / 4])(arg1, &pair1.obj, arg2);
+
+    if (pair1.obj != nullptr && reinterpret_cast<uintptr_t>(pair1.obj) != static_cast<uintptr_t>(mem_00B599BC)) {
+        ext_0041CF00(&pair2, &pair1);
+
+        void** p1_vtable = *reinterpret_cast<void***>(pair1.obj);
+        using Vfunc90 = bool(__thiscall*)(void*);
+        if (reinterpret_cast<Vfunc90>(p1_vtable[0x90 / 4])(pair1.obj)) {
+            Pair_0065F940* tmp = ext_004ECB40(&pair1, &pair3);
+            ext_0041CF50(&pair2, tmp);
+            release_pair_0065F940(&pair3);
+        }
+
+        if (pair2.obj != nullptr && reinterpret_cast<uintptr_t>(pair2.obj) != static_cast<uintptr_t>(mem_00B599BC)) {
+            void** p2_vtable = *reinterpret_cast<void***>(pair2.obj);
+            using Vfunc34 = void*(__thiscall*)(void*, Pair_0065F940*);
+            void* raw_ptr = reinterpret_cast<Vfunc34>(p2_vtable[0x34 / 4])(pair2.obj, &pair1);
+            void* casted = ext_006A6E9E(raw_ptr, 0, &mem_00A31114, &mem_00A9FB34, 0);
+            if (casted != nullptr) {
+                ext_0041CF50(base + 0x48, &pair1);
+                void** casted_vtable = *reinterpret_cast<void***>(casted);
+                using Vfunc60 = void*(__thiscall*)(void*, Pair_0065F940*);
+                res = reinterpret_cast<Vfunc60>(casted_vtable[0x60 / 4])(casted, &pair2);
+            }
+        }
+
+        release_pair_0065F940(&pair2);
+    }
+
+    release_pair_0065F940(&pair1);
+    return res;
+}
+} // namespace lift_0065F940
