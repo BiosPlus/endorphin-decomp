@@ -4326,3 +4326,67 @@ void fn_006B7C30(void* self)
     ext_006A5F6E(self);
 }
 } // namespace lift_006B7C30
+
+// [0x006B9A90] sub_006B9A90 (175 bytes)
+namespace lift_006B9A90 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t value);
+// Known callee 0x006B9920: sub_006B9920 (32B, not lifted; releases the buffer owned by its ecx object)
+extern void ext_006B9920(void* ecx);
+// Known callee 0x006B9940: Unknown::IsNotTypeTag_B5D2BC (Returns 1 if the first dword of *this differs from the constant 0xB5D2BC (global mem_00B5D2BC), else 0.)
+uint32_t ext_006B9940(void* self);
+// Known callee 0x006B9A00: Unknown::allocBuffer (Detaches any existing buffer and allocates an inline or heap buffer of the requested length, returning 0 on success or 1 on error.)
+uint32_t __thiscall ext_006B9A00(void* ecx, int32_t len, uint32_t* out);
+
+// @name Unknown::copyRangeIntoAllocatedBuffer_006B9A90
+// @class Unknown
+// @summary Validates a (count, offset) range against this->size, reallocates dst's buffer via allocBuffer, copies the clamped range from this->data+offset, then runs the MFC80 post-hook; returns 0 on success and 1 on error.
+// @field Unknown +0x00 uint8_t* data
+// @field Unknown +0x04 uint32_t size
+uint32_t __thiscall fn_006B9A90(void* self, void* dst, int32_t count, uint32_t offset)
+{
+    uint32_t ret = 0;
+
+    // Type-tag check: failure if the tag does not match.
+    if (static_cast<uint8_t>(ext_006B9940(self)) == 0)
+        ret = 1;
+
+    // Negative count is an error.
+    if (count < 0)
+        ret = 1;
+
+    const uint32_t size = lift_field<uint32_t>(self, 0x04);
+
+    // Offset past the end of the source is an error.
+    if (offset > size)
+        ret = 1;
+
+    if (ret != 0) {
+        ext_006B9920(dst);
+        return ret;
+    }
+
+    int32_t n = count;
+    // Clamp the copy length to the bytes remaining after offset.
+    if (static_cast<uint32_t>(count) + offset > size) {
+        const int32_t remaining = static_cast<int32_t>(size - offset);
+        n = remaining < 0 ? 0 : remaining;
+    }
+
+    uint32_t outBuf = 0;
+    ret = ext_006B9A00(dst, n, &outBuf);
+
+    if (ret == 0 && n > 0) {
+        uint8_t* src = lift_field<uint8_t*>(self, 0x00) + offset;
+        uint8_t* out = *reinterpret_cast<uint8_t**>(dst);
+        std::memcpy(out, src, static_cast<size_t>(n));
+    }
+
+    ext_006A5C5C(outBuf);
+
+    if (ret != 0)
+        ext_006B9920(dst);
+
+    return ret;
+}
+} // namespace lift_006B9A90
