@@ -4480,3 +4480,41 @@ void fn_0068E820(void* self, const char* a1) {
     dtor(tmp);
 }
 } // namespace lift_0068E820
+
+// [0x0068E950] sub_0068E950 (165 bytes)
+namespace lift_0068E950 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+void ext_0067A670(void* self);
+extern int mem_00B5AE18;
+extern int mem_00B5AE14;
+// MSVCP80 IAT slots (string ctor/dtor); replaced by std::string below, kept referenced.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticCtx_0068E950
+// @class Unknown
+// @summary Lazily initializes a function-local static object (guard bit 0 of mem_00B5AE18), then inserts a copy of the C string a1 into the sorted vector owned by self, throwing on duplicates.
+// @field Unknown +0x00 void* field_0x00
+void fn_0068E950(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of mem_00B5AE18) around static object at mem_00B5AE14.
+    auto* guard = reinterpret_cast<unsigned char*>(&mem_00B5AE18);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B5AE14);
+        *reinterpret_cast<uint32_t*>(&mem_00B5AE14) = 0x0098E5ECu;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    // Temporary std::string built from a1 (was MSVCP80 ctor via mem_00924FE4; dtor via mem_00924FF4).
+    std::string tmp(a1);
+
+    // Stack slot holding the address of the static object, passed by pointer as a2.
+    const void* staticObj = &mem_00B5AE14;
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &tmp, &staticObj, true);
+}
+} // namespace lift_0068E950
