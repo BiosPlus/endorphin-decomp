@@ -3190,3 +3190,84 @@ void __thiscall fn_005B5170(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, 
     out[1] = a3;
 }
 } // namespace lift_005B5170
+
+// [0x005BE710] sub_005BE710 (297 bytes)
+namespace lift_005BE710 {
+// Known callee 0x005DF5C0: TreeMap::findValue (Looks up a string key in the tree map and returns the associated pointer value or null.)
+extern void* __thiscall ext_005DF5C0(void* self);
+
+// IAT slots (MSVCP80 std::string / MSVCR80 snprintf), addressed by their stored pointer value.
+extern int mem_00924EC4;   // -> std::string::npos
+extern int mem_00924EC8;   // basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;   // basic_string::substr(size_t, size_t) -> string (sret)
+extern int mem_009251E0;   // MSVCR80!_snprintf
+extern int mem_00924FC8;   // operator!=(const string&, const char*)
+extern int mem_00924ECC;   // operator+(const string&, const char*) -> string (sret)
+extern int mem_00924FDC;   // basic_string::operator=(const string&)
+extern int mem_00924FF4;   // basic_string::~basic_string()
+extern int mem_00924FE0;   // basic_string::basic_string(const string&)
+
+namespace {
+using FindLastNotOfFn = uint32_t(__thiscall*)(void* self, const char* chars, uint32_t pos);
+using SubstrFn        = void(__thiscall*)(void* self, void* ret, uint32_t pos, uint32_t count);
+using NotEqualFn      = bool(__cdecl*)(const void* lhs, const char* rhs);
+using ConcatFn        = void*(__cdecl*)(void* ret, const void* lhs, const char* rhs);
+using AssignFn        = void*(__thiscall*)(void* self, const void* src);
+using CopyCtorFn      = void(__thiscall*)(void* self, const void* src);
+using DtorFn          = void(__thiscall*)(void* self);
+using SnprintfFn      = int(__cdecl*)(char* buf, size_t n, const char* fmt, ...);
+} // namespace
+
+// @name makeUniqueRtrimmedKey
+// @summary Right-trims the std::string argument, then, while the trimmed-and-numbered key is found in the tree map (TreeMap::findValue), appends an incrementing decimal counter and reassigns the string; returns nothing.
+void fn_005BE710(void* map, void* s) {
+    // Local frame for the three MSVC std::string temporaries (28 bytes each) and the snprintf buffer.
+    unsigned char tmp[0x1C] = {};  // rtrimmed prefix (substr result)
+    unsigned char r[0x1C] = {};    // operator+ result
+    unsigned char key[0x1C] = {};  // copy of s passed to the lookup
+    char buf[0x1E] = {};           // decimal counter text
+
+    const uint32_t npos = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EC4)));
+    const char* trim_chars = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3BCu));
+    const char* fmt        = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3B4u));
+    const char* literal    = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du));
+
+    auto find_last_not_of = reinterpret_cast<FindLastNotOfFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EC8)));
+    auto substr           = reinterpret_cast<SubstrFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925120)));
+    auto snprintf_        = reinterpret_cast<SnprintfFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_009251E0)));
+    auto not_equal        = reinterpret_cast<NotEqualFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC8)));
+    auto concat           = reinterpret_cast<ConcatFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924ECC)));
+    auto assign           = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    auto dtor             = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    auto copy_ctor        = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+
+    // tmp = s.substr(0, s.find_last_not_of(trim_chars, npos) + 1)
+    const uint32_t last = find_last_not_of(s, trim_chars, npos);
+    substr(s, tmp, 0u, last + 1u);
+
+    int counter = 1;
+    snprintf_(buf, sizeof(buf), fmt, counter);
+    if (not_equal(s, literal)) {
+        // s = tmp + counter
+        concat(r, tmp, buf);
+        assign(s, r);
+        dtor(r);
+    }
+
+    for (;;) {
+        copy_ctor(key, s);
+        if (ext_005DF5C0(map) == nullptr) {
+            // Key is free: release the trimmed prefix and finish.
+            dtor(tmp);
+            return;
+        }
+        // Key already present: bump the counter and retry with tmp + counter.
+        // (Mirrors the original: the key copy is popped without a destructor on this path.)
+        ++counter;
+        snprintf_(buf, sizeof(buf), fmt, counter);
+        concat(r, tmp, buf);
+        assign(s, r);
+        dtor(r);
+    }
+}
+} // namespace lift_005BE710
