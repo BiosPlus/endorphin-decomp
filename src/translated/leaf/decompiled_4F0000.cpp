@@ -2274,3 +2274,60 @@ extern void __thiscall fn_004F71B0(void* self, float arg) {
     ext_0065C650(lockObj);
 }
 } // namespace lift_004F71B0
+
+// [0x004F01A0] sub_004F01A0 (176 bytes)
+namespace lift_004F01A0 {
+// Known callee 0x004EFB20: StringRangesEqualChecked (std::equal over two 28-byte std::string ranges).
+extern bool ext_004EFB20(const uint8_t* first1, const uint8_t* last1, void* range, const uint8_t* first2);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+
+namespace {
+
+constexpr int32_t kStdStringSize = 28;
+
+// Element count of a [begin, end) range of 28-byte elements; 0 when begin is null.
+inline int32_t countStringRange(uint32_t begin, uint32_t end) {
+    if (begin == 0) {
+        return 0;
+    }
+    return static_cast<int32_t>(end - begin) / kStdStringSize;
+}
+
+inline const uint8_t* toPtr(uint32_t addr) {
+    return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void invalidParameterNoInfo() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+}  // namespace
+
+// @name StringRangeContainerEqualsChecked
+// @summary Compares two string range containers element-wise after checking element counts and range bounds; returns true when equal.
+// @field StringRangeContainer +0x04 uint32_t field_0x04
+// @field StringRangeContainer +0x08 uint32_t field_0x08
+bool fn_004F01A0(void* a, void* b) {
+    const uint32_t begin1 = lift_field<uint32_t>(a, 0x04);
+    const uint32_t end1 = lift_field<uint32_t>(a, 0x08);
+    const uint32_t begin2 = lift_field<uint32_t>(b, 0x04);
+    const uint32_t end2 = lift_field<uint32_t>(b, 0x08);
+
+    if (countStringRange(begin1, end1) != countStringRange(begin2, end2)) {
+        return false;
+    }
+
+    if (begin2 > end2) {
+        invalidParameterNoInfo();
+    }
+    if (begin1 > end1) {
+        invalidParameterNoInfo();
+    }
+    if (begin1 > end1) {
+        invalidParameterNoInfo();
+    }
+
+    return ext_004EFB20(toPtr(begin1), toPtr(end1), b, toPtr(begin2));
+}
+} // namespace lift_004F01A0
