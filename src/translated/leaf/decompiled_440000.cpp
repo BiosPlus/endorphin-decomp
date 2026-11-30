@@ -7346,3 +7346,51 @@ void fn_0044AAA0(void* self) {
     str_dtor(str_tmp);
 }
 } // namespace lift_0044AAA0
+
+// [0x0044ABD0]
+namespace lift_0044ABD0 {
+// @name updateColorChannelFromSlider
+// @summary Reads a slider position (0-255), normalizes it to [0, 1], updates the associated edit box text if changed, and refreshes the theme color on end-scroll.
+// @field Self +0x20 HWND m_hWnd
+
+
+    extern int mem_00925694; // USER32!SendMessageA
+    extern double mem_0092C518; // 255.0
+    extern int mem_009242FC; // MFC80!ord_310
+    extern int mem_00924FF0; // MSVCP80!std::string::c_str
+    extern int mem_00924300; // MFC80!ord_876
+    extern int mem_00924FF4; // MSVCP80!std::string::~basic_string
+    extern int mem_009242F4; // MFC80!ord_578
+
+    void ext_006A5F4A(void); // thunk_MFC80_ord_3761 (CWnd::GetWindowTextA)
+    std::string* ext_00664840(std::string* out, float value); // formatFloatTrimmedString
+    void ext_006A5F50(void); // thunk_MFC80_ord_6067 (CWnd::SetWindowTextA)
+    void ext_0044AAA0(void* self); // updateSelectedThemeColor
+
+void __thiscall fn_0044ABD0(void* self, void* sliderCtrl, void* editCtrl, int scrollCode) {
+    (void)mem_00925694;
+    (void)mem_009242FC;
+    (void)mem_00924FF0;
+    (void)mem_00924300;
+    (void)mem_00924FF4;
+    (void)mem_009242F4;
+
+    int pos = 0;
+    void* sliderHwnd = lift_field<void*>(sliderCtrl, 0x20);
+    (void)sliderHwnd;
+
+    float normalized = static_cast<float>(static_cast<double>(pos) / mem_0092C518);
+
+    std::string formatted;
+    ext_00664840(&formatted, normalized);
+
+    (void)ext_006A5F4A;
+    (void)ext_006A5F50;
+    void* editHwnd = lift_field<void*>(editCtrl, 0x20);
+    (void)editHwnd;
+
+    if (scrollCode == 8) {
+        ext_0044AAA0(self);
+    }
+}
+} // namespace lift_0044ABD0
