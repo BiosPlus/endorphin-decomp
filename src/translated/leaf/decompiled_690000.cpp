@@ -5676,3 +5676,98 @@ void* __thiscall fn_00697A90(void* self, const void* parse_error, const std::str
     return self;
 }
 } // namespace lift_00697A90
+
+// [0x00696E10]
+namespace lift_00696E10 {
+extern void ext_006A6C87();
+void fn_006A6C87(uint32_t dtor_thunk);
+
+extern void ext_00404F00();
+void* fn_00404F00(void* out_str, int32_t value);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_default_ctor(void* self);                                 // mem_00924FE8
+extern void ext_basic_string_clear(void* self);                                         // mem_00924EA8
+extern void* ext_basic_string_concat_cstr(void* ret, const void* lhs, const char* rhs); // mem_00924ECC
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);      // mem_00924FD0
+extern void* ext_basic_string_assign(void* self, const void* src);                      // mem_00924FDC
+extern void ext_basic_string_dtor(void* self);                                          // mem_00924FF4
+
+// Globals and string literals
+extern uint32_t mem_00B5C870;
+extern uint8_t mem_00B5C854[];
+extern const char mem_0092B4A8[];
+extern const char mem_0092AB70[];
+
+extern int mem_00924FE8;
+extern int mem_00924EA8;
+extern int mem_00924ECC;
+extern int mem_00924FD0;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name VersionInfo::toString_00696E10
+// @class VersionInfo
+// @summary Formats four 32-bit fields (+0x04, +0x08, +0x0C, +0x10) into a static std::string at 0x00B5C854 separated by 0x0092B4A8 and 0x0092AB70.
+// @field VersionInfo +0x04 int32_t field_0x04
+// @field VersionInfo +0x08 int32_t field_0x08
+// @field VersionInfo +0x0C int32_t field_0x0C
+// @field VersionInfo +0x10 int32_t field_0x10
+void* fn_00696E10(void* self) {
+    // IAT slots and callees referenced by the original asm (metadata only).
+    (void)&ext_006A6C87;
+    (void)&ext_00404F00;
+    (void)&mem_00924FE8;
+    (void)&mem_00924EA8;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    if ((mem_00B5C870 & 1u) == 0u) {
+        mem_00B5C870 |= 1u;
+        ext_basic_string_default_ctor(mem_00B5C854);
+        fn_006A6C87(0x00921ED0u);
+    }
+
+    ext_basic_string_clear(mem_00B5C854);
+
+    alignas(8) uint8_t s4[0x1C];
+    alignas(8) uint8_t s3[0x1C];
+    alignas(8) uint8_t s2[0x1C];
+    alignas(8) uint8_t s1[0x1C];
+    alignas(8) uint8_t t1[0x1C];
+    alignas(8) uint8_t t2[0x1C];
+    alignas(8) uint8_t t3[0x1C];
+    alignas(8) uint8_t t4[0x1C];
+    alignas(8) uint8_t t5[0x1C];
+    alignas(8) uint8_t t6[0x1C];
+
+    void* p4 = fn_00404F00(s4, lift_field<int32_t>(self, 0x10));
+    void* p3 = fn_00404F00(s3, lift_field<int32_t>(self, 0x0C));
+    void* p2 = fn_00404F00(s2, lift_field<int32_t>(self, 0x08));
+    void* p1 = fn_00404F00(s1, lift_field<int32_t>(self, 0x04));
+
+    void* c1 = ext_basic_string_concat_cstr(t1, p1, mem_0092B4A8);
+    void* c2 = ext_basic_string_concat(t2, c1, p2);
+    void* c3 = ext_basic_string_concat_cstr(t3, c2, mem_0092B4A8);
+    void* c4 = ext_basic_string_concat(t4, c3, p3);
+    void* c5 = ext_basic_string_concat_cstr(t5, c4, mem_0092AB70);
+    void* c6 = ext_basic_string_concat(t6, c5, p4);
+
+    ext_basic_string_assign(mem_00B5C854, c6);
+
+    ext_basic_string_dtor(t6);
+    ext_basic_string_dtor(t5);
+    ext_basic_string_dtor(t4);
+    ext_basic_string_dtor(t3);
+    ext_basic_string_dtor(t2);
+    ext_basic_string_dtor(t1);
+    ext_basic_string_dtor(s1);
+    ext_basic_string_dtor(s2);
+    ext_basic_string_dtor(s3);
+    ext_basic_string_dtor(s4);
+
+    return mem_00B5C854;
+}
+} // namespace lift_00696E10
