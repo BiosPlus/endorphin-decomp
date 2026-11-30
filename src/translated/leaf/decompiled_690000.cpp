@@ -3605,3 +3605,64 @@ void fn_00699D50(void* dst, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_00699D50
+
+// [0x00699C70] sub_00699C70 (218 bytes)
+namespace lift_00699C70 {
+// Known callee 0x00672590: sub_00672590 (Auto-lifted identical-shape clone of 0x005940E0 (Unknown::destructorBody_005940E0).)
+extern void ext_00672590(uint8_t* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+extern int mem_00924FE0;
+
+// @name uninitCopyRange_00699C70
+// @summary Copy-constructs 0x2c-byte elements from [first,last) into dst (cdecl), returns end of written range; on exception destroys already-built elements and rethrows
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c int32_t field_0x1c
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* field_0x28
+uint8_t* fn_00699C70(uint8_t* first, uint8_t* last, uint8_t* dst) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* other);
+    using SubVirtual = uint32_t*(__thiscall*)(void* self, uint32_t* tmp, void* sub);
+
+    uint8_t* const start = dst;
+    uint8_t* cur = dst;
+    uint8_t* src = first;
+
+    try {
+        while (src != last) {
+            if (cur != nullptr) {
+                // std::string copy-constructor through the IAT slot (MSVCP80).
+                void* ctor = *reinterpret_cast<void**>(&mem_00924FE0);
+                reinterpret_cast<StringCopyCtor>(ctor)(cur, src);
+
+                lift_field<int32_t>(cur, 0x1c) = lift_field<int32_t>(src, 0x1c);
+                lift_field<int32_t>(cur, 0x20) = lift_field<int32_t>(src, 0x20);
+
+                // Sub-object at src+0x24 is passed by address; its object pointer lives at src+0x28.
+                uint8_t* sub = src + 0x24;
+                void* obj = lift_field<void*>(src, 0x28);
+                uint32_t value = 0;
+                if (obj != nullptr) {
+                    void** vtbl = lift_field<void**>(obj, 0);
+                    void* slot = lift_field<void*>(vtbl, 0x70);
+                    uint32_t tmp = 0;
+                    uint32_t* ret = reinterpret_cast<SubVirtual>(slot)(obj, &tmp, sub);
+                    value = *ret;
+                }
+                lift_field<uint32_t>(cur, 0x24) = value;
+                lift_field<void*>(cur, 0x28) = lift_field<void*>(src, 0x28);
+            }
+            cur += 0x2c;
+            src += 0x2c;
+        }
+    } catch (...) {
+        // Destroy fully constructed elements [start, cur), then rethrow.
+        for (uint8_t* p = start; p != cur; p += 0x2c) {
+            ext_00672590(p);
+        }
+        ext_006A6DD2();
+    }
+    return cur;
+}
+} // namespace lift_00699C70
