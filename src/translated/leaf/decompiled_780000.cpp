@@ -4043,3 +4043,67 @@ uint32_t __thiscall sub_00789C60(void* self, int32_t index) {
     return value;
 }
 } // namespace lift_00789C60
+
+// [0x00783840] sub_00783840 (32 bytes)
+namespace lift_00783840 {
+// Known callees (listed by the tool; not invoked by this body)
+extern void ext_00782E70();
+extern void ext_00782F20();
+
+// @name Unknown::init4
+// @class Unknown
+// @summary Thiscall initializer storing four stack arguments into the first four dwords of this; returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+void* __thiscall fn_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    uint32_t* p = static_cast<uint32_t*>(self);
+    p[0] = a;
+    p[1] = b;
+    p[2] = c;
+    p[3] = d;
+    (void)&ext_00782E70;
+    (void)&ext_00782F20;
+    return self;
+}
+} // namespace lift_00783840
+
+// [0x00783B40]
+namespace lift_00783B40 {
+extern void* ext_00783A80(void); // ext_00783A80
+extern int32_t __fastcall ext_006E7460(void* self); // ext_006E7460
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex); // ext_00782E70
+extern int32_t __thiscall ext_00783940(void* self, int32_t key1, int32_t key2); // ext_00783940
+extern void ext_00783880(void* self); // ext_00783880
+extern void ext_006A5C5C(void* p); // ext_006A5C5C
+extern bool __thiscall ext_00782E30(void* self, uint32_t key); // ext_00782E30
+
+// @name Unknown::releaseEntry
+// @class Unknown
+// @summary Removes this object's pending entry (+0x4C/+0x50) from the shared registry, destroying the owner if empty; returns whether the registry existed.
+// @field Unknown +0x4c int32_t field_0x4c
+// @field Unknown +0x50 int32_t field_0x50
+bool __thiscall fn_00783B40(void* self)
+{
+    uint8_t* p = (uint8_t*)self;
+    if (!ext_00783A80()) return false;
+
+    uint32_t key = (uint32_t)ext_006E7460(self);
+    void* reg = ext_00783A80();
+    void* owner = (void*)(uintptr_t)ext_00782E70(reg, key, nullptr);
+
+    int32_t f50 = *(int32_t*)(p + 0x50);
+    if (!f50 || !owner) return false;
+
+    ext_00783940(owner, *(int32_t*)(p + 0x4c), f50);
+    if (ext_006E7460(owner) == 0) {
+        ext_00783880(owner);
+        ext_006A5C5C(owner);
+        uint32_t k2 = (uint32_t)ext_006E7460(self);
+        ext_00782E30(ext_00783A80(), k2);
+    }
+    *(int32_t*)(p + 0x50) = 0;
+    return true;
+}
+} // namespace lift_00783B40
