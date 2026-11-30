@@ -5281,3 +5281,49 @@ void fn_006861C0(void* dst, DWORD count, const void* src) {
     }
 }
 } // namespace lift_006861C0
+
+// [0x00687A40] sub_00687A40 (244 bytes)
+namespace lift_00687A40 {
+// MSVCP80 import slots (IAT entries, resolved at load time).
+extern void* mem_00924EF4; // bool operator<(const basic_string&, const basic_string&) cdecl
+extern void* mem_00924FDC; // basic_string& basic_string::operator=(const basic_string&) thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string() thiscall
+
+// One MSVC std::pair<std::string, std::string> (x86 layout, 0x38 bytes), passed by value on the stack.
+struct StdStringPairVal {
+    uint8_t first[28];
+    uint8_t second[28];
+};
+
+// @name std::_Push_heap<std::pair<std::string, std::string>>
+// @summary Sifts a std::pair<std::string, std::string> held by value up a max-heap from hole toward top comparing .first, then stores it at the final hole and destroys the copy.
+void fn_00687A40(void* first, int32_t hole, int32_t top, StdStringPairVal val) {
+    constexpr ptrdiff_t kStride = 56; // sizeof(std::pair<std::string, std::string>) on MSVC x86
+
+    using LessFn   = bool (__cdecl*)(const void* lhs, const void* rhs);
+    using AssignFn = void* (__thiscall*)(void* self, const void* src);
+    using DtorFn   = void (__thiscall*)(void* self);
+
+    auto elem = [first](int32_t i) -> uint8_t* {
+        return static_cast<uint8_t*>(first) + static_cast<ptrdiff_t>(i) * kStride;
+    };
+    auto less   = reinterpret_cast<LessFn>(mem_00924EF4);
+    auto assign = reinterpret_cast<AssignFn>(mem_00924FDC);
+    auto dtor   = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    int32_t parent = (hole - 1) / 2;
+    while (top < hole && less(elem(parent), val.first)) {
+        uint8_t* dst = elem(hole);
+        uint8_t* src = elem(parent);
+        assign(dst, src);
+        assign(dst + 0x1c, src + 0x1c);
+        hole = parent;
+        parent = (hole - 1) / 2;
+    }
+    uint8_t* dst = elem(hole);
+    assign(dst, val.first);
+    assign(dst + 0x1c, val.second);
+    dtor(val.second);
+    dtor(val.first);
+}
+} // namespace lift_00687A40
