@@ -5450,3 +5450,126 @@ void __thiscall sub_005F54A0(uintptr_t self, uintptr_t name_str) {
     }
 }
 } // namespace lift_005F54A0
+
+// [0x005F15D0]
+namespace lift_005F15D0 {
+extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
+extern void ext_005BE710(void* tree_map, void* str);
+extern void __thiscall ext_005EE9A0(void* self, void* child);
+extern void* __thiscall ext_005A35D0(void* self, void* child);
+extern void __thiscall ext_005ED750(void* self);
+extern void* __thiscall ext_005A6220(void* self, const void* other);
+extern void* __thiscall ext_004EC1F0(void* self, void* out_iter, void* first_tree, void* first_node, void* last_tree, void* last_node);
+extern void ext_006A5C5C(void* ptr);
+extern void* ext_0059E340();
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+[[noreturn]] extern void ext_006A6DD2(void* exc, void* throw_info);
+
+extern void* mem_00924FDC;
+extern void* mem_00925134;
+
+struct StringMapTree {
+    void* vptr;
+    void* field_4;
+    void* head;
+    uint32_t size;
+};
+
+// @name Node::cloneAndRemapSubtree
+// @class Node
+// @summary Clones this node, remaps two string keys via the provided map, attaches it to the parent, and recursively clones children in +0x1d0.
+// @field Node +0x0c void* field_0x0c
+// @field Node +0x18c void* owner
+// @field Node +0x198 uint8_t[0x1c] key_198
+// @field Node +0x1b4 uint8_t[0x1c] key_1b4
+// @field Node +0x1d0 void* children_vec
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+void __thiscall fn_005F15D0(void* self, void* parent_node, StringMapTree map_arg) {
+    char* node = static_cast<char*>(self);
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto str_assign = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC);
+
+    void* sub_obj = node + 0xc;
+    using CloneFn = void*(__thiscall*)(void*);
+    CloneFn clone_fn = (*reinterpret_cast<CloneFn**>(sub_obj))[0x44 / 4];
+    void* cloned_raw = clone_fn(sub_obj);
+
+    void* cloned = ext_006A6E9E(
+        cloned_raw,
+        0,
+        reinterpret_cast<void*>(0x00A2E2BC),
+        reinterpret_cast<void*>(0x00A2FBBC),
+        0
+    );
+
+    using LookupFn = void*(__thiscall*)(void*, void*);
+    LookupFn map_lookup = (*reinterpret_cast<LookupFn**>(map_arg.vptr))[0];
+
+    void* key1 = node + 0x198;
+    void* mapped1 = map_lookup(&map_arg, key1);
+    if (!mapped1) {
+        uint8_t exc_buf[0x50];
+        ext_0041FF30(exc_buf, ext_0059E340(), key1);
+        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009D3748));
+    }
+    str_assign(static_cast<char*>(cloned) + 0x198, mapped1);
+
+    void* key2 = node + 0x1b4;
+    void* mapped2 = map_lookup(&map_arg, key2);
+    if (!mapped2) {
+        uint8_t exc_buf[0x50];
+        ext_0041FF30(exc_buf, ext_0059E340(), key2);
+        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009D3748));
+    }
+    str_assign(static_cast<char*>(cloned) + 0x1b4, mapped2);
+
+    using GetNameFn = void*(__thiscall*)(void*);
+    GetNameFn get_name = (*reinterpret_cast<GetNameFn**>(cloned))[0x24 / 4];
+    void* name_str = get_name(cloned);
+
+    char* parent_owner = *reinterpret_cast<char**>(static_cast<char*>(parent_node) + 0x18c);
+    ext_005BE710(parent_owner + 0x5a4, name_str);
+
+    ext_005EE9A0(parent_node, cloned);
+    ext_005A35D0(*reinterpret_cast<void**>(static_cast<char*>(cloned) + 0x18c), cloned);
+    ext_005ED750(cloned);
+
+    char* vec = node + 0x1d0;
+    void** cur = *reinterpret_cast<void***>(vec + 0x4);
+    if (cur > *reinterpret_cast<void***>(vec + 0x8)) {
+        invalid_param();
+    }
+
+    while (true) {
+        void** end = *reinterpret_cast<void***>(vec + 0x8);
+        if (*reinterpret_cast<void***>(vec + 0x4) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+
+        StringMapTree map_copy;
+        map_copy.vptr = reinterpret_cast<void*>(0x0094B890);
+        ext_005A6220(&map_copy.field_4, &map_arg.field_4);
+
+        if (cur >= *reinterpret_cast<void***>(vec + 0x8)) {
+            invalid_param();
+        }
+        fn_005F15D0(*cur, cloned, map_copy);
+
+        if (cur >= *reinterpret_cast<void***>(vec + 0x8)) {
+            invalid_param();
+        }
+        ++cur;
+    }
+
+    map_arg.vptr = reinterpret_cast<void*>(0x0094B890);
+    void* head = map_arg.head;
+    void* first_node = *reinterpret_cast<void**>(head);
+    uint8_t temp_iter[12];
+    ext_004EC1F0(&map_arg, temp_iter, &map_arg, first_node, &map_arg, head);
+    ext_006A5C5C(map_arg.head);
+}
+} // namespace lift_005F15D0
