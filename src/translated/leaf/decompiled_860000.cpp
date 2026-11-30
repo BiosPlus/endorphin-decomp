@@ -2948,3 +2948,103 @@ int32_t __cdecl fn_008676F0(void* obj, uint16_t w, int32_t n) {
     }
 }
 } // namespace lift_008676F0
+
+// [0x008604E0]
+namespace lift_008604E0 {
+// @name recvPacketWithTimeout
+// @summary Polls a socket with select() up to 11 retries and receives a validated packet via recvfrom().
+
+extern void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void __cdecl ext_0085E210(void* ctx);
+
+extern uint32_t mem_00BC5C20;
+extern uint32_t mem_00BC70BC;
+extern uint32_t mem_00BC70F4;
+extern uint32_t mem_00AB9890;
+extern uint16_t mem_00AB98B4;
+extern uint32_t mem_00AB988C;
+
+using select_fn_t = int32_t(__stdcall*)(int32_t, void*, void*, void*, void*);
+using recvfrom_fn_t = int32_t(__stdcall*)(uint32_t, uint8_t*, int32_t, int32_t, void*, int32_t*);
+
+struct FdSetSingle {
+    uint32_t fd_count;
+    uint32_t fd_array[64];
+};
+
+struct TimeVal {
+    int32_t tv_sec;
+    int32_t tv_usec;
+};
+
+extern int32_t __cdecl fn_008604E0(uint8_t* buf, uint32_t max_len, uint8_t* out_info, int32_t timeout_sec) {
+    int32_t clamped_timeout = timeout_sec;
+    if (clamped_timeout < 1) {
+        clamped_timeout = 1;
+    }
+    if (clamped_timeout > 0x1E) {
+        clamped_timeout = 0x1E;
+    }
+
+    int32_t retry = 0;
+    int32_t recv_len = 0;
+    uint8_t sockaddr_buf[16];
+    FdSetSingle readfds;
+
+    while (true) {
+        int32_t fromlen = 0x10;
+        readfds.fd_count = 0;
+        readfds.fd_array[0] = mem_00BC5C20;
+        readfds.fd_count++;
+
+        TimeVal tv;
+        tv.tv_sec = clamped_timeout;
+        tv.tv_usec = 0;
+
+        auto select_fn = reinterpret_cast<select_fn_t>(static_cast<uintptr_t>(mem_00BC70BC));
+        int32_t sel_ret = select_fn(static_cast<int32_t>(mem_00BC5C20 + 1), &readfds, nullptr, nullptr, &tv);
+        if (sel_ret == 0) {
+            return 0;
+        }
+
+        fromlen = 0x10;
+        auto recvfrom_fn = reinterpret_cast<recvfrom_fn_t>(static_cast<uintptr_t>(mem_00BC70F4));
+        recv_len = recvfrom_fn(mem_00BC5C20, buf, static_cast<int32_t>(max_len & 0xFFFFu), 0, sockaddr_buf, &fromlen);
+        if (recv_len != -1) {
+            break;
+        }
+
+        if (retry >= 0x0A) {
+            return 0;
+        }
+        retry++;
+    }
+
+    if (recv_len != 0x3E) {
+        if (recv_len < 8 || recv_len > 0x1AC) {
+            return 0;
+        }
+
+        uint8_t header[4];
+        ext_0085D530(header, buf, 4);
+        if (*reinterpret_cast<uint16_t*>(header) != 0x3101) {
+            mem_00AB9890++;
+            return 0;
+        }
+        if (*reinterpret_cast<uint16_t*>(header + 2) != mem_00AB98B4) {
+            mem_00AB988C++;
+            return 0;
+        }
+    }
+
+    ext_0085D510(out_info + 1, 0, 0x0A);
+    ext_0085D530(out_info + 1, reinterpret_cast<const uint8_t*>(&readfds), 4);
+    uint16_t port = *reinterpret_cast<uint16_t*>(sockaddr_buf + 2);
+    *reinterpret_cast<uint16_t*>(out_info + 0x0B) = port;
+    out_info[0] = 8;
+    ext_0085E210(out_info);
+
+    return recv_len;
+}
+} // namespace lift_008604E0
