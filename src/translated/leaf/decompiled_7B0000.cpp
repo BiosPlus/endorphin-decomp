@@ -3244,3 +3244,35 @@ int sub_007BB560(double* out1, double* out2, int v)
     return 0;
 }
 } // namespace lift_007BB560
+
+// [0x007BC210] sub_007BC210 (183 bytes)
+namespace lift_007BC210 {
+// Known callee 0x007BB560: lookupTableInterpolate (Binary-searches a table by int16 key and writes two interpolated doubles for the input value; returns 0, or -1 if out of range.)
+extern int ext_007BB560(double* out1, double* out2, int v);
+// ext_00872828 (MSVCR80!_ftol thunk) is CRT boilerplate: replaced by a truncating int64 cast.
+extern const double mem_00999B60; // 32768.0
+
+// @name interpolateTableToInt16
+// @summary For each of `count` uint32 table entries at self+0x0c, emit 3 int16 values: a packed key word plus two interpolated doubles scaled by 32768 and truncated.
+// @field Unknown +0x0c uint32_t* field_0x0c
+void fn_007BC210(void* self, int16_t* out, int count) {
+    uint32_t* table = lift_field<uint32_t*>(self, 0x0c);
+
+    for (int i = 0; i < count; ++i, ++table, out += 3) {
+        const uint32_t entry = *table;
+
+        out[0] = static_cast<int16_t>(((entry >> 12) & 0xffdu) + 0x3402u);
+
+        double d1 = 0.0;
+        double d2 = 0.0;
+        if (ext_007BB560(&d1, &d2, static_cast<int>(entry & 0x3fffu)) < 0) {
+            // Out-of-range fallback constants (IEEE-754 bit patterns from .text).
+            d1 = std::bit_cast<double>(UINT64_C(0x3fcaf286bd156c1a));
+            d2 = std::bit_cast<double>(UINT64_C(0x3fde50d794b8199e));
+        }
+
+        out[1] = static_cast<int16_t>(static_cast<int64_t>(d1 * mem_00999B60));
+        out[2] = static_cast<int16_t>(static_cast<int64_t>(d2 * mem_00999B60));
+    }
+}
+} // namespace lift_007BC210
