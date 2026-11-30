@@ -15,6 +15,7 @@ struct Stream_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 mode  (evidence: 0x007BD910) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 position  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0079B850)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0085BF70)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  flags  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x14
@@ -22,11 +23,17 @@ struct Stream_Fields {
     // +0x1C  void*                    current  (evidence: 0x007C2010)
     // +0x24  void*                    free_fn  (evidence: 0x007C2010)
     // +0x28  void*                    free_ctx  (evidence: 0x007C2010)
+    // +0x4A  uint16_t                 field_0x4a  (evidence: 0x0079B850)
     // +0xD0  uint32_t*                field_0xd0  (evidence: 0x0079B750)
     // +0xD4  uint32_t*                field_0xd4  (evidence: 0x0079B750)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x0079B750)
+    // +0x16C uint32_t                 field_0x16c  (evidence: 0x0079B850)
     // +0x170 uint32_t                 field_0x170  (evidence: 0x0079B750)
+    // +0x184 uint32_t                 field_0x184  (evidence: 0x0079B850)
     // +0x1CC void*                    state  (evidence: 0x007BD910)
+    // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x0079B850)
+    // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x0079B850)
+    // +0x1E4 int32_t                  field_0x1e4  (evidence: 0x0079B850)
     // +0x1F8 uint32_t                 field_0x1f8  (evidence: 0x0079B750)
     // +0x200 void*                    field_0x200  (evidence: 0x0079B750)
     // +0x204 void*                    field_0x204  (evidence: 0x0079B750)

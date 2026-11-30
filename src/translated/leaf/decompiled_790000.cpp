@@ -3799,3 +3799,51 @@ uint32_t fn_0079B750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return 1;
 }
 } // namespace lift_0079B750
+
+// [0x0079B850]
+namespace lift_0079B850 {
+// @name flushStreamBuffer
+// @summary Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.
+// @field Stream +0x0c uint32_t field_0x0c
+// @field Stream +0x4a uint16_t field_0x4a
+// @field Stream +0x16c uint32_t field_0x16c
+// @field Stream +0x184 uint32_t field_0x184
+// @field Stream +0x1d8 uint32_t field_0x1d8
+// @field Stream +0x1e0 uint32_t field_0x1e0
+// @field Stream +0x1e4 int32_t field_0x1e4
+
+
+extern void ext_007AF0C0(uint32_t buf, uint32_t count);
+extern uint32_t ext_0079B750(void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+extern uint32_t fn_0079B850(void* a1) {
+    int32_t count = lift_field<int32_t>(a1, 0x1e4);
+    if (count <= 0) {
+        return 1;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(a1, 0x0c);
+    uint16_t mask = lift_field<uint16_t>(a1, 0x4a);
+    if ((flags & mask) == 0 && (flags & 0x100u) == 0) {
+        ext_007AF0C0(lift_field<uint32_t>(a1, 0x1d8), static_cast<uint32_t>(count));
+    }
+
+    uint32_t chunk_arg = (lift_field<uint32_t>(a1, 0x0c) & 0x400u) != 0
+                             ? lift_field<uint32_t>(a1, 0x184)
+                             : lift_field<uint32_t>(a1, 0x16c);
+
+    uint32_t res = ext_0079B750(
+        a1,
+        chunk_arg,
+        lift_field<uint32_t>(a1, 0x1d8),
+        lift_field<uint32_t>(a1, 0x1e4));
+    if (res == 0) {
+        return 0;
+    }
+
+    uint32_t buf = lift_field<uint32_t>(a1, 0x1d8);
+    lift_field<uint32_t>(a1, 0x1e4) = 0;
+    lift_field<uint32_t>(a1, 0x1e0) = buf;
+    return 1;
+}
+} // namespace lift_0079B850
