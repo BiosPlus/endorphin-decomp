@@ -7253,3 +7253,20 @@ void* fn_00463970(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00463970
+
+// [0x00466220]
+namespace lift_00466220 {
+extern uint8_t* __cdecl ext_00594000(void);
+extern uint8_t* __thiscall ext_006AD940(uint8_t* self);
+extern void __thiscall ext_004936C0(uint8_t* self);
+
+// @name resetStatusDisplay
+// @summary Retrieves the target object via ext_00594000 and ext_006AD940 and tail-calls ext_004936C0 to reset state and update the status display.
+// @field GlobalState +0x26C uint8_t* field_0x26C
+void __cdecl fn_00466220(void) {
+    uint8_t* state = ext_00594000();
+    uint8_t* obj = lift_field<uint8_t*>(state, 0x26C);
+    uint8_t* target = ext_006AD940(obj);
+    ext_004936C0(target);
+}
+} // namespace lift_00466220
