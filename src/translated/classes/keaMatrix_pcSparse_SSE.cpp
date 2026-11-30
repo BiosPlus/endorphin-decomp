@@ -1,8 +1,10 @@
 // Lifted C++ translation unit: lifted/classes/keaMatrix_pcSparse_SSE.cpp
 #include "lift_compat.h"
 #include <xmmintrin.h>
+#include <cstdint>
+#include <vector>
 
-// [0x00800EC0]
+#include <vector>
 namespace lift_00800EC0 {
 // @name keaMatrix_pcSparse_SSE::vfunc_0
 // @class keaMatrix_pcSparse_SSE
@@ -558,3 +560,165 @@ void __thiscall fn_00800FE0(
     }
 }
 } // namespace lift_00800FE0
+
+// [0x00801840]
+namespace lift_00801840 {
+// @name keaMatrix_pcSparse_SSE::vfunc_6
+// @class keaMatrix_pcSparse_SSE
+// @summary Sparse Cholesky/LDL^T forward and backward substitution for selected columns using SSE
+// @field keaMatrix_pcSparse_SSE +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_SSE +0x18 float* field_0x18
+// @field keaMatrix_pcSparse_SSE +0x20 float** field_0x20
+
+
+extern void __cdecl ext_006A6EC0(void);
+extern void __cdecl ext_006A745E(void);
+extern uint32_t mem_00AA7E40;
+
+void __thiscall fn_00801840(
+    void* self,
+    float* a1,
+    int32_t* a2,
+    int32_t* a3,
+    int32_t a4,
+    int32_t a5)
+{
+    (void)mem_00AA7E40;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    std::vector<int32_t> active_cols(a4 > 0 ? a4 : 0);
+    int32_t num_active = 0;
+
+    for (int32_t i = 0; i < a4; ++i) {
+        int32_t col = a3[i];
+        if (a2[col] == 0) {
+            if (a5 > 0) {
+                float* row_ptr = a1 + col * a5;
+                int32_t vec_count = ((a5 - 1) >> 2) + 1;
+                __m128 zero = _mm_setzero_ps();
+                for (int32_t v = 0; v < vec_count; ++v) {
+                    _mm_store_ps(row_ptr + v * 4, zero);
+                }
+            }
+            a1[col * (a5 + 1)] = 1.0f;
+            a2[col] = 1;
+            active_cols[num_active++] = col;
+        }
+    }
+
+    int32_t n_blocks = lift_field<int32_t>(self, 0x14);
+    float* inv_diag = lift_field<float*>(self, 0x18);
+    float** blocks = lift_field<float**>(self, 0x20);
+
+    // Forward substitution
+    for (int32_t d = 0; d < n_blocks; ++d) {
+        int32_t row_base = d * n_blocks;
+        int32_t col_offset = 0;
+        for (int32_t c = 0; c < d; ++c) {
+            float* blk = blocks[row_base + c];
+            if (blk != nullptr && num_active > 0) {
+                __m128 m0 = _mm_load_ps(blk);
+                __m128 m1 = _mm_load_ps(blk + 4);
+                __m128 m2 = _mm_load_ps(blk + 8);
+                __m128 m3 = _mm_load_ps(blk + 12);
+                for (int32_t k = 0; k < num_active; ++k) {
+                    int32_t col = active_cols[k];
+                    if ((col >> 2) <= c) {
+                        __m128 src = _mm_load_ps(a1 + col * a5 + col_offset);
+                        __m128 dst = _mm_load_ps(a1 + col * a5 + 4 * d);
+                        dst = _mm_sub_ps(dst, _mm_mul_ps(_mm_shuffle_ps(src, src, 0x00), m0));
+                        dst = _mm_sub_ps(dst, _mm_mul_ps(_mm_shuffle_ps(src, src, 0x55), m1));
+                        dst = _mm_sub_ps(dst, _mm_mul_ps(_mm_shuffle_ps(src, src, 0xAA), m2));
+                        dst = _mm_sub_ps(dst, _mm_mul_ps(_mm_shuffle_ps(src, src, 0xFF), m3));
+                        _mm_store_ps(a1 + col * a5 + 4 * d, dst);
+                    }
+                }
+            }
+            col_offset += 4;
+        }
+
+        float* diag_blk = blocks[row_base + d];
+        for (int32_t k = 0; k < num_active; ++k) {
+            int32_t col = active_cols[k];
+            if ((col >> 2) <= d) {
+                __m128 xmm5 = _mm_load_ps(inv_diag + col_offset);
+                __m128 xmm2 = _mm_load_ps(diag_blk);
+                __m128 xmm6 = _mm_load_ps(diag_blk + 4);
+                __m128 xmm0 = _mm_load_ps(a1 + col * a5 + 4 * d);
+
+                __m128 xmm1 = _mm_mul_ps(xmm5, xmm0);
+                __m128 xmm4 = _mm_mul_ps(_mm_shuffle_ps(xmm1, xmm1, 0x00), xmm2);
+                xmm2 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm4), xmm5);
+                __m128 xmm3 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(xmm2, xmm2, 0x55), xmm6), xmm4);
+
+                xmm6 = _mm_load_ps(diag_blk + 8);
+                xmm1 = _mm_movelh_ps(xmm1, xmm2);
+                xmm4 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm3), xmm5);
+                xmm2 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(xmm4, xmm4, 0xAA), xmm6), xmm3);
+                xmm0 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm2), xmm5);
+                xmm0 = _mm_movehl_ps(xmm0, xmm4);
+                xmm1 = _mm_shuffle_ps(xmm1, xmm0, 0xCC);
+                _mm_store_ps(a1 + col * a5 + 4 * d, xmm1);
+            }
+        }
+    }
+
+    // Backward substitution
+    for (int32_t c = n_blocks - 1; c >= 0; --c) {
+        int32_t col_offset_4 = 4 * c;
+        int32_t r_offset = 4 * (n_blocks - 1);
+        int32_t blk_idx = (n_blocks - 1) * n_blocks + c;
+
+        for (int32_t r = n_blocks - 1; r > c; --r) {
+            float* blk = blocks[blk_idx];
+            if (blk != nullptr) {
+                for (int32_t k = 0; k < num_active; ++k) {
+                    __m128 xmm3 = _mm_load_ps(blk);
+                    __m128 xmm1 = _mm_load_ps(blk + 4);
+                    __m128 xmm4 = _mm_load_ps(blk + 8);
+                    __m128 xmm2 = _mm_load_ps(blk + 12);
+
+                    int32_t col = active_cols[k];
+                    __m128 xmm0 = _mm_load_ps(a1 + col * a5 + r_offset);
+                    xmm2 = _mm_mul_ps(xmm2, xmm0);
+                    xmm1 = _mm_mul_ps(xmm1, xmm0);
+                    xmm4 = _mm_mul_ps(xmm4, xmm0);
+                    xmm3 = _mm_mul_ps(xmm3, xmm0);
+
+                    xmm0 = _mm_add_ps(_mm_movelh_ps(xmm3, xmm1), _mm_movehl_ps(xmm1, xmm3));
+                    xmm1 = _mm_add_ps(_mm_movelh_ps(xmm4, xmm2), _mm_movehl_ps(xmm2, xmm4));
+                    xmm2 = _mm_add_ps(_mm_shuffle_ps(xmm0, xmm1, 0xDD), _mm_shuffle_ps(xmm0, xmm1, 0x88));
+
+                    __m128 dst = _mm_load_ps(a1 + col * a5 + col_offset_4);
+                    _mm_store_ps(a1 + col * a5 + col_offset_4, _mm_sub_ps(dst, xmm2));
+                }
+            }
+            blk_idx -= n_blocks;
+            r_offset -= 4;
+        }
+
+        float* diag_blk = blocks[blk_idx];
+        for (int32_t k = 0; k < num_active; ++k) {
+            int32_t col = active_cols[k];
+            __m128 xmm2 = _mm_load_ps(diag_blk + 12);
+            __m128 xmm0 = _mm_load_ps(a1 + col * a5 + col_offset_4);
+            __m128 xmm6 = _mm_load_ps(diag_blk + 8);
+            __m128 xmm7 = _mm_load_ps(diag_blk + 4);
+            __m128 xmm5 = _mm_load_ps(inv_diag + r_offset);
+
+            __m128 xmm1 = _mm_mul_ps(xmm5, xmm0);
+            __m128 xmm4 = _mm_mul_ps(_mm_shuffle_ps(xmm1, xmm1, 0xFF), xmm2);
+            xmm2 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm4), xmm5);
+            __m128 xmm3 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(xmm2, xmm2, 0xAA), xmm6), xmm4);
+            xmm4 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm3), xmm5);
+            xmm6 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(xmm4, xmm4, 0x55), xmm7), xmm3);
+            xmm0 = _mm_mul_ps(_mm_sub_ps(xmm0, xmm6), xmm5);
+
+            xmm0 = _mm_movelh_ps(xmm0, xmm4);
+            xmm1 = _mm_movehl_ps(xmm1, xmm2);
+            xmm0 = _mm_shuffle_ps(xmm0, xmm1, 0xCC);
+            _mm_store_ps(a1 + col * a5 + col_offset_4, xmm0);
+        }
+    }
+}
+} // namespace lift_00801840
