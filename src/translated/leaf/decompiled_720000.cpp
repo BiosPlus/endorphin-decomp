@@ -2305,3 +2305,74 @@ extern void __thiscall fn_00728410(void* self) {
         ext_006E7440(sub, 0xb);
 }
 } // namespace lift_00728410
+
+// [0x0072C110] sub_0072C110 (192 bytes)
+namespace lift_0072C110 {
+extern void ext_006B9D70(void);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* ext_006FE570(void* out_str, const char* path);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern char mem_008BCB18[];
+
+// @name HandlerRegistry::dispatchByExtension
+// @class HandlerRegistry
+// @summary Looks up a handler by file extension of a path and returns true if the handler exists and returns 0.
+// @field HandlerRegistry +0x00 void* handlerTable
+typedef int (__cdecl *HandlerFn)(uint32_t, void*, uint32_t);
+bool __thiscall fn_0072C110(void* self, uint32_t arg1, void* path, uint32_t arg3) {
+    char ext[0x50];
+    ext_006FE570(ext, (const char*)(intptr_t)ext_006E7460(path));
+    void* table = lift_field<void*>(self, 0x0);
+    HandlerFn fn = (HandlerFn)(uintptr_t)ext_00782E70(table, (uint32_t)ext_006E7460(ext), nullptr);
+    bool result = false;
+    if (fn && fn(arg1, path, arg3) == 0) result = true;
+    ext_006B9D70();
+    return result;
+}
+} // namespace lift_0072C110
+
+// [0x0072B990] sub_0072B990 (199 bytes)
+namespace lift_0072B990 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void ext_006D2160(void* self);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0(void* self);
+// Known callee 0x006DC2C0: Unknown::releaseChildrenAndDestroy_006DC2C0 (Sets the vtable, releases every child pointer in the array at +0xC8 (teardown + delete), frees that array buffer, clears the item list at +0xD0, then runs the base destructor.)
+extern void ext_006DC2C0(void* self);
+// Known callee 0x007641C0: sub_007641C0 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.)
+extern void ext_007641C0(void* self);
+// Vtable for this class (data reference, written to [self+0x00]).
+extern int mem_00996988;
+
+// @name Unknown::resetChildren_0072B990
+// @class Unknown
+// @summary Sets the vtable, notifies the owner at +0xF0, tears down each child in the pointer array at +0x160 (count at +0x150), resets the list and subobject at +0xF4, then calls releaseChildrenAndDestroy.
+// @field Unknown +0x00 void* vfptr
+// @field Unknown +0xF0 void* owner
+// @field Unknown +0x150 int32_t childCount
+// @field Unknown +0x160 void** children
+void fn_0072B990(void* self) {
+    lift_field<void*>(self, 0x00) = &mem_00996988;
+
+    void* owner = lift_field<void*>(self, 0xF0);
+    void** owner_vtbl = *reinterpret_cast<void***>(owner);
+    reinterpret_cast<void (*)(void*, int)>(owner_vtbl[1])(owner, 0);
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x150); ++i) {
+        void* child = lift_field<void**>(self, 0x160)[i];
+        if (child != nullptr) {
+            ext_006D80A0(static_cast<uint8_t*>(child) + 0x50);
+            ext_006B9D70(child);
+            ext_006A5C5C(child);
+        }
+    }
+
+    ext_006D2160(&lift_field<int32_t>(self, 0x150));
+    ext_007641C0(static_cast<uint8_t*>(self) + 0xF4);
+    ext_006DC2C0(self);
+}
+} // namespace lift_0072B990
