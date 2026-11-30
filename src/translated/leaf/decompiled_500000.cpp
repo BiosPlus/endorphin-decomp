@@ -8891,3 +8891,71 @@ void __cdecl fn_0050D8C0(void* arg1, void* outVec, const char* name, uint8_t cle
     }
 }
 } // namespace lift_0050D8C0
+
+// [0x00501DC0] sub_00501DC0 (250 bytes)
+namespace lift_00501DC0 {
+extern uint32_t mem_00AEBE94;
+extern uint32_t mem_00924FF4;
+
+extern uint32_t ext_006955D0(void);
+extern void ext_0049ECB0(void* begin, void* end, void* vec, void* owner);
+extern void ext_006A5C5C(void* p);
+extern void ext_0050EDF0(void* self);
+extern void ext_0065C620(void* self);
+extern void ext_00678DE0(void* self);
+extern void ext_0065F440(void* self);
+extern void ext_0067B1F0(void* self);
+
+// @name Unknown::destroyAndRelease
+// @class Unknown
+// @summary Destroys owned strings, entry ranges, and sub-objects, releases buffers, and runs base cleanup.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x10 uint32_t vtable_0x10
+// @field Unknown +0x1C uint8_t subobj_0x1C
+// @field Unknown +0x34 void* buf_0x34
+// @field Unknown +0x38 void* buf_0x38
+// @field Unknown +0x3C void* buf_0x3C
+// @field Unknown +0x40 uint8_t subobj_0x40
+// @field Unknown +0x44 uint8_t subobj_0x44
+// @field Unknown +0x78 uint8_t vec_0x78
+// @field Unknown +0x7C void* entry_begin
+// @field Unknown +0x80 void* entry_end
+// @field Unknown +0x84 void* entry_cap
+// @field Unknown +0x8C uint8_t str_0x8C
+void fn_00501DC0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0094EEC4u;
+    lift_field<uint32_t>(base, 0x10) = 0x0094EE90u;
+
+    mem_00AEBE94 = ext_006955D0();
+
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(base + 0x8C);
+
+    uint8_t* const vec78 = base + 0x78;
+    void* const entry_begin = lift_field<void*>(base, 0x7C);
+    if (entry_begin != nullptr) {
+        ext_0049ECB0(entry_begin, lift_field<void*>(vec78, 0x08), vec78, base);
+        ext_006A5C5C(lift_field<void*>(vec78, 0x04));
+    }
+    lift_field<void*>(vec78, 0x04) = nullptr;
+    lift_field<void*>(vec78, 0x08) = nullptr;
+    lift_field<void*>(vec78, 0x0C) = nullptr;
+
+    ext_0050EDF0(base + 0x44);
+    ext_0065C620(base + 0x40);
+
+    uint8_t* const sub1C = base + 0x1C;
+    void* const buf34 = lift_field<void*>(base, 0x34);
+    if (buf34 != nullptr) {
+        ext_006A5C5C(buf34);
+    }
+    lift_field<void*>(sub1C, 0x18) = nullptr;
+    lift_field<void*>(sub1C, 0x1C) = nullptr;
+    lift_field<void*>(sub1C, 0x20) = nullptr;
+
+    ext_00678DE0(sub1C);
+    ext_0065F440(base + 0x10);
+    ext_0067B1F0(base);
+}
+} // namespace lift_00501DC0
