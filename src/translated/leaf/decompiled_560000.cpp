@@ -3353,3 +3353,24 @@ void __thiscall fn_00569BB0(void* self) {
     reinterpret_cast<dtor_fn>(mem_00924FF4)(static_cast<uint8_t*>(self) + 0x8);
 }
 } // namespace lift_00569BB0
+
+// [0x00569D90] sub_00569D90 (91 bytes)
+namespace lift_00569D90 {
+// Known callee 0x00569BB0: destroyFieldsAndVectors (Destroys two vector-like containers, frees a third buffer, and destroys a std::string member.)
+extern void ext_00569BB0(void* self);
+// MSVCP80 std::basic_string<char>::~basic_string() IAT slot (thiscall dtor pointer)
+extern void* mem_00924FF4;
+
+// @name Unknown::destroyStringsThenFields
+// @class Unknown
+// @summary Destroys the std::string members at +0x70 and +0x54, then runs the field/vector teardown helper on the same object.
+// @field Unknown +0x54 std::string field_0x54
+// @field Unknown +0x70 std::string field_0x70
+void fn_00569D90(void* self) {
+    using StringDtor = void(__thiscall*)(void*);
+    auto* base = static_cast<unsigned char*>(self);
+    (*reinterpret_cast<StringDtor*>(&mem_00924FF4))(base + 0x70);
+    (*reinterpret_cast<StringDtor*>(&mem_00924FF4))(base + 0x54);
+    ext_00569BB0(self);
+}
+} // namespace lift_00569D90

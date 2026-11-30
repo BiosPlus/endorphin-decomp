@@ -1634,7 +1634,7 @@ struct Unknown_Fields {
     // +0x54  float                    field_0x54  (evidence: 0x004E3A30, 0x0051CCC0, 0x0051CD30, 0x00569F20, 0x006267B0, 0x00627970, 0x0063CA70, 0x007C9D80, 0x007CAF70, 0x007D48A0, 0x007D8470, 0x007D85B0) // CONFLICT: multiple definitions at +0x54
     // +0x54  float[4]                 field_0x54  (evidence: 0x0043B450) // CONFLICT: multiple definitions at +0x54
     // +0x54  int32_t                  field_0x54  (evidence: 0x006AA890, 0x006D93B0) // CONFLICT: multiple definitions at +0x54
-    // +0x54  std::string              field_0x54  (evidence: 0x004767E0, 0x00553FF0, 0x00554040, 0x006669B0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  std::string              field_0x54  (evidence: 0x004767E0, 0x00553FF0, 0x00554040, 0x00569D90, 0x006669B0) // CONFLICT: multiple definitions at +0x54
     // +0x54  std::uint32_t            field_0x54  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 field_0x54  (evidence: 0x004030F0, 0x0040BE90, 0x00415F97, 0x00419C20, 0x0053B1F0, 0x00622B40, 0x006296D0, 0x0067FA00, 0x006B2AF0, 0x006B4FF0, 0x006B6290, 0x006BB5D0, 0x006BB5F0, 0x006C3F10, 0x006F99B0, 0x00709F90, 0x0078D7A0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t                  field_0x54  (evidence: 0x00610D10, 0x006275A0, 0x00662FB0, 0x006B6320, 0x006D0370) // CONFLICT: multiple definitions at +0x54
@@ -1798,7 +1798,7 @@ struct Unknown_Fields {
     // +0x70  DWORD                    field_0x70  (evidence: 0x00422660) // CONFLICT: multiple definitions at +0x70
     // +0x70  double                   field_0x70  (evidence: 0x00766240, 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x70
     // +0x70  float                    field_0x70  (evidence: 0x004E3A30, 0x00547D10, 0x00554040, 0x006267B0, 0x00627970, 0x006298B0, 0x00629B10) // CONFLICT: multiple definitions at +0x70
-    // +0x70  std::string              field_0x70  (evidence: 0x00569F20) // CONFLICT: multiple definitions at +0x70
+    // +0x70  std::string              field_0x70  (evidence: 0x00569D90, 0x00569F20) // CONFLICT: multiple definitions at +0x70
     // +0x70  uint32_t                 field_0x70  (evidence: 0x004407C0, 0x00441020, 0x004BF760, 0x00587470, 0x00608010, 0x00608350, 0x006C3F10, 0x00716070) // CONFLICT: multiple definitions at +0x70
     // +0x70  uint8_t                  field_0x70  (evidence: 0x004767E0, 0x006667E0, 0x006669B0, 0x006B6A30, 0x006B7380, 0x006BA780, 0x006EA7C0, 0x007057F0) // CONFLICT: multiple definitions at +0x70
     // +0x70  void                     field_0x70  (evidence: 0x0071E510) // CONFLICT: multiple definitions at +0x70
