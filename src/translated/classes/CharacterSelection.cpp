@@ -153,3 +153,34 @@ void fn_00692F10(void* self, void* arg1) {
     }
 }
 } // namespace lift_00692F10
+
+// [0x004EE050]
+namespace lift_004EE050 {
+// @name CharacterSelection::vfunc_1_off_18
+// @class CharacterSelection
+// @summary Queries arg0 vtable slot 15 with +0x24, calls sub_004EDC90 on CharacterSelection base (-0x18), and if +0x34 is non-null invokes its vtable slot 0.
+// @field CharacterSelection +0x3c DWORD field_0x3c
+// @field CharacterSelection +0x4c void* field_0x4c
+
+extern void __thiscall ext_004EDC90(void* self);
+
+void __thiscall fn_004EE050(void* self, void* arg0) {
+    using QueryFn = void (__thiscall*)(void* self, void* out);
+    using VFn = void (__thiscall*)(void* self);
+
+    auto* base = static_cast<unsigned char*>(self);
+
+    void** arg_vtbl = *reinterpret_cast<void***>(arg0);
+    auto slot15 = reinterpret_cast<QueryFn>(arg_vtbl[15]);
+    slot15(arg0, base + 0x24);
+
+    ext_004EDC90(base - 0x18);
+
+    void* obj = *reinterpret_cast<void**>(base + 0x34);
+    if (obj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto slot0 = reinterpret_cast<VFn>(vtbl[0]);
+        slot0(obj);
+    }
+}
+} // namespace lift_004EE050
