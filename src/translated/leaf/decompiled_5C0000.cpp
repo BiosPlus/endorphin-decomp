@@ -43,6 +43,7 @@ extern void __thiscall fn_005CF3E0(void* self) {
 } // namespace lift_005CF3E0
 #include <cstddef>
 #include <cstring>
+#include <bit>
 
 // [0x005CF930] sub_005CF930 (14 bytes)
 namespace lift_005CF930 {
@@ -5462,3 +5463,42 @@ void* __thiscall fn_005CFBE0(void* self) {
     return dst;
 }
 } // namespace lift_005CFBE0
+
+// [0x005C3DB0]
+namespace lift_005C3DB0 {
+// @name Unknown::TransformPointAndQuerySubobject
+// @class Unknown
+// @summary Transforms a 3D point into local space using subobject vfunc5's matrix and queries the subobject at +0x15C.
+// @field Unknown +0x04 void* subobject_vtable_0x04
+// @field Unknown +0x15C void* field_0x15C
+
+
+extern DWORD mem_00B40640;
+
+extern void __thiscall ext_00694480(void* self, const float* mat);
+extern DWORD __thiscall ext_005B2130(void* self, DWORD arg);
+
+float __thiscall fn_005C3DB0(void* self, const float* pos) {
+    void* target = lift_field<void*>(self, 0x15C);
+    if (target == nullptr) {
+        return 0.0f;
+    }
+
+    float vec[4];
+    vec[0] = pos[0];
+    vec[1] = pos[1];
+    vec[2] = pos[2];
+    vec[3] = 1.0f;
+
+    void* subobj = static_cast<char*>(self) + 0x4;
+    auto vtable = *reinterpret_cast<void***>(subobj);
+    using Vfunc5Fn = const float* (__thiscall*)(void*, DWORD);
+    auto vfunc5 = reinterpret_cast<Vfunc5Fn>(vtable[5]);
+    const float* mat = vfunc5(subobj, mem_00B40640);
+
+    ext_00694480(vec, mat);
+
+    DWORD res = ext_005B2130(target, static_cast<DWORD>(reinterpret_cast<uintptr_t>(vec)));
+    return std::bit_cast<float>(res);
+}
+} // namespace lift_005C3DB0
