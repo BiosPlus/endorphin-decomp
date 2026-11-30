@@ -1271,3 +1271,18 @@ void __thiscall fn_0058EB60(void* self, void* node) {
     }
 }
 } // namespace lift_0058EB60
+
+// [0x00626410]
+namespace lift_00626410 {
+// @name AnimatableTransform::vfunc_4_off_4
+// @class AnimatableTransform
+// @summary Forwards three arguments to ObjectNode::vfunc_4_off_4 and returns the first argument.
+
+
+extern void* __stdcall ext_00585A80(void* arg1, uint32_t arg2, uint32_t arg3);
+
+void* __stdcall fn_00626410(void* arg1, uint32_t arg2, uint32_t arg3) {
+    ext_00585A80(arg1, arg2, arg3);
+    return arg1;
+}
+} // namespace lift_00626410
