@@ -4004,3 +4004,60 @@ extern void* __thiscall fn_006E6F00(void* self, void* out, uint8_t fallback) {
     return out;
 }
 } // namespace lift_006E6F00
+
+// [0x006E3EA0]
+namespace lift_006E3EA0 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006E3F40(void* self, void* edx, uint8_t flag);
+
+// @name sub_006E3EA0
+// @summary Initializes an output double array based on the object's mode (+0x54) and element count.
+// @field +0x38 uint32_t field_0x38
+// @field +0x54 uint32_t field_0x54
+
+extern void __fastcall fn_006E3EA0(void* self, void* /*edx*/, double* out) {
+    using VFunc0x14 = int32_t(__fastcall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+    int32_t count = reinterpret_cast<VFunc0x14>(vtable[0x14 / 4])(self);
+
+    if (count == 0 && lift_field<uint32_t>(self, 0x38) != 0) {
+        count = 1;
+    }
+
+    uint32_t mode = lift_field<uint32_t>(self, 0x54);
+    switch (mode) {
+        case 0:
+        case 1:
+        case 2: {
+            if (count <= 0) {
+                return;
+            }
+            uint32_t n = static_cast<uint32_t>(count) & 0x1FFFFFFFu;
+            for (uint32_t i = 0; i < n; ++i) {
+                out[i] = 0.0;
+            }
+            break;
+        }
+        case 3: {
+            if (count <= 0) {
+                return;
+            }
+            for (int32_t i = 0; i < count; ++i) {
+                out[i] = 1.0;
+            }
+            break;
+        }
+        case 4: {
+            out[0] = 0.0;
+            out[1] = 0.0;
+            out[2] = 0.0;
+            out[3] = 1.0;
+            break;
+        }
+        default:
+            (void)ext_006CA6A0;
+            (void)ext_006E3F40;
+            break;
+    }
+}
+} // namespace lift_006E3EA0
