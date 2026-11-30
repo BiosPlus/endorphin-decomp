@@ -4660,3 +4660,65 @@ void* fn_00421E00(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00421E00
+
+// [0x00429250] sub_00429250 (244 bytes)
+namespace lift_00429250 {
+// @name Vector36::insertKeyedOrThrow_00429250
+// @class Vector36
+// @summary Builds a 36-byte keyed record from (key dword, two flag bytes, std::string) and inserts it sorted; if not inserted and flag is set, builds an exception message and throws.
+
+// Known callee 0x00429050: Vector36::tryInsertSorted (Finds the sorted position for a 36-byte value; inserts it there unless the element already at that position has a key <= the value's key. Returns true if inserted.)
+extern bool ext_00429050(void* self, const void* record);
+// Known callee 0x00664C30: sub_00664C30 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).) cdecl: (out, key)
+extern void* ext_00664C30(void* out_str, uint32_t key);
+// Known callee 0x00420530: getStaticBoolString_00ACCBA4 (Lazy-initializes a static string at 0x00ACCBA4 with atexit cleanup and returns its address.)
+extern void* ext_00420530(void);
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (Builds msg = arg1 + lit2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, and sets the vtable to 0x0092C4C4. Returns self.)
+extern void* ext_004142E0(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+// MSVCP80 IAT slots: std::string copy-ctor and dtor (called through the slot, as in the original).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+// Throw-info address passed to _CxxThrowException.
+extern int mem_009D1278;
+
+bool fn_00429250(void* self, const void* arg1, const void* arg2, uint8_t flag) {
+    // Local frame, offsets mirror the original stack slots (esp+N -> frame[N]).
+    alignas(8) uint8_t frame[0x80] = {};
+
+    const uint32_t key = *static_cast<const uint32_t*>(arg1);
+    const uint8_t* rec_in = static_cast<const uint8_t*>(arg2);
+
+    // Record at frame+0x28 (36 bytes): key, two flag bytes, std::string at +0x0C.
+    lift_field<uint32_t>(frame, 0x28) = key;
+    lift_field<uint8_t>(frame, 0x2C) = rec_in[0];
+    lift_field<uint8_t>(frame, 0x2E) = rec_in[2];
+    lift_field<uint8_t>(frame, 0x31) = rec_in[1];
+
+    // Copy-construct the string (src = arg2 + 4) into frame+0x34 via the MSVCP80 slot.
+    using CopyCtorFn = void (*)(void* self_obj, const void* src);
+    (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(frame + 0x34, rec_in + 4);
+
+    bool inserted = ext_00429050(self, frame + 0x28);
+
+    // Destroy the temporary string (original passes frame+0x30 to the dtor slot).
+    using DtorFn = void (*)(void* self_obj);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(frame + 0x30);
+
+    if (inserted) {
+        return true;
+    }
+    if (flag == 0) {
+        return false;
+    }
+
+    // Throw path: build message and raise.
+    void* outStr = ext_00664C30(frame + 0x10, key);
+    void* global = ext_00420530();
+    ext_004142E0(frame + 0x54, global, outStr);
+    ext_006A6DD2(frame + 0x50, &mem_009D1278);
+    return false;
+}
+} // namespace lift_00429250
