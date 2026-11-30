@@ -2657,7 +2657,7 @@ struct Unknown_Fields {
     // +0xAC  DWORD                    field_0xAC  (evidence: 0x006D59C0, 0x007336A0, 0x00734530, 0x0074F850) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    field_0xAC  (evidence: 0x00751230) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  float                    field_0xAC  (evidence: 0x00499960, 0x00608010) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  int32_t                  field_0xAC  (evidence: 0x007CDB70) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  int32_t                  field_0xAC  (evidence: 0x0073C9F0, 0x007CDB70) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 field_0xAC  (evidence: 0x005CE940, 0x0072D520, 0x0072DB80, 0x0073CD30, 0x0074B6F0, 0x007554F0, 0x00757590, 0x00759B50, 0x007641D0, 0x00776A90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00441C10, 0x0044CE90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void                     field_0xAC  (evidence: 0x0070E710) // CONFLICT: multiple definitions at +0xAC

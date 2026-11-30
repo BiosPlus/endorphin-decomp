@@ -1245,3 +1245,106 @@ void fn_00736B40(void* obj) {
     ext_006B9D70(ext_buf);
 }
 } // namespace lift_00736B40
+
+// [0x0073C9F0] sub_0073C9F0 (352 bytes)
+namespace lift_0073C9F0 {
+extern void* ext_006FDF70(void* self, void* key);
+extern void* ext_006FDE80(void* self);
+extern bool ext_00726770(void* self, uint32_t key);
+extern int32_t __fastcall ext_00715550(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+extern void __fastcall ext_006EF800(void* self, int edx_unused, int32_t value);
+extern uint32_t ext_00726900(void* self);
+extern int32_t ext_00726AE0(void* self);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_00726840(void* self);
+extern int32_t ext_006FD480(void* self, int32_t arg1);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// Address arithmetic done on integers so that null bases behave like the
+// original 32-bit address computation (no UB on nullptr + offset).
+static inline void* ptr_add(const void* p, uintptr_t off) {
+    return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) + off);
+}
+
+// Subobject passed as `this` to the helper calls: *(self + 0xAC) + 4.
+static inline void* sub_of(void* self) {
+    return ptr_add(handle_to_ptr(lift_field<int32_t>(self, 0xAC)), 0x04);
+}
+
+// @name Unknown::ensureChildAndSyncEntries_0073C9F0
+// @class Unknown
+// @summary Finds or creates the owner's entry and its 0x48-byte child, then either repopulates the child's array from the subobject's indexed values or appends one element when the child already exists.
+// @field Unknown +0xAC int32_t field_0xAC
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+// @field ChildEntry +0x38 int32_t field_0x38
+// @field ChildEntry +0x40 int32_t field_0x40
+// @field ChildEntry +0x44 uint32_t field_0x44
+bool fn_0073C9F0(void* self, int32_t owner) {
+    void* owner_ptr = handle_to_ptr(owner);
+
+    void* entry = ext_006FDF70(owner_ptr, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(owner_ptr);
+        entry = ext_006FDF70(owner_ptr, key);
+    }
+
+    if (ext_00726770(sub_of(self), 0x00AADC60u)) {
+        int32_t child = ext_00715550(entry);
+        void* base = handle_to_ptr(child);
+        if (base == nullptr) {
+            void* obj = ext_006A5C62(0x48);
+            if (obj != nullptr) {
+                lift_field<int32_t>(obj, 0x00) = 0;
+                lift_field<int32_t>(obj, 0x04) = 0;
+
+                void* a = ptr_add(obj, 0x08);
+                ext_006D2130(a, 0x10, 0x04);
+                lift_field<int32_t>(a, 0x14) = ptr_to_handle(ptr_add(a, 0x10));
+
+                void* b = ptr_add(obj, 0x20);
+                ext_0078D720(b, 0x10);
+
+                lift_field<int32_t>(obj, 0x40) = 0;
+                lift_field<int32_t>(obj, 0x38) = 0;
+                lift_field<int32_t>(obj, 0x04) = 2;
+                lift_field<uint32_t>(obj, 0x44) = 0x3ff00000u;
+            }
+            ext_006EF800(entry, 0, ptr_to_handle(obj));
+            base = obj;
+        }
+
+        // Repopulate the child's array from the subobject's indexed values.
+        void* arr = ptr_add(base, 0x20);
+        int32_t count = static_cast<int32_t>(ext_00726900(sub_of(self)));
+        for (int32_t n = count; n > 0; --n) {
+            int32_t val = ext_00726AE0(sub_of(self));
+            ext_006D2170(arr, lift_field<int32_t>(arr, 0x00), &val);
+        }
+        ext_00726840(sub_of(self));
+    } else {
+        int32_t child = ext_00715550(entry);
+        if (child != 0) {
+            void* container = ptr_add(handle_to_ptr(child), 0x20);
+            int32_t last = ext_006FD480(owner_ptr, 0) - 1;
+            if (last >= 0) {
+                int32_t val = last;
+                ext_006D2170(container, lift_field<int32_t>(container, 0x00), &val);
+            }
+        }
+    }
+    return true;
+}
+} // namespace lift_0073C9F0
