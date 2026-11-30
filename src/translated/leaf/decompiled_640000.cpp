@@ -5448,3 +5448,40 @@ void fn_00644D50(void* self, const char* a1) {
     ext_00475960(vec, &tmp, &staticObj, true);
 }
 } // namespace lift_00644D50
+
+// [0x00644CA0] sub_00644CA0 (165 bytes)
+namespace lift_00644CA0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD mem_00B53BF8; // guard word: bit 0 = static init done
+extern DWORD mem_00B53BF4; // function-local static object (first DWORD = 0x0097D4BC after init)
+// IAT slots for MSVCP80 basic_string ctor/dtor; replaced by std::string below (metadata reference only).
+extern DWORD mem_00924FE4;
+extern DWORD mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorWithStaticInit_00644CA0
+// @class Unknown
+// @summary Lazily initializes a function-local static, builds a std::string from name, and inserts it into the sorted vector owned by this (throws on duplicate).
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_00644CA0(void* self, const char* name) {
+    // One-time initialization of the function-local static at mem_00B53BF4.
+    if ((mem_00B53BF8 & 1u) == 0) {
+        mem_00B53BF8 |= 1u;
+        ext_0067A670(&mem_00B53BF4, 0);
+        mem_00B53BF4 = 0x0097D4BCu;
+    }
+
+    // Build the temporary std::string from name (destroyed at scope exit).
+    // Replaces the original MSVCP80 ctor (mem_00924FE4) / dtor (mem_00924FF4) IAT calls.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(name);
+
+    // The vector pointer lives at this+0x00; it is passed as the callee's self.
+    void* vec = *reinterpret_cast<void**>(self);
+    int scratch = 0;
+    ext_00475960(vec, &tmp, &scratch, true);
+}
+} // namespace lift_00644CA0
