@@ -4306,3 +4306,43 @@ void fn_007B7790(uint16_t arg1) {
     }
 }
 } // namespace lift_007B7790
+
+// [0x007B77D0] sub_007B77D0 (96 bytes)
+namespace lift_007B77D0 {
+// Known callee 0x0079EBE0: sub_0079EBE0 (Calls ext_0079EBD0 to get a pointer-sized address and returns the int32 stored at it.)
+extern int32_t ext_0079EBE0(void);
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x007BAE30: copyU16 (Copies a 16-bit value from src to dst.)
+extern void ext_007BAE30(const uint16_t* src, uint16_t* dst);
+// IAT slot holding MSVCR80 fread (original asm: call dword ptr [0x9252ac]).
+extern uint32_t mem_009252AC;
+// .rdata constant 0x00999788: element size passed to fread (2).
+extern uint32_t mem_00999788;
+// Global flag at 0x00B61219 (byte).
+extern uint8_t mem_00B61219;
+
+typedef size_t (*FreadFn)(void* buf, size_t size, size_t count, void* stream);
+
+// @name readStreamWordOrFail
+// @summary Gets a stream handle from ext_0079EBE0, attempts a 2-byte fread into a local, and returns the 16-bit value copied via copyU16; on read failure reports via ext_007AA510(13) and returns 0 unless mem_00B61219 is set.
+uint16_t fn_007B77D0(void) {
+    uint32_t stream = static_cast<uint32_t>(ext_0079EBE0());
+    uint16_t buf = 0;
+    uint16_t dst = 0;
+
+    FreadFn fread_fn = reinterpret_cast<FreadFn>(static_cast<uintptr_t>(mem_009252AC));
+    size_t n = fread_fn(&buf, static_cast<size_t>(mem_00999788), 1,
+                        reinterpret_cast<void*>(static_cast<uintptr_t>(stream)));
+
+    if (n != 1) {
+        ext_007AA510(13);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+
+    ext_007BAE30(&buf, &dst);
+    return dst;
+}
+} // namespace lift_007B77D0
