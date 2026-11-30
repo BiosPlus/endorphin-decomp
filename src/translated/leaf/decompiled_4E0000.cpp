@@ -6370,3 +6370,111 @@ void sub_004EBAB0(void* owner, std::string* out_str) {
     *out_str = oss.str();
 }
 } // namespace lift_004EBAB0
+
+// [0x004E6E90]
+namespace lift_004E6E90 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_006622F0(void* self, uint32_t arg);
+extern void __thiscall ext_004E5AE0(void* self);
+extern void __cdecl ext_006A5C5C(void* p);
+extern void __thiscall ext_004E35B0(void* self);
+extern void __thiscall ext_00495250(void* self);
+extern void __thiscall ext_005B1870(void* self);
+extern void __thiscall ext_004E51E0(void* self);
+extern void __thiscall ext_005A9970(void* self);
+extern void __thiscall ext_005A6650(void* self);
+extern void __thiscall ext_004C2330(void* self);
+
+// @name sub_004E6E90
+// @summary Destructor that resets vtables, unregisters from global subobject, frees owned buffers and members, and calls base destructor.
+// @field Self +0x000 void* vtable_0
+// @field Self +0x004 void* vtable_4
+// @field Self +0x008 void* vtable_8
+// @field Self +0x00C void* vtable_C
+// @field Self +0x150 void* vtable_150
+// @field Self +0x154 void* vtable_154
+// @field Self +0x158 void* vtable_158
+// @field Self +0x180 void* vtable_180
+// @field Self +0x184 void* vtable_184
+// @field Self +0x188 void* vtable_188
+// @field Self +0x18C char[0x10] field_0x18C
+// @field Self +0x19C char[0x65C] field_0x19C
+// @field Self +0x7F8 char[0x13C] field_0x7F8
+// @field Self +0x934 char[0x50] field_0x934
+// @field Self +0x984 void* field_0x984
+// @field Self +0x988 void* field_0x988
+// @field Self +0x98C void* field_0x98C
+// @field Self +0x9A8 char[0x08] field_0x9A8
+// @field Self +0x9AC void* field_0x9AC
+// @field Self +0x9B4 void* field_0x9B4
+// @field Self +0x9B8 void* field_0x9B8
+// @field Self +0x9BC void* field_0x9BC
+// @field Self +0x9E0 char[0x194] field_0x9E0
+// @field Self +0xB74 void* field_0xB74
+// @field Self +0xB78 void* field_0xB78
+void __thiscall fn_004E6E90(void* self)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* sub_184 = base + 0x184;
+
+    *reinterpret_cast<uint32_t*>(base + 0x000) = 0x0094AF44u;
+    *reinterpret_cast<uint32_t*>(base + 0x004) = 0x0094AEFCu;
+    *reinterpret_cast<uint32_t*>(base + 0x008) = 0x0094AEBCu;
+    *reinterpret_cast<uint32_t*>(base + 0x00C) = 0x0094AE6Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x0094AE58u;
+    *reinterpret_cast<uint32_t*>(base + 0x154) = 0x0094AE48u;
+    *reinterpret_cast<uint32_t*>(base + 0x158) = 0x0094AE1Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x180) = 0x0094AE14u;
+    *reinterpret_cast<uint32_t*>(sub_184) = 0x0094AE0Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x188) = 0x0094AE00u;
+
+    if (ext_00594000() != 0) {
+        uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_006622F0(global_obj + 0x1C8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_184)));
+    }
+
+    void* obj_b78 = *reinterpret_cast<void**>(base + 0xB78);
+    if (obj_b78 != nullptr) {
+        ext_004E5AE0(obj_b78);
+        ext_006A5C5C(obj_b78);
+    }
+
+    void* obj_b74 = *reinterpret_cast<void**>(base + 0xB74);
+    if (obj_b74 != nullptr) {
+        ext_004E35B0(obj_b74);
+        ext_006A5C5C(obj_b74);
+    }
+
+    ext_00495250(base + 0x9E0);
+
+    void* buf_9b4 = *reinterpret_cast<void**>(base + 0x9B4);
+    if (buf_9b4 != nullptr) {
+        ext_006A5C5C(buf_9b4);
+    }
+    *reinterpret_cast<uint32_t*>(base + 0x9B4) = 0u;
+    *reinterpret_cast<uint32_t*>(base + 0x9B8) = 0u;
+    *reinterpret_cast<uint32_t*>(base + 0x9BC) = 0u;
+
+    uint8_t* slot_9a8 = base + 0x9A8;
+    void* listener_9ac = *reinterpret_cast<void**>(slot_9a8 + 0x04);
+    if (listener_9ac != nullptr) {
+        using VMethod78 = void(__thiscall*)(void*, void*);
+        void** vtbl = *reinterpret_cast<void***>(listener_9ac);
+        reinterpret_cast<VMethod78>(vtbl[0x78 / sizeof(void*)])(listener_9ac, slot_9a8);
+    }
+
+    void* buf_984 = *reinterpret_cast<void**>(base + 0x984);
+    if (buf_984 != nullptr) {
+        ext_006A5C5C(buf_984);
+    }
+    *reinterpret_cast<uint32_t*>(base + 0x984) = 0u;
+    *reinterpret_cast<uint32_t*>(base + 0x988) = 0u;
+    *reinterpret_cast<uint32_t*>(base + 0x98C) = 0u;
+
+    ext_005B1870(base + 0x934);
+    ext_004E51E0(base + 0x7F8);
+    ext_005A9970(base + 0x19C);
+    ext_005A6650(base + 0x18C);
+    ext_004C2330(base);
+}
+} // namespace lift_004E6E90
