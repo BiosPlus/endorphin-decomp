@@ -7849,3 +7849,43 @@ void fn_0060B750(void* self, const char* name) {
     reinterpret_cast<StrDtor>(static_cast<intptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_0060B750
+
+// [0x006088E0] sub_006088E0 (165 bytes)
+namespace lift_006088E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00B47818;
+extern int mem_00B47814;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 std::string(const char*) and ~std::string() via IAT slots.
+using StrCtorFn = void(__thiscall*)(void*, const char*);
+using StrDtorFn = void(__thiscall*)(void*);
+
+// @name Unknown::InsertStaticGuardedNameIntoSortedVectorThrowing_006088E0
+// @class Unknown
+// @summary Thiscall helper taking one stack argument (a const char* name). On first use it initialises the static object at mem_00B47814 (guard dword mem_00B47818 bit 0), then builds a temporary std::string from the name and inserts it into the sorted vector referenced by self->pVector with the throw-on-duplicate flag set.
+// @field Unknown +0x00 void* pVector
+void fn_006088E0(void* self, const char* name) {
+    // One-time static initialisation guard.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00B47818) & 1u) == 0) {
+        *reinterpret_cast<uint32_t*>(&mem_00B47818) |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B47814));
+        *reinterpret_cast<uint32_t*>(&mem_00B47814) = 0x009715E4u;
+    }
+
+    // Temporary MSVCP80 std::string built from the name.
+    alignas(8) unsigned char str[32] = {};
+    auto ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    ctor(str, name);
+
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, str, reinterpret_cast<const void*>(&mem_00B47814), true);
+
+    dtor(str);
+}
+} // namespace lift_006088E0
