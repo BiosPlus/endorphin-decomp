@@ -31,7 +31,7 @@ struct AnimatableTransformSub_Fields {
     // +0x154 DWORD field_0x154        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x154
     // +0x154 uint32_t                 vtable_154  (evidence: 0x005C0E70) // CONFLICT: multiple definitions at +0x154
     // +0x158 float field_0x158        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x158
-    // +0x158 uint32_t                 field_0x158  (evidence: 0x005C0E70) // CONFLICT: multiple definitions at +0x158
+    // +0x158 uint32_t                 field_0x158  (evidence: 0x00485540, 0x005C0E70) // CONFLICT: multiple definitions at +0x158
     // +0x15C float field_0x15c        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  tree_0x15c  (evidence: 0x005C0E70) // CONFLICT: multiple definitions at +0x15C
     // +0x160 float field_0x160        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x160

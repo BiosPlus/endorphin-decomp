@@ -1749,3 +1749,130 @@ extern void fn_004824B0(void* self, uint8_t flag) {
     ext_00666120(value);
 }
 } // namespace lift_004824B0
+
+// [0x00485540] ToolEngine::vfunc_59 (446 bytes)
+namespace lift_00485540 {
+// Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string into target+0x28 and sets the flag byte at target+0x04).
+extern void ext_005B18E0(void* self, const std::string& src);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk to MFC80!ord_762, cdecl operator new).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x005C0E70: AnimatableTransformSub::AnimatableTransformSub (constructs in place and returns this).
+extern void* ext_005C0E70(void* self);
+// Known callee 0x005CF150: sub_005CF150 (185B constructor for the 0xB4-byte object; returns this).
+extern void* ext_005CF150(void* self);
+// Known callee 0x005B6750: sub_005B6750 (47B).
+extern void ext_005B6750(void* self, void* arg);
+// Known callee 0x005B5990: sub_005B5990 (118B).
+extern void ext_005B5990(void* self, void* arg);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (push_back of a 4-byte element; valuePtr points at the element).
+extern void ext_0041A920(void* self, const void* valuePtr);
+// Known callee 0x00483D20: sub_00483D20 (2350B; takes a pointer to the local vector and a flag).
+extern void ext_00483D20(void* self, void* vec, uint32_t flag);
+// Known callee 0x00531AE0: PointerVector::destroyAndFree (destroys non-null entries, frees the buffer, zeroes begin/end/cap).
+extern void ext_00531AE0(void* self);
+// MSVCR80!_invalid_parameter_noinfo, reached through an IAT slot.
+extern void (*mem_00925134)(void);
+// MSVCP80 std::string ctor/dtor IAT slots (boilerplate; replaced by std::string below, referenced for metadata only).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Address of the .rdata string literal used to build the local std::string.
+static constexpr uint32_t kLiteralStr = 0x009349D8;
+
+static inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Reads the function pointer at byte offset `byteOffset` of obj's vtable.
+static inline void* vslot(void* obj, uint32_t byteOffset) {
+    const uint32_t vt = lift_field<uint32_t>(obj, 0);
+    return as_ptr(lift_field<uint32_t>(as_ptr(vt), byteOffset));
+}
+
+// @name ToolEngine::vfunc_59
+// @class ToolEngine
+// @summary Builds two new helper objects, wires them to the target and to this's embedded provider, then dispatches each child of the single cast element in the provider's vector.
+// @field ToolEngine +0x00 void* vptr
+// @field ToolEngine +0x10 void* field_0x10
+// @field AnimatableTransformSub +0x158 uint32_t field_0x158
+// @field Unknown +0x6C uint32_t field_0x6C
+// @field ElementVector +0x04 uint32_t begin
+// @field ElementVector +0x08 uint32_t end
+// @field Unknown +0x80 uint32_t children_begin
+// @field Unknown +0x84 uint32_t children_end
+void fn_00485540(void* self, void* target) {
+    // Metadata-only references to the std::string ctor/dtor slots (not real accesses).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    // Local std::string built from the literal, handed to AssignStringAndSetFlag on target.
+    {
+        std::string text(reinterpret_cast<const char*>(as_ptr(kLiteralStr)));
+        ext_005B18E0(target, text);
+    }
+
+    // Local pointer vector (begin at +4, end at +8, cap at +0xC).
+    uint32_t vec[4] = {0, 0, 0, 0};
+
+    // First helper object (0x220 bytes), constructed in place when allocation succeeds.
+    void* obj1 = nullptr;
+    if (void* raw1 = ext_006A5C62(0x220)) {
+        obj1 = ext_005C0E70(raw1);
+    }
+
+    // Second helper object (0xB4 bytes).
+    void* obj2 = nullptr;
+    if (void* raw2 = ext_006A5C62(0xB4)) {
+        obj2 = ext_005CF150(raw2);
+    }
+    ext_005B6750(obj1, obj2);
+
+    // Sub-object at obj1+0x158 receives the target and gets its back-pointer slot set.
+    const uint32_t p = lift_field<uint32_t>(obj1, 0x158);
+    ext_005B5990(as_ptr(p + 0x24), target);
+    lift_field<uint32_t>(as_ptr(p), 0x6C) = (p != 0) ? p + 4 : 0;
+
+    // Push obj1+0xC into the local vector.
+    uint32_t element = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj1) + 0x0C);
+    ext_0041A920(vec, &element);
+
+    // Store the vector into self via the base helper, with flag 1.
+    ext_00483D20(self, vec, 1);
+
+    // Virtual call on self: slot 0xE8 with (target, 0).
+    reinterpret_cast<void (*)(void*, void*, uint32_t)>(vslot(self, 0xE8))(self, target, 0);
+
+    // Embedded provider at self+0x10: vtable slot 0x14 returns the element vector.
+    void* provider = static_cast<uint8_t*>(self) + 0x10;
+    void* elemVec = reinterpret_cast<void* (*)(void*)>(vslot(provider, 0x14))(provider);
+
+    const uint32_t begin = lift_field<uint32_t>(elemVec, 0x04);
+    const uint32_t end = lift_field<uint32_t>(elemVec, 0x08);
+    if (begin != 0 && (static_cast<int32_t>(end - begin) >> 2) == 1) {
+        if (begin > end) mem_00925134();
+        if (begin >= end) mem_00925134();
+
+        // The single element is itself an object holding a child range.
+        const uint32_t elem = lift_field<uint32_t>(as_ptr(begin), 0);
+        uint32_t cur = lift_field<uint32_t>(as_ptr(elem), 0x80);
+        if (cur > lift_field<uint32_t>(as_ptr(elem), 0x84)) mem_00925134();
+
+        for (;;) {
+            const uint32_t childEnd = lift_field<uint32_t>(as_ptr(elem), 0x84);
+            if (lift_field<uint32_t>(as_ptr(elem), 0x80) > childEnd) mem_00925134();
+            if (cur == childEnd) break;
+            if (cur >= childEnd) mem_00925134();
+
+            // Dispatch child->vfunc(0x68 slot)(1).
+            const uint32_t child = lift_field<uint32_t>(as_ptr(cur), 0);
+            reinterpret_cast<void (*)(void*, uint32_t)>(vslot(as_ptr(child), 0x68))(as_ptr(child), 1);
+
+            if (cur >= lift_field<uint32_t>(as_ptr(elem), 0x84)) mem_00925134();
+            cur += 4;
+        }
+    }
+
+    // Destroy the local vector.
+    ext_00531AE0(vec);
+}
+} // namespace lift_00485540
