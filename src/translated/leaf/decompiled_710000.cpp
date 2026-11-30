@@ -5496,3 +5496,91 @@ void* fn_0071E380(void* self, int32_t arg1) {
     return self;
 }
 } // namespace lift_0071E380
+
+// [0x007122B0]
+namespace lift_007122B0 {
+// @name Unknown::makeUniqueName_007122B0
+// @class Unknown
+// @summary Trims whitespace from a string, ensures it is non-empty, and appends/increments a numeric suffix until unique among sibling objects.
+// @field Unknown +0xC0 int32_t field_0xC0
+// @field Unknown +0xD0 void** field_0xD0
+
+
+extern void* __fastcall ext_00711BC0(void* self);
+extern void ext_006A7270();
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __fastcall ext_00712000(void* self);
+extern int32_t __thiscall ext_006BA7C0(void* self, const char* other);
+
+extern int (__cdecl* mem_009251E4)(const char*);
+extern int (__cdecl* mem_00925218)(char*, const char*, ...);
+
+extern void __thiscall fn_007122B0(void* self, void* nameObj) {
+    void* obj = ext_00711BC0(self);
+    int32_t count = 0;
+    if (obj != nullptr) {
+        count = lift_field<int32_t>(obj, 0xC0);
+    }
+
+    ext_006A7270();
+    char buf[1024];
+    const char* src = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(nameObj)));
+    std::strcpy(buf, src);
+
+    char* p = buf;
+    while (*p == ' ') {
+        ++p;
+    }
+
+    size_t len = std::strlen(p);
+    while (len > 1 && p[len - 1] == ' ') {
+        p[--len] = '\0';
+    }
+
+    if (std::strlen(p) == 0) {
+        mem_00925218(p, reinterpret_cast<const char*>(0x00AABD68));
+    }
+
+    ext_006B9EC0(nameObj, p);
+
+    int32_t idx = static_cast<int32_t>(std::strlen(p));
+    int32_t digits = 0;
+    while (idx > 0 && p[idx - 1] >= '0' && p[idx - 1] <= '9') {
+        --idx;
+        ++digits;
+    }
+
+    char* suffix = p + idx;
+    int32_t num = 0;
+    if (digits > 0) {
+        num = mem_009251E4(suffix) + 1;
+    } else {
+        suffix[0] = ' ';
+        suffix[1] = '\0';
+        num = 1;
+        ++suffix;
+    }
+
+    bool found = false;
+    do {
+        found = false;
+        for (int32_t i = 0; i < count; ++i) {
+            void** items = lift_field<void**>(obj, 0xD0);
+            void* item = items[i];
+            if (item != self) {
+                uint32_t otherName = ext_00712000(item);
+                if (ext_006BA7C0(nameObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(otherName))) != 0) {
+                    if (suffix != nullptr) {
+                        mem_00925218(suffix, "%d", num);
+                    }
+                    ext_006B9EC0(nameObj, p);
+                    found = true;
+                    break;
+                }
+            }
+        }
+        ++num;
+    } while (found);
+}
+} // namespace lift_007122B0
