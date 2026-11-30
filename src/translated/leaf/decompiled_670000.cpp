@@ -8482,3 +8482,47 @@ void* __thiscall fn_00676230(void* self, void* ret_str) {
     return ret_str;
 }
 } // namespace lift_00676230
+
+// [0x00679B80]
+namespace lift_00679B80 {
+extern void __thiscall ext_00679A60(void* self, const char* msg);
+
+typedef void* (__thiscall *StdStringCstrCtor)(void* self, const char* s);
+extern StdStringCstrCtor mem_00924FE4;
+
+extern const char mem_00939750[];
+extern const char mem_0098C480[];
+
+// @name LogFile::LogFile
+// @class LogFile
+// @summary Constructs a LogFile object, enables logging flags, initializes its path string, and writes an initial log line.
+// @field LogFile +0x00 uint8_t field_0x00
+// @field LogFile +0x01 uint8_t field_0x01
+// @field LogFile +0x04 std::string field_0x04
+void* __thiscall fn_00679B80(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint8_t*>(obj + 0x00) = 1;
+    *reinterpret_cast<uint8_t*>(obj + 0x01) = 1;
+    mem_00924FE4(obj + 0x04, mem_00939750);
+    ext_00679A60(self, mem_0098C480);
+    return self;
+}
+} // namespace lift_00679B80
+
+// [0x00679C40]
+namespace lift_00679C40 {
+// @name logWriteString
+// @summary Logs a std::string message to the global LogFile singleton.
+
+
+extern void* ext_00679BE0();
+extern void ext_00679A60(void* self, const char* msg);
+extern const void* mem_00924FF0;
+
+void fn_00679C40(const void* msg) {
+    using c_str_fn = const char* (__thiscall*)(const void*);
+    const char* cstr = reinterpret_cast<c_str_fn>(mem_00924FF0)(msg);
+    void* log_file = ext_00679BE0();
+    ext_00679A60(log_file, cstr);
+}
+} // namespace lift_00679C40
