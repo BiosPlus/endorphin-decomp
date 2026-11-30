@@ -3925,3 +3925,51 @@ int32_t __thiscall fn_006CA6D0(void* self, int32_t index, const void* src) {
     return 0;
 }
 } // namespace lift_006CA6D0
+
+// [0x006C4440]
+namespace lift_006C4440 {
+extern double mem_00993808;
+
+// @name eulerVecDegreesToMatrix34
+// @summary Converts a 3-element X, Y, Z Euler angle vector in degrees into a 3x4 double rotation matrix
+// @field Vec3d +0x00 double x
+// @field Vec3d +0x08 double y
+// @field Vec3d +0x10 double z
+// @field Matrix34 +0x00 double m00
+// @field Matrix34 +0x08 double m01
+// @field Matrix34 +0x10 double m02
+// @field Matrix34 +0x20 double m10
+// @field Matrix34 +0x28 double m11
+// @field Matrix34 +0x30 double m12
+// @field Matrix34 +0x40 double m20
+// @field Matrix34 +0x48 double m21
+// @field Matrix34 +0x50 double m22
+void __cdecl sub_006C4440(void* out, const void* angles) {
+    double radX = lift_field<double>(angles, 0x00) * mem_00993808;
+    double cosX = std::cos(radX);
+    double sinX = std::sin(radX);
+
+    double radY = lift_field<double>(angles, 0x08) * mem_00993808;
+    double cosY = std::cos(radY);
+    double sinY = std::sin(radY);
+
+    double radZ = lift_field<double>(angles, 0x10) * mem_00993808;
+    double cosZ = std::cos(radZ);
+    double sinZ = std::sin(radZ);
+
+    double sinY_sinX = sinY * sinX;
+    double sinY_cosX = sinY * cosX;
+
+    lift_field<double>(out, 0x00) = cosZ * cosY;
+    lift_field<double>(out, 0x08) = sinZ * cosY;
+    lift_field<double>(out, 0x10) = -sinY;
+
+    lift_field<double>(out, 0x20) = sinY_sinX * cosZ - sinZ * cosX;
+    lift_field<double>(out, 0x28) = sinY_sinX * sinZ + cosZ * cosX;
+    lift_field<double>(out, 0x30) = cosY * sinX;
+
+    lift_field<double>(out, 0x40) = sinY_cosX * cosZ + sinZ * sinX;
+    lift_field<double>(out, 0x48) = sinY_cosX * sinZ - cosZ * sinX;
+    lift_field<double>(out, 0x50) = cosY * cosX;
+}
+} // namespace lift_006C4440
