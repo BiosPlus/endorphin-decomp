@@ -4077,3 +4077,19 @@ void fn_00523000(void* dst, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_00523000
+
+// [0x00523120] sub_00523120 (54 bytes)
+namespace lift_00523120 {
+// Known callee 0x00523000: Unknown::fillCopyConstructElements_00523000 (Copy-constructs `count` 0x28-byte elements at dst from the single source element at src (vtable, two dwords, and a std::string), rolling back and rethrowing on exception.)
+extern void ext_00523000(void* dst, uint32_t count, const void* src);
+
+// @name Unknown::fillCopyConstructElementsRange_00523120
+// @class Unknown
+// @summary Copy-constructs `count` 0x28-byte elements at dst from src via ext_00523000 and returns the one-past-end pointer dst + count * 0x28.
+void* fn_00523120(void* dst, uint32_t count, const void* src) {
+    ext_00523000(dst, count, src);
+    const uintptr_t base = reinterpret_cast<uintptr_t>(dst);
+    const uint32_t bytes = count * 0x28u;
+    return reinterpret_cast<void*>(base + bytes);
+}
+} // namespace lift_00523120
