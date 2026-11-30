@@ -49,7 +49,7 @@ struct Unknown_Fields {
     // +0x0   void* field_0x00 (container header pointer, passed through to compareIndexedElementsGreater)  (evidence: 0x00518700) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t ptr_0x00 (pointer value used as "self" for copyFieldsFrom)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      count  (evidence: 0x00564530, 0x007839B0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   int32_t                  count  (evidence: 0x006F9F10, 0x0072ADA0, 0x00783940, 0x007839F0, 0x0078CAF0, 0x008635C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  count  (evidence: 0x006F9F10, 0x0072ADA0, 0x00783940, 0x007839F0, 0x0078CAF0, 0x007B1FC0, 0x008635C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 count  (evidence: 0x006D2300, 0x007B3120, 0x0085BEC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 count_00  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    cursorPtr  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x0
@@ -774,7 +774,7 @@ struct Unknown_Fields {
     // +0x10  void**                   data_10  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float field_0x10 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t*                 entries  (evidence: 0x0077F620) // CONFLICT: multiple definitions at +0x10
-    // +0x10  void**                   entries  (evidence: 0x00783940, 0x007839B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void**                   entries  (evidence: 0x00783940, 0x007839B0, 0x007B1FC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t entries (address of 12-byte records: key@+0, entry*@+4)  (evidence: 0x006FAA90) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    entryTable  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x10
     // +0x10  void* field_0x10 (address only; this+0x10 passed as the this-pointer to ext_005111E0)  (evidence: 0x00689570, 0x0068BC00, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10

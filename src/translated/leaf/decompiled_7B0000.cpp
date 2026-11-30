@@ -3387,3 +3387,44 @@ void fn_007B1EC0(void* self) {
     }
 }
 } // namespace lift_007B1EC0
+
+// [0x007B1FC0] sub_007B1FC0 (116 bytes)
+namespace lift_007B1FC0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// cdecl, one pointer argument (pushed, then caller pops).
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+// thiscall: this in ecx.
+extern void ext_006D2160(void* self);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+// thiscall: this in ecx.
+extern void ext_006D2250(void* self);
+// Known callee 0x007B1EC0: Unknown::releaseSubobjects (Stamps the vtable, passes the +0x4 handle to thunk ext_006A5C5C, then for each non-null child at +0x8/+0xC/+0x10/+0x14 runs releaseEntryGuarded and passes the child to thunk ext_006A5C5C.)
+// thiscall: this (child) in ecx.
+extern void ext_007B1EC0(void* self);
+
+// @name Unknown::releasePointerArray_007B1FC0
+// @class Unknown
+// @summary Walks the pointer array at +0x10 backwards (count at +0x00), releasing each non-null entry, then calls ResetAndFreeBuffer156 and thunk 0x006D2160 on this.
+// @field Unknown +0x00 int32_t count
+// @field Unknown +0x10 void** entries
+void fn_007B1FC0(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+    int32_t remaining = *reinterpret_cast<int32_t*>(base + 0x00);
+
+    if (remaining != 0) {
+        void** entries = *reinterpret_cast<void***>(base + 0x10);
+        do {
+            --remaining;
+            void* entry = entries[remaining];
+            if (entry != nullptr) {
+                ext_007B1EC0(entry);
+                ext_006A5C5C(entry);
+            }
+        } while (remaining != 0);
+    }
+
+    ext_006D2250(self);
+    ext_006D2160(self);
+}
+} // namespace lift_007B1FC0
