@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <new>
 #include <string>
+#include <cstdint>
 
 // [0x005AA020] CharacterReloader::vfunc_10 (37 bytes)
 namespace lift_005AA020 {
@@ -94,3 +95,62 @@ void fn_00678570(void* self, void* arg0, void* arg1) {
     }
 }
 } // namespace lift_00678570
+
+// [0x006786D0]
+namespace lift_006786D0 {
+extern void ext_006A6E9E(void);
+void* ext_00664C60(void* out, const void* src);
+void __thiscall ext_00640270(void* self, void* name);
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF4;
+
+// @name CharacterReloader::vfunc_12
+// @class CharacterReloader
+// @summary Recursively loads XML elements and trimmed text nodes into a target object.
+// @field CharacterReloader +0x00 void* vtable
+void __thiscall fn_006786D0(void* self, void* node, void* target, uint8_t createTarget) {
+    (void)mem_00925134;
+    (void)mem_00924FF4;
+
+    auto** vtable = *reinterpret_cast<void***>(self);
+
+    void* obj = target;
+    if (createTarget != 0) {
+        using FnCreate = void* (__thiscall*)(void*, void*, void*);
+        obj = reinterpret_cast<FnCreate>(vtable[0x3c / 4])(self, node, target);
+    }
+
+    if (obj == nullptr) {
+        return;
+    }
+
+    using FnVoid2 = void(__thiscall*)(void*, void*, void*);
+    reinterpret_cast<FnVoid2>(vtable[0x40 / 4])(self, node, obj);
+    reinterpret_cast<FnVoid2>(vtable[0x34 / 4])(self, node, obj);
+
+    auto** begin = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(node) + 0x24 + 0x04);
+    auto** end = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(node) + 0x24 + 0x08);
+
+    for (auto** it = begin; it < end; ++it) {
+        void* child = *it;
+        auto** childVtable = *reinterpret_cast<void***>(child);
+        using FnIsType = uint8_t(__thiscall*)(void*, int);
+        if (reinterpret_cast<FnIsType>(childVtable[0x0c / 4])(child, 1) != 0) {
+            using FnDynCast = void* (__cdecl*)(void*, int, void*, void*, int);
+            void* casted = reinterpret_cast<FnDynCast>(ext_006A6E9E)(
+                child, 0, reinterpret_cast<void*>(0x00A9B14C), reinterpret_cast<void*>(0x00A85878), 1);
+            using FnVfunc12 = void(__thiscall*)(void*, void*, void*, uint8_t);
+            reinterpret_cast<FnVfunc12>(vtable[0x30 / 4])(self, casted, obj, 1);
+        } else if (reinterpret_cast<FnIsType>(childVtable[0x0c / 4])(child, 3) != 0) {
+            std::string rawText;
+            using FnGetText = void(__thiscall*)(void*, void*);
+            reinterpret_cast<FnGetText>(childVtable[0x08 / 4])(child, &rawText);
+            std::string trimmedText;
+            void* trimmedPtr = ext_00664C60(&trimmedText, &rawText);
+            ext_00640270(obj, trimmedPtr);
+        }
+    }
+
+    reinterpret_cast<FnVoid2>(vtable[0x44 / 4])(self, node, target);
+}
+} // namespace lift_006786D0
