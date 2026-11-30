@@ -8,6 +8,12 @@
 // Recovered field layout for Transform3x4:
 namespace lifted_layout {
 struct Transform3x4_Fields {
+    // +0xB0  float                    field_0xb0  (evidence: 0x007C6CF0)
+    // +0xB4  float                    field_0xb4  (evidence: 0x007C6CF0)
+    // +0xB8  float                    field_0xb8  (evidence: 0x007C6CF0)
+    // +0xC0  float                    field_0xc0  (evidence: 0x007C6CF0)
+    // +0xC4  float                    field_0xc4  (evidence: 0x007C6CF0)
+    // +0xC8  float                    field_0xc8  (evidence: 0x007C6CF0)
     // +0x110 float                    m00  (evidence: 0x007C6150)
     // +0x114 float                    m10  (evidence: 0x007C6150)
     // +0x118 float                    m20  (evidence: 0x007C6150)

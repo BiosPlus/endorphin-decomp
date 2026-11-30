@@ -2860,3 +2860,46 @@ uint32_t fn_007CBC50(const void* src, void* mat4, void* out_a, void* out_c) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_c)) & 0xFFFF0000u;
 }
 } // namespace lift_007CBC50
+
+// [0x007C6CF0]
+namespace lift_007C6CF0 {
+// @name Transform3x4::offsetCrossAffine_007C6CF0
+// @class Transform3x4
+// @summary out = +0xb0 offset + cross(w, in - M*v), with w = (+0xc0, +0xc4, +0xc8) and M*v from ext_007C6150.
+// @field Transform3x4 +0xb0 float field_0xb0
+// @field Transform3x4 +0xb4 float field_0xb4
+// @field Transform3x4 +0xb8 float field_0xb8
+// @field Transform3x4 +0xc0 float field_0xc0
+// @field Transform3x4 +0xc4 float field_0xc4
+// @field Transform3x4 +0xc8 float field_0xc8
+
+void ext_007C6150(void* self, float* out);
+
+void fn_007C6CF0(void* self, float* in, float* out)
+{
+    float t[3];
+    ext_007C6150(self, t);
+
+    auto* base = static_cast<unsigned char*>(self);
+    const float w0 = *reinterpret_cast<const float*>(base + 0xc0);
+    const float w1 = *reinterpret_cast<const float*>(base + 0xc4);
+    const float w2 = *reinterpret_cast<const float*>(base + 0xc8);
+    const float p0 = *reinterpret_cast<const float*>(base + 0xb0);
+    const float p1 = *reinterpret_cast<const float*>(base + 0xb4);
+    const float p2 = *reinterpret_cast<const float*>(base + 0xb8);
+
+    // d = in - t, stored as float (matches the x87 fstp rounding points)
+    const float d0 = in[0] - t[0];
+    const float d1 = in[1] - t[1];
+    const float d2 = in[2] - t[2];
+
+    // cross(w, d)
+    const float cx = w1 * d2 - w2 * d1;
+    const float cy = w2 * d0 - w0 * d2;
+    const float cz = w0 * d1 - w1 * d0;
+
+    out[0] = p0 + cx;
+    out[1] = p1 + cy;
+    out[2] = p2 + cz;
+}
+} // namespace lift_007C6CF0
