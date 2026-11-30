@@ -8307,3 +8307,53 @@ void fn_00609790(void* first, int32_t hole, int32_t top, uint32_t value) {
     lift_field<uint32_t>(first, 4 * static_cast<ptrdiff_t>(hole)) = value;
 }
 } // namespace lift_00609790
+
+// [0x00608010] sub_00608010 (190 bytes)
+namespace lift_00608010 {
+// Known callee 0x00607D50: sub_00607D50_copy_ctor (Copy-constructs object at this from another instance and sets vtable to 0x0096f8a4.)
+extern void* ext_00607D50(void* self, const void* src);
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+// MSVCP80 IAT slot 0x00924FE0: std::string copy constructor, thiscall with one stack argument.
+extern void (__thiscall* mem_00924FE0)(void* self, const void* other);
+
+// @name Unknown::CopyConstructDerivedObject_00608010
+// @class Unknown
+// @summary Copy-constructs a derived object: base copy via ext_00607D50, sets vtable 0x00971934, copy-constructs two PtrVector members at +0x60 and +0x78, copies scalars at +0x74/+0x70/+0x88 and floats at +0xA8/+0xAC/+0xB0, and copy-constructs a std::string at +0x8C.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x60 PtrVector vec60
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 PtrVector vec78
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C std::string name
+// @field Unknown +0xA8 float field_0xA8
+// @field Unknown +0xAC float field_0xAC
+// @field Unknown +0xB0 float field_0xB0
+void* fn_00608010(void* self, const void* src) {
+    ext_00607D50(self, src);
+    lift_field<uint32_t>(self, 0x00) = 0x00971934u;
+
+    // First PtrVector member at +0x60; copy its +0x10 scalar.
+    ext_004A6970(reinterpret_cast<uint8_t*>(self) + 0x60,
+                 reinterpret_cast<const uint8_t*>(src) + 0x60);
+    lift_field<uint32_t>(self, 0x70) = lift_field<const uint32_t>(src, 0x70);
+
+    lift_field<uint32_t>(self, 0x74) = lift_field<const uint32_t>(src, 0x74);
+
+    // Second PtrVector member at +0x78; copy its +0x10 scalar into +0x88.
+    ext_004A6970(reinterpret_cast<uint8_t*>(self) + 0x78,
+                 reinterpret_cast<const uint8_t*>(src) + 0x78);
+    lift_field<uint32_t>(self, 0x88) = lift_field<const uint32_t>(src, 0x88);
+
+    // std::string copy-construct at +0x8C.
+    mem_00924FE0(reinterpret_cast<uint8_t*>(self) + 0x8C,
+                 reinterpret_cast<const uint8_t*>(src) + 0x8C);
+
+    lift_field<float>(self, 0xA8) = lift_field<const float>(src, 0xA8);
+    lift_field<float>(self, 0xAC) = lift_field<const float>(src, 0xAC);
+    lift_field<float>(self, 0xB0) = lift_field<const float>(src, 0xB0);
+
+    return self;
+}
+} // namespace lift_00608010
