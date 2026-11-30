@@ -6232,3 +6232,59 @@ void fn_0041DB60(void* self, void* arg0) {
     reinterpret_cast<VSlotVoid>(vslot(target, 0xD4))(target);
 }
 } // namespace lift_0041DB60
+
+// [0x00419A90]
+namespace lift_00419A90 {
+// @name CWnd_DispatchOrThrow
+// @summary Ensures CWnd m_hWnd is attached (throwing OLE exception on failure) and dispatches action 1, 2, or 3 via vtable
+// @field CWnd +0x20 uint32_t m_hWnd
+
+
+extern int32_t __thiscall ext_006A630A(void* self, uint32_t arg1);
+extern void __stdcall ext_006A6304(uint32_t hr);
+
+extern uint32_t (__stdcall *mem_00924204)(void);
+extern uint32_t (__thiscall *mem_009242F0)(void* self, uint32_t arg);
+extern void (__thiscall *mem_009242F4)(void* self);
+
+extern uint32_t __stdcall fn_00419A90(uint32_t arg1, uint32_t arg2, uint32_t arg3, void* obj) {
+    if (lift_field<uint32_t>(obj, 0x20) == 0) {
+        if (ext_006A630A(obj, arg1) == 0) {
+            int32_t err = static_cast<int32_t>(mem_00924204());
+            uint32_t hr;
+            if (err <= 0) {
+                hr = mem_00924204();
+            } else {
+                hr = (mem_00924204() & 0xFFFFu) | 0x80070000u;
+            }
+            ext_006A6304(hr);
+        }
+    }
+
+    if (arg2 == 1) {
+        uint32_t vtbl = *reinterpret_cast<uint32_t*>(obj);
+        auto fn = reinterpret_cast<void (__thiscall *)(void*)>(*reinterpret_cast<uint32_t*>(vtbl + 0x13C));
+        fn(obj);
+        return 0;
+    }
+
+    if (arg2 == 2) {
+        uint32_t vtbl = *reinterpret_cast<uint32_t*>(obj);
+        auto fn = reinterpret_cast<void (__thiscall *)(void*, uint32_t)>(*reinterpret_cast<uint32_t*>(vtbl + 0x140));
+        fn(obj, arg3);
+        return 0;
+    }
+
+    if (arg2 == 3) {
+        uint32_t str_obj = arg3;
+        uint32_t str_ptr = mem_009242F0(&str_obj, arg3);
+        uint32_t vtbl = *reinterpret_cast<uint32_t*>(obj);
+        auto fn = reinterpret_cast<int32_t (__thiscall *)(void*, uint32_t)>(*reinterpret_cast<uint32_t*>(vtbl + 0x144));
+        int32_t res = fn(obj, str_ptr);
+        mem_009242F4(&str_obj);
+        return (res == 0) ? 1u : 0u;
+    }
+
+    return 0;
+}
+} // namespace lift_00419A90
