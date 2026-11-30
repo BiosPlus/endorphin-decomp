@@ -4213,3 +4213,111 @@ uint32_t fn_00806AB0(uint8_t* ctx, uint32_t offset, uint32_t size, uint8_t* dst)
     return 0;
 }
 } // namespace lift_00806AB0
+
+// [0x0080C090]
+namespace lift_0080C090 {
+// @name decodeEncryptedPayload
+// @summary Decodes and RC4-decrypts a payload (optionally base64-encoded), verifying its CRC16 header.
+
+
+int __cdecl ext_0080C2C0(char* dst, const char* src, int src_len, uint32_t max_ws);
+uint32_t __cdecl ext_008595B0(uint8_t* dst, uint32_t* outLen, const uint8_t* src, uint32_t srcLen);
+void __cdecl ext_008587C0(const uint8_t* key, int32_t key_len, uint8_t* sbox);
+void __cdecl ext_00857FA0(uint8_t* buf, int len, uint8_t* sbox);
+uint32_t __cdecl ext_008592A0(const uint8_t* data, uint32_t len);
+uint32_t __cdecl ext_008596E0(uint32_t size);
+uint32_t __cdecl ext_00859730(void* hMem);
+
+uint32_t __cdecl fn_0080C090(
+    const uint8_t* src,
+    uint32_t is_base64,
+    uint8_t** out_buf,
+    uint8_t** out_payload,
+    uint32_t* out_len)
+{
+    if (!src) {
+        return 1;
+    }
+
+    uint32_t outLen = 0;
+    uint32_t status = 0;
+    uint8_t header[15];
+    uint8_t* tmp_b64 = nullptr;
+    char b64_hdr[20];
+    uint8_t sbox[256];
+    uint8_t* buf = nullptr;
+    uint32_t payload_len = 0;
+
+    if (is_base64 != 0) {
+        int filtered = ext_0080C2C0(b64_hdr, reinterpret_cast<const char*>(src), 20, 4);
+        if (filtered != 20) {
+            payload_len = outLen;
+            status = 2;
+            goto done;
+        }
+        uint32_t dec_err = ext_008595B0(header, &outLen, reinterpret_cast<const uint8_t*>(b64_hdr), 20);
+        if (dec_err != 0 || outLen != 15) {
+            payload_len = outLen;
+            status = 2;
+            goto done;
+        }
+    } else {
+        std::memcpy(header, src, 15);
+    }
+
+    ext_008587C0(header, 8, sbox);
+    ext_00857FA0(header + 8, 5, sbox);
+
+    {
+        uint16_t expected_crc;
+        std::memcpy(&expected_crc, header + 6, sizeof(expected_crc));
+        std::memset(header + 6, 0, sizeof(uint16_t));
+        uint16_t actual_crc = static_cast<uint16_t>(ext_008592A0(header, 13));
+        if (expected_crc != actual_crc) {
+            payload_len = outLen;
+            status = 2;
+            goto done;
+        }
+    }
+
+    std::memcpy(&payload_len, header + 8, sizeof(payload_len));
+    buf = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_008596E0(payload_len + 16)));
+
+    if (is_base64 != 0) {
+        uint32_t b64_len = ((payload_len + 14) / 3) * 4;
+        tmp_b64 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_008596E0(b64_len + 1)));
+        uint32_t max_ws = ((b64_len + 39) / 40) * 2;
+        int filtered = ext_0080C2C0(
+            reinterpret_cast<char*>(tmp_b64),
+            reinterpret_cast<const char*>(src),
+            static_cast<int>(b64_len),
+            max_ws);
+        if (static_cast<uint32_t>(filtered) != b64_len) {
+            status = 2;
+            goto cleanup;
+        }
+        outLen = 0;
+        uint32_t dec_err = ext_008595B0(buf, &outLen, tmp_b64, b64_len);
+        if (dec_err != 0) {
+            status = 2;
+            goto cleanup;
+        }
+    } else {
+        std::memcpy(buf, src, payload_len + 12);
+    }
+
+    ext_008587C0(buf, 8, sbox);
+    ext_00857FA0(buf + 8, static_cast<int>(payload_len + 4), sbox);
+
+cleanup:
+    if (tmp_b64 != nullptr) {
+        ext_00859730(tmp_b64);
+    }
+
+done:
+    *out_buf = buf;
+    *out_payload = buf + 12;
+    *out_len = payload_len;
+    return status;
+}
+} // namespace lift_0080C090
