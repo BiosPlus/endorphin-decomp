@@ -231,3 +231,125 @@ void fn_004F2B80(void* self) {
     ext_00469530(delegate, 5, 0);
 }
 } // namespace lift_004F2B80
+
+// [0x004F28E0]
+namespace lift_004F28E0 {
+// Known callee 0x00469130: Global_CheckThenTailCall_00469130
+extern void ext_00469130(void* self);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer
+extern void ext_00472350(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0065C640: CriticalSectionLock::enter
+extern void ext_0065C640(void* self);
+// Known callee 0x00469060
+extern void ext_00469060(void* self);
+// Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
+extern uint32_t ext_00594000();
+// Known callee 0x0065F260
+extern void ext_0065F260(void* self);
+// Known callee 0x0059C770
+extern void ext_0059C770(void* self, int32_t arg);
+// Known callee 0x00473390: Unknown::lockedDispatch_00473390
+extern void ext_00473390(void* self);
+// Known callee 0x00469530: Unknown::dispatchToChildAtIndex
+extern void ext_00469530(void* self, uint32_t index, int arg);
+// Known callee 0x00473280
+extern void ext_00473280(void* self, int32_t arg);
+// Known callee 0x004749D0: PlaybackController::startWithFrameCount
+extern void ext_004749D0(void* self, uint32_t frameCount);
+// Known callee 0x00493F60: sub_00493F60 (auto-lifted clone of 0x00493DA0)
+extern uint32_t ext_00493F60(void* self, uint32_t arg);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+extern void ext_0065C650(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00472F70
+extern void ext_00472F70(void* self);
+// Known callee 0x00435D00: ostreamInsertCString
+extern void* ext_00435D00(void* os, const char* s, ...);
+
+extern int mem_00B58DFC;
+extern int mem_00924E90;
+extern int mem_00924FA0;
+extern int mem_00924E94;
+extern int mem_00924E98;
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// Exception-unwind funclet (catch path at 0x004F2A22): reports the failure, then
+// control falls through to the common exit that clears the busy flag.
+static void unwind_report_004F2A22(void* obj, void* exc_local) {
+    ext_00472F70(obj);
+    if (mem_00B58DFC == 0) {
+        void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+        // local+0xc is the message object; only dereferenced on this debug path
+        void* msg = exc_local ? static_cast<uint8_t*>(exc_local) + 0x0c : nullptr;
+        void* r = ext_00435D00(os, reinterpret_cast<const char*>(0x0094C8FC), msg);
+        (void)r;
+        // operator<<(ostream&, const std::string&) via MSVCP80 import slot
+        auto strOp = reinterpret_cast<void* (*)(void*, void*)>(static_cast<uintptr_t>(mem_00924E94));
+        strOp(r, msg);
+    } else {
+        void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+        ext_00435D00(os, reinterpret_cast<const char*>(0x0094C8DC));
+    }
+    // operator<<(ostream&, endl) via MSVCP80 import slot
+    auto endlOp = reinterpret_cast<void* (*)(void*)>(static_cast<uintptr_t>(mem_00924E98));
+    endlOp(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90)));
+}
+
+// @name VMCSModes::SimulationMode::vfunc_13
+// @class VMCSModes::SimulationMode
+// @summary Marks the owner busy, tears down/rebuilds the child dispatch state under a lock (when arg0 is 0), restarts playback with arg0 and clears the busy flag.
+// @field VMCSModes::SimulationMode +0x08 void* delegate_0x8
+void fn_004F28E0(void* self, uint32_t arg0) {
+    void* d   = lift_field<void*>(self, 0x08);
+    void* obj = lift_field<void*>(d, 0x14);
+    lift_field<uint8_t>(obj, 0x153) = 1;
+
+    void* lockObj = nullptr;
+    try {
+        ext_00469130(d);
+        ext_00472350(lift_field<void*>(d, 0x14));
+
+        if (arg0 == 0) {
+            lockObj = ext_006A5C62(4);
+            if (lockObj != nullptr) {
+                void* L = lift_field<void*>(obj, 0x30);
+                void* M = reinterpret_cast<void* (*)(void*)>(vslot(L, 0x1d8))(L);
+                *static_cast<void**>(lockObj) = M;
+                ext_0065C640(M);
+            }
+        }
+
+        ext_00469060(d);
+        void* p1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_0065F260(static_cast<uint8_t*>(p1) + 0xfc);
+        void* p2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_0059C770(p2, 3);
+
+        ext_00473390(lift_field<void*>(d, 0x14));
+        ext_00469530(d, 5, 0);
+        ext_00473280(lift_field<void*>(d, 0x14), 1);
+        ext_00469530(d, 5, 0);
+        ext_004749D0(lift_field<void*>(d, 0x14), arg0);
+
+        void* p3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493F60(static_cast<uint8_t*>(p3) + 0x258, 0x00AE9004);
+
+        if (lockObj != nullptr) {
+            ext_0065C650(*static_cast<void**>(lockObj));
+            ext_006A5C5C(lockObj);
+        }
+    } catch (...) {
+        unwind_report_004F2A22(obj, nullptr);
+    }
+
+    lift_field<uint8_t>(obj, 0x153) = 0;
+}
+} // namespace lift_004F28E0
