@@ -5984,3 +5984,88 @@ extern void __thiscall fn_004A8BA0(void* self, const Vec4* offset) {
     ext_004A8030(self);
 }
 } // namespace lift_004A8BA0
+
+// [0x004A7870] sub_004A7870 (413 bytes)
+namespace lift_004A7870 {
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern void ext_0065F440(void* self);
+extern TreeIter* ext_004A6AF0(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* p);
+extern void ext_00678DE0(void* self);
+extern void ext_004A6A10(void* self);
+extern void ext_004E8050(void* self);
+
+static inline void call_virtual_dtor(void* obj) {
+    if (obj != nullptr) {
+        void** vtable = lift_field<void**>(obj, 0x00);
+        reinterpret_cast<void (*)(void*, int)>(vtable[0])(obj, 1);
+    }
+}
+
+static inline void free_buffer_range(uint8_t* base, size_t offset) {
+    void* buf = lift_field<void*>(base, offset);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<void*>(base, offset + 0x00) = nullptr;
+    lift_field<void*>(base, offset + 0x04) = nullptr;
+    lift_field<void*>(base, offset + 0x08) = nullptr;
+}
+
+// @name Unknown::destroyAndRelease
+// @class Unknown
+// @summary Destroys owned tree, sub-objects, buffer ranges, and owned buffer slots.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint8_t buffers_0x04
+// @field Unknown +0x100 uint8_t buffers_0x100
+// @field Unknown +0x214 uint8_t range_0x214
+// @field Unknown +0x224 uint8_t range_0x224
+// @field Unknown +0x238 void* buf_0x238
+// @field Unknown +0x248 void* buf_0x248
+// @field Unknown +0x25C uint8_t subobj_0x25C
+// @field Unknown +0x274 void* buf_0x274
+// @field Unknown +0x284 uint8_t subobj_0x284
+// @field Unknown +0x29C void* buf_0x29C
+// @field Unknown +0x2B0 void* obj_0x2B0
+// @field Unknown +0x2B4 void* obj_0x2B4
+// @field Unknown +0x2B8 uint32_t vtable_0x2B8
+// @field Unknown +0x2BC uint8_t tree_0x2BC
+// @field Unknown +0x2CC uint8_t subobj_0x2CC
+void fn_004A7870(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00941474u;
+    ext_0065F440(base + 0x2CC);
+
+    lift_field<uint32_t>(base, 0x2B8) = 0x0094146Cu;
+    uint8_t* const tree = base + 0x2BC;
+    void* const head = lift_field<void*>(tree, 0x04);
+    void* const first = lift_field<void*>(head, 0x00);
+    TreeIter ret;
+    ext_004A6AF0(tree, &ret, tree, first, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<void*>(tree, 0x08) = nullptr;
+
+    call_virtual_dtor(lift_field<void*>(base, 0x2B4));
+    call_virtual_dtor(lift_field<void*>(base, 0x2B0));
+
+    free_buffer_range(base, 0x29C);
+    ext_00678DE0(base + 0x284);
+
+    free_buffer_range(base, 0x274);
+    ext_00678DE0(base + 0x25C);
+
+    free_buffer_range(base, 0x248);
+    free_buffer_range(base, 0x238);
+
+    ext_004A6A10(base + 0x224);
+    ext_004A6A10(base + 0x214);
+    ext_004E8050(base + 0x100);
+    ext_004E8050(base + 0x04);
+}
+} // namespace lift_004A7870
