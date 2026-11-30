@@ -3512,3 +3512,71 @@ void __thiscall fn_004F1340(void* self, void* arg1, void* arg2) {
     ext_00493D90(local_buf);
 }
 } // namespace lift_004F1340
+
+// [0x004F02C0]
+namespace lift_004F02C0 {
+// @name Map::operatorBracket_004F02C0
+// @class Map
+// @summary Finds or inserts a uint32_t key in the red-black tree and returns a pointer to its mapped value.
+// @field Map +0x04 void* head
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0c uint32_t key
+// @field TreeNode +0x10 uint32_t value
+// @field TreeNode +0x15 uint8_t is_nil
+
+
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+struct KeyValPair {
+    uint32_t key;
+    uint32_t val;
+};
+
+extern void* __cdecl ext_004EFF80(TreeIter* out_iter, void* tree, void* hint, KeyValPair* kv);
+extern uintptr_t mem_00925134;
+
+uint32_t* __thiscall sub_004F02C0(void* self, const uint32_t* key_ptr) {
+    uint8_t* head = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* node = lift_field<uint8_t*>(head, 0x04);
+    uint8_t* where = head;
+
+    if (lift_field<uint8_t>(node, 0x15) == 0) {
+        uint32_t key = *key_ptr;
+        do {
+            if (lift_field<uint32_t>(node, 0x0c) < key) {
+                node = lift_field<uint8_t*>(node, 0x08);
+            } else {
+                where = node;
+                node = lift_field<uint8_t*>(node, 0x00);
+            }
+        } while (lift_field<uint8_t>(node, 0x15) == 0);
+    }
+
+    void* tree = self;
+    uint8_t* result_node = where;
+
+    if (where == lift_field<uint8_t*>(self, 0x04) || *key_ptr < lift_field<uint32_t>(where, 0x0c)) {
+        KeyValPair kv{ *key_ptr, 0 };
+        TreeIter iter{};
+        TreeIter* ret = static_cast<TreeIter*>(ext_004EFF80(&iter, self, where, &kv));
+        tree = ret->tree;
+        result_node = static_cast<uint8_t*>(ret->node);
+    }
+
+    using InvalidParamFn = void (__cdecl*)();
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    if (tree == nullptr) {
+        invalid_param();
+    }
+    if (result_node == lift_field<uint8_t*>(tree, 0x04)) {
+        invalid_param();
+    }
+
+    return &lift_field<uint32_t>(result_node, 0x10);
+}
+} // namespace lift_004F02C0
