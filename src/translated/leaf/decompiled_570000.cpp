@@ -7124,3 +7124,133 @@ void __thiscall fn_00577E40(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     }
 }
 } // namespace lift_00577E40
+
+// [0x0057AB30]
+namespace lift_0057AB30 {
+extern void* __thiscall ext_00558C10(void* self);
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t size, int32_t count, void* ctor, void* dtor);
+extern uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+extern void* __thiscall ext_00577DE0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern void* __thiscall ext_0057A770(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern uint32_t __thiscall ext_00406510(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+
+extern void (__thiscall* mem_00924FE8)(void* self);
+extern void* (__thiscall* mem_00924FD4)(void* self, const char* s);
+extern void (*mem_00925134)();
+extern float mem_0094423C;
+
+// @name Unknown::ctor_0057AB30
+// @class Unknown
+// @summary Constructor: calls base ctor ext_00558C10, installs vtables 0x957F9C/0x957F90, initializes string, vector, and scalar fields, and clears three vector ranges.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* vtable_04
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x73 uint8_t field_0x73
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x1D9 uint8_t field_0x1D9
+// @field Unknown +0x1DC uint32_t field_0x1DC
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x488 int32_t field_0x488
+// @field Unknown +0x48C uint8_t field_0x48C
+// @field Unknown +0x490 uint32_t field_0x490
+// @field Unknown +0x494 uint32_t field_0x494
+// @field Unknown +0x498 uint32_t field_0x498
+// @field Unknown +0x69A uint16_t field_0x69A
+// @field Unknown +0x69C uint16_t field_0x69C
+// @field Unknown +0x6A0 uint8_t field_0x6A0
+// @field Unknown +0x6A4 uint32_t field_0x6A4
+// @field Unknown +0x6A8 uint32_t field_0x6A8
+// @field Unknown +0x6AC uint32_t field_0x6AC
+// @field Unknown +0x6B4 uint8_t field_0x6B4
+// @field Unknown +0x6B8 uint32_t field_0x6B8
+// @field Unknown +0x6BC uint32_t field_0x6BC
+// @field Unknown +0x6C0 uint32_t field_0x6C0
+// @field Unknown +0x6C4 uint8_t field_0x6C4
+// @field Unknown +0x6E4 uint8_t field_0x6E4
+void* __thiscall fn_0057AB30(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_00558C10(self);
+
+    *reinterpret_cast<void**>(base + 0x00) = reinterpret_cast<void*>(0x00957F9C);
+    *reinterpret_cast<void**>(base + 0x04) = reinterpret_cast<void*>(0x00957F90);
+
+    mem_00924FE8(base + 0x46C);
+
+    *reinterpret_cast<int32_t*>(base + 0x488) = -1;
+    *reinterpret_cast<uint32_t*>(base + 0x490) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x494) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x498) = 0;
+
+    uint8_t* vec1 = base + 0x6A0;
+    *reinterpret_cast<uint16_t*>(base + 0x69A) = 0xFFFF;
+    *reinterpret_cast<uint16_t*>(base + 0x69C) = 0xFFFF;
+    *reinterpret_cast<uint32_t*>(vec1 + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(vec1 + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(vec1 + 0x0C) = 0;
+
+    uint8_t* vec2 = base + 0x6B4;
+    *reinterpret_cast<uint32_t*>(vec2 + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(vec2 + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(vec2 + 0x0C) = 0;
+
+    ext_006A6C99(base + 0x6C4, 0x10, 2, reinterpret_cast<void*>(0x005761B0), reinterpret_cast<void*>(0x00556610));
+    ext_006A6C99(base + 0x6E4, 0x10, 2, reinterpret_cast<void*>(0x005761B0), reinterpret_cast<void*>(0x00556610));
+
+    *reinterpret_cast<float*>(base + 0x78) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x6C) = 1.0f;
+    *reinterpret_cast<uint32_t*>(base + 0x84) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x88) = 2;
+    *(base + 0x70) = 0;
+    *(base + 0x73) = 0;
+
+    ext_00406FC0(base + 0x16C, base + 0x5C);
+
+    *reinterpret_cast<float*>(base + 0x174) = mem_0094423C;
+    *(base + 0x1D9) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1DC) = 1;
+
+    mem_00924FD4(base + 0x46C, reinterpret_cast<const char*>(0x00928B5D));
+
+    uint32_t out_iter[2];
+
+    void* vec1_end = *reinterpret_cast<void**>(vec1 + 0x08);
+    if (*reinterpret_cast<uintptr_t*>(vec1 + 0x04) > reinterpret_cast<uintptr_t>(vec1_end)) {
+        mem_00925134();
+    }
+    void* vec1_begin = *reinterpret_cast<void**>(vec1 + 0x04);
+    if (reinterpret_cast<uintptr_t>(vec1_begin) > *reinterpret_cast<uintptr_t*>(vec1 + 0x08)) {
+        mem_00925134();
+    }
+    ext_00577DE0(vec1, out_iter, vec1, vec1_begin, vec1, vec1_end);
+
+    void* vec2_end = *reinterpret_cast<void**>(vec2 + 0x08);
+    if (*reinterpret_cast<uintptr_t*>(vec2 + 0x04) > reinterpret_cast<uintptr_t>(vec2_end)) {
+        mem_00925134();
+    }
+    void* vec2_begin = *reinterpret_cast<void**>(vec2 + 0x04);
+    if (reinterpret_cast<uintptr_t>(vec2_begin) > *reinterpret_cast<uintptr_t*>(vec2 + 0x08)) {
+        mem_00925134();
+    }
+    ext_0057A770(vec2, out_iter, vec2, vec2_begin, vec2, vec2_end);
+
+    uint8_t* vec3 = base + 0x48C;
+    void* vec3_end = *reinterpret_cast<void**>(vec3 + 0x08);
+    if (*reinterpret_cast<uintptr_t*>(vec3 + 0x04) > reinterpret_cast<uintptr_t>(vec3_end)) {
+        mem_00925134();
+    }
+    void* vec3_begin = *reinterpret_cast<void**>(vec3 + 0x04);
+    if (reinterpret_cast<uintptr_t>(vec3_begin) > *reinterpret_cast<uintptr_t*>(vec3 + 0x08)) {
+        mem_00925134();
+    }
+    ext_00406510(vec3, out_iter, vec3, vec3_begin, vec3, vec3_end);
+
+    return self;
+}
+} // namespace lift_0057AB30
