@@ -5288,3 +5288,65 @@ extern uint32_t __stdcall fn_00489390(uint32_t arg0, uint32_t arg1, uint32_t arg
     return node;
 }
 } // namespace lift_00489390
+
+// [0x0048A8F0] sub_0048A8F0 (167 bytes)
+namespace lift_0048A8F0 {
+// Pointer <-> 32-bit value helpers (the target is a 32-bit game; node pointers
+// travel through uint32_t arguments in the callee signatures).
+inline uint32_t lift_ptr_to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+inline void* lift_u32_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Known callee 0x00489390: allocNode0x6C (Allocates a 0x6C-byte node, initializes header fields, copy-constructs std::string at +0x0C, copies 0x40 bytes at +0x28, and sets flags at +0x68/+0x69.)
+// Original ABI: ecx = this, five stack args. `self` is passed explicitly here.
+extern uint32_t ext_00489390(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t* arg3, uint8_t arg4);
+// Known callee 0x0048A0E0: DestroyNodeChain (Walks a linked node chain from node: recurses into each node's child at +0x08, destroys the node's string at +0x0C and calls ext_006A5C5C on it, following next pointers at +0x00 until a node with flag +0x69 set is reached.)
+extern void ext_0048A0E0(void* self, void* node);
+// Self-recursive callee (0x0048A8F0). Original ABI: ecx = this, two stack args, callee pops 8.
+extern void* ext_0048A8F0(void* self, void* node, uint32_t arg1);
+
+// @name CloneNodeChain
+// @summary Clones a node chain: allocates a new node when the source node is unflagged, recursively clones next/child links, and destroys the partial chain and rethrows on exception.
+// @field Unknown +0x04 void* currentNode
+// @field Unknown +0x00 void* next
+// @field Unknown +0x08 void* child
+// @field Unknown +0x0C void* stringStorage
+// @field Unknown +0x68 uint8_t allocFlag
+// @field Unknown +0x69 uint8_t doneFlag
+void* fn_0048A8F0(void* self, void* node, uint32_t arg1) {
+    void* result = lift_field<void*>(self, 0x04);
+
+    // Source node already flagged as done: return this->+0x04 unchanged.
+    if (lift_field<uint8_t>(node, 0x69) != 0) {
+        return result;
+    }
+
+    void* v = result;
+    uint32_t created = ext_00489390(
+        self,
+        lift_ptr_to_u32(v),
+        arg1,
+        lift_ptr_to_u32(v),
+        reinterpret_cast<const uint8_t*>(node) + 0x0C,
+        lift_field<uint8_t>(node, 0x68));
+    void* newNode = lift_u32_to_ptr(created);
+
+    if (lift_field<uint8_t>(v, 0x69) != 0) {
+        result = newNode;
+    }
+
+    try {
+        uint32_t newU = lift_ptr_to_u32(newNode);
+        lift_field<void*>(newNode, 0x00) = ext_0048A8F0(self, lift_field<void*>(node, 0x00), newU);
+        lift_field<void*>(newNode, 0x08) = ext_0048A8F0(self, lift_field<void*>(node, 0x08), newU);
+    } catch (...) {
+        ext_0048A0E0(self, result);
+        throw;
+    }
+
+    return result;
+}
+} // namespace lift_0048A8F0
