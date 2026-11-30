@@ -941,7 +941,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 nodePoolCount  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 owner  (evidence: 0x00530940, 0x00530B00) // CONFLICT: multiple definitions at +0x10
-    // +0x10  void*                    owner  (evidence: 0x00530370) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    owner  (evidence: 0x00480B00, 0x00530370) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  ownsObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t table_ptr (pointer to array of entry pointers)  (evidence: 0x006FC6E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  rangeHolder  (evidence: 0x006620E0, 0x00662100) // CONFLICT: multiple definitions at +0x10
@@ -1058,6 +1058,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t                 range2_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t*                 rangeBegin  (evidence: 0x00621B70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 rangeBegin1  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    releaseObj  (evidence: 0x00480B00) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    secondaryContainer  (evidence: 0x00589590) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    secondaryVtable  (evidence: 0x0053A810) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t field_0x14 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x14
@@ -1119,6 +1120,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 defaultValue  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::uint32_t            elemScale  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    embedded  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void*                    embeddedObj  (evidence: 0x00480B00) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                end  (evidence: 0x0043C0F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  DWORD                    entryCount  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (container, ext_00474F00)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x18

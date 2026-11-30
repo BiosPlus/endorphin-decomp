@@ -6864,3 +6864,102 @@ void fn_00489CA0(void* first_, void* last_) {
     }
 }
 } // namespace lift_00489CA0
+
+// [0x00480B00] sub_00480B00 (292 bytes)
+namespace lift_00480B00 {
+// Known callee 0x0041CD60: sub_0041CD60 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
+// Returns the element count of the container passed as self.
+extern int ext_0041CD60(void* self);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag (Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).)
+extern void ext_00586D00(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (noreturn bounds-check failure path).
+extern void* mem_00925134;
+// Global DWORD pushed as the single argument of the child's vfunc +0x0C.
+extern int mem_00B40640;
+
+namespace {
+
+using VoidThis   = void(__thiscall*)(void*);
+using PtrThisArg = void*(__thiscall*)(void*, uint32_t);
+
+// Fetch the function pointer stored in vtable slot `slot` (slot = byte offset / 4).
+template <typename Fn>
+inline Fn vslot(void* obj, size_t slot) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Fn>(vt[slot]);
+}
+
+// Container layout: +4 = begin pointer, +8 = end pointer.
+inline uint8_t* begin_of(void* v) {
+    return *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(v) + 4);
+}
+inline uint8_t* end_of(void* v) {
+    return *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(v) + 8);
+}
+
+// Bounds-checked element address: index is valid when begin != null and
+// index < (end - begin) >> shift. Failure path never returns.
+inline uint8_t* checked_elem(uint8_t* begin, uint8_t* end, uint32_t index, unsigned shift) {
+    if (begin != nullptr) {
+        uintptr_t count = (reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> shift;
+        if (static_cast<uintptr_t>(index) < count) {
+            return begin + (static_cast<uintptr_t>(index) << shift);
+        }
+    }
+    reinterpret_cast<void (*)()>(mem_00925134)();
+    return nullptr;
+}
+
+} // namespace
+
+// @name Unknown::copyBlocksToChildrenAndFlag
+// @class Unknown
+// @summary For each element of the container returned by this->+0x10, copies one 0x40-byte block from src into a child buffer, invokes two virtuals on the element, marks its subtree, then sets the +0xF8 flag on the owner and releases this->+0x14 and the embedded object at this->+0x18.
+// @field Unknown +0x10 void* owner
+// @field Unknown +0x14 void* releaseObj
+// @field Unknown +0x18 void* embeddedObj
+void fn_00480B00(void* self, void* src) {
+    uint8_t* selfb = static_cast<uint8_t*>(self);
+
+    void* owner = *reinterpret_cast<void**>(selfb + 0x10);
+    void* container = vslot<void* (__thiscall*)(void*)>(owner, 4)(owner);
+
+    uint32_t count = static_cast<uint32_t>(ext_0041CD60(container));
+    uint32_t i = 0;
+    uint32_t off = 0;
+    while (i < count) {
+        uint8_t* P = *reinterpret_cast<uint8_t**>(checked_elem(begin_of(container), end_of(container), i, 2));
+        uint8_t* child = P + 4;
+
+        (void)checked_elem(begin_of(src), end_of(src), i, 6);
+        uint8_t* srcPtr = begin_of(src) + off;
+
+        void* dst = vslot<PtrThisArg>(child, 3)(child, static_cast<uint32_t>(mem_00B40640));
+        std::memcpy(dst, srcPtr, 0x40);
+
+        P = *reinterpret_cast<uint8_t**>(checked_elem(begin_of(container), end_of(container), i, 2));
+        vslot<VoidThis>(P, 44)(P);
+
+        P = *reinterpret_cast<uint8_t**>(checked_elem(begin_of(container), end_of(container), i, 2));
+        ext_00586D00(P);
+
+        off += 0x40;
+        i += 1;
+        count = static_cast<uint32_t>(ext_0041CD60(container));
+    }
+
+    // Set the +0xF8 flag on the owner object at this->+0x10.
+    void* owner2 = *reinterpret_cast<void**>(selfb + 0x10);
+    *(static_cast<uint8_t*>(owner2) + 0xF8) = 1;
+
+    // Release this->+0x14 (virtual slot 0), if present.
+    void* releaseObj = *reinterpret_cast<void**>(selfb + 0x14);
+    if (releaseObj != nullptr) {
+        vslot<VoidThis>(releaseObj, 0)(releaseObj);
+    }
+
+    // Embedded object at this->+0x18: virtual slot 2 (offset 0x8).
+    void* embedded = selfb + 0x18;
+    vslot<VoidThis>(embedded, 2)(embedded);
+}
+} // namespace lift_00480B00
