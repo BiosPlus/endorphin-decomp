@@ -9983,3 +9983,57 @@ char* __thiscall fn_0066AAB0(void* self, int32_t tabSize) {
     return result;
 }
 } // namespace lift_0066AAB0
+
+// [0x0066A550] (461 bytes)
+namespace lift_0066A550 {
+extern uint32_t ext_0063F530(void* self, uint32_t key, int zero, int one);
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void ext_0046C0A0(void* dst, uint32_t* key);
+
+extern uint32_t mem_00A9F1DC;
+extern uint32_t mem_00A9EF54;
+extern uint32_t mem_00A9ED48;
+extern uint32_t mem_00A9F14C;
+
+static uint32_t normalize_result(uint32_t v) {
+    switch (v) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return 0x00B53B30u;
+        default:
+            return v;
+    }
+}
+
+// @name readFloat4FromData
+// @summary Reads four float attributes into this+0x00..+0x0C using either indexed lookup (when arg1+0x28..+0x2C is non-empty) or named lookup.
+// @field Self +0x00 float field_0x00
+// @field Self +0x04 float field_0x04
+// @field Self +0x08 float field_0x08
+// @field Self +0x0C float field_0x0C
+void fn_0066A550(void* self, void* arg1) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    uint8_t* src = static_cast<uint8_t*>(arg1);
+
+    uint32_t begin = *reinterpret_cast<uint32_t*>(src + 0x28);
+    uint32_t end = *reinterpret_cast<uint32_t*>(src + 0x2C);
+    bool has_entries = (begin != 0) && ((static_cast<int32_t>(end - begin) >> 2) != 0);
+
+    if (has_entries) {
+        const uint32_t keys[4] = { mem_00A9F1DC, mem_00A9EF54, mem_00A9ED48, mem_00A9F14C };
+        for (int i = 0; i < 4; ++i) {
+            uint32_t v = normalize_result(ext_0063F530(arg1, keys[i], 0, 1));
+            ext_0046C0A0(dst + i * 4, &v);
+        }
+    } else {
+        const uint32_t name_addrs[4] = { 0x009366D4u, 0x00958CD0u, 0x00987B40u, 0x00987B38u };
+        for (int i = 0; i < 4; ++i) {
+            uint32_t v = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(name_addrs[i])));
+            ext_0046C0A0(dst + i * 4, &v);
+        }
+    }
+}
+} // namespace lift_0066A550
