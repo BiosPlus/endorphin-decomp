@@ -4628,3 +4628,115 @@ extern void __thiscall fn_00791C30(void* self) {
     }
 }
 } // namespace lift_00791C30
+
+// [0x0079EFE0]
+namespace lift_0079EFE0 {
+// @name ReopenTempFile
+// @summary Closes a file stream, renames it to a temporary filename in the same directory, reopens it, and restores buffer and position.
+// @field FileState +0x00 FILE* file
+// @field FileState +0x04 char* filename
+// @field FileState +0x10 char* buffer
+// @field FileState +0x18 uint8_t field_0x18
+
+
+void ext_007AA510(uint32_t idx);
+char* ext_007B2480(const char* src);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00997748;
+extern const char mem_00AAB92C[];
+
+extern long (*mem_00925184)(FILE*);
+extern int (*mem_00925264)(FILE*);
+extern void* (*mem_00925208)(size_t);
+extern char* (*mem_009251B0)(char*);
+extern int (*mem_009252A4)(const char*, const char*);
+extern void (*mem_009251D8)(void*);
+extern FILE* (*mem_009252A8)(const char*, const char*);
+extern void (*mem_009251AC)(FILE*, char*);
+extern int (*mem_009252C4)(FILE*, long, int);
+
+void fn_0079EFE0(void* state) {
+    uint8_t* ebp = static_cast<uint8_t*>(state);
+    FILE* f = lift_field<FILE*>(ebp, 0x00);
+    long pos = mem_00925184(f);
+
+    if (mem_00925264(f) != 0) {
+        ext_007AA510(0xC);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    char* buf = static_cast<char*>(mem_00925208(0x200));
+    if (buf == nullptr) {
+        ext_007AA510(0x1);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    std::strcpy(buf, lift_field<const char*>(ebp, 0x04));
+    size_t len = std::strlen(buf);
+    char* p = buf + len - 1;
+    while (p > buf) {
+        char c = *p;
+        if (c == '\\' || c == '/' || c == ':') {
+            ++p;
+            break;
+        }
+        --p;
+    }
+    *p = '\0';
+
+    char* tmp = mem_009251B0(nullptr);
+    size_t tmp_len = std::strlen(tmp);
+    char* tp = tmp + tmp_len - 1;
+    while (tp > tmp) {
+        char c = *tp;
+        if (c == '\\' || c == '/' || c == ':') {
+            tmp = tp + 1;
+            break;
+        }
+        --tp;
+    }
+
+    std::strcat(buf, tmp);
+
+    if (mem_009252A4(lift_field<const char*>(ebp, 0x04), buf) != 0) {
+        ext_007AA510(0xB);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    lift_field<uint8_t>(ebp, 0x18) = mem_00997748;
+    mem_009251D8(lift_field<void*>(ebp, 0x04));
+
+    char* dup = ext_007B2480(buf);
+    lift_field<char*>(ebp, 0x04) = dup;
+    if (dup == nullptr) {
+        ext_007AA510(0x1);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    mem_009251D8(buf);
+
+    FILE* reopened = mem_009252A8(lift_field<const char*>(ebp, 0x04), mem_00AAB92C);
+    lift_field<FILE*>(ebp, 0x00) = reopened;
+    if (reopened == nullptr) {
+        ext_007AA510(0xB);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    char* user_buf = lift_field<char*>(ebp, 0x10);
+    if (user_buf != nullptr) {
+        mem_009251AC(lift_field<FILE*>(ebp, 0x00), user_buf);
+    }
+
+    mem_009252C4(lift_field<FILE*>(ebp, 0x00), pos, 0);
+}
+} // namespace lift_0079EFE0
