@@ -8,23 +8,31 @@
 // Recovered field layout for NMData::AnimationEventDataSub:
 namespace lifted_layout {
 struct NMData_AnimationEventDataSub_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x004D2C90)
-    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004D2C90)
-    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x004D2C90)
-    // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x004D2C90)
-    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x004D2C90)
-    // +0x154 uint32_t                 vtable_0x154  (evidence: 0x004D2C90)
-    // +0x158 uint32_t                 vtable_0x158  (evidence: 0x004D2C90)
-    // +0x180 uint32_t                 subobj_vtable_0x180  (evidence: 0x004D2C90)
-    // +0x188 uint32_t                 field_0x188  (evidence: 0x004D2C90)
-    // +0x18C uint32_t                 field_0x18c  (evidence: 0x004D2C90)
-    // +0x190 uint32_t                 field_0x190  (evidence: 0x004D2C90)
-    // +0x194 float                    field_0x194  (evidence: 0x004D2C90)
-    // +0x198 uint32_t                 subobj_vtable  (evidence: 0x004D2C90)
-    // +0x19C uint32_t                 subobj_vtable_0x04  (evidence: 0x004D2C90)
-    // +0x1A0 uint32_t                 subobj_vtable_0x08  (evidence: 0x004D2C90)
-    // +0x1A4 uint32_t                 subobj_vtable_0x0c  (evidence: 0x004D2C90)
-    // +0x2E8 uint32_t                 subobj_vtable_0x150  (evidence: 0x004D2C90)
-    // +0x328 void*                    child_notify_target  (evidence: 0x004D2C90)
+    // +0x0   uint32_t                 vtable  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x154 uint32_t                 vtable_0x154  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x158 uint32_t                 vtable_0x158  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x180 uint32_t                 subobj_vtable_0x180  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x180
+    // +0x180 uint32_t                 subobject_vtable  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x180
+    // +0x188 uint32_t                 field_0x188  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x18C uint32_t                 field_0x18c  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x190 uint32_t                 field_0x190  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x194 float                    field_0x194  (evidence: 0x004D2C90, 0x004D2E10)
+    // +0x198 uint32_t                 child_vtable_0x00  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x198
+    // +0x198 uint32_t                 subobj_vtable  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x198
+    // +0x19C uint32_t                 child_vtable_0x04  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C uint32_t                 subobj_vtable_0x04  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x19C
+    // +0x1A0 uint32_t                 child_vtable_0x08  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x1A0
+    // +0x1A0 uint32_t                 subobj_vtable_0x08  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x1A0
+    // +0x1A4 uint32_t                 child_vtable_0x0c  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x1A4
+    // +0x1A4 uint32_t                 subobj_vtable_0x0c  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x1A4
+    // +0x2E8 uint32_t                 child_vtable_0x150  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x2E8
+    // +0x2E8 uint32_t                 subobj_vtable_0x150  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x2E8
+    // +0x328 void*                    child_notify_target  (evidence: 0x004D2C90) // CONFLICT: multiple definitions at +0x328
+    // +0x328 void*                    field_0x328  (evidence: 0x004D2E10) // CONFLICT: multiple definitions at +0x328
 };
 } // namespace lifted_layout
