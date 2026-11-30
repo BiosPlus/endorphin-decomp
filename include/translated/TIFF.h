@@ -8,7 +8,9 @@
 // Recovered field layout for TIFF:
 namespace lifted_layout {
 struct TIFF_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BAB60)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007BAB60)
     // +0x28  uint32_t                 image_length  (evidence: 0x00798150)
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
     // +0x4E  uint16_t                 td_samplesperpixel  (evidence: 0x007BA270, 0x007BA300)
@@ -16,8 +18,15 @@ struct TIFF_Fields {
     // +0xC8  uint32_t                 strips_per_image  (evidence: 0x00798150)
     // +0xCC  uint32_t                 num_strips  (evidence: 0x00798150)
     // +0x150 uint16_t                 tif_header_magic  (evidence: 0x007BA4B0)
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x007BAB60)
     // +0x174 uint32_t                 tif_dataoff  (evidence: 0x007BA3E0)
+    // +0x178 uint16_t                 field_0x178  (evidence: 0x007BAB60)
+    // +0x17C uint32_t                 field_0x17c  (evidence: 0x007BAB60)
     // +0x1A8 void*                    decode_strip_fn  (evidence: 0x00798150)
+    // +0x1F8 void*                    field_0x1f8  (evidence: 0x007BAB60)
+    // +0x1FC void*                    field_0x1fc  (evidence: 0x007BAB60)
+    // +0x200 void*                    field_0x200  (evidence: 0x007BAB60)
+    // +0x204 void*                    field_0x204  (evidence: 0x007BAB60)
     // +0x210 void*                    post_decode_fn  (evidence: 0x00798150)
 };
 } // namespace lifted_layout

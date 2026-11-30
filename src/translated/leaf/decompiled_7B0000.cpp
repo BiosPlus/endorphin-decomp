@@ -7220,3 +7220,112 @@ uint32_t fn_007BA300(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return res;
 }
 } // namespace lift_007BA300
+
+// [0x007BAB60]
+namespace lift_007BAB60 {
+// @name TIFFLinkDirectory
+// @summary Appends or links a new TIFF IFD directory offset into the file header or directory chain
+// @field TIFF +0x00 uint32_t field_0x00
+// @field TIFF +0x0c uint32_t field_0x0c
+// @field TIFF +0x10 uint32_t field_0x10
+// @field TIFF +0x154 uint32_t field_0x154
+// @field TIFF +0x178 uint16_t field_0x178
+// @field TIFF +0x17c uint32_t field_0x17c
+// @field TIFF +0x1f8 void* field_0x1f8
+// @field TIFF +0x1fc void* field_0x1fc
+// @field TIFF +0x200 void* field_0x200
+// @field TIFF +0x204 void* field_0x204
+
+
+void ext_007AEFF0(void* ptr);
+void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+void ext_007AEFD0(uint8_t* p);
+
+using TiffReadWriteFn = int32_t(__cdecl*)(void* stream, void* buf, uint32_t size);
+using TiffSeekFn = uint32_t(__cdecl*)(void* stream, uint32_t offset, int32_t whence);
+
+extern uint32_t fn_007BAB60(void* self) {
+    void* stream = lift_field<void*>(self, 0x1f8);
+    auto read_fn = lift_field<TiffReadWriteFn>(self, 0x1fc);
+    auto write_fn = lift_field<TiffReadWriteFn>(self, 0x200);
+    auto seek_fn = lift_field<TiffSeekFn>(self, 0x204);
+
+    uint32_t dir_off = (seek_fn(stream, 0, 2) + 1) & ~1u;
+    lift_field<uint32_t>(self, 0x10) = dir_off;
+
+    uint32_t encoded_off = dir_off;
+    uint32_t flags = lift_field<uint32_t>(self, 0x0c);
+    if (flags & 0x80u) {
+        ext_007AEFF0(&encoded_off);
+    }
+
+    if (flags & 0x2000u) {
+        uint32_t subifd_off = lift_field<uint32_t>(self, 0x17c);
+        seek_fn(stream, subifd_off, 0);
+        if (write_fn(stream, &encoded_off, 4) != 4) {
+            ext_0079B140(0x9999d8u, 0xab1844u, lift_field<uint32_t>(self, 0x00));
+            return 0;
+        }
+        uint16_t nsubifd = lift_field<uint16_t>(self, 0x178) - 1;
+        lift_field<uint16_t>(self, 0x178) = nsubifd;
+        if (nsubifd == 0) {
+            lift_field<uint32_t>(self, 0x0c) &= ~0x2000u;
+        } else {
+            lift_field<uint32_t>(self, 0x17c) = subifd_off + 4;
+        }
+        return 1;
+    }
+
+    uint32_t next_dir = lift_field<uint32_t>(self, 0x154);
+    if (next_dir == 0) {
+        lift_field<uint32_t>(self, 0x154) = dir_off;
+        seek_fn(stream, 4, 0);
+        if (write_fn(stream, &encoded_off, 4) != 4) {
+            ext_0079B140(lift_field<uint32_t>(self, 0x00), 0xab1664u, 0);
+            return 0;
+        }
+        return 1;
+    }
+
+    while (true) {
+        if (seek_fn(stream, next_dir, 0) != next_dir) {
+            ext_0079B140(0x9999d8u, 0xab1824u, 0);
+            return 0;
+        }
+
+        uint32_t dircount_buf = 0;
+        if (read_fn(stream, &dircount_buf, 2) != 2) {
+            ext_0079B140(0x9999d8u, 0xab1824u, 0);
+            return 0;
+        }
+
+        if (lift_field<uint32_t>(self, 0x0c) & 0x80u) {
+            ext_007AEFD0(reinterpret_cast<uint8_t*>(&dircount_buf));
+        }
+
+        uint32_t dircount = dircount_buf & 0xffffu;
+        seek_fn(stream, dircount * 12u, 1);
+
+        if (read_fn(stream, &next_dir, 4) != 4) {
+            ext_0079B140(0x9999d8u, 0xab1804u, 0);
+            return 0;
+        }
+
+        if (lift_field<uint32_t>(self, 0x0c) & 0x80u) {
+            ext_007AEFF0(&next_dir);
+        }
+
+        if (next_dir == 0) {
+            break;
+        }
+    }
+
+    uint32_t cur_pos = seek_fn(stream, 0, 1);
+    seek_fn(stream, cur_pos - 4, 0);
+    if (write_fn(stream, &encoded_off, 4) != 4) {
+        ext_0079B140(0x9999d8u, 0xaafc08u, 0);
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_007BAB60
