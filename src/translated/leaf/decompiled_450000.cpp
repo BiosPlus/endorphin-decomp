@@ -2761,3 +2761,86 @@ void __thiscall fn_00455720(void* self) {
     send_message(lift_field<HWND>(self, 0x94), 0x445, 0, 1);
 }
 } // namespace lift_00455720
+
+// [0x004512C0] sub_004512C0 (207 bytes)
+namespace lift_004512C0 {
+// Known callee 0x00495320: Unknown::getObjectAt (Looks up the string key at index, resolves the corresponding object from field_0x28, and dynamic-casts it.)
+extern void* ext_00495320(void* self, int32_t index);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void ext_006A6E9E();
+extern int mem_00925134;
+extern int mem_00924FC4;
+
+// @name Unknown::findEntryByKeyString
+// @class Unknown
+// @summary If arg is non-null, fetch the object at self->+0xA4 via getObjectAt(self+0x78, index); scan its 4-byte pointer array [+0x80, +0x84) and return the first element that dynamic-casts to typeinfo 0xA2E2BC and whose +0x170 std::string equals arg->vfunc[9](). Returns null if no match.
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xA4 int32_t field_0xa4
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x170 uint8_t field_0x170
+void* fn_004512C0(void* self, void* arg) {
+    using RTDynamicCast_t = void* (*)(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+    using StrEquals_t = bool (*)(const void* lhs, const void* rhs);
+    using VFunc9_t = void* (*)(void* obj);
+    using InvalidParam_t = void (*)();
+
+    if (arg == nullptr) {
+        return nullptr;
+    }
+
+    // Typeinfo descriptors embedded in the original image.
+    void* const typeSrc = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A30138u));
+    void* const typeTarget = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BCu));
+
+    auto rtdc = reinterpret_cast<RTDynamicCast_t>(&ext_006A6E9E);
+    // IAT slots: the stored function pointer is read through the slot address.
+    auto invalidParam = *reinterpret_cast<InvalidParam_t*>(&mem_00925134);
+    auto strEquals = *reinterpret_cast<StrEquals_t*>(&mem_00924FC4);
+
+    const int32_t index = lift_field<int32_t>(self, 0xA4);
+    void* const obj = ext_00495320(static_cast<uint8_t*>(self) + 0x78, index);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+
+    // Pointer array bounds (32-bit addresses). Asm checks begin <= end on each pass.
+    uint32_t begin = lift_field<uint32_t>(obj, 0x80);
+    uint32_t end = lift_field<uint32_t>(obj, 0x84);
+    if (begin > end) {
+        invalidParam();
+    }
+
+    void* result = nullptr;
+    uint32_t cur = begin;
+    while (cur != end) {
+        if (result == nullptr) {
+            if (cur >= lift_field<uint32_t>(obj, 0x84)) {
+                invalidParam();
+            }
+            void* const elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+            if (elem != nullptr) {
+                void* const cast = rtdc(elem, 0, typeSrc, typeTarget, 0);
+                if (cast != nullptr) {
+                    // Virtual slot 0x24 (index 9) on arg yields the key string to compare against.
+                    void** const vtbl = *reinterpret_cast<void***>(arg);
+                    void* const key = reinterpret_cast<VFunc9_t>(vtbl[9])(arg);
+                    void* const castStr = static_cast<uint8_t*>(cast) + 0x170;
+                    if (strEquals(castStr, key)) {
+                        result = cast;
+                    }
+                }
+            }
+        }
+        if (cur >= lift_field<uint32_t>(obj, 0x84)) {
+            invalidParam();
+        }
+        cur += 4;
+        end = lift_field<uint32_t>(obj, 0x84);
+        if (lift_field<uint32_t>(obj, 0x80) > end) {
+            invalidParam();
+        }
+    }
+    return result;
+}
+} // namespace lift_004512C0
