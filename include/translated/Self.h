@@ -519,7 +519,7 @@ struct Self_Fields {
     // +0x414 void*                    field_0x414  (evidence: 0x005638D0)
     // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0)
     // +0x46C void*                    scratchString  (evidence: 0x00570460)
-    // +0x470 void*                    field_0x470  (evidence: 0x0055E050)
+    // +0x470 void*                    field_0x470  (evidence: 0x0055DF80, 0x0055E050)
     // +0x4F8 void                     field_0x4f8  (evidence: 0x0059DBA0)
     // +0x518 void*                    field_0x518  (evidence: 0x0047C100)
     // +0x51C void*                    field_0x51C  (evidence: 0x0047C100)
