@@ -32,6 +32,7 @@ struct Node_Fields {
     // +0x4   uint32_t                 prev  (evidence: 0x00673EA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    prev  (evidence: 0x007C6DE0, 0x007CC930) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 right  (evidence: 0x007D48C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    selfSubobject  (evidence: 0x004EFDB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subobject_0x04  (evidence: 0x00586300) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 counter_08  (evidence: 0x007837A0, 0x00788E50) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00475A40, 0x00489390, 0x00558820, 0x005AD0E0) // CONFLICT: multiple definitions at +0x8
@@ -99,6 +100,7 @@ struct Node_Fields {
     // +0x3C  uint32_t                 field_0x3C  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x3C
     // +0x40  uint32_t                 field_0x40  (evidence: 0x007C6DE0)
     // +0x44  uint8_t[0x38]            extentAndTreeNode  (evidence: 0x007C6DE0)
+    // +0x48  void*                    field_0x48  (evidence: 0x004EFDB0)
     // +0x51  uint8_t                  isNil  (evidence: 0x005ED330)
     // +0x59  uint8_t                  field_0x59  (evidence: 0x004275C0)
     // +0x5C  uint8_t*                 next  (evidence: 0x007D6B00)

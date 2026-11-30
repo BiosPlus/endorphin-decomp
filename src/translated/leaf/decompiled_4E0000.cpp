@@ -4681,3 +4681,21 @@ void fn_004E2FE0(void* self) {
     lift_field<float>(self, 0x2C) = 0.0f;
 }
 } // namespace lift_004E2FE0
+
+// [0x004EFDB0]
+namespace lift_004EFDB0 {
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+
+// @name Node::unregisterFromParent
+// @class Node
+// @summary Removes this node (+0x4) from the vector at +0x4 of the object referenced at +0x48, if non-null.
+// @field Node +0x04 void* selfSubobject
+// @field Node +0x48 void* field_0x48
+void __thiscall fn_004EFDB0(void* self) {
+    void* targetObj = lift_field<void*>(self, 0x48);
+    if (targetObj != nullptr) {
+        uint32_t targetVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 4));
+        ext_00451670(reinterpret_cast<uint8_t*>(targetObj) + 4, &targetVal);
+    }
+}
+} // namespace lift_004EFDB0
