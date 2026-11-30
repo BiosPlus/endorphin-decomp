@@ -5915,3 +5915,63 @@ void fn_004238A0(void* self) {
     ext_basic_string_dtor(drive);
 }
 } // namespace lift_004238A0
+
+// [0x0042F760] sub_0042F760 (249 bytes)
+namespace lift_0042F760 {
+// Known callee 0x006690D0: getStaticObject_00B59548 (One-time guarded init of the static object at 0xB59548; returns its address.)
+extern void* ext_006690D0();
+// Known callee 0x00662AB0: getTempFileName (Generates a unique temporary file path; writes it into out_str.)
+extern void* ext_00662AB0(void* out_str);
+// Known callee 0x00669140: LookupIndexedEntryOrThrow_00669140 (Returns ext_00668F50(self, index, key, owner) if non-null; otherwise throws.)
+extern void* __thiscall ext_00669140(void* self, uint32_t index, const void* key, void* owner);
+// Known callee 0x00669370: resolveRelativePath (Resolves a relative path member at +0x74 against a base path and canonicalizes it.)
+extern std::string __thiscall ext_00669370(void* self, const std::string* basePath);
+
+extern const char mem_00928B5D[];  // "" literal used as the base path
+// MSVCP80 IAT slots used by the original std::string ctor/assign/dtor calls; the
+// portable std::string operations above replace them, so these are metadata-only.
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+
+// @name Unknown::initPaths_0042F760
+// @class Unknown
+// @summary Constructor-style init: stores the static manager, copies two path strings (+0x04, +0x20), builds a temp file name (+0x58), resolves a path via the lookup object and stores the result (+0x3C), and copies the temp name into the lookup object's +0x74 string. Returns this.
+// @field Unknown +0x00 void* staticMgr
+// @field Unknown +0x04 std::string argA
+// @field Unknown +0x20 std::string argB
+// @field Unknown +0x3C std::string resolvedPath
+// @field Unknown +0x58 std::string tempFileName
+void* __thiscall fn_0042F760(void* self, const std::string& arg1, const std::string& arg2) {
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<void*>(self, 0x00) = ext_006690D0();
+
+    auto* argA = new (base + 0x04) std::string(arg1);
+    auto* argB = new (base + 0x20) std::string(arg2);
+    auto* resolved = new (base + 0x3C) std::string();
+
+    // getTempFileName writes its result directly into the +0x58 slot.
+    ext_00662AB0(base + 0x58);
+    auto* tempName = reinterpret_cast<std::string*>(base + 0x58);
+
+    void* obj = ext_00669140(lift_field<void*>(self, 0x00), 0, argA, argB);
+
+    {
+        std::string blank(mem_00928B5D);
+        std::string path = ext_00669370(obj, &blank);
+        *resolved = path;
+    }
+
+    lift_field<std::string>(obj, 0x74) = *tempName;
+    return self;
+}
+} // namespace lift_0042F760

@@ -211,6 +211,7 @@ struct Unknown_Fields {
     // +0x0   void*                    sortedVectorPtr  (evidence: 0x004B5D30, 0x005CDB10, 0x005CDB90, 0x005CDC10, 0x005DE2B0, 0x005FBA40, 0x0063BE80, 0x00644A90, 0x00644CA0, 0x00686DB0, 0x0068E6F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    src_x  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 state[624]  (evidence: 0x00695240, 0x00695390) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    staticMgr  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str0  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x0
@@ -321,6 +322,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 arg04  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 arg1  (evidence: 0x0043BB40) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    arg1Value  (evidence: 0x00754F20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              argA  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (subobject field; receives stack argument)  (evidence: 0x0072B1E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t* field_0x04 (range begin; range struct is the single stack argument)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (inner object of the context argument)  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0x4
@@ -1504,6 +1506,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t field_0x20 (value passed to MFC80!ord_5714)  (evidence: 0x006ADC80) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    a_col2_row0  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 arg20  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x20
+    // +0x20  std::string              argB  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x20
     // +0x20  BYTE field_0x20 (base of byte array indexed by first argument)  (evidence: 0x0071E660) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    buffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    child  (evidence: 0x005940E0, 0x005947B0, 0x00672590) // CONFLICT: multiple definitions at +0x20
@@ -2018,6 +2021,7 @@ struct Unknown_Fields {
     // +0x3C  PfnInvoke6               pfnInvoke6  (evidence: 0x006A8020) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  QuadricRenderer          quadric  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  OwnedPointerRange        range  (evidence: 0x00528040) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  std::string              resolvedPath  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              strField_3C  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              str_3C  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint8_t                  subObject  (evidence: 0x0053BCA0) // CONFLICT: multiple definitions at +0x3C
@@ -2304,6 +2308,7 @@ struct Unknown_Fields {
     // +0x58  std::string              str_58  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    subobj_0x58  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    target_0x58  (evidence: 0x006B84A0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  std::string              tempFileName  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 vec5_end  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x58
     // +0x58  double                   vecX  (evidence: 0x0062E2D0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t*                vec_begin  (evidence: 0x0042ECC0) // CONFLICT: multiple definitions at +0x58
