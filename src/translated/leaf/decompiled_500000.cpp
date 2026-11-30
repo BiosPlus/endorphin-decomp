@@ -9380,3 +9380,70 @@ extern void* fn_00506600(void* first, void* last, void* dLast) {
     return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(dLast) - static_cast<uintptr_t>(count * 0x68));
 }
 } // namespace lift_00506600
+
+// [0x0050E550]
+namespace lift_0050E550 {
+extern int mem_00A9F988;
+extern int mem_00A9FA08;
+extern int mem_00A9F82C;
+extern int mem_00A9F7D0;
+extern int mem_00A9F964;
+extern int mem_00A9F620;
+extern int mem_00A9FA30;
+extern int mem_00A9F998;
+extern int mem_00A9F960;
+
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+extern void ext_0053F5F0(void* dst, void* item_slot);
+extern void ext_0046C0A0(void* dst, void* item_slot);
+extern void ext_004275E0(void* dst, void* obj);
+
+static inline const char* rdata_str(int raw) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
+}
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::loadItemProps_0050E550
+// @class Unknown
+// @summary Looks up nine named items in the container and loads their ints, floats, and strings into self.
+// @field Unknown +0x04 int field_0x04
+// @field Unknown +0x08 int field_0x08
+// @field Unknown +0x0c float field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x18 int field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x3c uint8_t field_0x3c
+// @field Unknown +0x58 uint8_t field_0x58
+void fn_0050E550(uint8_t* self, uint8_t* container) {
+    uint32_t slot = ext_0063EFE0(container, rdata_str(mem_00A9F988));
+    ext_0053F5F0(self + 0x04, &slot);
+
+    slot = ext_0063EFE0(container, rdata_str(mem_00A9FA08));
+    ext_0046C0A0(self + 0x0c, &slot);
+
+    slot = ext_0063EFE0(container, rdata_str(mem_00A9F82C));
+    ext_0046C0A0(self + 0x10, &slot);
+
+    slot = ext_0063EFE0(container, rdata_str(mem_00A9F7D0));
+    ext_0053F5F0(self + 0x18, &slot);
+
+    uint32_t item = ext_0063EFE0(container, rdata_str(mem_00A9F964));
+    ext_004275E0(self + 0x20, as_ptr(item));
+
+    item = ext_0063EFE0(container, rdata_str(mem_00A9F620));
+    ext_004275E0(self + 0x58, as_ptr(item));
+
+    slot = ext_0063EFE0(container, rdata_str(mem_00A9FA30));
+    ext_0046C0A0(self + 0x1c, &slot);
+
+    item = ext_0063EFE0(container, rdata_str(mem_00A9F998));
+    ext_004275E0(self + 0x3c, as_ptr(item));
+
+    slot = ext_0063EFE0(container, rdata_str(mem_00A9F960));
+    ext_0053F5F0(self + 0x08, &slot);
+}
+} // namespace lift_0050E550
