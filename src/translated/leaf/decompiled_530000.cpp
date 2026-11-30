@@ -2844,3 +2844,97 @@ void __thiscall sub_00532C30(void* self) {
     reinterpret_cast<void(__thiscall*)(void*)>(vtable[4])(obj);
 }
 } // namespace lift_00532C30
+
+// [0x00530B00] sub_00530B00 (242 bytes)
+namespace lift_00530B00 {
+// Known callee 0x0065C640: CriticalSectionLock::enter
+extern void ext_0065C640(void* self);
+// Known callee 0x00530740: Unknown::updateFlags_00530740
+extern void ext_00530740(void* self, DWORD flags);
+// Known callee 0x00540F00: sub_00540F00
+extern void ext_00540F00(void* self, DWORD a1, DWORD a2);
+// Known callee 0x00543530: VTableDispatch::ClearFlagsAndTailCallSlot16
+extern uint32_t ext_00543530(void* self, DWORD* out, DWORD flags);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+extern void ext_0065C650(void* self);
+
+namespace {
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+using GetLockFn = uint32_t (*)(void* self);
+using VtblVoidFn = void (*)(void* self);
+using VtblSlot158Fn = void (*)(void* self, DWORD arg);
+using VtblSlot70Fn = void (*)(void* self, DWORD* out, int32_t val);
+
+}  // namespace
+
+// @name Unknown::updateFlagsAndDispatch_00530B00
+// @class Unknown
+// @summary Clears byte +0x84, acquires owner CS lock, calls owner vtable +0x1DC, updates flags, stores args[1..2] into +0x14/+0x18, dispatches to +0x4C/+0x68, calls owner vtable +0x1E0 and +0x158, and releases the lock.
+// @field Unknown +0x10 uint32_t owner
+// @field Unknown +0x14 DWORD field_0x14
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x7c uint8_t field_0x7c
+// @field Unknown +0x84 uint8_t field_0x84
+void fn_00530B00(void* self, DWORD* args) {
+    lift_field<uint8_t>(self, 0x84) = 0;
+
+    const uint32_t owner = lift_field<uint32_t>(self, 0x10);
+    void* ownerPtr = as_ptr(owner);
+    const uint32_t vtbl = lift_field<uint32_t>(ownerPtr, 0x00);
+    const uint32_t getLockRaw = lift_field<uint32_t>(as_ptr(vtbl), 0x1D8);
+    const uint32_t lockObj = reinterpret_cast<GetLockFn>(as_ptr(getLockRaw))(ownerPtr);
+
+    ext_0065C640(as_ptr(lockObj));
+
+    const uint32_t owner2 = lift_field<uint32_t>(self, 0x10);
+    void* owner2Ptr = as_ptr(owner2);
+    const uint32_t vtbl2 = lift_field<uint32_t>(owner2Ptr, 0x00);
+    const uint32_t slot1dcRaw = lift_field<uint32_t>(as_ptr(vtbl2), 0x1DC);
+    reinterpret_cast<VtblVoidFn>(as_ptr(slot1dcRaw))(owner2Ptr);
+
+    const DWORD flags = args[0];
+    ext_00530740(self, flags);
+
+    const DWORD a1 = args[1];
+    const DWORD a2 = args[2];
+    lift_field<DWORD>(self, 0x18) = a2;
+    const uint32_t owner3 = lift_field<uint32_t>(self, 0x10);
+    lift_field<DWORD>(self, 0x14) = a1;
+    lift_field<uint8_t>(self, 0x7c) = 1;
+    ext_00540F00(as_ptr(owner3 + 0x9C), a1, a2);
+
+    const uint32_t obj4c = lift_field<uint32_t>(self, 0x4c);
+    const uint32_t res1 = ext_00543530(as_ptr(obj4c), &args[1], flags);
+    if (res1 == 0) {
+        const uint32_t obj68 = lift_field<uint32_t>(self, 0x68);
+        const int32_t res2 = static_cast<int32_t>(ext_00543530(as_ptr(obj68), &args[1], flags));
+        if (res2 >= 0) {
+            const uint32_t obj4c2 = lift_field<uint32_t>(self, 0x4c);
+            void* obj4c2Ptr = as_ptr(obj4c2);
+            const uint32_t obj4c2Vtbl = lift_field<uint32_t>(obj4c2Ptr, 0x00);
+            const uint32_t slot70Raw = lift_field<uint32_t>(as_ptr(obj4c2Vtbl), 0x70);
+            reinterpret_cast<VtblSlot70Fn>(as_ptr(slot70Raw))(obj4c2Ptr, &args[1], res2);
+        }
+    }
+
+    const uint32_t owner4 = lift_field<uint32_t>(self, 0x10);
+    void* owner4Ptr = as_ptr(owner4);
+    const uint32_t vtbl4 = lift_field<uint32_t>(owner4Ptr, 0x00);
+    const uint32_t slot1e0Raw = lift_field<uint32_t>(as_ptr(vtbl4), 0x1E0);
+    reinterpret_cast<VtblVoidFn>(as_ptr(slot1e0Raw))(owner4Ptr);
+
+    const uint32_t owner5 = lift_field<uint32_t>(self, 0x10);
+    void* owner5Ptr = as_ptr(owner5);
+    const uint32_t vtbl5 = lift_field<uint32_t>(owner5Ptr, 0x00);
+    const uint32_t slot158Raw = lift_field<uint32_t>(as_ptr(vtbl5), 0x158);
+    reinterpret_cast<VtblSlot158Fn>(as_ptr(slot158Raw))(owner5Ptr, 0);
+
+    ext_0065C650(as_ptr(lockObj));
+}
+} // namespace lift_00530B00
