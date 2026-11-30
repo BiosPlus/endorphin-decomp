@@ -4251,3 +4251,38 @@ void* fn_0056A0C0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0056A0C0
+
+// [0x00561290]
+namespace lift_00561290 {
+// Callee 0x00560920: __stdcall(const float* rec) -> bool; rec[0] is the sort key.
+extern bool __stdcall ext_00560920(const float* rec);
+// Callee 0x00664840: cdecl(void* out_str, float value) -> std::string* (returns out_str).
+extern void* ext_00664840(void* out_str, float value);
+// Callee 0x0055E8E0: cdecl() -> void* (address of the lazily-initialized static string).
+extern void* ext_0055E8E0();
+// Callee 0x004142E0: __thiscall(this, arg1, arg2) with two stack args (callee pops 8).
+extern void* __thiscall ext_004142E0(void* self, const void* arg1, const void* arg2);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info).
+extern void __stdcall ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// @name insertSortedFloatRecordUniqueOrThrow
+// @summary Inserts the record {*a, b[0], b[1], b[2]} keyed by *a into the sorted vector if absent and returns true; otherwise returns false, or when flag is set builds a message from *a and throws.
+bool __stdcall fn_00561290(const float* a, const float* b, uint8_t flag) {
+    float rec[4] = {*a, b[0], b[1], b[2]};
+    if (ext_00560920(rec)) {
+        return true;
+    }
+    if (flag == 0) {
+        return false;
+    }
+
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664840(str_buf, *a);
+    void* static_str = ext_0055E8E0();
+    ext_004142E0(exc_obj, static_str, formatted);
+    ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    return false;
+}
+} // namespace lift_00561290
