@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <new>
 #include <string>
+#include <cstdint>
 
 // [0x0048F920] Commands::SetTriggeredEventFrameRangeCommand::vfunc_0 (86 bytes)
 namespace lift_0048F920 {
@@ -162,3 +163,70 @@ void fn_0048ED30(void* self) {
     vfunc_120(target, lift_field<uint32_t>(self, 0x24));
 }
 } // namespace lift_0048ED30
+
+// [0x0048F430]
+namespace lift_0048F430 {
+void* __thiscall ext_0048EF20(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr);
+uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, void* first_ptr, void* last_proxy, void* last_ptr);
+void __thiscall ext_0047D870(void* self, void* target);
+void __thiscall ext_0047D970(void* self, void* target);
+extern void (__cdecl *mem_00925134)(void);
+
+// @name Commands::SetTriggeredEventFrameRangeCommand::vfunc_1
+// @class Commands::SetTriggeredEventFrameRangeCommand
+// @summary Validates two vector ranges, erases them, refreshes keyed element sets, and forwards two stored fields to target virtual methods.
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x10 void* target
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x14 uint32_t field_0x14
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x1c uint32_t field_0x1c
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x28 uint32_t field_0x28
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x2c void* field_0x2c
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x3c void* field_0x3c
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x40 void* field_0x40
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x44 uint32_t field_0x44
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x4c void* field_0x4c
+void __fastcall sub_0048F430(void* self) {
+    char* s = (char*)self;
+
+    // Vector A: head at +0x2c, first +0x30, last +0x34
+    void* ra = s + 0x2c;
+    uint32_t firstA = *(uint32_t*)(s + 0x30);
+    uint32_t lastA = *(uint32_t*)(s + 0x34);
+    if (firstA > lastA) mem_00925134();
+    firstA = *(uint32_t*)(s + 0x30);
+    if (firstA > *(uint32_t*)(s + 0x34)) mem_00925134();
+    firstA = *(uint32_t*)(s + 0x30);
+    lastA = *(uint32_t*)(s + 0x34);
+    uint32_t outA[2] = {0, 0};
+    ext_0048EF20(ra, outA, ra, (void*)(uintptr_t)firstA, ra, (void*)(uintptr_t)lastA);
+
+    // Vector B: head at +0x3c, first +0x40, last +0x44
+    void* rb = s + 0x3c;
+    uint32_t lastB = *(uint32_t*)(s + 0x44);
+    if (*(uint32_t*)(s + 0x40) > lastB) mem_00925134();
+    uint32_t firstB = *(uint32_t*)(s + 0x40);
+    if (firstB > *(uint32_t*)(s + 0x44)) mem_00925134();
+    firstB = *(uint32_t*)(s + 0x40);
+    uint32_t outB = 0;
+    ext_0048EF80(rb, &outB, rb, (void*)(uintptr_t)firstB, rb, (void*)(uintptr_t)lastB);
+
+    void* owner4c = *(void**)(s + 0x4c);
+    ext_0047D870(owner4c, ra);
+    owner4c = *(void**)(s + 0x4c);
+    ext_0047D970(owner4c, rb);
+
+    // Virtual call slot +0x124 on target with pointer to {field_0x14, field_0x1c}
+    void* target = *(void**)(s + 0x10);
+    uint32_t pair[2] = { *(uint32_t*)(s + 0x14), *(uint32_t*)(s + 0x1c) };
+    void** vt = *(void***)target;
+    void* fn124 = *(void**)((char*)vt + 0x124);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(fn124)(target, pair);
+
+    // Virtual call slot +0x120 on target with field_0x28
+    target = *(void**)(s + 0x10);
+    vt = *(void***)target;
+    void* fn120 = *(void**)((char*)vt + 0x120);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(fn120)(target, *(uint32_t*)(s + 0x28));
+}
+} // namespace lift_0048F430

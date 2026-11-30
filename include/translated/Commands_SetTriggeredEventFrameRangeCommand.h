@@ -10,15 +10,21 @@
 // Recovered field layout for Commands::SetTriggeredEventFrameRangeCommand:
 namespace lifted_layout {
 struct Commands_SetTriggeredEventFrameRangeCommand_Fields {
-    // +0x10  void*                    target  (evidence: 0x0048ED30)
+    // +0x10  void*                    target  (evidence: 0x0048ED30, 0x0048F430)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048F430)
     // +0x18  uint32_t                 rangeStart  (evidence: 0x0048ED30)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0048F430)
     // +0x20  uint32_t                 rangeEnd  (evidence: 0x0048ED30)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0048ED30)
-    // +0x30  void*                    field_0x30  (evidence: 0x0048ED30, 0x0048F920, 0x004B0130)
-    // +0x34  uint32_t                 field_0x34  (evidence: 0x0048ED30, 0x0048F920, 0x004B0130)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0048F430)
+    // +0x2C  void*                    field_0x2c  (evidence: 0x0048F430)
+    // +0x30  void*                    field_0x30  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x0048F920, 0x004B0130)
-    // +0x40  void*                    field_0x40  (evidence: 0x0048ED30, 0x0048F920, 0x004B0130)
-    // +0x44  uint32_t                 field_0x44  (evidence: 0x0048ED30, 0x0048F920, 0x004B0130)
+    // +0x3C  void*                    field_0x3c  (evidence: 0x0048F430)
+    // +0x40  void*                    field_0x40  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
+    // +0x44  uint32_t                 field_0x44  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
     // +0x48  uint32_t                 field_0x48  (evidence: 0x0048F920, 0x004B0130)
+    // +0x4C  void*                    field_0x4c  (evidence: 0x0048F430)
 };
 } // namespace lifted_layout
