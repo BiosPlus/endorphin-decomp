@@ -677,3 +677,157 @@ extern int32_t* __thiscall fn_00455F80(void* self, int32_t* outSize, int32_t nLe
     return outSize;
 }
 } // namespace lift_00455F80
+
+// [0x004575A0]
+namespace lift_004575A0 {
+// @name ButtonPanel::vfunc_97
+// @class ButtonPanel
+// @summary Begins sizing/tracking a docked control bar, computing drag limits and starting tracking.
+// @field ButtonPanel +0x20 void* m_hWnd
+// @field ButtonPanel +0x88 void* m_pDockSite
+// @field ButtonPanel +0x98 int32_t m_nHitTest
+// @field ButtonPanel +0x9c int32_t m_szHorz_cx
+// @field ButtonPanel +0xa0 int32_t m_szHorz_cy
+// @field ButtonPanel +0xa4 int32_t m_szVert_cx
+// @field ButtonPanel +0xa8 int32_t m_szVert_cy
+// @field ButtonPanel +0xb4 int32_t field_0xb4
+// @field ButtonPanel +0xb8 int32_t field_0xb8
+// @field ButtonPanel +0xbc int32_t field_0xbc
+// @field ButtonPanel +0xc0 int32_t field_0xc0
+// @field ButtonPanel +0xcc int32_t field_0xcc
+// @field ButtonPanel +0xd0 int32_t field_0xd0
+// @field ButtonPanel +0xd4 int32_t field_0xd4
+// @field ButtonPanel +0xd8 int32_t field_0xd8
+// @field ButtonPanel +0xdc int32_t field_0xdc
+// @field ButtonPanel +0xe8 int32_t field_0xe8
+
+void* __stdcall ext_006A5E00(void* hWnd);
+int32_t __fastcall ext_00455CB0(void* self);
+void __thiscall ext_00456510(void* self, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t nHitTest, void* outRect);
+void __thiscall ext_006A6778(void* arr);
+void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex);
+int32_t __fastcall ext_00455CD0(void* self);
+void __cdecl ext_006A60EE(void);
+void __thiscall ext_006A67DE(void* dockSite, uint32_t nIDFirst, uint32_t nIDLast, uint32_t nIDLeftOver, uint32_t nFlag, void* lpRectParam, void* lpRectClient, int32_t bStretch);
+void __thiscall ext_006A6784(void* arr);
+
+extern void* mem_009256D8; // USER32!SetCapture
+extern void* mem_00925668; // USER32!RedrawWindow
+extern void* mem_00925690; // USER32!GetWindowRect
+extern void* mem_00936D44; // CPtrArray vtable
+
+namespace {
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct LiftPtrArray {
+    void* vftable;
+    void** m_pData;
+    int32_t m_nSize;
+    int32_t m_nMaxSize;
+    int32_t m_nGrowBy;
+};
+} // namespace
+
+void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t pt_y) {
+    using SetCaptureFn = void* (__stdcall*)(void*);
+    using RedrawWindowFn = int32_t (__stdcall*)(void*, const void*, void*, uint32_t);
+    using GetWindowRectFn = int32_t (__stdcall*)(void*, LiftRect*);
+
+    void* hWnd = lift_field<void*>(self, 0x20);
+    void* prevCapture = reinterpret_cast<SetCaptureFn>(mem_009256D8)(hWnd);
+    ext_006A5E00(prevCapture);
+
+    if (lift_field<int32_t>(self, 0xe8) == 0) {
+        reinterpret_cast<RedrawWindowFn>(mem_00925668)(lift_field<void*>(self, 0x20), nullptr, nullptr, 0x180);
+    }
+
+    lift_field<int32_t>(self, 0x98) = nHitTest;
+    lift_field<int32_t>(self, 0xdc) = 1;
+
+    int32_t isHorz = ext_00455CB0(self);
+    int32_t isHorzHit = (nHitTest == 10 || nHitTest == 11) ? 1 : 0;
+    int32_t startCoord = isHorzHit ? pt_x : pt_y;
+    lift_field<int32_t>(self, 0xd4) = startCoord;
+
+    LiftRect rcWindow{};
+    reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(self, 0x20), &rcWindow);
+
+    LiftRect rcEdge{};
+    ext_00456510(self, rcWindow.left, rcWindow.top, rcWindow.right, rcWindow.bottom,
+                 lift_field<int32_t>(self, 0x98), &rcEdge);
+
+    int32_t edgeSum = isHorzHit ? (rcEdge.left + rcEdge.right) : (rcEdge.top + rcEdge.bottom);
+    lift_field<int32_t>(self, 0xd8) = lift_field<int32_t>(self, 0xd4) - (edgeSum / 2);
+
+    LiftPtrArray list{};
+    ext_006A6778(&list);
+    list.vftable = &mem_00936D44;
+
+    int32_t index = 0;
+    ext_004573A0(self, &list, &index);
+
+    int32_t baseCoord = lift_field<int32_t>(self, 0xd4);
+    lift_field<int32_t>(self, 0xd0) = baseCoord;
+    lift_field<int32_t>(self, 0xcc) = baseCoord;
+
+    if (ext_00455CD0(self) == 0) {
+        int32_t maxVal = isHorz ? lift_field<int32_t>(self, 0xb8) : lift_field<int32_t>(self, 0xbc);
+        for (int32_t i = 0; i < list.m_nSize; ++i) {
+            if (i < 0 || i >= list.m_nSize) {
+                ext_006A60EE();
+            }
+            void* bar = list.m_pData[i];
+            int32_t val = isHorz ? lift_field<int32_t>(bar, 0xb8) : lift_field<int32_t>(bar, 0xbc);
+            if (maxVal <= val) {
+                maxVal = val;
+            }
+        }
+
+        int32_t sz = isHorz ? lift_field<int32_t>(self, 0xa0) : lift_field<int32_t>(self, 0xa4);
+        int32_t diff = sz - maxVal;
+
+        LiftRect rcDock{};
+        ext_006A67DE(lift_field<void*>(self, 0x88), 0, 0xffff, 0xe900, 1, &rcDock, nullptr, 1);
+
+        int32_t avail = (isHorz ? (rcDock.bottom - rcDock.top) : (rcDock.right - rcDock.left)) - 2;
+        int32_t hit = lift_field<int32_t>(self, 0x98);
+        if (hit == 12 || hit == 10) {
+            lift_field<int32_t>(self, 0xcc) -= avail;
+            lift_field<int32_t>(self, 0xd0) += diff;
+        } else {
+            lift_field<int32_t>(self, 0xcc) -= diff;
+            lift_field<int32_t>(self, 0xd0) += avail;
+        }
+    } else {
+        int32_t hit = lift_field<int32_t>(self, 0x98);
+        if (hit == 15 || hit == 11) {
+            index += 1;
+        }
+        for (int32_t i = 0; i < list.m_nSize; ++i) {
+            if (i < 0 || i >= list.m_nSize) {
+                ext_006A60EE();
+            }
+            void* bar = list.m_pData[i];
+            int32_t delta = isHorz
+                ? (lift_field<int32_t>(bar, 0x9c) - lift_field<int32_t>(bar, 0xb4))
+                : (lift_field<int32_t>(bar, 0xa8) - lift_field<int32_t>(bar, 0xc0));
+            if (i < index) {
+                lift_field<int32_t>(self, 0xcc) -= delta;
+            } else {
+                lift_field<int32_t>(self, 0xd0) += delta;
+            }
+        }
+    }
+
+    using Vfunc100 = void (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<Vfunc100>(vtable[0x190 / 4])(self);
+
+    ext_006A6784(&list);
+}
+} // namespace lift_004575A0
