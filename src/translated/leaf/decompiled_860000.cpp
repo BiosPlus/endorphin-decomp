@@ -2021,3 +2021,62 @@ unsigned fn_0086CE10(unsigned char* stream, unsigned value) {
     return ext_0085B330(buf, 1, len, stream);
 }
 } // namespace lift_0086CE10
+
+// [0x00866E50] sub_00866E50 (208 bytes)
+namespace lift_00866E50 {
+// Known callee 0x0085E030: strcpy_impl (Copies a null-terminated C string from src to dst and returns dst.)
+extern char* ext_0085E030(char* dst, const char* src);
+// Known callee 0x0085E1F0: strlen (Returns the length of a NUL-terminated byte string (equivalent to C strlen).)
+extern uint32_t ext_0085E1F0(const char* str);
+// Known callee 0x0085E690: ToUpperAscii (Converts an ASCII lowercase letter (a-z) to uppercase; other values are returned unchanged. Result is in AL.)
+extern uint8_t ext_0085E690(uint8_t ch);
+// Known callee 0x0085F1F0: ParseUInt32Radix16OrGeneric (Parses str as hex digits when mode == 0x10 (stops at the first non-hex char, sets *endptr if non-null); otherwise delegates to ParseUInt32.)
+extern uint32_t ext_0085F1F0(const char* str, const char** endptr, uint32_t mode);
+// Global input string (parsed by this function).
+extern char mem_00BC67B8[];
+// Global result table and its element count.
+extern uint32_t mem_00AB9658[];
+extern uint32_t mem_00AB9860;
+// Global per-token callback (stdcall-style indirect call through a data slot).
+extern uint32_t (*mem_00BC6730)(uint32_t value);
+
+// @name ParseCommaSeparatedHexTokens
+// @summary Tokenizes the global string mem_00BC67B8 on ',' and spaces, uppercases token characters, parses each token as hex, passes the value through mem_00BC6730 and appends the result to mem_00AB9658 (count in mem_00AB9860).
+void fn_00866E50(void* self) {
+    (void)self;
+
+    // Stack frame: out = frame+4 (token being built), tok = frame+0x68 (copy for parsing).
+    char frame[0xcc];
+    char* out = frame + 4;
+    char* tok = frame + 0x68;
+    const char* endp = nullptr;
+
+    mem_00AB9860 = 0;
+    out[0] = 0;
+
+    const char* input = mem_00BC67B8;
+    if (static_cast<int32_t>(ext_0085E1F0(input)) < 0)
+        return;
+
+    uint32_t i = 0;
+    for (;;) {
+        const unsigned char ch = static_cast<unsigned char>(input[i]);
+        if (ch == 0 || ch == ',') {
+            ext_0085E030(tok, out);
+            const uint32_t value = ext_0085F1F0(tok, &endp, 0x10);
+            out[0] = 0;
+            const uint32_t result = mem_00BC6730(value);
+            const uint32_t idx = mem_00AB9860;
+            mem_00AB9860 = idx + 1;
+            mem_00AB9658[idx] = result;
+        } else if (ch != ' ') {
+            const uint32_t n = ext_0085E1F0(out);
+            out[n] = static_cast<char>(ext_0085E690(ch));
+            out[n + 1] = 0;
+        }
+        i++;
+        if (static_cast<int32_t>(ext_0085E1F0(input)) < static_cast<int32_t>(i))
+            break;
+    }
+}
+} // namespace lift_00866E50
