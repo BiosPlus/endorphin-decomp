@@ -2451,3 +2451,53 @@ void fn_007D5CB0(void* self, void* data) {
     }
 }
 } // namespace lift_007D5CB0
+
+// [0x007DB8E0]
+namespace lift_007DB8E0 {
+extern uint32_t ext_007CCA20(uint32_t obj, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern float ext_007F56E0(uint32_t obj);
+
+extern uint32_t mem_0093C1A8;
+
+// @name findMaxSupportPoint
+// @summary Finds the element in a collection maximizing (dot(local_vec, dir) + ext_007F56E0(elem)) and writes (local_vec + dir * f_val) to out_vec.
+// @field Collection +0x10 uint32_t field_0x10
+// @field Collection +0x14 uint32_t field_0x14
+// @field Collection +0x18 int32_t count
+void fn_007DB8E0(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    float max_val = std::bit_cast<float>(mem_0093C1A8);
+    const void* obj = reinterpret_cast<const void*>(static_cast<uintptr_t>(*reinterpret_cast<const uint32_t*>(arg1)));
+    int32_t count = lift_field<int32_t>(obj, 0x18);
+    if (count <= 0) {
+        return;
+    }
+
+    const float* dir = reinterpret_cast<const float*>(arg2);
+    float* out_vec = reinterpret_cast<float*>(arg3);
+    uint32_t offset = 0;
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t arr10 = lift_field<uint32_t>(obj, 0x10);
+        uint32_t arr14 = lift_field<uint32_t>(obj, 0x14);
+        uint32_t elem = reinterpret_cast<const uint32_t*>(arr14)[i];
+        float local_vec[3];
+
+        ext_007CCA20(elem, arr10 + offset, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec)));
+
+        uint32_t elem2 = reinterpret_cast<const uint32_t*>(lift_field<uint32_t>(obj, 0x14))[i];
+        float f_val = ext_007F56E0(elem2);
+
+        float dot = dir[1] * local_vec[1] + dir[0] * local_vec[0] + dir[2] * local_vec[2];
+        float sum = dot + f_val;
+
+        if (sum > max_val) {
+            max_val = sum;
+            out_vec[0] = local_vec[0] + dir[0] * f_val;
+            out_vec[1] = local_vec[1] + dir[1] * f_val;
+            out_vec[2] = local_vec[2] + dir[2] * f_val;
+        }
+
+        offset += 0x40;
+    }
+}
+} // namespace lift_007DB8E0
