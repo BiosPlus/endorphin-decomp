@@ -48,3 +48,44 @@ void* __thiscall fn_00517140(void* self, void* arg0) {
     return arg0;
 }
 } // namespace lift_00517140
+
+// [0x00517C80] Individual::vfunc_1 (120 bytes)
+namespace lift_00517C80 {
+// Known callee 0x00517B60: appendMappedVectorElements_00517B60 (Walks the vector at arg0+0x24 with a checked iterator pair, maps each element through ext_00506E20, and appends the result to self's vector (fast push when capacity allows, otherwise via ext_0059A140).)
+extern void ext_00517B60(void* arg0, void* self);
+
+// Import slot holding _invalid_parameter_noinfo (MSVCR80); only reached on an
+// out-of-range path that the loop guard already excludes.
+extern void (*mem_00925134)(void);
+
+// @name Individual::vfunc_1
+// @class Individual
+// @summary Appends mapped vector elements from arg0 into self's vector, then stamps each element at +0x14..+0x18 with its back-pointer to self and its index.
+// @field Individual +0x14 uint32_t* begin_0x14
+// @field Individual +0x18 uint32_t* end_0x18
+void __thiscall fn_00517C80(void* self, void* arg0) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00517B60(arg0, base + 0x10);
+
+    uint32_t i = 0;
+    for (;;) {
+        const uint32_t begin = *reinterpret_cast<const uint32_t*>(base + 0x14);
+        if (begin == 0)
+            break;
+        const uint32_t end = *reinterpret_cast<const uint32_t*>(base + 0x18);
+        const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+        if (i >= count)
+            break;
+        // Original re-checks the bound here; with the guard above, the call is unreachable.
+        if (i >= count)
+            mem_00925134();
+        const uint32_t elem = reinterpret_cast<const uint32_t*>(
+            static_cast<uintptr_t>(begin))[i];
+        auto* element = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(elem));
+        *reinterpret_cast<uint32_t*>(element + 0x30) =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        *reinterpret_cast<uint32_t*>(element + 0x34) = i;
+        ++i;
+    }
+}
+} // namespace lift_00517C80

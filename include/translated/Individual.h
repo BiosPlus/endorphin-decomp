@@ -10,7 +10,7 @@
 // Recovered field layout for Individual:
 namespace lifted_layout {
 struct Individual_Fields {
-    // +0x14  uint32_t*                begin_0x14  (evidence: 0x00517140)
-    // +0x18  uint32_t*                end_0x18  (evidence: 0x00517140)
+    // +0x14  uint32_t*                begin_0x14  (evidence: 0x00517140, 0x00517C80)
+    // +0x18  uint32_t*                end_0x18  (evidence: 0x00517140, 0x00517C80)
 };
 } // namespace lifted_layout
