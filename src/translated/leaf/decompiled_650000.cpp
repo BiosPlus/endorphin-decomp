@@ -6306,3 +6306,94 @@ void* __cdecl sub_0065FFE0(void* out_pair, void* first, void* last) {
     }
 }
 } // namespace lift_0065FFE0
+
+// [0x0065C3F0]
+namespace lift_0065C3F0 {
+extern void __thiscall ext_0067E990(void* self, uint32_t arg0);
+extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
+extern void __thiscall ext_0067DAD0(void* self, float* out_mat3);
+extern void __thiscall ext_00694330(void* self, const float* src);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void __cdecl ext_007C9AE0(void* self, float x, float y, float z, float w, uint32_t flag);
+
+// @name sub_0065C3F0
+// @summary Copies a 4x4 transform matrix, applies optional parent/child transforms, extracts position and quaternion rotation, and updates the target object.
+// @field self +0x00 uint32_t field_0x00
+// @field self +0x04 uint32_t field_0x04
+// @field self +0x08 uint8_t flag
+// @field self +0x0C float[16] matrix
+// @field self +0x3C float pos_x
+// @field self +0x40 float pos_y
+// @field self +0x44 float pos_z
+// @field self +0x8C void* target
+void __thiscall fn_0065C3F0(void* self, const float* src_mat) {
+    float local_mat[16];
+    for (int i = 0; i < 16; ++i) {
+        local_mat[i] = src_mat[i];
+    }
+
+    float* self_mat = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x0C);
+    for (int i = 0; i < 16; ++i) {
+        self_mat[i] = local_mat[i];
+    }
+
+    uint32_t field0 = lift_field<uint32_t>(self, 0x00);
+    if (field0 != 0) {
+        ext_0067E990(self_mat, field0);
+    }
+
+    uint32_t field4 = lift_field<uint32_t>(self, 0x04);
+    ext_0067E990(local_mat, field4);
+
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    void* target = lift_field<void*>(self, 0x8C);
+    ext_007C9AA0(
+        target,
+        lift_field<float>(self, 0x3C),
+        lift_field<float>(self, 0x40),
+        lift_field<float>(self, 0x44),
+        1
+    );
+
+    uint8_t flag = lift_field<uint8_t>(self, 0x08);
+    if (flag == 0) {
+        float m[9] = {
+            1.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 1.0f
+        };
+        ext_0067DAD0(self_mat, m);
+
+        float m_copy[9];
+        for (int i = 0; i < 9; ++i) {
+            m_copy[i] = m[i];
+        }
+        m[1] = m_copy[3];
+        m[2] = m_copy[6];
+        m[3] = m_copy[1];
+        m[5] = m_copy[7];
+        m[6] = m_copy[2];
+        m[7] = m_copy[5];
+
+        ext_00694330(quat, m);
+    } else {
+        ext_006944D0(quat, self_mat);
+        ext_007C9AA0(
+            lift_field<void*>(self, 0x8C),
+            local_mat[12],
+            local_mat[13],
+            local_mat[14],
+            0
+        );
+    }
+
+    ext_007C9AE0(
+        lift_field<void*>(self, 0x8C),
+        quat[0],
+        quat[1],
+        quat[2],
+        quat[3],
+        static_cast<uint32_t>(lift_field<uint8_t>(self, 0x08))
+    );
+}
+} // namespace lift_0065C3F0
