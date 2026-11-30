@@ -3167,3 +3167,64 @@ void __thiscall fn_004DA310(void* self, uint8_t flag) {
     ext_0048DC60(pose_data);
 }
 } // namespace lift_004DA310
+
+// [0x004D2F60] sub_004D2F60 (261 bytes)
+namespace lift_004D2F60 {
+extern void* __thiscall ext_004C32A0(void* self, const void* other);
+extern void* __thiscall ext_005ABA70(void* self, const void* other);
+
+// @name NMData::AnimationEventDataDerived::AnimationEventDataDerived
+// @class NMData::AnimationEventDataDerived
+// @summary Copy-constructs a derived AnimationEventData object, installing vtables, copying scalar fields, copy-constructing the embedded AnimatableTransformDerived at +0x198, and linking +0x328 to +0x180.
+// @field NMData::AnimationEventDataDerived +0x00 uint32_t vtable_0x00
+// @field NMData::AnimationEventDataDerived +0x04 uint32_t vtable_0x04
+// @field NMData::AnimationEventDataDerived +0x08 uint32_t vtable_0x08
+// @field NMData::AnimationEventDataDerived +0x0C uint32_t vtable_0x0C
+// @field NMData::AnimationEventDataDerived +0x150 uint32_t vtable_0x150
+// @field NMData::AnimationEventDataDerived +0x154 uint32_t vtable_0x154
+// @field NMData::AnimationEventDataDerived +0x158 uint32_t vtable_0x158
+// @field NMData::AnimationEventDataDerived +0x180 uint32_t vtable_0x180
+// @field NMData::AnimationEventDataDerived +0x188 uint32_t field_0x188
+// @field NMData::AnimationEventDataDerived +0x18C uint32_t field_0x18C
+// @field NMData::AnimationEventDataDerived +0x190 uint32_t field_0x190
+// @field NMData::AnimationEventDataDerived +0x194 float field_0x194
+// @field NMData::AnimationEventDataDerived +0x198 uint32_t embedded_vtable_0x00
+// @field NMData::AnimationEventDataDerived +0x19C uint32_t embedded_vtable_0x04
+// @field NMData::AnimationEventDataDerived +0x1A0 uint32_t embedded_vtable_0x08
+// @field NMData::AnimationEventDataDerived +0x1A4 uint32_t embedded_vtable_0x0C
+// @field NMData::AnimationEventDataDerived +0x2E8 uint32_t embedded_vtable_0x150
+// @field NMData::AnimationEventDataDerived +0x328 void* field_0x328
+void* __thiscall fn_004D2F60(void* self, const void* other) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    ext_004C32A0(dst, src);
+
+    uint8_t* sub_180 = dst + 0x180;
+    *reinterpret_cast<uint32_t*>(sub_180) = 0x00947AFCu;
+    *reinterpret_cast<uint32_t*>(dst + 0x00) = 0x00948154u;
+    *reinterpret_cast<uint32_t*>(dst + 0x04) = 0x0094810Cu;
+    *reinterpret_cast<uint32_t*>(dst + 0x08) = 0x009480CCu;
+    *reinterpret_cast<uint32_t*>(dst + 0x0C) = 0x0094807Cu;
+    *reinterpret_cast<uint32_t*>(dst + 0x150) = 0x00948064u;
+    *reinterpret_cast<uint32_t*>(dst + 0x154) = 0x00948054u;
+    *reinterpret_cast<uint32_t*>(dst + 0x158) = 0x00948028u;
+    *reinterpret_cast<uint32_t*>(sub_180) = 0x0094801Cu;
+
+    *reinterpret_cast<uint32_t*>(dst + 0x188) = *reinterpret_cast<const uint32_t*>(src + 0x188);
+    *reinterpret_cast<uint32_t*>(dst + 0x18C) = 0;
+    *reinterpret_cast<uint32_t*>(dst + 0x190) = *reinterpret_cast<const uint32_t*>(src + 0x190);
+    *reinterpret_cast<float*>(dst + 0x194) = *reinterpret_cast<const float*>(src + 0x194);
+
+    uint8_t* embedded = dst + 0x198;
+    ext_005ABA70(embedded, src + 0x198);
+    *reinterpret_cast<uint32_t*>(embedded + 0x00) = 0x0093EE24u;
+    *reinterpret_cast<uint32_t*>(embedded + 0x04) = 0x0093EDDCu;
+    *reinterpret_cast<uint32_t*>(embedded + 0x08) = 0x0093ED9Cu;
+    *reinterpret_cast<uint32_t*>(embedded + 0x0C) = 0x0093ED4Cu;
+    *reinterpret_cast<uint32_t*>(embedded + 0x150) = 0x0093ED38u;
+
+    *reinterpret_cast<void**>(dst + 0x328) = sub_180;
+    return self;
+}
+} // namespace lift_004D2F60
