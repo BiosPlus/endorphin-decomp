@@ -69,3 +69,134 @@ void __thiscall fn_00547110(void* self, uint32_t arg1, uint32_t arg2) {
     mem_00925404();
 }
 } // namespace lift_00547110
+
+// [0x00547590]
+namespace lift_00547590 {
+// @name TranslateTool::vfunc_15
+// @class TranslateTool
+// @summary Handles mouse/drag input for TranslateTool, computing translation delta and notifying listener
+// @field TranslateTool +0x04 float[16] field_0x04
+// @field TranslateTool +0x34 float field_0x34
+// @field TranslateTool +0x38 float field_0x38
+// @field TranslateTool +0x3C float field_0x3C
+// @field TranslateTool +0x40 float field_0x40
+// @field TranslateTool +0x84 void* field_0x84
+// @field TranslateTool +0x88 void* field_0x88
+// @field TranslateTool +0xA8 int32_t field_0xA8
+// @field TranslateTool +0xB4 float[4] field_0xB4
+// @field TranslateTool +0xC4 float field_0xC4
+
+void __thiscall ext_00547080(const float* a, float* out, const float* b);
+float* __thiscall ext_0047FFA0(float* out, const float* a, const float* b);
+
+uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, uint32_t arg3) {
+    (void)arg1;
+    if ((arg3 & 1) == 0) {
+        return 0;
+    }
+
+    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    if (mode < 0) {
+        return 0;
+    }
+
+    float delta[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float hit[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    void* ctx = lift_field<void*>(self, 0x84);
+    int32_t idx = lift_field<int32_t>(ctx, 0xF8);
+    char* entry = static_cast<char*>(ctx) + idx * 60;
+
+    int32_t pt[2];
+    pt[0] = arg2[0] - *reinterpret_cast<int32_t*>(entry + 0x0C);
+    pt[1] = *reinterpret_cast<int32_t*>(entry + 0x18) - lift_field<int32_t>(ctx, 0x138) + arg2[1];
+
+    void* obj = *reinterpret_cast<void**>(entry + 0x08);
+    void** obj_vtable = *reinterpret_cast<void***>(obj);
+
+    float vecA[4];
+    float vecB[4];
+
+    if (mode == 6) {
+        vecA[0] = lift_field<float>(self, 0x34);
+        vecA[1] = lift_field<float>(self, 0x38);
+        vecA[2] = lift_field<float>(self, 0x3C);
+        vecA[3] = lift_field<float>(self, 0x40);
+
+        using FnV11 = void(__thiscall*)(void*, int32_t*, float*, float*);
+        reinterpret_cast<FnV11>(obj_vtable[0x2C / 4])(obj, pt, vecA, hit);
+
+        vecA[0] = lift_field<float>(self, 0x34);
+        vecA[1] = lift_field<float>(self, 0x38);
+        vecA[2] = lift_field<float>(self, 0x3C);
+        vecA[3] = lift_field<float>(self, 0x40);
+
+        ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecB, vecA);
+        float* res = ext_0047FFA0(hit, vecA, vecB);
+        delta[0] = res[0];
+        delta[1] = res[1];
+        delta[2] = res[2];
+        delta[3] = res[3];
+    } else {
+        bool ok = false;
+        if (mode == 3 || mode == 4 || mode == 5) {
+            const float* axis = reinterpret_cast<const float*>(static_cast<char*>(self) + (mode << 4) - 0x2C);
+            vecB[0] = axis[0];
+            vecB[1] = axis[1];
+            vecB[2] = axis[2];
+            vecB[3] = axis[3];
+
+            vecA[0] = lift_field<float>(self, 0x34);
+            vecA[1] = lift_field<float>(self, 0x38);
+            vecA[2] = lift_field<float>(self, 0x3C);
+            vecA[3] = lift_field<float>(self, 0x40);
+
+            using FnV13 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
+            ok = reinterpret_cast<FnV13>(obj_vtable[0x34 / 4])(
+                     obj, pt, vecA, vecB, hit, lift_field<float>(self, 0xC4)) != 0;
+        } else {
+            const float* axis = reinterpret_cast<const float*>(static_cast<char*>(self) + (mode << 4) + 0x04);
+            vecA[0] = axis[0];
+            vecA[1] = axis[1];
+            vecA[2] = axis[2];
+            vecA[3] = axis[3];
+
+            vecB[0] = lift_field<float>(self, 0x34);
+            vecB[1] = lift_field<float>(self, 0x38);
+            vecB[2] = lift_field<float>(self, 0x3C);
+            vecB[3] = lift_field<float>(self, 0x40);
+
+            using FnV14 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
+            ok = reinterpret_cast<FnV14>(obj_vtable[0x38 / 4])(
+                     obj, pt, vecB, vecA, hit, lift_field<float>(self, 0xC4)) != 0;
+        }
+
+        if (ok) {
+            vecB[0] = lift_field<float>(self, 0x34);
+            vecB[1] = lift_field<float>(self, 0x38);
+            vecB[2] = lift_field<float>(self, 0x3C);
+            vecB[3] = lift_field<float>(self, 0x40);
+
+            ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecA, vecB);
+            float* res = ext_0047FFA0(hit, vecB, vecA);
+            delta[0] = res[0];
+            delta[1] = res[1];
+            delta[2] = res[2];
+            delta[3] = res[3];
+        }
+    }
+
+    void* target = lift_field<void*>(self, 0x88);
+    if (target != nullptr) {
+        void** target_vtable = *reinterpret_cast<void***>(target);
+        using FnApply = void(__thiscall*)(void*, float*);
+        reinterpret_cast<FnApply>(target_vtable[0x4C / 4])(target, delta);
+    }
+
+    void** self_vtable = *reinterpret_cast<void***>(self);
+    using FnNotify = void(__thiscall*)(void*);
+    reinterpret_cast<FnNotify>(self_vtable[0x84 / 4])(self);
+
+    return 1;
+}
+} // namespace lift_00547590
