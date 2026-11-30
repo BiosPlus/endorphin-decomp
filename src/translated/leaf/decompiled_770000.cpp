@@ -2394,3 +2394,24 @@ extern uint8_t __thiscall fn_00771E00(void* self, void* arg1, uint32_t maxLen) {
     return 0;
 }
 } // namespace lift_00771E00
+
+// [0x00777FC0] sub_00777FC0 (48 bytes)
+namespace lift_00777FC0 {
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0 (If the getter at this+0xEF0 returns <= -1 and vslot 11 on the object at +0x10 is true, either (byte +0x15 == 0) decrements +0xEE4, calls ext_00728570, notifies via vslot 15, and clears +0x25C, or (else) calls ext_007289E0 and decrements +0x260 and +0xEE4; then if vslot 12 is nonzero calls ext_006E7440 on this+0xEF0 with index 11.)
+void __thiscall ext_007284D0(void* self);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+void __thiscall ext_007283B0(void* self);
+
+// @name Unknown::refreshChildren_00777FC0
+// @class Unknown
+// @summary Reads the pointer at this+0xAC and runs the conditionalAdvance and conditionalRefresh helpers on (ptr+4); returns true in AL.
+// @field Unknown +0xAC uint32_t field_0xAC
+uint8_t __thiscall fn_00777FC0(void* self, uint32_t arg1) {
+    (void)arg1; // stdcall-style "ret 4": one stack dword is popped but unused by the body
+    void* inner = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xAC) + 4u));
+    ext_007284D0(inner);
+    ext_007283B0(inner);
+    return 1; // mov al, 1
+}
+} // namespace lift_00777FC0
