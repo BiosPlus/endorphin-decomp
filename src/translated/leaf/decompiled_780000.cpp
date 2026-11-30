@@ -4439,3 +4439,38 @@ void* fn_0078ABA0(void* self) {
     return self;
 }
 } // namespace lift_0078ABA0
+
+// [0x00789BE0] sub_00789BE0 (96 bytes)
+namespace lift_00789BE0 {
+// Known callee 0x00789AD0: Unknown::releaseEntriesAndReset (Releases the child at +0x3C, frees the +0x24 buffer if owned, releases each indexed entry, then resets the +0x04 owned array.)
+extern void ext_00789AD0(void* self);
+// Known callee 0x00789C40: sub_00789C40 (Auto-lifted identical-shape clone of 0x00736C90 (Unknown::FindInEmbeddedSortedArray).)
+extern uint32_t ext_00789C40(void* self, uint32_t key);
+// Known callee 0x0078CB80: zeroTwoDwordsAt18 (Zeroes the dwords at this+0x18 and this+0x1c.)
+extern void ext_0078CB80(void* self);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+
+// @name Unknown::resetAndZeroIndexedEntries
+// @class Unknown
+// @summary Releases the child at +0x3C (if any), clears it and +0x00, then zeroes the entry-0x18 block for each indexed entry reported by the getter.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x3C void* child
+void fn_00789BE0(void* self) {
+    void* child = lift_field<void*>(self, 0x3C);
+    if (child != nullptr) {
+        ext_00789AD0(child);
+        ext_006A5C5C(child);
+    }
+
+    lift_field<void*>(self, 0x3C) = nullptr;
+    lift_field<void*>(self, 0x00) = nullptr;
+
+    for (int32_t i = 0; i < ext_006BC380(self); ++i) {
+        uint32_t entry = ext_00789C40(self, static_cast<uint32_t>(i));
+        ext_0078CB80(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)));
+    }
+}
+} // namespace lift_00789BE0
