@@ -8,11 +8,19 @@
 // Recovered field layout for Elem:
 namespace lifted_layout {
 struct Elem_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00687890)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00685CB0, 0x00687890)
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00687890)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00687890)
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00687890)
-    // +0x10  std::string              field_0x10  (evidence: 0x00687890)
+    // +0x10  std::string              field_0x10  (evidence: 0x00685CB0, 0x00687890)
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x00685CB0)
+    // +0x30  std::string              field_0x30  (evidence: 0x00685CB0)
+    // +0x4C  uint32_t                 field_0x4C  (evidence: 0x00685CB0)
+    // +0x50  void*                    field_0x50  (evidence: 0x00685CB0)
+    // +0x54  std::string              field_0x54  (evidence: 0x00685CB0)
+    // +0x70  std::string              field_0x70  (evidence: 0x00685CB0)
+    // +0x8C  uint32_t                 field_0x8C  (evidence: 0x00685CB0)
+    // +0x90  uint32_t                 field_0x90  (evidence: 0x00685CB0)
     // +0x5A0 int32_t                  field_0x5a0  (evidence: 0x005963F0)
 };
 } // namespace lifted_layout
