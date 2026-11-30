@@ -5365,3 +5365,105 @@ void fn_004ED490(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t cmp) 
     out[1] = Q;
 }
 } // namespace lift_004ED490
+
+// [0x004E3DE0] sub_004E3DE0 (315 bytes)
+namespace lift_004E3DE0 {
+// Known callee 0x00594000: sub_00594000 (Returns a pointer to the global object; caller adds +0x168.)
+extern void* ext_00594000(void);
+// Known callee 0x00466F00: Unknown::copyConstructWithSubobjects_00466F00 (thiscall(self, src); copies src into self; returns this.)
+extern void* __thiscall ext_00466F00(void* self, const void* src);
+// Known callee 0x00662120: ConfigureAndDispatchFromSource (thiscall(self); caches source fields and dispatches.)
+extern void __thiscall ext_00662120(void* self);
+// Known callee 0x005A1070: sub_005A1070 (thiscall(self, arg0); initializes subobject and processes node tree.)
+extern void __thiscall ext_005A1070(void* self, uint32_t arg0);
+// Known callee 0x00466910: Unknown::copyAndReset (thiscall(self); copy-assigns embedded +0x04 into *(self+0x00), resets, destroys.)
+extern void __thiscall ext_00466910(void* self);
+
+// MSVCP80 import slots (IAT entries holding function pointers).
+// std::basic_string::basic_string() (thiscall).
+extern void(__thiscall* mem_00924FE8)(void* self);
+// std::basic_string::c_str() const (thiscall).
+extern const char*(__thiscall* mem_00924FF0)(void* self);
+// std::basic_string::~basic_string() (thiscall).
+extern void(__thiscall* mem_00924FF4)(void* self);
+
+// Global pointer-sized value read at 0x00B40640 and passed as an argument.
+extern void* mem_00B40640;
+
+// Opaque storage for a temporary MSVCP80 std::string (28 bytes on x86).
+struct alignas(4) StringStorage {
+    uint8_t bytes[28];
+};
+
+// Virtual slot invocations (thiscall) via vtable byte offset `slot_off`.
+using VSlot0RetFn = void*(__thiscall*)(void* self);
+using VSlot1Fn = void(__thiscall*)(void* self, void* arg);
+using VSlot1RetFn = void*(__thiscall*)(void* self, void* arg);
+using VSlot2Fn = void(__thiscall*)(void* self, void* a, int b);
+
+static inline void** vtable_of(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+static inline void* call_vslot0_ret(void* obj, size_t slot_off) {
+    return reinterpret_cast<VSlot0RetFn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj);
+}
+static inline void call_vslot1(void* obj, size_t slot_off, void* arg) {
+    reinterpret_cast<VSlot1Fn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, arg);
+}
+static inline void* call_vslot1_ret(void* obj, size_t slot_off, void* arg) {
+    return reinterpret_cast<VSlot1RetFn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, arg);
+}
+static inline void call_vslot2(void* obj, size_t slot_off, void* a, int b) {
+    reinterpret_cast<VSlot2Fn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, a, b);
+}
+
+// @name Unknown::configureFromGlobalAndDispatch_004E3DE0
+// @class Unknown
+// @summary Copies the global object's +0x168 subobject into a temporary, calls the configure/dispatch helpers, builds a std::string from the +0x19C object, invokes virtual slots on the +0x19C/+0x1A0/+0x1A4 embedded objects, then copies a 64-byte block from the resulting pointer into the pointer returned by +0x1A4 and restores the scratch object.
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x19C void* field_0x19c
+// @field Unknown +0x1A0 void* field_0x1a0
+// @field Unknown +0x1A4 void* field_0x1a4
+void __thiscall fn_004E3DE0(void* self) {
+    // sub_00594000() returns the global base; the working subobject is at +0x168.
+    uint8_t* const P = static_cast<uint8_t*>(ext_00594000()) + 0x168;
+
+    // Scratch record: [0] = target pointer (P), [4..] = embedded copy object.
+    alignas(8) uint8_t scratch[0x80];
+    lift_field<void*>(scratch, 0) = P;
+    ext_00466F00(scratch + 4, P);
+
+    ext_00662120(P);
+
+    StringStorage tmp;
+    mem_00924FE8(&tmp);
+
+    // A = self->field_0x168; A->vslot 0x10(&tmp, 1).
+    void* const A = lift_field<void*>(self, 0x168);
+    call_vslot2(A, 0x10, &tmp, 1);
+
+    // self->field_0x19c->vslot 0x08(c_str(&tmp)).
+    void* const obj19c = static_cast<uint8_t*>(self) + 0x19C;
+    const char* const cstr = mem_00924FF0(&tmp);
+    call_vslot1(obj19c, 0x08, const_cast<char*>(cstr));
+
+    // r = (A+4)->vslot 0x24(); self->field_0x1a0->vslot 0x5c(r).
+    void* const r7 = call_vslot0_ret(static_cast<uint8_t*>(A) + 4, 0x24);
+    call_vslot1(static_cast<uint8_t*>(self) + 0x1A0, 0x5C, r7);
+
+    // sub_005A1070(&self->field_0x19c, 2).
+    ext_005A1070(static_cast<uint8_t*>(self) + 0x19C, 2);
+
+    // R = (A+8)->vslot 0x0C(global); D = self->field_0x1a4->vslot 0x0C(global).
+    void* const R = call_vslot1_ret(static_cast<uint8_t*>(A) + 8, 0x0C, mem_00B40640);
+    void* const D = call_vslot1_ret(static_cast<uint8_t*>(self) + 0x1A4, 0x0C, mem_00B40640);
+
+    // Copy 16 DWORDs (64 bytes) from R into D.
+    std::memcpy(D, R, 0x40);
+
+    mem_00924FF4(&tmp);
+
+    // Copy-assign scratch's embedded object back into *P, then reset.
+    ext_00466910(scratch);
+}
+} // namespace lift_004E3DE0
