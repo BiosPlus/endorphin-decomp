@@ -6192,3 +6192,52 @@ void __thiscall fn_0048F1D0(uint8_t* this_ptr) {
     ext_0048F0F0(dst, src);
 }
 } // namespace lift_0048F1D0
+
+// [0x0048F980]
+namespace lift_0048F980 {
+// @name Unknown::ctorWithTreeMaps
+// @class Unknown
+// @summary Constructs an object with vtable 0x0093E778, initializes two empty tree maps at +0x14 and +0x20, and copies entries from arg0 into the first map.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint8_t treeMap1
+// @field Unknown +0x20 uint8_t treeMap2
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x30 uint8_t field_0x30
+
+
+void* __thiscall ext_006657F0(void* self, uint32_t arg);
+void* __thiscall ext_0059F5C0(void* self);
+void __stdcall ext_0048F0F0(uint8_t* dst, uint8_t* src);
+
+extern uint32_t mem_0093E778;
+
+static void initTreeMap(uint8_t* map) {
+    void* head = ext_0059F5C0(map);
+    lift_field<void*>(map, 0x04) = head;
+    lift_field<uint8_t>(head, 0x2d) = 1;
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+    lift_field<uint32_t>(map, 0x08) = 0;
+}
+
+void* __thiscall sub_0048F980(void* self, uint8_t* arg0, uint32_t arg1) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x00) = mem_0093E778;
+    lift_field<uint32_t>(self, 0x10) = arg1;
+
+    uint8_t* map1 = static_cast<uint8_t*>(self) + 0x14;
+    initTreeMap(map1);
+
+    uint8_t* map2 = static_cast<uint8_t*>(self) + 0x20;
+    initTreeMap(map2);
+
+    lift_field<uint8_t*>(self, 0x2c) = arg0;
+    lift_field<uint8_t>(self, 0x30) = 1;
+    ext_0048F0F0(map1, arg0);
+
+    return self;
+}
+} // namespace lift_0048F980
