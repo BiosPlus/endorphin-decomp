@@ -223,3 +223,48 @@ void* __thiscall fn_005443A0(void* self, void* /*arg0*/) {
     return &mem_00AF2900;
 }
 } // namespace lift_005443A0
+
+// [0x00543E40]
+namespace lift_00543E40 {
+// @name ForceApplicationTool::vfunc_3
+// @class ForceApplicationTool
+// @summary Writes the floats at +0xA0, +0xA4 and +0xC4 and a mode-selected name as child nodes of xmlNode, then returns xmlNode.
+// @field ForceApplicationTool +0x9C uint32_t field_0x9C
+// @field ForceApplicationTool +0xA0 float field_0xA0
+// @field ForceApplicationTool +0xA4 float field_0xA4
+// @field ForceApplicationTool +0xC4 float field_0xC4
+
+void* __thiscall ext_00640110(void* self, uint32_t tag);
+void __thiscall ext_00427550(void* self, const char* name);
+void __cdecl ext_00640BC0(void* self, float value);
+
+extern uint32_t mem_00A9F7C8;
+extern uint32_t mem_00A9F8E4;
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F038;
+extern uint32_t mem_00A9F6E4;
+
+void* __thiscall fn_00543E40(void* self, void* xmlNode) {
+    void* child1 = ext_00640110(xmlNode, mem_00A9F7C8);
+    ext_00640BC0(child1, lift_field<float>(self, 0xA0));
+
+    void* child2 = ext_00640110(xmlNode, mem_00A9F8E4);
+    ext_00640BC0(child2, lift_field<float>(self, 0xA4));
+
+    uint32_t mode = lift_field<uint32_t>(self, 0x9C);
+    if (mode == 1) {
+        void* child = ext_00640110(xmlNode, mem_00A9FA6C);
+        const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00956258u));
+        ext_00427550(&child, name);
+    } else if (mode == 0) {
+        void* child = ext_00640110(xmlNode, mem_00A9FA6C);
+        const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F038));
+        ext_00427550(&child, name);
+    }
+
+    void* child3 = ext_00640110(xmlNode, mem_00A9F6E4);
+    ext_00640BC0(child3, lift_field<float>(self, 0xC4));
+
+    return xmlNode;
+}
+} // namespace lift_00543E40
