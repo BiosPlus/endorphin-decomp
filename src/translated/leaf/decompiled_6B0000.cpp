@@ -7334,3 +7334,94 @@ void* __thiscall fn_006BADC0(void* self, void* out) {
     return out;
 }
 } // namespace lift_006BADC0
+
+// [0x006B6AB0]
+namespace lift_006B6AB0 {
+extern void __thiscall ext_006A5ECC(void* self, void* pWnd);
+extern void* __thiscall ext_006B48B0(void* self, void* pDC);
+extern void* __thiscall ext_006AD1C0(void* self);
+extern uint32_t __thiscall ext_006A7D30(void* self);
+extern void __thiscall ext_006A6172(void* self, const RECT* lpRect, uint32_t clr);
+extern uint32_t __thiscall ext_006A7D50(void* self);
+extern uint32_t __thiscall ext_006A6376(void* self, uint32_t clr);
+extern int __thiscall ext_006A6010(void* self, int nBkMode);
+extern void* __thiscall ext_006A5EC6(void* self, void* pObject);
+extern uint8_t __thiscall ext_006ACFC0(void* self);
+extern uint32_t __thiscall ext_006ACFA0(void* self, uint8_t arg);
+extern void* __thiscall ext_006B4440(void* self, void* pDC, const RECT* lpRect, uint32_t arg);
+extern void __thiscall ext_006AD890(void* self);
+extern void __thiscall ext_0041B860(void* self);
+extern void __thiscall ext_006A5EBA(void* self);
+
+extern uint32_t mem_0092566C; // USER32!GetClientRect
+extern uint32_t mem_00B5D25C; // scrollbar/button width
+extern uint32_t mem_009256CC; // USER32!IsWindowVisible
+extern uint32_t mem_009256C8; // USER32!DrawFrameControl
+
+// @name ComboBoxLike::OnPaint
+// @class ComboBoxLike
+// @summary Paints the control background, text/selection content, and dropdown scroll button.
+// @field ComboBoxLike +0x20 HWND m_hWnd
+// @field ComboBoxLike +0x54 void* field_0x54
+// @field ComboBoxLike +0x58 uint8_t m_font
+// @field ComboBoxLike +0x6C void* field_0x6c
+void __thiscall fn_006B6AB0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint8_t paintDC[0x54]{};
+    uint8_t memDC[0x34]{};
+
+    ext_006A5ECC(paintDC, self);
+    ext_006B48B0(memDC, paintDC);
+
+    HWND hWnd = lift_field<HWND>(base, 0x20);
+    RECT rcClient{};
+    using GetClientRectFn = BOOL (*)(HWND, RECT*);
+    reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C))(hWnd, &rcClient);
+
+    void* obj54 = lift_field<void*>(base, 0x54);
+    uint32_t bkColor = ext_006A7D30(ext_006AD1C0(obj54));
+    ext_006A6172(memDC, &rcClient, bkColor);
+
+    obj54 = lift_field<void*>(base, 0x54);
+    uint32_t textColor = ext_006A7D50(ext_006AD1C0(obj54));
+    ext_006A6376(memDC, textColor);
+
+    ext_006A6010(memDC, 1);
+    void* pOldFont = ext_006A5EC6(memDC, base + 0x58);
+
+    int32_t btnWidth = static_cast<int32_t>(mem_00B5D25C);
+    RECT rcText{};
+    rcText.left = rcClient.left - 1;
+    rcText.top = rcClient.top;
+    rcText.right = rcClient.right - 1 - btnWidth;
+    rcText.bottom = rcClient.bottom + 1;
+
+    obj54 = lift_field<void*>(base, 0x54);
+    uint8_t flag = ext_006ACFC0(obj54);
+    uint32_t param = ext_006ACFA0(lift_field<void*>(base, 0x54), flag);
+    void* target = ext_006B4440(lift_field<void*>(base, 0x54), memDC, &rcText, param);
+    ext_006AD890(target);
+
+    ext_006A5EC6(memDC, pOldFont);
+
+    RECT rcBtn{};
+    rcBtn.left = rcClient.right - btnWidth;
+    rcBtn.top = rcClient.top;
+    rcBtn.right = rcClient.right;
+    rcBtn.bottom = rcClient.bottom;
+
+    uint8_t* child6C = static_cast<uint8_t*>(lift_field<void*>(base, 0x6C));
+    HWND hChildWnd = lift_field<HWND>(child6C, 0x20);
+    using IsWindowVisibleFn = BOOL (*)(HWND);
+    BOOL visible = reinterpret_cast<IsWindowVisibleFn>(static_cast<uintptr_t>(mem_009256CC))(hChildWnd);
+
+    UINT state = (visible ? 0x200u : 0u) | 0x1u;
+    HDC hMemDC = lift_field<HDC>(memDC, 0x04);
+    using DrawFrameControlFn = BOOL (*)(HDC, RECT*, UINT, UINT);
+    reinterpret_cast<DrawFrameControlFn>(static_cast<uintptr_t>(mem_009256C8))(hMemDC, &rcBtn, 3u, state);
+
+    ext_0041B860(memDC);
+    ext_006A5EBA(paintDC);
+}
+} // namespace lift_006B6AB0
