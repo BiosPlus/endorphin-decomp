@@ -3894,3 +3894,36 @@ extern void __thiscall fn_00726C60(void* self, uint64_t* out, uint32_t key) {
     *out = value;
 }
 } // namespace lift_00726C60
+
+// [0x00726D40] sub_00726D40 (111 bytes)
+namespace lift_00726D40 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726CB0: Unknown::readDispatchedInt64_00726CB0 (Dispatches on the byte at +0x15 and the value at +0x1C4 to either read a 64-bit value directly or read a double, scale it and truncate it to int64; the result is written through the out pointer.)
+extern void ext_00726CB0(void* self, uint64_t* out);
+// Callee 0x00726840 (32B, no name recovered): cleanup on self, called only after both reads succeed.
+extern void ext_00726840(void* self);
+
+// @name Unknown::readKeyedInt64Pair_00726D40
+// @class Unknown
+// @summary If the key selects a subobject, reads two 64-bit values via ext_00726CB0 into out[0] and out[1], runs cleanup ext_00726840; otherwise writes zeros to out.
+extern void __thiscall fn_00726D40(void* self, uint64_t* out, uint32_t key) {
+    uint64_t first = 0;
+    uint64_t second = 0;
+
+    if (ext_00726770(self, key)) {
+        uint64_t buf = 0;
+        ext_00726CB0(self, &buf);
+        first = buf;
+
+        buf = 0;
+        ext_00726CB0(self, &buf);
+        second = buf;
+
+        ext_00726840(self);
+    }
+
+    out[0] = first;
+    out[1] = second;
+}
+} // namespace lift_00726D40
