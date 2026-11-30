@@ -5372,3 +5372,64 @@ void* fn_0048D4C0(void* self) {
     return self;
 }
 } // namespace lift_0048D4C0
+
+// [0x004804A0] sub_004804A0 (144 bytes)
+namespace lift_004804A0 {
+// Known callee 0x004A6C70: Unknown::pruneTwoIndexRanges_004A6C70 (Destroys/erases the [+0x238,+0x23c) and [+0x248,+0x24c) ranges of the two vectors at +0x234 and +0x244, thunks +0x04 and +0x100, and clears +0x258.)
+extern void __fastcall ext_004A6C70(void* self);
+// Known callee 0x004E81C0: sub_004E81C0 (Pure jump thunk forwarding to sub_004E7EC0.)
+extern void __fastcall ext_004E81C0(void* self);
+
+// @name Unknown::resetTailState_004804A0
+// @class Unknown
+// @summary Resets the float/flag tail state at +0x36c..+0x3ac, prunes the range vectors via ext_004A6C70, then tail-calls ext_004E81C0 on the +0x4f4 subobject.
+// @field Unknown +0x36c bool flag_0x36c
+// @field Unknown +0x370 float field_0x370
+// @field Unknown +0x374 float field_0x374
+// @field Unknown +0x378 float field_0x378
+// @field Unknown +0x37c float field_0x37c
+// @field Unknown +0x380 float field_0x380
+// @field Unknown +0x384 float field_0x384
+// @field Unknown +0x388 float field_0x388
+// @field Unknown +0x38c float field_0x38c
+// @field Unknown +0x390 float field_0x390
+// @field Unknown +0x394 float field_0x394
+// @field Unknown +0x398 float field_0x398
+// @field Unknown +0x39c float field_0x39c
+// @field Unknown +0x3a0 float field_0x3a0
+// @field Unknown +0x3a4 float field_0x3a4
+// @field Unknown +0x3a8 float field_0x3a8
+// @field Unknown +0x3ac float field_0x3ac
+// @field Unknown +0x3b4 void* field_0x3b4
+// @field Unknown +0x3f8 void field_0x3f8
+// @field Unknown +0x4f4 void field_0x4f4
+void fn_004804A0(void* self) {
+    lift_field<uint8_t>(self, 0x36c) = 0;
+
+    lift_field<float>(self, 0x370) = 1.0f;
+    lift_field<float>(self, 0x374) = 0.0f;
+    lift_field<float>(self, 0x378) = 0.0f;
+    lift_field<float>(self, 0x37c) = 0.0f;
+    lift_field<float>(self, 0x380) = 0.0f;
+    lift_field<float>(self, 0x384) = 1.0f;
+    lift_field<float>(self, 0x388) = 0.0f;
+    lift_field<float>(self, 0x38c) = 0.0f;
+    lift_field<float>(self, 0x390) = 0.0f;
+    lift_field<float>(self, 0x394) = 0.0f;
+    lift_field<float>(self, 0x398) = 1.0f;
+    lift_field<float>(self, 0x39c) = 0.0f;
+    lift_field<float>(self, 0x3a0) = 0.0f;
+    lift_field<float>(self, 0x3a4) = 0.0f;
+    lift_field<float>(self, 0x3a8) = 0.0f;
+    lift_field<float>(self, 0x3ac) = 1.0f;
+
+    // mov ecx, [esi+0x3b4]; call ext_004A6C70
+    ext_004A6C70(lift_field<void*>(self, 0x3b4));
+
+    // lea ecx, [esi+0x3f8]; call ext_004E81C0
+    ext_004E81C0(static_cast<uint8_t*>(self) + 0x3f8);
+
+    // lea ecx, [esi+0x4f4]; jmp ext_004E81C0 (tail call)
+    ext_004E81C0(static_cast<uint8_t*>(self) + 0x4f4);
+}
+} // namespace lift_004804A0
