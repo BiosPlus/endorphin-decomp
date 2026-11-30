@@ -19,10 +19,13 @@ struct Collector_Fields {
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00486430)
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00486430)
     // +0x50  uint8_t                  field_0x50  (evidence: 0x00486430)
-    // +0x60  uint8_t                  field_0x60  (evidence: 0x00486430)
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x00486430) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void*                    field_0x60  (evidence: 0x00486680) // CONFLICT: multiple definitions at +0x60
     // +0x70  uint8_t                  field_0x70  (evidence: 0x00486430)
-    // +0x80  uint8_t                  field_0x80  (evidence: 0x00486430)
+    // +0x80  uint8_t                  field_0x80  (evidence: 0x00486430) // CONFLICT: multiple definitions at +0x80
+    // +0x80  void*                    field_0x80  (evidence: 0x00486680) // CONFLICT: multiple definitions at +0x80
     // +0x90  uint8_t                  field_0x90  (evidence: 0x00486430)
-    // +0xA0  uint8_t                  field_0xa0  (evidence: 0x00486430)
+    // +0xA0  void*                    field_0xA0  (evidence: 0x00486680) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  uint8_t                  field_0xa0  (evidence: 0x00486430) // CONFLICT: multiple definitions at +0xA0
 };
 } // namespace lifted_layout

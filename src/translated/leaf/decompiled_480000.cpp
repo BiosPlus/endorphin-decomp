@@ -6512,3 +6512,23 @@ void* __thiscall sub_00486430(void* self, uint32_t arg0, const void* arg1, uint3
     return self;
 }
 } // namespace lift_00486430
+
+// [0x00486680]
+namespace lift_00486680 {
+// @name Collector::collectAndBuild_00486680
+// @class Collector
+// @summary Refreshes the collected node vector and builds output blocks into fields at +0x60, +0x80, and +0xA0.
+// @field Collector +0x60 void* field_0x60
+// @field Collector +0x80 void* field_0x80
+// @field Collector +0xA0 void* field_0xA0
+
+
+void __thiscall ext_00484C00(void* self);
+void __thiscall ext_00486040(void* self, void* arg1, void* arg2, uint32_t arg3);
+
+void __thiscall fn_00486680(void* self) {
+    ext_00484C00(self);
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00486040(self, base + 0x60, base + 0x80, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0xa0)));
+}
+} // namespace lift_00486680
