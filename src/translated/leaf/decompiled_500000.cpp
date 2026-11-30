@@ -8190,3 +8190,29 @@ void* fn_00505A80(void* first, void* last, void* dest) {
     return reinterpret_cast<void*>(cur);
 }
 } // namespace lift_00505A80
+
+// [0x005060F0] sub_005060F0 (98 bytes)
+namespace lift_005060F0 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (Thiscall copy of an 8-byte-element range [begin,end) from src into a fresh buffer owned by self; zeroes self first, and on exception destroys self and rethrows.)
+extern void* ext_0049EEE0(void* self, void* src);
+// Known callee 0x00505770: Unknown::copyRecord_00505770 (Copy-constructs a record from src: sets vtable slots, copy-constructs the embedded std::string at +0x08, then copies scalar/float fields +0x24..+0x50.)
+extern void ext_00505770(void* self, const void* src);
+
+// @name Unknown::initFromTwoRanges_005060F0
+// @class Unknown
+// @summary Stores the vtable at this+0x00, copies the 8-byte-element range at src+0x04 into this+0x04 via 0x0049EEE0, then copies the record at src+0x14 into this+0x14 via 0x00505770; returns this.
+// @field Unknown +0x00 void* vptr
+void* fn_005060F0(void* self, void* src) {
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0094F5DCu));
+
+    void* const selfSub0 = static_cast<uint8_t*>(self) + 0x04;
+    void* const srcSub0 = static_cast<uint8_t*>(src) + 0x04;
+    ext_0049EEE0(selfSub0, srcSub0);
+
+    void* const selfSub1 = static_cast<uint8_t*>(self) + 0x14;
+    const void* const srcSub1 = static_cast<const uint8_t*>(src) + 0x14;
+    ext_00505770(selfSub1, srcSub1);
+
+    return self;
+}
+} // namespace lift_005060F0
