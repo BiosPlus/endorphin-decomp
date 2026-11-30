@@ -4815,3 +4815,89 @@ void __thiscall fn_00514E00(void* self, uint32_t mode) {
     }
 }
 } // namespace lift_00514E00
+
+// [0x0051D130]
+namespace lift_0051D130 {
+extern bool __thiscall ext_0051CE40(void* self, const float* a, const float* b, uint8_t flag);
+extern void __cdecl ext_0051A890(void* range, void* iter, float x, float y);
+extern void* __thiscall ext_00492A50(void* self);
+extern void (*mem_00925134)();
+extern float mem_00A430F0;
+
+// @name NMData::VectorChannel::vfunc_5
+// @class NMData::VectorChannel
+// @summary Matches arg1 against the 20-byte-strided entry range at +0x30..+0x34 and stores arg2[0..3] into the matched entry, otherwise falls back to ext_0051CE40, and caches arg1/arg2 at +0x3C..+0x4C.
+// @field NMData::VectorChannel +0x2C uint8_t sub_vector
+// @field NMData::VectorChannel +0x30 uint32_t begin
+// @field NMData::VectorChannel +0x34 uint32_t end
+// @field NMData::VectorChannel +0x3C float cached_key
+// @field NMData::VectorChannel +0x40 float cached_val0
+// @field NMData::VectorChannel +0x44 float cached_val1
+// @field NMData::VectorChannel +0x48 float cached_val2
+// @field NMData::VectorChannel +0x4C float cached_val3
+void __thiscall fn_0051D130(void* self, float arg1, const float* arg2) {
+    uint8_t* const vec = static_cast<uint8_t*>(self) + 0x2C;
+    const uint32_t begin = lift_field<uint32_t>(self, 0x30);
+    const uint32_t end = lift_field<uint32_t>(self, 0x34);
+
+    if (begin == 0 || (static_cast<int32_t>(end - begin) / 20) == 0) {
+        ext_0051CE40(vec, &arg1, arg2, 1);
+    } else {
+        if (begin > end) {
+            mem_00925134();
+        }
+        if (end <= begin) {
+            mem_00925134();
+        }
+        const uint32_t last_addr = end - 0x14;
+        if (last_addr >= end) {
+            mem_00925134();
+        }
+        const float last = *reinterpret_cast<const float*>(static_cast<uintptr_t>(last_addr));
+        if (arg1 - mem_00A430F0 > last) {
+            ext_0051CE40(vec, &arg1, arg2, 1);
+        } else {
+            if (begin > end) {
+                mem_00925134();
+            }
+            struct {
+                void* container;
+                uint32_t ptr;
+            } cursor = { vec, begin };
+
+            ext_0051A890(vec, &cursor, arg1, mem_00A430F0);
+            if (cursor.container == nullptr) {
+                mem_00925134();
+            }
+            const uint32_t container_end = *reinterpret_cast<const uint32_t*>(
+                static_cast<const uint8_t*>(cursor.container) + 0x8);
+            if (cursor.ptr >= container_end) {
+                mem_00925134();
+            }
+            const float key = *reinterpret_cast<const float*>(static_cast<uintptr_t>(cursor.ptr));
+            if (arg1 - mem_00A430F0 > key) {
+                ext_0051CE40(vec, &arg1, arg2, 1);
+            } else {
+                if (cursor.ptr >= container_end) {
+                    mem_00925134();
+                }
+                if (mem_00A430F0 + arg1 < key) {
+                    ext_0051CE40(vec, &arg1, arg2, 1);
+                } else {
+                    float* const entry = static_cast<float*>(ext_00492A50(&cursor));
+                    entry[1] = arg2[0];
+                    entry[2] = arg2[1];
+                    entry[3] = arg2[2];
+                    entry[4] = arg2[3];
+                }
+            }
+        }
+    }
+
+    lift_field<float>(self, 0x40) = arg2[0];
+    lift_field<float>(self, 0x44) = arg2[1];
+    lift_field<float>(self, 0x48) = arg2[2];
+    lift_field<float>(self, 0x4C) = arg2[3];
+    lift_field<float>(self, 0x3C) = arg1;
+}
+} // namespace lift_0051D130
