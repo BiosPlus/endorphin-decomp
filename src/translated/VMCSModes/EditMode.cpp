@@ -1039,3 +1039,61 @@ void fn_004F4C70(void* self) {
     }
 }
 } // namespace lift_004F4C70
+
+// [0x004F4400] VMCSModes::EditMode::vfunc_129 (206 bytes)
+namespace lift_004F4400 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+// Note: the caller dereferences the return value (mov eax,[eax+0x26c]), so it is treated as a pointer here.
+extern void* ext_00594000(void);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+extern int mem_00AD89B4;
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name VMCSModes::EditMode::vfunc_129
+// @class VMCSModes::EditMode
+// @summary Toggles a nesting counter (mem_00AD89B4) around a timer-stop/RequestStop pair on the object at self+0x08->+0x14, then drives vtable slots on the object at +0x34 and sets a flag byte at +0x26c of the object returned by ext_00594000.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F4400(void* self) {
+    void* obj8 = lift_field<void*>(self, 0x08);      // self->+0x08
+    void* edi  = lift_field<void*>(obj8, 0x14);      // obj8->+0x14 (may be null)
+
+    if (edi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00666120(lift_field<void*>(obj8, 0x38));     // obj8->+0x38
+
+    void* p = ext_00594000();
+    void* q = lift_field<void*>(p, 0x26C);           // ret->+0x26C
+    lift_field<uint8_t>(q, 0x04) = 1;                // q->+0x04 = 1
+
+    void* o14 = lift_field<void*>(obj8, 0x14);       // obj8->+0x14
+    void* esi = lift_field<void*>(o14, 0x34);        // o14->+0x34
+
+    reinterpret_cast<void (*)(void*, int)>(vslot(esi, 0x38))(esi, 1);
+    reinterpret_cast<void (*)(void*, int)>(vslot(esi, 0xF0))(esi, 1);
+    reinterpret_cast<void (*)(void*)>(vslot(esi, 0x3C))(esi);
+
+    if (edi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 0;
+            ext_0046F930(edi);
+        }
+    }
+}
+} // namespace lift_004F4400
