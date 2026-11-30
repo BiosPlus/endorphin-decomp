@@ -4020,3 +4020,29 @@ void* fn_00455D80(void* self) {
     return self;
 }
 } // namespace lift_00455D80
+
+// [0x00455020] sub_00455020 (49 bytes)
+namespace lift_00455020 {
+// Known callee 0x00455D80: ctorInitDefaults_00455D80 (thiscall, self in ECX; base init, sets vtables and default fields)
+extern void* __thiscall ext_00455D80(void* self);
+// Known callee 0x00454E70: ZeroThreeDwordFields_00454E70 (thiscall, self in ECX; zeroes three dwords and returns self)
+extern void* __thiscall ext_00454E70(void* self);
+
+// @name ctorInitSubobjects_00455020
+// @class Unknown
+// @summary Thiscall constructor-style init: runs ctorInitDefaults on self, sets vptr to 0x0093652C, zeroes the subobject at +0x10C, sets +0x108 to 0x0E and +0x120 to 0, and returns self.
+// @field Unknown +0x00 void* _vptr
+// @field Unknown +0x108 DWORD field_0x108
+// @field Unknown +0x120 DWORD field_0x120
+void* fn_00455020(void* self) {
+    ext_00455D80(self);
+
+    // Subobject at self+0x10C is passed in ECX to the zeroing helper.
+    ext_00454E70(static_cast<char*>(self) + 0x10C);
+
+    lift_field<DWORD>(self, 0x00) = 0x0093652C;  // vptr (address of the vtable)
+    lift_field<DWORD>(self, 0x108) = 0x0E;
+    lift_field<DWORD>(self, 0x120) = 0;
+    return self;
+}
+} // namespace lift_00455020
