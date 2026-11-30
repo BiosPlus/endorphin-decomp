@@ -4168,3 +4168,84 @@ void fn_0085DB40(uint16_t a0, uint16_t a1, uint16_t a2, uint32_t a3, uint8_t* ou
     }
 }
 } // namespace lift_0085DB40
+
+// [0x0085A130]
+namespace lift_0085A130 {
+// @name RemapTable::removeIndexAndRemap
+// @class RemapTable
+// @summary Removes slot `index` from a handle-backed table: remaps all stored indices referring to it, frees its sub-entries, shifts the later slots down and shrinks the LocalAlloc'd slot array.
+// @field RemapTable +0x04 uint32_t entryCount
+// @field RemapTable +0x08 uint32_t slotCount
+// @field RemapTable +0x10 uint8_t* entries
+// @field RemapTable +0x14 uint8_t* slots
+
+void ext_0085A110(uint32_t removed_index, uint32_t* stored_index);
+void ext_00859FC0(void* self, uint32_t value);
+uint32_t ext_00859730(void* hMem);
+void* ext_00859780(void* dst, const void* src, size_t n);
+void* ext_008596F0(void* hMem, uint32_t uBytes);
+
+// Entry stride 0x64 (self+0x10 array): +0x1C/+0x20/+0x24 stored indices,
+//   +0x5C count, +0x60 uint32_t* array of stored indices.
+// Slot stride 16 (self+0x14 array): +0x0 stored index (0xFFFFFFFF = none),
+//   +0x4 count, +0x8 pointer to 8-byte records {tag, value}.
+void RemapTable_removeIndexAndRemap(void* self, uint32_t index) {
+    if (index >= lift_field<uint32_t>(self, 0x08)) {
+        return;
+    }
+
+    // Phase 1: remap stored indices in every entry.
+    for (uint32_t i = 0; i < lift_field<uint32_t>(self, 0x04); ++i) {
+        uint8_t* entry = lift_field<uint8_t*>(self, 0x10) + size_t(i) * 0x64;
+        ext_0085A110(index, &lift_field<uint32_t>(entry, 0x1C));
+        ext_0085A110(index, &lift_field<uint32_t>(entry, 0x20));
+        ext_0085A110(index, &lift_field<uint32_t>(entry, 0x24));
+        for (uint32_t k = 0; k < lift_field<uint32_t>(entry, 0x5C); ++k) {
+            uint32_t* arr = lift_field<uint32_t*>(entry, 0x60);
+            ext_0085A110(index, &arr[k]);
+        }
+    }
+
+    auto slotAt = [&]() -> uint8_t* {
+        return lift_field<uint8_t*>(self, 0x14) + size_t(index) * 16;
+    };
+
+    // Phase 2: remove the slot's own stored index, if set.
+    {
+        uint32_t stored = lift_field<uint32_t>(slotAt(), 0x0);
+        if (stored != 0xFFFFFFFFu) {
+            ext_00859FC0(self, stored);
+        }
+    }
+
+    // Phase 3: remove every tagged (tag == 1) record in the slot's sub-array.
+    for (uint32_t k = 0; k < lift_field<uint32_t>(slotAt(), 0x4); ++k) {
+        uint8_t* rec = lift_field<uint8_t*>(slotAt(), 0x8) + size_t(k) * 8;
+        if (lift_field<uint32_t>(rec, 0x0) == 1) {
+            ext_00859FC0(self, lift_field<uint32_t>(rec, 0x4));
+        }
+    }
+
+    // Phase 4: free the slot's sub-array.
+    {
+        void* sub = lift_field<void*>(slotAt(), 0x8);
+        if (sub != nullptr) {
+            ext_00859730(sub);
+        }
+    }
+
+    // Phase 5: shift later slots down by one (16 bytes each).
+    uint32_t count = lift_field<uint32_t>(self, 0x08);
+    uint8_t* base = lift_field<uint8_t*>(self, 0x14);
+    uint32_t tailBytes = (count - (index + 1)) * 16;
+    ext_00859780(base + size_t(index) * 16, base + size_t(index + 1) * 16, tailBytes);
+
+    // Phase 6: shrink the count and reallocate the slot array.
+    uint32_t newCount = count - 1;
+    lift_field<uint32_t>(self, 0x08) = newCount;
+    void* resized = ext_008596F0(lift_field<void*>(self, 0x14), newCount * 16);
+    if (resized != nullptr || newCount == 0) {
+        lift_field<void*>(self, 0x14) = resized;
+    }
+}
+} // namespace lift_0085A130
