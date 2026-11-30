@@ -2828,3 +2828,67 @@ void* __thiscall fn_006AF530(void* self, void* item, void* arg1, void* arg2) {
     return item;
 }
 } // namespace lift_006AF530
+
+// [0x006AF670]
+namespace lift_006AF670 {
+// @name GWCTreeItem::addChildItem
+// @class GWCTreeItem
+// @summary Allocates and constructs a child tree item, inserts it into the tree control and child array, links siblings, and initializes its state.
+// @field GWCTreeItem +0x04 void* field_0x04
+// @field GWCTreeItem +0x14 void* treeCtrl
+// @field GWCTreeItem +0x50 uint8_t[0x14] childrenArray
+// @field GWCTreeItem +0x54 void** childrenData
+// @field GWCTreeItem +0x58 int32_t childrenCount
+
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B2AC0(void* self, void* arg);
+void __thiscall ext_006AD000(void* self, void* arg);
+void __thiscall ext_006AD040(void* self, void* arg);
+void __thiscall ext_006ACFE0(void* self, void* arg);
+void __thiscall ext_006A8660(void* self, void* parent, void* item);
+void __thiscall ext_004B0EB0(void* self, void* arg);
+void __thiscall ext_006AD1B0(void* self, void* arg);
+void __thiscall ext_006A6796(void* self, int32_t index, void* element);
+void __thiscall ext_006AD060(void* self, int32_t arg);
+void __cdecl ext_006A60EE(void);
+
+void* __thiscall fn_006AF670(void* self, void* arg0, void* arg1, void* arg2) {
+    void* mem = ext_006A5C62(0x5c);
+    void* item = mem ? ext_006B2AC0(mem, arg0) : nullptr;
+
+    ext_006AD000(item, arg1);
+    ext_006AD040(item, arg2);
+
+    void* treeCtrl = lift_field<void*>(self, 0x14);
+    ext_006ACFE0(item, treeCtrl);
+    ext_006A8660(lift_field<void*>(self, 0x14), self, item);
+
+    int32_t count = lift_field<int32_t>(self, 0x58);
+    if (count != 0) {
+        int32_t idx = count - 1;
+        if (idx < 0 || idx >= lift_field<int32_t>(self, 0x58)) {
+            ext_006A60EE();
+        }
+        void** data = lift_field<void**>(self, 0x54);
+        void* prev = data[idx];
+        ext_004B0EB0(prev, item);
+        ext_006AD1B0(item, prev);
+    }
+
+    ext_006A6796(static_cast<uint8_t*>(self) + 0x50, lift_field<int32_t>(self, 0x58), item);
+
+    void** vtable = *reinterpret_cast<void***>(item);
+    using Vfn5 = void (__thiscall *)(void*, int32_t, int32_t);
+    reinterpret_cast<Vfn5>(vtable[5])(item, 1, 0);
+
+    void* field4 = lift_field<void*>(self, 0x04);
+    if (lift_field<uint8_t>(field4, 0x04) == 0) {
+        void** itemVtable = *reinterpret_cast<void***>(item);
+        using Vfn6 = void (__thiscall *)(void*, int32_t);
+        reinterpret_cast<Vfn6>(itemVtable[6])(item, 0);
+    }
+
+    ext_006AD060(item, 0);
+    return item;
+}
+} // namespace lift_006AF670
