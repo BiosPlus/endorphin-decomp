@@ -4011,3 +4011,66 @@ void __thiscall fn_00466E50(void* self, uint32_t arg1, const void* str) {
     ext_004026E0(&vec);
 }
 } // namespace lift_00466E50
+
+// [0x00467F60] sub_00467F60 (170 bytes)
+namespace lift_00467F60 {
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+extern void ext_006A5EDE();
+// Known callee 0x006A5F68: thunk_MFC80_ord_385 (IAT jump thunk forwarding to MFC80!ord_385.)
+extern void ext_006A5F68();
+// Known callee 0x006A6B08: thunk_MFC80_ord_3056 (IAT jump thunk forwarding to MFC80!ord_3056.)
+extern void ext_006A6B08();
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E();
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void ext_006A5FC2();
+
+// Call signatures for the MFC80 thunks (MSVC thiscall: this in ECX, args on stack).
+using ThisCall7Fn = void(__thiscall*)(void*, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD);
+using ThisCall0PtrFn = void*(__thiscall*)(void*);
+using Cdecl0PtrFn = void*(__cdecl*)();
+
+// @name Unknown::ctor_00467F60
+// @class Unknown
+// @summary Constructor-style init: forwards 7 args to a base call, sets vtable, sets flag bits 0x40 and 0x80000 on two subobjects, stores 0x163 on a third, returns this.
+// @field Unknown +0x00 DWORD vtable
+// @field ResultObj +0x08 DWORD field_0x08
+// @field ResultObj +0x34 DWORD flags34
+// @field ResultObj +0x48 DWORD field_0x48
+void* __thiscall fn_00467F60(void* self, DWORD a1, DWORD a2, DWORD a3,
+                                          DWORD a4, DWORD a5, DWORD a6, DWORD a7) {
+    // Base-class style init call with all seven stack args forwarded in order.
+    reinterpret_cast<ThisCall7Fn>(ext_006A5F68)(self, a1, a2, a3, a4, a5, a6, a7);
+
+    // Keep metadata-only references to callees listed for this VA but not called in the disasm.
+    (void)&ext_006A5C6E;
+    (void)&ext_006A5FC2;
+
+    // Install vtable pointer.
+    lift_field<DWORD>(self, 0x00) = 0x939DDC;
+
+    // p = self->GetSub(); p->flags34 |= 0x40
+    void* p = reinterpret_cast<ThisCall0PtrFn>(ext_006A6B08)(self);
+    lift_field<DWORD>(p, 0x34) |= 0x40;
+
+    // q = self->GetSub(); q->flags34 |= 0x80000; then eax = q + 0x34.
+    // NOTE: the original passes q+0x34 to ord_1084 in EAX with no ECX/stack setup;
+    // the C++ call below has no parameter, so the EAX input is not modeled.
+    void* q = reinterpret_cast<ThisCall0PtrFn>(ext_006A6B08)(self);
+    lift_field<DWORD>(q, 0x34) |= 0x80000;
+
+    // r = ord_1084(); edi = r->field_0x08
+    void* r = reinterpret_cast<Cdecl0PtrFn>(ext_006A5EDE)();
+    DWORD edi = lift_field<DWORD>(r, 0x08);
+
+    // s = self->GetSub(); s->field_0x08 = edi
+    void* s = reinterpret_cast<ThisCall0PtrFn>(ext_006A6B08)(self);
+    lift_field<DWORD>(s, 0x08) = edi;
+
+    // t = self->GetSub(); t->field_0x48 = 0x163
+    void* t = reinterpret_cast<ThisCall0PtrFn>(ext_006A6B08)(self);
+    lift_field<DWORD>(t, 0x48) = 0x163;
+
+    return self;
+}
+} // namespace lift_00467F60
