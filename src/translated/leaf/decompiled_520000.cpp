@@ -4465,3 +4465,110 @@ void* __cdecl fn_005290A0(void* bitmap, uint8_t skipSwap) {
     return bitmap;
 }
 } // namespace lift_005290A0
+
+// [0x0052FA40] sub_0052FA40 (281 bytes)
+namespace lift_0052FA40 {
+// Known callee 0x0053B240: Unknown::initAnimationDerived_0053B240 (Base-initializes self, installs three 32-bit vtable pointers (+0x00, +0x14, +0x18), zeroes +0x1C/+0x20/+0x34/+0x38, then calls Animation::vfunc_29 to reset state; returns self.)
+extern void ext_0053B240();
+// Known callee 0x00539660: QuadricRenderer::ctor (Initializes base object, sets vtable and float parameters, and creates/configures a GLU quadric.)
+extern void ext_00539660();
+// Known callee 0x00538530: Unknown::InitWithVTableAndDefaults (Base-initializes this object, then sets vtable to 0x95501c, a float at +0x14 to 1.0, and flag bytes at +0x18 and +0x19 to 1; returns this.)
+extern void ext_00538530();
+
+// @name Unknown::ctor_0052FA40
+// @class Unknown
+// @summary Base-initializes self via ext_0053B240, installs vtables at +0x00/+0x14/+0xEC, sets a block of float defaults (1.0/0.0) in +0x44..+0xC0, runs ext_00539660 and ext_00538530 on the subobjects at +0xEC and +0x108, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5C float field_0x5c
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6C float field_0x6c
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7c
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8C float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9C float field_0x9c
+// @field Unknown +0xA0 float field_0xa0
+// @field Unknown +0xA4 float field_0xa4
+// @field Unknown +0xA8 float field_0xa8
+// @field Unknown +0xAC float field_0xac
+// @field Unknown +0xB0 float field_0xb0
+// @field Unknown +0xB4 float field_0xb4
+// @field Unknown +0xB8 float field_0xb8
+// @field Unknown +0xBC float field_0xbc
+// @field Unknown +0xC0 float field_0xc0
+// @field Unknown +0xEC uint32_t field_0xec
+void* fn_0052FA40(void* self) {
+    using ThisFn = void*(__thiscall*)(void*);
+
+    // Base init (returns self; result unused).
+    reinterpret_cast<ThisFn>(&ext_0053B240)(self);
+
+    // Vtable pointers (32-bit words).
+    lift_field<uint32_t>(self, 0x00) = 0x0095412C;
+    lift_field<uint32_t>(self, 0x14) = 0x00954124;
+
+    // Float defaults: 1.0 at the "one" slots, 0.0 at the rest.
+    lift_field<float>(self, 0x44) = 1.0f;
+    lift_field<float>(self, 0x48) = 0.0f;
+    lift_field<float>(self, 0x4C) = 0.0f;
+    lift_field<float>(self, 0x50) = 0.0f;
+    lift_field<float>(self, 0x54) = 0.0f;
+    lift_field<float>(self, 0x58) = 1.0f;
+    lift_field<float>(self, 0x5C) = 0.0f;
+    lift_field<float>(self, 0x60) = 0.0f;
+    lift_field<float>(self, 0x64) = 0.0f;
+    lift_field<float>(self, 0x68) = 0.0f;
+    lift_field<float>(self, 0x6C) = 1.0f;
+    lift_field<float>(self, 0x70) = 0.0f;
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x7C) = 0.0f;
+    lift_field<float>(self, 0x80) = 1.0f;
+    lift_field<float>(self, 0x84) = 1.0f;
+    lift_field<float>(self, 0x88) = 1.0f;
+    lift_field<float>(self, 0x8C) = 1.0f;
+    lift_field<float>(self, 0x90) = 1.0f;
+    lift_field<float>(self, 0x94) = 1.0f;
+    lift_field<float>(self, 0x98) = 0.0f;
+    lift_field<float>(self, 0x9C) = 1.0f;
+    lift_field<float>(self, 0xA0) = 1.0f;
+    lift_field<float>(self, 0xA4) = 1.0f;
+    lift_field<float>(self, 0xA8) = 1.0f;
+    lift_field<float>(self, 0xAC) = 0.0f;
+    lift_field<float>(self, 0xB0) = 1.0f;
+    lift_field<float>(self, 0xB4) = 1.0f;
+    lift_field<float>(self, 0xB8) = 1.0f;
+    lift_field<float>(self, 0xBC) = 1.0f;
+    lift_field<float>(self, 0xC0) = 0.0f;
+
+    // Quadric/renderer subobject init at self (thiscall on self).
+    reinterpret_cast<ThisFn>(&ext_00539660)(self);
+
+    // Subobject at +0xEC: base init, then its vtable.
+    void* sub_ec = static_cast<uint8_t*>(self) + 0xEC;
+    reinterpret_cast<ThisFn>(&ext_00538530)(sub_ec);
+    lift_field<uint32_t>(self, 0xEC) = 0x00953B8C;
+
+    // Subobject at +0x108: base init only.
+    void* sub_108 = static_cast<uint8_t*>(self) + 0x108;
+    reinterpret_cast<ThisFn>(&ext_00538530)(sub_108);
+
+    return self;
+}
+} // namespace lift_0052FA40
