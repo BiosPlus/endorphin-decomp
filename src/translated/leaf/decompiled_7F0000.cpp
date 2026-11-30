@@ -1153,3 +1153,38 @@ uint8_t fn_007F0800(void) {
     return static_cast<uint8_t>((ebx1 >> 16) & 0xFFu);
 }
 } // namespace lift_007F0800
+
+// [0x007FB860]
+namespace lift_007FB860 {
+// @name clipRayToSlabAndEmitSegment
+// @summary Clips a 3D ray (origin ebx, direction edi) against a slab at offset +0x08 with half-extent arg, and emits the two clipped segment endpoints to *outCursor if non-empty.
+
+extern int ext_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg);
+extern float mem_0093F7B8;
+
+void fn_007FB860(void* edi, void* ebx, float** outCursor, float arg) {
+    float tMin = mem_0093F7B8;
+    float tMax = 1.0f;
+
+    if (!ext_007FB7E0(edi, ebx, &tMax, &tMin, arg)) {
+        return;
+    }
+
+    const float* dir = static_cast<const float*>(edi);
+    const float* orig = static_cast<const float*>(ebx);
+
+    float* p0 = *outCursor;
+    float* p1 = p0 + 3;
+    *outCursor = p1;
+
+    p0[0] = orig[0] + dir[0] * tMin;
+    p0[1] = orig[1] + dir[1] * tMin;
+    p0[2] = orig[2] + dir[2] * tMin;
+
+    *outCursor = p1 + 3;
+
+    p1[0] = orig[0] + dir[0] * tMax;
+    p1[1] = orig[1] + dir[1] * tMax;
+    p1[2] = orig[2] + dir[2] * tMax;
+}
+} // namespace lift_007FB860
