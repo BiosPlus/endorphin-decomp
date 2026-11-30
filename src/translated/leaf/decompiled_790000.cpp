@@ -3744,3 +3744,58 @@ uint32_t fn_0079D7A0(void) {
     return instance;
 }
 } // namespace lift_0079D7A0
+
+// [0x0079B750]
+namespace lift_0079B750 {
+extern void ext_0079B140(uint32_t, uint32_t, uint32_t, uint32_t);
+
+// @name SeekAndWriteStreamChunk
+// @summary Seeks to a chunk offset if needed and writes data to a stream, updating current position and chunk size.
+// @field Stream +0x00 uint32_t field_0x00
+// @field Stream +0xd0 uint32_t* field_0xd0
+// @field Stream +0xd4 uint32_t* field_0xd4
+// @field Stream +0x164 uint32_t field_0x164
+// @field Stream +0x170 uint32_t field_0x170
+// @field Stream +0x1f8 uint32_t field_0x1f8
+// @field Stream +0x200 void* field_0x200
+// @field Stream +0x204 void* field_0x204
+uint32_t fn_0079B750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    auto* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1));
+    auto* offsets = *reinterpret_cast<uint32_t**>(base + 0xd0);
+    auto* sizes = *reinterpret_cast<uint32_t**>(base + 0xd4);
+    auto seek_fn = reinterpret_cast<uint32_t(__cdecl*)(uint32_t, uint32_t, uint32_t)>(
+        *reinterpret_cast<uintptr_t*>(base + 0x204));
+    auto write_fn = reinterpret_cast<uint32_t(__cdecl*)(uint32_t, uint32_t, uint32_t)>(
+        *reinterpret_cast<uintptr_t*>(base + 0x200));
+
+    uint32_t offset = offsets[a2];
+    if (offset == 0) {
+        uint32_t handle = *reinterpret_cast<uint32_t*>(base + 0x1f8);
+        offsets[a2] = seek_fn(handle, 0, 2);
+        *reinterpret_cast<uint32_t*>(base + 0x170) = offsets[a2];
+    } else if (*reinterpret_cast<uint32_t*>(base + 0x170) == 0) {
+        uint32_t handle = *reinterpret_cast<uint32_t*>(base + 0x1f8);
+        uint32_t res = seek_fn(handle, offset, 0);
+        if (res != offsets[a2]) {
+            ext_0079B140(0x99751cu, 0xaafe1cu,
+                         *reinterpret_cast<uint32_t*>(base),
+                         *reinterpret_cast<uint32_t*>(base + 0x164));
+            return 0;
+        }
+        *reinterpret_cast<uint32_t*>(base + 0x170) = offsets[a2];
+    }
+
+    uint32_t handle = *reinterpret_cast<uint32_t*>(base + 0x1f8);
+    uint32_t written = write_fn(handle, a3, a4);
+    if (written != a4) {
+        ext_0079B140(0x99751cu, 0xaafdfcu,
+                     *reinterpret_cast<uint32_t*>(base),
+                     *reinterpret_cast<uint32_t*>(base + 0x164));
+        return 0;
+    }
+
+    *reinterpret_cast<uint32_t*>(base + 0x170) += a4;
+    sizes[a2] += a4;
+    return 1;
+}
+} // namespace lift_0079B750
