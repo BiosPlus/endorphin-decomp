@@ -4725,3 +4725,58 @@ void __thiscall fn_00541260(void* self_ptr, void* out_ptr) {
     lift_field<uint8_t>(out, 0x8D) = 1;
 }
 } // namespace lift_00541260
+
+// [0x00544FD0]
+namespace lift_00544FD0 {
+// @name sub_00544FD0
+// @summary Constructor: initializes base, sets vtables, constructs subobjects at +0x9C and +0x164, initializes fields at +0x250..+0x261, and registers +0x98 with both subobjects.
+// @field Self +0x00 uint32_t vtable
+// @field Self +0x98 uint32_t field_0x98
+// @field Self +0x9C uint8_t subobject_0x9C
+// @field Self +0x164 InitialVariableValues subobject_0x164
+// @field Self +0x24C uint8_t field_0x24C
+// @field Self +0x250 uint32_t field_0x250
+// @field Self +0x254 uint32_t field_0x254
+// @field Self +0x258 uint32_t field_0x258
+// @field Self +0x25C uint8_t field_0x25C
+// @field Self +0x260 uint8_t field_0x260
+// @field Self +0x261 uint8_t field_0x261
+
+
+extern void* ext_005436B0(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_00547220(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_005371F0();
+extern void* ext_0053FFC0(void* self, uint32_t a1, void* a2, void* a3, uint32_t a4);
+extern void ext_005434E0(void* self, void* a1);
+
+void* fn_00544FD0(void* self, uint32_t a1, uint32_t a2) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* obj_98 = base + 0x98;
+    void* obj_9c = base + 0x9C;
+    void* obj_164 = base + 0x164;
+    void* obj_24c = base + 0x24C;
+
+    ext_005436B0(self, a1, a2);
+
+    lift_field<uint32_t>(obj_98, 0x0) = 0x0093C2E4;
+    lift_field<uint32_t>(self, 0x0) = 0x009566D4;
+    lift_field<uint32_t>(obj_98, 0x0) = 0x009565D4;
+
+    ext_00547220(obj_9c, a1, a2);
+
+    void* init_obj = ext_005371F0();
+    ext_0053FFC0(obj_164, a1, init_obj, obj_24c, a2);
+
+    lift_field<uint32_t>(obj_24c, 0x4) = 0;
+    lift_field<uint32_t>(obj_24c, 0x8) = 0;
+    lift_field<uint32_t>(obj_24c, 0xC) = 0;
+    lift_field<uint8_t>(obj_24c, 0x10) = 1;
+    lift_field<uint8_t>(self, 0x260) = 0;
+    lift_field<uint8_t>(self, 0x261) = 0;
+
+    ext_005434E0(obj_9c, obj_98);
+    ext_005434E0(obj_164, obj_98);
+
+    return self;
+}
+} // namespace lift_00544FD0
