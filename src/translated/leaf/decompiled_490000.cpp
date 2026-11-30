@@ -6883,3 +6883,82 @@ void fn_0049F8D0(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_0049F8D0
+
+// [0x00496350]
+namespace lift_00496350 {
+extern void* __thiscall ext_00586140(void* self, void* name);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004952A0(void* self);
+extern void __thiscall ext_005AA830(void* self, int32_t value);
+extern void __thiscall ext_005AA850(void* self, const float* src);
+extern void __thiscall ext_005AA890(void* self, const float* src);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __cdecl ext_00496150(void* src, void* vec);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00A30138;
+extern uint32_t mem_00A2E2BC;
+extern void (*mem_00925134)(void);
+
+// @name Node::cloneHierarchy_00496350
+// @class Node
+// @summary Finds or creates a matching child node under targetParent from srcNode, copies its properties, and recursively clones children from srcNode+0x7C.
+// @field Node +0x7C void* field_0x7C
+// @field Node +0x154 int32_t field_0x154
+// @field Node +0x158 float[3] field_0x158
+// @field Node +0x164 float[3] field_0x164
+void __thiscall fn_00496350(void* self, void* targetParent, void* srcNode) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    (void)&mem_00925134;
+
+    if (targetParent == nullptr || srcNode == nullptr) {
+        return;
+    }
+
+    auto* srcBase = static_cast<uint8_t*>(srcNode);
+    auto** srcVtable = *reinterpret_cast<void***>(srcNode);
+    using GetNameFn = void* (__thiscall*)(void*);
+    void* name = reinterpret_cast<GetNameFn>(srcVtable[0x24 / 4])(srcNode);
+
+    void* found = ext_00586140(targetParent, name);
+    void* castResult = ext_006A6E9E(found, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+
+    void* nextParent = srcNode;
+    if (castResult == nullptr) {
+        void* mem = ext_006A5C62(0x194);
+        void* created = nullptr;
+        if (mem != nullptr) {
+            created = ext_004952A0(mem);
+        }
+        nextParent = created;
+
+        auto** createdVtable = *reinterpret_cast<void***>(created);
+        using SetNameFn = void (__thiscall*)(void*, void*);
+        void* srcName = reinterpret_cast<GetNameFn>(srcVtable[0x24 / 4])(srcNode);
+        reinterpret_cast<SetNameFn>(createdVtable[0x5C / 4])(created, srcName);
+
+        ext_005AA830(created, *reinterpret_cast<int32_t*>(srcBase + 0x154));
+        ext_005AA850(created, reinterpret_cast<const float*>(srcBase + 0x158));
+        ext_005AA890(created, reinterpret_cast<const float*>(srcBase + 0x164));
+        ext_00587920(targetParent, created, 1);
+    }
+
+    TempVector tmp{};
+    ext_00496150(srcBase + 0x7C, &tmp);
+
+    for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+        fn_00496350(self, nextParent, reinterpret_cast<void*>(static_cast<uintptr_t>(*cur)));
+    }
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+}
+} // namespace lift_00496350

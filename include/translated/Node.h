@@ -154,6 +154,7 @@ struct Node_Fields {
     // +0x7C  void*                    children_vec_base  (evidence: 0x00446560) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t*                children_vec_begin_or_meta  (evidence: 0x004464D0) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7C  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  void*                    field_0x7C  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  void*                    field_0x7c  (evidence: 0x00446680) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 vector_begin_or_alloc  (evidence: 0x004462D0) // CONFLICT: multiple definitions at +0x7C
     // +0x80  uint32_t                 childrenBegin  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x80
@@ -211,8 +212,11 @@ struct Node_Fields {
     // +0x144 float                    field_0x144  (evidence: 0x005B6610)
     // +0x148 uint8_t                  field_0x148  (evidence: 0x005B6610)
     // +0x14C uint32_t                 field_0x14C  (evidence: 0x005B6610)
-    // +0x154 std::string              field_0x154  (evidence: 0x008707F0)
-    // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0)
+    // +0x154 int32_t                  field_0x154  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x154
+    // +0x154 std::string              field_0x154  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x154
+    // +0x158 float[3]                 field_0x158  (evidence: 0x00496350)
+    // +0x164 float[3]                 field_0x164  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x164
+    // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0) // CONFLICT: multiple definitions at +0x164
     // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0)
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x005EBAC0)
