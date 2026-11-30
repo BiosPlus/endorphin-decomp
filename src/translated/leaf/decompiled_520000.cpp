@@ -4572,3 +4572,27 @@ void* fn_0052FA40(void* self) {
     return self;
 }
 } // namespace lift_0052FA40
+
+// [0x005246A0]
+namespace lift_005246A0 {
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00924FF0;
+
+extern void* __thiscall ext_00640110(void* self, uint32_t arg);
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+// @name Unknown::appendNamedChild_005246A0
+// @class Unknown
+// @summary Appends a child built from mem_00A9F838 under the output node, then assigns this object's name string as the child's name.
+// @field Unknown +0x0C std::string field_0x0C
+void* __thiscall fn_005246A0(void* self, void* out) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    auto c_str = reinterpret_cast<CStrFn>(mem_00924FF0);
+
+    void* child = ext_00640110(out, mem_00A9F838);
+    const char* name = c_str(static_cast<uint8_t*>(self) + 0x0C);
+    ext_00427550(&child, name);
+
+    return out;
+}
+} // namespace lift_005246A0
