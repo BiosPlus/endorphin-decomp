@@ -1593,3 +1593,62 @@ bool fn_00742D10(void* self) {
     return cleared;
 }
 } // namespace lift_00742D10
+
+// [0x00741450]
+namespace lift_00741450 {
+extern double mem_00993808;
+
+// @name composeTransform34FromEulerDegrees
+// @summary Composes a 3x4 double transform matrix from position, Euler angles in degrees, and per-axis scale
+// @field Vec3d +0x00 double x
+// @field Vec3d +0x08 double y
+// @field Vec3d +0x10 double z
+// @field Matrix34 +0x00 double m00
+// @field Matrix34 +0x08 double m01
+// @field Matrix34 +0x10 double m02
+// @field Matrix34 +0x20 double m10
+// @field Matrix34 +0x28 double m11
+// @field Matrix34 +0x30 double m12
+// @field Matrix34 +0x40 double m20
+// @field Matrix34 +0x48 double m21
+// @field Matrix34 +0x50 double m22
+// @field Matrix34 +0x60 double tx
+// @field Matrix34 +0x68 double ty
+// @field Matrix34 +0x70 double tz
+void __cdecl sub_00741450(void* out, const void* pos, const void* angles, const void* scale) {
+    double radX = lift_field<double>(angles, 0x00) * mem_00993808;
+    double cosX = std::cos(radX);
+    double sinX = std::sin(radX);
+
+    double radY = lift_field<double>(angles, 0x08) * mem_00993808;
+    double cosY = std::cos(radY);
+    double sinY = std::sin(radY);
+
+    double radZ = lift_field<double>(angles, 0x10) * mem_00993808;
+    double cosZ = std::cos(radZ);
+    double sinZ = std::sin(radZ);
+
+    double sinY_sinX = sinY * sinX;
+    double sinY_cosX = sinY * cosX;
+
+    double sx = lift_field<double>(scale, 0x00);
+    double sy = lift_field<double>(scale, 0x08);
+    double sz = lift_field<double>(scale, 0x10);
+
+    lift_field<double>(out, 0x00) = (cosZ * cosY) * sx;
+    lift_field<double>(out, 0x08) = (sinZ * cosY) * sx;
+    lift_field<double>(out, 0x10) = (-sinY) * sx;
+
+    lift_field<double>(out, 0x20) = (sinY_sinX * cosZ - sinZ * cosX) * sy;
+    lift_field<double>(out, 0x28) = (sinY_sinX * sinZ + cosZ * cosX) * sy;
+    lift_field<double>(out, 0x30) = (cosY * sinX) * sy;
+
+    lift_field<double>(out, 0x40) = (sinY_cosX * cosZ + sinZ * sinX) * sz;
+    lift_field<double>(out, 0x48) = (sinY_cosX * sinZ - cosZ * sinX) * sz;
+    lift_field<double>(out, 0x50) = (cosY * cosX) * sz;
+
+    lift_field<double>(out, 0x60) = lift_field<double>(pos, 0x00);
+    lift_field<double>(out, 0x68) = lift_field<double>(pos, 0x08);
+    lift_field<double>(out, 0x70) = lift_field<double>(pos, 0x10);
+}
+} // namespace lift_00741450

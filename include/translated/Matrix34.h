@@ -8,14 +8,17 @@
 // Recovered field layout for Matrix34:
 namespace lifted_layout {
 struct Matrix34_Fields {
-    // +0x0   double                   m00  (evidence: 0x006C4340, 0x006C4440)
-    // +0x8   double                   m01  (evidence: 0x006C4340, 0x006C4440)
-    // +0x10  double                   m02  (evidence: 0x006C4340, 0x006C4440)
-    // +0x20  double                   m10  (evidence: 0x006C4340, 0x006C4440)
-    // +0x28  double                   m11  (evidence: 0x006C4340, 0x006C4440)
-    // +0x30  double                   m12  (evidence: 0x006C4340, 0x006C4440)
-    // +0x40  double                   m20  (evidence: 0x006C4340, 0x006C4440)
-    // +0x48  double                   m21  (evidence: 0x006C4340, 0x006C4440)
-    // +0x50  double                   m22  (evidence: 0x006C4340, 0x006C4440)
+    // +0x0   double                   m00  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x8   double                   m01  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x10  double                   m02  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x20  double                   m10  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x28  double                   m11  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x30  double                   m12  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x40  double                   m20  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x48  double                   m21  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x50  double                   m22  (evidence: 0x006C4340, 0x006C4440, 0x00741450)
+    // +0x60  double                   tx  (evidence: 0x00741450)
+    // +0x68  double                   ty  (evidence: 0x00741450)
+    // +0x70  double                   tz  (evidence: 0x00741450)
 };
 } // namespace lifted_layout
