@@ -8131,3 +8131,72 @@ extern void* __thiscall fn_005A0D10(void* self, const void* arg0) {
     return result;
 }
 } // namespace lift_005A0D10
+
+// [0x005AFD70]
+namespace lift_005AFD70 {
+extern void ext_00697210(void* self);
+extern void* ext_0046A810(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* arg);
+extern void ext_004026E0(void* self);
+extern void* ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void* ext_005AE4E0(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+
+using EraseRangeFn = void* (*)(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+
+static void erase_tree_at(void* self, size_t offset, EraseRangeFn erase_fn) {
+    uint32_t ret[4] = {};
+    void* tree = static_cast<uint8_t*>(self) + offset;
+    void* head = lift_field<void*>(tree, 0x04);
+    void* first = *static_cast<void**>(head);
+    erase_fn(tree, ret, tree, first, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+}
+
+// @name Unknown::destroy_005AFD70
+// @class Unknown
+// @summary Destroys subobject at +0xa0, erases trees at +0x94/+0x88, frees buffer at +0x7c and tidies vector at +0x68, sets vtable at +0x58, and erases trees at +0x5c/+0x4c/+0x40/+0x34/+0x28/+0x1c/+0x10/+0x04.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x1c uint8_t field_0x1c
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x4c uint8_t field_0x4c
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint8_t field_0x5c
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x7c void* field_0x7c
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0xa0 uint8_t field_0xa0
+void fn_005AFD70(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    ext_00697210(static_cast<uint8_t*>(self) + 0xa0);
+
+    erase_tree_at(self, 0x94, ext_0046A810);
+    erase_tree_at(self, 0x88, ext_0046A810);
+
+    void* buf = lift_field<void*>(self, 0x7c);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<void*>(self, 0x7c) = nullptr;
+    lift_field<uint32_t>(self, 0x80) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    ext_004026E0(static_cast<uint8_t*>(self) + 0x68);
+
+    lift_field<uint32_t>(self, 0x58) = 0x95f6c4u;
+    erase_tree_at(self, 0x5c, ext_005AEC70);
+    erase_tree_at(self, 0x4c, ext_005AE4E0);
+    erase_tree_at(self, 0x40, ext_005AE4E0);
+    erase_tree_at(self, 0x34, ext_005AE4E0);
+    erase_tree_at(self, 0x28, ext_005AE4E0);
+    erase_tree_at(self, 0x1c, ext_005AE4E0);
+    erase_tree_at(self, 0x10, ext_005AE4E0);
+    erase_tree_at(self, 0x04, ext_005AE4E0);
+}
+} // namespace lift_005AFD70
