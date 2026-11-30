@@ -6567,3 +6567,34 @@ void* __thiscall fn_0058F200(void* self) {
     return self;
 }
 } // namespace lift_0058F200
+
+// [0x00587EE0] sub_00587EE0 (129 bytes)
+namespace lift_00587EE0 {
+extern void __thiscall ext_0058F200(void* self);
+extern uint32_t mem_00924FE8;
+
+// @name NMData::Marker::Marker
+// @class NMData::Marker
+// @summary Default constructor: runs base ctor, installs vtables, default-constructs name string at +0x154, and clears +0x174; returns this.
+// @field NMData::Marker +0x00 uint32_t vtable0
+// @field NMData::Marker +0x04 uint32_t vtable1
+// @field NMData::Marker +0x08 uint32_t vtable2
+// @field NMData::Marker +0x0C uint32_t vtable3
+// @field NMData::Marker +0x150 uint32_t vtable4
+// @field NMData::Marker +0x154 std::string name
+// @field NMData::Marker +0x174 uint32_t field_0x174
+void* __thiscall fn_00587EE0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_0058F200(self);
+    lift_field<uint32_t>(p, 0x150) = 0x928EAC;
+    lift_field<uint32_t>(p, 0x00) = 0x95B204;
+    lift_field<uint32_t>(p, 0x04) = 0x95B1BC;
+    lift_field<uint32_t>(p, 0x08) = 0x95B17C;
+    lift_field<uint32_t>(p, 0x0C) = 0x95B12C;
+    lift_field<uint32_t>(p, 0x150) = 0x95B114;
+    using StringCtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(p + 0x154);
+    lift_field<uint32_t>(p, 0x174) = 0;
+    return self;
+}
+} // namespace lift_00587EE0
