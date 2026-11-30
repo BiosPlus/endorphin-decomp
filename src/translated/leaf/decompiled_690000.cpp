@@ -3481,3 +3481,70 @@ void fn_0069A830(void* self) {
     ext_0065F440(base);
 }
 } // namespace lift_0069A830
+
+// [0x00696A90] sub_00696A90 (215 bytes)
+namespace lift_00696A90 {
+// Known callee 0x006968D0: skipLine (reads chars from an istream until '\n' or EOF;
+// returns false if the stream fails mid-read, true otherwise).
+extern bool ext_006968D0(void* stream);
+
+// .rdata IAT slots holding MSVCP80 entry points.
+extern uint32_t mem_00924FE8; // MSVCP80 basic_string::basic_string()      (thiscall)
+extern uint32_t mem_00924FB0; // MSVCP80 operator!=(const string&, const string&) (cdecl)
+extern uint32_t mem_009250EC; // MSVCP80 operator>>(basic_istream&, string&)     (cdecl)
+extern uint32_t mem_009250C0; // MSVCP80 ios_base::operator!()                   (thiscall)
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string::~basic_string()           (thiscall)
+
+namespace {
+using StrCtorFn  = void (__thiscall*)(void*);
+using StrDtorFn  = void (__thiscall*)(void*);
+using StrNeFn    = bool (__cdecl*)(const void*, const void*);
+using IstrReadFn = void* (__cdecl*)(void*, void*);
+using IosNotFn   = bool (__thiscall*)(void*);
+} // namespace
+
+// Reads whitespace-delimited words from `stream`, skipping the rest of each line,
+// until a word equal to *term is read. Returns true on match (or if term is already
+// the empty initial string), false if the stream fails.
+// @name readUntilTerminator
+// @summary Loop: read word from istream, skip rest of line, stop when word == *term; false on stream failure.
+bool fn_00696A90(void* stream, const void* term) {
+    // std::string local (MSVC 2005 layout, 0x1C bytes).
+    alignas(8) unsigned char line[0x1C];
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto str_ne   = reinterpret_cast<StrNeFn>(static_cast<uintptr_t>(mem_00924FB0));
+    auto istr_rd  = reinterpret_cast<IstrReadFn>(static_cast<uintptr_t>(mem_009250EC));
+    auto ios_not  = reinterpret_cast<IosNotFn>(static_cast<uintptr_t>(mem_009250C0));
+
+    str_ctor(line);
+
+    // Initial check: if line already equals *term, succeed without reading.
+    if (!str_ne(line, term)) {
+        str_dtor(line);
+        return true;
+    }
+
+    for (;;) {
+        // is >> line; then resolve ios_base sub-object via the istream vbase offset.
+        void* s = istr_rd(stream, line);
+        uint32_t vptr = *reinterpret_cast<uint32_t*>(s);
+        int32_t vbase = *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vptr) + 4);
+        void* ios = static_cast<uint8_t*>(s) + vbase;
+
+        if (ios_not(ios)) {          // !stream -> fail
+            str_dtor(line);
+            return false;
+        }
+        if (!ext_006968D0(stream)) { // skip rest of line failed -> fail
+            str_dtor(line);
+            return false;
+        }
+        if (!str_ne(line, term)) {   // line == *term -> done
+            str_dtor(line);
+            return true;
+        }
+    }
+}
+} // namespace lift_00696A90
