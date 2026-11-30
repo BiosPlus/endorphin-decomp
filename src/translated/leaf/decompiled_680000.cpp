@@ -5796,3 +5796,39 @@ void __thiscall fn_0068AB70(void* self, void* arg) {
     }
 }
 } // namespace lift_0068AB70
+
+// [0x00682420]
+namespace lift_00682420 {
+// @name LookupColorKeyOrThrow_00682420
+// @summary Looks up key in the embedded color map via ext_0059B070; returns the dereferenced found value, otherwise builds a local exception object from the static-init object and the key and throws it through ext_006A6DD2.
+
+// Known callee 0x0059B070: SearchableMap<NM::Color *, GetNameFromAttribute<NM::Color *>>::vfunc_0 (looks up key; returns node pointer or null)
+extern void* ext_0059B070(const void* key);
+// Known callee 0x00682220: TypeInfo::initStaticOnce_00682220 (lazy one-time init of static; returns its address)
+extern void* ext_00682220(const void* arg);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (constructs exception-style object at self; returns self)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (does not return)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// ThrowInfo descriptor pushed as the second argument of the throw.
+extern uint8_t mem_009D3748[];
+
+uint32_t fn_00682420(const void* key) {
+    // push esi; call ext_0059B070 -> eax = node (0 if absent)
+    void* found = ext_0059B070(key);
+    if (found != nullptr) {
+        return *reinterpret_cast<const uint32_t*>(found);
+    }
+
+    // push esi; call ext_00682220 -> eax = static-init object address
+    void* init_obj = ext_00682220(key);
+
+    // lea ecx, [esp+0xc]; push eax; call ext_0041FF30 -> exception object built in 0x44-byte frame
+    uint8_t exc[0x44];
+    ext_0041FF30(exc, init_obj, key);
+
+    // push 0x9d3748; lea eax, [esp+8]; push eax; call ext_006A6DD2 (throws; does not return)
+    ext_006A6DD2(exc, mem_009D3748);
+    return 0;
+}
+} // namespace lift_00682420
