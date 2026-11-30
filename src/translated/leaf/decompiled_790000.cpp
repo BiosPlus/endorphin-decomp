@@ -4999,3 +4999,129 @@ void* __cdecl fn_00792600(uint32_t mode1, uint32_t mode2) {
     return obj;
 }
 } // namespace lift_00792600
+
+// [0x0079B160]
+namespace lift_0079B160 {
+// @name Unknown::writeScanline_0079B160
+// @class Unknown
+// @summary Validates state, selects or switches the active strip/page for (row, plane), seeks if needed, and writes a scanline via the vtable callback at +0x1a4.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x0c uint32_t flags
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x4e uint16_t field_0x4e
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x72 uint16_t field_0x72
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x16c uint32_t field_0x16c
+// @field Unknown +0x194 void* field_0x194
+// @field Unknown +0x198 void* field_0x198
+// @field Unknown +0x1a4 void* field_0x1a4
+// @field Unknown +0x1bc void* field_0x1bc
+// @field Unknown +0x1d0 uint32_t field_0x1d0
+// @field Unknown +0x1d8 uint32_t field_0x1d8
+// @field Unknown +0x1e0 uint32_t field_0x1e0
+
+
+extern uint32_t ext_0079B3B0(void* self, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0079B5B0(void* self, uint32_t unused, uint32_t sizeArg, uint32_t flagArg);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...);
+extern uint32_t ext_007AF3A0(void* a1);
+extern uint32_t ext_0079B680(void* self, uint32_t count, uint32_t errCtx);
+
+uint32_t fn_0079B160(void* self, uint32_t buf, uint32_t row, uint32_t plane) {
+    uint32_t local_flag = 0;
+
+    if ((lift_field<uint8_t>(self, 0x0c) & 0x40) == 0) {
+        if (ext_0079B3B0(self, 0, 0x00997498u) == 0) {
+            return 0xFFFFFFFFu;
+        }
+    }
+
+    if ((lift_field<uint8_t>(self, 0x0c) & 0x10) == 0 || lift_field<uint32_t>(self, 0x1d8) == 0) {
+        if (ext_0079B5B0(self, 0, 0xFFFFFFFFu, 0) == 0) {
+            return 0xFFFFFFFFu;
+        }
+    }
+
+    uint32_t ecx = lift_field<uint32_t>(self, 0x28);
+    if (row >= ecx) {
+        if (lift_field<uint16_t>(self, 0x72) == 2) {
+            ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AAFC78u, 0);
+            return 0xFFFFFFFFu;
+        }
+        local_flag = 1;
+        lift_field<uint32_t>(self, 0x28) = row + 1;
+    }
+
+    uint32_t edi;
+    if (lift_field<uint16_t>(self, 0x72) == 2) {
+        uint16_t limit = lift_field<uint16_t>(self, 0x4e);
+        uint16_t plane16 = static_cast<uint16_t>(plane);
+        if (plane16 >= limit) {
+            ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AAFC58u, static_cast<uint32_t>(plane16), static_cast<uint32_t>(limit));
+            return 0xFFFFFFFFu;
+        }
+        edi = lift_field<uint32_t>(self, 0xc8) * static_cast<uint32_t>(plane16) +
+              (row / lift_field<uint32_t>(self, 0x50));
+    } else {
+        edi = row / lift_field<uint32_t>(self, 0x50);
+    }
+
+    if (edi != lift_field<uint32_t>(self, 0x16c)) {
+        if (ext_007AF3A0(self) == 0) {
+            return 0xFFFFFFFFu;
+        }
+        lift_field<uint32_t>(self, 0x16c) = edi;
+        if (edi >= lift_field<uint32_t>(self, 0xc8) && local_flag != 0) {
+            uint32_t step = lift_field<uint32_t>(self, 0x50);
+            uint32_t total = lift_field<uint32_t>(self, 0x28);
+            lift_field<uint32_t>(self, 0xc8) = (total + step - 1) / step;
+        }
+        uint32_t rem = edi % lift_field<uint32_t>(self, 0xc8);
+        lift_field<uint32_t>(self, 0x164) = rem * lift_field<uint32_t>(self, 0x50);
+
+        if ((lift_field<uint8_t>(self, 0x0c) & 0x20) == 0) {
+            auto fn_194 = lift_field<uint32_t (*)(void*)>(self, 0x194);
+            if (fn_194(self) == 0) {
+                return 0xFFFFFFFFu;
+            }
+            lift_field<uint32_t>(self, 0x0c) |= 0x20u;
+        }
+
+        auto fn_198 = lift_field<uint32_t (*)(void*, uint32_t)>(self, 0x198);
+        if (fn_198(self, plane) == 0) {
+            return 0xFFFFFFFFu;
+        }
+        lift_field<uint32_t>(self, 0x0c) |= 0x1000u;
+    }
+
+    if (edi >= lift_field<uint32_t>(self, 0xcc)) {
+        if (ext_0079B680(self, 1, 0x00997498u) == 0) {
+            return 0xFFFFFFFFu;
+        }
+    }
+
+    uint32_t cur_row = lift_field<uint32_t>(self, 0x164);
+    if (row != cur_row) {
+        if (row < cur_row) {
+            uint32_t rem = edi % lift_field<uint32_t>(self, 0xc8);
+            lift_field<uint32_t>(self, 0x164) = rem * lift_field<uint32_t>(self, 0x50);
+            lift_field<uint32_t>(self, 0x1e0) = lift_field<uint32_t>(self, 0x1d8);
+        }
+        uint32_t delta = row - lift_field<uint32_t>(self, 0x164);
+        auto fn_1bc = lift_field<uint32_t (*)(void*, uint32_t)>(self, 0x1bc);
+        if (fn_1bc(self, delta) == 0) {
+            return 0xFFFFFFFFu;
+        }
+        lift_field<uint32_t>(self, 0x164) = row;
+    }
+
+    uint32_t arg3 = lift_field<uint32_t>(self, 0x1d0);
+    auto fn_1a4 = lift_field<uint32_t (*)(void*, uint32_t, uint32_t, uint32_t)>(self, 0x1a4);
+    uint32_t result = fn_1a4(self, buf, arg3, plane);
+    lift_field<uint32_t>(self, 0x164) += 1;
+    return result;
+}
+} // namespace lift_0079B160
