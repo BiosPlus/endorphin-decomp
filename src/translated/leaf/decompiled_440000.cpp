@@ -5746,3 +5746,90 @@ void* __thiscall fn_0044DAE0(void* self, void* out) {
     return out;
 }
 } // namespace lift_0044DAE0
+
+// [0x00440EE0] sub_00440EE0 (273 bytes)
+namespace lift_00440EE0 {
+// Import slot MSVCP80 basic_string(const char*) constructor (IAT at 0x00924FE4), called __thiscall(this, const char* s).
+extern int mem_00924FE4;
+// AddCharacterDialog::vfunc_3, called __thiscall with ecx = &arg6 and no stack arguments.
+extern void __thiscall ext_00493D90(void* self);
+
+// @name Unknown::initFromArgs_00440EE0
+// @class Unknown
+// @summary Constructor-style init: sets vtable, stores 4 integer args and 4 floats, constructs two std::strings at +0x0C and +0x28, zeroes doubles and flags, then calls vfunc_3.
+// @field Unknown +0x00 u32 field_0x00
+// @field Unknown +0x08 u32 field_0x08
+// @field Unknown +0x0C std::string field_0x0C
+// @field Unknown +0x28 std::string field_0x28
+// @field Unknown +0x44 u32 field_0x44
+// @field Unknown +0x48 u32 field_0x48
+// @field Unknown +0x50 double field_0x50
+// @field Unknown +0x58 double field_0x58
+// @field Unknown +0x70 u32 field_0x70
+// @field Unknown +0x74 u32 field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7C
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 u8 field_0x88
+// @field Unknown +0x89 u8 field_0x89
+// @field Unknown +0x8A u8 field_0x8A
+// @field Unknown +0x8B u8 field_0x8B
+// @field Unknown +0x8C u8 field_0x8C
+// @field Unknown +0x8D u8 field_0x8D
+// @field Unknown +0x8E u8 field_0x8E
+// @field Unknown +0x8F u8 field_0x8F
+// @field Unknown +0x90 double field_0x90
+// @field Unknown +0x98 double field_0x98
+// @field Unknown +0xA0 u8 field_0xA0
+// @field Unknown +0xA1 u8 field_0xA1
+// @field Unknown +0xA2 u8 field_0xA2
+void fn_00440EE0(void* self,
+                 uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                 uint32_t arg4, uint32_t arg5,
+                 float arg6, float arg7, float arg8, float arg9) {
+    using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+
+    uint8_t* const dst = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x0093240Cu;   // vtable
+    lift_field<uint32_t>(dst, 0x08) = arg1;
+
+    // Construct std::string members from string literals via the IAT slot.
+    StringCtorFn string_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    string_ctor(dst + 0x0C, reinterpret_cast<const char*>(uintptr_t{0x00932498u}));
+    string_ctor(dst + 0x28, reinterpret_cast<const char*>(uintptr_t{0x00928B5Du}));
+
+    lift_field<uint32_t>(dst, 0x44) = arg2;
+    lift_field<uint32_t>(dst, 0x48) = arg3;
+
+    lift_field<double>(dst, 0x50) = 0.0;
+    lift_field<double>(dst, 0x58) = 0.0;
+
+    lift_field<uint32_t>(dst, 0x70) = arg4;
+    lift_field<uint32_t>(dst, 0x74) = arg5;
+    lift_field<float>(dst, 0x78) = arg6;
+    lift_field<float>(dst, 0x7C) = arg7;
+    lift_field<float>(dst, 0x80) = arg8;
+    lift_field<float>(dst, 0x84) = arg9;
+
+    lift_field<uint8_t>(dst, 0x88) = 0;
+    lift_field<uint8_t>(dst, 0x89) = 0;
+    lift_field<uint8_t>(dst, 0x8A) = 1;
+    lift_field<uint8_t>(dst, 0x8B) = 1;
+    lift_field<uint8_t>(dst, 0x8C) = 0;
+    lift_field<uint8_t>(dst, 0x8D) = 0;
+    lift_field<uint8_t>(dst, 0x8E) = 1;
+    lift_field<uint8_t>(dst, 0x8F) = 0;
+
+    lift_field<double>(dst, 0x90) = 0.0;
+    lift_field<double>(dst, 0x98) = 0.0;
+
+    lift_field<uint8_t>(dst, 0xA0) = 1;
+    lift_field<uint8_t>(dst, 0xA1) = 0;
+    lift_field<uint8_t>(dst, 0xA2) = 1;
+
+    // vfunc_3 is invoked with this = &arg6 (ecx = esp+0x30 in the original).
+    ext_00493D90(&arg6);
+}
+} // namespace lift_00440EE0
