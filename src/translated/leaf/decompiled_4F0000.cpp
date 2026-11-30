@@ -2579,3 +2579,54 @@ void fn_004F1D50(void* self) {
     fields[2] = 0;
 }
 } // namespace lift_004F1D50
+
+// [0x004FD8A0] sub_004FD8A0 (251 bytes)
+namespace lift_004FD8A0 {
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+extern void ext_0046C0A0(float* out_val, uint32_t* item);
+extern void ext_0053F5F0(int* out, uint32_t* item);
+extern void ext_00427640(void* out, uint32_t* item);
+
+extern int mem_00A9F650;
+extern int mem_00A9F8D0;
+extern int mem_00A9F678;
+extern int mem_00A9F7E8;
+extern int mem_00A9F7D4;
+extern int mem_00A9F940;
+extern int mem_00A9F930;
+
+static inline const char* rdata_str(int raw) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
+}
+
+// @name Unknown::loadItemProps_004FD8A0
+// @class Unknown
+// @summary Looks up seven named items in the container and parses one float, four ints, and two bools into self.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 int field_0x08
+// @field Unknown +0x10 int field_0x10
+// @field Unknown +0x14 int field_0x14
+// @field Unknown +0x18 int field_0x18
+// @field Unknown +0x1c uint8_t field_0x1c
+// @field Unknown +0x1e uint8_t field_0x1e
+void fn_004FD8A0(uint8_t* self, uint8_t* container) {
+    uint32_t item = ext_0063EFE0(container, rdata_str(mem_00A9F650));
+    ext_0046C0A0(reinterpret_cast<float*>(self + 0x04), &item);
+
+    static const int kIntNames[4] = {
+        mem_00A9F8D0, mem_00A9F678, mem_00A9F7E8, mem_00A9F7D4,
+    };
+    static const ptrdiff_t kIntOffsets[4] = {0x08, 0x10, 0x18, 0x14};
+    for (int i = 0; i < 4; ++i) {
+        item = ext_0063EFE0(container, rdata_str(kIntNames[i]));
+        ext_0053F5F0(reinterpret_cast<int*>(self + kIntOffsets[i]), &item);
+    }
+
+    static const int kBoolNames[2] = {mem_00A9F940, mem_00A9F930};
+    static const ptrdiff_t kBoolOffsets[2] = {0x1c, 0x1e};
+    for (int i = 0; i < 2; ++i) {
+        item = ext_0063EFE0(container, rdata_str(kBoolNames[i]));
+        ext_00427640(self + kBoolOffsets[i], &item);
+    }
+}
+} // namespace lift_004FD8A0
