@@ -2701,3 +2701,42 @@ int32_t sub_007C2010(void* arg)
     return type == 0x71 ? -3 : 0;
 }
 } // namespace lift_007C2010
+
+// [0x007CB3B0] sub_007CB3B0 (177 bytes)
+namespace lift_007CB3B0 {
+extern void ext_007C8730();
+extern double mem_0099D6C0;
+extern double mem_00993CA0;
+extern double mem_00993828;
+extern double mem_009576E8;
+extern char mem_00AB28BC[];
+
+// @name computeBoxInertiaAndVolume
+// @summary Writes a diagonal inertia tensor (3x3), identity 4x4 matrix and volume-like scalar from a shape's float dimensions.
+// @field Shape +0x10 float dimX
+// @field Shape +0x14 float dimY
+int fn_007CB3B0(void* shape, float* identity4x4, float* inertia3x3, float* outValue) {
+    (void)&ext_007C8730;
+    (void)mem_00AB28BC;
+    const char* s = (const char*)shape;
+    float x = *(const float*)(s + 0x10);
+    float y2 = *(const float*)(s + 0x14);
+    y2 = y2 + y2;
+
+    for (int i = 0; i < 9; i++) inertia3x3[i] = 0.0f;  // all offsets zeroed first
+    inertia3x3[0] = 0.0f;
+    float r = (float)((double)y2 * mem_0099D6C0 * (double)y2 + (double)x * mem_00993CA0 * (double)x);
+    inertia3x3[0] = r;
+    inertia3x3[4] = r;
+    inertia3x3[8] = (float)(mem_00993828 * (double)x * (double)x);
+
+    for (int i = 0; i < 16; i++) identity4x4[i] = 0.0f;
+    identity4x4[0] = 1.0f;
+    identity4x4[5] = 1.0f;
+    identity4x4[10] = 1.0f;
+    identity4x4[15] = 1.0f;
+
+    *outValue = (float)(mem_009576E8 * (double)x * (double)x * (double)y2);
+    return 0;
+}
+} // namespace lift_007CB3B0
