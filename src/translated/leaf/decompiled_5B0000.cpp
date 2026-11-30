@@ -3352,3 +3352,65 @@ void fn_005BFA80(void* self, void* info, const float* v) {
     }
 }
 } // namespace lift_005BFA80
+
+// [0x005B3E90] sub_005B3E90 (350 bytes)
+namespace lift_005B3E90 {
+// Known callee 0x005B34C0: sub_005B34C0 (thiscall; TRUE if the three 16-byte entries at this+0x04, +0x14, +0x24 are all empty ranges)
+extern BOOL ext_005B34C0(void* self);
+// Known callee 0x00404F00: formatIntToString (cdecl; formats value into out_str as a std::string, returns the string pointer)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x00662810: Unknown::setChildNameFromStr_00662810 (cdecl, 3 args)
+extern void ext_00662810(void* self, const void* arg, void* name_obj);
+// .rdata string literal appended after each formatted integer
+extern const char mem_0092AB78[];
+// .data table of 3 name-object pointers, one per entry
+extern void* mem_00B43C44[3];
+// MSVCP80/MSVCR80 import slots used by the original asm for std::string ops; replaced by std::string below.
+extern int mem_00924FE8;   // basic_string ctor
+extern int mem_00924EA8;   // basic_string::clear
+extern int mem_00925134;   // _invalid_parameter_noinfo
+extern int mem_00924ECC;   // operator+(string, const char*)
+extern int mem_00924FD8;   // basic_string::operator+=
+extern int mem_00924FF4;   // basic_string dtor
+
+// @name Unknown::buildNamedChildrenFromRanges
+// @class Unknown
+// @summary For each of the three int ranges in the object, concatenate formatted ints into a string and set it as the name of a child under parent.
+// @field Unknown +0x04 uint32_t range0Begin
+// @field Unknown +0x08 uint32_t range0End
+// @field Unknown +0x14 uint32_t range1Begin
+// @field Unknown +0x18 uint32_t range1End
+// @field Unknown +0x24 uint32_t range2Begin
+// @field Unknown +0x28 uint32_t range2End
+void fn_005B3E90(void* self, void* parent) {
+    // Import slots are not called directly; std::string handles these operations.
+    (void)&mem_00924FE8;
+    (void)&mem_00924EA8;
+    (void)&mem_00925134;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+
+    if (ext_005B34C0(self)) {
+        return;
+    }
+
+    std::string str;
+    for (uint32_t k = 0; k < 3; ++k) {
+        const uint32_t off = 0x04 + 0x10 * k;
+        const uint32_t begin = lift_field<uint32_t>(self, off);
+        const uint32_t end = lift_field<uint32_t>(self, off + 4);
+
+        str.clear();
+        for (uint32_t a = begin; a != end; a += 4) {
+            const int32_t value = *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(a));
+            std::string formatted;
+            auto* fs = static_cast<std::string*>(ext_00404F00(&formatted, value));
+            std::string piece = *fs + mem_0092AB78;
+            str += piece;
+        }
+
+        ext_00662810(parent, mem_00B43C44[k], &str);
+    }
+}
+} // namespace lift_005B3E90
