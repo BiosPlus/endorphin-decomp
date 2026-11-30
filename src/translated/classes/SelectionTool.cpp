@@ -183,3 +183,113 @@ void __thiscall fn_0053FB80(uint8_t* self, uint8_t* node) {
     ext_004B69A0(&mem_00AF141C, static_cast<uint32_t>(count), 0);
 }
 } // namespace lift_0053FB80
+
+// [0x005403C0]
+namespace lift_005403C0 {
+extern uint32_t mem_00A44B84;
+
+extern uint8_t ext_00543630();
+extern void __thiscall ext_0053F990(void* self);
+extern int32_t __thiscall ext_0053F960(void* self);
+extern uint8_t __thiscall ext_005401A0(void* self, RECT* rect, int32_t arg2, int32_t flag);
+extern RECT* __thiscall ext_0053F9D0(void* self, RECT* out, LONG cx, LONG dy, LONG size);
+
+// @name SelectionTool::vfunc_17
+// @class SelectionTool
+// @summary Handles mouse-up selection completion if active and Alt is not held, then resets the selection rectangle.
+// @field SelectionTool +0xBC int32_t rectLeft
+// @field SelectionTool +0xC0 int32_t rectTop
+// @field SelectionTool +0xC4 int32_t rectRight
+// @field SelectionTool +0xC8 int32_t rectBottom
+// @field SelectionTool +0xE4 uint8_t field_0xe4
+int32_t __thiscall fn_005403C0(void* self, const POINT* pt, int32_t arg2) {
+    if (lift_field<uint8_t>(self, 0xE4) == 0) {
+        return 0;
+    }
+    if (ext_00543630() != 0) {
+        return 0;
+    }
+
+    ext_0053F990(self);
+
+    if (static_cast<uint8_t>(ext_0053F960(self)) != 0) {
+        auto* selRect = reinterpret_cast<RECT*>(reinterpret_cast<uint8_t*>(self) + 0xBC);
+        ext_005401A0(self, selRect, arg2, 1);
+    } else {
+        RECT rect{};
+        ext_0053F9D0(self, &rect, pt->x, pt->y, 1);
+        if (ext_005401A0(self, &rect, arg2, 0) == 0) {
+            RECT rect2{};
+            ext_0053F9D0(self, &rect2, pt->x, pt->y, static_cast<LONG>(mem_00A44B84));
+            rect = rect2;
+            ext_005401A0(self, &rect, arg2, 1);
+        }
+    }
+
+    lift_field<int32_t>(self, 0xC8) = lift_field<int32_t>(self, 0xC0);
+    lift_field<int32_t>(self, 0xC4) = lift_field<int32_t>(self, 0xBC);
+    return 1;
+}
+} // namespace lift_005403C0
+
+// [0x005402E0]
+namespace lift_005402E0 {
+extern int32_t __thiscall ext_005362C0(void* ctx, void* vec, void* rect);
+extern uint8_t __thiscall ext_0053FF80(void* self, int32_t index);
+extern int32_t __thiscall ext_0053F8A0(void* self, int32_t count, const void* records);
+
+extern int32_t mem_00A44B84;
+extern uint32_t mem_00AF141C;
+extern uint32_t mem_00AF1420;
+extern uint32_t mem_00AF1424;
+extern void (__cdecl* mem_00925134)();
+
+// @name SelectionTool::vfunc_16
+// @class SelectionTool
+// @summary Updates cursor coordinates, builds a hit-test rectangle, queries scene hits, and records whether nothing was hit.
+// @field SelectionTool +0xB4 void* field_0xb4
+// @field SelectionTool +0xBC int32_t rectLeft
+// @field SelectionTool +0xC0 int32_t rectTop
+// @field SelectionTool +0xC4 int32_t rectRight
+// @field SelectionTool +0xC8 int32_t rectBottom
+// @field SelectionTool +0xD0 int32_t field_0xd0
+// @field SelectionTool +0xD4 int32_t field_0xd4
+// @field SelectionTool +0xD8 int32_t field_0xd8
+// @field SelectionTool +0xDC int32_t field_0xdc
+// @field SelectionTool +0xE4 uint8_t field_0xe4
+void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
+    lift_field<int32_t>(self, 0xD8) = lift_field<int32_t>(self, 0xD0);
+    lift_field<int32_t>(self, 0xDC) = lift_field<int32_t>(self, 0xD4);
+
+    int32_t x = pos[0];
+    int32_t y_in = pos[1];
+    lift_field<int32_t>(self, 0xD0) = x;
+    lift_field<int32_t>(self, 0xD4) = y_in;
+
+    void* ctx = lift_field<void*>(self, 0xB4);
+    int32_t y = lift_field<int32_t>(ctx, 0x1D4) - y_in;
+    int32_t half = mem_00A44B84 / 2;
+
+    lift_field<int32_t>(self, 0xBC) = x - half;
+    lift_field<int32_t>(self, 0xC0) = y - half;
+    lift_field<int32_t>(self, 0xC4) = x + half;
+    lift_field<int32_t>(self, 0xC8) = y + half;
+
+    int32_t* rect = &lift_field<int32_t>(self, 0xBC);
+    int32_t count = ext_005362C0(ctx, &mem_00AF141C, rect);
+    while (ext_0053FF80(self, count) == 0) {
+        count = ext_005362C0(lift_field<void*>(self, 0xB4), &mem_00AF141C, rect);
+    }
+
+    uint32_t records = mem_00AF1420;
+    if (records > mem_00AF1424) {
+        mem_00925134();
+    }
+    if (records >= mem_00AF1424) {
+        mem_00925134();
+    }
+
+    int32_t hit = ext_0053F8A0(self, count, reinterpret_cast<const void*>(static_cast<uintptr_t>(records)));
+    lift_field<uint8_t>(self, 0xE4) = (hit == -1) ? 1 : 0;
+}
+} // namespace lift_005402E0
