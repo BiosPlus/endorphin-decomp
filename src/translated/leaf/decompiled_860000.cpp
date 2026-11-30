@@ -2215,3 +2215,48 @@ int32_t sub_00860870() {
     return 1;
 }
 } // namespace lift_00860870
+
+// [0x00860950]
+namespace lift_00860950 {
+// @name initPacketBuffers
+// @summary Clears two global packet buffers and populates header and payload fields from arguments and sequence state.
+
+
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+
+extern uint8_t mem_00BC6670[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint32_t mem_00AB98E0;
+extern uint32_t mem_00AB98B0;
+extern uint32_t mem_00BC66B5;
+extern uint16_t mem_00BC66B3;
+extern uint16_t mem_00BC66AD;
+extern uint16_t mem_00BC6672;
+extern uint16_t mem_00BC6674;
+extern uint8_t mem_00BC6671;
+extern uint8_t mem_00BC6678;
+extern uint16_t mem_00BC66F8;
+extern uint16_t mem_00BC6676;
+
+void __cdecl sub_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5) {
+    ext_0085D510(mem_00BC6670, 0, 0xA5);
+    ext_0085D510(mem_00BC6388, 0, 0x3E);
+
+    uint32_t val = mem_00AB98E0;
+    uint32_t seq = (mem_00AB98B0 + 0x11) & 0xFF;
+
+    mem_00BC66B5 = val;
+    mem_00BC6389 = 0x8;
+    mem_00BC66B3 = 0x206C;
+    mem_00BC66AD = 0x2332;
+    mem_00BC6672 = a2;
+    mem_00AB98B0 = seq;
+    mem_00BC6670[0] = static_cast<uint8_t>(val ^ seq);
+    mem_00BC6674 = a3;
+    mem_00BC6671 = a1;
+    mem_00BC6678 = a5;
+    mem_00BC66F8 = 0x1BBC;
+    mem_00BC6676 = a4;
+}
+} // namespace lift_00860950
