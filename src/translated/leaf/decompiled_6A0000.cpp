@@ -4936,3 +4936,159 @@ void* fn_006A2F70(void* self, uint32_t arg1, void* arg2) {
     return self;
 }
 } // namespace lift_006A2F70
+
+// [0x006AC410]
+namespace lift_006AC410 {
+// @name PropertyGrid::OnLButtonDown
+// @class PropertyGrid
+// @summary Handles left mouse button down: focuses window, deactivates tooltip, hit-tests splitter/resize/items, and dispatches expand/click/toggle.
+// @field PropertyGrid +0x20 void* m_hWnd
+// @field PropertyGrid +0x54 void* m_selectedItem
+// @field PropertyGrid +0xF4 uint8_t m_bDraggingSplitter
+// @field PropertyGrid +0xFD uint8_t field_0xFD
+// @field PropertyGrid +0x100 uint32_t field_0x100
+// @field PropertyGrid +0x15C uint8_t m_bDraggingBottom
+// @field PropertyGrid +0x160 int32_t m_dragStartX
+// @field PropertyGrid +0x164 int32_t m_dragStartY
+// @field PropertyGrid +0x168 uint8_t field_0x168
+// @field PropertyGrid +0x169 uint8_t field_0x169
+// @field PropertyGrid +0x174 void* m_pToolTip
+
+
+void* __stdcall fn_006A5E00(void* hWnd);
+void __thiscall fn_006A60D0(void* self);
+int32_t __thiscall fn_006AB4F0(void* self, POINT* pt);
+void __thiscall fn_006A5EA8(void* self);
+void* __thiscall fn_006AA1B0(void* self, POINT* pt);
+uint8_t __thiscall fn_006AEC90(void* self);
+uint32_t __thiscall fn_006AD130(void* self, void* target);
+void __thiscall fn_006A8980(void* self);
+void __thiscall fn_006AEC70(void* self, uint8_t expanded);
+void __thiscall fn_006ABF70(void* self, void* item);
+void* __thiscall fn_006ACFD0(void* self);
+void* __cdecl fn_006AEC60(void);
+void* __thiscall fn_006A63BE(void* self, void* runtimeClass);
+uint8_t __thiscall fn_006ACFC0(void* self);
+
+extern uintptr_t mem_00925654; // USER32!GetFocus
+extern uintptr_t mem_00925688; // USER32!InvalidateRect
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_009256D8; // USER32!SetCapture
+extern uintptr_t mem_00925574; // USER32!mouse_event
+
+#define ext_006A5E00 fn_006A5E00
+#define ext_006A60D0 fn_006A60D0
+#define ext_006AB4F0 fn_006AB4F0
+#define ext_006A5EA8 fn_006A5EA8
+#define ext_006AA1B0 fn_006AA1B0
+#define ext_006AEC90 fn_006AEC90
+#define ext_006AD130 fn_006AD130
+#define ext_006A8980 fn_006A8980
+#define ext_006AEC70 fn_006AEC70
+#define ext_006ABF70 fn_006ABF70
+#define ext_006ACFD0 fn_006ACFD0
+#define ext_006AEC60 fn_006AEC60
+#define ext_006A63BE fn_006A63BE
+#define ext_006ACFC0 fn_006ACFC0
+
+void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
+    using GetFocusFn = void* (__stdcall*)(void);
+    using InvalidateRectFn = int32_t (__stdcall*)(void*, const RECT*, int32_t);
+    using SendMessageAFn = intptr_t (__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using SetCaptureFn = void* (__stdcall*)(void*);
+    using MouseEventFn = void (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t, uintptr_t);
+
+    void* focusWnd = reinterpret_cast<GetFocusFn>(mem_00925654)();
+    if (ext_006A5E00(focusWnd) != self) {
+        ext_006A60D0(self);
+        reinterpret_cast<InvalidateRectFn>(mem_00925688)(lift_field<void*>(self, 0x20), nullptr, 1);
+    }
+
+    void* tooltip = lift_field<void*>(self, 0x174);
+    if (tooltip != nullptr) {
+        uint8_t ti[0x2C]{};
+        void* hwnd = lift_field<void*>(self, 0x20);
+        *reinterpret_cast<uint32_t*>(ti + 0x00) = 0x2C;
+        *reinterpret_cast<void**>(ti + 0x08) = hwnd;
+        *reinterpret_cast<void**>(ti + 0x0C) = hwnd;
+        reinterpret_cast<SendMessageAFn>(mem_00925694)(
+            lift_field<void*>(tooltip, 0x20), 0x411, 0, reinterpret_cast<intptr_t>(ti));
+    }
+
+    int32_t hit = ext_006AB4F0(self, &pt);
+    if (hit == 0x16) {
+        void* cap = reinterpret_cast<SetCaptureFn>(mem_009256D8)(lift_field<void*>(self, 0x20));
+        ext_006A5E00(cap);
+        lift_field<uint8_t>(self, 0xF4) = 1;
+        ext_006A5EA8(self);
+        return;
+    }
+
+    if (hit == 0x19) {
+        lift_field<int32_t>(self, 0x160) = pt.x;
+        lift_field<int32_t>(self, 0x164) = pt.y;
+        lift_field<uint8_t>(self, 0x15C) = 1;
+        void* cap = reinterpret_cast<SetCaptureFn>(mem_009256D8)(lift_field<void*>(self, 0x20));
+        ext_006A5E00(cap);
+        ext_006A5EA8(self);
+        return;
+    }
+
+    void* item = ext_006AA1B0(self, &pt);
+    if (item != nullptr) {
+        if (hit == 0x17) {
+            if (ext_006AEC90(item) != 0 &&
+                lift_field<uint32_t>(self, 0x100) != 0 &&
+                lift_field<void*>(self, 0x54) != nullptr &&
+                static_cast<uint8_t>(ext_006AD130(lift_field<void*>(self, 0x54), item)) != 0) {
+                ext_006A8980(self);
+            }
+            uint8_t isExpanded = ext_006AEC90(item);
+            ext_006AEC70(item, isExpanded == 0 ? 1 : 0);
+            ext_006A5EA8(self);
+            return;
+        }
+
+        ext_006ABF70(self, item);
+        if (lift_field<uint32_t>(self, 0x100) != 0) {
+            reinterpret_cast<MouseEventFn>(mem_00925574)(
+                2, static_cast<uint32_t>(pt.x), static_cast<uint32_t>(pt.y), 0, nFlags);
+        }
+
+        if (hit == 0x1A) {
+            void* parent = ext_006ACFD0(item);
+            if (parent != nullptr &&
+                ext_006A63BE(parent, ext_006AEC60()) != nullptr &&
+                ext_006ACFC0(parent) != 0) {
+                uint8_t cur = ext_006ACFC0(item);
+                using VFunc18 = void (__thiscall*)(void*, uint32_t);
+                void** vtbl = *reinterpret_cast<void***>(item);
+                reinterpret_cast<VFunc18>(vtbl[0x18 / 4])(item, cur == 0 ? 1u : 0u);
+                ext_006A5EA8(self);
+                return;
+            }
+        } else {
+            if (ext_006ACFC0(item) != 0) {
+                using VFunc28 = void (__thiscall*)(void*, POINT*);
+                void** vtbl = *reinterpret_cast<void***>(item);
+                reinterpret_cast<VFunc28>(vtbl[0x28 / 4])(item, &pt);
+                ext_006A5EA8(self);
+                return;
+            }
+        }
+    } else {
+        if (lift_field<uint8_t>(self, 0x168) != 0 && lift_field<uint8_t>(self, 0xFD) == 0) {
+            using VFunc16C = void (__thiscall*)(void*);
+            void** vtbl = *reinterpret_cast<void***>(self);
+            reinterpret_cast<VFunc16C>(vtbl[0x16C / 4])(self);
+        }
+        if (lift_field<uint8_t>(self, 0x169) != 0 && lift_field<uint8_t>(self, 0xFD) != 0) {
+            using VFunc170 = void (__thiscall*)(void*);
+            void** vtbl = *reinterpret_cast<void***>(self);
+            reinterpret_cast<VFunc170>(vtbl[0x170 / 4])(self);
+        }
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006AC410
