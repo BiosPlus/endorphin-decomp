@@ -4436,3 +4436,47 @@ void fn_0068E6F0(void* self, const char* name) {
     ext_00475960(vec, &tmp, &slot, true);
 }
 } // namespace lift_0068E6F0
+
+// [0x0068E820] sub_0068E820 (165 bytes)
+namespace lift_0068E820 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B5AE10;
+extern int mem_00B5AE0C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 import thunks, called through their IAT slots.
+using StringCtorFn = void(__thiscall*)(void* self, const char* s, void* alloc);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticAlloc_0068E820
+// @class Unknown
+// @summary Lazily initializes the static allocator object at mem_00B5AE0C once, builds a temporary std::string from a1, inserts it into the sorted vector owned by self (+0x00) with the throw-on-duplicate flag set, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_0068E820(void* self, const char* a1) {
+    // One-time static initialization guarded by bit 0 of the flag byte at mem_00B5AE10.
+    uint8_t* flag = reinterpret_cast<uint8_t*>(&mem_00B5AE10);
+    if ((*flag & 1u) == 0) {
+        *flag |= 1u;
+        ext_0067A670(&mem_00B5AE0C, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B5AE0C) = 0x0098E514u;
+    }
+
+    // Temporary std::string constructed from a1 via the MSVCP80 ctor import.
+    alignas(8) uint8_t tmp[32];
+    void* alloc = reinterpret_cast<void*>(&mem_00B5AE0C);
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, a1, alloc);
+
+    // Insert into the sorted vector owned by self, throwing on duplicates.
+    void* vec = *reinterpret_cast<void**>(self);
+    void* slot = alloc;
+    ext_00475960(vec, tmp, &slot, true);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_0068E820
