@@ -5076,3 +5076,88 @@ int __cdecl sub_008529D0(uint8_t* ctx, uint8_t mode, int32_t keyBits, const uint
     return 1;
 }
 } // namespace lift_008529D0
+
+// [0x0085D5F0]
+namespace lift_0085D5F0 {
+// @name initDynamicLibrary
+// @summary Loads a DLL via LoadLibraryA and resolves 21 function pointers via GetProcAddress, returning 0 on success or 1 on failure.
+
+
+
+using LoadLibraryAFn = void* (__stdcall*)(const char*);
+using GetProcAddressFn = void* (__stdcall*)(void*, const char*);
+
+extern uint32_t mem_009241D4;
+extern uint32_t mem_009241D8;
+
+extern uint32_t mem_00AB964C;
+extern uint32_t mem_00BC70E4;
+extern uint32_t mem_00BC70D8;
+extern uint32_t mem_00BC70BC;
+extern uint32_t mem_00BC70F4;
+extern uint32_t mem_00BC6724;
+extern uint32_t mem_00BC70EC;
+extern uint32_t mem_00BC7100;
+extern uint32_t mem_00BC70C0;
+extern uint32_t mem_00BC672C;
+extern uint32_t mem_00BC70B8;
+extern uint32_t mem_00BC6718;
+extern uint32_t mem_00BC671C;
+extern uint32_t mem_00BC70FC;
+extern uint32_t mem_00BC70E8;
+extern uint32_t mem_00BC6658;
+extern uint32_t mem_00BC6734;
+extern uint32_t mem_00BC70F0;
+extern uint32_t mem_00BC70F8;
+extern uint32_t mem_00BC6730;
+extern uint32_t mem_00BC6728;
+
+uint32_t sub_0085D5F0() {
+    auto load_library = reinterpret_cast<LoadLibraryAFn>(static_cast<uintptr_t>(mem_009241D4));
+    void* module = load_library(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AC01BCu)));
+    if (!module) {
+        return 1;
+    }
+
+    auto get_proc_address = reinterpret_cast<GetProcAddressFn>(static_cast<uintptr_t>(mem_009241D8));
+
+    struct ProcEntry {
+        uint32_t name_va;
+        uint32_t* target;
+    };
+
+    const ProcEntry entries[] = {
+        {0x00AC01C8u, &mem_00AB964C},
+        {0x00AC01D4u, &mem_00BC70E4},
+        {0x00AC01DCu, &mem_00BC70D8},
+        {0x00AC01E4u, &mem_00BC70BC},
+        {0x00AC01ECu, &mem_00BC70F4},
+        {0x00AC01F8u, &mem_00BC6724},
+        {0x00AC0200u, &mem_00BC70EC},
+        {0x00AC020Cu, &mem_00BC7100},
+        {0x00AC0218u, &mem_00BC70C0},
+        {0x00AC0224u, &mem_00BC672C},
+        {0x00AC0230u, &mem_00BC70B8},
+        {0x00AC0240u, &mem_00BC6718},
+        {0x00AC024Cu, &mem_00BC671C},
+        {0x00AC025Cu, &mem_00BC70FC},
+        {0x00AC026Cu, &mem_00BC70E8},
+        {0x00AC027Cu, &mem_00BC6658},
+        {0x00AC0288u, &mem_00BC6734},
+        {0x00AC0294u, &mem_00BC70F0},
+        {0x00AC029Cu, &mem_00BC70F8},
+        {0x00AC02A4u, &mem_00BC6730},
+        {0x00AC02ACu, &mem_00BC6728},
+    };
+
+    for (const auto& entry : entries) {
+        void* proc = get_proc_address(module, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry.name_va)));
+        *entry.target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(proc));
+        if (!proc) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_0085D5F0
