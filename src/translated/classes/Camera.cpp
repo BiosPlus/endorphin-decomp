@@ -449,3 +449,79 @@ bool __thiscall fn_005493F0(void* self, void* arg1, const float* planePoint, con
     return true;
 }
 } // namespace lift_005493F0
+
+// [0x00547EB0]
+namespace lift_00547EB0 {
+extern bool __thiscall ext_00546570(const void* self, const void* other);
+extern float __thiscall ext_0067C550(const void* self);
+
+// @name Camera::vfunc_18
+// @class Camera
+// @summary Updates the camera target/center point, adjusting distance, yaw, and pitch deltas, then invokes vfunc_17.
+// @field Camera +0x00 uint32_t* vtable
+// @field Camera +0x68 float field_0x68
+// @field Camera +0x6C float field_0x6C
+// @field Camera +0x70 float field_0x70
+// @field Camera +0x74 float field_0x74
+// @field Camera +0x78 float field_0x78
+// @field Camera +0x7C float field_0x7C
+// @field Camera +0x80 float centerX
+// @field Camera +0x84 float centerY
+// @field Camera +0x88 float centerZ
+// @field Camera +0x8C float centerW
+// @field Camera +0xE8 float field_0xE8
+// @field Camera +0xEC float field_0xEC
+// @field Camera +0xF0 float field_0xF0
+void __thiscall fn_00547EB0(void* self, const float* target) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    float* center = reinterpret_cast<float*>(base + 0x80);
+
+    if (!ext_00546570(center, target)) {
+        return;
+    }
+
+    float eyeX = lift_field<float>(base, 0xE8);
+    float eyeY = lift_field<float>(base, 0xEC);
+    float eyeZ = lift_field<float>(base, 0xF0);
+
+    float dOldX = center[0] - eyeX;
+    float dOldY = center[1] - eyeY;
+    float dOldZ = center[2] - eyeZ;
+
+    float dNew[3] = {
+        target[0] - eyeX,
+        target[1] - eyeY,
+        target[2] - eyeZ
+    };
+
+    float lenOld = std::sqrt(dOldX * dOldX + dOldY * dOldY + dOldZ * dOldZ);
+    if (lenOld != 0.0f) {
+        float lenNew = std::sqrt(dNew[0] * dNew[0] + dNew[1] * dNew[1] + dNew[2] * dNew[2]);
+        lift_field<float>(base, 0x70) *= (lenNew / lenOld);
+    }
+
+    float angleOld = ext_0067C550(base + 0x74);
+    float angleNew = ext_0067C550(dNew);
+    lift_field<float>(base, 0x6C) = static_cast<float>(static_cast<double>(angleOld) - static_cast<double>(angleNew));
+
+    float xzNew = std::sqrt(dNew[0] * dNew[0] + dNew[2] * dNew[2]);
+    float pitchNew = std::atan2(dNew[1], xzNew);
+
+    float f74 = lift_field<float>(base, 0x74);
+    float f78 = lift_field<float>(base, 0x78);
+    float f7C = lift_field<float>(base, 0x7C);
+    float xzOld = std::sqrt(f74 * f74 + f7C * f7C);
+    float pitchOld = std::atan2(f78, xzOld);
+
+    lift_field<float>(base, 0x68) = pitchNew - pitchOld;
+
+    center[0] = target[0];
+    center[1] = target[1];
+    center[2] = target[2];
+    center[3] = target[3];
+
+    using VFunc17 = void (__thiscall*)(void*);
+    void** vtable = lift_field<void**>(base, 0x00);
+    reinterpret_cast<VFunc17>(vtable[0x44 / 4])(self);
+}
+} // namespace lift_00547EB0
