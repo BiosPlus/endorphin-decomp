@@ -4792,3 +4792,53 @@ uint32_t sub_007BDEF8(void* obj) {
     return 1u;
 }
 } // namespace lift_007BDEF8
+
+// [0x007BF390]
+namespace lift_007BF390 {
+// @name writeStreamBytes
+// @summary Writes count bytes from src into a buffered stream, flushing when full.
+// @field Stream +0x1dc int32_t bufferCapacity
+// @field Stream +0x1e0 uint8_t* writePtr
+// @field Stream +0x1e4 int32_t bufferPos
+
+
+extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count);
+extern uint32_t __cdecl ext_0079B850(void* stream);
+
+extern int32_t __cdecl fn_007BF390(void* stream, const uint8_t* src, int32_t count) {
+    if (count <= 0) {
+        return 1;
+    }
+
+    auto* base = static_cast<uint8_t*>(stream);
+    while (count > 0) {
+        int32_t pos = lift_field<int32_t>(base, 0x1e4);
+        int32_t cap = lift_field<int32_t>(base, 0x1dc);
+        int32_t chunk = count;
+        if (pos + count > cap) {
+            chunk = cap - pos;
+        }
+
+        uint8_t* write_ptr = lift_field<uint8_t*>(base, 0x1e0);
+        if (write_ptr != src) {
+            ext_0079B010(write_ptr, src, static_cast<uint32_t>(chunk));
+        }
+
+        write_ptr = lift_field<uint8_t*>(base, 0x1e0) + chunk;
+        pos = lift_field<int32_t>(base, 0x1e4) + chunk;
+        cap = lift_field<int32_t>(base, 0x1dc);
+        lift_field<uint8_t*>(base, 0x1e0) = write_ptr;
+        src += chunk;
+        count -= chunk;
+        lift_field<int32_t>(base, 0x1e4) = pos;
+
+        if (pos >= cap) {
+            if (ext_0079B850(base) == 0) {
+                return -1;
+            }
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_007BF390
