@@ -2697,3 +2697,42 @@ void* fn_004F1C50(void* self, const void* key) {
     return static_cast<unsigned char*>(node) + 0x28;
 }
 } // namespace lift_004F1C50
+
+// [0x004F9610]
+namespace lift_004F9610 {
+extern DWORD* ext_004F94F0(DWORD* dst, DWORD value);
+extern DWORD* ext_004F9510(DWORD* dst, DWORD value);
+extern DWORD* ext_004F9530(DWORD* dst, DWORD value);
+extern DWORD* ext_004F9550(DWORD* dst, DWORD value);
+extern DWORD* ext_004F9570(DWORD* dst, DWORD value);
+extern DWORD* ext_004F9590(DWORD* dst, DWORD value);
+extern DWORD* ext_004F95B0(DWORD* dst, DWORD value);
+extern DWORD* ext_004F95D0(DWORD* dst, DWORD value);
+extern DWORD* ext_004F95F0(DWORD* dst, DWORD value);
+extern void ext_00671F30(DWORD* out);
+
+// @name dispatchInterfaceQuery
+// @summary Dispatches on selector (sel - 0x2B0) to one of nine initializers passed this as value, else zeroes dst via sub_00671F30; returns dst.
+DWORD* fn_004F9610(void* self, DWORD* dst, DWORD sel) {
+    const DWORD value = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    const DWORD idx = sel - 0x2B0u;
+
+    if (idx <= 0xB4u) {
+        switch (idx) {
+        case 0x00: ext_004F94F0(dst, value); return dst;
+        case 0x3B: ext_004F9510(dst, value); return dst;
+        case 0x63: ext_004F9550(dst, value); return dst;
+        case 0x64: ext_004F9570(dst, value); return dst;
+        case 0x65: ext_004F9590(dst, value); return dst;
+        case 0x9D: ext_004F9530(dst, value); return dst;
+        case 0xAF: ext_004F95B0(dst, value); return dst;
+        case 0xB0: ext_004F95D0(dst, value); return dst;
+        case 0xB4: ext_004F95F0(dst, value); return dst;
+        default: break;
+        }
+    }
+
+    ext_00671F30(dst);
+    return dst;
+}
+} // namespace lift_004F9610
