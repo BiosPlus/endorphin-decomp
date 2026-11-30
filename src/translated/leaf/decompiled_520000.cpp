@@ -5337,3 +5337,80 @@ void __thiscall fn_0052AF80(void* self, void* src, uint32_t arg2) {
     mem_00924FF4(key_str);
 }
 } // namespace lift_0052AF80
+
+// [0x00525C40]
+namespace lift_00525C40 {
+extern void __thiscall ext_00672080(void* self, float val);
+extern void (*mem_00925134)();
+
+// @name sub_00525C40
+// @summary Evaluates input items into a float vector, transforms it via arg0, writes results to output items, and returns the first output float.
+// @field Self +0x04 uint8_t* field_0x04
+// @field Self +0x08 uint8_t* field_0x08
+// @field Self +0x14 uint8_t* field_0x14
+// @field Self +0x18 uint8_t* field_0x18
+// @field Self +0x20 uint8_t field_0x20
+// @field Self +0x24 float* field_0x24
+// @field Self +0x28 float* field_0x28
+// @field Self +0x30 uint8_t field_0x30
+// @field Self +0x34 float* field_0x34
+// @field Self +0x38 float* field_0x38
+float __thiscall sub_00525C40(void* self, void* arg0) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    uint8_t* in_first = lift_field<uint8_t*>(s, 0x04);
+    uint8_t* in_last = lift_field<uint8_t*>(s, 0x08);
+    if (in_first > in_last) {
+        mem_00925134();
+    }
+    uint32_t in_count = in_first ? static_cast<uint32_t>(static_cast<int32_t>(in_last - in_first) / 0x24) : 0;
+
+    uint32_t idx = 0;
+    uint8_t* in_it = in_first;
+    if (in_count > 0) {
+        while (in_it != in_last && idx < in_count) {
+            void* obj = lift_field<void*>(in_it, 0x20);
+            auto fn = lift_field<float(__thiscall*)(void*, void*)>(*reinterpret_cast<uint8_t**>(obj), 0x04);
+            float val = fn(obj, in_it + 0x1C);
+            float* out_buf = lift_field<float*>(s, 0x24);
+            out_buf[idx] = val;
+            idx++;
+            in_it += 0x24;
+        }
+    }
+
+    auto transform_fn = lift_field<void(__thiscall*)(void*, void*, void*)>(*reinterpret_cast<uint8_t**>(arg0), 0x74);
+    transform_fn(arg0, s + 0x20, s + 0x30);
+
+    uint8_t* out_it = lift_field<uint8_t*>(s, 0x14);
+    uint8_t* out_last = lift_field<uint8_t*>(s, 0x18);
+    uint32_t out_idx = 0;
+    while (out_it != out_last) {
+        float* res_buf = lift_field<float*>(s, 0x34);
+        float val = res_buf[out_idx];
+
+        uint8_t temp_obj[16] = {};
+        ext_00672080(temp_obj, val);
+
+        void* obj = lift_field<void*>(out_it, 0x20);
+        auto set_fn = lift_field<void(__thiscall*)(void*, void*, void*)>(*reinterpret_cast<uint8_t**>(obj), 0xA4);
+        set_fn(obj, out_it + 0x1C, temp_obj);
+
+        void* cleanup_obj = lift_field<void*>(temp_obj, 0x04);
+        if (cleanup_obj) {
+            auto dtor_fn = lift_field<void(__thiscall*)(void*, void*)>(*reinterpret_cast<uint8_t**>(cleanup_obj), 0x78);
+            dtor_fn(cleanup_obj, temp_obj);
+        }
+
+        out_idx++;
+        out_it += 0x24;
+    }
+
+    float* res_first = lift_field<float*>(s, 0x34);
+    float* res_last = lift_field<float*>(s, 0x38);
+    if (res_first && (res_last - res_first) != 0) {
+        return res_first[0];
+    }
+    return 0.0f;
+}
+} // namespace lift_00525C40
