@@ -3547,3 +3547,54 @@ extern void __thiscall fn_0079DAA0(void* self) {
     ext_0079D700(static_cast<uint8_t*>(self) - 4);
 }
 } // namespace lift_0079D9B0
+
+// [0x0079D7C0]
+namespace lift_0079D7C0 {
+// @name Unknown::ctor_0079D7C0
+// @class Unknown
+// @summary Constructs object by initializing subobjects at +0x08, +0x54, +0xA0 and list heads at +0x174, +0x190, +0x1AC, setting vtables 0x9976E4 and 0x997678, and resetting state.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0xA0 void* field_0xA0
+// @field Unknown +0x170 int32_t field_0x170
+// @field Unknown +0x174 void* field_0x174
+// @field Unknown +0x190 void* field_0x190
+// @field Unknown +0x1AC void* field_0x1AC
+
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_00783860(void* self);
+extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_0079D9B0(void* self);
+
+extern uint32_t mem_00995080[];
+extern uint32_t mem_009976E4[];
+extern uint32_t mem_00997678[];
+
+void* __thiscall fn_0079D7C0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* sub_base = base + 0x04;
+
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_00995080);
+    *reinterpret_cast<void**>(sub_base) = static_cast<void*>(mem_00995080);
+
+    ext_006B9D10(base + 0x08);
+    ext_006B9D10(base + 0x54);
+    ext_006B9D10(base + 0xA0);
+
+    ext_00783860(base + 0x174);
+    ext_00783860(base + 0x190);
+    ext_00783860(base + 0x1AC);
+
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_009976E4);
+    *reinterpret_cast<void**>(sub_base) = static_cast<void*>(mem_00997678);
+    *reinterpret_cast<int32_t*>(base + 0x170) = 0;
+
+    ext_006D80A0();
+    ext_0079D9B0(sub_base);
+
+    return self;
+}
+} // namespace lift_0079D7C0
