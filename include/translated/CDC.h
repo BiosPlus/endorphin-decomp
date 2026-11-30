@@ -10,7 +10,7 @@
 namespace lifted_layout {
 struct CDC_Fields {
     // +0x4   HDC                      field_0x04  (evidence: 0x006A8560) // CONFLICT: multiple definitions at +0x4
-    // +0x4   HDC                      m_hDC  (evidence: 0x004160F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   HDC                      m_hDC  (evidence: 0x004160F0, 0x006A8180) // CONFLICT: multiple definitions at +0x4
     // +0x8   HDC                      field_0x08  (evidence: 0x006A8560) // CONFLICT: multiple definitions at +0x8
     // +0x8   HDC                      m_hAttribDC  (evidence: 0x004160F0, 0x0042EA90) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    m_hAttribDC  (evidence: 0x004077E0) // CONFLICT: multiple definitions at +0x8

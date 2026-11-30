@@ -5092,3 +5092,118 @@ void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006AC410
+
+// [0x006A8180]
+namespace lift_006A8180 {
+extern void ext_006A61A2(void);
+extern void ext_006A6190(void);
+extern void ext_006A5FFE(void);
+extern void ext_006A6196(void);
+extern void ext_006A6370(void);
+extern void ext_006A6376(void);
+extern void ext_006A5FF2(void);
+extern void ext_006A619C(void);
+
+extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC
+extern uint32_t mem_0092408C; // GDI32!CreateCompatibleBitmap
+extern uint32_t mem_009240F8; // GDI32!BitBlt
+extern uint32_t mem_009240B0; // GDI32!CreateBitmap
+extern uint32_t mem_0092C4AC; // CBitmap::`vftable'
+extern uint32_t mem_0092A23C; // CGdiObject::`vftable'
+
+// @name CDC::DrawTransparent
+// @class CDC
+// @summary Draws a bitmap transparently onto this DC using a monochrome mask and raster operations.
+// @field CDC +0x04 HDC m_hDC
+void fn_006A8180(void* self, int xDest, int yDest, int nWidth, int nHeight, void* pSrcDC, int xSrc, int ySrc, COLORREF clrTransparent) {
+    auto* dc = static_cast<uint8_t*>(self);
+    auto* srcDc = static_cast<uint8_t*>(pSrcDC);
+
+    using CdcCtorFn = void(__thiscall*)(void*);
+    using CdcDtorFn = void(__thiscall*)(void*);
+    using CdcAttachFn = BOOL(__thiscall*)(void*, HDC);
+    using CBitmapAttachFn = BOOL(__thiscall*)(void*, HBITMAP);
+    using SelectObjectFn = void*(__stdcall*)(HDC, void*);
+    using SetBkColorFn = COLORREF(__thiscall*)(void*, COLORREF);
+    using SetTextColorFn = COLORREF(__thiscall*)(void*, COLORREF);
+    using GdiObjectDtorFn = void(__thiscall*)(void*);
+    using CreateCompatibleDCFn = HDC(__stdcall*)(HDC);
+    using CreateCompatibleBitmapFn = HBITMAP(__stdcall*)(HDC, int, int);
+    using BitBltFn = BOOL(__stdcall*)(HDC, int, int, int, int, HDC, int, int, DWORD);
+    using CreateBitmapFn = HBITMAP(__stdcall*)(int, int, UINT, UINT, const void*);
+    using VirtualSetColorFn = COLORREF(__thiscall*)(void*, COLORREF);
+
+    auto cdcCtor = reinterpret_cast<CdcCtorFn>(&ext_006A61A2);
+    auto cdcDtor = reinterpret_cast<CdcDtorFn>(&ext_006A619C);
+    auto cdcAttach = reinterpret_cast<CdcAttachFn>(&ext_006A6190);
+    auto cbitmapAttach = reinterpret_cast<CBitmapAttachFn>(&ext_006A5FFE);
+    auto selectObject = reinterpret_cast<SelectObjectFn>(&ext_006A6196);
+    auto setBkColor = reinterpret_cast<SetBkColorFn>(&ext_006A6370);
+    auto setTextColor = reinterpret_cast<SetTextColorFn>(&ext_006A6376);
+    auto gdiObjectDtor = reinterpret_cast<GdiObjectDtorFn>(&ext_006A5FF2);
+
+    auto createCompatibleDC = reinterpret_cast<CreateCompatibleDCFn>(static_cast<uintptr_t>(mem_009240AC));
+    auto createCompatibleBitmap = reinterpret_cast<CreateCompatibleBitmapFn>(static_cast<uintptr_t>(mem_0092408C));
+    auto bitBlt = reinterpret_cast<BitBltFn>(static_cast<uintptr_t>(mem_009240F8));
+    auto createBitmap = reinterpret_cast<CreateBitmapFn>(static_cast<uintptr_t>(mem_009240B0));
+
+    uint8_t dcImage[16]{};
+    uint8_t dcMask[16]{};
+    uint8_t bmpImage[8]{};
+    uint8_t bmpMask[8]{};
+
+    cdcCtor(dcImage);
+    cdcCtor(dcMask);
+
+    HDC hSelfDC = dc ? *reinterpret_cast<HDC*>(dc + 0x04) : nullptr;
+    cdcAttach(dcMask, createCompatibleDC(hSelfDC));
+
+    *reinterpret_cast<uint32_t*>(bmpImage) = mem_0092C4AC;
+    *reinterpret_cast<uint32_t*>(bmpImage + 4) = 0;
+
+    cdcAttach(dcImage, createCompatibleDC(hSelfDC));
+
+    *reinterpret_cast<uint32_t*>(bmpMask) = mem_0092C4AC;
+    *reinterpret_cast<uint32_t*>(bmpMask + 4) = 0;
+
+    cbitmapAttach(bmpMask, createCompatibleBitmap(*reinterpret_cast<HDC*>(dc + 0x04), nWidth, nHeight));
+
+    void* pOldMaskBmp = selectObject(*reinterpret_cast<HDC*>(dcImage + 0x04), *reinterpret_cast<void**>(bmpMask + 0x04));
+    HDC hSrcDC = srcDc ? *reinterpret_cast<HDC*>(srcDc + 0x04) : nullptr;
+    bitBlt(*reinterpret_cast<HDC*>(dcImage + 0x04), 0, 0, nWidth, nHeight, hSrcDC, xSrc, ySrc, 0x00CC0020);
+
+    cbitmapAttach(bmpImage, createBitmap(nWidth, nHeight, 1, 1, nullptr));
+    void* pOldImageBmp = selectObject(*reinterpret_cast<HDC*>(dcMask + 0x04), *reinterpret_cast<void**>(bmpImage + 0x04));
+
+    setBkColor(dcImage, clrTransparent);
+    bitBlt(*reinterpret_cast<HDC*>(dcMask + 0x04), 0, 0, nWidth, nHeight, *reinterpret_cast<HDC*>(dcImage + 0x04), 0, 0, 0x00CC0020);
+
+    setBkColor(dcImage, 0x00000000);
+    setTextColor(dcImage, 0x00FFFFFF);
+    bitBlt(*reinterpret_cast<HDC*>(dcImage + 0x04), 0, 0, nWidth, nHeight, *reinterpret_cast<HDC*>(dcMask + 0x04), 0, 0, 0x008800C6);
+
+    auto** vtable = *reinterpret_cast<void***>(dc);
+    reinterpret_cast<VirtualSetColorFn>(vtable[0x34 / 4])(dc, 0x00FFFFFF);
+    reinterpret_cast<VirtualSetColorFn>(vtable[0x38 / 4])(dc, 0x00000000);
+
+    bitBlt(*reinterpret_cast<HDC*>(dc + 0x04), xDest, yDest, nWidth, nHeight, *reinterpret_cast<HDC*>(dcMask + 0x04), 0, 0, 0x008800C6);
+    bitBlt(*reinterpret_cast<HDC*>(dc + 0x04), xDest, yDest, nWidth, nHeight, *reinterpret_cast<HDC*>(dcImage + 0x04), 0, 0, 0x00EE0086);
+
+    if (pOldImageBmp) {
+        auto* oldBmp = static_cast<uint8_t*>(pOldImageBmp);
+        selectObject(*reinterpret_cast<HDC*>(dcMask + 0x04), *reinterpret_cast<void**>(oldBmp + 0x04));
+    }
+    if (pOldMaskBmp) {
+        auto* oldBmp = static_cast<uint8_t*>(pOldMaskBmp);
+        selectObject(*reinterpret_cast<HDC*>(dcImage + 0x04), *reinterpret_cast<void**>(oldBmp + 0x04));
+    }
+
+    *reinterpret_cast<uint32_t*>(bmpMask) = mem_0092A23C;
+    gdiObjectDtor(bmpMask);
+    *reinterpret_cast<uint32_t*>(bmpImage) = mem_0092A23C;
+    gdiObjectDtor(bmpImage);
+
+    cdcDtor(dcMask);
+    cdcDtor(dcImage);
+}
+} // namespace lift_006A8180
