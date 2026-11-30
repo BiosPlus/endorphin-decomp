@@ -3255,3 +3255,49 @@ void* __thiscall fn_006A0360(
     return self;
 }
 } // namespace lift_006A0360
+
+// [0x006A9540]
+namespace lift_006A9540 {
+extern void* ext_006A5EDE(void);
+extern uint32_t __thiscall ext_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+
+// @name Unknown::fn_006A9540
+// @class Unknown
+// @summary Invokes resolved proc at 0x006A8020 with this+0x17c handle and four arguments, returning true if result == 1.
+// @field Unknown +0x17c void* field_0x17c
+extern bool __thiscall fn_006A9540(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
+    void* obj = lift_field<void*>(self, 0x17c);
+    if (!obj) {
+        return false;
+    }
+
+    uint32_t a0 = lift_field<uint32_t>(obj, 0x4);
+    uint32_t a2 = arg1 ? lift_field<uint32_t>(arg1, 0x4) : 0;
+
+    void* state = ext_006A5EDE();
+    void* wrapper = lift_field<void*>(state, 0x94);
+    void* target = lift_field<void*>(wrapper, 0x0);
+
+    uint32_t res = ext_006A8020(target, a0, arg0, a2, arg2, arg3, 0);
+    return res == 1;
+}
+} // namespace lift_006A9540
+
+// [0x006AFA60] sub_006AFA60 (109 bytes)
+namespace lift_006AFA60 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B3320(void* self, uint32_t a1, uint32_t a2);
+extern void* __thiscall ext_006AF770(void* self, void* item);
+
+// @name GWCTreeItem::createAndAppendChildItem
+// @class GWCTreeItem
+// @summary Allocates a 0x88-byte child tree item, initializes it with two args if allocation succeeded, and appends it to this item.
+void* __thiscall fn_006AFA60(void* self, uint32_t a1, uint32_t a2) {
+    void* mem = ext_006A5C62(0x88);
+    void* item = nullptr;
+    if (mem) {
+        item = ext_006B3320(mem, a1, a2);
+    }
+    return ext_006AF770(self, item);
+}
+} // namespace lift_006AFA60
