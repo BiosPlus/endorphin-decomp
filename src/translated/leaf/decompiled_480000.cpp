@@ -5433,3 +5433,64 @@ void fn_004804A0(void* self) {
     ext_004E81C0(static_cast<uint8_t*>(self) + 0x4f4);
 }
 } // namespace lift_004804A0
+
+// [0x0048F870] sub_0048F870 (173 bytes)
+namespace lift_0048F870 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t __cdecl ext_00468180(void);
+// Known callee 0x00469570: getVectorElementAt (Returns the 32-bit element at the given index from a vector, calling _invalid_parameter_noinfo if out of bounds.)
+extern uint32_t __thiscall ext_00469570(void* self, uint32_t index);
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.)
+extern void* __thiscall ext_006657F0(void* self, uint32_t arg);
+
+// @name Unknown::construct_0048F870
+// @class Unknown
+// @summary Constructor-style init: runs base init via ext_006657F0, stores five stack args and vtable 0x93E760, zeroes the 0x30-0x48 slots, copies three words from the object at this+0x10 into this+0x18/+0x20/+0x24, and returns this.
+// @field Unknown +0x00 uint32_t vtbl
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// Reads from the object at this+0x10 (not Unknown): +0x15C, +0x160, +0x164.
+// The original SEH frame setup/teardown (fs:[0] push/pop, trylevel writes) is
+// compiler EH bookkeeping and is intentionally not reproduced.
+void* __thiscall fn_0048F870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x10) = a1;
+    lift_field<uint32_t>(self, 0x00) = 0x0093E760u;
+    lift_field<uint32_t>(self, 0x14) = a2;
+    lift_field<uint32_t>(self, 0x1C) = a3;
+    lift_field<uint32_t>(self, 0x28) = a4;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = a5;
+
+    int32_t global = ext_00468180();
+    void* vec = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global)));
+    lift_field<uint32_t>(self, 0x08) = ext_00469570(vec, 0);
+
+    uint32_t src_addr = lift_field<uint32_t>(self, 0x10);
+    const void* src = reinterpret_cast<const void*>(static_cast<uintptr_t>(src_addr));
+    lift_field<uint32_t>(self, 0x18) = lift_field<uint32_t>(src, 0x15C);
+    lift_field<uint32_t>(self, 0x20) = lift_field<uint32_t>(src, 0x160);
+    lift_field<uint32_t>(self, 0x24) = lift_field<uint32_t>(src, 0x164);
+
+    return self;
+}
+} // namespace lift_0048F870
