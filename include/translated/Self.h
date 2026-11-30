@@ -104,6 +104,7 @@ struct Self_Fields {
     // +0xC   void*                    field_0x0c  (evidence: 0x006D9170) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 field_0xc  (evidence: 0x00692BA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0xc  (evidence: 0x006ADD30, 0x0071A970) // CONFLICT: multiple definitions at +0xC
+    // +0xC   BYTE field_0x0C (address taken only, passed to ext_0065E350; not dereferenced here)  (evidence: 0x00497320) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    map1_head  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    nodePtr  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    subobject  (evidence: 0x0041D7B0) // CONFLICT: multiple definitions at +0xC
@@ -368,6 +369,7 @@ struct Self_Fields {
     // +0xC4  std::string              field_0xc4  (evidence: 0x00581D90) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint8_t[0x1c]            field_0xc4  (evidence: 0x00581C00) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint8_t[0x60]            field_0xc4  (evidence: 0x0051FBB0) // CONFLICT: multiple definitions at +0xC4
+    // +0xC8  int32_t field_0xC8 (checked against -1 when arg1 != 0; written with return value of ext_0065E350)  (evidence: 0x00497320) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  int32_t                  field_0xC8  (evidence: 0x0053F960) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint32_t                 field_0xC8  (evidence: 0x00448BF0, 0x00455D80) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint8_t[0x54]            field_0xC8  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0xC8

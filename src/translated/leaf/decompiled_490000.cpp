@@ -7326,3 +7326,27 @@ void fn_00499D20(void* owner, void* vec, const char* name) {
     }
 }
 } // namespace lift_00499D20
+
+// [0x00497320]
+namespace lift_00497320 {
+extern uint32_t __fastcall ext_0065E350(void* self, uint32_t arg0);
+
+// @name RegisterSubobjectIfNeeded
+// @summary Registers (self + 0x0C) with ext_0065E350(arg0, ...) when arg1 is 0 or field_0xC8 is -1, storing the returned index at self+0xC8.
+// @field Self +0x0C BYTE field_0x0C (address taken only, passed to ext_0065E350; not dereferenced here)
+// @field Self +0xC8 int32_t field_0xC8 (checked against -1 when arg1 != 0; written with return value of ext_0065E350)
+extern void __fastcall fn_00497320(void* self, uint32_t arg0, uint8_t arg1) {
+    if (arg1 != 0 && *reinterpret_cast<int32_t*>(reinterpret_cast<uintptr_t>(self) + 0xC8u) != -1) {
+        return;
+    }
+
+    uint32_t subobjectAddr = 0;
+    if (self != nullptr) {
+        subobjectAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)) + 0xCu;
+    }
+
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(arg0));
+    uint32_t r = ext_0065E350(target, subobjectAddr);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(self) + 0xC8u) = r;
+}
+} // namespace lift_00497320
