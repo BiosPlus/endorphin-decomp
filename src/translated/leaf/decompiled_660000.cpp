@@ -10840,3 +10840,75 @@ extern uint8_t __thiscall fn_006604E0(void* self, uint32_t node) {
     return 1;
 }
 } // namespace lift_006604E0
+
+// [0x00668FC0] sub_00668FC0 (262 bytes)
+namespace lift_00668FC0 {
+extern void ext_006A6C99(void* ptr, uint32_t size, uint32_t count, void* ctor, void* dtor);
+extern uint8_t fn_0067D5F0(void* self, const char* filename, const char* fallbackPath);
+extern void* sub_00668EF0();
+
+extern void ext_0067D5F0();
+extern void ext_00668EF0();
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_default(void* self);                // mem_00924FE8
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);     // mem_00924FE4
+extern const char* ext_basic_string_c_str(const void* self);            // mem_00924FF0
+extern void ext_basic_string_dtor(void* self);                          // mem_00924FF4
+extern void* ext_basic_string_assign(void* self, const void* rhs);      // mem_00924FDC
+
+extern int mem_00924FE8;
+extern int mem_00924FE4;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00924FDC;
+extern void* mem_00B5947C;
+
+// @name Unknown::ctor_00668FC0
+// @class unknown
+// @summary Constructs an object with a 4-element array at +0x08, two std::strings at +0x48/+0x64, and either loads a file (arg1 != 0) or copies from the singleton at 0xB594B8.
+// @field unknown +0x00 uint32_t vptr
+// @field unknown +0x04 uint8_t field_0x04
+// @field unknown +0x08 uint8_t[0x40] field_0x08
+// @field unknown +0x48 uint8_t[0x1C] field_0x48
+// @field unknown +0x64 uint8_t[0x1C] field_0x64
+// @field unknown +0x80 uint8_t field_0x80
+// @field unknown +0x84 uint32_t field_0x84
+void* fn_00668FC0(void* self, uint8_t arg1) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FDC;
+    (void)&ext_0067D5F0;
+    (void)&ext_00668EF0;
+
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, 0x00) = 0x00987A4Cu;
+    ext_006A6C99(static_cast<uint8_t*>(self) + 0x08, 0x10, 4,
+                 reinterpret_cast<void*>(0x00668CD0),
+                 reinterpret_cast<void*>(0x00668DF0));
+
+    void* str1 = static_cast<uint8_t*>(self) + 0x48;
+    void* str2 = static_cast<uint8_t*>(self) + 0x64;
+    ext_basic_string_ctor_default(str1);
+    ext_basic_string_ctor_default(str2);
+    lift_field<uint32_t>(self, 0x84) = 0;
+
+    if (arg1 != 0) {
+        lift_field<uint8_t>(self, 0x80) = 1;
+        alignas(8) uint8_t tmp[0x1C];
+        ext_basic_string_ctor_cstr(tmp, reinterpret_cast<const char*>(0x00987A98));
+        const char* fallback = ext_basic_string_c_str(tmp);
+        fn_0067D5F0(self, reinterpret_cast<const char*>(0x00987A78), fallback);
+        ext_basic_string_dtor(tmp);
+    } else {
+        lift_field<uint8_t>(self, 0x80) = 0;
+        mem_00B5947C = self;
+        void* singleton = sub_00668EF0();
+        ext_basic_string_assign(str1, static_cast<uint8_t*>(singleton) + 0x48);
+    }
+
+    return self;
+}
+} // namespace lift_00668FC0
