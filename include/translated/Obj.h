@@ -14,6 +14,7 @@ struct Obj_Fields {
     // +0x0   uint8_t                  field_0x00  (evidence: 0x005541F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00566F70) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              name  (evidence: 0x00594250) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float[4][6]              vertices  (evidence: 0x008041C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vfptr  (evidence: 0x0046C120) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vftable  (evidence: 0x00524540, 0x0052F7D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x00524610, 0x00548280, 0x005DC730, 0x006301E0, 0x00687150, 0x006AD290, 0x0077F9E0) // CONFLICT: multiple definitions at +0x0
@@ -213,6 +214,8 @@ struct Obj_Fields {
     // +0x1AC uint32_t                 field_0x1ac  (evidence: 0x007BDEF8)
     // +0x1B0 uint32_t                 field_0x1b0  (evidence: 0x007BDEF8)
     // +0x1B4 uint32_t                 field_0x1b4  (evidence: 0x007BDEF8)
+    // +0x1B8 float                    field_0x1B8  (evidence: 0x008041C0)
+    // +0x1BC uint32_t                 active_mask  (evidence: 0x008041C0) // CONFLICT: multiple definitions at +0x1BC
     // +0x1BC int32_t                  excludedVertexMask  (evidence: 0x00803FD0) // CONFLICT: multiple definitions at +0x1BC
     // +0x1BC int32_t                  field_0x1bc  (evidence: 0x00803CF0) // CONFLICT: multiple definitions at +0x1BC
     // +0x1C0 int32_t                  field_0x1c0  (evidence: 0x00803CF0)

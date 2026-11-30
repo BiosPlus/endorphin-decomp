@@ -4062,3 +4062,72 @@ extern float fn_00803FD0(void* out_ptr, const void* obj_ptr) {
     return norm;
 }
 } // namespace lift_00803FD0
+
+// [0x008041C0]
+namespace lift_008041C0 {
+extern float ext_00803FD0(void* out_ptr, const void* obj_ptr);
+extern void ext_00803BB0(const void* src, void* out);
+
+extern const uint32_t mem_0094CE80;
+extern const uint32_t mem_00993838;
+extern const double mem_00993830;
+
+// @name computeOrientedNormalOrPerp
+// @summary Computes an oriented unit normal for 3-of-4 vertices if valid, or a perpendicular to the longest active vertex.
+// @field Obj +0x00 float[4][6] vertices
+// @field Obj +0x1B8 float field_0x1B8
+// @field Obj +0x1BC uint32_t active_mask
+extern void fn_008041C0(float* out, float threshold, const void* obj) {
+    const float field_1b8 = lift_field<float>(obj, 0x1B8);
+    if (field_1b8 < threshold) {
+        return;
+    }
+
+    const uint32_t mask = lift_field<uint32_t>(obj, 0x1BC);
+    if (mask == 0) {
+        return;
+    }
+
+    if (mask == 7 || mask == 11 || mask == 13 || mask == 14) {
+        float normal[3];
+        const float len = ext_00803FD0(normal, obj);
+        const float eps = *reinterpret_cast<const float*>(&mem_0094CE80);
+        if (len > eps) {
+            const float dot = out[0] * normal[0] + out[1] * normal[1] + out[2] * normal[2];
+            const float zero = *reinterpret_cast<const float*>(&mem_00993838);
+            const double num = (dot < zero) ? mem_00993830 : 1.0;
+            const float inv_len = static_cast<float>(num / static_cast<double>(len));
+            out[0] = normal[0] * inv_len;
+            out[1] = normal[1] * inv_len;
+            out[2] = normal[2] * inv_len;
+            return;
+        }
+    }
+
+    float max_sq = 0.0f;
+    int best_idx = 0;
+    int idx = 0;
+    int bit = 1;
+    const uint8_t* ptr = static_cast<const uint8_t*>(obj);
+    const int32_t smask = static_cast<int32_t>(mask);
+
+    while (bit <= smask) {
+        if ((bit & smask) != 0) {
+            const float x = lift_field<float>(ptr, 0x0);
+            const float y = lift_field<float>(ptr, 0x4);
+            const float z = lift_field<float>(ptr, 0x8);
+            const float sq = (x * x + y * y) + z * z;
+            if (!(max_sq > sq)) {
+                max_sq = sq;
+                best_idx = idx;
+            }
+        }
+        bit += bit;
+        idx += 1;
+        ptr += 0x18;
+    }
+
+    const uint8_t* best_ptr = static_cast<const uint8_t*>(obj) + best_idx * 0x18;
+    ext_00803BB0(best_ptr, out);
+}
+} // namespace lift_008041C0
