@@ -6859,3 +6859,90 @@ int32_t fn_007BC6B0(void* self) {
     return 0;
 }
 } // namespace lift_007BC6B0
+
+// [0x007BB330]
+namespace lift_007BB330 {
+// @name lookupAngleTable
+// @summary Lazily initializes a 100-entry angular lookup table from a 163-row grid and returns the entry for (a1, a2).
+
+extern uint32_t mem_00B61F4C;
+extern int32_t mem_00B61DBC[100];
+extern uint8_t mem_00AB1A4C[];
+extern uint8_t mem_00AB1F5C[];
+
+extern double mem_00993828;
+extern double mem_00999B28;
+extern double mem_00999B08;
+extern double mem_00999B20;
+extern double mem_00999B18;
+extern double mem_00999B10;
+extern double mem_00957450;
+extern double mem_009357C0;
+
+extern void fn_00872828(void);
+
+extern int32_t fn_007BB330(double a1, double a2) {
+    if (mem_00B61F4C == 0) {
+        double best_dist[100];
+        for (int32_t i = 0; i < 100; ++i) {
+            best_dist[i] = 2.0;
+        }
+
+        uint8_t* row = mem_00AB1F5C;
+        int32_t row_idx = 0xA2;
+        while (true) {
+            int16_t count = *reinterpret_cast<int16_t*>(row);
+            double y_val = (static_cast<double>(row_idx) + mem_00993828) * mem_00999B28 + mem_00999B08 - mem_00999B20;
+            int32_t edi = static_cast<int32_t>(count) - 1;
+            int32_t step = (row == mem_00AB1F5C || row == mem_00AB1A4C || edi <= 0) ? 1 : edi;
+
+            for (int32_t j = edi; j >= 0; j -= step) {
+                float x_base = *reinterpret_cast<float*>(row - 4);
+                double x_val = (static_cast<double>(j) + mem_00993828) * mem_00999B28 + static_cast<double>(x_base) - mem_00999B18;
+                double angle = std::atan2(y_val, x_val) * mem_00999B10 + mem_00957450;
+                int32_t idx = static_cast<int32_t>(angle);
+                double dist = std::fabs(angle - (static_cast<double>(idx) + mem_00993828));
+                if (dist < best_dist[idx]) {
+                    best_dist[idx] = dist;
+                    int16_t val_base = *reinterpret_cast<int16_t*>(row + 2);
+                    mem_00B61DBC[idx] = static_cast<int32_t>(val_base) + j;
+                }
+            }
+
+            uint8_t* prev_row = row;
+            --row_idx;
+            row -= 8;
+            if (prev_row == mem_00AB1A4C) {
+                break;
+            }
+        }
+
+        for (int32_t i = 99; i >= 0; --i) {
+            if (best_dist[i] >= mem_009357C0) {
+                int32_t fwd = 1;
+                for (; fwd < 50; ++fwd) {
+                    if (best_dist[(i + fwd) % 100] < mem_009357C0) {
+                        break;
+                    }
+                }
+                int32_t bwd = 1;
+                for (; bwd < 50; ++bwd) {
+                    if (best_dist[(i - bwd + 100) % 100] < mem_009357C0) {
+                        break;
+                    }
+                }
+                int32_t src_idx = (fwd < bwd) ? ((i + fwd) % 100) : ((i - bwd + 100) % 100);
+                mem_00B61DBC[i] = mem_00B61DBC[src_idx];
+            }
+        }
+
+        mem_00B61F4C = 1;
+    }
+
+    double dy = a2 - mem_00999B20;
+    double dx = a1 - mem_00999B18;
+    double angle = std::atan2(dy, dx) * mem_00999B10 + mem_00957450;
+    int32_t idx = static_cast<int32_t>(angle);
+    return mem_00B61DBC[idx];
+}
+} // namespace lift_007BB330
