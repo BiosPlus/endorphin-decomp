@@ -7631,3 +7631,87 @@ void* fn_004970D0(void* self, void* out_str, int32_t value) {
     return out_str;
 }
 } // namespace lift_004970D0
+
+// [0x00498C50]
+namespace lift_00498C50 {
+// @name RectF::projectPointToBorder
+// @class RectF
+// @summary Projects a 2D point from the rectangle center onto the rectangle's border along the ray through the point.
+// @field RectF +0x00 float x0
+// @field RectF +0x04 float y0
+// @field RectF +0x08 float x1
+// @field RectF +0x0c float y1
+
+
+extern void* __thiscall ext_00497530(void* self, float a1, float a2, float a3, float a4);
+extern double mem_00993828;
+
+namespace {
+struct RatioResult {
+    float t;
+    float d;
+    int32_t status;
+};
+} // namespace
+
+extern float* __thiscall fn_00498C50(void* self, float* out, const float* pt) {
+    float x0 = lift_field<float>(self, 0x00);
+    float y0 = lift_field<float>(self, 0x04);
+    float x1 = lift_field<float>(self, 0x08);
+    float y1 = lift_field<float>(self, 0x0c);
+
+    float mid_x = static_cast<float>((x0 + x1) * mem_00993828);
+    float mid_y = static_cast<float>((y1 + y0) * mem_00993828);
+
+    RatioResult r1{};
+    ext_00497530(&r1, mid_x, mid_y, pt[0], pt[1]);
+
+    if (r1.status == 2) {
+        out[0] = pt[0];
+        if (mid_y < pt[1]) {
+            out[1] = y1;
+        } else {
+            out[1] = y0;
+        }
+        return out;
+    }
+
+    RatioResult r2{};
+    ext_00497530(&r2, x0, y1, x1, y0);
+
+    RatioResult r3{};
+    ext_00497530(&r3, x0, y0, x1, y1);
+
+    float pt_y = pt[1];
+    float y_diag1 = pt[0] * r2.t + r2.d;
+    float y_diag2 = pt[0] * r3.t + r3.d;
+
+    if (!(y_diag1 < pt_y) && !(y_diag2 < pt_y)) {
+        out[0] = (y0 - r1.d) / r1.t;
+        out[1] = y0;
+        return out;
+    }
+
+    if (!(pt_y < y_diag1) && (pt_y > y_diag2)) {
+        out[0] = x1;
+        out[1] = r1.t * x1 + r1.d;
+        return out;
+    }
+
+    if (!(pt_y < y_diag1) && !(pt_y < y_diag2)) {
+        out[0] = (y1 - r1.d) / r1.t;
+        out[1] = y1;
+        return out;
+    }
+
+    if ((pt_y > y_diag1) && !(pt_y < y_diag2)) {
+        out[0] = x0;
+        out[1] = x0 * r1.t + r1.d;
+        return out;
+    }
+
+    out[0] = mid_x;
+    out[1] = mid_x;
+    return out;
+}
+} // namespace lift_00498C50
