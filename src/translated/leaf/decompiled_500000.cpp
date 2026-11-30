@@ -8385,3 +8385,25 @@ void fn_0050E3F0(void* self) {
     lift_field<int32_t>(self, 0x08) = 2;
 }
 } // namespace lift_0050E3F0
+
+// [0x0050E990] sub_0050E990 (94 bytes)
+namespace lift_0050E990 {
+// Known callee 0x004BE680: sub_004BE680 (Destructs three std::string fields and calls base destructor sub_0065F440)
+extern void ext_004BE680(void* self);
+// Known callee 0x0050E3F0: Unknown::ctor_0050E3F0 (returns this in eax)
+extern void* ext_0050E3F0(void* self);
+// Known callee 0x0050E4E0: sub_0050E4E0_copyAssign (Copy assignment operator; returns this)
+extern void* ext_0050E4E0(void* self, const void* other);
+
+// @name Unknown::assignFromTemp_0050E990
+// @class Unknown
+// @summary Builds a temporary Unknown via ctor_0050E3F0, copy-assigns it into self, then destroys the temporary via sub_004BE680.
+void fn_0050E990(void* self) {
+    // Stack-allocated temporary; the constructor writes up to offset ~0x74.
+    alignas(8) uint8_t tmp[0x78];
+
+    ext_0050E3F0(tmp);                    // construct temporary (ecx = &tmp)
+    ext_0050E4E0(self, tmp);              // self = temporary (ecx = self, arg = &tmp)
+    ext_004BE680(tmp);                    // destroy temporary (ecx = &tmp)
+}
+} // namespace lift_0050E990
