@@ -10160,3 +10160,122 @@ extern void __cdecl fn_0050B550(void* first_arg, void* last_arg) {
     }
 }
 } // namespace lift_0050B550
+
+// [0x00507B50] sub_00507B50 (354 bytes)
+namespace lift_00507B50 {
+// Known callee 0x005067A0: Auto-lifted identical-shape clone of 0x0050BFF0 (replaceRecordRange; copies a record range into the member buffer and reports the (begin, first) pair through out).
+extern void ext_005067A0(void* self, void** out, const void* begin, const void* first, const void* begin_check, const void* last);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true).
+extern void ext_00427A60(void* self);
+// Known callee 0x00514B20: ChromosomeHolder::ChromosomeHolder (constructor; runs base init, sets vtable, zeroes fields, constructs Chromosome::Descriptor at +0x14).
+extern void* ext_00514B20(void* self);
+// Known callee 0x00514B80: Unknown::invokeVfunc1AndRebuildVec_00514B80 (calls vfunc slot 1 of the embedded object at +0x14 with arg1, then rebuilds the PairVector at +0x04).
+extern void ext_00514B80(void* self, uint32_t arg1);
+// Known callee 0x00507850: TypedVectorEmplaceBack_00507850 (appends one 0x68-byte element to a vector-like container).
+extern void ext_00507850(void* self, void* arg);
+// Known callee 0x005149F0: sub_005149F0_dtor (destructor; sets vtable, destroys member at +0x14, frees buffer, calls base destructor).
+extern void ext_005149F0(void* self);
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern int mem_00924FC0;
+
+// @name appendRecordsMatchingNameFromRange_00507B50
+// @class RangeOwner
+// @summary Re-seats vec's record range via ext_005067A0, then walks owner's cursor range and push-backs a 0x68-byte converted copy of each record whose name equals name (every record when name is NULL).
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field RangeOwner +0x2c uint32_t field_0x2c
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Checked-iterator state as laid out on the stack: [0] = range struct address, [1] = container address, [2] = cursor.
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+// CRT _invalid_parameter_noinfo path: the original calls it on a failed range check and it does not return.
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Element record (0x24 bytes): MSVC std::string name at +0x04 (SSO buffer when _Myres < 16, else heap pointer at +0x04).
+// Portable equivalent of the operator==(std::string const&, char const*) call through mem_00924FC0.
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+void fn_00507B50(void* owner, void* vec, const char* name) {
+    // vec's range must be ordered: first <= last
+    if (lift_field<uint32_t>(vec, 0x04) > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_005067A0(vec, out, vec,
+                 as_ptr(lift_field<uint32_t>(vec, 0x04)),
+                 vec,
+                 as_ptr(lift_field<uint32_t>(vec, 0x08)));
+
+    // owner's cursor range lives at owner+0x24 (its +4/+8 are owner+0x28/+0x2c)
+    uint32_t rangeAddr = as_u32(static_cast<uint8_t*>(owner) + 0x24);
+    uint32_t firstVal = lift_field<uint32_t>(owner, 0x28);
+    if (firstVal > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it1{rangeAddr, rangeAddr, firstVal};
+    ext_00427A60(&it1);
+
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+    CheckedIter it2{rangeAddr, rangeAddr, lift_field<uint32_t>(owner, 0x2c)};
+    ext_00427A60(&it2);
+
+    for (;;) {
+        uint32_t container = it1.container;
+        if (container == 0 || container != it2.container) {
+            invalid_parameter();
+        }
+        uint32_t cur = it1.cursor;
+        if (cur >= it2.cursor) {
+            break;
+        }
+        if (!(cur < lift_field<uint32_t>(as_ptr(container), 0x08))) {
+            invalid_parameter();
+        }
+
+        void* rec = as_ptr(lift_field<uint32_t>(as_ptr(cur), 0x00));
+        if (name == nullptr || recordNameEquals(rec, name)) {
+            // 0x68-byte temporary; explicitly constructed and destroyed (no RAII).
+            alignas(8) uint8_t tmp[0x68];
+            ext_00514B20(tmp);
+            ext_00514B80(tmp + 4, as_u32(rec));
+            ext_00507850(vec, tmp);
+            ext_005149F0(tmp);
+        }
+
+        if (!(cur < lift_field<uint32_t>(as_ptr(container), 0x08))) {
+            invalid_parameter();
+        }
+        it1.cursor = cur + 4;
+        ext_00427A60(&it1);
+    }
+}
+} // namespace lift_00507B50
