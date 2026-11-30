@@ -2086,3 +2086,103 @@ int __thiscall sub_0073E0D0(void* self, uint32_t /*unused*/) {
     return (cmp(str, mem_00AAE360) == 0) ? 3 : 4;
 }
 } // namespace lift_0073E0D0
+
+// [0x00731F10]
+namespace lift_00731F10 {
+// @name remapNodeIndices_00731F10
+// @summary Maps node names from subobject +0x158 against type-7 scene nodes and remaps float indices on elements and their entries.
+
+
+void* __fastcall ext_006BC380(void* self);
+void* __fastcall ext_006C31B0(void* self);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+int32_t __fastcall ext_00715550(void* self);
+void* __fastcall ext_006B99C0(void* self);
+void __thiscall ext_006E8D10(void* self, void* outArray, uint32_t targetType, uint8_t recursive);
+const char* __fastcall ext_006BADB0(void* self);
+const char* __thiscall ext_006E9C30(void* self, int32_t index);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+int32_t __fastcall ext_006DC550(void* self);
+void* __thiscall ext_006DC510(void* self, int32_t index);
+void* __fastcall ext_006C95F0(void* self);
+float __fastcall ext_006C9F70(void* self);
+uint32_t __fastcall ext_006CD330(void* self, void* edx_unused, uint32_t value);
+int32_t __fastcall ext_006CA6A0(void* self);
+void* __thiscall ext_006CA020(void* self, int32_t n);
+float __fastcall ext_006C9E80(void* self);
+void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006D2160(void* self);
+
+void __stdcall fn_00731F10(void* arg1) {
+    void* obj = ext_006BC380(arg1);
+    void* subobj = ext_006C31B0(obj);
+
+    uint8_t arr1[24];
+    ext_006D2130(arr1, 16, 4);
+    *reinterpret_cast<void**>(arr1 + 0x14) = arr1 + 0x10;
+
+    uint8_t arr2[24];
+    ext_006D2130(arr2, 16, 4);
+    *reinterpret_cast<void**>(arr2 + 0x14) = arr2 + 0x10;
+
+    int32_t count = ext_00715550(subobj);
+    if (count != 0) {
+        void* root = ext_006B99C0(arg1);
+        ext_006E8D10(root, arr1, 7, 1);
+        int32_t nodeCount = *reinterpret_cast<int32_t*>(arr1);
+
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t mappedVal = -1;
+            const char* targetName = ext_006E9C30(subobj, i);
+            void** nodes = *reinterpret_cast<void***>(arr1 + 0x10);
+            for (int32_t j = 0; j < nodeCount; ++j) {
+                const char* nodeName = ext_006BADB0(nodes[j]);
+                if (std::strcmp(targetName, nodeName) == 0) {
+                    mappedVal = j + 1;
+                    break;
+                }
+            }
+            ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &mappedVal);
+        }
+
+        int32_t numElems = ext_006DC550(obj);
+        for (int32_t i = 0; i < numElems; ++i) {
+            void* elem = ext_006DC510(obj, i);
+            void* item = ext_006C95F0(elem);
+            if (!item) {
+                continue;
+            }
+
+            int32_t idx = static_cast<int32_t>(ext_006C9F70(item));
+            if (idx >= 1 && idx <= count) {
+                int32_t mapped = (*reinterpret_cast<int32_t**>(arr2 + 0x10))[idx - 1];
+                if (mapped != -1) {
+                    float fmapped = static_cast<float>(mapped);
+                    uint32_t bits;
+                    std::memcpy(&bits, &fmapped, sizeof(bits));
+                    ext_006CD330(item, nullptr, bits);
+                }
+            }
+
+            int32_t subCount = ext_006CA6A0(item);
+            for (int32_t j = 0; j < subCount; ++j) {
+                void* entry = ext_006CA020(item, j);
+                int32_t eidx = static_cast<int32_t>(ext_006C9E80(entry));
+                if (eidx >= 1 && eidx <= count) {
+                    int32_t emapped = (*reinterpret_cast<int32_t**>(arr2 + 0x10))[eidx - 1];
+                    if (emapped != -1) {
+                        void* entry2 = ext_006CA020(item, j);
+                        float fmapped = static_cast<float>(emapped);
+                        int32_t bits;
+                        std::memcpy(&bits, &fmapped, sizeof(bits));
+                        ext_00789BA0(entry2, 0, bits);
+                    }
+                }
+            }
+        }
+    }
+
+    ext_006D2160(arr2);
+    ext_006D2160(arr1);
+}
+} // namespace lift_00731F10
