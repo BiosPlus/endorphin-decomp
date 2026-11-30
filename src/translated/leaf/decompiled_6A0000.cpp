@@ -5207,3 +5207,87 @@ void fn_006A8180(void* self, int xDest, int yDest, int nWidth, int nHeight, void
     cdcDtor(dcImage);
 }
 } // namespace lift_006A8180
+
+// [0x006AEB40]
+namespace lift_006AEB40 {
+extern int32_t ext_0049AA40(uint32_t ecx);
+extern uint32_t ext_006ADE30(uint32_t ecx, int32_t index);
+extern void ext_006A6790(uint32_t ecx, uint32_t a0, uint32_t a1);
+extern void ext_006AD980(uint32_t ecx, uint32_t a0, uint32_t a1);
+extern void ext_006A6784(uint32_t ecx);
+extern void ext_005AEC70(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void ext_006A5C5C(uint32_t p);
+// SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
+extern int mem_00875928;
+
+// @name Unknown::ReleaseEntriesAndReset
+// @class Unknown
+// @summary Thiscall: sets the vtable, releases every entry returned by ext_006ADE30 (virtual slot 0 with delete flag 1), releases the owned object at +0x30, resets the tree at +0x0c, then releases and zeroes the node pointer at +0x10 and clears +0x14.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t nodePtr
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x30 uint32_t ownedPtr30
+void fn_006AEB40(void* self) {
+    (void)&mem_00875928; // SEH frame setup/teardown (boilerplate, not reproduced)
+
+    const uint32_t selfv = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    lift_field<uint32_t>(self, 0x00) = 0x009910BCu;
+
+    // Release every registered entry.
+    int32_t n = ext_0049AA40(selfv);
+    if (n > 0) {
+        int32_t i = 0;
+        do {
+            uint32_t e = ext_006ADE30(selfv, i);
+            if (e != 0) {
+                void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(e));
+                void** vtbl = *reinterpret_cast<void***>(obj);
+#if defined(_MSC_VER) && defined(_M_IX86)
+                using VirtDelete = void(__thiscall*)(void*, int);
+#else
+                using VirtDelete = void (*)(void*, int);
+#endif
+                reinterpret_cast<VirtDelete>(vtbl[0])(obj, 1);
+            }
+            ++i;
+            n = ext_0049AA40(selfv);
+        } while (i < n);
+    }
+
+    // Reset the sub-object at +0x18.
+    const uint32_t sub18 = selfv + 0x18;
+    ext_006A6790(sub18, 0x0u, 0xFFFFFFFFu);
+
+    // Release the owned object at +0x30.
+    uint32_t owned30 = lift_field<uint32_t>(self, 0x30);
+    if (owned30 != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(owned30));
+        void** vtbl = *reinterpret_cast<void***>(obj);
+#if defined(_MSC_VER) && defined(_M_IX86)
+        using VirtDelete = void(__thiscall*)(void*, int);
+#else
+        using VirtDelete = void (*)(void*, int);
+#endif
+        reinterpret_cast<VirtDelete>(vtbl[0])(obj, 1);
+    }
+
+    ext_006AD980(selfv, 0u, 0u);
+    ext_006A6784(sub18);
+
+    // Walk the tree at +0x0c from the node pointed to by +0x10.
+    const uint32_t nodeA = lift_field<uint32_t>(self, 0x10);
+    const uint32_t firstNode = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(nodeA));
+    const uint32_t sub0c = selfv + 0x0c;
+    uint32_t iterOut[2] = {0u, 0u};
+    ext_005AEC70(sub0c,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&iterOut)),
+                 sub0c, firstNode, sub0c, nodeA);
+
+    // Release the node pointer (re-read after the tree walk) and clear +0x10 / +0x14.
+    ext_006A5C5C(lift_field<uint32_t>(self, 0x10));
+    lift_field<uint32_t>(self, 0x10) = 0u;
+    lift_field<uint32_t>(self, 0x14) = 0u;
+}
+} // namespace lift_006AEB40
