@@ -2302,3 +2302,35 @@ void fn_007AF800(void* self) {
     w(0x0C, flags);
 }
 } // namespace lift_007AF800
+
+// [0x007AA880] sub_007AA880 (111 bytes)
+namespace lift_007AA880 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __fastcall ext_006B9D70(void* self);
+// Table initializer: (base, elemSize, count, ctor) — stdcall, callee pops args (no caller cleanup in asm).
+extern void __stdcall ext_006A6D5C(void* base, uint32_t elemSize, uint32_t count, uint32_t ctor);
+// Known callee 0x0079BA90: sub_0079BA90 (Destructor tail-call: restores vtable mem_00997530 and tail-calls base destructor sub_00705450.)
+extern void __fastcall ext_0079BA90(void* self);
+// CALLEES metadata lists these but the 111B body never calls them; address-only refs below (no runtime effect).
+extern void ext_007AF800();
+extern void ext_007AF8F0();
+extern int mem_009251D8;
+
+// @name ConstructWithCallbackTable
+// @summary Constructor body: sets vtable, initializes sub-object at +0x788 and a 0x12-entry table of 0x4C-byte records at +0x1DC, then runs base cleanup on self.
+// @field vftable +0x00 uint32_t vftable
+// @field field_0x788 +0x788 uint8_t field_0x788
+// @field field_0x1DC +0x1DC uint8_t field_0x1dc
+void fn_007AA880(void* self) {
+    // Original asm: SEH frame (fs:[0]) and EH-state stores are unwinding bookkeeping; omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x009981BCu;               // vtable
+    ext_006B9D70(&lift_field<uint8_t>(self, 0x788));              // sub-object init (ecx = this+0x788)
+    ext_006A6D5C(&lift_field<uint8_t>(self, 0x1DC), 0x4C, 0x12,
+                 0x006B9D70u);                                    // table of 18 x 0x4C with ctor 0x6B9D70
+    ext_0079BA90(self);                                           // base destructor tail-call
+    // Metadata-only references (not real accesses; the asm never touches these).
+    (void)&ext_007AF800;
+    (void)&ext_007AF8F0;
+    (void)&mem_009251D8;
+}
+} // namespace lift_007AA880
