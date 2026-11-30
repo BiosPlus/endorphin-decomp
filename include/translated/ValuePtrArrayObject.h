@@ -10,7 +10,7 @@
 // Recovered field layout for ValuePtrArrayObject:
 namespace lifted_layout {
 struct ValuePtrArrayObject_Fields {
-    // +0x8   uint8_t*                 m_begin  (evidence: 0x00692A80)
-    // +0xC   uint8_t*                 m_end  (evidence: 0x00692A80)
+    // +0x8   uint8_t*                 m_begin  (evidence: 0x00692A80, 0x00692DD0)
+    // +0xC   uint8_t*                 m_end  (evidence: 0x00692A80, 0x00692DD0)
 };
 } // namespace lifted_layout
