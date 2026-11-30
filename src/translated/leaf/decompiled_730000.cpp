@@ -1174,3 +1174,74 @@ bool fn_0073CD30(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073CD30
+
+// [0x00736B40] sub_00736B40 (335 bytes)
+namespace lift_00736B40 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006FE570: getFileExtension (cdecl; writes extension without leading dot into out_str, or empty string.)
+extern void* ext_006FE570(void* out_str, const char* path);
+// Known callee 0x006BA9B0: Unknown::upperCaseCopy_006BA9B0 (thiscall; initializes out from upper-cased copy of self, returns out.)
+extern void* __thiscall ext_006BA9B0(void* self, void* out);
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (thiscall; returns this.)
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk; destroys the object at self.)
+extern void __thiscall ext_006B9D70(void* self);
+// Known callee 0x006BA7E0: sub_006BA7E0 (thiscall; bool result in AL.)
+extern uint8_t __thiscall ext_006BA7E0(void* self, const char* s);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (thiscall; initializes self from obj, returns self.)
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x00783700: removeUtf8File (cdecl; converts UTF-8 path to UTF-16 and deletes the file.)
+extern int32_t ext_00783700(void* arg0);
+// Known callee 0x006BA2F0: StrLastIndexOfChar_006BA2F0 (thiscall; byte offset of last c in string at this+0, or -1.)
+extern int32_t __thiscall ext_006BA2F0(void* self, int8_t c);
+// Known callee 0x006BA890: Unknown::copyRangeThenInitOutput_006BA890 (thiscall; fills out from range copy of self, returns out.)
+extern void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+// Known callee 0x006BA0C0: callWithTempCString (cdecl; forwards (arg1, arg2, temp-from-arg3), returns arg1.)
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+
+// .rdata string literals referenced by the original push immediates.
+extern const char mem_00AAD170[];
+extern const char mem_00AAD168[];
+extern const char mem_00AAD8EC[];
+
+// @name processFileExtension_00736B40
+// @summary Extracts and upper-cases the extension of obj's path, runs the conditional copy on it; if the extension matches both tags, removes the UTF-8 file named by a copy of obj and, when obj contains a '.', reassigns obj from a prefix of itself up to the last '.' plus a literal. Always destroys the extension temporary.
+// The original SEH frame (fs:[0] push/restore, try-state bookkeeping) is dropped; the explicit destructor calls below keep the normal-path semantics.
+void fn_00736B40(void* obj) {
+    // 76-byte string-like temporaries (frame slots at esp+0x08, +0x54, +0xA0).
+    uint8_t ext_buf[0x4c];
+    uint8_t upper_buf[0x4c];
+
+    // ext_buf = extension of the path returned by the getter.
+    ext_006FE570(ext_buf, reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(obj)))));
+
+    // upper_buf = upper-case(ext_buf); ext_buf.conditionalAllocAndCopy(upper_buf).
+    ext_006BA9B0(ext_buf, upper_buf);
+    ext_006B9E60(ext_buf, upper_buf);
+    ext_006B9D70(upper_buf);
+
+    // Both tag checks must pass.
+    if (ext_006BA7E0(ext_buf, mem_00AAD170) && ext_006BA7E0(ext_buf, mem_00AAD168)) {
+        // Temporary copy of obj, then remove the file it names.
+        uint8_t copy_buf[0x4c];
+        ext_006B9D20(copy_buf, obj);
+        ext_00783700(copy_buf);
+
+        const int32_t dot = ext_006BA2F0(obj, '.');
+        if (dot != -1) {
+            uint8_t range_buf[0x4c];
+            void* range = ext_006BA890(obj, range_buf, dot);
+
+            void* tmp = ext_006BA0C0(upper_buf, range, mem_00AAD8EC);
+            ext_006B9E60(obj, tmp);
+            ext_006B9D70(upper_buf);
+            ext_006B9D70(range_buf);
+        }
+    }
+
+    // Destroy the extension temporary on every path.
+    ext_006B9D70(ext_buf);
+}
+} // namespace lift_00736B40
