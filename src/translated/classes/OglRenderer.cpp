@@ -652,3 +652,23 @@ void fn_00536E50(void* self) {
     (void)&ext_00532DB0;
 }
 } // namespace lift_00536E50
+
+// [0x0052EEB0] OglRenderer::vfunc_103 (95 bytes)
+namespace lift_0052EEB0 {
+// Known callee 0x0053A3E0: Unknown::ctor_0053A3E0 (Initializes self's base state, stores the source object pointer at +0x14, invokes the source's vtable slot 1 with ext_0053A360, then erases the global float3 range [begin, end) from the global vector at mem_00AEFEBC and returns self.)
+extern void* ext_0053A3E0(void* self, void* src);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+
+// @name OglRenderer::vfunc_103
+// @class OglRenderer
+// @summary Allocates a 0x18-byte object and constructs it from src; returns the object, or NULL if allocation fails.
+void* fn_0052EEB0(void* self, void* src) {
+    (void)self;  // this is not read; the original only used ecx as scratch
+    void* obj = ext_006A5C62(0x18);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_0053A3E0(obj, src);
+}
+} // namespace lift_0052EEB0
