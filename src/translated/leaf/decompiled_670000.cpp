@@ -7330,3 +7330,22 @@ void* __thiscall fn_0067EE10(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_0067EE10
+
+// [0x0067C620] sub_0067C620 (30 bytes)
+namespace lift_0067C620 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* ext_006404E0(void* self, const char* name);
+// Known callee 0x0067B9B0: Unknown::feedFieldsToChild_0067B9B0 (Looks up three child objects by global name keys via ext_00640110 and passes the float fields +0x00/+0x04/+0x08 to ext_00640BC0 on each; returns the receiver argument.)
+extern uint32_t ext_0067B9B0(void* self, uint32_t arg);
+extern int mem_00A9F3B8;
+
+// @name Unknown::createNamedChildAndFeed_0067C620
+// @class Unknown
+// @summary Creates a child named by the global string pointer at 0x00A9F3B8, then feeds it to this receiver's feedFieldsToChild; returns the receiver argument.
+uint32_t fn_0067C620(void* self, void* arg) {
+    const char* name = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F3B8)));
+    void* child = ext_006404E0(arg, name);
+    return ext_0067B9B0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child)));
+}
+} // namespace lift_0067C620
