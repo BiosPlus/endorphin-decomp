@@ -6835,3 +6835,113 @@ extern void __thiscall fn_004A0270(void* self, void* parent) {
     }
 }
 } // namespace lift_004A0270
+
+// [0x004A0780]
+namespace lift_004A0780 {
+// @name dumpDebugInfo
+// @summary Formats and writes object debug information (either from subobject at +0x12c or vector at +0x11c) to an output stream.
+// @field UnknownClass +0x11c void* field_0x11c
+// @field UnknownClass +0x120 void** field_0x120
+// @field UnknownClass +0x124 void** field_0x124
+// @field UnknownClass +0x12c void* field_0x12c
+
+
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern void* ext_0049FD50(void* dst_vec, void* src_vec);
+extern uint32_t ext_0041CEB0(void* self, void* out_str);
+extern void ext_0049ECB0(void* begin, void* end);
+extern void ext_006A5C5C(void);
+extern uint8_t ext_00682DE0(void* self);
+
+extern const uint32_t mem_00924E90;
+extern const uint32_t mem_00924E98;
+extern const uint32_t mem_00925134;
+extern const uint32_t mem_00924E94;
+extern const uint32_t mem_00B599BC;
+extern const uint32_t mem_00924FF4;
+extern const char mem_00940618[];
+extern const char mem_00940614[];
+
+void fn_004A0780(void* self, void* os) {
+    using StreamEndlFn = void* (__thiscall*)(void*, uint32_t);
+    using StreamStrFn = void* (__cdecl*)(void*, const void*);
+    using StrDtorFn = void (__thiscall*)(void*);
+    using InvalidParamFn = void (__cdecl*)();
+
+    auto stream_endl = reinterpret_cast<StreamEndlFn>(static_cast<uintptr_t>(mem_00924E98));
+    auto stream_str = reinterpret_cast<StreamStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    uint8_t* s = ext_00435D00(os, mem_00940618);
+    stream_endl(s, mem_00924E90);
+
+    void* subobj = lift_field<void*>(self, 0x12c);
+    if (subobj != nullptr) {
+        uint8_t vec[12] = {};
+        ext_0049FD50(vec, static_cast<uint8_t*>(subobj) + 0x158);
+        uint8_t* begin = *reinterpret_cast<uint8_t**>(vec + 0);
+        uint8_t* end = *reinterpret_cast<uint8_t**>(vec + 4);
+        if (begin > end) {
+            invalid_param();
+        }
+
+        for (uint8_t* it = begin; it != end; it += 0x24) {
+            uint32_t tmp_val = 0;
+            uint32_t* val_ptr = &tmp_val;
+            void* entry_obj = *reinterpret_cast<void**>(it + 0x20);
+            if (entry_obj != nullptr) {
+                void** vtbl = *reinterpret_cast<void***>(entry_obj);
+                using Slot28Fn = uint32_t* (__thiscall*)(void*, uint32_t*, void*);
+                val_ptr = reinterpret_cast<Slot28Fn>(vtbl[28])(entry_obj, &tmp_val, it + 0x1c);
+            }
+
+            struct Pair {
+                uint32_t val;
+                void* obj;
+            } pair = { *val_ptr, *reinterpret_cast<void**>(it + 0x20) };
+
+            void** vtbl = *reinterpret_cast<void***>(pair.obj);
+            using Slot22Fn = uint8_t (__thiscall*)(void*);
+            if (reinterpret_cast<Slot22Fn>(vtbl[22])(pair.obj) != 0) {
+                stream_str(os, it);
+                if (pair.obj != nullptr && reinterpret_cast<uintptr_t>(pair.obj) != mem_00B599BC) {
+                    uint8_t str_buf[28] = {};
+                    uint32_t str_res = ext_0041CEB0(&pair, str_buf);
+                    uint8_t* s2 = ext_00435D00(os, mem_00940614);
+                    stream_str(s2, reinterpret_cast<void*>(static_cast<uintptr_t>(str_res)));
+                    str_dtor(str_buf);
+                }
+                stream_endl(os, mem_00924E90);
+            }
+
+            if (pair.obj != nullptr) {
+                void** p_vtbl = *reinterpret_cast<void***>(pair.obj);
+                using Slot30Fn = void (__thiscall*)(void*, Pair*);
+                reinterpret_cast<Slot30Fn>(p_vtbl[30])(pair.obj, &pair);
+            }
+        }
+
+        if (begin != nullptr) {
+            ext_0049ECB0(begin, end);
+            ext_006A5C5C();
+        }
+        return;
+    }
+
+    void** vec_begin = lift_field<void**>(self, 0x120);
+    void** vec_end = lift_field<void**>(self, 0x124);
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        void* elem = *it;
+        if (ext_00682DE0(elem) != 0) {
+            void** vtbl = *reinterpret_cast<void***>(elem);
+            using Slot9Fn = void* (__thiscall*)(void*);
+            void* name_str = reinterpret_cast<Slot9Fn>(vtbl[9])(elem);
+            void* s1 = stream_str(os, name_str);
+            uint8_t* s2 = ext_00435D00(s1, mem_00940614);
+            void* s3 = stream_str(s2, static_cast<uint8_t*>(elem) + 0x2c);
+            stream_endl(s3, mem_00924E90);
+        }
+    }
+}
+} // namespace lift_004A0780
