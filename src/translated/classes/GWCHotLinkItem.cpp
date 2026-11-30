@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/GWCHotLinkItem.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x006AD810] sub_006AD810 (95 bytes)
 namespace lift_006AD810 {
@@ -190,3 +191,109 @@ void __thiscall fn_006B2E30(void* self, const POINT* pt) {
     (*reinterpret_cast<PostMessageAFn*>(&mem_00925618))(hwnd, mem_00B5D214, static_cast<WPARAM>(result), 0);
 }
 } // namespace lift_006B2E30
+
+// [0x006B2C20]
+namespace lift_006B2C20 {
+// @name GWCHotLinkItem::vfunc_7
+// @class GWCHotLinkItem
+// @summary Copies a 16-byte record, adjusts a 16-byte out record, lazily creates a LOGFONT-based font when self+0x54 is zero, then dispatches virtual calls on obj and a callback from arg4+0x70.
+// @field GWCHotLinkItem +0x14 void* field_0x14
+// @field GWCHotLinkItem +0x54 uint32_t field_0x54
+
+extern void* ext_006ACE40(void* self, void* out, void* in);
+extern uint32_t ext_006A7D30(void* ecx);
+extern void ext_006A6172(void* ecx, void* arg, uint32_t value);
+extern void* ext_006A7BF0(void* ecx);
+extern void ext_006A5FFE(void* ecx, void* hfont);
+extern uint32_t ext_006A7D10(void* ecx);
+extern void ext_006A6010(void* ecx, uint32_t arg);
+extern void* ext_006AD010(void* self, void* arg1);
+
+// IAT slots (GDI32!GetObjectA, GDI32!CreateFontIndirectA, MFC80!ord_2902, MFC80!ord_876, MFC80!ord_578)
+extern int mem_00924094;
+extern int mem_009240D4;
+extern int mem_0092431C;
+extern int mem_00924300;
+extern int mem_009242F4;
+
+using ThisCallFn0 = void(__thiscall*)(void* self);
+using ThisCallFn1 = uint32_t(__thiscall*)(void* self, uintptr_t arg);
+using ThisCallFn2 = uint32_t(__thiscall*)(void* self, void* p, uint32_t v);
+using StdCallGetObjectA = int(__stdcall*)(uint32_t h, int count, void* buf);
+using StdCallCreateFontIndirectA = void*(__stdcall*)(void* lf);
+
+// Virtual dispatch: obj->vtbl[slot] as a thiscall with one stack argument.
+static uint32_t callVirtual(void* obj, uint32_t slot, uintptr_t arg) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    auto fn = reinterpret_cast<ThisCallFn1>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, slot)));
+    return fn(obj, arg);
+}
+
+uint32_t fn_006B2C20(void* self, void* obj, uint32_t a2, uint32_t a3,
+                     uint32_t a4, uint32_t a5, uint32_t a6) {
+    (void)a6;  // stack arg popped by ret 0x18 but never read
+
+    // 16-byte record passed by pointer to ext_006ACE40 (asm: lea of arg2).
+    uint32_t rec[4] = {a2, a3, a4, a5};
+    // 16-byte out record (asm: [esp+0x14..0x23]).
+    uint32_t out[4] = {};
+    // 4-byte local object at [esp+0x10] (CString-like; destroyed via ord_578).
+    uint32_t localStr = 0;
+
+    ext_006ACE40(self, out, rec);
+    out[2] = a4;
+
+    uint32_t v7d30 = ext_006A7D30(lift_field<void*>(self, 0x14));
+    ext_006A6172(obj, out, v7d30);
+
+    uint8_t* ebpPtr = static_cast<uint8_t*>(self) + 0x50;
+    if (ebpPtr == nullptr || lift_field<uint32_t>(self, 0x54) == 0) {
+        void* gdiSrc = ext_006A7BF0(lift_field<void*>(self, 0x14));
+        uint32_t hgdi = lift_field<uint32_t>(gdiSrc, 4);
+
+        uint8_t logfont[0x3C] = {};
+        auto getObjectA = reinterpret_cast<StdCallGetObjectA>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924094)));
+        getObjectA(hgdi, 0x3C, logfont);
+        logfont[0x15] = 0;  // lfUnderline
+
+        auto createFontIndirectA = reinterpret_cast<StdCallCreateFontIndirectA>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_009240D4)));
+        void* hfont = createFontIndirectA(logfont);
+        ext_006A5FFE(ebpPtr, hfont);
+    }
+
+    uint32_t ebpRes = callVirtual(obj, 0x30, reinterpret_cast<uintptr_t>(ebpPtr));
+
+    out[3] -= 1;
+    out[0] += 3;
+    out[2] -= 3;
+
+    uint32_t v7d10 = ext_006A7D10(lift_field<void*>(self, 0x14));
+    uint32_t ebx = callVirtual(obj, 0x38, v7d10);
+    ext_006A6010(obj, 1);
+
+    void* newSelf = ext_006AD010(self, &localStr);
+
+    auto ord2902 = reinterpret_cast<ThisCallFn2>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092431C)));
+    uint32_t r2902 = ord2902(newSelf, out, 0x26);
+
+    auto ord876 = reinterpret_cast<ThisCallFn1>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924300)));
+    uint32_t r876 = ord876(newSelf, r2902);
+
+    void* a4Obj = reinterpret_cast<void*>(static_cast<uintptr_t>(a4));
+    uint32_t cbFn = lift_field<uint32_t>(a4Obj, 0x70);
+    auto callback = reinterpret_cast<ThisCallFn1>(static_cast<uintptr_t>(cbFn));
+    callback(obj, r876);
+
+    auto ord578 = reinterpret_cast<ThisCallFn0>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242F4)));
+    ord578(&localStr);
+
+    callVirtual(obj, 0x38, ebx);
+    return callVirtual(obj, 0x30, ebpRes);
+}
+} // namespace lift_006B2C20

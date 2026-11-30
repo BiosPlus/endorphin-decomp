@@ -11,9 +11,10 @@
 namespace lifted_layout {
 struct GWCHotLinkItem_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x006AD810)
-    // +0x14  void*                    field_0x14  (evidence: 0x006AD810, 0x006B2E30)
+    // +0x14  void*                    field_0x14  (evidence: 0x006AD810, 0x006B2C20, 0x006B2E30)
     // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006AD810)
-    // +0x54  DWORD                    field_0x54  (evidence: 0x006B2EE0)
+    // +0x54  DWORD                    field_0x54  (evidence: 0x006B2EE0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x006B2C20) // CONFLICT: multiple definitions at +0x54
     // +0x58  uint8_t                  field_0x58  (evidence: 0x006B2E30)
 };
 } // namespace lifted_layout
