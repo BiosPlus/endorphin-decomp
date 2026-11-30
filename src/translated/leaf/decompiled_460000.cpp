@@ -6670,3 +6670,112 @@ void __cdecl sub_004673E0(void* arg1, void* arg2, void* arg3, void* arg4) {
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(&str1);
 }
 } // namespace lift_004673E0
+
+// [0x004607A0] sub_004607A0 (449 bytes)
+namespace lift_004607A0 {
+// Known callee 0x006A5E6C: thunk_MFC80_ord_6044 (IAT jump thunk forwarding to MFC80!ord_6044.)
+extern void ext_006A5E6C();
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void ext_006A5E00();
+// Known callee 0x006A5E54: thunk_MFC80_ord_5613 (IAT jump thunk forwarding to MFC80!ord_5613.)
+extern void ext_006A5E54();
+// Known callee 0x006A5E4E: thunk_MFC80_ord_6065 (IAT jump thunk forwarding to MFC80!ord_6065.)
+extern void ext_006A5E4E();
+// Known callee 0x006A5C68: thunk_MFC80_ord_2368 (IAT jump thunk forwarding to MFC80!ord_2368.)
+extern void ext_006A5C68();
+
+// IAT slots: USER32!SendMessageA (mem_00925694), USER32!GetWindowRect (mem_00925690), USER32!OffsetRect (mem_0092564C).
+extern intptr_t(__stdcall* mem_00925694)(void* hWnd, UINT msg, uintptr_t wParam, intptr_t lParam);
+extern BOOL(__stdcall* mem_00925690)(void* hWnd, RECT* lpRect);
+extern BOOL(__stdcall* mem_0092564C)(RECT* lprc, int dx, int dy);
+
+// Data addresses pushed as immediates (window title and button captions).
+extern char mem_00938400; // "Event View Options"
+extern char mem_009383F8; // "Save"
+extern char mem_00928A78; // "Reset"
+extern char mem_00928A80; // "Close"
+
+using LiftStdcallPtrFn = void*(__stdcall*)(void*);
+using LiftThiscallVoidFn = void(__thiscall*)(void*);
+using LiftThiscallTitleFn = void(__thiscall*)(void*, const char*, int);
+using LiftThiscallRectFn = void(__thiscall*)(void*, RECT*);
+using LiftThiscallSixFn = void(__thiscall*)(void*, int, LONG, LONG, LONG, LONG, int);
+using LiftThiscallCreateFn = void(__thiscall*)(void*, const char*, DWORD, const RECT*, void*, UINT);
+
+static inline LONG lift_sub32(LONG a, LONG b) {
+    return static_cast<LONG>(static_cast<uint32_t>(a) - static_cast<uint32_t>(b));
+}
+
+static inline LONG lift_add32(LONG a, LONG b) {
+    return static_cast<LONG>(static_cast<uint32_t>(a) + static_cast<uint32_t>(b));
+}
+
+template <typename Fn>
+static inline Fn lift_vtable_slot(void* obj, size_t offset) {
+    void* vtable = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vtable, offset));
+}
+
+static void setChildFontFromSelf(void* self, HWND childHwnd) {
+    intptr_t fontRes = mem_00925694(lift_field<HWND>(self, 0x20), 0x31, 0, 0);
+    void* fontObj = reinterpret_cast<LiftStdcallPtrFn>(&ext_006A5C68)(reinterpret_cast<void*>(fontRes));
+    intptr_t hFont = fontObj ? lift_field<intptr_t>(fontObj, 4) : 0;
+    mem_00925694(childHwnd, 0x30, static_cast<uintptr_t>(hFont), 1);
+}
+
+// @name Unknown::initEventViewOptionsDialog
+// @class Unknown
+// @summary Sets the dialog title to "Event View Options", resizes the dialog, creates "Save", "Reset", and "Close" buttons with matching fonts, and initializes the embedded control at +0xAC.
+// @field Unknown +0x20 HWND field_0x20
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB8 void* field_0xB8
+// @field Unknown +0xD8 HWND field_0xD8
+// @field Unknown +0x10C void* field_0x10C
+// @field Unknown +0x12C HWND field_0x12C
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x180 HWND field_0x180
+void __thiscall fn_004607A0(void* self) {
+    reinterpret_cast<LiftThiscallTitleFn>(&ext_006A5E6C)(self, &mem_00938400, 0);
+
+    intptr_t sendResult = mem_00925694(lift_field<HWND>(self, 0x20), 0x474, 0, 0);
+    void* wnd1 = reinterpret_cast<LiftStdcallPtrFn>(&ext_006A5E00)(reinterpret_cast<void*>(sendResult));
+    RECT rect1{};
+    mem_00925690(lift_field<HWND>(wnd1, 0x20), &rect1);
+
+    reinterpret_cast<LiftThiscallRectFn>(&ext_006A5E54)(self, &rect1);
+
+    RECT rect2{};
+    mem_00925690(lift_field<HWND>(self, 0x20), &rect2);
+
+    LONG width = lift_sub32(rect2.right, rect2.left);
+    LONG height = lift_add32(lift_sub32(rect2.bottom, rect2.top), 0x22);
+    reinterpret_cast<LiftThiscallSixFn>(&ext_006A5E4E)(self, 0, rect2.left, rect2.top, width, height, 0);
+
+    RECT btnRect{};
+    btnRect.left = rect1.left;
+    btnRect.right = lift_add32(rect1.left, 0x3c);
+    btnRect.top = lift_add32(rect1.bottom, 7);
+    btnRect.bottom = lift_add32(btnRect.top, 0x14);
+
+    void* ctrlSave = reinterpret_cast<char*>(self) + 0xB8;
+    auto createSave = lift_vtable_slot<LiftThiscallCreateFn>(ctrlSave, 0x13C);
+    createSave(ctrlSave, &mem_009383F8, 0x50010000, &btnRect, self, 0x49E);
+    setChildFontFromSelf(self, lift_field<HWND>(self, 0xD8));
+
+    mem_0092564C(&btnRect, 0x43, 0);
+    void* ctrlReset = reinterpret_cast<char*>(self) + 0x10C;
+    auto createReset = lift_vtable_slot<LiftThiscallCreateFn>(ctrlReset, 0x13C);
+    createReset(ctrlReset, &mem_00928A78, 0x50010000, &btnRect, self, 0x49F);
+    setChildFontFromSelf(self, lift_field<HWND>(self, 0x12C));
+
+    mem_0092564C(&btnRect, 0x43, 0);
+    void* ctrlClose = reinterpret_cast<char*>(self) + 0x160;
+    auto createClose = lift_vtable_slot<LiftThiscallCreateFn>(ctrlClose, 0x13C);
+    createClose(ctrlClose, &mem_00928A80, 0x50010000, &btnRect, self, 0x4A0);
+    setChildFontFromSelf(self, lift_field<HWND>(self, 0x180));
+
+    void* objAC = lift_field<void*>(self, 0xAC);
+    auto initAC = lift_vtable_slot<LiftThiscallVoidFn>(objAC, 0x16C);
+    initAC(objAC);
+}
+} // namespace lift_004607A0
