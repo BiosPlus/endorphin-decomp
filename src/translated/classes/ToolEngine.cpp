@@ -1009,3 +1009,19 @@ extern void __thiscall fn_00481160(void* self, uint32_t arg0, uint32_t arg1, uin
     }
 }
 } // namespace lift_00481160
+
+// [0x00480680]
+namespace lift_00480680 {
+// @name ToolEngine::vfunc_46
+// @class ToolEngine
+// @summary Delegates constraint mode 2 and rotation of elements around a pivot and axis to delegate_0x3B4.
+// @field ToolEngine +0x3B4 void* delegate_0x3B4
+
+
+extern void __thiscall ext_004A8C60(void* self, void* pivot, void* axis, float angle);
+
+void __thiscall fn_00480680(void* self, void* pivot, void* axis, float angle) {
+    void* delegate = lift_field<void*>(self, 0x3B4);
+    ext_004A8C60(delegate, pivot, axis, angle);
+}
+} // namespace lift_00480680
