@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/Commands/ChangePropertyCommand.cpp
 #include "lift_compat.h"
+#include <sstream>
+#include <string>
 
-// [0x006A0460]
+#include <string>
 namespace lift_006A0460 {
 // @name Commands::ChangePropertyCommand::vfunc_1
 // @class Commands::ChangePropertyCommand
@@ -38,3 +40,47 @@ void __thiscall fn_006A04E0(void* self) {
     fn(obj, base + 0x10, base + 0x18);
 }
 } // namespace lift_006A04E0
+
+// [0x006A0560] Commands::ChangePropertyCommand::vfunc_3 (267 bytes)
+namespace lift_006A0560 {
+extern uint32_t ext_0041CEB0(void* self, uint32_t arg1);
+extern int ext_00435D00(int value);
+
+extern int mem_00924E4C;
+extern int mem_00924E94;
+extern int mem_00924FF4;
+extern int mem_00924E54;
+extern int mem_00924E58;
+
+// @name Commands::ChangePropertyCommand::vfunc_3
+// @class Commands::ChangePropertyCommand
+// @summary Formats a description string for ChangePropertyCommand using its subobjects at +0x18 and +0x20.
+// @field Commands::ChangePropertyCommand +0x18 uint8_t field_0x18
+// @field Commands::ChangePropertyCommand +0x20 uint32_t field_0x20
+void* fn_006A0560(void* self, void* out) {
+    (void)&mem_00924E4C;
+    (void)&mem_00924E94;
+    (void)&mem_00924FF4;
+    (void)&mem_00924E54;
+    (void)&mem_00924E58;
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    std::string temp1;
+    std::string temp2;
+    uint32_t arg1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&temp1));
+    uint32_t arg2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&temp2));
+
+    ext_0041CEB0(base + 0x20, arg1);
+    ext_0041CEB0(base + 0x18, arg2);
+
+    std::ostringstream ss;
+    int s1 = ext_00435D00(0x0098FCC8);
+    int s2 = ext_00435D00(0x009441A4);
+    ss << s1 << temp2 << s2 << temp1;
+
+    auto* dst = static_cast<std::string*>(out);
+    *dst = ss.str();
+    return out;
+}
+} // namespace lift_006A0560
