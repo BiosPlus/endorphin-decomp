@@ -7898,3 +7898,36 @@ void fn_00493940(void* self, const void* str) {
     ext_00493770(self);
 }
 } // namespace lift_00493940
+
+// [0x004938E0]
+namespace lift_004938E0 {
+extern void __thiscall ext_00493370(void* self);
+extern void __thiscall ext_00492610(void* self);
+extern void __thiscall ext_004936C0(void* self);
+
+// @name Unknown::setTargetObject
+// @class Unknown
+// @summary Sets the target object at +0x08 if non-null and its vtable+0x28 check returns false, then updates payload states and status display; otherwise resets state.
+// @field Unknown +0x00 uint32_t mode
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+uint8_t __thiscall fn_004938E0(uint8_t* self, void* target) {
+    if (target != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(target);
+        auto checkFn = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x28 / 4]);
+        if (checkFn(target) == 0) {
+            lift_field<uint32_t>(self, 0x00) = 2;
+            lift_field<void*>(self, 0x08) = target;
+            lift_field<uint32_t>(self, 0x0C) = 0;
+            lift_field<uint32_t>(self, 0x10) = 0;
+            ext_00493370(self);
+            ext_00492610(self);
+            return 1;
+        }
+    }
+
+    ext_004936C0(self);
+    return 0;
+}
+} // namespace lift_004938E0
