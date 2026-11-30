@@ -889,3 +889,62 @@ extern void* __thiscall fn_00534450(void* self, void* a1, void* a2, void* a3, vo
     return esi;
 }
 } // namespace lift_00534450
+
+// [0x00535400]
+namespace lift_00535400 {
+// @name OglRenderer::vfunc_13
+// @class OglRenderer
+// @summary Sets a named color entry in the renderer's color map and updates OpenGL clear color or dirty flag.
+// @field OglRenderer +0x38 void* field_0x38
+// @field OglRenderer +0x300 uint8_t field_0x300
+// @field OglRenderer +0x430 uint8_t field_0x430
+
+extern void* __thiscall ext_0052AD00(void* self, const void* key);
+extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void __thiscall ext_005305E0(void* self, void* arg);
+extern void __thiscall ext_00493D90(void* self);
+
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00A44154;
+extern float mem_009324A4;
+extern uint32_t mem_009253E4;
+
+void __thiscall fn_00535400(void* self, const void* key, const float* color) {
+    uint8_t* entry = static_cast<uint8_t*>(ext_0052AD00(static_cast<uint8_t*>(self) + 0x300, key));
+    *reinterpret_cast<float*>(entry + 0x8) = color[0];
+    *reinterpret_cast<float*>(entry + 0xC) = color[1];
+    *reinterpret_cast<float*>(entry + 0x10) = color[2];
+    entry[0x4] = 1;
+    *reinterpret_cast<float*>(entry + 0x14) = color[3];
+
+    using StrEqFn = uint8_t(__cdecl*)(const void*, const void*);
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+
+    using VFunc = void(__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+
+    if (str_eq(key, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A44154)))) {
+        reinterpret_cast<VFunc>(vtable[0x1DC / 4])(self);
+
+        float inv0 = (mem_009324A4 <= color[0]) ? 0.0f : 1.0f;
+        float inv1 = (mem_009324A4 <= color[1]) ? 0.0f : 1.0f;
+        float inv2 = (mem_009324A4 <= color[2]) ? 0.0f : 1.0f;
+
+        alignas(4) uint8_t local_color[16];
+        ext_0066A330(local_color, inv0, inv1, inv2, 1.0f);
+        ext_005305E0(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x38), local_color);
+
+        using GlClearColorFn = void(__stdcall*)(float, float, float, float);
+        auto gl_clear_color = reinterpret_cast<GlClearColorFn>(static_cast<uintptr_t>(mem_009253E4));
+        gl_clear_color(color[0], color[1], color[2], color[3]);
+
+        reinterpret_cast<VFunc>(vtable[0x1E0 / 4])(self);
+        ext_00493D90(local_color);
+    } else if (str_eq(key, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009343FC))) ||
+               str_eq(key, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009343D4)))) {
+        static_cast<uint8_t*>(self)[0x430] = 1;
+    }
+
+    reinterpret_cast<VFunc>(vtable[0x154 / 4])(self);
+}
+} // namespace lift_00535400
