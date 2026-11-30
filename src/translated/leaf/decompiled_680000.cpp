@@ -4777,3 +4777,54 @@ void* fn_00687F10(void* first, void* last, void* dest) {
     return reinterpret_cast<void*>(cur);
 }
 } // namespace lift_00687F10
+
+// [0x00688730] sub_00688730 (172 bytes)
+namespace lift_00688730 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exceptionObject, void* throwInfo);
+// IAT slot for MSVCP80 std::basic_string<char> copy constructor (const basic_string&)
+extern int mem_00924FE0;
+// IAT slot for MSVCP80 std::basic_string<char> destructor
+extern int mem_00924FF4;
+
+// @name copyElementRange_00688730
+// @class Unknown
+// @summary Copy-constructs `count` 44-byte records from src into dst (advancing 0x2C per record); each record copies four DWORDs and copy-constructs a std::string at +0x10; records with null dst are skipped. On exception, destroys the already-constructed records' strings and rethrows.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 std::string field_0x10
+void fn_00688730(void* dst, DWORD count, const void* src) {
+    using CopyStringFn = void(__thiscall*)(void* self, const void* other);
+    using DestroyStringFn = void(__thiscall*)(void* self);
+
+    const unsigned char* srcBytes = static_cast<const unsigned char*>(src);
+    const uintptr_t base = reinterpret_cast<uintptr_t>(dst);
+    uintptr_t cur = base;
+
+    try {
+        while (count != 0) {
+            if (cur != 0) {
+                unsigned char* e = reinterpret_cast<unsigned char*>(cur);
+                lift_field<DWORD>(e, 0x00) = lift_field<const DWORD>(srcBytes, 0x00);
+                lift_field<DWORD>(e, 0x04) = lift_field<const DWORD>(srcBytes, 0x04);
+                lift_field<DWORD>(e, 0x08) = lift_field<const DWORD>(srcBytes, 0x08);
+                lift_field<DWORD>(e, 0x0C) = lift_field<const DWORD>(srcBytes, 0x0C);
+                reinterpret_cast<CopyStringFn>(static_cast<uintptr_t>(mem_00924FE0))(
+                    e + 0x10, srcBytes + 0x10);
+            }
+            --count;
+            cur += 0x2C;
+        }
+    } catch (...) {
+        // Unwind: destroy strings of records fully constructed before the failing one.
+        for (uintptr_t p = base; p != cur; p += 0x2C) {
+            reinterpret_cast<DestroyStringFn>(static_cast<uintptr_t>(mem_00924FF4))(
+                reinterpret_cast<void*>(p + 0x10));
+        }
+        // Rethrow via MSVCR80!_CxxThrowException(0, 0).
+        ext_006A6DD2(nullptr, nullptr);
+    }
+}
+} // namespace lift_00688730
