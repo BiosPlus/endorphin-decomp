@@ -4626,3 +4626,22 @@ void fn_004CC9E0(void* self) {
     }
 }
 } // namespace lift_004CC9E0
+
+// [0x004CCC60] sub_004CCC60 (22 bytes)
+namespace lift_004CCC60 {
+// Known callee 0x004CC9E0: Unknown::dispatchFlaggedRange (If the flag at +0x14 is set, walk the object-pointer range [+0x04, +0x08); per element, run the mode-3 setup when +0x10 == 3, call forwardToChildSlot7 and the 0x00528BB0 dispatch, then clear the flag.)
+extern void __fastcall ext_004CC9E0(void* self);
+// Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
+extern void __fastcall ext_0050BE20(void* self);
+
+// @name Unknown::flushFlaggedRangeThenErase
+// @class Unknown
+// @summary If byte +0x14 is nonzero, runs ext_004CC9E0 on this; then tail-calls ext_0050BE20 on this.
+// @field Unknown +0x14 uint8_t field_0x14
+extern void __fastcall fn_004CCC60(void* self) {
+    if (lift_field<uint8_t>(self, 0x14) != 0) {
+        ext_004CC9E0(self);
+    }
+    ext_0050BE20(self);
+}
+} // namespace lift_004CCC60
