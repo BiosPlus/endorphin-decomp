@@ -11,6 +11,7 @@
 namespace lifted_layout {
 struct GWCFontPropertyValue_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x006B4480)
+    // +0x30  void*                    field_0x30  (evidence: 0x006B4760)
     // +0x34  uint8_t                  field_0x34  (evidence: 0x006B4480)
     // +0x40  void*                    field_0x40  (evidence: 0x006B4480)
 };
