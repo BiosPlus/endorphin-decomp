@@ -7968,3 +7968,76 @@ void fn_00666040(void* self) {
     ext_00665CA0(self);
 }
 } // namespace lift_00666040
+
+// [0x006679D0] sub_006679D0 (222 bytes)
+namespace lift_006679D0 {
+// Known callee 0x00666CC0: sub_00666CC0 (Auto-lifted identical-shape clone of 0x0049ABC0 (Unknown::getByteAt09OfPtr12C).)
+extern uint8_t ext_00666CC0(void* self);
+// Known callee 0x004442E0: TreeIterator::operator++ (Advance a tree iterator to its in-order successor (sentinel-aware, invalid-param checks on misuse).)
+extern void __thiscall ext_004442E0(void* self);
+// Known callee 0x00667030: advanceCursorSkipFlagged (Advances the cursor at self+0x04 past nodes whose byte at +0x39 is set, using the +0x04 and +0x08 links; calls the invalid-parameter handler when self+0x00 is null or the cursor node is flagged on entry.)
+extern void ext_00667030(void* self);
+// MSVCR80!_invalid_parameter_noinfo, loaded through IAT slot 0x00925134.
+extern void (*mem_00925134)(void);
+
+namespace {
+
+// Guest (32-bit VA) <-> host pointer helpers. Guest pointers are stored as uint32_t.
+inline void* to_host(uint32_t va) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(va));
+}
+inline uint32_t to_guest(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+// @name Unknown::hasMatchInNestedTrees_006679D0
+// @class Unknown
+// @summary Walks the outer tree (header self+0x0C, sentinel *(self+0x10)); for each outer node walks its inner tree (header node+0x2C, sentinel *(node+0x30)) and returns 1 on the first element with ext_00666CC0(element = inner_node+0x28) nonzero, else 0.
+// @field Unknown +0x10 uint32_t sentinelPtr
+uint8_t __thiscall fn_006679D0(void* self) {
+    // Outer iterator {header, node}, laid out as the asm keeps it on the stack.
+    uint32_t outer[2];
+    outer[0] = to_guest(self) + 0x0C;                               // esi = self+0x0C
+    uint32_t head = lift_field<uint32_t>(self, 0x10);               // ebx = [self+0x10] (sentinel)
+    outer[1] = lift_field<uint32_t>(to_host(head), 0);              // edi = [sentinel] (first node)
+
+    for (;;) {
+        // Re-read the sentinel each pass, as the asm does at 0x6679F5.
+        head = lift_field<uint32_t>(self, 0x10);
+        if (outer[1] == head) {
+            return 0;                                               // 0x667AA4: xor al,al
+        }
+        if (outer[0] == 0 || outer[0] != to_guest(self) + 0x0C) {
+            mem_00925134();                                         // invalid-param guard (never taken here)
+        }
+
+        // Inner iterator for the current outer node.
+        const uint32_t node = outer[1];
+        uint32_t inner[2];
+        inner[0] = node + 0x2C;                                     // esi = node+0x2C
+        inner[1] = lift_field<uint32_t>(to_host(lift_field<uint32_t>(to_host(node), 0x30)), 0);
+
+        for (;;) {
+            // Re-read the inner sentinel each pass, as the asm does at 0x667A39.
+            const uint32_t innerSentinel = lift_field<uint32_t>(to_host(node), 0x30);
+            if (inner[1] == innerSentinel) {
+                break;                                              // 0x667A80: advance outer
+            }
+            if (inner[0] == 0 || inner[0] != node + 0x2C) {
+                mem_00925134();                                     // invalid-param guard (never taken here)
+            }
+
+            // Element test: ext_00666CC0(inner_node + 0x28).
+            if (ext_00666CC0(to_host(inner[1] + 0x28))) {
+                return 1;                                           // 0x667A9A: mov al,1
+            }
+
+            ext_004442E0(inner);                                    // TreeIterator::operator++
+        }
+
+        ext_00667030(outer);                                        // advance outer cursor past flagged nodes
+    }
+}
+} // namespace lift_006679D0

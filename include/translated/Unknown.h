@@ -883,6 +883,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 selfPtr  (evidence: 0x00697730, 0x006977E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    selfRef  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD                    self_ptr  (evidence: 0x00712EB0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 sentinelPtr  (evidence: 0x006679D0) // CONFLICT: multiple definitions at +0x10
     // +0x10  std::string field_0x10 (copy-constructed/destroyed via MSVCP80 slots)  (evidence: 0x00687F10) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    source  (evidence: 0x00485E40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    sourceObject  (evidence: 0x00724610) // CONFLICT: multiple definitions at +0x10
