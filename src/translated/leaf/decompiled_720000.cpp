@@ -5091,3 +5091,34 @@ void __thiscall fn_00728200(void* self, int64_t val1, int64_t val2) {
     ext_007281B0(self, val2);
 }
 } // namespace lift_00728200
+
+// [0x00726A40]
+namespace lift_00726A40 {
+extern uint32_t __fastcall ext_00789BB0(void* self);
+extern uint32_t __fastcall ext_0078CBE0(void* self);
+extern const char* __thiscall ext_0078C490(void* self, int32_t index, uint8_t swap);
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::advanceAndReadIndexedString
+// @class Unknown
+// @summary Advances the cursor (+0x1C) of the current indexed object and returns the string at the previous index, or a default string if unavailable.
+// @field Unknown +0x16 uint8_t swap
+// @field Unknown +0x250 void* source
+const char* __thiscall sub_00726A40(void* self)
+{
+    uint8_t* base = (uint8_t*)self;
+    void* esi = (void*)(uintptr_t)ext_00789BB0(*(void**)(base + 0x250));
+    if (!esi) return mem_00B5D2C0;
+    if (!ext_0078CBE0(esi)) return mem_00B5D2C0;
+
+    uint8_t* obj = (uint8_t*)(uintptr_t)ext_0078CBE0(esi);
+    *(int32_t*)(obj + 0x1C) = *(int32_t*)(obj + 0x1C) + 1;
+
+    obj = (uint8_t*)(uintptr_t)ext_0078CBE0(esi);
+    int32_t idx = *(int32_t*)(obj + 0x1C) - 1;
+    uint8_t swap = *(base + 0x16);
+
+    void* target = (void*)(uintptr_t)ext_0078CBE0(esi);
+    return ext_0078C490(target, idx, swap);
+}
+} // namespace lift_00726A40

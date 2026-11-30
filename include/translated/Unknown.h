@@ -1257,7 +1257,7 @@ struct Unknown_Fields {
     // +0x16  uint8_t                  field_0x16  (evidence: 0x006D8EE0, 0x006D9070, 0x00723A40, 0x00724190, 0x00726E20, 0x00727C80, 0x00727E30, 0x00727FE0, 0x00728880, 0x0074B080) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  flag  (evidence: 0x007269C0, 0x00726AE0, 0x00726BE0) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  flag16  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x16
-    // +0x16  uint8_t                  swap  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x16
+    // +0x16  uint8_t                  swap  (evidence: 0x00726A40, 0x00726B80) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  swapEndian  (evidence: 0x00725840) // CONFLICT: multiple definitions at +0x16
     // +0x17  uint8_t                  field_0x17  (evidence: 0x006D8EE0, 0x00723950, 0x00723A40, 0x0074B080)
     // +0x18  DWORD field_0x18         (zeroed)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x18
@@ -4380,7 +4380,7 @@ struct Unknown_Fields {
     // +0x250 uint32_t                 itemsBegin  (evidence: 0x004F0D90) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookup  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookupSource  (evidence: 0x00726900, 0x00726980) // CONFLICT: multiple definitions at +0x250
-    // +0x250 void*                    source  (evidence: 0x007269C0, 0x00726AE0, 0x00726BE0) // CONFLICT: multiple definitions at +0x250
+    // +0x250 void*                    source  (evidence: 0x007269C0, 0x00726A40, 0x00726AE0, 0x00726BE0) // CONFLICT: multiple definitions at +0x250
     // +0x254 uint32_t                 field_0x254  (evidence: 0x004A7690, 0x004B01F0, 0x00544F30, 0x00792880, 0x00792900) // CONFLICT: multiple definitions at +0x254
     // +0x254 uint8_t                  field_0x254  (evidence: 0x00722E20, 0x00723A40, 0x00724F00) // CONFLICT: multiple definitions at +0x254
     // +0x254 void*                    field_0x254  (evidence: 0x004821F0, 0x004A5E20, 0x004A8030, 0x004A81A0) // CONFLICT: multiple definitions at +0x254
