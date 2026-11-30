@@ -3973,3 +3973,51 @@ void __cdecl sub_006C4440(void* out, const void* angles) {
     lift_field<double>(out, 0x50) = cosY * cosX;
 }
 } // namespace lift_006C4440
+
+// [0x006CC4F0]
+namespace lift_006CC4F0 {
+// @name sub_006CC4F0
+// @summary Updates an element's parameter at index (with optional pair computation) and notifies listeners.
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+
+
+int32_t __thiscall ext_006CA6A0(void* self);
+void* __thiscall ext_006CA060(void* self, int32_t index);
+uint32_t __thiscall ext_006C9C30(void* self);
+uint32_t __thiscall ext_006C9CD0(void* self);
+void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+void* __cdecl ext_00722D60(double* out, double* in, void* src, int32_t index);
+void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+
+extern void __thiscall fn_006CC4F0(void* self, int32_t index, float value) {
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+
+    int32_t count = ext_006CA6A0(self);
+    if (index < count - 1) {
+        void* elem = ext_006CA060(self, index);
+        if (ext_006C9C30(elem) == 8) {
+            uint32_t flags = ext_006C9CD0(elem);
+            if (flags == 0x100 || flags == 0x900) {
+                ext_006C9DF0(elem, 0, value);
+            } else if (flags == 0x400 || flags == 0xc00) {
+                double out_val = 0.0;
+                double in_val = static_cast<double>(value);
+                ext_00722D60(&out_val, &in_val, self, index);
+                ext_006C9DF0(elem, 0, static_cast<float>(out_val));
+            }
+        }
+    } else if (index == ext_006CA6A0(self) - 1) {
+        void* elem = ext_006CA060(self, index);
+        if (ext_006C9C30(elem) == 8) {
+            uint32_t flags = ext_006C9CD0(elem);
+            if (flags == 0x100 || flags == 0x900) {
+                ext_006C9DF0(elem, 0, value);
+            }
+        }
+    }
+
+    ext_006D03E0(self, 0x10, index);
+}
+} // namespace lift_006CC4F0
