@@ -5325,3 +5325,94 @@ void fn_0040D800(void* self) {
     (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(tmp);
 }
 } // namespace lift_0040D800
+
+// [0x004013C0] sub_004013C0 (346 bytes)
+namespace lift_004013C0 {
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void ext_006A5E00();
+// Known callee 0x006A5E54: thunk_MFC80_ord_5613 (IAT jump thunk forwarding to MFC80!ord_5613.)
+extern void ext_006A5E54();
+// Known callee 0x006A5E4E: thunk_MFC80_ord_6065 (IAT jump thunk forwarding to MFC80!ord_6065.)
+extern void ext_006A5E4E();
+// Known callee 0x006A5C68: thunk_MFC80_ord_2368 (IAT jump thunk forwarding to MFC80!ord_2368.)
+extern void ext_006A5C68();
+
+// IAT slots: USER32!SendMessageA (mem_00925694) and USER32!GetWindowRect (mem_00925690).
+extern intptr_t(__stdcall* mem_00925694)(void* hWnd, UINT msg, uintptr_t wParam, intptr_t lParam);
+extern BOOL(__stdcall* mem_00925690)(void* hWnd, RECT* lpRect);
+// Data addresses pushed as immediates (child caption strings).
+extern char mem_00928A80;
+extern char mem_00928A78;
+
+// Call-convention shapes used by the original code (callee pops args; ecx = this).
+using LiftStdcallPtrFn = void*(__stdcall*)(void*);
+using LiftThiscallRectFn = void(__thiscall*)(void*, RECT*);
+using LiftThiscallSixFn = void(__thiscall*)(void*, int, LONG, LONG, LONG, LONG, int);
+using LiftThiscallCreateFn = void(__thiscall*)(void*, const char*, DWORD, const RECT*, void*, UINT);
+
+static inline LONG lift_sub32(LONG a, LONG b) {
+    return static_cast<LONG>(static_cast<uint32_t>(a) - static_cast<uint32_t>(b));
+}
+
+static inline LONG lift_add32(LONG a, LONG b) {
+    return static_cast<LONG>(static_cast<uint32_t>(a) + static_cast<uint32_t>(b));
+}
+
+// @name Unknown::layoutAndSetChildFonts
+// @class Unknown
+// @summary Queries self's window for its font, repositions two child windows from GetWindowRect/ScreenToClient geometry, creates two child controls through the vtable slot +0x13C of the embedded objects at +0x110 and +0xBC, then sends WM_SETFONT to the controls at +0x130 and +0xDC.
+// @field Unknown +0x20 HWND field_0x20
+// @field Unknown +0x110 void* field_0x110
+// @field Unknown +0xBC void* field_0xBC
+// @field Unknown +0x130 HWND field_0x130
+// @field Unknown +0xDC HWND field_0xDC
+void fn_004013C0(void* self) {
+    // SendMessageA(hwnd(+0x20), 0x474, 0, 0) -> MFC80 wrapper; take its +0x20 HWND.
+    intptr_t sendResult = mem_00925694(lift_field<HWND>(self, 0x20), 0x474, 0, 0);
+    void* wnd1 = reinterpret_cast<LiftStdcallPtrFn>(&ext_006A5E00)(reinterpret_cast<void*>(sendResult));
+    RECT rect1{};
+    mem_00925690(lift_field<HWND>(wnd1, 0x20), &rect1);
+
+    reinterpret_cast<LiftThiscallRectFn>(&ext_006A5E54)(self, &rect1);
+
+    RECT rect2{};
+    mem_00925690(lift_field<HWND>(self, 0x20), &rect2);
+
+    LONG arg4 = lift_sub32(rect2.right, rect1.top);
+    LONG arg5 = lift_add32(lift_sub32(rect2.bottom, rect2.top), 0x22);
+    reinterpret_cast<LiftThiscallSixFn>(&ext_006A5E4E)(self, 0, rect1.top, rect2.top, arg4, arg5, 0);
+
+    // First child: left = right-60, top = left+7, right = rect1.right.
+    // The original never stores the bottom slot before the call; it is left at 0 here.
+    RECT rectA{};
+    rectA.left = lift_sub32(rect1.right, 60);
+    rectA.top = lift_add32(rect1.left, 7);
+    rectA.right = rect1.right;
+    void* vptrA = lift_field<void*>(self, 0x110);
+    void* createA = *reinterpret_cast<void**>(static_cast<unsigned char*>(vptrA) + 0x13c);
+    reinterpret_cast<LiftThiscallCreateFn>(createA)(static_cast<unsigned char*>(self) + 0x110,
+                                                    &mem_00928A80, 0x50010000, &rectA, self, 0x4b1);
+
+    // WM_GETFONT on self's HWND; wrap result with MFC80 ord_2368 and take its +4 handle (or 0).
+    intptr_t fontResult = mem_00925694(lift_field<HWND>(self, 0x20), 0x31, 0, 0);
+    void* fontWrap = reinterpret_cast<LiftStdcallPtrFn>(&ext_006A5C68)(reinterpret_cast<void*>(fontResult));
+    void* fontHandle = fontWrap ? lift_field<void*>(fontWrap, 0x4) : nullptr;
+    mem_00925694(lift_field<HWND>(self, 0x130), 0x30, reinterpret_cast<uintptr_t>(fontHandle), 1);
+
+    // Second child: left = bottom+27, top = bottom+7, right = left+60.
+    // Bottom slot is not written by the original before the call; left at 0 here.
+    RECT rectB{};
+    rectB.left = lift_add32(rect1.bottom, 27);
+    rectB.top = lift_add32(rect1.bottom, 7);
+    rectB.right = lift_add32(rect1.left, 60);
+    void* vptrB = lift_field<void*>(self, 0xBC);
+    void* createB = *reinterpret_cast<void**>(static_cast<unsigned char*>(vptrB) + 0x13c);
+    reinterpret_cast<LiftThiscallCreateFn>(createB)(static_cast<unsigned char*>(self) + 0xBC,
+                                                    &mem_00928A78, 0x50010000, &rectB, self, 0x493);
+
+    intptr_t fontResult2 = mem_00925694(lift_field<HWND>(self, 0x20), 0x31, 0, 0);
+    void* fontWrap2 = reinterpret_cast<LiftStdcallPtrFn>(&ext_006A5C68)(reinterpret_cast<void*>(fontResult2));
+    void* fontHandle2 = fontWrap2 ? lift_field<void*>(fontWrap2, 0x4) : nullptr;
+    mem_00925694(lift_field<HWND>(self, 0xDC), 0x30, reinterpret_cast<uintptr_t>(fontHandle2), 1);
+}
+} // namespace lift_004013C0
