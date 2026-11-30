@@ -5944,3 +5944,43 @@ void __thiscall fn_004A8C60(void* self, void* pivot, void* axis, float angle) {
     ext_004A8030(self);
 }
 } // namespace lift_004A8C60
+
+// [0x004A8BA0]
+namespace lift_004A8BA0 {
+struct Vec4 {
+    float x, y, z, w;
+};
+
+extern void __thiscall ext_00644F50(void* self, uint32_t mode);
+extern void __thiscall ext_006452E0(void* self, Vec4 offset);
+extern void __thiscall ext_004A8030(void* self);
+extern void (__cdecl* mem_00925134)();
+
+// @name Unknown::applyConstraintOffsetAndStep
+// @class Unknown
+// @summary Sets constraint mode and applies a 4-float offset to each element in vector at +0x214, then calls stepAndSync_004A8030.
+// @field Unknown +0x218 void** field_0x218
+// @field Unknown +0x21C void** field_0x21C
+extern void __thiscall fn_004A8BA0(void* self, const Vec4* offset) {
+    void** first = lift_field<void**>(self, 0x218);
+    if (!first) {
+        return;
+    }
+
+    void** last = lift_field<void**>(self, 0x21C);
+    if (first == last) {
+        return;
+    }
+
+    for (void** it = first; it != last; ++it) {
+        if (it >= last) {
+            mem_00925134();
+        }
+        void* elem = *it;
+        ext_00644F50(elem, 1);
+        ext_006452E0(elem, *offset);
+    }
+
+    ext_004A8030(self);
+}
+} // namespace lift_004A8BA0
