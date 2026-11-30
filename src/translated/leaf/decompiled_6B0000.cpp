@@ -4096,3 +4096,65 @@ void* __thiscall fn_006B42B0(void* self, const void* time64) {
     return self;
 }
 } // namespace lift_006B42B0
+
+// [0x006B7280] sub_006B7280 (169 bytes)
+namespace lift_006B7280 {
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+// Thiscall in the binary: ecx = self+0x70, one stack arg = address of the MFC-style stack object.
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+// Stdcall-style single argument (HWND); returns a CWnd*-like object in eax.
+extern void* ext_006A5E00(void* hwnd);
+extern void* ext_006B4440(void* self);
+extern void* ext_006AD940(void* self);
+// IAT slots (values are the imported function pointers).
+extern void* mem_009242FC;   // MFC80!ord_310 (lock/ctor on stack object)
+extern void* mem_00925650;   // USER32!GetParent
+extern void* mem_00925688;   // USER32!InvalidateRect
+extern int   mem_00B5D200;   // message id global
+extern void* mem_00925694;   // USER32!SendMessageA
+extern void* mem_009242F4;   // MFC80!ord_578 (unlock/dtor on stack object)
+
+// @name Unknown::refreshParentWindow_006B7280
+// @class Unknown
+// @summary Invalidates the parent window of the child stored at +0x20, then sends the configured message to the parent-related window, returning 0.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x54 void* childObj
+// @field Unknown +0x70 void* lockObj
+int fn_006B7280(void* self) {
+    using FnGetParent = HWND(__stdcall*)(HWND);
+    using FnInvalidateRect = BOOL(__stdcall*)(HWND, const RECT*, BOOL);
+    using FnSendMessageA = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+    using FnMfcStackOp = void(__thiscall*)(void*);
+
+    // MFC-style stack object: its first dword holds the incoming this pointer.
+    void* lockSlot = self;
+    (*reinterpret_cast<FnMfcStackOp*>(&mem_009242FC))(&lockSlot);
+
+    // Notify the lock helper with the object at +0x70 and the stack object.
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x70, &lockSlot);
+
+    // Invalidate the client area of the parent of the window at +0x20.
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    HWND parent = (*reinterpret_cast<FnGetParent*>(&mem_00925650))(hwnd);
+    void* parentWnd = ext_006A5E00(parent);
+    HWND invalidateTarget = lift_field<HWND>(parentWnd, 0x20);
+    (*reinterpret_cast<FnInvalidateRect*>(&mem_00925688))(invalidateTarget, nullptr, TRUE);
+
+    // Send the configured message to the window of the parent of +0x20.
+    HWND hwnd2 = lift_field<HWND>(self, 0x20);
+    HWND parent2 = (*reinterpret_cast<FnGetParent*>(&mem_00925650))(hwnd2);
+    void* targetWnd = ext_006A5E00(parent2);
+    void* childObj = lift_field<void*>(self, 0x54);
+    void* r1 = ext_006B4440(childObj);
+    void* r2 = ext_006AD940(r1);
+    UINT msg = static_cast<UINT>(mem_00B5D200);
+    HWND sendTarget = lift_field<HWND>(targetWnd, 0x20);
+    (*reinterpret_cast<FnSendMessageA*>(&mem_00925694))(
+        sendTarget, msg, reinterpret_cast<WPARAM>(r2), static_cast<LPARAM>(-1));
+
+    // Release the stack object.
+    (*reinterpret_cast<FnMfcStackOp*>(&mem_009242F4))(&lockSlot);
+    return 0;
+}
+} // namespace lift_006B7280
