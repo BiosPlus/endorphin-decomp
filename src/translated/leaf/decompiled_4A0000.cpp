@@ -6682,3 +6682,123 @@ void* __thiscall sub_004A1590(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004A1590
+
+// [0x004A9E00]
+namespace lift_004A9E00 {
+// @name sub_004A9E00
+// @class Unknown
+// @summary Resolves a display name string by index from global registry or fallback 28-byte string vectors.
+// @field Unknown +0x2f4 void* field_0x2f4
+// @field Unknown +0x2f8 void* field_0x2f8
+// @field Unknown +0x2fc void* field_0x2fc
+// @field Unknown +0x300 void* field_0x300
+// @field Unknown +0x308 int32_t field_0x308
+
+
+extern uint8_t mem_00B58DFC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+int32_t __cdecl ext_00594000(void);
+void* __thiscall ext_00593F20(void* self);
+uint32_t* __thiscall ext_0050E360(void* self, uint32_t index);
+void* __thiscall ext_0041CCC0(void* self, uint32_t index);
+
+static uint32_t vec28_size(void* vec) {
+    if (!vec) return 0;
+    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    if (!begin) return 0;
+    uint32_t end = lift_field<uint32_t>(vec, 0x08);
+    return static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 28);
+}
+
+extern void* __thiscall fn_004A9E00(void* self, void* out_str, int32_t index) {
+    using ctor_cstr_t = void* (__thiscall*)(void*, const char*);
+    using ctor_empty_t = void* (__thiscall*)(void*);
+    using ctor_copy_t = void* (__thiscall*)(void*, const void*);
+    using assign_t = void* (__thiscall*)(void*, const void*);
+    using dtor_t = void (__thiscall*)(void*);
+    using concat_t = void* (__cdecl*)(void*, const void*, const void*);
+    using vfunc_t = const void* (__thiscall*)(void*);
+
+    auto ctor_cstr = reinterpret_cast<ctor_cstr_t>(static_cast<uintptr_t>(mem_00924FE4));
+    auto ctor_empty = reinterpret_cast<ctor_empty_t>(static_cast<uintptr_t>(mem_00924FE8));
+    auto ctor_copy = reinterpret_cast<ctor_copy_t>(static_cast<uintptr_t>(mem_00924FE0));
+    auto assign_str = reinterpret_cast<assign_t>(static_cast<uintptr_t>(mem_00924FDC));
+    auto dtor_str = reinterpret_cast<dtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+    auto concat_str = reinterpret_cast<concat_t>(static_cast<uintptr_t>(mem_00924FD0));
+
+    int32_t idx = index;
+
+    if (mem_00B58DFC == 0 && ext_00594000() != 0) {
+        void* arr = ext_00593F20(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
+        uint32_t begin = lift_field<uint32_t>(arr, 0x04);
+        int32_t count = 0;
+        if (begin != 0) {
+            uint32_t end = lift_field<uint32_t>(arr, 0x08);
+            count = static_cast<int32_t>(end - begin) >> 2;
+        }
+
+        if (idx >= 0 && idx < count) {
+            void* arr2 = ext_00593F20(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
+            uint32_t* elem_ptr = ext_0050E360(arr2, static_cast<uint32_t>(idx));
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*elem_ptr + 0x08));
+
+            uint8_t tmp_str[28];
+            ctor_cstr(tmp_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0094160C)));
+            void* vtbl = lift_field<void*>(obj, 0x00);
+            auto get_name = lift_field<vfunc_t>(vtbl, 0x04);
+            const void* name_str = get_name(obj);
+            concat_str(out_str, tmp_str, name_str);
+            dtor_str(tmp_str);
+            return out_str;
+        }
+        idx -= count;
+    }
+
+    uint8_t tmp_str[28];
+    ctor_empty(tmp_str);
+
+    void* vec_2f8 = lift_field<void*>(self, 0x2f8);
+    if (vec_2f8 != nullptr && static_cast<uint32_t>(idx) < vec28_size(vec_2f8)) {
+        void* elem = ext_0041CCC0(vec_2f8, static_cast<uint32_t>(idx));
+        ctor_copy(out_str, elem);
+        dtor_str(tmp_str);
+        return out_str;
+    }
+
+    void* vec_2f4 = lift_field<void*>(self, 0x2f4);
+    if (vec_2f4 != nullptr && static_cast<uint32_t>(idx) < vec28_size(vec_2f4)) {
+        void* elem = ext_0041CCC0(vec_2f4, static_cast<uint32_t>(idx));
+        ctor_copy(out_str, elem);
+        dtor_str(tmp_str);
+        return out_str;
+    }
+
+    int32_t fallback_idx = lift_field<int32_t>(self, 0x308);
+    void* vec_300 = lift_field<void*>(self, 0x300);
+    if (fallback_idx >= 0 && vec_300 != nullptr && static_cast<uint32_t>(fallback_idx) < vec28_size(vec_300)) {
+        void* elem = ext_0041CCC0(vec_300, static_cast<uint32_t>(fallback_idx));
+        assign_str(tmp_str, elem);
+        ctor_copy(out_str, tmp_str);
+        dtor_str(tmp_str);
+        return out_str;
+    }
+
+    void* vec_2fc = lift_field<void*>(self, 0x2fc);
+    if (vec_2fc != nullptr && fallback_idx >= 0 && static_cast<uint32_t>(fallback_idx) < vec28_size(vec_2fc)) {
+        void* elem = ext_0041CCC0(vec_2fc, static_cast<uint32_t>(fallback_idx));
+        ctor_copy(out_str, elem);
+        dtor_str(tmp_str);
+        return out_str;
+    }
+
+    ctor_empty(out_str);
+    dtor_str(tmp_str);
+    return out_str;
+}
+} // namespace lift_004A9E00
