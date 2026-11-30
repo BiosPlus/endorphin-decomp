@@ -5318,3 +5318,50 @@ void __thiscall fn_0059B4B0(void* self, void* item) {
     }
 }
 } // namespace lift_0059B4B0
+
+// [0x00598D10] sub_00598D10 (241 bytes)
+namespace lift_00598D10 {
+extern void ext_00673C20(void* self);
+extern int mem_00925134;
+
+namespace {
+
+inline void* G(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+struct NodeIter {
+    uint32_t cur;
+    uint32_t nxt;
+};
+
+} // namespace
+
+// @name sub_00598D10
+// @summary Sums field_0x164 across all payloads in the nested node lists of the container at +0x238.
+// @field Unknown +0x23C uint32_t field_0x23C
+// @field Unknown +0x240 uint32_t field_0x240
+uint32_t __thiscall fn_00598D10(void* self) {
+    (void)&mem_00925134;
+
+    uint32_t total = 0;
+    uint32_t cur = lift_field<uint32_t>(self, 0x23C);
+    while (cur != lift_field<uint32_t>(self, 0x240)) {
+        uint32_t node = lift_field<uint32_t>(G(cur), 0x00);
+        uint32_t list_base = node + 0x598;
+        uint32_t head = lift_field<uint32_t>(G(node), 0x59C);
+        uint32_t nxt = lift_field<uint32_t>(G(head), 0x00);
+
+        NodeIter it{list_base, nxt};
+        while (it.nxt != lift_field<uint32_t>(G(list_base), 0x04)) {
+            uint32_t payload = lift_field<uint32_t>(G(it.nxt), 0x28);
+            total += lift_field<uint32_t>(G(payload), 0x164);
+            ext_00673C20(&it);
+        }
+
+        cur += 4;
+    }
+
+    return total;
+}
+} // namespace lift_00598D10
