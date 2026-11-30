@@ -2603,3 +2603,32 @@ extern void* __thiscall fn_006A7B00(void* self, uint32_t targetId, void* item) {
     return nullptr;
 }
 } // namespace lift_006A7B00
+
+// [0x006A89B0] sub_006A89B0 (65 bytes)
+namespace lift_006A89B0 {
+extern void* __thiscall ext_006A7B00(void* self, uint32_t targetId, void* item);
+extern void ext_006A60EE(void);
+
+// @name findItemByIdInArray
+// @summary Iterates the item-pointer array at this+0x78 (count at this+0x7C) and calls findItemById on each element, returning the first non-null match or nullptr. Out-of-range index calls the MFC80 failure thunk.
+// @field Unknown +0x78 void** field_0x78
+// @field Unknown +0x7C int32_t field_0x7C
+void* fn_006A89B0(void* self, uint32_t targetId) {
+    int32_t count = lift_field<int32_t>(self, 0x7C);
+    if (count <= 0) {
+        return nullptr;
+    }
+    for (int32_t i = 0; i < count; ++i) {
+        if (i < 0 || i >= lift_field<int32_t>(self, 0x7C)) {
+            ext_006A60EE();
+            return nullptr;
+        }
+        void** items = lift_field<void**>(self, 0x78);
+        void* result = ext_006A7B00(self, targetId, items[i]);
+        if (result != nullptr) {
+            return result;
+        }
+    }
+    return nullptr;
+}
+} // namespace lift_006A89B0
