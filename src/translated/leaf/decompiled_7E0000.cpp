@@ -700,3 +700,53 @@ void sub_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg
     }
 }
 } // namespace lift_007E6300
+
+// [0x007EA060]
+namespace lift_007EA060 {
+extern void ext_007E4770(void* self);
+extern uint32_t mem_0099ECB8;
+
+// @name NM::Vector3::orthonormalizePair
+// @summary Computes an orthonormal pair of vectors orthogonal to v0 using fallback axes v1 and v2.
+void fn_007EA060(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5) {
+    float* out_a = static_cast<float*>(arg1);
+    float* out_b = static_cast<float*>(arg2);
+    const float* v0 = static_cast<const float*>(arg3);
+    const float* v1 = static_cast<const float*>(arg4);
+    const float* v2 = static_cast<const float*>(arg5);
+
+    float threshold = *reinterpret_cast<const float*>(&mem_0099ECB8);
+
+    auto cross = [](float* dst, const float* a, const float* b) -> float {
+        float x = a[1] * b[2] - a[2] * b[1];
+        float y = a[2] * b[0] - a[0] * b[2];
+        float z = a[0] * b[1] - a[1] * b[0];
+        dst[0] = x;
+        dst[1] = y;
+        dst[2] = z;
+        return x * x + y * y + z * z;
+    };
+
+    float len_sq = cross(out_b, v0, v1);
+    if (len_sq < threshold) {
+        len_sq = cross(out_b, v0, v2);
+        if (len_sq < threshold) {
+            int min_idx = 0;
+            if (v0[0] > v0[1]) {
+                min_idx = 1;
+            }
+            if (v0[min_idx] > v0[2]) {
+                min_idx = 2;
+            }
+            int next_idx = (1 << min_idx) & 3;
+            int prev_idx = (1 << next_idx) & 3;
+            out_b[min_idx] = 0.0f;
+            out_b[next_idx] = v0[prev_idx];
+            out_b[prev_idx] = -v0[next_idx];
+        }
+    }
+
+    ext_007E4770(out_b);
+    cross(out_a, out_b, v0);
+}
+} // namespace lift_007EA060
