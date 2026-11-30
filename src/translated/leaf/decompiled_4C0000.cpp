@@ -4534,3 +4534,95 @@ void fn_004C5120(void* self, const float* vec) {
     ext_004C0340();
 }
 } // namespace lift_004C5120
+
+// [0x004CC9E0] sub_004CC9E0 (185 bytes)
+namespace lift_004CC9E0 {
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
+// Callee pops 8 bytes; self in ecx, arg0 = 0x20, arg1 = 0.
+extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
+// Known callee 0x005E12F0: Unknown::forwardToChildSlot7
+extern void ext_005E12F0(void* self);
+// Callee 0x006622D0 (24B): self in ecx, one stack argument.
+extern void ext_006622D0(void* self, void* arg0);
+// Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
+extern int32_t ext_00594000(void);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+static void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+static inline DWORD load_dword(DWORD addr) {
+    return *reinterpret_cast<const DWORD*>(static_cast<uintptr_t>(addr));
+}
+
+static inline void* as_ptr(DWORD addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::dispatchFlaggedRange
+// @class Unknown
+// @summary If the flag at +0x14 is set, walk the object-pointer range [+0x04, +0x08); per element, run the mode-3 setup when +0x10 == 3, call forwardToChildSlot7 and the 0x00528BB0 dispatch, then clear the flag.
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 BYTE field_0x14
+void fn_004CC9E0(void* self) {
+    if (lift_field<BYTE>(self, 0x14) == 0) {
+        return;
+    }
+
+    DWORD esi = lift_field<DWORD>(self, 0x04);
+    if (esi > lift_field<DWORD>(self, 0x08)) {
+        invalid_parameter_noinfo();
+    }
+
+    for (;;) {
+        DWORD ebx = lift_field<DWORD>(self, 0x08);
+        if (lift_field<DWORD>(self, 0x04) > ebx) {
+            invalid_parameter_noinfo();
+        }
+        if (self == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (esi == ebx) {
+            return;
+        }
+
+        if (lift_field<DWORD>(self, 0x10) == 3) {
+            if (self == nullptr) {
+                invalid_parameter_noinfo();
+            }
+            if (esi >= lift_field<DWORD>(self, 0x08)) {
+                invalid_parameter_noinfo();
+            }
+            DWORD obj = load_dword(esi);
+            DWORD ebp_arg = (obj != 0) ? obj + 0x154 : 0;
+            DWORD base = static_cast<DWORD>(ext_00594000());
+            ext_006622D0(as_ptr(base + 0x168), as_ptr(ebp_arg));
+        }
+
+        if (self == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (esi >= lift_field<DWORD>(self, 0x08)) {
+            invalid_parameter_noinfo();
+        }
+        ext_005E12F0(as_ptr(load_dword(esi)));
+
+        if (esi >= lift_field<DWORD>(self, 0x08)) {
+            invalid_parameter_noinfo();
+        }
+        DWORD obj = load_dword(esi);
+        DWORD ecx = load_dword(obj + 0x22c) + 0x0c;
+        ext_00528BB0(as_ptr(ecx), 0x20, 0);
+        lift_field<BYTE>(self, 0x14) = 0;
+
+        if (esi >= lift_field<DWORD>(self, 0x08)) {
+            invalid_parameter_noinfo();
+        }
+        esi += 4;
+    }
+}
+} // namespace lift_004CC9E0
