@@ -8209,3 +8209,115 @@ void __thiscall fn_004749D0(void* self, int32_t frameCount) {
     }
 }
 } // namespace lift_004749D0
+
+// [0x0047C190]
+namespace lift_0047C190 {
+// @name Unknown::makeUniqueName_0047C190
+// @class Unknown
+// @summary Appends an incrementing numeric suffix to a base name until it is unique among existing entries.
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 void* field_0x48
+
+
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void __thiscall ext_00673C20(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_009251E0;
+extern uintptr_t mem_00924ECC;
+extern uintptr_t mem_00924FDC;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00924FC4;
+
+namespace {
+
+struct StringVec {
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* capacity;
+};
+
+struct MapIter {
+    void* container;
+    uint8_t* node;
+};
+
+using FnStrCopyCtor = void (__thiscall*)(void* self, const void* src);
+using FnStrDtor = void (__thiscall*)(void* self);
+using FnStrAssign = void* (__thiscall*)(void* self, const void* src);
+using FnStrAddCstr = void* (__cdecl*)(void* out, const void* lhs, const char* rhs);
+using FnStrEq = bool (__cdecl*)(const void* lhs, const void* rhs);
+using FnSnprintf = int (__cdecl*)(char* buf, size_t count, const char* fmt, ...);
+using FnInvalidParam = void (__cdecl*)();
+
+} // namespace
+
+void __thiscall fn_0047C190(void* self, void* nameOut) {
+    uint8_t baseName[28];
+    reinterpret_cast<FnStrCopyCtor>(mem_00924FE0)(baseName, nameOut);
+
+    StringVec existing = { nullptr, nullptr, nullptr };
+
+    uint8_t* container = static_cast<uint8_t*>(self) + 0x44;
+    uint8_t* head = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x48);
+    MapIter iter = { container, *reinterpret_cast<uint8_t**>(head) };
+
+    for (;;) {
+        uint8_t* endNode = *reinterpret_cast<uint8_t**>(container + 4);
+        if (iter.container == nullptr || iter.container != container) {
+            reinterpret_cast<FnInvalidParam>(mem_00925134)();
+        }
+        if (iter.node == endNode) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            reinterpret_cast<FnInvalidParam>(mem_00925134)();
+        }
+        if (iter.node == *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(iter.container) + 4)) {
+            reinterpret_cast<FnInvalidParam>(mem_00925134)();
+        }
+        ext_0040ECB0(&existing, iter.node + 0xc);
+        ext_00673C20(&iter);
+    }
+
+    int suffix = 1;
+    for (;;) {
+        char buf[32];
+        reinterpret_cast<FnSnprintf>(mem_009251E0)(buf, 0x1e, reinterpret_cast<const char*>(0x0092e3b4), suffix);
+
+        uint8_t tempStr[28];
+        void* concatRes = reinterpret_cast<FnStrAddCstr>(mem_00924ECC)(tempStr, baseName, buf);
+        reinterpret_cast<FnStrAssign>(mem_00924FDC)(nameOut, concatRes);
+        reinterpret_cast<FnStrDtor>(mem_00924FF4)(tempStr);
+
+        ++suffix;
+
+        if (existing.begin > existing.end) {
+            reinterpret_cast<FnInvalidParam>(mem_00925134)();
+        }
+
+        uint8_t* cur = existing.begin;
+        while (cur != existing.end) {
+            if (reinterpret_cast<FnStrEq>(mem_00924FC4)(cur, nameOut)) {
+                break;
+            }
+            cur += 0x1c;
+        }
+
+        if (cur == existing.end) {
+            break;
+        }
+    }
+
+    if (existing.begin != nullptr) {
+        for (uint8_t* cur = existing.begin; cur != existing.end; cur += 0x1c) {
+            reinterpret_cast<FnStrDtor>(mem_00924FF4)(cur);
+        }
+        ext_006A5C5C(existing.begin);
+    }
+
+    reinterpret_cast<FnStrDtor>(mem_00924FF4)(baseName);
+}
+} // namespace lift_0047C190
