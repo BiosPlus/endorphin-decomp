@@ -7681,3 +7681,52 @@ void __stdcall sub_00663910(void *self, unsigned char *cont1, unsigned char *fir
     }
 }
 } // namespace lift_00663910
+
+// [0x00663F90]
+namespace lift_00663F90 {
+// Known callee 0x00663910: StringBuilder::appendRange (Reserves space and appends each char of [first,last) to a std::string with debug-iterator checks.)
+// Original: ecx = std::string temp, five stack dwords pushed (callee pops 0x14 per the stack walk).
+extern void ext_00663910(void* self, void* cont1, void* first, void* cont2, void* last);
+
+// MSVCP80 IAT slots (thiscall imports), called through *reinterpret_cast<FP*>(&mem_X).
+extern int mem_00925084;  // std::allocator<char> ctor
+extern int mem_0092503C;  // std::_String_val ctor
+extern int mem_00925038;  // std::string::replace(iter, iter, const string&)
+extern int mem_0092504C;  // std::string::_Tidy(bool, size_t)
+extern int mem_00924FF4;  // std::string dtor
+
+using AllocCtorFn  = void (__thiscall*)(void* self);
+using ValCtorFn    = void (__thiscall*)(void* self);
+using TidyFn       = void (__thiscall*)(void* self, bool built, uint32_t newsize);
+using DtorFn       = void (__thiscall*)(void* self);
+using ReplaceFn    = void* (__thiscall*)(void* self, void* first_cont, void* first_ptr,
+                                         void* last_cont, void* last_ptr, const void* right);
+
+// @name StringBuilder-based string replace (sub_00663F90)
+// @class <Unknown> (member; this is returned in eax)
+// @summary Builds a temporary std::string from a char range via ext_00663910, replaces the target string (this) with it, destroys the temporary, and returns this. Callee-cleans 9 stack dwords (ret 0x24).
+// @field <Unknown> +0x00 void* field_0x00
+void* __thiscall fn_00663F90(void* self, void* a1, void* a2, void* a3, void* a4,
+                             void* a5, void* a6, void* a7, void* a8, void* a9) {
+    (void)a8;
+    (void)a9;
+
+    // Temporary std::string, MSVC 8 layout (0x1C bytes), treated as opaque storage.
+    alignas(8) unsigned char str[0x1C];
+
+    reinterpret_cast<AllocCtorFn>(*reinterpret_cast<uintptr_t*>(&mem_00925084))(str);
+    reinterpret_cast<ValCtorFn>(*reinterpret_cast<uintptr_t*>(&mem_0092503C))(str);
+    reinterpret_cast<TidyFn>(*reinterpret_cast<uintptr_t*>(&mem_0092504C))(str, false, 0);
+
+    // appendRange over [a4..a7] (cont1, first, cont2, last), appending into the temp.
+    ext_00663910(str, a4, a5, a6, a7);
+
+    // Replace self's string contents with the temp, using the iterator words from a1..a3.
+    reinterpret_cast<ReplaceFn>(*reinterpret_cast<uintptr_t*>(&mem_00925038))(
+        self, a3, a2, a1, a1, str);
+
+    reinterpret_cast<DtorFn>(*reinterpret_cast<uintptr_t*>(&mem_00924FF4))(str);
+
+    return self;
+}
+} // namespace lift_00663F90
