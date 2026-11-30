@@ -7489,3 +7489,113 @@ void __stdcall fn_006790C0(void* self, const void* a, const void* b) {
     reinterpret_cast<MsvcStringDtor>(mem_00924FF4)(frame + 0x24);
 }
 } // namespace lift_006790C0
+
+// [0x00672F20]
+namespace lift_00672F20 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked
+void __thiscall ext_0050BE20(void* self);
+// Known callee 0x0050ED40: Unknown::reserveDwordVector_0050ED40
+void __thiscall ext_0050ED40(void* self, uint32_t count);
+// Known callee 0x00501970: Unknown::insertUniqueKeyOrThrow_00501970
+void* __thiscall ext_00501970(void* self, void* out, uint32_t unused_arg2);
+// Known callee 0x00536230: deleteRangeChecked
+void __thiscall ext_00536230(uint8_t* self, const void* owner1, uint32_t* first, const void* owner2, uint32_t* last);
+// Known callee 0x00672D60 (same-file helper, range insert/copy)
+void __thiscall fn_00672D60(void* self, uint32_t* first, uint32_t* last, uint32_t count, void* arg4);
+
+// MSVCR80 import slots (IAT): _invalid_parameter_noinfo and memmove_s
+extern void (*mem_00925134)();
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
+
+static inline uintptr_t addrOf(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+// Element count between two 4-byte-slot pointers (byte difference >> 2, signed like sar).
+static inline int32_t slotCount(const void* from, const void* to) {
+    return static_cast<int32_t>((reinterpret_cast<intptr_t>(to) - reinterpret_cast<intptr_t>(from)) >> 2);
+}
+
+// @name moveDwordVectorInto
+// @summary Clears dst, reserves src's element count, inserts each src slot into dst (zeroing the src slot), then truncates src's end to its begin.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+
+void __stdcall fn_00672F20(void* src, void* dst) {
+    ext_0050BE20(dst);
+
+    // count = (src.end - src.begin) / 4, or 0 when src.begin is null
+    uint32_t count = 0;
+    if (lift_field<uint32_t*>(src, 0x4) != nullptr) {
+        count = static_cast<uint32_t>(slotCount(lift_field<uint32_t*>(src, 0x4), lift_field<uint32_t*>(src, 0x8)));
+    }
+    ext_0050ED40(dst, count);
+
+    // Phase 1: move each src slot into dst via unique-key insert, zeroing the slot.
+    if (addrOf(lift_field<uint32_t*>(src, 0x4)) > addrOf(lift_field<uint32_t*>(src, 0x8))) {
+        mem_00925134();
+    }
+    uint32_t* it = lift_field<uint32_t*>(src, 0x4);
+    for (;;) {
+        uint32_t* end = lift_field<uint32_t*>(src, 0x8);
+        if (addrOf(lift_field<uint32_t*>(src, 0x4)) > addrOf(end)) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (addrOf(it) >= addrOf(lift_field<uint32_t*>(src, 0x8))) {
+            mem_00925134();
+        }
+        ext_00501970(dst, reinterpret_cast<void*>(static_cast<uintptr_t>(*it)), 0);
+        if (addrOf(it) >= addrOf(lift_field<uint32_t*>(src, 0x8))) {
+            mem_00925134();
+        }
+        *it = 0;
+        it = reinterpret_cast<uint32_t*>(addrOf(it) + sizeof(uint32_t));
+    }
+
+    // Phase 2: delete the (now zeroed) range [src.begin, src.end) through the owner.
+    uint32_t* srcEnd = lift_field<uint32_t*>(src, 0x8);
+    if (addrOf(lift_field<uint32_t*>(src, 0x4)) > addrOf(srcEnd)) {
+        mem_00925134();
+    }
+    uint32_t* first = lift_field<uint32_t*>(src, 0x4);
+    if (addrOf(first) > addrOf(lift_field<uint32_t*>(src, 0x8))) {
+        mem_00925134();
+    }
+    ext_00536230(static_cast<uint8_t*>(src), src, first, src, srcEnd);
+
+    // Phase 3: truncate src: move [edi, end) down to begin, then set end = begin + 4*n.
+    uint32_t* cur = lift_field<uint32_t*>(src, 0x8);
+    if (addrOf(lift_field<uint32_t*>(src, 0x4)) > addrOf(cur)) {
+        mem_00925134();
+    }
+    uint32_t* base = lift_field<uint32_t*>(src, 0x4);
+    if (addrOf(base) > addrOf(lift_field<uint32_t*>(src, 0x8))) {
+        mem_00925134();
+    }
+    if (base != cur) {
+        int32_t n = slotCount(cur, lift_field<uint32_t*>(src, 0x8));
+        uint32_t bytes = static_cast<uint32_t>(n) * 4u;
+        uint32_t* newEnd = reinterpret_cast<uint32_t*>(addrOf(base) + bytes);
+        if (n > 0) {
+            // memmove_s(dest=base, destSize=bytes, src=cur, count=bytes)
+            mem_009251EC(base, bytes, cur, bytes);
+        }
+        lift_field<uint32_t*>(src, 0x8) = newEnd;
+    }
+
+    // Phase 4: hand the dst range [begin, end) to the range helper.
+    uint32_t* dEnd = lift_field<uint32_t*>(dst, 0x8);
+    if (addrOf(lift_field<uint32_t*>(dst, 0x4)) > addrOf(dEnd)) {
+        mem_00925134();
+    }
+    uint32_t* dBegin = lift_field<uint32_t*>(dst, 0x4);
+    if (addrOf(dBegin) > addrOf(lift_field<uint32_t*>(dst, 0x8))) {
+        mem_00925134();
+    }
+    uint32_t dCount = static_cast<uint32_t>(slotCount(dBegin, dEnd));
+    fn_00672D60(dst, dBegin, dEnd, dCount, dst);
+}
+} // namespace lift_00672F20
