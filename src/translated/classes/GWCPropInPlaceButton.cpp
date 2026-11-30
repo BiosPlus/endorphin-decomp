@@ -127,3 +127,96 @@ int fn_006B5D60(void* self, void* msg) {
     return forward_to_base(msg);
 }
 } // namespace lift_006B5D60
+
+// [0x006B5EA0] GWCPropInPlaceButton::vfunc_0_off_54 (387 bytes)
+namespace lift_006B5EA0 {
+extern void ext_006AD0C0(void* self, int flag);
+extern void* ext_006B4FA0(void* self, void* arg1);
+extern void* ext_006AD1C0(void* self);
+extern void* ext_006B4440(void* self);
+extern void* ext_006A5E00(void* hwnd);
+extern uintptr_t ext_006AD940(void* self);
+extern void ext_006A60D0(void* self);
+
+extern uint8_t mem_00B5D250;
+extern uint32_t mem_00B5D200;
+extern int mem_00925688;  // IAT slot: USER32!InvalidateRect
+extern int mem_00924494;  // IAT slot: MFC80!ord_297 (CString::CString(const CString&))
+extern int mem_00925650;  // IAT slot: USER32!GetParent
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
+
+using InvalidateRectFn = int(__stdcall*)(void* hwnd, const void* rect, int erase);
+using GetParentFn = void*(__stdcall*)(void* hwnd);
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using CStringCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using CStringDtorFn = void(__thiscall*)(void* self);
+using VfuncSetStrFn = void(__thiscall*)(void* self, void* strByVal);
+using Vfunc0VoidFn = void(__thiscall*)(void* self);
+using VfuncScalarDtorFn = void(__thiscall*)(void* self, int flags);
+
+// @name GWCPropInPlaceButton::vfunc_0_off_54
+// @class GWCPropInPlaceButton
+// @summary Commits the multiline edit dialog text to the property, notifies the parent window, and cleans up the dialog.
+// @field GWCPropInPlaceButton +0x20 void* field_0x20
+// @field GWCPropInPlaceButton +0x54 void* field_0x54
+// @field GWCPropInPlaceButton +0x88 void* field_0x88
+// @field GWCPropInPlaceButton +0xD4 void* field_0xd4
+void __thiscall fn_006B5EA0(void* self, void* arg1) {
+    if (arg1 != lift_field<void*>(self, 0x80) || mem_00B5D250 != 0) {
+        return;
+    }
+
+    mem_00B5D250 = 1;
+    ext_006AD0C0(lift_field<void*>(self, 0x4), 1);
+
+    alignas(8) uint8_t strBuf[0x10]{};
+    ext_006B4FA0(lift_field<void*>(self, 0x80), strBuf);
+
+    auto invalidateRect = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
+    invalidateRect(lift_field<void*>(self, 0x34), nullptr, 1);
+
+    void* selBuf = ext_006AD1C0(lift_field<void*>(self, 0x4));
+    uint32_t savedVal = lift_field<uint32_t>(selBuf, 0x19c);
+
+    void* prop = ext_006B4440(lift_field<void*>(self, 0x4));
+    void** propVtbl = *reinterpret_cast<void***>(prop);
+    alignas(8) uint8_t tmpStr[0x10]{};
+    auto strCopyCtor = reinterpret_cast<CStringCopyCtorFn>(static_cast<uintptr_t>(mem_00924494));
+    strCopyCtor(tmpStr, strBuf);
+    reinterpret_cast<VfuncSetStrFn>(propVtbl[3])(prop, tmpStr);
+
+    auto getParent = reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+    void* parentWnd = ext_006A5E00(getParent(lift_field<void*>(self, -0x34)));
+    invalidateRect(lift_field<void*>(parentWnd, 0x20), nullptr, 1);
+
+    void* parentWnd2 = ext_006A5E00(getParent(lift_field<void*>(self, -0x34)));
+    uintptr_t res = ext_006AD940(ext_006B4440(lift_field<void*>(self, 0x4)));
+
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    sendMessage(lift_field<void*>(parentWnd2, 0x20), mem_00B5D200, res, 0);
+
+    void* dlg = lift_field<void*>(self, 0x80);
+    void** dlgVtbl = *reinterpret_cast<void***>(dlg);
+    reinterpret_cast<Vfunc0VoidFn>(dlgVtbl[26])(dlg);
+
+    void* dlg2 = lift_field<void*>(self, 0x80);
+    if (dlg2 != nullptr) {
+        void** dlg2Vtbl = *reinterpret_cast<void***>(dlg2);
+        reinterpret_cast<VfuncScalarDtorFn>(dlg2Vtbl[1])(dlg2, 1);
+    }
+
+    lift_field<void*>(self, 0x80) = nullptr;
+    mem_00B5D250 = 0;
+
+    if (lift_field<uint32_t>(selBuf, 0x19c) == savedVal) {
+        ext_006AD0C0(lift_field<void*>(self, 0x4), 0);
+        void* parentWnd3 = ext_006A5E00(getParent(lift_field<void*>(self, -0x34)));
+        ext_006A60D0(parentWnd3);
+        invalidateRect(lift_field<void*>(self, -0x34), nullptr, 1);
+    }
+
+    auto strDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    strDtor(strBuf);
+}
+} // namespace lift_006B5EA0
