@@ -2976,3 +2976,38 @@ uint32_t fn_0079B5B0(void* self, uint32_t /*unused*/, uint32_t sizeArg, uint32_t
     return 1;
 }
 } // namespace lift_0079B5B0
+
+// [0x0079C410]
+namespace lift_0079C410 {
+// @name findEntryStrippingAmpersand_0079C410
+// @summary Strips trailing "&...&" suffix if present and looks up the key in the table at +0xf64.
+// @field Unknown +0xf64 void* field_0xf64
+
+extern void ext_006B9D70(void);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+
+extern void* mem_00925240;
+
+uint32_t __thiscall fn_0079C410(void* self, const char* str) {
+    using strstr_fn = const char* (__cdecl*)(const char*, const char*);
+    const char* found = ((strstr_fn)mem_00925240)(str, reinterpret_cast<const char*>(0x00AA870C));
+    if (found != nullptr) {
+        size_t len = std::strlen(str);
+        if (static_cast<int32_t>(len) > 4 && str[len - 1] == '&' && str[len - 5] == '&') {
+            uint8_t localStr[0x4C];
+            ext_006B9D80(localStr, str);
+            char* buf = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_006E7460(localStr)));
+            buf[len - 5] = '\0';
+            uint32_t key = static_cast<uint32_t>(ext_006E7460(localStr));
+            void* table = lift_field<void*>(self, 0xF64);
+            uint32_t result = ext_00782E70(table, key, nullptr);
+            ext_006B9D70();
+            return result;
+        }
+    }
+    void* table = lift_field<void*>(self, 0xF64);
+    return ext_00782E70(table, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)), nullptr);
+}
+} // namespace lift_0079C410
