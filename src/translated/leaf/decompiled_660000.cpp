@@ -7642,3 +7642,42 @@ void* fn_00662C30(void* out, const void* src) {
     return out;
 }
 } // namespace lift_00662C30
+
+// [0x00663910]
+namespace lift_00663910 {
+extern void ext_006A6DD2(void);
+extern const unsigned int mem_00925134;
+extern const unsigned int mem_00925044;
+extern const unsigned int mem_00925048;
+extern const unsigned int mem_0092504C;
+
+typedef void (__stdcall *InvalidParamFn)(void);
+typedef void (__thiscall *ReserveFn)(void *self, unsigned int n);
+typedef void *(__thiscall *AppendFn)(void *self, unsigned int n, char c);
+typedef void (__thiscall *TidyFn)(void *self, int a, unsigned int b);
+
+// @name StringBuilder::appendRange
+// @class StringBuilder
+// @summary Reserves space and appends each char of [first,last) to a std::string with debug-iterator checks.
+void __stdcall sub_00663910(void *self, unsigned char *cont1, unsigned char *first, unsigned char *cont2, unsigned char *last)
+{
+    InvalidParamFn invalid = *(InvalidParamFn *)&mem_00925134;
+    if (cont2 == 0 || cont2 != cont1) invalid();
+    unsigned char *p = first;
+    (*(ReserveFn *)&mem_00925044)(self, (unsigned int)(last - first));
+    try {
+    for (;;) {
+        if (cont1 == 0 || cont1 != cont2) invalid();
+        if (p == last) break;
+        if (cont1 == 0) invalid();
+        if (p >= *(unsigned char **)(cont1 + 8)) invalid();
+        (*(AppendFn *)&mem_00925048)(self, 1, (char)*p);
+        if (p >= *(unsigned char **)(cont1 + 8)) invalid();
+        p++;
+    }
+    } catch (...) {
+        (*(TidyFn *)&mem_0092504C)(self, 1, 0);
+        ext_006A6DD2();
+    }
+}
+} // namespace lift_00663910
