@@ -5912,3 +5912,81 @@ void __thiscall fn_00486040(void* self, void* arg1, void* arg2, uint32_t arg3) {
     }
 }
 } // namespace lift_00486040
+
+// [0x00485C90]
+namespace lift_00485C90 {
+// @name Unknown::ctor_00485C90
+// @class Unknown
+// @summary Constructs object by initializing base, storing fields, copying subobject at +0x18, and populating 64-byte block vector at +0x40 from arg1's elements.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint8_t[0x28] field_0x18
+// @field Unknown +0x40 uint8_t[0x10] field_0x40
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5c
+
+
+void* ext_00482990(void* self, const void* src);
+void ext_00484E90(void* self, uint32_t value);
+void* ext_006657F0(void* self, uint32_t arg);
+extern void (*mem_00925134)();
+extern uint32_t mem_00B40640;
+
+void* fn_00485C90(void* self, void* arg1, const void* arg2, uint32_t arg3) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x14) = arg3;
+    lift_field<uint32_t>(self, 0x00) = 0x0093C600;
+    lift_field<void*>(self, 0x10) = arg1;
+
+    ext_00482990(static_cast<uint8_t*>(self) + 0x18, arg2);
+
+    uint8_t* vec64 = static_cast<uint8_t*>(self) + 0x40;
+    lift_field<uint32_t>(vec64, 0x04) = 0;
+    lift_field<uint32_t>(vec64, 0x08) = 0;
+    lift_field<uint32_t>(vec64, 0x0C) = 0;
+
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5C) = 0;
+
+    void* obj = lift_field<void*>(self, 0x10);
+    using GetVecFn = void* (__thiscall*)(void*);
+    void** obj_vtbl = lift_field<void**>(obj, 0x00);
+    void* vec = reinterpret_cast<GetVecFn>(obj_vtbl[0x10 / 4])(obj);
+
+    uint32_t it = lift_field<uint32_t>(vec, 0x04);
+    if (it > lift_field<uint32_t>(vec, 0x08)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        if (lift_field<uint32_t>(vec, 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(vec, 0x08)) {
+            mem_00925134();
+        }
+
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(it));
+        void* sub = elem + 0x04;
+        void** sub_vtbl = lift_field<void**>(sub, 0x00);
+        using GetValFn = uint32_t (__thiscall*)(void*, uint32_t);
+        uint32_t val = reinterpret_cast<GetValFn>(sub_vtbl[0x0C / 4])(sub, mem_00B40640);
+        ext_00484E90(vec64, val);
+
+        if (it >= lift_field<uint32_t>(vec, 0x08)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+
+    return self;
+}
+} // namespace lift_00485C90
