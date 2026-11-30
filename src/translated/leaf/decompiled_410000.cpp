@@ -8356,3 +8356,31 @@ void __thiscall fn_00411280(void* self, void* /*iter_cont*/, uint64_t* where_ptr
     }
 }
 } // namespace lift_00411280
+
+// [0x0041B300] sub_0041B300 (174 bytes)
+namespace lift_0041B300 {
+extern void* ext_006690D0();
+extern void* ext_00669180(void* self, void* out, const void* key);
+extern void ext_004653B0(void* self, const void* pathStdStr);
+
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FF0; // std::string::c_str()
+extern int mem_00924FF4; // std::string::~basic_string()
+extern const char mem_0092D580[];
+extern int mem_00AD6BC8;
+
+// @name loadRecentDirAndEnterState_0041B300
+// @summary Looks up the indexed-3 entry string for 0x92D580 from the static object at 0xB59548 and passes it to saveRecentDirAndEnterState_004653B0 on 0xAD6BC8.
+void fn_0041B300() {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    std::string key(mem_0092D580);
+    std::string indexed;
+    void* obj = ext_006690D0();
+    ext_00669180(obj, &indexed, &key);
+    std::string path(indexed.c_str());
+    ext_004653B0(&mem_00AD6BC8, &path);
+}
+} // namespace lift_0041B300
