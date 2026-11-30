@@ -1336,3 +1336,77 @@ void fn_004F3440(void* self) {
     }
 }
 } // namespace lift_004F3440
+
+// [0x004F3560]
+namespace lift_004F3560 {
+// @name VMCSModes::EditMode::vfunc_113
+// @class VMCSModes::EditMode
+// @summary Updates edit mode state and notifies the symbol container under a critical section and re-entrancy guard.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+
+extern uint32_t mem_00AD89B4;
+
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern void ext_0065C640(void* self);
+extern void* ext_00594000(void);
+extern void* ext_006AD190(void* self);
+extern void ext_00469040(void* self);
+extern void ext_0065C650(void* self);
+extern void ext_0046F930(void* self);
+
+void fn_004F3560(void* self) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, 0x00) + 0xD4))(self);
+
+    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* obj38 = lift_field<void*>(f08_2, 0x38);
+    ext_00666120(obj38);
+
+    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* ctx_3 = lift_field<void*>(f08_3, 0x14);
+    void* obj30 = lift_field<void*>(ctx_3, 0x30);
+    void* lock = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj30, 0x00) + 0x1D8))(obj30);
+    ext_0065C640(lock);
+
+    void* global_obj = ext_00594000();
+    void* sub26c = lift_field<void*>(global_obj, 0x26C);
+    lift_field<uint8_t>(sub26c, 0x04) = 1;
+
+    void* f08_4 = lift_field<void*>(self, 0x08);
+    void* ctx_4 = lift_field<void*>(f08_4, 0x14);
+    void* obj_edi = ext_006AD190(ctx_4);
+    (*reinterpret_cast<void (**)(void*, uint32_t)>(lift_field<uint8_t*>(obj_edi, 0x00) + 0x38))(obj_edi, 1);
+
+    void* f08_5 = lift_field<void*>(self, 0x08);
+    void* ctx_5 = lift_field<void*>(f08_5, 0x14);
+    void* obj_eax = ext_006AD190(ctx_5);
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj_eax, 0x00) + 0xF8))(obj_eax);
+
+    (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj_edi, 0x00) + 0x3C))(obj_edi);
+
+    void* f08_6 = lift_field<void*>(self, 0x08);
+    ext_00469040(f08_6);
+
+    ext_0065C650(lock);
+
+    if (guard_obj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+            ext_0046F930(guard_obj);
+        }
+    }
+}
+} // namespace lift_004F3560
