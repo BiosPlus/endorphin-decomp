@@ -6963,3 +6963,64 @@ void fn_00480B00(void* self, void* src) {
     vslot<VoidThis>(embedded, 2)(embedded);
 }
 } // namespace lift_00480B00
+
+// [0x0048D510] sub_0048D510 (246 bytes)
+namespace lift_0048D510 {
+// Known callee 0x0051CD30: Unknown::copyConstruct_0051CD30 (Copy-constructs a record from src.)
+extern void* ext_0051CD30(void* self, const void* src);
+// Known callee 0x0048D410: ElementVector::TryInsertIfKeyLess (Inserts when the key is less than the found element's key.)
+extern bool ext_0048D410(void* self, const void* key);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00519CE0: SetVptrAndTailDtor_00519CE0 (Stores vtable 0x0095219C at +0, then destroys the string at +4.)
+extern void ext_00519CE0(void* obj);
+// Known callee 0x00664C30: sub_00664C30 (Formats a bool/int value into out_str.)
+extern void* ext_00664C30(void* out_str, int32_t value);
+// Known callee 0x00487C50: InitOnceGlobalString_00487C50 (One-time initializer for global string; returns its address.)
+extern void* ext_00487C50();
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (Builds exception-style object at self from two literals and arg.)
+extern void ext_004142E0(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+extern uint32_t mem_009D1278;
+
+// @name Unknown::insertCopyOrThrow_0048D510
+// @class Unknown
+// @summary Copy-constructs a record and inserts it if its key is less than the found element's key; if the insert is rejected and throw_if_exists is set, formats the key and throws an exception.
+
+bool __thiscall fn_0048D510(void* this_ptr, int32_t* key_ptr, const void* src, uint8_t throw_if_exists) {
+    // Stack slots: esp+0x10 key header, esp+0x14 key, esp+0x18 record,
+    // esp+0x44..0x4c record vector (begin/end/cap).
+    uint8_t frame[0x70] = {};
+
+    *(int32_t*)(frame + 0x14) = *key_ptr;
+    ext_0051CD30(frame + 0x18, src);
+
+    bool inserted = ext_0048D410(this_ptr, frame + 0x10);
+
+    void* vec_begin = *(void**)(frame + 0x44);
+    if (vec_begin != nullptr) {
+        ext_006A5C5C(vec_begin);
+    }
+    *(void**)(frame + 0x44) = nullptr;
+    *(void**)(frame + 0x48) = nullptr;
+    *(void**)(frame + 0x4c) = nullptr;
+    ext_00519CE0(frame + 0x14);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (throw_if_exists != 0) {
+        uint8_t tmp_str[0x20];
+        uint8_t exc_obj[0x30];
+        void* key_str = ext_00664C30(tmp_str, *key_ptr);
+        void* prefix = ext_00487C50();
+        ext_004142E0(exc_obj, prefix, key_str);
+        ext_006A6DD2(exc_obj, &mem_009D1278);
+    }
+
+    return false;
+}
+} // namespace lift_0048D510
