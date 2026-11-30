@@ -1186,3 +1186,31 @@ extern uint8_t __fastcall fn_005360B0(void* self) {
     return 1;
 }
 } // namespace lift_005360B0
+
+// [0x005360F0]
+namespace lift_005360F0 {
+// @name OglRenderer::vfunc_86
+// @class OglRenderer
+// @summary Marks flag at +0x49C and triggers sub_00534F30 if arg1 is non-zero or uint32 at +0x370 <= ext_00679A50(&self->+0x3C)
+// @field OglRenderer +0x3C void* field_0x3C
+// @field OglRenderer +0x370 uint32_t field_0x370
+// @field OglRenderer +0x49C uint8_t field_0x49C
+
+
+extern double __fastcall ext_00679A50(void* self);
+extern void __fastcall ext_00534F30(void* self);
+
+extern void __fastcall fn_005360F0(void* self, uint32_t /*edx*/, uint8_t flag) {
+    lift_field<uint8_t>(self, 0x49C) = 1;
+    if (flag != 0) {
+        ext_00534F30(self);
+        return;
+    }
+
+    uint32_t val = lift_field<uint32_t>(self, 0x370);
+    double threshold = ext_00679A50(static_cast<uint8_t*>(self) + 0x3C);
+    if (static_cast<double>(val) <= threshold) {
+        ext_00534F30(self);
+    }
+}
+} // namespace lift_005360F0
