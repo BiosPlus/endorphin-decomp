@@ -7403,3 +7403,72 @@ void __thiscall fn_00468B70(void* self, const char* path) {
     strDtor(resolvedPathStr);
 }
 } // namespace lift_00468B70
+
+// [0x00469AC0]
+namespace lift_00469AC0 {
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00A9F1BC;
+
+extern void* __cdecl ext_006690D0(void);
+extern int __thiscall ext_00669AD0(void* self, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3);
+
+// @name Unknown::buildAndDispatch_00469AC0
+// @class Unknown
+// @summary Builds two MSVC std::string keys, resolves a dispatch target, and invokes virtual slot 9 on the object fields at +0x1c and +0x20 with each resolved c_str().
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x20 void* field_0x20
+void __thiscall sub_00469AC0(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrCStrFn = const char*(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using VirtFn = void(__thiscall*)(void*, const char*, int);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_cstr = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    // Block 1: keys built from literal 0x0093A588 and the global string pointer.
+    uint8_t key_a[0x1c];
+    uint8_t key_b[0x1c];
+    uint8_t out_a[0x1c];
+    str_ctor(key_a, reinterpret_cast<const char*>(0x0093A588));
+    str_ctor(key_b, reinterpret_cast<const char*>(mem_00A9F1BC));
+
+    void* target1 = ext_006690D0();
+    uintptr_t res1 = static_cast<uintptr_t>(ext_00669AD0(
+        target1, reinterpret_cast<uintptr_t>(out_a),
+        reinterpret_cast<uintptr_t>(key_b), reinterpret_cast<uintptr_t>(key_a)));
+
+    void* obj1 = lift_field<void*>(self, 0x1c);
+    void** vtbl1 = *reinterpret_cast<void***>(obj1);
+    auto fn1 = reinterpret_cast<VirtFn>(vtbl1[9]);
+    fn1(obj1, str_cstr(reinterpret_cast<void*>(res1)), 1);
+
+    str_dtor(out_a);
+    str_dtor(key_b);
+    str_dtor(key_a);
+
+    // Block 2: keys built from literals 0x0093A578 and 0x0093A568.
+    uint8_t key_c[0x1c];
+    uint8_t key_d[0x1c];
+    uint8_t out_b[0x1c];
+    str_ctor(key_c, reinterpret_cast<const char*>(0x0093A578));
+    str_ctor(key_d, reinterpret_cast<const char*>(0x0093A568));
+
+    void* target2 = ext_006690D0();
+    uintptr_t res2 = static_cast<uintptr_t>(ext_00669AD0(
+        target2, reinterpret_cast<uintptr_t>(out_b),
+        reinterpret_cast<uintptr_t>(key_d), reinterpret_cast<uintptr_t>(key_c)));
+
+    void* obj2 = lift_field<void*>(self, 0x20);
+    void** vtbl2 = *reinterpret_cast<void***>(obj2);
+    auto fn2 = reinterpret_cast<VirtFn>(vtbl2[9]);
+    fn2(obj2, str_cstr(reinterpret_cast<void*>(res2)), 1);
+
+    str_dtor(out_b);
+    str_dtor(key_d);
+    str_dtor(key_c);
+}
+} // namespace lift_00469AC0
