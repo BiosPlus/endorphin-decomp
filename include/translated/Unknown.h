@@ -371,6 +371,7 @@ struct Unknown_Fields {
     // +0x4   void*                    field_0x4  (evidence: 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    fileRecord  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 first  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t**               first  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  flag  (evidence: 0x007B2220) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned char            flag  (evidence: 0x004685F0) // CONFLICT: multiple definitions at +0x4
@@ -593,6 +594,7 @@ struct Unknown_Fields {
     // +0x8   int32_t                  index  (evidence: 0x00665CA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 index  (evidence: 0x00524A60, 0x00524BC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t**               last  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    last  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    list_head  (evidence: 0x0079E620) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    lock  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0x8

@@ -6101,3 +6101,72 @@ void fn_006719A0(void* self, void** slot) {
     }
 }
 } // namespace lift_006719A0
+
+// [0x00670DE0] sub_00670DE0 (212 bytes)
+namespace lift_00670DE0 {
+// Known callee 0x00670C50: lowerBoundByPair (Binary search (std::lower_bound) on pointer range comparing (field_0x4, field_0x8) lexicographically as uint32_t)
+// The asm pushes two extra stack args (a flag byte and 0) that the leaf does not read; they are omitted here.
+extern uint32_t** __cdecl ext_00670C50(uint32_t** first, uint32_t** last, uint32_t** val_ptr);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called via the loaded function pointer).
+extern void* mem_00925134;
+
+// @name Unknown::findPairOrEnd
+// @class Unknown
+// @summary Lower-bound search over a [first,last) range of element pointers by (field_0x4, field_0x8); returns {self, iter} if the key is not less than the found element, else {self, last}.
+// @field Unknown +0x04 uint32_t** first
+// @field Unknown +0x08 uint32_t** last
+
+namespace {
+
+// Call the invalid-parameter handler through the IAT slot.
+inline void invalidParameter() {
+    (*reinterpret_cast<void (__cdecl**)()>(&mem_00925134))();
+}
+
+}  // namespace
+
+struct PairOut {
+    void*      owner;  // receives `self`
+    uint32_t** iter;   // receives the search result or `last`
+};
+
+// `self` is passed in ecx; `out` and `val_ptr` are stack args (callee cleans up, ret 8).
+PairOut* fn_00670DE0(void* self, PairOut* out, uint32_t** val_ptr) {
+    auto* const bytes = static_cast<uint8_t*>(self);
+    uint32_t*** pFirst = reinterpret_cast<uint32_t***>(bytes + 0x4);
+    uint32_t*** pLast  = reinterpret_cast<uint32_t***>(bytes + 0x8);
+
+    // Range sanity checks (first <= last), each followed by the handler call on failure.
+    if (*pFirst > *pLast) invalidParameter();
+    if (*pFirst > *pLast) invalidParameter();
+
+    uint32_t** it = ext_00670C50(*pFirst, *pLast, val_ptr);
+
+    if (*pFirst > *pLast) invalidParameter();
+    if (!self) invalidParameter();
+
+    bool found = false;
+    if (it != *pLast) {
+        if (!self) invalidParameter();
+        if (!(it < *pLast)) invalidParameter();
+
+        uint32_t* val  = *val_ptr;
+        uint32_t* elem = *it;
+        // val < elem lexicographically on (field_0x4, field_0x8)
+        bool valLess = (val[1] < elem[1]) || (val[1] == elem[1] && val[2] < elem[2]);
+        found = !valLess;
+    }
+
+    if (found) {
+        out->owner = self;
+        out->iter  = it;
+        return out;
+    }
+
+    // Not found: return {self, last}.
+    if (*pFirst > *pLast) invalidParameter();
+    out->owner = self;
+    out->iter  = *pLast;
+    return out;
+}
+} // namespace lift_00670DE0
