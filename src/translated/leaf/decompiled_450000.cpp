@@ -3431,3 +3431,39 @@ void __thiscall fn_00451670(void* self, const uint32_t* target) {
     }
 }
 } // namespace lift_00451670
+
+// [0x00450220]
+namespace lift_00450220 {
+extern void* mem_00925694; // USER32!SendMessageA
+extern void* mem_00924FE4; // MSVCP80!std::string::string(const char*)
+extern char mem_00928B5D;
+void* __thiscall ext_0044DBF0(void* self, void* out, int index);
+
+// @name getSelectedListBoxText_00450220
+// @summary Returns the trimmed text of the single selected listbox item, or a default string if none or multiple are selected.
+// @field unknown +0x768 void* field_0x768
+void* __thiscall fn_00450220(void* self, void* out) {
+    using SendMessageAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using StringCtorFn = void(__thiscall*)(void*, const char*);
+
+    auto send_message = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    void* hwnd = lift_field<void*>(self, 0x768);
+
+    // 0x18B = LB_GETCOUNT, 0x190 = LB_GETSELCOUNT, 0x187 = LB_GETSEL
+    if (send_message(hwnd, 0x18B, 0, 0) > 0 &&
+        send_message(hwnd, 0x190, 0, 0) == 1) {
+        int32_t count = send_message(lift_field<void*>(self, 0x768), 0x18B, 0, 0);
+        for (int32_t i = 0; i < count; ++i) {
+            if (send_message(lift_field<void*>(self, 0x768), 0x187, static_cast<uintptr_t>(i), 0) != 0) {
+                ext_0044DBF0(self, out, i);
+                return out;
+            }
+            count = send_message(lift_field<void*>(self, 0x768), 0x18B, 0, 0);
+        }
+    }
+
+    auto string_ctor = reinterpret_cast<StringCtorFn>(mem_00924FE4);
+    string_ctor(out, &mem_00928B5D);
+    return out;
+}
+} // namespace lift_00450220
