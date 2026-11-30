@@ -3193,3 +3193,71 @@ void fn_0045BFB0(void* self, void* arg) {
     } while (cur != nullptr);
 }
 } // namespace lift_0045BFB0
+
+// [0x0045F610] sub_0045F610 (220 bytes)
+namespace lift_0045F610 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x0043F4C0: Unknown::replaceAllObjects (replaces self+0x80 contents with pointers from src vector)
+extern void ext_0043F4C0(void* self, void* src);
+// Known callee 0x0045E920: sub_0045E920 (this-adjustor thunk to sub_0045E700; thiscall, one stack arg, returns eax)
+extern uint32_t ext_0045E920(void* self, uint32_t arg);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk to MFC80!ord_764; cdecl, one arg)
+extern void ext_006A5C5C(uint32_t arg);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void (__cdecl* mem_00925134)();
+
+// Type descriptors referenced by the RTDynamicCast call.
+// mem_00A2E2D8 / mem_00A2E914 are data addresses in .rdata.
+namespace {
+inline void* as_ptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+inline uint32_t* as_u32p(uint32_t a) { return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a)); }
+inline uint32_t as_u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+} // namespace
+
+// @name Unknown::castAndCollectObjects_0045F610
+// @class Unknown
+// @summary Walks the pointer vector at arg (begin +4, end +8), dynamic-casts each element to the type at 0xA2E914, passes each non-null result through sub_0045E920 and push_backs non-null outputs into a local vector, then replaces self+0x80 with that vector and frees it.
+// @field PointerVector +0x04 uint32_t field_0x04
+// @field PointerVector +0x08 uint32_t field_0x08
+void __thiscall fn_0045F610(void* self, void* src) {
+    // Local vector: header dword at esp+0x10 (passed as src to ext_0043F4C0), begin/end/cap at +0x14/+0x18/+0x1c.
+    struct LocalVec {
+        uint32_t hdr;
+        uint32_t begin;
+        uint32_t end;
+        uint32_t cap;
+    };
+    LocalVec tmp{};
+
+    uint32_t* sv = reinterpret_cast<uint32_t*>(src);
+    uint32_t cur = sv[1];                // mov esi,[ebx+4]
+
+    for (;;) {
+        uint32_t end = sv[2];            // mov edi,[ebx+8]
+        if (sv[1] > end) mem_00925134(); // cmp [ebx+4],edi ; jbe ok
+        if (cur == end) break;           // cmp esi,edi ; je done
+        if (cur >= sv[2]) mem_00925134();// cmp esi,[ebx+8] ; jb ok
+        uint32_t obj = *as_u32p(cur);    // mov eax,[esi]
+
+        void* casted = ext_006A6E9E(as_ptr(obj), 0, as_ptr(0x00A2E2D8), as_ptr(0x00A2E914), 0);
+        if (casted != nullptr) {
+            uint32_t result = ext_0045E920(self, as_u32(casted));
+            if (result != 0) {
+                ext_0041A920(&tmp.begin, as_u32(&result));
+            }
+        }
+
+        if (cur >= sv[2]) mem_00925134();// bottom bounds check
+        cur += 4;                        // add esi,4
+    }
+
+    ext_0043F4C0(self, &tmp.hdr);        // replaceAllObjects(self, &local)
+
+    if (tmp.begin != 0) {
+        ext_006A5C5C(tmp.begin);         // thunk_MFC80_ord_764 (free)
+    }
+}
+} // namespace lift_0045F610
