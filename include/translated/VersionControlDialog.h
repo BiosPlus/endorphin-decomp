@@ -11,7 +11,11 @@
 namespace lifted_layout {
 struct VersionControlDialog_Fields {
     // +0x0   void*                    vfptr  (evidence: 0x00462440)
-    // +0x78  undefined                field_0x78  (evidence: 0x00462440)
-    // +0xCC  undefined                field_0xCC  (evidence: 0x00462440)
+    // +0x74  void*                    field_0x74  (evidence: 0x00462560)
+    // +0x78  undefined                field_0x78  (evidence: 0x00462440) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint8_t                  field_0x78[1]  (evidence: 0x00462560) // CONFLICT: multiple definitions at +0x78
+    // +0x98  void*                    combo_hwnd  (evidence: 0x00462560)
+    // +0xCC  undefined                field_0xCC  (evidence: 0x00462440) // CONFLICT: multiple definitions at +0xCC
+    // +0xCC  uint8_t                  field_0xCC[1]  (evidence: 0x00462560) // CONFLICT: multiple definitions at +0xCC
 };
 } // namespace lifted_layout
