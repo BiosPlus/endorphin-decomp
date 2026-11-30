@@ -7891,3 +7891,68 @@ void __thiscall fn_0047D300(void* self, uint32_t filterValue) {
     ext_006A5C5C(vec.begin);
 }
 } // namespace lift_0047D300
+
+// [0x00478030]
+namespace lift_00478030 {
+// @name scaleItemsAndNotify
+// @summary Scales item start/end fields (+0x15c, +0x160) by arg0/arg1 and updates each item via virtual methods or ext_004C1AC0, then notifies +0x58.
+// @field Unknown +0x34 void* items_begin
+// @field Unknown +0x38 void* items_end
+// @field Unknown +0x58 void* listener
+
+
+extern void ext_004C1AC0(void* self, int32_t value);
+extern double ext_006A6E92(double x);
+extern int32_t ext_006A6DE0(void);
+extern void (*mem_00925134)(void);
+
+void fn_00478030(void* self, float arg0, float arg1) {
+    (void)ext_006A6DE0;
+    float scale = arg0 / arg1;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void** it = *reinterpret_cast<void***>(base + 0x34);
+    void** end = *reinterpret_cast<void***>(base + 0x38);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    while (it != end) {
+        void* item = *it;
+        int32_t f15c = lift_field<int32_t>(item, 0x15c);
+        int32_t f160 = lift_field<int32_t>(item, 0x160);
+
+        float scaled15c = static_cast<float>(static_cast<double>(f15c) * static_cast<double>(scale) + 0.5);
+        int32_t val15c = static_cast<int32_t>(static_cast<float>(ext_006A6E92(static_cast<double>(scaled15c))));
+
+        float scaled160 = static_cast<float>(static_cast<double>(f160) * static_cast<double>(scale) + 0.5);
+        int32_t val160 = static_cast<int32_t>(static_cast<float>(ext_006A6E92(static_cast<double>(scaled160))));
+
+        void** vtable = *reinterpret_cast<void***>(item);
+        using GetTypeFn = int32_t(__thiscall*)(void*);
+        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xf8 / sizeof(void*)]);
+
+        int32_t type = get_type(item);
+        if (type == 6 || get_type(item) == 2 || get_type(item) == 8) {
+            using SetValFn = void(__thiscall*)(void*, int32_t);
+            auto set_118 = reinterpret_cast<SetValFn>(vtable[0x118 / sizeof(void*)]);
+            auto set_11c = reinterpret_cast<SetValFn>(vtable[0x11c / sizeof(void*)]);
+            set_118(item, val15c);
+            set_11c(item, val160);
+        } else {
+            ext_004C1AC0(item, val160);
+            using SetValFn = void(__thiscall*)(void*, int32_t);
+            auto set_114 = reinterpret_cast<SetValFn>(vtable[0x114 / sizeof(void*)]);
+            set_114(item, val15c);
+        }
+
+        ++it;
+    }
+
+    void* listener = lift_field<void*>(self, 0x58);
+    void** listener_vtable = *reinterpret_cast<void***>(listener);
+    using NotifyFn = void(__thiscall*)(void*);
+    auto notify = reinterpret_cast<NotifyFn>(listener_vtable[0x8 / sizeof(void*)]);
+    notify(listener);
+}
+} // namespace lift_00478030

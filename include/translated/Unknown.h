@@ -1821,6 +1821,7 @@ struct Unknown_Fields {
     // +0x34  DynArray                 items  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynamicArray             items  (evidence: 0x006D3720) // CONFLICT: multiple definitions at +0x34
     // +0x34  void**                   itemsBegin  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    items_begin  (evidence: 0x00478030) // CONFLICT: multiple definitions at +0x34
     // +0x34  float                    m31  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x34
     // +0x34  void* field_0x34 (optional owner; +0x298 cleared when non-null)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t                  ownsBuffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x34
@@ -1872,6 +1873,7 @@ struct Unknown_Fields {
     // +0x38  uint32_t                 handler  (evidence: 0x004686A0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void* field_0x38 (subobject whose vtable slot 0x74 is invoked)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x38
     // +0x38  void**                   itemsEnd  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    items_end  (evidence: 0x00478030) // CONFLICT: multiple definitions at +0x38
     // +0x38  float                    m32  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t field_0x38 (address only, stored into out+0x10)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    ownedObject  (evidence: 0x0053A810, 0x0053B090) // CONFLICT: multiple definitions at +0x38
@@ -2189,7 +2191,7 @@ struct Unknown_Fields {
     // +0x58  uint8_t                  field_0x58[0x18]  (evidence: 0x0071E380) // CONFLICT: multiple definitions at +0x58
     // +0x58  DWORD                    field_58  (evidence: 0x007AEEB0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 itemBegin  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x58
-    // +0x58  void*                    listener  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void*                    listener  (evidence: 0x00478030, 0x00479550) // CONFLICT: multiple definitions at +0x58
     // +0x58  float                    min_val  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              path  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    selfNode2  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x58
