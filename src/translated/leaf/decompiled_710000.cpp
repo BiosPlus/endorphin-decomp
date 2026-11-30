@@ -5726,3 +5726,25 @@ extern Pair64* __cdecl fn_0071F110(
     return out_pair;
 }
 } // namespace lift_0071F110
+
+// [0x007146C0]
+namespace lift_007146C0 {
+// @name Matrix4x4d::isEqual
+// @class Matrix4x4d
+// @summary Checks whether two 4x4 double-precision matrices are element-wise equal within 1e-6.
+// @field Matrix4x4d +0x00 double[16] elements
+
+
+extern const double mem_00993810;
+
+bool __thiscall sub_007146C0(const void* self, const void* other) {
+    const auto* a = static_cast<const double*>(self);
+    const auto* b = static_cast<const double*>(other);
+    for (int i = 0; i < 16; ++i) {
+        if (std::fabs(a[i] - b[i]) > mem_00993810) {
+            return false;
+        }
+    }
+    return true;
+}
+} // namespace lift_007146C0
