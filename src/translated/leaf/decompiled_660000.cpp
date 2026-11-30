@@ -10249,3 +10249,26 @@ void* __cdecl fn_00663760(void* out, const void* pathStr) {
     return out;
 }
 } // namespace lift_00663760
+
+// [0x00663880]
+namespace lift_00663880 {
+// @name getDirectoryFromPath
+// @summary Extracts the directory portion of a path string and strips any trailing backslash into out.
+
+extern void* (__thiscall* mem_00924FE8)(void* self);
+extern const char* (__thiscall* mem_00924FF0)(const void* self);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+void __cdecl ext_00663690(const char* path, void* outDir, void* outFname);
+void* __cdecl ext_00662C30(void* out, const void* src);
+
+void* __cdecl fn_00663880(void* out, const void* path) {
+    uint8_t dir[0x1C];
+    mem_00924FE8(dir);
+    const char* pathStr = mem_00924FF0(path);
+    ext_00663690(pathStr, dir, nullptr);
+    ext_00662C30(out, dir);
+    mem_00924FF4(dir);
+    return out;
+}
+} // namespace lift_00663880
