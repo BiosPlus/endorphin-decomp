@@ -4990,3 +4990,45 @@ void fn_0070B040(void* self) {
     ext_006DC2C0(self);
 }
 } // namespace lift_0070B040
+
+// [0x00709D70]
+namespace lift_00709D70 {
+extern int32_t __fastcall ext_006BC380(void* self);
+extern void* __fastcall ext_0071E680(void* self);
+
+// @name Object::dispatchRect
+// @class Object
+// @summary Sends event 0x14, stores/forwards a 32-byte payload to the sub-handler or +0x80 buffer, then sends event 0x15.
+// @field Object +0x00 void* vtable
+// @field Object +0x54 int32_t field_0x54
+// @field Object +0x80 uint32_t payload_0x80
+
+struct Payload32 { uint32_t v[8]; };
+
+typedef void (__fastcall *DispatchFn)(void* self, void* edx, int a, int b, void* obj, const void* data, void* c, int d);
+
+extern void __fastcall fn_00709D70(void* self, void* /*edx*/, const Payload32* a1, int /*a2*/, int /*a3*/, int /*a4*/)
+{
+    char* base = reinterpret_cast<char*>(self);
+    void** vtbl = *reinterpret_cast<void***>(base);
+    DispatchFn dispatch = reinterpret_cast<DispatchFn>(vtbl[0x38 / 4]);
+    Payload32* dst = reinterpret_cast<Payload32*>(base + 0x80);
+
+    dispatch(self, nullptr, 0, 0x14, self, a1, dst, 0);
+
+    if (*reinterpret_cast<int32_t*>(base + 0x54) != 0) {
+        Payload32 copy = *a1;
+        char* h = reinterpret_cast<char*>(ext_0071E680(self));
+        int32_t v = ext_006BC380(self);
+        typedef void (__fastcall *HandlerFn)(int32_t ecx, void* edx, Payload32 p);
+        HandlerFn fn = *reinterpret_cast<HandlerFn*>(h + 0x14);
+        fn(v, nullptr, copy);
+    } else {
+        *dst = *a1;
+    }
+
+    vtbl = *reinterpret_cast<void***>(base);
+    dispatch = reinterpret_cast<DispatchFn>(vtbl[0x38 / 4]);
+    dispatch(self, nullptr, 0, 0x15, self, a1, nullptr, 0);
+}
+} // namespace lift_00709D70
