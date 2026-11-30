@@ -5092,3 +5092,32 @@ bool __thiscall fn_00453430(void* self) {
     return valid;
 }
 } // namespace lift_00453430
+
+// [0x00453E20]
+namespace lift_00453E20 {
+// @name Unknown::setName_00453E20
+// @class Unknown
+// @summary Sets field_0xB0 to name, optionally making it unique via makeUniqueName_00453390.
+// @field Unknown +0xB0 uint8_t[0x1C] field_0xB0
+
+
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+void* __thiscall ext_00453390(void* self, void* out_str, const void* key);
+
+void __thiscall fn_00453E20(void* self, const void* name, uint8_t make_unique) {
+    using string_assign_fn = void* (__thiscall*)(void*, const void*);
+    using string_dtor_fn = void (__thiscall*)(void*);
+
+    void* dst = reinterpret_cast<uint8_t*>(self) + 0xB0;
+    if (make_unique != 0) {
+        uint8_t unique_name[0x1C];
+        void* out = ext_00453390(self, unique_name, name);
+        reinterpret_cast<string_assign_fn>(mem_00924FDC)(dst, out);
+        reinterpret_cast<string_dtor_fn>(mem_00924FF4)(unique_name);
+    } else {
+        reinterpret_cast<string_assign_fn>(mem_00924FDC)(dst, name);
+    }
+}
+} // namespace lift_00453E20
