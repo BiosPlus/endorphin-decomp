@@ -4260,3 +4260,86 @@ void fn_00409730(void* self) {
                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
 }
 } // namespace lift_00409730
+
+// [0x004094D0] sub_004094D0 (211 bytes)
+namespace lift_004094D0 {
+// Known callee 0x004080C0: destroyPointerVectorRange (Iterates over a checked vector range of object pointers and invokes each non-null object's deleting destructor.)
+extern void ext_004080C0(uint32_t container1, uint32_t iterPtr, uint32_t container2, uint32_t endPtr);
+// Known callee 0x006A60C4: thunk_MFC80_ord_1948 (IAT jump thunk forwarding to MFC80!ord_1948.)
+extern void ext_006A60C4(uint32_t arg, uint32_t zero, uint32_t thisPtr);
+extern uint32_t mem_00925134;
+extern uint32_t mem_009251EC;
+
+// @name Unknown::releaseObjectVector
+// @class Unknown
+// @summary Releases each non-null pointer in the checked vector at +0x12C (via ext_006A60C4), destroys the range with ext_004080C0, and truncates the vector end to its begin.
+// @field Unknown +0x130 uint32_t vecBegin
+// @field Unknown +0x134 uint32_t vecEnd
+// @field Unknown +0x13C uint32_t releaseThis
+void fn_004094D0(void* self) {
+    using InvalidParamFn = void (*)();
+    using MemmoveSFn = int (*)(uint32_t dst, uint32_t dstSize, uint32_t src, uint32_t count);
+
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+    auto memmoveS = reinterpret_cast<MemmoveSFn>(static_cast<uintptr_t>(mem_009251EC));
+
+    // Guest address of the vector header (this+0x12C); guest addresses are host addresses here.
+    const uint32_t vec = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self) + 0x12C);
+    uint32_t& vecBegin = lift_field<uint32_t>(self, 0x130);
+    uint32_t& vecEnd = lift_field<uint32_t>(self, 0x134);
+    const uint32_t releaseThis = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self) + 0x13C);
+
+    // Phase 1: walk [begin, end) and release each non-null element.
+    uint32_t it = vecBegin;
+    if (it > vecEnd) {
+        invalidParam();
+    }
+    while (true) {
+        if (vecBegin > vecEnd) {
+            invalidParam();
+        }
+        if (it == vecEnd) {
+            break;
+        }
+        if (it >= vecEnd) {
+            invalidParam();
+        }
+        uint32_t obj = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+        if (obj != 0) {
+            ext_006A60C4(obj, 0, releaseThis);
+        }
+        if (it >= vecEnd) {
+            invalidParam();
+        }
+        it += 4;
+    }
+
+    // Phase 2: destroy the range, then truncate the vector end back to begin.
+    if (vecBegin > vecEnd) {
+        invalidParam();
+    }
+    it = vecBegin;
+    if (it > vecEnd) {
+        invalidParam();
+    }
+    ext_004080C0(vec, it, vec, vecEnd);
+
+    uint32_t curEnd = vecEnd;
+    if (vecBegin > curEnd) {
+        invalidParam();
+    }
+    uint32_t begin = vecBegin;
+    if (begin > vecEnd) {
+        invalidParam();
+    }
+    if (begin != curEnd) {
+        // Element count between curEnd and curEnd is zero, so the move is a no-op and end = begin.
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(curEnd - curEnd) >> 2) * 4;
+        uint32_t newEnd = begin + count;
+        if (static_cast<int32_t>(count) > 0) {
+            memmoveS(begin, count, curEnd, count);
+        }
+        vecEnd = newEnd;
+    }
+}
+} // namespace lift_004094D0
