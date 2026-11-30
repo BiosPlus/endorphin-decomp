@@ -2392,3 +2392,44 @@ void sub_0080A750(uint32_t str)
     ext_0080B680(desc[1], str);
 }
 } // namespace lift_0080A750
+
+// [0x0080A9D0]
+namespace lift_0080A9D0 {
+extern void ext_0080ABA0(void);
+extern void ext_0080ABC0(void);
+
+// @name HandleTable::QueryEntry
+// @class HandleTable
+// @summary Validates a packed handle (index<<16 | id) against a global entry table under a lock and returns its fields.
+// @field HandleTable +0x30 uint32_t value
+// @field HandleTable +0x48 uint32_t state
+// @field HandleTable +0x4c uint32_t id
+// @field HandleTable +0x260 uint8_t in_use
+extern int sub_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value)
+{
+    uint32_t index = handle >> 16;
+    uint32_t id = handle & 0xFFFF;
+    if (index >= 0x80)
+        return 9;
+
+    ext_0080ABA0();
+    uint8_t* e = reinterpret_cast<uint8_t*>(0x00B62000u) + index * 568u;
+    uint8_t in_use = *(e + 0x260);
+    if (!in_use || *reinterpret_cast<uint32_t*>(e + 0x4C) != id) {
+        ext_0080ABC0();
+        return 9;
+    }
+    uint32_t state = *reinterpret_cast<uint32_t*>(e + 0x48);
+    if (out_state)
+        *out_state = state;
+    uint32_t hi = state & 0xFFFF0000u;
+    if (hi != 0xFFFF0000u && hi != 0xFFFE0000u) {
+        ext_0080ABC0();
+        return 0x2BA;
+    }
+    if (out_value)
+        *out_value = *reinterpret_cast<uint32_t*>(e + 0x30);
+    ext_0080ABC0();
+    return 0;
+}
+} // namespace lift_0080A9D0
