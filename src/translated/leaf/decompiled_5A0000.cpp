@@ -7514,3 +7514,90 @@ void* __thiscall fn_005A4150(void* self, const void* key) {
     return nullptr;
 }
 } // namespace lift_005A4150
+
+// [0x005AED80]
+namespace lift_005AED80 {
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924E98;
+
+extern void* ext_00664C60(void* out, const void* src);
+extern void* __thiscall ext_005ADD30(void* self, void* ret, const void* val);
+extern void* ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void* __thiscall ext_00674150(void* self, const void* key);
+
+// @name NodeRegistry::registerNodeRecursive
+// @class NodeRegistry
+// @summary Recursively registers a node and its children by trimmed name into a set, vector, and map, logging empty or duplicate names.
+// @field NodeRegistry +0x1c uint8_t[12] field_0x1c
+// @field NodeRegistry +0x5c uint8_t[12] field_0x5c
+// @field NodeRegistry +0x68 uint8_t[12] field_0x68
+void __thiscall fn_005AED80(uint8_t* self, uint8_t* node) {
+    using GetNameFn = void* (__thiscall *)(void*, void*);
+    using EmptyFn = uint8_t (__thiscall *)(void*);
+    using DtorFn = void (__thiscall *)(void*);
+    using OstreamStrFn = void* (*)(void*, const void*);
+    using OstreamManipFn = void* (__thiscall *)(void*, void*);
+    using NoInfoFn = void (*)();
+
+    auto emptyFn = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto endlManip = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    auto coutPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    auto ostreamStr = reinterpret_cast<OstreamStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    auto ostreamManip = reinterpret_cast<OstreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+    auto noinfo = reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134));
+
+    uint32_t* vt = *reinterpret_cast<uint32_t**>(node);
+    auto getName = reinterpret_cast<GetNameFn>(static_cast<uintptr_t>(vt[3]));
+    uint8_t nameStr[28];
+    getName(node, nameStr);
+
+    uint8_t trimmedStr[28];
+    void* trimmed = ext_00664C60(trimmedStr, nameStr);
+    bool nonEmpty = (emptyFn(trimmed) == 0);
+    strDtor(trimmedStr);
+
+    if (!nonEmpty) {
+        void* os = ext_00435D00(coutPtr, reinterpret_cast<const char*>(0x0095F668));
+        ostreamManip(os, endlManip);
+        strDtor(nameStr);
+        return;
+    }
+
+    uint8_t insertRes[12];
+    void* res = ext_005ADD30(self + 0x1c, insertRes, nameStr);
+    if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(res) + 0x8) == 0) {
+        void* os = ext_00435D00(coutPtr, reinterpret_cast<const char*>(0x0095F67C));
+        os = ostreamStr(os, nameStr);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x0095F684));
+        ostreamManip(os, endlManip);
+        strDtor(nameStr);
+        return;
+    }
+
+    ext_0040ECB0(self + 0x68, nameStr);
+    void* mapped = ext_00674150(self + 0x5c, nameStr);
+    *reinterpret_cast<void**>(mapped) = node;
+
+    uint32_t it = *reinterpret_cast<uint32_t*>(node + 0x80);
+    if (it > *reinterpret_cast<uint32_t*>(node + 0x84)) noinfo();
+    for (;;) {
+        uint32_t end = *reinterpret_cast<uint32_t*>(node + 0x84);
+        if (*reinterpret_cast<uint32_t*>(node + 0x80) > end) noinfo();
+        if (it == end) break;
+        if (it >= *reinterpret_cast<uint32_t*>(node + 0x84)) noinfo();
+        uint8_t* child = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(it));
+        fn_005AED80(self, child);
+        if (it >= *reinterpret_cast<uint32_t*>(node + 0x84)) noinfo();
+        it += 4;
+    }
+
+    strDtor(nameStr);
+}
+} // namespace lift_005AED80
