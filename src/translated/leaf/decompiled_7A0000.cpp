@@ -2727,3 +2727,75 @@ void sub_007A0C40(void** ptr_ref) {
     *ptr_ref = nullptr;
 }
 } // namespace lift_007A0C40
+
+// [0x007A64E0]
+namespace lift_007A64E0 {
+// @name initLightState
+// @summary Allocates (if null) and initializes a 0x40-byte state struct with default color/intensity/range values and a pointer array
+// @field State +0x00 uint8_t field_0x00
+// @field State +0x0c uint32_t field_0x0c
+// @field State +0x10 uint32_t field_0x10
+// @field State +0x14 uint32_t field_0x14
+// @field State +0x18 float field_0x18
+// @field State +0x1c float field_0x1c
+// @field State +0x20 float field_0x20
+// @field State +0x24 float field_0x24
+// @field State +0x28 uint8_t field_0x28
+// @field State +0x2c uint8_t field_0x2c
+// @field State +0x30 float field_0x30
+// @field State +0x34 float field_0x34
+// @field State +0x38 void* field_0x38
+// @field State +0x3c uint32_t field_0x3c
+
+
+void ext_007AA510(uint32_t idx);
+void ext_007B3250(void* self);
+extern void ext_007B3190(void* pp, uint32_t cap);
+
+extern uint8_t mem_00B61219;
+extern uintptr_t mem_00925208;
+extern uint32_t mem_00997DB1;
+
+void fn_007A64E0(void** pObj) {
+    if (pObj == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*pObj == nullptr) {
+        using MallocFn = void*(__cdecl*)(uint32_t);
+        *pObj = reinterpret_cast<MallocFn>(mem_00925208)(0x40);
+        if (*pObj == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* allocObj = static_cast<uint8_t*>(*pObj);
+        lift_field<uint32_t>(allocObj, 0x3c) = 0;
+        lift_field<uint32_t>(allocObj, 0x38) = 0;
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(*pObj);
+    lift_field<uint8_t>(obj, 0x00) = 0;
+    lift_field<uint32_t>(obj, 0x0c) = 0;
+    lift_field<uint32_t>(obj, 0x10) = 0;
+    lift_field<uint32_t>(obj, 0x14) = 0;
+    lift_field<uint32_t>(obj, 0x18) = 0x3f357753;
+    lift_field<uint32_t>(obj, 0x1c) = 0x3f357753;
+    lift_field<uint32_t>(obj, 0x20) = 0x3f357753;
+    lift_field<uint32_t>(obj, 0x24) = 0x3f800000;
+    lift_field<uint8_t>(obj, 0x28) = static_cast<uint8_t>(mem_00997DB1 & 0xff);
+    lift_field<uint8_t>(obj, 0x2c) = static_cast<uint8_t>(mem_00997DB1 & 0xff);
+    lift_field<uint32_t>(obj, 0x30) = 0x41200000;
+    lift_field<uint32_t>(obj, 0x34) = 0x42c80000;
+
+    void** ptrArr = reinterpret_cast<void**>(obj + 0x38);
+    if (*ptrArr != nullptr) {
+        ext_007B3250(ptrArr);
+    }
+    ext_007B3190(ptrArr, 0);
+}
+} // namespace lift_007A64E0
