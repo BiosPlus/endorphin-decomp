@@ -3473,3 +3473,74 @@ void __stdcall fn_0056AC90(void* owner, uint32_t cur, void* owner_check, uint32_
     }
 }
 } // namespace lift_0056AC90
+
+// [0x00563520] sub_00563520 (210 bytes)
+namespace lift_00563520 {
+// MSVC 2005 / XSIFtk import slots (IAT entries). Each slot holds the function pointer.
+extern int mem_00925754; // CSIBCString::operator==(const char*)
+extern int mem_00925750; // CSIBCString::operator=(const CSIBCString&)
+extern int mem_0092574C; // CSIBCString::GetText()
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924EC4; // slot holding &std::string::npos
+extern int mem_009250F8; // std::string::find_last_of(const std::string&, size_t) const
+extern int mem_00925120; // std::string::substr(size_t, size_t) const
+extern int mem_00924FDC; // std::string::operator=(const std::string&)
+extern int mem_00924FF4; // std::string::~basic_string()
+
+// Data addresses referenced directly by the asm.
+extern const char mem_00928B5D[]; // literal compared against the CSIBCString
+extern char mem_00B39FD8[];       // global CSIBCString used as replacement value
+extern char mem_00B39FBC[];       // global std::string used as the delimiter set
+
+namespace {
+
+// Thiscall member signatures on MSVC objects (__thiscall is empty off-MSVC via lift_compat.h).
+using FnCSIBEqCStr   = bool (__thiscall*)(void* self, const char* rhs);
+using FnCSIBAssign   = void* (__thiscall*)(void* self, const void* rhs);
+using FnCSIBGetText  = char* (__thiscall*)(void* self);
+using FnStrCtorCStr  = void (__thiscall*)(void* self, const char* s);
+using FnStrFindLast  = uint32_t (__thiscall*)(const void* self, const void* needle, uint32_t off);
+using FnStrSubstr    = void* (__thiscall*)(const void* self, void* retBuf, uint32_t off, uint32_t count);
+using FnStrAssign    = void* (__thiscall*)(void* self, const void* rhs);
+using FnStrDtor      = void (__thiscall*)(void* self);
+
+// Reads a function pointer stored in an import slot.
+template <typename FP>
+inline FP iat_fn(const void* slot) {
+    return *reinterpret_cast<const FP*>(slot);
+}
+
+} // namespace
+
+// @name ExtractAfterLastDelimiter
+// @summary Copies a CSIBCString's text into a std::string; if a global delimiter is found in it, keeps only the text after its last occurrence.
+// @field Unknown +0x04 CSIBCString field_0x04
+// @field std::string +0x14 uint32_t field_0x14
+void* __stdcall fn_00563520(void* a1, void* a2) {
+    // a2 + 0x04 : CSIBCString member; a1 : destination std::string (also the return value).
+    void* csib = &lift_field<uint8_t>(a2, 0x04);
+
+    if (iat_fn<FnCSIBEqCStr>(&mem_00925754)(csib, mem_00928B5D)) {
+        iat_fn<FnCSIBAssign>(&mem_00925750)(csib, mem_00B39FD8);
+    }
+
+    char* text = iat_fn<FnCSIBGetText>(&mem_0092574C)(csib);
+    iat_fn<FnStrCtorCStr>(&mem_00924FE4)(a1, text);
+
+    uint32_t* npos_ref = *reinterpret_cast<uint32_t* const*>(&mem_00924EC4);
+    const uint32_t npos = *npos_ref;
+
+    const uint32_t pos = iat_fn<FnStrFindLast>(&mem_009250F8)(a1, mem_00B39FBC, npos);
+    if (pos != npos) {
+        const uint32_t size = lift_field<uint32_t>(a1, 0x14);
+
+        // Temporary std::string (MSVC layout, 0x1C bytes) receiving substr(pos + 1, size - pos - 1).
+        alignas(8) unsigned char tmp[0x1C];
+        iat_fn<FnStrSubstr>(&mem_00925120)(a1, tmp, pos + 1, size - pos - 1);
+        iat_fn<FnStrAssign>(&mem_00924FDC)(a1, tmp);
+        iat_fn<FnStrDtor>(&mem_00924FF4)(tmp);
+    }
+
+    return a1;
+}
+} // namespace lift_00563520
