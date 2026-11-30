@@ -4962,3 +4962,93 @@ std::string* fn_00511330(void* self, std::string* out) {
     return out;
 }
 } // namespace lift_00511330
+
+// [0x0065D9F0]
+namespace lift_0065D9F0 {
+// @name Vector_0065D9F0::assignFromRange
+// @class Vector_0065D9F0
+// @summary Resets this 64-byte-block buffer and copies the block range described by src into fresh storage.
+// @field Vector_0065D9F0 +0x04 std::uint8_t* begin
+// @field Vector_0065D9F0 +0x08 std::uint8_t* end
+// @field Vector_0065D9F0 +0x0C std::uint8_t* capacity_end
+
+extern std::uint8_t* ext_0065D140(void* self, std::uint32_t count, std::uint32_t unused);
+extern void ext_00405FB0(void* self);
+extern std::uint8_t* ext_00480DD0(std::uint8_t* src, void* unused_arg1, std::uint8_t* dst,
+                                      void* self, std::uint32_t a5, std::uint32_t a6);
+extern void ext_004E3110(void* self);
+extern void ext_006A6DD2(void);
+extern void* mem_00925134;
+
+extern void* fn_0065D9F0(void* src_arg, void* self);
+
+namespace {
+
+using invalid_param_fn = void(__cdecl*)();
+
+inline void call_invalid_parameter() {
+    (*reinterpret_cast<invalid_param_fn*>(&mem_00925134))();
+}
+
+}  // namespace
+
+extern void* fn_0065D9F0(void* src_arg, void* self) {
+    std::uint8_t* const src = reinterpret_cast<std::uint8_t*>(src_arg);
+    std::uint8_t* const dst = reinterpret_cast<std::uint8_t*>(self);
+
+    std::uint8_t* src_begin = lift_field<std::uint8_t*>(src, 0x4);
+    std::uint8_t* src_end = lift_field<std::uint8_t*>(src, 0x8);
+
+    // Element count = (src.end - src.begin) >> 6, or 0 when src.begin is null.
+    std::ptrdiff_t count = 0;
+    if (src_begin != nullptr) {
+        count = (src_end - src_begin) >> 6;
+    }
+
+    lift_field<std::uint8_t*>(dst, 0x4) = nullptr;
+    lift_field<std::uint8_t*>(dst, 0x8) = nullptr;
+    lift_field<std::uint8_t*>(dst, 0xC) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (static_cast<std::uint32_t>(count) > 0x3FFFFFFu) {
+        ext_00405FB0(nullptr);
+    }
+
+    try {
+        std::uint8_t* storage = ext_0065D140(self, static_cast<std::uint32_t>(count), 0);
+        std::uint8_t* storage_end = storage + (count << 6);
+
+        lift_field<std::uint8_t*>(dst, 0x4) = storage;
+        lift_field<std::uint8_t*>(dst, 0x8) = storage;
+        lift_field<std::uint8_t*>(dst, 0xC) = storage_end;
+
+        // Source range validity checks (MSVC CRT invalid-parameter guards).
+        src_begin = lift_field<std::uint8_t*>(src, 0x4);
+        src_end = lift_field<std::uint8_t*>(src, 0x8);
+        if (!(src_begin <= src_end)) {
+            call_invalid_parameter();
+        }
+        if (!(src_begin <= src_end)) {
+            call_invalid_parameter();
+        }
+
+        // The original stack-argument slot is overwritten with a zeroed low byte
+        // before being pushed as the two trailing arguments.
+        std::uint32_t slot = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(src_arg));
+        slot &= 0xFFFFFF00u;
+
+        std::uint8_t* dst_begin = lift_field<std::uint8_t*>(dst, 0x4);
+        std::uint8_t* copy_end = ext_00480DD0(src_begin, src_end, dst_begin, self, slot, slot);
+        lift_field<std::uint8_t*>(dst, 0x8) = copy_end;
+    } catch (...) {
+        ext_004E3110(self);
+        ext_006A6DD2();
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_0065D9F0
