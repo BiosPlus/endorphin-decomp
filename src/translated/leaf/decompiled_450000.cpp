@@ -3618,3 +3618,24 @@ void* __thiscall fn_00450120(void* self, const void* key, int index) {
     return result;
 }
 } // namespace lift_00450120
+
+// [0x00459300] sub_00459300 (151 bytes)
+namespace lift_00459300 {
+extern void __thiscall ext_00440EE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_00493D90(void* self);
+
+// @name Unknown::initFromArgsAndRect_00459300
+// @class Unknown
+// @summary Forwards five dwords to sub_00440EE0, packs four floats into a local rect, installs vtable 0x93794c on self, clears the byte at +0x8E, calls vfunc_3 on the rect, and returns self.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x8e uint8_t field_0x8e
+void* __thiscall fn_00459300(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             float f0, float f1, float f2, float f3) {
+    float tmp[4] = {f0, f1, f2, f3};
+    ext_00440EE0(self, a0, a1, a2, a3, a4);
+    *reinterpret_cast<uint32_t*>(self) = 0x93794c;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(self) + 0x8e) = 0;
+    ext_00493D90(tmp);
+    return self;
+}
+} // namespace lift_00459300
