@@ -6252,3 +6252,45 @@ bool __thiscall fn_00705830(void* self, uint32_t arg) {
     return true;
 }
 } // namespace lift_00705830
+
+// [0x0070DB50]
+namespace lift_0070DB50 {
+// Callees and globals referenced by the original asm.
+extern void* __thiscall ext_006BAAF0(void* self, void* out, uint32_t mode);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void* __thiscall ext_006BA920(void* self, void* dst, uint32_t count);
+extern int32_t __thiscall ext_006BA7A0(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern char mem_00AABEA4[];
+
+// 0x4c-byte string object passed by value on the stack.
+struct alignas(8) Str4c {
+    unsigned char bytes[0x4c];
+};
+
+// @name copyWithShapeSuffix_0070DB50
+// @summary Copies the trimmed string argument into out, appending " (Shape)" unless it already ends with it; returns out.
+void* __stdcall fn_0070DB50(void* out, Str4c src) {
+    alignas(8) unsigned char trimmed[0x4c];
+    alignas(8) unsigned char shape[0x4c];
+    alignas(8) unsigned char tail[0x4c];
+
+    ext_006BAAF0(&src, trimmed, 0);
+    ext_006B9D80(shape, mem_00AABEA4);
+    int32_t n = ext_006B99C0(shape);
+    void* t = ext_006BA920(trimmed, tail, static_cast<uint32_t>(n));
+    bool needSuffix = ext_006BA7A0(t, shape) != 0;
+    ext_006B9D70(tail);
+    if (needSuffix) {
+        ext_006BA1C0(trimmed, shape);
+    }
+    ext_006B9D20(out, trimmed);
+    ext_006B9D70(shape);
+    ext_006B9D70(trimmed);
+    ext_006B9D70(&src);
+    return out;
+}
+} // namespace lift_0070DB50
