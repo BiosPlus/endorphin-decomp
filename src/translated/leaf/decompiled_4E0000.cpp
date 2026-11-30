@@ -4630,3 +4630,54 @@ uint32_t __cdecl fn_004E9540(void* vec, uint32_t flags, void* outVec) {
     return hasBit3 | hasBit2;
 }
 } // namespace lift_004E9540
+
+// [0x004E2FE0]
+namespace lift_004E2FE0 {
+// @name Unknown::resetChildrenAndClearField2C
+// @class Unknown
+// @summary Forwards to child slots at +0x1A4/+0x1A8, iterates 0x68-byte entries calling vtable +0x3C and +0x80 on entry->+0x40, and zeroes float +0x2C.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x1A4 void* field_0x1A4
+// @field Unknown +0x1A8 void* field_0x1A8
+
+
+extern void ext_005E12F0(void* self);
+extern const char* mem_00A8F2B8;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+void fn_004E2FE0(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    if (void* child1 = lift_field<void*>(self, 0x1A4)) {
+        ext_005E12F0(child1);
+    }
+    if (void* child2 = lift_field<void*>(self, 0x1A8)) {
+        ext_005E12F0(child2);
+    }
+
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+    while (cur != end) {
+        void* obj = *reinterpret_cast<void**>(cur);
+        void* target = lift_field<void*>(obj, 0x40);
+        void** vtbl = *reinterpret_cast<void***>(target);
+
+        std::string s(mem_00A8F2B8);
+        using Fn3C = void(__thiscall*)(void*, std::string*);
+        reinterpret_cast<Fn3C>(vtbl[0x3C / sizeof(void*)])(target, &s);
+
+        using Fn80 = void(__thiscall*)(void*);
+        vtbl = *reinterpret_cast<void***>(target);
+        reinterpret_cast<Fn80>(vtbl[0x80 / sizeof(void*)])(target);
+
+        cur += 0x68;
+    }
+
+    lift_field<float>(self, 0x2C) = 0.0f;
+}
+} // namespace lift_004E2FE0
