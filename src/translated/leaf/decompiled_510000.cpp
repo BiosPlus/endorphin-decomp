@@ -3580,3 +3580,92 @@ void fn_00516D20(void* arg0) {
     ext_00516BE0(&label, mem_00951EE4);
 }
 } // namespace lift_00516D20
+
+// [0x005148F0] sub_005148F0 (249 bytes)
+namespace lift_005148F0 {
+// Known callee 0x00405FB0: throwErrorFromLiteral
+extern void ext_00405FB0(void* self);
+// Known callee 0x00519D50: allocate_8byte_elements
+extern void* ext_00519D50(uint32_t count);
+extern void ext_004148F0(const void* begin, const void* end, void* dst, void* self, uint32_t count, uint32_t flag);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline const void* addrToPtr(uint32_t a) {
+    return reinterpret_cast<const void*>(static_cast<uintptr_t>(a));
+}
+
+inline void* addrToMutPtr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+} // namespace
+
+// @name PairVector::reserve
+// @class PairVector
+// @summary Reserves capacity for at least newCap 8-byte elements, reallocating and moving existing elements if needed.
+// @field PairVector +0x04 uint32_t begin
+// @field PairVector +0x08 uint32_t end
+// @field PairVector +0x0c uint32_t capacityEnd
+void fn_005148F0(void* self, uint32_t newCap) {
+    if (newCap > 0x1FFFFFFFu) {
+        ext_00405FB0(nullptr);
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t cap = 0;
+    if (begin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x0c) - begin) >> 3);
+    }
+    if (cap >= newCap) {
+        return;
+    }
+
+    void* newBuf = ext_00519D50(newCap);
+    try {
+        uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (lift_field<uint32_t>(self, 0x04) > end) {
+            callInvalidParameter();
+        }
+        uint32_t curBegin = lift_field<uint32_t>(self, 0x04);
+        if (curBegin > lift_field<uint32_t>(self, 0x08)) {
+            callInvalidParameter();
+        }
+        ext_004148F0(addrToPtr(curBegin), addrToPtr(end), newBuf, self, newCap, 0);
+    } catch (...) {
+        ext_006A5C5C(newBuf);
+        ext_006A6DD2(nullptr, nullptr);
+        throw;
+    }
+
+    uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
+    uint32_t count = 0;
+    if (oldBegin != 0) {
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - oldBegin) >> 3);
+    }
+    if (oldBegin != 0) {
+        ext_006A5C5C(addrToMutPtr(oldBegin));
+    }
+
+    uint32_t newBase = ptrToAddr(newBuf);
+    lift_field<uint32_t>(self, 0x0c) = newBase + 8u * newCap;
+    lift_field<uint32_t>(self, 0x08) = newBase + 8u * count;
+    lift_field<uint32_t>(self, 0x04) = newBase;
+}
+} // namespace lift_005148F0
