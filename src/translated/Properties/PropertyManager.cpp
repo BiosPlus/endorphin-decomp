@@ -190,3 +190,71 @@ void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00675A00
+
+// [0x006758E0] Properties::PropertyManager::vfunc_2 (277 bytes)
+namespace lift_006758E0 {
+// Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (Copies a (value, object) pair into self; value comes from virtual slot 0x70 of the source object, or 0 if there is no object.)
+extern void* (__thiscall* ext_0041CF00)(void* self, void* src);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 — operator new(size).)
+extern void* (__cdecl* ext_006A5C62)(uint32_t size);
+// Known callee 0x006720A0: sub_006720A0 (18B; fills a by-value (value, object) temporary from its argument.)
+extern void (__thiscall* ext_006720A0)(void* self, void* value);
+// Known callee 0x006A0360: sub_006A0360 (Initializes object via ext_006657F0, sets vtable 0x0098FCB4, populates fields from four by-value handle/value pairs, and cleans up temporary handles.)
+extern void* (__thiscall* ext_006A0360)(void* self, void* a0, void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (Dispatches through the delegate at +0x00 when set; otherwise drains/destroys the argument object based on its state.)
+extern void (__thiscall* ext_00666670)(void* self, void* arg);
+extern void* mem_00B599BC;
+
+// (value, object) pair as used by the copy helpers.
+struct LiftPair {
+    uint32_t value;
+    void*    obj;
+};
+
+// @name Properties::PropertyManager::vfunc_2
+// @class Properties::PropertyManager
+// @summary Copies the pair at arg0+0x48 and, when its value differs from arg1, builds a new helper object from it and this->+0x40, then dispatches through this->+0x0C.
+// @field Properties::PropertyManager +0x0C void* field_0x0C
+// @field Properties::PropertyManager +0x40 uint32_t field_0x40
+void fn_006758E0(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* src = static_cast<uint8_t*>(arg0) + 0x48;
+    void* src_obj = lift_field<void*>(src, 0x4);
+    if (src_obj == nullptr || src_obj == mem_00B599BC) {
+        return;
+    }
+
+    LiftPair tmp{};
+    ext_0041CF00(&tmp, src);
+
+    // Query the pair's object (vtable slot 3); its result is written to tmp.value.
+    using QueryFn = uint8_t (__thiscall*)(void* self, void* out);
+    void** vt = *static_cast<void***>(tmp.obj);
+    uint8_t ok = reinterpret_cast<QueryFn>(vt[3])(tmp.obj, &tmp.value);
+
+    if (ok != static_cast<uint8_t>(arg1)) {
+        void* result = nullptr;
+        void* block = ext_006A5C62(0x28);
+        if (block != nullptr) {
+            LiftPair a{};
+            LiftPair b{};
+            LiftPair c{};
+            ext_006720A0(&a, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
+            ext_006720A0(&b, arg0);
+            ext_0041CF00(&c, &tmp);
+            result = ext_006A0360(block,
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(c.value)), c.obj,
+                                  lift_field<uint32_t>(self, 0x40), 0,
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(b.value)), b.obj,
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(a.value)), a.obj);
+        }
+        ext_00666670(lift_field<void*>(self, 0x0C), result);
+    }
+
+    // Release the queried object (vtable slot 0x78 / 4 = 30).
+    if (tmp.obj != nullptr) {
+        using ReleaseFn = void (__thiscall*)(void* self, void* out);
+        void** rvt = *static_cast<void***>(tmp.obj);
+        reinterpret_cast<ReleaseFn>(rvt[30])(tmp.obj, &tmp.value);
+    }
+}
+} // namespace lift_006758E0
