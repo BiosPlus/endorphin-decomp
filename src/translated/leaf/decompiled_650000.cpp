@@ -7142,3 +7142,75 @@ void fn_0065ECB0(void* self) {
     ext_0065D130(self);
 }
 } // namespace lift_0065ECB0
+
+// [0x0065F100] (232 bytes)
+namespace lift_0065F100 {
+extern uint32_t ext_0065D440(void* self);
+extern void* __thiscall ext_00662310(void* self, void* arg1, void* arg2);
+extern void ext_0065ECB0(void* self);
+extern void ext_0065D130(void);
+
+// @name Unknown::Unknown
+// @class Unknown
+// @summary Constructs an Unknown object by zeroing six vector triples, initializing a list at +0x60 and two ListIterators at +0x6c and +0xcc, calling sub_0065ECB0 and sub_0065D130, and setting +0x138 to 1.0f and +0x12c to 1.
+// @field Unknown +0x04 uint32_t vec0_begin
+// @field Unknown +0x08 uint32_t vec0_end
+// @field Unknown +0x0c uint32_t vec0_cap
+// @field Unknown +0x14 uint32_t vec1_begin
+// @field Unknown +0x18 uint32_t vec1_end
+// @field Unknown +0x1c uint32_t vec1_cap
+// @field Unknown +0x24 uint32_t vec2_begin
+// @field Unknown +0x28 uint32_t vec2_end
+// @field Unknown +0x2c uint32_t vec2_cap
+// @field Unknown +0x34 uint32_t vec3_begin
+// @field Unknown +0x38 uint32_t vec3_end
+// @field Unknown +0x3c uint32_t vec3_cap
+// @field Unknown +0x44 uint32_t vec4_begin
+// @field Unknown +0x48 uint32_t vec4_end
+// @field Unknown +0x4c uint32_t vec4_cap
+// @field Unknown +0x54 uint32_t vec5_begin
+// @field Unknown +0x58 uint32_t vec5_end
+// @field Unknown +0x5c uint32_t vec5_cap
+// @field Unknown +0x60 uint32_t list_60
+// @field Unknown +0x64 uint32_t list_60_head
+// @field Unknown +0x68 uint32_t list_60_size
+// @field Unknown +0x6c uint8_t[0x60] iter_6c
+// @field Unknown +0xcc uint8_t[0x60] iter_cc
+// @field Unknown +0x12c uint8_t field_0x12c
+// @field Unknown +0x138 float field_0x138
+void* __thiscall fn_0065F100(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    for (uint32_t off = 0x04; off <= 0x54; off += 0x10) {
+        lift_field<uint32_t>(self, off + 0x00) = 0;
+        lift_field<uint32_t>(self, off + 0x04) = 0;
+        lift_field<uint32_t>(self, off + 0x08) = 0;
+    }
+
+    void* const list = base + 0x60;
+    const uint32_t head = ext_0065D440(list);
+    lift_field<uint32_t>(list, 0x04) = head;
+    lift_field<uint32_t>(list, 0x08) = 0;
+
+    uint32_t iter1[2] = {
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list)),
+        *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(head))
+    };
+    ext_00662310(base + 0x6c, self, iter1);
+
+    const uint32_t head2 = lift_field<uint32_t>(list, 0x04);
+    uint32_t iter2[2] = {
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list)),
+        *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(head2))
+    };
+    ext_00662310(base + 0xcc, self, iter2);
+
+    ext_0065ECB0(self);
+    ext_0065D130();
+
+    lift_field<float>(self, 0x138) = 1.0f;
+    lift_field<uint8_t>(self, 0x12c) = 1;
+
+    return self;
+}
+} // namespace lift_0065F100
