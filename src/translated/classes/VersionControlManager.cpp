@@ -91,3 +91,73 @@ void fn_004A97D0(void* self, void* root) {
     }
 }
 } // namespace lift_004A97D0
+
+// [0x004A9900]
+namespace lift_004A9900 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (thiscall, one C-string argument; searches a vector at +0x3c, returns item or sentinel).
+extern void* ext_0063EFE0(void* self, const char* name);
+// Known callee 0x004275E0: assignVirtualString (cdecl; vtable[2] on obj yields a temp std::string assigned into dst).
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x004A96E0: FindStringTableIndex (cdecl, one std::string key; returns matching table index or 0).
+extern uint32_t ext_004A96E0(const void* key);
+// Known callee 0x0063F530: named-entry finder (thiscall, three stack DWORD args; returns DWORD).
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x004A9760: NameTableFindIndex (thiscall by call site, one std::string argument; returns index).
+extern int ext_004A9760(void* self, const void* name);
+// NUL-terminated string literal at 0x009414D0 (.rdata), used as the lookup name.
+extern const char mem_009414D0[];
+// MSVCP80 import slots (std::string ctor/dtor/c_str/operator=) referenced by the original asm; metadata only.
+extern int mem_00924FDC;
+extern int mem_00924FE8;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+
+// @name VersionControlManager::vfunc_1
+// @class VersionControlManager
+// @summary Looks up a named entry from obj, maps sentinel results to 0x00B53B30, stores the string-table index at +0x4, then fills the four DWORD slots at +0x8..+0x14 by looking up each of the four string-table entries through the resolved object.
+// @field VersionControlManager +0x04 uint32_t field_0x4
+// @field VersionControlManager +0x08 uint32_t field_0x8
+// @field VersionControlManager +0x0C uint32_t field_0xC
+// @field VersionControlManager +0x10 uint32_t field_0x10
+// @field VersionControlManager +0x14 uint32_t field_0x14
+void __thiscall fn_004A9900(void* self, void* obj) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    std::string key;   // original stack string at esp+0x2c
+    std::string name;  // original stack string at esp+0x10
+
+    void* item = ext_0063EFE0(obj, mem_009414D0);
+    ext_004275E0(&key, item);
+    lift_field<uint32_t>(base, 0x4) = ext_004A96E0(&key);
+
+    uint32_t result = ext_0063F530(obj, 0x009414C8u, 0u, 1u);
+
+    // Sentinel values collapse to 0x00B53B30; any other result passes through unchanged.
+    uint32_t ctx = result;
+    if (result == 0x00B53A34u || result == 0x00B53B30u || result == 0x00B53AB0u ||
+        result == 0x00B53A70u || result == 0x00B53AF0u) {
+        ctx = 0x00B53B30u;
+    }
+    void* ctxObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ctx));
+
+    // Four 28-byte std::string table entries at 0x00ADF290 .. 0x00ADF2F4.
+    for (int i = 0; i < 4; ++i) {
+        const std::string* entry =
+            reinterpret_cast<const std::string*>(static_cast<uintptr_t>(0x00ADF290u + 28u * i));
+        void* found = ext_0063EFE0(ctxObj, entry->c_str());
+
+        std::string tmp;
+        void** vt = *reinterpret_cast<void***>(found);
+        using VFn = void* (*)(void*, void*);
+        void* ret = reinterpret_cast<VFn>(vt[2])(found, &tmp);
+        name = *static_cast<std::string*>(ret);
+
+        lift_field<uint32_t>(base, 0x8 + 4 * i) =
+            static_cast<uint32_t>(ext_004A9760(self, &name));
+    }
+}
+} // namespace lift_004A9900
