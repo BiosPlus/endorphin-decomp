@@ -4549,3 +4549,50 @@ int fn_00456510(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int3
     }
 }
 } // namespace lift_00456510
+
+// [0x00457100] sub_00457100 (163 bytes)
+namespace lift_00457100 {
+// Known callee 0x00455F40: Unknown::returnTrueIfNeitherCheckMatches_00455F40 (Returns 1 only if both ext_00455CB0 and ext_004090C0 return 0 for self; otherwise returns 0.)
+extern int __fastcall ext_00455F40(void* self);
+// Callee 0x00455D40 (sub_00455D40): pushed as (self, idx, out) in the loop and (self, idx) on the hit path.
+extern int __fastcall ext_00455D40(void* self, int32_t idx, RECT* out = nullptr);
+// Known callee 0x00456510: Unknown::setRectAndAdjustEdgeByHitCode (Writes the four ints into the RECT at the last argument, optionally inflates it, calls sub_00455CB0 on this, then moves one RECT edge by this+0xF8 according to hit code (a5 - 10) and this+0x94 flag bits.)
+extern int __fastcall ext_00456510(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t* rect);
+extern uint32_t mem_00925690; // IAT slot: USER32!GetWindowRect
+extern uint32_t mem_00925628; // IAT slot: USER32!PtInRect
+
+using GetWindowRectFn = int(__stdcall*)(HWND hwnd, RECT* rect);
+using PtInRectFn = int(__stdcall*)(const RECT* rect, POINT pt);
+
+// @name Unknown::hitTestWindowRectHitCodes_00457100
+// @class Unknown
+// @summary Gets the window rect, returns 1 if ext_00455F40 is set, else probes four hit codes and returns the callee result of the first one whose adjusted edge rect contains the point (arg1, arg2); returns 1 if none match.
+// @field Unknown +0x20 HWND hwnd
+int fn_00457100(void* self, int32_t arg1, int32_t arg2) {
+    RECT windowRect{};
+    RECT hitRect{};
+
+    auto getWindowRect = reinterpret_cast<GetWindowRectFn>(static_cast<uintptr_t>(mem_00925690));
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    getWindowRect(hwnd, &windowRect);
+
+    if (ext_00455F40(self) != 0) {
+        return 1;
+    }
+
+    auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+    for (int32_t idx = 0; idx < 4; ++idx) {
+        const int32_t hitCode = ext_00455D40(self, idx, &hitRect);
+        const int32_t adjusted = ext_00456510(self, windowRect.top, windowRect.right,
+                                              windowRect.bottom, hitRect.left, hitCode,
+                                              reinterpret_cast<int32_t*>(self));
+        if (adjusted != 0) {
+            const POINT pt{arg1, arg2};
+            if (ptInRect(&hitRect, pt) != 0) {
+                return ext_00455D40(self, idx);
+            }
+        }
+    }
+    return 1;
+}
+} // namespace lift_00457100
