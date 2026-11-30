@@ -2611,3 +2611,75 @@ void __thiscall fn_004DB070(void* self, void* arg1) {
     }
 }
 } // namespace lift_004DB070
+
+// [0x004D0360]
+namespace lift_004D0360 {
+// @name Unknown::loadTransformData_004D0360
+// @class Unknown
+// @summary Clears the object's name string, zeroes 14 floats, and populates name, two vec3s, and two vec4s from a named-entry container.
+// @field Unknown +0x00 std::string name
+// @field Unknown +0x1c float[3] field_0x1c
+// @field Unknown +0x28 float[4] field_0x28
+// @field Unknown +0x38 float[4] field_0x38
+// @field Unknown +0x48 float[3] field_0x48
+
+
+    extern uint32_t mem_00924EA8;
+    extern uint32_t mem_00A9F838;
+    extern uint32_t mem_00A9F1B0;
+    extern uint32_t mem_00A9F054;
+    extern uint32_t mem_00A9F37C;
+    extern uint32_t mem_00A9EE44;
+
+    uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+    void __cdecl ext_004275E0(void* dst, uint32_t obj);
+    uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3);
+    float* __cdecl ext_0067EFD0(void* outVec3, uint32_t val);
+    float* __cdecl ext_0067F080(void* outVec4, uint32_t val);
+
+static uint32_t normalizeSentinel(uint32_t val) {
+    if (val == 0x00B53A34u || val == 0x00B53B30u || val == 0x00B53AB0u ||
+        val == 0x00B53A70u || val == 0x00B53AF0u) {
+        return 0x00B53B30u;
+    }
+    return val;
+}
+
+void __thiscall sub_004D0360(uint8_t* self, void* node) {
+    using ClearStringFn = void(__thiscall*)(void*);
+    reinterpret_cast<ClearStringFn>(mem_00924EA8)(self);
+
+    for (size_t off = 0x1c; off <= 0x50; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+
+    uint32_t nameObj = ext_0063EFE0(node, mem_00A9F838);
+    ext_004275E0(self, nameObj);
+
+    uint8_t tempBuf[16];
+
+    uint32_t v1 = normalizeSentinel(ext_0063F530(node, mem_00A9F1B0, 0, 1));
+    float* p1 = ext_0067EFD0(tempBuf, v1);
+    for (int i = 0; i < 3; ++i) {
+        lift_field<float>(self, 0x1c + i * 4) = p1[i];
+    }
+
+    uint32_t v2 = normalizeSentinel(ext_0063F530(node, mem_00A9F054, 0, 1));
+    float* p2 = ext_0067F080(tempBuf, v2);
+    for (int i = 0; i < 4; ++i) {
+        lift_field<float>(self, 0x28 + i * 4) = p2[i];
+    }
+
+    uint32_t v3 = normalizeSentinel(ext_0063F530(node, mem_00A9F37C, 0, 1));
+    float* p3 = ext_0067F080(tempBuf, v3);
+    for (int i = 0; i < 4; ++i) {
+        lift_field<float>(self, 0x38 + i * 4) = p3[i];
+    }
+
+    uint32_t v4 = normalizeSentinel(ext_0063F530(node, mem_00A9EE44, 0, 1));
+    float* p4 = ext_0067EFD0(tempBuf, v4);
+    for (int i = 0; i < 3; ++i) {
+        lift_field<float>(self, 0x48 + i * 4) = p4[i];
+    }
+}
+} // namespace lift_004D0360
