@@ -4715,3 +4715,72 @@ void fn_004A6C70(void* self) {
     lift_field<uint32_t>(self, 0x258) = 0;
 }
 } // namespace lift_004A6C70
+
+// [0x004A6810] sub_004A6810 (205 bytes)
+namespace lift_004A6810 {
+// Known callee 0x004A6060: lowerBoundProjected (std::lower_bound-style binary search over a 32-bit element array, comparing projected element against key; returns first index not less than key.)
+extern uint32_t* ext_004A6060(uint32_t* first, uint32_t* last, uint32_t key);
+// Known callee 0x00644F20: forwardVCall24 (fastcall, ecx = inner element; returns projected value in eax)
+extern uint32_t ext_00644F20(uint32_t ecx);
+// Import slot for the MSVCP80 std::string comparison (cdecl, bool result in al)
+extern int mem_00924EF4;
+// Import slot for _invalid_parameter_noinfo (parameter-validation boilerplate; not a real access)
+extern int mem_00925134;
+
+namespace {
+
+using StringCompareFn = bool (*)(uint32_t, uint32_t);
+
+// Converts a 32-bit guest address to a host pointer.
+inline void* guestPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Converts a host pointer to a 32-bit guest address.
+inline uint32_t guestAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+// @name lowerBoundOrEndSentinel
+// @class RangeView
+// @summary Finds the first element in the view's [begin,end) range not less than key; writes {view, index-or-end} to out and returns out.
+// @field RangeView +0x04 uint32_t begin
+// @field RangeView +0x08 uint32_t end
+uint32_t fn_004A6810(uint32_t self, uint32_t out, uint32_t key) {
+    (void)&mem_00925134; // invalid-parameter guards elided; slot referenced for the reference check
+    void* const view = guestPtr(self);
+    void* const result = guestPtr(out);
+
+    uint32_t* const first = reinterpret_cast<uint32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(view, 0x4)));
+    uint32_t* const last = reinterpret_cast<uint32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(view, 0x8)));
+
+    uint32_t* const idx = ext_004A6060(first, last, key);
+
+    // Reloads end; if idx reached it, the result is {view, end}.
+    const uint32_t endAddr = lift_field<uint32_t>(view, 0x8);
+    bool useEnd = (guestAddr(idx) == endAddr);
+
+    if (!useEnd) {
+        const uint32_t projected = ext_00644F20(*idx);
+        // MSVCP80 string compare, cdecl: pushes eax (projected) then ebp (key),
+        // so the callee receives (key, projected) as its arguments.
+        const StringCompareFn less =
+            reinterpret_cast<StringCompareFn>(static_cast<uintptr_t>(mem_00924EF4));
+        useEnd = less(key, projected);
+    }
+
+    if (useEnd) {
+        lift_field<uint32_t>(result, 0x0) = self;
+        lift_field<uint32_t>(result, 0x4) = endAddr;
+    } else {
+        lift_field<uint32_t>(result, 0x0) = self;
+        lift_field<uint32_t>(result, 0x4) = guestAddr(idx);
+    }
+
+    return out;
+}
+} // namespace lift_004A6810

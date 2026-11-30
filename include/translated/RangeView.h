@@ -8,7 +8,9 @@
 // Recovered field layout for RangeView:
 namespace lifted_layout {
 struct RangeView_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x0041A700)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0041A700)
+    // +0x4   uint32_t                 begin  (evidence: 0x004A6810) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0041A700) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x004A6810) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0041A700) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout
