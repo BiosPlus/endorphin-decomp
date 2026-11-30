@@ -6710,3 +6710,40 @@ void* __thiscall fn_006405C0(void* self, const char* arg0) {
     return self;
 }
 } // namespace lift_006405C0
+
+// [0x0064E8C0]
+namespace lift_0064E8C0 {
+// @name clampVelocityWithJointLimitStep
+// @summary Advances a velocity by dt from a base point, clamps the resulting point through the joint limit, and writes back the velocity recomputed from the clamped point
+// @field Self +0x00 void* vtable
+
+extern void* mem_00B55748;
+extern float __thiscall ext_006488F0(const void* self);
+extern void __thiscall ext_006946C0(void* self, float* out);
+extern void __thiscall ext_0064E7C0(void* self, float* vec);
+
+void __thiscall sub_0064E8C0(void* self, float* vec) {
+    float dt = ext_006488F0(mem_00B55748);
+
+    float pos[3] = {0.0f, 0.0f, 0.0f};
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto get_pos = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x38 / 4]);
+    get_pos(self, pos);
+
+    float base[3] = {0.0f, 0.0f, 0.0f};
+    ext_006946C0(pos, base);
+
+    float next[3] = {
+        base[0] + vec[0] * dt,
+        base[1] + vec[1] * dt,
+        base[2] + vec[2] * dt,
+    };
+
+    ext_0064E7C0(self, next);
+
+    float inv_dt = 1.0f / dt;
+    vec[0] = (next[0] - base[0]) * inv_dt;
+    vec[1] = (next[1] - base[1]) * inv_dt;
+    vec[2] = (next[2] - base[2]) * inv_dt;
+}
+} // namespace lift_0064E8C0
