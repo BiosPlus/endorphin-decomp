@@ -4196,3 +4196,88 @@ int32_t fn_006CAE80(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     return oldCount;
 }
 } // namespace lift_006CAE80
+
+// [0x006CE720] sub_006CE720 (224 bytes)
+namespace lift_006CE720 {
+// Known callee 0x006CA2F0: sub_006CA2F0 (Clears a paged block array by freeing all allocated 0x400-byte blocks and the page table, resetting state fields, and notifying the embedded RangeTracker.)
+extern void ext_006CA2F0(void* self, void* edx);
+// Known callee 0x006CA500: Unknown::disableAndReserveElems_006CA500 (Clears the enabled flag via 0x006D0370 (flag 0), then grows the chunk table to hold n elements via 0x006CA570.)
+extern void ext_006CA500(void* self, int32_t n);
+// Known callee 0x006CA540: Unknown::setValueAndEnable (Resets two range fields to sentinel values, bumps the counter at +0x18, stores the stack argument at +0x24, then calls ext_006D0370 with flag 1 and returns its result.)
+extern uint32_t ext_006CA540(void* self, uint32_t value);
+// Known callee 0x006D03E0: sub_006D03E0 (Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.)
+extern void ext_006D03E0(void* self, void* edx, uint32_t mask, int32_t value);
+
+// @name Unknown::copyStateFrom_006CE720
+// @class Unknown
+// @summary Copies state from a source object into self; when flag is set, also deep-copies the chunk table (256-dword chunks) and re-initialises the range state, otherwise clears self first. Bumps the counter at +0x18 and notifies the RangeTracker at +0x54.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+//
+// Calling convention: __fastcall, self in ecx, (src, flag) on the stack (ret 8).
+// Source-side offsets read: +0x08..+0x10, +0x14, +0x20 (chunk table), +0x24 (count),
+// +0x30..+0x3C, +0x40, +0x48, +0x4C, +0x50.
+void fn_006CE720(void* self, void* /*edx*/, void* src, uint32_t flag) {
+    const bool clearFirst = (static_cast<uint8_t>(flag) == 0);
+    if (clearFirst) {
+        ext_006CA2F0(self, nullptr);
+    }
+
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(src, 0x14);
+
+    if (static_cast<uint8_t>(flag) != 0) {
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(src, 0x24));
+        ext_006CA500(self, n);
+
+        if (n != 0) {
+            // Number of 0x400-byte chunks to copy: last index = (n - 1) / 100 (signed).
+            const int32_t last = (n - 1) / 100;
+            if (last >= 0) {
+                const auto* srcTable = reinterpret_cast<const uint32_t*>(
+                    static_cast<uintptr_t>(lift_field<uint32_t>(src, 0x20)));
+                const auto* dstTable = reinterpret_cast<const uint32_t*>(
+                    static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x20)));
+                for (int32_t k = 0; k <= last; ++k) {
+                    const auto* srcChunk = reinterpret_cast<const uint32_t*>(
+                        static_cast<uintptr_t>(srcTable[k]));
+                    auto* dstChunk = reinterpret_cast<uint32_t*>(
+                        static_cast<uintptr_t>(dstTable[k]));
+                    std::memcpy(dstChunk, srcChunk, 0x100 * sizeof(uint32_t));
+                }
+            }
+        }
+
+        ext_006CA540(self, lift_field<uint32_t>(src, 0x24));
+    }
+
+    // Copy the 3-dword block at +0x08..+0x10.
+    lift_field<uint32_t>(self, 0x08) = lift_field<uint32_t>(src, 0x08);
+    lift_field<uint32_t>(self, 0x0C) = lift_field<uint32_t>(src, 0x0C);
+    lift_field<uint32_t>(self, 0x10) = lift_field<uint32_t>(src, 0x10);
+
+    lift_field<uint32_t>(self, 0x40) = lift_field<uint32_t>(src, 0x40);
+    lift_field<uint32_t>(self, 0x48) = lift_field<uint32_t>(src, 0x48);
+    lift_field<uint32_t>(self, 0x4C) = lift_field<uint32_t>(src, 0x4C);
+    lift_field<uint32_t>(self, 0x50) = lift_field<uint32_t>(src, 0x50);
+    lift_field<uint32_t>(self, 0x30) = lift_field<uint32_t>(src, 0x30);
+    lift_field<uint32_t>(self, 0x34) = lift_field<uint32_t>(src, 0x34);
+    lift_field<uint32_t>(self, 0x38) = lift_field<uint32_t>(src, 0x38);
+
+    lift_field<uint32_t>(self, 0x18) = lift_field<uint32_t>(self, 0x18) + 1u;
+    lift_field<uint32_t>(self, 0x3C) = lift_field<uint32_t>(src, 0x3C);
+
+    ext_006D03E0(self, nullptr, 0x10u, -1);
+}
+} // namespace lift_006CE720
