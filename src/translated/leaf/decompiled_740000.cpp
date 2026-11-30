@@ -1554,3 +1554,42 @@ void* __thiscall fn_0074B6F0(void* self, DWORD arg1) {
     return self;
 }
 } // namespace lift_0074B6F0
+
+// [0x00742D10] sub_00742D10 (192 bytes)
+namespace lift_00742D10 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00725E40: Unknown::initTempsAndValidate_00725E40 (If this+0x1e8 is set, builds two temporaries and validates them via ext_006BA780; clears the flag on success and returns the validation result.)
+extern bool ext_00725E40(void* self, int32_t arg);
+// Known callee 0x0079E8A0: dispatchGlobalEvent0x34538402 (Dispatches event 0x34538402 with two arguments to the global dispatcher if initialized.)
+extern void ext_0079E8A0(void* arg1, uint32_t arg2);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+
+// @name validateAndNotify_00742D10
+// @summary Checks the flag at inner+0x1ec of the object at self+0xac; if set, runs the getter/validator chain and dispatches event 0x10 on the inner object, returning whether the flag is now clear.
+// @field Owner +0xac void* field_0xac
+// @field Unknown +0x1e8 uint8_t field_0x1e8
+// @field Unknown +0x1ec uint8_t field_0x1ec
+bool fn_00742D10(void* self) {
+    uint8_t* const inner = static_cast<uint8_t*>(lift_field<void*>(self, 0xac));
+
+    alignas(8) uint8_t temp[0x14] = {};   // stack object at esp+0x14, destroyed via ext_006B9D70
+
+    if (lift_field<uint8_t>(inner, 0x1ec) == 0) {
+        ext_006B9D70(temp);
+        return true;
+    }
+
+    const int32_t v = ext_006E7460(temp);
+    if (ext_00725E40(inner + 0x4, v)) {
+        ext_006B9D70(temp);
+        return true;
+    }
+
+    ext_0079E8A0(inner, 0x10);
+    const bool cleared = lift_field<uint8_t>(lift_field<void*>(self, 0xac), 0x1ec) == 0;
+    ext_006B9D70(temp);
+    return cleared;
+}
+} // namespace lift_00742D10

@@ -33,6 +33,7 @@ struct Owner_Fields {
     // +0x60  uint8_t                  list_head_container  (evidence: 0x00662210)
     // +0x64  void*                    list_sentinel  (evidence: 0x00662210)
     // +0xA4  int32_t                  field_0xa4  (evidence: 0x007F0E30)
+    // +0xAC  void*                    field_0xac  (evidence: 0x00742D10)
     // +0xB0  void*                    field_0xb0  (evidence: 0x007CAF70)
     // +0xBC  void*                    linked  (evidence: 0x0051EC40)
     // +0xE8  uint8_t                  field_0xE8[8]  (evidence: 0x00437230)
