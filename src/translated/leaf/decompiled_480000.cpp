@@ -5718,3 +5718,31 @@ extern void fn_0048CE40()
     ext_0048C7E0(self, 0x93c688);
 }
 } // namespace lift_0048CE40
+
+// [0x0048D390]
+namespace lift_0048D390 {
+extern void ext_0048B4C0(void* self);
+extern void ext_0048CB80(uint8_t* first, uint8_t* last, void* a, void* b);
+extern void ext_006A5C5C(void* p);
+
+// @name Container::destroy
+// @class Container
+// @summary Releases sub-object at +0x10, destroys and frees the element array at +0x04..+0x08, then clears the pointers.
+// @field Container +0x04 uint8_t* begin
+// @field Container +0x08 uint8_t* end
+// @field Container +0x0C uint8_t* capEnd
+void sub_0048D390(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    ext_0048B4C0(base + 0x10);
+    uint8_t* first = *reinterpret_cast<uint8_t**>(base + 0x4);
+    if (first != nullptr) {
+        uint8_t* last = *reinterpret_cast<uint8_t**>(base + 0x8);
+        ext_0048CB80(first, last, self, self);
+        ext_006A5C5C(*reinterpret_cast<void**>(base + 0x4));
+    }
+    *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xC) = 0;
+}
+} // namespace lift_0048D390
