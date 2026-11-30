@@ -5183,3 +5183,105 @@ void __thiscall fn_0045C3E0(void* self, uint32_t hParent, void* node) {
     }
 }
 } // namespace lift_0045C3E0
+
+// [0x0045C620]
+namespace lift_0045C620 {
+extern uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
+extern void* __thiscall ext_006A6826(void* self, void* outStr, uint32_t hItem);
+extern void __thiscall ext_004026E0(void* this_ptr);
+extern uint32_t __thiscall ext_0045BD30(void* self, uint32_t hParent, const void* targetName);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925694;
+extern void* mem_00924FF0;
+extern void* mem_00924300;
+extern void* mem_009242F4;
+extern void* mem_00925134;
+
+// @name CTreeCtrl::findItemByPath
+// @class CTreeCtrl
+// @summary Finds a tree item by splitting a path string and traversing matching child items from the root.
+// @field CTreeCtrl +0x20 uint32_t m_hWnd
+uint32_t __thiscall fn_0045C620(void* self, const void* pathStr) {
+    struct MsvcVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* end_cap;
+    };
+
+    using CtorCStrFn = void(__thiscall*)(void*, const char*);
+    using DtorFn = void(__thiscall*)(void*);
+    using SendMessageFn = uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using CStrFn = const char*(__thiscall*)(const void*);
+    using CStringCStrFn = const char*(__thiscall*)(void*);
+    using CStringDtorFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    MsvcVec vec{};
+    uint8_t tempDelim[0x1C]{};
+    const char* delim = reinterpret_cast<const char*>(0x0092AB70);
+    reinterpret_cast<CtorCStrFn>(mem_00924FE4)(tempDelim, delim);
+    ext_00665570(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pathStr)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempDelim)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec)),
+                 nullptr);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(tempDelim);
+
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    uint32_t hCurrent = reinterpret_cast<SendMessageFn>(mem_00925694)(hwnd, 0x110A, 0, 0);
+
+    bool matchedRoot = false;
+    if (hCurrent != 0) {
+        uint8_t cstrBuf[0x10]{};
+        void* itemText = ext_006A6826(self, cstrBuf, hCurrent);
+        const char* targetCStr = reinterpret_cast<CStrFn>(mem_00924FF0)(pathStr);
+        const char* itemCStr = reinterpret_cast<CStringCStrFn>(mem_00924300)(itemText);
+        matchedRoot = (std::strcmp(itemCStr, targetCStr) == 0);
+        reinterpret_cast<CStringDtorFn>(mem_009242F4)(cstrBuf);
+    }
+
+    if (matchedRoot) {
+        ext_004026E0(&vec);
+        return hCurrent;
+    }
+
+    uint8_t* esi = vec.begin;
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    if (esi > vec.end) {
+        invalidParam();
+    }
+
+    for (;;) {
+        uint8_t* edi = vec.end;
+        if (vec.begin > edi) {
+            invalidParam();
+        }
+        if (esi == edi) {
+            break;
+        }
+        if (esi >= vec.end) {
+            invalidParam();
+        }
+        hCurrent = ext_0045BD30(self, hCurrent, esi);
+        if (hCurrent == 0) {
+            break;
+        }
+        if (esi >= vec.end) {
+            invalidParam();
+        }
+        esi += 0x1C;
+    }
+
+    if (vec.begin != nullptr) {
+        for (uint8_t* cur = vec.begin; cur != vec.end; cur += 0x1C) {
+            reinterpret_cast<DtorFn>(mem_00924FF4)(cur);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+
+    return hCurrent;
+}
+} // namespace lift_0045C620
