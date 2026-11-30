@@ -3936,3 +3936,42 @@ void __thiscall sub_00698EC0(void* self, char val) {
     ext_0041A8B0(self, &val);
 }
 } // namespace lift_00698EC0
+
+// [0x0069B790]
+namespace lift_0069B790 {
+// @name U32Vector::assignFill
+// @class U32Vector
+// @summary Resets the three vector pointers, allocates n 32-bit elements, and fills them with *val; empty when n is 0.
+// @field U32Vector +0x04 uint32_t* field_0x04
+// @field U32Vector +0x08 uint32_t* field_0x08
+// @field U32Vector +0x0C uint32_t* field_0x0C
+
+
+extern void ext_00405FB0();
+extern uint32_t* ext_004A59A0(uint32_t count, uint32_t zero);
+
+void fn_0069B790(void* self, uint32_t n, const uint32_t* val) {
+    lift_field<uint32_t*>(self, 0x04) = nullptr;
+    lift_field<uint32_t*>(self, 0x08) = nullptr;
+    lift_field<uint32_t*>(self, 0x0C) = nullptr;
+
+    if (n == 0) {
+        return;
+    }
+
+    if (n > 0x3FFFFFFFu) {
+        ext_00405FB0();
+    }
+
+    uint32_t* dst = ext_004A59A0(n, 0);
+    lift_field<uint32_t*>(self, 0x0C) = dst + n;
+    lift_field<uint32_t*>(self, 0x04) = dst;
+    lift_field<uint32_t*>(self, 0x08) = dst;
+
+    for (uint32_t i = 0; i < n; ++i) {
+        dst[i] = *val;
+    }
+
+    lift_field<uint32_t*>(self, 0x08) = dst + n;
+}
+} // namespace lift_0069B790
