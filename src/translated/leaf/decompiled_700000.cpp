@@ -6905,3 +6905,35 @@ void* __thiscall fn_0070FC30(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0070FC30
+
+// [0x00706A70]
+namespace lift_00706A70 {
+extern uint32_t mem_00B5E400;
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+
+// @name getSlotValueForTarget
+// @summary Looks up a validated slot entry's value at +0x04 in self or a resolved target object.
+// @field Target +0x10 void* field_0x10
+// @field Target +0x14 uint32_t field_0x14
+uint32_t __thiscall fn_00706A70(void* self, uint32_t arg1, uint32_t arg2) {
+    void* target = self;
+    if (arg2 != static_cast<uint32_t>(-1) && arg2 != mem_00B5E400) {
+        uint32_t resolved = ext_006FC6E0(arg2);
+        target = ext_006FA5A0(self, resolved);
+    }
+
+    uint32_t index = lift_field<uint32_t>(target, 0x14) + arg1;
+    uint8_t* table = lift_field<uint8_t*>(target, 0x10);
+    uint8_t* slot = table + index * 12;
+
+    uint32_t* entry = *reinterpret_cast<uint32_t**>(slot + 0x4);
+    if (!entry) {
+        return 0;
+    }
+    if (entry[0] != *reinterpret_cast<uint32_t*>(slot)) {
+        return 0;
+    }
+    return entry[1];
+}
+} // namespace lift_00706A70
