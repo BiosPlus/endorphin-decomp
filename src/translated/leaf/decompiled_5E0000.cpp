@@ -3352,3 +3352,61 @@ void fn_005EBC10(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_005EBC10
+
+// [0x005EBCF0] sub_005EBCF0 (221 bytes)
+namespace lift_005EBCF0 {
+// Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
+extern uint8_t ext_00410390(uint32_t self);
+// Known callee 0x00587350: Unknown::propagateToChildren38
+extern void ext_00587350(void* self, uint32_t arg);
+// Known callee 0x005872C0: Unknown::propagateToChildren
+extern void ext_005872C0(void* self, uint32_t arg);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag
+extern void ext_00586D00(void* self);
+// Known callee 0x005E1610: Unknown::scaleXyzMinusSelf_005E1610
+extern void ext_005E1610(void* self, const float* scale, float* out);
+// IAT slot for _invalid_parameter_noinfo (CRT guard; bounds-check path omitted, metadata only)
+extern int mem_00925134;
+
+// @name Unknown::propagateToChildrenWithScale
+// @class Unknown
+// @summary Propagates arg down the child-pointer array: picks the propagate variant by predicate at +0x18C, marks the subtree, calls vtable[35], then for each child computes a scaled-delta transform, calls the child's sub-object vfunc, and recurses.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x0C void* subObject
+// @field Unknown +0x18C uint32_t predicateTarget
+// @field Unknown +0x1D4 uint32_t childrenBegin
+// @field Unknown +0x1D8 uint32_t childrenEnd
+void fn_005EBCF0(void* self, uint32_t arg) {
+    (void)&mem_00925134;
+
+    if (lift_field<uint32_t>(self, 0x18C) != 0 &&
+        ext_00410390(lift_field<uint32_t>(self, 0x18C)) != 0) {
+        ext_00587350(self, arg);
+    } else {
+        ext_005872C0(self, arg);
+    }
+
+    ext_00586D00(self);
+
+    void** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void (*)(void*)>(vt[35])(self);
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x1D4);
+    while (cur != lift_field<uint32_t>(self, 0x1D8)) {
+        uint32_t childBits = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(childBits));
+
+        float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        ext_005E1610(child,
+                     reinterpret_cast<const float*>(static_cast<uintptr_t>(arg)),
+                     out);
+
+        void* sub = static_cast<uint8_t*>(child) + 0x0C;
+        void** subVt = *reinterpret_cast<void***>(sub);
+        reinterpret_cast<void (*)(void*, float*)>(subVt[2])(sub, out);
+
+        fn_005EBCF0(child, arg);
+        cur += 4;
+    }
+}
+} // namespace lift_005EBCF0
