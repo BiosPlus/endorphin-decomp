@@ -4780,3 +4780,67 @@ void* fn_00544FD0(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_00544FD0
+
+// [0x00545680]
+namespace lift_00545680 {
+// @name sub_00545680
+// @summary Constructor-style init: base-initializes self, sets vtables, constructs three subobjects at +0xa4, +0x16c, and +0x254, zeroes state at +0x340..+0x350, registers subobjects with +0x98, and initializes +0x168 to 0.05f.
+// @field Self +0x00 uint32_t vtable
+// @field Self +0x98 uint32_t subobj_98_vtable
+// @field Self +0x9C uint32_t field_0x9C
+// @field Self +0xA0 void* field_0xA0
+// @field Self +0xA4 uint8_t subobj_A4
+// @field Self +0x168 float field_0x168
+// @field Self +0x16C uint8_t subobj_16C
+// @field Self +0x254 uint8_t subobj_254
+// @field Self +0x33C uint8_t subobj_33C
+// @field Self +0x340 uint32_t field_0x340
+// @field Self +0x344 uint32_t field_0x344
+// @field Self +0x348 uint32_t field_0x348
+// @field Self +0x34C uint8_t field_0x34C
+// @field Self +0x350 uint32_t field_0x350
+
+
+extern void* ext_005436B0(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_00547220(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_00546FA0(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_005371F0();
+extern void* ext_0053FFC0(void* self, uint32_t a1, void* a2, void* a3, uint32_t a4);
+extern void ext_005434E0(void* self, void* a1);
+
+extern const float mem_009499C8;
+
+void* fn_00545680(void* self, uint32_t a1, uint32_t a2) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* subobj_98 = base + 0x98;
+    void* subobj_A4 = base + 0xA4;
+    void* subobj_16C = base + 0x16C;
+    void* subobj_254 = base + 0x254;
+    void* subobj_33C = base + 0x33C;
+
+    ext_005436B0(self, a1, a2);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095688C;
+    lift_field<uint32_t>(self, 0x98) = 0x0095678C;
+
+    ext_00547220(subobj_A4, a1, a2);
+    ext_00546FA0(subobj_16C, a1, a2);
+    ext_0053FFC0(subobj_254, a1, ext_005371F0(), subobj_33C, a2);
+
+    lift_field<uint32_t>(self, 0x340) = 0;
+    lift_field<uint32_t>(self, 0x344) = 0;
+    lift_field<uint32_t>(self, 0x348) = 0;
+    lift_field<uint8_t>(self, 0x34C) = 1;
+    lift_field<uint32_t>(self, 0x350) = 0;
+
+    ext_005434E0(subobj_A4, subobj_98);
+    ext_005434E0(subobj_16C, subobj_98);
+    ext_005434E0(subobj_254, subobj_98);
+
+    lift_field<float>(self, 0x168) = mem_009499C8;
+    lift_field<void*>(self, 0xA0) = subobj_A4;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+
+    return self;
+}
+} // namespace lift_00545680
