@@ -4351,3 +4351,46 @@ void fn_0085A430(void* self, uint32_t index) {
     }
 }
 } // namespace lift_0085A430
+
+// [0x0085A650] sub_0085A650 (96 bytes)
+namespace lift_0085A650 {
+// Known callee 0x0085A430: Unknown::removeEntryAndCompact_0085A430 (Removes entry `index` from the 100-byte entry array at self+0x10: releases its referenced sub-entries, frees its sub-array, shifts later entries down, and shrinks the LocalAlloc'd array (resize result stored only if non-NULL or the array is now empty).)
+extern void ext_0085A430(void* self, uint32_t index);
+// Known callee 0x0085A130: RemapTable::removeIndexAndRemap (Removes slot `index` from a handle-backed table: remaps all stored indices referring to it, frees its sub-entries, shifts the later slots down and shrinks the LocalAlloc'd slot array.)
+extern void ext_0085A130(void* self, uint32_t index);
+// Known callee 0x00859FC0: removeEntryAndRemapIndices (Removes entry `index` from the 8-byte entry array (freeing its block), then remaps all stored indices that reference the removed slot and shrinks/reallocates the array.)
+extern void ext_00859FC0(void* self, uint32_t index);
+// Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
+extern uint32_t ext_00859730(void* hMem);
+
+// @name Unknown::releaseAllEntries_0085A650
+// @class Unknown
+// @summary Drains three counted entry arrays by repeatedly removing their last element, then frees the block itself via LocalFree.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+void fn_0085A650(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+
+    // while (count@+0x04 != 0) remove_430(self, count - 1);
+    while (*reinterpret_cast<uint32_t*>(base + 0x04) != 0) {
+        uint32_t idx = *reinterpret_cast<uint32_t*>(base + 0x04) - 1;
+        ext_0085A430(self, idx);
+    }
+
+    // while (count@+0x08 != 0) remove_130(self, count - 1);
+    while (*reinterpret_cast<uint32_t*>(base + 0x08) != 0) {
+        uint32_t idx = *reinterpret_cast<uint32_t*>(base + 0x08) - 1;
+        ext_0085A130(self, idx);
+    }
+
+    // while (count@+0x0C != 0) remove_9FC0(self, count - 1);
+    while (*reinterpret_cast<uint32_t*>(base + 0x0C) != 0) {
+        uint32_t idx = *reinterpret_cast<uint32_t*>(base + 0x0C) - 1;
+        ext_00859FC0(self, idx);
+    }
+
+    // Free the block itself (result discarded, matching the original asm).
+    (void)ext_00859730(self);
+}
+} // namespace lift_0085A650
