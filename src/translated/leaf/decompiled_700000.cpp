@@ -5564,3 +5564,29 @@ void fn_00702AF0(void* self, double value) {
     fn(child, value);
 }
 } // namespace lift_00702AF0
+
+// [0x0070BCC0] sub_0070BCC0 (80 bytes)
+namespace lift_0070BCC0 {
+// @name Unknown::SetValueTriple
+// @class Unknown
+// @summary Resolves a child object via GetValueIfCountPositive, converts three doubles at values[0..2] to floats, and applies each through sub-object setters (ext_006C9870, ext_006C9890, ext_006C98B0) followed by ext_006CD330.
+
+void* __thiscall ext_006DC460(void* self);
+void* __thiscall ext_006C9870(void* self, float val);
+void* __thiscall ext_006C9890(void* self, float val);
+void* __thiscall ext_006C98B0(void* self, float val);
+void* __thiscall ext_006CD330(void* self);
+
+extern void* __thiscall fn_0070BCC0(void* self, const double* values) {
+    void* base = ext_006DC460(self);
+
+    void* h0 = ext_006C9870(base, static_cast<float>(values[0]));
+    ext_006CD330(h0);
+
+    void* h1 = ext_006C9890(base, static_cast<float>(values[1]));
+    ext_006CD330(h1);
+
+    void* h2 = ext_006C98B0(base, static_cast<float>(values[2]));
+    return ext_006CD330(h2);
+}
+} // namespace lift_0070BCC0
