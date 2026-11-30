@@ -3184,3 +3184,52 @@ void fn_005DEE60(void* self, const char* name) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
 }
 } // namespace lift_005DEE60
+
+// [0x005DF030] sub_005DF030 (169 bytes)
+namespace lift_005DF030 {
+// Callees: each is __thiscall (self in ecx, one stack argument, callee-cleaned).
+extern void __thiscall ext_005DDDE0(void* self, const char* a1);
+extern void __thiscall ext_005DDE90(void* self, const char* name);
+extern void __thiscall ext_005DDF40(void* self, const char* name);
+extern void __thiscall ext_005DDFF0(void* self, const char* name);
+extern void __thiscall ext_005DE0A0(void* self, const char* name);
+extern void __thiscall ext_005DE150(void* self, const char* name);
+extern void __thiscall ext_005DE200(void* self, const char* text);
+extern void __thiscall ext_005DE2B0(void* self, const char* name);
+extern void __thiscall ext_005DE360(void* self, const char* name);
+extern void __thiscall ext_005DE410(void* self, const char* a1);
+// __thiscall(this, uint32_t* out, const void* arg): stores its result into *out and returns out.
+extern void* __thiscall ext_005DEF10(void* self, uint32_t* out, const void* arg);
+
+// Data-table DWORDs (pointers to name strings / static objects) read as values.
+extern uint32_t mem_00A9F640;
+extern uint32_t mem_00A9F9B4;
+extern uint32_t mem_00A9F60C;
+extern uint32_t mem_00A9F684;
+extern uint32_t mem_00A9F688;
+extern uint32_t mem_00A9FA20;
+
+// Interpret a 32-bit image address (as stored in the binary) as a C string pointer.
+static inline const char* as_cstr(uint32_t va) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+}
+
+// @name Unknown::RegisterStaticNameTable_005DF030
+// @summary Builds a helper string object from literal 0x00A8F20C via ext_005DEF10 (result lands in this+0x08), then inserts eleven fixed names into that sorted vector through the ext_ insert helpers.
+void fn_005DF030(void* self) {
+    // Output slot for ext_005DEF10; the insert helpers take its address as `this`.
+    uint32_t slot = 0;
+    ext_005DEF10(self, &slot, nullptr);
+
+    ext_005DDDE0(&slot, as_cstr(mem_00A9F640));
+    ext_005DDE90(&slot, as_cstr(mem_00A9F9B4));
+    ext_005DDF40(&slot, as_cstr(mem_00A9F60C));
+    ext_005DDFF0(&slot, as_cstr(mem_00A9F684));
+    ext_005DE0A0(&slot, as_cstr(mem_00A9F688));
+    ext_005DE150(&slot, as_cstr(mem_00A9FA20));
+    ext_005DE200(&slot, as_cstr(0x00968D38));
+    ext_005DE2B0(&slot, as_cstr(0x00968D30));
+    ext_005DE360(&slot, as_cstr(0x00968D28));
+    ext_005DE410(&slot, as_cstr(0x00968D20));
+}
+} // namespace lift_005DF030
