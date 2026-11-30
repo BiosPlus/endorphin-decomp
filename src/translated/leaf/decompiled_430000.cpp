@@ -11145,3 +11145,121 @@ void __thiscall fn_00434930(void* self) {
     ext_00493D30(matcher2);
 }
 } // namespace lift_00434930
+
+// [0x00436FA0]
+namespace lift_00436FA0 {
+extern void* ext_006A5EDE(void);
+extern void __thiscall ext_006A64F0(void* self, void* out_str, uint32_t section, uint32_t entry, uint32_t def);
+extern void* ext_006A5E00(void* hwnd);
+extern void __thiscall ext_006A5E4E(void* self, int insert_after, int x, int y, int cx, int cy, uint32_t flags);
+extern void __thiscall ext_006A5E72(void* self, int cmd_show);
+extern int __fastcall ext_0042F970(void* self, int edx_unused, void* src);
+extern void ext_00456C20(void* self, uint32_t arg);
+extern void __thiscall ext_006A6538(void* self, const char* text);
+extern int __thiscall ext_006A6532(void* self, uint32_t section, uint32_t entry, int def);
+extern void __thiscall ext_00436A50(void* self, int arg, uint8_t flag);
+extern void __thiscall ext_004310E0(void* self, const char* arg);
+
+extern uint32_t mem_0093A080;
+extern uint32_t mem_0093A084;
+extern uint32_t mem_0093A088;
+extern uint32_t mem_0093A08C;
+extern const char mem_0092F8E4[];
+extern const char mem_0092FB54[];
+extern int mem_009242F0;
+extern int mem_009242F4;
+extern int mem_00924300;
+extern int mem_0092521C;
+extern int mem_009256FC;
+extern int mem_00925690;
+
+// @name Unknown::initMainWindow
+// @class Unknown
+// @summary Restores window placement from profile or defaults to 2/3 of desktop, loads document/title, and updates state flags.
+// @field Unknown +0xf4 uint8_t field_0xf4
+// @field Unknown +0xf5 uint8_t field_0xf5
+void __thiscall fn_00436FA0(void* self, uint8_t flag, const char* str_arg) {
+    using cstr_ctor_t = void(__thiscall*)(void*, const char*);
+    using cstr_dtor_t = void(__thiscall*)(void*);
+    using cstr_cstr_t = const char*(__thiscall*)(void*);
+    using sscanf_t = int(__cdecl*)(const char*, const char*, ...);
+    using get_desktop_t = void*(__stdcall*)(void);
+    using get_rect_t = int(__stdcall*)(void*, int32_t*);
+
+    auto cstr_ctor = reinterpret_cast<cstr_ctor_t>(&mem_009242F0);
+    auto cstr_dtor = reinterpret_cast<cstr_dtor_t>(&mem_009242F4);
+    auto cstr_cstr = reinterpret_cast<cstr_cstr_t>(&mem_00924300);
+    auto fn_sscanf = reinterpret_cast<sscanf_t>(&mem_0092521C);
+    auto fn_get_desktop = reinterpret_cast<get_desktop_t>(&mem_009256FC);
+    auto fn_get_rect = reinterpret_cast<get_rect_t>(&mem_00925690);
+
+    bool used_default_rect = false;
+    int32_t n_state = 1;
+    int32_t width = 0;
+    int32_t height = 0;
+    int32_t x = 0;
+    int32_t y = 0;
+    void* str_profile = nullptr;
+    void* str_title = nullptr;
+
+    void* app = ext_006A5EDE();
+    void* app_inner = *reinterpret_cast<void**>(static_cast<char*>(app) + 4);
+    ext_006A64F0(app_inner, &str_profile, mem_0093A080, mem_0093A084, 0);
+
+    int parsed = fn_sscanf(cstr_cstr(&str_profile), mem_0092F8E4, &n_state, &x, &y, &width, &height);
+    if (parsed != 5 || static_cast<uint32_t>(width - 1) > 0x7FFEu || height <= 0 || height >= 0x8000) {
+        void* h_desktop = fn_get_desktop();
+        void* desktop_wnd = ext_006A5E00(h_desktop);
+        void* hwnd = *reinterpret_cast<void**>(static_cast<char*>(desktop_wnd) + 0x20);
+        int32_t rc[4] = {};
+        fn_get_rect(hwnd, rc);
+        width = (rc[2] * 2) / 3;
+        height = (rc[3] * 2) / 3;
+        x = (rc[2] - width) / 2;
+        y = (rc[3] - height) / 2;
+        used_default_rect = true;
+    }
+
+    ext_006A5E4E(self, 0, x, y, width, height, 0x14);
+
+    if (n_state != 1 && n_state != 3) {
+        n_state = 1;
+    }
+
+    app = ext_006A5EDE();
+    app_inner = *reinterpret_cast<void**>(static_cast<char*>(app) + 4);
+    *reinterpret_cast<int32_t*>(static_cast<char*>(app_inner) + 0x4C) = n_state;
+
+    if (flag != 0) {
+        ext_006A5E72(self, 1);
+        if (n_state == 3) {
+            ext_006A5E72(self, 3);
+        }
+    }
+
+    cstr_ctor(&str_title, str_arg);
+    if (ext_0042F970(self, 0, const_cast<char*>(cstr_cstr(&str_title))) != 0) {
+        ext_00456C20(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr_cstr(&str_title))));
+        ext_006A6538(self, cstr_cstr(&str_title));
+    }
+
+    app = ext_006A5EDE();
+    app_inner = *reinterpret_cast<void**>(static_cast<char*>(app) + 4);
+    int val1 = ext_006A6532(app_inner, mem_0093A080, mem_0093A088, 0);
+    uint8_t b1 = (val1 != 0) ? 1 : 0;
+    *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0xF4) = b1;
+    ext_00436A50(self, b1, 0);
+
+    app = ext_006A5EDE();
+    app_inner = *reinterpret_cast<void**>(static_cast<char*>(app) + 4);
+    int val2 = ext_006A6532(app_inner, mem_0093A080, mem_0093A08C, 1);
+    *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0xF5) = (val2 != 0) ? 1 : 0;
+
+    if (used_default_rect) {
+        ext_004310E0(self, mem_0092FB54);
+    }
+
+    cstr_dtor(&str_title);
+    cstr_dtor(&str_profile);
+}
+} // namespace lift_00436FA0
