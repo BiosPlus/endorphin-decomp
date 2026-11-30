@@ -7605,3 +7605,58 @@ int32_t fn_0043CCB0(void* self, int32_t arg) {
     return 0;
 }
 } // namespace lift_0043CCB0
+
+// [0x0043D900] sub_0043D900 (173 bytes)
+namespace lift_0043D900 {
+extern int mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925628;  // IAT slot: USER32!PtInRect
+
+// @name Unknown::findHitElementReverse_0043D900
+// @class Unknown
+// @summary Walks a vector-like pointer array at this+0x94..+0x98 from back to front and returns the first element whose RECT at +0x60 contains the POINT argument, or NULL.
+// @field Unknown +0x94 uint32_t vecBegin
+// @field Unknown +0x98 uint32_t vecEnd
+void* fn_0043D900(void* self, const POINT* pt) {
+    using InvalidParamFn = void(__cdecl*)();
+    using PtInRectFn = BOOL(__stdcall*)(const RECT*, POINT);
+
+    auto invalidParam = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    auto ptInRect = *reinterpret_cast<PtInRectFn*>(&mem_00925628);
+
+    // 32-bit guest addresses stored in the container.
+    auto toPtr = [](uint32_t addr) {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+    };
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x98);  // vecEnd
+
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x94);
+        uint32_t end = lift_field<uint32_t>(self, 0x98);
+        if (begin > end) {
+            invalidParam();
+        }
+        if (cur == begin) {
+            return nullptr;
+        }
+        if (cur <= begin) {
+            invalidParam();
+        }
+
+        uint32_t slot = cur - 4;
+        if (slot >= end) {
+            invalidParam();
+        }
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(toPtr(slot));
+        if (ptInRect(reinterpret_cast<const RECT*>(toPtr(elem + 0x60)), *pt)) {
+            return toPtr(elem);
+        }
+
+        if (cur <= lift_field<uint32_t>(self, 0x94)) {
+            invalidParam();
+        }
+        cur = slot;
+    }
+}
+} // namespace lift_0043D900
