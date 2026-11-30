@@ -3508,3 +3508,35 @@ void fn_0063BD20(void* self, const char* name) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_0063BD20
+
+// [0x0063BDD0] sub_0063BDD0 (165 bytes)
+namespace lift_0063BDD0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B52B08;
+extern int mem_00B52B04;
+// MSVCP80 std::string ctor/dtor IAT slots; replaced by the portable std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorThrowingWithStaticSource_0063BDD0
+// @class Unknown
+// @summary Copies the C string name into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present; a function-local static guard initializes the static source object on first use.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063BDD0(void* self, const char* name) {
+    // Function-local static initialization: guard bit 0 of mem_00B52B08.
+    if ((mem_00B52B08 & 1) == 0) {
+        mem_00B52B08 |= 1;
+        // The original pushes no stack argument before this call; 0 is a placeholder.
+        ext_0067A670(&mem_00B52B04, 0);
+        mem_00B52B04 = 0x97b88c;
+    }
+
+    (void)&mem_00924FE4;  // std::string(const char*) ctor slot
+    std::string tmp(name);
+    (void)&mem_00924FF4;  // std::string dtor slot
+    ext_00475960(lift_field<void*>(self, 0), &tmp, &mem_00B52B04, true);
+}
+} // namespace lift_0063BDD0
