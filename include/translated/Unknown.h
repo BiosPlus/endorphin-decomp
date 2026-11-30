@@ -356,6 +356,7 @@ struct Unknown_Fields {
     // +0x4   DWORD                    elemBegin  (evidence: 0x006867B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (head sentinel node pointer; its first word is the first element)  (evidence: 0x005DFEE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  embedded_array  (evidence: 0x00789C60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 end  (evidence: 0x006640A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entries  (evidence: 0x007B3120) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    entries  (evidence: 0x0085BEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
@@ -606,7 +607,7 @@ struct Unknown_Fields {
     // +0x8   char* field_0x08 (owned string pointer, replaced on each call)  (evidence: 0x007110C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (payload passed to recursive call)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  callbacks  (evidence: 0x0079E6F0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 capacity  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x006B9A00, 0x006B9C10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 capacity  (evidence: 0x006640A0, 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x006B9A00, 0x006B9C10) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child  (evidence: 0x0041C710, 0x00441020, 0x0044B660, 0x0044B680, 0x0044B760, 0x0048A8F0, 0x0053A5E0, 0x005A2BD0, 0x00682DE0, 0x00687230, 0x006FADF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child08  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  childCountA  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x8

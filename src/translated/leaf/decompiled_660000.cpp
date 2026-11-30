@@ -9414,3 +9414,81 @@ void* fn_00669210(void* self, void* ret, const void* s) {
     return ret;
 }
 } // namespace lift_00669210
+
+// [0x006640A0] sub_006640A0 (350 bytes)
+namespace lift_006640A0 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+
+// MSVCR80!_invalid_parameter_noinfo via IAT slot.
+extern void* mem_00925134;
+// MSVCP80 operator+(const string&, const string&) (cdecl, sret) via IAT slot.
+extern void* mem_00924FD0;
+// MSVCP80 std::string::c_str (thiscall) via IAT slot.
+extern void* mem_00924FF0;
+// KERNEL32!FindFirstFileA via IAT slot.
+extern void* mem_009241C4;
+// MSVCP80 std::string::string(const char*) (thiscall) via IAT slot.
+extern void* mem_00924FE4;
+// MSVCP80 std::string destructor (thiscall) via IAT slot.
+extern void* mem_00924FF4;
+// KERNEL32!FindNextFileA via IAT slot.
+extern void* mem_009241C8;
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::appendFindFileNames_006640A0
+// @class Unknown
+// @summary Unless appendFlag is set, truncates the string vector at self; then concatenates a2 + a3 into a search path, runs FindFirstFileA/FindNextFileA over it, and push_backs each found file name onto the vector.
+// @field Unknown +0x04 uint32_t end
+// @field Unknown +0x08 uint32_t capacity
+void fn_006640A0(void* self, const void* a2, const void* a3, uint8_t appendFlag) {
+    auto invalidParameter = reinterpret_cast<void (*)()>(
+        *reinterpret_cast<void**>(&mem_00925134));
+    auto strConcat = reinterpret_cast<void (*)(void*, const void*, const void*)>(
+        *reinterpret_cast<void**>(&mem_00924FD0));
+    auto strCStr = reinterpret_cast<const char* (__thiscall*)(void*)>(
+        *reinterpret_cast<void**>(&mem_00924FF0));
+    auto strCtorCStr = reinterpret_cast<void (__thiscall*)(void*, const char*)>(
+        *reinterpret_cast<void**>(&mem_00924FE4));
+    auto strDtor = reinterpret_cast<void (__thiscall*)(void*)>(
+        *reinterpret_cast<void**>(&mem_00924FF4));
+    auto findFirst = reinterpret_cast<void* (__stdcall*)(const char*, void*)>(
+        *reinterpret_cast<void**>(&mem_009241C4));
+    auto findNext = reinterpret_cast<int (__stdcall*)(void*, void*)>(
+        *reinterpret_cast<void**>(&mem_009241C8));
+
+    alignas(4) uint32_t retPair[2];   // sret pair written by ext_00406510
+    alignas(4) uint8_t entryStr[0x1c]; // current file name std::string (asm: esp+0x10)
+    alignas(4) uint8_t pathStr[0x1c];  // search path a2 + a3 (asm: esp+0x34)
+    alignas(4) uint8_t findData[0x140]; // WIN32_FIND_DATAA (asm: esp+0x50)
+
+    if (appendFlag == 0) {
+        uint32_t cap = lift_field<uint32_t>(self, 8);
+        if (lift_field<uint32_t>(self, 4) > cap) {
+            invalidParameter();
+        }
+        uint32_t end = lift_field<uint32_t>(self, 4);
+        if (end > lift_field<uint32_t>(self, 8)) {
+            invalidParameter();
+        }
+        ext_00406510(self, addr32(retPair), addr32(self), end, addr32(self), cap);
+    }
+
+    strConcat(pathStr, a2, a3);
+    void* handle = findFirst(strCStr(pathStr), findData);
+    if (reinterpret_cast<intptr_t>(handle) != -1) {
+        do {
+            strCtorCStr(entryStr, reinterpret_cast<const char*>(findData + 0x2c));
+            ext_0040ECB0(self, entryStr);
+            strDtor(entryStr);
+        } while (findNext(handle, findData) != 0);
+    }
+
+    strDtor(pathStr);
+}
+} // namespace lift_006640A0
