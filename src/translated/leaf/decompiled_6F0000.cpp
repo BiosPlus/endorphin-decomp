@@ -4293,3 +4293,66 @@ uint32_t fn_006FADF0(void* self, uint32_t a2, uint32_t a3, uint32_t a4,
     return 1;
 }
 } // namespace lift_006FADF0
+
+// [0x006FC720]
+namespace lift_006FC720 {
+extern void ext_006A5C5C(void* p);
+extern void ext_006F9ED0(void);
+extern void ext_0074ADF0(void* self);
+extern void ext_00782D20(void* self);
+
+extern int mem_00B5E438;
+extern void* mem_00B5E430;
+extern void* mem_00B5E434;
+
+// @name ReleaseGlobalObjectsOnLastRef_006FC720
+// @summary Decrements global refcount; on zero destroys the global object and pointer array (calling element virtual destructors), then releases the global buffer.
+extern void fn_006FC720(void)
+{
+    struct Arr {
+        int count;       // +0x00
+        int f04, f08, f0C;
+        void** items;    // +0x10
+    };
+    typedef void (__thiscall *DtorFn)(void*, int);
+
+    if (--mem_00B5E438 != 0) return;
+
+    void* a = mem_00B5E430;
+    if (a) {
+        ext_00782D20(a);
+        ext_006A5C5C(a);
+        mem_00B5E430 = nullptr;
+    }
+
+    Arr* b = (Arr*)mem_00B5E434;
+    if (b) {
+        for (int i = b->count - 1; i >= 0; --i) {
+            char* item = (char*)b->items[i];
+            if (item) {
+                void** obj = *(void***)(item + 0xc);
+                if (obj) {
+                    void** vtbl = (void**)*obj;
+                    ((DtorFn)vtbl[2])(obj, 1);
+                    b = (Arr*)mem_00B5E434;
+                    *(void**)((char*)b->items[i] + 0xc) = nullptr;
+                    b = (Arr*)mem_00B5E434;
+                }
+            }
+        }
+        if (b->count != 0) {
+            void* first = b->items[0];
+            if (first) {
+                ext_006A5C5C(first);
+                b = (Arr*)mem_00B5E434;
+            }
+        }
+        if (b) {
+            ext_0074ADF0(b);
+            ext_006A5C5C(b);
+        }
+        mem_00B5E434 = nullptr;
+    }
+    ext_006F9ED0();
+}
+} // namespace lift_006FC720
