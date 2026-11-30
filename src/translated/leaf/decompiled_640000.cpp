@@ -7482,3 +7482,68 @@ void* __thiscall fn_00641960(void* self, const int8_t* key_ptr) {
     return bound + 0x10;
 }
 } // namespace lift_00641960
+
+// [0x00641B10]
+namespace lift_00641B10 {
+void* __thiscall ext_0059F5C0(void* self);
+void __cdecl ext_006A6C87(void* fn);
+void* __thiscall ext_00641960(void* self, const char* key);
+
+extern uint8_t mem_00924FD4[];
+
+extern uint8_t mem_00B53BA0[];
+extern uint8_t mem_00B53B94[];
+extern uint8_t mem_00B53B98[];
+extern uint8_t mem_00B53B9C[];
+extern uint8_t mem_00920690[];
+extern uint8_t mem_0097CD9C[];
+extern uint8_t mem_0097CD94[];
+extern uint8_t mem_0097CD8C[];
+extern uint8_t mem_0097CD84[];
+extern uint8_t mem_0097CD7C[];
+
+// @name getXmlEntityMap
+// @summary Lazily initializes and returns a singleton map of XML special characters to entity strings
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x2D uint8_t is_nil
+void* __cdecl sub_00641B10() {
+    auto* guard = reinterpret_cast<uint32_t*>(mem_00B53BA0);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        void* head = ext_0059F5C0(mem_00B53B94);
+        *reinterpret_cast<void**>(mem_00B53B98) = head;
+        auto* headBytes = reinterpret_cast<uint8_t*>(head);
+        headBytes[0x2D] = 1;
+        *reinterpret_cast<void**>(headBytes + 0x04) = head;
+        *reinterpret_cast<void**>(headBytes + 0x00) = head;
+        *reinterpret_cast<void**>(headBytes + 0x08) = head;
+        *reinterpret_cast<uint32_t*>(mem_00B53B9C) = 0;
+        ext_006A6C87(mem_00920690);
+    }
+
+    if (*reinterpret_cast<uint32_t*>(mem_00B53B9C) == 0) {
+        struct Entry {
+            char key;
+            const void* val;
+        };
+        const Entry entries[] = {
+            {'<', mem_0097CD9C},
+            {'>', mem_0097CD94},
+            {'&', mem_0097CD8C},
+            {'\'', mem_0097CD84},
+            {'"', mem_0097CD7C},
+        };
+        using StringAssignFn = void* (__thiscall*)(void*, const char*);
+        auto stringAssign = *reinterpret_cast<StringAssignFn*>(mem_00924FD4);
+        for (const auto& entry : entries) {
+            char key = entry.key;
+            void* mapped = ext_00641960(mem_00B53B94, &key);
+            stringAssign(mapped, reinterpret_cast<const char*>(entry.val));
+        }
+    }
+
+    return mem_00B53B94;
+}
+} // namespace lift_00641B10
