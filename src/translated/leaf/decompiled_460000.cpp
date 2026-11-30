@@ -5583,3 +5583,53 @@ void __thiscall sub_00462C30(void* self, void* str)
     ext_004629E0(self, str, *(uint32_t*)(sub + 0x0C));
 }
 } // namespace lift_00462C30
+
+// [0x00462C80]
+namespace lift_00462C80 {
+extern DWORD __thiscall ext_00462860(void* self, void* str);
+extern DWORD __thiscall ext_00447530(void* self, DWORD arg);
+extern void __thiscall ext_00462980(void* self, int mode, void* str);
+extern DWORD __thiscall ext_00447540(void* self, DWORD arg);
+extern DWORD __thiscall ext_00447500(void* self, DWORD arg);
+extern DWORD mem_00924FF0;
+extern DWORD mem_009255E0;
+extern char mem_00938D28[];
+extern char mem_00938E24[];
+
+// @name Handler::confirmAndDispatch
+// @class Handler
+// @summary Checks a string via two callbacks; optionally asks the user via MessageBoxA, then dispatches the string through the callback target.
+// @field Handler +0x00 void* callbackTarget
+// @field Handler +0x04 void* subObject
+// (subObject +0x0c is an int mode value; not a Handler member, so not listed as a field.)
+void __thiscall sub_00462C80(void* self, void* str)
+{
+    typedef const char* (__thiscall *CStrFn)(void*);
+    typedef int (__stdcall *MsgBoxFn)(void*, const char*, const char*, unsigned int);
+    CStrFn c_str = *(CStrFn*)&mem_00924FF0;
+    MsgBoxFn msgbox = *(MsgBoxFn*)&mem_009255E0;
+
+    if ((uint8_t)ext_00462860(self, str) == 0) return;
+
+    void* target = *(void**)self;
+    if ((uint8_t)ext_00447530(target, (DWORD)(uintptr_t)c_str(str)) == 0) {
+        char* sub = *(char**)((char*)self + 4);
+        ext_00462980(self, *(int*)(sub + 0x0c), str);
+    }
+
+    target = *(void**)self;
+    if ((uint8_t)ext_00447540(target, (DWORD)(uintptr_t)c_str(str)) == 0) return;
+
+    char* sub = *(char**)((char*)self + 4);
+    if (*(int*)(sub + 0x0c) == 0) return;
+
+    int answer = msgbox(nullptr, (const char*)mem_00938E24, (const char*)mem_00938D28, 4);
+    if (answer != 6) { // IDYES
+        sub = *(char**)((char*)self + 4);
+        if (*(int*)(sub + 0x0c) != 2) return;
+    }
+
+    target = *(void**)self;
+    ext_00447500(target, (DWORD)(uintptr_t)c_str(str));
+}
+} // namespace lift_00462C80
