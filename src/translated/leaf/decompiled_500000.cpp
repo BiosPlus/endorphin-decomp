@@ -9820,3 +9820,84 @@ void* fn_0050E680(void* self, void* a) {
     return a;
 }
 } // namespace lift_0050E680
+
+// [0x0050C950]
+namespace lift_0050C950 {
+extern void ext_00405FB0(void* self);
+extern void* ext_004277B0(uint32_t count);
+extern void* ext_0050B3E0(void* src_begin, void* src_end, void* dst_begin);
+extern void ext_0050B930(void* self, void* begin, void* end);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline void* addrToMutPtr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+} // namespace
+
+// @name StringFloatEntryVector::reserve
+// @class StringFloatEntryVector
+// @summary Reserves capacity for at least newCap 36-byte entries, copy-constructing existing entries into a new buffer and destroying the old ones.
+// @field StringFloatEntryVector +0x04 uint32_t begin
+// @field StringFloatEntryVector +0x08 uint32_t end
+// @field StringFloatEntryVector +0x0c uint32_t capacityEnd
+void fn_0050C950(void* self, uint32_t newCap) {
+    if (newCap > 0x071C71C7u) {
+        ext_00405FB0(self);
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t cap = 0;
+    if (begin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x0c) - begin) / 36);
+    }
+    if (cap >= newCap) {
+        return;
+    }
+
+    void* newBuf = ext_004277B0(newCap);
+    uint32_t newAddr = ptrToAddr(newBuf);
+    try {
+        uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (lift_field<uint32_t>(self, 0x04) > end) {
+            callInvalidParameter();
+        }
+        uint32_t curBegin = lift_field<uint32_t>(self, 0x04);
+        if (curBegin > lift_field<uint32_t>(self, 0x08)) {
+            callInvalidParameter();
+        }
+        ext_0050B3E0(addrToMutPtr(curBegin), addrToMutPtr(end), newBuf);
+    } catch (...) {
+        ext_006A5C5C(newBuf);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
+    uint32_t oldCount = 0;
+    if (oldBegin != 0) {
+        uint32_t oldEnd = lift_field<uint32_t>(self, 0x08);
+        oldCount = static_cast<uint32_t>(
+            static_cast<int32_t>(oldEnd - oldBegin) / 36);
+        ext_0050B930(self, addrToMutPtr(oldBegin),
+                     addrToMutPtr(lift_field<uint32_t>(self, 0x08)));
+        ext_006A5C5C(addrToMutPtr(lift_field<uint32_t>(self, 0x04)));
+    }
+
+    lift_field<uint32_t>(self, 0x0c) = newAddr + newCap * 36u;
+    lift_field<uint32_t>(self, 0x08) = newAddr + oldCount * 36u;
+    lift_field<uint32_t>(self, 0x04) = newAddr;
+}
+} // namespace lift_0050C950
