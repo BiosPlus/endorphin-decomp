@@ -2002,3 +2002,88 @@ extern void __stdcall fn_004F9D30(void* target, int32_t startFrame, int32_t endF
     ext_00586930(target, arg, range);
 }
 } // namespace lift_004F9D30
+
+// [0x004F9F00]
+namespace lift_004F9F00 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __cdecl ext_00664560(const void* src, const void* delim, void* dstA, void* dstB);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+
+extern void* __thiscall ext_basic_string_default_ctor(void* self);                 // mem_00924FE8
+extern void* __thiscall ext_basic_string_cstr_ctor(void* self, const char* s);     // mem_00924FE4
+extern void __thiscall ext_basic_string_dtor(void* self);                          // mem_00924FF4
+extern void* __thiscall ext_basic_string_append(void* self, const void* rhs);      // mem_00924FD8
+extern void* __thiscall ext_basic_string_append_cstr(void* self, const char* s);   // mem_00924ED0
+
+extern int mem_00924FE8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_00924FD8;
+extern int mem_00924ED0;
+extern int mem_0092AB70;
+
+// @name VMCSModes::DefaultImplementation::vfunc_12
+// @class VMCSModes::DefaultImplementation
+// @summary Dispatches a mode string directly if active and flagged, otherwise formats and dispatches indexed mode strings across all slots.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+void __thiscall fn_004F9F00(void* self, const void* arg1, void* arg2, uint8_t arg3) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FD8;
+    (void)&mem_00924ED0;
+
+    uint8_t* deleg = lift_field<uint8_t*>(self, 0x8);
+    uint8_t* inner = lift_field<uint8_t*>(deleg, 0x14);
+    void* target = lift_field<void*>(inner, 0x34);
+    void** target_vtbl = lift_field<void**>(target, 0x0);
+    reinterpret_cast<void(__thiscall*)(void*)>(target_vtbl[0])(target);
+
+    void** arg2_vtbl = lift_field<void**>(arg2, 0x0);
+    uint8_t check = reinterpret_cast<uint8_t(__thiscall*)(void*)>(arg2_vtbl[0x80 / 4])(arg2);
+    if (check != 0 && arg3 != 0) {
+        void** self_vtbl = lift_field<void**>(self, 0x0);
+        reinterpret_cast<void(__thiscall*)(void*, const void*, void*, uint32_t)>(self_vtbl[0x2C / 4])(self, arg1, arg2, 0);
+        return;
+    }
+
+    lift_field<uint8_t>(arg2, 0x1BA) = 0;
+    uint32_t esi = 1;
+    uint8_t* mgr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    uint8_t* sub = lift_field<uint8_t*>(mgr, 0x26C);
+    if (lift_field<uint32_t>(sub, 0x20) < esi) {
+        return;
+    }
+
+    const char* delim = reinterpret_cast<const char*>(&mem_0092AB70);
+    do {
+        alignas(8) uint8_t str1[0x1C];
+        alignas(8) uint8_t str2[0x1C];
+        alignas(8) uint8_t tmp[0x1C];
+
+        ext_basic_string_default_ctor(str1);
+        ext_basic_string_default_ctor(str2);
+        ext_basic_string_cstr_ctor(tmp, delim);
+        ext_00664560(arg1, tmp, str1, str2);
+        ext_basic_string_dtor(tmp);
+
+        void* formatted = ext_00404F00(tmp, static_cast<int32_t>(esi));
+        ext_basic_string_append(str1, formatted);
+        ext_basic_string_dtor(tmp);
+
+        ext_basic_string_append_cstr(str1, delim);
+        ext_basic_string_append(str1, str2);
+
+        void** self_vtbl = lift_field<void**>(self, 0x0);
+        reinterpret_cast<void(__thiscall*)(void*, const void*, void*, uint32_t)>(self_vtbl[0x2C / 4])(self, str1, arg2, esi);
+
+        ext_basic_string_dtor(str2);
+        ext_basic_string_dtor(str1);
+
+        esi += 1;
+        mgr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        sub = lift_field<uint8_t*>(mgr, 0x26C);
+    } while (esi <= lift_field<uint32_t>(sub, 0x20));
+}
+} // namespace lift_004F9F00
