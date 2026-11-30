@@ -2330,3 +2330,68 @@ void* fn_00537250() {
     return esi;
 }
 } // namespace lift_00537250
+
+// [0x0053A810] sub_0053A810 (169 bytes)
+namespace lift_0053A810 {
+// Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
+extern void ext_00528B90(void* self, void* peer);
+// Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
+extern void __fastcall ext_00532B40(void* self);
+// Known callee 0x00661AB0: sub_00661AB0 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D350.)
+extern void ext_00661AB0(uint32_t value);
+
+// Vtable symbols (secondary/primary) and IAT / global slots referenced by the original asm.
+extern int mem_009554EC;
+extern int mem_009554E4;
+extern int mem_009253E8;   // IAT slot for OPENGL32!glDeleteLists
+extern int mem_00AEE8A8;   // global gate checked before calling ext_00661AB0
+
+// @name Unknown::dtor_0053A810
+// @class Unknown
+// @summary Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 void* peer
+// @field Unknown +0x14 void* secondaryVtable
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t glListId
+// @field Unknown +0x38 void* ownedObject
+// @field Unknown +0x04 void* peerBackLink
+extern void __fastcall fn_0053A810(void* self) {
+    // Reset vtables to this class's layout.
+    lift_field<void*>(self, 0x00) = &mem_009554EC;
+    lift_field<void*>(self, 0x14) = &mem_009554E4;
+
+    // Delete the GL display list if one is allocated.
+    uint32_t list = lift_field<uint32_t>(self, 0x34);
+    if (list != 0) {
+        using GlDeleteListsFn = void(__stdcall*)(uint32_t list, int32_t range);
+        auto glDeleteLists = *reinterpret_cast<GlDeleteListsFn*>(&mem_009253E8);
+        glDeleteLists(list, 1);
+    }
+
+    // Release the value at +0x30 through ext_00661AB0 when the gate is set and value is not the sentinel.
+    uint32_t slot30 = lift_field<uint32_t>(self, 0x30);
+    if (slot30 != 0x7fffffffu && mem_00AEE8A8 != 0) {
+        ext_00661AB0(slot30);
+        lift_field<uint32_t>(self, 0x30) = 0x7fffffffu;
+    }
+
+    // If the peer points back at us, clear its link.
+    void* peer = lift_field<void*>(self, 0x08);
+    if (peer != nullptr && lift_field<void*>(peer, 0x04) == self) {
+        ext_00528B90(peer, nullptr);
+    }
+
+    // Release the owned object through its vtable slot 0 with a delete flag of 1.
+    void* owned = lift_field<void*>(self, 0x38);
+    if (owned != nullptr) {
+        using VirtualDtorFn = void(__thiscall*)(void* thisPtr, int32_t flags);
+        void** vtbl = *reinterpret_cast<void***>(owned);
+        auto fn = reinterpret_cast<VirtualDtorFn>(vtbl[0]);
+        fn(owned, 1);
+    }
+
+    // Base-class destructor tail call.
+    ext_00532B40(self);
+}
+} // namespace lift_0053A810
