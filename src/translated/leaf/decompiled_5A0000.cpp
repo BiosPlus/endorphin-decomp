@@ -4923,3 +4923,41 @@ void fn_005A0910(uint32_t first_node, uint32_t first_cont, uint32_t head, uint32
     }
 }
 } // namespace lift_005A0910
+
+// [0x005A0970] sub_005A0970 (94 bytes)
+namespace lift_005A0970 {
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x00621B70: Unknown::clearStringPairVector
+extern void ext_00621B70(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot 0x00925134 holding _invalid_parameter_noinfo; called on invalid iterator state.
+extern void (*mem_00925134)(void);
+
+// @name WalkNodeRange_005A0970
+// @class TreeNode
+// @summary Walks an iterator slot (a1) toward end sentinel a4, invalidating on bad state and clearing/freeing a2->field_0x28.
+// @field TreeNode +0x04 void* field_0x04
+// @field TreeNode +0x28 void* field_0x28
+void fn_005A0970(void* a1, void* a2, void* a3, void* a4) {
+    for (;;) {
+        void* esi = a1;
+        if (esi == nullptr || esi != a3) {
+            mem_00925134();
+        }
+        if (a2 == a4) {
+            return;
+        }
+        ext_00673C20(&a1);
+        if (esi == nullptr || a2 == lift_field<void*>(esi, 0x04)) {
+            mem_00925134();
+        }
+        void* next = lift_field<void*>(a2, 0x28);
+        if (next != nullptr) {
+            ext_00621B70(next);
+            ext_006A5C5C(next);
+        }
+    }
+}
+} // namespace lift_005A0970

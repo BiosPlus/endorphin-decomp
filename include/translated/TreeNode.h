@@ -25,7 +25,7 @@ struct TreeNode_Fields {
     // +0x4   void*                    _Parent  (evidence: 0x0052A650, 0x0055D600) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0041A200, 0x005A0910, 0x00641A40, 0x007D4AA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 field_0x04  (evidence: 0x005AC930) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x004028E0, 0x00402D70, 0x00414E00, 0x00668C90, 0x00674150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x004028E0, 0x00402D70, 0x00414E00, 0x005A0970, 0x00668C90, 0x00674150) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                parent  (evidence: 0x005DF300, 0x00624D30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 parent  (evidence: 0x0041A190, 0x0042C770, 0x005AC8C0, 0x005DF840, 0x005FF000, 0x00624DC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                parent  (evidence: 0x00666C00) // CONFLICT: multiple definitions at +0x4
@@ -79,7 +79,7 @@ struct TreeNode_Fields {
     // +0x28  void*                    entry  (evidence: 0x0047A4E0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00624640) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00674150) // CONFLICT: multiple definitions at +0x28
-    // +0x28  void*                    field_0x28  (evidence: 0x00414E00, 0x005990D0, 0x0059A040, 0x005A0910) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x00414E00, 0x005990D0, 0x0059A040, 0x005A0910, 0x005A0970) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    mapped_value  (evidence: 0x00476360) // CONFLICT: multiple definitions at +0x28
     // +0x28  TreeNode*                prevSibling  (evidence: 0x007D5CB0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t[28]              value  (evidence: 0x004EC160) // CONFLICT: multiple definitions at +0x28
