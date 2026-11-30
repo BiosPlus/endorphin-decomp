@@ -2892,3 +2892,77 @@ void* __thiscall fn_006AF670(void* self, void* arg0, void* arg1, void* arg2) {
     return item;
 }
 } // namespace lift_006AF670
+
+// [0x006AE230]
+namespace lift_006AE230 {
+extern void ext_00673C20(void* self);
+extern void* ext_00673DD0(void* self);
+extern uint32_t ext_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_009242FC;
+extern uintptr_t mem_009242F0;
+extern uintptr_t mem_009548E8;
+extern uintptr_t mem_00924410;
+extern uintptr_t mem_009242F4;
+
+// @name findAndFormatMatchingNode
+// @summary Iterates a list/tree of nodes until matching a target ID, then formats two strings and dispatches via sub_004142A0.
+void fn_006AE230(void* self, void* iter_container, void* iter_node, void* target_ctx, void* arg_30) {
+    struct CStringPlaceholder {
+        uint8_t data[16];
+    };
+
+    typedef void(__thiscall* Ctor0Fn)(void*);
+    typedef void(__thiscall* CtorStrFn)(void*, const char*);
+    typedef void(__cdecl* FormatFn)(void*, const char*, ...);
+    typedef void(__thiscall* DtorFn)(void*);
+    typedef void(__cdecl* InvalidParamFn)();
+
+    uintptr_t iter_pair[2] = { reinterpret_cast<uintptr_t>(iter_container), reinterpret_cast<uintptr_t>(iter_node) };
+    uintptr_t ebp = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(iter_container) + 4);
+
+    while (true) {
+        if (iter_pair[0] == 0 || iter_pair[0] != reinterpret_cast<uintptr_t>(iter_container)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (iter_pair[1] == ebp) {
+            return;
+        }
+        if (iter_pair[0] == 0) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (iter_pair[1] != *reinterpret_cast<uintptr_t*>(iter_pair[0] + 4)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint32_t* edx = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(target_ctx) + 8);
+        uint32_t ecx = *reinterpret_cast<uint32_t*>(iter_pair[1] + 0x28);
+        if (ecx == *edx) {
+            break;
+        }
+        ext_00673C20(iter_pair);
+    }
+
+    CStringPlaceholder str1;
+    CStringPlaceholder str2;
+    reinterpret_cast<Ctor0Fn>(mem_009242FC)(&str1);
+
+    uint8_t* s1 = reinterpret_cast<uint8_t*>(ext_00673DD0(iter_pair));
+    const char* cstr1 = (*reinterpret_cast<uint32_t*>(s1 + 0x18) < 0x10)
+        ? reinterpret_cast<const char*>(s1 + 4)
+        : *reinterpret_cast<const char**>(s1 + 4);
+    reinterpret_cast<CtorStrFn>(mem_009242F0)(&str2, cstr1);
+
+    uint8_t* s2 = reinterpret_cast<uint8_t*>(ext_00673DD0(iter_pair));
+    const char* cstr2 = (*reinterpret_cast<uint32_t*>(s2 + 0x18) < 0x10)
+        ? reinterpret_cast<const char*>(s2 + 4)
+        : *reinterpret_cast<const char**>(s2 + 4);
+    reinterpret_cast<FormatFn>(mem_00924410)(&str1, reinterpret_cast<const char*>(mem_009548E8), cstr2);
+
+    ext_004142A0(self, &str1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg_30)), 0x8024);
+
+    reinterpret_cast<DtorFn>(mem_009242F4)(&str2);
+    reinterpret_cast<DtorFn>(mem_009242F4)(&str1);
+}
+} // namespace lift_006AE230
