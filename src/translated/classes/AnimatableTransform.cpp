@@ -631,3 +631,19 @@ void fn_00586EC0(void* self, const float* delta) {
     }
 }
 } // namespace lift_00586EC0
+
+// [0x0058A1A0]
+namespace lift_0058A1A0 {
+extern void ext_00593630(void* self);
+
+// @name AnimatableTransform::vfunc_33
+// @class AnimatableTransform
+// @summary Calls AnimationInterface::vfunc_14 on the +0x8 subobject and tail-calls Transform::vfunc_33.
+// @field AnimatableTransform +0x08 void* animationInterface_vtable
+void fn_0058A1A0(void* self) {
+    auto* anim_iface = static_cast<uint8_t*>(self) + 0x8;
+    auto** vtable = *reinterpret_cast<void***>(anim_iface);
+    reinterpret_cast<void(*)(void*)>(vtable[14])(anim_iface);
+    ext_00593630(self);
+}
+} // namespace lift_0058A1A0
