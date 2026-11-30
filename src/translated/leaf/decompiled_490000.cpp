@@ -4820,3 +4820,42 @@ int32_t __thiscall fn_00498A50(void* self, const float* target) {
     }
 }
 } // namespace lift_00498A50
+
+// [0x00498B60]
+namespace lift_00498B60 {
+// @name Rect::intersect
+// @class Rect
+// @summary Computes the intersection of two 2D rectangles, returning a zeroed rectangle if empty.
+// @field Rect +0x00 float left
+// @field Rect +0x04 float top
+// @field Rect +0x08 float right
+// @field Rect +0x0C float bottom
+
+
+struct Rect {
+    float left;
+    float top;
+    float right;
+    float bottom;
+};
+
+Rect* __thiscall sub_00498B60(const Rect* self, Rect* out, const Rect* other) {
+    float l = (other->left <= self->left) ? self->left : other->left;
+    float t = (other->top <= self->top) ? self->top : other->top;
+    float r = (self->right > other->right) ? other->right : self->right;
+    float b = (self->bottom > other->bottom) ? other->bottom : self->bottom;
+
+    if ((r - l) > 0.0f && (b - t) > 0.0f) {
+        out->left = l;
+        out->top = t;
+        out->right = r;
+        out->bottom = b;
+    } else {
+        out->left = 0.0f;
+        out->top = 0.0f;
+        out->right = 0.0f;
+        out->bottom = 0.0f;
+    }
+    return out;
+}
+} // namespace lift_00498B60
