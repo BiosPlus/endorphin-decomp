@@ -101,3 +101,44 @@ intptr_t fn_0040CC60(void* self, void* msg) {
     return ext_006A5F7A(self, msg);
 }
 } // namespace lift_0040CC60
+
+// [0x0040D070]
+namespace lift_0040D070 {
+// @name AddCharacterDialog::vfunc_90
+// @class AddCharacterDialog
+// @summary Validates the base dialog and two string fields, then enables or disables the control at +0x340.
+// @field AddCharacterDialog +0x340 uint8_t field_0x340[1] (embedded CWnd control passed as this to ext_006A5FDA)
+
+extern void __thiscall ext_0040CAA0(void* self);
+extern void* __thiscall ext_0040C7F0(void* self, void* out, int index);
+extern bool __thiscall ext_0040C380(void* self);
+extern void __thiscall ext_006A5FDA(void* self, uint32_t enable);
+
+extern int mem_00924FC8;          // MSVCP80!operator!=(const std::string&, const char*)
+extern const char mem_00928B5D[]; // empty/default string literal
+extern int mem_00924FF4;          // MSVCP80!std::string::~string()
+
+void __thiscall fn_0040D070(void* self) {
+    using StringNeqCStrFn = bool (__cdecl*)(const void* str, const char* cstr);
+    using StringDtorFn = void (__thiscall*)(void* str);
+
+    ext_0040CAA0(self);
+
+    uint8_t str0[28] = {};
+    ext_0040C7F0(self, str0, 0);
+
+    uint8_t str1[28] = {};
+    ext_0040C7F0(self, str1, 1);
+
+    auto neq_cstr = *reinterpret_cast<StringNeqCStrFn*>(&mem_00924FC8);
+    bool valid = ext_0040C380(self)
+        && neq_cstr(str0, mem_00928B5D)
+        && neq_cstr(str1, mem_00928B5D);
+
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0x340, valid ? 1 : 0);
+
+    auto dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+    dtor(str1);
+    dtor(str0);
+}
+} // namespace lift_0040D070
