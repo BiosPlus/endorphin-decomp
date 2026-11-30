@@ -5328,3 +5328,57 @@ uint32_t fn_007B08E0(void* ctx, void* entry, void* buf) {
     return 1u;
 }
 } // namespace lift_007B08E0
+
+// [0x007B1590] sub_007B1590 (200 bytes)
+namespace lift_007B1590 {
+// Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
+extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
+// Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
+extern uint32_t ext_007B04C0(void* out, uint32_t size, uint32_t arg3);
+// Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
+extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+// Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
+extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out);
+
+// @name TIFFWriteDirectoryEntryWordArray
+// @summary Validates/prepares a directory entry's output buffer, then writes its value either as 16-bit words widened to 32-bit (type 3) or via the generic entry-value writer.
+// @field TiffDirEntry +0x02 uint16_t field_0x02
+// @field TiffDirEntry +0x04 uint32_t field_0x04
+uint32_t fn_007B1590(void* a1, void* a2, uint32_t a3, uint32_t* out) {
+    if (ext_007B06A0(a1, a2, a3) == 0) {
+        return 0;
+    }
+
+    if (*out == 0) {
+        *out = ext_007B04C0(a1, 4u * a3, 0x00AB1560u);
+        if (*out == 0) {
+            return 0;
+        }
+    }
+
+    uint32_t* dst = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*out));
+
+    if (lift_field<uint16_t>(a2, 0x02) != 3) {
+        return ext_007B10D0(reinterpret_cast<uintptr_t>(a1), reinterpret_cast<uintptr_t>(a2), *out);
+    }
+
+    uint32_t count = lift_field<uint32_t>(a2, 0x04);
+    uint32_t buf = ext_007B04C0(a1, count << 1, 0x00AB154Cu);
+    if (buf == 0) {
+        return 0;
+    }
+
+    uint32_t result = ext_007B09C0(a1, a2, reinterpret_cast<void*>(static_cast<uintptr_t>(buf)));
+    if (result != 0) {
+        const uint16_t* src = reinterpret_cast<const uint16_t*>(static_cast<uintptr_t>(buf));
+        for (int32_t i = 0; i < static_cast<int32_t>(a3); ++i) {
+            dst[i] = src[i];
+        }
+    }
+
+    ext_0079AF50(buf);
+    return result;
+}
+} // namespace lift_007B1590
