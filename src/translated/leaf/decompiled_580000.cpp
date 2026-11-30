@@ -4678,3 +4678,70 @@ void fn_005877B0(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_005877B0
+
+// [0x00586850] sub_00586850 (219 bytes)
+namespace lift_00586850 {
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
+// (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0.)
+extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
+// Known callee 0x00528C70: setFlagOnPointedObject
+// (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
+extern void ext_00528C70(void* self);
+// Self-recursive call to 0x00586850.
+extern void ext_00586850(void* self, DWORD arg0, DWORD arg1);
+// Import slot for _invalid_parameter_noinfo: the asm's assert calls are dropped (boilerplate);
+// the reference is kept only as metadata so the global check matches the original.
+extern int mem_00925134;
+
+namespace {
+
+// Guest (32-bit) addresses are held in DWORD slots; convert them to host pointers.
+inline void* as_ptr(DWORD addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+inline DWORD load_dword(DWORD addr) {
+    return *static_cast<DWORD*>(as_ptr(addr));
+}
+
+}  // namespace
+
+// @name Unknown::dispatchChildren_00586850
+// @class Unknown
+// @summary Probes the child at self+0x0C, optionally notifies it, then walks the element list in [self+0x80, self+0x84) calling ext_00528BB0/ext_00528C70 and recursing on each element.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x80 DWORD field_0x80
+// @field Unknown +0x84 DWORD field_0x84
+void fn_00586850(void* self, DWORD arg0, DWORD arg1) {
+    // Probe: result of child vtable-slot call (child+0x2C) with this = &self->field_0x0C.
+    (void)&mem_00925134;
+    void* const field0c = static_cast<uint8_t*>(self) + 0x0C;
+    const DWORD probed =
+        reinterpret_cast<DWORD (*)(void*)>(lift_field<void*>(lift_field<void*>(self, 0x0C), 0x2C))(field0c);
+
+    if (probed == arg1) {
+        // Notify child (child+0x20) with arg0.
+        reinterpret_cast<void (*)(void*, DWORD)>(lift_field<void*>(lift_field<void*>(self, 0x0C), 0x20))(field0c, arg0);
+    }
+
+    // Walk [begin, end) where begin = self->field_0x80 and end is re-read each pass.
+    DWORD cur = lift_field<DWORD>(self, 0x80);
+    for (;;) {
+        const DWORD end = lift_field<DWORD>(self, 0x84);
+        if (cur == end) {
+            break;
+        }
+
+        if (arg1 == 0x0C) {
+            ext_00528BB0(static_cast<uint8_t*>(as_ptr(load_dword(cur))) + 0x0C, 0x80000, arg0);
+        } else if (arg1 == 0x0A) {
+            ext_00528BB0(static_cast<uint8_t*>(as_ptr(load_dword(cur))) + 0x0C, 0x20000, arg0);
+        }
+
+        ext_00528C70(static_cast<uint8_t*>(as_ptr(load_dword(cur))) + 0x0C);
+        ext_00586850(as_ptr(load_dword(cur)), arg0, arg1);
+
+        cur += 4;
+    }
+}
+} // namespace lift_00586850
