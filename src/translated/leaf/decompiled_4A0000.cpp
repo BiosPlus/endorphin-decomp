@@ -7134,3 +7134,81 @@ void fn_004AFC20(void* self, const void* src) {
     ext_004AF8D0(self);
 }
 } // namespace lift_004AFC20
+
+// [0x004AFC60] sub_004AFC60 (223 bytes)
+namespace lift_004AFC60 {
+// Known callee 0x004E7EC0: Unknown::clearAndReset_004E7EC0 (Clears flag at +0x20, and if the vector at +0x04 is non-empty, runs forEachSubobjectRange_004E77E0, erases all elements, and tail-calls sub_004E7490.)
+extern void ext_004E7EC0(void* self);
+// Known callee 0x004940D0: ForwardToDeletingDtorReturnSelf (Calls the scalar deleting destructor at 0x00494050 on self and returns self (ecx) unchanged.)
+extern void* ext_004940D0(void* self);
+// Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x004E7970: Unknown::forEachRangeElementDispatch_004E7970 (Gets a range container via virtual slot 3 on self, calls virtual slot 10 (arg1, arg2) on each element's sub-object at +0xC, then calls virtual slot 9 (arg1) on each element's sub-object again.)
+extern void ext_004E7970(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x004AF8D0: Unknown::processSingleEntryRange_004AF8D0 (Calls vfunc 2 on the sub-object at +0x08 to get a range; if it holds exactly one entry, constructs a local helper, dynamic-casts each entry and, on match, drives the helper through setup/dispatch calls, then releases the helper.)
+extern void ext_004AF8D0(void* self);
+// Known callee 0x00466BA0: DispatchRangeWithDefault (Dispatches arg1 (or self->+0x24 when arg1 is 0) to every object pointer in the [+0x18, +0x1C) range, then forwards arg2 to ext_00678D70.)
+// arg1 is passed as the address of a local byte (non-null), as the original pushes `lea eax,[esp+0xf]`.
+extern void ext_00466BA0(void* self, void* arg1, uint32_t arg2);
+
+// @name Unknown::resetAndDispatchFlag_004AFC60
+// @class Unknown
+// @summary Resets the +0x104 sub-object, stores arg1 at +0x04, then either drives two vtable-dispatched helpers over the +0x04 object or runs ext_004AF8D0, and finally dispatches the +0x23c sub-object with the flag address.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x104 uint8_t field_0x104 (embedded sub-object; first dword is its vtable pointer)
+// @field Unknown +0x23C uint8_t field_0x23c (embedded sub-object dispatched at the end)
+void fn_004AFC60(void* self, uint32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* sub104 = base + 0x104;
+
+    ext_004E7EC0(sub104);
+    lift_field<uint32_t>(self, 4) = arg1;
+
+    uint8_t flag = (arg1 != 0) ? 1 : 0;
+
+    if (flag != 0) {
+        // Scratch frame holding the two helper objects and the dword out-params.
+        uint8_t frame[0x48] = {};
+        void* local20 = frame + 0x20;
+        void* local14 = frame + 0x14;
+
+        ext_004940D0(local20);
+        ext_004940D0(local14);
+
+        void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(arg1));
+        void** vtB = *static_cast<void***>(b);
+
+        lift_field<uint32_t>(frame, 0x10) = 2;
+        lift_field<uint32_t>(frame, 0x3C) = 2;
+        using FnB0 = void (*)(void*, void*, void*, void*, void*);
+        reinterpret_cast<FnB0>(vtB[0])(b, local20, local14, frame + 0x3C, frame + 0x10);
+
+        {
+            void** vtA = *static_cast<void***>(sub104);
+            using FnA = void (*)(void*, uint32_t);
+            reinterpret_cast<FnA>(vtA[0])(sub104, lift_field<uint32_t>(frame, 0x3C));
+        }
+        {
+            void** vtA = *static_cast<void***>(sub104);
+            using FnA = void (*)(void*, uint32_t);
+            reinterpret_cast<FnA>(vtA[1])(sub104, lift_field<uint32_t>(frame, 0x10));
+        }
+
+        ext_00494000(frame + 0x2C, 0xFFFFFFFFu, 0, 0);
+
+        void** vtB2 = *static_cast<void***>(b);
+        void** vtA3 = *static_cast<void***>(sub104);
+        using FnB2 = uint32_t (*)(void*, uint32_t, void*, uint32_t);
+        uint32_t r = reinterpret_cast<FnB2>(vtB2[2])(b, 0, frame + 0x2C, 0);
+
+        using FnA28 = void (*)(void*, uint32_t);
+        reinterpret_cast<FnA28>(vtA3[28])(sub104, r);
+
+        ext_004E7970(sub104, 6, 0);
+    } else {
+        ext_004AF8D0(self);
+    }
+
+    ext_00466BA0(base + 0x23C, &flag, 0);
+}
+} // namespace lift_004AFC60
