@@ -4034,3 +4034,87 @@ uint32_t __cdecl fn_007BA3A0(uint32_t a1, uint32_t a2, uint32_t a3) {
     return ext_007BA4B0(a1, 3u, a2, a3, 2u, buf);
 }
 } // namespace lift_007BA3A0
+
+// [0x007BB610]
+namespace lift_007BB610 {
+double ext_007BB100(int index);
+int ext_007BB560(double* out1, double* out2, int v);
+extern double mem_0092A278;
+extern double mem_00999B20;
+extern double mem_00999B40;
+extern double mem_00999B38;
+extern double mem_009548E0;
+extern double mem_0092A270;
+extern double mem_00999B30;
+extern double mem_0093F7B0;
+
+// @name packedColorToXYZ
+// @summary Decodes a packed luminance/chromaticity color integer into CIE XYZ float3.
+void fn_007BB610(uint32_t packedColor, float* outXYZ) {
+    double lum = ext_007BB100(static_cast<int>((packedColor >> 14) & 0x3FF));
+    if (lum <= mem_0092A278) {
+        outXYZ[0] = 0.0f;
+        outXYZ[1] = 0.0f;
+        outXYZ[2] = 0.0f;
+        return;
+    }
+
+    double u = 0.0;
+    double v = 0.0;
+    if (ext_007BB560(&u, &v, static_cast<int>(packedColor & 0x3FFF)) < 0) {
+        v = mem_00999B20;
+        u = std::bit_cast<double>(uint64_t{0x3FCAF286BD156C1AULL});
+    }
+
+    double denomInv = mem_0092A270 / (u * mem_00999B40 - v * mem_00999B38 + mem_009548E0);
+    double x = denomInv * u * mem_00999B30;
+    double y = v * denomInv * mem_0093F7B0;
+
+    outXYZ[0] = static_cast<float>((x / y) * lum);
+    outXYZ[1] = static_cast<float>(lum);
+    outXYZ[2] = static_cast<float>((((mem_0092A270 - x) - y) / y) * lum);
+}
+} // namespace lift_007BB610
+
+// [0x007BB7F0]
+namespace lift_007BB7F0 {
+// @name DecodePackedUvYToXYZ
+// @summary Decodes a packed 32-bit (Y16, u8, v8) color into CIE XYZ float[3].
+
+
+
+double ext_007BAE40(std::uint32_t arg);
+extern const double mem_0092A278;
+extern const double mem_00993828;
+extern const double mem_00999B50;
+extern const double mem_00999B40;
+extern const double mem_00999B38;
+extern const double mem_009548E0;
+extern const double mem_0092A270;
+extern const double mem_00999B30;
+extern const double mem_0093F7B0;
+
+void sub_007BB7F0(std::uint32_t packed, float* out) {
+    double Y = ext_007BAE40(static_cast<std::uint32_t>(static_cast<std::int32_t>(packed) >> 16));
+    if (!(Y > mem_0092A278)) {
+        out[0] = 0.0f;
+        out[1] = 0.0f;
+        out[2] = 0.0f;
+        return;
+    }
+
+    std::uint32_t u_code = (packed >> 8) & 0xffu;
+    std::uint32_t v_code = packed & 0xffu;
+
+    double u = (static_cast<double>(u_code) + mem_00993828) * mem_00999B50;
+    double v = (static_cast<double>(v_code) + mem_00993828) * mem_00999B50;
+
+    double denom_inv = mem_0092A270 / (u * mem_00999B40 - v * mem_00999B38 + mem_009548E0);
+    double x = u * denom_inv * mem_00999B30;
+    double y = denom_inv * v * mem_0093F7B0;
+
+    out[0] = static_cast<float>((x / y) * Y);
+    out[1] = static_cast<float>(Y);
+    out[2] = static_cast<float>(((mem_0092A270 - x - y) / y) * Y);
+}
+} // namespace lift_007BB7F0
