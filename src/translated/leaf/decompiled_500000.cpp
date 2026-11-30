@@ -9200,3 +9200,60 @@ void* fn_00505F00(void* self, void* src) {
     return self;
 }
 } // namespace lift_00505F00
+
+// [0x00506570] sub_00506570 (142 bytes)
+namespace lift_00506570 {
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector (copy-assigns the 8-byte-element range vector at src+0x04 into self+0x04).
+extern void ext_00505F00(void* dst, const void* src);
+// MSVCP80 std::string copy-assignment, imported through an IAT slot.
+extern int mem_00924FDC;
+
+// @name Unknown::copyAssignElementRange_00506570
+// @class Unknown
+// @summary Copy-assigns every 0x68-byte element in [first,last) from one source element (vector at +0x04, string at +0x1C, scalars at +0x38..+0x64).
+// @field Unknown +0x04 uint8_t field_0x04[0x8]
+// @field Unknown +0x1C std::string field_0x1c
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C float field_0x3c
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5C float field_0x5c
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+void fn_00506570(void* first, void* last, const void* src) {
+    if (first == last) {
+        return;
+    }
+
+    using AssignStringFn = void* (*)(void* self, const void* rhs);
+    auto assignString = reinterpret_cast<AssignStringFn>(static_cast<uintptr_t>(mem_00924FDC));
+
+    uint8_t* dst = static_cast<uint8_t*>(first);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+
+    do {
+        ext_00505F00(dst + 0x04, s + 0x04);
+        assignString(dst + 0x1C, s + 0x1C);
+
+        lift_field<uint32_t>(dst, 0x38) = lift_field<const uint32_t>(s, 0x38);
+        lift_field<float>(dst, 0x3C) = lift_field<const float>(s, 0x3C);
+        lift_field<float>(dst, 0x40) = lift_field<const float>(s, 0x40);
+        lift_field<float>(dst, 0x44) = lift_field<const float>(s, 0x44);
+        lift_field<float>(dst, 0x48) = lift_field<const float>(s, 0x48);
+        lift_field<float>(dst, 0x4C) = lift_field<const float>(s, 0x4C);
+        lift_field<float>(dst, 0x50) = lift_field<const float>(s, 0x50);
+        lift_field<float>(dst, 0x54) = lift_field<const float>(s, 0x54);
+        lift_field<float>(dst, 0x58) = lift_field<const float>(s, 0x58);
+        lift_field<float>(dst, 0x5C) = lift_field<const float>(s, 0x5C);
+        lift_field<float>(dst, 0x60) = lift_field<const float>(s, 0x60);
+        lift_field<uint32_t>(dst, 0x64) = lift_field<const uint32_t>(s, 0x64);
+
+        dst += 0x68;
+    } while (dst != static_cast<uint8_t*>(last));
+}
+} // namespace lift_00506570
