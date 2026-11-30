@@ -5595,3 +5595,120 @@ void __thiscall fn_005AFFD0(void* self, void* vec, void* obj, void* arg3) {
     ext_005AFA60(self, vec, src);
 }
 } // namespace lift_005AFFD0
+
+// [0x005A4EB0] sub_005A4EB0 (293 bytes)
+namespace lift_005A4EB0 {
+// Known callee 0x005A0910: TreeIterator_EraseRange_005A0910 (Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload (vtable slot 0, scalar-deleting dtor).)
+extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4);
+// Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
+extern void ext_005AE480(void* self, void* chain);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* self);
+// Known callee 0x005F28D0: Unknown::initFromKeyedRecord_005F28D0 (Copies the std::string at arg+0x04 into a temporary, looks up the static registry entry keyed by it, stores arg2/arg3 into the entry at +0x18C/+0x190 (copying the byte at arg3+0x178 into +0x178 when arg3 is non-null), then invokes the entry's vtable slot 0x54 with arg1; returns the entry.)
+extern void* ext_005F28D0(void* arg1, void* arg2, void* arg3);
+// Known callee 0x005A3580: Owner::addObject (If obj is non-null, set its owner at +0x18C, insert it by name into the map at +0x58C, and add it as a child node at +0x4.)
+extern void ext_005A3580(void* self, void* obj);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
+extern int mem_00925134;
+
+// Checked vector iterator layout used by advanceIteratorUntilMatch: owner, owner copy, element cursor.
+struct CheckedIter {
+    void* owner;   // +0x00
+    void* owner2;  // +0x04 (must match between the begin and end iterators)
+    void* cur;     // +0x08
+};
+
+static void InvalidParameter() {
+    auto handler = *reinterpret_cast<void (**)()>(&mem_00925134);
+    handler();
+}
+
+static uintptr_t AddrOf(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+static bool IsSentinelArg(void* p) {
+    switch (AddrOf(p)) {
+        case 0xb53a34:
+        case 0xb53b30:
+        case 0xb53ab0:
+        case 0xb53a70:
+        case 0xb53af0:
+            return true;
+        default:
+            return false;
+    }
+}
+
+// @name Unknown::resetAndAddFromRange_005A4EB0
+// @class Unknown
+// @summary Releases and resets the child list at this+0x58C, then unless arg is one of five sentinel values, walks the vector at arg+0x24 with a checked iterator pair and passes each element through ext_005F28D0 and ext_005A3580(this, ...).
+// @field Unknown +0x58C uint8_t[4] field_0x58c (list object base; passed as self to list callees)
+// @field Unknown +0x590 void* field_0x590 (list sentinel node pointer; its +0/+4/+8 links are reset)
+// @field Unknown +0x594 uint32_t field_0x594 (list size, reset to 0)
+void fn_005A4EB0(void* self, void* arg) {
+    void* list = static_cast<uint8_t*>(self) + 0x58C;
+
+    void* s = lift_field<void*>(self, 0x590);
+    void* s0 = lift_field<void*>(s, 0);
+    ext_005A0910(list, list, s0, list, s);
+
+    void* chain = lift_field<void*>(s, 4);
+    ext_005AE480(list, chain);
+
+    // Reset the sentinel links and size (reloaded after the callee).
+    s = lift_field<void*>(self, 0x590);
+    lift_field<void*>(s, 4) = s;
+    lift_field<uint32_t>(self, 0x594) = 0;
+    lift_field<void*>(s, 0) = s;
+    lift_field<void*>(s, 8) = s;
+
+    if (IsSentinelArg(arg)) {
+        return;
+    }
+
+    // Vector at arg+0x24: +4 = begin, +8 = end.
+    void* vec = static_cast<uint8_t*>(arg) + 0x24;
+    if (AddrOf(lift_field<void*>(vec, 4)) > AddrOf(lift_field<void*>(vec, 8))) {
+        InvalidParameter();
+    }
+
+    CheckedIter begin{vec, vec, lift_field<void*>(vec, 4)};
+    ext_00427A60(&begin);
+
+    void* endCur = lift_field<void*>(vec, 8);
+    if (AddrOf(lift_field<void*>(vec, 4)) > AddrOf(endCur)) {
+        InvalidParameter();
+    }
+    CheckedIter end{vec, vec, endCur};
+    ext_00427A60(&end);
+
+    for (;;) {
+        if (begin.owner2 == nullptr) {
+            InvalidParameter();
+        }
+        if (begin.owner2 != end.owner2) {
+            InvalidParameter();
+        }
+        if (AddrOf(begin.cur) >= AddrOf(end.cur)) {
+            break;
+        }
+        if (begin.owner2 == nullptr) {
+            InvalidParameter();
+        }
+        if (!(AddrOf(begin.cur) < AddrOf(lift_field<void*>(begin.owner2, 8)))) {
+            InvalidParameter();
+        }
+
+        void* elem = *static_cast<void**>(begin.cur);
+        void* entry = ext_005F28D0(elem, self, nullptr);
+        ext_005A3580(self, entry);
+
+        if (!(AddrOf(begin.cur) < AddrOf(lift_field<void*>(begin.owner2, 8)))) {
+            InvalidParameter();
+        }
+        begin.cur = static_cast<uint8_t*>(begin.cur) + 4;
+        ext_00427A60(&begin);
+    }
+}
+} // namespace lift_005A4EB0
