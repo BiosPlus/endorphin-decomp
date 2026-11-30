@@ -6966,3 +6966,54 @@ void* __thiscall fn_00587FD0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00587FD0
+
+// [0x0058F2F0] sub_0058F2F0 (204 bytes)
+namespace lift_0058F2F0 {
+extern void* __thiscall ext_005935A0(void* self, const void* other);
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t size, int32_t count, uint32_t ctor, uint32_t dtor);
+extern void __thiscall ext_0058F030(void* self);
+
+// @name AnimatableTransform::AnimatableTransform
+// @class AnimatableTransform
+// @summary Copy-constructs an AnimatableTransform: runs base copy-ctor, installs four vtable pointers, initializes the 7-element array at +0xF4, zeroes seven float fields (+0x12C..+0x144), copies flag +0x148 from other, and calls vfunc_14_off_8; returns this.
+// @field AnimatableTransform +0x00 uint32_t vtable_0x00
+// @field AnimatableTransform +0x04 uint32_t vtable_0x04
+// @field AnimatableTransform +0x08 uint32_t vtable_0x08
+// @field AnimatableTransform +0x0C uint32_t vtable_0x0c
+// @field AnimatableTransform +0xF0 uint32_t field_0xf0
+// @field AnimatableTransform +0xF4 uint8_t[56] field_0xf4
+// @field AnimatableTransform +0x12C float field_0x12c
+// @field AnimatableTransform +0x130 float field_0x130
+// @field AnimatableTransform +0x134 float field_0x134
+// @field AnimatableTransform +0x138 float field_0x138
+// @field AnimatableTransform +0x13C float field_0x13c
+// @field AnimatableTransform +0x140 float field_0x140
+// @field AnimatableTransform +0x144 float field_0x144
+// @field AnimatableTransform +0x148 uint8_t field_0x148
+void* __thiscall fn_0058F2F0(void* self, const void* other) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_005935A0(self, other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x95BFF4u;
+    lift_field<uint32_t>(self, 0x04) = 0x95BFACu;
+    lift_field<uint32_t>(self, 0x08) = 0x95BF6Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x95BF1Cu;
+    lift_field<uint32_t>(self, 0xF0) = 2u;
+
+    ext_006A6C99(base + 0xF4, 8u, 7, 0x41CEE0u, 0x401CC0u);
+
+    lift_field<float>(self, 0x134) = 0.0f;
+    lift_field<float>(self, 0x130) = 0.0f;
+    lift_field<float>(self, 0x12C) = 0.0f;
+    lift_field<float>(self, 0x144) = 0.0f;
+    lift_field<float>(self, 0x140) = 0.0f;
+    lift_field<float>(self, 0x13C) = 0.0f;
+    lift_field<float>(self, 0x138) = 0.0f;
+    lift_field<uint8_t>(self, 0x148) = lift_field<uint8_t>(other, 0x148);
+
+    ext_0058F030(base + 0x08);
+
+    return self;
+}
+} // namespace lift_0058F2F0
