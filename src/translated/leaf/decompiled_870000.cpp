@@ -1391,3 +1391,32 @@ void* fn_00871A70(void* self, uint32_t arg1) {
     return result;
 }
 } // namespace lift_00871A70
+
+// [0x00871C50]
+namespace lift_00871C50 {
+extern void* __cdecl ext_00871330(void* self, uint32_t arg1);
+extern void* __cdecl ext_00871A70(void* self, uint32_t arg1);
+extern void __thiscall ext_00640240(void* self, void* node);
+extern bool __thiscall ext_008710B0(void* self);
+
+// @name StreamReader::parseBlockNode_00871C50
+// @class StreamReader
+// @summary Tries a markup block, then a processing instruction; a found node is handed to ext_00640240, otherwise skips blank lines backward in the cursor.
+bool __thiscall fn_00871C50(void* self, uint32_t arg1) {
+    // The original SEH frame and the guard-flag/owned-pointer bookkeeping on the
+    // stack only serve exception unwinding; they have no effect on the return paths.
+    void* node = ext_00871330(self, arg1);
+    if (node != nullptr) {
+        ext_00640240(self, node);
+        return true;
+    }
+
+    node = ext_00871A70(self, arg1);
+    if (node != nullptr) {
+        ext_00640240(self, node);
+        return true;
+    }
+
+    return ext_008710B0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
+}
+} // namespace lift_00871C50
