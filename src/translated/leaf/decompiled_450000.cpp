@@ -3503,3 +3503,55 @@ uint32_t __thiscall fn_0045BD30(void* self, uint32_t hParent, const void* target
     return hItem;
 }
 } // namespace lift_0045BD30
+
+// [0x0045C2D0] sub_0045C2D0 (261 bytes)
+namespace lift_0045C2D0 {
+extern int __thiscall ext_0045B850(void* self, void* node);
+extern int __thiscall ext_0045B720(void* self, void* node);
+extern void* __thiscall ext_006A6616(void* self, uint32_t mask, const char* text, int image, int selectedImage, uint32_t state, uint32_t stateMask, uint32_t lParam, void* parent, uint32_t insertAfter);
+extern uint32_t __thiscall ext_006A643C(void* self);
+extern uint32_t __thiscall ext_00584C00(void* node);
+extern void __thiscall fn_0045C0C0(void* self, void* item, uint32_t state);
+extern void __thiscall ext_006A6442(void* self, void* item, uint32_t mask, const char* text, int image, int selectedImage, uint32_t state, uint32_t stateMask, void* lParam);
+
+extern void* mem_00924FF0;
+extern void* mem_00925134;
+
+// @name TreeCtrl::insertNodeRecursive
+// @class TreeCtrl
+// @summary Inserts a tree node and its children recursively into the tree control.
+// @field Node +0x7C void* children_vec
+// @field Node +0x80 void** children_begin
+// @field Node +0x84 void** children_end
+void* __thiscall fn_0045C2D0(void* self, void* node, void* parentItem) {
+    (void)&mem_00925134;
+
+    void** vtbl = *reinterpret_cast<void***>(node);
+    auto getName = reinterpret_cast<void* (__thiscall*)(void*)>(vtbl[9]);
+    void* nameStr = getName(node);
+
+    int selectedImage = ext_0045B850(self, node);
+    int image = ext_0045B720(self, node);
+
+    auto c_str = *reinterpret_cast<const char* (__thiscall**)(void*)>(&mem_00924FF0);
+    const char* text = c_str(nameStr);
+
+    void* item = ext_006A6616(self, 0x23, text, image, selectedImage, 0, 0, 0, parentItem, 0xFFFF0002u);
+
+    if ((ext_006A643C(self) & 0x100u) != 0) {
+        uint32_t state = ext_00584C00(node);
+        fn_0045C0C0(self, item, state);
+    }
+
+    ext_006A6442(self, item, 0x4, nullptr, 0, 0, 0, 0, node);
+
+    void** it = lift_field<void**>(node, 0x80);
+    void** end = lift_field<void**>(node, 0x84);
+    while (it != end) {
+        fn_0045C2D0(self, *it, item);
+        ++it;
+    }
+
+    return item;
+}
+} // namespace lift_0045C2D0
