@@ -4285,3 +4285,86 @@ uint8_t fn_00451180(void* self, void* range) {
     return 1;
 }
 } // namespace lift_00451180
+
+// [0x00457460] sub_00457460 (320 bytes)
+namespace lift_00457460 {
+// Known callee 0x00455F40: Unknown::returnTrueIfNeitherCheckMatches_00455F40
+extern int ext_00455F40(void* self);
+// Known callee 0x00455CB0: sub_00455CB0 (identical-shape clone of 0x004090C0)
+extern int ext_00455CB0(void* self);
+// Known callee 0x004573A0: Unknown::collectMatchingBars (clears list, appends matching slot windows, records count in *outIndex)
+extern void ext_004573A0(void* self, void* list, int32_t* outIndex);
+// MFC80 ordinal thunks (arguments follow the original call sites: ecx = this, stack args as pushed)
+extern void* ext_006A67A8(void);      // thunk_MFC80_ord_3085 (no args, returns pointer)
+extern void* ext_006A67D8(void);      // thunk_MFC80_ord_3506 (no args, returns pointer)
+extern int   ext_006A63BE(void* self, void* arg);  // thunk_MFC80_ord_3952 (this + one stack arg)
+extern void  ext_006A5EA2(void* self, ...);        // thunk_MFC80_ord_4115 (this + 0..3 stack args, call-site dependent)
+extern void* ext_006A5E00(void* arg);              // thunk_MFC80_ord_2372 (one stack arg, returns pointer)
+extern void  ext_006A6778(void* self);             // thunk_MFC80_ord_530 (ctor on this)
+extern void  ext_006A6784(void* self);             // thunk_MFC80_ord_722 (cleanup on this)
+
+// USER32 IAT slots (called through the slot, not a declared import name)
+extern void* mem_00925644;  // USER32!GetWindowLongA slot
+extern void* mem_00925650;  // USER32 import slot called with four stack args
+
+// @name Unknown::refreshFlagsAndDispatch_00457460
+// @class Unknown
+// @summary Refreshes the low flag bits at +0x94 from window style and child-list state, then calls a virtual handler at vtable+0x198.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x8c uint32_t field_0x8c
+// @field Unknown +0x94 uint32_t flags
+// @field Unknown +0xf4 uint32_t field_0xf4
+void fn_00457460(void* self, uint32_t arg1, uint32_t arg2) {
+    (void)arg1;  // second stack argument is not read by the original code
+
+    if (ext_00455F40(self) != 0) {
+        void* obj = ext_006A67A8();
+        if (obj != nullptr) {
+            void* pending = ext_006A67D8();
+            if (ext_006A63BE(obj, pending) != 0) {
+                HWND objWnd = lift_field<HWND>(obj, 0x20);
+                auto getWindowLong = *reinterpret_cast<int32_t (*)(HWND, int32_t)>(&mem_00925644);
+                int32_t style = getWindowLong(objWnd, -16);  // GWL_STYLE
+                if ((style & 0x200) != 0) {
+                    ext_006A5EA2(obj, 0x200u, 0u, 0u);
+
+                    // Four stack arguments (hwnd, 0, 0x2000000, 0) are pushed at this import slot.
+                    auto importFn = *reinterpret_cast<HWND (*)(HWND, uint32_t, uint32_t, uint32_t)>(&mem_00925650);
+                    HWND selfWnd = lift_field<HWND>(self, 0x20);
+                    void* parentRet = importFn(selfWnd, 0u, 0x2000000u, 0u);
+
+                    void* pRet = ext_006A5E00(parentRet);
+                    ext_006A5EA2(pRet);
+                }
+            }
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x94) &= ~0xFu;
+
+    if (ext_00455F40(self) == 0 && lift_field<uint32_t>(self, 0x8c) != 0) {
+        uint8_t list[0x14] = {};
+        int32_t count = 0;
+
+        ext_006A6778(list);
+        lift_field<uint32_t>(list, 0) = 0x00936D44u;
+
+        ext_004573A0(self, list, &count);
+        int32_t r2 = ext_00455CB0(self);
+
+        if (count > 0) {
+            lift_field<uint32_t>(self, 0x94) |= (r2 != 0) ? 1u : 4u;
+        }
+        if (count < lift_field<int32_t>(list, 8) - 1) {
+            lift_field<uint32_t>(self, 0x94) |= (r2 != 0) ? 2u : 8u;
+        }
+
+        ext_006A6784(list);
+    }
+
+    uint32_t field_f4 = lift_field<uint32_t>(self, 0xf4);
+    void* vptr = *reinterpret_cast<void**>(self);
+    void* method = *reinterpret_cast<void**>(static_cast<uint8_t*>(vptr) + 0x198);
+    reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(method)(self, arg2, field_f4);
+}
+} // namespace lift_00457460
