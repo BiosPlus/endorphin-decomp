@@ -61,3 +61,19 @@ void fn_004EF2B0(void* self, void* out) {
     lift_field<DWORD>(out, 0x04) = b;
 }
 } // namespace lift_004EF2B0
+
+// [0x004E1D40] sub_004E1D40 (19 bytes)
+namespace lift_004E1D40 {
+// Known callee 0x004E1D10: syncFrameDeltaAndDispatch (Stores (self+0x15C - arg + 1) into self+0x9A0, calls ext_004E1AD0(self), then dispatches ext_00493EE0 on the object at (ext_00594000() + 0x258) and returns its result.)
+extern void* ext_004E1D10(void* self, int32_t arg);
+
+// @name syncFrameDeltaAndDispatchOffset
+// @class <unknown>
+// @summary Subtracts the int32 at self+0x9D0 from arg and tail-calls fn_004E1D10(self, adjusted_arg).
+// @field <unknown> +0x9D0 int32_t field_0x9D0
+void* __thiscall fn_004E1D40(void* self, int32_t arg) {
+    int32_t adjusted = static_cast<int32_t>(static_cast<uint32_t>(arg)
+                     - static_cast<uint32_t>(lift_field<int32_t>(self, 0x9D0)));
+    return ext_004E1D10(self, adjusted);
+}
+} // namespace lift_004E1D40

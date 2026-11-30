@@ -167,5 +167,6 @@ struct _unknown__Fields {
     // +0x470 void*                    aviStreamA  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x500 void*                    aviStreamB  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x9A0 int32_t                  field_0x9A0  (evidence: 0x004E1D10)
+    // +0x9D0 int32_t                  field_0x9D0  (evidence: 0x004E1D40)
 };
 } // namespace lifted_layout
