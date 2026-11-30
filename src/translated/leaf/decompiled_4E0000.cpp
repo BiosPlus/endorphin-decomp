@@ -3961,3 +3961,36 @@ void fn_004E1E90(void* self) {
     }
 }
 } // namespace lift_004E1E90
+
+// [0x004E78B0]
+namespace lift_004E78B0 {
+// @name ContainerOwner::applyToChildren
+// @class ContainerOwner
+// @summary Iterates a child pointer vector returned by virtual slot 3, calling slot 0x28(this+0x1c,1) on each, then slot 0x24(this+0x18) on each.
+// @field ContainerOwner +0x18 int field_0x18
+// @field ContainerOwner +0x1c int field_0x1c
+extern void (__cdecl *mem_00925134)();
+
+typedef int (__thiscall *Fn0)(void*);
+typedef int (__thiscall *Fn1)(void*, int);
+typedef int (__thiscall *Fn2)(void*, int, int);
+
+void __thiscall sub_004E78B0(void* self) {
+    char* p = (char*)self;
+    void** vt = *(void***)p;
+    char* vec = (char*)((Fn0)vt[3])(self);
+    unsigned** begin = (unsigned**)(vec + 4);
+    unsigned** end = (unsigned**)(vec + 8);
+    if (*begin > *end) mem_00925134();
+    for (unsigned* it = *begin; it != *end; ++it) {
+        char* sub = (char*)*(void**)it + 0xc;
+        void** svt = *(void***)sub;
+        ((Fn2)svt[0x28 / 4])(sub, *(int*)(p + 0x1c), 1);
+    }
+    for (unsigned* it = *begin; it != *end; ++it) {
+        char* sub = (char*)*(void**)it + 0xc;
+        void** svt = *(void***)sub;
+        ((Fn1)svt[0x24 / 4])(sub, *(int*)(p + 0x18));
+    }
+}
+} // namespace lift_004E78B0
