@@ -4541,3 +4541,36 @@ extern void __attribute__((fastcall)) sub_00717DE0(char* self) {
     *reinterpret_cast<unsigned char*>(self + 0x1dd) = 0;
 }
 } // namespace lift_00717DE0
+
+// [0x00711960]
+namespace lift_00711960 {
+extern uint32_t __fastcall ext_00711DB0(void* self);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void ext_006B9D70(void);
+
+// @name Unknown::dispatchByType
+// @class Unknown
+// @summary Dispatches on type id (5: pass arg address, 8: wrap C string in temp object) to vtable slot +0x8c; returns true if handled.
+// @field Unknown +0x00 void** vtable
+
+extern bool __fastcall fn_00711960(void* self, void* /*edx*/, const char* arg)
+{
+    typedef void (__thiscall *Fn)(void*, void*, int, int, int);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    Fn fn = reinterpret_cast<Fn>(vtbl[0x8c / 4]);
+
+    uint32_t type = ext_00711DB0(self);
+    if (type == 5) {
+        fn(self, &arg, 0, 0, 0);
+        return true;
+    }
+    if (type == 8) {
+        alignas(8) unsigned char obj[0x50];
+        ext_006B9D80(obj, arg);
+        fn(self, obj, 0, 0, 0);
+        ext_006B9D70();
+        return true;
+    }
+    return false;
+}
+} // namespace lift_00711960
