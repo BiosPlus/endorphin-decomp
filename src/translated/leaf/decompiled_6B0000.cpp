@@ -4969,3 +4969,88 @@ void* __thiscall fn_006B2AF0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_006B2AF0
+
+// [0x006B71B0] sub_006B71B0 (202 bytes)
+namespace lift_006B71B0 {
+// Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
+// Thiscall: ecx = this+0x70, then 5 stack args (1, w, a2-0x12, x, 0).
+extern void ext_006A5E5A(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4);
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+// Thiscall with ecx = this; no stack args.
+extern void ext_006A5EA8();
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
+// One HDC stack arg; returns CDC* in eax.
+extern void* ext_006A6004(void* hdc);
+
+// IAT slots (imports are read through the slot, see mem_ notes).
+extern void* mem_00925658;   // USER32!GetDC
+extern void* mem_009242F0;   // MFC80!ord_304   (thiscall, 1 arg)
+extern void* mem_0092431C;   // MFC80!ord_2902  (thiscall, 1 arg)
+extern void* mem_00924300;   // MFC80!ord_876   (thiscall, 1 arg)
+extern void* mem_00924080;   // GDI32!GetTextExtentPoint32A
+extern void* mem_009242F4;   // MFC80!ord_578   (thiscall, 0 args)
+extern void* mem_00925620;   // USER32!ReleaseDC
+
+typedef void*   (__stdcall  *GetDC_fn)(void* hwnd);
+typedef int32_t (__stdcall  *ReleaseDC_fn)(void* hwnd, void* hdc);
+typedef int32_t (__stdcall  *GetTextExtentPoint32A_fn)(void* hdc, const char* str, int32_t cch, void* psize);
+typedef void*   (__thiscall *ThisCall1_fn)(void* self, void* arg);
+typedef void*   (__thiscall *ThisCall0_fn)(void* self);
+typedef void    (__thiscall *VCall_fn)(void* self, void* arg);
+
+// @name Unknown::drawTextExtentAt
+// @class Unknown
+// @summary Measures a string with the window DC (GetDC, CDC vcall, GetTextExtentPoint32A) and draws it through ext_006A5E5A at this+0x70, gated by the byte at this+0x60.
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x60 BYTE field_0x60
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x90 HWND field_0x90
+void fn_006B71B0(void* self, int32_t a1, int32_t a2, int32_t a3) {
+    (void)a1;
+    ext_006A5EA8();
+
+    if (lift_field<uint8_t>(self, 0x60) == 0) {
+        return;
+    }
+
+    // Scratch that the original keeps in its frame: two CString-sized temporaries
+    // and one int output word filled by the text measurement.
+    uint8_t str_obj1[4] = {0};
+    uint8_t str_obj2[4] = {0};
+    int32_t text_cx = 0;
+
+    HWND hwnd = lift_field<HWND>(self, 0x90);
+    HDC  hdc  = (*reinterpret_cast<GetDC_fn*>(&mem_00925658))(hwnd);
+
+    void* dc = ext_006A6004(hdc);              // CDC* from HDC
+
+    // Virtual slot +0x30 on the CDC, thiscall with &this->field_0x58.
+    void** vtbl = *reinterpret_cast<void***>(dc);
+    void*  vfn  = lift_field<void*>(vtbl, 0x30);
+    (reinterpret_cast<VCall_fn>(vfn))(dc, &lift_field<uint8_t>(self, 0x58));
+
+    // CString-style temporaries (ord_304 / ord_2902 / ord_876 / ord_578).
+    (*reinterpret_cast<ThisCall1_fn*>(&mem_009242F0))(str_obj1, nullptr);
+    void* r2 = (*reinterpret_cast<ThisCall1_fn*>(&mem_0092431C))(str_obj1, str_obj2);
+    (*reinterpret_cast<ThisCall1_fn*>(&mem_00924300))(str_obj2, r2);
+
+    // Measure: hdc = CDC->m_hDC (+0x8 on the CDC object), output into text_cx.
+    (*reinterpret_cast<GetTextExtentPoint32A_fn*>(&mem_00924080))(
+        lift_field<void*>(dc, 0x8), nullptr, 0, &text_cx);
+
+    (*reinterpret_cast<ThisCall0_fn*>(&mem_009242F4))(str_obj1);
+
+    // Release: ReleaseDC(this->field_0x90, CDC->m_hDC-ish at +0x4).
+    (*reinterpret_cast<ReleaseDC_fn*>(&mem_00925620))(
+        lift_field<void*>(self, 0x90), lift_field<void*>(dc, 0x4));
+
+    // Centre: w = ((a3 - text_cx - 1) - sign) / 2 + 1 ; x = a3 - w.
+    int32_t w = a3 - text_cx;
+    w = w - 1;
+    w = (w - (w >> 31)) >> 1;
+    w = w + 1;
+    int32_t x = a3 - w;
+
+    ext_006A5E5A(lift_field<void*>(self, 0x70), 1, w, a2 - 0x12, x, 0);
+}
+} // namespace lift_006B71B0
