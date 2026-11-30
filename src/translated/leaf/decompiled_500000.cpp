@@ -10549,3 +10549,45 @@ void __thiscall fn_00505980(void* self, void* /*unused*/) {
     ext_0066A760(local_buf);
 }
 } // namespace lift_00505980
+
+// [0x00500050] sub_00500050 (200 bytes)
+namespace lift_00500050 {
+extern void* ext_004FDD00();
+extern void* ext_00435D00(void* stream);
+
+extern int mem_00924E4C;
+extern int mem_00924E94;
+extern int mem_00924E54;
+extern int mem_00924E58;
+
+// @name FormatStreamedDescription_00500050
+// @class Unknown
+// @summary Streams the global prefix string, the vtable-provided text of self, and a trailing marker into a temporary ostringstream and writes the resulting std::string into dst.
+// @field Unknown +0x00 void* vtable
+void* fn_00500050(void* self, void* dst) {
+    using OstreamCtor = void(__thiscall*)(void* stream, int mode);
+    using ShiftFn     = void*(__cdecl*)(void* os, const void* value);
+    using VirtualFn   = const void*(__thiscall*)(void* self, const char* key);
+    using StrFn       = void(__thiscall*)(void* stream, void* sret);
+    using DtorFn      = void(__thiscall*)(void* stream);
+
+    alignas(8) unsigned char oss[0x88];
+
+    reinterpret_cast<OstreamCtor>(static_cast<uintptr_t>(mem_00924E4C))(oss, 2);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto virt = reinterpret_cast<VirtualFn>(vtable[9]);
+    const void* text = virt(self, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F140)));
+
+    void* prefix = ext_004FDD00();
+    void* os = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(oss, prefix);
+
+    void* r = ext_00435D00(os);
+    r = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(r, text);
+    ext_00435D00(r);
+
+    reinterpret_cast<StrFn>(static_cast<uintptr_t>(mem_00924E54))(oss, dst);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(oss);
+    return dst;
+}
+} // namespace lift_00500050
