@@ -5410,3 +5410,41 @@ void fn_006449E0(void* self, const char* a1) {
     dtor(tmp);
 }
 } // namespace lift_006449E0
+
+// [0x00644D50] sub_00644D50 (165 bytes)
+namespace lift_00644D50 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B53C00;
+extern int mem_00B53BFC;
+// MSVCP80 IAT slots (string ctor/dtor); replaced by std::string below, kept referenced.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticInit_00644D50
+// @class Unknown
+// @summary Lazily initializes a function-local static object (guard bit 0 of mem_00B53C00), then inserts a copy of the C string a1 into the sorted vector owned by self, throwing on duplicates.
+// @field Unknown +0x00 void* field_0x00
+void fn_00644D50(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of mem_00B53C00) around static object at mem_00B53BFC.
+    auto* guard = reinterpret_cast<unsigned char*>(&mem_00B53C00);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B53BFC);
+        *reinterpret_cast<uint32_t*>(&mem_00B53BFC) = 0x0097D66Cu;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    // Temporary std::string built from a1 (was MSVCP80 ctor via mem_00924FE4; dtor via mem_00924FF4).
+    std::string tmp(a1);
+
+    // Stack slot holding the address of the static object, passed by pointer as a2.
+    const void* staticObj = &mem_00B53BFC;
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &tmp, &staticObj, true);
+}
+} // namespace lift_00644D50
