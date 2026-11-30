@@ -2553,3 +2553,37 @@ void fn_005EBB60(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_005EBB60
+
+// [0x005E0380] sub_005E0380 (176 bytes)
+namespace lift_005E0380 {
+// Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
+extern void ext_005B18E0(void* self, const void* src);
+
+// String literals pushed directly from .rdata by the original code.
+extern const char mem_00934A98[];
+extern const char mem_00934A70[];
+
+// MSVCP80 string ctor/dtor IAT slots referenced by the original asm; std::string handles these natively.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::applyStringsIfSubEnabled_005E0380
+// @class Unknown
+// @summary Assigns two std::string literals into target via AssignStringAndSetFlag; second only if self->+0x18C object has byte +0x4E4 set.
+// @field Unknown +0x18C void* subObject
+void fn_005E0380(void* self, void* target) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+
+    {
+        std::string first(mem_00934A98);
+        ext_005B18E0(target, &first);
+    }
+
+    void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x18C)));
+    if (sub != nullptr && lift_field<uint8_t>(sub, 0x4E4) != 0) {
+        std::string second(mem_00934A70);
+        ext_005B18E0(target, &second);
+    }
+}
+} // namespace lift_005E0380
