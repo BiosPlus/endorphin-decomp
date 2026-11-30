@@ -4357,3 +4357,63 @@ int __cdecl sub_0078B3D0(unsigned char* ctx, unsigned char mode, const char* hex
     return 1;
 }
 } // namespace lift_0078B3D0
+
+// [0x00789AD0] sub_00789AD0 (208 bytes)
+namespace lift_00789AD0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t __fastcall ext_006BC380(void* self);
+// Known callee 0x00782D20: sub_00782D20 (Pure jump thunk forwarding to sub_00782D30.)
+extern void ext_00782D20(void* self);
+// Known callee 0x00782D30: OwnedPtrArray::clearAndFree (Frees every pointer in the owned 8-byte-stride array (low dword of each slot), frees the array, then resets count, field_0x08 and field_0x10.)
+extern void ext_00782D30(void* self);
+extern void ext_00789AD0(void* self);
+// Known callee 0x00789C40: sub_00789C40 (Auto-lifted identical-shape clone of 0x00736C90 (Unknown::FindInEmbeddedSortedArray).)
+extern uint32_t ext_00789C40(void* self, uint32_t key);
+// Known callee 0x0078CA60: Unknown::releaseIndexedEntries (Loops over the indexed entries reported by the getter ext_006E7460; for each non-null entry it calls ext_0078C2F0 and frees it via ext_006A5C5C, then runs the ext_006D2250 reset.)
+extern void ext_0078CA60(void* self);
+extern int mem_009251D8;
+
+// @name Unknown::releaseEntriesAndReset
+// @class Unknown
+// @summary Releases the child at +0x3C, frees the +0x24 buffer if owned, releases each indexed entry, then resets the +0x04 owned array.
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x3C void* field_0x3C
+void fn_00789AD0(void* self) {
+    // Release the child object at +0x3C (recursive), then hand it to the MFC80 free thunk.
+    void* child = lift_field<void*>(self, 0x3C);
+    if (child != nullptr) {
+        ext_00789AD0(child);
+        ext_006A5C5C(child);
+    }
+
+    // Free the +0x24 buffer through the MSVCR80 free slot when the owning flag at +0x28 is set.
+    void* buffer = lift_field<void*>(self, 0x24);
+    uint8_t owned = lift_field<uint8_t>(self, 0x28);
+    lift_field<void*>(self, 0x3C) = nullptr;
+    if (buffer != nullptr && owned != 0) {
+        auto free_fn = reinterpret_cast<void(__cdecl*)(void*)>(static_cast<uintptr_t>(mem_009251D8));
+        free_fn(buffer);
+    }
+    lift_field<void*>(self, 0x24) = nullptr;
+
+    // Release each indexed entry; the count is re-read from the getter after every iteration.
+    int32_t count = ext_006BC380(self);
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t raw = ext_00789C40(self, static_cast<uint32_t>(i));
+        void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(raw));
+        if (entry != nullptr) {
+            ext_0078CA60(entry);
+            ext_006A5C5C(entry);
+        }
+        count = ext_006BC380(self);
+    }
+
+    // Clear the owned array at +0x04, then run the thunk reset on the same subobject.
+    void* array = static_cast<uint8_t*>(self) + 0x04;
+    ext_00782D30(array);
+    ext_00782D20(array);
+}
+} // namespace lift_00789AD0
