@@ -3296,3 +3296,80 @@ void __thiscall sub_0079BAA0(void* self)
     (void)&sub_0079BB50;
 }
 } // namespace lift_0079BAA0
+
+// [0x007994D0]
+namespace lift_007994D0 {
+// @name InitDecoderContext
+// @summary Resets and initializes a decoder context structure, sets default fields and callbacks, and clears flags.
+// @field Context +0x0c uint32_t flags
+// @field Context +0x18 uint8_t[0x138] state_block
+// @field Context +0x2c uint32_t field_0x2c
+// @field Context +0x30 int32_t field_0x30
+// @field Context +0x34 int32_t field_0x34
+// @field Context +0x38 uint32_t field_0x38
+// @field Context +0x40 uint16_t field_0x40
+// @field Context +0x42 uint16_t field_0x42
+// @field Context +0x48 uint16_t field_0x48
+// @field Context +0x4a uint16_t field_0x4a
+// @field Context +0x4c uint16_t field_0x4c
+// @field Context +0x4e uint16_t field_0x4e
+// @field Context +0x50 int32_t field_0x50
+// @field Context +0x70 uint16_t field_0x70
+// @field Context +0xe4 uint16_t field_0xe4
+// @field Context +0xe6 uint16_t field_0xe6
+// @field Context +0xe8 uint16_t field_0xe8
+// @field Context +0x104 uint16_t field_0x104
+// @field Context +0x106 uint16_t field_0x106
+// @field Context +0x210 uint32_t field_0x210
+// @field Context +0x21c uint32_t field_0x21c
+// @field Context +0x220 uint32_t field_0x220
+// @field Context +0x224 uint32_t field_0x224
+
+
+void __cdecl ext_007AF3E0(void* self);
+uint32_t __cdecl ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+void __cdecl ext_00798FF0(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t mem_00B60F3C;
+
+uint32_t __cdecl sub_007994D0(void* self) {
+    uint8_t* edi = reinterpret_cast<uint8_t*>(self);
+    uint8_t* esi = edi + 0x18;
+
+    ext_007AF3E0(edi);
+    ext_0079AFE0(esi, 0, 0x138);
+
+    lift_field<int32_t>(esi, 0x38) = -1;
+    lift_field<int32_t>(esi, 0x18) = -1;
+    lift_field<int32_t>(esi, 0x1c) = -1;
+
+    lift_field<uint16_t>(esi, 0x32) = 1;
+    lift_field<uint16_t>(esi, 0x28) = 1;
+    lift_field<uint16_t>(esi, 0x30) = 1;
+    lift_field<uint16_t>(esi, 0x34) = 1;
+    lift_field<uint16_t>(esi, 0x36) = 1;
+    lift_field<uint32_t>(esi, 0x20) = 1;
+    lift_field<uint16_t>(esi, 0x58) = 2;
+    lift_field<uint16_t>(esi, 0x2a) = 1;
+    lift_field<uint32_t>(esi, 0x14) = 1;
+    lift_field<uint16_t>(esi, 0xcc) = 2;
+    lift_field<uint16_t>(esi, 0xce) = 2;
+    lift_field<uint16_t>(esi, 0xd0) = 1;
+    lift_field<uint16_t>(esi, 0xec) = 1;
+    lift_field<uint16_t>(esi, 0xee) = 4;
+
+    lift_field<uint32_t>(edi, 0x210) = 0x006d80a0;
+    lift_field<uint32_t>(edi, 0x21c) = 0x007995b0;
+    lift_field<uint32_t>(edi, 0x220) = 0x0079a290;
+    lift_field<uint32_t>(edi, 0x224) = 0;
+
+    if (mem_00B60F3C != 0) {
+        using InitCallback = void(__cdecl*)(void*);
+        reinterpret_cast<InitCallback>(static_cast<uintptr_t>(mem_00B60F3C))(edi);
+    }
+
+    ext_00798FF0(edi, 0x103, 1);
+    lift_field<uint32_t>(edi, 0xc) &= 0xfffffbf7u;
+
+    return 1;
+}
+} // namespace lift_007994D0

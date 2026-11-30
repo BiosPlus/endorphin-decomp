@@ -8,7 +8,30 @@
 // Recovered field layout for Context:
 namespace lifted_layout {
 struct Context_Fields {
+    // +0xC   uint32_t                 flags  (evidence: 0x007994D0)
+    // +0x18  uint8_t[0x138]           state_block  (evidence: 0x007994D0)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007994D0)
+    // +0x30  int32_t                  field_0x30  (evidence: 0x007994D0)
+    // +0x34  int32_t                  field_0x34  (evidence: 0x007994D0)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x007994D0)
+    // +0x40  uint16_t                 field_0x40  (evidence: 0x007994D0)
+    // +0x42  uint16_t                 field_0x42  (evidence: 0x007994D0)
+    // +0x48  uint16_t                 field_0x48  (evidence: 0x007994D0)
+    // +0x4A  uint16_t                 field_0x4a  (evidence: 0x007994D0)
+    // +0x4C  uint16_t                 field_0x4c  (evidence: 0x007994D0)
+    // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007994D0)
+    // +0x50  int32_t                  field_0x50  (evidence: 0x007994D0)
     // +0x5C  uint8_t[256]             lookup_table  (evidence: 0x00858A80)
+    // +0x70  uint16_t                 field_0x70  (evidence: 0x007994D0)
+    // +0xE4  uint16_t                 field_0xe4  (evidence: 0x007994D0)
+    // +0xE6  uint16_t                 field_0xe6  (evidence: 0x007994D0)
+    // +0xE8  uint16_t                 field_0xe8  (evidence: 0x007994D0)
+    // +0x104 uint16_t                 field_0x104  (evidence: 0x007994D0)
+    // +0x106 uint16_t                 field_0x106  (evidence: 0x007994D0)
     // +0x1CC void*                    field_0x1cc  (evidence: 0x007BF930)
+    // +0x210 uint32_t                 field_0x210  (evidence: 0x007994D0)
+    // +0x21C uint32_t                 field_0x21c  (evidence: 0x007994D0)
+    // +0x220 uint32_t                 field_0x220  (evidence: 0x007994D0)
+    // +0x224 uint32_t                 field_0x224  (evidence: 0x007994D0)
 };
 } // namespace lifted_layout
