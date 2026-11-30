@@ -25,6 +25,7 @@ void* fn_006E7390(void* self, uint32_t arg1) {
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
+#include <vector>
 
 // [0x006E67C0]
 namespace lift_006E67C0 {
@@ -3372,3 +3373,31 @@ extern BYTE __fastcall fn_006E8C60(void* self, void* /*edx*/, DWORD key) {
     return 1;
 }
 } // namespace lift_006E8C60
+
+// [0x006E37C0] sub_006E37C0 (176 bytes)
+namespace lift_006E37C0 {
+extern double mem_0092A270; // rdata constant 1.0
+
+// @name blendScaledVectors_006E37C0
+// @summary out[i] = (1.0 - t) * a[i] + t * b[i] for i in [0, n); temporaries are staged in full before writing out
+void fn_006E37C0(double* out, const double* a, const double* b, double t, int n) {
+    if (n <= 0) {
+        return;
+    }
+
+    const std::size_t count = static_cast<std::size_t>(n);
+    const double one = mem_0092A270;
+    std::vector<double> wa(count); // weighted a: (1.0 - t) * a[i]
+    std::vector<double> wb(count); // weighted b: t * b[i]
+
+    for (std::size_t i = 0; i < count; ++i) {
+        wa[i] = (one - t) * a[i];
+    }
+    for (std::size_t i = 0; i < count; ++i) {
+        wb[i] = t * b[i];
+    }
+    for (std::size_t i = 0; i < count; ++i) {
+        out[i] = wa[i] + wb[i];
+    }
+}
+} // namespace lift_006E37C0
