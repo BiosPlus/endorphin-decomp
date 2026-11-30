@@ -6922,3 +6922,63 @@ void* fn_0041FF30(void* self, const void* arg1, const void* arg2) {
     return self;
 }
 } // namespace lift_0041FF30
+
+// [0x004174F0] sub_004174F0 (319 bytes)
+namespace lift_004174F0 {
+// Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164.)
+extern void ext_006A5FDA(void* self, uint32_t arg);
+// Known callee 0x006629B0: fileExistsFromString (Returns 1 if _stat64i32(c_str(*self), buf) succeeds (returns 0), else 0.)
+extern int ext_006629B0(void* self);
+
+// @name Unknown::refreshStateFlags_004174F0
+// @class Unknown
+// @summary Gate on a vfunc check and a sub-object flag; push six state values into sub-objects at +0x610..+0x7b4 via ext_006A5FDA, zeroing them all when the gate fails.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0xac void field_0xac
+// @field Unknown +0x610 void field_0x610
+// @field Unknown +0x664 void field_0x664
+// @field Unknown +0x6b8 void field_0x6b8
+// @field Unknown +0x70c void field_0x70c
+// @field Unknown +0x760 void field_0x760
+// @field Unknown +0x7b4 void field_0x7b4
+void fn_004174F0(void* self) {
+    using VFn = uint8_t(__thiscall*)(void*);
+
+    auto push_to = [self](ptrdiff_t off, uint32_t arg) {
+        ext_006A5FDA(static_cast<uint8_t*>(self) + off, arg);
+    };
+
+    void* p74 = lift_field<void*>(self, 0x74);
+    void** vtbl = *reinterpret_cast<void***>(p74);
+    auto vfn = reinterpret_cast<VFn>(
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x94));
+    uint8_t gate = vfn(p74);
+
+    void* p78 = lift_field<void*>(self, 0x78);
+    if (gate == 0 || lift_field<uint8_t>(p78, 0x4e) != 0) {
+        push_to(0x610, 0);
+        push_to(0x664, 0);
+        push_to(0x6b8, 0);
+        push_to(0x70c, 0);
+        push_to(0x760, 0);
+        push_to(0x7b4, 0);
+        return;
+    }
+
+    push_to(0x610, 1);
+
+    uint8_t bl = static_cast<uint8_t>(ext_006629B0(static_cast<uint8_t*>(self) + 0xac));
+
+    push_to(0x664, lift_field<uint8_t>(lift_field<void*>(self, 0x78), 0xb8));
+    push_to(0x6b8, lift_field<uint8_t>(lift_field<void*>(self, 0x78), 0xb8));
+
+    auto flag = [self, bl]() -> uint32_t {
+        return (lift_field<uint8_t>(lift_field<void*>(self, 0x78), 0xb8) != 0 && bl != 0) ? 1u : 0u;
+    };
+
+    push_to(0x70c, flag());
+    push_to(0x760, flag());
+    push_to(0x7b4, flag());
+}
+} // namespace lift_004174F0
