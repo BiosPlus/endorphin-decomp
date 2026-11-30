@@ -5582,3 +5582,97 @@ void __thiscall fn_00694480(void* self, const float* mat) {
     v[3] = res[3];
 }
 } // namespace lift_00694480
+
+// [0x00697A90]
+namespace lift_00697A90 {
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern const char* ext_00872730(const void* self);
+
+extern int mem_008B62E3;
+extern int mem_009251C4;
+extern int mem_00928EF0;
+extern int mem_00924FE8;
+extern int mem_009849C8;
+extern int mem_00924E4C;
+extern int mem_00941F08;
+extern int mem_00925014;
+extern int mem_0098FA18;
+extern int mem_0098FA0C;
+extern int mem_0098FA24;
+extern int mem_00924E94;
+extern int mem_00924E5C;
+extern int mem_00924EAC;
+extern int mem_00925120;
+extern int mem_00924EC4;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924E90;
+extern int mem_0092B4A8;
+extern int mem_00924E98;
+extern int mem_00924E54;
+extern int mem_00924E58;
+
+// @name XMLParseException::XMLParseException
+// @class XMLParseException
+// @summary Constructs an XMLParseException by formatting the parse error details and source line into this+0x0C.
+// @field XMLParseException +0x00 void* vtable
+// @field XMLParseException +0x0C std::string message
+void* __thiscall fn_00697A90(void* self, const void* parse_error, const std::string* filename, const std::string* source) {
+    (void)&ext_00435D00;
+    (void)&mem_008B62E3;
+    (void)&mem_009251C4;
+    (void)&mem_00928EF0;
+    (void)&mem_00924FE8;
+    (void)&mem_009849C8;
+    (void)&mem_00924E4C;
+    (void)&mem_00941F08;
+    (void)&mem_00925014;
+    (void)&mem_0098FA18;
+    (void)&mem_0098FA0C;
+    (void)&mem_0098FA24;
+    (void)&mem_00924E94;
+    (void)&mem_00924E5C;
+    (void)&mem_00924EAC;
+    (void)&mem_00925120;
+    (void)&mem_00924EC4;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924E90;
+    (void)&mem_0092B4A8;
+    (void)&mem_00924E98;
+    (void)&mem_00924E54;
+    (void)&mem_00924E58;
+
+    auto* base = static_cast<uint8_t*>(self);
+    auto* err = static_cast<const uint8_t*>(parse_error);
+
+    int32_t line_num = lift_field<int32_t>(err, 0x08);
+    int32_t pos = lift_field<int32_t>(err, 0x0C);
+    int32_t start = lift_field<int32_t>(err, 0x10) - pos;
+    if (start < 0) {
+        start = 0;
+    }
+
+    size_t nl_pos = source->find("\n", static_cast<size_t>(start));
+
+    std::ostringstream oss;
+    oss << "XML Parsing Error in file '" << *filename
+        << "' at line " << line_num
+        << ", position " << pos;
+
+    if (start >= 0 && static_cast<size_t>(start) < source->size()) {
+        std::string line_str;
+        if (static_cast<int32_t>(nl_pos) > 0) {
+            line_str = source->substr(static_cast<size_t>(start), nl_pos - static_cast<size_t>(start));
+        } else {
+            line_str = source->substr(static_cast<size_t>(start), std::string::npos);
+        }
+        oss << ":" << std::endl << line_str << std::endl;
+    }
+
+    oss << ext_00872730(parse_error);
+
+    lift_field<std::string>(base, 0x0C) = oss.str();
+    return self;
+}
+} // namespace lift_00697A90
