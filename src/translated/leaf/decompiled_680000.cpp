@@ -7047,3 +7047,125 @@ void fn_0068A990(void* self) {
     push_string_pair(vec, mem_0093A808, mem_00928B5D);
 }
 } // namespace lift_0068A990
+
+// [0x00685900]
+namespace lift_00685900 {
+// @name sub_00685900
+// @summary Dispatches to a delegate at +0x28 or falls back to sub_00671F30, copying and releasing the resulting ref-counted pair.
+// @field Obj +0x28 void* field_0x28
+// @field Obj +0x2c uint8_t field_0x2c
+
+
+extern uint32_t mem_00B5A0B8;
+extern uint8_t mem_00B58DFC;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924FF4;
+
+extern uint32_t* ext_00671F30(uint32_t* out);
+extern void* ext_00435D00(void* os, const char* str);
+
+struct Pair_00685900 {
+    uint32_t val;
+    void* obj;
+};
+
+using Fn5C = Pair_00685900* (__thiscall*)(void* self, Pair_00685900* out, void* ctx, uint32_t arg2, uint32_t arg1, void* extra);
+using Fn70 = void (__thiscall*)(void* self, uint32_t* out_val, Pair_00685900* src);
+using Fn78 = void (__thiscall*)(void* self, Pair_00685900* target);
+
+uint32_t* __thiscall sub_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2) {
+    try {
+        void* extra = nullptr;
+        if (mem_00B5A0B8 != 0) {
+            extra = static_cast<uint8_t*>(this_ptr) + 0x2c;
+        }
+
+        Pair_00685900 temp1{};
+        Pair_00685900 temp2{};
+        Pair_00685900* active = nullptr;
+        uint32_t flags = 0;
+
+        void* delegate = lift_field<void*>(this_ptr, 0x28);
+        if (delegate != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(delegate);
+            auto fn5c = reinterpret_cast<Fn5C>(vtable[0x5c / 4]);
+            active = fn5c(delegate, &temp1, this_ptr, arg2, arg1, extra);
+            flags = 1;
+        } else {
+            active = reinterpret_cast<Pair_00685900*>(ext_00671F30(reinterpret_cast<uint32_t*>(&temp2)));
+            flags = 2;
+        }
+
+        if (active->obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(active->obj);
+            auto fn70 = reinterpret_cast<Fn70>(vtable[0x70 / 4]);
+            fn70(active->obj, &arg1, active);
+        } else {
+            arg1 = 0;
+        }
+
+        Pair_00685900 temp3{arg1, active->obj};
+
+        if ((flags & 2) != 0) {
+            flags &= ~2u;
+            if (temp2.obj != nullptr) {
+                void** vtable = *reinterpret_cast<void***>(temp2.obj);
+                auto fn78 = reinterpret_cast<Fn78>(vtable[0x78 / 4]);
+                fn78(temp2.obj, &temp2);
+            }
+        }
+
+        if ((flags & 1) != 0) {
+            if (temp1.obj != nullptr) {
+                void** vtable = *reinterpret_cast<void***>(temp1.obj);
+                auto fn78 = reinterpret_cast<Fn78>(vtable[0x78 / 4]);
+                fn78(temp1.obj, &temp1);
+            }
+        }
+
+        if (temp3.obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(temp3.obj);
+            auto fn70 = reinterpret_cast<Fn70>(vtable[0x70 / 4]);
+            fn70(temp3.obj, &arg1, &temp3);
+        } else {
+            arg1 = 0;
+        }
+
+        out[0] = arg1;
+        out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(temp3.obj));
+
+        if (temp3.obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(temp3.obj);
+            auto fn78 = reinterpret_cast<Fn78>(vtable[0x78 / 4]);
+            fn78(temp3.obj, &temp3);
+        }
+
+        return out;
+    } catch (...) {
+        if (mem_00B58DFC == 0) {
+            using GetNameFn = void* (__thiscall*)(void* self, void* buf);
+            using OstreamStrFn = void* (__cdecl*)(void* os, void* str);
+            using OstreamManipFn = void* (__thiscall*)(void* os, void* manip);
+            using StringDtorFn = void (__thiscall*)(void* str);
+
+            uint8_t name_buf[32]{};
+            void** vtable = *reinterpret_cast<void***>(this_ptr);
+            void* name_str = reinterpret_cast<GetNameFn>(vtable[0x0c / 4])(this_ptr, name_buf);
+
+            void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+            os = ext_00435D00(os, reinterpret_cast<const char*>(0x0098D7FC));
+            auto ostr_str = reinterpret_cast<OstreamStrFn>(static_cast<uintptr_t>(mem_00924E94));
+            os = ostr_str(os, name_str);
+            os = ext_00435D00(os, reinterpret_cast<const char*>(0x00940614));
+            os = ostr_str(os, nullptr);
+            reinterpret_cast<OstreamManipFn>(static_cast<uintptr_t>(mem_00924E98))(
+                os, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90)));
+            reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(name_buf);
+        }
+        return ext_00671F30(out);
+    }
+}
+} // namespace lift_00685900
