@@ -6023,3 +6023,30 @@ BOOL fn_004199B0(void* self, LPCSTR title) {
     return pidl != nullptr;
 }
 } // namespace lift_004199B0
+
+// [0x00415D50] sub_00415D50 (224 bytes)
+namespace lift_00415D50 {
+// @name ScaleRgbByFactor_00415D50
+// @summary Clamps a float factor to [0,1] (NaN -> 1) and scales the three low bytes of the packed DWORD (bits 23..16, 15..8, 7..0) by it, truncating toward zero; returns the rebuilt DWORD.
+uint32_t fn_00415D50(uint32_t packed, float factor) {
+    // Clamp: if (factor < 1) { t = (0 < factor) ? factor : 0 } else t = 1.  NaN falls to 1.
+    float t;
+    if (factor < 1.0f) {
+        t = (0.0f < factor) ? factor : 0.0f;
+    } else {
+        t = 1.0f;
+    }
+
+    // Each channel is in [0,255] and t is in [0,1], so trunc(channel * t) is in [0,255].
+    // Double multiply is exact here (8-bit integer * 24-bit float fits in 53 bits).
+    const uint32_t b2 = (packed >> 16) & 0xFFu;
+    const uint32_t b1 = (packed >> 8) & 0xFFu;
+    const uint32_t b0 = packed & 0xFFu;
+
+    const uint32_t v2 = static_cast<uint32_t>(static_cast<double>(b2) * static_cast<double>(t)) & 0xFFu;
+    const uint32_t v1 = static_cast<uint32_t>(static_cast<double>(b1) * static_cast<double>(t)) & 0xFFu;
+    const uint32_t v0 = static_cast<uint32_t>(static_cast<double>(b0) * static_cast<double>(t)) & 0xFFu;
+
+    return (v2 << 16) | (v1 << 8) | v0;
+}
+} // namespace lift_00415D50
