@@ -56,3 +56,43 @@ uint32_t fn_0041CA70(void* self) {
     return ext_006AD180(self);
 }
 } // namespace lift_0041CA70
+
+// [0x0041E400]
+namespace lift_0041E400 {
+extern uint32_t* ext_00598FF0(void* self, const uint32_t* val);
+extern int ext_006A63BE(void* self, void* arg);
+extern void* ext_006AEC60(void);
+extern uint8_t ext_006AEC90(void* self);
+extern bool ext_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag);
+extern void (*mem_00925134)(void);
+
+// @name Properties::GWCPropertiesControlDriver::vfunc_4
+// @class Properties::GWCPropertiesControlDriver
+// @summary Walks a node list and records a 1/2 flag per matching entry in the driver's sorted map.
+// @field Properties::GWCPropertiesControlDriver +0x0c void* owner
+// @field Properties::GWCPropertiesControlDriver +0x1c uint32_t map
+void fn_0041E400(void* self, void* list, uint32_t key) {
+    uint8_t* me = (uint8_t*)self;
+    uint8_t* owner = *(uint8_t**)(me + 0x0c);
+    if (!owner || *(uint32_t*)(owner + 0x19c) != key) return;
+
+    uint8_t* sentinel = *(uint8_t**)((uint8_t*)list + 4);
+    uint8_t* node = *(uint8_t**)sentinel;
+    while (node != *(uint8_t**)((uint8_t*)list + 4)) {
+        void* item = *(void**)(node + 0x44);
+        if (ext_006A63BE(item, ext_006AEC60())) {
+            uint32_t val = *(uint32_t*)(node + 0x1c);
+            void* map = me + 0x1c;
+            uint32_t* slot = ext_00598FF0(map, &val);
+            uint32_t flag = (ext_006AEC90(item) != 0) ? 2u : 1u;
+            if (slot) {
+                *slot = flag;
+            } else {
+                ext_0041E160(map, &val, &flag, 1);
+            }
+        }
+        if (node == *(uint8_t**)((uint8_t*)list + 4)) mem_00925134();
+        node = *(uint8_t**)node;
+    }
+}
+} // namespace lift_0041E400
