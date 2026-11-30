@@ -4620,3 +4620,61 @@ extern int __stdcall fn_0058A2B0(const void* key) {
     return 8;
 }
 } // namespace lift_0058A2B0
+
+// [0x005877B0] sub_005877B0 (203 bytes)
+namespace lift_005877B0 {
+// Known callee 0x00528AE0: Unknown::clearOwnedChild_00528AE0 (Sets the object's vtable to the derived class, clears the child's back-pointer at +0x8, invokes the child's virtual slot 7, then restores the base vtable.)
+extern void ext_00528AE0(void* self);
+// Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
+extern void ext_006246B0(void* self);
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void ext_0065F440(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot for MSVCP80 basic_string<char>::~basic_string
+extern void* mem_00924FF4;
+
+// @name Unknown::initState_005877B0
+// @class Unknown
+// @summary Sets the vtables, releases the optional pointer at +0x80, clears +0x80..+0x88, clears the range at +0x6C, destroys three embedded strings, then clears the child at +0x0C and calls ext_0065F440.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0x6C uint8_t field_0x6C
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+//
+// The SEH frame and EH state slots from the original prologue/epilogue are not modeled.
+void fn_005877B0(void* self) {
+    // Three vtables at +0x00/+0x04/+0x08 and the embedded child vtable at +0x0C.
+    lift_field<uint32_t>(self, 0x00) = 0x95aa8c;
+    lift_field<uint32_t>(self, 0x04) = 0x95aa44;
+    lift_field<uint32_t>(self, 0x08) = 0x95aa04;
+    lift_field<uint32_t>(self, 0x0C) = 0x95a9b4;
+
+    uint32_t pending = lift_field<uint32_t>(self, 0x80);
+    if (pending != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(pending)));
+    }
+
+    lift_field<uint32_t>(self, 0x80) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    lift_field<uint32_t>(self, 0x88) = 0;
+
+    ext_006246B0(static_cast<uint8_t*>(self) + 0x6C);
+
+    // Destroy the three embedded std::string objects at +0x4C, +0x30, +0x14 through the IAT slot.
+    auto string_dtor = reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4);
+    (*string_dtor)(static_cast<uint8_t*>(self) + 0x4C);
+    (*string_dtor)(static_cast<uint8_t*>(self) + 0x30);
+    (*string_dtor)(static_cast<uint8_t*>(self) + 0x14);
+
+    ext_00528AE0(static_cast<uint8_t*>(self) + 0x0C);
+    ext_0065F440(self);
+}
+} // namespace lift_005877B0
