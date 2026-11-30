@@ -3548,3 +3548,60 @@ bool fn_00696A90(void* stream, const void* term) {
     }
 }
 } // namespace lift_00696A90
+
+// [0x00699D50] sub_00699D50 (216 bytes)
+namespace lift_00699D50 {
+// Known callee 0x00672590: sub_00672590 (Auto-lifted identical-shape clone of 0x005940E0 (Unknown::destructorBody_005940E0).)
+extern void ext_00672590(void* self);
+// MSVCP80 basic_string copy-constructor IAT slot: (this, src)
+extern void (*mem_00924FE0)(void* self, const void* src);
+
+// Virtual slot 0x70 on the source element's embedded object: returns a pointer to the value.
+using VirtGetFn = void* (*)(void* self, void* outSlot, void* arg);
+
+// @name Unknown::uninitFillCopy_00699D50
+// @summary Copy-constructs `count` 0x2C-byte elements into dst, each copied from the same src element; on exception destroys the constructed prefix and rethrows.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+void fn_00699D50(void* dst, uint32_t count, const void* src) {
+    constexpr uintptr_t kStride = 0x2C;
+    const uintptr_t start = reinterpret_cast<uintptr_t>(dst);
+    uintptr_t cur = start;
+
+    try {
+        while (count != 0) {
+            if (cur != 0) {
+                void* elem = reinterpret_cast<void*>(cur);
+                mem_00924FE0(elem, src);
+
+                lift_field<uint32_t>(elem, 0x1C) = lift_field<uint32_t>(const_cast<void*>(src), 0x1C);
+                lift_field<uint32_t>(elem, 0x20) = lift_field<uint32_t>(const_cast<void*>(src), 0x20);
+
+                // src+0x24 is an embedded object pointer (src+0x28 is its owner slot).
+                void* obj = lift_field<void*>(const_cast<void*>(src), 0x28);
+                uint32_t value = 0;
+                if (lift_field<uint32_t>(const_cast<void*>(src), 0x28) != 0) {
+                    void** vtbl = *reinterpret_cast<void***>(obj);
+                    auto fn = reinterpret_cast<VirtGetFn>(vtbl[0x70 / sizeof(void*)]);
+                    uint32_t localOut = 0;
+                    void* embedded = reinterpret_cast<uint8_t*>(const_cast<void*>(src)) + 0x24;
+                    void* ret = fn(obj, &localOut, embedded);
+                    value = *static_cast<uint32_t*>(ret);
+                }
+                lift_field<uint32_t>(elem, 0x24) = value;
+                lift_field<uint32_t>(elem, 0x28) = lift_field<uint32_t>(const_cast<void*>(src), 0x28);
+            }
+            --count;
+            cur += kStride;
+        }
+    } catch (...) {
+        for (uintptr_t p = start; p != cur; p += kStride) {
+            ext_00672590(reinterpret_cast<void*>(p));
+        }
+        throw;
+    }
+}
+} // namespace lift_00699D50
