@@ -8,14 +8,14 @@
 // Recovered field layout for Mat33d:
 namespace lifted_layout {
 struct Mat33d_Fields {
-    // +0x0   double                   m00  (evidence: 0x006C8200)
-    // +0x8   double                   m01  (evidence: 0x006C8200)
-    // +0x10  double                   m02  (evidence: 0x006C8200)
-    // +0x20  double                   m10  (evidence: 0x006C8200)
-    // +0x28  double                   m11  (evidence: 0x006C8200)
-    // +0x30  double                   m12  (evidence: 0x006C8200)
-    // +0x40  double                   m20  (evidence: 0x006C8200)
-    // +0x48  double                   m21  (evidence: 0x006C8200)
-    // +0x50  double                   m22  (evidence: 0x006C8200)
+    // +0x0   double                   m00  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x8   double                   m01  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x10  double                   m02  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x20  double                   m10  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x28  double                   m11  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x30  double                   m12  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x40  double                   m20  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x48  double                   m21  (evidence: 0x006C7BC0, 0x006C8200)
+    // +0x50  double                   m22  (evidence: 0x006C7BC0, 0x006C8200)
 };
 } // namespace lifted_layout
