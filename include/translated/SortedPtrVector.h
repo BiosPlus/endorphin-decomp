@@ -8,7 +8,7 @@
 // Recovered field layout for SortedPtrVector:
 namespace lifted_layout {
 struct SortedPtrVector_Fields {
-    // +0x4   uint32_t**               begin  (evidence: 0x00671770)
-    // +0x8   uint32_t**               end  (evidence: 0x00671770)
+    // +0x4   uint32_t**               begin  (evidence: 0x00671770, 0x00671AA0)
+    // +0x8   uint32_t**               end  (evidence: 0x00671770, 0x00671AA0)
 };
 } // namespace lifted_layout

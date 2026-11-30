@@ -6245,3 +6245,79 @@ void* fn_00671690(void* self, uint8_t initFlag, const float* src) {
     return block;
 }
 } // namespace lift_00671690
+
+// [0x00671AA0] sub_00671AA0 (192 bytes)
+namespace lift_00671AA0 {
+// Known callee 0x0066BD00: ExprParser::SubComponentType::SubComponentType_0066BD00 (Thiscall constructor-style init: calls ext_0067A670 on self, sets vtable to 0x00988094, stores two stack args at +0x04 and +0x08, returns self. Callee pops 8 bytes (ret 8).)
+extern void* ext_0066BD00(void* self, DWORD arg1, DWORD arg2);
+
+// Known callee 0x00670DE0: Unknown::findPairOrEnd (Lower-bound search over a [first,last) range of element pointers by (field_0x4, field_0x8); returns {self, iter} if the key is not less than the found element, else {self, last}.)
+struct PairOut {
+    void*      owner;  // receives `self`
+    uint32_t** iter;   // receives the search result or `last`
+};
+extern PairOut* ext_00670DE0(void* self, PairOut* out, uint32_t** val_ptr);
+
+// Known callee 0x00671770: SortedPtrVector::insertUnique (Inserts a pointer into a sorted pointer vector ordered by (field_0x4, field_0x8) unless an equal element exists; returns true if inserted.)
+extern bool ext_00671770(void* self, void* edx, uint32_t** val_ptr);
+
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(uint32_t size);
+
+extern int mem_00B59C60;  // SortedPtrVector singleton: +0x0 unused, +0x4 begin, +0x8 end
+extern int mem_00B59C64;  // begin
+extern int mem_00B59C68;  // end
+extern int mem_00925134;  // IAT slot for _invalid_parameter_noinfo
+
+// Call the invalid-parameter handler through the IAT slot (never fires on valid input).
+inline void invalidParameter() {
+    (*reinterpret_cast<void (__cdecl**)()>(&mem_00925134))();
+}
+
+// @name findOrInsertSubComponent
+// @summary Builds a stack SubComponentType(arg1, arg2), looks it up in the global sorted vector; returns the stored element if found, otherwise allocates and inserts a new SubComponentType and returns it (or null if allocation failed).
+// @field ExprParser::SubComponentType +0x00 DWORD vtable
+// @field ExprParser::SubComponentType +0x04 DWORD field_0x4
+// @field ExprParser::SubComponentType +0x08 DWORD field_0x8
+// @field SortedPtrVector +0x04 uint32_t** begin
+// @field SortedPtrVector +0x08 uint32_t** end
+uint32_t* fn_00671AA0(DWORD arg1, DWORD arg2) {
+    constexpr DWORD kVtable = 0x00988094u;
+
+    alignas(4) uint8_t obj[12];
+    ext_0066BD00(obj, arg1, arg2);
+
+    // The stack object doubles as the search key (val[1] = field_0x4, val[2] = field_0x8).
+    uint32_t* val = reinterpret_cast<uint32_t*>(obj);
+    void* const set = static_cast<void*>(&mem_00B59C60);
+
+    PairOut pair{};
+    PairOut* r = ext_00670DE0(set, &pair, &val);
+
+    uint32_t** begin = *reinterpret_cast<uint32_t***>(&mem_00B59C64);
+    uint32_t** last  = *reinterpret_cast<uint32_t***>(&mem_00B59C68);
+    if (begin > last) invalidParameter();
+
+    if (r->owner != set) invalidParameter();
+
+    uint32_t** it = r->iter;
+    if (it == last) {
+        // Not found: allocate a new element, copy the key fields, and insert it.
+        void* mem = ext_006A5C62(12);
+        uint32_t* node = nullptr;
+        if (mem) {
+            lift_field<DWORD>(mem, 0x0) = kVtable;
+            lift_field<DWORD>(mem, 0x4) = lift_field<DWORD>(obj, 0x4);
+            lift_field<DWORD>(mem, 0x8) = lift_field<DWORD>(obj, 0x8);
+            node = static_cast<uint32_t*>(mem);
+        }
+        val = node;
+        ext_00671770(set, nullptr, &val);
+        return node;
+    }
+
+    // Found: iterator must lie strictly inside [begin, end) before dereferencing.
+    if (reinterpret_cast<uintptr_t>(it) >= reinterpret_cast<uintptr_t>(last)) invalidParameter();
+    return *it;
+}
+} // namespace lift_00671AA0
