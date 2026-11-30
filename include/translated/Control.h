@@ -9,12 +9,19 @@
 namespace lifted_layout {
 struct Control_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00404770) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hWnd  (evidence: 0x006ACC60) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 hwnd  (evidence: 0x006A8140, 0x006A8160) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x006B5200) // CONFLICT: multiple definitions at +0x20
+    // +0x58  void*                    firstItem  (evidence: 0x006ACC60)
+    // +0x5C  void*                    lastItem  (evidence: 0x006ACC60)
     // +0x60  uint32_t                 field_0x60  (evidence: 0x00404770)
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00404770)
-    // +0x68  void*                    subObject  (evidence: 0x006B5200)
+    // +0x68  void*                    currentItem  (evidence: 0x006ACC60) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    subObject  (evidence: 0x006B5200) // CONFLICT: multiple definitions at +0x68
     // +0xDC  uint8_t                  flagA  (evidence: 0x006B5200)
     // +0xDD  uint8_t                  flagB  (evidence: 0x006B5200)
+    // +0xE8  int32_t                  itemHeight  (evidence: 0x006ACC60)
+    // +0x108 uint8_t                  scrollBar[1]  (evidence: 0x006ACC60)
+    // +0x128 HWND                     hScrollBar  (evidence: 0x006ACC60)
 };
 } // namespace lifted_layout

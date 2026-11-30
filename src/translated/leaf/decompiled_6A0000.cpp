@@ -3341,3 +3341,102 @@ void* __thiscall fn_006AFD40(void* self, uint32_t arg1, void* arg2) {
     return r;
 }
 } // namespace lift_006AFD40
+
+// [0x006ACC60]
+namespace lift_006ACC60 {
+// @name Control::scrollAndSelectItem
+// @class Control
+// @summary Scrolls a control's item list, updates scrollbar position, and refreshes the active owner item.
+// @field Control +0x20 HWND hWnd
+// @field Control +0x58 void* firstItem
+// @field Control +0x5c void* lastItem
+// @field Control +0x68 void* currentItem
+// @field Control +0xe8 int32_t itemHeight
+// @field Control +0x108 uint8_t scrollBar[1]
+// @field Control +0x128 HWND hScrollBar
+
+    uint32_t __thiscall ext_006AD110(uintptr_t self);
+    RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out);
+    void __thiscall ext_006A9210(void* self, RECT* rc);
+    void __thiscall ext_00872772(void* self, int32_t nBar, void* lpScrollInfo, int32_t fMask);
+    int32_t __thiscall ext_006A8140(uint32_t this_ptr, int32_t nPos, int32_t bRedraw);
+    void __thiscall ext_006ABF70(void* self, void* arg);
+    void __thiscall ext_006A5EA8(void* self);
+    extern uintptr_t mem_0092557C;
+
+void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t item, int32_t targetTop, void* sendMessageFn) {
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+    void* selectedItem = nullptr;
+
+    if (mode == 0) {
+        int32_t edi = count;
+        uintptr_t ebx = item;
+
+        while (true) {
+            int32_t edx = edi;
+            edi -= 1;
+            if (edx == 0) {
+                break;
+            }
+            ebx = ext_006AD110(ebx);
+            RECT rc{};
+            RECT* pRc = ext_006ACE20(reinterpret_cast<void*>(ebx), nullptr, &rc);
+            if (pRc->top < targetTop) {
+                HWND hWnd = lift_field<HWND>(s, 0x20);
+                using SendMsgFn = intptr_t(__stdcall*)(HWND, uint32_t, uintptr_t, intptr_t);
+                reinterpret_cast<SendMsgFn>(sendMessageFn)(hWnd, 0x115, 0, 0);
+            }
+            if (ext_006AD110(ebx) == 0) {
+                break;
+            }
+        }
+        selectedItem = reinterpret_cast<void*>(ebx);
+    } else if (mode == 1) {
+        using SetScrollPosFn = int(__stdcall*)(HWND, int, int, BOOL);
+        auto setScrollPos = reinterpret_cast<SetScrollPosFn>(mem_0092557C);
+        setScrollPos(lift_field<HWND>(s, 0x128), 2, 0, TRUE);
+        void* first = lift_field<void*>(s, 0x58);
+        lift_field<void*>(s, 0x68) = first;
+        selectedItem = first;
+    } else {
+        RECT rc{};
+        ext_006A9210(self, &rc);
+        int32_t height = rc.bottom - rc.top;
+        int32_t visibleCount = height / lift_field<int32_t>(s, 0xe8);
+        uintptr_t edi = lift_field<uintptr_t>(s, 0x5c);
+        int32_t ebx = visibleCount - 1;
+
+        if (ext_006AD110(edi) != 0) {
+            do {
+                int32_t edx = ebx;
+                ebx -= 1;
+                if (edx == 0) {
+                    break;
+                }
+                edi = ext_006AD110(edi);
+                lift_field<uintptr_t>(s, 0x68) = edi;
+            } while (ext_006AD110(edi) != 0);
+        }
+
+        struct ScrollInfo {
+            uint32_t cbSize;
+            uint32_t fMask;
+            int32_t nMin;
+            int32_t nMax;
+            uint32_t nPage;
+            int32_t nPos;
+            int32_t nTrackPos;
+        } si{};
+        si.cbSize = 0x1c;
+        si.fMask = 0x3;
+        void* scrollBar = s + 0x108;
+        ext_00872772(scrollBar, 2, &si, 0x17);
+        int32_t nPos = static_cast<int32_t>(si.nMax) - static_cast<int32_t>(si.nPage) + 1;
+        ext_006A8140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scrollBar)), nPos, 1);
+        selectedItem = lift_field<void*>(s, 0x5c);
+    }
+
+    ext_006ABF70(self, selectedItem);
+    ext_006A5EA8(self);
+}
+} // namespace lift_006ACC60
