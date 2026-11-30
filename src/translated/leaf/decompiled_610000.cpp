@@ -3373,3 +3373,56 @@ uint32_t fn_00610B70(void* self, uint32_t arg) {
     return arg;
 }
 } // namespace lift_00610B70
+
+// [0x006104E0]
+namespace lift_006104E0 {
+// @name findAndInvokeFactory_006104E0
+// @summary Looks up a factory/creator entry by key in the singleton registry, invokes it with a 16-byte argument if found, or throws UnregisteredInstanceException if not found.
+// @field SingletonRegistry +0x04 void* lookupTable
+
+extern void* __cdecl ext_005FFFB0(void);
+extern void* __thiscall ext_00505D50(void* self, void* key);
+extern void* __cdecl ext_005FC050(void* out);
+extern void __cdecl ext_0066AC90(void* arg);
+extern void* __thiscall ext_004C6F60(void* self, ...);
+extern void* __thiscall ext_004C7200(void* self, const void* other);
+extern void __cdecl ext_006A6DD2(void);
+
+extern void* mem_00924FE0;
+
+struct FactoryArg16 {
+    uint32_t d0;
+    uint32_t d1;
+    uint32_t d2;
+    uint32_t d3;
+};
+
+using FactoryFn = void* (__cdecl*)(FactoryArg16);
+using StringCopyCtor = void* (__thiscall*)(void* self, const void* other);
+
+void* fn_006104E0(void* key, FactoryArg16 arg1) {
+    void* registry = ext_005FFFB0();
+    void* entry = ext_00505D50(static_cast<char*>(registry) + 0x04, key);
+    if (entry != nullptr) {
+        FactoryFn fn = *reinterpret_cast<FactoryFn*>(entry);
+        return fn(arg1);
+    }
+
+    uint8_t keyCopy[0x1C]{};
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(keyCopy, key);
+
+    uint8_t typeNameBuf[0x1C]{};
+    uint8_t typeArgBuf[0x1C]{};
+    ext_005FC050(typeArgBuf);
+    ext_0066AC90(typeNameBuf);
+
+    uint8_t excTemp[0x60]{};
+    void* excObj = ext_004C6F60(excTemp);
+
+    uint8_t excCopy[0x60]{};
+    ext_004C7200(excCopy, excObj);
+    ext_006A6DD2();
+
+    return nullptr;
+}
+} // namespace lift_006104E0
