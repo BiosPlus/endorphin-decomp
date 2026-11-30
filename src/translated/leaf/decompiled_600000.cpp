@@ -7768,3 +7768,42 @@ void fn_006086D0(void* self, const char* name) {
     mem_00924FF4(tempString);
 }
 } // namespace lift_006086D0
+
+// [0x00608620] sub_00608620 (165 bytes)
+namespace lift_00608620 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern uint32_t mem_00B477F8;
+extern uint32_t mem_00B477F4;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVector_00608620
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B477F4, builds a temporary std::string from the C string argument, inserts it into the sorted vector referenced by self (via ext_00475960), then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_00608620(void* self, const char* a1) {
+    if ((mem_00B477F8 & 1u) == 0) {
+        mem_00B477F8 |= 1u;
+        ext_0067A670(&mem_00B477F4);
+        mem_00B477F4 = 0x970f24u;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes).
+    alignas(8) unsigned char tmp[0x1C];
+    using StringCtor = void(__thiscall*)(void*, const char*);
+    using StringDtor = void(__thiscall*)(void*);
+    reinterpret_cast<StringCtor>(static_cast<uintptr_t>(mem_00924FE4))(tmp, a1);
+
+    // Stack slot holding the address of the static object; its address is passed as a2.
+    void* nameSlot = reinterpret_cast<void*>(&mem_00B477F4);
+    const void* a2 = &nameSlot;
+
+    void* vec = *static_cast<void**>(self);
+    ext_00475960(vec, tmp, a2, true);
+
+    reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_00608620
