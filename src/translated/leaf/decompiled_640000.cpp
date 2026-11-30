@@ -6978,3 +6978,92 @@ uint32_t __thiscall fn_00640390(void* self, const char* name, uint32_t arg1) {
     }
 }
 } // namespace lift_00640390
+
+// [0x00648C50]
+namespace lift_00648C50 {
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_006A5C5C(void* p);
+void* __thiscall ext_0065BFA0(void* self);
+void* __thiscall ext_0065BD80(void* self);
+void* __thiscall ext_0065B610(void* self, void* a, void* b);
+void __thiscall ext_0065B550(void* self);
+extern uint32_t mem_00B55748;
+
+// @name Unknown::ctor_00648C50
+// @class Unknown
+// @summary Constructor installing six vtable pointers, allocating and initializing three owned subobjects at +0x28/+0x2C/+0x30 (releasing any previous ones), and publishing this to a global.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x10 uint32_t vtable_0x10
+// @field Unknown +0x14 uint32_t vtable_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x30 void* field_0x30
+void* __thiscall fn_00648C50(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x30) = 0;
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x007C8D70u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x007C8D80u;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x007C8DC0u;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x007C8DA0u;
+    *reinterpret_cast<uint32_t*>(base + 0x10) = 0x007C8E10u;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0x007C8DB0u;
+    *reinterpret_cast<uint32_t*>(base + 0x18) = 0x00648BE0u;
+    *reinterpret_cast<uint32_t*>(base + 0x1C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0;
+
+    // Subobject A: new(0x44), then ext_0065BFA0 initializes it.
+    void* allocA = ext_006A5C62(0x44u);
+    void* newA = allocA ? ext_0065BFA0(allocA) : nullptr;
+
+    void* prevA = *reinterpret_cast<void**>(base + 0x28);
+    if (newA != prevA && prevA != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto* vtable = *reinterpret_cast<uintptr_t**>(prevA);
+        reinterpret_cast<DeletingDtor>(vtable[0])(prevA, 1u);
+    }
+    *reinterpret_cast<void**>(base + 0x28) = newA;
+
+    // Subobject B: new(0x20), then ext_0065BD80 initializes it.
+    void* allocB = ext_006A5C62(0x20u);
+    void* newB = allocB ? ext_0065BD80(allocB) : nullptr;
+
+    void* prevB = *reinterpret_cast<void**>(base + 0x2C);
+    if (newB != prevB && prevB != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto* vtable = *reinterpret_cast<uintptr_t**>(prevB);
+        reinterpret_cast<DeletingDtor>(vtable[0])(prevB, 1u);
+    }
+    *reinterpret_cast<void**>(base + 0x2C) = newB;
+
+    // Subobject C: new(0x38), then ext_0065B610 builds it from A and B.
+    void* allocC = ext_006A5C62(0x38u);
+    void* newC = nullptr;
+    if (allocC != nullptr) {
+        newC = ext_0065B610(allocC,
+                            *reinterpret_cast<void**>(base + 0x28),
+                            *reinterpret_cast<void**>(base + 0x2C));
+    }
+
+    void* prevC = *reinterpret_cast<void**>(base + 0x30);
+    if (newC != prevC && prevC != nullptr) {
+        ext_0065B550(prevC);
+        ext_006A5C5C(prevC);
+    }
+    *reinterpret_cast<void**>(base + 0x30) = newC;
+
+    mem_00B55748 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    return self;
+}
+} // namespace lift_00648C50
