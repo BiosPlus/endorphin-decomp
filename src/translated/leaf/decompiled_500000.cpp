@@ -9366,3 +9366,17 @@ extern void* __cdecl fn_00506310(void* first, void* last, void* dLast) {
     return dst;
 }
 } // namespace lift_00506310
+
+// [0x00506600]
+namespace lift_00506600 {
+extern void* ext_00506310(void* first, void* last, void* dLast);
+
+// @name copyBackwardRecordRangeRemainder_00506600
+// @summary Copy-backward the 0x68-byte record range [first,last) into dLast via ext_00506310, then returns dLast minus the whole-record count times 0x68.
+extern void* fn_00506600(void* first, void* last, void* dLast) {
+    ext_00506310(first, last, dLast);
+    int32_t diff = static_cast<int32_t>(reinterpret_cast<uintptr_t>(last) - reinterpret_cast<uintptr_t>(first));
+    int32_t count = diff / 0x68;
+    return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(dLast) - static_cast<uintptr_t>(count * 0x68));
+}
+} // namespace lift_00506600
