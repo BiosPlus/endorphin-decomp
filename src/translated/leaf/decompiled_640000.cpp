@@ -51,6 +51,7 @@ uint32_t fn_00647F00(void* self) {
 } // namespace lift_00648480
 } // namespace lift_00647F00
 #include <stdint.h>
+#include <cstdio>
 
 // [0x00647F30] sub_00647F30 (18 bytes)
 namespace lift_00647F30 {
@@ -6218,3 +6219,45 @@ void* fn_00645BB0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00645BB0
+
+// [0x00640BC0]
+namespace lift_00640BC0 {
+// @name Unknown::setFloatValue
+// @class Unknown
+// @summary Formats a float to string, strips trailing fractional zeros, clears owned objects, and assigns or creates a child with the string.
+
+    void __thiscall ext_0063F8D0(void* self);
+    void __thiscall ext_00640270(void* self, void* name);
+    extern const char mem_0097CD20[];
+    extern void* mem_009251E0;
+    extern void* mem_009252DC;
+    extern void* mem_00924FE4;
+    extern void* mem_00924FF4;
+
+void fn_00640BC0(void* self, float value) {
+    char buf[32] = {};
+    using snprintf_fn = int(__cdecl*)(char*, size_t, const char*, ...);
+    using strchr_fn = char*(__cdecl*)(const char*, int);
+    using str_ctor_fn = void(__thiscall*)(void*, const char*);
+    using str_dtor_fn = void(__thiscall*)(void*);
+
+    reinterpret_cast<snprintf_fn>(mem_009251E0)(buf, 0x1e, mem_0097CD20, static_cast<double>(value));
+    char* dot = reinterpret_cast<strchr_fn>(mem_009252DC)(buf, '.');
+    size_t len = std::strlen(buf);
+    if (len > 0) {
+        char* p = buf + len - 1;
+        char* limit = dot + 1;
+        while (p > limit && *p == '0') {
+            *p = '\0';
+            --p;
+        }
+    }
+
+    ext_0063F8D0(self);
+
+    alignas(4) uint8_t str_storage[28];
+    reinterpret_cast<str_ctor_fn>(mem_00924FE4)(str_storage, buf);
+    ext_00640270(self, str_storage);
+    reinterpret_cast<str_dtor_fn>(mem_00924FF4)(str_storage);
+}
+} // namespace lift_00640BC0
