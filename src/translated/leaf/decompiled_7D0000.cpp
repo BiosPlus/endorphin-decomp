@@ -4171,3 +4171,116 @@ int fn_007DC440(void* self, float maxDist, void* out) {
     return 0;
 }
 } // namespace lift_007DC440
+
+// [0x007DE040]
+namespace lift_007DE040 {
+// @name sub_007DE040
+// @summary Allocates and initializes a 0xD0-byte spatial/sweep structure with per-axis linked lists and a 0x68-byte sub-object.
+// @field Unknown +0x04 uint8_t axis_count
+// @field Unknown +0x05 uint8_t axis_mask
+// @field Unknown +0x08 void* owner
+// @field Unknown +0x0C int32_t capacity
+// @field Unknown +0x10 void* entries
+// @field Unknown +0x14 int32_t* free_indices
+// @field Unknown +0x18 int32_t free_count
+// @field Unknown +0x2C void* sub_object
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xCC uint32_t field_0xCC
+
+extern void __thiscall ext_007DDF30(void* self, int32_t arg2, int32_t arg3, void* allocator);
+extern void* __cdecl ext_007DCB00(int32_t arg3, void* allocator);
+
+extern uint32_t mem_0093C1A8;
+extern uint32_t mem_0099D148;
+extern uint32_t mem_00AA7E40;
+
+struct ListNode {
+    ListNode* next;
+    ListNode* prev;
+};
+
+extern void* __cdecl sub_007DE040(void* owner, uint32_t axis_mask, int32_t count, int32_t arg3) {
+    (void)mem_00AA7E40;
+    uint8_t mask = static_cast<uint8_t>(axis_mask);
+    if (static_cast<uint8_t>(mask - 1) > 6) {
+        return nullptr;
+    }
+    if (count <= 0 || arg3 <= 0) {
+        return nullptr;
+    }
+
+    using AllocFn = void* (__cdecl*)(uint32_t);
+    void* allocator = *reinterpret_cast<void**>(static_cast<uint8_t*>(owner) + 0xb0);
+    AllocFn alloc_fn = *reinterpret_cast<AllocFn*>(allocator);
+
+    uint8_t* obj = static_cast<uint8_t*>(alloc_fn(0xd0));
+    if (!obj) {
+        return nullptr;
+    }
+
+    ext_007DDF30(obj, count, arg3, allocator);
+
+    *reinterpret_cast<int32_t*>(obj + 0x0c) = count;
+    *reinterpret_cast<uint32_t*>(obj + 0xc8) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0xcc) = 0;
+    *reinterpret_cast<void**>(obj + 0x08) = owner;
+
+    allocator = *reinterpret_cast<void**>(static_cast<uint8_t*>(owner) + 0xb0);
+    alloc_fn = *reinterpret_cast<AllocFn*>(allocator);
+    int32_t* free_indices = static_cast<int32_t*>(alloc_fn(static_cast<uint32_t>(count) * 4));
+    *reinterpret_cast<int32_t**>(obj + 0x14) = free_indices;
+
+    allocator = *reinterpret_cast<void**>(static_cast<uint8_t*>(owner) + 0xb0);
+    alloc_fn = *reinterpret_cast<AllocFn*>(allocator);
+    uint8_t* entries = static_cast<uint8_t*>(alloc_fn(static_cast<uint32_t>(count) * 0x9c));
+    *reinterpret_cast<uint8_t**>(obj + 0x10) = entries;
+
+    for (int32_t i = 0; i < count; ++i) {
+        free_indices[i] = count - i - 1;
+        *reinterpret_cast<int32_t*>(entries + i * 0x9c + 0x08) = -1;
+    }
+
+    *reinterpret_cast<int32_t*>(obj + 0x18) = count;
+    *reinterpret_cast<uint8_t*>(obj + 0x05) = mask;
+
+    uint8_t bit_count = 0;
+    uint8_t tmp = mask;
+    do {
+        tmp &= static_cast<uint8_t>(tmp - 1);
+        ++bit_count;
+    } while (tmp != 0);
+    *reinterpret_cast<uint8_t*>(obj + 0x04) = bit_count;
+
+    uint32_t neg_flt_max = mem_0093C1A8;
+    uint32_t pos_flt_max = mem_0099D148;
+
+    ListNode* head = reinterpret_cast<ListNode*>(obj + 0xa8);
+    uint8_t* cur = obj + 0x70;
+    for (int i = 0; i < 3; ++i) {
+        *reinterpret_cast<uint8_t*>(cur - 0x30) = 0xff;
+        *reinterpret_cast<uint32_t*>(cur - 0x38) = neg_flt_max;
+        *reinterpret_cast<uint8_t*>(cur + 0x0c) = 0xff;
+        *reinterpret_cast<uint32_t*>(cur + 0x04) = pos_flt_max;
+
+        ListNode* node1 = reinterpret_cast<ListNode*>(cur - 0x40);
+        node1->prev = head;
+        node1->next = head->next;
+        head->next = node1;
+        node1->next->prev = node1;
+
+        ListNode* node2 = reinterpret_cast<ListNode*>(cur - 0x04);
+        node2->next = head;
+        node2->prev = head->prev;
+        head->prev->next = node2;
+        node2->next->prev = node2;
+
+        head += 1;
+        cur += 0x14;
+    }
+
+    allocator = *reinterpret_cast<void**>(static_cast<uint8_t*>(owner) + 0xb0);
+    *reinterpret_cast<void**>(obj + 0x2c) = ext_007DCB00(arg3, allocator);
+
+    return obj;
+}
+} // namespace lift_007DE040
