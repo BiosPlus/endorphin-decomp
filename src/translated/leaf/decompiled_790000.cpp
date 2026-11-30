@@ -2833,3 +2833,38 @@ void __thiscall fn_0079DE00(void* self, int which, uint8_t value) {
     ext_007148A0(sub, 1, 1, 1);
 }
 } // namespace lift_0079DE00
+
+// [0x0079DF00]
+namespace lift_0079DF00 {
+extern void __thiscall ext_006C3490(void* self, uint32_t index, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9);
+extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void __cdecl ext_006D80A0(void);
+extern void* ext_00714910(void* self, uint32_t arg1);
+extern void* ext_00714940(void* self, uint32_t arg1);
+extern uint32_t ext_00714AE0(void* self);
+
+// @name Unknown::dispatchByMode
+// @class Unknown
+// @summary Switches on mode (0/1/2) and forwards the argument block to the inner object's helpers.
+// @field Unknown +0x00 void* inner
+void __thiscall fn_0079DF00(void* self, uint32_t mode, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
+{
+    uint32_t args[8] = { arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9 };
+    uint8_t* inner = *reinterpret_cast<uint8_t**>(self);
+    uint32_t a = (uint32_t)reinterpret_cast<uintptr_t>(&args[0]);
+
+    if (mode == 0) {
+        ext_00714910(inner, a);
+        ext_00714940(inner, a);
+    } else if (mode == 1) {
+        uint32_t tmp[8];
+        ext_006D2390(tmp, a);
+        uint32_t v = ext_00714AE0(inner);
+        ext_006C3490(reinterpret_cast<void*>((uintptr_t)v), 0, tmp[0], tmp[1], tmp[2], tmp[3], tmp[4], tmp[5], tmp[6], tmp[7]);
+    } else if (mode == 2) {
+        ext_00714910(inner + 0x90, a);
+        ext_00714940(inner + 0x90, a);
+    }
+    ext_006D80A0();
+}
+} // namespace lift_0079DF00
