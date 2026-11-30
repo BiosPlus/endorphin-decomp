@@ -6106,3 +6106,76 @@ void* __thiscall fn_00689E20(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00689E20
+
+// [0x00682AD0]
+namespace lift_00682AD0 {
+void* ext_006829E0(void* self);
+uint32_t ext_0041CEB0(void* self, uint32_t arg1);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_concat_cstr_rhs(void* ret, const void* lhs, const char* rhs); // mem_00924ECC
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);          // mem_00924FD0
+extern void* ext_basic_string_concat_cstr_lhs(void* ret, const char* lhs, const void* rhs); // mem_00924FCC
+extern void* ext_basic_string_append(void* self, const void* rhs);                          // mem_00924FD8
+extern void ext_basic_string_dtor(void* self);                                               // mem_00924FF4
+
+// String literals in .rdata
+extern const char mem_0093F988[];
+extern const char mem_0098CEAC[];
+extern const char mem_0098CEA8[];
+
+extern int mem_00924ECC;
+extern int mem_00924FD0;
+extern int mem_00924FCC;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+
+// @name Unknown::BuildCompositeName_00682AD0
+// @class unknown
+// @summary Builds out = GetTableEntry28(self) + literal + self->+0x0C, then if self->+0x8C has a non-null sub-object whose vtable slot 0x58 returns true, appends literal-wrapped string from fn_0041CEB0 to out. Returns out.
+// @field unknown +0x0C std::string field_0x0C
+// @field unknown +0x8C void* field_0x8C
+void* fn_00682AD0(void* self, void* out) {
+    // IAT slots referenced by the original indirect calls (metadata only).
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FCC;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+
+    alignas(8) uint8_t tmp14[0x1C];  // std::string = GetTableEntry28(self) + lit
+    alignas(8) uint8_t tmp50[0x1C];  // std::string = lit + tmp68
+    alignas(8) uint8_t tmp44[0x1C];  // std::string = tmp50 + lit
+    alignas(8) uint8_t tmp68[0x1C];  // std::string produced by fn_0041CEB0
+
+    // out = (GetTableEntry28(self) + lit) + self->field_0x0C
+    void* s0 = ext_006829E0(self);
+    ext_basic_string_concat_cstr_rhs(tmp14, s0, mem_0093F988);
+    ext_basic_string_concat(out, tmp14, static_cast<uint8_t*>(self) + 0x0C);
+    ext_basic_string_dtor(tmp14);
+
+    void* p = lift_field<void*>(self, 0x8C);
+    if (p != nullptr) {
+        void* q = lift_field<void*>(p, 0x04);
+        if (q != nullptr) {
+            // Virtual call: vtable slot 0x58 on q, returns bool.
+            uintptr_t* vt = *reinterpret_cast<uintptr_t**>(q);
+            using VirtPred = bool (*)(void*);
+            const bool ok = reinterpret_cast<VirtPred>(vt[0x58 / sizeof(uintptr_t)])(q);
+            if (ok) {
+                uint32_t r = ext_0041CEB0(p,static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp68)));
+                const void* rhs68 = reinterpret_cast<const void*>(static_cast<uintptr_t>(r));
+
+                ext_basic_string_concat_cstr_lhs(tmp50, mem_0098CEAC, rhs68);
+                ext_basic_string_concat_cstr_rhs(tmp44, tmp50, mem_0098CEA8);
+                ext_basic_string_append(out, tmp44);
+
+                ext_basic_string_dtor(tmp44);
+                ext_basic_string_dtor(tmp50);
+                ext_basic_string_dtor(tmp68);
+            }
+        }
+    }
+    return out;
+}
+} // namespace lift_00682AD0

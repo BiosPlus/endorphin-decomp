@@ -37,7 +37,7 @@ struct unknown_Fields {
     // +0x8   void*                    field_0x08  (evidence: 0x0050E350, 0x0050EA00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x8  (evidence: 0x0041C5A0) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t[?]               bitmask_state  (evidence: 0x004B0930) // CONFLICT: multiple definitions at +0xC
-    // +0xC   std::string              field_0x0C  (evidence: 0x004406C0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              field_0x0C  (evidence: 0x004406C0, 0x00682AD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00441020, 0x00447510, 0x0044B6A0, 0x005082B0) // CONFLICT: multiple definitions at +0xC
     // +0x10  double                   field_0x10  (evidence: 0x006D2590) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    field_0x10  (evidence: 0x007C8490, 0x007CA8A0, 0x007CAF70, 0x007CB940) // CONFLICT: multiple definitions at +0x10
@@ -102,6 +102,7 @@ struct unknown_Fields {
     // +0x78  AddCharacterDialog       field_0x78  (evidence: 0x004406C0) // CONFLICT: multiple definitions at +0x78
     // +0x78  void**                   field_0x78  (evidence: 0x006D03E0) // CONFLICT: multiple definitions at +0x78
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x00448600)
+    // +0x8C  void*                    field_0x8C  (evidence: 0x00682AD0)
     // +0x90  void**                   field_0x90  (evidence: 0x006D03E0)
     // +0xAC  uint8_t[32]              field_0xAC  (evidence: 0x0044DAE0)
     // +0xB4  void*                    field_0xB4  (evidence: 0x0053F6A0)
