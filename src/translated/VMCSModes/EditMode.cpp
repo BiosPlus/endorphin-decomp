@@ -1097,3 +1097,63 @@ void fn_004F4400(void* self) {
     }
 }
 } // namespace lift_004F4400
+
+// [0x004F4690] VMCSModes::EditMode::vfunc_20 (180 bytes)
+namespace lift_004F4690 {
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x00472650: Object::startTimerWithSettings (Stores the stick/scale settings, refreshes the timer state, and starts either the multimedia timer or the timer-wait variant depending on the second stack argument.)
+extern void ext_00472650(void* self, std::uint8_t a, std::uint8_t b);
+extern int32_t mem_00AD89B4;
+
+// Vtable-dispatched member helpers (thiscall on MSVC; plain call on portable builds).
+using VSlotRet = bool (*)(void*);
+using VSlotVoid = void (*)(void*);
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, std::ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// Sub-object pointer stored at self+0x08, then its +0x14 pointer.
+static inline void* sub_object(void* self) {
+    void* a = lift_field<void*>(self, 0x08);
+    return lift_field<void*>(a, 0x14);
+}
+
+// @name VMCSModes::EditMode::vfunc_20
+// @class VMCSModes::EditMode
+// @summary Gated start/stop of the sub-object's timer: when the vtable gate at slot 0x178 passes, it bumps a global nesting counter around a timer start and restarts the sub-object's timer settings.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F4690(void* self) {
+    // Gate: vtable slot 0x178 must report true.
+    if (!reinterpret_cast<VSlotRet>(vslot(self, 0x178))(self))
+        return;
+
+    void* esi = sub_object(self);
+
+    if (esi) {
+        if (mem_00AD89B4 == 0) {
+            *reinterpret_cast<std::uint8_t*>(static_cast<char*>(esi) + 0x153) = 1;
+            ext_00472350(esi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    // Re-read self's vtable slot 0xD4 and the sub-object before starting the timer.
+    reinterpret_cast<VSlotVoid>(vslot(self, 0xD4))(self);
+    ext_00472650(sub_object(self), 1, 0);
+
+    if (esi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            *reinterpret_cast<std::uint8_t*>(static_cast<char*>(esi) + 0x153) = 0;
+            ext_0046F930(esi);
+        }
+    }
+}
+} // namespace lift_004F4690
