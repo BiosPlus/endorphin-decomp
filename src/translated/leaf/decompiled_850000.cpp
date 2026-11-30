@@ -3960,3 +3960,91 @@ uint32_t fn_008595B0(uint8_t* dst, uint32_t* outLen, const uint8_t* src, uint32_
     return 0;
 }
 } // namespace lift_008595B0
+
+// [0x0085BFF0] sub_0085BFF0 (320 bytes)
+namespace lift_0085BFF0 {
+// Self-recursive callee (the function itself, 0x0085BFF0).
+extern int ext_0085BFF0(void* state, int (*visit)(int, void*));
+
+// @name walkRecordChain_0085BFF0
+// @class WalkState
+// @summary Walks a chain of 100-byte records from state->index, calling visit(code, state) on non-matching records and recursing into a saved copy of the state for type-0x0a records; returns a status code.
+// @field WalkState +0x00 void* parent
+// @field WalkState +0x04 void* table
+// @field WalkState +0x08 int32_t index
+// @field WalkState +0x0c int32_t depth
+// @field WalkState +0x10 int32_t saved10
+// @field WalkState +0x14 int32_t saved14
+int fn_0085BFF0(void* state, int (*visit)(int, void*)) {
+    const int32_t start = lift_field<int32_t>(state, 0x08);
+    void* const table = lift_field<void*>(state, 0x04);
+    uint8_t* const records = lift_field<uint8_t*>(table, 0x10);
+    uint8_t* const startRec = records + 100 * static_cast<ptrdiff_t>(start);
+
+    int32_t r = visit(0, state);
+
+    const int32_t next0 = lift_field<int32_t>(startRec, 0x44);
+    if (next0 != -1) {
+        lift_field<int32_t>(state, 0x08) = next0;
+    }
+    const int32_t idx0 = lift_field<int32_t>(state, 0x08) + 1;
+    lift_field<int32_t>(state, 0x08) = idx0;
+
+    const int32_t end = lift_field<int32_t>(records + 100 * static_cast<ptrdiff_t>(start), 0x18) + idx0;
+
+    if (r == 0x7d0 || r == 0) {
+        // fall through to the walk loop
+    } else if (r == 0x7d1) {
+        lift_field<int32_t>(state, 0x08) = end;
+    } else {
+        return r;
+    }
+
+    while (static_cast<uint32_t>(lift_field<int32_t>(state, 0x08)) < static_cast<uint32_t>(end)) {
+        const int32_t i = lift_field<int32_t>(state, 0x08);
+        uint8_t* const rec = records + 100 * static_cast<ptrdiff_t>(i);
+
+        if (lift_field<uint8_t>(rec, 0x00) == 0x0a) {
+            // Recurse with a fresh state frame that points back at this one.
+            uint8_t frame[0x18] = {};
+            lift_field<void*>(frame, 0x00) = state;
+            lift_field<void*>(frame, 0x04) = table;
+            lift_field<int32_t>(frame, 0x08) = i;
+            lift_field<int32_t>(frame, 0x0c) = lift_field<int32_t>(state, 0x0c) + 1;
+            lift_field<int32_t>(frame, 0x10) = lift_field<int32_t>(state, 0x10);
+            lift_field<int32_t>(frame, 0x14) = lift_field<int32_t>(state, 0x14);
+
+            const int32_t r2 = ext_0085BFF0(frame, visit);
+            if (r2 != 0) {
+                return r2;
+            }
+
+            const int32_t idx = lift_field<int32_t>(state, 0x08) + 1;
+            lift_field<int32_t>(state, 0x08) = idx;
+            const int32_t nextRec = lift_field<int32_t>(rec, 0x44);
+            if (nextRec == -1) {
+                lift_field<int32_t>(state, 0x08) = lift_field<int32_t>(rec, 0x18) + idx;
+            }
+        } else {
+            const int32_t r2 = visit(2, state);
+            if (r2 != 0) {
+                return r2;
+            }
+            lift_field<int32_t>(state, 0x08) += 1;
+        }
+    }
+
+    const int32_t r3 = visit(1, state);
+    if (r3 != 0) {
+        return r3;
+    }
+    if (r != 0x7d0) {
+        return r3;
+    }
+
+    void* const parent = lift_field<void*>(state, 0x00);
+    lift_field<int32_t>(state, 0x08) = start;
+    lift_field<int32_t>(state, 0x10) = lift_field<int32_t>(parent, 0x10);
+    return ext_0085BFF0(state, visit);
+}
+} // namespace lift_0085BFF0
