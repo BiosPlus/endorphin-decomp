@@ -995,3 +995,56 @@ void* fn_0076AA20(void* self, void* target, Block32 block1, Block32 block2, cons
     return state;
 }
 } // namespace lift_0076AA20
+
+// [0x00766730]
+namespace lift_00766730 {
+// @name Unknown::destroy_00766730
+// @class Unknown
+// @summary Destructor that sets vtable 0x996c58, calls ext_006FC2B0, destroys 21 member subobjects in reverse order, and runs base destructor sub_00754FA0.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xd4 uint8_t field_0xd4
+// @field Unknown +0xec uint8_t field_0xec
+// @field Unknown +0x108 uint8_t field_0x108
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x15c uint8_t field_0x15c
+// @field Unknown +0x174 uint8_t field_0x174
+// @field Unknown +0x18c uint8_t field_0x18c
+// @field Unknown +0x1a8 uint8_t field_0x1a8
+// @field Unknown +0x1c4 uint8_t field_0x1c4
+// @field Unknown +0x1dc uint8_t field_0x1dc
+// @field Unknown +0x1f4 uint8_t field_0x1f4
+// @field Unknown +0x20c uint8_t field_0x20c
+// @field Unknown +0x224 uint8_t field_0x224
+// @field Unknown +0x240 uint8_t field_0x240
+// @field Unknown +0x25c uint8_t field_0x25c
+// @field Unknown +0x278 uint8_t field_0x278
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x2a8 uint8_t field_0x2a8
+// @field Unknown +0x2c0 uint8_t field_0x2c0
+// @field Unknown +0x2d8 uint8_t field_0x2d8
+
+
+extern uint32_t mem_00996C58;
+void __thiscall ext_006FC2B0(void* self);
+void __thiscall ext_006D2160(void* self);
+void __fastcall ext_00754FA0(void* self);
+
+void __thiscall fn_00766730(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(obj) = &mem_00996C58;
+
+    ext_006FC2B0(obj);
+
+    static constexpr size_t kMemberOffsets[] = {
+        0x2D8, 0x2C0, 0x2A8, 0x290, 0x278, 0x25C, 0x240,
+        0x224, 0x20C, 0x1F4, 0x1DC, 0x1C4, 0x1A8, 0x18C,
+        0x174, 0x15C, 0x140, 0x120, 0x108, 0x0EC, 0x0D4,
+    };
+    for (size_t offset : kMemberOffsets) {
+        ext_006D2160(obj + offset);
+    }
+
+    ext_00754FA0(obj);
+}
+} // namespace lift_00766730
