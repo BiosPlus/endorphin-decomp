@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/Camera.cpp
 #include "lift_compat.h"
+#include <cmath>
 
 // [0x00548390] Camera::vfunc_1 (335 bytes)
 namespace lift_00548390 {
@@ -338,3 +339,43 @@ void __thiscall fn_00549310(void* self, void* arg1, const float* arg2, float* ou
     ext_005491F0(self, out);
 }
 } // namespace lift_00549310
+
+// [0x005497B0]
+namespace lift_005497B0 {
+extern void __thiscall ext_00549280(void* self, float* vec);
+extern float* __thiscall ext_00547080(const float* a, float* out, const float* b);
+extern void __thiscall ext_005491F0(void* self, float* vec);
+
+// @name Camera::vfunc_12
+// @class Camera
+// @summary Projects a 4D point/vector using the camera's view matrix, vfunc_20, and sphere constraint, then transforms back by the inverse view matrix.
+// @field Camera +0x00 uint32_t* vtable
+void __thiscall fn_005497B0(void* self, uint32_t arg1, float arg2, const float* inVec, float* outVec) {
+    float vecA[4] = { inVec[0], inVec[1], inVec[2], inVec[3] };
+    ext_00549280(self, vecA);
+
+    float vecB[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    using VFunc20 = void(__thiscall*)(void*, uint32_t, float*, float*);
+    reinterpret_cast<VFunc20>(vtable[20])(self, arg1, &vecA[2], vecB);
+
+    vecB[0] -= vecA[0];
+    vecB[1] -= vecA[1];
+    vecB[2] -= vecA[2];
+    vecB[3] -= vecA[3];
+
+    float r2 = arg2 * arg2;
+    float d2 = vecB[1] * vecB[1] + vecB[0] * vecB[0] + vecB[2] * vecB[2] + vecB[3] * vecB[3];
+    if (r2 >= d2) {
+        vecB[2] = std::sqrt(r2 - d2);
+    }
+
+    float vecC[4];
+    float* res = ext_00547080(vecA, vecC, vecB);
+    outVec[0] = res[0];
+    outVec[1] = res[1];
+    outVec[2] = res[2];
+    outVec[3] = res[3];
+    ext_005491F0(self, outVec);
+}
+} // namespace lift_005497B0

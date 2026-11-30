@@ -10,7 +10,7 @@
 namespace lifted_layout {
 struct Camera_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00552720) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t*                vtable  (evidence: 0x00549310, 0x00549370, 0x00549600) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t*                vtable  (evidence: 0x00549310, 0x00549370, 0x00549600, 0x005497B0) // CONFLICT: multiple definitions at +0x0
     // +0x8   void*                    field_0x08  (evidence: 0x00548390, 0x00548A20)
     // +0x2C  uint8_t                  field_0x2C  (evidence: 0x005490E0)
     // +0x30  float                    field_0x30  (evidence: 0x00552720)
