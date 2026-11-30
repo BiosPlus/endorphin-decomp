@@ -9743,3 +9743,80 @@ void fn_0050C3B0(void* first_arg, void* last_arg) {
     } while (count > 1);
 }
 } // namespace lift_0050C3B0
+
+// [0x0050E680]
+namespace lift_0050E680 {
+// Known callee 0x00640110: thiscall-style helper (self in ecx, one u32 key on stack, returns object pointer).
+extern void* ext_00640110(void* self, uint32_t key);
+// Known callee 0x00640A50: FormatAndAssignChildName (object, int).
+extern void ext_00640A50(void* obj, int32_t value);
+// Known callee 0x00640BC0: cdecl (object pointer, float value).
+extern void ext_00640BC0(void* obj, float value);
+// Known callee 0x00427550: ResetChildAndAssignName (this = &slot, const char* name).
+extern void ext_00427550(void* self, const char* name);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F988;
+extern uint32_t mem_00A9FA08;
+extern uint32_t mem_00A9F82C;
+extern uint32_t mem_00A9F7D0;
+extern uint32_t mem_00A9F964;
+extern uint32_t mem_00A9F620;
+extern uint32_t mem_00A9FA30;
+extern uint32_t mem_00A9F998;
+extern uint32_t mem_00A9F960;
+
+// @name Unknown::pushFieldsToChildren_0050E680
+// @class Unknown
+// @summary Pushes three int fields, two float fields, one float slot and three string fields into child objects of the argument, returning the argument.
+// @field Unknown +0x04 int32_t int_04
+// @field Unknown +0x08 int32_t int_08
+// @field Unknown +0x0C float float_0C
+// @field Unknown +0x10 float float_10
+// @field Unknown +0x18 int32_t int_18
+// @field Unknown +0x1C float float_1C
+// @field Unknown +0x20 std::string str_20
+// @field Unknown +0x3C std::string str_3C
+// @field Unknown +0x58 std::string str_58
+void* fn_0050E680(void* self, void* a) {
+    (void)&mem_00924FF0; // std::string::c_str IAT slot (metadata only)
+
+    void* obj0 = ext_00640110(a, mem_00A9F988);
+    ext_00640A50(obj0, lift_field<int32_t>(self, 0x04));
+
+    void* obj1 = ext_00640110(a, mem_00A9FA08);
+    ext_00640BC0(obj1, lift_field<float>(self, 0x0C));
+
+    void* obj2 = ext_00640110(a, mem_00A9F82C);
+    ext_00640BC0(obj2, lift_field<float>(self, 0x10));
+
+    void* obj3 = ext_00640110(a, mem_00A9F7D0);
+    ext_00640A50(obj3, lift_field<int32_t>(self, 0x18));
+
+    void* obj4 = ext_00640110(a, mem_00A9F964);
+    {
+        void* slot = obj4;
+        ext_00427550(&slot, lift_field<std::string>(self, 0x20).c_str());
+    }
+
+    void* obj5 = ext_00640110(a, mem_00A9F620);
+    {
+        void* slot = obj5;
+        ext_00427550(&slot, lift_field<std::string>(self, 0x58).c_str());
+    }
+
+    void* obj6 = ext_00640110(a, mem_00A9FA30);
+    ext_00640BC0(obj6, lift_field<float>(self, 0x1C));
+
+    void* obj7 = ext_00640110(a, mem_00A9F998);
+    {
+        void* slot = obj7;
+        ext_00427550(&slot, lift_field<std::string>(self, 0x3C).c_str());
+    }
+
+    void* obj8 = ext_00640110(a, mem_00A9F960);
+    ext_00640A50(obj8, lift_field<int32_t>(self, 0x08));
+
+    return a;
+}
+} // namespace lift_0050E680
