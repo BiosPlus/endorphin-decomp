@@ -11284,3 +11284,38 @@ extern void __thiscall fn_00437200(uintptr_t self) {
     ext_00436A50(self, 0, 0);
 }
 } // namespace lift_00437200
+
+// [0x004352D0]
+namespace lift_004352D0 {
+// @name Unknown::initSubobjectsAndDispatch_004352D0
+// @class Unknown
+// @summary Forwards self to the subobject vfunc14 path, runs an embedded-object init and MFC thunk on a local, dispatches a vfunc on a sub-object, then destroys the local.
+
+void ext_004332B0(void* self);
+int32_t ext_00465B30(void);
+void* ext_0040CE00(void* self);
+void ext_006A5FA4(void);
+void ext_004332D0(void* self);
+void ext_0040CE60(void* self);
+
+void fn_004352D0(void* self) {
+    // Stack-local object (frame offset 4 in the original); size covers the embedded subobject.
+    alignas(8) uint8_t local_obj[0x3B8] = {};
+
+    ext_004332B0(self);
+
+    int32_t root = ext_00465B30();
+    void* sub = *reinterpret_cast<void**>(static_cast<uintptr_t>(static_cast<uint32_t>(root)) + 0x14);
+    void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(sub) + 0x34);
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    using VFn = void(__thiscall*)(void*);
+    reinterpret_cast<VFn>(*reinterpret_cast<void**>(vtbl))(obj);
+
+    ext_0040CE00(local_obj);
+    ext_006A5FA4();
+
+    ext_004332D0(self);
+
+    ext_0040CE60(local_obj);
+}
+} // namespace lift_004352D0
