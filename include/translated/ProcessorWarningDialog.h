@@ -12,5 +12,6 @@ namespace lifted_layout {
 struct ProcessorWarningDialog_Fields {
     // +0x0   void*                    vfptr  (evidence: 0x00441C10, 0x00447DD0)
     // +0x74  uint8_t                  field_0x74  (evidence: 0x00441C10, 0x00447DD0)
+    // +0xC8  uint8_t                  field_0xC8  (evidence: 0x00466240)
 };
 } // namespace lifted_layout

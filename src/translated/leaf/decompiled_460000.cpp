@@ -5422,3 +5422,67 @@ void fn_0046FC50(void* self) {
     lift_field<int32_t>(self, 0x178) = 0x7FFFFFFF;
 }
 } // namespace lift_0046FC50
+
+// [0x00466240] sub_00466240 (276 bytes)
+namespace lift_00466240 {
+// Known callee 0x006A6532: thunk_MFC80_ord_3109 (IAT jump thunk forwarding to MFC80!ord_3109.)
+extern int ext_006A6532(void* self, int a, int b, int c);
+// Known callee 0x00679D80: getCpuVendorName (Returns a short CPU family name string ("Athlon", "Pentium", or "UnknownCPU") based on detected CPU vendor.)
+extern const char* ext_00679D80();
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern void* ext_00594000();
+// Known callee 0x00447E30: Unknown::ConstructWithEmbedded74 (Constructor: runs the base-class constructor (ord_354, args 0x315 and arg), stores the primary vtable at +0x00, constructs the embedded subobject at +0x74 (ord_572), stores its vtable, sets the flag at +0xC8 to 1, and returns this.)
+extern void* ext_00447E30(void* self, uint32_t arg);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT jump thunk forwarding to MFC80!ord_2020.)
+extern int ext_006A5FA4(void* self);
+// Known callee 0x006A6328: thunk_MFC80_ord_6305 (IAT jump thunk forwarding to MFC80!ord_6305.)
+extern void ext_006A6328(void* self, int a, int b, uint8_t c);
+// Known callee 0x00447DD0: ProcessorWarningDialog::~ProcessorWarningDialog (Destructor body: resets vfptr to the ProcessorWarningDialog vtable (0x00932E8C), tears down the subobject at +0x74, then runs base teardown on this.)
+extern void ext_00447DD0(void* self);
+extern int mem_0093A07C;
+extern int mem_0093A068;
+// MSVC80 std::string import slots (ctor / operator> / dtor) replaced by std::string below.
+extern int mem_00924FE4;
+extern int mem_00924FB0;
+extern int mem_00924FF4;
+
+// Global singleton passed as `this` to the MFC80 thunks (ecx = 0x00AD6BC8).
+static inline void* const kSingleton_AD6BC8 =
+    reinterpret_cast<void*>(static_cast<uintptr_t>(0x00AD6BC8u));
+
+// @name showProcessorWarningIfNeeded
+// @summary Compares the CPU vendor name against a config string and, when both checks pass, builds a ProcessorWarningDialog and shows it via MFC80 if the dialog flag is set.
+// @field Unknown +0x26C void* field_0x26C
+// @field Unknown +0x53C std::string field_0x53C
+// @field ProcessorWarningDialog +0xC8 uint8_t field_0xC8
+void fn_00466240() {
+    // Metadata-only references to the original MSVC string import slots (not real accesses).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FB0;
+    (void)&mem_00924FF4;
+
+    // Singleton check via MFC80 ord_3109: (self, mem_0093A068, mem_0093A07C, 1).
+    const bool bl = ext_006A6532(kSingleton_AD6BC8, mem_0093A068, mem_0093A07C, 1) != 0;
+
+    bool cmp = false;
+    {
+        std::string vendor(ext_00679D80());
+        void* ctx = ext_00594000();
+        void* sub = lift_field<void*>(ctx, 0x26C);
+        const std::string& config = lift_field<std::string>(sub, 0x53C);
+        cmp = config > vendor;
+    }
+
+    if (!(cmp && bl)) {
+        return;
+    }
+
+    alignas(16) uint8_t dlg[0xD0];
+    ext_00447E30(dlg, 0);
+    if (ext_006A5FA4(dlg) == 1) {
+        const uint8_t flag = lift_field<uint8_t>(dlg, 0xC8);
+        ext_006A6328(kSingleton_AD6BC8, mem_0093A068, mem_0093A07C, flag);
+    }
+    ext_00447DD0(dlg);
+}
+} // namespace lift_00466240
