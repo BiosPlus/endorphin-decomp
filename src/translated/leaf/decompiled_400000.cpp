@@ -4693,3 +4693,38 @@ void fn_00402180(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_00402180
+
+// [0x00408850] sub_00408850 (249 bytes)
+namespace lift_00408850 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00422660(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5, DWORD a6, DWORD a7, BYTE a8, DWORD a9);
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_006A6088(void* self, void* obj, DWORD a11, DWORD zero1, DWORD zero2);
+
+// @name Unknown::createAndRegisterControl
+// @class Unknown
+// @summary Allocates and initializes a 0x90-byte control object, calls its vtable +0x13C initializer, appends it to the vector at +0x4C8, and registers it with +0x128.
+// @field Unknown +0x128 void* field_0x128
+// @field Unknown +0x4C8 void* field_0x4C8
+void fn_00408850(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5, DWORD a6, DWORD a7, DWORD a8, DWORD a9, DWORD a10, DWORD a11) {
+    void* allocated = ext_006A5C62(0x90);
+    void* obj = nullptr;
+    if (allocated != nullptr) {
+        obj = ext_00422660(allocated, a1, a2, a3, a4, a6, a7, a5, 0, 0x276);
+    }
+
+    uint32_t block[4] = {0, 0, a9, a10};
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using VirtualInit = void (*)(void*, uint32_t, uint32_t, void*, void*, uint32_t);
+    auto init = reinterpret_cast<VirtualInit>(
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x13C));
+    init(obj, 0x928B5Du, a8 | 0x5000000Bu, block, self, a1);
+
+    void* value = obj;
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x4C8,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
+
+    ext_006A6088(static_cast<uint8_t*>(self) + 0x128, obj, a11, 0, 0);
+}
+} // namespace lift_00408850
