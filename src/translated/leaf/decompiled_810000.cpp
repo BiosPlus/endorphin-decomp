@@ -474,3 +474,22 @@ uint32_t fn_008106F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
 }
 } // namespace lift_0080DC20
 } // namespace lift_008106F0
+
+// [0x00810250]
+namespace lift_00810250 {
+// @name setFlagBit1
+// @summary Sets or clears bit 1 (0x2) in the flags field of the object referenced at offset +0x4.
+// @field Object +0x04 void* field_0x04
+// @field InnerObject +0x04 uint32_t flags
+
+
+void sub_00810250(void* obj, uint32_t enable) {
+    void* inner = lift_field<void*>(obj, 0x4);
+    uint32_t& flags = lift_field<uint32_t>(inner, 0x4);
+    if (enable != 0) {
+        flags |= 0x2u;
+    } else {
+        flags &= ~0x2u;
+    }
+}
+} // namespace lift_00810250
