@@ -7406,3 +7406,39 @@ void fn_0055D6E0(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_0055D6E0
+
+// [0x0055F750] sub_0055F750 (174 bytes)
+namespace lift_0055F750 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t arg);
+// Known callee 0x00558920: Unknown::~Unknown_00558920 (Destructor that resets two vtable pointers, destroys embedded vectors, strings, and sub-objects in reverse order, and finishes with base cleanup.)
+extern void ext_00558920(void* self);
+extern uintptr_t mem_00924FF4;
+
+// @name Unknown::~Unknown_0055F750
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, frees a conditional pointer at +0x4C4, destroys two std::string members, frees +0x474, and calls base destructor.
+// @field Unknown +0x00 uint32_t vtable_0
+// @field Unknown +0x04 uint32_t vtable_1
+// @field Unknown +0x474 uint32_t field_0x474
+// @field Unknown +0x47C uint8_t[28] field_0x47C
+// @field Unknown +0x498 uint8_t[28] field_0x498
+// @field Unknown +0x4C4 uint32_t field_0x4C4
+// @field Unknown +0x4C8 uint32_t field_0x4C8
+// @field Unknown +0x4CC uint32_t field_0x4CC
+void fn_0055F750(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x95884c;
+    lift_field<uint32_t>(self, 0x04) = 0x958844;
+    uint32_t ptr = lift_field<uint32_t>(self, 0x4C4);
+    if (ptr != 0) {
+        ext_006A5C5C(ptr);
+    }
+    lift_field<uint32_t>(self, 0x4C4) = 0;
+    lift_field<uint32_t>(self, 0x4C8) = 0;
+    lift_field<uint32_t>(self, 0x4CC) = 0;
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(static_cast<uint8_t*>(self) + 0x498);
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(static_cast<uint8_t*>(self) + 0x47C);
+    ext_006A5C5C(lift_field<uint32_t>(self, 0x474));
+    ext_00558920(self);
+}
+} // namespace lift_0055F750
