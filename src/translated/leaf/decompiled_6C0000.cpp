@@ -4021,3 +4021,76 @@ extern void __thiscall fn_006CC4F0(void* self, int32_t index, float value) {
     ext_006D03E0(self, 0x10, index);
 }
 } // namespace lift_006CC4F0
+
+// [0x006CC3E0] sub_006CC3E0 (272 bytes)
+namespace lift_006CC3E0 {
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t ext_006CA6A0(void* self);
+// Known callee 0x006CC8F0: Unknown::setSlotParam2IfFlagged (Sets param 2 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.)
+extern void ext_006CC8F0(void* self, int32_t index, float value);
+// Known callee 0x006CC7B0: Unknown::setSlotFlag24IfMode8 (If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x1000000 and notifies.)
+extern void ext_006CC7B0(void* self, int32_t index, uint32_t flag);
+// Known callee 0x006CCB90: Unknown::setSlotParam4IfFlagged (Sets param 4 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.)
+extern void ext_006CCB90(void* self, int32_t index, float value);
+// Known callee 0x006CCA50: Unknown::setSlotFlag28IfMode8 (If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x10000000 and notifies.)
+extern void ext_006CCA50(void* self, int32_t index, uint32_t flag);
+// Known callee 0x006CA6B0: CopyTenDwordsFromResolved (Resolve a source block via ext_006CA060(arg2), then copy 10 dwords (40 bytes) into arg1 (stdcall, ret 8).)
+extern void* ext_006CA6B0(void* self, void* dst, int32_t index);
+// Known callee 0x006C9C30: sub_006C9C30 (Returns the low-nibble flag bits (mask 0x0E) of the dword at this+0x10.)
+extern uint32_t ext_006C9C30(void* self);
+// Known callee 0x006C9CD0: Unknown::GetFlagsMask0F00 (Returns the 0x0F00 bit-field of the dword at this+0x10.)
+extern uint32_t ext_006C9CD0(void* self);
+// Known callee 0x006CC4F0: sub_006CC4F0 (Updates an element's parameter at index (with optional pair computation) and notifies listeners.)
+extern void ext_006CC4F0(void* self, int32_t index, float value);
+// Known callee 0x006CC310: sub_006CC310 (Updates an element's parameter at index and notifies listeners if index is in range.)
+extern void ext_006CC310(void* self, int32_t index, float value);
+// Known callee 0x006CA060: sub_006CA060 (Auto-lifted identical-shape clone of 0x00707980 (Unknown::NotifySlot17IfSelfLinkedWrapper).)
+extern void* ext_006CA060(void* self, int32_t index, uint32_t zero, float value);
+// Known callee 0x006C9DF0: sub_006C9DF0 (Sets a float or scaled 16-bit integer parameter by index, clamping indices 2 and 3.)
+extern void ext_006C9DF0(void* self, int32_t index, float value);
+
+// @name Unknown::updateSlotParamsAndNotify
+// @class Unknown
+// @summary Applies the parameter/flag setters to a slot (index-gated), then notifies via CC310/CC4F0 or CA060/C9DF0 depending on the slot's flag nibble.
+// (no direct field accesses in this function; all state is read/written through the callees above)
+void fn_006CC3E0(void* self, int32_t index, float arg2, float arg3, uint32_t arg4,
+                 float arg5, uint32_t arg6, float arg7) {
+    uint32_t local[10];  // 40-byte block filled by ext_006CA6B0
+
+    if (index < ext_006CA6A0(self) - 1) {
+        ext_006CC8F0(self, index, arg3);
+        ext_006CC7B0(self, index, arg4);
+        ext_006CCB90(self, index, arg5);
+        ext_006CCA50(self, index, arg6);
+
+        void* blk = ext_006CA6B0(self, local, index);
+        if (ext_006C9C30(blk) == 8) {
+            blk = ext_006CA6B0(self, local, index);
+            if (ext_006C9CD0(blk) & 0x100u) {
+                ext_006CC4F0(self, index, arg7);
+                return;
+            }
+        }
+        ext_006CC310(self, index, arg2);
+        return;
+    }
+
+    // Last slot (index >= count - 1)
+    if (index != ext_006CA6A0(self) - 1) {
+        return;
+    }
+
+    void* blk = ext_006CA6B0(self, local, index);
+    if (ext_006C9C30(blk) != 8) {
+        return;
+    }
+
+    blk = ext_006CA6B0(self, local, index);
+    if (!(ext_006C9CD0(blk) & 0x100u)) {
+        return;
+    }
+
+    void* target = ext_006CA060(self, index, 0u, arg7);
+    ext_006C9DF0(target, index, arg7);
+}
+} // namespace lift_006CC3E0
