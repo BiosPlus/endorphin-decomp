@@ -4198,3 +4198,43 @@ extern void* __fastcall sub_004E1DC0(char* self, void* /*edx*/, uint8_t arg) {
     return ext_00493EE0((void*)(uintptr_t)(g + 0x258));
 }
 } // namespace lift_004E1DC0
+
+// [0x004EF510]
+namespace lift_004EF510 {
+extern void  ext_004EF2B0(void* self, void* out);
+extern void* ext_006616C0(void* self);
+extern void  ext_00493D90(void* self);
+extern void* ext_006A6E9E(void* p, int a, void* from, void* to, int b);
+extern unsigned char mem_00925134[];
+
+// @name Container::getDynamicCastEntry
+// @class Container
+// @summary Bounds-checks index into a pointer vector, then RTDynamicCasts the entry's subobjects and returns the second cast if non-null, else the first.
+// @field Container +0x04 void** begin
+// @field Container +0x08 void** end
+extern void* fn_004EF510(void* self, unsigned int index)
+{
+    char* base = (char*)self;
+    char** begin = *(char***)(base + 0x04);
+    char** end   = *(char***)(base + 0x08);
+
+    if (begin == nullptr || index >= (unsigned int)(end - begin)) {
+        (*(void (__stdcall **)(void))mem_00925134)();
+    }
+
+    char* elem = (char*)(*(char***)(base + 0x04))[index];
+    char* sub  = *(char**)(elem + 0x40);
+
+    unsigned int tmp[2];
+    ext_004EF2B0(sub, tmp);
+    void* r1 = ext_006616C0(tmp);
+    ext_00493D90(tmp);
+
+    void* first = ext_006A6E9E(r1, 0, (void*)0x00A2E2D8, (void*)0x00A2EFEC, 0);
+
+    void* r2 = ext_006616C0(sub + 0x10);
+    void* second = ext_006A6E9E(r2, 0, (void*)0x00A2E2D8, (void*)0x00A2EFEC, 0);
+
+    return second ? second : first;
+}
+} // namespace lift_004EF510
