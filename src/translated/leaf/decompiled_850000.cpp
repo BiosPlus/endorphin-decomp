@@ -3879,3 +3879,16 @@ uint32_t fn_00859BD0(void* ctx, void** slot, uint32_t limit) {
     return ext_0085BC20(ctx) - base;
 }
 } // namespace lift_00859BD0
+
+// [0x00859BB0] sub_00859BB0 (32 bytes)
+namespace lift_00859BB0 {
+// Known callee 0x00859BD0: StreamTree::readNodeIntoSlot (Reads a two-byte header from the stream, creates a node into *slot when the header is non-empty, initializes it, and recurses into the child (+0x20) and left/next (+0x1c) subtrees; returns the stream-offset delta from entry.)
+extern uint32_t ext_00859BD0(void* ctx, void** slot, uint32_t limit);
+
+// @name StreamTree::readNodeIntoSlot_wrapper_00859BB0
+// @class StreamTree (optional)
+// @summary Forwards (ctx, slot) to readNodeIntoSlot with limit 0 and returns its stream-offset delta.
+uint32_t fn_00859BB0(void* ctx, void** slot) {
+    return ext_00859BD0(ctx, slot, 0u);
+}
+} // namespace lift_00859BB0
