@@ -5582,3 +5582,70 @@ void fn_00671040(void* self) {
     ext_0065F440(subobject(self, 0x04));
 }
 } // namespace lift_00671040
+
+// [0x00674150] sub_00674150 (187 bytes)
+namespace lift_00674150 {
+// Callees (direct calls; thiscall arguments are passed explicitly).
+extern void* ext_0055C490(void* self, const void* key);
+extern void* ext_00673F40(void* self, void* out, void* hintTree, void* hintNode, const void* key);
+
+// MSVCR80 / MSVCP80 import slots (read as values through the IAT).
+extern uintptr_t mem_00925134;  // _invalid_parameter_noinfo
+extern uintptr_t mem_00924EF4;  // std::operator<(const string&, const string&)  (cdecl)
+extern uintptr_t mem_00924FE0;  // std::string::basic_string(const basic_string&)  (thiscall)
+extern uintptr_t mem_00924FF4;  // std::string::~basic_string()  (thiscall)
+
+// @name StringMapTree::findOrInsertValue
+// @class StringMapTree
+// @summary Looks up key via lowerBound; if absent or key < found node, inserts it with the node as hint and returns a pointer to the mapped value (node+0x28).
+// @field StringMapTree +0x04 void* header
+// @field TreeNode +0x04 void* field_0x04
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x28 uint8_t field_0x28
+void* fn_00674150(void* self, const void* key) {
+    void* tree = self;
+    void* node = ext_0055C490(self, key);
+
+    if (tree == nullptr) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    void* first = tree;
+    void* second = node;
+    const void* header = lift_field<void*>(tree, 0x04);
+
+    bool needInsert = (node == header);
+    if (!needInsert) {
+        auto lessThan = reinterpret_cast<bool (*)(const void*, const void*)>(
+            static_cast<uintptr_t>(mem_00924EF4));
+        const void* nodeKey = static_cast<uint8_t*>(node) + 0x0C;
+        needInsert = lessThan(key, nodeKey);
+    }
+
+    if (needInsert) {
+        // Temporary std::string copy of the key, owned for the duration of the insert.
+        alignas(8) unsigned char tmp[0x1C];
+        auto copyCtor = reinterpret_cast<void (*)(void*, const void*)>(
+            static_cast<uintptr_t>(mem_00924FE0));
+        auto dtor = reinterpret_cast<void (*)(void*)>(
+            static_cast<uintptr_t>(mem_00924FF4));
+        copyCtor(tmp, key);
+
+        uint32_t outPair[2] = {0, 0};
+        void* r = ext_00673F40(tree, outPair, tree, node, tmp);
+        first = lift_field<void*>(r, 0x00);
+        second = lift_field<void*>(r, 0x04);
+
+        dtor(tmp);
+    }
+
+    if (first == nullptr) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+    if (second == lift_field<void*>(first, 0x04)) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    return static_cast<uint8_t*>(second) + 0x28;
+}
+} // namespace lift_00674150
