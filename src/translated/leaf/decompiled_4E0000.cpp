@@ -4282,3 +4282,67 @@ void fn_004E8570(uint32_t* dst, uint32_t* src) {
     }
 }
 } // namespace lift_004E8570
+
+// [0x004E7EC0]
+namespace lift_004E7EC0 {
+// @name Unknown::clearAndReset_004E7EC0
+// @class Unknown
+// @summary Clears flag at +0x20, and if the vector at +0x04 is non-empty, runs forEachSubobjectRange_004E77E0, erases all elements, and tail-calls sub_004E7490.
+// @field Unknown +0x04 void* vec_field_0x04
+// @field Unknown +0x08 int32_t* vec_begin
+// @field Unknown +0x0C int32_t* vec_end
+// @field Unknown +0x20 uint8_t flag_0x20
+
+
+extern void __thiscall ext_004E77E0(void* self);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void __thiscall ext_004E7490(void* self);
+extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out);
+extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+extern void (__cdecl* mem_00925134)();
+extern uint32_t mem_00A9F484;
+extern uint32_t mem_00A9F574;
+extern uint32_t mem_00A9F694;
+extern uint32_t mem_00A9F6A4;
+extern uint32_t mem_00A9F6A8;
+extern uint32_t mem_00A9F8BC;
+
+void __thiscall fn_004E7EC0(void* self) {
+    if (self == nullptr) {
+        uint8_t dummy = 0;
+        ext_00427640(nullptr, nullptr, &dummy);
+        ext_0063EFE0(nullptr, nullptr);
+        (void)(mem_00A9F484 + mem_00A9F574 + mem_00A9F694 + mem_00A9F6A4 + mem_00A9F6A8 + mem_00A9F8BC);
+    }
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* vec = base + 0x04;
+
+    *reinterpret_cast<uint8_t*>(base + 0x20) = 0;
+
+    int32_t* begin = *reinterpret_cast<int32_t**>(vec + 0x04);
+    if (begin == nullptr) {
+        return;
+    }
+
+    int32_t* end = *reinterpret_cast<int32_t**>(vec + 0x08);
+    if ((static_cast<intptr_t>(reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> 2) == 0) {
+        return;
+    }
+
+    ext_004E77E0(self);
+
+    int32_t* last = *reinterpret_cast<int32_t**>(vec + 0x08);
+    if (*reinterpret_cast<int32_t**>(vec + 0x04) > last) {
+        mem_00925134();
+    }
+
+    int32_t* first = *reinterpret_cast<int32_t**>(vec + 0x04);
+    if (first > *reinterpret_cast<int32_t**>(vec + 0x08)) {
+        mem_00925134();
+    }
+
+    void* out[2];
+    ext_00596660(vec, out, vec, first, vec, last);
+    ext_004E7490(self);
+}
+} // namespace lift_004E7EC0
