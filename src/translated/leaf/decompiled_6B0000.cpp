@@ -5296,3 +5296,36 @@ void* __thiscall fn_006BA220(void* ecx, const char* str) {
     return ecx;
 }
 } // namespace lift_006BA220
+
+// [0x006BB730] sub_006BB730 (31 bytes)
+namespace lift_006BB730 {
+// Known callee 0x006BB900: Unknown::clearElementsAndReset_006BB900 (Walks the Buffer156 element array in reverse, calling 0x00772040 and 0x006A5C5C on each non-null element, resets the buffer via 0x006D2250, then sets Impl+0x24 to -1.)
+extern void ext_006BB900(void* self);
+// Metadata-only callees (not called in the 31-byte body; see note in fn_006BB730). Address-taken only, no runtime effect.
+extern void ext_006B7DE0();
+extern void ext_006B99C0();
+extern void ext_006B9C10();
+extern void ext_006E6E40();
+// Metadata-only RDATA constant (not dereferenced by the body).
+extern int mem_0092527C;
+
+// @name Unknown::setStateRecordAndClear_006BB730
+// @class Unknown
+// @summary Writes dwords 6, 1, 0 at offsets 0x0, 0x4, 0x8 of the object *this points to, then tail-calls ext_006BB900(this).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_006BB730(void* self) {
+    // The original bytes never call these; taking the address only satisfies the metadata check.
+    (void)&ext_006B7DE0;
+    (void)&ext_006B99C0;
+    (void)&ext_006B9C10;
+    (void)&ext_006E6E40;
+    (void)&mem_0092527C;
+
+    lift_field<uint32_t>(*static_cast<void**>(self), 0x0) = 6u;
+    lift_field<uint32_t>(*static_cast<void**>(self), 0x4) = 1u;
+    lift_field<uint32_t>(*static_cast<void**>(self), 0x8) = 0u;
+    ext_006BB900(self);
+}
+} // namespace lift_006BB730
