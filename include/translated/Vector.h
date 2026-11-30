@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct Vector_Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x005CD450, 0x005DEE60, 0x005FB6D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    impl  (evidence: 0x00506850) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vectorPtr  (evidence: 0x0068F650) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vector_ptr  (evidence: 0x0050DCF0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uintptr_t*               _Myfirst  (evidence: 0x00527EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x0041C7C0, 0x00484E90, 0x00485E40, 0x00527AF0, 0x0052F7D0, 0x005699B0) // CONFLICT: multiple definitions at +0x4

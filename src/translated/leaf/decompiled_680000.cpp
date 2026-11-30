@@ -4566,3 +4566,70 @@ void fn_00686DB0(void* self, const char* text) {
                  true);
 }
 } // namespace lift_00686DB0
+
+// [0x0068EA00]
+namespace lift_0068EA00 {
+// @name insertUniqueNameOrThrow
+// @summary Initializes a static error builder if needed, constructs a std::string from the C-string argument, and inserts it into the vector at self+0x00 (throwing on duplicate).
+// @field Self +0x00 void* field_0x00
+
+
+extern uint32_t mem_00B5AE20;
+extern uint32_t mem_00B5AE1C;
+
+void ext_0067A670(void* self);
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+void mem_00924FE4(void* str, const char* cstr);
+void mem_00924FF4(void* str);
+
+void fn_0068EA00(void* self, const char* name) {
+    if ((mem_00B5AE20 & 1u) == 0) {
+        mem_00B5AE20 |= 1u;
+        ext_0067A670(&mem_00B5AE1C);
+        mem_00B5AE1C = 0x0098E6C4u;
+    }
+
+    void* err_builder = &mem_00B5AE1C;
+    alignas(4) uint8_t local_str[28];
+    mem_00924FE4(local_str, name);
+    ext_00475960(lift_field<void*>(self, 0x00), local_str, &err_builder, true);
+    mem_00924FF4(local_str);
+}
+} // namespace lift_0068EA00
+
+// [0x0068F650] sub_0068F650 (165 bytes)
+namespace lift_0068F650 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern DWORD mem_00B5AE38;
+extern DWORD mem_00B5AE34;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Vector::InsertUniqueCStringOrThrow_0068F650
+// @class Vector
+// @summary Lazily initializes a static object, builds a temporary std::string from name, inserts it into the sorted vector at *self (throwing on duplicates), then destroys the temporary.
+// @field Vector +0x00 void* vectorPtr
+void fn_0068F650(void* self, const char* name) {
+    // One-time static initialization guard for the object at mem_00B5AE34.
+    if ((mem_00B5AE38 & 1) == 0) {
+        mem_00B5AE38 |= 1;
+        ext_0067A670(&mem_00B5AE34);
+        mem_00B5AE34 = 0x0098EABC;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from name
+    // via the MSVCP80 import slot.
+    unsigned char tmp[0x1C] = {};
+    reinterpret_cast<void (*)(void*, const char*)>(mem_00924FE4)(tmp, name);
+
+    // Stack slot holding the address 0x00B5AE34, passed by address as a2.
+    DWORD slot = 0x00B5AE34;
+    ext_00475960(*static_cast<void**>(self), tmp, &slot, true);
+
+    // Destroy the temporary std::string via the MSVCP80 import slot.
+    reinterpret_cast<void (*)(void*)>(mem_00924FF4)(tmp);
+}
+} // namespace lift_0068F650
