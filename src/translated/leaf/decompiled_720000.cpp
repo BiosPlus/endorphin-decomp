@@ -5389,3 +5389,91 @@ extern void __cdecl fn_0072C600(
     }
 }
 } // namespace lift_0072C600
+
+// [0x0072CFB0]
+namespace lift_0072CFB0 {
+// @name Unknown::dtor_0072CFB0
+// @class Unknown
+// @summary Destructor: sets vtable 0x00996B1C, destroys member at +0x60 via ext_006B9D70, and destroys base/member at +0x8 via ext_007641C0.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x60 uint8_t field_0x60
+
+
+extern void __thiscall ext_006B9D70(void* self);
+extern void __fastcall ext_007641C0(void* self);
+extern void* __thiscall ext_0071E380(void* self, int32_t arg1);
+extern void __thiscall ext_0071E660(void* self, uint32_t index, uint8_t value);
+extern void* __fastcall ext_0071F070(void* self, int edx_unused, uint32_t flags);
+extern void* __fastcall ext_0071E680(void* self);
+extern void __thiscall ext_0071E510(void* self);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern uint8_t __thiscall ext_006BA780(void* self, void* arg);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+
+extern uint32_t mem_00996B1C;
+extern const char mem_00AAD1BC[];
+extern double* mem_00925284;
+extern uint32_t mem_00B602A8;
+extern uint32_t mem_00B602AC;
+extern double mem_00B602A0;
+
+extern void __thiscall fn_0072CFB0(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00996B1C));
+    ext_006B9D70(base + 0x60);
+    ext_007641C0(base + 0x08);
+}
+
+// Trailing functions in the 592B disassembly block (0x0072D010..0x0072D1FF)
+static uint8_t __stdcall helper_0072D010(void* out_str, void* /*unused*/) {
+    uint8_t obj[0x120];
+    ext_0071E380(obj, 0);
+    ext_0071E660(obj, 0, 1);
+    ext_0071E660(obj, 1, 0);
+    ext_0071E660(obj, 2, 0);
+    ext_0071F070(obj, 0, 0);
+    uint8_t* sub = reinterpret_cast<uint8_t*>(ext_0071E680(obj));
+    int32_t count = *reinterpret_cast<int32_t*>(sub);
+    if (count == 0) {
+        ext_0071E510(obj);
+        return 1;
+    }
+    void** arr = *reinterpret_cast<void***>(sub + 0x10);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t s1[0x44];
+        const char* name_i = reinterpret_cast<const char*>(ext_006BADB0(arr[i]));
+        ext_006B9D80(s1, name_i);
+        int32_t j = 0;
+        for (; j < i; ++j) {
+            uint8_t s2[0x44];
+            const char* name_j = reinterpret_cast<const char*>(ext_006BADB0(arr[j]));
+            ext_006B9D80(s2, name_j);
+            uint8_t eq = ext_006BA780(s1, s2);
+            ext_006B9D70(s2);
+            if (eq != 0) {
+                break;
+            }
+        }
+        if (j == i) {
+            ext_006BA220(out_str, mem_00AAD1BC);
+            ext_006BA1C0(out_str, s1);
+        }
+        ext_006B9D70(s1);
+    }
+    ext_0071E510(obj);
+    return 0;
+}
+
+static void helper_0072D1C0() {
+    uint32_t* p = reinterpret_cast<uint32_t*>(mem_00925284);
+    mem_00B602A8 = p[0];
+    mem_00B602AC = p[1];
+}
+
+static void helper_0072D1F0() {
+    mem_00B602A0 = -(*mem_00925284);
+}
+} // namespace lift_0072CFB0
