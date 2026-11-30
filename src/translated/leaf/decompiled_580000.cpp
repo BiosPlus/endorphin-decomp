@@ -4578,3 +4578,45 @@ void __cdecl fn_00587B90(void* self, void* src) {
     ext_00587AF0(&self, srcBits, begin, srcBits, end, self);
 }
 } // namespace lift_00587B90
+
+// [0x0058A2B0] sub_0058A2B0 (184 bytes)
+namespace lift_0058A2B0 {
+// Known callee 0x00665010: StringBeginEndDispatch (takes begin()/end() of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, returns self).
+extern void* __cdecl ext_00665010(void* self);
+
+// MSVCP80 std::string IAT slots (function pointers stored in the import table).
+extern int mem_00924FE0; // basic_string copy constructor  (__thiscall, 1 arg)
+extern int mem_00924FC4; // operator==(const string&, const string&) (__cdecl, returns bool)
+extern int mem_00924FF4; // basic_string destructor        (__thiscall, no args)
+
+typedef void (__thiscall* StrCopyCtorFn)(void* self, const void* src);
+typedef bool (__cdecl* StrEqualFn)(const void* lhs, const void* rhs);
+typedef void (__thiscall* StrDtorFn)(void* self);
+
+// @name StringTableLookup
+// @summary Copies the std::string argument, passes the copy to ext_00665010, then scans the 7-entry std::string table at 0x00B3F838 (stride 0x1C) for an equal string; returns the matching index, or 8 if none match. Callee-cleans its one argument (ret 4).
+extern int __stdcall fn_0058A2B0(const void* key) {
+    // MSVC std::string is 0x1C bytes; the local copy is destroyed on every exit path.
+    alignas(4) unsigned char local[0x1C];
+
+    StrCopyCtorFn copy_ctor = *reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0);
+    copy_ctor(local, key);
+
+    (void)ext_00665010(local);
+
+    StrEqualFn str_eq = *reinterpret_cast<StrEqualFn*>(&mem_00924FC4);
+    StrDtorFn str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    const uintptr_t table_end = 0x00B3F8FCu;
+    int32_t index = 0;
+    for (uintptr_t entry = 0x00B3F838u; entry < table_end; entry += 0x1C, ++index) {
+        if (str_eq(local, reinterpret_cast<const void*>(entry))) {
+            str_dtor(local);
+            return index;
+        }
+    }
+
+    str_dtor(local);
+    return 8;
+}
+} // namespace lift_0058A2B0
