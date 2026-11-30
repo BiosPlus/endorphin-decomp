@@ -11,6 +11,10 @@
 namespace lifted_layout {
 struct Input_Fields {
     // +0xC   void*                    field_0x0c  (evidence: 0x00530400)
+    // +0x40  void*                    field_0x40  (evidence: 0x005307A0)
+    // +0x44  void*                    field_0x44  (evidence: 0x005307A0)
+    // +0x64  void*                    field_0x64  (evidence: 0x005307A0)
+    // +0x68  void*                    field_0x68  (evidence: 0x005307A0)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00530400)
     // +0x70  uint32_t                 field_0x70  (evidence: 0x00530400)
 };

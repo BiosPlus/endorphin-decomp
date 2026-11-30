@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/Input.cpp
 #include "lift_compat.h"
+#include <cstdlib>
 
 // [0x00530400]
 namespace lift_00530400 {
@@ -32,3 +33,60 @@ void __thiscall fn_00530400(void* self, void* arg0) {
     ext_0065C650(lock);
 }
 } // namespace lift_00530400
+
+// [0x005307A0] Input::vfunc_3 (122 bytes)
+namespace lift_005307A0 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+
+// .data globals holding name pointers passed to createChild.
+extern const char* mem_00A9F25C;
+extern const char* mem_00A9ED80;
+extern const char* mem_00A9EF34;
+// MSVCR80 import slot holding the address of _invalid_parameter_noinfo.
+extern void* mem_00925134;
+
+namespace lift_005307A0 {
+// Calls vtable slot 3 (+0x0C) on obj with one stack argument (thiscall).
+inline void call_vfunc3(void* obj, void* arg) {
+    void** vtbl = lift_field<void**>(obj, 0);
+    using VFn = void(__thiscall*)(void* self, void* a);
+    reinterpret_cast<VFn>(vtbl[3])(obj, arg);
+}
+} // namespace lift_005307A0
+
+// @name Input::vfunc_3
+// @class Input
+// @summary Creates three named children via createChild (names from mem_00A9F25C/ED80/EF34); forwards the first two to this+0x68 and this+0x64 vfunc_3, the third to element 7 of the vector at this+0x40 (invalid-parameter abort if empty or fewer than 8 elements); returns arg.
+// @field Input +0x40 void* field_0x40
+// @field Input +0x44 void* field_0x44
+// @field Input +0x64 void* field_0x64
+// @field Input +0x68 void* field_0x68
+void* fn_005307A0(void* self, void* arg) {
+    using lift_005307A0::call_vfunc3;
+
+    void* child_a = ext_006404E0(arg, mem_00A9F25C);
+    call_vfunc3(lift_field<void*>(self, 0x68), child_a);
+
+    void* child_b = ext_006404E0(arg, mem_00A9ED80);
+    call_vfunc3(lift_field<void*>(self, 0x64), child_b);
+
+    void* child_c = ext_006404E0(arg, mem_00A9EF34);
+
+    // Range check on the vector at this+0x40 (begin) / this+0x44 (end): element count
+    // is (end - begin) >> 2 (signed shift), and must be > 7 when treated as unsigned.
+    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40));
+    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x44));
+    int32_t count = static_cast<int32_t>(end - begin) >> 2;
+    if (begin == 0 || static_cast<uint32_t>(count) <= 7) {
+        using InvalidFn = void(*)();
+        reinterpret_cast<InvalidFn>(mem_00925134)();
+        std::abort(); // _invalid_parameter_noinfo does not return
+    }
+
+    void* elem7 = lift_field<void*>(reinterpret_cast<void*>(begin), 0x1c);
+    call_vfunc3(elem7, child_c);
+
+    return arg;
+}
+} // namespace lift_005307A0
