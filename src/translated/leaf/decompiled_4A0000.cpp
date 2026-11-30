@@ -4975,3 +4975,103 @@ void __cdecl fn_004A7B40(void* a1) {
     }
 }
 } // namespace lift_004A7B40
+
+// [0x004A6D20]
+namespace lift_004A6D20 {
+extern void (*mem_00925134)();
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
+extern void __thiscall ext_004A5F70(void* self, void* range1, uint32_t* first, void* range2, uint32_t* last);
+
+// @name clearOwnedObjectsAt224
+// @summary Detaches and destroys all owned objects in the vector at +0x224 and clears it.
+// @field Self +0x228 uint32_t* vecBegin
+// @field Self +0x22C uint32_t* vecEnd
+
+void __thiscall sub_004A6D20(void* self) {
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x224;
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t* vecEnd = *reinterpret_cast<uint32_t**>(vec + 0x8);
+        if (*reinterpret_cast<uint32_t**>(vec + 0x4) > vecEnd) {
+            mem_00925134();
+        }
+        if (it == vecEnd) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+
+        {
+            uint8_t* inner = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(*it));
+            uint8_t* obj = *reinterpret_cast<uint8_t**>(inner + 0x20C);
+            void* subObj = obj + 0xC;
+            using Fn24 = void(__thiscall*)(void*, int);
+            Fn24* vtable = *reinterpret_cast<Fn24**>(subObj);
+            vtable[0x24 / 4](subObj, 0);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+
+        {
+            uint8_t* obj = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(*it));
+            void* subObj = obj + 0xC;
+            using Fn24 = void(__thiscall*)(void*, int);
+            Fn24* vtable = *reinterpret_cast<Fn24**>(subObj);
+            vtable[0x24 / 4](subObj, 0);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+
+        {
+            uint8_t* obj = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(*it));
+            void* subObj = obj + 0xC;
+            using Fn28 = void(__thiscall*)(void*, int, int);
+            Fn28* vtable = *reinterpret_cast<Fn28**>(subObj);
+            vtable[0x28 / 4](subObj, 0, 1);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    uint32_t* last = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t**>(vec + 0x4) > last) {
+        mem_00925134();
+    }
+    uint32_t* first = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (first > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    ext_004A5F70(vec, vec, first, vec, last);
+
+    uint32_t* vecEnd = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t**>(vec + 0x4) > vecEnd) {
+        mem_00925134();
+    }
+    uint32_t* vecBegin = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (vecBegin > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+    if (vecBegin != vecEnd) {
+        intptr_t count = *reinterpret_cast<uint32_t**>(vec + 0x8) - vecEnd;
+        size_t bytes = static_cast<size_t>(count) * 4;
+        uint32_t* newEnd = vecBegin + count;
+        if (count > 0) {
+            mem_009251EC(vecBegin, bytes, vecEnd, bytes);
+        }
+        *reinterpret_cast<uint32_t**>(vec + 0x8) = newEnd;
+    }
+}
+} // namespace lift_004A6D20
