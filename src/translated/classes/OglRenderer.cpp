@@ -1098,3 +1098,69 @@ void __thiscall fn_00533AF0(void* self, void* /*arg1*/) {
     (void)mem_00924FDC;
 }
 } // namespace lift_00533AF0
+
+// [0x00533790] OglRenderer::vfunc_112 (247 bytes)
+namespace lift_00533790 {
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FF4; // std::string::~basic_string()
+extern int mem_00924FF0; // std::string::c_str()
+extern int mem_009547D4;
+extern int mem_00A9F06C;
+extern int mem_00B53A34;
+extern int mem_00B53B30;
+extern int mem_00B53AB0;
+extern int mem_00B53A70;
+extern int mem_00B53AF0;
+
+extern void* ext_006690D0();
+extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3);
+extern void __thiscall ext_0052AF80(void* self, void* src, uint32_t arg2);
+
+// @name OglRenderer::vfunc_112
+// @class OglRenderer
+// @summary Formats a string using the static object at 0xB59548, passes its c_str() with 0 to vtable slot 8 (+0x20) of this+0x300, and populates the map from src unless src is one of five sentinel addresses.
+// @field OglRenderer +0x300 void* field_0x300
+void __thiscall fn_00533790(void* self, void* src) {
+    using StrCtorFn = void (__thiscall*)(void* obj, const char* s);
+    using StrDtorFn = void (__thiscall*)(void* obj);
+    using StrCStrFn = const char* (__thiscall*)(void* obj);
+    using VSlot8Fn  = void (__thiscall*)(void* obj, const char* text, int flag);
+
+    auto slot = [](const int* addr) {
+        return *reinterpret_cast<void* const*>(addr);
+    };
+
+    alignas(4) char str1[0x1c];
+    alignas(4) char str2[0x1c];
+    alignas(4) char strOut[0x1c];
+
+    reinterpret_cast<StrCtorFn>(slot(&mem_00924FE4))(str1, reinterpret_cast<const char*>(&mem_009547D4));
+    const char* s2 = *reinterpret_cast<const char* const*>(&mem_00A9F06C);
+    reinterpret_cast<StrCtorFn>(slot(&mem_00924FE4))(str2, s2);
+
+    void* obj = ext_006690D0();
+    ext_00669AD0(
+        obj,
+        static_cast<int>(reinterpret_cast<uintptr_t>(strOut)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(str2)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(str1)));
+
+    reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(str2);
+    reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(str1);
+
+    void* subObj = static_cast<char*>(self) + 0x300;
+    void** vtbl = *reinterpret_cast<void***>(subObj);
+    const char* text = reinterpret_cast<StrCStrFn>(slot(&mem_00924FF0))(strOut);
+    reinterpret_cast<VSlot8Fn>(vtbl[0x20 / sizeof(void*)])(subObj, text, 0);
+
+    if (src != &mem_00B53A34 &&
+        src != &mem_00B53B30 &&
+        src != &mem_00B53AB0 &&
+        src != &mem_00B53A70 &&
+        src != &mem_00B53AF0) {
+        ext_0052AF80(subObj, src, 1);
+    }
+
+    reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(strOut);
+}
+} // namespace lift_00533790

@@ -56,7 +56,7 @@ struct OglRenderer_Fields {
     // +0x2D4 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced field_0x2D4  (evidence: 0x00532E60) // CONFLICT: multiple definitions at +0x2D4
     // +0x2D4 uint8_t                  field_0x2D4  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x2D4
     // +0x300 uint8_t                  field_0x300  (evidence: 0x00533250, 0x00534450, 0x00535400, 0x00536AB0) // CONFLICT: multiple definitions at +0x300
-    // +0x300 void*                    field_0x300  (evidence: 0x005336B0) // CONFLICT: multiple definitions at +0x300
+    // +0x300 void*                    field_0x300  (evidence: 0x005336B0, 0x00533790) // CONFLICT: multiple definitions at +0x300
     // +0x314 uint8_t                  field_0x314  (evidence: 0x00536AB0)
     // +0x33C uint8_t                  field_0x33C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x33C
     // +0x33C uint8_t                  field_0x33c  (evidence: 0x00534450) // CONFLICT: multiple definitions at +0x33C
