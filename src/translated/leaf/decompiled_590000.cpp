@@ -5079,3 +5079,38 @@ void fn_0059D740(void* self, int32_t arg) {
     dtor(out);
 }
 } // namespace lift_0059D740
+
+// [0x005937B0]
+namespace lift_005937B0 {
+extern const char* mem_00A9ED98;
+extern const char* mem_00A9F180;
+extern const char* mem_00A9F414;
+extern unsigned int mem_00924FD4, mem_00924FE0, mem_00924FE8, mem_00924FF4;
+extern std::string* ext_005937B0(std::string* out, unsigned int kind);
+
+// @name nameForKind
+// @summary Builds a std::string into out from a kind index (0..3 pick global C strings, 3 delegates to kind 2, else empty).
+std::string* sub_005937B0(std::string* out, unsigned int kind)
+{
+    (void)mem_00924FE8; (void)mem_00924FD4; (void)mem_00924FE0; (void)mem_00924FF4; // MSVCP string ctor/assign/copy/dtor imports
+    std::string tmp;
+    switch (kind) {
+    case 0:
+        tmp = mem_00A9ED98;
+        break;
+    case 1:
+        tmp = mem_00A9F180;
+        break;
+    case 2:
+        tmp = mem_00A9F414;
+        break;
+    case 3:
+        ext_005937B0(out, 2);
+        return out;
+    default:
+        break;
+    }
+    new (out) std::string(tmp);
+    return out;
+}
+} // namespace lift_005937B0
