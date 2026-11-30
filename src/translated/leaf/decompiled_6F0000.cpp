@@ -4993,3 +4993,27 @@ extern void __thiscall fn_006F79C0(void* self, uint32_t /*unused*/) {
     ext_00711DA0(self, 0);
 }
 } // namespace lift_006F79C0
+
+// [0x006FA8F0] sub_006FA8F0 (47 bytes)
+namespace lift_006FA8F0 {
+// @name AttachIfNotAlreadyAttached
+// @summary Checks if arg->field_0x8 equals self; if not, detaches/notifies via self->vtable[0x54] if non-null, attaches via arg->vtable[0x44], and returns true.
+// @field Arg +0x08 void* field_0x08
+
+
+bool __thiscall fn_006FA8F0(void* self, void* arg) {
+    void* current = lift_field<void*>(arg, 0x8);
+    if (current == self) {
+        return false;
+    }
+    if (current != nullptr) {
+        using VFunc54 = void(__thiscall*)(void*, void*);
+        auto* self_vtable = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VFunc54>(self_vtable[0x54 / 4])(self, current);
+    }
+    using VFunc44 = void(__thiscall*)(void*, void*);
+    auto* arg_vtable = *reinterpret_cast<void***>(arg);
+    reinterpret_cast<VFunc44>(arg_vtable[0x44 / 4])(arg, self);
+    return true;
+}
+} // namespace lift_006FA8F0

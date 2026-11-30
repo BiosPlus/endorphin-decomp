@@ -10,7 +10,8 @@ namespace lifted_layout {
 struct Arg_Fields {
     // +0x0   void* base_ptr_holder (arg1: pointer to array base pointer)  (evidence: 0x0074F7F0)
     // +0x4   int32_t* count_ptr (arg2: pointer to element count)  (evidence: 0x0074F7F0)
-    // +0x8   const void* key (arg3: key record pointer)  (evidence: 0x0074F7F0)
+    // +0x8   void*                    field_0x08  (evidence: 0x006FA8F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   const void* key (arg3: key record pointer)  (evidence: 0x0074F7F0) // CONFLICT: multiple definitions at +0x8
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0040F270)
     // +0x34  uint32_t                 index  (evidence: 0x00516EB0, 0x00518030)
 };
