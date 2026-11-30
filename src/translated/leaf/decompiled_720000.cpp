@@ -4303,3 +4303,68 @@ bool fn_00725E40(void* self) {
     return ok;
 }
 } // namespace lift_00725E40
+
+// [0x007284D0] sub_007284D0 (160 bytes)
+namespace lift_007284D0 {
+extern int32_t ext_006E7460(void* self);
+extern void ext_00728570(void* self);
+extern void ext_007289E0(void* self);
+extern void* ext_006E7440(void* self, uint32_t index);
+
+// @name Unknown::conditionalAdvance_007284D0
+// @class Unknown
+// @summary If the getter at this+0xEF0 returns <= -1 and vslot 11 on the object at +0x10 is true, either (byte +0x15 == 0) decrements +0xEE4, calls ext_00728570, notifies via vslot 15, and clears +0x25C, or (else) calls ext_007289E0 and decrements +0x260 and +0xEE4; then if vslot 12 is nonzero calls ext_006E7440 on this+0xEF0 with index 11.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x25C uint32_t field_0x25c
+// @field Unknown +0x260 int32_t field_0x260
+// @field Unknown +0xEE4 int32_t field_0xee4
+// @field Unknown +0xEF0 uint8_t field_0xef0
+
+void fn_007284D0(void* self) {
+    // lea edi, [esi+0xef0]; ecx = edi; call getter
+    void* sub = &lift_field<uint8_t>(self, 0xEF0);
+    if (ext_006E7460(sub) > -1) {
+        return;
+    }
+
+    // mov ecx, [esi+0x10]; mov eax, [ecx]; call [eax+0x2c]  (vslot 11)
+    void* obj = lift_field<void*>(self, 0x10);
+    void** vt = *reinterpret_cast<void***>(obj);
+    using FnBool = uint8_t (*)(void*);
+    if (reinterpret_cast<FnBool>(vt[11])(obj) == 0) {
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        // dec [esi+0xee4]; call ext_00728570(esi)
+        lift_field<int32_t>(self, 0xEE4) -= 1;
+        ext_00728570(self);
+
+        // push 0xaad0b4; push [esi+0x10]; call [vtbl+0x3c] (vslot 15)
+        void* o = lift_field<void*>(self, 0x10);
+        void** v = *reinterpret_cast<void***>(o);
+        using FnSlot15 = void (*)(void*, uint32_t);
+        reinterpret_cast<FnSlot15>(v[15])(o, 0x00AAD0B4u);
+
+        // mov [esi+0x25c], 0
+        lift_field<uint32_t>(self, 0x25C) = 0;
+    } else {
+        // call ext_007289E0(esi); dec [esi+0x260]; dec [esi+0xee4]
+        ext_007289E0(self);
+        lift_field<int32_t>(self, 0x260) -= 1;
+        lift_field<int32_t>(self, 0xEE4) -= 1;
+    }
+
+    // mov ecx, [esi+0x10]; mov edx, [ecx]; call [edx+0x30] (vslot 12)
+    void* o2 = lift_field<void*>(self, 0x10);
+    void** v2 = *reinterpret_cast<void***>(o2);
+    using FnInt = int32_t (*)(void*);
+    if (reinterpret_cast<FnInt>(v2[12])(o2) == 0) {
+        return;
+    }
+
+    // push 0xb; ecx = edi; call ext_006E7440
+    ext_006E7440(sub, 0x0Bu);
+}
+} // namespace lift_007284D0
