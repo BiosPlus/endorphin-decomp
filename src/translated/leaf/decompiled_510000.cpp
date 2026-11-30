@@ -4061,3 +4061,80 @@ void fn_0051E800(void* self) {
     }
 }
 } // namespace lift_0051E800
+
+// [0x00514BE0] sub_00514BE0 (324 bytes)
+namespace lift_00514BE0 {
+// Known callee 0x00505360: UnknownClass::operator= (thiscall, one stack arg, returns this)
+extern uint32_t ext_00505360(void* self, const void* other);
+// Known callee 0x00514A70: resize-and-fill (self, n, 8-byte fill value). Stack args: n, lo, hi.
+extern void ext_00514A70(void* self, uint32_t n, double value);
+// Callee 0x005111E0: thiscall on global object, takes uint32_t* in/out, returns uint32_t.
+extern uint32_t ext_005111E0(void* self, uint32_t* inout);
+// Global object pointer used as `this` for ext_005111E0.
+extern int mem_00AEBE94;
+// MSVCR80 _invalid_parameter_noinfo IAT slot.
+extern int mem_00925134;
+
+namespace {
+
+// vec points at a {begin, end} pair of 32-bit pointers; elements are 8 bytes.
+// Mirrors the original bounds check: a null begin or idx >= (end-begin)/8 is
+// routed to _invalid_parameter_noinfo, which does not return.
+uint8_t* elemAt(uint8_t* vec, uint32_t idx) {
+    const uint32_t begin = *reinterpret_cast<uint32_t*>(vec);
+    const uint32_t end = *reinterpret_cast<uint32_t*>(vec + 4);
+    const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3);
+    if (begin == 0 || idx >= count) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        std::abort();
+    }
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(begin)) + 8u * idx;
+}
+
+void copyElem(uint8_t* dstVec, uint32_t dstIdx, uint8_t* srcVec, uint32_t srcIdx) {
+    uint8_t* src = elemAt(srcVec, srcIdx);
+    uint8_t* dst = elemAt(dstVec, dstIdx);
+    std::memcpy(dst, src, 8);
+}
+
+} // namespace
+
+// @name Unknown::copyFromTwoSources_00514BE0
+// @class Unknown
+// @summary Copies this->field_0x14 from src, resizes this->vec(+0x04) to this->count(+0x38) zeroed doubles, then fills it from src for [0,k) and other for [k,count), where k is a clamped index from ext_005111E0.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x14 UnknownClass field_0x14
+// @field Unknown +0x38 uint32_t field_0x38
+void fn_00514BE0(void* self, void* src, void* other) {
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+    uint8_t* const s1 = static_cast<uint8_t*>(src);
+    uint8_t* const s2 = static_cast<uint8_t*>(other);
+
+    ext_00505360(obj + 0x14, s1 + 0x14);
+
+    // this+4 is a {begin, end} vector of 8-byte elements.
+    uint8_t* const dst = obj + 4;
+    const uint32_t n = *reinterpret_cast<uint32_t*>(obj + 0x38);
+    ext_00514A70(dst, n, 0.0);
+
+    uint32_t limit = 0;
+    if (n > 0) {
+        void* const gobj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AEBE94)));
+        limit = n - 1;
+        limit = ext_005111E0(gobj, &limit);
+    }
+
+    // Phase 1: dst[i] = src[i] for i in [0, limit).
+    for (uint32_t i = 0; i < limit; ++i) {
+        copyElem(dst, i, s1 + 8, i);
+    }
+
+    // Phase 2: dst[i] = other[i] for i in [limit, n).
+    if (limit < n) {
+        for (uint32_t i = limit; i < n; ++i) {
+            copyElem(dst, i, s2 + 8, i);
+        }
+    }
+}
+} // namespace lift_00514BE0
