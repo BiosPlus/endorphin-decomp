@@ -104,3 +104,55 @@ void fn_00603020(void* self, void* src) {
     slot32(self, 0x48) = slot32(s, 0x58);
 }
 } // namespace lift_00603020
+
+// [0x00603720] Effector::vfunc_33 (72 bytes)
+namespace lift_00603720 {
+// Known callee 0x00603230: ClampedRateDispatch (Calls vtbl[8] on the object at self+0x04 (arg self+0x34) and computes x = result - self+0x2C, stores x to self+0x30, then clamps -x*self+0x4C into [-self+0x50, self+0x50] and dispatches it through vtbl[4]; then dispatches self+0x2C through vtbl[5].)
+void ext_00603230(void* self);
+
+// Known callee 0x00603130: Unknown::blendVirtualSamplesWithEpsilon_00603130 (metadata-only; not called from this function's disassembly.)
+void ext_00603130(void* self, float t);
+
+// @name Effector::vfunc_33
+// @class Effector
+// @summary Calls ClampedRateDispatch, then calls vtbl[3] of the +0x04 object with (field_0x34, field_0x54 or 0.0 chosen by vtbl[13]) and tail-returns the +0x04 object's vtbl[0] result.
+// @field Effector +0x00 void** vtable
+// @field Effector +0x04 void* field_0x04
+// @field Effector +0x34 uint32_t field_0x34
+// @field Effector +0x54 float field_0x54
+namespace lift_00603720 {
+
+// Virtual slot signatures (thiscall; modeled portably with the object as first arg).
+using VSlotGateFn = bool (*)(void* self);
+using VSlotPushFn = void (*)(void* self, std::uint32_t a, double b);
+using VSlotRetFn  = std::uint32_t (*)(void* self);
+
+inline void** vtable_of(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+std::uint32_t fn_00603720(void* self) {
+    (void)&ext_00603130; // metadata-only reference; the original asm does not call this
+    ext_00603230(self);
+
+    // vtbl[0x34 / 4] on self yields the branch selector.
+    auto gate = reinterpret_cast<VSlotGateFn>(vtable_of(self)[0x34 / sizeof(void*)]);
+    bool take = gate(self);
+
+    void* base = lift_field<void*>(self, 0x04);
+    double value = take
+        ? static_cast<double>(lift_field<float>(self, 0x54))
+        : 0.0;
+    std::uint32_t tag = lift_field<std::uint32_t>(self, 0x34);
+
+    // vtbl[0x0C / 4] on base with (field_0x34, value); callee pops its args.
+    auto push = reinterpret_cast<VSlotPushFn>(vtable_of(base)[0x0C / sizeof(void*)]);
+    push(base, tag, value);
+
+    // Tail-jump to base's vtbl[0]; its return value becomes ours.
+    auto tail = reinterpret_cast<VSlotRetFn>(vtable_of(base)[0]);
+    return tail(base);
+}
+
+} // namespace lift_00603720
+} // namespace lift_00603720
