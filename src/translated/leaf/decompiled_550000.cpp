@@ -5911,3 +5911,46 @@ void fn_005535B0(void* self, const void* arg) {
     ext_0066A760(rec);
 }
 } // namespace lift_005535B0
+
+// [0x0055DA40]
+namespace lift_0055DA40 {
+// @name stringEraseFromFirstMatch
+// @summary Finds a global delimiter in src; if found copies src, erases from that position to size-1, and copies the result into out; otherwise copies src into out.
+// @field std::string +0x10 uint32_t size
+
+extern void ext_008B56F9();  // SEH unwind handler (referenced by frame setup)
+extern int mem_00B396F4;     // global delimiter std::string
+extern int mem_00924FB4;     // basic_string::find
+extern int mem_00924EC4;     // &basic_string::npos
+extern int mem_00924FE0;     // basic_string copy ctor
+extern int mem_00925100;     // basic_string::erase
+extern int mem_00924FF4;     // basic_string dtor
+
+typedef uint32_t (__thiscall *StrFindFn)(const void* self, const void* needle, uint32_t pos);
+typedef void* (__thiscall *StrCopyFn)(void* self, const void* src);
+typedef void* (__thiscall *StrEraseFn)(void* self, uint32_t pos, uint32_t n);
+typedef void (__thiscall *StrDtorFn)(void* self);
+
+void* __stdcall sub_0055DA40(const void* src, void* out)
+{
+    (void)&ext_008B56F9;
+    const auto find = *reinterpret_cast<StrFindFn*>(&mem_00924FB4);
+    const auto copyCtor = *reinterpret_cast<StrCopyFn*>(&mem_00924FE0);
+    const auto erase = *reinterpret_cast<StrEraseFn*>(&mem_00925100);
+    const auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    const uint32_t npos = **reinterpret_cast<uint32_t**>(&mem_00924EC4);
+
+    uint32_t pos = find(src, &mem_00B396F4, 0);
+    if (pos == npos) {
+        copyCtor(out, src);
+        return out;
+    }
+    alignas(4) unsigned char tmp[0x1c];
+    copyCtor(tmp, src);
+    uint32_t size = *reinterpret_cast<uint32_t*>(tmp + 0x10);
+    erase(tmp, pos, size - 1);
+    copyCtor(out, tmp);
+    dtor(tmp);
+    return out;
+}
+} // namespace lift_0055DA40
