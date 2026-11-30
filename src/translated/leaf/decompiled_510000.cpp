@@ -4901,3 +4901,34 @@ void __thiscall fn_0051D130(void* self, float arg1, const float* arg2) {
     lift_field<float>(self, 0x3C) = arg1;
 }
 } // namespace lift_0051D130
+
+// [0x0051D2D0]
+namespace lift_0051D2D0 {
+// @name NMData::VectorChannel::setValue
+// @class NMData::VectorChannel
+// @summary Resolves the current float key via field_0x24 or global mem_00AECC08 and delegates to VectorChannel::vfunc_5.
+// @field NMData::VectorChannel +0x24 void* field_0x24
+
+
+extern void __thiscall ext_0051D130(void* self, float arg1, const float* arg2);
+extern void* mem_00AECC08;
+extern char mem_00AECC04;
+
+void __thiscall fn_0051D2D0(void* self, const float* arg1) {
+    void* obj = lift_field<void*>(self, 0x24);
+    void* target;
+    void* param;
+    if (obj != nullptr) {
+        target = lift_field<void*>(obj, 0x04);
+        param = obj;
+    } else {
+        target = mem_00AECC08;
+        param = &mem_00AECC04;
+    }
+    void* vtbl = lift_field<void*>(target, 0x00);
+    using GetFloatFn = float (__thiscall*)(void* self, void* arg);
+    auto getFloat = reinterpret_cast<GetFloatFn>(lift_field<void*>(vtbl, 0x04));
+    float key = getFloat(target, param);
+    ext_0051D130(self, key, arg1);
+}
+} // namespace lift_0051D2D0

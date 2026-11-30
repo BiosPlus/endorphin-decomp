@@ -8,6 +8,7 @@
 // Recovered field layout for NMData::VectorChannel:
 namespace lifted_layout {
 struct NMData_VectorChannel_Fields {
+    // +0x24  void*                    field_0x24  (evidence: 0x0051D2D0)
     // +0x2C  uint8_t                  sub_vector  (evidence: 0x0051D130)
     // +0x30  uint32_t                 begin  (evidence: 0x0051D130)
     // +0x34  uint32_t                 end  (evidence: 0x0051D130)
