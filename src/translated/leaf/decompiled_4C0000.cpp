@@ -6206,3 +6206,54 @@ void* fn_004CFA90(void* self, const void* str_arg, uint32_t arg1) {
     return self;
 }
 } // namespace lift_004CFA90
+
+// [0x004C6780] sub_004C6780 (200 bytes)
+namespace lift_004C6780 {
+extern void* ext_004C30D0(void* self, const void* str_arg);
+extern void ext_004C5FB0(void* self);
+extern void* ext_00593D00(void* self, uint32_t arg);
+extern void ext_004C5010(void* self, float scale);
+extern void ext_004C65C0(void* self);
+
+extern float mem_00A3A110;
+extern float mem_00A3A10C;
+extern uint32_t mem_00B40640;
+
+// @name NMData::ForceEventData::ForceEventData
+// @class NMData::ForceEventData
+// @summary Constructs a ForceEventData derived from AnimationEventData, installs vtables, initializes fields +0x180..+0x188, scales transform matrix by 12.0, and updates via vfunc_90.
+// @field NMData::ForceEventData +0x00 uint32_t vtable_0
+// @field NMData::ForceEventData +0x04 uint32_t vtable_4
+// @field NMData::ForceEventData +0x08 uint32_t vtable_8
+// @field NMData::ForceEventData +0x0C uint32_t vtable_c
+// @field NMData::ForceEventData +0x150 uint32_t vtable_150
+// @field NMData::ForceEventData +0x154 uint32_t vtable_154
+// @field NMData::ForceEventData +0x158 uint32_t vtable_158
+// @field NMData::ForceEventData +0x180 float field_0x180
+// @field NMData::ForceEventData +0x184 uint32_t field_0x184
+// @field NMData::ForceEventData +0x188 uint8_t field_0x188
+void* fn_004C6780(void* self, const void* str_arg) {
+    ext_004C30D0(self, str_arg);
+
+    uint8_t* sub_04 = static_cast<uint8_t*>(self) + 0x4;
+    lift_field<uint32_t>(self, 0x00) = 0x9458a4;
+    lift_field<uint32_t>(sub_04, 0x00) = 0x94585c;
+    lift_field<uint32_t>(self, 0x08) = 0x94581c;
+    lift_field<uint32_t>(self, 0x0c) = 0x9457cc;
+    lift_field<uint32_t>(self, 0x150) = 0x9457b4;
+    lift_field<uint32_t>(self, 0x154) = 0x9457a4;
+    lift_field<uint32_t>(self, 0x158) = 0x945778;
+
+    lift_field<float>(self, 0x180) = mem_00A3A110;
+    lift_field<uint32_t>(self, 0x184) = 0;
+    lift_field<uint8_t>(self, 0x188) = 0;
+
+    ext_004C5FB0(self);
+
+    void* mat = ext_00593D00(sub_04, mem_00B40640);
+    ext_004C5010(mat, mem_00A3A10C);
+    ext_004C65C0(self);
+
+    return self;
+}
+} // namespace lift_004C6780
