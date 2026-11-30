@@ -822,3 +822,76 @@ extern int fn_007E3FF0(
     return 1;
 }
 } // namespace lift_007E3FF0
+
+// [0x007EF6F0]
+namespace lift_007EF6F0 {
+// @name sub_007EF6F0
+// @summary Tests segment intersection against a half-space plane defined by a 3x4 transform and outputs hit point, normal, and signed distance
+
+extern uint32_t ext_007C7000(uint32_t arg0);
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+static constexpr float kEpsilon_0094CE80 = 1e-6f; // 0x358637BD
+
+extern int32_t sub_007EF6F0(uint32_t arg0, const float* p0, const float* p1, void* out) {
+    ext_007C7000(arg0);
+    void* xform = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
+
+    float localP0[3];
+    float localP1[3];
+    ext_007E47E0(xform, p0, localP0);
+    ext_007E47E0(xform, p1, localP1);
+
+    float z0 = localP0[2];
+    float z1 = localP1[2];
+
+    if (z0 > 0.0f && z1 > 0.0f) {
+        return 0;
+    }
+
+    if (z0 < 0.0f) {
+        float* outF = reinterpret_cast<float*>(out);
+        outF[1] = p0[0];
+        outF[2] = p0[1];
+        outF[3] = p0[2];
+        outF[4] = lift_field<float>(xform, 0x20);
+        outF[5] = lift_field<float>(xform, 0x24);
+        outF[6] = lift_field<float>(xform, 0x28);
+        outF[7] = 0.0f;
+        return 1;
+    }
+
+    float dx = localP1[0] - localP0[0];
+    float dy = localP1[1] - localP0[1];
+    float dz = localP1[2] - localP0[2];
+
+    if (std::fabs(dz) < kEpsilon_0094CE80 && z0 > 0.0f) {
+        return 0;
+    }
+
+    float t = -z0 / dz;
+    float hitLocal[3] = {
+        localP0[0] + t * dx,
+        localP0[1] + t * dy,
+        localP0[2] + t * dz,
+    };
+
+    float* outF = reinterpret_cast<float*>(out);
+    ext_007CA7C0(xform, hitLocal, &outF[1]);
+
+    outF[4] = lift_field<float>(xform, 0x20);
+    outF[5] = lift_field<float>(xform, 0x24);
+    outF[6] = lift_field<float>(xform, 0x28);
+
+    float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+    float signedDist = dist * t;
+    if (z0 > 0.0f) {
+        signedDist = -signedDist;
+    }
+    outF[7] = signedDist;
+
+    return 1;
+}
+} // namespace lift_007EF6F0
