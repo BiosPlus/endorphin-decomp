@@ -3276,3 +3276,50 @@ void fn_007BC210(void* self, int16_t* out, int count) {
     }
 }
 } // namespace lift_007BC210
+
+// [0x007BBF10]
+namespace lift_007BBF10 {
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name Reader::readRgb24Samples
+// @class Reader
+// @summary Reads count*3 bytes of big-endian 24-bit samples from the input buffer into an output array, reporting a shortfall via hook or calling the callback on success.
+// @field Reader +0x00 uint32_t field_0x00
+// @field Reader +0x164 uint32_t field_0x164
+// @field Reader +0x1cc void* ctx
+// @field Reader +0x1e0 uint8_t* src
+// @field Reader +0x1e4 int32_t remaining
+extern int fn_007BBF10(uint8_t* self, uint32_t* out, int total)
+{
+    uint8_t* base = self;
+    uint32_t* ctx = *(uint32_t**)(base + 0x1cc);
+    int count = total / (int)ctx[2];
+    uint32_t* dst = (ctx[0] == 2) ? out : (uint32_t*)ctx[3];
+    uint8_t* src = *(uint8_t**)(base + 0x1e0);
+    int remaining = *(int*)(base + 0x1e4);
+    int i = 0;
+
+    if (count > 0 && remaining > 0) {
+        do {
+            uint32_t v = ((uint32_t)src[0] << 16) | ((uint32_t)src[1] << 8) | (uint32_t)src[2];
+            src += 3;
+            remaining -= 3;
+            *dst = v;
+            i++;
+            dst++;
+        } while (i < count && remaining > 0);
+    }
+
+    *(int*)(base + 0x1e4) = remaining;
+    *(uint8_t**)(base + 0x1e0) = src;
+
+    if (i != count) {
+        ext_0079B140(*(uint32_t*)base, 0x00AB2028, *(uint32_t*)(base + 0x164), (uint32_t)(count - i));
+        return 0;
+    }
+
+    typedef void (*cb_t)(void*, uint32_t*, int);
+    ((cb_t)ctx[5])(ctx, out, count);
+    return 1;
+}
+} // namespace lift_007BBF10
