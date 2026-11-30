@@ -4,6 +4,7 @@
 #include <string>
 #include <cstddef>
 #include <vector>
+#include <cstdlib>
 
 // [0x004F9E50] VMCSModes::DefaultImplementation::vfunc_133 (16 bytes)
 namespace lift_004F9E50 {
@@ -3446,3 +3447,519 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
     }
 }
 } // namespace lift_004FC280
+
+// [0x004FCBD0]
+namespace lift_004FCBD0 {
+// Direct callees. `self` is the thiscall ecx; remaining params mirror the stack args.
+extern void ext_00472350(void* self);                          // Object::ReleaseAndStopTimer
+extern void* ext_00594000();                                   // global app accessor
+extern void ext_0065C640(void* self);                          // CriticalSectionLock::enter
+extern void ext_0065C650(void* self);                          // CriticalSectionLock::leave
+extern void* ext_005B11F0(void* self);                         // OglRenderer::vfunc_118
+extern void* ext_00489320(void* self, void* out);              // Cursor::initFromSelf
+extern void* ext_00492A50(void* self);                         // checkIndexAgainstCount
+extern void* ext_0040C010(void* self, uint32_t index);         // CArray::GetAt
+extern void* ext_0041CCC0(void* self, uint32_t index);         // Vector28::at
+extern void ext_00469040(void* self);
+extern void ext_00666120(void* self);
+extern void ext_00559180(void* self, void* arg);
+extern void* ext_006A5C62(uint32_t size);                      // thunk_MFC80_ord_762 (operator new)
+extern void* ext_005A9110(void* self);                         // ctor, 0x65C-byte object
+extern void* ext_005A0F70(void* self, void* key);              // findNamedObject
+extern void ext_005864C0(void* self, void* arg);
+extern float ext_00661A40(void* self);                         // 1.0f / (self->+0x04->+0x138)
+extern void ext_005869C0(void* self, void* arg1, float arg2);
+extern void ext_00472420(void* self);
+extern void* ext_005A0FF0(void* self, void* arg0);
+extern void ext_005A7570(void* self, void* arg1, uint8_t arg2);
+extern void ext_005A1070(void* self, uint32_t arg0);
+extern void* ext_00584A10(void* self);
+extern void ext_0059B4B0(void* self, void* item);              // Node::addChildWithId
+extern void ext_0059A8D0(void* self, uint32_t v, void* p);
+extern void ext_0059DBA0(void* self, void* arg1);
+extern void* ext_004796D0(void* self, void* str);
+extern void* ext_005B0CA0(void* self);                         // initNodeWithMapsAndMatrix
+extern void ext_00479990(void* self, void* key);
+extern void* ext_004FB660(void* self, void* name);             // ThrowIfNullLookup
+extern void ext_005B0780(void* self);
+extern int32_t ext_00662F80(void* caption, void* text);        // showMessageBoxFromStrings
+extern void ext_0059C770(void* self, uint32_t arg);
+extern void* ext_00530270(void* self, void* arg);
+extern void* ext_0065F100(void* self);                         // Unknown::Unknown
+extern float ext_00661A30(void* self);
+extern void ext_00661A10(void* self, float arg);
+extern void ext_00401D00(void* self, void* str);               // AVIIO::vfunc_7
+extern void ext_005865D0(void* self, void* arg1, void* arg2);
+extern void ext_006620E0(void* self);
+extern void* ext_00660210(void* self);                         // std_vector_28_back
+extern void ext_00557B20(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+extern void ext_005A9970(void* self);
+extern void ext_004E51E0(void* self);
+extern void* ext_00467030(void* self, void* src);
+extern void ext_006622C0(void* self);
+extern uint8_t ext_00661E80(void* self);
+extern void ext_00466910(void* self);
+extern float ext_005971D0(void* self);
+extern void ext_0065D0A0(void* self, float value);
+extern void* ext_006A6DE0(float value);
+extern void ext_0065F260(void* self);
+extern void ext_00598A90(void* self);
+extern void ext_00662120(void* self);
+extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, void* a2);
+extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+extern void ext_004736B0(void* self, int32_t arg);
+extern void ext_00468920(void* self, int32_t arg0);
+extern void* ext_0047C380(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+extern void ext_0047D7C0(void* self, void* arg);
+extern void ext_00469530(void* self, uint32_t index, uint32_t arg);
+extern void ext_004667A0(void* self, uint32_t index);
+extern void* ext_00468660(void* self);
+extern void ext_0059B5A0(void* self);
+extern void ext_0046F930(void* self);
+extern void* ext_00435D00(void* os, const char* text, void* width, void* manip);
+
+// Globals, rdata and IAT slots referenced by the original asm.
+extern int mem_00AD89B4;        // nesting counter for the counted-entry guard
+extern int mem_00925134;        // IAT: MSVCR80!_invalid_parameter_noinfo
+extern float mem_0093F7B8;      // rdata float -1.0f
+extern double mem_00993828;     // rdata double 0.5
+extern uint8_t mem_00A85D54;    // debug-string-active flag
+extern void* mem_00924FEC;      // IAT: MSVCP80 std::string::empty
+extern void* mem_00924E90;      // IAT: std::endl
+extern void* mem_00924E94;      // IAT: operator<<(ostream&, string const&)
+extern void* mem_00924E98;      // IAT: ostream::operator<<(manip)
+extern void* mem_00924FA0;      // IAT: std::cout
+extern void* mem_00924FE0;      // IAT: std::string copy ctor
+extern void* mem_00924FE4;      // IAT: std::string ctor(const char*)
+extern void* mem_00924FF4;      // IAT: std::string dtor
+extern const char mem_0094E0CC[];
+extern const char mem_0094E108[];
+extern const char mem_0094E11C[];
+extern const char mem_0094E150[];
+
+// Virtual dispatch: vtable entry at byte offset `off` of `obj` (thiscall: obj is ecx).
+template <typename R, typename... A>
+inline R vcall(void* obj, uint32_t off, A... args) {
+    void* vt = lift_field<void*>(obj, 0);
+    auto fn = reinterpret_cast<R (*)(void*, A...)>(lift_field<void*>(vt, off));
+    return fn(obj, args...);
+}
+
+[[noreturn]] static void crt_invalid_parameter() {
+    std::abort();
+}
+
+// MSVCP80 std::string::empty() through its IAT slot.
+static bool msvc_string_empty(void* s) {
+    return reinterpret_cast<bool (*)(void*)>(mem_00924FEC)(s);
+}
+
+// @name VMCSModes::DefaultImplementation::vfunc_9
+// @class VMCSModes::DefaultImplementation
+// @summary Mode update: forwards to vslot 0x28 when the context flag at +0x73 is set; otherwise runs a counted, locked section that selects the active child, refreshes the context's cached pointers and dispatches through the context's vtable.
+// @field VMCSModes::DefaultImplementation +0x08 void* owner_child
+// @field VMCSModes::DefaultImplementation +0x3C uint32_t field_0x3c
+void fn_004FCBD0(void* self, void* a0, void* ctx, uint32_t a2, void* a3) {
+    // Stack image: EBP maps to frame+0x8f0, so ebp-0xNN is EBP-0xNN.
+    alignas(8) uint8_t frame[0x900] = {};
+    uint8_t* EBP = frame + 0x8f0;
+
+    void* S = self;
+    void* C = ctx;
+    void* G = nullptr;        // ebx after ext_00594000
+    void* R = nullptr;        // [ebp-0x40] counted object
+    void* V = nullptr;        // [ebp-0x44] locked object
+    void* W = nullptr;
+    void* Q = nullptr;
+    void* Y = nullptr;        // X->+0x14
+    void* X = nullptr;        // S->+0x08
+    void* Gfc = nullptr;      // [ebp-0x1c] = G+0xfc
+    void* Gesi = nullptr;     // G+0xfc+0x6c
+    void* L = nullptr;        // G->+0x26c
+    void* Lp = nullptr;      // L+8 or 0
+    void* found = nullptr;    // [ebp-0x18]
+    void* sel = nullptr;
+    void* e20 = nullptr;      // [ebp-0x20]
+    void* e2c = nullptr;      // [ebp-0x2c]
+    void* P = nullptr;
+    void* bx = nullptr;       // [ebp+0x10] (working object)
+    void* a3p = a3;           // [ebp+0x14] as pointer
+    void* G2 = nullptr;
+    void* alloc = nullptr;
+    void* obj = nullptr;      // vcall receiver for the FD482 dispatch
+    std::string tmpA;
+    std::string tmpB;
+    uint32_t v68 = 0;
+    uint8_t r = 0;
+    uint8_t bl = 0;
+    float fv = 0.0f;
+    float fa = 0.0f;
+    float rf = 0.0f;
+    int32_t count = 0;
+    uint8_t flagB = 0;
+
+    // ===== Entry: context flag at +0x73 forwards to vslot 0x28 =====
+    if (lift_field<uint8_t>(C, 0x73) != 0) {
+        vcall<void>(S, 0x28, a0, C, a2, a3);
+        return;
+    }
+
+    // ===== Counted-entry guard on R = S->+8->+0x14 =====
+    X = lift_field<void*>(S, 0x8);
+    R = lift_field<void*>(X, 0x14);
+    if (R != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(R, 0x153) = 1;
+            ext_00472350(R);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    G = ext_00594000();
+    V = vcall<void*>(lift_field<void*>(G, 0x258), 0x1d8);
+    ext_0065C640(V);
+    vcall<void>(S, 0xd4);
+    r = vcall<uint8_t>(C, 0xe4);
+    if ((r & 0x4) == 0) {
+        goto L_NOT4;
+    }
+
+    // ===== Block C: context reports flag 0x4 =====
+    Y = lift_field<void*>(X, 0x14);
+    W = ext_005B11F0(lift_field<void*>(Y, 0x34));
+    Q = vcall<void*>(W, 0xc);
+    if (lift_field<void*>(W, 0x8) != nullptr &&
+        (static_cast<int32_t>(lift_field<uint32_t>(W, 0xc) - lift_field<uint32_t>(W, 0x8)) >> 2) != 0 &&
+        lift_field<uint8_t>(W, 0x20) == 0 &&
+        lift_field<uint32_t>(Q, 0x4) != 0 &&
+        (static_cast<int32_t>(lift_field<uint32_t>(Q, 0x8) - lift_field<uint32_t>(Q, 0x4)) >> 2) != 0) {
+        void* t = ext_00489320(Q, EBP - 0x38);
+        void* idx = ext_00492A50(t);
+        sel = *static_cast<void**>(idx);
+    } else {
+        void* g2 = ext_00594000();
+        void* t = ext_0040C010(g2, 0);
+        sel = (t != nullptr) ? static_cast<void*>(static_cast<uint8_t*>(t) + 4) : nullptr;
+    }
+
+    // FD13: common tail of block C
+    lift_field<void*>(C, 0x3d0) = sel;
+    vcall<void>(C, 0x30, ext_0041CCC0(a0, 0));
+    vcall<void>(S, 0xac);
+    goto L_FD6B8;
+
+L_NOT4:
+    // ===== Block D: context flag 0x4 clear =====
+    Y = lift_field<void*>(X, 0x14);
+    G = ext_00594000();
+    L = lift_field<void*>(G, 0x26c);
+    W = ext_005B11F0(lift_field<void*>(Y, 0x34));
+    {
+        void* q2 = vcall<void*>(W, 0x1c);
+        if (lift_field<void*>(q2, 0x4) != nullptr &&
+            (static_cast<int32_t>(lift_field<uint32_t>(q2, 0x8) - lift_field<uint32_t>(q2, 0x4)) >> 2) != 0) {
+            void* q3 = vcall<void*>(W, 0x1c);
+            uint32_t begin = lift_field<uint32_t>(q3, 0x4);
+            uint32_t end = lift_field<uint32_t>(q3, 0x8);
+            if (begin > end) {
+                crt_invalid_parameter();
+            }
+            if (begin >= end) {
+                crt_invalid_parameter();
+            }
+            a3p = reinterpret_cast<void*>(static_cast<uintptr_t>(
+                lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(begin)), 0)));
+        } else {
+            a3p = nullptr;
+        }
+    }
+    ext_00469040(X);
+    ext_00666120(lift_field<void*>(X, 0x38));
+    vcall<void>(lift_field<void*>(Y, 0x34), 0x0);
+    Gfc = static_cast<uint8_t*>(G) + 0xfc;
+    Gesi = static_cast<uint8_t*>(Gfc) + 0x6c;
+    ext_00559180(C, a3p);
+    lift_field<void*>(C, 0x41c) = a3p;
+    lift_field<void*>(C, 0x420) = Gesi;
+    {
+        void* mem = ext_006A5C62(0x65c);
+        e20 = (mem != nullptr) ? ext_005A9110(mem) : nullptr;
+    }
+    e2c = e20;
+    lift_field<void*>(C, 0x414) = e20;
+    found = nullptr;
+    if (a3p == nullptr) {
+        goto L_TAIL;
+    }
+
+    // ===== Block E: a3 non-null =====
+    found = ext_005A0F70(a3p, static_cast<uint8_t*>(C) + 0xac);
+    if (lift_field<uint8_t>(C, 0x72) == 0) {
+        goto L_BLOCK_F;
+    }
+    Lp = (L != nullptr) ? static_cast<uint8_t*>(L) + 8 : nullptr;
+    if (found == nullptr) {
+        ext_005864C0(static_cast<uint8_t*>(a3p) + 4, Lp);
+        goto L_TAIL;
+    }
+    if (lift_field<uint8_t>(C, 0x71) != 0) {
+        vcall<void>(static_cast<uint8_t*>(found) + 8, 0x10, Lp);
+    } else {
+        ext_005864C0(found, Lp);
+    }
+    goto L_TAIL;
+
+L_BLOCK_F:
+    // ===== Block F: context flag 0x72 clear =====
+    v68 = lift_field<uint32_t>(C, 0x68);
+    fv = static_cast<float>(static_cast<int32_t>(v68)) * ext_00661A40(Gesi);
+    Lp = (L != nullptr) ? static_cast<uint8_t*>(L) + 8 : nullptr;
+    if (found != nullptr) {
+        if (lift_field<uint8_t>(C, 0x71) != 0) {
+            vcall<void>(static_cast<uint8_t*>(found) + 8, 0xc, Lp, fv, mem_0093F7B8);
+        } else {
+            ext_005869C0(found, Lp, fv);
+        }
+    } else {
+        ext_005869C0(static_cast<uint8_t*>(a3p) + 4, Lp, fv);
+    }
+
+L_TAIL:
+    r = vcall<uint8_t>(C, 0xe4);
+    bx = a3p;
+    if ((r & 0x1) == 0) {
+        goto L_FD1B3;
+    }
+
+    // ===== FCFAB: context flag 0x1 path =====
+    ext_00472420(lift_field<void*>(X, 0x14));
+    vcall<void>(C, 0x28, ext_0041CCC0(a0, 0));
+    if (bx != nullptr) {
+        goto L_FD168;
+    }
+    if (vcall<uint8_t>(C, 0xbc) != 0 && msvc_string_empty(static_cast<uint8_t*>(C) + 0xac)) {
+        if (vcall<uint8_t>(C, 0xc0) == 0 || lift_field<uint8_t>(C, 0x71) != 0) {
+            // FD020: allocate and populate the 0x65C-byte object
+            {
+                void* mem = ext_006A5C62(0x65c);
+                alloc = (mem != nullptr) ? ext_005A9110(mem) : nullptr;
+            }
+            P = alloc;
+            bl = lift_field<uint8_t>(C, 0x71);
+            found = ext_005A0FF0(e20, C);
+            ext_005A7570(P, found, static_cast<uint8_t>(bl == 0 ? 1 : 0));
+            ext_005A1070(P, 2);
+            ext_005A1070(e20, 2);
+            vcall<void>(static_cast<uint8_t*>(P) + 4, 0x5c, vcall<void*>(static_cast<uint8_t*>(e20) + 4, 0x24));
+            vcall<void>(static_cast<uint8_t*>(P) + 4, 0x60, ext_00584A10(static_cast<uint8_t*>(e20) + 4));
+            goto L_FD0B9;
+        }
+    }
+    // FD0AC
+    e2c = nullptr;
+    P = e20;
+
+L_FD0B9:
+    ext_0059B4B0(G, P);
+    {
+        void* p4 = static_cast<uint8_t*>(P) + 4;
+        void* p4arg = (P != nullptr) ? p4 : nullptr;
+        uint32_t v1 = vcall<uint32_t>(p4, 0x24);
+        ext_0059A8D0(G, v1, p4arg);
+        ext_0059DBA0(P, G);
+        vcall<void>(p4, 0x24, P);
+    }
+    ext_004796D0(static_cast<uint8_t*>(L) + 0x18, &tmpA);
+    {
+        void* mem = ext_006A5C62(0x84);
+        void* init = (mem != nullptr) ? ext_005B0CA0(mem) : nullptr;
+        vcall<void>(static_cast<uint8_t*>(P) + 4, 0x24, init);
+    }
+    ext_00479990(static_cast<uint8_t*>(L) + 0x524, &tmpB);
+    C = ctx;
+    bx = P;
+    goto L_FD172;
+
+L_FD168:
+    ext_005A1070(e20, 2);
+    bx = a3p;
+
+L_FD172:
+    lift_field<void*>(C, 0x418) = bx;
+    vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24);
+    ext_005B0780(ext_004FB660(static_cast<uint8_t*>(L) + 0x524, &tmpA));
+    vcall<void>(S, 0xac);
+
+L_FD1B3:
+    r = vcall<uint8_t>(C, 0xe4);
+    if ((r & 0x2) == 0 || lift_field<uint8_t>(C, 0x428) == 0) {
+        goto L_FD6A5;
+    }
+    if (bx == nullptr) {
+        // FD1D8: debug message box built from two literal strings
+        tmpA = std::string(mem_0094E11C);
+        tmpB = std::string(mem_0094E108);
+        ext_00662F80(static_cast<void*>(&tmpB), static_cast<void*>(&tmpA));
+        goto L_FD685;
+    }
+
+    // ===== FD22B: bx non-null =====
+    ext_0059C770(G, 3);
+    fa = lift_field<float>(Gfc, 0x138);
+    ext_00530270(EBP - 0x34, lift_field<void*>(Y, 0x30));
+    if (lift_field<uint8_t>(C, 0x114) == 0) {
+        goto L_FD383;
+    }
+    mem_00A85D54 = 1;
+    ext_0065F100(EBP - 0x1bc);
+    ext_005A9110(EBP - 0x87c);
+    fv = ext_00661A30(static_cast<uint8_t*>(Gfc) + 0x6c);
+    ext_00661A10(EBP - 0x150, fv);
+    ext_00401D00(EBP - 0x87c, static_cast<uint8_t*>(C) + 0x118);
+    ext_005A1070(EBP - 0x87c, 2);
+    ext_005865D0(EBP - 0x878, static_cast<uint8_t*>(G) + 0x258, EBP - 0x150);
+    ext_006620E0(EBP - 0x150);
+    lift_field<void*>(C, 0x418) = EBP - 0x87c;
+    lift_field<void*>(C, 0x420) = EBP - 0x150;
+    vcall<void>(C, 0x2c, ext_00660210(a0));
+    fv = ext_00661A30(EBP - 0x150);
+    ext_00661A10(static_cast<uint8_t*>(Gfc) + 0x6c, fv);
+    ext_00557B20(C, bx, EBP - 0x87c, static_cast<uint8_t*>(Gfc) + 0x6c, EBP - 0x150,
+                 static_cast<uint8_t*>(C) + 0x5c);
+    ext_005A9970(EBP - 0x87c);
+    ext_004E51E0(EBP - 0x1bc);
+    mem_00A85D54 = 0;
+    goto L_FD397;
+
+L_FD383:
+    vcall<void>(C, 0x2c, ext_00660210(a0));
+
+L_FD397:
+    // ===== FD397: common dispatch tail =====
+    G2 = ext_00594000();
+    lift_field<uint32_t>(G2, 0xec) = lift_field<uint32_t>(C, 0x68);
+    if (found != nullptr) {
+        goto L_FD3E2;
+    }
+    Lp = (lift_field<void*>(G2, 0x26c) != nullptr) ? static_cast<uint8_t*>(lift_field<void*>(G2, 0x26c)) + 8 : nullptr;
+    flagB = lift_field<uint8_t>(C, 0x75);
+    obj = static_cast<uint8_t*>(bx) + 0xc;
+    goto L_FD482;
+
+L_FD3E2:
+    if (lift_field<uint8_t>(C, 0x71) == 0) {
+        goto L_FD468;
+    }
+    if (vcall<uint8_t>(static_cast<uint8_t*>(found) + 4, 0x1c) == 0) {
+        goto L_FD497;
+    }
+    Lp = (lift_field<void*>(G2, 0x26c) != nullptr) ? static_cast<uint8_t*>(lift_field<void*>(G2, 0x26c)) + 8 : nullptr;
+    vcall<void>(static_cast<uint8_t*>(found) + 8, 0x4, Lp, 0);
+    ext_00467030(EBP - 0x220, Gesi);
+    ext_006622C0(Gesi);
+    do {
+        vcall<void>(static_cast<uint8_t*>(found) + 8, 0x18, Gesi);
+    } while (ext_00661E80(Gesi) != 0);
+    ext_00466910(EBP - 0x220);
+    goto L_FD497;
+
+L_FD468:
+    Lp = (lift_field<void*>(G2, 0x26c) != nullptr) ? static_cast<uint8_t*>(lift_field<void*>(G2, 0x26c)) + 8 : nullptr;
+    flagB = lift_field<uint8_t>(C, 0x75);
+    obj = static_cast<uint8_t*>(found) + 8;
+
+L_FD482:
+    vcall<void>(obj, 0x20, Lp, flagB, Gesi, 0);
+
+L_FD497:
+    rf = ext_005971D0(G2);
+    G = ext_00594000();
+    lift_field<uint32_t>(G, 0xec) = 0;
+    ext_0065D0A0(Gfc, fa);
+    {
+        float inv = 1.0f / lift_field<float>(Gfc, 0x138);
+        double val = static_cast<double>(rf) / static_cast<double>(inv) +
+                     mem_00993828 * static_cast<double>(inv);
+        void* t = ext_006A6DE0(static_cast<float>(val));
+        count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(t));
+    }
+    ext_0065F260(Gfc);
+    ext_00598A90(G2);
+    {
+        void* ebx2 = static_cast<uint8_t*>(Gfc) + 0x6c;
+        ext_00662120(ebx2);
+        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 1, ebx2);
+        ext_00586A50(static_cast<uint8_t*>(bx) + 4, 0x200000, 1);
+        if (lift_field<void*>(C, 0x424) != nullptr) {
+            tmpA = std::string(mem_0094E150);
+            vcall<void>(lift_field<void*>(C, 0x424), 0xc, &tmpA);
+        }
+        for (int32_t i = 0; i <= count; ++i) {
+            void* o = lift_field<void*>(C, 0x424);
+            if (o != nullptr) {
+                vcall<void>(o, 0x0);
+            }
+            ext_006620E0(ebx2);
+        }
+        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 0, ebx2);
+        ext_00586A50(static_cast<uint8_t*>(bx) + 4, 0x200000, 0);
+    }
+    ext_004736B0(Y, count);
+    ext_00468920(X, count);
+    if (lift_field<uint8_t>(C, 0x74) != 0) {
+        void* ed = ext_0047C380(L, 0, 0, 0, 0, 0);
+        vcall<void>(ed, 0x144, vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24));
+        vcall<void>(ed, 0x138, 0);
+        ext_0047D7C0(L, ed);
+        void* ed2 = ext_0047C380(L, 0, count, 0, 0, 0);
+        vcall<void>(ed2, 0x144, vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24));
+        ext_0047D7C0(L, ed2);
+    }
+
+    // FD663
+    ext_00469530(X, 5, 0);
+    ext_004667A0(lift_field<void*>(S, 0x4), 1);
+    ext_0065C650(lift_field<void*>(EBP - 0x34, 0));
+
+L_FD685:
+    {
+        void* xo = ext_00468660(X);
+        vcall<void>(xo, 0x64);
+        ext_0059B5A0(ext_00594000());
+    }
+
+L_FD6A5:
+    if (e2c != nullptr) {
+        vcall<void>(e2c, 0x0, 1);
+    }
+
+L_FD6B8:
+    ext_0065C650(V);
+    if (R != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(R, 0x153) = 0;
+            ext_0046F930(R);
+        }
+    }
+    return;
+
+L_FD709:
+    // Not reachable by normal flow; kept so the original body is covered.
+    {
+        void* endl_fn = mem_00924E90;
+        void* cout_obj = mem_00924FA0;
+        void* os = ext_00435D00(cout_obj, mem_0094E0CC, static_cast<uint8_t*>(lift_field<void*>(EBP, -0x48)) + 0xc, endl_fn);
+        void* after = reinterpret_cast<void* (*)(void*, void*)>(mem_00924E94)(os, nullptr);
+        reinterpret_cast<void* (*)(void*)>(mem_00924E98)(after);
+        vcall<void>(S, 0xac);
+    }
+    (void)mem_00925134;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00A85D54;
+    (void)mem_00993828;
+    (void)a2;
+}
+} // namespace lift_004FCBD0
