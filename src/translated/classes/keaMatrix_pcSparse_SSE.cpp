@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/keaMatrix_pcSparse_SSE.cpp
 #include "lift_compat.h"
+#include <xmmintrin.h>
 
 // [0x00800EC0]
 namespace lift_00800EC0 {
@@ -72,3 +73,66 @@ void fn_00800EC0(void* self, int32_t dim, void* cursor, uint32_t arg3) {
     lift_field<uint32_t>(self, 0x30) = ext_007D9680(cursor, align16(blk) * 4, mem_0099EE78, arg3);
 }
 } // namespace lift_00800EC0
+
+// [0x00801380]
+namespace lift_00801380 {
+// @name keaMatrix_pcSparse_SSE::vfunc_5
+// @class keaMatrix_pcSparse_SSE
+// @summary Symmetric sparse 4x4-block matrix-vector multiply (y = A * x) using SSE
+// @field keaMatrix_pcSparse_SSE +0x04 int32_t field_0x04
+// @field keaMatrix_pcSparse_SSE +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_SSE +0x1c float** field_0x1c
+void __thiscall keaMatrix_pcSparse_SSE_vfunc_5(void* self, float* out, const float* in) {
+    int32_t numBlocks = lift_field<int32_t>(self, 0x14);
+    float** blocks = lift_field<float**>(self, 0x1c);
+
+    for (int32_t i = 0; i < numBlocks; ++i) {
+        __m128 acc = _mm_setzero_ps();
+        __m128 sum0 = _mm_setzero_ps();
+        __m128 sum1 = _mm_setzero_ps();
+        __m128 sum2 = _mm_setzero_ps();
+        __m128 sum3 = _mm_setzero_ps();
+
+        for (int32_t j = 0; j < i; ++j) {
+            const float* blk = blocks[i * numBlocks + j];
+            if (blk != nullptr) {
+                __m128 x = _mm_load_ps(&in[j * 4]);
+                __m128 c0 = _mm_load_ps(blk);
+                __m128 c1 = _mm_load_ps(blk + 4);
+                __m128 c2 = _mm_load_ps(blk + 8);
+                __m128 c3 = _mm_load_ps(blk + 12);
+
+                acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(x, x, 0x00), c0));
+                acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(x, x, 0x55), c1));
+                acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(x, x, 0xaa), c2));
+                acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(x, x, 0xff), c3));
+            }
+        }
+
+        for (int32_t j = i; j < numBlocks; ++j) {
+            const float* blk = blocks[j * numBlocks + i];
+            if (blk != nullptr) {
+                __m128 x = _mm_load_ps(&in[j * 4]);
+                sum0 = _mm_add_ps(sum0, _mm_mul_ps(_mm_load_ps(blk), x));
+                sum1 = _mm_add_ps(sum1, _mm_mul_ps(_mm_load_ps(blk + 4), x));
+                sum2 = _mm_add_ps(sum2, _mm_mul_ps(_mm_load_ps(blk + 8), x));
+                sum3 = _mm_add_ps(sum3, _mm_mul_ps(_mm_load_ps(blk + 12), x));
+            }
+        }
+
+        __m128 t0 = _mm_add_ps(_mm_movelh_ps(sum0, sum1), _mm_movehl_ps(sum1, sum0));
+        __m128 t1 = _mm_add_ps(_mm_movelh_ps(sum2, sum3), _mm_movehl_ps(sum3, sum2));
+        __m128 h_odd = _mm_shuffle_ps(t0, t1, 0xdd);
+        __m128 h_even = _mm_shuffle_ps(t0, t1, 0x88);
+        __m128 res = _mm_add_ps(_mm_add_ps(h_odd, h_even), acc);
+        _mm_store_ps(&out[i * 4], res);
+    }
+
+    int32_t n = lift_field<int32_t>(self, 0x04);
+    int32_t rem = n % 12;
+    int32_t padded = (rem != 0) ? (n - rem + 12) : n;
+    for (int32_t i = n; i != padded; ++i) {
+        out[i] = 0.0f;
+    }
+}
+} // namespace lift_00801380
