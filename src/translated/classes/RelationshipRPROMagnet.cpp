@@ -195,3 +195,33 @@ void __thiscall fn_0064C010(void* self, void* out) {
     ext_007C9370(forwarded, static_cast<uint8_t*>(out) + 0x30);
 }
 } // namespace lift_0064C010
+
+// [0x00648FD0]
+namespace lift_00648FD0 {
+// @name RelationshipRPROMagnet::vfunc_52
+// @class RelationshipRPROMagnet
+// @summary Resets magnet state, clears flag at +0x98, updates transform from arg1, and invokes vfunc_0
+// @field RelationshipRPROMagnet +0x98 uint8_t field_0x98
+
+
+extern void __thiscall ext_00645A00(void* self);
+extern void __thiscall ext_006457F0(void* self, const void* src);
+
+void* __thiscall fn_00648FD0(void* self, void* arg1, void* arg2) {
+    uint8_t* pThis = static_cast<uint8_t*>(self);
+    ext_00645A00(self);
+
+    *reinterpret_cast<uint8_t*>(pThis + 0x98) = 0;
+
+    uint8_t* subObj = static_cast<uint8_t*>(arg1) + 0x04;
+    void** subVtable = *reinterpret_cast<void***>(subObj);
+    using SubVfunc5 = const void* (__thiscall*)(void*, void*);
+    const void* transform = reinterpret_cast<SubVfunc5>(subVtable[5])(subObj, arg2);
+
+    ext_006457F0(self, transform);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    using Vfunc0 = void* (__thiscall*)(void*);
+    return reinterpret_cast<Vfunc0>(vtable[0])(self);
+}
+} // namespace lift_00648FD0
