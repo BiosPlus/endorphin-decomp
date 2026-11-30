@@ -7671,3 +7671,117 @@ void fn_004822E0(void* self)
     ext_004821F0(base + 0x08);
 }
 } // namespace lift_004822E0
+
+// [0x00489AE0]
+namespace lift_00489AE0 {
+extern void ext_00489950(void*, void*, void*);
+extern uint32_t mem_00924EF4;
+extern uint32_t mem_00924FBC;
+
+// @name std::_Unguarded_partition<std::string*>
+// @summary 3-way partitions a range of std::string elements (28-byte) around a median pivot
+void* __cdecl sub_00489AE0(void* out_pair, void* first, void* last) {
+    using cmp_fn = uint8_t(__cdecl*)(const void*, const void*);
+    using swap_fn = void(__thiscall*)(void*, void*);
+    auto cmp = reinterpret_cast<cmp_fn>(mem_00924EF4);
+    auto str_swap = reinterpret_cast<swap_fn>(mem_00924FBC);
+
+    uint8_t* first_b = static_cast<uint8_t*>(first);
+    uint8_t* last_b = static_cast<uint8_t*>(last);
+
+    int32_t count = static_cast<int32_t>(last_b - first_b) / 0x1c;
+    uint8_t* pmid = first_b + (count / 2) * 0x1c;
+    ext_00489950(first_b, pmid, last_b - 0x1c);
+
+    uint8_t* pfirst = pmid;
+    uint8_t* plast = pmid + 0x1c;
+
+    while (first_b < pfirst) {
+        uint8_t* prev = pfirst - 0x1c;
+        if (cmp(prev, pfirst) || cmp(pfirst, prev)) {
+            break;
+        }
+        pfirst = prev;
+    }
+
+    while (plast < last_b) {
+        if (cmp(plast, pfirst) || cmp(pfirst, plast)) {
+            break;
+        }
+        plast += 0x1c;
+    }
+
+    uint8_t* glast = pfirst;
+    uint8_t* gfirst = plast;
+
+    for (;;) {
+        for (; gfirst < last_b; gfirst += 0x1c) {
+            if (cmp(pfirst, gfirst)) {
+                continue;
+            }
+            if (cmp(gfirst, pfirst)) {
+                break;
+            }
+            str_swap(plast, gfirst);
+            plast += 0x1c;
+        }
+
+        uint8_t* glast_saved = glast;
+        if (glast > first_b) {
+            for (;;) {
+                uint8_t* prev_g = glast - 0x1c;
+                if (cmp(prev_g, pfirst)) {
+                    glast = prev_g;
+                    glast_saved -= 0x1c;
+                    if (first_b >= glast_saved) {
+                        break;
+                    }
+                    continue;
+                }
+                if (cmp(pfirst, prev_g)) {
+                    glast = glast_saved;
+                    break;
+                }
+                pfirst -= 0x1c;
+                str_swap(pfirst, prev_g);
+                glast = prev_g;
+                glast_saved -= 0x1c;
+                if (first_b >= glast_saved) {
+                    break;
+                }
+            }
+        }
+
+        if (glast == first_b) {
+            if (gfirst == last_b) {
+                break;
+            }
+            if (plast != gfirst) {
+                str_swap(pfirst, plast);
+            }
+            str_swap(pfirst, gfirst);
+            plast += 0x1c;
+            pfirst += 0x1c;
+            gfirst += 0x1c;
+        } else {
+            glast -= 0x1c;
+            if (gfirst == last_b) {
+                pfirst -= 0x1c;
+                if (glast != pfirst) {
+                    str_swap(glast, pfirst);
+                }
+                plast -= 0x1c;
+                str_swap(pfirst, plast);
+            } else {
+                str_swap(gfirst, glast);
+                gfirst += 0x1c;
+            }
+        }
+    }
+
+    uint32_t* out = static_cast<uint32_t*>(out_pair);
+    out[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pfirst));
+    out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(plast));
+    return out_pair;
+}
+} // namespace lift_00489AE0
