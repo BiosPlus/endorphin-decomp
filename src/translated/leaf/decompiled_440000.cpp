@@ -7284,3 +7284,65 @@ void __thiscall sub_0044A630(void* self) {
     }
 }
 } // namespace lift_0044A630
+
+// [0x0044AAA0]
+namespace lift_0044AAA0 {
+extern void ext_0044A2D0();
+extern void ext_0044A380();
+extern void ext_00444660();
+extern void ext_0044A630();
+
+extern int mem_00925694;
+extern int mem_00924FE0;
+extern int mem_00925688;
+extern int mem_00924FF4;
+
+// @name updateSelectedThemeColor
+// @summary Reads the selected list-box color entry, updates the color picker, theme entry, preview, tree view, and control colors.
+// @field ThemeDialog +0xa8 void* field_0xa8
+// @field ThemeDialog +0xe0 void* field_0xe0
+// @field ThemeDialog +0xe4 void* field_0xe4
+// @field ThemeDialog +0xe8 void* field_0xe8
+// @field ThemeDialog +0x19c unsigned char field_0x19c
+void fn_0044AAA0(void* self) {
+    using fn_send_message = std::int32_t (*)(void*, std::uint32_t, std::uintptr_t, std::uintptr_t);
+    using fn_invalidate_rect = std::int32_t (*)(void*, void*, std::int32_t);
+    using fn_void_1 = void (*)(void*);
+    using fn_void_2 = void (*)(void*, void*);
+    using fn_void_3 = void (*)(void*, void*, void*);
+
+    auto send_message = reinterpret_cast<fn_send_message>(
+        reinterpret_cast<std::uintptr_t>(lift_field<void*>(&mem_00925694, 0x00)));
+    std::int32_t idx = send_message(lift_field<void*>(self, 0xa8), 0x188, 0, 0);
+
+    alignas(4) unsigned char str_tmp[0x1c];
+    void* entry_str = reinterpret_cast<void*>(
+        static_cast<std::uintptr_t>(0x00AD0F34u + static_cast<std::uint32_t>(idx) * 0x38u));
+    auto str_copy_ctor = reinterpret_cast<fn_void_2>(
+        reinterpret_cast<std::uintptr_t>(lift_field<void*>(&mem_00924FE0, 0x00)));
+    str_copy_ctor(str_tmp, entry_str);
+
+    float rgba[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    reinterpret_cast<fn_void_2>(ext_0044A2D0)(self, rgba);
+    reinterpret_cast<fn_void_2>(ext_0044A380)(static_cast<char*>(self) + 0x19c, rgba);
+
+    void* obj_e0 = lift_field<void*>(self, 0xe0);
+    void* obj_e0_vt = lift_field<void*>(obj_e0, 0x00);
+    auto vfunc_34 = reinterpret_cast<fn_void_3>(
+        reinterpret_cast<std::uintptr_t>(lift_field<void*>(obj_e0_vt, 0x34)));
+    vfunc_34(obj_e0, str_tmp, rgba);
+
+    void* obj_e4 = lift_field<void*>(self, 0xe4);
+    void* hwnd = lift_field<void*>(obj_e4, 0x20);
+    auto invalidate_rect = reinterpret_cast<fn_invalidate_rect>(
+        reinterpret_cast<std::uintptr_t>(lift_field<void*>(&mem_00925688, 0x00)));
+    invalidate_rect(hwnd, nullptr, 1);
+
+    reinterpret_cast<fn_void_1>(ext_00444660)(lift_field<void*>(self, 0xe8));
+    reinterpret_cast<fn_void_1>(ext_0044A630)(self);
+
+    auto str_dtor = reinterpret_cast<fn_void_1>(
+        reinterpret_cast<std::uintptr_t>(lift_field<void*>(&mem_00924FF4, 0x00)));
+    str_dtor(str_tmp);
+}
+} // namespace lift_0044AAA0
