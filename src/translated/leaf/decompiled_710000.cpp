@@ -5144,3 +5144,59 @@ void* fn_00717CD0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_00717CD0
+
+// [0x00711DE0] sub_00711DE0 (288 bytes)
+namespace lift_00711DE0 {
+// Known callee 0x00711DB0: Unknown::getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t ext_00711DB0(void* self);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970; called here as the destructor of the temporary at self+0x2c-frame.)
+extern void ext_006B9D70(void* self);
+
+// @name Unknown::compareSubobjectsAndForward
+// @class Unknown
+// @summary If other is non-null and distinct from self and both report the same field28 value, dispatches vtable slot 0x88 on other and slot 0x8C on self using a temporary out-object; otherwise dispatches slot 0x88 on other with a separate local buffer. Returns false.
+// @field Unknown +0x00 void** vtable (read via vtable dispatch on both self and other)
+
+// Virtual dispatch helper: calls vtable slot `Slot` (index, not byte offset) of `obj`, passing obj as the implicit this.
+template <typename R, std::size_t Slot, typename... A>
+inline R lift_vcall(void* obj, A... args) {
+    void** vt = lift_field<void**>(obj, 0);
+    using Fn = R (*)(void*, A...);
+    return reinterpret_cast<Fn>(vt[Slot])(obj, args...);
+}
+
+uint8_t fn_00711DE0(void* self, void* other) {
+    if (other == nullptr || other == self) {
+        return 0;
+    }
+
+    uint32_t a = ext_00711DB0(other);
+    uint32_t b = ext_00711DB0(self);
+
+    if (a == b) {
+        // Temporary object at frame+0x2c (initialized, destroyed at the end) and out buffer at frame+0x78.
+        alignas(8) uint8_t tmp_2c[0x4C];
+        alignas(8) uint8_t out_78[0x40]; // size not recovered; only passed by address
+        ext_006B9D10(tmp_2c);
+
+        uint32_t c = ext_00711DB0(other);
+        void* out = (c == 8) ? static_cast<void*>(tmp_2c) : static_cast<void*>(out_78);
+
+        lift_vcall<void, 34>(other, uint32_t{0}, uint32_t{0}, uint32_t{0}, out);
+        lift_vcall<void, 35>(self, uint32_t{0}, uint32_t{0}, uint32_t{0}, out);
+
+        ext_006B9D70(tmp_2c);
+    } else {
+        // Local struct at frame+0x14; dwords at +0x08..+0x24 are zeroed before the call.
+        alignas(8) uint8_t alt_14[0x28];
+        for (std::size_t off = 0x08; off < 0x28; off += 4) {
+            lift_field<uint32_t>(alt_14, static_cast<ptrdiff_t>(off)) = 0;
+        }
+        lift_vcall<void, 34>(other, uint32_t{0}, uint32_t{0}, uint32_t{0}, static_cast<void*>(alt_14));
+    }
+
+    return 0;
+}
+} // namespace lift_00711DE0

@@ -157,6 +157,7 @@ struct Unknown_Fields {
     // +0x0   void* field_0x00 (pointer to the sorted vector object)  (evidence: 0x004DB5B0, 0x004DB660, 0x004DB710, 0x004DB870, 0x004EB600) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (arg        object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   double[] array (base pointer in ecx; element i at byte offset 8*i, dynamic index so no fixed offset)  (evidence: 0x006D2400) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void** vtable (read via vtable dispatch on both self and other)  (evidence: 0x00711DE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    owner  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (pointer to grid owner)  (evidence: 0x007F63D0) // CONFLICT: multiple definitions at +0x0
