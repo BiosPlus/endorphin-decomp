@@ -6149,3 +6149,72 @@ void __thiscall fn_00648530(void* self, uint8_t* arg0, uint8_t* arg1, uint32_t a
     ext_0065ACD0(subobj, arg2, res, self, arg3);
 }
 } // namespace lift_00648530
+
+// [0x00645BB0]
+namespace lift_00645BB0 {
+// @name vec_copy_ctor_24
+// @summary Copy constructor for a std::vector of 0x18-byte elements.
+// @field Vec24 +0x04 void* first
+// @field Vec24 +0x08 void* last
+// @field Vec24 +0x0c void* end
+
+
+extern void ext_00405FB0(void* self);
+extern void ext_00436F30(void* self);
+extern void* ext_006455D0(uint32_t count);
+extern void* ext_0064B840(const void* first, const void* last, void* dst);
+extern void ext_006A6DD2(void);
+extern void (*mem_00925134)(void);
+
+void* fn_00645BB0(void* self, const void* other) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    uintptr_t src_first = lift_field<uintptr_t>(src, 0x04);
+    uint32_t count = 0;
+    if (src_first != 0) {
+        uintptr_t src_last = lift_field<uintptr_t>(src, 0x08);
+        count = static_cast<uint32_t>(static_cast<int32_t>(src_last - src_first) / 24);
+    }
+
+    lift_field<uintptr_t>(dst, 0x04) = 0;
+    lift_field<uintptr_t>(dst, 0x08) = 0;
+    lift_field<uintptr_t>(dst, 0x0c) = 0;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x0aaaaaaaU) {
+        ext_00405FB0(self);
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(ext_006455D0(count));
+    uint8_t* buf_end = buf + static_cast<size_t>(count) * 24;
+    lift_field<void*>(dst, 0x04) = buf;
+    lift_field<void*>(dst, 0x08) = buf;
+    lift_field<void*>(dst, 0x0c) = buf_end;
+
+    uintptr_t last = lift_field<uintptr_t>(src, 0x08);
+    if (lift_field<uintptr_t>(src, 0x04) > last) {
+        mem_00925134();
+    }
+    uintptr_t first = lift_field<uintptr_t>(src, 0x04);
+    if (first > lift_field<uintptr_t>(src, 0x08)) {
+        mem_00925134();
+    }
+
+    try {
+        void* new_last = ext_0064B840(
+            reinterpret_cast<const void*>(first),
+            reinterpret_cast<const void*>(last),
+            lift_field<void*>(dst, 0x04));
+        lift_field<void*>(dst, 0x08) = new_last;
+    } catch (...) {
+        ext_00436F30(self);
+        ext_006A6DD2();
+    }
+
+    return self;
+}
+} // namespace lift_00645BB0
