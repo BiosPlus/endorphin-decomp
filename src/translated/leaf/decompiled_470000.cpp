@@ -6259,3 +6259,40 @@ extern void* sub_0047A580(void* self, const std::string& name) {
     return ext_00479620(base + 0x18, std::string(name));
 }
 } // namespace lift_0047A580
+
+// [0x0047A7F0]
+namespace lift_0047A7F0 {
+// @name sub_0047A7F0
+// @summary Looks up a string key in the tree map at +0x18 and, if found, dispatches a string key from 0x93C18C to the resulting object.
+// @field Unknown +0x18 TreeMap field_0x18
+
+
+struct MsvcStringParam {
+    alignas(4) uint8_t data[0x1C];
+};
+
+void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+void __thiscall ext_005A3F20(void* self, const void* key);
+
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern const char mem_0093C18C[];
+
+void __thiscall sub_0047A7F0(void* self, void* /*unused*/, const void* key) {
+    using StringCopyCtorFn = void(__thiscall*)(void*, const void*);
+    using StringCtorFn = void(__thiscall*)(void*, const char*);
+    using StringDtorFn = void(__thiscall*)(void*);
+
+    MsvcStringParam key_param;
+    reinterpret_cast<StringCopyCtorFn>(mem_00924FE0)(&key_param, key);
+
+    void* target = ext_005DF5C0(static_cast<uint8_t*>(self) + 0x18, key_param);
+    if (target) {
+        alignas(4) uint8_t local_str[0x1C];
+        reinterpret_cast<StringCtorFn>(mem_00924FE4)(local_str, mem_0093C18C);
+        ext_005A3F20(target, local_str);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(local_str);
+    }
+}
+} // namespace lift_0047A7F0
