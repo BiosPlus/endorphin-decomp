@@ -3462,3 +3462,95 @@ void* __thiscall fn_0061E840(void* self) {
     return self;
 }
 } // namespace lift_0061E840
+
+// [0x006112B0]
+namespace lift_006112B0 {
+extern uint32_t mem_00A9F008;
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00A9F5CC;
+
+    void __fastcall ext_0065F440(void* self);
+    void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t arg);
+    void* __thiscall ext_006404E0(void* self, const char* name);
+    void* __thiscall ext_00640110(void* self, uint32_t key);
+    void ext_00640A50(void* obj, int index);
+    uint32_t __thiscall ext_00610B70(void* self, void* arg);
+
+// @name Unknown::exportActiveEntries_006112B0
+// @class Unknown
+// @summary Checks if any (outer, inner) entry has its +0x04 flag set, and if so, exports active entries into named child objects.
+// @field Unknown +0x04 uint8_t activeFlag (on entry returned by vtable +0x118)
+extern void __thiscall fn_006112B0(void* self, void* target) {
+    auto vcall0 = [](void* obj, size_t offset) -> int {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<int (__thiscall*)(void*)>(vtbl[offset / sizeof(void*)]);
+        return fn(obj);
+    };
+    auto vcall2 = [](void* obj, size_t offset, void* outBuf, int idx) -> void* {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int)>(vtbl[offset / sizeof(void*)]);
+        return fn(obj, outBuf, idx);
+    };
+    auto vcall3 = [](void* obj, size_t offset, void* outBuf, int i, int j) -> void* {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int, int)>(vtbl[offset / sizeof(void*)]);
+        return fn(obj, outBuf, i, j);
+    };
+
+    int nOuter = vcall0(self, 0x138);
+    if (nOuter <= 0) {
+        return;
+    }
+
+    uint8_t tmp[0x20]{};
+    bool anyActive = false;
+
+    for (int i = 0; i < nOuter; ++i) {
+        int nInner = vcall0(self, 0x140);
+        for (int j = 0; j < nInner; ++j) {
+            void* entry = vcall3(self, 0x118, tmp, i, j);
+            uint8_t flag = lift_field<uint8_t>(entry, 0x4);
+            ext_0065F440(tmp);
+            if (flag != 0) {
+                anyActive = true;
+            }
+        }
+    }
+
+    if (!anyActive) {
+        return;
+    }
+
+    void* root = ext_00640390(target, mem_00A9F008, 0);
+    nOuter = vcall0(self, 0x138);
+
+    for (int i = 0; i < nOuter; ++i) {
+        int nInner = vcall0(self, 0x140);
+        for (int j = 0; j < nInner; ++j) {
+            void* entry = vcall3(self, 0x118, tmp, i, j);
+            uint8_t flag = lift_field<uint8_t>(entry, 0x4);
+            ext_0065F440(tmp);
+            if (flag == 0) {
+                continue;
+            }
+
+            uint8_t strBuf[0x20]{};
+            void* nameStr = vcall2(self, 0x114, strBuf, j);
+            auto c_str_fn = reinterpret_cast<const char* (__thiscall*)(void*)>(mem_00924FF0);
+            const char* cstr = c_str_fn(nameStr);
+            void* child = ext_006404E0(root, cstr);
+            auto dtor_fn = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+            dtor_fn(strBuf);
+
+            void* subChild = ext_00640110(child, mem_00A9F5CC);
+            ext_00640A50(subChild, i);
+
+            uint8_t tmp2[0x20]{};
+            void* entry2 = vcall3(self, 0x118, tmp2, i, j);
+            ext_00610B70(entry2, child);
+            ext_0065F440(tmp2);
+        }
+    }
+}
+} // namespace lift_006112B0
