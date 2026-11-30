@@ -4817,3 +4817,66 @@ void fn_0063C890()
     ext_0063C780(self, 0x93e0ec);
 }
 } // namespace lift_0063C890
+
+// [0x0063DC20]
+namespace lift_0063DC20 {
+extern uintptr_t mem_00925134;
+
+// @name sub_0063DC20
+// @summary Interpolates 3D vector components from three vtable-dispatched objects into +0x3c/+0x40/+0x44 using weight +0x48.
+// @field Self +0x2c void** vec_begin
+// @field Self +0x30 void** vec_end
+// @field Self +0x3c float field_0x3c
+// @field Self +0x40 float field_0x40
+// @field Self +0x44 float field_0x44
+// @field Self +0x48 float field_0x48
+
+static void* vec_at(void* self, uint32_t idx) {
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    uintptr_t* begin = lift_field<uintptr_t*>(self, 0x2c);
+    if (!begin) {
+        invalid_param();
+    } else {
+        uintptr_t* end = lift_field<uintptr_t*>(self, 0x30);
+        int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> 2;
+        if (static_cast<uint32_t>(count) <= idx) {
+            invalid_param();
+        }
+    }
+    begin = lift_field<uintptr_t*>(self, 0x2c);
+    return reinterpret_cast<void*>(begin[idx]);
+}
+
+static double call_vtable_0(void* obj, uint32_t offset) {
+    uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<double(__thiscall*)(void*)>(vtbl[offset / 4]);
+    return fn(obj);
+}
+
+static double call_vtable_1(void* obj, uint32_t offset, int32_t arg) {
+    uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<double(__thiscall*)(void*, int32_t)>(vtbl[offset / 4]);
+    return fn(obj, arg);
+}
+
+void __thiscall sub_0063DC20(void* self) {
+    void* obj0 = vec_at(self, 0);
+    void* obj1 = vec_at(self, 1);
+    void* obj2 = vec_at(self, 2);
+    float weight = lift_field<float>(self, 0x48);
+    double d0 = (call_vtable_0(obj1, 0x44) - call_vtable_0(obj2, 0x44)) * static_cast<double>(weight);
+    lift_field<float>(self, 0x3c) = static_cast<float>(call_vtable_0(obj0, 0x60) + d0);
+
+    obj0 = vec_at(self, 0);
+    obj1 = vec_at(self, 1);
+    obj2 = vec_at(self, 2);
+    double d1 = (call_vtable_1(obj1, 0x40, 1) - call_vtable_1(obj2, 0x40, 1)) * static_cast<double>(lift_field<float>(self, 0x48));
+    lift_field<float>(self, 0x40) = static_cast<float>(call_vtable_1(obj0, 0x5c, 1) + d1);
+
+    obj0 = vec_at(self, 0);
+    obj1 = vec_at(self, 1);
+    obj2 = vec_at(self, 2);
+    double d2 = (call_vtable_1(obj1, 0x40, 2) - call_vtable_1(obj2, 0x40, 2)) * static_cast<double>(lift_field<float>(self, 0x48));
+    lift_field<float>(self, 0x44) = static_cast<float>(call_vtable_1(obj0, 0x5c, 2) + d2);
+}
+} // namespace lift_0063DC20
