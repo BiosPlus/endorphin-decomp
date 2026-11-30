@@ -3408,3 +3408,23 @@ bool fn_005DF910(void* self, const void* key) {
     return ext_005DF5C0(tree_map, key) != nullptr;
 }
 } // namespace lift_005DF910
+
+// [0x005DFAD0]
+namespace lift_005DFAD0 {
+extern void* ext_005DF5C0(void* self, const void* key);
+extern uint32_t ext_005DF940(void* self, uint32_t key);
+extern uint32_t mem_00924FE0;
+
+// @name NestedTreeMap::lowerBoundValue
+// @class NestedTreeMap
+// @summary Looks up a string key in the outer tree map and performs a lower-bound uint32_t lookup in the resulting inner tree.
+// @field NestedTreeMap +0x04 TreeMap field_0x04
+uint32_t fn_005DFAD0(void* self, uint32_t key, const void* name) {
+    (void)mem_00924FE0;
+    void* inner = ext_005DF5C0(static_cast<uint8_t*>(self) + 0x4, name);
+    if (!inner) {
+        return 0;
+    }
+    return ext_005DF940(inner, key);
+}
+} // namespace lift_005DFAD0
