@@ -7396,3 +7396,57 @@ void __thiscall fn_0065D790(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     }
 }
 } // namespace lift_0065D790
+
+// [0x0065DB60] sub_0065DB60 (176 bytes)
+namespace lift_0065DB60 {
+extern void ext_0065D790(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr);
+extern void ext_0065D710(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr);
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+struct Vec64Val {
+    uint32_t words[16];
+};
+
+// @name Vector64::resize
+// @class Vector64
+// @summary Resizes a vector of 64-byte elements to n: grows by n-size via ext_0065D790 when n > size, erases [begin+n*64, end) via ext_0065D710 when n < size, no-op when n == size or empty.
+// @field Vector64 +0x04 uint8_t* begin
+// @field Vector64 +0x08 uint8_t* end
+void fn_0065DB60(void* self, uint32_t n, Vec64Val val) {
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 6)
+        : 0u;
+
+    // Grow path: n > size.
+    if (n > size) {
+        if (begin > end) {
+            (void)&mem_00925134;
+            std::abort();
+        }
+        ext_0065D790(self, self, end, n - size, &val);
+        return;
+    }
+
+    // Shrink path: n < size (n == size or empty buffer -> nothing to do).
+    if (begin == nullptr || n >= size) {
+        return;
+    }
+
+    if (begin > end) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    uint8_t* const newpos = begin + static_cast<size_t>(n) * 64u;
+    if (newpos > end || newpos < begin) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    uint8_t* out_iter[2] = {nullptr, nullptr};
+    ext_0065D710(self, out_iter, self, newpos, self, end);
+}
+} // namespace lift_0065DB60
