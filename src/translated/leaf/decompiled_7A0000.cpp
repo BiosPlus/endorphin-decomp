@@ -3130,3 +3130,62 @@ void fn_007AD5E0(void* self) {
     lift_field<int32_t>(newObj, 0x8) = 1;
 }
 } // namespace lift_007AD5E0
+
+// [0x007ADDF0] sub_007ADDF0 (208 bytes)
+namespace lift_007ADDF0 {
+// Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
+extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+// Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (pool in ecx; returns AllocAligned's result.)
+extern void* ext_007AD540(void* self, uint32_t size);
+// Known callee 0x007ADEC0: releaseNodeIfUnused (decrements child refcounts, releases unused children, deallocates node if refcount at +0x08 is zero.)
+extern void ext_007ADEC0(void* self);
+// Global pool allocator pointer at 0x00B61680.
+extern void* mem_00B61680;
+
+// @name Unknown::copyOnWriteSlot_007ADDF0
+// @class Unknown
+// @summary Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.
+// @field Self +0x00 void* node
+// @field Object +0x04 uint32_t count
+// @field Object +0x08 int32_t refCount
+void fn_007ADDF0(void* self) {
+    void** slot = reinterpret_cast<void**>(self);
+    void* obj = *slot;
+    if (obj == nullptr) {
+        return;
+    }
+    if (lift_field<int32_t>(obj, 0x8) <= 1) {
+        return;
+    }
+
+    uint32_t count = lift_field<uint32_t>(obj, 0x4);
+    uint32_t size = count * 4u + 0xcu;
+
+    if (mem_00B61680 == nullptr) {
+        mem_00B61680 = ext_0078CD30(0x20000, 2, 0, 0x200000);
+    }
+
+    void* newObj = ext_007AD540(mem_00B61680, size);
+    std::memcpy(newObj, obj, size);
+
+    // Addref each child pointer stored at +0x0c .. +0x0c + 4*(count-1).
+    for (uint32_t i = 0; i < count; ++i) {
+        void* child = lift_field<void*>(obj, 0xc + 4 * i);
+        if (child != nullptr) {
+            lift_field<int32_t>(child, 0x8) += 1;
+        }
+    }
+
+    // Drop the old node's refcount; release it when it reaches zero.
+    int32_t remaining = lift_field<int32_t>(obj, 0x8) - 1;
+    lift_field<int32_t>(obj, 0x8) = remaining;
+    if (remaining == 0) {
+        ext_007ADEC0(self);
+    }
+
+    *slot = newObj;
+    lift_field<int32_t>(newObj, 0x8) = 1;
+    lift_field<uint32_t>(newObj, 0x4) = count;
+    lift_field<void*>(newObj, 0x0) = nullptr;
+}
+} // namespace lift_007ADDF0
