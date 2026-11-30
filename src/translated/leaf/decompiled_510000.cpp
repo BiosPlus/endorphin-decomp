@@ -4700,3 +4700,37 @@ void __thiscall sub_005128A0(void* self, double count_stddev, double elem_stddev
     }
 }
 } // namespace lift_005128A0
+
+// [0x00514290]
+namespace lift_00514290 {
+// @name sub_00514290
+// @summary Perturbs a random number of vector elements using scaled Gaussian noise
+// @field self +0x08 uint32_t begin
+// @field self +0x0c uint32_t end
+// @field self +0x14 uint8_t field_0x14
+
+double __thiscall ext_005112B0(void* self, double arg);
+double __cdecl ext_005112F0(double arg);
+void __thiscall ext_005128A0(void* self, double count_stddev, double elem_stddev);
+extern double mem_0093BD38;
+
+void __thiscall sub_00514290(void* self, double arg) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x8);
+    int32_t count = 0;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(self, 0xc);
+        count = static_cast<int32_t>(end - begin) >> 3;
+    }
+
+    double elem_stddev = ext_005112B0(static_cast<uint8_t*>(self) + 0x14, arg);
+    double scale = ext_005112F0(arg);
+
+    double d_count = static_cast<double>(count);
+    if (count < 0) {
+        d_count += mem_0093BD38;
+    }
+
+    double count_stddev = d_count * scale;
+    ext_005128A0(self, count_stddev, elem_stddev);
+}
+} // namespace lift_00514290
