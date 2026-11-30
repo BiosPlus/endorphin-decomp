@@ -5,6 +5,7 @@
 #include <optional>
 #include <cmath>
 #include <cstring>
+#include <bit>
 
 // [0x00751368] sub_00751368 (72 bytes)
 namespace lift_00751368 {
@@ -1245,3 +1246,57 @@ bool fn_0075B430(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0075B430
+
+// [0x007573E0]
+namespace lift_007573E0 {
+// @name Unknown::emitRecordBlock_007573E0
+// @class Unknown
+// @summary Emits a fixed sequence of string/int records to the stream at +0xAC+0x4, then fetches a 32-byte block via the argument and writes it as four doubles.
+// @field Unknown +0xAC void* field_0xAC
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void* __thiscall ext_006BC7D0(void* self, void* out);
+extern void __thiscall ext_006E85D0(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AAD4B8[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD4A4[];
+
+extern void __thiscall fn_007573E0(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    uint32_t buf[8] = {};
+
+    ext_007275F0(getTarget(), mem_00AAD4B8);
+    ext_00728410(getTarget());
+    ext_007275F0(getTarget(), mem_00AACD0C);
+    ext_00727C80(getTarget(), 0x65);
+    ext_007283B0(getTarget());
+    ext_007275F0(getTarget(), mem_00AAD4A4);
+
+    void* blk = ext_006BC7D0(arg, buf);
+    ext_006E85D0(blk);
+
+    // Four 64-bit doubles, each formed from consecutive dword pairs (low, high).
+    for (int i = 0; i < 8; i += 2) {
+        uint64_t bits = (static_cast<uint64_t>(buf[i + 1]) << 32) | buf[i];
+        ext_00727FE0(getTarget(), std::bit_cast<double>(bits));
+    }
+
+    ext_007283B0(getTarget());
+    ext_007284D0(getTarget());
+    ext_007283B0(getTarget());
+
+    ext_006D80A0(buf);
+}
+} // namespace lift_007573E0
