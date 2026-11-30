@@ -6368,3 +6368,21 @@ bool __thiscall fn_00709350(void* self, void* p, uint32_t flags, uint32_t a3, ui
     return result;
 }
 } // namespace lift_00709350
+
+// [0x007057B0] sub_007057B0 (16 bytes)
+namespace lift_007057B0 {
+// Known callee 0x00783FD0: Container::releaseChildBitmapSlot (Clears the child's id bit in the slot-block bitmap (copy-on-write as needed), zeroes the id->index table entry, and resets the child's id fields.)
+extern void ext_00783FD0(void* self, void* other);
+
+// @name Unknown::releaseChildAt_007057B0
+// @class Unknown
+// @summary If the pointer at +0x40 is non-null, releases that child's bitmap slot via ext_00783FD0 (child, this); otherwise does nothing.
+// @field Unknown +0x40 void* field_0x40
+void fn_007057B0(void* self) {
+    auto* base = reinterpret_cast<unsigned char*>(self);
+    void* child = *reinterpret_cast<void**>(base + 0x40);
+    if (child != nullptr) {
+        ext_00783FD0(child, self);
+    }
+}
+} // namespace lift_007057B0
