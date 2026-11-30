@@ -6290,3 +6290,53 @@ void __thiscall fn_004AC0D0(void* self)
     ext_004C2330(base);
 }
 } // namespace lift_004AC0D0
+
+// [0x004A14D0]
+namespace lift_004A14D0 {
+// @name Unknown::removeChildAndNotify
+// @class Unknown
+// @summary Removes the child node matching arg1 from the list at +0xdc, removes matching keys at +0xd0, and notifies remaining children.
+// @field Unknown +0xd0 void field_0xd0
+// @field Unknown +0xdc void* field_0xdc
+// @field Unknown +0xe0 void* field_0xe0
+
+
+extern void** __fastcall ext_004A1320(char* self, void* /*edx*/, void** out, void** container, void** node);
+extern void __fastcall ext_0049EB50(void* self, void* /*edx*/, uint32_t arg1);
+extern void __fastcall ext_0049ED30(void* self, void* /*edx*/, uint32_t arg1);
+extern void (*mem_00925134)();
+
+extern void __fastcall fn_004A14D0(void* self, void* /*edx*/, uint32_t arg1) {
+    char* obj = static_cast<char*>(self);
+    char* list = obj + 0xdc;
+    void* sentinel = *reinterpret_cast<void**>(obj + 0xe0);
+    void* node = *reinterpret_cast<void**>(sentinel);
+
+    while (node != sentinel) {
+        if (static_cast<uintptr_t>(arg1) == reinterpret_cast<uintptr_t>(static_cast<char*>(node) + 0x8)) {
+            break;
+        }
+        node = *reinterpret_cast<void**>(node);
+    }
+
+    if (!list) {
+        mem_00925134();
+    }
+
+    void* end_node = *reinterpret_cast<void**>(list + 0x4);
+    if (node == end_node) {
+        return;
+    }
+
+    void* out_iter[2];
+    ext_004A1320(list, nullptr, out_iter, reinterpret_cast<void**>(list), static_cast<void**>(node));
+    ext_0049EB50(obj + 0xd0, nullptr, arg1);
+
+    void* cur = **reinterpret_cast<void***>(list + 0x4);
+    void* tail = *reinterpret_cast<void**>(list + 0x4);
+    while (cur != tail) {
+        ext_0049ED30(static_cast<char*>(cur) + 0x8, nullptr, arg1);
+        cur = *reinterpret_cast<void**>(cur);
+    }
+}
+} // namespace lift_004A14D0
