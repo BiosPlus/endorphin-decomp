@@ -7795,3 +7795,50 @@ void* fn_00660B40(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
     return self;
 }
 } // namespace lift_00660B40
+
+// [0x00664040] sub_00664040 (87 bytes)
+namespace lift_00664040 {
+// Known callee 0x00663F90: StringBuilder-based string replace (sub_00663F90) (Builds a temporary std::string from a char range via ext_00663910, replaces the target string (this) with it, destroys the temporary, and returns this. Callee-cleans 9 stack dwords (ret 0x24).)
+// The original pushes nine dwords: begin.first, begin.second, end.first, end.second, arg1, arg2, arg3, arg4, arg3.
+extern void* ext_00663F90(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                              uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9);
+// MSVCP80 IAT slots for std::string::end() / begin() (thiscall, hidden return buffer, returned in eax).
+extern int mem_0092511C;
+extern int mem_009250D0;
+
+// @name StringReplaceFromOwnRange
+// @class <none>
+// @summary Reads the [begin, end) bounds of the std::string at self and forwards them, with five stack args, to the string-replace helper 0x00663F90; returns its result.
+// @field <none> (self is only accessed through the MSVC begin()/end() member calls, not at fixed offsets)
+void* fn_00664040(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4,
+                  uint32_t arg5) {
+    (void)arg5;
+    using IterFn = void* (__thiscall*)(void* self, void* out_iter);
+    IterFn begin_fn = *reinterpret_cast<IterFn*>(&mem_009250D0);
+    IterFn end_fn   = *reinterpret_cast<IterFn*>(&mem_0092511C);
+
+    uint32_t end_iter[2] = {};
+    uint32_t begin_iter[2] = {};
+
+    // The original calls end() first, then begin(); both return a pointer to their out buffer.
+    void* re = end_fn(self, end_iter);
+    const uint32_t end_first = lift_field<uint32_t>(re, 0);
+    const uint32_t end_second = lift_field<uint32_t>(re, 4);
+
+    void* rb = begin_fn(self, begin_iter);
+    const uint32_t begin_first = lift_field<uint32_t>(rb, 0);
+    const uint32_t begin_second = lift_field<uint32_t>(rb, 4);
+
+    // Argument order mirrors the original push sequence exactly (arg3 is passed twice, as in the asm).
+    return ext_00663F90(self,
+                        begin_first,
+                        begin_second,
+                        end_first,
+                        end_second,
+                        arg1,
+                        arg2,
+                        arg3,
+                        arg4,
+                        arg3);
+}
+} // namespace lift_00664040
