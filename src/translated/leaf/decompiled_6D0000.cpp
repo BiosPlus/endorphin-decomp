@@ -7159,3 +7159,50 @@ void* fn_006D7D00(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_006D7D00
+
+// [0x006D5B10]
+namespace lift_006D5B10 {
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern uint8_t ext_006B9950(void* ecx);
+extern void* ext_006BA220(void* ecx, const char* str);
+extern void* ext_006BA1C0(void* ecx, void* arg);
+extern int32_t ext_006E7460(void* ecx);
+extern void ext_006B9D70(void* ecx);
+
+// Literal string used as the fallback text (0x00AA8FD0)
+extern const char mem_00AA8FD0[];
+
+// @name Unknown::appendStringsThroughVirtual_006D5B10
+// @class Unknown
+// @summary Builds two temporary strings from the arguments, optionally appends fallback text, then dispatches through the object's vtable slot +0xE0 (no-op when the object pointer at +0xAC is null).
+// @field Unknown +0xac void* field_0xac
+extern void __thiscall fn_006D5B10(void* self, void* a0, const char* s, const char* t, void* u) {
+    unsigned char* const base = static_cast<unsigned char*>(self);
+    if (*reinterpret_cast<void**>(base + 0xac) == nullptr) {
+        return;
+    }
+
+    alignas(8) unsigned char buf[0xA8];
+
+    if (t != nullptr) {
+        ext_006B9D80(buf + 0x08, s);
+        ext_006B9D80(buf + 0x58, t);
+        if (!ext_006B9950(buf + 0x54)) {
+            ext_006BA220(buf + 0x0C, mem_00AA8FD0);
+            ext_006BA1C0(buf + 0x0C, buf + 0x54);
+        }
+        void* obj = *reinterpret_cast<void**>(base + 0xac);
+        int32_t g = ext_006E7460(buf + 0x08);
+        using Slot = void (*)(void*, intptr_t, void*);
+        Slot slot = *reinterpret_cast<Slot*>(*reinterpret_cast<unsigned char**>(obj) + 0xE0);
+        slot(a0, static_cast<intptr_t>(g), u);
+        ext_006B9D70(buf + 0x54);
+        ext_006B9D70(buf + 0x08);
+    } else {
+        void* obj = *reinterpret_cast<void**>(base + 0xac);
+        using Slot = void (*)(void*, intptr_t, void*);
+        Slot slot = *reinterpret_cast<Slot*>(*reinterpret_cast<unsigned char**>(obj) + 0xE0);
+        slot(a0, reinterpret_cast<intptr_t>(s), u);
+    }
+}
+} // namespace lift_006D5B10
