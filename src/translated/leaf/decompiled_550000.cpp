@@ -6048,3 +6048,38 @@ void* fn_00554040(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00554040
+
+// [0x0055E490]
+namespace lift_0055E490 {
+extern void __thiscall ext_0055E120(void* self, void* arg);
+extern void __thiscall ext_0055E180(void* self, void* arg);
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+extern void* ext_006D2CC0(void);
+extern int32_t __thiscall ext_006D3530(void* self);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern const char mem_009587A4[];
+extern const char mem_009FA84C[];
+
+// @name Resolver::acquireObjectAndResult
+// @class Resolver
+// @summary Calls helper, allocates an object into *out1 (throwing a string exception on failure), then stores its virtual-slot result in *out2; returns true if both are non-null.
+// @field Resolver +0x46c uint8_t field_0x46c
+int __thiscall fn_0055E490(void* self, void** out1, int32_t* out2, void* arg) {
+    ext_0055E120(self, arg);
+    void* obj = ext_006D2CC0();
+    *out1 = obj;
+    if (!obj) {
+        ext_0055E180(self, (char*)self + 0x46c);
+        alignas(4) char str[0x20];
+        mem_00924FE4(str, mem_009587A4);
+        alignas(4) char exc[0x20];
+        ext_00403560(exc, str);
+        *(const void**)exc = (const void*)0x0095879C;
+        ext_006A6DD2(exc, mem_009FA84C);
+    }
+    int32_t r = ext_006D3530(obj);
+    *out2 = r;
+    return (*out1 != nullptr && r != 0) ? 1 : 0;
+}
+} // namespace lift_0055E490
