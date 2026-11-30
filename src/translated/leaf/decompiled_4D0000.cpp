@@ -3056,3 +3056,114 @@ void fn_004D9D70(void* self, int arg1) {
     ext_004D9780(self, reinterpret_cast<void*>(node_addr), arg1);
 }
 } // namespace lift_004D9D70
+
+// [0x004DA310]
+namespace lift_004DA310 {
+// @name Unknown::evaluateDesiredPose_004DA310
+// @class Unknown
+// @summary Evaluates desired pose event data over a frame range when enabled, updating simulation state.
+// @field Unknown +0x1f0 int32_t field_0x1f0
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x214 void* field_0x214
+
+
+int32_t __cdecl ext_00594000(void);
+void* __thiscall ext_0048D960(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+void __thiscall ext_00486AD0(void* self, uint32_t value, uint8_t notify);
+void __thiscall ext_00486AA0(void* self, int32_t value);
+void __thiscall ext_00486BB0(void* self, const void* str);
+void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+void __thiscall ext_00673C20(void* self);
+void __thiscall ext_0048DDA0(void* self, uint32_t arg1);
+void __thiscall ext_0048AA10(void* self, int32_t frame);
+void __thiscall ext_0059F400(void* self);
+void __fastcall ext_00642680(void* self);
+void __thiscall ext_0048DE30(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_0048DC60(void* self);
+
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00925134;
+
+void __thiscall fn_004DA310(void* self, uint8_t flag) {
+    if (flag == 0) {
+        return;
+    }
+
+    typedef void (__thiscall *str_ctor_t)(void*, const char*);
+    typedef void (__thiscall *str_dtor_t)(void*);
+    typedef void (__cdecl *invalid_param_t)(void);
+
+    void* global_obj = (void*)(uintptr_t)ext_00594000();
+    void* obj_from_global = lift_field<void*>(global_obj, 0xf8);
+
+    uint8_t str1[28];
+    ((str_ctor_t)mem_00924FE4)(str1, (const char*)(uintptr_t)0x00928B5D);
+
+    uint8_t pose_data[0x240];
+    uint32_t count_u = lift_field<uint32_t>(self, 0x1f0);
+    ext_0048D960(pose_data, str1, 0, count_u, 0);
+
+    ((str_dtor_t)mem_00924FF4)(str1);
+
+    uint32_t val_214 = lift_field<uint32_t>(self, 0x214);
+    ext_00486AD0(pose_data, val_214, 0);
+
+    int32_t val_204 = lift_field<int32_t>(self, 0x204);
+    ext_00486AA0(pose_data, val_204);
+
+    uint8_t str2[28];
+    ((str_ctor_t)mem_00924FE4)(str2, (const char*)(uintptr_t)0x0092F17C);
+    ext_00486BB0(pose_data, str2);
+    ((str_dtor_t)mem_00924FF4)(str2);
+
+    uint32_t vec[4] = {0, 0, 0, 0};
+
+    uint8_t* obj_214 = lift_field<uint8_t*>(self, 0x214);
+    uint8_t* container = obj_214 + 0x5a4;
+    uint8_t* head = lift_field<uint8_t*>(container, 0x4);
+    uint8_t* node = lift_field<uint8_t*>(head, 0x0);
+
+    struct {
+        uint8_t* cont;
+        uint8_t* node;
+    } iter = {container, node};
+
+    for (;;) {
+        uint8_t* end_node = lift_field<uint8_t*>(container, 0x4);
+        if (!iter.cont || iter.cont != container) {
+            ((invalid_param_t)mem_00925134)();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (!iter.cont) {
+            ((invalid_param_t)mem_00925134)();
+        }
+        if (iter.node == lift_field<uint8_t*>(iter.cont, 0x4)) {
+            ((invalid_param_t)mem_00925134)();
+        }
+
+        ext_0041A920(&vec[1], (uint32_t)(uintptr_t)(iter.node + 0x28));
+        ext_00673C20(&iter);
+    }
+
+    ext_0048DDA0(pose_data, (uint32_t)(uintptr_t)vec);
+
+    int32_t count = lift_field<int32_t>(self, 0x1f0);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0048AA10(pose_data, i);
+        ext_0059F400(lift_field<void*>(self, 0x214));
+        ext_00642680(obj_from_global);
+    }
+
+    ext_0048DE30(pose_data);
+
+    if (vec[1] != 0) {
+        ext_006A5C5C((void*)(uintptr_t)vec[1]);
+    }
+
+    ext_0048DC60(pose_data);
+}
+} // namespace lift_004DA310
