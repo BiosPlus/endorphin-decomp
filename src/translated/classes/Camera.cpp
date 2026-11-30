@@ -65,3 +65,58 @@ void fn_00548390(void* self, void* obj) {
     }
 }
 } // namespace lift_00548390
+
+// [0x00548A20] Camera::vfunc_2 (129 bytes)
+namespace lift_00548A20 {
+// Known callee 0x00640110: thiscall lookup on props by key, returns a pointer.
+extern void* __thiscall ext_00640110(void* self, const char* key);
+// Known callee 0x00427550: ResetChildAndAssignName (thiscall; self is the address of a slot holding the child pointer).
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x005481C0: GetFloatFromChildOrDouble (thiscall, no stack args, returns double in st0).
+extern double __thiscall ext_005481C0(void* self);
+// Known callee 0x005481A0: thiscall, no stack args, returns double in st0.
+extern double __thiscall ext_005481A0(void* self);
+// Known callee 0x00640AD0: cdecl (void* obj, double value).
+extern void __cdecl ext_00640AD0(void* obj, double value);
+
+// Rodata / data references.
+extern const uint32_t mem_00A9F838;  // .data holding a const char* (0x00958FC8)
+extern const uint32_t mem_00A9F698;  // .data holding a const char* (0x00985900)
+extern const uint32_t mem_00A9F47C;  // .data holding a const char* (0x00985ED4)
+
+// IAT slot: MSVCP80 std::string::c_str (thiscall, returns const char*).
+using CStrFn = const char* (__thiscall*)(void* self);
+extern CStrFn mem_00924FF0;
+
+// @name Camera::vfunc_2
+// @class Camera
+// @summary Looks up three keyed children on props, pushes a double from the self-getter ext_005481C0/ext_005481A0 into ext_00640AD0 for the second and third results, sets the child name of the first result from self+0x08's c_str, and returns props.
+// @field Camera +0x08 void* field_0x08
+void* fn_00548A20(void* self, void* props) {
+    // First lookup: props->get(global key 0x00958FC8).
+    const char* const key1 =
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838));
+    void* found = ext_00640110(props, key1);
+
+    // Set child name on 'found' using c_str of the std::string at self+0x08.
+    void* const strObj = static_cast<uint8_t*>(self) + 0x08;
+    const char* const name = mem_00924FF0(strObj);
+    ext_00427550(&found, name);
+
+    // Second lookup keyed by global 0x00985900.
+    const char* const key2 =
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F698));
+    void* const node2 = ext_00640110(props, key2);
+    const double value2 = ext_005481C0(self);
+    ext_00640AD0(node2, value2);
+
+    // Third lookup keyed by global 0x00985ED4.
+    const char* const key3 =
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F47C));
+    void* const node3 = ext_00640110(props, key3);
+    const double value3 = ext_005481A0(self);
+    ext_00640AD0(node3, value3);
+
+    return props;
+}
+} // namespace lift_00548A20

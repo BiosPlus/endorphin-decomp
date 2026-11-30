@@ -9,7 +9,7 @@
 // Recovered field layout for Camera:
 namespace lifted_layout {
 struct Camera_Fields {
-    // +0x8   void*                    field_0x08  (evidence: 0x00548390)
+    // +0x8   void*                    field_0x08  (evidence: 0x00548390, 0x00548A20)
     // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0)
     // +0xC8  double                   field_0xC8  (evidence: 0x00548390)
     // +0xD0  double                   field_0xD0  (evidence: 0x00548390)
