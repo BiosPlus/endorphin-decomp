@@ -7550,3 +7550,58 @@ void fn_00435EF0(void* self, std::uint32_t count, const void* src) {
     }
 }
 } // namespace lift_00435EF0
+
+// [0x0043CCB0] sub_0043CCB0 (170 bytes)
+namespace lift_0043CCB0 {
+// Known callee 0x00455C80: CheckResultAndClearField_E8 (Forwards its argument to an MFC80 import; returns -1 on failure, otherwise clears the dword at +0xE8 and returns 0.)
+extern int32_t ext_00455C80(void* self, int32_t arg);
+
+// @name Unknown::initFromObjectPair_0043CCB0
+// @class Unknown
+// @summary Forwards arg to ext_00455C80 (returns -1 on failure); otherwise sets flag bits in +0x94, queries the object at +0x144 through two vtable slots, and stores the resulting pair into +0xB4..+0xC8.
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0xB4 uint32_t field_0xb4
+// @field Unknown +0xB8 uint32_t field_0xb8
+// @field Unknown +0xBC uint32_t field_0xbc
+// @field Unknown +0xC0 uint32_t field_0xc0
+// @field Unknown +0xC4 uint32_t field_0xc4
+// @field Unknown +0xC8 uint32_t field_0xc8
+// @field Unknown +0x144 void* subobject
+int32_t fn_0043CCB0(void* self, int32_t arg) {
+    int32_t r = ext_00455C80(self, arg);
+    if (r == -1) {
+        return -1;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x94);
+    lift_field<uint32_t>(self, 0x94) = (flags & ~0xFu) | 0x20u;
+
+    void* obj = lift_field<void*>(self, 0x144);
+    void* vtbl = lift_field<void*>(obj, 0);
+
+    // First vtable call (slot +0x5c): fills a 4-dword output block.
+    uint32_t buf[4] = {};
+    using Slot5c = void (*)(void* self, uint32_t a0, uint32_t a1, uint32_t a2,
+                            void* out, void* ctx, uint32_t a5, uint32_t a6, uint32_t a7);
+    auto call5c = reinterpret_cast<Slot5c>(lift_field<void*>(vtbl, 0x5c));
+    call5c(obj, 0, 0, 0x50000000u, buf, self, 0, 0, 0);
+
+    // Second vtable call (slot +0x148): produces a pair of dwords.
+    uint32_t pair[2] = {};
+    vtbl = lift_field<void*>(obj, 0);
+    using Slot148 = void (*)(void* self, uint32_t* out);
+    auto call148 = reinterpret_cast<Slot148>(lift_field<void*>(vtbl, 0x148));
+    call148(obj, pair);
+
+    uint32_t a = pair[0];
+    uint32_t b = pair[1];
+    lift_field<uint32_t>(self, 0xC4) = a;
+    lift_field<uint32_t>(self, 0xC8) = b;
+    lift_field<uint32_t>(self, 0xB4) = a;
+    lift_field<uint32_t>(self, 0xB8) = b;
+    lift_field<uint32_t>(self, 0xBC) = a;
+    lift_field<uint32_t>(self, 0xC0) = b;
+
+    return 0;
+}
+} // namespace lift_0043CCB0
