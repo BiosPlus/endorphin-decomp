@@ -1009,3 +1009,179 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
     ext_006A6784(listBuf);
 }
 } // namespace lift_00457880
+
+// [0x00457F60] ButtonPanel::vfunc_79 (592 bytes)
+namespace lift_00457F60 {
+// Known callee 0x006A6778: thunk_MFC80_ord_530 (IAT jump thunk; ecx-only, initializes the CString-like key local.)
+extern void ext_006A6778(void* self);
+// Known callee 0x00457B90: member lookup taking the key (ecx=this, one stack arg: pointer to key).
+extern void ext_00457B90(void* self, void* key);
+// Known callee 0x00455F40: Unknown::returnTrueIfNeitherCheckMatches_00455F40 (Returns 1 only if both ext_00455CB0 and ext_004090C0 return 0 for self; otherwise returns 0.)
+extern int32_t ext_00455F40(void* self);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
+extern void ext_006A60EE();
+// Known callee 0x00457BB0: sub_00457BB0 (922B) (ecx=this, two stack args: extent, flag.)
+extern int32_t ext_00457BB0(void* self, int32_t extent, int32_t flag);
+// Known callee 0x006A6784: thunk_MFC80_ord_722 (IAT jump thunk forwarding to MFC80!ord_722; ecx-only, destroys key local.)
+extern void ext_006A6784(void* self);
+extern int mem_0087EBC8;
+extern int mem_00936D44;
+extern int mem_009256A4;
+extern int mem_009256A8;
+extern int mem_00925624;
+extern int mem_0092566C;
+
+// @name ButtonPanel::vfunc_79
+// @class ButtonPanel
+// @summary Computes the horizontal or vertical size pair for the bar into out[0..1], optionally after a deferred window-position pass over the child list.
+// @field ButtonPanel +0x0 void* vtable
+// @field ButtonPanel +0x88 void* m_pDockSite
+// @field ButtonPanel +0x8C void* m_pDockBar
+// @field ButtonPanel +0x9C int32_t m_szHorz_cx
+// @field ButtonPanel +0xA0 int32_t m_szHorz_cy
+// @field ButtonPanel +0xA4 int32_t m_szVert_cx
+// @field ButtonPanel +0xA8 int32_t m_szVert_cy
+// @field ButtonPanel +0xB4 int32_t field_0xb4
+// @field ButtonPanel +0xB8 int32_t field_0xb8
+// @field ButtonPanel +0xBC int32_t field_0xbc
+// @field ButtonPanel +0xC0 int32_t field_0xc0
+// @field ButtonPanel +0xE4 int32_t field_0xe4
+// @field CDockBar +0xAC int32_t field_0xac
+// @field CDockBar +0xB0 int32_t field_0xb0
+// @field CDockBar +0xB4 int32_t field_0xb4
+// @field CDockBar +0xB8 int32_t field_0xb8
+// @field CDockBar +0xBC int32_t field_0xbc
+// @field CWnd +0x20 void* m_hWnd
+
+namespace {
+// Child-window list as laid out on the stack by the original routine: data pointer followed by count.
+struct ChildList {
+    void** data;
+    int32_t count;
+};
+} // namespace
+
+extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, int32_t horizontal) {
+    (void)&mem_0087EBC8;
+    (void)&mem_009256A4;
+    (void)&mem_009256A8;
+    (void)&mem_00925624;
+    (void)&mem_0092566C;
+    (void)&ext_006A6784;
+    (void)&ext_006A60EE;
+
+    // Early-out path: gate set, report the stored size pair directly.
+    if (gate != 0) {
+        if (horizontal != 0) {
+            out[0] = 0x7fff;
+            out[1] = lift_field<int32_t>(self, 0xA0);
+        } else {
+            out[0] = lift_field<int32_t>(self, 0xA4);
+            out[1] = 0x7fff;
+        }
+        return out;
+    }
+
+    // Key string "~gj" (a CString-like local whose first dword is the literal address).
+    uintptr_t key = 0;
+    ext_006A6778(&key);
+    key = reinterpret_cast<uintptr_t>(&mem_00936D44);
+    ext_00457B90(self, &key);
+
+    void* dockBar = lift_field<void*>(self, 0x8C);
+
+    ChildList list{};
+    void* hdwp = nullptr;
+    const int32_t count = list.count;
+
+    if (lift_field<int32_t>(dockBar, 0xAC) == 0) {
+        auto beginDeferWindowPos = *reinterpret_cast<void* (__stdcall**)(int32_t)>(&mem_009256A4);
+        hdwp = beginDeferWindowPos(count);
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (i < 0 || i >= count) {
+            ext_006A60EE();
+        }
+        void* child = list.data[i];
+        if ((lift_field<uint8_t>(child, 0x7C) & 0x03) != 0) {
+            const uintptr_t childVtable = lift_field<uintptr_t>(child, 0);
+            auto deferPos = *reinterpret_cast<int32_t (__thiscall**)(void*, void**)>(childVtable + 0x160);
+            deferPos(child, reinterpret_cast<void**>(&hdwp));
+        }
+    }
+
+    if (hdwp != nullptr) {
+        auto endDeferWindowPos = *reinterpret_cast<int32_t (__stdcall**)(void*)>(&mem_009256A8);
+        endDeferWindowPos(hdwp);
+    }
+
+    RECT rc{};
+    rc.left = lift_field<int32_t>(dockBar, 0xB0);
+    rc.top = lift_field<int32_t>(dockBar, 0xB4);
+    rc.right = lift_field<int32_t>(dockBar, 0xB8);
+    rc.bottom = lift_field<int32_t>(dockBar, 0xBC);
+
+    auto isRectEmpty = *reinterpret_cast<int32_t (__stdcall**)(const RECT*)>(&mem_00925624);
+    if (isRectEmpty(&rc) != 0) {
+        void* dockSite = lift_field<void*>(self, 0x88);
+        void* hwnd = lift_field<void*>(dockSite, 0x20);
+        auto getClientRect = *reinterpret_cast<int32_t (__stdcall**)(void*, RECT*)>(&mem_0092566C);
+        getClientRect(hwnd, &rc);
+    }
+
+    int32_t extent = 0;
+    if (horizontal != 0) {
+        extent = rc.right - rc.left + 2;
+    } else {
+        extent = rc.bottom - rc.top - 2;
+    }
+
+    const uintptr_t selfVtable = lift_field<uintptr_t>(self, 0);
+    auto queryReady = *reinterpret_cast<int32_t (__thiscall**)(void*)>(selfVtable + 0x15C);
+    if (queryReady(self) != 0) {
+        if (ext_00455F40(self) == 0 && lift_field<int32_t>(self, 0xE4) != 0) {
+            if (!(count > 0)) {
+                ext_006A60EE();
+            }
+            if (list.data[0] == self) {
+                const int32_t flag = (horizontal != 0) ? 1 : 0;
+                if (ext_00457BB0(self, extent, flag) != 0) {
+                    auto onChanged = *reinterpret_cast<void (__thiscall**)(void*)>(selfVtable + 0x19C);
+                    onChanged(self);
+                }
+            }
+        }
+    }
+
+    lift_field<int32_t>(self, 0xE4) = 0;
+
+    int32_t first = 0;
+    int32_t second = 0;
+    if (horizontal != 0) {
+        second = lift_field<int32_t>(self, 0xB8);
+        if (second <= lift_field<int32_t>(self, 0xA0)) {
+            second = lift_field<int32_t>(self, 0xA0);
+        }
+        first = lift_field<int32_t>(self, 0xB4);
+        if (first <= lift_field<int32_t>(self, 0x9C)) {
+            first = lift_field<int32_t>(self, 0x9C);
+        }
+    } else {
+        second = lift_field<int32_t>(self, 0xC0);
+        if (second <= lift_field<int32_t>(self, 0xA8)) {
+            second = lift_field<int32_t>(self, 0xA8);
+        }
+        first = lift_field<int32_t>(self, 0xBC);
+        if (first <= lift_field<int32_t>(self, 0xA4)) {
+            first = lift_field<int32_t>(self, 0xA4);
+        }
+    }
+
+    out[1] = second;
+    out[0] = first;
+
+    ext_006A6784(&key);
+    return out;
+}
+} // namespace lift_00457F60
