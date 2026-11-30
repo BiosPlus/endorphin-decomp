@@ -5111,3 +5111,98 @@ extern void __thiscall fn_0040F5D0(void* self, void* dc, int32_t x1, int32_t y1,
     (*reinterpret_cast<InflateRectFn*>(&mem_00925678))(rc, -1, -1);
 }
 } // namespace lift_0040F5D0
+
+// [0x004091D0] sub_004091D0 (324 bytes)
+namespace lift_004091D0 {
+// Known callee 0x004090C0: sub_004090C0 (returns 1 if int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0)
+extern int __fastcall ext_004090C0(void* self);
+// Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk to MFC80!ord_6090)
+extern void __thiscall ext_006A5E72(void* self, DWORD arg);
+// Known callee 0x006A5EC0: thunk_MFC80_ord_2654 (IAT jump thunk to MFC80!ord_2654)
+extern DWORD __thiscall ext_006A5EC0(void* self);
+// Known callee 0x006A5E4E: thunk_MFC80_ord_6065 (IAT jump thunk to MFC80!ord_6065; 6 stack args)
+extern void __thiscall ext_006A5E4E(void* self, DWORD a0, DWORD a1, DWORD a2,
+                                        DWORD a3, DWORD a4, DWORD a5);
+// MSVCR80!_invalid_parameter_noinfo IAT slot at 0x00925134
+extern void (*mem_00925134)(void);
+
+// Addresses are 32-bit guest addresses; convert to host pointers for access.
+static inline void* addr_ptr(DWORD addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Load the DWORD stored at guest address addr.
+static inline DWORD load_dword(DWORD addr) {
+    return lift_field<DWORD>(addr_ptr(addr), 0);
+}
+
+// @name Unknown::walkItemPairs_004091D0
+// @class Unknown
+// @summary Walks the item pointer range [self+0x130, self+0x134), calling per-item MFC80 thunks and accumulating two running offsets (s14/s18) chosen by ext_004090C0.
+// @field Unknown +0x130 DWORD itemBegin
+// @field Unknown +0x134 DWORD itemEnd
+void fn_004091D0(void* self) {
+    DWORD local14 = 0;  // [esp+0x14]
+    DWORD local18 = 0;  // [esp+0x18]
+    // [esp+0x13]: sete of (al == 0) from ext_004090C0(self)
+    bool flag13 = (static_cast<uint8_t>(ext_004090C0(self)) == 0);
+
+    DWORD cur = lift_field<DWORD>(self, 0x130);  // esi
+    // Initial bounds assert: cur > end -> invalid parameter
+    if (cur > lift_field<DWORD>(self, 0x134)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        DWORD end = lift_field<DWORD>(self, 0x134);  // ebx
+        // assert(begin <= end)
+        if (lift_field<DWORD>(self, 0x130) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<DWORD>(self, 0x134)) {
+            mem_00925134();
+        }
+        ext_006A5E72(addr_ptr(load_dword(cur)), 5);
+
+        if (cur >= lift_field<DWORD>(self, 0x134)) {
+            mem_00925134();
+        }
+        DWORD r = ext_006A5EC0(addr_ptr(load_dword(cur)));
+        bool bl = (r == 0x89);  // sete bl
+
+        if (!flag13) {
+            // 4092A1 path
+            DWORD a = local18;
+            if (bl) {
+                a += 2;
+            }
+            if (cur >= lift_field<DWORD>(self, 0x134)) {
+                mem_00925134();
+            }
+            DWORD count = bl ? 1u : 0x20u;
+            ext_006A5E4E(addr_ptr(load_dword(cur)), 0, local14, a, 0x20, count, 4);
+            local18 += bl ? 7u : 0x22u;
+        } else {
+            // 40925x path
+            DWORD a = local14;
+            if (bl) {
+                a += 2;
+            }
+            if (cur >= lift_field<DWORD>(self, 0x134)) {
+                mem_00925134();
+            }
+            DWORD count = bl ? 2u : 0x20u;
+            ext_006A5E4E(addr_ptr(load_dword(cur)), 0, a, local18, count, 0x20, 4);
+            local14 += bl ? 8u : 0x22u;
+        }
+
+        if (cur >= lift_field<DWORD>(self, 0x134)) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_004091D0
