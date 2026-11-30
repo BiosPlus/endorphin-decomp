@@ -7904,3 +7904,63 @@ void __thiscall fn_0043DEA0(void* self, int32_t arg1) {
     ext_0043DC90(self, -1);
 }
 } // namespace lift_0043DEA0
+
+// [0x0043F3A0] sub_0043F3A0 (187 bytes)
+namespace lift_0043F3A0 {
+// Known callee 0x00440970: setFlag88IfField8e (If byte +0x88 is clear and byte +0x8e is set, set byte +0x88 to 1.)
+extern void ext_00440970(void* self);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot, not by name).
+extern int mem_00925134;
+
+// Calls the CRT invalid-parameter handler through its IAT slot.
+static inline void invokeInvalidParameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name Unknown::addUniqueObject_0043F3A0
+// @class Unknown
+// @summary Adds a non-null object pointer to the vector at +0x80 if it is not already present, calls setFlag88IfField8e on it, and optionally stores it at +0xa0; returns true only when it was added.
+// @field Unknown +0x84 uint32_t vecBegin
+// @field Unknown +0x88 uint32_t vecEnd
+// @field Unknown +0xa0 uint32_t lastAddedObj
+bool fn_0043F3A0(void* self, uint32_t obj, uint8_t storeAsLast) {
+    if (obj == 0) {
+        return false;
+    }
+
+    // Vector object lives at self+0x80; its element range is [+0x84, +0x88).
+    const uint32_t first = lift_field<uint32_t>(self, 0x84);
+    const uint32_t last = lift_field<uint32_t>(self, 0x88);
+    if (first > last) {
+        invokeInvalidParameter();
+    }
+
+    // Linear search for obj in [first, last).
+    auto* it = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(first));
+    auto* const endPtr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last));
+    while (it != endPtr) {
+        if (*it == obj) {
+            break;
+        }
+        ++it;
+    }
+    if (it != endPtr) {
+        // Already present.
+        return false;
+    }
+
+    // Not present: append it. The helper takes a pointer to the value.
+    uint32_t value = obj;
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x80,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
+
+    ext_00440970(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+
+    if (storeAsLast != 0) {
+        lift_field<uint32_t>(self, 0xa0) = obj;
+    }
+    return true;
+}
+} // namespace lift_0043F3A0
