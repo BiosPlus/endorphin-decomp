@@ -5712,3 +5712,120 @@ void fn_005A4EB0(void* self, void* arg) {
     }
 }
 } // namespace lift_005A4EB0
+
+// [0x005A3C10] sub_005A3C10 (295 bytes)
+namespace lift_005A3C10 {
+// Callees (declared with their real prototypes so the calls below type-check).
+extern void ext_005EBB60(void* self, uint32_t arg1);       // Unknown::releaseSubobjectAndForwardRange
+extern void ext_00673C20(void* self);                       // sub_00673C20 (advanceCursorSkipFlagged clone), advances iterator in place
+extern void ext_005BE990();                                 // sub_005BE990 (callback passed by address)
+extern void* ext_005B8EA0(void* out, void* first_container, void* first_node,
+                              void* last_container, void* last_node, void* fn_ptr,
+                              uint32_t offset);                 // forEachNodeCallWithOffset
+extern void ext_0059DEC0();                                 // sub_0059DEC0 (virtual dispatch thunk, callback by address)
+extern void ext_0060BB70();                                 // sub_0060BB70 (callback by address)
+extern void* ext_00596A70(void* out, void* begin_container, void* begin_node,
+                              void* end_container, void* end_node, void* fn); // forEachTreeNode
+
+// CRT _invalid_parameter_noinfo IAT slot used by the original checked-iterator asserts.
+// Those asserts are no-ops in release, so only the reference is kept here.
+extern int mem_00925134;
+
+// Checked list iterator as laid out on the stack by the original: {container, node}.
+struct ListIter {
+    uint32_t container;
+    uint32_t node;
+};
+
+// Turns a 32-bit guest address stored in a field into a host pointer.
+static inline void* addr_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::dispatchRangesAndReset
+// @class Unknown
+// @summary Releases sub-object 0x160, walks list at 0x58c, runs three range callbacks, optionally deletes owned object at 0x5ec, then resets state (1.0f at 0x604).
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x550 uint32_t field_0x550
+// @field Unknown +0x554 uint32_t listB_ptr
+// @field Unknown +0x55c uint32_t field_0x55c
+// @field Unknown +0x560 uint32_t treeC_ptr
+// @field Unknown +0x58c uint32_t field_0x58c
+// @field Unknown +0x590 uint32_t list_head_next
+// @field Unknown +0x598 uint32_t field_0x598
+// @field Unknown +0x59c uint32_t listA_ptr
+// @field Unknown +0x5ec uint32_t owned_obj
+// @field Unknown +0x5f4 uint32_t field_0x5f4
+// @field Unknown +0x604 float field_0x604
+void fn_005A3C10(void* self, uint32_t arg1) {
+    (void)&mem_00925134;
+    auto* base = reinterpret_cast<uint8_t*>(self);
+
+    // 1) Release sub-object at +0x160 with arg1.
+    ext_005EBB60(base + 0x160, arg1);
+
+    // 2) Walk the list whose sentinel/next pointer lives at +0x590.
+    //    Iterator starts at {head=&this+0x58c, node=*(*(this+0x590))}.
+    ListIter it{};
+    it.container = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x58c));
+    it.node = lift_field<uint32_t>(addr_ptr(lift_field<uint32_t>(self, 0x590)), 0);
+
+    while (it.node != lift_field<uint32_t>(self, 0x590)) {
+        uint32_t element = lift_field<uint32_t>(addr_ptr(it.node), 0x28);
+        ext_005EBB60(addr_ptr(element), arg1);
+        ext_00673C20(&it);
+    }
+
+    // 3) Range from listA (+0x59c) with callback 0x005BE990.
+    {
+        uint32_t listA = lift_field<uint32_t>(self, 0x59c);
+        uint8_t result[32]{};
+        ext_005B8EA0(result,
+                     base + 0x598,
+                     addr_ptr(lift_field<uint32_t>(addr_ptr(listA), 0)),
+                     base + 0x598,
+                     addr_ptr(listA),
+                     reinterpret_cast<void*>(&ext_005BE990),
+                     0);
+    }
+
+    // 4) Range from listB (+0x554) with callback 0x0059DEC0.
+    {
+        uint32_t listB = lift_field<uint32_t>(self, 0x554);
+        uint8_t result[32]{};
+        ext_005B8EA0(result,
+                     base + 0x550,
+                     addr_ptr(lift_field<uint32_t>(addr_ptr(listB), 0)),
+                     base + 0x550,
+                     addr_ptr(listB),
+                     reinterpret_cast<void*>(&ext_0059DEC0),
+                     0);
+    }
+
+    // 5) Tree range from treeC (+0x560) with callback 0x0060BB70.
+    {
+        uint32_t treeC = lift_field<uint32_t>(self, 0x560);
+        uint8_t result[32]{};
+        ext_00596A70(result,
+                     base + 0x55c,
+                     addr_ptr(lift_field<uint32_t>(addr_ptr(treeC), 0)),
+                     base + 0x55c,
+                     addr_ptr(treeC),
+                     reinterpret_cast<void*>(&ext_0060BB70));
+    }
+
+    // 6) If an owned object is present, call its vtable slot 0 with flag 1
+    //    (scalar-deleting destructor convention).
+    uint32_t owned = lift_field<uint32_t>(self, 0x5ec);
+    if (owned != 0) {
+        uint32_t vtbl = lift_field<uint32_t>(addr_ptr(owned), 0);
+        uint32_t slot0 = lift_field<uint32_t>(addr_ptr(vtbl), 0);
+        reinterpret_cast<void (*)(void*, uint32_t)>(addr_ptr(slot0))(addr_ptr(owned), 1);
+    }
+
+    // 7) Reset state.
+    lift_field<uint32_t>(self, 0x5ec) = 0;
+    lift_field<float>(self, 0x604) = 1.0f;
+    lift_field<uint32_t>(self, 0x5f4) = 0;
+}
+} // namespace lift_005A3C10
