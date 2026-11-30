@@ -5450,3 +5450,51 @@ void fn_00570230(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_00570230
+
+// [0x00574B10] sub_00574B10 (263 bytes)
+namespace lift_00574B10 {
+extern int mem_00925098;
+extern int mem_00925120;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern const char mem_0092AB78[];
+
+using StringFindFirstOfFn = unsigned int(__thiscall*)(const void* self, const char* ptr, unsigned int off);
+using StringSubstrFn      = void*(__thiscall*)(const void* self, void* out, unsigned int off, unsigned int count);
+using StringAssignFn      = void*(__thiscall*)(void* self, const void* src);
+using StringDtorFn        = void(__thiscall*)(void* self);
+
+// @name SplitDelimited3_00574B10
+// @summary Splits a delimited string into three substrings using mem_0092AB78 as delimiter set.
+void __stdcall fn_00574B10(void* src_val, void* out1, void* out2, void* out3) {
+    // Note: in the original __stdcall ABI, src_val is a 0x1C-byte std::string passed by value;
+    // here we take a pointer to it or treat src_val as its address, and destroy it at the end.
+    auto find_first_of = *reinterpret_cast<StringFindFirstOfFn*>(&mem_00925098);
+    auto substr        = *reinterpret_cast<StringSubstrFn*>(&mem_00925120);
+    auto assign        = *reinterpret_cast<StringAssignFn*>(&mem_00924FDC);
+    auto dtor          = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    alignas(8) unsigned char tmp[0x1C];
+
+    unsigned int pos1 = find_first_of(src_val, mem_0092AB78, 0);
+    substr(src_val, tmp, 0, pos1);
+    assign(out1, tmp);
+    dtor(tmp);
+
+    unsigned int start2 = pos1 + 1;
+    unsigned int pos2   = find_first_of(src_val, mem_0092AB78, start2);
+    unsigned int len2   = pos2 - start2;
+    substr(src_val, tmp, start2, len2);
+    assign(out2, tmp);
+    dtor(tmp);
+
+    unsigned int src_len = *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(src_val) + 0x14);
+    unsigned int start3  = start2 + len2 + 1;
+    unsigned int len3    = src_len - start3;
+    substr(src_val, tmp, start3, len3);
+    assign(out3, tmp);
+    dtor(tmp);
+
+    dtor(src_val);
+}
+} // namespace lift_00574B10
