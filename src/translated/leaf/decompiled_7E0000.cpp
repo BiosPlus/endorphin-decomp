@@ -650,3 +650,53 @@ void __attribute__((thiscall)) sub_007E48D0(float* self, const float* a, const f
     self[14] = b[8] * t0 + b[9] * t1 + b[10] * t2;
 }
 } // namespace lift_007E48D0
+
+// [0x007E6300]
+namespace lift_007E6300 {
+extern uint32_t mem_0093C1A8;
+extern uint32_t mem_0099D148;
+extern double mem_00958CC8;
+
+// @name sub_007E6300
+// @summary Compute min/max bounds across 3 axis pairs using bitmask and quadratic threshold checks
+void sub_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg4, float* arg5) {
+    *(uint32_t*)arg4 = mem_0093C1A8;
+    *(uint32_t*)arg5 = mem_0099D148;
+    double c_const = mem_00958CC8;
+    uint32_t mask = *(uint32_t*)((char*)arg0 + 0x18);
+
+    for (int32_t edi = 0; edi < 3; ++edi) {
+        int32_t esi = (1 << edi) & 3;
+        float local3 = arg1[edi * 3 + arg3];
+        float local1 = arg1[esi * 3 + arg3];
+        uint32_t edx = (mask & (1u << (edi + 2))) ? 1u : 0u;
+        float local0 = ((float**)arg0)[esi][arg3];
+
+        if ((double)arg2[edi] * c_const < (double)local3 * (double)local3) {
+            if ((mask & (1u << (esi + 2))) != 0) {
+                if (local3 > 0.0f) {
+                    if ((double)arg2[esi] * c_const >= (double)local1 * (double)local1) {
+                        *arg5 = local0;
+                    } else if (local1 < 0.0f && edx != 0) {
+                        *arg5 = local0;
+                    }
+                } else {
+                    if ((double)arg2[esi] * c_const >= (double)local1 * (double)local1) {
+                        *arg4 = local0;
+                    } else if (local1 > 0.0f && edx != 0) {
+                        *arg4 = local0;
+                    }
+                }
+            }
+        } else if (edx != 0) {
+            if ((double)arg2[esi] * c_const < (double)local1 * (double)local1) {
+                if (local1 <= 0.0f) {
+                    *arg5 = local0;
+                } else {
+                    *arg4 = local0;
+                }
+            }
+        }
+    }
+}
+} // namespace lift_007E6300
