@@ -3742,3 +3742,49 @@ uint16_t fn_007A3210(void** outObj) {
     return 0;
 }
 } // namespace lift_007A3210
+
+// [0x007AC300]
+namespace lift_007AC300 {
+// @name Unknown::initSlots_007AC300
+// @class Unknown
+// @summary Initializes callbacks and populates six indexed slot entries (1..6) with configuration flags and string descriptors, then zeroes field_0x7d4.
+// @field Unknown +0x7d4 uint32_t field_0x7d4
+
+
+struct Arg76 {
+    uint8_t data[76];
+};
+
+void __thiscall ext_0079BAA0(void* self);
+void __thiscall ext_007AA8F0(void* self, int32_t index, int32_t value);
+void __thiscall ext_007AA930(void* self, int32_t index, uint8_t value);
+void __thiscall ext_007AA950(void* self, int32_t index, uint32_t value);
+void __thiscall ext_007AA970(void* self, int32_t index, uint32_t value);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_007AA990(void* self, int32_t idx, Arg76 arg);
+void __thiscall ext_007AAA00(void* self, int32_t index, uint32_t value);
+
+static void init_slot(void* self, int32_t idx, int32_t f0, uint8_t b138, uint32_t f14c, uint32_t f194, uint32_t str_va) {
+    ext_007AA8F0(self, idx, f0);
+    ext_007AA930(self, idx, b138);
+    ext_007AA950(self, idx, f14c);
+    ext_007AA970(self, idx, f194);
+    Arg76 arg{};
+    ext_006B9D80(&arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(str_va)));
+    ext_007AA990(self, idx, arg);
+    ext_007AAA00(self, idx, 0);
+}
+
+void __thiscall fn_007AC300(void* self) {
+    ext_0079BAA0(self);
+
+    init_slot(self, 1, 1, 1, 0, 1, 0x00AB0004u);
+    init_slot(self, 4, 1, 1, 0, 1, 0x00AB08C8u);
+    init_slot(self, 5, 0, 1, 0, 0, 0x00AB08B4u);
+    init_slot(self, 6, 0, 1, 0, 2, 0x00AB08A0u);
+    init_slot(self, 2, 1, 1, 1, 1, 0x00AB0874u);
+    init_slot(self, 3, 1, 1, 1, 1, 0x00AB0850u);
+
+    lift_field<uint32_t>(self, 0x7d4) = 0;
+}
+} // namespace lift_007AC300

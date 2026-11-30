@@ -1254,6 +1254,7 @@ struct Unknown_Fields {
     // +0x15  uint8_t                  flag  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag15  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag_0x15  (evidence: 0x00728410) // CONFLICT: multiple definitions at +0x15
+    // +0x15  uint8_t                  isOpen  (evidence: 0x007285D0) // CONFLICT: multiple definitions at +0x15
     // +0x16  uint8_t                  bigEndian  (evidence: 0x00728260) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8                    field_0x16  (evidence: 0x004CCC30, 0x004CF910) // CONFLICT: multiple definitions at +0x16
     // +0x16  uint8_t                  field_0x16  (evidence: 0x006D8EE0, 0x006D9070, 0x00723A40, 0x00724190, 0x00726E20, 0x00727C80, 0x00727E30, 0x00727FE0, 0x00728880, 0x0074B080) // CONFLICT: multiple definitions at +0x16
@@ -4363,6 +4364,7 @@ struct Unknown_Fields {
     // +0x234 uint8_t                  tree_0x234  (evidence: 0x004F2590) // CONFLICT: multiple definitions at +0x234
     // +0x234 void* field_0x234 (subobject pointer; class unrecovered)  (evidence: 0x005E1310, 0x005E2C70) // CONFLICT: multiple definitions at +0x234
     // +0x238 void*                    buf_0x238  (evidence: 0x004A7870) // CONFLICT: multiple definitions at +0x238
+    // +0x238 StringMap                field_0x238  (evidence: 0x007285D0) // CONFLICT: multiple definitions at +0x238
     // +0x238 uint32_t                 field_0x238  (evidence: 0x004A7690, 0x004B01F0, 0x0078D7A0) // CONFLICT: multiple definitions at +0x238
     // +0x238 uint8_t                  field_0x238  (evidence: 0x0047CAD0, 0x0047D9F0, 0x0047DBC0, 0x00722E20, 0x00723A40) // CONFLICT: multiple definitions at +0x238
     // +0x238 void*                    field_0x238  (evidence: 0x004F1D90) // CONFLICT: multiple definitions at +0x238
@@ -5001,7 +5003,7 @@ struct Unknown_Fields {
     // +0x7CD uint8_t field_0x7cd (pointee of +0xf0)  (evidence: 0x007051B0) // CONFLICT: multiple definitions at +0x7CD
     // +0x7CD uint8_t                  field_0x7cd  (evidence: 0x00705160) // CONFLICT: multiple definitions at +0x7CD
     // +0x7D0 void* field_0x7d0 (pointee of +0xf0; subobject passed as this)  (evidence: 0x007051B0)
-    // +0x7D4 uint32_t                 field_0x7d4  (evidence: 0x007AC510)
+    // +0x7D4 uint32_t                 field_0x7d4  (evidence: 0x007AC300, 0x007AC510)
     // +0x804 std::string              field_0x804  (evidence: 0x0054FCB0)
     // +0x81C void*                    field_0x81C  (evidence: 0x00704A20, 0x0070AD00) // CONFLICT: multiple definitions at +0x81C
     // +0x81C char*                    field_0x81c  (evidence: 0x00704A70) // CONFLICT: multiple definitions at +0x81C
