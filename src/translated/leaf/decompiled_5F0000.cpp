@@ -5200,3 +5200,75 @@ void fn_005F27C0() {
     ext_005F26C0(std::string(mem_009482D0), 1);
 }
 } // namespace lift_005F27C0
+
+// [0x005F9B90]
+namespace lift_005F9B90 {
+// @name Unknown::createAndLinkSubobject
+// @class Unknown
+// @summary Initializes subobject state if global mem_00B40640 is set, creates a subobject via ext_00493E50, links it, and notifies via ext_005F51D0.
+// @field Unknown +0x4 void* field_0x4
+// @field Unknown +0xC uint8_t field_0xc
+// @field Unknown +0xE8 uint32_t field_0xe8
+// @field Unknown +0x158 uint8_t field_0x158
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1A0 int32_t field_0x1a0
+// @field Unknown +0x1C0 uint8_t field_0x1c0
+// @field Unknown +0x20C uint8_t field_0x20c
+
+
+extern void* mem_00B40640;
+extern void* mem_00924FF0;
+
+extern int32_t __cdecl ext_00594000(void);
+extern int32_t __thiscall ext_00661AA0(void* self, void* arg);
+extern void* __thiscall ext_00493E50(void* self, void* arg1, uint32_t arg2, uint32_t arg3, const char* arg4);
+extern uint32_t __thiscall ext_00584C00(void* self);
+extern void __thiscall ext_00528B90(void* self, void* peer);
+extern void __thiscall ext_005F51D0(void* self, uint32_t arg);
+
+extern void* __thiscall fn_005F9B90(void* self, uint32_t arg0) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t* ebp = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    if (mem_00B40640 != nullptr) {
+        void* edi = esi + 0x4;
+        auto vtable_edi = *reinterpret_cast<void***>(edi);
+        using VFunc1C = uint8_t(__thiscall*)(void*);
+        if (reinterpret_cast<VFunc1C>(vtable_edi[0x1c / 4])(edi) == 0) {
+            using VFunc3C = void(__thiscall*)(void*, void*);
+            reinterpret_cast<VFunc3C>(vtable_edi[0x3c / 4])(edi, mem_00B40640);
+        }
+
+        if (*reinterpret_cast<int32_t*>(esi + 0x1a0) == 0x7fffffff) {
+            *reinterpret_cast<int32_t*>(esi + 0x1a0) = ext_00661AA0(mem_00B40640, esi + 0x158);
+        }
+    }
+
+    auto vtable_esi = *reinterpret_cast<void***>(esi);
+    using VFunc24 = void*(__thiscall*)(void*);
+    void* str_obj = reinterpret_cast<VFunc24>(vtable_esi[0x24 / 4])(esi);
+
+    using CStrFn = const char*(__thiscall*)(void*);
+    const char* cstr = reinterpret_cast<CStrFn>(mem_00924FF0)(str_obj);
+
+    void* ebx = esi + 0x1c0;
+    uint32_t field_e8 = *reinterpret_cast<uint32_t*>(esi + 0xe8);
+    void* edi = ext_00493E50(ebp + 0x258, ebx, field_e8, arg0, cstr);
+
+    uint8_t* edi_bytes = static_cast<uint8_t*>(edi);
+    *reinterpret_cast<void**>(edi_bytes + 0x20) = ebx;
+    *reinterpret_cast<void**>(edi_bytes + 0x24) = esi + 0x168;
+
+    auto vtable_edi = *reinterpret_cast<void***>(edi);
+    uint32_t val = ext_00584C00(esi);
+    using VFunc04 = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<VFunc04>(vtable_edi[0x4 / 4])(edi, val);
+
+    ext_00528B90(esi + 0xc, edi);
+
+    uint8_t field_20c = *(esi + 0x20c);
+    ext_005F51D0(esi, static_cast<uint32_t>(field_20c));
+
+    return edi;
+}
+} // namespace lift_005F9B90
