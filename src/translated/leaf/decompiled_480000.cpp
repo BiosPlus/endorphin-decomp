@@ -6596,3 +6596,30 @@ void fn_00489290(StdStringVal* first, StdStringVal* last, StdStringVal* dest, St
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(&val);
 }
 } // namespace lift_00489290
+
+// [0x0048A150]
+namespace lift_0048A150 {
+// @name std::_Sort_heap<std::string>
+// @summary Sorts a max-heap of std::string elements in [first, last) by repeatedly popping the largest element to the end.
+
+
+struct StdStringVal {
+    uint8_t data[0x1C];
+};
+
+extern uint32_t mem_00924FE0;
+extern void ext_00489290(StdStringVal* first, StdStringVal* last, StdStringVal* dest, StdStringVal val);
+
+void fn_0048A150(StdStringVal* first, StdStringVal* last) {
+    if (last - first <= 1) {
+        return;
+    }
+    --last;
+    while (last + 1 - first > 1) {
+        StdStringVal val{};
+        reinterpret_cast<void(*)(StdStringVal*, const StdStringVal*)>(static_cast<uintptr_t>(mem_00924FE0))(&val, last);
+        ext_00489290(first, last, last, val);
+        --last;
+    }
+}
+} // namespace lift_0048A150
