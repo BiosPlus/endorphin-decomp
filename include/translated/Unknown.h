@@ -1846,6 +1846,7 @@ struct Unknown_Fields {
     // +0x80  int32_t                  field_80  (evidence: 0x00530660) // CONFLICT: multiple definitions at +0x80
     // +0x80  void* field_0x80 (embedded object; address only, passed as this)  (evidence: 0x00709F10) // CONFLICT: multiple definitions at +0x80
     // +0x80  float                    vec4_x  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x80
+    // +0x80  void*                    vec80  (evidence: 0x0043F4C0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t*                vec_begin  (evidence: 0x005863A0) // CONFLICT: multiple definitions at +0x80
     // +0x84  uint8_t child_flag_at_0x04 (child+0x04)  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t child_count_at_0xf8 (child+0xf8)  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84

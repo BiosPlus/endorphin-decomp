@@ -8014,3 +8014,24 @@ void fn_0043F2E0(void* self, int32_t x1, int32_t y1, int32_t x2, int32_t y2, voi
     }
 }
 } // namespace lift_0043F2E0
+
+// [0x0043F4C0] sub_0043F4C0 (96 bytes)
+namespace lift_0043F4C0 {
+extern void ext_0043DA60(void* self);
+extern void ext_0043F3A0(void* self, void* obj, int flag);
+extern void (*mem_00925134)();
+
+// @name Unknown::replaceAllObjects
+// @class Unknown
+// @summary Removes all objects from the vector at +0x80, then adds each pointer from the given vector (begin +4, end +8).
+// @field Unknown +0x80 void* vec80
+void fn_0043F4C0(void* self, void* src) {
+    ext_0043DA60(self);
+    void** it = *(void***)((char*)src + 4);
+    void** end = *(void***)((char*)src + 8);
+    if (it > end) mem_00925134();
+    for (; it != end; ++it) {
+        ext_0043F3A0(self, *it, 0);
+    }
+}
+} // namespace lift_0043F4C0
