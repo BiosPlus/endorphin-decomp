@@ -7129,3 +7129,60 @@ void* __thiscall fn_00403040(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00403040
+
+// [0x00401740] sub_00401740 (184 bytes)
+namespace lift_00401740 {
+extern void ext_004478C0(void* pThis);
+extern void ext_006A5E60(const char* lpszText, uint32_t nType, uint32_t nIDHelp);
+extern void ext_006A5E72(void* pThis, int32_t nResult);
+extern int32_t ext_00468180(void);
+
+extern void* mem_00924FE8;
+extern void* mem_00924FEC;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+
+// @name Dialog::onApplyAndClose_00401740
+// @class Dialog
+// @summary Applies settings from sub-dialogs, optionally displays a message box, closes the dialog, and notifies a global object.
+// @field Dialog +0xb0 void* field_0xb0
+// @field Dialog +0xb4 void* field_0xb4
+// @field Dialog +0x164 void* field_0x164
+void __thiscall fn_00401740(void* self) {
+    alignas(4) uint8_t str_buf[0x1c];
+
+    typedef void (__thiscall* str_ctor_t)(void*);
+    typedef uint8_t (__thiscall* str_empty_t)(const void*);
+    typedef const char* (__thiscall* str_c_str_t)(const void*);
+    typedef void (__thiscall* str_dtor_t)(void*);
+
+    reinterpret_cast<str_ctor_t>(mem_00924FE8)(str_buf);
+
+    void* obj_b0 = lift_field<void*>(self, 0xb0);
+    typedef void (__thiscall* vfn_158_t)(void*);
+    void** vtbl_b0 = *reinterpret_cast<void***>(obj_b0);
+    reinterpret_cast<vfn_158_t>(vtbl_b0[0x158 / sizeof(void*)])(obj_b0);
+
+    void* obj_b4 = lift_field<void*>(self, 0xb4);
+    ext_004478C0(obj_b4);
+
+    void* obj_164 = lift_field<void*>(self, 0x164);
+    typedef void (__thiscall* vfn_13c_t)(void*, void*);
+    void** vtbl_164 = *reinterpret_cast<void***>(obj_164);
+    reinterpret_cast<vfn_13c_t>(vtbl_164[0x13c / sizeof(void*)])(obj_164, str_buf);
+
+    if (!reinterpret_cast<str_empty_t>(mem_00924FEC)(str_buf)) {
+        const char* msg = reinterpret_cast<str_c_str_t>(mem_00924FF0)(str_buf);
+        ext_006A5E60(msg, 0, 0);
+    }
+
+    ext_006A5E72(self, 0);
+
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    typedef void (__thiscall* vfn_04_t)(void*);
+    void** vtbl_global = *reinterpret_cast<void***>(global_obj);
+    reinterpret_cast<vfn_04_t>(vtbl_global[0x4 / sizeof(void*)])(global_obj);
+
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(str_buf);
+}
+} // namespace lift_00401740

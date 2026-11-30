@@ -12,6 +12,8 @@ struct Dialog_Fields {
     // +0x88  void*                    field_0x88  (evidence: 0x00416E00, 0x004478C0)
     // +0x8C  CWnd                     edit_1  (evidence: 0x00416E00) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  char[0x54]               field_0x8c  (evidence: 0x004478C0) // CONFLICT: multiple definitions at +0x8C
+    // +0xB0  void*                    field_0xb0  (evidence: 0x00401740)
+    // +0xB4  void*                    field_0xb4  (evidence: 0x00401740)
     // +0xBC  CString                  field_0xBC  (evidence: 0x004237D0)
     // +0xD4  CFont                    field_0xD4  (evidence: 0x004237D0)
     // +0xDC  CWnd                     field_0xDC  (evidence: 0x004237D0)
@@ -20,6 +22,7 @@ struct Dialog_Fields {
     // +0xFC  HWND                     field_0xFC  (evidence: 0x004237D0)
     // +0x134 char[0x54]               field_0x134  (evidence: 0x004478C0)
     // +0x154 void*                    checkbox_hwnd  (evidence: 0x00416E00)
+    // +0x164 void*                    field_0x164  (evidence: 0x00401740)
     // +0x188 char[0x54]               field_0x188  (evidence: 0x004478C0)
     // +0x1DC CWnd                     edit_3  (evidence: 0x00416E00)
     // +0x1FC void*                    field_0x1fc  (evidence: 0x004478C0)
