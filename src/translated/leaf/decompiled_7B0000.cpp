@@ -4669,3 +4669,14 @@ int32_t fn_007BD4E0(void* self) {
     return 1;
 }
 } // namespace lift_007BD4E0
+
+// [0x007B4F10]
+namespace lift_007B4F10 {
+// @name sub_007B4F10
+// @summary Data table misidentified as code (no return instruction)
+
+void sub_007B4F10() {
+    volatile int not_code = 0;
+    (void)not_code;
+}
+} // namespace lift_007B4F10
