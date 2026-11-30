@@ -3214,3 +3214,85 @@ uint32_t __cdecl sub_0079B680(void* self, uint32_t count, uint32_t errCtx) {
     return 1;
 }
 } // namespace lift_0079B680
+
+// [0x0079BAA0]
+namespace lift_0079BAA0 {
+extern void __cdecl ext_006D80A0(void);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int __cdecl ext_006A6C87(void(__cdecl* func)(void));
+extern void __thiscall ext_006B9D70(void* self);
+
+extern uint8_t mem_00B5D2C0;
+extern uint8_t mem_00B60F60;
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B60FC8;
+extern uint32_t mem_00B60FCC;
+extern double mem_00B60FC0;
+
+static uint32_t __cdecl sub_0079BAD0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t arg6)
+{
+    return arg6;
+}
+
+static void __cdecl sub_0079BAF0(void)
+{
+    ext_006B9D80(&mem_00B60F60, reinterpret_cast<const char*>(&mem_00B5D2C0));
+}
+
+static void __cdecl sub_0079BB10(void)
+{
+    ext_006B9D70(&mem_00B60F60);
+}
+
+static int __cdecl sub_0079BB00(void)
+{
+    return ext_006A6C87(&sub_0079BB10);
+}
+
+static int __cdecl sub_0079BAE0(void)
+{
+    sub_0079BAF0();
+    return sub_0079BB00();
+}
+
+static void __cdecl sub_0079BB30(void)
+{
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B60FC8 = src[0];
+    mem_00B60FCC = src[1];
+}
+
+static void __cdecl sub_0079BB20(void)
+{
+    sub_0079BB30();
+}
+
+static void __cdecl sub_0079BB60(void)
+{
+    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B60FC0 = -(*src);
+}
+
+static void __cdecl sub_0079BB50(void)
+{
+    sub_0079BB60();
+}
+
+// @name initCallbacks_0079BAA0
+// @summary Initializes callback pointers at offsets 0xE0..0xEC on the object.
+// @field Object +0xE0 uint32_t field_0xE0
+// @field Object +0xE4 uint32_t field_0xE4
+// @field Object +0xE8 uint32_t field_0xE8
+// @field Object +0xEC uint32_t field_0xEC
+void __thiscall sub_0079BAA0(void* self)
+{
+    const uint32_t cb = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sub_0079BAD0));
+    lift_field<uint32_t>(self, 0xE0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ext_006D80A0));
+    lift_field<uint32_t>(self, 0xE4) = cb;
+    lift_field<uint32_t>(self, 0xE8) = cb;
+    lift_field<uint32_t>(self, 0xEC) = cb;
+    (void)&sub_0079BAE0;
+    (void)&sub_0079BB20;
+    (void)&sub_0079BB50;
+}
+} // namespace lift_0079BAA0
