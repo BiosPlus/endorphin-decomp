@@ -2616,3 +2616,93 @@ void __stdcall sub_007F2440(
     } while (remaining != 0);
 }
 } // namespace lift_007F2440
+
+// [0x007F6880]
+namespace lift_007F6880 {
+float ext_007F6750(const float* a, const float* b, const float* c, const float* d);
+    void ext_007F6850(void* list, void* node);
+    void* ext_007F6810(void* list, const float* point);
+    void* ext_007F6830(void* node, void* newNode);
+
+static inline float scalarTripleProduct(const float* a, const float* b, const float* c, const float* d) {
+    float bax = b[0] - a[0];
+    float bay = b[1] - a[1];
+    float baz = b[2] - a[2];
+    float cax = c[0] - a[0];
+    float cay = c[1] - a[1];
+    float caz = c[2] - a[2];
+    float cx = bay * caz - baz * cay;
+    float cy = baz * cax - bax * caz;
+    float cz = bax * cay - bay * cax;
+    return cx * d[0] + cy * d[1] + cz * d[2];
+}
+
+// @name insertHullVertex
+// @summary Inserts a point into a convex hull's doubly-linked vertex loop, removing occluded vertices and updating edge weights.
+// @field HullList +0x04 void* head
+// @field HullNode +0x00 float* point
+// @field HullNode +0x04 float weight
+// @field HullNode +0x08 HullNode* next
+// @field HullNode +0x0C HullNode* prev
+void fn_007F6880(void* list, const float* point, const float* normal) {
+    uint8_t* head = lift_field<uint8_t*>(list, 0x04);
+    uint8_t* cur = lift_field<uint8_t*>(head, 0x08);
+    uint8_t* next = lift_field<uint8_t*>(cur, 0x08);
+
+    float initial = ext_007F6750(
+        lift_field<const float*>(head, 0x00),
+        point,
+        lift_field<const float*>(cur, 0x00),
+        normal
+    );
+    bool prevPositive = (initial > 0.0f);
+
+    uint8_t* startNode = nullptr;
+    uint8_t* endNode = nullptr;
+
+    while (true) {
+        float val = scalarTripleProduct(
+            lift_field<const float*>(cur, 0x00),
+            point,
+            lift_field<const float*>(next, 0x00),
+            normal
+        );
+        bool curPositive = !(val < 0.0f);
+        if (curPositive != prevPositive) {
+            if (curPositive) {
+                endNode = cur;
+            } else {
+                startNode = cur;
+            }
+        }
+        prevPositive = curPositive;
+        if (cur == head) {
+            break;
+        }
+        cur = next;
+        next = lift_field<uint8_t*>(cur, 0x08);
+    }
+
+    if (!startNode) {
+        return;
+    }
+
+    uint8_t* node = lift_field<uint8_t*>(startNode, 0x08);
+    while (node != endNode) {
+        ext_007F6850(list, node);
+        node = lift_field<uint8_t*>(startNode, 0x08);
+    }
+
+    uint8_t* newNode = static_cast<uint8_t*>(ext_007F6810(list, point));
+    ext_007F6830(startNode, newNode);
+
+    const float* startPt = lift_field<const float*>(startNode, 0x00);
+    const float* endPt = lift_field<const float*>(endNode, 0x00);
+    const float* prevPt = lift_field<const float*>(lift_field<uint8_t*>(startNode, 0x0C), 0x00);
+    const float* endNextPt = lift_field<const float*>(lift_field<uint8_t*>(endNode, 0x08), 0x00);
+
+    lift_field<float>(newNode, 0x04) = scalarTripleProduct(startPt, point, endPt, normal);
+    lift_field<float>(startNode, 0x04) = scalarTripleProduct(prevPt, startPt, point, normal);
+    lift_field<float>(endNode, 0x04) = scalarTripleProduct(point, endPt, endNextPt, normal);
+}
+} // namespace lift_007F6880
