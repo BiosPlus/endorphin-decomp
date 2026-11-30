@@ -6071,3 +6071,46 @@ extern void* fn_006FE6A0(void* out, const char* path) {
     return out;
 }
 } // namespace lift_006FE6A0
+
+// [0x006FED50]
+namespace lift_006FED50 {
+extern uint8_t mem_00AA9444[];
+
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __cdecl ext_006FEFF0(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __cdecl ext_006FE6A0(void* out, const char* src);
+extern int32_t __thiscall ext_006B99C0(void* self);
+extern void* __thiscall ext_006BA920(void* self, void* dst, uint32_t count);
+
+// @name extractRelativeDirname_006FED50
+// @summary Extracts the directory portion of a path (falling back to CWD if empty), strips the drive/UNC root prefix, and stores the result in out_str.
+void* __cdecl fn_006FED50(void* out_str, const char* path) {
+    alignas(4) uint8_t dirStr[0x4c];
+    alignas(4) uint8_t tmpStr[0x4c];
+
+    ext_006FE610(dirStr, path);
+
+    if (ext_006B9950(dirStr) != 0) {
+        void* cwdPtr = ext_006FEFF0(tmpStr);
+        ext_006B9E60(dirStr, cwdPtr);
+        ext_006B9D70(tmpStr);
+    } else {
+        ext_006BA220(dirStr, reinterpret_cast<const char*>(mem_00AA9444));
+    }
+
+    void* rootPtr = ext_006FE6A0(tmpStr, path);
+    int32_t rootLen = ext_006B99C0(rootPtr);
+    int32_t dirLen = ext_006B99C0(dirStr);
+
+    ext_006BA920(dirStr, out_str, static_cast<uint32_t>(dirLen - rootLen));
+
+    ext_006B9D70(tmpStr);
+    ext_006B9D70(dirStr);
+
+    return out_str;
+}
+} // namespace lift_006FED50
