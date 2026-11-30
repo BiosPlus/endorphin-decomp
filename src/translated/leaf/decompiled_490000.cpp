@@ -7374,3 +7374,22 @@ void* __thiscall fn_004953D0(void* self) {
     return self;
 }
 } // namespace lift_004953D0
+
+// [0x0049CCE0]
+namespace lift_0049CCE0 {
+extern uint8_t mem_0093F198[];
+extern uint8_t (__thiscall *mem_00924FEC)(const void*);
+extern void* (__cdecl *mem_00924E94)(void*, const void*);
+extern void* __cdecl ext_00435D00(void* os, const void* str);
+
+// @name streamLabeledStringIfNonEmpty
+// @summary Streams a label and a non-empty string value separated and suffixed by a delimiter if the value is not empty.
+void __stdcall sub_0049CCE0(void* os, const void* value, const void* label) {
+    if (!mem_00924FEC(value)) {
+        os = mem_00924E94(os, label);
+        os = ext_00435D00(os, mem_0093F198);
+        os = mem_00924E94(os, value);
+        ext_00435D00(os, mem_0093F198);
+    }
+}
+} // namespace lift_0049CCE0
