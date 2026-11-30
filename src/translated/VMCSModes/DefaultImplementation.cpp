@@ -2660,3 +2660,196 @@ void fn_004FBF60(void* self) {
     }
 }
 } // namespace lift_004FBF60
+
+// [0x004FA330]
+namespace lift_004FA330 {
+// @name VMCSModes::DefaultImplementation::vfunc_3
+// @class VMCSModes::DefaultImplementation
+// @summary Resolves the active object chain from self+0x8, optionally pins a sub-object under a global refcount, runs the matrix/vector transform pipeline over the element list returned by the lookup vfunc, then tears down the local state.
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern int32_t ext_00594000(void);
+extern void ext_0065D120(void* self);
+extern void ext_005B0CA0(void* self);
+extern void ext_0065C830(void* self, uint32_t a, uint32_t b);
+extern void* ext_005B11F0(void* self);
+extern float* ext_004F9950(void* self);
+extern void* ext_0067E110(void* self);
+extern void ext_0067DB10(void* self, const void* src);
+extern uint32_t ext_004FA2F0(void* self, uint32_t arg);
+extern void ext_005A17D0(void* self, void* a, uint32_t b);
+extern void ext_0059B5A0(void* self);
+extern void ext_0059B6E0(void* self);
+extern void ext_005B0D90(void* self);
+extern int32_t ext_00662F80(void* arg0, void* arg1);
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_00B40640;
+extern void (*mem_00925134)(void);
+extern const char mem_0094E058[];
+extern const char mem_0094E044[];
+extern void* mem_00924FE4; // MSVCP80 basic_string ctor thunk slot (metadata only)
+extern void* mem_00924FF4; // MSVCP80 basic_string dtor thunk slot (metadata only)
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint8_t* at(void* p, ptrdiff_t off) {
+    return static_cast<uint8_t*>(p) + off;
+}
+
+// Loads the 32-bit pointer stored at base+off.
+static inline void* ptr_at(void* base, ptrdiff_t off) {
+    return as_ptr(lift_field<uint32_t>(base, off));
+}
+
+// Virtual call: vtable is read from vt_obj, `this` is self, slot is a vtable index.
+template <typename R, typename... A>
+static inline R vcall_ex(void* vt_obj, void* self, size_t slot, A... args) {
+    void** vt = *reinterpret_cast<void***>(vt_obj);
+    return reinterpret_cast<R (*)(void*, A...)>(vt[slot])(self, args...);
+}
+
+template <typename R, typename... A>
+static inline R vcall(void* obj, size_t slot, A... args) {
+    return vcall_ex<R>(obj, obj, slot, args...);
+}
+
+void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    (void)a2;
+    // Stack frame of the original function; sub-objects are built in here.
+    alignas(8) uint8_t fr[0x160] = {};
+    lift_field<uint32_t>(fr, 0x148) = a1;
+
+    const uint8_t flag3 = static_cast<uint8_t>(a3);
+    const uint8_t flag4 = static_cast<uint8_t>(a4);
+    const uint8_t flag5 = static_cast<uint8_t>(a5);
+    const uint8_t flag6 = 0; // [esp+0x15c] lies outside the declared args; treated as clear
+
+    void* owner = ptr_at(self, 0x8);
+    void* ctx = ptr_at(owner, 0x14);
+    if (ctx) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 1;
+            ext_00472350(ctx);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00666120(ptr_at(owner, 0x38));
+    void* g = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    ext_0065D120(at(g, 0xfc));
+
+    ext_005B0CA0(fr + 0x74);
+    ext_0065C830(fr + 0x7c, a1, 0);
+
+    void* ctx2 = ptr_at(owner, 0x14);
+    void* P = ext_005B11F0(ptr_at(ctx2, 0x34));
+
+    void* Q = vcall<void*>(P, 7);
+    uint32_t qb = lift_field<uint32_t>(Q, 4);
+    uint32_t qe = lift_field<uint32_t>(Q, 8);
+    bool ok = qb != 0 && (static_cast<int32_t>(qe - qb) >> 2) != 0;
+
+    if (ok) {
+        void* R = vcall<void*>(P, 7);
+        uint32_t begin = lift_field<uint32_t>(R, 4);
+        uint32_t end = lift_field<uint32_t>(R, 8);
+        if (begin > end) {
+            mem_00925134();
+        }
+        if (!(begin < end)) {
+            mem_00925134();
+        }
+        void* elem = ptr_at(as_ptr(begin), 0);
+
+        // Block A: flag3 clear.
+        if (flag3 == 0) {
+            std::memcpy(fr + 0x18, fr + 0x9c, 64);
+            void* Y = vcall<void*>(at(elem, 8), 3, mem_00B40640, fr + 0x5c);
+            float* v = ext_004F9950(Y);
+            lift_field<float>(fr, 0x48) = v[0];
+            lift_field<float>(fr, 0x4c) = v[1];
+            lift_field<float>(fr, 0x50) = v[2];
+            lift_field<float>(fr, 0x54) = 1.0f;
+            std::memcpy(fr + 0x9c, fr + 0x18, 64);
+        }
+
+        // Block C: flag4 clear.
+        if (flag4 == 0) {
+            std::memcpy(fr + 0xfc, fr + 0x9c, 64);
+            void* Y2 = vcall<void*>(at(elem, 8), 3, mem_00B40640, fr + 0x18);
+            void* Z = ext_0067E110(Y2);
+            ext_0067DB10(fr + 0x100, Z);
+            std::memcpy(fr + 0x9c, fr + 0xfc, 64);
+        }
+
+        // Block D: flag5 clear.
+        if (flag5 == 0) {
+            void* V1 = ptr_at(fr, 0x8c);
+            void* eb = at(elem, 0x160);
+            uint32_t R1 = vcall<uint32_t>(eb, 9);
+            uint32_t R2 = vcall_ex<uint32_t>(V1, fr + 0x90, 0, R1);
+            if (R2 != 0) {
+                uint32_t R3 = vcall<uint32_t>(eb, 9);
+                uint32_t R4 = ext_004FA2F0(fr + 0x90, R3);
+                std::memcpy(fr + 0x18, as_ptr(R4), 64);
+                void* Y = vcall<void*>(at(elem, 0x164), 3, mem_00B40640, fr + 0x5c);
+                float* v = ext_004F9950(Y);
+                lift_field<float>(fr, 0x48) = v[0];
+                lift_field<float>(fr, 0x4c) = v[1];
+                lift_field<float>(fr, 0x50) = v[2];
+                lift_field<float>(fr, 0x54) = 1.0f;
+                uint32_t R5 = vcall<uint32_t>(eb, 9);
+                uint32_t R6 = ext_004FA2F0(fr + 0x90, R5);
+                std::memcpy(as_ptr(R6), fr + 0x18, 64);
+            }
+        }
+
+        // Block E: flag6 clear.
+        if (flag6 == 0) {
+            void* V1 = ptr_at(fr, 0x8c);
+            void* eb = at(elem, 0x160);
+            uint32_t R1 = vcall<uint32_t>(eb, 9);
+            uint32_t R2 = vcall_ex<uint32_t>(V1, fr + 0x90, 0, R1);
+            if (R2 != 0) {
+                uint32_t R3 = vcall<uint32_t>(eb, 9);
+                uint32_t R4 = ext_004FA2F0(fr + 0x90, R3);
+                std::memcpy(fr + 0xfc, as_ptr(R4), 64);
+                void* Y = vcall<void*>(at(elem, 0x164), 3, mem_00B40640, fr + 0x18);
+                void* Z = ext_0067E110(Y);
+                ext_0067DB10(fr + 0x100, Z);
+                uint32_t R5 = vcall<uint32_t>(eb, 9);
+                uint32_t R6 = ext_004FA2F0(fr + 0x90, R5);
+                std::memcpy(as_ptr(R6), fr + 0xfc, 64);
+            }
+        }
+
+        ext_005A17D0(elem, fr + 0x7c, mem_00B40640);
+        void* g2 = as_ptr(static_cast<uint32_t>(ext_00594000()));
+        ext_0059B5A0(g2);
+        void* g3 = as_ptr(static_cast<uint32_t>(ext_00594000()));
+        ext_0059B6E0(g3);
+        ext_005B0D90(fr + 0x78);
+    } else {
+        {
+            (void)&mem_00924FE4;
+            (void)&mem_00924FF4;
+            std::string s18(mem_0094E058);
+            std::string s5c(mem_0094E044);
+            (void)ext_00662F80(&s5c, &s18);
+        }
+        ext_005B0D90(fr + 0x74);
+    }
+
+    if (ctx) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FA330
