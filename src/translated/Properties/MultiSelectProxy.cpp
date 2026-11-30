@@ -120,3 +120,19 @@ void __thiscall fn_004F27A0(void* self, uint32_t event_type) {
     }
 }
 } // namespace lift_004F27A0
+
+// [0x004EF2D0]
+namespace lift_004EF2D0 {
+// @name Properties::MultiSelectProxy::vfunc_0
+// @class Properties::MultiSelectProxy
+// @summary Forwards 3 arguments and byte field_0x5C to ext_00675DD0
+// @field Properties::MultiSelectProxy +0x5C uint8_t field_0x5C
+
+
+extern uint32_t ext_00675DD0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+uint32_t __thiscall fn_004EF2D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint32_t field_5c = lift_field<uint8_t>(self, 0x5C);
+    return ext_00675DD0(a1, a2, a3, field_5c);
+}
+} // namespace lift_004EF2D0
