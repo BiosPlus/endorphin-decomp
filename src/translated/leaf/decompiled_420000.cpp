@@ -4468,3 +4468,37 @@ void fn_00426020(void* vec, uint32_t mode) {
     }
 }
 } // namespace lift_00426020
+
+// [0x004242A0]
+namespace lift_004242A0 {
+// @name UnknownClass::fn_004242A0
+// @class UnknownClass
+// @summary Queries checkbox state at +0x78c via BM_GETCHECK, enables/disables six child controls, and calls fn_00422CF0.
+// @field UnknownClass +0x520 void* field_0x520
+// @field UnknownClass +0x78c void* field_0x78c
+// @field UnknownClass +0x8bc void* field_0x8bc
+// @field UnknownClass +0x910 void* field_0x910
+// @field UnknownClass +0x964 void* field_0x964
+// @field UnknownClass +0x9b8 void* field_0x9b8
+// @field UnknownClass +0xa0c void* field_0xa0c
+
+extern int32_t (__stdcall* mem_00925694)(void* hWnd, uint32_t msg, uint32_t wParam, int32_t lParam);
+extern void __thiscall ext_006A5FDA(void* self, uint32_t enable);
+extern void __thiscall ext_00422CF0(void* self, uint8_t flag);
+
+void __thiscall fn_004242A0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* hwnd = *reinterpret_cast<void**>(base + 0x78c);
+    int32_t state = mem_00925694(hwnd, 0xf0, 0, 0);
+    uint8_t checked = (state == 1) ? 1 : 0;
+
+    static constexpr uint32_t kControlOffsets[] = {
+        0x8bc, 0x910, 0x964, 0x520, 0x9b8, 0xa0c
+    };
+    for (uint32_t offset : kControlOffsets) {
+        ext_006A5FDA(base + offset, checked);
+    }
+
+    ext_00422CF0(self, checked);
+}
+} // namespace lift_004242A0

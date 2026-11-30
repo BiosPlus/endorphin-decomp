@@ -280,8 +280,15 @@ struct UnknownClass_Fields {
     // +0x424 void*                    field_0x424  (evidence: 0x00564600)
     // +0x478 std::string              field_0x478  (evidence: 0x005650F0)
     // +0x494 void*                    field_0x494  (evidence: 0x00564600, 0x00565010, 0x005650F0)
+    // +0x520 void*                    field_0x520  (evidence: 0x004242A0)
+    // +0x78C void*                    field_0x78c  (evidence: 0x004242A0)
     // +0x808 void*                    field_0x808  (evidence: 0x00418830)
     // +0x85C void*                    field_0x85c  (evidence: 0x00418830)
+    // +0x8BC void*                    field_0x8bc  (evidence: 0x004242A0)
     // +0x8D0 HWND                     hwnd  (evidence: 0x00418830)
+    // +0x910 void*                    field_0x910  (evidence: 0x004242A0)
+    // +0x964 void*                    field_0x964  (evidence: 0x004242A0)
+    // +0x9B8 void*                    field_0x9b8  (evidence: 0x004242A0)
+    // +0xA0C void*                    field_0xa0c  (evidence: 0x004242A0)
 };
 } // namespace lifted_layout
