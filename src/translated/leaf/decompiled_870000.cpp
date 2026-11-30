@@ -1724,3 +1724,25 @@ extern void* __cdecl fn_008722F0(void* cursor, uint8_t* out_self_closing, uint32
     return result;
 }
 } // namespace lift_008722F0
+
+// [0x00870350]
+namespace lift_00870350 {
+// @name sub_00870350
+// @summary Looks up an object by name at this+4 and delegates to ext_00685900 if found, or falls back to ext_00671F30.
+// @field Unknown +0x04 void* field_0x04
+
+
+extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str);
+extern uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2);
+extern void __cdecl ext_00671F30(uint32_t* out);
+
+uint32_t* __thiscall sub_00870350(void* this_ptr, uint32_t* out, uint32_t target_str) {
+    uint32_t found = ext_0049E2F0(reinterpret_cast<uint8_t*>(this_ptr) + 4, target_str);
+    if (found != 0) {
+        ext_00685900(reinterpret_cast<void*>(found), out, 0, 0);
+    } else {
+        ext_00671F30(out);
+    }
+    return out;
+}
+} // namespace lift_00870350
