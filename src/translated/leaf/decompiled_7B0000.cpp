@@ -4691,3 +4691,80 @@ void sub_007B8860() {
     (void)not_code;
 }
 } // namespace lift_007B8860
+
+// [0x007BD380]
+namespace lift_007BD380 {
+extern uint8_t mem_00AB21BC;
+extern uint8_t mem_00AB21EC;
+
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_00798FF0(void* self, uint32_t a2, uint32_t a3);
+extern uint32_t ext_007AF2F0(const void* self);
+extern uint32_t ext_00798840(uint8_t* self);
+
+// @name UnknownClass::setImageFormatOrCompression
+// @class UnknownClass
+// @summary Handles property commands 0x10018 (pixel format) and 0x10019 (compression), forwarding other commands to a vtable callback.
+// @field UnknownClass +0x00 uint32_t field_0x00
+// @field UnknownClass +0x188 uint32_t imageByteSize
+// @field UnknownClass +0x1cc uint8_t* field_0x1cc
+// @field UnknownClass +0x1d0 uint32_t rowByteSize
+uint32_t sub_007BD380(uint8_t* self, uint32_t cmd, uint32_t* arg) {
+    uint8_t* ctx = lift_field<uint8_t*>(self, 0x1cc);
+
+    if (cmd == 0x10018) {
+        uint32_t val = *arg;
+        lift_field<uint32_t>(ctx, 0x0) = val;
+        if (val > 3) {
+            ext_0079B140(lift_field<uint32_t>(self, 0x0),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB21BC)),
+                         val);
+            return 0;
+        }
+
+        uint32_t edi = 0;
+        uint32_t ebx = 0;
+        switch (val) {
+            case 0:
+                edi = 0x20;
+                ebx = 0x3;
+                break;
+            case 1:
+                edi = 0x10;
+                ebx = 0x2;
+                break;
+            case 2:
+                ebx = 0x1;
+                edi = 0x20;
+                ext_00798FF0(self, 0x115, ebx);
+                break;
+            case 3:
+                edi = 0x8;
+                ebx = 0x1;
+                break;
+        }
+
+        ext_00798FF0(self, 0x102, edi);
+        ext_00798FF0(self, 0x153, ebx);
+        lift_field<uint32_t>(self, 0x188) = ext_007AF2F0(self);
+        lift_field<uint32_t>(self, 0x1d0) = ext_00798840(self);
+        return 1;
+    }
+
+    if (cmd == 0x10019) {
+        uint32_t val = *arg;
+        lift_field<uint32_t>(ctx, 0x4) = val;
+        if (val == 0 || val == 1) {
+            return 1;
+        }
+        ext_0079B140(lift_field<uint32_t>(self, 0x0),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB21EC)),
+                     val);
+        return 0;
+    }
+
+    using VtableFn = uint32_t (*)(uint8_t*, uint32_t, uint32_t*);
+    VtableFn fn = lift_field<VtableFn>(ctx, 0x1c);
+    return fn(self, cmd, arg);
+}
+} // namespace lift_007BD380

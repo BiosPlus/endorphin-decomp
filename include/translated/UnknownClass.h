@@ -10,7 +10,7 @@ namespace lifted_layout {
 struct UnknownClass_Fields {
     // +0x0   void* field_0x00 (pointer to the sorted Vector)  (evidence: 0x004A54D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              field_0x00  (evidence: 0x004019B0, 0x0069C1C0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00404D70, 0x0042E820, 0x0045FF80, 0x0047D4D0, 0x0048BB60, 0x00493D80, 0x00494050, 0x004A7520, 0x004AEA80, 0x00558B10, 0x00559BF0, 0x00572C80, 0x005A6E20, 0x005AFAF0, 0x0065DC10, 0x00667FC0, 0x00668DF0, 0x00679730, 0x00682820, 0x007AA7F0, 0x007BF630, 0x00859300) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00404D70, 0x0042E820, 0x0045FF80, 0x0047D4D0, 0x0048BB60, 0x00493D80, 0x00494050, 0x004A7520, 0x004AEA80, 0x00558B10, 0x00559BF0, 0x00572C80, 0x005A6E20, 0x005AFAF0, 0x0065DC10, 0x00667FC0, 0x00668DF0, 0x00679730, 0x00682820, 0x007AA7F0, 0x007BD380, 0x007BF630, 0x00859300) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  field_0x00  (evidence: 0x004B10D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t[0x1C]            field_0x00  (evidence: 0x00476530) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00465B20, 0x00468730, 0x00475B90, 0x00492A50, 0x00502AE0, 0x00502CE0, 0x0050DD70) // CONFLICT: multiple definitions at +0x0
@@ -227,7 +227,8 @@ struct UnknownClass_Fields {
     // +0x17C uintptr_t                subobject  (evidence: 0x005E2790, 0x005E27E0, 0x005E2880, 0x005E28D0, 0x005E2920, 0x005E2970) // CONFLICT: multiple definitions at +0x17C
     // +0x17C void*                    subobject  (evidence: 0x005E29C0) // CONFLICT: multiple definitions at +0x17C
     // +0x180 int32_t                  pendingNotifyFlag  (evidence: 0x004CCB10, 0x004CCB50)
-    // +0x188 uint8_t                  field_0x188  (evidence: 0x00447590)
+    // +0x188 uint8_t                  field_0x188  (evidence: 0x00447590) // CONFLICT: multiple definitions at +0x188
+    // +0x188 uint32_t                 imageByteSize  (evidence: 0x007BD380) // CONFLICT: multiple definitions at +0x188
     // +0x190 float                    field_0x190  (evidence: 0x007C5C00)
     // +0x194 float                    field_0x194  (evidence: 0x007C5C00) // CONFLICT: multiple definitions at +0x194
     // +0x194 int32_t                  field_0x194  (evidence: 0x00565010) // CONFLICT: multiple definitions at +0x194
@@ -239,9 +240,11 @@ struct UnknownClass_Fields {
     // +0x19C float                    vec3Z  (evidence: 0x004CCB10, 0x004CCB50) // CONFLICT: multiple definitions at +0x19C
     // +0x1A4 void*                    field_0x1a4  (evidence: 0x007BBBE0)
     // +0x1CC uint32_t                 field_0x1cc  (evidence: 0x007BF630) // CONFLICT: multiple definitions at +0x1CC
+    // +0x1CC uint8_t*                 field_0x1cc  (evidence: 0x007BD380) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    field_0x1cc  (evidence: 0x007BD4A0, 0x007BD640) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void**                   field_0x1cc  (evidence: 0x007BF9C0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC UnknownDebugInfo*        info  (evidence: 0x007BFD80) // CONFLICT: multiple definitions at +0x1CC
+    // +0x1D0 uint32_t                 rowByteSize  (evidence: 0x007BD380)
     // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x007BD640)
     // +0x1DC uint8_t                  field_0x1dc  (evidence: 0x00447590)
     // +0x1E4 uint32_t                 field_0x1e4  (evidence: 0x007BD640)
