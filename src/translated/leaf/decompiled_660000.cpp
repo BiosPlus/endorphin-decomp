@@ -8711,3 +8711,88 @@ void fn_00664680(const void* src, const void* delims, void* dstA, void* dstB) {
     (void)assign(dstB, rest.buf);
 }
 } // namespace lift_00664680
+
+// [0x00664560]
+namespace lift_00664560 {
+// IAT slot for MSVCP80 std::basic_string<char>::clear()
+extern int mem_00924EA8;
+// IAT slot for MSVCP80 std::basic_string<char>::find_first_not_of(const string&, size_t)
+extern int mem_00925030;
+// IAT slot for MSVCP80 std::basic_string<char>::find_first_of(const string&, size_t)
+extern int mem_00925034;
+// IAT slot holding the address of std::basic_string<char>::npos
+extern int mem_00924EC4;
+// IAT slot for MSVCP80 std::basic_string<char>::substr(size_t, size_t)
+extern int mem_00925120;
+// IAT slot for MSVCP80 std::basic_string<char>::operator=(const string&)
+extern int mem_00924FDC;
+// IAT slot for MSVCP80 std::basic_string<char>::~basic_string()
+extern int mem_00924FF4;
+
+namespace {
+
+// sizeof(std::string) in the MSVCP80 x86 layout used by endorphin.exe.
+constexpr size_t kStdStringSize = 0x1C;
+
+using ClearFn = void(__thiscall*)(void* self);
+using DtorFn = void(__thiscall*)(void* self);
+using FindFn = uint32_t(__thiscall*)(const void* self, const void* needle, uint32_t pos);
+using SubstrFn = void*(__thiscall*)(const void* self, void* ret, uint32_t pos, uint32_t n);
+using AssignFn = void*(__thiscall*)(void* self, const void* src);
+
+template <typename F>
+F memberFromSlot(int slotValue) {
+    return reinterpret_cast<F>(static_cast<uintptr_t>(static_cast<uint32_t>(slotValue)));
+}
+
+uint32_t loadNpos() {
+    const auto nposPtr = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EC4));
+    return *reinterpret_cast<const uint32_t*>(nposPtr);
+}
+
+// Temporary std::string in a raw buffer, destroyed when the scope exits.
+struct StrTemp {
+    alignas(8) uint8_t buf[kStdStringSize];
+    ~StrTemp() { memberFromSlot<DtorFn>(mem_00924FF4)(buf); }
+};
+
+}  // namespace
+
+// @name splitOnFirstDelimiter
+// @summary Skips leading delimiters in src, copies the text before the first delimiter into dstA (or the remainder if none), and copies the text after the following delimiter run into dstB (cleared first).
+void fn_00664560(const void* src, const void* delims, void* dstA, void* dstB) {
+    (void)&mem_00924FF4;  // metadata: temporaries' dtor slot (used via StrTemp)
+    memberFromSlot<ClearFn>(mem_00924EA8)(dstB);
+
+    const uint32_t npos = loadNpos();
+    const auto findFirstNotOf = memberFromSlot<FindFn>(mem_00925030);
+    const auto findFirstOf = memberFromSlot<FindFn>(mem_00925034);
+    const auto substr = memberFromSlot<SubstrFn>(mem_00925120);
+    const auto assign = memberFromSlot<AssignFn>(mem_00924FDC);
+
+    const uint32_t first = findFirstNotOf(src, delims, 0);
+    const uint32_t cut = findFirstOf(src, delims, 0);
+
+    if (cut == npos) {
+        StrTemp rest;
+        substr(src, rest.buf, first, npos);
+        assign(dstA, rest.buf);
+        return;
+    }
+
+    {
+        StrTemp head;
+        substr(src, head.buf, first, cut);
+        assign(dstA, head.buf);
+    }
+
+    const uint32_t after = findFirstNotOf(src, delims, cut);
+    if (after == npos) {
+        return;
+    }
+
+    StrTemp tail;
+    substr(src, tail.buf, after, npos);
+    assign(dstB, tail.buf);
+}
+} // namespace lift_00664560
