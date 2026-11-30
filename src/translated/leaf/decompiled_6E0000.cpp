@@ -3646,3 +3646,53 @@ void __thiscall sub_006E98E0(void* self) {
     ext_006D2250(arr2);
 }
 } // namespace lift_006E98E0
+
+// [0x006E92B0]
+namespace lift_006E92B0 {
+// @name Unknown::AddItem_006E92B0
+// @class Unknown
+// @summary Searches the array at +0x4c for an item matching arg0 or its name; increments count if found, reports error if duplicate name, or allocates and inserts a new item.
+// @field Unknown +0x4c int32_t m_arrayCount
+// @field Unknown +0x5c void** m_arrayData
+// @field Unknown +0x94 uint8_t m_errorReporter
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void* __thiscall ext_006E8A20(void* self, uint32_t value);
+
+extern uint8_t __thiscall fn_006E92B0(void* self, uint32_t arg0) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* arr = self_bytes + 0x4c;
+    int32_t count = lift_field<int32_t>(self_bytes, 0x4c);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void** data = lift_field<void**>(self_bytes, 0x5c);
+        uint32_t* entry = static_cast<uint32_t*>(data[i]);
+        if (entry[0] == arg0) {
+            entry[1] += 1;
+            return 1;
+        }
+
+        const char* name_arg = ext_006BADB0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)));
+        void* entry_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(entry[0]));
+        const char* name_entry = ext_006BADB0(entry_obj);
+        if (std::strcmp(name_entry, name_arg) == 0) {
+            ext_006E7440(self_bytes + 0x94, 0xA);
+            return 0;
+        }
+        count = lift_field<int32_t>(arr, 0);
+    }
+
+    void* new_entry = ext_006A5C62(8);
+    if (new_entry != nullptr) {
+        new_entry = ext_006E8A20(new_entry, arg0);
+    }
+
+    int32_t insert_idx = lift_field<int32_t>(arr, 0);
+    ext_006D2170(arr, insert_idx, &new_entry);
+    return 1;
+}
+} // namespace lift_006E92B0
