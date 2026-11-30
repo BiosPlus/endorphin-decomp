@@ -558,3 +558,122 @@ void __fastcall fn_00456740(void* self) {
     }
 }
 } // namespace lift_00456740
+
+// [0x00455F80]
+namespace lift_00455F80 {
+// @name ButtonPanel::CalcDynamicLayout
+// @class ButtonPanel
+// @summary Computes dynamic layout size for the floating/docked control bar, handling drag-resizing and minimum size clamping.
+// @field ButtonPanel +0x20 void* m_hWnd
+// @field ButtonPanel +0x90 void* m_pDockContext
+// @field ButtonPanel +0xAC int32_t m_szFloat_cx
+// @field ButtonPanel +0xB0 int32_t m_szFloat_cy
+// @field ButtonPanel +0xC4 int32_t field_0xc4
+// @field ButtonPanel +0xC8 int32_t field_0xc8
+// @field ButtonPanel +0xE4 int32_t field_0xe4
+// @field ButtonPanel +0xEC int32_t field_0xec
+// @field ButtonPanel +0xF0 int32_t field_0xf0
+
+
+void* __thiscall ext_006A6046(void* self, int32_t* outSize, int32_t nLength, uint32_t dwMode);
+int __fastcall ext_00455F40(void* self);
+void* __thiscall ext_006A67A8(void* self);
+
+extern int (__stdcall* mem_00925718)(int32_t* lpPoint);
+extern int (__stdcall* mem_00925690)(void* hWnd, int32_t* lpRect);
+
+extern int32_t* __thiscall fn_00455F80(void* self, int32_t* outSize, int32_t nLength, uint32_t dwMode) {
+    if (dwMode & 0x18u) {
+        if (nLength == -1) {
+            lift_field<int32_t>(self, 0xE4) = 1;
+        }
+        ext_006A6046(self, outSize, nLength, dwMode);
+        return outSize;
+    }
+
+    if (dwMode & 0x44u) {
+        outSize[0] = lift_field<int32_t>(self, 0xAC);
+        outSize[1] = lift_field<int32_t>(self, 0xB0);
+        return outSize;
+    }
+
+    void* dockContext = lift_field<void*>(self, 0x90);
+    int32_t hitTest = lift_field<int32_t>(dockContext, 0x8C);
+
+    if (lift_field<int32_t>(self, 0xF0) == 0) {
+        if (hitTest == 0xA || hitTest == 0xB || hitTest == 0xD ||
+            hitTest == 0x10 || hitTest == 0xE || hitTest == 0x11) {
+            outSize[0] = lift_field<int32_t>(self, 0xAC);
+            outSize[1] = lift_field<int32_t>(self, 0xB0);
+            return outSize;
+        }
+    }
+
+    if (lift_field<int32_t>(self, 0xEC) == 0) {
+        if (hitTest == 0xC || hitTest == 0xF || hitTest == 0xD ||
+            hitTest == 0x10 || hitTest == 0xE || hitTest == 0x11) {
+            outSize[0] = lift_field<int32_t>(self, 0xAC);
+            outSize[1] = lift_field<int32_t>(self, 0xB0);
+            return outSize;
+        }
+    }
+
+    if (ext_00455F40(self) != 0 &&
+        (hitTest == 0xD || hitTest == 0x10 || hitTest == 0xE || hitTest == 0x11)) {
+        int32_t pt[2];
+        int32_t rcBar[4];
+        int32_t rcFrame[4];
+
+        mem_00925718(pt);
+        void* parentFrame = ext_006A67A8(self);
+        mem_00925690(lift_field<void*>(parentFrame, 0x20), rcFrame);
+        mem_00925690(lift_field<void*>(self, 0x20), rcBar);
+
+        if (hitTest == 0xD || hitTest == 0x10) {
+            int32_t minX = rcBar[2] - lift_field<int32_t>(self, 0xC4) - rcBar[0] + rcFrame[0];
+            lift_field<int32_t>(self, 0xAC) = rcBar[2] - rcBar[0] - pt[0] + rcFrame[0];
+            int32_t dragX = (pt[0] >= minX) ? minX : pt[0];
+            lift_field<int32_t>(lift_field<void*>(self, 0x90), 0x48) = dragX;
+        }
+
+        if (hitTest == 0xD || hitTest == 0xE) {
+            int32_t minY = rcBar[3] - lift_field<int32_t>(self, 0xC8) - rcBar[1] + rcFrame[1];
+            lift_field<int32_t>(self, 0xB0) = rcBar[3] - rcBar[1] - pt[1] + rcFrame[1];
+            int32_t dragY = (pt[1] >= minY) ? minY : pt[1];
+            lift_field<int32_t>(lift_field<void*>(self, 0x90), 0x4C) = dragY;
+        }
+
+        if (hitTest == 0xE || hitTest == 0x11) {
+            lift_field<int32_t>(self, 0xAC) = rcBar[2] - rcBar[0] - rcFrame[2] + pt[0];
+        }
+
+        if (hitTest == 0x10 || hitTest == 0x11) {
+            lift_field<int32_t>(self, 0xB0) = rcBar[3] - rcBar[1] - rcFrame[3] + pt[1];
+        }
+    } else {
+        if (dwMode & 0x20u) {
+            lift_field<int32_t>(self, 0xB0) = nLength;
+        } else {
+            lift_field<int32_t>(self, 0xAC) = nLength;
+        }
+    }
+
+    int32_t cx = lift_field<int32_t>(self, 0xAC);
+    int32_t minCx = lift_field<int32_t>(self, 0xC4);
+    if (cx <= minCx) {
+        cx = minCx;
+    }
+    lift_field<int32_t>(self, 0xAC) = cx;
+
+    int32_t cy = lift_field<int32_t>(self, 0xB0);
+    int32_t minCy = lift_field<int32_t>(self, 0xC8);
+    if (cy <= minCy) {
+        cy = minCy;
+    }
+    lift_field<int32_t>(self, 0xB0) = cy;
+
+    outSize[0] = lift_field<int32_t>(self, 0xAC);
+    outSize[1] = lift_field<int32_t>(self, 0xB0);
+    return outSize;
+}
+} // namespace lift_00455F80
