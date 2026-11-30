@@ -2107,3 +2107,55 @@ extern void __thiscall fn_004D9AC0(void* self) {
     ext_00586A50(childTree, 0x1000, flag);
 }
 } // namespace lift_004D9AC0
+
+// [0x004D0100]
+namespace lift_004D0100 {
+// @name Unknown::initChildSlots_004D0100
+// @class Unknown
+// @summary Creates a named child node from arg1, fills its sub-slots from self's string and offsets 0x1C/0x28/0x38/0x48, and returns the child node.
+// @field Unknown +0x1C void* field_0x1c
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x48 void* field_0x48
+
+extern uint32_t mem_00A9ED7C;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F1B0;
+extern uint32_t mem_00A9F054;
+extern uint32_t mem_00A9F37C;
+extern uint32_t mem_00A9EE44;
+
+void* __thiscall ext_006404E0(void* self, const char* name);
+void* __thiscall ext_00640110(void* self, uint32_t key);
+void __thiscall ext_00427550(void* self, const char* name);
+void* __thiscall ext_00640390(void* self, uint32_t key, int zero);
+void __cdecl ext_0067F040(void* node, void* value_ptr);
+void __cdecl ext_0067F0F0(void* node, void* value_ptr);
+
+void* __thiscall fn_004D0100(void* self, void* arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    const char* name = reinterpret_cast<const char*>(mem_00A9ED7C);
+    void* node_a = ext_006404E0(arg1, name);
+
+    void* node_b = ext_00640110(node_a, mem_00A9F838);
+    auto c_str_fn = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0);
+    const char* str = c_str_fn(self);
+    ext_00427550(&node_b, str);
+
+    void* node_c = ext_00640390(node_a, mem_00A9F1B0, 0);
+    ext_0067F040(node_c, base + 0x1C);
+
+    void* node_d = ext_00640390(node_a, mem_00A9F054, 0);
+    ext_0067F0F0(node_d, base + 0x28);
+
+    void* node_e = ext_00640390(node_a, mem_00A9F37C, 0);
+    ext_0067F0F0(node_e, base + 0x38);
+
+    void* node_f = ext_00640390(node_a, mem_00A9EE44, 0);
+    ext_0067F040(node_f, base + 0x48);
+
+    return node_a;
+}
+} // namespace lift_004D0100
