@@ -974,6 +974,7 @@ struct Unknown_Fields {
     // +0x14  void*                    ownedObject  (evidence: 0x00537AB0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObjectB  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownerObj  (evidence: 0x006B2D70) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    peer  (evidence: 0x00468AD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 prevWndProc  (evidence: 0x00458E30) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 range2_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t*                 rangeBegin  (evidence: 0x00621B70) // CONFLICT: multiple definitions at +0x14

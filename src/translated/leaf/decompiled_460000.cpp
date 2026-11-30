@@ -4678,3 +4678,30 @@ void __thiscall fn_004684D0(void* self, void* obj) {
     reinterpret_cast<void(__thiscall*)(void*)>(vt[1])(self);
 }
 } // namespace lift_004684D0
+
+// [0x00468AD0] sub_00468AD0 (49 bytes)
+namespace lift_00468AD0 {
+// Known callee 0x00473790: Unknown::updateRangeAndCommit_00473790 (Latches three dwords from src into self's range fields, recomputes the derived value under the lock at +0x154, runs a locked vtable sequence on the object at +0x30, and calls the stop check when the range grew.)
+// Original call: thiscall with ecx = peer object, one stack arg = pointer to a 12-byte range record.
+extern void ext_00473790(void* self, const void* src);
+
+// @name Unknown::commitRangeFromPeer_00468AD0
+// @class Unknown
+// @summary Copies three peer range dwords plus a flag byte into a stack record and forwards it to updateRangeAndCommit (0x00473790) on the peer object at +0x14.
+// @field Unknown +0x14 void* peer
+void fn_00468AD0(void* self, uint8_t flag) {
+    // Peer object at self+0x14. Peer offsets read here (+0x24, +0x28, +0x2c)
+    // belong to the peer's own layout, not to Unknown, so they are accessed via lift_field.
+    void* peer = lift_field<void*>(self, 0x14);
+
+    uint32_t rec[3];
+    rec[0] = lift_field<uint32_t>(peer, 0x24);
+    rec[1] = lift_field<uint32_t>(peer, 0x28);
+    rec[2] = lift_field<uint32_t>(peer, 0x2c);
+    // Original code stores the flag byte over the low byte of the third dword
+    // (little-endian store at record offset 8).
+    rec[2] = (rec[2] & 0xFFFFFF00u) | static_cast<uint32_t>(flag);
+
+    ext_00473790(peer, rec);
+}
+} // namespace lift_00468AD0
