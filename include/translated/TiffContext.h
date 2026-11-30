@@ -11,6 +11,7 @@ struct TiffContext_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40)
     // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40)
     // +0xD   uint8_t                  flagsHi  (evidence: 0x007B06F0)
+    // +0x150 uint16_t                 field_0x150  (evidence: 0x007B09C0)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40)
     // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0)
     // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0)

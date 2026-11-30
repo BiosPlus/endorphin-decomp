@@ -5172,3 +5172,49 @@ uint32_t fn_007B0E55(void* ctx, void* desc, void* dst) {
     return ext_007B06F0(ctx, desc, dst);
 }
 } // namespace lift_007B0E55
+
+// [0x007B09C0] sub_007B09C0 (128 bytes)
+namespace lift_007B09C0 {
+// Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
+extern uint32_t ext_007B06F0(void* ctx, void* entry, void* out);
+
+// @name TIFFWriteDirectoryEntryInline
+// @summary For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.
+// @field TiffDirEntry +0x04 uint32_t field_0x04
+// @field TiffDirEntry +0x08 uint32_t field_0x08
+// @field TiffContext +0x150 uint16_t field_0x150
+uint32_t fn_007B09C0(void* ctx, void* entry, void* out) {
+    const uint32_t kind = lift_field<uint32_t>(entry, 0x04);
+
+    if (kind > 2) {
+        return ext_007B06F0(ctx, entry, out) != 0 ? 1u : 0u;
+    }
+
+    const bool bigEndian = lift_field<uint16_t>(ctx, 0x150) == 0x4d4d;
+    const uint32_t value = lift_field<uint32_t>(entry, 0x08);
+    const uint16_t lo = static_cast<uint16_t>(value & 0xFFFFu);
+    const uint16_t hi = static_cast<uint16_t>(value >> 16);
+
+    if (kind == 0) {
+        return 1u;
+    }
+
+    if (bigEndian) {
+        if (kind == 1) {
+            lift_field<uint16_t>(out, 0) = hi;
+            return 1u;
+        }
+        lift_field<uint16_t>(out, 2) = lo;
+        lift_field<uint16_t>(out, 0) = hi;
+        return 1u;
+    }
+
+    if (kind == 1) {
+        lift_field<uint16_t>(out, 0) = lo;
+        return 1u;
+    }
+    lift_field<uint16_t>(out, 2) = hi;
+    lift_field<uint16_t>(out, 0) = lo;
+    return 1u;
+}
+} // namespace lift_007B09C0
