@@ -113,3 +113,29 @@ void __thiscall fn_005FB420(void* self, void* out) {
     ext_00466910(&local_obj);
 }
 } // namespace lift_005FB420
+
+// [0x005F5770] HelperGraphic::vfunc_0_off_15C (56 bytes)
+namespace lift_005F5770 {
+// Known callee 0x00661B10: sub_00661B10 (Checks if a checked iterator points to the first element of its container)
+extern uint8_t ext_00661B10(void* self);
+// Known callee 0x00661D30: Unknown::invokeIndexedElement_00661D30 (Validates an index against one of two tables selected by this+0x0C; returns the address of the indexed element)
+extern void* ext_00661D30(void* self, uint32_t index);
+// Known callee 0x005F53E0: sub_005F53E0 (44B), called on the FrameBufferPlaybackEventListener subobject (this-0x15C)
+extern void ext_005F53E0(void* self, void* arg);
+
+// @name HelperGraphic::vfunc_0_off_15C
+// @class HelperGraphic
+// @summary If the stored index at +0x44 is not the 0x7FFFFFFF sentinel and arg fails the iterator-begin check, forwards the indexed element to the listener subobject at this-0x15C.
+// @field HelperGraphic +0x44 uint32_t field_0x44
+void fn_005F5770(void* self, void* arg) {
+    uint32_t index = lift_field<uint32_t>(self, 0x44);
+    if (index == 0x7FFFFFFFu) {
+        return;
+    }
+    if (ext_00661B10(arg)) {
+        return;
+    }
+    void* element = ext_00661D30(arg, index);
+    ext_005F53E0(static_cast<uint8_t*>(self) - 0x15C, element);
+}
+} // namespace lift_005F5770
