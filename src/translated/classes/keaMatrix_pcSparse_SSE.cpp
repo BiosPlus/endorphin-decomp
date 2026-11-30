@@ -412,3 +412,149 @@ void __thiscall keaMatrix_pcSparse_SSE_vfunc_4(void* self, float* dst, const flo
     }
 }
 } // namespace lift_00801540
+
+// [0x00800FE0]
+namespace lift_00800FE0 {
+// @name keaMatrix_pcSparse_SSE::vfunc_1
+// @class keaMatrix_pcSparse_SSE
+// @summary Assemble and factorize/populate sparse 4x4 block matrix from 6x4 Jacobian blocks
+// @field keaMatrix_pcSparse_SSE +0x04 int32_t field_0x04
+// @field keaMatrix_pcSparse_SSE +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_SSE +0x1C float** field_0x1c
+// @field keaMatrix_pcSparse_SSE +0x20 float** field_0x20
+// @field keaMatrix_pcSparse_SSE +0x24 float* field_0x24
+// @field keaMatrix_pcSparse_SSE +0x28 float* field_0x28
+// @field keaMatrix_pcSparse_SSE +0x2C int32_t* field_0x2c
+// @field keaMatrix_pcSparse_SSE +0x30 int32_t* field_0x30
+
+void __thiscall fn_00800FE0(
+    void* self,
+    const float* arg0,
+    const float* arg1,
+    const int32_t* arg2,
+    const int32_t* arg3,
+    const float* arg4,
+    float arg5,
+    float arg6) {
+    int32_t N = lift_field<int32_t>(self, 0x14);
+    float* esi = lift_field<float*>(self, 0x24);
+    float* ebx = lift_field<float*>(self, 0x28);
+    float** field_0x1c = lift_field<float**>(self, 0x1C);
+    float** field_0x20 = lift_field<float**>(self, 0x20);
+    int32_t* field_0x2c = lift_field<int32_t*>(self, 0x2C);
+    int32_t* field_0x30 = lift_field<int32_t*>(self, 0x30);
+
+    int32_t block_idx = 0;
+    const int32_t* row_idx_base = arg3;
+    const int32_t* row_cnt_ptr = arg2;
+    const float* row_B_base = arg1;
+
+    for (int32_t row = 0; row < N; ++row) {
+        int32_t min_col = 0x0fffffff;
+        const float* col_A_base = arg0;
+        const int32_t* col_idx_base = arg3;
+
+        for (int32_t col = 0; col <= row; ++col) {
+            int32_t cnt_col = arg2[col];
+            int32_t cnt_row = *row_cnt_ptr;
+            float acc[4][4] = {};
+            int32_t found = 0;
+
+            if (cnt_col > 0) {
+                const float* pA = col_A_base;
+                const int32_t* pIdxA = col_idx_base;
+                for (int32_t i = 0; i < cnt_col; ++i) {
+                    int32_t idxA = *pIdxA;
+                    if (idxA != -1) {
+                        const float* pB = row_B_base;
+                        for (int32_t j = 0; j < cnt_row; ++j) {
+                            if (idxA == row_idx_base[j]) {
+                                for (int32_t k = 0; k < 6; ++k) {
+                                    const float* a = pA + k * 4;
+                                    const float* b = pB + k * 4;
+                                    for (int32_t r = 0; r < 4; ++r) {
+                                        for (int32_t c = 0; c < 4; ++c) {
+                                            acc[r][c] += a[r] * b[c];
+                                        }
+                                    }
+                                }
+                                found = 1;
+                            }
+                            pB += 24;
+                        }
+                    }
+                    pA += 24;
+                    pIdxA += 1;
+                }
+            }
+
+            if (found != 0) {
+                for (int32_t r = 0; r < 4; ++r) {
+                    for (int32_t c = 0; c < 4; ++c) {
+                        esi[r * 4 + c] = acc[r][c];
+                        ebx[r * 4 + c] = acc[r][c];
+                    }
+                }
+                field_0x1c[block_idx] = esi;
+                field_0x20[block_idx] = ebx;
+                if (col < min_col) {
+                    min_col = col;
+                }
+                esi += 16;
+                ebx += 16;
+            } else {
+                field_0x1c[block_idx] = nullptr;
+                field_0x20[block_idx] = nullptr;
+            }
+
+            col_idx_base += 8;
+            block_idx += 1;
+            col_A_base += arg2[col] * 24;
+        }
+
+        field_0x30[row] = min_col;
+        row_idx_base += 8;
+        row_B_base += (*row_cnt_ptr) * 24;
+        row_cnt_ptr += 1;
+        block_idx += (N - 1);
+    }
+
+    lift_field<float*>(self, 0x24) = esi;
+    lift_field<float*>(self, 0x28) = ebx;
+
+    float* last_p1 = esi;
+    float* last_p2 = ebx;
+    if (N > 0) {
+        for (int32_t d = 0; d < N; ++d) {
+            int32_t diag_idx = d * (N + 1);
+            last_p1 = field_0x1c[diag_idx];
+            last_p2 = field_0x20[diag_idx];
+            for (int32_t k = 0; k < 4; ++k) {
+                float val = arg4[d * 4 + k] * arg5 + arg6;
+                last_p1[k * 5] += val;
+                last_p2[k * 5] += val;
+            }
+        }
+    }
+
+    int32_t rem = ((lift_field<int32_t>(self, 0x04) - 1) & 3) + 1;
+    if (rem < 4) {
+        for (int32_t k = rem; k < 4; ++k) {
+            last_p1[k * 5] = 1.0f;
+            last_p2[k * 5] = 1.0f;
+        }
+    }
+
+    int32_t max_row = 0;
+    for (int32_t col = 0; col < N; ++col) {
+        for (int32_t row = col; row < N; ++row) {
+            if (field_0x1c[row * N + col] != nullptr) {
+                if (row > max_row) {
+                    max_row = row;
+                }
+            }
+        }
+        field_0x2c[col] = max_row;
+    }
+}
+} // namespace lift_00800FE0
