@@ -4198,3 +4198,89 @@ void __thiscall fn_00792900(void* self) {
     ext_0078D850(self);
 }
 } // namespace lift_00792900
+
+// [0x00798330]
+namespace lift_00798330 {
+void ext_0079B140(uint32_t, ...);
+uint32_t ext_0079AF50(uint32_t hMem);
+void ext_00798570(void* self, uint32_t value);
+uint32_t ext_007984B0(void* self, uint32_t buf, uint32_t size);
+uint32_t ext_00798220(void* self, uint32_t idx, uint32_t dst, uint32_t n, uint32_t ctx);
+void ext_007AF0C0(uint8_t* buf, uint32_t count);
+
+// @name Unknown::loadIndexedData
+// @class Unknown
+// @summary Loads or maps indexed data into the object's buffer, optionally applying a byte lookup table, and dispatches.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x0c uint32_t flags
+// @field Unknown +0x4a uint16_t field_0x4a
+// @field Unknown +0xd0 uint32_t* offsets
+// @field Unknown +0xd4 int32_t* sizes
+// @field Unknown +0x16c uint32_t field_0x16c
+// @field Unknown +0x1d8 uint32_t buffer
+// @field Unknown +0x1dc int32_t bufferSize
+// @field Unknown +0x1e8 uint32_t basePtr
+// @field Unknown +0x1ec uint32_t totalSize
+uint32_t fn_00798330(void* self, uint32_t idx) {
+    int32_t* sizes = lift_field<int32_t*>(self, 0xd4);
+    int32_t size = sizes[idx];
+    if (size <= 0) {
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00aaf844u, (uint32_t)size, idx);
+        return 0;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x0c);
+    uint16_t mask = lift_field<uint16_t>(self, 0x4a);
+    if ((flags & 0x800u) != 0 && ((flags & mask) != 0 || (flags & 0x100u) != 0)) {
+        if ((flags & 0x200u) != 0) {
+            uint32_t hMem = lift_field<uint32_t>(self, 0x1d8);
+            if (hMem != 0) {
+                ext_0079AF50(hMem);
+            }
+        }
+        flags = lift_field<uint32_t>(self, 0x0c) & ~0x200u;
+        lift_field<uint32_t>(self, 0x0c) = flags;
+
+        uint32_t* offsets = lift_field<uint32_t*>(self, 0xd0);
+        uint32_t offset = offsets[idx];
+        uint32_t totalSize = lift_field<uint32_t>(self, 0x1ec);
+        if (offset + (uint32_t)size > totalSize) {
+            ext_0079B140(0x0099740cu, 0x00aaf94cu, lift_field<uint32_t>(self, 0x00), idx, totalSize - offset, (uint32_t)size);
+            lift_field<uint32_t>(self, 0x16c) = 0xffffffffu;
+            return 0;
+        }
+
+        uint32_t basePtr = lift_field<uint32_t>(self, 0x1e8);
+        lift_field<int32_t>(self, 0x1dc) = size;
+        lift_field<uint32_t>(self, 0x1d8) = offsets[idx] + basePtr;
+        ext_00798570(self, idx);
+        return 1;
+    }
+
+    if (size > lift_field<int32_t>(self, 0x1dc)) {
+        lift_field<uint32_t>(self, 0x16c) = 0xffffffffu;
+        if ((flags & 0x200u) == 0) {
+            ext_0079B140(0x0099740cu, 0x00aaf920u, lift_field<uint32_t>(self, 0x00), idx);
+            return 0;
+        }
+        uint32_t rounded = (((uint32_t)size + 0x3ffu) >> 10) << 10;
+        if (ext_007984B0(self, 0, rounded) == 0) {
+            return 0;
+        }
+    }
+
+    uint32_t buf = lift_field<uint32_t>(self, 0x1d8);
+    if (ext_00798220(self, idx, buf, (uint32_t)size, 0x0099740cu) != (uint32_t)size) {
+        return 0;
+    }
+
+    flags = lift_field<uint32_t>(self, 0x0c);
+    mask = lift_field<uint16_t>(self, 0x4a);
+    if ((flags & mask) == 0 && (flags & 0x100u) == 0) {
+        ext_007AF0C0(reinterpret_cast<uint8_t*>((uintptr_t)lift_field<uint32_t>(self, 0x1d8)), (uint32_t)size);
+    }
+
+    ext_00798570(self, idx);
+    return 1;
+}
+} // namespace lift_00798330
