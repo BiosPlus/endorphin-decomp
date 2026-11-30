@@ -920,3 +920,26 @@ bool __thiscall sub_00871130(void* self, void* dst_str) {
     return true;
 }
 } // namespace lift_00871130
+
+// [0x00872830] sub_00872830 (184 bytes)
+namespace lift_00872830 {
+// IAT slot for MFC80 ord_1207 (tail-jump thunk at 0x008728E2; not reachable from the body).
+extern int mem_00924E28;
+
+// @name __allrem_00872830
+// @summary Signed 64-bit remainder (CRT __allrem); result takes the sign of the dividend.
+extern int64_t __stdcall fn_00872830(int64_t dividend, int64_t divisor) {
+    (void)&mem_00924E28; // metadata-only reference to the IAT thunk slot
+
+    const bool neg_dividend = dividend < 0;
+    // Magnitudes computed in unsigned space to avoid UB on INT64_MIN.
+    const uint64_t n = neg_dividend ? uint64_t{0} - static_cast<uint64_t>(dividend)
+                                    : static_cast<uint64_t>(dividend);
+    const uint64_t d = divisor < 0 ? uint64_t{0} - static_cast<uint64_t>(divisor)
+                                   : static_cast<uint64_t>(divisor);
+
+    const uint64_t r = n % d; // divide by zero traps, as the original does
+    const uint64_t result = neg_dividend ? uint64_t{0} - r : r;
+    return static_cast<int64_t>(result);
+}
+} // namespace lift_00872830
