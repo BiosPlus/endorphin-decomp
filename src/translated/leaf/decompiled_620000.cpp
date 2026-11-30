@@ -8073,3 +8073,81 @@ void fn_0062BA60(void* first, void* last, void* src) {
     } while (p != end);
 }
 } // namespace lift_0062BA60
+
+// [0x0062B930] sub_0062B930 (204 bytes)
+namespace lift_0062B930 {
+// @name CopyRangeBackward_0062B930
+// @summary Copies [first,last) of 16-byte elements backward so they end at d_last, releasing old refcounted slots and cloning new ones via vtable calls; returns the new destination begin, or d_last when the range is empty.
+// @field RangeElement +0x00 uint32_t field_0x00
+// @field RangeElement +0x04 uint32_t field_0x04
+// @field RangeElement +0x08 uint32_t field_0x08
+// @field RangeElement +0x0C uint32_t field_0x0C
+
+static constexpr ptrdiff_t kElemSize = 0x10;
+
+// Vtable slot 0x78: thiscall(self, arg) -- releases the old slot object.
+using SlotReleaseFn = void* (*)(void* self, void* arg);
+// Vtable slot 0x70: thiscall(self, out, arg) -- writes a dword result through out.
+using SlotCloneFn = void* (*)(void* self, void* out, void* arg);
+
+static inline void* slot_ptr(void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+static inline void set_slot_ptr(void* base, ptrdiff_t off, void* v) {
+    lift_field<uint32_t>(base, off) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v));
+}
+
+static inline void* vtable_slot(void* obj, ptrdiff_t slot) {
+    void* vtable = slot_ptr(obj, 0);
+    return slot_ptr(vtable, slot);
+}
+
+static inline void call_release(void* obj, void* arg) {
+    reinterpret_cast<SlotReleaseFn>(vtable_slot(obj, 0x78))(obj, arg);
+}
+
+static inline void call_clone(void* obj, uint32_t* out, void* arg) {
+    reinterpret_cast<SlotCloneFn>(vtable_slot(obj, 0x70))(obj, out, arg);
+}
+
+uint8_t* fn_0062B930(uint8_t* first, uint8_t* last, uint8_t* d_last) {
+    if (first == last) {
+        return d_last;
+    }
+
+    uint8_t* src = last;
+    uint8_t* dst = d_last;
+    do {
+        src -= kElemSize;
+        dst -= kElemSize;
+        if (dst != src) {
+            // Slot 0x04: refcounted object; result of clone becomes dst+0x00.
+            void* old4 = slot_ptr(dst, 0x04);
+            if (old4) {
+                call_release(old4, dst);
+            }
+            set_slot_ptr(dst, 0x04, slot_ptr(src, 0x04));
+            uint32_t value0 = 0;
+            if (void* obj4 = slot_ptr(src, 0x04)) {
+                call_clone(obj4, &value0, src);
+            }
+            lift_field<uint32_t>(dst, 0x00) = value0;
+
+            // Slot 0x0C: refcounted object; result of clone becomes dst+0x08.
+            void* old12 = slot_ptr(dst, 0x0C);
+            if (old12) {
+                call_release(old12, dst + 0x08);
+            }
+            set_slot_ptr(dst, 0x0C, slot_ptr(src, 0x0C));
+            uint32_t value8 = 0;
+            if (void* obj12 = slot_ptr(src, 0x0C)) {
+                call_clone(obj12, &value8, src + 0x08);
+            }
+            lift_field<uint32_t>(dst, 0x08) = value8;
+        }
+    } while (src != first);
+
+    return dst;
+}
+} // namespace lift_0062B930
