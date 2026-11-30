@@ -4050,3 +4050,59 @@ void fn_00726030(void* args) {
     ext_006B9D70(args);
 }
 } // namespace lift_00726030
+
+// [0x00726180] sub_00726180 (352 bytes)
+namespace lift_00726180 {
+extern void* ext_006B9D80(void* self, const char* s);
+extern int32_t ext_006B99C0(void* self);
+extern int32_t ext_006E7460(void* self);
+extern void* ext_006B9EC0(void* self, const char* s);
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern void* ext_006B9E60(void* self, void* arg);
+extern void ext_006B9D70(void* self);
+// Constant C string "?|/?*"
+extern int mem_00AACFD4;
+
+// Reinterpret a 32-bit pointer value returned by an int32_t-typed getter as a byte pointer.
+static inline uint8_t* lift_ptr(int32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::buildXorMixedStringByValue_00726180
+// @class Unknown
+// @summary Seeds the target string from args[0] XOR 0x40, then for i in [1,n) appends (args[i-1] ^ args[i] ^ key[i % key.len]) where key is "?|/?*"; args is a 0x50-byte by-value string block.
+// @field Unknown +0x00 char* str_data
+// @field Unknown +0x04 int32_t str_len
+// @field Unknown +0x4c void* target_str
+void fn_00726180(void* args) {
+    // Temporary string objects (X = key "?|/?*", Y = per-iteration temp). Sized to the original frame slots.
+    alignas(8) uint8_t x_str[0x4c];
+    alignas(8) uint8_t y_str[0x4c];
+    uint8_t ch[2] = {0, 0};
+    uint8_t seed[2] = {0, 0};
+
+    // Destination string object lives inside the argument block at +0x4c.
+    void* const target = lift_field<void*>(args, 0x4c);
+
+    ext_006B9D80(x_str, reinterpret_cast<const char*>(&mem_00AACFD4));  // X = "?|/?*"
+    const int32_t n = ext_006B99C0(args);                               // arg length
+    const int32_t key_len = ext_006B99C0(x_str);                        // key length
+
+    seed[0] = static_cast<uint8_t>(*lift_ptr(ext_006E7460(args)) ^ 0x40);
+    ext_006B9EC0(target, reinterpret_cast<const char*>(seed));
+
+    for (int32_t i = 1; i < n; ++i) {
+        const uint8_t key_ch = lift_ptr(ext_006E7460(x_str))[i % key_len];
+        const uint8_t arg_ch = lift_ptr(ext_006E7460(args))[i];
+        const uint8_t prev_ch = lift_ptr(ext_006E7460(args))[i - 1];
+        ch[0] = static_cast<uint8_t>(prev_ch ^ arg_ch ^ key_ch);
+        ch[1] = 0;
+        ext_006BA0C0(y_str, target, reinterpret_cast<const char*>(ch));
+        ext_006B9E60(target, y_str);
+        ext_006B9D70(y_str);
+    }
+
+    ext_006B9D70(x_str);
+    ext_006B9D70(args);
+}
+} // namespace lift_00726180
