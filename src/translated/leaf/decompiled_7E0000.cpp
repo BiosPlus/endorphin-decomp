@@ -349,3 +349,36 @@ int __cdecl sub_007E6480(
     return 1;
 }
 } // namespace lift_007E6480
+
+// [0x007ED4E0]
+namespace lift_007ED4E0 {
+// @name clipSegmentToBox
+// @summary Clips a 3D line segment against a box slab and appends the two clipped endpoints to an output buffer.
+
+
+extern float mem_0093F7B8;
+extern double mem_00958CC8;
+int __cdecl ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps);
+
+void sub_007ED4E0(const float* dir, const float* origin, float** outPtr, const float* box, float eps) {
+    float tMin = mem_0093F7B8;
+    float tMax = 1.0f;
+    float scaledEps = static_cast<float>(static_cast<double>(eps) * mem_00958CC8);
+
+    if (ext_007E6480(dir, nullptr, box, &tMin, &tMax, origin, scaledEps) == 0) {
+        return;
+    }
+
+    float* p0 = *outPtr;
+    float* p1 = p0 + 3;
+    *outPtr = p1 + 3;
+
+    p0[0] = dir[0] * tMin + origin[0];
+    p0[1] = dir[1] * tMin + origin[1];
+    p0[2] = dir[2] * tMin + origin[2];
+
+    p1[0] = dir[0] * tMax + origin[0];
+    p1[1] = dir[1] * tMax + origin[1];
+    p1[2] = dir[2] * tMax + origin[2];
+}
+} // namespace lift_007ED4E0
