@@ -6330,3 +6330,82 @@ void* __thiscall fn_00645CA0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00645CA0
+
+// [0x006461B0]
+namespace lift_006461B0 {
+// @name Unknown::copyCtor_006461B0
+// @class Unknown
+// @summary Copy-constructs this object from src: calls base copy constructor, installs vtable pointers, and copies fields at +0x64..+0xAB.
+// @field Unknown +0x00 void* vtable_0x00
+// @field Unknown +0x04 void* vtable_0x04
+// @field Unknown +0x08 void* vtable_0x08
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint8_t[0x40] field_0x6C
+
+
+extern void* __thiscall ext_00645CA0(void* self, const void* src);
+extern uint32_t mem_0097DF8C;
+extern uint32_t mem_0097DF74;
+extern uint32_t mem_0097DF40;
+
+void* __thiscall fn_006461B0(void* self, const void* src) {
+    ext_00645CA0(self, src);
+
+    lift_field<void*>(self, 0x00) = &mem_0097DF8C;
+    lift_field<void*>(self, 0x04) = &mem_0097DF74;
+    lift_field<void*>(self, 0x08) = &mem_0097DF40;
+
+    lift_field<uint8_t>(self, 0x64) = lift_field<const uint8_t>(src, 0x64);
+    lift_field<uint32_t>(self, 0x68) = lift_field<const uint32_t>(src, 0x68);
+    std::memcpy(static_cast<uint8_t*>(self) + 0x6C,
+                static_cast<const uint8_t*>(src) + 0x6C,
+                0x40);
+
+    return self;
+}
+} // namespace lift_006461B0
+
+// [0x00645FB0]
+namespace lift_00645FB0 {
+// @name Unknown::copyCtor_00645FB0
+// @class Unknown
+// @summary Copy-constructs this object from src: calls base copyCtor_00645CA0, installs vtable pointers at +0x00/+0x04/+0x08, copies fields at +0x64..+0xF4, and returns this.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x74 uint8_t[0x40] field_0x74
+// @field Unknown +0xB4 uint8_t[0x40] field_0xB4
+// @field Unknown +0xF4 uint32_t field_0xF4
+
+
+extern void* __thiscall ext_00645CA0(void* self, const void* src);
+
+void* __thiscall fn_00645FB0(void* self, const void* src) {
+    ext_00645CA0(self, src);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0097DBFCu;
+    lift_field<uint32_t>(self, 0x04) = 0x0097DBE4u;
+    lift_field<uint32_t>(self, 0x08) = 0x0097DBB0u;
+
+    lift_field<uint8_t>(self, 0x64) = lift_field<const uint8_t>(src, 0x64);
+    lift_field<uint32_t>(self, 0x68) = lift_field<const uint32_t>(src, 0x68);
+    lift_field<uint32_t>(self, 0x6C) = lift_field<const uint32_t>(src, 0x6C);
+    lift_field<uint8_t>(self, 0x70) = lift_field<const uint8_t>(src, 0x70);
+
+    std::memcpy(static_cast<uint8_t*>(self) + 0x74,
+                static_cast<const uint8_t*>(src) + 0x74,
+                0x40);
+    std::memcpy(static_cast<uint8_t*>(self) + 0xB4,
+                static_cast<const uint8_t*>(src) + 0xB4,
+                0x40);
+
+    lift_field<uint32_t>(self, 0xF4) = lift_field<const uint32_t>(src, 0xF4);
+
+    return self;
+}
+} // namespace lift_00645FB0
