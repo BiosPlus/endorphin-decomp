@@ -2260,3 +2260,67 @@ void __cdecl sub_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uin
     mem_00BC6676 = a4;
 }
 } // namespace lift_00860950
+
+// [0x00860700]
+namespace lift_00860700 {
+void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+uint32_t __cdecl ext_00860800(uint32_t s);
+
+extern uint32_t mem_00AB9894;
+extern uint32_t mem_00AB98A4;
+extern uint32_t mem_00BC70E4;
+extern uint32_t mem_00BC6720;
+extern uint8_t mem_00BC6648[16];
+extern uint32_t mem_00BC6724;
+extern uint32_t mem_00BC7100;
+extern uint8_t mem_00BC6588[16];
+extern uint32_t mem_00BC70EC;
+extern uint16_t mem_00BC6594;
+extern uint32_t mem_00BC6728;
+extern uint16_t mem_00BC70DC;
+
+// @name initIpxSocket
+// @summary Initializes, binds, and configures a non-blocking broadcast IPX socket if not already initialized.
+uint32_t __cdecl sub_00860700(void) {
+    uint32_t addrlen = 0x10;
+    if (mem_00AB9894 != 0) {
+        return 1;
+    }
+
+    using SocketFn = uint32_t(__stdcall*)(int32_t, int32_t, int32_t);
+    using BindFn = int32_t(__stdcall*)(uint32_t, void*, int32_t);
+    using CloseSocketFn = int32_t(__stdcall*)(uint32_t);
+    using GetSockNameFn = int32_t(__stdcall*)(uint32_t, void*, uint32_t*);
+    using NtohsFn = uint16_t(__stdcall*)(uint16_t);
+
+    uint32_t s = reinterpret_cast<SocketFn>(mem_00BC70E4)(6, 2, 0x3e8);
+    mem_00BC6720 = s;
+    if (s == 0xFFFFFFFFu) {
+        return 0;
+    }
+
+    ext_0085D510(mem_00BC6648, 0, 0x0e);
+    *reinterpret_cast<uint16_t*>(mem_00BC6648) = 6;
+
+    if (reinterpret_cast<BindFn>(mem_00BC6724)(mem_00BC6720, mem_00BC6648, 0x10) == -1) {
+        reinterpret_cast<CloseSocketFn>(mem_00BC7100)(mem_00BC6720);
+        return 0;
+    }
+
+    addrlen = 0x10;
+    if (reinterpret_cast<GetSockNameFn>(mem_00BC70EC)(mem_00BC6720, mem_00BC6588, &addrlen) == -1) {
+        reinterpret_cast<CloseSocketFn>(mem_00BC7100)(mem_00BC6720);
+        return 0;
+    }
+
+    mem_00BC70DC = reinterpret_cast<NtohsFn>(mem_00BC6728)(mem_00BC6594);
+
+    if (ext_00860800(mem_00BC6720) != 0) {
+        return 0;
+    }
+
+    mem_00AB98A4 = 1;
+    mem_00AB9894 = 1;
+    return 1;
+}
+} // namespace lift_00860700
