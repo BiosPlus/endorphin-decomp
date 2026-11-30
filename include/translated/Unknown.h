@@ -343,6 +343,7 @@ struct Unknown_Fields {
     // +0x4   float                    float4Value  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (destination operand holder; inner object's vtable slot 6 returns float* to 4 floats)  (evidence: 0x0066D190) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hDC  (evidence: 0x0042EA50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   HDC                      hdc  (evidence: 0x00419FC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x0046A550, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    headNode  (evidence: 0x00559B60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 header  (evidence: 0x0041A530, 0x0045E700) // CONFLICT: multiple definitions at +0x4

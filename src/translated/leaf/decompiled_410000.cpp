@@ -5214,3 +5214,65 @@ void* fn_00416820(void* self) {
     return self;
 }
 } // namespace lift_00416820
+
+// [0x00419FC0] sub_00419FC0 (168 bytes)
+namespace lift_00419FC0 {
+// Win32 import MSIMG32!GradientFill, read through its IAT slot.
+extern void* mem_00924E38;
+
+namespace {
+
+// Layout of GDI TRIVERTEX (16 bytes): x, y, then 16-bit Red/Green/Blue/Alpha.
+struct TriVertex16 {
+    int32_t  x;
+    int32_t  y;
+    uint16_t Red;
+    uint16_t Green;
+    uint16_t Blue;
+    uint16_t Alpha;
+};
+
+// GDI GRADIENT_RECT: indices of the two vertices.
+struct GradientRect {
+    uint32_t UpperLeft;
+    uint32_t LowerRight;
+};
+
+using GradientFillFn = int(__stdcall*)(HDC hdc, void* pVertex, uint32_t nVertex,
+                                       void* pMesh, uint32_t nCount, uint32_t ulMode);
+
+// COLORREF channel (0x00BBGGRR) expanded to a 16-bit GDI color (channel << 8).
+inline uint16_t colorChannel16(uint32_t color, int shift) {
+    return static_cast<uint16_t>(((color >> shift) & 0xFFu) << 8);
+}
+
+inline TriVertex16 makeVertex(int32_t x, int32_t y, uint32_t color) {
+    TriVertex16 v{};
+    v.x = x;
+    v.y = y;
+    v.Red = colorChannel16(color, 0);
+    v.Green = colorChannel16(color, 8);
+    v.Blue = colorChannel16(color, 16);
+    v.Alpha = 0;
+    return v;
+}
+
+} // namespace
+
+// @name drawHorizontalGradientRect_00419FC0
+// @class Unknown
+// @summary Draws a horizontal two-color gradient fill over the rect (x0,y0)-(x1,y1) on the HDC stored at +0x04 of the first argument (0 if that argument is null), going from color c0 at the left vertex to color c1 at the right vertex, via MSIMG32!GradientFill with GRADIENT_FILL_RECT_H.
+// @field Unknown +0x04 HDC hdc
+void fn_00419FC0(void* self, const int32_t* rect, uint32_t c0, uint32_t c1) {
+    HDC hdc = self ? lift_field<HDC>(self, 0x04) : nullptr;
+
+    TriVertex16 verts[2] = {
+        makeVertex(rect[0], rect[1], c0),
+        makeVertex(rect[2], rect[3], c1),
+    };
+    GradientRect mesh{0u, 1u};
+
+    auto gradientFill = *reinterpret_cast<GradientFillFn*>(&mem_00924E38);
+    gradientFill(hdc, verts, 2u, &mesh, 1u, 0u /* GRADIENT_FILL_RECT_H */);
+}
+} // namespace lift_00419FC0
