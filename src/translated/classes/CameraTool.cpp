@@ -79,3 +79,60 @@ void __thiscall CameraTool_vfunc_33(CameraTool* self) {
     lift_field<float>(this_bytes, 0x7C) = c;
 }
 } // namespace lift_005433F0
+
+// [0x00543D70]
+namespace lift_00543D70 {
+extern void ext_00543C00(void* self);
+extern void ext_00427640();
+extern void ext_0046C0A0();
+extern void ext_0063EFE0();
+extern void ext_0063F530();
+extern uint32_t mem_00925424; // glIsEnabled
+extern uint32_t mem_00925438; // glDisable
+extern uint32_t mem_00925414; // glPushMatrix
+extern uint32_t mem_009253C8; // glMultMatrixf
+extern uint32_t mem_00925404; // glPopMatrix
+extern uint32_t mem_00925418; // glEnable
+extern uint32_t mem_00A9F0E0, mem_00A9F80C, mem_00A9F874, mem_00A9F978, mem_00A9FADC, mem_00A9FAF0;
+
+// @name CameraTool::vfunc_31
+// @class CameraTool
+// @summary Draws the camera tool's sub-object with GL lighting temporarily disabled, unless msg is 0x1c02.
+// @field CameraTool +0x04 uint8_t[64] field_0x04
+// @field CameraTool +0x84 void* field_0x84
+// @field CameraTool +0x98 void* field_0x98
+// @field CameraTool +0xC4 uint8_t field_0xc4
+extern void __attribute__((thiscall)) fn_00543D70(uint8_t* self, int msg, int arg2)
+{
+    typedef uint8_t(__stdcall * IsEnabledFn)(uint32_t);
+    typedef void(__stdcall * CapFn)(uint32_t);
+    typedef void(__stdcall * VoidFn)();
+    typedef void(__stdcall * MultFn)(void*);
+    typedef void(__thiscall * VFn)(void*, int);
+
+    (void)&ext_00427640; (void)&ext_0046C0A0; (void)&ext_0063EFE0; (void)&ext_0063F530;
+    (void)&mem_00A9F0E0; (void)&mem_00A9F80C; (void)&mem_00A9F874;
+    (void)&mem_00A9F978; (void)&mem_00A9FADC; (void)&mem_00A9FAF0;
+
+    if (msg == 0x1c02)
+        return;
+    uint8_t* obj = *(uint8_t**)(self + 0x84);
+    if (*(uint32_t*)(obj + 0xF8) != *(uint32_t*)(obj + 0xFC))
+        return;
+    if (*(uint8_t*)(self + 0xC4) == 0)
+        return;
+
+    uint32_t en = (*(IsEnabledFn*)&mem_00925424)(0xB50);
+    if (en)
+        (*(CapFn*)&mem_00925438)(0xB50);
+    ext_00543C00(self);
+    (*(VoidFn*)&mem_00925414)();
+    (*(MultFn*)&mem_009253C8)(self + 4);
+    void* sub = self + 0x98;
+    void** vt = *(void***)sub;
+    ((VFn)vt[0x58 / 4])(sub, 1);
+    (*(VoidFn*)&mem_00925404)();
+    if (en)
+        (*(CapFn*)&mem_00925418)(0xB50);
+}
+} // namespace lift_00543D70
