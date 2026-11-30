@@ -1919,3 +1919,29 @@ void* __thiscall fn_004FA900(void* self, void* out_str) {
     return out_str;
 }
 } // namespace lift_004FA900
+
+// [0x004FA270] VMCSModes::DefaultImplementation::vfunc_135 (58 bytes)
+namespace lift_004FA270 {
+extern void* ext_005B11F0(void* self);
+extern void* ext_004E9B30(void* self);
+
+// @name VMCSModes::DefaultImplementation::vfunc_135
+// @class VMCSModes::DefaultImplementation
+// @summary Returns true when the container reached via this->field_0x08 -> ... -> sub_004E9B30 has a non-null begin pointer and a non-empty (end - begin) range.
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+bool fn_004FA270(void* self) {
+    void* owner = lift_field<void*>(self, 0x08);
+    void* a = lift_field<void*>(owner, 0x14);
+    void* b = lift_field<void*>(a, 0x34);
+    void* obj = ext_005B11F0(b);
+    void* inner = ext_004E9B30(obj);
+
+    uint32_t begin = lift_field<uint32_t>(inner, 0x04);
+    if (begin == 0) {
+        return false;
+    }
+    uint32_t end = lift_field<uint32_t>(inner, 0x08);
+    int32_t count = static_cast<int32_t>(end - begin) >> 2;
+    return count != 0;
+}
+} // namespace lift_004FA270
