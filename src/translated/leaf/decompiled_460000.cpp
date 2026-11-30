@@ -4980,3 +4980,70 @@ extern void __thiscall fn_00469500(void* self) {
     }
 }
 } // namespace lift_00469500
+
+// [0x00462730]
+namespace lift_00462730 {
+// @name sub_00462730
+// @summary Reads selection text, maps it via string table, updates linked object state at +0x74, and updates control at +0xCC
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0xCC uint32_t field_0xCC
+
+
+    void ext_006A6238(void* self, uint32_t arg);
+    uint32_t ext_004A96E0(const void* key);
+    void ext_00462A70(void* self);
+    void ext_00462A80(void* self);
+    void ext_00462A90(void* self);
+    void ext_006A5FDA(void* self, uint32_t arg);
+    void ext_00473790(void);
+
+    extern uint32_t mem_009242FC;
+    extern uint32_t mem_00925694;
+    extern uint32_t mem_00924300;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_009242F4;
+
+void fn_00462730(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t cstr[4] = {};
+    uint8_t stdstr[28] = {};
+
+    using CtorCStringFn = void (*)(void*);
+    using SendMsgFn = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, void*);
+    using CStrGetFn = const char* (*)(void*);
+    using StdStrCtorFn = void (*)(void*, const char*);
+    using StdStrDtorFn = void (*)(void*);
+    using DtorCStringFn = void (*)(void*);
+
+    reinterpret_cast<CtorCStringFn>(static_cast<uintptr_t>(mem_009242FC))(cstr);
+
+    uint32_t hwnd = lift_field<uint32_t>(s, 0x98);
+    uint32_t msg_res = reinterpret_cast<SendMsgFn>(static_cast<uintptr_t>(mem_00925694))(hwnd, 0x147, 0, 0, cstr);
+    ext_006A6238(s + 0x78, msg_res);
+
+    const char* raw_str = reinterpret_cast<CStrGetFn>(static_cast<uintptr_t>(mem_00924300))(cstr);
+    reinterpret_cast<StdStrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(stdstr, raw_str);
+
+    uint32_t idx = ext_004A96E0(stdstr);
+
+    reinterpret_cast<StdStrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(stdstr);
+
+    void* obj74 = lift_field<void*>(s, 0x74);
+    if (idx == 0) {
+        ext_00462A90(obj74);
+        ext_006A5FDA(s + 0xCC, 0);
+    } else if (idx == 1) {
+        ext_00462A80(obj74);
+        ext_006A5FDA(s + 0xCC, 1);
+    } else if (idx == 2) {
+        ext_00462A70(obj74);
+        ext_006A5FDA(s + 0xCC, 1);
+    }
+
+    reinterpret_cast<DtorCStringFn>(static_cast<uintptr_t>(mem_009242F4))(cstr);
+    (void)&ext_00473790;
+}
+} // namespace lift_00462730
