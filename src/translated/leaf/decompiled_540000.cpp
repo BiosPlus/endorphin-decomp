@@ -4623,3 +4623,105 @@ void fn_00540720(void* self) {
     glPopMatrix();
 }
 } // namespace lift_00540720
+
+// [0x00541260]
+namespace lift_00541260 {
+// @name Unknown::exportRecord_00541260
+// @class Unknown
+// @summary Resets output record, copies header fields and four strings, then populates seven 0x54-byte records from a tree map.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x80 void* field_0x80
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0xBC void* field_0xBC
+// @field Unknown +0xD0 uint8_t field_0xD0
+// @field Unknown +0xF8 uint32_t field_0xF8
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x10C TreeMap field_0x10C
+// @field Unknown +0x130 uint32_t field_0x130
+
+
+struct MsvcString28 {
+    uint8_t data[0x1C];
+};
+
+using StringAssignFn = void* (__thiscall*)(void* dst, const void* src);
+using StringCtorCStrFn = void* (__thiscall*)(void* dst, const char* cstr);
+using GetStringFn = const void* (__thiscall*)(void* self);
+
+extern void ext_004D0050(void* self);
+extern void* ext_005DF5C0(void* self, MsvcString28 key);
+extern const char* mem_00A44BB8;
+extern const char* mem_00A44BD4;
+extern StringAssignFn mem_00924FDC;
+extern StringCtorCStrFn mem_00924FE4;
+
+namespace {
+
+inline const void* get_string_vcall(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<GetStringFn>(vtable[0x1C / 4]);
+    return fn(obj);
+}
+
+} // namespace
+
+void __thiscall fn_00541260(void* self_ptr, void* out_ptr) {
+    auto* self = static_cast<uint8_t*>(self_ptr);
+    auto* out = static_cast<uint8_t*>(out_ptr);
+
+    ext_004D0050(out);
+
+    lift_field<uint32_t>(out, 0x00) = lift_field<uint32_t>(self, 0x108);
+    lift_field<uint32_t>(out, 0x04) = lift_field<uint32_t>(self, 0xF8);
+    lift_field<uint8_t>(out, 0x0C) = lift_field<uint8_t>(self, 0x04);
+    lift_field<uint32_t>(out, 0x08) = lift_field<uint32_t>(self, 0x130);
+    lift_field<uint32_t>(out, 0x10) = lift_field<uint32_t>(self, 0x100);
+    lift_field<uint32_t>(out, 0x14) = lift_field<uint32_t>(self, 0x104);
+
+    mem_00924FDC(out + 0x18, get_string_vcall(lift_field<void*>(self, 0x08)));
+    mem_00924FDC(out + 0x34, get_string_vcall(lift_field<void*>(self, 0x44)));
+    mem_00924FDC(out + 0x50, get_string_vcall(lift_field<void*>(self, 0x80)));
+    mem_00924FDC(out + 0x6C, get_string_vcall(lift_field<void*>(self, 0xBC)));
+
+    lift_field<uint8_t>(out, 0x88) = lift_field<uint8_t>(self, 0x1C);
+    lift_field<uint8_t>(out, 0x89) = lift_field<uint8_t>(self, 0x58);
+    lift_field<uint8_t>(out, 0x8A) = lift_field<uint8_t>(self, 0x94);
+    lift_field<uint8_t>(out, 0x8B) = lift_field<uint8_t>(self, 0xD0);
+
+    void* tree_map = self + 0x10C;
+    uint8_t* rec = out + 0xB4;
+
+    for (const char* const* p = &mem_00A44BB8; p < &mem_00A44BD4; ++p) {
+        MsvcString28 key{};
+        mem_00924FE4(&key, *p);
+        void* node = ext_005DF5C0(tree_map, key);
+        if (node != nullptr) {
+            auto* n = static_cast<uint8_t*>(node);
+            mem_00924FDC(rec - 0x24, get_string_vcall(n));
+            lift_field<float>(rec - 0x08, 0) = lift_field<float>(n, 0x68);
+            lift_field<float>(rec - 0x04, 0) = lift_field<float>(n, 0x6C);
+            lift_field<float>(rec, 0x00) = lift_field<float>(n, 0x70);
+            lift_field<float>(rec, 0x04) = lift_field<float>(n, 0x80);
+            lift_field<float>(rec, 0x08) = lift_field<float>(n, 0x84);
+            lift_field<float>(rec, 0x0C) = lift_field<float>(n, 0x88);
+            lift_field<float>(rec, 0x10) = lift_field<float>(n, 0x8C);
+            lift_field<float>(rec, 0x14) = lift_field<float>(n, 0x90);
+            lift_field<float>(rec, 0x18) = lift_field<float>(n, 0x94);
+            lift_field<float>(rec, 0x1C) = lift_field<float>(n, 0x98);
+            lift_field<float>(rec, 0x20) = lift_field<float>(n, 0x9C);
+            lift_field<float>(rec, 0x24) = lift_field<float>(n, 0x74);
+            lift_field<float>(rec, 0x28) = lift_field<float>(n, 0x78);
+            lift_field<float>(rec, 0x2C) = lift_field<float>(n, 0x7C);
+        }
+        rec += 0x54;
+    }
+
+    lift_field<uint8_t>(out, 0x8D) = 1;
+}
+} // namespace lift_00541260
