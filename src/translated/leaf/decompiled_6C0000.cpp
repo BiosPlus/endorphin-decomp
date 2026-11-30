@@ -4544,3 +4544,66 @@ uint32_t fn_006CA940(void* self, uint8_t flag, float scale) {
     return 0;
 }
 } // namespace lift_006CA940
+
+// [0x006C99D0] sub_006C99D0 (112 bytes)
+namespace lift_006C99D0 {
+// Known callee 0x006DE7C0: Node::FindByPath
+extern void* __fastcall ext_006DE7C0(void* self, char* path);
+// Known callee 0x006DE970: Unknown::FindChildById
+extern void* __thiscall ext_006DE970(void* self, uint32_t id);
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t __fastcall ext_006DEEC0(void* self);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+
+// @name Unknown::resolveChainById_006C99D0
+// @class Unknown
+// @summary Resolves up to two optional path lookups via ext_006DE7C0 and an optional ID lookup via ext_006DE970 from this->field_0x4c, returning ext_006DEEC0 on the final node; on failure, calls ext_006E7440 on this+0x50 with index 0 and returns 0.
+// @field Unknown +0x4c void* field_0x4c
+int32_t __thiscall fn_006C99D0(void* self, char* a, char* b, uint32_t id) {
+    int32_t result = 0;
+    bool failed = false;
+
+    void* cur = lift_field<void*>(self, 0x4c);
+
+    // Stage 1: optional path lookup on a.
+    if (a != nullptr) {
+        cur = ext_006DE7C0(cur, a);
+    }
+    if (cur == nullptr && a != nullptr) {
+        failed = true;
+    }
+
+    // Stage 2: optional path lookup on b.
+    if (!failed) {
+        if (b != nullptr) {
+            cur = ext_006DE7C0(cur, b);
+        }
+        if (cur == nullptr && b != nullptr) {
+            failed = true;
+        }
+    }
+
+    // Stage 3: optional ID lookup on id, then getter on the resolved node.
+    if (!failed) {
+        if (id != 0) {
+            cur = ext_006DE970(cur, id);
+        }
+        if (cur == nullptr) {
+            failed = true;
+        } else {
+            result = ext_006DEEC0(cur);
+            if (result == 0) {
+                failed = true;
+            }
+        }
+    }
+
+    if (failed) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x50, 0);
+        result = 0;
+    }
+
+    return result;
+}
+} // namespace lift_006C99D0
