@@ -7892,3 +7892,56 @@ extern void* __fastcall fn_006DE7C0(void* self, char* path) {
     }
 }
 } // namespace lift_006DE7C0
+
+// [0x006DCEA0]
+namespace lift_006DCEA0 {
+// @name Unknown::findAndSelectByPath_006DCEA0
+// @class Unknown
+// @summary Iterates over child elements, resolves a node by path from arg1, updates its vtable+0x30 subobject, and passes arg1 to ext_00710B70.
+
+
+extern int32_t __fastcall ext_006DC550(void* self);
+extern void* __thiscall ext_006E6E60(void* self, void* out);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_006DC510(void* self, int32_t index);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* __fastcall ext_006DE7C0(void* self, char* path);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_00710B70(void* self, void* slot);
+
+extern void __thiscall fn_006DCEA0(void* self, void* arg1) {
+    if (!arg1) {
+        return;
+    }
+
+    int32_t count = ext_006DC550(self);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t temp_buf[80];
+        void* str_obj = ext_006E6E60(arg1, temp_buf);
+        char* path = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_006E7460(str_obj)));
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC510(self, i)));
+        void* root = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(elem)));
+        void* esi = ext_006DE7C0(root, path);
+        ext_006B9D70(temp_buf);
+
+        if (esi) {
+            void** vtable_esi = *reinterpret_cast<void***>(esi);
+            using FnGetSub = void* (__thiscall*)(void*);
+            void* edi = reinterpret_cast<FnGetSub>(vtable_esi[0x30 / 4])(esi);
+            if (edi) {
+                void** vtable_edi = *reinterpret_cast<void***>(edi);
+                using FnGetVal = int32_t (__thiscall*)(void*, void*);
+                using FnSetVal = void (__thiscall*)(void*, int32_t);
+                int32_t val = reinterpret_cast<FnGetVal>(vtable_edi[0x24 / 4])(edi, esi);
+                reinterpret_cast<FnSetVal>(vtable_edi[0x0C / 4])(edi, val);
+            }
+        }
+        count = ext_006DC550(self);
+    }
+
+    void** vtable_self = *reinterpret_cast<void***>(self);
+    using FnGetTarget = void* (__thiscall*)(void*);
+    void* target = reinterpret_cast<FnGetTarget>(vtable_self[0x0C / 4])(self);
+    ext_00710B70(target, arg1);
+}
+} // namespace lift_006DCEA0
