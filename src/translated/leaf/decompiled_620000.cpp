@@ -9496,3 +9496,58 @@ void* fn_00620C90(void* obj) {
     return result;
 }
 } // namespace lift_00620C90
+
+// [0x006295E0] sub_006295E0 (190 bytes)
+namespace lift_006295E0 {
+extern void __thiscall ext_005FF240(void* self, uint32_t arg);
+extern uint32_t* __thiscall ext_004F02C0(void* self, const uint32_t* key_ptr);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+extern uint32_t mem_00924E90; // MSVCP80!std::endl
+extern uint32_t mem_00924FA0; // MSVCP80!std::cout
+extern uint32_t mem_00924E94; // MSVCP80!std::operator<<(ostream&, const std::string&)
+extern uint32_t mem_00924E98; // MSVCP80!std::basic_ostream::operator<<(endl)
+
+typedef void*(__cdecl* PFN_OstreamInsertString)(void* os, void* str);
+typedef void*(__thiscall* PFN_OstreamInsertEndl)(void* os, uint32_t endl_fn);
+typedef void*(__thiscall* PFN_GetName)(void* obj);
+
+// @name MetaBodySensorSub::MetaBodySensorSub
+// @class MetaBodySensorSub
+// @summary Constructor: initializes MetaBodySensor base, sets vtable 0x00978244, registers in global sensor map 0x00B4F2DC, and logs registration status to std::cout.
+// @field MetaBodySensorSub +0x00 uint32_t vtable
+// @field MetaBodySensorSub +0x30 uint8_t field_0x30
+void* __thiscall fn_006295E0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+
+    ext_005FF240(self, arg0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00978244;
+    lift_field<uint8_t>(self, 0x30) = 0;
+
+    uint32_t key = arg0;
+    uint32_t* slot = ext_004F02C0(reinterpret_cast<void*>(0x00B4F2DC), &key);
+
+    void* edi = reinterpret_cast<void*>(static_cast<uintptr_t>(arg0));
+    uint32_t vtable = *reinterpret_cast<uint32_t*>(edi);
+    PFN_GetName get_name = *reinterpret_cast<PFN_GetName*>(static_cast<uintptr_t>(vtable + 0x24));
+
+    const char* msg;
+    if (*slot == 0) {
+        *slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        msg = reinterpret_cast<const char*>(0x00978210);
+    } else {
+        msg = reinterpret_cast<const char*>(0x009781E8);
+    }
+
+    void* name_str = get_name(edi);
+    void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    os = ext_00435D00(os, msg);
+    os = (*reinterpret_cast<PFN_OstreamInsertString*>(&mem_00924E94))(os, name_str);
+    (*reinterpret_cast<PFN_OstreamInsertEndl*>(&mem_00924E98))(os, mem_00924E90);
+
+    return self;
+}
+} // namespace lift_006295E0

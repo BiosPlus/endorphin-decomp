@@ -8,8 +8,10 @@
 // Recovered field layout for MetaBodySensorSub:
 namespace lifted_layout {
 struct MetaBodySensorSub_Fields {
-    // +0x0   uint32_t                 vftable  (evidence: 0x00629AA0)
-    // +0x30  float                    field_0x30  (evidence: 0x00629AA0)
+    // +0x0   uint32_t                 vftable  (evidence: 0x00629AA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x006295E0) // CONFLICT: multiple definitions at +0x0
+    // +0x30  float                    field_0x30  (evidence: 0x00629AA0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint8_t                  field_0x30  (evidence: 0x006295E0) // CONFLICT: multiple definitions at +0x30
     // +0x34  float                    field_0x34  (evidence: 0x00629AA0)
     // +0x38  float                    field_0x38  (evidence: 0x00629AA0)
     // +0x3C  float                    field_0x3c  (evidence: 0x00629AA0)
