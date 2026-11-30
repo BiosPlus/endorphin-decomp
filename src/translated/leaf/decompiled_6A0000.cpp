@@ -3678,3 +3678,91 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
     copyOut(r);
 }
 } // namespace lift_006AAAD0
+
+// [0x006A93A0]
+namespace lift_006A93A0 {
+// @name CWnd_EnableToolTips
+// @summary Enables or disables tooltip control for a window
+// @field CWnd +0x20 uint32_t m_hWnd
+// @field CWnd +0xdc uint32_t m_font
+// @field CWnd +0x174 uint32_t m_pToolTip
+// @field CWnd +0x178 uint8_t m_bToolTipsEnabled
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B16A0(void* self, void* parent);
+extern void* __cdecl ext_006A5EDE(void);
+
+extern uint32_t mem_00925694;
+
+using SendMessageA_t = uint32_t (__stdcall*)(uint32_t hwnd, uint32_t msg, uint32_t wParam, uint32_t lParam);
+
+extern void __thiscall fn_006A93A0(void* self, uint8_t enable) {
+    lift_field<uint8_t>(self, 0x178) = enable;
+
+    if (!enable) {
+        uint32_t tooltip = lift_field<uint32_t>(self, 0x174);
+        if (tooltip != 0) {
+            void* tt_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(tooltip));
+            uint32_t vtable = lift_field<uint32_t>(tt_ptr, 0);
+            using Dtor_t = void (__thiscall*)(void*, uint32_t);
+            Dtor_t dtor = reinterpret_cast<Dtor_t>(static_cast<uintptr_t>(
+                lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtable)), 0x4)));
+            dtor(tt_ptr, 1);
+            lift_field<uint32_t>(self, 0x174) = 0;
+        }
+        return;
+    }
+
+    if (lift_field<uint32_t>(self, 0x174) != 0) {
+        return;
+    }
+
+    void* mem = ext_006A5C62(0x78);
+    void* tt_ptr = nullptr;
+    if (mem != nullptr) {
+        tt_ptr = ext_006B16A0(mem, self);
+    }
+    lift_field<uint32_t>(self, 0x174) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tt_ptr));
+
+    uint32_t vtable = lift_field<uint32_t>(tt_ptr, 0);
+    using Create_t = void (__thiscall*)(void*, void*, uint32_t);
+    Create_t create_fn = reinterpret_cast<Create_t>(static_cast<uintptr_t>(
+        lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtable)), 0x13c)));
+    create_fn(tt_ptr, self, 0);
+
+    void* font_obj = reinterpret_cast<uint8_t*>(self) + 0xdc;
+    uint32_t hfont = (font_obj != nullptr) ? lift_field<uint32_t>(font_obj, 0x4) : 0;
+
+    SendMessageA_t send_msg = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+    uint32_t tt_hwnd = lift_field<uint32_t>(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x174))), 0x20);
+    send_msg(tt_hwnd, 0x30, hfont, 0);
+
+    tt_hwnd = lift_field<uint32_t>(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x174))), 0x20);
+    send_msg(tt_hwnd, 0x418, 0, 0x7fff);
+
+    tt_hwnd = lift_field<uint32_t>(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x174))), 0x20);
+    send_msg(tt_hwnd, 0x403, 2, 0x7fff);
+
+    tt_hwnd = lift_field<uint32_t>(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x174))), 0x20);
+    send_msg(tt_hwnd, 0x403, 3, 0);
+
+    uint32_t ti[11] = {};
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    ti[0] = 0x2c;
+    ti[1] = 0xa1;
+    ti[2] = hwnd;
+    ti[3] = hwnd;
+
+    void* mod_state = ext_006A5EDE();
+    ti[8] = lift_field<uint32_t>(mod_state, 0x8);
+    ti[9] = 0;
+
+    tt_hwnd = lift_field<uint32_t>(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x174))), 0x20);
+    send_msg(tt_hwnd, 0x404, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ti)));
+}
+} // namespace lift_006A93A0
