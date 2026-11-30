@@ -2952,3 +2952,48 @@ extern uint32_t __cdecl sub_007CAC90(void* src, void* dstIdentity, void* outMatr
     return reinterpret_cast<uintptr_t>(outScalar) & 0xFFFF0000u;
 }
 } // namespace lift_007CAC90
+
+// [0x007C2930] sub_007C2930 (199 bytes)
+namespace lift_007C2930 {
+// @name matchLengthAt
+// @summary Compares the window at (self+0x64 + self+0x30) against the data at (self+0x30 + arg1); returns the match length (capped at self+0x6C, max 258), or 2 if no match of length >= 3. On a match, stores arg1 to self+0x68.
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+uint32_t fn_007C2930(void* self, uint32_t arg1) {
+    const uint32_t a = lift_field<uint32_t>(self, 0x30);
+    const uint32_t b = lift_field<uint32_t>(self, 0x64);
+
+    const uint8_t* p0 = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(b + a));
+    const uint8_t* q0 = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(a + arg1));
+
+    // The first two bytes must match exactly.
+    if (q0[0] != p0[0]) return 2;
+    if (q0[1] != p0[1]) return 2;
+
+    // Remaining bytes are compared 8 at a time, up to 256 more (index 3..258).
+    // Index 2 is not compared, matching the original code.
+    const uint8_t* const end = p0 + 0x102;
+    const uint8_t* p = p0 + 2;
+    const uint8_t* q = q0 + 2;
+    bool mismatch = false;
+    do {
+        for (int i = 0; i < 8; ++i) {
+            ++p;
+            ++q;
+            if (*p != *q) {
+                mismatch = true;
+                break;
+            }
+        }
+    } while (!mismatch && p < end);
+
+    const uint32_t len = static_cast<uint32_t>(p - p0);
+    if (len < 3) return 2;
+
+    lift_field<uint32_t>(self, 0x68) = arg1;
+    const uint32_t cap = lift_field<uint32_t>(self, 0x6C);
+    return len <= cap ? len : cap;
+}
+} // namespace lift_007C2930
