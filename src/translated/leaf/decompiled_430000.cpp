@@ -11405,3 +11405,53 @@ void __fastcall fn_00436BE0(void* self) {
     }
 }
 } // namespace lift_00436BE0
+
+// [0x00436E50] sub_00436E50 (95 bytes)
+namespace lift_00436E50 {
+// Known callee 0x00436070: Unknown::primeAndPollSceneType6_00436070 (Calls the MFC thunk, invokes vtable slot +0xD4 on the object from ext_00465B40, runs ext_00469060 on ext_00465B30's result, invokes vtable slot +0xF4 on a second ext_00465B40 object, then polls ext_00435FF0 on self until it returns false.)
+extern void ext_00436070(void* self);
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+extern void* ext_00465B40();
+// @name Unknown::dispatchSceneType6_00436E50
+// @class Unknown
+// @summary Primes scene type 6 via ext_00436070, then dispatches vtable slots +0x8C, +0x6C (counter out-param), conditionally +0x70, and +0x98(5) on objects from ext_00465B40.
+
+void fn_00436E50(void* self) {
+    ext_00436070(self);
+
+    // Vtable slot lookup: read the function pointer at byte offset `off` in obj's vtable.
+    auto slot = [](void* obj, uintptr_t off) -> void* {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + off);
+    };
+
+    // obj1->vtbl[+0x8C]()
+    {
+        void* obj = ext_00465B40();
+        using Fn0 = void (*)(void*);
+        reinterpret_cast<Fn0>(slot(obj, 0x8C))(obj);
+    }
+
+    int32_t counter = 0;
+
+    // if (obj2->vtbl[+0x6C](&counter)) { counter++; obj3->vtbl[+0x70](counter); }
+    {
+        void* obj = ext_00465B40();
+        using Fn6C = uint8_t (*)(void*, int32_t*);
+        const uint8_t ok = reinterpret_cast<Fn6C>(slot(obj, 0x6C))(obj, &counter);
+        if (ok != 0) {
+            counter += 1;
+            void* obj3 = ext_00465B40();
+            using Fn70 = void (*)(void*, int32_t);
+            reinterpret_cast<Fn70>(slot(obj3, 0x70))(obj3, counter);
+        }
+    }
+
+    // obj4->vtbl[+0x98](5)
+    {
+        void* obj = ext_00465B40();
+        using Fn98 = void (*)(void*, int32_t);
+        reinterpret_cast<Fn98>(slot(obj, 0x98))(obj, 5);
+    }
+}
+} // namespace lift_00436E50
