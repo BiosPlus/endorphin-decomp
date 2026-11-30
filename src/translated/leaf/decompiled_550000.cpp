@@ -8037,3 +8037,43 @@ void fn_00554420(void* self, const float* axis, float angle) {
     std::memcpy(self, result, 9 * sizeof(uint32_t));
 }
 } // namespace lift_00554420
+
+// [0x00554490] sub_00554490 (123 bytes)
+namespace lift_00554490 {
+// Known callee 0x005542B0: Matrix3x3::Multiply (out = this * m; returns out)
+extern float* ext_005542B0(void* self, float* out, const float* m);
+
+// @name Matrix3x3::multiplyAssignTransposed
+// @class Matrix3x3
+// @summary self = self * transpose(src) for row-major 3x3 float matrices, computed via Matrix3x3::Multiply into a temporary and copied back.
+// @field Matrix3x3 +0x00 float field_0x00
+// @field Matrix3x3 +0x04 float field_0x04
+// @field Matrix3x3 +0x08 float field_0x08
+// @field Matrix3x3 +0x0C float field_0x0C
+// @field Matrix3x3 +0x10 float field_0x10
+// @field Matrix3x3 +0x14 float field_0x14
+// @field Matrix3x3 +0x18 float field_0x18
+// @field Matrix3x3 +0x1C float field_0x1C
+// @field Matrix3x3 +0x20 float field_0x20
+void fn_00554490(void* self, const float* src) {
+    // Original: copy src into two 9-float locals, transpose src into the first
+    // (a[r*3+c] = src[c*3+r]), call Multiply(self, out=b, m=a), then copy b to self.
+    float a[9];
+    float b[9];
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            a[r * 3 + c] = src[c * 3 + r];
+        }
+    }
+    for (int i = 0; i < 9; ++i) {
+        b[i] = src[i];
+    }
+
+    float* out = ext_005542B0(self, b, a);
+
+    float* dst = static_cast<float*>(self);
+    for (int i = 0; i < 9; ++i) {
+        dst[i] = out[i];
+    }
+}
+} // namespace lift_00554490
