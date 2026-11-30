@@ -315,7 +315,7 @@ struct Unknown_Fields {
     // +0x4   int32_t field_0x04 (count passed to copyRangeIntoAllocatedBuffer)  (evidence: 0x006BA800) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      count  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  count  (evidence: 0x006BB3F0, 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0072BAF0, 0x0077F4E0, 0x00782EC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 count  (evidence: 0x00782F20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 count  (evidence: 0x00782F20, 0x007B3250) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    currentNode  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    cursor  (evidence: 0x005943D0, 0x00667030, 0x00673C20) // CONFLICT: multiple definitions at +0x4
@@ -376,7 +376,7 @@ struct Unknown_Fields {
     // +0x4   void**                   field_0x04  (evidence: 0x0043D710) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04[0x14]  (evidence: 0x006E72D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    field_0x04_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x4  (evidence: 0x006609B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x4  (evidence: 0x0055C880, 0x006609B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   unknown                  field_0x4  (evidence: 0x005CFEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x4  (evidence: 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    fileRecord  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0x4
@@ -561,6 +561,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t* field_0x08 (range end)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (vector end)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void** field_0x08 (container element end)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 entries  (evidence: 0x007B3250) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t[60]              entries  (evidence: 0x005426F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   BYTE                     entry_buf  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x8

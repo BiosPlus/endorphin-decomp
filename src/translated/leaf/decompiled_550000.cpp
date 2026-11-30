@@ -6689,3 +6689,65 @@ extern void __fastcall fn_005581C0(void* ecx) {
     lift_field<uint8_t*>(ecx, 0x0c) = nullptr;
 }
 } // namespace lift_005581C0
+
+// [0x0055C880] sub_0055C880 (106 bytes)
+namespace lift_0055C880 {
+extern void ext_00673C20(void* self);
+extern uint32_t mem_00925134;
+
+// @name traverseNodeListRecursive
+// @class Unknown
+// @summary Recursively traverses a debug-checked node list from this->field_0x4, calling itself on each node's object at +0x28 and advancing via ext_00673C20.
+// @field Unknown +0x4 uint32_t field_0x4
+namespace {
+
+struct LiftIter {
+    uint32_t cont;
+    uint32_t node;
+};
+
+inline uint8_t* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void lift_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+} // namespace
+
+void fn_0055C880(void* self) {
+    const uint32_t cont_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t head = lift_field<uint32_t>(self, 0x4);
+    const uint32_t first = lift_field<uint32_t>(lift_ptr(head), 0);
+
+    LiftIter it{cont_addr, first};
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x4);
+
+        if (it.cont == 0 || it.cont != cont_addr) {
+            lift_invalid_parameter();
+        }
+
+        if (it.node == end) {
+            break;
+        }
+
+        if (it.cont == 0) {
+            lift_invalid_parameter();
+        }
+        if (it.node == lift_field<uint32_t>(lift_ptr(it.cont), 4)) {
+            lift_invalid_parameter();
+        }
+        if (it.node == lift_field<uint32_t>(lift_ptr(it.cont), 4)) {
+            lift_invalid_parameter();
+        }
+
+        const uint32_t obj = lift_field<uint32_t>(lift_ptr(it.node), 0x28);
+        fn_0055C880(lift_ptr(obj));
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_0055C880
