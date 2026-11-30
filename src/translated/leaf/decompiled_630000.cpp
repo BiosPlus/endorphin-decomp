@@ -3948,3 +3948,61 @@ void __thiscall fn_0063C090(void* self, const char* name) {
     string_dtor(tmp);
 }
 } // namespace lift_0063C090
+
+// [0x0063CA70] sub_0063CA70 (175 bytes)
+namespace lift_0063CA70 {
+// Known callee 0x00697650: sub_00697650 (49 bytes, no stack args; returns float in st0)
+extern float ext_00697650(void* self);
+// Known callee 0x00697690: RunningSumWindow::push (Replaces the float at the write cursor (+0x14) with `value`, adjusting the running sum (+0x18) by the difference; advances the cursor by 4 and wraps it back to the window start (+0x04) when it reaches the window end (+0x08).)
+extern void ext_00697690(void* self, float value);
+
+// @name Unknown::updateClampedRunningDelta_0063CA70
+// @class Unknown
+// @summary Samples a virtual getter on the source object, pushes |sample - field_0x2c| into the embedded RunningSumWindow, then recomputes field_0x64 from a clamped product and a second getter.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x4c float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x6c RunningSumWindow field_0x6c
+void fn_0063CA70(void* self) {
+    // raw = src->vtbl[0x20](0)
+    void* src = lift_field<void*>(self, 0x04);
+    void* srcVtbl = lift_field<void*>(src, 0x00);
+    auto getSample = reinterpret_cast<float (*)(void*, uint32_t)>(lift_field<void*>(srcVtbl, 0x20));
+    float raw = getSample(src, 0);
+
+    // delta = raw - field_0x2c; field_0x30 = delta
+    float delta = raw - lift_field<float>(self, 0x2c);
+    lift_field<float>(self, 0x30) = delta;
+
+    // window.push(|delta|)
+    void* window = &lift_field<uint8_t>(self, 0x6c);
+    ext_00697690(window, std::fabs(delta));
+
+    // s = -(field_0x4c * delta), clamped to [-field_0x50, field_0x50]
+    float s = -(lift_field<float>(self, 0x4c) * delta);
+    float lo = -lift_field<float>(self, 0x50);
+    float hi = lift_field<float>(self, 0x50);
+    if (lo > s) {
+        s = lo;
+    } else if (hi < s) {
+        s = hi;
+    }
+
+    // src->vtbl[0x10](field_0x34, (double)s)
+    src = lift_field<void*>(self, 0x04);
+    srcVtbl = lift_field<void*>(src, 0x00);
+    auto setSample = reinterpret_cast<void (*)(void*, uint32_t, double)>(lift_field<void*>(srcVtbl, 0x10));
+    setSample(src, lift_field<uint32_t>(self, 0x34), static_cast<double>(s));
+
+    // c = window.getter(); field_0x64 = c * field_0x60 + field_0x54 (x87 extended-precision intermediate)
+    float c = ext_00697650(window);
+    lift_field<float>(self, 0x64) = static_cast<float>(
+        static_cast<long double>(c) * lift_field<float>(self, 0x60) + lift_field<float>(self, 0x54));
+}
+} // namespace lift_0063CA70
