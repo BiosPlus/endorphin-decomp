@@ -9303,3 +9303,36 @@ void fn_00435B80(void* self) {
     }
 }
 } // namespace lift_00435B50
+
+// [0x0043CB90] sub_0043CB90 (161 bytes)
+namespace lift_0043CB90 {
+extern void ext_004545D0(void* self);
+extern void ext_00455F10(void* self, uint32_t color);
+extern void ext_00454BE0(void* self, void* edx, int arg);
+extern void ext_00454560(void* self, uint32_t e, uint32_t d, uint32_t c, uint32_t b, uint32_t a);
+
+extern uint32_t mem_0093A0C4;   // .rdata pointer/value: "bfu"
+extern uint32_t mem_0093A0CC;   // .rdata u32 0x00FFFFFF
+extern uint32_t mem_0093A0D8;   // .rdata pointer/value: "!\"'"
+extern uint32_t mem_0093A0D4;   // .rdata pointer/value: "127"
+extern uint32_t mem_0093A0E0;   // .rdata u32 0x00D0D0D0
+extern uint32_t mem_0093A0DC;   // .rdata u32 0x00B0B0B0
+
+// @name Unknown::construct_0043CB90
+// @class Unknown
+// @summary Runs base init, sets vptr, links a1 both ways, runs color/string setup, zeroes +0xEC, and returns self.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0xEC uint32_t field_0xEC
+// @field Unknown +0x144 void* field_0x144
+void* fn_0043CB90(void* self, void* a1) {
+    ext_004545D0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00931EDCu;
+    lift_field<void*>(self, 0x144) = a1;
+    lift_field<void*>(a1, 0x18C) = self;
+    ext_00455F10(self, mem_0093A0C4);
+    ext_00454BE0(self, nullptr, static_cast<int>(mem_0093A0CC));
+    ext_00454560(self, mem_0093A0DC, mem_0093A0E0, mem_0093A0D4, mem_0093A0D8, mem_0093A0C4);
+    lift_field<uint32_t>(self, 0xEC) = 0;
+    return self;
+}
+} // namespace lift_0043CB90
