@@ -5222,3 +5222,66 @@ void fn_00698F30(void* self, float value) {
     *reinterpret_cast<float*>(static_cast<uintptr_t>(new_begin) + old_size) = value;
 }
 } // namespace lift_00698F30
+
+// [0x00698ED0]
+namespace lift_00698ED0 {
+// @name VectorU8::pushBackU32
+// @class VectorU8
+// @summary Appends a 32-bit unsigned integer to a std::vector<uint8_t> by resizing +4 bytes and writing at the old end.
+// @field VectorU8 +0x04 uint8_t* begin
+// @field VectorU8 +0x08 uint8_t* end
+
+
+extern void ext_00536600(void* self, uint32_t n, uint8_t value);
+extern void* mem_00925134;
+
+void fn_00698ED0(void* self, uint32_t value) {
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint32_t old_size = 0;
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        old_size = static_cast<uint32_t>(end - begin);
+    }
+
+    ext_00536600(self, old_size + 4, 0);
+
+    begin = lift_field<uint8_t*>(self, 0x04);
+    if (begin == nullptr || old_size >= static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - begin)) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+        begin = lift_field<uint8_t*>(self, 0x04);
+    }
+
+    *reinterpret_cast<uint32_t*>(begin + old_size) = value;
+}
+} // namespace lift_00698ED0
+
+// [0x00698E60]
+namespace lift_00698E60 {
+// @name VectorU8::decodeFromBase64String
+// @class VectorU8
+// @summary Resizes a uint8_t vector to str.size()-1 and decodes custom base64 from str into it
+// @field VectorU8 +0x04 uint8_t* begin
+// @field VectorU8 +0x08 uint8_t* end
+
+
+void __thiscall ext_00536600(void* self, uint32_t n, uint8_t value);
+void __cdecl ext_006A3340(const uint8_t* src, uint8_t* dst, uint32_t* len);
+extern uint32_t (__thiscall* mem_00924EAC)(const void* str);
+extern void (__cdecl* mem_00925134)();
+extern const uint8_t* (__thiscall* mem_00924FFC)(const void* str, uint32_t index);
+
+void __thiscall sub_00698E60(void* self, const void* str) {
+    uint32_t len = mem_00924EAC(str) - 1;
+    ext_00536600(self, len, 0);
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+    if (!begin || (end - begin) == 0) {
+        mem_00925134();
+    }
+
+    uint8_t* dst = lift_field<uint8_t*>(self, 0x04);
+    const uint8_t* src = mem_00924FFC(str, 0);
+    ext_006A3340(src, dst, &len);
+}
+} // namespace lift_00698E60
