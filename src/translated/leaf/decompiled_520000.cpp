@@ -4261,3 +4261,46 @@ void fn_00523160(void* self) {
     ext_00526BE0(self);
 }
 } // namespace lift_00523160
+
+// [0x005205A0]
+namespace lift_005205A0 {
+// @name Unknown::pushBack_005205A0
+// @class Unknown
+// @summary Appends a 0xC0-byte record to the vector, growing via insertAndGetIterator if at capacity.
+// @field Unknown +0x04 void* m_first
+// @field Unknown +0x08 void* m_last
+// @field Unknown +0x0C void* m_end
+
+
+extern void ext_0051F570(void* self, uint32_t count, const void* src);
+extern void __thiscall ext_00520440(void* self, void* out, void* owner, void* pos, const void* val);
+extern int mem_00925134;
+
+void __thiscall fn_005205A0(void* self, const void* val) {
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint32_t size = 0;
+    if (first != nullptr) {
+        size = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint8_t*>(self, 0x08) - first) / 0xC0);
+    }
+
+    if (first != nullptr) {
+        uint32_t capacity = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint8_t*>(self, 0x0C) - first) / 0xC0);
+        if (size < capacity) {
+            uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+            ext_0051F570(last, 1, val);
+            lift_field<uint8_t*>(self, 0x08) = last + 0xC0;
+            return;
+        }
+    }
+
+    uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+    if (first > last) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    uint8_t out_iter[8];
+    ext_00520440(self, out_iter, self, last, val);
+}
+} // namespace lift_005205A0
