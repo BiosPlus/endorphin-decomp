@@ -7340,3 +7340,66 @@ void __thiscall fn_00466450(void* self) {
     ext_00465950(self);
 }
 } // namespace lift_00466450
+
+// [0x00468B70] sub_00468B70 (259 bytes)
+namespace lift_00468B70 {
+extern void* __cdecl ext_00663760(void* out, const void* pathStr);
+extern void __thiscall ext_00468190(void* self);
+extern void* ext_006690D0();
+extern void* __thiscall ext_00669140(void* self, uint32_t index, const void* key, void* owner);
+extern void* __thiscall ext_00468660(void* self);
+
+extern int mem_00924FE4;  // MSVCP80!std::string::string(const char*)
+extern int mem_00924FF4;  // MSVCP80!std::string::~string()
+extern int mem_00924FDC;  // MSVCP80!std::string::operator=(const std::string&)
+extern int mem_0092FA8C;  // .rdata string "scene01"
+extern int mem_00A9F23C;  // .data u32 string pointer
+
+// @name Unknown::resolveAndAssignScenePath_00468B70
+// @class Unknown
+// @summary Resolves a relative path, notifies self, assigns the resolved path to the "scene01" entry's string at +0x74, and invokes vfunc 0 on the subobject from ext_00468660.
+// @field Entry +0x74 std::string field_0x74
+
+void __thiscall fn_00468B70(void* self, const char* path) {
+    alignas(8) uint8_t tempPathStr[0x1C] = {};
+    alignas(8) uint8_t resolvedPathStr[0x1C] = {};
+    alignas(8) uint8_t sceneStr[0x1C] = {};
+    alignas(8) uint8_t keyStr[0x1C] = {};
+
+    using StringCtorCStrFn = void (__thiscall*)(void*, const char*);
+    using StringDtorFn = void (__thiscall*)(void*);
+    using StringAssignFn = void* (__thiscall*)(void*, const void*);
+    using VFunc0Fn = void (__thiscall*)(void*);
+
+    auto strCtorCStr = reinterpret_cast<StringCtorCStrFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto strDtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    auto strAssign = reinterpret_cast<StringAssignFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+
+    strCtorCStr(tempPathStr, path);
+    ext_00663760(resolvedPathStr, tempPathStr);
+    strDtor(tempPathStr);
+
+    ext_00468190(self);
+
+    strCtorCStr(sceneStr, reinterpret_cast<const char*>(&mem_0092FA8C));
+    strCtorCStr(keyStr, reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F23C))));
+
+    void* staticObj = ext_006690D0();
+    void* entry = ext_00669140(staticObj, 0, keyStr, sceneStr);
+    strAssign(static_cast<uint8_t*>(entry) + 0x74, resolvedPathStr);
+
+    strDtor(keyStr);
+    strDtor(sceneStr);
+
+    void* obj = ext_00468660(self);
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto vfunc0 = reinterpret_cast<VFunc0Fn>(vtable[0]);
+    vfunc0(obj);
+
+    strDtor(resolvedPathStr);
+}
+} // namespace lift_00468B70
