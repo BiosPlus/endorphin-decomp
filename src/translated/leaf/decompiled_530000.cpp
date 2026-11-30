@@ -4024,3 +4024,52 @@ void fn_00536600(void* self, uint32_t n, uint8_t value) {
                  reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end)));
 }
 } // namespace lift_00536600
+
+// [0x00532A10]
+namespace lift_00532A10 {
+extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b);
+extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_0066A550(void* self, uint32_t obj);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern void ext_00427640(void* obj, uint8_t* out);
+
+extern uint32_t mem_00A9F324;
+extern uint32_t mem_00A9EDD0;
+extern uint32_t mem_00A9F5F4;
+
+// @name Unknown::initFromEntries_00532A10
+// @class Unknown
+// @summary Populates fields +0x18, +0x08, +0x34, and flag +0x04 from named entries on obj.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x34 uint8_t field_0x34
+
+static inline uint32_t map_status(uint32_t v) {
+    switch (v) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return 0x00B53B30u;
+        default:
+            return v;
+    }
+}
+
+void fn_00532A10(void* self, void* obj, uint32_t /*unused*/) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint32_t v1 = map_status(ext_0063F530(obj, mem_00A9F324, 0u, 1u));
+    ext_004275E0(base + 0x18, v1);
+
+    uint32_t v2 = map_status(ext_0063F530(obj, mem_00A9EDD0, 0u, 1u));
+    ext_0066A550(base + 0x08, v2);
+
+    (void)ext_0063EFE0(obj, mem_00A9F5F4);
+    uint8_t flag = 0;
+    ext_00427640(base + 0x34, &flag);
+    *reinterpret_cast<uint8_t*>(base + 0x04) = flag;
+}
+} // namespace lift_00532A10
