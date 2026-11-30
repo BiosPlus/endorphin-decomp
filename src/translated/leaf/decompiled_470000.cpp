@@ -5739,3 +5739,110 @@ extern void __stdcall fn_00476AB0(const void* arg1, const void* arg2, const char
     std::abort();  // _CxxThrowException does not return; unreachable on MSVC.
 }
 } // namespace lift_00476AB0
+
+// [0x00479550]
+namespace lift_00479550 {
+extern void* ext_00528B60(void* self);
+extern void ext_00587470(void* self, uint32_t nodeAddr);
+extern void ext_00517510(void* self, void* arg);
+extern void* ext_00527D60(void* self, void* ret_iter, void* container, uintptr_t* pos);
+extern void (*mem_00925134)(void);
+
+// @name Unknown::removeChild_00479550
+// @class Unknown
+// @summary Finds a child pointer in the vector at this+0x30, notifies it and related owners, then erases it.
+// @field Unknown +0x04 uint8_t dirty
+// @field Unknown +0x30 uintptr_t vec_proxy
+// @field Unknown +0x34 uintptr_t* vec_first
+// @field Unknown +0x38 uintptr_t* vec_last
+// @field Unknown +0x58 void* listener
+void sub_00479550(void* self, void* child) {
+    uint8_t* thisp = static_cast<uint8_t*>(self);
+    uint8_t* vec = thisp + 0x30;
+    uintptr_t* first = *reinterpret_cast<uintptr_t**>(vec + 4);
+    uintptr_t* last = *reinterpret_cast<uintptr_t**>(vec + 8);
+    if (first > last) mem_00925134();
+    uintptr_t* it = first;
+    while (it != last && *it != reinterpret_cast<uintptr_t>(child)) ++it;
+    if (it == last) return;
+
+    uint8_t* c = static_cast<uint8_t*>(child);
+    ext_00528B60(c + 0x0C);
+    if (*reinterpret_cast<void**>(c + 0x94))
+        ext_00587470(*reinterpret_cast<void**>(c + 0x94), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child)));
+    void* listener = *reinterpret_cast<void**>(thisp + 0x58);
+    if (listener) ext_00517510(listener, child);
+    *it = 0;
+    uintptr_t tmp[3];
+    ext_00527D60(vec, tmp, vec, it);
+    thisp[4] = 1;
+}
+} // namespace lift_00479550
+
+// [0x00472350] sub_00472350 (205 bytes)
+namespace lift_00472350 {
+// Callees (thiscall/fastcall with `self` in ecx; no stack arguments).
+extern uint8_t __fastcall ext_0046F880(void* self);   // sub_0046F880 (returns bool in al)
+extern uint8_t __fastcall ext_0046F890(void* self);   // sub_0046F890 (returns bool in al)
+// Known callee 0x0046F980: fn_0046F980 (ReleaseLockAndWaitIfNotOwner)
+extern void __fastcall ext_0046F980(void* self);
+// Known callee 0x00480130: sub_00480130 (Queries subobject vtable+0x54 or falls back to field_0x240, then invokes vtable+0x4(1) on the non-null object.)
+extern void __thiscall ext_00480130(void* this_);
+// Known callee 0x00493F80: sub_00493F80 (If field_0x00 is non-null, constructs a std::string from 0x928b5d, calls vtable+0xa4 on field_0x00, and destroys the string.)
+extern void __fastcall ext_00493F80(uint8_t* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter
+extern void __fastcall ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+extern void __fastcall ext_0065C650(void* self);
+// Known callee 0x0067B410: TimerHandle::stop
+extern void __fastcall ext_0067B410(void* self);
+
+// @name Object::ReleaseAndStopTimer
+// @class Object
+// @summary Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.
+// @field Object +0x034 void* field_0x34
+// @field Object +0x0a8 void* field_0xa8
+// @field Object +0x0cc uint8_t* field_0xcc
+// @field Object +0x10c uint8_t field_0x10c
+// @field Object +0x150 uint8_t field_0x150
+// @field Object +0x170 uint8_t field_0x170
+// @field Object +0x290 uint8_t field_0x290
+// @field Object +0x291 uint8_t field_0x291
+// @field Object +0x292 uint8_t field_0x292
+void fn_00472350(void* self) {
+    // The original SEH frame (fs:[0] push/unlink, 0x8a56c8 handler) is omitted;
+    // the handler body is not lifted, so unwind-time cleanup is not reproduced.
+    if (ext_0046F880(self) != 0) {
+        uint8_t* sub = lift_field<uint8_t*>(self, 0xcc);
+        ext_00493F80(sub + 0x258);
+    }
+
+    ext_0046F980(self);
+    lift_field<uint8_t>(self, 0x150) = 0;
+
+    if (ext_0046F890(self) != 0) {
+        void* lock = static_cast<uint8_t*>(self) + 0x170;
+
+        lift_field<uint8_t>(self, 0x290) = 0;
+        lift_field<uint8_t>(self, 0x291) = 0;
+        lift_field<uint8_t>(self, 0x292) = 0;
+        ext_0065C640(lock);
+
+        ext_0067B410(static_cast<uint8_t*>(self) + 0x10c);
+
+        void* inner = lift_field<void*>(self, 0x34);
+        lift_field<uint8_t>(self, 0x290) = 0;
+        lift_field<uint8_t>(self, 0x291) = 0;
+        lift_field<uint8_t>(self, 0x292) = 0;
+        ext_00480130(inner);
+
+        // Virtual call: obj = [self+0xa8]; fn = vtable[2]; this = self+0xa8.
+        void* obj = lift_field<void*>(self, 0xa8);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using ThisFn = void (*)(void*);
+        reinterpret_cast<ThisFn>(vtable[2])(static_cast<uint8_t*>(self) + 0xa8);
+
+        ext_0065C650(lock);
+    }
+}
+} // namespace lift_00472350
