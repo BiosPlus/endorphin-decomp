@@ -4285,3 +4285,28 @@ void fn_007C8890(void* self, int16_t index, uint32_t arg3, uint32_t arg4, uint32
     lift_field<int32_t>(self, 0x04) += 1;
 }
 } // namespace lift_007C8890
+
+// [0x007CD9D0] sub_007CD9D0 (321 bytes)
+namespace lift_007CD9D0 {
+// @name MatrixRowDotProducts_007CD9D0
+// @summary For each of m rows of A (length n) and r rows of B (length n), writes out[i*r + j] = dot(A[i], B[j]) as float, accumulating each step in float.
+// Register inputs: eax = m (outer count), edi = n (row length). Stack: r, a, b, out (cdecl).
+extern void __cdecl fn_007CD9D0(int32_t m, int32_t n, int32_t r,
+                                     const float* a, const float* b, float* out) {
+    if (m <= 0) {
+        return;
+    }
+    for (int32_t i = 0; i < m; ++i) {
+        const float* arow = a + static_cast<ptrdiff_t>(i) * n;
+        float* orow = out + static_cast<ptrdiff_t>(i) * r;
+        for (int32_t j = 0; j < r; ++j) {
+            const float* brow = b + static_cast<ptrdiff_t>(j) * n;
+            float sum = 0.0f;
+            for (int32_t k = 0; k < n; ++k) {
+                sum = static_cast<float>(sum + static_cast<double>(arow[k]) * static_cast<double>(brow[k]));
+            }
+            orow[j] = sum;
+        }
+    }
+}
+} // namespace lift_007CD9D0
