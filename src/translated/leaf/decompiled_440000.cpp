@@ -5529,3 +5529,37 @@ void* __thiscall fn_0044DBF0(void* self, void* out, int index) {
     return out;
 }
 } // namespace lift_0044DBF0
+
+// [0x0044BFE0]
+namespace lift_0044BFE0 {
+extern void ext_006A60D0(void);
+extern void ext_006A5E00(void);
+extern void ext_0044BCF0(void);
+extern void ext_00530B00(void);
+extern const uint32_t mem_009256D8;
+
+// @name CaptureWnd::BeginCapture_0044BFE0
+// @class CaptureWnd
+// @summary Sets flag at +0x76, calls SetCapture on hwnd, calls sub_0044BCF0, and dispatches 3 args to sub-object at +0x68 if +0x64 is set.
+// @field CaptureWnd +0x20 uint32_t hwnd
+// @field CaptureWnd +0x64 uint32_t has_target
+// @field CaptureWnd +0x68 void* target
+// @field CaptureWnd +0x76 uint8_t field_0x76
+extern void __stdcall fn_0044BFE0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    *(p + 0x76) = 1;
+    ext_006A60D0();
+    typedef uint32_t(__stdcall * SetCaptureFn)(uint32_t);
+    SetCaptureFn setCapture = *reinterpret_cast<SetCaptureFn*>(const_cast<uint32_t*>(&mem_009256D8));
+    uint32_t prev = setCapture(*reinterpret_cast<uint32_t*>(p + 0x20));
+    (void)prev;
+    ext_006A5E00();
+    ext_0044BCF0();
+    if (*reinterpret_cast<uint32_t*>(p + 0x64) != 0) {
+        (void)a1;
+        (void)a2;
+        (void)a3;
+        ext_00530B00();
+    }
+}
+} // namespace lift_0044BFE0
