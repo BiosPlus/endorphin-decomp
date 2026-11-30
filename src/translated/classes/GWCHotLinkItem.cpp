@@ -297,3 +297,23 @@ uint32_t fn_006B2C20(void* self, void* obj, uint32_t a2, uint32_t a3,
     return callVirtual(obj, 0x30, ebpRes);
 }
 } // namespace lift_006B2C20
+
+// [0x006ACDF0] GWCHotLinkItem::vfunc_5 (41 bytes)
+namespace lift_006ACDF0 {
+extern void __thiscall ext_006AC710(void* self, void* item, uint32_t value);
+
+// @name GWCHotLinkItem::vfunc_5
+// @class GWCHotLinkItem
+// @summary Updates byte at field_0x04+0x5 and notifies field_0x14 via ext_006AC710 if changed or forced.
+// @field GWCHotLinkItem +0x04 void* field_0x04
+// @field GWCHotLinkItem +0x14 void* field_0x14
+void __thiscall fn_006ACDF0(void* self, uint32_t value, uint8_t force) {
+    void* obj = lift_field<void*>(self, 0x04);
+    uint8_t new_val = static_cast<uint8_t>(value);
+    if (lift_field<uint8_t>(obj, 0x05) != new_val || force != 0) {
+        lift_field<uint8_t>(obj, 0x05) = new_val;
+        void* target = lift_field<void*>(self, 0x14);
+        ext_006AC710(target, self, value);
+    }
+}
+} // namespace lift_006ACDF0
