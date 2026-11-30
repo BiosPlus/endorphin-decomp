@@ -3792,3 +3792,30 @@ extern void __thiscall fn_006CC310(void* self, int32_t index, float value) {
     ext_006D03E0(self, 0x10, index);
 }
 } // namespace lift_006CC310
+
+// [0x006CA250]
+namespace lift_006CA250 {
+extern const uint32_t mem_00993820;
+extern void __thiscall ext_006CA2F0(void* self);
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::destroy_006CA250
+// @class Unknown
+// @summary Destructor that sets the vtable, clears the paged block array, updates the RangeTracker, and destroys two member subobjects.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x1D uint8_t field_0x1D
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x80 void* field_0x80
+void __thiscall sub_006CA250(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<const void*>(self, 0x00) = &mem_00993820;
+    ext_006CA2F0(self);
+    lift_field<uint8_t>(self, 0x1C) = 1;
+    lift_field<uint8_t>(self, 0x1D) = 1;
+    ext_006D03E0(self, 0x200, -1);
+    ext_006D2160(base + 0x80);
+    ext_006D2160(base + 0x68);
+}
+} // namespace lift_006CA250
