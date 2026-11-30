@@ -4225,3 +4225,24 @@ int32_t fn_006FAA90(void* self, void* other, int32_t limit) {
     }
 }
 } // namespace lift_006FAA90
+
+// [0x006F9830]
+namespace lift_006F9830 {
+extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_006DC2C0(void* self);
+
+// @name Unknown::destructor_006F9830
+// @class Unknown
+// @summary Destructor: sets vtable, invokes virtual slot 1 on the object at +0xF0 with 0, destroys the sub-object at +0xF4, then runs the base destructor.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xF0 void* field_0xF0
+extern void __fastcall fn_006F9830(void* self) {
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<unsigned int*>(p) = 0x994FA4;
+    void* obj = *reinterpret_cast<void**>(p + 0xF0);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[1])(obj, 0);
+    ext_007641C0(p + 0xF4);
+    ext_006DC2C0(self);
+}
+} // namespace lift_006F9830
