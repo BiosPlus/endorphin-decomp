@@ -9160,3 +9160,35 @@ void* __thiscall sub_00559FC0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00559FC0
+
+// [0x0055A140]
+namespace lift_0055A140 {
+// @name CompositeObj_0055A140::CompositeObj_0055A140
+// @class CompositeObj_0055A140
+// @summary Copy-constructs a composite object, sets its vtables, copy-constructs the std::string at +0x46C, copies +0x488, sets +0x48C, and initializes +0x490.
+// @field CompositeObj_0055A140 +0x00 uint32_t vftable_0x00
+// @field CompositeObj_0055A140 +0x04 uint32_t vftable_0x04
+// @field CompositeObj_0055A140 +0x46C uint8_t field_0x46C
+// @field CompositeObj_0055A140 +0x488 uint32_t field_0x488
+// @field CompositeObj_0055A140 +0x48C uint32_t vftable_0x48C
+// @field CompositeObj_0055A140 +0x490 uint8_t field_0x490
+
+extern void* (__thiscall *mem_00924FE0)(void* self, const void* other);
+extern void* __thiscall ext_00402E50(void* self, const void* other);
+extern void __thiscall ext_00558660(void* self, const void* arg);
+
+void* __thiscall sub_0055A140(void* self, const void* other) {
+    ext_00402E50(self, other);
+    lift_field<uint32_t>(self, 0x00) = 0x00957DAC;
+    lift_field<uint32_t>(self, 0x04) = 0x00957DA0;
+    mem_00924FE0(
+        static_cast<uint8_t*>(self) + 0x46C,
+        static_cast<const uint8_t*>(other) + 0x46C);
+    lift_field<uint32_t>(self, 0x488) = lift_field<const uint32_t>(other, 0x488);
+    lift_field<uint32_t>(self, 0x48C) = 0x009577C0;
+    ext_00558660(
+        static_cast<uint8_t*>(self) + 0x490,
+        static_cast<const uint8_t*>(other) + 0x490);
+    return self;
+}
+} // namespace lift_0055A140
