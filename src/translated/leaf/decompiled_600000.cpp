@@ -8884,3 +8884,40 @@ void* __thiscall fn_0060EC30(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0060EC30
+
+// [0x0060F4A0] sub_0060F4A0 (148 bytes)
+namespace lift_0060F4A0 {
+extern void* __thiscall ext_0060EC30(void* self, const void* other);
+extern void* __thiscall ext_00402800(void* self, void* src);
+extern int mem_00924FE0;
+
+// @name sub_0060F4A0
+// @summary Copy constructor: copies the base object, sets vtable pointers, copies an ArrayBlock at +0x180, and copy-constructs a std::string at +0x190.
+// @field sub_0060F4A0 +0x00 uint32_t vftable_0
+// @field sub_0060F4A0 +0x04 uint32_t vftable_1
+// @field sub_0060F4A0 +0x08 uint32_t vftable_2
+// @field sub_0060F4A0 +0x0C uint32_t vftable_3
+// @field sub_0060F4A0 +0x150 uint32_t vftable_4
+// @field sub_0060F4A0 +0x180 ArrayBlock field_0x180
+// @field sub_0060F4A0 +0x190 std::string field_0x190
+void* __thiscall fn_0060F4A0(void* self, const void* other) {
+    (void)&mem_00924FE0;
+
+    ext_0060EC30(self, other);
+
+    auto* dst = static_cast<unsigned char*>(self);
+    const auto* src = static_cast<const unsigned char*>(other);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x0097299Cu;
+    lift_field<uint32_t>(dst, 0x04) = 0x00972954u;
+    lift_field<uint32_t>(dst, 0x08) = 0x00972914u;
+    lift_field<uint32_t>(dst, 0x0C) = 0x009728C4u;
+    lift_field<uint32_t>(dst, 0x150) = 0x009728ACu;
+
+    ext_00402800(dst + 0x180, const_cast<unsigned char*>(src + 0x180));
+
+    new (dst + 0x190) std::string(*reinterpret_cast<const std::string*>(src + 0x190));
+
+    return self;
+}
+} // namespace lift_0060F4A0
