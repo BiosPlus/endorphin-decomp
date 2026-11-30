@@ -3309,3 +3309,45 @@ bool Unknown_InsertStaticCStringIntoSortedVectorThrowing_0063B9B0(void* self, bo
     return ext_00475960(vec, tmp2, tmp, true);
 }
 } // namespace lift_0063B9B0
+
+// [0x0063B900] sub_0063B900 (165 bytes)
+namespace lift_0063B900 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// MSVCP80 basic_string<char> constructor from const char* (IAT slot 0x00924FE4).
+extern void ext_00924FE4(void* self, const char* s);
+// MSVCP80 basic_string<char> destructor (IAT slot 0x00924FF4).
+extern void ext_00924FF4(void* self);
+extern int mem_00B52AD0;
+extern int mem_00B52ACC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorThrowing_0063B900
+// @class Unknown
+// @summary Lazily initializes a function-static object at mem_00B52ACC (vtable 0x0097ACBC), copy-constructs a std::string from the C-string argument, inserts it into the sorted vector at self->first (throwing on duplicates), then destroys the temporary string.
+// @field Unknown +0x00 DWORD vector_ptr
+void fn_0063B900(void* self, const char* name) {
+    // One-time guard for the function-static object (bit 0 of mem_00B52AD0).
+    if ((mem_00B52AD0 & 1) == 0) {
+        mem_00B52AD0 |= 1;
+        // Constructor call on the static; the stack argument at call time is `this`.
+        (void)ext_0067A670(&mem_00B52ACC, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        // Stamp the static's vtable (overwrites the first DWORD).
+        *reinterpret_cast<DWORD*>(&mem_00B52ACC) = 0x0097ACBCu;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from `name`.
+    alignas(8) uint8_t tmp[0x1C];
+    ext_00924FE4(tmp, name);
+
+    // Slot holding the address of the static object; passed by address as a2.
+    uintptr_t slot = reinterpret_cast<uintptr_t>(&mem_00B52ACC);
+    void* vec = *reinterpret_cast<void**>(self);
+    (void)ext_00475960(vec, tmp, &slot, true);
+
+    ext_00924FF4(tmp);
+}
+} // namespace lift_0063B900
