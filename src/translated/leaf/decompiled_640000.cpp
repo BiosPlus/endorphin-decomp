@@ -6083,3 +6083,69 @@ extern void __stdcall fn_0064F9B0(
     }
 }
 } // namespace lift_0064F9B0
+
+// [0x00648530]
+namespace lift_00648530 {
+// @name CollisionModel::initOrAttach
+// @class CollisionModel
+// @summary Initializes a CollisionModel from geometry or parent, throws if neither exists, sets its name, and registers it.
+// @field CollisionModel +0x58 void* geometry
+// @field CollisionModel +0x5C void* subobject
+
+
+    void* __thiscall ext_00403560(void* self, const void* src);
+    void __thiscall ext_00648500(void* self, const void* name);
+    void __thiscall ext_0065ACD0(void* self, uint32_t a1, void* a2, void* owner, uint32_t a4);
+    void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+    void ext_00892ED9(void);
+
+    extern void* mem_00924FE4;
+    extern void* mem_00924FEC;
+    extern uint32_t mem_00B40640;
+    extern const char mem_0097E334[];
+    extern uint8_t mem_00A11FF4;
+    extern uint32_t mem_0097E32C;
+    extern uint8_t mem_00B5516C;
+
+void __thiscall fn_00648530(void* self, uint8_t* arg0, uint8_t* arg1, uint32_t arg2, uint32_t arg3) {
+    (void)&ext_00892ED9;
+    lift_field<void*>(self, 0x58) = nullptr;
+    void* geom = lift_field<void*>(arg0, 0x15C);
+    lift_field<void*>(self, 0x58) = geom;
+
+    if (geom == nullptr && arg1 != nullptr) {
+        geom = arg1 + 0x24;
+        lift_field<void*>(self, 0x58) = geom;
+    }
+
+    geom = lift_field<void*>(self, 0x58);
+    if (geom == nullptr) {
+        uint8_t str_buf[32];
+        using str_ctor_t = void(__thiscall*)(void*, const char*);
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(str_buf, mem_0097E334);
+
+        uint8_t exc_buf[64];
+        ext_00403560(exc_buf, str_buf);
+        *reinterpret_cast<void**>(exc_buf) = &mem_0097E32C;
+        ext_006A6DD2(exc_buf, &mem_00A11FF4);
+    }
+
+    void* target = lift_field<void*>(geom, 0x0C);
+    void** vtbl = *reinterpret_cast<void***>(target);
+    using vfunc_t = void(__thiscall*)(void*, void*, void*);
+    reinterpret_cast<vfunc_t>(vtbl[2])(target, self, geom);
+
+    void* name_str = arg0 + 0x17C;
+    using str_empty_t = bool(__thiscall*)(void*);
+    bool is_empty = reinterpret_cast<str_empty_t>(mem_00924FEC)(name_str);
+    ext_00648500(self, is_empty ? static_cast<const void*>(&mem_00B5516C) : static_cast<const void*>(name_str));
+
+    void* sub = arg0 + 4;
+    void** sub_vtbl = *reinterpret_cast<void***>(sub);
+    using sub_vfunc_t = void*(__thiscall*)(void*, uint32_t);
+    void* res = reinterpret_cast<sub_vfunc_t>(sub_vtbl[2])(sub, mem_00B40640);
+
+    void* subobj = lift_field<void*>(self, 0x5C);
+    ext_0065ACD0(subobj, arg2, res, self, arg3);
+}
+} // namespace lift_00648530
