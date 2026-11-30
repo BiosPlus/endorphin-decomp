@@ -754,3 +754,30 @@ void __thiscall fn_00533250(void* self, int32_t unused_arg, float* out) {
     }
 }
 } // namespace lift_00533250
+
+// [0x00534DC0]
+namespace lift_00534DC0 {
+// @name OglRenderer::vfunc_94
+// @class OglRenderer
+// @summary Creates an object via ext_005343A0; if non-null, runs ext_0053B040 on it and links its +0x38 field into the object returned by ext_00532E90 at +0x1C. Returns the created object (null on failure).
+
+extern uint8_t* __thiscall ext_005343A0(uint8_t* self, uint32_t arg1, uint32_t arg4, uint32_t arg5);
+extern void __thiscall ext_0053B040(uint8_t* self, uint32_t arg1);
+extern uint8_t* __thiscall ext_00532E90(uint8_t* self, uint32_t arg5);
+
+uint8_t* __thiscall fn_00534DC0(uint8_t* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    uint8_t* obj = ext_005343A0(self, arg1, arg4, arg5);
+    if (!obj) {
+        return nullptr;
+    }
+
+    ext_0053B040(obj, arg1);
+
+    uint8_t* target = ext_00532E90(self, arg5);
+    if (target) {
+        lift_field<uint32_t>(target, 0x1C) = lift_field<uint32_t>(obj, 0x38);
+    }
+
+    return obj;
+}
+} // namespace lift_00534DC0
