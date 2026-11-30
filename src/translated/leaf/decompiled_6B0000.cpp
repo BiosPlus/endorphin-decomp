@@ -5367,3 +5367,67 @@ void* fn_006BA1C0(void* self, void* arg) {
     return self;
 }
 } // namespace lift_006BA1C0
+
+// [0x006B8600] sub_006B8600 (209 bytes)
+namespace lift_006B8600 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E();
+// Known callee 0x006B85D0: sub_006B85D0 (25 bytes). Called thiscall with ecx = this + 0x5C.
+extern void ext_006B85D0(void* self);
+// IAT slots (MSVCP80 basic_string). Called through the slot value below.
+extern int mem_00924FE8;  // MSVCP80 basic_string default ctor
+extern int mem_00924FD4;  // MSVCP80 basic_string::operator=(const char*)
+// .rdata constants: only their addresses are used (immediates in the original asm).
+extern int mem_00992E1C;  // "2_j" (stored as vtable-like pointer at +0x00)
+extern int mem_00928B5D;  // "" (empty C string)
+extern int mem_009876E0;  // "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$"
+// Global referenced only by the SEH frame setup (boilerplate); kept to satisfy metadata.
+extern int mem_008B7DA0;
+
+using StringCtorFn = void(__thiscall*)(void*);
+using StringAssignFn = void*(__thiscall*)(void*, const char*);
+
+// @name Unknown::initStringTables_006B8600
+// @class Unknown
+// @summary Constructor-style init: sets vtable, zeroes counters, calls sub_006B85D0 on sub-object +0x5C, default-constructs three std::strings and assigns their initial values.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 int32_t field_0x58
+// @field Unknown +0xBC std::string field_0xbc
+// @field Unknown +0xD8 std::string field_0xd8
+// @field Unknown +0xF4 std::string field_0xf4
+// @field Unknown +0x110 int32_t field_0x110
+// @field Unknown +0x114 int32_t field_0x114
+// @field Unknown +0x118 uint8_t field_0x118
+void fn_006B8600(void* self) {
+    ext_006A5C6E();
+
+    lift_field<const void*>(self, 0x00) = reinterpret_cast<const void*>(&mem_00992E1C);
+    lift_field<int32_t>(self, 0x54) = 0;
+    lift_field<int32_t>(self, 0x58) = 0;
+
+    ext_006B85D0(static_cast<unsigned char*>(self) + 0x5C);
+
+    auto* str_bc = static_cast<unsigned char*>(self) + 0xBC;
+    auto* str_d8 = static_cast<unsigned char*>(self) + 0xD8;
+    auto* str_f4 = static_cast<unsigned char*>(self) + 0xF4;
+
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_bc);
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_d8);
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_f4);
+
+    lift_field<int32_t>(self, 0x110) = 10;
+    lift_field<int32_t>(self, 0x114) = 10;
+    lift_field<uint8_t>(self, 0x118) = 1;
+
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(
+        str_bc, reinterpret_cast<const char*>(&mem_00928B5D));
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(
+        str_f4, reinterpret_cast<const char*>(&mem_00928B5D));
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(
+        str_d8, reinterpret_cast<const char*>(&mem_009876E0));
+
+    // SEH frame / scope-table reference from the prologue: boilerplate, no runtime effect.
+    (void)&mem_008B7DA0;
+}
+} // namespace lift_006B8600
