@@ -5677,3 +5677,122 @@ bool __thiscall fn_00686CD0(void* this_ptr, int32_t* key_ptr, void* val, uint8_t
     return false;
 }
 } // namespace lift_00686CD0
+
+// [0x0068AB70]
+namespace lift_0068AB70 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch (thiscall: self = checked iterator {container, container, cur}).
+extern void __thiscall ext_00427A60(void* iter);
+// Known callee 0x00687B40: constructor (thiscall: self = out record; stack: arg1, arg2, arg3). Returns pointer result.
+extern void* __thiscall ext_00687B40(void* self, void* arg1, void* arg2, uint32_t arg3);
+// Known callee 0x0068A150: ElementVector_PushBack (thiscall: self = vector at this+0x140; one stack arg).
+extern void __thiscall ext_0068A150(void* self, const void* value);
+
+// Import/data slots used by the original code (kept for differential tests).
+extern uint32_t mem_00925134; // IAT slot: _invalid_parameter_noinfo
+extern uint32_t mem_00924FC0; // IAT slot: std::operator==(const std::string&, const char*)
+extern uint32_t mem_00924FF4; // IAT slot: std::string::~string
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Checked iterator layout used by 0x00427A60: {container, container, cur}.
+struct CheckedIter {
+    uint32_t container;
+    uint32_t container_copy;
+    uint32_t cur;
+};
+
+using InvalidParamFn = void(__cdecl*)();
+using StringEqFn = bool(__cdecl*)(const std::string& lhs, const char* rhs);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// Reads a function pointer from an IAT slot at its runtime address.
+template <typename Fn>
+static Fn iat_slot(uint32_t slot_va) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(addr_to_ptr(slot_va)));
+}
+
+static void invalid_param() {
+    iat_slot<InvalidParamFn>(0x00925134u)();
+}
+
+// @name Unknown::appendMatchingRecords_0068AB70
+// @class Unknown
+// @summary Walks a checked element range held in arg (begin at arg+0x28, end at arg+0x2C); for each element whose string at +0x04 equals the literal at 0x0098DA04, builds a record via 0x00687B40 and appends it to this+0x140 via 0x0068A150, then destroys the temporary string.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x140 uint8_t field_0x140
+void __thiscall fn_0068AB70(void* self, void* arg) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FF4;
+
+    // The range object lives at arg+0x24: +0x04 = begin, +0x08 = end.
+    uint8_t* range = static_cast<uint8_t*>(arg) + 0x24;
+    const uint32_t range_addr = ptr_to_addr(range);
+
+    uint32_t begin = lift_field<uint32_t>(range, 4);
+    if (!(begin <= lift_field<uint32_t>(range, 8))) {
+        invalid_param();
+    }
+
+    CheckedIter it1{range_addr, range_addr, begin};
+    ext_00427A60(&it1);
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(range, 8);
+        if (!(lift_field<uint32_t>(range, 4) <= end)) {
+            invalid_param();
+        }
+
+        CheckedIter it2{range_addr, range_addr, end};
+        ext_00427A60(&it2);
+
+        uint32_t owner = it1.container_copy;
+        if (owner != 0 && owner != it2.container_copy) {
+            invalid_param();
+        }
+
+        if (it1.cur >= it2.cur) {
+            break;
+        }
+
+        if (owner == 0) {
+            invalid_param();
+        }
+        if (it1.cur >= lift_field<uint32_t>(addr_to_ptr(owner), 8)) {
+            invalid_param();
+        }
+
+        const uint32_t elem = *reinterpret_cast<const uint32_t*>(addr_to_ptr(it1.cur));
+        const std::string& key =
+            *reinterpret_cast<const std::string*>(addr_to_ptr(elem + 4));
+
+        const bool match = iat_slot<StringEqFn>(0x00924FC0u)(
+            key, reinterpret_cast<const char*>(addr_to_ptr(0x0098DA04u)));
+
+        if (match) {
+            // Temporary record: ctor writes at tmp+0, its string sits at tmp+4.
+            alignas(4) uint8_t tmp[0x20] = {};
+
+            const uint32_t self_plus4 = lift_field<uint32_t>(self, 4);
+            void* rec = ext_00687B40(tmp, addr_to_ptr(elem), addr_to_ptr(self_plus4),
+                                     ptr_to_addr(self));
+
+            ext_0068A150(static_cast<uint8_t*>(self) + 0x140, rec);
+
+            iat_slot<StringDtorFn>(0x00924FF4u)(tmp + 4);
+        }
+
+        if (it1.cur >= lift_field<uint32_t>(addr_to_ptr(owner), 8)) {
+            invalid_param();
+        }
+        it1.cur += 4;
+        ext_00427A60(&it1);
+    }
+}
+} // namespace lift_0068AB70
