@@ -5451,3 +5451,44 @@ void fn_00597150(void* self) {
     ext_00594040(self, 3);
 }
 } // namespace lift_00597150
+
+// [0x005975A0]
+namespace lift_005975A0 {
+// Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
+extern DWORD ext_00594640(void* self, DWORD arg0, DWORD arg1, DWORD arg2);
+// Known callee 0x005A17D0: Unknown::applyNamedTransforms (Walks a node chain from p+0x1c, finds each node's named object, copies a 4x4 matrix into it, then copies a matrix into a subobject and refreshes the tree under self.)
+extern void ext_005A17D0(void* self, DWORD arg0, DWORD arg1);
+// MSVCR80 _invalid_parameter_noinfo IAT slot read by the original prologue;
+// the debug-iterator assertions are dropped, the reference is kept for the check.
+extern int mem_00925134;
+// Global value read and passed to ext_00594640.
+extern int mem_00B40640;
+
+static inline void* guest_ptr(DWORD addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::forEachRangeChildApply
+// @class Unknown
+// @summary Iterates the DWORD slot range [range->begin, range->end) (end re-read each iteration); for each child pointer, resolves an object via ext_00594640 and passes it to ext_005A17D0.
+// @field Range +0x04 DWORD begin
+// @field Range +0x08 DWORD end
+void fn_005975A0(void* self, void* range) {
+    // Address-only reference (the IAT slot is only used by dropped debug assertions).
+    (void)&mem_00925134;
+
+    DWORD it = lift_field<DWORD>(range, 0x04);
+    for (;;) {
+        DWORD end = lift_field<DWORD>(range, 0x08);
+        if (it == end) {
+            break;
+        }
+
+        DWORD child = *reinterpret_cast<DWORD*>(guest_ptr(it));
+        DWORD obj = ext_00594640(self, child + 0x64, child, static_cast<DWORD>(mem_00B40640));
+        ext_005A17D0(guest_ptr(obj), child + 0x64, child);
+
+        it += 4;
+    }
+}
+} // namespace lift_005975A0
