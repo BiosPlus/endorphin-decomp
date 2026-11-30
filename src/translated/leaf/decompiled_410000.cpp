@@ -6339,3 +6339,57 @@ void* fn_00414410(void* self, const void* arg1, uint32_t /*unused*/) {
     return self;
 }
 } // namespace lift_00414410
+
+// [0x00417650]
+namespace lift_00417650 {
+// @name UnknownClass::fn_00417650
+// @class UnknownClass
+// @summary Resets field_0x78+0x10 to 1.0f, optionally updates field_0x78+0x24 from a looked-up object's +0x4f0, and sets window text at +0x218.
+// @field UnknownClass +0x78 void* field_0x78
+// @field UnknownClass +0x84 void* field_0x84
+// @field UnknownClass +0x218 void* field_0x218
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __fastcall ext_00594630(void* self, const std::string* name);
+extern uint8_t __fastcall ext_00410390(void* self);
+extern std::string* __cdecl ext_00664840(std::string* out, float value);
+extern void __fastcall ext_006A5F50(void* self, void* edx, const char* text);
+
+extern const char* (__fastcall* mem_00924300)(void* self);
+extern std::string* (__fastcall* mem_00924FE4)(std::string* self, void* edx, const char* s);
+extern void (__fastcall* mem_00924FF4)(std::string* self);
+extern const char* (__fastcall* mem_00924FF0)(const std::string* self);
+
+void __fastcall fn_00417650(void* self, void* edx, uint8_t flag) {
+    (void)edx;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00924FF0;
+    void* obj78 = lift_field<void*>(self, 0x78);
+    lift_field<float>(obj78, 0x10) = 1.0f;
+
+    if (flag != 0) {
+        const char* str = mem_00924300(static_cast<uint8_t*>(self) + 0x84);
+        std::string name(str);
+        int32_t mgr = ext_00594000();
+        void* item = ext_00594630(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mgr))), &name);
+        if (item != nullptr) {
+            using VFn28 = uint8_t(__fastcall*)(void*);
+            void** vtable = *reinterpret_cast<void***>(item);
+            VFn28 fn28 = reinterpret_cast<VFn28>(vtable[0x28 / sizeof(void*)]);
+            if (fn28(item) == 0 && ext_00410390(item) == 0) {
+                float val = lift_field<float>(item, 0x4f0);
+                void* cur78 = lift_field<void*>(self, 0x78);
+                lift_field<float>(cur78, 0x24) = 1.0f / val;
+            }
+        }
+    }
+
+    void* cur78 = lift_field<void*>(self, 0x78);
+    float val10 = lift_field<float>(cur78, 0x10);
+    std::string formatted;
+    std::string* res = ext_00664840(&formatted, val10);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x218, nullptr, res->c_str());
+}
+} // namespace lift_00417650

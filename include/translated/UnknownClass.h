@@ -165,11 +165,12 @@ struct UnknownClass_Fields {
     // +0x74  uint32_t                 field_0x74  (evidence: 0x006B16F0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t[0x54]            field_0x74  (evidence: 0x00462F60) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 vtable_0x74  (evidence: 0x00419840) // CONFLICT: multiple definitions at +0x74
+    // +0x78  void*                    field_0x78  (evidence: 0x00417650)
     // +0x7C  HWND                     field_0x7C  (evidence: 0x006B87B0, 0x006BA780) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7C  (evidence: 0x00441C10, 0x00448950) // CONFLICT: multiple definitions at +0x7C
     // +0x80  uint32_t                 field_0x80  (evidence: 0x00521B70)
     // +0x84  uint32_t                 field_0x84  (evidence: 0x00705760) // CONFLICT: multiple definitions at +0x84
-    // +0x84  void*                    field_0x84  (evidence: 0x00668E30) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void*                    field_0x84  (evidence: 0x00417650, 0x00668E30) // CONFLICT: multiple definitions at +0x84
     // +0x88  uint32_t                 field_0x88  (evidence: 0x0043CC60) // CONFLICT: multiple definitions at +0x88
     // +0x88  void*                    subobject  (evidence: 0x00454C00) // CONFLICT: multiple definitions at +0x88
     // +0x8C  uint8_t                  field_0x8c  (evidence: 0x00447590)
@@ -252,6 +253,7 @@ struct UnknownClass_Fields {
     // +0x210 uint32_t                 inlineArray  (evidence: 0x005D10C0) // CONFLICT: multiple definitions at +0x210
     // +0x214 uint8_t                  flag214  (evidence: 0x005D10C0) // CONFLICT: multiple definitions at +0x214
     // +0x214 uint8_t field_0x214 (set to 1 after the element store)  (evidence: 0x005D1160) // CONFLICT: multiple definitions at +0x214
+    // +0x218 void*                    field_0x218  (evidence: 0x00417650)
     // +0x230 uint8_t                  field_0x230  (evidence: 0x00447590)
     // +0x234 uint32_t                 field_0x234  (evidence: 0x0078D850)
     // +0x238 uint32_t                 field_0x238  (evidence: 0x0078D850)
