@@ -7484,3 +7484,92 @@ uintptr_t fn_0047A880(void* self, void* obj) {
     return static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x24));
 }
 } // namespace lift_0047A880
+
+// [0x00472A50]
+namespace lift_00472A50 {
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern uint32_t ext_0065D570(void* self);
+extern void* mem_00925134;
+extern uint8_t mem_00AD89B1;
+extern uint8_t mem_00AEE8AC;
+
+// @name Unknown::updateBoundsAndState_00472A50
+// @class Unknown
+// @summary Locks field_0x30's lock and the global lock, calls vfunc_0 on embedded field_0x248 and field_0x1d0, updates bounds at +0x10/+0x14 and state at +0x290/+0x291, dispatches vfunc_0x154 or vfunc_0x158 on field_0x30 based on field_0x294.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0xf8 void* field_0xf8
+// @field Unknown +0x178 int32_t field_0x178
+// @field Unknown +0x1d0 void* field_0x1d0
+// @field Unknown +0x248 void* field_0x248
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x291 uint8_t field_0x291
+// @field Unknown +0x294 uint8_t field_0x294
+void fn_00472A50(void* self) {
+    using VoidFn = void (__thiscall*)(void*);
+
+    // Lock obtained via vtable slot 0x1d8 on field_0x30.
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void** vt30 = *reinterpret_cast<void***>(obj30);
+    using GetLockFn = void* (__thiscall*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vt30[0x1d8 / 4])(obj30);
+
+    ext_0065C640(lock);
+    ext_0065C640(&mem_00AEE8AC);
+
+    // Embedded object at +0x248: vfunc_0.
+    void* obj248 = reinterpret_cast<uint8_t*>(self) + 0x248;
+    void** vt248 = *reinterpret_cast<void***>(obj248);
+    reinterpret_cast<VoidFn>(vt248[0])(obj248);
+
+    // Range-check path on field_0xf8 + 0xcc (MSVC invalid-parameter handler on failure).
+    uint8_t* edi = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xf8)) + 0xcc;
+    void* invalid_fn = mem_00925134;
+    if (*reinterpret_cast<uint32_t*>(edi + 8) == 0) {
+        reinterpret_cast<void (*)()>(invalid_fn)();
+    }
+    uint32_t* p8 = *reinterpret_cast<uint32_t**>(edi + 8);
+    if (*reinterpret_cast<uint32_t*>(edi + 0xc) == p8[1]) {
+        reinterpret_cast<void (*)()>(invalid_fn)();
+    }
+    uint32_t* q = *reinterpret_cast<uint32_t**>(edi + 0xc);
+    uint32_t cnt = q[2];
+
+    // Embedded lock object at self+0x20.
+    uint8_t* lk2 = reinterpret_cast<uint8_t*>(self) + 0x20;
+    ext_0065C640(lk2);
+
+    uint32_t r = ext_0065D570(lift_field<void*>(self, 0xf8)) - 1;
+    lift_field<uint32_t>(self, 0x14) = r;
+    lift_field<uint32_t>(self, 0x10) = cnt - 1;
+
+    if (lift_field<uint8_t>(self, 0x290) != 0) {
+        uint8_t st = (static_cast<int32_t>(cnt) < lift_field<int32_t>(self, 0x178)) ? 1 : 0;
+        lift_field<uint8_t>(self, 0x290) = st;
+        lift_field<uint8_t>(self, 0x291) = st;
+    }
+
+    ext_0065C650(lk2);
+    ext_0065C650(&mem_00AEE8AC);
+
+    // Embedded object at +0x1d0: vfunc_0.
+    void* obj1d0 = reinterpret_cast<uint8_t*>(self) + 0x1d0;
+    void** vt1d0 = *reinterpret_cast<void***>(obj1d0);
+    reinterpret_cast<VoidFn>(vt1d0[0])(obj1d0);
+
+    // Dispatch on field_0x30 based on field_0x294.
+    void* obj30b = lift_field<void*>(self, 0x30);
+    void** vt30b = *reinterpret_cast<void***>(obj30b);
+    if (lift_field<uint8_t>(self, 0x294) != 0) {
+        reinterpret_cast<VoidFn>(vt30b[0x154 / 4])(obj30b);
+    } else {
+        using Fn158 = void (__thiscall*)(void*, uint32_t);
+        reinterpret_cast<Fn158>(vt30b[0x158 / 4])(obj30b, static_cast<uint32_t>(mem_00AD89B1));
+    }
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00472A50
