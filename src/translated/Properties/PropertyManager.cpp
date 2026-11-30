@@ -120,3 +120,73 @@ extern void __thiscall fn_00676380(void* self, void* arg1, void* arg2) {
     ext_00493D90(pair_18);
 }
 } // namespace lift_00676380
+
+// [0x00675A00]
+namespace lift_00675A00 {
+// @name Properties::PropertyManager::vfunc_4
+// @class Properties::PropertyManager
+// @summary Resolves a property context from arg1's parent chain and forwards a property update to +0x40.
+// @field Properties::PropertyManager +0x40 uint32_t field_0x40
+
+
+    void* __thiscall ext_004EF2B0(void* self, void* out);
+    uint32_t __thiscall ext_006616C0(void* self);
+    void __thiscall ext_00493D90(void* self);
+    void* __thiscall ext_00661620(void* self);
+    uint32_t __thiscall ext_006618F0(void* self, uint32_t arg1, void* arg2, uint32_t arg3);
+    uint8_t __thiscall ext_006616B0(void* self);
+    uint8_t __thiscall ext_00661880(void* self);
+
+void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
+    uint32_t resolved = 0;
+    void* cur = arg1;
+    while (cur != nullptr && lift_field<void*>(cur, 0x0C) != nullptr) {
+        uint32_t tmp[2];
+        void* pair_ptr = ext_004EF2B0(cur, tmp);
+        resolved = ext_006616C0(pair_ptr);
+        ext_00493D90(tmp);
+        cur = lift_field<void*>(cur, 0x0C);
+        if (resolved != 0) {
+            break;
+        }
+    }
+
+    if (arg1 == arg2) {
+        void* first = lift_field<void*>(arg1, 0x00);
+        if (lift_field<uint8_t>(first, 0xB2) != 0) {
+            uint32_t pair1[2] = {
+                lift_field<uint32_t>(arg1, 0x10),
+                lift_field<uint32_t>(arg1, 0x14),
+            };
+            uint32_t tmp2[2];
+            void* sub_arg = ext_00661620(tmp2);
+            ext_006618F0(pair1, lift_field<uint32_t>(self, 0x40), sub_arg, resolved);
+            ext_00493D90(tmp2);
+            ext_00493D90(pair1);
+        } else {
+            uint32_t pair1[2];
+            ext_004EF2B0(arg2, pair1);
+            if (static_cast<uint8_t>(ext_006616B0(pair1)) == 0 &&
+                static_cast<uint8_t>(ext_00661880(pair1)) != 0) {
+                ext_006618F0(
+                    pair1,
+                    lift_field<uint32_t>(self, 0x40),
+                    static_cast<uint8_t*>(arg2) + 0x10,
+                    resolved);
+            }
+            ext_00493D90(pair1);
+        }
+    } else {
+        uint32_t pair2[2] = {
+            lift_field<uint32_t>(arg1, 0x10),
+            lift_field<uint32_t>(arg1, 0x14),
+        };
+        ext_006618F0(
+            pair2,
+            lift_field<uint32_t>(self, 0x40),
+            static_cast<uint8_t*>(arg2) + 0x10,
+            resolved);
+        ext_00493D90(pair2);
+    }
+}
+} // namespace lift_00675A00

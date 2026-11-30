@@ -24,7 +24,7 @@ struct Properties_PropertyManager_Fields {
     // +0x34  uint32_t                 field_0x34  (evidence: 0x006775F0)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x006775F0)
     // +0x3C  uint32_t                 field_0x3c  (evidence: 0x006775F0)
-    // +0x40  uint32_t                 field_0x40  (evidence: 0x00676380, 0x006775F0)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x00675A00, 0x00676380, 0x006775F0)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x006775F0)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x006775F0)
     // +0x50  uint32_t                 field_0x50  (evidence: 0x006775F0)
