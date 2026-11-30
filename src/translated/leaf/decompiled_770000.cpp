@@ -2415,3 +2415,18 @@ uint8_t __thiscall fn_00777FC0(void* self, uint32_t arg1) {
     return 1; // mov al, 1
 }
 } // namespace lift_00777FC0
+
+// [0x0077BF20]
+namespace lift_0077BF20 {
+// @name Stream::writeDoubles_0077BF20
+// @class Stream
+// @summary Writes an array of 64-bit doubles to the stream by calling writeDouble for each element.
+
+extern void __thiscall ext_00727FE0(void* self, double val);
+
+extern void __thiscall fn_0077BF20(void* self, const double* values, uint32_t count) {
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_00727FE0(self, values[i]);
+    }
+}
+} // namespace lift_0077BF20
