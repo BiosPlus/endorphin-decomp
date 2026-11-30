@@ -2155,3 +2155,78 @@ float sub_007F7A30(float x1, float x2, float f1, float f2, int degree, const flo
     return x;
 }
 } // namespace lift_007F7A30
+
+// [0x007FADC0]
+namespace lift_007FADC0 {
+uint32_t ext_007C6FA0(const void* ptr);
+uint32_t ext_007C6F70(uint32_t arg0);
+uint32_t ext_007C7000(uint32_t self);
+float ext_007CB970(uint32_t self);
+void ext_007CC4E0(uint32_t a, uint32_t b, float* out_vec);
+float ext_007CC510(uint32_t a, uint32_t b, uint32_t v);
+void ext_006A7250(void);
+extern const double mem_00993868;
+
+// @name computePairProjectionDistance
+// @summary Computes a projected distance metric between two objects and writes the result to out[1] if above threshold.
+// @field Pair +0x00 uint32_t first
+// @field Pair +0x04 uint32_t second
+// @field Out +0x00 uint32_t pair
+// @field Out +0x04 float value
+extern int __cdecl fn_007FADC0(uint32_t arg0, float arg1, void* arg2) {
+    uint32_t* out = static_cast<uint32_t*>(arg2);
+    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out) + 0x4) = arg1;
+    out[0] = arg0;
+
+    uint32_t* pair = reinterpret_cast<uint32_t*>(arg0);
+    uint32_t a = pair[0];
+    uint32_t a_vtable = *reinterpret_cast<uint32_t*>(a);
+    float r_a = *reinterpret_cast<float*>(a_vtable + 0xa0);
+
+    float* pos_a = reinterpret_cast<float*>(ext_007C6FA0(reinterpret_cast<const void*>(a)));
+    uint32_t a_48 = ext_007C6F70(a);
+
+    uint32_t b = pair[1];
+    float* pos_b = reinterpret_cast<float*>(ext_007C6FA0(reinterpret_cast<const void*>(b)));
+    (void)ext_007C6F70(b);
+
+    uint32_t a_7000 = ext_007C7000(a);
+    uint32_t b_7000 = ext_007C7000(b);
+
+    float pa0 = pos_a[0];
+    float pa1 = pos_a[1];
+    float pa2 = pos_a[2];
+    float pb0 = pos_b[0];
+    float pb1 = pos_b[1];
+    float pb2 = pos_b[2];
+
+    float f_b970 = ext_007CB970(a_7000);
+
+    float vec_tmp[3];
+    uint32_t b_48 = ext_007C6F70(b);
+    ext_007CC4E0(b_7000, b_48, vec_tmp);
+
+    float diff0 = pa0 - pb0;
+    float diff1 = pa1 - pb1;
+    float diff2 = pa2 - pb2;
+
+    uint32_t b_48_2 = ext_007C6F70(b);
+    float dot_res = ext_007CC510(b_7000, b_48_2, a_48 + 0x30);
+
+    float dot = vec_tmp[1] * diff1 + vec_tmp[0] * diff0 + vec_tmp[2] * diff2;
+    float proj0 = dot * vec_tmp[0];
+    float proj1 = dot * vec_tmp[1];
+    float proj2 = dot * vec_tmp[2];
+
+    float len_sq = proj1 * proj1 + proj0 * proj0 + proj2 * proj2;
+    float len = std::sqrt(len_sq);
+    (void)ext_006A7250;
+
+    if (static_cast<double>(r_a) * mem_00993868 > static_cast<double>(len * len)) {
+        return 0;
+    }
+
+    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out) + 0x4) = (dot_res - f_b970) / len;
+    return 1;
+}
+} // namespace lift_007FADC0
