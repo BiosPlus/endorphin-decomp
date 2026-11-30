@@ -8736,3 +8736,65 @@ void __thiscall fn_00623500(void* self, uint8_t key_buf[28]) {
     reinterpret_cast<void(__thiscall*)(void*)>(*reinterpret_cast<void**>(&mem_00924FF4))(key_buf);
 }
 } // namespace lift_00623500
+
+// [0x0062D630]
+namespace lift_0062D630 {
+// @name createOrCloneOrThrow_0062D630
+// @summary Factory: if src is null, default-constructs a 0x50-byte object; otherwise dynamic_casts src and copy-constructs a 0x50-byte object from the cast result. On cast failure, builds a message from a prefix and the target type name and throws an exception object.
+// @field Obj_0062D630 +0x00 uint32_t vtable_0x00
+
+
+void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+void* ext_006A5C62(uint32_t size);
+[[noreturn]] void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+void ext_0062CF60(void* self, void* src);
+void* ext_0060E820(void* dst);
+void* ext_00403560(void* self, const void* src);
+void* ext_0063D950(void* self);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint8_t mem_0092F9D4[];
+extern uint8_t mem_009D47A4[];
+extern uint8_t mem_00A2E2F8[];
+extern uint8_t mem_00A39890[];
+
+void* fn_0062D630(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_0063D950(obj);
+        lift_field<uint32_t>(obj, 0x00) = 0x00979214u;
+        return obj;
+    }
+
+    void* casted = ext_006A6E9E(src, 0, mem_00A2E2F8, mem_00A39890, 0);
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x50);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_0062CF60(obj, casted);
+        return obj;
+    }
+
+    alignas(8) uint8_t typeNameStr[0x1C];
+    alignas(8) uint8_t prefixStr[0x1C];
+    alignas(8) uint8_t fullMsgStr[0x1C];
+    alignas(8) uint8_t exceptionObj[0x28];
+
+    void* typeName = ext_0060E820(typeNameStr);
+
+    using StringCtorFn = void* (*)(void* self, const void* cstr);
+    using StringConcatFn = void* (*)(void* sret, void* lhs, void* rhs);
+    auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto stringConcat = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924FD0));
+
+    void* prefixPtr = stringCtor(prefixStr, mem_0092F9D4);
+    void* fullMsgPtr = stringConcat(fullMsgStr, prefixPtr, typeName);
+    ext_00403560(exceptionObj, fullMsgPtr);
+    ext_006A6DD2(exceptionObj, mem_009D47A4);
+}
+} // namespace lift_0062D630
