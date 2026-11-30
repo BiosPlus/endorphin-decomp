@@ -3827,3 +3827,41 @@ void fn_0063C1F0(void* self, const char* name) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(frame.str);
 }
 } // namespace lift_0063C1F0
+
+// [0x0063C2A0] sub_0063C2A0 (165 bytes)
+namespace lift_0063C2A0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B52B40;
+extern int mem_00B52B3C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorGuarded_0063C2A0
+// @class Unknown
+// @summary Lazily initializes a guarded static slot, converts the C-string argument to a temporary std::string, inserts it into the sorted vector at self->[0] (throwing on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* vectorPtr
+void fn_0063C2A0(void* self, const char* name) {
+    // Static-init guard: bit 0 of mem_00B52B40.
+    uint8_t& guard = *reinterpret_cast<uint8_t*>(&mem_00B52B40);
+    if ((guard & 1u) == 0) {
+        guard = static_cast<uint8_t>(guard | 1u);
+        ext_0067A670();
+        *reinterpret_cast<uint32_t*>(&mem_00B52B3C) = 0x0097C384u;
+    }
+
+    // Temporary std::string (MSVC 8 layout, 0x1C bytes), built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    auto str_ctor = *reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<void (**)(void*)>(&mem_00924FF4);
+    str_ctor(tmp, name);
+
+    void* const vec = lift_field<void*>(self, 0);
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B52B3C));
+    ext_00475960(vec, tmp, &slot, true);
+
+    str_dtor(tmp);
+}
+} // namespace lift_0063C2A0
