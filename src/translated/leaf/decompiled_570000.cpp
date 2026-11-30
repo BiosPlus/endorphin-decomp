@@ -5724,3 +5724,74 @@ void* fn_005779A0(void* self, const std::string* name, const void* value) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
 }
 } // namespace lift_005779A0
+
+// [0x00572B90] sub_00572B90 (227 bytes)
+namespace lift_00572B90 {
+// Known callee 0x00572590: Vec3Vector::Vec3Vector (Copy constructor for a std::vector of 12-byte (3 x float) elements.)
+extern void* __thiscall ext_00572590(void* self, const void* other);
+// Known callee 0x00572A90: StringKeyTree::insertUniqueByLowerBound (Finds the insertion point for a string key in the tree; returns {iterator, inserted}, inserting a new node when the key is absent.)
+// Stack args are (ret, val); returns through ret.
+extern void* __thiscall ext_00572A90(void* self, void* ret, const void* val);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* p);
+// Known callee 0x00571E20: OnceInitStatic_00B3C15C (One-time guarded initializer; the asm pushes one argument before the call.)
+extern void* __stdcall ext_00571E20(const void* arg);
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (Builds an exception-style object at self from arg1.)
+extern void* __thiscall ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void __cdecl ext_006A6DD2(void* obj, const void* throw_info);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+// MSVCP80 basic_string copy-ctor / dtor IAT slots; replaced by std::string below, referenced only for metadata.
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+
+// Guest-layout result of StringKeyTree::insertUniqueByLowerBound (the ret pointer).
+struct InsertResult {
+    uint32_t head;    // +0x00 map header
+    uint32_t node;    // +0x04 inserted/found node
+    uint8_t inserted; // +0x08 nonzero when the key was newly inserted
+};
+
+// @name Unknown::insertRangeKeyedEntry_00572B90
+// @class Unknown
+// @summary Copies the string key, inserts it into the tree at this+0x04 (throws on duplicate), validates the resulting node, and returns a pointer to its value slot at node+0x28.
+// @field Unknown +0x04 uint8_t field_0x04
+void* fn_00572B90(void* self, const std::string& key, const void* range) {
+    auto invalid_parameter = [] {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    (void)&mem_00924FE0; // string copy-ctor slot (std::string below)
+    (void)&mem_00924FF4; // string dtor slot (std::string below)
+
+    uint32_t vec[3] = {0, 0, 0};
+    InsertResult r{};
+    {
+        std::string name(key);
+        ext_00572590(vec, range);
+        ext_00572A90(&lift_field<uint8_t>(self, 0x4), &r, &name);
+    }
+
+    if (vec[0] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[0])));
+    }
+
+    if (r.inserted == 0) {
+        // Duplicate key: build an exception object and throw.
+        void* init = ext_00571E20(&key);
+        uint8_t exc[0x10] = {};
+        ext_004142E0(exc, init);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    if (r.head == 0) {
+        invalid_parameter();
+    }
+    void* head = reinterpret_cast<void*>(static_cast<uintptr_t>(r.head));
+    if (r.node == lift_field<uint32_t>(head, 0x4)) {
+        invalid_parameter();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(r.node + 0x28));
+}
+} // namespace lift_00572B90
