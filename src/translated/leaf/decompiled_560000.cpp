@@ -4116,3 +4116,61 @@ bool fn_00569070(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00569070
+
+// [0x005654A0] sub_005654A0 (278 bytes)
+namespace lift_005654A0 {
+// Known callee 0x007C5664: thunk_XSIFtk-3.6.2.1_?Transform@CSLModel@@QAEPAVCSLTransform@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?Transform@CSLModel@@QAEPAVCSLTransform@@XZ.)
+extern void* __thiscall ext_007C5664(void* self);
+// Known callee 0x007C5736: thunk_XSIFtk-3.6.2.1_?ClearFCurves@CSLTemplate@@QAEHXZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?ClearFCurves@CSLTemplate@@QAEHXZ.)
+extern int32_t __thiscall ext_007C5736(void* self);
+extern uint8_t __thiscall ext_00563260(void* self, void* arg);
+// Known callee 0x007C5730: thunk_XSIFtk-3.6.2.1_?CreateFCurve@CSLTemplate@@QAEPAVCSLFCurve@@W4EFCurveType@1@W4EFCurveInterpolationType@1@@Z (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?CreateFCurve@CSLTemplate@@QAEPAVCSLFCurve@@W4EFCurveType@1@W4EFCurveInterpolationType@1@@Z.)
+extern void* __thiscall ext_007C5730(void* self, int32_t curve_type, int32_t interp_type);
+// Known callee 0x007C572A: thunk_XSIFtk-3.6.2.1_?GetLinearKeyList@CSLBaseFCurve@@QAEPAV?$CSLArrayProxy@UCSLLinearKey@@M$01@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetLinearKeyList@CSLBaseFCurve@@QAEPAV?$CSLArrayProxy@UCSLLinearKey@@M$01@@XZ.)
+extern void* __thiscall ext_007C572A(void* self);
+extern void __thiscall ext_005651A0(void* self, int32_t count);
+
+// @name Unknown::setupFCurvesFromModel
+// @class Unknown
+// @summary Fetches a template from the model, clears its FCurves, and (when the range and flag allow) creates six FCurves and fills their key lists.
+// @field Unknown +0x16C int32_t field_0x16C
+// @field Unknown +0x170 int32_t field_0x170
+// @field Unknown +0x46C uint8_t field_0x46C
+void __thiscall fn_005654A0(void* self, void* model) {
+    void* tmpl = ext_007C5664(model);
+    if (tmpl == nullptr) {
+        return;
+    }
+    ext_007C5736(tmpl);
+
+    int32_t count = lift_field<int32_t>(self, 0x170) - lift_field<int32_t>(self, 0x16C) + 1;
+    if (count <= 1) {
+        return;
+    }
+    if (lift_field<uint8_t>(self, 0x46C) == 0) {
+        return;
+    }
+
+    if (ext_00563260(self, model) == 0) {
+        void* c27 = ext_007C5730(tmpl, 0x27, 1);
+        void* c28 = ext_007C5730(tmpl, 0x28, 1);
+        void* c29 = ext_007C5730(tmpl, 0x29, 1);
+        void* k27 = ext_007C572A(c27);
+        void* k28 = ext_007C572A(c28);
+        void* k29 = ext_007C572A(c29);
+        ext_005651A0(k27, count);
+        ext_005651A0(k28, count);
+        ext_005651A0(k29, count);
+    }
+
+    void* c24 = ext_007C5730(tmpl, 0x24, 1);
+    void* c25 = ext_007C5730(tmpl, 0x25, 1);
+    void* c26 = ext_007C5730(tmpl, 0x26, 1);
+    void* k24 = ext_007C572A(c24);
+    void* k25 = ext_007C572A(c25);
+    void* k26 = ext_007C572A(c26);
+    ext_005651A0(k24, count);
+    ext_005651A0(k25, count);
+    ext_005651A0(k26, count);
+}
+} // namespace lift_005654A0

@@ -3053,6 +3053,7 @@ struct Unknown_Fields {
     // +0x16C void**                   entries  (evidence: 0x0074D800) // CONFLICT: multiple definitions at +0x16C
     // +0x16C Unknown                  field_0x16C  (evidence: 0x006D5C50) // CONFLICT: multiple definitions at +0x16C
     // +0x16C float                    field_0x16C  (evidence: 0x00630740) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C int32_t                  field_0x16C  (evidence: 0x005654A0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint32_t                 field_0x16C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint8_t                  field_0x16C  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x16C
     // +0x16C void*                    field_0x16C  (evidence: 0x00558920) // CONFLICT: multiple definitions at +0x16C
@@ -3066,7 +3067,7 @@ struct Unknown_Fields {
     // +0x170 void* subobject170 (vptr set to mem_00929B6C; constructed via ext_006A5C6E)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x170
     // +0x170 double                   field_0x170  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x170
     // +0x170 float                    field_0x170  (evidence: 0x004E5C40, 0x00630740) // CONFLICT: multiple definitions at +0x170
-    // +0x170 int32_t                  field_0x170  (evidence: 0x0079D7C0) // CONFLICT: multiple definitions at +0x170
+    // +0x170 int32_t                  field_0x170  (evidence: 0x005654A0, 0x0079D7C0) // CONFLICT: multiple definitions at +0x170
     // +0x170 std::string              field_0x170  (evidence: 0x004515C0, 0x00495250) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 field_0x170  (evidence: 0x004CFCE0, 0x00564F10, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t                  field_0x170  (evidence: 0x004512C0) // CONFLICT: multiple definitions at +0x170
@@ -3662,7 +3663,7 @@ struct Unknown_Fields {
     // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0)
     // +0x46C std::string              field_0x46C  (evidence: 0x005702F0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x004030F0) // CONFLICT: multiple definitions at +0x46C
-    // +0x46C uint8_t                  field_0x46C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C uint8_t                  field_0x46C  (evidence: 0x005654A0, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x46C
     // +0x46C void*                    field_0x46C  (evidence: 0x00402180, 0x0055E9D0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C std::string              field_0x46c  (evidence: 0x005703C0, 0x00570700, 0x00570790) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t                  field_0x46c  (evidence: 0x00564F10) // CONFLICT: multiple definitions at +0x46C
