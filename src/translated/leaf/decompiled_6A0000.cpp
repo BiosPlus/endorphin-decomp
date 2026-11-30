@@ -2167,3 +2167,25 @@ RECT* __thiscall fn_006AAA10(void* self, RECT* out, uint32_t arg2) {
     return out;
 }
 } // namespace lift_006AAA10
+
+// [0x006AA260] sub_006AA260 (114 bytes)
+namespace lift_006AA260 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x006AECD0: Unknown::init_006AECD0 (thiscall, 3 stack args)
+extern void* __thiscall ext_006AECD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x006A8760: Container::appendItem
+extern void* __thiscall ext_006A8760(void* self, void* item);
+
+// @name Container::createAndAppendItem
+// @class Container
+// @summary Allocates a 0x88-byte item, initializes it with three args (if allocation succeeded), and appends it to the container.
+void* __thiscall fn_006AA260(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    void* mem = ext_006A5C62(0x88);
+    void* item = nullptr;
+    if (mem) {
+        item = ext_006AECD0(mem, a1, a2, a3);
+    }
+    return ext_006A8760(self, item);
+}
+} // namespace lift_006AA260
