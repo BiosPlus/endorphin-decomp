@@ -4567,7 +4567,7 @@ struct Unknown_Fields {
     // +0x4C8 uint32_t                 field_0x4C8  (evidence: 0x0055F750) // CONFLICT: multiple definitions at +0x4C8
     // +0x4C8 void*                    field_0x4C8  (evidence: 0x00408850, 0x006C3420) // CONFLICT: multiple definitions at +0x4C8
     // +0x4CC uint32_t                 field_0x4CC  (evidence: 0x0055F750) // CONFLICT: multiple definitions at +0x4CC
-    // +0x4CC uint8_t                  field_0x4CC  (evidence: 0x00463B70) // CONFLICT: multiple definitions at +0x4CC
+    // +0x4CC uint8_t                  field_0x4CC  (evidence: 0x00463B70, 0x006C59F0) // CONFLICT: multiple definitions at +0x4CC
     // +0x4D0 DynamicArray             field_0x4D0  (evidence: 0x006C4D70)
     // +0x4E2 uint8_t                  field_0x4E2  (evidence: 0x004104E0)
     // +0x4E8 int32_t field_0x4E8 (on the object returned by ext_00594620)  (evidence: 0x00412CE0)
