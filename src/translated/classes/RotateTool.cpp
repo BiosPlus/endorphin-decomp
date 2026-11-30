@@ -195,3 +195,134 @@ void RotateTool_vfunc_32(void* self) {
     }
 }
 } // namespace lift_00546870
+
+// [0x00546610] RotateTool::vfunc_31 (335 bytes)
+namespace lift_00546610 {
+// Known callee 0x005434C0: sub_005434C0 (returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
+extern uint8_t ext_005434C0(void* self);
+
+// OpenGL32 IAT slots (called through the slot pointer).
+extern void* mem_00925424;  // glIsEnabled
+extern void* mem_00925438;  // glDisable
+extern void* mem_00925414;  // glPushMatrix
+extern void* mem_009253C8;  // glMultMatrixf
+extern void* mem_009253CC;  // glPushName
+extern void* mem_00925524;  // glPopName
+extern void* mem_009254D0;  // glColor4f
+extern void* mem_00925404;  // glPopMatrix
+extern void* mem_00925418;  // glEnable
+extern float mem_00940694;  // 0.2f (alpha for glColor4f)
+
+static constexpr uint32_t kGlLighting = 0x0B50;
+static constexpr uint32_t kGlRender = 0x1C00;
+static constexpr uint32_t kGlSelect = 0x1C02;
+
+static void* addr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static uint8_t gl_is_enabled(uint32_t cap) {
+    return (*reinterpret_cast<uint8_t (__stdcall**)(uint32_t)>(&mem_00925424))(cap);
+}
+static void gl_disable(uint32_t cap) {
+    (*reinterpret_cast<void (__stdcall**)(uint32_t)>(&mem_00925438))(cap);
+}
+static void gl_enable(uint32_t cap) {
+    (*reinterpret_cast<void (__stdcall**)(uint32_t)>(&mem_00925418))(cap);
+}
+static void gl_push_matrix() {
+    (*reinterpret_cast<void (__stdcall**)()>(&mem_00925414))();
+}
+static void gl_pop_matrix() {
+    (*reinterpret_cast<void (__stdcall**)()>(&mem_00925404))();
+}
+static void gl_mult_matrixf(const float* m) {
+    (*reinterpret_cast<void (__stdcall**)(const float*)>(&mem_009253C8))(m);
+}
+static void gl_push_name(uint32_t name) {
+    (*reinterpret_cast<void (__stdcall**)(uint32_t)>(&mem_009253CC))(name);
+}
+static void gl_pop_name() {
+    (*reinterpret_cast<void (__stdcall**)()>(&mem_00925524))();
+}
+static void gl_color4f(float r, float g, float b, float a) {
+    (*reinterpret_cast<void (__stdcall**)(float, float, float, float)>(&mem_009254D0))(r, g, b, a);
+}
+
+// Calls the void virtual method at byte offset `slot` of the object at `obj`
+// (vptr stored at +0). Passes (obj, a, b) as the callee's arguments.
+static void call_vslot(void* obj, ptrdiff_t slot, uint32_t a, uint32_t b) {
+    uint32_t vtbl = lift_field<uint32_t>(obj, 0);
+    uint32_t fn = lift_field<uint32_t>(addr_of(vtbl), slot);
+    reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(addr_of(fn))(obj, a, b);
+}
+
+// Same as call_vslot, for a float-returning virtual method taking a float* argument.
+static float call_vslot_vec(void* obj, ptrdiff_t slot, float* v) {
+    uint32_t vtbl = lift_field<uint32_t>(obj, 0);
+    uint32_t fn = lift_field<uint32_t>(addr_of(vtbl), slot);
+    return reinterpret_cast<float (*)(void*, float*)>(addr_of(fn))(obj, v);
+}
+
+// @name RotateTool::vfunc_31
+// @class RotateTool
+// @summary Draws the rotate gizmo: optional lighting-off, push matrix with field_0x04, dispatch to the handle graphic (+0xB8 or +0x98) by render mode, then pop matrix and restore lighting.
+// @field RotateTool +0x04 float[16] field_0x04
+// @field RotateTool +0x34 float field_0x34
+// @field RotateTool +0x38 float field_0x38
+// @field RotateTool +0x3C float field_0x3C
+// @field RotateTool +0x40 float field_0x40
+// @field RotateTool +0x84 void* field_0x84
+// @field RotateTool +0x98 RotateHandleGraphic field_0x98
+// @field RotateTool +0xA0 float field_0xA0
+// @field RotateTool +0xB8 TranslateHandleGraphic field_0xB8
+// @field RotateTool +0xC0 float field_0xC0
+// @field RotateTool +0xE4 uint8_t field_0xE4
+void fn_00546610(void* self, uint32_t a1, uint32_t a2) {
+    if (ext_005434C0(self)) {
+        return;
+    }
+
+    const bool lighting = gl_is_enabled(kGlLighting) != 0;
+    if (lighting) {
+        gl_disable(kGlLighting);
+    }
+    gl_push_matrix();
+    gl_mult_matrixf(reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x04));
+
+    // Translation column (+0x34..+0x40) as a vec4, passed to a virtual method on the
+    // object referenced by +0x84 (element index taken from its +0xFC field, stride 60).
+    float vec[4] = {
+        lift_field<float>(self, 0x34),
+        lift_field<float>(self, 0x38),
+        lift_field<float>(self, 0x3C),
+        lift_field<float>(self, 0x40),
+    };
+    const uint32_t owner = lift_field<uint32_t>(self, 0x84);
+    const uint32_t count = lift_field<uint32_t>(addr_of(owner), 0xFC);
+    const uint32_t elem = lift_field<uint32_t>(addr_of(owner), static_cast<ptrdiff_t>(8 + 60u * count));
+    const float t = call_vslot_vec(addr_of(elem), 0x18, vec);
+
+    lift_field<float>(self, 0xA0) = t;
+    if (lift_field<uint8_t>(self, 0xE4) != 0) {
+        lift_field<float>(self, 0xC0) = t;
+        call_vslot(static_cast<uint8_t*>(self) + 0xB8, 0x10, a1, a2);
+        if (a1 == kGlSelect) {
+            gl_push_name(5);
+            gl_pop_name();
+        } else {
+            gl_color4f(1.0f, 0.0f, 1.0f, mem_00940694);
+            if (a1 == kGlRender) {
+                call_vslot(static_cast<uint8_t*>(self) + 0x98, 0x10, a1, a2);
+            }
+        }
+    } else {
+        call_vslot(static_cast<uint8_t*>(self) + 0x98, 0x10, a1, a2);
+    }
+
+    gl_pop_matrix();
+    if (lighting) {
+        gl_enable(kGlLighting);
+    }
+}
+} // namespace lift_00546610
