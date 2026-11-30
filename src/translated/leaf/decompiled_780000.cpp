@@ -6602,3 +6602,80 @@ void* __thiscall fn_00783DB0(void* self, const int32_t* range) {
     return dest;
 }
 } // namespace lift_00783DB0
+
+// [0x00783BC0] sub_00783BC0 (320 bytes)
+namespace lift_00783BC0 {
+// Known callee 0x007AD740: Bitset::findBit (Finds the first bit matching a target value within an optional bit range)
+extern bool ext_007AD740(void* self, int32_t* outIndex, int32_t unused, const int32_t* startBitPtr, const int32_t* endBitPtr, const uint8_t* targetValPtr);
+// Known callee 0x00783D00: findLastSetBit (Finds the index of the highest set bit in a bitset and stores it in outIndex.)
+extern bool ext_00783D00(void* self, uint32_t* outIndex);
+// Known callee 0x00783DB0: CowNodeArray::insertOrMergeRange (Inserts a range into a copy-on-write node array, returning an existing containing slot or merging overlapping/nearby slots.)
+extern void* ext_00783DB0(void* self, const int32_t* range);
+// Known callee 0x00783D60: CowNodeArray::setElementCopyOnWrite (Stores value at element index of the node held in the slot, first making the list head and the slot's node unshared (copy-on-write) and re-basing the slot pointer if the list head was copied; returns the (possibly re-based) slot address.)
+extern void* ext_00783D60(void* slot, void* bits, int32_t relIndex, uint32_t value);
+// Known callee 0x006D2280: Unknown::GrowAndZeroFill_006D2280 (Reserves capacity for n more elements (realloc when needed), zero-fills the newly exposed tail, and advances the element count by n.)
+extern void ext_006D2280(void* self, uint32_t n);
+// Known callee 0x00784110: Container::processFlaggedChildren (Iterates the child array of other and calls sub_007841B0 for each child whose flag bit 4 is set.)
+extern void ext_00784110(void* self);
+extern int mem_00B6167C;
+
+// @name Container::allocChildSlot
+// @class Container
+// @summary Picks a slot index for an item from the container's bitset of used slots, grows the slot table if needed, stores the item there and notifies the container.
+// @field Container +0x14 void* slotBits
+// @field Container +0x18 int32_t slotCount
+// @field Container +0x28 uint32_t* slotTable
+int32_t fn_00783BC0(void* self, void* item) {
+    void* bits = lift_field<void*>(self, 0x14);
+
+    int32_t outIndex = 0;
+    int32_t start = 0;
+    uint8_t target = 0;
+    uint32_t best = 0xFFFFFFFFu;
+    int32_t newIndex;
+
+    if (!ext_007AD740(bits, &outIndex, 0, &start, nullptr, &target)) {
+        newIndex = outIndex;
+    } else {
+        void* head = lift_field<void*>(bits, 0);
+        int32_t count = head ? lift_field<int32_t>(head, 4) : 0;
+        for (int32_t i = count - 1; i >= 0; --i) {
+            if (lift_field<uint32_t>(head, 0xc + 4 * i) != 0) {
+                uint8_t* elem = reinterpret_cast<uint8_t*>(head) + 0xc + 4 * i;
+                if (ext_00783D00(elem, &best)) {
+                    break;
+                }
+            }
+        }
+        newIndex = static_cast<int32_t>(best) + 1;
+    }
+
+    const int32_t shift = mem_00B6167C & 31;
+    int32_t rangeArr[2] = { newIndex >> shift, 1 };
+    void* slot = ext_00783DB0(bits, rangeArr);
+    if (slot != nullptr) {
+        lift_field<int32_t>(bits, 4) = -1;
+        void* node = lift_field<void*>(slot, 0);
+        int32_t base = lift_field<int32_t>(node, 0);
+        int32_t rel = (newIndex >> shift) - base;
+        uint32_t word = lift_field<uint32_t>(node, 0xc + 4 * rel);
+        uint32_t mask = 1u << ((newIndex % 32) & 31);
+        uint32_t newWord = word | mask;
+        if (newWord != word) {
+            ext_00783D60(slot, bits, rel, newWord);
+        }
+    }
+
+    int32_t size = lift_field<int32_t>(self, 0x18);
+    if (newIndex >= size) {
+        ext_006D2280(reinterpret_cast<uint8_t*>(self) + 0x18, static_cast<uint32_t>(newIndex - size + 1));
+    }
+
+    uint32_t* table = lift_field<uint32_t*>(self, 0x28);
+    table[newIndex] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+    lift_field<void*>(item, 0x40) = self;
+    lift_field<int32_t>(item, 0x44) = newIndex;
+    ext_00784110(self);
+    return newIndex;
+}
+} // namespace lift_00783BC0
