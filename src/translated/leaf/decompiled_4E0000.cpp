@@ -3842,3 +3842,81 @@ void* fn_004E30D0(void* self, void* dst, uint32_t count, void* src) {
     return static_cast<uint8_t*>(dst) + static_cast<size_t>(count) * 8u;
 }
 } // namespace lift_004E30D0
+
+// [0x004E8AB0] sub_004E8AB0 (176 bytes)
+namespace lift_004E8AB0 {
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last);
+// Known callee 0x0050ED40: Unknown::reserveDwordVector_0050ED40 (Grows a 4-byte-element vector (begin/end/capacity-end) to hold count elements, reallocating and copying the existing contents; throws when count exceeds 0x3FFFFFFF.)
+extern void ext_0050ED40(void* self, uint32_t count);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, void* valuePtr);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void ext_006A6E9E();
+extern void* mem_00925134;
+
+// @name Unknown::assignNonNullPlus4_004E8AB0
+// @class Unknown
+// @summary Clears self's dword vector, reserves room for src's element count, then pushes (element + 4) for each non-null, non-wrapping dword in src's [begin,end) range.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_004E8AB0(void* src, void* self) {
+    (void)&ext_006A6E9E; // metadata-only: IAT thunk not called in this function
+
+    // _invalid_parameter_noinfo through the IAT slot (CRT check; execution continues if it returns)
+    auto invalid_parameter = []() {
+        using FP = void (*)();
+        (*reinterpret_cast<FP*>(&mem_00925134))();
+    };
+    auto at = [](uint32_t addr) {
+        return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+    };
+
+    // self->begin must not exceed self->end
+    if (lift_field<uint32_t>(self, 0x04) > lift_field<uint32_t>(self, 0x08)) {
+        invalid_parameter();
+    }
+
+    // Erase all of self's elements; the 2-pointer result is unused.
+    uint32_t eraseOut[2] = {0, 0};
+    ext_00596660(self, eraseOut, self, lift_field<uint32_t>(self, 0x04), self,
+                 lift_field<uint32_t>(self, 0x08));
+
+    // count = src->begin ? (src->end - src->begin) >> 2 : 0
+    uint32_t count = 0;
+    if (lift_field<uint32_t>(src, 0x04) != 0) {
+        int32_t bytes = static_cast<int32_t>(lift_field<uint32_t>(src, 0x08) -
+                                             lift_field<uint32_t>(src, 0x04));
+        count = static_cast<uint32_t>(bytes >> 2);
+    }
+    ext_0050ED40(self, count);
+
+    // for (it = src->begin; it != src->end; it += 4)
+    uint32_t it = lift_field<uint32_t>(src, 0x04);
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(src, 0x08);
+        if (lift_field<uint32_t>(src, 0x04) > end) {
+            invalid_parameter();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(src, 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t element = *at(it);
+        if (element != 0) {
+            uint32_t value = element + 4;
+            if (value != 0) {
+                ext_0041A920(self, &value);
+            }
+        }
+
+        if (it >= lift_field<uint32_t>(src, 0x08)) {
+            invalid_parameter();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_004E8AB0
