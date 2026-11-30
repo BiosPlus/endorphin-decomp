@@ -795,3 +795,40 @@ bool __thiscall fn_008711F0(void* self, void* dst) {
     return true;
 }
 } // namespace lift_008711F0
+
+// [0x00871910] sub_00871910 (101 bytes)
+namespace lift_00871910 {
+// Callee 0x008718C0: TextCursor::MatchStringThenEquals_008718C0 (thiscall, self in ecx, one str arg)
+extern bool ext_008718C0(void* self, const char* str);
+// Callee 0x00870E90: sub_00870E90 (thiscall, self in ecx) - returns next char in al
+extern uint8_t ext_00870E90(void* self);
+// Callee 0x00870E40: sub_00870E40 (thiscall, self in ecx, one stack arg) - builds and throws an exception object
+extern void ext_00870E40(void* self, uint32_t arg1);
+// Callee 0x008711F0: TextCursor::ReadIdentifierToString_008711F0 (thiscall, self in ecx, two stack args)
+extern bool ext_008711F0(void* self, void* arg1, uint32_t arg2);
+// String literal at 0x00984BC4 used as the keyword to match.
+extern char mem_00984BC4;
+
+// @name TextCursor::ReadQuotedIdentifierAfterKeyword_00871910
+// @class TextCursor
+// @summary Matches a keyword on arg1, then reads an opening quote (' or "), an identifier, and the same closing quote; throws 0x11 on any mismatch.
+bool fn_00871910(void* self, void* arg1, uint32_t arg2) {
+    if (!ext_008718C0(arg1, reinterpret_cast<const char*>(&mem_00984BC4))) {
+        return false;
+    }
+
+    const uint8_t quote = ext_00870E90(arg1);
+    if (quote != '\'' && quote != '"') {
+        ext_00870E40(arg1, 0x11);
+    }
+
+    if (ext_008711F0(self, arg1, arg2)) {
+        if (ext_00870E90(arg1) == quote) {
+            return true;
+        }
+    }
+
+    ext_00870E40(arg1, 0x11);
+    return false;
+}
+} // namespace lift_00871910
