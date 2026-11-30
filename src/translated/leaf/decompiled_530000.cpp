@@ -2796,3 +2796,32 @@ void fn_00530250(void* self) {
     ext_00541B50(self, flag);
 }
 } // namespace lift_00530250
+
+// [0x005306A0]
+namespace lift_005306A0 {
+// @name Unknown::selectEntryLocked
+// @class Unknown
+// @summary Acquires lock via vtable+0x1D8, calls selectEntryByName on +0x10/+0x9C, invokes vtable+0x154, and releases lock.
+// @field Unknown +0x10 void* field_0x10
+
+
+extern void ext_005426F0(void* self, const void* key);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+
+void __thiscall fn_005306A0(void* self, const void* key) {
+    void* obj = lift_field<void*>(self, 0x10);
+    auto vtable = *reinterpret_cast<void***>(obj);
+    auto get_lock = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x1D8 / sizeof(void*)]);
+    void* lock = get_lock(obj);
+    ext_0065C640(lock);
+
+    ext_005426F0(static_cast<char*>(obj) + 0x9C, key);
+
+    vtable = *reinterpret_cast<void***>(obj);
+    auto notify = reinterpret_cast<void (__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    notify(obj);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_005306A0
