@@ -3514,3 +3514,75 @@ void fn_007A6660(void** pObj) {
     lift_field<void*>(s, 0x44) = nullptr;
 }
 } // namespace lift_007A6660
+
+// [0x007AC960] sub_007AC960 (352 bytes)
+namespace lift_007AC960 {
+extern int mem_00998870;
+extern void* mem_009251D8;
+extern int mem_00998872;
+extern int mem_00998874;
+extern int mem_00998876;
+extern int mem_00998878;
+extern int mem_0099887A;
+extern int mem_0099887C;
+
+// @name Unknown::releaseOptionalSlots_007AC960
+// @class Unknown
+// @summary Frees and nulls each pointer slot whose flag bit (low 16 bits) is set in mask; the 0x0008 flag also frees an array of 0x18-byte records and its base.
+// @field Unknown +0x14 void* ptr14
+// @field Unknown +0x1C void* ptr1C
+// @field Unknown +0x24 void* ptr24
+// @field Unknown +0x128 uint16_t recordCount
+// @field Unknown +0x12C void* recordArray
+// @field Unknown +0xB8 void* ptrB8
+// @field Unknown +0xBC void* ptrBC
+// @field Unknown +0x148 void* ptr148
+void fn_007AC960(void* self, uint32_t mask) {
+    using free_fn = void (*)(void*);
+    auto release = [](void* p) {
+        (*reinterpret_cast<free_fn*>(&mem_009251D8))(p);
+    };
+
+    // Flag test: low 16 bits of the rdata word must all be set in mask.
+    auto flagged = [mask](const int& flagWord) {
+        uint16_t f = static_cast<uint16_t>(flagWord);
+        return static_cast<uint16_t>(mask & f) == f;
+    };
+
+    auto clear_if = [&](const int& flagWord, ptrdiff_t off) {
+        if (!flagged(flagWord)) {
+            return;
+        }
+        void*& slot = lift_field<void*>(self, off);
+        if (slot != nullptr) {
+            release(slot);
+            slot = nullptr;
+        }
+    };
+
+    clear_if(mem_00998870, 0x14);
+    clear_if(mem_00998872, 0x24);
+    clear_if(mem_00998874, 0xB8);
+
+    if (flagged(mem_00998876)) {
+        void*& recordBase = lift_field<void*>(self, 0x12C);
+        if (recordBase != nullptr) {
+            uint16_t count = lift_field<uint16_t>(self, 0x128);
+            for (uint32_t i = 0; i < count; ++i) {
+                void* base = lift_field<void*>(self, 0x12C);
+                void*& rec = lift_field<void*>(base, static_cast<ptrdiff_t>(i) * 0x18 + 0x14);
+                if (rec != nullptr) {
+                    release(rec);
+                    rec = nullptr;
+                }
+            }
+            release(recordBase);
+            recordBase = nullptr;
+        }
+    }
+
+    clear_if(mem_00998878, 0xBC);
+    clear_if(mem_0099887A, 0x148);
+    clear_if(mem_0099887C, 0x1C);
+}
+} // namespace lift_007AC960
