@@ -7956,3 +7956,67 @@ void* __stdcall fn_006216E0(void* dest, uint32_t count, const void* src) {
     return reinterpret_cast<void*>(base + bytes);
 }
 } // namespace lift_006216E0
+
+// [0x00627970] sub_00627970 (174 bytes)
+namespace lift_00627970 {
+// Known callee 0x005FF240: MetaBodySensor::MetaBodySensor (Constructor: installs the MetaBodySensor primary vtable (0x0096F154), zeroes the three fields at +0x08/+0x0C/+0x10, and stores the single stack argument at +0x28. The original SEH frame setup/teardown is omitted.)
+extern uint32_t ext_005FF240(void* self, uint32_t arg0);
+// Known callee 0x00627510: forwardSubobjectWithOffset54 (Forwards pointer at +0x28 -> +0x158 -> +0xAC with &self[0x54] to sub_00647F20.)
+extern void __fastcall ext_00627510(void* self);
+
+// @name Unknown::initFloatTableAndVtable_00627970
+// @class Unknown
+// @summary Runs the base initializer with the stack argument, stores 0x00977EC4 as the vtable, writes a table of 0.0f/1.0f floats at +0x30..+0x80, calls ext_00627510 on self, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3C float field_0x3c
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C float field_0x4c
+// @field Unknown +0x50 float field_0x50
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5C float field_0x5c
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6C float field_0x6c
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7c
+// @field Unknown +0x80 float field_0x80
+void* fn_00627970(void* self, uint32_t arg0) {
+    ext_005FF240(self, arg0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00977EC4u;
+
+    lift_field<float>(self, 0x30) = 1.0f;
+    lift_field<float>(self, 0x34) = 0.0f;
+    lift_field<float>(self, 0x38) = 0.0f;
+    lift_field<float>(self, 0x3C) = 0.0f;
+    lift_field<float>(self, 0x40) = 1.0f;
+    lift_field<float>(self, 0x44) = 0.0f;
+    lift_field<float>(self, 0x48) = 0.0f;
+    lift_field<float>(self, 0x4C) = 0.0f;
+    lift_field<float>(self, 0x50) = 1.0f;
+    lift_field<float>(self, 0x54) = 1.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<float>(self, 0x5C) = 0.0f;
+    lift_field<float>(self, 0x60) = 0.0f;
+    lift_field<float>(self, 0x64) = 1.0f;
+    lift_field<float>(self, 0x68) = 0.0f;
+    lift_field<float>(self, 0x6C) = 0.0f;
+    lift_field<float>(self, 0x70) = 0.0f;
+    lift_field<float>(self, 0x74) = 1.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x7C) = 0.0f;
+    lift_field<float>(self, 0x80) = 0.0f;
+
+    ext_00627510(self);
+    return self;
+}
+} // namespace lift_00627970
