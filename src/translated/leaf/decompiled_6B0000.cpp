@@ -5329,3 +5329,41 @@ void fn_006BB730(void* self) {
     ext_006BB900(self);
 }
 } // namespace lift_006BB730
+
+// [0x006BA1C0] sub_006BA1C0 (63 bytes)
+namespace lift_006BA1C0 {
+// Known callee 0x006B9940: Unknown::IsNotTypeTag_B5D2BC (Returns 1 if the first dword of *this differs from the constant 0xB5D2BC (global mem_00B5D2BC), else 0.)
+extern uint8_t __fastcall ext_006B9940(void* self);
+// Known callee 0x006B9920: sub_006B9920 (32 bytes; thiscall, no stack args)
+extern void __fastcall ext_006B9920(void* self);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t __fastcall ext_006B99C0(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006B9C10: Unknown::appendBytes_006B9C10 (Appends len bytes from src to the object's buffer, NUL-terminates, returns 0.)
+extern uint32_t __thiscall ext_006B9C10(void* self, uint32_t len, uint32_t src);
+// Metadata-only (not called in the 63 bytes): address taken below, no call emitted.
+// Known callee 0x006B9910: Unknown::sub_006B9910 (Zero-initializes two dword fields and sets the vtable pointer to mem_00B5D2B8.)
+extern void __fastcall ext_006B9910(void* self);
+// Metadata-only (not called in the 63 bytes): address taken below, no call emitted.
+// Known callee 0x006B99D0: Unknown::allocBufferAndForward (Allocates a buffer of the given length via allocBuffer, then forwards the length to the MFC80 ord_764 thunk.)
+extern uint32_t __fastcall ext_006B99D0(uint32_t len);
+
+// @name Unknown::appendFromArg_006BA1C0
+// @class Unknown
+// @summary If ext_006B9940(arg) is zero, calls ext_006B9920(self); otherwise appends bytes to self via ext_006B9C10 using len from ext_006B99C0(arg) and src from ext_006E7460(arg). Returns self.
+void* fn_006BA1C0(void* self, void* arg) {
+    // Metadata-only references: take addresses, emit no call (not in the original bytes).
+    (void)&ext_006B9910;
+    (void)&ext_006B99D0;
+
+    if (ext_006B9940(arg) == 0) {
+        ext_006B9920(self);
+        return self;
+    }
+    const int32_t src = ext_006E7460(arg);
+    const int32_t len = ext_006B99C0(arg);
+    ext_006B9C10(self, static_cast<uint32_t>(len), static_cast<uint32_t>(src));
+    return self;
+}
+} // namespace lift_006BA1C0
