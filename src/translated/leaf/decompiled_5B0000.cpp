@@ -3768,3 +3768,62 @@ void fn_005B5C80(void* owner, void* vec, const char* name) {
     }
 }
 } // namespace lift_005B5C80
+
+// [0x005B64E0] sub_005B64E0 (239 bytes)
+namespace lift_005B64E0 {
+extern void* ext_00660A50();
+extern void* ext_006A6E9E(void* inptr, uint32_t vfDelta, void* srcType, void* targetType, int isReference);
+extern void* ext_006262D0(const uint32_t* key);
+extern void ext_00671F30(uint32_t* out);
+
+extern int mem_00924FE4;  // IAT slot: MSVCP80 std::string(const char*) ctor
+extern int mem_00924FF4;  // IAT slot: MSVCP80 std::string dtor
+extern const char lit_960940[];  // .rdata string literal at 0x00960940
+
+using ResolveFn = void*(__thiscall*)(void* self, void* name, int a2, int a3, int a4);
+using EntryVfunc2Fn = void(__thiscall*)(void* self, uint32_t* out, void* str);
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name sub_005B64E0
+// @summary Resolves a symbol, dynamic-casts it, looks up or creates an entry, and queries its vfunc_2 or falls back to sub_00671F30.
+// @field Self +0x20C void* field_0x20C
+uint32_t* __thiscall fn_005B64E0(void* self, uint32_t* out, void* name) {
+    void* resolver = ext_00660A50();
+    void** resolverVtbl = *reinterpret_cast<void***>(resolver);
+    void* sym = reinterpret_cast<ResolveFn>(resolverVtbl[6])(resolver, name, 0, 0, 0);
+
+    void* cast = ext_006A6E9E(
+        sym,
+        0,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2F8)),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)),
+        0);
+
+    if (cast != nullptr) {
+        void* sub = lift_field<void*>(self, 0x20C);
+        uint32_t key[4];
+        key[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        key[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cast));
+        key[2] = lift_field<uint32_t>(sub, 0x18C);
+        key[3] = 0;
+
+        void* entry = ext_006262D0(key);
+        if (entry != nullptr) {
+            alignas(8) uint8_t strBuf[0x1C];
+            auto stringCtor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+            stringCtor(strBuf, lit_960940);
+
+            void** entryVtbl = *reinterpret_cast<void***>(entry);
+            reinterpret_cast<EntryVfunc2Fn>(entryVtbl[2])(entry, out, strBuf);
+
+            auto stringDtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+            stringDtor(strBuf);
+            return out;
+        }
+    }
+
+    ext_00671F30(out);
+    return out;
+}
+} // namespace lift_005B64E0

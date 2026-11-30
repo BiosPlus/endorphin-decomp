@@ -528,7 +528,8 @@ struct Self_Fields {
     // +0x1E8 void*                    field_0x1e8  (evidence: 0x0041BE00)
     // +0x1EC void*                    field_0x1EC  (evidence: 0x0041BAE0)
     // +0x1FA uint8_t                  field_0x1fa  (evidence: 0x004D9BC0)
-    // +0x20C void*                    field_0x20c  (evidence: 0x004D9BC0, 0x005BF5F0)
+    // +0x20C void*                    field_0x20C  (evidence: 0x005B64E0) // CONFLICT: multiple definitions at +0x20C
+    // +0x20C void*                    field_0x20c  (evidence: 0x004D9BC0, 0x005BF5F0) // CONFLICT: multiple definitions at +0x20C
     // +0x220 Quaternion               field_0x220  (evidence: 0x005F5160)
     // +0x228 uint32_t*                vecBegin  (evidence: 0x004A6D20)
     // +0x22C uint32_t*                vecEnd  (evidence: 0x004A6D20)
