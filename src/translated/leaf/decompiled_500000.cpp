@@ -9609,3 +9609,53 @@ extern void* __thiscall fn_00508B40(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_00508B40
+
+// [0x0050A060] sub_0050A060 (186 bytes)
+namespace lift_0050A060 {
+extern void* ext_006404E0(void* ecx_this, void* arg);
+extern void* ext_00508B40(void* ecx_this, void* arg);
+extern int mem_00925134;  // CRT _invalid_parameter_noinfo slot (boilerplate, metadata-only)
+
+// @name forEachStride36_0050A060
+// @summary Walks the 0x24-byte-stride element range [begin,end) of range, calling ext_00508B40 per element with a running accumulator; returns the accumulator, or sentinel 0x00B53B30 when begin is null or the range is empty.
+// @field Unknown +0x04 uintptr_t field_0x04
+// @field Unknown +0x08 uintptr_t field_0x08
+void* fn_0050A060(void* range, void* a2, void* a3, void* a4) {
+    (void)&mem_00925134;
+
+    const uintptr_t begin = lift_field<uintptr_t>(range, 0x04);
+    const uintptr_t end = lift_field<uintptr_t>(range, 0x08);
+
+    // Signed element count = (end - begin) / 0x24; null begin or empty range -> sentinel.
+    const int32_t count = (begin == 0) ? 0 : static_cast<int32_t>(end - begin) / 0x24;
+    if (count == 0) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53B30));
+    }
+
+    void* acc = a2;
+    if (a3 != nullptr) {
+        acc = ext_006404E0(a2, a3);
+    }
+
+    if (begin > end) {
+        std::abort();  // original: _invalid_parameter_noinfo (never returns)
+    }
+
+    uintptr_t cur = begin;
+    while (cur != end) {
+        if (!(cur < lift_field<uintptr_t>(range, 0x08))) {
+            std::abort();  // original: _invalid_parameter_noinfo (never returns)
+        }
+        void* arg = acc;
+        if (a4 != nullptr) {
+            arg = ext_006404E0(acc, a4);
+        }
+        ext_00508B40(reinterpret_cast<void*>(cur), arg);
+        if (!(cur < lift_field<uintptr_t>(range, 0x08))) {
+            std::abort();  // original: _invalid_parameter_noinfo (never returns)
+        }
+        cur += 0x24;
+    }
+    return acc;
+}
+} // namespace lift_0050A060
