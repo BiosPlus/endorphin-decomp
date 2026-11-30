@@ -2323,3 +2323,76 @@ void sub_007F4160(
     }
 }
 } // namespace lift_007F4160
+
+// [0x007F28F0]
+namespace lift_007F28F0 {
+// @name packFloatArrays4x
+// @summary Copies and pads 6 float arrays into 6 4-element-aligned destination float arrays, zero-padding each block to a multiple of 4.
+// @field None
+
+extern void __cdecl sub_007F28F0(
+    float* dst0, uint32_t, uint32_t,
+    float* dst1, uint32_t, uint32_t,
+    float* dst2, uint32_t, uint32_t,
+    float* dst3, uint32_t, uint32_t,
+    float* dst4, uint32_t, uint32_t,
+    float* dst5, uint32_t, uint32_t,
+    const float* src0, uint32_t, uint32_t,
+    const float* src1, uint32_t, uint32_t,
+    const float* src2, uint32_t, uint32_t,
+    const float* src3, uint32_t, uint32_t,
+    const float* src4, uint32_t, uint32_t,
+    const float* src5, uint32_t, uint32_t,
+    const uint32_t* groupCounts,
+    uint32_t numGroups,
+    uint32_t,
+    const uint32_t* subCounts)
+{
+    int32_t dstIdx = 0;
+    int32_t srcIdx = 0;
+    int32_t totalSubIdx = 0;
+
+    if (numGroups == 0) {
+        return;
+    }
+
+    for (uint32_t g = 0; g < numGroups; ++g) {
+        uint32_t groupCount = groupCounts[g];
+        if (groupCount != 0) {
+            for (uint32_t k = 0; k < groupCount; ++k) {
+                uint32_t subCount = subCounts[totalSubIdx];
+                for (uint32_t b = 0; b < subCount; ++b) {
+                    int32_t sOff = ((srcIdx % 4) + 4 * (srcIdx / 4));
+                    int32_t dOff = ((dstIdx % 4) + 4 * (dstIdx / 4));
+                    dst0[dOff] = src0[sOff];
+                    dst1[dOff] = src1[sOff];
+                    dst2[dOff] = src2[sOff];
+                    dst3[dOff] = src3[sOff];
+                    dst4[dOff] = src4[sOff];
+                    dst5[dOff] = src5[sOff];
+                    ++dstIdx;
+                    ++srcIdx;
+                }
+                int32_t rem = srcIdx % 4;
+                if (rem != 0) {
+                    srcIdx += (4 - rem);
+                }
+                ++totalSubIdx;
+            }
+        }
+
+        int32_t dRem = dstIdx % 4;
+        int32_t padEnd = (dRem != 0) ? (dstIdx - dRem + 4) : dstIdx;
+        while (dstIdx != padEnd) {
+            int32_t dOff = ((dstIdx % 4) + 4 * (dstIdx / 4));
+            dst0[dOff] = 0.0f;
+            dst1[dOff] = 0.0f;
+            dst2[dOff] = 0.0f;
+            dst3[dOff] = 0.0f;
+            dst4[dOff] = 0.0f;
+            dst5[dOff] = 0.0f;
+            ++dstIdx;
+        }
+    }
+}
+} // namespace lift_007F28F0
