@@ -4952,3 +4952,36 @@ void __stdcall fn_00686710(void* begin, void* end) {
     }
 }
 } // namespace lift_00686710
+
+// [0x006867B0] sub_006867B0 (74 bytes)
+namespace lift_006867B0 {
+// Known callee 0x00682FD0: DestroyObject (Destructor: resets vtables, releases handle, destroys strings and a listener, then runs base destructors.)
+extern void ext_00682FD0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Called cdecl with one DWORD argument (the saved buffer pointer).
+extern void ext_006A5C5C(DWORD arg);
+
+// @name Unknown::destroyElementsAndRelease
+// @class Unknown
+// @summary Destroys each 0x94-byte element in [elemBegin, elemEnd) (calling DestroyObject on each element at +0x04), releases the buffer at elemBegin via ext_006A5C5C when non-null, then zeroes the three buffer pointers.
+// @field Unknown +0x04 DWORD elemBegin
+// @field Unknown +0x08 DWORD elemEnd
+// @field Unknown +0x0C DWORD field_0x0C
+void fn_006867B0(void* self) {
+    constexpr DWORD kElemSize = 0x94;
+
+    DWORD begin = lift_field<DWORD>(self, 0x4);
+    if (begin != 0) {
+        DWORD end = lift_field<DWORD>(self, 0x8);
+        for (DWORD p = begin; p != end; p += kElemSize) {
+            // Element subobject lives at element + 4; passed as `this`.
+            ext_00682FD0(reinterpret_cast<void*>(static_cast<uintptr_t>(p + 4)));
+        }
+        ext_006A5C5C(begin);
+    }
+
+    lift_field<DWORD>(self, 0x4) = 0;
+    lift_field<DWORD>(self, 0x8) = 0;
+    lift_field<DWORD>(self, 0xC) = 0;
+}
+} // namespace lift_006867B0
