@@ -4983,3 +4983,19 @@ void fn_007910C0(void* self, double x) {
     lift_field<uint32_t>(self, 0x5c) = 1;
 }
 } // namespace lift_007910C0
+
+// [0x00792600] sub_00792600 (48 bytes)
+namespace lift_00792600 {
+extern void* __cdecl ext_0078D740(void);
+extern void __cdecl ext_00792630(void* self, uint32_t mode);
+extern void __cdecl ext_00792720(void* self, uint32_t mode);
+
+// @name createAndConfigureObject0x250
+// @summary Allocates a 0x250-byte object via ext_0078D740, configures it with two mode parameters via ext_00792630 and ext_00792720, and returns the object.
+void* __cdecl fn_00792600(uint32_t mode1, uint32_t mode2) {
+    void* obj = ext_0078D740();
+    ext_00792630(obj, mode1);
+    ext_00792720(obj, mode2);
+    return obj;
+}
+} // namespace lift_00792600
