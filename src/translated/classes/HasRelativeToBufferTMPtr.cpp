@@ -55,3 +55,45 @@ void fn_00532320(void* self) {
                  lift_field<float>(block, 0x38));
 }
 } // namespace lift_00532320
+
+// [0x00532620]
+namespace lift_00532620 {
+// @name HasRelativeToBufferTMPtr::vfunc_3
+// @class HasRelativeToBufferTMPtr
+// @summary Initializes a 3x3 identity matrix and updates it via sub_004875A0 and sub_0067DAD0.
+// @field HasRelativeToBufferTMPtr +0x04 uint32_t field_0x04
+// @field HasRelativeToBufferTMPtr +0x08 void* field_0x08
+
+
+extern void* mem_00AEE8A8;
+
+extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index);
+extern void* __thiscall ext_004875A0(void* this_ptr, void* out_buf, uint32_t arg2);
+extern void __thiscall ext_0067DAD0(void* this_ptr, void* out_mat);
+
+void* __thiscall fn_00532620(void* this_ptr, void* out_mat) {
+    float* mat = static_cast<float*>(out_mat);
+    mat[2] = 0.0f;
+    mat[1] = 0.0f;
+    mat[0] = 0.0f;
+    mat[5] = 0.0f;
+    mat[4] = 0.0f;
+    mat[3] = 0.0f;
+    mat[8] = 0.0f;
+    mat[7] = 0.0f;
+    mat[6] = 0.0f;
+
+    mat[0] = 1.0f;
+    mat[4] = 1.0f;
+    mat[8] = 1.0f;
+
+    uint32_t idx = lift_field<uint32_t>(this_ptr, 0x04);
+    uint32_t val = ext_00661B50(mem_00AEE8A8, idx);
+
+    uint8_t local_buf[0x40];
+    void* obj = ext_004875A0(lift_field<void*>(this_ptr, 0x08), local_buf, val);
+    ext_0067DAD0(obj, out_mat);
+
+    return out_mat;
+}
+} // namespace lift_00532620
