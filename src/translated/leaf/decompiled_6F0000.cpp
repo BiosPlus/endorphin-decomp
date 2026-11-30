@@ -4980,3 +4980,16 @@ extern void* __thiscall fn_006F9BE0(void* self, void* other) {
     return self;
 }
 } // namespace lift_006F9BE0
+
+// [0x006F79C0]
+namespace lift_006F79C0 {
+// @name ClearSubobjectField28
+// @summary Calls ext_00711DA0(self, 0) to clear the subobject's field at +0x28.
+
+
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+
+extern void __thiscall fn_006F79C0(void* self, uint32_t /*unused*/) {
+    ext_00711DA0(self, 0);
+}
+} // namespace lift_006F79C0
