@@ -9564,10 +9564,10 @@ using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
 
 // @name std::_Pop_heap<Entry36>
 // @summary Copies *first into *dest, sifts a copy of value into the max-heap [first, last) via sub_0050A800, then destroys value.
-// @field Entry36 +0x04 StdString key
+// @field Entry36 +0x04 std::string field_0x04
 // @field Entry36 +0x20 float field_0x20
 extern void fn_0050A930(void* first, void* last, void* dest, Entry36 value) {
-    // *dest.key = *first.key  (std::string assign)
+    // *dest.field_0x04 = *first.field_0x04  (std::string assign)
     (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(
         static_cast<char*>(dest) + 0x04, static_cast<char*>(first) + 0x04);
     // *dest.field_0x20 = *first.field_0x20
