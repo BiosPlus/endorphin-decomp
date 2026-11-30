@@ -4115,3 +4115,36 @@ void* fn_006F9B30(void* self) {
     return self;
 }
 } // namespace lift_006F9B30
+
+// [0x006FC830] sub_006FC830 (176 bytes)
+namespace lift_006FC830 {
+// Callee 0x006FC8E0: sub_006FC8E0 (ecx-only fastcall; receives the slot pointer as `this`).
+extern void __fastcall fn_006FC8E0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name Unknown::releaseSlotChildren_006FC830
+// @class Unknown
+// @summary For each of six pointer slots at +0x04..+0x18 that is non-null, calls fn_006FC8E0 on it, frees it via ext_006A5C5C, then nulls all six slots.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+extern void __fastcall fn_006FC830(void* self) {
+    static constexpr ptrdiff_t kSlotOffsets[] = {0x04, 0x08, 0x0C, 0x10, 0x14, 0x18};
+
+    for (ptrdiff_t off : kSlotOffsets) {
+        void* p = lift_field<void*>(self, off);
+        if (p != nullptr) {
+            fn_006FC8E0(p);
+            ext_006A5C5C(p);
+        }
+    }
+
+    for (ptrdiff_t off : kSlotOffsets) {
+        lift_field<void*>(self, off) = nullptr;
+    }
+}
+} // namespace lift_006FC830
