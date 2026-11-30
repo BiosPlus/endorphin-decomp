@@ -10375,3 +10375,105 @@ extern void __thiscall fn_00432E60(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_00432E60
+
+// [0x00437750]
+namespace lift_00437750 {
+// @name appendSelectionMenuItems_00437750
+// @summary Appends menu items for the two selected objects (selectors 0 and 1) to the given menu.
+// @field SelectionMgr +0x26C void* field_0x26C
+// @field ContainerMgr +0x18 void* list_head
+// @field ContainerMgr +0x1C void** first_node_ptr
+// @field ListNode +0x28 int32_t item_ptr
+// @field MenuWrapper +0x04 void* hmenu
+
+
+    int32_t __cdecl ext_00594000(void);
+    void* __thiscall ext_006AD940(void* self);
+    int32_t __thiscall ext_00492520(void* self, int32_t selector);
+    void __thiscall ext_00673C20(void* self);
+    uint8_t __thiscall ext_00584C00(void* self);
+    void* __thiscall ext_00584A10(void* self);
+    void* __cdecl ext_00430E20(void* out, void* str1, const void* psz2);
+
+    extern uintptr_t mem_00925134;
+    extern uintptr_t mem_00924FF0;
+    extern uintptr_t mem_00924300;
+    extern uintptr_t mem_00925634;
+    extern uintptr_t mem_009242F4;
+
+namespace {
+
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+void appendTargetMenuItem(void* menu_wrapper, int32_t target) {
+    if (target == 0) {
+        return;
+    }
+
+    using InvalidParamFn = void(__cdecl*)();
+    using CStrFn = const char*(__thiscall*)(void*);
+    using CStringToCStrFn = const char*(__thiscall*)(void*);
+    using CStringDtorFn = void(__thiscall*)(void*);
+    using AppendMenuAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, const char*);
+
+    int32_t idx = 0;
+    int32_t mgr_base = ext_00594000();
+    void* mgr = *reinterpret_cast<void**>(static_cast<uintptr_t>(mgr_base) + 0x26C);
+    void* container = reinterpret_cast<char*>(mgr) + 0x18;
+    void* node = **reinterpret_cast<void***>(reinterpret_cast<char*>(mgr) + 0x1C);
+
+    ListIter iter{ container, node };
+
+    while (true) {
+        if (iter.container == nullptr || iter.container != container) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        void* end_node = *reinterpret_cast<void**>(reinterpret_cast<char*>(container) + 4);
+        if (iter.node == end_node) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (iter.node == *reinterpret_cast<void**>(reinterpret_cast<char*>(iter.container) + 4)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        int32_t item = *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(iter.node) + 0x28);
+        if (item == target) {
+            void* str_obj = reinterpret_cast<char*>(static_cast<uintptr_t>(item)) + 4;
+            uint8_t flag = ext_00584C00(str_obj);
+            void* std_str = ext_00584A10(str_obj);
+            const char* cstr = reinterpret_cast<CStrFn>(mem_00924FF0)(std_str);
+            void* prefix = reinterpret_cast<void*>(flag ? 0x00ACE1C4u : 0x00ACE1C0u);
+
+            uintptr_t tmp_cstring = 0;
+            void* out = ext_00430E20(&tmp_cstring, prefix, cstr);
+            const char* menu_text = reinterpret_cast<CStringToCStrFn>(mem_00924300)(out);
+            void* hmenu = *reinterpret_cast<void**>(reinterpret_cast<char*>(menu_wrapper) + 4);
+            reinterpret_cast<AppendMenuAFn>(mem_00925634)(hmenu, 0, static_cast<uintptr_t>(idx + 0x8237), menu_text);
+            reinterpret_cast<CStringDtorFn>(mem_009242F4)(&tmp_cstring);
+            break;
+        }
+
+        idx += 1;
+        ext_00673C20(&iter);
+    }
+}
+
+} // namespace
+
+void __stdcall fn_00437750(void* menu_wrapper) {
+    int32_t mgr_base = ext_00594000();
+    void* mgr = *reinterpret_cast<void**>(static_cast<uintptr_t>(mgr_base) + 0x26C);
+    void* sel = ext_006AD940(mgr);
+    int32_t target0 = ext_00492520(sel, 0);
+    int32_t target1 = ext_00492520(sel, 1);
+
+    appendTargetMenuItem(menu_wrapper, target0);
+    appendTargetMenuItem(menu_wrapper, target1);
+}
+} // namespace lift_00437750
