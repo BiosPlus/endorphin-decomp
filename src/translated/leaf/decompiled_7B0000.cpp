@@ -4432,3 +4432,22 @@ extern void fn_007B7F90(void* arg) {
     ext_007B7890(*reinterpret_cast<uint32_t*>(p + 0xC));
 }
 } // namespace lift_007B7F90
+
+// [0x007B7D10]
+namespace lift_007B7D10 {
+// @name readStreamWordAndDword
+// @summary Reads a 16-bit word into the first output pointer, then reads a 32-bit dword into the second output pointer unless mem_00B61218 is set without mem_00B61219.
+
+
+extern uint16_t ext_007B77D0(void);
+extern int32_t ext_007B7830(void);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+void fn_007B7D10(uint32_t* outWord, int32_t* outDword) {
+    *outWord = static_cast<uint32_t>(ext_007B77D0());
+    if (!mem_00B61218 || mem_00B61219) {
+        *outDword = ext_007B7830();
+    }
+}
+} // namespace lift_007B7D10
