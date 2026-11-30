@@ -44,3 +44,100 @@ int fn_00422130(void* self, void* msg) {
     return 1;
 }
 } // namespace lift_00422130
+
+// [0x00421FB0]
+namespace lift_00421FB0 {
+// @name HotkeyEditDialog::vfunc_84
+// @class HotkeyEditDialog
+// @summary Initializes the hotkey edit dialog icons, labels, hotkey control, and focus.
+// @field HotkeyEditDialog +0x20 uint32_t m_hWnd
+// @field HotkeyEditDialog +0x74 uint8_t field_0x74
+// @field HotkeyEditDialog +0x94 uint32_t field_0x94
+// @field HotkeyEditDialog +0xC8 uint8_t field_0xc8
+// @field HotkeyEditDialog +0xE4 uint8_t field_0xe4
+// @field HotkeyEditDialog +0x100 uint8_t field_0x100
+// @field HotkeyEditDialog +0x11C uint8_t field_0x11c
+// @field HotkeyEditDialog +0x170 uint8_t field_0x170
+// @field HotkeyEditDialog +0x1C4 uint8_t field_0x1c4
+// @field HotkeyEditDialog +0x1C5 uint8_t field_0x1c5
+// @field HotkeyEditDialog +0x1C6 uint8_t field_0x1c6
+// @field HotkeyEditDialog +0x1C8 uint8_t field_0x1c8
+// @field HotkeyEditDialog +0x1E4 uint32_t field_0x1e4
+// @field HotkeyEditDialog +0x1E8 uint8_t field_0x1e8
+
+
+    uint32_t ext_006A5FC8(void* self);
+    uint32_t ext_006A5EDE(void);
+    void ext_006A5F50(void* self, const char* text);
+    uint32_t ext_00428A40(void* self, void* key);
+    void ext_006A60D0(void* self);
+
+    extern uint32_t mem_0092565C;
+    extern uint32_t mem_00925694;
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FD8;
+    extern uint32_t mem_00924FF4;
+    extern uint8_t mem_0092E764;
+
+uint32_t fn_00421FB0(void* self) {
+    if (ext_006A5FC8(self) == 0) {
+        return 0;
+    }
+
+    auto load_icon = reinterpret_cast<uint32_t(__stdcall*)(uint32_t, uint32_t)>(mem_0092565C);
+    auto send_message = reinterpret_cast<uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t)>(mem_00925694);
+    auto str_c_str = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0);
+    auto str_ctor = reinterpret_cast<void*(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    auto str_append = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FD8);
+    auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+    uint32_t app1 = ext_006A5EDE();
+    uint32_t hinst1 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(app1)), 0x8);
+    uint32_t icon_big = load_icon(hinst1, 0xFC);
+
+    uint32_t app2 = ext_006A5EDE();
+    uint32_t hinst2 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(app2)), 0x8);
+    uint32_t icon_small = load_icon(hinst2, 0xFD);
+
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    send_message(hwnd, 0x80, 1, icon_big);
+
+    uint32_t hwnd2 = lift_field<uint32_t>(self, 0x20);
+    send_message(hwnd2, 0x80, 0, icon_small);
+
+    const char* s1 = str_c_str(&lift_field<uint8_t>(self, 0xC8));
+    ext_006A5F50(&lift_field<uint8_t>(self, 0x11C), s1);
+
+    uint8_t temp_str[28];
+    str_ctor(temp_str, reinterpret_cast<const char*>(&mem_0092E764));
+    str_append(temp_str, &lift_field<uint8_t>(self, 0xE4));
+    const char* s2 = str_c_str(temp_str);
+    ext_006A5F50(&lift_field<uint8_t>(self, 0x170), s2);
+
+    const char* s3 = str_c_str(&lift_field<uint8_t>(self, 0x100));
+    ext_006A5F50(&lift_field<uint8_t>(self, 0x1E8), s3);
+
+    uint32_t modifiers = 0;
+    if (lift_field<uint8_t>(self, 0x1C6) != 0) {
+        modifiers = 4;
+    }
+    if (lift_field<uint8_t>(self, 0x1C4) != 0) {
+        modifiers |= 2;
+    }
+    if (lift_field<uint8_t>(self, 0x1C5) != 0) {
+        modifiers |= 1;
+    }
+
+    void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1E4)));
+    uint32_t vk = ext_00428A40(container, &lift_field<uint8_t>(self, 0x1C8));
+    uint32_t hotkey_hwnd = lift_field<uint32_t>(self, 0x94);
+    uint32_t wparam = ((modifiers & 0xFF) << 8) | (vk & 0xFF);
+    send_message(hotkey_hwnd, 0x401, wparam, 0);
+
+    ext_006A60D0(&lift_field<uint8_t>(self, 0x74));
+    str_dtor(temp_str);
+
+    return 1;
+}
+} // namespace lift_00421FB0

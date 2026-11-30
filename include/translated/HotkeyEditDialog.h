@@ -11,14 +11,28 @@
 namespace lifted_layout {
 struct HotkeyEditDialog_Fields {
     // +0x0   uint32_t vtable          (0x0092E5E4)  (evidence: 0x00421C10)
-    // +0x74  unknown                  field_0x74  (evidence: 0x00421C10)
-    // +0x94  HWND                     field_0x94  (evidence: 0x00422130)
-    // +0xC8  unknown                  field_0xc8  (evidence: 0x00421C10)
-    // +0xE4  unknown                  field_0xe4  (evidence: 0x00421C10)
-    // +0x100 unknown                  field_0x100  (evidence: 0x00421C10)
-    // +0x11C unknown                  field_0x11c  (evidence: 0x00421C10)
-    // +0x170 unknown                  field_0x170  (evidence: 0x00421C10)
-    // +0x1C8 unknown                  field_0x1c8  (evidence: 0x00421C10)
-    // +0x1E8 unknown                  field_0x1e8  (evidence: 0x00421C10)
+    // +0x20  uint32_t                 m_hWnd  (evidence: 0x00421FB0)
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  unknown                  field_0x74  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x74
+    // +0x94  HWND                     field_0x94  (evidence: 0x00422130) // CONFLICT: multiple definitions at +0x94
+    // +0x94  uint32_t                 field_0x94  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x94
+    // +0xC8  uint8_t                  field_0xc8  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  unknown                  field_0xc8  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0xC8
+    // +0xE4  uint8_t                  field_0xe4  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0xE4
+    // +0xE4  unknown                  field_0xe4  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0xE4
+    // +0x100 uint8_t                  field_0x100  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x100
+    // +0x100 unknown                  field_0x100  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x100
+    // +0x11C uint8_t                  field_0x11c  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x11C
+    // +0x11C unknown                  field_0x11c  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x11C
+    // +0x170 uint8_t                  field_0x170  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x170
+    // +0x170 unknown                  field_0x170  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x170
+    // +0x1C4 uint8_t                  field_0x1c4  (evidence: 0x00421FB0)
+    // +0x1C5 uint8_t                  field_0x1c5  (evidence: 0x00421FB0)
+    // +0x1C6 uint8_t                  field_0x1c6  (evidence: 0x00421FB0)
+    // +0x1C8 uint8_t                  field_0x1c8  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x1C8
+    // +0x1C8 unknown                  field_0x1c8  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x1C8
+    // +0x1E4 uint32_t                 field_0x1e4  (evidence: 0x00421FB0)
+    // +0x1E8 uint8_t                  field_0x1e8  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x1E8
+    // +0x1E8 unknown                  field_0x1e8  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x1E8
 };
 } // namespace lifted_layout
