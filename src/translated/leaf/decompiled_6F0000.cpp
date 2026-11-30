@@ -4356,3 +4356,31 @@ extern void fn_006FC720(void)
     ext_006F9ED0();
 }
 } // namespace lift_006FC720
+
+// [0x006FDEF0]
+namespace lift_006FDEF0 {
+extern void __fastcall ext_006FC830(void* self);
+void __fastcall ext_006D2200(void* self, void* /*edx*/, int32_t index);
+
+// @name Unknown::destroyAllChildren_006FDEF0
+// @class Unknown
+// @summary Pops each element from the back of the child array at +0x10, releases its slot children, removes it, and deletes it via its virtual destructor until empty.
+// @field Unknown +0x10 int32_t childCount
+// @field Unknown +0x20 void** childItems
+extern void __fastcall fn_006FDEF0(void* self)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    int32_t* count = reinterpret_cast<int32_t*>(base + 0x10);
+
+    while (*count != 0) {
+        void** items = *reinterpret_cast<void***>(base + 0x20);
+        void* child = items[*count - 1];
+        ext_006FC830(child);
+        ext_006D2200(count, nullptr, *count - 1);
+        if (child) {
+            void** vtbl = *reinterpret_cast<void***>(child);
+            reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[0])(child, 1);
+        }
+    }
+}
+} // namespace lift_006FDEF0
