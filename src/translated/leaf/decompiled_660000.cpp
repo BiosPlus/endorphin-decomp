@@ -9231,3 +9231,51 @@ void* __thiscall fn_00669140(void* self, uint32_t index, const void* key, void* 
     return nullptr;
 }
 } // namespace lift_00669140
+
+// [0x00669180] sub_00669180 (136 bytes)
+namespace lift_00669180 {
+extern void* ext_00669140(void* self, uint32_t index, const void* key, void* owner);
+// MSVCP80 import slots (IAT entries holding the real function pointers).
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FE0; // std::string::basic_string(const std::string&)
+extern int mem_00924FF4; // std::string::~basic_string()
+
+// @name Unknown::copyIndexed3EntryString_00669180
+// @class Unknown
+// @summary Builds a temporary std::string from literal 0x00928B5D, looks up index 3 via ext_00669140(self, 3, &tmp, owner), copy-constructs out from the result's +0x74 string, destroys the temporary, and returns out.
+
+namespace {
+
+using StrCtorCStr = void* (*)(void* self, const char* s);
+using StrCtorCopy = void* (*)(void* self, const void* src);
+using StrDtor     = void (*)(void* self);
+
+// Resolve an IAT slot (address of a mem_ symbol) to the function pointer it holds.
+inline void* iat_slot(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+} // namespace
+
+// @ 0x00669180: __thiscall (self in ecx), 2 stack args (out, owner), callee-cleans (ret 8).
+// Fields of self are not dereferenced directly; the +0x74 access is on the
+// object returned by ext_00669140, so no @field lines are emitted for Unknown.
+void* fn_00669180(void* self, void* out, void* owner) {
+    // Temporary std::string (MSVC 8 layout, 0x1C bytes) built from literal at 0x00928B5D.
+    alignas(8) uint8_t tmp[0x1C] = {};
+    reinterpret_cast<StrCtorCStr>(iat_slot(&mem_00924FE4))(
+        tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du)));
+
+    // Index-3 lookup; result is a pointer to an object whose +0x74 holds a std::string.
+    void* r = ext_00669140(self, 3u, tmp, owner);
+
+    // Copy-construct the output string from r+0x74.
+    reinterpret_cast<StrCtorCopy>(iat_slot(&mem_00924FE0))(
+        out, static_cast<uint8_t*>(r) + 0x74);
+
+    // Destroy temporary.
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(tmp);
+
+    return out;
+}
+} // namespace lift_00669180
