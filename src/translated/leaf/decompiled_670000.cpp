@@ -5995,3 +5995,25 @@ void fn_0067ED40(void* self, void* owner) {
     ext_00517FC0(self, reinterpret_cast<double*>(&fallback));
 }
 } // namespace lift_0067ED40
+
+// [0x0067C640] sub_0067C640 (101 bytes)
+namespace lift_0067C640 {
+// Known callee 0x00487A30: Unknown::checkRangeOrThrow (Calls the validator sub_004868F0(a, b, self->double); if it returns false, formats a and b, builds the exception object from msg and both strings, and throws it.)
+extern void ext_00487A30(void* self, float a, float b, const char* msg);
+extern const char mem_0098C638[];
+extern const char mem_0098C648[];
+extern const char mem_0098C658[];
+
+// @name Unknown::checkElementRanges
+// @class Unknown
+// @summary Range-checks the three floats of self against the three floats in v, using checkRangeOrThrow with the m_elements[0..2] labels.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+void fn_0067C640(void* self, const float* v, double key) {
+    // The callee's "this" is the by-value 8-byte argument (its address on the stack).
+    ext_00487A30(&key, v[0], lift_field<float>(self, 0x00), mem_0098C658);
+    ext_00487A30(&key, v[1], lift_field<float>(self, 0x04), mem_0098C648);
+    ext_00487A30(&key, v[2], lift_field<float>(self, 0x08), mem_0098C638);
+}
+} // namespace lift_0067C640
