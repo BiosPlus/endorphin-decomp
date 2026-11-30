@@ -7474,3 +7474,99 @@ void* fn_004AC750(void* self, void* arg) {
     return self;
 }
 } // namespace lift_004AC750
+
+// [0x004AC5A0]
+namespace lift_004AC5A0 {
+// @name Unknown::ctor_004AC5A0
+// @class Object
+// @summary Constructor that builds an AnimationEventData-derived object: base-constructs via ext_004C31B0, installs vtables, initializes string members and subobjects, and zeroes trailing fields.
+// @field Object +0x000 uint32_t vtable_0
+// @field Object +0x004 uint32_t vtable_4
+// @field Object +0x008 uint32_t vtable_8
+// @field Object +0x00C uint32_t vtable_c
+// @field Object +0x150 uint32_t vtable_150
+// @field Object +0x154 uint32_t vtable_154
+// @field Object +0x158 uint32_t vtable_158
+// @field Object +0x180 uint32_t field_0x180
+// @field Object +0x184 uint32_t field_0x184
+// @field Object +0x2F0 uint32_t field_0x2f0
+// @field Object +0x2F4 uint32_t field_0x2f4
+// @field Object +0x2F8 uint32_t field_0x2f8
+// @field Object +0x2FC uint32_t field_0x2fc
+// @field Object +0x300 uint32_t field_0x300
+// @field Object +0x304 uint32_t field_0x304
+// @field Object +0x308 uint32_t field_0x308
+// @field Object +0x30C uint8_t field_0x30c
+// @field Object +0x328 uint8_t field_0x328
+// @field Object +0x344 uint8_t field_0x344
+// @field Object +0x360 uint8_t field_0x360
+// @field Object +0x364 uint8_t field_0x364
+// @field Object +0x3CC uint32_t field_0x3cc
+// @field Object +0x3D0 uint32_t field_0x3d0
+// @field Object +0x3D4 uint32_t field_0x3d4
+// @field Object +0x3DC uint32_t field_0x3dc
+// @field Object +0x3E0 uint32_t field_0x3e0
+// @field Object +0x3E4 uint32_t field_0x3e4
+
+void* __thiscall ext_004C31B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+void* __thiscall ext_004EC4A0(void* self);
+void* __thiscall ext_004ED750(void* self);
+void __thiscall ext_004A9A70(void* self, void* arg0);
+void __thiscall ext_004AC270(void* self);
+extern void (__thiscall* mem_00924FE4)(void* self, const char* str);
+extern void (__thiscall* mem_00924FE8)(void* self);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+void* __thiscall fn_004AC5A0(void* self, const void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    (void)a5;
+
+    ext_004C31B0(obj, a1, a2, a3, a4);
+
+    lift_field<uint32_t>(obj, 0x000) = 0x00941D44u;
+    lift_field<uint32_t>(obj, 0x004) = 0x00941CFCu;
+    lift_field<uint32_t>(obj, 0x008) = 0x00941CBCu;
+    lift_field<uint32_t>(obj, 0x00C) = 0x00941C6Cu;
+    lift_field<uint32_t>(obj, 0x150) = 0x00941C54u;
+    lift_field<uint32_t>(obj, 0x154) = 0x00941C44u;
+    lift_field<uint32_t>(obj, 0x158) = 0x00941C18u;
+
+    lift_field<uint32_t>(obj, 0x180) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj + 0x188));
+    lift_field<uint32_t>(obj, 0x184) = 0;
+
+    ext_004EC4A0(obj);
+
+    lift_field<uint32_t>(obj, 0x2F0) = 0;
+    lift_field<uint32_t>(obj, 0x2F4) = 0;
+    lift_field<uint32_t>(obj, 0x2F8) = 0;
+    lift_field<uint32_t>(obj, 0x2FC) = 0;
+    lift_field<uint32_t>(obj, 0x300) = 0;
+    lift_field<uint32_t>(obj, 0x304) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(obj, 0x308) = 0xFFFFFFFFu;
+
+    mem_00924FE4(obj + 0x30C, reinterpret_cast<const char*>(0x00929D54u));
+    mem_00924FE4(obj + 0x328, reinterpret_cast<const char*>(0x00928B5Du));
+    mem_00924FE8(obj + 0x344);
+
+    lift_field<uint8_t>(obj, 0x360) = 0;
+    ext_004ED750(obj + 0x364);
+
+    lift_field<uint32_t>(obj, 0x3CC) = 0;
+    lift_field<uint32_t>(obj, 0x3D0) = 0;
+    lift_field<uint32_t>(obj, 0x3D4) = 0;
+    lift_field<uint32_t>(obj, 0x3DC) = 0;
+    lift_field<uint32_t>(obj, 0x3E0) = 0;
+    lift_field<uint32_t>(obj, 0x3E4) = 0;
+
+    {
+        uint8_t tmp[32] = {};
+        mem_00924FE4(tmp, reinterpret_cast<const char*>(0x00928B5Du));
+        ext_004A9A70(obj, tmp);
+        mem_00924FF4(tmp);
+    }
+
+    ext_004AC270(obj);
+
+    return obj;
+}
+} // namespace lift_004AC5A0
