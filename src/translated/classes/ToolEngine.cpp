@@ -1459,3 +1459,33 @@ extern void fn_00481EF0(void* self) {
     ext_004A5850(delegate);
 }
 } // namespace lift_00481EF0
+
+// [0x004838D0] sub_004838D0 (57 bytes)
+namespace lift_004838D0 {
+// Known callee 0x00594000: sub_00594000 (lifted as fn_00594000). Returns int32 global value used as a pointer.
+// Known callee 0x006AD940: sub_006AD940 (4B). Takes this in ecx, returns pointer in eax.
+// Known callee 0x00492590: sub_00492590 (lifted as fn_00492590). Takes self in ecx, returns bool in al.
+// Known callee 0x004830A0: sub_004830A0 (164B). Takes this in ecx.
+// Known callee 0x004825C0: sub_004825C0 (127B). Tail-called with this in ecx.
+extern int32_t ext_00594000(void);
+extern void* ext_006AD940(void* self);
+extern int ext_00492590(void* self);
+extern void ext_004830A0(void* self);
+extern void ext_004825C0(void* self);
+
+// @name ToolEngine::vfunc_35
+// @class ToolEngine
+// @summary Look up a sub-object via global, query it, and if the check passes call vtable slot 0x88 on this, then ext_004830A0; always tail-calls ext_004825C0.
+// @field ToolEngine +0x0 void* vptr
+void fn_004838D0(void* self) {
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* sub = ext_006AD940(lift_field<void*>(obj, 0x26C));
+    if (ext_00492590(sub)) {
+        void* vt = lift_field<void*>(self, 0x0);
+        void* target = lift_field<void*>(vt, 0x88);
+        reinterpret_cast<void (*)(void*)>(target)(self);
+        ext_004830A0(self);
+    }
+    ext_004825C0(self);
+}
+} // namespace lift_004838D0
