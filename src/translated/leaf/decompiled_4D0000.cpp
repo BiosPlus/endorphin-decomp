@@ -1919,3 +1919,67 @@ void fn_004D9A00(void* self) {
     }
 }
 } // namespace lift_004D9A00
+
+// [0x004D1F00] sub_004D1F00 (186 bytes)
+namespace lift_004D1F00 {
+// Known callee 0x0059DCA0: sub_0059DCA0 (Setter storing float argument into field at offset +0x618.)
+extern void __fastcall ext_0059DCA0(void* self, int edx_unused, float value);
+extern int mem_00B40640;
+
+// @name Unknown::updateClampedAccumulator_004D1F00
+// @class Unknown
+// @summary Adds field +0x1c into field +0x18, clamps the sum to [0,1], forwards it to ext_0059DCA0, then copies a 64-byte record from a sub-object query into a local buffer and passes it to two virtual calls (vtable slot 0xAC) on optional children at +0x1d0 and +0x1cc.
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x1d0 void* field_0x1d0
+// @field Unknown +0x38c void* field_0x38c
+// @field Unknown +0x234 void* field_0x234
+void fn_004D1F00(void* self) {
+    using GetRecordFn = void* (__fastcall*)(void* self, int edx_unused, int arg);
+    using ConsumeFn = void (__fastcall*)(void* self, int edx_unused, void* arg);
+
+    // acc = field_0x1c + field_0x18; clamp to [0,1] (NaN passes through unchanged)
+    float& acc = lift_field<float>(self, 0x18);
+    acc = lift_field<float>(self, 0x1c) + acc;
+    if (acc < 0.0f) {
+        acc = 0.0f;
+    } else if (acc > 1.0f) {
+        acc = 1.0f;
+    }
+
+    // Forward the clamped value to the setter on the first pointer of self.
+    void* owner = lift_field<void*>(self, 0);
+    ext_0059DCA0(owner, 0, acc);
+
+    // Query a record pointer from owner->field_0x38c's subobject (+4), vtable slot 5.
+    void* q = lift_field<void*>(owner, 0x38c);
+    void* sub = static_cast<uint8_t*>(q) + 4;
+    void* vt = lift_field<void*>(sub, 0);
+    void* record = reinterpret_cast<GetRecordFn>(lift_field<void*>(vt, 0x14))(sub, 0, mem_00B40640);
+
+    // Copy the 64-byte record (16 dwords) into a local buffer.
+    uint32_t buf[16];
+    std::memcpy(buf, record, sizeof(buf));
+
+    // Child at +0x1d0 -> child->+0x234; call its vtable slot 0x2B with buf.
+    void* a = lift_field<void*>(self, 0x1d0);
+    if (a != nullptr) {
+        void* b = lift_field<void*>(a, 0x234);
+        if (b != nullptr) {
+            void* vtb = lift_field<void*>(b, 0);
+            reinterpret_cast<ConsumeFn>(lift_field<void*>(vtb, 0xac))(b, 0, buf);
+        }
+    }
+
+    // Same for +0x1cc -> +0x234.
+    void* c = lift_field<void*>(self, 0x1cc);
+    if (c != nullptr) {
+        void* d = lift_field<void*>(c, 0x234);
+        if (d != nullptr) {
+            void* vtd = lift_field<void*>(d, 0);
+            reinterpret_cast<ConsumeFn>(lift_field<void*>(vtd, 0xac))(d, 0, buf);
+        }
+    }
+}
+} // namespace lift_004D1F00
