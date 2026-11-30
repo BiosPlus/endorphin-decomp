@@ -116,3 +116,91 @@ void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
     mem_00925688(hWnd, nullptr, 1);
 }
 } // namespace lift_006AC160
+
+// [0x006AC020] GWCPropertiesCtrl::vfunc_66 (305 bytes)
+namespace lift_006AC020 {
+// Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
+extern uint32_t ext_006AD120(uint32_t self);
+// Known callee 0x006AD110: sub_006AD110_getField24 (Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.)
+extern uint32_t ext_006AD110(uint32_t self);
+// Known callee 0x006ABF70: RectOwner::setOwnerAndRefresh (Swaps the owner object at +0x54 (releasing the old one via sub_006ACF90 and re-acquiring the new one), refreshes its client-rect bookkeeping, then invalidates the window at +0x20 if present.)
+extern void ext_006ABF70(void* self, uint32_t arg);
+// Known callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk forwarding to MFC80!ord_5833.)
+extern void ext_006A60D0(uint32_t self);
+extern uint8_t ext_006AD0D0(uint32_t self);
+// Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (IAT jump thunk forwarding to MFC80!ord_5214.)
+extern int32_t ext_006A5DA0(void* self, void* arg);
+extern int mem_00925694;
+extern int mem_009256E4;
+extern int mem_00B5D1F4;
+
+// @name GWCPropertiesCtrl::vfunc_66
+// @class GWCPropertiesCtrl
+// @summary Message handler: forwards mouse/key/wheel messages to child windows, routes keyboard navigation to RectOwner, writes a result word into the message's out-slot.
+// @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
+// @field GWCPropertiesCtrl +0x58 uint32_t field_0x58
+// @field GWCPropertiesCtrl +0x5C uint32_t field_0x5c
+// @field GWCPropertiesCtrl +0x100 uint32_t field_0x100
+// @field GWCPropertiesCtrl +0x174 uint32_t field_0x174
+int fn_006AC020(void* self, void* msg) {
+    auto P = [](uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    auto SendMessageA = reinterpret_cast<intptr_t (*)(uintptr_t, uint32_t, uintptr_t, intptr_t)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925694)));
+    auto GetAsyncKeyState = reinterpret_cast<int16_t (*)(int)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009256E4)));
+
+    // Forward mouse-move / button-down to the child window at +0x174.
+    uint32_t ctrl = lift_field<uint32_t>(self, 0x174);
+    if (ctrl != 0) {
+        uint32_t id = lift_field<uint32_t>(msg, 4);
+        if (id == 0x200 || id == 0x201) {
+            uint32_t hwnd = lift_field<uint32_t>(P(ctrl), 0x20);
+            SendMessageA(hwnd, 0x407, 0, reinterpret_cast<intptr_t>(msg));
+        }
+    }
+
+    if (lift_field<uint32_t>(msg, 4) == 0x100) {
+        // WM_KEYDOWN
+        uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+        uint32_t key = lift_field<uint32_t>(msg, 8);
+        if (f54 != 0 && (key == 0x26 || key == 0x28 || key == 9)) {
+            bool shiftPath = (key == 0x26);
+            if (key == 9 && GetAsyncKeyState(0x10) < 0) {
+                shiftPath = true;
+            }
+            uint32_t r;
+            uint32_t fallback;
+            if (shiftPath) {
+                r = ext_006AD110(f54);
+                fallback = lift_field<uint32_t>(self, 0x5c);
+            } else {
+                r = ext_006AD120(f54);
+                fallback = lift_field<uint32_t>(self, 0x58);
+            }
+            ext_006ABF70(self, r != 0 ? r : fallback);
+
+            uint32_t w = lift_field<uint32_t>(self, 0x100);
+            if (w != 0) {
+                uint32_t wparam = lift_field<uint32_t>(msg, 8);
+                uint32_t h = lift_field<uint32_t>(P(w), 0x20);
+                intptr_t res = SendMessageA(h, static_cast<uint32_t>(mem_00B5D1F4), wparam, 0);
+                if (res != -1) {
+                    uint32_t w2 = lift_field<uint32_t>(self, 0x100);
+                    lift_field<uint32_t>(msg, 0) = (w2 != 0) ? lift_field<uint32_t>(P(w2), 0x20) : 0;
+                    ext_006A60D0(lift_field<uint32_t>(self, 0x100));
+                }
+            }
+            return 1;
+        }
+    } else if (lift_field<uint32_t>(msg, 4) == 0x20a) {
+        // WM_MOUSEWHEEL
+        uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+        if (f54 != 0 && ext_006AD0D0(f54) != 0) {
+            uint32_t w = lift_field<uint32_t>(self, 0x100);
+            lift_field<uint32_t>(msg, 0) = (w != 0) ? lift_field<uint32_t>(P(w), 0x20) : 0;
+        }
+    }
+
+    return ext_006A5DA0(self, msg);
+}
+} // namespace lift_006AC020

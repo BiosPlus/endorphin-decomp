@@ -12,9 +12,13 @@ namespace lifted_layout {
 struct GWCPropertiesCtrl_Fields {
     // +0x0   void*                    vptr  (evidence: 0x006A7A60)
     // +0x20  void*                    m_hWnd  (evidence: 0x006AC160)
-    // +0x54  uint32_t                 field_0x54  (evidence: 0x006AC160)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x006AC020, 0x006AC160)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x006AC020)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x006AC020)
     // +0xDC  void*                    field_0xDC  (evidence: 0x006A83E0)
     // +0xE8  int32_t                  field_0xE8  (evidence: 0x006A83E0)
-    // +0x100 int32_t                  field_0x100  (evidence: 0x006AC160)
+    // +0x100 int32_t                  field_0x100  (evidence: 0x006AC160) // CONFLICT: multiple definitions at +0x100
+    // +0x100 uint32_t                 field_0x100  (evidence: 0x006AC020) // CONFLICT: multiple definitions at +0x100
+    // +0x174 uint32_t                 field_0x174  (evidence: 0x006AC020)
 };
 } // namespace lifted_layout
