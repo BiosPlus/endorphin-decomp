@@ -1048,3 +1048,44 @@ void __thiscall fn_00766730(void* self) {
     ext_00754FA0(obj);
 }
 } // namespace lift_00766730
+
+// [0x00764360] sub_00764360 (90 bytes)
+namespace lift_00764360 {
+extern bool ext_006FF070(const char* path);
+extern void* ext_006E7440(void* self, DWORD index);
+extern void* ext_006B9EC0(void* self, const char* s);
+extern int mem_009252A8;
+
+// @name Unknown::openFileForWrite_00764360
+// @class Unknown
+// @summary Ensures parent directories exist, opens the named file with fopen, and stores the handle at +0xAC; on failure assigns error index 1 via ext_006E7440 at +0x08 and returns false, on success assigns the filename via ext_006B9EC0 at +0xB4 and returns true. Any previously open handle is released through vtable slot 2 first.
+// @field Unknown +0x00 void** vtbl
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0xAC FILE* file
+// @field Unknown +0xB4 void* field_0xB4
+extern BYTE fn_00764360(void* self, const char* filename) {
+    // Mode string at 0x00AAEB4C; its contents were not recovered in this lift.
+    static const char* const kOpenMode = "wb";
+
+    FILE*& file = lift_field<FILE*>(self, 0xAC);
+    if (file != nullptr) {
+        void** vtbl = lift_field<void**>(self, 0x00);
+        using CloseSlot = void (*)(void*);
+        reinterpret_cast<CloseSlot>(vtbl[2])(self);
+    }
+
+    ext_006FF070(filename);
+
+    // The original calls through the IAT slot mem_009252A8 (fopen).
+    (void)&mem_009252A8;
+    file = std::fopen(filename, kOpenMode);
+
+    if (file == nullptr) {
+        ext_006E7440(&lift_field<char>(self, 0x08), 1);
+        return 0;
+    }
+
+    ext_006B9EC0(&lift_field<char>(self, 0xB4), filename);
+    return 1;
+}
+} // namespace lift_00764360
