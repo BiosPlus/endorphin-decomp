@@ -8077,3 +8077,25 @@ void fn_00554490(void* self, const float* src) {
     }
 }
 } // namespace lift_00554490
+
+// [0x00551D20] sub_00551D20 (88 bytes)
+namespace lift_00551D20 {
+extern void ext_0067DAD0(void* self, float* mat);
+extern bool ext_00694900(void* self);
+extern void ext_0067DB10(void* self, const void* src);
+
+// @name Unknown::invertPadded3x3InPlace
+// @class Unknown
+// @summary Extracts the upper 3x3 from a padded matrix at self into a local packed 3x3, inverts it in place, copies the result back, and returns whether the matrix was invertible.
+bool fn_00551D20(void* self) {
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_0067DAD0(self, mat);
+    bool result = ext_00694900(mat);
+    ext_0067DB10(self, mat);
+    return result;
+}
+} // namespace lift_00551D20
