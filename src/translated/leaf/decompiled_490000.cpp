@@ -8137,3 +8137,46 @@ extern void __thiscall fn_00493A20(void* self) {
     }
 }
 } // namespace lift_00493A20
+
+// [0x00493D30]
+namespace lift_00493D30 {
+// @name NodeMatcher::rebuild
+// @class NodeMatcher
+// @summary Clears previous match state and, if enabled with both roots present, collects node transforms into two trees and pairs matching entries.
+// @field NodeMatcher +0x00 uint32_t field_0x00
+// @field NodeMatcher +0x0c uint8_t* field_0x0c
+// @field NodeMatcher +0x10 uint8_t* field_0x10
+// @field NodeMatcher +0x50 uint8_t field_0x50
+// @field NodeMatcher +0x5c uint8_t field_0x5c
+
+
+void __thiscall ext_004931C0(void* self);
+void __thiscall ext_00493770(void* self);
+void __thiscall ext_004934E0(void* self, void* node, void* tree);
+void __thiscall ext_00493A20(void* self);
+
+void __thiscall sub_00493D30(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_004931C0(self);
+    ext_00493770(self);
+
+    if (lift_field<uint32_t>(base, 0x00) != 1) {
+        return;
+    }
+
+    uint8_t* first = lift_field<uint8_t*>(base, 0x0c);
+    if (first == nullptr) {
+        return;
+    }
+
+    uint8_t* second = lift_field<uint8_t*>(base, 0x10);
+    if (second == nullptr) {
+        return;
+    }
+
+    ext_004934E0(self, first + 0x160, base + 0x50);
+    ext_004934E0(self, second + 0x160, base + 0x5c);
+    ext_00493A20(self);
+}
+} // namespace lift_00493D30
