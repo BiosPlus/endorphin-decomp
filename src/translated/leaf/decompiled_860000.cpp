@@ -2797,3 +2797,84 @@ void copyOrRepackWords_0086B700(const uint32_t* src, uint32_t mode, uint32_t* ds
     dst[0] &= 0x0FFFFFFFu;
 }
 } // namespace lift_0086B700
+
+// [0x00860380] sub_00860380 (348 bytes)
+namespace lift_00860380 {
+// Known callee 0x0085D530: copyBytesForward (forward byte-by-byte copy, cdecl, no return value).
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x0085E210: sub_0085E210 (empty function, returns immediately).
+extern void ext_0085E210(void);
+
+// Globals (data/IAT slots) touched by this function.
+extern int mem_00BC6720;      // counter/handle value, read as dword
+extern void* mem_00BC70BC;    // IAT slot: stdcall probe (5 args, returns int)
+extern void* mem_00BC70F4;    // IAT slot: stdcall read (6 args, returns status)
+extern int mem_00AB9890;      // failure counter (header mismatch)
+extern int mem_00AB98B4;      // expected 16-bit tag (low word used)
+extern int mem_00AB988C;      // failure counter (tag mismatch)
+extern int mem_00BC70C8;      // destination block for 14-byte copy
+
+typedef int(__stdcall* ProbeFn)(int g_plus_1, int* count, uint32_t zero_a, uint32_t zero_b, int* mode);
+typedef int(__stdcall* ReadFn)(int g, uint8_t* src, uint32_t id16, uint32_t zero, uint8_t* buf, uint32_t* buf_size);
+
+// @name readRecordHeaderChecked_00860380
+// @summary Probes a mode-clamped record via IAT probe, reads a 16-byte record, validates a 0x3101 magic and a global 16-bit tag, then fills out-record (flag, 10-byte payload, 16-bit tail) and a 14-byte global block.
+// @field RecordOut +0x00 uint8_t valid
+// @field RecordOut +0x01 uint8_t payload[10]
+// @field RecordOut +0x0b uint16_t tail
+int fn_00860380(uint8_t* src, uint32_t id, uint8_t* out, int32_t mode) {
+    out[0] = 0;
+
+    // Clamp mode into [1, 0x1e].
+    int32_t clamped = mode;
+    if (clamped < 1) clamped = 1;
+    if (clamped > 0x1e) clamped = 0x1e;
+
+    int32_t g = mem_00BC6720;
+    int32_t count = 1;
+    int32_t mode_slot = clamped;
+
+    ProbeFn probe = *reinterpret_cast<ProbeFn*>(&mem_00BC70BC);
+    int32_t probed = probe(g + 1, &count, 0, 0, &mode_slot);
+    if (probed == 0) {
+        return 0;
+    }
+
+    uint8_t buf[16];
+    uint32_t buf_size = 0x10;
+    ReadFn read = *reinterpret_cast<ReadFn*>(&mem_00BC70F4);
+    int32_t status = read(g, src, id & 0xffff, 0, buf, &buf_size);
+
+    if (status != 0x3e) {
+        if (status != 0x46) {
+            return 0;
+        }
+        // Validate 4-byte header at src: magic 0x3101 (little-endian bytes 01 31) and a tag.
+        uint8_t hdr[4];
+        ext_0085D530(hdr, src, 4);
+        uint16_t magic = static_cast<uint16_t>(hdr[0] | (hdr[1] << 8));
+        if (magic != 0x3101) {
+            mem_00AB9890 += 1;
+            return 0;
+        }
+        uint16_t tag = static_cast<uint16_t>(hdr[2] | (hdr[3] << 8));
+        if (tag != static_cast<uint16_t>(mem_00AB98B4)) {
+            mem_00AB988C += 1;
+            return 0;
+        }
+    }
+
+    // Success path (status 0x3e directly, or 0x46 with a valid header).
+    out[0] = 1;
+    ext_0085D530(out + 1, buf + 2, 10);
+
+    uint16_t tail = static_cast<uint16_t>(buf[12] | (buf[13] << 8));
+    out[0x0b] = static_cast<uint8_t>(tail & 0xff);
+    out[0x0c] = static_cast<uint8_t>(tail >> 8);
+
+    ext_0085D530(reinterpret_cast<uint8_t*>(&mem_00BC70C8), buf, 14);
+    ext_0085E210();
+
+    return status;
+}
+} // namespace lift_00860380
