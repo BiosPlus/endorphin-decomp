@@ -476,3 +476,152 @@ extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, c
     return true;
 }
 } // namespace lift_0065CCE0
+
+// [0x0065C830]
+namespace lift_0065C830 {
+namespace lift_0065C830 {
+extern void* ext_basic_string_ctor(void* self);                    // mem_00924FE8
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s); // mem_00924FE4
+extern void ext_basic_string_dtor(void* self);                     // mem_00924FF4
+extern uint32_t ext_basic_string_size(void* self);                 // mem_00924EAC
+extern char* ext_basic_string_index(void* self, uint32_t i);       // mem_0092500C
+extern void ext_basic_string_resize(void* self, uint32_t n);       // mem_00925058
+extern const char* ext_basic_string_c_str(void* self);             // mem_00924FF0
+
+extern int mem_00924FE8;
+extern int mem_00924EAC;
+extern int mem_00924FE4;
+extern int mem_0092500C;
+extern int mem_00925058;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00924FCC;
+extern int mem_00924ECC;
+
+extern void* ext_006632B0(const char* path, void* out_str);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+extern void ext_006A3BB0(void* a, void* b, const void* c);
+extern void* ext_00697EE0();
+extern void* ext_00698060(void* self, void* a, void* b);
+extern uint8_t ext_0065C670(void* s);
+extern uint8_t ext_006644E0(const char* path);
+extern void ext_006633B0(const char* path, void* out_str);
+extern void ext_00679C40(const void* msg);
+extern void ext_006978C0(void* self, const void* source, const void* filename);
+extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source);
+
+extern const uint8_t mem_00A9FB8C[];
+extern const char mem_00984A9C[];
+extern const char mem_00984A30[];
+extern const char mem_00984A20[];
+extern const char mem_009849D0[];
+extern const char mem_00B590E8[];
+extern const char mem_009D47A4[];
+extern const char mem_0093A50C[];
+extern const char mem_00A14D3C[];
+
+// @name AVIIO::vfunc_8
+// @class AVIIO
+// @summary Reads a file into a string, validates its trailing 16-byte key, strips it, then hands the result to the virtual load slot; falls back to alternate loaders on key mismatch.
+// @field AVIIO +0x0 void* vtable
+uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924EAC;
+    (void)&mem_00924FE4;
+    (void)&mem_0092500C;
+    (void)&mem_00925058;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FCC;
+    (void)&mem_00924ECC;
+    (void)&mem_00A9FB8C;
+    (void)&mem_00984A30;
+    (void)&mem_009849D0;
+    (void)&mem_0093A50C;
+    (void)&mem_00A14D3C;
+    (void)&ext_00403560;
+    (void)&ext_006A6DD2;
+    (void)&ext_006A3BB0;
+    (void)&ext_00697EE0;
+    (void)&ext_00698060;
+    (void)&ext_00679C40;
+    (void)&ext_006978C0;
+    (void)&ext_00697A90;
+    (void)&ext_0065C670;
+    (void)&ext_006644E0;
+    (void)&ext_006633B0;
+
+    alignas(8) uint8_t text[0x1C];
+    alignas(8) uint8_t tmp[0x1C];
+    alignas(8) uint8_t exc[0x28];
+    alignas(8) uint8_t msg[0x1C];
+    ext_basic_string_ctor(text);
+    ext_006632B0(path, text);
+    try {
+        uint32_t size = ext_basic_string_size(text);
+        if (size < 0x14) {
+            ext_basic_string_ctor_cstr(msg, mem_00984A9C);
+            ext_00403560(exc, msg);
+            ext_basic_string_dtor(msg);
+            ext_006A6DD2(exc, mem_009D47A4);
+        }
+        bool ok = true;
+        for (uint32_t i = 0; i < 0x10; i++) {
+            char c = *ext_basic_string_index(text, i + size - 0x10);
+            if (c != static_cast<char>(mem_00A9FB8C[i])) {
+                ok = false;
+                break;
+            }
+        }
+        if (ok) {
+            ext_basic_string_resize(text, size - 0x10);
+            ext_basic_string_ctor(tmp);
+            ext_006A3BB0(text, tmp, mem_00B590E8);
+            void* eng = ext_00697EE0();
+            ext_00698060(eng, tmp, text);
+            const char* cs = ext_basic_string_c_str(text);
+            void** vt = *reinterpret_cast<void***>(self);
+            using VFn = uint8_t(__thiscall*)(void*, const char*, const void*, int);
+            uint8_t r = reinterpret_cast<VFn>(vt[2])(self, cs, arg2, 0);
+            ext_basic_string_dtor(tmp);
+            ext_basic_string_dtor(text);
+            return r;
+        }
+        // Key mismatch: try the fallback loaders.
+        if (ext_0065C670(text)) {
+            const char* cs = ext_basic_string_c_str(text);
+            void** vt = *reinterpret_cast<void***>(self);
+            using VFn = uint8_t(__thiscall*)(void*, const char*, const void*, int);
+            uint8_t r = reinterpret_cast<VFn>(vt[2])(self, cs, arg2, 0);
+            ext_basic_string_dtor(text);
+            return r;
+        }
+        if (ext_006644E0(path) == 0) {
+            ext_basic_string_ctor_cstr(msg, mem_00984A30);
+            ext_00403560(exc, msg);
+            ext_basic_string_dtor(msg);
+            ext_006A6DD2(exc, mem_009D47A4);
+        }
+        ext_006633B0(path, text);
+        const char* cs = ext_basic_string_c_str(text);
+        void** vt = *reinterpret_cast<void***>(self);
+        using VFn = uint8_t(__thiscall*)(void*, const char*, const void*, int);
+        uint8_t r = reinterpret_cast<VFn>(vt[2])(self, cs, arg2, 0);
+        ext_basic_string_dtor(text);
+        return r;
+    } catch (...) {
+        // Parse-error funnel: log, format the error text, then rethrow.
+        ext_basic_string_ctor_cstr(msg, mem_00984A20);
+        ext_00679C40(msg);
+        ext_basic_string_dtor(msg);
+        ext_006978C0(self, text, tmp);
+        ext_00697A90(exc, arg2, tmp, text);
+        ext_006A6DD2(exc, mem_00A14D3C);
+        ext_basic_string_dtor(tmp);
+        ext_basic_string_dtor(text);
+        return 0;
+    }
+}
+} // namespace lift_0065C830
+} // namespace lift_0065C830
