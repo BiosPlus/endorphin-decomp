@@ -3496,6 +3496,7 @@ struct Unknown_Fields {
     // +0x10C DynamicArray             field_0x10c  (evidence: 0x006D3D30) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint32_t                 field_0x10c  (evidence: 0x006F9B30, 0x006F9BE0, 0x006F9CD0, 0x0077FFD0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C uint8_t                  field_0x10c  (evidence: 0x00536A30) // CONFLICT: multiple definitions at +0x10C
+    // +0x10C uintptr_t                field_0x10c  (evidence: 0x00437200) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    field_0x10c  (evidence: 0x00541730, 0x00541AB0, 0x0058A6D0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C float                    field_0x10c[3]  (evidence: 0x007C9130) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    listContainer  (evidence: 0x00541410) // CONFLICT: multiple definitions at +0x10C

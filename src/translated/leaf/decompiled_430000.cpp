@@ -11263,3 +11263,24 @@ void __thiscall fn_00436FA0(void* self, uint8_t flag, const char* str_arg) {
     cstr_dtor(&str_profile);
 }
 } // namespace lift_00436FA0
+
+// [0x00437200]
+namespace lift_00437200 {
+// @name Unknown::initRecoveryState
+// @class Unknown
+// @summary Initializes the main window with "RecoveryState", refreshes the active entry sum on field_0x10c, and dispatches to nodes with zero args.
+// @field Unknown +0x10c uintptr_t field_0x10c
+
+extern const char mem_0092FB54[];
+
+extern void __thiscall ext_00436FA0(uintptr_t self, uint8_t flag, const char* str_arg);
+extern void __thiscall ext_0043DCD0(uintptr_t self);
+extern void __thiscall ext_00436A50(uintptr_t self, int32_t arg, uint8_t flag);
+
+extern void __thiscall fn_00437200(uintptr_t self) {
+    ext_00436FA0(self, 1, mem_0092FB54);
+    uintptr_t obj = *reinterpret_cast<const uintptr_t*>(self + 0x10c);
+    ext_0043DCD0(obj);
+    ext_00436A50(self, 0, 0);
+}
+} // namespace lift_00437200
