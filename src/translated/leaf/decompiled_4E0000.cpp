@@ -4901,3 +4901,44 @@ void fn_004E51E0(void* self) {
     }
 }
 } // namespace lift_004E51E0
+
+// [0x004E1AD0]
+namespace lift_004E1AD0 {
+extern int32_t __thiscall ext_004DE160(void* self);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+
+extern int mem_00925134;
+extern void* mem_00B40644;
+
+// @name NMData::AnimationEventData::syncPlaybackIterator
+// @class NMData::AnimationEventData
+// @summary If field +0x10 is non-zero, validate global iterator at mem_00B40644+0x8 and seek subobject at +0x8C4.
+// @field NMData::AnimationEventData +0x10 uint32_t field_0x10
+// @field NMData::AnimationEventData +0x8c4 uint8_t field_0x8c4
+extern void __thiscall fn_004E1AD0(void* self) {
+    (void)&mem_00925134;
+
+    if (lift_field<uint32_t>(self, 0x10) == 0) {
+        return;
+    }
+
+    char* iter = static_cast<char*>(mem_00B40644) + 0x8;
+    void* p = lift_field<void*>(iter, 0x0);
+    if (p == nullptr) {
+        std::abort();
+    }
+
+    void* q = lift_field<void*>(iter, 0x4);
+    if (q == lift_field<void*>(p, 0x4)) {
+        std::abort();
+    }
+
+    int32_t r = ext_004DE160(self);
+
+    void* q2 = lift_field<void*>(iter, 0x4);
+    int32_t diff = lift_field<int32_t>(q2, 0x8) - r;
+    int32_t count = (diff > 0) ? diff : 1;
+
+    ext_00661F70(static_cast<char*>(self) + 0x8c4, count);
+}
+} // namespace lift_004E1AD0

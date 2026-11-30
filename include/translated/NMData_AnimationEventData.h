@@ -15,7 +15,7 @@ struct NMData_AnimationEventData_Fields {
     // +0x4   void** field_0x04 (vptr of the TransformInterface subobject; its slot +0x0C is called)  (evidence: 0x004E3BF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   field_0x04  (evidence: 0x004E4ED0) // CONFLICT: multiple definitions at +0x4
     // +0xC   void* field_0x0c (address of embedded subobject; passed to ext_00528B90)  (evidence: 0x004E3BF0)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x004E1A70)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004E1A70, 0x004E1AD0)
     // +0x14  void*                    field_0x14  (evidence: 0x004BF800, 0x004C1A80, 0x004C1F90, 0x004DE1E0)
     // +0x15C int32_t                  field_0x15c  (evidence: 0x004C1F90, 0x004DE0F0, 0x004E1A00, 0x004E1D60, 0x004E4550)
     // +0x160 int32_t                  field_0x160  (evidence: 0x004C1F90, 0x004E1A00, 0x004E1D60, 0x004E2760, 0x004E4550)
@@ -27,6 +27,7 @@ struct NMData_AnimationEventData_Fields {
     // +0x184 void* field_0x184 (address only, passed to ext_00662420)  (evidence: 0x004E3BF0)
     // +0x18C uint8_t                  field_0x18c  (evidence: 0x004DDF00, 0x004E4ED0)
     // +0x2FC void* field_0x2fc (address only, passed to ext_004E3660)  (evidence: 0x004E3BF0)
+    // +0x8C4 uint8_t                  field_0x8c4  (evidence: 0x004E1AD0)
     // +0x934 void* field_0x934 (address only, stored at result+0x20)  (evidence: 0x004E3BF0)
     // +0x980 void* field_0x980 (address only; base of the range struct passed to ext_00596660)  (evidence: 0x004E3BF0)
     // +0x984 void* field_0x984 (range begin pointer)  (evidence: 0x004E3BF0)
