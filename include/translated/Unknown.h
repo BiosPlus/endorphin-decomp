@@ -641,6 +641,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t                 container  (evidence: 0x0071CA70) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  count  (evidence: 0x006408F0, 0x00648A20) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 count  (evidence: 0x006E9A40) // CONFLICT: multiple definitions at +0xC
+    // +0xC   DWORD field_0x0C (entry  count)  (evidence: 0x0085A270) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 counter  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  currentIndex  (evidence: 0x008115A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t field_0x0C (count, decremented)  (evidence: 0x00640CD0, 0x00648A20) // CONFLICT: multiple definitions at +0xC
@@ -1013,6 +1014,7 @@ struct Unknown_Fields {
     // +0x18  StringPairList           stringPairs  (evidence: 0x004F0430) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  subobject_0x18  (evidence: 0x00540F80) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    sum  (evidence: 0x00697730) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void* field_0x18 (8-byte {key, value} entry table)  (evidence: 0x0085A270) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (sub-object passed by address to ext_00474F00 / operator=; type unknown)  (evidence: 0x005FBEB0) // CONFLICT: multiple definitions at +0x18
     // +0x18  unsigned char field_0x18 (sub-object passed by address to ext_00474F00 / operator=; type unknown)  (evidence: 0x005F4FF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 value  (evidence: 0x00790DC0) // CONFLICT: multiple definitions at +0x18

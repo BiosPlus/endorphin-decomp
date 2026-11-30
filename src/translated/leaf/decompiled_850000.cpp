@@ -2612,3 +2612,50 @@ void* fn_008598C0(void* dst, const void* src) {
     return dst;
 }
 } // namespace lift_008598C0
+
+// [0x0085A270] sub_0085A270 (160 bytes)
+namespace lift_0085A270 {
+// Known callee 0x0085A310: findEntryIndexByKey
+extern int32_t ext_0085A310(void* self, const void* str, uint32_t len);
+// Known callee 0x008596E0: sub_008596E0 (AllocGlobalMemory clone)
+extern void* ext_008596E0(uint32_t size);
+// Known callee 0x008596F0: LocalResize
+extern void* ext_008596F0(void* hMem, uint32_t uBytes);
+// Known callee 0x00859780: copyMemoryDwordThenBytes
+extern void* ext_00859780(void* dst, const void* src, size_t n);
+
+// @name Unknown::findOrAppendKeyedEntry_0085A270
+// @class Unknown
+// @summary If hint is nonzero, return the index of an existing {len, copy-of-str} entry; otherwise copy str (len bytes) into a new buffer, grow the 8-byte entry table by one and append {key=len, value=copy}, returning the old count. Returns the search result (or 0) on allocation failure.
+// @field Unknown +0x0C DWORD field_0x0C (entry count)
+// @field Unknown +0x18 void* field_0x18 (8-byte {key, value} entry table)
+extern int32_t fn_0085A270(void* self, const void* str, uint32_t len, int32_t hint) {
+    int32_t idx = 0;
+    if (hint != 0) {
+        idx = ext_0085A310(self, str, len);
+        if (idx != -1) {
+            return idx;
+        }
+    }
+
+    void* copy = ext_008596E0(len);
+    if (copy == nullptr) {
+        return idx;
+    }
+
+    uint32_t count = lift_field<uint32_t>(self, 0x0C);
+    void* table = lift_field<void*>(self, 0x18);
+    void* newTable = ext_008596F0(table, 8u * count + 8u);
+    if (newTable == nullptr) {
+        return idx;
+    }
+
+    ext_00859780(copy, str, len);
+
+    lift_field<void*>(self, 0x18) = newTable;
+    lift_field<void*>(newTable, static_cast<ptrdiff_t>(8u * count + 4u)) = copy;
+    lift_field<uint32_t>(newTable, static_cast<ptrdiff_t>(8u * count)) = len;
+    lift_field<uint32_t>(self, 0x0C) = count + 1u;
+    return static_cast<int32_t>(count);
+}
+} // namespace lift_0085A270
