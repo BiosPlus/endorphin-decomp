@@ -6690,3 +6690,90 @@ void __thiscall fn_006B84A0(void* this_ptr, void* target, uint32_t value) {
     *reinterpret_cast<uint32_t*>(self + 0x54) = value;
 }
 } // namespace lift_006B84A0
+
+// [0x006B6F70] sub_006B6F70 (309 bytes)
+namespace lift_006B6F70 {
+// Callees (thiscall: ecx = this, stack args as noted in the disassembly)
+extern void* ext_006AD1C0(void* self);                   // SelectionBuffer::vfunc_21 (ecx = arg0)
+extern void fn_006B6C60(void* self);                    // sub_006B6C60 (ecx = this)
+extern void* ext_006B4440(void* self);                   // sub_006B4440 (ecx = this)
+extern int32_t ext_0049AA40(void* self);                 // sub_0049AA40 (ecx = obj, returns count)
+// Known callee 0x006ADE30: Unknown::GetEntryOrRegister_006ADE30 (Returns table entry [index] from self+0x1c when 0 <= index < self+0x20; otherwise calls MFC80 thunk. Registers entries first when ext_0049AA40 returns 0 and self+0x04 == 3.)
+extern void* ext_006ADE30(void* self, int32_t index);
+// Known callee 0x006B0DE0: SomeClass::sub_006B0DE0 (Caches selection-derived values into this, then fetches the window DC and invokes a virtual draw on the DC object.)
+extern void ext_006B0DE0(void* self, void* arg0);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, void* arg);
+
+// Data / IAT slots
+extern void* mem_00925694;     // USER32!SendMessageA IAT slot
+extern int32_t mem_00B5D210;   // message id global
+extern void* mem_00924300;     // MFC80!ord_876 IAT slot
+extern void* mem_009242F4;     // MFC80!ord_578 IAT slot
+
+using SendMessageAFn = intptr_t (*)(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam);
+using Ord876Fn = void* (*)(void* self);
+using Ord578Fn = void (*)(void* self);
+using VFuncOut = void* (*)(void* self, void* out);
+
+// Calls vtable slot 2 (+0x08) of obj with an out-pointer argument.
+static inline void* call_vfunc2_out(void* obj, void* out) {
+    void* const* vt = *reinterpret_cast<void* const* const*>(obj);
+    return reinterpret_cast<VFuncOut>(vt[2])(obj, out);
+}
+
+// @name Unknown::refreshRowsAndSelection_006B6F70
+// @class Unknown
+// @summary Stores the selection owner, optionally posts a message to the window, then walks rows of the owner, invoking virtual text/draw calls per row and posting the row text; finally runs an optional draw path on field_0x70.
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x61 uint8_t field_0x61
+// @field Unknown +0x6C void* field_0x6c
+// @field Unknown +0x70 uint8_t field_0x70
+void fn_006B6F70(void* self, void* arg0) {
+    lift_field<void*>(self, 0x54) = arg0;
+
+    auto SendMessageA_ = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+
+    if (lift_field<uint8_t>(self, 0x61) != 0) {
+        void* sel = ext_006AD1C0(arg0);
+        void* hwnd = lift_field<void*>(sel, 0x20);
+        intptr_t r = SendMessageA_(hwnd, static_cast<uint32_t>(mem_00B5D210), 0, 0);
+        lift_field<void*>(self, 0x6C) = reinterpret_cast<void*>(r);
+        fn_006B6C60(self);
+    }
+
+    {
+        void* obj6c = lift_field<void*>(self, 0x6C);
+        void* hwnd = lift_field<void*>(obj6c, 0x20);
+        SendMessageA_(hwnd, 0x184, 0, 0);
+    }
+
+    auto rowCount = [&]() {
+        return ext_0049AA40(ext_006B4440(lift_field<void*>(self, 0x54)));
+    };
+    for (int32_t row = 0; row < rowCount(); ++row) {
+        void* entry = ext_006ADE30(ext_006B4440(lift_field<void*>(self, 0x54)), row);
+        void* strOut = nullptr;
+        void* res = call_vfunc2_out(entry, &strOut);
+        void* text = (*reinterpret_cast<Ord876Fn*>(&mem_00924300))(res);
+        void* hwnd = lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20);
+        SendMessageA_(hwnd, 0x180, 0, reinterpret_cast<intptr_t>(text));
+        (*reinterpret_cast<Ord578Fn*>(&mem_009242F4))(&strOut);
+    }
+
+    if (lift_field<uint8_t>(self, 0x60) != 0) {
+        void* f70 = reinterpret_cast<uint8_t*>(self) + 0x70;
+        ext_006B0DE0(f70, arg0);
+
+        void* obj = ext_006B4440(lift_field<void*>(self, 0x54));
+        void* out10 = nullptr;
+        void* res = call_vfunc2_out(obj, &out10);
+        void* scratch1c = nullptr;   // cleared local slot, not read afterwards
+        (void)scratch1c;
+        void* text = (*reinterpret_cast<Ord876Fn*>(&mem_00924300))(res);
+        ext_006A5F50(f70, text);
+        (*reinterpret_cast<Ord578Fn*>(&mem_009242F4))(&out10);
+    }
+}
+} // namespace lift_006B6F70
