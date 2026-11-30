@@ -5480,3 +5480,52 @@ void* __thiscall fn_0054FBB0(void* self) {
     return self;
 }
 } // namespace lift_0054FBB0
+
+// [0x0054E7F0] sub_0054E7F0 (151 bytes)
+namespace lift_0054E7F0 {
+// Constructor-style init: installs vtable, initialises three vec4 subobjects and
+// zeroes a block of float fields, runs default-float init, then calls
+// Light::vfunc_1 on the single stack argument. Returns this.
+extern void __fastcall ext_0066A310(void* self, int edx_unused);
+extern void __fastcall ext_0054E3D0(void* self, int edx_unused);
+extern uint32_t ext_0054E420(uint32_t val);
+// Vtable (0x9548FC)
+extern uint8_t mem_009548FC[];
+
+// @name ctorFromXmlNode
+// @summary Installs vtable, initialises three vec4 subobjects at +0x08/+0x18/+0x28, zeroes float fields at +0x38..+0x64, runs default-float init, and loads Light data from the XML node argument.
+// @field ctorFromXmlNode +0x00 void* vtable
+// @field ctorFromXmlNode +0x08 float[4] field_0x08
+// @field ctorFromXmlNode +0x18 float[4] field_0x18
+// @field ctorFromXmlNode +0x28 float[4] field_0x28
+// @field ctorFromXmlNode +0x38 float field_0x38
+// @field ctorFromXmlNode +0x3C float field_0x3C
+// @field ctorFromXmlNode +0x40 float field_0x40
+// @field ctorFromXmlNode +0x44 float field_0x44
+// @field ctorFromXmlNode +0x50 float field_0x50
+// @field ctorFromXmlNode +0x54 float field_0x54
+// @field ctorFromXmlNode +0x58 float field_0x58
+// @field ctorFromXmlNode +0x5C float field_0x5C
+// @field ctorFromXmlNode +0x60 float field_0x60
+// @field ctorFromXmlNode +0x64 float field_0x64
+extern void* __fastcall fn_0054E7F0(void* self, int edx_unused, uint32_t a1) {
+    (void)edx_unused;
+    lift_field<void*>(self, 0x00) = static_cast<void*>(mem_009548FC);
+    ext_0066A310(static_cast<uint8_t*>(self) + 0x08, 0);
+    ext_0066A310(static_cast<uint8_t*>(self) + 0x18, 0);
+    ext_0066A310(static_cast<uint8_t*>(self) + 0x28, 0);
+    lift_field<float>(self, 0x44) = 0.0f;
+    lift_field<float>(self, 0x40) = 0.0f;
+    lift_field<float>(self, 0x3C) = 0.0f;
+    lift_field<float>(self, 0x38) = 0.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<float>(self, 0x54) = 0.0f;
+    lift_field<float>(self, 0x50) = 0.0f;
+    lift_field<float>(self, 0x64) = 0.0f;
+    lift_field<float>(self, 0x60) = 0.0f;
+    lift_field<float>(self, 0x5C) = 0.0f;
+    ext_0054E3D0(self, 0);
+    ext_0054E420(a1);
+    return self;
+}
+} // namespace lift_0054E7F0
