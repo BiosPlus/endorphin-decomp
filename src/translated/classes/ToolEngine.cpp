@@ -1555,3 +1555,116 @@ void fn_00486130(void* self) {
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delegateObj)));
 }
 } // namespace lift_00486130
+
+// [0x00483910]
+namespace lift_00483910 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005A9110(void* self);
+extern void* __cdecl ext_006690D0(void);
+extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_0047A6C0(void* self, const void* key);
+extern int32_t __cdecl ext_00468180(void);
+extern uint32_t __thiscall ext_00468660(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_004B07E0(void* self, void* p1, uint32_t p2, uint32_t p3, void* p4, void* p5);
+extern void __cdecl ext_006A5C5C(void* p);
+extern void __thiscall ext_004026E0(void* this_ptr);
+
+// @name ToolEngine::vfunc_61
+// @class ToolEngine
+// @summary Calls self->vfunc_0, allocates and constructs a 0x65C-byte helper, gathers string/vector state from globals and lookups, runs the helper pipeline, tears down temporaries, and deletes the helper via its vtable.
+// @field ToolEngine +0x000 void* vptr
+void __thiscall fn_00483910(void* self, uint32_t arg1)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // self->vfunc_0()
+    void** vtbl = *reinterpret_cast<void***>(base);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0])(self);
+
+    // engine = new(0x65C) and construct
+    void* newBuf = ext_006A5C62(0x65Cu);
+    void* engine = nullptr;
+    if (newBuf != nullptr) {
+        engine = ext_005A9110(newBuf);
+    }
+
+    void* staticObj = ext_006690D0();
+
+    // std::string from literal at 0x0092FABC (MSVCP80 ctor via IAT slot)
+    uint8_t str54[0x1C];
+    reinterpret_cast<void(__thiscall*)(void*, const char*)>(
+        *reinterpret_cast<uint32_t*>(0x00924FE4u))(str54, reinterpret_cast<const char*>(0x0092FABCu));
+
+    uint32_t vec44[3] = {0u, 0u, 0u};
+    uint32_t tmp74[7] = {0u, 0u, 0u, 0u, 0u, 0u, 0u};
+
+    // table entry: 0x00AD99D0 + arg1 * 28
+    const void* entry = reinterpret_cast<const void*>(0x00AD99D0u + arg1 * 28u);
+    int ret669 = ext_00669AD0(staticObj,
+                              static_cast<int>(reinterpret_cast<uintptr_t>(tmp74)),
+                              static_cast<int>(reinterpret_cast<uintptr_t>(str54)),
+                              static_cast<int>(reinterpret_cast<uintptr_t>(entry)));
+    ext_0040ECB0(vec44, reinterpret_cast<const void*>(static_cast<uintptr_t>(ret669)));
+
+    // destroy the two temporary strings
+    uint8_t str6c[0x1C];
+    uint8_t str50[0x1C];
+    reinterpret_cast<void(__thiscall*)(void*)>(
+        *reinterpret_cast<uint32_t*>(0x00924FF4u))(str6c);
+    reinterpret_cast<void(__thiscall*)(void*)>(
+        *reinterpret_cast<uint32_t*>(0x00924FF4u))(str50);
+
+    // global object -> +0x26C -> lookup keyed by literal at 0x00B59208
+    uint8_t* globalObj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    uint32_t lookupSelf = *reinterpret_cast<uint32_t*>(globalObj + 0x26C);
+    void* found = ext_0047A6C0(reinterpret_cast<void*>(static_cast<uintptr_t>(lookupSelf)),
+                               reinterpret_cast<const void*>(0x00B59208u));
+
+    // obj = ext_00468660(ext_00468180()); call its vtable slot 9
+    void* sub180 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    uint32_t objU = ext_00468660(sub180);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(objU));
+    void** vt2 = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t)>(vt2[9])(
+        obj,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec44[2])),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(found)),
+        0u,
+        0u);
+
+    uint32_t vec34[3] = {0u, 0u, 0u};
+
+    // found->field_0x418 (vector-ish pointer), pass pointer to local value
+    uint32_t field418 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(found) + 0x418);
+    uint32_t local_0c = (field418 != 0u) ? (field418 + 4u) : 0u;
+    ext_0041A920(vec34, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&local_0c)));
+
+    uint32_t t24[3];
+    uint32_t t30[3];
+    ext_00494000(t24, 0xFFFFFFFFu, 0u, 0u);
+    ext_00494000(t30, 0xFFFFFFFFu, 0u, 0u);
+
+    uint32_t t18[3];
+    uint32_t t28[3];
+    uint32_t t40[3];
+    ext_004B07E0(static_cast<uint8_t*>(engine) + 8,
+                 t40, 0u, 0u, t28, t18);
+
+    if (vec34[0] != 0u) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec34[0])));
+    }
+
+    uint32_t vec3c[3] = {0u, 0u, 0u};
+    ext_004026E0(vec3c);
+
+    // delete engine via vtable slot 0 with flag 1
+    if (engine != nullptr) {
+        void** ev = *reinterpret_cast<void***>(engine);
+        reinterpret_cast<void(__thiscall*)(void*, int)>(ev[0])(engine, 1);
+    }
+}
+} // namespace lift_00483910
