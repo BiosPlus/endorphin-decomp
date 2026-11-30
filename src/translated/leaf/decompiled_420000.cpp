@@ -3931,3 +3931,53 @@ bool __thiscall sub_00427DE0(void* self, const uint8_t* other) {
     return true;
 }
 } // namespace lift_00427DE0
+
+// [0x0042F450] sub_0042F450 (195 bytes)
+namespace lift_0042F450 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E(void* self);
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void ext_006A5FC2(uint32_t arg);
+
+// @name ctor_0042F450
+// @summary Constructor: sets own vtable, constructs three embedded subobjects at +0x74/+0xC8/+0x11C/+0x170 (each with vtable 0x9287E4), and sets four flag bytes at +0x1C4..+0x1C7 to 1.
+// @field +0x00 void* vtbl
+// @field +0x74 field_0x74
+// @field +0xC8 field_0xC8
+// @field +0x11C field_0x11C
+// @field +0x170 field_0x170
+// @field +0x1C4 uint8_t field_0x1c4
+// @field +0x1C5 uint8_t field_0x1c5
+// @field +0x1C6 uint8_t field_0x1c6
+// @field +0x1C7 uint8_t field_0x1c7
+void* fn_0042F450(void* self, uint32_t arg) {
+    (void)arg; // stack argument is pushed but never read
+
+    ext_006A5FC2(0x247);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092F6BC;
+
+    void* sub74 = static_cast<uint8_t*>(self) + 0x74;
+    ext_006A5C6E(sub74);
+    lift_field<uint32_t>(sub74, 0) = 0x009287E4;
+
+    void* subC8 = static_cast<uint8_t*>(self) + 0xC8;
+    ext_006A5C6E(subC8);
+    lift_field<uint32_t>(subC8, 0) = 0x009287E4;
+
+    void* sub11C = static_cast<uint8_t*>(self) + 0x11C;
+    ext_006A5C6E(sub11C);
+    lift_field<uint32_t>(sub11C, 0) = 0x009287E4;
+
+    void* sub170 = static_cast<uint8_t*>(self) + 0x170;
+    ext_006A5C6E(sub170);
+    lift_field<uint32_t>(sub170, 0) = 0x009287E4;
+
+    lift_field<uint8_t>(self, 0x1C4) = 1;
+    lift_field<uint8_t>(self, 0x1C5) = 1;
+    lift_field<uint8_t>(self, 0x1C6) = 1;
+    lift_field<uint8_t>(self, 0x1C7) = 1;
+
+    return self;
+}
+} // namespace lift_0042F450
