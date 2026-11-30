@@ -2582,3 +2582,46 @@ void fn_005B1EE0(void* self) {
     lift_field<float>(self, 0x14) = b;
 }
 } // namespace lift_005B1EE0
+
+// [0x005B1D60]
+namespace lift_005B1D60 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0065C640(void* self);
+extern void* __thiscall ext_00493EE0(void* ecx);
+extern void __thiscall ext_0065C650(void* self);
+
+// @name Object::setValueAndNotify
+// @class Object
+// @summary Under a global critical section, notifies the listener at +0x48 with a 4-float struct, stores the new float at +0x18 and sets the dirty flag.
+// @field Object +0x04 uint8_t dirty
+// @field Object +0x10 float field_0x10
+// @field Object +0x14 float field_0x14
+// @field Object +0x18 float value
+// @field Object +0x1c float field_0x1c
+// @field Object +0x48 void* listener
+extern void __thiscall fn_005B1D60(void* self, float value)
+{
+    uint8_t* p = (uint8_t*)self;
+    uint8_t* g = (uint8_t*)(intptr_t)ext_00594000();
+    void* obj = *(void**)(g + 0x258);
+    void* g258 = g + 0x258;
+    void** vt = *(void***)obj;
+    void* lock = ((void* (__thiscall*)(void*))vt[0x1d8 / 4])(obj);
+    ext_0065C640(lock);
+
+    float buf[4];
+    buf[0] = *(float*)(p + 0x10);
+    buf[1] = *(float*)(p + 0x14);
+    buf[2] = value;
+    buf[3] = *(float*)(p + 0x1c);
+    void* listener = *(void**)(p + 0x48);
+    if (listener) {
+        void** lvt = *(void***)listener;
+        ((void(__thiscall*)(void*, float*))lvt[1])(listener, buf);
+    }
+    *(float*)(p + 0x18) = value;
+    *(uint8_t*)(p + 0x4) = 1;
+    ext_00493EE0(g258);
+    ext_0065C650(lock);
+}
+} // namespace lift_005B1D60
