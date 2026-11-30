@@ -11027,3 +11027,73 @@ void __thiscall fn_0050D7C0(void* self) {
     }
 }
 } // namespace lift_0050D7C0
+
+// [0x0050DBE0]
+namespace lift_0050DBE0 {
+// @name Unknown::rebuildAndAssignEntries_0050DBE0
+// @class Unknown
+// @summary Rebuilds sorted entries and assigns temporary entry lists into each element of the vector at +0x28.
+// @field Unknown +0x10 uint8_t[1] field_0x10
+// @field Unknown +0x28 uint8_t** field_0x28
+// @field Unknown +0x2c uint8_t** field_0x2c
+
+extern void __thiscall ext_0050D7C0(void* self);
+extern void* __thiscall ext_0050D4B0(void* self, const void* src, int32_t arg2);
+extern int32_t __thiscall ext_0050C7D0(void* self, const void* other);
+extern void ext_006A5C5C(void* ptr);
+extern void __fastcall ext_0065F440(void* self);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_0050DBE0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_0050D7C0(self);
+
+    uint8_t** vec_begin = lift_field<uint8_t**>(base, 0x28);
+    uint32_t count = 0;
+    if (vec_begin != nullptr) {
+        uint8_t** vec_end = lift_field<uint8_t**>(base, 0x2C);
+        count = static_cast<uint32_t>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_end) - reinterpret_cast<uintptr_t>(vec_begin)) >> 2);
+    }
+
+    if (count == 0) {
+        return;
+    }
+
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t tmp[0x18] = {};
+        uint8_t* built = static_cast<uint8_t*>(ext_0050D4B0(tmp, base + 0x10, static_cast<int32_t>(i)));
+
+        uint8_t** cur_begin = lift_field<uint8_t**>(base, 0x28);
+        if (cur_begin == nullptr) {
+            mem_00925134();
+        } else {
+            uint8_t** cur_end = lift_field<uint8_t**>(base, 0x2C);
+            uint32_t cur_count = static_cast<uint32_t>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(cur_end) - reinterpret_cast<uintptr_t>(cur_begin)) >> 2);
+            if (i >= cur_count) {
+                mem_00925134();
+            }
+        }
+
+        uint8_t* elem = lift_field<uint8_t**>(base, 0x28)[i];
+        ext_0050C7D0(elem + 0x04, built + 0x04);
+        lift_field<uint32_t>(elem, 0x14) = lift_field<uint32_t>(built, 0x14);
+
+        uint8_t* first = lift_field<uint8_t*>(tmp, 0x08);
+        if (first != nullptr) {
+            uint8_t* last = lift_field<uint8_t*>(tmp, 0x0C);
+            for (uint8_t* p = first; p != last; p += 0x24) {
+                using DtorFn = void(__thiscall*)(void*, int32_t);
+                DtorFn dtor = *reinterpret_cast<DtorFn*>(*reinterpret_cast<uintptr_t*>(p));
+                dtor(p, 0);
+            }
+            ext_006A5C5C(first);
+        }
+
+        lift_field<uint32_t>(tmp, 0x08) = 0;
+        lift_field<uint32_t>(tmp, 0x0C) = 0;
+        lift_field<uint32_t>(tmp, 0x10) = 0;
+        ext_0065F440(tmp);
+    }
+}
+} // namespace lift_0050DBE0
