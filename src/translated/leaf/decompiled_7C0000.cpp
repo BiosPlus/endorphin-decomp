@@ -2903,3 +2903,52 @@ void fn_007C6CF0(void* self, float* in, float* out)
     out[2] = p2 + cz;
 }
 } // namespace lift_007C6CF0
+
+// [0x007CAC90]
+namespace lift_007CAC90 {
+// @name computeScaledSquaresAndIdentity_007CAC90
+// @summary Reads three floats from src, writes a 3x3 scaled-square matrix (1/3 factor), resets dst to identity 4x4, and stores 8*x*y*z to a scalar out.
+// @field self +0x10 float field_0x10
+// @field self +0x14 float field_0x14
+// @field self +0x18 float field_0x18
+
+extern const double mem_00987B28;  // 0.3333333432674408 (float 1/3 widened to double)
+extern const double mem_0099D590;  // 8.0
+
+extern uint32_t __cdecl sub_007CAC90(void* src, void* dstIdentity, void* outMatrix3, void* outScalar) {
+    const float x = lift_field<float>(src, 0x10);
+    const float y = lift_field<float>(src, 0x14);
+    const float z = lift_field<float>(src, 0x18);
+
+    const double c = mem_00987B28;
+
+    // outMatrix3: diagonal entries are c * (sum of squares of the other two components).
+    float* m = reinterpret_cast<float*>(outMatrix3);
+    m[0] = static_cast<float>(c * (static_cast<double>(y) * y + static_cast<double>(z) * z));
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    m[3] = 0.0f;
+    m[4] = static_cast<float>(c * (static_cast<double>(x) * x + static_cast<double>(z) * z));
+    m[5] = 0.0f;
+    m[6] = 0.0f;
+    m[7] = 0.0f;
+    m[8] = static_cast<float>(c * (static_cast<double>(x) * x + static_cast<double>(y) * y));
+
+    // dstIdentity: 4x4 identity, row-major float storage.
+    float* id = reinterpret_cast<float*>(dstIdentity);
+    for (int i = 0; i < 16; ++i) {
+        id[i] = 0.0f;
+    }
+    id[0] = 1.0f;
+    id[5] = 1.0f;
+    id[10] = 1.0f;
+    id[15] = 1.0f;
+
+    // outScalar: 8 * x * y * z.
+    const double scalar = mem_0099D590 * static_cast<double>(x) * static_cast<double>(y) * static_cast<double>(z);
+    *reinterpret_cast<float*>(outScalar) = static_cast<float>(scalar);
+
+    // Original: xor ax, ax -> clears the low 16 bits of eax, upper bits preserved from outScalar.
+    return reinterpret_cast<uintptr_t>(outScalar) & 0xFFFF0000u;
+}
+} // namespace lift_007CAC90
