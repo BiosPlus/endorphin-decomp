@@ -2724,3 +2724,37 @@ void fn_0085E5C0(char* str) {
     ext_0085E720(reinterpret_cast<const char*>(mem_00ABA970), 0x30);
 }
 } // namespace lift_0085E5C0
+
+// [0x00852910]
+namespace lift_00852910 {
+extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
+
+// @name countLeadingZeros64
+// @summary Counts leading zero bits of a 64-bit value (returns 64 for zero).
+uint32_t sub_00852910(uint64_t value) {
+    if (value == 0) return 64;
+    uint32_t n = 0;
+    if ((uint32_t)(value >> 32) == 0) {
+        n = 32;
+        value = ext_0085BBC0(value, 32);
+    }
+    if ((uint32_t)(value >> 32) <= 0xFFFF) {
+        n += 16;
+        value = ext_0085BBC0(value, 16);
+    }
+    if ((uint32_t)(value >> 32) <= 0xFFFFFF) {
+        n += 8;
+        value = ext_0085BBC0(value, 8);
+    }
+    if ((uint32_t)(value >> 32) <= 0xFFFFFFF) {
+        n += 4;
+        value = ext_0085BBC0(value, 4);
+    }
+    if ((uint32_t)(value >> 32) <= 0x3FFFFFFF) {
+        n += 2;
+        value = ext_0085BBC0(value, 2);
+    }
+    if ((uint32_t)(value >> 32) <= 0x7FFFFFFF) n++;
+    return n;
+}
+} // namespace lift_00852910
