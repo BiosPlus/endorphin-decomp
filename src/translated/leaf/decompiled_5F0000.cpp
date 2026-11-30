@@ -4994,3 +4994,51 @@ void fn_005FBAF0(void* self, const char* a1) {
     str_dtor(name_str);
 }
 } // namespace lift_005FBAF0
+
+// [0x005FBA40] sub_005FBA40 (165 bytes)
+namespace lift_005FBA40 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self; calls ext_00672000 on self, then stores its stack arg into self[0]. The asm pushes no argument before this call.)
+extern void ext_0067A670(void* self);
+// Static-init guard byte (bit 0) and the static key object it guards.
+extern uint32_t mem_00B46928;
+extern uint32_t mem_00B46924;
+// MSVCP80 IAT slots: basic_string(const char*) ctor and ~basic_string() dtor.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005FBA40
+// @class Unknown
+// @summary Runs the one-time static initialiser for the key object, then inserts a temporary std::string built from the const char* stack argument into the sorted vector held at self+0 (throws on duplicate; the temporary is destroyed afterwards).
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_005FBA40(void* self, const char* name) {
+    using StringCtorFn = void (*)(void* self, const char* s);
+    using StringDtorFn = void (*)(void* self);
+
+    const auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    const auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    if ((mem_00B46928 & 1u) == 0) {
+        mem_00B46928 |= 1u;
+        ext_0067A670(&mem_00B46924);
+        mem_00B46924 = 0x0096DAF4u;
+    }
+
+    // Static key object address is passed as the a2 argument (by reference).
+    void* keyRef = &mem_00B46924;
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes) built from name.
+    alignas(8) unsigned char tmp[0x1C];
+    ctor(tmp, name);
+
+    void* sortedVec = *reinterpret_cast<void**>(self);
+    try {
+        ext_00475960(sortedVec, tmp, &keyRef, true);
+    } catch (...) {
+        dtor(tmp);
+        throw;
+    }
+    dtor(tmp);
+}
+} // namespace lift_005FBA40
