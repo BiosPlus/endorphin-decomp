@@ -8684,3 +8684,77 @@ uintptr_t fn_0067E9E0(uintptr_t matrix) {
     return matrix;
 }
 } // namespace lift_0067E9E0
+
+// [0x00678E40]
+namespace lift_00678E40 {
+// @name TypeRegistry::lookupHierarchyValue
+// @class TypeRegistry
+// @summary Resolves an object's type name (via vtable or RTTI) and walks a parent-type map until a nested lookup succeeds.
+// @field TypeRegistry +0x00 uint8_t useVirtualTypeName
+// @field TypeRegistry +0x18 void* parentTypeTree
+// @field TypeRegistry +0x20 uint32_t parentTypeTreeSize
+
+
+void* __cdecl ext_006A724A(void* obj);
+void* __cdecl ext_00662610(void* out_str, void* type_info);
+DWORD __thiscall ext_00678E10(void* self, const void* arg1, const void* arg2, const void* arg3);
+void* __thiscall ext_00472780(void* self, const void* key);
+
+extern void (__thiscall *mem_00924FE8)(void* self); // std::string::basic_string()
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs); // std::string::operator=
+extern void (__thiscall *mem_00924FF4)(void* self); // std::string::~basic_string()
+extern void (__cdecl *mem_00925134)(); // _invalid_parameter_noinfo
+extern bool (__cdecl *mem_00924EF4)(const void* lhs, const void* rhs); // std::operator<
+
+DWORD __thiscall fn_00678E40(void* self, void* arg1, const void* arg2) {
+    alignas(16) uint8_t type_name[28];
+    alignas(16) uint8_t tmp_str[28];
+
+    mem_00924FE8(type_name);
+
+    if (lift_field<uint8_t>(self, 0x00) != 0) {
+        void** vtable = *reinterpret_cast<void***>(arg1);
+        using GetTypeNameFn = void* (__thiscall*)(void*, void*);
+        auto get_type_name = reinterpret_cast<GetTypeNameFn>(vtable[0x20 / sizeof(void*)]);
+        void* ret = get_type_name(arg1, tmp_str);
+        mem_00924FDC(type_name, ret);
+        mem_00924FF4(tmp_str);
+    } else {
+        void* rtti = ext_006A724A(arg1);
+        void* ret = ext_00662610(tmp_str, rtti);
+        mem_00924FDC(type_name, ret);
+        mem_00924FF4(tmp_str);
+    }
+
+    DWORD result = ext_00678E10(self, type_name, arg2, arg1);
+    if (result != 0) {
+        mem_00924FF4(type_name);
+        return result;
+    }
+
+    while (lift_field<uint32_t>(self, 0x20) != 0) {
+        void* tree = static_cast<char*>(self) + 0x18;
+        void* node = ext_00472780(tree, type_name);
+        if (!tree) {
+            mem_00925134();
+        }
+        void* head = lift_field<void*>(tree, 0x04);
+        if (node == head || mem_00924EF4(type_name, static_cast<char*>(node) + 0x0C)) {
+            break;
+        }
+        void* next_type = static_cast<char*>(node) + 0x28;
+        if (!next_type) {
+            break;
+        }
+        mem_00924FDC(type_name, next_type);
+        result = ext_00678E10(self, type_name, arg2, arg1);
+        if (result != 0) {
+            mem_00924FF4(type_name);
+            return result;
+        }
+    }
+
+    mem_00924FF4(type_name);
+    return 0;
+}
+} // namespace lift_00678E40
