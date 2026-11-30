@@ -3220,3 +3220,41 @@ uint32_t fn_0080C7E0(uint32_t arg1, uint32_t arg2) {
     return node;
 }
 } // namespace lift_0080C7E0
+
+// [0x0080ADB0] sub_0080ADB0 (112 bytes)
+namespace lift_0080ADB0 {
+// Known callee 0x00852700: udiv64_00852700 (Unsigned 64-bit division N / D returning the 64-bit quotient (args: N.lo, N.hi, D.lo, D.hi).)
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+
+// IAT slots: 0x009242C4 = KERNEL32!GetSystemTime, 0x009242C0 = KERNEL32!SystemTimeToFileTime
+extern int mem_009242C4;
+extern int mem_009242C0;
+
+// @name SystemTime_GetUnixSeconds
+// @summary Reads the current UTC system time, converts FILETIME to Unix seconds (100ns ticks since 1601 minus the 1970 epoch, divided by 10^7), stores the 64-bit result through the out pointer; returns 0 on success, 24 if SystemTimeToFileTime fails.
+uint32_t fn_0080ADB0(uint64_t* out) {
+    using GetSystemTimeFn = void(__stdcall*)(uint16_t*);
+    using SystemTimeToFileTimeFn = int(__stdcall*)(const uint16_t*, uint32_t*);
+
+    uint16_t sysTime[8];   // SYSTEMTIME (16 bytes)
+    uint32_t fileTime[2];  // FILETIME: [0]=lo, [1]=hi
+
+    (*reinterpret_cast<GetSystemTimeFn*>(&mem_009242C4))(sysTime);
+    int ok = (*reinterpret_cast<SystemTimeToFileTimeFn*>(&mem_009242C0))(sysTime, fileTime);
+    if (ok == 0) {
+        return 0x18;
+    }
+
+    // Subtract the 1601->1970 epoch offset (0x019DB1DED53E8000) from the FILETIME value.
+    uint32_t lo = fileTime[0];
+    uint32_t hi = fileTime[1];
+    uint32_t borrow = (lo < 0xD53E8000u) ? 1u : 0u;
+    uint32_t nLo = lo - 0xD53E8000u;
+    uint32_t nHi = hi - 0x019DB1DEu - borrow;
+
+    // Divide by 10^7 (100ns ticks per second).
+    uint64_t q = ext_00852700(nLo, nHi, 10000000u, 0u);
+    *out = q;
+    return 0;
+}
+} // namespace lift_0080ADB0
