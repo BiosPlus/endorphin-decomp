@@ -370,7 +370,7 @@ struct Unknown_Fields {
     // +0x4   HANDLE*                  field_0x04  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x4
     // +0x4   MSVCP80_basic_string     field_0x04  (evidence: 0x00518030) // CONFLICT: multiple definitions at +0x4
     // +0x4   SearchableMap            field_0x04  (evidence: 0x00679140) // CONFLICT: multiple definitions at +0x4
-    // +0x4   StringMapTree            field_0x04  (evidence: 0x004797D0, 0x00598E10, 0x006982D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   StringMapTree            field_0x04  (evidence: 0x004797D0, 0x00598E10, 0x005A1BA0, 0x006982D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   Vector                   field_0x04  (evidence: 0x004C3640, 0x004C3940, 0x004C3B40, 0x004C3E40, 0x005593A0, 0x0055BED0, 0x0055C120, 0x00610090, 0x00610190, 0x00610290) // CONFLICT: multiple definitions at +0x4
     // +0x4   char                     field_0x04  (evidence: 0x00780090) // CONFLICT: multiple definitions at +0x4
     // +0x4   char*                    field_0x04  (evidence: 0x00710FB0) // CONFLICT: multiple definitions at +0x4

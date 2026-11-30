@@ -6088,3 +6088,53 @@ void* fn_005A2640(void* self, const void* key, const void* second) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(res.aux + 0x28));
 }
 } // namespace lift_005A2640
+
+// [0x005A1BA0] sub_005A1BA0 (229 bytes)
+namespace lift_005A1BA0 {
+// Known callee 0x00474540: StringMapTree::insertUnique (thiscall, self = map at +0x04; stack args: out pair<iterator,bool>, key).
+extern void* ext_00474540(void* self, void* ret, const void* key);
+// Known callee 0x0059E340: one-time guarded initializer; returns the static object's address.
+extern void* ext_0059E340(const void* arg);
+// Known callee 0x004142E0: constructs the exception object (thiscall, one stack arg).
+extern void* ext_004142E0(void* self, const void* arg);
+// Known callee 0x006A6DD2: IAT thunk forwarding to MSVCR80!_CxxThrowException.
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// _ThrowInfo passed to _CxxThrowException (duplicate-binding error).
+extern int mem_009D1278;
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern int mem_00925134;
+// IAT slots for std::string copy-ctor / dtor; replaced by RAII std::string (referenced for metadata only).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name Unknown::insertUniqueKeyOrThrow_005A1BA0
+// @class Unknown
+// @summary Inserts a string key into the map at +0x04; throws if the key already exists, otherwise returns the result iterator's +0x04 pointer + 0x28.
+// @field Unknown +0x04 StringMapTree field_0x04
+void* fn_005A1BA0(void* self, const std::string* key, const std::string* value) {
+    // pair<iterator,bool> result: word0 = iterator node, word1 = second word, byte8 = bool success.
+    unsigned char ret[16] = {};
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+    {
+        std::string keyCopy(*key);
+        std::string valueCopy(*value);
+        ext_00474540(static_cast<unsigned char*>(self) + 4, ret, &keyCopy);
+    }
+
+    if (lift_field<uint8_t>(ret, 8) == 0) {
+        // Key already present: build the exception object and throw.
+        alignas(8) unsigned char exc[0x20] = {};
+        ext_004142E0(exc, ext_0059E340(key));
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    const uint32_t iterWord = lift_field<uint32_t>(ret, 0);
+    const uint32_t second = lift_field<uint32_t>(ret, 4);
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(iterWord));
+    if (iterWord == 0 || second == lift_field<uint32_t>(node, 4)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
+}
+} // namespace lift_005A1BA0
