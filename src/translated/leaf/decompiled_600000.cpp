@@ -8418,3 +8418,58 @@ void fn_0060A3A0(void* first, int32_t hole, int32_t len, uint32_t value, uint32_
     ext_00609790(first, hole, top, value, comp);
 }
 } // namespace lift_0060A3A0
+
+// [0x0060FBE0] sub_0060FBE0 (123 bytes)
+namespace lift_0060FBE0 {
+// Known callee 0x0041DD40: destroyStringPairRange (destroys a range [begin, end) of 0x38-byte elements).
+// The disassembly pushes four stack arguments (begin, end, &self->field_0x1D8, self) and the callee cleans them up (stdcall).
+extern void __stdcall ext_0041DD40(uint32_t begin, uint32_t end, void* a2, void* a3);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764). Called cdecl with one argument.
+extern void ext_006A5C5C(uint32_t p);
+// Known callee 0x0060ED60: Unknown::dtor_0060ED60 (destroys three embedded std::string members, then base cleanup).
+extern void ext_0060ED60(void* self);
+// Metadata-only callees (not called by the bytes at 0x0060FBE0); referenced by address only below.
+extern void ext_00487A30();
+extern void ext_0049AD90();
+extern void ext_0060C070();
+extern void ext_0060C530();
+// Metadata-only rdata globals (not read by the bytes at 0x0060FBE0); referenced by address only below.
+extern int mem_00972364;
+extern int mem_00972344;
+extern int mem_00972324;
+extern int mem_00972300;
+extern int mem_009722D4;
+extern int mem_009722B4;
+
+// @name Unknown::destroyRangeAndReset_0060FBE0
+// @class Unknown
+// @summary If the range pointer at +0x1DC is non-null, destroy [+0x1DC, +0x1E0) and free the buffer, zero the range triple at +0x1DC..+0x1E4, then run the member destructor 0x0060ED60.
+// @field Unknown +0x1DC uint32_t field_0x1DC
+// @field Unknown +0x1E0 uint32_t field_0x1E0
+// @field Unknown +0x1E4 uint32_t field_0x1E4
+void fn_0060FBE0(void* self) {
+    // Address-only references to metadata-listed symbols that the disassembly never touches.
+    // These take the address only, so there is no runtime effect.
+    (void)&ext_00487A30;
+    (void)&ext_0049AD90;
+    (void)&ext_0060C070;
+    (void)&ext_0060C530;
+    (void)&mem_00972364;
+    (void)&mem_00972344;
+    (void)&mem_00972324;
+    (void)&mem_00972300;
+    (void)&mem_009722D4;
+    (void)&mem_009722B4;
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x1DC);
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(self, 0x1E0);
+        ext_0041DD40(begin, end, &lift_field<uint32_t>(self, 0x1D8), self);
+        ext_006A5C5C(begin);
+    }
+    lift_field<uint32_t>(self, 0x1DC) = 0;
+    lift_field<uint32_t>(self, 0x1E0) = 0;
+    lift_field<uint32_t>(self, 0x1E4) = 0;
+    ext_0060ED60(self);
+}
+} // namespace lift_0060FBE0
