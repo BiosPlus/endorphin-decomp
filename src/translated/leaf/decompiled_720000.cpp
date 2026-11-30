@@ -3390,3 +3390,60 @@ uint8_t __thiscall fn_00728230(void* self, uint32_t arg1, uint32_t arg2) {
     return al;
 }
 } // namespace lift_00728230
+
+// [0x0072AE70] sub_0072AE70 (272 bytes)
+namespace lift_0072AE70 {
+// Known callee 0x0078D4B0: Unknown::getStride24EntryField0 (Returns the uint32_t at offset +0x00 of the 24-byte element at index in the array starting at this+0x00.)
+extern uint32_t __thiscall ext_0078D4B0(void* self, uint32_t index);
+// Unlifted callee 0x0078D4C0 (sub_0078D4C0, 32B): count query; called as (self, 0, a) / (self, 0, idx).
+extern int32_t __thiscall ext_0078D4C0(void* self, int32_t kind, int32_t index);
+// Known callee 0x0078D4E0: UnknownClass::getEntryField10Ptr (Thiscall lookup: resolves self[a] (24-byte stride) -> table[b] -> entry, returns entry+0x10 + c*16.)
+extern uint8_t* __thiscall ext_0078D4E0(void* self, int32_t a, int32_t b, int32_t c);
+// Known callee 0x0070F2E0: Unknown::insertArgsIntoTwoArrays_0070F2E0 (If the first argument is non-negative, inserts it into the DynamicArray at +0x2D0 and the second argument into the DynamicArray at +0x2E8 via ext_006D2170, each at the index read from that array's first dword.)
+extern void __thiscall ext_0070F2E0(void* self, int32_t a, int32_t b, int32_t c);
+
+// MSVCR80 IAT slots (calloc / free) and .rdata constant (double 0.0 compare).
+extern uintptr_t mem_0092522C;
+extern uintptr_t mem_009251D8;
+extern const double mem_0092A278;
+
+// @name accumulateScaledEntryWeights_0072AE70
+// @summary Builds a per-slot double accumulator from weighted |D*w| entries, then forwards each non-zero slot to fn_0070F2E0.
+void __stdcall fn_0072AE70(int32_t a, void* b, void* c, void* d) {
+    using CallocFn = void* (*)(size_t, size_t);
+    using FreeFn = void (*)(void*);
+    const auto calloc_p = reinterpret_cast<CallocFn>(mem_0092522C);
+    const auto free_p = reinterpret_cast<FreeFn>(mem_009251D8);
+
+    const int32_t count = static_cast<int32_t>(ext_0078D4B0(c, 1));
+    double* arr = static_cast<double*>(calloc_p(static_cast<size_t>(count), 8));
+
+    const int32_t outer = ext_0078D4C0(b, 0, a);
+    for (int32_t i = 0; i < outer; ++i) {
+        const uint8_t* p = ext_0078D4E0(b, 0, a, i);
+        const uint32_t idx = lift_field<uint32_t>(p, 0);
+        const double scale = lift_field<double>(p, 8);
+
+        const int32_t inner = ext_0078D4C0(c, 0, static_cast<int32_t>(idx));
+        for (int32_t j = 0; j < inner; ++j) {
+            const uint8_t* q = ext_0078D4E0(c, 0, static_cast<int32_t>(idx), j);
+            const uint32_t slot = lift_field<uint32_t>(q, 0);
+            const double weight = lift_field<double>(q, 8);
+            arr[slot] += std::fabs(scale * weight);
+        }
+    }
+
+    // Forward each slot whose value is ordered-and-non-zero (NaN/zero are skipped, matching fcomp + C3 test).
+    const double zero = mem_0092A278;
+    for (int32_t k = 0; k < count; ++k) {
+        const double v = arr[k];
+        if (v < zero || v > zero) {
+            uint64_t bits;
+            std::memcpy(&bits, &v, sizeof(bits));
+            ext_0070F2E0(d, k, static_cast<int32_t>(bits & 0xFFFFFFFFu), static_cast<int32_t>(bits >> 32));
+        }
+    }
+
+    free_p(arr);
+}
+} // namespace lift_0072AE70
