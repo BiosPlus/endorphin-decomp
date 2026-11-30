@@ -6225,3 +6225,26 @@ void fn_0055B780(void* begin, void* end) {
 }
 } // namespace lift_0055B780
 } // namespace lift_0055B780
+
+// [0x00552970] sub_00552970 (230 bytes)
+namespace lift_00552970 {
+// @name getAxisPermutationIndex
+// @summary Maps an axis order mode (0..20) and component index (0..2) to a permuted axis index.
+uint32_t fn_00552970(uint32_t order, uint32_t index) {
+    static const uint8_t kPermTable[21] = {
+        0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 1, 2, 3, 4, 5, 0, 2, 4
+    };
+    static const uint32_t kPerms[6][3] = {
+        {0, 1, 2},
+        {0, 2, 1},
+        {2, 0, 1},
+        {1, 0, 2},
+        {1, 2, 0},
+        {2, 1, 0},
+    };
+    if (order > 0x14u || index > 2u) {
+        return 0;
+    }
+    return kPerms[kPermTable[order]][index];
+}
+} // namespace lift_00552970
