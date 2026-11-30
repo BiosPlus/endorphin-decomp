@@ -6627,3 +6627,98 @@ void __thiscall fn_004C4A40(void* self, void* arg0, void* arg1) {
     }
 }
 } // namespace lift_004C4A40
+
+// [0x004C32A0]
+namespace lift_004C32A0 {
+// @name NMData::AnimationEventData::AnimationEventData
+// @class NMData::AnimationEventData
+// @summary Copy-constructs an AnimationEventData from another instance, copying scalar fields, updating name strings, and cloning the 0x1C-byte string vector at +0x16C.
+// @field NMData::AnimationEventData +0x00 uint32_t vtable_0x00
+// @field NMData::AnimationEventData +0x04 uint32_t vtable_0x04
+// @field NMData::AnimationEventData +0x08 uint32_t vtable_0x08
+// @field NMData::AnimationEventData +0x0C uint32_t vtable_0x0c
+// @field NMData::AnimationEventData +0x14 uint8_t[0x1C] field_0x14 (std::string)
+// @field NMData::AnimationEventData +0x30 uint8_t[0x1C] field_0x30 (std::string)
+// @field NMData::AnimationEventData +0x150 uint32_t vtable_0x150
+// @field NMData::AnimationEventData +0x154 uint32_t vtable_0x154
+// @field NMData::AnimationEventData +0x158 uint32_t vtable_0x158
+// @field NMData::AnimationEventData +0x15C uint32_t field_0x15c
+// @field NMData::AnimationEventData +0x160 uint32_t field_0x160
+// @field NMData::AnimationEventData +0x164 uint32_t field_0x164
+// @field NMData::AnimationEventData +0x168 uint32_t field_0x168
+// @field NMData::AnimationEventData +0x16C uint8_t[0x10] field_0x16c (std::vector<std::string>)
+// @field NMData::AnimationEventData +0x170 uint32_t field_0x170
+// @field NMData::AnimationEventData +0x174 uint32_t field_0x174
+// @field NMData::AnimationEventData +0x178 uint32_t field_0x178
+// @field NMData::AnimationEventData +0x17C uint8_t field_0x17c
+
+void* __thiscall ext_0058F2F0(void* self, const void* other);
+void __thiscall ext_004C28F0(void* self, const void* str_arg);
+void* __thiscall ext_00584A10(void* self);
+void __thiscall ext_0040ECB0(void* self, const void* value);
+
+extern uint32_t mem_00924FDC; // std::basic_string::operator=(const std::basic_string&)
+extern uint32_t mem_00925134; // _invalid_parameter_noinfo
+
+static void invalid_param_noinfo() {
+    using Fn = void (*)();
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+void* __thiscall fn_004C32A0(void* self, void* other) {
+    ext_0058F2F0(self, other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00944FF4u;
+    lift_field<uint32_t>(self, 0x04) = 0x00944FACu;
+    lift_field<uint32_t>(self, 0x08) = 0x00944F6Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x00944F1Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x00944F08u;
+    lift_field<uint32_t>(self, 0x154) = 0x00944EF8u;
+    lift_field<uint32_t>(self, 0x158) = 0x00944ECCu;
+
+    lift_field<uint32_t>(self, 0x15C) = lift_field<uint32_t>(other, 0x15C);
+    lift_field<uint32_t>(self, 0x160) = lift_field<uint32_t>(other, 0x160);
+    lift_field<uint32_t>(self, 0x164) = lift_field<uint32_t>(other, 0x164);
+    lift_field<uint32_t>(self, 0x168) = lift_field<uint32_t>(other, 0x168);
+
+    void* self_vec = static_cast<uint8_t*>(self) + 0x16C;
+    lift_field<uint32_t>(self_vec, 0x04) = 0;
+    lift_field<uint32_t>(self_vec, 0x08) = 0;
+    lift_field<uint32_t>(self_vec, 0x0C) = 0;
+
+    lift_field<uint8_t>(self, 0x17C) = lift_field<uint8_t>(other, 0x17C);
+
+    ext_004C28F0(self, static_cast<uint8_t*>(self) + 0x14);
+
+    void* name_str = ext_00584A10(other);
+    using StrAssignFn = void* (__thiscall*)(void* thisObj, const void* src);
+    reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(
+        static_cast<uint8_t*>(self) + 0x30, name_str);
+
+    uint8_t* other_vec = static_cast<uint8_t*>(other) + 0x16C;
+    uint8_t* it = lift_field<uint8_t*>(other_vec, 0x04);
+    if (it > lift_field<uint8_t*>(other_vec, 0x08)) {
+        invalid_param_noinfo();
+    }
+
+    for (;;) {
+        uint8_t* end = lift_field<uint8_t*>(other_vec, 0x08);
+        if (lift_field<uint8_t*>(other_vec, 0x04) > end) {
+            invalid_param_noinfo();
+        }
+        if (it == end) {
+            break;
+        }
+        if (!(it < lift_field<uint8_t*>(other_vec, 0x08))) {
+            invalid_param_noinfo();
+        }
+        ext_0040ECB0(self_vec, it);
+        if (!(it < lift_field<uint8_t*>(other_vec, 0x08))) {
+            invalid_param_noinfo();
+        }
+        it += 0x1C;
+    }
+
+    return self;
+}
+} // namespace lift_004C32A0
