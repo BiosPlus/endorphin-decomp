@@ -7734,3 +7734,91 @@ void fn_0047DBC0(void* self) {
     ext_0065C660(base);
 }
 } // namespace lift_0047DBC0
+
+// [0x00479AC0]
+namespace lift_00479AC0 {
+// @name VectorFloat::insert_n
+// @class VectorFloat
+// @summary Inserts count copies of *val before pos in a std::vector<float>-like container.
+// @field VectorFloat +0x04 float* first
+// @field VectorFloat +0x08 float* last
+// @field VectorFloat +0x0C float* end
+
+
+extern void ext_00405FB0(void* self);
+extern void* ext_004A59A0(uint32_t count);
+extern float* ext_004959E0(void* self, float* first, float* last, float* dest);
+extern float* ext_00479A90(float* dst, uint32_t count, const float* value);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_00477500(float* first, float* last, const float* value);
+extern uint32_t* ext_00408090(const uint32_t* first, const uint32_t* last, uint32_t* dest_end);
+
+void fn_00479AC0(void* self, uint32_t /*arg0*/, float* pos, uint32_t count, const float* val_ptr) {
+    float val = *val_ptr;
+    if (count == 0) {
+        return;
+    }
+
+    float* first = lift_field<float*>(self, 0x04);
+    uint32_t cap = (first != nullptr)
+        ? static_cast<uint32_t>(lift_field<float*>(self, 0x0C) - first)
+        : 0u;
+    uint32_t size = (first != nullptr)
+        ? static_cast<uint32_t>(lift_field<float*>(self, 0x08) - first)
+        : 0u;
+
+    const uint32_t max_size = 0x3FFFFFFFu;
+    if (max_size - size < count) {
+        ext_00405FB0(self);
+    }
+
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (max_size - half_cap < cap) ? 0u : (cap + half_cap);
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        float* new_buf = static_cast<float*>(ext_004A59A0(new_cap));
+        float* cur_first = lift_field<float*>(self, 0x04);
+        float* dst = ext_004959E0(self, cur_first, pos, new_buf);
+        dst = ext_00479A90(dst, count, &val);
+        ext_004959E0(self, pos, lift_field<float*>(self, 0x08), dst);
+
+        float* old_first = lift_field<float*>(self, 0x04);
+        uint32_t old_size = (old_first != nullptr)
+            ? static_cast<uint32_t>(lift_field<float*>(self, 0x08) - old_first)
+            : 0u;
+        uint32_t new_size = old_size + count;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<float*>(self, 0x04) = new_buf;
+        lift_field<float*>(self, 0x08) = new_buf + new_size;
+        lift_field<float*>(self, 0x0C) = new_buf + new_cap;
+        return;
+    }
+
+    float* last = lift_field<float*>(self, 0x08);
+    uint32_t tail_count = static_cast<uint32_t>(last - pos);
+    if (tail_count < count) {
+        ext_004959E0(self, pos, last, pos + count);
+        float* cur_last = lift_field<float*>(self, 0x08);
+        uint32_t cur_tail = static_cast<uint32_t>(cur_last - pos);
+        ext_00479A90(cur_last, count - cur_tail, &val);
+        float* new_last = lift_field<float*>(self, 0x08) + count;
+        lift_field<float*>(self, 0x08) = new_last;
+        ext_00477500(pos, new_last - count, &val);
+    } else {
+        float* tail_start = last - count;
+        float* new_last = ext_004959E0(self, tail_start, last, last);
+        lift_field<float*>(self, 0x08) = new_last;
+        ext_00408090(
+            reinterpret_cast<const uint32_t*>(pos),
+            reinterpret_cast<const uint32_t*>(tail_start),
+            reinterpret_cast<uint32_t*>(last));
+        ext_00477500(pos, pos + count, &val);
+    }
+}
+} // namespace lift_00479AC0
