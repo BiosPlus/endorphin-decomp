@@ -5942,3 +5942,21 @@ static void sub_0071E050() {
     mem_00B5FE38 = -(*huge_ptr);
 }
 } // namespace lift_0071DEB0
+
+// [0x0071DE60]
+namespace lift_0071DE60 {
+// @name sub_0071DE60
+// @summary Initializes field_0x160 of the object at field_0x10 to 100.0 and clears field_0x0C.
+// @field unknown +0x0C uint8_t field_0x0C
+// @field unknown +0x10 void* field_0x10
+
+
+extern double ext_0071DEB0();
+
+void __thiscall fn_0071DE60(void* this_ptr) {
+    double val = ext_0071DEB0();
+    void* obj = lift_field<void*>(this_ptr, 0x10);
+    lift_field<double>(obj, 0x160) = val;
+    lift_field<uint8_t>(this_ptr, 0x0C) = 0;
+}
+} // namespace lift_0071DE60
