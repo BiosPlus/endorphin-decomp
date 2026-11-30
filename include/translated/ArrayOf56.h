@@ -9,11 +9,14 @@
 namespace lifted_layout {
 struct ArrayOf56_Fields {
     // +0x4   void*                    begin  (evidence: 0x0060F990) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x006896F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00687DC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 rangeBegin  (evidence: 0x00559A50) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    end  (evidence: 0x0060F990) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x006896F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00687DC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 rangeEnd  (evidence: 0x00559A50) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x00687DC0)
+    // +0xC   uint8_t*                 entriesCap  (evidence: 0x006896F0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x00687DC0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
