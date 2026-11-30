@@ -307,3 +307,32 @@ extern void __thiscall fn_005F5A80(void* self, void* arg) {
     dtor(tmp);
 }
 } // namespace lift_005F5A80
+
+// [0x00592860]
+namespace lift_00592860 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0058F2F0(void* self, const void* other);
+extern void __thiscall ext_00586D00(void* self);
+
+// @name HelperGraphic::vfunc_17_off_C
+// @class HelperGraphic
+// @summary Clones a 0x154-byte AnimatableTransform-derived object from (this - 0xC), installs its vtables, marks its subtree flag, and returns it.
+void* __thiscall fn_00592860(void* this_ptr) {
+    void* obj = ext_006A5C62(0x154);
+    if (obj != nullptr) {
+        const void* src = static_cast<const uint8_t*>(this_ptr) - 0xC;
+        ext_0058F2F0(obj, src);
+        lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+        lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+        lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+        lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+        lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+        lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+    } else {
+        obj = nullptr;
+    }
+
+    ext_00586D00(obj);
+    return obj;
+}
+} // namespace lift_00592860
