@@ -4734,3 +4734,84 @@ void __thiscall sub_00514290(void* self, double arg) {
     ext_005128A0(self, count_stddev, elem_stddev);
 }
 } // namespace lift_00514290
+
+// [0x00514E00]
+namespace lift_00514E00 {
+// @name Unknown::initRandomSamples_00514E00
+// @class Unknown
+// @summary Resizes the internal double vector and populates it with uniform, Gaussian, or perturbed samples based on mode.
+// @field Unknown +0x04 uint8_t[12] vec_0x04
+// @field Unknown +0x38 uint32_t sampleCount
+// @field Unknown +0x40 float elemStddev
+// @field Unknown +0x50 float countStddev
+// @field Unknown +0x5c float rangeMin
+// @field Unknown +0x60 float rangeMax
+
+
+extern void ext_00514A70(void* self, uint32_t n, uint32_t lo, uint32_t hi);
+extern void ext_00514D30(void* self);
+extern void ext_00695240(void* self);
+extern void ext_005128A0(void* self, double count_stddev, double elem_stddev);
+
+extern uint8_t mem_00AEBE94[];
+extern uint8_t mem_0093BD38[];
+extern uint8_t mem_0094FF78[];
+extern uint8_t mem_00925134[];
+
+void __thiscall fn_00514E00(void* self, uint32_t mode) {
+    uint32_t n = lift_field<uint32_t>(self, 0x38);
+    void* vec = static_cast<uint8_t*>(self) + 0x4;
+    ext_00514A70(vec, n, 0, 0);
+
+    if (mode == 0) {
+        return;
+    }
+    if (mode == 1) {
+        double count_stddev = static_cast<double>(lift_field<float>(self, 0x50));
+        double elem_stddev = static_cast<double>(lift_field<float>(self, 0x40));
+        ext_005128A0(self, count_stddev, elem_stddev);
+        return;
+    }
+    if (mode != 3) {
+        ext_00514D30(self);
+        return;
+    }
+
+    for (uint32_t i = 0; i < n; ++i) {
+        double val_min = static_cast<double>(lift_field<float>(self, 0x5c));
+        double val_max = static_cast<double>(lift_field<float>(self, 0x60));
+        double range = std::fabs(val_max - val_min);
+
+        void* rng = *reinterpret_cast<void**>(mem_00AEBE94);
+        int32_t& left = lift_field<int32_t>(rng, 0x9c4);
+        if (left == 0) {
+            ext_00695240(rng);
+        }
+        left -= 1;
+
+        uint32_t*& next_ptr = lift_field<uint32_t*>(rng, 0x9c0);
+        uint32_t y = *next_ptr++;
+
+        y ^= (y >> 11);
+        y ^= (y & 0xff3a58adu) << 7;
+        y ^= (y & 0xffffdf8cu) << 15;
+        y ^= (y >> 18);
+
+        int32_t signed_y = static_cast<int32_t>(y);
+        double d = static_cast<double>(signed_y);
+        if (signed_y < 0) {
+            d += *reinterpret_cast<const double*>(mem_0093BD38);
+        }
+        double u = d * (*reinterpret_cast<const double*>(mem_0094FF78));
+        double sample = val_min + u * range;
+
+        double* begin = lift_field<double*>(vec, 0x4);
+        double* end = lift_field<double*>(vec, 0x8);
+        if (begin == nullptr || i >= static_cast<uint32_t>(end - begin)) {
+            reinterpret_cast<void (*)()>(*reinterpret_cast<uintptr_t*>(mem_00925134))();
+            begin = lift_field<double*>(vec, 0x4);
+        }
+        begin[i] = sample;
+    }
+}
+} // namespace lift_00514E00
