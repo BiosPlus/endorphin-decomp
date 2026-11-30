@@ -5642,3 +5642,59 @@ bool fn_006DC5F0(void* self, const char* name) {
     return true;
 }
 } // namespace lift_006DC5F0
+
+// [0x006DC2C0] sub_006DC2C0 (176 bytes)
+namespace lift_006DC2C0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// Known callee 0x006BAC20: sub_006BAC20_dtor (Destructor that sets vtable to 0x009931C4, destroys subobject at +0x9C, and destroys base subobject at +0x04.)
+extern void ext_006BAC20(void* self);
+// Known callee 0x006C9250: Unknown::ReleaseChildAndTeardown (Prunes flag-0x08 children from the child at +0x4c, deletes that child via vtable slot 0, then tears down the subobject at +0x50 and the base via sub_006B9D70.)
+extern void ext_006C9250(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void ext_006D2160(void* self);
+// Known callee 0x006DD2B0: Unknown::ClearAndDeleteItems (Removes and deletes all items in the DynamicArray at +0xD0 until it is empty.)
+extern void ext_006DD2B0(void* self);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+// SEH frame handler pushed (not called) in the prologue; referenced for metadata only.
+extern void ext_008B9434(void);
+extern int mem_00993BE8;
+
+// @name Unknown::releaseChildrenAndDestroy_006DC2C0
+// @class Unknown
+// @summary Sets the vtable, releases every child pointer in the array at +0xC8 (teardown + delete), frees that array buffer, clears the item list at +0xD0, then runs the base destructor.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xB8 uint32_t childCount
+// @field Unknown +0xC8 void** childArray
+// @field Unknown +0xD0 DynamicArray itemArray
+// @field Unknown +0xE8 int32_t state
+void fn_006DC2C0(void* self) {
+    // Vtable pointer for this class (address of mem_00993BE8 in the original image).
+    lift_field<uint32_t>(self, 0x00) = 0x00993BE8u;
+    (void)&mem_00993BE8;
+    (void)&ext_008B9434;
+
+    // Walk children from index count-1 down to 0 (do-while in the original).
+    uint32_t count = lift_field<uint32_t>(self, 0xB8);
+    if (count != 0) {
+        int idx = static_cast<int>(count);
+        do {
+            --idx;
+            void** children = lift_field<void**>(self, 0xC8);
+            void* child = children[idx];
+            if (child != nullptr) {
+                ext_006C9250(child);
+                ext_006A5C5C(child);
+            }
+        } while (idx != 0);
+    }
+
+    ext_006D2250(static_cast<uint8_t*>(self) + 0xB8);
+    lift_field<int32_t>(self, 0xE8) = -1;
+    ext_006DD2B0(self);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0xD0);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0xB8);
+    ext_006BAC20(self);
+}
+} // namespace lift_006DC2C0
