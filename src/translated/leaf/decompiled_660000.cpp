@@ -10135,3 +10135,58 @@ void* fn_00660A50() {
     return reinterpret_cast<void*>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last)));
 }
 } // namespace lift_00660A50
+
+// [0x00663580]
+namespace lift_00663580 {
+// @name splitPathComponents
+// @summary Resolves a file path to its full path and splits it into drive, directory, filename, and extension (without leading dot) std::string components.
+// @field std::string +0x14 uint32_t size
+
+    extern uint32_t mem_009252F0; // MSVCR80!_fullpath
+    extern uint32_t mem_009252EC; // MSVCR80!_splitpath
+    extern uint32_t mem_00924FA0; // MSVCP80!std::cout
+    extern uint32_t mem_00924E90; // MSVCP80!std::endl
+    extern uint32_t mem_00924E94; // MSVCP80!operator<<(ostream&, const string&)
+    extern uint32_t mem_00924E98; // MSVCP80!ostream::operator<<(ostream& (*)(ostream&))
+    extern uint32_t mem_00924FD4; // MSVCP80!string::operator=(const char*)
+    extern uint32_t mem_0092500C; // MSVCP80!string::operator[](size_t)
+    extern uint32_t mem_00925100; // MSVCP80!string::erase(size_t, size_t)
+    void* __cdecl ext_00435D00(void* os, const char* str);
+
+void __cdecl sub_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str) {
+    char full_path[0x104];
+    using fullpath_fn = char* (__cdecl*)(char*, const char*, size_t);
+    if (!reinterpret_cast<fullpath_fn>(mem_009252F0)(full_path, path, 0x104)) {
+        void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), reinterpret_cast<const char*>(0x009877F8));
+        using ostream_str_fn = void* (__cdecl*)(void*, void*);
+        os = reinterpret_cast<ostream_str_fn>(mem_00924E94)(os, fname_str);
+        using ostream_endl_fn = void* (__thiscall*)(void*, void*);
+        reinterpret_cast<ostream_endl_fn>(mem_00924E98)(os, reinterpret_cast<void*>(mem_00924E90));
+        return;
+    }
+
+    char drive[4];
+    char dir[256];
+    char fname[256];
+    char ext[256];
+
+    using splitpath_fn = void (__cdecl*)(const char*, char*, char*, char*, char*);
+    reinterpret_cast<splitpath_fn>(mem_009252EC)(full_path, drive, dir, fname, ext);
+
+    using str_assign_fn = void* (__thiscall*)(void*, const char*);
+    auto str_assign = reinterpret_cast<str_assign_fn>(mem_00924FD4);
+    str_assign(drive_str, drive);
+    str_assign(dir_str, dir);
+    str_assign(fname_str, fname);
+    str_assign(ext_str, ext);
+
+    if (lift_field<uint32_t>(ext_str, 0x14) != 0) {
+        using str_index_fn = char* (__thiscall*)(void*, uint32_t);
+        char* first_char = reinterpret_cast<str_index_fn>(mem_0092500C)(ext_str, 0);
+        if (*first_char == '.') {
+            using str_erase_fn = void* (__thiscall*)(void*, uint32_t, uint32_t);
+            reinterpret_cast<str_erase_fn>(mem_00925100)(ext_str, 0, 1);
+        }
+    }
+}
+} // namespace lift_00663580

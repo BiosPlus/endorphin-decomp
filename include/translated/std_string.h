@@ -16,6 +16,6 @@ struct std_string_Fields {
     // +0x14  size_t                   field_0x14  (evidence: 0x00696C30) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00563520, 0x00662C30, 0x00665130, 0x0068EBE0, 0x006934A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 res  (evidence: 0x00664ED0) // CONFLICT: multiple definitions at +0x14
-    // +0x14  uint32_t                 size  (evidence: 0x00665090) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 size  (evidence: 0x00663580, 0x00665090) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout
