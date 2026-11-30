@@ -4647,3 +4647,71 @@ extern void __thiscall fn_004AEB60(void* self) {
     destroy_tree(static_cast<uint8_t*>(self) + 0x04);
 }
 } // namespace lift_004AEB60
+
+// [0x004A6C70] sub_004A6C70 (169 bytes)
+namespace lift_004A6C70 {
+// Known callees (thiscall: self in ecx, remaining args on stack)
+extern void ext_004A6A90(void* self);                                                     // Vector::destroyAndEraseRange
+extern void ext_00596660(void* self, void** out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last); // eraseInt32Range
+extern void ext_004E81C0(void* self);                                                     // sub_004E81C0 (jump thunk to sub_004E7EC0)
+extern int mem_00925134;                                                                  // MSVCR80!_invalid_parameter_noinfo import slot
+
+// Mirrors the original `if (bad) call [_invalid_parameter_noinfo]`; the CRT routine
+// terminates the process, so abort() is the portable equivalent.
+static inline void invalidParameterIf(bool bad) {
+    if (bad) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+}
+
+static inline uint8_t* at(void* base, ptrdiff_t offset) {
+    return static_cast<uint8_t*>(base) + offset;
+}
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::pruneTwoIndexRanges_004A6C70
+// @class Unknown
+// @summary Destroys/erases the [+0x238,+0x23c) and [+0x248,+0x24c) ranges of the two vectors at +0x234 and +0x244, thunks +0x04 and +0x100, and clears +0x258.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x224 Vector vector224
+// @field Unknown +0x234 uint8_t field_0x234
+// @field Unknown +0x238 uint32_t rangeBegin0
+// @field Unknown +0x23c uint32_t rangeEnd0
+// @field Unknown +0x244 uint8_t field_0x244
+// @field Unknown +0x248 uint32_t rangeBegin1
+// @field Unknown +0x24c uint32_t rangeEnd1
+// @field Unknown +0x258 uint32_t field_0x258
+void fn_004A6C70(void* self) {
+    ext_004A6A90(at(self, 0x224));
+
+    // First range: validate [begin, end) then erase it from the vector at +0x234.
+    {
+        const uint32_t begin = lift_field<uint32_t>(self, 0x238);
+        const uint32_t end = lift_field<uint32_t>(self, 0x23c);
+        invalidParameterIf(begin > end);
+        void* out[2];
+        ext_00596660(at(self, 0x234), out, addr32(at(self, 0x234)), begin,
+                     addr32(at(self, 0x234)), end);
+    }
+
+    // Second range: same validation and erase on the vector at +0x244.
+    {
+        const uint32_t begin = lift_field<uint32_t>(self, 0x248);
+        const uint32_t end = lift_field<uint32_t>(self, 0x24c);
+        invalidParameterIf(begin > end);
+        void* out[2];
+        ext_00596660(at(self, 0x244), out, addr32(at(self, 0x244)), begin,
+                     addr32(at(self, 0x244)), end);
+    }
+
+    ext_004E81C0(at(self, 0x04));
+    ext_004E81C0(at(self, 0x100));
+
+    lift_field<uint32_t>(self, 0x258) = 0;
+}
+} // namespace lift_004A6C70
