@@ -4804,3 +4804,58 @@ void fn_005866C0(void* self, void* arg1, void* arg2) {
     slot0C(arg2, reinterpret_cast<void*>(dispatched));
 }
 } // namespace lift_005866C0
+
+// [0x00587180] sub_00587180 (140 bytes)
+namespace lift_00587180 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x005866C0: Unknown::dispatchRangeThenFinalize_005866C0 (Unless ext_00584AE0 gates it off, calls self's vtable+0x88 with arg1; if that returns non-null, walks the pointer range at self+0x80..+0x84 recursively with (elem, arg1, ext_00493E70 result), then calls vtable+0x0C of arg2 with the result.)
+extern void ext_005866C0(void* self, void* arg1, void* arg2);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+// @name Unknown::dispatchGuarded_00587180
+// @class Unknown
+// @summary Guards a dispatch under a lock taken from a vtable-returned object of a global context, then calls ext_005866C0 with the owner's inner pointer.
+// @field Unknown +0x10 void* field_0x10
+
+namespace {
+// Thiscall-style virtual slot: receiver passed as the single argument.
+using ThisFn = void* (*)(void* self);
+} // namespace
+
+// SEH frame setup/teardown (fs:[0] push/restore, handler 0x008A56C8) and the saved-local
+// stores are compiler boilerplate; they are omitted.
+void fn_00587180(void* self, void* arg) {
+    void* owner = lift_field<void*>(self, 0x10);
+    if (owner == nullptr) {
+        return;
+    }
+    if (lift_field<void*>(owner, 0x10) == nullptr) {
+        return;
+    }
+
+    // sub_00594000 returns a 32-bit global that the asm then uses as a base pointer.
+    uintptr_t ctxAddr = static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000()));
+    void* ctx = reinterpret_cast<void*>(ctxAddr);
+
+    // esi = &ctx->field_0x258; ecx = *esi (the receiver for the virtual call).
+    void** lockSlot = &lift_field<void*>(ctx, 0x258);
+    void* obj = *lockSlot;
+
+    // Virtual call at vtable+0x1D8 on obj, returning the CRITICAL_SECTION owner (edi).
+    void** objVtbl = *reinterpret_cast<void***>(obj);
+    auto getLock = reinterpret_cast<ThisFn>(lift_field<void*>(objVtbl, 0x1D8));
+    void* lock = getLock(obj);
+
+    ext_0065C640(lock);
+
+    // Dispatch with: self = stack arg, arg1 = &ctx->field_0x258, arg2 = owner->field_0x10.
+    void* ownerInner = lift_field<void*>(owner, 0x10);
+    ext_005866C0(arg, lockSlot, ownerInner);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00587180
