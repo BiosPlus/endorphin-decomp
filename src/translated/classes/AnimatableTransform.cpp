@@ -976,7 +976,6 @@ extern void* ext_00662610(void* a1, void* a2);
 // @name AnimatableTransform::vfunc_8
 // @class AnimatableTransform
 // @summary Runs the RTTI typeid thunk on (self, arg1, 0), passes its result and arg1 to TypeInfo::nameThenStripSuffix, and returns arg1.
-// @field AnimatableTransform +0x00 void* vtable (not accessed; ECX is only forwarded to the typeid thunk)
 void* AnimatableTransform_vfunc_8(void* self, void* arg1) {
     void* typeInfo = ext_006A724A(self, arg1, nullptr);
     ext_00662610(typeInfo, arg1);
