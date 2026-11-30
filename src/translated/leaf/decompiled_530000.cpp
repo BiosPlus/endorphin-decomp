@@ -3609,3 +3609,126 @@ void fn_00530520(void* self, int mode, const void* rect) {
     iatSlot<GlPopAttribFn>(&mem_0092552C)();
 }
 } // namespace lift_00530520
+
+// [0x00537430] sub_00537430 (349 bytes)
+namespace lift_00537430 {
+// Callee: sub_00532CC0 (direct call, this passed in ecx).
+extern void ext_00532CC0(void* self);
+
+// Win32 IAT slots (called through the slot value; see iat<> below).
+extern int mem_00924208;  // KERNEL32!GetModuleHandleA
+extern int mem_0092565C;  // USER32!LoadIconA
+extern int mem_0092571C;  // USER32!LoadCursorA
+extern int mem_0092558C;  // USER32!RegisterClassA
+extern int mem_009255E0;  // USER32!MessageBoxA
+extern int mem_009256A0;  // USER32!ShowCursor
+extern int mem_00925590;  // USER32!AdjustWindowRectEx
+extern int mem_00925594;  // USER32!CreateWindowExA
+extern int mem_00925598;  // USER32!ShowWindow
+
+namespace {
+
+template <typename Fn>
+inline Fn iat(int slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+inline void* addrPtr(uintptr_t a) { return reinterpret_cast<void*>(a); }
+inline const char* addrStr(uintptr_t a) { return reinterpret_cast<const char*>(a); }
+inline const char* intResource(uintptr_t id) { return reinterpret_cast<const char*>(id); }
+
+struct WndClassA {
+    uint32_t    style;
+    void*       lpfnWndProc;
+    int         cbClsExtra;
+    int         cbWndExtra;
+    void*       hInstance;
+    void*       hIcon;
+    void*       hCursor;
+    void*       hbrBackground;
+    const char* lpszMenuName;
+    const char* lpszClassName;
+};
+
+using GetModuleHandleAFn    = void* (*)(const char*);
+using LoadIconAFn           = void* (*)(void*, const char*);
+using LoadCursorAFn         = void* (*)(void*, const char*);
+using RegisterClassAFn      = uint16_t (*)(const WndClassA*);
+using MessageBoxAFn         = int (*)(void*, const char*, const char*, uint32_t);
+using ShowCursorFn          = int (*)(int);
+using AdjustWindowRectExFn  = int (*)(RECT*, uint32_t, int, uint32_t);
+using CreateWindowExAFn     = void* (*)(uint32_t, const char*, const char*, uint32_t,
+                                        int, int, int, int, void*, void*, void*, void*);
+using ShowWindowFn          = int (*)(void*, int);
+
+} // namespace
+
+// @name Unknown::createMainWindow
+// @class Unknown
+// @summary Registers the window class (once per call), creates and shows the main window sized so its client area is clientWidth x clientHeight (style chosen by this+0x374), stores the hInstance and HWND in self, and returns 1; on failure shows a MessageBox and returns 0.
+// @field Unknown +0x1C void* hWnd
+// @field Unknown +0x20 void* hInstance
+// @field Unknown +0x2C void* field_0x2c
+// @field Unknown +0x374 uint8_t field_0x374
+// @field Unknown +0x492 uint8_t field_0x492
+int fn_00537430(void* self, const char* windowTitle, int clientWidth, int clientHeight, int /*unused, ret 0x10 pops 4 args*/) {
+    void* hInst = iat<GetModuleHandleAFn>(mem_00924208)(nullptr);
+    lift_field<void*>(self, 0x20) = hInst;
+
+    WndClassA wc{};
+    wc.style         = 0x23;
+    wc.lpfnWndProc   = addrPtr(0x00537290);
+    wc.cbClsExtra    = 0;
+    wc.cbWndExtra    = 0;
+    wc.hInstance     = hInst;
+    wc.hIcon         = iat<LoadIconAFn>(mem_0092565C)(nullptr, intResource(0x7F05));
+    wc.hCursor       = iat<LoadCursorAFn>(mem_0092571C)(nullptr, intResource(0x7F00));
+    wc.hbrBackground = nullptr;
+    wc.lpszMenuName  = nullptr;
+    wc.lpszClassName = addrStr(0x009546F4);
+
+    if (iat<RegisterClassAFn>(mem_0092558C)(&wc) == 0) {
+        iat<MessageBoxAFn>(mem_009255E0)(nullptr, addrStr(0x00954D98), addrStr(0x009547CC), 0x30);
+        return 0;
+    }
+
+    // Client rect {0,0,clientWidth,clientHeight} expanded to the outer window rect.
+    RECT rc{};
+    rc.left   = 0;
+    rc.top    = 0;
+    rc.right  = clientWidth;
+    rc.bottom = clientHeight;
+
+    uint32_t style;
+    uint32_t exStyle;
+    if (lift_field<uint8_t>(self, 0x374) != 0) {
+        iat<ShowCursorFn>(mem_009256A0)(1);
+        exStyle = 0x00040000;  // WS_EX_APPWINDOW
+        style   = 0x80000000;  // WS_POPUP
+    } else {
+        exStyle = 0x00040100;  // WS_EX_APPWINDOW | WS_EX_WINDOWEDGE
+        style   = 0x00CF0000;  // WS_OVERLAPPEDWINDOW
+    }
+
+    iat<AdjustWindowRectExFn>(mem_00925590)(&rc, style, 0, exStyle);
+    int width  = static_cast<int>(rc.right - rc.left);
+    int height = static_cast<int>(rc.bottom - rc.top);
+
+    void* hWnd = iat<CreateWindowExAFn>(mem_00925594)(
+        exStyle, addrStr(0x009546F4), windowTitle, style | 0x06000000,
+        0, 0, width, height, nullptr, nullptr,
+        lift_field<void*>(self, 0x20), nullptr);
+    lift_field<void*>(self, 0x1C) = hWnd;
+
+    if (hWnd == nullptr) {
+        ext_00532CC0(self);
+        iat<MessageBoxAFn>(mem_009255E0)(nullptr, addrStr(0x00954D80), addrStr(0x009547CC), 0x30);
+        return 0;
+    }
+
+    iat<ShowWindowFn>(mem_00925598)(hWnd, 5);  // SW_SHOW
+    lift_field<void*>(self, 0x2C) = hWnd;
+    lift_field<uint8_t>(self, 0x492) = 1;
+    return 1;
+}
+} // namespace lift_00537430
