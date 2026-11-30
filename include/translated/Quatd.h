@@ -8,9 +8,9 @@
 // Recovered field layout for Quatd:
 namespace lifted_layout {
 struct Quatd_Fields {
-    // +0x0   double                   x  (evidence: 0x006E0810)
-    // +0x8   double                   y  (evidence: 0x006E0810)
-    // +0x10  double                   z  (evidence: 0x006E0810)
-    // +0x18  double                   w  (evidence: 0x006E0810)
+    // +0x0   double                   x  (evidence: 0x006E00F0, 0x006E0810)
+    // +0x8   double                   y  (evidence: 0x006E00F0, 0x006E0810)
+    // +0x10  double                   z  (evidence: 0x006E00F0, 0x006E0810)
+    // +0x18  double                   w  (evidence: 0x006E00F0, 0x006E0810)
 };
 } // namespace lifted_layout
