@@ -3870,3 +3870,27 @@ extern void fn_00726CB0(void* self, uint64_t* out) {
     *out = scaled;
 }
 } // namespace lift_00726CB0
+
+// [0x00726C60]
+namespace lift_00726C60 {
+// @name Unknown::readKeyedInt64_00726C60
+// @class Unknown
+// @summary If the key is found, reads a 64-bit value via fn_00726CB0 and runs cleanup ext_00726840; always writes the result (0 when not found) through out.
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void __thiscall ext_00726CB0(void* self, uint64_t* out);
+extern void __thiscall ext_00726840(void* self);
+
+extern void __thiscall fn_00726C60(void* self, uint64_t* out, uint32_t key) {
+    uint64_t value = 0;
+
+    if (ext_00726770(self, key)) {
+        uint64_t tmp = 0;
+        ext_00726CB0(self, &tmp);
+        value = tmp;
+        ext_00726840(self);
+    }
+
+    *out = value;
+}
+} // namespace lift_00726C60
