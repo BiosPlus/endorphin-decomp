@@ -2751,3 +2751,73 @@ void sub_007D4970(void* tree, void* node, void* key) {
     lift_field<int32_t>(root, 0x0c) = 1;
 }
 } // namespace lift_007D4970
+
+// [0x007DFA40]
+namespace lift_007DFA40 {
+// @name initMemoryBuffers
+// @summary Allocates and initializes an 0x50-byte state structure and its sub-buffers using allocator callbacks at ctx+0xb0.
+// @field Context +0x00 uint32_t field_0x00
+// @field Context +0xb0 uintptr_t* field_0xb0
+// @field State +0x04 void* field_0x04
+// @field State +0x08 void* field_0x08
+// @field State +0x0c uint32_t field_0x0c
+// @field State +0x10 void* field_0x10
+// @field State +0x14 void* field_0x14
+// @field State +0x18 uint32_t field_0x18
+// @field State +0x20 void* field_0x20
+// @field State +0x24 uint32_t field_0x24
+// @field State +0x2c void* field_0x2c
+// @field State +0x30 uint32_t field_0x30
+// @field State +0x38 uint8_t* field_0x38
+// @field State +0x40 uint32_t field_0x40
+void* __cdecl sub_007DFA40(void* ctx) {
+    using AllocFn = void* (__cdecl*)(uint32_t);
+    using AllocAlignedFn = void* (__cdecl*)(uint32_t, uint32_t);
+
+    auto get_alloc = [ctx]() -> AllocFn {
+        auto** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(ctx) + 0xb0);
+        return reinterpret_cast<AllocFn>(table[0]);
+    };
+    auto get_alloc_aligned = [ctx]() -> AllocAlignedFn {
+        auto** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(ctx) + 0xb0);
+        return reinterpret_cast<AllocAlignedFn>(table[2]);
+    };
+
+    auto* state = reinterpret_cast<uint8_t*>(get_alloc()(0x50));
+    *reinterpret_cast<void**>(state + 0x8) = ctx;
+    uint32_t count = *reinterpret_cast<uint32_t*>(ctx);
+    *reinterpret_cast<uint32_t*>(state + 0xc) = count;
+
+    *reinterpret_cast<void**>(state + 0x10) = get_alloc_aligned()(0xfa00, 0x10);
+    *reinterpret_cast<void**>(state + 0x14) = get_alloc()(0xfa0);
+
+    uint32_t dim = *reinterpret_cast<uint32_t*>(state + 0xc);
+    uint32_t buf_size = (dim * dim) * 4;
+    *reinterpret_cast<uint32_t*>(state + 0x18) = 0x3e8;
+    *reinterpret_cast<void**>(state + 0x4) = get_alloc()(buf_size);
+
+    *reinterpret_cast<void**>(state + 0x20) = get_alloc()(0x17700);
+    *reinterpret_cast<uint32_t*>(state + 0x24) = 0x3e8;
+
+    *reinterpret_cast<void**>(state + 0x2c) = get_alloc()(0x4e20);
+    *reinterpret_cast<uint32_t*>(state + 0x30) = 0x3e8;
+
+    auto* entries = reinterpret_cast<uint8_t*>(get_alloc()(0x60c));
+    *reinterpret_cast<uint8_t**>(state + 0x38) = entries;
+    *reinterpret_cast<uint32_t*>(state + 0x40) = 0x81;
+
+    void* first_buf = get_alloc()(0xa000);
+    entries = *reinterpret_cast<uint8_t**>(state + 0x38);
+    *reinterpret_cast<void**>(entries) = first_buf;
+    *reinterpret_cast<uint32_t*>(entries + 0x8) = 0x400;
+
+    for (uint32_t offset = 0xc; offset <= 0x600; offset += 0xc) {
+        void* chunk = get_alloc()(0x1400);
+        entries = *reinterpret_cast<uint8_t**>(state + 0x38);
+        *reinterpret_cast<void**>(entries + offset) = chunk;
+        *reinterpret_cast<uint32_t*>(entries + offset + 0x8) = 0x80;
+    }
+
+    return state;
+}
+} // namespace lift_007DFA40

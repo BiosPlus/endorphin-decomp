@@ -8,7 +8,7 @@
 // Recovered field layout for Context:
 namespace lifted_layout {
 struct Context_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50, 0x007DFA40)
     // +0xC   uint32_t                 flags  (evidence: 0x007994D0)
     // +0x18  uint8_t[0x138]           state_block  (evidence: 0x007994D0)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007994D0)
@@ -24,6 +24,7 @@ struct Context_Fields {
     // +0x50  int32_t                  field_0x50  (evidence: 0x007994D0)
     // +0x5C  uint8_t[256]             lookup_table  (evidence: 0x00858A80)
     // +0x70  uint16_t                 field_0x70  (evidence: 0x007994D0)
+    // +0xB0  uintptr_t*               field_0xb0  (evidence: 0x007DFA40)
     // +0xE4  uint16_t                 field_0xe4  (evidence: 0x007994D0)
     // +0xE6  uint16_t                 field_0xe6  (evidence: 0x007994D0)
     // +0xE8  uint16_t                 field_0xe8  (evidence: 0x007994D0)
