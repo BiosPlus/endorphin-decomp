@@ -3406,3 +3406,49 @@ uint32_t fn_0085E510(const char* str) {
     return 1;
 }
 } // namespace lift_0085E510
+
+// [0x0085FC10]
+namespace lift_0085FC10 {
+// @name sendIpxPacket
+// @summary Builds an encrypted 0xAD-byte packet and sends it over an IPX socket, then sleeps 1ms.
+
+
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void __cdecl ext_0085E210(const uint8_t* arg0);
+extern void __cdecl ext_0085D820(uint8_t* buf, int32_t count);
+
+extern uint8_t mem_00BC6598[];
+extern uint32_t mem_00AB9898;
+extern uintptr_t mem_00BC70F8;
+extern uintptr_t mem_00BC6720;
+extern uintptr_t mem_00BC70D8;
+extern uintptr_t mem_00924248;
+
+void __cdecl fn_0085FC10(const uint8_t* arg0) {
+    uint8_t sockaddr_buf[16];
+    uint8_t buf[0x400];
+
+    ext_0085D510(buf, 0, 0x400);
+    ext_0085D530(buf, mem_00BC6598, 0xad);
+
+    mem_00AB9898++;
+    ext_0085D510(sockaddr_buf, 0, 0x0e);
+
+    *reinterpret_cast<uint16_t*>(sockaddr_buf) = 6;
+    ext_0085D530(sockaddr_buf + 2, arg0 + 1, 0x0a);
+
+    using htons_fn = uint16_t(__stdcall*)(uint16_t);
+    *reinterpret_cast<uint16_t*>(sockaddr_buf + 0x0c) =
+        reinterpret_cast<htons_fn>(mem_00BC70F8)(0x7483);
+
+    ext_0085E210(arg0);
+    ext_0085D820(buf, 0xad);
+
+    using sendto_fn = int32_t(__stdcall*)(uintptr_t, const uint8_t*, int32_t, int32_t, const uint8_t*, int32_t);
+    reinterpret_cast<sendto_fn>(mem_00BC70D8)(mem_00BC6720, buf, 0xad, 0, sockaddr_buf, 0x0e);
+
+    using sleep_fn = void(__stdcall*)(uint32_t);
+    reinterpret_cast<sleep_fn>(mem_00924248)(1);
+}
+} // namespace lift_0085FC10
