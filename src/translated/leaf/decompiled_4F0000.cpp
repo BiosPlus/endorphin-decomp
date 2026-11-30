@@ -4038,3 +4038,93 @@ void fn_004F0BA0(void* self, uint32_t target_count) {
     } while (remaining != 0);
 }
 } // namespace lift_004F0BA0
+
+// [0x004F2390]
+namespace lift_004F2390 {
+extern void* ext_004EF510(void* self, unsigned int index);
+extern void* __thiscall ext_004940D0(void* self);
+extern bool __thiscall ext_00494020(void* self, void* other);
+extern void __thiscall ext_004F1850(void* self, void* arg0);
+extern int32_t __thiscall ext_004F2040(void* self, void* vec, int32_t start_index);
+extern std::string* __thiscall ext_00673960(void* self, std::string* out);
+extern void* __thiscall ext_004F1C50(void* self, const std::string* key);
+
+extern void* mem_00925134;
+extern void* mem_00924FF4;
+
+// @name Unknown::processMatchingRun_004F2390
+// @class Unknown
+// @summary Validates matching virtual-call results across items, inserts arg0, and inserts matching run elements from +0x24 via +0x60 map.
+// @field Unknown +0x24 void** field_0x24
+// @field Unknown +0x28 void** field_0x28
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x60 uint8_t field_0x60
+
+void __thiscall fn_004F2390(void* self, void* arg0, int32_t* arg1) {
+    (void)mem_00925134;
+    (void)mem_00924FF4;
+
+    void* edi = ext_004EF510(arg0, 0);
+    if (!edi) {
+        return;
+    }
+
+    uint8_t v28[12];
+    uint8_t v40[12];
+    ext_004940D0(v28);
+    ext_004940D0(v40);
+
+    uint32_t v10 = 0;
+    uint32_t v14 = 0;
+    using VFn0 = void(__thiscall*)(void*, void*, void*, uint32_t*, uint32_t*);
+    auto vfn0 = (*reinterpret_cast<VFn0**>(edi))[0];
+    vfn0(edi, v28, v40, &v10, &v14);
+
+    int32_t limit = lift_field<int32_t>(self, 0x30);
+    for (int32_t i = 1; i < limit; ++i) {
+        edi = ext_004EF510(arg0, static_cast<unsigned int>(i));
+        if (!edi) {
+            return;
+        }
+
+        uint8_t v1c[12];
+        uint8_t v34[12];
+        ext_004940D0(v1c);
+        ext_004940D0(v34);
+
+        uint32_t v78 = 0;
+        uint32_t v18 = 0;
+        auto vfn = (*reinterpret_cast<VFn0**>(edi))[0];
+        vfn(edi, v1c, v34, &v78, &v18);
+
+        if (!ext_00494020(v28, v1c)) {
+            return;
+        }
+        if (!ext_00494020(v40, v34)) {
+            return;
+        }
+        if (v10 != v78 || v14 != v18) {
+            return;
+        }
+    }
+
+    ext_004F1850(self, arg0);
+
+    int32_t count = ext_004F2040(self, arg0, *arg1);
+    void** p_begin = lift_field<void**>(self, 0x24);
+    void* first_item = p_begin[0];
+
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t idx = *arg1 + i + 1;
+        void** sub_vec = lift_field<void**>(first_item, 0x0c);
+        void* elem = sub_vec[idx];
+
+        std::string str;
+        ext_00673960(elem, &str);
+        void* mapped = ext_004F1C50(static_cast<uint8_t*>(self) + 0x60, &str);
+        ext_004F1850(self, mapped);
+    }
+
+    *arg1 += count;
+}
+} // namespace lift_004F2390
