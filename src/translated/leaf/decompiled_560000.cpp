@@ -3988,3 +3988,47 @@ bool __thiscall fn_00566E10(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00566E10
+
+// [0x00566EB0]
+namespace lift_00566EB0 {
+// Known callee 0x00696980: readUntilTokenSkippingComments
+bool __cdecl ext_00696980(void* stream, void* term);
+
+// MSVCP80 IAT slots
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);      // basic_string::basic_string(const char*)
+extern void (__thiscall* mem_00924FF4)(void* self);                     // basic_string::~basic_string()
+extern void* (__cdecl* mem_009250EC)(void* stream, void* value);        // operator>>(basic_istream&, basic_string&)
+extern uint32_t (__thiscall* mem_00924EAC)(void* self);                 // basic_string::size() const
+extern void* (__thiscall* mem_00924FD4)(void* self, const char* s);     // basic_string::operator=(const char*)
+
+// .rdata string literals
+extern const char mem_00958BF4[];  // token terminator literal
+extern const char mem_00958BE8[];  // default value assigned when the read string is empty
+
+// @name Unknown::readStringTokenWithDefault
+// @class Unknown
+// @summary Reads tokens until one equals the literal at 0x00958BF4; on success reads the next word into the string at this->field_0x00+0x58, defaulting it to 0x00958BE8 if empty.
+// @field Unknown +0x00 void* field_0x00
+bool __thiscall fn_00566EB0(void* self, void* stream) {
+    // std::string term(mem_00958BF4);  (MSVC basic_string is 0x1C bytes)
+    unsigned char term[0x1C];
+    mem_00924FE4(term, mem_00958BF4);
+
+    bool ok = ext_00696980(stream, term);
+
+    mem_00924FF4(term);
+    if (!ok) {
+        return false;
+    }
+
+    // Target string lives inside the object pointed to by self->field_0x00, at +0x58.
+    void* dst = reinterpret_cast<unsigned char*>(*reinterpret_cast<void**>(self)) + 0x58;
+
+    mem_009250EC(stream, dst);
+
+    if (mem_00924EAC(dst) == 0) {
+        mem_00924FD4(dst, mem_00958BE8);
+    }
+    return true;
+}
+} // namespace lift_00566EB0
