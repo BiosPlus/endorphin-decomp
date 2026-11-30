@@ -3267,3 +3267,83 @@ void fn_00543640(void* self, int32_t arg) {
     ext_00541730(lift_field<void*>(self, 0x84), a, &arg);
 }
 } // namespace lift_00543640
+
+// [0x00542FE0] sub_00542FE0 (198 bytes)
+namespace lift_00542FE0 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x00540D20: matchesKnownName (Returns true if the given string equals any of the 7 C-string pointers in a global table.)
+extern bool ext_00540D20(const void* str);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called on the guard failures below).
+extern int mem_00925134;
+
+// Lifted code carries 32-bit guest addresses; these bridge them to host pointers.
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline void* ptr32(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::collectUnknownNamesIntoRange_00542FE0
+// @class Unknown
+// @summary Walks the list at this+0x10c, takes each node's string via vtable slot 7, and push_backs strings not matching a known name into the range object.
+// @field Unknown +0x110 uint32_t field_0x110
+void fn_00542FE0(void* self, void* range) {
+    // Original: range begin (+0x04) > end (+0x08) -> _invalid_parameter_noinfo (CRT terminates).
+    const uint32_t range_begin = lift_field<uint32_t>(range, 0x04);
+    const uint32_t range_end = lift_field<uint32_t>(range, 0x08);
+    if (range_begin > range_end) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    // Callee writes {a2, a3} into the sret pair; the pair is not read afterwards.
+    uint32_t sret_pair[2] = {0, 0};
+    ext_00406510(range, addr32(sret_pair), addr32(range), range_begin, addr32(range), range_end);
+
+    // Iterator {it[0], it[1]} = {cursor, node}. cursor starts at this+0x10c; node is the
+    // first dword of the object that this+0x110 points to.
+    const uint32_t head = addr32(self) + 0x10c;
+    uint32_t it[2];
+    it[0] = head;
+    it[1] = lift_field<uint32_t>(ptr32(lift_field<uint32_t>(self, 0x110)), 0);
+
+    for (;;) {
+        // sentinel = [head+4] = this+0x110 (same dword as field_0x110).
+        const uint32_t sentinel = lift_field<uint32_t>(self, 0x110);
+        // Original: cursor must equal head, otherwise _invalid_parameter_noinfo.
+        if (it[0] != head) {
+            (void)&mem_00925134;
+            std::abort();
+        }
+        if (it[1] == sentinel) {
+            break;
+        }
+        // Original: node must not equal [cursor+4]; otherwise _invalid_parameter_noinfo.
+        if (it[1] == lift_field<uint32_t>(ptr32(it[0]), 4)) {
+            (void)&mem_00925134;
+            std::abort();
+        }
+
+        // obj = [node+0x28]; vtable slot 7 (offset 0x1c), thiscall with no args -> string pointer.
+        const uint32_t obj = lift_field<uint32_t>(ptr32(it[1]), 0x28);
+        const uint32_t vtbl = lift_field<uint32_t>(ptr32(obj), 0);
+        const uint32_t slot = lift_field<uint32_t>(ptr32(vtbl), 0x1c);
+        using GetStringFn = uint32_t(__thiscall*)(void* obj_self);
+        const uint32_t str = reinterpret_cast<GetStringFn>(static_cast<uintptr_t>(slot))(ptr32(obj));
+
+        // Push the string onto the range unless it matches a known name.
+        if (!ext_00540D20(ptr32(str))) {
+            ext_0040ECB0(range, ptr32(str));
+        }
+
+        // Advance the iterator in place (self = &it).
+        ext_00673C20(&it[0]);
+    }
+}
+} // namespace lift_00542FE0
