@@ -137,5 +137,7 @@ struct unknown_Fields {
     // +0x280 double                   field_0x280  (evidence: 0x007155B0)
     // +0x2C4 void*                    field_0x2c4  (evidence: 0x005CFE10)
     // +0x458 std::string              field_0x458  (evidence: 0x00410390)
+    // +0x748 uint8_t[32]              field_0x748  (evidence: 0x0044DBF0)
+    // +0x768 void*                    field_0x768  (evidence: 0x0044DBF0)
 };
 } // namespace lifted_layout
