@@ -3056,3 +3056,43 @@ void* fn_004F0E70(void* self, const void* src) {
     return self;
 }
 } // namespace lift_004F0E70
+
+// [0x004FA2F0] sub_004FA2F0 (57 bytes)
+namespace lift_004FA2F0 {
+// Known callee 0x004F9EA0: initStaticObjectOnce_004F9EA0 (one-time initializer; returns the static object address).
+extern void* ext_004F9EA0();
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (__thiscall, ECX = exception object, two stack args; callee pops 8).
+extern void ext_0041FF30(void* self, void* arg1, void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException).
+extern void ext_006A6DD2(void* exc, void* throw_info);
+// ThrowInfo descriptor pushed as the second argument of the throw.
+extern uint8_t mem_009D3748[];
+
+// @name VirtualCheckOrThrow_004FA2F0
+// @class ThisObject
+// @summary Calls vtable[0](self, arg); returns its nonzero result, otherwise builds an exception object via ext_0041FF30(exc, ext_004F9EA0(), arg) and throws it through ext_006A6DD2.
+// @field ThisObject +0x00 void* vptr
+uint32_t fn_004FA2F0(void* self, void* arg) {
+    // mov eax, [ecx]; mov edx, [eax]  ; vtable = self->vptr; target = vtable[0]
+    void* vtable = *reinterpret_cast<void**>(self);
+    using VirtFn = uint32_t (*)(void* self, void* arg);
+    VirtFn target = reinterpret_cast<VirtFn>(*reinterpret_cast<void**>(vtable));
+
+    // push esi; call edx -> result in eax
+    uint32_t result = target(self, arg);
+    if (result != 0) {
+        return result;
+    }
+
+    // push esi; call ext_004F9EA0 -> eax = static object address
+    void* init_obj = ext_004F9EA0();
+
+    // push eax; lea ecx, [esp+0xc]; call ext_0041FF30 -> exception object built in 0x44-byte frame
+    uint8_t exc[0x44];
+    ext_0041FF30(exc, init_obj, arg);
+
+    // push 0x9d3748; lea eax, [esp+8]; push eax; call ext_006A6DD2 (throws; does not return)
+    ext_006A6DD2(exc, mem_009D3748);
+    return 0;
+}
+} // namespace lift_004FA2F0

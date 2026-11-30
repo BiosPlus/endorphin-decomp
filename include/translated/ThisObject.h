@@ -8,7 +8,7 @@
 // Recovered field layout for ThisObject:
 namespace lifted_layout {
 struct ThisObject_Fields {
-    // +0x0   void*                    vptr  (evidence: 0x004278C0)
+    // +0x0   void*                    vptr  (evidence: 0x004278C0, 0x004FA2F0)
     // +0x4   DWORD                    field_0x04  (evidence: 0x00420850)
     // +0x8   DWORD                    field_0x08  (evidence: 0x00420850)
 };
