@@ -2821,3 +2821,111 @@ void* __cdecl sub_007DFA40(void* ctx) {
     return state;
 }
 } // namespace lift_007DFA40
+
+// [0x007DCED0] sub_007DCED0 (274 bytes)
+namespace lift_007DCED0 {
+extern void ext_007DFD30(void* p);
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+extern void ext_007D6360(void* chunk, uint32_t value);
+// Known callee 0x007D62D0: MemoryChunk::resize (Resizes a memory chunk to at least new_size, reallocating via its allocator if needed.)
+extern void* ext_007D62D0(void* chunk, int32_t new_size);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+// Caller pushes the chunk pointer before the call; the callee ignores it.
+extern uint32_t ext_007D48A0(void* chunk);
+// Known callee 0x007F63D0: Unknown::RefreshGridElementAndNotify_007F63D0 (Looks up a grid element from (col,row) indices held by sub-objects, caches field 0xA8 of the grid owner into self+0x0C, and invokes the element's callback (first dword) with self if non-null.)
+extern void ext_007F63D0(void* self);
+// Function pointer slot (.data u32 0x007D4780), called indirectly with two cdecl args.
+extern uint32_t mem_00AB28C8;
+
+// @name Unknown::flushHashedEntries_007DCED0
+// @class Unknown
+// @summary Drains hash-indexed list A (removing each node from its bucket chain and notifying callbacks), then rebuilds list B into a MemoryChunk-backed buffer and resets both lists.
+// @field Unknown +0x00 void* listB_next
+// @field Unknown +0x04 void* listB_prev
+// @field Unknown +0x14 void* listA_next
+// @field Unknown +0x18 void* listA_prev
+// @field Unknown +0x28 void* hashTable
+// @field Unknown +0x2C void* ctxA
+// @field Unknown +0x30 void* ctxB
+// @field Unknown +0x38 int32_t countA
+// @field Unknown +0x3C int32_t bufferCount
+// @field Unknown +0x40 int32_t outCount
+// @field Unknown +0x44 MemoryChunk chunk
+void fn_007DCED0(void* self) {
+    // Node layout (list A and bucket-chain nodes): +0 next, +8 int32 key,
+    // +0xC payload pointer, +0x10 next-in-bucket-chain.
+    // hashTable layout: +0 bucket array (4-byte slots), +8 bucket count (power of two).
+    using Callback = void (*)(void*, void*);
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* sentinelA = self_bytes + 0x14;
+
+    // Phase 1: drain list A.
+    void* node = lift_field<void*>(self, 0x14);
+    while (node != sentinelA) {
+        void* next = lift_field<void*>(node, 0);
+        int32_t key = lift_field<int32_t>(node, 8);
+
+        void* table = lift_field<void*>(self, 0x28);
+        uint32_t bucketCount = lift_field<uint32_t>(table, 8);
+        void** buckets = lift_field<void**>(table, 0);
+        uint32_t hash = static_cast<uint32_t>(key >> 16) ^ (static_cast<uint32_t>(key) & 0xFFFFu);
+        uint32_t index = hash & (bucketCount - 1);
+
+        // Find node in its bucket chain and unlink it if present.
+        void** link = &buckets[index];
+        while (*link != nullptr) {
+            void* cur = *link;
+            if (lift_field<int32_t>(cur, 8) == key) {
+                *link = lift_field<void*>(cur, 0x10);
+                break;
+            }
+            if (lift_field<void*>(cur, 0x10) == nullptr) {
+                break;
+            }
+            link = &lift_field<void*>(cur, 0x10);
+        }
+
+        ext_007DFD30(lift_field<void*>(node, 0xC));
+        Callback cb1 = reinterpret_cast<Callback>(static_cast<uintptr_t>(mem_00AB28C8));
+        cb1(lift_field<void*>(self, 0x2C), lift_field<void*>(node, 0xC));
+        Callback cb2 = reinterpret_cast<Callback>(static_cast<uintptr_t>(mem_00AB28C8));
+        cb2(lift_field<void*>(self, 0x30), node);
+        lift_field<int32_t>(self, 0x38) -= 1;
+
+        node = next;
+    }
+
+    // Reset list A to empty (sentinel at +0x14: next = prev = self+0x14).
+    lift_field<void*>(self, 0x14) = sentinelA;
+    lift_field<void*>(self, 0x18) = sentinelA;
+
+    // Allocate/resize the output buffer and read back its capacity.
+    void* chunk = self_bytes + 0x44;
+    uint32_t value = ext_007D5AE0(chunk);
+    ext_007D6360(chunk, value);
+    int32_t newSize = lift_field<int32_t>(self, 0x3C) * 4;
+    uint32_t* buf = static_cast<uint32_t*>(ext_007D62D0(chunk, newSize));
+    int32_t cap = static_cast<int32_t>(ext_007D48A0(chunk) >> 2);
+
+    // Phase 2: walk list B (sentinel = self) and copy payload pointers into buf.
+    lift_field<int32_t>(self, 0x40) = 0;
+    node = lift_field<void*>(self, 0);
+    while (node != self) {
+        ext_007F63D0(lift_field<void*>(node, 0xC));
+        if (buf != nullptr && lift_field<int32_t>(self, 0x40) < cap) {
+            int32_t i = lift_field<int32_t>(self, 0x40);
+            // Guest pointers are 32-bit slots.
+            buf[i] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(node, 0xC)));
+            lift_field<int32_t>(self, 0x40) += 1;
+        }
+        lift_field<int32_t>(lift_field<void*>(node, 0xC), 8) = 2;
+        node = lift_field<void*>(node, 0);
+    }
+
+    // Reset list B to empty and clear the buffer count.
+    lift_field<int32_t>(self, 0x3C) = 0;
+    lift_field<void*>(self, 0) = self;
+    lift_field<void*>(self, 4) = self;
+}
+} // namespace lift_007DCED0
