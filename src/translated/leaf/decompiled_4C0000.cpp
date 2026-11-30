@@ -6030,3 +6030,41 @@ void* fn_004C31B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3,
     return self;
 }
 } // namespace lift_004C31B0
+
+// [0x004CF9D0]
+namespace lift_004CF9D0 {
+extern void* ext_004C30D0(void* self, const void* str_arg);
+
+// @name NMData::AnimationEventData_Sub::AnimationEventData_Sub
+// @class NMData::AnimationEventData_Sub
+// @summary Constructs an AnimationEventData-derived object, installs vtables, and initializes fields at +0x180..+0x18C.
+// @field AnimationEventData_Sub +0x00 uint32_t vptr_0
+// @field AnimationEventData_Sub +0x04 uint32_t vptr_4
+// @field AnimationEventData_Sub +0x08 uint32_t vptr_8
+// @field AnimationEventData_Sub +0x0C uint32_t vptr_C
+// @field AnimationEventData_Sub +0x150 uint32_t vptr_150
+// @field AnimationEventData_Sub +0x154 uint32_t vptr_154
+// @field AnimationEventData_Sub +0x158 uint32_t vptr_158
+// @field AnimationEventData_Sub +0x180 uint32_t field_0x180
+// @field AnimationEventData_Sub +0x184 uint32_t field_0x184
+// @field AnimationEventData_Sub +0x188 uint8_t field_0x188
+// @field AnimationEventData_Sub +0x18C float field_0x18C
+void* fn_004CF9D0(void* self, const void* str_arg) {
+    ext_004C30D0(self, str_arg);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094785Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x00947814u;
+    lift_field<uint32_t>(self, 0x08) = 0x009477D4u;
+    lift_field<uint32_t>(self, 0x0C) = 0x00947784u;
+    lift_field<uint32_t>(self, 0x150) = 0x0094776Cu;
+    lift_field<uint32_t>(self, 0x154) = 0x0094775Cu;
+    lift_field<uint32_t>(self, 0x158) = 0x00947730u;
+
+    lift_field<uint32_t>(self, 0x180) = 6u;
+    lift_field<uint32_t>(self, 0x184) = 0u;
+    lift_field<float>(self, 0x18C) = 1.0f;
+    lift_field<uint8_t>(self, 0x188) = 0u;
+
+    return self;
+}
+} // namespace lift_004CF9D0
