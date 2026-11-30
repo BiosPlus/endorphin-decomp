@@ -62,7 +62,7 @@ struct Self_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x004CDE30, 0x00515890, 0x005F5160) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              field_0x4  (evidence: 0x00678280) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                field_0x4  (evidence: 0x0068BB60) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x4  (evidence: 0x00504B80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x00504B80, 0x005B71E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    handler  (evidence: 0x005D9F90) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                head  (evidence: 0x0055C7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 map1_vtable  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x4
@@ -506,6 +506,7 @@ struct Self_Fields {
     // +0x154 void*                    vtable_154  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x154
     // +0x158 uint32_t                 field_0x158  (evidence: 0x00697290) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint8_t[0x10]            field_0x158  (evidence: 0x0051FBB0) // CONFLICT: multiple definitions at +0x158
+    // +0x158 void*                    field_0x158  (evidence: 0x005B71E0) // CONFLICT: multiple definitions at +0x158
     // +0x158 BYTE field_0x158 (address taken only, passed to ext_00661A90; not dereferenced here)  (evidence: 0x005947B0, 0x0059DC60) // CONFLICT: multiple definitions at +0x158
     // +0x158 void*                    vtable_158  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x158
     // +0x15C DWORD                    field_0x15C  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x15C

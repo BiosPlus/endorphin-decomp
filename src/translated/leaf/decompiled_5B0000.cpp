@@ -3827,3 +3827,35 @@ uint32_t* __thiscall fn_005B64E0(void* self, uint32_t* out, void* name) {
     return out;
 }
 } // namespace lift_005B64E0
+
+// [0x005B71E0]
+namespace lift_005B71E0 {
+// @name sub_005B71E0
+// @summary Transforms a 3D point into local space via a subobject matrix and queries a child object if present, returning 0.0f otherwise.
+// @field Self +0x4 void* field_0x4
+// @field Self +0x158 void* field_0x158
+
+
+extern void* mem_00B40640;
+extern void __thiscall ext_00694480(void* self, const float* mat);
+extern float __thiscall ext_005CE8C0(void* self, float* vec);
+
+extern float __thiscall fn_005B71E0(void* self, const float* pos) {
+    float vec[4] = { pos[0], pos[1], pos[2], 1.0f };
+
+    uint32_t arg = *reinterpret_cast<uint32_t*>(&mem_00B40640);
+    void* subobj = static_cast<uint8_t*>(self) + 0x4;
+    void** vtable = *reinterpret_cast<void***>(subobj);
+    using GetMatrixFn = const float* (__thiscall*)(void*, uint32_t);
+    auto get_matrix = reinterpret_cast<GetMatrixFn>(vtable[0x14 / 4]);
+    const float* mat = get_matrix(subobj, arg);
+
+    ext_00694480(vec, mat);
+
+    void* child = lift_field<void*>(self, 0x158);
+    if (child != nullptr) {
+        return ext_005CE8C0(child, vec);
+    }
+    return 0.0f;
+}
+} // namespace lift_005B71E0
