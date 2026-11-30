@@ -5858,3 +5858,25 @@ std::int32_t fn_007BAE90(double x, std::int32_t n) {
         static_cast<std::uint32_t>(ftol_lo32(v)) | 0xFFFF8000u);
 }
 } // namespace lift_007BAE90
+
+// [0x007BCF90] sub_007BCF90 (91 bytes)
+namespace lift_007BCF90 {
+// Known callee 0x007BAE90: ComputeLogWithOptionalRandom (Maps a double x and flag n to a 16-bit-style int: returns 0x7FFF/0xFFFF/0 for out-of-range x, otherwise scales log2(|x|) by 256 with an offset; when n != 0 adds rand()/32767-scaled jitter and subtracts 0.5 before truncation.)
+extern uint16_t ext_007BAE90(double x, int32_t n);
+
+// @name ConvertFloatsToScaledWords_007BCF90
+// @class <ClassName> (optional)
+// @summary For each of count floats read from src, computes a 16-bit scaled log value via ext_007BAE90 (using the flag at self+0x04) and stores it sequentially into the buffer at self+0x0C.
+// @field <ClassName> +0x04 int32_t flag
+// @field <ClassName> +0x0C uint16_t* outBuffer
+void fn_007BCF90(void* self, const float* src, int32_t count) {
+    auto* base = static_cast<unsigned char*>(self);
+    const int32_t flag = *reinterpret_cast<const int32_t*>(base + 0x04);
+    uint16_t* out = *reinterpret_cast<uint16_t**>(base + 0x0C);
+
+    for (int32_t i = 0; i < count; ++i) {
+        const double x = static_cast<double>(src[i]);
+        *out++ = ext_007BAE90(x, flag);
+    }
+}
+} // namespace lift_007BCF90

@@ -31,6 +31,7 @@ struct _ClassName__Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00450AB0, 0x00494050, 0x004A0620, 0x00569970, 0x00587E30, 0x005EFFB0, 0x005F09E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x0054E3D0, 0x00661920, 0x007A95C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x005D14A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  flag  (evidence: 0x007BCF90) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_4  (evidence: 0x004ED640) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (begin pointer; read and written)  (evidence: 0x0043E640) // CONFLICT: multiple definitions at +0x4
     // +0x8   <object> subobject passed to ext_00476360  (evidence: 0x00524480) // CONFLICT: multiple definitions at +0x8
@@ -44,6 +45,7 @@ struct _ClassName__Fields {
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00450AB0, 0x004A0620, 0x00569970, 0x00587E30, 0x005FF8A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    field_0x0c  (evidence: 0x007B81C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x005EFFB0, 0x005F09E0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint16_t*                outBuffer  (evidence: 0x007BCF90) // CONFLICT: multiple definitions at +0xC
     // +0x10  float field_0x10 (float array base; element stride 4)  (evidence: 0x005B11E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  <Entry*>                 entries  (evidence: 0x007126B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    field_0x10  (evidence: 0x00533FE0, 0x007B81C0) // CONFLICT: multiple definitions at +0x10
