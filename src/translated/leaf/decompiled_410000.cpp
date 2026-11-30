@@ -6456,3 +6456,88 @@ uint32_t __thiscall fn_0041AEE0(void* self, uint32_t color, uint32_t width, uint
     return penObj;
 }
 } // namespace lift_0041AEE0
+
+// [0x004135C0]
+namespace lift_004135C0 {
+extern void __thiscall ext_004133F0(void* self);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, uint32_t a3, void* a4, uint32_t a5);
+extern void (__thiscall* mem_00924494)(void* self, void* arg);
+extern const char* (__thiscall* mem_00924300)(void* self);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void (*mem_00925134)();
+
+// @name Unknown::ctor_004135C0
+// @class Unknown
+// @summary Constructor: sets vtable 0x92C1B4, zeroes range fields, stores a1 at +0x14, constructs two objects from a2 at +0x18/+0x1C, fills range at +0x20 via ext_00406510, push_backs a string built from a global name lookup, then calls ext_004133F0(this).
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x35 uint8_t field_0x35
+// @field Unknown +0x36 uint8_t field_0x36
+// @field Unknown +0x37 uint8_t field_0x37
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+void* __thiscall fn_004135C0(void* self, uint32_t a1, void* a2, uint32_t a3) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<void**>(base + 0x00) = reinterpret_cast<void*>(0x0092C1B4);
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = a1;
+
+    mem_00924494(base + 0x18, a2);
+    mem_00924494(base + 0x1C, a2);
+
+    uint8_t* vec = base + 0x20;
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2C) = 0;
+
+    *reinterpret_cast<uint32_t*>(base + 0x30) = a3;
+    *(base + 0x34) = 1;
+    *(base + 0x35) = 0;
+    *(base + 0x36) = 1;
+    *(base + 0x37) = 0;
+    *(base + 0x38) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x3C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x40) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x44) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x48) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x4C) = 0;
+
+    // Range checks (begin <= end); the asm performs the same comparison twice.
+    uint32_t first = *reinterpret_cast<uint32_t*>(base + 0x24);
+    uint32_t last = *reinterpret_cast<uint32_t*>(base + 0x28);
+    if (first > last) {
+        mem_00925134();
+    }
+
+    uint32_t range[2] = {0, 0};
+    ext_00406510(vec, range, vec, first, vec, last);
+
+    const char* s = mem_00924300(a2);
+    alignas(4) uint8_t str[28];
+    mem_00924FE4(str, s);
+    ext_0040ECB0(vec, str);
+    mem_00924FF4(str);
+
+    ext_004133F0(self);
+    return self;
+}
+} // namespace lift_004135C0
