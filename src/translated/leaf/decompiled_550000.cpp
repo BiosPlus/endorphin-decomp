@@ -8251,3 +8251,94 @@ void* fn_0055CD80(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0055CD80
+
+// [0x0055D0F0]
+namespace lift_0055D0F0 {
+// @name UnknownClass::cloneRootTransformMap
+// @class UnknownClass
+// @summary Clones the root transform map (key 0) into a newly allocated map and inserts it under the key at +0x08.
+// @field UnknownClass +0x08 uint32_t nextKey
+
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+struct TreeIterator {
+    uint8_t* container;
+    uint8_t* node;
+};
+
+void* __cdecl ext_006A5C62(uint32_t size);
+uint8_t* __thiscall ext_0059F5C0(void* self);
+uint8_t* __thiscall ext_0055CAC0(void* self, uint32_t key);
+void* __thiscall ext_0055CD80(void* self, const void* src);
+void __thiscall ext_0055C9B0(void* self, MsvcString key, void* value);
+void __thiscall ext_00673C20(void* iter);
+uint32_t __thiscall ext_0055D040(void* self, uint32_t key, uint32_t value);
+
+extern void(__cdecl* mem_00925134)();
+extern void(__thiscall* mem_00924FE0)(void* self, const void* other);
+
+uint32_t __thiscall sub_0055D0F0(uint8_t* self) {
+    uint32_t new_key = *reinterpret_cast<uint32_t*>(self + 0x08);
+    if (new_key == 0) {
+        return 0xFFFFFFFFu;
+    }
+
+    uint8_t* new_map = static_cast<uint8_t*>(ext_006A5C62(0x0c));
+    if (new_map != nullptr) {
+        uint8_t* head = ext_0059F5C0(new_map);
+        *reinterpret_cast<uint8_t**>(new_map + 0x04) = head;
+        *reinterpret_cast<uint8_t*>(head + 0x2d) = 1;
+        uint8_t* h = *reinterpret_cast<uint8_t**>(new_map + 0x04);
+        *reinterpret_cast<uint8_t**>(h + 0x04) = h;
+        uint8_t* h2 = *reinterpret_cast<uint8_t**>(new_map + 0x04);
+        *reinterpret_cast<uint8_t**>(h2) = h2;
+        uint8_t* h3 = *reinterpret_cast<uint8_t**>(new_map + 0x04);
+        *reinterpret_cast<uint8_t**>(h3 + 0x08) = h3;
+        *reinterpret_cast<uint32_t*>(new_map + 0x08) = 0;
+    }
+
+    uint8_t* src_map = ext_0055CAC0(self, 0);
+    uint8_t* src_head = *reinterpret_cast<uint8_t**>(src_map + 0x04);
+    TreeIterator it{src_map, *reinterpret_cast<uint8_t**>(src_head)};
+
+    for (;;) {
+        uint8_t* end_node = *reinterpret_cast<uint8_t**>(src_map + 0x04);
+        if (it.container == nullptr || it.container != src_map) {
+            mem_00925134();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+
+        void* node_buf = ext_006A5C62(0x50);
+        void* cloned = nullptr;
+        if (node_buf != nullptr) {
+            if (it.container == nullptr) {
+                mem_00925134();
+            }
+            if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+                mem_00925134();
+            }
+            void* src_node = *reinterpret_cast<void**>(it.node + 0x28);
+            cloned = ext_0055CD80(node_buf, src_node);
+        }
+
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+            mem_00925134();
+        }
+
+        MsvcString key_copy;
+        mem_00924FE0(&key_copy, it.node + 0x0c);
+        ext_0055C9B0(new_map, key_copy, cloned);
+        ext_00673C20(&it);
+    }
+
+    ext_0055D040(self, new_key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_map)));
+    return new_key;
+}
+} // namespace lift_0055D0F0
