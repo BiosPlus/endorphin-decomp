@@ -8288,3 +8288,93 @@ void fn_00405080(void* self) {
     reinterpret_cast<void (*)(void*, uint32_t)>(static_cast<uintptr_t>(vfn))(as_ptr<void*>(obj), 0);
 }
 } // namespace lift_00405080
+
+// [0x0040C050] sub_0040C050 (375 bytes)
+namespace lift_0040C050 {
+extern void ext_006A5FC2(void* self, std::uint32_t arg1);
+extern void ext_006A5C6E(void* self);
+extern void* ext_0042EE90(void* self);
+extern void* ext_0040F0B0(void* self);
+extern void ext_0040A9B0(void* self);
+extern void ext_006A5FFE(void* self, void* brush);
+
+extern void* mem_00924FE4;   // MSVCP80 basic_string::basic_string(const char*)
+extern void* mem_0092407C;   // GDI32 CreateSolidBrush
+extern std::uint32_t mem_0093A0C4;
+extern std::uint32_t mem_0093A0C8;
+
+namespace {
+
+using StringCtorCStrFn = void(__thiscall*)(void* thisPtr, const char* s);
+using CreateSolidBrushFn = void*(__stdcall*)(std::uint32_t color);
+
+inline void call_string_ctor_cstr(void* thisPtr, const char* s) {
+    (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(thisPtr, s);
+}
+
+inline void* create_solid_brush(std::uint32_t color) {
+    return (*reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C))(color);
+}
+
+inline const char* empty_cstr() {
+    return reinterpret_cast<const char*>(static_cast<std::uintptr_t>(0x928B5D));
+}
+
+}  // namespace
+
+// @name Unknown::init_0040C050
+// @class Unknown
+// @summary Initializes a dialog-like object: MFC80 base init, vtable setup, nested sub-objects, six std::strings set to "", a default file path, and two solid brushes; returns self.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x74 std::uint32_t vfptr_0x74
+// @field Unknown +0x78 std::uint32_t field_0x78
+// @field Unknown +0x7C std::uint32_t vfptr_0x7C
+// @field Unknown +0x80 std::uint32_t field_0x80
+// @field Unknown +0x84 std::uint32_t sub_0x84
+// @field Unknown +0xE8 std::uint32_t vfptr_0xE8
+// @field Unknown +0x13C std::uint32_t sub_0x13C
+// @field Unknown +0x1B0 std::uint32_t sub_0x1B0
+// @field Unknown +0x224 std::uint32_t sub_0x224
+// @field Unknown +0x298 std::uint32_t str_0x298
+// @field Unknown +0x2B4 std::uint32_t str_0x2B4
+// @field Unknown +0x2D0 std::uint32_t str_0x2D0
+// @field Unknown +0x2EC std::uint32_t str_0x2EC
+// @field Unknown +0x308 std::uint32_t str_0x308
+// @field Unknown +0x324 std::uint32_t str_0x324
+void* fn_0040C050(void* self, std::uint32_t arg1) {
+    ext_006A5FC2(self, arg1);
+
+    lift_field<std::uint32_t>(self, 0x00) = 0x92AC14;
+
+    lift_field<std::uint32_t>(self, 0x74) = 0x92A254;
+    lift_field<std::uint32_t>(self, 0x78) = 0;
+    lift_field<std::uint32_t>(self, 0x7C) = 0x92A254;
+    lift_field<std::uint32_t>(self, 0x80) = 0;
+
+    ext_0042EE90(&lift_field<std::uint8_t>(self, 0x84));
+
+    lift_field<std::uint32_t>(self, 0xE8) = 0x929E0C;
+    ext_006A5C6E(&lift_field<std::uint8_t>(self, 0xE8));
+
+    ext_0040F0B0(&lift_field<std::uint8_t>(self, 0x13C));
+    ext_0040F0B0(&lift_field<std::uint8_t>(self, 0x1B0));
+    ext_0040F0B0(&lift_field<std::uint8_t>(self, 0x224));
+
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x298), empty_cstr());
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x2B4), empty_cstr());
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x2D0), empty_cstr());
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x2EC), empty_cstr());
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x308), empty_cstr());
+    call_string_ctor_cstr(&lift_field<std::uint8_t>(self, 0x324), empty_cstr());
+
+    ext_0040A9B0(self);
+
+    void* brush0 = create_solid_brush(mem_0093A0C4);
+    ext_006A5FFE(&lift_field<std::uint8_t>(self, 0x74), brush0);
+
+    void* brush1 = create_solid_brush(mem_0093A0C8);
+    ext_006A5FFE(&lift_field<std::uint8_t>(self, 0x7C), brush1);
+
+    return self;
+}
+} // namespace lift_0040C050
