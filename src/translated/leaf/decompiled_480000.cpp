@@ -5350,3 +5350,25 @@ void* fn_0048A8F0(void* self, void* node, uint32_t arg1) {
     return result;
 }
 } // namespace lift_0048A8F0
+
+// [0x0048D4C0] sub_0048D4C0 (70 bytes)
+namespace lift_0048D4C0 {
+// Known callee 0x0067FA00: Unknown::initFromGlobal_0067FA00 (Constructs the object: builds an std::string at +0x00, zeroes state words, and initializes the embedded sub-object at +0x54 from the global mem_00B599BC via assignFromOther.)
+extern void* ext_0067FA00(void* self);
+
+// @name Unknown::init_0048D4C0
+// @class Unknown
+// @summary Zeroes three state words at +0x04/+0x08/+0x0C and runs the sub-object initializer at +0x10; returns self.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 void field_0x10
+void* fn_0048D4C0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    ext_0067FA00(base + 0x10);
+    return self;
+}
+} // namespace lift_0048D4C0
