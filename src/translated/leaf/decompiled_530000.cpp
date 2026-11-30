@@ -2938,3 +2938,45 @@ void fn_00530B00(void* self, DWORD* args) {
     ext_0065C650(as_ptr(lockObj));
 }
 } // namespace lift_00530B00
+
+// [0x00532F80]
+namespace lift_00532F80 {
+extern uint32_t mem_009240C0;
+extern uint32_t mem_009240C4;
+extern uint32_t mem_009255E0;
+void __thiscall ext_00532CC0(void* self);
+
+// @name setupPixelFormat
+// @summary Choose and set an OpenGL pixel format for a device context, showing an error message box on failure
+uint8_t __thiscall fn_00532F80(void* self, void* hdc, uint8_t colorBits) {
+    uint8_t pfd[40] = {};
+    *reinterpret_cast<uint16_t*>(pfd + 0x00) = 0x28;
+    *reinterpret_cast<uint16_t*>(pfd + 0x02) = 0x1;
+    *reinterpret_cast<uint32_t*>(pfd + 0x04) = 0x25;
+    pfd[0x09] = colorBits;
+    pfd[0x17] = 0x10;
+
+    using ChoosePixelFormatFn = int32_t (__stdcall*)(void*, const void*);
+    using SetPixelFormatFn = int32_t (__stdcall*)(void*, int32_t, const void*);
+    using MessageBoxAFn = int32_t (__stdcall*)(void*, uintptr_t, uintptr_t, uint32_t);
+
+    auto choosePixelFormat = reinterpret_cast<ChoosePixelFormatFn>(static_cast<uintptr_t>(mem_009240C0));
+    int32_t pixelFormat = choosePixelFormat(hdc, pfd);
+    if (pixelFormat == 0) {
+        ext_00532CC0(self);
+        auto messageBoxA = reinterpret_cast<MessageBoxAFn>(static_cast<uintptr_t>(mem_009255E0));
+        messageBoxA(nullptr, 0x009547A8u, 0x009547CCu, 0x30u);
+        return 0;
+    }
+
+    auto setPixelFormat = reinterpret_cast<SetPixelFormatFn>(static_cast<uintptr_t>(mem_009240C4));
+    if (setPixelFormat(hdc, pixelFormat, pfd) == 0) {
+        ext_00532CC0(self);
+        auto messageBoxA = reinterpret_cast<MessageBoxAFn>(static_cast<uintptr_t>(mem_009255E0));
+        messageBoxA(nullptr, 0x0095478Cu, 0x009547CCu, 0x30u);
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_00532F80
