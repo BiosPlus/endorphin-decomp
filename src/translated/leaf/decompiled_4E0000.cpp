@@ -5969,3 +5969,56 @@ void* fn_004EC4A0(void* self) {
     return self;
 }
 } // namespace lift_004EC4A0
+
+// [0x004EC580]
+namespace lift_004EC580 {
+// @name sub_004EC580
+// @summary Destructor: installs vtables, destroys std::string at +0x14c, erases and frees StringMapTree at +0x140, and calls base teardown ext_0049F8D0.
+// @field unknown +0x00 uint32_t vptr_0x00
+// @field unknown +0x08 uint32_t vptr_0x08
+// @field unknown +0x10 uint32_t vptr_0x10
+// @field unknown +0x14 uint32_t vptr_0x14
+// @field unknown +0x18 uint32_t vptr_0x18
+// @field unknown +0x13c uint32_t field_0x13c
+// @field unknown +0x140 uint8_t tree_0x140
+// @field unknown +0x14c uint8_t string_0x14c
+
+
+void __thiscall ext_004EC1F0(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_0049F8D0(void* self);
+extern uintptr_t mem_00924FF4;
+
+void __thiscall fn_004EC580(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0094b9a0;
+    lift_field<uint32_t>(base, 0x08) = 0x0094b904;
+    lift_field<uint32_t>(base, 0x10) = 0x0094b8ac;
+    lift_field<uint32_t>(base, 0x14) = 0x0094b8a4;
+    lift_field<uint32_t>(base, 0x18) = 0x0094b898;
+
+    using StringDtorFn = void(__thiscall*)(void*);
+    auto dtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+    dtor(base + 0x14c);
+
+    lift_field<uint32_t>(base, 0x13c) = 0x0094b890;
+
+    auto* tree = base + 0x140;
+    uint32_t head_addr = lift_field<uint32_t>(tree, 0x04);
+    void* head = reinterpret_cast<void*>(static_cast<uintptr_t>(head_addr));
+    uint32_t first_addr = *reinterpret_cast<uint32_t*>(head);
+    void* first = reinterpret_cast<void*>(static_cast<uintptr_t>(first_addr));
+
+    uint8_t out_iter[8];
+    ext_004EC1F0(tree, out_iter, tree, first, tree, head);
+
+    void* head_to_free = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(tree, 0x04)));
+    ext_006A5C5C(head_to_free);
+
+    lift_field<uint32_t>(tree, 0x04) = 0;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+
+    ext_0049F8D0(base);
+}
+} // namespace lift_004EC580
