@@ -4897,3 +4897,36 @@ void __fastcall fn_004CFCE0(void* out, void* self) {
     ext_00586A50(thisB, 0x00200000u, flagArg);
 }
 } // namespace lift_004CFCE0
+
+// [0x004C2290] sub_004C2290 (98 bytes)
+namespace lift_004C2290 {
+// Known callee 0x00490AA0: Unknown::copyEntryRange_00490AA0 (Replaces the 8-byte entry buffer at this with a fresh copy of the entry range [src.begin, src.end) via 0x00490760; zeroes it when the range is empty.)
+extern void* ext_00490AA0(void* self, void* src);
+// Address-only references (immediates in the original asm; not dereferenced).
+extern int mem_00928EFC;
+extern int mem_00944E74;
+extern int mem_00944E44;
+// SEH scope table for the original prologue/epilogue; the portable lift has no SEH frame.
+extern int mem_0088B143;
+
+// @name Unknown::ctor_004C2290
+// @class Unknown
+// @summary Thiscall constructor-like init: sets two vtable/pointer words at this+0x00 and this+0x04, then copies the entry range [src+8 .. ) into the 8-byte buffer at this+0x08 via 0x00490AA0; returns this. (The original SEH frame setup/teardown is omitted.)
+// @field Unknown +0x00 DWORD vtable
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 BYTE entry_buf
+void* fn_004C2290(void* self, void* src) {
+    // Original asm: [esi+0x00] = 0x944E74; [esi+0x04] = 0x928EFC, then overwritten with 0x944E44.
+    // The intermediate store to +0x04 is dead; only the final value is kept.
+    (void)&mem_00928EFC; // metadata-only reference (immediate store was overwritten)
+    lift_field<uint32_t>(self, 0x00) = 0x00944E74;
+    lift_field<uint32_t>(self, 0x04) = 0x00944E44;
+
+    // Original asm: ecx = this+8, push (src+8), call 0x490AA0 (thiscall, one stack arg).
+    void* entry_buf = &lift_field<uint8_t>(self, 0x08);
+    void* range_src = &lift_field<uint8_t>(src, 0x08);
+    ext_00490AA0(entry_buf, range_src);
+
+    return self;
+}
+} // namespace lift_004C2290
