@@ -5629,3 +5629,100 @@ void __thiscall fn_00711F00(void* self, const char* name, uint8_t makeUnique) {
     ext_006B9D70(nameObj);
 }
 } // namespace lift_00711F00
+
+// [0x0071F110]
+namespace lift_0071F110 {
+// @name FindMinTimestampInStreams
+// @summary Finds the minimum 64-bit value across multiple 4-slot stream tables that is >= a lower bound, advancing stream cursors and recording matching slot indices.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern void __thiscall ext_006D2250(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+struct StreamSlot {
+    void* container;
+    int32_t index;
+};
+
+struct Pair64 {
+    uint32_t lo;
+    int32_t hi;
+};
+
+extern Pair64* __cdecl fn_0071F110(
+    Pair64* out_pair,
+    const Pair64* min_bound,
+    StreamSlot** streams,
+    int32_t count,
+    void* out_array)
+{
+    uint8_t added[4] = {0, 0, 0, 0};
+    uint32_t best_lo = 0xFFFFFFFFu;
+    int32_t best_hi = 0x7FFFFFFF;
+
+    if (count > 0) {
+        int32_t remaining = count;
+        do {
+            for (int32_t i = 0; i < 4; ++i) {
+                StreamSlot* slot = &(*streams)[i];
+                if (!slot->container) {
+                    continue;
+                }
+                int32_t limit = ext_006CA6A0(slot->container);
+                if (slot->index >= limit) {
+                    continue;
+                }
+
+                void* entry = ext_006CA020(slot->container, slot->index);
+                Pair64 val;
+                ext_006C9F00(entry, &val.lo);
+
+                bool above_min = false;
+                if (val.hi > min_bound->hi) {
+                    above_min = true;
+                } else if (val.hi == min_bound->hi && val.lo > min_bound->lo) {
+                    above_min = true;
+                }
+
+                if (!above_min) {
+                    slot->index += 1;
+                    int32_t new_limit = ext_006CA6A0(slot->container);
+                    if (slot->index >= new_limit) {
+                        continue;
+                    }
+                    void* next_entry = ext_006CA020(slot->container, slot->index);
+                    Pair64 next_val;
+                    ext_006C9F00(next_entry, &next_val.lo);
+                    val = next_val;
+                }
+
+                bool is_less = (val.hi < best_hi) || (val.hi == best_hi && val.lo < best_lo);
+                if (is_less) {
+                    best_lo = val.lo;
+                    best_hi = val.hi;
+                    if (!out_array) {
+                        continue;
+                    }
+                    ext_006D2250(out_array);
+                    *(uint32_t*)added = 0;
+                }
+
+                if (val.lo == best_lo && val.hi == best_hi && out_array && !added[i]) {
+                    int32_t array_count = *(int32_t*)out_array;
+                    int32_t elem = i;
+                    ext_006D2170(out_array, array_count, &elem);
+                    added[i] = 1;
+                }
+            }
+            ++streams;
+            --remaining;
+        } while (remaining != 0);
+    }
+
+    out_pair->lo = best_lo;
+    out_pair->hi = best_hi;
+    return out_pair;
+}
+} // namespace lift_0071F110
