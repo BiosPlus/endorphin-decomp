@@ -4297,3 +4297,33 @@ uint8_t __thiscall fn_007855E0(void* self, void* obj, uint32_t arg) {
     return static_cast<uint8_t>(r);
 }
 } // namespace lift_007855E0
+
+// [0x0078ABD0]
+namespace lift_0078ABD0 {
+// @name parseHexToBitmask
+// @summary Zeroes an output word array, then parses hex chars (optionally copying them to dst) into nibbles; returns -2 on invalid char.
+int __cdecl sub_0078ABD0(int bitCount, const char* src, unsigned int* out, char* dst)
+{
+    for (int i = 0, n = 0; i < bitCount; i += 0x20)
+        out[n++] = 0;
+
+    int idx = 0;
+    for (int bits = 0; bits < bitCount; bits += 4, ++idx) {
+        char c = *(const char*)((uintptr_t)src + idx);
+        if (dst)
+            dst[idx] = c;
+        int v;
+        if (c >= '0' && c <= '9')
+            v = c - '0';
+        else if (c >= 'a' && c <= 'f')
+            v = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F')
+            v = c - 'A' + 10;
+        else
+            return -2;
+        int word = (idx + ((idx >> 31) & 7)) >> 3;
+        out[word] |= (unsigned int)v << (((idx ^ 1) & 7) << 2);
+    }
+    return 0;
+}
+} // namespace lift_0078ABD0
