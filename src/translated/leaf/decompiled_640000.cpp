@@ -5521,3 +5521,57 @@ void __thiscall fn_00644BF0(void* self, const char* name) {
     reinterpret_cast<StrDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4))(str);
 }
 } // namespace lift_00644BF0
+
+// [0x00644A90] sub_00644A90 (165 bytes)
+namespace lift_00644A90 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern uint32_t mem_00B53BE0; // guard byte/bit for the function-local static
+extern uint32_t mem_00B53BDC; // function-local static object (first dword = vtable)
+extern uint32_t mem_00924FE4; // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern uint32_t mem_00924FF4; // IAT slot: MSVCP80 basic_string dtor
+
+// Temporary MSVC std::string (0x18 bytes) built from a C string; destroyed at scope exit.
+class TempMsvcString {
+public:
+    explicit TempMsvcString(const char* text) {
+        using StringCtorFn = void (*)(void* self, const char* text);
+        reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(bytes_, text);
+    }
+    ~TempMsvcString() {
+        using StringDtorFn = void (*)(void* self);
+        reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(bytes_);
+    }
+    TempMsvcString(const TempMsvcString&) = delete;
+    TempMsvcString& operator=(const TempMsvcString&) = delete;
+
+    const void* address() const { return bytes_; }
+
+private:
+    alignas(8) unsigned char bytes_[0x18];
+};
+
+// @name Unknown::InsertCStringIntoSortedVectorThrowing_00644A90
+// @class Unknown
+// @summary Builds a temporary string from a C string and inserts it into this's sorted vector (throwing on duplicate); the static object at 0x00B53BDC is initialised on first use.
+// @field Unknown +0x00 void* sortedVectorPtr
+void fn_00644A90(void* self, const char* name) {
+    // One-time initialisation of the static object at 0x00B53BDC (guard bit 0 of 0x00B53BE0).
+    if ((mem_00B53BE0 & 1u) == 0) {
+        mem_00B53BE0 |= 1u;
+        // The asm pushes the caller's ESI here; the value is overwritten below, so it is unobservable.
+        ext_0067A670(&mem_00B53BDC, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        mem_00B53BDC = 0x0097CFACu;
+    }
+
+    // The string ctor/dtor are read through these IAT slots inside TempMsvcString.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    TempMsvcString text(name);
+    const void* sentinel = &mem_00B53BDC; // a2 is the address of a slot holding the static object's address
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, text.address(), &sentinel, true);
+}
+} // namespace lift_00644A90
