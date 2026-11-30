@@ -5237,3 +5237,86 @@ extern void* __thiscall fn_006F8B60(void* self) {
     return self;
 }
 } // namespace lift_006F8B60
+
+// [0x006FDB00] sub_006FDB00 (304 bytes)
+namespace lift_006FDB00 {
+// sub_006D91C0 (4B): count getter on self.
+int32_t ext_006D91C0(void* self);
+// Unknown::allocAndInsert_006FDE80: allocates a 0x1C object and inserts it into self's DynamicArray at +0x10.
+void ext_006FDE80(void* self);
+// sub_006FDF70 (32B): find-or-create record for index n; returns record pointer or NULL.
+void* ext_006FDF70(void* self, int32_t index);
+// sub_006BC380: getter returning int32_t field at +0x8.
+int32_t ext_006BC380(void* self);
+// thunk_MFC80_ord_762: cdecl allocator (IAT thunk to MFC80!ord_762).
+void* ext_006A5C62(size_t size);
+// Unknown::InitClampedMin1: zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) at +0x08.
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// sub_006FC9B0: setter storing int32_t into field at +0x8.
+void ext_006FC9B0(void* self, int32_t value);
+// Unknown::findOrAddByKey_006E8EF0: keyed record insert on the object passed as this.
+uint8_t ext_006E8EF0(void* self, uint32_t key);
+// DynamicArray::InsertAt: inserts elem at index (clamped to count), growing buffer as needed.
+int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::addUniqueKey_006FDB00
+// @class Unknown
+// @summary Grows self's array to more than n entries, finds or creates the group record for n, rejects duplicate keys, and appends key to the group's array.
+// @field Unknown +0x0C void* field_0x0C
+int32_t fn_006FDB00(void* self, int32_t key, int32_t n) {
+    // while (count(self) <= n) allocAndInsert(self);
+    while (ext_006D91C0(self) <= n) {
+        ext_006FDE80(self);
+    }
+
+    void* rec = ext_006FDF70(self, n);
+    if (rec == nullptr) {
+        return -1;
+    }
+
+    // obj = rec->+0x8; if absent, allocate a 0x38-byte object and publish it via setter.
+    void* obj = reinterpret_cast<void*>(static_cast<intptr_t>(ext_006BC380(rec)));
+    if (obj == nullptr) {
+        obj = ext_006A5C62(0x38);
+        if (obj == nullptr) {
+            return -1;
+        }
+        lift_field<uint32_t>(obj, 0x00) = 0;
+        lift_field<uint32_t>(obj, 0x04) = 0;
+
+        // Two embedded DynamicArrays at obj+0x08 and obj+0x20, each self-referencing its data slot at +0x10.
+        void* arr0 = static_cast<uint8_t*>(obj) + 0x08;
+        ext_006D2130(arr0, 4, 0x10);
+        lift_field<void*>(arr0, 0x14) = static_cast<uint8_t*>(arr0) + 0x10;
+
+        void* arr1 = static_cast<uint8_t*>(obj) + 0x20;
+        ext_006D2130(arr1, 4, 0x10);
+        lift_field<void*>(arr1, 0x14) = static_cast<uint8_t*>(arr1) + 0x10;
+
+        ext_006FC9B0(rec, static_cast<int32_t>(reinterpret_cast<intptr_t>(obj)));
+    }
+
+    // Array at obj+0x08: count at +0x00, element buffer pointer at +0x10.
+    void* arr = static_cast<uint8_t*>(obj) + 0x08;
+    const int32_t count = lift_field<int32_t>(arr, 0x00);
+    const uint32_t* data = lift_field<const uint32_t*>(arr, 0x10);
+
+    // Reject duplicate keys.
+    for (int32_t i = 0; i < count; ++i) {
+        if (data[i] == static_cast<uint32_t>(key)) {
+            return -1;
+        }
+    }
+
+    // Optional side effect on self's field at +0x0C (passed as this).
+    void* field_0c = lift_field<void*>(self, 0x0C);
+    if (field_0c != nullptr) {
+        ext_006E8EF0(field_0c, static_cast<uint32_t>(key));
+    }
+
+    // Append key at the end of the array.
+    uint32_t slot = static_cast<uint32_t>(key);
+    const int32_t index = lift_field<int32_t>(arr, 0x00);
+    return ext_006D2170(arr, index, &slot);
+}
+} // namespace lift_006FDB00
