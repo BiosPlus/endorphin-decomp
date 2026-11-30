@@ -6447,3 +6447,68 @@ void __thiscall fn_00484970(void* self) {
     }
 }
 } // namespace lift_00484970
+
+// [0x00486430]
+namespace lift_00486430 {
+// @name Collector::ctor_00486430
+// @class Collector
+// @summary Constructs a Collector object with vtable 0x0093C630, initializes six empty vectors, refreshes collected nodes, and populates output blocks.
+// @field Collector +0x00 uint32_t vtable
+// @field Collector +0x10 uint32_t field_0x10
+// @field Collector +0x14 uint32_t field_0x14
+// @field Collector +0x1c uint32_t field_0x1c
+// @field Collector +0x20 uint32_t field_0x20
+// @field Collector +0x24 uint32_t field_0x24
+// @field Collector +0x28 uint8_t field_0x28
+// @field Collector +0x50 uint8_t field_0x50
+// @field Collector +0x60 uint8_t field_0x60
+// @field Collector +0x70 uint8_t field_0x70
+// @field Collector +0x80 uint8_t field_0x80
+// @field Collector +0x90 uint8_t field_0x90
+// @field Collector +0xa0 uint8_t field_0xa0
+
+
+void* __thiscall ext_006657F0(void* self, uint32_t arg);
+void* __thiscall ext_00482990(void* self, const void* src);
+void __thiscall ext_00484C00(void* self);
+void __thiscall ext_00486040(void* self, void* arg1, void* arg2, uint32_t arg3);
+
+extern uint32_t mem_0093C630;
+
+static void initEmptyVector(uint8_t* vec) {
+    lift_field<uint32_t>(vec, 0x04) = 0;
+    lift_field<uint32_t>(vec, 0x08) = 0;
+    lift_field<uint32_t>(vec, 0x0c) = 0;
+}
+
+void* __thiscall sub_00486430(void* self, uint32_t arg0, const void* arg1, uint32_t arg2) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x00) = mem_0093C630;
+    lift_field<uint32_t>(self, 0x10) = arg2;
+    lift_field<uint32_t>(self, 0x14) = arg0;
+
+    lift_field<uint32_t>(self, 0x1c) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00482990(base + 0x28, arg1);
+
+    uint8_t* vec50 = base + 0x50;
+    uint8_t* vec70 = base + 0x70;
+    uint8_t* vec90 = base + 0x90;
+
+    initEmptyVector(vec50);
+    initEmptyVector(base + 0x60);
+    initEmptyVector(vec70);
+    initEmptyVector(base + 0x80);
+    initEmptyVector(vec90);
+    initEmptyVector(base + 0xa0);
+
+    ext_00484C00(self);
+    ext_00486040(self, vec50, vec70, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec90)));
+
+    return self;
+}
+} // namespace lift_00486430
