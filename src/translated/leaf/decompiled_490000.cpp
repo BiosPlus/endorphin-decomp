@@ -4506,3 +4506,51 @@ void fn_004918D0(void* self) {
     lift_field<uint32_t>(self, 0x0C) = 0;
 }
 } // namespace lift_004918D0
+
+// [0x00493C90] sub_00493C90 (152 bytes)
+namespace lift_00493C90 {
+// Known callee 0x00493770: Container::clear (Resets two red-black trees to empty and erases all elements of two int32 vectors.)
+// Known callee 0x006A6C99: array constructor helper (base, elemSize, count, ctor, dtor), stdcall.
+void ext_00493770(void* self);
+void __stdcall ext_006A6C99(void* base, uint32_t elem_size, uint32_t count, void* ctor, void* dtor);
+
+// MSVCP80 std::string(const char*) constructor, reached through its IAT slot (thiscall).
+extern uint32_t mem_00924FE4;
+// String literal passed to the std::string constructor.
+extern uint32_t mem_00928B5D;
+
+// @name Unknown::construct
+// @class Unknown
+// @summary Zero-initialises the object header, stores a1, default-constructs a std::string at +0x14, two 0x10-byte and two 0xC-byte element arrays, then clears containers.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 std::string field_0x14
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x50 uint8_t field_0x50
+void fn_00493C90(void* self, int32_t a1) {
+    using StringCtorFn = void(__thiscall*)(void*, const char*);
+
+    lift_field<int32_t>(self, 0x00) = 0;
+    lift_field<int32_t>(self, 0x04) = a1;
+    lift_field<int32_t>(self, 0x08) = 0;
+    lift_field<int32_t>(self, 0x0C) = 0;
+    lift_field<int32_t>(self, 0x10) = 0;
+
+    auto string_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    string_ctor(&lift_field<uint8_t>(self, 0x14),
+                reinterpret_cast<const char*>(&mem_00928B5D));
+
+    ext_006A6C99(&lift_field<uint8_t>(self, 0x30), 0x10, 2,
+                 reinterpret_cast<void*>(uintptr_t{0x6A0670}),
+                 reinterpret_cast<void*>(uintptr_t{0x436F30}));
+
+    ext_006A6C99(&lift_field<uint8_t>(self, 0x50), 0x0C, 2,
+                 reinterpret_cast<void*>(uintptr_t{0x493C60}),
+                 reinterpret_cast<void*>(uintptr_t{0x493970}));
+
+    ext_00493770(self);
+}
+} // namespace lift_00493C90
