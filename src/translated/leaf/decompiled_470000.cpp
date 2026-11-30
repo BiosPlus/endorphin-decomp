@@ -5463,3 +5463,62 @@ void __thiscall fn_0047D970(void* self, void* target) {
     }
 }
 } // namespace lift_0047D970
+
+// [0x00477BB0] sub_00477BB0 (167 bytes)
+namespace lift_00477BB0 {
+// IAT slot holding MSVCR80!memmove_s (original: call dword ptr [0x9251ec]).
+extern void* mem_009251EC;
+
+// Metadata-only references (the CALLEES / RDATA lists name these, but the
+// bytes at 0x00477BB0 never call or read them). Taking the address has no
+// runtime effect; no fake calls are added so differential behaviour matches.
+extern void ext_0065C640();
+extern void ext_0065C650();
+extern void ext_0065D570();
+extern void ext_006620E0();
+extern int mem_00925134;
+
+// @name insertionSortFloatRange
+// @summary Insertion sort of a float32 array in [begin, end); a key smaller than the first element shifts the prefix with memmove_s.
+void fn_00477BB0(float* begin, float* end) {
+    using MemmoveSFn = int (*)(void* dst, size_t dst_size, const void* src, size_t count);
+
+    (void)&ext_0065C640;
+    (void)&ext_0065C650;
+    (void)&ext_0065D570;
+    (void)&ext_006620E0;
+    (void)&mem_00925134;
+
+    if (begin == end) {
+        return;
+    }
+    float* next = begin + 1;
+    if (next == end) {
+        return;
+    }
+    for (; next != end; ++next) {
+        const float key = *next;
+        if (key < *begin) {
+            // Shift [begin, next) up by one slot, then drop key at begin.
+            const ptrdiff_t count = next - begin;
+            if (count > 0) {
+                const size_t bytes = static_cast<size_t>(count) * sizeof(float);
+                auto memmove_s_fn = reinterpret_cast<MemmoveSFn>(mem_009251EC);
+                memmove_s_fn(begin + 1, bytes, begin, bytes);
+            }
+            *begin = key;
+        } else {
+            float* hole = next;
+            float* p = next - 1;
+            if (*p > key) {
+                do {
+                    *hole = *p;
+                    hole = p;
+                    --p;
+                } while (*p > key);
+            }
+            *hole = key;
+        }
+    }
+}
+} // namespace lift_00477BB0
