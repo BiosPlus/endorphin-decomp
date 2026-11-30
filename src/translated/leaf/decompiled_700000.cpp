@@ -7233,3 +7233,30 @@ extern void* __thiscall fn_00709040(void* self, void* node) {
     return created;
 }
 } // namespace lift_00709040
+
+// [0x00708BD0]
+namespace lift_00708BD0 {
+// @name deselectActiveEntries
+// @summary Iterates backwards over active entry slots and deselects each resolved sub-object item.
+
+
+extern uint8_t __thiscall ext_00712150(void* self);
+extern uint32_t __thiscall ext_00712160(void* self);
+extern uint32_t __thiscall ext_007121A0(void* self, int32_t index);
+extern uint32_t __thiscall ext_00711BC0(void* self);
+extern uint32_t __thiscall ext_00708C10(void* self, uint32_t target);
+
+void __stdcall sub_00708BD0(void* obj) {
+    if (ext_00712150(obj) != 0) {
+        return;
+    }
+
+    int32_t idx = static_cast<int32_t>(ext_00712160(obj)) - 1;
+    while (idx >= 0) {
+        uint32_t slotVal = ext_007121A0(obj, idx);
+        uint32_t subObj = ext_00711BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(slotVal)));
+        ext_00708C10(reinterpret_cast<void*>(static_cast<uintptr_t>(subObj)), slotVal);
+        --idx;
+    }
+}
+} // namespace lift_00708BD0
