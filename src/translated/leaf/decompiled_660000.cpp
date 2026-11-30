@@ -9351,3 +9351,66 @@ void* fn_00662D00(void* out, const void* a, const void* b) {
     return out;
 }
 } // namespace lift_00662D00
+
+// [0x00669210]
+namespace lift_00669210 {
+extern void ext_00669180();
+void* fn_00669180(void* self, void* out, const void* key);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern uint32_t ext_basic_string_find(const void* self, char ch, uint32_t pos);                    // mem_009250D8
+extern void* ext_basic_string_substr(void* ret, const void* self, uint32_t pos, uint32_t count);  // mem_00925120
+extern void* ext_basic_string_append(void* self, const void* rhs);                                 // mem_00924FD8
+extern void* ext_basic_string_copy_ctor(void* self, const void* src);                              // mem_00924FE0
+extern void ext_basic_string_dtor(void* self);                                                     // mem_00924FF4
+
+// IAT slots / rdata pointers referenced by the original indirect calls.
+extern int mem_009250D8;
+extern int mem_00925120;
+extern int mem_00924FD8;
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00924EC4;  // holds pointer to std::string::npos
+
+// @name Unknown::expandPercentTokens_00669210
+// @class Unknown
+// @summary Splits s at the first two '%' delimiters, replaces the delimited token with the value returned by fn_00669180, and returns prefix + value + suffix as a new std::string (or a copy of s if no '%' is present).
+void* fn_00669210(void* self, void* ret, const void* s) {
+    (void)&mem_009250D8;
+    (void)&mem_00925120;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+    (void)&ext_00669180;
+
+    const uint32_t npos = **reinterpret_cast<uint32_t* const*>(&mem_00924EC4);
+
+    const uint32_t p = ext_basic_string_find(s, '%', 0);
+    if (p == npos) {
+        ext_basic_string_copy_ctor(ret, s);
+        return ret;
+    }
+
+    alignas(8) uint8_t prefix[0x1C];  // std::string = s[0 .. p)
+    alignas(8) uint8_t mid[0x1C];     // std::string = token between the two '%'
+    alignas(8) uint8_t val[0x1C];     // std::string = value returned by fn_00669180
+    alignas(8) uint8_t tail[0x1C];    // std::string = s[q+1 .. npos)
+
+    ext_basic_string_substr(prefix, s, 0, p);
+    const uint32_t q = ext_basic_string_find(s, '%', p + 1);
+    ext_basic_string_substr(mid, s, p + 1, q - (p + 1));
+
+    void* v = fn_00669180(self, val, mid);
+    ext_basic_string_append(prefix, v);
+    ext_basic_string_dtor(val);
+
+    ext_basic_string_substr(tail, s, q + 1, npos);
+    ext_basic_string_append(prefix, tail);
+    ext_basic_string_dtor(tail);
+
+    ext_basic_string_copy_ctor(ret, prefix);
+    ext_basic_string_dtor(mid);
+    ext_basic_string_dtor(prefix);
+    return ret;
+}
+} // namespace lift_00669210
