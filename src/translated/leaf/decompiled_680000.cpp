@@ -5563,3 +5563,72 @@ void* fn_00682220() {
     return reinterpret_cast<void*>(&mem_00B5AC94);
 }
 } // namespace lift_00682220
+
+// [0x00687540]
+namespace lift_00687540 {
+// .rdata string literals used as lookup keys / comparison values
+extern const char mem_0098D8A4[];
+extern const char mem_0098D898[];
+extern const char mem_0098D888[];
+extern const char mem_0098D880[];
+extern const char mem_00953720[];
+extern const char mem_0098D874[];
+extern const char mem_0098D864[];
+
+// Data refs (IAT/global slots; address references only)
+extern int mem_00924FC0;
+extern int mem_00924FF4;
+
+// Callees (called directly)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void ext_004275E0(void* dst, void* obj);
+
+// @name Unknown::loadNamedStringsAndClassify
+// @class Unknown
+// @summary Looks up three named entries, copies two of them into std::string members at +0x78 and +0x94, then reads a string from a third entry and stores a 0-3 classification code at +0x70.
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x78 std::string field_0x78
+// @field Unknown +0x94 std::string field_0x94
+void fn_00687540(void* self, const char* name) {
+    (void)&ext_0063EFE0; (void)&ext_004275E0;
+    (void)&mem_0098D8A4; (void)&mem_0098D898; (void)&mem_0098D888; (void)&mem_0098D880;
+    (void)&mem_00953720; (void)&mem_0098D874; (void)&mem_0098D864;
+    (void)&mem_00924FC0; (void)&mem_00924FF4;
+
+    auto* base = static_cast<unsigned char*>(self);
+    auto* state = reinterpret_cast<uint32_t*>(base + 0x70);
+
+    // Entry 1 -> copied into the string at +0x78
+    void* e1 = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_0063EFE0(const_cast<char*>(name), mem_0098D8A4)));
+    ext_004275E0(base + 0x78, e1);
+
+    // Entry 2 -> copied into the string at +0x94
+    void* e2 = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_0063EFE0(const_cast<char*>(name), mem_0098D898)));
+    ext_004275E0(base + 0x94, e2);
+
+    *state = 0;
+
+    // Entry 3 -> its vtable slot 2 fills a temporary std::string
+    void* e3 = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_0063EFE0(const_cast<char*>(name), mem_0098D888)));
+    void** e3_vt = *reinterpret_cast<void***>(e3);
+    using vfn2_t = void (__thiscall*)(void* self_, std::string* out_);
+    std::string tmp;
+    reinterpret_cast<vfn2_t>(e3_vt[2])(e3, &tmp);
+
+    // Raw check of the temporary's word at +0x14 (skip classification if zero)
+    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(&tmp) + 0x14) != 0) {
+        if (tmp == mem_0098D880) {
+            *state = 0;
+        } else if (tmp == mem_00953720) {
+            *state = 1;
+        } else if (tmp == mem_0098D874) {
+            *state = 2;
+        } else if (tmp == mem_0098D864) {
+            *state = 3;
+        }
+    }
+}
+} // namespace lift_00687540
