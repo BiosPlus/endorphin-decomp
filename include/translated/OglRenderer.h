@@ -10,7 +10,7 @@
 // Recovered field layout for OglRenderer:
 namespace lifted_layout {
 struct OglRenderer_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x005333C0, 0x005373F0)
+    // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x005373F0)
     // +0x10  void*                    field_0x10  (evidence: 0x00536E50, 0x00536E80)
     // +0x1C  HWND                     field_0x1C  (evidence: 0x00532F60)
     // +0x24  HDC                      field_0x24  (evidence: 0x00533090, 0x005338B0, 0x00533910, 0x00536E50)
@@ -71,6 +71,7 @@ struct OglRenderer_Fields {
     // +0x458 float                    field_0x458  (evidence: 0x005332A0, 0x00533380)
     // +0x464 uint8_t                  field_0x464  (evidence: 0x00536D00)
     // +0x491 uint8_t                  field_0x491  (evidence: 0x00534350)
+    // +0x493 uint8_t                  field_0x493  (evidence: 0x00533100)
     // +0x498 uint32_t                 field_0x498  (evidence: 0x00533D10)
 };
 } // namespace lifted_layout

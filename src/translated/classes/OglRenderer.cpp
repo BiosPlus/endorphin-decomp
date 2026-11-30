@@ -672,3 +672,49 @@ void* fn_0052EEB0(void* self, void* src) {
     return ext_0053A3E0(obj, src);
 }
 } // namespace lift_0052EEB0
+
+// [0x00533100] OglRenderer::vfunc_87 (174 bytes)
+namespace lift_00533100 {
+// Known callee 0x00532C90: sub_00532C90 (This-adjustor thunk: adjusts `this` by +0x9C and tail-calls sub_00541000.)
+extern void __thiscall ext_00532C90(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void __fastcall ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void __fastcall ext_0065C650(void* self);
+// Known callee 0x0067ADD0: sub_0067AEE8 (Pops the return address into edi and returns, releasing 4 bytes of stack arguments.)
+extern void __cdecl ext_0067ADD0(uint32_t arg);
+
+// @name OglRenderer::vfunc_87
+// @class OglRenderer
+// @summary Takes a lock from a vtable-provided object, pumps ext_0067ADD0 while the busy flag at +0x493 is set, forwards its two stack arguments to ext_00532C90, runs two vtable hooks, then releases the lock. The original SEH frame (fs:[0]) is omitted.
+// @field OglRenderer +0x00 void* vtable
+// @field OglRenderer +0x493 uint8_t field_0x493
+void fn_00533100(void* self, uint32_t arg1, uint32_t arg2) {
+    // Vtable slot 0x1D8: returns the lock object.
+    void* vt = lift_field<void*>(self, 0);
+    using ReturnPtrThiscallFn = void* (__thiscall*)(void*);
+    using VoidThiscallFn = void(__thiscall*)(void*);
+    void* lock = reinterpret_cast<ReturnPtrThiscallFn>(lift_field<void*>(vt, 0x1D8))(self);
+
+    ext_0065C640(lock);
+
+    // Vtable slot 0x1DC: no arguments.
+    vt = lift_field<void*>(self, 0);
+    reinterpret_cast<VoidThiscallFn>(lift_field<void*>(vt, 0x1DC))(self);
+
+    // While the busy flag is set, pump ext_0067ADD0(5).
+    while (lift_field<uint8_t>(self, 0x493) != 0) {
+        ext_0067ADD0(5);
+    }
+
+    ext_00532C90(self, arg1, arg2);
+
+    // Vtable slots 0x1E0 and 0x154: no arguments.
+    vt = lift_field<void*>(self, 0);
+    reinterpret_cast<VoidThiscallFn>(lift_field<void*>(vt, 0x1E0))(self);
+    vt = lift_field<void*>(self, 0);
+    reinterpret_cast<VoidThiscallFn>(lift_field<void*>(vt, 0x154))(self);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00533100
