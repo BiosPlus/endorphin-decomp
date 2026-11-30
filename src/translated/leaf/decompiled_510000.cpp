@@ -3862,3 +3862,51 @@ bool __thiscall fn_0051C820(void* self, const float* a, const float* b, uint8_t 
     return false;
 }
 } // namespace lift_0051C820
+
+// [0x0051CE40]
+namespace lift_0051CE40 {
+// Callee 0x0051C8D0: __thiscall(this, const void* key_block) -> bool (callee pops 4 bytes).
+extern bool __thiscall ext_0051C8D0(void* self, const void* key_block);
+// Callee 0x00664840: formats a float into a std::string at the sret slot; returns the slot.
+extern void* ext_00664840(void* out_str, float value);
+// Callee 0x0051A270: returns the address of the lazily-initialized static string (cdecl, no args).
+extern void* ext_0051A270();
+// Callee 0x004142E0: __thiscall(this, arg1, arg2), two stack args.
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info).
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0051CE40 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name Vector::insertSortedKeyOrThrow_0051CE40
+// @class Vector
+// @summary Builds a 5-float key {*a, b[0..3]} and inserts it via 0x0051C8D0 if absent (returns true); otherwise returns false, or when flag is set formats *a into a message and throws.
+bool __thiscall fn_0051CE40(void* self, const float* a, const float* b, uint8_t flag) {
+    // Key block copied from *a and the four floats at b (asm stores these in a stack block).
+    float key_block[5];
+    key_block[0] = *a;
+    key_block[1] = b[0];
+    key_block[2] = b[1];
+    key_block[3] = b[2];
+    key_block[4] = b[3];
+
+    if (ext_0051C8D0(self, key_block)) {
+        return true;
+    }
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format *a into a std::string, build the exception object, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664840(str_buf, *a);
+    void* static_str = ext_0051A270();
+    ext_004142E0(exc_obj, static_str, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0051CE40);
+    return false;
+}
+} // namespace lift_0051CE40
