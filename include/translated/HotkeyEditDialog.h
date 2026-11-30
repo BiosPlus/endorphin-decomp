@@ -12,7 +12,7 @@ namespace lifted_layout {
 struct HotkeyEditDialog_Fields {
     // +0x0   uint32_t vtable          (0x0092E5E4)  (evidence: 0x00421C10)
     // +0x20  uint32_t                 m_hWnd  (evidence: 0x00421FB0)
-    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421FB0, 0x00422540) // CONFLICT: multiple definitions at +0x74
     // +0x74  unknown                  field_0x74  (evidence: 0x00421C10) // CONFLICT: multiple definitions at +0x74
     // +0x94  HWND                     field_0x94  (evidence: 0x00422130) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 field_0x94  (evidence: 0x00421FB0) // CONFLICT: multiple definitions at +0x94

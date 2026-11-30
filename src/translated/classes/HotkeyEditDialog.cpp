@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/HotkeyEditDialog.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
 
-// [0x00422130] HotkeyEditDialog::vfunc_66 (153 bytes)
+#include <string>
 namespace lift_00422130 {
 // Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (IAT jump thunk forwarding to MFC80!ord_5203.)
 extern void ext_006A5F7A();
@@ -141,3 +143,35 @@ uint32_t fn_00421FB0(void* self) {
     return 1;
 }
 } // namespace lift_00421FB0
+
+// [0x00422540] HotkeyEditDialog::vfunc_86 (134 bytes)
+namespace lift_00422540 {
+// @name HotkeyEditDialog::vfunc_86
+// @class HotkeyEditDialog
+// @summary Reads the hotkey text from the edit control at +0x74, passes it as a std::string to sub_00422270, and calls thunk_MFC80_ord_4735.
+// @field HotkeyEditDialog +0x74 uint8_t field_0x74
+
+
+extern void ext_006A6436(void* ctrl, void* out_cstring);
+extern void ext_00422270(void* self, void* str_ptr);
+extern void ext_006A5FB0(void* self);
+
+extern const char* (*mem_00924300)(void* cstring);
+extern void (*mem_00924FE4)(void* str_ptr, const char* cstr);
+extern void (*mem_00924FF4)(void* str_ptr);
+extern void (*mem_009242F4)(void* cstring);
+
+extern void fn_00422540(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    void* cstring_buf = nullptr;
+    ext_006A6436(reinterpret_cast<uint8_t*>(self) + 0x74, &cstring_buf);
+    const char* text = mem_00924300 ? mem_00924300(&cstring_buf) : "";
+    std::string hotkey_str(text ? text : "");
+    ext_00422270(self, &hotkey_str);
+    ext_006A5FB0(self);
+    if (mem_009242F4) {
+        mem_009242F4(&cstring_buf);
+    }
+}
+} // namespace lift_00422540
