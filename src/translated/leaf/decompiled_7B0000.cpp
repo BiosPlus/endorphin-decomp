@@ -6141,3 +6141,113 @@ void fn_007BFA70(void* self, int8_t* buf, int32_t n) {
     } while (rem > 0);
 }
 } // namespace lift_007BFA70
+
+// [0x007BBDC0] sub_007BBDC0 (329 bytes)
+namespace lift_007BBDC0 {
+// Known callee 0x0079AFE0: memset_impl (Fills a memory buffer with a byte value.)
+extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (a3 and the trailing args are varargs, read from &a3.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...);
+extern int mem_00AB1FEC;
+
+// @name Unknown::decodeL16Rle_007BBDC0
+// @class Unknown
+// @summary Two-pass (high byte, then low byte) RLE/literal decoder that ORs 16-bit L16 samples into a row buffer; on short data logs via hook and returns 0.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x164 int32_t row_index
+// @field Unknown +0x1CC uint32_t decoder_state
+// @field Unknown +0x1E0 uint32_t src_cursor
+// @field Unknown +0x1E4 int32_t src_remaining
+// @field L16DecoderState +0x00 uint32_t field_0x00
+// @field L16DecoderState +0x08 int32_t field_0x08
+// @field L16DecoderState +0x0C uint32_t field_0x0c
+// @field L16DecoderState +0x14 uint32_t flush_fn
+uint32_t fn_007BBDC0(void* self, uint32_t a2, int32_t a3) {
+    auto as_ptr = [](uint32_t v) -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+    };
+    auto as_u32 = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    auto or16 = [](uint8_t* p, uint16_t bits) {
+        uint16_t v;
+        std::memcpy(&v, p, sizeof v);
+        v = static_cast<uint16_t>(v | bits);
+        std::memcpy(p, &v, sizeof v);
+    };
+
+    uint8_t* state = as_ptr(lift_field<uint32_t>(self, 0x1CC));
+    int32_t q = a3 / lift_field<int32_t>(state, 0x08); // samples per row
+
+    uint32_t dst = (lift_field<uint32_t>(state, 0x00) == 1u)
+                       ? a2
+                       : lift_field<uint32_t>(state, 0x0C);
+    uint8_t* dstp = as_ptr(dst);
+    ext_0079AFE0(dstp, 0u, static_cast<uint32_t>(q) * 2u);
+
+    uint8_t* src = as_ptr(lift_field<uint32_t>(self, 0x1E0));
+    int32_t rem = lift_field<int32_t>(self, 0x1E4);
+
+    for (int shift = 8; shift >= 0; shift -= 8) {
+        int32_t pix = 0;
+        while (pix < q && rem > 0) {
+            uint8_t c = *src;
+            if (c < 0x80) {
+                // Literal run of c samples.
+                ++src;
+                --rem;
+                if (rem == 0) {
+                    break;
+                }
+                int32_t counter = c;
+                uint8_t* out = dstp + 2 * static_cast<ptrdiff_t>(pix);
+                while (counter > 0) {
+                    --counter;
+                    or16(out, static_cast<uint16_t>(*src << shift));
+                    out += 2;
+                    ++src;
+                    ++pix;
+                    --rem;
+                    if (rem == 0) {
+                        break;
+                    }
+                }
+            } else {
+                // Run of (c - 126) copies of the following sample byte.
+                int32_t n = static_cast<int32_t>(c) - 126;
+                uint16_t bits = static_cast<uint16_t>(src[1] << shift);
+                src += 2;
+                rem -= 2;
+                uint8_t* out = dstp + 2 * static_cast<ptrdiff_t>(pix);
+                for (int32_t k = 0; k < n; ++k) {
+                    or16(out, bits);
+                    out += 2;
+                }
+                pix += n;
+            }
+        }
+
+        if (pix != q) {
+            // Not enough data for this row: report via hook (a3 = row, then short count).
+            int32_t shortBy = q - pix;
+            ext_0079B140(lift_field<uint32_t>(self, 0x00),
+                         as_u32(&mem_00AB1FEC),
+                         static_cast<uint32_t>(lift_field<int32_t>(self, 0x164)),
+                         shortBy);
+            lift_field<uint32_t>(self, 0x1E0) = as_u32(src);
+            lift_field<int32_t>(self, 0x1E4) = rem;
+            return 0u;
+        }
+    }
+
+    // Success: hand off to state->flush(state, a2, q).
+    using FlushFn = void (*)(void*, uint32_t, int32_t);
+    auto flush = reinterpret_cast<FlushFn>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(state, 0x14)));
+    flush(state, a2, q);
+
+    lift_field<uint32_t>(self, 0x1E0) = as_u32(src);
+    lift_field<int32_t>(self, 0x1E4) = rem;
+    return 1u;
+}
+} // namespace lift_007BBDC0
