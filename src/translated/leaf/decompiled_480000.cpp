@@ -6016,3 +6016,80 @@ void __thiscall sub_00482080(void* thisp, uint32_t index, uint32_t value)
     }
 }
 } // namespace lift_00482080
+
+// [0x0048F0F0]
+namespace lift_0048F0F0 {
+// @name copyTreeMap
+// @summary Clears the destination tree map and copies all entries from the source tree map by cloning each value.
+// @field TreeMap +0x04 void* head
+// @field TreeMap +0x08 uint32_t size
+
+
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+void __thiscall ext_005A0910(void* self, void* first_cont, void* first_node, void* last_cont, void* last_node);
+void __thiscall ext_005AE480(void* self, void* node);
+void* __thiscall ext_0048EE20(void* self, void* out, MsvcString arg_str);
+void __thiscall ext_00673C20(void* iter);
+extern void(__cdecl* mem_00925134)();
+extern void(__thiscall* mem_00924FE0)(void* self, const void* other);
+
+struct TreeIterator {
+    uint8_t* container;
+    uint8_t* node;
+};
+
+void __stdcall sub_0048F0F0(uint8_t* dst, uint8_t* src) {
+    uint8_t* head = *reinterpret_cast<uint8_t**>(dst + 0x04);
+    uint8_t* first = *reinterpret_cast<uint8_t**>(head);
+    ext_005A0910(dst, dst, first, dst, head);
+
+    head = *reinterpret_cast<uint8_t**>(dst + 0x04);
+    uint8_t* root = *reinterpret_cast<uint8_t**>(head + 0x04);
+    ext_005AE480(dst, root);
+
+    head = *reinterpret_cast<uint8_t**>(dst + 0x04);
+    *reinterpret_cast<uint8_t**>(head + 0x04) = head;
+    head = *reinterpret_cast<uint8_t**>(dst + 0x04);
+    *reinterpret_cast<uint32_t*>(dst + 0x08) = 0;
+    *reinterpret_cast<uint8_t**>(head) = head;
+    head = *reinterpret_cast<uint8_t**>(dst + 0x04);
+    *reinterpret_cast<uint8_t**>(head + 0x08) = head;
+
+    uint8_t* src_head = *reinterpret_cast<uint8_t**>(src + 0x04);
+    TreeIterator it{src, *reinterpret_cast<uint8_t**>(src_head)};
+
+    for (;;) {
+        uint8_t* end_node = *reinterpret_cast<uint8_t**>(src + 0x04);
+        if (it.container == nullptr || it.container != src) {
+            mem_00925134();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+            mem_00925134();
+        }
+
+        void* obj = *reinterpret_cast<void**>(it.node + 0x28);
+        using CloneFn = void*(__thiscall*)(void*);
+        CloneFn clone_fn = (*reinterpret_cast<CloneFn**>(obj))[4];
+        void* cloned = clone_fn(obj);
+
+        if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+            mem_00925134();
+        }
+
+        MsvcString arg_str;
+        mem_00924FE0(&arg_str, it.node + 0x0C);
+        ext_0048EE20(dst, cloned, arg_str);
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_0048F0F0
