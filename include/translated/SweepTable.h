@@ -8,10 +8,10 @@
 // Recovered field layout for SweepTable:
 namespace lifted_layout {
 struct SweepTable_Fields {
-    // +0x4   uint8_t                  target_count  (evidence: 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0xC   int32_t                  item_count  (evidence: 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x10  uint8_t*                 items  (evidence: 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x20  uint8_t*                 pair_counts  (evidence: 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x2C  void*                    pair_table  (evidence: 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0x4   uint8_t                  target_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0xC   int32_t                  item_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0x10  uint8_t*                 items  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0x20  uint8_t*                 pair_counts  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0x2C  void*                    pair_table  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
 };
 } // namespace lifted_layout
