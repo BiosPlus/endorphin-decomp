@@ -6300,3 +6300,94 @@ extern void* __fastcall fn_00447290(void* self, int edx_unused) {
     return self;
 }
 } // namespace lift_00447290
+
+// [0x00448C90] sub_00448C90 (312 bytes)
+namespace lift_00448C90 {
+// Known callee 0x006B4440: returns the object at the +0xC8 member (accessor).
+extern void* ext_006B4440(void* self);
+// Known callee 0x00448BF0: ApplyAngleUnitMode (Resolves an object's angle-unit mode (1/2/3/other) and returns a scaled or fallback double, using ConvertAngleUnits for mode 3.)
+extern double ext_00448BF0(void* self, double value);
+// Callee 0x006A6DE0 (171B): no stack args; returns an int status used as a +/-1 adjustment.
+extern int32_t ext_006A6DE0();
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, const char* text);
+
+// Import IAT slots (indirect calls through these addresses).
+extern uintptr_t mem_00924300; // MFC80!ord_876   (CString -> LPCSTR)
+extern uintptr_t mem_00925220; // MSVCR80!strtol
+extern uintptr_t mem_00924FF0; // MSVCP80 basic_string::c_str
+extern uintptr_t mem_009242F8; // MFC80!ord_784   (CString assign from LPCSTR)
+extern uintptr_t mem_00924FF4; // MSVCP80 basic_string dtor
+extern uintptr_t mem_00924494; // MFC80!ord_297   (CString copy)
+extern uintptr_t mem_009242F4; // MFC80!ord_578   (CString dtor)
+
+// @name Unknown::formatAngleAndSetControl_00448C90
+// @class Unknown
+// @summary Parses the numeric string from the object at +0xC8 via strtol, adjusts it by ApplyAngleUnitMode and a +/-1 sign step, formats the result and forwards the text to the MFC control at +0x5C.
+// @field Unknown +0x5C <object> field_0x5C
+// @field Unknown +0xC8 void* field_0xC8
+void fn_00448C90(void* self, uint32_t negate) {
+    using StrGetFn = void (*)(void* self, void* out);
+    using CStrFn = const char* (*)(void* self, void* dst, int32_t base);
+    using Strtol1Fn = int32_t (*)(const char* text);
+    using CStrOfFn = const char* (*)(void* self);
+    using AssignFn = void (*)(void* self, const char* text);
+    using CopyFn = void (*)(void* self, void* src);
+    using DtorFn = void (*)(void* self);
+
+    auto ord876 = reinterpret_cast<CStrFn>(mem_00924300);
+    auto strtol1 = reinterpret_cast<Strtol1Fn>(mem_00925220);
+    auto c_str = reinterpret_cast<CStrOfFn>(mem_00924FF0);
+    auto ord784 = reinterpret_cast<AssignFn>(mem_009242F8);
+    auto str_dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto ord297 = reinterpret_cast<CopyFn>(mem_00924494);
+    auto cstr_dtor = reinterpret_cast<DtorFn>(mem_009242F4);
+
+    // Stage 1: read the numeric text from the +0xC8 object (vtable slot 2) and parse it.
+    void* obj = ext_006B4440(lift_field<void*>(self, 0xC8));
+    uint8_t text[0x1C]{};
+    auto get_text = [](void* o, void* out) {
+        auto slot = reinterpret_cast<StrGetFn>((*reinterpret_cast<void***>(o))[2]);
+        slot(o, out);
+    };
+    get_text(obj, text);
+    uint32_t scratch = 0;
+    int32_t iv = strtol1(ord876(text, &scratch, 10));
+
+    // Stage 2: scale by the angle-unit mode (result unused by this path), then
+    // apply the +/-1 step, negated when the flag argument is non-zero.
+    ext_00448BF0(self, static_cast<double>(iv));
+    int32_t step = ext_006A6DE0();
+    if (step == 0) {
+        step = 1;
+    }
+    if ((negate & 0xFFu) != 0) {
+        step = -step;
+    }
+    iv += step;
+
+    // Stage 3: format to a std::string and assign its C string into the text object.
+    uint8_t formatted[0x1C]{};
+    void* fmt = ext_00404F00(formatted, iv);
+    ord784(text, c_str(fmt));
+    str_dtor(formatted);
+
+    // Stage 4: copy the text into a second object and forward it to the control at +0x5C.
+    void* obj2 = ext_006B4440(lift_field<void*>(self, 0xC8));
+    uint8_t copy[4]{};
+    ord297(copy, text);
+    auto vt3 = reinterpret_cast<DtorFn>((*reinterpret_cast<void***>(obj2))[3]);
+    vt3(obj2);
+
+    void* obj3 = ext_006B4440(lift_field<void*>(self, 0xC8));
+    uint8_t tail[0x1C]{};
+    get_text(obj3, tail);
+    const char* out_text = ord876(tail, &scratch, 10);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x5C, out_text);
+
+    cstr_dtor(tail);
+    cstr_dtor(text);
+}
+} // namespace lift_00448C90
