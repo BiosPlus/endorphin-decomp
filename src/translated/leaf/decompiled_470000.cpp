@@ -6438,3 +6438,108 @@ uint32_t __stdcall fn_004750C0(void* vec, void* tree) {
     }
 }
 } // namespace lift_004750C0
+
+// [0x0047A5C0]
+namespace lift_0047A5C0 {
+extern void (*mem_00925134)();
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
+extern void __thiscall ext_00478410(void* self, void* range);
+extern void __thiscall ext_00528B60(void* self);
+extern void __thiscall ext_00587470(void* self, uint32_t nodeAddr);
+extern void __thiscall ext_00536230(uint8_t* self, const void* owner1, uint32_t* first, const void* owner2, uint32_t* last);
+
+// @name clearOwnedNodesAt30
+// @summary Notifies an optional listener, detaches and destroys all owned nodes in the vector at +0x30, and clears it.
+// @field Self +0x34 uint32_t* vecBegin
+// @field Self +0x38 uint32_t* vecEnd
+// @field Self +0x58 void* listener
+
+void __thiscall sub_0047A5C0(void* self) {
+    uint8_t* selfBytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* vec = selfBytes + 0x30;
+
+    void* listener = *reinterpret_cast<void**>(selfBytes + 0x58);
+    if (listener != nullptr) {
+        ext_00478410(listener, vec);
+    }
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t* vecEnd = *reinterpret_cast<uint32_t**>(vec + 0x8);
+        if (*reinterpret_cast<uint32_t**>(vec + 0x4) > vecEnd) {
+            mem_00925134();
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (it == vecEnd) {
+            break;
+        }
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+
+        uint8_t* node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        ext_00528B60(node + 0xC);
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+
+        node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (*reinterpret_cast<uint32_t*>(node + 0x94) != 0) {
+            if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+                mem_00925134();
+            }
+            if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+                mem_00925134();
+            }
+            uint32_t nodeAddr = *it;
+            void* parent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(nodeAddr)) + 0x94);
+            ext_00587470(parent, nodeAddr);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    uint32_t* last = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t**>(vec + 0x4) > last) {
+        mem_00925134();
+    }
+    uint32_t* first = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (first > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    ext_00536230(vec, vec, first, vec, last);
+
+    uint32_t* endPtr = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t**>(vec + 0x4) > endPtr) {
+        mem_00925134();
+    }
+    uint32_t* beginPtr = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    if (beginPtr > *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+        mem_00925134();
+    }
+
+    if (beginPtr != endPtr) {
+        int32_t count = static_cast<int32_t>(*reinterpret_cast<uint8_t**>(vec + 0x8) - reinterpret_cast<uint8_t*>(endPtr)) >> 2;
+        size_t bytes = static_cast<size_t>(count) * 4;
+        uint32_t* newEnd = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(beginPtr) + bytes);
+        if (count > 0) {
+            mem_009251EC(beginPtr, bytes, endPtr, bytes);
+        }
+        *reinterpret_cast<uint32_t**>(vec + 0x8) = newEnd;
+    }
+}
+} // namespace lift_0047A5C0
