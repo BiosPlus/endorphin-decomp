@@ -4774,3 +4774,21 @@ uint64_t fn_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi) {
     return qHat;
 }
 } // namespace lift_00852700
+
+// [0x0085C350] sub_0085C350 (64 bytes)
+namespace lift_0085C350 {
+// Known callee 0x00852700: udiv64_00852700 (Unsigned 64-bit division N / D returning the 64-bit quotient (args: N.lo, N.hi, D.lo, D.hi).)
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+// Known callee 0x00859360: mul64 (Multiplies two 64-bit integers and returns the 64-bit product.)
+extern uint64_t ext_00859360(uint64_t a, uint64_t b);
+
+// @name umod64_0085C350
+// @summary Unsigned 64-bit remainder N % D computed as N - (N / D) * D (args: N.lo, N.hi, D.lo, D.hi).
+uint64_t fn_0085C350(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi) {
+    const uint64_t n = (static_cast<uint64_t>(nHi) << 32) | nLo;
+    const uint64_t d = (static_cast<uint64_t>(dHi) << 32) | dLo;
+    const uint64_t q = ext_00852700(nLo, nHi, dLo, dHi);
+    const uint64_t prod = ext_00859360(q, d);
+    return n - prod;
+}
+} // namespace lift_0085C350
