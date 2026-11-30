@@ -5477,3 +5477,77 @@ static void helper_0072D1F0() {
     mem_00B602A0 = -(*mem_00925284);
 }
 } // namespace lift_0072CFB0
+
+// [0x00728AD0]
+namespace lift_00728AD0 {
+// @name quoteStringIfNeeded
+// @summary Wraps a C string in double quotes if it has unmatched quotes or contains delimiter/whitespace characters, returning the result in out.
+
+extern const uint8_t mem_00AAD068[];
+extern const uint8_t mem_00AAD0C4[];
+
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+extern int32_t __thiscall ext_006BA660(const void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA920(void* self, void* dst, uint32_t count);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern int32_t __thiscall ext_006BA320(void* self, const char* control, uint32_t startPos);
+
+extern void* __stdcall fn_00728AD0(const char* s, void* out) {
+    uint8_t str[0x4c];
+    uint8_t tmp[0x4c];
+
+    ext_006B9D80(str, s);
+
+    if (ext_006B9950(str) == 0) {
+        const char* quote = reinterpret_cast<const char*>(mem_00AAD068);
+
+        void* first = ext_006BA890(str, tmp, 1);
+        bool startsWithQuote = (ext_006BA660(first, quote) == 0);
+        ext_006B9D70(tmp);
+
+        if (startsWithQuote) {
+            void* last = ext_006BA920(str, tmp, 1);
+            bool missingEndQuote = (ext_006BA660(last, quote) != 0);
+            ext_006B9D70(tmp);
+            if (missingEndQuote) {
+                ext_006BA220(str, quote);
+            }
+        } else {
+            void* last = ext_006BA920(str, tmp, 1);
+            bool endsWithQuote = (ext_006BA660(last, quote) == 0);
+            ext_006B9D70(tmp);
+
+            if (endsWithQuote) {
+                void* first2 = ext_006BA890(str, tmp, 1);
+                bool missingStartQuote = (ext_006BA660(first2, quote) != 0);
+                ext_006B9D70(tmp);
+                if (missingStartQuote) {
+                    ext_006B9D20(tmp, str);
+                    ext_006B9EC0(str, quote);
+                    ext_006BA1C0(str, tmp);
+                    ext_006B9D70(tmp);
+                }
+            } else {
+                const char* delims = reinterpret_cast<const char*>(mem_00AAD0C4);
+                if (ext_006BA320(str, delims, 0) != -1) {
+                    ext_006B9D20(tmp, str);
+                    ext_006B9EC0(str, quote);
+                    ext_006BA1C0(str, tmp);
+                    ext_006BA220(str, quote);
+                    ext_006B9D70(tmp);
+                }
+            }
+        }
+    }
+
+    ext_006B9D20(out, str);
+    ext_006B9D70(str);
+    return out;
+}
+} // namespace lift_00728AD0
