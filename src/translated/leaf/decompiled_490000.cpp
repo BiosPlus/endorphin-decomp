@@ -6578,3 +6578,99 @@ void* fn_0049F300(void* self, void* src) {
     return self;
 }
 } // namespace lift_0049F300
+
+// [0x00495F90] sub_00495F90 (405 bytes)
+namespace lift_00495F90 {
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_0040ECB0(void* self, const void* value);
+extern void* ext_005860B0(void* self, const void* arg);
+extern void* ext_006A6E9E(void* inptr, int32_t vfdelta, void* srctype, void* targettype, int32_t isreference);
+
+extern void (*mem_00925134)(void);
+extern bool (*mem_00924FC0)(const void* str, const char* cstr);
+extern void (__thiscall *mem_00924FE4)(void* self, const char* cstr);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern const char* mem_00A34654;
+extern const char* mem_00A34650;
+
+// @name populateStringListFromMatchingElement
+// @summary Clears the output string vector, appends a default/sentinel string based on arg1, and if arg1 matches a dynamically-castable element in arg2, appends the vtable+0x24 strings of its matching sub-elements.
+// @field StringVector +0x04 uint32_t begin
+// @field StringVector +0x08 uint32_t end
+// @field Element +0x80 uint32_t children_begin
+// @field Element +0x84 uint32_t children_end
+void fn_00495F90(void* out_vec, const void* target_name, void* container) {
+    const uintptr_t out_addr = reinterpret_cast<uintptr_t>(out_vec);
+
+    auto rd32 = [](uintptr_t base, uintptr_t off) -> uint32_t {
+        return *reinterpret_cast<const uint32_t*>(base + off);
+    };
+
+    uint32_t first = rd32(out_addr, 0x04);
+    uint32_t last = rd32(out_addr, 0x08);
+    if (first > last) mem_00925134();
+    first = rd32(out_addr, 0x04);
+    if (first > rd32(out_addr, 0x08)) mem_00925134();
+
+    uint32_t sret_pair[2] = {0, 0};
+    ext_00406510(out_vec,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
+                 static_cast<uint32_t>(out_addr),
+                 first,
+                 static_cast<uint32_t>(out_addr),
+                 last);
+
+    if (mem_00924FC0(target_name, mem_00A34654)) {
+        uint8_t tmp_str[28];
+        mem_00924FE4(tmp_str, mem_00A34654);
+        ext_0040ECB0(out_vec, tmp_str);
+        mem_00924FF4(tmp_str);
+        return;
+    }
+
+    {
+        uint8_t tmp_str[28];
+        mem_00924FE4(tmp_str, mem_00A34650);
+        ext_0040ECB0(out_vec, tmp_str);
+        mem_00924FF4(tmp_str);
+    }
+
+    if (!container) return;
+
+    void* found = ext_005860B0(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(container) + 0x04), target_name);
+    void* cast_obj = ext_006A6E9E(found,
+                                  0,
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BCu)),
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A30158u)),
+                                  0);
+    if (!cast_obj) return;
+
+    const uintptr_t obj_addr = reinterpret_cast<uintptr_t>(cast_obj);
+    uint32_t cur = rd32(obj_addr, 0x80);
+    if (cur > rd32(obj_addr, 0x84)) mem_00925134();
+
+    while (true) {
+        uint32_t end = rd32(obj_addr, 0x84);
+        if (rd32(obj_addr, 0x80) > end) mem_00925134();
+        if (cur == end) break;
+
+        if (cur >= rd32(obj_addr, 0x84)) mem_00925134();
+        void* child = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        void* cast_child = ext_006A6E9E(child,
+                                        0,
+                                        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BCu)),
+                                        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A30158u)),
+                                        0);
+        if (cast_child) {
+            if (cur >= rd32(obj_addr, 0x84)) mem_00925134();
+            void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+            uintptr_t vtbl = *reinterpret_cast<const uintptr_t*>(elem);
+            auto get_name = *reinterpret_cast<const void* (__thiscall **)(void*)>(vtbl + 0x24);
+            ext_0040ECB0(out_vec, get_name(elem));
+        }
+
+        if (cur >= rd32(obj_addr, 0x84)) mem_00925134();
+        cur += 4;
+    }
+}
+} // namespace lift_00495F90

@@ -63,6 +63,8 @@ struct Element_Fields {
     // +0x3C  std::string              field_0x3C  (evidence: 0x00404EA0)
     // +0x40  double                   field_0x40  (evidence: 0x00621090)
     // +0x54  std::string              str3  (evidence: 0x00556740)
+    // +0x80  uint32_t                 children_begin  (evidence: 0x00495F90)
+    // +0x84  uint32_t                 children_end  (evidence: 0x00495F90)
     // +0x22C DWORD                    field_0x22c  (evidence: 0x004D9C60)
     // +0x234 void*                    field_0x234  (evidence: 0x004CC610)
 };
