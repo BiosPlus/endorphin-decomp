@@ -4646,3 +4646,70 @@ void fn_0051F6A0(void* self) {
 }
 } // namespace lift_00559C80
 } // namespace lift_0051F6A0
+
+// [0x0065BE20] sub_0065BE20 (176 bytes)
+namespace lift_0065BE20 {
+// Known callee 0x007C76A0: sub_007C76A0 (Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).)
+extern void ext_007C76A0(void* self, float value);
+// Known callee 0x007C76B0: fn_007C76B0_storeFloatToTwoFields (Stores a float argument into two float fields (+0x268 and +0x208) of the object pointed to by self.)
+extern void ext_007C76B0(void* self, float value);
+// Known callee 0x007C76D0: sub_007C76D0 (Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).)
+extern void ext_007C76D0(void* self, DWORD value);
+// Callee 0x007C76E0: sub_007C76E0 (35B), called with 4 stack args (ptr, float, float, float).
+extern void ext_007C76E0(void* self, float a, float b, float c);
+// Known callee 0x007C8490: Unknown::setField44IfBit0Clear (Sets the 32-bit field at +0x44 if bit 0 of +0x9C is clear.)
+// Called with 5 stack args (DWORD, DWORD, float, float, DWORD); returns DWORD in eax.
+extern DWORD ext_007C8490(DWORD a, DWORD b, float c, float d, DWORD e);
+extern int mem_0093F7B8;
+
+// @name Unknown::refreshAndDispatchSetters_0065BE20
+// @class Unknown
+// @summary Zeroes +0x04, calls 0x007C8490 with fields and arg, then forwards values to setters if they differ from -1.0f.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 DWORD field_0x34
+// @field Unknown +0x38 DWORD field_0x38
+// @field Unknown +0x40 DWORD field_0x40
+void fn_0065BE20(void* self, DWORD arg) {
+    const float kNegOne = std::bit_cast<float>(mem_0093F7B8);
+
+    lift_field<float>(self, 0x04) = 0.0f;
+
+    const DWORD ecxVal = lift_field<DWORD>(self, 0x10);
+    const DWORD edxVal = lift_field<DWORD>(self, 0x0C);
+    const float f30 = lift_field<float>(self, 0x30);
+    lift_field<DWORD>(self, 0x34) = 0;
+    const float f2c = lift_field<float>(self, 0x2C);
+    lift_field<DWORD>(self, 0x38) = 0;
+
+    const DWORD r = ext_007C8490(edxVal, ecxVal, f2c, f30, arg);
+    lift_field<DWORD>(self, 0x40) = r;
+
+    ext_007C76D0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), 0);
+
+    // Reload +0x40 after the call: the original re-reads it from memory.
+    const float f28 = lift_field<float>(self, 0x28);
+    void* const obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(self, 0x40)));
+    const float f24 = lift_field<float>(self, 0x24);
+    const float f20 = lift_field<float>(self, 0x20);
+    ext_007C76E0(obj1, f20, f24, f28);
+
+    if (lift_field<float>(self, 0x18) != kNegOne) {
+        void* const obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(self, 0x40)));
+        ext_007C76B0(obj2, lift_field<float>(self, 0x18));
+    }
+
+    if (lift_field<float>(self, 0x14) != kNegOne) {
+        void* const obj3 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(self, 0x40)));
+        ext_007C76A0(obj3, lift_field<float>(self, 0x14));
+    }
+}
+} // namespace lift_0065BE20
