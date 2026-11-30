@@ -5948,3 +5948,95 @@ bool fn_007CE340(
     return true;
 }
 } // namespace lift_007CE340
+
+// [0x007C84E0]
+namespace lift_007C84E0 {
+// @name initCollisionContext_007C84E0
+// @summary Allocates and initializes a 0xB4-byte collision/solver context structure, its buffers, triangle geometry, and sub-objects.
+
+    void* __cdecl ext_007D7A20(void);
+    void __cdecl ext_006A6E8C(void* dst, int val, uint32_t size);
+    void __cdecl ext_007DC880(void* self);
+    void __cdecl ext_007DC860(void* self);
+    void __cdecl ext_007DAE10(void* self);
+    void __cdecl ext_007DB520(void* self);
+    void __cdecl ext_007DB0B0(void* geom, void* alloc);
+    void __cdecl ext_007DB190(void* geom, const float* v0, const float* v1, const float* v2);
+    uint32_t __cdecl ext_007DB4C0(void* self, void* geom, float a2);
+    void* __cdecl ext_007DAE50(void* self);
+
+    extern uint32_t mem_00AB28B8;
+    extern double mem_0099D220;
+
+typedef void* (__cdecl *AllocFn_t)(uint32_t size);
+typedef void (__cdecl *SubInitFn_t)(void* dst, void* src, uint32_t size, uint32_t zero, void* alloc);
+
+extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float scale, void** alloc) {
+    AllocFn_t alloc_fn = reinterpret_cast<AllocFn_t>(*alloc);
+    uint8_t* self = static_cast<uint8_t*>(alloc_fn(0xB4));
+
+    *reinterpret_cast<void**>(self + 0xB0) = alloc;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
+    *reinterpret_cast<void**>(self + 0xAC) = ext_007D7A20();
+
+    uint32_t n = static_cast<uint32_t>(count + 9);
+    *reinterpret_cast<uint32_t*>(self + 0x00) = n;
+    *reinterpret_cast<uint32_t*>(self + 0x04) = 0;
+
+    uint32_t buf1_size = n * 40;
+    void* buf1 = reinterpret_cast<AllocFn_t>(*alloc)(buf1_size);
+    *reinterpret_cast<void**>(self + 0x20) = buf1;
+    ext_006A6E8C(buf1, 0, (*reinterpret_cast<uint32_t*>(self + 0x00)) * 40);
+
+    SubInitFn_t sub_init = reinterpret_cast<SubInitFn_t>(static_cast<uintptr_t>(mem_00AB28B8));
+    sub_init(self + 0x4C, src1, 0x80, 0, alloc);
+    sub_init(self + 0x6C, src2, 0x38, 0, alloc);
+
+    uint32_t n_cur = *reinterpret_cast<uint32_t*>(self + 0x00);
+    uint32_t buf2_size = n_cur * n_cur * 24;
+    void* buf2 = reinterpret_cast<AllocFn_t>(*alloc)(buf2_size);
+    *reinterpret_cast<void**>(self + 0x28) = buf2;
+    uint32_t n_cur2 = *reinterpret_cast<uint32_t*>(self + 0x00);
+    ext_006A6E8C(buf2, 0, n_cur2 * n_cur2 * 24);
+    *reinterpret_cast<uint32_t*>(self + 0x2C) = 0;
+
+    uint32_t* pair = static_cast<uint32_t*>(reinterpret_cast<AllocFn_t>(*alloc)(0x08));
+    *reinterpret_cast<uint32_t**>(self + 0xA4) = pair;
+    pair[0] = 4;
+    (*reinterpret_cast<uint32_t**>(self + 0xA4))[1] = 0;
+    *reinterpret_cast<uint32_t**>(self + 0xA8) = *reinterpret_cast<uint32_t**>(self + 0xA4);
+
+    double d_scale = static_cast<double>(scale);
+    double d_const = mem_0099D220;
+    *reinterpret_cast<uint32_t*>(self + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x1C) = 0;
+    *reinterpret_cast<float*>(self + 0x8C) = static_cast<float>(d_const * d_scale);
+    *reinterpret_cast<float*>(self + 0xA0) = static_cast<float>(d_scale);
+
+    ext_007DC880(self);
+    ext_007DC860(self);
+    ext_007DAE10(self);
+    ext_007DB520(self);
+
+    float zero_vec[3] = {0.0f, 0.0f, 0.0f};
+    uint8_t geom[0x28];
+    *reinterpret_cast<uint32_t*>(geom + 0x20) = 6;
+    *reinterpret_cast<uint32_t*>(geom + 0x1C) = 2;
+    *reinterpret_cast<uint32_t*>(geom + 0x18) = 3;
+
+    ext_007DB0B0(geom, *reinterpret_cast<void**>(self + 0xB0));
+    ext_007DB190(geom, zero_vec, zero_vec, zero_vec);
+
+    *reinterpret_cast<uint32_t*>(self + 0x14) = ext_007DB4C0(self, geom, 0.0f);
+    *reinterpret_cast<void**>(self + 0x10) = ext_007DAE50(self);
+
+    *reinterpret_cast<uint32_t*>(self + 0x90) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x9C) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x94) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x98) = 0;
+
+    return self;
+}
+} // namespace lift_007C84E0
