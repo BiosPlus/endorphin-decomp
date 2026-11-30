@@ -7767,3 +7767,127 @@ void* __thiscall fn_005AFB30(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
     return self;
 }
 } // namespace lift_005AFB30
+
+// [0x005A9970] sub_005A9970 (578 bytes)
+namespace lift_005A9970 {
+extern uint32_t mem_00924FF4;
+
+struct TreeIter_005A9970 {
+    void* cont;
+    void* node;
+};
+
+extern TreeIter_005A9970* ext_004AE420(void* self, TreeIter_005A9970* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* p);
+extern void ext_00495AB0(void* self);
+extern void ext_00493D90(void* self);
+extern void ext_00675650(void* self);
+extern void ext_005A6650(void* self);
+extern void ext_0060B2B0(void* self);
+extern void ext_005A66D0(void* self);
+extern void ext_005B1870(void* self);
+extern void ext_005EF450(void* self);
+extern void ext_00401D20(void* self);
+extern void ext_0065C660(void* self);
+
+static inline void call_virtual_dtor(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using DtorFn = void (*)(void*, int);
+    reinterpret_cast<DtorFn>(vtable[0])(obj, 1);
+}
+
+// @name Unknown::destroy_005A9970
+// @class Unknown
+// @summary Destructor that resets vtables, clears owned tree/vector/pointer/string members, and runs base teardowns.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x10 uint32_t vtable_0x10
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x158 uint32_t vtable_0x158
+// @field Unknown +0x15C uint32_t vtable_0x15C
+// @field Unknown +0x160 uint8_t subobj_0x160
+// @field Unknown +0x458 uint8_t str_0x458
+// @field Unknown +0x474 uint8_t str_0x474
+// @field Unknown +0x490 uint8_t str_0x490
+// @field Unknown +0x4AC uint8_t str_0x4AC
+// @field Unknown +0x4F8 uint8_t geometry_0x4F8
+// @field Unknown +0x544 uint8_t node_0x544
+// @field Unknown +0x550 uint8_t node_0x550
+// @field Unknown +0x55C uint8_t node_0x55C
+// @field Unknown +0x568 uint8_t node_0x568
+// @field Unknown +0x574 uint8_t node_0x574
+// @field Unknown +0x580 uint8_t node_0x580
+// @field Unknown +0x58C uint8_t node_0x58C
+// @field Unknown +0x598 uint8_t node_0x598
+// @field Unknown +0x5A4 uint8_t node_0x5A4
+// @field Unknown +0x5B0 uint8_t subobj_0x5B0
+// @field Unknown +0x5E0 uint8_t node_0x5E0
+// @field Unknown +0x5EC void* field_0x5EC
+// @field Unknown +0x5FC void* field_0x5FC
+// @field Unknown +0x608 uint8_t subobj_0x608
+// @field Unknown +0x620 uint8_t subobj_0x620
+// @field Unknown +0x64C uint32_t vtable_0x64C
+// @field Unknown +0x650 uint8_t tree_0x650
+void fn_005A9970(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0095EA9Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x0095E9ACu;
+    lift_field<uint32_t>(base, 0x08) = 0x0095E964u;
+    lift_field<uint32_t>(base, 0x0C) = 0x0095E924u;
+    lift_field<uint32_t>(base, 0x10) = 0x0095E8D4u;
+    lift_field<uint32_t>(base, 0x154) = 0x0095E8BCu;
+    lift_field<uint32_t>(base, 0x158) = 0x0095E8B4u;
+    lift_field<uint32_t>(base, 0x15C) = 0x0095E8ACu;
+    lift_field<uint32_t>(base, 0x64C) = 0x00941F10u;
+
+    uint8_t* const tree = base + 0x650;
+    void* const head = lift_field<void*>(tree, 0x04);
+    void* const firstNode = *static_cast<void**>(head);
+    TreeIter_005A9970 iter;
+    ext_004AE420(tree, &iter, tree, firstNode, tree, head);
+    ext_006A5C5C(lift_field<void*>(tree, 0x04));
+    lift_field<void*>(tree, 0x04) = nullptr;
+    lift_field<uint32_t>(tree, 0x08) = 0u;
+
+    ext_00495AB0(base + 0x620);
+    ext_00493D90(base + 0x608);
+
+    void* const obj5fc = lift_field<void*>(base, 0x5FC);
+    if (obj5fc != nullptr) {
+        ext_00675650(obj5fc);
+        ext_006A5C5C(obj5fc);
+    }
+
+    void* const obj5ec = lift_field<void*>(base, 0x5EC);
+    if (obj5ec != nullptr) {
+        call_virtual_dtor(obj5ec);
+    }
+
+    ext_005A6650(base + 0x5E0);
+    ext_0060B2B0(base + 0x5B0);
+    ext_005A6650(base + 0x5A4);
+    ext_005A6650(base + 0x598);
+    ext_005A6650(base + 0x58C);
+    ext_005A66D0(base + 0x580);
+    ext_005A6650(base + 0x574);
+    ext_005A6650(base + 0x568);
+    ext_005A6650(base + 0x55C);
+    ext_005A6650(base + 0x550);
+    ext_005A6650(base + 0x544);
+    ext_005B1870(base + 0x4F8);
+
+    using StringDtor = void (*)(void*);
+    const auto string_dtor = reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4));
+    string_dtor(base + 0x4AC);
+    string_dtor(base + 0x490);
+    string_dtor(base + 0x474);
+    string_dtor(base + 0x458);
+
+    ext_005EF450(base + 0x160);
+    ext_00401D20(base + 0x04);
+    ext_0065C660(base);
+}
+} // namespace lift_005A9970
