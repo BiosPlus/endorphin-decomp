@@ -3325,3 +3325,59 @@ void fn_0051F840(void* self, std::uint32_t* out, std::uint32_t first, std::uint3
     out[1] = dest;
 }
 } // namespace lift_0051F840
+
+// [0x00515710] sub_00515710 (220 bytes)
+namespace lift_00515710 {
+// Callees (thiscall-style: this in ecx, one stack argument; ext_00515680 takes out-pointer and key).
+extern void ext_00514F70(uint32_t self, uint32_t arg);
+extern void ext_00515020(uint32_t self, uint32_t arg);
+extern void ext_005150D0(uint32_t self, uint32_t arg);
+extern void ext_00515180(uint32_t self, uint32_t arg);
+extern void ext_00515200(uint32_t self, uint32_t arg);
+extern void ext_00515280(uint32_t self, uint32_t arg);
+extern void ext_00515300(uint32_t self, uint32_t arg);
+extern void ext_00515380(uint32_t self, uint32_t arg);
+extern void ext_00515400(uint32_t self, uint32_t arg);
+extern void ext_00515480(uint32_t self, uint32_t arg);
+extern void ext_00515500(uint32_t self, uint32_t arg);
+extern void ext_00515580(uint32_t self, uint32_t arg);
+extern void ext_00515600(uint32_t self, uint32_t arg);
+extern void ext_00515680(uint32_t self, uint32_t out, uint32_t key);
+
+// Image globals holding pointers / string addresses.
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F79C;
+extern uint32_t mem_00A9FA9C;
+extern uint32_t mem_00A9F824;
+extern uint32_t mem_00A9F820;
+extern uint32_t mem_00A9F834;
+extern uint32_t mem_00A9F830;
+extern uint32_t mem_00A9F798;
+extern uint32_t mem_00A9FA98;
+extern uint32_t mem_00A9F658;
+extern uint32_t mem_00A9F654;
+extern uint8_t mem_00951910;
+extern uint8_t mem_009518FC;
+
+// @name initNamedParameterTable_00515710
+// @summary Looks up a keyed value (key 0) into a local slot, then registers a fixed set of named entries against it.
+void fn_00515710(uint32_t self) {
+    uint32_t slot = self;
+    uint32_t slot_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&slot));
+    ext_00515680(self, slot_addr, 0);
+
+    ext_00514F70(slot_addr, mem_00A9F838);
+    ext_00515020(slot_addr, mem_00A9F79C);
+    ext_005150D0(slot_addr, mem_00A9FA9C);
+    ext_00515180(slot_addr, mem_00A9F824);
+    ext_00515200(slot_addr, mem_00A9F820);
+    ext_00515280(slot_addr, mem_00A9F834);
+    ext_00515300(slot_addr, mem_00A9F830);
+    ext_00515380(slot_addr, mem_00A9F798);
+    ext_00515400(slot_addr, mem_00A9FA98);
+    ext_00515480(slot_addr, mem_00A9F658);
+    ext_00515500(slot_addr, mem_00A9F654);
+    ext_00515580(slot_addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00951910)));
+    ext_00515600(slot_addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_009518FC)));
+}
+} // namespace lift_00515710
