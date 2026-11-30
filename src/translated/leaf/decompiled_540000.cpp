@@ -3545,3 +3545,29 @@ void fn_00541B50(void* self, uint8_t flag) {
     }
 }
 } // namespace lift_00541B50
+
+// [0x005426F0]
+namespace lift_005426F0 {
+// @name Unknown::selectEntryByName
+// @class Unknown
+// @summary Looks up a string key in the tree map at +0x10C and, if found, passes the result to setValueAndNotifyExtent on the 60-byte entry at +8 + index*60.
+// @field Unknown +0x08 uint8_t[60] entries
+// @field Unknown +0xF8 int32_t activeIndex
+// @field Unknown +0x10C TreeMap entryMap
+
+
+extern uint32_t mem_00924FE0;
+extern void* ext_005DF5C0(void* self, const void* key);
+extern void ext_00540E10(void* self, int32_t value);
+
+void fn_005426F0(void* self, const void* key) {
+    (void)mem_00924FE0;
+    auto* base = static_cast<uint8_t*>(self);
+    void* found = ext_005DF5C0(base + 0x10C, key);
+    if (found != nullptr) {
+        int32_t index = lift_field<int32_t>(self, 0xF8);
+        void* entry = base + 0x08 + index * 60;
+        ext_00540E10(entry, static_cast<int32_t>(reinterpret_cast<uintptr_t>(found)));
+    }
+}
+} // namespace lift_005426F0
