@@ -5700,3 +5700,42 @@ extern void* __cdecl fn_004766A0(void* dest, int32_t value) {
     return dest;
 }
 } // namespace lift_004766A0
+
+// [0x00476AB0] sub_00476AB0 (193 bytes)
+namespace lift_00476AB0 {
+// Known callee 0x004765B0: sub_004765B0_ctor (Constructor initializing four std::string fields (one default, three from arguments) and a bool flag at +0x70)
+// thiscall: ecx = self, three stack args, callee cleans (ret 0xc). Declared fastcall (ecx, edx unused, then stack args).
+extern void* __fastcall ext_004765B0(void* self, void* unused_edx, const void* arg1, const void* arg2, const void* arg3);
+// Known callee 0x00476630: constructStdStringFromCStr (Constructs a std::string at out from s via the MSVCP80 basic_string(const char*) import (default ctor when s is null) and returns out.)
+extern void* __cdecl ext_00476630(void* out, const char* s);
+// Known callee 0x004766A0: formatIntWithLiteralAffixes (Writes into dest the string prefix + FormatIntToString(value) + suffix (MSVCP80 operator+ chain), destroys the temporaries in reverse order, and returns dest.)
+extern void* __cdecl ext_004766A0(void* dest, int32_t value);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// cdecl: exception object, throw info. Does not return.
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// IAT slot 0x00924FB0: MSVCP80 operator!=(const std::string&, const std::string&) (cdecl, returns bool).
+extern bool (*mem_00924FB0)(const void* lhs, const void* rhs);
+// IAT slot 0x00924FD0: MSVCP80 operator+(const std::string&, const std::string&) (cdecl, hidden return slot, returns it in eax).
+extern void* (*mem_00924FD0)(void* ret, const void* lhs, const void* rhs);
+
+// @name throwOnStringMismatch
+// @summary If arg1 != arg2 (std::string), builds cstr(arg3) + FormatInt(arg4), constructs an exception object from (arg1, arg2, combined) and throws it; otherwise returns.
+extern void __stdcall fn_00476AB0(const void* arg1, const void* arg2, const char* arg3, int32_t arg4) {
+    // 28-byte MSVCP80 std::string temporaries (0x1c) and the 0x74-byte exception object.
+    alignas(8) uint8_t fmtStr[0x1c];
+    alignas(8) uint8_t cstrStr[0x1c];
+    alignas(8) uint8_t combined[0x1c];
+    alignas(8) uint8_t exc[0x74];
+
+    if (!mem_00924FB0(arg1, arg2)) {
+        return;
+    }
+
+    void* fmt = ext_004766A0(fmtStr, arg4);
+    void* cstr = ext_00476630(cstrStr, arg3);
+    void* comb = mem_00924FD0(combined, cstr, fmt);
+    ext_004765B0(exc, nullptr, arg1, arg2, comb);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DFD38u)));
+    std::abort();  // _CxxThrowException does not return; unreachable on MSVC.
+}
+} // namespace lift_00476AB0
