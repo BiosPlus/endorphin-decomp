@@ -4067,3 +4067,51 @@ extern void fn_006F9ED0(void) {
     mem_00B5E41C = nullptr;
 }
 } // namespace lift_006F9ED0
+
+// [0x006F9B30] sub_006F9B30 (176 bytes)
+namespace lift_006F9B30 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+
+// @name Unknown::initDefaults_006F9B30
+// @class Unknown
+// @summary Initializes an Unknown object: runs InitAndReturnSelf on the object and on its two embedded subobjects at +0x4c and +0x98, then zeroes/sets the trailing state fields and returns self.
+// @field Unknown +0x4c uint8_t field_0x4c
+// @field Unknown +0x98 uint8_t field_0x98
+// @field Unknown +0xe4 uint8_t field_0xe4
+// @field Unknown +0xe8 uint32_t field_0xe8
+// @field Unknown +0xec uint32_t field_0xec
+// @field Unknown +0xf0 uint32_t field_0xf0
+// @field Unknown +0xf4 uint32_t field_0xf4
+// @field Unknown +0xf8 uint32_t field_0xf8
+// @field Unknown +0xfc uint32_t field_0xfc
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x10c uint32_t field_0x10c
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+void* fn_006F9B30(void* self) {
+    // The original MSVC SEH frame (fs:[0] push/pop and state slot) is
+    // exception-handling bookkeeping only and has no portable equivalent.
+    ext_006B9D10(self);
+    ext_006B9D10(&lift_field<uint8_t>(self, 0x4c));
+    ext_006B9D10(&lift_field<uint8_t>(self, 0x98));
+
+    lift_field<uint8_t>(self, 0xe4) = 1;
+    lift_field<uint32_t>(self, 0xe8) = 0;
+    lift_field<uint32_t>(self, 0xec) = 0;
+    lift_field<uint32_t>(self, 0xf0) = 0;
+    lift_field<uint32_t>(self, 0xf4) = 0;
+    lift_field<uint32_t>(self, 0xf8) = 0;
+    lift_field<uint32_t>(self, 0xfc) = 0;
+    lift_field<uint32_t>(self, 0x100) = 0;
+    lift_field<uint32_t>(self, 0x104) = 0;
+    lift_field<uint32_t>(self, 0x108) = 0;
+    lift_field<uint32_t>(self, 0x10c) = 0;
+    lift_field<uint32_t>(self, 0x110) = 1;
+    lift_field<uint32_t>(self, 0x114) = 0;
+
+    return self;
+}
+} // namespace lift_006F9B30
