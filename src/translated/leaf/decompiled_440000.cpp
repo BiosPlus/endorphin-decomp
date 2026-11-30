@@ -6537,3 +6537,99 @@ void fn_00441AC0(void* self, void* out) {
     lift_field<uint8_t>(out, 0x21) = static_cast<uint8_t>(b > oldMin);
 }
 } // namespace lift_00441AC0
+
+// [0x00443AE0] sub_00443AE0 (331 bytes)
+namespace lift_00443AE0 {
+// Known callee 0x0043D620: findItemAtPoint (Iterates a std::deque of item pointers and returns the first active item whose rect contains the given point.)
+extern void* ext_0043D620(void* self, const POINT* pt);
+// Known callee 0x00412EC0: Unknown::FindElementContainingPoint (Linear scan over a [begin,end) pointer vector at self+0x08; returns the first element whose RECT at +0x30 contains the POINT, else nullptr.)
+extern void* ext_00412EC0(void* self, const POINT* pt);
+// Known callee 0x0043B400: Unknown::indexOfField10NonZero (Returns 0 if this->field_0x10 is zero, otherwise forwards field_0x10 and this to ext_00412D70 and returns its result.)
+extern int32_t ext_0043B400(void* self);
+// Known callee 0x004407B0: GetPointerChainDword10 (Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.)
+extern DWORD ext_004407B0(void* self);
+// Known callee 0x00412CC0: sub_00412CC0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
+extern int32_t ext_00412CC0(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot, not by name).
+extern void* mem_00925134;
+
+// Calls the CRT invalid-parameter handler through its IAT slot (original: call dword ptr [0x925134]).
+static void invalid_parameter_noinfo() {
+    using Handler = void (*)();
+    (*reinterpret_cast<Handler*>(&mem_00925134))();
+}
+
+// @name Unknown::computeItemIndexDelta_00443AE0
+// @class Unknown
+// @summary Hit-tests a POINT against the item at this+0x08 and the item at this+0x04's +0x0c point; if both resolve to the same item, returns the index delta between their matching elements, adjusted by a walk over the element vector at this+0x10..+0x14; returns 0 on any failure.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x10 void** field_0x10
+// @field Unknown +0x14 void** field_0x14
+// @field Item +0x44 void* field_0x44
+// @field Item +0x8f uint8_t field_0x8f
+int32_t fn_00443AE0(void* self, POINT pt) {
+    void* const owner = lift_field<void*>(self, 0x04);
+    void* const finder = lift_field<void*>(self, 0x08);
+    const POINT* const ownerPoint =
+        reinterpret_cast<const POINT*>(static_cast<uint8_t*>(owner) + 0x0c);
+
+    void* const itemA = ext_0043D620(finder, ownerPoint);
+    void* const itemB = ext_0043D620(finder, &pt);
+    if (itemA == nullptr || itemB == nullptr || itemA != itemB) {
+        return 0;
+    }
+
+    void* const elemA = ext_00412EC0(itemA, ownerPoint);
+    void* const elemB = ext_00412EC0(itemB, &pt);
+    if (elemA == nullptr || elemB == nullptr || elemA == elemB) {
+        return 0;
+    }
+
+    const int32_t idxB = ext_0043B400(elemB);
+    const int32_t idxA = ext_0043B400(elemA);
+    int32_t delta = idxB - idxA;
+    if (delta == 0) {
+        return 0;
+    }
+
+    void** const first = lift_field<void**>(self, 0x10);
+    void** const last = lift_field<void**>(self, 0x14);
+    if (first > last) {
+        invalid_parameter_noinfo();
+    }
+
+    for (void** it = first; it != last;) {
+        if (!(it < last)) {
+            invalid_parameter_noinfo();
+        }
+
+        void* const item = *it;
+        if (lift_field<uint8_t>(item, 0x8f) != 0) {
+            const DWORD value = ext_004407B0(item);
+            void* const ptr44 = lift_field<void*>(item, 0x44);
+            if (value != 0 && ptr44 != nullptr) {
+                const int32_t idx44 = ext_0043B400(ptr44);
+                const int32_t t = idx44 + delta;
+                if (t < 0) {
+                    delta = -idx44;
+                } else {
+                    void* const obj = reinterpret_cast<void*>(static_cast<uintptr_t>(value));
+                    const int32_t countMinus1 = ext_00412CC0(obj) - 1;
+                    if (t > countMinus1) {
+                        const int32_t count = ext_00412CC0(obj);
+                        delta = count - 1 - idx44;
+                    }
+                }
+            }
+        }
+
+        if (!(it < last)) {
+            invalid_parameter_noinfo();
+        }
+        ++it;
+    }
+
+    return delta;
+}
+} // namespace lift_00443AE0
