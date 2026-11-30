@@ -33,3 +33,20 @@ void fn_00465010(void* self, int arg) {
     ext_006A69B8(self, arg);
 }
 } // namespace lift_00465010
+
+// [0x00464740]
+namespace lift_00464740 {
+// @name VMCActionApp::vfunc_23
+// @class VMCActionApp
+// @summary Calls sub_00439FD0 on global mem_00ACDB40, then tail-calls MFC80!ord_5566 on this.
+
+
+extern uint32_t mem_00ACDB40;
+extern void __thiscall ext_00439FD0(void* self);
+extern void __thiscall ext_006A69A6(void* self);
+
+void __thiscall VMCActionApp_vfunc_23(void* self) {
+    ext_00439FD0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40)));
+    ext_006A69A6(self);
+}
+} // namespace lift_00464740
