@@ -37,6 +37,7 @@ struct Record_Fields {
     // +0x14  float                    field_0x14  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x14
     // +0x18  DWORD                    field_0x18  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    field_0x18  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  ElementBuffer            buffer  (evidence: 0x0057E060) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  BYTE                     field_0x1C  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1c  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x1C

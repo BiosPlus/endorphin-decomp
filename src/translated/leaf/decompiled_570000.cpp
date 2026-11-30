@@ -4667,3 +4667,40 @@ void* fn_0057E420(void* first, void* last, void* dst) {
     return out;
 }
 } // namespace lift_0057E420
+
+// [0x0057E060] sub_0057E060 (168 bytes)
+namespace lift_0057E060 {
+// Known callee 0x00557960: ElementBuffer::assignFrom (Replaces this buffer with copies of the source's 60-byte elements: allocates (src.end - src.begin) / 60 slots, then copy-constructs the source range into them and stores the new end; returns without change if allocation reports failure.)
+extern void ext_00557960(void* self, void* src);
+// Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
+extern void ext_00558B90(void* self);
+// MSVCP80 std::string copy-constructor IAT slot (called thiscall: this in ecx, source pushed).
+extern void* mem_00924FE0;
+
+// @name Unknown::copyRecordRangeFromTemplate_0057E060
+// @summary Copy-constructs a range of 0x2C-byte records from a template record; each record's ElementBuffer is refilled from the template's buffer, and on exception the already-built records are destroyed and the exception is rethrown.
+// @field Record +0x1c ElementBuffer buffer
+void fn_0057E060(void* begin, uint32_t count, void* src) {
+    constexpr size_t kRecordStride = 0x2c;
+    constexpr size_t kBufferOffset = 0x1c;
+    using StringCopyCtor = void (*)(void* self, const void* other);
+
+    uint8_t* cur = static_cast<uint8_t*>(begin);
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                (*reinterpret_cast<StringCopyCtor*>(&mem_00924FE0))(cur, src);
+                ext_00557960(cur + kBufferOffset, static_cast<uint8_t*>(src) + kBufferOffset);
+            }
+            --count;
+            cur += kRecordStride;
+        }
+    } catch (...) {
+        // Unwind path: destroy every record fully processed before the failing one.
+        for (uint8_t* p = static_cast<uint8_t*>(begin); p != cur; p += kRecordStride) {
+            ext_00558B90(p);
+        }
+        throw;
+    }
+}
+} // namespace lift_0057E060
