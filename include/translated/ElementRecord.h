@@ -8,18 +8,36 @@
 // Recovered field layout for ElementRecord:
 namespace lifted_layout {
 struct ElementRecord_Fields {
-    // +0x0   uint8_t                  field_0x00  (evidence: 0x004914D0)
+    // +0x0   std::string              field_0x00  (evidence: 0x0051F2D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x004914D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004914D0)
     // +0x8   Vector                   field_0x08  (evidence: 0x004914D0)
     // +0x18  std::string              field_0x18  (evidence: 0x004914D0)
-    // +0x34  uint32_t                 field_0x34  (evidence: 0x004914D0)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0051F2D0)
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x0051F2D0)
+    // +0x24  Range8Vector             field_0x24  (evidence: 0x0051F2D0)
+    // +0x34  Range8Vector             field_0x34  (evidence: 0x0051F2D0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x004914D0) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint8_t                  field_0x38  (evidence: 0x004914D0)
     // +0x3C  Range8Vector             field_0x3C  (evidence: 0x004914D0)
+    // +0x44  Vector                   field_0x44  (evidence: 0x0051F2D0)
     // +0x4C  Range8Vector             field_0x4C  (evidence: 0x004914D0)
-    // +0x5C  Vector                   field_0x5C  (evidence: 0x004914D0)
+    // +0x54  void* field_0x54 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)  (evidence: 0x0051F2D0)
+    // +0x58  void* field_0x58 (polymorphic object; vtable slot +0x78 used to release the old one)  (evidence: 0x0051F2D0)
+    // +0x5C  Vector                   field_0x5C  (evidence: 0x004914D0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  std::string              field_0x5C  (evidence: 0x0051F2D0) // CONFLICT: multiple definitions at +0x5C
     // +0x6C  void*                    field_0x6C  (evidence: 0x004914D0)
     // +0x70  void* field_0x70 (polymorphic object; vtable slots +0x70 and +0x78 are used)  (evidence: 0x004914D0)
     // +0x74  float                    field_0x74  (evidence: 0x004914D0)
-    // +0x78  float                    field_0x78  (evidence: 0x004914D0)
+    // +0x78  float                    field_0x78  (evidence: 0x004914D0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x0051F2D0) // CONFLICT: multiple definitions at +0x78
+    // +0x7C  uint8_t                  field_0x7C  (evidence: 0x0051F2D0)
+    // +0x80  Range8Vector             field_0x80  (evidence: 0x0051F2D0)
+    // +0x90  Range8Vector             field_0x90  (evidence: 0x0051F2D0)
+    // +0xA0  Vector                   field_0xA0  (evidence: 0x0051F2D0)
+    // +0xB0  void* field_0xB0 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)  (evidence: 0x0051F2D0)
+    // +0xB4  void* field_0xB4 (polymorphic object; vtable slot +0x78 used to release the old one)  (evidence: 0x0051F2D0)
+    // +0xB8  uint32_t                 field_0xB8  (evidence: 0x0051F2D0)
+    // +0xBC  uint32_t                 field_0xBC  (evidence: 0x0051F2D0)
 };
 } // namespace lifted_layout

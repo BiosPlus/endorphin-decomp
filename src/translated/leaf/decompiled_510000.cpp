@@ -4172,3 +4172,97 @@ void __thiscall fn_00514B80(uint8_t* self, uint32_t arg1) {
     ext_00514A70(vec, count, 0u, 0u);
 }
 } // namespace lift_00514B80
+
+// [0x0051F2D0] sub_0051F2D0 (353 bytes)
+namespace lift_0051F2D0 {
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector (Copy-assigns the 8-byte-element range vector `src` into self (begin/end/cap at +0x04/+0x08/+0x0C), reusing storage when it fits and reallocating otherwise; returns self.)
+extern void* ext_00505F00(void* self, const void* src);
+// Known callee 0x00490C80: Unknown::assignRange8_00490C80 (Copy-assigns an 8-byte-element range vector from src: self-assign is a no-op, an empty source clears self, otherwise reuses or reallocates storage and copies the elements. Returns self.)
+extern void* ext_00490C80(void* self, const void* src);
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.)
+extern void* ext_004AFF30(void* self, const void* src);
+// std::string::operator= import (IAT slot, read through the slot pointer).
+extern void* mem_00924FDC;
+
+// @name copyElementRangeC0
+// @summary Copies each 0xC0-byte record in [first, last) from the template record src (do-while over the range; no-op when first == last), including two polymorphic holder/object pairs per record.
+// @field ElementRecord +0x00 std::string field_0x00
+// @field ElementRecord +0x1C uint32_t field_0x1C
+// @field ElementRecord +0x20 uint8_t field_0x20
+// @field ElementRecord +0x24 Range8Vector field_0x24
+// @field ElementRecord +0x34 Range8Vector field_0x34
+// @field ElementRecord +0x44 Vector field_0x44
+// @field ElementRecord +0x54 void* field_0x54 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)
+// @field ElementRecord +0x58 void* field_0x58 (polymorphic object; vtable slot +0x78 used to release the old one)
+// @field ElementRecord +0x5C std::string field_0x5C
+// @field ElementRecord +0x78 uint32_t field_0x78
+// @field ElementRecord +0x7C uint8_t field_0x7C
+// @field ElementRecord +0x80 Range8Vector field_0x80
+// @field ElementRecord +0x90 Range8Vector field_0x90
+// @field ElementRecord +0xA0 Vector field_0xA0
+// @field ElementRecord +0xB0 void* field_0xB0 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)
+// @field ElementRecord +0xB4 void* field_0xB4 (polymorphic object; vtable slot +0x78 used to release the old one)
+// @field ElementRecord +0xB8 uint32_t field_0xB8
+// @field ElementRecord +0xBC uint32_t field_0xBC
+void fn_0051F2D0(void* first, const void* last, const void* src) {
+    if (first == last) {
+        return;
+    }
+
+    using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+    using ReleaseFn = void(__thiscall*)(void* self, void* arg);
+    using CloneFn = void**(__thiscall*)(void* self, void** out, const void* srcMember);
+
+    // Copies the holder/object pair at holderOff (object at holderOff + 4):
+    // self-assign is a no-op; otherwise the old object is released via vtable
+    // slot +0x78, the object pointer is copied, and the holder is re-cloned
+    // from the source object via vtable slot +0x70 (null when source is null).
+    auto copyPolyPair = [](uint8_t* d, const uint8_t* s, ptrdiff_t holderOff) {
+        if (d == s) {
+            return;
+        }
+        void* oldObj = lift_field<void*>(d, holderOff + 4);
+        if (oldObj != nullptr) {
+            void* oldVtbl = lift_field<void*>(oldObj, 0x00);
+            lift_field<ReleaseFn>(oldVtbl, 0x78)(oldObj, d + holderOff);
+        }
+
+        void* srcObj = lift_field<void*>(s, holderOff + 4);
+        lift_field<void*>(d, holderOff + 4) = srcObj;
+        if (srcObj != nullptr) {
+            void* srcVtbl = lift_field<void*>(srcObj, 0x00);
+            void* out = nullptr;
+            void** ret = lift_field<CloneFn>(srcVtbl, 0x70)(srcObj, &out, s + holderOff);
+            lift_field<void*>(d, holderOff) = *ret;
+        } else {
+            lift_field<void*>(d, holderOff) = nullptr;
+        }
+    };
+
+    uint8_t* p = static_cast<uint8_t*>(first);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+    const uint8_t* end = static_cast<const uint8_t*>(last);
+
+    do {
+        (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(p + 0x00, s + 0x00);
+        lift_field<uint32_t>(p, 0x1C) = lift_field<uint32_t>(s, 0x1C);
+        lift_field<uint8_t>(p, 0x20) = lift_field<uint8_t>(s, 0x20);
+        ext_00505F00(p + 0x24, s + 0x24);
+        ext_00490C80(p + 0x34, s + 0x34);
+        ext_004AFF30(p + 0x44, s + 0x44);
+        copyPolyPair(p, s, 0x54);
+
+        (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(p + 0x5C, s + 0x5C);
+        lift_field<uint32_t>(p, 0x78) = lift_field<uint32_t>(s, 0x78);
+        lift_field<uint8_t>(p, 0x7C) = lift_field<uint8_t>(s, 0x7C);
+        ext_00505F00(p + 0x80, s + 0x80);
+        ext_00490C80(p + 0x90, s + 0x90);
+        ext_004AFF30(p + 0xA0, s + 0xA0);
+        copyPolyPair(p, s, 0xB0);
+        lift_field<uint32_t>(p, 0xB8) = lift_field<uint32_t>(s, 0xB8);
+        lift_field<uint32_t>(p, 0xBC) = lift_field<uint32_t>(s, 0xBC);
+
+        p += 0xC0;
+    } while (p != end);
+}
+} // namespace lift_0051F2D0
