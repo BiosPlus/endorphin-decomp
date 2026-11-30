@@ -5086,3 +5086,69 @@ void* fn_006FCF30(void* self, const void* arg) {
     return self;
 }
 } // namespace lift_006FCF30
+
+// [0x006FFD60] readLineCRLF (288 bytes; the block also holds two small
+namespace lift_006FFD60 {
+extern int (*mem_0092517C)(FILE* stream);        // MSVCR80!fgetc
+extern int (*mem_00925178)(int ch, FILE* stream); // MSVCR80!ungetc
+
+// Metadata-only references: globals used by the helpers at 0x006FFE40/0x006FFE70
+// inside this same 288-byte block; not accessed by readLineCRLF itself.
+extern int mem_00925284; // MSVCR80!_HUGE
+extern int mem_00B5E5D8;
+extern int mem_00B5E5E0;
+extern int mem_00B5E5E4;
+
+// unreferenced helpers at 0x006FFE40/0x006FFE70 that are separate functions)
+// @name readLineCRLF
+// @summary fgets-like line reader: reads at most n-1 chars, keeps the CR of CRLF, stops after LF or a bare CR; returns buf (NUL-terminated) or NULL on EOF with nothing read
+char* fn_006FFD60(char* buf, int n, FILE* stream) {
+    (void)&mem_00925284;
+    (void)&mem_00B5E5D8;
+    (void)&mem_00B5E5E0;
+    (void)&mem_00B5E5E4;
+
+    if (n <= 0) {
+        return nullptr;
+    }
+
+    int remaining = n - 1;
+    char* out = buf;
+
+    if (remaining != 0) {
+        do {
+            int c = mem_0092517C(stream);
+            if (c == EOF) {
+                if (out == buf) {
+                    *out = '\0';
+                    return nullptr;
+                }
+                break;
+            }
+
+            *out++ = static_cast<char>(c);
+
+            if (c == '\r') {
+                int next = mem_0092517C(stream);
+                if (next == EOF) {
+                    break;
+                }
+                if (next != '\n') {
+                    mem_00925178(next, stream);
+                    break;
+                }
+                if (remaining > 1) {
+                    *out++ = '\n';
+                    break;
+                }
+                mem_00925178('\n', stream);
+            } else if (c == '\n') {
+                break;
+            }
+        } while (--remaining != 0);
+    }
+
+    *out = '\0';
+    return buf;
+}
+} // namespace lift_006FFD60
