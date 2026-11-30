@@ -4550,3 +4550,58 @@ uint8_t __thiscall fn_0078C920(void* self, int32_t count, uint32_t a, const uint
     return ok;
 }
 } // namespace lift_0078C920
+
+// [0x007892F0]
+namespace lift_007892F0 {
+// @name Unknown_007892F0::initOrDispatch
+// @class Unknown_007892F0
+// @summary Dispatches initialization/open to subobject at +0x08 or recreates subobject at +0x14 and updates state at +0x0C.
+// @field Unknown_007892F0 +0x08 void* field_0x08
+// @field Unknown_007892F0 +0x0C uint32_t field_0x0C
+// @field Unknown_007892F0 +0x14 void* field_0x14
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __fastcall ext_007831E0(void* ecx);
+
+extern uint8_t __fastcall fn_007892F0(
+    void* ecx,
+    void* /*edx*/,
+    uint32_t arg1,
+    uint32_t arg2,
+    uint32_t arg3)
+{
+    uint8_t* self = static_cast<uint8_t*>(ecx);
+    void* obj8 = lift_field<void*>(self, 0x08);
+    uint8_t result = 0;
+
+    if (obj8 != nullptr) {
+        using Vfn3 = uint8_t(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+        void** vtable = *reinterpret_cast<void***>(obj8);
+        result = reinterpret_cast<Vfn3>(vtable[3])(obj8, arg1, arg2, arg3);
+    } else {
+        void* obj14 = lift_field<void*>(self, 0x14);
+        if (obj14 != nullptr) {
+            using DtorFn = void(__thiscall*)(void*, uint32_t);
+            void** vtable = *reinterpret_cast<void***>(obj14);
+            reinterpret_cast<DtorFn>(vtable[0])(obj14, 1);
+        }
+
+        void* mem = ext_006A5C62(0x58);
+        void* new_obj = (mem != nullptr) ? ext_007831E0(mem) : nullptr;
+        lift_field<void*>(self, 0x14) = new_obj;
+
+        using Vfn2 = uint8_t(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+        void** vtable = *reinterpret_cast<void***>(new_obj);
+        result = reinterpret_cast<Vfn2>(vtable[2])(new_obj, arg1, arg2, arg3);
+    }
+
+    if (result != 0) {
+        lift_field<uint32_t>(self, 0x0C) = (arg2 == 0) ? 1u : 2u;
+        return 1;
+    }
+
+    lift_field<uint32_t>(self, 0x0C) = 0u;
+    return 0;
+}
+} // namespace lift_007892F0
