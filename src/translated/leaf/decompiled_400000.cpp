@@ -5009,3 +5009,36 @@ void fn_0040C1D0(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_0040C1D0
+
+// [0x0040D1F0]
+namespace lift_0040D1F0 {
+// @name Unknown::~Unknown (sub_0040D1F0)
+// @class Unknown
+// @summary Destructor for large object: sets vtable 0x0092af84, tears down subobjects at +0x49c/+0x428/+0x3b4/+0x360, destroys std::string at +0x340, then calls the base teardown fn_0040C1D0.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x340 uint8_t field_0x340
+// @field Unknown +0x360 uint8_t field_0x360
+// @field Unknown +0x3b4 uint8_t field_0x3b4
+// @field Unknown +0x428 uint8_t field_0x428
+// @field Unknown +0x49c uint8_t field_0x49c
+
+extern uint32_t mem_00924FF4;
+
+extern void __thiscall ext_0040EF90(void* self);
+extern void __thiscall ext_0040FD00(void* self);
+extern void __thiscall ext_006A5F38(void* self);
+extern void __thiscall ext_0040C1D0(void* self);
+
+// SEH frame push/restore and the unwind-state writes ([esp+0x10]) from the
+// original asm are not modeled.
+extern void __thiscall fn_0040D1F0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base) = 0x0092af84;
+    ext_0040EF90(base + 0x49c);
+    ext_0040FD00(base + 0x428);
+    ext_0040FD00(base + 0x3b4);
+    ext_006A5F38(base + 0x360);
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(base + 0x340);
+    ext_0040C1D0(base);
+}
+} // namespace lift_0040D1F0
