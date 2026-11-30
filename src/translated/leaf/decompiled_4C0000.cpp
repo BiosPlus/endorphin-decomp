@@ -6722,3 +6722,41 @@ void* __thiscall fn_004C32A0(void* self, void* other) {
     return self;
 }
 } // namespace lift_004C32A0
+
+// [0x004C6520]
+namespace lift_004C6520 {
+extern void* __thiscall ext_004C32A0(void* self, const void* other);
+
+// @name CopyCtor_004C6520
+// @summary Copy constructor calling NMData::AnimationEventData copy constructor 0x004C32A0, setting vtables, copying float at +0x180, and zeroing +0x184 and +0x188.
+// @field Class_004C6520 +0x00 uint32_t vtable_0x00
+// @field Class_004C6520 +0x04 uint32_t vtable_0x04
+// @field Class_004C6520 +0x08 uint32_t vtable_0x08
+// @field Class_004C6520 +0x0c uint32_t vtable_0x0c
+// @field Class_004C6520 +0x150 uint32_t vtable_0x150
+// @field Class_004C6520 +0x154 uint32_t vtable_0x154
+// @field Class_004C6520 +0x158 uint32_t vtable_0x158
+// @field Class_004C6520 +0x180 float field_0x180
+// @field Class_004C6520 +0x184 uint32_t field_0x184
+// @field Class_004C6520 +0x188 uint8_t field_0x188
+void* __thiscall sub_004C6520(void* self, const void* other) {
+    ext_004C32A0(self, other);
+
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    *reinterpret_cast<uint32_t*>(dst + 0x000) = 0x009458A4u;
+    *reinterpret_cast<uint32_t*>(dst + 0x004) = 0x0094585Cu;
+    *reinterpret_cast<uint32_t*>(dst + 0x008) = 0x0094581Cu;
+    *reinterpret_cast<uint32_t*>(dst + 0x00C) = 0x009457CCu;
+    *reinterpret_cast<uint32_t*>(dst + 0x150) = 0x009457B4u;
+    *reinterpret_cast<uint32_t*>(dst + 0x154) = 0x009457A4u;
+    *reinterpret_cast<uint32_t*>(dst + 0x158) = 0x00945778u;
+
+    *reinterpret_cast<float*>(dst + 0x180) = *reinterpret_cast<const float*>(src + 0x180);
+    *reinterpret_cast<uint32_t*>(dst + 0x184) = 0;
+    *reinterpret_cast<uint8_t*>(dst + 0x188) = 0;
+
+    return self;
+}
+} // namespace lift_004C6520
