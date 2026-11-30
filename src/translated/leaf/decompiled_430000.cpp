@@ -9147,3 +9147,71 @@ void __thiscall fn_004310E0(void* self, const char* arg) {
     (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(&cstr_obj);
 }
 } // namespace lift_004310E0
+
+// [0x0043D050] sub_0043D050 (283 bytes)
+namespace lift_0043D050 {
+// Known callee 0x006A6E92: thunk_MSVCR80_floor (IAT jump thunk forwarding to MSVCR80!floor.)
+// cdecl: takes a double on the stack, returns the result in ST0 (as double).
+extern double ext_006A6E92(double x);
+// Callee 0x006A6DE0: sub_006A6DE0 (171B, not lifted). Input is the x87 ST0 value
+// produced by the floor path; result is returned in EAX.
+extern int ext_006A6DE0(float st0_input);
+// Known callee 0x006A660A: thunk_MFC80_ord_3350 (IAT jump thunk forwarding to MFC80!ord_3350.)
+// thiscall: ecx = this, one stack argument.
+extern int __thiscall ext_006A660A(void* self, int arg);
+// Known callee 0x006A6604: thunk_MFC80_ord_5986 (IAT jump thunk forwarding to MFC80!ord_5986.)
+// thiscall: ecx = this, three stack arguments.
+extern void __thiscall ext_006A6604(void* self, int a, int b, int c);
+// Known callee 0x006A65FE: thunk_MFC80_ord_5059 (IAT jump thunk forwarding to MFC80!ord_5059.)
+// thiscall: ecx = this, three stack arguments.
+extern void __thiscall ext_006A65FE(void* self, int a, int b, int c);
+
+// USER32!InvalidateRect is reached through its IAT slot (see mem_00925688).
+extern void* mem_00925688;
+// .rdata double constant 10.0 (divisor for the field at +0xf8).
+extern double mem_00996B98;
+
+using InvalidateRectFn = BOOL(__stdcall*)(HWND, const void*, BOOL);
+
+// @name Unknown::RefreshSteppedValue
+// @class Unknown
+// @summary Maps a mode (0..5) to a value (mode-dependent offset derived from field +0xf8 / 10 via floor, or the caller-supplied amount), updates via MFC80 helpers, and invalidates the window at +0x20.
+// @field Unknown +0x20 HWND field_0x20
+// @field Unknown +0xf8 int32_t field_0xf8
+void __thiscall fn_0043D050(void* self, int mode, int amount, int arg3) {
+    // Modes 4 and 5: use the caller amount directly, then invalidate and notify.
+    if (mode == 4 || mode == 5) {
+        ext_006A6604(self, 1, amount, 1);
+        HWND hwnd = lift_field<HWND>(self, 0x20);
+        (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
+        ext_006A65FE(self, mode, amount, arg3);
+        return;
+    }
+
+    // Any mode outside 0..3 (and not 4/5): notify only.
+    if (mode != 0 && mode != 1 && mode != 2 && mode != 3) {
+        ext_006A65FE(self, mode, amount, arg3);
+        return;
+    }
+
+    // Modes 0/1 use a fixed offset of 0xe; modes 2/3 derive it from +0xf8.
+    int offset;
+    if (mode == 0 || mode == 1) {
+        offset = 0x0e;
+    } else {
+        float scaled = static_cast<float>(
+            static_cast<double>(lift_field<int32_t>(self, 0xf8)) / mem_00996B98);
+        double floored = ext_006A6E92(static_cast<double>(scaled));
+        offset = ext_006A6DE0(static_cast<float>(floored));
+    }
+
+    int base = ext_006A660A(self, 1);
+    // Modes 1 and 3 add the offset; modes 0 and 2 subtract it.
+    int result = (mode == 1 || mode == 3) ? base + offset : base - offset;
+
+    ext_006A6604(self, 1, result, 1);
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
+    ext_006A65FE(self, mode, result, arg3);
+}
+} // namespace lift_0043D050
