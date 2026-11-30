@@ -8302,3 +8302,113 @@ bool __thiscall sub_0057A1D0(void* self, void* istream) {
     return false;
 }
 } // namespace lift_0057A1D0
+
+// [0x0057A320] sub_0057A320 (388 bytes)
+namespace lift_0057A320 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x00575CE0: readStreamHeaderAndName (Reads a 4-byte integer and 28-byte string from an istream, returning true if the integer is less than 1.)
+extern bool __stdcall ext_00575CE0(void* stream, void* outStr, int32_t* outVal);
+// Known callee 0x0057A1D0: Unknown::SkipSections_0057A1D0 (Iteratively reads binary section headers from an istream and seeks past each section's payload until a zero-or-negative size is encountered.)
+extern bool __thiscall ext_0057A1D0(void* self, void* istream);
+
+// IAT slots (MSVCP80 / MSVCR80 imports) used by this function.
+extern uint32_t mem_00925078; // std::basic_istream<char>::seekg(fpos<mbstate_t>)
+extern uint32_t mem_0092508C; // std::basic_istream<char>::tellg()
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FE8; // std::basic_string<char>::basic_string()
+extern uint32_t mem_00924FF4; // std::basic_string<char>::~basic_string()
+extern uint32_t mem_00924FC4; // std::operator==(const basic_string&, const char*)
+extern char mem_00B3D500[];   // .rdata literal compared against the name read from the stream
+
+// fpos<mbstate_t> as passed by value to seekg and returned by tellg.
+struct LiftFpos {
+    int32_t offset;
+    int32_t pad_04;
+    int32_t fpos_hi;
+    int32_t state_0c;
+};
+
+using SeekgFn      = void* (__thiscall*)(void* self, LiftFpos pos);
+using TellgFn     = LiftFpos* (__thiscall*)(void* self, LiftFpos* outPos);
+using InvalidParamFn = void (__cdecl*)();
+using StrCtorFn    = void (__thiscall*)(void* self);
+using StrEqFn      = bool (__cdecl*)(const void* lhs, const char* rhs);
+
+// @name Unknown::readHeaderAndSkipSections_0057A320
+// @class Unknown
+// @summary Seeks the stream to offset 4, validates the [begin,end) range at +0x490/+0x494 and copies it via 0x00406510, then reads (name, value) blocks from the stream: when the name equals the literal at 0xB3D500 it calls 0x0057A1D0 to skip sections; it keeps seeking to (current + value + 0x20) while value > 0. Returns true if the literal was never seen, otherwise stores the resume position at +0x488 and returns false.
+// @field Unknown +0x488 int32_t resumePos
+// @field Unknown +0x490 uint32_t rangeBegin
+// @field Unknown +0x494 uint32_t rangeEnd
+bool __thiscall fn_0057A320(void* self, void* stream) {
+    auto seekg = reinterpret_cast<SeekgFn>(static_cast<uintptr_t>(mem_00925078));
+    auto tellg = reinterpret_cast<TellgFn>(static_cast<uintptr_t>(mem_0092508C));
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strDtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strEq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+
+    // stream.seekg(4)
+    LiftFpos start{};
+    start.offset = 4;
+    seekg(stream, start);
+
+    // Range check: begin (+0x490) must not exceed end (+0x494).
+    // (The original repeats the same comparison on the [edi+4]/[edi+8] view; it is identical.)
+    uint32_t rangeEnd = lift_field<uint32_t>(self, 0x494);
+    if (lift_field<uint32_t>(self, 0x490) > rangeEnd) {
+        invalidParam();
+    }
+
+    // Copy [begin, end) of the object at +0x48C through 0x00406510.
+    void* rangeObj = static_cast<unsigned char*>(self) + 0x48C;
+    uint32_t rangeBegin = lift_field<uint32_t>(self, 0x490);
+    uint32_t sretPair[2] = {0, 0};
+    ext_00406510(rangeObj,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sretPair)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rangeObj)),
+                 rangeBegin,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rangeObj)),
+                 rangeEnd);
+
+    // std::string name; (local at esp+0x34; read target is esp+0x38 per the original)
+    alignas(8) unsigned char name[32] = {};
+    strCtor(name);
+
+    int32_t value = 0;    // esp+0x10
+    bool found = false;   // byte at esp+0x60
+
+    do {
+        // Position of the stream, expressed as basePos.
+        LiftFpos tellRet{};
+        LiftFpos* cur = tellg(stream, &tellRet);
+        int32_t basePos = cur->fpos_hi + cur->offset;
+
+        ext_00575CE0(stream, name + 4, &value);
+
+        if (strEq(name, reinterpret_cast<const char*>(mem_00B3D500))) {
+            ext_0057A1D0(self, stream);
+            found = true;
+        }
+
+        // stream.seekg(basePos + value + 0x20)
+        LiftFpos next{};
+        next.offset = basePos + value + 0x20;
+        next.fpos_hi = 0;
+        next.state_0c = 0;
+        seekg(stream, next);
+    } while (value > 0);
+
+    if (!found) {
+        strDtor(name);
+        return true;
+    }
+
+    LiftFpos tellRet{};
+    LiftFpos* cur = tellg(stream, &tellRet);
+    lift_field<int32_t>(self, 0x488) = cur->fpos_hi + cur->offset;
+    strDtor(name);
+    return false;
+}
+} // namespace lift_0057A320
