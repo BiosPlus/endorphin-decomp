@@ -4063,3 +4063,87 @@ void* __thiscall fn_0079BEF0(void* self) {
     return self;
 }
 } // namespace lift_0079BEF0
+
+// [0x0079DB70]
+namespace lift_0079DB70 {
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006CA6A0: sub_006CA6A0 (getter for int32 at +0x24)
+extern int32_t ext_006CA6A0(void* self);
+// Known callee 0x006CA4F0: sub_006CA4F0 (bool test of +0x78 flag)
+extern bool ext_006CA4F0(void* self);
+// Known callee 0x006CA020: Unknown::getEntryPtr
+extern void* ext_006CA020(void* self, int32_t n);
+// Known callee 0x006C9F00: Unknown::GetField0x08Pair
+extern uint32_t* ext_006C9F00(void* self, uint32_t* out);
+// Known callee 0x006DADE0: DivideQwordByConstant
+extern double ext_006DADE0(void* self);
+// Known callee 0x006DAE00: Unknown::storeScaledInt64_006DAE00
+extern void ext_006DAE00(void* self, double scale);
+// Callee 0x0079E5B0 (32B), receives (self, lo32, hi32) of a 64-bit value
+extern void ext_0079E5B0(void* self, uint32_t lo, uint32_t hi);
+// Known callee 0x006D03E0: sub_006D03E0 (RangeTracker update at +0x54)
+extern void ext_006D03E0(void* self, uint32_t mask, int32_t value);
+// Known callee 0x006CA520: Unknown::resetCountersAndEnable
+extern uint32_t ext_006CA520(void* self);
+// .rdata double constant at 0x0092A278 (compared against self+0x80)
+extern double mem_0092A278;
+
+// @name Unknown::accumulateScaledInt64Range_0079DB70
+// @class Unknown
+// @summary Thiscall with one stack argument; sums self+0x78 with entries from a counted getter loop, optionally scales by self+0x80, feeds each result to 0x0079E5B0, then resets trackers and returns false.
+// @field Unknown +0x20 BYTE field_0x20
+// @field Unknown +0x78 int64_t field_0x78
+// @field Unknown +0x80 double field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+bool fn_0079DB70(void* self, void* arg) {
+    // True when self+0x80 is <= 0.0 or NaN, or is bit-exact 1.0.
+    auto skipScale = [self]() -> bool {
+        const double d80 = lift_field<double>(self, 0x80);
+        if (d80 <= mem_0092A278 || std::isnan(d80)) {
+            return true;
+        }
+        const uint32_t lo80 = lift_field<uint32_t>(self, 0x80);
+        const uint32_t hi80 = lift_field<uint32_t>(self, 0x84);
+        return lo80 == 0u && hi80 == 0x3FF00000u;
+    };
+
+    if (skipScale() && lift_field<int64_t>(self, 0x78) == 0) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 1u, 0x00AAFF3Cu);
+        return false;
+    }
+
+    const int32_t n = ext_006CA6A0(arg);
+    if (n == 0) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 0u, 0x00AAFF0Cu);
+        return false;
+    }
+
+    ext_006CA4F0(arg);
+
+    for (int32_t i = 0; i < n; ++i) {
+        void* entry = ext_006CA020(arg, i);
+        uint32_t buf[2] = {0u, 0u};
+        const uint32_t* out = ext_006C9F00(entry, buf);
+
+        const uint64_t addend = static_cast<uint64_t>(out[0]) |
+                                (static_cast<uint64_t>(out[1]) << 32);
+        int64_t t = static_cast<int64_t>(
+            static_cast<uint64_t>(lift_field<int64_t>(self, 0x78)) + addend);
+
+        if (!skipScale()) {
+            const double q = ext_006DADE0(&t);
+            const double scale = q * lift_field<double>(self, 0x80);
+            ext_006DAE00(&t, scale);
+        }
+
+        ext_0079E5B0(arg,
+                     static_cast<uint32_t>(static_cast<uint64_t>(t)),
+                     static_cast<uint32_t>(static_cast<uint64_t>(t) >> 32));
+    }
+
+    ext_006D03E0(arg, 0x10u, static_cast<int32_t>(-1));
+    ext_006CA520(arg);
+    return false;
+}
+} // namespace lift_0079DB70
