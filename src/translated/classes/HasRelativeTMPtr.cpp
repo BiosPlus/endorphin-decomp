@@ -45,3 +45,29 @@ void* __thiscall fn_0053A770(void* self, float* out) {
     return out;
 }
 } // namespace lift_0053A770
+
+// [0x0053A7C0] HasRelativeTMPtr::vfunc_3
+namespace lift_0053A7C0 {
+extern void* ext_004875A0(void* obj, float* tmp, void* arg1, float* out);
+extern void ext_0067DAD0(void* obj);
+
+// @name HasRelativeTMPtr::vfunc_3
+// @class HasRelativeTMPtr
+// @summary Initializes a 3x3 identity matrix in out, transforms it via ext_004875A0 with this+0x08 and this+0x04, calls ext_0067DAD0 on the result, and returns out.
+// @field HasRelativeTMPtr +0x04 void* field_0x04
+// @field HasRelativeTMPtr +0x08 void* field_0x08
+float* HasRelativeTMPtr_vfunc_3(void* self, float* out) {
+    void* field_04 = lift_field<void*>(self, 0x04);
+    void* field_08 = lift_field<void*>(self, 0x08);
+    float tmp[16];
+    for (int i = 0; i < 9; ++i) {
+        out[i] = 0.0f;
+    }
+    out[0] = 1.0f;
+    out[4] = 1.0f;
+    out[8] = 1.0f;
+    void* res = ext_004875A0(field_08, tmp, field_04, out);
+    ext_0067DAD0(res);
+    return out;
+}
+} // namespace lift_0053A7C0

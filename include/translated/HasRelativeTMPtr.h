@@ -10,8 +10,9 @@
 // Recovered field layout for HasRelativeTMPtr:
 namespace lifted_layout {
 struct HasRelativeTMPtr_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00532220, 0x00532240, 0x00535610, 0x0053A560, 0x0053A750, 0x0053A770, 0x00545B80, 0x005FF1C0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00532220, 0x00532240, 0x00535610, 0x0053A560, 0x0053A750, 0x0053A770, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0053A7C0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00532220, 0x00532240, 0x00535610, 0x0053A560, 0x0053A750, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    field_0x08  (evidence: 0x0053A770) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0053A770, 0x0053A7C0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout
