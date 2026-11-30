@@ -7916,3 +7916,133 @@ void __thiscall fn_006B54E0(void* self) {
     ext_006A5EBA(paintDC);
 }
 } // namespace lift_006B54E0
+
+// [0x006BBE90]
+namespace lift_006BBE90 {
+// @name Unknown::destroy_006BBE90
+// @class Unknown
+// @summary Destroys owned subobjects, releases three vtable-object arrays and one element array, and runs member destructors in reverse order.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x1C void** field_0x1C
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x34 void** field_0x34
+// @field Unknown +0x3C int32_t field_0x3C
+// @field Unknown +0x4C void** field_0x4C
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x6C void* field_0x6C
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xC4 uint32_t field_0xC4
+// @field Unknown +0xD4 void** field_0xD4
+// @field Unknown +0xDC void* field_0xDC
+// @field Unknown +0xE0 uint8_t field_0xE0
+
+
+extern void __thiscall ext_006E8B50(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006E8440(void* self);
+extern void __thiscall ext_006E7670(void* self);
+extern void __thiscall ext_006BB6B0(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_007641C0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+namespace {
+
+/// Releases and deletes each vtable object in the array at `arr`, then resets the buffer.
+void destroy_vtable_array(uint8_t* arr) {
+    int32_t count = *reinterpret_cast<int32_t*>(arr);
+    for (int32_t i = 0; i < count; ++i) {
+        void** buf1 = *reinterpret_cast<void***>(arr + 0x10);
+        void* obj = buf1[i];
+        auto vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0x4 / 4])(obj);
+
+        void** buf2 = *reinterpret_cast<void***>(arr + 0x10);
+        void* obj2 = buf2[i];
+        if (obj2 != nullptr) {
+            auto vtbl2 = *reinterpret_cast<void***>(obj2);
+            reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtbl2[0x14 / 4])(obj2, 1);
+        }
+    }
+    ext_006D2250(arr);
+}
+
+} // namespace
+
+extern void __thiscall fn_006BBE90(void* self) {
+    uint8_t* bytes = static_cast<uint8_t*>(self);
+
+    void* obj_04 = *reinterpret_cast<void**>(bytes + 0x04);
+    if (obj_04 != nullptr) {
+        ext_006E8B50(obj_04);
+        ext_006A5C5C(obj_04);
+    }
+
+    void* host = *reinterpret_cast<void**>(bytes + 0x00);
+    void* arg_08 = *reinterpret_cast<void**>(bytes + 0x08);
+    auto host_vtbl = *reinterpret_cast<void***>(host);
+    reinterpret_cast<void(__thiscall*)(void*, void*, int32_t)>(host_vtbl[0x74 / 4])(host, arg_08, 1);
+
+    void* obj_dc = *reinterpret_cast<void**>(bytes + 0xDC);
+    if (obj_dc != nullptr) {
+        void* host2 = *reinterpret_cast<void**>(bytes + 0x00);
+        auto host2_vtbl = *reinterpret_cast<void***>(host2);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(host2_vtbl[0xA4 / 4])(host2, obj_dc);
+        *reinterpret_cast<void**>(bytes + 0xDC) = nullptr;
+    }
+
+    destroy_vtable_array(bytes + 0x0C);
+    destroy_vtable_array(bytes + 0x24);
+    destroy_vtable_array(bytes + 0x3C);
+
+    ext_006D2250(bytes + 0x54);
+
+    void* obj_6c = *reinterpret_cast<void**>(bytes + 0x6C);
+    if (obj_6c != nullptr) {
+        ext_006E8440(obj_6c);
+        ext_006A5C5C(obj_6c);
+    }
+
+    void* obj_70 = *reinterpret_cast<void**>(bytes + 0x70);
+    if (obj_70 != nullptr) {
+        ext_006E7670(obj_70);
+        ext_006A5C5C(obj_70);
+    }
+
+    void* obj_74 = *reinterpret_cast<void**>(bytes + 0x74);
+    if (obj_74 != nullptr) {
+        ext_006BB6B0(obj_74);
+        ext_006A5C5C(obj_74);
+    }
+
+    uint8_t* arr_c4 = bytes + 0xC4;
+    uint32_t count_c4 = *reinterpret_cast<uint32_t*>(arr_c4);
+    while (count_c4 != 0) {
+        void** buf_c4 = *reinterpret_cast<void***>(arr_c4 + 0x10);
+        --count_c4;
+        void* elem = buf_c4[count_c4];
+        if (elem != nullptr) {
+            uint8_t* elem_bytes = static_cast<uint8_t*>(elem);
+            ext_006B9D70(elem_bytes + 0x98);
+            ext_006B9D70(elem_bytes + 0x4C);
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+    ext_006D2250(arr_c4);
+
+    ext_007641C0(bytes + 0xE0);
+    ext_006D2160(bytes + 0xC4);
+    ext_006B9D70(bytes + 0x78);
+    ext_006D2160(bytes + 0x54);
+    ext_006D2160(bytes + 0x3C);
+    ext_006D2160(bytes + 0x24);
+    ext_006D2160(bytes + 0x0C);
+}
+} // namespace lift_006BBE90
