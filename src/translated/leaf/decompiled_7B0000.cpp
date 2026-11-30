@@ -7004,3 +7004,43 @@ extern int32_t fn_007BB1D0(double a1, double a2, int32_t useDither) {
     return static_cast<int32_t>(mem_00AB1A48[rowIdx].baseOffset) + colIdx;
 }
 } // namespace lift_007BB1D0
+
+// [0x007BB700]
+namespace lift_007BB700 {
+extern int32_t ext_007BB140(double x, uint32_t y);
+extern int32_t ext_007BB1D0(double a1, double a2, int32_t useDither);
+
+extern const double mem_00993840; // 3.0
+extern const double mem_00999B48; // 15.0
+extern const double mem_0092A278; // 0.0
+extern const double mem_0093F7B0; // 4.0
+extern const double mem_00999B30; // 9.0
+
+// @name encodeColorLuv
+// @summary Encodes an RGB-like float triplet into a packed 24-bit CIE L*u'v' index with optional dithering.
+int32_t fn_007BB700(const float* rgb, int32_t useDither) {
+    int32_t lumaIdx = ext_007BB140(static_cast<double>(rgb[1]), static_cast<uint32_t>(useDither));
+
+    double sum = static_cast<double>(rgb[2]) * mem_00993840
+               + static_cast<double>(rgb[1]) * mem_00999B48
+               + static_cast<double>(rgb[0]);
+
+    constexpr double kDefaultU = std::bit_cast<double>(0x3fcaf286bd156c1aULL);
+    constexpr double kDefaultV = std::bit_cast<double>(0x3fde50d794b8199eULL);
+
+    double u = kDefaultU;
+    double v = kDefaultV;
+
+    if (lumaIdx != 0 && sum > mem_0092A278) {
+        u = (static_cast<double>(rgb[0]) * mem_0093F7B0) / sum;
+        v = (static_cast<double>(rgb[1]) * mem_00999B30) / sum;
+    }
+
+    int32_t chromaIdx = ext_007BB1D0(u, v, useDither);
+    if (chromaIdx < 0) {
+        chromaIdx = ext_007BB1D0(kDefaultU, kDefaultV, 0);
+    }
+
+    return (lumaIdx << 14) | chromaIdx;
+}
+} // namespace lift_007BB700
