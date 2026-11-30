@@ -3410,3 +3410,32 @@ void fn_005EBCF0(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_005EBCF0
+
+// [0x005EBFA0]
+namespace lift_005EBFA0 {
+extern void* ext_0061E840(void* self);
+
+// @name AnimatableTransformSub_005EBFA0::AnimatableTransformSub_005EBFA0
+// @class AnimatableTransformSub_005EBFA0
+// @summary Constructs an AnimatableTransformSub_0061E840-derived object: calls base constructor, installs four primary vtables and a subobject vtable at +0x150, and zeroes three float fields at +0x160..+0x168; returns self.
+// @field AnimatableTransformSub_005EBFA0 +0x00 uint32_t vtable_ptr
+// @field AnimatableTransformSub_005EBFA0 +0x04 uint32_t vtable_ptr_1
+// @field AnimatableTransformSub_005EBFA0 +0x08 uint32_t vtable_ptr_2
+// @field AnimatableTransformSub_005EBFA0 +0x0c uint32_t vtable_ptr_3
+// @field AnimatableTransformSub_005EBFA0 +0x150 uint32_t subobject_vtable_ptr
+// @field AnimatableTransformSub_005EBFA0 +0x160 float field_0x160
+// @field AnimatableTransformSub_005EBFA0 +0x164 float field_0x164
+// @field AnimatableTransformSub_005EBFA0 +0x168 float field_0x168
+void* fn_005EBFA0(void* self) {
+    ext_0061E840(self);
+    lift_field<uint32_t>(self, 0x00) = 0x96ae94;
+    lift_field<uint32_t>(self, 0x04) = 0x96ae4c;
+    lift_field<uint32_t>(self, 0x08) = 0x96ae0c;
+    lift_field<uint32_t>(self, 0x0c) = 0x96adbc;
+    lift_field<uint32_t>(self, 0x150) = 0x96ada4;
+    lift_field<float>(self, 0x168) = 0.0f;
+    lift_field<float>(self, 0x164) = 0.0f;
+    lift_field<float>(self, 0x160) = 0.0f;
+    return self;
+}
+} // namespace lift_005EBFA0
