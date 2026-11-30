@@ -3432,3 +3432,66 @@ void fn_006E6390() {
     mem_00B5DD90 = -*reinterpret_cast<const double*>(mem_00925284);
 }
 } // namespace lift_006E6360
+
+// [0x006E68B0]
+namespace lift_006E68B0 {
+extern uint32_t __fastcall ext_00711DB0(void* self);
+
+// @name Node::applyPositionByType
+// @class Node
+// @summary If the target type is 0xE or 0xF, forwards a 3-vector (w=0 or 1) to the target's vtable +0x8C, then notifies the owner via vtable +0x128.
+// @field Node +0x00 void* target
+// @field Node +0x04 void* owner
+extern void __fastcall fn_006E68B0(void* self, void* /*edx*/, const double* v) {
+    void** target = *(void***)((char*)self + 0x00);
+    if (!target) return;
+    uint32_t type = ext_00711DB0(target);
+    double buf[4];
+    if (type == 0xE) {
+        buf[0] = v[0]; buf[1] = v[1]; buf[2] = v[2]; buf[3] = 0.0;
+    } else {
+        target = *(void***)((char*)self + 0x00);
+        type = ext_00711DB0(target);
+        if (type != 0xF) return;
+        buf[0] = v[0]; buf[1] = v[1]; buf[2] = v[2]; buf[3] = 1.0;
+    }
+    typedef void (__thiscall *Fn8C)(void*, double*, int, int, int);
+    void** vt = *(void***)target;
+    ((Fn8C)vt[0x8C / 4])(target, buf, 0, 0, 0);
+    void** owner = *(void***)((char*)self + 0x04);
+    if (!owner) return;
+    typedef void (__thiscall *Fn128)(void*, void*);
+    ((Fn128)(*(void***)owner)[0x128 / 4])(owner, self);
+}
+} // namespace lift_006E68B0
+
+// [0x006E7670]
+namespace lift_006E7670 {
+extern void ext_006A5C5C(void);
+extern void __fastcall ext_006E7730(void* self);
+
+typedef void(__fastcall* ReleaseFn)(void* self, void* edx, void* arg, int flag);
+
+// @name Holder::releaseAndDestroy
+// @class Holder
+// @summary Releases seven child objects via vtable slot 0x74, clears cached fields, then destroys and frees the owned object.
+// @field Holder +0x00 void* impl
+extern void __fastcall fn_006E7670(void* self) {
+    char** pimpl = (char**)self;
+    static const int srcOff[7] = {0x74, 0x78, 0x7c, 0x80, 0x84, 0x88, 0x8c};
+    for (int i = 0; i < 7; i++) {
+        char* a = *pimpl;
+        void* b = *(void**)a;
+        void* arg = *(void**)(a + srcOff[i]);
+        void** vt = *(void***)b;
+        ((ReleaseFn)vt[0x74 / 4])(b, nullptr, arg, 1);
+        *(int*)(*pimpl + 0x58 + i * 4) = 0;
+    }
+    char* obj = *pimpl;
+    if (obj) {
+        ext_006E7730(obj);
+        ((void(*)(void*))ext_006A5C5C)(obj);
+    }
+    *pimpl = nullptr;
+}
+} // namespace lift_006E7670
