@@ -9065,3 +9065,63 @@ void* __thiscall sub_00559DC0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00559DC0
+
+// [0x0055A220]
+namespace lift_0055A220 {
+// @name sub_0055A220
+// @summary Copy-constructs a derived composite object with vtables, std::string, ArrayBlock, Vector84, RecordVector20, and fixed-size object arrays.
+// @field sub_0055A220 +0x00 uint32_t vtable_00
+// @field sub_0055A220 +0x04 uint32_t vtable_04
+// @field sub_0055A220 +0x46c uint8_t field_0x46c
+// @field sub_0055A220 +0x488 uint32_t field_0x488
+// @field sub_0055A220 +0x48c uint8_t field_0x48c
+// @field sub_0055A220 +0x49c uint8_t field_0x49c
+// @field sub_0055A220 +0x69a uint16_t field_0x69a
+// @field sub_0055A220 +0x69c uint16_t field_0x69c
+// @field sub_0055A220 +0x6a0 uint8_t field_0x6a0
+// @field sub_0055A220 +0x6b0 float field_0x6b0
+// @field sub_0055A220 +0x6b4 uint8_t field_0x6b4
+// @field sub_0055A220 +0x6c4 uint8_t field_0x6c4
+// @field sub_0055A220 +0x6e4 uint8_t field_0x6e4
+// @field sub_0055A220 +0x704 uint32_t field_0x704
+
+
+extern uint32_t mem_00924FE0;
+
+void* __thiscall ext_00402E50(void* self, const void* other);
+void* __thiscall ext_00402800(void* self, const void* src);
+void* __thiscall ext_005586F0(void* self, const void* other);
+void* __thiscall ext_00559E60(void* self, const void* other);
+void __stdcall ext_006A729B(void* dst, const void* src, uint32_t elem_size, uint32_t count, uint32_t copy_ctor, uint32_t dtor);
+
+void* __thiscall sub_0055A220(void* self, const void* other) {
+    auto* base = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    ext_00402E50(base, src);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00957F9Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x00957F90u;
+
+    using StringCopyCtor = void* (__thiscall*)(void*, const void*);
+    auto string_copy_ctor = reinterpret_cast<StringCopyCtor>(static_cast<uintptr_t>(mem_00924FE0));
+    string_copy_ctor(base + 0x46c, src + 0x46c);
+
+    lift_field<uint32_t>(base, 0x488) = lift_field<uint32_t>(src, 0x488);
+    ext_00402800(base + 0x48c, src + 0x48c);
+
+    std::memcpy(base + 0x49c, src + 0x49c, 0x1fe);
+    lift_field<uint16_t>(base, 0x69a) = lift_field<uint16_t>(src, 0x69a);
+    lift_field<uint16_t>(base, 0x69c) = lift_field<uint16_t>(src, 0x69c);
+
+    ext_005586F0(base + 0x6a0, src + 0x6a0);
+    lift_field<float>(base, 0x6b0) = lift_field<float>(src, 0x6b0);
+    ext_00559E60(base + 0x6b4, src + 0x6b4);
+
+    ext_006A729B(base + 0x6c4, src + 0x6c4, 0x10u, 2u, 0x00556950u, 0x00556610u);
+    ext_006A729B(base + 0x6e4, src + 0x6e4, 0x10u, 2u, 0x00556950u, 0x00556610u);
+
+    lift_field<uint32_t>(base, 0x704) = lift_field<uint32_t>(src, 0x704);
+    return base;
+}
+} // namespace lift_0055A220
