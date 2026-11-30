@@ -5678,3 +5678,43 @@ void fn_004874D0(void* first, int32_t hole, int32_t top, StdStringVal val) {
     dtor(&val);
 }
 } // namespace lift_004874D0
+
+// [0x0048CE40]
+namespace lift_0048CE40 {
+extern void* ext_006798D0();
+extern uint32_t* ext_0048CD20(void* self, uint32_t* out, uint32_t key);
+extern void ext_0048C1A0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C220(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C2A0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C350(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C400(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C480(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C530(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C5E0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C660(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C6E0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C760(uint32_t this_ptr, uint32_t arg0);
+extern void ext_0048C7E0(uint32_t this_ptr, uint32_t arg0);
+extern uint32_t mem_00A9F9C4;
+
+// @name registerAllNamedEntries
+// @summary Looks up a keyed value in the global container, then registers a series of named string entries on the result.
+extern void fn_0048CE40()
+{
+    uint32_t local = 0;
+    uint32_t self = (uint32_t)(uintptr_t)&local;
+    ext_0048CD20(ext_006798D0(), &local, 0x93e1b8);
+    ext_0048C1A0(self, 0x93e254);
+    ext_0048C220(self, 0x93e244);
+    ext_0048C2A0(self, 0x93e238);
+    ext_0048C350(self, 0x93e224);
+    ext_0048C400(self, 0x93e210);
+    ext_0048C480(self, 0x93e208);
+    ext_0048C530(self, 0x93e1fc);
+    ext_0048C5E0(self, 0x93e1ec);
+    ext_0048C660(self, mem_00A9F9C4);
+    ext_0048C6E0(self, 0x93e1e4);
+    ext_0048C760(self, 0x93e1cc);
+    ext_0048C7E0(self, 0x93c688);
+}
+} // namespace lift_0048CE40
