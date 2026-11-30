@@ -3897,3 +3897,37 @@ extern void __fastcall fn_0042E950(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_0042E950
+
+// [0x00427DE0]
+namespace lift_00427DE0 {
+// @name Container::allMatchOrSelf
+// @class Container
+// @summary Walks 0x24-byte entries; returns true if every entry equals the given one (or is it), false otherwise
+// @field Container +0x08 uint32_t begin
+// @field Container +0x0C uint32_t end
+
+extern uint32_t mem_00925134; // _invalid_parameter_noinfo thunk
+extern uint32_t mem_00924FB0; // std::string operator!= thunk
+
+typedef uint8_t (__cdecl *StrNeFn)(const void*, const void*);
+
+bool __thiscall sub_00427DE0(void* self, const uint8_t* other) {
+    uint8_t* base = (uint8_t*)self + 4;
+    uint8_t* end = *(uint8_t**)(base + 8);
+    uint8_t* it = *(uint8_t**)(base + 4);
+    typedef void (__stdcall *NoInfoFn)();
+    if (it > end) ((NoInfoFn)(uintptr_t)mem_00925134)();
+    while (it != end) {
+        if (it >= end) ((NoInfoFn)(uintptr_t)mem_00925134)();
+        uint8_t* e = it + 4;
+        if (e[0] == other[0] && e[2] == other[2] && e[1] == other[1]) {
+            StrNeFn ne = (StrNeFn)(uintptr_t)mem_00924FB0;
+            if (!ne(e + 4, other + 4)) {
+                if (e != other) return false;
+            }
+        }
+        it += 0x24;
+    }
+    return true;
+}
+} // namespace lift_00427DE0
