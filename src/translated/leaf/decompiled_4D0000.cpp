@@ -2313,3 +2313,68 @@ void __thiscall fn_004D2930(void* self) {
     }
 }
 } // namespace lift_004D2930
+
+// [0x004D2AA0]
+namespace lift_004D2AA0 {
+extern void (*mem_00925134)();
+extern const float mem_009324A4;
+extern void __thiscall ext_004D2930(void* self);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+
+// @name Unknown::resetAndClearSubobjects
+// @class Unknown
+// @summary Updates state, deletes subobjects at +0x1cc/+0x1d0, resets member at +0x38, erases vector at +0x08, and resets float/pointer fields
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x0c int32_t* field_0x0c
+// @field Unknown +0x10 int32_t* field_0x10
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x1d0 void* field_0x1d0
+void __thiscall fn_004D2AA0(void* self) {
+    ext_004D2930(self);
+
+    void* sub1 = lift_field<void*>(self, 0x1CC);
+    if (sub1 != nullptr) {
+        void** vtable = lift_field<void**>(sub1, 0x0);
+        using DtorFn = void(__thiscall*)(void*, int);
+        reinterpret_cast<DtorFn>(vtable[0])(sub1, 1);
+    }
+    lift_field<uint32_t>(self, 0x1CC) = 0;
+
+    void* sub2 = lift_field<void*>(self, 0x1D0);
+    if (sub2 != nullptr) {
+        void** vtable = lift_field<void**>(sub2, 0x0);
+        using DtorFn = void(__thiscall*)(void*, int);
+        reinterpret_cast<DtorFn>(vtable[0])(sub2, 1);
+    }
+    lift_field<uint32_t>(self, 0x1D0) = 0;
+
+    void* member38 = reinterpret_cast<uint8_t*>(self) + 0x38;
+    void** vtable38 = lift_field<void**>(member38, 0x0);
+    using VFunc33 = void(__thiscall*)(void*);
+    reinterpret_cast<VFunc33>(vtable38[33])(member38);
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x08;
+    int32_t* last = lift_field<int32_t*>(self, 0x10);
+    if (lift_field<int32_t*>(self, 0x0C) > last) {
+        mem_00925134();
+    }
+
+    int32_t* first = lift_field<int32_t*>(vec, 0x4);
+    if (first > lift_field<int32_t*>(vec, 0x8)) {
+        mem_00925134();
+    }
+
+    void* out[2];
+    ext_00596660(vec, out, vec, first, vec, last);
+
+    lift_field<float>(self, 0x18) = mem_009324A4;
+    lift_field<uint32_t>(self, 0x00) = 0;
+    lift_field<float>(self, 0x1C) = 0.0f;
+    lift_field<float>(self, 0x24) = 1.0f;
+}
+} // namespace lift_004D2AA0
