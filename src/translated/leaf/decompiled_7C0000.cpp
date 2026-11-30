@@ -3940,3 +3940,51 @@ void fn_007CE390(void* self, int32_t arg) {
     f0c = 0;
 }
 } // namespace lift_007CE390
+
+// [0x007C9F60]
+namespace lift_007C9F60 {
+// @name transformVec3ThroughMatrixPair_007C9F60
+// @class Unknown
+// @summary Transforms a 3-float vector by optional matrix A, then optional matrix B (each null means pass-through/copy); writes 3 floats to out.
+// @field Unknown +0x110 float field_0x110
+// @field Unknown +0x114 float field_0x114
+// @field Unknown +0x118 float field_0x118
+// @field Unknown +0x120 float field_0x120
+// @field Unknown +0x124 float field_0x124
+// @field Unknown +0x128 float field_0x128
+// @field Unknown +0x130 float field_0x130
+// @field Unknown +0x134 float field_0x134
+// @field Unknown +0x138 float field_0x138
+void fn_007C9F60(const void* a, const void* src, const void* b, void* out) {
+    auto F = [](const void* p, ptrdiff_t off) -> float { return lift_field<float>(p, off); };
+
+    float t[3];
+    if (a) {
+        // Read all of src before any write (out may alias src).
+        const float s0 = F(src, 0);
+        const float s1 = F(src, 4);
+        const float s2 = F(src, 8);
+        for (int k = 0; k < 3; ++k) {
+            const ptrdiff_t c = 0x110 + 4 * k;
+            t[k] = (F(a, c + 0x10) * s1 + F(a, c) * s0) + F(a, c + 0x20) * s2;
+        }
+    } else {
+        t[0] = F(src, 0);
+        t[1] = F(src, 4);
+        t[2] = F(src, 8);
+    }
+
+    if (!b) {
+        lift_field<float>(out, 0) = t[0];
+        lift_field<float>(out, 4) = t[1];
+        lift_field<float>(out, 8) = t[2];
+        return;
+    }
+
+    for (int j = 0; j < 3; ++j) {
+        const ptrdiff_t r = 0x110 + 0x10 * j;
+        const float v = (F(b, r) * t[0] + F(b, r + 4) * t[1]) + F(b, r + 8) * t[2];
+        lift_field<float>(out, 4 * j) = v;
+    }
+}
+} // namespace lift_007C9F60
