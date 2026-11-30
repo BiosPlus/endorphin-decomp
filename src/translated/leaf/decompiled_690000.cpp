@@ -4542,3 +4542,64 @@ void fn_006936A0(void* self, const float* axis, float angle) {
     ext_0067BA20(self, axis, angle);
 }
 } // namespace lift_006936A0
+
+// [0x00696C30] sub_00696C30 (352 bytes)
+namespace lift_00696C30 {
+extern void ext_008B56F9();
+extern int mem_00924EA8;
+extern int mem_00924FE8;
+extern int mem_009250E4;
+extern int mem_009250A8;
+extern int mem_00925134;
+extern int mem_00924E44;
+extern int mem_009250E8;
+extern int mem_009250EC;
+extern int mem_00924FC4;
+extern int mem_00924FD8;
+extern int mem_00924EC0;
+extern int mem_00924FF4;
+
+// @name ReadDelimitedUntil
+// @summary Clears out, then reads from in appending text until the delimiter string sep is read as a whole token; returns true on that match, false on EOF or empty sep.
+// @field std::string +0x14 size_t field_0x14
+bool fn_00696C30(std::istream& in, std::string& out, const std::string& sep) {
+    // SEH frame (ext_008B56F9) and MSVC CRT import slots (mem_*) are boilerplate
+    // of the original build; they are only referenced here for differential linkage.
+    (void)&ext_008B56F9;
+    (void)&mem_00924EA8;
+    (void)&mem_00924FE8;
+    (void)&mem_009250E4;
+    (void)&mem_009250A8;
+    (void)&mem_00925134;
+    (void)&mem_00924E44;
+    (void)&mem_009250E8;
+    (void)&mem_009250EC;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FD8;
+    (void)&mem_00924EC0;
+    (void)&mem_00924FF4;
+
+    out.clear();
+    if (sep.size() == 0) {
+        return false;
+    }
+
+    int c = in.get();
+    while (c != std::char_traits<char>::eof()) {
+        const char ch = static_cast<char>(c);
+        if (ch == sep[0]) {
+            in.putback(ch);
+            std::string tok;
+            in >> tok;
+            if (tok == sep) {
+                return true;
+            }
+            out += tok;
+        } else {
+            out += ch;
+        }
+        c = in.get();
+    }
+    return false;
+}
+} // namespace lift_00696C30
