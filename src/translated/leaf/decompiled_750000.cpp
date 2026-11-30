@@ -961,3 +961,83 @@ int fn_0075C720(const double* a, const double* b, double eps) {
     return 0;
 }
 } // namespace lift_0075C720
+
+// [0x00751230] sub_00751230 (290 bytes)
+namespace lift_00751230 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; used as allocator for the 0x4D8-byte buffer.)
+extern void* ext_006A5C62(uint32_t size);
+// Callee 0x007515F0: sub_007515F0 (176B, not lifted yet). Thiscall: self in ecx, 2 stack args (key out-pointer, buffer), callee-cleans. Returns bool in al.
+extern uint8_t ext_007515F0(void* self, int32_t* key_out, void* buf);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; used as deallocator for the buffer.)
+extern void ext_006A5C5C(void* p);
+// MSVCR80 IAT slots referenced via call dword ptr [slot].
+extern uint32_t mem_00925184;  // ftell
+extern uint32_t mem_0092521C;  // sscanf
+extern uint32_t mem_009252C4;  // fseek
+
+// @name Unknown::readKeyedRecordBlock
+// @class Unknown
+// @summary Allocates a 0x4D8-byte buffer and reads keyed records from the FILE* at +0xAC until a zero key; known keys (10, 18, 30) sscanf into a1-a3 (8-byte outs) and key 70 into a4 (4-byte out). Seeks the file back to the start of the terminating record and returns true, or frees the buffer and returns false on read failure.
+// @field Unknown +0xAC FILE* field_0xAC
+bool fn_00751230(void* self, void* a1, void* a2, void* a3, void* a4) {
+    using ftell_fn = long (*)(FILE*);
+    using fseek_fn = int (*)(FILE*, long, int);
+    using sscanf_fn = int (*)(const char*, const char*, ...);
+
+    auto ftell_ptr = reinterpret_cast<ftell_fn>(static_cast<uintptr_t>(mem_00925184));
+    auto fseek_ptr = reinterpret_cast<fseek_fn>(static_cast<uintptr_t>(mem_009252C4));
+
+    FILE* file = lift_field<FILE*>(self, 0xAC);
+    void* buf = ext_006A5C62(0x4D8);
+    long pos = ftell_ptr(file);
+
+    lift_field<uint32_t>(a1, 0) = 0;
+    lift_field<uint32_t>(a1, 4) = 0;
+    lift_field<uint32_t>(a2, 0) = 0;
+    lift_field<uint32_t>(a2, 4) = 0;
+    lift_field<uint32_t>(a3, 0) = 0;
+    lift_field<uint32_t>(a3, 4) = 0;
+    lift_field<uint32_t>(a4, 0) = 0;
+
+    int32_t key = 0;
+    if (!ext_007515F0(self, &key, buf)) {
+        ext_006A5C5C(buf);
+        return false;
+    }
+
+    if (key != 0) {
+        auto sscanf_ptr = reinterpret_cast<sscanf_fn>(static_cast<uintptr_t>(mem_0092521C));
+        const char* fmt_a = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAE640));
+        const char* fmt_b = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA86A4));
+        do {
+            pos = ftell_ptr(file);
+            // Jump-table dispatch: byte table at 0x751368 (indices 0..60 for keys 10..70) maps
+            // keys 10/18/30 -> cases 0/1/2 and key 70 -> case 3; all other keys take the no-op entry.
+            switch (key) {
+                case 10:
+                    sscanf_ptr(static_cast<const char*>(buf), fmt_a, a1);
+                    break;
+                case 18:
+                    sscanf_ptr(static_cast<const char*>(buf), fmt_a, a2);
+                    break;
+                case 30:
+                    sscanf_ptr(static_cast<const char*>(buf), fmt_a, a3);
+                    break;
+                case 70:
+                    sscanf_ptr(static_cast<const char*>(buf), fmt_b, a4);
+                    break;
+                default:
+                    break;
+            }
+            if (!ext_007515F0(self, &key, buf)) {
+                ext_006A5C5C(buf);
+                return false;
+            }
+        } while (key != 0);
+    }
+
+    fseek_ptr(file, pos, 0);
+    ext_006A5C5C(buf);
+    return true;
+}
+} // namespace lift_00751230
