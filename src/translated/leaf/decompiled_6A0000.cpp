@@ -2741,3 +2741,32 @@ void __thiscall fn_006A8660(uint8_t* self, uint8_t* parent, uint8_t* item) {
     }
 }
 } // namespace lift_006A8660
+
+// [0x006A1490]
+namespace lift_006A1490 {
+// Known callee 0x004ECB40: sub_004ECB40 (Copies or clones an object handle pair using vtable[0], queries vtable+0x70, writes result to out, and cleans up temporaries via vtable+0x78.)
+struct Pair_004ECB40 {
+    uint32_t value;
+    uint32_t owner;
+};
+extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
+
+// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+
+// @name Unknown::assignFromClonedPair_006A1490
+// @class Unknown
+// @summary Clones an object handle pair from arg1, assigns it into this via 0041CF50, then releases the pair's owner through vtable+0x78.
+void __thiscall fn_006A1490(void* self, void* arg1) {
+    Pair_004ECB40 local{};
+    Pair_004ECB40* res = ext_004ECB40(arg1, &local);
+    ext_0041CF50(self, res);
+
+    if (local.owner != 0) {
+        uint32_t owner_vt = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(local.owner));
+        auto vfunc_78 = reinterpret_cast<void (__thiscall*)(void*, uint32_t*)>(
+            *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(owner_vt) + 0x78));
+        vfunc_78(reinterpret_cast<void*>(static_cast<uintptr_t>(local.owner)), &local.value);
+    }
+}
+} // namespace lift_006A1490
