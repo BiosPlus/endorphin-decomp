@@ -1858,7 +1858,7 @@ struct Unknown_Fields {
     // +0x88  DWORD                    field_0x88  (evidence: 0x00422660, 0x0070DD00) // CONFLICT: multiple definitions at +0x88
     // +0x88  double                   field_0x88  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x88
     // +0x88  float                    field_0x88  (evidence: 0x00622B40, 0x0062E290) // CONFLICT: multiple definitions at +0x88
-    // +0x88  uint32_t                 field_0x88  (evidence: 0x00416820, 0x00456C20, 0x004D01C0, 0x00608350, 0x00685890) // CONFLICT: multiple definitions at +0x88
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x00416820, 0x00456C20, 0x004D01C0, 0x00570790, 0x00608350, 0x00685890) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint8_t                  field_0x88  (evidence: 0x004407C0, 0x00441020, 0x004D0050) // CONFLICT: multiple definitions at +0x88
     // +0x88  void                     field_0x88  (evidence: 0x0071E510, 0x0074B330) // CONFLICT: multiple definitions at +0x88
     // +0x88  void*                    field_0x88  (evidence: 0x00416FB0, 0x00417050, 0x004170F0, 0x00456C70, 0x0045B450, 0x0045B4A0, 0x0045B4F0, 0x0045B530, 0x0045B5D0, 0x00545BE0, 0x00545C40) // CONFLICT: multiple definitions at +0x88
@@ -2991,7 +2991,7 @@ struct Unknown_Fields {
     // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0)
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x004030F0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t                  field_0x46C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x46C
-    // +0x46C std::string              field_0x46c  (evidence: 0x005703C0, 0x00570700) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C std::string              field_0x46c  (evidence: 0x005703C0, 0x00570700, 0x00570790) // CONFLICT: multiple definitions at +0x46C
     // +0x46C void*                    field_0x46c  (evidence: 0x004188C0) // CONFLICT: multiple definitions at +0x46C
     // +0x470 uint32_t                 field_0x470  (evidence: 0x004030F0, 0x005661E0, 0x00566580)
     // +0x474 uint32_t                 field_0x474  (evidence: 0x004030F0)

@@ -4954,3 +4954,45 @@ void fn_00576260(void* first, void* last, void* src) {
     }
 }
 } // namespace lift_00576260
+
+// [0x00570790] sub_00570790 (185 bytes)
+namespace lift_00570790 {
+// Known callee 0x00570700: readSectionUntilMarker
+bool __thiscall ext_00570700(void* self, void* marker, void* stream);
+
+// MSVCP80 IAT slots (thiscall members take `this` as first argument)
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);    // basic_string::basic_string(const char*)
+extern void (__thiscall* mem_00924FF4)(void* self);                   // basic_string::~basic_string()
+extern void* (__cdecl* mem_009250EC)(void* stream, void* str);        // operator>> (basic_istream&, basic_string&)
+extern bool (__cdecl* mem_00924FC0)(const void* str, const char* s);  // operator== (basic_string, const char*)
+
+// .rdata string literals
+extern const char mem_009594A8[];
+extern const char mem_0093F8FC[];
+
+// @name Unknown::readSectionAndCheckLine
+// @class Unknown
+// @summary Reads a marker-delimited section from stream; on success reads the next line into this+0x46C and clears this+0x88 when that line equals the literal at 0x0093F8FC.
+// @field Unknown +0x46C std::string field_0x46c
+// @field Unknown +0x88 uint32_t field_0x88
+bool __thiscall fn_00570790(void* self, void* stream) {
+    // std::string marker(mem_009594A8);  (MSVC basic_string is 0x1C bytes)
+    unsigned char marker[0x1C];
+    mem_00924FE4(marker, mem_009594A8);
+
+    bool ok = ext_00570700(self, marker, stream);
+
+    mem_00924FF4(marker);
+    if (!ok) {
+        return false;
+    }
+
+    void* line = reinterpret_cast<unsigned char*>(self) + 0x46C;
+    mem_009250EC(stream, line);
+
+    if (mem_00924FC0(line, mem_0093F8FC)) {
+        lift_field<uint32_t>(self, 0x88) = 0;
+    }
+    return true;
+}
+} // namespace lift_00570790
