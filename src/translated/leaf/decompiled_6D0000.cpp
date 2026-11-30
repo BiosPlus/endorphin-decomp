@@ -7273,3 +7273,76 @@ void fn_006D2810(void* out_ptr, const void* quat_ptr) {
     out[10] = (one - saa) - sbb;  // +0x50
 }
 } // namespace lift_006D2810
+
+// [0x006D80B0] sub_006D80B0 (320 bytes)
+namespace lift_006D80B0 {
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* ext_006FDF70(void* self, void* key);
+extern int32_t __fastcall ext_006FC930(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+extern void __fastcall ext_006FC9D0(void* self, int edx_unused, int32_t value);
+extern void ext_006D2300(void* self, uint32_t n);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::appendArgAndBumpTail_006D80B0
+// @class Unknown
+// @summary Appends arg1 to the owner's DynamicArray at +0x1dc; if arg2 != -1, ensures the owner's child entry exists and records arg2 in it; then increments the 12-byte tail record of the array at +0x1d4.
+// @field Unknown +0x1c4 int32_t field_0x1c4
+// @field Unknown +0x1d4 int32_t field_0x1d4
+// @field Unknown +0x1dc int32_t field_0x1dc
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x20 uint8_t field_0x20
+// @field ChildEntry +0x30 int32_t field_0x30
+void fn_006D80B0(void* self, int32_t arg1, int32_t arg2) {
+    void* arr = static_cast<uint8_t*>(self) + 0x1dc;
+    int32_t value = arg1;
+    ext_006D2170(arr, lift_field<int32_t>(self, 0x1dc), &value);
+
+    if (arg2 != -1) {
+        void* entry = ext_006FDF70(self, nullptr);
+        void* child = handle_to_ptr(ext_006FC930(entry));
+        if (child == nullptr) {
+            void* obj = ext_006A5C62(0x38);
+            if (obj != nullptr) {
+                lift_field<int32_t>(obj, 0x00) = 0;
+                lift_field<int32_t>(obj, 0x04) = 0;
+
+                uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+                ext_006D2130(a, 0x10, 0x10);
+                lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+                ext_0078D720(static_cast<uint8_t*>(obj) + 0x20, 0x10);
+            }
+            child = obj;
+
+            void* entry2 = ext_006FDF70(self, nullptr);
+            ext_006FC9D0(entry2, 0, ptr_to_handle(obj));
+        }
+
+        if (child != nullptr &&
+            lift_field<int32_t>(child, 0x00) == 2 &&
+            lift_field<int32_t>(child, 0x04) == 2) {
+            int32_t n = lift_field<int32_t>(self, 0x1dc);
+            ext_006D2300(static_cast<uint8_t*>(child) + 0x20, static_cast<uint32_t>(n));
+
+            int32_t count = lift_field<int32_t>(self, 0x1dc);
+            void* list = handle_to_ptr(lift_field<int32_t>(child, 0x30));
+            lift_field<int32_t>(list, count * 4 - 4) = arg2;
+        }
+    }
+
+    int32_t m = lift_field<int32_t>(self, 0x1c4);
+    void* base = handle_to_ptr(lift_field<int32_t>(self, 0x1d4));
+    lift_field<int32_t>(base, 12 * (m - 1) + 4) += 1;
+}
+} // namespace lift_006D80B0
