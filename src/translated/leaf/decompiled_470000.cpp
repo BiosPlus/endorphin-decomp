@@ -6388,3 +6388,53 @@ void __thiscall fn_0047C7F0(void* self, void* dst, uint32_t filterValue) {
     }
 }
 } // namespace lift_0047C7F0
+
+// [0x004750C0]
+namespace lift_004750C0 {
+// @name findFirstUnseenAndInsert
+// @summary Finds the first uint32_t in a vector not present in an RB-tree, inserts it, and returns it (or 0 if all are present).
+// @field Vector +0x04 uint32_t* _Myfirst
+// @field Vector +0x08 uint32_t* _Mylast
+// @field Tree +0x04 void* _Myhead
+
+
+extern uint32_t __cdecl ext_00437F80(void* first_proxy, void* first_node, void* last_proxy, void* last_node, const uint32_t* val_ptr);
+extern void* __thiscall ext_0046AB70(void* this_, void* ret, const uint32_t* val);
+extern void (__cdecl *mem_00925134)();
+
+uint32_t __stdcall fn_004750C0(void* vec, void* tree) {
+    uint32_t* it = lift_field<uint32_t*>(vec, 0x04);
+    if (it > lift_field<uint32_t*>(vec, 0x08)) {
+        mem_00925134();
+    }
+
+    while (true) {
+        uint32_t* end = lift_field<uint32_t*>(vec, 0x08);
+        if (lift_field<uint32_t*>(vec, 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            return 0;
+        }
+        if (it >= lift_field<uint32_t*>(vec, 0x08)) {
+            mem_00925134();
+        }
+
+        void* head = lift_field<void*>(tree, 0x04);
+        void* first_node = *reinterpret_cast<void**>(head);
+        uint32_t val = *it;
+
+        uint32_t found = ext_00437F80(tree, first_node, tree, head, &val);
+        if (static_cast<uint8_t>(found) == 0) {
+            uint8_t ret_pair[12];
+            ext_0046AB70(tree, ret_pair, &val);
+            return val;
+        }
+
+        if (it >= lift_field<uint32_t*>(vec, 0x08)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_004750C0

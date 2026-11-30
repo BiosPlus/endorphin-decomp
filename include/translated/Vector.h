@@ -12,6 +12,7 @@ struct Vector_Fields {
     // +0x0   void*                    impl  (evidence: 0x00506850) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vectorPtr  (evidence: 0x0068F650) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vector_ptr  (evidence: 0x0050DCF0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t*                _Myfirst  (evidence: 0x004750C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t*               _Myfirst  (evidence: 0x00527EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x0041C7C0, 0x00484E90, 0x00485E40, 0x00527AF0, 0x0052F7D0, 0x005699B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                begin  (evidence: 0x00451670, 0x004B53E0, 0x004E88F0, 0x005006E0, 0x00587B90, 0x005A6300) // CONFLICT: multiple definitions at +0x4
@@ -24,6 +25,7 @@ struct Vector_Fields {
     // +0x4   uint32_t                 first  (evidence: 0x00428A60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                first  (evidence: 0x00587AF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x0048BC80) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t*                _Mylast  (evidence: 0x004750C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t*               _Mylast  (evidence: 0x00527EC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x0041C7C0, 0x00484E90, 0x00485E40, 0x00527AF0, 0x0052F7D0, 0x005699B0, 0x005947B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                end  (evidence: 0x00451670, 0x004B53E0, 0x004E88F0, 0x005006E0, 0x00587B90, 0x005A6300) // CONFLICT: multiple definitions at +0x8
