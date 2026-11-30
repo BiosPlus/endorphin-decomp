@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/AddCharacterDialog.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x0040E7E0] AddCharacterDialog::vfunc_89 (30 bytes)
 namespace lift_0040E7E0 {
@@ -53,3 +54,50 @@ extern int __fastcall fn_0040DFE0(void* self) {
     return result;
 }
 } // namespace lift_0040DFE0
+
+// [0x0040CC60]
+namespace lift_0040CC60 {
+// @name AddCharacterDialog::vfunc_66
+// @class AddCharacterDialog
+// @summary On WM_LBUTTONDBLCLK (0x203) with the focus on the list box at +0x84, validate the selection and invoke vtable slot 0x158; otherwise forward the message to the base handler.
+
+
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk to MFC80!ord_2372; stdcall-style, one arg, returns CWnd*).
+extern intptr_t ext_006A5E00(void* hwnd);
+
+// Known callee 0x0040C380: list box selection validator (thiscall, returns bool in al).
+extern uint8_t ext_0040C380(void* self);
+
+// Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (thiscall, one stack arg, callee-cleaned, returns intptr_t).
+extern intptr_t ext_006A5F7A(void* self, void* msg);
+
+// Win32 GetFocus is reached through its IAT slot at 0x00925654.
+static inline intptr_t get_focus_iat() {
+    using fn_t = intptr_t (*)();
+    uintptr_t slot = *reinterpret_cast<uintptr_t*>(uintptr_t{0x00925654});
+    return reinterpret_cast<fn_t>(slot)();
+}
+
+intptr_t fn_0040CC60(void* self, void* msg) {
+    // msg->message at +0x04
+    uint32_t message = lift_field<uint32_t>(msg, 0x04);
+
+    if (message == 0x203) {
+        intptr_t focus = get_focus_iat();
+        intptr_t wnd = ext_006A5E00(reinterpret_cast<void*>(focus));
+        uintptr_t list_box_addr = reinterpret_cast<uintptr_t>(self) + 0x84;
+        if (wnd == static_cast<intptr_t>(list_box_addr)) {
+            if (ext_0040C380(self) != 0) {
+                // vtable slot at byte offset 0x158
+                void* vtbl = lift_field<void*>(self, 0x00);
+                using slot_fn_t = void (*)(void*);
+                auto slot = lift_field<uintptr_t>(vtbl, 0x158);
+                reinterpret_cast<slot_fn_t>(slot)(self);
+                return 1;
+            }
+        }
+    }
+
+    return ext_006A5F7A(self, msg);
+}
+} // namespace lift_0040CC60
