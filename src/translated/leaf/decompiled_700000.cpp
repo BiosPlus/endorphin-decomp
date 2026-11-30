@@ -5159,3 +5159,59 @@ void fn_00702130(void* self)
     ext_006DC2C0(self);
 }
 } // namespace lift_00702130
+
+// [0x0070D7E0]
+namespace lift_0070D7E0 {
+extern void* ext_006B9D10(void* ecx);
+extern void ext_006B9D70(void);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern int32_t __thiscall ext_0070CF50(void* self, int32_t index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char mem_008BCB18[];
+
+// @name Unknown::lookupAndApplyEntry
+// @class Unknown
+// @summary Looks up a bounded table entry as a string, resolves it through a vtable call on a sibling object, and applies the result if valid.
+// @field Unknown +0x4C int32_t field_0x4C
+extern bool __thiscall fn_0070D7E0(void* self, void* other, int32_t index) {
+    (void)mem_008BCB18;
+    uint8_t str[0x4C];
+    ext_006B9D10(str);
+    void** obj = reinterpret_cast<void**>(static_cast<intptr_t>(ext_006C9360(other)));
+    int32_t entry = ext_0070CF50(self, index);
+    ext_006B9EC0(str, reinterpret_cast<const char*>(static_cast<intptr_t>(entry)));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    int32_t key = ext_006E7460(str);
+    int32_t r = reinterpret_cast<int32_t(__thiscall*)(void*, int32_t)>(vtbl[0x28 / sizeof(void*)])(obj, key);
+    if (r != -1) {
+        void** vt2 = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt2[0x10 / sizeof(void*)])(obj, r);
+        ext_006B9D70();
+        return true;
+    }
+    ext_006B9D70();
+    return false;
+}
+} // namespace lift_0070D7E0
+
+// [0x0070D7A0] sub_0070D7A0 (52 bytes)
+namespace lift_0070D7A0 {
+// Known callee 0x0070D7E0: Unknown::lookupAndApplyEntry (Looks up a bounded table entry as a string, resolves it through a vtable call on a sibling object, and applies the result if valid.)
+extern bool __thiscall ext_0070D7E0(void* self, void* other, int32_t index);
+// Known callee 0x00732CB0: sub_00732CB0 (Empty function (returns immediately).)
+extern void __stdcall ext_00732CB0(int a1);
+// Known callee 0x0070CF00: sub_0070CF00 (Getter returning int32_t field at offset +0x58.)
+extern int32_t __fastcall ext_0070CF00(void* self);
+
+// @name Unknown::applyAllEntries
+// @class Unknown
+// @summary Calls ext_0070D7E0(self, arg, i) for each i in [0, ext_0070CF00(self)), then calls ext_00732CB0(arg); returns void (callee cleans its stack, ret 4).
+void __thiscall fn_0070D7A0(void* self, void* arg) {
+    const int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0070D7E0(self, arg, i);
+    }
+    ext_00732CB0(static_cast<int>(reinterpret_cast<uintptr_t>(arg)));
+}
+} // namespace lift_0070D7A0
