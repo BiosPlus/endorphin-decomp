@@ -96,3 +96,76 @@ void fn_0041E400(void* self, void* list, uint32_t key) {
     }
 }
 } // namespace lift_0041E400
+
+// [0x0041D610]
+namespace lift_0041D610 {
+extern void* __thiscall ext_006B4440(void* self);
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
+extern void* __thiscall ext_0041CEB0(void* self, void* outStr);
+extern void* __thiscall ext_006AD180(void* self);
+extern uint32_t __thiscall ext_006AD970(void* self);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00991074;
+extern uint32_t mem_00991070;
+extern uint32_t mem_009242F0;
+extern uint32_t mem_00991078;
+extern uint32_t mem_00991080;
+
+// @name Properties::GWCPropertiesControlDriver::vfunc_7
+// @class Properties::GWCPropertiesControlDriver
+// @summary Updates a property target or control value from a property control event based on its property type.
+// @field PropertyTarget +0x58 uint8_t/uint32_t/double field_0x58
+void __thiscall fn_0041D610(void* self, void* arg1, void* arg2) {
+    (void)self;
+    void* prop = ext_006B4440(arg1);
+    if (!prop) {
+        void* casted = ext_006A6E9E(arg1, 0, reinterpret_cast<void*>(0x00A2F08C), reinterpret_cast<void*>(0x00A2F0AC), 0);
+        if (casted) {
+            uint8_t tmpStr[0x1C]{};
+            ext_0041CEB0(arg2, tmpStr);
+            auto cStrFn = reinterpret_cast<const char* (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF0));
+            const char* str = cStrFn(tmpStr);
+            auto** vtbl = *reinterpret_cast<void***>(casted);
+            reinterpret_cast<void (__thiscall*)(void*, const char*)>(vtbl[0x30 / 4])(casted, str);
+            auto dtorFn = reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+            dtorFn(tmpStr);
+        }
+        return;
+    }
+
+    void* target = ext_006AD180(arg1);
+    uint32_t propType = ext_006AD970(ext_006B4440(arg1));
+
+    if (propType == mem_00991074) {
+        void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg2) + 0x04);
+        auto** vtbl = *reinterpret_cast<void***>(sub);
+        uint8_t val = reinterpret_cast<uint8_t (__thiscall*)(void*, void*)>(vtbl[0x0C / 4])(sub, arg2);
+        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(target) + 0x58) = val;
+    } else if (propType == mem_00991070) {
+        void* propObj = ext_006B4440(arg1);
+        uint8_t tmpStr[0x1C]{};
+        ext_0041CEB0(arg2, tmpStr);
+        auto cStrFn = reinterpret_cast<const char* (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF0));
+        const char* str = cStrFn(tmpStr);
+        void* cstringArg = nullptr;
+        auto cstrCtor = reinterpret_cast<void (__thiscall*)(void*, const char*)>(static_cast<uintptr_t>(mem_009242F0));
+        cstrCtor(&cstringArg, str);
+        auto** vtbl = *reinterpret_cast<void***>(propObj);
+        reinterpret_cast<void (__thiscall*)(void*, void*)>(vtbl[0x0C / 4])(propObj, cstringArg);
+        auto dtorFn = reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+        dtorFn(tmpStr);
+    } else if (propType == mem_00991078) {
+        void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg2) + 0x04);
+        auto** vtbl = *reinterpret_cast<void***>(sub);
+        uint32_t val = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(vtbl[0x08 / 4])(sub, arg2);
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(target) + 0x58) = val;
+    } else if (propType == mem_00991080) {
+        void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg2) + 0x04);
+        auto** vtbl = *reinterpret_cast<void***>(sub);
+        double val = reinterpret_cast<double (__thiscall*)(void*, void*)>(vtbl[0x04 / 4])(sub, arg2);
+        *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(target) + 0x58) = val;
+    }
+}
+} // namespace lift_0041D610
