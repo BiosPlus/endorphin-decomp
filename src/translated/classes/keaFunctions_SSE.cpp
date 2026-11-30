@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/keaFunctions_SSE.cpp
 #include "lift_compat.h"
+#include <xmmintrin.h>
 
 // [0x007F20B0]
 namespace lift_007F20B0 {
@@ -124,3 +125,142 @@ void __stdcall fn_007F20B0(
     }
 }
 } // namespace lift_007F20B0
+
+// [0x007F1D50]
+namespace lift_007F1D50 {
+// @name keaFunctions_SSE::vfunc_0
+// @class keaFunctions_SSE
+// @summary SSE-accelerated constraint/matrix-vector inner loop and step update.
+
+
+void __stdcall fn_007F1D50(
+    uint32_t* arg0,
+    uint32_t* arg1,
+    uint32_t arg2,
+    uint32_t arg3,
+    uint32_t arg4,
+    uint32_t arg5,
+    uint32_t arg6,
+    uint32_t arg7,
+    uint32_t arg8,
+    uint32_t arg9,
+    uint32_t arg10,
+    uint32_t arg11,
+    uint32_t arg12,
+    uint32_t arg13,
+    uint32_t arg14,
+    uint32_t arg15,
+    uint32_t arg16,
+    uint32_t arg17,
+    int32_t* arg18,
+    uint32_t arg19,
+    uint32_t arg20,
+    int32_t arg21,
+    float arg22,
+    float arg23,
+    float arg24)
+{
+    (void)arg3; (void)arg4; (void)arg6; (void)arg7;
+    (void)arg9; (void)arg10; (void)arg12; (void)arg13;
+    (void)arg15; (void)arg16; (void)arg20; (void)arg22;
+
+    int32_t outer_count = arg21 / 4;
+    __m128 inv_step = _mm_set1_ps(1.0f / arg23);
+    __m128 param24 = _mm_set1_ps(arg24);
+
+    if (outer_count == 0) {
+        return;
+    }
+
+    uintptr_t cur_ptr1 = *arg1;
+    uintptr_t cur_ptr2 = arg2;
+    uintptr_t cur_17 = arg17;
+    uintptr_t edi = arg11;
+    uintptr_t off5 = arg5 - edi;
+    uintptr_t off8 = arg8 - edi;
+    uint32_t out_byte_off = 0;
+    int32_t* edx = arg18;
+
+    do {
+        __m128 acc = _mm_setzero_ps();
+        int32_t inner_count = *edx;
+
+        if (inner_count != 0) {
+            int32_t* idx_ptr = reinterpret_cast<int32_t*>(cur_17);
+            uintptr_t a_ptr = cur_ptr2 + 0x30;
+            uintptr_t c_ptr = cur_ptr1 + 0x20;
+            int32_t i = 0;
+
+            do {
+                int32_t idx = *idx_ptr;
+                if (idx != -1) {
+                    const __m128* A = reinterpret_cast<const __m128*>(a_ptr);
+                    __m128* C = reinterpret_cast<__m128*>(c_ptr);
+                    const __m128* D = reinterpret_cast<const __m128*>(arg14 + static_cast<uintptr_t>(idx) * 48);
+                    const __m128* S = reinterpret_cast<const __m128*>(arg19 + static_cast<uintptr_t>(idx) * 32);
+
+                    __m128 d0 = D[0];
+                    __m128 d0_3 = _mm_shuffle_ps(d0, d0, 0xff);
+                    C[-2] = _mm_mul_ps(A[-3], d0_3);
+                    C[-1] = _mm_mul_ps(A[-2], d0_3);
+                    C[0]  = _mm_mul_ps(A[-1], d0_3);
+
+                    __m128 a0 = A[0];
+                    __m128 a1 = A[1];
+                    __m128 a2 = A[2];
+
+                    __m128 d0_0 = _mm_shuffle_ps(d0, d0, 0x00);
+                    __m128 d0_1 = _mm_shuffle_ps(d0, d0, 0x55);
+                    __m128 d0_2 = _mm_shuffle_ps(d0, d0, 0xaa);
+
+                    __m128 d1 = D[1];
+                    __m128 d1_1 = _mm_shuffle_ps(d1, d1, 0x55);
+                    __m128 d1_2 = _mm_shuffle_ps(d1, d1, 0xaa);
+
+                    __m128 d2 = D[2];
+                    __m128 d2_2 = _mm_shuffle_ps(d2, d2, 0xaa);
+
+                    C[1] = _mm_add_ps(_mm_mul_ps(d0_2, a2), _mm_add_ps(_mm_mul_ps(d0_1, a1), _mm_mul_ps(d0_0, a0)));
+                    C[2] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(d1_1, a1), _mm_mul_ps(d0_1, a0)), _mm_mul_ps(d1_2, a2));
+                    C[3] = _mm_add_ps(_mm_mul_ps(d2_2, a2), _mm_add_ps(_mm_mul_ps(d1_2, a1), _mm_mul_ps(d0_2, a0)));
+
+                    __m128 s0 = S[0];
+                    __m128 s1 = S[1];
+
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s0, s0, 0x00), A[-3]));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s0, s0, 0x55), A[-2]));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s0, s0, 0xaa), A[-1]));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s1, s1, 0x00), A[0]));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s1, s1, 0x55), A[1]));
+                    acc = _mm_add_ps(acc, _mm_mul_ps(_mm_shuffle_ps(s1, s1, 0xaa), A[2]));
+                }
+
+                idx_ptr += 1;
+                i += 1;
+                c_ptr += 0x60;
+                a_ptr += 0x60;
+            } while (i != inner_count);
+        }
+
+        uint32_t stride = static_cast<uint32_t>(*edx) * 96;
+        __m128 v_edi = *reinterpret_cast<const __m128*>(edi);
+        __m128 v_off5 = *reinterpret_cast<const __m128*>(edi + off5);
+        __m128 v_off8 = *reinterpret_cast<const __m128*>(edi + off8);
+
+        cur_17 += 0x20;
+        cur_ptr1 += stride;
+        cur_ptr2 += stride;
+
+        __m128 prod = _mm_mul_ps(_mm_mul_ps(_mm_add_ps(v_off5, param24), v_edi), inv_step);
+        __m128 res = _mm_sub_ps(_mm_mul_ps(_mm_sub_ps(v_off8, prod), inv_step), acc);
+
+        __m128* out_ptr = reinterpret_cast<__m128*>(static_cast<uintptr_t>(*arg0) + out_byte_off);
+        *out_ptr = res;
+
+        edx += 1;
+        out_byte_off += 0x10;
+        edi += 0x10;
+        outer_count -= 1;
+    } while (outer_count != 0);
+}
+} // namespace lift_007F1D50
