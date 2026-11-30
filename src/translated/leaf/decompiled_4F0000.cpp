@@ -3366,3 +3366,100 @@ int32_t __thiscall fn_004F2040(void* self, void* vec, int32_t start_index) {
     return count;
 }
 } // namespace lift_004F2040
+
+// [0x004F1230]
+namespace lift_004F1230 {
+// @name sub_004F1230
+// @summary Resizes this+0x0C vector to match arg1's size and populates it via dynamic_cast, clearing on failure.
+// @field Unknown +0x0C uint8_t[] field_0x0C
+
+extern void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern int __thiscall ext_0041CD60(void* self);
+extern void* __thiscall ext_006616C0(void* self);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
+
+extern void (*mem_00925134)(void);
+extern int (__cdecl *mem_009251EC)(void* dest, size_t destsz, const void* src, size_t count);
+
+void __thiscall fn_004F1230(void* self, void* arg1) {
+    uint8_t* obj = static_cast<uint8_t*>(arg1);
+    uint32_t begin = lift_field<uint32_t>(obj, 0x04);
+    uint32_t count = 0;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(obj, 0x08);
+        count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x0C;
+    ext_004B69A0(vec, count, 0);
+
+    uint32_t n = static_cast<uint32_t>(ext_0041CD60(obj));
+    if (n == 0) {
+        return;
+    }
+
+    uint32_t i = 0;
+    while (true) {
+        uint32_t src_begin = lift_field<uint32_t>(obj, 0x04);
+        if (src_begin == 0) {
+            mem_00925134();
+        } else {
+            uint32_t src_end = lift_field<uint32_t>(obj, 0x08);
+            uint32_t src_len = static_cast<uint32_t>(static_cast<int32_t>(src_end - src_begin) >> 2);
+            if (i >= src_len) {
+                mem_00925134();
+            }
+        }
+
+        uint32_t* src_arr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x04)));
+        uint8_t* item = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(src_arr[i]));
+        uint8_t* sub = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(item, 0x40))) + 0x10;
+        void* raw = ext_006616C0(sub);
+        void* casted = ext_006A6E9E(raw, 0, 0x00A2E2D8u, 0x00A2EFECu, 0);
+        if (casted == nullptr) {
+            uint32_t vec_end = lift_field<uint32_t>(vec, 0x08);
+            if (lift_field<uint32_t>(vec, 0x04) > vec_end) {
+                mem_00925134();
+            }
+            uint32_t vec_begin = lift_field<uint32_t>(vec, 0x04);
+            if (vec_begin > lift_field<uint32_t>(vec, 0x08)) {
+                mem_00925134();
+            }
+            if (vec_begin != vec_end) {
+                int32_t tail_elems = static_cast<int32_t>(lift_field<uint32_t>(vec, 0x08) - vec_end) >> 2;
+                uint32_t bytes = static_cast<uint32_t>(tail_elems) * 4u;
+                uint32_t new_end = vec_begin + bytes;
+                if (tail_elems > 0) {
+                    mem_009251EC(
+                        reinterpret_cast<void*>(static_cast<uintptr_t>(vec_begin)),
+                        bytes,
+                        reinterpret_cast<const void*>(static_cast<uintptr_t>(vec_end)),
+                        bytes);
+                }
+                lift_field<uint32_t>(vec, 0x08) = new_end;
+            }
+            return;
+        }
+
+        uint32_t dst_begin = lift_field<uint32_t>(vec, 0x04);
+        if (dst_begin == 0) {
+            mem_00925134();
+        } else {
+            uint32_t dst_end = lift_field<uint32_t>(vec, 0x08);
+            uint32_t dst_len = static_cast<uint32_t>(static_cast<int32_t>(dst_end - dst_begin) >> 2);
+            if (i >= dst_len) {
+                mem_00925134();
+            }
+        }
+
+        uint32_t* dst_arr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(vec, 0x04)));
+        dst_arr[i] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted));
+
+        ++i;
+        n = static_cast<uint32_t>(ext_0041CD60(obj));
+        if (i >= n) {
+            return;
+        }
+    }
+}
+} // namespace lift_004F1230
