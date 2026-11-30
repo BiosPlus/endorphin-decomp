@@ -7978,3 +7978,21 @@ extern void* __thiscall fn_00708DB0(void* self, void* arg1, const char* arg2) {
     return result;
 }
 } // namespace lift_00708DB0
+
+// [0x00705620] sub_00705620 (30 bytes)
+namespace lift_00705620 {
+// Known callee 0x00783BC0: Container::allocChildSlot (Picks a slot index for an item from the container's bitset of used slots, grows the slot table if needed, stores the item there and notifies the container.)
+// Known callee 0x00732CB0: sub_00732CB0 (Empty function (returns immediately).)
+extern int32_t ext_00783BC0(void* self, void* item);
+extern void ext_00732CB0(int a1);
+
+// @name Container::addItem
+// @class Container
+// @summary Adds an item to the container via allocChildSlot when the item pointer is non-null, then calls the no-op 0x00732CB0 hook.
+void fn_00705620(void* self, void* item) {
+    if (item != nullptr) {
+        ext_00783BC0(self, item);
+    }
+    ext_00732CB0(0);
+}
+} // namespace lift_00705620
