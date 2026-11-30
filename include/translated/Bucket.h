@@ -8,6 +8,7 @@
 // Recovered field layout for Bucket:
 namespace lifted_layout {
 struct Bucket_Fields {
+    // +0x0   int32_t                  field_0x00  (evidence: 0x007F0E30)
     // +0xC   uint32_t head (pointer to first node in this bucket's list)  (evidence: 0x007F0B30)
     // +0x10  uint32_t size (number of nodes in this bucket's list)  (evidence: 0x007F0B30)
 };

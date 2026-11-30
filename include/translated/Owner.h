@@ -21,10 +21,14 @@ struct Owner_Fields {
     // +0x28  void*                    field_0x28  (evidence: 0x00648DB0)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007DD040)
     // +0x30  void*                    field_0x30  (evidence: 0x00648DB0)
+    // +0xA4  int32_t                  field_0xa4  (evidence: 0x007F0E30)
     // +0xB0  void*                    field_0xb0  (evidence: 0x007CAF70)
     // +0xE8  uint8_t                  field_0xE8[8]  (evidence: 0x00437230)
-    // +0x154 uint32_t last_bucket_index (written with index)  (evidence: 0x007F0B30)
-    // +0x15C TreeMap                  nameMap  (evidence: 0x005BF460, 0x005BF4A0, 0x005BF570, 0x005BF5B0)
+    // +0x154 uint32_t last_bucket_index (written with index)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint32_t                 last_bucket_index  (evidence: 0x007F0E30) // CONFLICT: multiple definitions at +0x154
+    // +0x158 int32_t                  field_0x158  (evidence: 0x007F0E30)
+    // +0x15C float                    field_0x15c  (evidence: 0x007F0E30) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C TreeMap                  nameMap  (evidence: 0x005BF460, 0x005BF4A0, 0x005BF570, 0x005BF5B0) // CONFLICT: multiple definitions at +0x15C
     // +0x160 void*                    listHead  (evidence: 0x005BED50)
     // +0x164 uint32_t                 subobject  (evidence: 0x005C39F0)
     // +0x43C int32_t                  index  (evidence: 0x004D4060)

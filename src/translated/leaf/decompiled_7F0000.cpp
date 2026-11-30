@@ -909,3 +909,56 @@ float fn_007FA200(float x) {
     return ext_007FA050(n, out, mem_00B61F8C);
 }
 } // namespace lift_007FA200
+
+// [0x007F0E30] sub_007F0E30 (172 bytes)
+namespace lift_007F0E30 {
+// Known callee 0x007D8710: sub_007D8710 (Auto-lifted identical-shape clone of 0x007C58E0 (ReturnSelfIfFieldB0IsNine).)
+extern void* ext_007D8710(void* self);
+// Known callee 0x007F0B30: Unknown::pushNodeIntoBucket_007F0B30 (Pushes a new 8-byte list node (value = owner) onto the head of bucket[index] (20-byte entries) using a bump-allocated node pool, bumping the bucket count and storing index into owner+0x154.)
+extern void ext_007F0B30(void* self, uint32_t index, void* owner);
+// Known callee 0x008039C0: Heap_push (Appends a value to a 1-based binary heap and sifts it up with a comparator; returns 0 when full.)
+extern int ext_008039C0(void* heap, void* value);
+
+// @name Owner::addEntryToBucketAndHeap
+// @class Owner
+// @summary Adds an entry to bucket[index] of the Unknown table (arg0), counting it against the owner's limit (+0xA4) and, while under the limit, pushing the owner onto the heap (arg2); returns 1 on success, 0 when the bucket is full (count >= arg1->+0x18).
+// @field Owner +0xA4 int32_t field_0xa4
+// @field Owner +0x154 uint32_t last_bucket_index
+// @field Owner +0x158 int32_t field_0x158
+// @field Owner +0x15C float field_0x15c
+// @field Bucket +0x00 int32_t field_0x00
+// @field Arg1 +0x18 int32_t field_0x18
+// @field Arg1 +0x20 float field_0x20
+// @field Arg1 +0x28 float field_0x28
+uint32_t fn_007F0E30(void* unk, void* params, void* heap, void* owner, uint32_t index) {
+    uint8_t* ownerObj = reinterpret_cast<uint8_t*>(owner);
+    uint8_t* paramsObj = reinterpret_cast<uint8_t*>(params);
+    uint8_t* bucketBase = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(unk, 0)));
+    uint8_t* bucket = bucketBase + static_cast<size_t>(index) * 20u;
+
+    if (ext_007D8710(owner) == nullptr) {
+        const int32_t limit = lift_field<int32_t>(ownerObj, 0xa4);
+        lift_field<int32_t>(ownerObj, 0x158) = limit;
+        lift_field<int32_t>(bucket, 0x00) += limit;
+    } else {
+        if (lift_field<int32_t>(bucket, 0x00) >= lift_field<int32_t>(paramsObj, 0x18)) {
+            return 0;
+        }
+        if (lift_field<int32_t>(ownerObj, 0x158) == 0) {
+            lift_field<float>(ownerObj, 0x15c) -= lift_field<float>(paramsObj, 0x20);
+        }
+        const int32_t counter = lift_field<int32_t>(ownerObj, 0x158) + 1;
+        lift_field<int32_t>(ownerObj, 0x158) = counter;
+        lift_field<float>(ownerObj, 0x15c) -= lift_field<float>(paramsObj, 0x28);
+        lift_field<int32_t>(bucket, 0x00) += 1;
+        if (counter < lift_field<int32_t>(ownerObj, 0xa4)) {
+            ext_008039C0(heap, owner);
+        }
+    }
+
+    if (lift_field<uint32_t>(ownerObj, 0x154) == 0xFFFFFFFFu) {
+        ext_007F0B30(unk, index, owner);
+    }
+    return 1;
+}
+} // namespace lift_007F0E30
