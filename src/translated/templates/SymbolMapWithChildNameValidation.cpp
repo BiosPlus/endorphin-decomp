@@ -25,3 +25,28 @@ void* __thiscall fn_005A27B0(void* self, const MsvcStringParam* key) {
     return static_cast<uint8_t*>(node) + 4;
 }
 } // namespace lift_005A27B0
+
+// [0x005A2750]
+namespace lift_005A2750 {
+// @name SymbolMapWithChildNameValidation::vfunc_2
+// @class SymbolMapWithChildNameValidation
+// @summary Validates whether a child name exists in the symbol map and initializes the output object accordingly.
+// @field SymbolMapWithChildNameValidation +0x04 void* map
+
+
+extern void* ext_005DF5C0(void* self, const void* key);
+extern void ext_006720E0(void* self, void* arg);
+extern void ext_00671F30(void* out);
+extern uint32_t mem_00924FE0;
+
+void* fn_005A2750(void* self, void* out, void* key) {
+    (void)mem_00924FE0;
+    void* map = lift_field<void*>(self, 0x04);
+    if (ext_005DF5C0(map, key) != nullptr) {
+        ext_006720E0(out, key);
+    } else {
+        ext_00671F30(out);
+    }
+    return out;
+}
+} // namespace lift_005A2750

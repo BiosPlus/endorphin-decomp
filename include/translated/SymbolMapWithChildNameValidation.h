@@ -8,6 +8,7 @@
 // Recovered field layout for SymbolMapWithChildNameValidation:
 namespace lifted_layout {
 struct SymbolMapWithChildNameValidation_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x005A27B0)
+    // +0x4   void*                    field_0x04  (evidence: 0x005A27B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    map  (evidence: 0x005A2750) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
