@@ -18,18 +18,22 @@
 #include <span>
 
 #ifndef _MSC_VER
-#ifndef __cdecl
+#ifdef __cdecl
+#undef __cdecl
+#endif
 #define __cdecl
+#ifdef __stdcall
+#undef __stdcall
 #endif
-#ifndef __stdcall
 #define __stdcall
+#ifdef __fastcall
+#undef __fastcall
 #endif
-#ifndef __fastcall
 #define __fastcall
+#ifdef __thiscall
+#undef __thiscall
 #endif
-#ifndef __thiscall
 #define __thiscall
-#endif
 #ifndef __forceinline
 #define __forceinline inline
 #endif
