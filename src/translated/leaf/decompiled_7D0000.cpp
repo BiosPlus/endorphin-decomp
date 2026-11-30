@@ -2929,3 +2929,64 @@ void fn_007DCED0(void* self) {
     lift_field<void*>(self, 4) = self;
 }
 } // namespace lift_007DCED0
+
+// [0x007D6980] sub_007D6980 (287 bytes)
+namespace lift_007D6980 {
+// Known callee 0x007CA240: CopyBlock64 (Copies 16 dwords (64 bytes) from src to dst, equivalent to rep movsd with ecx=16.)
+extern void ext_007CA240(void* dst, const void* src);
+extern const double mem_00993830;  // rdata double -1.0
+
+// @name Unknown::applyMatrixBlocksToGroup
+// @class Unknown
+// @summary For each object in group idx, copy a 64-byte matrix block into obj+0x110; if obj flag 0x200 is set, also derive obj+0x140 (vec3) from obj+0x170 (vec3) and that matrix.
+// @field Unknown +0x14 uint32_t objectTable (pointer to array of object pointers)
+// @field Unknown +0x18 uint32_t groupStart (pointer to int32 array indexed by group)
+// @field Unknown +0x1c uint32_t groupCount (pointer to int32 array indexed by group)
+// @field Unknown +0x110 float copiedMatrix[16]
+// @field Unknown +0x140 float outVec[3]
+// @field Unknown +0x170 float inVec[3]
+// @field Unknown +0x1c4 uint32_t flags
+void fn_007D6980(const void* srcMatrices, int32_t idx, void* ctx) {
+    const auto* groupStart = reinterpret_cast<const int32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x18)));
+    const auto* groupCount = reinterpret_cast<const int32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x1c)));
+    const auto* objectTable = reinterpret_cast<const uint32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x14)));
+
+    const int32_t count = groupCount[idx];
+    if (count <= 0) {
+        return;
+    }
+
+    const uint32_t* objs = objectTable + groupStart[idx];
+    const auto* src = static_cast<const uint8_t*>(srcMatrices);
+
+    for (int32_t i = 0; i < count; ++i, src += 0x40) {
+        auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(objs[i]));
+
+        ext_007CA240(obj + 0x110, src);
+
+        if ((lift_field<uint32_t>(obj, 0x1c4) & 0x200) == 0) {
+            continue;
+        }
+
+        float local[16];
+        ext_007CA240(local, src);
+
+        const double neg1 = mem_00993830;
+        const double a = static_cast<double>(lift_field<float>(obj, 0x170)) * neg1;
+        const double b = static_cast<double>(lift_field<float>(obj, 0x174)) * neg1;
+        const double c = static_cast<double>(lift_field<float>(obj, 0x178)) * neg1;
+
+        // outVec[r] = a*L[r] + b*L[4+r] + c*L[8+r] + L[12+r]
+        for (int r = 0; r < 3; ++r) {
+            double v = a * local[r];
+            v += b * local[4 + r];
+            v += c * local[8 + r];
+            v += static_cast<double>(local[12 + r]);
+            lift_field<float>(obj, 0x140 + 4 * r) = static_cast<float>(v);
+        }
+    }
+}
+} // namespace lift_007D6980
