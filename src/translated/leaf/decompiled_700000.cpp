@@ -4860,3 +4860,49 @@ BOOLEAN __fastcall fn_00707460(void* self, int edx_unused, void* a1, uint32_t a2
     return 1;
 }
 } // namespace lift_00707460
+
+// [0x0070DD00] Unknown::releaseEntryLists_0070DD00 (176 bytes)
+namespace lift_0070DD00 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl, one argument.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 via the imported CRT free if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+
+static inline void* addrToPtr(DWORD address) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(address));
+}
+
+// Releases every non-null entry of the pointer list whose header sits at self+listOffset,
+// then resets that list header.
+// List header layout: +0x00 DWORD count, +0x10 DWORD* entries (32-bit addresses).
+static void releaseEntryList(void* self, ptrdiff_t listOffset) {
+    DWORD count = lift_field<DWORD>(self, listOffset);
+    while (count != 0) {
+        --count;
+        DWORD* entries = reinterpret_cast<DWORD*>(addrToPtr(lift_field<DWORD>(self, listOffset + 0x10)));
+        DWORD entry = entries[count];
+        if (entry != 0) {
+            ext_006B9D70(addrToPtr(entry));
+            ext_006A5C5C(addrToPtr(entry));
+        }
+    }
+    ext_006D2250(static_cast<char*>(self) + listOffset);
+}
+
+// @name Unknown::releaseEntryLists_0070DD00
+// @class Unknown
+// @summary Releases the entries of three pointer lists at +0x88, +0xA0 and +0xB8, resetting each list header.
+// @field Unknown +0x88 DWORD field_0x88
+// @field Unknown +0x98 DWORD field_0x98
+// @field Unknown +0xA0 DWORD field_0xA0
+// @field Unknown +0xB0 DWORD field_0xB0
+// @field Unknown +0xB8 DWORD field_0xB8
+// @field Unknown +0xC8 DWORD field_0xC8
+void fn_0070DD00(void* self) {
+    releaseEntryList(self, 0x88);
+    releaseEntryList(self, 0xA0);
+    releaseEntryList(self, 0xB8);
+}
+} // namespace lift_0070DD00
