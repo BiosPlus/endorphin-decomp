@@ -6052,3 +6052,46 @@ uint8_t* fn_00581480(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
     return dest;
 }
 } // namespace lift_00581480
+
+// [0x00581400]
+namespace lift_00581400 {
+// @name copyBackward60
+// @summary Copies a range of 0x3C-byte structs backward, copying scalar fields and assigning embedded EntryVector and StringVector members.
+
+
+extern uint32_t __thiscall ext_0057EEA0(uint32_t self, uint32_t other);
+extern uint32_t __thiscall ext_00406940(uint32_t self, uint32_t other);
+
+uint32_t sub_00581400(uint32_t first, uint32_t last, uint32_t d_last) {
+    uint32_t ebx = last;
+    if (first == ebx) {
+        return d_last;
+    }
+
+    uint32_t ebp = d_last;
+    uint32_t edi = ebp + 0x1c;
+    uint32_t esi = ebx + 0x1c;
+
+    do {
+        *reinterpret_cast<uint32_t*>(ebp - 0x3c) = *reinterpret_cast<uint32_t*>(ebx - 0x3c);
+        uint32_t ecx = *reinterpret_cast<uint32_t*>(esi - 0x54);
+        esi -= 0x3c;
+        *reinterpret_cast<uint32_t*>(edi - 0x54) = ecx;
+
+        edi -= 0x3c;
+        ebx -= 0x3c;
+        ebp -= 0x3c;
+
+        *reinterpret_cast<uint32_t*>(edi - 0x14) = *reinterpret_cast<uint32_t*>(esi - 0x14);
+        *reinterpret_cast<uint32_t*>(edi - 0x10) = *reinterpret_cast<uint32_t*>(esi - 0x10);
+        *reinterpret_cast<uint32_t*>(edi - 0x0c) = *reinterpret_cast<uint32_t*>(esi - 0x0c);
+        *reinterpret_cast<uint32_t*>(edi - 0x08) = *reinterpret_cast<uint32_t*>(esi - 0x08);
+        *reinterpret_cast<uint8_t*>(edi - 0x04) = *reinterpret_cast<uint8_t*>(esi - 0x04);
+
+        ext_0057EEA0(edi, esi);
+        ext_00406940(edi + 0x10, esi + 0x10);
+    } while (ebx != first);
+
+    return ebp;
+}
+} // namespace lift_00581400
