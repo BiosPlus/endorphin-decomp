@@ -9122,3 +9122,85 @@ void* __thiscall fn_0066A350(void* self, void* target) {
     return target;
 }
 } // namespace lift_0066A350
+
+// [0x00668B60]
+namespace lift_00668B60 {
+// Known callee 0x00472730: Tree::lowerBound (walks to first node whose key is not less than the argument; head sentinel if none).
+extern void* ext_00472730(void* self, const void* key);
+// Known callee 0x00667140: AllocAndInitRecord clone; allocates and returns a fresh tree head sentinel.
+extern void* ext_00667140(void* self);
+// Known callee 0x00668090: Unknown::Unknown (string-named tree holder constructor).
+extern void* ext_00668090(void* self, const void* name, const void* treeSrc);
+// Known callee 0x00668880: TreeMap::insertHint clone; inserts via hint, writes TreeIterator to ret.
+extern void* ext_00668880(void* self, void* ret, void* whereContainer, void* whereNode, const void* val);
+// Known callee 0x00668000: destructor-like cleanup of the string-named tree holder.
+extern void ext_00668000(void* self);
+// Known callee 0x00667C70: _Tree::erase(first, last) with hidden out iterator.
+extern void ext_00667C70(void* self, void* first, void* last, void* out);
+// Known callee 0x006A5C5C: IAT jump thunk to MFC80!ord_764 (frees the detached head node).
+extern void ext_006A5C5C(void* p);
+// Import slot for MSVCP80 std::operator<(const basic_string&, const basic_string&) (called via [0x924EF4]).
+extern int mem_00924EF4;
+// CRT _invalid_parameter_noinfo slot (null/end guards in the original; metadata-only reference).
+extern int mem_00925134;
+
+namespace {
+
+using StringLessFn = bool (*)(const void* lhs, const void* rhs);
+
+// Calls the imported std::string operator< through its IAT slot.
+inline bool string_less(const void* lhs, const void* rhs) {
+    auto fn = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+    return fn(lhs, rhs);
+}
+
+} // namespace
+
+// @name Tree::findOrInsertKey_00668B60
+// @class Tree
+// @summary Looks up a string key in the std::map-style tree; if absent (or the key sorts before the found node), builds a temporary string-named holder, inserts it via hint, then returns a pointer to the node's mapped value (+0x28).
+// @field Tree +0x04 void* head
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x28 void* mapped_value
+void* fn_00668B60(void* self, const void* key) {
+    (void)&mem_00925134;  // original's null/end guards call _invalid_parameter_noinfo; omitted as CRT boilerplate
+    auto* tree = static_cast<unsigned char*>(self);
+    void* node = ext_00472730(self, key);
+    void* head = lift_field<void*>(tree, 0x04);
+
+    if (node == head || string_less(key, static_cast<unsigned char*>(node) + 0x0C)) {
+        // Frame scratch: holder at +0x20 (vptr, tree slot, head, zero), pair/temp at +0x30 and +0x38.
+        alignas(8) unsigned char holder[0x10] = {};
+        alignas(8) unsigned char tmp[0x08] = {};
+        alignas(8) unsigned char pair[0x10] = {};
+
+        // Allocate the holder's tree head, then stamp its sentinel links (head->left/right/parent, color).
+        void* head_node = ext_00667140(holder + 0x04);
+        *reinterpret_cast<void**>(holder + 0x08) = head_node;
+        auto* hn = static_cast<unsigned char*>(head_node);
+        hn[0xC1] = 1;
+        *reinterpret_cast<void**>(hn + 0x04) = head_node;
+        *reinterpret_cast<void**>(hn + 0x00) = head_node;
+        *reinterpret_cast<void**>(hn + 0x08) = head_node;
+        *reinterpret_cast<uint32_t*>(holder + 0x0C) = 0;
+
+        void* built = ext_00668090(pair, holder, key);
+        void* iter_out[2] = {};
+        void* res = ext_00668880(self, iter_out, self, node, built);
+        (void)res;
+        tree = static_cast<unsigned char*>(iter_out[0]);
+        node = iter_out[1];
+
+        ext_00668000(holder);
+        void* detached = *reinterpret_cast<void**>(holder + 0x08);
+        void* range_slot = nullptr;
+        *reinterpret_cast<uint32_t*>(holder + 0x00) = 0x987a3c;
+        ext_00667C70(holder, *reinterpret_cast<void**>(detached), &range_slot, holder);
+        ext_006A5C5C(detached);
+        *reinterpret_cast<void**>(holder + 0x08) = nullptr;
+        *reinterpret_cast<void**>(holder + 0x0C) = nullptr;
+    }
+
+    return static_cast<unsigned char*>(node) + 0x28;
+}
+} // namespace lift_00668B60
