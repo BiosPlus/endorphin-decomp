@@ -11090,3 +11090,96 @@ void __thiscall fn_00669470(void* self, void* target) {
     lift_field<uint8_t>(target, 0x4) = 0;
 }
 } // namespace lift_00669470
+
+// [0x00669510]
+namespace lift_00669510 {
+extern int mem_00924FE4;   // basic_string ctor(const char*)
+extern int mem_00924FF0;   // basic_string c_str()
+extern int mem_00924FF4;   // basic_string dtor
+
+extern std::string ext_00669370(void* self, const std::string* basePath);
+
+namespace {
+struct LiftCrtStringTemp {
+    alignas(4) char buf[0x1c];
+
+    explicit LiftCrtStringTemp(const char* s) {
+        using CtorFn = void (__thiscall*)(void* obj, const char* src);
+        auto ctor = reinterpret_cast<CtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+        ctor(buf, s);
+    }
+
+    ~LiftCrtStringTemp() {
+        using DtorFn = void (__thiscall*)(void* obj);
+        auto dtor = reinterpret_cast<DtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+        dtor(buf);
+    }
+
+    LiftCrtStringTemp(const LiftCrtStringTemp&) = delete;
+    LiftCrtStringTemp& operator=(const LiftCrtStringTemp&) = delete;
+
+    const std::string* ptr() const {
+        return reinterpret_cast<const std::string*>(buf);
+    }
+};
+} // namespace
+
+// @name loadResourceIfPresent_00669510
+// @summary Resolves the relative path and invokes vtable +0x24 on the subobject at +0x94 if non-null, then clears its +0x4 flag.
+// @field self +0x94 void* field_0x94
+void fn_00669510(void* self) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x94);
+    if (!obj) {
+        return;
+    }
+
+    LiftCrtStringTemp basePath("");
+    std::string resolved = ext_00669370(self, basePath.ptr());
+
+    using CStrFn = const char* (__thiscall*)(const void* str);
+    auto cStr = reinterpret_cast<CStrFn>(*reinterpret_cast<void* const*>(&mem_00924FF0));
+    const char* pathCStr = cStr(&resolved);
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using VMethodFn = void (__thiscall*)(void* thisPtr, const char* path, int flag);
+    auto vmethod = reinterpret_cast<VMethodFn>(vtable[0x24 / sizeof(void*)]);
+    vmethod(obj, pathCStr, 1);
+
+    obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x94);
+    *reinterpret_cast<uint8_t*>(static_cast<char*>(obj) + 0x4) = 0;
+}
+} // namespace lift_00669510
+
+// [0x00669B50]
+namespace lift_00669B50 {
+extern void* __thiscall ext_00668F50(void* self, uint32_t index, const void* key, void* owner);
+extern std::string __thiscall ext_00669370(void* self, const std::string* basePath);
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+// @name resolveIndexedPathWithFallback
+// @summary Looks up an entry at index 1 by primary key or non-empty fallback key, resolves its relative path against this+0x48, and writes it to outPath.
+// @field Self +0x48 std::string basePath
+bool __thiscall fn_00669B50(void* self, const void* primaryKey, const std::string* fallbackKey, void* owner, std::string* outPath) {
+    void* entry = ext_00668F50(self, 1, primaryKey, owner);
+    if (!entry) {
+        if (lift_field<uint32_t>(fallbackKey, 0x14) == 0) {
+            return false;
+        }
+        entry = ext_00668F50(self, 1, fallbackKey, owner);
+        if (!entry) {
+            return false;
+        }
+    }
+
+    (void)mem_00924FDC;
+    (void)mem_00924FF4;
+    const auto* basePath = &lift_field<const std::string>(self, 0x48);
+    *outPath = ext_00669370(entry, basePath);
+    return true;
+}
+} // namespace lift_00669B50

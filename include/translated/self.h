@@ -111,6 +111,7 @@ struct self_Fields {
     // +0x75  uint8_t                  field_0x75  (evidence: 0x0044BC60)
     // +0x88  int32_t                  field_0x88  (evidence: 0x0074B3B0)
     // +0x8C  void*                    target  (evidence: 0x0065C3F0)
+    // +0x94  void*                    field_0x94  (evidence: 0x00669510)
     // +0x98  void*                    object  (evidence: 0x006E5750)
     // +0x15C int32_t                  field_0x15c  (evidence: 0x004DE160)
     // +0x160 float                    field_0x160  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
