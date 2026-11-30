@@ -6212,3 +6212,58 @@ void __stdcall sub_00581780(void* thisPtr, uint32_t a1, uint32_t a2, uint32_t a3
     out[1] = a3;
 }
 } // namespace lift_00581780
+
+// [0x0058AE60]
+namespace lift_0058AE60 {
+extern void ext_00672080(void* self, float value);
+extern void ext_006944D0(void* self, void* src);
+extern void ext_00672150(void* self, void* quat);
+
+// @name sub_0058AE60
+// @summary Reads a quaternion or float channel from field_0x04->vfunc_3(arg1) based on index and dispatches it via vfunc_41 to the corresponding slot.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xf4 void* field_0xf4
+// @field Unknown +0xf8 void* field_0xf8
+// @field Unknown +0x124 void* field_0x124
+// @field Unknown +0x128 void* field_0x128
+void __thiscall fn_0058AE60(void* self, int index, void* arg1) {
+    struct TempPair {
+        void* field_0x00;
+        void* field_0x04;
+    };
+
+    void* field04Ptr = reinterpret_cast<char*>(self) + 0x04;
+    void* field04Obj = lift_field<void*>(self, 0x04);
+    void** field04Vt = *reinterpret_cast<void***>(field04Obj);
+    using GetDataFn = void* (__thiscall*)(void* self, void* arg);
+    void* data = reinterpret_cast<GetDataFn>(field04Vt[3])(field04Ptr, arg1);
+
+    TempPair temp{nullptr, nullptr};
+    void* target = nullptr;
+    void* slotPtr = nullptr;
+
+    if (index == 6 || index < 3) {
+        float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        ext_006944D0(quat, data);
+        ext_00672150(&temp, quat);
+        slotPtr = reinterpret_cast<char*>(self) + 0x124;
+        target = lift_field<void*>(self, 0x128);
+    } else {
+        float value = static_cast<const float*>(data)[index];
+        ext_00672080(&temp.field_0x04, value);
+        uintptr_t offset = static_cast<uintptr_t>(index) * 8u;
+        slotPtr = reinterpret_cast<char*>(self) + offset + 0xf4;
+        target = lift_field<void*>(self, offset + 0xf8);
+    }
+
+    using DispatchFn = void (__thiscall*)(void* self, void* slot, void* pair);
+    void** targetVt = *reinterpret_cast<void***>(target);
+    reinterpret_cast<DispatchFn>(targetVt[41])(target, slotPtr, &temp);
+
+    if (temp.field_0x04 != nullptr) {
+        using ReleaseFn = void (__thiscall*)(void* self, void* pair);
+        void** heldVt = *reinterpret_cast<void***>(temp.field_0x04);
+        reinterpret_cast<ReleaseFn>(heldVt[30])(temp.field_0x04, &temp);
+    }
+}
+} // namespace lift_0058AE60
