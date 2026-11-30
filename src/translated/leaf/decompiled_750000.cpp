@@ -1041,3 +1041,77 @@ bool fn_00751230(void* self, void* a1, void* a2, void* a3, void* a4) {
     return true;
 }
 } // namespace lift_00751230
+
+// [0x00755030]
+namespace lift_00755030 {
+// @name findFirstFlaggedSingleChild
+// @summary Walks single-child nodes starting from node's subobject until a node with flag +0x4CC set is found, or returns nullptr.
+
+
+extern void* __fastcall ext_006BC370(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, uint32_t index);
+extern uint8_t __thiscall ext_006C59F0(void* self, uint8_t checkChildren);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA320(void* self, const char* control, uint32_t startPos);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B60428;
+extern uint32_t mem_00B6042C;
+extern double mem_00B60420;
+
+extern void* __stdcall fn_00755030(void* node) {
+    if (ext_006C2860(ext_006BC370(node), 0) != 1) {
+        return nullptr;
+    }
+
+    void* cur = ext_006C28D0(ext_006BC370(node), 0);
+    while (!ext_006C59F0(cur, 0)) {
+        if (ext_006C2860(cur, 0) != 1) {
+            return nullptr;
+        }
+        cur = ext_006C28D0(cur, 0);
+    }
+    return cur;
+}
+
+extern uint8_t __thiscall fn_007550A0(void* self, void* node, void* outStr) {
+    uint8_t ok = 1;
+    uint8_t tmpStr[0x40]{};
+    ext_006B9D80(tmpStr, ext_006BADB0(node));
+
+    if (ext_006BA320(tmpStr, reinterpret_cast<const char*>(0x00AAE890), 0) != -1) {
+        ext_006BA220(outStr, reinterpret_cast<const char*>(0x00AAD1BC));
+        ext_006BA1C0(outStr, tmpStr);
+        ok = 0;
+    }
+
+    int32_t count = ext_006C2860(node, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(node, static_cast<uint32_t>(i));
+        auto vfn = *reinterpret_cast<uint8_t (__thiscall**)(void*, void*, void*)>(
+            *reinterpret_cast<uintptr_t*>(self) + 0x1c);
+        if (!vfn(self, child, outStr)) {
+            ok = 0;
+        }
+    }
+
+    ext_006B9D70(tmpStr);
+    return ok;
+}
+
+extern void fn_00755190() {
+    const uint32_t* huge = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B60428 = huge[0];
+    mem_00B6042C = huge[1];
+}
+
+extern void fn_007551C0() {
+    const double* huge = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B60420 = -(*huge);
+}
+} // namespace lift_00755030
