@@ -5261,3 +5261,60 @@ void fn_0059A2D0(void* self, uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3,
     }
 }
 } // namespace lift_0059A2D0
+
+// [0x0059B4B0]
+namespace lift_0059B4B0 {
+extern uintptr_t mem_00925134;
+extern void fn_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall fn_00587920(void* self, void* child, uint8_t addToList);
+extern bool __thiscall fn_0059B400(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag);
+extern void __thiscall fn_00527AC0(void* self, void* arg1, void* arg2);
+
+#define ext_0041A920 fn_0041A920
+#define ext_00587920 fn_00587920
+#define ext_0059B400 fn_0059B400
+#define ext_00527AC0 fn_00527AC0
+
+// @name Node::addChildWithId
+// @class Node
+// @summary Adds a child item to +0x238, registers its node at +0x4 as a child, inserts a unique ID into +0x2cc, and notifies +0x2dc.
+// @field Node +0x238 uint32_t[] field_0x238
+// @field Node +0x2cc uint8_t field_0x2cc
+// @field Node +0x2d0 void* field_0x2d0
+// @field Node +0x2d4 void* field_0x2d4
+// @field Node +0x2dc void* field_0x2dc
+void __thiscall fn_0059B4B0(void* self, void* item) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t itemVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+    ext_0041A920(base + 0x238, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&itemVal)));
+
+    void* childNode = itemVal ? reinterpret_cast<void*>(static_cast<uintptr_t>(itemVal) + 4) : nullptr;
+    ext_00587920(self, childNode, 0);
+
+    void* vec = base + 0x2cc;
+    auto* begin = *reinterpret_cast<uint8_t**>(base + 0x2d0);
+    auto* end = *reinterpret_cast<uint8_t**>(base + 0x2d4);
+
+    int32_t maxId = 0;
+    uint32_t nextId = 0;
+    if (begin != nullptr && ((end - begin) >> 3) != 0) {
+        if (begin > end) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        for (uint8_t* it = begin; it != end; it += 8) {
+            int32_t val = *reinterpret_cast<int32_t*>(it + 4);
+            if (val > maxId) {
+                maxId = val;
+            }
+        }
+        nextId = static_cast<uint32_t>(maxId + 1);
+    }
+
+    ext_0059B400(vec, &itemVal, &nextId, 1);
+
+    void* dispatcher = *reinterpret_cast<void**>(base + 0x2dc);
+    if (dispatcher != nullptr) {
+        ext_00527AC0(dispatcher, reinterpret_cast<void*>(static_cast<uintptr_t>(itemVal)), nullptr);
+    }
+}
+} // namespace lift_0059B4B0

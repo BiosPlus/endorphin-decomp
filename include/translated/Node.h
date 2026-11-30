@@ -148,5 +148,10 @@ struct Node_Fields {
     // +0x1D8 uint32_t*                children_end  (evidence: 0x0055CF90) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void**                   children_end  (evidence: 0x005EBAC0) // CONFLICT: multiple definitions at +0x1D8
     // +0x234 void*                    field_0x234  (evidence: 0x005EBAC0)
+    // +0x238 uint32_t[]               field_0x238  (evidence: 0x0059B4B0)
+    // +0x2CC uint8_t                  field_0x2cc  (evidence: 0x0059B4B0)
+    // +0x2D0 void*                    field_0x2d0  (evidence: 0x0059B4B0)
+    // +0x2D4 void*                    field_0x2d4  (evidence: 0x0059B4B0)
+    // +0x2DC void*                    field_0x2dc  (evidence: 0x0059B4B0)
 };
 } // namespace lifted_layout
