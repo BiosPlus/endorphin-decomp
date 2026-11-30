@@ -982,3 +982,32 @@ void* AnimatableTransform_vfunc_8(void* self, void* arg1) {
     return arg1;
 }
 } // namespace lift_0065F5B0
+
+// [0x0065F550] AnimatableTransform::vfunc_7 (95 bytes)
+namespace lift_0065F550 {
+// Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.)
+extern void* ext_006798D0(void);
+// Known callee 0x00679140: collectMatchingEntries_00679140 (For key, appends every element of the matching SearchableMap vector to out, then repeats the lookup for successive 0x28-byte TreeMap records until the tree end is reached.)
+extern void ext_00679140(void* self, void* key, void* out);
+// .rdata u32 0x00628FF0 holds the std::string destructor address (called indirectly in the original).
+extern uintptr_t mem_00924FF4;
+
+// @name AnimatableTransform::vfunc_7
+// @class AnimatableTransform
+// @summary Fetches a key string via vtable[8] on this, looks it up in the global container, appends matches to dst, and destroys the temporary string.
+// @field AnimatableTransform +0x00 void** vtable
+void fn_0065F550(void* self, void* dst) {
+    alignas(4) uint8_t temp[0x1c];
+
+    using VFunc = void* (__thiscall*)(void* self, void* out_buf);
+    void** vtable = *reinterpret_cast<void***>(self);
+    VFunc fn = reinterpret_cast<VFunc>(vtable[8]);
+    void* key = fn(self, temp);
+
+    void* container = ext_006798D0();
+    ext_00679140(container, key, dst);
+
+    using DtorFn = void (__thiscall*)(void* self);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(temp);
+}
+} // namespace lift_0065F550
