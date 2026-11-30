@@ -5324,3 +5324,57 @@ void fn_0070D400(void* self) {
     ext_0077FA70(self);
 }
 } // namespace lift_0070D400
+
+// [0x0070D2A0] sub_0070D2A0 (112 bytes)
+namespace lift_0070D2A0 {
+// Known callee 0x0077FA70: Unknown::flushIndexedElements_0077FA70 (For each element of the child object at +0x04, calls virtual slot 5 on self with that element, then clears the child pointer.)
+extern void ext_0077FA70(void* self);
+// Known callee 0x006FE1C0: Unknown::releaseAllNestedByKeys_006FE1C0 (For each index in [0, ext_006D91C0()), takes two entries from ext_006FDF70 (one via ext_006BC380, one via ext_00715550) and releases every key in their nested DynArrays against the container at self+0x0C; then clears self+0x0C.)
+extern void ext_006FE1C0(void* self);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) -- cdecl, one stack arg (free-like)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.) -- register arg (ECX)
+extern void ext_006B9D70(void* p);
+
+// @name Unknown::teardownNestedResources_0070D2A0
+// @class Unknown
+// @summary Flushes the child at +0x04, releases nested keys for each entry of the +0x68 array, frees the +0x58 buffer, then releases each pointer in the +0x70 array and frees its buffer.
+// @field Unknown +0x04 void* childPtr
+// @field Unknown +0x58 int32_t entryCount
+// @field Unknown +0x68 void** entryArray
+// @field Unknown +0x70 int32_t bufferCount
+// @field Unknown +0x80 void** bufferArray
+void fn_0070D2A0(void* self) {
+    // Flush child at +0x04, preserving the child pointer value.
+    void* savedChild = lift_field<void*>(self, 0x04);
+    ext_0077FA70(self);
+    const int32_t n = lift_field<int32_t>(self, 0x58);
+    lift_field<void*>(self, 0x04) = savedChild;
+
+    // Release nested keys for each entry of the +0x68 array.
+    for (int32_t i = 0; i < n; ++i) {
+        void** entries = lift_field<void**>(self, 0x68);
+        ext_006FE1C0(entries[i]);
+    }
+
+    // Free the buffer embedded at +0x58.
+    ext_006D2250(static_cast<unsigned char*>(self) + 0x58);
+
+    // Walk the +0x70 array from the end: free each non-null pointer.
+    int32_t k = lift_field<int32_t>(self, 0x70);
+    while (k != 0) {
+        void** buffers = lift_field<void**>(self, 0x80);
+        --k;
+        void* p = buffers[k];
+        if (p != nullptr) {
+            ext_006B9D70(p);
+            ext_006A5C5C(p);
+        }
+    }
+
+    // Free the buffer embedded at +0x70.
+    ext_006D2250(static_cast<unsigned char*>(self) + 0x70);
+}
+} // namespace lift_0070D2A0
