@@ -4659,3 +4659,44 @@ void fn_00514D30(void* self) {
     }
 }
 } // namespace lift_00514D30
+
+// [0x005128A0]
+namespace lift_005128A0 {
+// @name sub_005128A0
+// @summary Perturbs a random number of vector elements using Gaussian noise
+// @field Self +0x08 double* begin
+// @field Self +0x0c double* end
+
+
+extern uint8_t mem_00AEBE94[];
+extern double mem_00993828;
+double __thiscall ext_00695460(void* self);
+uint32_t __thiscall ext_005111E0(void* self, uint32_t* max_idx);
+void __thiscall ext_00511870(void* self, uint32_t idx, double stddev);
+
+void __thiscall sub_005128A0(void* self, double count_stddev, double elem_stddev) {
+    void* rng = *reinterpret_cast<void**>(mem_00AEBE94);
+    double g = ext_00695460(rng);
+    uint32_t count = static_cast<uint32_t>(static_cast<int64_t>(std::fabs(g * count_stddev) + mem_00993828));
+    if (count == 0) {
+        count = 1;
+    }
+
+    uintptr_t begin = lift_field<uintptr_t>(self, 0x08);
+    uint32_t size = 0;
+    if (begin != 0) {
+        uintptr_t end = lift_field<uintptr_t>(self, 0x0c);
+        size = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3);
+    }
+
+    if (count > size) {
+        count = size;
+    }
+
+    uint32_t max_idx = size - 1;
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t idx = ext_005111E0(rng, &max_idx);
+        ext_00511870(self, idx, elem_stddev);
+    }
+}
+} // namespace lift_005128A0
