@@ -4334,3 +4334,61 @@ void* __thiscall fn_00521B00(void* self) {
     return obj;
 }
 } // namespace lift_00521B00
+
+// [0x00528D80]
+namespace lift_00528D80 {
+// @name computeBitmapRowStride
+// @summary Computes the 4-byte aligned row stride in bytes for a bitmap header, or throws on unsupported bit depth.
+// @field BitmapHeader +0x04 int32_t width
+// @field BitmapHeader +0x0E uint16_t bitCount
+
+
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924ED0;
+
+int32_t __cdecl fn_00528D80(const void* header) {
+    uint16_t bitCount = lift_field<uint16_t>(header, 0x0E);
+    int32_t width = lift_field<int32_t>(header, 0x04);
+
+    switch (bitCount) {
+    case 8:
+        return (width + 3) & ~3;
+    case 24:
+        return ((width + 1) * 3) & ~3;
+    case 32:
+        return width * 4;
+    default: {
+        uint8_t msgStr[28];
+        uint8_t numStr[28];
+        uint8_t excObj[48];
+
+        using StrCtorCstrFn = void* (__thiscall*)(void*, const char*);
+        using StrAppendStrFn = void* (__thiscall*)(void*, const void*);
+        using StrAppendCstrFn = void* (__thiscall*)(void*, const char*);
+        using StrDtorFn = void (__thiscall*)(void*);
+
+        auto strCtor = reinterpret_cast<StrCtorCstrFn>(static_cast<uintptr_t>(mem_00924FE4));
+        auto strAppendStr = reinterpret_cast<StrAppendStrFn>(static_cast<uintptr_t>(mem_00924FD8));
+        auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        auto strAppendCstr = reinterpret_cast<StrAppendCstrFn>(static_cast<uintptr_t>(mem_00924ED0));
+
+        strCtor(msgStr, reinterpret_cast<const char*>(0x009534E4));
+        void* formatted = ext_00404F00(numStr, static_cast<int32_t>(bitCount));
+        strAppendStr(msgStr, formatted);
+        strDtor(numStr);
+        strAppendCstr(msgStr, reinterpret_cast<const char*>(0x009534D4));
+
+        ext_00403560(excObj, msgStr);
+        lift_field<uint32_t>(excObj, 0x00) = 0x009534CC;
+        ext_006A6DD2(excObj, reinterpret_cast<void*>(0x009F2DD4));
+        return 0;
+    }
+    }
+}
+} // namespace lift_00528D80
