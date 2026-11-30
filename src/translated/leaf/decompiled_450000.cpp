@@ -3261,3 +3261,90 @@ void __thiscall fn_0045F610(void* self, void* src) {
     }
 }
 } // namespace lift_0045F610
+
+// [0x004555A0] sub_004555A0 (224 bytes)
+namespace lift_004555A0 {
+// Known callee 0x0040FDC0: initRecordDefaults_0040FDC0 (Calls an MFC thunk, then zeroes five dwords and sets a vtable-like word and two 0xE6 fields in the object.)
+extern void ext_0040FDC0();
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E();
+// Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280.)
+extern void ext_006A5FFE();
+// Known callee 0x006A6742: thunk_MFC80_ord_356 (IAT jump thunk forwarding to MFC80!ord_356.)
+extern void ext_006A6742();
+
+// MSVCP80 / GDI32 IAT slots (the slot holds the function pointer; call through it).
+extern void* mem_00924FE8;   // MSVCP80 basic_string::basic_string()
+extern void* mem_00924EA8;   // MSVCP80 basic_string::clear()
+extern void* mem_0092407C;   // GDI32 CreateSolidBrush
+// Packed 4-byte tag constants read as dwords.
+extern int mem_0093A0C4;
+extern int mem_0093A0C8;
+
+namespace {
+
+using ThisFn = void(__thiscall*)(void* thisPtr);
+using CreateSolidBrushFn = void*(__stdcall*)(std::uint32_t color);
+
+// Calls a MSVC thiscall member via an IAT slot.
+inline void call_this_slot(void* slot, void* thisPtr) {
+    (*reinterpret_cast<ThisFn*>(slot))(thisPtr);
+}
+
+inline void* create_solid_brush(std::uint32_t tag) {
+    return (*reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C))(tag);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+}  // namespace
+
+// @name Unknown::initStringsAndBrushes_004555A0
+// @class Unknown
+// @summary Sets vtable words on self and two sub-objects, default-constructs one std::string, clears it, zeroes two flag bytes, and creates two solid brushes passed to thunks; returns self.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x74 std::uint32_t subobj74_vfptr
+// @field Unknown +0xC8 std::uint8_t field_0xC8
+// @field Unknown +0x13C std::string str13C
+// @field Unknown +0x158 std::uint8_t flag158
+// @field Unknown +0x159 std::uint8_t flag159
+// @field Unknown +0x15C std::uint32_t subobj15C_vfptr
+// @field Unknown +0x160 std::uint32_t field_0x160
+// @field Unknown +0x164 std::uint32_t subobj164_vfptr
+// @field Unknown +0x168 std::uint32_t field_0x168
+void* fn_004555A0(void* self) {
+    // Original ECX (self) is still live for the first thunk call.
+    ext_006A6742();
+
+    lift_field<std::uint32_t>(self, 0x00) = 0x936A9C;
+    ext_006A5C6E();  // ord_572, this = self+0x74
+    lift_field<std::uint32_t>(self, 0x74) = 0x93695C;
+
+    ext_0040FDC0();  // this = self+0xC8
+
+    call_this_slot(&mem_00924FE8, sub_at(self, 0x13C));  // std::string ctor
+
+    lift_field<std::uint8_t>(self, 0x158) = 0;
+    lift_field<std::uint8_t>(self, 0x159) = 0;
+    lift_field<std::uint32_t>(self, 0x160) = 0;
+    lift_field<std::uint32_t>(self, 0x15C) = 0x92A254;
+    lift_field<std::uint32_t>(self, 0x168) = 0;
+    lift_field<std::uint32_t>(self, 0x164) = 0x92A254;
+
+    call_this_slot(&mem_00924EA8, sub_at(self, 0x13C));  // std::string::clear()
+
+    const auto tag0 = static_cast<std::uint32_t>(mem_0093A0C4);
+    void* brush0 = create_solid_brush(tag0);
+    ext_006A5FFE();  // ord_1280, this = self+0x15C, arg = brush0
+    static_cast<void>(brush0);
+
+    const auto tag1 = static_cast<std::uint32_t>(mem_0093A0C8);
+    void* brush1 = create_solid_brush(tag1);
+    ext_006A5FFE();  // ord_1280, this = self+0x164, arg = brush1
+    static_cast<void>(brush1);
+
+    return self;
+}
+} // namespace lift_004555A0
