@@ -4363,3 +4363,83 @@ void* fn_00461EB0(void* self, uint32_t arg1) {
     return self;                                      // original returns this in EAX
 }
 } // namespace lift_00461EB0
+
+// [0x004667A0] sub_004667A0 (203 bytes)
+namespace lift_004667A0 {
+extern int mem_00925134;
+
+// @name Unknown::selectIndexAndDispatch
+// @class Unknown
+// @summary Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.
+// @field Unknown +0x04 int field_0x04
+// @field Unknown +0x08 int field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+
+namespace {
+
+// Guest pointers are 32-bit (the original is x86 Win32).
+inline uint32_t* as_words(uint32_t addr) {
+    return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Fetch the function pointer stored at vtable byte offset `off` of object `obj`.
+inline uint32_t vslot(uint32_t obj, uint32_t off) {
+    uint32_t vtable = *as_words(obj);
+    return *as_words(vtable + off);
+}
+
+using ThisFn = void (__thiscall*)(void*);
+using ThisArgFn = void (__thiscall*)(void*, uint32_t);
+
+}  // namespace
+
+void fn_004667A0(void* self, int index) {
+    // Original asm guards bounds with calls through the _invalid_parameter_noinfo
+    // slot (mem_00925134). Those paths only fire on invalid state and are omitted;
+    // this reference is metadata only.
+    (void)&mem_00925134;
+
+    const uint32_t idx = static_cast<uint32_t>(index);
+
+    if (lift_field<uint32_t>(self, 0x04) == idx) {
+        return;
+    }
+
+    // Notify the currently selected object (vtable +0x23C).
+    const uint32_t prev = lift_field<uint32_t>(self, 0x0C);
+    lift_field<uint32_t>(self, 0x08) = idx;
+    if (prev != 0) {
+        reinterpret_cast<ThisFn>(static_cast<uintptr_t>(vslot(prev, 0x23C)))(as_ptr(prev));
+    }
+
+    // Select the new entry.
+    const uint32_t vec_begin = lift_field<uint32_t>(self, 0x24);
+    const uint32_t next = as_words(vec_begin)[idx];
+    lift_field<uint32_t>(self, 0x0C) = next;
+    lift_field<uint32_t>(self, 0x04) = idx;
+
+    // Notify the newly selected object (vtable +0x238).
+    reinterpret_cast<ThisFn>(static_cast<uintptr_t>(vslot(next, 0x238)))(as_ptr(next));
+
+    // Dispatch to every object in [+0x14, +0x18), re-reading the end each step.
+    uint32_t it = lift_field<uint32_t>(self, 0x14);
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x18);
+        if (it == end) {
+            break;
+        }
+        const uint32_t target = *as_words(it);
+        const uint32_t arg = lift_field<uint32_t>(self, 0x0C);
+        reinterpret_cast<ThisArgFn>(static_cast<uintptr_t>(vslot(target, 0x0)))(as_ptr(target), arg);
+        it += 4;
+    }
+}
+} // namespace lift_004667A0
