@@ -8,9 +8,14 @@
 // Recovered field layout for MemStream:
 namespace lifted_layout {
 struct MemStream_Fields {
-    // +0x0   uint8_t* data (or MemStream* indirect descriptor when flags & 0x4)  (evidence: 0x0086D0A0)
-    // +0x4   uint32_t                 size  (evidence: 0x0086D0A0)
-    // +0x8   uint32_t                 pos  (evidence: 0x0086D0A0)
-    // +0x14  uint8_t                  flags  (evidence: 0x0086D0A0)
+    // +0x0   uint8_t* data (or MemStream* indirect descriptor when flags & 0x4)  (evidence: 0x0086D0A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 buffer  (evidence: 0x0085B330) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 highWater  (evidence: 0x0085B330) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 size  (evidence: 0x0086D0A0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 pos  (evidence: 0x0085B330, 0x0086D0A0)
+    // +0xC   uint32_t                 capacity  (evidence: 0x0085B330)
+    // +0x10  uint32_t                 growBy  (evidence: 0x0085B330)
+    // +0x14  uint32_t                 flags  (evidence: 0x0085B330) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t                  flags  (evidence: 0x0086D0A0) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout

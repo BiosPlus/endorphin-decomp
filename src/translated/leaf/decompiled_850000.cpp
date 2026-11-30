@@ -2819,3 +2819,84 @@ int fn_00859930(const void* a, const void* b, uint32_t n)
     return result;
 }
 } // namespace lift_00859930
+
+// [0x0085B330]
+namespace lift_0085B330 {
+extern void* ext_008596F0(void* hMem, unsigned uBytes);
+extern void* ext_00859780(void* dst, const void* src, unsigned n);
+
+// @name MemStream::write
+// @class MemStream
+// @summary fwrite-style write of count items into a growable/fixed memory stream; returns items written.
+// @field MemStream +0x00 uint8_t* buffer
+// @field MemStream +0x04 uint32_t highWater
+// @field MemStream +0x08 uint32_t pos
+// @field MemStream +0x0C uint32_t capacity
+// @field MemStream +0x10 uint32_t growBy
+// @field MemStream +0x14 uint32_t flags
+extern unsigned sub_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream)
+{
+    unsigned char* s = stream;
+    if (*(unsigned*)(stream + 0x14) & 4)
+        s = *(unsigned char**)stream;
+    unsigned flags = *(unsigned*)(s + 0x14);
+    if (flags & 1)
+        return 0;
+    unsigned pos = *(unsigned*)(stream + 8);
+    if ((flags & 2) && size * count > *(unsigned*)(s + 4) - pos) {
+        count = (*(unsigned*)(s + 4) - pos) / size;
+    } else {
+        unsigned need = size * count;
+        if (need > *(unsigned*)(s + 0xC) - pos) {
+            void* p = ext_008596F0(*(void**)s, *(unsigned*)(s + 0x10) + need + pos);
+            if (!p)
+                return (unsigned)(size_t)p;
+            *(void**)s = p;
+        }
+    }
+    unsigned n = count * size;
+    ext_00859780(*(unsigned char**)s + *(unsigned*)(stream + 8), src, n);
+    unsigned np = *(unsigned*)(stream + 8) + n;
+    *(unsigned*)(stream + 8) = np;
+    if (np > *(unsigned*)(s + 4))
+        *(unsigned*)(s + 4) = np;
+    return count;
+}
+} // namespace lift_0085B330
+
+// [0x0085F130]
+namespace lift_0085F130 {
+extern char* ext_0085E030(char* dst, const char* src);
+extern uint32_t ext_0085E1F0(const char* str);
+extern void ext_0085E420(void* dst, const void* src, size_t n);
+extern uint32_t ext_0085F1F0(const char* str, const char** endptr, uint32_t mode);
+extern uint32_t mem_00ABB25C;
+extern uint32_t mem_00AB98F0;
+extern uint32_t mem_00AB98EC;
+
+// @name ParseHexStringU16OrDefault
+// @summary Parses a string (hex, 'H' suffix converted to 0x prefix) and returns it if in (0,0xFFFF), else the default.
+int sub_0085F130(const char* str, int defaultValue)
+{
+    char buf[0x108];
+    const char* end;
+
+    ext_0085E030(buf, str);
+    uint32_t len = ext_0085E1F0(buf);
+    if (len == 0) {
+        mem_00AB98F0 = mem_00ABB25C;
+        mem_00AB98EC = 0x13;
+        return defaultValue;
+    }
+    if (buf[len - 1] == 0x48) {
+        ext_0085E420(buf + 2, buf, len);
+        buf[0] = '0';
+        buf[1] = 'x';
+        buf[len + 1] = 0;
+    }
+    int v = (int)ext_0085F1F0(buf, &end, 0);
+    if (v <= 0) return defaultValue;
+    if (v >= 0xFFFF) return defaultValue;
+    return v;
+}
+} // namespace lift_0085F130
