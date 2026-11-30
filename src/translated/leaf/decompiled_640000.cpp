@@ -7547,3 +7547,96 @@ void* __cdecl sub_00641B10() {
     return mem_00B53B94;
 }
 } // namespace lift_00641B10
+
+// [0x00641C50]
+namespace lift_00641C50 {
+// @name XmlWriter::writeEscapedText
+// @class XmlWriter
+// @summary Escapes XML special characters (<, >, &, ', ") in a string and appends to the output buffer
+// @field XmlWriter +0x08 void* out_str
+// @field XmlWriter +0x11 uint8_t field_0x11
+
+
+
+struct PairPtr {
+    void* first;
+    void* second;
+};
+
+extern void* __cdecl ext_00641B10();
+extern PairPtr* __fastcall ext_00641350(void* self, void* edx_unused, PairPtr* out, const int8_t* key);
+
+using fn_find_first_of_t = size_t(__thiscall*)(const void* self, const char* ptr, size_t off, size_t count);
+using fn_substr_t = void*(__thiscall*)(const void* self, void* out_str, size_t off, size_t count);
+using fn_append_str_t = void*(__thiscall*)(void* self, const void* rhs);
+using fn_dtor_str_t = void(__thiscall*)(void* self);
+using fn_invalid_param_t = void(__cdecl*)();
+
+extern fn_find_first_of_t mem_00925068;
+extern const size_t* mem_00924EC4;
+extern fn_substr_t mem_00925120;
+extern fn_append_str_t mem_00924FD8;
+extern fn_dtor_str_t mem_00924FF4;
+extern fn_invalid_param_t mem_00925134;
+extern const char mem_0097CDA4[];
+
+void __cdecl sub_00641C50(void* self, const void* src_str) {
+    char special_chars[8];
+    std::memcpy(special_chars, mem_0097CDA4, 6);
+    size_t special_len = std::strlen(special_chars);
+
+    size_t pos = 0;
+    size_t found = mem_00925068(src_str, special_chars, 0, special_len);
+    size_t npos = *mem_00924EC4;
+
+    alignas(16) uint8_t tmp_str[32];
+
+    while (found != npos) {
+        void* sub = mem_00925120(src_str, tmp_str, pos, found - pos);
+        void* out_str = lift_field<void*>(self, 0x08);
+        lift_field<uint8_t>(self, 0x11) = 0;
+        mem_00924FD8(out_str, sub);
+        mem_00924FF4(tmp_str);
+
+        uint32_t src_size = lift_field<uint32_t>(src_str, 0x14);
+        if (found > src_size) {
+            mem_00925134();
+        }
+
+        uint32_t src_res = lift_field<uint32_t>(src_str, 0x18);
+        const int8_t* src_buf = (src_res >= 0x10)
+            ? lift_field<const int8_t*>(src_str, 0x04)
+            : reinterpret_cast<const int8_t*>(reinterpret_cast<const uint8_t*>(src_str) + 0x04);
+
+        const int8_t* key = src_buf + found;
+        void* entity_map = ext_00641B10();
+        PairPtr pair{};
+        PairPtr* res = ext_00641350(entity_map, nullptr, &pair, key);
+
+        if (res->first == nullptr) {
+            mem_00925134();
+        }
+        if (res->second == lift_field<void*>(res->first, 0x04)) {
+            mem_00925134();
+        }
+
+        void* entity_str = reinterpret_cast<uint8_t*>(res->second) + 0x10;
+        out_str = lift_field<void*>(self, 0x08);
+        lift_field<uint8_t>(self, 0x11) = 0;
+        mem_00924FD8(out_str, entity_str);
+
+        pos = found + 1;
+        found = mem_00925068(src_str, special_chars, pos, special_len);
+        npos = *mem_00924EC4;
+    }
+
+    uint32_t src_size = lift_field<uint32_t>(src_str, 0x14);
+    if (pos < src_size) {
+        void* sub = mem_00925120(src_str, tmp_str, pos, *mem_00924EC4);
+        void* out_str = lift_field<void*>(self, 0x08);
+        lift_field<uint8_t>(self, 0x11) = 0;
+        mem_00924FD8(out_str, sub);
+        mem_00924FF4(tmp_str);
+    }
+}
+} // namespace lift_00641C50
