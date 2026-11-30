@@ -4895,3 +4895,56 @@ void fn_00463340(void* self) {
     (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(&a);              // MFC80!ord_578 on a
 }
 } // namespace lift_00463340
+
+// [0x00463400] sub_00463400 (186 bytes)
+namespace lift_00463400 {
+// Known callee 0x00419940: ThisReturnForwardToMfcOrd297 (Forwards its single stack argument to MFC80 import ordinal 297 with `this` in ECX, then returns `this`.)
+extern void* ext_00419940(void* self, void* arg);
+// Known callee 0x004199B0: BrowseForFolderToPath (Shows the SHBrowseForFolder dialog (owner from the thunk object's +0x20 window handle, title from the stack argument); on success stores the chosen path into self via MFC80!ord_784. Returns non-zero if a folder was picked (or, on a failed SHGetMalloc, if the IMalloc pointer is non-null).)
+extern BOOL ext_004199B0(void* self, LPCSTR title);
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, uint32_t arg);
+
+// IAT slots (MFC80 ordinals and the "Choose Path" literal).
+extern void* mem_009242FC;  // MFC80!ord_310 (CString ctor, this only)
+extern void* mem_00924494;  // MFC80!ord_297 (this, source)
+extern void* mem_00924300;  // MFC80!ord_876 (this, returns value)
+extern void* mem_009242F4;  // MFC80!ord_578 (CString release, this only)
+extern char mem_00929F50;   // "Choose Path"
+
+// @name Unknown::browseForPathAndStore_00463400
+// @class Unknown
+// @summary Browses for a folder titled "Choose Path"; if one is picked, forwards the chosen path to the thunk at this+0x120. Always releases its CString temporaries.
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x1c8 uint8_t field_0x1c8
+void fn_00463400(void* self) {
+    // Three CString-sized temporaries (MFC80 CString is one pointer wide).
+    uint32_t a = 0; // esp+4 in the original frame
+    uint32_t c = 0; // esp+0xc (after frame setup)
+    uint32_t d = 0; // esp+8
+
+    // Construct the first temporary: ord_310 with this=&a.
+    (*reinterpret_cast<void (**)(void*)>(&mem_009242FC))(&a);
+
+    // Initialise the object at this+0x1c8 from &a.
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x1c8, &a);
+
+    // Hand the first temporary to the object at c, then show the folder dialog.
+    ext_00419940(&c, &a);
+    BOOL picked = ext_004199B0(&c, reinterpret_cast<LPCSTR>(&mem_00929F50));
+
+    if (picked) {
+        // d = c (ord_297), then read its value via ord_876 and forward to this+0x120.
+        (*reinterpret_cast<void (**)(void*, void*)>(&mem_00924494))(&d, &c);
+        uint32_t value = (*reinterpret_cast<uint32_t (**)(void*)>(&mem_00924300))(&d);
+        ext_006A5F50(static_cast<uint8_t*>(self) + 0x120, value);
+        (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(&d);
+    }
+
+    // Release the remaining temporaries (c, then a).
+    (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(&c);
+    (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(&a);
+}
+} // namespace lift_00463400
