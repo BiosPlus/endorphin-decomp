@@ -1080,3 +1080,21 @@ void __thiscall fn_0058F030(void* self) {
     assignSlot(0x11C, ext_0058D850);
 }
 } // namespace lift_0058F030
+
+// [0x0058B110] AnimatableTransform::vfunc_7_off_8 (36 bytes)
+namespace lift_0058B110 {
+extern void __thiscall ext_0058A6D0(void* self, void* arg0);
+
+// @name AnimatableTransform::vfunc_7_off_8
+// @class AnimatableTransform
+// @summary Calls vfunc_1 on the AnimationInterface subobject with (arg0, 1), then dispatches to ext_0058A6D0 on the enclosing AnimatableTransform.
+// @field AnimationInterface +0x00 void** vtable
+void __thiscall fn_0058B110(void* self, void* arg0, void* arg1) {
+    using VFunc1 = void(__thiscall*)(void*, void*, int);
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<VFunc1>(vtable[1])(self, arg0, 1);
+
+    uint8_t* animatable_transform = reinterpret_cast<uint8_t*>(self) - 8;
+    ext_0058A6D0(animatable_transform, arg1);
+}
+} // namespace lift_0058B110
