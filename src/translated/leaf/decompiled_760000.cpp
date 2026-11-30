@@ -702,3 +702,62 @@ uint8_t __thiscall fn_00762ED0(void* self, void* arg0, ArgBlock_00762ED0 arg1, v
     return 1;
 }
 } // namespace lift_00762ED0
+
+// [0x007641D0] sub_007641D0 (217 bytes)
+namespace lift_007641D0 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x00754F20: Unknown::initWithArgsAndInitSubobject_00754F20 (Stores arg1 at +0x04, initializes the sub-object at +0x08 with constant args (0x00AAE878, 6), initializes the sub-object at +0x60, sets the vtable to 0x00996BF0, and returns this.)
+void* ext_00754F20(void* self, DWORD arg1);
+// Known callee 0x007ABC20: sub_007ABC20 (Constructor that initializes base, a 20-byte member at +0x04, an inline pointer at +0x18, and sets vtable mem_009983CC.)
+void* ext_007ABC20(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+void* ext_006B9D80(void* self, const char* s);
+
+// C string literal referenced by the original code (pushed as the string argument).
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::initComposite_007641D0
+// @class Unknown
+// @summary Constructs a composite object: initializes base via 0x754F20, assigns two C-string members, inits a container at +0x15C, a sub-object at +0x174, sets the vtable and flag bytes; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xB4 uint8_t field_0xB4
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x14C uint8_t field_0x14C
+// @field Unknown +0x14D uint8_t field_0x14D
+// @field Unknown +0x14E uint8_t field_0x14E
+// @field Unknown +0x14F uint8_t field_0x14F
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15C uint8_t field_0x15C
+// @field Unknown +0x170 uint8_t* field_0x170
+// @field Unknown +0x174 uint8_t field_0x174
+void* __thiscall fn_007641D0(void* self, DWORD arg1) {
+    ext_00754F20(self, arg1);
+
+    lift_field<uint32_t>(self, 0xAC) = 0;
+    lift_field<uint32_t>(self, 0xB0) = 0;
+    ext_006B9D80(static_cast<uint8_t*>(self) + 0xB4, mem_00B5D2C0);
+
+    ext_006B9D80(static_cast<uint8_t*>(self) + 0x100, mem_00B5D2C0);
+
+    void* container = static_cast<uint8_t*>(self) + 0x15C;
+    lift_field<uint8_t>(self, 0x14F) = 0;
+    lift_field<uint32_t>(self, 0x150) = 1;
+    lift_field<uint32_t>(self, 0x154) = 1;
+    lift_field<uint32_t>(self, 0x158) = 0;
+    ext_006D2130(container, 0x10, 4);
+    lift_field<uint8_t*>(container, 0x14) = static_cast<uint8_t*>(container) + 0x10;
+
+    ext_007ABC20(static_cast<uint8_t*>(self) + 0x174);
+
+    lift_field<uint32_t>(self, 0) = 0x00996C38;
+    lift_field<uint8_t>(self, 0x14E) = 1;
+    lift_field<uint8_t>(self, 0x14C) = 0;
+    lift_field<uint8_t>(self, 0x14D) = 1;
+    return self;
+}
+} // namespace lift_007641D0
