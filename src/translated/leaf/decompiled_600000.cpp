@@ -8192,3 +8192,32 @@ void fn_006032B0(void* self, float x) {
     ext_00603130(self, diff);
 }
 } // namespace lift_006032B0
+
+// [0x00607E70] sub_00607E70 (85 bytes)
+namespace lift_00607E70 {
+// Known callee 0x00602F70: Unknown::ctor_00602F70 (Runs the base ctor (sub_00602EC0), sets vtable to 0x0096F8A4, zeroes floats at +0x2c/+0x30 and int at +0x34, initializes sub-records at +0x38 and +0x4c via sub_0060BCD0; returns this.)
+extern void* ext_00602F70(void* self);
+// Known callee 0x006977E0: Unknown::initAndRebuildSum_006977E0 (Clears the begin/end/selfPtr/cursorStart fields, then calls ext_00697730 to rebuild the vector and sum its floats; returns this.)
+extern void* ext_006977E0(void* self, uint32_t arg1, float arg2);
+
+// @name Unknown::initBaseVtableAndRebuild_00607E70
+// @class Unknown
+// @summary Runs the base ctor, zeroes the float at +0x60, installs vtable 0x009718A4, rebuilds the sub-record at +0x6c with (20, 0.0f), and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x6c uint8_t field_0x6c
+void* fn_00607E70(void* self) {
+    // The MSVC SEH frame (fs:[0] push/pop, trylevel writes) is compiler EH
+    // bookkeeping with no effect on the logic, so it is not reproduced.
+    ext_00602F70(self);
+
+    lift_field<float>(self, 0x60) = 0.0f;
+
+    // Vtable is overwritten after the base ctor, before the sub-record call.
+    lift_field<uint32_t>(self, 0x00) = 0x009718A4u;
+
+    ext_006977E0(static_cast<uint8_t*>(self) + 0x6c, 0x14u, 0.0f);
+
+    return self;
+}
+} // namespace lift_00607E70
