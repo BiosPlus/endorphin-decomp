@@ -5160,3 +5160,64 @@ void __thiscall fn_004A6710(uint8_t* self, int32_t arg) {
     vfn(ecx_target, ebx + 0x1c8);
 }
 } // namespace lift_004A6710
+
+// [0x004A81A0]
+namespace lift_004A81A0 {
+// @name Unknown::collectRendererItemsAndDispatch_004A81A0
+// @class Unknown
+// @summary Copies a renderer-provided pointer vector, erases into a second vector, dispatches each non-null item (+4) to a global child object, then frees both buffers.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x254 void* field_0x254
+
+struct PtrVector {
+    uint32_t* begin;
+    uint32_t* end;
+    uint32_t* cap;
+};
+
+extern void* ext_005B11F0(void);
+extern void* __thiscall ext_004A6970(void* self, const void* other);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_0046B190(void* dst, void* src);
+extern void __thiscall ext_00480700(void* self, void* arg);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_004A81A0(void* self) {
+    // vec1 <- copy of the vector returned by vfunc slot 3 of the object at self+0x04
+    void* ref = lift_field<void*>(self, 0x04);
+    void** vtable = *reinterpret_cast<void***>(ref);
+    using Vfunc3Fn = const void* (__thiscall*)(void*);
+    const void* src_vec = reinterpret_cast<Vfunc3Fn>(vtable[3])(ref);
+
+    PtrVector vec1{};
+    ext_004A6970(&vec1, src_vec);
+
+    // vec2 <- erase of an empty range (first == last == nullptr)
+    PtrVector vec2{};
+    void* out_pair[2]{};
+    ext_00596660(&vec2, out_pair, &vec2, nullptr, &vec2, nullptr);
+    ext_0046B190(&vec2, &vec1);
+
+    if (vec2.begin > vec2.end) {
+        mem_00925134();
+    }
+
+    // Dispatch each dword of vec2: nonzero -> (value + 4), zero -> nullptr.
+    // Target object is *(*(self+0x254) + 0x34), passed as the thiscall receiver.
+    void* sub = lift_field<void*>(self, 0x254);
+    void* target = lift_field<void*>(sub, 0x34);
+    for (uint32_t* it = vec2.begin; it != vec2.end; ++it) {
+        uint32_t val = *it;
+        void* arg = (val != 0) ? reinterpret_cast<void*>(static_cast<uintptr_t>(val + 4)) : nullptr;
+        ext_00480700(target, arg);
+    }
+
+    if (vec2.begin != nullptr) {
+        ext_006A5C5C(vec2.begin);
+    }
+    if (vec1.begin != nullptr) {
+        ext_006A5C5C(vec1.begin);
+    }
+}
+} // namespace lift_004A81A0
