@@ -948,3 +948,47 @@ void __thiscall fn_00535400(void* self, const void* key, const float* color) {
     reinterpret_cast<VFunc>(vtable[0x154 / 4])(self);
 }
 } // namespace lift_00535400
+
+// [0x005372F0]
+namespace lift_005372F0 {
+// @name OglRenderer::shutdown
+// @class OglRenderer
+// @summary Shuts down the OpenGL renderer, stops its thread, and cleans up display lists if active.
+// @field OglRenderer +0x00 void** vtable
+// @field OglRenderer +0x08 Thread base_0x08
+// @field OglRenderer +0x34 uint8_t field_0x34
+// @field OglRenderer +0x1DC void* field_0x1DC
+// @field OglRenderer +0x200 void* field_0x200
+
+
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E98;
+extern const char mem_00954D68[];
+
+extern void* ext_005371F0();
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_0067B050(void* self);
+extern void ext_00532CC0(void* self);
+extern void ext_0054C7F0(void* self);
+
+void fn_005372F0(void* self) {
+    ext_005371F0();
+
+    void** vtable = lift_field<void**>(self, 0x00);
+    reinterpret_cast<void (*)(void*)>(vtable[0x1C4 / 4])(self);
+
+    void* os = ext_00435D00(mem_00924FA0, mem_00954D68);
+    reinterpret_cast<void* (*)(void*, void*)>(mem_00924E98)(os, mem_00924E90);
+
+    ext_0067B050(static_cast<uint8_t*>(self) + 0x08);
+
+    if (lift_field<uint8_t>(self, 0x34) != 0) {
+        ext_00532CC0(self);
+        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x1DC);
+        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x200);
+    }
+
+    lift_field<uint8_t>(self, 0x34) = 0;
+}
+} // namespace lift_005372F0
