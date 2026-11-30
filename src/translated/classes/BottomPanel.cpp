@@ -115,3 +115,91 @@ intptr_t fn_00407990(void* self, void* msg) {
     return ext_006A600A(self, msg);
 }
 } // namespace lift_00407990
+
+// [0x00407A20] BottomPanel::vfunc_0_off_A8 (392 bytes)
+namespace lift_00407A20 {
+extern void* __cdecl ext_00465B30(void);
+extern void* __thiscall ext_00468660(void* self);
+extern void* __cdecl ext_00465B40(void);
+extern void __thiscall ext_006A5F50(void* self, const char* text);
+
+extern int mem_009242FC;  // IAT slot: MFC80!ord_310 (CStringT ctor)
+extern int mem_00924410;  // IAT slot: MFC80!ord_2322 (CStringT::Format)
+extern int mem_00924300;  // IAT slot: MFC80!ord_876 (CStringT::operator const char*)
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578 (CStringT dtor)
+extern int mem_0092568C;  // IAT slot: USER32!UpdateWindow
+
+extern const char lit_929f48[];  // .rdata format string at 0x00929F48
+extern const char lit_92a268[];  // .rdata format string at 0x0092A268
+
+using CStringCtorFn = void(__thiscall*)(void* self);
+using CStringDtorFn = void(__thiscall*)(void* self);
+using CStringGetStrFn = const char*(__thiscall*)(void* self);
+using CStringFormatIntFn = void(__cdecl*)(void* self, const char* fmt, int32_t val);
+using CStringFormatDblFn = void(__cdecl*)(void* self, const char* fmt, double val);
+using UpdateWindowFn = int32_t(__stdcall*)(void* hwnd);
+using Vfunc0x9CFn = int32_t(__thiscall*)(void* self);
+using VfuncOutIntFn = void(__thiscall*)(void* self, int32_t* out);
+
+// @name BottomPanel::vfunc_0_off_A8
+// @class BottomPanel
+// @summary Updates four status text controls and their windows when dirty flag at +0xC is set.
+// @field BottomPanel +0xC uint8_t dirtyFlag
+// @field BottomPanel +0xF0 uint8_t ctrl0
+// @field BottomPanel +0x110 void* hwnd0
+// @field BottomPanel +0x144 uint8_t ctrl1
+// @field BottomPanel +0x164 void* hwnd1
+// @field BottomPanel +0x198 uint8_t ctrl2
+// @field BottomPanel +0x1B8 void* hwnd2
+// @field BottomPanel +0x1EC uint8_t ctrl3
+// @field BottomPanel +0x20C void* hwnd3
+void __thiscall fn_00407A20(void* self) {
+    if (lift_field<uint8_t>(self, 0xC) == 0) {
+        return;
+    }
+    lift_field<uint8_t>(self, 0xC) = 0;
+
+    auto cstrCtor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242FC));
+    auto cstrFormatInt = reinterpret_cast<CStringFormatIntFn>(static_cast<uintptr_t>(mem_00924410));
+    auto cstrFormatDbl = reinterpret_cast<CStringFormatDblFn>(static_cast<uintptr_t>(mem_00924410));
+    auto cstrGetStr = reinterpret_cast<CStringGetStrFn>(static_cast<uintptr_t>(mem_00924300));
+    auto cstrDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    auto updateWindow = reinterpret_cast<UpdateWindowFn>(static_cast<uintptr_t>(mem_0092568C));
+
+    void* obj0 = ext_00465B30();
+    void* sub0 = ext_00468660(obj0);
+    void** sub0Vtbl = lift_field<void**>(sub0, 0x0);
+    int32_t val0 = reinterpret_cast<Vfunc0x9CFn>(sub0Vtbl[0x9C / sizeof(void*)])(sub0);
+
+    alignas(4) uint8_t strBuf[4];
+    cstrCtor(strBuf);
+
+    cstrFormatInt(strBuf, lit_929f48, val0);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0xF0, cstrGetStr(strBuf));
+    updateWindow(lift_field<void*>(self, 0x110));
+
+    int32_t tmp = 0;
+    void* obj1 = ext_00465B40();
+    void** obj1Vtbl = lift_field<void**>(obj1, 0x0);
+    reinterpret_cast<VfuncOutIntFn>(obj1Vtbl[0x6C / sizeof(void*)])(obj1, &tmp);
+    cstrFormatInt(strBuf, lit_929f48, tmp);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x144, cstrGetStr(strBuf));
+    updateWindow(lift_field<void*>(self, 0x164));
+
+    void* obj2 = ext_00465B40();
+    void** obj2Vtbl = lift_field<void**>(obj2, 0x0);
+    reinterpret_cast<VfuncOutIntFn>(obj2Vtbl[0x74 / sizeof(void*)])(obj2, &tmp);
+    cstrFormatInt(strBuf, lit_929f48, tmp);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x198, cstrGetStr(strBuf));
+    updateWindow(lift_field<void*>(self, 0x1B8));
+
+    void* obj3 = ext_00465B30();
+    void* inner = lift_field<void*>(obj3, 0x14);
+    double invVal = 1.0 / static_cast<double>(lift_field<float>(inner, 0x28C));
+    cstrFormatDbl(strBuf, lit_92a268, invVal);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x1EC, cstrGetStr(strBuf));
+    updateWindow(lift_field<void*>(self, 0x20C));
+
+    cstrDtor(strBuf);
+}
+} // namespace lift_00407A20

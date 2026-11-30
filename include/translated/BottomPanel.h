@@ -11,10 +11,19 @@
 namespace lifted_layout {
 struct BottomPanel_Fields {
     // +0x0   void*                    vptr  (evidence: 0x004086A0)
+    // +0xC   uint8_t                  dirtyFlag  (evidence: 0x00407A20)
     // +0xD8  HWND                     field_0xd8  (evidence: 0x00407990)
+    // +0xF0  uint8_t                  ctrl0  (evidence: 0x00407A20)
+    // +0x110 void*                    hwnd0  (evidence: 0x00407A20)
+    // +0x144 uint8_t                  ctrl1  (evidence: 0x00407A20)
     // +0x148 HWND                     field_0x148  (evidence: 0x00407990)
-    // +0x198 uint8_t                  field_0x198  (evidence: 0x00407750)
-    // +0x1EC uint8_t                  field_0x1ec  (evidence: 0x00407750)
+    // +0x164 void*                    hwnd1  (evidence: 0x00407A20)
+    // +0x198 uint8_t                  ctrl2  (evidence: 0x00407A20) // CONFLICT: multiple definitions at +0x198
+    // +0x198 uint8_t                  field_0x198  (evidence: 0x00407750) // CONFLICT: multiple definitions at +0x198
+    // +0x1B8 void*                    hwnd2  (evidence: 0x00407A20)
+    // +0x1EC uint8_t                  ctrl3  (evidence: 0x00407A20) // CONFLICT: multiple definitions at +0x1EC
+    // +0x1EC uint8_t                  field_0x1ec  (evidence: 0x00407750) // CONFLICT: multiple definitions at +0x1EC
+    // +0x20C void*                    hwnd3  (evidence: 0x00407A20)
     // +0x240 uint8_t                  field_0x240  (evidence: 0x00407750)
 };
 } // namespace lifted_layout
