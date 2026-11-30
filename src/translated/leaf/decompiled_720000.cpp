@@ -2472,3 +2472,29 @@ bool fn_00725C90(void* self, uint8_t* buf1, uint8_t* buf2) {
     return equal;
 }
 } // namespace lift_00725C90
+
+// [0x007268D0] sub_007268D0 (48 bytes)
+namespace lift_007268D0 {
+// Known callee 0x006CD320: sub_006CD320 (Getter returning int32_t field at offset +0x40.)
+extern int32_t __fastcall ext_006CD320(void* self);
+// Known callee 0x0078ABA0: Unknown::releaseChildAndClear (Releases the child object at +0x3C (if non-null), passes it to the MFC80 free thunk, clears the slot, and returns this.)
+extern void* __fastcall ext_0078ABA0(void* self);
+
+// @name Unknown::replaceChildSlot_007268D0
+// @class Unknown
+// @summary If the +0x250 slot holds an object, query its replacement via ext_006CD320; if one is returned, store it in the slot and release the previous object via ext_0078ABA0.
+// @field Unknown +0x250 void* childSlot
+void fn_007268D0(void* self) {
+    void* current = lift_field<void*>(self, 0x250);
+    if (current == nullptr) {
+        return;
+    }
+    int32_t replacement = ext_006CD320(current);
+    if (replacement == 0) {
+        return;
+    }
+    void* replacementPtr = reinterpret_cast<void*>(static_cast<intptr_t>(replacement));
+    lift_field<void*>(self, 0x250) = replacementPtr;
+    ext_0078ABA0(replacementPtr);
+}
+} // namespace lift_007268D0

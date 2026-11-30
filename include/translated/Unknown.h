@@ -3015,6 +3015,7 @@ struct Unknown_Fields {
     // +0x24C uint32_t                 field_0x24C  (evidence: 0x0078D7A0) // CONFLICT: multiple definitions at +0x24C
     // +0x24C uint8_t                  field_0x24C  (evidence: 0x0045E8A0) // CONFLICT: multiple definitions at +0x24C
     // +0x24C uint32_t                 rangeEnd1  (evidence: 0x004A6C70) // CONFLICT: multiple definitions at +0x24C
+    // +0x250 void*                    childSlot  (evidence: 0x007268D0) // CONFLICT: multiple definitions at +0x250
     // +0x250 int32_t                  field_0x250  (evidence: 0x004407A0, 0x007266A0, 0x0072B180) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint32_t                 field_0x250  (evidence: 0x00792880) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint8_t                  field_0x250  (evidence: 0x0045E8A0) // CONFLICT: multiple definitions at +0x250
