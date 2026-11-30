@@ -3428,3 +3428,56 @@ void fn_006940C0(float* self, float* axis, float* angle) {
     }
 }
 } // namespace lift_006940C0
+
+// [0x0069A830] sub_0069A830 (212 bytes)
+namespace lift_0069A830 {
+// Known callee 0x0048B4C0: ContainerBase::releaseBuffers (Destructor body: notifies the owned object, frees three internal buffers, then destroys the base std::string.)
+extern void ext_0048B4C0(void* self);
+// Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries from begin up to (not including) end; for each entry whose +4 pointer is non-null, calls that object's virtual slot 0x78 (index 30) with the entry address as its single argument.)
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764 -- used here as a free of the buffer pointer.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00672C20: DestroyStringElementRange (Iterates [first, last) over 0x2C-byte elements; for each element with a non-null owner at +0x28, calls its vtable slot 0x78 with (owner, &element+0x24), then destroys the std::string at element+0x00.)
+extern void ext_00672C20(void* first, void* last);
+// Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
+extern void ext_0065C660(void* self);
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void ext_0065F440(void* self);
+
+// @name ReleaseOwnedBuffers
+// @summary Resets the owned ContainerBase, releases the entry and string-element buffers at +0x1C and +0x0C, then sets the final vtable pointers.
+// @field ReleaseOwnedBuffers +0x00 uint32_t field_0x00
+// @field ReleaseOwnedBuffers +0x04 uint32_t field_0x04
+// @field ReleaseOwnedBuffers +0x0C uint8_t* strElem_begin
+// @field ReleaseOwnedBuffers +0x10 uint8_t* strElem_end
+// @field ReleaseOwnedBuffers +0x14 uint8_t* strElem_cap
+// @field ReleaseOwnedBuffers +0x1C uint8_t* entry_begin
+// @field ReleaseOwnedBuffers +0x20 uint8_t* entry_end
+// @field ReleaseOwnedBuffers +0x24 uint8_t* entry_cap
+void fn_0069A830(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0098FB20u;
+    lift_field<uint32_t>(base, 0x04) = 0x0098FAF4u;
+    ext_0048B4C0(base + 0x28);
+
+    if (lift_field<uint8_t*>(base, 0x1C) != nullptr) {
+        ext_0048A120(lift_field<uint8_t*>(base, 0x1C), lift_field<uint8_t*>(base, 0x20));
+        ext_006A5C5C(lift_field<void*>(base, 0x1C));
+    }
+    lift_field<uint8_t*>(base, 0x1C) = nullptr;
+    lift_field<uint8_t*>(base, 0x20) = nullptr;
+    lift_field<uint8_t*>(base, 0x24) = nullptr;
+
+    if (lift_field<uint8_t*>(base, 0x0C) != nullptr) {
+        ext_00672C20(lift_field<void*>(base, 0x0C), lift_field<void*>(base, 0x10));
+        ext_006A5C5C(lift_field<void*>(base, 0x0C));
+    }
+    lift_field<uint8_t*>(base, 0x0C) = nullptr;
+    lift_field<uint8_t*>(base, 0x10) = nullptr;
+    lift_field<uint8_t*>(base, 0x14) = nullptr;
+
+    ext_0065C660(base + 0x04);
+    ext_0065F440(base);
+}
+} // namespace lift_0069A830
