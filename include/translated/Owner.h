@@ -38,6 +38,7 @@ struct Owner_Fields {
     // +0x158 int32_t                  field_0x158  (evidence: 0x007F0E30)
     // +0x15C float                    field_0x15c  (evidence: 0x007F0E30) // CONFLICT: multiple definitions at +0x15C
     // +0x15C TreeMap                  nameMap  (evidence: 0x005BF460, 0x005BF4A0, 0x005BF570, 0x005BF5B0) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C TreeMap                  objectsByName  (evidence: 0x005BF4E0) // CONFLICT: multiple definitions at +0x15C
     // +0x160 void*                    listHead  (evidence: 0x005BED50)
     // +0x164 uint32_t                 subobject  (evidence: 0x005C39F0)
     // +0x43C int32_t                  index  (evidence: 0x004D4060)

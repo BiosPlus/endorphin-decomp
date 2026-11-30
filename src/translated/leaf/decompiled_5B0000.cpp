@@ -2889,3 +2889,26 @@ extern void* __thiscall fn_005B0CA0(void* self) {
     return self;
 }
 } // namespace lift_005B0CA0
+
+// [0x005BF4E0]
+namespace lift_005BF4E0 {
+// @name Owner::removeObjectByNameStr
+// @class Owner
+// @summary Look up an object by name in the map at +0x15C and remove it.
+// @field Owner +0x15C TreeMap objectsByName
+
+struct MsvcStringParam {
+    uint8_t data[0x1C];
+};
+
+extern uint32_t mem_00924FE0;
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+extern void __thiscall ext_005BF460(void* self, void* obj);
+
+void __thiscall fn_005BF4E0(void* self, const MsvcStringParam* key) {
+    (void)mem_00924FE0;
+    void* map = static_cast<uint8_t*>(self) + 0x15C;
+    void* obj = ext_005DF5C0(map, *key);
+    ext_005BF460(self, obj);
+}
+} // namespace lift_005BF4E0
