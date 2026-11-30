@@ -6689,3 +6689,50 @@ void __thiscall fn_007039C0(void* self) {
     ext_006D80A0(buf1);
 }
 } // namespace lift_007039C0
+
+// [0x0070A100] sub_0070A100 (208 bytes)
+namespace lift_0070A100 {
+extern void __thiscall ext_007111D0(void* self);
+// Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
+extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+extern void __thiscall ext_00711F00(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006F9B20: sub_006F9B20 (Returns constant 0x9.)
+extern int32_t __cdecl ext_006F9B20(uint32_t unused);
+// Known callee 0x00711DA0: SetSubobjectField28 (Calls ext_0071E680(self) to get a subobject pointer, then stores the stack argument into that subobject's dword at +0x28 (thiscall, ret 4).)
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
+extern void* __thiscall ext_0071E680(void* self);
+// Known callee 0x00710F80: UnknownBitfield::setOrClearBits (Sets (flag != 0) or clears (flag == 0) the bits in mask within the DWORD pointed to by target.)
+extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint32_t flag);
+// Known callee 0x00711DC0: Unknown::SetSubObjectAt0x0C (Fetches the subobject via ext_0071E680(self) and stores the stack argument at its +0x0C.)
+extern void __thiscall ext_00711DC0(void* self, uint32_t value);
+extern void __thiscall ext_006FB650(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::initAndNotify_0070A100
+// @class Unknown
+// @summary Constructor-style init: sets vtable 0x994D90, stores arg6 at +0x78, configures subobjects via ext_ calls, optionally calls ext_006FB650, dispatches vtable slot 0xE0 on arg1 with self, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x78 uint32_t field_0x78
+void* __thiscall fn_0070A100(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6) {
+    ext_007111D0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x994D90;
+    lift_field<uint32_t>(self, 0x78) = arg6;
+    ext_00711D40(self, arg2, arg1, 0, 0);
+    ext_00711F00(self, arg2, 0);
+    uint32_t r = static_cast<uint32_t>(ext_006F9B20(0));
+    ext_00711DA0(self, r);
+    void* target = ext_0071E680(self);
+    ext_00710F80(target, 0x40, arg4);
+    target = ext_0071E680(self);
+    ext_00710F80(target, 1, 1);
+    ext_00711DC0(self, arg3);
+    if (arg5 != 0) {
+        ext_006FB650(self, arg5, 0);
+    }
+    // Virtual call: arg1->vtable[0xE0] (thiscall: ecx = arg1, stack = self).
+    void* vtbl = lift_field<void*>(arg1, 0x00);
+    auto slot = reinterpret_cast<void(__thiscall*)(void*, void*)>(lift_field<void*>(vtbl, 0xE0));
+    slot(arg1, self);
+    return self;
+}
+} // namespace lift_0070A100
