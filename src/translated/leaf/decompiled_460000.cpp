@@ -6230,3 +6230,34 @@ void fn_00464210(void* self, void* out) {
     } while (i < count);
 }
 } // namespace lift_00464210
+
+// [0x0046FD40] sub_0046FD40 (46 bytes)
+namespace lift_0046FD40 {
+// Known callee 0x005973F0: Unknown::forwardVectorElementsIfReady_005973F0 (When field +0xF4 >= 6 and ext_00661B10 on +0x1C8 reports false, forwards a derived argument to each element of the vector at +0x298 via ext_0049E700.)
+extern void ext_005973F0(void* self);
+// Known callee 0x00662140: Unknown::advanceCursorWithinBoundsOrWrap (Advances the checked list cursor and dispatches if within the upper bound; otherwise seeks to the wrap target when looping is enabled.)
+extern bool ext_00662140(void* self);
+// Known callee 0x00662210: StepBackListIteratorOrWrap (Rewinds a checked list iterator if not at begin and key exceeds threshold, or seeks to wrap target if looping is enabled)
+extern bool ext_00662210(void* self);
+
+// @name Unknown::forwardChildAndStepCursor_0046FD40
+// @class Unknown
+// @summary Forwards the child at +0xCC, then tail-dispatches a cursor step (advance if byte +0x295 != 0, else step back) on the cursor object at *(+0xF8)+0xCC.
+// @field Unknown +0xCC DWORD field_0xCC
+// @field Unknown +0xF8 DWORD field_0xF8
+// @field Unknown +0x295 BYTE field_0x295
+bool fn_0046FD40(void* self) {
+    // ecx = [self+0xCC]; call ext_005973F0 (thiscall, this = ecx)
+    ext_005973F0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(self, 0xCC))));
+
+    // ecx = [self+0xF8] + 0xCC  (cursor this-pointer for the tail call)
+    void* cursor = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<DWORD>(self, 0xF8) + 0xCC));
+
+    // cmp byte [self+0x295], 0 ; je -> step back, else -> advance
+    if (lift_field<BYTE>(self, 0x295) == 0) {
+        return ext_00662210(cursor);
+    }
+    return ext_00662140(cursor);
+}
+} // namespace lift_0046FD40
