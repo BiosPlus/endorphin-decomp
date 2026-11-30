@@ -6507,3 +6507,69 @@ extern uint32_t __thiscall fn_0055C9B0(void* self, KeyArg arg) {
     return arg.tag;
 }
 } // namespace lift_0055C9B0
+
+// [0x00557820]
+namespace lift_00557820 {
+// @name copyRecordVector_00557820
+// @class Unknown
+// @summary Copy-constructs a std::vector of 0xA0-byte (160-byte) records from another vector, destroying and rethrowing on exception.
+// @field Unknown +0x04 void* first
+// @field Unknown +0x08 void* last
+// @field Unknown +0x0C void* end
+
+extern void ext_00405FB0(void* self);
+extern void* ext_00553F90(uint32_t count);
+extern void* ext_00555A10(void* srcBegin, void* srcEnd, void* dstBegin);
+extern void ext_005577E0(void* self, uint32_t flag);
+extern void ext_006A6DD2(void);
+extern void (*mem_00925134)(void);
+
+void* fn_00557820(void* self, const void* other) {
+    auto* dst_first = &lift_field<uint8_t*>(self, 0x04);
+    auto* dst_last = &lift_field<uint8_t*>(self, 0x08);
+    auto* dst_end = &lift_field<uint8_t*>(self, 0x0C);
+
+    const uint8_t* src_first = lift_field<const uint8_t*>(other, 0x04);
+    const uint8_t* src_last = lift_field<const uint8_t*>(other, 0x08);
+
+    uint32_t count = 0;
+    if (src_first != nullptr) {
+        ptrdiff_t diff = src_last - src_first;
+        count = static_cast<uint32_t>(diff / 0xA0);
+    }
+
+    *dst_first = nullptr;
+    *dst_last = nullptr;
+    *dst_end = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x1999999u) {
+        ext_00405FB0(self);
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(ext_00553F90(count));
+    *dst_first = buf;
+    *dst_last = buf;
+    *dst_end = buf + static_cast<size_t>(count) * 0xA0u;
+
+    if (src_first > src_last) {
+        mem_00925134();
+    }
+    if (src_first > src_last) {
+        mem_00925134();
+    }
+
+    try {
+        void* new_last = ext_00555A10(const_cast<uint8_t*>(src_first), const_cast<uint8_t*>(src_last), buf);
+        *dst_last = static_cast<uint8_t*>(new_last);
+    } catch (...) {
+        ext_005577E0(self, 0);
+        ext_006A6DD2();
+    }
+
+    return self;
+}
+} // namespace lift_00557820
