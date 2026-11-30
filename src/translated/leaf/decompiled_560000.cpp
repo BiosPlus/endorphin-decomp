@@ -4600,3 +4600,32 @@ void __thiscall fn_0056DCA0(void* this_ptr, void* node, void* stream) {
     reinterpret_cast<str_dtor_fn>(mem_00924FF4)(str_buf);
 }
 } // namespace lift_0056DCA0
+
+// [0x005636D0] sub_005636D0 (97 bytes)
+namespace lift_005636D0 {
+extern void* ext_00558C10(void* self);
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::ctor_005636D0
+// @class Unknown
+// @summary Base-initializes self via ext_00558C10, installs two 32-bit vtable pointers (+0x00, +0x04), constructs a std::string at +0x478, zeroes +0x494, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_secondary
+// @field Unknown +0x478 uint8_t field_0x478
+// @field Unknown +0x494 uint32_t field_0x494
+void* fn_005636D0(void* self) {
+    ext_00558C10(self);
+
+    auto* base = static_cast<char*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00958A5Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00958A54u;
+
+    using StringCtor = void(*)(void*);
+    auto string_ctor = reinterpret_cast<StringCtor>(static_cast<uintptr_t>(mem_00924FE8));
+    string_ctor(base + 0x478);
+
+    *reinterpret_cast<uint32_t*>(base + 0x494) = 0u;
+
+    return self;
+}
+} // namespace lift_005636D0
