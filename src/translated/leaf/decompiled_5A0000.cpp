@@ -5432,3 +5432,71 @@ void fn_005AF940(void* self, void* vec, void* srcObj) {
     strDtor(srcStr);
 }
 } // namespace lift_005AF940
+
+// [0x005AC9C0] sub_005AC9C0 (286 bytes)
+namespace lift_005AC9C0 {
+// Known callee 0x006657F0: Unknown::InitVtblAndArg (stores vtable, arg at +0x04, zeroes +0x08/+0x0C; returns self)
+extern void* ext_006657F0(void* self, uint32_t arg);
+extern int mem_0095F564;
+extern int mem_00B40640;
+
+namespace {
+
+// Virtual getters on the embedded sub-object at (self+0x14)+4.
+using MatrixGetter2 = void* (*)(void* self, void* out, uint32_t two, uint32_t global);
+using MatrixGetter0 = void* (*)(void* self);
+
+// Writes the 0/1 pattern used for each 16-float block (row stride 0x14).
+void storeIdentityPattern(void* self, ptrdiff_t base) {
+    static constexpr ptrdiff_t ones[] = {0x00, 0x14, 0x28, 0x3C};
+    static constexpr ptrdiff_t zeros[] = {0x04, 0x08, 0x0C, 0x10, 0x18, 0x1C,
+                                          0x20, 0x24, 0x2C, 0x30, 0x34, 0x38};
+    for (ptrdiff_t off : zeros) lift_field<float>(self, base + off) = 0.0f;
+    for (ptrdiff_t off : ones) lift_field<float>(self, base + off) = 1.0f;
+}
+
+}  // namespace
+
+// @name Unknown::initFromPeerAndMatrices
+// @class Unknown
+// @summary Initializes vtable, peer link, and 4 floats; loads two 16-float matrices via peer virtual getters.
+// @field Unknown +0x00 void* vtbl
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28[16]
+// @field Unknown +0x68 float field_0x68[16]
+void* fn_005AC9C0(void* self, void* peer, uint32_t mode, const float* vals) {
+    ext_006657F0(self, 0);
+
+    lift_field<void*>(self, 0x00) = &mem_0095F564;
+    lift_field<uint32_t>(self, 0x10) = mode;
+    lift_field<void*>(self, 0x14) = peer;
+    lift_field<float>(self, 0x18) = vals[0];
+    lift_field<float>(self, 0x1C) = vals[1];
+    lift_field<float>(self, 0x20) = vals[2];
+    lift_field<float>(self, 0x24) = vals[3];
+    storeIdentityPattern(self, 0x28);
+    storeIdentityPattern(self, 0x68);
+
+    // First matrix: virtual slot 0x10 on embedded object (self->+0x14)+4.
+    alignas(8) uint8_t scratch[0x40] = {};
+    void* emb1 = static_cast<uint8_t*>(lift_field<void*>(self, 0x14)) + 4;
+    void* vt1 = lift_field<void*>(emb1, 0);
+    auto getter1 = lift_field<MatrixGetter2>(vt1, 0x10);
+    void* m1 = getter1(emb1, scratch, 2, static_cast<uint32_t>(mem_00B40640));
+    std::memcpy(&lift_field<float>(self, 0x28), m1, 0x40);
+
+    // Second matrix: virtual slot 0x2C on embedded object (self->+0x14)+4.
+    void* emb2 = static_cast<uint8_t*>(lift_field<void*>(self, 0x14)) + 4;
+    void* vt2 = lift_field<void*>(emb2, 0);
+    auto getter2 = lift_field<MatrixGetter0>(vt2, 0x2C);
+    void* m2 = getter2(emb2);
+    std::memcpy(&lift_field<float>(self, 0x68), m2, 0x40);
+
+    return self;
+}
+} // namespace lift_005AC9C0
