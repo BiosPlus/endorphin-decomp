@@ -5117,3 +5117,57 @@ void __thiscall fn_005491F0(void* self, float* vec) {
     vec[3] = result[3];
 }
 } // namespace lift_005491F0
+
+// [0x00540E40]
+namespace lift_00540E40 {
+// @name renderViewportGizmo
+// @summary Pushes OpenGL matrix and attribute state, applies camera view matrix with offset, sets line width to 2.0, invokes subobject vtable+0x58(1), and restores state.
+// @field Self +0x00 void* camera
+// @field Self +0x18 void* field_0x18
+
+
+extern void __thiscall ext_00548150(void* self, void* outMatrix);
+
+extern void (__stdcall* const mem_00925414)(); // glPushMatrix
+extern void (__stdcall* const mem_009253D4)(); // glLoadIdentity
+extern void (__stdcall* const mem_009253C8)(const float* m); // glMultMatrixf
+extern void (__stdcall* const mem_0092546C)(uint32_t mask); // glPushAttrib
+extern void (__stdcall* const mem_00925520)(float width); // glLineWidth
+extern void (__stdcall* const mem_0092552C)(); // glPopAttrib
+extern void (__stdcall* const mem_00925404)(); // glPopMatrix
+
+extern const float mem_00956054; // 0.07f
+extern const float mem_00955998; // 2.0f
+
+void __thiscall fn_00540E40(void* self) {
+    mem_00925414();
+    mem_009253D4();
+
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    void* camera = lift_field<void*>(self, 0x00);
+    ext_00548150(camera, mat);
+
+    float offset = mem_00956054;
+    mat[12] = offset;
+    mat[13] = offset;
+    mat[14] = offset;
+    mem_009253C8(mat);
+
+    mem_0092546C(0x4);
+    mem_00925520(mem_00955998);
+
+    void* subobj = static_cast<uint8_t*>(self) + 0x18;
+    void** vtable = lift_field<void**>(subobj, 0x00);
+    using Vfn = void(__thiscall*)(void*, int32_t);
+    reinterpret_cast<Vfn>(vtable[0x58 / sizeof(void*)])(subobj, 1);
+
+    mem_0092552C();
+    mem_00925404();
+}
+} // namespace lift_00540E40

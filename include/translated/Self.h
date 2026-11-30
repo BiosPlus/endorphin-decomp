@@ -8,6 +8,7 @@
 // Recovered field layout for Self:
 namespace lifted_layout {
 struct Self_Fields {
+    // +0x0   void*                    camera  (evidence: 0x00540E40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    child_a  (evidence: 0x0058AFF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    container  (evidence: 0x00568EA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  count  (evidence: 0x007C8820) // CONFLICT: multiple definitions at +0x0
@@ -166,7 +167,7 @@ struct Self_Fields {
     // +0x18  uint32_t                 field_0x18  (evidence: 0x004CDE30, 0x004E3AB0, 0x00681820) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  field_0x18  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t*                 field_0x18  (evidence: 0x00525C40) // CONFLICT: multiple definitions at +0x18
-    // +0x18  void*                    field_0x18  (evidence: 0x004AFE50, 0x004B5030, 0x004FDE90, 0x006ADD30) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void*                    field_0x18  (evidence: 0x004AFE50, 0x004B5030, 0x004FDE90, 0x00540E40, 0x006ADD30) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    sweep_struct  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 tree1_size  (evidence: 0x004AEB60) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  vecHeader  (evidence: 0x0065B3C0) // CONFLICT: multiple definitions at +0x18
