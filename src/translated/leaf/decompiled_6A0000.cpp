@@ -2665,3 +2665,79 @@ void __thiscall sub_006A4EC0(void* self) {
     }
 }
 } // namespace lift_006A4EC0
+
+// [0x006A8660]
+namespace lift_006A8660 {
+// @name GWCTreeCtrl::insertItemAndLink
+// @class GWCTreeCtrl
+// @summary Inserts a tree item under a parent, links it into the sibling/next-prev chain, and invalidates the window.
+// @field GWCTreeCtrl +0x20 uint32_t m_hWnd
+// @field GWCTreeCtrl +0x64 void* m_lastItem
+// @field GWCTreeCtrl +0x104 uint32_t field_0x104
+// @field GWCTreeItem +0x1c void* m_parent
+
+
+extern void* __cdecl ext_006AEC60(void);
+extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass);
+extern void __thiscall ext_006AD060(void* self, uint32_t val);
+extern int32_t __thiscall ext_006A7C10(void* self);
+extern void* __thiscall ext_006AF8E0(void* self, int32_t index);
+extern void* __thiscall ext_006AD100(void* self);
+extern void __thiscall ext_006AD0E0(void* self, void* val);
+extern void __thiscall ext_006AD0F0(void* self, void* val);
+
+extern uint32_t mem_00925688;
+
+void __thiscall fn_006A8660(uint8_t* self, uint8_t* parent, uint8_t* item) {
+    lift_field<uint8_t*>(item, 0x1c) = parent;
+
+    void* catClass = ext_006AEC60();
+    if (ext_006A63BE(item, catClass) == 0) {
+        ext_006AD060(item, lift_field<uint32_t>(self, 0x104));
+    }
+
+    uint8_t* lastChild = nullptr;
+    uint8_t* cur = parent;
+    while (true) {
+        int32_t count = ext_006A7C10(cur);
+        if (count <= 0) {
+            break;
+        }
+        int32_t lastIdx = ext_006A7C10(cur) - 1;
+        lastChild = static_cast<uint8_t*>(ext_006AF8E0(cur, lastIdx));
+        cur = lastChild;
+        if (lastChild == nullptr) {
+            break;
+        }
+        void* cls = ext_006AEC60();
+        if (ext_006A63BE(lastChild, cls) == 0) {
+            break;
+        }
+    }
+
+    void* nextItem = nullptr;
+    if (lastChild != nullptr) {
+        nextItem = ext_006AD100(lastChild);
+        ext_006AD0E0(lastChild, item);
+        ext_006AD0F0(nextItem, item);
+        ext_006AD0F0(item, lastChild);
+        ext_006AD0E0(item, nextItem);
+    } else {
+        nextItem = ext_006AD100(parent);
+        ext_006AD0E0(parent, item);
+        ext_006AD0F0(nextItem, item);
+        ext_006AD0E0(item, nextItem);
+        ext_006AD0F0(item, parent);
+    }
+
+    if (nextItem == nullptr) {
+        lift_field<uint8_t*>(self, 0x64) = item;
+    }
+
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    if (hwnd != 0) {
+        using InvalidateRectFn = int32_t (__stdcall*)(uint32_t, uint32_t, int32_t);
+        reinterpret_cast<InvalidateRectFn>(mem_00925688)(hwnd, 0, 1);
+    }
+}
+} // namespace lift_006A8660
