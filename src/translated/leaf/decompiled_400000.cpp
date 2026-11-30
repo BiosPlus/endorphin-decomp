@@ -6882,3 +6882,83 @@ extern void __thiscall fn_0040CAF0(void* self) {
     ext_00419E30(folderDlg);
 }
 } // namespace lift_0040CAF0
+
+// [0x00402E50]
+namespace lift_00402E50 {
+// @name sub_00402E50
+// @summary Copy-constructs a composite object with vtables, std::string members, AnimatableTransform, and sub-objects/containers.
+// @field sub_00402E50 +0x00 uint32_t vtable_00
+// @field sub_00402E50 +0x04 uint32_t vtable_04
+// @field sub_00402E50 +0x08 uint8_t field_0x08
+// @field sub_00402E50 +0x24 uint8_t field_0x24
+// @field sub_00402E50 +0x40 uint8_t field_0x40
+// @field sub_00402E50 +0x5c uint8_t field_0x5c
+// @field sub_00402E50 +0x16c uint8_t field_0x16c
+// @field sub_00402E50 +0x27c uint8_t animatable_transform
+// @field sub_00402E50 +0x3d0 uint32_t field_0x3d0
+// @field sub_00402E50 +0x3d4 uint8_t field_0x3d4
+// @field sub_00402E50 +0x414 uint32_t field_0x414
+// @field sub_00402E50 +0x418 uint32_t field_0x418
+// @field sub_00402E50 +0x41c uint32_t field_0x41c
+// @field sub_00402E50 +0x420 uint32_t field_0x420
+// @field sub_00402E50 +0x424 uint32_t field_0x424
+// @field sub_00402E50 +0x428 uint8_t field_0x428
+// @field sub_00402E50 +0x42c uint8_t field_0x42c
+// @field sub_00402E50 +0x438 uint32_t field_0x438
+// @field sub_00402E50 +0x43c uint8_t field_0x43c
+// @field sub_00402E50 +0x44c uint8_t field_0x44c
+// @field sub_00402E50 +0x45c uint8_t field_0x45c
+
+extern uint32_t mem_00924FE0;
+
+uint8_t* __thiscall ext_00402970(uint8_t* self, const uint8_t* other);
+void* __thiscall ext_0058F2F0(void* self, const void* other);
+void* __thiscall ext_004019B0(void* self, const void* other);
+void* __thiscall ext_004028E0(void* self, const void* src);
+void __thiscall ext_00402C00(void* self, const void* src);
+void* __thiscall ext_00402800(void* self, const void* src);
+
+void* __thiscall sub_00402E50(void* self, const void* other) {
+    auto* base = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00929244u;
+    lift_field<uint32_t>(base, 0x04) = 0x00929238u;
+
+    using StringCopyCtor = void* (__thiscall*)(void*, const void*);
+    auto string_copy_ctor = reinterpret_cast<StringCopyCtor>(static_cast<uintptr_t>(mem_00924FE0));
+
+    string_copy_ctor(base + 0x08, src + 0x08);
+    string_copy_ctor(base + 0x24, src + 0x24);
+    string_copy_ctor(base + 0x40, src + 0x40);
+
+    ext_00402970(base + 0x5c, src + 0x5c);
+    ext_00402970(base + 0x16c, src + 0x16c);
+
+    uint8_t* transform = base + 0x27c;
+    ext_0058F2F0(transform, src + 0x27c);
+    lift_field<uint32_t>(transform, 0x00) = 0x0092912Cu;
+    lift_field<uint32_t>(transform, 0x04) = 0x009290E4u;
+    lift_field<uint32_t>(transform, 0x08) = 0x009290A4u;
+    lift_field<uint32_t>(transform, 0x0c) = 0x00929054u;
+    lift_field<uint32_t>(transform, 0x150) = 0x00929040u;
+
+    lift_field<uint32_t>(base, 0x3d0) = lift_field<uint32_t>(src, 0x3d0);
+    ext_004019B0(base + 0x3d4, src + 0x3d4);
+
+    lift_field<uint32_t>(base, 0x414) = lift_field<uint32_t>(src, 0x414);
+    lift_field<uint32_t>(base, 0x418) = lift_field<uint32_t>(src, 0x418);
+    lift_field<uint32_t>(base, 0x41c) = lift_field<uint32_t>(src, 0x41c);
+    lift_field<uint32_t>(base, 0x420) = lift_field<uint32_t>(src, 0x420);
+    lift_field<uint32_t>(base, 0x424) = lift_field<uint32_t>(src, 0x424);
+    lift_field<uint8_t>(base, 0x428) = lift_field<uint8_t>(src, 0x428);
+
+    ext_004028E0(base + 0x42c, src + 0x42c);
+    lift_field<uint32_t>(base, 0x438) = lift_field<uint32_t>(src, 0x438);
+    ext_00402C00(base + 0x43c, src + 0x43c);
+    ext_00402800(base + 0x44c, src + 0x44c);
+    ext_00402800(base + 0x45c, src + 0x45c);
+
+    return self;
+}
+} // namespace lift_00402E50
