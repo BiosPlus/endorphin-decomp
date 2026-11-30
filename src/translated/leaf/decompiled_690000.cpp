@@ -4866,3 +4866,42 @@ void __thiscall fn_00694C10(void* self, const float* angles) {
     }
 }
 } // namespace lift_00694C10
+
+// [0x0069D4E0] sub_0069D4E0 (88 bytes)
+namespace lift_0069D4E0 {
+extern int mem_00924FDC;
+
+// std::string::operator=(const std::string&) via IAT slot mem_00924FDC (MSVCP80, thiscall)
+extern void __thiscall ext_std_string_assign_str(void* self, const void* rhs);
+extern void* __thiscall ext_0069A590(void* self, const void* src);
+
+// @name CopyBackwardRecord80
+// @summary Copy-assigns 0x50-byte records backward from [first, last) into the range ending at dst_last; returns the new dst position.
+// @field Record80 +0x00 std::string field_0x00
+// @field Record80 +0x1C RecordVector44 field_0x1C
+// @field Record80 +0x2C std::string field_0x2C
+// @field Record80 +0x48 uint32_t field_0x48
+// @field Record80 +0x4C uint32_t field_0x4C
+void* fn_0069D4E0(void* first, void* last, void* dst_last) {
+    (void)&mem_00924FDC;
+
+    if (first == last) {
+        return dst_last;
+    }
+
+    auto* begin = static_cast<uint8_t*>(first);
+    auto* src = static_cast<uint8_t*>(last);
+    auto* dst = static_cast<uint8_t*>(dst_last);
+    do {
+        src -= 0x50;
+        dst -= 0x50;
+        ext_std_string_assign_str(dst + 0x00, src + 0x00);
+        ext_0069A590(dst + 0x1C, src + 0x1C);
+        ext_std_string_assign_str(dst + 0x2C, src + 0x2C);
+        lift_field<uint32_t>(dst, 0x48) = lift_field<uint32_t>(src, 0x48);
+        lift_field<uint32_t>(dst, 0x4C) = lift_field<uint32_t>(src, 0x4C);
+    } while (src != begin);
+
+    return dst;
+}
+} // namespace lift_0069D4E0
