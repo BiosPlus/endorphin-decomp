@@ -34,6 +34,7 @@ void fn_007F0B60(void* self) {
     hdr[1] = count + 1u;
 }
 } // namespace lift_007F0B60
+#include <xmmintrin.h>
 
 // [0x007F1480] sub_007F1480 (36 bytes)
 namespace lift_007F1480 {
@@ -2230,3 +2231,95 @@ extern int __cdecl fn_007FADC0(uint32_t arg0, float arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_007FADC0
+
+// [0x007F4160]
+namespace lift_007F4160 {
+extern int32_t ext_006A6DE0(float val);
+extern const __m128 mem_0099EDA0;
+extern const __m128 mem_0099ED90;
+
+// @name findMaxAbsMaskedSimd
+// @summary Finds the maximum absolute value across 4-float SIMD lanes masked by two sign-selected arrays and returns its index and lane.
+void sub_007F4160(
+    int32_t* out_index,
+    int32_t* out_lane,
+    const float* arr_a,
+    int32_t count,
+    uint32_t /*unused_18*/,
+    uint32_t /*unused_1c*/,
+    uint32_t /*unused_20*/,
+    uint32_t /*unused_24*/,
+    uint32_t /*unused_28*/,
+    uint32_t /*unused_2c*/,
+    uint32_t /*unused_30*/,
+    uint32_t /*unused_34*/,
+    uint32_t /*unused_38*/,
+    uint32_t /*unused_3c*/,
+    const float* arr_b,
+    uint32_t /*unused_44*/,
+    uint32_t /*unused_48*/,
+    const float* arr_c,
+    uint32_t /*unused_50*/,
+    uint32_t /*unused_54*/,
+    float init_val)
+{
+    float best_val = init_val;
+    int32_t n = count / 4;
+    int32_t best_lane = -1;
+
+    __m128 xmm4 = _mm_set1_ps(init_val);
+    __m128 xmm6 = _mm_setzero_ps();
+    __m128 xmm5 = xmm6;
+    __m128 xmm7 = xmm6;
+
+    if (n > 0) {
+        const char* p_a = reinterpret_cast<const char*>(arr_a);
+        const char* p_b = reinterpret_cast<const char*>(arr_b);
+        const char* p_c = reinterpret_cast<const char*>(arr_c);
+        std::ptrdiff_t off_a = p_a - p_b;
+        std::ptrdiff_t off_c = p_c - p_b;
+
+        for (int32_t i = 0; i < n; ++i) {
+            __m128 xmm3 = _mm_load_ps(reinterpret_cast<const float*>(p_b + off_a));
+            __m128 xmm1 = _mm_andnot_ps(mem_0099EDA0, xmm3);
+            __m128 xmm2 = _mm_cmplt_ps(xmm4, xmm1);
+            if (_mm_movemask_ps(xmm2) != 0) {
+                __m128 xmm0 = _mm_load_ps(reinterpret_cast<const float*>(p_b + off_c));
+                __m128 mask_neg = _mm_cmplt_ps(xmm3, xmm6);
+                xmm0 = _mm_and_ps(xmm0, mask_neg);
+
+                __m128 mask_pos = _mm_cmplt_ps(xmm6, xmm3);
+                __m128 b_val = _mm_load_ps(reinterpret_cast<const float*>(p_b));
+                mask_pos = _mm_and_ps(mask_pos, b_val);
+                xmm0 = _mm_or_ps(xmm0, mask_pos);
+
+                xmm0 = _mm_and_ps(xmm0, xmm2);
+                xmm4 = _mm_or_ps(_mm_and_ps(xmm0, xmm1), _mm_andnot_ps(xmm0, xmm4));
+                xmm5 = _mm_or_ps(_mm_and_ps(xmm0, xmm7), _mm_andnot_ps(xmm0, xmm5));
+            }
+            xmm7 = _mm_add_ps(mem_0099ED90, xmm7);
+            p_b += 0x10;
+        }
+    }
+
+    alignas(16) float vals[4];
+    alignas(16) float idxs[4];
+    _mm_store_ps(vals, xmm4);
+    _mm_store_ps(idxs, xmm5);
+
+    for (int32_t lane = 0; lane < 4; ++lane) {
+        if (vals[lane] > best_val) {
+            best_val = vals[lane];
+            best_lane = lane;
+        }
+    }
+
+    if (best_lane == -1) {
+        *out_index = -1;
+        *out_lane = -1;
+    } else {
+        *out_index = ext_006A6DE0(idxs[best_lane]);
+        *out_lane = best_lane;
+    }
+}
+} // namespace lift_007F4160
