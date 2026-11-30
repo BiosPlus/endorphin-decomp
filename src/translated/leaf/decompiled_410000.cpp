@@ -5490,3 +5490,17 @@ void __thiscall sub_0041A430(void* self)
     }
 }
 } // namespace lift_0041A430
+
+// [0x00419F20] sub_00419F20 (41 bytes)
+namespace lift_00419F20 {
+// Known callee 0x004147C0: drawStyledLine (cdecl; caller cleans six dword args)
+extern void ext_004147C0(uint32_t a1, uint32_t a2, uint32_t a3,
+                             uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name drawStyledLine_forward
+// @summary Forwards six stack arguments unchanged to drawStyledLine (0x004147C0) and returns, cleaning its own 0x18 bytes of arguments.
+void fn_00419F20(uint32_t a1, uint32_t a2, uint32_t a3,
+                 uint32_t a4, uint32_t a5, uint32_t a6) {
+    ext_004147C0(a1, a2, a3, a4, a5, a6);
+}
+} // namespace lift_00419F20
