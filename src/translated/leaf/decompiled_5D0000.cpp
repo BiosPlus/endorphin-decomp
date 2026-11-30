@@ -21,6 +21,7 @@ float fn_005D06D0(uint32_t ecx) {
 } // namespace lift_00611160
 } // namespace lift_005D06D0
 #include <cstring>
+#include <cmath>
 
 // [0x005D07E0] sub_005D07E0 (12 bytes)
 namespace lift_005D07E0 {
@@ -3529,3 +3530,37 @@ void fn_005DF0E0(void* a1) {
     ext_005DF030(a1);
 }
 } // namespace lift_005DF0E0
+
+// [0x005D12A0]
+namespace lift_005D12A0 {
+float __fastcall ext_005D0710(void* self);
+    float __fastcall ext_005B11E0(void* self, uint32_t edx, int32_t index);
+    float __fastcall ext_005D0670(void* self);
+    void ext_006A73C0(void);
+
+// @name computeFovDegrees
+// @summary Computes a field-of-view angle in degrees from camera/sensor parameters, clamping or scaling by a threshold.
+// @field Camera +0x154 void* field_0x154
+// @field Camera +0x204 float field_0x204
+// @field Camera +0x210 void* field_0x210
+// @field Camera +0x260 uint32_t field_0x260
+float __fastcall fn_005D12A0(void* self) {
+    float scale = 1.0f;
+    void* obj = lift_field<void*>(self, 0x154);
+    if (obj != nullptr && lift_field<uint32_t>(self, 0x260) == 0) {
+        float v = ext_005D0710(self) * lift_field<float>(self, 0x204);
+        double limit = lift_field<double>(obj, 0xC0);
+        if ((double)v > limit) {
+            scale = v / (float)limit;
+        }
+    }
+
+    float elem2 = ext_005B11E0((char*)self + 0x210, 0, 2);
+    float scaled = elem2 * lift_field<float>(self, 0x204) * scale;
+    double num = (double)scaled * 12.699999809265137;
+    float denom = ext_005D0670(self);
+    float arg = (float)(num / (double)denom);
+    float atan_val = (float)std::atan((double)arg);
+    return (float)((atan_val + atan_val) * 57.29577951308232);
+}
+} // namespace lift_005D12A0

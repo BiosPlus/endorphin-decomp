@@ -10,5 +10,9 @@
 namespace lifted_layout {
 struct Camera_Fields {
     // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0)
+    // +0x154 void*                    field_0x154  (evidence: 0x005D12A0)
+    // +0x204 float                    field_0x204  (evidence: 0x005D12A0)
+    // +0x210 void*                    field_0x210  (evidence: 0x005D12A0)
+    // +0x260 uint32_t                 field_0x260  (evidence: 0x005D12A0)
 };
 } // namespace lifted_layout
