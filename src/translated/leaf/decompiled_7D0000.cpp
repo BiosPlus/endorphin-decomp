@@ -3321,3 +3321,73 @@ uint32_t fn_007DCC90(void* arg0, void* arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_007DCC90
+
+// [0x007DD1D0] sub_007DD1D0 (303 bytes)
+namespace lift_007DD1D0 {
+// Known callee 0x007DCC90: PairTable_InsertPair (Builds an ordered pair key from two items' ids; if the key exists in state 3 it is reset to 2 and unlinked, otherwise a new node+entry is allocated, initialized via ext_007DFCE0, hashed into the bucket table and pushed on the active list (or the fail callback runs if allocation fails).)
+extern uint32_t ext_007DCC90(void* arg0, void* arg1, void* arg2);
+// Known callee 0x007DCDD0: PairTable_RemoveOrMarkEntry (Looks up a pair key in arg0's hash table; if state==1 unlinks and frees it, if state==2 moves it to the pending list and sets state=3.)
+extern uint32_t ext_007DCDD0(void* arg0, void* arg1, void* arg2);
+
+// @name PairTable::updatePairState
+// @class PairTable
+// @summary Given two item slots (a, b), computes the triangular pair index of the unordered pair, updates its packed 4-bit state nibble, and calls InsertPair (flag != 0) or RemoveOrMarkEntry (flag == 0) when the old nibble matches the target state. Returns 0 only when a == b.
+// @field PairTable +0x04 uint8_t targetState
+// @field PairTable +0x0C int32_t itemCount
+// @field PairTable +0x10 uint8_t* nodes
+// @field PairTable +0x20 uint8_t* stateNibbles
+// @field PairTable +0x2C void* ctx
+uint8_t fn_007DD1D0(void* self, uint32_t a, uint32_t b, uint8_t flag) {
+    if (a == b) {
+        return 0;
+    }
+
+    // Branchless min/max, matching the original sign-mask sequence.
+    const int32_t m = static_cast<int32_t>(b - a) >> 31; // -1 if b < a, else 0
+    const int32_t lo = m ? static_cast<int32_t>(b) : static_cast<int32_t>(a);
+    const int32_t hi = m ? static_cast<int32_t>(a) : static_cast<int32_t>(b);
+
+    // Triangular index of pair (lo, hi).
+    const int32_t itemCount = lift_field<int32_t>(self, 0x0C);
+    const uint32_t ulo = static_cast<uint32_t>(lo);
+    const int32_t tri = static_cast<int32_t>((ulo + 1) * (ulo + 2)) >> 1;
+    const int32_t idx = static_cast<int32_t>(static_cast<uint32_t>(itemCount) * ulo) - tri + hi;
+
+    // Two 4-bit states packed per byte.
+    uint8_t* const bp = lift_field<uint8_t*>(self, 0x20) + (idx >> 1);
+    const int shift = (idx & 1) * 4;
+    const uint8_t mask = static_cast<uint8_t>(0xF0 >> shift);
+    const uint8_t n = static_cast<uint8_t>((*bp >> shift) & 0x0F);
+    const uint8_t targetState = lift_field<uint8_t>(self, 0x04);
+
+    uint8_t* const nodes = lift_field<uint8_t*>(self, 0x10);
+    void* const ctx = lift_field<void*>(self, 0x2C);
+
+    if (flag != 0) {
+        if ((n & 0x04) == 0) {
+            return 1;
+        }
+        const uint8_t nn = static_cast<uint8_t>(n & 0xFB);
+        *bp = static_cast<uint8_t>((*bp & mask) | static_cast<uint8_t>(nn << shift));
+        if (nn == targetState) {
+            const uint32_t idLo = lift_field<uint32_t>(nodes, lo * 0x9C + 0x0C);
+            const uint32_t idHi = lift_field<uint32_t>(nodes, hi * 0x9C + 0x0C);
+            ext_007DCC90(ctx, reinterpret_cast<void*>(static_cast<uintptr_t>(idLo)),
+                         reinterpret_cast<void*>(static_cast<uintptr_t>(idHi)));
+        }
+        return 1;
+    }
+
+    if ((n & 0x04) != 0) {
+        return 1;
+    }
+    *bp = static_cast<uint8_t>((*bp & mask) | static_cast<uint8_t>((n | 0x04) << shift));
+    if (n == targetState) {
+        const uint32_t idLo = lift_field<uint32_t>(nodes, lo * 0x9C + 0x0C);
+        const uint32_t idHi = lift_field<uint32_t>(nodes, hi * 0x9C + 0x0C);
+        ext_007DCDD0(ctx, reinterpret_cast<void*>(static_cast<uintptr_t>(idLo)),
+                     reinterpret_cast<void*>(static_cast<uintptr_t>(idHi)));
+    }
+    return 1;
+}
+} // namespace lift_007DD1D0

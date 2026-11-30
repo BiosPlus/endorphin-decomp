@@ -12,10 +12,15 @@ struct PairTable_Fields {
     // +0x0   void*                    list_head  (evidence: 0x007DCC90) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint16_t                 out  (evidence: 0x007C4660) // CONFLICT: multiple definitions at +0x0
     // +0x2   uint16_t                 index  (evidence: 0x007C4660)
+    // +0x4   uint8_t                  targetState  (evidence: 0x007DD1D0)
     // +0x8   uint8_t*                 records  (evidence: 0x007CAF70, 0x007CCF20)
+    // +0xC   int32_t                  itemCount  (evidence: 0x007DD1D0)
+    // +0x10  uint8_t*                 nodes  (evidence: 0x007DD1D0)
     // +0x14  void*                    pending_list_head  (evidence: 0x007DCDD0)
+    // +0x20  uint8_t*                 stateNibbles  (evidence: 0x007DD1D0)
     // +0x28  void*                    hash_table  (evidence: 0x007DCC90, 0x007DCDD0)
-    // +0x2C  void*                    entry_pool  (evidence: 0x007DCC90, 0x007DCDD0)
+    // +0x2C  void*                    ctx  (evidence: 0x007DD1D0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    entry_pool  (evidence: 0x007DCC90, 0x007DCDD0) // CONFLICT: multiple definitions at +0x2C
     // +0x30  void*                    node_pool  (evidence: 0x007DCC90, 0x007DCDD0)
     // +0x34  void*                    fail_callback  (evidence: 0x007DCC90)
     // +0x3C  int32_t                  active_count  (evidence: 0x007DCC90, 0x007DCDD0)
