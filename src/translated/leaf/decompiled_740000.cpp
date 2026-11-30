@@ -1862,3 +1862,81 @@ extern bool __stdcall fn_0074F340(int32_t* out_parts, const char* str) {
     return out_parts[0] != 0;
 }
 } // namespace lift_0074F340
+
+// [0x0074F180]
+namespace lift_0074F180 {
+// @name parseFaceRecord
+// @summary Parses a face/element record string into four header integers and a list of wrapped 3-index tuples.
+// @field Self +0x174 int32_t field_0x174
+// @field Self +0x18C int32_t field_0x18C
+// @field Self +0x1A4 int32_t field_0x1A4
+// @field Out +0x68 int32_t field_0x68
+// @field Out +0x70 int32_t field_0x70
+// @field Out +0x78 int32_t field_0x78
+// @field Out +0x80 int32_t field_0x80
+
+
+extern void* __thiscall ext_0074AE00(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA4D0(void* self, const char* s);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+extern void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern bool __stdcall ext_0074F340(int32_t* out_parts, const char* str);
+extern int32_t __stdcall ext_0074F650(int32_t a, int32_t n);
+extern void* __thiscall ext_0074AE20(void* self, const void* src);
+extern uint8_t __thiscall ext_0074B3B0(void* self, int32_t val, int32_t arg2, int32_t arg3, int32_t arg4);
+
+extern int (__cdecl *mem_0092521C)(const char*, const char*, ...);
+
+bool __thiscall fn_0074F180(void* self, void* outObj, const char* str) {
+    int32_t record[4];
+    ext_0074AE00(record, 0, 0, 0);
+
+    uint8_t strObj[0x4C];
+    ext_006B9D80(strObj, str);
+
+    const char* delim = reinterpret_cast<const char*>(0x00AA9490);
+    int32_t count = ext_006BA4D0(strObj, delim);
+    if (count < 4) {
+        ext_006B9D70(strObj);
+        ext_006D80A0(record);
+        return false;
+    }
+
+    mem_0092521C(
+        str,
+        reinterpret_cast<const char*>(0x00AAE710),
+        reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(outObj) + 0x68),
+        reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(outObj) + 0x70),
+        reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(outObj) + 0x78),
+        reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(outObj) + 0x80)
+    );
+
+    for (int32_t i = 4; i < count; ++i) {
+        uint8_t tmpStr[0x4C];
+        ext_006BA570(strObj, tmpStr, i, delim);
+        const char* tok = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(tmpStr)));
+        bool ok = ext_0074F340(record, tok);
+        ext_006B9D70(tmpStr);
+        if (!ok) {
+            ext_006B9D70(strObj);
+            ext_006D80A0(record);
+            return false;
+        }
+
+        record[0] = ext_0074F650(record[0], lift_field<int32_t>(self, 0x174));
+        record[1] = ext_0074F650(record[1], lift_field<int32_t>(self, 0x18C));
+        record[2] = ext_0074F650(record[2], lift_field<int32_t>(self, 0x1A4));
+
+        int32_t copy[4];
+        ext_0074AE20(copy, record);
+        ext_0074B3B0(outObj, copy[0], copy[1], copy[2], copy[3]);
+    }
+
+    ext_006B9D70(strObj);
+    ext_006D80A0(record);
+    return true;
+}
+} // namespace lift_0074F180

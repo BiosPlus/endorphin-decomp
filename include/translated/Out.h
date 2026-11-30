@@ -16,5 +16,9 @@ struct Out_Fields {
     // +0x8   int32_t*                 field_0x08  (evidence: 0x004E8640) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00441A90) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00441A90)
+    // +0x68  int32_t                  field_0x68  (evidence: 0x0074F180)
+    // +0x70  int32_t                  field_0x70  (evidence: 0x0074F180)
+    // +0x78  int32_t                  field_0x78  (evidence: 0x0074F180)
+    // +0x80  int32_t                  field_0x80  (evidence: 0x0074F180)
 };
 } // namespace lifted_layout

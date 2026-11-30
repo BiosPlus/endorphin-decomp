@@ -503,12 +503,15 @@ struct Self_Fields {
     // +0x16C uint8_t                  subobj_16C  (evidence: 0x00545680) // CONFLICT: multiple definitions at +0x16C
     // +0x170 uint32_t                 field_0x170  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t[0x54]            field_0x170  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x170
+    // +0x174 int32_t                  field_0x174  (evidence: 0x0074F180)
     // +0x17C uint32_t                 hWndTree  (evidence: 0x004447A0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C const void*              params  (evidence: 0x007C6490) // CONFLICT: multiple definitions at +0x17C
     // +0x188 uint8_t                  field_0x188  (evidence: 0x0041BE00) // CONFLICT: multiple definitions at +0x188
     // +0x188 void*                    field_0x188  (evidence: 0x0041BAE0) // CONFLICT: multiple definitions at +0x188
     // +0x188 char[0x168]              subobj_188  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x188
+    // +0x18C int32_t                  field_0x18C  (evidence: 0x0074F180)
     // +0x190 void*                    field_0x190  (evidence: 0x005AA890)
+    // +0x1A4 int32_t                  field_0x1A4  (evidence: 0x0074F180)
     // +0x1B4 void*                    field_0x1b4  (evidence: 0x006D3560)
     // +0x1DC void*                    field_0x1dc  (evidence: 0x0041BE00)
     // +0x1E0 void*                    field_0x1e0  (evidence: 0x0041BE00)
