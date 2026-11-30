@@ -8,12 +8,13 @@
 // Recovered field layout for TlvNode:
 namespace lifted_layout {
 struct TlvNode_Fields {
-    // +0x0   uint32_t                 tag  (evidence: 0x0085CF60)
-    // +0x4   uint32_t                 length  (evidence: 0x0085CF60)
-    // +0x8   uint32_t                 payload  (evidence: 0x0085CF60)
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0085CF60)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x0085CF60)
-    // +0x14  uint32_t                 child  (evidence: 0x0085CF60)
-    // +0x18  uint32_t                 next  (evidence: 0x0085CF60)
+    // +0x0   uint32_t                 tag  (evidence: 0x0085CF60, 0x0085D0C0)
+    // +0x4   uint32_t                 length  (evidence: 0x0085CF60, 0x0085D0C0)
+    // +0x8   uint32_t                 payload  (evidence: 0x0085CF60, 0x0085D0C0)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0085CF60, 0x0085D0C0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0085CF60, 0x0085D0C0)
+    // +0x14  uint32_t                 child  (evidence: 0x0085CF60) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    child  (evidence: 0x0085D0C0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 next  (evidence: 0x0085CF60, 0x0085D0C0)
 };
 } // namespace lifted_layout
