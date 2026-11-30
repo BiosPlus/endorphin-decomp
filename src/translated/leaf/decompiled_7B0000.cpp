@@ -3916,3 +3916,27 @@ uint32_t fn_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
     return 1;
 }
 } // namespace lift_007BA4B0
+
+// [0x007BA470]
+namespace lift_007BA470 {
+// @name TIFFWriteDirectoryEntryByteArray
+// @summary Writes up to 4 bytes inline into a TIFF directory entry's offset field, or delegates larger data out-of-line.
+// @field TIFFDirEntry +0x04 uint32_t tdir_count
+// @field TIFFDirEntry +0x08 uint32_t tdir_offset
+
+
+extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count);
+
+uint32_t fn_007BA470(uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint32_t count = lift_field<uint32_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(a2)), 0x4);
+    if (count > 4) {
+        if (!ext_007BAA40(a1, a2, a3)) {
+            return 0;
+        }
+        return 1;
+    }
+    ext_0079B010(reinterpret_cast<void*>(static_cast<uintptr_t>(a2 + 0x8)), reinterpret_cast<const void*>(static_cast<uintptr_t>(a3)), count);
+    return 1;
+}
+} // namespace lift_007BA470
