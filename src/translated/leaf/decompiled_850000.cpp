@@ -3807,3 +3807,75 @@ extern uint32_t fn_0085E0E0(const char* str) {
     return 1;
 }
 } // namespace lift_0085E0E0
+
+// [0x00859BD0] sub_00859BD0 (288 bytes)
+namespace lift_00859BD0 {
+// Known callee 0x0085BC20: GetField08 (Returns the 32-bit value at offset +0x08 of the object pointed to by the first stack argument.)
+extern uint32_t ext_0085BC20(void* self_ptr);
+// Known callee 0x00859DD0: Unknown::ReadNextByteOrSentinel (Returns the byte at the cursor and advances it, or 0xFF00 when the cursor is at or past the buffer length. If flag bit 2 is set, the buffer header is reached through the pointer at +0x00.)
+extern uint32_t ext_00859DD0(void* self);
+// Known callee 0x00859E00: streamSeek (Seeks within a stream or buffer object using mode 0 (relative to current), 1 (relative to end), or 2 (absolute), returning 0 on success or 0x1d if out of bounds.)
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+// Allocator: returns a freshly created node pointer (or 0).
+extern void* ext_0085C220();
+// Known callee 0x0086CD20: StreamState::initFromSource (Fills a stream-state record from a source stream: clones the handle, reads a tagged int and a varint, seeks if the flag bit is clear, and returns the GetField08 delta from entry.)
+extern uint32_t ext_0086CD20(void* ctx, void* node);
+// Known callee 0x00859AF0: destroyTreeNode (Recursively destroys a node's right/child (+0x20 if flag 0x20000000 set) and left/next (+0x1c) pointers, then frees the node.)
+extern void ext_00859AF0(void* node);
+// Self-recursive call target (this function, 0x00859BD0).
+extern uint32_t ext_00859BD0(void* ctx, void** slot, uint32_t limit);
+
+// @name StreamTree::readNodeIntoSlot
+// @class StreamTree
+// @summary Reads a two-byte header from the stream, creates a node into *slot when the header is non-empty, initializes it, and recurses into the child (+0x20) and left/next (+0x1c) subtrees; returns the stream-offset delta from entry.
+// @field Node +0x00 uint32_t flags_word
+// @field Node +0x0C uint32_t field_0x0C
+// @field Node +0x1C void* left_next
+// @field Node +0x20 void* right_child
+// @field Node +0x24 void* field_0x24
+// @field Node +0x28 void* field_0x28
+uint32_t fn_00859BD0(void* ctx, void** slot, uint32_t limit) {
+    const uint32_t base = ext_0085BC20(ctx);
+
+    if (*slot != nullptr) {
+        return ext_0085BC20(ctx) - base;
+    }
+
+    const uint32_t start = ext_0085BC20(ctx);
+    const uint32_t b1 = ext_00859DD0(ctx);
+    const uint32_t b2 = ext_00859DD0(ctx);
+    ext_00859E00(ctx, start, 2);
+
+    if (b1 != 0 || b2 != 0) {
+        void* node = ext_0085C220();
+        *slot = node;
+
+        if (node != nullptr) {
+            if (ext_0086CD20(ctx, node) == 0) {
+                ext_00859AF0(node);
+                *slot = nullptr;
+            } else {
+                if (((lift_field<uint32_t>(node, 0x00) >> 24) & 0x20) != 0) {
+                    const uint32_t value =
+                        ext_0085BC20(ctx) + lift_field<uint32_t>(node, 0x0C);
+                    ext_00859BD0(ctx, &lift_field<void*>(node, 0x20), value);
+                    void* child = lift_field<void*>(node, 0x20);
+                    if (child != nullptr) {
+                        lift_field<void*>(child, 0x28) = node;
+                    }
+                }
+
+                if (limit == 0 || ext_0085BC20(ctx) < limit) {
+                    ext_00859BD0(ctx, &lift_field<void*>(node, 0x1C), limit);
+                    void* next = lift_field<void*>(node, 0x1C);
+                    if (next != nullptr) {
+                        lift_field<void*>(next, 0x24) = node;
+                    }
+                }
+            }
+        }
+    }
+
+    return ext_0085BC20(ctx) - base;
+}
+} // namespace lift_00859BD0
