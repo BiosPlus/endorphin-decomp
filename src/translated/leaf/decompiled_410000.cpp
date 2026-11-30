@@ -7351,3 +7351,56 @@ void* __thiscall fn_00413DF0(void* self) {
     return self;
 }
 } // namespace lift_00413DF0
+
+// [0x0041D7B0]
+namespace lift_0041D7B0 {
+extern int __thiscall ext_0041D330(void* self);
+extern void __thiscall ext_006A7CA0(void* self, uint32_t arg);
+extern void __thiscall ext_006A7D20(void* self, uint32_t arg);
+extern void __thiscall ext_006A7D40(void* self, uint32_t arg);
+extern void __thiscall ext_006A7D00(void* self, uint32_t arg);
+extern void __thiscall ext_006A7D60(void* self, uint32_t arg);
+extern void* __thiscall ext_00503A00(void* self);
+
+extern const uint32_t mem_00925688; // USER32!InvalidateRect
+extern const uint32_t mem_0092568C; // USER32!UpdateWindow
+
+typedef int (__stdcall *InvalidateRect_t)(uint32_t hWnd, const void* lpRect, int bErase);
+typedef int (__stdcall *UpdateWindow_t)(uint32_t hWnd);
+
+// @name applyColorSettingsAndRepaint
+// @summary Applies five color/style fields from self to its subobject at +0x0C and repaints the associated window if valid.
+// @field Self +0x0C void* subobject
+// @field Self +0x30 uint32_t field_0x30
+// @field Self +0x34 uint32_t field_0x34
+// @field Self +0x38 uint32_t field_0x38
+// @field Self +0x3C uint32_t field_0x3C
+// @field Self +0x40 uint32_t field_0x40
+void __thiscall fn_0041D7B0(void* self)
+{
+    if (!static_cast<uint8_t>(ext_0041D330(self))) {
+        return;
+    }
+
+    void* subobj = lift_field<void*>(self, 0x0C);
+    ext_006A7CA0(subobj, lift_field<uint32_t>(self, 0x30));
+    ext_006A7D20(subobj, lift_field<uint32_t>(self, 0x34));
+    ext_006A7D40(subobj, lift_field<uint32_t>(self, 0x38));
+    ext_006A7D00(subobj, lift_field<uint32_t>(self, 0x3C));
+    ext_006A7D60(subobj, lift_field<uint32_t>(self, 0x40));
+
+    void* wndObj = ext_00503A00(self);
+    if (!wndObj || lift_field<uint32_t>(wndObj, 0x20) == 0) {
+        return;
+    }
+
+    InvalidateRect_t invalidateRect = reinterpret_cast<InvalidateRect_t>(static_cast<uintptr_t>(mem_00925688));
+    UpdateWindow_t updateWindow = reinterpret_cast<UpdateWindow_t>(static_cast<uintptr_t>(mem_0092568C));
+
+    void* wndObj2 = ext_00503A00(self);
+    invalidateRect(lift_field<uint32_t>(wndObj2, 0x20), nullptr, 1);
+
+    void* wndObj3 = ext_00503A00(self);
+    updateWindow(lift_field<uint32_t>(wndObj3, 0x20));
+}
+} // namespace lift_0041D7B0
