@@ -4158,3 +4158,54 @@ int fn_006B7280(void* self) {
     return 0;
 }
 } // namespace lift_006B7280
+
+// [0x006B86E0] sub_006B86E0 (173 bytes)
+namespace lift_006B86E0 {
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x006B85F0: sub_006B85F0 (Destructor tail-call: restores vtable mem_00992CBC and tail-calls base destructor sub_006B95D0.)
+extern void ext_006B85F0(void* self);
+// IAT slots (.rdata): USER32!IsWindow and MSVCP80 basic_string<char> destructor.
+extern void* mem_0092561C;
+extern void* mem_00924FF4;
+
+// @name Unknown::destroyWindowAndStrings_006B86E0
+// @class Unknown
+// @summary Sets the vtable, destroys the child object at +0x5C (calling its virtual slot 0x68 if its HWND at +0x20 is a live window), destroys three std::string members, then runs the base-class destructor chain.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x5C uint32_t child_vtable
+// @field Unknown +0xBC std::string field_0xBC
+// @field Unknown +0xD8 std::string field_0xD8
+// @field Unknown +0xF4 std::string field_0xF4
+void fn_006B86E0(void* self) {
+    // mov dword ptr [esi], 0x992e1c
+    lift_field<uint32_t>(self, 0x00) = 0x00992E1Cu;
+
+    // lea edi, [esi+0x5c]; test edi,edi; hwnd = edi ? [edi+0x20] : 0
+    void* child = static_cast<char*>(self) + 0x5C;
+    uint32_t hwnd_raw = child ? lift_field<uint32_t>(child, 0x20) : 0u;
+
+    // push eax; call [0x92561c] ; USER32!IsWindow
+    using IsWindowFn = int(*)(void*);
+    IsWindowFn is_window = *reinterpret_cast<IsWindowFn*>(&mem_0092561C);
+    if (is_window(reinterpret_cast<void*>(static_cast<uintptr_t>(hwnd_raw)))) {
+        // mov eax,[edi]; mov edx,[eax+0x68]; mov ecx,edi; call edx
+        char* vtbl = *reinterpret_cast<char**>(child);
+        void (*slot)(void*) = *reinterpret_cast<void (**)(void*)>(vtbl + 0x68);
+        slot(child);
+    }
+
+    // Three basic_string<char> destructors via MSVCP80 IAT slot, ecx = this.
+    using StrDtorFn = void(*)(void*);
+    StrDtorFn str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    str_dtor(static_cast<char*>(self) + 0xF4);
+    str_dtor(static_cast<char*>(self) + 0xD8);
+    str_dtor(static_cast<char*>(self) + 0xBC);
+
+    // mov ecx, edi; call sub_006B85F0
+    ext_006B85F0(child);
+
+    // mov ecx, esi; call thunk_MFC80_ord_620
+    ext_006A5F38(self);
+}
+} // namespace lift_006B86E0
