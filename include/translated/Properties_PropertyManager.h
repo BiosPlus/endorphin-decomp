@@ -13,7 +13,7 @@ struct Properties_PropertyManager_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x006775F0)
     // +0x4   uint32_t                 field_0x04  (evidence: 0x006775F0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006775F0)
-    // +0xC   void*                    field_0x0C  (evidence: 0x006758E0, 0x00675D30) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x00675680, 0x006758E0, 0x00675D30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x006775F0) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x006775F0)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x006775F0)
@@ -24,7 +24,7 @@ struct Properties_PropertyManager_Fields {
     // +0x34  uint32_t                 field_0x34  (evidence: 0x006775F0)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x006775F0)
     // +0x3C  uint32_t                 field_0x3c  (evidence: 0x006775F0)
-    // +0x40  uint32_t                 field_0x40  (evidence: 0x006758E0, 0x00675A00, 0x00676380, 0x006775F0)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x00675680, 0x006758E0, 0x00675A00, 0x00676380, 0x006775F0)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x006775F0)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x006775F0)
     // +0x50  uint32_t                 field_0x50  (evidence: 0x006775F0)

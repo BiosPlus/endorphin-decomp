@@ -258,3 +258,118 @@ void fn_006758E0(void* self, void* arg0, uint32_t arg1) {
     }
 }
 } // namespace lift_006758E0
+
+// [0x00675680]
+namespace lift_00675680 {
+// @name Properties::PropertyManager::vfunc_1
+// @class Properties::PropertyManager
+// @summary Handles property change notification, either forwarding to subobject vcall11 or dispatching a new property command.
+// @field Properties::PropertyManager +0x0C void* field_0x0C
+// @field Properties::PropertyManager +0x40 uint32_t field_0x40
+
+void* __thiscall ext_004EF2B0(void* self, void* out);
+uint8_t __thiscall ext_006616B0(void* self);
+uint8_t __thiscall ext_00661890(void* self);
+void __thiscall ext_00493D90(void* self);
+void* __thiscall ext_0041CEB0(void* self, void* arg1);
+void __thiscall ext_00661920(void* self, uint32_t a1, void* a2, void* a3);
+void* __thiscall ext_0041CF00(void* self, void* src);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006A0360(
+    void* self,
+    void* arg0, void* arg1,
+    uint32_t arg2, uint32_t arg3,
+    void* arg4, void* arg5,
+    void* arg6, void* arg7);
+void __thiscall ext_00666670(void* self, void* arg);
+extern uint32_t mem_00924FF4;
+
+struct Pair {
+    void* val;
+    void* obj;
+};
+
+void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
+    uint8_t* prop = static_cast<uint8_t*>(arg0);
+    uint8_t* target = static_cast<uint8_t*>(arg1);
+    void* prop_field40 = prop + 0x40;
+
+    void* sub = *reinterpret_cast<void**>(target + 0x04);
+    auto** sub_vt = *reinterpret_cast<void***>(sub);
+    using SubFn = uint8_t(__thiscall*)(void*, void*, void*);
+    if (reinterpret_cast<SubFn>(sub_vt[0xA8 / sizeof(void*)])(sub, target, prop_field40) != 0) {
+        return;
+    }
+
+    uint8_t* prop_vtable = *reinterpret_cast<uint8_t**>(prop);
+    uint32_t prop_type = *reinterpret_cast<uint32_t*>(prop_vtable + 0x48);
+
+    uint32_t flags = 0;
+    Pair tmp_30{};
+    Pair tmp_18{};
+    bool handled = false;
+
+    if (prop_type == 0x13) {
+        void* p30 = ext_004EF2B0(prop, &tmp_30);
+        flags = 1;
+        if (ext_006616B0(p30) == 0) {
+            void* p18 = ext_004EF2B0(prop, &tmp_18);
+            flags = 3;
+            if (ext_00661890(p18) != 0) {
+                handled = true;
+            }
+        }
+    }
+
+    if (flags & 2) {
+        ext_00493D90(&tmp_18);
+    }
+    if (flags & 1) {
+        ext_00493D90(&tmp_30);
+    }
+
+    if (handled) {
+        uint8_t str_38[28]{};
+        void* s = ext_0041CEB0(target, str_38);
+        void* p30 = ext_004EF2B0(prop, &tmp_30);
+        uint32_t mgr_field40 = lift_field<uint32_t>(self, 0x40);
+        ext_00661920(p30, mgr_field40, prop + 0x10, s);
+        ext_00493D90(&tmp_30);
+        reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str_38);
+        return;
+    }
+
+    uint32_t flag_74 = (*reinterpret_cast<uint32_t*>(prop_vtable + 0x74) == 1) ? 1u : 0u;
+    Pair pair_28{};
+    Pair pair_20{};
+    ext_0041CF00(&pair_28, prop + 0x34);
+    ext_0041CF00(&pair_20, prop_field40);
+    ext_0041CF50(prop_field40, target);
+
+    void* mem = ext_006A5C62(0x28);
+    void* cmd = nullptr;
+    if (mem != nullptr) {
+        Pair p0{};
+        Pair p1{};
+        Pair p2{};
+        ext_0041CF00(&p2, target);
+        ext_0041CF00(&p1, &pair_20);
+        ext_0041CF00(&p0, &pair_28);
+        uint32_t mgr_field40 = lift_field<uint32_t>(self, 0x40);
+        cmd = ext_006A0360(mem, p0.val, p0.obj, mgr_field40, flag_74, p1.val, p1.obj, p2.val, p2.obj);
+    }
+
+    ext_00666670(lift_field<void*>(self, 0x0C), cmd);
+
+    using ReleaseFn = void(__thiscall*)(void*, void*);
+    if (pair_20.obj != nullptr) {
+        auto** vt = *reinterpret_cast<void***>(pair_20.obj);
+        reinterpret_cast<ReleaseFn>(vt[0x78 / sizeof(void*)])(pair_20.obj, &pair_20);
+    }
+    if (pair_28.obj != nullptr) {
+        auto** vt = *reinterpret_cast<void***>(pair_28.obj);
+        reinterpret_cast<ReleaseFn>(vt[0x78 / sizeof(void*)])(pair_28.obj, &pair_28);
+    }
+}
+} // namespace lift_00675680
