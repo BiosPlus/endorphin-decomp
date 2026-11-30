@@ -98,6 +98,7 @@ void fn_00596A30(uint32_t* out,
 }
 } // namespace lift_00596A30
 #include <streambuf>
+#include <vector>
 
 // [0x00595C50] sub_00595C50 (55 bytes)
 namespace lift_00595C50 {
@@ -6123,3 +6124,78 @@ void __thiscall fn_0059AB50(void* self, void* node) {
     }
 }
 } // namespace lift_0059AB50
+
+// [0x00598B10]
+namespace lift_00598B10 {
+uint32_t ext_00596330();
+void __thiscall ext_005EED30(void* self, void* outVec);
+void ext_006A5C5C(void* ptr);
+void __thiscall ext_005864C0(uint8_t* self, uint32_t arg);
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+// @name KeyCreator::prepareAndCreateKeys_00598B10
+// @class KeyCreator
+// @summary Counts post-order child nodes across elements in field_0x238, sets progress range, and creates keys for elements where field_0x4E1 is zero.
+// @field KeyCreator +0x168 uint8_t field_0x168
+// @field KeyCreator +0x23C void** vec_begin
+// @field KeyCreator +0x240 void** vec_end
+// @field KeyCreator +0x26C uint8_t* field_0x26C
+void __thiscall fn_00598B10(uint8_t* self, void* progress) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    ext_00596330();
+
+    uint32_t totalCount = 0;
+    if (progress != nullptr) {
+        std::string msg("Preparing to create keys...");
+        void** vtable = *reinterpret_cast<void***>(progress);
+        using SetStatusFn = void(__thiscall*)(void*, const std::string*);
+        reinterpret_cast<SetStatusFn>(vtable[3])(progress, &msg);
+    }
+
+    struct RawVec {
+        void* allocator;
+        uint8_t* first;
+        uint8_t* last;
+        uint8_t* end;
+    };
+
+    void** it = lift_field<void**>(self, 0x23C);
+    void** end = lift_field<void**>(self, 0x240);
+    for (; it != end; ++it) {
+        uint8_t* elem = static_cast<uint8_t*>(*it);
+        RawVec tempVec{nullptr, nullptr, nullptr, nullptr};
+        ext_005EED30(elem + 0x160, &tempVec);
+        if (tempVec.first != nullptr) {
+            totalCount += static_cast<uint32_t>((tempVec.last - tempVec.first) >> 2);
+            ext_006A5C5C(tempVec.first);
+        }
+    }
+
+    if (progress != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(progress);
+        using SetRangeFn = void(__thiscall*)(void*, uint32_t, uint32_t);
+        reinterpret_cast<SetRangeFn>(vtable[2])(progress, 0, totalCount);
+    }
+
+    it = lift_field<void**>(self, 0x23C);
+    end = lift_field<void**>(self, 0x240);
+    for (; it != end; ++it) {
+        uint8_t* elem = static_cast<uint8_t*>(*it);
+        if (lift_field<uint8_t>(elem, 0x4E1) == 0) {
+            uint8_t* obj26C = lift_field<uint8_t*>(self, 0x26C);
+            uint32_t arg = obj26C ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj26C + 8)) : 0;
+            ext_005864C0(elem + 0x4, arg);
+
+            obj26C = lift_field<uint8_t*>(self, 0x26C);
+            void* argPtr = obj26C ? static_cast<void*>(obj26C + 8) : nullptr;
+            void** vtableC = *reinterpret_cast<void***>(elem + 0xC);
+            using CreateKeysFn = void(__thiscall*)(void*, void*, uint32_t, void*, void*);
+            reinterpret_cast<CreateKeysFn>(vtableC[8])(elem + 0xC, argPtr, 1, self + 0x168, progress);
+        }
+    }
+}
+} // namespace lift_00598B10
