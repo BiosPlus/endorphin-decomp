@@ -3219,3 +3219,51 @@ void fn_00541730(void* self, const float* a, const int* flagp) {
     }
 }
 } // namespace lift_00541730
+
+// [0x00543640] sub_00543640 (107 bytes)
+namespace lift_00543640 {
+// Known callee 0x00480010: Unknown::AllComponentsPassTest_00480010 (Returns true only if ext_005631C0 accepts all 16 floats of a 4x4 float block (rows of 4 at 0x10 stride), using epsilon mem_0093C2D8; otherwise false.)
+// Original call: ecx = X (object returned by S vfunc +0x18), no stack args, result in al.
+extern uint8_t ext_00480010(const float* self);
+// Known callee 0x00541730: Unknown::dispatchToListEntries_00541730 (If the enable byte at +0x13d is set, walk the list headed at +0x10c and forward (a, *flagp) to each entry's +0x28 object; otherwise forward once to the indexed entry selected by +0xF8.)
+// Original call: ecx = self->field_84, stack = (a, flagp), callee cleans stack.
+extern void ext_00541730(void* self, const float* a, const int32_t* flagp);
+
+// @name Unknown::forwardIfNotAccepted_00543640
+// @class Unknown
+// @summary If self->field_88 (S) is non-null, takes X = S->vfunc+0x18(self->vfunc+0x78(self), arg); if ext_00480010(X) is false, forwards float4 {X+0x30, X+0x34, X+0x38, 1.0f} and &arg to ext_00541730 on self->field_84.
+// @field Unknown +0x84 void* field_84
+// @field Unknown +0x88 void* field_88
+// @field Unknown +0x30 float field_30   (accessed on X, the object returned by S's vfunc +0x18)
+// @field Unknown +0x34 float field_34   (accessed on X)
+// @field Unknown +0x38 float field_38   (accessed on X)
+void fn_00543640(void* self, int32_t arg) {
+    void* s = lift_field<void*>(self, 0x88);
+    if (s == nullptr) {
+        return;
+    }
+
+    // v = self->vfunc[0x78](): thiscall with no stack args, int32 result.
+    void* self_vt = lift_field<void*>(self, 0x0);
+    auto vfn_self = reinterpret_cast<int32_t (*)(void*)>(lift_field<void*>(self_vt, 0x78));
+    int32_t v = vfn_self(self);
+
+    // X = S->vfunc[0x18](v): thiscall with one stack arg, object pointer result.
+    void* s_vt = lift_field<void*>(s, 0x0);
+    auto vfn_s = reinterpret_cast<void* (*)(void*, int32_t)>(lift_field<void*>(s_vt, 0x18));
+    const void* x = vfn_s(s, v);
+
+    if (ext_00480010(static_cast<const float*>(x))) {
+        return;
+    }
+
+    // a = { X.f30, X.f34, X.f38, 1.0f }; forward (a, &arg) to self->field_84.
+    float a[4] = {
+        lift_field<float>(x, 0x30),
+        lift_field<float>(x, 0x34),
+        lift_field<float>(x, 0x38),
+        1.0f,
+    };
+    ext_00541730(lift_field<void*>(self, 0x84), a, &arg);
+}
+} // namespace lift_00543640
