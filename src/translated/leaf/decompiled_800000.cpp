@@ -2760,3 +2760,83 @@ int32_t fn_00803CF0(const void* arg0) {
     return 0;
 }
 } // namespace lift_00803CF0
+
+// [0x00806210] sub_00806210 (288 bytes)
+namespace lift_00806210 {
+extern uint32_t ext_0082132A();
+extern uint32_t mem_00AB2D40;   // .data one-shot flag
+extern uint32_t mem_00B61FE8;   // global: device path pointer
+extern void* mem_00924214;      // KERNEL32!LocalAlloc IAT slot
+extern void* mem_00924270;      // KERNEL32!CreateFileA IAT slot
+extern void* mem_009241B8;      // KERNEL32!DeviceIoControl IAT slot
+extern void* mem_009241E0;      // KERNEL32!CloseHandle IAT slot
+extern void* mem_00924210;      // KERNEL32!LocalFree IAT slot
+
+// @name ReadDeviceEntryTable
+// @summary Opens the device selected by mem_00B61FE8, issues IOCTL 0x9C4024A8 into an 8 KB zeroed buffer, and copies up to 10 entries whose 64-bit key fits in 16 bits into dest as (u16 key, u16 hi16 of dword+8) pairs, advancing *counter per copied entry.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+extern void fn_00806210(uint32_t unusedArg0, void* dest, uint32_t* counter) {
+    (void)unusedArg0;
+
+    using LocalAllocFn      = void* (__stdcall*)(uint32_t, size_t);
+    using LocalFreeFn       = void* (__stdcall*)(void*);
+    using CreateFileAFn     = void* (__stdcall*)(const char*, uint32_t, uint32_t, void*, uint32_t, uint32_t, void*);
+    using DeviceIoControlFn = int (__stdcall*)(void*, uint32_t, void*, uint32_t, void*, uint32_t, uint32_t*, void*);
+    using CloseHandleFn     = int (__stdcall*)(void*);
+
+    // One-shot: on first call, consume the flag and pick a device path from
+    // the top two bits of ext_0082132A()'s result (3 -> path A, else path B).
+    if (mem_00AB2D40 != 0) {
+        mem_00AB2D40 = 0;
+        const uint32_t sel = ext_0082132A();
+        mem_00B61FE8 = ((sel >> 30) == 3u) ? 0x00AB3BF8u : 0x00AB3C0Cu;
+    }
+
+    // LMEM_ZEROINIT, 8 KB
+    void* buf = (*reinterpret_cast<LocalAllocFn*>(&mem_00924214))(0x40u, 0x2000u);
+    if (buf == nullptr) {
+        return;
+    }
+
+    const char* path = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00B61FE8));
+    // GENERIC_READ|GENERIC_WRITE, FILE_SHARE_READ|FILE_SHARE_WRITE, OPEN_EXISTING
+    void* hDevice = (*reinterpret_cast<CreateFileAFn*>(&mem_00924270))(
+        path, 0xC0000000u, 3u, nullptr, 3u, 0u, nullptr);
+    if (reinterpret_cast<intptr_t>(hDevice) == -1) {   // INVALID_HANDLE_VALUE
+        (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(buf);
+        return;
+    }
+
+    uint32_t bytesReturned = 0;
+    const int ok = (*reinterpret_cast<DeviceIoControlFn*>(&mem_009241B8))(
+        hDevice, 0x9C4024A8u, buf, 0x2000u, buf, 0x2000u, &bytesReturned, nullptr);
+    (*reinterpret_cast<CloseHandleFn*>(&mem_009241E0))(hDevice);
+
+    if (ok == 0 || bytesReturned < 8u) {
+        (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(buf);
+        return;
+    }
+
+    // Buffer layout: +0x00 entry count, then 16-byte entries starting at +0x08.
+    // Note: the source only advances the entry pointer when an entry is stored,
+    // so skipped entries are re-examined on the next iteration. Preserved as-is.
+    uint8_t* entry = static_cast<uint8_t*>(buf) + 0x08;
+    for (uint32_t i = 0; i < 10u && i < lift_field<uint32_t>(buf, 0x00); ++i) {
+        const uint32_t lo = lift_field<uint32_t>(entry, 0x00);
+        const uint32_t hi = lift_field<uint32_t>(entry, 0x04);
+        if (hi == 0 && lo <= 0xFFFFu) {
+            const uint32_t idx = *counter;
+            lift_field<uint16_t>(dest, static_cast<ptrdiff_t>(4u * idx)) = static_cast<uint16_t>(lo);
+            lift_field<uint16_t>(dest, static_cast<ptrdiff_t>(4u * idx + 2u)) =
+                static_cast<uint16_t>(lift_field<uint32_t>(entry, 0x08) >> 16);
+            *counter = idx + 1u;
+            entry += 0x10;
+        }
+    }
+
+    (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(buf);
+}
+} // namespace lift_00806210
