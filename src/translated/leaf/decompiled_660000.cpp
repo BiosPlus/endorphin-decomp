@@ -7382,3 +7382,53 @@ void* fn_00661D30(void* self, uint32_t index) {
     return reinterpret_cast<void*>(begin + 12u * static_cast<uintptr_t>(index));
 }
 } // namespace lift_00661D30
+
+// [0x006649D0] sub_006649D0 (173 bytes)
+namespace lift_006649D0 {
+// MSVCP80 std::string imports, called through their IAT slots.
+extern int mem_0092502C;  // basic_string::find_first_not_of(const char*, size_t)
+extern int mem_00924EC4;  // &std::string::npos (IAT slot holds pointer to npos)
+extern int mem_00924EC8;  // basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;  // basic_string::substr(size_t, size_t) (sret)
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string::~basic_string()
+extern int mem_00924EA8;  // basic_string::clear()
+
+// Literal character set (rdata at 0x009879D0) used for trimming.
+extern const char mem_009879D0[];
+
+// @name std::string trim (trimStringInPlace_006649D0)
+// @summary Trims leading/trailing characters found in the literal set at 0x009879D0 from a std::string in place; clears it if no characters remain.
+void fn_006649D0(void* self) {
+    using FindFn   = size_t (__thiscall*)(void* str, const char* chars, size_t pos);
+    using SubstrFn = void (__thiscall*)(void* str, void* sret, size_t pos, size_t count);
+    using AssignFn = void* (__thiscall*)(void* str, void* other);
+    using DtorFn   = void (__thiscall*)(void* str);
+    using ClearFn  = void (__thiscall*)(void* str);
+
+    auto find_first_not_of = reinterpret_cast<FindFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092502C)));
+    auto find_last_not_of  = reinterpret_cast<FindFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EC8)));
+    auto substr            = reinterpret_cast<SubstrFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925120)));
+    auto assign            = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    auto dtor              = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    auto clear             = reinterpret_cast<ClearFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EA8)));
+
+    // npos: the IAT slot holds the address of the npos global; dereference it.
+    const uint32_t npos = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EC4)));
+    const char* chars = reinterpret_cast<const char*>(&mem_009879D0);
+
+    const size_t first = find_first_not_of(self, chars, 0);
+    const size_t last  = find_last_not_of(self, chars, npos);
+
+    if (first == npos) {
+        clear(self);
+        return;
+    }
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) receiving substr(first, last - first + 1).
+    alignas(4) unsigned char tmp[0x1C];
+    substr(self, tmp, first, last - first + 1);
+    assign(self, tmp);
+    dtor(tmp);
+}
+} // namespace lift_006649D0
