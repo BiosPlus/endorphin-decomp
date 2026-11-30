@@ -2847,3 +2847,58 @@ void __thiscall fn_007ADEC0(void* self) {
     *slot = nullptr;
 }
 } // namespace lift_007ADEC0
+
+// [0x007AC040]
+namespace lift_007AC040 {
+// @name Unknown::initSlots_007AC040
+// @class Unknown
+// @summary Initializes callback pointers and configures slots 1..3 with flags, strings, and zeroed slot734 entries.
+
+
+struct Arg76 {
+    uint8_t data[76];
+};
+
+extern void __thiscall ext_0079BAA0(void* self);
+extern void __thiscall ext_007AA8F0(void* self, int32_t index, int32_t value);
+extern void __thiscall ext_007AA930(void* self, int32_t index, uint8_t value);
+extern void __thiscall ext_007AA950(void* self, int32_t index, uint32_t value);
+extern void __thiscall ext_007AA970(void* self, int32_t index, uint32_t value);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_007AA990(void* self, int32_t idx, Arg76 arg);
+extern void __thiscall ext_007AAA00(void* self, int32_t index, uint32_t value);
+
+extern const char mem_00AB0004[];
+extern const char mem_00AB0874[];
+extern const char mem_00AB0850[];
+
+extern void __thiscall fn_007AC040(void* self) {
+    ext_0079BAA0(self);
+
+    struct SlotConfig {
+        int32_t index;
+        int32_t f0;
+        uint8_t s138;
+        uint32_t s14c;
+        uint32_t s194;
+        const char* str;
+    };
+
+    const SlotConfig configs[] = {
+        {1, 1, 1, 0, 1, mem_00AB0004},
+        {2, 0, 1, 1, 1, mem_00AB0874},
+        {3, 1, 1, 1, 1, mem_00AB0850},
+    };
+
+    for (const auto& cfg : configs) {
+        ext_007AA8F0(self, cfg.index, cfg.f0);
+        ext_007AA930(self, cfg.index, cfg.s138);
+        ext_007AA950(self, cfg.index, cfg.s14c);
+        ext_007AA970(self, cfg.index, cfg.s194);
+        Arg76 arg{};
+        ext_006B9D80(&arg, cfg.str);
+        ext_007AA990(self, cfg.index, arg);
+        ext_007AAA00(self, cfg.index, 0);
+    }
+}
+} // namespace lift_007AC040
