@@ -5536,3 +5536,31 @@ void __cdecl initNegHugeValGlobal_00703C40()
 
 } // namespace lift_00703BE0
 } // namespace lift_00703BE0
+
+// [0x00702AF0] sub_00702AF0 (80 bytes)
+namespace lift_00702AF0 {
+// @name Unknown::ForwardValueToNamedChild_00702AF0
+// @class Unknown
+// @summary Forwards a float-converted value through ext_006DC460/ext_006C9740/ext_006CD330, then invokes vtable slot +0x80 with the double value on the child named mem_00AABAE4 under field +0x268.
+// @field Unknown +0x268 void* field_0x268
+
+extern void* ext_006DC460(void* self);
+extern void* ext_006C9740(void* self, float value);
+extern void ext_006CD330(void* self);
+extern void* ext_00708000(void* self, const char* name);
+extern char mem_00AABAE4;
+
+void fn_00702AF0(void* self, double value) {
+    void* r = ext_006DC460(self);
+    void* p = ext_006C9740(r, static_cast<float>(value));
+    ext_006CD330(p);
+
+    void* child = ext_00708000(lift_field<void*>(self, 0x268),
+                               reinterpret_cast<const char*>(&mem_00AABAE4));
+
+    using VirtualFn = void (*)(void*, double);
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(child);
+    VirtualFn fn = *reinterpret_cast<VirtualFn*>(vtable + 0x80);
+    fn(child, value);
+}
+} // namespace lift_00702AF0
