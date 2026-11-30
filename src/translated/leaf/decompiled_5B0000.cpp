@@ -2698,3 +2698,68 @@ void fn_005B5260(void* self) {
     ext_005B1140(self);
 }
 } // namespace lift_005B5260
+
+// [0x005B0D90] sub_005B0D90 (198 bytes)
+namespace lift_005B0D90 {
+// Known callee 0x0048AC80: sub_0048AC80 (Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).)
+extern void* ext_0048AC80(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+// Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
+extern void ext_0065C660(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot: MSVCP80 basic_string dtor (thiscall)
+extern void* mem_00924FF4;
+
+using StringDtorFn = void (__thiscall*)(void*);
+
+// @name Unknown::reset_005B0D90
+// @class Unknown
+// @summary Sets vtables, destroys the std::string at +0x64, erases both tree-like members (heads at +0x1C and +0x0C), frees their header nodes, zeroes head/size, then calls ext_0065C660 on self.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x64 std::string field_0x64
+void fn_005B0D90(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x93e184u;
+
+    // ~basic_string on this+0x64 (ecx = this+0x64) through the IAT slot.
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(static_cast<uint8_t*>(self) + 0x64);
+
+    lift_field<uint32_t>(self, 0x14) = 0x93e17cu;
+
+    // Tree at +0x18: head at +0x1C, size at +0x20.
+    {
+        uint32_t ret[4] = {};
+        void* head = lift_field<void*>(self, 0x1C);
+        void* first = *static_cast<void**>(head);
+        ext_0048AC80(static_cast<uint8_t*>(self) + 0x18, ret,
+                     static_cast<uint8_t*>(self) + 0x18, first,
+                     static_cast<uint8_t*>(self) + 0x18, head);
+        ext_006A5C5C(lift_field<void*>(self, 0x1C));
+        lift_field<void*>(self, 0x1C) = nullptr;
+        lift_field<uint32_t>(self, 0x20) = 0;
+    }
+
+    lift_field<uint32_t>(self, 0x04) = 0x93e17cu;
+
+    // Tree at +0x08: head at +0x0C, size at +0x10.
+    {
+        uint32_t ret[4] = {};
+        void* head = lift_field<void*>(self, 0x0C);
+        void* first = *static_cast<void**>(head);
+        ext_0048AC80(static_cast<uint8_t*>(self) + 0x08, ret,
+                     static_cast<uint8_t*>(self) + 0x08, first,
+                     static_cast<uint8_t*>(self) + 0x08, head);
+        ext_006A5C5C(lift_field<void*>(self, 0x0C));
+        lift_field<void*>(self, 0x0C) = nullptr;
+        lift_field<uint32_t>(self, 0x10) = 0;
+    }
+
+    ext_0065C660(self);
+}
+} // namespace lift_005B0D90
