@@ -5032,3 +5032,35 @@ extern void __fastcall fn_00709D70(void* self, void* /*edx*/, const Payload32* a
     dispatch(self, nullptr, 0, 0x15, self, a1, nullptr, 0);
 }
 } // namespace lift_00709D70
+
+// [0x00709CB0]
+namespace lift_00709CB0 {
+// @name Object::getCachedBlock32
+// @class Object
+// @summary Optionally refreshes a cached 32-byte block via a callback, then copies it to the output buffer.
+// @field Object +0x08 void* callback_ctx
+// @field Object +0x50 void* refresh_fn
+// @field Object +0x80 uint32_t block_0
+// @field Object +0x84 uint32_t block_1
+// @field Object +0x88 uint32_t block_2
+// @field Object +0x8C uint32_t block_3
+// @field Object +0x90 uint32_t block_4
+// @field Object +0x94 uint32_t block_5
+// @field Object +0x98 uint32_t block_6
+// @field Object +0x9C uint32_t block_7
+
+typedef const uint32_t* (__attribute__((thiscall)) *RefreshFn)(void* ctx, uint32_t* tmp);
+
+void __attribute__((thiscall)) sub_00709CB0(void* self, uint32_t* out, uint32_t, uint32_t, uint32_t) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    alignas(8) uint32_t tmp[8];
+    void* fn = *reinterpret_cast<void**>(base + 0x50);
+    uint32_t* cache = reinterpret_cast<uint32_t*>(base + 0x80);
+    if (fn) {
+        void* ctx = *reinterpret_cast<void**>(base + 0x08);
+        const uint32_t* src = reinterpret_cast<RefreshFn>(fn)(ctx, tmp);
+        for (int i = 0; i < 8; ++i) cache[i] = src[i];
+    }
+    for (int i = 0; i < 8; ++i) out[i] = cache[i];
+}
+} // namespace lift_00709CB0
