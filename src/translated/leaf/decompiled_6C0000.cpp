@@ -4949,3 +4949,78 @@ extern void* __thiscall fn_006C2990(void* self, const char* name, uint32_t recur
     return result;
 }
 } // namespace lift_006C2990
+
+// [0x006CBBD0]
+namespace lift_006CBBD0 {
+// @name sub_006CBBD0
+// @summary Updates an element's parameter at index-1 (with optional pair computation) and propagates to index if needed.
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+
+int32_t __thiscall ext_006CA6A0(void* self);
+void* __thiscall ext_006CA060(void* self, int32_t index);
+uint32_t __thiscall ext_006C9C30(void* self);
+uint32_t __thiscall ext_006C9CD0(void* self);
+void* __cdecl ext_00722CA0(double* out, double* in, void* src, int32_t index);
+void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+void __thiscall ext_006CC4F0(void* self, int32_t index, float value);
+
+extern void __thiscall fn_006CBBD0(void* self, int32_t index, float value) {
+    if (index <= 0 || index > ext_006CA6A0(self)) {
+        return;
+    }
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+
+    void* esi = ext_006CA060(self, index - 1);
+    void* edi = nullptr;
+    if (index < ext_006CA6A0(self)) {
+        edi = ext_006CA060(self, index);
+    }
+
+    uint32_t type = ext_006C9C30(esi);
+    if (type == 2 || type == 4) {
+        ext_006C9DF0(esi, 1, value);
+    } else if (type == 8) {
+        uint32_t flags = ext_006C9CD0(esi);
+        if (flags == 0x100 || flags == 0x900) {
+            if (edi == nullptr) {
+                ext_006C9DF0(esi, 1, value);
+                ext_006D03E0(self, 0x10, index);
+                return;
+            }
+            if ((ext_006C9C30(edi) == 8 && (ext_006C9CD0(edi) & 0x100) != 0) ||
+                ext_006C9C30(edi) != 8) {
+                ext_006C9DF0(esi, 1, value);
+            } else {
+                double in_val = static_cast<double>(value);
+                double out_val = 0.0;
+                ext_00722CA0(&out_val, &in_val, self, index);
+                ext_006C9DF0(esi, 1, static_cast<float>(out_val));
+            }
+        } else if (flags == 0x400 || flags == 0xc00) {
+            if (edi == nullptr) {
+                ext_006C9DF0(esi, 1, value);
+                ext_006D03E0(self, 0x10, index);
+                return;
+            }
+            if (ext_006C9C30(edi) == 8 && (ext_006C9CD0(edi) & 0x100) != 0) {
+                ext_006C9DF0(esi, 1, value);
+            } else {
+                double in_val = static_cast<double>(value);
+                double out_val = 0.0;
+                ext_00722CA0(&out_val, &in_val, self, index);
+                ext_006C9DF0(esi, 1, static_cast<float>(out_val));
+            }
+        }
+    }
+
+    if (edi != nullptr && edi != esi && ext_006C9C30(edi) == 8 && ext_006C9CD0(edi) == 0x400) {
+        ext_006CC4F0(self, index, value);
+    }
+
+    ext_006D03E0(self, 0x10, index);
+}
+} // namespace lift_006CBBD0
