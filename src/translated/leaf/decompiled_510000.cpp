@@ -4539,3 +4539,18 @@ void* fn_0051ED10(void* self, void* other) {
     return self;
 }
 } // namespace lift_0051ED10
+
+// [0x0051F440]
+namespace lift_0051F440 {
+// @name copyRangeBackwardC0
+// @summary Copies a range of 0xC0-byte elements backward via ext_0051F0F0 and returns the adjusted destination pointer.
+
+extern void ext_0051F0F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+extern uint32_t sub_0051F440(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    ext_0051F0F0(arg1, arg2, arg3, arg3, 0, 0);
+    int32_t diff = static_cast<int32_t>(arg2 - arg1);
+    int32_t count = diff / 0xC0;
+    return arg3 - static_cast<uint32_t>(count * 0xC0);
+}
+} // namespace lift_0051F440
