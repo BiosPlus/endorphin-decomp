@@ -8321,3 +8321,39 @@ void fn_00624B70(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_00624B70
+
+// [0x006236D0] sub_006236D0 (182 bytes)
+namespace lift_006236D0 {
+extern uint32_t ext_005DF940(void* self, uint32_t key);
+extern void* ext_00414410(void* self, const void* arg1, const uint32_t* arg2);
+extern void ext_006A6DD2(void* exc, const void* info);
+extern void ext_0055C8F0(void* self, void* out, void* pair);
+extern void ext_006A5C5C(uint32_t arg);
+
+extern int mem_00B45B7C;
+extern int mem_00924FE4;
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+
+// @name Unknown::insertUniqueOrThrow_006236D0
+// @class Unknown
+// @summary Throws if the tree already has a nonzero value for key; otherwise inserts (key, value), calls MFC80_ord_764(0), and returns value.
+uint32_t __thiscall fn_006236D0(void* self, uint32_t key, uint32_t value) {
+    if (ext_005DF940(self, key) != 0) {
+        alignas(8) uint8_t msg[0x1C];
+        alignas(8) uint8_t exc[0x18];
+        const char* text = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B45B7C)));
+        StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+        str_ctor(msg, text);
+        ext_00414410(exc, msg, &key);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    uint32_t out[2] = {0, 0};
+    uint32_t pair[2] = {key, value};
+    ext_0055C8F0(self, out, pair);
+    ext_006A5C5C(0);
+    return value;
+}
+} // namespace lift_006236D0
