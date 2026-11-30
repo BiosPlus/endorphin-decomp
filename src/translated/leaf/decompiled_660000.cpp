@@ -10190,3 +10190,62 @@ void __cdecl sub_00663580(const char* path, void* drive_str, void* dir_str, void
     }
 }
 } // namespace lift_00663580
+
+// [0x00663760] sub_00663760 (282 bytes)
+namespace lift_00663760 {
+// @name resolveRelativePath
+// @summary Converts a relative std::string path to an absolute path using _fullpath, logging an error to std::cout on failure.
+
+extern void ext_008B2B1C();
+extern uint32_t __cdecl ext_00662E50(const void* str);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+extern int mem_00924FE0; // MSVCP80!std::string::string(const std::string&)
+extern int mem_00924FE8; // MSVCP80!std::string::string()
+extern int mem_00924FF0; // MSVCP80!std::string::c_str()
+extern int mem_009252F0; // MSVCR80!_fullpath
+extern int mem_00924E90; // MSVCP80!std::endl
+extern int mem_00924FA0; // MSVCP80!std::cout
+extern int mem_00924E94; // MSVCP80!operator<<(ostream&, const std::string&)
+extern int mem_00924E98; // MSVCP80!ostream::operator<<(ostream& (*)(ostream&))
+extern int mem_00924FD4; // MSVCP80!std::string::operator=(const char*)
+extern int mem_00924FF4; // MSVCP80!std::string::~string()
+extern int mem_009877F8; // error message string literal
+
+void* __cdecl fn_00663760(void* out, const void* pathStr) {
+    (void)&ext_008B2B1C;
+    using StringCopyCtorFn = void (__thiscall*)(void* self, const void* other);
+    using StringDefaultCtorFn = void (__thiscall*)(void* self);
+    using StringCStrFn = const char* (__thiscall*)(const void* self);
+    using StringAssignCStrFn = void* (__thiscall*)(void* self, const char* str);
+    using StringDtorFn = void (__thiscall*)(void* self);
+    using FullpathFn = char* (__cdecl*)(char* absPath, const char* relPath, size_t maxLength);
+    using OStreamInsertStringFn = void* (__cdecl*)(void* os, const void* str);
+    using OStreamEndlFn = void* (__thiscall*)(void* os, void* manip);
+
+    if (static_cast<uint8_t>(ext_00662E50(pathStr)) == 0) {
+        (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(out, pathStr);
+        return out;
+    }
+
+    uint8_t fullPathStr[28] = {};
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(fullPathStr);
+
+    char absPath[0x104] = {};
+    const char* relPath = (*reinterpret_cast<StringCStrFn*>(&mem_00924FF0))(pathStr);
+    if ((*reinterpret_cast<FullpathFn*>(&mem_009252F0))(absPath, relPath, 0x104) == nullptr) {
+        void* os = ext_00435D00(
+            *reinterpret_cast<void**>(&mem_00924FA0),
+            reinterpret_cast<const char*>(&mem_009877F8)
+        );
+        os = (*reinterpret_cast<OStreamInsertStringFn*>(&mem_00924E94))(os, pathStr);
+        (*reinterpret_cast<OStreamEndlFn*>(&mem_00924E98))(os, *reinterpret_cast<void**>(&mem_00924E90));
+    } else {
+        (*reinterpret_cast<StringAssignCStrFn*>(&mem_00924FD4))(fullPathStr, absPath);
+    }
+
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(out, fullPathStr);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(fullPathStr);
+    return out;
+}
+} // namespace lift_00663760
