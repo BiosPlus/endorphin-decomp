@@ -3599,3 +3599,38 @@ void __cdecl sub_0085FDB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uin
     sleep_fn(1);
 }
 } // namespace lift_0085FDB0
+
+// [0x0085D8D0]
+namespace lift_0085D8D0 {
+extern void ext_0085D860(uint32_t* dst, uint16_t count);
+extern void ext_0085D890(uint32_t* ptr, uint16_t count);
+
+// @name feistelEncryptBlocks
+// @summary Encrypts num_blocks 64-bit blocks in-place using a 16-round Feistel cipher with key rotation.
+void __cdecl sub_0085D8D0(uint32_t* data, uint16_t num_blocks, uint32_t key) {
+    if (num_blocks == 0) {
+        return;
+    }
+
+    uint32_t* block = data;
+    uint16_t remaining = num_blocks;
+
+    do {
+        uint16_t round = 16;
+        do {
+            uint32_t tmp = block[1];
+            ext_0085D860(&tmp, static_cast<uint16_t>(key & 0xf));
+            tmp ^= key;
+            tmp ^= block[0];
+            ext_0085D890(&key, 2);
+            block[0] = block[1];
+            block[1] = tmp;
+            round--;
+        } while (round != 0);
+
+        block += 2;
+        key++;
+        remaining--;
+    } while (remaining != 0);
+}
+} // namespace lift_0085D8D0
