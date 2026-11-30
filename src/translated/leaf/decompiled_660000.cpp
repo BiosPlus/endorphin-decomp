@@ -8302,3 +8302,69 @@ void __thiscall fn_00661F70(void* self, int32_t targetKey) {
     ext_00466BA0(static_cast<uint8_t*>(self) + 0x38, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
 }
 } // namespace lift_00661F70
+
+// [0x00666210]
+namespace lift_00666210 {
+extern void __thiscall ext_00665BD0(void* self, const uint32_t* arg);
+extern void __thiscall ext_00665CA0(void* self);
+extern void* __thiscall ext_00435CC0(void* self, void* a1, void* a2, const uint32_t* a3);
+extern void __thiscall ext_006658F0(void* self, uint32_t n);
+extern uint8_t mem_00925134[];
+
+// @name Unknown::PushOrReplace_00666210
+// @class Unknown
+// @summary Inserts or replaces an element in the internal list based on mode at +0x0C, then drains the front via DrainFront_00665CA0.
+// @field Unknown +0x0C uint32_t mode
+// @field Unknown +0x10 void* list_head_container
+// @field Unknown +0x14 void* list_head
+// @field Unknown +0x18 uint32_t count
+void __thiscall fn_00666210(void* self, uint32_t arg) {
+    uint32_t mode = lift_field<uint32_t>(self, 0x0C);
+    if (mode == 0 || mode == 1) {
+        void* head = lift_field<void*>(self, 0x14);
+        void* prev = lift_field<void*>(head, 0x04);
+        void* list_obj = static_cast<char*>(self) + 0x10;
+        void* node = ext_00435CC0(list_obj, head, prev, &arg);
+        ext_006658F0(list_obj, 1);
+        lift_field<void*>(head, 0x04) = node;
+        void* node_prev = lift_field<void*>(node, 0x04);
+        lift_field<void*>(node_prev, 0x00) = node;
+        if (mode == 1) {
+            lift_field<uint32_t>(self, 0x0C) = 2;
+        }
+    } else if (mode == 2) {
+        if (lift_field<uint32_t>(self, 0x18) == 0) {
+            ext_00665BD0(static_cast<char*>(self) + 0x10, &arg);
+        } else {
+            using InvalidParamFn = void(__cdecl*)();
+            auto invalid_param = *reinterpret_cast<InvalidParamFn*>(mem_00925134);
+
+            void* head = lift_field<void*>(self, 0x14);
+            void* node = lift_field<void*>(head, 0x04);
+            if (node == head) {
+                invalid_param();
+            }
+            if (node == lift_field<void*>(self, 0x14)) {
+                invalid_param();
+            }
+            void* elem = lift_field<void*>(node, 0x08);
+            if (elem != nullptr) {
+                using VSlot0Fn = void(__thiscall*)(void*, int);
+                VSlot0Fn vfn = (*reinterpret_cast<VSlot0Fn**>(elem))[0];
+                vfn(elem, 1);
+            }
+
+            head = lift_field<void*>(self, 0x14);
+            node = lift_field<void*>(head, 0x04);
+            if (node == head) {
+                invalid_param();
+            }
+            if (node == lift_field<void*>(self, 0x14)) {
+                invalid_param();
+            }
+            lift_field<uint32_t>(node, 0x08) = arg;
+        }
+    }
+    ext_00665CA0(self);
+}
+} // namespace lift_00666210
