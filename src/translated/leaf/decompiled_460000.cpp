@@ -5633,3 +5633,34 @@ void __thiscall sub_00462C80(void* self, void* str)
     ext_00447500(target, (DWORD)(uintptr_t)c_str(str));
 }
 } // namespace lift_00462C80
+
+// [0x004686A0] sub_004686A0 (109 bytes)
+namespace lift_004686A0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl; takes a size and returns a freshly allocated pointer (0x14 bytes requested here).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0048DFF0: Unknown::InitWithVectorElement (Sets the vtable, stores the argument at +0x10, and stores vector element 5 (from the global int32 source) at +0x08; returns self.)
+extern void* ext_0048DFF0(void* self, uint32_t arg);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (Dispatches through the delegate at +0x00 when set; otherwise drains/destroys the argument object based on its state.)
+// thiscall, one stack arg, callee-cleans.
+extern void ext_00666670(void* self, void* arg);
+
+// @name Unknown::forwardClampedAllocation_004686A0
+// @class Unknown
+// @summary Clamps arg0 to be non-negative, allocates a 0x14 object, initializes it with the clamped value when allocation succeeds, then forwards the result to the handler stored at +0x38.
+// @field Unknown +0x38 uint32_t handler
+void fn_004686A0(void* self, int32_t arg0) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    const uint32_t value = (arg0 < 0) ? 0u : static_cast<uint32_t>(arg0);
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x14);
+    if (allocated != nullptr) {
+        result = ext_0048DFF0(allocated, value);
+    }
+
+    const uint32_t handlerAddr = lift_field<uint32_t>(self, 0x38);
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
+}
+} // namespace lift_004686A0

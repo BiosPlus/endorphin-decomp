@@ -1643,6 +1643,7 @@ struct Unknown_Fields {
     // +0x38  float                    field_0x38_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  flag38  (evidence: 0x004F09F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  gateFlag  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 handler  (evidence: 0x004686A0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void* field_0x38 (subobject whose vtable slot 0x74 is invoked)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x38
     // +0x38  void**                   itemsEnd  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x38
     // +0x38  float                    m32  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x38
