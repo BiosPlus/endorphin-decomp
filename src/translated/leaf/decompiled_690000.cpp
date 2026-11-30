@@ -3050,3 +3050,47 @@ void* fn_006977E0(void* self, uint32_t arg1, float arg2) {
     return self;
 }
 } // namespace lift_006977E0
+
+// [0x00695240] sub_00695240 (172 bytes)
+namespace lift_00695240 {
+// @name Unknown::twistMersenneState_00695240
+// @class Unknown
+// @summary MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.
+// @field Unknown +0x000 uint32_t state[624]
+// @field Unknown +0x9C0 uint32_t next
+// @field Unknown +0x9C4 int32_t left
+
+namespace {
+
+// One MT19937 twist step: combines the high bit of `cur` with the low 31 bits
+// of `nxt`, shifts right, and XORs in `far` and the MATRIX_A constant when the
+// low bit of `nxt` is set.
+inline uint32_t mt_twist(uint32_t far, uint32_t cur, uint32_t nxt) {
+    const uint32_t y = (cur & 0x80000000u) | (nxt & 0x7FFFFFFFu);
+    const uint32_t mag = (nxt & 1u) ? 0x9908B0DFu : 0u;
+    return far ^ (y >> 1) ^ mag;
+}
+
+}  // namespace
+
+void fn_00695240(void* self) {
+    uint32_t* state = static_cast<uint32_t*>(self);
+
+    // Phase 1: words 0..226 use state[i + 397].
+    for (int i = 0; i < 227; ++i) {
+        state[i] = mt_twist(state[i + 397], state[i], state[i + 1]);
+    }
+
+    // Phase 2: words 227..622 use state[i - 227].
+    for (int i = 227; i < 623; ++i) {
+        state[i] = mt_twist(state[i - 227], state[i], state[i + 1]);
+    }
+
+    // Phase 3: last word wraps around to state[0] for its lower bits.
+    state[623] = mt_twist(state[396], state[623], state[0]);
+
+    // Reset the generator's read cursor: left = 624, next = state.
+    lift_field<int32_t>(self, 0x9C4) = 624;
+    lift_field<uint32_t>(self, 0x9C0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+}
+} // namespace lift_00695240

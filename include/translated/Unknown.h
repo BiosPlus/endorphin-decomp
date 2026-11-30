@@ -167,6 +167,7 @@ struct Unknown_Fields {
     // +0x0   void*                    sortedVector  (evidence: 0x004DB7C0, 0x004EE430, 0x0050DDF0, 0x0050DEF0, 0x00524130, 0x005269D0, 0x005929B0, 0x00592BC0, 0x00592C70, 0x00592D20, 0x0059C540, 0x0059C5C0, 0x0059C640, 0x005A6800, 0x005AC0E0, 0x005C2B30, 0x005CD650, 0x005CDCC0, 0x005DDF40, 0x005DDFF0, 0x005DEAF0, 0x005F4CF0, 0x005F4F70, 0x005FB4C0, 0x005FB8E0, 0x005FBAF0, 0x006086D0, 0x00608780, 0x0060B6A0, 0x00628EE0, 0x00629060, 0x0063B590, 0x0063B640, 0x0063B7A0, 0x0063BC70, 0x0063BD20, 0x0063BDD0, 0x0063BF30, 0x0063BFE0, 0x0063C140, 0x0063C350, 0x0063C400, 0x0063C480, 0x0063C500, 0x0063C580, 0x0063C600, 0x0063C680, 0x0063C700, 0x0063C780, 0x0063CCE0, 0x006449E0, 0x00644BF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    sortedVectorPtr  (evidence: 0x004B5D30, 0x005CDB10, 0x005CDB90, 0x005CDC10, 0x005DE2B0, 0x005FBA40, 0x0063BE80, 0x00644A90, 0x00644CA0, 0x00686DB0, 0x0068E6F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    src_x  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 state[624]  (evidence: 0x00695240) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str0  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x0
@@ -2933,7 +2934,9 @@ struct Unknown_Fields {
     // +0x820 void*                    field_0x820  (evidence: 0x0054FCB0)
     // +0x86C uint8_t                  initArg  (evidence: 0x0053BCA0)
     // +0x98C HWND                     hwnd  (evidence: 0x0044DCF0)
-    // +0x9C0 uint8_t                  field_0x9C0  (evidence: 0x00441C10, 0x0044CE90)
+    // +0x9C0 uint8_t                  field_0x9C0  (evidence: 0x00441C10, 0x0044CE90) // CONFLICT: multiple definitions at +0x9C0
+    // +0x9C0 uint32_t                 next  (evidence: 0x00695240) // CONFLICT: multiple definitions at +0x9C0
+    // +0x9C4 int32_t                  left  (evidence: 0x00695240)
     // +0x9D0 int32_t                  resultInt  (evidence: 0x004DE180)
     // +0x9E0 void*                    hwnd  (evidence: 0x0044D840)
     // +0xA80 double                   field_0xa80  (evidence: 0x0071B7E0) // CONFLICT: multiple definitions at +0xA80
