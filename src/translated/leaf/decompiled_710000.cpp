@@ -6404,3 +6404,40 @@ extern double* sub_00715C10(double* out, const uint8_t* mat) {
     return out;
 }
 } // namespace lift_00715C10
+
+// [0x00717AD0]
+namespace lift_00717AD0 {
+extern void* __thiscall ext_00714570(void* self);
+extern void* __thiscall ext_00715E10(void* self, const void* src);
+extern void __cdecl ext_006D80A0(void);
+
+// @name Matrix4d::transpose
+// @class Matrix4d
+// @summary Computes the transpose of a 4x4 double-precision matrix into a new matrix
+// @field Matrix4d +0x00 double[4][4] m
+extern void* __thiscall fn_00717AD0(const void* self, void* out) {
+    alignas(8) double tmp[4][4];
+    ext_00714570(tmp);
+
+    const auto* src = reinterpret_cast<const double(*)[4]>(self);
+    if (static_cast<const void*>(tmp) == self) {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = i + 1; j < 4; ++j) {
+                double t = tmp[i][j];
+                tmp[i][j] = tmp[j][i];
+                tmp[j][i] = t;
+            }
+        }
+    } else {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                tmp[i][j] = src[j][i];
+            }
+        }
+    }
+
+    ext_00715E10(out, tmp);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_00717AD0
