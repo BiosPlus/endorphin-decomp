@@ -6241,3 +6241,61 @@ void* __thiscall sub_0048F980(void* self, uint8_t* arg0, uint32_t arg1) {
     return self;
 }
 } // namespace lift_0048F980
+
+// [0x00484C00]
+namespace lift_00484C00 {
+extern void* __thiscall ext_00596660(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern void __thiscall ext_00483550(void* self, void* node);
+extern void(__cdecl* mem_00925134)(void);
+
+// @name Collector::refresh_00484C00
+// @class Collector
+// @summary Clears the collected node vector at +0x18, queries the source vector via field_0x14->vtbl[3](), and recursively collects each element's node at +0x94.
+// @field Collector +0x14 void* field_0x14
+// @field Collector +0x18 uint8_t[12] collectedNodes
+void __thiscall fn_00484C00(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* outv = self_bytes + 0x18;
+
+    uint8_t* last = *reinterpret_cast<uint8_t**>(outv + 0x8);
+    if (*reinterpret_cast<uint8_t**>(outv + 0x4) > last) {
+        mem_00925134();
+    }
+    uint8_t* first = *reinterpret_cast<uint8_t**>(outv + 0x4);
+    if (first > *reinterpret_cast<uint8_t**>(outv + 0x8)) {
+        mem_00925134();
+    }
+    void* result_iter[2];
+    ext_00596660(outv, result_iter, outv, first, outv, last);
+
+    void* source = *reinterpret_cast<void**>(self_bytes + 0x14);
+    typedef uint8_t*(__thiscall * GetVecFn)(void*);
+    GetVecFn get_vec = reinterpret_cast<GetVecFn>((*reinterpret_cast<void***>(source))[0xC / sizeof(void*)]);
+    uint8_t* srcv = get_vec(source);
+
+    uint8_t* it = *reinterpret_cast<uint8_t**>(srcv + 0x4);
+    if (it > *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(srcv + 0x8);
+        if (*reinterpret_cast<uint8_t**>(srcv + 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(it);
+        void* node = *reinterpret_cast<void**>(elem + 0x94);
+        ext_00483550(self, node);
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00484C00
