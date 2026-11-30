@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <string>
 #include <new>
+#include <cstring>
 
 // [0x005DF1F0] AnimatableTransform::vfunc_15 (30 bytes)
 namespace lift_005DF1F0 {
@@ -581,3 +582,52 @@ void __thiscall fn_0058A5F0(void* self, void* map) {
     reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x38 / 4])(self);
 }
 } // namespace lift_0058A5F0
+
+// [0x00586EC0]
+namespace lift_00586EC0 {
+extern void ext_0067DDB0(void* self);
+extern void ext_00586D00(void* self);
+extern int32_t mem_00B40640;
+
+// @name AnimatableTransform::vfunc_2_off_C
+// @class AnimatableTransform
+// @summary Translates the transform matrix by a 3D vector, resets its 3x3 rotation to identity, updates the subtree flag, and copies the 64-byte matrix if slot 7 returns true.
+// @field AnimatableTransform +0x04 void** TransformInterface_vptr
+void fn_00586EC0(void* self, const float* delta) {
+    using VFnSlot4 = void (*)(void* self, void* out, int32_t zero, int32_t g);
+    using VFnSlot0 = void (*)(void* self, int32_t zero, void* out, int32_t g);
+    using VFnSlot7 = uint8_t (*)(void* self);
+    using VFnSlot3 = void* (*)(void* self, int32_t g);
+    using VFnSlot11 = void* (*)(void* self);
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0xC;
+    uint8_t* ti = reinterpret_cast<uint8_t*>(self) - 0x8;
+    alignas(4) uint8_t out[64] = {};
+
+    {
+        void** vt = *reinterpret_cast<void***>(ti);
+        reinterpret_cast<VFnSlot4>(vt[4])(ti, out, 0, mem_00B40640);
+    }
+
+    float* trans = reinterpret_cast<float*>(out + 0x30);
+    trans[0] += delta[0];
+    trans[1] += delta[1];
+    trans[2] += delta[2];
+
+    ext_0067DDB0(out);
+
+    {
+        void** vt = *reinterpret_cast<void***>(ti);
+        reinterpret_cast<VFnSlot0>(vt[0])(ti, 0, out, mem_00B40640);
+    }
+
+    ext_00586D00(base);
+
+    void** vt = *reinterpret_cast<void***>(ti);
+    if (reinterpret_cast<VFnSlot7>(vt[7])(ti) != 0) {
+        void* src = reinterpret_cast<VFnSlot3>(vt[3])(ti, mem_00B40640);
+        void* dst = reinterpret_cast<VFnSlot11>(vt[11])(ti);
+        std::memcpy(dst, src, 64);
+    }
+}
+} // namespace lift_00586EC0

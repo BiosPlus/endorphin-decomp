@@ -13,6 +13,7 @@ struct AnimatableTransform_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00535610, 0x00545B80, 0x0058A670, 0x00593680, 0x00593D00, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t*                vtable  (evidence: 0x005851B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00402060, 0x00585170, 0x0058A550, 0x0058A670, 0x00593C80, 0x0065F480) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void**                   TransformInterface_vptr  (evidence: 0x00586EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    child  (evidence: 0x00528C10) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004020E0, 0x00528C50, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subobject  (evidence: 0x00528C30, 0x00535610) // CONFLICT: multiple definitions at +0x4
