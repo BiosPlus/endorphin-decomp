@@ -3465,3 +3465,67 @@ void fn_005DCA20(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_005DCA20
+
+// [0x005DF0E0]
+namespace lift_005DF0E0 {
+// @name Unknown::RegisterStaticNameTable_005DF0E0
+// @summary Initializes a temporary vector handle from a1 via ext_005DEFA0, inserts fifteen fixed names into it, and delegates to ext_005DF030(a1).
+
+
+
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F808;
+extern uint32_t mem_00A9F550;
+extern uint32_t mem_00A9F668;
+extern uint32_t mem_00A9F45C;
+extern uint32_t mem_00A9F460;
+extern uint32_t mem_00A9F9A8;
+extern uint32_t mem_00A9F870;
+extern uint32_t mem_00A9F698;
+extern uint32_t mem_00A9F47C;
+
+extern void* ext_005DEFA0(void* self, uint32_t* out, const void* arg2);
+extern void ext_005DE4C0(void* self, const char* a1);
+extern void ext_005DE570(void* self, const char* a1);
+extern void ext_005DE620(void* self, const char* a1);
+extern void ext_005DE6D0(void* self, const char* a1);
+extern void ext_005DE780(void* self, const char* a1);
+extern void ext_005DE830(void* self, const char* name);
+extern void ext_005DE8E0(void* self, const char* a1);
+extern void ext_005DE990(void* self, const char* name);
+extern void ext_005DEA40(void* self, const char* name);
+extern void ext_005DEAF0(void* self, const char* name);
+extern void ext_005DEBA0(void* self, const char* s);
+extern void ext_005DEC50(void* self, const char* name);
+extern void ext_005DED00(void* self, const char* name);
+extern void ext_005DEDB0(void* self, const char* name);
+extern void ext_005DEE60(void* self, const char* name);
+extern void ext_005DF030(void* a1);
+
+static inline const char* as_cstr(uint32_t va) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+}
+
+void fn_005DF0E0(void* a1) {
+    uint32_t vec_handle = 0;
+    ext_005DEFA0(a1, &vec_handle, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00945310u)));
+
+    ext_005DE4C0(&vec_handle, as_cstr(mem_00A9FA6C));
+    ext_005DE570(&vec_handle, as_cstr(mem_00A9F808));
+    ext_005DE620(&vec_handle, as_cstr(0x00968D6Cu));
+    ext_005DE6D0(&vec_handle, as_cstr(mem_00A9F550));
+    ext_005DE780(&vec_handle, as_cstr(mem_00A9F668));
+    ext_005DE830(&vec_handle, as_cstr(mem_00A9F45C));
+    ext_005DE8E0(&vec_handle, as_cstr(mem_00A9F460));
+    ext_005DE990(&vec_handle, as_cstr(mem_00A9F9A8));
+    ext_005DEA40(&vec_handle, as_cstr(0x00968D5Cu));
+    ext_005DEAF0(&vec_handle, as_cstr(mem_00A9F870));
+    ext_005DEBA0(&vec_handle, as_cstr(mem_00A9F698));
+    ext_005DEC50(&vec_handle, as_cstr(mem_00A9F47C));
+    ext_005DED00(&vec_handle, as_cstr(0x00968D50u));
+    ext_005DEDB0(&vec_handle, as_cstr(0x00965D20u));
+    ext_005DEE60(&vec_handle, as_cstr(0x00968D40u));
+
+    ext_005DF030(a1);
+}
+} // namespace lift_005DF0E0
