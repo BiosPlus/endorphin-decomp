@@ -6080,3 +6080,44 @@ uint32_t fn_0041604C(void* self, uint32_t edx_in, uint32_t eax_in, uint32_t stac
     return ext_00415D50(packed, kFactor);
 }
 } // namespace lift_0041604C
+
+// [0x00415FBA] scaled COLOR_3DFACE (index 15) by the 0.9f constant.
+namespace lift_00415FB3 {
+// Known callee 0x00415D50: ScaleRgbByFactor_00415D50 (Clamps a float factor to [0,1] (NaN -> 1) and scales the three low bytes of the packed DWORD (bits 23..16, 15..8, 7..0) by it, truncating toward zero; returns the rebuilt DWORD.)
+extern uint32_t ext_00415D50(uint32_t packed, float factor);
+extern int mem_0092C8BC;
+extern int mem_00925680;
+extern int mem_0092C8C4;
+
+typedef uint32_t(__stdcall* GetSysColorFn)(int index);
+
+static uint32_t scaleSysColor_00415FBA() {
+    const float factor = *reinterpret_cast<const float*>(&mem_0092C8BC);
+    GetSysColorFn getSysColor = *reinterpret_cast<GetSysColorFn*>(&mem_00925680);
+    const uint32_t color = getSysColor(15);
+    return ext_00415D50(color, factor);
+}
+
+// [0x00415FB3] sub_00415FB3 (67 bytes)
+// @name Unknown::followSysColorChain_00415FB3
+// @class Unknown
+// @summary Follows a this->+0x54 chain (stop at -1) or, at the -1 end, returns GetSysColor(15); stdcall ret 4.
+// @field Unknown +0x54 int32_t field_0x54
+uint32_t fn_00415FB3(void* self, uint32_t eaxFlag) {
+    (void)&mem_0092C8C4; // rdata 0.75f constant: referenced by metadata only, not in these bytes.
+
+    if (eaxFlag == 0) {
+        // je 0x415FF6 leaves this 67-byte span (next code), so no return path is modeled here.
+        return scaleSysColor_00415FBA();
+    }
+
+    uint32_t ecx = lift_field<uint32_t>(self, 0x54);
+    if (ecx != 0xFFFFFFFFu) {
+        return ecx; // 0x415FB3: mov eax, ecx; ret 4
+    }
+
+    // 0x415FE6: tail-jump to GetSysColor with index 15 (stdcall cleans the one arg).
+    GetSysColorFn getSysColor = *reinterpret_cast<GetSysColorFn*>(&mem_00925680);
+    return getSysColor(15);
+}
+} // namespace lift_00415FB3
