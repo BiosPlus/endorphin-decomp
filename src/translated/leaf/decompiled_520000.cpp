@@ -4223,3 +4223,41 @@ void fn_00526BE0(void* self) {
     ext_00506090(self);
 }
 } // namespace lift_00526BE0
+
+// [0x00523160] sub_00523160 (134 bytes)
+namespace lift_00523160 {
+// Known callee 0x00505DC0: Unknown::DestroyElementsAndReset_00505DC0 (Destroys each 0x28-byte element in the vector at this+0x4..this+0x8 via its vtable slot 0 (deleting flag 0), frees the storage, and clears begin/end/capacity.)
+extern void ext_00505DC0(void* self);
+// Known callee 0x00526BE0: Unknown::initAndTeardownSubobjects_00526BE0 (Sets the vtable, releases the std::string at +0xA4 via its MSVCP80 IAT slot, resets the entry buffers at +0x60, clears the OwnedPointerRanges at +0x4C and +0x38, then runs the destructor on self.)
+extern void ext_00526BE0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* arg);
+
+// @name Unknown::resetAndTeardown_00523160
+// @class Unknown
+// @summary Resets the object's vtable, destroys the element vector at +0xDC, releases the owned handle at +0xD0 (if set), clears its slots, and runs the base teardown.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xD8 uint32_t field_0xD8
+void fn_00523160(void* self) {
+    // Vtable pointer for this class (0x0094F74C).
+    lift_field<uint32_t>(self, 0x00) = 0x0094F74Cu;
+
+    // Destroy the element vector embedded at this+0xDC.
+    ext_00505DC0(static_cast<uint8_t*>(self) + 0xDC);
+
+    // Release the handle at +0xD0 if it is non-null.
+    uint32_t handle = lift_field<uint32_t>(self, 0xD0);
+    if (handle != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)));
+    }
+
+    lift_field<uint32_t>(self, 0xD0) = 0;
+    lift_field<uint32_t>(self, 0xD4) = 0;
+    lift_field<uint32_t>(self, 0xD8) = 0;
+
+    // Base teardown on self.
+    ext_00526BE0(self);
+}
+} // namespace lift_00523160
