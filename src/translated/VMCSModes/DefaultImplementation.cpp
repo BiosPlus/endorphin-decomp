@@ -2087,3 +2087,106 @@ void __thiscall fn_004F9F00(void* self, const void* arg1, void* arg2, uint8_t ar
     } while (esi <= lift_field<uint32_t>(sub, 0x20));
 }
 } // namespace lift_004F9F00
+
+// [0x004FBCA0]
+namespace lift_004FBCA0 {
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern bool __thiscall ext_00492540(void* self);
+extern void __thiscall ext_00472350(void* self);
+extern int __thiscall ext_00492590(void* self);
+extern uint32_t __thiscall ext_0052F600(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+extern void* __thiscall ext_006AD190(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_005B11F0(void* self);
+extern void __thiscall ext_0046F930(void* self);
+
+extern uint32_t mem_00AD89B4;
+
+// @name VMCSModes::DefaultImplementation::vfunc_5
+// @class VMCSModes::DefaultImplementation
+// @summary Updates active mode state, dispatches mode-specific vfunc, and manages stop/timer guard.
+// @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
+template <typename Fn>
+static inline Fn lift_vcall(void* obj, size_t offset) {
+    void** vtable = lift_field<void**>(obj, 0);
+    return reinterpret_cast<Fn>(vtable[offset / sizeof(void*)]);
+}
+
+void __thiscall fn_004FBCA0(void* self) {
+    void* delegate = lift_field<void*>(self, 0x8);
+    void* obj14 = lift_field<void*>(delegate, 0x14);
+    void* obj30 = lift_field<void*>(obj14, 0x30);
+
+    using VFuncB4 = void* (__thiscall*)(void*);
+    void* modeObj = lift_vcall<VFuncB4>(obj30, 0xb4)(obj30);
+    if (!modeObj) {
+        return;
+    }
+
+    uint32_t modeVal = lift_field<uint32_t>(modeObj, 0x38);
+    bool isMode6 = (modeVal == 6);
+
+    void* g1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* anim1 = ext_006AD940(lift_field<void*>(g1, 0x26c));
+    if (!ext_00492540(anim1) && !isMode6) {
+        return;
+    }
+
+    void* guardObj = lift_field<void*>(lift_field<void*>(self, 0x8), 0x14);
+    if (guardObj != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guardObj, 0x153) = 1;
+            ext_00472350(guardObj);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    lift_vcall<VFuncB4>(self, 0xb4)(self);
+
+    void* g2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* anim2 = ext_006AD940(lift_field<void*>(g2, 0x26c));
+    if (ext_00492590(anim2)) {
+        uint32_t vec[4] = {0, 0, 0, 0};
+        uint32_t val = ext_0052F600(anim2);
+        ext_0041A920(&vec[1], &val);
+
+        void* sc = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x8), 0x14));
+        using VFunc98Ptr = void (__thiscall*)(void*, void*);
+        lift_vcall<VFunc98Ptr>(sc, 0x98)(sc, &vec[0]);
+
+        if (vec[1] != 0) {
+            ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[1])));
+        }
+    } else {
+        void* obj34 = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x8), 0x14), 0x34);
+        void* r = ext_005B11F0(obj34);
+        using VFunc1C = uint32_t (__thiscall*)(void*);
+        uint32_t val = lift_vcall<VFunc1C>(r, 0x1c)(r);
+
+        void* sc = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x8), 0x14));
+        using VFunc98Val = void (__thiscall*)(void*, uint32_t);
+        lift_vcall<VFunc98Val>(sc, 0x98)(sc, val);
+    }
+
+    using VFuncSelf = void (__thiscall*)(void*);
+    if (modeVal == 1) {
+        lift_vcall<VFuncSelf>(self, 0xd4)(self);
+    } else if (modeVal == 2) {
+        lift_vcall<VFuncSelf>(self, 0xcc)(self);
+    } else if (modeVal == 3) {
+        lift_vcall<VFuncSelf>(self, 0xc8)(self);
+    } else if (modeVal == 4) {
+        lift_vcall<VFuncSelf>(self, 0xbc)(self);
+    }
+
+    if (guardObj != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guardObj, 0x153) = 0;
+            ext_0046F930(guardObj);
+        }
+    }
+}
+} // namespace lift_004FBCA0
