@@ -50,3 +50,22 @@ void __thiscall VMCActionApp_vfunc_23(void* self) {
     ext_006A69A6(self);
 }
 } // namespace lift_00464740
+
+// [0x00465850] VMCActionApp::vfunc_24 (44 bytes)
+namespace lift_00465850 {
+extern uint32_t mem_00ACDB40;
+extern void ext_004650B0(void* arg);
+extern void ext_00464710(void* self, void* arg);
+extern void ext_006A6A00(void* self, void* arg);
+
+// @name VMCActionApp::vfunc_24
+// @class VMCActionApp
+// @summary Conditionally invokes two helpers when mem_00ACDB40 is nonzero, then forwards to MFC80!ord_5213.
+void fn_00465850(void* self, void* arg) {
+    if (mem_00ACDB40 != 0) {
+        ext_004650B0(arg);
+        ext_00464710(self, arg);
+    }
+    ext_006A6A00(self, arg);
+}
+} // namespace lift_00465850
