@@ -5669,3 +5669,52 @@ extern void __fastcall sub_0041B860(void* self) {
     ((void (__fastcall *)(void*))ext_006A619C)(p);
 }
 } // namespace lift_0041B860
+
+// [0x004111C0]
+namespace lift_004111C0 {
+extern int __thiscall ext_00412CC0(void* self);
+extern uint32_t __thiscall ext_00412E60(void* self, int32_t index);
+extern void __thiscall ext_00413710(void* self, void* arg);
+extern void* __thiscall ext_0043BB40(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __thiscall ext_0043DC90(void* self, int32_t arg1);
+extern void __thiscall ext_00410D40(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern uint8_t mem_00925688[];
+extern uint8_t mem_0092568C[];
+extern uint8_t mem_008A7A5B[];
+
+// @name Container::growToIndex
+// @class Container
+// @summary Appends new elements until the container holds index+1 entries, refreshes the window, then returns the element at index.
+// @field Container +0x30 void* view
+// @field Container +0x50 uint32_t owner_id
+uint32_t __thiscall fn_004111C0(void* self, int32_t index)
+{
+    (void)&mem_008A7A5B;
+    typedef int (__stdcall *InvalidateRectFn)(uint32_t, const void*, int);
+    typedef int (__stdcall *UpdateWindowFn)(uint32_t);
+
+    int cur = ext_00412CC0(self);
+    int count = index - cur + 1;
+    if (count > 0) {
+        do {
+            void* mem = ext_006A5C62(0x40);
+            void* obj = 0;
+            if (mem) {
+                obj = ext_0043BB40(mem, 0, (uint32_t)(uintptr_t)self,
+                                   lift_field<uint32_t>(self, 0x50));
+            }
+            ext_00413710(self, obj);
+        } while (--count != 0);
+
+        ext_00410D40(self);
+        void* view = lift_field<void*>(self, 0x30);
+        uint32_t hwnd = lift_field<uint32_t>(view, 0x20);
+        (*(InvalidateRectFn*)mem_00925688)(hwnd, 0, 1);
+        view = lift_field<void*>(self, 0x30);
+        (*(UpdateWindowFn*)mem_0092568C)(lift_field<uint32_t>(view, 0x20));
+        ext_0043DC90(lift_field<void*>(self, 0x30), -1);
+    }
+    return ext_00412E60(self, index);
+}
+} // namespace lift_004111C0
