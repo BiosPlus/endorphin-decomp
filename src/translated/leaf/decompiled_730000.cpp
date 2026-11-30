@@ -1880,3 +1880,60 @@ extern bool __thiscall fn_00736E20(void* self, void* target) {
     return true;
 }
 } // namespace lift_00736E20
+
+// [0x00731DE0]
+namespace lift_00731DE0 {
+// @name loadSelectionAndItems
+// @summary Loads a numeric value and a list of string items from the subobject at +0xAC into the target object, replacing its existing items.
+// @field Unknown +0xAC void* field_0xAC
+
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern uint32_t __thiscall ext_006E9B00(void* self, int32_t value);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_006E9BB0(void* self, const char* s);
+extern void __thiscall ext_00726840(void* self);
+
+bool __thiscall fn_00731DE0(void* self, void* target) {
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t val = ext_00726B40(sub, 0x00AAD450u, 0u);
+    ext_006E9B00(target, static_cast<int32_t>(val));
+
+    uint8_t* arr = static_cast<uint8_t*>(target) + 0x0C;
+    uint32_t count = lift_field<uint32_t>(target, 0x0C);
+    if (count != 0) {
+        void** items = lift_field<void**>(arr, 0x10);
+        do {
+            --count;
+            void* item = items[count];
+            if (item != nullptr) {
+                ext_006B9D70(item);
+                ext_006A5C5C(item);
+            }
+        } while (count != 0);
+    }
+    ext_006D2250(arr);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (ext_00726770(sub, 0x00AAD440u)) {
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t itemCount = ext_00726900(sub);
+        if (itemCount != 0) {
+            do {
+                sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+                const char* s = ext_00726A40(sub);
+                ext_006E9BB0(target, s);
+                --itemCount;
+            } while (itemCount != 0);
+        }
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_00726840(sub);
+    }
+
+    return true;
+}
+} // namespace lift_00731DE0
