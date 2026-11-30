@@ -6392,3 +6392,103 @@ uint32_t* __stdcall fn_00593F90(uint32_t* out, void* symbolName, void* name) {
     return out;
 }
 } // namespace lift_00593F90
+
+// [0x0059D930]
+namespace lift_0059D930 {
+// @name makeUniqueName_0059D930
+// @summary Normalizes a name string, checks if it is already unique, and if not trims trailing characters and appends an incrementing zero-padded index until unique.
+
+extern int __cdecl ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first);
+extern int32_t __stdcall ext_00594000(void* arg);
+extern int32_t __fastcall ext_00594630(void* self);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+
+extern int mem_00924FE0;           // MSVCP80!basic_string::basic_string(const basic_string&)
+extern int mem_00924FC8;           // MSVCP80!operator!=(const basic_string&, const char*)
+extern int mem_00924EC4;           // pointer to std::string::npos
+extern int mem_00924EC8;           // MSVCP80!basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;           // MSVCP80!basic_string::substr(size_t, size_t) const
+extern int mem_00924FDC;           // MSVCP80!basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;           // MSVCP80!basic_string::~basic_string()
+extern int mem_00924ED0;           // MSVCP80!basic_string::operator+=(const char*)
+extern int mem_00924EC0;           // MSVCP80!basic_string::operator+=(char)
+extern int mem_00924FD8;           // MSVCP80!basic_string::operator+=(const basic_string&)
+extern const char mem_0092AB70[];  // find string literal
+extern const char mem_009441DC[];  // replace string literal
+extern const char* mem_0093BEDC;   // comparison string literal pointer
+extern const char mem_0092E3BC[];  // trim character set literal
+extern const char mem_0095DD30[];  // appended literal
+
+void* __stdcall fn_0059D930(void* out, const void* in) {
+    using CopyCtorFn      = void (__thiscall*)(void* self, const void* other);
+    using NotEqCStrFn     = bool (__cdecl*)(const void* lhs, const char* rhs);
+    using FindLastNotOfFn = uint32_t (__thiscall*)(void* self, const char* chars, uint32_t pos);
+    using SubstrFn        = void* (__thiscall*)(void* self, void* ret, uint32_t pos, uint32_t n);
+    using AssignStrFn     = void* (__thiscall*)(void* self, const void* other);
+    using AppendCStrFn    = void* (__thiscall*)(void* self, const char* s);
+    using AppendCharFn    = void* (__thiscall*)(void* self, char c);
+    using AppendStrFn     = void* (__thiscall*)(void* self, const void* other);
+    using DtorFn          = void (__thiscall*)(void* self);
+
+    auto copyCtor      = *reinterpret_cast<CopyCtorFn*>(&mem_00924FE0);
+    auto notEqCStr     = *reinterpret_cast<NotEqCStrFn*>(&mem_00924FC8);
+    auto findLastNotOf = *reinterpret_cast<FindLastNotOfFn*>(&mem_00924EC8);
+    auto substr        = *reinterpret_cast<SubstrFn*>(&mem_00925120);
+    auto assignStr     = *reinterpret_cast<AssignStrFn*>(&mem_00924FDC);
+    auto dtor          = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+    auto appendCStr    = *reinterpret_cast<AppendCStrFn*>(&mem_00924ED0);
+    auto appendChar    = *reinterpret_cast<AppendCharFn*>(&mem_00924EC0);
+    auto appendStr     = *reinterpret_cast<AppendStrFn*>(&mem_00924FD8);
+
+    auto isTaken = [&](void* s) -> bool {
+        int32_t r = ext_00594000(s);
+        return ext_00594630(reinterpret_cast<void*>(static_cast<uintptr_t>(r))) != 0;
+    };
+
+    uint8_t tmp[28] = {};
+    copyCtor(tmp, in);
+    ext_00664A80(tmp, mem_0092AB70, mem_009441DC, false);
+
+    if (!isTaken(tmp) && notEqCStr(tmp, mem_0093BEDC)) {
+        copyCtor(out, tmp);
+        dtor(tmp);
+        return out;
+    }
+
+    const uint32_t npos = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00924EC4));
+
+    uint8_t base[28] = {};
+    copyCtor(base, tmp);
+
+    const uint32_t pos = findLastNotOf(const_cast<void*>(in), mem_0092E3BC, npos);
+    if (static_cast<int32_t>(pos) >= 0) {
+        uint8_t sub_tmp[28] = {};
+        substr(tmp, sub_tmp, 0, pos + 1);
+        assignStr(base, sub_tmp);
+        dtor(sub_tmp);
+    }
+
+    uint8_t cand[28] = {};
+    copyCtor(cand, base);
+    appendCStr(cand, mem_0095DD30);
+
+    int32_t i = 0;
+    while (isTaken(cand)) {
+        assignStr(cand, base);
+        ++i;
+        if (i < 10) {
+            appendChar(cand, '0');
+        }
+        uint8_t num_str[28] = {};
+        void* p_num = ext_00404F00(num_str, i);
+        appendStr(cand, p_num);
+        dtor(num_str);
+    }
+
+    copyCtor(out, cand);
+    dtor(cand);
+    dtor(base);
+    dtor(tmp);
+    return out;
+}
+} // namespace lift_0059D930
