@@ -2676,3 +2676,24 @@ uint32_t fn_0080C940(void* self) {
     return 0;
 }
 } // namespace lift_0080C940
+
+// [0x0080B130]
+namespace lift_0080B130 {
+// @name dateToDaysSinceEpoch
+// @summary Converts a Gregorian date (day, month, year) to days since Unix epoch (1970-01-01), or -1 if month is out of range.
+
+int64_t __cdecl fn_0080B130(int32_t day, int32_t month, int32_t year) {
+    int32_t days = 31 * month + day + 365 * year - 31;
+    if (month <= 2 && month >= 1) {
+        int32_t y = year - 1;
+        int32_t leap_corr = (y / 4) - ((3 * ((y / 100) + 1)) / 4);
+        return static_cast<int64_t>(days + leap_corr - 0xafaa8);
+    }
+    if (month <= 12 && month >= 3) {
+        int32_t leap_corr = (year / 4) - ((3 * ((year / 100) + 1)) / 4);
+        int32_t month_corr = -((4 * month + 23) / 10);
+        return static_cast<int64_t>(days + leap_corr + month_corr - 0xafaa8);
+    }
+    return -1;
+}
+} // namespace lift_0080B130
