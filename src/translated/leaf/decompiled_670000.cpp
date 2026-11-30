@@ -8042,3 +8042,37 @@ void fn_0067DF30(void* self, float a1, float a2, float a3, float a4) {
     ext_0067DB10(self, m);
 }
 } // namespace lift_0067DF30
+
+// [0x0067DFA0] sub_0067DFA0 (121 bytes)
+namespace lift_0067DFA0 {
+// Known callee 0x0067DAD0: sub_0067DAD0 (unlifted; takes one stack pointer, the output buffer).
+extern void ext_0067DAD0(void* self, float* out);
+// Known callee 0x00554420: Unknown::rotateMatrixAxisAngle_00554420
+extern void ext_00554420(void* self, const float* axis, float angle);
+// Known callee 0x0067DB10: copyPacked3x3ToPaddedMatrix
+extern void ext_0067DB10(void* self, const void* src);
+
+// @name Unknown::rotatePaddedMatrixAxisAngle_0067DFA0
+// @class Unknown
+// @summary Builds a 3x3 identity in a stack frame, runs it through ext_0067DAD0, rotates the (x,y,z) axis by angle via ext_00554420, and copies the packed result into the padded matrix at self via ext_0067DB10.
+// Frame model: slots mirror the 4-byte stack offsets S+0x00..S+0x3C from the
+// original prologue (S = esp after the two pushes). slot[1] holds the caller's
+// saved esi in the original; it is unknown here and is left zero.
+void fn_0067DFA0(void* self, float x, float y, float z, float angle, uint32_t /*unused stack arg*/) {
+    float frame[16] = {};
+
+    // Stage axis components at S+0x08..S+0x10.
+    frame[2] = x;
+    frame[3] = y;
+    frame[4] = z;
+
+    // 3x3 identity at S+0x14 (row-major, 9 floats).
+    frame[5] = 1.0f; frame[6] = 0.0f; frame[7] = 0.0f;
+    frame[8] = 0.0f; frame[9] = 1.0f; frame[10] = 0.0f;
+    frame[11] = 0.0f; frame[12] = 0.0f; frame[13] = 1.0f;
+
+    ext_0067DAD0(self, &frame[5]);
+    ext_00554420(&frame[4], &frame[1], angle);
+    ext_0067DB10(self, &frame[2]);
+}
+} // namespace lift_0067DFA0
