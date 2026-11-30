@@ -3219,3 +3219,51 @@ void fn_0086EA60(const void* x, const void* curve, void* out) {
     }
 }
 } // namespace lift_0086EA60
+
+// [0x00869FE0]
+namespace lift_00869FE0 {
+// @name bigint_mul
+// @summary Multiplies two n-limb unsigned 32-bit big integers into a 2n-limb result.
+
+void sub_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n) {
+    uint32_t buf[128];
+    uint32_t out_len = n * 2;
+    for (uint32_t i = 0; i < out_len; ++i) {
+        buf[i] = 0;
+    }
+
+    uint32_t len_a = 0;
+    uint32_t len_b = 0;
+    if (n != 0) {
+        uint32_t i = n;
+        while (i > 0 && a[i - 1] == 0) {
+            --i;
+        }
+        len_a = i;
+
+        uint32_t j = n;
+        while (j > 0 && b[j - 1] == 0) {
+            --j;
+        }
+        len_b = j;
+    }
+
+    for (uint32_t i = 0; i < len_a; ++i) {
+        uint32_t ai = a[i];
+        uint32_t carry = 0;
+        if (ai != 0 && len_b > 0) {
+            for (uint32_t j = 0; j < len_b; ++j) {
+                uint64_t prod = static_cast<uint64_t>(ai) * static_cast<uint64_t>(b[j]);
+                uint64_t sum = static_cast<uint64_t>(buf[i + j]) + carry + prod;
+                buf[i + j] = static_cast<uint32_t>(sum);
+                carry = static_cast<uint32_t>(sum >> 32);
+            }
+        }
+        buf[i + len_b] += carry;
+    }
+
+    for (uint32_t i = 0; i < out_len; ++i) {
+        out[i] = buf[i];
+    }
+}
+} // namespace lift_00869FE0
