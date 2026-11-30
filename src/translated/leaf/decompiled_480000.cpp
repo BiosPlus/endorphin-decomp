@@ -8274,3 +8274,60 @@ void* __thiscall fn_00484770(void* self) {
     return result;
 }
 } // namespace lift_00484770
+
+// [0x0048DB80]
+namespace lift_0048DB80 {
+// @name NMData::PoseAnimationEventData::PoseAnimationEventData
+// @class NMData::PoseAnimationEventData
+// @summary Copy-constructs a PoseAnimationEventData from another instance, copying its AnimationEventData base, setting vtables, copying its string and PoseData members, and initializing trailing fields.
+// @field NMData::PoseAnimationEventData +0x00 uint32_t vftable_0x00
+// @field NMData::PoseAnimationEventData +0x04 uint32_t vftable_0x04
+// @field NMData::PoseAnimationEventData +0x08 uint32_t vftable_0x08
+// @field NMData::PoseAnimationEventData +0x0C uint32_t vftable_0x0C
+// @field NMData::PoseAnimationEventData +0x150 uint32_t vftable_0x150
+// @field NMData::PoseAnimationEventData +0x154 uint32_t vftable_0x154
+// @field NMData::PoseAnimationEventData +0x158 uint32_t vftable_0x158
+// @field NMData::PoseAnimationEventData +0x180 char[0x1C] field_0x180
+// @field NMData::PoseAnimationEventData +0x19C uint8_t[0x84] pose_data
+// @field NMData::PoseAnimationEventData +0x220 float field_0x220
+// @field NMData::PoseAnimationEventData +0x224 uint8_t[0xC] field_0x224
+// @field NMData::PoseAnimationEventData +0x230 uint8_t field_0x230
+// @field NMData::PoseAnimationEventData +0x234 uint32_t field_0x234
+
+
+extern void* __thiscall ext_004C32A0(void* self, const void* other);
+extern void* __thiscall ext_0048C080(void* self, const void* other);
+extern void* __thiscall ext_004E9DB0(void* self);
+extern uint32_t mem_00924FE0;
+
+void* __thiscall sub_0048DB80(void* self, const void* other) {
+    using StdStringCopyCtor = void* (__thiscall*)(void*, const void*);
+
+    ext_004C32A0(self, other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0093E39C;
+    lift_field<uint32_t>(self, 0x04) = 0x0093E354;
+    lift_field<uint32_t>(self, 0x08) = 0x0093E314;
+    lift_field<uint32_t>(self, 0x0C) = 0x0093E2C4;
+    lift_field<uint32_t>(self, 0x150) = 0x0093E2AC;
+    lift_field<uint32_t>(self, 0x154) = 0x0093E29C;
+    lift_field<uint32_t>(self, 0x158) = 0x0093E270;
+
+    reinterpret_cast<StdStringCopyCtor>(mem_00924FE0)(
+        static_cast<uint8_t*>(self) + 0x180,
+        static_cast<const uint8_t*>(other) + 0x180);
+
+    ext_0048C080(
+        static_cast<uint8_t*>(self) + 0x19C,
+        static_cast<const uint8_t*>(other) + 0x19C);
+
+    lift_field<float>(self, 0x220) = lift_field<const float>(other, 0x220);
+
+    ext_004E9DB0(static_cast<uint8_t*>(self) + 0x224);
+
+    lift_field<uint8_t>(self, 0x230) = 0;
+    lift_field<uint32_t>(self, 0x234) = 0;
+
+    return self;
+}
+} // namespace lift_0048DB80
