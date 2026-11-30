@@ -5708,3 +5708,40 @@ void fn_00468D60(void* self, uint32_t arg1, uint32_t arg2) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_00468D60
+
+// [0x00468DF0]
+namespace lift_00468DF0 {
+extern int32_t ext_00594000(void);
+extern void* ext_006A5C62(uint32_t size);
+void* ext_0048F740(void* self, uint32_t arg1, uint8_t arg2, uint32_t arg3);
+extern void ext_00666670(void* self, void* arg0);
+
+// @name Unknown::allocForwardIfChanged_00468DF0
+// @class Unknown
+// @summary If the byte at arg0+0x17c differs from arg1's low byte, allocates a 0x2C object, initializes it from the global object's +0x26c value, arg1 and arg0, then forwards the result to the handler at self+0x38.
+// @field Unknown +0x38 uint32_t field_0x38
+void fn_00468DF0(void* self, uint32_t arg0, uint32_t arg1) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    // Global object lookup (sub_00594000); its +0x26c value is read unconditionally.
+    const uint32_t globalAddr = static_cast<uint32_t>(ext_00594000());
+    uint8_t* global = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(globalAddr));
+    const uint32_t esiVal = lift_field<uint32_t>(global, 0x26c);
+
+    uint8_t* arg0Obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(arg0));
+    if (lift_field<uint8_t>(arg0Obj, 0x17c) == static_cast<uint8_t>(arg1)) {
+        return;
+    }
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x2c);
+    if (allocated != nullptr) {
+        result = ext_0048F740(allocated, esiVal, static_cast<uint8_t>(arg1), arg0);
+    }
+
+    const uint32_t handlerAddr = lift_field<uint32_t>(obj, 0x38);
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
+}
+} // namespace lift_00468DF0
