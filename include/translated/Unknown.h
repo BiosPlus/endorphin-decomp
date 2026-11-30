@@ -2363,7 +2363,7 @@ struct Unknown_Fields {
     // +0x74  uint8_t[0x40]            field_0x74  (evidence: 0x00645FB0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t[4]               field_0x74  (evidence: 0x00449C90) // CONFLICT: multiple definitions at +0x74
     // +0x74  void                     field_0x74  (evidence: 0x00441C10, 0x00449D00, 0x0056B360) // CONFLICT: multiple definitions at +0x74
-    // +0x74  void*                    field_0x74  (evidence: 0x004174F0, 0x004188C0, 0x004197A0, 0x00424600, 0x00441C10, 0x00447E30, 0x0044E190, 0x00451180, 0x00462730, 0x00486520, 0x0065E260) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x004174F0, 0x004188C0, 0x004197A0, 0x00424600, 0x00441C10, 0x00447E30, 0x0044E190, 0x00451180, 0x00453390, 0x00462730, 0x00486520, 0x0065E260) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_74  (evidence: 0x004AFD40) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 hwnd  (evidence: 0x006B63B0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 itemData  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x74
@@ -2613,7 +2613,7 @@ struct Unknown_Fields {
     // +0x94  std::string              field_0x94  (evidence: 0x00687540) // CONFLICT: multiple definitions at +0x94
     // +0x94  u8                       field_0x94  (evidence: 0x00456510) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 field_0x94  (evidence: 0x0043CCB0, 0x0049F300, 0x004A6E20, 0x004E7F30, 0x00587650, 0x005ECBA0, 0x0060B460, 0x006667E0, 0x006669B0, 0x006751B0, 0x006B0770, 0x007C8490, 0x007C97C0, 0x007CAF70, 0x007D8860, 0x007DDF30) // CONFLICT: multiple definitions at +0x94
-    // +0x94  uint8_t                  field_0x94  (evidence: 0x005435A0, 0x0055B990, 0x00689E20, 0x006E8BF0, 0x006E8C60, 0x006E8E20, 0x006E9430) // CONFLICT: multiple definitions at +0x94
+    // +0x94  uint8_t                  field_0x94  (evidence: 0x00453390, 0x005435A0, 0x0055B990, 0x00689E20, 0x006E8BF0, 0x006E8C60, 0x006E8E20, 0x006E9430) // CONFLICT: multiple definitions at +0x94
     // +0x94  void*                    field_0x94  (evidence: 0x00486520, 0x00584B10, 0x00666CB0, 0x006744B0, 0x006CA140, 0x006E8B50) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 flags  (evidence: 0x00457460) // CONFLICT: multiple definitions at +0x94
     // +0x94  HWND                     hwnd  (evidence: 0x00455860) // CONFLICT: multiple definitions at +0x94

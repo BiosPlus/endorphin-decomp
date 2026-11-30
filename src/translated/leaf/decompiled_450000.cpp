@@ -4979,3 +4979,35 @@ void fn_00454E80(void* self, void* pDC) {
     ext_006A5FF2(fontObj);
 }
 } // namespace lift_00454E80
+
+// [0x00453390]
+namespace lift_00453390 {
+// @name Unknown::makeUniqueName_00453390
+// @class Unknown
+// @summary Copies key into out_str, populates a temporary string vector from field_0x94 and field_0x74, and makes out_str unique against that list.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x94 uint8_t field_0x94
+
+
+extern void ext_00495F90(void* out_vec, const void* target_name, void* container);
+extern void ext_00662880(void* container, void* key);
+extern void __thiscall ext_004026E0(void* this_ptr);
+
+extern uint32_t mem_00924FE0;
+
+void* __thiscall fn_00453390(void* self, void* out_str, const void* key) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    reinterpret_cast<void* (__thiscall*)(void*, const void*)>(mem_00924FE0)(out_str, key);
+
+    uint32_t vec[4] = {0, 0, 0, 0};
+    void* container = *reinterpret_cast<void**>(base + 0x74);
+    const void* target_name = base + 0x94;
+
+    ext_00495F90(vec, target_name, container);
+    ext_00662880(vec, out_str);
+    ext_004026E0(vec);
+
+    return out_str;
+}
+} // namespace lift_00453390
