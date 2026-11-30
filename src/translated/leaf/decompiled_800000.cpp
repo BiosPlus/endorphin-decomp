@@ -4131,3 +4131,85 @@ extern void fn_008041C0(float* out, float threshold, const void* obj) {
     ext_00803BB0(best_ptr, out);
 }
 } // namespace lift_008041C0
+
+// [0x00806AB0]
+namespace lift_00806AB0 {
+// @name BitStreamCtx::readBytes
+// @class BitStreamCtx
+// @summary Reads a byte range from a bit-stream context, handling unaligned head/tail bytes and 8-byte aligned bulk transfers.
+// @field BitStreamCtx +0x4c uint8_t flags
+
+extern uint16_t ext_008070E0(uint16_t op, uint8_t* ctx, uint16_t width, uint32_t bits, uint32_t param);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern void* ext_0080B590(void* dst, const void* src, size_t n);
+
+uint32_t fn_00806AB0(uint8_t* ctx, uint32_t offset, uint32_t size, uint8_t* dst) {
+    if (size == 0) {
+        return 0;
+    }
+
+    uint8_t local_buf[8];
+    uint16_t op = (lift_field<uint8_t>(ctx, 0x4c) & 1) ? 0x17 : 0x24;
+
+    if (offset & 1) {
+        uint16_t err = ext_008070E0(op, ctx, static_cast<uint16_t>((offset - 1) >> 1), 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab40bc, err);
+            return ext_0080B060(err);
+        }
+        *dst = local_buf[1];
+        dst++;
+        offset++;
+        size--;
+    }
+
+    if (size > 1) {
+        uint32_t rem8 = size & 7;
+        if (rem8 == 0) {
+            uint32_t aligned = size & ~1u;
+            uint16_t err = ext_008070E0(op, ctx, static_cast<uint16_t>(offset >> 1), aligned, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)));
+            if (err != 0) {
+                ext_0080A800(0xab4140, err);
+                return ext_0080B060(err);
+            }
+            offset += aligned;
+            dst += aligned;
+            size &= 1u;
+        } else {
+            uint32_t bulk = size & ~7u;
+            uint16_t err = ext_008070E0(op, ctx, static_cast<uint16_t>(offset >> 1), bulk, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)));
+            if (err != 0) {
+                ext_0080A800(0xab40e8, err);
+                return ext_0080B060(err);
+            }
+            dst += bulk;
+            offset += bulk;
+            size = rem8;
+            if (size > 1) {
+                uint32_t even_rem = size & ~1u;
+                err = ext_008070E0(op, ctx, static_cast<uint16_t>(offset >> 1), even_rem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+                if (err != 0) {
+                    ext_0080A800(0xab4114, err);
+                    return ext_0080B060(err);
+                }
+                ext_0080B590(dst, local_buf, even_rem);
+                offset += even_rem;
+                dst += even_rem;
+                size &= 1u;
+            }
+        }
+    }
+
+    if (size & 1u) {
+        uint16_t err = ext_008070E0(op, ctx, static_cast<uint16_t>(offset >> 1), 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab416c, err);
+            return ext_0080B060(err);
+        }
+        *dst = local_buf[0];
+    }
+
+    return 0;
+}
+} // namespace lift_00806AB0

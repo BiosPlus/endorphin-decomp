@@ -14,5 +14,6 @@ struct BitStreamCtx_Fields {
     // +0x18  uint16_t                 mode  (evidence: 0x008070E0, 0x00809480, 0x0080A480)
     // +0x1A  uint16_t                 result  (evidence: 0x008070E0)
     // +0x3E  uint16_t                 extraBits  (evidence: 0x008070E0, 0x00809480, 0x0080A480)
+    // +0x4C  uint8_t                  flags  (evidence: 0x00806AB0)
 };
 } // namespace lifted_layout
