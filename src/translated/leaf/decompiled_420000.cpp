@@ -5596,3 +5596,108 @@ void __thiscall fn_00424A10(void* self) {
     reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(&cstr_buf);
 }
 } // namespace lift_00424A10
+
+// [0x00427BF0]
+namespace lift_00427BF0 {
+// @name serializeFilteredEntries
+// @summary Serializes a name string and filtered 0x24-byte entries into an archive node.
+// @field Self +0x00 void* field_0x00
+// @field Self +0x08 char* field_0x08
+// @field Self +0x0C char* field_0x0c
+// @field Self +0x14 char[0x1C] field_0x14
+
+
+void* __thiscall ext_00640110(void* self, uint32_t key);
+void __thiscall ext_00427550(void* self, const char* name);
+bool __thiscall ext_004271F0(void* self, const void* str);
+void* __thiscall ext_006404E0(void* self, uint32_t key);
+void __cdecl ext_00640A80(void* node, uint8_t flag);
+
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F01C;
+extern uint32_t mem_00A9F5A0;
+extern uint32_t mem_00A9F974;
+extern uint32_t mem_00A9F44C;
+extern uint32_t mem_00A9F750;
+
+extern const char* (__thiscall* mem_00924FF0)(const void* self);
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void (__cdecl* mem_00925134)();
+
+void* __thiscall fn_00427BF0(void* self, void* arg0) {
+    char* base = static_cast<char*>(self);
+
+    void* root_name = ext_00640110(arg0, mem_00A9F838);
+    ext_00427550(&root_name, mem_00924FF0(base + 0x14));
+
+    char* cur = *reinterpret_cast<char**>(base + 0x08);
+    char* end = *reinterpret_cast<char**>(base + 0x0C);
+    if (cur > end) {
+        mem_00925134();
+    }
+
+    while (true) {
+        end = *reinterpret_cast<char**>(base + 0x0C);
+        if (*reinterpret_cast<char**>(base + 0x08) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+
+        bool should_emit = false;
+        void* filter_obj = *reinterpret_cast<void**>(base + 0x00);
+        if (filter_obj != nullptr) {
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            char temp_str[0x20];
+            mem_00924FE4(temp_str, *reinterpret_cast<const char**>(cur));
+            should_emit = ext_004271F0(filter_obj, temp_str);
+            mem_00924FF4(temp_str);
+        }
+
+        if (should_emit) {
+            void* child = ext_006404E0(arg0, mem_00A9F01C);
+
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            void* n0 = ext_00640110(child, mem_00A9F838);
+            ext_00427550(&n0, *reinterpret_cast<const char**>(cur));
+
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            void* n1 = ext_00640110(child, mem_00A9F5A0);
+            ext_00640A80(n1, *reinterpret_cast<uint8_t*>(cur + 0x04));
+
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            void* n2 = ext_00640110(child, mem_00A9F974);
+            ext_00640A80(n2, *reinterpret_cast<uint8_t*>(cur + 0x05));
+
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            void* n3 = ext_00640110(child, mem_00A9F44C);
+            ext_00640A80(n3, *reinterpret_cast<uint8_t*>(cur + 0x06));
+
+            if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+                mem_00925134();
+            }
+            void* n4 = ext_00640110(child, mem_00A9F750);
+            ext_00427550(&n4, mem_00924FF0(cur + 0x08));
+        }
+
+        if (cur >= *reinterpret_cast<char**>(base + 0x0C)) {
+            mem_00925134();
+        }
+        cur += 0x24;
+    }
+
+    return arg0;
+}
+} // namespace lift_00427BF0
