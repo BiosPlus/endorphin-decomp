@@ -1766,3 +1766,46 @@ void fn_004FB030(void* self) {
     ext_00469530(delegate, 5, 0);
 }
 } // namespace lift_004FB030
+
+// [0x004FAD60] VMCSModes::DefaultImplementation::vfunc_13 (66 bytes)
+namespace lift_004FAD60 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch
+extern void __thiscall ext_004667A0(void* self, uint32_t index);
+// Known callee 0x00594000: sub_00594000 (returns global int32 value from mem_00B40D08)
+extern int32_t __cdecl ext_00594000(void);
+// Known callee 0x00493F60: auto-lifted clone of 0x00493DA0 (forwardVirtual0x150IfNonNull)
+extern uint32_t __thiscall ext_00493F60(void* self, uint32_t arg);
+extern int mem_00AEA98C;
+
+// @name VMCSModes::DefaultImplementation::vfunc_13
+// @class VMCSModes::DefaultImplementation
+// @summary Calls vtable slot 0xF4 on self, selects index 2 on self->field_04, calls vtable slot 0x34 of self->field_04->field_0C with arg, then tail-calls ext_00493F60 with this = sub_00594000() + 0x258 and arg = &mem_00AEA98C.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0c
+uint32_t fn_004FAD60(void* self, uint32_t arg) {
+    using VoidVFn = void (__thiscall*)(void* thisPtr);
+    using ArgVFn = uint32_t (__thiscall*)(void* thisPtr, uint32_t a);
+
+    // self->vtable[0xF4](self)
+    uint32_t vtable = lift_field<uint32_t>(self, 0x00);
+    uint32_t slotF4 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtable)), 0xF4);
+    reinterpret_cast<VoidVFn>(static_cast<uintptr_t>(slotF4))(self);
+
+    // Unknown::selectIndexAndDispatch(self->field_04, 2)
+    void* a = lift_field<void*>(self, 0x04);
+    ext_004667A0(a, 2);
+
+    // a->field_0C->vtable[0x34](arg)
+    void* b = lift_field<void*>(a, 0x0C);
+    uint32_t bVtable = lift_field<uint32_t>(b, 0x00);
+    uint32_t slot34 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(bVtable)), 0x34);
+    reinterpret_cast<ArgVFn>(static_cast<uintptr_t>(slot34))(b, arg);
+
+    // Tail call: ext_00493F60(sub_00594000() + 0x258, &mem_00AEA98C)
+    uint32_t base = static_cast<uint32_t>(ext_00594000());
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(base + 0x258));
+    uint32_t constArg = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AEA98C));
+    return ext_00493F60(target, constArg);
+}
+} // namespace lift_004FAD60
