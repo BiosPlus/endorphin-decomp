@@ -3954,3 +3954,37 @@ void* fn_00569250(void* first, void* last, void* dest) {
     return d;
 }
 } // namespace lift_00569250
+
+// [0x00566E10] sub_00566E10 (152 bytes)
+namespace lift_00566E10 {
+// Known callee 0x00696980: readUntilTokenSkippingComments
+bool __cdecl ext_00696980(void* stream, void* term);
+
+// MSVCP80 IAT slots
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);   // basic_string::basic_string(const char*)
+extern void (__thiscall* mem_00924FF4)(void* self);                  // basic_string::~basic_string()
+extern void* (__thiscall* mem_009250F0)(void* stream, void* value); // basic_istream::operator>>(float&)
+
+// .rdata string literal
+extern const char mem_00958BDC[];
+
+// @name Unknown::readTokenThenFloat
+// @class Unknown
+// @summary Reads tokens from stream until one equals the literal at 0x00958BDC; on success reads a float into the address stored at this+0x00.
+// @field Unknown +0x00 void* field_0x00
+bool __thiscall fn_00566E10(void* self, void* stream) {
+    // std::string term(mem_00958BDC);  (MSVC basic_string is 0x1C bytes)
+    unsigned char term[0x1C];
+    mem_00924FE4(term, mem_00958BDC);
+
+    bool ok = ext_00696980(stream, term);
+
+    mem_00924FF4(term);
+    if (!ok) {
+        return false;
+    }
+
+    mem_009250F0(stream, *reinterpret_cast<void**>(self));
+    return true;
+}
+} // namespace lift_00566E10
