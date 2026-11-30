@@ -3588,3 +3588,27 @@ uint32_t fn_008058F0(uint32_t unixSecondsLo, uint32_t unixSecondsHi, uint32_t* o
     return status;
 }
 } // namespace lift_008058F0
+
+// [0x00802B90]
+namespace lift_00802B90 {
+// @name findFirstOutOfBounds
+// @summary Finds the first index i where arr_30[i] < arr_38[i] or arr_30[i] < arr_3C[i], returning count if none.
+// @field unknown +0x04 int32_t count
+// @field unknown +0x30 const float* arr_30
+// @field unknown +0x38 const float* arr_38
+// @field unknown +0x3C const float* arr_3C
+int32_t __thiscall sub_00802B90(void* self) {
+    int32_t count = lift_field<int32_t>(self, 0x04);
+    const float* arr_30 = lift_field<const float*>(self, 0x30);
+    const float* arr_38 = lift_field<const float*>(self, 0x38);
+    const float* arr_3C = lift_field<const float*>(self, 0x3C);
+
+    for (int32_t i = 0; i < count; ++i) {
+        float val = arr_30[i];
+        if (arr_38[i] > val || arr_3C[i] > val) {
+            return i;
+        }
+    }
+    return count;
+}
+} // namespace lift_00802B90

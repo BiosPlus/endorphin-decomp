@@ -25,6 +25,7 @@ struct unknown_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00441C10, 0x00443700, 0x006B2230, 0x006FA9F0, 0x007ABC20) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t*                vtable  (evidence: 0x006A7F70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00410390, 0x00410420, 0x0042FAE0, 0x0042FB20) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  count  (evidence: 0x00802B90) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      field_0x04  (evidence: 0x004D0260) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              field_0x04  (evidence: 0x004030F0, 0x00404C60, 0x00404CD0, 0x006096D0, 0x0060B910) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00462A80, 0x00468730, 0x0046E190, 0x00470290, 0x004A2AD0, 0x004CB250, 0x005B7BC0, 0x005C5F30, 0x00756ED0, 0x0078C230, 0x00810180) // CONFLICT: multiple definitions at +0x4
@@ -80,10 +81,13 @@ struct unknown_Fields {
     // +0x28  void*                    field_0x28  (evidence: 0x006489F0, 0x00648A20) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::string              message  (evidence: 0x0041FF30) // CONFLICT: multiple definitions at +0x28
     // +0x2A  uint16_t                 field_0x2a  (evidence: 0x007BC630)
-    // +0x30  uint32_t                 field_0x30  (evidence: 0x006C9F80)
+    // +0x30  const float*             arr_30  (evidence: 0x00802B90) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x006C9F80) // CONFLICT: multiple definitions at +0x30
     // +0x34  uint8_t                  field_0x34  (evidence: 0x006FA9F0)
     // +0x36  uint16_t                 field_0x36  (evidence: 0x007BC630)
-    // +0x38  uint32_t                 field_0x38  (evidence: 0x006FA9F0)
+    // +0x38  const float*             arr_38  (evidence: 0x00802B90) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x006FA9F0) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  const float*             arr_3C  (evidence: 0x00802B90) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              field_0x3C  (evidence: 0x00404C60) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  DWORD                    field_0x3c  (evidence: 0x0060B910) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              field_0x3c  (evidence: 0x004030F0, 0x00404CD0, 0x004BE680) // CONFLICT: multiple definitions at +0x3C
