@@ -5102,3 +5102,69 @@ void* fn_00515890(void* self, void* out_str, uint32_t index) {
     return out_str;
 }
 } // namespace lift_00515890
+
+// [0x0051E1E0] sub_0051E1E0 (212 bytes)
+namespace lift_0051E1E0 {
+extern uint8_t* ext_0051DF60(uint8_t* begin, uint8_t* end, uint32_t key);
+extern void* ext_00435D00(void* os, const char* str);
+
+extern void (*mem_00925134)(void);                  // _invalid_parameter_noinfo
+extern uint8_t mem_00B58DFC;                        // global flag
+extern void* mem_00924E90;                          // std::endl
+extern void* mem_00924FA0;                          // std::cout
+extern void* (*mem_00924E94)(void* os, uint32_t s); // std::operator<<(ostream&, const std::string&)
+extern void* (__thiscall *mem_00924E98)(void* os, void* manip); // ostream::operator<<(endl)
+extern const char mem_00952640[];
+extern const char mem_0095266C[];
+
+// @name Unknown::FindEntryOrLog_0051E1E0
+// @class Unknown
+// @summary Searches the [+0x144, +0x148) entry range for key via ext_0051DF60, returning the matching entry or logging to std::cout and returning 0 if not found.
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+uint8_t* __thiscall fn_0051E1E0(void* self, uint32_t key) {
+    uint32_t end_val = lift_field<uint32_t>(self, 0x148);
+    if (lift_field<uint32_t>(self, 0x144) > end_val) {
+        mem_00925134();
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x140;
+    uint32_t begin_val = lift_field<uint32_t>(vec, 0x4);
+    if (begin_val > lift_field<uint32_t>(vec, 0x8)) {
+        mem_00925134();
+    }
+
+    uint8_t* found = ext_0051DF60(
+        reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(begin_val)),
+        reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end_val)),
+        key);
+
+    uint32_t cur_end = lift_field<uint32_t>(vec, 0x8);
+    if (lift_field<uint32_t>(vec, 0x4) > cur_end) {
+        mem_00925134();
+    }
+    if (vec == nullptr) {
+        mem_00925134();
+    }
+
+    if (reinterpret_cast<uintptr_t>(found) != static_cast<uintptr_t>(cur_end)) {
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (reinterpret_cast<uintptr_t>(found) >= static_cast<uintptr_t>(lift_field<uint32_t>(vec, 0x8))) {
+            mem_00925134();
+        }
+        return found;
+    }
+
+    if (mem_00B58DFC == 0) {
+        void* os = ext_00435D00(mem_00924FA0, mem_00952640);
+        os = mem_00924E94(os, key);
+        os = ext_00435D00(os, mem_0095266C);
+        mem_00924E98(os, mem_00924E90);
+    }
+
+    return nullptr;
+}
+} // namespace lift_0051E1E0
