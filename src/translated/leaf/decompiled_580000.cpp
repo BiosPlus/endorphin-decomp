@@ -5168,3 +5168,46 @@ void fn_00587020(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_00587020
+
+// [0x00587210]
+namespace lift_00587210 {
+extern uint32_t mem_00B40640;
+extern void __thiscall ext_004F9950(void* self, float* out);
+extern float* __thiscall ext_0053B470(void* self, float* out, float scale);
+extern void __thiscall ext_00586D00(void* self);
+
+// @name Unknown::scaleTransformAndMarkSubtree
+// @class Unknown
+// @summary Scales the translation vector of a transform at +0x4 by *arg1 and marks the subtree flag.
+// @field Unknown +0x04 void* subobject_vptr
+void __thiscall fn_00587210(void* self, float* arg1, void* arg2) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    void* sub = obj + 0x4;
+
+    uint8_t buf1[0x40];
+    using VFnGet = void(__thiscall*)(void*, void*, void*, uint32_t);
+    auto vtable1 = *reinterpret_cast<uintptr_t**>(sub);
+    reinterpret_cast<VFnGet>(vtable1[4])(sub, buf1, arg2, mem_00B40640);
+
+    float vec4_a[4];
+    ext_004F9950(buf1, vec4_a);
+
+    float vec4_out[4];
+    float* res = ext_0053B470(vec4_a, vec4_out, *arg1);
+    vec4_a[0] = res[0];
+    vec4_a[1] = res[1];
+    vec4_a[2] = res[2];
+
+    float* buf1_f = reinterpret_cast<float*>(buf1);
+    buf1_f[0x30 / 4] = vec4_a[0];
+    buf1_f[0x34 / 4] = vec4_a[1];
+    buf1_f[0x38 / 4] = vec4_a[2];
+    buf1_f[0x3C / 4] = 1.0f;
+
+    using VFnSet = void(__thiscall*)(void*, void*, void*, uint32_t);
+    auto vtable2 = *reinterpret_cast<uintptr_t**>(sub);
+    reinterpret_cast<VFnSet>(vtable2[0])(sub, arg2, buf1, mem_00B40640);
+
+    ext_00586D00(self);
+}
+} // namespace lift_00587210
