@@ -8065,3 +8065,80 @@ void __fastcall fn_006DC9E0(void* self) {
     ext_006B9D70(mappedName);
 }
 } // namespace lift_006DC9E0
+
+// [0x006D49E0]
+namespace lift_006D49E0 {
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void __thiscall ext_006D2200(void* self, int32_t index);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index, uint32_t flag);
+extern int32_t __thiscall ext_006C3030(void* self);
+extern void* __thiscall ext_006C2F50(void* self, void* newChild);
+
+// @name Unknown::removeNode_006D49E0
+// @class Unknown
+// @summary Removes a node from the array at +0x1C, optionally recursively removes its children and +0x158 child, and destroys the node.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x1C int32_t nodeCount
+// @field Unknown +0x2C void** nodeArray
+// @field Unknown +0x1C4 uint8_t errorReporter
+extern uint8_t __thiscall fn_006D49E0(void* self, void* node, uint8_t recursive) {
+    int32_t count = lift_field<int32_t>(self, 0x1C);
+    void* dynArray = static_cast<uint8_t*>(self) + 0x1C;
+    int32_t foundIndex = -1;
+
+    if (count > 0) {
+        void** items = lift_field<void**>(self, 0x2C);
+        for (int32_t i = 0; i < count; ++i) {
+            if (items[i] == node) {
+                foundIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (foundIndex == -1) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x1C4, 0);
+        return 0;
+    }
+
+    ext_006D2200(dynArray, foundIndex);
+
+    uint8_t ok = 1;
+    if (recursive != 0) {
+        int32_t childCount = ext_006C2860(node, 0);
+        for (int32_t i = 0; i < childCount; ++i) {
+            void* child = ext_006C28D0(node, i, 1);
+            using VFunc74 = uint8_t(__thiscall*)(void*, void*);
+            VFunc74 fn74 = reinterpret_cast<VFunc74>(lift_field<void**>(self, 0x00)[0x74 / 4]);
+            if (fn74(self, child) == 0) {
+                ok = 0;
+            }
+            childCount = ext_006C2860(node, 0);
+        }
+
+        int32_t child0158 = ext_006C3030(node);
+        if (child0158 != 0) {
+            void* oldChild = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(node))));
+            ext_006C2F50(node, nullptr);
+            using VFunc78 = uint8_t(__thiscall*)(void*, void*);
+            VFunc78 fn78 = reinterpret_cast<VFunc78>(lift_field<void**>(self, 0x00)[0x78 / 4]);
+            if (fn78(self, oldChild) == 0) {
+                ok = 0;
+            }
+        }
+    }
+
+    using VFunc04 = void(__thiscall*)(void*);
+    VFunc04 fn04 = reinterpret_cast<VFunc04>(lift_field<void**>(node, 0x00)[0x04 / 4]);
+    fn04(node);
+
+    if (node != nullptr) {
+        using VFunc14 = void(__thiscall*)(void*, uint32_t);
+        VFunc14 fn14 = reinterpret_cast<VFunc14>(lift_field<void**>(node, 0x00)[0x14 / 4]);
+        fn14(node, 1);
+    }
+
+    return ok;
+}
+} // namespace lift_006D49E0
