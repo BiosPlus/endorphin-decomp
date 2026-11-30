@@ -3463,3 +3463,52 @@ void __thiscall fn_004F1230(void* self, void* arg1) {
     }
 }
 } // namespace lift_004F1230
+
+// [0x004F1340]
+namespace lift_004F1340 {
+void* __thiscall ext_006616C0(void* self);
+void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isRef);
+void __thiscall ext_004F0D90(void* self, uint32_t limit);
+void __thiscall ext_004F1230(void* self, void* arg1);
+void* __thiscall ext_00661650(void* self, void* arg);
+void __thiscall ext_00493D90(void* self);
+extern void (__cdecl* mem_00925134)(void);
+
+// @name Unknown::addItemAndBind_004F1340
+// @class Unknown
+// @summary Dynamically casts arg2+0x10, grows the vector at +0x24C, initializes the new item with arg1, and binds it to arg2+0x10.
+// @field Unknown +0x250 void** field_0x250
+// @field Unknown +0x254 void** field_0x254
+// @field Unknown +0x25c uint32_t field_0x25c
+void __thiscall fn_004F1340(void* self, void* arg1, void* arg2) {
+    uint8_t* target = reinterpret_cast<uint8_t*>(arg2) + 0x10;
+    void* subobj = ext_006616C0(target);
+    void* casted = ext_006A6E9E(subobj, 0, reinterpret_cast<void*>(0x00A2E2D8), reinterpret_cast<void*>(0x00A2EFEC), 0);
+    if (!casted) {
+        return;
+    }
+
+    uint32_t& count = lift_field<uint32_t>(self, 0x25C);
+    count += 1;
+    ext_004F0D90(self, count);
+
+    uint32_t index = lift_field<uint32_t>(self, 0x25C) - 1;
+    void** vec_begin = lift_field<void**>(self, 0x250);
+    if (!vec_begin || index >= static_cast<uint32_t>(lift_field<void**>(self, 0x254) - vec_begin)) {
+        mem_00925134();
+    }
+
+    void* item = lift_field<void**>(self, 0x250)[index];
+    ext_004F1230(item, arg1);
+
+    void* item_plus_4 = item ? (reinterpret_cast<uint8_t*>(item) + 4) : nullptr;
+    uint32_t local_buf[2];
+    void* pair = ext_00661650(local_buf, item_plus_4);
+    uint32_t* pair_words = reinterpret_cast<uint32_t*>(pair);
+    uint32_t* target_words = reinterpret_cast<uint32_t*>(target);
+    target_words[0] = pair_words[0];
+    target_words[1] = pair_words[1];
+
+    ext_00493D90(local_buf);
+}
+} // namespace lift_004F1340
