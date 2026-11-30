@@ -5955,3 +5955,53 @@ int32_t fn_007BBC80(void* self) {
     return 0;
 }
 } // namespace lift_007BBC80
+
+// [0x007BAFC0] sub_007BAFC0 (320 bytes)
+namespace lift_007BAFC0 {
+// Constants read from .rdata (all used as 64-bit doubles by the original x87 code).
+extern const double mem_00999AD8;
+extern const double mem_00999AD0;
+extern const double mem_00999AC8;
+extern const double mem_00999AC0;
+extern const double mem_00999AB8;
+extern const double mem_00999AB0;
+extern const double mem_00999AA8;
+extern const double mem_00999AA0;
+extern const double mem_00999A98;
+extern const double mem_0092A278; // 0.0
+extern const double mem_0092A270; // 1.0
+extern const double mem_00999A68; // 256.0
+
+// @name encodeVec3ToRgbBytes_007BAFC0
+// @summary Maps a float[3] triple through three linear combinations into three bytes
+//          (each channel: <=0 -> 0, >=1 -> 255, else (int)(sqrt(v) * 256)).
+// Note: arguments are raw buffers, not a class; no @class/@field lines are emitted.
+// The IAT thunk ext_00872828 (MSVCR80!_ftol) is replaced by a truncating int cast.
+// Its only use was float->int truncation, which static_cast<int> reproduces.
+static inline uint8_t encodeChannel(double v) {
+    if (!(v > mem_0092A278)) {   // also covers NaN (unordered compare -> 0)
+        return 0;
+    }
+    if (v >= mem_0092A270) {
+        return 255;
+    }
+    return static_cast<uint8_t>(static_cast<int>(std::sqrt(v) * mem_00999A68));
+}
+
+void fn_007BAFC0(const float* v, uint8_t* out) {
+    const double x = static_cast<double>(v[0]);
+    const double y = static_cast<double>(v[1]);
+    const double z = static_cast<double>(v[2]);
+
+    // Channel 0 source: 2.69x - (1.276y + 0.414z)
+    const double a = x * mem_00999AD8 - (y * mem_00999AD0 + z * mem_00999AC8);
+    // Channel 1 source: (1.978y + 0.044z) - 1.022x
+    const double c = (y * mem_00999AB8 + z * mem_00999AC0) - x * mem_00999AB0;
+    // Channel 2 source: (1.163z - 0.224y) + 0.061x
+    const double e = (z * mem_00999AA8 - y * mem_00999AA0) + x * mem_00999A98;
+
+    out[0] = encodeChannel(a);
+    out[1] = encodeChannel(c);
+    out[2] = encodeChannel(e);
+}
+} // namespace lift_007BAFC0
