@@ -3609,3 +3609,75 @@ int __thiscall fn_004EF7E0(void* self, uint32_t index, uint32_t value) {
     return static_cast<int>(matches);
 }
 } // namespace lift_004EF7E0
+
+// [0x004E7970] sub_004E7970 (170 bytes)
+namespace lift_004E7970 {
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (called with no arguments).
+extern void (*mem_00925134)();
+
+// @name Unknown::forEachRangeElementDispatch_004E7970
+// @class Unknown
+// @summary Gets a range container via virtual slot 3 on self, calls virtual slot 10 (arg1, arg2) on each element's sub-object at +0xC, then calls virtual slot 9 (arg1) on each element's sub-object again.
+// @field Unknown +0x0 void* vtable
+
+void __thiscall fn_004E7970(void* self, uint32_t arg1, uint32_t arg2) {
+    using GetRangeFn = void* (__thiscall*)(void*);
+    using Slot10Fn = void(__thiscall*)(void*, uint32_t, uint32_t);
+    using Slot9Fn = void(__thiscall*)(void*, uint32_t);
+
+    // Vtable slot 3 (offset 0xC) returns the container; its +0x4 / +0x8 are begin / end.
+    void* vt = lift_field<void*>(self, 0x0);
+    auto getRange = reinterpret_cast<GetRangeFn>(reinterpret_cast<void* const*>(vt)[3]);
+    void* container = getRange(self);
+
+    // Pass 1: for each element pointer in [begin, end), call slot 10 on (element + 0xC).
+    uint32_t it = lift_field<uint32_t>(container, 0x4);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(container, 0x8);
+        if (lift_field<uint32_t>(container, 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(container, 0x8)) {
+            mem_00925134();
+        }
+        void* element = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it))));
+        void* sub = static_cast<uint8_t*>(element) + 0xC;
+        void* subVt = *reinterpret_cast<void**>(sub);
+        auto slot10 = reinterpret_cast<Slot10Fn>(reinterpret_cast<void* const*>(subVt)[10]);
+        slot10(sub, arg1, arg2);
+        if (it >= lift_field<uint32_t>(container, 0x8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+
+    // Pass 2: restart at begin; for each element call slot 9 on (element + 0xC) with arg1.
+    it = lift_field<uint32_t>(container, 0x4);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(container, 0x8);
+        if (lift_field<uint32_t>(container, 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(container, 0x8)) {
+            mem_00925134();
+        }
+        void* element = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it))));
+        void* sub = static_cast<uint8_t*>(element) + 0xC;
+        void* subVt = *reinterpret_cast<void**>(sub);
+        auto slot9 = reinterpret_cast<Slot9Fn>(reinterpret_cast<void* const*>(subVt)[9]);
+        slot9(sub, arg1);
+        if (it >= lift_field<uint32_t>(container, 0x8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_004E7970
