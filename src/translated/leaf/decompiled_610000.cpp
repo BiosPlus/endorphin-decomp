@@ -3554,3 +3554,171 @@ extern void __thiscall fn_006112B0(void* self, void* target) {
     }
 }
 } // namespace lift_006112B0
+
+// [0x0061F510] sub_0061F510 (579 bytes)
+namespace lift_0061F510 {
+extern void ext_00427A60(void* self);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern void ext_0053F5F0(int* out, void* prop);
+extern void ext_00661980(void* self);
+extern void ext_00610AF0(void* self);
+extern void ext_00611EE0(void* self, uint32_t arg);
+extern void ext_0065F440(void* self);
+
+extern int mem_00925134;
+extern uint32_t mem_00A9F5CC;
+extern int mem_00924FC4;
+extern int mem_00924FF4;
+
+// @name applyMatchingElementStatus_0061F510
+// @summary Iterates over an element's checked vector at +0x24, resolves an index via ext_0063EFE0/ext_0053F5F0, and for matching named entries constructs a status object and passes it to vfunc(+0xEC).
+// @field Element +0x24 uint8_t[] vec
+// @field CheckedVector +0x04 uint32_t first
+// @field CheckedVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+static const char* msvc_string_cstr(const void* s) {
+    uint32_t res = lift_field<uint32_t>(s, 0x14);
+    if (res >= 16) {
+        return static_cast<const char*>(as_ptr(lift_field<uint32_t>(s, 0x00)));
+    }
+    return reinterpret_cast<const char*>(s);
+}
+
+static bool msvc_string_eq(const void* a, const void* b) {
+    (void)&mem_00924FC4;
+    return std::strcmp(msvc_string_cstr(a), msvc_string_cstr(b)) == 0;
+}
+
+static void msvc_string_dtor(void* s) {
+    (void)&mem_00924FF4;
+    uint32_t res = lift_field<uint32_t>(s, 0x14);
+    if (res >= 16) {
+        void* buf = as_ptr(lift_field<uint32_t>(s, 0x00));
+        std::free(buf);
+    }
+}
+
+void fn_0061F510(void* self, void* arg1) {
+    uint32_t arg_val = as_u32(arg1);
+    if (arg_val == 0x00B53A34u || arg_val == 0x00B53B30u ||
+        arg_val == 0x00B53AB0u || arg_val == 0x00B53A70u ||
+        arg_val == 0x00B53AF0u) {
+        return;
+    }
+
+    using Vfunc138 = int (*)(void*);
+    using Vfunc140 = int (*)(void*);
+    using Vfunc114 = void* (*)(void*, void*, int);
+    using VfuncEC  = void (*)(void*, void*, int, int);
+
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    if (reinterpret_cast<Vfunc138>(as_ptr(vtable[0x138 / 4]))(self) == 0) {
+        return;
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(arg1) + 0x24;
+    uint32_t vec_addr = as_u32(vec);
+
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    if (first > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it{ vec_addr, vec_addr, first };
+    ext_00427A60(&it);
+
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > last) {
+        invalid_parameter();
+    }
+
+    CheckedIter end_it{ vec_addr, vec_addr, last };
+    ext_00427A60(&end_it);
+
+    for (;;) {
+        if (it.container == 0 || it.container != end_it.container) {
+            invalid_parameter();
+        }
+        uint32_t cursor = it.cursor;
+        if (cursor >= end_it.cursor) {
+            break;
+        }
+        void* container_ptr = as_ptr(it.container);
+        if (cursor >= lift_field<uint32_t>(container_ptr, 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t item = *reinterpret_cast<uint32_t*>(as_ptr(cursor));
+        uint32_t found = ext_0063EFE0(as_ptr(item), mem_00A9F5CC);
+
+        int idx = 0;
+        ext_0053F5F0(&idx, &found);
+
+        vtable = *reinterpret_cast<uint32_t**>(self);
+        int limit = reinterpret_cast<Vfunc138>(as_ptr(vtable[0x138 / 4]))(self);
+        if (idx < limit) {
+            vtable = *reinterpret_cast<uint32_t**>(self);
+            int count = reinterpret_cast<Vfunc140>(as_ptr(vtable[0x140 / 4]))(self);
+            for (int i = 0; i < count; ++i) {
+                uint8_t tmp_str[0x1C]{};
+                vtable = *reinterpret_cast<uint32_t**>(self);
+                void* str_ptr = reinterpret_cast<Vfunc114>(as_ptr(vtable[0x114 / 4]))(self, tmp_str, i);
+
+                void* cur_container = as_ptr(it.container);
+                if (cursor >= lift_field<uint32_t>(cur_container, 0x08)) {
+                    invalid_parameter();
+                }
+
+                uint32_t cur_item = *reinterpret_cast<uint32_t*>(as_ptr(cursor));
+                bool eq = msvc_string_eq(as_ptr(cur_item + 0x04), str_ptr);
+                msvc_string_dtor(tmp_str);
+
+                if (eq) {
+                    uint8_t status_obj[0x18]{};
+                    ext_00661980(status_obj);
+                    *reinterpret_cast<uint32_t*>(status_obj) = 0x00958C0Cu;
+                    ext_00610AF0(status_obj);
+
+                    cur_container = as_ptr(it.container);
+                    if (cursor >= lift_field<uint32_t>(cur_container, 0x08)) {
+                        invalid_parameter();
+                    }
+
+                    cur_item = *reinterpret_cast<uint32_t*>(as_ptr(cursor));
+                    ext_00611EE0(status_obj, cur_item);
+
+                    vtable = *reinterpret_cast<uint32_t**>(self);
+                    reinterpret_cast<VfuncEC>(as_ptr(vtable[0xEC / 4]))(self, status_obj, idx, i);
+                    ext_0065F440(status_obj);
+                }
+            }
+        }
+
+        void* cur_container = as_ptr(it.container);
+        if (cursor >= lift_field<uint32_t>(cur_container, 0x08)) {
+            invalid_parameter();
+        }
+        it.cursor = cursor + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0061F510

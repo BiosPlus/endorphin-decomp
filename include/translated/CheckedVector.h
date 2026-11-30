@@ -8,7 +8,9 @@
 // Recovered field layout for CheckedVector:
 namespace lifted_layout {
 struct CheckedVector_Fields {
-    // +0x4   uint32_t*                begin  (evidence: 0x00481B50)
-    // +0x8   uint32_t*                end  (evidence: 0x00481B50)
+    // +0x4   uint32_t*                begin  (evidence: 0x00481B50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 first  (evidence: 0x0061F510) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t*                end  (evidence: 0x00481B50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 last  (evidence: 0x0061F510) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

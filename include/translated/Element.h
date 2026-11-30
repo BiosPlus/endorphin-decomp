@@ -54,7 +54,8 @@ struct Element_Fields {
     // +0x20  float                    field_0x20  (evidence: 0x00503BC0, 0x00508BC0, 0x00509C50, 0x0050C4D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x00404EA0, 0x005567D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string field_0x20 (secondary sort key)  (evidence: 0x00609790) // CONFLICT: multiple definitions at +0x20
-    // +0x24  uint32_t subobject (address passed to the virtual call)  (evidence: 0x00672C20)
+    // +0x24  uint32_t subobject (address passed to the virtual call)  (evidence: 0x00672C20) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t[]                vec  (evidence: 0x0061F510) // CONFLICT: multiple definitions at +0x24
     // +0x28  uint32_t owner (receiver of virtual call; skipped when null)  (evidence: 0x00672C20)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x006FA830)
     // +0x38  double                   field_0x38  (evidence: 0x00621090) // CONFLICT: multiple definitions at +0x38
