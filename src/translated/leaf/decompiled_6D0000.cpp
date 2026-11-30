@@ -6382,3 +6382,48 @@ extern void* __thiscall fn_006D2720(const void* self, void* out, const void* rhs
     return out;
 }
 } // namespace lift_006D2720
+
+// [0x006D73A0] sub_006D73A0 (240 bytes)
+namespace lift_006D73A0 {
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_0072CEF0(void* self, int32_t index, uint8_t value);
+
+// @name Unknown::CopyFlagsAndStateToTarget_006D73A0
+// @class Unknown
+// @summary Invokes virtual method +0x128 on target, conditionally copies subobject +0x100 if +0x100 check returns false, and copies 11 byte flags (+0x14C..+0x156) into target's byte array.
+// @field Unknown +0x100 uint8_t[0x4C] field_0x100
+// @field Unknown +0x14C uint8_t field_0x14C
+// @field Unknown +0x14D uint8_t field_0x14D
+// @field Unknown +0x14E uint8_t field_0x14E
+// @field Unknown +0x14F uint8_t field_0x14F
+// @field Unknown +0x150 uint8_t field_0x150
+// @field Unknown +0x151 uint8_t field_0x151
+// @field Unknown +0x152 uint8_t field_0x152
+// @field Unknown +0x153 uint8_t field_0x153
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x155 uint8_t field_0x155
+// @field Unknown +0x156 uint8_t field_0x156
+void fn_006D73A0(void* self, void* target) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    uint8_t* targetBytes = static_cast<uint8_t*>(target);
+
+    using VFn_0128 = void (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(targetBytes);
+    reinterpret_cast<VFn_0128>(vtable[0x128 / 4])(targetBytes);
+
+    uint8_t* subObj = selfBytes + 0x100;
+    if (!ext_006B9950(subObj)) {
+        targetBytes[0x158] = 1;
+        ext_006B9E60(targetBytes + 0x15C, subObj);
+    }
+
+    static constexpr int32_t kIndices[11] = { 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12 };
+    static constexpr size_t kOffsets[11] = {
+        0x14C, 0x14D, 0x14E, 0x150, 0x151, 0x152, 0x153, 0x154, 0x155, 0x156, 0x14F
+    };
+    for (size_t i = 0; i < 11; ++i) {
+        ext_0072CEF0(targetBytes, kIndices[i], selfBytes[kOffsets[i]]);
+    }
+}
+} // namespace lift_006D73A0
