@@ -63,6 +63,7 @@ DWORD* __thiscall fn_00578050(void* self, const DWORD* first, const DWORD* last,
 } // namespace lift_0044C4D0
 } // namespace lift_00578050
 #include <memory>
+#include <fstream>
 
 // [0x0057A7D0] sub_0057A7D0 (41 bytes)
 namespace lift_0057A7D0 {
@@ -5534,3 +5535,46 @@ extern void __thiscall fn_00570460(void* self, float* mat, void* istream) {
     pos[2] = scaled[2];
 }
 } // namespace lift_00570460
+
+// [0x005705E0] sub_005705E0 (277 bytes)
+namespace lift_005705E0 {
+// Known callee 0x00696A90: readUntilTerminator (Loop: read word from istream, skip rest of line, stop when word == *term; false on stream failure.)
+extern bool ext_00696A90(std::istream& in, const std::string& term);
+
+// "segment" literal in .rdata
+extern int mem_009594A0;
+extern int mem_00924FE4;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_009250C4;
+extern int mem_009250CC;
+extern int mem_009250DC;
+
+// @name ReadSegmentCount
+// @summary Opens file at path and counts "segment" terminated blocks via readUntilTerminator; 0 if open fails or first read fails.
+uint32_t fn_005705E0(const std::string& path) {
+    // MSVCP80 CRT import slots from the original asm (metadata only, not real accesses).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_009250C4;
+    (void)&mem_009250CC;
+    (void)&mem_009250DC;
+
+    uint32_t count = 0;
+    std::ifstream in(path.c_str(), std::ios::in);
+    if (!in) {
+        return 0;
+    }
+
+    const std::string term(reinterpret_cast<const char*>(&mem_009594A0));
+    bool ok = ext_00696A90(in, term);
+    if (ok) {
+        do {
+            ++count;
+            ok = ext_00696A90(in, term);
+        } while (ok);
+    }
+    return count;
+}
+} // namespace lift_005705E0
