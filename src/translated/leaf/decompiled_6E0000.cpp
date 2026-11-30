@@ -3813,3 +3813,32 @@ extern void* __thiscall fn_006E66D0(
     return self;
 }
 } // namespace lift_006E66D0
+
+// [0x006EA340]
+namespace lift_006EA340 {
+extern uint32_t mem_00925284; // IAT: MSVCR80!_HUGE (pointer to double)
+extern double mem_00B5E0C0;
+extern uint32_t mem_00B5E0C8;
+extern uint32_t mem_00B5E0CC;
+
+// @name getField0xF0
+// @summary Returns the 32-bit field at offset 0xF0 of the object.
+// @field Object +0xF0 uint32_t field_0xF0
+uint32_t __thiscall sub_006EA340(const void* self)
+{
+    return lift_field<uint32_t>(self, 0xF0);
+}
+
+static void __cdecl sub_006EA370()
+{
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5E0C8 = src[0];
+    mem_00B5E0CC = src[1];
+}
+
+static void __cdecl sub_006EA3A0()
+{
+    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5E0C0 = -(*src);
+}
+} // namespace lift_006EA340

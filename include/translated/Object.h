@@ -194,6 +194,7 @@ struct Object_Fields {
     // +0xD0  uint32_t*                elements  (evidence: 0x00707960)
     // +0xD8  uint8_t                  field_0xD8  (evidence: 0x00557380)
     // +0xE4  uint8_t                  member_0xE4  (evidence: 0x00401A70)
+    // +0xF0  uint32_t                 field_0xF0  (evidence: 0x006EA340)
     // +0xF4  uint8_t                  field_0xF4  (evidence: 0x00557380) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  void*                    field_0xF4  (evidence: 0x00401D20, 0x006EA190) // CONFLICT: multiple definitions at +0xF4
     // +0xF8  uint32_t                 field_0xf8  (evidence: 0x0043DC90) // CONFLICT: multiple definitions at +0xF8
