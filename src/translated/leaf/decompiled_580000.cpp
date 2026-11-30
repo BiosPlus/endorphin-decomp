@@ -6834,3 +6834,23 @@ void* __thiscall fn_00584860(void* self) {
     return self;
 }
 } // namespace lift_00584860
+
+// [0x00584A40]
+namespace lift_00584A40 {
+extern void* __cdecl ext_00660A50();
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+
+extern uint32_t mem_00A2E2BC;
+extern uint32_t mem_00A2E2F8;
+
+// @name resolveAndDynamicCast_00584A40
+// @summary Resolves a symbol via the active SymbolResolver vtable slot +0x18 with (arg0, self, 0, 0) and performs __RTDynamicCast on the result.
+void* __thiscall fn_00584A40(void* self, uint32_t arg0) {
+    void* resolver = ext_00660A50();
+    void** vtable = *reinterpret_cast<void***>(resolver);
+    using ResolveFn = void* (__thiscall*)(void*, uint32_t, void*, uint32_t, uint32_t);
+    auto resolve = reinterpret_cast<ResolveFn>(vtable[6]);
+    void* result = resolve(resolver, arg0, self, 0, 0);
+    return ext_006A6E9E(result, 0, &mem_00A2E2F8, &mem_00A2E2BC, 0);
+}
+} // namespace lift_00584A40
