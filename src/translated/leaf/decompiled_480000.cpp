@@ -5990,3 +5990,29 @@ void* fn_00485C90(void* self, void* arg1, const void* arg2, uint32_t arg3) {
     return self;
 }
 } // namespace lift_00485C90
+
+// [0x00482080]
+namespace lift_00482080 {
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern void (*mem_00925134)();
+
+// @name Container::eraseFromElement
+// @class Container
+// @summary Bounds-checks index into a pointer vector and, if the element is non-null, erases value from its vector at +0x14.
+// @field Container +0x54 uint32_t** vec_begin
+// @field Container +0x58 uint32_t** vec_end
+void __thiscall sub_00482080(void* thisp, uint32_t index, uint32_t value)
+{
+    char* self = static_cast<char*>(thisp);
+    uint32_t** begin = *reinterpret_cast<uint32_t***>(self + 0x54);
+    uint32_t** end = *reinterpret_cast<uint32_t***>(self + 0x58);
+    if (!begin || index >= static_cast<uint32_t>(end - begin)) {
+        mem_00925134();
+    }
+    char* elem = reinterpret_cast<char*>((*reinterpret_cast<uint32_t***>(self + 0x54))[index]);
+    if (elem) {
+        uint32_t tmp = value;
+        ext_00451670(elem + 0x14, &tmp);
+    }
+}
+} // namespace lift_00482080

@@ -79,10 +79,10 @@ struct Container_Fields {
     // +0x50  void*                    field_0x50  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint32_t                 owner_id  (evidence: 0x004111C0) // CONFLICT: multiple definitions at +0x50
     // +0x54  void**                   treeA_head  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x54
-    // +0x54  uint32_t**               vec_begin  (evidence: 0x00408B90) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint32_t**               vec_begin  (evidence: 0x00408B90, 0x00482080) // CONFLICT: multiple definitions at +0x54
     // +0x58  void*                    bufC_begin  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 treeA_size  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x58
-    // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90, 0x00482080) // CONFLICT: multiple definitions at +0x58
     // +0x5C  void*                    bufC_end  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    field_0x5c  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x5C
     // +0x60  void*                    bufC_cap  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x60
