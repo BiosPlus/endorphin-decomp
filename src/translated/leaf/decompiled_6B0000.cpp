@@ -5896,3 +5896,48 @@ extern void* __thiscall fn_006B48B0(void* self, void* pDC) {
     return self;
 }
 } // namespace lift_006B48B0
+
+// [0x006BA570]
+namespace lift_006BA570 {
+// @name Unknown::getToken_006BA570
+// @class Unknown
+// @summary Extracts the index-th token from the string using delimiters and writes it into sret.
+// @field Unknown +0x00 const char* data
+// @field Unknown +0x04 uint32_t length
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __thiscall ext_006BA4D0(void* self, const char* delim);
+
+using strtok_fn = char* (__cdecl*)(char*, const char*);
+extern strtok_fn mem_009252BC;
+
+extern void* __thiscall fn_006BA570(void* self, void* sret, int32_t index, const char* delim) {
+    uint8_t local_str[0x50];
+    ext_006B9D10(local_str);
+
+    if (index >= 0 && index < ext_006BA4D0(self, delim)) {
+        uint32_t len = lift_field<uint32_t>(self, 0x04);
+        char* buf = static_cast<char*>(ext_006A5C62(len + 1));
+        const char* src = lift_field<const char*>(self, 0x00);
+        std::strcpy(buf, src);
+
+        char* tok = mem_009252BC(buf, delim);
+        for (int32_t i = index; i > 0; --i) {
+            tok = mem_009252BC(nullptr, delim);
+        }
+
+        ext_006B9EC0(local_str, tok);
+        ext_006A5C5C(buf);
+    }
+
+    ext_006B9D20(sret, local_str);
+    ext_006B9D70(local_str);
+    return sret;
+}
+} // namespace lift_006BA570

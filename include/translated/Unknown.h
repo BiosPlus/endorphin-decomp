@@ -57,6 +57,7 @@ struct Unknown_Fields {
     // +0x0   void*                    cursorPtr  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    cursor_ptr  (evidence: 0x004BF6A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    data  (evidence: 0x006B9A00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   const char*              data  (evidence: 0x006BA570) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 data  (evidence: 0x006B9A90, 0x0085BB40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the sorted vector object; dereferenced)  (evidence: 0x00678C00) // CONFLICT: multiple definitions at +0x0
     // +0x0   float field_0x00 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x0
@@ -405,7 +406,7 @@ struct Unknown_Fields {
     // +0x4   uint8_t                  inner_flag  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t field_0x04 (subobject passed by address to ext_0050B960; contents not inspected)  (evidence: 0x004BEB00, 0x00503BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (receiver of InsertUniqueName; first subobject of the static instance)  (evidence: 0x00589490) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 length  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x0066AA10, 0x006B9C10) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 length  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x0066AA10, 0x006B9C10, 0x006BA570) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    linked  (evidence: 0x006BA780, 0x006BDAF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    list_sentinel  (evidence: 0x0049D1C0) // CONFLICT: multiple definitions at +0x4
