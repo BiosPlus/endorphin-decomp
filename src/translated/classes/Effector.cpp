@@ -156,3 +156,42 @@ std::uint32_t fn_00603720(void* self) {
 
 } // namespace lift_00603720
 } // namespace lift_00603720
+
+// [0x00603770]
+namespace lift_00603770 {
+extern float mem_00A93710; // 0.001f
+extern double mem_0092A270; // 1.0
+
+// @name Effector::vfunc_14
+// @class Effector
+// @summary Normalizes a clamped source value into [-1,1] and writes it to a 4-float output vector.
+// @field Effector +0x04 void* field_0x04
+// @field Effector +0x34 uint32_t field_0x34
+typedef float (__thiscall *SrcFn)(void*, uint32_t);
+
+float* __thiscall Effector_vfunc_14(char* self, float* out)
+{
+    void* src = *(void**)(self + 0x04);
+    void** vt = *(void***)src;
+    uint32_t idx = *(uint32_t*)(self + 0x34);
+
+    float hi = ((SrcFn)vt[0x9c / 4])(src, idx) + mem_00A93710;
+    src = *(void**)(self + 0x04);
+    vt = *(void***)src;
+    float lo = ((SrcFn)vt[0x98 / 4])(src, idx) - mem_00A93710;
+    src = *(void**)(self + 0x04);
+    vt = *(void***)src;
+    float v = ((SrcFn)vt[0x20 / 4])(src, idx);
+
+    float r = v;
+    if (hi > v) r = hi;
+    else if (lo < v) r = lo;
+
+    float t = (r - hi) / (lo - hi);
+    out[0] = (float)((double)(t + t) - mem_0092A270);
+    out[1] = 0.0f;
+    out[2] = 0.0f;
+    out[3] = 0.0f;
+    return out;
+}
+} // namespace lift_00603770
