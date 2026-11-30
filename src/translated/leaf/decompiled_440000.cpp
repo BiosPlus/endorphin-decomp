@@ -4498,3 +4498,28 @@ void fn_0044BD70(void* self) {
                  static_cast<DWORD>(reinterpret_cast<uintptr_t>(ebp)));
 }
 } // namespace lift_0044BD70
+
+// [0x00442CF0]
+namespace lift_00442CF0 {
+extern void ext_0043E090(void* self, int arg);
+extern void ext_00419F20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern const double mem_0092BD70;
+
+// @name drawVerticalMarkerLine
+// @summary Converts a double coordinate to pixel x, notifies virtual range, and draws a vertical styled line if enabled.
+void sub_00442CF0(int a1, uint8_t* obj, double x)
+{
+    double t = x + mem_0092BD70;
+    int ix = (int)(t < 0 ? t - 0.5 : t + 0.5);
+    (void)ix;
+    double v = ((double)ix - *(double*)(obj + 0x110)) * *(double*)(obj + 0x120) + *(double*)(obj + 0x118) + mem_0092BD70;
+    int iy = (int)v;
+    ext_0043E090(obj, (int)t);
+    if (*(uint8_t*)(obj + 0x178) != 0) {
+        int p1[2] = { iy, 0 };
+        int p2[2] = { iy, *(int*)(obj + 0xf8) };
+        ext_00419F20(obj + 0x1b4, (uint32_t)a1, (uint32_t)(uintptr_t)p1, (uint32_t)(uintptr_t)p2,
+                     *(uint32_t*)(obj + 0xdc), *(uint32_t*)(obj + 0x17c), *(uint32_t*)(obj + 0x180));
+    }
+}
+} // namespace lift_00442CF0
