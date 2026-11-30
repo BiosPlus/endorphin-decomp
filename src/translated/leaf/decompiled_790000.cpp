@@ -2868,3 +2868,48 @@ void __thiscall fn_0079DF00(void* self, uint32_t mode, uint32_t arg2, uint32_t a
     ext_006D80A0();
 }
 } // namespace lift_0079DF00
+
+// [0x0079D8B0]
+namespace lift_0079D8B0 {
+extern void ext_006B9D70(void* self);
+extern void ext_00783880(void* self);
+extern int ext_007839B0(void* self);
+extern unsigned int ext_0079D700(void* self, int a, int b);
+
+extern unsigned int mem_00B61140;
+extern unsigned char mem_008C197E;
+extern unsigned int mem_009976E4;
+extern unsigned int mem_00997678;
+
+// @name SubObject::~SubObject
+// @class SubObject
+// @summary Destructor: sets vtables, tears down member containers/sub-objects, clears global if it matches.
+// @field SubObject +0x00 void* vtable0
+// @field SubObject +0x04 void* vtable1
+// @field SubObject +0x08 char field_0x08
+// @field SubObject +0x54 char field_0x54
+// @field SubObject +0xA0 char field_0xA0
+// @field SubObject +0x174 char field_0x174
+// @field SubObject +0x190 char field_0x190
+// @field SubObject +0x1AC char field_0x1AC
+extern void fn_0079D8B0(void* self)
+{
+    (void)&mem_008C197E;
+    char* p = (char*)self;
+    *(unsigned int*)(p + 0x00) = 0x009976E4;
+    *(unsigned int*)(p + 0x04) = 0x00997678;
+    (void)&mem_009976E4;
+    (void)&mem_00997678;
+
+    ext_007839B0(p + 0x174);
+    unsigned int r = ext_0079D700(p, 0x0C, 0);
+    if (r == mem_00B61140)
+        mem_00B61140 = 0;
+    ext_00783880(p + 0x1AC);
+    ext_00783880(p + 0x190);
+    ext_00783880(p + 0x174);
+    ext_006B9D70(p + 0xA0);
+    ext_006B9D70(p + 0x54);
+    ext_006B9D70(p + 0x08);
+}
+} // namespace lift_0079D8B0

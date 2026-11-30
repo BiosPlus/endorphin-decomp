@@ -10,9 +10,12 @@ namespace lifted_layout {
 struct SubObject_Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x006722B0, 0x00672490, 0x00673B60) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x005CC390) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable0  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0048AFE0, 0x005AED40, 0x005CC390) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 record_ptr  (evidence: 0x0048B6A0) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0048AFE0, 0x0048B6A0, 0x005AED40, 0x005CC390)
+    // +0x4   void*                    vtable1  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   char                     field_0x08  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0048AFE0, 0x0048B6A0, 0x005AED40, 0x005CC390) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x005CC390) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0C  (evidence: 0x006722B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0c  (evidence: 0x0058A9E0) // CONFLICT: multiple definitions at +0xC
@@ -26,13 +29,18 @@ struct SubObject_Fields {
     // +0x30  uint32_t                 field_0x30  (evidence: 0x007BD5E0) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    owner  (evidence: 0x005B68F0) // CONFLICT: multiple definitions at +0x30
     // +0x48  uint32_t                 field_0x48  (evidence: 0x007BD5E0)
+    // +0x54  char                     field_0x54  (evidence: 0x0079D8B0)
     // +0x68  DWORD                    field_0x68  (evidence: 0x00687230, 0x00687250)
     // +0x6C  uint32_t                 field_0x6C  (evidence: 0x007BD5E0)
     // +0x70  float                    scale  (evidence: 0x005B68F0)
-    // +0xA0  uint32_t                 field_0xA0  (evidence: 0x00548200)
+    // +0xA0  char                     field_0xA0  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  uint32_t                 field_0xA0  (evidence: 0x00548200) // CONFLICT: multiple definitions at +0xA0
     // +0x150 uint32_t                 field_0x150  (evidence: 0x005CC390)
     // +0x154 uint32_t                 field_0x154  (evidence: 0x005CC390)
     // +0x158 uint32_t                 field_0x158  (evidence: 0x005CC390)
+    // +0x174 char                     field_0x174  (evidence: 0x0079D8B0)
+    // +0x190 char                     field_0x190  (evidence: 0x0079D8B0)
     // +0x198 BYTE                     windowUpdateLocked  (evidence: 0x006A95C0)
+    // +0x1AC char                     field_0x1AC  (evidence: 0x0079D8B0)
 };
 } // namespace lifted_layout
