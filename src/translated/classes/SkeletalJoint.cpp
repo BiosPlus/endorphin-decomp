@@ -341,3 +341,40 @@ void __thiscall fn_0064FAA0(void* self, void* arg0, void* /*arg1*/) {
     }
 }
 } // namespace lift_0064FAA0
+
+// [0x0064E430]
+namespace lift_0064E430 {
+// @name SkeletalJoint::vfunc_53
+// @class SkeletalJoint
+// @summary Updates joint frame basis and translation vectors on its subobject via ext_007C93E0, ext_007C93A0, ext_007C9550, ext_007C9490, and sets flags 0x707.
+// @field SkeletalJoint +0x64 void* field_0x64
+
+
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern void ext_007C93E0(void* self, uint32_t flag, float* out_vec2, float* out_vec1);
+extern void ext_007C93A0(void* self, uint32_t flag, float* out_vec3);
+extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2);
+extern void ext_007C9490(void* self, int32_t flag, float x, float y, float z);
+extern void ext_007C5A20(void* self, uint32_t value);
+
+void __thiscall fn_0064E430(void* self) {
+    uint32_t raw_obj = lift_field<uint32_t>(self, 0x64);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(raw_obj)));
+
+    float vec1[3] = {0.0f, 0.0f, 0.0f};
+    float vec2[3] = {0.0f, 0.0f, 0.0f};
+    float vec3[3] = {0.0f, 0.0f, 0.0f};
+
+    ext_007C93E0(obj, 0, vec2, vec1);
+    ext_007C93A0(obj, 0, vec3);
+
+    ext_007C9550(obj, 0, vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2]);
+    ext_007C9490(obj, 1, vec3[0], vec3[1], vec3[2]);
+
+    ext_007C9550(obj, 1, vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2]);
+    ext_007C9490(obj, 1, vec3[0], vec3[1], vec3[2]);
+
+    void* obj_again = lift_field<void*>(self, 0x64);
+    ext_007C5A20(obj_again, 0x707);
+}
+} // namespace lift_0064E430
