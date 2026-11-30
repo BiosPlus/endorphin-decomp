@@ -2499,3 +2499,52 @@ int fn_0085DA90(void* self) {
     return (crCount > 0) ? 2 : 0;
 }
 } // namespace lift_0085DA90
+
+// [0x00852860]
+namespace lift_00852860 {
+uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
+uint64_t ext_00868690(uint32_t lo, uint32_t hi, uint32_t n);
+
+// @name sub_00852860
+// @summary Bitwise long division: 64-bit dividend by 32-bit divisor, returns 64-bit quotient
+uint64_t sub_00852860(uint32_t dividend_lo, uint32_t dividend_hi, uint32_t divisor)
+{
+    uint32_t bit = 31;
+    uint32_t d = divisor;
+    while (!(d & 0x80000000u)) {
+        d <<= 1;
+        if (--bit & 0x80000000u) break;
+    }
+    int32_t count = (int32_t)(63 - bit);
+
+    uint64_t sh = ext_0085BBC0((uint64_t)d, 0x20);
+    uint32_t sh_lo = (uint32_t)sh;
+    uint32_t sh_hi = (uint32_t)(sh >> 32);
+
+    uint32_t rem_lo = dividend_lo;
+    uint32_t rem_hi = dividend_hi;
+    uint32_t q_lo = 0, q_hi = 0;
+
+    if (count >= 0) {
+        for (;;) {
+            if (!(sh_hi > rem_hi || (sh_hi == rem_hi && sh_lo > rem_lo))) {
+                uint64_t r = (((uint64_t)rem_hi << 32) | rem_lo) - (((uint64_t)sh_hi << 32) | sh_lo);
+                rem_lo = (uint32_t)r;
+                rem_hi = (uint32_t)(r >> 32);
+                uint64_t q = (((uint64_t)q_hi << 32) | q_lo) + 1;
+                q_lo = (uint32_t)q;
+                q_hi = (uint32_t)(q >> 32);
+            }
+            if (count == 0) break;
+            uint64_t q = ext_0085BBC0(((uint64_t)q_hi << 32) | q_lo, 1);
+            q_lo = (uint32_t)q;
+            q_hi = (uint32_t)(q >> 32);
+            uint64_t s = ext_00868690(sh_lo, sh_hi, 1);
+            sh_lo = (uint32_t)s;
+            sh_hi = (uint32_t)(s >> 32);
+            if (--count < 0) break;
+        }
+    }
+    return ((uint64_t)q_hi << 32) | q_lo;
+}
+} // namespace lift_00852860
