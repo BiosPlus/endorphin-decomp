@@ -4678,3 +4678,69 @@ uint32_t fn_006C2720(void* self) {
     return ext_006C1B30(as_ptr(payload));
 }
 } // namespace lift_006C2720
+
+// [0x006C28D0]
+namespace lift_006C28D0 {
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* ext_006FA5A0(void* self, uint32_t arg);
+extern uint32_t ext_006C1B30(void* self);
+extern int mem_00B5D448;
+extern int mem_00B5E400;
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::invokeIndexedChildEntry_006C28D0
+// @class Unknown
+// @summary Fetches a child object via vfunc +0x0C, validates an indexed 12-byte slot against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+uint32_t __thiscall fn_006C28D0(void* self, int32_t index) {
+    using VFunc0C = uint32_t(__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+    uint32_t child = reinterpret_cast<VFunc0C>(vtable[0x0C / 4])(self);
+    if (child == 0) {
+        return 0;
+    }
+
+    int32_t key = mem_00B5D448;
+    int32_t count;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(child), ext_006FC6E0(static_cast<uint32_t>(key)));
+        count = lift_field<int32_t>(entry, 0x14);
+        key = mem_00B5D448;
+    } else {
+        count = lift_field<int32_t>(as_ptr(child), 0x14);
+    }
+    if (index >= count) {
+        return 0;
+    }
+
+    uint32_t list_base;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(child), ext_006FC6E0(static_cast<uint32_t>(key)));
+        list_base = lift_field<uint32_t>(entry, 0x10);
+    } else {
+        list_base = lift_field<uint32_t>(as_ptr(child), 0x10);
+    }
+
+    uint32_t slot = list_base + static_cast<uint32_t>(index) * 12u;
+    uint32_t node = lift_field<uint32_t>(as_ptr(slot), 0x04);
+    if (node == 0) {
+        return 0;
+    }
+    if (lift_field<uint32_t>(as_ptr(node), 0x00) !=
+        lift_field<uint32_t>(as_ptr(slot), 0x00)) {
+        return 0;
+    }
+
+    uint32_t payload = lift_field<uint32_t>(as_ptr(node), 0x04);
+    if (payload == 0) {
+        return 0;
+    }
+    return ext_006C1B30(as_ptr(payload));
+}
+} // namespace lift_006C28D0
