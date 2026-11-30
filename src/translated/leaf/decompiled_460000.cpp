@@ -4443,3 +4443,21 @@ void fn_004667A0(void* self, int index) {
     }
 }
 } // namespace lift_004667A0
+
+// [0x00466900] sub_00466900 (14 bytes)
+namespace lift_00466900 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+// Thiscall: ECX = self, one stack argument.
+extern void ext_004667A0(void* self, uint32_t index);
+
+// @name Unknown::dispatchToSubObjectSelection
+// @class Unknown
+// @summary Loads the sub-object at +0x58, then calls selectIndexAndDispatch(1) on its +0x18 member.
+// @field Unknown +0x58 uint32_t field_0x58
+void fn_00466900(void* self) {
+    // Guest addresses are 32-bit; read them as uint32_t and convert to host pointers.
+    const uint32_t subObjAddr = lift_field<uint32_t>(self, 0x58);
+    const uint32_t targetAddr = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(subObjAddr)), 0x18);
+    ext_004667A0(reinterpret_cast<void*>(static_cast<uintptr_t>(targetAddr)), 1);
+}
+} // namespace lift_00466900
