@@ -4672,3 +4672,54 @@ void fn_0068EAB0(void* self, const char* a1) {
     dtor(tmp);
 }
 } // namespace lift_0068EAB0
+
+// [0x006824E0] sub_006824E0 (170 bytes)
+namespace lift_006824E0 {
+// Known callee 0x006823B0: sub_006823B0 (Auto-lifted identical-shape clone of 0x00660280 (VectorBack).)
+extern uint32_t ext_006823B0();
+// Known callee 0x0063EFE0: sub_0063EFE0 (thiscall; self = lookup container, name = C-string key; returns item or sentinel)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0053F5F0: parseIntFromStringProp (cdecl; parses the string held in *item_slot as an int into *out)
+extern void ext_0053F5F0(int32_t* out, uint32_t* item_slot);
+// Known callee 0x006821D0: Vector28::at_unchecked_or_invalid (thiscall; bounds-checked element address)
+extern uint32_t ext_006821D0(void* self, uint32_t index);
+// Known callee 0x004275E0: assignVirtualString (cdecl; assigns the string produced by obj's vtable[2] into dst)
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x006824C0: sub_006824C0 (thiscall; self = back-element, dst = std::string*; 22 bytes)
+extern void ext_006824C0(void* self, void* dst);
+extern uint32_t mem_00AA23C4;   // default lookup key (C-string address)
+extern uint32_t mem_00924FDC;   // IAT slot: MSVCP80 std::string::operator=(const std::string&)
+
+// @name AssignLookupResult
+// @summary Looks up the default key in self; on a valid non-sentinel hit parses it to an index and assigns vector element to dst, else assigns the arg-keyed lookup to dst and optionally calls ext_006824C0.
+// (no direct struct field accesses in this function)
+void fn_006824E0(void* self, void* dst, uint8_t flag, const char* name) {
+    const uint32_t back = ext_006823B0();
+
+    if (back != 0) {
+        const uint32_t item = ext_0063EFE0(
+            self, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23C4)));
+        if (item != 0x00B53A34u && item != 0x00B53B30u && item != 0x00B53AB0u &&
+            item != 0x00B53A70u && item != 0x00B53AF0u) {
+            int32_t index = 0;
+            uint32_t item_slot = item;
+            ext_0053F5F0(&index, &item_slot);
+
+            const uint32_t elem = ext_006821D0(
+                reinterpret_cast<void*>(static_cast<uintptr_t>(back)), static_cast<uint32_t>(index));
+
+            using AssignFn = void(__thiscall*)(void* self, const void* rhs);
+            reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(
+                dst, reinterpret_cast<const void*>(static_cast<uintptr_t>(elem)));
+            return;
+        }
+    }
+
+    const uint32_t found = ext_0063EFE0(self, name);
+    ext_004275E0(dst, reinterpret_cast<void*>(static_cast<uintptr_t>(found)));
+
+    if (back != 0 && flag != 0) {
+        ext_006824C0(reinterpret_cast<void*>(static_cast<uintptr_t>(back)), dst);
+    }
+}
+} // namespace lift_006824E0
