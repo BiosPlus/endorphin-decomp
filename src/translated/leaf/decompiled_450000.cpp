@@ -2702,3 +2702,62 @@ uint32_t __stdcall fn_0045DB90(uint32_t a, uint32_t b) {
     }
 }
 } // namespace lift_0045DB90
+
+// [0x00455720] sub_00455720 (203 bytes)
+namespace lift_00455720 {
+extern void __thiscall ext_0040FD30(void* self, uint32_t arg);
+extern void __thiscall ext_0040FD40(void* self, uint32_t arg);
+extern void __thiscall ext_0040FD50(void* self, uint32_t arg);
+// Known callee 0x006A676C: thunk_MFC80_ord_5795 (IAT jump thunk forwarding to MFC80!ord_5795.)
+extern void __thiscall ext_006A676C(void* self, void* cf);
+extern void __thiscall ext_006A7BC0(void* self, uint32_t arg);
+extern uint32_t mem_0093A0BC;
+extern uintptr_t mem_0092421C;
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0B4;
+extern uint32_t mem_0093A0CC;
+extern uint32_t mem_0093A0C8;
+extern uint32_t mem_0093A0D0;
+extern uintptr_t mem_00925694;
+
+// @name Unknown::applyDefaultCharFormat
+// @class Unknown
+// @summary Builds a local CHARFORMATA (face, height 0x78, color 0xFFFFFF, mask SIZE|COLOR|FACE), applies it to the sub-object at +0xC8 and to +0x74 via MFC thunk, then sends EM_* messages to the window at +0x94 via SendMessageA.
+// @field Unknown +0x74 uint8_t field_0x74 (embedded sub-object, size unknown; passed as this to MFC80 thunk)
+// @field Unknown +0x94 HWND field_0x94 (window handle used with SendMessageA)
+// @field Unknown +0xC8 uint8_t field_0xc8 (embedded sub-object, size unknown; this for ext_0040FD30/40/50 and ext_006A7BC0)
+void __thiscall fn_00455720(void* self) {
+    // Local CHARFORMATA (0x3C bytes). szFaceName lives at +0x1A.
+    // Bytes not written by the original code (+0x08, +0x10, +0x18) are zeroed here.
+    uint8_t cf[0x3c] = {};
+
+    lift_field<uint32_t>(cf, 0x00) = 0x3c;                // cbSize
+    lift_field<uint32_t>(cf, 0x04) = 0xe0000000u;         // dwMask
+    lift_field<uint32_t>(cf, 0x0c) = mem_0093A0B4;        // yHeight
+    lift_field<uint32_t>(cf, 0x14) = mem_0093A0CC;        // crTextColor
+
+    // KERNEL32!lstrcpyA(cf.szFaceName, src)
+    using LstrcpyAFn = LPSTR(__stdcall*)(LPSTR, LPCSTR);
+    auto lstrcpyA = reinterpret_cast<LstrcpyAFn>(mem_0092421C);
+    lstrcpyA(reinterpret_cast<LPSTR>(cf + 0x1a),
+             reinterpret_cast<LPCSTR>(static_cast<uintptr_t>(mem_0093A0BC)));
+
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0xc8;
+
+    ext_0040FD30(sub, mem_0093A0C4);
+    ext_0040FD40(sub, mem_0093A0CC);
+    ext_006A7BC0(sub, mem_0093A0C8);
+    ext_0040FD50(sub, mem_0093A0D0);
+
+    ext_006A676C(static_cast<uint8_t*>(self) + 0x74, cf);
+
+    // USER32!SendMessageA
+    using SendMessageFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+    auto send_message = reinterpret_cast<SendMessageFn>(mem_00925694);
+
+    send_message(lift_field<HWND>(self, 0x94), 0x443, 0,
+                 static_cast<LPARAM>(mem_0093A0C4));
+    send_message(lift_field<HWND>(self, 0x94), 0x45b, 1, 0);
+    send_message(lift_field<HWND>(self, 0x94), 0x445, 0, 1);
+}
+} // namespace lift_00455720

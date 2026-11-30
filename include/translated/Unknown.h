@@ -1807,6 +1807,7 @@ struct Unknown_Fields {
     // +0x74  void*                    sub74  (evidence: 0x004200C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    subobject  (evidence: 0x004609C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void**                   table  (evidence: 0x006E9430) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint8_t field_0x74 (embedded sub-object, size unknown; passed as this to MFC80 thunk)  (evidence: 0x00455720) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    vfptr_secondary  (evidence: 0x0041B480) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 vftable_secondary  (evidence: 0x00447F20) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 vptr_74  (evidence: 0x004493C0) // CONFLICT: multiple definitions at +0x74
@@ -1968,6 +1969,7 @@ struct Unknown_Fields {
     // +0x90  void*                    subobject_vptr  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0x90
     // +0x91  uint8_t                  field_0x91  (evidence: 0x005435A0)
     // +0x94  int32_t field_0x94 (read when flag == 0)  (evidence: 0x007C9490, 0x007CAF70) // CONFLICT: multiple definitions at +0x94
+    // +0x94  HWND field_0x94 (window handle used with SendMessageA)  (evidence: 0x00455720) // CONFLICT: multiple definitions at +0x94
     // +0x94  void* indexedString (sub-object passed to assignStringByIndex)  (evidence: 0x006E8E50, 0x006E9030, 0x006E9210) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 elemBegin  (evidence: 0x0043F2E0) // CONFLICT: multiple definitions at +0x94
     // +0x94  Unknown                  errorReporter  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x94
@@ -2204,6 +2206,7 @@ struct Unknown_Fields {
     // +0xC8  uint32_t                 elementsPtr  (evidence: 0x006DC510) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  int32_t*                 entries  (evidence: 0x006DC480) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint32_t*                entries  (evidence: 0x006DC4C0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  uint8_t field_0xc8 (embedded sub-object, size unknown; this for ext_0040FD30/40/50 and ext_006A7BC0)  (evidence: 0x00455720) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint32_t elementsPtr (read via ext_006DC510)  (evidence: 0x006DCBB0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  DWORD                    field_0xC8  (evidence: 0x0070DD00) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  int32_t*                 field_0xC8  (evidence: 0x006DC460) // CONFLICT: multiple definitions at +0xC8
