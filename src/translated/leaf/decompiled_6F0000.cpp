@@ -3988,3 +3988,57 @@ void __thiscall sub_006FA790(void* self, int32_t index, void* a2, uint32_t a3) {
     lift_field<int32_t>(self, 0x4) = lift_field<int32_t>(self, 0x4) + 1;
 }
 } // namespace lift_006FA790
+
+// [0x006F9F10] sub_006F9F10 (165 bytes)
+namespace lift_006F9F10 {
+extern void ext_006A5C5C(void* p);     // thunk_MFC80_ord_764: CRT free, cdecl, one stack arg
+extern void ext_006D2160(void* self);  // sub_006D2160: thiscall jump thunk to ResetAndFreeBuffer156
+extern void ext_006D2250(void* self);  // Unknown::ResetAndFreeBuffer156: thiscall
+extern void ext_008C1558(void);        // SEH handler pushed in prologue (address only)
+extern void* mem_009242E0;             // KERNEL32!EnterCriticalSection IAT slot
+extern void* mem_009241BC;             // KERNEL32!LeaveCriticalSection IAT slot
+extern void* mem_009242E4;             // KERNEL32!DeleteCriticalSection IAT slot
+
+// @name Unknown::LockedResetAndFreeBuffers_006F9F10
+// @class Unknown
+// @summary Under the critical section at +0x1C (if present), frees every pointer in the array at +0x10 (count at +0x00), resets the buffer via ext_006D2250, destroys and frees the critical section, then runs the ext_006D2160 teardown thunk.
+// @field Unknown +0x00 int32_t count
+// @field Unknown +0x10 void** items
+// @field Unknown +0x1C void* lock
+void fn_006F9F10(void* self) {
+    // The original prologue pushed the SEH handler 0x008C1558 onto the frame;
+    // only the address is referenced here, it is never called.
+    (void)&ext_008C1558;
+
+    // Enter the critical section if one exists.
+    if (lift_field<void*>(self, 0x1C)) {
+        reinterpret_cast<void(__stdcall*)(void*)>(mem_009242E0)(lift_field<void*>(self, 0x1C));
+    }
+
+    // Free each pointer in the item array.
+    int32_t i = 0;
+    while (i < lift_field<int32_t>(self, 0x00)) {
+        void** items = lift_field<void**>(self, 0x10);
+        ext_006A5C5C(items[i]);
+        ++i;
+    }
+
+    // Reset the buffer owned by this object.
+    ext_006D2250(self);
+
+    // Leave, delete and free the critical section, then clear the pointer.
+    if (lift_field<void*>(self, 0x1C)) {
+        reinterpret_cast<void(__stdcall*)(void*)>(mem_009241BC)(lift_field<void*>(self, 0x1C));
+
+        void* cs = lift_field<void*>(self, 0x1C);
+        if (cs) {
+            reinterpret_cast<void(__stdcall*)(void*)>(mem_009242E4)(cs);
+            ext_006A5C5C(cs);
+        }
+        lift_field<void*>(self, 0x1C) = nullptr;
+    }
+
+    // Final teardown thunk.
+    ext_006D2160(self);
+}
+} // namespace lift_006F9F10
