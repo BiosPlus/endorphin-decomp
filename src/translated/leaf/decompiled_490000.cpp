@@ -4859,3 +4859,28 @@ Rect* __thiscall sub_00498B60(const Rect* self, Rect* out, const Rect* other) {
     return out;
 }
 } // namespace lift_00498B60
+
+// [0x004990C0]
+namespace lift_004990C0 {
+extern void* __thiscall ext_00498B60(void* self, void* out_rect, void* other);
+
+// @name Rect::intersects
+// @class Rect
+// @summary Checks whether this rectangle intersects another rectangle with positive width and height.
+// @field Rect +0x00 float left
+// @field Rect +0x04 float top
+// @field Rect +0x08 float right
+// @field Rect +0x0C float bottom
+uint8_t __thiscall fn_004990C0(void* self, void* other) {
+    float buf[4];
+    float* rect = static_cast<float*>(ext_00498B60(self, buf, other));
+    float width = rect[2] - rect[0];
+    if (width > 0.0f) {
+        float height = rect[3] - rect[1];
+        if (height > 0.0f) {
+            return 1;
+        }
+    }
+    return 0;
+}
+} // namespace lift_004990C0
