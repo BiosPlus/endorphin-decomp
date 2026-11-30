@@ -8,7 +8,12 @@
 // Recovered field layout for AesCipher:
 namespace lifted_layout {
 struct AesCipher_Fields {
-    // +0x1C  uint32_t                 nr  (evidence: 0x006A4CE0)
+    // +0x0   int32_t                  state  (evidence: 0x006A5740)
+    // +0x4   int32_t                  mode  (evidence: 0x006A5740)
+    // +0x8   int32_t                  direction  (evidence: 0x006A5740)
+    // +0xC   uint8_t[16]              iv  (evidence: 0x006A5740)
+    // +0x1C  uint32_t                 nr  (evidence: 0x006A4CE0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  rounds  (evidence: 0x006A5740) // CONFLICT: multiple definitions at +0x1C
     // +0x20  uint32_t[60]             roundKeys  (evidence: 0x006A4CE0)
 };
 } // namespace lifted_layout

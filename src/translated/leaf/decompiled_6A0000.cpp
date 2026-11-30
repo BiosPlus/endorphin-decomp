@@ -3960,3 +3960,82 @@ void __thiscall sub_006A4CE0(void* self, const void* key) {
     } while (round <= nr);
 }
 } // namespace lift_006A4CE0
+
+// [0x006A5740]
+namespace lift_006A5740 {
+// @name AesCipher::init
+// @class AesCipher
+// @summary Initializes an AesCipher instance with mode, direction, key, key size, and optional IV
+// @field AesCipher +0x00 int32_t state
+// @field AesCipher +0x04 int32_t mode
+// @field AesCipher +0x08 int32_t direction
+// @field AesCipher +0x0c uint8_t[16] iv
+// @field AesCipher +0x1c int32_t rounds
+
+extern void __thiscall ext_006A4CE0(void* self, const void* key);
+extern void __thiscall ext_006A4EC0(void* self);
+
+extern int32_t __thiscall sub_006A5740(
+    void* self,
+    int32_t mode,
+    int32_t direction,
+    const uint8_t* key,
+    int32_t keySize,
+    const uint8_t* iv)
+{
+    lift_field<int32_t>(self, 0x00) = 1;
+
+    if (mode != 1 && mode != 0 && mode != 2) {
+        return -1;
+    }
+    lift_field<int32_t>(self, 0x04) = mode;
+
+    if (direction != 0 && direction != 1) {
+        return -2;
+    }
+    lift_field<int32_t>(self, 0x08) = direction;
+
+    if (iv != nullptr) {
+        for (int32_t i = 0; i < 16; ++i) {
+            lift_field<uint8_t>(self, 0x0C + i) = iv[i];
+        }
+    } else {
+        lift_field<uint32_t>(self, 0x0C) = 0;
+        lift_field<uint32_t>(self, 0x10) = 0;
+        lift_field<uint32_t>(self, 0x14) = 0;
+        lift_field<uint32_t>(self, 0x18) = 0;
+    }
+
+    uint32_t keyBytes = 0;
+    if (keySize == 0) {
+        keyBytes = 16;
+        lift_field<int32_t>(self, 0x1C) = 10;
+    } else if (keySize == 1) {
+        keyBytes = 24;
+        lift_field<int32_t>(self, 0x1C) = 12;
+    } else if (keySize == 2) {
+        keyBytes = 32;
+        lift_field<int32_t>(self, 0x1C) = 14;
+    } else {
+        return -3;
+    }
+
+    if (key == nullptr) {
+        return -4;
+    }
+
+    uint8_t keyBuf[32];
+    for (uint32_t i = 0; i < keyBytes; ++i) {
+        keyBuf[i] = key[i];
+    }
+
+    ext_006A4CE0(self, keyBuf);
+
+    if (lift_field<int32_t>(self, 0x08) == 1) {
+        ext_006A4EC0(self);
+    }
+
+    lift_field<int32_t>(self, 0x00) = 0;
+    return 0;
+}
+} // namespace lift_006A5740
