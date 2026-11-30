@@ -6746,3 +6746,24 @@ uint32_t __cdecl fn_00679C80() {
     return mem_00B59F08;
 }
 } // namespace lift_00679C80
+
+// [0x00679D80]
+namespace lift_00679D80 {
+extern uint32_t __cdecl ext_00679C80();
+extern const char mem_0098C4F4[];
+extern const char mem_0098C4FC[];
+extern const char mem_0098C504[];
+
+// @name getCpuVendorName
+// @summary Returns a short CPU family name string ("Athlon", "Pentium", or "UnknownCPU") based on detected CPU vendor.
+const char* __cdecl fn_00679D80() {
+    switch (ext_00679C80()) {
+        case 1:
+            return mem_0098C4F4;
+        case 2:
+            return mem_0098C4FC;
+        default:
+            return mem_0098C504;
+    }
+}
+} // namespace lift_00679D80
