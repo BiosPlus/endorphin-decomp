@@ -7581,3 +7581,93 @@ void __thiscall fn_00484A70(void* self, void* arg0, void* arg1, void* arg2, floa
     reinterpret_cast<void(__thiscall*)(void*)>(vtbl_28[0x08 / 4])(sub_28);
 }
 } // namespace lift_00484A70
+
+// [0x004822E0]
+namespace lift_004822E0 {
+extern uint32_t mem_00AD89B4;
+
+extern void ext_004E8050(void* self);
+extern void ext_0046F930(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_00531AE0(void* self);
+extern void ext_004A7870(void* self);
+extern void ext_004821F0(void* self);
+
+// @name Unknown::destroy_004822E0
+// @class Unknown
+// @summary Destroys owned sub-objects at +0x608/+0x604/+0x600, releases buffers at +0x4f4/+0x3f8, tears down ref-counted object at +0x3f4, frees pointer vector at +0x3cc and buffer at +0x3c0, destroys +0x3b4, and resets +0x08.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x3b4 void* field_0x3b4
+// @field Unknown +0x3c0 void* field_0x3c0
+// @field Unknown +0x3c4 void* field_0x3c4
+// @field Unknown +0x3c8 void* field_0x3c8
+// @field Unknown +0x3cc uint8_t field_0x3cc
+// @field Unknown +0x3f4 void* field_0x3f4
+// @field Unknown +0x3f8 uint8_t field_0x3f8
+// @field Unknown +0x4f4 uint8_t field_0x4f4
+// @field Unknown +0x600 void* field_0x600
+// @field Unknown +0x604 void* field_0x604
+// @field Unknown +0x608 void* field_0x608
+void fn_004822E0(void* self)
+{
+    char* base = static_cast<char*>(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0093C3F4u;
+
+    using DtorFn = void(__thiscall*)(void*, int);
+
+    void* obj_608 = lift_field<void*>(self, 0x608);
+    if (obj_608 != nullptr) {
+        DtorFn* vtable = *reinterpret_cast<DtorFn**>(obj_608);
+        vtable[0](obj_608, 1);
+    }
+
+    void* obj_604 = lift_field<void*>(self, 0x604);
+    if (obj_604 != nullptr) {
+        DtorFn* vtable = *reinterpret_cast<DtorFn**>(obj_604);
+        vtable[0](obj_604, 1);
+    }
+
+    void* obj_600 = lift_field<void*>(self, 0x600);
+    if (obj_600 != nullptr) {
+        DtorFn* vtable = *reinterpret_cast<DtorFn**>(obj_600);
+        vtable[0](obj_600, 1);
+    }
+
+    ext_004E8050(base + 0x4f4);
+    ext_004E8050(base + 0x3f8);
+
+    void* obj_3f4 = lift_field<void*>(self, 0x3f4);
+    if (obj_3f4 != nullptr) {
+        void* inner = lift_field<void*>(obj_3f4, 0x00);
+        if (inner != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(inner, 0x153) = 0;
+                if (lift_field<uint8_t>(obj_3f4, 0x04) != 0) {
+                    ext_0046F930(inner);
+                }
+            }
+        }
+        ext_006A5C5C(obj_3f4);
+    }
+
+    ext_00531AE0(base + 0x3cc);
+
+    void** p = reinterpret_cast<void**>(base + 0x3c0);
+    if (p[0] != nullptr) {
+        ext_006A5C5C(p[0]);
+    }
+    p[0] = nullptr;
+    p[1] = nullptr;
+    p[2] = nullptr;
+
+    void* obj_3b4 = lift_field<void*>(self, 0x3b4);
+    if (obj_3b4 != nullptr) {
+        ext_004A7870(obj_3b4);
+        ext_006A5C5C(obj_3b4);
+    }
+
+    ext_004821F0(base + 0x08);
+}
+} // namespace lift_004822E0
