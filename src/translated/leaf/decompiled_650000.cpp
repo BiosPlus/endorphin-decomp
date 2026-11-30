@@ -7472,3 +7472,100 @@ void __thiscall fn_0065DD10(void* self, uint32_t n) {
     ext_0065DB60(self, n, identity);
 }
 } // namespace lift_0065DD10
+
+// [0x0065E010]
+namespace lift_0065E010 {
+// @name ObjectVector::ApplyOrResetMatrices
+// @class ObjectVector
+// @summary If the iterator check passes, calls vfunc[1] then vfunc[0] on each object in self; otherwise validates the iterator, resizes its 64-byte matrix vector to self's count, and calls vfunc[0] on each non-null object with its matrix slot.
+// @field ObjectVector +0x04 uint32_t m_begin
+// @field ObjectVector +0x08 uint32_t m_end
+// @field ObjectIterator +0x08 void* container
+// @field ObjectIterator +0x0c uint32_t holder
+
+extern uint8_t ext_00661B10(void* self);
+extern void ext_0065DD10(void* self, uint32_t n);
+extern void (*mem_00925134)();
+
+static inline void* addr_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+void fn_0065E010(void* self, void* arg) {
+    if (ext_00661B10(arg) != 0) {
+        uint32_t it = lift_field<uint32_t>(self, 0x4);
+        for (;;) {
+            uint32_t end = lift_field<uint32_t>(self, 0x8);
+            if (lift_field<uint32_t>(self, 0x4) > end) {
+                mem_00925134();
+            }
+            if (it == end) {
+                break;
+            }
+            if (it >= end) {
+                mem_00925134();
+            }
+            void* obj = lift_field<void*>(addr_ptr(it), 0);
+            void** vt = lift_field<void**>(obj, 0);
+            uint32_t v = reinterpret_cast<uint32_t (*)(void*)>(vt[1])(obj);
+            vt = lift_field<void**>(obj, 0);
+            reinterpret_cast<void (*)(void*, uint32_t)>(vt[0])(obj, v);
+            if (it >= lift_field<uint32_t>(self, 0x8)) {
+                mem_00925134();
+            }
+            it += 4;
+        }
+        return;
+    }
+
+    if (lift_field<uint32_t>(arg, 0x8) == 0) {
+        mem_00925134();
+    }
+    void* container = lift_field<void*>(arg, 0x8);
+    if (lift_field<uint32_t>(arg, 0xc) == lift_field<uint32_t>(container, 0x4)) {
+        mem_00925134();
+    }
+    void* dst = addr_ptr(lift_field<uint32_t>(arg, 0xc) + 0xc);
+
+    int32_t count = 0;
+    uint32_t src_begin = lift_field<uint32_t>(self, 0x4);
+    if (src_begin != 0) {
+        uint32_t src_end = lift_field<uint32_t>(self, 0x8);
+        count = static_cast<int32_t>(src_end - src_begin) >> 2;
+    }
+
+    ext_0065DD10(dst, static_cast<uint32_t>(count));
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t sb = lift_field<uint32_t>(self, 0x4);
+        if (sb == 0) {
+            mem_00925134();
+        } else {
+            uint32_t se = lift_field<uint32_t>(self, 0x8);
+            if (static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(se - sb) >> 2)) {
+                mem_00925134();
+            }
+        }
+
+        void* obj = lift_field<void*>(
+            addr_ptr(lift_field<uint32_t>(self, 0x4) + static_cast<uint32_t>(i) * 4), 0);
+        if (obj == nullptr) {
+            continue;
+        }
+
+        uint32_t db = lift_field<uint32_t>(dst, 0x4);
+        if (db == 0) {
+            mem_00925134();
+        } else {
+            uint32_t de = lift_field<uint32_t>(dst, 0x8);
+            if (static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(de - db) >> 6)) {
+                mem_00925134();
+            }
+        }
+
+        uint32_t elem = lift_field<uint32_t>(dst, 0x4) + static_cast<uint32_t>(i) * 0x40;
+        void** vt = lift_field<void**>(obj, 0);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vt[0])(obj, elem);
+    }
+}
+} // namespace lift_0065E010
