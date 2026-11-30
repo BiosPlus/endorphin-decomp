@@ -4372,3 +4372,90 @@ void __thiscall fn_007DD4E0(void* this_ptr, void* node) {
     lift_field<uint8_t*>(cur_next, 0x4) = node_ptr;
 }
 } // namespace lift_007DD4E0
+
+// [0x007DD6C0]
+namespace lift_007DD6C0 {
+// @name SweepTable_MoveEndpointRight
+// @class SweepTable
+// @summary Moves a sweep-and-prune endpoint right past smaller/equal endpoints, updating pair counts and inserting new pairs.
+// @field SweepTable +0x04 uint8_t target_count
+// @field SweepTable +0x0c int32_t item_count
+// @field SweepTable +0x10 uint8_t* items
+// @field SweepTable +0x20 uint8_t* pair_counts
+// @field SweepTable +0x2c void* pair_table
+
+extern uint32_t ext_007DCC90(void* arg0, void* arg1, void* arg2);
+
+void __thiscall fn_007DD6C0(void* this_ptr, void* node) {
+    uint8_t* self = static_cast<uint8_t*>(this_ptr);
+    uint8_t* node_ptr = static_cast<uint8_t*>(node);
+
+    float node_val = lift_field<float>(node_ptr, 0x8);
+    uint8_t* cur = lift_field<uint8_t*>(node_ptr, 0x0);
+    uint8_t* node_obj = lift_field<uint8_t*>(node_ptr, 0xc);
+    int32_t node_id = lift_field<int32_t>(node_obj, 0x8);
+
+    double node_val_d = static_cast<double>(node_val);
+
+    while (static_cast<double>(lift_field<float>(cur, 0x8)) <= node_val_d) {
+        int8_t type = lift_field<int8_t>(cur, 0x10);
+        if (type == -1) {
+            break;
+        }
+        if (type == 0) {
+            uint8_t* cur_obj = lift_field<uint8_t*>(cur, 0xc);
+            int32_t cur_id = lift_field<int32_t>(cur_obj, 0x8);
+
+            int32_t min_id = (cur_id < node_id) ? cur_id : node_id;
+            int32_t max_id = (cur_id < node_id) ? node_id : cur_id;
+
+            int32_t item_count = lift_field<int32_t>(self, 0xc);
+            int32_t idx = item_count * min_id - (((min_id + 1) * (min_id + 2)) >> 1) + max_id;
+
+            uint8_t* pair_counts = lift_field<uint8_t*>(self, 0x20);
+            uint8_t* nibble_ptr = pair_counts + (idx >> 1);
+            uint8_t shift = static_cast<uint8_t>((idx & 1) * 4);
+            uint8_t count = ((*nibble_ptr >> shift) & 0xf) + 1;
+            uint8_t mask = static_cast<uint8_t>(0xf0 >> shift);
+            *nibble_ptr = (*nibble_ptr & mask) | static_cast<uint8_t>(count << shift);
+
+            if (count == lift_field<uint8_t>(self, 0x4)) {
+                bool filtered = false;
+                uint8_t* filter_table = lift_field<uint8_t*>(node_obj, 0x18);
+                if (filter_table != nullptr &&
+                    filter_table == lift_field<uint8_t*>(cur_obj, 0x18) &&
+                    lift_field<uint32_t>(node_obj, 0x1c) == lift_field<uint32_t>(cur_obj, 0x1c)) {
+                    uint32_t a = lift_field<uint32_t>(cur_obj, 0x20);
+                    uint32_t b = lift_field<uint32_t>(node_obj, 0x20);
+                    uint32_t u_min = (a < b) ? a : b;
+                    uint32_t u_max = (a < b) ? b : a;
+                    uint32_t bit_idx = ((u_max * (u_max + 1)) >> 1) + u_min;
+                    uint32_t word = lift_field<uint32_t>(filter_table, 0x8 + (bit_idx >> 5) * 4);
+                    if ((word & (1u << (bit_idx & 0x1f))) != 0) {
+                        filtered = true;
+                    }
+                }
+                if (!filtered) {
+                    uint8_t* items = lift_field<uint8_t*>(self, 0x10);
+                    void* item_a = lift_field<void*>(items, min_id * 0x9c + 0xc);
+                    void* item_b = lift_field<void*>(items, max_id * 0x9c + 0xc);
+                    void* pair_table = lift_field<void*>(self, 0x2c);
+                    ext_007DCC90(pair_table, item_a, item_b);
+                }
+            }
+        }
+        cur = lift_field<uint8_t*>(cur, 0x0);
+    }
+
+    uint8_t* next_node = lift_field<uint8_t*>(node_ptr, 0x0);
+    uint8_t* prev_node = lift_field<uint8_t*>(node_ptr, 0x4);
+    lift_field<uint8_t*>(next_node, 0x4) = prev_node;
+    lift_field<uint8_t*>(prev_node, 0x0) = next_node;
+
+    lift_field<uint8_t*>(node_ptr, 0x0) = cur;
+    uint8_t* cur_prev = lift_field<uint8_t*>(cur, 0x4);
+    lift_field<uint8_t*>(node_ptr, 0x4) = cur_prev;
+    lift_field<uint8_t*>(cur_prev, 0x0) = node_ptr;
+    lift_field<uint8_t*>(cur, 0x4) = node_ptr;
+}
+} // namespace lift_007DD6C0
