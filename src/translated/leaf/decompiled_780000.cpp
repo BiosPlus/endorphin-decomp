@@ -6078,3 +6078,96 @@ uint8_t __thiscall sub_0078A280(void* self, const char* target_name, uint32_t* o
     return found;
 }
 } // namespace lift_0078A280
+
+// [0x0078C490]
+namespace lift_0078C490 {
+// @name UnknownClass::getStringAtIndex
+// @class UnknownClass
+// @summary Retrieves a string at the given index from either a string pointer table or a packed data buffer, handling optional byte-swapping and two-part string concatenation.
+// @field UnknownClass +0x04 int32_t count_0x04
+// @field UnknownClass +0x14 const char** table_0x14
+// @field UnknownClass +0x20 const uint8_t* data_0x20
+// @field UnknownClass +0x28 int32_t count_0x28
+// @field UnknownClass +0x2c const uint32_t* offsets_0x2c
+// @field UnknownClass +0x38 uint8_t buffer_0x38[0x4c]
+
+
+extern uint8_t __thiscall ext_0078C410(const void* self, int32_t index);
+extern void* __thiscall ext_006B9E30(void* self, uint32_t len, const uint8_t* src);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+
+extern const char mem_00AA870C[];
+extern const char mem_00B5D2C0[];
+
+const char* __thiscall fn_0078C490(void* self, int32_t index, uint8_t swap) {
+    const uint8_t* data = lift_field<const uint8_t*>(self, 0x20);
+    if (!data) {
+        int32_t count = lift_field<int32_t>(self, 0x04);
+        if (index >= count) {
+            return mem_00B5D2C0;
+        }
+        const char* const* table = lift_field<const char* const*>(self, 0x14);
+        return table[index];
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x28);
+    if (index >= count) {
+        return mem_00B5D2C0;
+    }
+
+    const uint32_t* offsets = lift_field<const uint32_t*>(self, 0x2c);
+    uint32_t offset = offsets[index];
+    uint32_t len = *reinterpret_cast<const uint32_t*>(data + offset);
+    if (swap != 0) {
+        len = __builtin_bswap32(len);
+    }
+    if (len == 0) {
+        return mem_00B5D2C0;
+    }
+
+    if (ext_0078C410(self, index) != 'S') {
+        return mem_00B5D2C0;
+    }
+
+    uint8_t buf_188[0x4c];
+    const uint8_t* src = data + offset + 4;
+    void* res_188 = ext_006B9E30(buf_188, len, src);
+    void* esi_38 = static_cast<uint8_t*>(self) + 0x38;
+    ext_006B9E60(esi_38, res_188);
+    ext_006B9D70(buf_188);
+
+    const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
+    int32_t slen = static_cast<int32_t>(std::strlen(s));
+    if (slen < static_cast<int32_t>(len)) {
+        const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
+        if (s2[slen + 1] == 1) {
+            uint8_t buf_1d4[0x4c];
+            uint8_t buf_13c[0x4c];
+            uint8_t buf_a4[0x4c];
+            uint8_t buf_58[0x4c];
+            uint8_t buf_f0[0x4c];
+
+            const char* s3 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
+            void* p_1d4 = ext_006B9D80(buf_1d4, s3);
+            void* p_13c = ext_006B9D80(buf_13c, mem_00AA870C);
+            const char* s4 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
+            void* p_a4 = ext_006B9D80(buf_a4, s4 + slen + 2);
+            void* p_58 = ext_006B9F80(buf_58, p_a4, p_13c);
+            void* p_f0 = ext_006B9F80(buf_f0, p_58, p_1d4);
+            ext_006B9E60(esi_38, p_f0);
+
+            ext_006B9D70(buf_f0);
+            ext_006B9D70(buf_58);
+            ext_006B9D70(buf_a4);
+            ext_006B9D70(buf_13c);
+            ext_006B9D70(buf_1d4);
+        }
+    }
+
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
+}
+} // namespace lift_0078C490
