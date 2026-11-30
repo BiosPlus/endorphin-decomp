@@ -5100,3 +5100,94 @@ extern uint8_t __thiscall fn_005646D0(void* self, const std::string* path) {
     return (open_res == 0) ? 1 : 0;
 }
 } // namespace lift_005646D0
+
+// [0x00563A40]
+namespace lift_00563A40 {
+// @name fn_00563A40
+// @summary Accumulates non-unit scale factors from a CSLModel's transform or base pose up its parent hierarchy.
+
+struct CSIBCVector3D {
+    float x;
+    float y;
+    float z;
+};
+
+extern bool ext_005637D0(void* self, uint32_t arg);
+extern void* ext_007C566A(void* self);
+extern void* ext_007C5664(void* self);
+extern CSIBCVector3D* ext_007C565E(void* self, CSIBCVector3D* out);
+extern bool ext_0056B670(double a, double b, double eps);
+extern void* ext_007C5658(void* self);
+
+extern const double mem_00958A48;
+
+void fn_00563A40(void* self, void* model, float* out_scale) {
+    out_scale[0] = 1.0f;
+    out_scale[1] = 1.0f;
+    out_scale[2] = 1.0f;
+
+    if (!model) {
+        return;
+    }
+
+    if (ext_005637D0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(model)))) {
+        model = ext_007C566A(model);
+    }
+
+    if (!model) {
+        return;
+    }
+
+    while (model) {
+        bool has_transform_scale = false;
+        void* transform = ext_007C5664(model);
+        float t_scale[3] = {0.0f, 0.0f, 0.0f};
+
+        if (transform) {
+            CSIBCVector3D tmp0, tmp1, tmp2;
+            t_scale[0] = ext_007C565E(transform, &tmp0)->x;
+            t_scale[1] = ext_007C565E(transform, &tmp1)->y;
+            t_scale[2] = ext_007C565E(transform, &tmp2)->z;
+
+            if (!ext_0056B670(static_cast<double>(t_scale[0]), 1.0, mem_00958A48) ||
+                !ext_0056B670(static_cast<double>(t_scale[1]), 1.0, mem_00958A48) ||
+                !ext_0056B670(static_cast<double>(t_scale[2]), 1.0, mem_00958A48)) {
+                has_transform_scale = true;
+            }
+        }
+
+        bool has_base_scale = false;
+        void* base_pose = ext_007C5658(model);
+        float b_scale[3] = {0.0f, 0.0f, 0.0f};
+
+        if (base_pose) {
+            CSIBCVector3D tmp0, tmp1, tmp2;
+            b_scale[0] = ext_007C565E(base_pose, &tmp0)->x;
+            b_scale[1] = ext_007C565E(base_pose, &tmp1)->y;
+            b_scale[2] = ext_007C565E(base_pose, &tmp2)->z;
+
+            if (!ext_0056B670(static_cast<double>(b_scale[0]), 1.0, mem_00958A48) ||
+                !ext_0056B670(static_cast<double>(b_scale[1]), 1.0, mem_00958A48) ||
+                !ext_0056B670(static_cast<double>(b_scale[2]), 1.0, mem_00958A48)) {
+                has_base_scale = true;
+            }
+        }
+
+        if (has_transform_scale) {
+            out_scale[0] *= t_scale[0];
+            out_scale[1] *= t_scale[1];
+            out_scale[2] *= t_scale[2];
+        } else if (has_base_scale) {
+            out_scale[0] *= b_scale[0];
+            out_scale[1] *= b_scale[1];
+            out_scale[2] *= b_scale[2];
+        }
+
+        if (!ext_005637D0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(model))) || has_base_scale) {
+            break;
+        }
+
+        model = ext_007C566A(model);
+    }
+}
+} // namespace lift_00563A40
