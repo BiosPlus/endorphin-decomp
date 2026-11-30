@@ -5541,3 +5541,77 @@ uint32_t fn_007B1660(uint32_t arg1, uint32_t entry) {
     return result;
 }
 } // namespace lift_007B1660
+
+// [0x007B81C0] sub_007B81C0 (288 bytes)
+namespace lift_007B81C0 {
+// Known callee 0x007B7830: readStreamDwordOrFail (Gets a stream handle from ext_0079EBE0, attempts a 4-byte fread into a local, and returns the stream value copied via copyDword; on read failure reports via ext_007AA510(13) and returns 0 unless mem_00B61219 is set.)
+extern int32_t ext_007B7830(void);
+// Known callee 0x007B77D0: readStreamWordOrFail (Gets a stream handle from ext_0079EBE0, attempts a 2-byte fread into a local, and returns the 16-bit value copied via copyU16; on read failure reports via ext_007AA510(13) and returns 0 unless mem_00B61219 is set.)
+extern uint16_t ext_007B77D0(void);
+// Known callee 0x007B7910: ReadFloatFromStream (Reads one 4-byte value from the stream returned by ext_0079EBE0 and returns its bits as a float; on a short read it reports via ext_007AA510(13) and returns 0.0f unless the global flag mem_00B61219 is set.)
+extern float ext_007B7910(void);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern const uint32_t mem_00999768[7];   // 28-byte template copied into the record
+extern const uint16_t mem_0099971A;      // mask for +0x08 (0x0001)
+extern const uint16_t mem_0099971C;      // mask for +0x0C (0x0002)
+extern const uint16_t mem_0099971E;      // mask for +0x10 (0x0004)
+extern const uint16_t mem_00999720;      // mask for +0x14 (0x0008)
+extern const uint16_t mem_00999722;      // mask for +0x18 (0x0010)
+
+// Returns false when the early-out path is taken: both mem_00B61218 and
+// mem_00B61219 must be non-zero for the remaining reads to proceed.
+static inline bool flagGateOk() {
+    return !(mem_00B61218 != 0 && mem_00B61219 == 0);
+}
+
+// @name readFlaggedStreamRecord
+// @summary Initializes a 28-byte record from a template, reads a dword and a word from the stream, then conditionally reads up to five floats gated by bit masks on the word.
+// @field <ClassName> +0x00 int32_t field_0x00
+// @field <ClassName> +0x04 uint16_t field_0x04
+// @field <ClassName> +0x08 float field_0x08
+// @field <ClassName> +0x0C float field_0x0c
+// @field <ClassName> +0x10 float field_0x10
+// @field <ClassName> +0x14 float field_0x14
+// @field <ClassName> +0x18 float field_0x18
+void fn_007B81C0(void* self) {
+    std::memcpy(self, mem_00999768, sizeof(mem_00999768));
+
+    lift_field<int32_t>(self, 0x00) = ext_007B7830();
+    if (!flagGateOk()) return;
+
+    lift_field<uint16_t>(self, 0x04) = ext_007B77D0();
+    if (!flagGateOk()) return;
+
+    uint16_t flags = lift_field<uint16_t>(self, 0x04);
+
+    if ((flags & mem_0099971A) == mem_0099971A) {
+        lift_field<float>(self, 0x08) = ext_007B7910();
+        if (!flagGateOk()) return;
+    }
+
+    flags = lift_field<uint16_t>(self, 0x04);
+    if ((flags & mem_0099971C) == mem_0099971C) {
+        lift_field<float>(self, 0x0C) = ext_007B7910();
+        if (!flagGateOk()) return;
+    }
+
+    flags = lift_field<uint16_t>(self, 0x04);
+    if ((flags & mem_0099971E) == mem_0099971E) {
+        lift_field<float>(self, 0x10) = ext_007B7910();
+        if (!flagGateOk()) return;
+    }
+
+    flags = lift_field<uint16_t>(self, 0x04);
+    if ((flags & mem_00999720) == mem_00999720) {
+        lift_field<float>(self, 0x14) = ext_007B7910();
+        if (!flagGateOk()) return;
+    }
+
+    flags = lift_field<uint16_t>(self, 0x04);
+    if ((flags & mem_00999722) == mem_00999722) {
+        lift_field<float>(self, 0x18) = ext_007B7910();
+    }
+}
+} // namespace lift_007B81C0

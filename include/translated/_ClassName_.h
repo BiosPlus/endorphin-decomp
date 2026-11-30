@@ -11,7 +11,7 @@ struct _ClassName__Fields {
     // +0x0   void* vptr               (field_0x00)  (evidence: 0x006FC1C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   <type>                   <fieldName>  (evidence: 0x004335F0, 0x00493E40, 0x00493E50, 0x00493E60, 0x00494050, 0x005EC950, 0x00640A80, 0x006C1BB0, 0x006D98A0, 0x006E5EC0, 0x006FE3E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    field_0x00  (evidence: 0x00492480, 0x005539D0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   int32_t                  field_0x00  (evidence: 0x00494050) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  field_0x00  (evidence: 0x00494050, 0x007B81C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   u32                      field_0x00  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00450AB0, 0x00492590, 0x00587E30, 0x005EFFB0, 0x005F09E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00661920) // CONFLICT: multiple definitions at +0x0
@@ -27,13 +27,14 @@ struct _ClassName__Fields {
     // +0x4   float                    field_0x04  (evidence: 0x00492480, 0x005539D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  field_0x04  (evidence: 0x00553F70, 0x00672410, 0x00675DB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              field_0x04  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint16_t                 field_0x04  (evidence: 0x007B81C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00450AB0, 0x00494050, 0x004A0620, 0x00569970, 0x00587E30, 0x005EFFB0, 0x005F09E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x0054E3D0, 0x00661920, 0x007A95C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x005D14A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_4  (evidence: 0x004ED640) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (begin pointer; read and written)  (evidence: 0x0043E640) // CONFLICT: multiple definitions at +0x4
     // +0x8   <object> subobject passed to ext_00476360  (evidence: 0x00524480) // CONFLICT: multiple definitions at +0x8
-    // +0x8   float                    field_0x08  (evidence: 0x00492480, 0x00533FE0, 0x005539D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    field_0x08  (evidence: 0x00492480, 0x00533FE0, 0x005539D0, 0x007B81C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  field_0x08  (evidence: 0x0050FA00, 0x00553F70, 0x00672410, 0x00675DB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00450AB0, 0x00492590, 0x00494050, 0x004A0620, 0x00569970, 0x00587E30, 0x005EFFB0, 0x005F09E0, 0x005FF8A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x0050EA10) // CONFLICT: multiple definitions at +0x8
@@ -41,18 +42,19 @@ struct _ClassName__Fields {
     // +0xC   DWORD field_0x0C (capacity; written to 0)  (evidence: 0x0043E640) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    field_0x0C  (evidence: 0x00492480, 0x00533FE0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00450AB0, 0x004A0620, 0x00569970, 0x00587E30, 0x005FF8A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float                    field_0x0c  (evidence: 0x007B81C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x005EFFB0, 0x005F09E0) // CONFLICT: multiple definitions at +0xC
     // +0x10  float field_0x10 (float array base; element stride 4)  (evidence: 0x005B11E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  <Entry*>                 entries  (evidence: 0x007126B0) // CONFLICT: multiple definitions at +0x10
-    // +0x10  float                    field_0x10  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    field_0x10  (evidence: 0x00533FE0, 0x007B81C0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x005FF8A0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  field_0x10  (evidence: 0x00468A00) // CONFLICT: multiple definitions at +0x10
     // +0x14  <int>                    base_index  (evidence: 0x007126B0) // CONFLICT: multiple definitions at +0x14
-    // +0x14  float                    field_0x14  (evidence: 0x00533FE0, 0x0054E3D0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  float                    field_0x14  (evidence: 0x00533FE0, 0x0054E3D0, 0x007B81C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x00468A00) // CONFLICT: multiple definitions at +0x14
     // +0x18  <object> subobject passed to ext_00474F00  (evidence: 0x00524480) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t sub[0x18] (sub-object passed as `this` to ext_00678DE0)  (evidence: 0x00485D80) // CONFLICT: multiple definitions at +0x18
-    // +0x18  float                    field_0x18  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  float                    field_0x18  (evidence: 0x00533FE0, 0x007B81C0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x005FF8A0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 vtable_18  (evidence: 0x004ED640) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    field_0x1C  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0x1C
