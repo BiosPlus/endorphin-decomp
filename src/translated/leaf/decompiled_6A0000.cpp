@@ -3785,3 +3785,74 @@ void __thiscall sub_006A7CA0(void* self, uint32_t rgb) {
     *reinterpret_cast<int32_t*>(reinterpret_cast<uintptr_t>(self) + 0x184) = ext_006B13F0(h, s, l);
 }
 } // namespace lift_006A7CA0
+
+// [0x006A2940] sub_006A2940 (453 bytes)
+namespace lift_006A2940 {
+extern void ext_008B6D58();
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                       // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);       // mem_00924FD0
+extern void* ext_basic_string_concat_cstr(void* ret, const void* lhs, const char* rhs);  // mem_00924ECC
+extern void ext_basic_string_dtor(void* self);                                            // mem_00924FF4
+
+// String literals in .rdata
+extern const char mem_00990384[];  // "Error:"
+extern const char mem_00990380[];  // " ["
+extern const char mem_00990374[];  // "Error at "
+extern const char mem_00990370[];  // "]:"
+
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924ECC;
+extern int mem_00924FF4;
+
+// @name ErrorFormatter::FormatErrorPrefix_006A2940
+// @summary Formats an error prefix string into ret_buf: "Error:" if obj is null, otherwise "Error at <obj->vtable[0x20]> [<obj->vtable[0x0C]>]:". Returns ret_buf.
+// @field unknown +0x00 uint32_t* vptr
+void* fn_006A2940(void* ret_buf, void* obj) {
+    (void)&ext_008B6D58;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FF4;
+
+    if (!obj) {
+        ext_basic_string_ctor_cstr(ret_buf, mem_00990384);
+        return ret_buf;
+    }
+
+    using VFnGetStr = void*(__thiscall*)(void*, void*);
+    uint32_t* vptr = *reinterpret_cast<uint32_t**>(obj);
+    VFnGetStr fn_0c = reinterpret_cast<VFnGetStr>(vptr[0x0C / 4]);
+    VFnGetStr fn_20 = reinterpret_cast<VFnGetStr>(vptr[0x20 / 4]);
+
+    alignas(8) uint8_t str1[0x1C];
+    alignas(8) uint8_t lit_bracket[0x1C];
+    alignas(8) uint8_t str2[0x1C];
+    alignas(8) uint8_t lit_err_at[0x1C];
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t tmp2[0x1C];
+    alignas(8) uint8_t tmp3[0x1C];
+
+    void* p_str1 = fn_0c(obj, str1);
+    void* p_bracket = ext_basic_string_ctor_cstr(lit_bracket, mem_00990380);
+    void* p_str2 = fn_20(obj, str2);
+    void* p_err_at = ext_basic_string_ctor_cstr(lit_err_at, mem_00990374);
+
+    void* p_tmp1 = ext_basic_string_concat(tmp1, p_err_at, p_str2);
+    void* p_tmp2 = ext_basic_string_concat(tmp2, p_tmp1, p_bracket);
+    void* p_tmp3 = ext_basic_string_concat(tmp3, p_tmp2, p_str1);
+    ext_basic_string_concat_cstr(ret_buf, p_tmp3, mem_00990370);
+
+    ext_basic_string_dtor(tmp3);
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    ext_basic_string_dtor(lit_err_at);
+    ext_basic_string_dtor(str2);
+    ext_basic_string_dtor(lit_bracket);
+    ext_basic_string_dtor(str1);
+
+    return ret_buf;
+}
+} // namespace lift_006A2940
