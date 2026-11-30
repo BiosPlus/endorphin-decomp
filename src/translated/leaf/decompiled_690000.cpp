@@ -5020,3 +5020,63 @@ void fn_00693DB0(float* out, const float* q1, const float* q2, float t) {
     out[3] = res[3];
 }
 } // namespace lift_00693DB0
+
+// [0x006941A0]
+namespace lift_006941A0 {
+// @name Matrix4x4::toQuaternionStdcall
+// @class Matrix4x4
+// @summary Converts a 3x3 rotation part of a 4x4 matrix to a quaternion (w, x, y, z).
+// @field Matrix4x4 +0x00 float[16] m
+
+
+void fn_006A7250(void); // thunk_MSVCR80__CIsqrt
+#define ext_006A7250 fn_006A7250
+
+extern const double mem_0092A270;
+extern const double mem_00993828;
+extern const uint32_t mem_0098F3A0[3];
+
+void __stdcall fn_006941A0(float* out, const float* mat) {
+    float tr = mat[5] + mat[0] + mat[10];
+    if (tr > 0.0f) {
+        double s_d = std::sqrt((double)tr + mem_0092A270);
+        float s = (float)s_d;
+        out[0] = (float)((double)s * mem_00993828);
+        float inv_s = (float)(mem_00993828 / (double)s);
+        out[1] = (mat[6] - mat[9]) * inv_s;
+        out[2] = (mat[8] - mat[2]) * inv_s;
+        out[3] = (mat[1] - mat[4]) * inv_s;
+        return;
+    }
+
+    uint32_t i = 0;
+    if (mat[5] > mat[0]) {
+        i = 1;
+    }
+    if (mat[10] > mat[5 * i]) {
+        i = 2;
+    }
+
+    uint32_t j = mem_0098F3A0[i];
+    uint32_t k = mem_0098F3A0[j];
+
+    double s_d = std::sqrt((double)(mat[5 * i] - mat[5 * j] - mat[5 * k]) + mem_0092A270);
+    float s = (float)s_d;
+
+    float q[4];
+    q[i] = (float)((double)s * mem_00993828);
+
+    if (s != 0.0f) {
+        s = (float)(mem_00993828 / (double)s);
+    }
+
+    q[3] = (mat[j * 4 + k] - mat[k * 4 + j]) * s;
+    q[j] = (mat[i * 4 + j] + mat[j * 4 + i]) * s;
+    q[k] = (mat[i * 4 + k] + mat[k * 4 + i]) * s;
+
+    out[0] = q[3];
+    out[1] = q[0];
+    out[2] = q[1];
+    out[3] = q[2];
+}
+} // namespace lift_006941A0
