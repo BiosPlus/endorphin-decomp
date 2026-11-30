@@ -5573,3 +5573,49 @@ extern void* fn_004C2F60(void* src)
     return nullptr;
 }
 } // namespace lift_004C2F60
+
+// [0x004C53E0]
+namespace lift_004C53E0 {
+// @name sub_004C53E0
+// @summary Computes a scaled direction vector from a member vector and input vector, clamped to non-negative scale.
+// @field Self +0x10 float* field_0x10
+// @field Self +0x14 float field_0x14
+
+
+extern void __cdecl ext_006A7250(void);
+extern void __thiscall ext_0067B7F0(float* vec);
+
+extern double mem_009453D8;
+extern double mem_0092A270;
+
+extern void __thiscall fn_004C53E0(void* self, float* out_vec, float x, float y, float z) {
+    (void)ext_006A7250;
+    float len_in = std::sqrt(x * x + y * y + z * z);
+    const float* base_vec = lift_field<const float*>(self, 0x10);
+    if (!(static_cast<double>(len_in) > mem_009453D8)) {
+        out_vec[0] = base_vec[0];
+        out_vec[1] = base_vec[1];
+        out_vec[2] = base_vec[2];
+        return;
+    }
+
+    float vec[3] = { base_vec[0], base_vec[1], base_vec[2] };
+    float len_vec = std::sqrt(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
+    ext_0067B7F0(vec);
+
+    float cx = vec[2] * y - vec[1] * z;
+    float cy = vec[0] * z - vec[2] * x;
+    float cz = vec[1] * x - vec[0] * y;
+    float cross_len = std::sqrt(cx * cx + cy * cy + cz * cz);
+
+    float factor = lift_field<float>(self, 0x14);
+    float scale = static_cast<float>((static_cast<double>(cross_len * factor) + mem_0092A270) * static_cast<double>(len_vec));
+    if (scale < 0.0f) {
+        scale = 0.0f;
+    }
+
+    out_vec[0] = vec[0] * scale;
+    out_vec[1] = vec[1] * scale;
+    out_vec[2] = vec[2] * scale;
+}
+} // namespace lift_004C53E0
