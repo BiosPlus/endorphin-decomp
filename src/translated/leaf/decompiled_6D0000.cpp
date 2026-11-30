@@ -5698,3 +5698,45 @@ void fn_006DC2C0(void* self) {
     ext_006BAC20(self);
 }
 } // namespace lift_006DC2C0
+
+// [0x006D7E60] sub_006D7E60 (112 bytes)
+namespace lift_006D7E60 {
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void __fastcall ext_006D2250(void* self);
+// Known callee 0x006FDEF0: Unknown::destroyAllChildren_006FDEF0 (Pops each element from the back of the child array at +0x10, releases its slot children, removes it, and deletes it via its virtual destructor until empty.)
+extern void __fastcall ext_006FDEF0(void* self);
+
+// @name Unknown::resetState_006D7E60
+// @class Unknown
+// @summary Resets two embedded sub-objects (+0x1C4, +0x1DC, +0x28) via ext_006D2250, destroys the child array via ext_006FDEF0, then zeroes the trailing DWORD and BYTE state fields at +0x1A8..+0x1C3.
+// @field Unknown +0x1A8 DWORD field_0x1a8
+// @field Unknown +0x1AC DWORD field_0x1ac
+// @field Unknown +0x1B0 DWORD field_0x1b0
+// @field Unknown +0x1B4 DWORD field_0x1b4
+// @field Unknown +0x1B8 DWORD field_0x1b8
+// @field Unknown +0x1BC DWORD field_0x1bc
+// @field Unknown +0x1C0 BYTE field_0x1c0
+// @field Unknown +0x1C1 BYTE field_0x1c1
+// @field Unknown +0x1C2 BYTE field_0x1c2
+// @field Unknown +0x1C3 BYTE field_0x1c3
+// @field Unknown +0x1C4 BYTE field_0x1c4 (embedded sub-object base; passed as this to ext_006D2250, real type unknown)
+// @field Unknown +0x1DC BYTE field_0x1dc (embedded sub-object base; passed as this to ext_006D2250, real type unknown)
+// @field Unknown +0x28 BYTE field_0x28 (embedded sub-object base; passed as this to ext_006D2250, real type unknown)
+void fn_006D7E60(void* self) {
+    ext_006D2250(static_cast<uint8_t*>(self) + 0x1C4);
+    ext_006D2250(static_cast<uint8_t*>(self) + 0x1DC);
+    ext_006D2250(static_cast<uint8_t*>(self) + 0x28);
+    ext_006FDEF0(self);
+
+    lift_field<DWORD>(self, 0x1A8) = 0;
+    lift_field<DWORD>(self, 0x1AC) = 0;
+    lift_field<DWORD>(self, 0x1B0) = 0;
+    lift_field<DWORD>(self, 0x1B4) = 0;
+    lift_field<DWORD>(self, 0x1B8) = 0;
+    lift_field<DWORD>(self, 0x1BC) = 0;
+    lift_field<BYTE>(self, 0x1C0) = 0;
+    lift_field<BYTE>(self, 0x1C1) = 0;
+    lift_field<BYTE>(self, 0x1C2) = 0;
+    lift_field<BYTE>(self, 0x1C3) = 0;
+}
+} // namespace lift_006D7E60
