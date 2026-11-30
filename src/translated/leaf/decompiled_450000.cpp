@@ -3094,3 +3094,42 @@ void* fn_00459000(void* self, void* hwnd) {
     return self;
 }
 } // namespace lift_00459000
+
+// [0x0045AD80] sub_0045AD80 (213 bytes)
+namespace lift_0045AD80 {
+// Known callee 0x006A5DFA: thunk_MFC80_ord_587 (IAT jump thunk forwarding to MFC80!ord_587.)
+extern void __thiscall ext_006A5DFA(void* self, uint32_t arg);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void __thiscall ext_006A5F38(void* self, uint32_t arg);
+// Known callee 0x006A61D2: thunk_MFC80_ord_718 (IAT jump thunk forwarding to MFC80!ord_718.)
+extern void __thiscall ext_006A61D2(void* self, uint32_t arg);
+
+// @name Unknown::initSubobjectsAndVtable_0045AD80
+// @class Unknown
+// @summary Sets the class vtable (0x00937A64), initializes nine embedded sub-objects with ids 8..0 (index 3 via ord_587), then finalizes self via ord_718 with -1.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x8C uint8_t field_0x8C
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x134 uint8_t field_0x134
+// @field Unknown +0x188 uint8_t field_0x188
+// @field Unknown +0x1DC uint8_t field_0x1DC
+// @field Unknown +0x230 uint8_t field_0x230
+// @field Unknown +0x284 uint8_t field_0x284
+// @field Unknown +0x2D8 uint8_t field_0x2D8
+// @field Unknown +0x32C uint8_t field_0x32C
+extern void __thiscall fn_0045AD80(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00937A64;
+
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x32C, 8);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x2D8, 7);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x284, 6);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x230, 5);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x1DC, 4);
+    ext_006A5DFA(static_cast<uint8_t*>(self) + 0x188, 3);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x134, 2);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0xE0, 1);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0x8C, 0);
+
+    ext_006A61D2(self, 0xFFFFFFFFu);
+}
+} // namespace lift_0045AD80
