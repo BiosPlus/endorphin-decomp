@@ -10321,3 +10321,39 @@ std::string fn_00663B30(const char* path) {
     return fname;
 }
 } // namespace lift_00663B30
+
+// [0x00663C00] sub_00663C00 (195 bytes)
+namespace lift_00663C00 {
+extern void ext_008B4D95();
+extern void __cdecl ext_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str);
+
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+
+// @name getFileExtension
+// @summary Splits path into components and returns its extension (without leading dot) in dest.
+extern void* __cdecl fn_00663C00(void* dest, const char* path) {
+    (void)ext_008B4D95;
+    using StrCtor = void(__thiscall*)(void* self);
+    using StrDtor = void(__thiscall*)(void* self);
+
+    auto strCtor = reinterpret_cast<StrCtor>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4));
+
+    alignas(8) unsigned char drive[0x1C];
+    alignas(8) unsigned char dir[0x1C];
+    alignas(8) unsigned char fname[0x1C];
+
+    strCtor(drive);
+    strCtor(dir);
+    strCtor(fname);
+    strCtor(dest);
+
+    ext_00663580(path, drive, dir, fname, dest);
+
+    strDtor(fname);
+    strDtor(dir);
+    strDtor(drive);
+    return dest;
+}
+} // namespace lift_00663C00
