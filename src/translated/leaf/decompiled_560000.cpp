@@ -3145,3 +3145,35 @@ void* __thiscall fn_00569E60(void* self) {
     return self;
 }
 } // namespace lift_00569E60
+
+// [0x00567910]
+namespace lift_00567910 {
+extern void __thiscall ext_00567190(void* ecx_this, void* self, int32_t* counter);
+extern const float mem_00955998; // 2.0f
+extern void (__cdecl *mem_00925134)(void);
+
+// @name Node::numberChildren
+// @class Node
+// @summary If threshold >= 2.0, stamps each child with a sequential index, then recursively numbers each child's subtree.
+// @field Node +0x00 float threshold
+// @field Node +0x18 void** children_begin
+// @field Node +0x1c void** children_end
+void __thiscall fn_00567910(void* ecx_this) {
+    char* self = (char*)ecx_this;
+    int32_t counter = 1;
+    if (*(void***)(self + 0x18) > *(void***)(self + 0x1c)) mem_00925134();
+    if (*(float*)self >= mem_00955998) {
+        void** begin = *(void***)(self + 0x18);
+        void** end = *(void***)(self + 0x1c);
+        for (void** p = begin; p != end; ++p) {
+            *(int32_t*)((char*)*p + 4) = counter;
+            counter++;
+        }
+    }
+    void** begin = *(void***)(self + 0x18);
+    void** end = *(void***)(self + 0x1c);
+    for (void** p = begin; p != end; ++p) {
+        ext_00567190(self, *p, &counter);
+    }
+}
+} // namespace lift_00567910
