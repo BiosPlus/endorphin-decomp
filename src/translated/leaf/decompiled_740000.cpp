@@ -1372,3 +1372,69 @@ void* fn_0074B230(void* self, int32_t arg1, uint8_t arg2, int32_t arg3, int32_t 
     return self;
 }
 } // namespace lift_0074B230
+
+// [0x0074D170]
+namespace lift_0074D170 {
+extern uint32_t mem_00925184; // MSVCR80!ftell
+extern uint32_t mem_00AAE638;
+extern uint32_t mem_009252C4; // MSVCR80!fseek
+extern uint32_t mem_0092528C; // MSVCR80!memmove
+extern uint32_t mem_009252AC; // MSVCR80!fread
+
+// @name computeMaxLineLength
+// @summary Scans a FILE stream to compute the maximum line length (stored in mem_00AAE638) and restores the file position.
+// @field FILE +0x0C uint8_t _flag (bit 0x10 = _IOEOF)
+void sub_0074D170(void* fp) {
+    using FtellFn = long(__cdecl*)(void*);
+    using FseekFn = int(__cdecl*)(void*, long, int);
+    using FreadFn = size_t(__cdecl*)(void*, size_t, size_t, void*);
+    using MemmoveFn = void*(__cdecl*)(void*, const void*, size_t);
+
+    auto fn_ftell = reinterpret_cast<FtellFn>(static_cast<uintptr_t>(mem_00925184));
+    auto fn_fseek = reinterpret_cast<FseekFn>(static_cast<uintptr_t>(mem_009252C4));
+    auto fn_memmove = reinterpret_cast<MemmoveFn>(static_cast<uintptr_t>(mem_0092528C));
+    auto fn_fread = reinterpret_cast<FreadFn>(static_cast<uintptr_t>(mem_009252AC));
+
+    long saved_pos = fn_ftell(fp);
+    bool escaped = false;
+    mem_00AAE638 = 0x400;
+    fn_fseek(fp, 0, 0);
+
+    uint8_t buf[0x400];
+    for (;;) {
+        size_t n = fn_fread(buf, 1, 0x400, fp);
+        if (n != 0) {
+            uint8_t* p = buf;
+            while (p < buf + n) {
+                uint32_t offset = static_cast<uint32_t>(p - buf);
+                uint8_t ch = *p;
+                if (ch == '\n' || ch == '\r') {
+                    if (escaped) {
+                        if (static_cast<int32_t>(offset) < static_cast<int32_t>(n - 1) && p[1] != '\n') {
+                            escaped = false;
+                        }
+                    } else {
+                        if (mem_00AAE638 <= offset) {
+                            mem_00AAE638 = offset;
+                        }
+                        n -= offset;
+                        fn_memmove(buf, p + 1, n - 1);
+                        n--;
+                        p = buf;
+                    }
+                } else if (ch == '\\') {
+                    escaped = true;
+                } else {
+                    p++;
+                }
+            }
+        }
+        if ((lift_field<uint8_t>(fp, 0x0C) & 0x10) != 0) {
+            break;
+        }
+    }
+
+    mem_00AAE638 += 2;
+    fn_fseek(fp, saved_pos, 0);
+}
+} // namespace lift_0074D170
