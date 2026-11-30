@@ -30,10 +30,15 @@ struct Owner_Fields {
     // +0x30  void*                    field_0x30  (evidence: 0x00648DB0) // CONFLICT: multiple definitions at +0x30
     // +0x3C  void*                    child  (evidence: 0x0078AAF0)
     // +0x5C  uint8_t                  member_0x5c  (evidence: 0x0051EC40)
+    // +0x60  uint8_t                  list_head_container  (evidence: 0x00662210)
+    // +0x64  void*                    list_sentinel  (evidence: 0x00662210)
     // +0xA4  int32_t                  field_0xa4  (evidence: 0x007F0E30)
     // +0xB0  void*                    field_0xb0  (evidence: 0x007CAF70)
     // +0xBC  void*                    linked  (evidence: 0x0051EC40)
     // +0xE8  uint8_t                  field_0xE8[8]  (evidence: 0x00437230)
+    // +0x12C uint8_t                  loop_enabled  (evidence: 0x00662210)
+    // +0x130 int32_t                  min_key  (evidence: 0x00662210)
+    // +0x134 int32_t                  wrap_target_key  (evidence: 0x00662210)
     // +0x154 uint32_t last_bucket_index (written with index)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x154
     // +0x154 uint32_t                 last_bucket_index  (evidence: 0x007F0E30) // CONFLICT: multiple definitions at +0x154
     // +0x158 int32_t                  field_0x158  (evidence: 0x007F0E30)

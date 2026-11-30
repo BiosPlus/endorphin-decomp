@@ -8400,3 +8400,72 @@ void __thiscall fn_006620A0(void* self) {
     ext_00661F70(self, key);
 }
 } // namespace lift_006620A0
+
+// [0x00662210]
+namespace lift_00662210 {
+extern void* mem_00925134;
+extern void __thiscall ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+
+// @name StepBackListIteratorOrWrap
+// @summary Rewinds a checked list iterator if not at begin and key exceeds threshold, or seeks to wrap target if looping is enabled
+// @field Self +0x00 uint8_t dirty
+// @field Self +0x04 void* owner
+// @field Self +0x08 void* list_container
+// @field Self +0x0C void* current_node
+// @field Self +0x38 uint8_t dispatcher
+// @field Owner +0x60 uint8_t list_head_container
+// @field Owner +0x64 void* list_sentinel
+// @field Owner +0x12C uint8_t loop_enabled
+// @field Owner +0x130 int32_t min_key
+// @field Owner +0x134 int32_t wrap_target_key
+bool __thiscall fn_00662210(void* self) {
+    using InvalidParamFn = void (__cdecl*)();
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+
+    uint8_t* owner = lift_field<uint8_t*>(self, 0x04);
+    void* sentinel = lift_field<void*>(owner, 0x64);
+    void* list_container = owner + 0x60;
+    void* begin_node = *reinterpret_cast<void**>(sentinel);
+
+    void* iter_container = lift_field<void*>(self, 0x08);
+    if (iter_container == nullptr || iter_container != list_container) {
+        invalid_param();
+    }
+
+    if (lift_field<void*>(self, 0x0C) != begin_node) {
+        if (lift_field<void*>(self, 0x08) == nullptr) {
+            invalid_param();
+        }
+        void* container = lift_field<void*>(self, 0x08);
+        void* node = lift_field<void*>(self, 0x0C);
+        if (node == lift_field<void*>(container, 0x04)) {
+            invalid_param();
+        }
+
+        int32_t key = lift_field<int32_t>(node, 0x08);
+        if (key > lift_field<int32_t>(owner, 0x130)) {
+            if (lift_field<void*>(self, 0x08) == nullptr) {
+                invalid_param();
+            }
+            void* prev_node = lift_field<void*>(lift_field<void*>(self, 0x0C), 0x04);
+            void* cur_container = lift_field<void*>(self, 0x08);
+            lift_field<void*>(self, 0x0C) = prev_node;
+            if (prev_node == lift_field<void*>(cur_container, 0x04)) {
+                invalid_param();
+            }
+            lift_field<uint8_t>(self, 0x00) = 1;
+            ext_00466BA0(static_cast<uint8_t*>(self) + 0x38, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
+            return true;
+        }
+    }
+
+    if (lift_field<uint8_t>(owner, 0x12C) != 0) {
+        int32_t target_key = lift_field<int32_t>(owner, 0x134);
+        ext_00661F70(self, target_key);
+        return true;
+    }
+
+    return false;
+}
+} // namespace lift_00662210
