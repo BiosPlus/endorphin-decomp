@@ -3754,3 +3754,62 @@ double* __cdecl sub_006E0810(double* out, const double* q1, const double* q2) {
     return out;
 }
 } // namespace lift_006E0810
+
+// [0x006E66D0]
+namespace lift_006E66D0 {
+// @name PropertyDesc::PropertyDesc
+// @class PropertyDesc
+// @summary Constructs a property descriptor, allocating a 0xb8-byte payload with name, parsed type ID, default/display string, and [-HUGE, +HUGE] bounds.
+// @field PropertyDesc +0x00 uint32_t field_0x00
+// @field PropertyDesc +0x04 uint32_t field_0x04
+// @field PropertyDesc +0x08 void* field_0x08
+// @field PropertyDesc +0x0c uint32_t field_0x0c
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __cdecl ext_006E71C0(const char* name);
+
+extern const double* mem_00925284;
+
+extern void* __thiscall fn_006E66D0(
+    void* self,
+    uint32_t arg0,
+    const char* name,
+    const char* typeName,
+    const char* arg3)
+{
+    lift_field<uint32_t>(self, 0x00) = 0;
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<uint32_t>(self, 0x0c) = arg0;
+
+    void* payload = ext_006A5C62(0xb8);
+    if (payload != nullptr) {
+        ext_006B9D10(payload);
+        ext_006B9D10(static_cast<char*>(payload) + 0x50);
+    }
+
+    lift_field<void*>(self, 0x08) = payload;
+    ext_006B9EC0(payload, name);
+
+    int32_t typeId = ext_006E71C0(typeName);
+    void* p = lift_field<void*>(self, 0x08);
+    lift_field<int32_t>(p, 0x4c) = typeId;
+
+    ext_006B9EC0(static_cast<char*>(p) + 0x50, arg3);
+
+    const double hugeVal = *mem_00925284;
+    void* p2 = lift_field<void*>(self, 0x08);
+    lift_field<double>(p2, 0xa0) = -hugeVal;
+
+    void* p3 = lift_field<void*>(self, 0x08);
+    lift_field<double>(p3, 0xa8) = *mem_00925284;
+
+    void* p4 = lift_field<void*>(self, 0x08);
+    lift_field<uint32_t>(p4, 0xb0) = 0;
+
+    return self;
+}
+} // namespace lift_006E66D0
