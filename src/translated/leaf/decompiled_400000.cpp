@@ -5860,3 +5860,49 @@ void fn_00408950(void* self) {
     ext_00408850(self, 0x8011, 0x0, 0x276, 0x284, 0x278, 0x277, 0x284, 0x0, 0x19, 0x15, 0x92a488);
 }
 } // namespace lift_00408950
+
+// [0x00408AF0] sub_00408AF0 (148 bytes)
+namespace lift_00408AF0 {
+extern int32_t ext_006A6094(void* self, int32_t arg);
+extern void ext_00408950(void* self);
+extern int mem_00925694;
+
+// USER32!SendMessageA through its IAT slot.
+using SendMessageAFn = uint32_t (*)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+// Thiscall-style virtual slot: (this, owner, flag).
+using ChildNotifyFn = void (*)(void* thisPtr, void* owner, int32_t flag);
+
+// @name Unknown::initControlsAndNotify
+// @class Unknown
+// @summary Validates via ext_006A6094; on success notifies child objects at +0xB8 and +0x128, registers controls via ext_00408950, and sends window messages to +0xD8 and +0x148.
+// @field Unknown +0xB8 void* field_0xB8
+// @field Unknown +0xD8 uint32_t field_0xD8
+// @field Unknown +0x128 void* field_0x128
+// @field Unknown +0x148 uint32_t field_0x148
+int32_t fn_00408AF0(void* self, int32_t arg) {
+    const int32_t check = ext_006A6094(self, arg);
+    if (check == -1) {
+        return -1;
+    }
+
+    auto notifyChild = [self](size_t offset) {
+        void* child = lift_field<void*>(self, offset);
+        auto notify = reinterpret_cast<ChildNotifyFn>(lift_field<void*>(child, 0x13C));
+        notify(static_cast<uint8_t*>(self) + offset, self, 1);
+    };
+
+    notifyChild(0xB8);
+    notifyChild(0x128);
+
+    ext_00408950(self);
+
+    auto sendMessage = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    sendMessage(lift_field<uint32_t>(self, 0xD8), 0x401, 1, 0);
+
+    const uint32_t hwnd148 = lift_field<uint32_t>(self, 0x148);
+    sendMessage(hwnd148, 0x403, 0, 0x3E8);
+    sendMessage(hwnd148, 0x401, 1, 0);
+
+    return 0;
+}
+} // namespace lift_00408AF0
