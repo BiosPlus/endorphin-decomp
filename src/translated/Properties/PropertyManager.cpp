@@ -54,3 +54,69 @@ bool fn_00675D80(void* self) {
     return lift_field<uint8_t>(other, 0xB8) == 0;
 }
 } // namespace lift_00675D80
+
+// [0x00676380]
+namespace lift_00676380 {
+// @name Properties::PropertyManager::vfunc_3
+// @class Properties::PropertyManager
+// @summary Dispatches a property update using the client's data and optional override value.
+// @field Properties::PropertyManager +0x40 uint32_t field_0x40
+
+
+extern void (__cdecl* mem_00925134)();
+extern void* (__thiscall* ext_004EF2B0)(void* self, void* out);
+extern void* (__thiscall* ext_006616C0)(void* self);
+extern void (__thiscall* ext_00493D90)(void* self);
+extern void* (__thiscall* ext_00661620)(void* self);
+extern uint32_t* (__thiscall* ext_006618C0)(void* self, void* out, uint32_t a, void* b, uint32_t c, void* d);
+
+extern void __thiscall fn_00676380(void* self, void* arg1, void* arg2) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* arg1_bytes = static_cast<uint8_t*>(arg1);
+    uint8_t* inner = *reinterpret_cast<uint8_t**>(arg1_bytes);
+
+    uint32_t* begin = *reinterpret_cast<uint32_t**>(inner + 0x134);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(inner + 0x138);
+    if (begin > end) {
+        mem_00925134();
+    }
+    if (begin >= end) {
+        mem_00925134();
+    }
+    uint32_t val = *begin;
+
+    uint32_t pair_18[2];
+    pair_18[0] = *reinterpret_cast<uint32_t*>(arg1_bytes + 0x10);
+    pair_18[1] = *reinterpret_cast<uint32_t*>(arg1_bytes + 0x14);
+
+    uint8_t buf_20[16]{};
+    void* out_ptr = ext_004EF2B0(arg1, buf_20);
+    void* res_esi = ext_006616C0(out_ptr);
+    ext_00493D90(buf_20);
+
+    uint32_t buf_10[2]{};
+    ext_00661620(buf_10);
+
+    uint8_t buf_28[16]{};
+    uint32_t field_40 = *reinterpret_cast<uint32_t*>(self_bytes + 0x40);
+
+    if (arg2 != nullptr) {
+        uint8_t* arg2_ptr = static_cast<uint8_t*>(arg2) + 0x10;
+        uint32_t* res = ext_006618C0(pair_18, buf_28, field_40, arg2_ptr, val, res_esi);
+        buf_10[0] = res[0];
+        buf_10[1] = res[1];
+        ext_00493D90(buf_28);
+    } else {
+        uint8_t buf_30[16]{};
+        void* tmp_30 = ext_00661620(buf_30);
+        uint32_t* res = ext_006618C0(pair_18, buf_28, field_40, tmp_30, val, res_esi);
+        buf_10[0] = res[0];
+        buf_10[1] = res[1];
+        ext_00493D90(buf_28);
+        ext_00493D90(buf_30);
+    }
+
+    ext_00493D90(buf_10);
+    ext_00493D90(pair_18);
+}
+} // namespace lift_00676380
