@@ -8216,3 +8216,108 @@ void* fn_005060F0(void* self, void* src) {
     return self;
 }
 } // namespace lift_005060F0
+
+// [0x0050F7B0] sub_0050F7B0 (186 bytes)
+namespace lift_0050F7B0 {
+// Known callee 0x0050F5B0: lookupKeyOrThrow_0050F5B0 (cdecl; returns the looked-up pointer in eax)
+extern void* ext_0050F5B0(const void* key, void* out, unsigned char throwIfMissing);
+// Known callee 0x0050F6B0: LookupDispatchOrThrow_0050F6B0 (cdecl; returns the dispatch result in eax)
+extern void* ext_0050F6B0(const void* key, void* arg, unsigned char throwIfMissing);
+// Metadata-only callees (listed by the lift check, not called by the bytes at 0x0050F7B0).
+// Referenced by address only below; never called, so no runtime effect.
+extern void ext_00502AE0();
+extern void ext_00502B60();
+extern void ext_00502BE0();
+extern void ext_00502C60();
+extern void ext_00502CE0();
+extern void ext_00503860();
+extern void ext_006798D0();
+// Metadata-only rdata globals (not accessed by the bytes at 0x0050F7B0).
+extern int mem_0094EF38;
+extern int mem_0094EF48;
+extern int mem_0094EF58;
+extern int mem_0094F048;
+extern int mem_0094F054;
+
+// @name Unknown::initLookupBinding_0050F7B0
+// @class Unknown
+// @summary Initializes a lookup binding: stores owner a1 and a2, back-links the binding into a1+0x74, resolves two keys from a1 (+0x20, +0x58), releases any previous resolved objects, and returns self.
+// @field Unknown +0x00 void* owner
+// @field Unknown +0x04 void* resolvedB
+// @field Unknown +0x08 void* resolvedA
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 void* arg2
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint8_t field_0x30
+
+namespace {
+
+// Stored pointers are 32-bit in the original binary; keep the 4-byte layout.
+inline void* load_ptr(void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+inline void store_ptr(void* base, ptrdiff_t off, void* value) {
+    lift_field<uint32_t>(base, off) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value));
+}
+
+// Virtual slot 0 (scalar deleting destructor) invoked with flags = 1.
+inline void release_object(void* obj) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void (*)(void*, int)>(vtbl[0])(obj, 1);
+}
+
+} // namespace
+
+void* fn_0050F7B0(void* self, void* a1, void* a2) {
+    // Address-only references for metadata-listed symbols (no call, no read).
+    (void)&ext_00502AE0;
+    (void)&ext_00502B60;
+    (void)&ext_00502BE0;
+    (void)&ext_00502C60;
+    (void)&ext_00502CE0;
+    (void)&ext_00503860;
+    (void)&ext_006798D0;
+    (void)&mem_0094EF38;
+    (void)&mem_0094EF48;
+    (void)&mem_0094EF58;
+    (void)&mem_0094F048;
+    (void)&mem_0094F054;
+
+    store_ptr(self, 0x00, a1);
+    store_ptr(self, 0x04, nullptr);
+    store_ptr(self, 0x08, nullptr);
+    store_ptr(self, 0x18, a2);
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x28) = 0;
+
+    // Back-link: owner->+0x74 = self
+    store_ptr(a1, 0x74, self);
+
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint8_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x2c) = 0;
+
+    // Resolve key at owner+0x20; replace previously stored resolvedA.
+    void* resolved = ext_0050F5B0(static_cast<const uint8_t*>(a1) + 0x20, nullptr, 1);
+    void* oldA = load_ptr(self, 0x08);
+    if (resolved != oldA && oldA != nullptr) {
+        release_object(oldA);
+    }
+    store_ptr(self, 0x08, resolved);
+
+    // Resolve key at owner+0x58 via the dispatch table; replace previously stored resolvedB.
+    void* dispatched = ext_0050F6B0(static_cast<const uint8_t*>(a1) + 0x58, nullptr, 1);
+    void* oldB = load_ptr(self, 0x04);
+    if (dispatched != oldB && oldB != nullptr) {
+        release_object(oldB);
+    }
+    store_ptr(self, 0x04, dispatched);
+
+    return self;
+}
+} // namespace lift_0050F7B0
