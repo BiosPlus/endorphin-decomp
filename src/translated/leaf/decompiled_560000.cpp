@@ -3759,3 +3759,47 @@ void fn_0056B200(void* self, void* src) {
     ext_0056B190(dst + 0x04, s + 0x04);
 }
 } // namespace lift_0056B200
+
+// [0x00569C80] sub_00569C80 (134 bytes)
+namespace lift_00569C80 {
+// MSVCP80 basic_string copy constructor (thiscall), via import slot mem_00924FE0.
+extern int mem_00924FE0;
+// Known callee 0x004A6970: PtrVector::PtrVector (thiscall copy ctor, one stack arg).
+void* ext_004A6970(void* self, const void* other);
+// Known callee 0x00569890: Unknown::copyStringRange_00569890 (thiscall, one stack arg; returns self).
+void* ext_00569890(void* self, const void* src);
+
+// @name Unknown::copyConstruct_00569C80
+// @class Unknown
+// @summary Copy constructor: sets vtable, copies a dword, then copy-constructs the string at +0x08, the vector at +0x24, and two string-range members at +0x34 and +0x44 from the source object; returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 MsvcString field_0x08
+// @field Unknown +0x24 PtrVector field_0x24
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x44 uint8_t field_0x44
+void* __thiscall fn_00569C80(void* self, const void* src) {
+    auto* dst_bytes = static_cast<uint8_t*>(self);
+    const auto* src_bytes = static_cast<const uint8_t*>(src);
+
+    // Vtable pointer for this class.
+    lift_field<uint32_t>(dst_bytes, 0x00) = 0x00958F68;
+    // Plain dword copied from the source object.
+    lift_field<uint32_t>(dst_bytes, 0x04) = lift_field<const uint32_t>(src_bytes, 0x04);
+
+    // std::string copy-construct: this+0x08 <- src+0x08 (MSVCP80, thiscall).
+    using StringCopyCtorFn = void* (__thiscall*)(void* self, const void* other);
+    auto string_copy_ctor =
+        reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    string_copy_ctor(dst_bytes + 0x08, src_bytes + 0x08);
+
+    // PtrVector copy-construct: this+0x24 <- src+0x24.
+    ext_004A6970(dst_bytes + 0x24, src_bytes + 0x24);
+
+    // String-range copy: this+0x34 <- src+0x34, then this+0x44 <- src+0x44.
+    ext_00569890(dst_bytes + 0x34, src_bytes + 0x34);
+    ext_00569890(dst_bytes + 0x44, src_bytes + 0x44);
+
+    return self;
+}
+} // namespace lift_00569C80
