@@ -2919,3 +2919,86 @@ void fn_004515C0(void* self, void* arg) {
     lift_field<uint8_t>(self, 0xAA) = 1;
 }
 } // namespace lift_004515C0
+
+// [0x00458E30] sub_00458E30 (208 bytes)
+namespace lift_00458E30 {
+// Known callee 0x00458E10: Unknown::sendMessageToWindow (Sends the global message id mem_00AD3E2C to the window handle stored at +0x1C, passing self as lParam and 0 as wParam.)
+extern void ext_00458E10(void* self);
+extern int mem_00AD3E30;
+extern int mem_009255C4;
+
+// Handler in vtable slot 1: thiscall, four stack args, callee pops 0x10.
+using MessageHandlerFn = uint32_t(__thiscall*)(void* self, uint32_t s0, uint32_t s1, uint32_t s2, uint32_t* argBlock);
+// Vtable slot 2: thiscall, no args.
+using ThisCallFn = void(__thiscall*)(void* self);
+// USER32!CallWindowProcA, reached through the IAT slot mem_009255C4.
+using CallWindowProcFn = uint32_t(__stdcall*)(uint32_t prevProc, uint32_t hwnd, uint32_t msg, uint32_t wparam, uint32_t lparam);
+
+// @name Unknown::subclassMessageDispatch
+// @class Unknown
+// @summary Subclass WndProc dispatcher: calls the vtable message handler, falls back to CallWindowProcA on 0, and handles WM_NCDESTROY (0x82).
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x14 uint32_t prevWndProc
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C HWND hwnd
+uint32_t __stdcall fn_00458E30(void* obj, uint32_t msg, uint32_t wparam, uint32_t lparam) {
+    // Args are copied into a 4-dword block, mirroring the caller-stack slots
+    // the original code used as scratch. Slots 0..3 are {obj, msg, wparam, lparam}.
+    // Fields read back through this block after the handler call match the asm.
+    uint32_t s0 = msg;
+    uint32_t s1 = wparam;
+    uint32_t s2 = lparam;
+    uint32_t* writeBack = nullptr;
+
+    if (msg == static_cast<uint32_t>(mem_00AD3E30)) {
+        uint32_t* p = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lparam));
+        s0 = p[0];
+        s1 = p[1];
+        s2 = p[2];
+        writeBack = p;
+    }
+
+    // Temporarily point obj->+0x18 at a local copy of obj->+0x1C.
+    uint32_t hwndCopy = lift_field<uint32_t>(obj, 0x1C);
+    void* savedF18 = lift_field<void*>(obj, 0x18);
+    lift_field<void*>(obj, 0x18) = &hwndCopy;
+
+    uint32_t argBlock[4] = {
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)),
+        msg,
+        wparam,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(savedF18)),
+    };
+
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    MessageHandlerFn handler = reinterpret_cast<MessageHandlerFn>(vtbl[1]);
+    uint32_t r = handler(obj, s0, s1, s2, argBlock);
+
+    // Restore obj->+0x18 from the block slot, as the original does.
+    lift_field<void*>(obj, 0x18) = reinterpret_cast<void*>(static_cast<uintptr_t>(argBlock[3]));
+    if (writeBack != nullptr) {
+        writeBack[3] = r;
+    }
+
+    if (r == 0) {
+        auto callWndProc = reinterpret_cast<CallWindowProcFn>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_009255C4)));
+        argBlock[0] = callWndProc(
+            lift_field<uint32_t>(obj, 0x14),
+            lift_field<uint32_t>(obj, 0x1C),
+            argBlock[1],
+            argBlock[2],
+            lparam);
+    }
+
+    if (argBlock[1] == 0x82) {
+        ext_00458E10(obj);
+        void** vt2 = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<ThisCallFn>(vt2[2])(obj);
+    }
+
+    // Return value lives in argBlock[0]: CallWindowProc result when r == 0,
+    // otherwise the unchanged block slot (obj), matching the asm stack read.
+    return argBlock[0];
+}
+} // namespace lift_00458E30
