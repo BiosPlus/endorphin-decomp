@@ -9552,3 +9552,88 @@ bool __thiscall sub_0067BBA0(void* self, const void* other) {
     return ext_00694D80(mat, self);
 }
 } // namespace lift_0067BBA0
+
+// [0x0067E130] sub_0067E130 (477 bytes)
+namespace lift_0067E130 {
+// Known callee 0x00554490: Matrix3x3::multiplyAssignTransposed (self = self * transpose(src)).
+void ext_00554490(float* self, const float* src);
+// Known callee 0x00694D80: Unknown::toEulerAngles_00694D80 (6 floats -> 3 Euler angles; returns gimbal flag, ignored here).
+bool ext_00694D80(float* self, float* outAngles);
+// Known callee 0x0067D840: Basis::orthonormalize.
+void ext_0067D840(float* self);
+// Known callee 0x0067D9E0: Matrix3::isIdentity (self, tol).
+bool ext_0067D9E0(const float* self, float tol);
+// Known callee 0x00694330: Quaternion::fromMatrix3x3 (self = quaternion [w,x,y,z], src = 3x3 matrix).
+void ext_00694330(float* self, const float* src);
+// Known callee 0x0056B670: sub_0056B670 (double a, double b, double tol) -> bool.
+bool ext_0056B670(double a, double b, double tol);
+// Known callee 0x005E0BB0: Vec3::isNormalized (self, tol).
+bool ext_005E0BB0(const float* self, float tol);
+// Known callee 0x0067B7F0: sub_0067B7F0 (Vec3::normalize, self).
+void ext_0067B7F0(float* self);
+// Known callee 0x0067BEC0: Vec3::mulMat3 (self = row vector, out, mat) -> returns out.
+float* ext_0067BEC0(void* self, float* out, const float* mat);
+
+// .rdata constants
+extern const float mem_0094BA00;   // float 1e-4
+extern const double mem_009453D8;  // double 1e-4
+extern const double mem_00993828;  // double 0.5
+extern const float mem_0093F8F0;   // float 0.01
+
+// @name Matrix3x3::toRotationVectorScaled
+// @summary Computes M = src * transpose(B), orthonormalizes it, extracts axis-angle from its quaternion, multiplies the rotation vector by B, and writes it divided by scale into out.
+void fn_0067E130(float* out, const float* B, const float* src, float scale) {
+    float M[9];
+    for (int i = 0; i < 9; ++i) {
+        M[i] = src[i];
+    }
+    ext_00554490(M, B);
+
+    float A[3] = {0.0f, 0.0f, 0.0f};
+    ext_00694D80(M, A);
+    ext_0067D840(M);
+
+    float P[3] = {0.0f, 0.0f, 0.0f};
+    bool zero = ext_0067D9E0(M, mem_0094BA00);
+    if (!zero) {
+        float Q[4];
+        ext_00694330(Q, M);
+
+        float acw = std::acos(Q[0]);
+        float theta = acw + acw;
+        if (ext_0056B670(static_cast<double>(theta), 0.0, mem_009453D8)) {
+            zero = true;
+        } else {
+            float halfTheta = static_cast<float>(static_cast<double>(theta) * mem_00993828);
+            float s = std::sin(halfTheta);
+            float inv = 1.0f / s;
+            P[0] = Q[1] * inv;
+            P[1] = Q[2] * inv;
+            P[2] = Q[3] * inv;
+
+            if (!ext_005E0BB0(P, mem_0093F8F0)) {
+                ext_0067B7F0(P);
+            }
+
+            out[0] = P[0] * theta;
+            out[1] = P[1] * theta;
+            out[2] = P[2] * theta;
+        }
+    }
+    if (zero) {
+        out[0] = 0.0f;
+        out[1] = 0.0f;
+        out[2] = 0.0f;
+    }
+
+    float* r = ext_0067BEC0(out, P, B);
+    out[0] = r[0];
+    out[1] = r[1];
+    out[2] = r[2];
+
+    float f = 1.0f / scale;
+    out[0] = out[0] * f;
+    out[1] = out[1] * f;
+    out[2] = out[2] * f;
+}
+} // namespace lift_0067E130
