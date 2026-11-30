@@ -7397,3 +7397,88 @@ void* __thiscall fn_006417A0(void* self, void* out, void* hint_tree, void* hint_
     return insert_fallback(self, out, val);
 }
 } // namespace lift_006417A0
+
+// [0x00641960] sub_00641960 (220 bytes)
+namespace lift_00641960 {
+// Hint-based insert into a signed-byte-keyed red-black tree, falling back to unique-key insertion when the hint does not match.
+extern void* ext_006417A0(void* self, void* out_iter, void* hint_tree, void* hint_node, void* val);
+
+// MSVCP80!std::basic_string<char>::basic_string()
+extern int mem_00924FE8;
+// MSVCP80!std::basic_string<char>::basic_string(const basic_string&)
+extern int mem_00924FE0;
+// MSVCP80!std::basic_string<char>::~basic_string()
+extern int mem_00924FF4;
+// MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+
+namespace {
+
+using StringDefaultCtorFn = void*(__thiscall*)(void* self);
+using StringCopyCtorFn = void*(__thiscall*)(void* self, const void* other);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+inline void* string_default_ctor(void* self) {
+    auto fn = reinterpret_cast<StringDefaultCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
+    return fn(self);
+}
+
+inline void* string_copy_ctor(void* self, const void* other) {
+    auto fn = reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    return fn(self, other);
+}
+
+inline void string_dtor(void* self) {
+    auto fn = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    fn(self);
+}
+
+} // namespace
+
+// @name Tree::findOrInsertByteKey
+// @class Tree
+// @summary Looks up a signed-byte key in a std::map-style red-black tree; if absent, default-constructs a std::string value, inserts it via hint, and returns a pointer to the node's mapped value (+0x10).
+// @field Tree +0x04 void* head
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x04 void* parent
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0C int8_t key
+// @field TreeNode +0x10 std::string mapped_value
+// @field TreeNode +0x2D uint8_t is_nil
+void* __thiscall fn_00641960(void* self, const int8_t* key_ptr) {
+    (void)&mem_00925134;  // CRT _invalid_parameter_noinfo guards omitted as boilerplate
+
+    auto* tree = static_cast<unsigned char*>(self);
+    auto* head = lift_field<unsigned char*>(tree, 0x04);
+    auto* bound = head;
+    auto* node = lift_field<unsigned char*>(head, 0x04);
+
+    const int8_t key = *key_ptr;
+    while (lift_field<uint8_t>(node, 0x2D) == 0) {
+        if (lift_field<int8_t>(node, 0x0C) < key) {
+            node = lift_field<unsigned char*>(node, 0x08);
+        } else {
+            bound = node;
+            node = lift_field<unsigned char*>(node, 0x00);
+        }
+    }
+
+    if (bound == head || key < lift_field<int8_t>(bound, 0x0C)) {
+        alignas(8) unsigned char str_tmp[0x1C] = {};
+        alignas(8) unsigned char pair[0x20] = {};
+
+        void* empty_str = string_default_ctor(str_tmp);
+        lift_field<int8_t>(pair, 0x00) = key;
+        string_copy_ctor(pair + 0x04, empty_str);
+
+        void* out_iter[2] = {};
+        void** res = static_cast<void**>(ext_006417A0(self, out_iter, self, bound, pair));
+        bound = static_cast<unsigned char*>(res[1]);
+
+        string_dtor(pair + 0x04);
+        string_dtor(str_tmp);
+    }
+
+    return bound + 0x10;
+}
+} // namespace lift_00641960
