@@ -5896,3 +5896,44 @@ void* __thiscall fn_00688490(void* self, const void* name) {
     return nullptr;
 }
 } // namespace lift_00688490
+
+// [0x00682460] sub_00682460 (96 bytes)
+namespace lift_00682460 {
+// Known callee 0x006823B0: sub_006823B0 (Auto-lifted identical-shape clone of 0x00660280 (VectorBack).)
+extern uint32_t ext_006823B0();
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+extern void* ext_00640110(void* self, const char* name);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+extern void ext_00427550(void* self, const char* name);
+// Known callee 0x00682420: LookupColorKeyOrThrow_00682420 (Looks up key in the embedded color map via ext_0059B070; returns the dereferenced found value, otherwise builds a local exception object from the static-init object and the key and throws it through ext_006A6DD2.)
+extern uint32_t ext_00682420(const void* key);
+// Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
+extern void ext_00640A50(void* unused, int a1);
+// IAT slot for MSVCP80 basic_string::c_str (thiscall, pointer loaded from the slot).
+extern uintptr_t mem_00924FF0;
+// Static-init name pointer (.data u32 0x0098CE08).
+extern uint32_t mem_00AA23C4;
+
+// @name UpdateChildFromNameOrColor
+// @summary If the name holder at arg2 has a nonzero +0x14 flag: when ext_006823B0 returns zero, creates/finds child named by arg3 under self and resets it to arg2's C string; otherwise looks up a color key and assigns its formatted value as the child name.
+// @field Unknown +0x14 uint32_t field_0x14
+void fn_00682460(void* self, void* obj, const char* name) {
+    if (lift_field<uint32_t>(obj, 0x14) == 0) {
+        return;
+    }
+
+    const uint32_t key = ext_006823B0();
+    if (key == 0) {
+        void* child = ext_00640110(self, name);
+        void* slot = child;
+        const char* text = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0)(obj);
+        ext_00427550(&slot, text);
+        return;
+    }
+
+    const uint32_t value = ext_00682420(reinterpret_cast<const void*>(static_cast<uintptr_t>(key)));
+    void* child = ext_00640110(self,
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23C4)));
+    ext_00640A50(child, static_cast<int>(value));
+}
+} // namespace lift_00682460
