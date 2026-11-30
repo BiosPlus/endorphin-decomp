@@ -5164,3 +5164,57 @@ void fn_005A1710(void* self) {
     }
 }
 } // namespace lift_005A1710
+
+// [0x005A3F20] sub_005A3F20 (177 bytes)
+namespace lift_005A3F20 {
+extern void* ext_005DF5C0(void* self, const void* key);
+extern void ext_00673C20(void* self);
+extern int mem_00924FE0;
+extern int mem_00925134;
+
+// @name Unknown::dispatchByKey
+// @class Unknown
+// @summary Looks up key in the tree map at +0x568; if found, walks the list at +0x55C and forwards key to each entry whose object at +0x28 does not return 1 from vtable +0x40.
+// @field Unknown +0x55C void* field_0x55C
+// @field Unknown +0x560 void* field_0x560
+// @field Unknown +0x568 void* field_0x568
+void fn_005A3F20(void* self, const void* key) {
+    (void)&mem_00924FE0;
+    (void)&mem_00925134;
+
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    if (ext_005DF5C0(self_bytes + 0x568, key) == nullptr) {
+        return;
+    }
+
+    struct ListIter {
+        void* container;
+        uint8_t* node;
+    };
+
+    uint8_t* head = self_bytes + 0x55C;
+    uint8_t* first = lift_field<uint8_t*>(self, 0x560);
+    ListIter it{head, *reinterpret_cast<uint8_t**>(first)};
+
+    for (;;) {
+        uint8_t* tail = lift_field<uint8_t*>(self, 0x560);
+        if (it.node == tail) {
+            break;
+        }
+
+        uint8_t* obj = *reinterpret_cast<uint8_t**>(it.node + 0x28);
+        uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+        auto check = reinterpret_cast<uint32_t (*)(void*)>(
+            *reinterpret_cast<void**>(vt + 0x40));
+        if (check(obj) != 1) {
+            uint8_t* sub = *reinterpret_cast<uint8_t**>(obj + 0x40);
+            uint8_t* subvt = *reinterpret_cast<uint8_t**>(sub);
+            auto dispatch = reinterpret_cast<void (*)(void*, const void*)>(
+                *reinterpret_cast<void**>(subvt + 0x3C));
+            dispatch(sub, key);
+        }
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A3F20

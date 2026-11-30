@@ -3470,12 +3470,14 @@ struct Unknown_Fields {
     // +0x531 uint8_t                  field_0x531  (evidence: 0x00434610)
     // +0x540 int32_t                  state  (evidence: 0x00737050)
     // +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)  (evidence: 0x005A34C0, 0x005A3500, 0x005A3540)
-    // +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)  (evidence: 0x005A4FE0, 0x005A5110)
-    // +0x560 void*                    field_0x560  (evidence: 0x005A4FE0, 0x005A5110)
+    // +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)  (evidence: 0x005A4FE0, 0x005A5110) // CONFLICT: multiple definitions at +0x55C
+    // +0x55C void*                    field_0x55C  (evidence: 0x005A3F20) // CONFLICT: multiple definitions at +0x55C
+    // +0x560 void*                    field_0x560  (evidence: 0x005A3F20, 0x005A4FE0, 0x005A5110)
     // +0x564 int32_t                  field_0x564  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x564
     // +0x564 uint32_t                 field_0x564  (evidence: 0x005A4FE0, 0x005A5110) // CONFLICT: multiple definitions at +0x564
     // +0x564 DWORD                    recordsBegin  (evidence: 0x004030F0, 0x0040BE90) // CONFLICT: multiple definitions at +0x564
     // +0x568 int32_t                  field_0x568  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x568
+    // +0x568 void*                    field_0x568  (evidence: 0x005A3F20) // CONFLICT: multiple definitions at +0x568
     // +0x568 DWORD                    recordsEnd  (evidence: 0x004030F0, 0x0040BE90) // CONFLICT: multiple definitions at +0x568
     // +0x574 void*                    field_0x574  (evidence: 0x005A1490)
     // +0x578 void*                    field_0x578  (evidence: 0x005A1490)
