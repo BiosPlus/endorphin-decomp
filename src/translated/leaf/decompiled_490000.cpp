@@ -8180,3 +8180,61 @@ void __thiscall sub_00493D30(void* self) {
     ext_00493A20(self);
 }
 } // namespace lift_00493D30
+
+// [0x0049AA80] sub_0049AA80 (277 bytes)
+namespace lift_0049AA80 {
+// Known callee 0x006690D0: getStaticObject_00B59548 (no args, returns static object address).
+extern void* ext_006690D0();
+// Known callee 0x00669B50: resolveIndexedPathWithFallback (thiscall, self=static object; stack: primaryKey, fallbackKey, owner, outPath).
+extern bool ext_00669B50(void* self, const void* primaryKey, const void* fallbackKey, void* owner, void* outPath);
+// Known callee 0x0041FF30: exception-message object ctor (this=exc, arg1 string, arg2 string*).
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
+extern void ext_006A6DD2(void* exc, const void* info);
+// IAT slots for MSVCP80 basic_string: default ctor, ctor(const char*), dtor.
+extern int mem_00924FE8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+using StrDefaultCtorFn = void(__thiscall*)(void* self);
+using StrCStrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::resolveOrThrow_0049AA80
+// @class Unknown
+// @summary Resolves a path via two string keys (primary and this+0x1C fallback text), writing it to outPath; throws if not found.
+// @field Unknown +0x1C std::string field_0x1C
+// @field Unknown +0x48 uint8_t field_0x48
+void* __thiscall fn_0049AA80(void* self, void* outPath) {
+    StrDefaultCtorFn str_default_ctor = *reinterpret_cast<StrDefaultCtorFn*>(&mem_00924FE8);
+    StrCStrCtorFn str_cstr_ctor = *reinterpret_cast<StrCStrCtorFn*>(&mem_00924FE4);
+    StrDtorFn str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    // Local std::string objects (MSVC layout, 0x1C bytes each).
+    alignas(8) uint8_t primary_key[0x1C];
+    alignas(8) uint8_t fallback_key[0x1C];
+    alignas(8) uint8_t err_msg[0x1C];
+    alignas(8) uint8_t exc[0x18];
+
+    str_default_ctor(outPath);
+
+    str_cstr_ctor(fallback_key, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093F978u)));
+    str_cstr_ctor(primary_key, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093F96Cu)));
+
+    void* owner = static_cast<uint8_t*>(self) + 0x48;
+    void* static_obj = ext_006690D0();
+    bool found = ext_00669B50(static_obj, primary_key, fallback_key, owner, outPath);
+
+    str_dtor(primary_key);
+    str_dtor(fallback_key);
+
+    if (!found) {
+        // Not found: build the error message and throw (noreturn in the original).
+        str_cstr_ctor(err_msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093F978u)));
+        ext_0041FF30(exc, err_msg, static_cast<uint8_t*>(self) + 0x1C);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    }
+
+    return outPath;
+}
+} // namespace lift_0049AA80
