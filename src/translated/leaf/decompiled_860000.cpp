@@ -3048,3 +3048,80 @@ extern int32_t __cdecl fn_008604E0(uint8_t* buf, uint32_t max_len, uint8_t* out_
     return recv_len;
 }
 } // namespace lift_008604E0
+
+// [0x00860CB0]
+namespace lift_00860CB0 {
+char* ext_0085E030(char* dst, const char* src);
+void ext_00860E90(char* dst, const uint8_t* src, int32_t len);
+char* ext_00860EF0(char* dst, uint8_t value);
+char* ext_0085E9E0(char* dst, const char* src);
+uint32_t ext_0085E1F0(const char* str);
+
+extern uint8_t mem_00AB98B8;
+extern uint8_t mem_00AB98B9;
+extern uint8_t mem_00AB98BA;
+extern uint8_t mem_00AB98BB;
+extern uint8_t mem_00AB98BC;
+extern uint8_t mem_00AB98BD;
+extern int32_t mem_00AB98EC;
+extern const char mem_00AC0570[];
+extern const char mem_00AC057C[];
+extern const char mem_00AC0580[];
+extern const char mem_00AC0584[];
+extern const char mem_00AC0588[];
+
+// @name formatNetworkAddress
+// @summary Formats the global IPX or IP network address into a caller-provided buffer.
+int32_t __cdecl fn_00860CB0(char* outBuf, int32_t flag, int32_t maxLen, uint16_t* outLen) {
+    *outLen = 0;
+    if (mem_00AB98B8 == 0) {
+        mem_00AB98EC = 10;
+        return 10;
+    }
+    if (flag != 0) {
+        mem_00AB98EC = -12;
+        return -12;
+    }
+
+    char buf[256];
+    ext_0085E030(buf, mem_00AC0570);
+
+    uint8_t addrType = mem_00AB98B8;
+    if (addrType == 1) {
+        buf[0] = 'I';
+        buf[1] = 'P';
+        buf[2] = 'X';
+        buf[3] = '(';
+        ext_00860E90(buf + 4, &mem_00AB98B9, 4);
+        buf[12] = ':';
+        ext_00860E90(buf + 13, &mem_00AB98BD, 6);
+        buf[25] = ')';
+        buf[26] = '\0';
+    } else if (addrType == 8) {
+        buf[0] = 'I';
+        buf[1] = 'P';
+        buf[2] = '(';
+        buf[3] = '\0';
+        ext_00860EF0(buf, mem_00AB98B9);
+        ext_0085E9E0(buf, mem_00AC057C);
+        ext_00860EF0(buf, mem_00AB98BA);
+        ext_0085E9E0(buf, mem_00AC0580);
+        ext_00860EF0(buf, mem_00AB98BB);
+        ext_0085E9E0(buf, mem_00AC0584);
+        ext_00860EF0(buf, mem_00AB98BC);
+        ext_0085E9E0(buf, mem_00AC0588);
+    }
+
+    uint16_t len = static_cast<uint16_t>(ext_0085E1F0(buf));
+    *outLen = len;
+    if (static_cast<int32_t>(len) > maxLen) {
+        *outLen = 0;
+        mem_00AB98EC = 0x9d;
+        return 0x9d;
+    }
+
+    ext_0085E030(outBuf, buf);
+    mem_00AB98EC = 0;
+    return 0;
+}
+} // namespace lift_00860CB0
