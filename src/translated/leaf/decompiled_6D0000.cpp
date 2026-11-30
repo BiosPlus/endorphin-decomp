@@ -7655,3 +7655,54 @@ extern void* __thiscall fn_006D3B90(void* self, const char* arg1, const char* ar
     return result;
 }
 } // namespace lift_006D3B90
+
+// [0x006DBC70]
+namespace lift_006DBC70 {
+// @name decomposeTimeUnitsAlt
+// @summary Decomposes a 64-bit signed integer into five 32-bit quotient units and returns the remainder.
+
+extern int64_t __stdcall ext_006A7310(int64_t a, int64_t b);
+extern int64_t __stdcall ext_006A6F00(int64_t a, int64_t b);
+
+int64_t __cdecl sub_006DBC70(
+    int64_t val,
+    int32_t* out1,
+    int32_t* out2,
+    int32_t* out3,
+    int32_t* out4,
+    int32_t* out5)
+{
+    int64_t adjusted = val - ((val < 0) ? 0x0000972F1A405E7FLL : 0LL);
+
+    int32_t q1 = static_cast<int32_t>(ext_006A7310(adjusted, 0x0000972F1A405E80LL));
+    *out1 = q1;
+    val += ext_006A6F00(static_cast<int64_t>(q1), static_cast<int64_t>(0xFFFF68D0E5BFA180ULL));
+
+    int32_t q2_a = static_cast<int32_t>(ext_006A7310(val, 0x0000193284600FC0LL));
+    val += ext_006A6F00(static_cast<int64_t>(q2_a), static_cast<int64_t>(0xFFFFE6CD7B9FF040ULL));
+
+    int64_t adjusted2 = val - 0x00000000E5A38640LL;
+    int32_t q_mid = static_cast<int32_t>(ext_006A7310(adjusted2, 0x00000284F6460DC0LL));
+    val += ext_006A6F00(static_cast<int64_t>(q_mid), 0x00000000E5A38640LL);
+
+    int32_t q2_b = static_cast<int32_t>(ext_006A7310(val, 0x00000285DBE99400LL));
+    *out2 = q2_b;
+    val += ext_006A6F00(static_cast<int64_t>(q2_b), static_cast<int64_t>(0xFFFFFD7A24166C00ULL));
+
+    *out2 = q2_b + q2_a * 10;
+
+    int32_t q3 = static_cast<int32_t>(ext_006A7310(val, 0x0000000AC3AA4B00LL));
+    *out3 = q3;
+    val += ext_006A6F00(static_cast<int64_t>(q3), static_cast<int64_t>(0xFFFFFFF53C55B500ULL));
+
+    int32_t q4 = static_cast<int32_t>(ext_006A7310(val, 0x0000000072D1C320LL));
+    *out4 = q4;
+    val += ext_006A6F00(static_cast<int64_t>(q4), static_cast<int64_t>(0xFFFFFFFF8D2E3CE0ULL));
+
+    int32_t q5 = static_cast<int32_t>(ext_006A7310(val, 0x000000003968E190LL));
+    *out5 = q5;
+    val -= ext_006A6F00(static_cast<int64_t>(q5), 0x000000003968E190LL);
+
+    return val;
+}
+} // namespace lift_006DBC70
