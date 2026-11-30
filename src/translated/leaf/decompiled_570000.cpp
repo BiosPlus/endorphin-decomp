@@ -8412,3 +8412,196 @@ bool __thiscall fn_0057A320(void* self, void* stream) {
     return false;
 }
 } // namespace lift_0057A320
+
+// [0x005792B0] sub_005792B0 (622 bytes)
+namespace lift_005792B0 {
+// Known callee 0x00584BD0: Unknown::getStrPtrOrFallback (Returns a pointer to the std::string at +0x4C if it differs from a fixed literal, else a pointer to the std::string at +0x14.)
+extern void* ext_00584BD0(void* self);
+// Known callee 0x005780C0: VectorU8::insert (Validates the iterator range, inserts one byte via ext_00577E40, and writes the resulting {self, new_ptr} iterator to *out.)
+extern void ext_005780C0(void* self, void* out, void* a, char* pos, const char* val);
+
+// IAT slots (MSVCP80 std::basic_string<char> members / free operators, MSVCR80 invalid-parameter handler).
+extern int mem_00924FE8;  // basic_string() default ctor (thiscall)
+extern int mem_00924FC0;  // operator==(const basic_string&, const char*) (cdecl)
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&) (thiscall)
+extern int mem_00924ED0;  // basic_string::operator+=(const char*) (thiscall)
+extern int mem_00924FD8;  // basic_string::operator+=(const basic_string&) (thiscall)
+extern int mem_00924FF0;  // basic_string::c_str() (thiscall)
+extern int mem_00924FF4;  // basic_string::~basic_string() (thiscall)
+extern int mem_00925134;  // _invalid_parameter_noinfo (cdecl, no args)
+
+// Static data referenced by address.
+extern int mem_00928B5D;  // literal: comparison key for getStr(obj) result
+extern int mem_0092AB78;  // literal: separator appended to every record
+extern int mem_00B3D5A8;  // std::string table used when idx == 0 (stride 0x1C, 6 entries)
+extern int mem_00B3D650;  // std::string table used when idx == 1 (stride 0x1C, 6 entries)
+
+namespace {
+
+// Resolve an IAT slot (a global holding the imported function pointer) to a callable address.
+inline void* iat_slot_value(const int& slot) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+// Thiscall, no args: std::string default ctor / dtor.
+using StrVoidFn    = void (__thiscall*)(void* self);
+// Thiscall: returns c_str() of the string.
+using StrCStrFn    = const char* (__thiscall*)(void* self);
+// Thiscall: assignment / append of a string operand (returns self reference, unused).
+using StrOpStrFn   = void* (__thiscall*)(void* self, const void* rhs);
+// Thiscall: append of a C string literal (returns self reference, unused).
+using StrOpCStrFn  = void* (__thiscall*)(void* self, const char* rhs);
+// Cdecl: operator==(lhs string, rhs literal) -> bool.
+using StrEqCFn     = bool (__cdecl*)(const void* lhs, const char* rhs);
+// Thiscall, no args: virtual slot 9 (byte offset 0x24) on the object.
+using VirtGetFn    = void* (__thiscall*)(void* self);
+// Cdecl, no args: invalid-parameter handler.
+using InvalidParamFn = void (__cdecl*)();
+
+inline void invalid_parameter() {
+    reinterpret_cast<InvalidParamFn>(iat_slot_value(mem_00925134))();
+}
+
+inline void str_construct(void* s) {
+    reinterpret_cast<StrVoidFn>(iat_slot_value(mem_00924FE8))(s);
+}
+
+inline void str_destruct(void* s) {
+    reinterpret_cast<StrVoidFn>(iat_slot_value(mem_00924FF4))(s);
+}
+
+inline void str_assign(void* dst, const void* src) {
+    reinterpret_cast<StrOpStrFn>(iat_slot_value(mem_00924FDC))(dst, src);
+}
+
+inline void str_append_cstr(void* dst, const char* src) {
+    reinterpret_cast<StrOpCStrFn>(iat_slot_value(mem_00924ED0))(dst, src);
+}
+
+inline void str_append(void* dst, const void* src) {
+    reinterpret_cast<StrOpStrFn>(iat_slot_value(mem_00924FD8))(dst, src);
+}
+
+inline const char* str_c_str(void* s) {
+    return reinterpret_cast<StrCStrFn>(iat_slot_value(mem_00924FF0))(s);
+}
+
+inline bool str_equals_literal(const void* s) {
+    return reinterpret_cast<StrEqCFn>(iat_slot_value(mem_00924FC0))(
+        s, reinterpret_cast<const char*>(&mem_00928B5D));
+}
+
+// Virtual slot 9 on obj (vtable at +0x00, slot at byte offset 0x24).
+inline void* call_virtual_slot9(void* obj) {
+    void* const vtable = lift_field<void*>(obj, 0x00);
+    return reinterpret_cast<VirtGetFn>(lift_field<void*>(vtable, 0x24))(obj);
+}
+
+// Appends one byte to the VectorU8 at vec (begin +0x04, end +0x08, capacity +0x0C).
+// Fast path stores in place when capacity allows; otherwise defers to VectorU8::insert.
+void vec_append_byte(void* vec, const char* val) {
+    char* const begin = lift_field<char*>(vec, 0x04);
+    char* const end   = lift_field<char*>(vec, 0x08);
+    char* const cap   = lift_field<char*>(vec, 0x0C);
+    ptrdiff_t const size = begin ? end - begin : 0;
+
+    if (begin != nullptr && size < cap - begin) {
+        *end = *val;
+        lift_field<char*>(vec, 0x08) = end + 1;
+        return;
+    }
+
+    if (begin > end) {
+        invalid_parameter();
+    }
+    char iterOut[8] = {};
+    ext_005780C0(vec, iterOut, vec, end, val);
+}
+
+} // namespace
+
+// @name Unknown::emitLengthPrefixedStringRecords
+// @class Unknown
+// @summary For obj and, recursively, every child pointer in its child vector: builds a std::string from getStr(obj) (or virtual slot 9 when it equals a literal), appends a fixed suffix and a table entry (per idx), then appends a length byte plus the chars into byte-vector idx of self and bumps its record counter.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x1D4 void* childBegin
+// @field Unknown +0x1D8 void* childEnd
+// @field Unknown +0x49C uint16_t recordCount
+// @field Unknown +0x6E4 VectorU8 byteVectors
+
+void __thiscall fn_005792B0(void* self, void* obj, int idx) {
+    // Local MSVC std::string objects (0x1C bytes each).
+    alignas(8) uint8_t strA[0x1C] = {};
+    alignas(8) uint8_t strB[0x1C] = {};
+    str_construct(strA);
+    str_construct(strB);
+
+    // Choose the source string for this node.
+    void* const key = ext_00584BD0(obj);
+    void* src = nullptr;
+    if (str_equals_literal(key)) {
+        src = call_virtual_slot9(obj);
+    } else {
+        src = ext_00584BD0(obj);
+    }
+    str_assign(strA, src);
+
+    // Per-idx destination vector (16-byte stride starting at self+0x6E4) and record counter.
+    void* const vec = static_cast<uint8_t*>(self) + 0x6E4 + static_cast<ptrdiff_t>(idx) * 0x10;
+    uint16_t& recordCount = lift_field<uint16_t>(self, 0x49C + static_cast<ptrdiff_t>(idx) * 2);
+
+    // Suffix table selected by idx (idx 0 and 1 only; others append nothing).
+    const uint8_t* table = nullptr;
+    if (idx == 0) {
+        table = reinterpret_cast<const uint8_t*>(&mem_00B3D5A8);
+    } else if (idx == 1) {
+        table = reinterpret_cast<const uint8_t*>(&mem_00B3D650);
+    }
+
+    // Six table entries, stride 0x1C.
+    for (int k = 0; k < 0xA8; k += 0x1C) {
+        str_assign(strB, strA);
+        str_append_cstr(strB, reinterpret_cast<const char*>(&mem_0092AB78));
+        if (table != nullptr) {
+            str_append(strB, table + k);
+        }
+
+        const char* const chars = str_c_str(strB);
+        // Length field of the string object (+0x14, as read by the disassembly).
+        const int32_t n = lift_field<int32_t>(strB, 0x14);
+
+        // Length prefix byte (n + 1), then n + 1 characters.
+        char lenByte = static_cast<char>(n + 1);
+        vec_append_byte(vec, &lenByte);
+        for (int32_t j = 0; j < n + 1; ++j) {
+            vec_append_byte(vec, chars + j);
+        }
+
+        recordCount += 1;
+    }
+
+    // Recurse over obj's child pointers, [childBegin, childEnd).
+    uint8_t* cursor = lift_field<uint8_t*>(obj, 0x1D4);
+    if (cursor > lift_field<uint8_t*>(obj, 0x1D8)) {
+        invalid_parameter();
+    }
+    for (;;) {
+        uint8_t* const end = lift_field<uint8_t*>(obj, 0x1D8);
+        if (lift_field<uint8_t*>(obj, 0x1D4) > end) {
+            invalid_parameter();
+        }
+        if (cursor >= end) {
+            break;
+        }
+        void* const child = lift_field<void*>(cursor, 0);
+        fn_005792B0(self, child, idx);
+        if (!(cursor < lift_field<uint8_t*>(obj, 0x1D8))) {
+            invalid_parameter();
+        }
+        cursor += 4;
+    }
+
+    str_destruct(strB);
+    str_destruct(strA);
+}
+} // namespace lift_005792B0
