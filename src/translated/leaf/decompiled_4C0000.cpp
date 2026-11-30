@@ -5474,3 +5474,40 @@ void* __thiscall fn_004C45F0(void* self, void* arg1, uint32_t arg2) {
     return node;
 }
 } // namespace lift_004C45F0
+
+// [0x004C43E0]
+namespace lift_004C43E0 {
+// Known callee 0x00640390: Unknown::lookupOrCreateNamedEntry_00640390 (stack args (a, b), ecx = self).
+extern void* ext_00640390(void* self, uint32_t a, uint32_t b);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (ecx = self, one stack arg).
+extern void* ext_00640110(void* self, uint32_t name_key);
+// Known callee 0x00640A80: ResetChildNameFromBool (cdecl, two stack args: child, flag).
+extern void ext_00640A80(void* child, uint8_t flag);
+// Known callee 0x00427550: ResetChildAndAssignName (ecx = slot pointer, one stack arg: C string).
+extern void ext_00427550(void* self_slot, const char* name);
+// IAT slot for MSVCP80 basic_string::c_str (thiscall, no args).
+extern void* mem_00924FF0;
+
+// @name Unknown::resetChildNameFromStringFlag_004C43E0
+// @class Unknown
+// @summary Re-resolves two named children from the global name table, resets the first child's name from this+0x1c (true/false), then reassigns the second child's name from this's C string; returns arg.
+// @field Unknown +0x1c uint8_t flag_1c
+void* fn_004C43E0(void* self, void* arg) {
+    using CStrFn = const char* (__thiscall*)(void* self);
+
+    void* entry = ext_00640390(arg, 0x00945338u, 0u);
+    void* child_a = ext_00640110(entry, 0x00945330u);
+
+    uint8_t flag = (*reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x1c) == 0) ? 1 : 0;
+    ext_00640A80(child_a, flag);
+
+    void* child_b = ext_00640110(entry, 0x00945328u);
+
+    const char* name = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(self);
+
+    void* slot = child_b;
+    ext_00427550(&slot, name);
+
+    return arg;
+}
+} // namespace lift_004C43E0

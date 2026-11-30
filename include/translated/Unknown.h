@@ -1330,6 +1330,7 @@ struct Unknown_Fields {
     // +0x1C  bool                     flag  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  u8                       flag  (evidence: 0x004C3940) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t                  flag  (evidence: 0x004C4440) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint8_t                  flag_1c  (evidence: 0x004C43E0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    float_1C  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t groupCount (pointer to int32 array indexed by group)  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  HMODULE                  hModule  (evidence: 0x00401920) // CONFLICT: multiple definitions at +0x1C
