@@ -8042,3 +8042,98 @@ extern void __thiscall fn_0049FBF0(void* self) {
     ext_0049F710(out, unused1, begin_node1, unused1, end_node1, self_u32, self, 1);
 }
 } // namespace lift_0049FBF0
+
+// [0x00493A20]
+namespace lift_00493A20 {
+// @name MatchAndPairTreeEntries
+// @summary Matches entries between two red-black trees within tolerance, links them, and records matched pointers in two vectors.
+// @field Self +0x30 uint32_t[4] field_0x30
+// @field Self +0x40 uint32_t[4] field_0x40
+// @field Self +0x50 uint32_t[2] field_0x50
+// @field Self +0x5c uint32_t[2] field_0x5c
+
+extern double mem_00ADB878;
+extern const double mem_009334D8;
+extern void (*mem_00925134)();
+
+extern uint8_t __thiscall ext_00492480(void* self, float a0, float a1, float a2, float a3, double e);
+extern void __thiscall ext_00492BC0(void* self);
+extern void __thiscall ext_0059A140(void* self, void* out, void* vec, void* pos, void* value);
+
+namespace {
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+struct Vec4 {
+    float x, y, z, w;
+};
+
+inline void vec_push_back(void* vec, void* val) {
+    uint32_t* v = reinterpret_cast<uint32_t*>(vec);
+    uint32_t begin = v[1];
+    uint32_t end = v[2];
+    uint32_t cap = v[3];
+    if (begin != 0 && (end - begin) < (cap - begin)) {
+        *reinterpret_cast<void**>(end) = val;
+        v[2] = end + 4;
+    } else {
+        if (begin > end) {
+            mem_00925134();
+        }
+        uint32_t dummy[2];
+        ext_0059A140(vec, dummy, vec, reinterpret_cast<void*>(end), &val);
+    }
+}
+} // namespace
+
+extern void __thiscall fn_00493A20(void* self) {
+    char* base = reinterpret_cast<char*>(self);
+    TreeIter it1;
+    it1.container = base + 0x50;
+    void* head1 = *reinterpret_cast<void**>(base + 0x54);
+    it1.node = *reinterpret_cast<void**>(head1);
+
+    while (it1.node != *reinterpret_cast<void**>(reinterpret_cast<char*>(it1.container) + 0x04)) {
+        char* node1 = reinterpret_cast<char*>(it1.node);
+        void* val1 = *reinterpret_cast<void**>(node1 + 0x0c);
+        Vec4 v1;
+        v1.x = *reinterpret_cast<float*>(node1 + 0x10);
+        v1.y = *reinterpret_cast<float*>(node1 + 0x14);
+        v1.z = *reinterpret_cast<float*>(node1 + 0x18);
+        v1.w = *reinterpret_cast<float*>(node1 + 0x1c);
+
+        TreeIter it2;
+        it2.container = base + 0x5c;
+        void* head2 = *reinterpret_cast<void**>(base + 0x60);
+        it2.node = *reinterpret_cast<void**>(head2);
+
+        while (it2.node != *reinterpret_cast<void**>(reinterpret_cast<char*>(it2.container) + 0x04)) {
+            char* node2 = reinterpret_cast<char*>(it2.node);
+            void* val2 = *reinterpret_cast<void**>(node2 + 0x0c);
+            float a0 = *reinterpret_cast<float*>(node2 + 0x10);
+            float a1 = *reinterpret_cast<float*>(node2 + 0x14);
+            float a2 = *reinterpret_cast<float*>(node2 + 0x18);
+            float a3 = *reinterpret_cast<float*>(node2 + 0x1c);
+            double tol = mem_00ADB878 * mem_009334D8;
+
+            if (ext_00492480(&v1, a0, a1, a2, a3, tol) != 0) {
+                char* p1 = reinterpret_cast<char*>(val1);
+                char* p2 = reinterpret_cast<char*>(val2);
+                *reinterpret_cast<uint8_t*>(p1 + 0x8d) = 1;
+                *reinterpret_cast<uint8_t*>(p2 + 0x8d) = 1;
+                *reinterpret_cast<void**>(p1 + 0x90) = val2;
+                *reinterpret_cast<void**>(p2 + 0x90) = val1;
+
+                vec_push_back(base + 0x30, val1);
+                vec_push_back(base + 0x40, val2);
+                break;
+            }
+            ext_00492BC0(&it2);
+        }
+
+        ext_00492BC0(&it1);
+    }
+}
+} // namespace lift_00493A20
