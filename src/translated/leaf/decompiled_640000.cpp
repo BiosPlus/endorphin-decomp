@@ -6747,3 +6747,64 @@ void __thiscall sub_0064E8C0(void* self, float* vec) {
     vec[2] = (next[2] - base[2]) * inv_dt;
 }
 } // namespace lift_0064E8C0
+
+// [0x0064DAF0]
+namespace lift_0064DAF0 {
+// Callees (thiscall-style: this in ecx, stack args as pushed by the caller).
+extern uint32_t ext_006798D0(uint32_t value, uint32_t out);
+extern void ext_0064DA60(uint32_t self, uint32_t out, uint32_t p);
+extern void ext_0064D0E0(uint32_t self, uint32_t msg);
+extern void ext_0064D160(uint32_t self, uint32_t msg);
+extern void ext_0064D1E0(uint32_t self, uint32_t msg);
+extern void ext_0064D260(uint32_t self, uint32_t msg);
+extern void ext_0064D2E0(uint32_t self, uint32_t msg);
+extern void ext_0064D360(uint32_t self, uint32_t msg);
+extern void ext_0064D3E0(uint32_t self, uint32_t msg);
+extern void ext_0064D460(uint32_t self, uint32_t msg);
+extern void ext_0064D4E0(uint32_t self, uint32_t msg);
+extern void ext_0064D560(uint32_t self, uint32_t msg);
+extern void ext_0064D5E0(uint32_t self, uint32_t msg);
+extern void ext_0064D660(uint32_t self, uint32_t msg);
+extern void ext_0064D6E0(uint32_t self, uint32_t msg);
+extern void ext_0064D760(uint32_t self, uint32_t msg);
+extern void ext_0064D7E0(uint32_t self, uint32_t msg);
+extern void ext_0064D860(uint32_t self, uint32_t msg);
+extern void ext_0064D8E0(uint32_t self, uint32_t msg);
+extern void ext_0064D960(uint32_t self, uint32_t msg);
+extern void ext_0064D9E0(uint32_t self, uint32_t msg);
+
+// Image global: u32 constant 0x0098665C.
+extern uint32_t mem_00A9F1F8;
+
+// @name initNamedEntries_0064DAF0
+// @summary Fetches a container via a guarded init, then registers 19 fixed string entries against it.
+void fn_0064DAF0(uint32_t self) {
+    // Original ecx is spilled to a stack slot; its address serves as the out/this pointer.
+    uint32_t saved = self;
+    uint32_t slot_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&saved));
+
+    uint32_t value = mem_00A9F1F8;
+    uint32_t container = ext_006798D0(value, slot_addr);
+    ext_0064DA60(container, slot_addr, value);
+
+    ext_0064D0E0(container, 0x009802B0u);
+    ext_0064D160(container, 0x009802A0u);
+    ext_0064D1E0(container, 0x00980290u);
+    ext_0064D260(container, 0x0098027Cu);
+    ext_0064D2E0(container, 0x00980264u);
+    ext_0064D360(container, 0x00980254u);
+    ext_0064D3E0(container, 0x00980240u);
+    ext_0064D460(container, 0x00980228u);
+    ext_0064D4E0(container, 0x00980218u);
+    ext_0064D560(container, 0x00980208u);
+    ext_0064D5E0(container, 0x009801F8u);
+    ext_0064D660(container, 0x009801E4u);
+    ext_0064D6E0(container, 0x009801D0u);
+    ext_0064D760(container, 0x009801BCu);
+    ext_0064D7E0(container, 0x009801A8u);
+    ext_0064D860(container, 0x0098019Cu);
+    ext_0064D8E0(container, 0x0098018Cu);
+    ext_0064D960(container, 0x0098017Cu);
+    ext_0064D9E0(container, 0x0098016Cu);
+}
+} // namespace lift_0064DAF0
