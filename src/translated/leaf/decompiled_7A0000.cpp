@@ -2686,3 +2686,44 @@ void __thiscall fn_007AD660(void* self) {
     *slot = nullptr;
 }
 } // namespace lift_007AD660
+
+// [0x007A0C40]
+namespace lift_007A0C40 {
+extern void (*mem_009251D8)(void*);
+
+// @name freeStructFieldsAndNullify_007A0C40
+// @summary Frees non-null pointer fields at several offsets of a struct, frees the struct itself, and nullifies the pointer.
+// @field Struct +0x30 void* field_0x30
+// @field Struct +0x34 void* field_0x34
+// @field Struct +0x40 void* field_0x40
+// @field Struct +0x44 void* field_0x44
+// @field Struct +0x50 void* field_0x50
+// @field Struct +0x54 void* field_0x54
+// @field Struct +0x60 void* field_0x60
+// @field Struct +0x64 void* field_0x64
+// @field Struct +0x70 void* field_0x70
+// @field Struct +0x74 void* field_0x74
+// @field Struct +0x98 void* field_0x98
+// @field Struct +0x9c void* field_0x9c
+void sub_007A0C40(void** ptr_ref) {
+    if (*ptr_ref == nullptr) {
+        return;
+    }
+
+    auto free_fn = mem_009251D8;
+    constexpr size_t kOffsets[] = {
+        0x30, 0x34, 0x50, 0x54, 0x60, 0x64,
+        0x98, 0x9c, 0x70, 0x74, 0x40, 0x44,
+    };
+
+    for (size_t offset : kOffsets) {
+        void* field = lift_field<void*>(*ptr_ref, offset);
+        if (field != nullptr) {
+            free_fn(field);
+        }
+    }
+
+    free_fn(*ptr_ref);
+    *ptr_ref = nullptr;
+}
+} // namespace lift_007A0C40
