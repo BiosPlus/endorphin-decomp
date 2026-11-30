@@ -288,6 +288,7 @@ struct Unknown_Fields {
     // +0x4   void*                    childVtbl  (evidence: 0x005865D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    child_a  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    container  (evidence: 0x00524A60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t field_0x04 (count passed to copyRangeIntoAllocatedBuffer)  (evidence: 0x006BA800) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  count  (evidence: 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0077F4E0, 0x00782EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 count  (evidence: 0x00782F20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4

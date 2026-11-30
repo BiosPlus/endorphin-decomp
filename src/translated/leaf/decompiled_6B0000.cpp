@@ -4409,3 +4409,32 @@ void fn_006BE890(void* self) {
     ext_006B9D70(base);
 }
 } // namespace lift_006BE890
+
+// [0x006BA800] sub_006BA800 (144 bytes)
+namespace lift_006BA800 {
+// Known callee 0x006B9A90: Unknown::copyRangeIntoAllocatedBuffer_006B9A90 (Validates a (count, offset) range against this->size, reallocates dst's buffer via allocBuffer, copies the clamped range from this->data+offset, then runs the MFC80 post-hook; returns 0 on success and 1 on error.)
+extern uint32_t ext_006B9A90(void* self, void* dst, int32_t count, uint32_t offset);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.) Used here as the temporary's cleanup.
+extern void ext_006B9D70(void* self);
+
+// @name Unknown::copyRangeIntoTemp_006BA800
+// @class Unknown
+// @summary Copies a (count, offset) range of this into a stack temporary, initializes dst from it, and returns dst.
+// @field Unknown +0x04 int32_t field_0x04 (count passed to copyRangeIntoAllocatedBuffer)
+//
+// Exception-unwind (SEH) bookkeeping of the original is not modeled; the temporary's
+// cleanup is an explicit call at the end of the body.
+void* fn_006BA800(void* self, void* dst, uint32_t offset) {
+    alignas(8) uint8_t tmp[0x4C];
+    ext_006B9D10(tmp);
+    const int32_t count = lift_field<int32_t>(self, 0x04);
+    ext_006B9A90(self, tmp, count, offset);
+    ext_006B9D20(dst, tmp);
+    ext_006B9D70(tmp);
+    return dst;
+}
+} // namespace lift_006BA800
