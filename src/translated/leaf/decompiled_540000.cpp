@@ -4532,3 +4532,94 @@ void fn_005405C0(void* self) {
     ext_0068BB60(obj);
 }
 } // namespace lift_005405C0
+
+// [0x00540720]
+namespace lift_00540720 {
+// @name drawNoiseQuad
+// @summary Draws a 2D textured quad using the procedural noise texture at an x-offset derived from self[0]+0xC0.
+// @field Self +0x00 void* field_0x00
+
+
+extern void ext_005405C0(void* self);
+
+extern uint32_t mem_00AF1430;
+extern void* mem_00925414;
+extern void* mem_009253D4;
+extern void* mem_0092546C;
+extern void* mem_00925418;
+extern void* mem_00925438;
+extern void* mem_0092551C;
+extern void* mem_009254F0;
+extern void* mem_00925500;
+extern void* mem_00925490;
+extern void* mem_009254FC;
+extern void* mem_009254F8;
+extern void* mem_00925488;
+extern void* mem_0092552C;
+extern void* mem_00925404;
+
+extern float mem_00956050;
+extern float mem_0095604C;
+extern float mem_00956048;
+extern double mem_00993CA0;
+
+void fn_00540720(void* self) {
+    if (mem_00AF1430 == 0) {
+        ext_005405C0(self);
+    }
+
+    using FnVoid = void(__stdcall*)();
+    using FnPushAttrib = void(__stdcall*)(uint32_t);
+    using FnEnableDisable = void(__stdcall*)(uint32_t);
+    using FnPolygonMode = void(__stdcall*)(uint32_t, uint32_t);
+    using FnBindTexture = void(__stdcall*)(uint32_t, uint32_t);
+    using FnTexEnvf = void(__stdcall*)(uint32_t, uint32_t, float);
+    using FnBegin = void(__stdcall*)(uint32_t);
+    using FnVec2f = void(__stdcall*)(float, float);
+
+    auto glPushMatrix = reinterpret_cast<FnVoid>(mem_00925414);
+    auto glLoadIdentity = reinterpret_cast<FnVoid>(mem_009253D4);
+    auto glPushAttrib = reinterpret_cast<FnPushAttrib>(mem_0092546C);
+    auto glEnable = reinterpret_cast<FnEnableDisable>(mem_00925418);
+    auto glDisable = reinterpret_cast<FnEnableDisable>(mem_00925438);
+    auto glPolygonMode = reinterpret_cast<FnPolygonMode>(mem_0092551C);
+    auto glBindTexture = reinterpret_cast<FnBindTexture>(mem_009254F0);
+    auto glTexEnvf = reinterpret_cast<FnTexEnvf>(mem_00925500);
+    auto glBegin = reinterpret_cast<FnBegin>(mem_00925490);
+    auto glTexCoord2f = reinterpret_cast<FnVec2f>(mem_009254FC);
+    auto glVertex2f = reinterpret_cast<FnVec2f>(mem_009254F8);
+    auto glEnd = reinterpret_cast<FnVoid>(mem_00925488);
+    auto glPopAttrib = reinterpret_cast<FnVoid>(mem_0092552C);
+    auto glPopMatrix = reinterpret_cast<FnVoid>(mem_00925404);
+
+    glPushMatrix();
+    glLoadIdentity();
+    glPushAttrib(0x8);
+    glEnable(0xDE1);
+    glEnable(0xBE2);
+    glDisable(0xB71);
+    glPolygonMode(0x404, 0x1B02);
+    glBindTexture(0xDE1, mem_00AF1430);
+    glTexEnvf(0x2300, 0x2200, mem_00956050);
+
+    void* inner = *reinterpret_cast<void**>(self);
+    float x_right = static_cast<float>(*reinterpret_cast<double*>(static_cast<char*>(inner) + 0xC0));
+    float x_left = static_cast<float>(x_right - mem_00993CA0);
+
+    glBegin(0x7);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex2f(x_left, mem_0095604C);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex2f(x_right, mem_0095604C);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex2f(x_right, mem_00956048);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex2f(x_left, mem_00956048);
+    glEnd();
+
+    glDisable(0xDE1);
+    glDisable(0xBE2);
+    glPopAttrib();
+    glPopMatrix();
+}
+} // namespace lift_00540720
