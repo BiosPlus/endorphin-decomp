@@ -8466,3 +8466,75 @@ unsigned* fn_0043E760(unsigned* out, unsigned a2, char* a3, unsigned a4, unsigne
     return out;
 }
 } // namespace lift_0043E760
+
+// [0x0043DFB0] sub_0043DFB0 (210 bytes)
+namespace lift_0043DFB0 {
+// Known callee 0x004132D0: SetFlagAndRunVectorSummaries (Stores the flag byte at +0x37, walks the [+0x08, +0x0C) range in 4-byte steps with bounds asserts, then calls the two helper routines (0x00412C20, 0x00413230) on self.)
+extern void ext_004132D0(void* self, uint8_t flag);
+// Known callee 0x0043DC90: sub_0043DC90 (If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.)
+extern void ext_0043DC90(void* self, int32_t arg1);
+// MSVCR80!_invalid_parameter_noinfo import slot (bounds-assert failure path)
+extern void* mem_00925134;
+// USER32!InvalidateRect import slot
+extern void* mem_00925688;
+// USER32!UpdateWindow import slot
+extern void* mem_0092568C;
+
+using InvalidateRectFn = BOOL(__stdcall*)(HWND, const RECT*, BOOL);
+using UpdateWindowFn   = BOOL(__stdcall*)(HWND);
+
+static inline uint8_t* lift_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+static inline void invalid_parameter() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name RedrawEntryRangeAndResetFlag
+// @class Unknown
+// @summary Walks the range at this+0xB0 (row table, index base, begin, count), calls SetFlagAndRunVectorSummaries on each enabled entry, then invalidates and updates the window at this+0x20 and calls sub_0043DC90 with -1.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0xB4 uint32_t rangeRowTable
+// @field Unknown +0xB8 uint32_t rangeIndexBase
+// @field Unknown +0xBC uint32_t rangeBegin
+// @field Unknown +0xC0 uint32_t rangeCount
+void fn_0043DFB0(void* self) {
+    uint32_t cur = lift_field<uint32_t>(self, 0xBC);
+    const uint32_t end = lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0);
+    if (!(cur <= end)) {
+        invalid_parameter();
+    }
+
+    while (cur != end) {
+        uint32_t limit = lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0);
+        if (!(cur < limit)) {
+            invalid_parameter();
+        }
+
+        uint32_t idx = cur >> 2;
+        const uint32_t base = lift_field<uint32_t>(self, 0xB8);
+        if (idx >= base) {
+            idx -= base;
+        }
+
+        const auto* rows = reinterpret_cast<const uint32_t*>(lift_ptr(lift_field<uint32_t>(self, 0xB4)));
+        const uint32_t row = rows[idx];
+        const uint32_t entry = reinterpret_cast<const uint32_t*>(lift_ptr(row))[cur & 3];
+        if (entry != 0 && lift_field<uint8_t>(lift_ptr(entry), 0x36) != 0) {
+            ext_004132D0(lift_ptr(entry), 1);
+        }
+
+        limit = lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0);
+        if (!(cur < limit)) {
+            invalid_parameter();
+        }
+        ++cur;
+    }
+
+    HWND hwnd = reinterpret_cast<HWND>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x20)));
+    (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
+    (*reinterpret_cast<UpdateWindowFn*>(&mem_0092568C))(hwnd);
+    ext_0043DC90(self, -1);
+}
+} // namespace lift_0043DFB0
