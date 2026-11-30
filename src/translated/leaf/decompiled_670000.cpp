@@ -6170,3 +6170,78 @@ PairOut* fn_00670DE0(void* self, PairOut* out, uint32_t** val_ptr) {
     return out;
 }
 } // namespace lift_00670DE0
+
+// [0x00671690] sub_00671690 (217 bytes)
+namespace lift_00671690 {
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+// IAT slot for MSVCR80!_aligned_malloc
+extern void* mem_009252E4;
+
+namespace {
+
+inline uint8_t* ptr_from_u32(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t u32_from_ptr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+}  // namespace
+
+// @name Unknown::acquireBlock_00671690
+// @class Unknown
+// @summary Under a lock, lazily builds a 512-byte pool of 32 x 16-byte free-list blocks, pops the head block, optionally fills it with 4 floats (zeros when src is null), and returns it.
+// @field Unknown +0x00 uint32_t freeListHead
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x14 uint8_t lock_0x14
+void* fn_00671690(void* self, uint8_t initFlag, const float* src) {
+    uint8_t* const selfBytes = static_cast<uint8_t*>(self);
+    void* const lockPtr = selfBytes + 0x14;
+
+    ext_0065C640(lockPtr);
+
+    if (lift_field<uint32_t>(self, 0x00) == 0) {
+        using AlignedMallocFn = void* (*)(size_t size, size_t alignment);
+        void* const blk = (*reinterpret_cast<AlignedMallocFn*>(&mem_009252E4))(0x200, 0x10);
+
+        // Push the new block's address onto the container at +0x04 (passed by pointer).
+        uint32_t slot = u32_from_ptr(blk);
+        ext_0041A920(selfBytes + 0x04, u32_from_ptr(&slot));
+
+        lift_field<uint32_t>(self, 0x00) = u32_from_ptr(blk);
+
+        // Chain blocks 0..30 into a singly linked free list; the last link is null.
+        uint8_t* const base = static_cast<uint8_t*>(blk);
+        for (int i = 0; i < 31; ++i) {
+            uint8_t* const cur = base + 0x10 * i;
+            lift_field<uint32_t>(cur, 0x00) = u32_from_ptr(cur + 0x10);
+        }
+        lift_field<uint32_t>(base, 0x1F0) = 0;
+    }
+
+    // Pop the head block.
+    uint8_t* const block = ptr_from_u32(lift_field<uint32_t>(self, 0x00));
+    lift_field<uint32_t>(self, 0x00) = lift_field<uint32_t>(block, 0x00);
+
+    if (initFlag != 0) {
+        if (src != nullptr) {
+            for (int i = 0; i < 4; ++i) {
+                lift_field<float>(block, 4 * i) = src[i];
+            }
+        } else {
+            for (int i = 0; i < 4; ++i) {
+                lift_field<float>(block, 4 * i) = 0.0f;
+            }
+        }
+    }
+
+    ext_0065C650(lockPtr);
+    return block;
+}
+} // namespace lift_00671690
