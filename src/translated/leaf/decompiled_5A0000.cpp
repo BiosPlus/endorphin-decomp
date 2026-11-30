@@ -5249,3 +5249,70 @@ void __thiscall fn_005A3580(void* self, void* obj)
     ext_00587920(reinterpret_cast<uint8_t*>(self) + 0x4, obj, 0);
 }
 } // namespace lift_005A3580
+
+// [0x005A1070]
+namespace lift_005A1070 {
+void __thiscall ext_00586300(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+void __fastcall ext_00673C20(void* iter);
+
+extern uint32_t mem_00B40640;
+extern void(__cdecl* mem_00925134)();
+
+struct TreeIterator {
+    void* container;
+    uint8_t* node;
+};
+
+// @name sub_005A1070
+// @summary Initializes subobject +0x08, processes node +0x160 and all nodes in tree +0x58C via ext_00586300.
+// @field Self +0x08 void* field_0x08
+// @field Self +0x160 uint8_t field_0x160
+// @field Self +0x58C void* tree_container
+// @field Self +0x590 void* tree_head
+void __thiscall sub_005A1070(uint8_t* self, uint32_t arg0) {
+    uint8_t* sub08 = self + 0x08;
+    void** vtable = *reinterpret_cast<void***>(sub08);
+
+    using FnVtable1 = void(__thiscall*)(void*, uint32_t);
+    using FnVtable3 = uint32_t(__thiscall*)(void*, uint32_t);
+
+    reinterpret_cast<FnVtable1>(vtable[1])(sub08, 2);
+
+    FnVtable3 fn3 = reinterpret_cast<FnVtable3>(vtable[3]);
+    uint32_t res1 = fn3(sub08, mem_00B40640);
+    uint32_t res2 = fn3(sub08, mem_00B40640);
+    ext_00586300(self + 0x160, arg0, res2, res1);
+
+    uint8_t* tree = self + 0x58C;
+    uint8_t* head = *reinterpret_cast<uint8_t**>(tree + 0x04);
+    uint8_t* node = *reinterpret_cast<uint8_t**>(head);
+
+    TreeIterator it{tree, node};
+
+    for (;;) {
+        uint8_t* end_node = *reinterpret_cast<uint8_t**>(tree + 0x04);
+        if (it.container == nullptr || it.container != tree) {
+            mem_00925134();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(it.container) + 0x04)) {
+            mem_00925134();
+        }
+
+        void** loop_vtable = *reinterpret_cast<void***>(sub08);
+        FnVtable3 loop_fn3 = reinterpret_cast<FnVtable3>(loop_vtable[3]);
+        uint32_t loop_res1 = loop_fn3(sub08, mem_00B40640);
+        uint32_t loop_res2 = loop_fn3(sub08, mem_00B40640);
+
+        uint8_t* obj = *reinterpret_cast<uint8_t**>(it.node + 0x28);
+        ext_00586300(obj, arg0, loop_res2, loop_res1);
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A1070
