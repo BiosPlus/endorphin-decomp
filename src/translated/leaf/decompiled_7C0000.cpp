@@ -3493,3 +3493,19 @@ void __cdecl sub_007C4750(void* s, void* tree, int32_t max_code) {
     } while (remaining != 0);
 }
 } // namespace lift_007C4750
+
+// [0x007CC3D0]
+namespace lift_007CC3D0 {
+extern uint32_t mem_0099D148;
+
+// @name sub_007CC3D0
+// @summary Zeroes a 3-float vector, sets a float output to FLT_MAX (mem_0099D148), and returns 1
+int32_t sub_007CC3D0(void* arg0, float* outVec, float* outMax) {
+    (void)arg0;
+    outVec[2] = 0.0f;
+    outVec[1] = 0.0f;
+    outVec[0] = 0.0f;
+    *outMax = *reinterpret_cast<const float*>(&mem_0099D148);
+    return 1;
+}
+} // namespace lift_007CC3D0
