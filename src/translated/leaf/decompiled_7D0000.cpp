@@ -4862,3 +4862,50 @@ uint32_t fn_007DF3A0(void* self_ptr, int32_t edi_arg, int32_t ebp_arg) {
     return 1;
 }
 } // namespace lift_007DF3A0
+
+// [0x007DF610]
+namespace lift_007DF610 {
+// @name ProcessAllCollisionCells
+// @class CollisionGrid
+// @summary Iterates over all cells in the collision grid and processes non-empty cells via ProcessCollisionPairs.
+// @field CollisionGrid +0x04 uint32_t* cells
+// @field CollisionGrid +0x0C uint32_t grid_size
+// @field CollisionGrid +0x38 void* result_state
+
+
+extern uint32_t ext_007DF3A0(uint32_t eax_arg, int32_t stack_arg, void* ebx_arg);
+
+uint32_t fn_007DF610(void* self_ptr) {
+    uint8_t* self = static_cast<uint8_t*>(self_ptr);
+    uint8_t* result_state = lift_field<uint8_t*>(self, 0x38);
+    lift_field<uint32_t>(result_state, 0x04) = 0;
+
+    uint32_t count = lift_field<uint32_t>(self, 0x0C);
+    uint32_t edi = 0;
+    if (count == 0) {
+        return 1;
+    }
+
+    do {
+        uint32_t esi = 0;
+        if (count != 0) {
+            do {
+                uint32_t* cells = lift_field<uint32_t*>(self, 0x04);
+                uint32_t idx = count * edi + esi;
+                if (cells[idx] != 0) {
+                    uint32_t res = ext_007DF3A0(esi, static_cast<int32_t>(edi), self);
+                    if (res == 0) {
+                        return 0;
+                    }
+                }
+                count = lift_field<uint32_t>(self, 0x0C);
+                esi += 1;
+            } while (esi < count);
+        }
+        count = lift_field<uint32_t>(self, 0x0C);
+        edi += 1;
+    } while (edi < count);
+
+    return 1;
+}
+} // namespace lift_007DF610
