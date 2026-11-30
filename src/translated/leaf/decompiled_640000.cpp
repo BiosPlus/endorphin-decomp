@@ -6861,3 +6861,26 @@ void* __thiscall fn_00640110(void* self, const char* name) {
     return result;
 }
 } // namespace lift_00640110
+
+// [0x00640040] sub_00640040 (88 bytes)
+namespace lift_00640040 {
+// Known callee 0x0063E240: sub_0063E240 (Auto-lifted identical-shape clone of 0x004F27E0 (descriptiveName_004F27E0).)
+extern void* __thiscall ext_0063E240(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x0063FEE0: Unknown::lookupEntityFlag (Look up the key at this+4 in the lazily-initialized static entity map at 0x00B53A28; on hit, copy the byte at the node's +0x28 into this+0x24 and return true, else return false.)
+extern void __thiscall ext_0063FEE0(void* self);
+extern int mem_0097CCE8;
+
+// @name descriptiveName_00640040
+// @summary Two-argument thiscall initializer: runs ext_0063E240(this, arg1, arg2), sets the vtable to mem_0097CCE8 and clears the byte at +0x24, calls ext_0063FEE0 on this, and returns this.
+// @field  +0x00 uint32_t __vftable
+// @field  +0x24 uint8_t field_0x24
+void* __thiscall fn_00640040(void* self, uint32_t arg1, uint32_t arg2) {
+    ext_0063E240(self, arg1, arg2);
+
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0097CCE8));
+    lift_field<uint8_t>(self, 0x24) = 0;
+
+    ext_0063FEE0(self);
+    return self;
+}
+} // namespace lift_00640040
