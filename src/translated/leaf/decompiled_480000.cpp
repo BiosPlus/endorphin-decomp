@@ -5494,3 +5494,55 @@ void* __thiscall fn_0048F870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, 
     return self;
 }
 } // namespace lift_0048F870
+
+// [0x00483750] sub_00483750 (171 bytes)
+namespace lift_00483750 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x0050ED40: Unknown::reserveDwordVector_0050ED40 (Grows a 4-byte-element vector (begin/end/capacity-end) to hold count elements, reallocating and copying the existing contents; throws when count exceeds 0x3FFFFFFF.)
+extern void ext_0050ED40(void* self, uint32_t count);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern int mem_00925134;
+
+// @name Unknown::assignDwordVectorFromSource_00483750
+// @class Unknown
+// @summary Clears self's dword vector (erase [begin,end)), reserves room for the source vector's element count, then push_backs every nonzero dword from the source range into self.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_00483750(void* srcVec, void* self) {
+    // Original sanity checks call through the CRT _invalid_parameter pointer (mem_00925134); omitted, only referenced for the data-ref check.
+    (void)&mem_00925134;
+
+    // Erase the whole current contents of self: [self.begin, self.end).
+    uint32_t selfBegin = lift_field<uint32_t>(self, 0x04);
+    uint32_t selfEnd = lift_field<uint32_t>(self, 0x08);
+    void* eraseOut[2] = {nullptr, nullptr};
+    ext_00596660(self, eraseOut, self,
+                reinterpret_cast<int32_t*>(static_cast<uintptr_t>(selfBegin)), self,
+                reinterpret_cast<int32_t*>(static_cast<uintptr_t>(selfEnd)));
+
+    // Reserve for the source element count: (src.end - src.begin) / 4, or 0 when src.begin is null.
+    // srcVec shares the vector layout (+0x04 begin, +0x08 end).
+    uint32_t srcBegin = lift_field<uint32_t>(srcVec, 0x04);
+    uint32_t count = 0;
+    if (srcBegin != 0) {
+        int32_t bytes = static_cast<int32_t>(lift_field<uint32_t>(srcVec, 0x08) - srcBegin);
+        count = static_cast<uint32_t>(bytes >> 2);
+    }
+    ext_0050ED40(self, count);
+
+    // Walk the source range; push_back every nonzero dword.
+    for (uint32_t p = lift_field<uint32_t>(srcVec, 0x04);; p += 4) {
+        uint32_t srcEnd = lift_field<uint32_t>(srcVec, 0x08);
+        if (p == srcEnd) {
+            break;
+        }
+        uint32_t value = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(p));
+        if (value != 0) {
+            uint32_t tmp = value;
+            ext_0041A920(self,static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
+        }
+    }
+}
+} // namespace lift_00483750
