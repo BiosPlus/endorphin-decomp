@@ -48,3 +48,20 @@ extern "C" void* __fastcall fn_0074F8F0(void* self, int edx_unused, unsigned int
     }
     return self;
 }
+
+// [0x0074AE20]
+namespace lift_0074AE20 {
+// @name copy16
+// @summary Copies 16 bytes (four 32-bit words) from src to this and returns this.
+
+
+void* __thiscall fn_0074AE20(void* self, const void* src) {
+    auto* dst_words = static_cast<uint32_t*>(self);
+    const auto* src_words = static_cast<const uint32_t*>(src);
+    dst_words[0] = src_words[0];
+    dst_words[1] = src_words[1];
+    dst_words[2] = src_words[2];
+    dst_words[3] = src_words[3];
+    return self;
+}
+} // namespace lift_0074AE20
