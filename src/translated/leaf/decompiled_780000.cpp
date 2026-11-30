@@ -4658,3 +4658,58 @@ extern uint8_t __thiscall fn_007893E0(void* ecx, void* arg0, const char* arg1) {
     return 0;
 }
 } // namespace lift_007893E0
+
+// [0x0078D850]
+namespace lift_0078D850 {
+// @name UnknownClass::resetPointers
+// @class UnknownClass
+// @summary Sets vtable to mem_0099708C, frees non-null pointer fields via ext_006A5C5C, and zeroes fields.
+// @field UnknownClass +0x00 uint32_t vftable
+// @field UnknownClass +0x30 uint32_t field_0x30
+// @field UnknownClass +0x34 uint32_t field_0x34
+// @field UnknownClass +0x50 uint32_t field_0x50
+// @field UnknownClass +0x54 uint32_t field_0x54
+// @field UnknownClass +0x58 uint32_t field_0x58
+// @field UnknownClass +0x234 uint32_t field_0x234
+// @field UnknownClass +0x238 uint32_t field_0x238
+// @field UnknownClass +0x23C uint32_t field_0x23c
+// @field UnknownClass +0x240 uint32_t field_0x240
+// @field UnknownClass +0x244 uint32_t field_0x244
+// @field UnknownClass +0x248 uint32_t field_0x248
+// @field UnknownClass +0x24C uint32_t field_0x24c
+
+
+extern void ext_006A5C5C(uint32_t ptr);
+extern uint32_t mem_0099708C;
+
+void __thiscall fn_0078D850(void* this_ptr) {
+    lift_field<uint32_t>(this_ptr, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0099708C));
+    lift_field<uint32_t>(this_ptr, 0x30) = 0;
+    lift_field<uint32_t>(this_ptr, 0x34) = 0;
+    lift_field<uint32_t>(this_ptr, 0x50) = 0;
+
+    uint32_t p54 = lift_field<uint32_t>(this_ptr, 0x54);
+    if (p54 != 0) {
+        ext_006A5C5C(p54);
+    }
+    uint32_t p58 = lift_field<uint32_t>(this_ptr, 0x58);
+    if (p58 != 0) {
+        ext_006A5C5C(p58);
+    }
+    lift_field<uint32_t>(this_ptr, 0x54) = 0;
+    lift_field<uint32_t>(this_ptr, 0x58) = 0;
+
+    static constexpr uint32_t kOffsets[] = {
+        0x234, 0x238, 0x244, 0x23C, 0x240, 0x248, 0x24C
+    };
+    for (uint32_t off : kOffsets) {
+        uint32_t val = lift_field<uint32_t>(this_ptr, off);
+        if (val != 0) {
+            ext_006A5C5C(val);
+        }
+    }
+    for (uint32_t off : kOffsets) {
+        lift_field<uint32_t>(this_ptr, off) = 0;
+    }
+}
+} // namespace lift_0078D850
