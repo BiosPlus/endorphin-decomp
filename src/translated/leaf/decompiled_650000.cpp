@@ -6938,3 +6938,37 @@ void sub_00659EC0(void* self_) {
     ext_007C9490(h, 1, z2[0], z2[1], z2[2]);
 }
 } // namespace lift_00659EC0
+
+// [0x0065B360]
+namespace lift_0065B360 {
+// @name lookupOrLogError
+// @summary Looks up an entry by key in a map at +0x8, returning its value or logging an error to std::cout and returning 0.
+// @field Self +0x8 uint8_t[1] field_0x08
+
+
+void* __thiscall ext_00505D50(void* self, void* key);
+void* __cdecl ext_00435D00(void* os, const void* str);
+
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern const char mem_00937F24[];
+extern const char mem_00984898[];
+
+uint32_t __thiscall sub_0065B360(void* self, void* key) {
+    void* found = ext_00505D50(static_cast<uint8_t*>(self) + 0x8, key);
+    if (found != nullptr) {
+        return *static_cast<uint32_t*>(found);
+    }
+
+    using OstreamInsertStringFn = void*(__cdecl*)(void*, void*);
+    using OstreamInsertManipFn = void*(__thiscall*)(void*, uint32_t);
+
+    void* os = ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)), mem_00984898);
+    os = reinterpret_cast<OstreamInsertStringFn>(static_cast<uintptr_t>(mem_00924E94))(os, key);
+    os = ext_00435D00(os, mem_00937F24);
+    reinterpret_cast<OstreamInsertManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, mem_00924E90);
+    return 0;
+}
+} // namespace lift_0065B360
