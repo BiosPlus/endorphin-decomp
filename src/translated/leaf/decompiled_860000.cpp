@@ -1782,3 +1782,106 @@ void fn_00868510() {
     (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(block);
 }
 } // namespace lift_00868510
+
+// [0x0086D160]
+namespace lift_0086D160 {
+// @name allshr64
+// @summary 64-bit arithmetic shift right (CRT __allshr style) of a lo/hi pair by a count.
+uint64_t sub_0086D160(uint32_t lo, uint32_t hi, uint32_t count)
+{
+    if (count == 0)
+        return ((uint64_t)hi << 32) | lo;
+
+    if (hi & 0x80000000u) {
+        if (count >= 64)
+            return 0xFFFFFFFFFFFFFFFFull;
+        if (count > 31) {
+            uint32_t rlo = hi >> (count - 32);
+            if (count == 32)
+                return 0xFFFFFFFF00000000ull | rlo;
+            rlo |= 0xFFFFFFFFu << (64 - count);
+            return 0xFFFFFFFF00000000ull | rlo;
+        }
+        uint32_t rhi = (uint32_t)((int32_t)hi >> count);
+        uint32_t rlo = (hi << (32 - count)) | (lo >> count);
+        return ((uint64_t)rhi << 32) | rlo;
+    }
+
+    if (count >= 64)
+        return 0;
+    if (count > 31)
+        return hi >> (count - 32);
+    uint32_t rhi = (uint32_t)((int32_t)hi >> count);
+    uint32_t rlo = (lo >> count) | (hi << (32 - count));
+    return ((uint64_t)rhi << 32) | rlo;
+}
+} // namespace lift_0086D160
+
+// [0x0086CFF0]
+namespace lift_0086CFF0 {
+extern void* __cdecl ext_0086CCC0(void* self);
+extern uint32_t ext_008599F0(const void* s);
+
+// @name compareStringsN
+// @summary Bounded strcmp-like comparison of two string objects; returns <0, 0, >0.
+int __cdecl sub_0086CFF0(void* a, void* b, uint32_t n)
+{
+    if (a == b) return 0;
+    const signed char* p1 = (const signed char*)ext_0086CCC0(a);
+    const signed char* p2 = (const signed char*)ext_0086CCC0(b);
+    uint32_t la = ext_008599F0(a);
+    uint32_t lb = ext_008599F0(b);
+    uint32_t m = n;
+    if (m > la) m = la;
+    if (m > lb) m = lb;
+    int diff = 0;
+    uint32_t i = 0;
+    while (i < m) {
+        diff = (int)p1[i] - (int)p2[i];
+        if (diff != 0) return diff;
+        i++;
+    }
+    if (i < n) {
+        if (la < lb) return -1;
+        if (la > lb) return 1;
+    }
+    return diff;
+}
+} // namespace lift_0086CFF0
+
+// [0x00867640]
+namespace lift_00867640 {
+extern void* __cdecl ext_0085D560(uint32_t size);
+extern void (__stdcall *mem_00924248)(uint32_t ms);
+extern void (__stdcall *mem_00924210)(void* h);
+extern uint32_t mem_00BC63C8;
+extern uint32_t (__stdcall *mem_00BC70BC)(uint32_t a, void* b, uint32_t c, uint32_t d, void* e);
+extern void (__stdcall *mem_00BC70F4)(uint32_t a, void* b, uint32_t c, uint32_t d, void* e, void* f);
+extern uint8_t mem_00BC64E0[];
+extern uint8_t mem_00BC6568[];
+
+// @name PumpRequestWithScratchBuffer
+// @summary Allocates a 0x7D0-byte scratch buffer (retrying once after Sleep(5)), then up to 99 times issues the mem_00BC70BC request and, on success, the mem_00BC70F4 call; frees the buffer.
+extern void __cdecl fn_00867640() {
+    void* buf = ext_0085D560(0x7D0);
+    if (!buf) {
+        mem_00924248(5);
+        buf = ext_0085D560(0x7D0);
+        if (!buf) return;
+    }
+    uint32_t edi = 0x64;
+    do {
+        --edi;
+        uint32_t a[2];
+        uint32_t b[2];
+        a[0] = 0;
+        a[1] = mem_00BC63C8;
+        b[0] = 0;
+        a[0]++;
+        b[1] = 1;
+        if (!mem_00BC70BC(mem_00BC63C8 + 1, a, 0, 0, b)) break;
+        mem_00BC70F4(mem_00BC63C8, buf, 0x5FA, 0, mem_00BC6568, mem_00BC64E0);
+    } while (edi != 0);
+    mem_00924210(buf);
+}
+} // namespace lift_00867640
