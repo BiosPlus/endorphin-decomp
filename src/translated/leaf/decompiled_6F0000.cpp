@@ -4880,3 +4880,61 @@ extern const char* __fastcall fn_006F53D0(void* /*self*/, void* /*edx*/, uint32_
     return ext_00782B10(selector);
 }
 } // namespace lift_006F52F0
+
+// [0x006FE0D0] sub_006FE0D0 (240 bytes)
+namespace lift_006FE0D0 {
+extern void ext_006FE1C0(void* self);
+extern int32_t ext_006D91C0();
+extern void* ext_006FDF70(void* self, int32_t index);
+extern void* ext_006BC380(void* self);
+extern void* ext_00715550(void* self);
+extern uint8_t ext_006E8EF0(void* self, uint32_t key);
+extern uint8_t ext_006E90D0(void* self, uint32_t key);
+
+// @name Unknown::setContainerAndAcquireNestedByKeys_006FE0D0
+// @class Unknown
+// @summary Releases any existing container at self+0x0C, sets self+0x0C to container, and acquires every key from the nested DynArrays of ext_006FDF70 entries.
+// @field Unknown +0x0C void* container
+void fn_006FE0D0(void* self, void* container) {
+    if (container == lift_field<void*>(self, 0x0C)) {
+        return;
+    }
+
+    ext_006FE1C0(self);
+    if (container == nullptr) {
+        return;
+    }
+
+    lift_field<void*>(self, 0x0C) = container;
+
+    auto countOf = [](void* obj) -> int32_t {
+        const int32_t kind = lift_field<int32_t>(obj, 0x04);
+        if (kind == 0 || kind == 2) {
+            return lift_field<int32_t>(obj, 0x08);
+        }
+        return 0;
+    };
+
+    const int32_t count = ext_006D91C0();
+    for (int32_t i = 0; i < count; ++i) {
+        void* entryA = ext_006BC380(ext_006FDF70(self, i));
+        void* entryB = ext_00715550(ext_006FDF70(self, i));
+
+        if (entryA != nullptr) {
+            const int32_t n = countOf(entryA);
+            for (int32_t j = 0; j < n; ++j) {
+                const uint32_t key = lift_field<uint32_t*>(entryA, 0x18)[j];
+                ext_006E8EF0(lift_field<void*>(self, 0x0C), key);
+            }
+        }
+
+        if (entryB != nullptr) {
+            const int32_t n = countOf(entryB);
+            for (int32_t j = 0; j < n; ++j) {
+                const uint32_t key = lift_field<uint32_t*>(entryB, 0x18)[j];
+                ext_006E90D0(lift_field<void*>(self, 0x0C), key);
+            }
+        }
+    }
+}
+} // namespace lift_006FE0D0

@@ -708,7 +708,7 @@ struct Unknown_Fields {
     // +0xC   void*                    child  (evidence: 0x0071B0D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    childListB  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 container  (evidence: 0x0071CA70) // CONFLICT: multiple definitions at +0xC
-    // +0xC   void*                    container  (evidence: 0x006FE1C0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    container  (evidence: 0x006FE0D0, 0x006FE1C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  count  (evidence: 0x006408F0, 0x00648A20) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 count  (evidence: 0x006E9A40) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD field_0x0C (entry  count)  (evidence: 0x0085A270) // CONFLICT: multiple definitions at +0xC
