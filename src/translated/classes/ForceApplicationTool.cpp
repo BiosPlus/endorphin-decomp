@@ -143,3 +143,83 @@ void fn_00544490(void* self, uint32_t arg1, uint32_t arg2) {
     fnA8(a8, arg1, arg2);
 }
 } // namespace lift_00544490
+
+// [0x005443A0]
+namespace lift_005443A0 {
+// @name ForceApplicationTool::vfunc_6_off_98
+// @class ForceApplicationTool
+// @summary Returns active transform matrix pointer from sub-object, client, or static identity matrix with tool position
+// @field ForceApplicationTool +0x04 uint8_t field_0x04[0]
+// @field ForceApplicationTool +0x34 float field_0x34
+// @field ForceApplicationTool +0x38 float field_0x38
+// @field ForceApplicationTool +0x3C float field_0x3C
+// @field ForceApplicationTool +0x88 void* field_0x88
+// @field ForceApplicationTool +0xA8 void* field_0xA8
+
+
+extern void __cdecl ext_006A6C87(void* fn);
+
+    extern uint32_t mem_00AF2940;
+    extern float mem_00AF2900;
+    extern float mem_00AF2904;
+    extern float mem_00AF2908;
+    extern float mem_00AF290C;
+    extern float mem_00AF2910;
+    extern float mem_00AF2914;
+    extern float mem_00AF2918;
+    extern float mem_00AF291C;
+    extern float mem_00AF2920;
+    extern float mem_00AF2924;
+    extern float mem_00AF2928;
+    extern float mem_00AF292C;
+    extern float mem_00AF2930;
+    extern float mem_00AF2934;
+    extern float mem_00AF2938;
+    extern float mem_00AF293C;
+
+void* __thiscall fn_005443A0(void* self, void* /*arg0*/) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* obj88 = *reinterpret_cast<void**>(base - 0x10);
+    if (obj88 != nullptr) {
+        using Fn2C = uint8_t (__thiscall*)(void*);
+        void** vtbl = *reinterpret_cast<void***>(obj88);
+        if (reinterpret_cast<Fn2C>(vtbl[0x2C / 4])(obj88) != 0) {
+            return base - 0x94;
+        }
+    }
+
+    void* objA8 = *reinterpret_cast<void**>(base + 0x10);
+    using Fn38 = uint8_t (__thiscall*)(void*);
+    void** vtblA8 = *reinterpret_cast<void***>(objA8);
+    if (reinterpret_cast<Fn38>(vtblA8[0x38 / 4])(objA8) != 0) {
+        return static_cast<uint8_t*>(objA8) + 4;
+    }
+
+    if ((mem_00AF2940 & 1u) == 0u) {
+        mem_00AF2940 |= 1u;
+        mem_00AF2900 = 1.0f;
+        mem_00AF2904 = 0.0f;
+        mem_00AF2908 = 0.0f;
+        mem_00AF290C = 0.0f;
+        mem_00AF2910 = 0.0f;
+        mem_00AF2918 = 0.0f;
+        mem_00AF291C = 0.0f;
+        mem_00AF2920 = 0.0f;
+        mem_00AF2924 = 0.0f;
+        mem_00AF292C = 0.0f;
+        mem_00AF2930 = 0.0f;
+        mem_00AF2934 = 0.0f;
+        mem_00AF2938 = 0.0f;
+        mem_00AF2914 = 1.0f;
+        mem_00AF2928 = 1.0f;
+        mem_00AF293C = 1.0f;
+        ext_006A6C87(reinterpret_cast<void*>(0x0091B000));
+    }
+
+    mem_00AF2930 = *reinterpret_cast<float*>(base - 0x64);
+    mem_00AF2934 = *reinterpret_cast<float*>(base - 0x60);
+    mem_00AF2938 = *reinterpret_cast<float*>(base - 0x5C);
+    return &mem_00AF2900;
+}
+} // namespace lift_005443A0
