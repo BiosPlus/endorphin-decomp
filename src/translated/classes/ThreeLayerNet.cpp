@@ -96,3 +96,32 @@ void fn_00523580(void* self, void* obj) {
     reinterpret_cast<void(__thiscall*)(void*, int)>(vt[0x5C / 4])(self, 0);
 }
 } // namespace lift_00523580
+
+// [0x005221D0] ThreeLayerNet::vfunc_22 (66 bytes)
+namespace lift_005221D0 {
+// Callee 0x00640390 (thiscall: receiver = arg, two stack args, callee-cleans): Unknown::lookupOrCreateNamedEntry_00640390.
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flags);
+// Callee 0x00640110 (thiscall: receiver = previous result, one stack arg, callee-cleans): Unknown::findOrCreateChild_00640110.
+extern void* __thiscall ext_00640110(void* self, uint32_t name);
+// Callee 0x00640A50 (cdecl, two stack args, caller-cleans): FormatAndAssignChildName.
+extern void __cdecl ext_00640A50(void* obj, int32_t value);
+// Callee 0x005246E0 (thiscall: receiver = this, one stack arg, callee-cleans): NMData::NetworkConnectorData::vfunc_22.
+extern int32_t __thiscall ext_005246E0(void* self, void* arg);
+extern uint32_t mem_00A9F32C;
+extern uint32_t mem_00A9F844;
+
+// @name ThreeLayerNet::vfunc_22
+// @class ThreeLayerNet
+// @summary Looks up a named entry on arg using the global mem_00A9F32C, finds or creates a child named by mem_00A9F844, formats this+0xC4 into that child's name, then forwards arg to NMData::NetworkConnectorData::vfunc_22 and returns its result.
+// @field ThreeLayerNet +0xC4 uint32_t field_0xC4
+int32_t __thiscall fn_005221D0(void* self, void* arg) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* entry = ext_00640390(arg, mem_00A9F32C, 0);
+    void* child = ext_00640110(entry, mem_00A9F844);
+    int32_t value = static_cast<int32_t>(*reinterpret_cast<uint32_t*>(base + 0xC4));
+    ext_00640A50(child, value);
+
+    return ext_005246E0(self, arg);
+}
+} // namespace lift_005221D0

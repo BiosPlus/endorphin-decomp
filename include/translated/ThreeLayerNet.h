@@ -10,7 +10,7 @@
 // Recovered field layout for ThreeLayerNet:
 namespace lifted_layout {
 struct ThreeLayerNet_Fields {
-    // +0xC4  uint32_t                 field_0xC4  (evidence: 0x00523580)
+    // +0xC4  uint32_t                 field_0xC4  (evidence: 0x005221D0, 0x00523580)
     // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00523580)
 };
 } // namespace lifted_layout
