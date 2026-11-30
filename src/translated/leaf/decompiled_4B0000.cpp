@@ -6723,3 +6723,38 @@ void fn_004B69A0(void* self, uint32_t n, uint32_t value) {
                  reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end)));
 }
 } // namespace lift_004B69A0
+
+// [0x004BA5A0] sub_004BA5A0 (193 bytes)
+namespace lift_004BA5A0 {
+extern void* ext_004B74E0();
+extern uint8_t* ext_00435D00(void* os);
+
+extern int mem_00924E4C; // basic_ostringstream<char>::basic_ostringstream(openmode) (thiscall)
+extern int mem_00924E94; // std::operator<<(basic_ostream&, const basic_string&) (cdecl)
+extern int mem_00924E54; // basic_ostringstream<char>::str() const (thiscall, hidden sret)
+extern int mem_00924E58; // basic_ostringstream<char>::~basic_ostringstream() (thiscall)
+
+// @name FormatStreamedString_004BA5A0
+// @summary Streams the global prefix string, a separator, the input std::string, and a trailing marker into a temporary ostringstream and writes the resulting std::string into dst.
+void* fn_004BA5A0(void* dst, const void* str) {
+    using OstreamCtor = void(__thiscall*)(void* stream, int mode);
+    using ShiftFn     = void*(__cdecl*)(void* os, const void* value);
+    using StrFn       = void(__thiscall*)(void* stream, void* sret);
+    using DtorFn      = void(__thiscall*)(void* stream);
+
+    alignas(8) unsigned char oss[0x88];
+
+    reinterpret_cast<OstreamCtor>(static_cast<uintptr_t>(mem_00924E4C))(oss, 2 /* ios::out */);
+
+    void* prefix = ext_004B74E0();
+    void* os = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(oss, prefix);
+
+    void* r = ext_00435D00(os);
+    r = reinterpret_cast<ShiftFn>(static_cast<uintptr_t>(mem_00924E94))(r, str);
+    ext_00435D00(r);
+
+    reinterpret_cast<StrFn>(static_cast<uintptr_t>(mem_00924E54))(oss, dst);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(oss);
+    return dst;
+}
+} // namespace lift_004BA5A0
