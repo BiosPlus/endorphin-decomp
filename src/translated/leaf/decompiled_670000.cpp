@@ -7765,3 +7765,34 @@ void fn_006754B0(void* self, void* a2, const char* key, uint8_t flag) {
     }
 }
 } // namespace lift_006754B0
+
+// [0x006755F0] sub_006755F0 (85 bytes)
+namespace lift_006755F0 {
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.)
+// Asm args: ecx = first arg (register), stack = [mem_00A9EEC0, 0, 1] (top first).
+extern uint32_t ext_0063F530(uint32_t ecx_arg, uint32_t stack0, uint32_t stack1, uint32_t stack2);
+// Known callee 0x006754B0: processMatchingEntries_006754B0 (For each element in the vector at self+0x24 whose std::string (at element+4) equals key, allocates a 0xA8-byte object, constructs it via ext_006751B0, loads its handles from the element via ext_006744B0, then calls ext_006752D0(self, obj, 0).)
+// Asm args (cdecl, 4 stack args): (result, self, mem_00A9EEC4, 1).
+extern void ext_006754B0(uint32_t result, void* self, uint32_t cfg, uint32_t flag);
+extern int mem_00A9EEC0;
+extern int mem_00A9EEC4;
+
+// @name Unknown::resolveAndProcess_006755F0
+// @class (none)
+// @summary Resolves a named entry, canonicalizes five known sentinel IDs to 0xB53B30, then runs processMatchingEntries on self.
+void fn_006755F0(void* self, uint32_t arg) {
+    uint32_t r = ext_0063F530(arg, static_cast<uint32_t>(mem_00A9EEC0), 0u, 1u);
+    switch (r) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            r = 0x00B53B30u;
+            break;
+        default:
+            break;
+    }
+    ext_006754B0(r, self, static_cast<uint32_t>(mem_00A9EEC4), 1u);
+}
+} // namespace lift_006755F0
