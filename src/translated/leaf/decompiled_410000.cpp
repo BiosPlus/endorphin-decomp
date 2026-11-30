@@ -6776,3 +6776,41 @@ void fn_00413480(void* self) {
     lift_field<void*>(self, 0x10) = nullptr;
 }
 } // namespace lift_00413480
+
+// [0x0041D890]
+namespace lift_0041D890 {
+// Known callee 0x004545D0: Unknown::initFontsAndDc_004545D0 (thiscall, no args)
+extern void ext_004545D0(void* self);
+// Known callee 0x00455F10: Unknown::setBackgroundColor (thiscall, COLORREF arg)
+extern void ext_00455F10(void* self, uint32_t color);
+// Known callee 0x00454BE0: SetValueAndForward (fastcall, one int arg)
+extern void ext_00454BE0(void* self, void* edx, uint32_t arg);
+// Known callee 0x00454560: sub_00454560 (thiscall, five args)
+extern void ext_00454560(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x006A63B2: thunk_MFC80_ord_5733 (thiscall, four stack args)
+extern void ext_006A63B2(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// Rdata/global constants read by this function
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0CC;
+extern uint32_t mem_0093A0D8;
+extern uint32_t mem_0093A0D4;
+extern uint32_t mem_0093A0E0;
+extern uint32_t mem_0093A0DC;
+
+// @name Unknown::initFontsAndSetFields_0041D890
+// @class Unknown
+// @summary Runs base init, sets vptr, stores the arg at +0x144, applies color/value setup and font/DC init, then returns self.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x144 uint32_t field_0x144
+void* fn_0041D890(void* self, uint32_t a1) {
+    ext_004545D0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0092DD84u;
+    lift_field<uint32_t>(self, 0x144) = a1;
+    ext_00455F10(self, mem_0093A0C4);
+    ext_00454BE0(self, nullptr, mem_0093A0CC);
+    ext_00454560(self, mem_0093A0DC, mem_0093A0E0, mem_0093A0D4, mem_0093A0D8, mem_0093A0C4);
+    ext_006A63B2(self, 0x0Fu, 0x0Fu, 0x0Fu, 0x0Fu);
+    return self;
+}
+} // namespace lift_0041D890
