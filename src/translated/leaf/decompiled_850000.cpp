@@ -2935,3 +2935,40 @@ extern unsigned sub_0085B9D0(unsigned char* stream, int value) {
     return ext_0085B330(buf, n, 1, stream);
 }
 } // namespace lift_0085B9D0
+
+// [0x00859D40]
+namespace lift_00859D40 {
+// @name serializeRecordEntry
+// @summary Writes a record: varuint of the header dword at +0x00, compact uint of +0x0C, then (unless header bit 0x20000000 is set) a payload of +0x0C bytes read from the resolved pointer (ResolveDwordThroughFlaggedIndirection(+0x04) + +0x08) to the stream; returns total items written.
+// @field serializeRecordEntry +0x00 uint32_t header
+// @field serializeRecordEntry +0x04 uint32_t indirectSource
+// @field serializeRecordEntry +0x08 uint32_t payloadOffset
+// @field serializeRecordEntry +0x0C uint32_t payloadCount
+
+// Known callee 0x00859E50: ResolveDwordThroughFlaggedIndirection (Returns the dword at p+0x00; if bit 0x04 of the byte at p+0x14 is set, returns the dword that value points to instead.)
+extern uint32_t ext_00859E50(void* self);
+// Known callee 0x0085B330: MemStream::write (fwrite-style write of count items into a growable/fixed memory stream; returns items written.)
+extern uint32_t ext_0085B330(const void* src, uint32_t size, uint32_t count, unsigned char* stream);
+// Known callee 0x0086CE10: writeCompactUInt32 (Encodes an unsigned value as a 1-5 byte tagged integer and writes it to the stream; returns the stream write result.)
+extern uint32_t ext_0086CE10(unsigned char* stream, uint32_t value);
+// Known callee 0x0086CEE0: MemStream::writeVarUInt (Encodes a 32-bit value as a header byte plus 7-bit continuation groups and writes it to a memory stream.)
+extern uint32_t ext_0086CEE0(unsigned char* stream, uint32_t value);
+
+uint32_t fn_00859D40(unsigned char* stream, void* self) {
+    const uint32_t header = lift_field<uint32_t>(self, 0x00);
+    uint32_t total = ext_0086CEE0(stream, header);
+    total += ext_0086CE10(stream, lift_field<uint32_t>(self, 0x0C));
+
+    // Header bit 0x20000000 (top-byte bit 0x20) suppresses the payload.
+    if ((header & 0x20000000u) == 0) {
+        const uint32_t resolved = ext_00859E50(reinterpret_cast<void*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x04))));
+        const uint32_t src = resolved + lift_field<uint32_t>(self, 0x08);
+        total += ext_0085B330(reinterpret_cast<const void*>(static_cast<uintptr_t>(src)),
+                              1,
+                              lift_field<uint32_t>(self, 0x0C),
+                              stream);
+    }
+    return total;
+}
+} // namespace lift_00859D40
