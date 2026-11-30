@@ -208,7 +208,9 @@ struct Node_Fields {
     // +0xC8  void*                    field_0xc8  (evidence: 0x0049FBF0)
     // +0xD0  uint32_t                 field_0xd0  (evidence: 0x0049FBF0)
     // +0xD4  void*                    field_0xd4  (evidence: 0x0049FBF0)
-    // +0xE0  uint8_t                  subtreeFlag  (evidence: 0x00587FD0)
+    // +0xDC  void*                    field_0xdc  (evidence: 0x004A0270)
+    // +0xE0  void*                    field_0xe0  (evidence: 0x004A0270) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  uint8_t                  subtreeFlag  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0xE0
     // +0xE4  subobject                field_0xE4  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xE4
     // +0xE8  uint32_t                 field_0xE8  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE8
@@ -219,6 +221,7 @@ struct Node_Fields {
     // +0xF4  uint32_t field_0xF4 (table entry 0 value; stride 8)  (evidence: 0x005B6610)
     // +0xF8  void* field_0xF8 (table entry 0 object ptr; stride 8)  (evidence: 0x005B6610)
     // +0xFC  uint32_t                 field_0xfc  (evidence: 0x0049FBF0) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  void*                    parent  (evidence: 0x004A0270) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint32_t field_0xFC (table entry 1 value)  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xFC
     // +0x100 void* field_0x100 (table entry 1 object ptr)  (evidence: 0x005B6610)
     // +0x104 uint32_t field_0x104 (table entry 2 value)  (evidence: 0x005B6610)

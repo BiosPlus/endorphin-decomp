@@ -6802,3 +6802,36 @@ extern void* __thiscall fn_004A9E00(void* self, void* out_str, int32_t index) {
     return out_str;
 }
 } // namespace lift_004A9E00
+
+// [0x004A0270]
+namespace lift_004A0270 {
+extern void __thiscall ext_0049FBF0(void* self);
+extern void* mem_00925134;
+
+// @name setParentAndUpdateConnections
+// @summary Sets the parent pointer at +0xFC, updates connection endpoints, and recursively updates child nodes in the list at +0xDC.
+// @field Node +0xdc void* field_0xdc
+// @field Node +0xe0 void* field_0xe0
+// @field Node +0xfc void* parent
+extern void __thiscall fn_004A0270(void* self, void* parent) {
+    lift_field<void*>(self, 0xfc) = parent;
+    ext_0049FBF0(self);
+
+    void* sentinel = lift_field<void*>(self, 0xe0);
+    void* cur = *reinterpret_cast<void**>(sentinel);
+
+    while (cur != lift_field<void*>(self, 0xe0)) {
+        if (cur == lift_field<void*>(self, 0xe0)) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+
+        fn_004A0270(static_cast<char*>(cur) + 0x8, self);
+
+        if (cur == lift_field<void*>(self, 0xe0)) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+
+        cur = *reinterpret_cast<void**>(cur);
+    }
+}
+} // namespace lift_004A0270
