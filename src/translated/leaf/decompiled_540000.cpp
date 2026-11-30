@@ -5087,3 +5087,33 @@ void __thiscall fn_00549280(void* self, float* vec) {
     vec[3] = result[3];
 }
 } // namespace lift_00549280
+
+// [0x005491F0]
+namespace lift_005491F0 {
+// @name Camera::transformVec4ByInverseViewMatrix
+// @class Camera
+// @summary Transforms a 4D vector in-place by the inverse of the camera's view matrix.
+
+
+extern void __thiscall ext_00548150(void* self, void* outMatrix);
+extern void __thiscall ext_0067E880(void* self);
+extern float* __thiscall ext_006943B0(void* self, float* dest, const float* src);
+
+void __thiscall fn_005491F0(void* self, float* vec) {
+    float matrix[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    ext_00548150(self, matrix);
+    ext_0067E880(matrix);
+
+    float temp[4];
+    float* result = ext_006943B0(vec, temp, matrix);
+    vec[0] = result[0];
+    vec[1] = result[1];
+    vec[2] = result[2];
+    vec[3] = result[3];
+}
+} // namespace lift_005491F0
