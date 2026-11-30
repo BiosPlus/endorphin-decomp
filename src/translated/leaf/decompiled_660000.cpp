@@ -8831,3 +8831,21 @@ void fn_006624F0(void* self) {
     s = s.substr(idx);
 }
 } // namespace lift_006624F0
+
+// [0x00662610] sub_00662610 (51 bytes)
+namespace lift_00662610 {
+// Known callee 0x00662440: TypeInfo::nameWithoutClassPrefix (Copies the type_info name into *out, dropping the first 6 chars ("class ") when longer than 6.)
+extern void* ext_00662440(void* out, void* typeinfo);
+// Known callee 0x006624F0: StringSuffixStrip::trimSuffixAndKeepTail (Strips a two-character suffix when the last two chars match a literal, then keeps only the text after the last delimiter.)
+extern void ext_006624F0(void* self);
+
+// @name TypeInfo::nameThenStripSuffix
+// @summary Fetches the type_info name into a 28-byte local string buffer, then runs suffix stripping on the first argument and returns it.
+void* fn_00662610(void* a1, void* a2) {
+    // 0x1C-byte stack buffer (std::string-sized) receiving the type_info name.
+    alignas(4) unsigned char name_buf[0x1C];
+    ext_00662440(name_buf, a2);
+    ext_006624F0(a1);
+    return a1;
+}
+} // namespace lift_00662610
