@@ -3819,3 +3819,48 @@ void __thiscall sub_006CA250(void* self) {
     ext_006D2160(base + 0x68);
 }
 } // namespace lift_006CA250
+
+// [0x006C4340]
+namespace lift_006C4340 {
+extern double mem_00993808;
+
+// @name eulerDegreesToMatrix34
+// @summary Converts X, Y, Z Euler angles in degrees into a 3x4 double rotation matrix
+// @field Matrix34 +0x00 double m00
+// @field Matrix34 +0x08 double m01
+// @field Matrix34 +0x10 double m02
+// @field Matrix34 +0x20 double m10
+// @field Matrix34 +0x28 double m11
+// @field Matrix34 +0x30 double m12
+// @field Matrix34 +0x40 double m20
+// @field Matrix34 +0x48 double m21
+// @field Matrix34 +0x50 double m22
+void __cdecl sub_006C4340(void* out, double angleX, double angleY, double angleZ) {
+    double radX = angleX * mem_00993808;
+    double cosX = std::cos(radX);
+    double sinX = std::sin(radX);
+
+    double radY = angleY * mem_00993808;
+    double cosY = std::cos(radY);
+    double sinY = std::sin(radY);
+
+    double radZ = angleZ * mem_00993808;
+    double cosZ = std::cos(radZ);
+    double sinZ = std::sin(radZ);
+
+    double sinY_sinX = sinY * sinX;
+    double sinY_cosX = sinY * cosX;
+
+    lift_field<double>(out, 0x00) = cosZ * cosY;
+    lift_field<double>(out, 0x08) = sinZ * cosY;
+    lift_field<double>(out, 0x10) = -sinY;
+
+    lift_field<double>(out, 0x20) = sinY_sinX * cosZ - sinZ * cosX;
+    lift_field<double>(out, 0x28) = sinY_sinX * sinZ + cosZ * cosX;
+    lift_field<double>(out, 0x30) = cosY * sinX;
+
+    lift_field<double>(out, 0x40) = sinY_cosX * cosZ + sinZ * sinX;
+    lift_field<double>(out, 0x48) = sinY_cosX * sinZ - cosZ * sinX;
+    lift_field<double>(out, 0x50) = cosY * cosX;
+}
+} // namespace lift_006C4340
