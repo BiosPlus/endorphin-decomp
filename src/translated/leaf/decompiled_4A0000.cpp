@@ -5643,3 +5643,109 @@ void fn_004A5AF0(void* self) {
     slot2 = obj2;
 }
 } // namespace lift_004A5AF0
+
+// [0x004A5E20] sub_004A5E20 (330 bytes)
+namespace lift_004A5E20 {
+// @name Unknown::releaseAndRebuildSubobjects_004A5E20
+// @class Unknown
+// @summary Rebuilds the two subobject slots at +0x2b0/+0x2b4 (releasing old values through their vtables/helpers) when the object at +0x2b0 is live; otherwise tears them down.
+// @field Unknown +0x254 void* field_0x254
+// @field Unknown +0x258 int32_t field_0x258
+// @field Unknown +0x2b0 void* field_0x2b0
+// @field Unknown +0x2b4 void* field_0x2b4
+
+// Callees (direct calls from the original asm)
+extern void* ext_00594000(void* arg = nullptr); // sub_00594000: global int32/pointer getter; called with one stack arg on first use
+extern void ext_0059ACD0(void* self);          // Unknown::appendMappedElements_0059ACD0 (thiscall, ecx = self)
+extern uint8_t ext_00661B10(void* self);       // sub_00661B10: checked-iterator "at begin" predicate
+extern void ext_0048F1D0(void* this_ptr);      // copyGlobalTreeMapToMember (thiscall)
+extern void* ext_00665870(void* arg);          // sub_00665870: global getter, called with one stack arg
+extern void* ext_00666320(void* self, void* arg1, void* arg2); // Unknown::InitWithAcquiredObject (thiscall)
+extern void ext_00666670(void* self);          // Unknown::DispatchOrDrain_00666670 (thiscall)
+extern void ext_006667D0(void* self);          // sub_006667D0: member forwarding thunk (thiscall)
+
+// MSVCP80 std::string slots (IAT entries): ctor(this, const char*) and dtor(this)
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+namespace {
+
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+using ScalarDelFn = void (*)(void* self, int flags);
+using VoidThisFn = void (*)(void* self);
+
+inline void* load_ptr(const void* base, ptrdiff_t off) {
+    return lift_field<void*>(const_cast<void*>(base), off);
+}
+
+} // namespace
+
+void fn_004A5E20(void* self) {
+    uint8_t* const s = static_cast<uint8_t*>(self);
+
+    void* const p2b0 = load_ptr(s, 0x2b0);
+    if (p2b0 == nullptr) {
+        return; // original: jump to epilogue, nothing else touched
+    }
+
+    // ext_00594000(p2b0 + 0x24) followed by ext_0059ACD0(result)
+    void* const a = ext_00594000(static_cast<uint8_t*>(p2b0) + 0x24);
+    ext_0059ACD0(a);
+
+    bool takeFailPath = true;
+    if (lift_field<int32_t>(s, 0x258) == 0) {
+        uint8_t* const g = static_cast<uint8_t*>(ext_00594000());
+        takeFailPath = ext_00661B10(g + 0x168) != 0;
+    }
+
+    if (!takeFailPath) {
+        // Success path (original 0x004A5E80..0x004A5F24)
+        uint8_t* const d = static_cast<uint8_t*>(load_ptr(s, 0x254));
+        uint8_t* const e = static_cast<uint8_t*>(load_ptr(d, 0x34));
+        uint8_t* const vtbl = *reinterpret_cast<uint8_t**>(e);
+        // vtable slot at +0xd0 (index 52)
+        VoidThisFn virt = *reinterpret_cast<VoidThisFn*>(vtbl + 0xd0);
+        virt(e);
+
+        ext_0048F1D0(load_ptr(s, 0x2b4));
+
+        // std::string temp on the stack, overlapping layout kept from original frame:
+        // str1 at frame+0x10, temp2 at frame+0xc.
+        alignas(8) uint8_t frame[0x30] = {};
+        void* const str1 = frame + 0x10;
+        void* const temp2 = frame + 0x0c;
+
+        reinterpret_cast<StrCtorFn>(mem_00924FE4)(str1, "");
+
+        void* const v = ext_00665870(temp2);
+        ext_00666320(str1, v, temp2);
+
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(temp2);
+
+        void* old2b0 = load_ptr(s, 0x2b0);
+        lift_field<void*>(s, 0x2b0) = nullptr;
+        ext_00666670(ext_00665870(old2b0));
+
+        void* old2b4 = load_ptr(s, 0x2b4);
+        lift_field<void*>(s, 0x2b4) = nullptr;
+        ext_00666670(ext_00665870(old2b4));
+
+        ext_006667D0(frame + 0x08);
+        return;
+    }
+
+    // Failure path (original 0x004A5F28..0x004A5F53)
+    void* old2b0 = load_ptr(s, 0x2b0);
+    lift_field<void*>(s, 0x2b0) = nullptr;
+    ext_00666670(ext_00665870(old2b0));
+
+    void* const obj = load_ptr(s, 0x2b4);
+    if (obj != nullptr) {
+        // scalar deleting destructor via vtable slot 0, flags = 1
+        void** const vt = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<ScalarDelFn>(vt[0])(obj, 1);
+    }
+    lift_field<void*>(s, 0x2b4) = nullptr;
+}
+} // namespace lift_004A5E20
