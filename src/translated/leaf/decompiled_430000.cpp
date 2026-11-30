@@ -8698,3 +8698,63 @@ void* __thiscall sub_0043D620(void* self, const Point32* pt) {
     }
 }
 } // namespace lift_0043D620
+
+// [0x00437E80]
+namespace lift_00437E80 {
+void ext_0046A4D0(void* first_proxy, void* first_node, void* last_proxy, void* last_node, int32_t* counter, int32_t unused);
+void __thiscall ext_00474FF0(void* self);
+void __thiscall ext_0046A8E0(void* self);
+extern void (__cdecl* mem_00925134)();
+
+struct TreeIter {
+    void* proxy;
+    void* node;
+};
+
+// @name std::lower_bound_tree
+// @summary Binary searches a sorted RB-tree iterator range [first, last) for the first element not less than *val_ptr.
+// @field TreeIter +0x00 void* proxy
+// @field TreeIter +0x04 void* node
+TreeIter* __cdecl sub_00437E80(TreeIter* out, void* first_proxy, void* first_node, void* last_proxy, void* last_node, const uint32_t* val_ptr) {
+    int32_t count = 0;
+    ext_0046A4D0(first_proxy, first_node, last_proxy, last_node, &count, 0);
+
+    while (count > 0) {
+        int32_t half = count / 2;
+        TreeIter mid{first_proxy, first_node};
+        int32_t step = half;
+        while (step > 0) {
+            ext_00474FF0(&mid);
+            --step;
+        }
+        if (step < 0) {
+            int32_t back = -step;
+            do {
+                ext_0046A8E0(&mid);
+                --back;
+            } while (back != 0);
+        }
+
+        if (mid.proxy == nullptr) {
+            mem_00925134();
+        }
+        if (mid.node == lift_field<void*>(mid.proxy, 0x04)) {
+            mem_00925134();
+        }
+
+        uint32_t node_val = lift_field<uint32_t>(mid.node, 0x0C);
+        if (node_val < *val_ptr) {
+            ext_00474FF0(&mid);
+            first_proxy = mid.proxy;
+            first_node = mid.node;
+            count = count - half - 1;
+        } else {
+            count = half;
+        }
+    }
+
+    out->proxy = first_proxy;
+    out->node = first_node;
+    return out;
+}
+} // namespace lift_00437E80

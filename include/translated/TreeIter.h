@@ -11,8 +11,9 @@ struct TreeIter_Fields {
     // +0x0   uint32_t                 cont  (evidence: 0x005DF840) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    container  (evidence: 0x00599210) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x005AC930) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    proxy  (evidence: 0x00437E80) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 node  (evidence: 0x005DF840) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 node  (evidence: 0x005AC930) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    node  (evidence: 0x00599210) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    node  (evidence: 0x00437E80, 0x00599210) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
