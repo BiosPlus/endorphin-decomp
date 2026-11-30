@@ -5316,3 +5316,51 @@ void __thiscall sub_005A1070(uint8_t* self, uint32_t arg0) {
     }
 }
 } // namespace lift_005A1070
+
+// [0x005AC3D0]
+namespace lift_005AC3D0 {
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00A88880;
+extern void* mem_00A88884;
+
+extern bool __cdecl ext_00664B20(const void* a, const void* b);
+extern int __cdecl ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first);
+
+// @name swapPairedSubstring
+// @summary Copies a std::string and swaps occurrences of one paired global string for the other if present.
+void* __stdcall sub_005AC3D0(void* dst_str, const void* src_str) {
+    using StrCopyCtorFn = void(__thiscall*)(void*, const void*);
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_copy_ctor = reinterpret_cast<StrCopyCtorFn>(mem_00924FE0);
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    str_copy_ctor(dst_str, src_str);
+
+    const char* first_str = *reinterpret_cast<const char* const*>(mem_00A88880);
+    const char* second_str = *reinterpret_cast<const char* const*>(mem_00A88884);
+
+    uint8_t tmp[0x1c];
+    str_ctor(tmp, first_str);
+    bool has_first = ext_00664B20(src_str, tmp);
+    str_dtor(tmp);
+
+    if (has_first) {
+        ext_00664A80(dst_str, first_str, second_str, false);
+    } else {
+        str_ctor(tmp, second_str);
+        bool has_second = ext_00664B20(src_str, tmp);
+        str_dtor(tmp);
+
+        if (has_second) {
+            ext_00664A80(dst_str, second_str, first_str, false);
+        }
+    }
+
+    return dst_str;
+}
+} // namespace lift_005AC3D0
