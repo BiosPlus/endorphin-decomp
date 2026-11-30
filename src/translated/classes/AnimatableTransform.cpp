@@ -532,3 +532,29 @@ void __thiscall fn_0058F3C0(void* self, void* map, float arg1, float arg2) {
     }
 }
 } // namespace lift_0058F3C0
+
+// [0x0058A580]
+namespace lift_0058A580 {
+// @name AnimatableTransform::vfunc_2_off_8
+// @class AnimatableTransform
+// @summary Calls vfunc at +0x34 on AnimationInterface subobject, builds a label string from table entry, and erases it from the given TreeMap.
+// @field AnimationInterface +0x00 uint32_t* vtable
+
+extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx);
+extern void __thiscall ext_004C4970(void* self, const void* key);
+extern uint32_t mem_00924FF4;
+
+void __thiscall fn_0058A580(void* self, void* treeMap, int32_t idx) {
+    uint8_t* animIface = static_cast<uint8_t*>(self);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(animIface);
+    auto vfn_34 = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0x34 / 4]);
+    vfn_34(animIface, idx);
+
+    uint8_t label[28];
+    void* labelPtr = ext_0058A200(animIface - 0x8, label, idx);
+    ext_004C4970(treeMap, labelPtr);
+
+    auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    dtor(label);
+}
+} // namespace lift_0058A580
