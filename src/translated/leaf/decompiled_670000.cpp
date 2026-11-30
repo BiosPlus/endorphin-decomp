@@ -5871,3 +5871,41 @@ bool __fastcall fn_00671770(SortedPtrVector* self, void* /*edx*/, uint32_t** val
     return true;
 }
 } // namespace lift_00671770
+
+// [0x00675110]
+namespace lift_00675110 {
+extern void ext_0048B4C0(uint32_t self);
+extern int mem_00924FF4;
+
+// @name SmartPtrHolder::~SmartPtrHolder
+// @class SmartPtrHolder
+// @summary Destructor: releases two ref-like members via vslot 0x78, destroys sub-object and two std::strings.
+// @field SmartPtrHolder +0x1C std::string name
+// @field SmartPtrHolder +0x38 ContainerBase container
+// @field SmartPtrHolder +0x94 uint32_t refB
+// @field SmartPtrHolder +0x98 uint32_t refB_set
+// @field SmartPtrHolder +0x9C uint32_t refA
+// @field SmartPtrHolder +0xA0 uint32_t refA_set
+typedef void (__thiscall *str_dtor_fn)(uint32_t);
+typedef void (__stdcall *rel_fn)(uint32_t);
+
+static inline uint32_t rd32(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+void fn_00675110(uint32_t self) {
+    uint32_t a = self + 0x9C;
+    if (rd32(self + 0xA0) != 0) {
+        uint32_t vt = rd32(rd32(a + 4));
+        reinterpret_cast<rel_fn>(static_cast<uintptr_t>(rd32(vt + 0x78)))(a);
+    }
+    uint32_t b = self + 0x94;
+    if (rd32(self + 0x98) != 0) {
+        uint32_t vt = rd32(rd32(b + 4));
+        reinterpret_cast<rel_fn>(static_cast<uintptr_t>(rd32(vt + 0x78)))(b);
+    }
+    ext_0048B4C0(self + 0x38);
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(self + 0x1C);
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(self);
+}
+} // namespace lift_00675110
