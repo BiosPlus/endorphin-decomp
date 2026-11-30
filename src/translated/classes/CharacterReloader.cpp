@@ -3,6 +3,7 @@
 #include <new>
 #include <string>
 #include <cstdint>
+#include <cstring>
 
 // [0x005AA020] CharacterReloader::vfunc_10 (37 bytes)
 namespace lift_005AA020 {
@@ -234,3 +235,154 @@ extern void __thiscall fn_006783A0(void* self, uint32_t arg0) {
     ext_0063F750(doc_obj);
 }
 } // namespace lift_006783A0
+
+// [0x005AA090] CharacterReloader::vfunc_15 (517 bytes)
+namespace lift_005AA090 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+void* __thiscall ext_0063EFE0(void* self, const char* name);
+// Callee 0x0045DFB0 (57B): thiscall, one stack arg (const char*), returns object pointer.
+void* __thiscall ext_0045DFB0(void* self, const char* name);
+// Callee 0x0045DB50 (49B): thiscall, no stack args, returns bool.
+uint8_t __thiscall ext_0045DB50(void* self);
+// Callee 0x005A9110 (1890B): thiscall, no stack args; constructs the local BackGroundData-style object.
+void __thiscall ext_005A9110(void* self);
+// Known callee 0x00401D00: AVIIO::vfunc_7 (Passes the C string of a std::string argument to the object's vtable slot +0x20.)
+void __thiscall ext_00401D00(void* self, void* str);
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+void* __thiscall ext_006404E0(void* self, const char* name);
+// Known callee 0x005A2FB0: NMData::BackGroundData::vfunc_3 (Serializes BackGroundData properties, child components, and scene elements to an XML node.)
+void* __thiscall ext_005A2FB0(void* self, void* node);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+void* __thiscall ext_00640110(void* self, const char* name);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x00662810: Unknown::setChildNameFromStr_00662810 (If the name object's +0x14 field is non-zero, find/create a child via ext_00640110 and assign the object's C string as its name via ext_00427550.)
+void __cdecl ext_00662810(void* self, const void* arg, void* name_obj);
+// Known callee 0x005A9970: Unknown::destroy_005A9970 (Destructor that resets vtables, clears owned tree/vector/pointer/string members, and runs base teardowns.)
+void __thiscall ext_005A9970(void* self);
+// Known callee 0x00678500: XMLConverter::vfunc_15 (Creates a child object on the target using this converter's name string at +0x04.)
+void* __thiscall ext_00678500(void* self, void* target, void* arg1);
+
+// MSVC import slots (MSVCP80) and rdata/data constants referenced by the original code.
+extern uint32_t mem_00924FC0; // operator==(const std::string&, const char*) IAT slot (cdecl)
+extern uint32_t mem_00A9ED98; // const char* constant "name" for createChild
+extern uint32_t mem_00A9EDA0; // const char* constant compared against arg0->vfield+0x20->+0x04
+extern uint32_t mem_00A9F23C; // const char* constant compared against arg0->+0x20->+0x20->+0x04
+extern uint32_t mem_00A9F838; // const char* constant used as lookup key
+extern uint32_t mem_00924FC4; // operator==(const std::string&, const std::string&) IAT slot (cdecl)
+extern uint32_t mem_00A9F288; // const char* constant for sub_0045DFB0
+extern uint32_t mem_00A9F6C8; // const char* constant for second sub_0063EFE0 lookup
+extern uint32_t mem_00924FF0; // std::string::c_str IAT slot (thiscall)
+extern uint32_t mem_00A9F88C; // const char* constant used as lookup key / child name
+extern uint32_t mem_00924FF4; // std::string dtor IAT slot (thiscall)
+
+namespace {
+
+// MSVC std::string (VC8) occupies 0x18 bytes; manipulated here through the MSVCP80 IAT slots.
+constexpr std::size_t kMsvcStringSize = 0x18;
+// Frame-local BackGroundData-style object: spans [esp+0x48, esp+0x6A0) in the original frame.
+constexpr std::size_t kLocalObjSize = 0x658;
+
+inline const char* cstr_value(uint32_t v) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(v));
+}
+
+inline bool msvc_str_eq_cstr(const void* s, const char* rhs) {
+    using Fn = uint8_t (__cdecl*)(const void*, const char*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FC0))(s, rhs) != 0;
+}
+
+inline bool msvc_str_eq_str(const void* a, const void* b) {
+    using Fn = uint8_t (__cdecl*)(const void*, const void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FC4))(a, b) != 0;
+}
+
+inline const char* msvc_str_c_str(const void* s) {
+    using Fn = const char* (__thiscall*)(const void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF0))(s);
+}
+
+inline void msvc_str_dtor(void* s) {
+    using Fn = void (__thiscall*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// Virtual call through vtable slot `byte_off` of `obj` that returns a std::string via hidden out pointer.
+inline void* vcall_string_out(void* obj, std::size_t byte_off, void* out) {
+    void** vtbl = *static_cast<void***>(obj);
+    using Fn = void* (__thiscall*)(void* self, void* out);
+    return reinterpret_cast<Fn>(vtbl[byte_off / sizeof(void*)])(obj, out);
+}
+
+inline uint8_t* at(void* base, std::size_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+} // namespace
+
+// @name CharacterReloader::vfunc_15
+// @class CharacterReloader
+// @summary Validates arg0's name chain against constants; on match builds a named child under arg1, serializes arg0 into it and renames it, otherwise delegates to XMLConverter::vfunc_15.
+// @field CharacterReloader +0x2c std::string field_0x2c
+// @field CharacterReloader +0x48 std::string field_0x48
+uint32_t __thiscall fn_005AA090(void* self, void* arg0, void* arg1) {
+    (void)mem_00924FC0;
+    (void)mem_00A9ED98;
+    (void)mem_00A9EDA0;
+    (void)mem_00A9F23C;
+    (void)mem_00A9F838;
+    (void)mem_00924FC4;
+    (void)mem_00A9F288;
+    (void)mem_00A9F6C8;
+    (void)mem_00924FF0;
+    (void)mem_00A9F88C;
+    (void)mem_00924FF4;
+
+    // Name chain: arg0->name == K1, arg0->+0x20->name == K2, arg0->+0x20->+0x20->name == K3.
+    void* child20 = *reinterpret_cast<void**>(at(arg0, 0x20));
+    void* child40 = *reinterpret_cast<void**>(at(child20, 0x20));
+    bool matched = msvc_str_eq_cstr(at(arg0, 0x04), cstr_value(mem_00A9ED98)) &&
+                   msvc_str_eq_cstr(at(child20, 0x04), cstr_value(mem_00A9EDA0)) &&
+                   msvc_str_eq_cstr(at(child40, 0x04), cstr_value(mem_00A9F23C));
+
+    if (matched) {
+        alignas(8) uint8_t tmpA[kMsvcStringSize];
+        void* item = ext_0063EFE0(arg0, cstr_value(mem_00A9F838));
+        vcall_string_out(item, 0x08, tmpA);
+
+        if (msvc_str_eq_str(tmpA, at(self, 0x48))) {
+            bool cond = ext_0045DB50(ext_0045DFB0(arg0, cstr_value(mem_00A9F288))) != 0;
+            bool ok = !cond || (ext_0045DB50(ext_0063EFE0(arg0, cstr_value(mem_00A9F6C8))) != 0);
+
+            if (ok) {
+                alignas(8) uint8_t tmpB[kMsvcStringSize];
+                alignas(8) uint8_t obj48[kLocalObjSize];
+                void* nodeLocal = nullptr;
+
+                ext_005A9110(obj48);
+                ext_00401D00(obj48, at(self, 0x2c));
+
+                void* child = ext_006404E0(arg1, cstr_value(mem_00A9ED98));
+                ext_005A2FB0(obj48, child);
+
+                nodeLocal = ext_00640110(child, cstr_value(mem_00A9F838));
+                ext_00427550(&nodeLocal, msvc_str_c_str(tmpA));
+
+                void* item3 = ext_0063EFE0(arg0, cstr_value(mem_00A9F88C));
+                void* rB = vcall_string_out(item3, 0x08, tmpB);
+                ext_00662810(child, cstr_value(mem_00A9F88C), rB);
+
+                msvc_str_dtor(tmpB);
+                ext_005A9970(obj48);
+                msvc_str_dtor(tmpA);
+                return 0;
+            }
+        }
+
+        msvc_str_dtor(tmpA);
+    }
+
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+        ext_00678500(self, arg0, arg1)));
+}
+} // namespace lift_005AA090

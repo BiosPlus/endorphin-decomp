@@ -16,5 +16,7 @@ struct CharacterReloader_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x006783A0)
     // +0x24  void*                    field_0x24  (evidence: 0x006783A0)
     // +0x28  uint8_t                  field_0x28  (evidence: 0x006783A0)
+    // +0x2C  std::string              field_0x2c  (evidence: 0x005AA090)
+    // +0x48  std::string              field_0x48  (evidence: 0x005AA090)
 };
 } // namespace lifted_layout
