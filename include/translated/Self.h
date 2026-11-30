@@ -43,6 +43,7 @@ struct Self_Fields {
     // +0x2   uint8_t                  field_0x02  (evidence: 0x004B0F80)
     // +0x4   void*                    child_b  (evidence: 0x0058AFF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    container  (evidence: 0x006620A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 count  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              currentToken  (evidence: 0x00568EA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_04  (evidence: 0x00630580) // CONFLICT: multiple definitions at +0x4
     // +0x4   char[0x20]               field_0x04  (evidence: 0x00676780) // CONFLICT: multiple definitions at +0x4
@@ -78,7 +79,7 @@ struct Self_Fields {
     // +0x8   void*                    container  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0x8
     // +0x8   char*                    field_0x08  (evidence: 0x00427BF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    field_0x08  (evidence: 0x00402970, 0x00406FC0, 0x004973B0, 0x0066A550) // CONFLICT: multiple definitions at +0x8
-    // +0x8   int32_t                  field_0x08  (evidence: 0x00492550) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00492550, 0x0065BBA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t*                 field_0x08  (evidence: 0x004E8640) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x004E3AB0, 0x005B0E60, 0x0062B800, 0x00681820, 0x006AD3C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t[0x20]            field_0x08  (evidence: 0x00569BB0) // CONFLICT: multiple definitions at +0x8
@@ -115,12 +116,14 @@ struct Self_Fields {
     // +0xC   BYTE field_0x0C (address taken only, passed to ext_0065E350; not dereferenced here)  (evidence: 0x00497320) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    map1_head  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    nodePtr  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float                    scale  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    subobject  (evidence: 0x0041D7B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                vec0_end  (evidence: 0x005B4980) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                vec_end  (evidence: 0x00567070) // CONFLICT: multiple definitions at +0xC
     // +0xC   void**                   vec_end  (evidence: 0x00412F80) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    vtable_C  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    array_base  (evidence: 0x007121A0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    collision_ctx  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    factor10  (evidence: 0x00554DC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD                    field_0x10  (evidence: 0x004A5A50) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    field_0x10  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x10
@@ -135,6 +138,7 @@ struct Self_Fields {
     // +0x14  char[0x1C]               field_0x14  (evidence: 0x00427BF0) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    field_0x14  (evidence: 0x004C53E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  field_0x14  (evidence: 0x007CDC00) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint16_t                 field_0x14  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x004E3AB0, 0x00681820, 0x00692BA0, 0x006AD440) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  field_0x14  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void                     field_0x14  (evidence: 0x005149F0) // CONFLICT: multiple definitions at +0x14
@@ -152,6 +156,7 @@ struct Self_Fields {
     // +0x18  uint32_t                 field_0x18  (evidence: 0x004CDE30, 0x004E3AB0, 0x00681820) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  field_0x18  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    field_0x18  (evidence: 0x004AFE50, 0x004B5030, 0x004FDE90, 0x006ADD30) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void*                    sweep_struct  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 tree1_size  (evidence: 0x004AEB60) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  vecHeader  (evidence: 0x0065B3C0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                vec_begin  (evidence: 0x00567100) // CONFLICT: multiple definitions at +0x18
@@ -165,6 +170,7 @@ struct Self_Fields {
     // +0x1C  uint8_t                  field_0x1c  (evidence: 0x004C4390) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    field_0x1c  (evidence: 0x00469410, 0x00495AB0, 0x0065B550) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    map2_head  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    pair_bitset  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t*                vecBegin  (evidence: 0x0065B3C0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t*                vec_end  (evidence: 0x00567100) // CONFLICT: multiple definitions at +0x1C
     // +0x20  double                   field_0x20  (evidence: 0x005084E0) // CONFLICT: multiple definitions at +0x20

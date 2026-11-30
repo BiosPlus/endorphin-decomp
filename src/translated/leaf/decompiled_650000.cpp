@@ -7214,3 +7214,65 @@ void* __thiscall fn_0065F100(void* self) {
     return self;
 }
 } // namespace lift_0065F100
+
+// [0x0065BBA0]
+namespace lift_0065BBA0 {
+// @name initCollisionSweep_0065BBA0
+// @summary Initializes collision context, triangular pair bitset (with diagonal bits set), and spatial sweep structure.
+// @field Self +0x04 uint32_t count
+// @field Self +0x08 int32_t field_0x08
+// @field Self +0x0C float scale
+// @field Self +0x10 void* collision_ctx
+// @field Self +0x14 uint16_t field_0x14
+// @field Self +0x18 void* sweep_struct
+// @field Self +0x1C void* pair_bitset
+
+
+    void* __cdecl ext_007C84E0(int32_t count, void* src1, void* src2, float scale, void** alloc);
+    void __cdecl ext_007CD660(void* ctx);
+    void __cdecl ext_007CD5D0(void* ctx);
+    void* __cdecl ext_007C8A80(void* owner, uint32_t axis_mask, int32_t count, int32_t arg3);
+    extern uint32_t mem_00AB28B4;
+
+extern void __thiscall fn_0065BBA0(void* self, void** alloc) {
+    lift_field<uint16_t>(self, 0x14) = 0;
+
+    int32_t count = lift_field<int32_t>(self, 0x04);
+    float scale = lift_field<float>(self, 0x0C);
+    void* ctx = ext_007C84E0(0, (void*)(uintptr_t)(uint32_t)count, nullptr, scale, alloc);
+    lift_field<void*>(self, 0x10) = ctx;
+
+    int32_t count_cur = lift_field<int32_t>(self, 0x04);
+    int32_t words = (((count_cur * (count_cur + 1)) >> 1) + 0x1F) >> 5;
+    uint32_t alloc_size = (uint32_t)(words * 4 + 8);
+
+    using alloc_fn_t = void* (__cdecl*)(uint32_t);
+    alloc_fn_t alloc_fn = lift_field<alloc_fn_t>(alloc, 0x04);
+    void* bitset = alloc_fn(alloc_size);
+    if (bitset != nullptr) {
+        lift_field<int32_t>(bitset, 0x00) = count_cur;
+        lift_field<int32_t>(bitset, 0x04) = words;
+    }
+    lift_field<void*>(self, 0x1C) = bitset;
+
+    ext_007CD660(lift_field<void*>(self, 0x10));
+    ext_007CD5D0(lift_field<void*>(self, 0x10));
+
+    void* sweep = ext_007C8A80(
+        lift_field<void*>(self, 0x10),
+        mem_00AB28B4,
+        lift_field<int32_t>(self, 0x04),
+        lift_field<int32_t>(self, 0x08)
+    );
+    lift_field<void*>(self, 0x18) = sweep;
+
+    uint32_t n = lift_field<uint32_t>(self, 0x04);
+    for (uint32_t i = 0; i < n; ++i) {
+        uint8_t* bs = (uint8_t*)lift_field<void*>(self, 0x1C);
+        uint32_t bit_idx = ((i * (i + 1)) >> 1) + i;
+        uint32_t word_idx = bit_idx >> 5;
+        uint32_t* word_ptr = (uint32_t*)(bs + 8 + word_idx * 4);
+        *word_ptr |= (1u << (bit_idx & 0x1F));
+    }
+}
+} // namespace lift_0065BBA0
