@@ -4918,3 +4918,40 @@ void __thiscall fn_0078D330(void* self, int32_t count1, int32_t count2) {
     }
 }
 } // namespace lift_0078D330
+
+// [0x0078D5C0]
+namespace lift_0078D5C0 {
+extern int32_t __thiscall ext_0078D4B0(void* self, int32_t index);
+extern int32_t __thiscall ext_0078D4C0(void* self, int32_t idx1, int32_t idx2);
+extern uint8_t* __thiscall ext_0078D4E0(void* self, int32_t a, int32_t b, int32_t c);
+extern int32_t __thiscall ext_0078D510(void* self, int32_t group, uint32_t key, int32_t sub);
+extern double __thiscall ext_0078D550(void* self, int32_t idx1, int32_t idx2, bool take_abs);
+
+// @name Unknown::normalizeSubtables
+// @class Unknown
+// @summary Normalizes each subtable's 16-byte entry doubles by their sum and mirrors the result to the paired group.
+void __thiscall sub_0078D5C0(void* self, int32_t group, bool take_abs) {
+    int32_t other_group = (group == 0) ? 1 : 0;
+    int32_t count0 = ext_0078D4B0(self, group);
+    for (int32_t i = 0; i < count0; ++i) {
+        double sum = ext_0078D550(self, group, i, take_abs);
+        int32_t count1 = ext_0078D4C0(self, group, i);
+        for (int32_t j = 0; j < count1; ++j) {
+            uint8_t* entry = ext_0078D4E0(self, group, i, j);
+            uint32_t key = *reinterpret_cast<uint32_t*>(entry);
+            int32_t other_j = ext_0078D510(self, other_group, key, i);
+            uint8_t* other_entry = ext_0078D4E0(self, other_group, static_cast<int32_t>(key), other_j);
+
+            double val = 0.0;
+            if (sum != 0.0) {
+                val = *reinterpret_cast<double*>(entry + 0x8) / sum;
+                if (take_abs) {
+                    val = std::fabs(val);
+                }
+            }
+            *reinterpret_cast<double*>(entry + 0x8) = val;
+            *reinterpret_cast<double*>(other_entry + 0x8) = val;
+        }
+    }
+}
+} // namespace lift_0078D5C0
