@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <cmath>
 
 // [0x00751368] sub_00751368 (72 bytes)
 namespace lift_00751368 {
@@ -917,3 +918,46 @@ void fn_00759B50(void* self, void* arg1) {
     ext_0072CD20(tmp);
 }
 } // namespace lift_00759B50
+
+// [0x0075C720] sub_0075C720 (288 bytes)
+namespace lift_0075C720 {
+// Known callee 0x006A73CC: thunk_MSVCR80__CIfmod (IAT jump thunk forwarding to MSVCR80!_CIfmod.)
+extern void ext_006A73CC();
+extern double mem_00993CC0; // .rdata double 360
+extern double mem_00993C78; // .rdata double 180
+
+// @name Geometry::compareAnglesModulo360Near
+// @summary Compares two 3-component angle vectors modulo 360 with tolerance eps; returns 1 when they differ by more than eps in a wrapped sense, otherwise 0.
+// @field Unknown +0x00 double field_0x00
+// @field Unknown +0x08 double field_0x08
+// @field Unknown +0x10 double field_0x10
+int fn_0075C720(const double* a, const double* b, double eps) {
+    // Raw component differences: if all are within eps, the vectors are equal -> 0.
+    const double raw0 = std::fabs(a[0] - b[0]);
+    const double raw1 = std::fabs(a[1] - b[1]);
+    const double raw2 = std::fabs(a[2] - b[2]);
+    if (!(raw0 > eps) && !(raw1 > eps) && !(raw2 > eps)) {
+        return 0;
+    }
+
+    // Reduce each component modulo 360.
+    const double period = mem_00993CC0;
+    const double half = mem_00993C78;
+    const double fa0 = std::fmod(a[0], period);
+    const double fa1 = std::fmod(a[1], period);
+    const double fa2 = std::fmod(a[2], period);
+    const double fb0 = std::fmod(b[0], period);
+    const double fb1 = std::fmod(b[1], period);
+    const double fb2 = std::fmod(b[2], period);
+
+    // Wrapped distance checks against 180 (component 1 uses a sum, as in the original).
+    const double e0 = std::fabs(std::fabs(fa0 - fb0) - half);
+    const double e1 = std::fabs(std::fabs(fb1 + fa1) - half);
+    const double e2 = std::fabs(std::fabs(fa2 - fb2) - half);
+
+    if (e0 > eps || e1 > eps || e2 > eps) {
+        return 1;
+    }
+    return 0;
+}
+} // namespace lift_0075C720
