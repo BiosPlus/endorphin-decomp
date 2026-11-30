@@ -1187,3 +1187,34 @@ void __thiscall fn_0074B170(void* self, uint8_t* flags, uint32_t key)
     *(int32_t*)(base + 0x18) += 1;
 }
 } // namespace lift_0074B170
+
+// [0x0074F6B0] sub_0074F6B0 (96 bytes)
+namespace lift_0074F6B0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x0074B0B0: EntryContainer::destroyEntries (Destroys and frees every sub-list (and its items) held by the entry table, then runs final teardown.)
+extern void ext_0074B0B0(void* self);
+// Known callee 0x00782D30: OwnedPtrArray::clearAndFree (Frees every pointer in the owned 8-byte-stride array (low dword of each slot), frees the array, then resets count, field_0x08 and field_0x10.)
+extern void ext_00782D30(void* self);
+// Known callee 0x00782EC0: Unknown::getPendingStringArrayEntry_00782EC0 (Validates index against the element count, runs the pending-sort step, copies the first dword of the indexed 8-byte element to *out (if out is non-null), and returns its second dword; returns 0 on out-of-range index.)
+extern uint32_t ext_00782EC0(void* self, int32_t index, uint32_t* out);
+
+// @name Unknown::destroyEntryTable_0074F6B0
+// @class Unknown
+// @summary Walks the entry table at self+0x120 for count (self+0x124) indices, destroys each non-null entry (destroyEntries + MFC80 free), then clears the owned array.
+// @field Unknown +0x124 int32_t entryCount
+void fn_0074F6B0(void* self) {
+    const int32_t count = lift_field<int32_t>(self, 0x124);
+    void* const arr = static_cast<uint8_t*>(self) + 0x120;
+    for (int32_t i = 0; i < count; ++i) {
+        const uint32_t raw = ext_00782EC0(arr, i, nullptr);
+        void* const entry = reinterpret_cast<void*>(static_cast<uintptr_t>(raw));
+        if (entry != nullptr) {
+            ext_0074B0B0(entry);
+            ext_006A5C5C(entry);
+        }
+    }
+
+    ext_00782D30(arr);
+}
+} // namespace lift_0074F6B0
