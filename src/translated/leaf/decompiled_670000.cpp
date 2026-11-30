@@ -5950,3 +5950,48 @@ float sub_0067C550(void *self)
     return 0.0f;
 }
 } // namespace lift_0067C550
+
+// [0x0067ED40] sub_0067ED40 (205 bytes)
+namespace lift_0067ED40 {
+// Known callee 0x00517FC0: parseDoubleFromObject (Converts an object's string representation to double via atof and stores it at outVal)
+extern void ext_00517FC0(void* unused, double* outVal);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0067ECA0: parseHexPairFromString (Parses two 16-based unsigned longs from a string at offsets 0 and 9 into fields +0x04 and +0x00.)
+extern void ext_0067ECA0(void* self, const void* str);
+extern uint32_t mem_00A9F498;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00A9FAC0;
+
+// @name parseDoubleFromNamedItem
+// @summary Looks up a named item in the owner's item vector; if found, reads its string via vtable slot 2, parses it as a hex-pair double into self+0x00; otherwise looks up a fallback name and passes the item to parseDoubleFromObject.
+// @field Unknown +0x00 double field_0x00
+void fn_0067ED40(void* self, void* owner) {
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F498));
+    uint32_t item = ext_0063EFE0(owner, name);
+
+    if (item != 0x00B53A34u && item != 0x00B53B30u && item != 0x00B53AB0u &&
+        item != 0x00B53A70u && item != 0x00B53AF0u) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(item));
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using GetStrFn = const char* (*)(void* thisPtr, void* outStr);
+        alignas(8) uint8_t strTmp[0x20]; // std::string temporary filled by vtable slot 2
+        const char* str = reinterpret_cast<GetStrFn>(vtable[2])(obj, strTmp);
+
+        uint32_t pair[2] = {0, 0}; // [0] = low dword (+0x00), [1] = high dword (+0x04)
+        ext_0067ECA0(pair, str);
+
+        using DtorFn = void (*)(void* thisPtr);
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(strTmp);
+
+        double value;
+        memcpy(&value, pair, sizeof value);
+        lift_field<double>(self, 0) = value;
+        return;
+    }
+
+    void* fallback = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAC0)))));
+    ext_00517FC0(self, reinterpret_cast<double*>(&fallback));
+}
+} // namespace lift_0067ED40
