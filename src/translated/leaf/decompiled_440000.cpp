@@ -4181,3 +4181,61 @@ extern void __fastcall fn_004468D0(void* self)
     ext_00454BA0(self);
 }
 } // namespace lift_004468D0
+
+// [0x00448540] sub_00448540 (185 bytes)
+namespace lift_00448540 {
+// Known callee 0x006A6310: thunk_MFC80_ord_760 (IAT jump thunk forwarding to MFC80!ord_760.)
+extern void ext_006A6310();
+// Known callee 0x006B0CD0: sub_006B0CD0_dtor (Destructor that resets vtable, destroys member at +0x64 via MFC80_ord_1934, and calls base destructor MFC80_ord_620.)
+extern void ext_006B0CD0();
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2();
+
+// @name ConstructSubobjects_00448540
+// @summary Installs two vtable pointers on self, runs virtual slot 1 on the object at +0x58 (if set) and slot 30 on the object at +0xE8 (if set), initializes the sub-objects at +0xD8 and +0xD0 and destroys the member at +0x5C, then finishes by calling ext_006A6310 on self. The MSVC SEH frame setup/teardown (fs:[0] chain) is omitted.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, written 0x00933394)
+// @field Unknown +0x54 uint32_t field_0x54 (vtable pointer, written 0x00933384)
+// @field Unknown +0x58 void* field_0x58 (object with virtual slot 1)
+// @field Unknown +0x5C uint8_t field_0x5c[0x4] (member destroyed via ext_006B0CD0)
+// @field Unknown +0xD0 uint8_t field_0xd0[0x8] (sub-object; vtable pointer written 0x0092A23C)
+// @field Unknown +0xD8 uint8_t field_0xd8[0x8] (sub-object; vtable pointer written 0x0092A23C)
+// @field Unknown +0xE4 void* field_0xe4 (address passed to virtual slot 30 of the object at +0xE8)
+// @field Unknown +0xE8 void* field_0xe8 (object with virtual slots 30 (0x78))
+void fn_00448540(void* self) {
+    typedef void (*lift_vfn1_t)(void* self, uint32_t arg);
+    typedef void (*lift_vfn30_t)(void* self, void* arg);
+
+    // Install primary vtable and base vtable.
+    lift_field<uint32_t>(self, 0x00) = 0x00933394u;
+    lift_field<uint32_t>(self, 0x54) = 0x00933384u;
+
+    // if (this->+0x58) this->+0x58->vfunc[1](1)
+    void* obj58 = lift_field<void*>(self, 0x58);
+    if (obj58 != nullptr) {
+        void* vt = lift_field<void*>(obj58, 0);
+        reinterpret_cast<lift_vfn1_t>(lift_field<void*>(vt, 0x04))(obj58, 1u);
+    }
+
+    // if (this->+0xE8) this->+0xE8->vfunc[30](this+0xE4)
+    void* obj_e8 = lift_field<void*>(self, 0xE8);
+    if (obj_e8 != nullptr) {
+        void* vt = lift_field<void*>(obj_e8, 0);
+        reinterpret_cast<lift_vfn30_t>(lift_field<void*>(vt, 0x78))(obj_e8,
+            static_cast<void*>(&lift_field<uint8_t>(self, 0xE4)));
+    }
+
+    // Sub-object at +0xD8: set vtable, then thunk_MFC80_ord_1934.
+    lift_field<uint32_t>(self, 0xD8) = 0x0092A23Cu;
+    ext_006A5FF2();
+
+    // Sub-object at +0xD0: set vtable, then thunk_MFC80_ord_1934.
+    lift_field<uint32_t>(self, 0xD0) = 0x0092A23Cu;
+    ext_006A5FF2();
+
+    // Destroy member at +0x5C.
+    ext_006B0CD0();
+
+    // Final forward to thunk_MFC80_ord_760 on self.
+    ext_006A6310();
+}
+} // namespace lift_00448540
