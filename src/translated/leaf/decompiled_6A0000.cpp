@@ -2323,3 +2323,44 @@ void __thiscall fn_006ABF70(void* self, void* arg) {
     }
 }
 } // namespace lift_006ABF70
+
+// [0x006AA1B0] sub_006AA1B0 (163 bytes)
+namespace lift_006AA1B0 {
+// Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
+extern void __thiscall ext_006A9210(void* self, RECT* rc);
+// Callee 0x006A7C20 (sub_006A7C20): thiscall, one stack arg (current node); returns next node in eax.
+extern void* __thiscall ext_006A7C20(void* self, void* node);
+// Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
+extern RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out);
+// IAT slot (.rdata u32 0x006287A6) holding the USER32!PtInRect pointer.
+extern uint32_t mem_00925628;
+
+using PtInRectFn = BOOL(__stdcall*)(const RECT*, POINT);
+
+// @name ClientRectAdjust::findRectOwnerAtPoint
+// @class ClientRectAdjust
+// @summary Tests pt against the adjusted client rect's vertical span, then returns the first node in the +0x68 list whose adjusted client rect contains pt (NULL otherwise).
+// @field ClientRectAdjust +0x68 void* rectOwnerListHead
+void* __thiscall fn_006AA1B0(void* self, POINT* pt) {
+    RECT clientRect{};
+    ext_006A9210(self, &clientRect);
+    if (pt->y > clientRect.bottom || pt->y < clientRect.top) {
+        return nullptr;
+    }
+
+    auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+    void* node = lift_field<void*>(self, 0x68);
+    while (node != nullptr) {
+        RECT r{};
+        ext_006ACE20(node, nullptr, &r);
+        // Client rect edges are treated as inclusive; PtInRect expects exclusive right/bottom.
+        r.right += 1;
+        r.bottom += 1;
+        if (ptInRect(&r, *pt)) {
+            return node;
+        }
+        node = ext_006A7C20(self, node);
+    }
+    return nullptr;
+}
+} // namespace lift_006AA1B0
