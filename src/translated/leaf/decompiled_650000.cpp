@@ -4713,3 +4713,77 @@ void fn_0065BE20(void* self, DWORD arg) {
     }
 }
 } // namespace lift_0065BE20
+
+// [0x005127D0] sub_005127D0 (199 bytes)
+namespace lift_005127D0 {
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
+extern void ext_00661980(void* self);
+// IAT slot for MSVCP80 basic_string default constructor (thiscall).
+extern void* mem_00924FE8;
+// .rdata float constants (raw u32 bit patterns).
+extern int mem_0093F8EC;
+extern int mem_009324A4;
+extern int mem_009518E0;
+extern int mem_00940694;
+extern int mem_00932478;
+extern int mem_009518DC;
+extern int mem_009518D8;
+extern int mem_009518D4;
+extern int mem_0093C188;
+
+namespace {
+inline float rdata_f32(int raw) {
+    return std::bit_cast<float>(static_cast<uint32_t>(raw));
+}
+} // namespace
+
+// @name Chromosome::Descriptor::Descriptor
+// @class Chromosome::Descriptor
+// @summary Thiscall constructor: sets LoadableFromXML/Descriptor vtables, runs the PropertySource sub-object ctor at +0x4, default-constructs the std::string at +0x8, and initialises float/int defaults (0.1, 0.5, 0, 3, 0, 10, 0.2, 0.4, -8, 8, -4, 4).
+// @field Chromosome::Descriptor +0x00 uint32_t field_0x00
+// @field Chromosome::Descriptor +0x04 uint32_t field_0x04
+// @field Chromosome::Descriptor +0x08 uint8_t field_0x08
+// @field Chromosome::Descriptor +0x24 int32_t field_0x24
+// @field Chromosome::Descriptor +0x28 float field_0x28
+// @field Chromosome::Descriptor +0x2c float field_0x2c
+// @field Chromosome::Descriptor +0x30 float field_0x30
+// @field Chromosome::Descriptor +0x34 float field_0x34
+// @field Chromosome::Descriptor +0x38 float field_0x38
+// @field Chromosome::Descriptor +0x3c float field_0x3c
+// @field Chromosome::Descriptor +0x40 float field_0x40
+// @field Chromosome::Descriptor +0x44 float field_0x44
+// @field Chromosome::Descriptor +0x48 float field_0x48
+// @field Chromosome::Descriptor +0x4c float field_0x4c
+// @field Chromosome::Descriptor +0x50 int32_t field_0x50
+void fn_005127D0(void* self) {
+    // SEH frame push/pop (fs:[0]) and the exception-unwind cleanup are not
+    // representable in portable C++ and are omitted; no observable effect remains.
+
+    // Primary vtable (LoadableFromXML) at +0x0.
+    lift_field<uint32_t>(self, 0x00) = 0x00928EFC;
+
+    // Sub-object at +0x4 (PropertySource base): ctor stores its own vtable.
+    ext_00661980(static_cast<uint8_t*>(self) + 0x04);
+
+    // Descriptor vtables: primary at +0x0, secondary (PropertySource) at +0x4.
+    lift_field<uint32_t>(self, 0x00) = 0x0094F534;
+    lift_field<uint32_t>(self, 0x04) = 0x0094F4DC;
+
+    // Default-construct std::string at +0x8 via the MSVCP80 IAT slot.
+    using StringCtorFn = void (*)(void*);
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(static_cast<uint8_t*>(self) + 0x08);
+
+    lift_field<float>(self, 0x28) = rdata_f32(mem_0093F8EC);   // 0.1
+    lift_field<int32_t>(self, 0x24) = 0;
+    lift_field<float>(self, 0x2C) = rdata_f32(mem_009324A4);   // 0.5
+    lift_field<int32_t>(self, 0x50) = 3;
+    lift_field<float>(self, 0x30) = 0.0f;
+    lift_field<float>(self, 0x34) = rdata_f32(mem_009518E0);   // 10
+    lift_field<float>(self, 0x38) = rdata_f32(mem_00940694);   // 0.2
+    lift_field<float>(self, 0x3C) = rdata_f32(mem_00932478);   // 0.4
+    lift_field<float>(self, 0x40) = rdata_f32(mem_009518DC);   // -8
+    lift_field<float>(self, 0x44) = rdata_f32(mem_009518D8);   // 8
+    lift_field<float>(self, 0x48) = rdata_f32(mem_009518D4);   // -4
+    lift_field<float>(self, 0x4C) = rdata_f32(mem_0093C188);   // 4
+}
+} // namespace lift_005127D0
