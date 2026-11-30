@@ -2360,3 +2360,35 @@ void fn_00803C40(void* out, void* in) {
     *reinterpret_cast<float*>(o + 0x14) = 0.0f;
 }
 } // namespace lift_00803C40
+
+// [0x0080A750]
+namespace lift_0080A750 {
+extern uint32_t mem_00B62020;
+extern void ext_0080A720(void* desc);
+extern void* ext_0080AC50();
+extern uint32_t ext_0080B670(uint32_t size);
+extern uint32_t ext_0080B680(uint32_t dst_addr, uint32_t src_addr);
+extern void* ext_0080B6A0(void* dst, const void* src, size_t n);
+
+// @name appendToTlsBuffer
+// @summary Appends a string to the per-thread buffer, flushing once if full and truncating on overflow.
+void sub_0080A750(uint32_t str)
+{
+    if (mem_00B62020 == 0) return;
+    uint32_t* desc = (uint32_t*)ext_0080AC50();
+    bool first = true;
+    uint32_t total = ext_0080B670(str) + ext_0080B670(desc[1]);
+    while (total >= desc[0]) {
+        if (!first) {
+            uint32_t len = ext_0080B670(desc[1]);
+            ext_0080B6A0((void*)desc[1], (const void*)str, desc[0] - len);
+            ((char*)desc[1])[desc[0] - 1] = 0;
+            return;
+        }
+        first = false;
+        ext_0080A720(desc);
+        total = ext_0080B670(str) + ext_0080B670(desc[1]);
+    }
+    ext_0080B680(desc[1], str);
+}
+} // namespace lift_0080A750
