@@ -3065,3 +3065,22 @@ void* fn_007AD540(void* self, uint32_t size) {
     return ext_0078CF70(self, &local, size);
 }
 } // namespace lift_007AD540
+
+// [0x007ADD00] sub_007ADD00 (80 bytes)
+namespace lift_007ADD00 {
+// Known callee 0x0078D0C0: PoolAllocator::reallocate (Allocates a new aligned block of newSize bytes, copies min(newSize, old block's header size) bytes from oldPtr, then returns oldPtr to the pool; a null oldPtr just allocates.)
+extern void* ext_0078D0C0(void* self, void* allocator, void* oldPtr, uint32_t newSize);
+// Vtable address of the stack-local backing-allocator object passed to reallocate.
+extern int mem_009989E0;
+
+// @name PoolAllocator::reallocateWithStackBacking
+// @class PoolAllocator
+// @summary Reallocates a block via PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns reallocate's result.
+void* fn_007ADD00(void* self, void* oldPtr, uint32_t newSize) {
+    struct BackingAllocatorStub {
+        const void* vtable;
+    };
+    BackingAllocatorStub local{reinterpret_cast<const void*>(&mem_009989E0)};
+    return ext_0078D0C0(self, &local, oldPtr, newSize);
+}
+} // namespace lift_007ADD00
