@@ -895,3 +895,134 @@ extern int32_t sub_007EF6F0(uint32_t arg0, const float* p0, const float* p1, voi
     return 1;
 }
 } // namespace lift_007EF6F0
+
+// [0x007EFF60] sub_007EFF60 (509 bytes)
+namespace lift_007EFF60 {
+template <typename T>
+static inline T& field_ref(void* base, std::size_t off) {
+    return *reinterpret_cast<T*>(static_cast<std::uint8_t*>(base) + off);
+}
+
+// @name Unknown::updateIndexedTables_007EFF60
+// @class Unknown
+// @summary Fans out per-index values from three side tables (via this+0x1fc, this+0x19c, this+0x228) into a set of this's accumulator and copy fields.
+// @field Unknown +0x004 uint32_t field_0x004
+// @field Unknown +0x008 uint32_t field_0x008
+// @field Unknown +0x014 uint32_t field_0x014
+// @field Unknown +0x018 uint32_t field_0x018
+// @field Unknown +0x020 uint32_t field_0x020
+// @field Unknown +0x024 uint32_t field_0x024
+// @field Unknown +0x02c uint32_t field_0x02c
+// @field Unknown +0x030 uint32_t field_0x030
+// @field Unknown +0x038 uint32_t field_0x038
+// @field Unknown +0x03c uint32_t field_0x03c
+// @field Unknown +0x040 uint32_t field_0x040
+// @field Unknown +0x054 uint32_t field_0x054
+// @field Unknown +0x058 uint32_t field_0x058
+// @field Unknown +0x06c uint32_t field_0x06c
+// @field Unknown +0x0a8 uint32_t field_0x0a8
+// @field Unknown +0x0ac uint32_t field_0x0ac
+// @field Unknown +0x0b0 int32_t field_0x0b0
+// @field Unknown +0x0b4 uint32_t field_0x0b4
+// @field Unknown +0x0b8 uint32_t field_0x0b8
+// @field Unknown +0x0c4 uint32_t field_0x0c4
+// @field Unknown +0x0c8 uint32_t field_0x0c8
+// @field Unknown +0x0d0 uint32_t field_0x0d0
+// @field Unknown +0x0d4 uint32_t field_0x0d4
+// @field Unknown +0x0dc uint32_t field_0x0dc
+// @field Unknown +0x0e0 uint32_t field_0x0e0
+// @field Unknown +0x0e8 uint32_t field_0x0e8
+// @field Unknown +0x0ec uint32_t field_0x0ec
+// @field Unknown +0x0f4 uint32_t field_0x0f4
+// @field Unknown +0x0f8 uint32_t field_0x0f8
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x178 uint32_t field_0x178
+// @field Unknown +0x19c uint32_t* field_0x19c
+// @field Unknown +0x1bc int32_t field_0x1bc
+// @field Unknown +0x1c0 uint32_t field_0x1c0
+// @field Unknown +0x1cc uint32_t field_0x1cc
+// @field Unknown +0x1d8 uint32_t field_0x1d8
+// @field Unknown +0x1e4 uint32_t field_0x1e4
+// @field Unknown +0x1f0 uint32_t field_0x1f0
+// @field Unknown +0x1fc void* field_0x1fc
+// @field Unknown +0x228 uint32_t* field_0x228
+void fn_007EFF60(void* self, int32_t index) {
+    const std::ptrdiff_t i = index;
+
+    void* b = field_ref<void*>(self, 0x1fc);
+    uint32_t* a1 = field_ref<uint32_t*>(self, 0x228);
+    uint32_t* a2 = field_ref<uint32_t*>(b, 0x88);
+    uint32_t* a3 = field_ref<uint32_t*>(b, 0x94);
+    uint32_t* a4 = field_ref<uint32_t*>(self, 0x19c);
+
+    field_ref<uint32_t>(self, 0x110) = a1[i];
+
+    const uint32_t a2_val = a2[i];
+    field_ref<uint32_t>(self, 0xb8) = a2_val;
+    field_ref<uint32_t>(self, 0xc8) = a2_val;
+    field_ref<uint32_t>(self, 0xd4) = a2_val;
+    field_ref<uint32_t>(self, 0xe0) = a2_val;
+    field_ref<uint32_t>(self, 0xec) = a2_val;
+    field_ref<uint32_t>(self, 0xf8) = a2_val;
+
+    const uint32_t a3_val = a3[i];
+    field_ref<uint32_t>(self, 0xa8) = a3_val;
+
+    const uint32_t a4_val = a4[i];
+    field_ref<uint32_t>(self, 0xac) = a4_val;
+    field_ref<int32_t>(self, 0xb0) = static_cast<int32_t>(a2_val) / 4;
+    field_ref<uint32_t>(self, 0x58) = a4_val;
+    field_ref<uint32_t>(self, 0x40) = a3_val;
+
+    field_ref<uint32_t>(self, 0x54) = field_ref<uint32_t>(self, 0x160);
+    field_ref<uint32_t>(self, 0x3c) = field_ref<uint32_t>(self, 0x148);
+    field_ref<uint32_t>(self, 0x38) = field_ref<uint32_t>(self, 0x144);
+    field_ref<uint32_t>(self, 0x6c) = field_ref<uint32_t>(self, 0x178);
+
+    field_ref<uint32_t>(self, 0x18) = a2_val;
+    field_ref<uint32_t>(self, 0x24) = a2_val;
+    field_ref<uint32_t>(self, 0x30) = a2_val;
+    field_ref<uint32_t>(self, 0x08) = a2_val;
+
+    field_ref<uint32_t>(self, 0xb4) = field_ref<uint32_t>(b, 0x00);
+    field_ref<uint32_t>(self, 0xc4) = field_ref<uint32_t>(b, 0x34);
+    field_ref<uint32_t>(self, 0xd0) = field_ref<uint32_t>(b, 0x40);
+    field_ref<uint32_t>(self, 0xdc) = field_ref<uint32_t>(b, 0x4c);
+    field_ref<uint32_t>(self, 0xe8) = field_ref<uint32_t>(self, 0x1c0);
+    field_ref<uint32_t>(self, 0xf4) = field_ref<uint32_t>(self, 0x1d8);
+    field_ref<uint32_t>(self, 0x14) = field_ref<uint32_t>(self, 0x1cc);
+    field_ref<uint32_t>(self, 0x20) = field_ref<uint32_t>(self, 0x1e4);
+    field_ref<uint32_t>(self, 0x2c) = field_ref<uint32_t>(self, 0x1f0);
+    field_ref<uint32_t>(self, 0x04) = field_ref<uint32_t>(self, 0x114);
+
+    int32_t sum = 0;
+    const int32_t scale = field_ref<int32_t>(self, 0x1bc);
+    for (int32_t d = 0; d < index; ++d) {
+        const uint32_t v4 = a4[d];
+        field_ref<uint32_t>(self, 0x38) += v4 * 96u;
+        field_ref<uint32_t>(self, 0x54) += v4 * 4u;
+
+        const uint32_t v3 = a3[d];
+        field_ref<uint32_t>(self, 0x6c) += static_cast<uint32_t>(static_cast<int32_t>(v3) * scale) * 4u;
+        field_ref<uint32_t>(self, 0x3c) += v3 * 4u;
+
+        sum += static_cast<int32_t>(a2[d]);
+    }
+
+    field_ref<uint32_t>(self, 0xb4) += static_cast<uint32_t>(sum) << 6;
+    const uint32_t q = static_cast<uint32_t>(sum / 4) << 4;
+    field_ref<uint32_t>(self, 0xc4) += q;
+    field_ref<uint32_t>(self, 0xd0) += q;
+    field_ref<uint32_t>(self, 0xdc) += q;
+    field_ref<uint32_t>(self, 0xe8) = field_ref<uint32_t>(self, 0x1c0) + q;
+    field_ref<uint32_t>(self, 0xf4) = field_ref<uint32_t>(self, 0x1d8) + q;
+    field_ref<uint32_t>(self, 0x14) = field_ref<uint32_t>(self, 0x1cc) + q;
+    field_ref<uint32_t>(self, 0x20) = field_ref<uint32_t>(self, 0x1e4) + q;
+    field_ref<uint32_t>(self, 0x2c) = field_ref<uint32_t>(self, 0x1f0) + q;
+    field_ref<uint32_t>(self, 0x04) = field_ref<uint32_t>(self, 0x114) + q;
+}
+} // namespace lift_007EFF60
