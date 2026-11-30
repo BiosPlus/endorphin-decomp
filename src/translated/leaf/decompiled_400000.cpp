@@ -7429,3 +7429,141 @@ uint8_t __thiscall fn_0040D6A0(void* self, const void* str) {
     return ext_0040AE20(self, str);
 }
 } // namespace lift_0040D6A0
+
+// [0x0040F320]
+namespace lift_0040F320 {
+// @name CStringArray::SetSize
+// @class CStringArray
+// @summary Resizes the CStringArray to nNewSize elements, constructing or destructing CString elements as needed.
+// @field CStringArray +0x04 void* m_pData
+// @field CStringArray +0x08 int32_t m_nSize
+// @field CStringArray +0x0C int32_t m_nMaxSize
+// @field CStringArray +0x10 int32_t m_nGrowBy
+
+
+void ext_006A60EE(void);
+void ext_006A6118(void* p);
+void* ext_006A611E(size_t n);
+void* ext_006A6E8C(void* dst, int val, size_t n);
+void ext_0040F080(void* dst, size_t dstSize, const void* src, size_t srcSize);
+extern uintptr_t mem_009242F4;
+extern uintptr_t mem_009242FC;
+
+using ThiscallCtorDtor = void(__thiscall*)(void*);
+
+void __thiscall fn_0040F320(void* self, int32_t nNewSize, int32_t nGrowBy) {
+    if (nNewSize < 0) {
+        ext_006A60EE();
+    }
+
+    if (nGrowBy >= 0) {
+        lift_field<int32_t>(self, 0x10) = nGrowBy;
+    }
+
+    if (nNewSize == 0) {
+        void* pData = lift_field<void*>(self, 0x04);
+        if (pData != nullptr) {
+            int32_t nSize = lift_field<int32_t>(self, 0x08);
+            auto dtor = reinterpret_cast<ThiscallCtorDtor>(mem_009242F4);
+            for (int32_t i = 0; i < nSize; ++i) {
+                dtor(static_cast<uint8_t*>(pData) + 4 * i);
+            }
+            ext_006A6118(pData);
+            lift_field<void*>(self, 0x04) = nullptr;
+        }
+        lift_field<int32_t>(self, 0x0C) = 0;
+        lift_field<int32_t>(self, 0x08) = 0;
+        return;
+    }
+
+    void* pData = lift_field<void*>(self, 0x04);
+    if (pData == nullptr) {
+        int32_t nGrow = lift_field<int32_t>(self, 0x10);
+        int32_t nAllocSize = (nNewSize > nGrow) ? nNewSize : nGrow;
+        size_t nBytes = static_cast<size_t>(nAllocSize) * 4;
+        void* pNewData = ext_006A611E(nBytes);
+        lift_field<void*>(self, 0x04) = pNewData;
+        ext_006A6E8C(pNewData, 0, nBytes);
+
+        auto ctor = reinterpret_cast<ThiscallCtorDtor>(mem_009242FC);
+        for (int32_t i = 0; i < nNewSize; ++i) {
+            void* elem = static_cast<uint8_t*>(lift_field<void*>(self, 0x04)) + 4 * i;
+            if (elem != nullptr) {
+                ctor(elem);
+            }
+        }
+        lift_field<int32_t>(self, 0x0C) = nAllocSize;
+        lift_field<int32_t>(self, 0x08) = nNewSize;
+        return;
+    }
+
+    int32_t nMaxSize = lift_field<int32_t>(self, 0x0C);
+    if (nNewSize <= nMaxSize) {
+        int32_t nOldSize = lift_field<int32_t>(self, 0x08);
+        if (nNewSize > nOldSize) {
+            int32_t nDiff = nNewSize - nOldSize;
+            ext_006A6E8C(static_cast<uint8_t*>(pData) + 4 * nOldSize, 0, static_cast<size_t>(nDiff) * 4);
+            auto ctor = reinterpret_cast<ThiscallCtorDtor>(mem_009242FC);
+            for (int32_t i = 0; i < nNewSize - lift_field<int32_t>(self, 0x08); ++i) {
+                int32_t idx = lift_field<int32_t>(self, 0x08) + i;
+                void* elem = static_cast<uint8_t*>(lift_field<void*>(self, 0x04)) + 4 * idx;
+                if (elem != nullptr) {
+                    ctor(elem);
+                }
+            }
+            lift_field<int32_t>(self, 0x08) = nNewSize;
+        } else if (nOldSize > nNewSize) {
+            int32_t nDiff = nOldSize - nNewSize;
+            if (nDiff > 0) {
+                auto dtor = reinterpret_cast<ThiscallCtorDtor>(mem_009242F4);
+                for (int32_t i = 0; i < lift_field<int32_t>(self, 0x08) - nNewSize; ++i) {
+                    void* elem = static_cast<uint8_t*>(lift_field<void*>(self, 0x04)) + 4 * (nNewSize + i);
+                    dtor(elem);
+                }
+            }
+            lift_field<int32_t>(self, 0x08) = nNewSize;
+        }
+        return;
+    }
+
+    int32_t nGrow = lift_field<int32_t>(self, 0x10);
+    if (nGrow == 0) {
+        nGrow = lift_field<int32_t>(self, 0x08) / 8;
+        if (nGrow < 4) {
+            nGrow = 4;
+        } else if (nGrow > 0x400) {
+            nGrow = 0x400;
+        }
+    }
+
+    int32_t nNewMax = nGrow + nMaxSize;
+    if (nNewSize >= nNewMax) {
+        nNewMax = nNewSize;
+    }
+    if (nNewMax < nMaxSize) {
+        ext_006A60EE();
+    }
+
+    size_t nNewBytes = static_cast<size_t>(nNewMax) * 4;
+    void* pNewData = ext_006A611E(nNewBytes);
+    int32_t nOldSize = lift_field<int32_t>(self, 0x08);
+    ext_0040F080(pNewData, nNewBytes, lift_field<void*>(self, 0x04), static_cast<size_t>(nOldSize) * 4);
+
+    nOldSize = lift_field<int32_t>(self, 0x08);
+    ext_006A6E8C(static_cast<uint8_t*>(pNewData) + 4 * nOldSize, 0, static_cast<size_t>(nNewSize - nOldSize) * 4);
+
+    auto ctor = reinterpret_cast<ThiscallCtorDtor>(mem_009242FC);
+    for (int32_t i = 0; i < nNewSize - lift_field<int32_t>(self, 0x08); ++i) {
+        int32_t idx = lift_field<int32_t>(self, 0x08) + i;
+        void* elem = static_cast<uint8_t*>(pNewData) + 4 * idx;
+        if (elem != nullptr) {
+            ctor(elem);
+        }
+    }
+
+    ext_006A6118(lift_field<void*>(self, 0x04));
+    lift_field<void*>(self, 0x04) = pNewData;
+    lift_field<int32_t>(self, 0x0C) = nNewMax;
+    lift_field<int32_t>(self, 0x08) = nNewSize;
+}
+} // namespace lift_0040F320
