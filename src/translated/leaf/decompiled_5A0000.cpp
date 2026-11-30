@@ -8227,3 +8227,59 @@ void fn_005A3D40(void* self, const char* path) {
     ext_005B0D90(loader);
 }
 } // namespace lift_005A3D40
+
+// [0x005A45A0]
+namespace lift_005A45A0 {
+// Known callee 0x004ECB40: sub_004ECB40 (Copies or clones an object handle pair using vtable[0], queries vtable+0x70, writes result to out, and cleans up temporaries via vtable+0x78.)
+struct Pair_004ECB40 {
+    uint32_t value;
+    uint32_t owner;
+};
+extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
+
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast)
+extern void* ext_006A6E9E(void* in, int vfdelta, const void* src_type, const void* dst_type, int is_reference);
+
+// Known callee 0x005A3D40: Unknown::loadAndApplyTransforms (Initializes a local loader, loads the file at path, applies transforms to self, tears down the loader)
+extern void __thiscall ext_005A3D40(void* self, const char* path);
+
+// Data: std::string::c_str import slot (IAT) and RTTI descriptors used by the dynamic_cast.
+extern uint32_t mem_00924FF0;
+extern const char mem_00A2E2F8[];
+extern const char mem_00A434B0[];
+
+// @name Unknown::loadFromPairOwner_005A45A0
+// @class Unknown
+// @summary Clones an object handle pair from arg1, calls the owner's vfunc+0x60, releases the owner via vtable+0x78, then if the result dynamic-casts, loads the path from its string at +0x08 into self.
+void __thiscall fn_005A45A0(void* self, void* arg1) {
+    Pair_004ECB40 local{};
+    Pair_004ECB40* res = ext_004ECB40(arg1, &local);
+
+    // Owner from the clone; vfunc+0x60 is invoked on the owner with the pair pointer.
+    uint32_t owner = res->owner;
+    uint32_t owner_vt = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(owner));
+    auto vfunc_60 = reinterpret_cast<uint32_t(__thiscall*)(void*, Pair_004ECB40*)>(
+        *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(owner_vt) + 0x60));
+    uint32_t result = vfunc_60(reinterpret_cast<void*>(static_cast<uintptr_t>(owner)), res);
+
+    // Release the owner via vtable+0x78 (argument is &local), before the cast.
+    if (local.owner != 0) {
+        uint32_t owner_vt2 = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(local.owner));
+        auto vfunc_78 = reinterpret_cast<void(__thiscall*)(void*, Pair_004ECB40*)>(
+            *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(owner_vt2) + 0x78));
+        vfunc_78(reinterpret_cast<void*>(static_cast<uintptr_t>(local.owner)), &local);
+    }
+
+    if (result != 0) {
+        void* cast = ext_006A6E9E(reinterpret_cast<void*>(static_cast<uintptr_t>(result)), 0,
+                                  mem_00A2E2F8, mem_00A434B0, 0);
+        if (cast != nullptr) {
+            void* str = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(cast) + 0x08);
+            auto c_str = reinterpret_cast<const char* (__thiscall*)(void*)>(
+                static_cast<uintptr_t>(mem_00924FF0));
+            const char* path = c_str(str);
+            ext_005A3D40(self, path);
+        }
+    }
+}
+} // namespace lift_005A45A0
