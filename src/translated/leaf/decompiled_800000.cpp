@@ -2895,3 +2895,31 @@ int fn_00803DF0(float* out, int mask, int flag, void* base) {
     return (prod < minV) ? 1 : 0;
 }
 } // namespace lift_00803DF0
+
+// [0x00803F20] sub_00803F20 (91 bytes)
+namespace lift_00803F20 {
+// Known callee 0x00803DF0: accumulateMaskedWeightedVectors_00803DF0 (For each set bit k of mask, takes v = base[0xB8 + 4*(k+4*mask)], tracks min/max/sum of v, and adds v*row(k) into out[0..2] (row = base+24k, +12 if flag). Then scales out by 1/sum when sum != 0 and returns 1 if (-max*base[0x1B8]) < min, else 0.)
+extern int ext_00803DF0(float* out, int mask, int flag, void* base);
+
+// @name vectorFromBlockRow_00803F20
+// @summary If mask is nonzero, forwards to the masked accumulator with mask |= base->+0x1C4; otherwise copies the 3-float row selected by base->+0x1C0 (offset +12 when flag is set) into out and returns 1.
+// @field MaskedVectorBlock +0x1C0 int rowIndex
+// @field MaskedVectorBlock +0x1C4 int maskOrBits
+int fn_00803F20(float* out, int mask, int flag, void* base) {
+    unsigned char* b = static_cast<unsigned char*>(base);
+    if (mask != 0) {
+        int combined = mask | *reinterpret_cast<int*>(b + 0x1C4);
+        // Tail call into accumulateMaskedWeightedVectors_00803DF0.
+        return ext_00803DF0(out, combined, flag, base);
+    }
+    int idx = *reinterpret_cast<int*>(b + 0x1C0);
+    unsigned char* row = b + static_cast<std::intptr_t>(idx) * 24;
+    if (flag != 0) {
+        row += 12;
+    }
+    out[0] = *reinterpret_cast<float*>(row + 0);
+    out[1] = *reinterpret_cast<float*>(row + 4);
+    out[2] = *reinterpret_cast<float*>(row + 8);
+    return 1;
+}
+} // namespace lift_00803F20
