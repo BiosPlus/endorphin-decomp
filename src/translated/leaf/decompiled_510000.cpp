@@ -4932,3 +4932,90 @@ void __thiscall fn_0051D2D0(void* self, const float* arg1) {
     ext_0051D130(self, key, arg1);
 }
 } // namespace lift_0051D2D0
+
+// [0x0051FBB0]
+namespace lift_0051FBB0 {
+// @name destroy_0051FBB0
+// @summary Clears back-references in linked object, destroys three vectors and four embedded subobjects, and resets base vtable.
+// @field Self +0x00 uint32_t vtable
+// @field Self +0x0c uint8_t[0x5c] field_0x0c
+// @field Self +0x68 uint8_t[0x5c] field_0x68
+// @field Self +0xc4 uint8_t[0x60] field_0xc4
+// @field Self +0x124 uint32_t field_0x124
+// @field Self +0x128 uint32_t field_0x128
+// @field Self +0x12c uint32_t field_0x12c
+// @field Self +0x134 uint32_t field_0x134
+// @field Self +0x138 uint32_t field_0x138
+// @field Self +0x13c uint32_t field_0x13c
+// @field Self +0x140 uint8_t[0x14] field_0x140
+// @field Self +0x154 uint32_t field_0x154
+// @field Self +0x158 uint8_t[0x10] field_0x158
+// @field Self +0x15c uint32_t field_0x15c
+// @field Self +0x160 uint32_t field_0x160
+// @field Self +0x164 uint32_t field_0x164
+
+extern uint32_t mem_0095269c;
+extern uint32_t mem_00925134;
+
+void ext_0049ECB0(void* begin, void* end);
+void ext_006A5C5C(uint32_t ptr);
+void __thiscall ext_0051E560(void* self);
+void __thiscall ext_0051EC40(void* self);
+void __thiscall ext_0048B4C0(void* self);
+void __fastcall ext_0065F440(void* self);
+
+static void destroy_owner_vec(uint8_t* base, uint32_t offset) {
+    uint32_t begin = lift_field<uint32_t>(base, offset);
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(base, offset + 4);
+        for (uint32_t it = begin; it != end; it += 0xc0) {
+            ext_0051EC40(reinterpret_cast<void*>(it));
+        }
+        ext_006A5C5C(begin);
+    }
+    lift_field<uint32_t>(base, offset) = 0;
+    lift_field<uint32_t>(base, offset + 4) = 0;
+    lift_field<uint32_t>(base, offset + 8) = 0;
+}
+
+void __thiscall fn_0051FBB0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(base, 0x0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095269c));
+
+    uint32_t linked = lift_field<uint32_t>(base, 0x154);
+    if (linked != 0) {
+        uint8_t* linked_ptr = reinterpret_cast<uint8_t*>(linked);
+        uint32_t begin = lift_field<uint32_t>(linked_ptr, 0x120);
+        uint32_t end = lift_field<uint32_t>(linked_ptr, 0x124);
+        if (begin > end) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        for (uint32_t p = begin; p != end; p += 4) {
+            uint32_t elem = *reinterpret_cast<uint32_t*>(p);
+            lift_field<uint32_t>(reinterpret_cast<uint8_t*>(elem), 0x8c) = 0;
+        }
+        lift_field<uint32_t>(linked_ptr, 0x12c) = 0;
+    }
+
+    uint32_t vec_begin = lift_field<uint32_t>(base, 0x15c);
+    if (vec_begin != 0) {
+        uint32_t vec_end = lift_field<uint32_t>(base, 0x160);
+        ext_0049ECB0(reinterpret_cast<void*>(vec_begin), reinterpret_cast<void*>(vec_end));
+        ext_006A5C5C(lift_field<uint32_t>(base, 0x15c));
+    }
+    lift_field<uint32_t>(base, 0x15c) = 0;
+    lift_field<uint32_t>(base, 0x160) = 0;
+    lift_field<uint32_t>(base, 0x164) = 0;
+
+    ext_0051E560(base + 0x140);
+
+    destroy_owner_vec(base, 0x134);
+    destroy_owner_vec(base, 0x124);
+
+    ext_0048B4C0(base + 0xc4);
+    ext_0048B4C0(base + 0x68);
+    ext_0048B4C0(base + 0x0c);
+
+    ext_0065F440(self);
+}
+} // namespace lift_0051FBB0
