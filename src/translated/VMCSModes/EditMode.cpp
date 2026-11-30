@@ -1505,3 +1505,28 @@ void fn_004F41E0(void* self, void* arg) {
     ext_005B1870(geom);
 }
 } // namespace lift_004F41E0
+
+// [0x004F4370] VMCSModes::EditMode::vfunc_124
+namespace lift_004F4370 {
+extern void ext_004F40C0(void* self, void* geom, void* arg);
+extern void ext_005B1870(void* self);
+extern void ext_005B5810(void* geom, const float* v, int n);
+extern const float mem_009324A4;
+extern const float mem_00940690;
+extern const float mem_00940694;
+
+// @name VMCSModes::EditMode::vfunc_124
+// @class VMCSModes::EditMode
+// @summary Builds a temporary Geometry from three constants (0.5, 0.3, 0.2) with type 2, passes it with the argument to sub_004F40C0, then destroys it.
+// @field VMCSModes::EditMode +0x00 void* vtable
+void fn_004F4370(void* self, void* arg) {
+    float v[3];
+    v[0] = mem_009324A4;
+    v[1] = mem_00940690;
+    v[2] = mem_00940694;
+    alignas(8) unsigned char geom[0x50];
+    ext_005B5810(geom, v, 2);
+    ext_004F40C0(self, geom, arg);
+    ext_005B1870(geom);
+}
+} // namespace lift_004F4370
