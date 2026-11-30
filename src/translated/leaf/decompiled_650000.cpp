@@ -7062,3 +7062,83 @@ void __thiscall fn_0065F610(void* self, void* arg1, const void* arg2, void* arg3
     }
 }
 } // namespace lift_0065F610
+
+// [0x0065ECB0]
+namespace lift_0065ECB0 {
+extern void* ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last);
+extern void ext_004E5180(void* self);
+extern void ext_00661AE0(void* self);
+extern void* ext_0065DCB0(void* self);
+extern void* ext_0065EBD0(void* self, uint32_t a, uint32_t b, void* c);
+extern void ext_0065D460(void* self, uint32_t count);
+extern void ext_004E3480(void* self);
+extern void ext_0065D130(void* self);
+
+extern void* const mem_00925134;
+
+// @name sub_0065ECB0
+// @class Unknown
+// @summary Clears six 4-byte-element vectors and a list at +0x60, resets sub-objects at +0x6c/+0xcc and state flags, inserts a temporary element into the +0x60 list, updates +0x74/+0x78 cursor, and calls ext_0065D130.
+// @field Unknown +0x00 uint8_t[16] field_0x00
+// @field Unknown +0x10 uint8_t[16] field_0x10
+// @field Unknown +0x20 uint8_t[16] field_0x20
+// @field Unknown +0x30 uint8_t[16] field_0x30
+// @field Unknown +0x40 uint8_t[16] field_0x40
+// @field Unknown +0x50 uint8_t[16] field_0x50
+// @field Unknown +0x60 uint8_t[12] field_0x60
+// @field Unknown +0x6c uint8_t[96] field_0x6c
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0xcc uint8_t[96] field_0xcc
+// @field Unknown +0x12c uint8_t field_0x12c
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+void fn_0065ECB0(void* self) {
+    (void)&mem_00925134;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    static const size_t kVecOffsets[6] = { 0x00, 0x10, 0x20, 0x40, 0x30, 0x50 };
+    uint32_t sret_pair[2] = { 0u, 0u };
+
+    for (size_t i = 0; i < 6; ++i) {
+        void* vec = base + kVecOffsets[i];
+        uint32_t first = lift_field<uint32_t>(vec, 0x04);
+        uint32_t last = lift_field<uint32_t>(vec, 0x08);
+        (void)ext_00596660(vec, sret_pair, vec, first, vec, last);
+    }
+
+    void* list_head = base + 0x60;
+    ext_004E5180(list_head);
+    ext_00661AE0(base + 0x6c);
+    ext_00661AE0(base + 0xcc);
+
+    lift_field<uint8_t>(self, 0x12c) = 1;
+    lift_field<uint32_t>(self, 0x130) = 1;
+    lift_field<uint32_t>(self, 0x134) = 1;
+
+    uint8_t tmp_buf[0x60];
+    void* tmp_obj = ext_0065DCB0(tmp_buf);
+
+    uint32_t sentinel_addr = lift_field<uint32_t>(list_head, 0x04);
+    void* sentinel = reinterpret_cast<void*>(static_cast<uintptr_t>(sentinel_addr));
+    uint32_t sentinel_prev = lift_field<uint32_t>(sentinel, 0x04);
+
+    void* new_node = ext_0065EBD0(list_head, sentinel_addr, sentinel_prev, tmp_obj);
+    ext_0065D460(list_head, 1);
+
+    uint32_t new_node_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_node));
+    lift_field<uint32_t>(sentinel, 0x04) = new_node_addr;
+    void* new_node_prev = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(new_node, 0x04)));
+    lift_field<uint32_t>(new_node_prev, 0x00) = new_node_addr;
+
+    ext_004E3480(tmp_buf);
+
+    void* head_sentinel = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(list_head, 0x04)));
+    void* first_node = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(head_sentinel, 0x04)));
+    lift_field<void*>(self, 0x78) = first_node;
+    lift_field<void*>(self, 0x74) = list_head;
+    lift_field<uint32_t>(first_node, 0x08) = 0;
+
+    ext_0065D130(self);
+}
+} // namespace lift_0065ECB0
