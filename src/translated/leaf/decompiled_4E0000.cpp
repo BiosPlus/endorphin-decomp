@@ -5134,3 +5134,58 @@ void fn_004E8380(void* vec) {
     }
 }
 } // namespace lift_004E8380
+
+// [0x004E76B0] sub_004E76B0 (290 bytes)
+namespace lift_004E76B0 {
+// @name SortMedianPivot
+// @summary Pivot-selection step of an MSVC-style introsort over DWORD values: sorts 3 values with a sorting network, or for ranges > 40 elements takes a median-of-3 ninther of sampled positions and places the median at the mid pointer.
+
+// Compare-exchange: ensures *lo <= *hi (unsigned), matching the asm's `cmp; jae skip; swap`.
+static inline void sort2(DWORD* lo, DWORD* hi) {
+    if (*hi < *lo) {
+        DWORD t = *lo;
+        *lo = *hi;
+        *hi = t;
+    }
+}
+
+void fn_004E76B0(DWORD* first, DWORD* mid, DWORD* last) {
+    ptrdiff_t n = last - first;   // element count (signed, as in asm `sar eax, 2`)
+    if (n <= 40) {
+        // Sort three values: *first <= *mid <= *last
+        sort2(first, mid);
+        sort2(mid, last);
+        sort2(first, mid);
+        return;
+    }
+
+    // Large range: ninther-style median-of-3 over sample groups.
+    ptrdiff_t k = (n + 1) / 8;    // n > 40 so signed division equals the asm's shift
+    DWORD* a1 = first + k;        // first + k elements
+    DWORD* a2 = first + 2 * k;    // first + 2k elements
+
+    // Group 1: (first, first+k, first+2k)
+    sort2(first, a1);
+    sort2(a1, a2);
+    sort2(first, a1);
+
+    // Group 2: (mid-k, mid, mid+k)
+    DWORD* q = mid - k;
+    DWORD* r = mid + k;
+    sort2(q, mid);
+    sort2(mid, r);
+    sort2(q, mid);
+
+    // Group 3: (last-2k, last-k, last)
+    DWORD* s = last - k;
+    DWORD* t = last - 2 * k;
+    sort2(t, s);
+    sort2(s, last);
+    sort2(t, s);
+
+    // Median of the three group medians ends up at *mid.
+    sort2(a1, mid);
+    sort2(mid, s);
+    sort2(a1, mid);
+}
+} // namespace lift_004E76B0
