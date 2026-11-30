@@ -5635,3 +5635,110 @@ void __thiscall fn_00587A20(void* self, const void* key) {
     strDtor(tmp);
 }
 } // namespace lift_00587A20
+
+// [0x00587650]
+namespace lift_00587650 {
+// @name Unknown::initBaseWithStringsAndDefaults
+// @class Unknown
+// @summary Runs base init, sets vtable and string/state fields, and zeroes counters; initializes three std::string subobjects and float defaults (1.0 and 0.0).
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint8_t subobj_0x14
+// @field Unknown +0x30 uint8_t subobj_0x30
+// @field Unknown +0x4C uint8_t subobj_0x4c
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x69 uint8_t field_0x69
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint8_t field_0x8c
+// @field Unknown +0x8D uint8_t field_0x8d
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9C uint32_t field_0x9c
+// @field Unknown +0xA0 float field_0xa0
+// @field Unknown +0xA4 float field_0xa4
+// @field Unknown +0xA8 float field_0xa8
+// @field Unknown +0xAC float field_0xac
+// @field Unknown +0xB0 float field_0xb0
+// @field Unknown +0xB4 float field_0xb4
+// @field Unknown +0xB8 float field_0xb8
+// @field Unknown +0xBC float field_0xbc
+// @field Unknown +0xC0 float field_0xc0
+// @field Unknown +0xC4 float field_0xc4
+// @field Unknown +0xC8 float field_0xc8
+// @field Unknown +0xCC float field_0xcc
+// @field Unknown +0xD0 float field_0xd0
+// @field Unknown +0xD4 float field_0xd4
+// @field Unknown +0xD8 float field_0xd8
+// @field Unknown +0xDC float field_0xdc
+// @field Unknown +0xE0 uint8_t field_0xe0
+
+extern void* ext_00661980(void* self);
+extern int mem_00924FE8;
+
+using StringCtorFn = void* (*)(void* self);
+
+void* fn_00587650(void* self) {
+    ext_00661980(self);
+
+    lift_field<uint32_t>(self, 0x04) = 0x0095A19C;
+    lift_field<uint32_t>(self, 0x08) = 0x0095A1E4;
+    lift_field<uint32_t>(self, 0x0C) = 0x00953474;
+    lift_field<uint32_t>(self, 0x10) = 0;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    StringCtorFn string_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE8);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095AA8C;
+    lift_field<uint32_t>(self, 0x04) = 0x0095AA44;
+    lift_field<uint32_t>(self, 0x08) = 0x0095AA04;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095A9B4;
+    string_ctor(base + 0x14);
+    string_ctor(base + 0x30);
+    string_ctor(base + 0x4C);
+
+    lift_field<uint8_t>(self, 0x68) = 1;
+    lift_field<uint8_t>(self, 0x69) = 1;
+    lift_field<uint32_t>(self, 0x70) = 0;
+    lift_field<uint32_t>(self, 0x74) = 0;
+    lift_field<uint32_t>(self, 0x78) = 0;
+    lift_field<uint32_t>(self, 0x80) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint8_t>(self, 0x8D) = 0;
+    lift_field<uint32_t>(self, 0x90) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+    lift_field<uint8_t>(self, 0x8C) = 1;
+    lift_field<uint8_t>(self, 0xE0) = 1;
+
+    // x87 stores: 1.0 to +A0, 0.0 to A4..D4 (and D8), 1.0 to B4, C8, DC.
+    lift_field<float>(self, 0xA0) = 1.0f;
+    lift_field<float>(self, 0xA4) = 0.0f;
+    lift_field<float>(self, 0xA8) = 0.0f;
+    lift_field<float>(self, 0xAC) = 0.0f;
+    lift_field<float>(self, 0xB0) = 0.0f;
+    lift_field<float>(self, 0xB8) = 0.0f;
+    lift_field<float>(self, 0xBC) = 0.0f;
+    lift_field<float>(self, 0xC0) = 0.0f;
+    lift_field<float>(self, 0xC4) = 0.0f;
+    lift_field<float>(self, 0xCC) = 0.0f;
+    lift_field<float>(self, 0xD0) = 0.0f;
+    lift_field<float>(self, 0xD4) = 0.0f;
+    lift_field<float>(self, 0xD8) = 0.0f;
+    lift_field<float>(self, 0xB4) = 1.0f;
+    lift_field<float>(self, 0xC8) = 1.0f;
+    lift_field<float>(self, 0xDC) = 1.0f;
+
+    return self;
+}
+} // namespace lift_00587650
