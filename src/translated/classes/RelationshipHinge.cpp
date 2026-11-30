@@ -226,3 +226,86 @@ extern void __thiscall fn_00659090(void* self, void* arg0) {
     ext_007C9E50(ext_007C9C50(f64), 1);
 }
 } // namespace lift_00659090
+
+// [0x006591F0]
+namespace lift_006591F0 {
+// @name RelationshipHinge::vfunc_52
+// @class RelationshipHinge
+// @summary Updates hinge relationship state, transforms, and resets buffered fields
+// @field RelationshipHinge +0x64 uint32_t field_0x64
+// @field RelationshipHinge +0x68 uint32_t field_0x68
+// @field RelationshipHinge +0x6c uint32_t field_0x6c
+
+
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
+extern void ext_007C9500(uint32_t arg0, float x, float y, float z);
+extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1);
+extern void __thiscall ext_00645A00(void* self);
+extern uint32_t ext_007C9C50(uint32_t arg0);
+extern void ext_007C9ED0(void* self);
+
+static uint32_t read_nested_u32(uint8_t* ptr) {
+    if (!ptr) return 0;
+    uint8_t* p1 = *reinterpret_cast<uint8_t**>(ptr + 0x158);
+    uint8_t* p2 = *reinterpret_cast<uint8_t**>(p1 + 0xAC);
+    uint32_t* p3 = *reinterpret_cast<uint32_t**>(p2 + 0xA4);
+    return *p3;
+}
+
+void __thiscall fn_006591F0(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* a0 = static_cast<uint8_t*>(arg0);
+
+    *reinterpret_cast<uint32_t*>(s + 0x6C) = 1;
+
+    uint32_t valA = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x228));
+    *reinterpret_cast<uint32_t*>(s + 0x68) = valA;
+
+    uint32_t valB = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x22C));
+
+    uint32_t f64 = *reinterpret_cast<uint32_t*>(s + 0x64);
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f64))), valB, valA);
+
+    void* sub4 = a0 + 4;
+    uintptr_t vtable4 = *reinterpret_cast<uintptr_t*>(sub4);
+    typedef uintptr_t (__thiscall *VFunc14)(void*, uint32_t);
+    uintptr_t mat = (*reinterpret_cast<VFunc14*>(vtable4 + 0x14))(sub4, arg1);
+
+    float r3_0[4], r3_1[4], r3_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_0), 3);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_1), 3);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_2), 3);
+    ext_007C9500(ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64)), r3_2[0], r3_1[1], r3_0[2]);
+
+    float r1_0[4], r1_1[4], r1_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_0), 1);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_1), 1);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_2), 1);
+
+    float r0_0[4], r0_1[4], r0_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_0), 0);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_1), 0);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_2), 0);
+
+    ext_007C9720(
+        ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64)),
+        r0_2[0], r0_1[1], r0_0[2],
+        r1_2[0], r1_1[1], r1_0[2]
+    );
+
+    ext_00645A00(self);
+
+    uint32_t off160 = ext_007C9C50(*reinterpret_cast<uint32_t*>(s + 0x64));
+    ext_007C9ED0(reinterpret_cast<void*>(static_cast<uintptr_t>(off160)));
+
+    uintptr_t vtable_self = *reinterpret_cast<uintptr_t*>(s);
+    typedef void (__thiscall *VFuncCC)(void*, void*);
+    (*reinterpret_cast<VFuncCC*>(vtable_self + 0xCC))(self, arg0);
+
+    vtable_self = *reinterpret_cast<uintptr_t*>(s);
+    typedef void (__thiscall *VFunc00)(void*);
+    (*reinterpret_cast<VFunc00*>(vtable_self))(self);
+}
+} // namespace lift_006591F0
