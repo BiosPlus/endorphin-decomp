@@ -105,3 +105,29 @@ DWORD fn_004ED400(void* self, DWORD arg1, DWORD arg2) {
     return arg2;
 }
 } // namespace lift_004ED400
+
+// [0x004EC6B0] CharacterSelection::vfunc_3_off_4 (47 bytes)
+namespace lift_004EC6B0 {
+// Callee 0x00640110 (thiscall: receiver = arg, one stack arg, callee-cleans): findOrCreateChild.
+extern void* __thiscall ext_00640110(void* self, void* name);
+// Callee 0x00640A50 (cdecl, two stack args, caller-cleans): formats int into child name.
+extern void __cdecl ext_00640A50(void* obj, int32_t value);
+// Callee 0x00692A80 (thiscall: receiver = this, one stack arg, callee-cleans): ValuePtrArrayObject::vfunc_3_off_4.
+extern void __thiscall ext_00692A80(void* self, void* arg);
+extern uint32_t mem_00A9F848;
+
+// @name CharacterSelection::vfunc_3_off_4
+// @class CharacterSelection
+// @summary Finds or creates a child named by the global at mem_00A9F848, formats this+0x34 into it, then forwards arg to ValuePtrArrayObject::vfunc_3_off_4.
+// @field CharacterSelection +0x34 int32_t field_0x34
+void __thiscall fn_004EC6B0(void* self, void* arg) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* nameArg = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F848));
+
+    void* child = ext_00640110(arg, nameArg);
+    int32_t value = *reinterpret_cast<int32_t*>(base + 0x34);
+    ext_00640A50(child, value);
+
+    ext_00692A80(self, arg);
+}
+} // namespace lift_004EC6B0

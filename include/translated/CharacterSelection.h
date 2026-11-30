@@ -15,6 +15,7 @@ struct CharacterSelection_Fields {
     // +0x10  DWORD                    field_0x10  (evidence: 0x004ED400)
     // +0x18  void*                    field_0x18  (evidence: 0x004ED400)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x004EC9B0)
+    // +0x34  int32_t                  field_0x34  (evidence: 0x004EC6B0)
     // +0x3C  DWORD                    field_0x3c  (evidence: 0x004ED400)
     // +0x40  DWORD                    field_0x40  (evidence: 0x004ED400)
     // +0x44  DWORD                    field_0x44  (evidence: 0x004ED400)
