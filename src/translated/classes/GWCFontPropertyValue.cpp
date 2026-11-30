@@ -110,3 +110,108 @@ void* fn_006B4760(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
     return arg1;
 }
 } // namespace lift_006B4760
+
+// [0x006B4630] GWCFontPropertyValue::vfunc_1 (299 bytes)
+namespace lift_006B4630 {
+// Known callee 0x006B12F0: roundDoubleToInt (Truncates x via ext_006A6DE0, then corrects to the nearest integer (ties away from zero, NaN/zero take the -1 branch).)
+extern int32_t ext_006B12F0(double x);
+
+// IAT slots (call [slot] in the original).
+extern void* mem_00924094;  // GDI32!GetObjectA
+extern void* mem_009240FC;  // GDI32!GetDeviceCaps
+extern void* mem_009242FC;  // MFC80!ord_310 (CStringT ctor)
+extern void* mem_00924410;  // MFC80!ord_2322 (CStringT::Format, cdecl with this as first stack arg)
+extern void* mem_0092431C;  // MFC80!ord_2902 (thiscall, (this, rect, flags))
+extern void* mem_00924300;  // MFC80!ord_876  (CStringT::operator LPCTSTR)
+extern void* mem_009242F4;  // MFC80!ord_578  (CStringT dtor)
+
+// .rdata constants.
+extern const double mem_00991A60;  // double 72.0 (points per inch)
+extern const char mem_00991A50[];  // "%s (%d pts)"
+
+// @name GWCFontPropertyValue::vfunc_1
+// @class GWCFontPropertyValue
+// @summary If +0x04 is 'n' or 'x' and the font object at +0x40 has a handle, derives the point size from its LOGFONT and the screen LOGPIXELSY, formats "<face> (<pts> pts)" into a CString, and passes it to arg1's vfunc[28]; vfunc[14] on arg1 is called before and after when +0x48 is set.
+// @field GWCFontPropertyValue +0x04 uint32_t field_0x04
+// @field GWCFontPropertyValue +0x40 void* field_0x40
+// @field GWCFontPropertyValue +0x44 int32_t field_0x44
+// @field GWCFontPropertyValue +0x48 uint8_t field_0x48
+void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4,
+                 uint32_t arg5, uint32_t arg6, uint32_t arg7) {
+    using GetObjectAFn = int(__stdcall*)(void*, int, void*);
+    using GetDeviceCapsFn = int(__stdcall*)(void*, int);
+    using CStringCtorFn = void(__thiscall*)(void*);
+    using CStringFormatFn = void(__cdecl*)(void*, const char*, const char*, int32_t);
+    using CStringLoadFn = uintptr_t(__thiscall*)(void*, void*, uint32_t);
+    using CStringGetStrFn = const char*(__thiscall*)(void*);
+    using CStringDtorFn = void(__thiscall*)(void*);
+    using VfnInt1 = int32_t(__thiscall*)(void*, int32_t);
+    using VfnStr1 = void(__thiscall*)(void*, const char*);
+
+    // Stack slots arg2..arg7 are reused as scratch (arg2 is biased by +2 first).
+    uint32_t scratch[6] = {arg2 + 2, arg3, arg4, arg5, arg6, arg7};
+
+    const uint32_t type = lift_field<uint32_t>(self, 0x04);
+    if (type != 0x6E && type != 0x78) {
+        return;
+    }
+
+    void* fontObj = lift_field<void*>(self, 0x40);
+    const uint32_t hfont = lift_field<uint32_t>(fontObj, 0x04);
+    if (hfont == 0) {
+        return;
+    }
+
+    uint8_t logfont[0x3C] = {};
+    auto getObjectA = *reinterpret_cast<GetObjectAFn*>(&mem_00924094);
+    getObjectA(reinterpret_cast<void*>(static_cast<uintptr_t>(hfont)), 0x3C, logfont);
+
+    const uint32_t hdc = lift_field<uint32_t>(arg1, 0x08);
+    auto getDeviceCaps = *reinterpret_cast<GetDeviceCapsFn*>(&mem_009240FC);
+    const int32_t ppi = getDeviceCaps(reinterpret_cast<void*>(static_cast<uintptr_t>(hdc)), 90);
+
+    // lfHeight * 72 / ppi, as x87 computed it: lfHeight / (ppi / 72.0).
+    const double k72 = *reinterpret_cast<const double*>(&mem_00991A60);
+    const int32_t lfHeight = lift_field<int32_t>(logfont, 0x00);
+    const double ptsExact = static_cast<double>(lfHeight) /
+                            (static_cast<double>(ppi) / k72);
+    const int32_t size = ext_006B12F0(ptsExact);
+    const int32_t pts = (size ^ (size >> 31)) - (size >> 31);  // abs(size)
+
+    uint32_t cstrStorage = 0;
+    void* cstr = &cstrStorage;
+    auto cstrCtor = *reinterpret_cast<CStringCtorFn*>(&mem_009242FC);
+    cstrCtor(cstr);
+
+    auto cstrFormat = *reinterpret_cast<CStringFormatFn*>(&mem_00924410);
+    const char* faceName = reinterpret_cast<const char*>(logfont + 0x1C);
+    cstrFormat(cstr, mem_00991A50, faceName, pts);
+
+    const uint8_t flag = lift_field<uint8_t>(self, 0x48);
+    const int32_t fieldValue = lift_field<int32_t>(self, 0x44);
+
+    // ebp in the original: vfunc[14] result when flagged, otherwise the DPI.
+    int32_t ebp = ppi;
+    if (flag != 0) {
+        void** vt = *reinterpret_cast<void***>(arg1);
+        ebp = reinterpret_cast<VfnInt1>(vt[0x38 / sizeof(void*)])(arg1, fieldValue);
+    }
+
+    auto cstrLoad = *reinterpret_cast<CStringLoadFn*>(&mem_0092431C);
+    (void)cstrLoad(cstr, scratch, 0x8024);
+
+    auto cstrGetStr = *reinterpret_cast<CStringGetStrFn*>(&mem_00924300);
+    const char* text = cstrGetStr(cstr);
+
+    void** vt = *reinterpret_cast<void***>(arg1);
+    reinterpret_cast<VfnStr1>(vt[0x70 / sizeof(void*)])(arg1, text);
+
+    if (flag != 0) {
+        void** vt2 = *reinterpret_cast<void***>(arg1);
+        reinterpret_cast<VfnInt1>(vt2[0x38 / sizeof(void*)])(arg1, ebp);
+    }
+
+    auto cstrDtor = *reinterpret_cast<CStringDtorFn*>(&mem_009242F4);
+    cstrDtor(cstr);
+}
+} // namespace lift_006B4630
