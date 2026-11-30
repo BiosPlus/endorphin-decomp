@@ -5298,3 +5298,47 @@ void __stdcall fn_0044A1E0(void* editCtrl, void* sliderCtrl) {
     ((DtorFn)mem_009242F4)(&strBuf);
 }
 } // namespace lift_0044A1E0
+
+// [0x00444660]
+namespace lift_00444660 {
+extern void* mem_00AED9D0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925694;
+
+extern void* __thiscall ext_0052ADA0(void* self, void* str);
+extern uintptr_t __thiscall ext_0066A180(void* self);
+
+// @name initTreeViewColors
+// @summary Sets text, line, and background colors on a TreeView control from theme settings.
+// @field TreeCtrl +0x17c uintptr_t field_0x17c
+void __thiscall sub_00444660(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using SendMessageAFn = uintptr_t(__stdcall*)(uintptr_t, uint32_t, uintptr_t, uintptr_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+
+    void* theme_mgr = mem_00AED9D0;
+    uintptr_t hwnd = lift_field<uintptr_t>(self, 0x17c);
+
+    uint8_t str1[0x1c];
+    str_ctor(str1, reinterpret_cast<const char*>(0x009328F8));
+    void* color_obj1 = ext_0052ADA0(theme_mgr, str1);
+    str_dtor(str1);
+    uintptr_t fg_color = ext_0066A180(color_obj1);
+
+    send_msg(hwnd, 0x111e, 0, fg_color);
+    send_msg(hwnd, 0x1128, 0, fg_color);
+
+    uint8_t str2[0x1c];
+    str_ctor(str2, reinterpret_cast<const char*>(0x009328E8));
+    void* color_obj2 = ext_0052ADA0(theme_mgr, str2);
+    str_dtor(str2);
+    uintptr_t bg_color = ext_0066A180(color_obj2);
+
+    send_msg(hwnd, 0x111d, 0, bg_color);
+}
+} // namespace lift_00444660

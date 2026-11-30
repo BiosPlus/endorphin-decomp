@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct TreeCtrl_Fields {
     // +0x20  uint32_t                 hWnd  (evidence: 0x00422E00, 0x004275C0)
+    // +0x17C uintptr_t                field_0x17c  (evidence: 0x00444660)
 };
 } // namespace lifted_layout
