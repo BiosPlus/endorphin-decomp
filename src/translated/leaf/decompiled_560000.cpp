@@ -4906,3 +4906,54 @@ void* __thiscall sub_00567300(void* self, void* os) {
     return stream_manip(s, endl_fn);
 }
 } // namespace lift_00567300
+
+// [0x00567670] sub_00567670 (266 bytes)
+namespace lift_00567670 {
+extern void* ext_00435D00(void* os, const char* str);
+
+extern const char mem_00958D1C[];  // "    "
+extern const char mem_0092AB78[];  // " " (0x00000020)
+extern void* mem_00924E94;         // std::operator<<(ostream&, const std::string&)
+extern void* mem_00924E90;         // std::endl
+extern void* mem_00924E98;         // std::ostream::operator<<(ostream& (*)(ostream&))
+extern int mem_00925134;           // _invalid_parameter_noinfo
+
+using OStreamStrFn = void* (__cdecl*)(void* os, void* str);
+using OStreamManipFn = void* (__thiscall*)(void* os, void* manip);
+
+// @name TreeNode::dumpHierarchy
+// @class TreeNode
+// @summary Recursively prints a node's name and its children's names to an ostream, then recurses into each child.
+// @field TreeNode +0x08 uint8_t field_0x08
+// @field TreeNode +0x28 void** childrenBegin
+// @field TreeNode +0x2c void** childrenEnd
+void __thiscall fn_00567670(void* self, void* os, void* node) {
+    (void)&mem_00925134;
+
+    void** begin = lift_field<void**>(node, 0x28);
+    void** end = lift_field<void**>(node, 0x2c);
+
+    if (begin != nullptr && (end - begin) != 0) {
+        auto writeStdStr = reinterpret_cast<OStreamStrFn>(mem_00924E94);
+        auto writeManip = reinterpret_cast<OStreamManipFn>(mem_00924E98);
+
+        void* out = ext_00435D00(os, mem_00958D1C);
+        out = writeStdStr(out, static_cast<uint8_t*>(node) + 0x08);
+        ext_00435D00(out, mem_0092AB78);
+
+        for (void** it = begin; it != end; ++it) {
+            void* child = *it;
+            void* childOut = writeStdStr(os, static_cast<uint8_t*>(child) + 0x08);
+            ext_00435D00(childOut, mem_0092AB78);
+        }
+
+        writeManip(os, mem_00924E90);
+    }
+
+    for (void** it = lift_field<void**>(node, 0x28);
+         it != lift_field<void**>(node, 0x2c);
+         ++it) {
+        fn_00567670(self, os, *it);
+    }
+}
+} // namespace lift_00567670
