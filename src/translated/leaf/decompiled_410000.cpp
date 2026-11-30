@@ -5381,3 +5381,46 @@ void __thiscall fn_00415720(void* self, const char* src, uint32_t arg) {
     ext_006A5C5C(heapBuf);
 }
 } // namespace lift_00415720
+
+// [0x0041B140]
+namespace lift_0041B140 {
+extern void ext_0041ACE0(void* self);
+extern void ext_0041AFF0(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name Container::clearAll
+// @class Container
+// @summary Frees three owned buffers (zeroing their begin/end/cap triples) and destroys the sub-objects at +0x44, +0x18, +0x0C and +0x00.
+// @field Container +0x58 void* bufC_begin
+// @field Container +0x5C void* bufC_end
+// @field Container +0x60 void* bufC_cap
+// @field Container +0x38 void* bufB_begin
+// @field Container +0x3C void* bufB_end
+// @field Container +0x40 void* bufB_cap
+// @field Container +0x28 void* bufA_begin
+// @field Container +0x2C void* bufA_end
+// @field Container +0x30 void* bufA_cap
+void fn_0041B140(void* self)
+{
+    char* base = static_cast<char*>(self);
+    void** p;
+
+    p = reinterpret_cast<void**>(base + 0x58);
+    if (p[0]) ext_006A5C5C(p[0]);
+    p[0] = nullptr; p[1] = nullptr; p[2] = nullptr;
+
+    ext_0041AFF0(base + 0x44);
+
+    p = reinterpret_cast<void**>(base + 0x38);
+    if (p[0]) ext_006A5C5C(p[0]);
+    p[0] = nullptr; p[1] = nullptr; p[2] = nullptr;
+
+    p = reinterpret_cast<void**>(base + 0x28);
+    if (p[0]) ext_006A5C5C(p[0]);
+    p[0] = nullptr; p[1] = nullptr; p[2] = nullptr;
+
+    ext_0041ACE0(base + 0x18);
+    ext_0041ACE0(base + 0x0C);
+    ext_0041ACE0(base);
+}
+} // namespace lift_0041B140

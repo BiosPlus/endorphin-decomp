@@ -39,12 +39,21 @@ struct Container_Fields {
     // +0x20  void*                    hwnd  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 tree2_size  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint8_t[12]              checked_vector  (evidence: 0x0047B1E0)
-    // +0x28  uint32_t*                begin  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
-    // +0x2C  uint32_t*                end  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
+    // +0x28  uint32_t*                begin  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    bufA_begin  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  void*                    bufA_end  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t*                end  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  void*                    bufA_cap  (evidence: 0x0041B140)
     // +0x34  uint32_t                 selected  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0)
+    // +0x38  void*                    bufB_begin  (evidence: 0x0041B140)
+    // +0x3C  void*                    bufB_end  (evidence: 0x0041B140)
+    // +0x40  void*                    bufB_cap  (evidence: 0x0041B140)
     // +0x54  uint32_t**               vec_begin  (evidence: 0x00408B90)
-    // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90)
-    // +0x60  void*                    head  (evidence: 0x006A8760)
+    // +0x58  void*                    bufC_begin  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  void*                    bufC_end  (evidence: 0x0041B140)
+    // +0x60  void*                    bufC_cap  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void*                    head  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x60
     // +0x64  void*                    tail  (evidence: 0x006A8760)
     // +0x68  void*                    current  (evidence: 0x006A8760)
     // +0x74  uint8_t[0x14]            itemsArray  (evidence: 0x006A8760)
