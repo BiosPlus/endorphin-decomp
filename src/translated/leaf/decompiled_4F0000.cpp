@@ -3861,3 +3861,41 @@ void fn_004FFFE0(void* self) {
     mem_00AEB918 = 0;
 }
 } // namespace lift_004FFFE0
+
+// [0x004FFEF0]
+namespace lift_004FFEF0 {
+// @name Unknown::sub_004FFEF0
+// @class Unknown
+// @summary Conditionally logs a field from subobject +0x13c, passes it to subobject +0xa4, and forwards +0xa4.
+// @field Unknown +0xa4 void* subobject_a4
+// @field Unknown +0x13c void* subobject_13c
+
+
+extern int __thiscall ext_00508BA0(void* self);
+extern void* __cdecl ext_00435D00(void* os, const void* str);
+extern void* __thiscall ext_00508BC0(void* self, int32_t val);
+extern void __thiscall ext_0050AD20(void* self);
+
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E5C;
+extern void* mem_00924E98;
+extern const char mem_0094EDAC[];
+
+extern void __thiscall fn_004FFEF0(void* self, uint8_t flag) {
+    void* sub_a4 = reinterpret_cast<uint8_t*>(self) + 0xa4;
+    if (flag != 0) {
+        if (ext_00508BA0(sub_a4) != 0) {
+            void* sub_13c = lift_field<void*>(self, 0x13c);
+            int32_t val = lift_field<int32_t>(sub_13c, 0x8);
+            void* os = ext_00435D00(mem_00924FA0, mem_0094EDAC);
+            auto fn_out_int = reinterpret_cast<void* (__thiscall*)(void*, int32_t)>(mem_00924E5C);
+            os = fn_out_int(os, val);
+            auto fn_out_endl = reinterpret_cast<void* (__thiscall*)(void*, void*)>(mem_00924E98);
+            fn_out_endl(os, mem_00924E90);
+            ext_00508BC0(sub_a4, val);
+        }
+    }
+    ext_0050AD20(sub_a4);
+}
+} // namespace lift_004FFEF0
