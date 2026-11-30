@@ -4187,3 +4187,39 @@ void fn_00521360(void* self)
     ext_0065F440(p);
 }
 } // namespace lift_00521360
+
+// [0x00526BE0] sub_00526BE0 (125 bytes)
+namespace lift_00526BE0 {
+// Known callee 0x00506090: Unknown::Destructor_00506090 (Destructor that sets the vtable, destroys the container at +0x20, destroys the std::string at +0x4, and calls the base destructor.)
+extern void ext_00506090(void* self);
+// Known callee 0x005069B0: Unknown::resetEntryBuffers (Frees the pointer at +0x34 and +0x24, destroys and frees the 0x24-byte entry ranges at +0x14/+0x18 and +0x04/+0x08, then nulls all those slots.)
+extern void ext_005069B0(void* self);
+// Known callee 0x008703A0: OwnedPointerRange::clearAndFreeCheckedThunk (Stores the rdata tag "`sa" at the object's first slot, advances self by 4, and tail-calls clearAndFreeChecked.)
+extern void ext_008703A0(void* self);
+extern int mem_00924FF4;
+
+// @name Unknown::initAndTeardownSubobjects_00526BE0
+// @class Unknown
+// @summary Sets the vtable, releases the std::string at +0xA4 via its MSVCP80 IAT slot, resets the entry buffers at +0x60, clears the OwnedPointerRanges at +0x4C and +0x38, then runs the destructor on self.
+// @field Unknown +0x00 u32 vtable
+// @field Unknown +0x38 OwnedPointerRange range_0x38
+// @field Unknown +0x4C OwnedPointerRange range_0x4c
+// @field Unknown +0x60 u8 field_0x60
+// @field Unknown +0xA4 std::string field_0xa4
+void fn_00526BE0(void* self) {
+    // The SEH frame setup/teardown (fs:[0] chain, state numbers) is compiler EH bookkeeping and is omitted.
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x94F6CCu;
+
+    auto string_release = reinterpret_cast<void(__thiscall*)(void*)>(
+        static_cast<uintptr_t>(mem_00924FF4));
+    string_release(base + 0xA4);
+
+    ext_005069B0(base + 0x60);
+    ext_008703A0(base + 0x4C);
+    ext_008703A0(base + 0x38);
+
+    ext_00506090(self);
+}
+} // namespace lift_00526BE0
