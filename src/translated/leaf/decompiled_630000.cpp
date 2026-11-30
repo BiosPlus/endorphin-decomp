@@ -3196,3 +3196,44 @@ void fn_0063B590(void* self, const char* a1) {
     strDtor(tmp);
 }
 } // namespace lift_0063B590
+
+// [0x0063B640] sub_0063B640 (165 bytes)
+namespace lift_0063B640 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B52AB0; // init-guard flags (bit 0 = initialization started)
+extern int mem_00B52AAC; // static object storage (first DWORD = vtable pointer)
+extern int mem_00924FE4; // IAT slot: MSVCP80 basic_string(const char*) constructor
+extern int mem_00924FF4; // IAT slot: MSVCP80 basic_string destructor
+
+typedef void(__thiscall* StringCtorFn)(void* self, const char* s);
+typedef void(__thiscall* StringDtorFn)(void* self);
+
+// @name Unknown::InsertNameIntoSortedVectorOrThrow_0063B640
+// @class Unknown
+// @summary Builds a std::string from name, inserts it into the sorted vector owned by self with the lazily-initialized static object at mem_00B52AAC as the second argument and a3 = true (throwing on duplicates), then destroys the temporary string.
+// @field Unknown +0x00 void* sortedVector
+
+void fn_0063B640(void* self, const char* name) {
+    // One-time init of the static object at mem_00B52AAC (guard bit 0 of mem_00B52AB0).
+    if ((mem_00B52AB0 & 1) == 0) {
+        mem_00B52AB0 |= 1;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B52AAC), 0);
+        mem_00B52AAC = 0x0097A5FC;
+    }
+
+    // Temporary MSVC-layout std::string (0x1C bytes) built from name via the IAT ctor.
+    alignas(8) unsigned char tmp[0x1C];
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(tmp, name);
+
+    // The sorted vector is the first field of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, reinterpret_cast<void*>(&mem_00B52AAC), true);
+
+    // The original SEH frame (fs:[0] push/restore) is EH plumbing and is not reproduced;
+    // the destructor runs on the normal return path only.
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_0063B640
