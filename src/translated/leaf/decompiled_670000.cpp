@@ -7815,3 +7815,65 @@ void fn_0067BA20(void* self, const float* axis, float angle) {
     ext_006936D0(quat, self);
 }
 } // namespace lift_0067BA20
+
+// [0x00673960] sub_00673960 (325 bytes)
+namespace lift_00673960 {
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+
+// Separator literal at .rdata 0x0092AB70 (contents not dumped; referenced by address).
+extern const char mem_0092AB70[];
+
+// MSVCP80 import slots used by the original std::string ops (ctor/dtor/op+/op+=/op=).
+// Replaced by native std::string operations; referenced here only so the
+// original global set is accounted for (metadata, not a real access).
+extern int mem_00924ECC;
+extern int mem_00924FD0;
+extern int mem_00924FD8;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+
+// @name Unknown::buildChainString_00673960
+// @class Unknown
+// @summary Builds a std::string from this node's string prefix, optional int suffix, and a walk of the +0x38 child chain; returns out.
+// @field Unknown +0x00 std::string prefix
+// @field Unknown +0x38 void* child
+// @field Unknown +0x3c int32_t value
+std::string* fn_00673960(void* self, std::string* out) {
+    (void)&mem_00924ECC; (void)&mem_00924FD0; (void)&mem_00924FD8; (void)&mem_00924FDC;
+    (void)&mem_00924FE0; (void)&mem_00924FE8; (void)&mem_00924FF4;
+
+    const auto child_of = [](const void* n) -> void* {
+        return lift_field<void*>(const_cast<void*>(n), 0x38);
+    };
+
+    void* child = child_of(self);
+    if (child == nullptr) {
+        new (out) std::string();
+        return out;
+    }
+
+    std::string acc(*static_cast<std::string*>(self));
+
+    int32_t value = lift_field<int32_t>(self, 0x3c);
+    if (value != 0) {
+        std::string num;
+        auto* formatted = static_cast<std::string*>(ext_00404F00(&num, value));
+        acc += *formatted;
+    }
+
+    for (void* node = child; node != nullptr; node = child_of(node)) {
+        if (child_of(node) == nullptr) {
+            break;
+        }
+        std::string piece(*static_cast<std::string*>(node));
+        piece += mem_0092AB70;
+        acc = acc + piece;
+    }
+
+    new (out) std::string(std::move(acc));
+    return out;
+}
+} // namespace lift_00673960

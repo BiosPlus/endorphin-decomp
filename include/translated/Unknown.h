@@ -174,6 +174,7 @@ struct Unknown_Fields {
     // +0x0   void* field_0x00 (delegate object pointer)  (evidence: 0x00666670) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (next node pointer)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (vtable pointer)  (evidence: 0x006782E0, 0x006BAB80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string              prefix  (evidence: 0x00673960) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    ptrAt00  (evidence: 0x008597B0, 0x00859E50) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 ptrToSrcPlus8  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr_0x00  (evidence: 0x006E86E0, 0x006E8790) // CONFLICT: multiple definitions at +0x0
@@ -1693,6 +1694,7 @@ struct Unknown_Fields {
     // +0x38  float                    a_col3_row2  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t field_0x38 (subobject base; address passed to link lookup, not a direct field access)  (evidence: 0x007C7240) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    buf_0x38  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    child  (evidence: 0x00673960) // CONFLICT: multiple definitions at +0x38
     // +0x38  void                     container  (evidence: 0x00530290) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  countA  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 depth  (evidence: 0x007AF240) // CONFLICT: multiple definitions at +0x38
@@ -1787,6 +1789,7 @@ struct Unknown_Fields {
     // +0x3C  void*                    subobjectB  (evidence: 0x00547900, 0x005479D0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float                    sumY  (evidence: 0x0063DF00) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              text2  (evidence: 0x004030F0, 0x00404E40) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  int32_t                  value  (evidence: 0x00673960) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              value  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint32_t field_0x3c (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x3C
     // +0x3D  uint8_t                  flag_3d  (evidence: 0x0054D220)
