@@ -5996,3 +5996,17 @@ void __thiscall fn_006B49C0(void* self) {
     ext_006A5EBA(paintDC);
 }
 } // namespace lift_006B49C0
+
+// [0x006B1800]
+namespace lift_006B1800 {
+// @name UnknownClass::notifyWindowOfTargetDefault
+// @class UnknownClass
+// @summary Forwards to UnknownClass_notifyWindowOfTarget with zero arguments.
+
+
+extern uint32_t ext_006B16F0(void* self, uint32_t arg0, uint32_t arg1);
+
+uint32_t fn_006B1800(void* self, uint32_t /*arg0*/, uint32_t /*arg1*/, uint32_t /*arg2*/) {
+    return ext_006B16F0(self, 0, 0);
+}
+} // namespace lift_006B1800
