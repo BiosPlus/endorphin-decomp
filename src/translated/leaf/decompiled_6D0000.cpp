@@ -8142,3 +8142,173 @@ extern uint8_t __thiscall fn_006D49E0(void* self, void* node, uint8_t recursive)
     return ok;
 }
 } // namespace lift_006D49E0
+
+// [0x006DEF30]
+namespace lift_006DEF30 {
+// @name Node::GetTRSChannels
+// @class Node
+// @summary Retrieves the X, Y, Z channel IDs/handles for T (translation), R (rotation), and S (scale) subnodes.
+
+
+extern void* __fastcall ext_006DE7C0(void* self, void* path);
+extern void* __thiscall ext_006DE970(void* self, uint32_t id);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+
+extern uint32_t mem_00AA8CAC;
+extern uint32_t mem_00AAC100;
+extern uint32_t mem_00AA8CA8;
+extern uint32_t mem_00AA8CA4;
+extern uint32_t mem_00AA8CA0;
+extern uint32_t mem_00AA8C9C;
+extern uint32_t mem_00AAC108;
+extern uint32_t mem_00AA8C98;
+extern uint32_t mem_00AAC104;
+
+static bool read_xyz_channels(void* node, int32_t* out_xyz) {
+    if (!node) {
+        return false;
+    }
+    int32_t x = ext_006DEEC0(ext_006DE7C0(node, &mem_00AA8CA8));
+    out_xyz[0] = x;
+    if (x == 0) {
+        return false;
+    }
+    int32_t y = ext_006DEEC0(ext_006DE7C0(node, &mem_00AA8CA4));
+    out_xyz[1] = y;
+    if (y == 0) {
+        return false;
+    }
+    int32_t z = ext_006DEEC0(ext_006DE7C0(node, &mem_00AA8CA0));
+    out_xyz[2] = z;
+    return z != 0;
+}
+
+static void* find_channel_group(void* self, void* name_ptr, uint32_t fallback_id) {
+    void* node = ext_006DE7C0(self, name_ptr);
+    if (!node) {
+        node = ext_006DE970(self, fallback_id);
+    }
+    return node;
+}
+
+extern uint8_t __thiscall fn_006DEF30(void* self, int32_t* out_t, int32_t* out_r, int32_t* out_s) {
+    void* t_node = find_channel_group(self, &mem_00AA8CAC, mem_00AAC100);
+    if (!read_xyz_channels(t_node, out_t)) {
+        return 0;
+    }
+
+    void* r_node = find_channel_group(self, &mem_00AA8C9C, mem_00AAC108);
+    if (!read_xyz_channels(r_node, out_r)) {
+        return 0;
+    }
+
+    void* s_node = find_channel_group(self, &mem_00AA8C98, mem_00AAC104);
+    if (!read_xyz_channels(s_node, out_s)) {
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_006DEF30
+
+// [0x006D7ED0] sub_006D7ED0 (464 bytes)
+namespace lift_006D7ED0 {
+extern void* ext_006A5C62(uint32_t size);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_006D2300(void* self, uint32_t n);
+extern void __fastcall ext_006EF800(void* self, int edx_unused, int32_t value);
+extern void __fastcall ext_006FC9B0(void* self, int edx_unused, int32_t value);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+extern int32_t __fastcall ext_00715550(void* self);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+static void append_child_value(void* child, void* arr_holder, int32_t value) {
+    if (child == nullptr || lift_field<int32_t>(child, 0x00) != 3) {
+        return;
+    }
+    int32_t mode = lift_field<int32_t>(child, 0x04);
+    if (mode != 1 && mode != 2) {
+        return;
+    }
+    uint32_t count = static_cast<uint32_t>(lift_field<int32_t>(arr_holder, 0x00));
+    ext_006D2300(static_cast<uint8_t*>(child) + 0x20, count);
+    uint32_t updated_count = static_cast<uint32_t>(lift_field<int32_t>(arr_holder, 0x00));
+    void* buf = handle_to_ptr(lift_field<int32_t>(child, 0x30));
+    lift_field<int32_t>(buf, (updated_count - 1) * 4) = value;
+}
+
+// @name Unknown::insertAndUpdateChildren_006D7ED0
+// @class Unknown
+// @summary Inserts an entry into the DynamicArray at +0x1C4, then ensures both child objects on the owner's entry exist and appends arg1/arg2 to their +0x20/+0x30 arrays.
+// @field Unknown +0x1C4 uint8_t field_0x1C4[0x18]
+// @field Unknown +0x1DC int32_t field_0x1DC
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+// @field ChildEntry +0x30 int32_t field_0x30
+// @field ChildEntry +0x38 int32_t field_0x38
+// @field ChildEntry +0x40 int32_t field_0x40
+// @field ChildEntry +0x44 uint32_t field_0x44
+void fn_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) {
+    (void)arg3;
+    int32_t local_elem[2];
+    local_elem[0] = lift_field<int32_t>(self, 0x1dc);
+    local_elem[1] = 0;
+
+    void* arr_holder = static_cast<uint8_t*>(self) + 0x1c4;
+    ext_006D2170(arr_holder, lift_field<int32_t>(arr_holder, 0x00), local_elem);
+
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+    }
+
+    void* child1 = handle_to_ptr(ext_006BC380(entry));
+    if (child1 == nullptr) {
+        if (lift_field<int32_t>(arr_holder, 0x00) == 1 && arg1 != -1) {
+            void* obj = ext_006A5C62(0x38);
+            if (obj != nullptr) {
+                lift_field<int32_t>(obj, 0x00) = 0;
+                lift_field<int32_t>(obj, 0x04) = 0;
+                ext_0078D720(static_cast<uint8_t*>(obj) + 0x08, 0x10);
+                ext_0078D720(static_cast<uint8_t*>(obj) + 0x20, 0x10);
+            }
+            child1 = obj;
+            ext_006FC9B0(entry, 0, ptr_to_handle(child1));
+        }
+    }
+    append_child_value(child1, arr_holder, arg1);
+
+    void* child2 = handle_to_ptr(ext_00715550(entry));
+    if (child2 == nullptr) {
+        if (lift_field<int32_t>(arr_holder, 0x00) == 1 && arg2 != -1) {
+            void* obj = ext_006A5C62(0x48);
+            if (obj != nullptr) {
+                lift_field<int32_t>(obj, 0x00) = 0;
+                lift_field<int32_t>(obj, 0x04) = 0;
+                ext_0078D720(static_cast<uint8_t*>(obj) + 0x08, 0x10);
+                ext_0078D720(static_cast<uint8_t*>(obj) + 0x20, 0x10);
+                lift_field<int32_t>(obj, 0x40) = 0;
+                lift_field<int32_t>(obj, 0x38) = 0;
+                lift_field<int32_t>(obj, 0x04) = 2;
+                lift_field<uint32_t>(obj, 0x44) = 0x3ff00000;
+            }
+            child2 = obj;
+            ext_006EF800(entry, 0, ptr_to_handle(child2));
+        }
+    }
+    append_child_value(child2, arr_holder, arg2);
+}
+} // namespace lift_006D7ED0
