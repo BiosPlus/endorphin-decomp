@@ -61,3 +61,19 @@ int fn_0040E040(void* self) {
     return result;
 }
 } // namespace lift_0040E040
+
+// [0x0040E800]
+namespace lift_0040E800 {
+extern void __thiscall ext_0040DAB0(void* self);
+extern void __thiscall ext_0040E780(uintptr_t self);
+extern void __thiscall ext_0040E7C0(uintptr_t self);
+
+// @name NewCharacterDialog::vfunc_89
+// @class NewCharacterDialog
+// @summary Initializes list box items by calling three helper routines in sequence.
+void __thiscall fn_0040E800(void* self) {
+    ext_0040DAB0(self);
+    ext_0040E780(reinterpret_cast<uintptr_t>(self));
+    ext_0040E7C0(reinterpret_cast<uintptr_t>(self));
+}
+} // namespace lift_0040E800
