@@ -6801,3 +6801,66 @@ void* __thiscall sub_00486300(void* self, uint32_t arg0, const void* arg1, uint3
     return self;
 }
 } // namespace lift_00486300
+
+// [0x00489CA0] sub_00489CA0 (279 bytes)
+namespace lift_00489CA0 {
+// Known callee 0x00489230: std_copy_backward_string (Copies a range of std::string objects backward from [first, last) to [dest_end - (last - first), dest_end))
+extern void ext_00489230(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// MSVCP80 IAT slots (indirect calls through the slot's stored function pointer)
+extern void* mem_00924EF4; // operator<(const basic_string&, const basic_string&)  cdecl
+extern void* mem_00924FE0; // basic_string(const basic_string&)                    thiscall
+extern void* mem_00924FDC; // basic_string::operator=(const basic_string&)        thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string()                       thiscall
+
+// @name InsertionSortStringRange
+// @summary Insertion-sorts a range of 28-byte std::string elements in [first, last) using operator<
+// (the copy-backward shift is delegated to ext_00489230 when the key is smaller than the first element).
+void fn_00489CA0(void* first_, void* last_) {
+    constexpr std::ptrdiff_t kElem = 0x1c;
+
+    using LessFn   = bool (*)(const void*, const void*);
+    using CopyFn   = void (*)(void* self, const void* other);
+    using AssignFn = void* (*)(void* self, const void* other);
+    using DtorFn   = void (*)(void* self);
+
+    auto less   = *reinterpret_cast<LessFn*>(&mem_00924EF4);
+    auto copy   = *reinterpret_cast<CopyFn*>(&mem_00924FE0);
+    auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+    auto dtor   = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+
+    char* first = static_cast<char*>(first_);
+    char* last  = static_cast<char*>(last_);
+
+    if (first == last) {
+        return;
+    }
+    char* i = first + kElem;
+    if (i == last) {
+        return;
+    }
+
+    for (; i != last; i += kElem) {
+        alignas(4) unsigned char key[kElem];
+        copy(key, i);
+
+        if (less(key, first)) {
+            // Key precedes the first element: shift [first, i) back by one slot.
+            ext_00489230(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(i)),
+                         0x38u, 0u, 0u, 0u);
+            assign(first, key);
+        } else {
+            // Unguarded linear insert: walk back while key < *prev.
+            char* cur  = i;
+            char* prev = i - kElem;
+            while (less(key, prev)) {
+                assign(cur, prev);
+                cur = prev;
+                prev -= kElem;
+            }
+            assign(cur, key);
+        }
+        dtor(key);
+    }
+}
+} // namespace lift_00489CA0
