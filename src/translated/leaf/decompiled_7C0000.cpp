@@ -4948,3 +4948,55 @@ bool sub_007CDDE0(void* ecx_ptr, uint32_t edx_idx, void* edi_ptr, void* ebx_ptr,
     return true;
 }
 } // namespace lift_007CDDE0
+
+// [0x007CDF70]
+namespace lift_007CDF70 {
+extern bool ext_007CDDE0(void* ecx_ptr, uint32_t edx_idx, void* edi_ptr, void* ebx_ptr, float* arg0);
+extern const uint32_t mem_0099D148;
+extern const uint32_t mem_0093C1A8;
+
+// @name updateConstraintBounds
+// @summary Checks constraint bounds and updates solver array buffers via ext_007CDDE0
+bool sub_007CDF70(void* eax_ptr, void* esi_ptr, float* ecx_arg, uint32_t idx) {
+    float val = lift_field<float>(eax_ptr, 0x10);
+    if (val < 0.0f) {
+        if (!(0.0f < lift_field<float>(eax_ptr, 0x34))) {
+            return true;
+        }
+        void* edi_ptr = static_cast<uint8_t*>(eax_ptr) + 0x30;
+        if (!ext_007CDDE0(esi_ptr, idx, edi_ptr, eax_ptr, ecx_arg)) {
+            return false;
+        }
+        uint32_t idx_a = lift_field<uint32_t>(esi_ptr, 0x38) + idx;
+        float* buf_a = lift_field<float*>(esi_ptr, 0x34);
+        buf_a[idx_a] = 0.0f;
+
+        uint32_t idx_b = lift_field<uint32_t>(esi_ptr, 0x44) + idx;
+        float* buf_b = lift_field<float*>(esi_ptr, 0x40);
+        buf_b[idx_b] = *reinterpret_cast<const float*>(&mem_0099D148);
+        return true;
+    }
+
+    if (0.0f >= val) {
+        return true;
+    }
+
+    if (!(0.0f < lift_field<float>(eax_ptr, 0x44))) {
+        return true;
+    }
+
+    void* edi_ptr = static_cast<uint8_t*>(eax_ptr) + 0x40;
+    if (!ext_007CDDE0(esi_ptr, idx, edi_ptr, eax_ptr, ecx_arg)) {
+        return false;
+    }
+
+    uint32_t idx_a = lift_field<uint32_t>(esi_ptr, 0x38) + idx;
+    float* buf_a = lift_field<float*>(esi_ptr, 0x34);
+    buf_a[idx_a] = *reinterpret_cast<const float*>(&mem_0093C1A8);
+
+    uint32_t idx_b = lift_field<uint32_t>(esi_ptr, 0x44) + idx;
+    float* buf_b = lift_field<float*>(esi_ptr, 0x40);
+    buf_b[idx_b] = 0.0f;
+    return true;
+}
+} // namespace lift_007CDF70
