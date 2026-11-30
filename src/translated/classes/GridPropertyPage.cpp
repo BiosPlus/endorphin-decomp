@@ -92,3 +92,66 @@ extern int32_t __fastcall fn_0041C3A0(void* self)
     return 1;
 }
 } // namespace lift_0041C3A0
+
+// [0x0041BFB0]
+namespace lift_0041BFB0 {
+// @name GridPropertyPage::vfunc_0_off_88
+// @class GridPropertyPage
+// @summary Increments the integer text of one of four spin-buddy edit controls based on control ID.
+// @field GridPropertyPage +0x8C uint8_t field_0x8c
+// @field GridPropertyPage +0xE0 uint8_t field_0xe0
+// @field GridPropertyPage +0x134 uint8_t field_0x134
+// @field GridPropertyPage +0x188 uint8_t field_0x188
+
+
+extern void ext_006A5F4A(void);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern void ext_006A5F50(void);
+
+extern uint32_t mem_009242FC;
+extern uint32_t mem_00924300;
+extern uint32_t mem_009251E4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009242F4;
+
+void __thiscall fn_0041BFB0(void* this_ptr, int32_t control_id) {
+    uint8_t cstr_buf[4];
+    ((void(__thiscall*)(void*))(uintptr_t)mem_009242FC)(cstr_buf);
+
+    uint32_t offset = 0;
+    bool valid = true;
+    switch (static_cast<uint32_t>(control_id - 0x437)) {
+        case 0:
+            offset = 0x4;
+            break;
+        case 1:
+            offset = 0x58;
+            break;
+        case 2:
+            offset = 0xAC;
+            break;
+        case 3:
+            offset = 0x100;
+            break;
+        default:
+            valid = false;
+            break;
+    }
+
+    if (valid) {
+        void* wnd = static_cast<uint8_t*>(this_ptr) + offset;
+        ((void(__thiscall*)(void*, void*))ext_006A5F4A)(wnd, cstr_buf);
+        const char* text = ((const char*(__thiscall*)(void*))(uintptr_t)mem_00924300)(cstr_buf);
+        int32_t val = ((int32_t(__cdecl*)(const char*))(uintptr_t)mem_009251E4)(text) + 1;
+
+        uint8_t std_str_buf[28];
+        void* str_obj = ext_00404F00(std_str_buf, val);
+        const char* new_text = ((const char*(__thiscall*)(void*))(uintptr_t)mem_00924FF0)(str_obj);
+        ((void(__thiscall*)(void*, const char*))ext_006A5F50)(wnd, new_text);
+        ((void(__thiscall*)(void*))(uintptr_t)mem_00924FF4)(std_str_buf);
+    }
+
+    ((void(__thiscall*)(void*))(uintptr_t)mem_009242F4)(cstr_buf);
+}
+} // namespace lift_0041BFB0
