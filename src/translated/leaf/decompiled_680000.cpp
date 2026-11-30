@@ -5937,3 +5937,78 @@ void fn_00682460(void* self, void* obj, const char* name) {
     ext_00640A50(child, static_cast<int>(value));
 }
 } // namespace lift_00682460
+
+// [0x0068E350]
+namespace lift_0068E350 {
+namespace lift_0068E350 {
+
+// IAT thunk: MSVCR80!__RTDynamicCast (cdecl, 5 args)
+extern void* ext_006A6E9E(void* input, int32_t vf_delta, const void* src_type,
+                          const void* target_type, int32_t is_reference);
+// IAT thunk: MFC80!ord_762 (allocator, cdecl)
+extern void* ext_006A5C62(size_t size);
+// IAT thunk: MSVCR80!_CxxThrowException (cdecl)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// sub_0068DDD0: copy constructor, thiscall(ecx=self, src) -> self
+extern void* ext_0068DDD0(void* self, const void* src);
+// ExprParser::GetTypeNameInto: cdecl(dst) -> dst
+extern void* ext_0041CDA0(void* dst);
+// StringExceptionWithMember::ctor: thiscall(ecx=self, src) -> self
+extern void* ext_00403560(void* self, const void* src);
+// sub_0068C530: thiscall(ecx=self)
+extern void ext_0068C530(void* self);
+// IAT slots: MSVCP80 std::string ctor from const char* (thiscall) and operator+ (cdecl)
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+
+using str_ctor_pchar_fn = void* (__thiscall*)(void* self, const char* text);
+using str_concat_fn = void* (*)(void* ret_buf, const void* lhs, const void* rhs);
+
+// @name CreateCopyFromCastOrThrow
+// @summary Allocates a 0x9E8-byte object: if src is null it is default-initialized via sub_0068C530, otherwise src is dynamic-cast to the target RTTI type and the object is copy-constructed from the cast result; if the cast fails, throws a StringException built from a literal plus a type name.
+void* fn_0068E350(void* src) {
+    if (src == nullptr) {
+        void* obj = ext_006A5C62(0x9E8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_0068C530(obj);
+        // The asm returns whatever eax holds after the call; assumed to be obj.
+        return obj;
+    }
+
+    const void* src_type = reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA2E2F8));
+    const void* target_type = reinterpret_cast<const void*>(static_cast<uintptr_t>(0xAA3000));
+    void* casted = ext_006A6E9E(src, 0, src_type, target_type, 0);
+
+    if (casted != nullptr) {
+        void* obj = ext_006A5C62(0x9E8);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        return ext_0068DDD0(obj, casted);
+    }
+
+    // Cast failed: build "<literal> + <type name>" and throw it wrapped in an exception object.
+    uint8_t type_name_buf[0x20];
+    void* type_name = ext_0041CDA0(type_name_buf);
+
+    uint8_t literal_str[0x18];
+    uint8_t message_str[0x18];
+    uint8_t exc_obj[0x24];
+
+    auto str_ctor = *reinterpret_cast<str_ctor_pchar_fn*>(&mem_00924FE4);
+    void* literal = str_ctor(literal_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x92F9D4)));
+
+    auto str_concat = *reinterpret_cast<str_concat_fn*>(&mem_00924FD0);
+    str_concat(message_str, literal, type_name);
+
+    ext_00403560(exc_obj, message_str);
+
+    ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x9D47A4)));
+    // _CxxThrowException never returns; this return is unreachable.
+    return nullptr;
+}
+
+}  // namespace lift_0068E350
+} // namespace lift_0068E350
