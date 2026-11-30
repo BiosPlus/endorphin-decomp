@@ -6265,3 +6265,37 @@ extern void __thiscall fn_007851B0(void* self, void* sections) {
     ext_006B9D70(local_str1);
 }
 } // namespace lift_007851B0
+
+// [0x00784A00]
+namespace lift_00784A00 {
+// @name IniFile::dtor_00784A00
+// @class IniFile
+// @summary Destructor that flushes dirty INI sections to disk, frees section entries, and destroys member strings.
+// @field IniFile +0x4C uint8_t field_0x4C
+// @field IniFile +0x1098 void* sections
+// @field IniFile +0x109C uint8_t dirty
+
+
+extern void __thiscall ext_007851B0(void* self, void* sections);
+extern void __thiscall ext_00784D50(void* self, void* sections);
+extern void __thiscall ext_00782D20(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void __thiscall fn_00784A00(void* self) {
+    void* sections = lift_field<void*>(self, 0x1098);
+    if (sections != nullptr) {
+        if (lift_field<uint8_t>(self, 0x109C) != 0) {
+            ext_007851B0(self, sections);
+        }
+        ext_00784D50(self, lift_field<void*>(self, 0x1098));
+        void* ptr = lift_field<void*>(self, 0x1098);
+        if (ptr != nullptr) {
+            ext_00782D20(ptr);
+            ext_006A5C5C(ptr);
+        }
+    }
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0x4C);
+    ext_006B9D70(self);
+}
+} // namespace lift_00784A00

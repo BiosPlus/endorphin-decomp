@@ -9,6 +9,9 @@
 namespace lifted_layout {
 struct IniFile_Fields {
     // +0x0   uint8_t[76]              targetPath  (evidence: 0x007851B0)
-    // +0x4C  uint8_t[76]              tempPath  (evidence: 0x007851B0)
+    // +0x4C  uint8_t                  field_0x4C  (evidence: 0x00784A00) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint8_t[76]              tempPath  (evidence: 0x007851B0) // CONFLICT: multiple definitions at +0x4C
+    // +0x1098 void*                    sections  (evidence: 0x00784A00)
+    // +0x109C uint8_t                  dirty  (evidence: 0x00784A00)
 };
 } // namespace lifted_layout
