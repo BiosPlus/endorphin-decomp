@@ -891,3 +891,56 @@ void fn_00480EE0(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_00480EE0
+
+// [0x00484650]
+namespace lift_00484650 {
+// @name ToolEngine::vfunc_51
+// @class ToolEngine
+// @summary Collects items from the OglRenderer into a temporary vector and dispatches each non-null item (+4) to the global object.
+
+
+struct PtrVector {
+    uint32_t* begin;
+    uint32_t* end;
+    uint32_t* cap;
+};
+
+extern void* ext_005B11F0(void);
+extern void* __thiscall ext_004A6970(void* self, const void* other);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_0046B190(void* dst, void* src);
+extern void __thiscall ext_00480700(void* self, void* arg);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00484650(void* self) {
+    void* renderer = ext_005B11F0();
+    using Vfunc3Fn = const void* (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(renderer);
+    const void* src_vec = reinterpret_cast<Vfunc3Fn>(vtable[3])(renderer);
+
+    PtrVector vec1{};
+    ext_004A6970(&vec1, src_vec);
+
+    PtrVector vec2{};
+    void* out_pair[2]{};
+    ext_00596660(&vec2, out_pair, &vec2, nullptr, &vec2, nullptr);
+    ext_0046B190(&vec2, &vec1);
+
+    if (vec2.begin > vec2.end) {
+        mem_00925134();
+    }
+    for (uint32_t* it = vec2.begin; it != vec2.end; ++it) {
+        uint32_t val = *it;
+        void* arg = (val != 0) ? reinterpret_cast<void*>(static_cast<uintptr_t>(val + 4)) : nullptr;
+        ext_00480700(self, arg);
+    }
+
+    if (vec2.begin != nullptr) {
+        ext_006A5C5C(vec2.begin);
+    }
+    if (vec1.begin != nullptr) {
+        ext_006A5C5C(vec1.begin);
+    }
+}
+} // namespace lift_00484650
