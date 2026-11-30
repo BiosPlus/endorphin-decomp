@@ -2558,3 +2558,62 @@ extern BOOLEAN __thiscall fn_00724F00(void* self) {
     return 1;
 }
 } // namespace lift_00724F00
+
+// [0x0072B890] sub_0072B890 (220 bytes)
+namespace lift_0072B890 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.) cdecl, 1 stack arg, returns eax.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006DC200: Unknown::initWithCStringAndInt_006DC200 (Constructs object by calling base initializer, initializing two range sub-objects at +0xB8 and +0xD0, setting +0xE8 to -1, +0xEC to arg3, and vtable to 0x993BE8.)
+extern void* ext_006DC200(void* self, int32_t unused, const char* s, int32_t arg3);
+// Known callee 0x006E73B0: Unknown::initWithArgs_006E73B0 (Initializes the sub-object at +0x08, stores two constructor arguments at +0x04 and +0x54, runs the reset helper, and returns this.)
+extern void* ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.) Asm passes self in ecx and one extra stack arg.
+extern int32_t ext_006E7460(const void* self, void* extra);
+// Known callee 0x00714580: sub_00714580 (112B), called with ecx = 0x00B60020.
+extern void ext_00714580(void* self);
+// Known callee 0x0072B750: sub_0072B750 (Auto-lifted identical-shape clone of 0x006EA030 (Unknown::initWithValue).)
+extern void* ext_0072B750(void* self, void* arg);
+
+// @name Unknown::initWithCStringAndFlag_0072B890
+// @class Unknown
+// @summary Constructor-style init: sets vtable, initializes sub-objects at +0xF4 and +0x150, allocates a 0xE4-byte object into +0xF0, and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 uint32_t field_0xF0
+// @field Unknown +0x14C uint8_t field_0x14C
+// @field Unknown +0x164 uint32_t field_0x164
+void* fn_0072B890(void* self, int32_t unused, const char* s, int32_t arg3) {
+    (void)unused;
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    void* const sub_f4 = base + 0xF4;
+    void* const sub_150 = base + 0x150;
+
+    // Arg 'src' (ecx on entry) is the object whose +0 field is read by the getter.
+    const int32_t x = ext_006E7460(s, sub_f4);
+    ext_006DC200(self, 0, s, x);
+
+    ext_006E73B0(sub_f4, 0x00AAD0DC, 1);
+
+    // flag = (uint8_t)arg3 != 0 ? 0x62 : 0x72  (neg/sbb/and/add sequence)
+    const uint8_t flag = (static_cast<uint8_t>(arg3) != 0) ? 0x62 : 0x72;
+    lift_field<uint8_t>(self, 0x14C) = flag;
+
+    ext_006D2130(sub_150, 0x10, 4);
+    lift_field<uint32_t>(sub_150, 0x14) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x160));
+
+    lift_field<uint32_t>(self, 0x00) = 0x996988;
+
+    void* obj = ext_006A5C62(0xE4);
+    void* result = nullptr;
+    if (obj != nullptr) {
+        result = ext_0072B750(obj, self);
+    }
+    lift_field<uint32_t>(self, 0xF0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(result));
+
+    ext_00714580(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B60020)));
+
+    return self;
+}
+} // namespace lift_0072B890
