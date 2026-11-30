@@ -5860,3 +5860,69 @@ extern void __thiscall fn_00709140(void* self, void* other) {
     }
 }
 } // namespace lift_00709140
+
+// [0x00704EC0]
+namespace lift_00704EC0 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int __thiscall ext_00704FD0(void* self);
+extern bool __thiscall ext_007023A0(void* self, const char* s);
+
+template <typename Fn>
+static inline Fn vslot(void* obj, size_t offset) {
+    auto* vtbl = *reinterpret_cast<uint8_t* const*>(obj);
+    return *reinterpret_cast<const Fn*>(vtbl + offset);
+}
+
+// @name setNameAndPropagate_00704EC0
+// @summary Sets the object's name via its +0xF0 subobject (+0x820) and propagates it to type-2 child items.
+// @field Unknown +0xF0 uint8_t* field_0xF0
+extern bool __thiscall fn_00704EC0(void* self, const char* name) {
+    if (!name || name[0] == '\0') {
+        return false;
+    }
+
+    uint8_t* subobj = lift_field<uint8_t*>(self, 0xF0);
+    const char* current = reinterpret_cast<const char*>(ext_006E7460(subobj + 0x820));
+    if (std::strcmp(current, name) == 0) {
+        return true;
+    }
+
+    ext_006B9EC0(lift_field<uint8_t*>(self, 0xF0) + 0x820, name);
+
+    using GetListFn = uint8_t*(__thiscall*)(void*);
+    uint8_t* list = vslot<GetListFn>(self, 0xC)(self);
+    int32_t count = lift_field<int32_t>(list, 0x18);
+    if (count <= 0) {
+        return true;
+    }
+
+    int32_t i = 0;
+    do {
+        list = vslot<GetListFn>(self, 0xC)(self);
+        int32_t idx = lift_field<int32_t>(list, 0x14) + i;
+        uint8_t* base = lift_field<uint8_t*>(list, 0x10);
+        uint8_t* entry = base + idx * 12;
+
+        uint32_t* handle = *reinterpret_cast<uint32_t**>(entry + 4);
+        void* obj = nullptr;
+        if (handle != nullptr && *handle == *reinterpret_cast<uint32_t*>(entry)) {
+            obj = *reinterpret_cast<void**>(handle + 1);
+        }
+
+        using GetSubFn = void*(__thiscall*)(void*);
+        void* sub = vslot<GetSubFn>(obj, 0x12C)(obj);
+
+        using GetTypeFn = int32_t(__thiscall*)(void*);
+        if (vslot<GetTypeFn>(sub, 0x8)(sub) == 2) {
+            const char* updated = reinterpret_cast<const char*>(ext_00704FD0(self));
+            ext_007023A0(sub, updated);
+        }
+
+        ++i;
+        list = vslot<GetListFn>(self, 0xC)(self);
+    } while (i < lift_field<int32_t>(list, 0x18));
+
+    return true;
+}
+} // namespace lift_00704EC0
