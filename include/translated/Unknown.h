@@ -177,6 +177,7 @@ struct Unknown_Fields {
     // +0x0   std::string              str0  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t* field_0x00 (pointer to range-holder struct)  (evidence: 0x0067A670, 0x0067F8F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* in_p0 (arg2 dword 0: pointer to first struct)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* first first        sub-object  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* sortedVector (dereferenced; passed as ECX to sub_00475960)  (evidence: 0x00526CC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobj  (evidence: 0x0079E130, 0x0079E2E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobject  (evidence: 0x006616C0, 0x0079E410) // CONFLICT: multiple definitions at +0x0
@@ -437,6 +438,7 @@ struct Unknown_Fields {
     // +0x4   std::string              strMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   const char*              str_ptr  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* in_p1 (arg2 dword 1: pointer to second struct)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* second second      sub-object  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subObject  (evidence: 0x006620E0, 0x00662100) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subVptr  (evidence: 0x0079ADA0, 0x0079C1F0, 0x0079DCE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t field_0x04 (address of the embedded tree passed as `this` to sub_00667390)  (evidence: 0x00667AB0) // CONFLICT: multiple definitions at +0x4
@@ -983,6 +985,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 length  (evidence: 0x00871450) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    m12  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::string              name  (evidence: 0x005327F0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void* node linked        node  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x18
     // +0x18  field_0x18 (sub-object passed as this to sub_00474F00 when flag is non-null)  (evidence: 0x004BE470) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t nameLen (arg    object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (embedded vector object, passed as self to push_back; address only)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x18

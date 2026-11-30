@@ -2740,3 +2740,55 @@ int fn_007CB3B0(void* shape, float* identity4x4, float* inertia3x3, float* outVa
     return 0;
 }
 } // namespace lift_007CB3B0
+
+// [0x007CD050]
+namespace lift_007CD050 {
+extern uint16_t ext_007C70E0(const void* obj);
+extern uint32_t ext_007CC600(const void* self);
+extern void ext_007D86F0(void* self, uint32_t value);
+extern void ext_007D8860(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_007D8940(void* ctx);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern void ext_007C97A0(void* self, uint32_t value);
+
+// @name Unknown::linkPairNode
+// @class Unknown
+// @summary Builds a packed key from two sub-objects' words, registers the node and links it into this (esi implicit).
+// @field Unknown +0x00 void* first first sub-object
+// @field Unknown +0x04 void* second second sub-object
+// @field Unknown +0x18 void* node linked node
+// @field Ctx +0x5f0 uint32_t field_0x5f0 passed to ext_007D8860
+extern void* fn_007CD050(void* esi, void* ctx)
+{
+    uint8_t* self = static_cast<uint8_t*>(esi);
+    void* first = *reinterpret_cast<void**>(self + 0x00);
+    void* second = *reinterpret_cast<void**>(self + 0x04);
+
+    int32_t w0 = static_cast<int16_t>(ext_007C70E0(first));
+    int32_t w1 = static_cast<int16_t>(ext_007C70E0(second));
+    uint32_t d0 = ext_007CC600(first);
+    uint32_t d1 = ext_007CC600(second);
+
+    if (d0 == 0 && d1 == 0)
+        return nullptr;
+
+    void* node = ext_007D8940(ctx);
+    if (!node)
+        return nullptr;
+
+    uint32_t extra = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(ctx) + 0x5f0);
+    ext_007D8860(node, d0, d1);
+    (void)extra;
+
+    int32_t lo = (w0 < w1) ? w0 : w1;
+    int32_t hi = (w0 < w1) ? w1 : w0;
+    uint32_t key = static_cast<uint32_t>(-((lo << 15) + hi));
+
+    uint32_t n = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)));
+    (void)n;
+    ext_007C97A0(node, key);
+    ext_007D86F0(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
+    *reinterpret_cast<void**>(self + 0x18) = node;
+    return node;
+}
+} // namespace lift_007CD050
