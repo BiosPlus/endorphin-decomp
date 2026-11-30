@@ -225,3 +225,48 @@ float __thiscall fn_00650040(void* self, uint32_t arg0) {
     return v04[arg0];
 }
 } // namespace lift_00650040
+
+// [0x00650980]
+namespace lift_00650980 {
+extern double mem_00993830;
+extern void __thiscall ext_0064E7C0(void* self, float* vec);
+extern void __thiscall ext_00693F40(void* self, float* vec);
+extern void __cdecl ext_007C5BD0(void* obj, float* vec);
+
+// @name SkeletalJoint::vfunc_31
+// @class SkeletalJoint
+// @summary Transforms, clamps, converts, and optionally negates a 3D vector before passing it to field_0x64.
+// @field SkeletalJoint +0x64 void* field_0x64
+void __thiscall fn_00650980(void* self, const float* in_vec, uint8_t flag) {
+    float local_vec[3];
+    local_vec[0] = in_vec[0];
+    local_vec[1] = in_vec[1];
+    local_vec[2] = in_vec[2];
+
+    if (flag == 0) {
+        auto vtable = *reinterpret_cast<void***>(self);
+        auto vfunc = reinterpret_cast<void (__thiscall*)(void*, float*, float*)>(vtable[0x90 / 4]);
+        vfunc(self, local_vec, local_vec);
+    }
+
+    ext_0064E7C0(self, local_vec);
+
+    float local_out[4];
+    local_out[0] = 0.0f;
+    local_out[1] = 0.0f;
+    local_out[2] = 0.0f;
+    local_out[3] = 0.0f;
+
+    ext_00693F40(local_out, local_vec);
+
+    if (flag == 0) {
+        double neg = mem_00993830;
+        local_out[0] = static_cast<float>(local_out[0] * neg);
+        local_out[1] = static_cast<float>(local_out[1] * neg);
+        local_out[2] = static_cast<float>(local_out[2] * neg);
+    }
+
+    void* obj = lift_field<void*>(self, 0x64);
+    ext_007C5BD0(obj, local_out);
+}
+} // namespace lift_00650980
