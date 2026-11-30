@@ -5839,3 +5839,43 @@ extern void __thiscall sub_0078C080(void* self, int32_t entryIndex, int32_t offs
     std::memcpy(static_cast<uint8_t*>(self) + 0x2C + offset, src, static_cast<uint32_t>(size));
 }
 } // namespace lift_0078C080
+
+// [0x0078BCD0]
+namespace lift_0078BCD0 {
+extern uint32_t __thiscall ext_0078C220(void* self, uint32_t pos);
+extern uint32_t __thiscall ext_0078C260(void* self, uint32_t pos);
+extern bool __thiscall ext_0078C030(void* self, uint32_t blockIndex, uint32_t offset, uint32_t size, void* dst);
+
+// @name StreamWrapper::read
+// @class StreamWrapper
+// @summary Reads up to size bytes into dst across 16-byte blocks starting at field_0x1c, returning bytes read.
+// @field StreamWrapper +0x1C uint32_t field_0x1c
+
+extern uint32_t __thiscall fn_0078BCD0(void* self, void* dst, uint32_t size) {
+    if (size == 0 || dst == nullptr) {
+        return 0;
+    }
+
+    uint32_t remaining = size;
+    while (remaining != 0) {
+        uint32_t pos = lift_field<uint32_t>(self, 0x1C);
+        uint32_t blockIndex = ext_0078C220(self, pos);
+        uint32_t offset = ext_0078C260(self, pos);
+
+        uint32_t chunk = 0x10u - offset;
+        if (chunk > remaining) {
+            chunk = remaining;
+        }
+
+        uint32_t bytesRead = size - remaining;
+        if (!ext_0078C030(self, blockIndex, offset, chunk, static_cast<uint8_t*>(dst) + bytesRead)) {
+            break;
+        }
+
+        lift_field<uint32_t>(self, 0x1C) = pos + chunk;
+        remaining -= chunk;
+    }
+
+    return size - remaining;
+}
+} // namespace lift_0078BCD0
