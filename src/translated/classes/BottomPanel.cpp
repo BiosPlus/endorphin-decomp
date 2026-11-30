@@ -493,3 +493,21 @@ void fn_00407EF0(void* self, int32_t arg) {
     ext_00469530(ext_00465B30(), 5u, 0);
 }
 } // namespace lift_00407EF0
+
+// [0x00407D60]
+namespace lift_00407D60 {
+extern void __thiscall ext_00407BB0(void* self);
+extern int32_t __thiscall ext_006A5D94(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+
+// @name BottomPanel::vfunc_61
+// @class BottomPanel
+// @summary Handles specific command IDs by applying simulation settings, otherwise forwards to base class handler.
+int32_t __thiscall fn_00407D60(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2)
+{
+    if (arg0 >= 0x417 && arg0 <= 0x41D) {
+        ext_00407BB0(self);
+        return 1;
+    }
+    return ext_006A5D94(self, arg0, arg1, arg2);
+}
+} // namespace lift_00407D60
