@@ -145,3 +145,63 @@ int32_t __thiscall fn_00456CE0(void* self, uintptr_t lpszWindowName, uintptr_t p
     return created != 0 ? 1 : 0;
 }
 } // namespace lift_00456CE0
+
+// [0x00454C30]
+namespace lift_00454C30 {
+// @name ButtonPanel::vfunc_102
+// @class ButtonPanel
+// @summary Copies the out RECT, adjusts it via CSizingControlBar::vfunc_102 and virtual layout hooks, stores the offset results at +0x114/+0x118, and writes the adjusted RECT back.
+// @field ButtonPanel +0x108 int32_t field_0x108
+// @field ButtonPanel +0x114 int32_t field_0x114
+// @field ButtonPanel +0x118 int32_t field_0x118
+
+extern void ext_00456370(void* self, RECT* rect, uint32_t code);
+extern int ext_00455F40(void* self);
+extern void* mem_00925670;
+
+using CopyRectFn = int (*)(RECT* dst, const RECT* src);
+using VirtualIntFn = int (*)(void* self);
+
+extern void fn_00454C30(void* self, RECT* out, uint32_t code)
+{
+    CopyRectFn copyRect = reinterpret_cast<CopyRectFn>(mem_00925670);
+
+    RECT before;
+    copyRect(&before, out);
+
+    ext_00456370(self, out, code);
+
+    RECT after;
+    copyRect(&after, out);
+
+    if (ext_00455F40(self) != 0) {
+        *out = after;
+        return;
+    }
+
+    void* vtbl = lift_field<void*>(self, 0);
+    VirtualIntFn vfunc1A4 = reinterpret_cast<VirtualIntFn>(lift_field<void*>(vtbl, 0x1A4));
+    int32_t esi;
+    int32_t edi;
+
+    if (vfunc1A4(self) != 0 && (code == 0xE81B || code == 0xE81E)) {
+        after.left += lift_field<int32_t>(self, 0x108);
+        edi = after.top;
+        esi = after.left - 13;
+    } else {
+        after.top += lift_field<int32_t>(self, 0x108);
+        esi = after.right - 12;
+        edi = after.top - 13;
+    }
+
+    VirtualIntFn vfunc1A0 = reinterpret_cast<VirtualIntFn>(lift_field<void*>(vtbl, 0x1A0));
+    if (vfunc1A0(self) != 0) {
+        esi -= before.left;
+        edi -= before.top;
+        lift_field<int32_t>(self, 0x114) = esi;
+        lift_field<int32_t>(self, 0x118) = edi;
+    }
+
+    *out = after;
+}
+} // namespace lift_00454C30
