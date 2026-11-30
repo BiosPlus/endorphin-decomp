@@ -2857,3 +2857,37 @@ void fn_005EDA00(void* self) {
     word_at(h2, 8) = h2;
 }
 } // namespace lift_005EDA00
+
+// [0x005ECCA0] sub_005ECCA0 (72 bytes)
+namespace lift_005ECCA0 {
+extern void ext_005E1360(void* self);
+extern void ext_005ECCA0(void* self);
+extern void (*mem_00925134)();
+
+// @name Unknown::teardownChildTree005ECCA0
+// @class Unknown
+// @summary Calls virtual slot 1 on the object at +0x234, then recursively tears down each child pointer in the range [+0x1d4, +0x1d8).
+// @field Unknown +0x1d4 void** field_0x1d4
+// @field Unknown +0x1d8 void** field_0x1d8
+void fn_005ECCA0(void* self) {
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    ext_005E1360(edi);
+
+    void** begin = lift_field<void**>(edi, 0x1d4);
+    void** end = lift_field<void**>(edi, 0x1d8);
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    void** cur = lift_field<void**>(edi, 0x1d4);
+    if (cur > lift_field<void**>(edi, 0x1d8)) {
+        mem_00925134();
+    }
+
+    while (cur != end) {
+        ext_005ECCA0(*cur);
+        ++cur;
+    }
+}
+} // namespace lift_005ECCA0
