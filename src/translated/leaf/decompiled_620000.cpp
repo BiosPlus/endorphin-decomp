@@ -9415,3 +9415,84 @@ void __thiscall fn_00623790(void* self, void* arg0) {
     }
 }
 } // namespace lift_00623790
+
+// [0x00620C90] (477 bytes)
+namespace lift_00620C90 {
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void* ext_006208C0(void* key, void* arg2, uint8_t flag);
+extern uint32_t ext_0063F530(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_0046C0A0(float* out_val, uint32_t* in_item);
+
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F164;
+extern uint32_t mem_00A9F058;
+extern uint32_t mem_00A9F380;
+extern double mem_00993830;
+extern uint32_t mem_00924FF4;
+
+static inline bool isSentinel(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+static inline const char* asCString(uint32_t addr) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+}
+
+static inline void* asPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name lookupAndInitRange_00620C90
+// @summary Looks up two named strings on obj, resolves an object via ext_006208C0, and populates double fields at +0x18 and +0x20 from optional sub-entries or defaults (-1.0, 1.0).
+// @field Unknown +0x18 double field_0x18
+// @field Unknown +0x20 double field_0x20
+void* fn_00620C90(void* obj) {
+    (void)&mem_00924FF4;
+
+    std::string str1;
+    uint32_t r1 = ext_0063EFE0(obj, asCString(mem_00A9FA6C));
+    void* item1 = asPtr(r1);
+    using GetStringFn = void(__thiscall*)(void*, std::string*);
+    auto vtable1 = *reinterpret_cast<uintptr_t**>(item1);
+    reinterpret_cast<GetStringFn>(vtable1[2])(item1, &str1);
+
+    std::string str2;
+    uint32_t r2 = ext_0063EFE0(obj, asCString(mem_00A9F838));
+    void* item2 = asPtr(r2);
+    auto vtable2 = *reinterpret_cast<uintptr_t**>(item2);
+    reinterpret_cast<GetStringFn>(vtable2[2])(item2, &str2);
+
+    void* result = ext_006208C0(&str1, nullptr, 1);
+
+    uint32_t sub = ext_0063F530(obj, mem_00A9F164, 0, 1);
+    if (isSentinel(sub)) {
+        sub = 0x00B53B30u;
+    }
+
+    if (isSentinel(sub)) {
+        lift_field<double>(result, 0x18) = mem_00993830;
+        lift_field<double>(result, 0x20) = 1.0;
+    } else {
+        uint32_t a1 = ext_0063F530(asPtr(sub), mem_00A9F058, 0, 1);
+        if (isSentinel(a1)) {
+            a1 = 0x00B53B30u;
+        }
+        float f1 = 0.0f;
+        ext_0046C0A0(&f1, &a1);
+
+        uint32_t a2 = ext_0063F530(asPtr(sub), mem_00A9F380, 0, 1);
+        if (isSentinel(a2)) {
+            a2 = 0x00B53B30u;
+        }
+        float f2 = 0.0f;
+        ext_0046C0A0(&f2, &a2);
+
+        lift_field<double>(result, 0x18) = static_cast<double>(f2);
+        lift_field<double>(result, 0x20) = static_cast<double>(f1);
+    }
+
+    return result;
+}
+} // namespace lift_00620C90
