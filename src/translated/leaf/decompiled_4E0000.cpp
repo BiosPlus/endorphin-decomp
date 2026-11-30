@@ -4495,3 +4495,70 @@ void __thiscall fn_004E3480(void* this_ptr) {
     lift_field<uint32_t>(self, 0x10) = 0;
 }
 } // namespace lift_004E3480
+
+// [0x004E88F0]
+namespace lift_004E88F0 {
+extern bool __cdecl ext_00481B50(uint32_t* first1, uint32_t* last1, void* cont2, uint32_t* first2, uint32_t* unused1, uint32_t* unused2);
+extern void __cdecl ext_005A4740(uint32_t* first, uint32_t* last, int32_t ideal);
+extern void (__cdecl *mem_00925134)();
+
+// @name vec_u32_sort_and_equal
+// @summary Sorts two uint32_t vectors in-place and returns whether they contain the same elements.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+bool __thiscall fn_004E88F0(void* self, void* other) {
+    uint32_t* begin1 = lift_field<uint32_t*>(self, 0x04);
+    int32_t size1 = 0;
+    if (begin1 != nullptr) {
+        uint32_t* end1 = lift_field<uint32_t*>(self, 0x08);
+        size1 = static_cast<int32_t>(reinterpret_cast<intptr_t>(end1) - reinterpret_cast<intptr_t>(begin1)) >> 2;
+    }
+
+    uint32_t* begin2 = lift_field<uint32_t*>(other, 0x04);
+    int32_t size2 = 0;
+    if (begin2 != nullptr) {
+        uint32_t* end2 = lift_field<uint32_t*>(other, 0x08);
+        size2 = static_cast<int32_t>(reinterpret_cast<intptr_t>(end2) - reinterpret_cast<intptr_t>(begin2)) >> 2;
+    }
+
+    if (size1 != size2) {
+        return false;
+    }
+
+    uint32_t* end1 = lift_field<uint32_t*>(self, 0x08);
+    if (begin1 > end1) {
+        mem_00925134();
+    }
+    begin1 = lift_field<uint32_t*>(self, 0x04);
+    if (begin1 > lift_field<uint32_t*>(self, 0x08)) {
+        mem_00925134();
+    }
+    int32_t count1 = static_cast<int32_t>(reinterpret_cast<intptr_t>(end1) - reinterpret_cast<intptr_t>(begin1)) >> 2;
+    ext_005A4740(begin1, end1, count1);
+
+    uint32_t* end2 = lift_field<uint32_t*>(other, 0x08);
+    if (lift_field<uint32_t*>(other, 0x04) > end2) {
+        mem_00925134();
+    }
+    begin2 = lift_field<uint32_t*>(other, 0x04);
+    if (begin2 > lift_field<uint32_t*>(other, 0x08)) {
+        mem_00925134();
+    }
+    int32_t count2 = static_cast<int32_t>(reinterpret_cast<intptr_t>(end2) - reinterpret_cast<intptr_t>(begin2)) >> 2;
+    ext_005A4740(begin2, end2, count2);
+
+    uint32_t* first2 = lift_field<uint32_t*>(other, 0x04);
+    if (first2 > lift_field<uint32_t*>(other, 0x08)) {
+        mem_00925134();
+    }
+    uint32_t* last1 = lift_field<uint32_t*>(self, 0x08);
+    if (lift_field<uint32_t*>(self, 0x04) > last1) {
+        mem_00925134();
+    }
+    uint32_t* first1 = lift_field<uint32_t*>(self, 0x04);
+    if (first1 > lift_field<uint32_t*>(self, 0x08)) {
+        mem_00925134();
+    }
+    return ext_00481B50(first1, last1, other, first2, last1, last1);
+}
+} // namespace lift_004E88F0
