@@ -7984,3 +7984,166 @@ void __thiscall fn_00571E80(void* self, void* os) {
     ext_0066A760(buf1);
 }
 } // namespace lift_00571E80
+
+// [0x00577B80]
+namespace lift_00577B80 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+// Known callee 0x005779A0: Unknown::insertUniqueFloatBinding
+extern void* __thiscall ext_005779A0(void* self, const std::string* name, const void* value);
+
+// .rdata 0x00924FC4: MSVCP80 operator==(const std::string&, const std::string&) import slot.
+extern int mem_00924FC4;
+// .rdata 0x00924FF0: MSVCP80 std::string::c_str() import slot.
+extern int mem_00924FF0;
+// .rdata 0x00924FF4: MSVCP80 std::string::~basic_string() import slot.
+extern int mem_00924FF4;
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x009251F0: MSVCR80!atof import slot.
+extern int mem_009251F0;
+
+// .data 0x00B3D04C: target record name std::string
+extern std::string mem_00B3D04C;
+// .data 0x00B3D27C: key property name std::string
+extern std::string mem_00B3D27C;
+// .data 0x00B3D474: value property name std::string
+extern std::string mem_00B3D474;
+
+// @name loadFloatBindingsFromRecords_00577B80
+// @class FloatBindingOwner
+// @summary Walks matching records and their child items, parsing named float properties and inserting them into the binding tree at +0x48c.
+// @field FloatBindingOwner +0x48c uint8_t binding_tree
+// @field RangeOwner +0x24 uint32_t field_0x24
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+namespace {
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+[[noreturn]] void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+using GetStringPropFn = void(__thiscall*)(void* prop, std::string* out);
+
+void get_property_string(void* item, const std::string& prop_name, std::string& out) {
+    (void)&mem_00924FF0;
+    uint32_t prop_addr = ext_0063EFE0(item, prop_name.c_str());
+    void* prop = as_ptr(prop_addr);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(prop);
+    auto get_fn = reinterpret_cast<GetStringPropFn>(as_ptr(vtable[2]));
+    get_fn(prop, &out);
+}
+
+} // namespace
+
+void __thiscall fn_00577B80(void* self, void* root_owner) {
+    (void)&mem_00924FC4;
+    (void)&mem_00924FF4;
+    (void)&mem_009251F0;
+
+    uint8_t* outer_vec = static_cast<uint8_t*>(root_owner) + 0x24;
+    uint32_t outer_vec_u32 = as_u32(outer_vec);
+    uint32_t outer_first = *reinterpret_cast<uint32_t*>(outer_vec + 0x04);
+    if (outer_first > *reinterpret_cast<uint32_t*>(outer_vec + 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter outer_it{outer_vec_u32, outer_vec_u32, outer_first};
+    ext_00427A60(&outer_it);
+
+    for (;;) {
+        uint32_t outer_last = *reinterpret_cast<uint32_t*>(outer_vec + 0x08);
+        if (*reinterpret_cast<uint32_t*>(outer_vec + 0x04) > outer_last) {
+            invalid_parameter();
+        }
+        CheckedIter outer_end{outer_vec_u32, outer_vec_u32, outer_last};
+        ext_00427A60(&outer_end);
+
+        if (outer_it.container == 0 || outer_it.container != outer_end.container) {
+            invalid_parameter();
+        }
+        if (outer_it.cursor >= outer_end.cursor) {
+            break;
+        }
+        if (outer_it.container == 0 ||
+            outer_it.cursor >= *reinterpret_cast<uint32_t*>(as_ptr(outer_it.container + 0x08))) {
+            invalid_parameter();
+        }
+
+        uint8_t* record = reinterpret_cast<uint8_t*>(
+            as_ptr(*reinterpret_cast<uint32_t*>(as_ptr(outer_it.cursor))));
+        const std::string& record_name = *reinterpret_cast<const std::string*>(record + 0x04);
+        if (record_name == mem_00B3D04C) {
+            uint8_t* inner_vec = record + 0x24;
+            uint32_t inner_vec_u32 = as_u32(inner_vec);
+            uint32_t inner_first = *reinterpret_cast<uint32_t*>(inner_vec + 0x04);
+            if (inner_first > *reinterpret_cast<uint32_t*>(inner_vec + 0x08)) {
+                invalid_parameter();
+            }
+
+            CheckedIter inner_it{inner_vec_u32, inner_vec_u32, inner_first};
+            ext_00427A60(&inner_it);
+
+            for (;;) {
+                uint32_t inner_last = *reinterpret_cast<uint32_t*>(inner_vec + 0x08);
+                if (*reinterpret_cast<uint32_t*>(inner_vec + 0x04) > inner_last) {
+                    invalid_parameter();
+                }
+                CheckedIter inner_end{inner_vec_u32, inner_vec_u32, inner_last};
+                ext_00427A60(&inner_end);
+
+                if (inner_it.container == 0 || inner_it.container != inner_end.container) {
+                    invalid_parameter();
+                }
+                if (inner_it.cursor >= inner_end.cursor) {
+                    break;
+                }
+                if (inner_it.container == 0 ||
+                    inner_it.cursor >= *reinterpret_cast<uint32_t*>(as_ptr(inner_it.container + 0x08))) {
+                    invalid_parameter();
+                }
+
+                void* item = as_ptr(*reinterpret_cast<uint32_t*>(as_ptr(inner_it.cursor)));
+                std::string name_str;
+                get_property_string(item, mem_00B3D27C, name_str);
+                std::string val_str;
+                get_property_string(item, mem_00B3D474, val_str);
+
+                float float_val = static_cast<float>(std::atof(val_str.c_str()));
+                ext_005779A0(static_cast<uint8_t*>(self) + 0x48c, &name_str, &float_val);
+
+                if (inner_it.cursor >= *reinterpret_cast<uint32_t*>(as_ptr(inner_it.container + 0x08))) {
+                    invalid_parameter();
+                }
+                inner_it.cursor += 4;
+                ext_00427A60(&inner_it);
+            }
+        }
+
+        if (outer_it.cursor >= *reinterpret_cast<uint32_t*>(as_ptr(outer_it.container + 0x08))) {
+            invalid_parameter();
+        }
+        outer_it.cursor += 4;
+        ext_00427A60(&outer_it);
+    }
+}
+} // namespace lift_00577B80
