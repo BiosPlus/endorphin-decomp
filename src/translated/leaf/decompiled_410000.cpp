@@ -5332,3 +5332,52 @@ void* fn_0041B3D0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0041B3D0
+
+// [0x00415720] sub_00415720 (174 bytes)
+namespace lift_00415720 {
+// thunk_MFC80_ord_265 (IAT jump thunk forwarding to MFC80!ord_265): cdecl allocator, returns buffer.
+extern void* ext_006A611E(uint32_t bytes);
+// thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764): cdecl free of the heap buffer.
+extern void ext_006A5C5C(void* p);
+// KERNEL32!MultiByteToWideChar IAT slot.
+// sub_006A6EC0 (44B): stack-probe/alloca helper; called with the byte count of the stack buffer.
+extern void* ext_006A6EC0(size_t bytes);
+extern uint32_t mem_009241FC;
+
+typedef int (__stdcall* MultiByteToWideCharFn)(UINT codePage, DWORD flags, LPCSTR src, int srcLen,
+                                              LPWSTR dst, int dstLen);
+// Virtual slot 3 (vtable offset 0x0C) of the object: thiscall(LPCWSTR wide, uint32 arg).
+typedef void(__thiscall* WideDispatchFn)(void* self, LPCWSTR wide, uint32_t arg);
+
+// @name Unknown::convertAnsiToWideAndDispatch_00415720
+// @class Unknown
+// @summary Converts a NUL-terminated ANSI string to a UTF-16 buffer (stack for <=0x400 chars, heap otherwise) and passes it to the object's virtual slot 3 with the second argument, then frees the heap buffer if used.
+// @field Unknown +0x00 void** vtable
+void __thiscall fn_00415720(void* self, const char* src, uint32_t arg) {
+    if (src == nullptr) {
+        return;
+    }
+
+    const int32_t count = static_cast<int32_t>(std::strlen(src)) + 1; // includes terminating NUL
+    auto mbtwc = reinterpret_cast<MultiByteToWideCharFn>(static_cast<uintptr_t>(mem_009241FC));
+
+    if (count <= 0x400) {
+        WCHAR stackBuf[0x400];
+        ext_006A6EC0(static_cast<size_t>(count) * 2u);
+        mbtwc(0u, 1u, src, count, stackBuf, count);
+        void** vtbl = lift_field<void**>(self, 0);
+        reinterpret_cast<WideDispatchFn>(vtbl[3])(self, stackBuf, arg);
+        return;
+    }
+
+    // Byte count = count * 2, saturating to 0xFFFFFFFF on overflow.
+    const uint64_t wideBytes = static_cast<uint64_t>(count) * 2u;
+    const uint32_t allocBytes = wideBytes > 0xFFFFFFFFu ? 0xFFFFFFFFu : static_cast<uint32_t>(wideBytes);
+
+    WCHAR* heapBuf = static_cast<WCHAR*>(ext_006A611E(allocBytes));
+    mbtwc(0u, 1u, src, count, heapBuf, count);
+    void** vtbl = lift_field<void**>(self, 0);
+    reinterpret_cast<WideDispatchFn>(vtbl[3])(self, heapBuf, arg);
+    ext_006A5C5C(heapBuf);
+}
+} // namespace lift_00415720
