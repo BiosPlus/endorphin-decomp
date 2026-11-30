@@ -3651,3 +3651,48 @@ void sub_007CE900(
     }
 }
 } // namespace lift_007CE900
+
+// [0x007C97F0]
+namespace lift_007C97F0 {
+// @name Unknown::activateAndRegister
+// @class Unknown
+// @summary Marks bit 0 at +0x9C, increments counter on +0x40 object, and inserts nodes at +0x60/+0x78 into trees at +0x94/+0x98.
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x60 uint8_t[0x18] node0
+// @field Unknown +0x78 uint8_t[0x18] node1
+// @field Unknown +0x94 void* target0
+// @field Unknown +0x98 void* target1
+// @field Unknown +0x9C uint32_t flags
+
+
+uint32_t ext_007C9260(void* self);
+void ext_007D4970(void* tree, void* node, void* key);
+
+void fn_007C97F0(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* ctx = *reinterpret_cast<uint8_t**>(obj + 0x40);
+
+    if (ext_007C9260(self) != 0) {
+        return;
+    }
+
+    void** targets = reinterpret_cast<void**>(obj + 0x94);
+    if (targets[0] == nullptr && targets[1] == nullptr) {
+        return;
+    }
+
+    *reinterpret_cast<uint32_t*>(obj + 0x9C) |= 1u;
+    *reinterpret_cast<uint32_t*>(ctx + 0x158) += 1u;
+
+    uint8_t* node = obj + 0x60;
+    for (int i = 0; i < 2; ++i) {
+        uint8_t* target = static_cast<uint8_t*>(targets[i]);
+        if (target != nullptr) {
+            void* key = *reinterpret_cast<void**>(obj + 0x44);
+            ext_007D4970(target + 0x1D4, node, key);
+        }
+        node += 0x18;
+    }
+}
+} // namespace lift_007C97F0
