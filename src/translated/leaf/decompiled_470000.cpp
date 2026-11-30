@@ -5931,3 +5931,65 @@ void* fn_00474F00(void* self, const void* key) {
     return reinterpret_cast<uint8_t*>(result) + 0x28;
 }
 } // namespace lift_00474F00
+
+// [0x00476360] sub_00476360 (208 bytes)
+namespace lift_00476360 {
+// Known callee 0x00472730: Tree::lowerBound (MSVC-style std::_Tree lower_bound: walks from the root to the first node whose key is not less than the argument; returns the head (end) sentinel if none.)
+extern void* ext_00472730(void* self, const void* key);
+// Known callee 0x00475900: Unknown::copyConstruct_00475900 (Copy-constructs a two-part object: copies the leading std::string from src, then copy-assigns the vector<std::string> range at +0x1C from src; returns self.)
+extern void* ext_00475900(void* self, const void* key, void* vec);
+// Known callee 0x00476150: RBTree::insertWithHint (Inserts a key-value pair into a red-black tree using a position hint iterator, returning an iterator to the inserted or existing element.)
+extern void* ext_00476150(void* self, void* out_iter, void* hint_tree, void* hint_node, void* val);
+// Known callee 0x004757F0: sub_004757F0 (Auto-lifted identical-shape clone of 0x004AD970 (Unknown::DestroyStringAndArray).)
+extern void ext_004757F0(void* self);
+// Known callee 0x00672D10: StdVectorStringTidy (Destroys all std::string elements in a vector, frees its buffer, and zeroes its pointers.)
+extern void ext_00672D10(void* self);
+// Import slot for MSVCP80 std::operator<(const basic_string&, const basic_string&) (called via [0x924EF4]).
+extern int mem_00924EF4;
+// CRT _invalid_parameter_noinfo slot (boilerplate null/end guards in the original; metadata-only reference).
+extern int mem_00925134;
+
+namespace {
+
+using StringLessFn = bool (*)(const void* lhs, const void* rhs);
+
+// Calls the imported std::string operator< through its IAT slot.
+inline bool string_less(const void* lhs, const void* rhs) {
+    auto fn = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+    return fn(lhs, rhs);
+}
+
+} // namespace
+
+// @name Tree::findOrInsertKey
+// @class Tree
+// @summary Looks up a string key in the std::map-style tree; if absent (or lower bound is end), copy-constructs a value and inserts it via hint, then returns a pointer to the node's mapped value (+0x28).
+// @field Tree +0x04 void* head
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x28 void* mapped_value
+void* fn_00476360(void* self, const void* key) {
+    (void)&mem_00925134;  // original's null/end guards call _invalid_parameter_noinfo; omitted as CRT boilerplate
+    auto* tree = static_cast<unsigned char*>(self);
+    void* node = ext_00472730(self, key);
+    void* head = lift_field<void*>(tree, 0x04);
+
+    if (node == head || string_less(key, static_cast<unsigned char*>(node) + 0x0C)) {
+        // Scratch objects sized from the frame layout: vector at +0x18, pair at +0x30, string at +0x28.
+        alignas(8) unsigned char vec[0x0C] = {};
+        alignas(8) unsigned char str[0x1C] = {};
+        alignas(8) unsigned char pair[0x28] = {};
+
+        void* val = ext_00475900(pair, key, vec);
+
+        void* out_iter[3] = {};
+        void** res = static_cast<void**>(ext_00476150(self, out_iter, self, node, val));
+        tree = static_cast<unsigned char*>(res[0]);
+        node = res[1];
+
+        ext_004757F0(str);
+        ext_00672D10(vec);
+    }
+
+    return static_cast<unsigned char*>(node) + 0x28;
+}
+} // namespace lift_00476360
