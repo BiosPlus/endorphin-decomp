@@ -2892,3 +2892,31 @@ extern void __stdcall fn_0072AE30(void* target)
     }
 }
 } // namespace lift_0072AE30
+
+// [0x007269C0]
+namespace lift_007269C0 {
+extern uint32_t __thiscall ext_00789BB0(void* self);
+extern uint32_t __thiscall ext_0078CBE0(void* self);
+extern uint8_t __thiscall ext_0078C440(const void* self, int32_t index, int32_t flag);
+
+// @name Unknown::advanceAndReadChar
+// @class Unknown
+// @summary Advances the cursor (+0x1C) of the current indexed object and returns the byte at the previous index, or 0 if unavailable.
+// @field Unknown +0x16 uint8_t flag
+// @field Unknown +0x250 void* source
+uint8_t __thiscall sub_007269C0(void* self)
+{
+    uint8_t* base = (uint8_t*)self;
+    void* src = (void*)(uintptr_t)ext_00789BB0(*(void**)(base + 0x250));
+    if (!src) return 0;
+
+    uint8_t* obj = (uint8_t*)(uintptr_t)ext_0078CBE0(src);
+    if (!obj) return 0;
+
+    int32_t idx = *(int32_t*)(obj + 0x1C);
+    *(int32_t*)(obj + 0x1C) = idx + 1;
+
+    uint8_t flag = *(base + 0x16);
+    return ext_0078C440(obj, idx, flag);
+}
+} // namespace lift_007269C0
