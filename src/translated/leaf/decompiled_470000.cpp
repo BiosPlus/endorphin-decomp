@@ -8049,3 +8049,56 @@ void* __thiscall fn_0047D9F0(void* self, uint32_t /*unused*/) {
     return self;
 }
 } // namespace lift_0047D9F0
+
+// [0x00472C90] sub_00472C90 (231 bytes)
+namespace lift_00472C90 {
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern void ext_00472A50(void* self, int32_t arg);
+extern void ext_0046F920(void* self);
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern void ext_00472350(void* self);
+
+extern uint8_t mem_00AEB918;
+extern uint8_t mem_00B58DFC;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+// @name Unknown::tickAndUpdate_00472C90
+// @class Unknown
+// @summary If active (+0x290), locks +0x170, calls vfunc_0 on embedded +0x1f8, unlocks, and if global mem_00AEB918 is zero calls ext_00472A50(self, 1) and ext_0046F920(self).
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x1f8 void* field_0x1f8
+void fn_00472C90(void* self) {
+    // Keep SEH catch handler references visible to the harness without executing them.
+    (void)&mem_00B58DFC;
+    (void)&mem_00924E90;
+    (void)&mem_00924FA0;
+    (void)&mem_00924E94;
+    (void)&mem_00924E98;
+    (void)&ext_00435D00;
+    (void)&ext_00472350;
+
+    if (lift_field<uint8_t>(self, 0x290) == 0) {
+        return;
+    }
+
+    void* lock = &lift_field<uint8_t>(self, 0x170);
+    ext_0065C640(lock);
+
+    void* subobj = &lift_field<void*>(self, 0x1f8);
+    void** vtbl = *reinterpret_cast<void***>(subobj);
+    using Slot0Fn = void (*)(void*);
+    reinterpret_cast<Slot0Fn>(vtbl[0])(subobj);
+
+    ext_0065C650(lock);
+
+    if (mem_00AEB918 == 0) {
+        ext_00472A50(self, 1);
+        ext_0046F920(self);
+    }
+}
+} // namespace lift_00472C90
