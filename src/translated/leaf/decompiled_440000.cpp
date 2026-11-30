@@ -4418,3 +4418,83 @@ bool fn_00442430(void* self) {
     return isOther;
 }
 } // namespace lift_00442430
+
+// [0x0044BD70] sub_0044BD70 (199 bytes)
+namespace lift_0044BD70 {
+// Known callee 0x00469180: Unknown::forwardToSubobject_00469180 (If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.)
+extern void ext_00469180(void* self, DWORD arg);
+// Known callee 0x0046BE90: sub_0046BE90 (Auto-lifted identical-shape clone of 0x0046A320 (ForwardGuardedArg_0046A320).)
+extern void ext_0046BE90(void* self, DWORD arg0);
+// Known callee 0x006A671E: thunk_MFC80_ord_565 (IAT jump thunk forwarding to MFC80!ord_565.)
+extern void ext_006A671E();
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+extern void ext_006A5EDE();
+// Known callee 0x006A63D6: thunk_MFC80_ord_1063 (IAT jump thunk forwarding to MFC80!ord_1063; called with three stack args, returns eax.)
+extern uint32_t ext_006A63D6(uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the int32_t field at offset +0x58.)
+extern int32_t ext_00465B30();
+// USER32!LoadCursorA IAT slot
+extern void* mem_0092571C;
+
+// @name Unknown::initCursorState_0044BD70
+// @class Unknown
+// @summary Initializes vtable and sub-object pointers, loads a cursor into +0x70, zeroes state flags, and forwards to two subobjects.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6c uint8_t field_0x6c
+// @field Unknown +0x70 void* hCursor
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x75 uint8_t field_0x75
+// @field Unknown +0x76 uint8_t field_0x76
+// @field Unknown +0x77 uint8_t field_0x77
+// @field Unknown +0x78 uint8_t field_0x78
+void fn_0044BD70(void* self) {
+    // SEH frame setup/teardown and stack-local bookkeeping from the original
+    // prologue/epilogue are omitted; they carry no game logic.
+
+    ext_006A671E();
+
+    // Initial pointer stores (overwritten below; kept to match the asm order).
+    lift_field<uint32_t>(self, 0x58) = 0x934be4;
+    lift_field<uint32_t>(self, 0x5c) = 0x934bec;
+    lift_field<uint32_t>(self, 0x60) = 0x934bf4;
+
+    lift_field<uint32_t>(self, 0x00) = 0x934c14;
+    lift_field<uint32_t>(self, 0x58) = 0x934c0c;
+    lift_field<uint32_t>(self, 0x5c) = 0x934c04;
+    lift_field<uint32_t>(self, 0x60) = 0x934bfc;
+
+    ext_006A5EDE();
+
+    // Thunk returns the instance handle in eax; the cursor name 0x24a is the
+    // stale stack slot value the original LoadCursorA call reads.
+    uint32_t inst = ext_006A63D6(0x24a, 0x0c, 0x24a);
+    using LoadCursorAFn = void* (*)(void*, const void*);
+    void* cursor = (*reinterpret_cast<LoadCursorAFn*>(&mem_0092571C))(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(inst)),
+        reinterpret_cast<const void*>(static_cast<uintptr_t>(0x24a)));
+    lift_field<void*>(self, 0x70) = cursor;
+
+    lift_field<uint8_t>(self, 0x74) = 0;
+    lift_field<uint8_t>(self, 0x75) = 0;
+    lift_field<uint32_t>(self, 0x64) = 0;
+    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint8_t>(self, 0x6c) = 0;
+    lift_field<uint8_t>(self, 0x76) = 0;
+    lift_field<uint8_t>(self, 0x77) = 0;
+    lift_field<uint8_t>(self, 0x78) = 0;
+
+    void* edi = static_cast<uint8_t*>(self) + 0x5c;
+    void* ebp = static_cast<uint8_t*>(self) + 0x60;
+
+    ext_0046BE90(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())),
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(edi)));
+
+    ext_00469180(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())),
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(ebp)));
+}
+} // namespace lift_0044BD70
