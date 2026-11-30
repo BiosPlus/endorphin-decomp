@@ -3910,3 +3910,86 @@ bool __thiscall fn_0051CE40(void* self, const float* a, const float* b, uint8_t 
     return false;
 }
 } // namespace lift_0051CE40
+
+// [0x0051FD80]
+namespace lift_0051FD80 {
+extern void ext_00405FB0(void* self);
+extern void* ext_0051DEA0(uint32_t count);
+extern void* ext_0051F4A0(void* first, const void* last, void* dst);
+extern void __stdcall ext_0051F670(void* first, void* last);
+extern void ext_006A5C5C(void* ptr);
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline void* addrToMutPtr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline uint32_t& recField(void* self, uintptr_t off) {
+    return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + off);
+}
+} // namespace
+
+// @name Unknown::reserveRecordVector_0051FD80
+// @class Unknown
+// @summary Reserves capacity for at least newCap 192-byte records, copy-constructing existing records into a new buffer, destroying and freeing the old buffer, and updating begin/end/capEnd.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0c uint32_t capEnd
+void fn_0051FD80(void* self, uint32_t newCap) {
+    if (newCap > 0x01555555u) {
+        ext_00405FB0(self);
+    }
+
+    uint32_t begin = recField(self, 0x04);
+    uint32_t cap = 0;
+    if (begin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(recField(self, 0x0c) - begin) / 192);
+    }
+    if (cap >= newCap) {
+        return;
+    }
+
+    void* newBuf = ext_0051DEA0(newCap);
+    uint32_t newAddr = ptrToAddr(newBuf);
+    try {
+        uint32_t end = recField(self, 0x08);
+        if (recField(self, 0x04) > end) {
+            callInvalidParameter();
+        }
+        uint32_t curBegin = recField(self, 0x04);
+        if (curBegin > recField(self, 0x08)) {
+            callInvalidParameter();
+        }
+        ext_0051F4A0(addrToMutPtr(curBegin), addrToMutPtr(end), newBuf);
+    } catch (...) {
+        ext_006A5C5C(newBuf);
+        throw;
+    }
+
+    uint32_t oldBegin = recField(self, 0x04);
+    uint32_t oldEnd = recField(self, 0x08);
+    uint32_t oldCount = 0;
+    if (oldBegin != 0) {
+        oldCount = static_cast<uint32_t>(
+            static_cast<int32_t>(oldEnd - oldBegin) / 192);
+        ext_0051F670(addrToMutPtr(oldBegin), addrToMutPtr(oldEnd));
+        ext_006A5C5C(addrToMutPtr(oldBegin));
+    }
+
+    recField(self, 0x0c) = newAddr + newCap * 192u;
+    recField(self, 0x08) = newAddr + oldCount * 192u;
+    recField(self, 0x04) = newAddr;
+}
+} // namespace lift_0051FD80
