@@ -6017,3 +6017,71 @@ void fn_0067C640(void* self, const float* v, double key) {
     ext_00487A30(&key, v[2], lift_field<float>(self, 0x08), mem_0098C638);
 }
 } // namespace lift_0067C640
+
+// [0x006715C0] sub_006715C0 (208 bytes)
+namespace lift_006715C0 {
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+// The caller passes the address of a stack temporary holding the 4-byte element.
+extern void ext_0041A920(void* self, const void* const* valuePtr);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+// IAT slot for MSVCR80!_aligned_malloc
+extern int mem_009252E4;
+
+using AlignedMallocFn = void* (__cdecl*)(size_t size, size_t alignment);
+
+// @name Unknown::acquireVec3FromPool
+// @class Unknown
+// @summary Pops a 12-byte float3 node from a 32-node free-list pool (allocating a 0x180-byte block on first use), optionally copies a Vec3 into it (zeroing if src is null), and returns it.
+// @field Unknown +0x00 void* freeHead
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 CriticalSectionLock lock
+void* fn_006715C0(void* self, uint8_t flag, const float* src) {
+    void* lockObj = &lift_field<uint8_t>(self, 0x14);
+    ext_0065C640(lockObj);
+
+    void*& head = lift_field<void*>(self, 0x00);
+    if (head == nullptr) {
+        auto alignedMalloc = *reinterpret_cast<AlignedMallocFn*>(&mem_009252E4);
+        void* block = alignedMalloc(0x180, 0x10);
+
+        // Stack temporary holding the block pointer; its address is passed to push_back.
+        void* tmp = block;
+        ext_0041A920(&lift_field<uint8_t>(self, 0x04), &tmp);
+
+        head = block;
+
+        // Thread a free list through 32 nodes of 12 bytes: node[i].next = node[i+1].
+        // The asm links 31 times (edx 0x1f -> 0), then terminates the last node at +0x174.
+        uint8_t* node = static_cast<uint8_t*>(block);
+        for (uint32_t remaining = 0x1f; remaining != 0; --remaining) {
+            uint8_t* next = node + 12;
+            lift_field<void*>(node, 0) = next;
+            node = next;
+        }
+        lift_field<void*>(block, 0x174) = nullptr;
+    }
+
+    // Pop the head node from the free list.
+    uint8_t* out = static_cast<uint8_t*>(head);
+    void* next = lift_field<void*>(out, 0);
+    head = next;
+
+    if (flag != 0) {
+        if (src != nullptr) {
+            lift_field<float>(out, 0x0) = src[0];
+            lift_field<float>(out, 0x4) = src[1];
+            lift_field<float>(out, 0x8) = src[2];
+        } else {
+            lift_field<float>(out, 0x0) = 0.0f;
+            lift_field<float>(out, 0x4) = 0.0f;
+            lift_field<float>(out, 0x8) = 0.0f;
+        }
+    }
+
+    ext_0065C650(lockObj);
+    return out;
+}
+} // namespace lift_006715C0
