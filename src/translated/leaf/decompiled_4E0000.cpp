@@ -5856,3 +5856,71 @@ void fn_004E5AE0(void* self) {
     f(0x0c) = nullptr;
 }
 } // namespace lift_004E5AE0
+
+// [0x004E8050]
+namespace lift_004E8050 {
+extern void ext_006A5C5C(void* p);
+
+// @name Object::releaseAllOwnedBuffers_004E8050
+// @class Object
+// @summary Frees the eleven owned buffer slots (via MFC80 ord_764) and zeroes each slot's associated state fields.
+// @field Object +0x0 void* field_0x00
+// @field Object +0x8 void* field_0x08
+// @field Object +0xc int field_0x0c
+// @field Object +0x10 int field_0x10
+// @field Object +0x28 void* field_0x28
+// @field Object +0x2c int field_0x2c
+// @field Object +0x30 int field_0x30
+// @field Object +0x3c void* field_0x3c
+// @field Object +0x40 int field_0x40
+// @field Object +0x44 int field_0x44
+// @field Object +0x50 void* field_0x50
+// @field Object +0x54 int field_0x54
+// @field Object +0x58 int field_0x58
+// @field Object +0x64 void* field_0x64
+// @field Object +0x68 int field_0x68
+// @field Object +0x6c int field_0x6c
+// @field Object +0x78 void* field_0x78
+// @field Object +0x7c int field_0x7c
+// @field Object +0x80 int field_0x80
+// @field Object +0x8c void* field_0x8c
+// @field Object +0x90 int field_0x90
+// @field Object +0x94 int field_0x94
+// @field Object +0xa0 void* field_0xa0
+// @field Object +0xa4 int field_0xa4
+// @field Object +0xa8 int field_0xa8
+// @field Object +0xb4 void* field_0xb4
+// @field Object +0xb8 int field_0xb8
+// @field Object +0xbc int field_0xbc
+// @field Object +0xc8 void* field_0xc8
+// @field Object +0xcc int field_0xcc
+// @field Object +0xd0 int field_0xd0
+// @field Object +0xdc void* field_0xdc
+// @field Object +0xe0 int field_0xe0
+// @field Object +0xe4 int field_0xe4
+extern void __attribute__((fastcall)) sub_004E8050(char* self) {
+    auto slot = [&](int off) -> void*& {
+        return *reinterpret_cast<void**>(self + off);
+    };
+    auto word = [&](int off) -> int& {
+        return *reinterpret_cast<int*>(self + off);
+    };
+
+    *reinterpret_cast<unsigned int*>(self + 0x0) = 0x9413f4u;
+
+    // Free-and-clear groups: free the pointer at +base if non-null, then zero the
+    // pointer slot and the two dwords that follow it.
+    static const int groups[] = {
+        0xdc, 0xc8, 0xb4, 0xa0, 0x8c, 0x78, 0x64, 0x50, 0x3c, 0x28, 0x8,
+    };
+    for (int base : groups) {
+        void*& p = slot(base);
+        if (p != nullptr)
+            ext_006A5C5C(p);
+        p = nullptr;
+        word(base + 4) = 0;
+        word(base + 8) = 0;
+    }
+    (void)word;
+}
+} // namespace lift_004E8050
