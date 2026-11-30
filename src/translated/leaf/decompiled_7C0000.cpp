@@ -5919,3 +5919,32 @@ bool sub_007CE160(
     return true;
 }
 } // namespace lift_007CE160
+
+// [0x007CE340]
+namespace lift_007CE340 {
+// @name updateConstraintAndAddRow
+// @summary Updates constraint bounds and, if valid, adds a constraint Jacobian row.
+
+extern bool ext_007CDF70(void* eax_ptr, void* esi_ptr, float* ecx_arg, uint32_t idx);
+extern bool ext_007CE160(void* limitParams, void* constraint, const float* linearDir, const float* angularDir0, const int32_t* indices, const float* angularDir1, void** bodies, int32_t rowOffset);
+
+bool fn_007CE340(
+    void* limitParams,
+    void* constraint,
+    const float* linearDir,
+    const float* angularDir0,
+    const int32_t* indices,
+    const float* angularDir1,
+    void** bodies,
+    int32_t rowOffset,
+    float* boundsArg)
+{
+    if (!ext_007CDF70(limitParams, constraint, boundsArg, static_cast<uint32_t>(rowOffset))) {
+        return false;
+    }
+    if (!ext_007CE160(limitParams, constraint, linearDir, angularDir0, indices, angularDir1, bodies, rowOffset)) {
+        return false;
+    }
+    return true;
+}
+} // namespace lift_007CE340
