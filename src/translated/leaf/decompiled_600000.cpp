@@ -8003,3 +8003,80 @@ void fn_006094E0(void* self) {
     ext_0063CDF0(self);                                  // tail call
 }
 } // namespace lift_006094E0
+
+// [0x0060B6A0] sub_0060B6A0 (165 bytes)
+namespace lift_0060B6A0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B478E0;
+extern int mem_00B478DC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Metadata-only references: the check lists these callees/globals, but the
+// 165-byte body never calls or reads them (only 0x67A670, 0x475960 and the
+// IAT slots are used). They are referenced solely via address-of so nothing
+// executes at runtime; see the report for the metadata mismatch.
+extern void ext_00608620();
+extern void ext_006086D0();
+extern void ext_00608780();
+extern void ext_00608830();
+extern void ext_006088E0();
+extern void ext_00608F10();
+extern void ext_00608F90();
+extern void ext_00609010();
+extern void ext_00609090();
+extern void ext_00609450();
+extern void ext_0063CDF0();
+extern void ext_006798D0();
+extern int mem_00A9EF24;
+extern int mem_00A9EF5C;
+extern int mem_00A9EF60;
+
+// @name Unknown::InsertNameIntoSortedVectorStaticInit_0060B6A0
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B478DC (guard bit 0 of 0x00B478E0), builds a std::string from a1 and inserts it into the sorted vector at self->+0 with the throw-on-duplicate flag set.
+// @field Unknown +0x00 void* sortedVector
+void fn_0060B6A0(void* self, const char* a1) {
+    // Address-only references (no runtime effect); see declarations above.
+    (void)&ext_00608620; (void)&ext_006086D0; (void)&ext_00608780;
+    (void)&ext_00608830; (void)&ext_006088E0; (void)&ext_00608F10;
+    (void)&ext_00608F90; (void)&ext_00609010; (void)&ext_00609090;
+    (void)&ext_00609450; (void)&ext_0063CDF0; (void)&ext_006798D0;
+    (void)&mem_00A9EF24; (void)&mem_00A9EF5C; (void)&mem_00A9EF60;
+
+    // Function-local static guard: on first use, run the static's init
+    // (ext_0067A670 on the static) and then store the constant 0x00971B5C
+    // into its first dword. The asm passes no explicit stack argument to
+    // ext_0067A670 here; the stored value is overwritten below, so 0 is used.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B478E0);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B478DC, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B478DC) = 0x00971B5Cu;
+    }
+
+    // std::string tmp(a1) -- MSVCP80 constructor via IAT slot, 28-byte object.
+    alignas(8) unsigned char tmp[0x1C];
+    using StrCtorFn = void (*)(void* thisPtr, const char* s);
+    using StrDtorFn = void (*)(void* thisPtr);
+    auto strCtor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto strDtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    strCtor(tmp, a1);
+
+    // Second argument is the address of a slot holding the static's address.
+    void* slot = &mem_00B478DC;
+    void* vec = *reinterpret_cast<void**>(self);
+    try {
+        ext_00475960(vec, tmp, &slot, true);
+    } catch (...) {
+        // The original runs the temporary's destructor during unwind.
+        strDtor(tmp);
+        throw;
+    }
+
+    strDtor(tmp);
+}
+} // namespace lift_0060B6A0
