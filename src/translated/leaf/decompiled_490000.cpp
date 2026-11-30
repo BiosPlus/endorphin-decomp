@@ -8238,3 +8238,37 @@ void* __thiscall fn_0049AA80(void* self, void* outPath) {
     return outPath;
 }
 } // namespace lift_0049AA80
+
+// [0x0049AC20] sub_0049AC20 (95 bytes)
+namespace lift_0049AC20 {
+// Known callee 0x0049AA80: Unknown::resolveOrThrow_0049AA80 (Resolves a path via two string keys (primary and this+0x1C fallback text), writing it to outPath; throws if not found.)
+extern void* __thiscall ext_0049AA80(void* self, void* outPath);
+// Import slot holding the address of MSVCP80 std::basic_string<char>::~basic_string().
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::ResolveAndNotify
+// @class Unknown
+// @summary If the flag at +0x64 is set, resolves a path string via ext_0049AA80, passes it to the vtable slot at +0x20 of the object, then destroys the temporary std::string.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x64 uint8_t flag
+void fn_0049AC20(void* self) {
+    if (lift_field<uint8_t>(self, 0x64) == 0) {
+        return;
+    }
+
+    // Temporary std::string (MSVCP80 layout, 0x1C bytes) receiving the resolved path.
+    alignas(8) uint8_t tmp[0x1C] = {};
+    void* resolved = ext_0049AA80(self, tmp);
+
+    // Virtual call at vtable slot 8 (offset +0x20), thiscall(self, resolved).
+    void* vtable = lift_field<void*>(self, 0x00);
+    using VFn = void (*)(void* thisObj, void* arg);
+    auto vfn = reinterpret_cast<VFn>(*reinterpret_cast<void**>(static_cast<uint8_t*>(vtable) + 0x20));
+    vfn(self, resolved);
+
+    // Destroy the temporary string.
+    using DtorFn = void (*)(void* thisObj);
+    auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_0049AC20
