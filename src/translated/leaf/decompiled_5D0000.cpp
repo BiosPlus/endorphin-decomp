@@ -3662,3 +3662,35 @@ void fn_005D0860(void* self, void* obj) {
     ext_004974E0(base + 0x3C, normalize(r2));
 }
 } // namespace lift_005D0860
+
+// [0x005DD020] sub_005DD020 (112 bytes)
+namespace lift_005DD020 {
+// Known callee 0x00530720: sub_00530720 (Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).)
+// Called thiscall on the child object with one stack out-pointer (the local string vector).
+extern int ext_00530720(void* self, void* out);
+// Known callee 0x00662880: uniqueKeyInList (Strips trailing delimiter-run from key, then rewrites key as prefix+index (index counting up from 1) while an equal string is present in the list.)
+extern void ext_00662880(void* container, void* key);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+
+// @name Unknown::uniqueKeyFromChildList_005DD020
+// @class Unknown
+// @summary If the child object at this+0x158 is non-null, collects its string list into a local vector, makes key unique against that list, then tidies the local vector.
+// @field Unknown +0x158 void* field_0x158
+void fn_005DD020(void* self, void* key) {
+    void* child = lift_field<void*>(self, 0x158);
+    if (child == nullptr) {
+        return;
+    }
+
+    // 16-byte local string-vector storage. +0 is filled by ext_00530720; +4, +8, +0xc are zeroed first.
+    uint32_t local[4];
+    local[1] = 0;
+    local[2] = 0;
+    local[3] = 0;
+
+    ext_00530720(child, local);
+    ext_00662880(local, key);
+    ext_004026E0(local);
+}
+} // namespace lift_005DD020
