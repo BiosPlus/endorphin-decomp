@@ -6235,3 +6235,57 @@ void __thiscall fn_005A3DF0(void* self, void* a, void* b) {
     }
 }
 } // namespace lift_005A3DF0
+
+// [0x005A9D50] sub_005A9D50 (214 bytes)
+namespace lift_005A9D50 {
+// Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94; returns the container address.)
+extern void* __stdcall ext_006798D0(void* a, const void* b);
+// Known callee 0x005A9C90: sub_005A9C90 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
+extern void __thiscall ext_005A9C90(void* self);
+// Known callee 0x006790C0: Unknown::trimSuffixAndInsertKey_006790C0 (Copies a string into a temp, trims it, and inserts it as a key into the map at this+0x14.)
+extern void __thiscall ext_006790C0(void* self);
+// Known callee 0x005A6E60: sub_005A6E60 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void __thiscall ext_005A6E60(void* self, uint32_t arg0);
+// Known callee 0x005A6EE0: sub_005A6EE0 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void __thiscall ext_005A6EE0(void* self, uint32_t arg0);
+// Known callee 0x005A6F60: sub_005A6F60 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void __thiscall ext_005A6F60(void* self, uint32_t arg0);
+// Known callee 0x005A6FE0: sub_005A6FE0 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void __thiscall ext_005A6FE0(void* self, uint32_t arg0);
+// IAT slot: MSVCP80 std::string(const char*) constructor
+extern uint32_t mem_00924FE4;
+// IAT slot: MSVCP80 std::string destructor
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::registerStringKeyedEntries
+// @summary Builds two temporary std::string keys, feeds them through the guarded global container, then invokes four static-init string-arg handlers on a frame-local object.
+
+void fn_005A9D50() {
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self);
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Frame: [0x04..0x20) = string S2, [0x20..0x3C) = string S1.
+    alignas(4) uint8_t frame[0x40] = {};
+    uint8_t* s2 = frame + 0x04;
+    uint8_t* s1 = frame + 0x20;
+
+    void* container = ext_006798D0(frame, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00945310)));
+    ext_005A9C90(container);
+
+    strCtor(s1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095ED90)));
+    strCtor(s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095ED80)));
+
+    container = ext_006798D0(s2, s1);
+    ext_006790C0(container);
+
+    strDtor(s2);
+    strDtor(s1);
+
+    ext_005A6E60(frame, 0x0095ED70);
+    ext_005A6EE0(frame, 0x0095ED68);
+    ext_005A6F60(frame, 0x0095ED60);
+    ext_005A6FE0(frame, 0x0095ED50);
+}
+} // namespace lift_005A9D50
