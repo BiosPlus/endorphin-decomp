@@ -16,6 +16,7 @@ struct Container_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00505D50, 0x00679770) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned int             field_0x04  (evidence: 0x004BBD10, 0x004BBD60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00402CE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x004289D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x004025B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sentinel  (evidence: 0x005DFC70) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 begin  (evidence: 0x00427DE0) // CONFLICT: multiple definitions at +0x8

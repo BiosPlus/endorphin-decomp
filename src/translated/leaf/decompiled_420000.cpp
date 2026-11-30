@@ -4134,3 +4134,32 @@ void fn_00421C10(void* self) {
     ext_006A5F6E();
 }
 } // namespace lift_00421C10
+
+// [0x004289D0]
+namespace lift_004289D0 {
+extern uint32_t mem_00924FDC;
+bool __thiscall ext_00427DE0(void* self, const uint8_t* other);
+uint8_t __thiscall ext_00427270(void* self, const uint8_t* other);
+uint8_t* __thiscall ext_00427FE0(void* self, const uint8_t** arg);
+void* __thiscall ext_00505D50(void* self, void* key);
+
+// @name Container::assignEntry
+// @class Container
+// @summary Validates an entry, then copies its 3 flag bytes and string at +4 into the slot found via ext_00427FE0; returns 2/1 on validation failure, 0 on success.
+// @field Container +0x4 void* field_0x4
+uint32_t __thiscall fn_004289D0(void* self, const uint8_t* entry, uint32_t unused) {
+    (void)unused;
+    (void)&ext_00505D50;
+    if (!ext_00427DE0(self, entry)) return 2;
+    if (!ext_00427270(self, entry)) return 1;
+    uint8_t* dst = ext_00427FE0(reinterpret_cast<uint8_t*>(self) + 4, &entry);
+    if (dst != entry) {
+        dst[0] = entry[0];
+        dst[2] = entry[2];
+        dst[1] = entry[1];
+        typedef void (__thiscall *AssignFn)(void* self, const void* src);
+        reinterpret_cast<AssignFn>(mem_00924FDC)(dst + 4, entry + 4);
+    }
+    return 0;
+}
+} // namespace lift_004289D0
