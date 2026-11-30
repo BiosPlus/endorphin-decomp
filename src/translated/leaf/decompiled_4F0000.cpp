@@ -3899,3 +3899,142 @@ extern void __thiscall fn_004FFEF0(void* self, uint8_t flag) {
     ext_0050AD20(sub_a4);
 }
 } // namespace lift_004FFEF0
+
+// [0x004F0BA0] sub_004F0BA0 (490 bytes)
+namespace lift_004F0BA0 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006775F0(void* self, uint32_t a1, uint32_t a2);
+extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void* ext_004F04A0(void* self);
+extern void ext_00678100(void* self, uint32_t arg);
+extern int mem_00925134;
+
+// @name ensurePropertyManagerCount_004F0BA0
+// @summary Grows two parallel pointer vectors at +0x10 and +0x20 to target_count by allocating PropertyManager (0x7C) and StringPairContainer (0x2C) instances and linking each pair via ext_00678100.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t vec1_begin_or_header
+// @field Unknown +0x14 uint32_t vec1_begin
+// @field Unknown +0x18 uint32_t vec1_end
+// @field Unknown +0x1C uint32_t vec1_cap_end
+// @field Unknown +0x20 uint32_t vec2_begin_or_header
+// @field Unknown +0x24 uint32_t vec2_begin
+// @field Unknown +0x28 uint32_t vec2_end
+// @field Unknown +0x2C uint32_t vec2_cap_end
+void fn_004F0BA0(void* self, uint32_t target_count) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    void* const vec1 = base + 0x10;
+    void* const vec2 = base + 0x20;
+
+    const uint32_t vec1_begin0 = lift_field<uint32_t>(vec1, 0x04);
+    int32_t current_count = 0;
+    if (vec1_begin0 != 0) {
+        current_count = static_cast<int32_t>(lift_field<uint32_t>(vec1, 0x08) - vec1_begin0) >> 2;
+    }
+
+    int32_t remaining = static_cast<int32_t>(target_count) - current_count;
+    if (remaining <= 0) {
+        return;
+    }
+
+    const uint32_t vec1_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1));
+    const uint32_t vec2_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2));
+
+    do {
+        void* prop_mgr = nullptr;
+        void* mem1 = ext_006A5C62(0x7C);
+        if (mem1 != nullptr) {
+            const uint32_t a2 = lift_field<uint32_t>(self, 0x0C);
+            const uint32_t a1 = lift_field<uint32_t>(self, 0x08);
+            prop_mgr = ext_006775F0(mem1, a1, a2);
+        }
+        const uint32_t prop_mgr_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prop_mgr));
+
+        {
+            const uint32_t begin = lift_field<uint32_t>(vec1, 0x04);
+            const uint32_t size = (begin != 0)
+                ? static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec1, 0x08) - begin) >> 2)
+                : 0u;
+            bool appended = false;
+            if (begin != 0) {
+                const uint32_t cap = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec1, 0x0C) - begin) >> 2);
+                if (size < cap) {
+                    const uint32_t end = lift_field<uint32_t>(vec1, 0x08);
+                    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(end)), 0) = prop_mgr_val;
+                    lift_field<uint32_t>(vec1, 0x08) = end + 4;
+                    appended = true;
+                }
+            }
+            if (!appended) {
+                const uint32_t end = lift_field<uint32_t>(vec1, 0x08);
+                if (begin > end) {
+                    (void)&mem_00925134;
+                }
+                uint32_t value_slot = prop_mgr_val;
+                uint32_t out_pair[2] = {0, 0};
+                ext_0059A140(vec1, out_pair, vec1_addr, end, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value_slot)));
+            }
+        }
+
+        void* str_pair = nullptr;
+        void* mem2 = ext_006A5C62(0x2C);
+        if (mem2 != nullptr) {
+            str_pair = ext_004F04A0(mem2);
+        }
+        const uint32_t str_pair_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_pair));
+
+        {
+            const uint32_t begin = lift_field<uint32_t>(vec2, 0x04);
+            const uint32_t size = (begin != 0)
+                ? static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec2, 0x08) - begin) >> 2)
+                : 0u;
+            bool appended = false;
+            if (begin != 0) {
+                const uint32_t cap = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec2, 0x0C) - begin) >> 2);
+                if (size < cap) {
+                    const uint32_t end = lift_field<uint32_t>(vec2, 0x08);
+                    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(end)), 0) = str_pair_val;
+                    lift_field<uint32_t>(vec2, 0x08) = end + 4;
+                    appended = true;
+                }
+            }
+            if (!appended) {
+                const uint32_t end = lift_field<uint32_t>(vec2, 0x08);
+                if (begin > end) {
+                    (void)&mem_00925134;
+                }
+                uint32_t value_slot = str_pair_val;
+                uint32_t out_pair[2] = {0, 0};
+                ext_0059A140(vec2, out_pair, vec2_addr, end, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value_slot)));
+            }
+        }
+
+        const uint32_t vec2_begin = lift_field<uint32_t>(vec2, 0x04);
+        const uint32_t vec2_end = lift_field<uint32_t>(vec2, 0x08);
+        if (vec2_begin > vec2_end) {
+            (void)&mem_00925134;
+        }
+        const uint32_t vec2_last = vec2_end - 4;
+        if (vec2_last > vec2_end || vec2_last < vec2_begin || vec2_last >= vec2_end) {
+            (void)&mem_00925134;
+        }
+
+        const uint32_t vec1_begin = lift_field<uint32_t>(vec1, 0x04);
+        const uint32_t vec1_end = lift_field<uint32_t>(vec1, 0x08);
+        if (vec1_begin > vec1_end) {
+            (void)&mem_00925134;
+        }
+        const uint32_t vec1_last = vec1_end - 4;
+        if (vec1_last > vec1_end || vec1_last < vec1_begin || vec1_last >= vec1_end) {
+            (void)&mem_00925134;
+        }
+
+        void* last_prop_mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vec1_last)), 0)));
+        const uint32_t last_str_pair = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vec2_last)), 0);
+        ext_00678100(last_prop_mgr, last_str_pair);
+
+        --remaining;
+    } while (remaining != 0);
+}
+} // namespace lift_004F0BA0
