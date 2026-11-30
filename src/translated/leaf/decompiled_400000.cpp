@@ -3935,3 +3935,49 @@ void fn_00409120(void* self) {
     }
 }
 } // namespace lift_00409120
+
+// [0x0040F170] sub_0040F170 (186 bytes)
+namespace lift_0040F170 {
+// MFC80 IAT jump thunks (thiscall; callee cleans its stack args).
+extern void __thiscall ext_006A5FF2(void* self);                    // MFC80!ord_1934 (CGdiObject::DeleteObject / dtor step)
+extern void __thiscall ext_006A5FFE(void* self, void* hObject);     // MFC80!ord_1280 (Attach handle)
+extern void* __thiscall ext_006A610C(void* self, void* obj);        // MFC80!ord_5641 (SelectObject, returns previous)
+extern void __thiscall ext_006A6106(void* self, uint32_t* out, uint32_t a, uint32_t b); // MFC80!ord_4123
+extern void __thiscall ext_006A6100(void* self, uint32_t a, uint32_t b);                // MFC80!ord_4001
+
+// Win32 GDI32 IAT slot (CreatePen).
+extern int mem_00924084;
+// Vtable addresses written into the stack-allocated pen object.
+extern int mem_0092B93C;
+extern int mem_0092A23C;
+
+// @name drawWithTempPen_0040F170
+// @summary Creates a 1px solid pen of the given color, selects it into the DC, runs two DC calls with the remaining arguments, restores the previous pen and destroys the temporary pen.
+void __stdcall fn_0040F170(void* dc, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t color) {
+    using CreatePenFn = void* (__stdcall*)(int style, int width, uint32_t colorref);
+
+    // Stack-resident pen object: [0] = vtable pointer, [1] = HPEN handle.
+    uint32_t pen_obj[2] = {0, 0};
+    pen_obj[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092B93C));
+
+    // hPen = CreatePen(PS_SOLID, 1, color)
+    void* hPen = (*reinterpret_cast<CreatePenFn*>(&mem_00924084))(0, 1, color);
+
+    ext_006A5FFE(pen_obj, hPen);
+
+    // Select the temp pen into the DC, remembering the previous one.
+    void* oldPen = ext_006A610C(dc, pen_obj);
+
+    uint32_t out[2] = {0, 0};
+    ext_006A6106(dc, out, arg2, arg3);
+    ext_006A6100(dc, arg4, arg5);
+
+    // Restore the previous pen.
+    ext_006A610C(dc, oldPen);
+
+    // Destroy the temp pen: first as CPen, then as its CGdiObject base.
+    ext_006A5FF2(pen_obj);
+    pen_obj[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092A23C));
+    ext_006A5FF2(pen_obj);
+}
+} // namespace lift_0040F170
