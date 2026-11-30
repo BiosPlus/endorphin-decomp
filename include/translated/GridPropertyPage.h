@@ -12,10 +12,10 @@ namespace lifted_layout {
 struct GridPropertyPage_Fields {
     // +0x0   u32                      field_0x00  (evidence: 0x0041B950, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0)
     // +0x20  HWND                     field_0x20  (evidence: 0x0041BBB0)
-    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x0041BFB0, 0x0041C3A0)
-    // +0xE0  uint8_t                  field_0xe0  (evidence: 0x0041BFB0, 0x0041C3A0)
-    // +0x134 uint8_t                  field_0x134  (evidence: 0x0041BFB0, 0x0041C3A0)
-    // +0x188 uint8_t                  field_0x188  (evidence: 0x0041BFB0, 0x0041C3A0)
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x0041BFB0, 0x0041C190, 0x0041C3A0)
+    // +0xE0  uint8_t                  field_0xe0  (evidence: 0x0041BFB0, 0x0041C190, 0x0041C3A0)
+    // +0x134 uint8_t                  field_0x134  (evidence: 0x0041BFB0, 0x0041C190, 0x0041C3A0)
+    // +0x188 uint8_t                  field_0x188  (evidence: 0x0041BFB0, 0x0041C190, 0x0041C3A0)
     // +0x1EC void*                    field_0x1ec  (evidence: 0x0041C3A0)
     // +0x1F0 u32                      field_0x1F0  (evidence: 0x0041BBB0)
 };
