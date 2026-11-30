@@ -5862,3 +5862,83 @@ void* __thiscall fn_00717920(void* self, void* out) {
     return out;
 }
 } // namespace lift_00717920
+
+// [0x0071DEB0]
+namespace lift_0071DEB0 {
+// @name getConstant100_0071DEB0
+// @summary Returns the constant double 100.0 from .rdata (plus adjacent helper functions in the 432B block).
+
+
+extern const double mem_009334D8;
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B5FE40;
+extern uint32_t mem_00B5FE44;
+extern double mem_00B5FE38;
+
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006E72A0(void* self);
+extern void* __fastcall ext_006E72D0(void* self, void* /*edx*/, void* arg1);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+double fn_0071DEB0() {
+    return mem_009334D8;
+}
+
+static void __thiscall sub_0071DEC0(void* self, void* dst) {
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    int32_t count = *reinterpret_cast<int32_t*>(obj + 0xC0);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* cur = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+        void** arr = *reinterpret_cast<void***>(cur + 0xD0);
+        void* elem = arr[i];
+        int32_t index = *reinterpret_cast<int32_t*>(dst);
+        ext_006D2170(dst, index, &elem);
+    }
+}
+
+static void* __stdcall sub_0071DF10(void* dst) {
+    return ext_006B9D80(dst, reinterpret_cast<const char*>(0x00AA8CC4u));
+}
+
+static void* __stdcall sub_0071DF40(void* out_obj) {
+    alignas(4) uint8_t local_obj[0x20]{};
+    ext_006E72A0(local_obj);
+
+    uint32_t* lo_vtable = *reinterpret_cast<uint32_t**>(local_obj);
+    uint32_t arg_val = *reinterpret_cast<uint32_t*>(local_obj + 0x04);
+    using Vfn2 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<Vfn2>(lo_vtable[2])(local_obj, arg_val, 0x00AA8CC4u, 0u);
+
+    ext_006E72D0(out_obj, nullptr, local_obj);
+
+    *reinterpret_cast<uint32_t*>(local_obj) = 0x00993CE0u;
+    int32_t count = *reinterpret_cast<int32_t*>(local_obj + 0x04);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(local_obj + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(local_obj + 0x04);
+    ext_006D2160(local_obj + 0x04);
+    return out_obj;
+}
+
+static void sub_0071E020() {
+    uint32_t* huge_ptr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5FE40 = huge_ptr[0];
+    mem_00B5FE44 = huge_ptr[1];
+}
+
+static void sub_0071E050() {
+    double* huge_ptr = reinterpret_cast<double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5FE38 = -(*huge_ptr);
+}
+} // namespace lift_0071DEB0
