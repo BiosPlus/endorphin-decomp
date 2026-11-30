@@ -383,6 +383,7 @@ struct Unknown_Fields {
     // +0x4   int32_t*                 field_0x04  (evidence: 0x00496150) // CONFLICT: multiple definitions at +0x4
     // +0x4   ptr                      field_0x04  (evidence: 0x00859D30) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x00598F40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::map<std::string,float> field_0x04  (evidence: 0x005779A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              field_0x04  (evidence: 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x004B6F40, 0x004B6FF0, 0x00503BC0, 0x00506090, 0x00508950, 0x0050A6E0, 0x0051CD30, 0x00569070, 0x0059F920, 0x005D0860, 0x005DC6C0, 0x005FCC10, 0x0060A3A0, 0x00639730, 0x0063E6C0, 0x0063EA80, 0x0063FFF0, 0x006782E0, 0x00695740) // CONFLICT: multiple definitions at +0x4
     // +0x4   u32                      field_0x04  (evidence: 0x005049B0, 0x00505770, 0x00649730) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32                   field_0x04  (evidence: 0x004CCC30, 0x004CF910) // CONFLICT: multiple definitions at +0x4
