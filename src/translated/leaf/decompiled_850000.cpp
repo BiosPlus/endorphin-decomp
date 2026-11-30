@@ -3496,3 +3496,53 @@ void __cdecl fn_0085FB40(const uint8_t* arg0) {
     reinterpret_cast<SleepFn>(mem_00924248)(1);
 }
 } // namespace lift_0085FB40
+
+// [0x0085E220]
+namespace lift_0085E220 {
+extern uint8_t mem_00ABA458[0x514];
+extern int32_t mem_00ABA454;
+
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern uint32_t ext_0085E1F0(const char* str);
+extern void ext_0085E300(void* host);
+extern void ext_0085E210(void* entry);
+
+// @name ParseCommaSeparatedHosts
+// @summary Clears the host table, parses comma-separated hostnames/IPs from the input string, and registers each one.
+uint32_t fn_0085E220(const char* str) {
+    ext_0085D510(mem_00ABA458, 0, 0x514);
+    mem_00ABA454 = 0;
+
+    if (ext_0085E1F0(str) == 0) {
+        return 0;
+    }
+
+    char buf[0x80];
+    int32_t buf_len = 0;
+    int32_t idx = 0;
+    buf[0] = '\0';
+
+    while (idx < static_cast<int32_t>(ext_0085E1F0(str))) {
+        char ch = str[idx];
+        if (ch == ',') {
+            buf_len = 0;
+            ext_0085E300(buf);
+        } else if (buf_len < 0x7F) {
+            buf[buf_len] = ch;
+            buf_len++;
+            buf[buf_len] = '\0';
+        }
+        idx++;
+    }
+
+    if (buf_len != 0) {
+        ext_0085E300(buf);
+    }
+
+    for (int32_t i = 0; i < mem_00ABA454; i++) {
+        ext_0085E210(mem_00ABA458 + i * 0xD);
+    }
+
+    return 1;
+}
+} // namespace lift_0085E220
