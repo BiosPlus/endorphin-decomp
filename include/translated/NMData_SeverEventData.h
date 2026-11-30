@@ -11,20 +11,27 @@
 namespace lifted_layout {
 struct NMData_SeverEventData_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable_0x00  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vptr  (evidence: 0x004C7190, 0x004C7870, 0x004C8340) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x004C9380)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x004C9380)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004C9380)
-    // +0x150 uint32_t                 field_0x150  (evidence: 0x004C9380)
-    // +0x154 uint32_t                 field_0x154  (evidence: 0x004C9380)
-    // +0x158 uint32_t                 field_0x158  (evidence: 0x004C9380)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vftable_0x04  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vftable_0x08  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vftable_0x0C  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0xC
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x150
+    // +0x150 uint32_t                 vftable_0x150  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x150
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint32_t                 vftable_0x154  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x154
+    // +0x158 uint32_t                 field_0x158  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x158
+    // +0x158 uint32_t                 vftable_0x158  (evidence: 0x004C9420) // CONFLICT: multiple definitions at +0x158
     // +0x15C uint32_t                 field_0x15c  (evidence: 0x004C7870, 0x004C8210)
     // +0x168 void*                    field_0x168  (evidence: 0x004C8340)
     // +0x16C uint8_t                  field_0x16c  (evidence: 0x004C2070, 0x004C8210)
     // +0x17C uint8_t                  field_0x17c  (evidence: 0x004C7870)
-    // +0x180 std::string              field_0x180  (evidence: 0x004C71C0, 0x004C8210) // CONFLICT: multiple definitions at +0x180
+    // +0x180 std::string              field_0x180  (evidence: 0x004C71C0, 0x004C8210, 0x004C9420) // CONFLICT: multiple definitions at +0x180
     // +0x180 uint8_t                  field_0x180  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x180
-    // +0x19C uint32_t                 field_0x19C  (evidence: 0x004C9380) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C uint32_t                 field_0x19C  (evidence: 0x004C9380, 0x004C9420) // CONFLICT: multiple definitions at +0x19C
     // +0x19C void*                    field_0x19c  (evidence: 0x004C7870, 0x004C8160, 0x004CA1C0) // CONFLICT: multiple definitions at +0x19C
 };
 } // namespace lifted_layout
