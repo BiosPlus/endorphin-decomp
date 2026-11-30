@@ -3260,3 +3260,44 @@ uint8_t fn_00564F10(void* self, const void* src) {
 }
 } // namespace lift_00564F10
 } // namespace lift_00564F10
+
+// [0x0056D960] sub_0056D960 (201 bytes)
+namespace lift_0056D960 {
+extern int mem_00924ECC; // MSVCP80 operator+(const basic_string&, const char*) IAT slot
+extern int mem_00924FD0; // MSVCP80 operator+(const basic_string&, const basic_string&) IAT slot
+extern int mem_00924FF4; // MSVCP80 basic_string::~basic_string() IAT slot
+
+// @name buildDerivedString
+// @summary Builds (self + L + ... ) string chain into out using MSVCP80 std::string operator+, then returns out.
+// @field Unknown +0x00 std::string field_0x00
+void* fn_0056D960(void* self, void* out) {
+    // MSVC std::string is 0x1C bytes; temporaries live in the frame.
+    alignas(4) unsigned char t1[0x1C]; // frame +0x48
+    alignas(4) unsigned char t2[0x1C]; // frame +0x10
+    alignas(4) unsigned char t3[0x1C]; // frame +0x2C
+
+    const char* lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092AB78u));
+
+    using PlusCStr = void* (__cdecl*)(void* ret, const void* lhs, const char* rhs);
+    using PlusStr  = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+    using StrDtor  = void (__thiscall*)(void* self);
+
+    auto plusCStr = reinterpret_cast<PlusCStr>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924ECC)));
+    auto plusStr = reinterpret_cast<PlusStr>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FD0)));
+    auto strDtor = reinterpret_cast<StrDtor>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    plusCStr(t1, self, lit);  // t1 = *self + L
+    plusStr(t3, t1, self);    // t3 = t1 + *self
+    plusCStr(t2, t3, lit);    // t2 = t3 + L
+    plusStr(out, t2, self);   // *out = t2 + *self
+
+    strDtor(t2);
+    strDtor(t3);
+    strDtor(t1);
+
+    return out;
+}
+} // namespace lift_0056D960
