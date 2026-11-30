@@ -6002,3 +6002,89 @@ void fn_005A17D0(void* self, uint8_t* p, uint32_t arg2) {
     ext_005A1070(self, 3);
 }
 } // namespace lift_005A17D0
+
+// [0x005A2640]
+namespace lift_005A2640 {
+// Known callee 0x005A0810: sub_005A0810 (Auto-lifted identical-shape clone of 0x0042C0D0, TreeMap::insertUnique).
+// ecx = tree (this+4), stack: ret (InsertResult*), val (key copy).
+extern void* ext_005A0810(void* self, void* ret, const void* val);
+// Known callee 0x004F9EA0: initStaticObjectOnce_004F9EA0 (one-time static initializer; returns the object's address).
+extern void* ext_004F9EA0(void);
+// Known callee 0x004142E0: ConstructPrefixedExceptionMessage_004142E0 (ecx = exception object, one stack arg = message).
+extern void* ext_004142E0(void* self, const void* msg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException.
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+
+// IAT slots: MSVCP80 std::basic_string copy ctor and dtor, MSVCR80 _invalid_parameter_noinfo.
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+// @name Unknown::insertUniqueChecked_005A2640
+// @class Unknown
+// @summary Copies a std::string key, unique-inserts it into the tree at this+4 via ext_005A0810, throws via ext_006A6DD2 if the key already existed; otherwise returns the insert result's aux field + 0x28.
+// @field Unknown +0x04 uint8_t field_0x04
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+struct InsertResult {
+    void*    iter;      // +0x00 iterator (node pointer)
+    uint32_t aux;       // +0x04
+    uint8_t  inserted;  // +0x08
+    uint8_t  pad[3];
+};
+
+// Mirrors the node layout read via [iter + 4] in the asm comparison.
+struct TreeNodeHead {
+    uint8_t  pad0[4];
+    uint32_t key_aux;   // +0x04
+};
+} // namespace
+
+void* fn_005A2640(void* self, const void* key, const void* second) {
+    using CopyCtorFn = void (*)(void*, const void*);
+    using DtorFn = void (*)(void*);
+    using InvalidParamFn = void (*)();
+
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // The asm copies 64 bytes from the second argument into a stack scratch
+    // area that is never read again; kept so the same memory is accessed.
+    uint32_t scratch[0x10];
+    std::memcpy(scratch, second, sizeof(scratch));
+    (void)scratch;
+
+    // SEH frame state writes are omitted; C++ exception handling replaces them.
+    MsvcString key_copy{};
+    copy_ctor(&key_copy, key);
+
+    InsertResult res{};
+    ext_005A0810(static_cast<uint8_t*>(self) + 0x04, &res, &key_copy);
+
+    dtor(&key_copy);
+
+    if (res.inserted == 0) {
+        void* msg = ext_004F9EA0();
+        uint8_t exc_buf[0x34]{};
+        ext_004142E0(exc_buf, msg);
+        ext_006A6DD2(exc_buf, 0x009D1278u);
+    }
+
+    // Validity checks: the asm calls _invalid_parameter_noinfo on a null
+    // iterator or when the aux value equals the node's aux field.
+    if (res.iter == nullptr) {
+        invalid_param();
+    }
+    auto* node = static_cast<TreeNodeHead*>(res.iter);
+    if (res.aux == node->key_aux) {
+        invalid_param();
+    }
+
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(res.aux + 0x28));
+}
+} // namespace lift_005A2640
