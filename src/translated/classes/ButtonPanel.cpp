@@ -360,3 +360,95 @@ void __thiscall fn_00456960(void* self, uint32_t info) {
     }
 }
 } // namespace lift_00456960
+
+// [0x004571B0]
+namespace lift_004571B0 {
+// @name ButtonPanel::DrawTrackerRect
+// @class ButtonPanel
+// @summary Computes and XOR-draws the sizing tracker rectangle for a docked ButtonPanel using PatBlt.
+// @field ButtonPanel +0x20 void* m_hWnd
+// @field ButtonPanel +0x88 void* m_pDockSite
+// @field ButtonPanel +0x8C void* m_pDockBar
+// @field ButtonPanel +0x98 int32_t m_nHitTest
+// @field ButtonPanel +0xD4 int32_t field_0xd4
+// @field ButtonPanel +0xD8 int32_t field_0xd8
+// @field ButtonPanel +0xE8 int32_t field_0xe8
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+extern int __fastcall ext_00455CB0(void* self);
+extern void __fastcall ext_00456510(void* self, void* _edx, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t hitCode, LiftRect* outRect);
+extern int __fastcall ext_00455CD0(void* self);
+extern void* __stdcall ext_006A6004(void* hdc);
+extern void* __stdcall ext_006A67D2(void);
+extern void* __fastcall ext_006A61A8(void* self, void* _edx, void* obj);
+
+    extern int (__stdcall* mem_00925690)(void* hwnd, LiftRect* rect);
+    extern int (__stdcall* mem_0092564C)(LiftRect* rect, int dx, int dy);
+    extern void* (__stdcall* mem_009256B4)(void* hwnd, void* hrgnClip, uint32_t flags);
+    extern int (__stdcall* mem_009240C8)(void* hdc, int x, int y, int w, int h, uint32_t rop);
+    extern int (__stdcall* mem_00925620)(void* hwnd, void* hdc);
+
+extern void __fastcall fn_004571B0(void* self) {
+    if (lift_field<int32_t>(self, 0xE8) != 0) {
+        return;
+    }
+
+    int isHorz = ext_00455CB0(self);
+
+    LiftRect rect1{};
+    LiftRect rect2{};
+    LiftRect rect4{};
+    LiftRect rect5{};
+
+    mem_00925690(lift_field<void*>(self, 0x20), &rect2);
+
+    void* dockBar = lift_field<void*>(self, 0x8C);
+    mem_00925690(lift_field<void*>(dockBar, 0x20), &rect4);
+
+    void* dockSite = lift_field<void*>(self, 0x88);
+    mem_00925690(lift_field<void*>(dockSite, 0x20), &rect5);
+
+    ext_00456510(self, nullptr, rect2.left, rect2.top, rect2.right, rect2.bottom, lift_field<int32_t>(self, 0x98), &rect1);
+
+    if (ext_00455CD0(self) == 0) {
+        if (isHorz != 0) {
+            rect1.left = rect4.left + 1;
+            rect1.right = rect4.right - 1;
+        } else {
+            rect1.top = rect4.top + 1;
+            rect1.bottom = rect4.bottom - 1;
+        }
+    }
+
+    int32_t hitCode = lift_field<int32_t>(self, 0x98);
+    int32_t isVerticalEdge = (hitCode == 0xA || hitCode == 0xB) ? 1 : 0;
+    int32_t diff = lift_field<int32_t>(self, 0xD4) - lift_field<int32_t>(self, 0xD8);
+    int32_t a = isVerticalEdge ? rect1.left : rect1.top;
+    int32_t b = isVerticalEdge ? rect1.right : rect1.bottom;
+    int32_t offset = diff - ((a + b) / 2);
+
+    int32_t dx = isVerticalEdge ? offset : 0;
+    int32_t dy = isVerticalEdge ? 0 : offset;
+    mem_0092564C(&rect1, dx, dy);
+    mem_0092564C(&rect1, -rect5.left, -rect5.top);
+
+    void* hwndSite = lift_field<void*>(lift_field<void*>(self, 0x88), 0x20);
+    void* hdc = mem_009256B4(hwndSite, nullptr, 0x403);
+    void* cdc = ext_006A6004(hdc);
+    void* brush = ext_006A67D2();
+    void* oldBrush = ext_006A61A8(cdc, nullptr, brush);
+
+    void* cdcHdc = lift_field<void*>(cdc, 0x4);
+    mem_009240C8(cdcHdc, rect1.left, rect1.top, rect1.right - rect1.left, rect1.bottom - rect1.top, 0x5A0049);
+
+    ext_006A61A8(cdc, nullptr, oldBrush);
+    void* hwndSite2 = lift_field<void*>(lift_field<void*>(self, 0x88), 0x20);
+    mem_00925620(hwndSite2, lift_field<void*>(cdc, 0x4));
+}
+} // namespace lift_004571B0
