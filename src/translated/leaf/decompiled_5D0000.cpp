@@ -3233,3 +3233,73 @@ void fn_005DF030(void* self) {
     ext_005DE410(&slot, as_cstr(0x00968D20));
 }
 } // namespace lift_005DF030
+
+// [0x005DF780] sub_005DF780 (190 bytes)
+namespace lift_005DF780 {
+// Guest-address helpers: `self`/`out`/`key` are 32-bit guest addresses.
+extern uint32_t ext_005DF2B0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void* mem_00925134; // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+using InvalidParamFn = void(__cdecl*)();
+
+static inline void invalid_parameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+static inline uint32_t guest_u32(uint32_t addr, ptrdiff_t off) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(addr) + off);
+}
+
+static inline int32_t guest_i32(uint32_t addr, ptrdiff_t off) {
+    return *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(addr) + off);
+}
+
+static inline void guest_store_u32(uint32_t addr, ptrdiff_t off, uint32_t value) {
+    *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr) + off) = value;
+}
+
+// @name Unknown::findBoundedNode_005DF780
+// @class Unknown
+// @summary Searches the range [+0x04, +0x08) via ext_005DF2B0 and writes (self, node) or (self, end) to out; returns out.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+uint32_t fn_005DF780(uint32_t self, uint32_t out, uint32_t key) {
+    if (guest_u32(self, 0x04) > guest_u32(self, 0x08)) {
+        invalid_parameter();
+    }
+    uint32_t begin = guest_u32(self, 0x04);
+    if (begin > guest_u32(self, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t node = ext_005DF2B0(begin, guest_u32(self, 0x08), key, 0, 0);
+
+    if (guest_u32(self, 0x04) > guest_u32(self, 0x08)) {
+        invalid_parameter();
+    }
+    if (self == 0) {
+        invalid_parameter();
+    }
+
+    if (node != guest_u32(self, 0x08)) {
+        if (self == 0 || node >= guest_u32(self, 0x08)) {
+            invalid_parameter();
+        }
+        if (guest_i32(key, 0) >= guest_i32(node, 0)) {
+            guest_store_u32(out, 0x00, self);
+            guest_store_u32(out, 0x04, node);
+            return out;
+        }
+    }
+
+    // Not-found path.
+    guest_store_u32(out, 0x00, 0);
+    uint32_t end = guest_u32(self, 0x08);
+    if (guest_u32(self, 0x04) > end) {
+        invalid_parameter();
+    }
+    guest_store_u32(out, 0x00, self);
+    guest_store_u32(out, 0x04, end);
+    return out;
+}
+} // namespace lift_005DF780
