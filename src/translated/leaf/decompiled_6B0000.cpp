@@ -5081,3 +5081,27 @@ extern void* fn_006BAFB0(void* out, int code) {
     return out;
 }
 } // namespace lift_006BAFB0
+
+// [0x006B6030]
+namespace lift_006B6030 {
+extern void __fastcall ext_006B7DE0(void* self);
+extern void ext_006B9D70(void);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* ext_006B9F80(void* out, void* a, void* b);
+extern void ext_006A5EA8(void);
+
+// @name Unknown::setValueAndForward
+// @class Unknown
+// @summary Stores the argument at +0xD8 and, if the object at +0xD4 is non-null, forwards the call to it.
+// @field Unknown +0xD4 void* child
+// @field Unknown +0xD8 int value
+extern void __fastcall fn_006B6030(void* self, void* /*edx*/, int value)
+{
+    (void)&ext_006B9D70; (void)&ext_006B9D80; (void)&ext_006B9F80; (void)&ext_006A5EA8;
+    lift_field<int>(self, 0xD8) = value;
+    void* child = lift_field<void*>(self, 0xD4);
+    if (child) {
+        ext_006B7DE0(child);
+    }
+}
+} // namespace lift_006B6030
