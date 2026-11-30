@@ -6416,3 +6416,85 @@ void* __thiscall fn_004609F0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_004609F0
+
+// [0x00463B70] sub_00463B70 (385 bytes)
+namespace lift_00463B70 {
+// SEH frame handler 0x00880DB3
+extern void ext_00880DB3(void);
+// Known callee 0x006A5DFA: thunk_MFC80_ord_587 (IAT jump thunk forwarding to MFC80!ord_587.)
+extern void ext_006A5DFA(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006A63C4: thunk_MFC80_ord_658 (IAT jump thunk forwarding to MFC80!ord_658.)
+extern void ext_006A63C4(void* self);
+// Known callee 0x006A5F2C: thunk_MFC80_ord_591 (IAT jump thunk forwarding to MFC80!ord_591.)
+extern void ext_006A5F2C(void* self);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x006A6622: thunk_MFC80_ord_715 (IAT jump thunk forwarding to MFC80!ord_715.)
+extern void ext_006A6622(void* self);
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E(void* self);
+
+// @name Unknown::~Unknown (sub_00463B70)
+// @class Unknown
+// @summary Destructor body for a large MFC dialog/window object: sets vtables at +0x00 and +0x74, destroys MFC subobjects, frees buffer at +0x418 via MFC80 ord_764, and tears down self via MFC80 ord_605.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xCC uint8_t field_0xCC
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x174 uint8_t field_0x174
+// @field Unknown +0x1C8 uint8_t field_0x1C8
+// @field Unknown +0x21C uint8_t field_0x21C
+// @field Unknown +0x270 uint8_t field_0x270
+// @field Unknown +0x2C4 uint8_t field_0x2C4
+// @field Unknown +0x318 uint8_t field_0x318
+// @field Unknown +0x36C uint8_t field_0x36C
+// @field Unknown +0x3C0 uint8_t field_0x3C0
+// @field Unknown +0x418 uint32_t field_0x418
+// @field Unknown +0x41C uint32_t field_0x41C
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x424 uint8_t field_0x424
+// @field Unknown +0x478 uint8_t field_0x478
+// @field Unknown +0x4CC uint8_t field_0x4CC
+// @field Unknown +0x520 uint8_t field_0x520
+// @field Unknown +0x574 uint8_t field_0x574
+// @field Unknown +0x5C8 uint8_t field_0x5C8
+void fn_00463B70(void* self) {
+    (void)ext_00880DB3;
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009391ACu;
+    lift_field<uint32_t>(self, 0x74) = 0x00939194u;
+
+    ext_006A5DFA(base + 0x5C8);
+    ext_006A5DFA(base + 0x574);
+    ext_006A5DFA(base + 0x520);
+    ext_006A5DFA(base + 0x4CC);
+    ext_006A5DFA(base + 0x478);
+    ext_006A5DFA(base + 0x424);
+
+    uint32_t buf = lift_field<uint32_t>(self, 0x418);
+    if (buf != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(buf)));
+    }
+    lift_field<uint32_t>(self, 0x418) = 0;
+    lift_field<uint32_t>(self, 0x41C) = 0;
+    lift_field<uint32_t>(self, 0x420) = 0;
+
+    ext_006A5DFA(base + 0x3C0);
+    ext_006A5DFA(base + 0x36C);
+    ext_006A5DFA(base + 0x318);
+    ext_006A63C4(base + 0x2C4);
+    ext_006A5F2C(base + 0x270);
+    ext_006A5F38(base + 0x21C);
+    ext_006A5F38(base + 0x1C8);
+    ext_006A6622(base + 0x174);
+    ext_006A5F38(base + 0x120);
+    ext_006A5F38(base + 0xCC);
+    ext_006A5F38(base + 0x78);
+
+    ext_006A5F6E(self);
+}
+} // namespace lift_00463B70
