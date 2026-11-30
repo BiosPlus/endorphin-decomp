@@ -4369,3 +4369,58 @@ void fn_00499370(void* self, void* out) {
     lift_field<float>(out, 0xC) = mid_y + eps;
 }
 } // namespace lift_00499370
+
+// [0x00493770]
+namespace lift_00493770 {
+void __thiscall ext_00493330(void* self, void* node);
+void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void (__cdecl *mem_00925134)(void);
+
+// @name Container::clear
+// @class Container
+// @summary Resets two red-black trees to empty and erases all elements of two int32 vectors.
+// @field Container +0x30 void* vecA_vtbl_or_field_0x30
+// @field Container +0x34 int32_t* vecA_first
+// @field Container +0x38 int32_t* vecA_last
+// @field Container +0x40 void* field_0x40
+// @field Container +0x44 int32_t* vecB_first
+// @field Container +0x48 int32_t* vecB_last
+// @field Container +0x50 void* field_0x50
+// @field Container +0x54 void** treeA_head
+// @field Container +0x58 uint32_t treeA_size
+// @field Container +0x5c void* field_0x5c
+// @field Container +0x60 void** treeB_head
+// @field Container +0x64 uint32_t treeB_size
+void __fastcall sub_00493770(void* self) {
+    char* base = (char*)self;
+    void** out[2];
+
+    char* t1 = base + 0x50;
+    void** head = *(void***)(base + 0x54);
+    ext_00493330(t1, head[1]);
+    head = *(void***)(t1 + 4);
+    head[1] = head;
+    *(uint32_t*)(t1 + 8) = 0;
+    head[0] = head;
+    head[2] = head;
+
+    char* v1 = base + 0x30;
+    if (*(uint32_t*)(v1 + 4) > *(uint32_t*)(v1 + 8)) mem_00925134();
+    if (*(uint32_t*)(v1 + 4) > *(uint32_t*)(v1 + 8)) mem_00925134();
+    ext_00596660(v1, (void**)out, v1, *(int32_t**)(v1 + 4), v1, *(int32_t**)(v1 + 8));
+
+    char* t2 = base + 0x5c;
+    head = *(void***)(base + 0x60);
+    ext_00493330(t2, head[1]);
+    head = *(void***)(t2 + 4);
+    head[1] = head;
+    *(uint32_t*)(t2 + 8) = 0;
+    head[0] = head;
+    head[2] = head;
+
+    char* v2 = base + 0x40;
+    if (*(uint32_t*)(v2 + 4) > *(uint32_t*)(v2 + 8)) mem_00925134();
+    if (*(uint32_t*)(v2 + 4) > *(uint32_t*)(v2 + 8)) mem_00925134();
+    ext_00596660(v2, (void**)out, v2, *(int32_t**)(v2 + 4), v2, *(int32_t**)(v2 + 8));
+}
+} // namespace lift_00493770
