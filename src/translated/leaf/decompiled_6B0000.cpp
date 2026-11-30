@@ -4577,3 +4577,28 @@ void* fn_006B2D70(void* self, void* out, void* in) {
     return out;
 }
 } // namespace lift_006B2D70
+
+// [0x006B2AC0] sub_006B2AC0 (47 bytes)
+namespace lift_006B2AC0 {
+// Known callee 0x006AD1D0: Unknown::ctor_006AD1D0 (Thiscall initializer: sets vtable, runs two MFC80 ord_310 sub-init calls, zeroes state, allocates a helper object via ord_762, and stores GetSysColor(COLOR_BTNFACE-like index 8).)
+extern void* ext_006AD1D0(void* self, DWORD arg);
+
+// @name Unknown::ctor_006B2AC0
+// @class Unknown
+// @summary Thiscall constructor: runs base init (ext_006AD1D0), then sets vtable and three state fields, returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x48 DWORD field_0x48
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x54 DWORD field_0x54
+// @field Unknown +0x58 BYTE field_0x58
+void* fn_006B2AC0(void* self, DWORD arg) {
+    ext_006AD1D0(self, arg);
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00991878u));
+    lift_field<DWORD>(self, 0x54) = 0;
+    lift_field<void*>(self, 0x50) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0092A5D4u));
+    lift_field<BYTE>(self, 0x58) = 0;
+    lift_field<DWORD>(self, 0x48) = 0x00FF0000u;
+    return self;
+}
+} // namespace lift_006B2AC0
