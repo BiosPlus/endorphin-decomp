@@ -8135,3 +8135,58 @@ void fn_00505770(void* self, const void* src) {
     lift_field<uint32_t>(dst, 0x50) = lift_field<const uint32_t>(s, 0x50);
 }
 } // namespace lift_00505770
+
+// [0x00505A80] sub_00505A80 (173 bytes)
+namespace lift_00505A80 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exceptionObject, void* throwInfo);
+// IAT slot for MSVCP80 std::basic_string<char> copy constructor (const basic_string&)
+extern int mem_00924FE0;
+
+// @name copyPolymorphicRange_00505A80
+// @class Unknown
+// @summary Copy-constructs elements from [first, last) into dest, 0x28 bytes each: writes vftable 0x0094F484, copies DWORDs at +0x04/+0x08, and copy-constructs a std::string at +0x0C; a null dest slot skips construction but still advances. On exception, destroys already-constructed elements via their vtable slot 0 and rethrows. Returns the advanced dest end.
+// @field Unknown +0x00 void* vftable
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C std::string field_0x0C
+void* fn_00505A80(void* first, void* last, void* dest) {
+    using CopyStringFn = void(__thiscall*)(void* self, const void* other);
+    using DeletingDtorFn = void(__thiscall*)(void* self, int flags);
+
+    constexpr uintptr_t kElementSize = 0x28;
+    constexpr DWORD kVftable = 0x0094F484;
+
+    const uintptr_t start = reinterpret_cast<uintptr_t>(dest);
+    uintptr_t cur = start;
+    uintptr_t src = reinterpret_cast<uintptr_t>(first);
+    const uintptr_t srcEnd = reinterpret_cast<uintptr_t>(last);
+
+    try {
+        while (src != srcEnd) {
+            if (cur != 0) {
+                unsigned char* e = reinterpret_cast<unsigned char*>(cur);
+                const unsigned char* s = reinterpret_cast<const unsigned char*>(src);
+                lift_field<DWORD>(e, 0x00) = kVftable;
+                lift_field<DWORD>(e, 0x04) = lift_field<const DWORD>(s, 0x04);
+                lift_field<DWORD>(e, 0x08) = lift_field<const DWORD>(s, 0x08);
+                reinterpret_cast<CopyStringFn>(static_cast<uintptr_t>(mem_00924FE0))(
+                    e + 0x0C, s + 0x0C);
+            }
+            src += kElementSize;
+            cur += kElementSize;
+        }
+    } catch (...) {
+        // Unwind: destroy elements fully constructed before the failing one (cur).
+        for (uintptr_t p = start; p != cur; p += kElementSize) {
+            unsigned char* e = reinterpret_cast<unsigned char*>(p);
+            const DWORD vtable = lift_field<const DWORD>(e, 0x00);
+            const DWORD slot0 = *reinterpret_cast<const DWORD*>(static_cast<uintptr_t>(vtable));
+            reinterpret_cast<DeletingDtorFn>(static_cast<uintptr_t>(slot0))(e, 0);
+        }
+        // Rethrow via MSVCR80!_CxxThrowException(0, 0).
+        ext_006A6DD2(nullptr, nullptr);
+    }
+    return reinterpret_cast<void*>(cur);
+}
+} // namespace lift_00505A80
