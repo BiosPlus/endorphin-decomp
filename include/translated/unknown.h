@@ -35,6 +35,7 @@ struct unknown_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0045F4B0, 0x00490960, 0x005082B0, 0x00611170, 0x006111D0, 0x006991F0, 0x0069B5A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x0050E350, 0x0050EA00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x8  (evidence: 0x0041C5A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t[?]               bitmask_state  (evidence: 0x004B0930) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              field_0x0C  (evidence: 0x004406C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00441020, 0x00447510, 0x0044B6A0, 0x005082B0) // CONFLICT: multiple definitions at +0xC
     // +0x10  double                   field_0x10  (evidence: 0x006D2590) // CONFLICT: multiple definitions at +0x10

@@ -6034,3 +6034,37 @@ uint32_t* __thiscall fn_004BA950(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_004BA950
+
+// [0x004B0930]
+namespace lift_004B0930 {
+extern void ext_0053ACF0(void* self, uint32_t mask, uint8_t flag);
+
+// @name SetFlagByIndex
+// @summary Maps an index (0..14) to a bitmask and updates the corresponding flag bit at this+0x0C.
+// @field unknown +0x0C uint8_t[?] bitmask_state
+void fn_004B0930(void* self, uint32_t index, uint8_t flag) {
+    if (index > 0xE) {
+        return;
+    }
+
+    static constexpr uint32_t kMasks[15] = {
+        0x0001, // 0
+        0x0002, // 1
+        0x4000, // 2
+        0x0004, // 3
+        0x0008, // 4
+        0x0010, // 5
+        0x0020, // 6
+        0x0040, // 7
+        0x0080, // 8
+        0x0100, // 9
+        0x0200, // 10
+        0x0400, // 11
+        0x0800, // 12
+        0x1000, // 13
+        0x2000, // 14
+    };
+
+    ext_0053ACF0(static_cast<uint8_t*>(self) + 0x0C, kMasks[index], flag);
+}
+} // namespace lift_004B0930
