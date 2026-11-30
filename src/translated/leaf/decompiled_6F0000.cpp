@@ -4384,3 +4384,27 @@ extern void __fastcall fn_006FDEF0(void* self)
     }
 }
 } // namespace lift_006FDEF0
+
+// [0x006FD420] sub_006FD420 (96 bytes)
+namespace lift_006FD420 {
+// Known callee 0x006FDEF0: Unknown::destroyAllChildren_006FDEF0 (Pops each element from the back of the child array at +0x10, releases its slot children, removes it, and deletes it via its virtual destructor until empty.)
+extern void __fastcall ext_006FDEF0(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250; reads `this` from ECX.)
+extern void __fastcall ext_006D2160(void* self);
+// Known callee 0x0077FA20: sub_0077FA20 (Stores address of mem_00996D48 into field at offset +0x0.)
+extern void __fastcall ext_0077FA20(void* self);
+// Vtable for Unknown (0x00995184); its address is the value stored into the object's vptr.
+extern int mem_00995184;
+
+// @name Unknown::destructorBody
+// @class Unknown
+// @summary Destructor body: sets the vptr to Unknown's vtable, destroys all children in the child array at +0x10, tears down the subobject at +0x10, then resets the vptr to the base vtable.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x10 uint8_t field_0x10
+extern void __fastcall fn_006FD420(void* self) {
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(&mem_00995184);
+    ext_006FDEF0(self);
+    ext_006D2160(&lift_field<uint8_t>(self, 0x10));
+    ext_0077FA20(self);
+}
+} // namespace lift_006FD420
