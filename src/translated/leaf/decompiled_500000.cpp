@@ -9316,3 +9316,53 @@ void* fn_00506270(const void* first, const void* last, void* dest) {
     return dst;
 }
 } // namespace lift_00506270
+
+// [0x00506310] sub_00506310 (158 bytes)
+namespace lift_00506310 {
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector (Copy-assigns the 8-byte-element range vector `src` into self (begin/end/cap at +0x04/+0x08/+0x0C), reusing storage when it fits and reallocating otherwise; returns self.)
+extern void* __thiscall ext_00505F00(void* self, const void* src);
+extern uintptr_t mem_00924FDC;
+
+// @name copyBackwardRecords_00506310
+// @summary Copy-backward over 0x68-byte records in [first,last) into the record range ending at dLast; per record assigns the +0x04 subobject via ext_00505F00 and the +0x1C string via mem_00924FDC, then copies bytes +0x38..+0x67. Returns dLast minus the record count times 0x68.
+// @field Unknown +0x04 uint8_t field_0x04 (subobject assigned via ext_00505F00)
+// @field Unknown +0x1C uint8_t field_0x1c (std::string assigned via mem_00924FDC)
+// @field Unknown +0x38 uint32_t field_0x38 (bulk-copied)
+// @field Unknown +0x3C float field_0x3c (bulk-copied)
+// @field Unknown +0x40 float field_0x40 (bulk-copied)
+// @field Unknown +0x44 float field_0x44 (bulk-copied)
+// @field Unknown +0x48 float field_0x48 (bulk-copied)
+// @field Unknown +0x4C float field_0x4c (bulk-copied)
+// @field Unknown +0x50 float field_0x50 (bulk-copied)
+// @field Unknown +0x54 float field_0x54 (bulk-copied)
+// @field Unknown +0x58 float field_0x58 (bulk-copied)
+// @field Unknown +0x5C float field_0x5c (bulk-copied)
+// @field Unknown +0x60 float field_0x60 (bulk-copied)
+// @field Unknown +0x64 uint32_t field_0x64 (bulk-copied)
+extern void* __cdecl fn_00506310(void* first, void* last, void* dLast) {
+    typedef void (__thiscall* StringAssignFn)(void* self, const void* src);
+
+    uint8_t* const begin = static_cast<uint8_t*>(first);
+    uint8_t* const end = static_cast<uint8_t*>(last);
+    uint8_t* dst = static_cast<uint8_t*>(dLast);
+
+    if (begin == end) {
+        return dLast;
+    }
+
+    uint8_t* src = end;
+    do {
+        src -= 0x68;
+        dst -= 0x68;
+
+        ext_00505F00(dst + 0x04, src + 0x04);
+
+        StringAssignFn assignString = reinterpret_cast<StringAssignFn>(mem_00924FDC);
+        assignString(dst + 0x1C, src + 0x1C);
+
+        std::memcpy(dst + 0x38, src + 0x38, 0x30);
+    } while (src != begin);
+
+    return dst;
+}
+} // namespace lift_00506310
