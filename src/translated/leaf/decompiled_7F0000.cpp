@@ -2003,3 +2003,98 @@ void sub_007F4AB0(
     }
 }
 } // namespace lift_007F4AB0
+
+// [0x007FAF80]
+namespace lift_007FAF80 {
+uint32_t ext_007C6F70(uint32_t arg0);
+float ext_007C6F30(void* self);
+uint32_t ext_007C7000(uint32_t self);
+float ext_007CB970(uint32_t self);
+
+// @name collideSpherePlane
+// @summary Tests sphere-plane collision between two bodies and populates contact info if intersecting.
+// @field CollisionPair +0x00 void* body0
+// @field CollisionPair +0x04 void* body1
+// @field CollisionResult +0x04 void* contact
+// @field CollisionResult +0x08 int32_t maxContacts
+// @field CollisionResult +0x0C int32_t contactCount
+// @field CollisionResult +0x10 float normalX
+// @field CollisionResult +0x14 float normalY
+// @field CollisionResult +0x18 float normalZ
+// @field CollisionResult +0x1C int32_t hasHit
+// @field Transform +0x20 float normalX
+// @field Transform +0x24 float normalY
+// @field Transform +0x28 float normalZ
+// @field Transform +0x30 float posX
+// @field Transform +0x34 float posY
+// @field Transform +0x38 float posZ
+// @field Contact +0x00 float posX
+// @field Contact +0x04 float posY
+// @field Contact +0x08 float posZ
+// @field Contact +0x0C float normalX
+// @field Contact +0x10 float normalY
+// @field Contact +0x14 float normalZ
+// @field Contact +0x18 float separation
+// @field Contact +0x1C uint16_t flags
+int32_t __cdecl sub_007FAF80(void* arg0, void* arg1) {
+    uint32_t obj0 = lift_field<uint32_t>(arg0, 0x00);
+    uint32_t obj1 = lift_field<uint32_t>(arg0, 0x04);
+
+    uint32_t t0 = ext_007C6F70(obj0);
+    uint32_t t1 = ext_007C6F70(obj1);
+
+    double r1 = static_cast<double>(ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(obj1))));
+    double r0 = static_cast<double>(ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(obj0))));
+    float radiusSum = static_cast<float>(r0 + r1);
+
+    uint32_t shape0 = ext_007C7000(obj0);
+    ext_007C7000(obj1);
+
+    lift_field<int32_t>(arg1, 0x0C) = 0;
+    lift_field<int32_t>(arg1, 0x1C) = 0;
+
+    float planeDist = ext_007CB970(shape0);
+
+    void* pt0 = reinterpret_cast<void*>(static_cast<uintptr_t>(t0));
+    void* pt1 = reinterpret_cast<void*>(static_cast<uintptr_t>(t1));
+
+    float dx = lift_field<float>(pt0, 0x30) - lift_field<float>(pt1, 0x30);
+    float dy = lift_field<float>(pt0, 0x34) - lift_field<float>(pt1, 0x34);
+    float dz = lift_field<float>(pt0, 0x38) - lift_field<float>(pt1, 0x38);
+
+    float nx = lift_field<float>(pt1, 0x20);
+    float ny = lift_field<float>(pt1, 0x24);
+    float nz = lift_field<float>(pt1, 0x28);
+
+    float dot = (dy * ny + dx * nx) + dz * nz;
+    float dist = dot - planeDist;
+
+    if (!(radiusSum > dist)) {
+        return 0;
+    }
+
+    if (lift_field<int32_t>(arg1, 0x08) <= 0) {
+        lift_field<int32_t>(arg1, 0x1C) = 1;
+        return 1;
+    }
+
+    void* contact = lift_field<void*>(arg1, 0x04);
+    lift_field<uint16_t>(contact, 0x1C) = 0x0203;
+    lift_field<float>(contact, 0x0C) = nx;
+    lift_field<float>(contact, 0x10) = ny;
+    lift_field<float>(contact, 0x14) = nz;
+    lift_field<float>(contact, 0x18) = dist;
+
+    lift_field<float>(contact, 0x00) = lift_field<float>(pt0, 0x30) - nx * planeDist;
+    lift_field<float>(contact, 0x04) = lift_field<float>(pt0, 0x34) - ny * planeDist;
+    lift_field<float>(contact, 0x08) = lift_field<float>(pt0, 0x38) - nz * planeDist;
+
+    lift_field<float>(arg1, 0x10) = nx;
+    lift_field<float>(arg1, 0x14) = ny;
+    lift_field<float>(arg1, 0x18) = nz;
+    lift_field<int32_t>(arg1, 0x0C) = 1;
+    lift_field<int32_t>(arg1, 0x1C) = 1;
+
+    return 1;
+}
+} // namespace lift_007FAF80

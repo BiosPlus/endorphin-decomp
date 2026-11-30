@@ -11,6 +11,12 @@
 namespace lifted_layout {
 struct Transform_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x00593AE0)
+    // +0x20  float                    normalX  (evidence: 0x007FAF80)
+    // +0x24  float                    normalY  (evidence: 0x007FAF80)
+    // +0x28  float                    normalZ  (evidence: 0x007FAF80)
+    // +0x30  float                    posX  (evidence: 0x007FAF80)
+    // +0x34  float                    posY  (evidence: 0x007FAF80)
+    // +0x38  float                    posZ  (evidence: 0x007FAF80)
     // +0xE4  void*                    field_0xE4  (evidence: 0x00593630)
     // +0xEC  uint32_t                 field_0xEC  (evidence: 0x00593630, 0x00593AE0)
 };
