@@ -8,11 +8,11 @@
 // Recovered field layout for SomeObject:
 namespace lifted_layout {
 struct SomeObject_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00569DF0, 0x00713D10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00569DF0, 0x00569E60, 0x00713D10) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x004468D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  id  (evidence: 0x00569A40) // CONFLICT: multiple definitions at +0x4
     // +0x4   std_vector_string        strings_04  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x4
-    // +0x8   std::string              name  (evidence: 0x00569A40, 0x00569DF0)
+    // +0x8   std::string              name  (evidence: 0x00569A40, 0x00569DF0, 0x00569E60)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00713D10)
     // +0x14  OwnedPointerRange        range_14  (evidence: 0x0046AC80)
     // +0x24  field_0x24               intVector  (evidence: 0x00569A40) // CONFLICT: multiple definitions at +0x24
@@ -33,6 +33,7 @@ struct SomeObject_Fields {
     // +0x50  void*                    buf_cap_50  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint32_t                 field_0x50  (evidence: 0x00569DF0) // CONFLICT: multiple definitions at +0x50
     // +0x54  float                    field_0x54  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x54
+    // +0x54  std::string              field_0x54  (evidence: 0x00569E60) // CONFLICT: multiple definitions at +0x54
     // +0x54  std_vector_string        strings_54  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x54
     // +0x58  float                    field_0x58  (evidence: 0x00569B00)
     // +0x5C  float                    field_0x5c  (evidence: 0x00569B00)
@@ -43,8 +44,14 @@ struct SomeObject_Fields {
     // +0x6C  void*                    buf_end_6C  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  float                    field_0x6c  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x6C
     // +0x70  void*                    buf_cap_70  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x70
-    // +0x70  std::string              field_0x70  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x70
-    // +0x8C  void                     field_0x8c  (evidence: 0x00569B00)
+    // +0x70  std::string              field_0x70  (evidence: 0x00569B00, 0x00569E60) // CONFLICT: multiple definitions at +0x70
+    // +0x8C  float                    field_0x8c  (evidence: 0x00569E60) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  void                     field_0x8c  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x8C
+    // +0x90  float                    field_0x90  (evidence: 0x00569E60)
+    // +0x94  float                    field_0x94  (evidence: 0x00569E60)
+    // +0x98  float                    field_0x98  (evidence: 0x00569E60)
+    // +0x9C  float                    field_0x9c  (evidence: 0x00569E60)
+    // +0xA0  float                    field_0xa0  (evidence: 0x00569E60)
     // +0xA4  void                     field_0xa4  (evidence: 0x00569B00)
     // +0x12C uint8_t                  field_0x12C  (evidence: 0x004468D0)
     // +0x144 void*                    vtable_144  (evidence: 0x004468D0)

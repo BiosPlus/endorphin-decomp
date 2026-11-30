@@ -3081,3 +3081,67 @@ void fn_00569F20(void* self) {
     ext_00569B00(self);
 }
 } // namespace lift_00569F20
+
+// [0x00569E60] sub_00569E60 (187 bytes)
+namespace lift_00569E60 {
+// Known callee 0x00569A40: SomeObject::reset (Resets the name string to a constant, sets id to -1, and clears three container members.)
+extern void ext_00569A40(void* self);
+// Known callee 0x00569DF0: SomeObject::SomeObject (Constructs the object: sets the vtable, default-constructs the name string at +0x08, zeroes the container/id fields, then calls reset().)
+extern void ext_00569DF0(void* self);
+// MSVCP80 basic_string<char> default ctor IAT slot (thiscall, ecx = string*)
+extern int mem_00924FE8;
+// MSVCP80 basic_string<char>::operator=(const char*) IAT slot (thiscall)
+extern int mem_00924FD4;
+// .rdata string literal used as the assigned value for the +0x08 name (0x93E1E4)
+extern const char mem_0093E1E4[];
+// .rdata string literal used as the assigned value for the +0x54 and +0x70 strings (0x928B5D)
+extern const char mem_00928B5D[];
+
+// @name SomeObject::constructDerived_00569E60
+// @class SomeObject
+// @summary Derived-type constructor: runs the SomeObject base constructor, default-constructs two more strings at +0x54 and +0x70, zeroes six float fields, calls reset(), then assigns constant strings to the three name strings; returns this.
+// @field SomeObject +0x00 uint32_t vtable
+// @field SomeObject +0x08 std::string name
+// @field SomeObject +0x54 std::string field_0x54
+// @field SomeObject +0x70 std::string field_0x70
+// @field SomeObject +0x8C float field_0x8c
+// @field SomeObject +0x90 float field_0x90
+// @field SomeObject +0x94 float field_0x94
+// @field SomeObject +0x98 float field_0x98
+// @field SomeObject +0x9C float field_0x9c
+// @field SomeObject +0xA0 float field_0xa0
+void* __thiscall fn_00569E60(void* self) {
+    using StringDefaultCtorFn = void(__thiscall*)(void*);
+    using StringAssignFn      = void(__thiscall*)(void*, const char*);
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Base-class construction (SomeObject::SomeObject).
+    ext_00569DF0(self);
+
+    // Derived vtable pointer.
+    lift_field<uint32_t>(self, 0x00) = 0x958F74;
+
+    // Default-construct the string at +0x54 and the string at +0x70.
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(base + 0x54);
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(base + 0x70);
+
+    // Zero six float fields (0.0f).
+    lift_field<float>(self, 0x94) = 0.0f;
+    lift_field<float>(self, 0x90) = 0.0f;
+    lift_field<float>(self, 0x8C) = 0.0f;
+    lift_field<float>(self, 0xA0) = 0.0f;
+    lift_field<float>(self, 0x9C) = 0.0f;
+    lift_field<float>(self, 0x98) = 0.0f;
+
+    // Reset the shared state.
+    ext_00569A40(self);
+
+    // Assign constant strings to the three name strings.
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(base + 0x08, mem_0093E1E4);
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(base + 0x54, mem_00928B5D);
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FD4))(base + 0x70, mem_00928B5D);
+
+    return self;
+}
+} // namespace lift_00569E60
