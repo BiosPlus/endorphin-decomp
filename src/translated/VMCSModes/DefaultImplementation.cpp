@@ -1945,3 +1945,60 @@ bool fn_004FA270(void* self) {
     return count != 0;
 }
 } // namespace lift_004FA270
+
+// [0x004F9D30]
+namespace lift_004F9D30 {
+// @name VMCSModes::DefaultImplementation::vfunc_100
+// @class VMCSModes::DefaultImplementation
+// @summary Dispatches frame-range evaluation on a target object using global FPS and an epsilon window.
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_005864C0(void* self, uint32_t arg);
+extern void __thiscall ext_005869C0(void* self, void* arg1, float arg2);
+extern void __thiscall ext_00586930(void* self, uint32_t a1, const float* a2);
+
+extern double mem_00A3FFD8;
+
+extern void __stdcall fn_004F9D30(void* target, int32_t startFrame, int32_t endFrame) {
+    if (!target) {
+        return;
+    }
+
+    int32_t ctxBase = ext_00594000();
+    uint32_t obj = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(ctxBase) + 0x26C);
+    uint32_t arg = obj ? (obj + 8u) : 0u;
+
+    if (startFrame == 0 && endFrame == -1) {
+        ext_005864C0(target, arg);
+        return;
+    }
+
+    if (startFrame == endFrame) {
+        float fps = *reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_00594000()) + 0x234);
+        float t = static_cast<float>((1.0 / static_cast<double>(fps)) * static_cast<double>(startFrame));
+        float eps = static_cast<float>(mem_00A3FFD8);
+        float range[2];
+        range[0] = t - eps;
+        range[1] = t + eps;
+        ext_00586930(target, arg, range);
+        return;
+    }
+
+    float fps = *reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_00594000()) + 0x234);
+    double invFps = 1.0 / static_cast<double>(fps);
+    float t0 = static_cast<float>(static_cast<double>(startFrame) * invFps);
+
+    if (endFrame < 0) {
+        ext_005869C0(target, reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), t0);
+        return;
+    }
+
+    float eps = static_cast<float>(mem_00A3FFD8);
+    float t1 = static_cast<float>(static_cast<double>(endFrame) * invFps);
+    float range[2];
+    range[0] = t0 - eps;
+    range[1] = t1 + eps;
+    ext_00586930(target, arg, range);
+}
+} // namespace lift_004F9D30
