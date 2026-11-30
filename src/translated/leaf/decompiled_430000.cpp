@@ -9388,3 +9388,112 @@ bool __thiscall fn_0043A910(void* this_ptr, const void* name_ptr, const void* va
     return false;
 }
 } // namespace lift_0043A910
+
+// [0x00437970] sub_00437970 (314 bytes)
+namespace lift_00437970 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Callee 0x00584C00: sub_00584C00 (4B). Thiscall; returns a byte in al.
+extern uint8_t ext_00584C00(void* self);
+// Known callee 0x00584A10: getStringFieldOrFallback_00584A10 (Returns this+0x30 if the string there equals the literal at 0x928B5D, otherwise this+0x14.)
+extern void* ext_00584A10(void* self);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+
+// Win32 / CRT / MFC import slots (call through the slot value, see mem_ notes).
+extern int mem_00924FF0;  // MSVCP80 std::string::c_str (thiscall)
+extern int mem_009256E8;  // USER32!InsertMenuA
+extern int mem_00925134;  // MSVCR80!_invalid_parameter_noinfo (debug iterator guards, never taken on a valid list)
+extern int mem_009255D8;  // USER32!GetMenuItemCount
+extern int mem_00924300;  // MFC80!ord_876 (CString::operator LPCTSTR, thiscall)
+extern int mem_00925634;  // USER32!AppendMenuA
+
+namespace {
+
+using FnCStr = const char* (__thiscall*)(void*);
+using FnInsertMenuA = BOOL (__stdcall*)(HMENU, UINT, UINT, UINT_PTR, LPCSTR);
+using FnGetMenuItemCount = int (__stdcall*)(HMENU);
+using FnAppendMenuA = BOOL (__stdcall*)(HMENU, UINT, UINT_PTR, LPCSTR);
+
+inline uint8_t* as_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+inline HMENU as_hmenu(uint32_t v) {
+    return reinterpret_cast<HMENU>(static_cast<uintptr_t>(v));
+}
+
+// Cursor over the intrusive list. Layout matches the two locals the
+// original passes by address to sub_00673C20 (container, then node).
+struct ListCursor {
+    uint32_t container;  // +0x00 list header (owner+0x18)
+    uint32_t node;       // +0x04 current node
+};
+
+// std::string::c_str on the string object at `str`.
+inline const char* string_c_str(void* str) {
+    return (*reinterpret_cast<FnCStr*>(&mem_00924FF0))(str);
+}
+
+// InsertMenuA(menu, 0, MF_BYPOSITION, id, text) where menu = *(menuObj+4).
+inline void insert_menu_item(uint32_t menuObj, UINT_PTR id, const char* text) {
+    const uint32_t hMenu = lift_field<uint32_t>(as_ptr(menuObj), 0x04);
+    (*reinterpret_cast<FnInsertMenuA*>(&mem_009256E8))(as_hmenu(hMenu), 0, 0x400, id, text);
+}
+
+}  // namespace
+
+// @name Unknown::populateMenuFromList_00437970
+// @class Unknown
+// @summary Inserts a menu string for a0 and for each matching list node (IDs 0x8237, then 0x8238 upward), then appends menu a2 as a popup of a1 if a2 has items.
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1c
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x26C uint32_t field_0x26c
+// @field ListNode +0x00 uint32_t next
+// @field ListNode +0x28 uint32_t field_0x28
+// @field MenuObj +0x04 uint32_t hMenu
+void __stdcall fn_00437970(uint32_t a1, uint32_t a2, uint8_t a3) {
+    (void)&mem_00925134;  // CRT assert path only; omitted (valid list never hits it)
+
+    // Root object and its list owner.
+    const uint32_t app = static_cast<uint32_t>(ext_00594000());
+    const uint32_t owner = lift_field<uint32_t>(as_ptr(app), 0x26c);
+
+    // First (single) item check against the holder at owner->+0x24, its +4 sub-object.
+    {
+        const uint32_t holder = lift_field<uint32_t>(as_ptr(owner), 0x24) + 4;
+        if (ext_00584C00(as_ptr(holder)) == a3) {
+            void* str = ext_00584A10(as_ptr(holder));
+            insert_menu_item(a2, 0x8237, string_c_str(str));
+        }
+    }
+
+    // Walk the list at owner+0x18 (sentinel at owner+0x1c) until back at the sentinel.
+    const uint32_t sentinel = lift_field<uint32_t>(as_ptr(owner), 0x1c);
+    ListCursor cur{owner + 0x18, lift_field<uint32_t>(as_ptr(sentinel), 0x00)};
+    uint32_t itemId = 0x8238;
+    while (cur.node != sentinel) {
+        const uint32_t element = lift_field<uint32_t>(as_ptr(cur.node), 0x28);
+        const uint32_t elemHolder = element + 4;
+        if (ext_00584C00(as_ptr(elemHolder)) == a3) {
+            void* str = ext_00584A10(as_ptr(elemHolder));
+            insert_menu_item(a2, itemId, string_c_str(str));
+        }
+        ++itemId;
+        ext_00673C20(&cur);
+    }
+
+    // If a2 has items, append it to a1 as a popup labelled by one of two CString globals.
+    const int count = (*reinterpret_cast<FnGetMenuItemCount*>(&mem_009255D8))(
+        as_hmenu(lift_field<uint32_t>(as_ptr(a2), 0x04)));
+    if (count != 0) {
+        const uint32_t labelObj = (a3 != 0) ? 0x00ACE1D0u : 0x00ACE1CCu;
+        const char* label = (*reinterpret_cast<FnCStr*>(&mem_00924300))(as_ptr(labelObj));
+        const uint32_t parent = lift_field<uint32_t>(as_ptr(a1), 0x04);
+        const uint32_t sub = lift_field<uint32_t>(as_ptr(a2), 0x04);
+        (*reinterpret_cast<FnAppendMenuA*>(&mem_00925634))(
+            as_hmenu(parent), 0x10 /* MF_POPUP */, static_cast<UINT_PTR>(sub), label);
+    }
+}
+} // namespace lift_00437970
