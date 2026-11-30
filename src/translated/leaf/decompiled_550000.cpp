@@ -9192,3 +9192,42 @@ void* __thiscall sub_0055A140(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0055A140
+
+// [0x0055BB30]
+namespace lift_0055BB30 {
+extern void* (__thiscall* ext_00402E50)(void* self, const void* other);
+extern void* (__thiscall* ext_0055B990)(void* self, const void* other);
+extern void* (__thiscall* ext_00559DC0)(void* self, const void* other);
+extern uint8_t mem_00958094[];
+extern uint8_t mem_00958088[];
+extern uint8_t mem_00924FE0[];
+
+// @name sub_0055BB30
+// @summary Copy-constructs a derived composite object with vtables, sub-objects at +0x46c and +0x584, a dword at +0x564, and a std::string at +0x568.
+// @field CompositeObject +0x00 void* vftable
+// @field CompositeObject +0x04 void* vftable_0x4
+// @field CompositeObject +0x46c uint8_t field_0x46c
+// @field CompositeObject +0x564 uint32_t field_0x564
+// @field CompositeObject +0x568 std::string field_0x568
+// @field CompositeObject +0x584 uint8_t field_0x584
+void* __thiscall sub_0055BB30(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    ext_00402E50(s, o);
+
+    *reinterpret_cast<uintptr_t*>(s) = reinterpret_cast<uintptr_t>(mem_00958094);
+    *reinterpret_cast<uintptr_t*>(s + 0x4) = reinterpret_cast<uintptr_t>(mem_00958088);
+
+    ext_0055B990(s + 0x46c, o + 0x46c);
+
+    *reinterpret_cast<uint32_t*>(s + 0x564) = *reinterpret_cast<const uint32_t*>(o + 0x564);
+
+    auto string_copy_ctor = *reinterpret_cast<void* (__thiscall* const*)(void*, const void*)>(mem_00924FE0);
+    string_copy_ctor(s + 0x568, o + 0x568);
+
+    ext_00559DC0(s + 0x584, o + 0x584);
+
+    return self;
+}
+} // namespace lift_0055BB30
