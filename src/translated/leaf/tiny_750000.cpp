@@ -60,3 +60,15 @@ uint32_t fn_007558B0(void* self) {
     // ret                   ; return with eax = callee result
 }
 } // namespace lift_007558B0
+
+// [0x00756ED0]
+namespace lift_00756ED0 {
+// @name sub_00756ED0
+// @summary Sets two 32-bit fields at +0x00 and +0x04 from the two arguments.
+// @field unknown +0x00 uint32_t field_0x00
+// @field unknown +0x04 uint32_t field_0x04
+void __thiscall sub_00756ED0(void* this_ptr, uint32_t a1, uint32_t a2) {
+    lift_field<uint32_t>(this_ptr, 0x00) = a1;
+    lift_field<uint32_t>(this_ptr, 0x04) = a2;
+}
+} // namespace lift_00756ED0
