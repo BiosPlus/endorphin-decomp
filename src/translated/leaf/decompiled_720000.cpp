@@ -3046,3 +3046,78 @@ void* fn_0072CBF0(void* self) {
     return self;
 }
 } // namespace lift_0072CBF0
+
+// [0x00725340]
+namespace lift_00725340 {
+// @name ArchiveReader::readFooter
+// @class ArchiveReader
+// @summary Seeks to an aligned footer near the end of a stream, validates a 16-byte magic signature, and outputs two decoded offsets.
+// @field ArchiveReader +0x10 void* field_0x10
+// @field ArchiveReader +0x16 uint8_t field_0x16
+
+
+extern uint32_t mem_00AACB3C[4];
+
+static inline uint32_t bswap32(uint32_t x) {
+    return ((x & 0x000000FFu) << 24) |
+           ((x & 0x0000FF00u) << 8)  |
+           ((x & 0x00FF0000u) >> 8)  |
+           ((x & 0xFF000000u) >> 24);
+}
+
+uint8_t __thiscall sub_00725340(void* self, uint32_t end_offset, uint32_t* out_a, uint32_t* out_b) {
+    uint32_t aligned = end_offset - (end_offset & 0xFu) - 0x90u;
+
+    void* stream = lift_field<void*>(self, 0x10);
+    auto vtbl = *reinterpret_cast<void***>(stream);
+    using seek_fn = void(__thiscall*)(void*, uint32_t, uint32_t);
+    using read_fn = uint32_t(__thiscall*)(void*, void*, uint32_t);
+
+    reinterpret_cast<seek_fn>(vtbl[0x20 / 4])(stream, 0, aligned);
+
+    uint8_t header_buf[0x80];
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    uint32_t nread = reinterpret_cast<read_fn>(vtbl[0x14 / 4])(stream, header_buf, 0x80);
+    uint8_t ok = (nread == 0x80) ? 1 : 0;
+
+    if (ok) {
+        if (lift_field<uint8_t>(self, 0x16) != 0) {
+            uint32_t v0;
+            std::memcpy(&v0, header_buf, 4);
+            v0 = bswap32(v0);
+            std::memcpy(header_buf, &v0, 4);
+
+            if (lift_field<uint8_t>(self, 0x16) != 0) {
+                uint32_t v1;
+                std::memcpy(&v1, header_buf + 4, 4);
+                v1 = bswap32(v1);
+                std::memcpy(header_buf + 4, &v1, 4);
+            }
+        }
+
+        uint8_t magic_buf[0x10];
+        stream = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(stream);
+        nread = reinterpret_cast<read_fn>(vtbl[0x14 / 4])(stream, magic_buf, 0x10);
+        ok = (nread == 0x10) ? 1 : 0;
+
+        if (ok) {
+            ok = (std::memcmp(magic_buf, mem_00AACB3C, 0x10) == 0) ? 1 : 0;
+            if (ok) {
+                uint32_t v0, v1;
+                std::memcpy(&v0, header_buf, 4);
+                std::memcpy(&v1, header_buf + 4, 4);
+                *out_a = (v0 > 0) ? (aligned - v0) : 0;
+                *out_b = v1;
+            }
+        }
+    }
+
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<seek_fn>(vtbl[0x20 / 4])(stream, 0, end_offset);
+
+    return ok;
+}
+} // namespace lift_00725340
