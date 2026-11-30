@@ -4281,3 +4281,45 @@ void fn_006CE720(void* self, void* /*edx*/, void* src, uint32_t flag) {
     ext_006D03E0(self, nullptr, 0x10u, -1);
 }
 } // namespace lift_006CE720
+
+// [0x006CE800] sub_006CE800 (176 bytes)
+namespace lift_006CE800 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// MFC80 operator new thunk (cdecl, size in bytes).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006CA140: Unknown::ctor_006CA140 (Constructor initializing object fields, two sub-objects, vtable, and scaling a global timer/value.)
+// Constructor: fastcall, ecx = object, returns self.
+extern void* __fastcall ext_006CA140(void* self);
+// Known callee 0x006CE720: Unknown::copyStateFrom_006CE720 (Copies state from a source object into self; when flag is set, also deep-copies the chunk table (256-dword chunks) and re-initialises the range state, otherwise clears self first. Bumps the counter at +0x18 and notifies the RangeTracker at +0x54.)
+// thiscall-style: ecx = self, two stack arguments (src, flag); callee pops.
+extern void ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
+
+// @name Unknown::cloneState_006CE800
+// @class Unknown
+// @summary Allocates a 0x98-byte object, constructs it, and copies state from self into it (full deep copy via copyStateFrom when the four range arguments match the full-range sentinel, otherwise a field-by-field copy); returns the new object.
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x50 uint32_t field_0x50
+void* __fastcall fn_006CE800(void* self, void* /*edx*/, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    void* mem = ext_006A5C62(0x98);
+    void* obj = nullptr;
+    if (mem != nullptr) {
+        obj = ext_006CA140(mem);
+    }
+
+    if (arg1 == 1 && arg2 == 0x80000000u && arg3 == 0xFFFFFFFFu && arg4 == 0x7FFFFFFFu) {
+        ext_006CE720(obj, nullptr, self, 1);
+    } else {
+        lift_field<uint32_t>(obj, 0x14) = lift_field<uint32_t>(self, 0x14);
+        lift_field<uint32_t>(obj, 0x40) = lift_field<uint32_t>(self, 0x40);
+        lift_field<uint32_t>(obj, 0x48) = lift_field<uint32_t>(self, 0x48);
+        lift_field<uint32_t>(obj, 0x4c) = lift_field<uint32_t>(self, 0x4c);
+        lift_field<uint32_t>(obj, 0x50) = lift_field<uint32_t>(self, 0x50);
+        lift_field<uint32_t>(obj, 0x18) = lift_field<uint32_t>(self, 0x18);
+    }
+    return obj;
+}
+} // namespace lift_006CE800
