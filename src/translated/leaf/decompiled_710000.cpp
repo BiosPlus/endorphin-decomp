@@ -4482,3 +4482,22 @@ void fn_00712F60(void* self) {
     }
 }
 } // namespace lift_00712F60
+
+// [0x007129D0]
+namespace lift_007129D0 {
+// @name HandleEventOrForward
+// @class Object
+// @summary If a3 is self and a2 is 4 or 8, call virtual slot 0xD0, then forward all args to ext_006FADF0.
+extern uint32_t ext_006FADF0(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+
+uint32_t __fastcall fn_007129D0(void* self, void* /*edx*/, uint32_t a1, uint32_t a2, uint32_t a3,
+                                uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+{
+    if (a3 == (uint32_t)(uintptr_t)self && (a2 == 4 || a2 == 8)) {
+        void** vtbl = *(void***)self;
+        typedef void (__thiscall *Fn)(void*);
+        ((Fn)vtbl[0xd0 / 4])(self);
+    }
+    return ext_006FADF0(self, a1, a2, a3, a4, a5, a6, a7);
+}
+} // namespace lift_007129D0
