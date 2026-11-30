@@ -124,3 +124,52 @@ extern void __stdcall fn_00448F30(uint8_t* self, int arg)
     self[0x9c] = 1;
 }
 } // namespace lift_00448F30
+
+// [0x00448FE0]
+namespace lift_00448FE0 {
+extern int32_t __cdecl ext_00665870(void);
+extern void __fastcall ext_00665880(void* self);
+extern uint32_t __fastcall ext_006AD180(void* self);
+extern void __fastcall ext_00448DD0(void* self, int arg);
+extern void __fastcall ext_00448C90(void* self, int arg);
+extern void* __fastcall ext_0041CF50(void* self, void* other);
+extern uint32_t __fastcall ext_006B4440(void* self);
+extern uint32_t __fastcall ext_006AD940(void* self);
+extern uint32_t mem_00B5D200;
+extern uint32_t mem_00925694;
+
+// @name Properties::PropInPlaceSpinbuttonEdit::vfunc_1_off_54
+// @class Properties::PropInPlaceSpinbuttonEdit
+// @summary Spin-button update variant: if the reentrancy flag is set clear it and return; otherwise refresh the angle text, sync the value object and post a message to the window.
+// @field Properties::PropInPlaceSpinbuttonEdit +0x20 uint32_t m_hWnd
+// @field Properties::PropInPlaceSpinbuttonEdit +0x74 void* field_0x74
+// @field Properties::PropInPlaceSpinbuttonEdit +0x8C uint8_t field_0x8c
+// @field Properties::PropInPlaceSpinbuttonEdit +0x90 void* field_0x90
+// @field Properties::PropInPlaceSpinbuttonEdit +0x9C uint8_t field_0x9c
+extern void __stdcall fn_00448FE0(uint8_t* self, int arg)
+{
+    (void)arg;
+    if (self[0x9c] != 0) {
+        self[0x9c] = 0;
+        return;
+    }
+    ext_00665880((void*)(intptr_t)ext_00665870());
+    uint8_t* edi = (uint8_t*)(uintptr_t)ext_006AD180(*(void**)(self + 0x74));
+    uint32_t type = *(uint32_t*)(*(uint8_t**)edi + 0x48);
+    uint8_t* obj = self - 0x54;
+    if (type == 7 || type == 8)
+        ext_00448C90(obj, 1);
+    else
+        ext_00448DD0(obj, 1);
+    if (self[0x8c] == 0) {
+        ext_0041CF50(self + 0x90, edi + 0x40);
+        self[0x8c] = 1;
+    } else {
+        ext_0041CF50(edi + 0x40, self + 0x90);
+    }
+    uint32_t r = ext_006B4440(*(void**)(self + 0x74));
+    r = ext_006AD940((void*)(uintptr_t)r);
+    ((int (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t))(uintptr_t)mem_00925694)(*(uint32_t*)(self - 0x34), mem_00B5D200, r, 0);
+    self[0x9c] = 1;
+}
+} // namespace lift_00448FE0

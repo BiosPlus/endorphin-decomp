@@ -10,9 +10,13 @@
 // Recovered field layout for Properties::PropInPlaceSpinbuttonEdit:
 namespace lifted_layout {
 struct Properties_PropInPlaceSpinbuttonEdit_Fields {
-    // +0x20  uint32_t                 m_hWnd  (evidence: 0x00448B70, 0x00448F30)
+    // +0x20  uint32_t                 m_hWnd  (evidence: 0x00448B70, 0x00448F30, 0x00448FE0)
     // +0x5C  uint32_t                 field_0x5c  (evidence: 0x00448920)
+    // +0x74  void*                    field_0x74  (evidence: 0x00448FE0)
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x00448920)
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x00448FE0)
+    // +0x90  void*                    field_0x90  (evidence: 0x00448FE0)
+    // +0x9C  uint8_t                  field_0x9c  (evidence: 0x00448FE0)
     // +0xC8  void*                    field_0xc8  (evidence: 0x00448B70, 0x00448F30)
     // +0xCC  void*                    field_0xcc  (evidence: 0x00448B70)
     // +0xE0  uint8_t                  field_0xe0  (evidence: 0x00448B70, 0x00448F30)
