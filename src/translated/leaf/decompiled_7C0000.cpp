@@ -6098,3 +6098,105 @@ void __cdecl sub_007C3D50(void* self) {
     lift_field<int32_t>(base, 0x16AC) = 7;
 }
 } // namespace lift_007C3D50
+
+// [0x007C4450]
+namespace lift_007C4450 {
+// @name DeflateState::gen_bitlen
+// @class DeflateState
+// @summary Computes optimal bit lengths for a Huffman tree and updates opt_len and static_len.
+// @field DeflateState +0xb34 uint16_t[16] bl_count
+// @field DeflateState +0xb54 int32_t[573] heap
+// @field DeflateState +0x144c int32_t heap_len
+// @field DeflateState +0x16a0 uint32_t opt_len
+// @field DeflateState +0x16a4 uint32_t static_len
+
+
+void sub_007C4450(void* arg1, void* arg2) {
+    uint8_t* s = static_cast<uint8_t*>(arg1);
+    uint32_t* desc = static_cast<uint32_t*>(arg2);
+
+    uint16_t* tree = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(desc[0]));
+    int32_t max_code = static_cast<int32_t>(desc[1]);
+    uint32_t* stat_desc = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(desc[2]));
+
+    uint16_t* stree = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(stat_desc[0]));
+    const int32_t* extra = reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(stat_desc[1]));
+    int32_t base = static_cast<int32_t>(stat_desc[2]);
+    int32_t max_length = static_cast<int32_t>(stat_desc[4]);
+
+    uint16_t* bl_count = reinterpret_cast<uint16_t*>(s + 0xb34);
+    std::memset(bl_count, 0, 32);
+
+    int32_t* heap = reinterpret_cast<int32_t*>(s + 0xb54);
+    int32_t heap_len = *reinterpret_cast<int32_t*>(s + 0x144c);
+
+    tree[2 * heap[heap_len] + 1] = 0;
+
+    int32_t overflow = 0;
+    int32_t h_start = heap_len + 1;
+    if (h_start >= 0x23d) {
+        return;
+    }
+
+    for (int32_t h = h_start; h < 0x23d; ++h) {
+        int32_t n = heap[h];
+        int32_t bits = static_cast<int32_t>(tree[2 * tree[2 * n + 1] + 1]) + 1;
+        if (bits > max_length) {
+            bits = max_length;
+            overflow++;
+        }
+        tree[2 * n + 1] = static_cast<uint16_t>(bits);
+
+        if (n <= max_code) {
+            bl_count[bits]++;
+            int32_t xbits = 0;
+            if (n >= base) {
+                xbits = extra[n - base];
+            }
+            uint32_t f = static_cast<uint32_t>(tree[2 * n]);
+            *reinterpret_cast<uint32_t*>(s + 0x16a0) += static_cast<uint32_t>(bits + xbits) * f;
+            if (stree != nullptr) {
+                *reinterpret_cast<uint32_t*>(s + 0x16a4) +=
+                    (static_cast<uint32_t>(stree[2 * n + 1]) + static_cast<uint32_t>(xbits)) * f;
+            }
+        }
+    }
+
+    if (overflow == 0) {
+        return;
+    }
+
+    do {
+        int32_t bits = max_length - 1;
+        while (bl_count[bits] == 0) {
+            bits--;
+        }
+        bl_count[bits]--;
+        bl_count[bits + 1] += 2;
+        bl_count[max_length]--;
+        overflow -= 2;
+    } while (overflow > 0);
+
+    if (max_length == 0) {
+        return;
+    }
+
+    int32_t h = 0x23d;
+    for (int32_t bits = max_length; bits != 0; --bits) {
+        uint32_t n = bl_count[bits];
+        while (n != 0) {
+            int32_t m = heap[--h];
+            if (m > max_code) {
+                continue;
+            }
+            if (static_cast<int32_t>(tree[2 * m + 1]) != bits) {
+                *reinterpret_cast<uint32_t*>(s + 0x16a0) +=
+                    static_cast<uint32_t>(bits - static_cast<int32_t>(tree[2 * m + 1])) *
+                    static_cast<uint32_t>(tree[2 * m]);
+                tree[2 * m + 1] = static_cast<uint16_t>(bits);
+            }
+            n--;
+        }
+    }
+}
+} // namespace lift_007C4450

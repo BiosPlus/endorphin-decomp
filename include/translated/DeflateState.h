@@ -8,8 +8,13 @@
 // Recovered field layout for DeflateState:
 namespace lifted_layout {
 struct DeflateState_Fields {
-    // +0xB54 int32_t[]                heap  (evidence: 0x007C4370)
+    // +0xB34 uint16_t[16]             bl_count  (evidence: 0x007C4450)
+    // +0xB54 int32_t[573]             heap  (evidence: 0x007C4450) // CONFLICT: multiple definitions at +0xB54
+    // +0xB54 int32_t[]                heap  (evidence: 0x007C4370) // CONFLICT: multiple definitions at +0xB54
     // +0x1448 int32_t                  heap_len  (evidence: 0x007C4370)
+    // +0x144C int32_t                  heap_len  (evidence: 0x007C4450)
     // +0x1450 uint8_t[]                depth  (evidence: 0x007C4370)
+    // +0x16A0 uint32_t                 opt_len  (evidence: 0x007C4450)
+    // +0x16A4 uint32_t                 static_len  (evidence: 0x007C4450)
 };
 } // namespace lifted_layout
