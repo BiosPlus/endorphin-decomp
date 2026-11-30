@@ -5010,3 +5010,50 @@ void __thiscall fn_005A6300(void* self, const uint32_t* target) {
     }
 }
 } // namespace lift_005A6300
+
+// [0x005A1490] sub_005A1490 (153 bytes)
+namespace lift_005A1490 {
+extern void* ext_006404E0(void* self, const char* name);
+extern void ext_00673C20(void* self);
+extern const char* mem_00A9EE30;
+extern int mem_00925134;
+
+// @name Unknown::createAndDispatchChild_005A1490
+// @class Unknown
+// @summary If the count at +0x57c is nonzero, create a child on arg0 using the name at mem_00A9EE30, then walk the list at +0x574/+0x578 and pass the child to each entry's +0x28 object via vtable slot 3.
+// @field Unknown +0x574 void* field_0x574
+// @field Unknown +0x578 void* field_0x578
+// @field Unknown +0x57c uint32_t field_0x57c
+void fn_005A1490(void* self, void* arg0) {
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+    if (*reinterpret_cast<const uint32_t*>(base + 0x57c) == 0) {
+        return;
+    }
+
+    void* child = ext_006404E0(arg0, mem_00A9EE30);
+
+    struct ListIter {
+        void* container;
+        void* node;
+    };
+
+    void* const head = *reinterpret_cast<void* const*>(base + 0x578);
+    ListIter it{base + 0x574, *reinterpret_cast<void* const*>(head)};
+
+    for (;;) {
+        void* const end = *reinterpret_cast<void* const*>(base + 0x578);
+        if (it.node == end) {
+            return;
+        }
+
+        void* obj = *reinterpret_cast<void* const*>(static_cast<unsigned char*>(it.node) + 0x28);
+        void* const* vtable = *reinterpret_cast<void* const* const*>(obj);
+        auto fn = reinterpret_cast<void(*)(void*, void*)>(vtable[3]);
+        fn(obj, child);
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A1490
