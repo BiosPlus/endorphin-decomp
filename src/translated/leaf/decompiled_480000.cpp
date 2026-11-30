@@ -6711,3 +6711,93 @@ void __thiscall fn_00486400(void* self) {
                  reinterpret_cast<float*>(base + 0xb4));
 }
 } // namespace lift_00486400
+
+// [0x00486300]
+namespace lift_00486300 {
+// @name Collector::ctor_00486300
+// @class Collector
+// @summary Constructs a Collector: sets vtable 0x0093C618, stores two ctor args, zeroes vector headers and scalar fields, sets two float fields to 1.0, then refreshes collected nodes and populates output blocks.
+// @field Collector +0x00 uint32_t vtable
+// @field Collector +0x10 uint32_t field_0x10
+// @field Collector +0x14 uint32_t field_0x14
+// @field Collector +0x1c uint32_t field_0x1c
+// @field Collector +0x20 uint32_t field_0x20
+// @field Collector +0x24 uint32_t field_0x24
+// @field Collector +0x28 uint8_t field_0x28
+// @field Collector +0x50 uint8_t field_0x50
+// @field Collector +0x54 uint32_t field_0x54
+// @field Collector +0x58 uint32_t field_0x58
+// @field Collector +0x5c uint32_t field_0x5c
+// @field Collector +0x64 uint32_t field_0x64
+// @field Collector +0x68 uint32_t field_0x68
+// @field Collector +0x6c uint32_t field_0x6c
+// @field Collector +0x70 uint8_t field_0x70
+// @field Collector +0x74 uint32_t field_0x74
+// @field Collector +0x78 uint32_t field_0x78
+// @field Collector +0x7c uint32_t field_0x7c
+// @field Collector +0x84 uint32_t field_0x84
+// @field Collector +0x88 uint32_t field_0x88
+// @field Collector +0x8c uint32_t field_0x8c
+// @field Collector +0x90 uint8_t field_0x90
+// @field Collector +0x94 uint32_t field_0x94
+// @field Collector +0x98 uint32_t field_0x98
+// @field Collector +0x9c uint32_t field_0x9c
+// @field Collector +0xa0 uint8_t field_0xa0
+// @field Collector +0xa4 uint32_t field_0xa4
+// @field Collector +0xa8 uint32_t field_0xa8
+// @field Collector +0xac uint32_t field_0xac
+// @field Collector +0xb0 float field_0xb0
+// @field Collector +0xb4 float field_0xb4
+
+void* __thiscall ext_006657F0(void* self, uint32_t arg);
+void* __thiscall ext_00482990(void* self, const void* src);
+void __thiscall ext_00484970(void* self);
+void __thiscall ext_00485EF0(void* self, void* arg1, void* arg2, void* arg3, float* arg4);
+
+extern uint32_t mem_0093C618;
+
+void* __thiscall sub_00486300(void* self, uint32_t arg0, const void* arg1, uint32_t arg2) {
+    ext_006657F0(self, 0);
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093C618));
+    lift_field<uint32_t>(self, 0x10) = arg2;
+    lift_field<uint32_t>(self, 0x14) = arg0;
+
+    lift_field<uint32_t>(self, 0x1c) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+
+    ext_00482990(base + 0x28, arg1);
+
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5c) = 0;
+    lift_field<uint32_t>(self, 0x64) = 0;
+    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint32_t>(self, 0x6c) = 0;
+
+    lift_field<uint32_t>(self, 0x74) = 0;
+    lift_field<uint32_t>(self, 0x78) = 0;
+    lift_field<uint32_t>(self, 0x7c) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint32_t>(self, 0x8c) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9c) = 0;
+    lift_field<uint32_t>(self, 0xa4) = 0;
+    lift_field<uint32_t>(self, 0xa8) = 0;
+    lift_field<uint32_t>(self, 0xac) = 0;
+
+    lift_field<float>(self, 0xb0) = 1.0f;
+    lift_field<float>(self, 0xb4) = 1.0f;
+
+    ext_00484970(self);
+    ext_00485EF0(self, base + 0x50, base + 0x70, base + 0x90,
+                 reinterpret_cast<float*>(base + 0xb0));
+
+    return self;
+}
+} // namespace lift_00486300
