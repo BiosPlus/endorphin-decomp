@@ -2390,3 +2390,82 @@ void __cdecl fn_004FBE90(void* src, void* dst) {
     }
 }
 } // namespace lift_004FBE90
+
+// [0x004F0D90] sub_004F0D90 (219 bytes)
+namespace lift_004F0D90 {
+// Known callee 0x004F0A90: Unknown::ctor_004F0A90 (Constructor: sets own vtable, constructs embedded subobject at +0x4 (its own vtable), stores stack arg at +0x8, zeroes +0x10..+0x28 slots, returns this.)
+extern void* ext_004F0A90(void* self, uint32_t arg);
+// Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
+extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Metadata-only references (not called by this function's asm).
+extern void* ext_004F04A0(void* self);
+extern void* ext_006775F0(void* self, uint32_t a1, uint32_t a2);
+extern void ext_00678100();
+extern int mem_00925134;
+
+// @name Unknown::ensureItemCount_004F0D90
+// @class Unknown
+// @summary Appends newly allocated 0x2C-byte items to the pointer vector at +0x24C until its size reaches the limit argument.
+// @field Unknown +0x250 uint32_t itemsBegin
+// @field Unknown +0x254 uint32_t itemsEnd
+// @field Unknown +0x258 uint32_t itemsCapacityEnd
+void fn_004F0D90(void* self, uint32_t limit) {
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+    uint8_t* const vec = obj + 0x24C;
+    (void)&ext_004F04A0;
+    (void)&ext_006775F0;
+    (void)&ext_00678100;
+
+    for (;;) {
+        // size = (end - begin) / 4 when begin != 0, else 0.
+        uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+        uint32_t size = 0;
+        if (begin != 0) {
+            size = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x8) - begin) >> 2);
+        }
+        if (size >= limit) {
+            return;
+        }
+
+        // Allocate a 0x2C item; on success construct it with owner = self.
+        void* item = ext_006A5C62(0x2C);
+        void* tmp = nullptr;
+        if (item != nullptr) {
+            tmp = ext_004F0A90(item, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        }
+
+        // Re-read begin/size after the constructor call.
+        begin = lift_field<uint32_t>(vec, 0x4);
+        uint32_t count = 0;
+        if (begin != 0) {
+            count = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec, 0x8) - begin) >> 2);
+        }
+
+        // Fast path: there is spare capacity; append at end.
+        if (begin != 0) {
+            uint32_t capCount = static_cast<uint32_t>(
+                static_cast<int32_t>(lift_field<uint32_t>(vec, 0xC) - begin) >> 2);
+            if (count < capCount) {
+                uint32_t end = lift_field<uint32_t>(vec, 0x8);
+                lift_field<void*>(reinterpret_cast<void*>(end), 0) = tmp;
+                lift_field<uint32_t>(vec, 0x8) = end + 4;
+                continue;
+            }
+        }
+
+        // Slow path: range-insert helper. Count argument is the current end pointer.
+        uint32_t end = lift_field<uint32_t>(vec, 0x8);
+        if (begin > end) {
+            // _invalid_parameter_noinfo via IAT slot (noreturn in practice).
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+        uint32_t retSlot = 0;
+        ext_0059A140(vec, &retSlot,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+                     end,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
+    }
+}
+} // namespace lift_004F0D90

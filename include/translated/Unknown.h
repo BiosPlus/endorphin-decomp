@@ -3091,13 +3091,16 @@ struct Unknown_Fields {
     // +0x250 uint32_t                 field_0x250  (evidence: 0x00724F00, 0x00792880) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint8_t                  field_0x250  (evidence: 0x0045E8A0) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    field_0x250  (evidence: 0x00544F30, 0x007266F0, 0x00726770, 0x00726E20) // CONFLICT: multiple definitions at +0x250
+    // +0x250 uint32_t                 itemsBegin  (evidence: 0x004F0D90) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookup  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookupSource  (evidence: 0x00726900, 0x00726980) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    source  (evidence: 0x00726AE0) // CONFLICT: multiple definitions at +0x250
     // +0x254 uint32_t                 field_0x254  (evidence: 0x00544F30, 0x00792880) // CONFLICT: multiple definitions at +0x254
     // +0x254 uint8_t                  field_0x254  (evidence: 0x00724F00) // CONFLICT: multiple definitions at +0x254
+    // +0x254 uint32_t                 itemsEnd  (evidence: 0x004F0D90) // CONFLICT: multiple definitions at +0x254
     // +0x258 uint32_t                 field_0x258  (evidence: 0x004A6C70, 0x00544F30, 0x00792880) // CONFLICT: multiple definitions at +0x258
     // +0x258 void*                    field_0x258  (evidence: 0x004A5810, 0x004F71B0, 0x005CFA60, 0x005D0110, 0x00724F00) // CONFLICT: multiple definitions at +0x258
+    // +0x258 uint32_t                 itemsCapacityEnd  (evidence: 0x004F0D90) // CONFLICT: multiple definitions at +0x258
     // +0x258 void*                    subObjectSlot  (evidence: 0x005CF960) // CONFLICT: multiple definitions at +0x258
     // +0x25C uint32_t                 field_0x25C  (evidence: 0x00792880) // CONFLICT: multiple definitions at +0x25C
     // +0x25C uint32_t                 field_0x25c  (evidence: 0x00724F00, 0x007283B0, 0x00728410) // CONFLICT: multiple definitions at +0x25C
