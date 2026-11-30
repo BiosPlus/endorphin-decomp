@@ -4651,3 +4651,61 @@ extern uint8_t __thiscall fn_006E7D50(void* self, const char* name) {
     return 1;
 }
 } // namespace lift_006E7D50
+
+// [0x006E05C0]
+namespace lift_006E05C0 {
+// @name eulerAnglesPtrToMatrix4x4
+// @summary Converts an array of 3 Euler angles in degrees with axis-order/sign flags into a 4x4 rotation matrix
+
+
+extern double mem_00993808;
+extern uint32_t mem_00996D70;
+extern uint32_t mem_00996D74;
+extern uint32_t mem_00996D78;
+
+void __cdecl sub_006E05C0(double* out, const double* angles, uint32_t flags) {
+    double scale = (flags & 2u) ? -mem_00993808 : mem_00993808;
+    double r0 = angles[0] * scale;
+    double r1 = angles[1] * scale;
+    double r2 = angles[2] * scale;
+
+    double s0 = std::sin(r0);
+    double c0 = std::cos(r0);
+    double s1 = std::sin(r1);
+    double c1 = std::cos(r1);
+    double s2 = std::sin(r2);
+    double c2 = std::cos(r2);
+
+    double c2c0 = c2 * c0;
+    double s2c0 = s2 * c0;
+    double c2s0 = c2 * s0;
+    double s2s0 = s2 * s0;
+
+    uint32_t idx = flags * 3u;
+    uint32_t i = (&mem_00996D70)[idx];
+    uint32_t j = (&mem_00996D74)[idx];
+    uint32_t k = (&mem_00996D78)[idx];
+
+    if (flags & 1u) {
+        out[i + 4u * i] = c1;
+        out[i + 4u * j] = s1 * s0;
+        out[i + 4u * k] = s1 * c0;
+        out[j + 4u * i] = s2 * s1;
+        out[j + 4u * j] = c2c0 - s2s0 * c1;
+        out[j + 4u * k] = -(s2c0 * c1) - c2s0;
+        out[k + 4u * i] = -(c2 * s1);
+        out[k + 4u * j] = c2s0 * c1 + s2c0;
+        out[k + 4u * k] = c2c0 * c1 - s2s0;
+    } else {
+        out[i + 4u * i] = c2 * c1;
+        out[i + 4u * j] = c2s0 * s1 - s2c0;
+        out[i + 4u * k] = c2c0 * s1 + s2s0;
+        out[j + 4u * i] = s2 * c1;
+        out[j + 4u * j] = s2s0 * s1 + c2c0;
+        out[j + 4u * k] = s2c0 * s1 - c2s0;
+        out[k + 4u * i] = -s1;
+        out[k + 4u * j] = c1 * s0;
+        out[k + 4u * k] = c1 * c0;
+    }
+}
+} // namespace lift_006E05C0
