@@ -2524,6 +2524,7 @@ struct Unknown_Fields {
     // +0xC4  EntryTable               field_0xc4  (evidence: 0x00763E40) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  int32_t                  field_0xc4  (evidence: 0x00409120) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 field_0xc4  (evidence: 0x0043CCB0, 0x00507690, 0x0051DDB0) // CONFLICT: multiple definitions at +0xC4
+    // +0xC4  void*                    field_0xc4  (evidence: 0x0049ED40) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  void*                    list_0xC4  (evidence: 0x004A02D0) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 list_head_sentinel  (evidence: 0x0049F0C0) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint8_t                  subobj_0xC4  (evidence: 0x007554F0) // CONFLICT: multiple definitions at +0xC4
@@ -2583,6 +2584,7 @@ struct Unknown_Fields {
     // +0xD0  int32_t                  field_0xd0  (evidence: 0x0053F990) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 field_0xd0  (evidence: 0x004E7F30, 0x0054D220, 0x00709AB0, 0x0079B3B0, 0x0079B4C0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint8_t                  field_0xd0  (evidence: 0x004493C0, 0x00460B70) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  void*                    field_0xd0  (evidence: 0x0049ED40) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void**                   field_0xd0  (evidence: 0x006DCF80, 0x00708D10, 0x00709140) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  DynamicArray             itemArray  (evidence: 0x006DC2C0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  DynamicArray<void*>      items  (evidence: 0x006DD240) // CONFLICT: multiple definitions at +0xD0

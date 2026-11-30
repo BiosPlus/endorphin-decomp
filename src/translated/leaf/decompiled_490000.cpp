@@ -5489,3 +5489,20 @@ void fn_0049EB50(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_0049EB50
+
+// [0x0049ED40] Unknown::eraseFromBothLists (37 bytes)
+namespace lift_0049ED40 {
+// Known callee 0x0049EBF0: Unknown::eraseNodeByValueAddr (Walks the intrusive list and unlinks every node whose value address equals the argument, destroying the element and freeing the node.)
+extern void ext_0049EBF0(void* self, void* value_addr);
+
+// @name Unknown::eraseFromBothLists
+// @class Unknown
+// @summary Erases the given value address from the list embedded at +0xD0 and the list embedded at +0xC4.
+// @field Unknown +0xC4 void* field_0xc4
+// @field Unknown +0xD0 void* field_0xd0
+void fn_0049ED40(void* self, void* value_addr) {
+    unsigned char* base = static_cast<unsigned char*>(self);
+    ext_0049EBF0(base + 0xD0, value_addr);
+    ext_0049EBF0(base + 0xC4, value_addr);
+}
+} // namespace lift_0049ED40
