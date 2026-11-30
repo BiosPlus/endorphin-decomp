@@ -5210,3 +5210,52 @@ extern void* __thiscall fn_006BAF80(void* self, void* out) {
     return out;
 }
 } // namespace lift_006BAF80
+
+// [0x006B9C10] sub_006B9C10 (208 bytes)
+namespace lift_006B9C10 {
+// Known callee 0x006B9940: Unknown::IsNotTypeTag_B5D2BC (returns the byte-valued flag al; 0 means take the early-out path).
+extern uint32_t __fastcall ext_006B9940(void* self);
+// Known callee 0x006B99C0: sub_006B99C0 (getter for the int32 field at +0x04 of its argument).
+extern int32_t __fastcall ext_006B99C0(void* self);
+// Known callee 0x006B9B90: Unknown::replaceBufferWithTwoSegments_006B9B90 (reallocates the buffer for two segments, then rebuilds it).
+extern uint32_t __thiscall ext_006B9B90(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (initializes the temp object from obj; returns self).
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (thunk to sub_006B9970; takes the temp object in ecx as its cleanup target).
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006E7460: sub_006E7460 (getter for the int32 field at +0x00 of its argument).
+extern int32_t __fastcall ext_006E7460(void* self);
+
+// @name Unknown::appendBytes_006B9C10
+// @class Unknown
+// @summary Appends len bytes from src to the object's buffer (in place if they fit, else via a temp copy and ext_006B9B90), NUL-terminates, and returns 0; returns 1 early when ext_006B9940 reports failure.
+// @field Unknown +0x00 uint32_t bufferPtr
+// @field Unknown +0x04 uint32_t length
+// @field Unknown +0x08 uint32_t capacity
+uint32_t fn_006B9C10(void* self, uint32_t len, uint32_t src) {
+    if ((ext_006B9940(self) & 0xFFu) == 0) {
+        return 1;
+    }
+
+    uint32_t& size = lift_field<uint32_t>(self, 0x04);
+    const uint32_t capacity = lift_field<uint32_t>(self, 0x08);
+    const uint32_t newSize = size + len;
+
+    if (newSize <= capacity) {
+        char* base = reinterpret_cast<char*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+        std::memcpy(base + size, reinterpret_cast<const void*>(static_cast<uintptr_t>(src)), len);
+        size = newSize;
+        base[newSize] = 0;
+        return 0;
+    }
+
+    // Slow path: build a temp object from self, then rebuild self's buffer from its segments.
+    uint32_t tmp[3] = {};
+    ext_006B9D20(tmp, self);
+    const uint32_t tmpSrc = static_cast<uint32_t>(ext_006E7460(tmp));
+    const uint32_t tmpLen = static_cast<uint32_t>(ext_006B99C0(tmp));
+    const uint32_t result = ext_006B9B90(self, tmpLen, tmpSrc, len, src);
+    ext_006B9D70(tmp);
+    return result;
+}
+} // namespace lift_006B9C10
