@@ -5333,3 +5333,30 @@ void sub_007C6610(void* self, void* key) {
     }
 }
 } // namespace lift_007C6610
+
+// [0x007C9BF0]
+namespace lift_007C9BF0 {
+extern void ext_007C8F80(uint8_t* self, uint8_t* arg2);
+extern void ext_007C9D80(void* obj);
+
+// @name Unknown::initObjectWithStruct
+// @class Unknown
+// @summary Initializes object via ext_007C8F80, sets fields at +0xA0..+0xB0, initializes sub-struct at +0x160 via ext_007C9D80, and returns self.
+// @field Unknown +0xA0 uint32_t field_0xA0
+// @field Unknown +0xA4 uint32_t field_0xA4
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0x160 uint8_t field_0x160
+uint8_t* sub_007C9BF0(uint8_t* self, uint8_t* arg2)
+{
+    ext_007C8F80(self, arg2);
+    lift_field<uint32_t>(self, 0xB0) = 0x1;
+    lift_field<uint32_t>(self, 0xA0) = 0x007CF820;
+    lift_field<uint32_t>(self, 0xA4) = 0x6;
+    lift_field<uint32_t>(self, 0xA8) = 0x007C97C0;
+    lift_field<uint32_t>(self, 0xAC) = 0x007C9130;
+    ext_007C9D80(self + 0x160);
+    return self;
+}
+} // namespace lift_007C9BF0
