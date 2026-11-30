@@ -5721,3 +5721,77 @@ void fn_0059B5A0(void* self) {
     ext_00466870(temp);
 }
 } // namespace lift_0059B5A0
+
+// [0x0059D7F0]
+namespace lift_0059D7F0 {
+// @name trimAndIndexLoop_0059D7F0
+// @summary Copies the input string, trims trailing chars found by find_last_not_of, sets out to that copy plus a literal, then loops 1..10 setting out to the copy plus a zero-padded index while the ext_00594620 check passes.
+
+extern int32_t __stdcall ext_00594000(void* arg);
+extern int32_t __fastcall ext_00594620(void* self);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+
+extern int mem_00924FE0;           // MSVCP80!basic_string::basic_string(const basic_string&)
+extern int mem_00924EC4;           // pointer to std::string::npos
+extern int mem_00924EC8;           // MSVCP80!basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;           // MSVCP80!basic_string::substr(size_t, size_t) const
+extern int mem_00924FDC;           // MSVCP80!basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;           // MSVCP80!basic_string::~basic_string()
+extern int mem_00924ED0;           // MSVCP80!basic_string::operator+=(const char*)
+extern int mem_00924EC0;           // MSVCP80!basic_string::operator+=(char)
+extern int mem_00924FD8;           // MSVCP80!basic_string::operator+=(const basic_string&)
+extern const char mem_0092E3BC[];  // trim character set literal
+extern const char mem_0095DD30[];  // appended literal
+
+void* __stdcall fn_0059D7F0(void* out, const void* in) {
+    using CopyCtorFn      = void (__thiscall*)(void* self, const void* other);
+    using FindLastNotOfFn = uint32_t (__thiscall*)(void* self, const char* chars, uint32_t pos);
+    using SubstrFn        = void* (__thiscall*)(void* self, void* ret, uint32_t pos, uint32_t n);
+    using AssignStrFn     = void* (__thiscall*)(void* self, const void* other);
+    using AppendCStrFn    = void* (__thiscall*)(void* self, const char* s);
+    using AppendCharFn    = void* (__thiscall*)(void* self, char c);
+    using DtorFn          = void (__thiscall*)(void* self);
+
+    const uint32_t npos = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00924EC4));
+
+    uint8_t tmp[28] = {};
+    uint8_t tmp2[28] = {};
+
+    (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(tmp, in);
+
+    const uint32_t pos = (*reinterpret_cast<FindLastNotOfFn*>(&mem_00924EC8))(
+        const_cast<void*>(in), mem_0092E3BC, npos);
+
+    if (static_cast<int32_t>(pos) >= 0) {
+        (*reinterpret_cast<SubstrFn*>(&mem_00925120))(const_cast<void*>(in), tmp2, 0, pos + 1);
+        (*reinterpret_cast<AssignStrFn*>(&mem_00924FDC))(tmp, tmp2);
+        (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp2);
+    }
+
+    (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(out, tmp);
+    (*reinterpret_cast<AppendCStrFn*>(&mem_00924ED0))(out, mem_0095DD30);
+
+    // Loop condition: ext_00594620 applied to the result of ext_00594000(out).
+    auto keepLooping = [&]() -> bool {
+        int32_t r = ext_00594000(out);
+        return ext_00594620(reinterpret_cast<void*>(static_cast<uintptr_t>(r))) != 0;
+    };
+
+    int32_t i = 0;
+    if (keepLooping()) {
+        do {
+            (*reinterpret_cast<AssignStrFn*>(&mem_00924FDC))(out, tmp);
+            ++i;
+            if (i < 10) {
+                (*reinterpret_cast<AppendCharFn*>(&mem_00924EC0))(out, '0');
+            }
+            void* piece = ext_00404F00(tmp2, i);
+            (*reinterpret_cast<AssignStrFn*>(&mem_00924FD8))(out, piece);
+            (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp2);
+        } while (keepLooping());
+    }
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
+    return out;
+}
+} // namespace lift_0059D7F0
