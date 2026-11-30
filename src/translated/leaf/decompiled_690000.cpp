@@ -5120,3 +5120,22 @@ void __thiscall fn_00694330(void* self, const float* src) {
     dst[3] = quat[3];
 }
 } // namespace lift_00694330
+
+// [0x006944D0] sub_006944D0 (79 bytes)
+namespace lift_006944D0 {
+extern void __thiscall ext_0067DAD0(void* src, float* dst);
+extern void __thiscall ext_00694330(void* self, const float* src);
+
+// @name Quaternion::fromMatrix
+// @class Quaternion
+// @summary Initializes a local 3x3 identity matrix, populates it via sub_0067DAD0 from src, and converts it into a Quaternion at self.
+void __thiscall fn_006944D0(void* self, void* src) {
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(src, m);
+    ext_00694330(self, m);
+}
+} // namespace lift_006944D0
