@@ -497,6 +497,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 rangeLength  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                rangeStartB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    range_0x04  (evidence: 0x00620350) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 recordCount  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 recordsBegin  (evidence: 0x0048B890) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  rectLeft  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 refCount  (evidence: 0x00666170) // CONFLICT: multiple definitions at +0x4
@@ -803,6 +804,7 @@ struct Unknown_Fields {
     // +0xC   uint8_t*                 entriesCap  (evidence: 0x0050C7D0, 0x00689A10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 entriesCapacity  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 entriesEnd  (evidence: 0x00427EA0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 entryCount  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 entry_value  (evidence: 0x006FC6E0) // CONFLICT: multiple definitions at +0xC
     // +0xC   <unknown> field_0x0C (copy-initialized by ext_00666BA0)  (evidence: 0x006670A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t field_0x0C (accessed on the subobject returned by ext_0071E680)  (evidence: 0x00711DC0, 0x007155B0, 0x0071F070) // CONFLICT: multiple definitions at +0xC
@@ -1007,6 +1009,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 rangeLast  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 rangePtr  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (bit 16 read)  (evidence: 0x006C9F50) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t*                 records  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    records  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x10
     // +0x10  int32_t                  rectBottom  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x10
@@ -1140,6 +1143,7 @@ struct Unknown_Fields {
     // +0x14  void* insertTarget (sub-object passed as this to sub_0043A910)  (evidence: 0x004C3C40) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  subobj_0x14  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* field_0x14 (pointer to holder whose +0x04 is the lookup table)  (evidence: 0x0080D220) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t*                 table16  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 transferred  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x14
     // +0x14  TransformRefNode*        transformRef  (evidence: 0x006AF310) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 transformRef  (evidence: 0x006AF3E0) // CONFLICT: multiple definitions at +0x14
@@ -1191,6 +1195,7 @@ struct Unknown_Fields {
     // +0x18  void*                    embedded  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    embeddedObj  (evidence: 0x00480B00) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                end  (evidence: 0x0043C0F0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t*                 entries8  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x18
     // +0x18  DWORD                    entryCount  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (container, ext_00474F00)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t field_0x18 (subobject; passed by address to ext_00474F00)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x18

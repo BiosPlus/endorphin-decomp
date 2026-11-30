@@ -4048,3 +4048,75 @@ int fn_0085BFF0(void* state, int (*visit)(int, void*)) {
     return ext_0085BFF0(state, visit);
 }
 } // namespace lift_0085BFF0
+
+// [0x00859FC0] sub_00859FC0 (336 bytes)
+namespace lift_00859FC0 {
+// Known callee 0x0085A110: adjustIndexOnRemove (Invalidates or decrements a stored index when an element at a given index is removed.)
+extern void ext_0085A110(uint32_t removed_index, uint32_t* stored_index);
+// Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
+extern uint32_t ext_00859730(void* hMem);
+// Known callee 0x00859780: copyMemoryDwordThenBytes (Copies n bytes from src to dst (whole dwords first, then remaining bytes) and returns dst.)
+extern void* ext_00859780(void* dst, const void* src, size_t n);
+// Known callee 0x008596F0: LocalResize (Resize a LocalAlloc'd block (LocalReAlloc, LMEM_MOVEABLE); free it if size is 0; allocate if ptr is NULL.)
+extern void* ext_008596F0(void* hMem, UINT uBytes);
+
+template <typename T>
+static inline T& at(void* base, size_t off) {
+    return *reinterpret_cast<T*>(static_cast<uint8_t*>(base) + off);
+}
+
+// @name removeEntryAndRemapIndices
+// @class Unknown
+// @summary Removes entry `index` from the 8-byte entry array (freeing its block), then remaps all stored indices that reference the removed slot and shrinks/reallocates the array.
+// @field Unknown +0x04 uint32_t recordCount
+// @field Unknown +0x0c uint32_t entryCount
+// @field Unknown +0x10 uint8_t* records
+// @field Unknown +0x14 uint8_t* table16
+// @field Unknown +0x18 uint8_t* entries8
+// @field IndexRecord +0x10 uint32_t field_0x10
+// @field IndexRecord +0x14 uint32_t field_0x14
+// @field IndexRecord +0x3c uint32_t field_0x3c
+// @field IndexRecord +0x5c uint32_t count
+void fn_00859FC0(void* self, uint32_t index) {
+    uint32_t recordCount = at<uint32_t>(self, 0x04);
+    uint32_t entryCount = at<uint32_t>(self, 0x0c);
+    if (index >= entryCount) {
+        return;
+    }
+
+    if (recordCount != 0) {
+        for (uint32_t k = 0; k < recordCount; ++k) {
+            uint8_t* rec = at<uint8_t*>(self, 0x10) + k * 0x64;
+            ext_0085A110(index, reinterpret_cast<uint32_t*>(rec + 0x10));
+            ext_0085A110(index, reinterpret_cast<uint32_t*>(rec + 0x14));
+            ext_0085A110(index, reinterpret_cast<uint32_t*>(rec + 0x3c));
+
+            for (uint32_t i = 0; i < at<uint32_t>(rec, 0x5c); ++i) {
+                uint8_t* e = at<uint8_t*>(self, 0x14) + i * 0x10;
+                ext_0085A110(index, reinterpret_cast<uint32_t*>(e));
+                for (uint32_t j = 0; j < at<uint32_t>(e, 0x04); ++j) {
+                    uint8_t* arr = at<uint8_t*>(e, 0x08);
+                    if (at<uint32_t>(arr, 8 * j) == 1) {
+                        ext_0085A110(index, reinterpret_cast<uint32_t*>(arr + 8 * j + 4));
+                    }
+                }
+            }
+        }
+    }
+
+    uint8_t* entries = at<uint8_t*>(self, 0x18);
+    ext_00859730(at<void*>(entries + 8 * index, 0x04));
+
+    ext_00859780(entries + 8 * index,
+                 entries + 8 * (index + 1),
+                 static_cast<size_t>(8u * (entryCount - index - 1)));
+
+    uint32_t newCount = entryCount - 1;
+    at<uint32_t>(self, 0x0c) = newCount;
+
+    void* r = ext_008596F0(entries, 8u * newCount);
+    if (r != nullptr || newCount == 0) {
+        at<void*>(self, 0x18) = r;
+    }
+}
+} // namespace lift_00859FC0
