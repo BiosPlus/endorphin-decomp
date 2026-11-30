@@ -5303,3 +5303,15 @@ uint8_t* fn_00579FA0(uint8_t* src, uint8_t* src_end, uint8_t* dst, void* ctx) {
     return cursor;
 }
 } // namespace lift_00579FA0
+
+// [0x0057E960]
+namespace lift_0057E960 {
+extern void ext_0057E740(void* begin, uint32_t count, void* arg);
+
+// @name UninitializedFillN_0x38
+// @summary Fills `count` 0x38-byte elements at `base` from `src` and returns the end pointer.
+void* fn_0057E960(void* base, uint32_t count, void* src) {
+    ext_0057E740(base, count, src);
+    return static_cast<uint8_t*>(base) + count * 0x38u;
+}
+} // namespace lift_0057E960
