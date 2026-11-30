@@ -2160,3 +2160,25 @@ void __fastcall fn_00725BE0(void* self, void* /*edx*/, uint8_t* out)
     ext_006B9D70(tmp);
 }
 } // namespace lift_00725BE0
+
+// [0x00728DC0] sub_00728DC0 (32 bytes)
+namespace lift_00728DC0 {
+// Known callee 0x0078CC90: Unknown::DestroyAllBucketSets (Clears every bucket set, destroys each CriticalSectionBuckets entry and its critical section, then nulls the global table pointer.)
+extern void ext_0078CC90();
+// Known callee 0x006FC720: ReleaseGlobalObjectsOnLastRef_006FC720 (Decrements global refcount; on zero destroys the global object and pointer array (calling element virtual destructors), then releases the global buffer.)
+extern void ext_006FC720();
+extern int mem_00B60018;
+
+// @name ReleaseGlobalRefCount_00728DC0
+// @summary Decrements the global refcount at mem_00B60018; when it reaches zero, tears down the bucket sets and releases the global objects.
+// @field none
+
+void fn_00728DC0(void) {
+    // asm: dec [mem_00B60018]; if (result != 0) return;
+    //      else ext_0078CC90(); tail-jump ext_006FC720().
+    if (--mem_00B60018 == 0) {
+        ext_0078CC90();
+        ext_006FC720();
+    }
+}
+} // namespace lift_00728DC0
