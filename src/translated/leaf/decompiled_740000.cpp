@@ -1802,3 +1802,63 @@ void* __fastcall fn_0074E870(void* self, int32_t /*edx*/, void* desc) {
     return obj;
 }
 } // namespace lift_0074E870
+
+// [0x0074F340]
+namespace lift_0074F340 {
+// @name parseVersionString
+// @summary Parses a delimited version/tuple string into up to three integer components, returning true if the first component is non-zero.
+
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+
+extern int (*mem_0092521C)(const char*, const char*, ...);
+
+extern bool __stdcall fn_0074F340(int32_t* out_parts, const char* str) {
+    if (!str) {
+        return false;
+    }
+
+    out_parts[0] = 0;
+    out_parts[1] = 0;
+    out_parts[2] = 0;
+
+    uint8_t str_obj[0x4c];
+    uint8_t tmp_obj[0x4c];
+    ext_006B9D80(str_obj, str);
+
+    const char* delim = reinterpret_cast<const char*>(0x00AA9444);
+    const char* fmt = reinterpret_cast<const char*>(0x00AA86A4);
+    auto sscanf_fn = mem_0092521C;
+
+    void* tok0_obj = ext_006BA570(str_obj, tmp_obj, 0, delim);
+    const char* tok0 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tok0_obj))));
+    ext_006B9D70(tmp_obj);
+    sscanf_fn(tok0, fmt, &out_parts[0]);
+
+    if (ext_006BA370(str_obj, reinterpret_cast<const char*>(0x00AAE7F0), 0) >= 0) {
+        void* tok1_obj = ext_006BA570(str_obj, tmp_obj, 1, delim);
+        const char* tok1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tok1_obj))));
+        ext_006B9D70(tmp_obj);
+        sscanf_fn(tok1, fmt, &out_parts[2]);
+    } else {
+        void* tok1_obj = ext_006BA570(str_obj, tmp_obj, 1, delim);
+        const char* tok1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tok1_obj))));
+        ext_006B9D70(tmp_obj);
+        if (tok1) {
+            sscanf_fn(tok1, fmt, &out_parts[1]);
+            void* tok2_obj = ext_006BA570(str_obj, tmp_obj, 2, delim);
+            const char* tok2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tok2_obj))));
+            ext_006B9D70(tmp_obj);
+            if (tok2) {
+                sscanf_fn(tok2, fmt, &out_parts[2]);
+            }
+        }
+    }
+
+    ext_006B9D70(str_obj);
+    return out_parts[0] != 0;
+}
+} // namespace lift_0074F340
