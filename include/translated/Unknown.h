@@ -4064,7 +4064,7 @@ struct Unknown_Fields {
     // +0x1C4 uint8_t                  errorReporter  (evidence: 0x006D49E0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void* subobject1C4 (vptr set to mem_00929B6C; constructed via ext_006A5C6E)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void*                    fallbackHelper  (evidence: 0x006D5110) // CONFLICT: multiple definitions at +0x1C4
-    // +0x1C4 int32_t                  field_0x1C4  (evidence: 0x00722E20) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 int32_t                  field_0x1C4  (evidence: 0x00722E20, 0x00725180) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 uint32_t                 field_0x1C4  (evidence: 0x00406DC0, 0x006D5E30, 0x00726CB0, 0x007C2E50, 0x007C6780) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 uint8_t                  field_0x1C4  (evidence: 0x00421E00, 0x005B6B90, 0x006D4E10, 0x006D5090, 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0, 0x006D7CE0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void                     field_0x1C4  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x1C4

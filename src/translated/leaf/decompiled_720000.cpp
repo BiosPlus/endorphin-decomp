@@ -5149,3 +5149,83 @@ extern void __thiscall fn_00725440(void* self) {
     }
 }
 } // namespace lift_00725440
+
+// [0x00725180]
+namespace lift_00725180 {
+// @name Unknown::validateAndLoadMetadata_00725180
+// @class Unknown
+// @summary Loads FileId/Source and CreationTime metadata, validates against child buffer and frame index.
+// @field Unknown +0x1C4 int32_t field_0x1C4
+
+
+struct StrArg76 {
+    uint8_t data[76];
+};
+
+extern bool __thiscall ext_00726770(void* self, const char* key);
+extern uint8_t* __thiscall ext_00726E20(void* self, uint32_t* out);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void __thiscall ext_00725B50(void* self, StrArg76 str_arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint32_t __thiscall ext_00725300(void* self, uint8_t* buf);
+extern bool __thiscall ext_00725C90(void* self, uint8_t* buf1, uint8_t* buf2);
+extern uint32_t __thiscall ext_00724FB0(void* self);
+
+extern const char mem_00AACF60[];
+extern const char mem_00AACF58[];
+extern const char mem_00AACF48[];
+
+extern bool __thiscall fn_00725180(void* self) {
+    bool hasFileIdOrSource = false;
+    bool hasCreationTime = false;
+    uint8_t fileIdBuf[16] = {};
+
+    if (ext_00726770(self, mem_00AACF60)) {
+        uint32_t len = 0x10;
+        uint8_t* ptr = ext_00726E20(self, &len);
+        std::memcpy(fileIdBuf, ptr, 16);
+        ext_00726840(self);
+        hasFileIdOrSource = true;
+    } else if (ext_00726770(self, mem_00AACF58)) {
+        const char* src = ext_00726A40(self);
+        std::strcpy(reinterpret_cast<char*>(fileIdBuf), src);
+        ext_00726840(self);
+        hasFileIdOrSource = true;
+    }
+
+    if (ext_00726770(self, mem_00AACF48)) {
+        const char* timeStr = ext_00726A40(self);
+        StrArg76 localStr;
+        ext_006B9D80(&localStr, timeStr);
+        ext_00726840(self);
+        hasCreationTime = true;
+        StrArg76 argCopy;
+        ext_006B9D20(&argCopy, &localStr);
+        ext_00725B50(self, argCopy);
+        ext_006B9D70(&localStr);
+    }
+
+    uint8_t childBuf[16] = {};
+    uint32_t childLen = ext_00725300(self, childBuf);
+
+    if (hasFileIdOrSource && hasCreationTime) {
+        if (childLen != 0x10) {
+            return false;
+        }
+        return ext_00725C90(self, childBuf, fileIdBuf);
+    }
+
+    if (hasFileIdOrSource != hasCreationTime) {
+        return false;
+    }
+
+    uint32_t dec = ext_00724FB0(self);
+    if (lift_field<uint32_t>(self, 0x1C4) == dec && childLen != 0) {
+        return false;
+    }
+    return true;
+}
+} // namespace lift_00725180
