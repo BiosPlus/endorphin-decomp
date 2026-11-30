@@ -6008,3 +6008,24 @@ void* fn_00712590(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint3
     return self;
 }
 } // namespace lift_00712590
+
+// [0x00712960]
+namespace lift_00712960 {
+// @name setFieldsAndNotify
+// @summary Stores two fields at +0x84 and +0x80, looks up an entry via ext_006FC6E0, and updates the flag and parent via ext_006FA950.
+// @field Unknown +0x34 uint32_t flags
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+
+
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+
+void __thiscall fn_00712960(void* self, uint32_t arg1, uint32_t arg2) {
+    lift_field<uint32_t>(self, 0x84) = arg1;
+    uint32_t flagBit = lift_field<uint32_t>(self, 0x34) & 0x8;
+    lift_field<uint32_t>(self, 0x80) = arg2;
+    uint32_t value = ext_006FC6E0(arg2);
+    ext_006FA950(self, value, flagBit);
+}
+} // namespace lift_00712960
