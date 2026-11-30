@@ -5459,3 +5459,34 @@ void __stdcall fn_004147C0(void* pDC, const LinePoint* from, const LinePoint* to
     ext_006A5FF2(&pen);
 }
 } // namespace lift_004147C0
+
+// [0x0041A430]
+namespace lift_0041A430 {
+extern uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
+extern uint32_t mem_00925134;
+
+// @name Container::clearChildVectors
+// @class Container
+// @summary Iterates a vector of object pointers and clears the inner vector (at +0x8) of each.
+// @field Container +0x48 uint32_t* vec_begin
+// @field Container +0x4C uint32_t* vec_end
+void __thiscall sub_0041A430(void* self)
+{
+    uint8_t* base = (uint8_t*)self + 0x44;
+    typedef void (__cdecl *InvalidParamFn)(void);
+    InvalidParamFn invalid_param = *(InvalidParamFn*)(uintptr_t)&mem_00925134;
+    uint32_t* it = *(uint32_t**)(base + 4);
+    if (it > *(uint32_t**)(base + 8)) invalid_param();
+    for (;;) {
+        uint32_t* end = *(uint32_t**)(base + 8);
+        if (it == end) break;
+        if (it >= *(uint32_t**)(base + 8)) invalid_param();
+        uint8_t* p = (uint8_t*)(uintptr_t)*it;
+        uint32_t ret_iter[4];
+        uint32_t first_ptr = *(uint32_t*)(p + 0xC);
+        uint32_t last_ptr = *(uint32_t*)(p + 0x10);
+        ext_0048EF80(p + 8, (uint32_t)(uintptr_t)ret_iter, (uint32_t)(uintptr_t)(p + 8), first_ptr, (uint32_t)(uintptr_t)(p + 8), last_ptr);
+        ++it;
+    }
+}
+} // namespace lift_0041A430

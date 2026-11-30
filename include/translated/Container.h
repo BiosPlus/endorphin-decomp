@@ -48,6 +48,8 @@ struct Container_Fields {
     // +0x38  void*                    bufB_begin  (evidence: 0x0041B140)
     // +0x3C  void*                    bufB_end  (evidence: 0x0041B140)
     // +0x40  void*                    bufB_cap  (evidence: 0x0041B140)
+    // +0x48  uint32_t*                vec_begin  (evidence: 0x0041A430)
+    // +0x4C  uint32_t*                vec_end  (evidence: 0x0041A430)
     // +0x54  uint32_t**               vec_begin  (evidence: 0x00408B90)
     // +0x58  void*                    bufC_begin  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t**               vec_end  (evidence: 0x00408B90) // CONFLICT: multiple definitions at +0x58
