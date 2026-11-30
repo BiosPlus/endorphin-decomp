@@ -5736,3 +5736,19 @@ void __thiscall fn_006FA5E0(void* self, void* dst) {
     }
 }
 } // namespace lift_006FA5E0
+
+// [0x006FA430] (48 bytes)
+namespace lift_006FA430 {
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_006FA5E0(void* self, void* dst);
+
+// @name appendAndCopyFilteredEntries
+// @summary Appends an entry pointer to the DynamicArray at self+0x1C and copies filtered entries into it.
+// @field self +0x1C int32_t field_0x1c
+void __thiscall fn_006FA430(void* self, void* item) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    int32_t count = *reinterpret_cast<int32_t*>(base + 0x1C);
+    ext_006D2170(base + 0x1C, count, &item);
+    ext_006FA5E0(self, item);
+}
+} // namespace lift_006FA430
