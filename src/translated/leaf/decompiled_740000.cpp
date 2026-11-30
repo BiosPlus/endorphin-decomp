@@ -1714,3 +1714,91 @@ bool __thiscall fn_0074D270(void* self, char* outToken, char* outLine) {
     return true;
 }
 } // namespace lift_0074D270
+
+// [0x0074E870]
+namespace lift_0074E870 {
+// @name Unknown::buildGridObject_0074E870
+// @class Unknown
+// @summary Validates descriptor state, allocates and initializes a grid/table object from descriptor dimensions and double arrays, populates 32-byte entries, and registers optional keys.
+// @field Unknown +0x04 void* subObject
+// @field Unknown +0x174 uint8_t[1] elementTableOwner
+
+
+void* __fastcall ext_006D3750(void* self);
+void __fastcall ext_00717EA0(void* self, int32_t edx_unused, int32_t a, int32_t b);
+void __fastcall ext_00717EC0(void* self, int32_t edx_unused, int32_t a, int32_t b, int32_t c, int32_t d);
+void __fastcall ext_006D7C80(void* self, int32_t edx_unused, int32_t a, int32_t b);
+double* __fastcall ext_00718010(void* self);
+double* __fastcall ext_00718020(void* self);
+uint8_t* __fastcall ext_006DEEC0(void* self);
+int32_t __stdcall ext_0074F680(int32_t a, int32_t c, int32_t b);
+void* __fastcall ext_006D2AA0(void* self, int32_t edx_unused, void* obj, uint32_t index);
+void __fastcall ext_007873F0(void* self, int32_t edx_unused, void* arg);
+void __fastcall ext_006D80A0(void* self);
+int32_t __fastcall ext_006FDB00(void* self, int32_t edx_unused, int32_t key, int32_t n);
+void __fastcall ext_007023E0(void* self, int32_t edx_unused, int32_t flag);
+int32_t __fastcall ext_006FD740(void* self, int32_t edx_unused, int32_t key, int32_t limit);
+
+void* __fastcall fn_0074E870(void* self, int32_t /*edx*/, void* desc) {
+    if (lift_field<int32_t>(desc, 0x4C) != 3 || lift_field<uint8_t>(desc, 0x58) == 0) {
+        return nullptr;
+    }
+
+    void* obj = ext_006D3750(lift_field<void*>(self, 0x04));
+
+    int32_t c0 = lift_field<int32_t>(desc, 0x5C);
+    int32_t a0 = lift_field<int32_t>(desc, 0xA0);
+    int32_t d0 = lift_field<int32_t>(desc, 0x60);
+    int32_t b0 = lift_field<int32_t>(desc, 0xB8);
+
+    int32_t dimX = a0 - c0 - 1;
+    int32_t dimY = b0 - d0 - 1;
+
+    ext_00717EA0(obj, 0, d0 + 1, c0 + 1);
+    ext_00717EC0(obj, 0, dimY, 2, dimX, 2);
+    ext_006D7C80(obj, 0, 3, 3);
+
+    int32_t countA = lift_field<int32_t>(desc, 0xA0);
+    int32_t countB = lift_field<int32_t>(desc, 0xB8);
+    double* dstB = ext_00718010(obj);
+    double* dstA = ext_00718020(obj);
+
+    if (countB > 0) {
+        double* srcB = lift_field<double*>(desc, 0xC8);
+        for (int32_t i = 0; i < countB; ++i) {
+            dstB[i] = srcB[i];
+        }
+    }
+
+    if (countA > 0) {
+        double* srcA = lift_field<double*>(desc, 0xB0);
+        for (int32_t i = 0; i < countA; ++i) {
+            dstA[i] = srcA[i];
+        }
+    }
+
+    uint8_t* entries = ext_006DEEC0(obj);
+    int32_t itemCount = lift_field<int32_t>(desc, 0x64);
+    for (int32_t i = 0; i < itemCount; ++i) {
+        int32_t idx = ext_0074F680(i, dimY, dimX);
+        uint32_t* indices = lift_field<uint32_t*>(desc, 0x98);
+        uint8_t tmpObj[32]{};
+        void* forwarded = ext_006D2AA0(static_cast<uint8_t*>(self) + 0x174, 0, tmpObj, indices[i]);
+        ext_007873F0(entries + (static_cast<ptrdiff_t>(idx) << 5), 0, forwarded);
+        ext_006D80A0(tmpObj);
+    }
+
+    int32_t key50 = lift_field<int32_t>(desc, 0x50);
+    if (key50 != 0) {
+        ext_006FDB00(obj, 0, key50, 0);
+    }
+
+    int32_t key54 = lift_field<int32_t>(desc, 0x54);
+    if (key54 != 0) {
+        ext_007023E0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(key54))), 0, 1);
+        ext_006FD740(obj, 0, key54, 0);
+    }
+
+    return obj;
+}
+} // namespace lift_0074E870
