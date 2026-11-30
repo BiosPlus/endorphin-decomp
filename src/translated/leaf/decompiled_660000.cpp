@@ -9580,3 +9580,45 @@ void fn_00665670(void* str) {
     }
 }
 } // namespace lift_00665670
+
+// [0x006301E0]
+namespace lift_006301E0 {
+extern uint32_t ext_00602EC0(uint32_t this_ptr);
+extern void ext_0063D8F0(void* self);
+
+// @name sub_006301E0_ctor
+// @summary Initializes vtable, two embedded sub-objects at +0x2C and +0x90, flags, and float fields.
+// @field Obj +0x00 uint32_t vtable
+// @field Obj +0x2C float[12] subobj1_floats
+// @field Obj +0x90 float[12] subobj2_floats
+// @field Obj +0xF4 uint8_t flag_0xF4
+// @field Obj +0xF5 uint8_t flag_0xF5
+// @field Obj +0xF6 uint8_t flag_0xF6
+// @field Obj +0xF8 float[34] float_fields_0xF8_to_0x17C
+void* __thiscall sub_006301E0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00602EC0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    lift_field<uint32_t>(self, 0x00) = 0x00971794u;
+
+    for (uint32_t off = 0x2C; off <= 0x58; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+    ext_0063D8F0(base + 0x2C);
+
+    for (uint32_t off = 0x90; off <= 0xBC; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+    ext_0063D8F0(base + 0x90);
+
+    lift_field<uint8_t>(self, 0xF4) = 1;
+    lift_field<uint8_t>(self, 0xF5) = 0;
+    lift_field<uint8_t>(self, 0xF6) = 0;
+
+    for (uint32_t off = 0xF8; off <= 0x17C; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+
+    return self;
+}
+} // namespace lift_006301E0
