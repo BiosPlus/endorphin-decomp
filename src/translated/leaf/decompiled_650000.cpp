@@ -5284,3 +5284,23 @@ void fn_0065B070(void* dst, const void* src) {
     ext_007CCB00(dst, 2);
 }
 } // namespace lift_0065B070
+
+// [0x0065AE90] sub_0065AE90 (35 bytes)
+namespace lift_0065AE90 {
+extern void* mem_00B55748;
+extern void* ext_007CC5D0(void* arg);
+extern void* ext_007C7100(void* data);
+
+// @name initListNodeFromGlobal_0065AE90
+// @summary Reads a sub-object from global mem_00B55748, passes it through ext_007CC5D0 and ext_007C7100, and stores the resulting node at self+0x00.
+// @field Unknown +0x00 void* field_0x00
+void* fn_0065AE90(void* self, void* /*unused*/) {
+    void* global_obj = mem_00B55748;
+    void* sub_obj = lift_field<void*>(global_obj, 0x2C);
+    void* arg = lift_field<void*>(sub_obj, 0x10);
+    void* res = ext_007CC5D0(arg);
+    void* node = ext_007C7100(res);
+    lift_field<void*>(self, 0x00) = node;
+    return node;
+}
+} // namespace lift_0065AE90
