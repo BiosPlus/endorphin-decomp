@@ -3399,3 +3399,39 @@ void fn_00530C40(void* self, uint32_t arg0, uint32_t arg1, [[maybe_unused]] uint
     ext_00530740(self, arg0);
 }
 } // namespace lift_00530C40
+
+// [0x005329A0]
+namespace lift_005329A0 {
+// @name Unknown::saveNameColorAndFlagToXML_005329A0
+// @class Unknown
+// @summary Creates child nodes under xmlNode for the name string at self+0x18, the RGBA block at self+0x08, and the flag byte at self+0x34, then returns xmlNode.
+// @field Unknown +0x08 uint8_t field_0x8
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 uint8_t field_0x34
+
+void* __thiscall ext_00640390(void* self, uint32_t tag, uint32_t flag);
+void __thiscall ext_00427550(void* self, const char* name);
+void* __thiscall ext_0066A350(void* self, void* target);
+void* __thiscall ext_00640110(void* self, uint32_t tag);
+void __cdecl ext_00640A80(void* child, uint8_t flag);
+
+extern uint32_t mem_00A9F324;
+extern uint32_t mem_00A9EDD0;
+extern uint32_t mem_00A9F5F4;
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+
+void* __thiscall fn_005329A0(void* self, void* xmlNode) {
+    void* childNode = ext_00640390(xmlNode, mem_00A9F324, 0);
+    const char* nameStr = mem_00924FF0(static_cast<uint8_t*>(self) + 0x18);
+    ext_00427550(&childNode, nameStr);
+
+    void* child2 = ext_00640390(xmlNode, mem_00A9EDD0, 0);
+    ext_0066A350(static_cast<uint8_t*>(self) + 0x8, child2);
+
+    void* child3 = ext_00640110(xmlNode, mem_00A9F5F4);
+    uint8_t flag = lift_field<uint8_t>(self, 0x34);
+    ext_00640A80(child3, flag);
+
+    return xmlNode;
+}
+} // namespace lift_005329A0
