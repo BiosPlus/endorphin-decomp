@@ -761,3 +761,88 @@ void* __thiscall fn_007641D0(void* self, DWORD arg1) {
     return self;
 }
 } // namespace lift_007641D0
+
+// [0x0076A8C0] sub_0076A8C0 (351 bytes)
+namespace lift_0076A8C0 {
+// 32-byte block passed by value on the stack (caller's a2..a9).
+struct Block32 {
+    uint32_t w[8];
+};
+
+// Known callee 0x007A64E0: initLightState(void** pObj) - allocates (if null) and initializes the 0x40-byte state.
+extern void ext_007A64E0(void** pObj);
+// Known callee 0x006D2390: ForwardArgToCalleeReturnThis(this, arg1) - forwards arg1 and returns this.
+extern void* ext_006D2390(void* self, uint32_t arg1);
+// Known callee 0x0076AD20: copyVec3NegateZ - stdcall, dst plus 8 stack words (source object).
+extern void ext_0076AD20(uint32_t dst,
+                             uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+// Known callee 0x0077FB40: Unknown::setDoubleQuadToOnes - writes four 1.0 doubles, returns self.
+extern void* ext_0077FB40(void* self);
+// Known callee 0x00700990: Unknown::FillDoubleTripleFromFloatGetters - writes three doubles to out.
+extern double* ext_00700990(void* self, double* out);
+// Known callee 0x007009E0: Unknown::GetChainedFloat - returns a float.
+extern float ext_007009E0(void* self);
+// Known callee 0x006D80A0: empty function (destructor-style no-op).
+extern void ext_006D80A0();
+// MSVCR80!strncpy IAT slot (only referenced; the call uses the libc strncpy).
+extern int mem_009252D0;
+// 0.01 double constant used for scaling.
+extern int mem_009939D8;
+
+// @name initLightStateFromParams
+// @summary Allocates/initializes a light state, copies a name (up to 10 bytes) into it, fills float fields from a forwarded vector, quad and chained float, and returns the state.
+// @field LightState +0x00 char field_0x00[10]
+// @field LightState +0x0A uint8_t field_0x0A
+// @field LightState +0x0C float field_0x0C
+// @field LightState +0x10 float field_0x10
+// @field LightState +0x14 float field_0x14
+// @field LightState +0x18 float field_0x18
+// @field LightState +0x1C float field_0x1C
+// @field LightState +0x20 float field_0x20
+// @field LightState +0x24 float field_0x24
+void* fn_0076A8C0(void* self, void* target, Block32 block, const char* name) {
+    (void)self;
+
+    void* state = nullptr;
+    ext_007A64E0(&state);
+    uint8_t* s = static_cast<uint8_t*>(state);
+
+    // Copy name: exact bytes when strlen < 10, else strncpy(…, 10); then zero byte +0x0A.
+    const size_t len = std::strlen(name);
+    (void)&mem_009252D0;
+    if (len < 10) {
+        std::memcpy(s, name, len);
+    } else {
+        std::strncpy(reinterpret_cast<char*>(s), name, 10);
+    }
+    s[0x0A] = 0;
+
+    // Forward the by-value block into a 32-byte scratch object, then copy it to a vector.
+    uint32_t fwd[8] = {};
+    ext_006D2390(fwd, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&block)));
+
+    double vec[3] = {};
+    ext_0076AD20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+                 fwd[0], fwd[1], fwd[2], fwd[3], fwd[4], fwd[5], fwd[6], fwd[7]);
+
+    lift_field<float>(s, 0x0C) = static_cast<float>(vec[0]);
+    lift_field<float>(s, 0x10) = static_cast<float>(vec[1]);
+    lift_field<float>(s, 0x14) = static_cast<float>(vec[2]);
+
+    double quad[4] = {};
+    ext_0077FB40(quad);
+    ext_00700990(target, quad);
+    lift_field<float>(s, 0x18) = static_cast<float>(quad[0]);
+    lift_field<float>(s, 0x1C) = static_cast<float>(quad[1]);
+    lift_field<float>(s, 0x20) = static_cast<float>(quad[2]);
+
+    const float chained = ext_007009E0(target);
+    (void)&mem_009939D8;
+    lift_field<float>(s, 0x24) = static_cast<float>(static_cast<double>(chained) * 0.01);
+
+    ext_006D80A0();
+    ext_006D80A0();
+    return state;
+}
+} // namespace lift_0076A8C0
