@@ -3714,3 +3714,72 @@ void __thiscall fn_005427E0(void* self, MsvcString0x1C key) {
     reinterpret_cast<DtorFn>(*reinterpret_cast<uintptr_t*>(&mem_00924FF4))(&key);
 }
 } // namespace lift_005427E0
+
+// [0x005430B0]
+namespace lift_005430B0 {
+// @name Unknown::ctorWithArrayAndTreeMap
+// @class Unknown
+// @summary Constructs an object with vtable 0x00956064, initializes a 4-element array at +0x08, an empty tree map at +0x10c, and a float4 (1,0,0,1) at +0x118.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint8_t array_0x08
+// @field Unknown +0xf8 uint32_t field_0xf8
+// @field Unknown +0xfc uint32_t field_0xfc
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x10c uint8_t treeMap
+// @field Unknown +0x118 uint8_t float4_0x118
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x12c uint32_t field_0x12c
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13c uint8_t field_0x13c
+// @field Unknown +0x13d uint8_t field_0x13d
+// @field Unknown +0x13e uint8_t field_0x13e
+
+
+void __stdcall ext_006A6C99(void* ptr, uint32_t size, int count, uint32_t ctor, uint32_t dtor);
+void* __thiscall ext_0059F5C0(void* self);
+void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+
+extern uint32_t mem_00956064;
+extern uint32_t mem_00540F80;
+extern uint32_t mem_00532C70;
+
+void* __thiscall sub_005430B0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = mem_00956064;
+    lift_field<uint8_t>(self, 0x04) = 1;
+
+    ext_006A6C99(static_cast<uint8_t*>(self) + 0x08, 0x3c, 4, mem_00540F80, mem_00532C70);
+
+    lift_field<uint32_t>(self, 0xf8) = 0;
+    lift_field<uint32_t>(self, 0xfc) = 0;
+    lift_field<uint32_t>(self, 0x100) = 0;
+    lift_field<uint32_t>(self, 0x104) = 0;
+    lift_field<uint32_t>(self, 0x108) = 0;
+
+    uint8_t* map = static_cast<uint8_t*>(self) + 0x10c;
+    void* head = ext_0059F5C0(map);
+    lift_field<void*>(map, 0x04) = head;
+    lift_field<uint8_t>(head, 0x2d) = 1;
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+    lift_field<uint32_t>(map, 0x08) = 0;
+
+    ext_0066A330(static_cast<uint8_t*>(self) + 0x118, 1.0f, 0.0f, 0.0f, 1.0f);
+
+    lift_field<uint32_t>(self, 0x128) = 0;
+    lift_field<uint32_t>(self, 0x12c) = 0;
+    lift_field<uint32_t>(self, 0x130) = 2;
+    lift_field<uint32_t>(self, 0x134) = 0;
+    lift_field<uint32_t>(self, 0x138) = 0;
+    lift_field<uint8_t>(self, 0x13c) = 0;
+    lift_field<uint8_t>(self, 0x13d) = 0;
+    lift_field<uint8_t>(self, 0x13e) = 1;
+
+    return self;
+}
+} // namespace lift_005430B0
