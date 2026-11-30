@@ -6208,3 +6208,85 @@ void __cdecl fn_004A22A0(void* a, void* self, const char* name) {
     }
 }
 } // namespace lift_004A22A0
+
+// [0x004AC0D0]
+namespace lift_004AC0D0 {
+extern void ext_006A5C5C(void* p);
+extern void __thiscall ext_004ED6B0(void* self);
+extern void __thiscall ext_004EC580(void* self);
+extern void __fastcall ext_004C2330(void* self);
+extern void* mem_00924FF4;
+
+// @name sub_004AC0D0
+// @summary Destructor that resets vtable pointers, frees three owned vector buffers, destroys subobjects and std::strings, and calls base destructors.
+// @field Self +0x000 void* vtable_0
+// @field Self +0x004 void* vtable_4
+// @field Self +0x008 void* vtable_8
+// @field Self +0x00C void* vtable_C
+// @field Self +0x150 void* vtable_150
+// @field Self +0x154 void* vtable_154
+// @field Self +0x158 void* vtable_158
+// @field Self +0x188 char[0x168] subobj_188
+// @field Self +0x2F0 void* owned_obj_2F0
+// @field Self +0x30C char[0x1C] str_30C
+// @field Self +0x328 char[0x1C] str_328
+// @field Self +0x344 char[0x1C] str_344
+// @field Self +0x364 char[0x64] subobj_364
+// @field Self +0x3BC void* buf_3BC_begin
+// @field Self +0x3C0 void* buf_3BC_end
+// @field Self +0x3C4 void* buf_3BC_cap
+// @field Self +0x3CC void* buf_3CC_begin
+// @field Self +0x3D0 void* buf_3CC_end
+// @field Self +0x3D4 void* buf_3CC_cap
+// @field Self +0x3DC void* buf_3DC_begin
+// @field Self +0x3E0 void* buf_3DC_end
+// @field Self +0x3E4 void* buf_3DC_cap
+void __thiscall fn_004AC0D0(void* self)
+{
+    char* base = static_cast<char*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x000) = 0x00941D44u;
+    *reinterpret_cast<uint32_t*>(base + 0x004) = 0x00941CFCu;
+    *reinterpret_cast<uint32_t*>(base + 0x008) = 0x00941CBCu;
+    *reinterpret_cast<uint32_t*>(base + 0x00C) = 0x00941C6Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x00941C54u;
+    *reinterpret_cast<uint32_t*>(base + 0x154) = 0x00941C44u;
+    *reinterpret_cast<uint32_t*>(base + 0x158) = 0x00941C18u;
+
+    void** p3dc = reinterpret_cast<void**>(base + 0x3DC);
+    if (p3dc[0]) ext_006A5C5C(p3dc[0]);
+    p3dc[0] = nullptr;
+    p3dc[1] = nullptr;
+    p3dc[2] = nullptr;
+
+    void** p3cc = reinterpret_cast<void**>(base + 0x3CC);
+    if (p3cc[0]) ext_006A5C5C(p3cc[0]);
+    p3cc[0] = nullptr;
+    p3cc[1] = nullptr;
+    p3cc[2] = nullptr;
+
+    char* sub364 = base + 0x364;
+    void** p3bc = reinterpret_cast<void**>(sub364 + 0x58);
+    if (p3bc[0]) ext_006A5C5C(p3bc[0]);
+    p3bc[0] = nullptr;
+    p3bc[1] = nullptr;
+    p3bc[2] = nullptr;
+    ext_004ED6B0(sub364);
+
+    using StringDtor = void(__thiscall*)(void*);
+    auto str_dtor = reinterpret_cast<StringDtor>(mem_00924FF4);
+    str_dtor(base + 0x344);
+    str_dtor(base + 0x328);
+    str_dtor(base + 0x30C);
+
+    void* obj2f0 = *reinterpret_cast<void**>(base + 0x2F0);
+    if (obj2f0) {
+        using DeletingDtor = void(__thiscall*)(void*, int);
+        void** vtable = *reinterpret_cast<void***>(obj2f0);
+        reinterpret_cast<DeletingDtor>(vtable[0])(obj2f0, 1);
+    }
+
+    ext_004EC580(base + 0x188);
+    ext_004C2330(base);
+}
+} // namespace lift_004AC0D0
