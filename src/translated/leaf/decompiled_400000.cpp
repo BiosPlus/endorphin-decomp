@@ -5241,3 +5241,87 @@ extern uint32_t __thiscall fn_00409470(void* self, uint32_t arg0, uint32_t arg1,
     return invalidate(*reinterpret_cast<uint32_t*>(w + 0x20), 0u, 1u);
 }
 } // namespace lift_00409470
+
+// [0x0040D800] sub_0040D800 (346 bytes)
+namespace lift_0040D800 {
+// Callees
+// 0x006A5F4A: IAT jump thunk forwarding to MFC80!ord_3761 (CString assign; __thiscall, one stack arg).
+extern void __thiscall ext_006A5F4A(void* self, void* arg);
+// 0x00664A80: replaceString (__cdecl; returns the replacement count).
+extern int ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first);
+// 0x0040BC40: __thiscall helper, 43 bytes.
+extern void __thiscall ext_0040BC40(void* self);
+// 0x0040D6E0: selectListBoxItemByField340 (prepends a space to +0x340, selects it in the listbox at +0xA4).
+extern void __thiscall ext_0040D6E0(void* self);
+
+// IAT slots (called through their address; the slot holds the real function pointer).
+extern void* mem_009242FC; // MFC80!ord_310   (CString default ctor)
+extern void* mem_00924300; // MFC80!ord_876   (CString -> LPCSTR conversion)
+extern void* mem_00924FD4; // MSVCP80 std::string::operator=(const char*)
+extern void* mem_009242F4; // MFC80!ord_578   (CString dtor)
+
+// Rdata string literals passed as find/replace arguments.
+extern const char mem_00928B5D[]; // replacement string
+extern const char mem_0092B4B0[];
+extern const char mem_0092B4AC[];
+extern const char mem_0092B4A8[];
+extern const char mem_0092AB74[];
+extern const char mem_0092B4A4[];
+extern const char mem_0092B4A0[];
+extern const char mem_0092B49C[];
+extern const char mem_0092B498[];
+extern const char mem_0092B494[];
+
+using CStringCtorFn = void (__thiscall*)(void*);
+using CStringDtorFn = void (__thiscall*)(void*);
+using CStringConvFn = const char* (__thiscall*)(void*);
+using StdStringAssignFn = void* (__thiscall*)(void*, const char*);
+using VirtualRefreshFn = void (__thiscall*)(void*);
+
+// @name Unknown::normalizeField340_0040D800
+// @class Unknown
+// @summary Copies the CString at +0x428 into the string at +0x340, applies nine substring replacements, then reselects the listbox item and calls a virtual refresh when +0x35C is set.
+// @field Unknown +0x340 std::string field_0x340
+// @field Unknown +0x35C uint8_t field_0x35c
+// @field Unknown +0x428 CString field_0x428
+void fn_0040D800(void* self) {
+    // The compiler's SEH frame (fs:[0] push/pop) is boilerplate and is not modeled.
+    if (lift_field<uint8_t>(self, 0x35C) == 0) {
+        return;
+    }
+
+    alignas(4) uint8_t cstrTmp[4] = {}; // MFC CString temporary (a single pointer)
+    void* tmp = cstrTmp;
+    (*reinterpret_cast<CStringCtorFn*>(&mem_009242FC))(tmp);
+
+    void* cstr428 = &lift_field<uint8_t>(self, 0x428);
+    ext_006A5F4A(cstr428, tmp);
+
+    void* str340 = &lift_field<uint8_t>(self, 0x340);
+    const char* text = (*reinterpret_cast<CStringConvFn*>(&mem_00924300))(tmp);
+    (*reinterpret_cast<StdStringAssignFn*>(&mem_00924FD4))(str340, text);
+
+    const char* repl = mem_00928B5D;
+    int total = 0;
+    total += ext_00664A80(str340, mem_0092B4B0, repl, false);
+    total += ext_00664A80(str340, mem_0092B4AC, repl, false);
+    total += ext_00664A80(str340, mem_0092B4A8, repl, false);
+    total += ext_00664A80(str340, mem_0092AB74, repl, false);
+    total += ext_00664A80(str340, mem_0092B4A4, repl, false);
+    total += ext_00664A80(str340, mem_0092B4A0, repl, false);
+    total += ext_00664A80(str340, mem_0092B49C, repl, false);
+    total += ext_00664A80(str340, mem_0092B498, repl, false);
+    total += ext_00664A80(str340, mem_0092B494, repl, false);
+
+    if (total > 0) {
+        ext_0040BC40(self);
+    }
+    ext_0040D6E0(self);
+
+    // Virtual call through vtable slot +0x168.
+    void* vtbl = lift_field<void*>(self, 0);
+    lift_field<VirtualRefreshFn>(vtbl, 0x168)(self);
+
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(tmp);
+}
+} // namespace lift_0040D800
