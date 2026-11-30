@@ -121,7 +121,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t field_0x00 (object kind word; low byte used as index)  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (accessed only via arg/ECX; layout not inferred)  (evidence: 0x0068BB30) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD guard_flags (global mem_00B5AC90; bit 0 = initialized)  (evidence: 0x00682150) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    inner  (evidence: 0x005185D0, 0x006BB7E0, 0x006E8750, 0x0079DDC0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    inner  (evidence: 0x005185D0, 0x006BB7E0, 0x006E8750, 0x0079DDC0, 0x0079DF00) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    innerPtr  (evidence: 0x006E8820) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    inner_first  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* owner_ptr (ecx source; *(this) is passed as self to the sorted-vector insert)  (evidence: 0x005FFDB0) // CONFLICT: multiple definitions at +0x0
