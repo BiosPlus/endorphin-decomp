@@ -5423,3 +5423,60 @@ void __thiscall fn_005409C0(void* self) {
     mem_009253D8(0x1700);
 }
 } // namespace lift_005409C0
+
+// [0x0054FBB0] sub_0054FBB0 (254 bytes)
+namespace lift_0054FBB0 {
+extern void __thiscall ext_0066A720(void* self, uint32_t count);
+extern void* ext_00662A50(void* out);
+extern void* ext_006690D0();
+extern void* __thiscall ext_00669180(void* self, void* out, void* key);
+
+extern uint32_t mem_00924FE8; // std::string::basic_string()
+extern uint32_t mem_00924FDC; // std::string::operator=(const std::string&)
+extern uint32_t mem_00924FF4; // std::string::~basic_string()
+extern uint32_t mem_00924FEC; // std::string::empty()
+extern uint32_t mem_00924FE4; // std::string::basic_string(const char*)
+extern uint32_t mem_00924ED0; // std::string::operator+=(const char*)
+extern uint32_t mem_00987B44;
+extern uint32_t mem_009570A4;
+extern const char mem_00957098[];
+extern const char mem_00957080[];
+
+// @name Unknown::initTempPath_0054FBB0
+// @class Unknown
+// @summary Initializes vtable, string at +0x804 with temp path (falling back to static manager lookup), buffer at +0x820, and appends suffix.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x804 std::string field_0x804
+// @field Unknown +0x820 void* field_0x820
+void* __thiscall fn_0054FBB0(void* self) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FEC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924ED0;
+
+    lift_field<void*>(self, 0x00) = &mem_009570A4;
+
+    auto* path = reinterpret_cast<std::string*>(static_cast<uint8_t*>(self) + 0x804);
+    new (path) std::string();
+
+    ext_0066A720(static_cast<uint8_t*>(self) + 0x820, mem_00987B44);
+
+    std::string tmp_path;
+    ext_00662A50(&tmp_path);
+    *path = tmp_path;
+
+    if (path->empty()) {
+        std::string key(mem_00957098);
+        std::string result;
+        void* mgr = ext_006690D0();
+        ext_00669180(mgr, &result, &key);
+        *path = result;
+    }
+
+    *path += mem_00957080;
+
+    return self;
+}
+} // namespace lift_0054FBB0
