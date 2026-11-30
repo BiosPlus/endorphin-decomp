@@ -9841,3 +9841,50 @@ void fn_00550FA0(void* self) {
     ext_00550280(self);
 }
 } // namespace lift_00550FA0
+
+// [0x0055DC60]
+namespace lift_0055DC60 {
+// @name resolveStrippedObjectName
+// @summary Initializes out with a literal; if obj is non-null, takes its stripped virtual-code name, copies it into out, then resolves it via ext_0055DB00 and assigns the result to out.
+
+extern int mem_00928B5D; // initial string literal
+extern int mem_00924FE4; // basic_string::basic_string(const char*)
+extern int mem_00924FD4; // basic_string::operator=(const char*)
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4; // basic_string::~basic_string()
+
+extern void* __thiscall ext_006BADC0(void* self, void* out);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_0055DB00(void* self, const void* arg0, void* out);
+
+namespace {
+
+constexpr size_t kStdStringSize = 0x1c;
+
+using FnCtorCStr = void(__thiscall*)(void* self, const char* s);
+using FnAssignCStr = void*(__thiscall*)(void* self, const char* s);
+using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+using FnDtor = void(__thiscall*)(void* self);
+
+} // namespace
+
+void* __thiscall fn_0055DC60(void* self, void* out, void* obj) {
+    (*reinterpret_cast<FnCtorCStr*>(&mem_00924FE4))(out, reinterpret_cast<const char*>(&mem_00928B5D));
+
+    if (obj != nullptr) {
+        unsigned char stripped[kStdStringSize];
+        void* stripped_str = ext_006BADC0(obj, stripped);
+        int32_t c_str = ext_006E7460(stripped_str);
+        (*reinterpret_cast<FnAssignCStr*>(&mem_00924FD4))(out, reinterpret_cast<const char*>(c_str));
+        ext_006B9D70(stripped);
+
+        unsigned char resolved_tmp[kStdStringSize];
+        void* resolved = ext_0055DB00(self, resolved_tmp, out);
+        (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, resolved);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(resolved_tmp);
+    }
+
+    return out;
+}
+} // namespace lift_0055DC60
