@@ -4367,3 +4367,64 @@ void fn_00698960(void* self, std::string* out) {
     (*reinterpret_cast<FP_push_back*>(&mem_009250B0))(out, '\x7f');
 }
 } // namespace lift_00698960
+
+// [0x006936D0] sub_006936D0 (324 bytes)
+namespace lift_006936D0 {
+// @name Unknown::rotateVec3ByQuat_006936D0
+// @class Unknown
+// @summary Rotates the float[3] at the stack argument in place by the quaternion (q0,q1,q2,q3) at self: (q0^2-|v|^2)b + 2(v.b)v + 2*q0*(v x b), with v = (q1,q2,q3). Intermediates use long double and round to float at the same points as the original x87 code.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+void fn_006936D0(void* self, void* vec) {
+    using ext = long double;
+
+    const auto* q = static_cast<const float*>(self);
+    auto* b = static_cast<float*>(vec);
+
+    const float q0 = q[0];
+    const float q1 = q[1];
+    const float q2 = q[2];
+    const float q3 = q[3];
+
+    const float b0 = b[0];
+    const float b1 = b[1];
+    const float b2 = b[2];
+
+    // Cross product v x b (rounded to float as in the original stack spills).
+    const float cx = static_cast<float>(static_cast<ext>(b2) * q2 - static_cast<ext>(b1) * q3);
+    const float cy = static_cast<float>(static_cast<ext>(b0) * q3 - static_cast<ext>(b2) * q1);
+    const float cz = static_cast<float>(static_cast<ext>(b1) * q1 - static_cast<ext>(b0) * q2);
+
+    // d = q0^2 - (q1^2 + q2^2 + q3^2)
+    const float d = static_cast<float>(
+        static_cast<ext>(q0) * q0 -
+        ((static_cast<ext>(q1) * q1 + static_cast<ext>(q2) * q2) + static_cast<ext>(q3) * q3));
+
+    const float two_q0 = q0 * 2.0f; // exact
+
+    // Partial results, each rounded to float as stored.
+    float r0 = static_cast<float>(static_cast<ext>(two_q0) * cx);
+    r0 = static_cast<float>(static_cast<ext>(b0) * d + r0);
+
+    float r1 = static_cast<float>(static_cast<ext>(cy) * two_q0);
+    r1 = static_cast<float>(static_cast<ext>(b1) * d + r1);
+
+    float r2 = static_cast<float>(static_cast<ext>(two_q0) * cz);
+    r2 = static_cast<float>(static_cast<ext>(b2) * d + r2);
+
+    // dot = b . v, doubled
+    const float dot = static_cast<float>(
+        (static_cast<ext>(b0) * q1 + static_cast<ext>(b1) * q2) + static_cast<ext>(b2) * q3);
+    const float two_dot = dot + dot; // exact
+
+    r0 = static_cast<float>(r0 + static_cast<ext>(two_dot) * q1);
+    r1 = static_cast<float>(r1 + static_cast<ext>(two_dot) * q2);
+    r2 = static_cast<float>(r2 + static_cast<ext>(two_dot) * q3);
+
+    b[0] = r0;
+    b[1] = r1;
+    b[2] = r2;
+}
+} // namespace lift_006936D0
