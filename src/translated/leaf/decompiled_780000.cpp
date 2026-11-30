@@ -5697,3 +5697,49 @@ void __thiscall fn_0078C0E0(void* self, int32_t arg0) {
     }
 }
 } // namespace lift_0078C0E0
+
+// [0x0078BB40]
+namespace lift_0078BB40 {
+struct Arg0_0078BB40 {
+    uint8_t data[0x4c];
+};
+
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint8_t __fastcall ext_007892F0(void* ecx, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_0078C1D0(void* self);
+extern uint32_t __thiscall ext_00789670(void* self, uint32_t arg0);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name StreamWrapper::open_0078BB40
+// @class StreamWrapper
+// @summary Initializes stream wrapper state, opens via ext_007892F0, computes last index and seeks to field_0x04 on success, or sets field_0x28 to -1 on failure.
+// @field StreamWrapper +0x04 uint32_t field_0x04
+// @field StreamWrapper +0x18 uint32_t field_0x18
+// @field StreamWrapper +0x1c uint32_t field_0x1c
+// @field StreamWrapper +0x20 int32_t field_0x20
+// @field StreamWrapper +0x24 int32_t field_0x24
+// @field StreamWrapper +0x28 int32_t field_0x28
+uint8_t __thiscall fn_0078BB40(void* self, Arg0_0078BB40 arg0, uint32_t arg1, uint32_t arg2) {
+    uint32_t f4 = lift_field<uint32_t>(self, 0x04);
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1c) = f4;
+    lift_field<int32_t>(self, 0x20) = -1;
+    lift_field<int32_t>(self, 0x24) = -1;
+
+    int32_t val = ext_006E7460(&arg0);
+    uint32_t mode = (arg1 != 0) ? 2u : 0u;
+    uint8_t ok = ext_007892F0(self, nullptr, static_cast<uint32_t>(val), mode, arg2);
+
+    if (ok != 0) {
+        ext_0078C1D0(self);
+        uint32_t pos = lift_field<uint32_t>(self, 0x04);
+        ext_00789670(self, pos);
+        ext_006B9D70(&arg0);
+        return 1;
+    }
+
+    lift_field<int32_t>(self, 0x28) = -1;
+    ext_006B9D70(&arg0);
+    return 0;
+}
+} // namespace lift_0078BB40
