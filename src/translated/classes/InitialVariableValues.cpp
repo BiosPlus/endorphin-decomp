@@ -279,3 +279,123 @@ extern void __fastcall fn_005282A0(void* self, int edx_unused, uint32_t name) {
     (*(void(__thiscall**)(void*, uint32_t))(*(char**)self + 0x5c))(self, 0u);
 }
 } // namespace lift_005282A0
+
+// [0x00527810]
+namespace lift_00527810 {
+// @name InitialVariableValues::vfunc_27
+// @class InitialVariableValues
+// @summary Resolves each initial variable value by name and assigns its corresponding double value from the data vector, logging an error if resolution fails.
+// @field InitialVariableValues +0x24 void* field_0x24
+// @field InitialVariableValues +0x28 void* field_0x28
+// @field InitialVariableValues +0x40 void** field_0x40
+// @field InitialVariableValues +0x44 void** field_0x44
+
+
+extern void* ext_00660A50();
+extern void __thiscall ext_00672080(void* self, float value);
+extern void* ext_00435D00(void* os, const char* str);
+
+extern void (*mem_00925134)();
+extern void* mem_00B599BC;
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern const char mem_00953364[];
+extern void* (*mem_00924E94)(void*, void*);
+extern void* (__thiscall *mem_00924E98)(void*, void*);
+
+void __thiscall fn_00527810(void* self) {
+    uint32_t idx = 0;
+
+    while (true) {
+        uint8_t* vec_begin = lift_field<uint8_t*>(self, 0x40);
+        if (!vec_begin) {
+            break;
+        }
+        uint8_t* vec_end = lift_field<uint8_t*>(self, 0x44);
+        int32_t count = static_cast<int32_t>(vec_end - vec_begin) >> 2;
+        if (idx >= static_cast<uint32_t>(count)) {
+            break;
+        }
+
+        if (!vec_begin || idx >= static_cast<uint32_t>(count)) {
+            mem_00925134();
+        }
+
+        void** entries = lift_field<void**>(self, 0x40);
+        void* entry = entries[idx];
+
+        void* resolver = ext_00660A50();
+        void** entry_vt = *reinterpret_cast<void***>(entry);
+        using GetNameFn = void* (__thiscall*)(void*, int, int);
+        void* name_ptr = reinterpret_cast<GetNameFn>(entry_vt[0x24 / 4])(entry, 0, 0);
+
+        struct RefPair {
+            uint32_t tag;
+            void* ptr;
+        };
+        RefPair resolved{0, nullptr};
+
+        void** resolver_vt = *reinterpret_cast<void***>(resolver);
+        using ResolveFn = void (__thiscall*)(void*, RefPair*, void*);
+        reinterpret_cast<ResolveFn>(resolver_vt[0x14 / 4])(resolver, &resolved, name_ptr);
+
+        if (resolved.ptr != nullptr && resolved.ptr != mem_00B599BC) {
+            uint8_t* data_begin = lift_field<uint8_t*>(self, 0x24);
+            uint8_t* data_end = lift_field<uint8_t*>(self, 0x28);
+            if (!data_begin || (static_cast<int32_t>(data_end - data_begin) / 52) == 0) {
+                mem_00925134();
+            }
+
+            void* first_data = lift_field<void*>(self, 0x24);
+            uint8_t* dbl_begin = lift_field<uint8_t*>(first_data, 0x8);
+            uint8_t* dbl_end = lift_field<uint8_t*>(first_data, 0xc);
+            int32_t dbl_count = static_cast<int32_t>(dbl_end - dbl_begin) >> 3;
+            if (!dbl_begin || idx >= static_cast<uint32_t>(dbl_count)) {
+                mem_00925134();
+            }
+
+            double* dbls = lift_field<double*>(first_data, 0x8);
+            float fval = static_cast<float>(dbls[idx]);
+
+            RefPair val_obj{0, nullptr};
+            ext_00672080(&val_obj, fval);
+
+            void** res_vt = *reinterpret_cast<void***>(resolved.ptr);
+            using ApplyFn = void (__thiscall*)(void*, RefPair*, RefPair*);
+            RefPair tmp{0, nullptr};
+            reinterpret_cast<ApplyFn>(res_vt[0xa4 / 4])(resolved.ptr, &tmp, &val_obj);
+
+            if (val_obj.ptr != nullptr) {
+                void** val_vt = *reinterpret_cast<void***>(val_obj.ptr);
+                using ReleaseFn = void (__thiscall*)(void*, RefPair*);
+                reinterpret_cast<ReleaseFn>(val_vt[0x78 / 4])(val_obj.ptr, &val_obj);
+            }
+        } else {
+            uint8_t* err_begin = lift_field<uint8_t*>(self, 0x40);
+            uint8_t* err_end = lift_field<uint8_t*>(self, 0x44);
+            int32_t err_count = static_cast<int32_t>(err_end - err_begin) >> 2;
+            if (!err_begin || idx >= static_cast<uint32_t>(err_count)) {
+                mem_00925134();
+            }
+
+            void** err_entries = lift_field<void**>(self, 0x40);
+            void* err_entry = err_entries[idx];
+            void** err_vt = *reinterpret_cast<void***>(err_entry);
+            using GetNameFn0 = void* (__thiscall*)(void*);
+            void* err_name = reinterpret_cast<GetNameFn0>(err_vt[0x24 / 4])(err_entry);
+
+            void* os = ext_00435D00(mem_00924FA0, mem_00953364);
+            os = mem_00924E94(os, err_name);
+            mem_00924E98(os, mem_00924E90);
+        }
+
+        if (resolved.ptr != nullptr) {
+            void** res_vt = *reinterpret_cast<void***>(resolved.ptr);
+            using ReleaseFn = void (__thiscall*)(void*, RefPair*);
+            reinterpret_cast<ReleaseFn>(res_vt[0x78 / 4])(resolved.ptr, &resolved);
+        }
+
+        idx++;
+    }
+}
+} // namespace lift_00527810
