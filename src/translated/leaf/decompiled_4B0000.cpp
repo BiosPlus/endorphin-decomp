@@ -5973,3 +5973,21 @@ void fn_004B0DD0(void* range) {
     }
 }
 } // namespace lift_004B0DD0
+
+// [0x004B6120]
+namespace lift_004B6120 {
+extern void __fastcall ext_005A6650(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern void(__fastcall* mem_00924FF4)(void* self);
+
+// @name sub_004B6120
+// @summary Releases an owned node member, destroys a std::string member, and calls base destructor sub_0065F440.
+// @field self +0x08 std::string field_0x08
+// @field self +0x28 void* field_0x28
+extern void __fastcall fn_004B6120(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_005A6650(base + 0x28);
+    mem_00924FF4(base + 0x08);
+    ext_0065F440(self);
+}
+} // namespace lift_004B6120
