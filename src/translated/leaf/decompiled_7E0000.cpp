@@ -458,3 +458,42 @@ void sub_007E6580(const float* dir, const float* origin, float** outPtr, const f
     }
 }
 } // namespace lift_007E6580
+
+// [0x007E7FD0]
+namespace lift_007E7FD0 {
+// @name projectOntoSegment
+// @summary Projects a point onto a line segment, clamping to endpoints and returning whether it fell strictly inside.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+
+
+uint16_t sub_007E7FD0(uint32_t eax_in, uint32_t ecx_in, uint32_t edx_in, uint32_t esi_in) {
+    const float* a = reinterpret_cast<const float*>(static_cast<uintptr_t>(eax_in));
+    const float* b = reinterpret_cast<const float*>(static_cast<uintptr_t>(ecx_in));
+    const float* p = reinterpret_cast<const float*>(static_cast<uintptr_t>(edx_in));
+    float* out = reinterpret_cast<float*>(static_cast<uintptr_t>(esi_in));
+
+    float dot = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
+    if (!(dot > 0.0f)) {
+        out[0] = p[0];
+        out[1] = p[1];
+        out[2] = p[2];
+        return 0;
+    }
+
+    float len_sq = b[0] * b[0] + b[1] * b[1] + b[2] * b[2];
+    if (!(len_sq > dot)) {
+        out[0] = p[0] + b[0];
+        out[1] = p[1] + b[1];
+        out[2] = p[2] + b[2];
+        return 0;
+    }
+
+    float t = dot / len_sq;
+    out[0] = p[0] + t * b[0];
+    out[1] = p[1] + t * b[1];
+    out[2] = p[2] + t * b[2];
+    return 1;
+}
+} // namespace lift_007E7FD0
