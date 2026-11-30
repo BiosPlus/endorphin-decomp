@@ -4434,3 +4434,89 @@ void fn_00409640(
     ext_006A6088(static_cast<uint8_t*>(self) + 0x13c, ctrl, label, 0, 0);
 }
 } // namespace lift_00409640
+
+// [0x0040F9F0]
+namespace lift_0040F9F0 {
+// @name sub_0040F9F0
+// @summary Draws formatted items in a loop using MFC strings and virtual callbacks on ebx, then cleans up.
+
+extern void ext_0040F2B0(void* ctx);
+extern void ext_006A60EE(void);
+
+extern uint32_t mem_00924494;
+extern uint32_t mem_0092431C;
+extern uint32_t mem_00924300;
+extern uint32_t mem_009242F4;
+
+using mfc_thiscall_1_t = uint32_t(__thiscall*)(void*, uint32_t);
+using mfc_thiscall_2_t = uint32_t(__thiscall*)(void*, uint32_t, uint32_t);
+using mfc_thiscall_0_t = void(__thiscall*)(void*);
+using vtable_call_1_t = void(__thiscall*)(void*, uint32_t);
+
+extern void fn_0040F9F0(
+    void* ebx_obj,
+    int32_t edi_idx,
+    int32_t ebp_val,
+    int32_t count,
+    int32_t step_y,
+    uint32_t* item_ptrs,
+    uint32_t arg_18,
+    uint32_t arg_58,
+    int32_t rect_left,
+    int32_t rect_top,
+    int32_t rect_right,
+    int32_t rect_bottom) {
+    uint8_t stack_buf[0x80] = {};
+    uint32_t* str_tmp1 = reinterpret_cast<uint32_t*>(stack_buf + 0x70);
+    uint32_t* str_tmp2 = reinterpret_cast<uint32_t*>(stack_buf + 0x6c);
+    uint32_t* ctx_34 = reinterpret_cast<uint32_t*>(stack_buf + 0x34);
+
+    auto fn_ord_297 = reinterpret_cast<mfc_thiscall_1_t>(static_cast<uintptr_t>(mem_00924494));
+    auto fn_ord_2902 = reinterpret_cast<mfc_thiscall_2_t>(static_cast<uintptr_t>(mem_0092431C));
+    auto fn_ord_876 = reinterpret_cast<mfc_thiscall_1_t>(static_cast<uintptr_t>(mem_00924300));
+    auto fn_ord_578 = reinterpret_cast<mfc_thiscall_0_t>(static_cast<uintptr_t>(mem_009242F4));
+
+    int32_t idx = edi_idx;
+    int32_t cur_y = ebp_val;
+    uint32_t* cur_item = item_ptrs;
+
+    do {
+        int32_t local_rect[4];
+        local_rect[0] = rect_left + 3;
+        local_rect[1] = cur_y;
+        local_rect[2] = rect_right - 3;
+        local_rect[3] = step_y + cur_y;
+        (void)rect_top;
+        (void)rect_bottom;
+
+        if (idx < 0 || idx >= count) {
+            ext_006A60EE();
+            return;
+        }
+
+        fn_ord_297(str_tmp1, *cur_item);
+
+        uint32_t vtable = *reinterpret_cast<uint32_t*>(ebx_obj);
+        uint32_t* vslot_70 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable) + 0x70);
+
+        uint32_t s2 = fn_ord_2902(str_tmp1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_rect)), arg_58);
+        uint32_t s3 = fn_ord_876(str_tmp2, s2);
+        auto vfn_70 = reinterpret_cast<vtable_call_1_t>(static_cast<uintptr_t>(*vslot_70));
+        vfn_70(ebx_obj, s3);
+
+        fn_ord_578(str_tmp1);
+
+        cur_y += step_y;
+        cur_item += 1;
+        idx += 1;
+    } while (idx < count);
+
+    uint32_t vtable_after = *reinterpret_cast<uint32_t*>(ebx_obj);
+    uint32_t* vslot_38 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable_after) + 0x38);
+    auto vfn_38 = reinterpret_cast<vtable_call_1_t>(static_cast<uintptr_t>(*vslot_38));
+    vfn_38(ebx_obj, arg_18);
+
+    ext_0040F2B0(ctx_34);
+    fn_ord_578(str_tmp2);
+}
+} // namespace lift_0040F9F0
