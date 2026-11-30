@@ -4139,3 +4139,26 @@ void __fastcall fn_007832E0(void* self, void*, uint32_t arg1, uint32_t kind, uin
     reinterpret_cast<Fn>(vtbl[1])(self, arg1, buf);
 }
 } // namespace lift_007832E0
+
+// [0x00783AF0] sub_00783AF0 (80 bytes)
+namespace lift_00783AF0 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70();
+// Known callee 0x00783B40: Unknown::releaseEntry (Removes this object's pending entry (+0x4C/+0x50) from the shared registry, destroying the owner if empty; returns whether the registry existed.)
+extern void ext_00783B40();
+extern int mem_008C1C88;
+
+// @name Unknown::releaseEntryGuarded
+// @class Unknown
+// @summary Runs releaseEntry on this object inside its SEH scope, then calls the thunk ext_006B9D70 on exit.
+void fn_00783AF0(void* self) {
+    // The original MSVC SEH frame (fs:[0] push, scope table mem_008C1C88,
+    // state -1 on exit) is compiler-generated unwind bookkeeping; it carries no
+    // program semantics, so it is not reproduced. Keep the table reference only
+    // so the leaf stays linked to the original data.
+    (void)&mem_008C1C88;
+
+    ext_00783B40();      // releaseEntry(this): return value (registry existed) is discarded
+    ext_006B9D70();      // cleanup thunk forwarding to sub_006B9970 (runs on exit path)
+}
+} // namespace lift_00783AF0
