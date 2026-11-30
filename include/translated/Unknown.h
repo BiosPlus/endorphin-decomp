@@ -2311,6 +2311,7 @@ struct Unknown_Fields {
     // +0x80  void*                    field_0x80  (evidence: 0x005427E0, 0x005867A0, 0x006CA250, 0x006D0490) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   field_0x80  (evidence: 0x00586540, 0x00586D00, 0x00587110, 0x005AFA60) // CONFLICT: multiple definitions at +0x80
     // +0x80  int32_t                  field_80  (evidence: 0x00530660) // CONFLICT: multiple definitions at +0x80
+    // +0x80  uint8_t*                 items_begin  (evidence: 0x005BFA80) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   rangeBegin  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t[0x18]            sub_0x80  (evidence: 0x006CA140) // CONFLICT: multiple definitions at +0x80
     // +0x80  void* field_0x80 (embedded object; address only, passed as this)  (evidence: 0x00709F10) // CONFLICT: multiple definitions at +0x80
@@ -2347,6 +2348,7 @@ struct Unknown_Fields {
     // +0x84  void*                    field_0x84  (evidence: 0x00486520, 0x005867A0, 0x0070CBF0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   field_0x84  (evidence: 0x00586540, 0x00586D00, 0x00587110, 0x005AFA60) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_84  (evidence: 0x00543640) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint8_t*                 items_end  (evidence: 0x005BFA80) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t                  listBox[0x20]  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   rangeEnd  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    target  (evidence: 0x00543BC0) // CONFLICT: multiple definitions at +0x84
@@ -3712,6 +3714,7 @@ struct Unknown_Fields {
     // +0x20C uint8_t                  field_0x20c  (evidence: 0x005F9B90) // CONFLICT: multiple definitions at +0x20C
     // +0x20C void*                    field_0x20c  (evidence: 0x00644F00) // CONFLICT: multiple definitions at +0x20C
     // +0x20C uint8_t                  flag  (evidence: 0x005F51D0) // CONFLICT: multiple definitions at +0x20C
+    // +0x20C void*                    sub_20c  (evidence: 0x005BFA80) // CONFLICT: multiple definitions at +0x20C
     // +0x210 void* field_0x210 (address passed as ecx to ext_005B11E0; sub-object, not read directly)  (evidence: 0x005D0610, 0x005D0670) // CONFLICT: multiple definitions at +0x210
     // +0x210 DWORD                    field_0x210  (evidence: 0x004A57F0, 0x0070AC00, 0x0070AD00) // CONFLICT: multiple definitions at +0x210
     // +0x210 UnknownClass             field_0x210  (evidence: 0x005D1200) // CONFLICT: multiple definitions at +0x210

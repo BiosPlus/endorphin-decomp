@@ -3271,3 +3271,84 @@ void fn_005BE710(void* map, void* s) {
     }
 }
 } // namespace lift_005BE710
+
+// [0x005BFA80]
+namespace lift_005BFA80 {
+// @name Unknown::applyKeyedScaleToTransforms_005BFA80
+// @class Unknown
+// @summary For each element of the self vector, looks up a string key from the element's vtable slot 9 in the tree map at self->+0x20c->+0x18c->+0x5e0, and rewrites the found transform as identity plus the scaled translation column derived from info->mode and the float triple v.
+// @field Unknown +0x20C void* sub_20c
+// @field Unknown +0x80 uint8_t* items_begin
+// @field Unknown +0x84 uint8_t* items_end
+
+// Callee 0x005DF5C0: TreeMap::findValue (thiscall self, string key by stack) -> void* (null = not found).
+extern void* ext_005DF5C0(void* self, const void* key);
+
+// IAT slot: std::string copy-constructor (MSVCP80).
+extern uint32_t mem_00924FE0;
+// .data global passed as the single argument to the transform virtual at vtable slot 3.
+extern uint32_t mem_00B40640;
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (debug-iterator bounds traps, never taken on valid input).
+extern uint32_t mem_00925134;
+
+namespace {
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+} // namespace
+
+void fn_005BFA80(void* self, void* info, const float* v) {
+    (void)&mem_00925134;
+
+    void* sub = lift_field<void*>(self, 0x20C);
+    void* mapOwner = lift_field<void*>(sub, 0x18C);
+    void* map = static_cast<uint8_t*>(mapOwner) + 0x5E0;
+
+    for (uint8_t* it = lift_field<uint8_t*>(self, 0x80);
+         it != lift_field<uint8_t*>(self, 0x84);
+         it += 4) {
+        void* elem = *reinterpret_cast<void**>(it);
+
+        // Vtable slot 9 (+0x24) yields a const std::string& key.
+        void** elemVt = *reinterpret_cast<void***>(elem);
+        auto keyGetter = reinterpret_cast<const void* (__thiscall*)(void*)>(elemVt[9]);
+        const void* src = keyGetter(elem);
+
+        // Local std::string copy of the key (the original never destroys it).
+        alignas(4) unsigned char key[0x1C];
+        reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(key, src);
+
+        void* found = ext_005DF5C0(map, key);
+        if (found == nullptr) {
+            continue;
+        }
+
+        // holder = found + 4; its object vtable slot 3 returns the transform M.
+        uint8_t* holder = static_cast<uint8_t*>(found) + 4;
+        void* holderObj = *reinterpret_cast<void**>(holder);
+        void** holderVt = *reinterpret_cast<void***>(holderObj);
+        auto transformGetter =
+            reinterpret_cast<void* (__thiscall*)(void*, uint32_t)>(holderVt[3]);
+        float* M = reinterpret_cast<float*>(transformGetter(holder, mem_00B40640));
+
+        // Cache source components before the matrix is overwritten.
+        const float a = lift_field<float>(M, 0x30);
+        const float b = lift_field<float>(M, 0x34);
+        const float c = lift_field<float>(M, 0x38);
+
+        const int32_t mode = lift_field<int32_t>(info, 0x8);
+        const float pick = (mode == 5 || mode == 4) ? v[0] : v[1];
+
+        const float t0 = v[0] * a;
+        const float t1 = pick * b;
+        const float t2 = v[2] * c;
+
+        // Zero the 4x4 block, set [0][0] = 1, and store the scaled translation column.
+        for (int i = 0; i < 16; ++i) {
+            M[i] = 0.0f;
+        }
+        M[0] = 1.0f;
+        M[12] = t0;
+        M[13] = t1;
+        M[14] = t2;
+    }
+}
+} // namespace lift_005BFA80
