@@ -3759,3 +3759,24 @@ double __thiscall sub_00726BE0(void* self)
     return ext_0078C6F0(obj, idx, flag);
 }
 } // namespace lift_00726BE0
+
+// [0x00726C20] sub_00726C20 (64 bytes)
+namespace lift_00726C20 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0 (Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.)
+extern double __thiscall ext_00726BE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::readDoubleOrDefault_00726C20
+// @class Unknown
+// @summary Selects the key in the subobject; if found, reads the next double and returns it after a follow-up call, otherwise returns the caller-supplied default.
+extern double __thiscall fn_00726C20(void* self, uint32_t key, double dflt) {
+    if (!ext_00726770(self, key)) {
+        return dflt;
+    }
+    double value = ext_00726BE0(self);
+    ext_00726840(self);
+    return value;
+}
+} // namespace lift_00726C20
