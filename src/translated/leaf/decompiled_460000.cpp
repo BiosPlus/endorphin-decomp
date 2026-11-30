@@ -7637,3 +7637,73 @@ uint8_t fn_004659A0(void* self, uint8_t flag) {
     return result;
 }
 } // namespace lift_004659A0
+
+// [0x004660F0]
+namespace lift_004660F0 {
+// @name Unknown::validateAndAssignStrings_004660F0
+// @class Unknown
+// @summary Initializes two helper objects, checks asset path validity, assigns two member strings (+0xA0, +0xBC) from a helper, and returns a success flag.
+// @field Unknown +0x68 std::string field_0x68
+// @field Unknown +0xA0 std::string field_0xA0
+// @field Unknown +0xBC std::string field_0xBC
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+} // namespace
+
+extern void ext_00465960(void* self);
+extern void* ext_0040D510(void* self);
+extern uint8_t ext_0040D6A0(void* self, const void* str);
+extern int32_t ext_006A5FA4(void* self);
+extern void* ext_0040AB30(void* self, void* arg1);
+extern void ext_00465E00(void* self, MsvcString arg);
+extern void* ext_0040ABC0(void* self, void* out, uint32_t index);
+extern void ext_0040D5B0(void* self);
+
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+extern uint8_t fn_004660F0(void* self, uint32_t arg) {
+    using AssignFn = void* (*)(void*, const void*);
+    using DtorFn = void (*)(void*);
+
+    auto string_assign = reinterpret_cast<AssignFn>(mem_00924FDC);
+    auto string_dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    auto* self_bytes = static_cast<uint8_t*>(self);
+
+    ext_00465960(self);
+
+    // Helper object (formerly the stack slot at esp+0x28); sized to the frame region it occupies.
+    alignas(8) uint8_t helper[0x47C]{};
+    void* helper_obj = helper;
+    ext_0040D510(helper_obj);
+
+    uint8_t bl = 0;
+    if (ext_0040D6A0(helper_obj, self_bytes + 0x68) != 0 && static_cast<uint8_t>(arg) == 0) {
+        bl = 1;
+    } else {
+        bl = (ext_006A5FA4(helper_obj) == 1) ? 1 : 0;
+    }
+
+    if (bl != 0) {
+        MsvcString s0{};
+        ext_0040AB30(helper_obj, &s0);
+        ext_00465E00(self, s0);
+
+        MsvcString tmp{};
+        void* src0 = ext_0040ABC0(helper_obj, &tmp, 0);
+        string_assign(self_bytes + 0xA0, src0);
+        string_dtor(&tmp);
+
+        void* src1 = ext_0040ABC0(helper_obj, &tmp, 1);
+        string_assign(self_bytes + 0xBC, src1);
+        string_dtor(&tmp);
+    }
+
+    ext_0040D5B0(helper_obj);
+    return bl;
+}
+} // namespace lift_004660F0
