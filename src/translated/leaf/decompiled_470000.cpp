@@ -7188,3 +7188,101 @@ void __thiscall fn_0047D870(void* self, void* target) {
     }
 }
 } // namespace lift_0047D870
+
+// [0x00472910]
+namespace lift_00472910 {
+// @name Unknown::teardownAndNotify_00472910
+// @class Unknown
+// @summary Runs two teardown helpers, then under the critical section of the object at field_0x30 (via vtable slot 0x1d8) notifies its sub-objects, releases field_0xcc and field_0x34 through virtual calls, and clears global mem_00AD89B8.
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0xcc void* field_0xcc
+
+// Known callees (direct calls, __thiscall).
+void __thiscall ext_0046F830(void* self);
+void __thiscall ext_00472350(void* self);
+void __thiscall ext_0065C640(void* self);
+void __thiscall ext_00530290(void* self, uint32_t arg0);
+void __thiscall ext_00530610(void* self, void* arg);
+void __thiscall ext_0065C650(void* self);
+
+// Read-only constant (double 50.12387084960938) used as its low dword argument.
+extern const double mem_009542B8;
+// Global flag cleared at the end.
+extern uint32_t mem_00AD89B8;
+
+// Read a vtable slot at byte offset `off` from the object's vtable pointer.
+static inline void* vtable_slot(void* obj, ptrdiff_t off) {
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    return lift_field<void*>(vtbl, off);
+}
+
+void __thiscall fn_00472910(void* self) {
+    ext_0046F830(self);
+    ext_00472350(self);
+
+    // Block 1: field_0x30 non-null -> lock its critical section, call into it, unlock.
+    if (lift_field<void*>(self, 0x30) != nullptr) {
+        void* lockObj = lift_field<void*>(self, 0x30);
+        using GetLockFn = void*(__thiscall*)(void*);
+        void* cs = reinterpret_cast<GetLockFn>(vtable_slot(lockObj, 0x1d8))(lockObj);
+        ext_0065C640(cs);
+
+        void* obj = lift_field<void*>(self, 0x30);
+        using GetObjFn = void*(__thiscall*)(void*);
+        void* sub = reinterpret_cast<GetObjFn>(vtable_slot(obj, 0xb4))(obj);
+        if (sub != nullptr) {
+            uint32_t arg = *reinterpret_cast<const uint32_t*>(&mem_009542B8);
+            ext_00530290(sub, arg);
+            ext_00530610(sub, nullptr);
+        }
+        ext_0065C650(cs);
+    }
+
+    // Release field_0x34 if set.
+    if (lift_field<void*>(self, 0x34) != nullptr) {
+        void* f34 = lift_field<void*>(self, 0x34);
+        using VirtFn1 = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<VirtFn1>(vtable_slot(f34, 0xfc))(f34, 1);
+    }
+    lift_field<void*>(self, 0x34) = nullptr;
+
+    // Block 2: field_0x30 non-null -> lock, release field_0xcc, reset, notify, unlock.
+    if (lift_field<void*>(self, 0x30) != nullptr) {
+        void* lockObj = lift_field<void*>(self, 0x30);
+        using GetLockFn = void*(__thiscall*)(void*);
+        void* cs = reinterpret_cast<GetLockFn>(vtable_slot(lockObj, 0x1d8))(lockObj);
+        ext_0065C640(cs);
+
+        void* cc = lift_field<void*>(self, 0xcc);
+        if (cc != nullptr) {
+            using DtorFn = void(__thiscall*)(void*, uint32_t);
+            reinterpret_cast<DtorFn>(vtable_slot(cc, 0))(cc, 1);
+        }
+        lift_field<void*>(self, 0xcc) = nullptr;
+
+        void* o = lift_field<void*>(self, 0x30);
+        using Fn0 = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<Fn0>(vtable_slot(o, 0x0c))(o, 0);
+
+        lift_field<uint32_t>(self, 0x28) = 0;
+
+        void* o2 = lift_field<void*>(self, 0x30);
+        using Fn2 = void(__thiscall*)(void*, void*);
+        reinterpret_cast<Fn2>(vtable_slot(o2, 0x10))(o2, reinterpret_cast<uint8_t*>(self) + 0x24);
+
+        void* o3 = lift_field<void*>(self, 0x30);
+        using Fn3 = void(__thiscall*)(void*);
+        reinterpret_cast<Fn3>(vtable_slot(o3, 0x04))(o3);
+
+        void* o4 = lift_field<void*>(self, 0x30);
+        reinterpret_cast<Fn3>(vtable_slot(o4, 0x154))(o4);
+
+        ext_0065C650(cs);
+    }
+
+    mem_00AD89B8 = 0;
+}
+} // namespace lift_00472910
