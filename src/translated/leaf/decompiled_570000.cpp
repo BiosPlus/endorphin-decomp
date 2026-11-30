@@ -6591,3 +6591,33 @@ uint8_t __stdcall sub_00574F70(void* obj, const std::string* key, float value) {
     return 0;
 }
 } // namespace lift_00574F70
+
+// [0x00576100]
+namespace lift_00576100 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0058F200(void* self);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __stdcall ext_005749F0(void* obj, void* arg2);
+
+// @name CreateAndInitTransformNode_00576100
+// @summary Allocates a 0x154-byte AnimatableTransform-derived object, installs its vtables, adds it as a child of arg1, and dispatches arg2 via ext_005749F0.
+void* __thiscall fn_00576100(void* this_ptr, void* arg1, void* arg2) {
+    (void)this_ptr;
+    void* obj = ext_006A5C62(0x154);
+    if (obj != nullptr) {
+        ext_0058F200(obj);
+        lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+        lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+        lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+        lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+        lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+        lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+    } else {
+        obj = nullptr;
+    }
+
+    ext_00587920(arg1, obj, 1);
+    ext_005749F0(obj, arg2);
+    return obj;
+}
+} // namespace lift_00576100
