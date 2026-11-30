@@ -8202,3 +8202,89 @@ void fn_0040A9B0(void* self) {
     ext_basic_string_dtor(formatted_str);
 }
 } // namespace lift_0040A9B0
+
+// [0x00405080] sub_00405080 (213 bytes)
+namespace lift_00405080 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00468B70: Unknown::resolveAndAssignScenePath_00468B70 (Resolves a relative path, notifies self, assigns the resolved path to the "scene01" entry's string at +0x74, and invokes vfunc 0 on the subobject from ext_00468660.)
+extern void ext_00468B70(void* self, const char* path);
+// Known callee 0x0046FF50: Unknown::SetValueAndForwardToChild (Stores the 32-bit stack argument at this+0x174, then also stores it at this->+0xcc->+0x26c->+0x1fc.)
+extern void ext_0046FF50(void* self, uint32_t value);
+// Known callee 0x00468660: sub_00468660 (Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).)
+extern uint32_t ext_00468660(void* self);
+// IAT / rdata slots: mem_00925134 = _invalid_parameter_noinfo slot, mem_00924FF0 = MSVCP80 std::string::c_str slot, mem_00925664 = USER32!SetTimer slot.
+extern int mem_00925134;
+extern int mem_00924FF0;
+extern int mem_00925664;
+
+namespace {
+
+template <typename T>
+inline T as_ptr(uint32_t v) {
+    return reinterpret_cast<T>(static_cast<uintptr_t>(v));
+}
+
+// Element count of the 0x58-byte entry array [begin, end): signed (end - begin) / 0x58.
+inline uint32_t entry_count(uint32_t begin, uint32_t end) {
+    return static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 0x58);
+}
+
+// Index check guarding the entry array: invalid when begin is null or index >= count.
+inline bool entry_index_invalid(uint32_t begin, uint32_t end, uint32_t index) {
+    return begin == 0 || index >= entry_count(begin, end);
+}
+
+inline void call_invalid_parameter_noinfo() {
+    using Fn = void (*)();
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+} // namespace
+
+// @name Unknown::InitEntryAndStartTimer
+// @class Unknown
+// @summary Resolves the active entry's path into the scene object, stores the USER32 timer id (250 ms), then forwards the entry's value to the child object and invokes its vfunc at +0x34.
+// @field Unknown +0x20 uint32_t hwnd
+// @field Unknown +0x564 uint32_t entries_begin
+// @field Unknown +0x568 uint32_t entries_end
+// @field Unknown +0x680 uint32_t timer_id
+// @field Unknown +0x684 uint32_t active_entry_index
+void fn_00405080(void* self) {
+    void* const ebx = as_ptr<void*>(static_cast<uint32_t>(ext_00468180()));
+
+    uint32_t edi = lift_field<uint32_t>(self, 0x684);
+    uint32_t begin = lift_field<uint32_t>(self, 0x564);
+    if (entry_index_invalid(begin, lift_field<uint32_t>(self, 0x568), edi)) {
+        call_invalid_parameter_noinfo();
+    }
+
+    // Pointer to the active 0x58-byte entry; its std::string lives at +0x04.
+    uint32_t elem = begin + edi * 0x58;
+    using CStrFn = const char* (*)(void*);
+    auto c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF0)));
+    const char* path = c_str(as_ptr<void*>(elem + 0x04));
+    ext_00468B70(ebx, path);
+
+    // SetTimer(hwnd, nIDEvent = 0, uElapse = 0xFA, lpTimerFunc = 0x4061A0)
+    using SetTimerFn = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    auto set_timer = reinterpret_cast<SetTimerFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925664)));
+    uint32_t timer_id = set_timer(lift_field<uint32_t>(self, 0x20), 0, 0xFA, 0x4061A0);
+    lift_field<uint32_t>(self, 0x680) = timer_id;
+
+    edi = lift_field<uint32_t>(self, 0x684);
+    begin = lift_field<uint32_t>(self, 0x564);
+    if (entry_index_invalid(begin, lift_field<uint32_t>(self, 0x568), edi)) {
+        call_invalid_parameter_noinfo();
+    }
+
+    uint32_t value = lift_field<uint32_t>(as_ptr<void*>(begin), static_cast<ptrdiff_t>(edi * 0x58));
+    value += value;
+    ext_0046FF50(as_ptr<void*>(lift_field<uint32_t>(ebx, 0x14)), value);
+
+    uint32_t obj = ext_00468660(ebx);
+    uint32_t vtable = lift_field<uint32_t>(as_ptr<void*>(obj), 0);
+    uint32_t vfn = lift_field<uint32_t>(as_ptr<void*>(vtable), 0x34);
+    reinterpret_cast<void (*)(void*, uint32_t)>(static_cast<uintptr_t>(vfn))(as_ptr<void*>(obj), 0);
+}
+} // namespace lift_00405080
