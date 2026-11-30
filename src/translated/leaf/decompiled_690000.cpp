@@ -4276,3 +4276,61 @@ void fn_006934A0(void* arg0, uint8_t flag) {
     string_dtor(arg0);
 }
 } // namespace lift_006934A0
+
+// [0x00693620] sub_00693620 (123 bytes)
+namespace lift_00693620 {
+// IAT slot: std::string(const char*) constructor (MSVCP80).
+extern uint32_t mem_00924FE4;
+
+// Global .data slot holding a name pointer (0x00984F70).
+extern uint32_t mem_00A9F988;
+
+// .rdata string literals passed by address.
+extern const char mem_00928B5D[];
+extern const char mem_0098F360[];
+extern const char mem_0098F354[];
+extern const char mem_0098F34C[];
+extern const char mem_0098F344[];
+
+// Known callee 0x006934A0: StaticRegistry::registerTypeNameEntry_006934A0 (thiscall, no stack args).
+extern void __thiscall ext_006934A0(void* self);
+// Known callee 0x006798D0: one-time guarded init of the global container; returns it (stdcall, callee cleans).
+extern void* __stdcall ext_006798D0(void* out, uint32_t flag);
+// Known callee 0x00693590: lookupStringKeyedValue clone (thiscall, no stack args).
+extern void __thiscall ext_00693590(void* self);
+// Known callee 0x00693130: sorted-vector insert of a C string (thiscall, one stack arg).
+extern void __thiscall ext_00693130(void* self, const char* name);
+// Known callee 0x006931E0: sorted-vector insert of a C string (thiscall, one stack arg).
+extern void __thiscall ext_006931E0(void* self, const char* name);
+// Known callee 0x00693290: sorted-vector insert of a C string (thiscall, one stack arg).
+extern void __thiscall ext_00693290(void* self, const char* name);
+// Known callee 0x00693340: sorted-vector insert of a C string (thiscall, one stack arg).
+extern void __thiscall ext_00693340(void* self, const char* name);
+// Known callee 0x006933F0: sorted-vector insert of a C string (thiscall, one stack arg).
+extern void __thiscall ext_006933F0(void* self, const char* name);
+
+// @name registerContainerMethodNames_00693620
+// @summary Builds a temporary std::string from a literal, registers it via the StaticRegistry helper, then inserts the global name pointer and four method-name literals (getElement, setElement, push, clear) into the sorted vector.
+void fn_00693620(void) {
+    // Stack frame: [0x00,0x1c) std::string temporary, [0x20] saved slot that
+    // holds the address of the temporary (the asm stores esp there).
+    alignas(4) uint8_t frame[0x24] = {};
+    uint8_t* const str = frame;
+    uint8_t* const slot = frame + 0x20;
+    *reinterpret_cast<uint32_t*>(slot) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str));
+
+    using StrCtor = void(__thiscall*)(void* self, const char* s);
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(str, mem_00928B5D);
+    ext_006934A0(str);
+
+    void* const container = ext_006798D0(slot, 0);
+    ext_00693590(container);
+
+    const char* const name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F988));
+    ext_00693130(slot, name);
+    ext_006931E0(slot, mem_0098F360);
+    ext_00693290(slot, mem_0098F354);
+    ext_00693340(slot, mem_0098F34C);
+    ext_006933F0(slot, mem_0098F344);
+}
+} // namespace lift_00693620
