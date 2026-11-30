@@ -3888,3 +3888,119 @@ extern uint32_t __thiscall fn_006E9B00(void* self, int32_t value) {
     return ext_006CD330(sub);
 }
 } // namespace lift_006E9B00
+
+// [0x006E00F0]
+namespace lift_006E00F0 {
+// @name matrix34ToQuatd
+// @summary Converts a 3x4/4x4 double-precision rotation matrix into a double-precision quaternion.
+// @field Quatd +0x00 double x
+// @field Quatd +0x08 double y
+// @field Quatd +0x10 double z
+// @field Quatd +0x18 double w
+// @field Matrix34d +0x00 double m00
+// @field Matrix34d +0x08 double m01
+// @field Matrix34d +0x10 double m02
+// @field Matrix34d +0x20 double m10
+// @field Matrix34d +0x28 double m11
+// @field Matrix34d +0x30 double m12
+// @field Matrix34d +0x40 double m20
+// @field Matrix34d +0x48 double m21
+// @field Matrix34d +0x50 double m22
+
+
+extern double mem_0092A270;
+extern double mem_00993CA0;
+extern double mem_00993C88;
+extern double mem_009324A8;
+extern double mem_00993828;
+
+void* __cdecl sub_006E00F0(void* out_quat, const void* in_mat) {
+    const double* m = reinterpret_cast<const double*>(in_mat);
+    double* q = reinterpret_cast<double*>(out_quat);
+
+    // m00=m[0](+0x00), m01=m[1](+0x08), m02=m[2](+0x10)
+    // m10=m[4](+0x20), m11=m[5](+0x28), m12=m[6](+0x30)
+    // m20=m[8](+0x40), m21=m[9](+0x48), m22=m[10](+0x50)
+    double t = (m[5] + m[0] + m[10] + mem_0092A270) * mem_00993CA0;
+    if (t > mem_00993C88) {
+        double w = std::sqrt(t);
+        q[3] = w;
+        double s = mem_00993CA0 / w;
+        q[0] = (m[6] - m[9]) * s;
+        q[1] = (m[8] - m[2]) * s;
+        q[2] = (m[1] - m[4]) * s;
+        return out_quat;
+    }
+
+    q[3] = 0.0;
+    double t2 = (m[5] + m[10]) * mem_009324A8;
+    if (t2 > mem_00993C88) {
+        double x = std::sqrt(t2);
+        q[0] = x;
+        double s = mem_00993828 / x;
+        q[1] = s * m[1];
+        q[2] = s * m[2];
+        return out_quat;
+    }
+
+    q[0] = 0.0;
+    double t3 = (mem_0092A270 - m[10]) * mem_00993828;
+    if (t3 > mem_00993C88) {
+        double y = std::sqrt(t3);
+        q[1] = y;
+        double s = mem_00993828 / y;
+        q[2] = s * m[6];
+        return out_quat;
+    }
+
+    q[1] = 0.0;
+    q[2] = 1.0;
+    return out_quat;
+}
+} // namespace lift_006E00F0
+
+// [0x006E6F00]
+namespace lift_006E6F00 {
+// @name Unknown::getLabelOrFallback_006E6F00
+// @class Unknown
+// @summary Builds a temporary string/value from field +0x0 or +0x8(+0x50), optionally falls back to getNameOrValue_006E6E60 when empty, copies it to out, cleans up, and returns out.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+
+
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void __thiscall ext_006B9D70(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __fastcall ext_006B99C0(void* self);
+uint32_t __fastcall ext_00711FD0(void* self);
+void* __thiscall ext_006E6E60(void* self, void* out);
+
+extern void* __thiscall fn_006E6F00(void* self, void* out, uint8_t fallback) {
+    uint8_t local[0x4C];
+    ext_006B9D10(local);
+
+    void* f0 = lift_field<void*>(self, 0x00);
+    if (f0 != nullptr) {
+        uint32_t str_val = ext_00711FD0(f0);
+        ext_006B9EC0(local, reinterpret_cast<const char*>(static_cast<uintptr_t>(str_val)));
+    } else {
+        void* f8 = lift_field<void*>(self, 0x08);
+        if (f8 != nullptr) {
+            ext_006B9E60(local, static_cast<uint8_t*>(f8) + 0x50);
+        }
+    }
+
+    if (fallback != 0 && ext_006B99C0(local) == 0) {
+        uint8_t tmp[0x4C];
+        void* tmp_res = ext_006E6E60(self, tmp);
+        ext_006B9E60(local, tmp_res);
+        ext_006B9D70(tmp);
+    }
+
+    ext_006B9D20(out, local);
+    ext_006B9D70(local);
+    return out;
+}
+} // namespace lift_006E6F00
