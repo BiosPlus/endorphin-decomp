@@ -5539,3 +5539,27 @@ void __thiscall fn_006895E0(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_006895E0
+
+// [0x00682220] sub_00682220 (95 bytes)
+namespace lift_00682220 {
+// Known callee 0x00662610: TypeInfo::nameThenStripSuffix, called cdecl as (&mem_00B5AC94, 0xA2F0CC).
+extern void* ext_00662610(void* a1, void* a2);
+// Called cdecl with one word argument: the address 0x00921DA0 (registered as a teardown hook).
+extern void ext_006A6C87(uintptr_t fn);
+
+// Init-guard bitfield and the function-local static object.
+extern uint32_t mem_00B5ACB0;
+extern int mem_00B5AC94;
+
+// @name TypeInfo::initStaticOnce_00682220
+// @class TypeInfo
+// @summary Lazily initializes the function-local static at mem_00B5AC94 on first call (guard bit 0 in mem_00B5ACB0), registers its teardown, and returns its address.
+void* fn_00682220() {
+    if ((mem_00B5ACB0 & 1u) == 0) {
+        mem_00B5ACB0 |= 1u;
+        ext_00662610(reinterpret_cast<void*>(&mem_00B5AC94), reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2F0CCu)));
+        ext_006A6C87(static_cast<uintptr_t>(0x00921DA0u));
+    }
+    return reinterpret_cast<void*>(&mem_00B5AC94);
+}
+} // namespace lift_00682220
