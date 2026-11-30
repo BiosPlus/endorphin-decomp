@@ -5691,3 +5691,78 @@ void __thiscall fn_00451A20(void* self, void* node, void* arg2) {
     }
 }
 } // namespace lift_00451A20
+
+// [0x0045DD20]
+namespace lift_0045DD20 {
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FF4; // std::string::~basic_string()
+extern int mem_00924FF0; // std::string::c_str()
+extern int mem_00924FD8; // std::string::operator+=(const std::string&)
+extern int mem_00937FB0; // .rdata string literal
+extern int mem_00937FA4; // .rdata string literal
+extern int mem_00937F84; // .rdata string literal
+
+extern void* ext_006690D0();
+extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3);
+extern void __stdcall ext_006A5E60(const char* text, int a, int b);
+
+using StrCtorFn = void(__thiscall*)(void* obj, const char* s);
+using StrDtorFn = void(__thiscall*)(void* obj);
+using StrCStrFn = const char*(__thiscall*)(void* obj);
+using StrAppendFn = void*(__thiscall*)(void* obj, const void* rhs);
+using VSlot9Fn = void(__thiscall*)(void* obj, const char* text, int flag);
+
+static inline void* slotPtr(const int* addr) {
+    return *reinterpret_cast<void* const*>(addr);
+}
+
+// Exception-path cleanup (original __except funclet at 0x0045DDE4).
+// Its use of [ebp-0x14] is not initialized on the normal path; the object
+// passed in is assumed to be the same `this` and is unverified.
+static void ehCleanup(void* self) {
+    alignas(4) char tmp[0x1c];
+    reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+        tmp, reinterpret_cast<const char*>(&mem_00937F84));
+    void* src = static_cast<char*>(self) + 0x0c;
+    reinterpret_cast<StrAppendFn>(slotPtr(&mem_00924FD8))(tmp, src);
+    const char* text = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0))(tmp);
+    ext_006A5E60(text, 0, 0);
+    reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(tmp);
+}
+
+// @name Unknown::FormatToSub254
+// @class Unknown
+// @summary Builds two temp strings, calls ext_00669AD0 with the static object, then passes c_str() of the result with flag 1 to vtable slot 9 of the sub-object at this+0x254.
+// @field Unknown +0x254 void* field_0x254
+void __thiscall fn_0045DD20(void* self) {
+    alignas(4) char strA[0x1c]; // [ebp-0x68]
+    alignas(4) char strB[0x1c]; // [ebp-0x4c]
+    alignas(4) char strOut[0x1c]; // [ebp-0x84]
+
+    try {
+        reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+            strA, reinterpret_cast<const char*>(&mem_00937FB0));
+        reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+            strB, reinterpret_cast<const char*>(&mem_00937FA4));
+
+        void* obj = ext_006690D0();
+        ext_00669AD0(
+            obj,
+            static_cast<int>(reinterpret_cast<uintptr_t>(strOut)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(strB)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(strA)));
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strB);
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strA);
+
+        void* subObj = static_cast<char*>(self) + 0x254;
+        void** vtbl = *reinterpret_cast<void***>(subObj);
+        const char* text = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0))(strOut);
+        reinterpret_cast<VSlot9Fn>(vtbl[0x24 / sizeof(void*)])(subObj, text, 1);
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strOut);
+    } catch (...) {
+        ehCleanup(self);
+    }
+}
+} // namespace lift_0045DD20
