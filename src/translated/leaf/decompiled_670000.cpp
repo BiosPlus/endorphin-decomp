@@ -6085,3 +6085,19 @@ void* fn_006715C0(void* self, uint8_t flag, const float* src) {
     return out;
 }
 } // namespace lift_006715C0
+
+// [0x006719A0] sub_006719A0 (28 bytes)
+namespace lift_006719A0 {
+// Known callee 0x006715C0: Unknown::acquireVec3FromPool (Pops a 12-byte float3 node from a 32-node free-list pool (allocating a 0x180-byte block on first use), optionally copies a Vec3 into it (zeroing if src is null), and returns it.)
+// thiscall: ECX = self, stack args flag then src.
+extern void* ext_006715C0(void* self, uint8_t flag, const float* src);
+
+// @name Unknown::lazyAcquireVec3IntoSlot
+// @class Unknown
+// @summary If the pointer at *slot is null, acquires a Vec3 node from the pool at self+0x08 (flag=0, src=null) and stores it into *slot; otherwise does nothing.
+void fn_006719A0(void* self, void** slot) {
+    if (*slot == nullptr) {
+        *slot = ext_006715C0(static_cast<uint8_t*>(self) + 0x08, 0, nullptr);
+    }
+}
+} // namespace lift_006719A0
