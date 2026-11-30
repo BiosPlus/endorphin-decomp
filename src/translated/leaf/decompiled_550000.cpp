@@ -6154,3 +6154,74 @@ float* fn_00556DD0(void* self, float* out, DWORD a2, float a3, float a4, float a
     return out;
 }
 } // namespace lift_00556DD0
+
+// [0x0055B780] sub_0055B780 (224 bytes)
+namespace lift_0055B780 {
+// Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
+extern void ext_00558B90(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; used as operator delete.)
+extern void ext_006A5C5C(void* ptr);
+// MSVCP80 ~basic_string thunk, held in an import slot.
+extern int mem_00924FF4;
+
+namespace lift_0055B780 {
+
+static inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::destroyRecordRange_0055B780
+// @class Unknown
+// @summary For each 0x3C-byte record in [begin,end), destroys and frees its std::string array (+0x30, stride 0x1c) and its 0x2C-stride record array (+0x20), then zeroes those three-pointer headers.
+// @field Unknown +0x20 uint32_t pairVec_begin
+// @field Unknown +0x24 uint32_t pairVec_end
+// @field Unknown +0x28 uint32_t pairVec_cap
+// @field Unknown +0x30 uint32_t strVec_begin
+// @field Unknown +0x34 uint32_t strVec_end
+// @field Unknown +0x38 uint32_t strVec_cap
+void fn_0055B780(void* begin, void* end) {
+    // The MSVC SEH frame setup/teardown (push -1 / fs:[0] handling) is EH
+    // bookkeeping only and has no portable equivalent; it is omitted.
+    if (begin == end) {
+        return;
+    }
+
+    // Import slot 0x924FF4 holds the MSVCP80 ~basic_string thunk (thiscall).
+    const auto string_dtor = reinterpret_cast<void(__thiscall*)(void*)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924FF4, 0)));
+
+    uint8_t* rec = static_cast<uint8_t*>(begin);
+    uint8_t* const rec_end = static_cast<uint8_t*>(end);
+
+    do {
+        // Vector of std::string (28 bytes each) at +0x30..+0x38.
+        const uint32_t s_begin = lift_field<uint32_t>(rec, 0x30);
+        const uint32_t s_end   = lift_field<uint32_t>(rec, 0x34);
+        if (s_begin != 0) {
+            for (uint32_t p = s_begin; p != s_end; p += 0x1c) {
+                string_dtor(guest_ptr(p));
+            }
+            ext_006A5C5C(guest_ptr(s_begin));
+        }
+        lift_field<uint32_t>(rec, 0x30) = 0;
+        lift_field<uint32_t>(rec, 0x34) = 0;
+        lift_field<uint32_t>(rec, 0x38) = 0;
+
+        // Vector of 0x2C-byte records at +0x20..+0x28.
+        const uint32_t r_begin = lift_field<uint32_t>(rec, 0x20);
+        const uint32_t r_end   = lift_field<uint32_t>(rec, 0x24);
+        if (r_begin != 0) {
+            for (uint32_t p = r_begin; p != r_end; p += 0x2c) {
+                ext_00558B90(guest_ptr(p));
+            }
+            ext_006A5C5C(guest_ptr(r_begin));
+        }
+        lift_field<uint32_t>(rec, 0x20) = 0;
+        lift_field<uint32_t>(rec, 0x24) = 0;
+        lift_field<uint32_t>(rec, 0x28) = 0;
+
+        rec += 0x3c;
+    } while (rec != rec_end);
+}
+} // namespace lift_0055B780
+} // namespace lift_0055B780
