@@ -2482,3 +2482,47 @@ extern void __fastcall fn_005B1AB0(void* self, int edx_unused, const float* v) {
     lift_field<uint8_t>(self, 0x04) = 1;
 }
 } // namespace lift_005B1AB0
+
+// [0x005B1E20] sub_005B1E20 (166 bytes)
+namespace lift_005B1E20 {
+// @name Unknown::ClampDerivedFloatPair_005B1E20
+// @class Unknown
+// @summary Selects a float pair from +0x10/+0x14/+0x18 by (+0x08 - 1), then clamps both results to >= 0 and writes them back to +0x10/+0x14.
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+void fn_005B1E20(void* self) {
+    const int32_t sel = lift_field<int32_t>(self, 0x08) - 1;
+    const float a = lift_field<float>(self, 0x10);
+    const float b = lift_field<float>(self, 0x14);
+    const float c = lift_field<float>(self, 0x18);
+
+    float v0 = 0.0f;
+    float v1 = 0.0f;
+    switch (static_cast<uint32_t>(sel)) {
+    case 0:
+        v0 = a;
+        v1 = b;
+        break;
+    case 1:
+        v0 = a;
+        v1 = 2.0f * a + b;
+        break;
+    case 2:
+        v0 = (a + b) * 0.25f;
+        v1 = c;
+        break;
+    case 3:
+        v0 = a;
+        v1 = 2.0f * a;
+        break;
+    default:
+        break;
+    }
+
+    // Clamp to >= 0 (NaN passes through unchanged, matching fcom/ja semantics).
+    lift_field<float>(self, 0x10) = (v0 < 0.0f) ? 0.0f : v0;
+    lift_field<float>(self, 0x14) = (v1 < 0.0f) ? 0.0f : v1;
+}
+} // namespace lift_005B1E20
