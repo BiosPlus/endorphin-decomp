@@ -8357,3 +8357,64 @@ void* fn_00608010(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00608010
+
+// [0x0060A3A0] sub_0060A3A0 (200 bytes)
+namespace lift_0060A3A0 {
+// Known callee 0x00609790: sub_00609790 (heap sift-up / __push_heap-style helper; called with
+// (first, hole, top, value, comp) by this function.)
+extern void ext_00609790(void* first, int32_t hole, int32_t top, uint32_t value, uint32_t comp);
+
+// MSVCP80 IAT slots (called indirectly via `call dword ptr [slot]`):
+//   mem_00924EF4 -> operator<(const basic_string&, const basic_string&)
+//   mem_00924FC4 -> operator==(const basic_string&, const basic_string&)
+extern void* mem_00924EF4;
+extern void* mem_00924FC4;
+
+namespace {
+using StrCmpFn = uint8_t(__cdecl*)(uint32_t, uint32_t);
+
+inline bool strLess(uint32_t a, uint32_t b) {
+    return (*reinterpret_cast<StrCmpFn*>(&mem_00924EF4))(a, b) != 0;
+}
+
+inline bool strEqual(uint32_t a, uint32_t b) {
+    return (*reinterpret_cast<StrCmpFn*>(&mem_00924FC4))(a, b) != 0;
+}
+} // namespace
+
+// @name adjustHeapByStringKey
+// @summary Heap sift-down over an array of element pointers ordered by the std::string at +0x04 (tie-broken by the std::string at +0x20), followed by a push-heap sift-up of `value` via ext_00609790.
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 std::string field_0x20
+void fn_0060A3A0(void* first, int32_t hole, int32_t len, uint32_t value, uint32_t comp) {
+    const int32_t top = hole; // original hole index, passed on as topIndex
+    int32_t child = 2 * hole + 2;
+
+    while (child < len) {
+        uint32_t left = lift_field<uint32_t>(first, static_cast<ptrdiff_t>(child - 1) * 4);
+        uint32_t right = lift_field<uint32_t>(first, static_cast<ptrdiff_t>(child) * 4);
+
+        // Pick the left child (child - 1) when it orders before the right one; on an
+        // equal key at +0x04, break the tie using the string at +0x20.
+        if (strLess(left + 4, right + 4)) {
+            child -= 1;
+        } else if (strEqual(left + 4, right + 4) && strLess(left + 0x20, right + 0x20)) {
+            child -= 1;
+        }
+
+        lift_field<uint32_t>(first, static_cast<ptrdiff_t>(hole) * 4) =
+            lift_field<uint32_t>(first, static_cast<ptrdiff_t>(child) * 4);
+        hole = child;
+        child = 2 * child + 2;
+    }
+
+    // Only a left child remains (child lands exactly on len): move it up.
+    if (child == len) {
+        lift_field<uint32_t>(first, static_cast<ptrdiff_t>(hole) * 4) =
+            lift_field<uint32_t>(first, static_cast<ptrdiff_t>(len - 1) * 4);
+        hole = len - 1;
+    }
+
+    ext_00609790(first, hole, top, value, comp);
+}
+} // namespace lift_0060A3A0
