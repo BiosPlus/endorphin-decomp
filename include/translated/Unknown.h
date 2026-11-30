@@ -2815,6 +2815,7 @@ struct Unknown_Fields {
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    stream  (evidence: 0x0074D270) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobj  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobject  (evidence: 0x0072DBB0) // CONFLICT: multiple definitions at +0xAC

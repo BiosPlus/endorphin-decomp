@@ -1652,3 +1652,65 @@ void __cdecl sub_00741450(void* out, const void* pos, const void* angles, const 
     lift_field<double>(out, 0x70) = lift_field<double>(pos, 0x10);
 }
 } // namespace lift_00741450
+
+// [0x0074D270]
+namespace lift_0074D270 {
+// @name Unknown::readContinuedLine_0074D270
+// @class Unknown
+// @summary Reads a token with fscanf and a possibly backslash-continued line from the stream at +0xac, trimming and copying the result into outLine.
+// @field Unknown +0xac void* stream
+
+
+    extern uint32_t mem_00925188;
+    extern uint32_t mem_00AAE638;
+
+    char* ext_006FFD60(char* buf, int n, void* stream);
+    void* __thiscall ext_006B9D80(void* self, const char* s);
+    void* __thiscall ext_006BAAF0(void* self, void* out, uint32_t mode);
+    void* __thiscall ext_006B9E60(void* self, void* arg);
+    void __thiscall ext_006B9D70(void* self);
+    int32_t __thiscall ext_006B99C0(void* self);
+    char* __thiscall ext_006BA2C0(void* self, uint32_t index);
+    void* __thiscall ext_006BA220(void* self, const char* str);
+    const char* __thiscall ext_006E7460(void* self);
+
+bool __thiscall fn_0074D270(void* self, char* outToken, char* outLine) {
+    *outToken = '\0';
+    void* stream = lift_field<void*>(self, 0xac);
+    auto fscanf_fn = reinterpret_cast<int (__cdecl*)(void*, const char*, ...)>(mem_00925188);
+    if (fscanf_fn(stream, reinterpret_cast<const char*>(0x00AAE72C), outToken) < 1) {
+        return false;
+    }
+
+    if (!ext_006FFD60(outLine, static_cast<int>(mem_00AAE638), lift_field<void*>(self, 0xac))) {
+        return false;
+    }
+
+    alignas(4) uint8_t strObj[0x4c];
+    alignas(4) uint8_t tempObj[0x4c];
+
+    ext_006B9D80(strObj, outLine);
+    ext_006BAAF0(strObj, tempObj, 2);
+    ext_006B9E60(strObj, tempObj);
+    ext_006B9D70(tempObj);
+
+    while (true) {
+        int32_t len = ext_006B99C0(strObj);
+        char* lastChar = ext_006BA2C0(strObj, static_cast<uint32_t>(len - 1));
+        if (*lastChar != '\\') {
+            break;
+        }
+        *lastChar = ' ';
+        ext_006FFD60(outLine, static_cast<int>(mem_00AAE638), lift_field<void*>(self, 0xac));
+        ext_006BA220(strObj, outLine);
+        ext_006BAAF0(strObj, tempObj, 0);
+        ext_006B9E60(strObj, tempObj);
+        ext_006B9D70(tempObj);
+    }
+
+    const char* resultStr = ext_006E7460(strObj);
+    std::strcpy(outLine, resultStr);
+    ext_006B9D70(strObj);
+    return true;
+}
+} // namespace lift_0074D270
