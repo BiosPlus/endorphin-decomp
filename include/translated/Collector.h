@@ -8,6 +8,6 @@
 // Recovered field layout for Collector:
 namespace lifted_layout {
 struct Collector_Fields {
-    // +0x18  std::vector<uint32_t>    collected  (evidence: 0x00483490)
+    // +0x18  std::vector<uint32_t>    collected  (evidence: 0x00483490, 0x00483550)
 };
 } // namespace lifted_layout

@@ -6133,3 +6133,45 @@ void fn_0048A810(void* self) {
     }
 }
 } // namespace lift_0048A810
+
+// [0x00483550]
+namespace lift_00483550 {
+extern void* __cdecl ext_006A6E9E(void* obj, int vfDelta, void* srcType, void* dstType, int isRef);
+extern void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern uint32_t mem_00925134;
+
+// @name Collector::collectNode_00483550
+// @class Collector
+// @summary Recursively collects nodes passing virtual checks into a vector at +0x18, walking child list at node+0x7c.
+// @field Collector +0x18 std::vector<uint32_t> collected
+void __thiscall fn_00483550(void* self, void* node)
+{
+    if (!node) return;
+    if (ext_006A6E9E(node, 0, (void*)0xA2E2BC, (void*)0xA32C4C, 0) != nullptr) return;
+
+    void** vtbl = *(void***)node;
+    typedef uint8_t (__thiscall *VFn)(void*);
+    if (!((VFn)vtbl[0xB4 / 4])(node)) {
+        vtbl = *(void***)node;
+        if (!((VFn)vtbl[0xB8 / 4])(node)) return;
+    }
+
+    uint8_t* vec = (uint8_t*)self + 0x18;
+    uint32_t first = *(uint32_t*)(vec + 4);
+    uint32_t last = *(uint32_t*)(vec + 8);
+    if (first > last) ((void (*)(void))mem_00925134)();
+
+    uint32_t out_buf[2] = {};
+    uint32_t node_val = (uint32_t)(uintptr_t)node;
+    ext_0059A140(vec, out_buf, (uint32_t)(uintptr_t)vec, first, (uint32_t)(uintptr_t)&node_val);
+
+    uint8_t* child = (uint8_t*)node + 0x7c;
+    uint32_t* it = *(uint32_t**)(child + 4);
+    uint32_t* end = *(uint32_t**)(child + 8);
+    if (it > end) ((void (*)(void))mem_00925134)();
+    while (it != end) {
+        fn_00483550(self, (void*)(uintptr_t)*it);
+        ++it;
+    }
+}
+} // namespace lift_00483550
