@@ -4534,3 +4534,69 @@ void __thiscall fn_0056BC30(void* self, void* parentNode, void* srcNode) {
     }
 }
 } // namespace lift_0056BC30
+
+// [0x0056DCA0]
+namespace lift_0056DCA0 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0058F200(void* self);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_009250EC;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00924FF4;
+
+// @name ParseNodeHierarchy_0056DCA0
+// @summary Reads a node name and recursively parses child AnimatableTransform nodes from an input stream until the closing token.
+void __thiscall fn_0056DCA0(void* this_ptr, void* node, void* stream) {
+    using str_ctor_fn = void(__thiscall*)(void*);
+    using str_dtor_fn = void(__thiscall*)(void*);
+    using istream_read_str_fn = void*(__cdecl*)(void*, void*);
+    using ios_bool_fn = void*(__thiscall*)(void*);
+    using str_cmp_fn = uint8_t(__cdecl*)(const void*, const char*);
+    using set_name_fn = void(__thiscall*)(void*, void*);
+
+    uint8_t str_buf[32]{};
+    reinterpret_cast<str_ctor_fn>(mem_00924FE8)(str_buf);
+
+    auto read_next = [&]() -> void* {
+        void* res = reinterpret_cast<istream_read_str_fn>(mem_009250EC)(stream, str_buf);
+        uint32_t vptr = *reinterpret_cast<uint32_t*>(res);
+        uint32_t vb_off = *reinterpret_cast<uint32_t*>(vptr + 4);
+        void* ios_base = reinterpret_cast<uint8_t*>(res) + vb_off;
+        return reinterpret_cast<ios_bool_fn>(mem_009250DC)(ios_base);
+    };
+
+    reinterpret_cast<istream_read_str_fn>(mem_009250EC)(stream, str_buf);
+    uint32_t* node_vtable = *reinterpret_cast<uint32_t**>(node);
+    reinterpret_cast<set_name_fn>(node_vtable[0x5C / 4])(node, str_buf);
+
+    if (read_next() != nullptr) {
+        do {
+            if (reinterpret_cast<str_cmp_fn>(mem_00924FC8)(str_buf, reinterpret_cast<const char*>(0x00959280u)) == 0) {
+                break;
+            }
+            if (reinterpret_cast<str_cmp_fn>(mem_00924FC0)(str_buf, reinterpret_cast<const char*>(0x00959278u)) != 0) {
+                void* obj = ext_006A5C62(0x154);
+                if (obj != nullptr) {
+                    ext_0058F200(obj);
+                    lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+                    lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+                    lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+                    lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+                    lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+                    lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+                } else {
+                    obj = nullptr;
+                }
+                ext_00587920(node, obj, 1);
+                fn_0056DCA0(this_ptr, obj, stream);
+            }
+        } while (read_next() != nullptr);
+    }
+
+    reinterpret_cast<str_dtor_fn>(mem_00924FF4)(str_buf);
+}
+} // namespace lift_0056DCA0
