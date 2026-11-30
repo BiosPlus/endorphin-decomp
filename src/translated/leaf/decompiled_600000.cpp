@@ -8961,3 +8961,40 @@ void* __thiscall fn_0060EFE0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0060EFE0
+
+// [0x0060FAE0]
+namespace lift_0060FAE0 {
+extern void* (__thiscall* ext_0060EFE0)(void* self, const void* other);
+extern void* (__thiscall* ext_0060F990)(void* self, const void* other);
+extern uint8_t mem_00972B9C[];
+extern uint8_t mem_00972B54[];
+extern uint8_t mem_00972B14[];
+extern uint8_t mem_00972AC4[];
+extern uint8_t mem_00972AAC[];
+
+// @name AnimatableTransformDerived::copy_ctor
+// @class AnimatableTransformDerived
+// @summary Copy-constructs a derived AnimatableTransformSub object, sets five vtable pointers, and copy-constructs an ArrayOf56 member at +0x1d8.
+// @field AnimatableTransformDerived +0x00 void* vftable
+// @field AnimatableTransformDerived +0x04 void* vftable_0x4
+// @field AnimatableTransformDerived +0x08 void* vftable_0x8
+// @field AnimatableTransformDerived +0x0c void* vftable_0xc
+// @field AnimatableTransformDerived +0x150 void* vftable_0x150
+// @field AnimatableTransformDerived +0x1d8 ArrayOf56 field_0x1d8
+void* __thiscall fn_0060FAE0(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    ext_0060EFE0(s, o);
+
+    *reinterpret_cast<uintptr_t*>(s + 0x0) = reinterpret_cast<uintptr_t>(mem_00972B9C);
+    *reinterpret_cast<uintptr_t*>(s + 0x4) = reinterpret_cast<uintptr_t>(mem_00972B54);
+    *reinterpret_cast<uintptr_t*>(s + 0x8) = reinterpret_cast<uintptr_t>(mem_00972B14);
+    *reinterpret_cast<uintptr_t*>(s + 0xc) = reinterpret_cast<uintptr_t>(mem_00972AC4);
+    *reinterpret_cast<uintptr_t*>(s + 0x150) = reinterpret_cast<uintptr_t>(mem_00972AAC);
+
+    ext_0060F990(s + 0x1d8, o + 0x1d8);
+
+    return self;
+}
+} // namespace lift_0060FAE0

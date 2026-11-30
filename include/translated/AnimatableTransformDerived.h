@@ -8,11 +8,16 @@
 // Recovered field layout for AnimatableTransformDerived:
 namespace lifted_layout {
 struct AnimatableTransformDerived_Fields {
-    // +0x0   void*                    vtable_0  (evidence: 0x005ABA70)
-    // +0x4   void*                    vtable_1  (evidence: 0x005ABA70)
-    // +0x8   void*                    vtable_2  (evidence: 0x005ABA70)
-    // +0xC   void*                    vtable_3  (evidence: 0x005ABA70)
-    // +0x150 void*                    vtable_150  (evidence: 0x005ABA70)
+    // +0x0   void*                    vftable  (evidence: 0x0060FAE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable_0  (evidence: 0x005ABA70) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    vftable_0x4  (evidence: 0x0060FAE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vtable_1  (evidence: 0x005ABA70) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    vftable_0x8  (evidence: 0x0060FAE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    vtable_2  (evidence: 0x005ABA70) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    vftable_0xc  (evidence: 0x0060FAE0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    vtable_3  (evidence: 0x005ABA70) // CONFLICT: multiple definitions at +0xC
+    // +0x150 void*                    vftable_0x150  (evidence: 0x0060FAE0) // CONFLICT: multiple definitions at +0x150
+    // +0x150 void*                    vtable_150  (evidence: 0x005ABA70) // CONFLICT: multiple definitions at +0x150
     // +0x154 uint32_t                 field_0x154  (evidence: 0x005ABA70)
     // +0x158 float                    field_0x158  (evidence: 0x005ABA70)
     // +0x15C float                    field_0x15C  (evidence: 0x005ABA70)
@@ -23,5 +28,6 @@ struct AnimatableTransformDerived_Fields {
     // +0x170 uint8_t                  std_string_0x170  (evidence: 0x005ABA70)
     // +0x18C uint8_t                  field_0x18C  (evidence: 0x005ABA70)
     // +0x190 uint32_t                 field_0x190  (evidence: 0x005ABA70)
+    // +0x1D8 ArrayOf56                field_0x1d8  (evidence: 0x0060FAE0)
 };
 } // namespace lifted_layout
