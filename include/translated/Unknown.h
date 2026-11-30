@@ -3962,6 +3962,7 @@ struct Unknown_Fields {
     // +0x1C4 uint8_t                  field_0x1C4  (evidence: 0x00421E00, 0x005B6B90, 0x006D4E10, 0x006D5090, 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0, 0x006D7CE0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void                     field_0x1C4  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void*                    field_0x1C4  (evidence: 0x006D4B30, 0x006D4C90, 0x006D4D10, 0x006D4E90, 0x006D7D00) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 uint8_t                  field_0x1C4[0x18]  (evidence: 0x006D7ED0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 float                    field_0x1c4  (evidence: 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 int32_t                  field_0x1c4  (evidence: 0x006D80B0, 0x006D8210, 0x006D8280, 0x00724F00, 0x007257F0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 std::uint8_t             field_0x1c4  (evidence: 0x007DA820) // CONFLICT: multiple definitions at +0x1C4
@@ -4048,6 +4049,7 @@ struct Unknown_Fields {
     // +0x1D8 void*                    rangeEnd  (evidence: 0x005EBB60) // CONFLICT: multiple definitions at +0x1D8
     // +0x1DC uint32_t                 blockSize  (evidence: 0x0079B5B0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC int32_t                  bufferSize  (evidence: 0x00798330) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC int32_t                  field_0x1DC  (evidence: 0x006D7ED0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint32_t                 field_0x1DC  (evidence: 0x0060FBE0, 0x00725B50) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC void*                    field_0x1DC  (evidence: 0x006D7D00) // CONFLICT: multiple definitions at +0x1DC
