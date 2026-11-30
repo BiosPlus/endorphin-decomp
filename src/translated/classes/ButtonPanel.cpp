@@ -452,3 +452,109 @@ extern void __fastcall fn_004571B0(void* self) {
     mem_00925620(hwndSite2, lift_field<void*>(cdc, 0x4));
 }
 } // namespace lift_004571B0
+
+// [0x00456740]
+namespace lift_00456740 {
+// @name ButtonPanel::vfunc_103
+// @class ButtonPanel
+// @summary Repositions visible sibling control bars in the dock bar along the horizontal or vertical axis.
+// @field ButtonPanel +0x88 void* m_pDockSite
+// @field ButtonPanel +0x8C void* m_pDockBar
+// @field ButtonPanel +0xF4 int32_t field_0xf4
+
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+extern void __fastcall ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out);
+extern int __fastcall ext_00455CB0(void* self);
+extern void* __cdecl ext_00455C20(void);
+extern int __fastcall ext_006A63BE(void* self, void* runtimeClass);
+extern void __fastcall ext_006A5E5A(void* self, int x, int y, int w, int h, int bRepaint);
+extern void ext_006A60EE(void);
+
+extern uint32_t mem_00925690;
+extern uint32_t mem_0092564C;
+
+void __fastcall fn_00456740(void* self) {
+    int32_t a = 0;
+    int32_t b = 0;
+    int32_t out = 0;
+    ext_00456680(self, &a, &b, &out);
+
+    int32_t is_horiz = ext_00455CB0(self);
+    int32_t pos = is_horiz ? -2 : 0;
+
+    void* dockBar = lift_field<void*>(self, 0x8C);
+    void* dockHwnd = lift_field<void*>(dockBar, 0x20);
+
+    LiftRect rcDockBar{};
+    using GetWindowRectFn = int (__stdcall*)(void*, LiftRect*);
+    using OffsetRectFn = int (__stdcall*)(LiftRect*, int32_t, int32_t);
+    ((GetWindowRectFn)(uintptr_t)mem_00925690)(dockHwnd, &rcDockBar);
+
+    int32_t changed = 0;
+    int32_t i = a;
+    if (i > b) {
+        return;
+    }
+
+    while (i <= b) {
+        uint8_t* arr = (uint8_t*)lift_field<void*>(self, 0x8C) + 0x98;
+        if (i < 0 || i >= lift_field<int32_t>(arr, 0x08)) {
+            ext_006A60EE();
+            return;
+        }
+
+        void* bar = lift_field<void**>(arr, 0x04)[i];
+        if (((uint32_t)(uintptr_t)bar >> 16) != 0) {
+            using VFunc15C = int32_t (__thiscall*)(void*);
+            VFunc15C isVisible = *(VFunc15C*)((uint8_t*)(*(void**)bar) + 0x15C);
+            if (isVisible(bar) != 0) {
+                LiftRect rcItem{};
+                ((GetWindowRectFn)(uintptr_t)mem_00925690)(lift_field<void*>(bar, 0x20), &rcItem);
+                ((OffsetRectFn)(uintptr_t)mem_0092564C)(&rcItem, -rcDockBar.left, -rcDockBar.top);
+
+                void* rtClass = ext_00455C20();
+                if (ext_006A63BE(bar, rtClass) != 0) {
+                    int32_t* sz = is_horiz ? &lift_field<int32_t>(bar, 0x9C) : &lift_field<int32_t>(bar, 0xA4);
+                    rcItem.right = rcItem.left + sz[0];
+                    rcItem.bottom = rcItem.top + sz[1];
+                }
+
+                int32_t curPos = is_horiz ? rcItem.left : rcItem.top;
+                if (curPos != pos) {
+                    if (!is_horiz) {
+                        ((OffsetRectFn)(uintptr_t)mem_0092564C)(&rcItem, 0, pos - rcItem.top - 2);
+                    } else {
+                        int32_t dy = (lift_field<int32_t>(self, 0xF4) == 0xE81B) ? -2 : 0;
+                        ((OffsetRectFn)(uintptr_t)mem_0092564C)(&rcItem, pos - rcItem.left, dy);
+                    }
+                    ext_006A5E5A(
+                        bar,
+                        rcItem.left,
+                        rcItem.top,
+                        rcItem.right - rcItem.left,
+                        rcItem.bottom - rcItem.top,
+                        1
+                    );
+                    changed = 1;
+                }
+
+                int32_t delta = is_horiz ? (rcItem.right - rcItem.left) : (rcItem.bottom - rcItem.top);
+                pos += delta - 2;
+            }
+        }
+        i++;
+    }
+
+    if (changed != 0) {
+        void* dockSite = lift_field<void*>(self, 0x88);
+        lift_field<uint32_t>(dockSite, 0xD0) |= 0xC;
+    }
+}
+} // namespace lift_00456740

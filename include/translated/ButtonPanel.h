@@ -12,8 +12,8 @@ namespace lifted_layout {
 struct ButtonPanel_Fields {
     // +0x20  void*                    m_hWnd  (evidence: 0x004571B0)
     // +0x80  uint32_t                 m_dwStyle  (evidence: 0x00456CE0)
-    // +0x88  void*                    m_pDockSite  (evidence: 0x004571B0)
-    // +0x8C  void*                    m_pDockBar  (evidence: 0x004571B0)
+    // +0x88  void*                    m_pDockSite  (evidence: 0x00456740, 0x004571B0)
+    // +0x8C  void*                    m_pDockBar  (evidence: 0x00456740, 0x004571B0)
     // +0x98  int32_t                  m_nHitTest  (evidence: 0x004571B0)
     // +0x9C  int32_t                  m_szHorz_cx  (evidence: 0x00455C30, 0x00456960)
     // +0xA0  int32_t                  m_szHorz_cy  (evidence: 0x00455C30, 0x00456960)
@@ -30,6 +30,7 @@ struct ButtonPanel_Fields {
     // +0xD4  int32_t                  field_0xd4  (evidence: 0x004571B0)
     // +0xD8  int32_t                  field_0xd8  (evidence: 0x004571B0)
     // +0xE8  int32_t                  field_0xe8  (evidence: 0x004571B0)
+    // +0xF4  int32_t                  field_0xf4  (evidence: 0x00456740)
     // +0xFC  void*                    m_brush  (evidence: 0x00456CE0)
     // +0x100 void*                    m_hBrush  (evidence: 0x00456CE0)
     // +0x104 uint32_t                 m_bgColor  (evidence: 0x00456CE0)
