@@ -2838,3 +2838,41 @@ extern uint32_t __thiscall sub_0072DB90(void* self) {
     return lift_field<uint8_t>(reinterpret_cast<void*>(inner), 0x19) != 0 ? 1u : 0u;
 }
 } // namespace lift_0072DB90
+
+// [0x00726710]
+namespace lift_00726710 {
+// @name clearIndexedEntryFieldByKey
+// @summary Finds a sub-object by key in field_0x250, validates an index against its count, and clears offset +0x1C of the indexed item.
+// @field Self +0x250 void* field_0x250
+
+extern uint32_t __thiscall ext_00789C40(void* self, uint32_t key);
+extern void __fastcall ext_00789BA0(void* self, int32_t edx_unused, int32_t value);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_0078CBC0(void* self, int32_t index);
+extern uint32_t __fastcall ext_0078CBE0(void* self);
+
+extern bool __thiscall fn_00726710(void* self, uint32_t key, int32_t index) {
+    void* container = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x250);
+    if (container == nullptr) {
+        return false;
+    }
+
+    uint32_t found = ext_00789C40(container, key);
+    if (found == 0) {
+        return false;
+    }
+
+    void* foundObj = reinterpret_cast<void*>(static_cast<uintptr_t>(found));
+    ext_00789BA0(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x250), 0, static_cast<int32_t>(key));
+
+    int32_t count = ext_006E7460(foundObj);
+    if (index >= count) {
+        return false;
+    }
+
+    ext_0078CBC0(foundObj, index);
+    uint32_t item = ext_0078CBE0(foundObj);
+    *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(item) + 0x1C) = 0;
+    return true;
+}
+} // namespace lift_00726710
