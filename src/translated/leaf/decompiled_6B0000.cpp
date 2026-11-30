@@ -4634,3 +4634,33 @@ extern void* fn_006B9F80(void* out, void* a, void* b)
     return out;
 }
 } // namespace lift_006B9F80
+
+// [0x006BE7D0]
+namespace lift_006BE7D0 {
+extern int32_t __fastcall ext_006B99C0(void* self, void* edx, int32_t arg);
+extern int32_t __fastcall ext_006E9610(void* self, void* edx, int32_t type);
+extern void* __fastcall ext_006E9730(void* self, void* edx, int32_t index, int32_t type);
+extern uint8_t __fastcall ext_006E9840(void* self, void* edx, uint32_t key);
+
+// @name Unknown::releaseAllItemsOfTypes
+// @class Unknown
+// @summary Repeatedly fetches and releases items of type 2 and then type 0 from the inner container, calling vtable slot 0x9c on each.
+extern void __fastcall fn_006BE7D0(void* self, void* edx)
+{
+    using VFn = void(__thiscall*)(void*, void*);
+    auto release = [&](int32_t type) {
+        void* inner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self, edx, type)));
+        while (ext_006E9610(inner, edx, type) != 0) {
+            inner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self, edx, 0)));
+            void* item = ext_006E9730(inner, edx, 0, type);
+            inner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self, edx, static_cast<int32_t>(reinterpret_cast<uintptr_t>(item)))));
+            ext_006E9840(inner, edx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+            void** vtbl = *reinterpret_cast<void***>(self);
+            reinterpret_cast<VFn>(vtbl[0x9c / 4])(self, item);
+            inner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self, edx, type)));
+        }
+    };
+    release(2);
+    release(0);
+}
+} // namespace lift_006BE7D0
