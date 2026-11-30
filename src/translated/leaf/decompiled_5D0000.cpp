@@ -4219,3 +4219,32 @@ void fn_005DD090(void* self, void* arg1) {
     ext_005DCBC0(self, lift_field<uint8_t>(self, 0x1F0));
 }
 } // namespace lift_005DD090
+
+// [0x005DD2D0]
+namespace lift_005DD2D0 {
+// @name setCameraType_005DD2D0
+// @summary Sets camera type at +0x260 and reinitializes camera if handle at +0x158 is set
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x260 int32_t field_0x260
+
+
+extern void __thiscall ext_005CFC80(void* self);
+extern void __thiscall ext_005DD090(void* self, void* arg1);
+
+void __thiscall fn_005DD2D0(void* self, int32_t arg1) {
+    if (lift_field<int32_t>(self, 0x260) == arg1) {
+        return;
+    }
+
+    if (lift_field<void*>(self, 0x154) != nullptr) {
+        ext_005CFC80(self);
+    }
+
+    void* handle = lift_field<void*>(self, 0x158);
+    lift_field<int32_t>(self, 0x260) = arg1;
+    if (handle != nullptr) {
+        ext_005DD090(self, handle);
+    }
+}
+} // namespace lift_005DD2D0
