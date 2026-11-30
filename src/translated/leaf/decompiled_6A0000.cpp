@@ -2494,3 +2494,75 @@ void fn_006AD2E0(void* self, void* src) {
     }
 }
 } // namespace lift_006AD2E0
+
+// [0x006A3340]
+namespace lift_006A3340 {
+extern const uint8_t mem_00990400[];
+extern uint32_t mem_00AA6D90;
+extern uint32_t mem_00AA7190;
+extern uint32_t mem_00AA7590;
+extern uint32_t mem_00AA7990;
+
+// @name decodeBase64Custom
+// @summary Decodes a 4-to-3 byte encoded buffer using lookup table mem_00990400, skipping CR/LF and treating 'O' (0x4F) as padding
+void sub_006A3340(const uint8_t* src, uint8_t* dst, uint32_t* len) {
+    (void)mem_00AA6D90;
+    (void)mem_00AA7190;
+    (void)mem_00AA7590;
+    (void)mem_00AA7990;
+    uint32_t in_len = *len;
+    uint32_t i = 0;
+    uint32_t out_len = 0;
+
+    if (in_len == 0) {
+        *len = 0;
+        return;
+    }
+
+    while (i < in_len) {
+        while (i < in_len) {
+            uint8_t c = src[i];
+            if (c != 0x0D && c != 0x0A) {
+                break;
+            }
+            i += 1;
+        }
+        if (i >= in_len) {
+            break;
+        }
+
+        if (dst != nullptr) {
+            int8_t c1 = static_cast<int8_t>(mem_00990400[src[i + 1]]);
+            uint8_t c0 = mem_00990400[src[i]];
+            uint8_t b0 = static_cast<uint8_t>((c1 >> 4) & 0x03) ^ static_cast<uint8_t>(c0 << 2);
+            dst[out_len] = b0;
+        }
+        out_len += 1;
+
+        uint8_t s2 = src[i + 2];
+        if (s2 != 0x4F) {
+            if (dst != nullptr) {
+                uint8_t c1 = mem_00990400[src[i + 1]];
+                int8_t c2 = static_cast<int8_t>(mem_00990400[s2]);
+                uint8_t b1 = static_cast<uint8_t>((c2 >> 2) & 0x0F) ^ static_cast<uint8_t>(c1 << 4);
+                dst[out_len] = b1;
+            }
+            out_len += 1;
+        }
+
+        uint8_t s3 = src[i + 3];
+        if (s3 != 0x4F) {
+            if (dst != nullptr) {
+                uint8_t c2 = mem_00990400[src[i + 2]];
+                uint8_t c3 = mem_00990400[s3];
+                dst[out_len] = static_cast<uint8_t>((c2 << 6) + c3);
+            }
+            out_len += 1;
+        }
+
+        i += 4;
+    }
+
+    *len = out_len;
+}
+} // namespace lift_006A3340
