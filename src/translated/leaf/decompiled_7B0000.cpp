@@ -3685,3 +3685,70 @@ uint32_t fn_007BF570(void* self)
     return 1;
 }
 } // namespace lift_007BF570
+
+// [0x007BFE40]
+namespace lift_007BFE40 {
+extern int32_t ext_007BFDF0(void* strm);
+extern const char mem_00AB224C[];
+
+// @name inflateInit2_
+// @summary Initializes a zlib inflate stream with the specified windowBits, version, and stream size.
+// @field z_stream +0x18 char* msg
+// @field z_stream +0x1c void* state
+// @field z_stream +0x20 void* zalloc
+// @field z_stream +0x24 void* zfree
+// @field z_stream +0x28 void* opaque
+// @field inflate_state +0x08 int32_t wrap
+// @field inflate_state +0x1c int32_t wbits
+// @field inflate_state +0x2c void* window
+int32_t sub_007BFE40(void* strm, int32_t windowBits, const char* version, int32_t stream_size) {
+    if (version == nullptr || version[0] != mem_00AB224C[0] || stream_size != 0x38) {
+        return -6;
+    }
+    if (strm == nullptr) {
+        return -2;
+    }
+
+    using alloc_fn = void* (*)(void* opaque, uint32_t items, uint32_t size);
+    using free_fn = void (*)(void* opaque, void* address);
+
+    lift_field<uint32_t>(strm, 0x18) = 0;
+    if (lift_field<uint32_t>(strm, 0x20) == 0) {
+        lift_field<uint32_t>(strm, 0x20) = 0x007C2E50;
+        lift_field<uint32_t>(strm, 0x28) = 0;
+    }
+    if (lift_field<uint32_t>(strm, 0x24) == 0) {
+        lift_field<uint32_t>(strm, 0x24) = 0x007C2E70;
+    }
+
+    auto zalloc = reinterpret_cast<alloc_fn>(static_cast<uintptr_t>(lift_field<uint32_t>(strm, 0x20)));
+    void* opaque = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(strm, 0x28)));
+    void* state = zalloc(opaque, 1, 0x1ba8);
+    if (state == nullptr) {
+        return -4;
+    }
+
+    lift_field<uint32_t>(strm, 0x1c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state));
+    if (windowBits < 0) {
+        lift_field<int32_t>(state, 0x08) = 0;
+        windowBits = -windowBits;
+    } else {
+        lift_field<int32_t>(state, 0x08) = (windowBits >> 4) + 1;
+        if (windowBits < 0x30) {
+            windowBits &= 0xf;
+        }
+    }
+
+    if (windowBits < 8 || windowBits > 0xf) {
+        auto zfree = reinterpret_cast<free_fn>(static_cast<uintptr_t>(lift_field<uint32_t>(strm, 0x24)));
+        void* opaque2 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(strm, 0x28)));
+        zfree(opaque2, state);
+        lift_field<uint32_t>(strm, 0x1c) = 0;
+        return -2;
+    }
+
+    lift_field<int32_t>(state, 0x1c) = windowBits;
+    lift_field<uint32_t>(state, 0x2c) = 0;
+    return ext_007BFDF0(strm);
+}
+} // namespace lift_007BFE40
