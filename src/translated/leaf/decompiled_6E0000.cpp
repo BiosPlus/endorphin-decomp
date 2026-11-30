@@ -3842,3 +3842,32 @@ static void __cdecl sub_006EA3A0()
     mem_00B5E0C0 = -(*src);
 }
 } // namespace lift_006EA340
+
+// [0x006EA300]
+namespace lift_006EA300 {
+// @name Unknown::setField0xF0
+// @class Unknown
+// @summary Sets the pointer/value at +0xF0, releasing the old target via ext_006E9580 and registering the new target via ext_006E9500 if non-null; returns 1.
+// @field Unknown +0xF0 uint32_t field_0xF0
+
+
+extern uint32_t __thiscall ext_006EA340(const void* self);
+extern uint8_t __thiscall ext_006E9580(void* self, uint32_t key);
+extern uint8_t __thiscall ext_006E9500(void* self, uint32_t value);
+
+uint8_t __thiscall fn_006EA300(void* self, uint32_t newValue) {
+    if (ext_006EA340(self) != newValue) {
+        uint32_t oldValue = lift_field<uint32_t>(self, 0xF0);
+        if (oldValue != 0) {
+            ext_006E9580(reinterpret_cast<void*>(static_cast<uintptr_t>(oldValue)),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        }
+        lift_field<uint32_t>(self, 0xF0) = newValue;
+        if (newValue != 0) {
+            ext_006E9500(reinterpret_cast<void*>(static_cast<uintptr_t>(newValue)),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        }
+    }
+    return 1;
+}
+} // namespace lift_006EA300
