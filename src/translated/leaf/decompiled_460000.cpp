@@ -5942,3 +5942,38 @@ bool fn_00460E00(void* self) {
     return true;
 }
 } // namespace lift_00460E00
+
+// [0x00461190] sub_00461190 (81 bytes)
+namespace lift_00461190 {
+// Known callee 0x00460E00: Unknown::confirmAndApplyCheckedValue_00460E00 (If the control at +0x19c is checked (BM_GETCHECK != 0) and the stored value at +0x278 is below the global value, ask the user (MB_YESNO); on yes, or when no change is needed, call sub_00666200 with the global value and copy +0x278 into +0x27c.)
+extern uint8_t __thiscall ext_00460E00(void* self);
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t __stdcall ext_00665870(int32_t arg);
+extern void __thiscall ext_00666200(void* self);
+// USER32!SendMessageA IAT slot
+extern int mem_00925694;
+
+// @name Unknown::updateCheckedControl_00461190
+// @class Unknown
+// @summary Sends BM_GETCHECK to the control at +0x19c; if unchecked, pushes the global value via sub_00666200, otherwise runs the confirm routine and, if it does not handle the change, sends BM_SETCHECK.
+// @field Unknown +0x19c void* controlHwnd
+void __thiscall fn_00461190(void* self) {
+    typedef intptr_t (__stdcall *SendMessageAFn)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+    SendMessageAFn sendMessage = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* hwnd = *reinterpret_cast<void**>(base + 0x19c);
+    if (sendMessage(hwnd, 0xF0 /* BM_GETCHECK */, 0, 0) == 0) {
+        int32_t value = ext_00665870(-1);
+        ext_00666200(reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
+        return;
+    }
+
+    if (ext_00460E00(self) != 0) {
+        return;
+    }
+
+    hwnd = *reinterpret_cast<void**>(base + 0x19c);
+    sendMessage(hwnd, 0xF1 /* BM_SETCHECK */, 0, 0);
+}
+} // namespace lift_00461190

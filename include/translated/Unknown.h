@@ -3293,6 +3293,7 @@ struct Unknown_Fields {
     // +0x198 uint8_t                  field_0x198  (evidence: 0x0070C860) // CONFLICT: multiple definitions at +0x198
     // +0x198 void*                    field_0x198  (evidence: 0x00413F90) // CONFLICT: multiple definitions at +0x198
     // +0x19C int32_t                  clientRect[4]  (evidence: 0x0043CFA0) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C void*                    controlHwnd  (evidence: 0x00461190) // CONFLICT: multiple definitions at +0x19C
     // +0x19C float                    field_0x19C  (evidence: 0x0046FC50) // CONFLICT: multiple definitions at +0x19C
     // +0x19C uint8_t                  field_0x19C  (evidence: 0x0048DC60) // CONFLICT: multiple definitions at +0x19C
     // +0x19C void*                    field_0x19C  (evidence: 0x004C80A0) // CONFLICT: multiple definitions at +0x19C
