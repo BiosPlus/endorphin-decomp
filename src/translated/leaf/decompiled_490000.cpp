@@ -8002,3 +8002,43 @@ extern uint32_t* __cdecl fn_0049F710(
     return out;
 }
 } // namespace lift_0049F710
+
+// [0x0049FBF0]
+namespace lift_0049FBF0 {
+// @name updateConnectionsEndpoints
+// @summary Updates connection endpoints for two connection lists on the object using setConnectionsEndpointsRange.
+// @field Node +0xc4 uint32_t field_0xc4
+// @field Node +0xc8 void* field_0xc8
+// @field Node +0xd0 uint32_t field_0xd0
+// @field Node +0xd4 void* field_0xd4
+// @field Node +0xfc uint32_t field_0xfc
+
+
+extern uint32_t* __cdecl ext_0049F710(
+    uint32_t* out,
+    uint32_t unused_arg2,
+    void* begin_node,
+    uint32_t unused_arg4,
+    void* end_node,
+    uint32_t context,
+    void* arg1,
+    uint32_t flag);
+
+extern void __thiscall fn_0049FBF0(void* self) {
+    uint32_t out[3];
+
+    uint32_t context0 = lift_field<uint32_t>(self, 0xfc);
+    if (context0 != 0) {
+        void* end_node0 = lift_field<void*>(self, 0xc8);
+        void* begin_node0 = *static_cast<void**>(end_node0);
+        uint32_t unused0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0xc4));
+        ext_0049F710(out, unused0, begin_node0, unused0, end_node0, context0, self, 0);
+    }
+
+    void* end_node1 = lift_field<void*>(self, 0xd4);
+    void* begin_node1 = *static_cast<void**>(end_node1);
+    uint32_t unused1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0xd0));
+    uint32_t self_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_0049F710(out, unused1, begin_node1, unused1, end_node1, self_u32, self, 1);
+}
+} // namespace lift_0049FBF0

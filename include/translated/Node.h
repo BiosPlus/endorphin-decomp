@@ -204,6 +204,10 @@ struct Node_Fields {
     // +0xA0  float[16]                transformMatrix  (evidence: 0x00587FD0)
     // +0xAC  std::string              field_0xAC  (evidence: 0x00577760)
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
+    // +0xC4  uint32_t                 field_0xc4  (evidence: 0x0049FBF0)
+    // +0xC8  void*                    field_0xc8  (evidence: 0x0049FBF0)
+    // +0xD0  uint32_t                 field_0xd0  (evidence: 0x0049FBF0)
+    // +0xD4  void*                    field_0xd4  (evidence: 0x0049FBF0)
     // +0xE0  uint8_t                  subtreeFlag  (evidence: 0x00587FD0)
     // +0xE4  subobject                field_0xE4  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xE4
@@ -214,7 +218,8 @@ struct Node_Fields {
     // +0xF0  uint32_t                 field_0xF0  (evidence: 0x005B6610)
     // +0xF4  uint32_t field_0xF4 (table entry 0 value; stride 8)  (evidence: 0x005B6610)
     // +0xF8  void* field_0xF8 (table entry 0 object ptr; stride 8)  (evidence: 0x005B6610)
-    // +0xFC  uint32_t field_0xFC (table entry 1 value)  (evidence: 0x005B6610)
+    // +0xFC  uint32_t                 field_0xfc  (evidence: 0x0049FBF0) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  uint32_t field_0xFC (table entry 1 value)  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xFC
     // +0x100 void* field_0x100 (table entry 1 object ptr)  (evidence: 0x005B6610)
     // +0x104 uint32_t field_0x104 (table entry 2 value)  (evidence: 0x005B6610)
     // +0x108 void* field_0x108 (table entry 2 object ptr)  (evidence: 0x005B6610)
