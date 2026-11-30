@@ -4310,3 +4310,64 @@ extern void __cdecl fn_007CD9D0(int32_t m, int32_t n, int32_t r,
     }
 }
 } // namespace lift_007CD9D0
+
+// [0x007CE490] sub_007CE490 (330 bytes)
+namespace lift_007CE490 {
+// @name Unknown::fillStridedTables_007CE490
+// @class Unknown
+// @summary Zeroes three strided float columns per row, stores the 3 index-derived float slots, and writes int fields from self+0xa4 and src+0xb4/+0xb8 into a 64-byte-stride row table.
+// @field Unknown +0x00 float* data0
+// @field Unknown +0x04 int32_t rowBase
+// @field Unknown +0x10 float* tab10
+// @field Unknown +0x14 int32_t idx10
+// @field Unknown +0x1c float* tab1c
+// @field Unknown +0x20 int32_t idx1c
+// @field Unknown +0x28 float* tab28
+// @field Unknown +0x2c int32_t idx28
+// @field Unknown +0x4c float* tab4c
+// @field Unknown +0x50 int32_t idx4c
+// @field Unknown +0xa4 int32_t value
+void fn_007CE490(int32_t row, void* self, const void* src) {
+    float* data0 = lift_field<float*>(self, 0x00);
+    int32_t rowBase = lift_field<int32_t>(self, 0x04);
+
+    // Loop 1: for k in 0..2, zero four float slots at stride 4 within the 16-float row.
+    for (int32_t k = 0; k < 3; ++k) {
+        const int32_t idx = (rowBase + row) * 16 + k;
+        data0[idx] = 0.0f;
+        data0[idx + 8] = 0.0f;
+        data0[idx + 4] = 0.0f;
+        data0[idx + 12] = 0.0f;
+    }
+
+    // Float stores from index fields (index = field + row).
+    {
+        const int32_t x = lift_field<int32_t>(self, 0x2c) + row;
+        lift_field<float*>(self, 0x28)[x] = 0.0f;
+    }
+    {
+        const int32_t x = lift_field<int32_t>(self, 0x50) + row;
+        lift_field<float*>(self, 0x4c)[x] = 0.0f;
+    }
+    {
+        const int32_t x = lift_field<int32_t>(self, 0x20) + row;
+        lift_field<float*>(self, 0x1c)[x] = 0.0f;
+    }
+    {
+        const int32_t x = lift_field<int32_t>(self, 0x14) + row;
+        lift_field<float*>(self, 0x10)[x] = 0.0f;
+    }
+
+    // Int stores into a 64-byte-stride row table rooted at data0.
+    uint8_t* table = reinterpret_cast<uint8_t*>(data0);
+    const ptrdiff_t rowOff = static_cast<ptrdiff_t>(rowBase + row) * 64;
+    const int32_t srcB4 = lift_field<const int32_t>(src, 0xb4);
+    const int32_t srcB8 = lift_field<const int32_t>(src, 0xb8);
+    const int32_t value = lift_field<int32_t>(self, 0xa4);
+
+    lift_field<int32_t>(table + rowOff, 0x0c) = srcB4;
+    lift_field<int32_t>(table + rowOff, 0x1c) = value;
+    lift_field<int32_t>(table + rowOff, 0x2c) = srcB8;
+    lift_field<int32_t>(table + rowOff, 0x3c) = value;
+}
+} // namespace lift_007CE490
