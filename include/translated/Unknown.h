@@ -2380,6 +2380,7 @@ struct Unknown_Fields {
     // +0x160 double                   field_0x160  (evidence: 0x006D9060) // CONFLICT: multiple definitions at +0x160
     // +0x160 float                    field_0x160  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                field_0x160  (evidence: 0x0072BC70) // CONFLICT: multiple definitions at +0x160
+    // +0x160 uint8_t                  field_0x160  (evidence: 0x0059D740) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    field_0x160  (evidence: 0x0046F930, 0x005BEDD0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                mask_table  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t field_0x160 (pointer; its +0xC dword is the mask source)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x160
@@ -2858,6 +2859,7 @@ struct Unknown_Fields {
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40)
     // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600)
     // +0x5F0 uint32_t                 field_0x5F0  (evidence: 0x007C8490, 0x007CAF70)
+    // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059D740)
     // +0x61C HWND                     hwnd  (evidence: 0x00441C10, 0x0044DA90)
     // +0x654 uint8_t                  field_0x654  (evidence: 0x00788D00)
     // +0x684 int32_t                  field_0x684  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x684

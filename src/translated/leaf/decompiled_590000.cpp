@@ -5039,3 +5039,43 @@ std::string* fn_0059D5B0(void* self, std::string* dst, void* obj) {
     return dst;
 }
 } // namespace lift_0059D5B0
+
+// [0x0059D740] sub_0059D740 (128 bytes)
+namespace lift_0059D740 {
+// Known callee 0x0058A200: Unknown::BuildLabelFromTableEntry_0058A200 (Builds *out = (vfn3 result + literal) + table[idx] as std::string (28-byte entries) and returns out.)
+extern void* ext_0058A200(void* self, void* out, int32_t idx);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Callee 0x005946D0 (40B): thiscall; ecx = int32 value loaded from this+0x5f8, stack = (std::string* out, int32 arg).
+extern void ext_005946D0(int32_t self_value, void* out, int32_t arg);
+// MSVCP80 IAT slot holding std::string destructor (called through the slot value).
+extern int mem_00924FF4;
+
+// @name Unknown::conditionalLabelDispatch_0059D740
+// @class Unknown
+// @summary If this+0x5f8 is nonzero and equals ext_00594000(), builds a label string from the table at this+0x160 (idx 3), forwards it with arg to ext_005946D0, then destroys the string.
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x5f8 int32_t field_0x5f8
+void fn_0059D740(void* self, int32_t arg) {
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    // Stack SEH frame / fs:[0] handling is not modeled (see leaf notes).
+    int32_t id = lift_field<int32_t>(self, 0x5f8);
+    if (id == 0) {
+        return;
+    }
+    if (id != ext_00594000()) {
+        return;
+    }
+
+    // std::string temporary (28 bytes, MSVC layout) lives in the frame.
+    alignas(4) uint8_t tmp[0x1C];
+    void* table_obj = reinterpret_cast<uint8_t*>(self) + 0x160;
+    void* out = ext_0058A200(table_obj, tmp, 3);
+
+    ext_005946D0(id, out, arg);
+
+    auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(out);
+}
+} // namespace lift_0059D740
