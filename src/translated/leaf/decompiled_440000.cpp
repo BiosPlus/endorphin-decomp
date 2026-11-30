@@ -4285,3 +4285,86 @@ void fn_00449B40(void* self) {
     ext_006A624A(self);
 }
 } // namespace lift_00449B40
+
+// [0x00442360] sub_00442360 (196 bytes)
+namespace lift_00442360 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// _invalid_parameter_noinfo IAT slot (MSVCR80)
+extern uint32_t mem_00925134;
+// USER32!IntersectRect IAT slot
+extern uint32_t mem_00925708;
+
+// @name Unknown::intersectRangeAndPush_00442360
+// @class Unknown
+// @summary Walks a 4-byte-element iterator range, intersects each element's rect (+0x64..+0x6C) with the argument rect, and pushes the element into the target container (arg2) when the intersection is non-empty.
+// @field Unknown +0x44 void* field_0x44
+void __thiscall fn_00442360(void* self, uint32_t arg1, uint32_t arg2) {
+    using InvalidParamFn = void(__cdecl*)();
+    using IntersectRectFn = BOOL(__stdcall*)(RECT*, const RECT*, const RECT*);
+
+    auto ptr = [](uint32_t a) -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+    };
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+    auto intersect_rect = reinterpret_cast<IntersectRectFn>(static_cast<uintptr_t>(mem_00925708));
+
+    // Stack frame of the original: esp+0x14 = element slot, esp+0x18 = unused copy,
+    // esp+0x1C..0x2C = RECT used as IntersectRect destination/source.
+    // esp+0x24 (rc.right) is never written by the asm; zero-initialised here.
+    struct Frame {
+        uint32_t slot14;
+        uint32_t unused18;
+        RECT rc;
+    } frame{};
+
+    // First range check: R1 = [self+0x44] + 0x14, begin = R1.+4 must be <= R1.+8.
+    uint32_t R1 = lift_field<uint32_t>(self, 0x44) + 0x14;
+    uint32_t it = lift_field<uint32_t>(ptr(R1), 0x04);
+    if (it > lift_field<uint32_t>(ptr(R1), 0x08)) {
+        invalid_param();
+    }
+    uint32_t owner = R1; // ebp
+
+    for (;;) {
+        // Reloaded on every iteration, as in the original loop head.
+        uint32_t A = lift_field<uint32_t>(self, 0x44);
+        uint32_t endVal = lift_field<uint32_t>(ptr(A), 0x1C);
+        uint32_t R2 = A + 0x14;
+        if (lift_field<uint32_t>(ptr(R2), 0x04) > endVal) {
+            invalid_param();
+        }
+        if (owner == 0 || owner != R2) {
+            invalid_param();
+        }
+        if (it == endVal) {
+            break;
+        }
+        if (owner == 0) {
+            invalid_param();
+        }
+        if (it >= lift_field<uint32_t>(ptr(owner), 0x08)) {
+            invalid_param();
+        }
+
+        // Element pointer e = *it.
+        uint32_t e = lift_field<uint32_t>(ptr(it), 0);
+        frame.slot14 = e;
+        frame.rc.left = lift_field<uint32_t>(ptr(e), 0x64);
+        frame.rc.top = lift_field<uint32_t>(ptr(e), 0x68);
+        frame.rc.bottom = lift_field<uint32_t>(ptr(e), 0x6C);
+
+        // IntersectRect(&rc, &rc, arg1)
+        if (intersect_rect(&frame.rc, &frame.rc, reinterpret_cast<RECT*>(static_cast<uintptr_t>(arg1))) != FALSE) {
+            // push_back(arg2, &slot14)
+            ext_0041A920(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame.slot14)));
+        }
+
+        if (it >= lift_field<uint32_t>(ptr(owner), 0x08)) {
+            invalid_param();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00442360
