@@ -3783,3 +3783,57 @@ void* __thiscall sub_005430B0(void* self) {
     return self;
 }
 } // namespace lift_005430B0
+
+// [0x00548280]
+namespace lift_00548280 {
+extern uint32_t mem_00924FE8;
+
+// @name sub_00548280
+// @summary Constructor initializing vtable, std::string member, float/double fields, and flags
+// @field Obj +0x00 uint32_t vtable
+// @field Obj +0x08 char[28] name_str
+// @field Obj +0x24 uint32_t field_0x24
+// @field Obj +0x28 uint32_t field_0x28
+// @field Obj +0x2c uint8_t field_0x2c
+// @field Obj +0x30 float[28] field_0x30
+// @field Obj +0xa0 uint32_t field_0xa0
+// @field Obj +0xa4 uint32_t field_0xa4
+// @field Obj +0xa8 uint32_t field_0xa8
+// @field Obj +0xac uint8_t field_0xac
+// @field Obj +0xb0 double field_0xb0
+// @field Obj +0xb8 double field_0xb8
+// @field Obj +0xc0 double field_0xc0
+// @field Obj +0xc8 double field_0xc8
+// @field Obj +0xd0 double field_0xd0
+// @field Obj +0xd8 float[8] field_0xd8
+void* __thiscall sub_00548280(void* self, uint32_t arg1, uint32_t arg2) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(p + 0x00) = 0x00956C2C;
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(p + 0x08);
+
+    *reinterpret_cast<uint32_t*>(p + 0x24) = arg1;
+    *reinterpret_cast<uint32_t*>(p + 0x28) = arg2;
+    *reinterpret_cast<uint8_t*>(p + 0x2C) = 1;
+
+    for (uint32_t off = 0x30; off <= 0x9C; off += 4) {
+        *reinterpret_cast<float*>(p + off) = 0.0f;
+    }
+
+    *reinterpret_cast<uint32_t*>(p + 0xA0) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0xA4) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0xA8) = 0;
+    *reinterpret_cast<uint8_t*>(p + 0xAC) = 1;
+
+    *reinterpret_cast<double*>(p + 0xB0) = 1.0;
+    *reinterpret_cast<double*>(p + 0xB8) = 1.0;
+    *reinterpret_cast<double*>(p + 0xC0) = 1.0;
+    *reinterpret_cast<double*>(p + 0xC8) = 0.0;
+    *reinterpret_cast<double*>(p + 0xD0) = 0.0;
+
+    for (uint32_t off = 0xD8; off <= 0xF4; off += 4) {
+        *reinterpret_cast<float*>(p + off) = 0.0f;
+    }
+
+    return self;
+}
+} // namespace lift_00548280
