@@ -1647,3 +1647,23 @@ void fn_004FB080(void* self) {
     }
 }
 } // namespace lift_004FB080
+
+// [0x004FB3C0] VMCSModes::DefaultImplementation::vfunc_58 (30 bytes)
+namespace lift_004FB3C0 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void __thiscall ext_004667A0(void* self, uint32_t index);
+// Known callee 0x00468F90: Unknown::forwardFieldsToSub004AF4D0 (Forwards the this-relative fields +0x2c (as this) and +0x60 plus its stack argument to sub_004AF4D0.)
+extern void __thiscall ext_00468F90(void* self, uint32_t arg);
+
+// @name VMCSModes::DefaultImplementation::vfunc_58
+// @class VMCSModes::DefaultImplementation
+// @summary Selects index 1 on the object at +0x4 via ext_004667A0, then forwards the stack argument to the object at +0x8 via ext_00468F90.
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void __thiscall fn_004FB3C0(void* self, uint32_t arg) {
+    // mov esi, ecx; mov ecx, [esi+4]; push 1; call ext_004667A0 (callee pops its arg)
+    ext_004667A0(lift_field<void*>(self, 0x04), 1);
+    // mov eax, [esp+8] (arg); mov ecx, [esi+8]; push eax; call ext_00468F90 (callee pops its arg)
+    ext_00468F90(lift_field<void*>(self, 0x08), arg);
+}
+} // namespace lift_004FB3C0
