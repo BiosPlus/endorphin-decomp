@@ -5285,3 +5285,41 @@ uint32_t __thiscall fn_0045C620(void* self, const void* pathStr) {
     return hCurrent;
 }
 } // namespace lift_0045C620
+
+// [0x0045C820] sub_0045C820 (155 bytes)
+namespace lift_0045C820 {
+extern uint32_t __thiscall ext_0045C620(void* self, const void* pathStr);
+extern uint32_t __thiscall ext_006A6616(
+    void* self,
+    uint32_t nMask,
+    const char* lpszItem,
+    int nImage,
+    int nSelectedImage,
+    uint32_t nState,
+    uint32_t nStateMask,
+    uintptr_t lParam,
+    uint32_t hParent,
+    uint32_t hInsertAfter);
+
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FF4; // std::string::~basic_string()
+
+// @name CTreeCtrl::findOrInsertItem
+// @class CTreeCtrl
+// @summary Finds a tree item by path, or inserts it as a root item if not found.
+uint32_t __thiscall fn_0045C820(void* self, const char* path) {
+    using StrCtorFn = void* (__thiscall*)(void* str, const char* s);
+    using StrDtorFn = void (__thiscall*)(void* str);
+
+    alignas(8) unsigned char tmp[0x1C];
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(tmp, path);
+    uint32_t item = ext_0045C620(self, tmp);
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+
+    if (item != 0) {
+        return item;
+    }
+
+    return ext_006A6616(self, 1, path, 0, 0, 0, 0, 0, 0xFFFF0000u, 0xFFFF0002u);
+}
+} // namespace lift_0045C820
