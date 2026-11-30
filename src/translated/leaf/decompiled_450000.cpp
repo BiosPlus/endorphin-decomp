@@ -4781,3 +4781,71 @@ void* fn_0045D960(void* out, void* obj) {
     return out;
 }
 } // namespace lift_0045D960
+
+// [0x00458A90]
+namespace lift_00458A90 {
+void __thiscall ext_0046B120(void* self, uint32_t index);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_004584F0(void* self, uint32_t arg1, uint32_t arg2, void* owner);
+void* __thiscall ext_00458550(void* self, uint32_t arg1, uint32_t arg2, void* owner);
+void* __thiscall ext_00458520(void* self, uint32_t arg1, uint32_t arg2, void* owner);
+void* __thiscall ext_00458580(void* self, uint32_t arg1, uint32_t arg2, void* owner);
+void __thiscall ext_00458860(void* self, uint32_t index);
+extern void (*mem_00925134)(void);
+
+// @name sub_00458A90
+// @summary Initializes an owned 4-element pointer vector, allocates and constructs four sub-objects, and selects index 0.
+// @field self +0x04 void** begin
+// @field self +0x08 void** end
+// @field self +0x0C void* capacity
+// @field self +0x10 void* field_0x10
+// @field self +0x14 uint32_t field_0x14
+// @field self +0x18 uint32_t field_0x18
+// @field self +0x1C uint32_t field_0x1C
+// @field self +0x20 uint32_t field_0x20
+// @field self +0x24 uint32_t field_0x24
+void* __thiscall fn_00458A90(void* self, uint32_t arg1, uint32_t arg2) {
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = arg2;
+
+    ext_0046B120(self, 4);
+
+    auto check_index = [&](uint32_t idx) {
+        uintptr_t begin = lift_field<uintptr_t>(self, 0x04);
+        uintptr_t end = lift_field<uintptr_t>(self, 0x08);
+        if (begin == 0 || static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2) <= idx) {
+            mem_00925134();
+        }
+    };
+
+    void* p0 = ext_006A5C62(0x10);
+    void* obj0 = p0 ? ext_004584F0(p0, arg1, arg2, self) : nullptr;
+    check_index(0);
+    lift_field<void**>(self, 0x04)[0] = obj0;
+
+    void* p1 = ext_006A5C62(0x10);
+    void* obj1 = p1 ? ext_00458550(p1, arg1, arg2, self) : nullptr;
+    check_index(1);
+    lift_field<void**>(self, 0x04)[1] = obj1;
+
+    void* p2 = ext_006A5C62(0x10);
+    void* obj2 = p2 ? ext_00458520(p2, arg1, arg2, self) : nullptr;
+    check_index(2);
+    lift_field<void**>(self, 0x04)[2] = obj2;
+
+    void* p3 = ext_006A5C62(0x18);
+    void* obj3 = p3 ? ext_00458580(p3, arg1, arg2, self) : nullptr;
+    check_index(3);
+    lift_field<void**>(self, 0x04)[3] = obj3;
+
+    ext_00458860(self, 0);
+    return self;
+}
+} // namespace lift_00458A90
