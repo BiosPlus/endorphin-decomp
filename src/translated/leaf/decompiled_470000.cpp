@@ -7632,3 +7632,105 @@ void __thiscall fn_00473570(void* self, int32_t arg) {
     ext_0065C650(lock);
 }
 } // namespace lift_00473570
+
+// [0x0047DBC0] sub_0047DBC0 (388 bytes)
+namespace lift_0047DBC0 {
+extern uint32_t mem_00AE29D0;
+extern uint32_t mem_00924FF4;
+
+struct TreeIter_0047DBC0 {
+    void* cont;
+    void* node;
+};
+
+extern void ext_0047CAD0(void* self);
+extern void ext_005A6650(void* self);
+extern void ext_00476DF0(void* self);
+extern void ext_004BC430(void* self);
+extern void ext_00401D20(void* self);
+extern void ext_0065F440(void* self);
+extern TreeIter_0047DBC0* ext_005AEC70(void* self, TreeIter_0047DBC0* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* p);
+extern void ext_006246B0(void* self);
+extern void ext_004939B0(void* self);
+extern void ext_00504A70(void* self);
+extern void ext_0065C660(void* self);
+
+// @name Unknown::destroy_0047DBC0
+// @class Unknown
+// @summary Clears state, destroys owned subobjects, trees, pointers, and strings, and resets base vtable.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x08 uint8_t subobj_0x08
+// @field Unknown +0x18 uint8_t subobj_0x18
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x40 uint32_t vtable_0x40
+// @field Unknown +0x44 uint8_t tree_0x44
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x1B0 uint8_t field_0x1B0
+// @field Unknown +0x238 uint8_t field_0x238
+// @field Unknown +0x518 uint8_t field_0x518
+// @field Unknown +0x524 uint8_t field_0x524
+// @field Unknown +0x53C uint8_t str_0x53C
+void fn_0047DBC0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0093C1B8u;
+    ext_0047CAD0(base);
+
+    mem_00AE29D0 = 0u;
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(base + 0x53C);
+
+    ext_005A6650(base + 0x524);
+    ext_005A6650(base + 0x518);
+    ext_00476DF0(base + 0x238);
+    ext_004BC430(base + 0x1B0);
+    ext_00401D20(base + 0x5C);
+
+    void* const obj58 = lift_field<void*>(base, 0x58);
+    if (obj58 != nullptr) {
+        void** const vtable = *reinterpret_cast<void***>(obj58);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vtable[0])(obj58, 1u);
+    }
+
+    ext_0065F440(base + 0x50);
+
+    uint8_t* const tree44 = base + 0x44;
+    lift_field<uint32_t>(base, 0x40) = 0x0093C1B0u;
+    void* const head44 = lift_field<void*>(tree44, 0x04);
+    void* const root44 = lift_field<void*>(head44, 0x00);
+    TreeIter_0047DBC0 iter;
+    ext_005AEC70(tree44, &iter, tree44, root44, tree44, head44);
+    ext_006A5C5C(lift_field<void*>(tree44, 0x04));
+    lift_field<void*>(tree44, 0x04) = nullptr;
+    lift_field<void*>(tree44, 0x08) = nullptr;
+
+    ext_006246B0(base + 0x30);
+
+    void* const obj2C = lift_field<void*>(base, 0x2C);
+    if (obj2C != nullptr) {
+        ext_004939B0(obj2C);
+        ext_006A5C5C(obj2C);
+    }
+
+    void* const obj28 = lift_field<void*>(base, 0x28);
+    if (obj28 != nullptr) {
+        ext_00504A70(obj28);
+        ext_006A5C5C(obj28);
+    }
+
+    void* const obj24 = lift_field<void*>(base, 0x24);
+    if (obj24 != nullptr) {
+        void** const vtable = *reinterpret_cast<void***>(obj24);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vtable[0])(obj24, 1u);
+    }
+
+    ext_005A6650(base + 0x18);
+    ext_005A6650(base + 0x08);
+    ext_0065C660(base);
+}
+} // namespace lift_0047DBC0
