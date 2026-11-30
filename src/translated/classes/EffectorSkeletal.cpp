@@ -408,3 +408,130 @@ void fn_00630F60(uint32_t self, uint32_t arg) {
     ext_00630D90(self, result);
 }
 } // namespace lift_00630F60
+
+// [0x00630810]
+namespace lift_00630810 {
+// @name EffectorSkeletal::vfunc_29
+// @class EffectorSkeletal
+// @summary Updates skeletal effector position and orientation targets on the underlying controller if active and within time bounds.
+// @field EffectorSkeletal +0x04 void* field_0x04
+// @field EffectorSkeletal +0x90 void* field_0x90
+// @field EffectorSkeletal +0x9C float desiredPosition_x
+// @field EffectorSkeletal +0xA8 float desiredLinearVelocity_x
+// @field EffectorSkeletal +0xB4 void* field_0xb4
+// @field EffectorSkeletal +0xC0 uint32_t field_0xc0
+// @field EffectorSkeletal +0xC4 uint32_t field_0xc4
+// @field EffectorSkeletal +0xCC float field_0xCC
+// @field EffectorSkeletal +0xD0 float field_0xD0
+// @field EffectorSkeletal +0xD4 float field_0xD4
+// @field EffectorSkeletal +0xD8 float field_0xD8
+// @field EffectorSkeletal +0xDC float field_0xDC
+// @field EffectorSkeletal +0xE0 float field_0xE0
+// @field EffectorSkeletal +0xE4 float field_0xE4
+// @field EffectorSkeletal +0xE8 float field_0xE8
+// @field EffectorSkeletal +0xEC float field_0xEC
+// @field EffectorSkeletal +0xF0 float field_0xF0
+// @field EffectorSkeletal +0xF5 uint8_t field_0xf5
+// @field EffectorSkeletal +0xF6 uint8_t field_0xf6
+// @field EffectorSkeletal +0x178 float field_0x178
+// @field EffectorSkeletal +0x17C float field_0x17c
+
+
+void __thiscall fn_00630810(void* self) {
+    using IsActiveFn = uint8_t (__thiscall*)(void*);
+    using SetU32Fn = void (__thiscall*)(void*, uint32_t);
+    using SetF32Fn = void (__thiscall*)(void*, float);
+    using SetPtrFn = void (__thiscall*)(void*, void*);
+    using SetPtrFlagFn = void (__thiscall*)(void*, void*, uint32_t);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto is_active = reinterpret_cast<IsActiveFn>(vtable[0x34 / 4]);
+    if (is_active(self) == 0) {
+        void* ctrl = lift_field<void*>(self, 0x04);
+        void** ctrl_vt = *reinterpret_cast<void***>(ctrl);
+        reinterpret_cast<SetU32Fn>(ctrl_vt[0x54 / 4])(ctrl, 0);
+
+        ctrl = lift_field<void*>(self, 0x04);
+        ctrl_vt = *reinterpret_cast<void***>(ctrl);
+        reinterpret_cast<SetU32Fn>(ctrl_vt[0x50 / 4])(ctrl, 0);
+        return;
+    }
+
+    float f0 = lift_field<float>(self, 0xF0);
+    if (f0 == 0.0f || !(f0 > lift_field<float>(self, 0x178))) {
+        void* ctrl = lift_field<void*>(self, 0x04);
+        void** ctrl_vt = *reinterpret_cast<void***>(ctrl);
+        uint32_t flags_c0 = lift_field<uint32_t>(self, 0xC0);
+        reinterpret_cast<SetU32Fn>(ctrl_vt[0x54 / 4])(ctrl, flags_c0);
+
+        if (lift_field<uint32_t>(self, 0xC0) != 0) {
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x58 / 4])(ctrl, lift_field<float>(self, 0xCC));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x5C / 4])(ctrl, lift_field<float>(self, 0xD0));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x60 / 4])(ctrl, lift_field<float>(self, 0xEC));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetPtrFn>(ctrl_vt[0x80 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0x9C);
+
+            if ((lift_field<uint8_t>(self, 0xC0) & 0x2) != 0) {
+                ctrl = lift_field<void*>(self, 0x04);
+                ctrl_vt = *reinterpret_cast<void***>(ctrl);
+                reinterpret_cast<SetPtrFn>(ctrl_vt[0x84 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0xA8);
+            }
+        }
+
+        ctrl = lift_field<void*>(self, 0x04);
+        ctrl_vt = *reinterpret_cast<void***>(ctrl);
+        uint32_t flags_c4 = lift_field<uint32_t>(self, 0xC4);
+        reinterpret_cast<SetU32Fn>(ctrl_vt[0x50 / 4])(ctrl, flags_c4);
+
+        if (lift_field<uint32_t>(self, 0xC4) != 0) {
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x70 / 4])(ctrl, lift_field<float>(self, 0xD8));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x74 / 4])(ctrl, lift_field<float>(self, 0xE0));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x78 / 4])(ctrl, lift_field<float>(self, 0xE8));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x64 / 4])(ctrl, lift_field<float>(self, 0xD4));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x68 / 4])(ctrl, lift_field<float>(self, 0xDC));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x6C / 4])(ctrl, lift_field<float>(self, 0xE4));
+
+            ctrl = lift_field<void*>(self, 0x04);
+            ctrl_vt = *reinterpret_cast<void***>(ctrl);
+            uint32_t f95 = lift_field<uint8_t>(self, 0xF5);
+            reinterpret_cast<SetPtrFlagFn>(ctrl_vt[0x7C / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0x90, f95);
+
+            if ((lift_field<uint8_t>(self, 0xC4) & 0x2) != 0) {
+                ctrl = lift_field<void*>(self, 0x04);
+                ctrl_vt = *reinterpret_cast<void***>(ctrl);
+                uint32_t f96 = lift_field<uint8_t>(self, 0xF6);
+                reinterpret_cast<SetPtrFlagFn>(ctrl_vt[0x88 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0xB4, f96);
+            }
+        }
+    }
+
+    lift_field<float>(self, 0x178) = lift_field<float>(self, 0x17C) + lift_field<float>(self, 0x178);
+}
+} // namespace lift_00630810
