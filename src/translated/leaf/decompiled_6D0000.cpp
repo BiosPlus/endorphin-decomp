@@ -7105,3 +7105,20 @@ extern void* __thiscall fn_006D9280(void* self, void* out_obj) {
     return out_obj;
 }
 } // namespace lift_006D9280
+
+// [0x006D7AE0] sub_006D7AE0 (80 bytes)
+namespace lift_006D7AE0 {
+extern void* ext_0070CBF0(void* self, uint32_t arg1);
+extern void ext_006D7BE0(void* self);
+
+// @name Unknown::ctor_006D7AE0
+// @class Unknown
+// @summary Constructor: runs ext_0070CBF0 on this with arg1, stores vtable 0x993990 at +0x00, runs ext_006D7BE0 on this, and returns this.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, set to 0x993990)
+void* fn_006D7AE0(void* self, uint32_t arg1) {
+    ext_0070CBF0(self, arg1);
+    lift_field<uint32_t>(self, 0x00) = 0x993990u;
+    ext_006D7BE0(self);
+    return self;
+}
+} // namespace lift_006D7AE0
