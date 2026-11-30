@@ -10,7 +10,7 @@
 // Recovered field layout for KeyMappingManager:
 namespace lifted_layout {
 struct KeyMappingManager_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x0042E950)
+    // +0x0   void*                    vtable  (evidence: 0x004272F0, 0x0042E950)
     // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x0042C600) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x4
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0042E950)
