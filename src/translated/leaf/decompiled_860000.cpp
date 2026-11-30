@@ -3182,3 +3182,40 @@ void sub_0086B510(const uint32_t* a, const uint32_t* b, uint32_t* out) {
     }
 }
 } // namespace lift_0086B510
+
+// [0x0086EA60]
+namespace lift_0086EA60 {
+// @name gf2_158_curve_eval_rhs
+// @summary Evaluates x^3 + a2*x^2 + a6 on a GF(2^158) elliptic curve
+// @field Curve158 +0x00 uint16_t has_a2
+// @field Curve158 +0x02 uint32_t[5] a2
+// @field Curve158 +0x16 uint32_t[5] a6
+
+
+extern void ext_0086B220(const void* src, void* dst);
+extern void ext_0086B180(void* self);
+extern void ext_0086B510(const void* a, const void* b, void* out);
+extern void ext_0086B200(void* self);
+
+void fn_0086EA60(const void* x, const void* curve, void* out) {
+    uint32_t x_sq[5];
+    uint32_t x_cube[5];
+
+    ext_0086B220(x, x_sq);
+    ext_0086B180(x_sq);
+    ext_0086B510(x, x_sq, x_cube);
+
+    const uint8_t* curve_bytes = static_cast<const uint8_t*>(curve);
+    if (*reinterpret_cast<const uint16_t*>(curve_bytes) != 0) {
+        ext_0086B510(x_sq, curve_bytes + 0x02, out);
+    } else {
+        ext_0086B200(out);
+    }
+
+    uint32_t* out_words = static_cast<uint32_t*>(out);
+    const uint32_t* a6_words = reinterpret_cast<const uint32_t*>(curve_bytes + 0x16);
+    for (int i = 0; i < 5; ++i) {
+        out_words[i] ^= a6_words[i] ^ x_cube[i];
+    }
+}
+} // namespace lift_0086EA60
