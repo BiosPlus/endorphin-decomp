@@ -11319,3 +11319,40 @@ void fn_004352D0(void* self) {
     ext_0040CE60(local_obj);
 }
 } // namespace lift_004352D0
+
+// [0x00436070]
+namespace lift_00436070 {
+extern void ext_006A60D0(void);
+extern void* ext_00465B40(void);
+extern int32_t ext_00465B30(void);
+extern void ext_00469060(void* self);
+extern uint8_t ext_00435FF0(void* self);
+
+// @name Unknown::primeAndPollSceneType6_00436070
+// @class Unknown
+// @summary Calls the MFC thunk, invokes vtable slot +0xD4 on the object from ext_00465B40, runs ext_00469060 on ext_00465B30's result, invokes vtable slot +0xF4 on a second ext_00465B40 object, then polls ext_00435FF0 on self until it returns false.
+void fn_00436070(void* self) {
+    ext_006A60D0();
+
+    void* obj = ext_00465B40();
+    {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto vfn = *reinterpret_cast<void (**)(void*)>(reinterpret_cast<uint8_t*>(vtbl) + 0xD4);
+        vfn(obj);
+    }
+
+    int32_t val = ext_00465B30();
+    ext_00469060(reinterpret_cast<void*>(static_cast<intptr_t>(val)));
+
+    void* obj2 = ext_00465B40();
+    {
+        void** vtbl = *reinterpret_cast<void***>(obj2);
+        auto vfn = *reinterpret_cast<void (**)(void*)>(reinterpret_cast<uint8_t*>(vtbl) + 0xF4);
+        vfn(obj2);
+    }
+
+    // do { } while (al != 0) loop; self is passed in ECX on every iteration.
+    do {
+    } while (ext_00435FF0(self) != 0);
+}
+} // namespace lift_00436070
