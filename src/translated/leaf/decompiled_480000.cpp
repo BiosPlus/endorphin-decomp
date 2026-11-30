@@ -7967,3 +7967,117 @@ void* __thiscall fn_0048D960(void* self, const void* str_arg, uint32_t arg2, uin
     return obj;
 }
 } // namespace lift_0048D960
+
+// [0x00482EB0]
+namespace lift_00482EB0 {
+// @name Unknown::ctor_00482EB0
+// @class Unknown
+// @summary Constructor installing vtable 0x0093C3F4, constructing embedded subobjects at +0x08, +0x3DC, +0x3E8, +0x3F8, +0x4F4, allocating a 0x2D8-byte subobject at +0x3B4, and initializing float and integer fields.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint8_t subobj_0x08
+// @field Unknown +0x36C uint8_t field_0x36C
+// @field Unknown +0x370 float field_0x370
+// @field Unknown +0x374 float field_0x374
+// @field Unknown +0x378 float field_0x378
+// @field Unknown +0x37C float field_0x37C
+// @field Unknown +0x380 float field_0x380
+// @field Unknown +0x384 float field_0x384
+// @field Unknown +0x388 float field_0x388
+// @field Unknown +0x38C float field_0x38C
+// @field Unknown +0x390 float field_0x390
+// @field Unknown +0x394 float field_0x394
+// @field Unknown +0x398 float field_0x398
+// @field Unknown +0x39C float field_0x39C
+// @field Unknown +0x3A0 float field_0x3A0
+// @field Unknown +0x3A4 float field_0x3A4
+// @field Unknown +0x3A8 float field_0x3A8
+// @field Unknown +0x3AC float field_0x3AC
+// @field Unknown +0x3B0 uint32_t field_0x3B0
+// @field Unknown +0x3B4 void* field_0x3B4
+// @field Unknown +0x3B8 uint32_t field_0x3B8
+// @field Unknown +0x3C0 uint32_t field_0x3C0
+// @field Unknown +0x3C4 uint32_t field_0x3C4
+// @field Unknown +0x3C8 uint32_t field_0x3C8
+// @field Unknown +0x3D0 uint32_t field_0x3D0
+// @field Unknown +0x3D4 uint32_t field_0x3D4
+// @field Unknown +0x3D8 uint32_t field_0x3D8
+// @field Unknown +0x3DC uint8_t subobj_0x3DC
+// @field Unknown +0x3E8 uint8_t subobj_0x3E8
+// @field Unknown +0x3F4 uint32_t field_0x3F4
+// @field Unknown +0x3F8 uint8_t subobj_0x3F8
+// @field Unknown +0x4F4 uint8_t subobj_0x4F4
+// @field Unknown +0x5F0 float field_0x5F0
+// @field Unknown +0x5F4 float field_0x5F4
+// @field Unknown +0x5F8 float field_0x5F8
+// @field Unknown +0x600 uint32_t field_0x600
+// @field Unknown +0x604 uint32_t field_0x604
+// @field Unknown +0x608 uint32_t field_0x608
+
+
+extern uint32_t mem_0093C3F4;
+
+extern void* __thiscall ext_004B01F0(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004A7690(void* self, uint32_t arg1);
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __thiscall ext_004E7F30(void* self);
+
+void* __thiscall fn_00482EB0(void* self, uint32_t arg1) {
+    lift_field<uint32_t>(self, 0x00) = mem_0093C3F4;
+    lift_field<uint32_t>(self, 0x04) = 0;
+
+    ext_004B01F0(static_cast<char*>(self) + 0x08);
+
+    lift_field<uint8_t>(self, 0x36C) = 0;
+    lift_field<float>(self, 0x370) = 1.0f;
+    for (uint32_t off = 0x374; off <= 0x3AC; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+    lift_field<uint32_t>(self, 0x3B0) = arg1;
+
+    void* obj = ext_006A5C62(0x2D8);
+    if (obj != nullptr) {
+        obj = ext_004A7690(obj, arg1);
+    }
+    lift_field<void*>(self, 0x3B4) = obj;
+
+    lift_field<uint32_t>(self, 0x3B8) = 0;
+    lift_field<uint32_t>(self, 0x3C0) = 0;
+    lift_field<uint32_t>(self, 0x3C4) = 0;
+    lift_field<uint32_t>(self, 0x3C8) = 0;
+    lift_field<uint32_t>(self, 0x3D0) = 0;
+    lift_field<uint32_t>(self, 0x3D4) = 0;
+    lift_field<uint32_t>(self, 0x3D8) = 0;
+
+    ext_00494000(static_cast<char*>(self) + 0x3DC, static_cast<uint32_t>(-1), 0, 0);
+    ext_00494000(static_cast<char*>(self) + 0x3E8, static_cast<uint32_t>(-1), 0, 0);
+    lift_field<uint32_t>(self, 0x3F4) = 0;
+
+    void* sub1 = static_cast<char*>(self) + 0x3F8;
+    ext_004E7F30(sub1);
+
+    void* sub2 = static_cast<char*>(self) + 0x4F4;
+    ext_004E7F30(sub2);
+
+    lift_field<float>(self, 0x5F0) = 0.0f;
+    lift_field<float>(self, 0x5F4) = 0.0f;
+    lift_field<float>(self, 0x5F8) = 0.0f;
+    lift_field<uint32_t>(self, 0x600) = 0;
+    lift_field<uint32_t>(self, 0x604) = 0;
+    lift_field<uint32_t>(self, 0x608) = 0;
+
+    using VFn = void(__thiscall*)(void*, uint32_t);
+    auto** vtbl1 = *reinterpret_cast<void***>(sub1);
+    reinterpret_cast<VFn>(vtbl1[0])(sub1, 8);
+    vtbl1 = *reinterpret_cast<void***>(sub1);
+    reinterpret_cast<VFn>(vtbl1[1])(sub1, 8);
+
+    auto** vtbl2 = *reinterpret_cast<void***>(sub2);
+    reinterpret_cast<VFn>(vtbl2[0])(sub2, 8);
+    vtbl2 = *reinterpret_cast<void***>(sub2);
+    reinterpret_cast<VFn>(vtbl2[1])(sub2, 8);
+
+    return self;
+}
+} // namespace lift_00482EB0
