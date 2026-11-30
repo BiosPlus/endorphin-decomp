@@ -43,6 +43,7 @@ extern void __thiscall fn_00610B20(void* self) {
     ext_00678130(subobject, value);
 }
 } // namespace lift_00610B20
+#include <stdint.h>
 
 // [0x00610B40] sub_00610B40 (34 bytes)
 namespace lift_00610B40 {
@@ -3243,3 +3244,38 @@ void* fn_0061CF90(void* self, void* out, uint32_t index) {
     return out;
 }
 } // namespace lift_0061CF90
+
+// [0x0061E780] sub_0061E780 (178 bytes)
+namespace lift_0061E780 {
+extern float __thiscall ext_005B11E0(void* self, int32_t index);
+extern void __thiscall ext_00610AF0(void* self);
+extern void __thiscall ext_00661980(void* self);
+extern int mem_00958C0C;
+extern int mem_008A97B9;
+
+// @name Entry::extractSlice
+// @class Entry
+// @summary Constructs an output record (vtable mem_00958C0C) and fills it with the index-th floats from this's float table plus the float from the sub-array at this+0x20 and a copied flag byte.
+// @field Entry +0x04 uint8_t flag
+// @field Entry +0x08 float field_0x08
+// @field Entry +0x10 float field_0x10
+// @field Entry +0x20 uint8_t sub_array
+void __thiscall fn_0061E780(void* self, void* out, int32_t index) {
+    uint8_t* src = static_cast<uint8_t*>(self);
+    uint8_t* dst = static_cast<uint8_t*>(out);
+    (void)&mem_008A97B9; // SEH handler reference from the original prologue
+
+    ext_00661980(out);
+    *reinterpret_cast<void**>(dst) = &mem_00958C0C;
+    ext_00610AF0(out);
+
+    const float* arr = reinterpret_cast<const float*>(src);
+    *reinterpret_cast<float*>(dst + 0x10) = arr[index + 4];
+    *reinterpret_cast<float*>(dst + 0x14) = arr[index + 6];
+    *reinterpret_cast<float*>(dst + 0x0C) = arr[index + 2];
+
+    float v = ext_005B11E0(src + 0x20, index);
+    *reinterpret_cast<float*>(dst + 0x08) = v;
+    dst[4] = src[4];
+}
+} // namespace lift_0061E780
