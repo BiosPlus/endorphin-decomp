@@ -5833,3 +5833,99 @@ void fn_00440EE0(void* self,
     ext_00493D90(&arg6);
 }
 } // namespace lift_00440EE0
+
+// [0x00445D80] sub_00445D80 (281 bytes)
+namespace lift_00445D80 {
+// @name Unknown::notifyCastedEntries_00445D80
+// @class Unknown
+// @summary Early-outs if ext_006AD940/ext_00492550 test true; otherwise walks the global pointer vector in reverse, dynamic-casts each entry, and for matches sends WM_USER+10 to the window at self+0x17c and calls ext_0045D240 on self+0x15c.
+// @field Unknown +0x15C void* field_0x15c
+// @field Unknown +0x17C HWND hwnd
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+
+extern int32_t ext_00594000(void);
+extern void* ext_006AD940(void* self);
+extern int ext_00492550(void* self);
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* src, const void* tgt, int32_t isRef);
+extern void ext_0045D240(void* self, void* elem, uint32_t msgResult);
+extern void* mem_00925134;   // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925694;   // IAT slot: USER32!SendMessageA
+extern int mem_00A2FC74;     // RTTI type descriptor (source)
+extern int mem_00A2E2BC;     // RTTI type descriptor (target)
+
+using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+using InvalidParamFn = void(__cdecl*)();
+
+static inline uint8_t* as_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline HWND as_handle(uint32_t value) {
+    return reinterpret_cast<HWND>(static_cast<uintptr_t>(value));
+}
+
+static inline void invalid_parameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+void fn_00445D80(void* self) {
+    uint8_t* selfp = static_cast<uint8_t*>(self);
+
+    uint8_t* g1 = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    void* sub = ext_006AD940(as_ptr(lift_field<uint32_t>(g1, 0x26C)));
+    if (ext_00492550(sub) != 0) {
+        return;
+    }
+
+    uint8_t* g = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    uint32_t esi = lift_field<uint32_t>(g, 0x84);   // vector end
+    uint8_t* c = g + 0x7C;                          // container view (begin at +0x80, end at +0x84)
+
+    if (!(lift_field<uint32_t>(c, 4) <= esi)) {
+        invalid_parameter();
+    }
+
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(c, 4);
+        if (!(begin <= lift_field<uint32_t>(c, 8))) {
+            invalid_parameter();
+        }
+        if (esi == begin) {
+            break;
+        }
+        if (!(esi > lift_field<uint32_t>(c, 4))) {
+            invalid_parameter();
+        }
+
+        uint32_t ebx = esi - 4;
+        if (!(ebx < lift_field<uint32_t>(c, 8))) {
+            invalid_parameter();
+        }
+
+        uint8_t* slot = as_ptr(ebx);
+        uint32_t elem = lift_field<uint32_t>(slot, 0);
+        void* cast = ext_006A6E9E(as_ptr(elem), 0, &mem_00A2FC74, &mem_00A2E2BC, 0);
+
+        if (cast != nullptr) {
+            LRESULT sent = (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(
+                as_handle(lift_field<uint32_t>(selfp, 0x17C)), 0x110A, 0, 0);
+            uint32_t msgResult = static_cast<uint32_t>(sent);
+
+            if (!(esi > lift_field<uint32_t>(c, 4))) {
+                invalid_parameter();
+            }
+            if (!(ebx < lift_field<uint32_t>(c, 8))) {
+                invalid_parameter();
+            }
+            elem = lift_field<uint32_t>(slot, 0);   // re-read: SendMessage may have changed the vector
+            ext_0045D240(selfp + 0x15C, as_ptr(elem), msgResult);
+        }
+
+        if (!(esi > lift_field<uint32_t>(c, 4))) {
+            invalid_parameter();
+        }
+        esi = ebx;
+    }
+}
+} // namespace lift_00445D80
