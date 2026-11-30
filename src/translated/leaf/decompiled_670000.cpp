@@ -8022,3 +8022,23 @@ bool fn_00677900(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_00677900
+
+// [0x0067DF30]
+namespace lift_0067DF30 {
+// @name initRotationFromAxisAngle_0067DF30
+// @summary Builds a 3x3 identity, rotates it about the stack axis (3 floats) by angle, then copies the result into the padded matrix at self via ext_0067DB10.
+
+void ext_0067DAD0(void* self, float* out);
+void ext_00554420(void* self, const float* axis, float angle);
+void ext_0067DB10(void* self, const void* src);
+
+void fn_0067DF30(void* self, float a1, float a2, float a3, float a4) {
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    float axis[3] = {a1, a2, a3};
+    ext_0067DAD0(self, m);
+    ext_00554420(m, axis, a4);
+    ext_0067DB10(self, m);
+}
+} // namespace lift_0067DF30
