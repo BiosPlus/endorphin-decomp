@@ -5573,3 +5573,43 @@ void __thiscall fn_0078C1D0(void* self) {
     ext_00789670(self, savedPos);
 }
 } // namespace lift_0078C1D0
+
+// [0x0078C150]
+namespace lift_0078C150 {
+extern uint32_t __thiscall ext_0078C230(void* self, int32_t arg0);
+extern uint32_t __thiscall ext_00789670(void* self, uint32_t arg0);
+extern void __thiscall ext_007895C0(void* self, void* a1, uintptr_t a2);
+extern void __thiscall ext_0078C000(void* self, void* a1, void* a2);
+
+// @name StreamWrapper::seekAndRead16
+// @class StreamWrapper
+// @summary Seeks if not sequential and reads 16 bytes from stream into buffer at +0x3C, transforming into +0x2C.
+// @field StreamWrapper +0x18 int32_t field_0x18
+// @field StreamWrapper +0x24 int32_t field_0x24
+// @field StreamWrapper +0x28 int32_t field_0x28
+// @field StreamWrapper +0x2C uint32_t[4] field_0x2C
+// @field StreamWrapper +0x3C uint8_t[16] field_0x3C
+extern void __thiscall sub_0078C150(void* self, int32_t arg0) {
+    if (arg0 > lift_field<int32_t>(self, 0x28)) {
+        auto* out = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x2C);
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
+        return;
+    }
+
+    int32_t prev = lift_field<int32_t>(self, 0x24);
+    if (prev == -1 || prev != arg0 - 1 || lift_field<int32_t>(self, 0x18) != 1) {
+        uint32_t offset = ext_0078C230(self, arg0);
+        ext_00789670(self, offset);
+    }
+
+    void* buf3c = static_cast<uint8_t*>(self) + 0x3C;
+    void* buf2c = static_cast<uint8_t*>(self) + 0x2C;
+    ext_007895C0(self, buf3c, 0x10);
+    lift_field<int32_t>(self, 0x24) = arg0;
+    lift_field<int32_t>(self, 0x18) = 1;
+    ext_0078C000(self, buf3c, buf2c);
+}
+} // namespace lift_0078C150

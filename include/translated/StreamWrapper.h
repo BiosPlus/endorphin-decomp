@@ -12,8 +12,13 @@ struct StreamWrapper_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0078C1D0)
     // +0x8   void*                    field_0x08  (evidence: 0x00789670)
     // +0x14  void*                    field_0x14  (evidence: 0x00789670)
+    // +0x18  int32_t                  field_0x18  (evidence: 0x0078C150)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0078BEF0)
-    // +0x24  uint32_t                 field_0x24  (evidence: 0x0078BEF0)
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x0078C1D0)
+    // +0x24  int32_t                  field_0x24  (evidence: 0x0078C150) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0078BEF0) // CONFLICT: multiple definitions at +0x24
+    // +0x28  int32_t                  field_0x28  (evidence: 0x0078C150) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0078C1D0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  uint32_t[4]              field_0x2C  (evidence: 0x0078C150)
+    // +0x3C  uint8_t[16]              field_0x3C  (evidence: 0x0078C150)
 };
 } // namespace lifted_layout
