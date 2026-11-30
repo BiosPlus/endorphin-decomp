@@ -233,3 +233,89 @@ void __thiscall fn_005F3FD0(void* self, float arg) {
     }
 }
 } // namespace lift_005F3FD0
+
+// [0x005F3EE0]
+namespace lift_005F3EE0 {
+// @name EffectorGroup::vfunc_18
+// @class EffectorGroup
+// @summary Invokes vfunc_18 on each child effector in field_0x2c that is present in the active filter list (or all if no filter).
+// @field EffectorGroup +0x2C void* field_0x2c
+// @field EffectorGroup +0x30 void** field_0x30
+// @field EffectorGroup +0x34 void** field_0x34
+
+
+extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
+
+extern void* mem_00925134;
+extern void* mem_00B46790;
+
+void __thiscall EffectorGroup_vfunc_18(void* self) {
+    using InvalidParamFn = void (__cdecl*)();
+    using VFunc18 = void (__thiscall*)(void*);
+
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x2C;
+
+    void** first = lift_field<void**>(vec, 0x04);
+    if (first > lift_field<void**>(vec, 0x08)) {
+        invalid_param();
+    }
+
+    void** last = lift_field<void**>(vec, 0x08);
+    if (lift_field<void**>(vec, 0x04) > last) {
+        invalid_param();
+    }
+
+    for (void** it = first; ; ++it) {
+        if (vec == nullptr) {
+            invalid_param();
+        }
+        if (it == last) {
+            break;
+        }
+
+        void* filter = mem_00B46790;
+        bool should_call = true;
+        if (filter != nullptr) {
+            if (vec == nullptr) {
+                invalid_param();
+                filter = mem_00B46790;
+            }
+            if (it >= lift_field<void**>(vec, 0x08)) {
+                invalid_param();
+                filter = mem_00B46790;
+            }
+
+            void** filter_last = lift_field<void**>(filter, 0x08);
+            if (lift_field<void**>(filter, 0x04) > filter_last) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            void** filter_first = lift_field<void**>(filter, 0x04);
+            if (filter_first > lift_field<void**>(filter, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+
+            uint32_t found = ext_005F3E70(filter, filter_first, filter, filter_last, it, last);
+            invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+            should_call = (static_cast<uint8_t>(found) != 0);
+        }
+
+        if (should_call) {
+            if (vec == nullptr) {
+                invalid_param();
+            }
+            if (it >= lift_field<void**>(vec, 0x08)) {
+                invalid_param();
+            }
+            void* elem = *it;
+            void** vtable = *reinterpret_cast<void***>(elem);
+            VFunc18 fn = reinterpret_cast<VFunc18>(vtable[0x48 / sizeof(void*)]);
+            fn(elem);
+        }
+
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            invalid_param();
+        }
+    }
+}
+} // namespace lift_005F3EE0
