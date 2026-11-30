@@ -3765,3 +3765,104 @@ void fn_00455970(void* self, int32_t arg1, int32_t arg2) {
     invalidateRect(lift_field<HWND>(self, 0xe8), nullptr, TRUE);
 }
 } // namespace lift_00455970
+
+// [0x0045E570]
+namespace lift_0045E570 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern uint32_t ext_006A6E9E(uint32_t inptr, int32_t vfDelta, uint32_t srcType, uint32_t dstType, int32_t isReference);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern uint32_t ext_00594000(uint32_t castResult);
+// Known callee 0x00599F10: sub_00599F10 (21B, thiscall on the value returned by ext_00594000)
+extern int32_t ext_00599F10(uint32_t self);
+// Known callee 0x0043DCF0: TreeFindValue (Look up a 32-bit signed key in an embedded MSVC-style red-black tree at this+0xa4 and return the node value, or 0 if absent)
+extern uint32_t ext_0043DCF0(void* self, int32_t key);
+// _invalid_parameter_noinfo IAT slot (bounds-assert failure path)
+extern int mem_00925134;
+
+static uint32_t read_u32(uint32_t addr) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+static void write_u8(uint32_t addr, uint8_t value) {
+    *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr)) = value;
+}
+
+static void call_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+// @name Unknown::clearRangeFlagsAndMarkCastNodes
+// @class Unknown
+// @summary Clears the byte at node+0x35 for every non-null node in the chunked range at this+0xB0, then dynamic_casts each object in the iterator [arg+4, arg+8) and sets node+0x35 on the tree node found for the cast result.
+// @field Unknown +0xB4 DWORD rangeMap
+// @field Unknown +0xB8 DWORD rangeMapBase
+// @field Unknown +0xBC DWORD rangeFirst
+// @field Unknown +0xC0 DWORD rangeCount
+void fn_0045E570(void* self, uint32_t iterAddr) {
+    // Phase 1: range descriptor at self+0xB0.
+    //   +0x04 (self+0xB4) rangeMap, +0x08 (self+0xB8) rangeMapBase,
+    //   +0x0C (self+0xBC) rangeFirst, +0x10 (self+0xC0) rangeCount.
+    uint32_t i = lift_field<uint32_t>(self, 0xBC);
+    const uint32_t end = lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0);
+    if (i > end) {
+        call_invalid_parameter();
+    }
+
+    while (i != end) {
+        if (i >= end) {
+            call_invalid_parameter();
+        }
+
+        uint32_t blk = i >> 2;
+        const uint32_t slot = i & 3u;
+        const uint32_t mapBase = lift_field<uint32_t>(self, 0xB8);
+        if (mapBase <= blk) {
+            blk -= mapBase;
+        }
+
+        const uint32_t map = lift_field<uint32_t>(self, 0xB4);
+        const uint32_t row = read_u32(map + 4u * blk);
+        const uint32_t node = read_u32(row + 4u * slot);
+        if (node != 0) {
+            write_u8(node + 0x35, 0);
+        }
+
+        if (i >= lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0)) {
+            call_invalid_parameter();
+        }
+        ++i;
+    }
+
+    // Phase 2: iterator [iter+4, iter+8) over objects; dynamic_cast each one.
+    uint32_t it = read_u32(iterAddr + 4);
+    for (;;) {
+        const uint32_t stop = read_u32(iterAddr + 8);
+        if (read_u32(iterAddr + 4) > stop) {
+            call_invalid_parameter();
+        }
+        if (it == stop) {
+            break;
+        }
+        if (it >= read_u32(iterAddr + 8)) {
+            call_invalid_parameter();
+        }
+
+        const uint32_t obj = read_u32(it);
+        // RTTI: source type_info at 0x00A2E2D8, target type_info at 0x00A2FB54.
+        const uint32_t castResult = ext_006A6E9E(obj, 0, 0x00A2E2D8u, 0x00A2FB54u, 0);
+        if (castResult != 0) {
+            const uint32_t value = ext_00594000(castResult);
+            const int32_t key = ext_00599F10(value);
+            const uint32_t found = ext_0043DCF0(self, key);
+            if (found != 0) {
+                write_u8(found + 0x35, 1);
+            }
+        }
+
+        if (it >= read_u32(iterAddr + 8)) {
+            call_invalid_parameter();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_0045E570
