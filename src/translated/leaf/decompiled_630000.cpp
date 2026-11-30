@@ -4297,3 +4297,22 @@ void fn_0063DF00(void* self) {
     lift_field<float>(self, 0x40) = lift_field<float>(self, 0x40) * inv;
 }
 } // namespace lift_0063DF00
+
+// [0x00630E80] sub_00630E80 (24 bytes)
+namespace lift_00630E80 {
+// Known callee 0x00630E60: Unknown::NotifyAndReturnSubobjectF8 (Calls ext_00630580 on self, passes its result to ext_00693F40 on the subobject at self+0xF8, and returns that subobject's address.)
+extern void* ext_00630E60(void* self);
+// Known callee 0x00693FE0: Unknown::computeOrthoTriple_00693FE0 (Reads two floats (+0x00,+0x04) and two more (+0x08,+0x0C); writes three floats to out (sqrt-normalized pair with a near-zero fallback path).)
+extern void ext_00693FE0(void* self, float* out);
+
+// @name Unknown::computeOrthoTripleIntoField108
+// @class Unknown
+// @summary Notifies self to get subobject, computes an orthonormal triple from it into self+0x108, and returns &self+0x108.
+// @field Unknown +0x108 uint8_t field_0x108
+void* fn_00630E80(void* self) {
+    float* out = reinterpret_cast<float*>(static_cast<char*>(self) + 0x108);
+    void* sub = ext_00630E60(self);
+    ext_00693FE0(sub, out);
+    return out;
+}
+} // namespace lift_00630E80
