@@ -6507,3 +6507,29 @@ void __thiscall fn_0065C590(void* self, uint32_t arg0, uint32_t arg1, const floa
     ext_0065C3F0(self, src_mat);
 }
 } // namespace lift_0065C590
+
+// [0x0065C2C0]
+namespace lift_0065C2C0 {
+extern void* ext_007D8700(void*);
+extern uint32_t ext_007C9260(void*);
+extern void ext_007C9860(void*);
+extern void ext_007C9930(void*);
+
+// @name Unknown::releaseField8C
+// @class Unknown
+// @summary Removes and releases the object at +0x8C if non-null, then clears the pointer.
+// @field Unknown +0x8C void* field_0x8C
+void __thiscall sub_0065C2C0(void* self) {
+    void* obj = lift_field<void*>(self, 0x8C);
+    if (obj == nullptr) {
+        return;
+    }
+
+    if (ext_007C9260(ext_007D8700(obj)) != 0) {
+        ext_007C9860(ext_007D8700(lift_field<void*>(self, 0x8C)));
+    }
+
+    ext_007C9930(ext_007D8700(lift_field<void*>(self, 0x8C)));
+    lift_field<void*>(self, 0x8C) = nullptr;
+}
+} // namespace lift_0065C2C0
