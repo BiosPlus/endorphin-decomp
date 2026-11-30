@@ -4747,3 +4747,19 @@ void fn_0057E690(void* dst, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_0057E690
+
+// [0x0057E920] sub_0057E920 (60 bytes)
+namespace lift_0057E920 {
+// Known callee 0x0057E690: Unknown::fillRangeFromTemplate_0057E690 (Fills count 0x1C-byte elements starting at dst with copies of the template element at src (float triple at +0x00, ArrayBlock copy-assign at +0x0C); if a copy throws, destroys the elements already built and rethrows.)
+extern void ext_0057E690(void* dst, uint32_t count, const void* src);
+
+// @name Unknown::fillRangeFromTemplateEnd_0057E920
+// @summary Fills count 0x1C-byte elements at dst from the template at src via ext_0057E690, then returns the one-past-the-end pointer (dst + count * 0x1C).
+void* fn_0057E920(void* dst, uint32_t count, const void* src) {
+    ext_0057E690(dst, count, src);
+
+    // 32-bit wrapping multiply, matching the original lea/sub sequence.
+    const uint32_t byteOffset = count * 0x1Cu;
+    return static_cast<uint8_t*>(dst) + byteOffset;
+}
+} // namespace lift_0057E920
