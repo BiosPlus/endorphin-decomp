@@ -2079,3 +2079,47 @@ void sub_007D6B00(ObjectList* out, uintptr_t** bases, char* a2, char* a3, int n)
     } while (--n);
 }
 } // namespace lift_007D6B00
+
+// [0x007DFB60] sub_007DFB60 (186 bytes)
+namespace lift_007DFB60 {
+// @name Unknown::invokeSlotsOverTable_007DFB60
+// @class Unknown
+// @summary Calls virtual slots on the sub-object at self->+0x08->+0xB0: slot +0x0C with self->+0x04, slot +0x10 with self->+0x10, slot +0x0C with self->+0x14, +0x20, +0x2C; then slot +0x0C once per 12-byte entry of the table at self->+0x38 (offsets 0..0x600), then slot +0x0C with self->+0x38 and with self.
+// @field Unknown +0x04 uint32_t arg04
+// @field Unknown +0x08 void* owner
+// @field Unknown +0x10 uint32_t arg10
+// @field Unknown +0x14 uint32_t arg14
+// @field Unknown +0x20 uint32_t arg20
+// @field Unknown +0x2C uint32_t arg2C
+// @field Unknown +0x38 uint32_t tableBase
+void fn_007DFB60(void* self_v) {
+    using SlotFn = void(__thiscall*)(void*, uint32_t);
+    uint8_t* self = static_cast<uint8_t*>(self_v);
+
+    // Each call re-reads self->owner->+0xB0 (the sub-object) as the original does,
+    // then dispatches through the vtable slot at slot_off with one stack argument.
+    auto call_slot = [self](uintptr_t slot_off, uint32_t arg) {
+        uint8_t* owner = *reinterpret_cast<uint8_t**>(self + 0x08);
+        uint8_t* sub = *reinterpret_cast<uint8_t**>(owner + 0xB0);
+        SlotFn fn = reinterpret_cast<SlotFn>(*reinterpret_cast<uintptr_t*>(sub + slot_off));
+        fn(sub, arg);
+    };
+
+    call_slot(0x0C, *reinterpret_cast<uint32_t*>(self + 0x04));
+    call_slot(0x10, *reinterpret_cast<uint32_t*>(self + 0x10));
+    call_slot(0x0C, *reinterpret_cast<uint32_t*>(self + 0x14));
+    call_slot(0x0C, *reinterpret_cast<uint32_t*>(self + 0x20));
+    call_slot(0x0C, *reinterpret_cast<uint32_t*>(self + 0x2C));
+
+    uint32_t i = 0;
+    do {
+        uint32_t table = *reinterpret_cast<uint32_t*>(self + 0x38);
+        uint32_t entry = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(table) + i);
+        call_slot(0x0C, entry);
+        i += 0x0C;
+    } while (i <= 0x600);
+
+    call_slot(0x0C, *reinterpret_cast<uint32_t*>(self + 0x38));
+    call_slot(0x0C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+}
+} // namespace lift_007DFB60
