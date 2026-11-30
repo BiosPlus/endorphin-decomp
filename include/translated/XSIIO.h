@@ -12,6 +12,6 @@ namespace lifted_layout {
 struct XSIIO_Fields {
     // +0x1F8 void*                    field_0x1f8  (evidence: 0x00566720)
     // +0x214 uint8_t                  field_0x214  (evidence: 0x00566720)
-    // +0x494 void*                    field_0x494  (evidence: 0x00565D90, 0x00566D80)
+    // +0x494 void*                    field_0x494  (evidence: 0x00565D90, 0x005663A0, 0x00566D80)
 };
 } // namespace lifted_layout

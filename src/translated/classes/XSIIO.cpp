@@ -121,3 +121,32 @@ void __thiscall fn_00566720(void* self, const void* src) {
     ext_005650F0(self);
 }
 } // namespace lift_00566720
+
+// [0x005663A0] XSIIO::vfunc_14 (131 bytes)
+namespace lift_005663A0 {
+extern bool __thiscall ext_00564600(void* self, void* str);
+extern int __thiscall ext_007C56DC(void* scene);
+extern void __thiscall ext_00565FF0(void* self);
+extern int __thiscall ext_007C570C(void* scene);
+
+// @name XSIIO::vfunc_14
+// @class XSIIO
+// @summary Opens a scene from string, reads it, runs sub_00565FF0, and closes it; closes the scene before any exception escapes.
+// @field XSIIO +0x494 void* field_0x494
+void fn_005663A0(void* self, void* str) {
+    if (!ext_00564600(self, str)) {
+        return;
+    }
+
+    try {
+        void* scene = lift_field<void*>(self, 0x494);
+        ext_007C56DC(scene);
+        ext_00565FF0(self);
+    } catch (...) {
+        ext_007C570C(lift_field<void*>(self, 0x494));
+        throw;
+    }
+
+    ext_007C570C(lift_field<void*>(self, 0x494));
+}
+} // namespace lift_005663A0
