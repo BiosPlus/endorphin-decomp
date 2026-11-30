@@ -49,3 +49,30 @@ void __thiscall fn_004AFE10(void* self) {
     ext_004AF870(child, a14, v74, a54);
 }
 } // namespace lift_004AFE10
+
+// [0x004AFE30] ChangeSecondarySelectionCommand::vfunc_2 (21 bytes)
+namespace lift_004AFE30 {
+// Known callee 0x004AF870: Unknown::assignAndDispatch_004AF870 (Copies a1 into the +0x08 sub-object, stores a1 at +0x04, copies a2 into the +0x104 sub-object, calls slot 1 on the object at +0x04 passing the +0x104 sub-object, then dispatches slots 10/9 on +0x104 with the u32 at +0x120.)
+extern void ext_004AF870(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+
+// @name ChangeSecondarySelectionCommand::vfunc_2
+// @class ChangeSecondarySelectionCommand
+// @summary Forwards this command's field_0x74 value and the field_0x14/field_0x34 sub-object addresses to fn_004AF870 on the child object at +0x10.
+// @field ChangeSecondarySelectionCommand +0x10 void* child
+// @field ChangeSecondarySelectionCommand +0x14 uint8_t field_0x14
+// @field ChangeSecondarySelectionCommand +0x34 uint8_t field_0x34
+// @field ChangeSecondarySelectionCommand +0x74 uint32_t field_0x74
+void fn_004AFE30(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    uint32_t field74 = *reinterpret_cast<uint32_t*>(s + 0x74);
+    uint8_t* sub14 = s + 0x14;
+    uint8_t* sub34 = s + 0x34;
+    void* child = *reinterpret_cast<void**>(s + 0x10);
+
+    ext_004AF870(child,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub14)),
+                field74,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub34)));
+}
+} // namespace lift_004AFE30
