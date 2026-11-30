@@ -398,7 +398,7 @@ struct Unknown_Fields {
     // +0x4   float                    m01  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    m_begin  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  member[0x28]  (evidence: 0x00466910) // CONFLICT: multiple definitions at +0x4
-    // +0x4   std::string              name  (evidence: 0x00503BC0, 0x00506D40, 0x005088D0, 0x005DC650) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              name  (evidence: 0x00503BC0, 0x00506D40, 0x00506ED0, 0x005088D0, 0x005DC650) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    nameVector  (evidence: 0x00589590) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t[0x1c]            name_str  (evidence: 0x0051C640) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 next  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
@@ -1348,6 +1348,7 @@ struct Unknown_Fields {
     // +0x30  float                    a_col3_row0  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x30
     // +0x30  void** field_0x30 (entry pointer array)  (evidence: 0x006DE770) // CONFLICT: multiple definitions at +0x30
     // +0x30  float                    block_0x30[14]  (evidence: 0x00547E50) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    container  (evidence: 0x00506ED0) // CONFLICT: multiple definitions at +0x30
     // +0x30  void**                   elements_end  (evidence: 0x00665B80) // CONFLICT: multiple definitions at +0x30
     // +0x30  DWORD                    entriesEnd  (evidence: 0x00558FE0) // CONFLICT: multiple definitions at +0x30
     // +0x30  DWORD                    field_0x30  (evidence: 0x00518030, 0x0051C5A0, 0x0051CCC0, 0x005B5260, 0x006AD1D0) // CONFLICT: multiple definitions at +0x30

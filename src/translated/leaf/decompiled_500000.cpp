@@ -8529,3 +8529,44 @@ void fn_005069B0(void* self) {
     lift_field<void*>(self, 0x0C) = nullptr;
 }
 } // namespace lift_005069B0
+
+// [0x00506ED0] sub_00506ED0 (121 bytes)
+namespace lift_00506ED0 {
+// Known callee 0x00517530: Container::replaceChild (Finds oldChild in the pointer list, replaces it with newChild (setting its parent), destroys the old one, then calls global helpers.)
+extern void ext_00517530(void* self, void* oldChild, void* newChild);
+// Known callee 0x00506BD0: DispatchNamedCallback_00506BD0 (Looks up key in the static registry map; if found, invokes the stored callback with arg2. If not found and flag is set, builds a StringExceptionWithMember from key and throws it.)
+// Returns the object produced by the dispatch (eax in the original asm).
+extern void* ext_00506BD0(const void* key, const void* arg2, uint8_t flag);
+// MSVCP80 std::string::operator= import slot. The copy-assign is expressed below as a real std::string assignment.
+extern int mem_00924FDC;
+// Metadata-only references (listed in CALLEES / RDATA_CONSTANTS but never touched by the bytes).
+// They are address-taken only below; nothing is called or read.
+extern void ext_004275E0();
+extern void ext_0063EFE0();
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+extern int mem_00A9FA6C;
+
+// @name Unknown::setNameAndReparent
+// @class Unknown
+// @summary Copies the name string into this object; if a parent container is set, dispatches the name, copies the name into the result, and swaps it into the parent in place of this object.
+// @field Unknown +0x04 std::string name
+// @field Unknown +0x30 void* container
+void fn_00506ED0(void* self, const void* key) {
+    (void)&mem_00924FDC;
+    // Address-only references for metadata callees/globals; no runtime effect.
+    (void)&ext_004275E0;
+    (void)&ext_0063EFE0;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+    (void)&mem_00A9FA6C;
+
+    lift_field<std::string>(self, 0x04) = *static_cast<const std::string*>(key);
+
+    if (lift_field<void*>(self, 0x30) != nullptr) {
+        void* child = ext_00506BD0(key, nullptr, 1);
+        lift_field<std::string>(child, 0x04) = *static_cast<const std::string*>(key);
+        ext_00517530(lift_field<void*>(self, 0x30), self, child);
+    }
+}
+} // namespace lift_00506ED0
