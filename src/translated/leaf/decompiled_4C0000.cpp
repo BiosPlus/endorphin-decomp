@@ -6068,3 +6068,47 @@ void* fn_004CF9D0(void* self, const void* str_arg) {
     return self;
 }
 } // namespace lift_004CF9D0
+
+// [0x004C9380]
+namespace lift_004C9380 {
+extern void* ext_004C30D0(void* self, const void* str_arg);
+extern void ext_004C8340(void* self);
+extern void* mem_00924FE8;
+
+// @name NMData::SeverEventData::SeverEventData
+// @class NMData::SeverEventData
+// @summary Constructs a SeverEventData derived from AnimationEventData, installs vtables, default-constructs std::string at +0x180, zeroes +0x19C, and calls vfunc_90.
+// @field NMData::SeverEventData +0x00 uint32_t field_0x00
+// @field NMData::SeverEventData +0x04 uint32_t field_0x04
+// @field NMData::SeverEventData +0x08 uint32_t field_0x08
+// @field NMData::SeverEventData +0x0C uint32_t field_0x0C
+// @field NMData::SeverEventData +0x150 uint32_t field_0x150
+// @field NMData::SeverEventData +0x154 uint32_t field_0x154
+// @field NMData::SeverEventData +0x158 uint32_t field_0x158
+// @field NMData::SeverEventData +0x180 uint8_t field_0x180
+// @field NMData::SeverEventData +0x19C uint32_t field_0x19C
+
+static inline void store_u32(void* base, std::size_t off, std::uint32_t value) {
+    std::memcpy(static_cast<std::uint8_t*>(base) + off, &value, sizeof(value));
+}
+
+void* fn_004C9380(void* self, const void* str_arg) {
+    ext_004C30D0(self, str_arg);
+
+    store_u32(self, 0x00, 0x00945DA4u);
+    store_u32(self, 0x04, 0x00945D5Cu);
+    store_u32(self, 0x08, 0x00945D1Cu);
+    store_u32(self, 0x0C, 0x00945CCCu);
+    store_u32(self, 0x150, 0x00945CB4u);
+    store_u32(self, 0x154, 0x00945CA4u);
+    store_u32(self, 0x158, 0x00945C78u);
+
+    auto string_ctor = reinterpret_cast<void (*)(void*)>(mem_00924FE8);
+    string_ctor(static_cast<std::uint8_t*>(self) + 0x180);
+
+    store_u32(self, 0x19C, 0u);
+    ext_004C8340(self);
+
+    return self;
+}
+} // namespace lift_004C9380
