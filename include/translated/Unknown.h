@@ -607,6 +607,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t                  arrayA  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  array_0x08  (evidence: 0x00536A30, 0x005430B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    b  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x8
+    // +0x8   double*                  begin  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x8
     // +0x8   void**                   begin  (evidence: 0x00412EC0, 0x00543220) // CONFLICT: multiple definitions at +0x8
     // +0x8   char* field_0x08 (owned string pointer, replaced on each call)  (evidence: 0x007110C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (payload passed to recursive call)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x8
@@ -817,6 +818,7 @@ struct Unknown_Fields {
     // +0xC   void* entries[] (chunk pointers, 4 bytes each)  (evidence: 0x007842E0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 embedded_array_base  (evidence: 0x006E99C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  embedded_obj_0C[4]  (evidence: 0x0043BB40) // CONFLICT: multiple definitions at +0xC
+    // +0xC   double*                  end  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    end  (evidence: 0x0051F730, 0x00557820) // CONFLICT: multiple definitions at +0xC
     // +0xC   void**                   end  (evidence: 0x00412EC0, 0x00543220) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0C (capacity end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0xC
@@ -2064,6 +2066,7 @@ struct Unknown_Fields {
     // +0x54  uint8_t                  field_0x54  (evidence: 0x00491150, 0x00610D10, 0x00624B70, 0x006275A0, 0x00662FB0, 0x00689E20, 0x006B6320, 0x006D0370, 0x007DDF30) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    field_0x54  (evidence: 0x004584C0, 0x00458650, 0x00458670, 0x00458840, 0x00458A00, 0x00458C00, 0x0045C130, 0x0045C260, 0x00486520, 0x004E51E0, 0x004F1D90, 0x006A92F0, 0x006AAC90, 0x006ABF70, 0x006B0EC0, 0x006B49C0, 0x006B4CB0, 0x006B4E70, 0x006B63B0, 0x006B6F70, 0x0070CBF0, 0x0071E380, 0x0079D7C0) // CONFLICT: multiple definitions at +0x54
     // +0x54  PtrVectorHolder          holder_54  (evidence: 0x004AFD40) // CONFLICT: multiple definitions at +0x54
+    // +0x54  float                    max_val  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t field_0x54 (embedded StringMapTree, passed as self to insertNewOrThrow; address only)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x54
     // +0x54  DWORD*                   stringTable  (evidence: 0x006E7440) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 value_0x54  (evidence: 0x006B84A0) // CONFLICT: multiple definitions at +0x54
@@ -2099,6 +2102,7 @@ struct Unknown_Fields {
     // +0x58  DWORD                    field_58  (evidence: 0x007AEEB0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 itemBegin  (evidence: 0x0041AB80) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    listener  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x58
+    // +0x58  float                    min_val  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              path  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x58
     // +0x58  void*                    selfNode2  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              strField_58  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x58

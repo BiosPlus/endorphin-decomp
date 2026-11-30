@@ -4554,3 +4554,53 @@ extern uint32_t sub_0051F440(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return arg3 - static_cast<uint32_t>(count * 0xC0);
 }
 } // namespace lift_0051F440
+
+// [0x00511870]
+namespace lift_00511870 {
+// @name sub_00511870
+// @class Unknown
+// @summary Perturbs a vector element at idx by Gaussian noise scaled by stddev and clamps to [field_0x58, field_0x54]
+// @field Unknown +0x08 double* begin
+// @field Unknown +0x0c double* end
+// @field Unknown +0x54 float max_val
+// @field Unknown +0x58 float min_val
+
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00AEBE94;
+extern double __thiscall ext_00695460(void* self);
+
+void __thiscall sub_00511870(void* self, uint32_t idx, double stddev) {
+    auto invalid_param = reinterpret_cast<void (*)()>(mem_00925134);
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x8);
+    if (begin == 0 || idx >= static_cast<uint32_t>((lift_field<int32_t>(self, 0xc) - static_cast<int32_t>(begin)) >> 3)) {
+        invalid_param();
+    }
+
+    double* data = lift_field<double*>(self, 0x8);
+    double cur = data[idx];
+    double val = cur;
+
+    if (stddev > 0.0) {
+        void* rng = reinterpret_cast<void*>(mem_00AEBE94);
+        double g = ext_00695460(rng);
+        val = g * stddev + cur;
+
+        double max_val = static_cast<double>(lift_field<float>(self, 0x54));
+        double min_val = static_cast<double>(lift_field<float>(self, 0x58));
+        if (val < min_val) {
+            val = min_val;
+        } else if (val > max_val) {
+            val = max_val;
+        }
+    }
+
+    begin = lift_field<uint32_t>(self, 0x8);
+    if (begin == 0 || idx >= static_cast<uint32_t>((lift_field<int32_t>(self, 0xc) - static_cast<int32_t>(begin)) >> 3)) {
+        invalid_param();
+    }
+
+    lift_field<double*>(self, 0x8)[idx] = val;
+}
+} // namespace lift_00511870
