@@ -8400,3 +8400,54 @@ void* fn_0040CE00(void* self) {
     return self;
 }
 } // namespace lift_0040CE00
+
+// [0x0040D510] sub_0040D510 (153 bytes)
+namespace lift_0040D510 {
+// Known callee 0x0040C050: Unknown::init_0040C050 (base init, thiscall, one stack arg 0x250)
+extern void ext_0040C050();
+// Known callee 0x004101B0: CColorStatic::CColorStatic (thiscall ctor body, returns this)
+extern void ext_004101B0();
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E();
+// IAT slot 0x00924FE4: MSVCP80 basic_string(const char*) ctor (__thiscall, one stack arg, callee-clean)
+extern int mem_00924FE4;
+
+typedef void(__thiscall* PFN_StrCtorCStr)(void* self, const char* text);
+
+// @name Unknown::initWithColorStatics_0040D510
+// @class Unknown
+// @summary Initializes base object, sets vtable, constructs a std::string at +0x340 from a literal, sets a flag byte at +0x35C, constructs two CColorStatic sub-objects at +0x360 and +0x3C4, and a vtable-bearing sub-object at +0x428 via ext_006A5C6E; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x340 uint8_t field_0x340
+// @field Unknown +0x35c uint8_t field_0x35c
+// @field Unknown +0x360 uint8_t field_0x360
+// @field Unknown +0x3c4 uint8_t field_0x3c4
+// @field Unknown +0x428 uint32_t vtable_0x428
+//
+// Notes:
+//  - MSVC SEH frame setup/teardown (fs:[0] chain, state slot writes) is compiler plumbing and is not reproduced.
+//  - ext_0040C050 is called thiscall with ECX = self and one stack arg (0x250); the void(void) extern
+//    cannot express that, so the differential leaf test is authoritative for that call.
+//  - ext_004101B0 is called with ECX = self+0x360 and self+0x3C4; likewise not expressible here.
+//  - ext_006A5C6E is called with ECX = self+0x428.
+void* fn_0040D510(void* self) {
+    ext_0040C050();                                    // base init on self (ECX = self, push 0x250)
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092B324;     // vtable
+
+    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+    auto strCtor = *reinterpret_cast<PFN_StrCtorCStr*>(&mem_00924FE4);
+    strCtor(static_cast<uint8_t*>(self) + 0x340, literal);
+
+    lift_field<uint8_t>(self, 0x35C) = 1;              // flag set to TRUE
+
+    ext_004101B0();                                    // sub-object at self+0x360 (ECX = self+0x360)
+
+    ext_004101B0();                                    // sub-object at self+0x3C4 (ECX = self+0x3C4)
+
+    ext_006A5C6E();                                    // sub-object at self+0x428 (ECX = self+0x428)
+    lift_field<uint32_t>(self, 0x428) = 0x00929E0C;    // sub-object vtable
+
+    return self;                                       // original returns this in EAX
+}
+} // namespace lift_0040D510
