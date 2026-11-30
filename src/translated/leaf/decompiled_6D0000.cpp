@@ -5893,3 +5893,66 @@ extern int32_t __fastcall fn_006DE4F0(uint8_t* self, void* /*edx*/, void* child)
     return static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)) - 1;
 }
 } // namespace lift_006DE4B0
+
+// [0x006DE060] sub_006DE060 (207 bytes)
+namespace lift_006DE060 {
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+// Thiscall: `this` passed in ECX.
+extern void __thiscall ext_006D2160(void* self);
+// Known callee 0x006DE3F0: SlotRef::setOrRelease (Swaps the refcounted object held at +0x14 for newObj (or releases it when newObj is null), adjusting the refcount at object +0xa0.)
+extern void __thiscall ext_006DE3F0(void* self, void* newObj);
+// Known callee 0x006DEAB0: Unknown::ClearAndRelease (Clears indexed items via vtable, resets embedded buffer at +0x20, and releases/unlinks owned objects at +0x38, +0x3c, +0x40.)
+extern void __thiscall ext_006DEAB0(void* self);
+// Known callee 0x006E5750: applyFlagsAndDispatchItems (OR a flag word into this->+0x98 object, bump counters, then if its enable byte is set call item handlers in reverse order and finish via ext_006E5730.)
+extern void __thiscall ext_006E5750(void* self, uint32_t flags);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+// Known callee 0x006D2200: DynArray::removeAt (Removes element at index by shifting subsequent elements down and decrementing count.)
+extern void __fastcall ext_006D2200(void* self, void* edx, int32_t index);
+// Vtable constant 0x00993C30 written into the object's first dword.
+extern int mem_00993C30;
+
+// @name Unknown::destructorBody_006DE060
+// @class Unknown
+// @summary Destructor body: installs vtable, runs applyFlagsAndDispatchItems(this, 2), releases the object at +0x98 if present, calls ClearAndRelease, removes this from the list at +0x50, clears slot via setOrRelease(null), and resets the sub-object at +0x20.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x98 void* field_0x98
+void fn_006DE060(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00993C30u;
+    (void)&mem_00993C30;
+
+    ext_006E5750(self, 2u);
+
+    void* const inner = lift_field<void*>(self, 0x98);
+    if (inner != nullptr) {
+        ext_006D2160(static_cast<uint8_t*>(inner) + 0x28);
+        ext_006D2160(static_cast<uint8_t*>(inner) + 0x10);
+        ext_006A5C5C(inner);
+        lift_field<void*>(self, 0x98) = nullptr;
+    }
+
+    ext_006DEAB0(self);
+
+    // Remove `self` from the DynArray embedded at list+0x20
+    // (count at +0x00 of the array, element buffer at +0x10).
+    void* const list = lift_field<void*>(self, 0x50);
+    if (list != nullptr) {
+        void* const arr = static_cast<uint8_t*>(list) + 0x20;
+        const int32_t count = lift_field<int32_t>(arr, 0x00);
+        if (count > 0) {
+            void** const buf = lift_field<void**>(arr, 0x10);
+            for (int32_t idx = 0; idx < count; ++idx) {
+                if (buf[idx] == self) {
+                    ext_006D2200(arr, nullptr, idx);
+                    break;
+                }
+            }
+        }
+    }
+
+    ext_006DE3F0(self, nullptr);
+
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x20);
+}
+} // namespace lift_006DE060
