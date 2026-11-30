@@ -4495,3 +4495,42 @@ void fn_004C5010(void* self, float scale) {
     ext_0067DB10(self, m);
 }
 } // namespace lift_004C5010
+
+// [0x004C5120]
+namespace lift_004C5120 {
+extern void ext_0067B7F0(void* self);
+extern void ext_0067DE10(void* self);
+extern void ext_004C5010(void* self, float scale);
+extern void ext_004C0340();
+extern uint32_t mem_00B40640;
+
+// @name Unknown::setAxisAngleFromVector3
+// @class Unknown
+// @summary Copies a vec3, takes its length, normalizes it, writes it via a vtable accessor on the sub-object at +0x4, then resets/scales matrices and sets the global flag.
+// @field Unknown +0x04 void* subObject
+void fn_004C5120(void* self, const float* vec) {
+    float v[3] = { vec[0], vec[1], vec[2] };
+    float len = std::sqrt(vec[1] * vec[1] + vec[0] * vec[0] + vec[2] * vec[2]);
+    ext_0067B7F0(v);
+
+    char* sub = reinterpret_cast<char*>(self) + 4;
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    using Fn = float* (__thiscall*)(void*, uint32_t);
+    using Fn2 = void* (__thiscall*)(void*, uint32_t);
+    using Fn3 = void* (__thiscall*)(void*, uint32_t, float);
+    float* out = reinterpret_cast<Fn>(vtbl[3])(sub, mem_00B40640);
+    out[0] = v[0];
+    out[1] = v[1];
+    out[2] = v[2];
+
+    vtbl = *reinterpret_cast<void***>(sub);
+    void* m = reinterpret_cast<Fn2>(vtbl[3])(sub, mem_00B40640);
+    ext_0067DE10(m);
+
+    vtbl = *reinterpret_cast<void***>(sub);
+    void* m2 = reinterpret_cast<Fn3>(vtbl[3])(sub, mem_00B40640, len);
+    ext_004C5010(m2, len);
+
+    ext_004C0340();
+}
+} // namespace lift_004C5120
