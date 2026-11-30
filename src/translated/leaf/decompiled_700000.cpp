@@ -7384,3 +7384,91 @@ extern uint8_t __cdecl fn_00705960(const char* src, void* out1, void* out2, void
     return 1;
 }
 } // namespace lift_00705960
+
+// [0x0070E870]
+namespace lift_0070E870 {
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_00787430(
+    void* self,
+    uint32_t a0,
+    uint32_t a1,
+    uint32_t a2,
+    uint32_t a3,
+    uint32_t a4,
+    uint32_t a5,
+    uint32_t a6,
+    uint32_t a7);
+extern void __thiscall ext_006D2250(void* self);
+
+// @name Unknown::resetFields_0070E870
+// @class Unknown
+// @summary Resets string fields, initializes 4x double-vector/quaternion/scale blocks to defaults, and frees two buffers.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xF8 void* field_0xF8
+// @field Unknown +0x148 void* field_0x148
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x188 void* field_0x188
+// @field Unknown +0x1A8 void* field_0x1A8
+// @field Unknown +0x1C8 void* field_0x1C8
+// @field Unknown +0x1E8 void* field_0x1E8
+// @field Unknown +0x208 void* field_0x208
+// @field Unknown +0x228 void* field_0x228
+// @field Unknown +0x248 void* field_0x248
+// @field Unknown +0x268 uint8_t field_0x268
+// @field Unknown +0x270 void* field_0x270
+// @field Unknown +0x290 void* field_0x290
+// @field Unknown +0x2B0 void* field_0x2B0
+// @field Unknown +0x2D0 void* field_0x2D0
+// @field Unknown +0x2E8 void* field_0x2E8
+void __thiscall fn_0070E870(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    const char* defaultStr = reinterpret_cast<const char*>(0x00B5D2C0u);
+
+    lift_field<uint32_t>(base, 0x08) = 0;
+    ext_006B9EC0(base + 0x0C, defaultStr);
+
+    lift_field<uint32_t>(base, 0x5C) = 0;
+    ext_006B9EC0(base + 0x60, defaultStr);
+    ext_006B9EC0(base + 0xAC, defaultStr);
+    ext_006B9EC0(base + 0xF8, defaultStr);
+
+    lift_field<uint32_t>(base, 0x58) = 1;
+
+    static constexpr uint32_t kZeroOne[8] = {0, 0, 0, 0, 0, 0, 0, 0x3FF00000u};
+    static constexpr uint32_t kAllOnes[8] = {
+        0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u};
+
+    auto initVec = [&](uint32_t offset, const uint32_t (&vals)[8]) {
+        ext_00787430(
+            base + offset,
+            vals[0], vals[1], vals[2], vals[3],
+            vals[4], vals[5], vals[6], vals[7]);
+    };
+
+    initVec(0x168, kZeroOne);
+    initVec(0x148, kZeroOne);
+    initVec(0x188, kAllOnes);
+
+    initVec(0x1C8, kZeroOne);
+    initVec(0x1A8, kZeroOne);
+    initVec(0x1E8, kAllOnes);
+
+    initVec(0x228, kZeroOne);
+    initVec(0x208, kZeroOne);
+    initVec(0x248, kAllOnes);
+
+    lift_field<uint8_t>(base, 0x268) = 0;
+
+    initVec(0x290, kZeroOne);
+    initVec(0x270, kZeroOne);
+    initVec(0x2B0, kAllOnes);
+
+    ext_006D2250(base + 0x2D0);
+    ext_006D2250(base + 0x2E8);
+}
+} // namespace lift_0070E870
