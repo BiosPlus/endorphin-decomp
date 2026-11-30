@@ -2369,3 +2369,43 @@ int fn_007AF8B0(void* self, uint32_t key) {
     return h(self, key);
 }
 } // namespace lift_007AF8B0
+
+// [0x007AB380]
+namespace lift_007AB380 {
+// @name Unknown::visitAndForwardIds_007AB380
+// @class Unknown
+// @summary Visits self with the flag at +0x84 cleared, and if the flag was set and src reports more than one element, builds a temporary helper and forwards src's ids through it.
+// @field Unknown +0x84 uint8_t field_0x84
+
+extern uint8_t __fastcall ext_007856F0(void* self, void* edx, void* src, uint8_t recurse);
+extern void* __thiscall ext_007AE190(void* self);
+extern void __thiscall ext_00785450(void* self, void* arg);
+extern void __thiscall ext_00785480(void* self, void* arg);
+extern void __fastcall ext_007AE3C0(void* self, void* edx, void* container, int32_t unused);
+extern void __fastcall ext_007AE1F0(void* self);
+
+extern uint8_t __thiscall fn_007AB380(void* self, void* src, uint8_t recurse) {
+    uint8_t saved = lift_field<uint8_t>(self, 0x84);
+    lift_field<uint8_t>(self, 0x84) = 0;
+
+    uint8_t result = ext_007856F0(self, nullptr, src, recurse);
+
+    if (saved != 0) {
+        void** vtbl = *reinterpret_cast<void***>(src);
+        int32_t count = reinterpret_cast<int32_t (*)(void*)>(vtbl[5])(src);
+        if (count > 1) {
+            // Stack slot for the temporary at esp+0x14. Upper bound taken from the
+            // frame span; the real object size is not recovered.
+            alignas(8) uint8_t tmp[0x74];
+            ext_007AE190(tmp);
+            ext_00785450(tmp, reinterpret_cast<uint8_t*>(self) + 0x10);
+            ext_00785480(tmp, reinterpret_cast<uint8_t*>(self) + 0x18);
+            ext_007AE3C0(tmp, nullptr, src, static_cast<int32_t>(recurse));
+            lift_field<uint8_t>(self, 0x84) = saved;
+            ext_007AE1F0(tmp);
+        }
+    }
+
+    return result;
+}
+} // namespace lift_007AB380

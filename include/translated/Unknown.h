@@ -1882,7 +1882,7 @@ struct Unknown_Fields {
     // +0x84  float                    field_0x84  (evidence: 0x00607F90, 0x00622B40, 0x0062E290) // CONFLICT: multiple definitions at +0x84
     // +0x84  std::string              field_0x84  (evidence: 0x00465960) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t                 field_0x84  (evidence: 0x00422B20, 0x006080D0, 0x006B7DC0, 0x0070AD00) // CONFLICT: multiple definitions at +0x84
-    // +0x84  uint8_t                  field_0x84  (evidence: 0x0056B360) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint8_t                  field_0x84  (evidence: 0x0056B360, 0x007AB380) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t*                 field_0x84  (evidence: 0x005872C0) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t[]                field_0x84  (evidence: 0x004030F0, 0x0040BE90, 0x0040C300) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_0x84  (evidence: 0x005867A0) // CONFLICT: multiple definitions at +0x84
