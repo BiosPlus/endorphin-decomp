@@ -6064,3 +6064,30 @@ int32_t fn_0044B3C0(void* self, int32_t arg1) {
     return 0;
 }
 } // namespace lift_0044B3C0
+
+// [0x0044C030] sub_0044C030 (53 bytes)
+namespace lift_0044C030 {
+extern void ext_0044BCF0();
+// Known callee 0x00530820: Unknown::updateKeyedCacheUnderLock (Compares (p2,p3) against the cached key at self+0x14/0x18 and, if changed, updates the cache under a lock (fast path) or via helper-object dispatch (slow path).)
+extern void ext_00530820(void* self, uint32_t p1, uint32_t p2, uint32_t p3);
+
+// @name Unknown::forwardToKeyedCacheIfFlagged
+// @class Unknown
+// @summary Calls the 0x0044BCF0 helper, then if any of the flag bytes at +0x76/+0x77/+0x78 is set, forwards the three stack args to the sub-object at +0x68 via updateKeyedCacheUnderLock.
+// @field Unknown +0x68 void* subObj
+// @field Unknown +0x76 uint8_t flag76
+// @field Unknown +0x77 uint8_t flag77
+// @field Unknown +0x78 uint8_t flag78
+void fn_0044C030(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    // ECX (self) is passed through unchanged to ext_0044BCF0 (thiscall).
+    ext_0044BCF0();
+
+    auto* base = static_cast<uint8_t*>(self);
+    if (base[0x76] == 0 && base[0x77] == 0 && base[0x78] == 0) {
+        return;
+    }
+
+    void* subObj = *reinterpret_cast<void**>(base + 0x68);
+    ext_00530820(subObj, a1, a2, a3);
+}
+} // namespace lift_0044C030
