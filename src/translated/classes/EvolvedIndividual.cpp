@@ -265,3 +265,24 @@ void fn_00507ED0(void* self, void* arg0) {
     ext_00517C80(self, arg0);
 }
 } // namespace lift_00507ED0
+
+// [0x00507F10] EvolvedIndividual::vfunc_3 (60 bytes)
+namespace lift_00507F10 {
+// Known callee 0x0067EF60: setNamedFloatChildren_0067EF60 (If the global object at 0x00B59E70 has its flag byte (+4) set, formats the float's bit pattern as 8 hex digits, assigns that string as the name of the child found under self by name1, then sets the float value of the child found under self by name2.)
+extern void ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+// Known callee 0x00517140: Individual::vfunc_3 (Serializes each child object in the vector at +0x10 by creating a child node via ext_006404E0 and invoking vfunc +0x58.)
+extern void ext_00517140(void* self, void* arg0);
+extern uint32_t mem_00A9F64C;
+extern uint32_t mem_00A9F48C;
+
+// @name EvolvedIndividual::vfunc_3
+// @class EvolvedIndividual
+// @summary Pushes this object's double field at +0x20 (as float) with two global name ids to the child setter 0x0067EF60, then serializes children via Individual::vfunc_3.
+// @field EvolvedIndividual +0x20 double field_0x20
+void fn_00507F10(void* self, void* arg0) {
+    double src = lift_field<double>(self, 0x20);
+    float value = static_cast<float>(src);
+    ext_0067EF60(self, value, mem_00A9F48C, mem_00A9F64C);
+    ext_00517140(self, arg0);
+}
+} // namespace lift_00507F10
