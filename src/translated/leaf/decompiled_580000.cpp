@@ -5343,3 +5343,105 @@ void fn_0058AD80(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_0058AD80
+
+// [0x00589D40] sub_00589D40 (229 bytes)
+namespace lift_00589D40 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x00589CC0: LookupAndInvokeWithStringKey_00589CC0 (Copies the std::string at self+0x04 into a temporary, looks it up via ext_00589190, invokes the entry's vtable slot 21 with self, destroys the temporary, and returns the entry.)
+extern void* ext_00589CC0(void* self);
+// Known callee 0x00587920: Node::addChild (Adds a child node, optionally appending to the list at +0x6c, sets its parent, inserts it uniquely into +0x7c, updates depths, and sets its sibling index at +0x9c.)
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
+extern int mem_00925134;
+
+namespace lift_00589D40 {
+namespace {
+struct CheckedIter {
+    void* owner;   // +0x00
+    void* owner2;  // +0x04
+    void* cur;     // +0x08
+};
+
+void InvalidParameter() {
+    auto handler = *reinterpret_cast<void (**)()>(&mem_00925134);
+    handler();
+}
+
+uintptr_t Addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+void CheckRange(void* first, void* last) {
+    if (Addr(first) > Addr(last)) {
+        InvalidParameter();
+    }
+}
+
+bool IsSentinel(void* p) {
+    switch (Addr(p)) {
+        case 0xb53a34:
+        case 0xb53b30:
+        case 0xb53ab0:
+        case 0xb53a70:
+        case 0xb53af0:
+            return true;
+        default:
+            return false;
+    }
+}
+} // namespace
+
+// @name Node::addChildrenFromRange_00589D40
+// @class Node
+// @summary Unless arg is one of five sentinel values, walks the checked vector at arg+0x24, looks up each element via ext_00589CC0, and adds the result as a child via Node::addChild(this, child, 1).
+// @field Arg +0x24 uint8_t[12] vec_0x24 (checked vector: +0x04 begin, +0x08 end)
+void __thiscall fn_00589D40(void* self, void* arg) {
+    if (IsSentinel(arg)) {
+        return;
+    }
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(arg) + 0x24;
+    void* first = *reinterpret_cast<void**>(vec + 0x04);
+    CheckRange(first, *reinterpret_cast<void**>(vec + 0x08));
+
+    CheckedIter beginIter{vec, vec, first};
+    ext_00427A60(&beginIter);
+
+    void* last = *reinterpret_cast<void**>(vec + 0x08);
+    CheckRange(*reinterpret_cast<void**>(vec + 0x04), last);
+
+    CheckedIter endIter{vec, vec, last};
+    ext_00427A60(&endIter);
+
+    for (;;) {
+        void* owner2 = beginIter.owner2;
+        if (!owner2 || owner2 != endIter.owner2) {
+            InvalidParameter();
+        }
+        void* cur = beginIter.cur;
+        if (Addr(cur) >= Addr(endIter.cur)) {
+            break;
+        }
+        if (!owner2) {
+            InvalidParameter();
+        }
+        if (Addr(cur) >= Addr(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(owner2) + 0x08))) {
+            InvalidParameter();
+        }
+
+        void* elem = *reinterpret_cast<void**>(cur);
+        void* child = ext_00589CC0(elem);
+        ext_00587920(self, child, 1);
+
+        if (Addr(cur) >= Addr(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(owner2) + 0x08))) {
+            InvalidParameter();
+        }
+        beginIter.cur = reinterpret_cast<uint8_t*>(cur) + 4;
+        ext_00427A60(&beginIter);
+    }
+}
+} // namespace lift_00589D40
+
+using lift_00589D40::fn_00589D40;
+} // namespace lift_00589D40
