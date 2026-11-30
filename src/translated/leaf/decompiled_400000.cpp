@@ -4656,3 +4656,40 @@ void __thiscall fn_004031E0(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_004031E0
+
+// [0x00402180] sub_00402180 (148 bytes)
+namespace lift_00402180 {
+extern void ext_004034B0(void* self);
+extern void ext_00403400(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_00558920(void* self);
+
+// @name Unknown::~Unknown_00402180
+// @class Unknown
+// @summary Destructor: resets vtables, cleans up AVI/GDI handles and DrawDib/DC on +0x470, deletes object at +0x46C, and runs base destructor.
+// @field Unknown +0x00 void* vtable0
+// @field Unknown +0x04 void* vtable1
+// @field Unknown +0x46C void* field_0x46C
+// @field Unknown +0x470 void* field_0x470
+void fn_00402180(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x928F54;
+    lift_field<uint32_t>(self, 0x04) = 0x928F48;
+
+    void* p470 = lift_field<void*>(self, 0x470);
+    ext_004034B0(p470);
+
+    void* edi = lift_field<void*>(self, 0x470);
+    if (edi) {
+        ext_00403400(edi);
+        ext_006A5C5C(edi);
+    }
+
+    void* p46c = lift_field<void*>(self, 0x46C);
+    if (p46c) {
+        void** vt = *reinterpret_cast<void***>(p46c);
+        reinterpret_cast<void (*)(void*, int)>(vt[0])(p46c, 1);
+    }
+
+    ext_00558920(self);
+}
+} // namespace lift_00402180
