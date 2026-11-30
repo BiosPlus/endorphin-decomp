@@ -7472,3 +7472,41 @@ void __thiscall fn_0070E870(void* self) {
     ext_006D2250(base + 0x2E8);
 }
 } // namespace lift_0070E870
+
+// [0x00706250] sub_00706250 (292 bytes)
+namespace lift_00706250 {
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __cdecl ext_00705960(const char* path, void* out1, void* out2, void* out3, void* out4);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::setResourcePath_00706250
+// @class Unknown
+// @summary Parses a resource path into components and applies the third and fourth components via virtual methods at +0x90 and +0x88.
+// @field Unknown +0x00 void** vtable
+void __thiscall fn_00706250(void* self, const char* path) {
+    alignas(8) uint8_t tmp1[0x4c] = {};
+    alignas(8) uint8_t tmp2[0x4c] = {};
+    alignas(8) uint8_t tmp3[0x4c] = {};
+    alignas(8) uint8_t tmp4[0x4c] = {};
+
+    ext_006B9D10(tmp1);
+    ext_006B9D10(tmp2);
+    ext_006B9D10(tmp3);
+    ext_006B9D10(tmp4);
+
+    ext_00705960(path, tmp1, tmp2, tmp3, tmp4);
+
+    void** vtable = lift_field<void**>(self, 0x00);
+    using VMethod = void(__thiscall*)(void*, int32_t);
+    reinterpret_cast<VMethod>(vtable[0x90 / sizeof(void*)])(self, ext_006E7460(tmp3));
+
+    vtable = lift_field<void**>(self, 0x00);
+    reinterpret_cast<VMethod>(vtable[0x88 / sizeof(void*)])(self, ext_006E7460(tmp4));
+
+    ext_006B9D70(tmp4);
+    ext_006B9D70(tmp3);
+    ext_006B9D70(tmp2);
+    ext_006B9D70(tmp1);
+}
+} // namespace lift_00706250
