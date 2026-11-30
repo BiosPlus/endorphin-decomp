@@ -9,11 +9,27 @@
 namespace lifted_layout {
 struct Body_Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x0065A910)
-    // +0x10  float                    field_0x10  (evidence: 0x007CE060)
+    // +0xC   uint32_t                 flags  (evidence: 0x007D64B0)
+    // +0x10  float                    field_0x10  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float[4]                 linearVelocity  (evidence: 0x007D64B0) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    field_0x14  (evidence: 0x007CE060)
     // +0x18  float                    field_0x18  (evidence: 0x007CE060)
-    // +0x20  float                    field_0x20  (evidence: 0x007CE060)
+    // +0x20  float[4]                 angularVelocity  (evidence: 0x007D64B0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    field_0x20  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x007CE060)
     // +0x28  float                    field_0x28  (evidence: 0x007CE060)
+    // +0x80  float                    field_0x80  (evidence: 0x007D64B0)
+    // +0x94  float                    field_0x94  (evidence: 0x007D64B0)
+    // +0xA8  float                    field_0xa8  (evidence: 0x007D64B0)
+    // +0xB0  float[3]                 field_0xb0  (evidence: 0x007D64B0)
+    // +0xC0  float[3]                 field_0xc0  (evidence: 0x007D64B0)
+    // +0x150 float[4]                 linearImpulse  (evidence: 0x007D64B0)
+    // +0x160 float[4]                 angularImpulse  (evidence: 0x007D64B0)
+    // +0x1C4 uint32_t                 stateFlags  (evidence: 0x007D64B0)
+    // +0x1C8 float                    field_0x1c8  (evidence: 0x007D64B0)
+    // +0x1CC float                    field_0x1cc  (evidence: 0x007D64B0)
+    // +0x1D0 float                    field_0x1d0  (evidence: 0x007D64B0)
+    // +0x1EC int32_t                  field_0x1ec  (evidence: 0x007D64B0)
+    // +0x20C float                    field_0x20c  (evidence: 0x007D64B0)
 };
 } // namespace lifted_layout

@@ -3768,3 +3768,73 @@ extern void fn_007D52F0(void* q_ptr, const void* axis_ptr, float angle) {
     q[0] = new_w;
 }
 } // namespace lift_007D52F0
+
+// [0x007D64B0]
+namespace lift_007D64B0 {
+extern const double mem_00993840;
+
+// @name sub_007D64B0
+// @summary Integrates body linear/angular velocities and applies accumulated impulses if flagged.
+// @field Body +0xc uint32_t flags
+// @field Body +0x10 float[4] linearVelocity
+// @field Body +0x20 float[4] angularVelocity
+// @field Body +0x80 float field_0x80
+// @field Body +0x94 float field_0x94
+// @field Body +0xa8 float field_0xa8
+// @field Body +0xb0 float[3] field_0xb0
+// @field Body +0xc0 float[3] field_0xc0
+// @field Body +0x150 float[4] linearImpulse
+// @field Body +0x160 float[4] angularImpulse
+// @field Body +0x1c4 uint32_t stateFlags
+// @field Body +0x1c8 float field_0x1c8
+// @field Body +0x1cc float field_0x1cc
+// @field Body +0x1d0 float field_0x1d0
+// @field Body +0x1ec int32_t field_0x1ec
+// @field Body +0x20c float field_0x20c
+void __cdecl sub_007D64B0(void* obj, float dt, const float* vec) {
+    if (lift_field<int32_t>(obj, 0x1ec) != 0) {
+        lift_field<uint32_t>(obj, 0xc) |= 0x2u;
+    } else {
+        lift_field<uint32_t>(obj, 0xc) &= ~0x2u;
+    }
+
+    const bool has_impulse = (lift_field<uint32_t>(obj, 0x1c4) & 0x400u) != 0;
+
+    const float avg = static_cast<float>(
+        (static_cast<double>(lift_field<float>(obj, 0x94)) +
+         static_cast<double>(lift_field<float>(obj, 0x80)) +
+         static_cast<double>(lift_field<float>(obj, 0xa8))) /
+        mem_00993840);
+
+    const float f_1d0 = lift_field<float>(obj, 0x1d0);
+    for (int i = 0; i < 3; ++i) {
+        const size_t off = static_cast<size_t>(i) * 4;
+        lift_field<float>(obj, 0x20 + off) -= lift_field<float>(obj, 0xc0 + off) * f_1d0 * avg;
+    }
+
+    const float neg_1cc = -lift_field<float>(obj, 0x1cc);
+    const float f_1c8 = lift_field<float>(obj, 0x1c8);
+    for (int i = 0; i < 3; ++i) {
+        const size_t off = static_cast<size_t>(i) * 4;
+        lift_field<float>(obj, 0x10 + off) +=
+            (lift_field<float>(obj, 0xb0 + off) * neg_1cc + vec[i]) * f_1c8;
+    }
+
+    lift_field<float>(obj, 0x20c) += dt;
+
+    if (!has_impulse) {
+        return;
+    }
+
+    const float inv_dt = 1.0f / dt;
+    for (int i = 0; i < 4; ++i) {
+        const size_t off = static_cast<size_t>(i) * 4;
+        lift_field<float>(obj, 0x10 + off) += lift_field<float>(obj, 0x150 + off) * inv_dt;
+        lift_field<float>(obj, 0x20 + off) += lift_field<float>(obj, 0x160 + off) * inv_dt;
+        lift_field<float>(obj, 0x150 + off) = 0.0f;
+        lift_field<float>(obj, 0x160 + off) = 0.0f;
+    }
+
+    lift_field<uint32_t>(obj, 0x1c4) &= ~0x400u;
+}
+} // namespace lift_007D64B0
