@@ -8437,3 +8437,75 @@ void* fn_0055B990(void* self, void* src) {
     return self;
 }
 } // namespace lift_0055B990
+
+// [0x00558420]
+namespace lift_00558420 {
+// @name populateRendererItemStrings
+// @summary Clears the string vector at this+0x45c and populates it from the first OglRenderer vfunc_118 item matching target_name.
+// @field Unknown +0x45c VectorHeader field_0x45c
+
+
+    void (__cdecl *mem_00925134)(void);
+
+uint32_t __thiscall ext_00406510(void* self, void* sret, void* a2, uintptr_t* a3, void* a4, uintptr_t* a5);
+uintptr_t __cdecl ext_00468180(void);
+void* __thiscall ext_005B11F0(void* self);
+void __cdecl ext_00495F90(void* out_vec, const void* target_name, void* container);
+
+struct VectorHeader {
+    uint32_t pad_00;
+    uintptr_t* begin;
+    uintptr_t* end;
+};
+
+void* __thiscall fn_00558420(void* self, const void* target_name) {
+    auto* vec_out = reinterpret_cast<VectorHeader*>(reinterpret_cast<uint8_t*>(self) + 0x45c);
+
+    uintptr_t* end = vec_out->end;
+    if (vec_out->begin > end) {
+        mem_00925134();
+    }
+    uintptr_t* begin = vec_out->begin;
+    if (begin > vec_out->end) {
+        mem_00925134();
+    }
+
+    uint32_t tmp_sret[2];
+    ext_00406510(vec_out, tmp_sret, vec_out, begin, vec_out, end);
+
+    uintptr_t obj = ext_00468180();
+    uintptr_t inner = *reinterpret_cast<uintptr_t*>(obj + 0x14);
+    void* renderer = *reinterpret_cast<void**>(inner + 0x34);
+
+    void* rsi = ext_005B11F0(renderer);
+    using GetVecFn = VectorHeader* (__thiscall*)(void*);
+
+    auto vtable = *reinterpret_cast<uintptr_t**>(rsi);
+    auto get_vec = reinterpret_cast<GetVecFn>(vtable[0x1C / 4]);
+    VectorHeader* vec = get_vec(rsi);
+
+    if (!vec->begin) {
+        return vec_out;
+    }
+    if ((reinterpret_cast<intptr_t>(vec->end) - reinterpret_cast<intptr_t>(vec->begin)) >> 2 == 0) {
+        return vec_out;
+    }
+
+    vtable = *reinterpret_cast<uintptr_t**>(rsi);
+    get_vec = reinterpret_cast<GetVecFn>(vtable[0x1C / 4]);
+    vec = get_vec(rsi);
+
+    uintptr_t* item_ptr = vec->begin;
+    if (item_ptr > vec->end) {
+        mem_00925134();
+    }
+    if (item_ptr >= vec->end) {
+        mem_00925134();
+    }
+
+    void* first_item = reinterpret_cast<void*>(*item_ptr);
+    ext_00495F90(vec_out, target_name, first_item);
+
+    return vec_out;
+}
+} // namespace lift_00558420
