@@ -3361,3 +3361,48 @@ uint32_t fn_0085F310(const uint8_t* src, uint32_t len) {
     return 0;
 }
 } // namespace lift_0085F310
+
+// [0x0085E510]
+namespace lift_0085E510 {
+extern uint8_t mem_00ABA970[0x64];
+extern uint32_t mem_00ABA9D4;
+
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern uint32_t ext_0085E1F0(const char* str);
+extern void ext_0085E5C0(char* str);
+
+// @name ParseCommaSeparatedKeys
+// @summary Clears the key table and registers each comma-separated token from the input string.
+uint32_t fn_0085E510(const char* str) {
+    ext_0085D510(mem_00ABA970, 0, 0x64);
+    mem_00ABA9D4 = 0;
+
+    if (ext_0085E1F0(str) == 0) {
+        return 0;
+    }
+
+    char buf[0x80];
+    int32_t buf_len = 0;
+    int32_t idx = 0;
+    buf[0] = '\0';
+
+    while (idx < static_cast<int32_t>(ext_0085E1F0(str))) {
+        char ch = str[idx];
+        if (ch == ',') {
+            buf_len = 0;
+            ext_0085E5C0(buf);
+        } else if (buf_len < 0x7F) {
+            buf[buf_len] = ch;
+            buf_len++;
+            buf[buf_len] = '\0';
+        }
+        idx++;
+    }
+
+    if (buf_len != 0) {
+        ext_0085E5C0(buf);
+    }
+
+    return 1;
+}
+} // namespace lift_0085E510
