@@ -8205,3 +8205,33 @@ void __cdecl fn_0043D3E0(void* out,
     lift_field<uint32_t>(res, 0x08) = dstIdx;
 }
 } // namespace lift_0043D3E0
+
+// [0x00433370]
+namespace lift_00433370 {
+extern uint8_t __cdecl ext_00430370(void); // ext_00430370
+extern const uint32_t mem_00925634; // AppendMenuA import slot
+
+typedef int (__stdcall *AppendMenuA_t)(uint32_t, uint32_t, uint32_t, const char*);
+
+// @name MenuBuilder::AppendMenuItems
+// @class MenuBuilder
+// @summary Appends a fixed set of menu items (and a popup entry) to the menu handle stored in arg's +4 field.
+// @field MenuBuilder +0x04 uint32_t hMenu
+extern void __stdcall fn_00433370(void* self, void* unused)
+{
+    (void)unused;
+    AppendMenuA_t append = reinterpret_cast<AppendMenuA_t>(static_cast<uintptr_t>(mem_00925634));
+    uint32_t hmenu = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 4);
+    append(hmenu, 0x8031, 0, reinterpret_cast<const char*>(0x92f96c));
+    append(hmenu, 0x815e, 0, reinterpret_cast<const char*>(0x92f964));
+    append(hmenu, 0x802e, 0, reinterpret_cast<const char*>(0x92f95c));
+    append(hmenu, 0x815c, 0, reinterpret_cast<const char*>(0x92f94c));
+    append(hmenu, 0x815d, 0, reinterpret_cast<const char*>(0x92f93c));
+    append(hmenu, 0x802b, 0, reinterpret_cast<const char*>(0x92f934));
+    append(hmenu, 0x6c, 0, reinterpret_cast<const char*>(0x92f92c));
+    if (ext_00430370()) {
+        append(hmenu, 0x810f, 0, reinterpret_cast<const char*>(0x92f924));
+    }
+    append(hmenu, 0x10, hmenu, reinterpret_cast<const char*>(0x92f91c));
+}
+} // namespace lift_00433370
