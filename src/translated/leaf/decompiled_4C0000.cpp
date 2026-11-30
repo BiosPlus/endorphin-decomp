@@ -5511,3 +5511,65 @@ void* fn_004C43E0(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_004C43E0
+
+// [0x004C2F60]
+namespace lift_004C2F60 {
+extern void ext_006A6E9E(void); // thunk_MSVCR80___RTDynamicCast
+extern void ext_006A5C62(void); // thunk_MFC80_ord_762 (operator new)
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
+extern void ext_004C2410(void); // Unknown::copyConstruct_004C2410
+extern void ext_0041CDA0(void); // ExprParser::GetTypeNameInto
+extern void ext_00403560(void); // StringExceptionWithMember::ctor
+extern void ext_004ED720(void); // sub_004ED720 (39B)
+extern uint32_t mem_00924FE4; // IAT: std::string::string(const char*)
+extern uint32_t mem_00924FD0; // IAT: operator+(const string&, const string&)
+
+// @name cloneFromSourceOrThrow
+// @summary Allocate a 0x50-byte object: copy-construct it from a dynamic_cast'ed source, default-construct when source is null, or throw a type-mismatch exception.
+// @field cloneFromSourceOrThrow +0x00 void* vtable0
+// @field cloneFromSourceOrThrow +0x04 void* vtable1
+// @field cloneFromSourceOrThrow +0x18 void* vtable2
+extern void* fn_004C2F60(void* src)
+{
+    typedef void* (__cdecl *RTDynCastFn)(void*, int, void*, void*, int);
+    typedef void* (__cdecl *NewFn)(uint32_t);
+    typedef void (__stdcall *ThrowFn)(void*, void*);
+    typedef void* (__thiscall *CopyCtorFn)(void*, void*);
+    typedef void* (__thiscall *DefCtorFn)(void*);
+    typedef void* (__cdecl *TypeNameFn)(void*);
+    typedef void* (__thiscall *StrCtorFn)(void*, const char*);
+    typedef void* (__cdecl *StrCatFn)(void*, void*, void*);
+    typedef void* (__thiscall *ExcCtorFn)(void*, void*);
+
+    if (src == nullptr) {
+        void* obj = ((NewFn)&ext_006A5C62)(0x50);
+        if (obj == nullptr)
+            return nullptr;
+        return ((DefCtorFn)&ext_004ED720)(obj);
+    }
+
+    void* cast = ((RTDynCastFn)&ext_006A6E9E)(src, 0, (void*)(uintptr_t)0x00A2E2F8,
+                                              (void*)(uintptr_t)0x00A3A0A8, 0);
+    if (cast != nullptr) {
+        uint8_t* obj = (uint8_t*)((NewFn)&ext_006A5C62)(0x50);
+        if (obj == nullptr)
+            return nullptr;
+        ((CopyCtorFn)&ext_004C2410)(obj, cast);
+        *(uint32_t*)(obj + 0x00) = 0x0094524C;
+        *(uint32_t*)(obj + 0x04) = 0x00945220;
+        *(uint32_t*)(obj + 0x18) = 0x00945210;
+        return obj;
+    }
+
+    alignas(8) uint8_t typeName[0x20];
+    alignas(8) uint8_t prefix[0x20];
+    alignas(8) uint8_t message[0x20];
+    alignas(8) uint8_t exc[0x40];
+    void* name = ((TypeNameFn)&ext_0041CDA0)(typeName);
+    void* pre = ((StrCtorFn)(uintptr_t)mem_00924FE4)(prefix, (const char*)(uintptr_t)0x0092F9D4);
+    void* msg = ((StrCatFn)(uintptr_t)mem_00924FD0)(message, pre, name);
+    ((ExcCtorFn)&ext_00403560)(exc, msg);
+    ((ThrowFn)&ext_006A6DD2)(exc, (void*)(uintptr_t)0x009D47A4);
+    return nullptr;
+}
+} // namespace lift_004C2F60
