@@ -8473,3 +8473,46 @@ void fn_0060FBE0(void* self) {
     ext_0060ED60(self);
 }
 } // namespace lift_0060FBE0
+
+// [0x0060C820]
+namespace lift_0060C820 {
+// @name NMData::EffectorLinearData::validateEqual
+// @class NMData::EffectorLinearData
+// @summary Validates/compares EffectorLinearData fields against another instance, throwing on mismatch.
+// @field NMData::EffectorLinearData +0x44 uint32_t m_dof
+// @field NMData::EffectorLinearData +0x48 float m_initialSettings_m_gradient
+// @field NMData::EffectorLinearData +0x4c float m_initialSettings_m_gradientCap
+// @field NMData::EffectorLinearData +0x50 float m_initialSettings_m_baseForceCap
+// @field NMData::EffectorLinearData +0x54 float m_initialSettings_m_rawDesiredDisplacement
+// @field NMData::EffectorLinearData +0x58 uint8_t m_initialSettings_m_isActive
+
+
+extern void __thiscall ext_0060C530(void* this_ptr, void* arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_0060C070(void* self, const uint32_t* a, const uint32_t* b, const char* msg);
+extern void __thiscall ext_00487A30(void* self, float a, float b, const char* msg);
+extern void __stdcall ext_0049AD90(const uint8_t* a, const uint8_t* b, const char* msg);
+
+extern const char mem_00972364[];
+extern const char mem_00972344[];
+extern const char mem_00972324[];
+extern const char mem_00972300[];
+extern const char mem_009722D4[];
+extern const char mem_009722B4[];
+
+void __thiscall fn_0060C820(void* this_ptr, void* other, uint32_t arg2, uint32_t arg3) {
+    ext_0060C530(this_ptr, other, arg2, arg3);
+
+    uint32_t dof_a = lift_field<uint32_t>(this_ptr, 0x44);
+    uint32_t dof_b = lift_field<uint32_t>(other, 0x44);
+    ext_0060C070(&arg2, &dof_a, &dof_b, mem_00972364);
+
+    ext_00487A30(&arg2, lift_field<float>(this_ptr, 0x48), lift_field<float>(other, 0x48), mem_00972344);
+    ext_00487A30(&arg2, lift_field<float>(this_ptr, 0x4C), lift_field<float>(other, 0x4C), mem_00972324);
+    ext_00487A30(&arg2, lift_field<float>(this_ptr, 0x50), lift_field<float>(other, 0x50), mem_00972300);
+    ext_00487A30(&arg2, lift_field<float>(this_ptr, 0x54), lift_field<float>(other, 0x54), mem_009722D4);
+
+    uint8_t active_a = lift_field<uint8_t>(this_ptr, 0x58);
+    uint8_t active_b = lift_field<uint8_t>(other, 0x58);
+    ext_0049AD90(&active_a, &active_b, mem_009722B4);
+}
+} // namespace lift_0060C820
