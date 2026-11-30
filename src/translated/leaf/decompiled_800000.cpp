@@ -3323,3 +3323,89 @@ uint32_t fn_0080AE20(uint32_t day, uint32_t month, uint32_t year,
     return 0x18;
 }
 } // namespace lift_0080AE20
+
+// [0x0080B3F0] sub_0080B3F0 (320 bytes)
+namespace lift_0080B3F0 {
+// Known callee 0x0080B530: sub_0080B530_forwardAllocZeroFlags (Forwards its single cdecl uint32_t argument unchanged to ext_008596E0 and returns that call's result.)
+extern uint32_t ext_0080B530(uint32_t size);
+// Known callee 0x0080B560: GlobalFreeThunk_0080B560 (Forwards its single stack argument to the GlobalFree wrapper and returns the result.)
+extern void* ext_0080B560(void* hMem);
+// Known callee 0x00859450: Base64Encode_00859450 (Base64-encodes len bytes from in into out; stores bytes written in *outLen; returns 0)
+extern int ext_00859450(char* out, int32_t* outLen, const uint8_t* in, uint32_t len);
+// Known callee 0x0080B610: sub_0080B610 (Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).) Used here as a string copy into dst.
+extern uint32_t ext_0080B610(uint32_t handle, uint32_t size);
+// Known callee 0x0080B670: sub_0080B670 (Auto-lifted identical-shape clone of 0x0080FC40 (GlobalAllocZeroWrapper).) Used here as strlen.
+extern uint32_t ext_0080B670(uint32_t size);
+// Known callee 0x0080B680: strcat_wrapper (Forwards destination and source string pointers to strcat_impl (sub_00859A20) and returns the destination pointer.)
+extern uint32_t ext_0080B680(uint32_t dst_addr, uint32_t src_addr);
+
+// String literals in .rdata (HASP c2v XML envelope pieces).
+extern const char mem_00AB5CB8[];  // "<?xml ...<hasp_info>\r\n\t<c2v>\r\n\t\t"
+extern const char mem_00AB5CF8[];  // "\r\n\t\t"
+extern const char mem_00AB5D00[];  // "\r\n\t</c2v>\r\n</hasp_info>\r\n"
+
+// @name BuildHaspC2vXml_0080B3F0
+// @summary Base64-encodes in[0..len) into a HASP c2v XML envelope (<hasp_info><c2v>, a CRLF+2-tab break after every 65 encoded chars, closing tags); stores the buffer to *outBuf and returns 0, or returns 3 on allocation failure, 0x13 on Base64 failure, 0x2bb if the encoded length exceeds its buffer.
+uint32_t fn_0080B3F0(const uint8_t* in, uint32_t len, char** outBuf) {
+    auto toPtr = [](uint32_t a) { return reinterpret_cast<char*>(static_cast<uintptr_t>(a)); };
+    auto toAddr = [](const char* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+
+    // Base64 length estimate: floor((4*len + 4) / 3).
+    uint32_t encLen = (4u * len + 4u) / 3u;
+
+    uint32_t cap1 = encLen + 0x10u;
+    char* buf1 = toPtr(ext_0080B530(cap1));
+    if (buf1 == nullptr) {
+        return 3;
+    }
+
+    // Output buffer: encLen + 4*ceil(encLen/64) + 0x68 (room for line breaks, header and trailer).
+    uint32_t cap2 = encLen + 4u * ((encLen + 63u) >> 6) + 0x68u;
+    char* buf2 = toPtr(ext_0080B530(cap2));
+    if (buf2 == nullptr) {
+        ext_0080B560(buf1);
+        return 3;
+    }
+
+    // Base64Encode writes the number of bytes produced into outLen (initially len).
+    int32_t outLen = static_cast<int32_t>(len);
+    if (ext_00859450(buf1, &outLen, in, len) != 0) {
+        ext_0080B560(buf2);
+        ext_0080B560(buf1);
+        return 0x13;
+    }
+
+    if (static_cast<uint32_t>(outLen) > cap1) {
+        ext_0080B560(buf2);
+        ext_0080B560(buf1);
+        return 0x2bb;
+    }
+
+    // Header: copy "<?xml ... <c2v>\r\n\t\t" into buf2, then continue appending at its end.
+    uint32_t buf2Addr = toAddr(buf2);
+    ext_0080B610(buf2Addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB5CB8)));
+    char* p = toPtr(ext_0080B670(buf2Addr) + buf2Addr);
+
+    // Copy the encoded bytes, breaking the line after every 65 characters.
+    const char* src = buf1;
+    uint32_t col = 0;
+    uint32_t n = static_cast<uint32_t>(outLen);
+    for (uint32_t i = 0; i < n; ++i) {
+        *p++ = *src++;
+        if (++col > 0x40u) {
+            col = 0;
+            *p = '\0';
+            ext_0080B680(buf2Addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB5CF8)));
+            p = toPtr(ext_0080B670(buf2Addr) + buf2Addr);
+        }
+    }
+
+    // Trailer: "\r\n\t</c2v>\r\n</hasp_info>\r\n".
+    *p = '\0';
+    ext_0080B680(buf2Addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB5D00)));
+
+    *outBuf = buf2;
+    ext_0080B560(buf1);
+    return 0;
+}
+} // namespace lift_0080B3F0
