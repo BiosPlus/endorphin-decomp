@@ -5795,3 +5795,68 @@ void fn_004AEF60(void* self) {
     }
 }
 } // namespace lift_004AEF60
+
+// [0x004A8030]
+namespace lift_004A8030 {
+// @name Unknown::stepAndSync_004A8030
+// @class Unknown
+// @summary Iterates 15 simulation substeps over a vector of elements, runs post-step traversal, and updates shared state under a critical section.
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0x234 void* field_0x234
+// @field Unknown +0x254 void* field_0x254
+
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void __cdecl ext_0046B190(void* vec, void* src);
+extern void* __cdecl ext_00594000(void);
+extern void __thiscall ext_0059DED0(void* self);
+extern void __thiscall ext_00642680(void* self);
+extern void __thiscall ext_005A1600(void* self);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_00662100(void* self);
+extern void __thiscall ext_0065C650(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void (__cdecl* mem_00925134)(void);
+
+extern void __thiscall fn_004A8030(void* self) {
+    void** vec[3] = { nullptr, nullptr, nullptr };
+    void* temp_out[2] = { nullptr, nullptr };
+
+    ext_00596660(vec, temp_out, nullptr, reinterpret_cast<int32_t*>(vec), nullptr, nullptr);
+    ext_0046B190(vec, static_cast<uint8_t*>(self) + 0x234);
+
+    void* globalObj = ext_00594000();
+    void* subObj = lift_field<void*>(globalObj, 0x26C);
+    lift_field<uint8_t>(subObj, 0x4) = 1;
+
+    for (int i = 0; i < 15; ++i) {
+        if (vec[0] > vec[1]) {
+            mem_00925134();
+        }
+        for (void** it = vec[0]; it != vec[1]; ++it) {
+            ext_0059DED0(*it);
+        }
+        void* obj254 = lift_field<void*>(self, 0x254);
+        ext_00642680(static_cast<uint8_t*>(obj254) + 0xD4);
+    }
+
+    for (void** it = vec[0]; it != vec[1]; ++it) {
+        ext_005A1600(*it);
+    }
+
+    void* obj254 = lift_field<void*>(self, 0x254);
+    void* target = lift_field<void*>(obj254, 0x30);
+    void* vtable = lift_field<void*>(target, 0x0);
+    using GetLockFn = void* (__thiscall*)(void*);
+    GetLockFn getLock = lift_field<GetLockFn>(vtable, 0x1D8);
+    void* lockObj = getLock(target);
+
+    ext_0065C640(lockObj);
+    ext_00662100(static_cast<uint8_t*>(globalObj) + 0x168);
+    lift_field<uint8_t>(self, 0xFC) = 1;
+    ext_0065C650(lockObj);
+
+    if (vec[0] != nullptr) {
+        ext_006A5C5C(vec[0]);
+    }
+}
+} // namespace lift_004A8030
