@@ -1696,3 +1696,101 @@ DWORD fn_007FBEB0(void* arg0, float arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_007FBEB0
+
+// [0x007F0990]
+namespace lift_007F0990 {
+// @name sub_007F0990
+// @summary Computes a weighted score from body/joint state and child list
+// @field Self +0x94 void* field_0x94
+// @field Self +0x98 void* field_0x98
+// @field Target +0x98 int32_t field_0x98
+// @field Target +0xa4 int32_t field_0xa4
+// @field Target +0x164 int32_t field_0x164
+// @field Target +0x168 void* field_0x168
+// @field Config +0x20 float field_0x20
+// @field Config +0x24 float field_0x24
+// @field Config +0x28 float field_0x28
+// @field Config +0x2c float field_0x2c
+// @field Config +0x30 float field_0x30
+// @field Config +0x34 float field_0x34
+// @field Part +0x1c4 uint32_t field_0x1c4
+// @field Part +0x20c float field_0x20c
+// @field Node +0x4c float field_0x4c
+// @field Node +0x50 float field_0x50
+// @field Node +0x54 float field_0x54
+// @field Node +0x58 float field_0x58
+// @field Node +0x5c void* field_0x5c
+
+
+extern void* ext_007D8710(void* self);
+extern void ext_007D84A0(void* node, void* part_a, void* part_b, float* out_vec);
+
+extern const uint32_t mem_0099D148;
+extern const uint32_t mem_0093C1A8;
+extern const double mem_0092A278;
+
+static float u32_as_f32(uint32_t bits) {
+    float f;
+    std::memcpy(&f, &bits, sizeof(f));
+    return f;
+}
+
+float fn_007F0990(void* self, void* config) {
+    float var_0 = 0.0f;
+    float var_4 = 0.0f;
+    float var_8 = 0.0f;
+
+    void* target = ext_007D8710(self);
+    void* part_a = lift_field<void*>(self, 0x94);
+    void* part_b = lift_field<void*>(self, 0x98);
+
+    if (!target) {
+        return u32_as_f32(mem_0099D148);
+    }
+    int32_t count = lift_field<int32_t>(target, 0x164);
+    if (count == 0) {
+        return u32_as_f32(mem_0093C1A8);
+    }
+
+    if (lift_field<int32_t>(target, 0x98) == 0) {
+        var_0 = static_cast<float>(static_cast<double>(lift_field<float>(config, 0x24)) + mem_0092A278);
+    }
+
+    var_0 += lift_field<float>(config, 0x20) +
+             static_cast<float>(lift_field<int32_t>(target, 0xa4)) * lift_field<float>(config, 0x28);
+
+    bool add_bias = false;
+    if (part_a != nullptr) {
+        if (0.0f <= lift_field<float>(part_a, 0x20c) ||
+            (lift_field<uint32_t>(part_a, 0x1c4) & 0x100u) == 0) {
+            add_bias = true;
+        }
+    }
+    if (!add_bias && part_b != nullptr) {
+        if (0.0f <= lift_field<float>(part_b, 0x20c) ||
+            (lift_field<uint32_t>(part_b, 0x1c4) & 0x100u) == 0) {
+            add_bias = true;
+        }
+    }
+    if (add_bias) {
+        var_0 += lift_field<float>(config, 0x34);
+    }
+
+    void* node = lift_field<void*>(target, 0x168);
+    while (node != nullptr) {
+        float out_vec[3] = {0.0f, 0.0f, 0.0f};
+        var_4 += lift_field<float>(node, 0x58);
+        ext_007D84A0(node, part_a, part_b, out_vec);
+        float dot = lift_field<float>(node, 0x50) * out_vec[1] +
+                    lift_field<float>(node, 0x4c) * out_vec[0] +
+                    lift_field<float>(node, 0x54) * out_vec[2];
+        var_8 += dot;
+        node = lift_field<void*>(node, 0x5c);
+    }
+
+    float fcount = static_cast<float>(count);
+    float res = var_0 + (lift_field<float>(config, 0x2c) * var_4) / fcount;
+    res += (lift_field<float>(config, 0x30) * var_8) / fcount;
+    return res;
+}
+} // namespace lift_007F0990

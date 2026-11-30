@@ -126,10 +126,15 @@ struct Node_Fields {
     // +0x44  NodeList*                list  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x44
     // +0x48  void*                    field_0x48  (evidence: 0x004EFDB0) // CONFLICT: multiple definitions at +0x48
     // +0x48  float*                   matrix  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x48
-    // +0x4C  std::string              field_0x4c  (evidence: 0x005881D0)
+    // +0x4C  float                    field_0x4c  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  std::string              field_0x4c  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x4C
+    // +0x50  float                    field_0x50  (evidence: 0x007F0990)
     // +0x51  uint8_t                  isNil  (evidence: 0x005ED330)
+    // +0x54  float                    field_0x54  (evidence: 0x007F0990)
+    // +0x58  float                    field_0x58  (evidence: 0x007F0990)
     // +0x59  uint8_t                  field_0x59  (evidence: 0x004275C0)
-    // +0x5C  uint8_t*                 next  (evidence: 0x007D6B00)
+    // +0x5C  void*                    field_0x5c  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t*                 next  (evidence: 0x007D6B00) // CONFLICT: multiple definitions at +0x5C
     // +0x68  uint8_t                  field_0x68  (evidence: 0x00489390, 0x005881D0)
     // +0x69  uint8_t                  field_0x69  (evidence: 0x00489390, 0x005881D0)
     // +0x6C  uint8_t[]                field_0x6c  (evidence: 0x00587920)
