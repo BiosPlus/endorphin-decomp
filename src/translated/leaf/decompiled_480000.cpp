@@ -7313,3 +7313,48 @@ uint32_t __thiscall sub_0048C8A0(uint32_t self, uint32_t other) {
     return self;
 }
 } // namespace lift_0048C8A0
+
+// [0x0048EFF0]
+namespace lift_0048EFF0 {
+// @name Unknown::ctorAppendGlobal_0048EFF0
+// @class Unknown
+// @summary Constructs an object with vtable 0x0093E700, stores arg0 at +0x10 and arg1 at +0x34, zeroes the fields at +0x18..+0x20 and +0x28..+0x30, then appends into the vector at +0x14 using the value returned by ext_00594000 as self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+
+
+void* __thiscall ext_006657F0(void* self, uint32_t arg);
+int32_t __cdecl ext_00594000(void);
+void __thiscall ext_0059ACD0(void* self, void* arg);
+
+void* __thiscall sub_0048EFF0(void* self, uint32_t arg0, uint32_t arg1) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x10) = arg0;
+    lift_field<uint32_t>(self, 0x00) = 0x0093E700;
+
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+
+    lift_field<uint32_t>(self, 0x34) = arg1;
+
+    uint8_t* map1 = static_cast<uint8_t*>(self) + 0x14;
+    void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    ext_0059ACD0(owner, map1);
+
+    return self;
+}
+} // namespace lift_0048EFF0
