@@ -4666,3 +4666,64 @@ void* fn_006FE3E0(void* obj, const char* src, const char* suffix) {
     return obj;
 }
 } // namespace lift_006FE3E0
+
+// [0x006FCDC0] sub_006FCDC0 (176 bytes)
+namespace lift_006FCDC0 {
+// Known callee 0x006FCFB0: Unknown::insertArgAtStoredIndex (Copies the 32-byte by-value argument into a local and inserts it via InsertAt at the index stored in self+0x00; returns InsertAt's result.)
+struct Blob32 {
+    int32_t words[8];
+};
+extern int32_t ext_006FCFB0(void* self, Blob32 arg);
+
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::copyAndRebuildArrays
+// @class Unknown
+// @summary Copies the header fields of a source record into self, resets and refills the 32-byte element array at self+0x08 from the source array (+0x18), then resets the sub-object at self+0x20 and re-inserts each source dword (+0x30 array) into it; returns self.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x28 int32_t field_0x28
+void* fn_006FCDC0(void* self, const void* src) {
+    // self+0x00 / +0x04 <- src+0x00 / +0x04
+    lift_field<uint32_t>(self, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(self, 0x04) = lift_field<uint32_t>(src, 0x04);
+
+    // Reset sub-object at self+0x08, then copy src+0x10 into self+0x10.
+    uint8_t* const sub8 = static_cast<uint8_t*>(self) + 0x08;
+    ext_006D2250(sub8);
+    lift_field<int32_t>(self, 0x10) = lift_field<int32_t>(src, 0x10);
+
+    // For each of src->count (+0x08) elements of 32 bytes at src->arr (+0x18),
+    // insert into the sub-object at self+0x08.
+    const int32_t count = lift_field<int32_t>(src, 0x08);
+    for (int32_t i = 0; i < count; ++i) {
+        const uint8_t* const arr = lift_field<const uint8_t*>(src, 0x18);
+        Blob32 elem;
+        std::memcpy(&elem, arr + static_cast<ptrdiff_t>(i) * 0x20, sizeof(elem));
+        ext_006FCFB0(sub8, elem);
+    }
+
+    // Reset sub-object at self+0x20, then copy src+0x28 into self+0x28.
+    uint8_t* const sub20 = static_cast<uint8_t*>(self) + 0x20;
+    ext_006D2250(sub20);
+    lift_field<int32_t>(self, 0x28) = lift_field<int32_t>(src, 0x28);
+
+    // For each of src->count2 (+0x20) dwords at src->ptr (+0x30),
+    // insert into the sub-object at self+0x20 using the index stored at self+0x20.
+    const int32_t count2 = lift_field<int32_t>(src, 0x20);
+    for (int32_t i = 0; i < count2; ++i) {
+        const int32_t* const vals = lift_field<const int32_t*>(src, 0x30);
+        int32_t value = vals[i];
+        const int32_t index = lift_field<int32_t>(self, 0x20);
+        ext_006D2170(sub20, index, &value);
+    }
+
+    return self;
+}
+} // namespace lift_006FCDC0
