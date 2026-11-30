@@ -310,6 +310,7 @@ struct Self_Fields {
     // +0x74  int32_t                  field_0x74  (evidence: 0x007CDC00) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t                  field_0x74  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t[0x54]            field_0x74  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint8_t[4]               field_0x74  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    field_0x74  (evidence: 0x00424320, 0x00453430) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74_end  (evidence: 0x00585FF0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    iterContainer  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x74
@@ -593,9 +594,12 @@ struct Self_Fields {
     // +0x518 void*                    field_0x518  (evidence: 0x0047C100)
     // +0x51C void*                    field_0x51C  (evidence: 0x0047C100)
     // +0x520 uint32_t                 field_0x520  (evidence: 0x0047C100)
-    // +0x564 uint8_t*                 vec_begin  (evidence: 0x004053C0)
+    // +0x564 uint8_t*                 vec_begin  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x564
+    // +0x564 void*                    vec_begin  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x564
     // +0x568 void*                    field_0x568  (evidence: 0x005A7320) // CONFLICT: multiple definitions at +0x568
     // +0x568 uint8_t*                 vec_end  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x568
+    // +0x568 void*                    vec_end  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x568
+    // +0x570 uint8_t                  field_0x570  (evidence: 0x004051A0)
     // +0x58C void*                    list1_sentinel  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x58C
     // +0x58C void*                    tree_container  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x58C
     // +0x590 void*                    list1_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x590
@@ -608,7 +612,8 @@ struct Self_Fields {
     // +0x5F8 uint32_t                 field_0x5F8  (evidence: 0x005947B0, 0x0059E060) // CONFLICT: multiple definitions at +0x5F8
     // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059DBA0) // CONFLICT: multiple definitions at +0x5F8
     // +0x61C uint32_t result (written with the return value of ext_00661A90)  (evidence: 0x005947B0, 0x0059DC60)
-    // +0x684 uint32_t                 index  (evidence: 0x004053C0)
+    // +0x684 uint32_t                 index  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x684
+    // +0x684 uint32_t                 selected_index  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x684
     // +0x78C uint32_t                 checkBoxHwnd  (evidence: 0x00424A10)
     // +0x864 void*                    subobject_0x864  (evidence: 0x004E1980)
     // +0x86C uint32_t                 field_0x86c  (evidence: 0x004E1980)

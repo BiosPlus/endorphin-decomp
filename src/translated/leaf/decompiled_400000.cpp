@@ -7186,3 +7186,86 @@ void __thiscall fn_00401740(void* self) {
     reinterpret_cast<str_dtor_t>(mem_00924FF4)(str_buf);
 }
 } // namespace lift_00401740
+
+// [0x004051A0]
+namespace lift_004051A0 {
+// @name sub_004051A0
+// @summary Loads a resource/file via LookupOrRegisterStringKey and invokes vtable+0x30 on the active document/view
+// @field Self +0x74 uint8_t[4] field_0x74
+// @field Self +0x564 void* vec_begin
+// @field Self +0x568 void* vec_end
+// @field Self +0x570 uint8_t field_0x570
+// @field Self +0x684 uint32_t selected_index
+
+
+extern void* __cdecl ext_00662B70(void* out, const void* src);
+extern void __thiscall ext_006A5F4A(void* self, void* arg);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_0047A6C0(void* self, const void* key);
+extern void __fastcall ext_00558A20(void* self, void* edx, void* arg);
+extern int32_t __cdecl ext_00468180(void);
+extern uint32_t __thiscall ext_00468660(void* self);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_009242FC;
+extern uint32_t mem_00924300;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009242F4;
+
+static uint8_t* checked_vec_elem(void* self, uint32_t idx) {
+    uint8_t* base = lift_field<uint8_t*>(self, 0x564);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x568);
+    if (!base || idx >= static_cast<uint32_t>(end - base) / 0x58u) {
+        reinterpret_cast<void(__cdecl*)(void)>(mem_00925134)();
+    }
+    return lift_field<uint8_t*>(self, 0x564) + idx * 0x58u;
+}
+
+extern void __thiscall fn_004051A0(void* self) {
+    uint8_t* elem = checked_vec_elem(self, lift_field<uint32_t>(self, 0x684));
+    auto str_empty = reinterpret_cast<uint8_t(__thiscall*)(void*)>(mem_00924FEC);
+    if (str_empty(elem + 0x20)) {
+        return;
+    }
+
+    uint8_t* elem2 = checked_vec_elem(self, lift_field<uint32_t>(self, 0x684));
+    uint8_t path_str[0x1C];
+    ext_00662B70(path_str, elem2 + 0x20);
+
+    uint8_t* elem3 = checked_vec_elem(self, lift_field<uint32_t>(self, 0x684));
+    reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FD8)(path_str, elem3 + 0x3C);
+
+    uint8_t cstr[4];
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_009242FC)(cstr);
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x74, cstr);
+    const char* cstr_ptr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300)(cstr);
+
+    uint8_t key_str[0x1C];
+    reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(key_str, cstr_ptr);
+
+    int32_t mgr = ext_00594000();
+    void* map_obj = lift_field<void*>(reinterpret_cast<void*>(mgr), 0x26C);
+    void* obj = ext_0047A6C0(map_obj, key_str);
+
+    ext_00558A20(obj, nullptr, static_cast<uint8_t*>(self) + 0x570);
+
+    uint8_t* elem4 = checked_vec_elem(self, lift_field<uint32_t>(self, 0x684));
+    uint32_t val = *reinterpret_cast<uint32_t*>(elem4);
+    lift_field<uint32_t>(obj, 0x16C) = 0;
+    lift_field<uint32_t>(obj, 0x170) = val;
+
+    int32_t ctx = ext_00468180();
+    uint32_t target = ext_00468660(reinterpret_cast<void*>(ctx));
+    void* target_ptr = reinterpret_cast<void*>(target);
+    void** vtable = *reinterpret_cast<void***>(target_ptr);
+    reinterpret_cast<void(__thiscall*)(void*, void*, void*, uint32_t)>(vtable[0x30 / 4])(
+        target_ptr, path_str, obj, 0);
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_str);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(cstr);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(path_str);
+}
+} // namespace lift_004051A0
