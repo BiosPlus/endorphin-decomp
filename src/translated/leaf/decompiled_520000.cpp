@@ -4851,3 +4851,74 @@ void fn_00528150(void* self, void* out, const char* name, bool clear) {
     }
 }
 } // namespace lift_00528150
+
+// [0x0052AA80]
+namespace lift_0052AA80 {
+// @name Unknown::appendFlaggedChildren_0052AA80
+// @class Unknown
+// @summary Creates a "Local" child of parent, then walks the tree header at +0x0c and, for each node with its flag byte set, creates a child under parent and serializes the node's name/color/flag into it; returns parent.
+// @field Unknown +0x0c void* field_0x0c
+
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_005329A0(void* self, void* xmlNode);
+extern void __thiscall ext_0052A1C0(void* self);
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F06C;
+extern const char mem_00953720[];
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+extern void (*mem_00925134)(void);
+
+namespace {
+struct TreeIter {
+    void* container; // +0x00: points at self+0x08
+    void* node;      // +0x04: current tree node
+};
+} // namespace
+
+void* __thiscall fn_0052AA80(void* self, void* parent) {
+    char* base = static_cast<char*>(self);
+
+    void* slot = ext_00640110(parent, mem_00A9F838);
+    ext_00427550(&slot, mem_00953720);
+
+    void* header = *reinterpret_cast<void**>(base + 0x0c);
+    TreeIter it;
+    it.container = base + 0x08;
+    it.node = *reinterpret_cast<void**>(header);
+
+    for (;;) {
+        if (it.container == nullptr || it.container != base + 0x08) {
+            mem_00925134();
+        }
+        if (it.node == header) {
+            break;
+        }
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x04)) {
+            mem_00925134();
+        }
+
+        char* node = static_cast<char*>(it.node);
+        if (node[0x2c] != 0) {
+            void* child = ext_006404E0(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F06C)));
+            if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x04)) {
+                mem_00925134();
+            }
+            slot = ext_00640110(child, mem_00A9F838);
+            ext_00427550(&slot, mem_00924FF0(node + 0x0c));
+            if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x04)) {
+                mem_00925134();
+            }
+            ext_005329A0(node + 0x28, child);
+        }
+
+        ext_0052A1C0(&it);
+    }
+
+    return parent;
+}
+} // namespace lift_0052AA80
