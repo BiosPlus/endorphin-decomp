@@ -8223,3 +8223,45 @@ void* fn_00625C30(void* self, void* outIter, const uint32_t* key) {
     return outIter;
 }
 } // namespace lift_00625C30
+
+// [0x0062C600] sub_0062C600 (131 bytes)
+namespace lift_0062C600 {
+// sub_0062C550: thiscall (this in ecx), 4 stack args, callee-cleaned.
+extern void ext_0062C550(void* self, uint32_t* arg1_ref, uint32_t self_value, uint32_t end, uint32_t arg1);
+// sub_0062BF80: cdecl, 6 stack args (caller cleans up with add esp, 0x18).
+extern void ext_0062BF80(uint32_t end, uint32_t one, uint32_t arg1_a, uint32_t self_value, uint32_t arg1_b, uint32_t zero_slot);
+// RDATA/IAT slot holding the MSVCR80!_invalid_parameter_noinfo function pointer.
+extern int mem_00925134;
+
+// @name NodeContainer_EmplaceOrGrow_0062C600
+// @class Unknown
+// @summary Appends a 16-byte Node element when capacity allows (via sub_0062BF80, advancing end); otherwise calls sub_0062C550 to handle growth.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+void fn_0062C600(void* self, uint32_t arg1) {
+    const uint32_t self_value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    const uint32_t end = lift_field<uint32_t>(self, 0x08);
+    const uint32_t cap = lift_field<uint32_t>(self, 0x0C);
+
+    // Fast path: begin != 0 and (end - begin) / 16 < (cap - begin) / 16 (arithmetic shifts).
+    if (begin != 0) {
+        const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 4);
+        const uint32_t capacity = static_cast<uint32_t>(static_cast<int32_t>(cap - begin) >> 4);
+        if (count < capacity) {
+            uint32_t zero_slot = 0;
+            ext_0062BF80(end, 1, arg1, self_value, arg1, zero_slot);
+            lift_field<uint32_t>(self, 0x08) = end + 0x10;
+            return;
+        }
+    }
+
+    // Slow path: if begin > end the original calls the invalid-parameter handler.
+    if (begin > end) {
+        using invalid_param_fn = void (*)();
+        (*reinterpret_cast<invalid_param_fn*>(&mem_00925134))();
+    }
+    ext_0062C550(self, &arg1, self_value, end, arg1);
+}
+} // namespace lift_0062C600
