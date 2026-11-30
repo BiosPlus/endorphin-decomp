@@ -880,3 +880,43 @@ bool fn_00871BD0(void* self, void* cursor) {
     return true;
 }
 } // namespace lift_00871BD0
+
+// [0x00871130]
+namespace lift_00871130 {
+extern uint8_t __thiscall ext_00870E90(void* self);
+extern void __thiscall ext_00870EF0(void* self);
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+
+// @name TextCursor::ReadName
+// @class TextCursor
+// @summary Scans an XML-style name token forward from the cursor and assigns it to dst; returns false if the first char is not a valid name start.
+// @field TextCursor +0x08 uint32_t field_0x08
+// @field TextCursor +0x10 uint32_t field_0x10
+// @field TextCursor +0x14 uint32_t field_0x14
+bool __thiscall sub_00871130(void* self, void* dst_str) {
+    uint32_t snap[4];
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    snap[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    snap[1] = *reinterpret_cast<uint32_t*>(base + 0x8);
+    snap[2] = *reinterpret_cast<uint32_t*>(base + 0x10);
+    snap[3] = *reinterpret_cast<uint32_t*>(base + 0x14);
+
+    uint8_t c = ext_00870E90(self);
+    bool start_ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == ':';
+    if (!start_ok) {
+        ext_00870EF0(self);
+        return false;
+    }
+    for (;;) {
+        bool ok = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                  (c >= 0xC0 && c <= 0xD6) || (c >= 0xD8 && c <= 0xF6) ||
+                  (c >= 0xF8) || (c >= '0' && c <= '9') ||
+                  c == '.' || c == '-' || c == '_' || c == ':' || c == 0xB7;
+        if (!ok) break;
+        c = ext_00870E90(self);
+    }
+    ext_00870EF0(self);
+    ext_0063E050(snap, dst_str, 0);
+    return true;
+}
+} // namespace lift_00871130
