@@ -8001,3 +8001,39 @@ float* fn_005542B0(void* self, float* out, const float* m) {
     return out;
 }
 } // namespace lift_005542B0
+
+// [0x00554420]
+namespace lift_00554420 {
+// Callee: ecx = self, stack args (axis, angle); resets the 3x3 at its first arg to identity and rotates it.
+extern void __thiscall ext_00552A90(void* self, const float* axis, float angle);
+// Callee: ecx = self (matrix), stack args (out, m); computes out = self * m and returns out.
+extern float* __thiscall ext_005542B0(void* self, float* out, const float* m);
+
+// @name Unknown::rotateMatrixAxisAngle_00554420
+// @class Unknown
+// @summary Builds a 3x3 identity, rotates it about axis by angle via ext_00552A90, multiplies self by it via ext_005542B0 and copies the 9-dword product into self.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 DWORD field_0x14
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 DWORD field_0x20
+void fn_00554420(void* self, const float* axis, float angle) {
+    // Local 3x3 identity matrix (stored as fldz/fld1 temporaries in the asm).
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    // Output buffer for the product (frame slot at esp+0x24 in the asm).
+    float product[9] = {};
+
+    ext_00552A90(m, axis, angle);
+
+    float* result = ext_005542B0(self, product, m);
+
+    // Original: rep movsd of 9 dwords from the returned pointer into self.
+    std::memcpy(self, result, 9 * sizeof(uint32_t));
+}
+} // namespace lift_00554420
