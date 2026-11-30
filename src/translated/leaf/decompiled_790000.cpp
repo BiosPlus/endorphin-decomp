@@ -3657,3 +3657,22 @@ extern void __fastcall fn_0079E6F0(void* self, int edx_unused, uint32_t arg1, ui
     ext_006D2160(&local_obj, 0);
 }
 } // namespace lift_0079E6F0
+
+// [0x0079D740] sub_0079D740 (95 bytes)
+namespace lift_0079D740 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0079D7C0(void* self);
+
+// @name Unknown::createAndInit_0079D740
+// @summary Allocates a 0x1c8-byte object, constructs it via ext_0079D7C0, and invokes vtable[0](0xc, 0).
+uint32_t fn_0079D740(void) {
+    void* mem = ext_006A5C62(0x1c8);
+    void* obj = (mem != nullptr) ? ext_0079D7C0(mem) : nullptr;
+
+    uint32_t vtable = *reinterpret_cast<uint32_t*>(obj);
+    using VMethod0 = uint32_t (*)(void* self, uint32_t arg1, uint32_t arg2);
+    auto method = reinterpret_cast<VMethod0>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable))));
+    return method(obj, 0xc, 0);
+}
+} // namespace lift_0079D740
