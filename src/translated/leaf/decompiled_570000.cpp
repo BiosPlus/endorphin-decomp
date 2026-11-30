@@ -8147,3 +8147,114 @@ void __thiscall fn_00577B80(void* self, void* root_owner) {
     }
 }
 } // namespace lift_00577B80
+
+// [0x005798B0]
+namespace lift_005798B0 {
+// @name Unknown::ReadSection_005798B0
+// @class Unknown
+// @summary Reads a binary section header and optionally parses string-keyed sub-records from an istream.
+// @field Unknown +0x49c int16_t[] field_0x49c
+// @field Unknown +0x69a int16_t field_0x69a
+// @field Unknown +0x69c int16_t field_0x69c
+// @field Unknown +0x6a0 RecordRange field_0x6a0
+// @field Unknown +0x6b0 uint32_t field_0x6b0
+
+extern void* __fastcall ext_00574D30(void* self);
+extern void __thiscall ext_00578CB0(void* self, const char* input, void* outParts);
+extern void __thiscall ext_005795D0(void* self, const void* value);
+extern void __thiscall ext_00663060(void* self);
+
+extern uint32_t mem_0092508C; // MSVCP80 tellg
+extern uint32_t mem_00925090; // MSVCP80 read
+extern uint32_t mem_00924FE8; // MSVCP80 std::string::ctor
+extern uint32_t mem_00924EB0; // MSVCP80 std::string::assign
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::dtor
+extern uint32_t mem_00924FC4; // MSVCP80 std::string::operator==
+extern const std::string mem_00B3D554;
+extern const std::string mem_00B3D538;
+
+struct ThreeStrings {
+    std::string s0;
+    std::string s1;
+    std::string s2;
+};
+
+using tellg_fn = void* (__thiscall*)(void* istream, void* fposOut);
+using read_fn = void* (__thiscall*)(void* istream, char* buf, int32_t count);
+using str_op_eq_fn = bool (__cdecl*)(const std::string& a, const std::string& b);
+
+bool __thiscall sub_005798B0(void* self, void* istream, int32_t* outInt) {
+    auto tellg = reinterpret_cast<tellg_fn>(mem_0092508C);
+    auto read = reinterpret_cast<read_fn>(mem_00925090);
+    auto str_eq = reinterpret_cast<str_op_eq_fn>(mem_00924FC4);
+    (void)mem_00924FE8;
+    (void)mem_00924EB0;
+    (void)mem_00924FF4;
+
+    uint8_t fpos[24];
+    tellg(istream, fpos);
+
+    int16_t count = 0;
+    read(istream, reinterpret_cast<char*>(&count), 2);
+    if (count < 1) {
+        *outInt = 0;
+        return true;
+    }
+
+    int16_t sectionId = 0;
+    read(istream, reinterpret_cast<char*>(&sectionId), 2);
+
+    int8_t nameLen = 0;
+    read(istream, reinterpret_cast<char*>(&nameLen), 1);
+
+    char nameBuf[0x100];
+    read(istream, nameBuf, static_cast<int32_t>(nameLen));
+
+    uint8_t typeByte = 0;
+    read(istream, reinterpret_cast<char*>(&typeByte), 1);
+
+    uint8_t padByte = 0;
+    read(istream, reinterpret_cast<char*>(&padByte), 1);
+
+    read(istream, reinterpret_cast<char*>(self) + 0x6b0, 4);
+
+    int16_t outVal = 0;
+    read(istream, reinterpret_cast<char*>(&outVal), 2);
+
+    std::string nameStr;
+    nameStr.assign(nameBuf, static_cast<size_t>(static_cast<int32_t>(nameLen) - 1));
+
+    *reinterpret_cast<int16_t*>(reinterpret_cast<char*>(self) + 2 * static_cast<int32_t>(sectionId) + 0x49c) = count;
+    *outInt = static_cast<int32_t>(outVal);
+
+    if (typeByte != 6) {
+        return true;
+    }
+
+    for (int32_t i = 0; i < static_cast<int32_t>(count); ++i) {
+        uint8_t itemFpos[24];
+        tellg(istream, itemFpos);
+
+        int8_t itemLen = 0;
+        read(istream, reinterpret_cast<char*>(&itemLen), 1);
+
+        char itemBuf[0x100];
+        read(istream, itemBuf, static_cast<int32_t>(itemLen));
+
+        if (str_eq(nameStr, mem_00B3D554)) {
+            ThreeStrings parts;
+            ext_00574D30(&parts);
+            ext_00578CB0(self, itemBuf, &parts);
+            ext_005795D0(reinterpret_cast<char*>(self) + 0x6a0, &parts);
+            *reinterpret_cast<int16_t*>(reinterpret_cast<char*>(self) + 0x69a) = sectionId;
+            ext_00663060(&parts);
+        }
+
+        if (str_eq(nameStr, mem_00B3D538)) {
+            *reinterpret_cast<int16_t*>(reinterpret_cast<char*>(self) + 0x69c) = sectionId;
+        }
+    }
+
+    return false;
+}
+} // namespace lift_005798B0
