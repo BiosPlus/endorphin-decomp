@@ -16,6 +16,7 @@ struct TextCursor_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00870EF0)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00872200)
     // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00871BD0)
     // +0x58  uint8_t                  field_0x58  (evidence: 0x00871BD0)
     // +0x5C  uint32_t                 span_length  (evidence: 0x008715E0)

@@ -1568,3 +1568,55 @@ uint8_t __thiscall fn_00871F00(void* self, void* cursor) {
     return 1;
 }
 } // namespace lift_00871F00
+
+// [0x00872200]
+namespace lift_00872200 {
+// @name XmlAttribute::parseAttribute_00872200
+// @class XmlAttribute
+// @summary Reads an attribute name, expects '=', constructs an attribute node, assigns its sequence index, and parses its quoted value.
+// @field TextCursor +0x1C uint32_t field_0x1C
+// @field XmlAttribute +0x38 uint32_t field_0x38
+
+extern bool __thiscall ext_00871130(void* self, void* dst_str);
+extern bool __thiscall ext_008710F0(void* self);
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063F600(void* self, void* arg1, void* arg2);
+extern uint8_t __thiscall ext_00871F00(void* self, void* cursor);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+
+extern void* __cdecl fn_00872200(void* cursor, void* parent) {
+    alignas(8) uint8_t name_buf[32]{};
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(mem_00924FE8)(name_buf);
+
+    if (!ext_00871130(cursor, name_buf)) {
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(name_buf);
+        return nullptr;
+    }
+
+    if (!ext_008710F0(cursor)) {
+        ext_00870E40(cursor, 3);
+    }
+
+    void* attr = nullptr;
+    void* raw = ext_006A5C62(0x3C);
+    if (raw != nullptr) {
+        attr = ext_0063F600(raw, parent, name_buf);
+    }
+
+    uint32_t seq = lift_field<uint32_t>(cursor, 0x1C);
+    lift_field<uint32_t>(cursor, 0x1C) = seq + 1;
+    lift_field<uint32_t>(attr, 0x38) = seq;
+
+    if (!ext_00871F00(attr, cursor)) {
+        ext_00870E40(cursor, 4);
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(name_buf);
+    return attr;
+}
+} // namespace lift_00872200
