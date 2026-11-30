@@ -781,3 +781,33 @@ uint8_t* __thiscall fn_00534DC0(uint8_t* self, uint32_t arg1, uint32_t arg2, uin
     return obj;
 }
 } // namespace lift_00534DC0
+
+// [0x00534E10]
+namespace lift_00534E10 {
+extern void* ext_005343A0(void* self, uint32_t a1, uint32_t a5, uint32_t a6);
+extern uint32_t ext_0053B0E0(void* self, uint32_t a1, uint32_t a3);
+extern void* ext_00532E90(void* self, uint32_t a6);
+
+// @name OglRenderer::vfunc_93
+// @class OglRenderer
+// @summary Creates an object via sub_005343A0(a1,a5,a6), initializes it with (a1,a3), and copies its +0x38 into +0x1C of the entry found by sub_00532E90(a6); returns the object or null.
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x38 uint32_t field_0x38
+void* fn_00534E10(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
+{
+    (void)a2;
+    (void)a4;
+
+    uint8_t* obj = (uint8_t*)ext_005343A0(self, a1, a5, a6);
+    if (!obj)
+        return nullptr;
+
+    ext_0053B0E0(obj, a1, a3);
+
+    uint8_t* entry = (uint8_t*)ext_00532E90(self, a6);
+    if (entry)
+        lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
+
+    return obj;
+}
+} // namespace lift_00534E10
