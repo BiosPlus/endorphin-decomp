@@ -7425,3 +7425,123 @@ void __thiscall fn_006B6AB0(void* self) {
     ext_006A5EBA(paintDC);
 }
 } // namespace lift_006B6AB0
+
+// [0x006BD000]
+namespace lift_006BD000 {
+// @name Unknown::syncOrPruneItems
+// @class Unknown
+// @summary Iterates over child containers and prunes or registers unmatched elements via ext_006FB650.
+// @field Unknown +0x04 int32_t kind
+// @field Unknown +0x08 int32_t inner_count
+// @field Unknown +0x14 void** items
+// @field Unknown +0x18 void** inner_elements
+// @field Unknown +0x20 int32_t index_count
+// @field Unknown +0x30 int32_t* indices
+
+
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006C3030(void* self);
+extern uint32_t __thiscall ext_006C3150(void* self);
+extern void* __thiscall ext_006C3120(void* self);
+extern uint32_t __thiscall ext_006C30F0(void* self);
+extern int32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+extern void* __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern void* __fastcall ext_006BC380(void* self);
+extern void __thiscall ext_006FB520(void* self, uint32_t src);
+extern uint32_t __thiscall ext_006BD210(const void* self, const void* other);
+extern uint32_t __stdcall ext_006FB650(uint32_t a1, uint32_t a2, void* ecx_in);
+
+namespace {
+
+template <typename Ret>
+inline Ret vcall0(void* obj, size_t slot) {
+    auto vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = Ret(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtbl[slot])(obj);
+}
+
+} // namespace
+
+void __thiscall fn_006BD000(void* self) {
+    int32_t outer_count = ext_006B99C0(reinterpret_cast<void*>(ext_006B99C0(self)));
+    for (int32_t outer_idx = 0; outer_idx < outer_count; ++outer_idx) {
+        void* root = reinterpret_cast<void*>(ext_006B99C0(self));
+        void** items = lift_field<void**>(root, 0x14);
+        void* item = items[outer_idx];
+
+        void* sub_obj = reinterpret_cast<void*>(ext_006C3030(item));
+        if (!sub_obj) {
+            continue;
+        }
+
+        int32_t type_id = vcall0<int32_t>(sub_obj, 0);
+        void* container = nullptr;
+        switch (type_id) {
+            case 4:
+                container = reinterpret_cast<void*>(ext_006C30F0(item));
+                break;
+            case 5:
+                container = ext_006C3120(item);
+                break;
+            case 6:
+                container = reinterpret_cast<void*>(ext_006C3150(item));
+                break;
+            default:
+                continue;
+        }
+
+        if (!container) {
+            continue;
+        }
+
+        int32_t mid_count = ext_006FDF30(container, 2);
+        for (int32_t mid_idx = 0; mid_idx < mid_count; ++mid_idx) {
+            void* entry = ext_006FDF90(container, static_cast<uint32_t>(mid_idx), 2);
+            void* obj = ext_006BC380(entry);
+            int32_t kind = lift_field<int32_t>(obj, 0x4);
+            if (kind != 0 && kind != 2) {
+                continue;
+            }
+
+            int32_t inner_count = lift_field<int32_t>(obj, 0x8);
+            for (int32_t inner_idx = 0; inner_idx < inner_count; ++inner_idx) {
+                void** inner_elements = lift_field<void**>(obj, 0x18);
+                void* elem = inner_elements[inner_idx];
+                uint32_t elem_val = vcall0<uint32_t>(elem, 3);
+
+                uint8_t* item_list_base = vcall0<uint8_t*>(item, 3);
+                uint8_t* vec_ptr = item_list_base + 0x10;
+                int32_t k = lift_field<int32_t>(vec_ptr, 0x4) - 1;
+
+                bool found = false;
+                while (k >= 0) {
+                    uint32_t pair[2];
+                    ext_006FB520(pair, elem_val);
+                    uint8_t* vec_data = lift_field<uint8_t*>(vec_ptr, 0x0);
+                    if (static_cast<uint8_t>(ext_006BD210(vec_data + k * 12, pair)) != 0) {
+                        found = true;
+                        break;
+                    }
+                    --k;
+                }
+
+                if (!found) {
+                    uint32_t v1 = vcall0<uint32_t>(elem, 3);
+                    void* v2 = vcall0<void*>(item, 3);
+                    ext_006FB650(v1, 0, v2);
+                }
+            }
+
+            if (lift_field<int32_t>(obj, 0x4) == 2) {
+                int32_t index_count = lift_field<int32_t>(obj, 0x20);
+                int32_t* indices = lift_field<int32_t*>(obj, 0x30);
+                for (int32_t c = 0; c < index_count; ++c) {
+                    if (indices[c] >= inner_count) {
+                        indices[c] = -1;
+                    }
+                }
+            }
+        }
+    }
+}
+} // namespace lift_006BD000

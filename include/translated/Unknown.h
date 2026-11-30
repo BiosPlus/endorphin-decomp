@@ -470,6 +470,7 @@ struct Unknown_Fields {
     // +0x4   void* field_0x04 (receiver of InsertUniqueName; first subobject of the static instance)  (evidence: 0x00589490) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  int_04  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              key  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  kind  (evidence: 0x006BD000) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  length  (evidence: 0x006BA3D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 length  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x0066AA10, 0x006B9C10, 0x006BA570) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
@@ -724,6 +725,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t field_0x08 (vector end, via holder)  (evidence: 0x0067A670, 0x0067AEB0, 0x0067AEF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  index  (evidence: 0x00665CA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 index  (evidence: 0x00524A60, 0x00524BC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  inner_count  (evidence: 0x006BD000) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  int_08  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t**               last  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x8
@@ -1183,7 +1185,7 @@ struct Unknown_Fields {
     // +0x14  void*                    inner  (evidence: 0x004689B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* field_0x14 (receiver of sub_0043A910; second subobject of the static instance)  (evidence: 0x00589490) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t*                 items  (evidence: 0x006E8C60) // CONFLICT: multiple definitions at +0x14
-    // +0x14  void**                   items  (evidence: 0x007159B0, 0x0072BAF0, 0x0078C2F0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void**                   items  (evidence: 0x006BD000, 0x007159B0, 0x0072BAF0, 0x0078C2F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 keyA  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    listA_next  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t*                listC  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x14
@@ -1321,6 +1323,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t groupStart (pointer to int32 array indexed by group)  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t flags (of the stack argument `arg`; class not identified)  (evidence: 0x004561C0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    indexList  (evidence: 0x00783940) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void**                   inner_elements  (evidence: 0x006BD000) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  int_18  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 items  (evidence: 0x006FD870, 0x006FDC30) // CONFLICT: multiple definitions at +0x18
     // +0x18  void**                   items  (evidence: 0x007B2340) // CONFLICT: multiple definitions at +0x18
@@ -1538,6 +1541,7 @@ struct Unknown_Fields {
     // +0x20  int32_t                  idx1c  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  index  (evidence: 0x004B4EE0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 index  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  int32_t                  index_count  (evidence: 0x006BD000) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  initialized  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 iterEnd  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    listContainer  (evidence: 0x00624130) // CONFLICT: multiple definitions at +0x20
@@ -1791,6 +1795,7 @@ struct Unknown_Fields {
     // +0x30  u8 field_0x30 (flag byte inside sub-object at field_0xA4)  (evidence: 0x00547CE0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t                  flag  (evidence: 0x00622B40, 0x00624E50) // CONFLICT: multiple definitions at +0x30
     // +0x30  void* field_0x30 (holder: first DWORD is the node pointer, +0x04 is set to -1 on a chunk hit)  (evidence: 0x007842E0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  int32_t*                 indices  (evidence: 0x006BD000) // CONFLICT: multiple definitions at +0x30
     // +0x30  int32_t                  item_count  (evidence: 0x004F2040) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 item_count  (evidence: 0x004F2590) // CONFLICT: multiple definitions at +0x30
     // +0x30  void**                   items  (evidence: 0x006DE5F0) // CONFLICT: multiple definitions at +0x30
