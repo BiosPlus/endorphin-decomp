@@ -2241,3 +2241,19 @@ int __thiscall fn_006AF310(void* self, int a, int b, int c, int d) {
     return static_cast<int>(static_cast<uint32_t>(newWidth + 3) * count);
 }
 } // namespace lift_006AF310
+
+// [0x006ACE20]
+namespace lift_006ACE20 {
+// @name RectOwner::getClientRect
+// @class RectOwner
+// @summary Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.
+// @field RectOwner +0x14 void* inner
+
+extern RECT* __fastcall ext_006AAA10(void* self, void* edx, RECT* out, uint32_t arg2);
+
+RECT* __fastcall fn_006ACE20(void* self, void* edx, RECT* out) {
+    void* inner = *(void**)((char*)self + 0x14);
+    ext_006AAA10(inner, edx, out, (uint32_t)(uintptr_t)self);
+    return out;
+}
+} // namespace lift_006ACE20
