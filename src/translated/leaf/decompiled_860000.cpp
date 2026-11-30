@@ -2424,3 +2424,89 @@ int32_t __cdecl fn_008683F0(void* obj, uint16_t w, int32_t p3, [[maybe_unused]] 
     }
 }
 } // namespace lift_008683F0
+
+// [0x0086B2A0]
+namespace lift_0086B2A0 {
+// @name bitMaskWeightSearch_0086B2A0
+// @summary Walks the 0xFFFF0000 mask with halving weights (16,8,4,2,1), accumulating weights for bits that match the argument; returns the summed weight.
+
+// Globals touched by the table-init routine at 0x0086B2E0 (fixed image addresses).
+extern uint8_t mem_00BC7110[];
+extern uint8_t mem_00BC7390[];
+extern uint8_t mem_00BC760A[];
+extern uint8_t mem_00BC760C[];
+extern uint8_t mem_00BC7746[];
+extern uint8_t mem_00BC724E[];
+extern uint8_t mem_00BC7884[];
+
+uint16_t fn_0086B2A0(uint32_t edi) {
+    uint16_t cx = 0x10;
+    uint32_t ebx = 0xFFFF0000u;
+    uint16_t si = 0;
+    do {
+        uint32_t mask = ebx & edi;
+        if (mask != 0) {
+            si = static_cast<uint16_t>(si + cx);
+            edi = mask;
+        }
+        // cx = cx / 2 (signed, truncating toward zero)
+        cx = static_cast<uint16_t>(static_cast<int16_t>(cx) / 2);
+        ebx ^= ebx >> (cx & 31);
+    } while (cx != 0);
+    return si;
+}
+
+// [0x0086B2E0]
+// Table-init routine that follows the search function in the same 303-byte image range.
+// Calls fn_0086B2A0(157) and stores its result to mem_00BC7884.
+void fn_0086B2E0() {
+    // Fill arr1[0..316] with -1.
+    int16_t k = 0;
+    do {
+        lift_field<int16_t>(mem_00BC7110, 2 * k) = -1;
+        ++k;
+    } while (k < 0x13d);
+
+    // Loop: arr1[1] = si; si++ while si < 317. (dx stays 1.) Ends with si == 317.
+    uint16_t si = 0;
+    do {
+        lift_field<uint16_t>(mem_00BC7110, 2 * 1) = si;
+        ++si;
+    } while (si < 0x13d);
+
+    lift_field<uint16_t>(mem_00BC7390, 0) = 0x9e;
+
+    // Loop A: for d in [1, 316]: A[d+1] = (A[d] + 1) % 158, where A[d] lives at 0xBC738E + 2*d.
+    int16_t d = 1;
+    do {
+        int16_t i = d;
+        ++d;
+        int32_t v = static_cast<int32_t>(lift_field<int16_t>(mem_00BC7390, 2 * i - 2)) + 1;
+        int32_t rem = v % 158;
+        lift_field<uint16_t>(mem_00BC7390, 2 * i) = static_cast<uint16_t>(rem);
+    } while (d < 0x13d);
+
+    // si was clobbered to 0x9e inside loop A (mov esi, 0x9e).
+    si = 0x9e;
+    lift_field<uint16_t>(mem_00BC760A, 0) = 0xFFFF;
+    lift_field<uint16_t>(mem_00BC760C, 0) = si;
+    lift_field<uint16_t>(mem_00BC7746, 0) = 1;
+
+    // Loop C: for dx in [2, 158]: read arr1[dx] -> si2; read word at 0xBC738C - 2*dx -> ax;
+    // C[si2] = ax; C[ax] = si2.
+    int16_t dx = 2;
+    do {
+        int16_t kk = dx;
+        ++dx;
+        uint16_t si2 = lift_field<uint16_t>(mem_00BC7110, 2 * kk);
+        uint16_t ax = lift_field<uint16_t>(mem_00BC7390, -4 - 2 * kk);
+        lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(si2)) = ax;
+        lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(ax)) = si2;
+    } while (static_cast<int16_t>(dx) <= 0x9e);
+
+    uint16_t ax = lift_field<uint16_t>(mem_00BC724E, 0);
+    lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(ax)) = ax;
+    uint16_t r = fn_0086B2A0(0x9d);
+    lift_field<uint16_t>(mem_00BC7884, 0) = r;
+}
+} // namespace lift_0086B2A0
