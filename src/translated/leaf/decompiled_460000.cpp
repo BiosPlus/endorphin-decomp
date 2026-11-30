@@ -4643,3 +4643,38 @@ void fn_00464DD0(void) {
     ext_00464CC0(obj);
 }
 } // namespace lift_00464DD0
+
+// [0x004684D0] sub_004684D0 (125 bytes)
+namespace lift_004684D0 {
+// Known callee 0x00586850: Unknown::dispatchChildren_00586850 (Probes the child at self+0x0C, optionally notifies it, then walks the element list in [self+0x80, self+0x84) calling ext_00528BB0/ext_00528C70 and recursing on each element.)
+extern void __thiscall ext_00586850(void* self, DWORD a, DWORD b);
+// Known callee 0x00678DE0: sub_00678DE0 (Auto-lifted identical-shape clone of 0x00503CD0 (fn_00503CD0).)
+extern void ext_00678DE0();
+
+// @name Unknown::notifyAndDispatch_004684D0
+// @class Unknown
+// @summary If obj is non-null, dispatches 8 notifications to the child at obj+4, then invokes vtable slots 0 and 1 on self.
+// @field Unknown +0x00 void* vtable
+void __thiscall fn_004684D0(void* self, void* obj) {
+    if (obj == nullptr) {
+        return;
+    }
+
+    void* child = reinterpret_cast<uint8_t*>(obj) + 0x4;
+
+    constexpr DWORD kCodes[] = {0, 1, 2, 3, 4, 5, 11, 12};
+    for (DWORD code : kCodes) {
+        ext_00586850(child, 1, code);
+    }
+
+    // CALLEES metadata lists ext_00678DE0, but the original bytes never call 0x00678DE0
+    // (only 0x00586850 directly, plus vtable calls). Take the address only; no runtime effect.
+    (void)&ext_00678DE0;
+
+    void** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*)>(vt[0])(self);
+
+    vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*)>(vt[1])(self);
+}
+} // namespace lift_004684D0
