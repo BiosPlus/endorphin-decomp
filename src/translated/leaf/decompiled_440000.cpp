@@ -6799,3 +6799,65 @@ void __thiscall fn_004426E0(void* self, uint32_t arg1, void* arg2) {
     }
 }
 } // namespace lift_004426E0
+
+// [0x00448460]
+namespace lift_00448460 {
+void __thiscall ext_006A5C6E(void* self);
+void __thiscall ext_006B0CA0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_00458C00(void* self, uint32_t arg1);
+
+extern uint32_t mem_00B599BC;
+
+// @name Unknown::ctor_00448460
+// @class Unknown
+// @summary Constructor calling MFC base ctor, setting vtables 0x933394/0x933384/0x92A254/0x92A5D4, initializing subobject at +0x5C, zeroing fields, and allocating a 0x58-byte subobject at +0x58.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x54 uint32_t subobj_0x54_vtable
+// @field Unknown +0x58 void* subobj_0x58
+// @field Unknown +0x5C uint8_t subobj_0x5C
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xD8 uint32_t field_0xD8
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0xE4 uint32_t field_0xE4
+// @field Unknown +0xE8 uint32_t field_0xE8
+// @field Unknown +0xEC uint32_t field_0xEC
+// @field Unknown +0xF0 uint8_t field_0xF0
+void* __thiscall fn_00448460(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5C6E(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x54) = 0x0092A224u;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00933394u;
+    *reinterpret_cast<uint32_t*>(base + 0x54) = 0x00933384u;
+
+    ext_006B0CA0(base + 0x5C);
+
+    *reinterpret_cast<uint32_t*>(base + 0xC8) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xCC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xD4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xD0) = 0x0092A254u;
+    *reinterpret_cast<uint32_t*>(base + 0xDC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xD8) = 0x0092A5D4u;
+    *reinterpret_cast<uint32_t*>(base + 0xE4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xE8) = mem_00B599BC;
+    *reinterpret_cast<uint32_t*>(base + 0xEC) = 0;
+
+    void* alloc = ext_006A5C62(0x58u);
+    void* subobj = nullptr;
+    if (alloc != nullptr) {
+        subobj = ext_00458C00(alloc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x54)));
+    }
+    *reinterpret_cast<void**>(base + 0x58) = subobj;
+
+    *reinterpret_cast<uint8_t*>(base + 0xE0) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xF0) = 0;
+
+    return self;
+}
+} // namespace lift_00448460
