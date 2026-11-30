@@ -4131,3 +4131,31 @@ uint32_t fn_00527E40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 }
 } // namespace lift_0049EE60
 } // namespace lift_00527E40
+
+// [0x00527F60] sub_00527F60 (115 bytes)
+namespace lift_00527F60 {
+// @name ConstructAndRegisterNew_00527F60
+// @summary Allocates a 0x28-byte object via ext_006A5C62 (operator new), constructs it through ext_00524610 when allocation succeeds, then forwards the three stack args and the new object to ext_00527E40 on self. The original SEH frame (fs:[0]) is omitted.
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new via IAT thunk)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00524610: sub_00524610_ctor (constructor, __thiscall: self in ECX, two stack args, returns this)
+extern void* ext_00524610(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x00527E40: sub_00527E40 (__thiscall, four stack args, callee-cleaned)
+extern uint32_t ext_00527E40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// Metadata-only refs (not called or read in this function's asm; no code emitted)
+extern void ext_0048AC00();
+extern void ext_0048AC80();
+extern int mem_00924FDC;
+
+uint32_t fn_00527F60(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)&ext_0048AC00;
+    (void)&ext_0048AC80;
+    (void)&mem_00924FDC;
+    void* obj = ext_006A5C62(0x28);
+    uintptr_t result = 0;
+    if (obj != nullptr) {
+        result = reinterpret_cast<uintptr_t>(ext_00524610(obj, 0, 0));
+    }
+    return ext_00527E40(self, arg1, static_cast<uint32_t>(result), arg2, arg3);
+}
+} // namespace lift_00527F60
