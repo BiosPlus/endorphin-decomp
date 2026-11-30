@@ -1494,7 +1494,7 @@ struct Unknown_Fields {
     // +0x24  uint32_t                 subobj_vtable  (evidence: 0x0054C570) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    subobject  (evidence: 0x00518030, 0x0051AE90, 0x0051AEF0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 tail_string  (evidence: 0x0063E3E0) // CONFLICT: multiple definitions at +0x24
-    // +0x24  uint8_t[8] field_0x24 (embedded checked vector header; only its address is taken)  (evidence: 0x004B56D0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t[8] field_0x24 (embedded checked vector header; only its address is taken)  (evidence: 0x004B56D0, 0x00528150) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t field_0x24 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    z  (evidence: 0x004B1130) // CONFLICT: multiple definitions at +0x24
     // +0x28  float                    a_col2_row2  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x28
@@ -1549,7 +1549,7 @@ struct Unknown_Fields {
     // +0x28  int32_t                  recordCount  (evidence: 0x0078C920) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t field_0x28 (read from the target argument, not self)  (evidence: 0x0073CD30) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    selfNode0  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x28
-    // +0x28  void* field_0x28 (vector begin slot)  (evidence: 0x004B56D0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void* field_0x28 (vector begin slot)  (evidence: 0x004B56D0, 0x00528150) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t*                 strEnd  (evidence: 0x00413480) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    subObjA  (evidence: 0x00648B40) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    subObject  (evidence: 0x0069A7B0) // CONFLICT: multiple definitions at +0x28
@@ -1606,7 +1606,7 @@ struct Unknown_Fields {
     // +0x2C  uint8_t[0x10]            range_0x2c  (evidence: 0x0051C640) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t*                recordOffsets  (evidence: 0x0078C920) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 record_array  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x2C
-    // +0x2C  void* field_0x2c (vector end slot)  (evidence: 0x004B56D0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void* field_0x2c (vector end slot)  (evidence: 0x004B56D0, 0x00528150) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void* field_0x2c (embedded std::string)  (evidence: 0x00685890) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    subObjB  (evidence: 0x00648B40) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t                  subobj_0x2C  (evidence: 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0x2C
