@@ -155,3 +155,31 @@ void* __thiscall fn_0053F900(void* self, void* a1) {
     return target;
 }
 } // namespace lift_0053F900
+
+// [0x0053FB80]
+namespace lift_0053FB80 {
+// @name SelectionTool::vfunc_2
+// @class SelectionTool
+// @summary Parses an integer property into mem_00A44B84 and a count property to resize the vector at mem_00AF141C.
+
+extern const char* mem_00A9F8A0;
+extern int32_t mem_00A44B84;
+extern const char* mem_00A9F6E0;
+extern uint8_t mem_00AF141C;
+
+uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+void __cdecl ext_0053F5F0(int32_t* out, uint32_t* item);
+void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+
+void __thiscall fn_0053FB80(uint8_t* self, uint8_t* node) {
+    (void)self;
+    uint32_t item1 = ext_0063EFE0(node, mem_00A9F8A0);
+    ext_0053F5F0(&mem_00A44B84, &item1);
+
+    uint32_t item2 = ext_0063EFE0(node, mem_00A9F6E0);
+    int32_t count = 0;
+    ext_0053F5F0(&count, &item2);
+
+    ext_004B69A0(&mem_00AF141C, static_cast<uint32_t>(count), 0);
+}
+} // namespace lift_0053FB80
