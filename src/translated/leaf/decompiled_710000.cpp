@@ -6286,3 +6286,78 @@ extern void __thiscall fn_0071F0A0(void* self, void* arg) {
     }
 }
 } // namespace lift_0071F0A0
+
+// [0x0071E7D0]
+namespace lift_0071E7D0 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name sub_0071E7D0
+// @summary Inserts an item into a list, checking for name conflicts if enabled.
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x38 void** field_0x38
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x118 void* field_0x118
+extern uint8_t __thiscall fn_0071E7D0(void* self, void* item) {
+    uint8_t result = 0;
+
+    if (lift_field<uint8_t>(self, 0x20) == 0) {
+        void* arr = static_cast<uint8_t*>(self) + 0x28;
+        void* elem = item;
+        ext_006D2170(arr, lift_field<int32_t>(arr, 0x0), &elem);
+        return result;
+    }
+
+    void* obj = lift_field<void*>(self, 0x118);
+    bool conflict = false;
+    if (obj != nullptr && ext_006E7460(obj) != 0) {
+        const char* name = ext_006BADB0(item);
+        void* root = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(lift_field<void*>(self, 0x118)))));
+        if (ext_006C2990(root, name, 1, 0) != nullptr) {
+            conflict = true;
+        }
+    }
+
+    if (!conflict) {
+        int32_t count = lift_field<int32_t>(self, 0x28);
+        void** items = lift_field<void**>(self, 0x38);
+        for (int32_t i = 0; i < count; ++i) {
+            const char* s1 = ext_006BADB0(items[i]);
+            const char* s2 = ext_006BADB0(item);
+            if (std::strcmp(s2, s1) == 0) {
+                conflict = true;
+                break;
+            }
+        }
+    }
+
+    if (conflict) {
+        void* conflictArr = static_cast<uint8_t*>(self) + 0x40;
+        void* elem = item;
+        ext_006D2170(conflictArr, lift_field<int32_t>(conflictArr, 0x0), &elem);
+        result = 1;
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x28);
+    void* arr = static_cast<uint8_t*>(self) + 0x28;
+    int32_t foundIdx = 0;
+    if (count > 0) {
+        void** items = lift_field<void**>(arr, 0x10);
+        for (; foundIdx < count; ++foundIdx) {
+            if (items[foundIdx] == item) {
+                break;
+            }
+        }
+    }
+
+    if (count <= 0 || foundIdx >= count || foundIdx == -1) {
+        void* elem = item;
+        ext_006D2170(arr, lift_field<int32_t>(arr, 0x0), &elem);
+    }
+
+    return result;
+}
+} // namespace lift_0071E7D0
