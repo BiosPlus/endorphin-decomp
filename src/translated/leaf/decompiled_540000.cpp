@@ -42,6 +42,7 @@ float fn_005478C0(uint32_t ecx) {
 } // namespace lift_00611160
 } // namespace lift_005478C0
 #include <cstddef>
+#include <algorithm>
 
 // [0x005478D0] sub_005478D0 (14 bytes)
 namespace lift_005478D0 {
@@ -4875,3 +4876,52 @@ void* fn_00544B30(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_00544B30
+
+// [0x00541000]
+namespace lift_00541000 {
+extern void ext_00540DD0(void* self, const int32_t* src);
+
+static void set_normalized_rect(void* pane, int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
+    int32_t rect[4] = {
+        std::min(x0, x1),
+        std::min(y0, y1),
+        std::max(x0, x1),
+        std::max(y0, y1),
+    };
+    ext_00540DD0(pane, rect);
+}
+
+// @name LayoutViewports
+// @summary Updates four viewport pane rects based on total dimensions and split-view flag
+// @field ViewportContainer +0x08 uint8_t[0x3c] pane_0
+// @field ViewportContainer +0x44 uint8_t[0x3c] pane_1
+// @field ViewportContainer +0x80 uint8_t[0x3c] pane_2
+// @field ViewportContainer +0xbc uint8_t[0x3c] pane_3
+// @field ViewportContainer +0x100 int32_t half_width
+// @field ViewportContainer +0x104 int32_t half_height
+// @field ViewportContainer +0x108 int32_t split_enabled
+// @field ViewportContainer +0x134 int32_t width
+// @field ViewportContainer +0x138 int32_t height
+extern void fn_00541000(void* self, int32_t width, int32_t height) {
+    int32_t half_w = width / 2;
+    int32_t half_h = height / 2;
+
+    lift_field<int32_t>(self, 0x100) = half_w;
+    lift_field<int32_t>(self, 0x104) = half_h;
+    lift_field<int32_t>(self, 0x134) = width;
+    lift_field<int32_t>(self, 0x138) = height;
+
+    auto* base = static_cast<uint8_t*>(self);
+    if (lift_field<int32_t>(self, 0x108) == 0) {
+        set_normalized_rect(base + 0x08, 0, 0, width, height);
+        set_normalized_rect(base + 0x44, 0, 0, width, height);
+        set_normalized_rect(base + 0x80, 0, 0, width, height);
+        set_normalized_rect(base + 0xbc, 0, 0, width, height);
+    } else {
+        set_normalized_rect(base + 0x08, half_w, half_h, width, height);
+        set_normalized_rect(base + 0x44, 0, half_h, half_w, height);
+        set_normalized_rect(base + 0x80, half_w, 0, width, half_h);
+        set_normalized_rect(base + 0xbc, 0, 0, half_w, half_h);
+    }
+}
+} // namespace lift_00541000
