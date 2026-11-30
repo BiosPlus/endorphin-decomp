@@ -5222,3 +5222,28 @@ void __thiscall fn_00516890(void* self) {
     ext_0066A760(buf);
 }
 } // namespace lift_00516890
+
+// [0x0051E6B0]
+namespace lift_0051E6B0 {
+// @name ResolveEntriesInRange_0051E6B0
+// @summary Resolves entries in a [first, last) range of 0xC0-byte elements via ext_0051E1E0 and stores ctx in *out.
+// @field Element +0xB8 uint32_t resolved_ptr
+// @field Element +0xBC uint32_t base_key
+
+
+extern uint8_t* __thiscall ext_0051E1E0(void* self, uint32_t key);
+
+uint32_t* __cdecl fn_0051E6B0(uint32_t* out, uint32_t /*unused1*/, uint8_t* first, uint32_t /*unused2*/, uint8_t* last, void* ctx) {
+    if (first != last) {
+        uint8_t* cur = first;
+        do {
+            uint32_t key = lift_field<uint32_t>(cur, 0xBC) + 0x30u;
+            uint8_t* resolved = ext_0051E1E0(ctx, key);
+            lift_field<uint32_t>(cur, 0xB8) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(resolved));
+            cur += 0xC0;
+        } while (cur != last);
+    }
+    *out = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx));
+    return out;
+}
+} // namespace lift_0051E6B0
