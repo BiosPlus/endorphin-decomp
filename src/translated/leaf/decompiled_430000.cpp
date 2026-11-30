@@ -11645,3 +11645,45 @@ void __thiscall fn_004364D0(void* self) {
     ext_004332D0(self);
 }
 } // namespace lift_004364D0
+
+// [0x00436DD0] sub_00436DD0 (114 bytes)
+namespace lift_00436DD0 {
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+// Returns an object pointer in eax (the asm uses the result as `this` for vtable calls).
+extern void* ext_00465B40();
+// Known callee 0x00436070: Unknown::primeAndPollSceneType6_00436070
+extern void ext_00436070(void* self);
+
+// Reads the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vtable_slot(void* obj, ptrdiff_t off) {
+    void* vptr = *reinterpret_cast<void**>(obj);
+    return lift_field<void*>(vptr, off);
+}
+
+// @name Unknown::dispatchSceneSequence_00436DD0
+// @class Unknown
+// @summary Gets an object and, if its vslot +0x9C returns > 0, runs the scene prime/poll step, then issues vtable calls on three further objects (slots +0x8C, +0x9C/+0x58, +0x98).
+void fn_00436DD0(void* self) {
+    void* a = ext_00465B40();
+    int n = reinterpret_cast<int (*)(void*)>(vtable_slot(a, 0x9C))(a);
+    if (n <= 0) {
+        return;
+    }
+
+    ext_00436070(self);
+
+    void* b = ext_00465B40();
+    reinterpret_cast<void (*)(void*)>(vtable_slot(b, 0x8C))(b);
+
+    void* c = ext_00465B40();
+    void* d = ext_00465B40();
+    void* d_vptr = *reinterpret_cast<void**>(d);
+
+    int m = reinterpret_cast<int (*)(void*)>(vtable_slot(c, 0x9C))(c);
+    void* slot = lift_field<void*>(d_vptr, 0x58);
+    reinterpret_cast<void (*)(void*, int)>(slot)(d, m - 1);
+
+    void* e = ext_00465B40();
+    reinterpret_cast<void (*)(void*, int)>(vtable_slot(e, 0x98))(e, 5);
+}
+} // namespace lift_00436DD0
