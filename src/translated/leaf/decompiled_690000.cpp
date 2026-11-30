@@ -4103,3 +4103,72 @@ void* __thiscall sub_0069C220(
     return self;
 }
 } // namespace lift_0069C220
+
+// [0x00696980] sub_00696980 (267 bytes)
+namespace lift_00696980 {
+// Known callee 0x006968D0: skipLine (reads chars from an istream until '\n' or EOF;
+// returns false if the stream fails mid-read, true otherwise).
+extern bool ext_006968D0(void* stream);
+
+// .rdata IAT slots holding MSVCP80 entry points.
+extern uint32_t mem_00924FE8; // MSVCP80 basic_string::basic_string()             (thiscall)
+extern uint32_t mem_00924FB0; // MSVCP80 operator!=(const string&, const string&) (cdecl)
+extern uint32_t mem_009250EC; // MSVCP80 operator>>(basic_istream&, string&)    (cdecl)
+extern uint32_t mem_009250C0; // MSVCP80 ios_base::operator!()                  (thiscall)
+extern uint32_t mem_0092500C; // MSVCP80 basic_string::operator[](size_t)       (thiscall)
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string::~basic_string()          (thiscall)
+
+namespace {
+using StrCtorFn  = void (__thiscall*)(void*);
+using StrDtorFn  = void (__thiscall*)(void*);
+using StrNeFn    = bool (__cdecl*)(const void*, const void*);
+using StrIdxFn   = char* (__thiscall*)(void*, uint32_t);
+using IstrReadFn = void* (__cdecl*)(void*, void*);
+using IosNotFn   = bool (__thiscall*)(void*);
+} // namespace
+
+// @name readUntilTokenSkippingComments
+// @summary Loop: read word from istream, skip line if it starts with '#', stop when word == *term; false on stream failure.
+bool fn_00696980(void* stream, const void* term) {
+    // std::string local (MSVC 2005 layout, 0x1C bytes).
+    alignas(8) unsigned char line[0x1C];
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto str_ne   = reinterpret_cast<StrNeFn>(static_cast<uintptr_t>(mem_00924FB0));
+    auto str_idx  = reinterpret_cast<StrIdxFn>(static_cast<uintptr_t>(mem_0092500C));
+    auto istr_rd  = reinterpret_cast<IstrReadFn>(static_cast<uintptr_t>(mem_009250EC));
+    auto ios_not  = reinterpret_cast<IosNotFn>(static_cast<uintptr_t>(mem_009250C0));
+
+    str_ctor(line);
+
+    if (!str_ne(line, term)) {
+        str_dtor(line);
+        return true;
+    }
+
+    for (;;) {
+        void* s = istr_rd(stream, line);
+        uint32_t vptr = *reinterpret_cast<uint32_t*>(s);
+        int32_t vbase = *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vptr) + 4);
+        void* ios = static_cast<uint8_t*>(s) + vbase;
+
+        if (ios_not(ios)) {
+            str_dtor(line);
+            return false;
+        }
+        if (*str_idx(line, 0) == '#') {
+            if (!ext_006968D0(stream)) {
+                str_dtor(line);
+                return false;
+            }
+        }
+        if (!str_ne(line, term)) {
+            break;
+        }
+    }
+
+    str_dtor(line);
+    return true;
+}
+} // namespace lift_00696980
