@@ -6538,3 +6538,48 @@ void fn_007BD1A0(void* self, const void* src_raw, int count) {
     }
 }
 } // namespace lift_007BD1A0
+
+// [0x007BB8E0]
+namespace lift_007BB8E0 {
+extern int ext_007BAE90(double x, int dither);
+extern int (*mem_009252B4)(void); // MSVCR80!rand
+
+// @name EncodeColorLuv
+// @summary Encodes an XYZ-like 3-float color into a 32-bit packed (L, u, v) representation with optional dithering.
+// @field ColorVec +0x00 float x
+// @field ColorVec +0x04 float y
+// @field ColorVec +0x08 float z
+extern uint32_t fn_007BB8E0(const float* xyz, int dither) {
+    int l_val = ext_007BAE90((double)xyz[1], dither);
+    double denom = (double)xyz[2] * 3.0 + (double)xyz[1] * 15.0 + (double)xyz[0];
+
+    double u, v;
+    if (l_val == 0 || denom <= 0.0) {
+        u = 4.0 / 19.0;
+        v = 9.0 / 19.0;
+    } else {
+        u = ((double)xyz[0] * 4.0) / denom;
+        v = ((double)xyz[1] * 9.0) / denom;
+    }
+
+    auto quantize = [dither](double coord) -> uint32_t {
+        if (coord <= 0.0) {
+            return 0;
+        }
+        double scaled = coord * 410.0;
+        if (dither != 0) {
+            int r = mem_009252B4();
+            scaled = (double)r * 3.051850947599719e-05 + scaled - 0.5;
+        }
+        uint32_t q = (uint32_t)(int32_t)scaled;
+        if (q > 0xffu) {
+            q = 0xffu;
+        }
+        return q;
+    };
+
+    uint32_t u_q = quantize(u);
+    uint32_t v_q = quantize(v);
+    return ((((uint32_t)l_val << 8) | u_q) << 8) | v_q;
+}
+} // namespace lift_007BB8E0
