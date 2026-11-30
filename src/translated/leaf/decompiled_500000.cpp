@@ -9901,3 +9901,55 @@ void fn_0050C950(void* self, uint32_t newCap) {
     lift_field<uint32_t>(self, 0x04) = newAddr;
 }
 } // namespace lift_0050C950
+
+// [0x005021B0] sub_005021B0 (203 bytes)
+namespace lift_005021B0 {
+// Known callee 0x004FDAA0: sub_004FDAA0 (Constructor-like initialization: copies a std::string at +0x00, queries vtable+0x70 on arg2->+0x04 if non-null, and stores results at +0x1C and +0x20)
+uint32_t ext_004FDAA0(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x00502060: Unknown::insertAtSortedPosition_00502060 (Locates a position with ext_004FFE30; inserts there via ext_00501A90 when that position is end or the element there compares less than the key, returning true; otherwise returns false.)
+bool ext_00502060(void* self, uint32_t extra);
+// Known callee 0x005940E0: Unknown::destructorBody_005940E0 (Releases an optional child object at +0x20 through its vtable slot 0x78 (passing &field_0x1c), then destroys the std::string at offset 0.)
+void ext_005940E0(void* self);
+// Known callee 0x004276B0: StdStringCopyConstruct (Copy-constructs a std::string at dst from src via the MSVCP80 copy constructor; returns dst.)
+void* ext_004276B0(void* dst, const void* src);
+// Known callee 0x004FDCA0: InitOnceGlobalString_004FDCA0 (One-time initializer for global string mem_00AEB22C; registers a cleanup callback on first call and returns its address.)
+void* ext_004FDCA0();
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (Builds msg = arg1 + lit2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, and sets the vtable to 0x0092C4C4. Returns self.)
+void* ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+// Exception ThrowInfo descriptor pushed as an immediate (0x009D1278) in the original.
+extern uint8_t mem_009D1278;
+
+// @name Unknown::insertUniqueOrThrow_005021B0
+// @class Unknown
+// @summary Builds a temporary keyed object from arg1/arg2, inserts it via fn_00502060; returns true on insert, otherwise returns false or throws a duplicate-key exception when arg3 is set.
+bool fn_005021B0(void* self, const void* arg1, uint32_t arg2, uint8_t throw_on_dup) {
+    // Temporary object (std::string at +0x00, value at +0x1C, child at +0x20); size per 0x24 bytes touched.
+    alignas(4) uint8_t tmp[0x24];
+
+    uint32_t value = ext_004FDAA0(tmp, reinterpret_cast<uintptr_t>(arg1), arg2);
+    bool inserted = ext_00502060(self, value);
+    ext_005940E0(tmp);
+
+    if (inserted) {
+        return true;
+    }
+    if (throw_on_dup == 0) {
+        return false;
+    }
+
+    // Duplicate-key path: copy the key string, then build and throw the exception object.
+    alignas(4) uint8_t key_copy[0x1C];
+    ext_004276B0(key_copy, arg1);
+
+    void* msg = ext_004FDCA0();
+
+    // Exception object storage (size not recovered; generous fixed buffer).
+    alignas(4) uint8_t exc[0x20];
+    ext_004142E0(exc, msg);
+    ext_006A6DD2(exc, &mem_009D1278);
+
+    return false;
+}
+} // namespace lift_005021B0
