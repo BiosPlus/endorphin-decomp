@@ -2257,3 +2257,51 @@ void fn_0072DBB0(void* self, int32_t a, int32_t b, int32_t c) {
     ext_00725A90(r, 0, a, b);
 }
 } // namespace lift_0072DBB0
+
+// [0x00728410]
+namespace lift_00728410 {
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* ext_006E7440(void* self, DWORD index);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t mem_00AAD034;
+extern char mem_00AAD040[];
+extern char mem_00AAD0B0[];
+
+// @name Unknown::advanceFieldEntry
+// @class Unknown
+// @summary If the sub-object at +0xef0 has a negative value and the stream at +0x10 is ready, advances entry counters, writes separators and optionally flags state.
+// @field Unknown +0x10 void* stream
+// @field Unknown +0x15 uint8_t flag_0x15
+// @field Unknown +0x25c uint32_t field_0x25c
+// @field Unknown +0x260 uint32_t entryIndex
+// @field Unknown +0xee4 uint32_t counter
+// @field Unknown +0xef0 uint8_t subobject
+extern void __thiscall fn_00728410(void* self) {
+    uint8_t* base = (uint8_t*)self;
+    void* sub = base + 0xef0;
+    typedef void** VObj;
+    if (ext_006E7460(sub) > -1) return;
+    VObj obj = *(VObj*)(base + 0x10);
+    if (!((uint8_t(__thiscall*)(void*))(*(void***)obj)[0x2c / 4])(obj)) return;
+
+    if (*(uint32_t*)(base + 0x25c) == 0)
+        ext_006E7410(sub, 0xa, (uint32_t)(uintptr_t)mem_00AAD040);
+    uint8_t flag = base[0x15];
+    *(uint32_t*)(base + 0x25c) = 0;
+    if (flag == 0) {
+        obj = *(VObj*)(base + 0x10);
+        ((void(__cdecl*)(void*, const void*))(*(void***)obj)[0x3c / 4])(obj, mem_00AAD0B0);
+        obj = *(VObj*)(base + 0x10);
+        ((void(__cdecl*)(void*, const void*))(*(void***)obj)[0x3c / 4])(obj, &mem_00AAD034);
+    } else {
+        uint32_t n = *(uint32_t*)(base + 0x260) + 1;
+        *(uint32_t*)(base + 0x260) = n;
+        *(uint32_t*)(base + (n << 4) + 0x264) = 0;
+    }
+    uint32_t c = *(uint32_t*)(base + 0xee4) + 1;
+    obj = *(VObj*)(base + 0x10);
+    *(uint32_t*)(base + 0xee4) = c;
+    if (((int(__thiscall*)(void*))(*(void***)obj)[0x30 / 4])(obj))
+        ext_006E7440(sub, 0xb);
+}
+} // namespace lift_00728410
