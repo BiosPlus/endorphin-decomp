@@ -6180,3 +6180,25 @@ void fn_004914D0(void* first, const void* last, const void* src) {
     } while (p != end);
 }
 } // namespace lift_004914D0
+
+// [0x00491470] sub_00491470 (87 bytes)
+namespace lift_00491470 {
+// Known callee 0x00491290: CopyAssignRange7C (Copy-assigns a range of 0x7c-byte elements src[first,last) into dst element-wise; sub-objects are copy-assigned via helpers, the handle at +0x70 is released/replaced (self-assign skipped), the value at +0x6c is refreshed via vtable slot +0x70, and two floats are copied. Returns dst advanced past the copied elements.)
+extern int32_t ext_00491290(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
+
+// @name advanceByWholeElements7C
+// @summary Calls ext_00491290 to copy the range [a,b) of 0x7c-byte elements (result unused), then returns c advanced by the element count (b - a) / 0x7c truncated toward zero, scaled back to bytes.
+// Stack args a/b/c are the three cdecl params; the two byte-sized flags
+// passed to the callee are zero-initialised locals in the original.
+uint32_t fn_00491470(uint32_t a, uint32_t b, uint32_t c) {
+    // Callee args in original push order: (a, b, c, c, 0, 0).
+    ext_00491290(static_cast<int32_t>(a), static_cast<int32_t>(b),
+                 static_cast<int32_t>(c), static_cast<int32_t>(c), 0, 0);
+
+    // Wrapping subtraction, then signed division by the 0x7c element size.
+    const int32_t delta = static_cast<int32_t>(b - a);
+    const int32_t count = delta / 0x7c;
+    // Wrapping multiply/add, as the original 32-bit arithmetic does.
+    return c + static_cast<uint32_t>(count * 0x7c);
+}
+} // namespace lift_00491470
