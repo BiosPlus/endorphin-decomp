@@ -3864,3 +3864,64 @@ void __cdecl sub_006C4340(void* out, double angleX, double angleY, double angleZ
     lift_field<double>(out, 0x50) = cosY * cosX;
 }
 } // namespace lift_006C4340
+
+// [0x006CA6D0]
+namespace lift_006CA6D0 {
+// @name Unknown::setEntryChecked
+// @class Unknown
+// @summary Validates ordering of a 64-bit key against adjacent entries, copies entry fields at index, and notifies range tracker.
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+
+
+DWORD* __thiscall ext_006C9F00(void* self, DWORD* out);
+void* __thiscall ext_006CA060(void* self, int32_t index);
+void* __thiscall ext_006CA020(void* self, int32_t index);
+void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+
+int32_t __thiscall fn_006CA6D0(void* self, int32_t index, const void* src) {
+    uint32_t src_pair[2] = {};
+    ext_006C9F00(const_cast<void*>(src), src_pair);
+    int64_t src_key = static_cast<int64_t>(
+        (static_cast<uint64_t>(src_pair[1]) << 32) | src_pair[0]);
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4C) = 0x7FFFFFFF;
+
+    if (index > 0) {
+        uint32_t adj_pair[2] = {};
+        void* adj_obj = ext_006CA060(self, index - 1);
+        DWORD* prev = ext_006C9F00(adj_obj, adj_pair);
+        int64_t prev_key = static_cast<int64_t>(
+            (static_cast<uint64_t>(prev[1]) << 32) | prev[0]);
+        if (src_key <= prev_key) {
+            return 1;
+        }
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x24);
+    if (index < count - 1) {
+        uint32_t adj_pair[2] = {};
+        void* adj_obj = ext_006CA060(self, index + 1);
+        DWORD* next = ext_006C9F00(adj_obj, adj_pair);
+        int64_t next_key = static_cast<int64_t>(
+            (static_cast<uint64_t>(next[1]) << 32) | next[0]);
+        if (src_key >= next_key) {
+            return 1;
+        }
+    }
+
+    void* dst = ext_006CA020(self, index);
+    lift_field<uint32_t>(dst, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(dst, 0x08) = lift_field<uint32_t>(src, 0x08);
+    lift_field<uint32_t>(dst, 0x0C) = lift_field<uint32_t>(src, 0x0C);
+    lift_field<uint32_t>(dst, 0x10) = lift_field<uint32_t>(src, 0x10);
+    for (int i = 0; i < 4; ++i) {
+        lift_field<uint32_t>(dst, 0x14 + i * 4) = lift_field<uint32_t>(src, 0x14 + i * 4);
+    }
+
+    ext_006D03E0(self, 0x10, index);
+    return 0;
+}
+} // namespace lift_006CA6D0
