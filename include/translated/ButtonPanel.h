@@ -20,8 +20,10 @@ struct ButtonPanel_Fields {
     // +0xFC  void*                    m_brush  (evidence: 0x00456CE0)
     // +0x100 void*                    m_hBrush  (evidence: 0x00456CE0)
     // +0x104 uint32_t                 m_bgColor  (evidence: 0x00456CE0)
-    // +0x108 int32_t                  field_0x108  (evidence: 0x00454C30)
+    // +0x108 int32_t                  field_0x108  (evidence: 0x00454C30, 0x00455070)
+    // +0x10C uint8_t                  field_0x10c  (evidence: 0x00455070)
     // +0x114 int32_t                  field_0x114  (evidence: 0x00454C30)
     // +0x118 int32_t                  field_0x118  (evidence: 0x00454C30)
+    // +0x120 uint32_t                 field_0x120  (evidence: 0x00455070)
 };
 } // namespace lifted_layout

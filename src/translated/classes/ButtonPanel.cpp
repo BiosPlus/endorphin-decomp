@@ -205,3 +205,97 @@ extern void fn_00454C30(void* self, RECT* out, uint32_t code)
     *out = after;
 }
 } // namespace lift_00454C30
+
+// [0x00455070]
+namespace lift_00455070 {
+// @name ButtonPanel::vfunc_101
+// @class ButtonPanel
+// @summary Draws the gripper lines and optional close/pin glyph box for a ButtonPanel control bar.
+// @field ButtonPanel +0x108 int32_t field_0x108
+// @field ButtonPanel +0x10c uint8_t field_0x10c
+// @field ButtonPanel +0x120 uint32_t field_0x120
+
+extern int __fastcall ext_00455F40(void* self);
+extern int __fastcall ext_00455CB0(void* self);
+extern void __fastcall ext_006A5FFE(void* self, int /*edx*/, void* hObj);
+extern void* __fastcall ext_006A610C(void* self, int /*edx*/, void* pObj);
+extern void* __fastcall ext_006A6106(void* self, int /*edx*/, void* ptOut, int32_t x, int32_t y);
+extern int __fastcall ext_006A6100(void* self, int /*edx*/, int32_t x, int32_t y);
+extern void __fastcall ext_00454E80(void* self, int /*edx*/, void* pDC);
+extern void __fastcall ext_006A5FF2(void* self);
+
+extern uint32_t mem_00924084; // GDI32!CreatePen
+extern uint32_t mem_00925678; // USER32!InflateRect
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct LiftGdiObj {
+    uint32_t vtable;
+    void* m_hObject;
+};
+
+void __stdcall fn_00455070(void* self, void* pDC, LiftRect rc) {
+    if (ext_00455F40(self) != 0) {
+        return;
+    }
+
+    LiftGdiObj pen;
+    pen.m_hObject = nullptr;
+    pen.vtable = 0x0092B93C;
+
+    using CreatePenFn = void* (__stdcall*)(int32_t, int32_t, uint32_t);
+    void* hPen = reinterpret_cast<CreatePenFn>(mem_00924084)(
+        0, 1, lift_field<uint32_t>(self, 0x120));
+    ext_006A5FFE(&pen, 0, hPen);
+
+    void* oldObj = ext_006A610C(pDC, 0, &pen);
+    int isHorz = ext_00455CB0(self);
+
+    using VFunc104 = int (__thiscall*)(void*);
+    VFunc104* vtbl = *reinterpret_cast<VFunc104**>(self);
+    vtbl[0x1A0 / 4](self);
+
+    using InflateRectFn = int32_t (__stdcall*)(LiftRect*, int32_t, int32_t);
+    reinterpret_cast<InflateRectFn>(mem_00925678)(&rc, -1, -1);
+
+    int32_t pt[2];
+    if (isHorz != 0) {
+        rc.left -= lift_field<int32_t>(self, 0x108);
+        int32_t y = rc.top + 3;
+        rc.bottom -= 3;
+        rc.right = rc.left + 4;
+        rc.top = y;
+        while (y < rc.bottom) {
+            ext_006A6106(pDC, 0, pt, rc.left, y);
+            ext_006A6100(pDC, 0, rc.right, y);
+            y += 2;
+        }
+    } else {
+        rc.top -= lift_field<int32_t>(self, 0x108);
+        int32_t x = rc.left + 3;
+        rc.right -= 3;
+        rc.bottom = rc.top + 4;
+        rc.left = x;
+        while (x < rc.right) {
+            ext_006A6106(pDC, 0, pt, x, rc.top);
+            ext_006A6100(pDC, 0, x, rc.bottom);
+            x += 2;
+        }
+    }
+
+    vtbl = *reinterpret_cast<VFunc104**>(self);
+    if (vtbl[0x1A0 / 4](self) != 0) {
+        ext_00454E80(static_cast<char*>(self) + 0x10C, 0, pDC);
+    }
+
+    ext_006A610C(pDC, 0, oldObj);
+    ext_006A5FF2(&pen);
+    pen.vtable = 0x0092A23C;
+    ext_006A5FF2(&pen);
+}
+} // namespace lift_00455070
