@@ -363,6 +363,7 @@ struct Self_Fields {
     // +0xAC  int32_t                  field_0xac  (evidence: 0x007CDC00) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 field_0xac  (evidence: 0x00581C00, 0x006B0520) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xac  (evidence: 0x0075F810, 0x00779280) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    reader  (evidence: 0x0073CF30) // CONFLICT: multiple definitions at +0xAC
     // +0xB0  uint32_t                 field_0xB0  (evidence: 0x00406FC0, 0x00455D80) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  void*                    field_0xB0  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  int32_t                  field_0xb0  (evidence: 0x007CDC00) // CONFLICT: multiple definitions at +0xB0

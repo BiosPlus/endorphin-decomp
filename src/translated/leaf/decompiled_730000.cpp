@@ -1732,3 +1732,119 @@ extern bool __thiscall fn_0073C5C0(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073C5C0
+
+// [0x0073CF30]
+namespace lift_0073CF30 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern int32_t __thiscall ext_00726AE0(void* self);
+
+// @name readSerializedFields
+// @summary Reads 10 keyed integer and boolean fields from the reader at +0xAC into the destination object.
+// @field Self +0xAC void* reader
+// @field Dst +0x1A8 int32_t field_0x1A8
+// @field Dst +0x1AC int32_t field_0x1AC
+// @field Dst +0x1B0 int32_t field_0x1B0
+// @field Dst +0x1B4 int32_t field_0x1B4
+// @field Dst +0x1B8 int32_t field_0x1B8
+// @field Dst +0x1BC int32_t field_0x1BC
+// @field Dst +0x1C0 uint8_t field_0x1C0
+// @field Dst +0x1C1 uint8_t field_0x1C1
+// @field Dst +0x1C2 uint8_t field_0x1C2
+// @field Dst +0x1C3 uint8_t field_0x1C3
+extern bool __thiscall fn_0073CF30(void* self, void* dst) {
+    struct FieldDesc {
+        uint32_t key;
+        uintptr_t offset;
+        bool is_bool;
+    };
+
+    static constexpr FieldDesc kFields[] = {
+        {0x00AAE0C4u, 0x1B0, false},
+        {0x00AAE0BCu, 0x1C0, true},
+        {0x00AAE0B4u, 0x1C2, true},
+        {0x00AAE0ACu, 0x1B8, false},
+        {0x00AAE0A4u, 0x1A8, false},
+        {0x00AAE094u, 0x1B4, false},
+        {0x00AAE08Cu, 0x1C1, true},
+        {0x00AAE084u, 0x1C3, true},
+        {0x00AAE07Cu, 0x1BC, false},
+        {0x00AAE074u, 0x1AC, false},
+    };
+
+    for (const auto& field : kFields) {
+        void* reader = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        if (ext_00726770(reader, field.key)) {
+            reader = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            int32_t val = ext_00726AE0(reader);
+            if (field.is_bool) {
+                lift_field<uint8_t>(dst, field.offset) = (val == 1) ? 1 : 0;
+            } else {
+                lift_field<int32_t>(dst, field.offset) = val;
+            }
+        }
+    }
+
+    return true;
+}
+} // namespace lift_0073CF30
+
+// [0x0073CB50]
+namespace lift_0073CB50 {
+// @name Unknown::configureChildModeFromKeys_0073CB50
+// @class Unknown
+// @summary Looks up string and integer keys on member +0xAC to select a mode and reset the target object's child entry.
+// @field Unknown +0xAC void* field_0xAC
+
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_006D8830(void* self, uint32_t mode);
+
+extern char mem_00AADFE0[];
+extern char mem_00AADFD4[];
+extern char mem_00AAE014[];
+
+extern uint8_t __thiscall fn_0073CB50(void* self, void* target) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0xAC);
+    const char* str1 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(obj + 0x4, 0x00AADC2C, 0x00B5D2C0))
+    );
+
+    uint32_t mode = 4;
+    if (str1 != nullptr) {
+        if (std::strcmp(str1, mem_00AADFE0) == 0) {
+            mode = 1;
+        } else if (std::strcmp(str1, mem_00AADFD4) == 0) {
+            mode = 2;
+        }
+        ext_006D8830(target, mode);
+        return 1;
+    }
+
+    obj = lift_field<uint8_t*>(self, 0xAC);
+    uint32_t val = ext_00726B40(obj + 0x4, 0x00AAE028, 0);
+    if (val == 1) {
+        ext_006D8830(target, 2);
+        return 1;
+    }
+    if (val == 2) {
+        ext_006D8830(target, 3);
+        return 1;
+    }
+
+    obj = lift_field<uint8_t*>(self, 0xAC);
+    const char* str2 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(obj + 0x4, 0x00AAE01C, 0x00B5D2C0))
+    );
+    mode = 2;
+    if (str2 != nullptr) {
+        if (std::strcmp(str2, mem_00AADFE0) == 0) {
+            mode = 2;
+        } else if (std::strcmp(str2, mem_00AAE014) == 0) {
+            mode = 3;
+        }
+    }
+
+    ext_006D8830(target, mode);
+    return 1;
+}
+} // namespace lift_0073CB50
