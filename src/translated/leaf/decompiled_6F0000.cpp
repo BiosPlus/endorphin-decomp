@@ -5856,3 +5856,74 @@ void* __thiscall fn_006FA5A0(void* self, uint32_t arg) {
     return entry;
 }
 } // namespace lift_006FA5A0
+
+// [0x006FF070]
+namespace lift_006FF070 {
+extern uintptr_t mem_00925144; // MSVCR80!_mkdir
+extern uintptr_t mem_00925148; // MSVCR80!_chdrive
+extern uintptr_t mem_0092514C; // MSVCR80!_getdrive
+extern uintptr_t mem_00925150; // MSVCR80!_access
+extern uintptr_t mem_00925154; // MSVCR80!_makepath
+extern uintptr_t mem_009252D0; // MSVCR80!strncpy
+extern uintptr_t mem_009252DC; // MSVCR80!strchr
+extern uintptr_t mem_009252EC; // MSVCR80!_splitpath
+extern uintptr_t mem_009252F0; // MSVCR80!_fullpath
+extern uintptr_t mem_009252F4; // MSVCR80!toupper
+
+// @name ensureDirectoryExists
+// @summary Recursively creates directories along the given file path if they do not exist.
+bool __cdecl sub_006FF070(const char* path) {
+    char drive[4] = {};
+    char fullpath[0x200] = {};
+    char dir[0x200] = {};
+    char check_path[0x200] = {};
+
+    reinterpret_cast<char*(__cdecl*)(char*, const char*, size_t)>(mem_009252F0)(fullpath, path, 0x200);
+    reinterpret_cast<void(__cdecl*)(const char*, char*, char*, char*, char*)>(mem_009252EC)(
+        fullpath, drive, dir, nullptr, nullptr);
+    reinterpret_cast<void(__cdecl*)(char*, const char*, const char*, const char*, const char*)>(mem_00925154)(
+        check_path, drive, dir, nullptr, nullptr);
+
+    if (reinterpret_cast<int(__cdecl*)(const char*, int)>(mem_00925150)(check_path, 0) == 0) {
+        return true;
+    }
+
+    int saved_drive = reinterpret_cast<int(__cdecl*)()>(mem_0092514C)();
+    int upper_drive = reinterpret_cast<int(__cdecl*)(int)>(mem_009252F4)(static_cast<int>(drive[0]));
+    if (reinterpret_cast<int(__cdecl*)(int)>(mem_00925148)(static_cast<int>(static_cast<char>(upper_drive)) - 0x40) != 0) {
+        return false;
+    }
+
+    const char* slash = reinterpret_cast<const char*(__cdecl*)(const char*, int)>(mem_009252DC)(dir, '\\');
+    int len = slash ? static_cast<int>(slash - dir) : -1;
+
+    std::memset(fullpath, 0, sizeof(fullpath));
+    const char* src = dir;
+    char* dst = fullpath;
+
+    while (true) {
+        reinterpret_cast<char*(__cdecl*)(char*, const char*, size_t)>(mem_009252D0)(
+            dst, src, static_cast<size_t>(len + 1));
+        src += len + 1;
+        dst += len + 1;
+
+        if (reinterpret_cast<int(__cdecl*)(const char*, int)>(mem_00925150)(fullpath, 0) != 0) {
+            if (reinterpret_cast<int(__cdecl*)(const char*)>(mem_00925144)(fullpath) == -1) {
+                return false;
+            }
+        }
+
+        slash = reinterpret_cast<const char*(__cdecl*)(const char*, int)>(mem_009252DC)(src, '\\');
+        if (!slash) {
+            break;
+        }
+        len = static_cast<int>(slash - src);
+        if (len < 0) {
+            break;
+        }
+    }
+
+    reinterpret_cast<int(__cdecl*)(int)>(mem_00925148)(saved_drive);
+    return true;
+}
+} // namespace lift_006FF070
