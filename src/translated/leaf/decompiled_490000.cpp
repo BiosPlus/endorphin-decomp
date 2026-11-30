@@ -7189,3 +7189,140 @@ void fn_0049F540(void* owner, void* vec, const char* filterName, const char* sub
     }
 }
 } // namespace lift_0049F540
+
+// [0x00499D20]
+namespace lift_00499D20 {
+// Known callee 0x0048EF80: std_vector_8_erase_range
+extern uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+// Known callee 0x004275C0: construct std::string from item
+extern std::string* __thiscall ext_004275C0(void* self, void* out_str);
+// Known callee 0x00412690: Container_EmplaceOrGrow_00412690
+extern void __thiscall ext_00412690(void* self, uint32_t arg1);
+
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern int mem_00924FC0;
+// .rdata 0x00924FF0: MSVCP80 std::string::c_str() import slot.
+extern int mem_00924FF0;
+// .rdata 0x00924FF4: MSVCP80 std::string::~basic_string() import slot.
+extern int mem_00924FF4;
+// .rdata 0x009251F0: MSVCR80!atof import slot.
+extern int mem_009251F0;
+// .data 0x00A9FAE8: first property name pointer
+extern const char* mem_00A9FAE8;
+// .data 0x00A9FAEC: second property name pointer
+extern const char* mem_00A9FAEC;
+
+// @name appendFloatPairsMatchingNameFromRange_00499D20
+// @class RangeOwner
+// @summary Clears vec, then walks owner's filtered record range and appends a float pair parsed via atof from two named properties for each record matching name (or all records when name is NULL).
+// @field RangeOwner +0x24 uint32_t field_0x24
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+struct FloatPair {
+    float first;
+    float second;
+};
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+static float parsePropFloat(void* rec, const char* prop_name) {
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_009251F0;
+    uint32_t item = ext_0063EFE0(rec, prop_name);
+    std::string s;
+    std::string* ps = ext_004275C0(&item, &s);
+    return static_cast<float>(std::atof(ps->c_str()));
+}
+
+void fn_00499D20(void* owner, void* vec, const char* name) {
+    uint32_t vec_last = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > vec_last) {
+        invalid_parameter();
+    }
+    uint32_t vec_first = lift_field<uint32_t>(vec, 0x04);
+    if (vec_first > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter erase_ret{};
+    uint32_t vec_addr = as_u32(vec);
+    ext_0048EF80(vec, as_u32(&erase_ret), vec_addr, vec_first, vec_addr, vec_last);
+
+    uint8_t* container = static_cast<uint8_t*>(owner) + 0x24;
+    uint32_t container_addr = as_u32(container);
+
+    uint32_t begin_cursor = lift_field<uint32_t>(container, 0x04);
+    if (begin_cursor > lift_field<uint32_t>(container, 0x08)) {
+        invalid_parameter();
+    }
+    CheckedIter it{container_addr, container_addr, begin_cursor};
+    ext_00427A60(&it);
+
+    uint32_t end_cursor = lift_field<uint32_t>(container, 0x08);
+    if (lift_field<uint32_t>(container, 0x04) > end_cursor) {
+        invalid_parameter();
+    }
+    CheckedIter end_it{container_addr, container_addr, end_cursor};
+    ext_00427A60(&end_it);
+
+    if (it.container == 0 || it.container != end_it.container) {
+        invalid_parameter();
+    }
+
+    while (it.cursor < end_it.cursor) {
+        void* cont_ptr = as_ptr(it.container);
+        if (it.container == 0 || it.cursor >= lift_field<uint32_t>(cont_ptr, 0x08)) {
+            invalid_parameter();
+        }
+
+        void* rec = *reinterpret_cast<void**>(as_ptr(it.cursor));
+        if (name == nullptr || recordNameEquals(rec, name)) {
+            FloatPair pair{};
+            pair.first = parsePropFloat(rec, mem_00A9FAE8);
+            pair.second = parsePropFloat(rec, mem_00A9FAEC);
+            ext_00412690(vec, as_u32(&pair));
+        }
+
+        if (it.cursor >= lift_field<uint32_t>(cont_ptr, 0x08)) {
+            invalid_parameter();
+        }
+        it.cursor += 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_00499D20

@@ -10,13 +10,13 @@ namespace lifted_layout {
 struct ElementVector_Fields {
     // +0x4   uint8_t*                 end  (evidence: 0x0048D410) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x00521110, 0x005211D0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 first  (evidence: 0x00507B50, 0x0050D360, 0x005B5C80, 0x00695E40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 first  (evidence: 0x00499D20, 0x00507B50, 0x0050D360, 0x005B5C80, 0x00695E40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 first  (evidence: 0x0048D260) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 m_begin  (evidence: 0x0050D2B0, 0x0068A150) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                vec_first  (evidence: 0x0043F9E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t*                 cap_end  (evidence: 0x0048D410) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x00521110, 0x005211D0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 last  (evidence: 0x00507B50, 0x0050D360, 0x005B5C80, 0x00695E40) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 last  (evidence: 0x00499D20, 0x00507B50, 0x0050D360, 0x005B5C80, 0x00695E40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 last  (evidence: 0x0048D260) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 m_end  (evidence: 0x0050D2B0, 0x0068A150) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                vec_last  (evidence: 0x0043F9E0) // CONFLICT: multiple definitions at +0x8
