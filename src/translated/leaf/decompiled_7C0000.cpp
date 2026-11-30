@@ -6515,3 +6515,39 @@ void sub_007C4150(void* arg1, void* arg2) {
     ext_007C4660(tree, max_code, reinterpret_cast<const uint16_t*>(s + 0xb34));
 }
 } // namespace lift_007C4150
+
+// [0x007C46E0]
+namespace lift_007C46E0 {
+void ext_007C4750(void* s, void* tree, int32_t max_code);
+void ext_007C4150(void* s, void* desc);
+extern const uint8_t mem_0099C84C[];
+
+// @name DeflateState::build_bl_tree
+// @class DeflateState
+// @summary Builds the bit-length Huffman tree for zlib deflate and updates opt_len.
+// @field DeflateState +0x8C uint8_t dyn_ltree[]
+// @field DeflateState +0x980 uint8_t dyn_dtree[]
+// @field DeflateState +0xA76 uint16_t bl_tree_len[]
+// @field DeflateState +0xB14 int32_t l_desc_max_code
+// @field DeflateState +0xB20 int32_t d_desc_max_code
+// @field DeflateState +0xB28 uint8_t bl_desc[]
+// @field DeflateState +0x16A0 int32_t opt_len
+int32_t __cdecl sub_007C46E0(void* s) {
+    uint8_t* state = static_cast<uint8_t*>(s);
+
+    ext_007C4750(s, state + 0x8C, lift_field<int32_t>(state, 0xB14));
+    ext_007C4750(s, state + 0x980, lift_field<int32_t>(state, 0xB20));
+    ext_007C4150(s, state + 0xB28);
+
+    int32_t max_blindex = 0x12;
+    for (; max_blindex >= 3; --max_blindex) {
+        uint32_t idx = mem_0099C84C[max_blindex];
+        if (lift_field<uint16_t>(state, 0xA76 + idx * 4) != 0) {
+            break;
+        }
+    }
+
+    lift_field<int32_t>(state, 0x16A0) += max_blindex * 3 + 0x11;
+    return max_blindex;
+}
+} // namespace lift_007C46E0
