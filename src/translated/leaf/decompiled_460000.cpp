@@ -5307,3 +5307,59 @@ void fn_004665D0(void* self) {
     ext_00447F20(frame + 0x20);
 }
 } // namespace lift_004665D0
+
+// [0x00469410]
+namespace lift_00469410 {
+// @name toggleFlagAndNotify
+// @summary Toggles a bit flag by index on the target object under a critical section lock and notifies listeners.
+// @field Self +0x10 uint8_t field_0x10
+// @field Self +0x14 void* field_0x14
+// @field Self +0x1c void* field_0x1c
+
+
+void __thiscall ext_0065C640(void* self);
+bool __thiscall ext_004B08A0(void* self, uint32_t index);
+void __thiscall ext_004B0930(void* self, uint32_t index, uint8_t flag);
+void __thiscall ext_0065C650(void* self);
+
+struct FlagEvent {
+    uint32_t vtable;
+    uint32_t flags;
+};
+
+void __thiscall fn_00469410(void* self, uint32_t index) {
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+    void* target = lift_field<void*>(self, 0x1c);
+    if (target == nullptr) {
+        return;
+    }
+
+    void* obj14 = lift_field<void*>(self, 0x14);
+    void* obj30 = lift_field<void*>(obj14, 0x30);
+    using GetLockFn = void* (__thiscall*)(void*);
+    void* lock = (*reinterpret_cast<GetLockFn*>(*reinterpret_cast<uintptr_t*>(obj30) + 0x1d8))(obj30);
+
+    ext_0065C640(lock);
+
+    target = lift_field<void*>(self, 0x1c);
+    bool has_flag = ext_004B08A0(target, index);
+    ext_004B0930(target, index, has_flag ? 0 : 1);
+
+    obj14 = lift_field<void*>(self, 0x14);
+    obj30 = lift_field<void*>(obj14, 0x30);
+    target = lift_field<void*>(self, 0x1c);
+
+    FlagEvent evt{0x93a444u, lift_field<uint32_t>(target, 0x10)};
+    using NotifyFn = void (__thiscall*)(void*, FlagEvent);
+    (*reinterpret_cast<NotifyFn*>(*reinterpret_cast<uintptr_t*>(obj30) + 0xa0))(obj30, evt);
+
+    obj14 = lift_field<void*>(self, 0x14);
+    obj30 = lift_field<void*>(obj14, 0x30);
+    using PostNotifyFn = void (__thiscall*)(void*);
+    (*reinterpret_cast<PostNotifyFn*>(*reinterpret_cast<uintptr_t*>(obj30) + 0x154))(obj30);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00469410
