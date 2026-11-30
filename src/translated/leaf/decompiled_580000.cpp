@@ -5537,3 +5537,45 @@ void fn_0058D800(void* self, void* arg1, void* arg2, void* arg3) {
                  reinterpret_cast<void*>(unused_arg5));
 }
 } // namespace lift_0058D800
+
+// [0x00589B90]
+namespace lift_00589B90 {
+// @name registerAllTypeNames_00589B90
+// @summary Runs the type-name registration sequence on the static instance: one guarded init, then nine string-keyed registrations.
+
+extern void* ext_00589130();
+extern void ext_00589290(std::string, int);
+extern void ext_00589390(std::string, int);
+extern void ext_00589490(std::string, int);
+extern void ext_00589590(std::string, int);
+extern void ext_00589690(std::string, int);
+extern void ext_00589790(std::string, int);
+extern void ext_00589890(std::string, int);
+extern void ext_00589990(std::string, int);
+extern void ext_00589A90(std::string, int);
+
+extern const char* mem_00A9F21C;
+extern const char* mem_00A9F2F8;
+extern const char* mem_00A9ED9C;
+extern const char* mem_00A9F064;
+extern const char* mem_00A9EF74;
+extern const char* mem_00A9F1E8;
+extern const char* mem_00A9ED7C;
+extern const char* mem_00A9F054;
+extern const char* mem_00A9F37C;
+extern uintptr_t mem_00924FE4;
+
+void fn_00589B90() {
+    (void)mem_00924FE4;
+    ext_00589130();
+    ext_00589290(std::string(mem_00A9F21C), 1);
+    ext_00589390(std::string(mem_00A9F2F8), 1);
+    ext_00589490(std::string(mem_00A9ED9C), 1);
+    ext_00589590(std::string(mem_00A9F064), 1);
+    ext_00589690(std::string(mem_00A9EF74), 1);
+    ext_00589790(std::string(mem_00A9F1E8), 1);
+    ext_00589890(std::string(mem_00A9ED7C), 0);
+    ext_00589990(std::string(mem_00A9F054), 1);
+    ext_00589A90(std::string(mem_00A9F37C), 1);
+}
+} // namespace lift_00589B90
