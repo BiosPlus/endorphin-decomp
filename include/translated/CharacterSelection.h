@@ -12,12 +12,15 @@ namespace lifted_layout {
 struct CharacterSelection_Fields {
     // +0x0   void**                   vtable  (evidence: 0x004ED400)
     // +0x8   void*                    field_0x08  (evidence: 0x00692F10)
-    // +0xC   DWORD                    field_0x0c  (evidence: 0x004ED400)
-    // +0x10  DWORD                    field_0x10  (evidence: 0x004ED400)
+    // +0xC   DWORD                    field_0x0c  (evidence: 0x004ED400) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x004ED8C0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  DWORD                    field_0x10  (evidence: 0x004ED400) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x004ED8C0) // CONFLICT: multiple definitions at +0x10
     // +0x18  void*                    field_0x18  (evidence: 0x004ED400)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x004EC9B0)
     // +0x34  int32_t                  field_0x34  (evidence: 0x004EC6B0)
-    // +0x3C  DWORD                    field_0x3c  (evidence: 0x004ED400, 0x004EE050)
+    // +0x3C  DWORD                    field_0x3c  (evidence: 0x004ED400, 0x004EE050) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    field_0x3c  (evidence: 0x004ED8C0) // CONFLICT: multiple definitions at +0x3C
     // +0x40  DWORD                    field_0x40  (evidence: 0x004ED400)
     // +0x44  DWORD                    field_0x44  (evidence: 0x004ED400)
     // +0x4C  void*                    field_0x4c  (evidence: 0x004EE050)

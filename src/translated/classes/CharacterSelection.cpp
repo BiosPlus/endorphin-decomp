@@ -184,3 +184,79 @@ void __thiscall fn_004EE050(void* self, void* arg0) {
     }
 }
 } // namespace lift_004EE050
+
+// [0x004ED8C0]
+namespace lift_004ED8C0 {
+// @name CharacterSelection::vfunc_2_off_18
+// @class CharacterSelection
+// @summary Resizes the string vector at +0x3C and populates it with strings from elements in [+0x0C, +0x10].
+// @field CharacterSelection +0x0c void* field_0x0c
+// @field CharacterSelection +0x10 void* field_0x10
+// @field CharacterSelection +0x3c void* field_0x3c
+
+
+struct MsvcString28 {
+    uint8_t raw[28];
+};
+
+extern uint32_t (__thiscall *mem_00924FE8)(void* self);
+extern void (__cdecl *mem_00925134)();
+extern uint32_t (__thiscall *mem_00924FDC)(void* self, const void* rhs);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+extern uint32_t __thiscall ext_0041CEB0(void* self, void* arg1);
+extern void __thiscall ext_004DA180(void* self, uint32_t count, MsvcString28 val);
+
+void* __thiscall fn_004ED8C0(void* self) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+
+    uint32_t begin_ptr = lift_field<uint32_t>(base, -0x0C);
+    uint32_t count = 0;
+    if (begin_ptr != 0) {
+        uint32_t end_ptr = lift_field<uint32_t>(base, -0x08);
+        count = static_cast<uint32_t>(static_cast<int32_t>(end_ptr - begin_ptr) >> 3);
+    }
+
+    uint8_t* vec_str = base + 0x24;
+    MsvcString28 default_str{};
+    mem_00924FE8(&default_str);
+    ext_004DA180(vec_str, count, default_str);
+
+    uint32_t byte_offset = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t cur_begin = lift_field<uint32_t>(base, -0x0C);
+        if (cur_begin == 0) {
+            mem_00925134();
+        } else {
+            uint32_t cur_end = lift_field<uint32_t>(base, -0x08);
+            uint32_t cur_count = static_cast<uint32_t>(static_cast<int32_t>(cur_end - cur_begin) >> 3);
+            if (i >= cur_count) {
+                mem_00925134();
+            }
+        }
+
+        uint8_t* elem = reinterpret_cast<uint8_t*>(lift_field<uint32_t>(base, -0x0C)) + (i * 8);
+        MsvcString28 temp_str{};
+        uint32_t str_ptr = ext_0041CEB0(elem, &temp_str);
+
+        uint32_t vec_begin = lift_field<uint32_t>(vec_str, 0x04);
+        if (vec_begin == 0) {
+            mem_00925134();
+        } else {
+            uint32_t vec_end = lift_field<uint32_t>(vec_str, 0x08);
+            uint32_t vec_count = (vec_end - vec_begin) / 28u;
+            if (i >= vec_count) {
+                mem_00925134();
+            }
+        }
+
+        uint8_t* dst_str = reinterpret_cast<uint8_t*>(lift_field<uint32_t>(vec_str, 0x04)) + byte_offset;
+        mem_00924FDC(dst_str, reinterpret_cast<const void*>(str_ptr));
+        mem_00924FF4(&temp_str);
+
+        byte_offset += 28u;
+    }
+
+    return vec_str;
+}
+} // namespace lift_004ED8C0
