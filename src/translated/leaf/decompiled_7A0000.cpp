@@ -3189,3 +3189,81 @@ void fn_007ADDF0(void* self) {
     lift_field<void*>(newObj, 0x0) = nullptr;
 }
 } // namespace lift_007ADDF0
+
+// [0x007AD3F0] sub_007AD3F0 (336 bytes)
+namespace lift_007AD3F0 {
+// Known callee 0x0078CD30: createPoolAllocator_0078CD30 (cdecl, 4 args; returns the new pool allocator)
+extern void* ext_0078CD30(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (thiscall-style: self in ecx, size on stack)
+extern void* ext_007AD540(void* self, uint32_t size);
+// Known callee 0x007AD660: releaseIfUnused (thiscall: self in ecx)
+extern void ext_007AD660(void* self);
+// Global pool allocator pointer at 0x00B61680
+extern void* mem_00B61680;
+
+// @name RangeBufferHandle::rebindToRange
+// @class RangeBufferHandle
+// @summary Rebinds the handle to a fresh fill-initialised buffer covering {start,count} from the range arg, copying overlapping dwords from the old buffer and releasing it when unreferenced.
+// @field RangeBufferHandle +0x00 int32_t* buf
+
+// Buffer layout (as dwords): [0] start, [1] count, [2] refcount, [3..] data.
+void fn_007AD3F0(void* self, void* range, uint32_t fill) {
+    int32_t** handle = reinterpret_cast<int32_t**>(self);
+    const int32_t* a = reinterpret_cast<const int32_t*>(range);
+    int32_t* cur = *handle;
+
+    int32_t oldStart = 0;   // [ebp-0x1c]
+    int32_t copyCount = 0;  // [ebp-0x10]
+    int32_t minStart = 0;   // ebx
+
+    if (cur != nullptr) {
+        const int32_t cStart = cur[0];
+        const int32_t cCount = cur[1];
+        oldStart = cStart;
+        if (cStart == a[0] && cCount == a[1]) {
+            minStart = cStart;
+            copyCount = cCount;
+        } else {
+            // Signed minimum of the two starts.
+            minStart = (cStart < a[0]) ? cStart : a[0];
+            const uint32_t x = static_cast<uint32_t>(a[1]) - static_cast<uint32_t>(minStart)
+                             + static_cast<uint32_t>(a[0]) - 1u;
+            const uint32_t y = static_cast<uint32_t>(cCount) - static_cast<uint32_t>(minStart)
+                             + static_cast<uint32_t>(cStart) - 1u;
+            const int32_t xs = static_cast<int32_t>(x);
+            const int32_t ys = static_cast<int32_t>(y);
+            copyCount = (ys > xs) ? (xs + 1) : (ys + 1);
+        }
+    }
+
+    // Allocate the new buffer: 12-byte header + 4 bytes per element of a's count.
+    if (mem_00B61680 == nullptr) {
+        mem_00B61680 = ext_0078CD30(0x20000u, 2u, 0u, 0x200000u);
+    }
+    const uint32_t bytes = 4u * static_cast<uint32_t>(a[1]) + 0xCu;
+    int32_t* newBuf = static_cast<int32_t*>(ext_007AD540(mem_00B61680, bytes));
+    std::memset(newBuf, static_cast<int>(fill & 0xFFu), bytes);
+
+    // Copy overlapping elements from the old buffer.
+    if (copyCount > 0) {
+        int32_t* src = cur + 3 + (minStart - oldStart);
+        int32_t* dst = newBuf + 3 + (minStart - a[0]);
+        std::memcpy(dst, src, static_cast<size_t>(copyCount) * sizeof(int32_t));
+    }
+
+    // Drop a reference to the old buffer; release it when the count reaches zero.
+    int32_t* old = *handle;
+    if (old != nullptr) {
+        old[2] -= 1;
+        if (old[2] == 0) {
+            ext_007AD660(self);
+        }
+    }
+
+    // Rebind the handle to the new buffer.
+    *handle = newBuf;
+    newBuf[2] = 1;
+    newBuf[0] = a[0];
+    newBuf[1] = a[1];
+}
+} // namespace lift_007AD3F0
