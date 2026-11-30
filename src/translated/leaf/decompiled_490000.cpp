@@ -6202,3 +6202,96 @@ uint32_t fn_00491470(uint32_t a, uint32_t b, uint32_t c) {
     return c + static_cast<uint32_t>(count * 0x7c);
 }
 } // namespace lift_00491470
+
+// [0x00492900] sub_00492900 (323 bytes)
+namespace lift_00492900 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00410420: checkVirtualPredicateAndStrEq (Returns 0 if the virtual predicate at vtable+0x28 is true or ext_00410390 returns true; otherwise returns 1.)
+extern uint8_t __fastcall ext_00410420(void* self);
+// Known callee 0x0059DDA0: sub_0059DDA0 (Validates state via virtual predicate +0x28 and sub_00410390, resetting string at +0x458 to 0x00B41B9C when needed)
+extern void __fastcall ext_0059DDA0(uint32_t self);
+// Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
+extern uint8_t __fastcall ext_00410390(uint32_t self);
+// MSVCR80!_invalid_parameter_noinfo slot. The asm calls it only when the list
+// is empty or the element count is <= 1; both are excluded by the n == 2/3
+// checks below, so the call is unreachable here. Referenced as metadata only.
+extern int mem_00925134;
+
+// @name resolvePredicatePair_00492900
+// @summary Reads the global object's 4-byte-entry list at +0x23c/+0x240; for 2 or 3 entries validates entries via predicates and records a pair into self +0x0c/+0x10. Returns whether both slots are set.
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+uint8_t __fastcall fn_00492900(void* self) {
+    // Guest 32-bit address -> host pointer (the original is a 32-bit x86 image).
+    auto at = [](uint32_t a) {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+    };
+
+    uint8_t* const s = static_cast<uint8_t*>(self);
+
+    // Global object; its list header lives at obj+0x238 (begin @+0x23c, end @+0x240).
+    const uint32_t obj   = static_cast<uint32_t>(ext_00594000());
+    const uint32_t begin = lift_field<uint32_t>(at(obj), 0x23c);
+    const uint32_t end   = lift_field<uint32_t>(at(obj), 0x240);
+
+    int32_t n = 0;
+    if (begin != 0) {
+        n = static_cast<int32_t>(end - begin) >> 2;
+    }
+    if (n != 2 && n != 3) {
+        return 0;
+    }
+    (void)&mem_00925134;  // invalid-parameter guard: unreachable for n == 2/3
+
+    // Virtual predicate: vtable[+0x28] called with self = obj.
+    auto virtPred = [&](uint32_t obj_addr) -> uint8_t {
+        const uint32_t vt   = lift_field<uint32_t>(at(obj_addr), 0);
+        const uint32_t slot = lift_field<uint32_t>(at(vt), 0x28);
+        auto fn = reinterpret_cast<uint8_t(__fastcall*)(void*)>(static_cast<uintptr_t>(slot));
+        return fn(at(obj_addr));
+    };
+
+    if (n == 2) {
+        // Single candidate at begin[1].
+        const uint32_t g = lift_field<uint32_t>(at(begin), 4);
+        if (g != 0) {
+            if (virtPred(g) == 0) {
+                if (ext_00410390(g) == 0) {
+                    lift_field<uint32_t>(s, 0x0c) = g;
+                    return lift_field<uint32_t>(s, 0x0c) != 0 || lift_field<uint32_t>(s, 0x10) != 0;
+                }
+            }
+            if (ext_00410390(g) != 0) {
+                lift_field<uint32_t>(s, 0x10) = g;
+            }
+        }
+        return lift_field<uint32_t>(s, 0x0c) != 0 || lift_field<uint32_t>(s, 0x10) != 0;
+    }
+
+    // n == 3: candidates at begin[1] (e1) and begin[2] (e2).
+    const uint32_t e1 = lift_field<uint32_t>(at(begin), 4);
+    const uint32_t e2 = lift_field<uint32_t>(at(begin), 8);
+
+    auto pred = [](uint32_t x) -> bool {
+        return ext_00410420(reinterpret_cast<void*>(static_cast<uintptr_t>(x))) != 0;
+    };
+
+    if (e1 != 0 && e2 != 0) {
+        if (pred(e1) && !pred(e2)) {
+            ext_0059DDA0(e2);
+            lift_field<uint32_t>(s, 0x0c) = e1;
+            lift_field<uint32_t>(s, 0x10) = e2;
+        } else {
+            const bool store = (!pred(e1) && pred(e2)) || (pred(e1) && pred(e2));
+            if (store) {
+                ext_0059DDA0(e1);
+                lift_field<uint32_t>(s, 0x10) = e1;
+                lift_field<uint32_t>(s, 0x0c) = e2;
+            }
+        }
+    }
+
+    return lift_field<uint32_t>(s, 0x0c) != 0 && lift_field<uint32_t>(s, 0x10) != 0;
+}
+} // namespace lift_00492900
