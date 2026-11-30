@@ -9232,3 +9232,72 @@ void fn_0062FF30() {
     ext_0062FE30(reinterpret_cast<const char*>(0x00979A04), 0);
 }
 } // namespace lift_0062FF30
+
+// [0x0062E120]
+namespace lift_0062E120 {
+// @name registerProperties_0062E120
+// @summary Initializes the global property container and registers seven named property entries and engine properties.
+
+
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_00610480();
+extern void ext_0062DA20();
+extern void ext_0062DB20();
+extern void ext_0062DC20();
+extern void ext_0062DD20();
+extern void ext_0062DE20();
+extern void ext_0062DF20();
+extern void ext_0062E020();
+extern void ext_0062FF30();
+
+extern uintptr_t mem_00A9EDD8;
+extern uintptr_t mem_00A9F268;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+
+void fn_0062E120() {
+    alignas(8) uint8_t str_a[0x1C];
+    alignas(8) uint8_t str_b[0x1C];
+
+    auto str_ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    str_ctor(str_a, reinterpret_cast<const char*>(mem_00A9EDD8));
+    str_ctor(str_b, reinterpret_cast<const char*>(mem_00A9F268));
+
+    void* container = ext_006798D0(str_b, str_a);
+    ext_006790C0(container);
+
+    str_dtor(str_b);
+    str_dtor(str_a);
+
+    ext_00610480();
+
+    struct EntrySpec {
+        uintptr_t str_addr;
+        void (*fn)();
+    };
+
+    const EntrySpec entries[] = {
+        {0x00979564u, ext_0062DA20},
+        {0x0094F88Cu, ext_0062DB20},
+        {0x00979550u, ext_0062DC20},
+        {0x00979540u, ext_0062DD20},
+        {0x00979530u, ext_0062DE20},
+        {0x00979520u, ext_0062DF20},
+        {0x0094F89Cu, ext_0062E020},
+    };
+
+    for (const auto& entry : entries) {
+        alignas(8) uint8_t name_buf[0x1C];
+        str_ctor(name_buf, reinterpret_cast<const char*>(entry.str_addr));
+        entry.fn();
+    }
+
+    ext_0062FF30();
+}
+} // namespace lift_0062E120
