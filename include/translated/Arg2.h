@@ -10,6 +10,9 @@ namespace lifted_layout {
 struct Arg2_Fields {
     // +0x0   uint16_t                 field_0x00  (evidence: 0x007B0F30)
     // +0x2   uint16_t                 field_0x02  (evidence: 0x007B0F30)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x004673E0)
+    // +0x18  int32_t                  field_0x18  (evidence: 0x004673E0)
+    // +0x3C  int32_t                  field_0x3C  (evidence: 0x004673E0)
     // +0x7C  int32_t*                 samples  (evidence: 0x007D5E50)
     // +0xA8  int32_t                  sample_count  (evidence: 0x007D5E50)
 };

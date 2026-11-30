@@ -10,5 +10,6 @@ namespace lifted_layout {
 struct Arg3_Fields {
     // +0x10  uint8_t                  field_0x10  (evidence: 0x00675C10)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00675C10)
+    // +0x6C  void*                    vtable_get_string  (evidence: 0x004673E0)
 };
 } // namespace lifted_layout

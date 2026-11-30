@@ -6567,3 +6567,106 @@ void* __thiscall fn_004605F0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_004605F0
+
+// [0x004673E0]
+namespace lift_004673E0 {
+// @name sub_004673E0
+// @summary Builds a semicolon-delimited filter string from two sub-strings and updates item count/length fields
+// @field Arg3 +0x6C void* vtable_get_string
+// @field Arg2 +0x14 int32_t field_0x14
+// @field Arg2 +0x18 int32_t field_0x18
+// @field Arg2 +0x3C int32_t field_0x3C
+
+    extern uint32_t mem_009242FC;
+    extern uint32_t mem_00924858;
+    extern uint32_t mem_00924B84;
+    extern uint32_t mem_00924B80;
+    extern uint32_t mem_00924B7C;
+    extern uint32_t mem_0092F14C;
+    extern uint32_t mem_00924930;
+    extern uint32_t mem_00924B78;
+    extern uint32_t mem_009244D4;
+    extern uint32_t mem_009242F4;
+    extern uint32_t mem_00924300;
+    extern uint32_t mem_0092431C;
+    extern uint32_t mem_00924B74;
+
+namespace {
+struct CStringStub {
+    uint32_t data;
+};
+
+using CStringCtorFn = void(__thiscall*)(CStringStub*);
+using CStringDtorFn = void(__thiscall*)(CStringStub*);
+using CStringIsEmptyFn = uint8_t(__thiscall*)(CStringStub*);
+using CStringEmptyFn = void(__thiscall*)(CStringStub*);
+using CStringAppendStrFn = void(__thiscall*)(void*, const CStringStub*);
+using CStringAppendCharFn = void(__thiscall*)(void*, int);
+using CStringTokenizeFn = CStringStub*(__thiscall*)(CStringStub*, CStringStub*, const void*, int*);
+using CStringRightFn = CStringStub*(__thiscall*)(CStringStub*, CStringStub*, int);
+using CStringAssignFn = void(__thiscall*)(void*, const CStringStub*);
+using CStringGetLengthFn = int(__thiscall*)(void*);
+using CStringGetLengthArgFn = int(__thiscall*)(void*, int);
+using CStringTruncateFn = void(__thiscall*)(void*, int);
+using VtableGetStrFn = int(__thiscall*)(void*, CStringStub*, int);
+} // namespace
+
+void __cdecl sub_004673E0(void* arg1, void* arg2, void* arg3, void* arg4) {
+    CStringStub str1{};
+    CStringStub str2{};
+
+    reinterpret_cast<CStringCtorFn>(mem_009242FC)(&str1);
+    reinterpret_cast<CStringCtorFn>(mem_009242FC)(&str2);
+
+    auto get_vtable_fn = [](void* obj) -> VtableGetStrFn {
+        uintptr_t vtbl = *reinterpret_cast<uintptr_t*>(obj);
+        return *reinterpret_cast<VtableGetStrFn*>(vtbl + 0x6C);
+    };
+
+    if (get_vtable_fn(arg3)(arg3, &str1, 4) != 0 &&
+        reinterpret_cast<CStringIsEmptyFn>(mem_00924858)(&str1) == 0 &&
+        get_vtable_fn(arg3)(arg3, &str2, 3) != 0 &&
+        reinterpret_cast<CStringIsEmptyFn>(mem_00924858)(&str2) == 0) {
+        if (arg4 != nullptr) {
+            reinterpret_cast<CStringEmptyFn>(mem_00924B84)(reinterpret_cast<CStringStub*>(arg4));
+        }
+
+        reinterpret_cast<CStringAppendStrFn>(mem_00924B80)(arg1, &str2);
+        reinterpret_cast<CStringAppendCharFn>(mem_00924B7C)(arg1, 0);
+
+        int pos = 0;
+        do {
+            CStringStub token{};
+            reinterpret_cast<CStringTokenizeFn>(mem_00924930)(&str1, &token, &mem_0092F14C, &pos);
+            if (pos == -1) {
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(&token);
+                break;
+            }
+
+            if (arg4 != nullptr &&
+                reinterpret_cast<CStringIsEmptyFn>(mem_00924858)(reinterpret_cast<CStringStub*>(arg4)) != 0) {
+                CStringStub right_str{};
+                reinterpret_cast<CStringRightFn>(mem_00924B78)(&token, &right_str, 1);
+                reinterpret_cast<CStringAssignFn>(mem_009244D4)(arg4, &right_str);
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(&right_str);
+
+                int len = reinterpret_cast<CStringGetLengthFn>(mem_00924300)(arg4);
+                lift_field<int32_t>(arg2, 0x3C) = len;
+                lift_field<int32_t>(arg2, 0x18) = lift_field<int32_t>(arg2, 0x14) + 1;
+            }
+
+            reinterpret_cast<CStringAppendCharFn>(mem_00924B7C)(arg1, 0x2A);
+            reinterpret_cast<CStringAppendStrFn>(mem_00924B80)(arg1, &token);
+            reinterpret_cast<CStringAppendCharFn>(mem_00924B7C)(arg1, 0x3B);
+            reinterpret_cast<CStringDtorFn>(mem_009242F4)(&token);
+        } while (pos != -1);
+
+        int total_len = reinterpret_cast<CStringGetLengthArgFn>(mem_0092431C)(arg1, 0);
+        reinterpret_cast<CStringTruncateFn>(mem_00924B74)(arg1, total_len - 1);
+        lift_field<int32_t>(arg2, 0x14) += 1;
+    }
+
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(&str2);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(&str1);
+}
+} // namespace lift_004673E0
