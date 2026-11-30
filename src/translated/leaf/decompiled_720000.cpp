@@ -4841,3 +4841,50 @@ extern void __thiscall fn_00727E30(void* self, int64_t val) {
     }
 }
 } // namespace lift_00727E30
+
+// [0x0072BCA0]
+namespace lift_0072BCA0 {
+// @name sub_0072BCA0
+// @summary Validates/finds an entry via ext_0072BE10 and, if not found (-1), allocates and initializes a 0xD8-byte object and inserts it into the DynamicArray at +0x150.
+// @field Unknown +0x150 DynamicArray field_0x150
+
+void* __thiscall ext_006B9D80(void* self, const char* s);
+bool __thiscall ext_0072BE10(void* self, void* arg1, const void* arg2, int32_t* arg3);
+void __thiscall ext_006B9D70(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_00714570(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_007145F0(void* self, const void* arg1);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+int32_t __thiscall fn_0072BCA0(void* self, const char* arg1, const void* arg2, uint8_t arg3) {
+    uint8_t temp_obj[0x50] = {};
+    ext_006B9D80(temp_obj, arg1);
+
+    int32_t out_index = 0;
+    if (!ext_0072BE10(self, temp_obj, arg2, &out_index)) {
+        ext_006B9D70(temp_obj);
+        return -1;
+    }
+
+    int32_t result = out_index;
+    if (result == -1) {
+        void* item = ext_006A5C62(0xD8);
+        if (item != nullptr) {
+            ext_006B9D10(item);
+            ext_00714570(static_cast<uint8_t*>(item) + 0x50);
+        }
+        ext_006B9EC0(item, arg1);
+        ext_007145F0(static_cast<uint8_t*>(item) + 0x50, arg2);
+        *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(item) + 0xD0) = arg3;
+
+        void* arr = static_cast<uint8_t*>(self) + 0x150;
+        int32_t count = *reinterpret_cast<int32_t*>(arr);
+        result = ext_006D2170(arr, count, &item);
+    }
+
+    ext_006B9D70(temp_obj);
+    return result;
+}
+} // namespace lift_0072BCA0
