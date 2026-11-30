@@ -2591,3 +2591,86 @@ void fn_00867230(const char* src) {
     }
 }
 } // namespace lift_00867230
+
+// [0x0086B3D0]
+namespace lift_0086B3D0 {
+// @name buildWeightTables_0086B3D0
+// @summary Fills global 16-bit tables by stepping powers of 2 mod 317, then stores and returns bitMaskWeightSearch(157).
+
+extern uint16_t mem_00BC7110[];
+extern uint16_t mem_00BC7390[];
+extern uint16_t mem_00BC760A;
+extern uint16_t mem_00BC7884;
+extern uint16_t fn_0086B2A0(uint32_t edi);
+
+uint16_t fn_0086B3D0(void) {
+    // dx walks 2^n mod 317 (the original idiv leaves the remainder in dx).
+    auto advance = [](int16_t v) -> int16_t {
+        return static_cast<int16_t>((2 * static_cast<int32_t>(v)) % 317);
+    };
+
+    int16_t dx = 1;
+    uint16_t si = 0;
+
+    // Phase 1: table1[2^n mod 317] = n for n in [0, 158)
+    do {
+        mem_00BC7110[dx] = si;
+        ++si;
+        dx = advance(dx);
+    } while (si < 0x9E);
+
+    if (dx != 1) {
+        // Phase 2a: continue the same walk for n in [158, 316)
+        si = 0x9E;
+        do {
+            mem_00BC7110[dx] = si;
+            ++si;
+            dx = advance(dx);
+        } while (si < 0x13C);
+    } else {
+        // Phase 2b: restart at dx = 316 for n in [0, 158)
+        dx = 0x13C;
+        si = 0;
+        do {
+            mem_00BC7110[dx] = si;
+            ++si;
+            dx = advance(dx);
+        } while (si < 0x9E);
+    }
+
+    mem_00BC760A = 0xFFFF;
+
+    dx = 1;
+    int16_t cx = dx;
+    mem_00BC7390[0] = static_cast<uint16_t>(dx);
+
+    // Phase 3: for each column cx in [1, 158), gather four candidates from
+    // table1 around r = 2^cx mod 317 and keep the first two that are < 158.
+    do {
+        dx = advance(dx);
+        const int32_t r = dx;
+
+        int16_t L[4] = {
+            static_cast<int16_t>(mem_00BC7110[318 - r]),
+            static_cast<int16_t>(mem_00BC7110[317 - r]),
+            static_cast<int16_t>(mem_00BC7110[r - 1]),
+            static_cast<int16_t>(mem_00BC7110[r + 1]),
+        };
+
+        int16_t m = 0;
+        for (int k = 0; k < 4 && m < 2; ++k) {
+            if (L[k] < 0x9E) {
+                const int32_t row = m;
+                ++m;
+                mem_00BC7390[317 * row + cx] = static_cast<uint16_t>(L[k]);
+            }
+        }
+
+        ++cx;
+    } while (cx < 0x9E);
+
+    const uint16_t result = fn_0086B2A0(0x9D);
+    mem_00BC7884 = result;
+    return result;
+}
+} // namespace lift_0086B3D0
