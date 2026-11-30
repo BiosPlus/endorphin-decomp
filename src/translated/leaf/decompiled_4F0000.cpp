@@ -2227,3 +2227,50 @@ void* __thiscall fn_004F0140(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004F0140
+
+// [0x004F71B0] sub_004F71B0 (157 bytes)
+namespace lift_004F71B0 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
+extern void* ext_00493EE0(void* self);
+// Known callee 0x004C5010: Unknown::scaleIdentity3x3IntoPadded_004C5010 (Builds a local 3x3 identity matrix, runs sub_0067DAD0 on it, scales all nine floats by the float argument, then copies the result into the padded matrix at this via copyPacked3x3ToPaddedMatrix.)
+extern void ext_004C5010(void* self, float scale);
+// Callee 0x004F4EA0 (41B, unlifted): called with this only; result is returned in x87 st0 and used as a float divisor.
+extern float ext_004F4EA0(void* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+// @name Unknown::scaleByInverseRatioUnderLock_004F71B0
+// @class Unknown
+// @summary Under a lock from the object at global+0x258, scales this by arg / sub_004F4EA0(this), then dispatches the slot-0x154 call on that field.
+// @field Unknown +0x258 void* field_0x258
+
+extern void __thiscall fn_004F71B0(void* self, float arg) {
+    // SEH frame push/pop (fs:[0]) and the state-cookie writes are omitted:
+    // they are compiler exception bookkeeping, not program logic.
+
+    // Global object pointer; the slot at +0x258 holds the object we work on.
+    uint8_t* global = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void** slot = &lift_field<void*>(global, 0x258);
+    void* obj = *slot;
+
+    // Virtual call: obj->vtable[0x1d8](obj) returns the lock object.
+    void* vtbl = lift_field<void*>(obj, 0);
+    void* lockObj = reinterpret_cast<void* (__thiscall*)(void*)>(
+        lift_field<void*>(vtbl, 0x1d8))(obj);
+
+    ext_0065C640(lockObj);
+
+    float f1 = ext_004F4EA0(self);
+    float scale = arg / f1;
+    ext_004C5010(self, scale);
+
+    ext_00493EE0(slot);
+
+    ext_0065C650(lockObj);
+}
+} // namespace lift_004F71B0
