@@ -6987,3 +6987,31 @@ extern uint8_t __thiscall fn_0071ED70(void* self, void* arg1) {
     return result;
 }
 } // namespace lift_0071ED70
+
+// [0x0071E750]
+namespace lift_0071E750 {
+// @name insertItemAndCollectElements
+// @summary Inserts an item and, if its typed child is valid, collects elements from it across three containers.
+
+extern uint8_t __thiscall ext_0071E7D0(void* self, void* item);
+extern int32_t __fastcall ext_006C3030(void* self);
+extern void* __thiscall ext_006C30A0(void* self);
+extern uint8_t __thiscall ext_0071E920(void* self, void* arg1);
+extern uint8_t __thiscall ext_0071EB40(void* self, void* arg1);
+extern uint8_t __thiscall ext_0071ED70(void* self, void* arg1);
+
+extern uint8_t __thiscall fn_0071E750(void* self, void* item) {
+    uint8_t r0 = ext_0071E7D0(self, item);
+    uint8_t r1 = 0;
+    uint8_t r2 = 0;
+
+    void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(item))));
+    if (child != nullptr && ext_006C30A0(item) != nullptr) {
+        r1 = ext_0071E920(self, child);
+        r2 = ext_0071EB40(self, child);
+        ext_0071ED70(self, child);
+    }
+
+    return (r0 != 0 || r1 != 0 || r2 != 0) ? 1 : 0;
+}
+} // namespace lift_0071E750
