@@ -4239,3 +4239,49 @@ void fn_00448540(void* self) {
     ext_006A6310();
 }
 } // namespace lift_00448540
+
+// [0x00449B40] sub_00449B40 (196 bytes)
+namespace lift_00449B40 {
+// Known callee 0x0040EF90: sub_0040EF90 (Destructor tail-call: restores vtable mem_0092B7F4 and tail-calls base destructor thunk_MFC80_ord_587.)
+extern void ext_0040EF90(void* self);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x006A624A: thunk_MFC80_ord_604 (IAT jump thunk forwarding to MFC80!ord_604.)
+extern void ext_006A624A(void* self);
+// MSVCP80 IAT slot 0x00924FF4: std::basic_string<char> destructor (thiscall, this in ECX).
+extern void* mem_00924FF4;
+
+// @name ConstructorInitStringsAndMfcMembers
+// @summary Constructor body for a 0x278-byte object: installs two vtable pointers (+0x00, +0x74), tears down the
+// members at +0x270, +0x1FC, +0x1E0 (string), +0x1C4 (string), +0x170, +0x11C, then installs a vtable at +0x114
+// and tears down MFC80 members at +0x114 and +0x00 (self). The SEH frame setup/teardown from the original asm
+// (fs:[0] push/restore) is not modeled; exception-unwind state writes are dropped.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x114 uint32_t field_0x114
+void fn_00449B40(void* self) {
+    auto at = [self](ptrdiff_t off) -> void* {
+        return static_cast<uint8_t*>(self) + off;
+    };
+
+    // Primary vtable and secondary vtable at +0x74.
+    lift_field<uint32_t>(self, 0x00) = 0x0093386Cu;
+    lift_field<uint32_t>(self, 0x74) = 0x00933840u;
+
+    // Member cleanups (thiscall dtors on subobjects).
+    ext_0040EF90(at(0x270));
+    ext_0040EF90(at(0x1FC));
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(at(0x1E0));
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(at(0x1C4));
+    ext_006A5F38(at(0x170));
+    ext_006A5F38(at(0x11C));
+
+    // Install vtable at +0x114, then call the MFC80 thunk on that subobject.
+    lift_field<uint32_t>(self, 0x114) = 0x0092A23Cu;
+    ext_006A5FF2(at(0x114));
+
+    ext_006A624A(self);
+}
+} // namespace lift_00449B40
