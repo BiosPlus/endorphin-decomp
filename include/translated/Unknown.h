@@ -1359,6 +1359,7 @@ struct Unknown_Fields {
     // +0x1C  void**                   items  (evidence: 0x006E9A40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t*                 iterBegin  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t* field_0x1C (end of element-pointer array, re-read every iteration)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  list_count  (evidence: 0x00771E00) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    lock  (evidence: 0x006F9F10) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    m13  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    m21  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x1C
@@ -1621,6 +1622,7 @@ struct Unknown_Fields {
     // +0x2C  uint32_t                 flushListHead  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  int32_t                  idx28  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void**                   list_items  (evidence: 0x00771E00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    m23  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  PfnInvoke3               pfnInvoke3  (evidence: 0x0041FDA0) // CONFLICT: multiple definitions at +0x2C

@@ -2323,3 +2323,74 @@ void* fn_0077FD70(void* self, const double* src) {
     return self;
 }
 } // namespace lift_0077FD70
+
+// [0x00771E00]
+namespace lift_00771E00 {
+void* __cdecl ext_006A5C62(uint32_t size);
+char* __thiscall ext_006E6340(void* self);
+bool __stdcall ext_00771FC0(char** str);
+bool __stdcall ext_00772010(char** dstPtr, uint32_t count);
+int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_006BA260(void* self, int32_t value);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006E6350(void* self, uint32_t arg1);
+void __thiscall ext_006B9D70(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::stripTruncateFindOrAppend
+// @class Unknown
+// @summary Strips the marker prefix from the key string, truncates it to fit maxLen-3, then scans the item list for a matching key: on match bumps that item's counter and re-registers it, otherwise allocates a 0x50-byte item, initializes it with the key, and appends it. Returns true only on match.
+// @field Unknown +0x1c int32_t list_count
+// @field Unknown +0x2c void** list_items
+// @field UnknownItem +0x4c int32_t counter
+
+extern uint8_t __thiscall fn_00771E00(void* self, void* arg1, uint32_t maxLen) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    char* str = ext_006E6340(arg1);
+    ext_00771FC0(&str);
+
+    uint32_t len = static_cast<uint32_t>(std::strlen(str));
+    uint32_t limit = maxLen - 3u;
+    if (len > limit) {
+        ext_00772010(&str, limit);
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj + 0x1C); ++i) {
+        void** items = *reinterpret_cast<void***>(obj + 0x2C);
+        if (ext_006BA7C0(reinterpret_cast<const char* const*>(items[i]), str) != 0) {
+            // Found: bump the matched item's counter and re-register it.
+            uint8_t local_obj[0x40] = {};
+            ext_006B9D10(local_obj);
+
+            items = *reinterpret_cast<void***>(obj + 0x2C);
+            uint8_t* item = static_cast<uint8_t*>(items[i]);
+            int32_t* counter = reinterpret_cast<int32_t*>(item + 0x4C);
+            *counter += 1;
+
+            ext_006B9E60(local_obj, item);
+            ext_006BA260(local_obj, *counter);
+            int32_t value = ext_006E7460(local_obj);
+            ext_006E6350(arg1, static_cast<uint32_t>(value));
+            ext_006B9D70(local_obj);
+            return 1;
+        }
+    }
+
+    // Not found: allocate and initialize a new item, then append it.
+    void* item = ext_006A5C62(0x50);
+    if (item != nullptr) {
+        char* s = ext_006E6340(arg1);
+        ext_006B9D80(item, s);
+        *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(item) + 0x4C) = 0;
+    }
+
+    void* slot = item;
+    int32_t index = *reinterpret_cast<int32_t*>(obj + 0x1C);
+    ext_006D2170(obj + 0x1C, index, &slot);
+    return 0;
+}
+} // namespace lift_00771E00
