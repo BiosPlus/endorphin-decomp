@@ -5276,3 +5276,59 @@ void fn_00419FC0(void* self, const int32_t* rect, uint32_t c0, uint32_t c1) {
     gradientFill(hdc, verts, 2u, &mesh, 1u, 0u /* GRADIENT_FILL_RECT_H */);
 }
 } // namespace lift_00419FC0
+
+// [0x0041B3D0] sub_0041B3D0 (170 bytes)
+namespace lift_0041B3D0 {
+// Known callee 0x0040FDC0: initRecordDefaults_0040FDC0 (Calls an MFC thunk, then zeroes five dwords and sets a vtable-like word and two 0xE6 fields in the object.)
+extern void ext_0040FDC0(void* self);
+// Known callee 0x006A6250: thunk_MFC80_ord_350 (IAT jump thunk forwarding to MFC80!ord_350. Thiscall with three stack args.)
+extern void ext_006A6250(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+// Known callee 0x0040F0B0: Unknown::initVtableAndInit (Calls the MFC80 base-class initializer on this, sets vtable to mem_0092B7F4, then calls sub_0040EFA0(this); returns this.)
+extern void* ext_0040F0B0(void* self);
+// Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280. Thiscall with one stack arg.)
+extern void ext_006A5FFE(void* self, void* a0);
+// Global COLORREF value (0x00000000) passed to GDI32!CreateSolidBrush.
+extern uint32_t mem_0093A0E8;
+// GDI32!CreateSolidBrush IAT slot (value 0x00628CF4).
+extern void* mem_0092407C;
+
+// @name Unknown::initBrushedSubobjects_0041B3D0
+// @class Unknown
+// @summary Sets up the object's SEH-guarded init: runs MFC base init, stamps vtables and flag, initializes two sub-objects, and creates a solid brush for the embedded child at +0x114.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint32_t vtable_0x74
+// @field Unknown +0x114 uint32_t subobject_vtable
+// @field Unknown +0x118 uint32_t subobject_word_0x118
+// @field Unknown +0x11C uint8_t flag_0x11C
+// @field Unknown +0x120 void field_0x120
+// @field Unknown +0x194 void field_0x194
+void* fn_0041B3D0(void* self, uint32_t arg) {
+    // The original SEH frame (fs:[0] push/pop, trylevel slots) and the dead
+    // stack-local byte stores are not represented; they have no observable effect here.
+
+    // MFC base-class init call on this (thiscall, three stack args).
+    ext_006A6250(self, 0x320, 0x9E, arg);
+
+    // Stamp vtable-like words and clear the embedded sub-object word.
+    lift_field<uint32_t>(self, 0x00) = 0x0092D5C4u;
+    lift_field<uint32_t>(self, 0x74) = 0x0092D594u;
+    lift_field<uint32_t>(self, 0x118) = 0u;
+    lift_field<uint32_t>(self, 0x114) = 0x0092A254u;
+    lift_field<uint8_t>(self, 0x11C) = 1;
+
+    // Initialize the sub-object at +0x120 (ecx = this+0x120, no stack args).
+    ext_0040FDC0(static_cast<uint8_t*>(self) + 0x120);
+
+    // Initialize the sub-object at +0x194 (ecx = this+0x194, no stack args).
+    ext_0040F0B0(static_cast<uint8_t*>(self) + 0x194);
+
+    // Create a solid brush from the global COLORREF and hand it to the embedded
+    // child at +0x114 (ecx = this+0x114, one stack arg).
+    using CreateSolidBrushFn = void*(__stdcall*)(uint32_t);
+    auto create_solid_brush = *reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C);
+    void* brush = create_solid_brush(mem_0093A0E8);
+    ext_006A5FFE(static_cast<uint8_t*>(self) + 0x114, brush);
+
+    return self;
+}
+} // namespace lift_0041B3D0
