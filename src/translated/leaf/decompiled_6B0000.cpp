@@ -5105,3 +5105,46 @@ extern void __fastcall fn_006B6030(void* self, void* /*edx*/, int value)
     }
 }
 } // namespace lift_006B6030
+
+// [0x006B57A0]
+namespace lift_006B57A0 {
+extern uint32_t ext_006A6004(uint32_t hdc);
+extern RECT* ext_006B5410(void* self, RECT* out, uint32_t arg2);
+extern void ext_006A5EA8(void* self);
+extern uint32_t mem_00925658;
+extern uint32_t mem_00925620;
+extern uint32_t mem_00925628;
+extern uint32_t mem_009256E0;
+extern uint32_t mem_00925688;
+
+// @name CapturedButton::onLButtonUp
+// @class CapturedButton
+// @summary Releases mouse capture, fires the virtual click handler if the point is inside the button rect, and invalidates.
+// @field CapturedButton +0x00 void** vtable
+// @field CapturedButton +0x20 uint32_t hwnd
+// @field CapturedButton +0x64 uint8_t captured
+void CapturedButton_onLButtonUp(void* self, uint32_t flags, int32_t x, int32_t y) {
+    (void)flags;
+    uint8_t* p = (uint8_t*)self;
+    if (p[0x64] != 0) {
+        typedef uint32_t (__stdcall *GetDC_t)(uint32_t);
+        typedef int (__stdcall *ReleaseDC_t)(uint32_t, uint32_t);
+        typedef int (__stdcall *PtInRect_t)(const RECT*, int32_t, int32_t);
+        typedef int (__stdcall *Void_t)(void);
+        typedef int (__stdcall *Inval_t)(uint32_t, const RECT*, int);
+        RECT rc;
+        uint32_t hwnd = *(uint32_t*)(p + 0x20);
+        uint32_t dc = ext_006A6004(((GetDC_t)mem_00925658)(hwnd));
+        ext_006B5410(self, &rc, dc);
+        ((ReleaseDC_t)mem_00925620)(*(uint32_t*)(p + 0x20), *(uint32_t*)(dc + 4));
+        if (((PtInRect_t)mem_00925628)(&rc, x, y)) {
+            void** vt = *(void***)self;
+            ((void (*)(void*))vt[0x13c / 4])(self);
+        }
+        ((Void_t)mem_009256E0)();
+        p[0x64] = 0;
+        ((Inval_t)mem_00925688)(*(uint32_t*)(p + 0x20), nullptr, 1);
+    }
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B57A0
