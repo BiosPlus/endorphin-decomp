@@ -270,3 +270,88 @@ float __thiscall fn_00649A50(void* self, uint32_t index) {
     return 0.0f;
 }
 } // namespace lift_00649A50
+
+// [0x0064B970]
+namespace lift_0064B970 {
+// @name RelationshipRPROMagnet::vfunc_48
+// @class RelationshipRPROMagnet
+// @summary Initializes a RelationshipRPROMagnet from two target objects, allocates a joint, and registers it.
+// @field RelationshipRPROMagnet +0x64 uint8_t field_0x64
+// @field RelationshipRPROMagnet +0x68 uint32_t field_0x68
+// @field RelationshipRPROMagnet +0x90 uint32_t field_0x90
+// @field RelationshipRPROMagnet +0x94 void* field_0x94
+
+extern void* mem_00B55748;
+
+extern void* ext_007C9BC0(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t __thiscall ext_00647F00(void* self);
+extern uint32_t ext_00480920();
+extern uint32_t ext_007C9480(void* self, uint32_t val22c, uint32_t val228);
+extern void __thiscall ext_006457F0(void* self, const void* src);
+extern void ext_007C97A0(uint32_t handle, uint32_t value);
+
+void __thiscall fn_0064B970(void* self, void* arg0, void* arg1) {
+    void* p228 = lift_field<void*>(arg0, 0x228);
+    uint32_t val228 = 0;
+    if (p228 != nullptr) {
+        void* p158 = lift_field<void*>(p228, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val228 = *pa4;
+    }
+
+    void* p22c = lift_field<void*>(arg0, 0x22c);
+    uint32_t val22c = 0;
+    if (p22c != nullptr) {
+        void* p158 = lift_field<void*>(p22c, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val22c = *pa4;
+    }
+
+    void* global_obj = *reinterpret_cast<void**>(&mem_00B55748);
+    void* edi = lift_field<void*>(global_obj, 0x28);
+    void* joint = ext_007C9BC0(lift_field<void*>(edi, 0x40));
+    lift_field<void*>(self, 0x94) = joint;
+    uint32_t joint_handle = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(joint)));
+
+    void* p22c_2 = lift_field<void*>(arg0, 0x22c);
+    void* p158_2 = lift_field<void*>(p22c_2, 0x158);
+    void* pac_2 = lift_field<void*>(p158_2, 0xac);
+    lift_field<uint32_t>(self, 0x90) = ext_00647F00(pac_2);
+
+    uint32_t field68_val = 0;
+    if (val228 != 0) {
+        void* p228_2 = lift_field<void*>(arg0, 0x228);
+        void* p158_3 = lift_field<void*>(p228_2, 0x158);
+        void* pac_3 = lift_field<void*>(p158_3, 0xac);
+        field68_val = ext_00647F00(pac_3);
+        lift_field<uint8_t>(self, 0x64) = 1;
+    } else {
+        field68_val = ext_00480920();
+        lift_field<uint8_t>(self, 0x64) = 0;
+    }
+    lift_field<uint32_t>(self, 0x68) = field68_val;
+
+    void* j_ptr = lift_field<void*>(self, 0x94);
+    uint32_t j_id = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(j_ptr)));
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(j_id)), val22c, val228);
+
+    void* sub4 = reinterpret_cast<uint8_t*>(arg0) + 0x4;
+    void** vtable4 = *reinterpret_cast<void***>(sub4);
+    using Vfunc14Fn = const void* (__thiscall*)(void*, void*);
+    auto vfunc14 = reinterpret_cast<Vfunc14Fn>(vtable4[0x14 / 4]);
+    const void* tm = vfunc14(sub4, arg1);
+    ext_006457F0(self, tm);
+
+    void** vtable0 = *reinterpret_cast<void***>(self);
+    using Vfunc0Fn = void (__thiscall*)(void*);
+    auto vfunc0 = reinterpret_cast<Vfunc0Fn>(vtable0[0]);
+    vfunc0(self);
+
+    uint32_t counter = lift_field<uint32_t>(edi, 0x38);
+    lift_field<uint32_t>(edi, 0x38) = counter + 1;
+    ext_007C97A0(joint_handle, counter);
+}
+} // namespace lift_0064B970
