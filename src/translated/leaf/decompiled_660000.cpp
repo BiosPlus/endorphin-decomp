@@ -11018,3 +11018,38 @@ void* fn_006690D0() {
     return mem_00B5947C;
 }
 } // namespace lift_006690D0
+
+// [0x00669370]
+namespace lift_00669370 {
+extern uint32_t __cdecl ext_00662E50(const void* str);
+extern void* ext_006690D0();
+extern void* ext_00662E70(void* out, const void* in);
+
+extern void* mem_00924FD0;
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+
+// @name resolveRelativePath
+// @summary Resolves a relative path member at +0x74 against a base path (or default static path at +0x48) and canonicalizes it.
+// @field Unknown +0x74 std::string field_0x74
+std::string fn_00669370(void* self, const std::string* basePath) {
+    (void)&mem_00924FD0;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+
+    const auto* path = reinterpret_cast<const std::string*>(static_cast<const unsigned char*>(self) + 0x74);
+    if (!static_cast<uint8_t>(ext_00662E50(path))) {
+        return *path;
+    }
+
+    const std::string* prefix = basePath;
+    if (prefix->empty()) {
+        prefix = reinterpret_cast<const std::string*>(static_cast<const unsigned char*>(ext_006690D0()) + 0x48);
+    }
+
+    std::string combined = *prefix + *path;
+    std::string result;
+    ext_00662E70(&result, &combined);
+    return result;
+}
+} // namespace lift_00669370

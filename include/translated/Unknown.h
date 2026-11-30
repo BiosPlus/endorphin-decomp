@@ -2523,7 +2523,7 @@ struct Unknown_Fields {
     // +0x74  float[4]                 field_0x74  (evidence: 0x0043B450) // CONFLICT: multiple definitions at +0x74
     // +0x74  int                      field_0x74  (evidence: 0x00450000, 0x00450120, 0x00659EC0) // CONFLICT: multiple definitions at +0x74
     // +0x74  int32_t                  field_0x74  (evidence: 0x0050E3F0, 0x007052F0, 0x0074B230, 0x007C8490, 0x007CAF70, 0x007CDB70) // CONFLICT: multiple definitions at +0x74
-    // +0x74  std::string              field_0x74  (evidence: 0x006669B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  std::string              field_0x74  (evidence: 0x006669B0, 0x00669370) // CONFLICT: multiple definitions at +0x74
     // +0x74  std::uint32_t            field_0x74  (evidence: 0x0044F9D0) // CONFLICT: multiple definitions at +0x74
     // +0x74  u32                      field_0x74  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74  (evidence: 0x00406DC0, 0x0040C1D0, 0x00421E00, 0x00424520, 0x004246E0, 0x004407C0, 0x00441020, 0x00449B40, 0x0044B6A0, 0x004513B0, 0x00460B70, 0x004624C0, 0x00463B70, 0x0050E4E0, 0x0055B990, 0x00587470, 0x00587650, 0x005AFB30, 0x00608010, 0x00608350, 0x00689E20, 0x006C3F10, 0x006E9460, 0x006E9680, 0x007057D0, 0x00716070) // CONFLICT: multiple definitions at +0x74
