@@ -3252,3 +3252,42 @@ uint32_t fn_0085BC30(void* self, uint32_t count, int64_t* out_val) {
     return ext_0085BC20(self) - start_pos;
 }
 } // namespace lift_0085BC30
+
+// [0x0085DC90]
+namespace lift_0085DC90 {
+// @name decryptWordsXor0x55
+// @summary Decrypts/deobfuscates an 88-word buffer in-place using a 16-bit key schedule.
+
+
+static inline uint16_t rotl16(uint16_t v, unsigned n) {
+    return static_cast<uint16_t>((v << n) | (v >> (16 - n)));
+}
+
+static inline uint16_t rotr16(uint16_t v, unsigned n) {
+    return static_cast<uint16_t>((v >> n) | (v << (16 - n)));
+}
+
+static inline uint8_t rotl8(uint8_t v, unsigned n) {
+    return static_cast<uint8_t>((v << n) | (v >> (8 - n)));
+}
+
+static inline uint8_t rotr8(uint8_t v, unsigned n) {
+    return static_cast<uint8_t>((v >> n) | (v << (8 - n)));
+}
+
+void sub_0085DC90(uint16_t* data, uint16_t state) {
+    state = rotl16(state, 1);
+    state ^= static_cast<uint16_t>(static_cast<uint16_t>(state & 0xFFu) << 8);
+    state = rotr16(state, 1);
+    state = rotr16(state, 1);
+
+    for (uint32_t i = 0; i < 0x58; ++i) {
+        uint8_t lo = rotl8(static_cast<uint8_t>(state & 0xFFu), 1);
+        uint8_t hi = rotr8(static_cast<uint8_t>(state >> 8), 1);
+        hi ^= lo;
+        state = static_cast<uint16_t>(~(static_cast<uint16_t>(lo) | (static_cast<uint16_t>(hi) << 8)));
+        data[i] ^= state;
+        state = static_cast<uint16_t>(state + 0x55u);
+    }
+}
+} // namespace lift_0085DC90
