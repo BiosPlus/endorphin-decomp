@@ -5707,3 +5707,23 @@ extern void fn_007C9550(void* self, int flag, float x1, float /*unused*/, float 
     }
 }
 } // namespace lift_007C9550
+
+// [0x007C8A80]
+namespace lift_007C8A80 {
+extern void* __cdecl ext_007DE040(void* owner, uint32_t axis_mask, int32_t count, int32_t arg3);
+extern void __cdecl ext_00493D90();
+extern void __cdecl ext_007DCFF0(void* self, uintptr_t value);
+
+// @name createSweepStructure_007C8A80
+// @summary Allocates a 0xD0-byte spatial/sweep structure, sets its callback at +0xC8, and configures its sub-object at +0x2C.
+// @field SweepStruct +0x2C void* sub_object
+// @field SweepStruct +0xC8 uint32_t field_0xC8
+
+extern void* __cdecl sub_007C8A80(void* owner, uint32_t axis_mask, int32_t count, int32_t arg3) {
+    void* obj = ext_007DE040(owner, axis_mask, count, arg3);
+    void* sub = lift_field<void*>(obj, 0x2C);
+    lift_field<uint32_t>(obj, 0xC8) = 0x007C71C0u;
+    ext_007DCFF0(sub, reinterpret_cast<uintptr_t>(ext_00493D90));
+    return obj;
+}
+} // namespace lift_007C8A80
