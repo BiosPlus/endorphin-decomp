@@ -6897,3 +6897,77 @@ uint8_t* fn_005596D0(uint8_t* src, uint8_t* src_end, uint8_t* dst) {
     return cursor;
 }
 } // namespace lift_005596D0
+
+// [0x00556950] sub_00556950 (165 bytes)
+namespace lift_00556950 {
+// Known callee 0x00405FB0: throwErrorFromLiteral
+extern void ext_00405FB0();
+
+// IAT slots referenced by the original asm:
+// MSVCP80!std::allocator<char>::allocator (0x925110)
+// MSVCP80!std::allocator<char>::max_size (0x925114)
+// MSVCP80!std::allocator<char>::allocate (0x925108)
+// MSVCR80!_invalid_parameter_noinfo (0x925134)
+// MSVCR80!memmove_s (0x9251EC)
+extern int mem_00925110;
+extern int mem_00925114;
+extern int mem_00925108;
+extern int mem_00925134;
+extern int mem_009251EC;
+
+// @name Unknown::copyConstructByteVector
+// @class Unknown
+// @summary Copy-constructs self's byte vector from src (arg0) by allocating a fresh copy of [begin, end) and returning self.
+// @field Unknown +0x04 uint8_t* field_0x04 (self begin pointer)
+// @field Unknown +0x08 uint8_t* field_0x08 (self end pointer)
+// @field Unknown +0x0C uint8_t* field_0x0C (self capacity end pointer)
+void* fn_00556950(void* self, const void* src) {
+    (void)&mem_00925110;
+    (void)&mem_00925114;
+    (void)&mem_00925108;
+    (void)&mem_00925134;
+    (void)&mem_009251EC;
+
+    uint8_t* srcBegin = lift_field<uint8_t*>(src, 0x04);
+    uint8_t* srcEnd = lift_field<uint8_t*>(src, 0x08);
+
+    size_t count = srcBegin != nullptr
+        ? static_cast<size_t>(reinterpret_cast<uintptr_t>(srcEnd) - reinterpret_cast<uintptr_t>(srcBegin))
+        : 0;
+
+    lift_field<uint8_t*>(self, 0x04) = nullptr;
+    lift_field<uint8_t*>(self, 0x08) = nullptr;
+    lift_field<uint8_t*>(self, 0x0C) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0xFFFFFFFFu) {
+        ext_00405FB0();
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(std::malloc(count));
+    lift_field<uint8_t*>(self, 0x04) = buf;
+    lift_field<uint8_t*>(self, 0x08) = buf;
+    lift_field<uint8_t*>(self, 0x0C) = buf + count;
+
+    srcEnd = lift_field<uint8_t*>(src, 0x08);
+    if (reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(src, 0x04)) > reinterpret_cast<uintptr_t>(srcEnd)) {
+        std::abort();
+    }
+    srcBegin = lift_field<uint8_t*>(src, 0x04);
+    if (reinterpret_cast<uintptr_t>(srcBegin) > reinterpret_cast<uintptr_t>(srcEnd)) {
+        std::abort();
+    }
+
+    uint8_t* dstBegin = lift_field<uint8_t*>(self, 0x04);
+    size_t copyCount = static_cast<size_t>(reinterpret_cast<uintptr_t>(srcEnd) - reinterpret_cast<uintptr_t>(srcBegin));
+    if (copyCount != 0) {
+        std::memmove(dstBegin, srcBegin, copyCount);
+    }
+    lift_field<uint8_t*>(self, 0x08) = dstBegin + copyCount;
+
+    return self;
+}
+} // namespace lift_00556950
