@@ -2706,3 +2706,117 @@ double* __cdecl sub_00720170(void* /*unused*/, double* dst, const double* a, con
     return dst;
 }
 } // namespace lift_00720170
+
+// [0x00723A40]
+namespace lift_00723A40 {
+// @name Unknown::resetState_00723A40
+// @class Unknown
+// @summary Resets object state, clears string/buffer/array sub-objects, and releases optional owned child at +0x258.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x17 uint8_t field_0x17
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0x148 uint8_t field_0x148
+// @field Unknown +0x194 uint8_t field_0x194
+// @field Unknown +0x1AC uint8_t field_0x1AC
+// @field Unknown +0x238 uint8_t field_0x238
+// @field Unknown +0x254 uint8_t field_0x254
+// @field Unknown +0x258 void* field_0x258
+// @field Unknown +0xF48 uint8_t field_0xF48
+
+
+extern const char mem_00B5D2C0[];
+
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_006D2250(void* self);
+void __thiscall ext_00782D30(void* self);
+uint8_t __thiscall ext_00724F00(void* self);
+void __thiscall ext_00789AD0(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+
+extern void __thiscall fn_00723A40(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* obj = lift_field<void*>(base, 0x10);
+    lift_field<uint8_t>(base, 0x14) = 0;
+    lift_field<uint8_t>(base, 0x15) = 0;
+    lift_field<uint8_t>(base, 0x16) = 0;
+    lift_field<uint8_t>(base, 0x17) = 0;
+    lift_field<uint32_t>(base, 0x04) = 0x1770;
+    lift_field<uint32_t>(base, 0x08) = 0;
+
+    if (obj != nullptr) {
+        using VtableDtor = void(__thiscall*)(void*, int);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<VtableDtor>(vtable[0])(obj, 1);
+    }
+
+    lift_field<uint32_t>(base, 0x0C) = 0;
+    lift_field<void*>(base, 0x10) = nullptr;
+
+    ext_006B9EC0(base + 0x18, mem_00B5D2C0);
+    ext_006B9EC0(base + 0x64, mem_00B5D2C0);
+    ext_006B9EC0(base + 0xB0, mem_00B5D2C0);
+    ext_006B9EC0(base + 0xFC, mem_00B5D2C0);
+    ext_006B9EC0(base + 0x148, mem_00B5D2C0);
+
+    ext_006D2250(base + 0x194);
+    ext_006D2250(base + 0x1AC);
+    ext_00782D30(base + 0x238);
+    ext_00724F00(base);
+
+    if (lift_field<uint8_t>(base, 0x254) != 0) {
+        void* child = lift_field<void*>(base, 0x258);
+        if (child != nullptr) {
+            ext_00789AD0(child);
+            ext_006A5C5C(child);
+        }
+        lift_field<void*>(base, 0x258) = nullptr;
+        lift_field<uint8_t>(base, 0x254) = 0;
+    }
+
+    lift_field<uint8_t>(base, 0xF48) = 0;
+}
+} // namespace lift_00723A40
+
+// [0x00722570]
+namespace lift_00722570 {
+// @name BlendTwoValuesByWeight
+// @summary Blends two doubles based on a weight, handling +/-100 endpoints and +/-500 range clamping/curves.
+
+
+double ext_00722660(double a, double b, double c);
+double ext_007226A0(double a, double b, double c);
+double ext_00722730(double a, double b, double c);
+extern const double mem_009967F0;
+extern const double mem_009967E8;
+
+void fn_00722570(double* out, const double* a_ptr, const double* b_ptr, const double* c_ptr) {
+    double a = *a_ptr;
+    if (a == 100.0) {
+        *out = *b_ptr;
+        return;
+    }
+    if (a == -100.0) {
+        *out = *c_ptr;
+        return;
+    }
+    if (a > mem_009967F0) {
+        *out = ext_007226A0(a, *b_ptr, *c_ptr);
+        return;
+    }
+    if (!(a < mem_009967E8)) {
+        *out = ext_00722660(a, *b_ptr, *c_ptr);
+        return;
+    }
+    *out = ext_00722730(a, *b_ptr, *c_ptr);
+}
+} // namespace lift_00722570
