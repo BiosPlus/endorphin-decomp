@@ -2113,3 +2113,57 @@ void* fn_006AECD0(void* self, DWORD a1, DWORD a2, DWORD a3) {
     return self;
 }
 } // namespace lift_006AECD0
+
+// [0x006AAA10] sub_006AAA10 (190 bytes)
+namespace lift_006AAA10 {
+extern uint32_t __fastcall ext_006A7BB0(void* self);
+extern int __fastcall ext_006A7BD0(void* self);
+// Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
+extern void __thiscall ext_006A9210(void* self, RECT* rc);
+// Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
+extern uint32_t __fastcall ext_006AD120(uint32_t self);
+// IAT slot: USER32!OffsetRect (loaded at run time).
+extern uint32_t mem_0092564C;
+
+// @name computeClientRectWithOffsets
+// @summary Computes the client rect via adjustClientRect, then offsets it by a getter-derived height; on failure or the limit check it fills the output with -1.
+RECT* __thiscall fn_006AAA10(void* self, RECT* out, uint32_t arg2) {
+    uint32_t a = ext_006A7BB0(self);
+
+    RECT tmp{};
+    ext_006A9210(self, &tmp);
+
+    out->left = tmp.left;
+    out->top = tmp.top;
+    out->right = tmp.right;
+    out->bottom = tmp.bottom;
+    out->bottom = out->top + ext_006A7BD0(self);
+
+    using OffsetRectFn = BOOL(__stdcall*)(RECT*, int, int);
+    auto offsetRect = reinterpret_cast<OffsetRectFn>(static_cast<uintptr_t>(mem_0092564C));
+
+    bool fail = (a == 0);
+    while (!fail) {
+        if (a == arg2) {
+            fail = out->top >= tmp.bottom;
+            break;
+        }
+        if (out->top >= tmp.bottom) {
+            fail = true;
+            break;
+        }
+        a = ext_006AD120(a);
+        LONG dy = static_cast<LONG>(ext_006A7BD0(self));
+        offsetRect(out, 0, dy);
+        fail = (a == 0);
+    }
+
+    if (fail) {
+        out->left = -1;
+        out->top = -1;
+        out->right = -1;
+        out->bottom = -1;
+    }
+    return out;
+}
+} // namespace lift_006AAA10
