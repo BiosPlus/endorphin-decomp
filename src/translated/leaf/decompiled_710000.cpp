@@ -4891,3 +4891,18 @@ void fn_0071DD00(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_0071DD00
+
+// [0x00715600] sub_00715600 (80 bytes)
+namespace lift_00715600 {
+// @name sub_00715600
+// @summary Auto-lifted identical-shape clone of 0x006D90D0 (Object::copyParamsWithUnitScale).
+extern void ext_0077FB70(void* self, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned lo, unsigned hi);
+
+void* fn_00715600(void* self, void* out)
+{
+    char* d = *(char**)((char*)self + 0x10);
+    ext_0077FB70(out, *(unsigned*)(d + 0x270), *(unsigned*)(d + 0x274), *(unsigned*)(d + 0x278),
+                 *(unsigned*)(d + 0x27c), *(unsigned*)(d + 0x280), *(unsigned*)(d + 0x284), 0u, 0x3ff00000u);
+    return out;
+}
+} // namespace lift_00715600

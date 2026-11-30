@@ -8808,3 +8808,86 @@ void* fn_00505E10(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00505E10
+
+// [0x0050D8C0] sub_0050D8C0 (327 bytes)
+namespace lift_0050D8C0 {
+// @name sub_0050D8C0
+// @summary Auto-lifted identical-shape clone of 0x0050CE30 (collectMatchingItems_0050CE30).
+extern void ext_0041A920(void* self, void* item);
+extern void ext_00427A60(void* iter);
+extern void ext_0050C480(void* self);
+extern void ext_0050D7A0(void* self, void* container);
+extern void ext_0050BE20(void* self);
+extern void* ext_006A5C62(uint32_t size);
+
+extern void* mem_00925134;
+extern void* mem_00924FC0;
+
+namespace {
+struct CheckedIter {
+    void* container;
+    void* parent;
+    void** ptr;
+};
+} // namespace
+
+void __cdecl fn_0050D8C0(void* arg1, void* outVec, const char* name, uint8_t clearOut) {
+    if (clearOut != 0) {
+        ext_0050BE20(outVec);
+    }
+
+    uint8_t* vec = static_cast<uint8_t*>(arg1) + 0x24;
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto str_eq = reinterpret_cast<bool(__cdecl*)(void*, const char*)>(mem_00924FC0);
+
+    void** begin_ptr = lift_field<void**>(vec, 0x04);
+    void** end_ptr = lift_field<void**>(vec, 0x08);
+    if (begin_ptr > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedIter it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    end_ptr = lift_field<void**>(vec, 0x08);
+    if (lift_field<void**>(vec, 0x04) > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedIter end_it{vec, vec, end_ptr};
+    ext_00427A60(&end_it);
+
+    while (true) {
+        if (it.parent == nullptr || it.parent != end_it.parent) {
+            invalid_param();
+        }
+        if (it.ptr >= end_it.ptr) {
+            break;
+        }
+        if (it.parent == nullptr) {
+            invalid_param();
+        }
+        void** parent_end = lift_field<void**>(it.parent, 0x08);
+        if (it.ptr >= parent_end) {
+            invalid_param();
+        }
+
+        void* item = *it.ptr;
+        if (str_eq(static_cast<uint8_t*>(item) + 0x04, name)) {
+            void* obj = ext_006A5C62(0x18);
+            if (obj != nullptr) {
+                ext_0050C480(obj);
+            }
+            ext_0050D7A0(obj, item);
+            void* tmp = obj;
+            ext_0041A920(outVec, &tmp);
+        }
+
+        if (it.ptr >= lift_field<void**>(it.parent, 0x08)) {
+            invalid_param();
+        }
+        it.ptr += 1;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0050D8C0

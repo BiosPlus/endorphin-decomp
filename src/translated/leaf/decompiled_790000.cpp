@@ -3059,3 +3059,79 @@ extern void fn_00798DB0(void* ctx) {
     }
 }
 } // namespace lift_00798DB0
+
+// [0x00791840] sub_00791840 (565 bytes)
+namespace lift_00791840 {
+// @name sub_00791840
+// @summary Auto-lifted identical-shape clone of 0x00791610 (Unknown::buildSampleTables_00791610).
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+extern double mem_0092A278; // loop start parameter t0 (fld qword)
+extern double mem_0092A270; // 1.0 (fdivr qword)
+
+namespace {
+inline void store_f64(char* dst, double v) {
+    std::memcpy(dst, &v, sizeof(v));
+}
+} // namespace
+
+//          cubic/quadratic polynomials in t, where t runs from mem_0092A278 in steps of 1/n.
+void fn_00791840(void* self) {
+    auto d = [self](ptrdiff_t off) -> double { return lift_field<double>(self, off); };
+
+    uint32_t n = static_cast<uint32_t>(lift_field<int32_t>(self, 0x24)) *
+                 static_cast<uint32_t>(lift_field<int32_t>(self, 0x1C));
+
+    if (void* old = lift_field<void*>(self, 0x238)) {
+        ext_006A5C5C(old);
+    }
+    if (void* old = lift_field<void*>(self, 0x240)) {
+        ext_006A5C5C(old);
+    }
+
+    uint32_t count = n + 1;
+    lift_field<uint32_t>(self, 0x22C) = count * 4u;
+    uint32_t bytes = count * 32u; // (4*count) << 3
+
+    char* a = static_cast<char*>(ext_006A5C62(bytes));
+    lift_field<void*>(self, 0x238) = a;
+    char* b = static_cast<char*>(ext_006A5C62(bytes));
+    lift_field<void*>(self, 0x240) = b;
+
+    double r = mem_0092A270 / static_cast<double>(n); // 1.0 / n
+    double t = mem_0092A278;
+
+    char* e = a + 16; // first buffer: 16-byte stride, four doubles written at e-16..e+8
+    for (uint32_t k = 0; k < count; ++k) {
+        double t2 = t * t;
+        double t3 = t2 * t;
+
+        double x8 = ((d(0xE8) * t3 + d(0xF8) * t) + d(0xF0) * t2) + d(0x100);
+        double x1 = ((d(0x108) * t3 + d(0x110) * t2) + d(0x118) * t) + d(0x120);
+        double x2 = ((d(0x128) * t3 + d(0x138) * t) + d(0x130) * t2) + d(0x140);
+        double x3 = ((d(0x148) * t3 + d(0x150) * t2) + d(0x158) * t) + d(0x160);
+
+        store_f64(e - 16, x8);
+        store_f64(e - 8, x1);
+        store_f64(e, x2);
+        store_f64(e + 8, x3);
+        e += 16;
+
+        // second buffer: 32-byte stride, quadratic polynomials
+        double v4 = (d(0x1C8) * t2 + d(0x1D0) * t) + d(0x1D8);
+        double v5 = (d(0x1E0) * t2 + d(0x1E8) * t) + d(0x1F0);
+        double v6 = (d(0x1F8) * t2 + d(0x200) * t) + d(0x208);
+        double v7 = (d(0x210) * t2 + d(0x218) * t) + d(0x220);
+
+        store_f64(b + 0, v4);
+        store_f64(b + 8, v5);
+        store_f64(b + 16, v6);
+        store_f64(b + 24, v7);
+        b += 32;
+
+        t = t + r;
+    }
+}
+} // namespace lift_00791840

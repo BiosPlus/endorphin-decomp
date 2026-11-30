@@ -505,3 +505,85 @@ void* fn_004BC140(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, 
     return a1;
 }
 } // namespace lift_004BC140
+
+// [0x005014D0] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_9 (258 bytes)
+namespace lift_005014D0 {
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_9
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
+// @summary Auto-lifted identical-shape clone of 0x004BC140 (Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_9).
+// Known callee 0x00494FF0: initWithOneAndArg (stdcall, arg1/arg2; calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
+extern void* ext_005007C0(void* arg1, void* arg2);
+// Known callee 0x004B7210: constructor-style thiscall taking the new object, returns it.
+extern void* ext_00683620(void* self);
+// Known callee 0x004BB410: sub_004BB410 (stdcall self/key; auto-lifted clone of 0x004BB300 (Unknown::makeUniqueKeyWithIndexSuffix).)
+extern void ext_004BB410(void* self, void* key);
+// Known callee 0x004BBE30: sub_004BBE30 (thiscall self + 4 stack args; auto-lifted clone of 0x0049EE60 (ConstructAndRegister_0049EE60).)
+extern void* ext_00501220(void* self, void* a1, void* a2, void* a3, void* a4);
+// Known callee 0x00688670: Unknown::FindFirstKind13Element (thiscall; returns first element whose object has kind 0x13, or nullptr.)
+extern void* ext_00688670(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl operator new forwarder; called with size 0x74.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl RTTI dynamic cast forwarder.)
+extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
+
+// MSVCP80 (VS2005) basic_string IAT slots.
+extern int mem_00924FE0;  // basic_string copy constructor
+extern int mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // basic_string destructor
+// RTTI type descriptors passed to __RTDynamicCast.
+extern int mem_00A2E2D8;  // source type descriptor
+extern int mem_00A40728;  // target type descriptor
+
+namespace {
+// MSVC std::string storage size, inferred from the frame layout (0x1C bytes). Treated as opaque.
+constexpr std::size_t kMsvcStdStringSize = 0x1C;
+
+using FnStrCopyCtor = void(__thiscall*)(void* self, const void* src);
+using FnStrAssign   = void*(__thiscall*)(void* self, const void* src);
+using FnStrDtor     = void(__thiscall*)(void* self);
+}  // namespace
+
+void* fn_005014D0(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
+    (void)self;  // ecx is not read; ext_004BB410/ext_00494FF0 are stdcall and ignore it
+    (void)a4;    // stack argument not used by this function
+
+    // edi = *(a2): value stored at the pointer passed as a2 (read before the lookup)
+    void* const edi = *static_cast<void**>(a2);
+
+    // FindFirstKind13Element(a5) -> element; key = copy of element's string at +0x08
+    void* const elem = ext_00688670(a5);
+    alignas(8) unsigned char key[kMsvcStdStringSize];
+    auto copyCtor = *reinterpret_cast<FnStrCopyCtor*>(&mem_00924FE0);
+    copyCtor(key, static_cast<unsigned char*>(elem) + 0x08);
+
+    ext_004BB410(edi, key);
+
+    // obj = operator new(0x74); esiObj = obj ? ext_004B7210(obj) : nullptr
+    void* const obj = ext_006A5C62(0x90);
+    void* esiObj = nullptr;
+    if (obj != nullptr) {
+        esiObj = ext_00683620(obj);
+    }
+
+    // esiObj+0x04 = key (basic_string::operator=)
+    auto assign = *reinterpret_cast<FnStrAssign*>(&mem_00924FDC);
+    assign(static_cast<unsigned char*>(esiObj) + 0xC, key);
+
+    // cast = __RTDynamicCast(a6, 0, src_desc, target_desc, 0)
+    void* const cast = ext_006A6E9E(a6, 0,
+                                    reinterpret_cast<const void*>(&mem_00A2E2D8),
+                                    reinterpret_cast<const void*>(&mem_00A40728), 0);
+
+    // r = ext_004BBE30(edi, a3, esiObj, 0, cast)
+    void* const r = ext_00501220(edi, a3, esiObj, nullptr, cast);
+
+    // initWithOneAndArg(a1, r); return value unused
+    ext_005007C0(a1, r);
+
+    // destroy key
+    auto dtor = *reinterpret_cast<FnStrDtor*>(&mem_00924FF4);
+    dtor(key);
+
+    return a1;
+}
+} // namespace lift_005014D0

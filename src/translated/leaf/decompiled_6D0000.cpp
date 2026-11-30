@@ -6259,3 +6259,84 @@ void __thiscall fn_006D5D60(void* self) {
     ext_006D5A60(self);
 }
 } // namespace lift_006D5D60
+
+// [0x006D39B0] sub_006D39B0 (176 bytes)
+namespace lift_006D39B0 {
+// @name sub_006D39B0
+// @summary Auto-lifted identical-shape clone of 0x006D37E0 (Unknown::lookupAndInsertIfFound).
+// Literal pointer pushed as the second argument of sub_006D57D0 (0x00AA86EC).
+extern uint32_t mem_00AA86E4;
+
+// sub_006D57D0 (368B): stack args (out_buf, literal, arg); returns the object pointer.
+extern void* ext_006D57D0(void* out, const void* lit, uint32_t arg);
+// Known callee 0x006E7460: sub_006E7460 (getter returning int32_t at offset +0x0)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (pure jump thunk forwarding to sub_006B9970)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006D2170: DynamicArray::InsertAt(self, index, elem)
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+void* __thiscall fn_006D39B0(void* self, uint32_t arg) {
+    // Stack temporary passed to sub_006D57D0 as its output buffer (frame is 0x4c bytes).
+    alignas(8) uint8_t temp[0x40] = {};
+
+    // SEH frame setup/teardown (push 0x8BCB18 / fs:[0]) is compiler boilerplate; omitted.
+
+    void* vt = lift_field<void*>(self, 0x0);
+    void* obj = ext_006D57D0(temp, reinterpret_cast<const void*>(&mem_00AA86E4), arg);
+    int32_t key = ext_006E7460(obj);
+    using VirtLookupFn = void*(__thiscall*)(void*, int32_t);
+    auto lookup = reinterpret_cast<VirtLookupFn>(lift_field<void*>(vt, 0x40));
+    void* found = lookup(self, key);
+
+    ext_006B9D70(temp);
+
+    if (found != nullptr) {
+        void* releaser = lift_field<void*>(self, 0x1C0);
+        if (releaser != nullptr) {
+            void* releaser_vt = lift_field<void*>(releaser, 0x0);
+            using ReleaseFn = void(__thiscall*)(void*, void*);
+            auto release = reinterpret_cast<ReleaseFn>(lift_field<void*>(releaser_vt, 0x8));
+            release(releaser, static_cast<uint8_t*>(found) + 0x4);
+        }
+
+        int32_t index = lift_field<int32_t>(self, 0xAC);
+        void* elem = found;
+        ext_006D2170(static_cast<uint8_t*>(self) + 0xAC, index, &elem);
+    }
+
+    return found;
+}
+} // namespace lift_006D39B0
+
+// [0x006D8DD0] sub_006D8DD0 (125 bytes)
+namespace lift_006D8DD0 {
+// @name sub_006D8DD0
+// @summary Auto-lifted identical-shape clone of 0x007153B0 (Unknown::constructWithHeapPayload_007153B0).
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, takes a size and returns an allocation.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00714ED0: sub_00714ED0 (thiscall, operates on the newly allocated object passed in ecx; returns a value.)
+extern uint32_t __thiscall ext_006D8B10(void* self);
+// Known callee 0x007154B0: sub_007154B0 (thiscall, no stack args.)
+extern void __thiscall ext_006D8EE0(void* self);
+// Known callee 0x0077F9E0: sub_0077F9E0 (Constructor initializing vtable, zeroing +0x04, and storing argument at +0x08)
+extern uint32_t __thiscall ext_0077F9E0(void* self, uint32_t arg1);
+extern int mem_00993BB8;
+
+void* __thiscall fn_006D8DD0(void* self, uint32_t arg1) {
+    ext_0077F9E0(self, arg1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x993BB8u;
+    (void)&mem_00993BB8;
+
+    void* payload = ext_006A5C62(0x290);
+    uint32_t result = 0;
+    if (payload != nullptr) {
+        result = ext_006D8B10(payload);
+    }
+    lift_field<uint32_t>(self, 0xC) = result;
+
+    ext_006D8EE0(self);
+    return self;
+}
+} // namespace lift_006D8DD0
