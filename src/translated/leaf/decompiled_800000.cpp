@@ -3540,3 +3540,27 @@ uint32_t fn_008074E0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_
     return status;
 }
 } // namespace lift_008074E0
+
+// [0x00805D30]
+namespace lift_00805D30 {
+extern void ext_0080F7F0(char* buf, const char* fmt, ...);
+extern void ext_0080A750(uint32_t str);
+extern uint32_t ext_0080AF20(uint64_t unixSeconds, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+
+extern const char mem_00AB3A44[];
+extern const char mem_00AB3A74[];
+
+// @name logUnixSecondsToCalendar
+// @class <none>
+// @summary Formats arg0 into a local buffer, appends it to the TLS log, converts 64-bit Unix seconds to UTC calendar fields, logs the status, and returns it.
+uint32_t fn_00805D30(uint32_t unixSecLo, uint32_t unixSecHi, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond) {
+    char buf[0x200];
+    ext_0080F7F0(buf, mem_00AB3A44, unixSecLo);
+    ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+    const uint64_t unixSeconds = (static_cast<uint64_t>(unixSecHi) << 32) | static_cast<uint64_t>(unixSecLo);
+    const uint32_t status = ext_0080AF20(unixSeconds, outDay, outMonth, outYear, outHour, outMinute, outSecond);
+    ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3A74)), status);
+    return status;
+}
+} // namespace lift_00805D30
