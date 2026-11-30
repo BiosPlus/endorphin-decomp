@@ -8,8 +8,8 @@
 // Recovered field layout for Bitmap:
 namespace lifted_layout {
 struct Bitmap_Fields {
-    // +0x4   int32_t                  width  (evidence: 0x00529120)
-    // +0x8   int32_t                  height  (evidence: 0x00529120)
-    // +0x28  uint8_t[]                pixels  (evidence: 0x00529120)
+    // +0x4   int32_t                  width  (evidence: 0x005290A0, 0x00529120)
+    // +0x8   int32_t                  height  (evidence: 0x005290A0, 0x00529120)
+    // +0x28  uint8_t[]                pixels  (evidence: 0x005290A0, 0x00529120)
 };
 } // namespace lifted_layout
