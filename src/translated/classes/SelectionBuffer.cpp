@@ -228,3 +228,26 @@ void* __thiscall fn_004E8790(void* self) {
     return static_cast<char*>(self) + 0xd8;
 }
 } // namespace lift_004E8790
+
+// [0x004E9910] SelectionBuffer::vfunc_28 (135 bytes)
+namespace lift_004E9910 {
+extern void* ext_00660A50();
+extern void __fastcall ext_004E89E0(void* self, int edx_unused, void* arg1, void* arg2, int arg3);
+extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2);
+extern void ext_006A5C5C(void* p);
+
+// @name SelectionBuffer::vfunc_28
+// @class SelectionBuffer
+// @summary Resolves the active SymbolResolver, inserts arg1 via ext_004E89E0, calls ext_004E91E0 with a zeroed 3-word buffer, and frees buf[0] if non-null.
+extern void __fastcall fn_004E9910(void* self, int edx_unused, void* a1, int a2, int a3, int a4) {
+    (void)edx_unused;
+    void* tmp = nullptr;
+    void* buf[3] = {nullptr, nullptr, nullptr};
+    void* resolver = ext_00660A50();
+    ext_004E89E0(resolver, 0, a1, &tmp, 0);
+    ext_004E91E0(self, 0, buf, 0, a2, a3, a3, a4, 0);
+    if (buf[0] != nullptr) {
+        ext_006A5C5C(buf[0]);
+    }
+}
+} // namespace lift_004E9910
