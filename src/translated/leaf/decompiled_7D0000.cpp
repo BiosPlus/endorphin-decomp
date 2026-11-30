@@ -2123,3 +2123,27 @@ void fn_007DFB60(void* self_v) {
     call_slot(0x0C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
 }
 } // namespace lift_007DFB60
+
+// [0x007DFE90] sub_007DFE90 (190 bytes)
+namespace lift_007DFE90 {
+// @name ClampProjectPointToSegment_007DFE90
+// @summary Projects point P onto the line Q + r*D (D not normalised), clamps r to [-limit, limit], writes Q + r*D to out.
+void fn_007DFE90(const float* base, const float* dir, float limit, const float* point, float* out) {
+    // d = point - base
+    const float d0 = point[0] - base[0];
+    const float d1 = point[1] - base[1];
+    const float d2 = point[2] - base[2];
+
+    // t = dot(d, dir): projection parameter along dir
+    const float t = d0 * dir[0] + d1 * dir[1] + d2 * dir[2];
+
+    // r = max(-limit, min(t, limit)); matches the original's compare-and-select
+    // sequence for all signs of limit.
+    const float r = std::max(-limit, std::min(t, limit));
+
+    // out = base + r * dir
+    out[0] = base[0] + r * dir[0];
+    out[1] = base[1] + r * dir[1];
+    out[2] = base[2] + r * dir[2];
+}
+} // namespace lift_007DFE90
