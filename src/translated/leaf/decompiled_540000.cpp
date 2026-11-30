@@ -4171,3 +4171,51 @@ void fn_00549A30(void* self, float a, float b) {
     glPopMatrix();
 }
 } // namespace lift_00549A30
+
+// [0x00549F40] sub_00549F40 (290 bytes)
+namespace lift_00549F40 {
+// Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
+extern void ext_0063E02A(void* quad, double base, double top, double height, int32_t slices, int32_t stacks);
+// Known callee 0x0063E024: thunk_GLU32_gluDisk (IAT jump thunk forwarding to GLU32!gluDisk.)
+extern void ext_0063E024(void* quad, double inner, double outer, int32_t slices, int32_t loops);
+extern int mem_00925414;   // OPENGL32!glPushMatrix IAT slot
+extern int mem_009254B0;   // OPENGL32!glScalef IAT slot
+extern int mem_009253D0;   // OPENGL32!glTranslatef IAT slot
+extern int mem_00955D10;   // float 180.0
+extern int mem_009254CC;   // OPENGL32!glRotatef IAT slot
+extern int mem_00925404;   // OPENGL32!glPopMatrix IAT slot
+
+using GlVoidFn = void (*)();
+using GlScale3Fn = void (*)(float, float, float);
+using GlRotateFn = void (*)(float, float, float, float);
+
+// @name Unknown::drawScaledCappedCylinder
+// @class Unknown
+// @summary Push matrix, apply reciprocal scale from self, draw a cylinder of radius a and length 2*b along Z, then draw two end caps (disks) with a 180-degree flip between them.
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x28 void* quadric
+void fn_00549F40(void* self, float a, float b) {
+    const float inv_x = 1.0f / lift_field<float>(self, 0x18);
+    const float inv_y = 1.0f / lift_field<float>(self, 0x1C);
+    const float inv_z = 1.0f / lift_field<float>(self, 0x20);
+    void* quad = lift_field<void*>(self, 0x28);
+    const float twice_b = b + b;
+    const float angle_180 = *reinterpret_cast<float*>(&mem_00955D10);
+
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925414))();                       // glPushMatrix
+    (*reinterpret_cast<GlScale3Fn*>(&mem_009254B0))(inv_x, inv_y, inv_z); // glScalef
+    (*reinterpret_cast<GlScale3Fn*>(&mem_009253D0))(0.0f, 0.0f, -b);      // glTranslatef
+    ext_0063E02A(quad, a, a, twice_b, 8, 1);                               // gluCylinder
+
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925414))();                       // glPushMatrix
+    (*reinterpret_cast<GlRotateFn*>(&mem_009254CC))(angle_180, 0.0f, 1.0f, 0.0f); // glRotatef
+    ext_0063E024(quad, 0.0, a, 8, 1);                                      // gluDisk
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925404))();                       // glPopMatrix
+
+    (*reinterpret_cast<GlScale3Fn*>(&mem_009253D0))(0.0f, 0.0f, twice_b); // glTranslatef
+    ext_0063E024(quad, 0.0, a, 8, 1);                                      // gluDisk
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925404))();                       // glPopMatrix
+}
+} // namespace lift_00549F40
