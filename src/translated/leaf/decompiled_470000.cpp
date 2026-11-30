@@ -6068,3 +6068,61 @@ void fn_00472650(void* self, std::uint8_t a, std::uint8_t b) {
     }
 }
 } // namespace lift_00472650
+
+// [0x00473790] sub_00473790 (223 bytes)
+namespace lift_00473790 {
+// Known callee 0x0046FE90: Unknown::RequestStopIfNotFlagged (If the byte at this+0x152 is zero, requests stop via ext_0046F930; otherwise returns without action.)
+extern void ext_0046FE90(void* self);
+// Known callee 0x004736F0: sub_004736F0 (Locks critical section, computes ceil(field_0x28 / field_0x24) * field_0x24 + iterator_value + 1, and unlocks)
+extern uint32_t ext_004736F0(void* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+// Reads the vtable slot at byte offset byteOff of obj's vtable.
+static void* vtable_slot(void* obj, size_t byteOff) {
+    void** vtbl = *static_cast<void***>(obj);
+    return vtbl[byteOff / sizeof(void*)];
+}
+
+// @name Unknown::updateRangeAndCommit_00473790
+// @class Unknown
+// @summary Latches three dwords from src into self's range fields, recomputes the derived value under the lock at +0x154, runs a locked vtable sequence on the object at +0x30, and calls the stop check when the range grew.
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x15c uint32_t field_0x15c
+void fn_00473790(void* self, const uint32_t* src) {
+    // Flag is set when the old field_0x28 is below the incoming src[1].
+    const bool grew = lift_field<uint32_t>(self, 0x28) < src[1];
+
+    lift_field<uint32_t>(self, 0x24) = src[0];
+    lift_field<uint32_t>(self, 0x28) = src[1];
+    lift_field<uint32_t>(self, 0x2c) = src[2];
+
+    void* lock = static_cast<uint8_t*>(self) + 0x154;
+    ext_0065C640(lock);
+    lift_field<uint32_t>(self, 0x15c) = ext_004736F0(self);
+    ext_0065C650(lock);
+
+    void* obj = lift_field<void*>(self, 0x30);
+    if (obj != nullptr) {
+        using GetLockFn = void* (*)(void*);
+        using SetRangeFn = void (*)(void*, const uint32_t*);
+        using VoidFn = void (*)(void*);
+
+        void* lock2 = reinterpret_cast<GetLockFn>(vtable_slot(obj, 0x1d8))(obj);
+        ext_0065C640(lock2);
+        reinterpret_cast<SetRangeFn>(vtable_slot(obj, 0x10))(obj, src);
+        reinterpret_cast<VoidFn>(vtable_slot(obj, 0x154))(obj);
+        ext_0065C650(lock2);
+    }
+
+    if (grew) {
+        ext_0046FE90(self);
+    }
+}
+} // namespace lift_00473790
