@@ -5078,3 +5078,16 @@ extern void __thiscall fn_007281B0(void* self, int64_t val) {
     }
 }
 } // namespace lift_007281B0
+
+// [0x00728200]
+namespace lift_00728200 {
+extern void __thiscall ext_007281B0(void* self, int64_t val);
+
+// @name Unknown::writeTwoInt64OrDouble_00728200
+// @class Unknown
+// @summary Writes two 64-bit integer or double values sequentially via ext_007281B0.
+void __thiscall fn_00728200(void* self, int64_t val1, int64_t val2) {
+    ext_007281B0(self, val1);
+    ext_007281B0(self, val2);
+}
+} // namespace lift_00728200
