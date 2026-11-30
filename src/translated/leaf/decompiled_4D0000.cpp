@@ -2378,3 +2378,53 @@ void __thiscall fn_004D2AA0(void* self) {
     lift_field<float>(self, 0x24) = 1.0f;
 }
 } // namespace lift_004D2AA0
+
+// [0x004D2B40]
+namespace lift_004D2B40 {
+extern void ext_004D2AA0(void* self);
+extern void ext_00495250(void* self);
+extern void ext_00493D90(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::destroy_004D2B40
+// @class Unknown
+// @summary Resets state, deletes subobjects at +0x1d0 and +0x1cc, destroys members at +0x38 and +0x28, and frees the vector buffer at +0x0c..+0x14.
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x1d0 void* field_0x1d0
+void fn_004D2B40(void* self)
+{
+    char* base = static_cast<char*>(self);
+
+    ext_004D2AA0(self);
+
+    using DtorFn = void(__thiscall*)(void*, int);
+
+    void* obj_1d0 = lift_field<void*>(self, 0x1d0);
+    if (obj_1d0 != nullptr) {
+        DtorFn* vtable = *reinterpret_cast<DtorFn**>(obj_1d0);
+        vtable[0](obj_1d0, 1);
+    }
+
+    void* obj_1cc = lift_field<void*>(self, 0x1cc);
+    if (obj_1cc != nullptr) {
+        DtorFn* vtable = *reinterpret_cast<DtorFn**>(obj_1cc);
+        vtable[0](obj_1cc, 1);
+    }
+
+    ext_00495250(base + 0x38);
+    ext_00493D90(base + 0x28);
+
+    void** p = reinterpret_cast<void**>(base + 0x0c);
+    if (p[0] != nullptr) {
+        ext_006A5C5C(p[0]);
+    }
+    p[0] = nullptr;
+    p[1] = nullptr;
+    p[2] = nullptr;
+}
+} // namespace lift_004D2B40
