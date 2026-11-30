@@ -138,6 +138,7 @@ struct _unknown__Fields {
     // +0xB4  float                    field_0xB4  (evidence: 0x00611140)
     // +0xB8  float                    field_0xB8  (evidence: 0x00611140)
     // +0xBC  float                    field_0xBC  (evidence: 0x00611140)
+    // +0xCC  void*                    hwnd  (evidence: 0x0044E020)
     // +0xDC  int                      field_0xdc  (evidence: 0x004562F0)
     // +0xE0  void* embedded-object vptr slot (called with this=second object)  (evidence: 0x0042FD70)
     // +0xF0  uint32_t field_0xF0 (indexed array base, slots 0x00..0x11 at +0xF0..+0x128; index 0 never read)  (evidence: 0x007AA7F0, 0x007AA910)

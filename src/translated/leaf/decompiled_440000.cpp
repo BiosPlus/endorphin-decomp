@@ -4769,3 +4769,60 @@ void fn_00445EA0(void* self) {
     }
 }
 } // namespace lift_00445EA0
+
+// [0x0044E020] sub_0044E020 (211 bytes)
+namespace lift_0044E020 {
+// Known callee 0x006A6238: thunk_MFC80_ord_2899 (IAT jump thunk forwarding to MFC80!ord_2899.)
+extern void ext_006A6238();
+extern void* mem_00925694;    // IAT slot: USER32!SendMessageA
+extern void* mem_009242F0;    // IAT slot: MFC80!ord_304 (CString ctor from LPCSTR)
+extern uint32_t mem_00A34654; // .data pointer value pushed as the compare argument
+extern void* mem_0092449C;    // IAT slot: MFC80!ord_1482 (CString compare)
+extern void* mem_009242F4;    // IAT slot: MFC80!ord_578 (CString dtor)
+
+// Portable IAT call types (__stdcall/__thiscall expand to nothing off MSVC).
+using SendMessageAFn = intptr_t (__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp);
+using CStringCtorFn  = void (__thiscall*)(void* self, const char* s);
+using CStringCmpFn   = int (__thiscall*)(void* self, uint32_t other);
+using CStringDtorFn  = void (__thiscall*)(void* self);
+
+static inline intptr_t send_message_a(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+    return (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, msg, wp, lp);
+}
+
+// @name SendMessageProbe_0044E020
+// @class <unknown>
+// @summary Probes the control handle at +0xCC with WM 0x146/0x147, forwards a result to the
+//          sub-object at +0xAC, and returns whether a CString compare against a global differs.
+// @field <unknown> +0xCC void* hwnd
+bool fn_0044E020(void* self) {
+    // SEH frame push/restore (fs:[0] accesses) is compiler boilerplate and is omitted.
+    void* hwnd = lift_field<void*>(self, 0xCC);
+    if (send_message_a(hwnd, 0x146, 0, 0) == 0) {
+        return false;
+    }
+
+    hwnd = lift_field<void*>(self, 0xCC);
+    if (send_message_a(hwnd, 0x147, 0, 0) == -1) {
+        return false;
+    }
+
+    // CString temporary built from a literal (MFC CString is one pointer-sized handle).
+    alignas(4) unsigned char str[4] = {};
+    (*reinterpret_cast<CStringCtorFn*>(&mem_009242F0))(str, "0x928b5d");
+
+    hwnd = lift_field<void*>(self, 0xCC);
+    intptr_t r = send_message_a(hwnd, 0x147, 0, 0);
+
+    // Forward r to the sub-object at +0xAC via its thunk (thiscall, ecx = self + 0xAC).
+    (void)r;
+    (void)&lift_field<uint8_t>(self, 0xAC);
+    ext_006A6238();
+
+    int cmp = (*reinterpret_cast<CStringCmpFn*>(&mem_0092449C))(str, mem_00A34654);
+    bool differs = (cmp != 0);
+
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(str);
+    return differs;
+}
+} // namespace lift_0044E020
