@@ -1420,3 +1420,17 @@ bool __thiscall fn_00871C50(void* self, uint32_t arg1) {
     return ext_008710B0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
 }
 } // namespace lift_00871C50
+
+// [0x00871D00] sub_00871D00 (25 bytes)
+namespace lift_00871D00 {
+// Known callee 0x00871C50: StreamReader::parseBlockNode_00871C50 (Tries a markup block, then a processing instruction; a found node is handed to ext_00640240, otherwise skips blank lines backward in the cursor.)
+extern bool __thiscall ext_00871C50(void* self, uint32_t arg1);
+
+// @name StreamReader::skipNodesUntilFalse_00871D00
+// @class StreamReader
+// @summary Repeatedly calls parseBlockNode_00871C50 with the same argument until it returns false.
+void fn_00871D00(void* self, uint32_t arg1) {
+    while (ext_00871C50(self, arg1)) {
+    }
+}
+} // namespace lift_00871D00
