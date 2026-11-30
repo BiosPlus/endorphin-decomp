@@ -362,7 +362,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 end  (evidence: 0x006640A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entries  (evidence: 0x007B3120) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    entries  (evidence: 0x0085BEC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0, 0x0051ED10, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 entry_count  (evidence: 0x007F0B60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (accessed on the inner object; owning class not yet established)  (evidence: 0x0066BB70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (accessed on the inner object; owning class not yet established)  (evidence: 0x0066AF60) // CONFLICT: multiple definitions at +0x4
@@ -640,7 +640,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 entries  (evidence: 0x007B3250) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t[60]              entries  (evidence: 0x005426F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 entriesBegin  (evidence: 0x00427EA0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x0051ED10, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   BYTE                     entry_buf  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (container, ext_00476360)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (subobject; passed by address to ext_00476360)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x8
@@ -820,7 +820,7 @@ struct Unknown_Fields {
     // +0xC   void**                   end  (evidence: 0x00412EC0, 0x00543220) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0C (capacity end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 end_of_storage  (evidence: 0x00578450) // CONFLICT: multiple definitions at +0xC
-    // +0xC   uint8_t*                 entriesCap  (evidence: 0x0050C7D0, 0x00689A10) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 entriesCap  (evidence: 0x0050C7D0, 0x0051ED10, 0x00689A10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 entriesCapacity  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 entriesEnd  (evidence: 0x00427EA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 entryCount  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0xC
