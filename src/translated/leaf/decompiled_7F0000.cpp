@@ -962,3 +962,29 @@ uint32_t fn_007F0E30(void* unk, void* params, void* heap, void* owner, uint32_t 
     return 1;
 }
 } // namespace lift_007F0E30
+
+// [0x007FA0F0]
+namespace lift_007FA0F0 {
+// @name sumOfSquares
+// @summary Returns the sum of squares of an array of floats (unrolled by 4).
+float sub_007FA0F0(int count, const float* data) {
+    volatile float sum = 0.0f;
+    const float* p = data;
+    const float* end = data + count;
+    if (count >= 4) {
+        const float* lim = end - 3;
+        do {
+            float a = p[0]; sum = a * a + sum;
+            a = p[1]; sum = a * a + sum;
+            a = p[2]; sum = a * a + sum;
+            a = p[3]; sum = a * a + sum;
+            p += 4;
+        } while (p < lim);
+    }
+    while (p < end) {
+        float a = *p++;
+        sum = a * a + sum;
+    }
+    return sum;
+}
+} // namespace lift_007FA0F0
