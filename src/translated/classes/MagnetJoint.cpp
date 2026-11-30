@@ -348,3 +348,106 @@ void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
     ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), cnt);
 }
 } // namespace lift_0065A260
+
+// [0x0065A360]
+namespace lift_0065A360 {
+// @name MagnetJoint::vfunc_52
+// @class MagnetJoint
+// @summary Updates magnet joint state, transforms, and resets buffered fields
+// @field MagnetJoint +0x64 uint32_t field_0x64
+// @field MagnetJoint +0x68 uint32_t field_0x68
+// @field MagnetJoint +0x6c uint32_t field_0x6c
+// @field MagnetJoint +0x70 uint32_t field_0x70
+// @field MagnetJoint +0x74 uint32_t field_0x74
+// @field MagnetJoint +0x78 uint32_t field_0x78
+
+
+extern uint32_t __thiscall ext_00647F00(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void ext_007C9AE0(uint32_t arg0, float x, float y, float z, float w, int32_t flag);
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
+extern void ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
+extern void __thiscall ext_00645A00(void* self);
+
+static uint32_t read_nested_u32(uint8_t* ptr) {
+    if (!ptr) return 0;
+    uint8_t* p1 = *reinterpret_cast<uint8_t**>(ptr + 0x158);
+    uint8_t* p2 = *reinterpret_cast<uint8_t**>(p1 + 0xAC);
+    uint32_t* p3 = *reinterpret_cast<uint32_t**>(p2 + 0xA4);
+    return *p3;
+}
+
+void __thiscall fn_0065A360(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* a0 = static_cast<uint8_t*>(arg0);
+
+    *reinterpret_cast<uint32_t*>(s + 0x74) = 1;
+
+    uint32_t valA = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x228));
+    *reinterpret_cast<uint32_t*>(s + 0x70) = valA;
+
+    uint8_t* ptrB = *reinterpret_cast<uint8_t**>(a0 + 0x22C);
+    uint32_t valB = read_nested_u32(ptrB);
+
+    uint8_t* p1B = *reinterpret_cast<uint8_t**>(ptrB + 0x158);
+    void* p2B = *reinterpret_cast<void**>(p1B + 0xAC);
+    *reinterpret_cast<uint32_t*>(s + 0x68) = ext_00647F00(p2B);
+
+    if (*reinterpret_cast<uint32_t*>(s + 0x70) != 0) {
+        uint8_t* ptrB2 = *reinterpret_cast<uint8_t**>(a0 + 0x22C);
+        uint8_t* p1B2 = *reinterpret_cast<uint8_t**>(ptrB2 + 0x158);
+        void* p2B2 = *reinterpret_cast<void**>(p1B2 + 0xAC);
+        *reinterpret_cast<uint32_t*>(s + 0x64) = ext_00647F00(p2B2);
+    } else {
+        *reinterpret_cast<uint32_t*>(s + 0x64) = 0;
+    }
+
+    uint32_t f6c = *reinterpret_cast<uint32_t*>(s + 0x6C);
+    uint32_t f70 = *reinterpret_cast<uint32_t*>(s + 0x70);
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f6c))), valB, f70);
+
+    typedef uintptr_t (__thiscall *VFunc)(void*, uint32_t);
+
+    uint8_t* obj180 = *reinterpret_cast<uint8_t**>(a0 + 0x180);
+    void* sub180 = obj180 + 4;
+    uintptr_t vtable180 = *reinterpret_cast<uintptr_t*>(sub180);
+    *reinterpret_cast<uint32_t*>(s + 0x78) = static_cast<uint32_t>((*reinterpret_cast<VFunc*>(vtable180 + 0x8))(sub180, arg1));
+
+    uint8_t* obj180_2 = *reinterpret_cast<uint8_t**>(a0 + 0x180);
+    void* sub180_2 = obj180_2 + 4;
+    uintptr_t vtable180_2 = *reinterpret_cast<uintptr_t*>(sub180_2);
+    uintptr_t matA = (*reinterpret_cast<VFunc*>(vtable180_2 + 0x8))(sub180_2, arg1);
+
+    uint8_t* obj17c = *reinterpret_cast<uint8_t**>(a0 + 0x17C);
+    void* sub17c = obj17c + 4;
+    uintptr_t vtable17c = *reinterpret_cast<uintptr_t*>(sub17c);
+    uintptr_t matB = (*reinterpret_cast<VFunc*>(vtable17c + 0x14))(sub17c, arg1);
+
+    ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x6C));
+
+    float q0[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float q1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_006944D0(q0, reinterpret_cast<void*>(matA));
+    ext_006944D0(q1, reinterpret_cast<void*>(matB));
+
+    ext_007C9AE0(*reinterpret_cast<uint32_t*>(s + 0x6C), q0[0], q0[1], q0[2], q0[3], 0);
+
+    float rA0[4], rA1[4], rA2[4];
+    ext_00552130(matA, reinterpret_cast<uintptr_t>(rA0), 3);
+    ext_00552130(matA, reinterpret_cast<uintptr_t>(rA1), 3);
+    ext_00552130(matA, reinterpret_cast<uintptr_t>(rA2), 3);
+    ext_007C9AA0(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x6C))),
+                 rA2[0], rA1[1], rA0[2], 0);
+
+    float rB0[4], rB1[4], rB2[4];
+    ext_00552130(matB, reinterpret_cast<uintptr_t>(rB0), 3);
+    ext_00552130(matB, reinterpret_cast<uintptr_t>(rB1), 3);
+    ext_00552130(matB, reinterpret_cast<uintptr_t>(rB2), 3);
+    ext_007C9AA0(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x6C))),
+                 rB2[0], rB1[1], rB0[2], 1);
+
+    ext_00645A00(self);
+}
+} // namespace lift_0065A360
