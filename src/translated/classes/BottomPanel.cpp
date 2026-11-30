@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/BottomPanel.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
 
-// [0x004086A0] BottomPanel::vfunc_92 (19 bytes)
+#include <cstdint>
 namespace lift_004086A0 {
 // @name BottomPanel::vfunc_92
 // @class BottomPanel
@@ -203,3 +205,115 @@ void __thiscall fn_00407A20(void* self) {
     cstrDtor(strBuf);
 }
 } // namespace lift_00407A20
+
+// [0x004082E0]
+namespace lift_004082E0 {
+// @name BottomPanel::vfunc_0_off_B0
+// @class BottomPanel
+// @summary Updates the frame number display and resizes the frame text control if the digit count changes.
+// @field BottomPanel +0x248 CWnd field_0x248
+// @field BottomPanel +0x268 HWND field_0x268
+// @field BottomPanel +0x3EC int32_t field_0x3ec
+// @field BottomPanel +0x3F0 void* field_0x3f0
+// @field BottomPanel +0x3F4 int32_t* field_0x3f4
+// @field BottomPanel +0x3F8 int32_t* field_0x3f8
+
+
+
+void ext_006A6E98(void);
+void ext_006A6E92(void);
+int32_t ext_006A6DE0(void);
+void* ext_006A6004(void* hdc);
+void ext_006A5E54(void* rect);
+void ext_006A5E4E(void* insertAfter, int x, int y, int cx, int cy, uint32_t flags);
+void ext_006A5F50(const char* text);
+
+extern uint32_t mem_009242FC;
+extern uint32_t mem_00924410;
+extern uint32_t mem_00925658;
+extern uint32_t mem_0092431C;
+extern uint32_t mem_00924300;
+extern uint32_t mem_00924080;
+extern uint32_t mem_00925690;
+extern const char mem_00925134[];
+extern uint32_t mem_009242F4;
+extern uint32_t mem_0092A288;
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct LiftSize {
+    int32_t cx;
+    int32_t cy;
+};
+
+extern void __thiscall fn_004082E0(void* self, int32_t frame) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    using CStringCtorFn = void(__thiscall*)(void*);
+    using CStringFormatFn = void(__cdecl*)(void*, const void*, ...);
+    using CStringDtorFn = void(__thiscall*)(void*);
+    using CStringGetStrFn = const char*(__thiscall*)(void*);
+    using CStringStrLenFn = int32_t(__thiscall*)(void*, void*);
+    using GetDCFn = void*(__stdcall*)(void*);
+    using GetTextExtentFn = int32_t(__stdcall*)(void*, const char*, int32_t, LiftSize*);
+    using GetWindowRectFn = int32_t(__stdcall*)(void*, LiftRect*);
+    using InvalidParamFn = void(__cdecl*)(void);
+
+    uint8_t str_buf[16] = {};
+    reinterpret_cast<CStringCtorFn>(mem_009242FC)(str_buf);
+    reinterpret_cast<CStringFormatFn>(mem_00924410)(str_buf, &mem_0092A288, frame);
+
+    double log_val = std::log10(static_cast<double>(frame));
+    (void)ext_006A6E98;
+    float log_f = static_cast<float>(log_val);
+    (void)std::floor(static_cast<double>(log_f));
+    (void)ext_006A6E92;
+    int32_t digits = static_cast<int32_t>(log_f);
+    (void)ext_006A6DE0;
+
+    if (digits != lift_field<int32_t>(base, 0x3EC)) {
+        void* hwnd = lift_field<void*>(base, 0x268);
+        void* hdc = reinterpret_cast<GetDCFn>(mem_00925658)(hwnd);
+        void* pDC = ext_006A6004(hdc);
+
+        lift_field<int32_t>(base, 0x3EC) = digits;
+
+        uint8_t tmp_buf[16] = {};
+        int32_t len = reinterpret_cast<CStringStrLenFn>(mem_0092431C)(str_buf, tmp_buf);
+        const char* cstr = reinterpret_cast<CStringGetStrFn>(mem_00924300)(tmp_buf);
+        LiftSize sz = {};
+        reinterpret_cast<GetTextExtentFn>(mem_00924080)(lift_field<void*>(pDC, 0x8), cstr, len, &sz);
+
+        LiftRect rect = {};
+        reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(base, 0x268), &rect);
+        ext_006A5E54(&rect);
+
+        int32_t width = sz.cx;
+        int32_t height = rect.bottom - rect.top;
+        ext_006A5E4E(nullptr, sz.cy, rect.top, width, height, 0);
+
+        int32_t* first = lift_field<int32_t*>(base, 0x3F4);
+        int32_t* last = lift_field<int32_t*>(base, 0x3F8);
+        if (first > last) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        int32_t* back = last - 1;
+        if (back > last || back < first) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (back >= last) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        *back = width + rect.left;
+    }
+
+    const char* text = reinterpret_cast<CStringGetStrFn>(mem_00924300)(str_buf);
+    ext_006A5F50(text);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_buf);
+}
+} // namespace lift_004082E0

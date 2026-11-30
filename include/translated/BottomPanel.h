@@ -25,5 +25,11 @@ struct BottomPanel_Fields {
     // +0x1EC uint8_t                  field_0x1ec  (evidence: 0x00407750) // CONFLICT: multiple definitions at +0x1EC
     // +0x20C void*                    hwnd3  (evidence: 0x00407A20)
     // +0x240 uint8_t                  field_0x240  (evidence: 0x00407750)
+    // +0x248 CWnd                     field_0x248  (evidence: 0x004082E0)
+    // +0x268 HWND                     field_0x268  (evidence: 0x004082E0)
+    // +0x3EC int32_t                  field_0x3ec  (evidence: 0x004082E0)
+    // +0x3F0 void*                    field_0x3f0  (evidence: 0x004082E0)
+    // +0x3F4 int32_t*                 field_0x3f4  (evidence: 0x004082E0)
+    // +0x3F8 int32_t*                 field_0x3f8  (evidence: 0x004082E0)
 };
 } // namespace lifted_layout
