@@ -10383,3 +10383,60 @@ std::string fn_006639E0(const char* path) {
     return fname + reinterpret_cast<const char*>(&mem_0092AB70) + ext;
 }
 } // namespace lift_006639E0
+
+// [0x00663CD0]
+namespace lift_00663CD0 {
+extern void ext_008B2BFB();
+extern void ext_00663760();
+extern void ext_006629B0();
+
+void* fn_00663760(void* out, const void* pathStr);
+int fn_006629B0(void* self);
+
+// Imported MSVCP80 / SHELL32 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_append_char(void* ret, const void* lhs, char ch);  // mem_00925040
+extern void* ext_basic_string_assign(void* self, const void* rhs);              // mem_00924FDC
+extern void ext_basic_string_dtor(void* self);                                  // mem_00924FF4
+extern const char* ext_basic_string_c_str(const void* self);                    // mem_00924FF0
+extern int ext_SHFileOperationA(void* lpFileOp);                                // mem_00925534
+
+extern int mem_00925040;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924FF0;
+extern int mem_00925534;
+
+// @name deleteFileOrDirectory
+// @summary Resolves a path to an absolute double-null-terminated string and deletes it silently via SHFileOperationA(FO_DELETE) if it exists.
+void fn_00663CD0(void* pathStr) {
+    (void)&ext_008B2BFB;
+    (void)&ext_00663760;
+    (void)&ext_006629B0;
+    (void)&mem_00925040;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FF0;
+    (void)&mem_00925534;
+
+    alignas(8) uint8_t absPath[0x1C];
+    alignas(8) uint8_t nullTermPath[0x1C];
+
+    fn_00663760(absPath, pathStr);
+    ext_basic_string_append_char(nullTermPath, absPath, '\0');
+    ext_basic_string_assign(pathStr, nullTermPath);
+    ext_basic_string_dtor(nullTermPath);
+    ext_basic_string_dtor(absPath);
+
+    if (static_cast<uint8_t>(fn_006629B0(pathStr)) != 0) {
+        alignas(4) uint8_t fileOp[0x1E] = {};
+        lift_field<uint32_t>(fileOp, 0x00) = 0;       // hwnd
+        lift_field<uint32_t>(fileOp, 0x04) = 3;       // FO_DELETE
+        lift_field<const char*>(fileOp, 0x08) = ext_basic_string_c_str(pathStr);  // pFrom
+        lift_field<uint32_t>(fileOp, 0x0C) = 0;       // pTo
+        lift_field<uint16_t>(fileOp, 0x10) = 0x14;    // FOF_NOCONFIRMATION | FOF_SILENT
+        ext_SHFileOperationA(fileOp);
+    }
+
+    ext_basic_string_dtor(pathStr);
+}
+} // namespace lift_00663CD0
