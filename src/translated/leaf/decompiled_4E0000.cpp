@@ -3828,3 +3828,17 @@ void fn_004E1BA0(void* dst, uint32_t count, void* src, void* ctx) {
     }
 }
 } // namespace lift_004E1BA0
+
+// [0x004E30D0] sub_004E30D0 (51 bytes)
+namespace lift_004E30D0 {
+// Known callee 0x004E1BA0: CopyPairsFromSourceWithRollback (Fills `count` 8-byte cells starting at dst from src (first = child vtable result, second = src->child); on exception rolls back already-filled cells and rethrows.)
+// Original ABI: args on stack, `this` (ecx) forwarded as the trailing ctx argument.
+extern void ext_004E1BA0(void* dst, uint32_t count, void* src, void* ctx);
+
+// @name copyCellsFromSourceAndGetEnd_004E30D0
+// @summary Copies `count` 8-byte cells from src into dst via ext_004E1BA0 (passing self as ctx) and returns dst + count*8 (one past the last cell).
+void* fn_004E30D0(void* self, void* dst, uint32_t count, void* src) {
+    ext_004E1BA0(dst, count, src, self);
+    return static_cast<uint8_t*>(dst) + static_cast<size_t>(count) * 8u;
+}
+} // namespace lift_004E30D0
