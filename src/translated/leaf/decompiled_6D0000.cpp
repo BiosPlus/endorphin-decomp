@@ -5781,3 +5781,38 @@ DWORD fn_006D9790(void* self) {
     return kDefault;
 }
 } // namespace lift_006D9790
+
+// [0x006DD1D0] sub_006DD1D0 (112 bytes)
+namespace lift_006DD1D0 {
+// @name Unknown::allocNodeAndAppend_006DD1D0
+// @class Unknown
+// @summary Allocates a 16-byte node, initializes it via init4 from (a1, a2, a3, self), appends it to the DynamicArray at +0xD0, then registers a3 with sub_006D0450 using tag 0x006DD7A0 and the node.
+// @field Unknown +0xD0 DynamicArray field_0xd0
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_006D0450(void* self, int32_t arg1, int32_t arg2);
+
+void fn_006DD1D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    if (a1 == 0 || a3 == 0) {
+        return;
+    }
+
+    uint32_t node = 0;
+    void* mem = ext_006A5C62(0x10);
+    if (mem != nullptr) {
+        void* ret = ext_00783840(mem, a1, a2, a3,
+                                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ret));
+    }
+
+    char* base = static_cast<char*>(self);
+    int32_t count = *reinterpret_cast<int32_t*>(base + 0xD0);
+    uint32_t slot = node;
+    ext_006D2170(base + 0xD0, count, &slot);
+
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(a3));
+    ext_006D0450(target, static_cast<int32_t>(0x006DD7A0u), static_cast<int32_t>(node));
+}
+} // namespace lift_006DD1D0

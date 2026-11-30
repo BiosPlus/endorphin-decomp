@@ -2152,6 +2152,7 @@ struct Unknown_Fields {
     // +0xD0  uint32_t*                field_0xD0  (evidence: 0x00708000, 0x00708C10, 0x00708CC0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void                     field_0xD0  (evidence: 0x0071E510, 0x0074B330) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void*                    field_0xD0  (evidence: 0x004486A0, 0x006DC200, 0x0070AD00, 0x0070E3B0) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  DynamicArray             field_0xd0  (evidence: 0x006DD1D0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  double                   field_0xd0  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  int32_t                  field_0xd0  (evidence: 0x0053F990) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 field_0xd0  (evidence: 0x0054D220, 0x00709AB0) // CONFLICT: multiple definitions at +0xD0
