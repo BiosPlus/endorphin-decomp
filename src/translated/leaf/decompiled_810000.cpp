@@ -685,3 +685,41 @@ int32_t fn_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len) {
     return count + 1;
 }
 } // namespace lift_008113E0
+
+// [0x00811530]
+namespace lift_00811530 {
+// @name ScanNonWhitespaceString
+// @class Scanner
+// @summary Skips leading characters via ChainWalkWhileFlagged, then reads non-whitespace/non-delimiter characters into buf up to max_len using ScanEscapedString.
+// @field Scanner +0x0c int32_t current_char
+
+
+extern void ext_00810C30(void* self);
+extern int32_t ext_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len);
+extern const uint16_t mem_00AB8E00[];
+
+int32_t fn_00811530(void* self, char* buf, uint32_t flags, int32_t max_len) {
+    ext_00810C30(self);
+
+    int32_t count = 0;
+    while (max_len == 0 || count < max_len) {
+        int32_t ch = lift_field<int32_t>(self, 0x0c);
+        if (ch == -1) {
+            break;
+        }
+        if ((mem_00AB8E00[ch] & 0x8) != 0) {
+            break;
+        }
+        char* dst = buf ? (buf + count) : nullptr;
+        if (ext_008113E0(self, dst, flags, 1) == 0) {
+            break;
+        }
+        ++count;
+    }
+
+    if (buf != nullptr) {
+        buf[count] = '\0';
+    }
+    return 1;
+}
+} // namespace lift_00811530
