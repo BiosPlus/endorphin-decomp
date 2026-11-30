@@ -4641,7 +4641,6 @@ static char* lift_strrchr_slot(const char* s, int c) {
 
 // @name pathStripExtensionAndAssign
 // @summary Copies src into a local buffer, truncates the extension at the last '.' when it lies after the last '/' and '\\', appends suffix, and assigns the result to obj via initAssignCString; returns obj.
-// @field <ClassName> +0x00 <type> <fieldName>
 void* fn_006FE3E0(void* obj, const char* src, const char* suffix) {
     char buf[0x400];
 
