@@ -4788,3 +4788,37 @@ void fn_006FE1C0(void* self) {
     lift_field<void*>(self, 0x0C) = nullptr;
 }
 } // namespace lift_006FE1C0
+
+// [0x006F7770]
+namespace lift_006F7770 {
+// @name FindGlobalTableEntryByName
+// @summary Searches the global table groups for an entry matching the given name and outputs its group and entry indices.
+
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA660(const void* self, const char* other);
+extern uint32_t ext_006F7700(int32_t index);
+extern const char* ext_006F7730(int32_t groupIndex, int32_t entryIndex);
+
+extern bool fn_006F7770(const char* name, bool useGroupLimit, int32_t* outGroup, int32_t* outEntry) {
+    uint8_t localStr[0x4c];
+    ext_006B9D80(localStr, name);
+
+    int32_t maxGroups = useGroupLimit ? (*outGroup + 1) : 12;
+    for (int32_t i = 0; i < maxGroups; ++i) {
+        int32_t count = static_cast<int32_t>(ext_006F7700(i));
+        for (int32_t j = 0; j < count; ++j) {
+            const char* entryName = ext_006F7730(i, j);
+            if (ext_006BA660(localStr, entryName) == 0) {
+                *outGroup = i;
+                *outEntry = j;
+                ext_006B9D70(localStr);
+                return true;
+            }
+        }
+    }
+
+    ext_006B9D70(localStr);
+    return false;
+}
+} // namespace lift_006F7770
