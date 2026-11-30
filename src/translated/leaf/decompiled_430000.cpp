@@ -9973,3 +9973,38 @@ void* __cdecl sub_00435D00(void* os, const char* str) {
     return os;
 }
 } // namespace lift_00435D00
+
+// [0x0043F7B0] sub_0043F7B0 (110 bytes)
+namespace lift_0043F7B0 {
+extern int mem_00925134;
+extern uint32_t* __thiscall ext_0043EB40(void* self, uint32_t* out,
+                                         uint32_t first_proxy, void* first_cont, uint32_t first_off,
+                                         uint32_t last_proxy, void* last_cont, uint32_t last_off);
+
+static inline void invalid_param() {
+    (*reinterpret_cast<void (__cdecl **)()>(&mem_00925134))();
+}
+
+// @name Deque::eraseUint32
+// @class Deque
+// @summary Validates the iterator's container and next offset against deque bounds, then erases the single uint32_t element via eraseRangeUint32.
+// @field Deque +0x0C uint32_t first
+// @field Deque +0x10 uint32_t count
+uint32_t* __thiscall fn_0043F7B0(void* self, uint32_t* out, uint32_t it_proxy, void* it_cont, uint32_t it_off) {
+    (void)it_proxy;
+    if (!it_cont) {
+        invalid_param();
+    }
+
+    uint32_t first = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(it_cont) + 0x0C);
+    uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(it_cont) + 0x10);
+    uint32_t next_off = it_off + 1;
+    uint32_t limit = first + count;
+    if (next_off > limit || next_off < first) {
+        invalid_param();
+    }
+
+    ext_0043EB40(self, out, 0, it_cont, it_off, 0, it_cont, next_off);
+    return out;
+}
+} // namespace lift_0043F7B0
