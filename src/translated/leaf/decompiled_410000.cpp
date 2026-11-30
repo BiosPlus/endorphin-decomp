@@ -6393,3 +6393,66 @@ void __fastcall fn_00417650(void* self, void* edx, uint8_t flag) {
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x218, nullptr, res->c_str());
 }
 } // namespace lift_00417650
+
+// [0x0041AEE0]
+namespace lift_0041AEE0 {
+// @name PenCache::getOrCreatePen
+// @class PenCache
+// @summary Looks up or creates and caches a CPen for the given color, width, and dashed flag.
+// @field PenCache +0x34 uint32_t map_0x34
+// @field PenCache +0x44 uint32_t vec_0x44
+// @field PenCache +0x48 uint32_t vecBegin
+// @field PenCache +0x4c uint32_t vecEnd
+
+
+extern uint32_t ext_0041AE00(void* self, uint32_t* keyPtr);
+extern uint32_t ext_006A5C62(uint32_t size);
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_006A5FFE(void* self, uint32_t handle);
+
+extern uint32_t (*mem_00924084)(uint32_t style, uint32_t width, uint32_t color);
+extern void (*mem_00925134)(void);
+
+uint32_t __thiscall fn_0041AEE0(void* self, uint32_t color, uint32_t width, uint32_t dashed) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t key = (width << 24) | color | dashed;
+    uint32_t* slotPtr = reinterpret_cast<uint32_t*>(ext_0041AE00(base + 0x34, &key));
+    uint32_t idx = *slotPtr;
+
+    if (idx != 0xFFFFFFFFu) {
+        uint32_t vecBegin = *reinterpret_cast<uint32_t*>(base + 0x48);
+        if (vecBegin == 0 ||
+            idx >= ((*reinterpret_cast<uint32_t*>(base + 0x4c) - vecBegin) >> 2)) {
+            mem_00925134();
+        }
+        uint32_t* vecPtr = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(base + 0x48));
+        return vecPtr[idx];
+    }
+
+    uint32_t vecBegin = *reinterpret_cast<uint32_t*>(base + 0x48);
+    void* vec = base + 0x44;
+    uint32_t newIdx = 0;
+    if (vecBegin != 0) {
+        newIdx = (*reinterpret_cast<uint32_t*>(base + 0x4c) - vecBegin) >> 2;
+    }
+    *slotPtr = newIdx;
+
+    uint32_t penAddr = ext_006A5C62(0x18);
+    uint32_t penObj = 0;
+    if (penAddr != 0) {
+        uint32_t* pen = reinterpret_cast<uint32_t*>(penAddr);
+        pen[1] = 0;
+        pen[0] = 0x0092B93C;
+        pen[3] = 0;
+        pen[4] = 0;
+        pen[5] = 0;
+        penObj = penAddr;
+    }
+
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&penObj)));
+    uint32_t penStyle = (dashed != 0) ? 2u : 0u;
+    uint32_t hPen = mem_00924084(penStyle, width, color);
+    ext_006A5FFE(reinterpret_cast<void*>(static_cast<uintptr_t>(penObj)), hPen);
+    return penObj;
+}
+} // namespace lift_0041AEE0
