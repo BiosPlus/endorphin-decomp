@@ -4163,3 +4163,34 @@ uint32_t __thiscall fn_004289D0(void* self, const uint8_t* entry, uint32_t unuse
     return 0;
 }
 } // namespace lift_004289D0
+
+// [0x00428BD0] sub_00428BD0 (72 bytes)
+namespace lift_00428BD0 {
+// Known callee 0x00505D50: sub_00505D50 (Finds an element by key and returns a pointer to offset 0x1C of the element, or nullptr if not found.)
+extern void* ext_00505D50(void* self, void* key);
+// Known callee 0x004289D0: Container::assignEntry (Validates an entry, then copies its 3 flag bytes and string at +4 into the slot found via ext_00427FE0; returns 2/1 on validation failure, 0 on success.)
+extern uint32_t ext_004289D0(void* self, const uint8_t* entry, uint32_t unused);
+
+// @name Unknown::lookupAndAssign
+// @summary Calls the vtable slot 0 of the embedded object at +0x24 with entry; looks up the key (arg2+4) in the container at +0x14; if found, forwards to ext_004289D0, otherwise returns 1.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x24 void* field_0x24
+uint32_t fn_00428BD0(void* self, const uint8_t* entry, uint32_t arg2) {
+    // Embedded object at +0x24: its vtable slot 0 is called with (entry); result is kept in edi.
+    void* embeddedObj = static_cast<uint8_t*>(self) + 0x24;
+    void* vptr = lift_field<void*>(self, 0x24);
+    void* slot0 = lift_field<void*>(vptr, 0x00);
+    using Slot0Fn = void* (*)(void* thisPtr, const uint8_t* arg);
+    void* resolved = reinterpret_cast<Slot0Fn>(slot0)(embeddedObj, entry);
+
+    // Look up key = arg2 + 4 in the container at +0x14.
+    void* key = reinterpret_cast<void*>(static_cast<uintptr_t>(arg2) + 4);
+    void* container = static_cast<uint8_t*>(self) + 0x14;
+    void* found = ext_00505D50(container, key);
+    if (found == nullptr) {
+        return 1;
+    }
+
+    return ext_004289D0(resolved, entry, arg2);
+}
+} // namespace lift_00428BD0
