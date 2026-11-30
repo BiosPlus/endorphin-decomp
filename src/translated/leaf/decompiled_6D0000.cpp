@@ -7122,3 +7122,40 @@ void* fn_006D7AE0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_006D7AE0
+
+// [0x006D7D00]
+namespace lift_006D7D00 {
+// @name Unknown::ctor_006D7D00
+// @class Unknown
+// @summary Constructs object: runs base ctor, initializes two InitClampedMin1 sub-objects at +0x1C4 and +0x1DC (each with its +0x14 self-pointer), sets vtable 0x9939B4, resets state, and returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x1C4 void* field_0x1C4
+// @field Unknown +0x1D8 void* field_0x1D8
+// @field Unknown +0x1DC void* field_0x1DC
+// @field Unknown +0x1F0 void* field_0x1F0
+
+void* ext_0070CBF0(void* self, uint32_t arg1);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void ext_006D7E60(void* self);
+
+extern uint8_t mem_009939B4[];
+
+void* fn_006D7D00(void* self, uint32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0070CBF0(self, arg1);
+
+    uint8_t* sub0 = base + 0x1C4;
+    ext_006D2130(sub0, 0x100, 0x0C);
+    *reinterpret_cast<void**>(sub0 + 0x14) = sub0 + 0x10;
+
+    uint8_t* sub1 = base + 0x1DC;
+    ext_006D2130(sub1, 0x400, 4);
+    *reinterpret_cast<void**>(sub1 + 0x14) = sub1 + 0x10;
+
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_009939B4);
+    ext_006D7E60(self);
+
+    return self;
+}
+} // namespace lift_006D7D00
