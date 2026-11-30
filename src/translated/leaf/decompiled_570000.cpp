@@ -7751,3 +7751,122 @@ void __thiscall fn_0057AE30(void* self) {
     lift_field<uint32_t>(self, 0x704) = 0;
 }
 } // namespace lift_0057AE30
+
+// [0x005720D0]
+namespace lift_005720D0 {
+// @name sub_005720D0
+// @summary Formats and writes a 3D vector list to an ostream using unit conversion and format strings.
+// @field Unknown +0x16c uint8_t[0x14] unitConverter
+// @field Unknown +0x180 uint8_t swapNegateYZ
+// @field Unknown +0x3d4 uint8_t[0x1c] derivedStringBase
+// @field Unknown +0x3f4 uint8_t[0x1c] headerFormatString
+// @field Unknown +0x414 void* containerOwner
+// @field Unknown +0x420 uint32_t evalParam
+
+
+void __thiscall ext_0066A720(void* self, uint32_t count);
+char* __cdecl ext_0066A8B0(void* self, const char* fmt, ...);
+void __cdecl ext_00435D00(void* os, const char* str);
+float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+void* __thiscall ext_0056D960(void* self, void* out);
+void __thiscall ext_00673C20(void* self);
+void __thiscall ext_0066A760(void* self);
+
+extern const uint32_t mem_00987B44;
+extern const uint32_t mem_00924FF0;
+extern const uint32_t mem_00925134;
+extern const uint32_t mem_00924FF4;
+extern const uint32_t mem_00924E90;
+extern const uint32_t mem_00924E98;
+
+namespace {
+struct CountedBuffer {
+    uint32_t length;
+    uint32_t capacity;
+    char* data;
+    uint32_t extra;
+};
+
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+using CStrFn = const char* (__thiscall*)(void*);
+using DtorFn = void (__thiscall*)(void*);
+using InvalidParamFn = void (__cdecl*)();
+using EndlStreamFn = void* (__thiscall*)(void*, uint32_t);
+using VirtualEvalFn = void* (__thiscall*)(void*, void*, uint32_t, uint32_t);
+} // namespace
+
+void __thiscall fn_005720D0(void* self, void* os, uint32_t arg1) {
+    CountedBuffer buf{};
+    ext_0066A720(&buf, mem_00987B44);
+
+    auto c_str = reinterpret_cast<CStrFn>(mem_00924FF0);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    const char* hdr_fmt = c_str(static_cast<uint8_t*>(self) + 0x3f4);
+    ext_0066A8B0(&buf, hdr_fmt, arg1);
+    ext_00435D00(os, buf.data);
+
+    void* owner = lift_field<void*>(self, 0x414);
+    void* container = static_cast<uint8_t*>(owner) + 0x5e0;
+    void* head = lift_field<void*>(owner, 0x5e4);
+    void* node = *static_cast<void**>(head);
+
+    ListIter iter{container, node};
+
+    while (true) {
+        if (!iter.container || iter.container != container) {
+            invalid_param();
+        }
+        if (iter.node == head) {
+            break;
+        }
+        if (!iter.container) {
+            invalid_param();
+        }
+        if (iter.node == lift_field<void*>(iter.container, 4)) {
+            invalid_param();
+        }
+
+        void* elem = lift_field<void*>(iter.node, 0x28);
+        void* vobj = static_cast<uint8_t*>(elem) + 4;
+        void** vtbl = *static_cast<void***>(vobj);
+        auto eval_fn = reinterpret_cast<VirtualEvalFn>(vtbl[4]);
+
+        uint8_t eval_ret_buf[64]{};
+        uint32_t eval_param = lift_field<uint32_t>(self, 0x420);
+        void* eval_res = eval_fn(vobj, eval_ret_buf, 0, eval_param);
+
+        float vec[3]{};
+        ext_00554DC0(
+            static_cast<uint8_t*>(self) + 0x16c,
+            vec,
+            lift_field<float>(eval_res, 0x30),
+            lift_field<float>(eval_res, 0x34),
+            lift_field<float>(eval_res, 0x38)
+        );
+
+        uint8_t str_tmp[32]{};
+        ext_0056D960(static_cast<uint8_t*>(self) + 0x3d4, str_tmp);
+        const char* vec_fmt = c_str(str_tmp);
+
+        if (lift_field<uint8_t>(self, 0x180) != 0) {
+            ext_0066A8B0(&buf, vec_fmt, static_cast<double>(vec[0]), static_cast<double>(vec[1]), static_cast<double>(vec[2]));
+        } else {
+            ext_0066A8B0(&buf, vec_fmt, static_cast<double>(vec[0]), static_cast<double>(-vec[2]), static_cast<double>(vec[1]));
+        }
+
+        dtor(str_tmp);
+        ext_00435D00(os, buf.data);
+        ext_00673C20(&iter);
+    }
+
+    auto stream_endl = reinterpret_cast<EndlStreamFn>(mem_00924E98);
+    stream_endl(os, mem_00924E90);
+    ext_0066A760(&buf);
+}
+} // namespace lift_005720D0
