@@ -4792,3 +4792,74 @@ uint64_t fn_0085C350(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi) {
     return n - prod;
 }
 } // namespace lift_0085C350
+
+// [0x0085EF70]
+namespace lift_0085EF70 {
+extern int32_t __cdecl ext_0085E6A0(const char* a, const char* b);
+extern void __cdecl ext_0085DA80(const char* a, const char* b);
+
+extern char mem_00AC04EC[];
+extern char mem_00AC04F0[];
+extern char mem_00AC04F4[];
+extern char mem_00AC04F8[];
+extern char mem_00AC0504[];
+extern char mem_00AC050C[];
+extern char mem_00AC0510[];
+extern char mem_00AC0518[];
+extern char mem_00AC051C[];
+extern char mem_00AC0520[];
+extern char mem_00AC0524[];
+extern char mem_00AC0528[];
+extern char mem_00AC0530[];
+extern char mem_00AC0538[];
+extern char mem_00AC053C[];
+extern char mem_00AC0540[];
+extern char mem_00AC0544[];
+extern char mem_00AC0548[];
+
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00ABB25C;
+extern uint32_t mem_00AB98F0;
+
+// @name classifyStringOrDefault
+// @summary Classifies an input string case-insensitively into 0 or 1, or logs/sets error state and returns the default value.
+int32_t __cdecl fn_0085EF70(const char* str, int32_t defaultVal) {
+    static const char* const kZeroStrings[] = {
+        mem_00AC04EC,
+        mem_00AC04F0,
+        mem_00AC04F4,
+        mem_00AC04F8,
+        mem_00AC0504,
+        mem_00AC050C,
+        mem_00AC0510,
+        mem_00AC0518,
+    };
+    for (const char* candidate : kZeroStrings) {
+        if (ext_0085E6A0(str, candidate) == 0) {
+            return 0;
+        }
+    }
+
+    static const char* const kOneStrings[] = {
+        mem_00AC051C,
+        mem_00AC0520,
+        mem_00AC0524,
+        mem_00AC0528,
+        mem_00AC0530,
+        mem_00AC0538,
+        mem_00AC053C,
+        mem_00AC0540,
+        mem_00AC0544,
+    };
+    for (const char* candidate : kOneStrings) {
+        if (ext_0085E6A0(str, candidate) == 0) {
+            return 1;
+        }
+    }
+
+    ext_0085DA80(mem_00AC0548, str);
+    mem_00AB98EC = 0x13;
+    mem_00AB98F0 = mem_00ABB25C;
+    return defaultVal;
+}
+} // namespace lift_0085EF70
