@@ -4470,3 +4470,29 @@ void* fn_006BA920(void* self, void* dst, uint32_t count) {
     return dst;
 }
 } // namespace lift_006BA920
+
+// [0x006BA890]
+namespace lift_006BA890 {
+// Known callee 0x006B9A90: Unknown::copyRangeIntoAllocatedBuffer_006B9A90 (Validates a (count, offset) range against this->size, reallocates dst's buffer via allocBuffer, copies the clamped range from this->data+offset, then runs the MFC80 post-hook; returns 0 on success and 1 on error.)
+extern uint32_t __thiscall ext_006B9A90(void* self, void* dst, int32_t count, uint32_t offset);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* __thiscall ext_006B9D10(void* self);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970; used as the temporary's destructor.)
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::copyRangeThenInitOutput_006BA890
+// @class Unknown
+// @summary Builds a temporary Unknown-sized object, fills it with the (count, offset=0) range copy from this, initializes out from that temporary, destroys the temporary, and returns out.
+void* __thiscall fn_006BA890(void* self, void* out, int32_t count) {
+    // Temporary object; size is an upper bound taken from the 0x50-byte stack frame slot it occupies.
+    alignas(8) unsigned char temp[0x4C] = {};
+
+    ext_006B9D10(temp);                       // zero-init and set vtable on the temporary
+    (void)ext_006B9A90(self, temp, count, 0u); // range copy into temp; result ignored, as in the original
+    ext_006B9D20(out, temp);                  // initialize out from temp
+    ext_006B9D70(temp);                       // destroy temporary (explicit, not RAII)
+    return out;
+}
+} // namespace lift_006BA890
