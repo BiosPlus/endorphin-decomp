@@ -10903,3 +10903,81 @@ void fn_0050CF80(void* first_arg, void* last_arg, int depth) {
     }
 }
 } // namespace lift_0050CF80
+
+// [0x0050D5A0]
+namespace lift_0050D5A0 {
+// @name Unknown::rebuildSortedEntries_0050D5A0
+// @class Unknown
+// @summary Copies and sorts the 36-byte entry vector at +0x04, clears it, rebuilds it from a source pointer list by reusing matching entries or constructing new ones, and stores a trailing dword at +0x14.
+// @field Unknown +0x04 Vec36 entries
+// @field Unknown +0x14 uint32_t field_0x14
+
+
+extern void* __thiscall ext_0050C520(void* self, void* src);
+void ext_0050CF80(void* first_arg, void* last_arg, int depth);
+void __thiscall ext_0050BFF0(void* self, void** out, const void* begin, const void* first, const void* begin_check, const void* last);
+uint32_t __cdecl ext_00508860(uint32_t first, uint32_t last, uint32_t target);
+void __thiscall ext_0050D2B0(void* self, const void* value);
+void __thiscall ext_00508A50(void* self, void* src);
+void __thiscall ext_00508790(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00925134;
+
+void __thiscall fn_0050D5A0(void* self, void* srcList, uint32_t fieldVal) {
+    struct Vec36 {
+        uint32_t proxy;
+        uint8_t* first;
+        uint8_t* last;
+        uint8_t* end;
+    };
+
+    struct PtrVec {
+        uint32_t proxy0;
+        uint32_t proxy1;
+        void** first;
+        void** last;
+    };
+
+    Vec36* memberVec = reinterpret_cast<Vec36*>(reinterpret_cast<uint8_t*>(self) + 0x04);
+    Vec36 tempVec{};
+    ext_0050C520(&tempVec, memberVec);
+    if (tempVec.first > tempVec.last) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    int32_t count = static_cast<int32_t>(tempVec.last - tempVec.first) / 0x24;
+    ext_0050CF80(tempVec.first, tempVec.last, count);
+
+    void* outPair[2]{};
+    ext_0050BFF0(memberVec, outPair, memberVec, memberVec->first, memberVec, memberVec->last);
+
+    PtrVec* src = reinterpret_cast<PtrVec*>(srcList);
+    for (void** it = src->first; it != src->last; ++it) {
+        void* item = *it;
+        uint32_t found = ext_00508860(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempVec.first)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempVec.last)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(item) + 0x04)));
+
+        if (found != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempVec.last))) {
+            ext_0050D2B0(memberVec, reinterpret_cast<const void*>(static_cast<uintptr_t>(found)));
+        } else {
+            uint8_t tempObj[0x24];
+            ext_00508A50(tempObj, item);
+            ext_0050D2B0(memberVec, tempObj);
+            ext_00508790(tempObj);
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x14) = fieldVal;
+
+    if (tempVec.first != nullptr) {
+        for (uint8_t* p = tempVec.first; p != tempVec.last; p += 0x24) {
+            auto dtor = *reinterpret_cast<void(__thiscall**)(void*, int)>(*reinterpret_cast<uint8_t**>(p));
+            dtor(p, 0);
+        }
+        ext_006A5C5C(tempVec.first);
+    }
+}
+} // namespace lift_0050D5A0
