@@ -4106,3 +4106,85 @@ void fn_00726180(void* args) {
     ext_006B9D70(args);
 }
 } // namespace lift_00726180
+
+// [0x00728880] sub_00728880 (352 bytes)
+namespace lift_00728880 {
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* ext_006E7440(void* self, uint32_t index);
+
+// @name Unknown::storeIndexedRecord
+// @class Unknown
+// @summary Gated on byte +0x15: stores index into the current 16-byte record at +0x264, serializes record words through the object at +0x10 (byte-swapped copies when byte +0x16 is set), then calls ext_006E7440 with (this+0xef0, 11) if the vtable check at slot +0x30 is nonzero.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 void* field_0x264
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x270 uint32_t field_0x270
+void* fn_00728880(void* self, uint32_t index) {
+    using VCallRet = uint32_t(__thiscall*)(void* self);
+    using VCallPtr = void(__thiscall*)(void* self, void* arg);
+    using VCallDword = void(__thiscall*)(void* self, uint32_t arg);
+    using VCallBuf = void(__thiscall*)(void* self, void* buf, uint32_t size);
+
+    // Object pointer at +0x10 (re-read on each use, as the original does).
+    auto objOf = [self]() -> void* { return lift_field<void*>(self, 0x10); };
+    // Function pointer at byte offset `off` of the object's vtable.
+    auto slot = [](void* obj, ptrdiff_t off) -> void* {
+        void* vtbl = lift_field<void*>(obj, 0);
+        return lift_field<void*>(vtbl, off);
+    };
+    // Record base for the current index: 0x264 + index * 16.
+    auto recBase = [self]() -> ptrdiff_t {
+        return 0x264 + static_cast<ptrdiff_t>(lift_field<uint32_t>(self, 0x260)) * 16;
+    };
+    auto bswap32 = [](uint32_t v) -> uint32_t {
+        return (v >> 24) | ((v >> 8) & 0x0000FF00u) | ((v << 8) & 0x00FF0000u) | (v << 24);
+    };
+
+    void* result = nullptr;
+
+    if (lift_field<uint8_t>(self, 0x15) != 0 && lift_field<void*>(self, recBase()) != nullptr) {
+        // Vtable slot +0x24 on the object, no arguments.
+        uint32_t edi = reinterpret_cast<VCallRet>(slot(objOf(), 0x24))(objOf());
+
+        // Vtable slot +0x28 on the object, with the record's pointer word.
+        void* entry = lift_field<void*>(self, recBase());
+        reinterpret_cast<VCallPtr>(slot(objOf(), 0x28))(objOf(), entry);
+
+        // Store the index into the record.
+        lift_field<uint32_t>(self, recBase() + 4) = index;
+
+        // Vtable slot +0x1c: serialize a 4-byte word via the object.
+        auto writeWord = [&](void* buf) {
+            reinterpret_cast<VCallBuf>(slot(objOf(), 0x1c))(objOf(), buf, 4);
+        };
+
+        if (lift_field<uint8_t>(self, 0x16) != 0) {
+            // Byte-swapped temporaries.
+            uint32_t w0 = bswap32(lift_field<uint32_t>(self, recBase() + 4));
+            uint32_t w1 = bswap32(lift_field<uint32_t>(self, recBase() + 8));
+            uint32_t w2 = bswap32(lift_field<uint32_t>(self, recBase() + 0xC));
+            writeWord(&w0);
+            writeWord(&w1);
+            writeWord(&w2);
+        } else {
+            // Direct record words.
+            writeWord(&lift_field<uint32_t>(self, recBase() + 4));
+            writeWord(&lift_field<uint32_t>(self, recBase() + 8));
+            writeWord(&lift_field<uint32_t>(self, recBase() + 0xC));
+        }
+
+        // Vtable slot +0x28 again, with the saved slot +0x24 value.
+        reinterpret_cast<VCallDword>(slot(objOf(), 0x28))(objOf(), edi);
+    }
+
+    // Vtable slot +0x30: nonzero result triggers the callee.
+    if (reinterpret_cast<VCallRet>(slot(objOf(), 0x30))(objOf()) != 0) {
+        result = ext_006E7440(static_cast<uint8_t*>(self) + 0xef0, 11);
+    }
+    return result;
+}
+} // namespace lift_00728880
