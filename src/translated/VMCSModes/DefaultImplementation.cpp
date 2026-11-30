@@ -2365,3 +2365,89 @@ void fn_004FA0A0(void* self_v) {
     ext_00469530(child2, 5u, 0);
 }
 } // namespace lift_004FA0A0
+
+// [0x004F9970] VMCSModes::DefaultImplementation::vfunc_6 (290 bytes)
+namespace lift_004F9970 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// sub_00469040 (28B), called with this = self->+0x08
+extern void ext_00469040(void* self);
+// sub_00472420 (280B), called with this = obj8->+0x14
+extern void ext_00472420(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern void* ext_00594000(void);
+// sub_00472F70 (240B), called with this = obj8->+0x14
+extern void ext_00472F70(void* self);
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+extern int mem_00AD89B4;
+// .rdata pointer to a narrow string literal (0x00934424)
+extern void* mem_0093BED0;
+// MSVCP80 IAT slots: std::basic_string<char>::basic_string(const char*) and ~basic_string()
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name VMCSModes::DefaultImplementation::vfunc_6
+// @class VMCSModes::DefaultImplementation
+// @summary Toggles a nesting counter (mem_00AD89B4) around a timer-release/RequestStop pair on self+0x08->+0x14, calls ext_00469040/ext_00472420/ext_00472F70, invokes obj->+0x20 with the stack argument, builds and destroys a std::string temp from the .rdata literal pointer, and calls self vfunc +0xAC.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004F9970(void* self, void* arg) {
+    void* obj8 = lift_field<void*>(self, 0x08);
+    void* edi  = lift_field<void*>(obj8, 0x14);
+
+    if (edi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00469040(obj8);
+
+    void* o14 = lift_field<void*>(obj8, 0x14);
+    void* x   = lift_field<void*>(o14, 0x34);
+    reinterpret_cast<void (*)(void*)>(vslot(x, 0x00))(x);
+
+    ext_00472420(o14);
+
+    void* p1  = ext_00594000();
+    void* q1  = lift_field<void*>(p1, 0x26C);
+    void* obj = lift_field<void*>(q1, 0x24);
+    reinterpret_cast<void (*)(void*, void*, int)>(vslot(obj, 0x20))(obj, arg, 0);
+
+    // std::string temp constructed from the .rdata literal pointer.
+    alignas(8) uint8_t tmp[0x20];
+    const char* lit = *reinterpret_cast<const char* const*>(&mem_0093BED0);
+    reinterpret_cast<void (*)(void*, const char*)>(
+        *reinterpret_cast<void**>(&mem_00924FE4))(tmp, lit);
+
+    void* p2  = ext_00594000();
+    void* q2  = lift_field<void*>(p2, 0x26C);
+    void* obj2 = lift_field<void*>(q2, 0x24);
+    // Sub-object embedded at obj2+0x04; its vtable slot 0x5C writes a string into tmp.
+    void* sub = reinterpret_cast<uint8_t*>(obj2) + 0x04;
+    reinterpret_cast<void (*)(void*, void*)>(vslot(sub, 0x5C))(sub, tmp);
+
+    reinterpret_cast<void (*)(void*)>(
+        *reinterpret_cast<void**>(&mem_00924FF4))(tmp);
+
+    ext_00472F70(o14);
+
+    reinterpret_cast<void (*)(void*)>(vslot(self, 0xAC))(self);
+
+    if (edi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 0;
+            ext_0046F930(edi);
+        }
+    }
+}
+} // namespace lift_004F9970
