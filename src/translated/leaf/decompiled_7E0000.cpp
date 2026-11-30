@@ -750,3 +750,75 @@ void fn_007EA060(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5) {
     cross(out_a, out_b, v0);
 }
 } // namespace lift_007EA060
+
+// [0x007E3FF0]
+namespace lift_007E3FF0 {
+// @name intersectRaySphere
+// @summary Tests a ray against a sphere up to a maximum distance and computes the hit point, normal, and distance.
+// @field HitInfo +0x04 float posX
+// @field HitInfo +0x08 float posY
+// @field HitInfo +0x0c float posZ
+// @field HitInfo +0x10 float normalX
+// @field HitInfo +0x14 float normalY
+// @field HitInfo +0x18 float normalZ
+// @field HitInfo +0x1c float dist
+
+
+extern int fn_007E3FF0(
+    const float* sphereCenter,
+    float radius,
+    const float* rayOrigin,
+    const float* rayDir,
+    float maxDist,
+    void* hitInfo)
+{
+    float radiusSq = radius * radius;
+    float dx = sphereCenter[0] - rayOrigin[0];
+    float dy = sphereCenter[1] - rayOrigin[1];
+    float dz = sphereCenter[2] - rayOrigin[2];
+
+    float dLenSq = dx * dx + dy * dy + dz * dz;
+    float proj = dx * rayDir[0] + dy * rayDir[1] + dz * rayDir[2];
+
+    if (radiusSq > dLenSq) {
+        lift_field<float>(hitInfo, 0x1c) = 0.0f;
+        lift_field<float>(hitInfo, 0x04) = rayOrigin[0];
+        lift_field<float>(hitInfo, 0x08) = rayOrigin[1];
+        lift_field<float>(hitInfo, 0x0c) = rayOrigin[2];
+        return 1;
+    }
+
+    if (proj < 0.0f && dLenSq > radiusSq) {
+        return 0;
+    }
+
+    float perpDistSq = dLenSq - proj * proj;
+    if (perpDistSq > radiusSq) {
+        return 0;
+    }
+
+    if (dLenSq - maxDist > radiusSq) {
+        if (proj * proj - (dLenSq - radiusSq) > maxDist * maxDist) {
+            return 0;
+        }
+    }
+
+    float t = proj - std::sqrt(radiusSq - perpDistSq);
+    lift_field<float>(hitInfo, 0x1c) = t;
+
+    float hx = rayDir[0] * t + rayOrigin[0];
+    float hy = rayDir[1] * t + rayOrigin[1];
+    float hz = rayDir[2] * t + rayOrigin[2];
+
+    lift_field<float>(hitInfo, 0x04) = hx;
+    lift_field<float>(hitInfo, 0x08) = hy;
+    lift_field<float>(hitInfo, 0x0c) = hz;
+
+    float invRadius = 1.0f / radius;
+    lift_field<float>(hitInfo, 0x10) = (hx - sphereCenter[0]) * invRadius;
+    lift_field<float>(hitInfo, 0x14) = (hy - sphereCenter[1]) * invRadius;
+    lift_field<float>(hitInfo, 0x18) = (hz - sphereCenter[2]) * invRadius;
+
+    return 1;
+}
+} // namespace lift_007E3FF0
