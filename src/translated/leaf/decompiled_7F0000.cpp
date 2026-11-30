@@ -5,8 +5,10 @@
 #include <cpuid.h>
 #include <cstddef>
 #include <cmath>
+#include <cstdlib>
+#include <vector>
 
-// [0x007F0B60] sub_007F0B60 (34 bytes)
+#include <vector>
 namespace lift_007F0B60 {
 // @name Unknown::appendZeroedEntry
 // @class Unknown
@@ -1794,3 +1796,106 @@ float fn_007F0990(void* self, void* config) {
     return res;
 }
 } // namespace lift_007F0990
+
+// [0x007F0C00]
+namespace lift_007F0C00 {
+// @name sub_007F0C00
+// @summary Reduces active/inactive items in a sorted list until field_0xA4 <= field_0x158
+// @field Obj +0xA4 int32_t field_0xA4
+// @field Obj +0x158 int32_t field_0x158
+// @field Obj +0x164 int32_t field_0x164
+// @field Obj +0x168 void* field_0x168
+// @field Item +0x5C void* field_0x5C
+// @field Item +0x84 int32_t field_0x84
+// @field Params +0x1C float field_0x1C
+
+
+extern void* ext_007D8710(void* self);
+extern uint32_t ext_007D8850(void* self, void* item);
+extern void ext_006A6EC0();
+extern void ext_006A745E();
+extern uint32_t mem_00AA7E40;
+extern uint32_t mem_00925298;
+
+extern void fn_007F0C00(void* arg0, void* arg1) {
+    (void)mem_00AA7E40;
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+
+    void* self = ext_007D8710(arg0);
+    if (!self) {
+        return;
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x164);
+    std::vector<void*> items(static_cast<size_t>(count > 0 ? count : 0));
+    std::vector<int32_t> removed(static_cast<size_t>(count > 0 ? count : 0), 0);
+
+    void* node = lift_field<void*>(self, 0x168);
+    int32_t active_count = 0;
+    size_t idx = 0;
+    while (node != nullptr) {
+        if (lift_field<int32_t>(node, 0x84) != 0) {
+            active_count += 1;
+        }
+        items[idx] = node;
+        removed[idx] = 0;
+        node = lift_field<void*>(node, 0x5C);
+        idx += 1;
+    }
+
+    if (count > 0) {
+        using QsortFn = void (*)(void*, size_t, size_t, int (*)(const void*, const void*));
+        auto qsort_fn = reinterpret_cast<QsortFn>(static_cast<uintptr_t>(mem_00925298));
+        qsort_fn(items.data(), static_cast<size_t>(count), sizeof(void*),
+                 reinterpret_cast<int (*)(const void*, const void*)>(static_cast<uintptr_t>(0x007F0BC0)));
+    }
+
+    int32_t cur_val = lift_field<int32_t>(self, 0xA4);
+    int32_t remaining_count = count;
+    if (cur_val <= lift_field<int32_t>(self, 0x158)) {
+        return;
+    }
+
+    float threshold = lift_field<float>(arg1, 0x1C);
+
+    while (cur_val > lift_field<int32_t>(self, 0x158)) {
+        bool deactivate = false;
+        if (active_count != 0) {
+            double ratio = static_cast<double>(active_count) / static_cast<double>(remaining_count);
+            if (static_cast<double>(threshold) <= ratio) {
+                deactivate = true;
+            }
+        }
+
+        if (deactivate) {
+            int32_t i = 0;
+            for (; i < count; ++i) {
+                if (removed[static_cast<size_t>(i)] != 1 &&
+                    lift_field<int32_t>(items[static_cast<size_t>(i)], 0x84) != 0) {
+                    break;
+                }
+            }
+            void* item = items[static_cast<size_t>(i)];
+            active_count -= 1;
+            int32_t old_84 = lift_field<int32_t>(item, 0x84);
+            lift_field<int32_t>(item, 0x84) = 0;
+            int32_t delta = (old_84 != 1) ? 2 : 1;
+            cur_val -= delta;
+        } else {
+            int32_t i = 0;
+            for (; i < count; ++i) {
+                if (removed[static_cast<size_t>(i)] != 1 &&
+                    lift_field<int32_t>(items[static_cast<size_t>(i)], 0x84) == 0) {
+                    break;
+                }
+            }
+            void* item = items[static_cast<size_t>(i)];
+            ext_007D8850(self, item);
+            remaining_count -= 1;
+            removed[static_cast<size_t>(i)] = 1;
+            cur_val -= 1;
+        }
+    }
+}
+} // namespace lift_007F0C00

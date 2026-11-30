@@ -173,7 +173,8 @@ struct Obj_Fields {
     // +0x98  uint8_t                  field_0x98  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x98
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x00646240, 0x0069C220)
     // +0xA0  uint32_t                 field_0xa0  (evidence: 0x00548280, 0x00646240, 0x0069C220)
-    // +0xA4  uint32_t                 field_0xa4  (evidence: 0x00548280, 0x00646240, 0x0069C220)
+    // +0xA4  int32_t                  field_0xA4  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  uint32_t                 field_0xa4  (evidence: 0x00548280, 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0xA4
     // +0xA8  uint32_t                 field_0xa8  (evidence: 0x00548280, 0x00646240)
     // +0xAC  uint32_t                 field_0xac  (evidence: 0x00646240) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xac  (evidence: 0x00548280) // CONFLICT: multiple definitions at +0xAC
@@ -193,9 +194,12 @@ struct Obj_Fields {
     // +0xFC  uint32_t                 mode  (evidence: 0x00448BF0)
     // +0x108 double                   field_0x108  (evidence: 0x00448BF0)
     // +0x110 double                   field_0x110  (evidence: 0x00448BF0)
+    // +0x158 int32_t                  field_0x158  (evidence: 0x007F0C00)
     // +0x160 float                    field_0x160  (evidence: 0x007C8490, 0x007CAF70)
-    // +0x164 float                    field_0x164  (evidence: 0x007C8490, 0x007CAF70)
-    // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007CAF70)
+    // +0x164 float                    field_0x164  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x164
+    // +0x164 int32_t                  field_0x164  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0x164
+    // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x168
+    // +0x168 void*                    field_0x168  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0x168
     // +0x17C void*                    field_0x17C  (evidence: 0x0064F9B0)
     // +0x198 uint32_t                 field_0x198  (evidence: 0x007BDEF8)
     // +0x1A0 uint32_t                 field_0x1a0  (evidence: 0x007BDEF8)

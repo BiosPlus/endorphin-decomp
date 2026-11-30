@@ -16,6 +16,8 @@ struct Item_Fields {
     // +0x28  int32_t                  score  (evidence: 0x00412F80)
     // +0x44  void*                    field_0x44  (evidence: 0x00443AE0)
     // +0x4C  int32_t                  field_0x4c  (evidence: 0x006E7340)
+    // +0x5C  void*                    field_0x5C  (evidence: 0x007F0C00)
+    // +0x84  int32_t                  field_0x84  (evidence: 0x007F0C00)
     // +0x8C  void* field_0x8c (result of ext_005011B0)  (evidence: 0x0051E800)
     // +0x8F  uint8_t                  field_0x8f  (evidence: 0x00443AE0)
 };
