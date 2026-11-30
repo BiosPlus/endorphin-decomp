@@ -9953,3 +9953,64 @@ bool fn_005021B0(void* self, const void* arg1, uint32_t arg2, uint8_t throw_on_d
     return false;
 }
 } // namespace lift_005021B0
+
+// [0x0050D4B0]
+namespace lift_0050D4B0 {
+extern uint32_t mem_00925134;
+extern void ext_00661980(void* self);
+extern void ext_0050C950(void* self, uint32_t newCap);
+extern void* ext_00508A50(void* self, const void* src);
+extern void ext_0050D2B0(void* self, const void* value);
+extern void ext_00508790(void* self);
+
+// @name Unknown::ctor_0050D4B0
+// @class Unknown
+// @summary Constructor: sets vtable, reserves and copy-builds entries from a pointer vector source into the vector at this+0x04, and stores an int argument at +0x14.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+void fn_0050D4B0(void* self, const void* src, int32_t arg2) {
+    using NoInfoFn = void (*)();
+    auto invalid_param = [] {
+        reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_00661980(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00950314u;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<int32_t>(self, 0x14) = arg2;
+
+    // Element count of source pointer vector (begin at +0x08, end at +0x0C).
+    uint32_t srcBegin = lift_field<const uint32_t>(src, 0x08);
+    uint32_t count = 0;
+    if (srcBegin != 0) {
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<const uint32_t>(src, 0x0C) - srcBegin) >> 2);
+    }
+    ext_0050C950(obj + 0x04, count);
+
+    uint32_t cur = lift_field<const uint32_t>(src, 0x08);
+    for (;;) {
+        uint32_t end = lift_field<const uint32_t>(src, 0x0C);
+        if (lift_field<const uint32_t>(src, 0x08) > end) invalid_param();
+        if (cur == end) break;
+        if (cur >= lift_field<const uint32_t>(src, 0x0C)) invalid_param();
+
+        uint32_t elem = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(cur));
+        uint8_t tmp[0x24];
+        void* entry = ext_00508A50(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(elem)));
+        ext_0050D2B0(obj + 0x04, entry);
+        ext_00508790(tmp);
+
+        if (cur >= lift_field<const uint32_t>(src, 0x0C)) invalid_param();
+        cur += 4;
+    }
+}
+} // namespace lift_0050D4B0
