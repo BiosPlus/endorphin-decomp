@@ -160,3 +160,69 @@ uint8_t* fn_006B41F0(void* self, uint8_t* sret, void* obj, uint32_t arg3, const 
     return sret;
 }
 } // namespace lift_006B41F0
+
+// [0x006B4310] GWCDateTimePropertyValue::vfunc_5 (210 bytes)
+namespace lift_006B4310 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocator, returns pointer or 0.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006B42B0: convertTime64ThenDecimalRoundTrip (thiscall; fills the 8-byte double at this, sets this+0x08 status, returns this.)
+extern void* ext_006B42B0(void* self, const void* time64);
+// MSVCR80!_time64 import slot (call dword ptr [0x925310]).
+extern char mem_00925310[];
+
+// @name GWCDateTimePropertyValue::vfunc_5
+// @class GWCDateTimePropertyValue
+// @summary Stores a flag at +0x34 and, for type codes 0xC8/0xD2, either stores the value at +0x40 directly or allocates a 12-byte {u32, double} record from _time64 and copies it into it.
+// @field GWCDateTimePropertyValue +0x04 uint32_t field_0x04
+// @field GWCDateTimePropertyValue +0x34 uint8_t field_0x34
+// @field GWCDateTimePropertyValue +0x40 void* field_0x40
+void fn_006B4310(void* self, void* arg1, uint8_t arg2) {
+    if (lift_field<uint8_t>(self, 0x34) == 1) {
+        uint32_t t = lift_field<uint32_t>(self, 0x04);
+        if (t == 0xC8 || t == 0xD2) {
+            ext_006A5C5C(lift_field<void*>(self, 0x40));
+        }
+    }
+
+    lift_field<uint8_t>(self, 0x34) = arg2;
+
+    if (arg2 == 0) {
+        uint32_t t = lift_field<uint32_t>(self, 0x04);
+        if (t == 0xC8 || t == 0xD2) {
+            lift_field<void*>(self, 0x40) = arg1;
+        }
+        return;
+    }
+
+    uint32_t t = lift_field<uint32_t>(self, 0x04);
+    if (t != 0xC8 && t != 0xD2) {
+        return;
+    }
+
+    void* p = ext_006A5C62(12);
+    if (p != nullptr) {
+        lift_field<double>(p, 0) = 0.0;
+        lift_field<uint32_t>(p, 8) = 0;
+    }
+    lift_field<void*>(self, 0x40) = p;
+
+    // Frame words: [0]=time64 low, [1]=time64 high, [2..3]=double value, [4]=status.
+    uint32_t frame[5];
+    using Time64Fn = int64_t (*)(int64_t*);
+    auto time64 = reinterpret_cast<Time64Fn>(*reinterpret_cast<void**>(mem_00925310));
+    int64_t now = time64(nullptr);
+    frame[0] = static_cast<uint32_t>(static_cast<uint64_t>(now));
+    frame[1] = static_cast<uint32_t>(static_cast<uint64_t>(now) >> 32);
+    frame[2] = 0;
+    frame[3] = 0;
+    frame[4] = 0;
+    ext_006B42B0(&frame[2], &frame[0]);
+
+    void* obj = lift_field<void*>(self, 0x40);
+    lift_field<uint32_t>(obj, 0) = frame[1];
+    lift_field<uint32_t>(obj, 4) = frame[2];
+    lift_field<uint32_t>(obj, 8) = frame[3];
+}
+} // namespace lift_006B4310

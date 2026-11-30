@@ -10,7 +10,8 @@
 // Recovered field layout for GWCDateTimePropertyValue:
 namespace lifted_layout {
 struct GWCDateTimePropertyValue_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x006B4140)
-    // +0x40  void*                    field_0x40  (evidence: 0x006B4140)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x006B4140, 0x006B4310)
+    // +0x34  uint8_t                  field_0x34  (evidence: 0x006B4310)
+    // +0x40  void*                    field_0x40  (evidence: 0x006B4140, 0x006B4310)
 };
 } // namespace lifted_layout
