@@ -5823,3 +5823,99 @@ void __cdecl sub_007CDC00(void* self_ptr, uint32_t count) {
     lift_field<int32_t>(self, 0xa4) += 1;
 }
 } // namespace lift_007CDC00
+
+// [0x007CE160]
+namespace lift_007CE160 {
+// @name addConstraintRow
+// @summary Populates a constraint Jacobian row and either applies an impulse or sets limit/motor bounds.
+// @field LimitParams +0x10 float threshold
+// @field LimitParams +0x14 float upperValue
+// @field LimitParams +0x18 float lowerValue
+// @field LimitParams +0x1c int32_t hasLimit
+// @field LimitParams +0x50 int32_t hasMotor
+// @field LimitParams +0x54 float motorTarget
+// @field LimitParams +0x58 float maxImpulse
+// @field Constraint +0x00 float* jacobian
+// @field Constraint +0x04 int32_t jacobianOffset
+// @field Constraint +0x1c float* rhs
+// @field Constraint +0x20 int32_t rhsOffset
+// @field Constraint +0x28 float* errorRhs
+// @field Constraint +0x2c int32_t errorRhsOffset
+// @field Constraint +0x34 float* lowerLimit
+// @field Constraint +0x38 int32_t lowerLimitOffset
+// @field Constraint +0x40 float* upperLimit
+// @field Constraint +0x44 int32_t upperLimitOffset
+
+extern void ext_007CE060(
+    void** bodies,
+    void* constraint,
+    const int32_t* indices,
+    const float* linearDir,
+    const float* angularDir0,
+    const float* angularDir1);
+
+bool sub_007CE160(
+    void* limitParams,
+    void* constraint,
+    const float* linearDir,
+    const float* angularDir0,
+    const int32_t* indices,
+    const float* angularDir1,
+    void** bodies,
+    int32_t rowOffset)
+{
+    float threshold = lift_field<float>(limitParams, 0x10);
+    int32_t hasMotor = lift_field<int32_t>(limitParams, 0x50);
+    int32_t hasLimit = lift_field<int32_t>(limitParams, 0x1c);
+
+    if (threshold >= 0.0f && hasMotor == 0 && hasLimit == 0) {
+        return false;
+    }
+
+    int32_t row = lift_field<int32_t>(constraint, 0x04) + rowOffset;
+    float* jacobian = lift_field<float*>(constraint, 0x00) + row * 16;
+
+    jacobian[0] = linearDir[0];
+    jacobian[4] = angularDir0[0];
+    jacobian[1] = linearDir[1];
+    jacobian[5] = angularDir0[1];
+    jacobian[2] = linearDir[2];
+    jacobian[6] = angularDir0[2];
+
+    if (indices[1] != -1) {
+        jacobian[8] = -linearDir[0];
+        jacobian[12] = -angularDir1[0];
+        jacobian[9] = -linearDir[1];
+        jacobian[13] = -angularDir1[1];
+        jacobian[10] = -linearDir[2];
+        jacobian[14] = -angularDir1[2];
+    }
+
+    if (hasMotor == 0 && hasLimit == 0) {
+        return true;
+    }
+
+    if (threshold < 0.0f) {
+        ext_007CE060(bodies, constraint, indices, linearDir, angularDir0, angularDir1);
+        return true;
+    }
+
+    float maxImpulse = lift_field<float>(limitParams, 0x58);
+    int32_t lowerIdx = lift_field<int32_t>(constraint, 0x38) + rowOffset;
+    lift_field<float*>(constraint, 0x34)[lowerIdx] = -maxImpulse;
+
+    int32_t upperIdx = lift_field<int32_t>(constraint, 0x44) + rowOffset;
+    lift_field<float*>(constraint, 0x40)[upperIdx] = maxImpulse;
+
+    if (hasMotor != 0) {
+        int32_t rhsIdx = lift_field<int32_t>(constraint, 0x20) + rowOffset;
+        lift_field<float*>(constraint, 0x1c)[rhsIdx] = lift_field<float>(limitParams, 0x54);
+    } else {
+        int32_t errIdx = lift_field<int32_t>(constraint, 0x2c) + rowOffset;
+        lift_field<float*>(constraint, 0x28)[errIdx] =
+            lift_field<float>(limitParams, 0x14) - lift_field<float>(limitParams, 0x18);
+    }
+
+    return true;
+}
+} // namespace lift_007CE160
