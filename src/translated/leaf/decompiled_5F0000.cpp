@@ -4904,3 +4904,44 @@ void fn_005FBD00(void* self, const char* name) {
     reinterpret_cast<StrDtor>(static_cast<intptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_005FBD00
+
+// [0x005FBBA0] sub_005FBBA0 (165 bytes)
+namespace lift_005FBBA0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B46938;
+extern int mem_00B46934;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVector_005FBBA0
+// @class Unknown
+// @summary Inserts the name a1 (as a temporary std::string) into the sorted vector referenced by self, using the function-static object at mem_00B46934 as the second argument; the static is constructed once, guarded by bit 0 of mem_00B46938.
+// @field Unknown +0x00 void* field_0x00
+
+void fn_005FBBA0(void* self, const char* a1) {
+    // MSVC std::string (MSVCP80 layout) is 0x1C bytes; constructed/destroyed via IAT slots.
+    using StringCtor = void(__thiscall*)(void*, const char*);
+    using StringDtor = void(__thiscall*)(void*);
+
+    // Function-local static guard: the low bit of the guard dword marks the static as initialized.
+    auto* guard = reinterpret_cast<uint8_t*>(&mem_00B46938);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        // Original passes an unused stack word as the argument; it is overwritten by the next store.
+        (void)ext_0067A670(&mem_00B46934, 0);
+        *reinterpret_cast<uint32_t*>(&mem_00B46934) = 0x0096DE54u;
+    }
+
+    alignas(8) unsigned char tmp[0x1C];
+    reinterpret_cast<StringCtor>(*reinterpret_cast<void**>(&mem_00924FE4))(tmp, a1);
+
+    // The original stores the static's address into a stack slot and passes a pointer to that slot.
+    void* staticRef = reinterpret_cast<void*>(&mem_00B46934);
+    (void)ext_00475960(*reinterpret_cast<void**>(self), tmp, &staticRef, true);
+
+    reinterpret_cast<StringDtor>(*reinterpret_cast<void**>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005FBBA0
