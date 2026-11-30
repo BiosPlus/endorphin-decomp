@@ -1718,3 +1718,67 @@ uint32_t fn_0086CD20(void* src, uint32_t arg2, uint32_t arg3, void* out) {
     return ext_0085BC20(addr_of(src)) - base;
 }
 } // namespace lift_0086CD20
+
+// [0x00868510] sub_00868510 (174 bytes)
+namespace lift_00868510 {
+// Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
+extern void* ext_0085D560(uint32_t size);
+
+// Win32 IAT slots (KERNEL32): called through the slot contents.
+extern int mem_00924248;  // IAT: KERNEL32!Sleep
+extern int mem_00924210;  // IAT: KERNEL32!LocalFree
+
+// Globals: mem_00BC70E0 is read as a value; mem_00BC6410 / mem_00BC6578 are passed by address.
+extern int mem_00BC70E0;
+extern int mem_00BC6410;
+extern int mem_00BC6578;
+
+// Function-pointer globals used as dispatch targets.
+extern int mem_00BC70BC;  // 5-arg stdcall dispatch
+extern int mem_00BC70F4;  // 6-arg stdcall dispatch
+
+using SleepFn    = void(__stdcall*)(uint32_t);
+using LocalFreeFn = void*(__stdcall*)(void*);
+using Dispatch5Fn = uint32_t(__stdcall*)(uint32_t, void*, uint32_t, uint32_t, void*);
+using Dispatch6Fn = uint32_t(__stdcall*)(uint32_t, void*, uint32_t, uint32_t, void*, void*);
+
+// @name AllocAndPumpLocalBlock_00868510
+// @summary Allocates a 2000-byte local block (retrying once after Sleep(5)), then runs up to 100 dispatch rounds against it and frees the block.
+void fn_00868510() {
+    void* block = ext_0085D560(2000);
+    if (block == nullptr) {
+        (*reinterpret_cast<SleepFn*>(&mem_00924248))(5);
+        block = ext_0085D560(2000);
+        if (block == nullptr) {
+            return;
+        }
+    }
+
+    uint32_t remaining = 100;
+    do {
+        remaining--;
+
+        const uint32_t g1 = static_cast<uint32_t>(mem_00BC70E0);
+        uint32_t local10[2] = {0, 1};
+        uint32_t local18[2] = {1, g1};
+
+        const uint32_t ok = (*reinterpret_cast<Dispatch5Fn*>(&mem_00BC70BC))(
+            g1 + 1, local18, 0, 0, local10);
+        if (ok == 0) {
+            break;
+        }
+
+        // Global is re-read after the first dispatch, as the original does.
+        const uint32_t g2 = static_cast<uint32_t>(mem_00BC70E0);
+        (*reinterpret_cast<Dispatch6Fn*>(&mem_00BC70F4))(
+            g2,
+            block,
+            0x5fa,
+            0,
+            reinterpret_cast<void*>(&mem_00BC6578),
+            reinterpret_cast<void*>(&mem_00BC6410));
+    } while (remaining != 0);
+
+    (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(block);
+}
+} // namespace lift_00868510
