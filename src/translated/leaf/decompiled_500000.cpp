@@ -9545,3 +9545,41 @@ void* __thiscall fn_005089C0(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_005089C0
+
+// [0x0050A930] sub_0050A930 (146 bytes)
+namespace lift_0050A930 {
+// 36-byte heap entry: vtable at +0x00 (written by copy ctor), std::string at +0x04, float at +0x20.
+struct Entry36 {
+    uint8_t raw[36];
+};
+
+// Known callees (ext_ spelling is what liftwork accepts for lifted callees).
+extern void* __thiscall ext_00509EB0(void* self, const void* other);      // copy ctor
+extern void ext_0050A800(void* first, int32_t hole, int32_t bottom, Entry36 value); // heap sift-down
+extern void __thiscall ext_00508790(void* self);                           // destructor
+
+// MSVCP80 std::string assign, read from its IAT slot (thiscall).
+extern void* mem_00924FDC;
+using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+
+// @name std::_Pop_heap<Entry36>
+// @summary Copies *first into *dest, sifts a copy of value into the max-heap [first, last) via sub_0050A800, then destroys value.
+// @field Entry36 +0x04 StdString key
+// @field Entry36 +0x20 float field_0x20
+extern void fn_0050A930(void* first, void* last, void* dest, Entry36 value) {
+    // *dest.key = *first.key  (std::string assign)
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(
+        static_cast<char*>(dest) + 0x04, static_cast<char*>(first) + 0x04);
+    // *dest.field_0x20 = *first.field_0x20
+    lift_field<float>(dest, 0x20) = lift_field<float>(first, 0x20);
+
+    // Make a by-value copy of value (copy ctor), then sift it into the heap.
+    Entry36 temp{};
+    ext_00509EB0(&temp, &value);
+    int32_t count = static_cast<int32_t>((static_cast<char*>(last) - static_cast<char*>(first)) / 36);
+    ext_0050A800(first, 0, count, temp);
+
+    // Destroy the original value argument.
+    ext_00508790(&value);
+}
+} // namespace lift_0050A930
