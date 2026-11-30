@@ -814,6 +814,7 @@ struct Unknown_Fields {
     // +0x10  void**                   data_10  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float field_0x10 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t*                 entries  (evidence: 0x0077F620) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    entries  (evidence: 0x006FAB40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   entries  (evidence: 0x00783940, 0x007839B0, 0x007B1FC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t entries (address of 12-byte records: key@+0, entry*@+4)  (evidence: 0x006FAA90) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    entryTable  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x10
@@ -956,6 +957,7 @@ struct Unknown_Fields {
     // +0x14  void*                    self_link_ptr  (evidence: 0x006F9DE0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 src_ptr_a3  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  DWORD                    startIndex  (evidence: 0x006FC250) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  startIndex  (evidence: 0x006FAB40) // CONFLICT: multiple definitions at +0x14
     // +0x14  DWORD                    storedA1  (evidence: 0x00530940) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 str_array  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* insertTarget (sub-object passed as this to sub_0043A910)  (evidence: 0x004C3C40) // CONFLICT: multiple definitions at +0x14
@@ -999,7 +1001,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 arrayBase  (evidence: 0x00729A00) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 begin  (evidence: 0x0043BCA0, 0x0043BFF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    chain  (evidence: 0x007839B0) // CONFLICT: multiple definitions at +0x18
-    // +0x18  int32_t                  count  (evidence: 0x00665CA0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  count  (evidence: 0x00665CA0, 0x006FAB40) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 count_18  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 defaultValue  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::uint32_t            elemScale  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x18

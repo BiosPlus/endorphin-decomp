@@ -4495,3 +4495,60 @@ void* fn_006F9CD0(void* self, void* src) {
     return self;
 }
 } // namespace lift_006F9CD0
+
+// [0x006FAB40] sub_006FAB40 (207 bytes)
+namespace lift_006FAB40 {
+// @name Unknown::findMatchingEntryIndex
+// @class Unknown
+// @summary Walks self's keyed entry table (12-byte entries, key/pair pointer per entry) and, for each entry, advances a running index through other's table until a matching pair value is found; returns the index reached, or -1 if limit < 0, or other's count if limit >= other.count or self's count is 0.
+// @field Unknown +0x10 void* entries
+// @field Unknown +0x14 int32_t startIndex
+// @field Unknown +0x18 int32_t count
+int32_t fn_006FAB40(void* self, void* other, int32_t limit) {
+    // Value of a 12-byte keyed entry: if its pair pointer (+4) is non-null and
+    // the pair's key (+0) equals the entry's key (+0), yields pair+4; else 0.
+    auto pairValue = [](const void* entry) -> int32_t {
+        void* pair = lift_field<void*>(entry, 4);
+        if (pair == nullptr) {
+            return 0;
+        }
+        if (lift_field<uint32_t>(pair, 0) != lift_field<uint32_t>(entry, 0)) {
+            return 0;
+        }
+        return lift_field<int32_t>(pair, 4);
+    };
+
+    int32_t result = -1;
+    if (limit < 0) {
+        return result;
+    }
+
+    const int32_t otherCount = lift_field<int32_t>(other, 0x18);
+    const int32_t selfCount = lift_field<int32_t>(self, 0x18);
+    if (limit >= otherCount || selfCount == 0) {
+        return selfCount;
+    }
+
+    const int32_t selfStart = lift_field<int32_t>(self, 0x14);
+    const int32_t otherStart = lift_field<int32_t>(other, 0x14);
+    const auto* selfEntries = static_cast<const uint8_t*>(lift_field<void*>(self, 0x10));
+    const auto* otherEntries = static_cast<const uint8_t*>(lift_field<void*>(other, 0x10));
+
+    // j persists across outer iterations (never reset), as in the original.
+    int32_t i = 0;
+    int32_t j = 0;
+    do {
+        const int32_t v1 = pairValue(selfEntries + 12 * static_cast<ptrdiff_t>(selfStart + i));
+        while (pairValue(otherEntries + 12 * static_cast<ptrdiff_t>(otherStart + j)) != v1) {
+            ++j;
+        }
+        ++i;
+        ++j;
+        if (j > limit) {
+            return i - 1;
+        }
+    } while (i < selfCount);
+
+    return selfCount;
+}
+} // namespace lift_006FAB40
