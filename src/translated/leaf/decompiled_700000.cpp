@@ -5926,3 +5926,43 @@ extern bool __thiscall fn_00704EC0(void* self, const char* name) {
     return true;
 }
 } // namespace lift_00704EC0
+
+// [0x00700650] sub_00700650 (82 bytes)
+namespace lift_00700650 {
+// Known callee 0x00712FC0: lookupTriggerOrGlobal (cdecl, one const char* arg, returns DWORD).
+extern uint32_t ext_00712FC0(const char* name);
+// Known callee 0x00712A80: classifyKnownGlobalPtr (cdecl, one DWORD arg, returns small code).
+extern uint32_t ext_00712A80(uint32_t value);
+// Known callee 0x0071E680: sub_0071E680 (thiscall, returns pointer to subobject at +0x40).
+extern void* ext_0071E680(void* self);
+// Known callee 0x00710F80: UnknownBitfield::setOrClearBits (target, mask, flag).
+extern void ext_00710F80(void* target, uint32_t mask, uint8_t flag);
+// Known callee 0x00711CF0: SetOrClearFlags78 (self, mask, flag).
+extern void ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+
+// @name CTriggerHelper::ApplyLookupFlags (descriptive; sub_00700650 unnamed)
+// @class CTriggerHelper
+// @summary Looks up a name, classifies it, calls vtable slot 0xDC on self with (name, class, lookup, 0, 0, 0), then sets bit 2 in the returned object's +0x40 subobject and bit 8 in its +0x78 dword.
+// @field CTriggerHelper +0x0 void** vtable
+void fn_00700650(void* self, const char* name) {
+    // edi = lookup result; eax = classification of that result.
+    uint32_t lookup = ext_00712FC0(name);
+    uint32_t classCode = ext_00712A80(lookup);
+
+    // Virtual call: vtable slot at offset 0xDC on self, thiscall,
+    // args (name, classCode, lookup, 0, 0, 0); result object -> esi.
+    uint32_t vtable = *reinterpret_cast<const uint32_t*>(self);
+    uint32_t fnAddr = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(vtable + 0xDC));
+    using VFunc = uint32_t(__thiscall*)(void*, const char*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+    uint32_t resultRaw = reinterpret_cast<VFunc>(static_cast<uintptr_t>(fnAddr))(
+        self, name, classCode, lookup, 0, 0, 0);
+    void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(resultRaw));
+
+    // Subobject at +0x40 of result gets bit 2 set (flag = 1).
+    void* sub = ext_0071E680(result);
+    ext_00710F80(sub, 0x2, 1);
+
+    // Dword at +0x78 of result gets bit 8 set (flag = 1).
+    ext_00711CF0(result, 0x8, 1);
+}
+} // namespace lift_00700650
