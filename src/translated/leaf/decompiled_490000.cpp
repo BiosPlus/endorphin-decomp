@@ -5506,3 +5506,37 @@ void fn_0049ED40(void* self, void* value_addr) {
     ext_0049EBF0(base + 0xC4, value_addr);
 }
 } // namespace lift_0049ED40
+
+// [0x00497450]
+namespace lift_00497450 {
+extern uint32_t ext_00640110(uint32_t self, uint32_t name);
+extern void ext_00640BC0(uint32_t self, float value);
+
+extern uint32_t mem_00A9F75C;
+extern uint32_t mem_00A9FA2C;
+extern uint32_t mem_00A9F920;
+extern uint32_t mem_00A9F4BC;
+
+// @name Unknown::feedFieldsToChild_00497450
+// @class Unknown
+// @summary Looks up four child objects by global name keys via ext_00640110 and passes the float fields +0x00/+0x04/+0x08/+0x0C to ext_00640BC0 on each; returns the receiver argument.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+uint32_t fn_00497450(void* self, uint32_t arg) {
+    uint32_t child = ext_00640110(arg, mem_00A9F75C);
+    ext_00640BC0(child, lift_field<float>(self, 0x00));
+
+    child = ext_00640110(arg, mem_00A9FA2C);
+    ext_00640BC0(child, lift_field<float>(self, 0x04));
+
+    child = ext_00640110(arg, mem_00A9F920);
+    ext_00640BC0(child, lift_field<float>(self, 0x08));
+
+    child = ext_00640110(arg, mem_00A9F4BC);
+    ext_00640BC0(child, lift_field<float>(self, 0x0C));
+
+    return arg;
+}
+} // namespace lift_00497450
