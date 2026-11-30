@@ -7660,3 +7660,70 @@ void* fn_0043D900(void* self, const POINT* pt) {
     }
 }
 } // namespace lift_0043D900
+
+// [0x00434D00] sub_00434D00 (176 bytes)
+namespace lift_00434D00 {
+// MSVCP80 import slots (IAT), as in the original asm.
+extern uint32_t mem_00924EA0;  // basic_ios::rdbuf
+extern uint32_t mem_00924EA4;  // basic_streambuf::_Lock
+extern uint32_t mem_00924E84;  // ios_base::good
+extern uint32_t mem_00924E88;  // basic_ios::tie
+extern uint32_t mem_00924E8C;  // basic_ostream::flush
+
+namespace {
+
+using PtrFn  = uint32_t (__thiscall*)(void* self);  // returns a pointer (rdbuf, tie, flush)
+using LockFn = void (__thiscall*)(void* self);
+using GoodFn = uint8_t (__thiscall*)(void* self);
+
+// Resolves an ostream object to its basic_ios subobject:
+// obj = stream; ios = obj + vbtable offset stored at vtable+4.
+uint8_t* ios_of_stream(uint32_t stream) {
+    auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(stream));
+    auto* vtbl = *reinterpret_cast<uint8_t**>(obj);
+    int32_t vbase_offset = lift_field<int32_t>(vtbl, 4);
+    return obj + vbase_offset;
+}
+
+PtrFn import_ptr_fn(uint32_t slot) {
+    return reinterpret_cast<PtrFn>(static_cast<uintptr_t>(slot));
+}
+
+LockFn import_lock_fn(uint32_t slot) {
+    return reinterpret_cast<LockFn>(static_cast<uintptr_t>(slot));
+}
+
+GoodFn import_good_fn(uint32_t slot) {
+    return reinterpret_cast<GoodFn>(static_cast<uintptr_t>(slot));
+}
+
+}  // namespace
+
+// @name Unknown::ostreamSentryInit_00434D00
+// @class Unknown
+// @summary Stores the ostream argument, locks its streambuf if present, then flushes the tied ostream when the stream is good; records whether the stream is still good in +0x04.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+void* fn_00434D00(void* self, uint32_t stream) {
+    lift_field<uint32_t>(self, 0x00) = stream;
+
+    // if (stream->rdbuf() != nullptr) stream->rdbuf()->_Lock();
+    PtrFn rdbuf = import_ptr_fn(mem_00924EA0);
+    if (rdbuf(ios_of_stream(stream)) != 0) {
+        uint32_t streambuf = import_ptr_fn(mem_00924EA0)(ios_of_stream(lift_field<uint32_t>(self, 0x00)));
+        import_lock_fn(mem_00924EA4)(reinterpret_cast<void*>(static_cast<uintptr_t>(streambuf)));
+    }
+
+    // if (stream->good()) { if (stream->tie()) stream->tie()->flush(); }
+    if (import_good_fn(mem_00924E84)(ios_of_stream(stream)) != 0) {
+        if (import_ptr_fn(mem_00924E88)(ios_of_stream(stream)) != 0) {
+            uint32_t tied = import_ptr_fn(mem_00924E88)(ios_of_stream(stream));
+            import_ptr_fn(mem_00924E8C)(reinterpret_cast<void*>(static_cast<uintptr_t>(tied)));
+        }
+    }
+
+    // ok = stream->good();
+    lift_field<uint8_t>(self, 0x04) = import_good_fn(mem_00924E84)(ios_of_stream(stream));
+    return self;
+}
+} // namespace lift_00434D00
