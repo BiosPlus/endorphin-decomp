@@ -7374,3 +7374,35 @@ extern void __thiscall fn_0055E9D0(void* self, void* vec, void* target, int32_t 
     ext_006C2F10(target, 1);
 }
 } // namespace lift_0055E9D0
+
+// [0x0055D6E0] sub_0055D6E0 (99 bytes)
+namespace lift_0055D6E0 {
+extern void* mem_00958454;
+extern void* mem_00958448;
+extern void ext_00558920(void* self);
+
+// @name Unknown::~Unknown_0055D6E0
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, deletes the child object at +0x46c via its vtable slot 0 with flag 1, and calls base destructor ext_00558920.
+// @field Unknown +0x00 void* vtable_0x00
+// @field Unknown +0x04 void* vtable_0x04
+// @field Unknown +0x46c void* field_0x46c
+struct Unknown {
+    void* vtable_0x00;
+    void* vtable_0x04;
+    unsigned char _pad_0008[0x464];
+    void* field_0x46c;
+};
+
+void fn_0055D6E0(void* self) {
+    auto* obj = static_cast<Unknown*>(self);
+    obj->vtable_0x00 = &mem_00958454;
+    obj->vtable_0x04 = &mem_00958448;
+    void* child = obj->field_0x46c;
+    if (child != nullptr) {
+        void** vtbl = *static_cast<void***>(child);
+        reinterpret_cast<void (*)(void*, int)>(vtbl[0])(child, 1);
+    }
+    ext_00558920(self);
+}
+} // namespace lift_0055D6E0
