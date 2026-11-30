@@ -2515,3 +2515,34 @@ uint32_t fn_00805F40(uint32_t handle) {
     return 0;
 }
 } // namespace lift_00805F40
+
+// [0x0080C6D0]
+namespace lift_0080C6D0 {
+extern uint32_t ext_008596E0(uint32_t size);
+extern uint32_t ext_00859730(void* hMem);
+
+// @name rotatePointerSlots
+// @summary Rotates the values of n-1 freshly allocated 4-byte cells through a pointer array; returns 0 or 12 on alloc failure.
+uint32_t fn_0080C6D0(uint32_t* arg1, uint32_t n)
+{
+    if (n <= 1) return 0;
+    uint32_t m = n - 1;
+    uint32_t* tmp = (uint32_t*)(uintptr_t)ext_008596E0(m * 4);
+    if (!tmp) return 12;
+    for (uint32_t i = 0; i < m; i++) {
+        tmp[i] = ext_008596E0(4);
+        if (!tmp[i]) {
+            for (uint32_t j = 0; j < i; j++)
+                ext_00859730((void*)(uintptr_t)tmp[j]);
+            ext_00859730(tmp);
+            return 12;
+        }
+    }
+    for (uint32_t i = 0; i + 1 < m; i++)
+        *(uint32_t*)(uintptr_t)tmp[i + 1] = tmp[i];
+    *(uint32_t*)(uintptr_t)tmp[0] = *arg1;
+    *arg1 = tmp[m - 1];
+    ext_00859730(tmp);
+    return 0;
+}
+} // namespace lift_0080C6D0
