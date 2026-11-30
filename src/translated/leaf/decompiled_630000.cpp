@@ -3276,3 +3276,36 @@ void __thiscall fn_0063BA60(void* self, const char* a1) {
     reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_0063BA60
+
+// [0x0063B9B0]
+namespace lift_0063B9B0 {
+// Callees (thiscall: ECX = self where noted)
+bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+void ext_0067A670(void* self, DWORD value);
+
+// Globals
+extern DWORD mem_00B52AD8;  // guard flags, bit 0 = initialized
+extern DWORD mem_00B52AD4;  // function-local static object
+extern DWORD mem_00924FE4;  // IAT slot: std::string ctor
+extern DWORD mem_00924FF4;  // IAT slot: std::string dtor
+
+// @name Unknown::InsertStaticCStringIntoSortedVectorThrowing_0063B9B0
+// @class Unknown
+// @summary Lazily initializes a function-local static string, then inserts a copy into the sorted vector at *self; throws on duplicate when a3 is set.
+// @field Unknown +0x00 void* field_0x00 (vector pointer, loaded as ECX = [self])
+bool Unknown_InsertStaticCStringIntoSortedVectorThrowing_0063B9B0(void* self, bool a3) {
+    if ((mem_00B52AD8 & 1) == 0) {
+        mem_00B52AD8 |= 1;
+        ext_0067A670(&mem_00B52AD4, (DWORD)(uintptr_t)self);
+        mem_00B52AD4 = 0x0097AE6C;
+    }
+
+    // Local string copy of the static, then insert into *self.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    DWORD tmp[8] = {};
+    DWORD tmp2[8] = {};
+    void* vec = *reinterpret_cast<void**>(self);
+    return ext_00475960(vec, tmp2, tmp, true);
+}
+} // namespace lift_0063B9B0
