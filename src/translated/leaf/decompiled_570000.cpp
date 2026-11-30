@@ -5498,3 +5498,39 @@ void __stdcall fn_00574B10(void* src_val, void* out1, void* out2, void* out3) {
     dtor(src_val);
 }
 } // namespace lift_00574B10
+
+// [0x00570460]
+namespace lift_00570460 {
+// @name readTransformMatrix3x4
+// @summary Reads a 4x3/4x4 transform matrix from an istream (skipping a string token per row) and scales its translation vector by unit mode.
+// @field Self +0x5C void* unitConverter
+// @field Self +0x46C void* scratchString
+
+extern float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+
+using istream_read_float_fn = void* (__thiscall*)(void* istream, float* val);
+using istream_read_string_fn = void* (__cdecl*)(void* istream, void* str);
+
+extern istream_read_float_fn mem_009250F0;
+extern istream_read_string_fn mem_009250EC;
+
+extern void __thiscall fn_00570460(void* self, float* mat, void* istream) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* scratch_str = base + 0x46C;
+
+    for (int row = 0; row < 4; ++row) {
+        float* r = mat + row * 4;
+        mem_009250F0(istream, &r[0]);
+        mem_009250F0(istream, &r[1]);
+        mem_009250F0(istream, &r[2]);
+        mem_009250EC(istream, scratch_str);
+    }
+
+    float* pos = mat + 12; // +0x30
+    float tmp[3];
+    float* scaled = ext_00554EB0(base + 0x5C, tmp, pos[0], pos[1], pos[2]);
+    pos[0] = scaled[0];
+    pos[1] = scaled[1];
+    pos[2] = scaled[2];
+}
+} // namespace lift_00570460
