@@ -198,3 +198,81 @@ void __thiscall fn_005490E0(void* self) {
     *reinterpret_cast<uint8_t*>(base + 0x2C) = 1;
 }
 } // namespace lift_005490E0
+
+// [0x00549600]
+namespace lift_00549600 {
+// @name Camera::vfunc_14
+// @class Camera
+// @summary Projects or intersects a ray/vector against the camera view plane and normalizes the result.
+// @field Camera +0x00 uint32_t* vtable
+// @field Camera +0x80 float[4] field_0x80
+// @field Camera +0xA0 void* field_0xA0
+// @field Camera +0xE8 float[4] field_0xE8
+
+extern uint32_t mem_00B40640;
+extern float mem_0093F7B8;
+
+extern float* __thiscall ext_0053B470(const void* self, float* out, float scale);
+extern void ext_0047FFA0(const float* a, float* out, const float* b);
+extern float* __fastcall ext_00540D60(float* self);
+extern float* __thiscall ext_00547820(const float* self, float* out, const float* rhs);
+extern void ext_006A7250(void);
+
+bool __thiscall fn_00549600(void* self, uint32_t arg1, uint32_t arg2, const float* arg3, float* arg4, float arg5) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* field_a0 = *reinterpret_cast<void**>(base + 0xA0);
+
+    float local_vec1[4];
+    float local_vec2[4];
+    const float* dir_src = nullptr;
+
+    if (field_a0 != nullptr) {
+        auto* obj = static_cast<uint8_t*>(field_a0) + 4;
+        auto** vtable = *reinterpret_cast<uint32_t***>(obj);
+        using VFunc3 = uint8_t* (__thiscall*)(void*, uint32_t);
+        auto fn = reinterpret_cast<VFunc3>(vtable[3]);
+        uint8_t* res = fn(obj, mem_00B40640);
+        dir_src = ext_0053B470(res + 0x20, local_vec1, mem_0093F7B8);
+    } else {
+        ext_0047FFA0(reinterpret_cast<const float*>(base + 0x80), local_vec2, reinterpret_cast<const float*>(base + 0xE8));
+        dir_src = local_vec2;
+    }
+
+    float local_vec3[4] = {dir_src[0], dir_src[1], dir_src[2], dir_src[3]};
+    ext_00540D60(local_vec3);
+
+    float local_vec4[4] = {};
+    ext_00547820(local_vec3, local_vec4, arg3);
+
+    float len_sq = local_vec4[0] * local_vec4[0] + local_vec4[1] * local_vec4[1] + local_vec4[2] * local_vec4[2];
+    (void)ext_006A7250;
+    float len = fabsf(sqrtf(len_sq));
+    if (len < arg5) {
+        return false;
+    }
+
+    float local_vec5[4];
+    float* cross_res = ext_00547820(local_vec4, local_vec5, arg3);
+    local_vec5[0] = cross_res[0];
+    local_vec5[1] = cross_res[1];
+    local_vec5[2] = cross_res[2];
+    local_vec5[3] = cross_res[3];
+    ext_00540D60(local_vec5);
+
+    auto** cam_vtable = *reinterpret_cast<uint32_t***>(base);
+    using VFunc13 = bool (__thiscall*)(void*, uint32_t, uint32_t, float*, float*, float);
+    auto vfunc_13 = reinterpret_cast<VFunc13>(cam_vtable[0x34 / 4]);
+    if (!vfunc_13(self, arg1, arg2, local_vec5, arg4, arg5)) {
+        return false;
+    }
+
+    float dot = arg3[0] * arg4[0] + arg3[1] * arg4[1] + arg3[2] * arg4[2] + arg3[3] * arg4[3];
+    float local_vec6[4];
+    float* scaled = ext_0053B470(arg3, local_vec6, dot);
+    arg4[0] = scaled[0];
+    arg4[1] = scaled[1];
+    arg4[2] = scaled[2];
+    arg4[3] = 1.0f;
+    return true;
+}
+} // namespace lift_00549600

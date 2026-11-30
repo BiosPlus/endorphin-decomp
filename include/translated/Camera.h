@@ -9,7 +9,8 @@
 // Recovered field layout for Camera:
 namespace lifted_layout {
 struct Camera_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00552720)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00552720) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t*                vtable  (evidence: 0x00549600) // CONFLICT: multiple definitions at +0x0
     // +0x8   void*                    field_0x08  (evidence: 0x00548390, 0x00548A20)
     // +0x2C  uint8_t                  field_0x2C  (evidence: 0x005490E0)
     // +0x30  float                    field_0x30  (evidence: 0x00552720)
@@ -32,16 +33,18 @@ struct Camera_Fields {
     // +0x74  float                    field_0x74  (evidence: 0x005490E0)
     // +0x78  float                    field_0x78  (evidence: 0x005490E0)
     // +0x7C  float                    field_0x7C  (evidence: 0x005490E0)
-    // +0x80  float                    field_0x80  (evidence: 0x005490E0)
+    // +0x80  float                    field_0x80  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0x80
+    // +0x80  float[4]                 field_0x80  (evidence: 0x00549600) // CONFLICT: multiple definitions at +0x80
     // +0x90  float                    field_0x90  (evidence: 0x005490E0)
-    // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0)
+    // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0, 0x00549600)
     // +0xC8  double                   field_0xC8  (evidence: 0x00548390, 0x00552720)
     // +0xD0  double                   field_0xD0  (evidence: 0x00548390, 0x00552720)
     // +0xD8  float                    field_0xD8  (evidence: 0x005490E0)
     // +0xDC  float                    field_0xDC  (evidence: 0x005490E0)
     // +0xE0  float                    field_0xE0  (evidence: 0x005490E0)
     // +0xE4  float                    field_0xE4  (evidence: 0x005490E0)
-    // +0xE8  float                    field_0xE8  (evidence: 0x005490E0)
+    // +0xE8  float                    field_0xE8  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0xE8
+    // +0xE8  float[4]                 field_0xE8  (evidence: 0x00549600) // CONFLICT: multiple definitions at +0xE8
     // +0xEC  float                    field_0xEC  (evidence: 0x005490E0)
     // +0xF0  float                    field_0xF0  (evidence: 0x005490E0)
     // +0xF4  float                    field_0xF4  (evidence: 0x005490E0)
