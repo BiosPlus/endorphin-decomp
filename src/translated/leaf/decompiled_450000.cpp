@@ -2844,3 +2844,78 @@ void* fn_004512C0(void* self, void* arg) {
     return result;
 }
 } // namespace lift_004512C0
+
+// [0x004515C0] sub_004515C0 (175 bytes)
+namespace lift_004515C0 {
+// Known callee 0x004512C0: Unknown::findEntryByKeyString (If arg is non-null, fetch the object at self->+0xA4 via getObjectAt(self+0x78, index); scan its 4-byte pointer array [+0x80, +0x84) and return the first element that dynamic-casts to typeinfo 0xA2E2BC and whose +0x170 std::string equals arg->vfunc[9](). Returns null if no match.)
+extern void* ext_004512C0(void* self, void* arg);
+// Known callee 0x00494300: sub_00494300 (10B). Thiscall on self+0x78 with one stack argument (index); return value unused.
+extern void ext_00494300(void* self, int32_t index);
+// Known callee 0x005AA8D0: sub_005AA8D0 (Assigns the incoming string to the member at +0x170, then if the object at +0x190 is non-null invokes its vtable slot 0.)
+extern void ext_005AA8D0(void* self, const void* src);
+// MSVCP80 IAT slots: operator==(const string&, const char*), basic_string(const char*), ~basic_string().
+extern int mem_00924FC8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+// .rdata literal "" (empty string).
+extern int mem_00928B5D;
+
+namespace {
+
+template <class F>
+F importAt(int& slot) {
+    return *reinterpret_cast<F*>(&slot);
+}
+
+// 32-bit x86 pointer stored at base+off.
+inline void* ptrAt(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+using StrEqFn = bool (*)(const void* str, const char* s);  // cdecl free operator==
+using StrCtorFn = void (*)(void* self, const char* s);      // thiscall ctor, self passed first
+using StrDtorFn = void (*)(void* self);                     // thiscall dtor
+
+} // namespace
+
+// @name Unknown::clearEmptyEntryNameAndFlag
+// @class Unknown
+// @summary Looks up an entry by arg->+0x22C (via ext_00494300 with index arg->+0x18C); if that entry's +0x170 std::string equals "", reassigns it from a fresh empty std::string and sets self->+0xAA to 1.
+// @field Unknown +0xAA uint8_t field_0xAA
+// @field Unknown +0x18C int32_t field_0x18C
+// @field Unknown +0x22C void* field_0x22C
+// @field Unknown +0x170 std::string field_0x170
+void fn_004515C0(void* self, void* arg) {
+    // The fs:[0] SEH frame setup/teardown is compiler boilerplate and is omitted.
+    void* key = ptrAt(arg, 0x22C);
+    if (key == nullptr) {
+        return;
+    }
+
+    int32_t index = lift_field<int32_t>(arg, 0x18C);
+    ext_00494300(&lift_field<uint8_t>(self, 0x78), index);
+
+    void* entry = ext_004512C0(self, key);
+    if (entry == nullptr) {
+        return;
+    }
+
+    const char* emptyLiteral = reinterpret_cast<const char*>(&mem_00928B5D);
+    StrEqFn strEquals = importAt<StrEqFn>(mem_00924FC8);
+    if (!strEquals(&lift_field<uint8_t>(entry, 0x170), emptyLiteral)) {
+        return;
+    }
+
+    // Temporary MSVC std::string (sizeof 0x1C) built from "".
+    alignas(4) uint8_t tmp[0x1C];
+    StrCtorFn strCtor = importAt<StrCtorFn>(mem_00924FE4);
+    strCtor(tmp, emptyLiteral);
+
+    ext_005AA8D0(entry, tmp);
+
+    StrDtorFn strDtor = importAt<StrDtorFn>(mem_00924FF4);
+    strDtor(tmp);
+
+    lift_field<uint8_t>(self, 0xAA) = 1;
+}
+} // namespace lift_004515C0
