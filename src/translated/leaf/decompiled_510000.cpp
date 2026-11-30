@@ -4138,3 +4138,37 @@ void fn_00514BE0(void* self, void* src, void* other) {
     }
 }
 } // namespace lift_00514BE0
+
+// [0x00514B80]
+namespace lift_00514B80 {
+// Callees (thiscall, stack args, callee pops):
+//   ext_005148F0: PairVector::reserve(uint32_t newCap) on this+0x04
+//   ext_00695E40: parse owner numbers into vector on this+0x04, arg1 passed through
+//   ext_00514A70: resizeFill8(n, value, arg3) on this+0x04
+extern void __thiscall ext_005148F0(void* self, uint32_t newCap);
+extern void __thiscall ext_00695E40(void* self, uint32_t arg1);
+extern void __thiscall ext_00514A70(void* self, uint32_t n, uint32_t value, uint32_t arg3);
+
+// @name Unknown::invokeVfunc1AndRebuildVec_00514B80
+// @class Unknown
+// @summary Calls vfunc slot 1 of the embedded object at +0x14 with arg1, then reserves/parses/resizes the PairVector at +0x04 using the count at +0x38.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x38 uint32_t field_0x38
+void __thiscall fn_00514B80(uint8_t* self, uint32_t arg1) {
+    // Embedded object at this+0x14: its first dword is a vtable pointer; slot 1 is invoked thiscall with arg1.
+    using VFn = void(__thiscall*)(void* self, uint32_t arg);
+    void* obj = self + 0x14;
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VFn>(vtbl[1])(obj, arg1);
+
+    // Vector at this+0x04: reserve(count from +0x38), then parse owner numbers with arg1.
+    const uint32_t count = *reinterpret_cast<uint32_t*>(self + 0x38);
+    void* vec = self + 0x04;
+    ext_005148F0(vec, count);
+    ext_00695E40(vec, arg1);
+
+    // Original pushes a zeroed double temp (fldz/fstp) as value/arg3; both dwords are 0.
+    ext_00514A70(vec, count, 0u, 0u);
+}
+} // namespace lift_00514B80
