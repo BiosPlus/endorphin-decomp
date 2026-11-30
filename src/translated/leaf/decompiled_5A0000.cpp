@@ -4664,3 +4664,38 @@ extern void __fastcall fn_005A7120(void* self)
     ext_0065C660(p);
 }
 } // namespace lift_005A7120
+
+// [0x005A0FF0]
+namespace lift_005A0FF0 {
+// @name sub_005A0FF0
+// @summary Looks up a key in the map at +0x5a4, checks the object at +0x160, or resolves/throws via +0x58c.
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x58c void* field_0x58c
+// @field Unknown +0x5a4 void* field_0x5a4
+
+
+extern void* __thiscall ext_005A0640(void* self, const void* arg0);
+extern void* __thiscall ext_005DF5C0(void* self, const void* key);
+extern void* mem_00924FC4;
+extern void* mem_00924FE0;
+
+extern void* __thiscall fn_005A0FF0(void* self, const void* arg0) {
+    (void)mem_00924FE0;
+    void* found = ext_005DF5C0(static_cast<char*>(self) + 0x5a4, arg0);
+    if (found != nullptr) {
+        return found;
+    }
+
+    void* obj = static_cast<char*>(self) + 0x160;
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using Vfn9 = const void* (__thiscall*)(void*, const void*);
+    const void* name = reinterpret_cast<Vfn9>(vtable[0x24 / sizeof(void*)])(obj, arg0);
+
+    using StrEqFn = bool (__cdecl*)(const void*, const void*);
+    if (reinterpret_cast<StrEqFn>(mem_00924FC4)(name, arg0)) {
+        return obj;
+    }
+
+    return ext_005A0640(static_cast<char*>(self) + 0x58c, arg0);
+}
+} // namespace lift_005A0FF0

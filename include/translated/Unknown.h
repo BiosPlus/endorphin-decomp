@@ -2825,7 +2825,7 @@ struct Unknown_Fields {
     // +0x160 std::uint32_t            field_0x160  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                field_0x160  (evidence: 0x0072BC70) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  field_0x160  (evidence: 0x0059D740) // CONFLICT: multiple definitions at +0x160
-    // +0x160 void*                    field_0x160  (evidence: 0x0046F930, 0x005BEDD0) // CONFLICT: multiple definitions at +0x160
+    // +0x160 void*                    field_0x160  (evidence: 0x0046F930, 0x005A0FF0, 0x005BEDD0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void**                   field_0x160  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    head_0x160  (evidence: 0x005BE8B0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                mask_table  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x160
@@ -3410,10 +3410,12 @@ struct Unknown_Fields {
     // +0x568 int32_t                  field_0x568  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x568
     // +0x568 DWORD                    recordsEnd  (evidence: 0x004030F0, 0x0040BE90) // CONFLICT: multiple definitions at +0x568
     // +0x57C uint32_t                 field_0x57C  (evidence: 0x004030F0)
+    // +0x58C void*                    field_0x58c  (evidence: 0x005A0FF0)
     // +0x598 uint8_t                  field_0x598  (evidence: 0x005A1600)
     // +0x59C void*                    field_0x59C  (evidence: 0x005A1600)
     // +0x5A0 DWORD                    field_0x5A0  (evidence: 0x007046E0)
-    // +0x5A4 DWORD                    field_0x5A4  (evidence: 0x007046E0)
+    // +0x5A4 DWORD                    field_0x5A4  (evidence: 0x007046E0) // CONFLICT: multiple definitions at +0x5A4
+    // +0x5A4 void*                    field_0x5a4  (evidence: 0x005A0FF0) // CONFLICT: multiple definitions at +0x5A4
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40)
     // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600)
     // +0x5F0 uint32_t                 field_0x5F0  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x5F0
