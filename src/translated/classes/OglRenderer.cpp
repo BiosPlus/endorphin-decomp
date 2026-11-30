@@ -1426,3 +1426,160 @@ void fn_00533480(void* self) {
     }
 }
 } // namespace lift_00533480
+
+// [0x00535D70] OglRenderer::vfunc_108 (819 bytes)
+namespace lift_00535D70 {
+// @name OglRenderer::vfunc_108
+// @class OglRenderer
+// @summary Captures the GL viewport, clamps the requested width/height to it, allocates a 40-byte BITMAPINFOHEADER-style buffer plus pixel data, renders and glReadPixels the back buffer into it, then runs the pane-layout helpers and returns the buffer.
+// @field OglRenderer +0x00 void* vtable
+// @field OglRenderer +0x9C void* field_0x9C
+// @field OglRenderer +0xA4 void* field_0xA4
+// @field OglRenderer +0xA8 int32_t field_0xA8
+// @field OglRenderer +0xAC int32_t field_0xAC
+// @field OglRenderer +0xB0 int32_t field_0xB0
+// @field OglRenderer +0xB4 int32_t field_0xB4
+// @field OglRenderer +0x194 uint32_t field_0x194
+// @field OglRenderer +0x198 uint32_t field_0x198
+// @field OglRenderer +0x1A4 uint32_t field_0x1A4
+
+// Known callee 0x0065C640: CriticalSectionLock::enter
+extern void ext_0065C640(void* self);
+// Known callee 0x00534F30: sub_00534F30
+extern void ext_00534F30(void* self);
+// Known callee 0x00532C90: sub_00532C90 (this-adjustor thunk)
+extern void ext_00532C90(void* self, int32_t w, int32_t h);
+// Known callee 0x005348E0: sub_005348E0
+extern void ext_005348E0(void* self, void* pane, uint32_t flags);
+// Known callee 0x00534060: sub_00534060
+extern void ext_00534060(void* self, void* pane, uint32_t flags);
+// Known callee 0x005409C0: ViewportLayout::drawCrosshairAndActiveQuad
+extern void ext_005409C0(void* self);
+// Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
+extern void ext_00541220(void* self, uint32_t arg1);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+extern void ext_0065C650(void* self);
+
+// OpenGL / CRT imports reached through their IAT slots.
+extern void (__stdcall *mem_00925474)(GLenum pname, GLint* params);      // glGetIntegerv
+extern void* (__cdecl *mem_00925208)(size_t size);                       // malloc
+extern void (__stdcall *mem_0092544C)(GLenum mode);                      // glReadBuffer
+extern void (__stdcall *mem_00925440)(GLbitfield mask);                  // glClear
+extern void (__stdcall *mem_00925400)(GLint x, GLint y, GLsizei w, GLsizei h);  // glViewport
+extern void (__stdcall *mem_009253FC)(GLint x, GLint y, GLsizei w, GLsizei h);  // glScissor
+extern void (__stdcall *mem_009253D8)(GLenum mode);                      // glMatrixMode
+extern void (__stdcall *mem_009253D4)(void);                             // glLoadIdentity
+extern void (__stdcall *mem_00925470)(GLint x, GLint y, GLsizei w, GLsizei h,
+                                      GLenum format, GLenum type, void* pixels);  // glReadPixels
+
+void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
+    // Lock the critical section whose handle comes from vtable slot 0x1D8.
+    void* vt = lift_field<void*>(self, 0x00);
+    void* lock = reinterpret_cast<void* (*)(void*)>(lift_field<uintptr_t>(vt, 0x1D8))(self);
+    ext_0065C640(lock);
+    ext_00534F30(self);
+
+    vt = lift_field<void*>(self, 0x00);
+    reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt, 0x1DC))(self);
+
+    // Current viewport.
+    GLint vp[4] = {0, 0, 0, 0};
+    mem_00925474(0x0BA2, vp);
+
+    // Clamp requested width/height (-1 means "use viewport").
+    int32_t w = a1;
+    if (w == -1 || w > vp[2]) {
+        w = vp[2];
+    }
+    int32_t h = a2;
+    if (h == -1 || h > vp[3]) {
+        h = vp[3];
+    }
+
+    // Output buffer: 0x28-byte header followed by 4*w*h bytes of pixels.
+    const uint32_t size = 4u * static_cast<uint32_t>(w) * static_cast<uint32_t>(h) + 0x28u;
+    void* buf = mem_00925208(size);
+    lift_field<uint32_t>(buf, 0x00) = 0x28;
+    lift_field<int32_t>(buf, 0x04) = w;
+    lift_field<int32_t>(buf, 0x08) = h;
+    lift_field<uint16_t>(buf, 0x0C) = 1;
+    lift_field<uint16_t>(buf, 0x0E) = 0x18;
+    lift_field<uint32_t>(buf, 0x10) = 0;
+    lift_field<uint32_t>(buf, 0x14) = 0;
+    lift_field<uint32_t>(buf, 0x18) = 0;
+    lift_field<uint32_t>(buf, 0x1C) = 0;
+    lift_field<uint32_t>(buf, 0x20) = 0;
+    lift_field<uint32_t>(buf, 0x24) = 0;
+
+    mem_0092544C(0x0405);                 // glReadBuffer(GL_BACK)
+    mem_00925440(0x4100);                 // glClear(COLOR | DEPTH)
+    ext_00532C90(self, w, h);
+
+    // Pane index; its value is mirrored into +0x198.
+    const uint32_t idx = lift_field<uint32_t>(self, 0x194);
+    lift_field<uint32_t>(self, 0x198) = idx;
+    const uint32_t mode = lift_field<uint32_t>(self, 0x1A4);
+
+    // Pane rectangles live at self+0x9C with a 0x3C-byte stride.
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x9C;
+
+    if (mode == 0) {
+        uint8_t* rect = sub + 60u * idx;
+        const int32_t pw = static_cast<int32_t>(lift_field<uint32_t>(rect, 0x18) - lift_field<uint32_t>(rect, 0x10));
+        const int32_t ph = static_cast<int32_t>(lift_field<uint32_t>(rect, 0x14) - lift_field<uint32_t>(rect, 0x0C));
+        mem_00925400(static_cast<GLint>(lift_field<uint32_t>(rect, 0x0C)),
+                     static_cast<GLint>(lift_field<uint32_t>(rect, 0x10)), ph, pw);
+        mem_009253FC(static_cast<GLint>(lift_field<uint32_t>(rect, 0x0C)),
+                     static_cast<GLint>(lift_field<uint32_t>(rect, 0x10)), ph, pw);
+
+        mem_009253D8(0x1701);             // glMatrixMode(GL_PROJECTION)
+        mem_009253D4();                   // glLoadIdentity()
+
+        void* pane = rect + 8;
+        void* obj = lift_field<void*>(pane, 0x00);
+        void* vt2 = lift_field<void*>(obj, 0x00);
+        reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt2, 0x10))(obj);
+
+        ext_005348E0(self, pane, 0x1C00);
+        ext_00534060(self, pane, 0x1C00);
+    } else {
+        for (uint32_t k = 0; k < 4; ++k) {
+            uint8_t* rect = sub + 60u * k;
+            const int32_t pw = static_cast<int32_t>(lift_field<uint32_t>(rect, 0x18) - lift_field<uint32_t>(rect, 0x10));
+            const int32_t ph = static_cast<int32_t>(lift_field<uint32_t>(rect, 0x14) - lift_field<uint32_t>(rect, 0x0C));
+            mem_00925400(static_cast<GLint>(lift_field<uint32_t>(rect, 0x0C)),
+                         static_cast<GLint>(lift_field<uint32_t>(rect, 0x10)), ph, pw);
+            mem_009253FC(static_cast<GLint>(lift_field<uint32_t>(rect, 0x0C)),
+                         static_cast<GLint>(lift_field<uint32_t>(rect, 0x10)), ph, pw);
+
+            lift_field<uint32_t>(self, 0x198) = k;
+            mem_009253D8(0x1701);
+            mem_009253D4();
+
+            void* pane = rect + 8;
+            void* obj = lift_field<void*>(pane, 0x00);
+            void* vt2 = lift_field<void*>(obj, 0x00);
+            reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt2, 0x10))(obj);
+
+            ext_005348E0(self, pane, 0x1C00);
+            ext_00534060(self, pane, 0x1C00);
+        }
+    }
+
+    // Read the rendered pixels into the buffer's pixel area.
+    ext_005409C0(sub);
+    mem_0092544C(0x0405);
+    mem_00925470(0, 0, w, h, 0x80E0, 0x1401, static_cast<uint8_t*>(buf) + 0x28);
+
+    ext_00541220(sub, mode);
+    ext_00532C90(self, vp[2], vp[3]);
+
+    vt = lift_field<void*>(self, 0x00);
+    reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt, 0x1E0))(self);
+    vt = lift_field<void*>(self, 0x00);
+    reinterpret_cast<void (*)(void*, int32_t)>(lift_field<uintptr_t>(vt, 0x158))(self, 1);
+
+    ext_0065C650(lock);
+    return buf;
+}
+} // namespace lift_00535D70

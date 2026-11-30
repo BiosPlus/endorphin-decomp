@@ -10,7 +10,7 @@
 // Recovered field layout for OglRenderer:
 namespace lifted_layout {
 struct OglRenderer_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x005373F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x00535D70, 0x005373F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x00533480, 0x00533BC0, 0x005372F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t                  running_flag  (evidence: 0x00537950)
@@ -34,11 +34,18 @@ struct OglRenderer_Fields {
     // +0x80  uint32_t                 field_0x80  (evidence: 0x005353F0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t                  field_0x80  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x80
     // +0x9C  uint8_t                  field_0x9C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x9C
-    // +0x9C  void*                    field_0x9C  (evidence: 0x00533D10) // CONFLICT: multiple definitions at +0x9C
+    // +0x9C  void*                    field_0x9C  (evidence: 0x00533D10, 0x00535D70) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    field_0x9c  (evidence: 0x00533C50) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void* field_0x9C (embedded subobject; its first dword is the vtable pointer)  (evidence: 0x00533C70) // CONFLICT: multiple definitions at +0x9C
+    // +0xA4  void*                    field_0xA4  (evidence: 0x00535D70)
+    // +0xA8  int32_t                  field_0xA8  (evidence: 0x00535D70)
+    // +0xAC  int32_t                  field_0xAC  (evidence: 0x00535D70)
+    // +0xB0  int32_t                  field_0xB0  (evidence: 0x00535D70)
+    // +0xB4  int32_t                  field_0xB4  (evidence: 0x00535D70)
     // +0xB8  uint8_t                  table_0xB8  (evidence: 0x00536D00, 0x00536E20)
-    // +0x194 uint32_t                 field_0x194  (evidence: 0x00536D00, 0x00536E20)
+    // +0x194 uint32_t                 field_0x194  (evidence: 0x00535D70, 0x00536D00, 0x00536E20)
+    // +0x198 uint32_t                 field_0x198  (evidence: 0x00535D70)
+    // +0x1A4 uint32_t                 field_0x1A4  (evidence: 0x00535D70)
     // +0x1C4 void*                    field_0x1C4  (evidence: 0x00533480)
     // +0x1C8 void*                    field_0x1C8  (evidence: 0x00533480)
     // +0x1D9 uint8_t                  field_0x1D9  (evidence: 0x00536D90)
