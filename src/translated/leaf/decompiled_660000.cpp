@@ -9817,3 +9817,101 @@ extern uint32_t __thiscall fn_006606C0(void* self) {
     return 0;
 }
 } // namespace lift_006606C0
+
+// [0x00662650]
+namespace lift_00662650 {
+// @name formatIndexedFilename
+// @summary Formats an indexed filename by combining a directory path, a zero-padded/clamped index, and a suffix.
+
+extern void* ext_00404F00(void* out_str, int32_t value);
+
+extern uint32_t mem_00924FCC; // MSVCP80 operator+(const char*, const std::string&)
+extern uint32_t mem_00924ECC; // MSVCP80 operator+(const std::string&, const char*)
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string()
+extern uint32_t mem_00924FF0; // MSVCP80 std::string::c_str()
+extern uint32_t mem_00925218; // MSVCR80 sprintf
+extern uint32_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern uint32_t mem_00924EAC; // MSVCP80 std::string::size()
+extern uint32_t mem_0092500C; // MSVCP80 std::string::operator[](size_t)
+extern uint32_t mem_00924EC0; // MSVCP80 std::string::operator+=(char)
+extern uint32_t mem_00924FE0; // MSVCP80 std::string::basic_string(const std::string&)
+extern uint32_t mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_00924FD0; // MSVCP80 operator+(const std::string&, const std::string&)
+extern uint32_t mem_00924FD8; // MSVCP80 std::string::operator+=(const std::string&)
+
+void* __cdecl fn_00662650(void* out_str, const void* arg1, const void* arg2, int32_t arg3, int32_t arg4) {
+    int32_t clamped = arg4;
+    if (clamped > 0xFF) {
+        clamped = 0xFF;
+    } else if (clamped < 1) {
+        clamped = 1;
+    }
+
+    uint8_t num_str[0x1C];
+    void* p_num_str = ext_00404F00(num_str, clamped);
+
+    using StrPlusCStrL_t = void*(__cdecl*)(void* out, const char* lhs, const void* rhs);
+    auto str_plus_cstr_l = reinterpret_cast<StrPlusCStrL_t>(static_cast<uintptr_t>(mem_00924FCC));
+    uint8_t tmp1[0x1C];
+    void* p_tmp1 = str_plus_cstr_l(tmp1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009877A8u)), p_num_str);
+
+    using StrPlusCStrR_t = void*(__cdecl*)(void* out, const void* lhs, const char* rhs);
+    auto str_plus_cstr_r = reinterpret_cast<StrPlusCStrR_t>(static_cast<uintptr_t>(mem_00924ECC));
+    str_plus_cstr_r(out_str, p_tmp1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009877A4u)));
+
+    using StrDtor_t = void(__thiscall*)(void* self);
+    auto str_dtor = reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+    str_dtor(tmp1);
+    str_dtor(num_str);
+
+    using StrCStr_t = const char*(__thiscall*)(const void* self);
+    auto str_cstr = reinterpret_cast<StrCStr_t>(static_cast<uintptr_t>(mem_00924FF0));
+    const char* fmt = str_cstr(out_str);
+
+    char buf[256];
+    using Sprintf_t = int(__cdecl*)(char* dst, const char* format, ...);
+    auto fn_sprintf = reinterpret_cast<Sprintf_t>(static_cast<uintptr_t>(mem_00925218));
+    fn_sprintf(buf, fmt, arg3);
+
+    using StrAssign_t = void*(__thiscall*)(void* self, const void* rhs);
+    auto str_assign = reinterpret_cast<StrAssign_t>(static_cast<uintptr_t>(mem_00924FDC));
+    str_assign(out_str, arg1);
+
+    using StrSize_t = uint32_t(__thiscall*)(const void* self);
+    auto str_size = reinterpret_cast<StrSize_t>(static_cast<uintptr_t>(mem_00924EAC));
+    uint32_t sz = str_size(out_str);
+
+    using StrIndex_t = char*(__thiscall*)(void* self, uint32_t idx);
+    auto str_index = reinterpret_cast<StrIndex_t>(static_cast<uintptr_t>(mem_0092500C));
+    if (*str_index(out_str, sz - 1) != '\\') {
+        using StrAppendChar_t = void*(__thiscall*)(void* self, char ch);
+        auto str_append_char = reinterpret_cast<StrAppendChar_t>(static_cast<uintptr_t>(mem_00924EC0));
+        str_append_char(out_str, '\\');
+    }
+
+    uint8_t copy_arg2[0x1C];
+    using StrCopyCtor_t = void*(__thiscall*)(void* self, const void* rhs);
+    auto str_copy_ctor = reinterpret_cast<StrCopyCtor_t>(static_cast<uintptr_t>(mem_00924FE0));
+    void* p_copy_arg2 = str_copy_ctor(copy_arg2, arg2);
+
+    uint8_t buf_str[0x1C];
+    using StrCtorCStr_t = void*(__thiscall*)(void* self, const char* s);
+    auto str_ctor_cstr = reinterpret_cast<StrCtorCStr_t>(static_cast<uintptr_t>(mem_00924FE4));
+    void* p_buf_str = str_ctor_cstr(buf_str, buf);
+
+    uint8_t combined[0x1C];
+    using StrPlusStr_t = void*(__cdecl*)(void* out, const void* lhs, const void* rhs);
+    auto str_plus_str = reinterpret_cast<StrPlusStr_t>(static_cast<uintptr_t>(mem_00924FD0));
+    void* p_combined = str_plus_str(combined, p_buf_str, p_copy_arg2);
+
+    using StrAppendStr_t = void*(__thiscall*)(void* self, const void* rhs);
+    auto str_append_str = reinterpret_cast<StrAppendStr_t>(static_cast<uintptr_t>(mem_00924FD8));
+    str_append_str(out_str, p_combined);
+
+    str_dtor(combined);
+    str_dtor(buf_str);
+    str_dtor(copy_arg2);
+
+    return out_str;
+}
+} // namespace lift_00662650
