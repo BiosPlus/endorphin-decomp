@@ -3981,3 +3981,60 @@ void* fn_0042F450(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0042F450
+
+// [0x004200C0] sub_004200C0 (197 bytes)
+namespace lift_004200C0 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+// Called with `this` in ecx (no arguments are set up before the call).
+extern void ext_006A5C6E(void* self);
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void ext_006A5FC2(uint32_t arg);
+// Known callee 0x006A60B8: thunk_MFC80_ord_416 (IAT jump thunk forwarding to MFC80!ord_416.)
+extern void ext_006A60B8(void* self);
+
+// MSVCP80 function-pointer slots (values loaded from .rdata at 0x00924FE8 / 0x00924FDC).
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+
+// @name Unknown::ctor_004200C0
+// @class Unknown
+// @summary Constructor: sets own vtable, constructs subobjects at +0x74/+0xCC/+0x120/+0x128 (vtables 0x92E19C/0x92E19C/n.a./0x9287E4), then constructs and assigns a std::string at +0x17C from a constant; returns this.
+// @field Unknown +0x00 void* vtbl
+// @field Unknown +0x74 void* sub74
+// @field Unknown +0xCC void* subCC
+// @field Unknown +0x120 void* sub120
+// @field Unknown +0x128 void* sub128
+// @field Unknown +0x17C std::string str17C
+void* fn_004200C0(void* self, uint32_t arg) {
+    (void)arg; // stack argument is pushed but never read
+
+    using str_ctor_fn = void(__thiscall*)(void*);
+    using str_assign_fn = void*(__thiscall*)(void*, const void*);
+
+    ext_006A5FC2(0x206);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092E01C;
+
+    void* sub74 = static_cast<uint8_t*>(self) + 0x74;
+    ext_006A5C6E(sub74);
+    lift_field<uint32_t>(sub74, 0) = 0x0092E19C;
+
+    void* subCC = static_cast<uint8_t*>(self) + 0xCC;
+    ext_006A5C6E(subCC);
+    lift_field<uint32_t>(subCC, 0) = 0x0092E19C;
+
+    void* sub120 = static_cast<uint8_t*>(self) + 0x120;
+    ext_006A60B8(sub120);
+
+    void* sub128 = static_cast<uint8_t*>(self) + 0x128;
+    ext_006A5C6E(sub128);
+    lift_field<uint32_t>(sub128, 0) = 0x009287E4;
+
+    void* str17C = static_cast<uint8_t*>(self) + 0x17C;
+    ((str_ctor_fn)(uintptr_t)mem_00924FE8)(str17C);
+    const void* rhs = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00ACDAB0));
+    ((str_assign_fn)(uintptr_t)mem_00924FDC)(str17C, rhs);
+
+    return self;
+}
+} // namespace lift_004200C0
