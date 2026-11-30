@@ -3350,3 +3350,38 @@ void __thiscall fn_006943B0(void* self, float* dest, const float* src) {
     }
 }
 } // namespace lift_006943B0
+
+// [0x00694720] sub_00694720 (131 bytes)
+namespace lift_00694720 {
+// Known callee 0x00487A30: Unknown::checkRangeOrThrow (Calls the validator sub_004868F0(a, b, self->double); if it returns false, formats a and b, builds the exception object from msg and both strings, and throws it.)
+extern void ext_00487A30(void* self, float a, float b, const char* msg);
+
+// RDATA message strings passed to the callee (one per component).
+extern const char mem_0098C658[];
+extern const char mem_0098C648[];
+extern const char mem_0098C638[];
+extern const char mem_0098C788[];
+
+// @name Unknown::checkVec4AgainstLimit
+// @class Unknown
+// @summary For each of the four float components, calls checkRangeOrThrow(this[i], v[i], &limit, msg_i), where limit is the double stack argument (callee reads it through self).
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+void fn_00694720(void* self, const float* v, double limit) {
+    const char* const msgs[4] = {
+        mem_0098C658,
+        mem_0098C648,
+        mem_0098C638,
+        mem_0098C788,
+    };
+
+    for (int i = 0; i < 4; ++i) {
+        ext_00487A30(&limit,
+                     lift_field<float>(self, static_cast<ptrdiff_t>(i) * 4),
+                     v[i],
+                     msgs[i]);
+    }
+}
+} // namespace lift_00694720
