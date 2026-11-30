@@ -5214,3 +5214,39 @@ void* fn_0065F420(void* self, void* const* arg) {
     return self;
 }
 } // namespace lift_0065F420
+
+// [0x0065DC10]
+namespace lift_0065DC10 {
+// @name UnknownClass::UnknownClass
+// @class UnknownClass
+// @summary Copy-constructs a struct with a u32 at +0x00 and six vector/range members at +0x04/+0x14/+0x24/+0x34/+0x44/+0x54; returns this.
+// @field UnknownClass +0x00 uint32_t field_0x00
+// @field UnknownClass +0x04 uint8_t field_0x04[16]
+// @field UnknownClass +0x14 uint8_t field_0x14[16]
+// @field UnknownClass +0x24 uint8_t field_0x24[16]
+// @field UnknownClass +0x34 uint8_t field_0x34[16]
+// @field UnknownClass +0x44 uint8_t field_0x44[16]
+// @field UnknownClass +0x54 uint8_t field_0x54[16]
+
+extern void* ext_0065D9F0(void* self, const void* src);
+extern void* ext_00572590(void* self, const void* src);
+extern void* ext_004A6970(void* self, const void* src);
+extern void* ext_0065DAD0(void* self, const void* src);
+extern void* ext_00490AA0(void* self, const void* src);
+
+void* fn_0065DC10(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = lift_field<const uint32_t>(src, 0x00);
+
+    auto* dst_bytes = static_cast<uint8_t*>(self);
+    const auto* src_bytes = static_cast<const uint8_t*>(src);
+
+    ext_0065D9F0(dst_bytes + 0x04, src_bytes + 0x04);
+    ext_00572590(dst_bytes + 0x14, src_bytes + 0x14);
+    ext_004A6970(dst_bytes + 0x24, src_bytes + 0x24);
+    ext_0065DAD0(dst_bytes + 0x34, src_bytes + 0x34);
+    ext_004A6970(dst_bytes + 0x44, src_bytes + 0x44);
+    ext_00490AA0(dst_bytes + 0x54, src_bytes + 0x54);
+
+    return self;
+}
+} // namespace lift_0065DC10
