@@ -5579,3 +5579,59 @@ void fn_00589B90() {
     ext_00589A90(std::string(mem_00A9F37C), 1);
 }
 } // namespace lift_00589B90
+
+// [0x00587A20] sub_00587A20 (193 bytes)
+namespace lift_00587A20 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000();
+// Known callee 0x005879A0: Unknown::collectStringsRecursive_005879A0 (Appends this object's string (via vtable slot 9) to arg, then recurses into each child pointer in the vector at +0x80..+0x84 with the same arg.)
+extern void __thiscall ext_005879A0(void* self, void* arg);
+// Known callee 0x00662880: uniqueKeyInList (Strips trailing delimiter-run from key, then rewrites key as prefix+index (index counting up from 1) while an equal string is present in the list.)
+extern void ext_00662880(void* container, void* key);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void __thiscall ext_004026E0(void* self);
+// MSVCP80 std::string copy-ctor (thiscall) via IAT slot.
+extern void* mem_00924FE0;
+// MSVCP80 std::operator==(const string&, const string&) (cdecl, returns bool) via IAT slot.
+extern void* mem_00924FB0;
+// MSVCP80 std::string destructor (thiscall) via IAT slot.
+extern void* mem_00924FF4;
+
+// @name Unknown::collectUniqueKeyAndDispatch_00587A20
+// @class Unknown
+// @summary If the global object is non-null and this->name equals key, collects strings from it into a temporary vector, makes key unique within that vector, tidies the vector, then calls virtual slot 23 with the (possibly rewritten) key.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x14 std::string name
+void __thiscall fn_00587A20(void* self, const void* key) {
+    alignas(4) uint8_t tmp[0x1c];  // local std::string copy of *key (asm: esp+0x20)
+    alignas(4) uint8_t vec[0x10];  // temporary string container (asm: esp+0x10)
+
+    auto strCopyCtor = reinterpret_cast<void (__thiscall*)(void*, const void*)>(
+        *reinterpret_cast<void**>(&mem_00924FE0));
+    auto strEq = reinterpret_cast<bool (*)(const void*, const void*)>(
+        *reinterpret_cast<void**>(&mem_00924FB0));
+    auto strDtor = reinterpret_cast<void (__thiscall*)(void*)>(
+        *reinterpret_cast<void**>(&mem_00924FF4));
+
+    strCopyCtor(tmp, key);
+
+    void* obj = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    if (obj != nullptr && strEq(key, static_cast<uint8_t*>(self) + 0x14)) {
+        lift_field<uint32_t>(vec, 4) = 0;
+        lift_field<uint32_t>(vec, 8) = 0;
+        lift_field<uint32_t>(vec, 12) = 0;
+
+        ext_005879A0(obj, vec);
+        ext_00662880(vec, tmp);
+        ext_004026E0(vec);
+    }
+
+    void* vt = lift_field<void*>(self, 0);
+    auto dispatch = reinterpret_cast<void (__thiscall*)(void*, void*)>(
+        lift_field<void*>(vt, 0x5c));
+    dispatch(self, tmp);
+
+    strDtor(tmp);
+}
+} // namespace lift_00587A20
