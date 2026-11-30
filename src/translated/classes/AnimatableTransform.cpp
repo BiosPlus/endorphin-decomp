@@ -701,3 +701,57 @@ void fn_005884F0(void* self, void* a1, void* a2, void* a3, void* a4) {
     ext_00466910(local_obj);
 }
 } // namespace lift_005884F0
+
+// [0x005885F0] AnimatableTransform::vfunc_9_off_8 (254 bytes)
+namespace lift_005885F0 {
+extern void ext_00586540(void* self, void* arg1, void* arg2);
+extern void* ext_00466F00(void* self, const void* src);
+extern void ext_00661F70(void* self, int32_t targetKey);
+extern void ext_00586440(void* self, void* arg1);
+extern bool ext_00661E80(void* self);
+extern void ext_00466910(void* self);
+
+extern void* mem_00924FCC;
+extern void* mem_00924FF4;
+extern char mem_0095B2F0;
+
+// @name AnimatableTransform::vfunc_9_off_8
+// @class AnimatableTransform
+// @summary Dispatches to children, seeks the cursor to a target key, optionally notifies a progress/status listener with the object's name, iterates the cursor range, and copies back the temporary state.
+// @field AnimatableTransform +0x14 std::string field_0x14
+void fn_005885F0(void* self, void* a1, int32_t a2, void* a3, void* a4, void* a5) {
+    uint8_t* base = static_cast<uint8_t*>(self) - 0x08;
+    ext_00586540(base, a1, a3);
+
+    alignas(8) uint8_t local_obj[128] = {};
+    lift_field<void*>(local_obj, 0x00) = a4;
+    ext_00466F00(local_obj + 0x04, a4);
+
+    if (a5 != nullptr) {
+        alignas(8) uint8_t temp_str[32] = {};
+        using StrConcatFn = void* (__cdecl*)(void*, const char*, const void*);
+        auto str_concat = reinterpret_cast<StrConcatFn>(mem_00924FCC);
+        void* str_res = str_concat(temp_str, &mem_0095B2F0, base + 0x14);
+
+        void** vtable = *reinterpret_cast<void***>(a5);
+        using NotifyFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<NotifyFn>(vtable[3])(a5, str_res);
+
+        using StrDtorFn = void(__thiscall*)(void*);
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(temp_str);
+    }
+
+    ext_00661F70(a4, a2);
+
+    do {
+        ext_00586440(base, a4);
+        if (a5 != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(a5);
+            using StepFn = void(__thiscall*)(void*);
+            reinterpret_cast<StepFn>(vtable[0])(a5);
+        }
+    } while (ext_00661E80(a4));
+
+    ext_00466910(local_obj);
+}
+} // namespace lift_005885F0

@@ -23,7 +23,7 @@ struct AnimatableTransform_Fields {
     // +0xC   uint32_t*                renderObjectOwner_vtable  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 subobj_vtable_0xC  (evidence: 0x00402070, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0xC
     // +0x10  void* subobject_0x10 (sub-object pointer read from field_0x04 + 0x10; class unknown)  (evidence: 0x00528C50)
-    // +0x14  std::string              field_0x14  (evidence: 0x00584B60, 0x005884F0)
+    // +0x14  std::string              field_0x14  (evidence: 0x00584B60, 0x005884F0, 0x005885F0)
     // +0x30  std::string              field_0x30  (evidence: 0x00584B60)
     // +0x5C  uint8_t                  field_0x5c  (evidence: 0x005851B0)
     // +0x74  uint32_t                 field_0x74  (evidence: 0x00587520)
