@@ -3052,3 +3052,102 @@ void fn_005309F0(void* self, uint32_t flags, uint32_t x, uint32_t y) {
     ext_0065C650(lock);
 }
 } // namespace lift_005309F0
+
+// [0x00530820] sub_00530820 (288 bytes)
+namespace lift_00530820 {
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (this = object; args: key pointer, out DWORD*, flags DWORD; returns DWORD)
+extern uint32_t ext_005434F0(void* self, void* key, uint32_t* out, uint32_t flags);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+namespace {
+
+// Virtual slot helpers: byte offset from the vtable pointer, as in the original asm.
+inline void* vcall_ptr0(void* obj, std::size_t byteOff) {
+    using Fn = void* (__thiscall*)(void*);
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj);
+}
+
+inline void vcall_void0(void* obj, std::size_t byteOff) {
+    using Fn = void (__thiscall*)(void*);
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj);
+}
+
+inline void vcall_void1(void* obj, std::size_t byteOff, uint32_t arg) {
+    using Fn = void (__thiscall*)(void*, uint32_t);
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj, arg);
+}
+
+}  // namespace
+
+// @name Unknown::updateKeyedCacheUnderLock
+// @class Unknown
+// @summary Compares (p2,p3) against the cached key at self+0x14/0x18 and, if changed, updates the cache under a lock (fast path) or via helper-object dispatch (slow path).
+// @field Unknown +0x10 void* helperObj
+// @field Unknown +0x14 uint32_t keyA
+// @field Unknown +0x18 uint32_t keyB
+// @field Unknown +0x38 int32_t gateFlag
+// @field Unknown +0x4c void* latchObjA
+// @field Unknown +0x68 void* latchObjB
+// @field Unknown +0x98 CriticalSectionLock updateLock
+// @field Unknown +0x9c uint32_t cachedP1
+// @field Unknown +0xa0 uint32_t cachedP2
+// @field Unknown +0xa4 uint32_t cachedP3
+// @field Unknown +0xa8 uint8_t cachedValid
+void fn_00530820(void* self, uint32_t p1, uint32_t p2, uint32_t p3) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto field32 = [base](std::size_t off) -> uint32_t& {
+        return *reinterpret_cast<uint32_t*>(base + off);
+    };
+
+    // Nothing to do if the key pair is unchanged.
+    if (p2 == field32(0x14) && p3 == field32(0x18)) {
+        return;
+    }
+
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(base + 0x10);
+    void* lock = base + 0x98;
+
+    // Fast path: helper object flag set and (gate clear or p1 aligned to 4).
+    bool fast = obj[0x493] != 0 && (field32(0x38) == 0 || (p1 & 3) == 0);
+    if (fast) {
+        ext_0065C640(lock);
+        field32(0x9c) = p1;
+        field32(0xa0) = p2;
+        field32(0xa4) = p3;
+        *(base + 0xa8) = 1;
+        ext_0065C650(lock);
+        return;
+    }
+
+    // Slow path.
+    void* lockObj = vcall_ptr0(obj, 0x1d8);
+    ext_0065C640(lockObj);
+
+    obj = *reinterpret_cast<uint8_t**>(base + 0x10);
+    vcall_void0(obj, 0x1dc);
+
+    uint32_t flags = p1;
+    uint32_t outVal = p3;
+    void* latchA = *reinterpret_cast<void**>(base + 0x4c);
+    uint32_t r = ext_005434F0(latchA, base + 0x14, &outVal, flags);
+    if (r == 0) {
+        void* latchB = *reinterpret_cast<void**>(base + 0x68);
+        ext_005434F0(latchB, base + 0x14, &outVal, flags);
+    }
+
+    field32(0x14) = p2;
+    field32(0x18) = outVal;
+
+    obj = *reinterpret_cast<uint8_t**>(base + 0x10);
+    vcall_void0(obj, 0x1e0);
+    vcall_void1(obj, 0x158, 0);
+
+    ext_0065C650(lockObj);
+}
+} // namespace lift_00530820
