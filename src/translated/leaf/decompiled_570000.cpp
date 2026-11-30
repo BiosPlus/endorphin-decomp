@@ -4763,3 +4763,53 @@ void* fn_0057E920(void* dst, uint32_t count, const void* src) {
     return static_cast<uint8_t*>(dst) + byteOffset;
 }
 } // namespace lift_0057E920
+
+// [0x00574E60] sub_00574E60 (173 bytes)
+namespace lift_00574E60 {
+// Known callee 0x006A6E8C: thunk_MSVCR80_memset (IAT jump thunk forwarding to MSVCR80!memset.)
+extern void* ext_006A6E8C(void* dst, int value, size_t count);
+
+// IAT slots: the stored value is the imported function's address.
+extern uint32_t mem_00925094; // MSVCP80 basic_ostream<char>::write(const char*, streamsize)  [__thiscall]
+extern uint32_t mem_00924FF0; // MSVCP80 basic_string<char>::c_str() const                    [__thiscall]
+extern uint32_t mem_009252D0; // MSVCR80 strncpy                                              [__cdecl]
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string<char>::~basic_string()                  [__thiscall]
+
+// 28-byte MSVC 2005 std::string passed by value on the stack (arg1..arg7).
+struct StdStringArg {
+    uint32_t words[7];
+};
+
+using OstreamWriteFn = void* (__thiscall*)(void* self, const char* s, int n);
+using StringCStrFn   = const char* (__thiscall*)(void* self);
+using StringDtorFn   = void (__thiscall*)(void* self);
+using StrncpyFn      = char* (__cdecl*)(char* dst, const char* src, size_t n);
+
+template <typename Fn>
+inline Fn slot_as(uint32_t slot_value) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot_value));
+}
+
+// @name writeTagAndPaddedName_00574E60
+// @summary Writes a 4-byte tag, then the name (std::string, truncated or zero-padded to 28 bytes) to an ostream.
+void __stdcall fn_00574E60(void* os, StdStringArg name, int32_t tag) {
+    char buf[28];
+
+    // os.write(&tag, 4)
+    slot_as<OstreamWriteFn>(mem_00925094)(os, reinterpret_cast<const char*>(&tag), 4);
+
+    // buf = strncpy(name.c_str(), name[5]) into a 28-byte buffer, zero-padding the rest.
+    const int32_t n = static_cast<int32_t>(name.words[5]);
+    const char* src = slot_as<StringCStrFn>(mem_00924FF0)(&name);
+    slot_as<StrncpyFn>(mem_009252D0)(buf, src, static_cast<size_t>(n));
+    if (n < 28) {
+        ext_006A6E8C(buf + n, 0, static_cast<size_t>(28 - n));
+    }
+
+    // os.write(buf, 28)
+    slot_as<OstreamWriteFn>(mem_00925094)(os, buf, 28);
+
+    // ~name()
+    slot_as<StringDtorFn>(mem_00924FF4)(&name);
+}
+} // namespace lift_00574E60
