@@ -5659,3 +5659,65 @@ void* fn_0059A8F0(void* self, const std::string* name, const void* value) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
 }
 } // namespace lift_0059A8F0
+
+// [0x0059B5A0]
+namespace lift_0059B5A0 {
+extern void* ext_00466F00(void* self, const void* src);
+extern void ext_00661F70(void* self, int32_t targetKey);
+extern void* ext_004FB660(void* self, std::string name);
+extern void ext_005B0780(void* self);
+extern void ext_005A3DF0(void* self, void* a, void* b);
+extern void* ext_006619D0(void* self, const void* src);
+extern void ext_00466870(void* self);
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00924FE0;
+
+// @name Unknown::mergeRangeEntries_0059B5A0
+// @class Unknown
+// @summary Copies a base subobject into a temp, seeks the list iterator to key 1, merges each entry in the [begin,end) range with a looked-up name, then copy-assigns the temp back into the base subobject and destroys it.
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x23C uint32_t begin
+// @field Unknown +0x240 uint32_t end
+// @field Unknown +0x26C void* ownerPtr
+void fn_0059B5A0(void* self) {
+    auto noinfo = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+    (void)&mem_00924FE0;  // string copy-ctor IAT slot; replaced by std::string copy below
+    uint8_t* const obj = static_cast<uint8_t*>(self) + 0x168;
+    alignas(8) uint8_t temp[0x60] = {};
+
+    ext_00466F00(temp, obj);
+    ext_00661F70(obj, 1);
+
+    uint32_t it = lift_field<uint32_t>(self, 0x23C);
+    if (it > lift_field<uint32_t>(self, 0x240)) noinfo();
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(self, 0x240);
+        if (lift_field<uint32_t>(self, 0x23C) > end) noinfo();
+        if (it == end) break;
+        if (it >= end) noinfo();
+
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        void** vtbl = *reinterpret_cast<void***>(static_cast<uint8_t*>(elem) + 4);
+        auto getName = reinterpret_cast<const std::string* (*)(void*)>(vtbl[9]);
+        const std::string* srcName = getName(static_cast<uint8_t*>(elem) + 4);
+
+        void* const ownerPtr = lift_field<void*>(self, 0x26C);
+        void* arg = ext_004FB660(static_cast<uint8_t*>(ownerPtr) + 0x524, *srcName);
+        ext_005B0780(arg);
+
+        if (it >= lift_field<uint32_t>(self, 0x240)) noinfo();
+        void* const memVal = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640));
+        elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        ext_005A3DF0(elem, arg, memVal);
+
+        if (it >= lift_field<uint32_t>(self, 0x240)) noinfo();
+        it += 4;
+    }
+
+    ext_006619D0(obj, temp);
+    obj[0] = 1;
+    ext_00466870(temp);
+}
+} // namespace lift_0059B5A0
