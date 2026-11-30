@@ -7870,3 +7870,117 @@ void __thiscall fn_005720D0(void* self, void* os, uint32_t arg1) {
     ext_0066A760(&buf);
 }
 } // namespace lift_005720D0
+
+// [0x00571E80]
+namespace lift_00571E80 {
+// @name Unknown::writeFormattedHeader
+// @class Unknown
+// @summary Formats and writes a header line and padded column names to an output stream.
+// @field Unknown +0x08 std::string name
+// @field Unknown +0x16C uint32_t field_0x16C
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x3F0 uint32_t field_0x3F0
+// @field Unknown +0x410 int32_t field_0x410
+// @field Unknown +0x414 void* field_0x414
+// @field Unknown +0x420 void* field_0x420
+
+float __thiscall ext_00661A30(void* self);
+void* __cdecl ext_00435D00(void* os, const char* str);
+void __thiscall ext_0066A720(void* self, uint32_t count);
+void __thiscall ext_0066AA40(void* self, int32_t n, uint8_t ch);
+void* __thiscall ext_0066AA10(void* self, const char* src);
+char* __thiscall ext_0066A980(void* self, const char* src);
+void __thiscall ext_00673C20(void* iter);
+void __thiscall ext_0066A760(void* self);
+
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E5C;
+extern uint32_t mem_00925010;
+extern uint32_t mem_00987B44;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E98;
+
+struct MsvcListIter {
+    void* container;
+    void* node;
+};
+
+void __thiscall fn_00571E80(void* self, void* os) {
+    char* esi = static_cast<char*>(self);
+    uint32_t val1 = *reinterpret_cast<uint32_t*>(esi + 0x16c) + 1;
+    uint32_t val2 = *reinterpret_cast<uint32_t*>(esi + 0x170) + 1;
+    void* sub = *reinterpret_cast<void**>(esi + 0x420);
+    float fval = ext_00661A30(sub);
+
+    using OstreamInsertStrFn = void* (__cdecl*)(void*, const void*);
+    using OstreamInsertIntFn = void* (__thiscall*)(void*, int32_t);
+    using OstreamInsertFloatFn = void* (__thiscall*)(void*, float);
+    using OstreamInsertManipFn = void* (__thiscall*)(void*, uint32_t);
+    using StdStrSizeFn = uint32_t (__thiscall*)(const void*);
+    using StdStrCStrFn = const char* (__thiscall*)(const void*);
+
+    void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x959704));
+    s = reinterpret_cast<OstreamInsertStrFn>(static_cast<uintptr_t>(mem_00924E94))(s, esi + 0x8);
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x941f08));
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x959710));
+    s = reinterpret_cast<OstreamInsertIntFn>(static_cast<uintptr_t>(mem_00924E5C))(s, static_cast<int32_t>(val1));
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x941f08));
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x959720));
+    s = reinterpret_cast<OstreamInsertIntFn>(static_cast<uintptr_t>(mem_00924E5C))(s, static_cast<int32_t>(val2));
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x941f08));
+    s = ext_00435D00(s, reinterpret_cast<const char*>(0x95972c));
+    s = reinterpret_cast<OstreamInsertFloatFn>(static_cast<uintptr_t>(mem_00925010))(s, fval);
+    ext_00435D00(s, reinterpret_cast<const char*>(0x959734));
+
+    uint8_t buf1[16];
+    uint8_t buf2[16];
+    ext_0066A720(buf1, mem_00987B44);
+    ext_0066A720(buf2, mem_00987B44);
+
+    ext_0066AA40(buf1, *reinterpret_cast<int32_t*>(esi + 0x410), 0x20);
+
+    char* obj414 = *reinterpret_cast<char**>(esi + 0x414);
+    void* end_node = *reinterpret_cast<void**>(obj414 + 0x5e4);
+    MsvcListIter iter;
+    iter.container = obj414 + 0x5e0;
+    iter.node = *reinterpret_cast<void**>(end_node);
+
+    auto invalid_param = reinterpret_cast<void (__cdecl*)()>(static_cast<uintptr_t>(mem_00925134));
+    while (true) {
+        if (!iter.container || iter.container != obj414 + 0x5e0) {
+            invalid_param();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (!iter.container || iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 4)) {
+            invalid_param();
+        }
+        const void* item_str = static_cast<const char*>(iter.node) + 0xc;
+        ext_0066AA10(buf2, reinterpret_cast<const char*>(0x928b5d));
+
+        uint32_t f3f0 = *reinterpret_cast<uint32_t*>(esi + 0x3f0);
+        uint32_t width = f3f0 * 3 + 2;
+        uint32_t len = reinterpret_cast<StdStrSizeFn>(static_cast<uintptr_t>(mem_00924EAC))(item_str);
+        uint32_t pad = (width - len) >> 1;
+
+        ext_0066AA40(buf2, static_cast<int32_t>(pad), 0x20);
+        const char* cstr = reinterpret_cast<StdStrCStrFn>(static_cast<uintptr_t>(mem_00924FF0))(item_str);
+        ext_0066A980(buf2, cstr);
+        ext_0066AA40(buf2, static_cast<int32_t>(width), 0x20);
+        ext_0066A980(buf1, *reinterpret_cast<const char* const*>(buf2));
+
+        ext_00673C20(&iter);
+    }
+
+    ext_00435D00(os, *reinterpret_cast<const char* const*>(buf1));
+    void* s_end = ext_00435D00(os, reinterpret_cast<const char*>(0x9596f8));
+    reinterpret_cast<OstreamInsertManipFn>(static_cast<uintptr_t>(mem_00924E98))(s_end, mem_00924E90);
+
+    ext_0066A760(buf2);
+    ext_0066A760(buf1);
+}
+} // namespace lift_00571E80
