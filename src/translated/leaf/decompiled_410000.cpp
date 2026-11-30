@@ -7980,3 +7980,99 @@ void* __thiscall fn_0041BBF0(void* self) {
     return self;
 }
 } // namespace lift_0041BBF0
+
+// [0x00418130]
+namespace lift_00418130 {
+extern void ext_00663580();
+void fn_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str);
+
+extern void ext_006629B0();
+int fn_006629B0(void* self);
+
+extern void* ext_basic_string_assign_cstr(void* self, const char* s); // mem_00924FD4
+extern void ext_basic_string_ctor(void* self);                         // mem_00924FE8
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs); // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                         // mem_00924FF4
+extern const char* ext_basic_string_cstr(const void* self);            // mem_00924FF0
+extern int ext_cstring_compare(const void* self, const char* s);       // mem_0092449C
+extern const char* ext_cstring_get_str(const void* self);              // mem_00924300
+
+extern int mem_00924FD4;
+extern int mem_0092449C;
+extern int mem_00924FE8;
+extern int mem_00924300;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+extern int mem_00924FF0;
+
+extern const char mem_00928B5D[];
+extern const char mem_00ACAF94[];
+extern const char mem_00B59208[];
+
+// @name ResolveCompanionFile
+// @summary Splits the path at this+0x88, checks if a companion file exists on disk, and stores its path at this+0xac and base name at this+0x90.
+// @field Object +0x88 CStringA field_0x88
+// @field Object +0x90 std::string field_0x90
+// @field Object +0xac std::string field_0xac
+void fn_00418130(void* self) {
+    (void)&ext_00663580;
+    (void)&ext_006629B0;
+    (void)&mem_00924FD4;
+    (void)&mem_0092449C;
+    (void)&mem_00924FE8;
+    (void)&mem_00924300;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FF0;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* out_path = base + 0xac;
+    void* out_name = base + 0x90;
+    void* src_cstr = base + 0x88;
+
+    ext_basic_string_assign_cstr(out_path, mem_00928B5D);
+    ext_basic_string_assign_cstr(out_name, mem_00928B5D);
+
+    if (ext_cstring_compare(src_cstr, mem_00928B5D) == 0) {
+        return;
+    }
+
+    alignas(8) uint8_t drive[0x1C];
+    alignas(8) uint8_t dir[0x1C];
+    alignas(8) uint8_t fname[0x1C];
+    alignas(8) uint8_t ext[0x1C];
+
+    ext_basic_string_ctor(drive);
+    ext_basic_string_ctor(dir);
+    ext_basic_string_ctor(fname);
+    ext_basic_string_ctor(ext);
+
+    const char* raw_path = ext_cstring_get_str(src_cstr);
+    fn_00663580(raw_path, drive, dir, fname, ext);
+
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t tmp2[0x1C];
+    alignas(8) uint8_t tmp3[0x1C];
+    alignas(8) uint8_t path[0x1C];
+
+    void* p_tmp1 = ext_basic_string_concat(tmp1, drive, dir);
+    void* p_tmp2 = ext_basic_string_concat(tmp2, p_tmp1, fname);
+    void* p_tmp3 = ext_basic_string_concat(tmp3, p_tmp2, mem_00ACAF94);
+    ext_basic_string_concat(path, p_tmp3, mem_00B59208);
+
+    ext_basic_string_dtor(tmp3);
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+
+    if (static_cast<uint8_t>(fn_006629B0(path)) != 0) {
+        ext_basic_string_assign_cstr(out_path, ext_basic_string_cstr(path));
+        ext_basic_string_assign_cstr(out_name, ext_basic_string_cstr(fname));
+    }
+
+    ext_basic_string_dtor(path);
+    ext_basic_string_dtor(ext);
+    ext_basic_string_dtor(fname);
+    ext_basic_string_dtor(dir);
+    ext_basic_string_dtor(drive);
+}
+} // namespace lift_00418130

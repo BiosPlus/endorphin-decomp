@@ -203,6 +203,7 @@ struct Object_Fields {
     // +0x80  uint32_t                 payload_0x80  (evidence: 0x00709D70) // CONFLICT: multiple definitions at +0x80
     // +0x84  uint32_t                 block_1  (evidence: 0x00709CB0)
     // +0x88  uint32_t                 block_2  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x88
+    // +0x88  CStringA                 field_0x88  (evidence: 0x00418130) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint64_t                 field_0x88  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0x88
     // +0x8C  uint32_t                 block_3  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint8_t                  field_0x8C  (evidence: 0x00557380) // CONFLICT: multiple definitions at +0x8C
@@ -210,6 +211,7 @@ struct Object_Fields {
     // +0x8C  void*                    field_0x8c  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x8C
     // +0x90  uint32_t                 block_4  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x90
     // +0x90  int                      field_0x90  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x90
+    // +0x90  std::string              field_0x90  (evidence: 0x00418130) // CONFLICT: multiple definitions at +0x90
     // +0x90  uint64_t                 field_0x90  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0x90
     // +0x90  uint8_t                  field_0x90  (evidence: 0x00630540) // CONFLICT: multiple definitions at +0x90
     // +0x94  uint32_t                 block_5  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x94
@@ -231,6 +233,7 @@ struct Object_Fields {
     // +0xA8  uint8_t                  field_0xa8  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    field_0xa8  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  field_0xa9  (evidence: 0x00785E00)
+    // +0xAC  std::string              field_0xac  (evidence: 0x00418130)
     // +0xB0  uint8_t[0x14]            entries_deque  (evidence: 0x0043DAD0, 0x0043DB90) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  float                    field_0xb0  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xB0
     // +0xB4  float                    field_0xb4  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xB4
