@@ -5360,3 +5360,93 @@ uint8_t* sub_007C9BF0(uint8_t* self, uint8_t* arg2)
     return self;
 }
 } // namespace lift_007C9BF0
+
+// [0x007C9950]
+namespace lift_007C9950 {
+// @name Unknown::initDerivedObject
+// @class Unknown
+// @summary Calls base object initializer ext_007C8F80, sets vtable/metadata fields, initializes float arrays/vectors to 1.0f, 0.0f, and FLT_MAX (mem_0099D148), and returns self.
+// @field Unknown +0xa0 uint32_t field_0xa0
+// @field Unknown +0xa4 uint32_t field_0xa4
+// @field Unknown +0xa8 uint32_t field_0xa8
+// @field Unknown +0xac uint32_t field_0xac
+// @field Unknown +0xb0 uint32_t field_0xb0
+// @field Unknown +0x160 float field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 float field_0x168
+// @field Unknown +0x16c float field_0x16c
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x178 float field_0x178
+// @field Unknown +0x17c float field_0x17c
+// @field Unknown +0x180 float field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 float field_0x188
+// @field Unknown +0x18c float field_0x18c
+// @field Unknown +0x190 float field_0x190
+// @field Unknown +0x198 float field_0x198
+// @field Unknown +0x19c float field_0x19c
+// @field Unknown +0x1a0 float field_0x1a0
+// @field Unknown +0x1a4 float field_0x1a4
+// @field Unknown +0x1a8 float field_0x1a8
+// @field Unknown +0x1ac float field_0x1ac
+// @field Unknown +0x1b0 float field_0x1b0
+// @field Unknown +0x1b4 float field_0x1b4
+// @field Unknown +0x1b8 float field_0x1b8
+// @field Unknown +0x1bc float field_0x1bc
+// @field Unknown +0x1c0 float field_0x1c0
+// @field Unknown +0x1c4 float field_0x1c4
+// @field Unknown +0x1c8 float field_0x1c8
+// @field Unknown +0x1cc float field_0x1cc
+// @field Unknown +0x1d0 float field_0x1d0
+// @field Unknown +0x1d4 float field_0x1d4
+
+
+extern void ext_007C8F80(uint8_t* self, uint8_t* arg2);
+extern const uint32_t mem_0099D148;
+
+uint8_t* sub_007C9950(uint8_t* self, uint8_t* arg2) {
+    ext_007C8F80(self, arg2);
+
+    lift_field<float>(self, 0x1a4) = 1.0f;
+    lift_field<uint32_t>(self, 0xb0) = 0x7;
+    lift_field<float>(self, 0x174) = 1.0f;
+    lift_field<uint32_t>(self, 0xa0) = 0x7d3ea0;
+    lift_field<float>(self, 0x160) = 1.0f;
+    lift_field<uint32_t>(self, 0xa4) = 0x6;
+    lift_field<uint32_t>(self, 0xa8) = 0x7c97c0;
+    lift_field<uint32_t>(self, 0xac) = 0x7c9130;
+
+    lift_field<uint32_t>(self, 0x184) = 0;
+    lift_field<uint32_t>(self, 0x170) = 0;
+
+    lift_field<float>(self, 0x1a8) = 0.0f;
+    lift_field<float>(self, 0x1b4) = 0.0f;
+    lift_field<float>(self, 0x178) = 0.0f;
+    lift_field<float>(self, 0x164) = 0.0f;
+    lift_field<float>(self, 0x188) = 0.0f;
+    lift_field<float>(self, 0x198) = 0.0f;
+    lift_field<float>(self, 0x1ac) = 0.0f;
+    lift_field<float>(self, 0x1b8) = 0.0f;
+    lift_field<float>(self, 0x17c) = 0.0f;
+    lift_field<float>(self, 0x168) = 0.0f;
+    lift_field<float>(self, 0x18c) = 0.0f;
+    lift_field<float>(self, 0x19c) = 0.0f;
+    lift_field<float>(self, 0x1b0) = 0.0f;
+    lift_field<float>(self, 0x1bc) = 0.0f;
+    lift_field<float>(self, 0x180) = 0.0f;
+    lift_field<float>(self, 0x16c) = 0.0f;
+    lift_field<float>(self, 0x190) = 0.0f;
+    lift_field<float>(self, 0x1a0) = 0.0f;
+
+    float max_val = *reinterpret_cast<const float*>(&mem_0099D148);
+    lift_field<float>(self, 0x1c0) = max_val;
+    lift_field<float>(self, 0x1c4) = max_val;
+    lift_field<float>(self, 0x1c8) = max_val;
+    lift_field<float>(self, 0x1cc) = max_val;
+    lift_field<float>(self, 0x1d0) = max_val;
+    lift_field<float>(self, 0x1d4) = max_val;
+
+    return self;
+}
+} // namespace lift_007C9950
