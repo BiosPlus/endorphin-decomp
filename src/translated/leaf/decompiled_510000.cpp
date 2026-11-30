@@ -3234,3 +3234,55 @@ void* fn_0051CD30(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0051CD30
+
+// [0x00510B00] sub_00510B00 (176 bytes)
+namespace lift_00510B00 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (Thiscall copy of an 8-byte-element range [begin,end) from src into a fresh buffer owned by self; zeroes self first, and on exception destroys self and rethrows.)
+extern void* ext_0049EEE0(void* self, void* src);
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+
+// @name Unknown::copyConstruct_00510B00
+// @class Unknown
+// @summary Copy constructor: copies scalar fields from src, deep-copies the sub-range at +0x30 and the vector at +0x60, returns self.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 double field_0x10
+// @field Unknown +0x18 double field_0x18
+// @field Unknown +0x20 double field_0x20
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x30 uint8_t field_0x30[0x10]
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 double field_0x50
+// @field Unknown +0x58 double field_0x58
+// @field Unknown +0x60 uint8_t field_0x60[0x4]
+void* fn_00510B00(void* self, const void* src) {
+    // Vtable pointer for the completed object (the earlier 0x950A74 store is overwritten before any call).
+    lift_field<uint32_t>(self, 0x00) = 0x00950A9Cu;
+
+    lift_field<uint32_t>(self, 0x08) = lift_field<const uint32_t>(src, 0x08);
+    lift_field<uint32_t>(self, 0x0C) = lift_field<const uint32_t>(src, 0x0C);
+    lift_field<double>(self, 0x10) = lift_field<const double>(src, 0x10);
+    lift_field<double>(self, 0x18) = lift_field<const double>(src, 0x18);
+    lift_field<double>(self, 0x20) = lift_field<const double>(src, 0x20);
+    lift_field<uint8_t>(self, 0x28) = lift_field<const uint8_t>(src, 0x28);
+
+    // Sub-object at +0x30: copy-construct from src+0x30.
+    ext_0049EEE0(static_cast<uint8_t*>(self) + 0x30, const_cast<uint8_t*>(static_cast<const uint8_t*>(src)) + 0x30);
+
+    lift_field<uint32_t>(self, 0x40) = lift_field<const uint32_t>(src, 0x40);
+    lift_field<uint32_t>(self, 0x44) = lift_field<const uint32_t>(src, 0x44);
+    lift_field<uint32_t>(self, 0x48) = lift_field<const uint32_t>(src, 0x48);
+    lift_field<uint32_t>(self, 0x4C) = lift_field<const uint32_t>(src, 0x4C);
+    lift_field<double>(self, 0x50) = lift_field<const double>(src, 0x50);
+    lift_field<double>(self, 0x58) = lift_field<const double>(src, 0x58);
+
+    // Vector at +0x60: copy-construct from src+0x60.
+    ext_004A6970(static_cast<uint8_t*>(self) + 0x60, static_cast<const uint8_t*>(src) + 0x60);
+
+    return self;
+}
+} // namespace lift_00510B00
