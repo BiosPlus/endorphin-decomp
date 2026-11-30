@@ -6076,3 +6076,55 @@ uint8_t __stdcall fn_006BC3D0(void* obj) {
     return ext_006EA300(obj, 0);
 }
 } // namespace lift_006BC3D0
+
+// [0x006B8290]
+namespace lift_006B8290 {
+// @name CListBox::OnMouseWheel_006B8290
+// @class CListBox
+// @summary Handles mouse wheel scrolling in a list box by updating the current selection and forwarding to MFC.
+// @field CListBox +0x20 HWND m_hWnd
+
+
+extern void ext_006A5EA8(void);
+extern uintptr_t mem_00925694;
+
+using SendMessageA_fn = int32_t(__stdcall*)(void* hWnd, uint32_t Msg, uint32_t wParam, int32_t lParam);
+
+void __thiscall fn_006B8290(void* self, uint32_t nFlags, int16_t zDelta, int32_t pt_x, int32_t pt_y) {
+    (void)nFlags;
+    (void)pt_x;
+    (void)pt_y;
+
+    int32_t steps = static_cast<int32_t>(zDelta) / 120;
+    auto send_msg = reinterpret_cast<SendMessageA_fn>(mem_00925694);
+    void* hwnd = lift_field<void*>(self, 0x20);
+
+    if (zDelta > 0) {
+        int32_t cur = send_msg(hwnd, 0x188, 0, 0);
+        if (cur - steps > 0) {
+            int32_t cur2 = send_msg(hwnd, 0x188, 0, 0);
+            send_msg(hwnd, 0x186, static_cast<uint32_t>(cur2 - steps), 0);
+        } else {
+            send_msg(hwnd, 0x186, 0, 0);
+        }
+        ext_006A5EA8();
+        return;
+    }
+
+    if (zDelta < 0) {
+        int32_t cur = send_msg(hwnd, 0x188, 0, 0);
+        int32_t count = send_msg(hwnd, 0x18b, 0, 0);
+        int32_t new_sel;
+        if (cur - steps < count - 1) {
+            int32_t cur2 = send_msg(hwnd, 0x188, 0, 0);
+            new_sel = cur2 - steps;
+        } else {
+            int32_t count2 = send_msg(hwnd, 0x18b, 0, 0);
+            new_sel = count2 - 1;
+        }
+        send_msg(hwnd, 0x186, static_cast<uint32_t>(new_sel), 0);
+    }
+
+    ext_006A5EA8();
+}
+} // namespace lift_006B8290
