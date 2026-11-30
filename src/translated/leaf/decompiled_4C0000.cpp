@@ -6347,3 +6347,57 @@ void* __thiscall fn_004C9420(void* self, const void* arg0, const void* arg1, uin
     return self;
 }
 } // namespace lift_004C9420
+
+// [0x004CD3C0] sub_004CD3C0 (216 bytes)
+namespace lift_004CD3C0 {
+extern void* ext_004C31B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void ext_004CD0D0(void* self);
+extern float mem_00947340;
+
+// @name NMData::MetaBodyConstraintData::MetaBodyConstraintData
+// @class NMData::MetaBodyConstraintData
+// @summary Constructor: constructs base AnimationEventData with parameters, installs vtables, initializes constraint fields and defaults to 100000.0f, and calls vfunc_90.
+// @field NMData::MetaBodyConstraintData +0x00 uint32_t field_0x00 (vtable pointer, set to 0x9471C4)
+// @field NMData::MetaBodyConstraintData +0x04 uint32_t field_0x04 (vtable pointer, set to 0x94717C)
+// @field NMData::MetaBodyConstraintData +0x08 uint32_t field_0x08 (vtable pointer, set to 0x94713C)
+// @field NMData::MetaBodyConstraintData +0x0C uint32_t field_0x0C (vtable pointer, set to 0x9470EC)
+// @field NMData::MetaBodyConstraintData +0x150 uint32_t field_0x150 (vtable pointer, set to 0x9470D4)
+// @field NMData::MetaBodyConstraintData +0x154 uint32_t field_0x154 (vtable pointer, set to 0x9470C4)
+// @field NMData::MetaBodyConstraintData +0x158 uint32_t field_0x158 (vtable pointer, set to 0x947098)
+// @field NMData::MetaBodyConstraintData +0x180 uint32_t field_0x180 (zeroed)
+// @field NMData::MetaBodyConstraintData +0x184 uint32_t field_0x184 (set to arg2)
+// @field NMData::MetaBodyConstraintData +0x188 float field_0x188 (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x18C float field_0x18C (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x190 float field_0x190 (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x194 float field_0x194 (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x198 float field_0x198 (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x19C float field_0x19C (initialized to mem_00947340)
+// @field NMData::MetaBodyConstraintData +0x1A0 uint8_t field_0x1A0 (set to 1)
+void* fn_004CD3C0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    ext_004C31B0(self, str_arg, arg3, arg4, arg5);
+
+    lift_field<uint32_t>(self, 0x00) = 0x9471C4u;
+    lift_field<uint32_t>(self, 0x04) = 0x94717Cu;
+    lift_field<uint32_t>(self, 0x08) = 0x94713Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x9470ECu;
+    lift_field<uint32_t>(self, 0x150) = 0x9470D4u;
+    lift_field<uint32_t>(self, 0x154) = 0x9470C4u;
+    lift_field<uint32_t>(self, 0x158) = 0x947098u;
+
+    lift_field<uint32_t>(self, 0x180) = 0u;
+    lift_field<uint32_t>(self, 0x184) = arg2;
+
+    const float default_val = mem_00947340;
+    lift_field<float>(self, 0x188) = default_val;
+    lift_field<float>(self, 0x18C) = default_val;
+    lift_field<float>(self, 0x190) = default_val;
+    lift_field<float>(self, 0x194) = default_val;
+    lift_field<float>(self, 0x198) = default_val;
+    lift_field<float>(self, 0x19C) = default_val;
+
+    lift_field<uint8_t>(self, 0x1A0) = 1u;
+
+    ext_004CD0D0(self);
+    return self;
+}
+} // namespace lift_004CD3C0

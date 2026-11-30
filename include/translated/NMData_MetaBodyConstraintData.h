@@ -10,36 +10,37 @@
 // Recovered field layout for NMData::MetaBodyConstraintData:
 namespace lifted_layout {
 struct NMData_MetaBodyConstraintData_Fields {
-    // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x9471C4)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x9471C4)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vptr  (evidence: 0x004CA380, 0x004CCFB0, 0x004CD0D0) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t field_0x04 (vtable pointer, set to 0x94717C)  (evidence: 0x004CD2D0)
-    // +0x8   uint32_t field_0x08 (vtable pointer, set to 0x94713C)  (evidence: 0x004CD2D0)
-    // +0xC   uint32_t field_0x0C (vtable pointer, set to 0x9470EC)  (evidence: 0x004CD2D0)
+    // +0x4   uint32_t field_0x04 (vtable pointer, set to 0x94717C)  (evidence: 0x004CD2D0, 0x004CD3C0)
+    // +0x8   uint32_t field_0x08 (vtable pointer, set to 0x94713C)  (evidence: 0x004CD2D0, 0x004CD3C0)
+    // +0xC   uint32_t field_0x0C (vtable pointer, set to 0x9470EC)  (evidence: 0x004CD2D0, 0x004CD3C0)
     // +0x30  int                      field_0x30  (evidence: 0x004CD190)
-    // +0x150 uint32_t field_0x150 (vtable pointer, set to 0x9470D4)  (evidence: 0x004CD2D0)
-    // +0x154 uint32_t field_0x154 (vtable pointer, set to 0x9470C4)  (evidence: 0x004CD2D0)
-    // +0x158 uint32_t field_0x158 (vtable pointer, set to 0x947098)  (evidence: 0x004CD2D0)
+    // +0x150 uint32_t field_0x150 (vtable pointer, set to 0x9470D4)  (evidence: 0x004CD2D0, 0x004CD3C0)
+    // +0x154 uint32_t field_0x154 (vtable pointer, set to 0x9470C4)  (evidence: 0x004CD2D0, 0x004CD3C0)
+    // +0x158 uint32_t field_0x158 (vtable pointer, set to 0x947098)  (evidence: 0x004CD2D0, 0x004CD3C0)
     // +0x168 void*                    field_0x168  (evidence: 0x004CD0D0)
     // +0x16C uint8_t                  field_0x16c  (evidence: 0x004CD4A0)
-    // +0x180 uint32_t field_0x180     (zeroed)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x180
+    // +0x180 uint32_t field_0x180     (zeroed)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x180
     // +0x180 void*                    field_0x180  (evidence: 0x0048DE30, 0x004CD090, 0x004CE390, 0x005CF3E0) // CONFLICT: multiple definitions at +0x180
     // +0x184 uint32_t field_0x184 (set to 2)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x184
+    // +0x184 uint32_t field_0x184 (set to arg2)  (evidence: 0x004CD3C0) // CONFLICT: multiple definitions at +0x184
     // +0x184 int                      field_0x184  (evidence: 0x004A9B50, 0x004CA3D0) // CONFLICT: multiple definitions at +0x184
     // +0x188 float                    field_0x188  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x188
     // +0x188 void*                    field_0x188  (evidence: 0x004CA310, 0x004CA6A0) // CONFLICT: multiple definitions at +0x188
-    // +0x188 float field_0x188 (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x188
+    // +0x188 float field_0x188 (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x188
     // +0x18C float                    field_0x18c  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x18C
-    // +0x18C float field_0x18C (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x18C
+    // +0x18C float field_0x18C (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x18C
     // +0x190 float                    field_0x190  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x190
-    // +0x190 float field_0x190 (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x190
+    // +0x190 float field_0x190 (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x190
     // +0x194 float                    field_0x194  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x194
     // +0x194 void*                    field_0x194  (evidence: 0x004CA310, 0x004CA6A0) // CONFLICT: multiple definitions at +0x194
-    // +0x194 float field_0x194 (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x194
+    // +0x194 float field_0x194 (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x194
     // +0x198 float                    field_0x198  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x198
-    // +0x198 float field_0x198 (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x198
+    // +0x198 float field_0x198 (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x198
     // +0x19C float                    field_0x19c  (evidence: 0x004CD4A0) // CONFLICT: multiple definitions at +0x19C
-    // +0x19C float field_0x19C (initialized to mem_00947340)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x19C
-    // +0x1A0 uint8_t field_0x1A0 (set to 1)  (evidence: 0x004CD2D0) // CONFLICT: multiple definitions at +0x1A0
+    // +0x19C float field_0x19C (initialized to mem_00947340)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x19C
+    // +0x1A0 uint8_t field_0x1A0 (set to 1)  (evidence: 0x004CD2D0, 0x004CD3C0) // CONFLICT: multiple definitions at +0x1A0
     // +0x1A0 uint8_t                  field_0x1a0  (evidence: 0x004CA6A0, 0x004CD4A0) // CONFLICT: multiple definitions at +0x1A0
 };
 } // namespace lifted_layout
