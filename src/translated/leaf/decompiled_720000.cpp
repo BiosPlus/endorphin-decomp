@@ -2093,3 +2093,36 @@ extern void fn_00724C60(void* self) {
     }
 }
 } // namespace lift_00724C60
+
+// [0x0072BAF0]
+namespace lift_0072BAF0 {
+extern void* __fastcall ext_006E72A0(void* self);
+extern void* __fastcall ext_006E72D0(void* self, void* edx_unused, void* arg1);
+extern void __fastcall ext_006D2160(void* self);
+extern void __fastcall ext_006D2250(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+// @name Unknown::constructFromTempList_0072BAF0
+// @class Unknown
+// @summary Builds out_obj from a default temporary inline-buffer list, then destroys and frees the temp's items and resets its buffer; returns out_obj.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 int32_t count
+// @field Unknown +0x14 void** items
+extern void* __stdcall fn_0072BAF0(void* out_obj) {
+    alignas(4) uint8_t list[0x20]{};
+    ext_006E72A0(list);
+    ext_006E72D0(out_obj, nullptr, list);
+    lift_field<void*>(list, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x993CE0u));
+    for (int32_t i = 0; i < lift_field<int32_t>(list, 0x04); ++i) {
+        void* item = lift_field<void**>(list, 0x14)[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+    ext_006D2250(list);
+    ext_006D2160(list);
+    return out_obj;
+}
+} // namespace lift_0072BAF0
