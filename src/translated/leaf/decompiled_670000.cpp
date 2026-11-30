@@ -7460,3 +7460,32 @@ DWORD fn_0067A110(void* self, DWORD value) {
     return value;
 }
 } // namespace lift_0067A110
+
+// [0x006790C0]
+namespace lift_006790C0 {
+// @name Unknown::trimSuffixAndInsertKey_006790C0
+// @class Unknown
+// @summary Copies the first string arg into a MSVC std::string temp, trims it via fn_006624F0, inserts the second arg as key into the map at this+0x14 with the trimmed value, then destroys the value temp.
+// @field Unknown +0x14 uint8_t field_0x14
+
+void ext_006624F0(void* self);
+void* ext_005A1BA0(void* self, const void* key, const void* value);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+
+using MsvcStringCtorCopy = void(__thiscall*)(void* self, const void* other);
+using MsvcStringDtor = void(__thiscall*)(void* self);
+
+void __stdcall fn_006790C0(void* self, const void* a, const void* b) {
+    // 0x40-byte frame: string temp at +0x00, trimmed value string at +0x24.
+    uint8_t frame[0x40];
+
+    reinterpret_cast<MsvcStringCtorCopy>(mem_00924FE0)(frame, a);
+    ext_006624F0(frame + 0x24);
+
+    ext_005A1BA0(static_cast<uint8_t*>(self) + 0x14, b, frame + 0x24);
+
+    reinterpret_cast<MsvcStringDtor>(mem_00924FF4)(frame + 0x24);
+}
+} // namespace lift_006790C0
