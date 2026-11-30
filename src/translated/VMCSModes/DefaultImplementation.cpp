@@ -3013,3 +3013,133 @@ void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
     }
 }
 } // namespace lift_004FC890
+
+// [0x004FBA80] VMCSModes::DefaultImplementation::vfunc_56 (534 bytes)
+namespace lift_004FBA80 {
+// @name VMCSModes::DefaultImplementation::vfunc_56
+// @class VMCSModes::DefaultImplementation
+// @summary Finds a matching entry in a pointer vector (or a fallback list walk / fixed slot) and, if found, dispatches through self's vtable slot 0xD4 and calls ext_004FD750 with the four stack args.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+
+extern uint32_t ext_005B11F0(void* self);                       // OglRenderer::vfunc_118 (thiscall, returns object)
+extern void ext_004A6970(void* self, const void* other);        // PtrVector::PtrVector copy ctor
+extern uint8_t ext_005A6380(void* self, uint32_t arg);          // sub_005A6380 predicate (thiscall, returns al)
+extern uint32_t ext_00594000(void);                             // sub_00594000 (returns global pointer)
+extern void ext_00673C20(void* iter);                           // sub_00673C20 (advance iterator {head,cur})
+extern void ext_004667A0(void* self, uint32_t index);           // Unknown::selectIndexAndDispatch (thiscall)
+extern uint32_t ext_004FD750(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_006A5C5C(uint32_t ptr);                         // thunk_MFC80_ord_764 (free)
+extern int mem_00925134;                                        // MSVCR80!_invalid_parameter_noinfo import slot (assert-only)
+
+namespace {
+
+inline uint32_t ld(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void* ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+inline uint32_t addrOf(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Virtual call through slot at byte offset `slotOff` of `obj`'s vtable, returning uint32.
+inline uint32_t vcallRet(uint32_t obj, uint32_t slotOff) {
+    uint32_t fn = ld(ld(obj) + slotOff);
+    return reinterpret_cast<uint32_t (*)(void*)>(static_cast<uintptr_t>(fn))(ptr(obj));
+}
+
+inline void vcallVoid(uint32_t obj, uint32_t slotOff) {
+    uint32_t fn = ld(ld(obj) + slotOff);
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(fn))(ptr(obj));
+}
+
+struct Iter {
+    uint32_t head;
+    uint32_t cur;
+};
+
+} // namespace
+
+uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    (void)&mem_00925134;  // assert-only invalid-parameter paths in the original are not lifted
+    const uint32_t selfA = addrOf(self);
+
+    // Acquire the object: ecx = [[[self+8]+0x14]+0x34]; p = OglRenderer::vfunc_118(ecx); v = p->vfunc[7]()
+    const uint32_t eax0 = ld(ld(selfA + 8) + 0x14);
+    const uint32_t thisArg = ld(eax0 + 0x34);
+    const uint32_t p = ext_005B11F0(ptr(thisArg));
+    const uint32_t v = vcallRet(p, 0x1C);
+
+    // Local PtrVector copy of *v: [0]=begin, [1]=end
+    uint32_t vec[3] = {0, 0, 0};
+    ext_004A6970(vec, ptr(v));
+    const uint32_t begin = vec[0];
+    const uint32_t end = vec[1];
+
+    // Phase 1: first non-null element matching the predicate.
+    uint32_t cand = 0;
+    for (uint32_t it = begin; it != end; it += 4) {
+        if (cand != 0) {
+            continue;
+        }
+        const uint32_t e = ld(it);
+        if (e != 0 && ext_005A6380(ptr(e), a1) != 0) {
+            cand = e;
+        }
+    }
+
+    // Phase 2: walk the list rooted at W+0x18 when phase 1 found nothing.
+    if (cand == 0) {
+        const uint32_t g = ext_00594000();
+        const uint32_t w = ld(g + 0x26C);
+        const uint32_t head = w + 0x18;
+        Iter itr{head, ld(ld(w + 0x1C))};
+        uint32_t matches = 0;
+        for (;;) {
+            const uint32_t sentinelEnd = ld(head + 4);
+            if (itr.cur == sentinelEnd) {
+                break;
+            }
+            cand = 0;
+            const uint32_t e = ld(itr.cur + 0x28);
+            if (e != 0 && ext_005A6380(ptr(e), a1) != 0) {
+                matches += 1;
+                if (matches == 1) {
+                    cand = e;
+                } else {
+                    cand = 0;
+                }
+            }
+            ext_00673C20(&itr);
+        }
+
+        // Fallback: W2->+0x24 tested directly.
+        if (cand == 0) {
+            const uint32_t g2 = ext_00594000();
+            const uint32_t w2 = ld(g2 + 0x26C);
+            const uint32_t e2 = ld(w2 + 0x24);
+            if (ext_005A6380(ptr(e2), a1) != 0) {
+                cand = e2;
+            }
+        }
+    }
+
+    uint32_t result = 0;
+    if (cand != 0) {
+        ext_004667A0(ptr(ld(selfA + 4)), 1);
+        vcallVoid(selfA, 0xD4);
+        result = ext_004FD750(a1, a2, a3, a4, cand, 0);
+    }
+
+    // Release the temporary vector storage (mirrors original: frees the stored end slot).
+    if (end != 0) {
+        ext_006A5C5C(end);
+    }
+    return result;
+}
+} // namespace lift_004FBA80
