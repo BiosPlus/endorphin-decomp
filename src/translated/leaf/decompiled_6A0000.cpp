@@ -1862,3 +1862,62 @@ uint32_t fn_006ADE30(void* self, int32_t index) {
     return 0;
 }
 } // namespace lift_006ADE30
+
+// [0x006AC360] sub_006AC360 (171 bytes)
+namespace lift_006AC360 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8();
+// Known callee 0x006A6DE0: takes the value in st0 (passed as double), returns int32 in eax.
+extern int32_t ext_006A6DE0(double x);
+// Known callee 0x006AB410: thiscall(this, int32 a, int32 b).
+extern void ext_006AB410(void* self, int32_t a, int32_t b);
+// IAT slot for USER32!InvalidateRect.
+extern void* mem_00925688;
+// float 0.5 (bit pattern 0x3F000000).
+extern uint32_t mem_009324A4;
+
+using InvalidateRectFn = BOOL(__stdcall*)(void* hWnd, const void* lpRect, BOOL bErase);
+
+// @name Unknown::setRangeAndInvalidate_006AC360
+// @class Unknown
+// @summary Calls the thunk, then if flag!=0 rescales the cached value at +0xEC by newVal/oldCount, stores newVal at +0xF0, clamps +0xEC, notifies ext_006AB410, and invalidates the window at +0x20.
+// @field Unknown +0x20 HWND hWnd
+// @field Unknown +0xE4 int32_t field_0xE4
+// @field Unknown +0xEC int32_t cachedValue
+// @field Unknown +0xF0 int32_t count
+void fn_006AC360(void* self, int32_t unused0, int32_t newVal, int32_t flag) {
+    (void)unused0;
+    ext_006A5EA8();
+    if (flag == 0) {
+        return;
+    }
+
+    const int32_t oldCount = lift_field<int32_t>(self, 0xF0);
+    if (oldCount > 0) {
+        const int32_t cur = lift_field<int32_t>(self, 0xEC);
+        float frac = std::bit_cast<float>(mem_009324A4);
+        if (cur > 0) {
+            frac = static_cast<float>(static_cast<double>(cur) / static_cast<double>(oldCount));
+        }
+        const double scaled = static_cast<double>(newVal) * static_cast<double>(frac);
+        lift_field<int32_t>(self, 0xEC) = ext_006A6DE0(scaled);
+    }
+
+    lift_field<int32_t>(self, 0xF0) = newVal;
+
+    if (newVal != 0) {
+        const int32_t e4 = lift_field<int32_t>(self, 0xE4);
+        const int32_t ec = lift_field<int32_t>(self, 0xEC);
+        const int32_t sum = static_cast<int32_t>(static_cast<uint32_t>(ec) + static_cast<uint32_t>(e4));
+        if (sum > newVal) {
+            const int32_t diff = static_cast<int32_t>(static_cast<uint32_t>(newVal) - static_cast<uint32_t>(e4));
+            lift_field<int32_t>(self, 0xEC) = diff / 2;
+        }
+    }
+
+    ext_006AB410(self, newVal, flag);
+
+    void* hWnd = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x20)));
+    reinterpret_cast<InvalidateRectFn>(mem_00925688)(hWnd, nullptr, TRUE);
+}
+} // namespace lift_006AC360
