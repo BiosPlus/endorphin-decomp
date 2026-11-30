@@ -8,17 +8,28 @@
 // Recovered field layout for Elem:
 namespace lifted_layout {
 struct Elem_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00685CB0, 0x00687890)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00687890)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x00687890)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00685CB0, 0x00687890) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x00491380) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00491380, 0x00687890)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00491380, 0x00687890)
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00687890)
     // +0x10  std::string              field_0x10  (evidence: 0x00685CB0, 0x00687890)
+    // +0x18  std::string              field_0x18  (evidence: 0x00491380)
     // +0x2C  uint32_t                 field_0x2C  (evidence: 0x00685CB0)
     // +0x30  std::string              field_0x30  (evidence: 0x00685CB0)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x00491380)
+    // +0x38  uint8_t                  field_0x38  (evidence: 0x00491380)
+    // +0x3C  uint32_t                 field_0x3C  (evidence: 0x00491380)
     // +0x4C  uint32_t                 field_0x4C  (evidence: 0x00685CB0)
-    // +0x50  void*                    field_0x50  (evidence: 0x00685CB0)
+    // +0x50  uint32_t                 field_0x50  (evidence: 0x00491380) // CONFLICT: multiple definitions at +0x50
+    // +0x50  void*                    field_0x50  (evidence: 0x00685CB0) // CONFLICT: multiple definitions at +0x50
     // +0x54  std::string              field_0x54  (evidence: 0x00685CB0)
-    // +0x70  std::string              field_0x70  (evidence: 0x00685CB0)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x00491380)
+    // +0x6C  uint32_t                 field_0x6C  (evidence: 0x00491380)
+    // +0x70  std::string              field_0x70  (evidence: 0x00685CB0) // CONFLICT: multiple definitions at +0x70
+    // +0x70  void*                    field_0x70  (evidence: 0x00491380) // CONFLICT: multiple definitions at +0x70
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x00491380)
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x00491380)
     // +0x8C  uint32_t                 field_0x8C  (evidence: 0x00685CB0)
     // +0x90  uint32_t                 field_0x90  (evidence: 0x00685CB0)
     // +0x5A0 int32_t                  field_0x5a0  (evidence: 0x005963F0)

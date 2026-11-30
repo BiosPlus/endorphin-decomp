@@ -6017,3 +6017,79 @@ uint8_t* fn_00491290(uint8_t* first, uint8_t* last, uint8_t* dst) {
     return d;
 }
 } // namespace lift_00491290
+
+// [0x00491380]
+namespace lift_00491380 {
+void* __thiscall ext_004AFF30(void* self, const void* src);
+void* __thiscall ext_00505F00(void* self, const void* src);
+void* __thiscall ext_00490C80(void* self, const void* src);
+extern uint32_t mem_00924FDC;
+
+// @name copy_backward_0x7C
+// @summary Copy-assigns a range of 0x7C-byte elements backward from [first,last) into the range ending at result; returns the destination front.
+// @field Elem +0x00 uint8_t field_0x00
+// @field Elem +0x04 uint32_t field_0x04
+// @field Elem +0x08 uint32_t field_0x08
+// @field Elem +0x18 std::string field_0x18
+// @field Elem +0x34 uint32_t field_0x34
+// @field Elem +0x38 uint8_t field_0x38
+// @field Elem +0x3C uint32_t field_0x3C
+// @field Elem +0x50 uint32_t field_0x50
+// @field Elem +0x60 uint32_t field_0x60
+// @field Elem +0x6C uint32_t field_0x6C
+// @field Elem +0x70 void* field_0x70
+// @field Elem +0x74 uint32_t field_0x74
+// @field Elem +0x78 uint32_t field_0x78
+uint8_t* __cdecl fn_00491380(uint8_t* first, uint8_t* last, uint8_t* result) {
+    if (first == last) {
+        return result;
+    }
+
+    using AssignStrFn = void* (__thiscall*)(void* self, const void* other);
+    AssignStrFn assign_str = *reinterpret_cast<AssignStrFn*>(&mem_00924FDC);
+
+    uint8_t* src = last;
+    uint8_t* dst = result;
+
+    do {
+        src -= 0x7C;
+        dst -= 0x7C;
+
+        lift_field<uint8_t>(dst, 0x00) = lift_field<uint8_t>(src, 0x00);
+        lift_field<uint32_t>(dst, 0x04) = lift_field<uint32_t>(src, 0x04);
+        ext_004AFF30(dst + 0x08, src + 0x08);
+        assign_str(dst + 0x18, src + 0x18);
+        lift_field<uint32_t>(dst, 0x34) = lift_field<uint32_t>(src, 0x34);
+        lift_field<uint8_t>(dst, 0x38) = lift_field<uint8_t>(src, 0x38);
+        ext_00505F00(dst + 0x3C, src + 0x3C);
+        ext_00490C80(dst + 0x50, src + 0x50);
+        ext_004AFF30(dst + 0x60, src + 0x60);
+
+        if (dst + 0x6C != src + 0x6C) {
+            void* dst_obj = lift_field<void*>(dst, 0x70);
+            if (dst_obj != nullptr) {
+                using ReleaseFn = void(__thiscall*)(void* self, void* arg);
+                void** vtable = *reinterpret_cast<void***>(dst_obj);
+                reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(dst_obj, dst + 0x6C);
+            }
+
+            void* src_obj = lift_field<void*>(src, 0x70);
+            lift_field<void*>(dst, 0x70) = src_obj;
+
+            uint32_t tmp = 0;
+            uint32_t* val_ptr = &tmp;
+            if (src_obj != nullptr) {
+                using CloneFn = uint32_t* (__thiscall*)(void* self, uint32_t* out, const void* arg);
+                void** vtable = *reinterpret_cast<void***>(src_obj);
+                val_ptr = reinterpret_cast<CloneFn>(vtable[0x70 / 4])(src_obj, &tmp, src + 0x6C);
+            }
+            lift_field<uint32_t>(dst, 0x6C) = *val_ptr;
+        }
+
+        lift_field<uint32_t>(dst, 0x74) = lift_field<uint32_t>(src, 0x74);
+        lift_field<uint32_t>(dst, 0x78) = lift_field<uint32_t>(src, 0x78);
+    } while (src != first);
+
+    return dst;
+}
+} // namespace lift_00491380
