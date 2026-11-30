@@ -5685,3 +5685,80 @@ void fn_00405E30(void* self) {
     sendMsg(lift_field<void*>(self, 0x190), TCM_SETITEMA, curSel, reinterpret_cast<intptr_t>(&tcItem));
 }
 } // namespace lift_00405E30
+
+// [0x00406940] sub_00406940 (386 bytes)
+namespace lift_00406940 {
+extern void ext_004065D0(void* self);
+extern void* ext_00406090(const void* first, const void* last, void* dest);
+extern void ext_004026B0(void* self, void* first, void* last);
+extern uint32_t ext_00401AC0(void* self);
+extern void* ext_00406290(const void* first, const void* last, void* dest);
+extern void* ext_00406480(void* self, const void* first, const void* last, void* out);
+extern void ext_006A5C5C(void* ptr);
+extern bool ext_00402480(void* self, uint32_t n);
+
+namespace {
+
+constexpr std::ptrdiff_t kEntrySize = 28;
+
+int32_t spanCount(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kEntrySize);
+}
+
+} // namespace
+
+// @name StringVector::assign_00406940
+// @class StringVector
+// @summary Copy-assigns a 28-byte std::string vector from other (self != other): clears on empty source, reuses or reallocates storage otherwise, and returns self.
+// @field StringVector +0x04 uint8_t* entriesBegin
+// @field StringVector +0x08 uint8_t* entriesEnd
+// @field StringVector +0x0C uint8_t* entriesCap
+void* fn_00406940(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(other, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(other, 0x08);
+    if (srcBegin == nullptr || spanCount(srcBegin, srcEnd) == 0) {
+        ext_004065D0(self);
+        return self;
+    }
+    const uint32_t srcCount = static_cast<uint32_t>(spanCount(srcBegin, srcEnd));
+
+    uint8_t*& dstBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& dstEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& dstCap = lift_field<uint8_t*>(self, 0x0C);
+
+    const uint32_t dstSize = static_cast<uint32_t>(spanCount(dstBegin, dstEnd));
+    if (srcCount <= dstSize) {
+        void* const dest = ext_00406090(srcBegin, srcEnd, dstBegin);
+        ext_004026B0(self, dest, dstEnd);
+        dstEnd = dstBegin + static_cast<std::ptrdiff_t>(srcCount) * kEntrySize;
+        return self;
+    }
+
+    const uint32_t dstCapCount = static_cast<uint32_t>(spanCount(dstBegin, dstCap));
+    if (srcCount <= dstCapCount) {
+        const uint32_t n = ext_00401AC0(self);
+        uint8_t* const mid = srcBegin + static_cast<std::ptrdiff_t>(n) * kEntrySize;
+        ext_00406290(srcBegin, mid, dstBegin);
+        dstEnd = static_cast<uint8_t*>(ext_00406480(self, mid, srcEnd, dstEnd));
+        return self;
+    }
+
+    if (dstBegin != nullptr) {
+        ext_004026B0(self, dstBegin, dstEnd);
+        ext_006A5C5C(dstBegin);
+    }
+
+    const uint32_t n = ext_00401AC0(other);
+    if (ext_00402480(self, n)) {
+        dstEnd = static_cast<uint8_t*>(ext_00406480(self, srcBegin, srcEnd, dstBegin));
+    }
+    return self;
+}
+} // namespace lift_00406940
