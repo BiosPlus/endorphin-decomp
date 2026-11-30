@@ -3520,3 +3520,65 @@ uint8_t __thiscall fn_00724260(void* self) {
     return 1;
 }
 } // namespace lift_00724260
+
+// [0x007221A0] sub_007221A0 (304 bytes)
+namespace lift_007221A0 {
+// Known callee 0x006CA020: Unknown::getEntryPtr (Returns self->field_0x20[n / 100] + 40 * (n % 25), using signed division/modulo on the int argument n.)
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t __thiscall ext_006CA6A0(void* self);
+// Known callee 0x006C9E80: sub_006C9E80 (Getter returning float field at offset +0x0.)
+extern float __thiscall ext_006C9E80(void* self);
+// Known callee 0x006C9F00: Unknown::GetField0x08Pair (Copies the two DWORDs at this+0x08 and this+0x0C into the caller-supplied out buffer and returns it.)
+extern DWORD* __thiscall ext_006C9F00(void* self, DWORD* out);
+// Known callee 0x006DBE10: Unknown::subInt64IntoArg_006DBE10 (Computes *arg = *self - *arg as a 64-bit subtraction and returns arg.)
+extern void* __thiscall ext_006DBE10(void* self, DWORD unused, void* arg);
+// Known callee 0x006DADE0: DivideQwordByConstant (Loads int64 at *self, divides by constant 0x0000000AC0E8D7B0, returns quotient as double.)
+extern double __thiscall ext_006DADE0(void* self);
+
+// @name Unknown::neighborSlopeRatioPair
+// @class Unknown
+// @summary For entry n of a table at self, computes float-delta / int64-span ratios against the next (n+1) and previous (n-1) entries, stores them into out0/out1, and propagates the boundary value.
+void fn_007221A0(void* a1, void* a2, void* self, int32_t n) {
+    void* const cur = ext_006CA020(self, n);
+    const int32_t last = ext_006CA6A0(self) - 1;
+
+    if (n < last) {
+        void* const next = ext_006CA020(self, n + 1);
+        const float fNext = ext_006C9E80(next);
+        const float fCur = ext_006C9E80(cur);
+        const float delta = fNext - fCur;
+
+        DWORD tCur[2];
+        DWORD tNext[2];
+        ext_006C9F00(cur, tCur);
+        ext_006C9F00(next, tNext);
+        ext_006DBE10(tNext, 0u, tCur);   // tCur = next - cur (int64)
+        const double span = ext_006DADE0(tCur);
+        const double ratio = static_cast<double>(delta) / span;
+        memcpy(a2, &ratio, sizeof(ratio));
+    }
+
+    if (n > 0) {
+        void* const prev = ext_006CA020(self, n - 1);
+        const float fCur = ext_006C9E80(cur);
+        const float fPrev = ext_006C9E80(prev);
+        const float delta = fCur - fPrev;
+
+        DWORD tPrev[2];
+        DWORD tCur[2];
+        ext_006C9F00(prev, tPrev);
+        ext_006C9F00(cur, tCur);
+        ext_006DBE10(tCur, 0u, tPrev);   // tPrev = cur - prev (int64)
+        const double span = ext_006DADE0(tPrev);
+        const double ratio = static_cast<double>(delta) / span;
+        memcpy(a1, &ratio, sizeof(ratio));
+    }
+
+    if (n == 0) {
+        memcpy(a1, a2, sizeof(double));
+    } else if (n == last) {
+        memcpy(a2, a1, sizeof(double));
+    }
+}
+} // namespace lift_007221A0
