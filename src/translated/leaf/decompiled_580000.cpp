@@ -6454,3 +6454,65 @@ void* fn_00582010(void* self) {
     return self;
 }
 } // namespace lift_00582010
+
+// [0x0058A6D0]
+namespace lift_0058A6D0 {
+extern void ext_00672080(void* self, float value);
+extern void ext_006944D0(void* self, void* src);
+extern void ext_00672150(void* self, void* quat);
+
+// @name sub_0058A6D0
+// @summary Reads a quaternion and three float channels from field_0x04->vfunc_3(arg0) and dispatches them via vfunc_41 to slots at +0x124, +0x10c, +0x114, and +0x11c.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x10c void* field_0x10c
+// @field Unknown +0x110 void* field_0x110
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0x118 void* field_0x118
+// @field Unknown +0x11c void* field_0x11c
+// @field Unknown +0x120 void* field_0x120
+// @field Unknown +0x124 void* field_0x124
+// @field Unknown +0x128 void* field_0x128
+void __thiscall fn_0058A6D0(void* self, void* arg0) {
+    struct TempPair {
+        void* field_0x00;
+        void* field_0x04;
+    };
+
+    using GetDataFn = void* (__thiscall*)(void* self, void* arg);
+    using DispatchFn = void (__thiscall*)(void* self, void* slot, void* pair);
+    using ReleaseFn = void (__thiscall*)(void* self, void* pair);
+
+    void* field04Ptr = reinterpret_cast<char*>(self) + 0x04;
+    auto getData = [&]() -> void* {
+        void* field04Obj = lift_field<void*>(self, 0x04);
+        void** field04Vt = *reinterpret_cast<void***>(field04Obj);
+        return reinterpret_cast<GetDataFn>(field04Vt[3])(field04Ptr, arg0);
+    };
+
+    auto dispatchAndRelease = [](void* target, void* slotPtr, TempPair& pair) {
+        void** targetVt = *reinterpret_cast<void***>(target);
+        reinterpret_cast<DispatchFn>(targetVt[41])(target, slotPtr, &pair);
+        if (pair.field_0x04 != nullptr) {
+            void** heldVt = *reinterpret_cast<void***>(pair.field_0x04);
+            reinterpret_cast<ReleaseFn>(heldVt[30])(pair.field_0x04, &pair);
+        }
+    };
+
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_006944D0(quat, getData());
+
+    TempPair temp{nullptr, nullptr};
+    ext_00672150(&temp, quat);
+    dispatchAndRelease(lift_field<void*>(self, 0x128), reinterpret_cast<char*>(self) + 0x124, temp);
+
+    const uintptr_t dataOffsets[3] = {0x30, 0x34, 0x38};
+    const uintptr_t slotOffsets[3] = {0x10c, 0x114, 0x11c};
+    for (int i = 0; i < 3; ++i) {
+        float value = lift_field<float>(getData(), dataOffsets[i]);
+        ext_00672080(&temp.field_0x04, value);
+        void* slotPtr = reinterpret_cast<char*>(self) + slotOffsets[i];
+        void* target = lift_field<void*>(self, slotOffsets[i] + 4);
+        dispatchAndRelease(target, slotPtr, temp);
+    }
+}
+} // namespace lift_0058A6D0
