@@ -107,3 +107,91 @@ int fn_005467E0(void* self, uint32_t /*arg1*/, uint32_t arg2) {
     return 1;
 }
 } // namespace lift_005467E0
+
+// [0x00546870]
+namespace lift_00546870 {
+// @name RotateTool::vfunc_32
+// @class RotateTool
+// @summary Snapshots the 4x4 block at +0x44, refreshes it via ext_00543470, compares the Vec3 terms of old and new snapshots (ext_004F9950 + ext_00546570), then either restores the cached +0xD4..+0xDC values into the block at +0x04 or resets it to the identity; the optional object at +0x88 may override the block with identity.
+// @field RotateTool +0x00 void* vtable
+// @field RotateTool +0x04 float[16] field_0x04
+// @field RotateTool +0x44 float[16] field_0x44
+// @field RotateTool +0x88 void* field_0x88
+// @field RotateTool +0xD4 float field_0xD4
+// @field RotateTool +0xD8 float field_0xD8
+// @field RotateTool +0xDC float field_0xDC
+// @field RotateTool +0xE0 float field_0xE0
+// @field RotateTool +0xE4 uint8_t field_0xE4
+// @field RotateTool +0xE6 uint8_t field_0xE6
+
+extern void ext_00543470(void* self);
+extern float* ext_004F9950(void* self, float* out);
+extern bool ext_00546570(const float* self, const float* other);
+
+template <typename T>
+static T& fld(void* base, std::size_t off) {
+    return *reinterpret_cast<T*>(static_cast<unsigned char*>(base) + off);
+}
+
+static void* vtable_slot(void* obj, std::size_t byteOff) {
+    return *reinterpret_cast<void**>(static_cast<unsigned char*>(obj) + byteOff);
+}
+
+typedef uint8_t (__thiscall *VFuncRetByte)(void* self);
+
+void RotateTool_vfunc_32(void* self) {
+    unsigned char* obj = static_cast<unsigned char*>(self);
+
+    float copy1[16];
+    std::memcpy(copy1, obj + 0x44, sizeof(copy1));
+    ext_00543470(self);
+    float copy2[16];
+    std::memcpy(copy2, obj + 0x44, sizeof(copy2));
+
+    float outA[4];
+    float outB[4];
+    float* a = ext_004F9950(copy1, outA);
+    float* b = ext_004F9950(copy2, outB);
+    const bool changed = ext_00546570(b, a);
+
+    bool reset = (fld<uint8_t>(self, 0xE4) != 0) || (fld<uint8_t>(self, 0xE6) != 0);
+    if (!reset) {
+        void* vt = *reinterpret_cast<void**>(obj);
+        VFuncRetByte slot = reinterpret_cast<VFuncRetByte>(vtable_slot(vt, 0x38));
+        reset = slot(self) != 0;
+    }
+
+    float* block = reinterpret_cast<float*>(obj + 0x04);
+    if (!reset) {
+        if (!changed) {
+            std::memcpy(obj + 0x04, obj + 0x44, sizeof(float) * 16);
+        }
+        fld<float>(self, 0xD4) = block[12];
+        fld<float>(self, 0xD8) = block[13];
+        fld<float>(self, 0xDC) = block[14];
+        fld<float>(self, 0xE0) = 1.0f;
+    } else {
+        block[12] = fld<float>(self, 0xD4);
+        block[13] = fld<float>(self, 0xD8);
+        block[14] = fld<float>(self, 0xDC);
+        block[15] = 1.0f;
+        fld<uint8_t>(self, 0xE6) = 0;
+    }
+
+    void* target = fld<void*>(self, 0x88);
+    if (target != nullptr) {
+        VFuncRetByte slot = reinterpret_cast<VFuncRetByte>(vtable_slot(*reinterpret_cast<void**>(target), 0x2C));
+        if (slot(target) == 0) {
+            block[0] = 1.0f;
+            block[1] = 0.0f;
+            block[2] = 0.0f;
+            block[4] = 0.0f;
+            block[5] = 1.0f;
+            block[6] = 0.0f;
+            block[8] = 0.0f;
+            block[9] = 0.0f;
+            block[10] = 1.0f;
+        }
+    }
+}
+} // namespace lift_00546870
