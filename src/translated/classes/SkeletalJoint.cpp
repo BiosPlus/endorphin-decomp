@@ -634,3 +634,126 @@ void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
     reinterpret_cast<VFunc0xCC>(vtable_s[0xCC / 4])(s, a0);
 }
 } // namespace lift_00650320
+
+// [0x0064FBD0]
+namespace lift_0064FBD0 {
+// @name SkeletalJoint::vfunc_51
+// @class SkeletalJoint
+// @summary Applies joint dimension, limit, and drive parameters from a source descriptor to the joint's physics body.
+// @field SkeletalJoint +0x64 void* field_0x64
+
+
+extern void __fastcall ext_0065F440(void* self);
+extern uint32_t __cdecl ext_007C59B0(void* self);
+extern void __cdecl ext_007C5AB0(void* self, uint32_t value);
+extern void __thiscall ext_0064F9B0(void* self, void* param, float* out1, float* out2, float* out3, uint32_t a4, uint32_t a5);
+extern void __cdecl ext_007C5AC0(void* self, float value);
+extern void __cdecl ext_007C5B30(void* self, float value);
+extern void __cdecl ext_007C5B50(void* self, float value);
+extern uint32_t __cdecl ext_007C5900(void* self);
+extern void __cdecl ext_007C5A30(void* self, uint32_t value);
+extern void __cdecl ext_007C5AD0(void* self, float value);
+extern void __cdecl ext_007C6310(void* self, float value);
+extern void __cdecl ext_007C6320(void* self, float value);
+extern void __cdecl ext_007C5A50(void* self, float value);
+extern void __cdecl ext_007C5AF0(void* self, float value);
+extern void __cdecl ext_007C5B40(void* self, float value);
+extern void __cdecl ext_007C5B60(void* self, float value);
+extern void __cdecl ext_007C5A70(void* self, float value);
+extern void __cdecl ext_007C5B10(void* self, float value);
+extern void __cdecl ext_007C5A90(void* self, float value);
+
+static bool check_sub_flag(void* sub, uint32_t a, uint32_t b) {
+    uint8_t temp[16];
+    void** vtable = *reinterpret_cast<void***>(sub);
+    using VFunc118 = void* (__thiscall*)(void*, void*, uint32_t, uint32_t);
+    void* res = reinterpret_cast<VFunc118>(vtable[0x118 / 4])(sub, temp, a, b);
+    bool flag = (*reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(res) + 4)) != 0;
+    ext_0065F440(temp);
+    return flag;
+}
+
+static bool has_channel(void* sub, uint32_t channel) {
+    void** vtable = *reinterpret_cast<void***>(sub);
+    using VFunc130 = bool (__thiscall*)(void*, uint32_t);
+    return reinterpret_cast<VFunc130>(vtable[0x130 / 4])(sub, channel);
+}
+
+extern void __thiscall fn_0064FBD0(void* self, void* param) {
+    void* sub = lift_field<void*>(param, 0x17c);
+
+    if (has_channel(sub, 2)) {
+        if (check_sub_flag(sub, 3, 0)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5AB0(body, ext_007C59B0(body) | 0x700);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 3, 0);
+            body = lift_field<void*>(self, 0x64);
+            ext_007C5AC0(body, v1);
+            ext_007C5B30(lift_field<void*>(self, 0x64), v2);
+            ext_007C5B50(lift_field<void*>(self, 0x64), v3);
+        }
+        if (check_sub_flag(sub, 3, 1)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5A30(body, ext_007C5900(body) | 0x700);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 3, 1);
+            ext_007C5AC0(lift_field<void*>(self, 0x64), v1);
+        }
+    }
+
+    if (has_channel(sub, 0)) {
+        if (check_sub_flag(sub, 0, 0)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5AB0(body, ext_007C59B0(body) | 0x1);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 0, 0);
+            ext_007C5AD0(lift_field<void*>(self, 0x64), v1);
+            ext_007C6310(lift_field<void*>(self, 0x64), v2);
+            ext_007C6320(lift_field<void*>(self, 0x64), v3);
+        }
+        if (check_sub_flag(sub, 0, 1)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5A30(body, ext_007C5900(body) | 0x1);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 0, 1);
+            ext_007C5A50(lift_field<void*>(self, 0x64), v1);
+        }
+    }
+
+    if (has_channel(sub, 1)) {
+        if (check_sub_flag(sub, 1, 0)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5AB0(body, ext_007C59B0(body) | 0x6);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 1, 0);
+            ext_007C5AF0(lift_field<void*>(self, 0x64), v1);
+            ext_007C5B40(lift_field<void*>(self, 0x64), v2);
+            ext_007C5B60(lift_field<void*>(self, 0x64), v3);
+        }
+        if (check_sub_flag(sub, 1, 1)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5A30(body, ext_007C5900(body) | 0x6);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 1, 1);
+            ext_007C5A70(lift_field<void*>(self, 0x64), v1);
+        }
+        if (check_sub_flag(sub, 2, 0)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5AB0(body, ext_007C59B0(body) | 0x6);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 2, 0);
+            ext_007C5B10(lift_field<void*>(self, 0x64), v1);
+            ext_007C5B40(lift_field<void*>(self, 0x64), v2);
+            ext_007C5B60(lift_field<void*>(self, 0x64), v3);
+        }
+        if (check_sub_flag(sub, 2, 1)) {
+            void* body = lift_field<void*>(self, 0x64);
+            ext_007C5A30(body, ext_007C5900(body) | 0x6);
+            float v1, v2, v3;
+            ext_0064F9B0(self, param, &v1, &v2, &v3, 2, 1);
+            ext_007C5A90(lift_field<void*>(self, 0x64), v1);
+        }
+    }
+}
+} // namespace lift_0064FBD0
