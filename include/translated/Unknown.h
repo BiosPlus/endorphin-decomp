@@ -800,6 +800,7 @@ struct Unknown_Fields {
     // +0xC   std::string field_0x0c (read only by the unwind funclet fn_00432880_unwind)  (evidence: 0x00432880) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    handles  (evidence: 0x0067B1F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    head  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0c (source end pointer; data read backwards from here)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 index  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0xC
     // +0xC   char[64]                 inlineBuf  (evidence: 0x006B9A00) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    inner  (evidence: 0x007155B0, 0x0071C430) // CONFLICT: multiple definitions at +0xC
@@ -893,6 +894,7 @@ struct Unknown_Fields {
     // +0x10  int32_t                  childCountB  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    container  (evidence: 0x004B4EE0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 count  (evidence: 0x00796660, 0x007C1F90) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t field_0x10 (already-consumed byte count)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   data_10  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float field_0x10 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t*                 entries  (evidence: 0x0077F620) // CONFLICT: multiple definitions at +0x10
@@ -1267,6 +1269,7 @@ struct Unknown_Fields {
     // +0x1C  uint32_t                 rangeEnd  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    selfLink  (evidence: 0x007B2220) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  SrcStream*               src  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void* field_0x1c (pointer to RingBuffer state)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              str1  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 stringPairsHead  (evidence: 0x004F0430) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t                  subobj_0x1C  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x1C
@@ -1289,6 +1292,7 @@ struct Unknown_Fields {
     // +0x20  int32_t                  count  (evidence: 0x004BB6C0, 0x00517600, 0x0060ACD0, 0x006DE5F0, 0x006DE690, 0x006DE720) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 count  (evidence: 0x0050B9B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t field_0x20 (entry count)  (evidence: 0x006DE770) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void* field_0x20 (allocator callback: void* (void* ctx, uint32_t size, uint32_t count))  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  embeddedBuffer  (evidence: 0x006DEAB0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 embedded_array_data_ptr  (evidence: 0x006E99C0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::uint32_t*           entries  (evidence: 0x006FDF90) // CONFLICT: multiple definitions at +0x20
@@ -1396,6 +1400,7 @@ struct Unknown_Fields {
     // +0x28  float                    a_col2_row2  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  arrayB  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::uint32_t            cachedEnd  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void* field_0x28 (opaque context passed to allocator callback)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0x28
     // +0x28  void**                   data_28  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  defaultCount  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    delegate_ptr  (evidence: 0x006275A0) // CONFLICT: multiple definitions at +0x28

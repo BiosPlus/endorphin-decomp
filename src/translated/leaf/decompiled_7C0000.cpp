@@ -3988,3 +3988,110 @@ void fn_007C9F60(const void* a, const void* src, const void* b, void* out) {
     }
 }
 } // namespace lift_007C9F60
+
+// [0x007C1480] sub_007C1480 (288 bytes)
+namespace lift_007C1480 {
+// @name Unknown::appendToRingWindow_007C1480
+// @class Unknown
+// @summary Lazily allocates the ring buffer at ctx->+0x1c through callback ctx->+0x20 (size 1<<ring.log2, returns 1 on failure), then appends up to n bytes from ctx->+0x0c (minus already-consumed ctx->+0x10) into the power-of-two ring, wrapping write index and tracking fill count; returns 0 on success.
+// @field Unknown +0x0c void* field_0x0c (source end pointer; data read backwards from here)
+// @field Unknown +0x10 uint32_t field_0x10 (already-consumed byte count)
+// @field Unknown +0x1c void* field_0x1c (pointer to RingBuffer state)
+// @field Unknown +0x20 void* field_0x20 (allocator callback: void* (void* ctx, uint32_t size, uint32_t count))
+// @field Unknown +0x28 void* field_0x28 (opaque context passed to allocator callback)
+// @field RingBuffer +0x1c uint32_t field_0x1c (log2 of capacity)
+// @field RingBuffer +0x20 uint32_t field_0x20 (capacity in bytes; 0 means uninitialized)
+// @field RingBuffer +0x24 uint32_t field_0x24 (fill count, saturates at capacity)
+// @field RingBuffer +0x28 uint32_t field_0x28 (write index)
+// @field RingBuffer +0x2c void* field_0x2c (buffer pointer)
+//
+// Notes:
+//   The original uses `rep movsd` then `rep movsb` for copies; rep_movs_forward
+//   reproduces that forward, dword-then-byte order so overlapping ranges behave
+//   the same. Shift counts are masked to 5 bits, as x86 `shl` does.
+
+namespace lift_007C1480 {
+
+namespace {
+
+using AllocFn = void* (*)(void* ctx, uint32_t size, uint32_t count);
+
+// Forward copy equivalent to x86 `rep movsd` (count / 4 dwords) followed by `rep movsb` (count % 4 bytes).
+inline void rep_movs_forward(uint8_t* dst, const uint8_t* src, uint32_t count) {
+    const uint32_t dwords = count >> 2;
+    for (uint32_t i = 0; i < dwords; ++i) {
+        std::memcpy(dst + 4u * i, src + 4u * i, 4);
+    }
+    const uint32_t base = dwords * 4u;
+    const uint32_t tail = count & 3u;
+    for (uint32_t i = 0; i < tail; ++i) {
+        dst[base + i] = src[base + i];
+    }
+}
+
+} // namespace
+
+int fn_007C1480(void* self, uint32_t n) {
+    void* ring = lift_field<void*>(self, 0x1c);
+
+    // Lazily allocate the ring buffer on first use.
+    if (lift_field<void*>(ring, 0x2c) == nullptr) {
+        const uint32_t log2_cap = lift_field<uint32_t>(ring, 0x1c);
+        const AllocFn alloc = reinterpret_cast<AllocFn>(lift_field<void*>(self, 0x20));
+        void* buf = alloc(lift_field<void*>(self, 0x28), 1u << (log2_cap & 31u), 1u);
+        lift_field<void*>(ring, 0x2c) = buf;
+        if (buf == nullptr) {
+            return 1;
+        }
+    }
+
+    // Initialize capacity-related state if it has not been set yet.
+    if (lift_field<uint32_t>(ring, 0x20) == 0) {
+        const uint32_t log2_cap = lift_field<uint32_t>(ring, 0x1c);
+        lift_field<uint32_t>(ring, 0x28) = 0;
+        lift_field<uint32_t>(ring, 0x24) = 0;
+        lift_field<uint32_t>(ring, 0x20) = 1u << (log2_cap & 31u);
+    }
+
+    const uint32_t capacity = lift_field<uint32_t>(ring, 0x20);
+    const uint32_t consumed = lift_field<uint32_t>(self, 0x10);
+    uint8_t* const src_end = static_cast<uint8_t*>(lift_field<void*>(self, 0x0c));
+    uint8_t* const buf = static_cast<uint8_t*>(lift_field<void*>(ring, 0x2c));
+    const uint32_t rem = n - consumed;
+
+    // At least one full window is available: copy the last `capacity` bytes and reset.
+    if (rem >= capacity) {
+        rep_movs_forward(buf, src_end - capacity, capacity);
+        lift_field<uint32_t>(ring, 0x28) = 0;
+        lift_field<uint32_t>(ring, 0x24) = capacity;
+        return 0;
+    }
+
+    // Partial fill: copy as much as fits before the end of the ring.
+    const uint32_t wpos = lift_field<uint32_t>(ring, 0x28);
+    const uint32_t avail = capacity - wpos;
+    const uint32_t chunk = (avail <= rem) ? avail : rem;
+    rep_movs_forward(buf + wpos, src_end - rem, chunk);
+
+    const uint32_t rem2 = rem - chunk;
+    if (rem2 != 0) {
+        // Wrap around: the remainder goes to the start of the ring.
+        rep_movs_forward(buf, src_end - rem2, rem2);
+        lift_field<uint32_t>(ring, 0x28) = rem2;
+        lift_field<uint32_t>(ring, 0x24) = capacity;
+        return 0;
+    }
+
+    const uint32_t newpos = wpos + chunk;
+    lift_field<uint32_t>(ring, 0x28) = newpos;
+    if (newpos == capacity) {
+        lift_field<uint32_t>(ring, 0x28) = 0;
+    }
+    if (lift_field<uint32_t>(ring, 0x24) < capacity) {
+        lift_field<uint32_t>(ring, 0x24) += chunk;
+    }
+    return 0;
+}
+
+} // namespace lift_007C1480
+} // namespace lift_007C1480
