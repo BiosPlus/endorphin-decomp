@@ -9585,3 +9585,61 @@ void* __thiscall fn_0055DB00(void* self, const void* arg0, void* out) {
     return out;
 }
 } // namespace lift_0055DB00
+
+// [0x00554F40]
+namespace lift_00554F40 {
+extern float mem_00957754;
+
+extern bool __thiscall ext_0067C170(void* self, void* outAxis, float* outAngle, void* other);
+extern void __thiscall ext_0067DF30(void* self, float a1, float a2, float a3, float a4);
+extern void __thiscall ext_0067E990(void* self, void* other);
+
+// @name alignObjectToVector_00554F40
+// @summary Aligns an object's transform matrix to a target vector with an optional axis-mode 90-degree rotation.
+// @field unknown +0x420 uint32_t field_0x420
+void __thiscall fn_00554F40(void* self, void* obj, void* targetVec, int mode) {
+    if (!obj) {
+        return;
+    }
+
+    void* sub17c = *reinterpret_cast<void**>(reinterpret_cast<char*>(obj) + 0x17c);
+    if (!sub17c) {
+        return;
+    }
+
+    uint32_t ctx = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 0x420);
+    void* sub17cBase = reinterpret_cast<char*>(sub17c) + 0x4;
+    using GetMatFn = void* (__thiscall*)(void*, uint32_t);
+
+    (*reinterpret_cast<GetMatFn**>(sub17cBase))[3](sub17cBase, ctx);
+    void* mat = (*reinterpret_cast<GetMatFn**>(sub17cBase))[3](sub17cBase, *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 0x420));
+
+    float axis[3] = {0.0f, 0.0f, 0.0f};
+    float angle = 0.0f;
+
+    void* objBase = reinterpret_cast<char*>(obj) + 0x4;
+    void* srcMat = (*reinterpret_cast<GetMatFn**>(objBase))[5](objBase, *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 0x420));
+    std::memcpy(mat, srcMat, 64);
+
+    ext_0067C170(mat, axis, &angle, targetVec);
+    ext_0067DF30(mat, axis[0], axis[1], axis[2], angle);
+
+    if (mode == 2) {
+        float* m = reinterpret_cast<float*>(mat);
+        ext_0067DF30(mat, m[8], m[9], m[10], mem_00957754);
+    } else if (mode == 3) {
+        float* m = reinterpret_cast<float*>(mat);
+        ext_0067DF30(mat, m[4], m[5], m[6], mem_00957754);
+    }
+
+    void* mat2 = (*reinterpret_cast<GetMatFn**>(objBase))[5](objBase, *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 0x420));
+    ext_0067E990(mat, mat2);
+
+    void* sub180 = *reinterpret_cast<void**>(reinterpret_cast<char*>(obj) + 0x180);
+    if (sub180) {
+        void* sub180Base = reinterpret_cast<char*>(sub180) + 0x4;
+        void* dstMat = (*reinterpret_cast<GetMatFn**>(sub180Base))[3](sub180Base, *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 0x420));
+        std::memcpy(dstMat, mat, 64);
+    }
+}
+} // namespace lift_00554F40

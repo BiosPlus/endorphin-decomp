@@ -188,6 +188,7 @@ struct unknown_Fields {
     // +0x308 uint8_t[28]              field_0x308  (evidence: 0x0040BC70)
     // +0x324 uint8_t[28]              field_0x324  (evidence: 0x0040BC70)
     // +0x340 uint8_t[28]              field_0x340  (evidence: 0x0040BC70)
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00554F40)
     // +0x458 std::string              field_0x458  (evidence: 0x00410390)
     // +0x748 uint8_t[32]              field_0x748  (evidence: 0x0044DBF0)
     // +0x768 void*                    field_0x768  (evidence: 0x0044DBF0, 0x00450220)
