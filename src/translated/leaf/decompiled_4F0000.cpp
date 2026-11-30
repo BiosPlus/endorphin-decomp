@@ -3580,3 +3580,107 @@ uint32_t* __thiscall sub_004F02C0(void* self, const uint32_t* key_ptr) {
     return &lift_field<uint32_t>(result_node, 0x10);
 }
 } // namespace lift_004F02C0
+
+// [0x004F1850]
+namespace lift_004F1850 {
+// @name Unknown::insertItem_004F1850
+// @class Unknown
+// @summary Inserts a new list node at +0x50 from arg0's first element, binds it, and registers it in maps at +0x234 and +0x240
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x234 void* field_0x234
+// @field Unknown +0x240 void* field_0x240
+
+
+    uint32_t __thiscall ext_004EFBA0(void* self, void* arg0);
+    void* __thiscall ext_004EF9B0(void* self, void* arg1, void* arg2, uint32_t arg3);
+    void __thiscall ext_004EF8D0(void* self, uint32_t n);
+    void __thiscall ext_00672020(void* self);
+    void* __thiscall ext_0041CF50(void* self, void* other);
+    bool __fastcall ext_004EF680(void* self, int edx_unused, void* X);
+    void __thiscall ext_004F1340(void* self, void* arg1, void* arg2);
+    uint32_t* __thiscall ext_004F02C0(void* self, const uint32_t* key_ptr);
+    extern uintptr_t mem_00925134;
+
+namespace {
+struct RefPair_004F1850 {
+    uint32_t field_00;
+    void* field_04;
+};
+} // namespace
+
+void __thiscall fn_004F1850(void* self, void* arg0) {
+    uint32_t* begin = lift_field<uint32_t*>(arg0, 0x04);
+    if (!begin || (lift_field<uint32_t*>(arg0, 0x08) - begin) == 0) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+
+    void* first_elem = *lift_field<void**>(arg0, 0x04);
+    uint32_t parent_entry = ext_004EFBA0(self, first_elem);
+
+    void* list_ptr = static_cast<uint8_t*>(self) + 0x50;
+    void* head = lift_field<void*>(self, 0x54);
+    uint32_t val = lift_field<uint32_t>(first_elem, 0x40);
+    void* new_node = ext_004EF9B0(list_ptr, head, lift_field<void*>(head, 0x04), val);
+    ext_004EF8D0(list_ptr, 1);
+
+    lift_field<void*>(head, 0x04) = new_node;
+    void* prev = lift_field<void*>(new_node, 0x04);
+    lift_field<void*>(prev, 0x00) = new_node;
+
+    void* list_head = lift_field<void*>(list_ptr, 0x04);
+    void* last_node = lift_field<void*>(list_head, 0x04);
+    if (last_node == list_head) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+    if (last_node == lift_field<void*>(list_ptr, 0x04)) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+
+    void* item = static_cast<uint8_t*>(last_node) + 0x08;
+    void* item_sub = static_cast<uint8_t*>(item) + 0x34;
+
+    RefPair_004F1850 temp{};
+    void* sub_obj = lift_field<void*>(item_sub, 0x04);
+    if (sub_obj != nullptr) {
+        uint32_t out_val = 0;
+        using VFunc70 = void(__thiscall*)(void* obj, uint32_t* out, void* arg);
+        auto vtbl = *reinterpret_cast<void***>(sub_obj);
+        reinterpret_cast<VFunc70>(vtbl[0x70 / 4])(sub_obj, &out_val, item_sub);
+        temp.field_00 = out_val;
+    } else {
+        temp.field_00 = 0;
+    }
+    temp.field_04 = lift_field<void*>(item_sub, 0x04);
+    ext_00672020(&temp);
+    ext_0041CF50(item_sub, &temp);
+
+    if (!ext_004EF680(self, 0, arg0)) {
+        lift_field<uint8_t>(item, 0x67) = 1;
+    }
+    ext_004F1340(self, arg0, item);
+
+    void* target = lift_field<void*>(self, 0x4c);
+    auto target_vtbl = *reinterpret_cast<void***>(target);
+    using VFunc0 = uint32_t(__thiscall*)(void* obj, void* item_arg, uint32_t parent_arg, uint32_t zero);
+    uint32_t created_id = reinterpret_cast<VFunc0>(target_vtbl[0])(target, item, parent_entry, 0);
+
+    uint32_t item_key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+    uint32_t* mapped1 = ext_004F02C0(static_cast<uint8_t*>(self) + 0x234, &item_key);
+    *mapped1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0));
+
+    uint32_t elem_key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first_elem));
+    uint32_t* mapped2 = ext_004F02C0(static_cast<uint8_t*>(self) + 0x240, &elem_key);
+    *mapped2 = created_id;
+
+    lift_field<uint32_t>(item, 0x3c) = created_id;
+
+    if (temp.field_04 != nullptr) {
+        uint32_t dummy = 0;
+        using VFunc78 = void(__thiscall*)(void* obj, uint32_t* out);
+        auto vtbl = *reinterpret_cast<void***>(temp.field_04);
+        reinterpret_cast<VFunc78>(vtbl[0x78 / 4])(temp.field_04, &dummy);
+    }
+}
+} // namespace lift_004F1850
