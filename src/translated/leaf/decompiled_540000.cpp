@@ -3347,3 +3347,58 @@ void fn_00542FE0(void* self, void* range) {
     }
 }
 } // namespace lift_00542FE0
+
+// [0x0054CC60] sub_0054CC60 (199 bytes)
+namespace lift_0054CC60 {
+// Known callee 0x00665010: StringBeginEndDispatch (Takes begin()/end() of the std::string at self and forwards to 0x00664D40.)
+extern void ext_00665010(void* self);
+
+// IAT / data slots (USER32 + MSVCP80 imports and their .rdata constants).
+extern void* mem_00925588;   // USER32!EnumDisplayDevicesA
+extern void* mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor
+extern void* mem_00925014;   // MSVCP80 basic_string::find(const char*, size_t)
+extern void* mem_00924EC4;   // MSVCP80 basic_string::npos (slot holds &npos)
+extern void* mem_00924FF4;   // MSVCP80 basic_string dtor
+extern char  mem_00956E80;   // needle string literal
+
+// @name anyDisplayDeviceStringMatches_0054CC60
+// @summary Enumerates display devices via EnumDisplayDevicesA and returns true if any device's DeviceString contains the needle literal at 0x00956E80.
+bool fn_0054CC60() {
+    using FnEnumDisplayDevicesA = BOOL(__stdcall*)(const char* lpDevice, DWORD iDevNum,
+                                                   void* lpDisplayDevice, DWORD dwFlags);
+    using FnStrCtor = void(__thiscall*)(void* self, const char* s);
+    using FnStrFind = size_t(__thiscall*)(void* self, const char* s, size_t pos);
+    using FnStrDtor = void(__thiscall*)(void* self);
+
+    const auto enumDevices = *reinterpret_cast<FnEnumDisplayDevicesA*>(&mem_00925588);
+    const auto strCtor     = *reinterpret_cast<FnStrCtor*>(&mem_00924FE4);
+    const auto strFind     = *reinterpret_cast<FnStrFind*>(&mem_00925014);
+    const auto strDtor     = *reinterpret_cast<FnStrDtor*>(&mem_00924FF4);
+    const size_t npos      = **reinterpret_cast<size_t**>(&mem_00924EC4);
+
+    // DISPLAY_DEVICEA (0x1A8 bytes): cb @+0x00, DeviceName @+0x04, DeviceString @+0x24.
+    alignas(8) unsigned char dd[0x1A8] = {};
+    alignas(8) unsigned char tmp[0x20] = {};   // std::string temporary (MSVC layout, fits in 0x20)
+    lift_field<DWORD>(dd, 0x00) = 0x1A8;
+
+    bool found = false;
+    DWORD idx = 0;
+
+    if (!enumDevices(nullptr, idx, dd, 0)) {
+        return false;
+    }
+
+    do {
+        ++idx;
+        strCtor(tmp, reinterpret_cast<const char*>(dd + 0x24));
+        ext_00665010(tmp);
+        const size_t pos = strFind(tmp, reinterpret_cast<const char*>(&mem_00956E80), 0);
+        if (pos != npos) {
+            found = true;
+        }
+        strDtor(tmp);
+    } while (enumDevices(nullptr, idx, dd, 0));
+
+    return found;
+}
+} // namespace lift_0054CC60
