@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/Commands/DestroyTriggeredEventCommand.cpp
 #include "lift_compat.h"
+#include <sstream>
+#include <string>
 
-// [0x0048E370] Commands::DestroyTriggeredEventCommand::vfunc_1 (63 bytes)
+#include <string>
 namespace lift_0048E370 {
 // Known callee 0x00479550: Unknown::removeChild_00479550 (Finds a child pointer in the vector at this+0x30, notifies it and related owners, then erases it.)
 // Signature per metadata: void sub_00479550(void* self, void* child)
@@ -42,3 +44,38 @@ void fn_0048E370(void* self) {
     ext_00479550(owner, child);
 }
 } // namespace lift_0048E370
+
+// [0x0048E7B0] Commands::DestroyTriggeredEventCommand::vfunc_3 (169 bytes)
+namespace lift_0048E7B0 {
+extern void* ext_00435D00(void* os, const char* text);
+// MSVCP80 import slots used by the original (ostringstream ctor/<</str()/dtor, and ostream::operator<<(int)).
+// Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
+extern int mem_00924E4C;
+extern int mem_00924E54;
+extern int mem_00924E58;
+extern int mem_00924E5C;
+
+// @name Commands::DestroyTriggeredEventCommand::vfunc_3
+// @class Commands::DestroyTriggeredEventCommand
+// @summary Builds a string via an ostringstream by writing a literal with ext_00435D00 and streaming an int32_t from field_0x10+0x15c, returning it via sret.
+// @field Commands::DestroyTriggeredEventCommand +0x10 void* field_0x10
+void* __thiscall fn_0048E7B0(void* self, void* out) {
+    (void)&mem_00924E4C; // ostringstream ctor slot
+    std::ostringstream ss;
+    (void)&mem_00924E54; // str() slot
+    (void)&mem_00924E58; // dtor slot
+    (void)&mem_00924E5C; // ostream::operator<<(int) slot
+
+    void* obj = lift_field<void*>(self, 0x10);
+    int32_t value = lift_field<int32_t>(obj, 0x15c);
+
+    // Text literal at VA 0x0093E68C (.rdata); referenced by address as in the original push.
+    const char* text = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093E68C));
+    ext_00435D00(&ss, text);
+    ss << value;
+
+    // sret: construct the returned std::string in place in the caller's buffer.
+    new (out) std::string(ss.str());
+    return out;
+}
+} // namespace lift_0048E7B0
