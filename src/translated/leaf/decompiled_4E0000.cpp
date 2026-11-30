@@ -76,8 +76,10 @@ uint32_t __thiscall sub_004ECA40(void* self, uint32_t index) {
 }
 } // namespace lift_004ECA40
 #include <utility>
+#include <ostream>
+#include <sstream>
 
-// [0x004EBE30] sub_004EBE30 (55 bytes)
+#include <sstream>
 namespace lift_004EBE30 {
 // @name sub_004EBE30
 // @summary Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).
@@ -6232,3 +6234,139 @@ void* __thiscall fn_004EFF80(void* self, void* out, void* hintTree, void* hintNo
     return out;
 }
 } // namespace lift_004EFF80
+
+// [0x004EBAB0]
+namespace lift_004EBAB0 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x00435D00: ostreamInsertCString
+extern std::ostream* __cdecl ext_00435D00(std::ostream* os, const char* str);
+// Known callee 0x0063EFE0: sub_0063EFE0
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+
+// .rdata 0x00924E4C: MSVCP80 basic_ostringstream::basic_ostringstream(int) import slot.
+extern int mem_00924E4C;
+// .rdata 0x00924E54: MSVCP80 basic_ostringstream::str() import slot.
+extern int mem_00924E54;
+// .rdata 0x00924E58: MSVCP80 basic_ostringstream::~basic_ostringstream() import slot.
+extern int mem_00924E58;
+// .rdata 0x00924E90: MSVCP80 std::endl import slot.
+extern int mem_00924E90;
+// .rdata 0x00924E94: MSVCP80 operator<<(basic_ostream&, const std::string&) import slot.
+extern int mem_00924E94;
+// .rdata 0x00924E98: MSVCP80 basic_ostream::operator<<(basic_ostream& (*)(basic_ostream&)) import slot.
+extern int mem_00924E98;
+// .rdata 0x00924FC0: MSVCP80 operator==(const std::string&, const char*) import slot.
+extern int mem_00924FC0;
+// .rdata 0x00924FDC: MSVCP80 std::string::operator=(const std::string&) import slot.
+extern int mem_00924FDC;
+// .rdata 0x00924FF4: MSVCP80 std::string::~basic_string() import slot.
+extern int mem_00924FF4;
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .data 0x00AA2350: target record name pointer
+extern const char* mem_00AA2350;
+// .data 0x00AA23B8: target property name pointer
+extern const char* mem_00AA23B8;
+
+// @name formatMatchingRecordProperties_004EBAB0
+// @class RangeOwner
+// @summary Walks owner's filtered record range and formats matching records' named property values into an ostringstream separated by a separator string and std::endl, writing the result to out_str.
+// @field RangeOwner +0x24 uint32_t field_0x24
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+void sub_004EBAB0(void* owner, std::string* out_str) {
+    (void)&mem_00924E4C;
+    (void)&mem_00924E54;
+    (void)&mem_00924E58;
+    (void)&mem_00924E90;
+    (void)&mem_00924E94;
+    (void)&mem_00924E98;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    std::ostringstream oss(std::ios_base::out);
+
+    uint8_t* vec = static_cast<uint8_t*>(owner) + 0x24;
+    uint32_t vec_addr = as_u32(vec);
+    uint32_t first = lift_field<uint32_t>(owner, 0x28);
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    if (first > last) {
+        invalid_parameter();
+    }
+
+    bool first_item = true;
+    CheckedIter it = { vec_addr, vec_addr, first };
+    ext_00427A60(&it);
+
+    last = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > last) {
+        invalid_parameter();
+    }
+
+    CheckedIter end_it = { vec_addr, vec_addr, last };
+    ext_00427A60(&end_it);
+
+    for (;;) {
+        if (it.container == 0 || it.container != end_it.container) {
+            invalid_parameter();
+        }
+        if (it.cursor >= end_it.cursor) {
+            break;
+        }
+        if (it.container == 0 || it.cursor >= lift_field<uint32_t>(as_ptr(it.container), 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(as_ptr(it.cursor));
+        const std::string& elem_name = lift_field<std::string>(as_ptr(elem), 0x04);
+        if (elem_name == mem_00AA2350) {
+            if (!first_item) {
+                std::ostream* os = ext_00435D00(&oss, reinterpret_cast<const char*>(0x0092F14C));
+                (*os) << std::endl;
+            }
+
+            uint32_t item = ext_0063EFE0(as_ptr(elem), mem_00AA23B8);
+            uint32_t* vtable = *reinterpret_cast<uint32_t**>(as_ptr(item));
+            using GetStrFn = std::string* (__thiscall*)(void*, std::string*);
+            GetStrFn get_str = reinterpret_cast<GetStrFn>(as_ptr(vtable[2]));
+
+            std::string tmp_str;
+            std::string* res_str = get_str(as_ptr(item), &tmp_str);
+            oss << *res_str;
+
+            first_item = false;
+        }
+
+        if (it.cursor >= lift_field<uint32_t>(as_ptr(it.container), 0x08)) {
+            invalid_parameter();
+        }
+        it.cursor += 4;
+        ext_00427A60(&it);
+    }
+
+    *out_str = oss.str();
+}
+} // namespace lift_004EBAB0
