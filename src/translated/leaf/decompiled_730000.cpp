@@ -1414,3 +1414,57 @@ bool __thiscall fn_0073C110(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073C110
+
+// [0x0073C420]
+namespace lift_0073C420 {
+// @name Unknown::configureChildModes_0073C420
+// @class Unknown
+// @summary Checks flag 0xF88 on member +0xAC, then looks up two string keys to configure or reset the target object's child entries.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_006D8580(void* self, uint32_t mode);
+extern void __thiscall ext_006D8730(void* self, uint32_t mode);
+
+extern char mem_00AADFE0[];
+extern char mem_00AADFD4[];
+extern char mem_00AADFCC[];
+extern char mem_00AADFC4[];
+
+extern uint8_t __thiscall fn_0073C420(void* self, void* target) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0xAC);
+    if (!ext_0079D6D0(obj)) {
+        return 1;
+    }
+
+    obj = lift_field<uint8_t*>(self, 0xAC);
+    const char* str1 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(obj + 0x4, 0x00AADFEC, 0x00B5D2C0))
+    );
+    if (str1 != nullptr) {
+        if (std::strcmp(str1, mem_00AADFE0) == 0) {
+            ext_006D8580(target, 1);
+        } else if (std::strcmp(str1, mem_00AADFD4) == 0) {
+            ext_006D8580(target, 3);
+        } else if (std::strcmp(str1, mem_00AADFCC) == 0) {
+            ext_006D8580(target, 4);
+        }
+    }
+
+    obj = lift_field<uint8_t*>(self, 0xAC);
+    const char* str2 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(obj + 0x4, 0x00AADD14, 0x00B5D2C0))
+    );
+    if (str2 != nullptr) {
+        if (std::strcmp(str2, mem_00AADFD4) == 0) {
+            ext_006D8730(target, 3);
+        } else if (std::strcmp(str2, mem_00AADFC4) == 0) {
+            ext_006D8730(target, 4);
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_0073C420
