@@ -6832,3 +6832,29 @@ extern void* __thiscall fn_0070CFD0(void* self, void* target, int32_t index) {
     return result;
 }
 } // namespace lift_0070CFD0
+
+// [0x0070CF90]
+namespace lift_0070CF90 {
+// @name Unknown::resolveNodeIntByTableIndex_0070CF90
+// @class Unknown
+// @summary Resolves a node by table index, reads its int32_t field at +0x38, and reports error 9 on the sub-object at +0x150 if missing or zero.
+// @field Unknown +0x150 uint8_t[] field_0x150
+
+
+extern void* __thiscall ext_0070CFD0(void* self, void* target, int32_t index);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+extern int32_t __thiscall fn_0070CF90(void* self, void* target, int32_t index) {
+    int32_t result = 0;
+    void* node = ext_0070CFD0(self, target, index);
+    if (node != nullptr) {
+        result = ext_006DEEC0(node);
+        if (result != 0) {
+            return result;
+        }
+    }
+    ext_006E7440(static_cast<uint8_t*>(self) + 0x150, 9);
+    return result;
+}
+} // namespace lift_0070CF90
