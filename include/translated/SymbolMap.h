@@ -8,6 +8,7 @@
 // Recovered field layout for SymbolMap:
 namespace lifted_layout {
 struct SymbolMap_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x005A62B0)
+    // +0x4   void*                    field_0x04  (evidence: 0x005A62B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    m_map  (evidence: 0x005A2720) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
