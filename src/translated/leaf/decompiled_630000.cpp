@@ -3909,3 +3909,42 @@ void fn_0063C350(void* self, const char* name) {
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_0063C350
+
+// [0x0063C090] sub_0063C090 (165 bytes)
+namespace lift_0063C090 {
+// callee ext_0067A670: thiscall, ECX = &static string, no stack arguments (as in the asm)
+void __thiscall ext_0067A670(void* self);
+// callee ext_00475960: thiscall, ECX = sorted vector, (a1 = temp string, a2 = ptr-to-ptr to static string, a3 = true)
+bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+extern uint32_t mem_00B52B28; // one-time-init guard byte (bit 0)
+extern uint32_t mem_00B52B24; // static std::string storage
+extern uint32_t mem_00924FE4; // IAT slot: std::string(const char*) constructor
+extern uint32_t mem_00924FF4; // IAT slot: std::string destructor
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticCtx_0063C090
+// @class Unknown
+// @summary Lazily initializes a static std::string, then builds a std::string from the C string argument and inserts it into the sorted vector held at self+0.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_0063C090(void* self, const char* name) {
+    if ((mem_00B52B28 & 1u) == 0) {
+        mem_00B52B28 |= 1u;
+        ext_0067A670(&mem_00B52B24);
+        mem_00B52B24 = 0x0097BF4Cu;
+    }
+
+    using StringCtorFn = void (*)(void* self, const char* s);
+    using StringDtorFn = void (*)(void* self);
+    auto string_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto string_dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    alignas(8) uint8_t tmp[32] = {};
+    string_ctor(tmp, name);
+
+    void* static_ref = &mem_00B52B24;
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &static_ref, true);
+
+    string_dtor(tmp);
+}
+} // namespace lift_0063C090
