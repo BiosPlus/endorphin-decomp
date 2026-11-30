@@ -293,6 +293,7 @@ struct Self_Fields {
     // +0x74  void*                    field_0x74  (evidence: 0x00453430) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74_end  (evidence: 0x00585FF0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    iterContainer  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    renderer  (evidence: 0x00424A10) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t*                vecABegin  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    vftable_0x74  (evidence: 0x004615B0) // CONFLICT: multiple definitions at +0x74
     // +0x75  uint8_t                  field_0x75  (evidence: 0x00406FC0)
@@ -300,6 +301,7 @@ struct Self_Fields {
     // +0x77  uint8_t                  field_0x77  (evidence: 0x00406FC0)
     // +0x78  uint8_t                  field_0x78  (evidence: 0x00406FC0) // CONFLICT: multiple definitions at +0x78
     // +0x78  void*                    iterNode  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    selectedItemOwner  (evidence: 0x00424A10) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint32_t*                vecAEnd  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x78
     // +0x79  uint8_t                  field_0x79  (evidence: 0x00406FC0)
     // +0x7C  float                    field_0x7C  (evidence: 0x00406FC0) // CONFLICT: multiple definitions at +0x7C
@@ -572,10 +574,15 @@ struct Self_Fields {
     // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059DBA0) // CONFLICT: multiple definitions at +0x5F8
     // +0x61C uint32_t result (written with the return value of ext_00661A90)  (evidence: 0x005947B0, 0x0059DC60)
     // +0x684 uint32_t                 index  (evidence: 0x004053C0)
+    // +0x78C uint32_t                 checkBoxHwnd  (evidence: 0x00424A10)
     // +0x864 void*                    subobject_0x864  (evidence: 0x004E1980)
     // +0x86C uint32_t                 field_0x86c  (evidence: 0x004E1980)
     // +0x870 void*                    field_0x870  (evidence: 0x004E1980)
-    // +0x9D8 float                    field_0x9d8  (evidence: 0x004E1980)
+    // +0x9B8 uint8_t[0x20]            sourceComboBox  (evidence: 0x00424A10)
+    // +0x9D8 float                    field_0x9d8  (evidence: 0x004E1980) // CONFLICT: multiple definitions at +0x9D8
+    // +0x9D8 uint32_t                 sourceComboHwnd  (evidence: 0x00424A10) // CONFLICT: multiple definitions at +0x9D8
+    // +0xA0C uint8_t[0x20]            targetComboBox  (evidence: 0x00424A10)
+    // +0xA2C uint32_t                 targetComboHwnd  (evidence: 0x00424A10)
     // +0xB74 uint32_t                 field_0xb74  (evidence: 0x004E1980)
     // +0xB78 uint32_t                 field_0xb78  (evidence: 0x004E1980)
     // +0x3DCC uint32_t[44][14]         field_0x3DCC  (evidence: 0x006F9080)

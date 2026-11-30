@@ -5480,3 +5480,119 @@ extern void __thiscall fn_004237D0(void* self) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(title_str);
 }
 } // namespace lift_004237D0
+
+// [0x00424A10]
+namespace lift_00424A10 {
+// @name populateComboFromRendererItems
+// @summary Resets combo box at +0xa2c, populates it from renderer items matching +0x9b8 selection, selects matching +0x78+0xf4 string, and updates +0xa0c enable state.
+// @field Self +0x74 void* renderer
+// @field Self +0x78 void* selectedItemOwner
+// @field Self +0x78c uint32_t checkBoxHwnd
+// @field Self +0x9b8 uint8_t[0x20] sourceComboBox
+// @field Self +0x9d8 uint32_t sourceComboHwnd
+// @field Self +0xa0c uint8_t[0x20] targetComboBox
+// @field Self +0xa2c uint32_t targetComboHwnd
+
+
+    void ext_006A5F50();
+    void ext_006A6238();
+    void* __thiscall ext_00558420(void* self, const void* target_name);
+    void ext_006A5FDA();
+
+    extern uint32_t mem_00925694; // USER32!SendMessageA
+    extern uint32_t mem_009242F0; // MFC80!ord_304
+    extern uint32_t mem_0092449C; // MFC80!ord_1482
+    extern uint32_t mem_00924300; // MFC80!ord_876
+    extern uint32_t mem_00924FE4; // MSVCP80!basic_string ctor
+    extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+    extern uint32_t mem_00924FC4; // MSVCP80!operator==
+    extern uint32_t mem_00924FF4; // MSVCP80!basic_string dtor
+    extern uint32_t mem_009242F4; // MFC80!ord_578
+
+void __thiscall fn_00424A10(void* self) {
+    using SendMessageA_t = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    auto send_msg = reinterpret_cast<SendMessageA_t>(mem_00925694);
+
+    send_msg(lift_field<uint32_t>(self, 0xa2c), 0x14b, 0, 0);
+
+    void* target_combo = static_cast<uint8_t*>(self) + 0xa0c;
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(ext_006A5F50)(target_combo, 0x928b5d);
+
+    int32_t cur_sel = send_msg(lift_field<uint32_t>(self, 0x9d8), 0x147, 0, 0);
+
+    uint32_t cstr_buf = 0;
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(mem_009242F0)(&cstr_buf, 0x928b5d);
+    reinterpret_cast<void(__thiscall*)(void*, int32_t, void*)>(ext_006A6238)(
+        static_cast<uint8_t*>(self) + 0x9b8, cur_sel, &cstr_buf);
+
+    int32_t not_empty = reinterpret_cast<int32_t(__thiscall*)(void*, uint32_t)>(mem_0092449C)(
+        &cstr_buf, 0x928b5d);
+
+    if (not_empty != 0) {
+        const char* raw_str = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300)(&cstr_buf);
+        uint8_t std_str_buf[0x1c];
+        reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(std_str_buf, raw_str);
+
+        void* vec = ext_00558420(lift_field<void*>(self, 0x74), std_str_buf);
+        uint32_t begin_ptr = lift_field<uint32_t>(vec, 0x4);
+        uint32_t end_ptr = lift_field<uint32_t>(vec, 0x8);
+
+        if (begin_ptr > end_ptr) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+
+        uint32_t selected_idx = 0;
+        uint32_t idx = 0;
+        uint32_t cur_ptr = begin_ptr;
+
+        while (true) {
+            uint32_t cur_end = lift_field<uint32_t>(vec, 0x8);
+            if (lift_field<uint32_t>(vec, 0x4) > cur_end) {
+                reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            }
+            if (cur_ptr == cur_end) {
+                break;
+            }
+
+            if (cur_ptr >= lift_field<uint32_t>(vec, 0x8)) {
+                reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            }
+            const char* item_cstr = reinterpret_cast<const char*(__thiscall*)(uint32_t)>(mem_00924FF0)(cur_ptr);
+            send_msg(lift_field<uint32_t>(self, 0xa2c), 0x143, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item_cstr)));
+
+            uint8_t* owner = lift_field<uint8_t*>(self, 0x78);
+            void* target_str = owner + 0xf4;
+            if (cur_ptr >= lift_field<uint32_t>(vec, 0x8)) {
+                reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            }
+            uint8_t eq = reinterpret_cast<uint8_t(__cdecl*)(uint32_t, void*)>(mem_00924FC4)(cur_ptr, target_str);
+            if (eq != 0) {
+                selected_idx = idx;
+            }
+
+            if (cur_ptr >= lift_field<uint32_t>(vec, 0x8)) {
+                reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            }
+            send_msg = reinterpret_cast<SendMessageA_t>(mem_00925694);
+            cur_ptr += 0x1c;
+            idx += 1;
+        }
+
+        send_msg(lift_field<uint32_t>(self, 0xa2c), 0x14e, selected_idx, 0);
+        reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(std_str_buf);
+    }
+
+    int32_t check_state = send_msg(lift_field<uint32_t>(self, 0x78c), 0xf0, 0, 0);
+    int32_t enable = 0;
+    if (check_state == 1) {
+        int32_t count = send_msg(lift_field<uint32_t>(self, 0xa2c), 0x146, 0, 0);
+        if (count > 0) {
+            enable = 1;
+        }
+    }
+
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(ext_006A5FDA)(target_combo, enable);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(&cstr_buf);
+}
+} // namespace lift_00424A10
