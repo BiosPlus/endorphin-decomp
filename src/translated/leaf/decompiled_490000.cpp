@@ -7967,3 +7967,38 @@ extern void __thiscall fn_00499900(void* self, void* arg1, void* arg2, uint8_t a
     ext_004996E0(self);
 }
 } // namespace lift_00499900
+
+// [0x0049F710]
+namespace lift_0049F710 {
+extern uint32_t __thiscall ext_0049ED70(uint32_t self, uint32_t key);
+extern void __thiscall ext_00499900(void* self, void* arg1, void* arg2, uint8_t arg3);
+
+// @name setConnectionsEndpointsRange
+// @summary Iterates a linked list of connection nodes, resolves each target via findNodeValueByKey, and calls Connection::setEndpoints, then writes summary fields to out.
+extern uint32_t* __cdecl fn_0049F710(
+    uint32_t* out,
+    uint32_t unused_arg2,
+    void* begin_node,
+    uint32_t unused_arg4,
+    void* end_node,
+    uint32_t context,
+    void* arg1,
+    uint32_t flag) {
+    (void)unused_arg2;
+    (void)unused_arg4;
+
+    uint8_t* node = static_cast<uint8_t*>(begin_node);
+    while (node != static_cast<uint8_t*>(end_node)) {
+        void* conn = node + 0x8;
+        uint32_t key_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node + 0x38));
+        uint32_t target = ext_0049ED70(context, key_ptr);
+        ext_00499900(conn, arg1, reinterpret_cast<void*>(static_cast<uintptr_t>(target)), static_cast<uint8_t>(flag));
+        node = *reinterpret_cast<uint8_t**>(node);
+    }
+
+    out[0] = context;
+    out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+    out[2] = flag;
+    return out;
+}
+} // namespace lift_0049F710
