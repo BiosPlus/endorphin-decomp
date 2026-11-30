@@ -4518,3 +4518,51 @@ void fn_0068E950(void* self, const char* a1) {
     ext_00475960(vec, &tmp, &staticObj, true);
 }
 } // namespace lift_0068E950
+
+// [0x00686DB0] sub_00686DB0 (165 bytes)
+namespace lift_00686DB0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (inserts a copy of the std::string at a1 into the sorted vector self; if already present and a3 is set, throws; otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B5AD98;
+extern int mem_00B5AD94;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticSource_00686DB0
+// @class Unknown
+// @summary Thiscall helper taking one const char* stack argument. On first use, runs a one-time static initializer for the object at mem_00B5AD94 (guard bit 0 of mem_00B5AD98), then builds a std::string from the argument via the MSVCP80 IAT slot and inserts it into the sorted vector whose pointer is the first DWORD of self (a3 = true), destroying the temporary on exit.
+// @field Unknown +0x00 void* sortedVectorPtr
+
+void fn_00686DB0(void* self, const char* text) {
+    using StrCtorFn = void(__thiscall*)(void* self, const char* text);
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    // One-time static initialization guarded by bit 0 of mem_00B5AD98.
+    if ((mem_00B5AD98 & 1) == 0) {
+        mem_00B5AD98 |= 1;
+        // Helper receives no meaningful stack argument here; its stored value is overwritten below.
+        ext_0067A670(&mem_00B5AD94, 0);
+        mem_00B5AD94 = static_cast<int>(0x0098CF94);
+    }
+
+    // Scope guard: destroys the temporary std::string on exit (also on unwind).
+    struct StringTemp {
+        unsigned char storage[0x20];
+        ~StringTemp() {
+            auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+            dtor(static_cast<void*>(storage));
+        }
+    } tmp;
+    auto ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    ctor(static_cast<void*>(tmp.storage), text);
+
+    // Sorted vector pointer is the first DWORD of self; duplicates throw (a3 = true).
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec,
+                 static_cast<const void*>(tmp.storage),
+                 static_cast<const void*>(&mem_00B5AD94),
+                 true);
+}
+} // namespace lift_00686DB0
