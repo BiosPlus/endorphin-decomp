@@ -1641,3 +1641,129 @@ void fn_004F37C0(void* self, uint32_t arg0) {
     }
 }
 } // namespace lift_004F37C0
+
+// [0x004F2E70] VMCSModes::EditMode::vfunc_43 (280 bytes)
+namespace lift_004F2E70 {
+extern void ext_00472350(void* self);
+extern void* ext_006AD190(void* self);
+extern void ext_0065C640(void* self);
+extern void ext_00472420(void* self);
+extern void ext_00469410(void* self, uint32_t index);
+extern void ext_0065C650(void* self);
+extern int mem_00AD89B4;
+
+// @name VMCSModes::EditMode::vfunc_43
+// @class VMCSModes::EditMode
+// @summary Releases and stops the timer on the target at +0x14 of +0x08, toggles flags 0..14 twice on +0x08 under a critical section lock, and updates state on the symbol container.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F2E70(void* self) {
+    void* owner = lift_field<void*>(self, 0x08);
+    void* target = lift_field<void*>(owner, 0x14);
+
+    if (target != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 1;
+            ext_00472350(target);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* edi = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    ext_00472350(edi);
+
+    void* esi = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    void* esi_vtable = *reinterpret_cast<void**>(esi);
+    uint8_t prev_state = reinterpret_cast<uint8_t (*)(void*)>(
+        lift_field<void*>(esi_vtable, 0x2c))(esi);
+
+    void* sub30 = lift_field<void*>(edi, 0x30);
+    void* sub30_vtable = *reinterpret_cast<void**>(sub30);
+    void* lock = reinterpret_cast<void* (*)(void*)>(
+        lift_field<void*>(sub30_vtable, 0x1d8))(sub30);
+
+    ext_0065C640(lock);
+    ext_00472420(edi);
+
+    esi_vtable = *reinterpret_cast<void**>(esi);
+    reinterpret_cast<void (*)(void*, uint32_t)>(
+        lift_field<void*>(esi_vtable, 0x38))(esi, 1);
+
+    for (uint32_t i = 0; i < 0xf; ++i) {
+        ext_00469410(lift_field<void*>(self, 0x08), i);
+        ext_00469410(lift_field<void*>(self, 0x08), i);
+    }
+
+    esi_vtable = *reinterpret_cast<void**>(esi);
+    reinterpret_cast<void (*)(void*)>(
+        lift_field<void*>(esi_vtable, 0x3c))(esi);
+
+    esi_vtable = *reinterpret_cast<void**>(esi);
+    reinterpret_cast<void (*)(void*, uint8_t)>(
+        lift_field<void*>(esi_vtable, 0x0c))(esi, prev_state);
+
+    ext_0065C650(lock);
+
+    if (target != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004F2E70
+
+// [0x004F4B50]
+namespace lift_004F4B50 {
+// @name VMCSModes::EditMode::vfunc_114
+// @class VMCSModes::EditMode
+// @summary Renders or updates edit mode geometry with a white base color and optional highlight color under a scoped lock/stop-request guard.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+extern void ext_00472350(void* self);
+extern void ext_005B5810(void* self, int32_t count, const void* vec4);
+extern void ext_005B1B60(void* self, const void* src);
+extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1);
+extern void ext_005B1870(void* self);
+extern void ext_0046F930(void* self);
+
+extern uint8_t mem_00AD89B4[];
+extern uint8_t mem_00932478[];
+extern uint8_t mem_00940690[];
+extern uint8_t mem_00940694[];
+
+void fn_004F4B50(void* self, uint32_t arg0) {
+    void* field_08 = lift_field<void*>(self, 0x08);
+    void* guard_obj = lift_field<void*>(field_08, 0x14);
+
+    if (guard_obj != nullptr) {
+        if (*reinterpret_cast<int32_t*>(mem_00AD89B4) == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 1;
+            ext_00472350(guard_obj);
+        }
+        *reinterpret_cast<int32_t*>(mem_00AD89B4) += 1;
+    }
+
+    alignas(16) uint8_t geom[0x60]{};
+    float color1[4] = {1.0f, 1.0f, 1.0f, 0.0f};
+    ext_005B5810(geom, 2, color1);
+
+    if ((arg0 & 0xFFu) != 0) {
+        const float r = *reinterpret_cast<const float*>(mem_00932478);
+        const float g = *reinterpret_cast<const float*>(mem_00940690);
+        const float b = *reinterpret_cast<const float*>(mem_00940694);
+        float color2[4] = {r, g, b, 1.0f};
+        ext_005B1B60(geom, color2);
+    }
+
+    ext_004F3690(self, geom, arg0, 0);
+    ext_005B1870(geom);
+
+    if (guard_obj != nullptr) {
+        *reinterpret_cast<int32_t*>(mem_00AD89B4) -= 1;
+        if (*reinterpret_cast<int32_t*>(mem_00AD89B4) == 0) {
+            lift_field<uint8_t>(guard_obj, 0x153) = 0;
+            ext_0046F930(guard_obj);
+        }
+    }
+}
+} // namespace lift_004F4B50
