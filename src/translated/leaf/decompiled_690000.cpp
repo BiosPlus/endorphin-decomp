@@ -5301,3 +5301,59 @@ void fn_00699000(void* self, const float* vec) {
     ext_00698F30(self, vec[2]);
 }
 } // namespace lift_00699000
+
+// [0x00696260]
+namespace lift_00696260 {
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00A9F420;
+extern uint32_t mem_00A9F428;
+extern uint32_t mem_00A9F430;
+
+// @name stringToExtendedChannelIndex
+// @summary Stores the string's length in *out_size and maps a string name to an index (0..11) via MSVCP80 std::string::operator==.
+uint32_t __cdecl sub_00696260(const void* str, uint32_t* out_size) {
+    using StrSizeFn = uint32_t(__thiscall*)(const void*);
+    using StrEqFn = uint8_t(__cdecl*)(const void*, const char*);
+
+    auto str_size = reinterpret_cast<StrSizeFn>(static_cast<uintptr_t>(mem_00924EAC));
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+
+    *out_size = str_size(str);
+
+    struct Entry {
+        const char* name;
+        uint32_t value;
+    };
+    const Entry table[] = {
+        {reinterpret_cast<const char*>(0x0098F644), 0},
+        {reinterpret_cast<const char*>(0x0098F640), 0},
+        {reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F420)), 0},
+        {reinterpret_cast<const char*>(0x0098F63C), 1},
+        {reinterpret_cast<const char*>(0x0098F638), 2},
+        {reinterpret_cast<const char*>(0x0098F634), 2},
+        {reinterpret_cast<const char*>(0x0098F630), 3},
+        {reinterpret_cast<const char*>(0x0098F62C), 4},
+        {reinterpret_cast<const char*>(0x0098F628), 4},
+        {reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F428)), 4},
+        {reinterpret_cast<const char*>(0x0098F624), 5},
+        {reinterpret_cast<const char*>(0x0098F620), 6},
+        {reinterpret_cast<const char*>(0x0098F61C), 6},
+        {reinterpret_cast<const char*>(0x0098F618), 7},
+        {reinterpret_cast<const char*>(0x0098F614), 8},
+        {reinterpret_cast<const char*>(0x0098F610), 8},
+        {reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F430)), 8},
+        {reinterpret_cast<const char*>(0x0098F60C), 9},
+        {reinterpret_cast<const char*>(0x0098F608), 10},
+        {reinterpret_cast<const char*>(0x0098F604), 10},
+        {reinterpret_cast<const char*>(0x0098F600), 11},
+    };
+
+    for (const auto& entry : table) {
+        if (str_eq(str, entry.name) != 0) {
+            return entry.value;
+        }
+    }
+    return 0;
+}
+} // namespace lift_00696260
