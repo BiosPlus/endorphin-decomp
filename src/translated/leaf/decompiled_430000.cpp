@@ -9497,3 +9497,93 @@ void __stdcall fn_00437970(uint32_t a1, uint32_t a2, uint8_t a3) {
     }
 }
 } // namespace lift_00437970
+
+// [0x0043E200] sub_0043E200 (346 bytes)
+namespace lift_0043E200 {
+// Known callee 0x0043D2E0: throwStringLiteralException (Builds a std::string from a literal, copies it into an exception object, and throws that object.)
+extern void ext_0043D2E0();
+// Known callee 0x004A59A0: allocate_u32_array (Allocates an array of 4-byte elements, throwing std::bad_alloc on overflow.)
+extern void* ext_004A59A0(uint32_t count);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* block);
+// IAT slot 0x009251EC: MSVCR80!memmove_s (read through the slot, see call sites below)
+extern void* mem_009251EC;
+
+static inline void memmove_s_iat(void* dst, size_t dstSize, const void* src, size_t count) {
+    using MemmoveSFn = int (*)(void*, size_t, const void*, size_t);
+    (*reinterpret_cast<MemmoveSFn*>(&mem_009251EC))(dst, dstSize, src, count);
+}
+
+// @name U32Buffer::appendZeroed
+// @class U32Buffer
+// @summary Appends n zero-filled uint32 elements: reallocates to size+n (growing n geometrically when small), copies old contents, zero-fills, frees the old block.
+// @field U32Buffer +0x04 uint32_t* data
+// @field U32Buffer +0x08 uint32_t size
+// @field U32Buffer +0x0C uint32_t capacityBytes
+void fn_0043E200(void* self, uint32_t n) {
+    constexpr uint32_t kMaxCount = 0x0FFFFFFFu;
+
+    const uint32_t size = lift_field<uint32_t>(self, 0x08);
+    if (kMaxCount - size < n) {
+        ext_0043D2E0();  // length-error throw (does not return)
+    }
+
+    uint32_t grow = size >> 1;
+    if (grow < 8u) {
+        grow = 8u;
+    }
+    if (n < grow && size <= kMaxCount - grow) {
+        n = grow;
+    }
+
+    const uint32_t capCount = lift_field<uint32_t>(self, 0x0C) >> 2;
+    uint8_t* const oldData = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const newBuf = static_cast<uint8_t*>(ext_004A59A0(size + n));
+
+    const uint32_t capBytes = capCount * 4u;
+    uint8_t* const dstEnd = newBuf + static_cast<size_t>(size) * 4u;  // newBuf + 4*size
+
+    // Elements [capCount, size) of the old block go to newBuf + capBytes.
+    const int32_t tailDiff = static_cast<int32_t>(size * 4u - capBytes) >> 2;
+    const int32_t tail = tailDiff * 4;
+    if (tail != 0) {
+        memmove_s_iat(newBuf + capBytes, static_cast<size_t>(tail), oldData + capBytes,
+                      static_cast<size_t>(tail));
+    }
+
+    if (capCount > n) {
+        const uint32_t bytesN = n * 4u;
+        if (n != 0) {
+            memmove_s_iat(dstEnd, bytesN, oldData, bytesN);
+        }
+        const int32_t keepDiff = static_cast<int32_t>(capBytes - bytesN) >> 2;  // capCount - n
+        uint8_t* const fill = newBuf + static_cast<ptrdiff_t>(keepDiff) * 4;
+        if (keepDiff != 0) {
+            memmove_s_iat(newBuf, static_cast<size_t>(keepDiff) * 4u, oldData + bytesN,
+                          static_cast<size_t>(keepDiff) * 4u);
+        }
+        if (n != 0) {
+            std::memset(fill, 0, static_cast<size_t>(n) * 4u);
+        }
+    } else {
+        uint8_t* const fill = dstEnd + capBytes;
+        if (capCount != 0) {
+            memmove_s_iat(dstEnd, capBytes, oldData, capBytes);
+        }
+        const uint32_t extra = n - capCount;
+        if (extra != 0) {
+            std::memset(fill, 0, static_cast<size_t>(extra) * 4u);
+        }
+        if (capCount != 0) {
+            std::memset(newBuf, 0, static_cast<size_t>(capCount) * 4u);
+        }
+    }
+
+    if (oldData != nullptr) {
+        ext_006A5C5C(oldData);
+    }
+
+    lift_field<uint32_t>(self, 0x08) = size + n;
+    lift_field<uint8_t*>(self, 0x04) = newBuf;
+}
+} // namespace lift_0043E200
