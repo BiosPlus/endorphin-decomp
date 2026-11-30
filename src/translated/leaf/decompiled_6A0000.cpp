@@ -4588,3 +4588,61 @@ void __thiscall fn_006AA2E0(void* self) {
     lift_field<uint32_t>(self, 0x100) = fn(widget, finalRect, obj);
 }
 } // namespace lift_006AA2E0
+
+// [0x006AC660]
+namespace lift_006AC660 {
+// @name PropertyGrid::onLButtonDown
+// @class PropertyGrid
+// @summary Handles left mouse button down: focuses the property grid, deactivates any tooltip, hit-tests the point, updates the active rect owner if appropriate, and forwards to base/capture.
+// @field PropertyGrid +0x20 HWND m_hWnd
+// @field PropertyGrid +0x174 void* m_pToolTip
+
+
+void* __cdecl ext_006A5E00(HWND hwnd);
+void __thiscall ext_006A60D0(void* self);
+int32_t __thiscall ext_006AB4F0(void* self, POINT* pt);
+void* __thiscall ext_006AA1B0(void* self, POINT* pt);
+void __thiscall ext_006ABF70(void* self, void* owner);
+void __thiscall ext_006A5EA8(void* self);
+
+extern uintptr_t mem_00925654;
+extern uintptr_t mem_00925688;
+extern uintptr_t mem_00925694;
+
+typedef HWND(__stdcall* PFN_GetFocus)(void);
+typedef BOOL(__stdcall* PFN_InvalidateRect)(HWND hWnd, const RECT* lpRect, BOOL bErase);
+typedef LRESULT(__stdcall* PFN_SendMessageA)(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
+
+void __thiscall fn_006AC660(void* self, uint32_t nFlags, POINT pt) {
+    (void)nFlags;
+
+    HWND hwndFocus = reinterpret_cast<PFN_GetFocus>(mem_00925654)();
+    if (ext_006A5E00(hwndFocus) != self) {
+        ext_006A60D0(self);
+        HWND hwnd = lift_field<HWND>(self, 0x20);
+        reinterpret_cast<PFN_InvalidateRect>(mem_00925688)(hwnd, nullptr, 1);
+    }
+
+    void* tip = lift_field<void*>(self, 0x174);
+    if (tip != nullptr) {
+        uint8_t ti[0x2c] = {};
+        *reinterpret_cast<uint32_t*>(ti + 0x00) = 0x2c;
+        HWND hwnd = lift_field<HWND>(self, 0x20);
+        *reinterpret_cast<HWND*>(ti + 0x08) = hwnd;
+        *reinterpret_cast<HWND*>(ti + 0x0c) = hwnd;
+        HWND tipHwnd = lift_field<HWND>(tip, 0x20);
+        reinterpret_cast<PFN_SendMessageA>(mem_00925694)(
+            tipHwnd, 0x411, 0, reinterpret_cast<LPARAM>(ti));
+    }
+
+    int32_t hit = ext_006AB4F0(self, &pt);
+    if (hit != 0x16 && hit != 0x19) {
+        void* owner = ext_006AA1B0(self, &pt);
+        if (owner != nullptr && hit != 0x17) {
+            ext_006ABF70(self, owner);
+        }
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006AC660
