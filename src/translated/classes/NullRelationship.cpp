@@ -118,3 +118,25 @@ void fn_00645880(void* self, const float* v) {
     (void)self;
 }
 } // namespace lift_00645880
+
+// [0x00645940]
+namespace lift_00645940 {
+extern void (__cdecl *mem_00925134)(void);
+
+// @name NullRelationship::vfunc_42
+// @class NullRelationship
+// @summary Copies a float[3] argument into the first three double elements (24-byte stride) of the vector at +0x10, with bounds checks.
+// @field NullRelationship +0x10 uint32_t field_0x10
+// @field NullRelationship +0x14 uint32_t field_0x14
+void __thiscall NullRelationship_vfunc_42(void* self, const float* v) {
+    uint8_t* base = (uint8_t*)self;
+    for (int i = 0; i < 3; ++i) {
+        uint32_t begin = *(uint32_t*)(base + 0x10);
+        uint32_t end = *(uint32_t*)(base + 0x14);
+        if (begin == 0 || (uint32_t)((int32_t)(end - begin) / 24) <= (uint32_t)i) {
+            mem_00925134();
+        }
+        *(double*)(*(uint32_t*)(base + 0x10) + 0x18 * i) = (double)v[i];
+    }
+}
+} // namespace lift_00645940
