@@ -2948,3 +2948,76 @@ void fn_00569DF0(void* self) {
     ext_00569A40(self);
 }
 } // namespace lift_00569DF0
+
+// [0x00569B00] sub_00569B00 (162 bytes)
+namespace lift_00569B00 {
+// Known callee 0x00569A40: SomeObject::reset (Resets the name string to a constant, sets id to -1, and clears three container members.)
+extern void ext_00569A40(void* self);
+extern void ext_00610AF0(void* self);
+// MSVCP80 basic_string<char>::operator=(const char*) IAT slot (0x00924FD4)
+extern void* mem_00924FD4;
+// .rdata float -1.0f (0x0093F7B8)
+extern float mem_0093F7B8;
+// .rdata empty-string constant (0x00928B5D), used by address only
+extern int mem_00928B5D;
+
+// @name SomeObject::initDefaults
+// @class SomeObject
+// @summary Calls reset, sets float defaults (1.0/0.0), assigns empty strings, clears flags and seven 0x30-byte sub-objects, and sets two floats to -1.0.
+// @field SomeObject +0x54 float field_0x54
+// @field SomeObject +0x58 float field_0x58
+// @field SomeObject +0x5c float field_0x5c
+// @field SomeObject +0x60 float field_0x60
+// @field SomeObject +0x64 float field_0x64
+// @field SomeObject +0x68 float field_0x68
+// @field SomeObject +0x6c float field_0x6c
+// @field SomeObject +0x70 std::string field_0x70
+// @field SomeObject +0x8c void field_0x8c
+// @field SomeObject +0xa4 void field_0xa4
+// @field SomeObject +0x1dc uint32_t field_0x1dc
+// @field SomeObject +0x1e0 uint32_t field_0x1e0
+// @field SomeObject +0x1e4 uint8_t field_0x1e4
+// @field SomeObject +0x1e5 uint8_t field_0x1e5
+// @field SomeObject +0x1e6 uint8_t field_0x1e6
+// @field SomeObject +0x1e7 uint8_t field_0x1e7
+// @field SomeObject +0x1e8 std::string field_0x1e8
+// @field SomeObject +0x204 float field_0x204
+// @field SomeObject +0x208 float field_0x208
+void fn_00569B00(void* self) {
+    using StrAssignFn = void (*)(void* thisPtr, const char* s);
+    const auto strAssign = *reinterpret_cast<StrAssignFn*>(&mem_00924FD4);
+    const char* emptyStr = reinterpret_cast<const char*>(&mem_00928B5D);
+
+    ext_00569A40(self);
+
+    lift_field<float>(self, 0x54) = 1.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<float>(self, 0x5c) = 0.0f;
+    lift_field<float>(self, 0x60) = 1.0f;
+    lift_field<float>(self, 0x6c) = 0.0f;
+    lift_field<float>(self, 0x68) = 0.0f;
+    lift_field<float>(self, 0x64) = 0.0f;
+
+    strAssign(&lift_field<uint8_t>(self, 0x70), emptyStr);
+
+    lift_field<uint32_t>(self, 0x1dc) = 0;
+    lift_field<uint32_t>(self, 0x1e0) = 0;
+    strAssign(&lift_field<uint8_t>(self, 0x1e8), emptyStr);
+    lift_field<uint8_t>(self, 0x1e4) = 0;
+    lift_field<uint8_t>(self, 0x1e5) = 0;
+    lift_field<uint8_t>(self, 0x1e6) = 0;
+    lift_field<uint8_t>(self, 0x1e7) = 0;
+
+    // Seven 0x30-byte sub-objects starting at +0xa4; each gets two calls
+    // (one at +0x8c, one at +0xa4), matching the original loop order.
+    uint8_t* p = &lift_field<uint8_t>(self, 0xa4);
+    for (int i = 0; i < 7; ++i) {
+        ext_00610AF0(p - 0x18);
+        ext_00610AF0(p);
+        p += 0x30;
+    }
+
+    lift_field<float>(self, 0x204) = mem_0093F7B8;
+    lift_field<float>(self, 0x208) = mem_0093F7B8;
+}
+} // namespace lift_00569B00

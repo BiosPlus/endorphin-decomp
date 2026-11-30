@@ -32,10 +32,20 @@ struct SomeObject_Fields {
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00569DF0) // CONFLICT: multiple definitions at +0x4C
     // +0x50  void*                    buf_cap_50  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint32_t                 field_0x50  (evidence: 0x00569DF0) // CONFLICT: multiple definitions at +0x50
-    // +0x54  std_vector_string        strings_54  (evidence: 0x0046AC80)
-    // +0x68  void*                    buf_begin_68  (evidence: 0x0046AC80)
-    // +0x6C  void*                    buf_end_6C  (evidence: 0x0046AC80)
-    // +0x70  void*                    buf_cap_70  (evidence: 0x0046AC80)
+    // +0x54  float                    field_0x54  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x54
+    // +0x54  std_vector_string        strings_54  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x54
+    // +0x58  float                    field_0x58  (evidence: 0x00569B00)
+    // +0x5C  float                    field_0x5c  (evidence: 0x00569B00)
+    // +0x60  float                    field_0x60  (evidence: 0x00569B00)
+    // +0x64  float                    field_0x64  (evidence: 0x00569B00)
+    // +0x68  void*                    buf_begin_68  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x68
+    // +0x68  float                    field_0x68  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  void*                    buf_end_6C  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  float                    field_0x6c  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x6C
+    // +0x70  void*                    buf_cap_70  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x70
+    // +0x70  std::string              field_0x70  (evidence: 0x00569B00) // CONFLICT: multiple definitions at +0x70
+    // +0x8C  void                     field_0x8c  (evidence: 0x00569B00)
+    // +0xA4  void                     field_0xa4  (evidence: 0x00569B00)
     // +0x12C uint8_t                  field_0x12C  (evidence: 0x004468D0)
     // +0x144 void*                    vtable_144  (evidence: 0x004468D0)
     // +0x148 void*                    vtable_148  (evidence: 0x004468D0)
@@ -43,5 +53,14 @@ struct SomeObject_Fields {
     // +0x150 void*                    vtable_150  (evidence: 0x004468D0)
     // +0x154 uint8_t                  field_0x154  (evidence: 0x004468D0)
     // +0x15C uint8_t                  field_0x15C  (evidence: 0x004468D0)
+    // +0x1DC uint32_t                 field_0x1dc  (evidence: 0x00569B00)
+    // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x00569B00)
+    // +0x1E4 uint8_t                  field_0x1e4  (evidence: 0x00569B00)
+    // +0x1E5 uint8_t                  field_0x1e5  (evidence: 0x00569B00)
+    // +0x1E6 uint8_t                  field_0x1e6  (evidence: 0x00569B00)
+    // +0x1E7 uint8_t                  field_0x1e7  (evidence: 0x00569B00)
+    // +0x1E8 std::string              field_0x1e8  (evidence: 0x00569B00)
+    // +0x204 float                    field_0x204  (evidence: 0x00569B00)
+    // +0x208 float                    field_0x208  (evidence: 0x00569B00)
 };
 } // namespace lifted_layout
