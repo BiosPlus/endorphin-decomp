@@ -7002,3 +7002,66 @@ void fn_00464AC0() {
     strDtor(dir);
 }
 } // namespace lift_00464AC0
+
+// [0x00465460] sub_00465460 (216 bytes)
+namespace lift_00465460 {
+void __thiscall ext_006A69D6(void* self, uint32_t arg);
+void __thiscall ext_00464AC0(void* self);
+
+extern uint32_t mem_009242FC; // MFC80!ord_310 (CStringT default ctor)
+extern uint32_t mem_00924234; // KERNEL32!SetUnhandledExceptionFilter
+extern uint32_t mem_009242F8; // MFC80!ord_784 (CStringT::operator=)
+
+// @name EndorphinApp::EndorphinApp
+// @class EndorphinApp
+// @summary Initializes CWinApp base, sets vtable and unhandled exception filter, initializes three CString fields and flags, and sets up the log file and working directory.
+// @field EndorphinApp +0x00 uint32_t vtable
+// @field EndorphinApp +0x6C uint32_t field_0x6C
+// @field EndorphinApp +0xA4 uint8_t field_0xA4
+// @field EndorphinApp +0xA5 uint8_t field_0xA5
+// @field EndorphinApp +0xA6 uint8_t field_0xA6
+// @field EndorphinApp +0xA8 void* strField_0xA8
+// @field EndorphinApp +0xAC void* strField_0xAC
+// @field EndorphinApp +0xB0 void* strField_0xB0
+// @field EndorphinApp +0xB4 uint32_t field_0xB4
+void* __thiscall fn_00465460(void* self) {
+    using CStringCtorFn = void(__thiscall*)(void* str);
+    using CStringAssignFn = void*(__thiscall*)(void* str, const char* s);
+    using SetUnhandledExceptionFilterFn = void*(__stdcall*)(void* filter);
+
+    auto cstringCtor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242FC));
+    auto cstringAssign = reinterpret_cast<CStringAssignFn>(static_cast<uintptr_t>(mem_009242F8));
+    auto setUnhandledExceptionFilter = reinterpret_cast<SetUnhandledExceptionFilterFn>(
+        static_cast<uintptr_t>(mem_00924234));
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_006A69D6(self, 0);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093957Cu;
+
+    void* strA8 = base + 0xA8;
+    void* strAC = base + 0xAC;
+    void* strB0 = base + 0xB0;
+
+    cstringCtor(strA8);
+    cstringCtor(strAC);
+    cstringCtor(strB0);
+
+    setUnhandledExceptionFilter(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00464890u)));
+
+    *reinterpret_cast<uint8_t*>(base + 0xA4) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xA5) = 1;
+    *reinterpret_cast<uint8_t*>(base + 0xA6) = 1;
+
+    cstringAssign(strA8, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009399A8u)));
+    cstringAssign(strAC, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009399BCu)));
+    cstringAssign(strB0, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00939B00u)));
+
+    *reinterpret_cast<uint32_t*>(base + 0xB4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x6C) = 1;
+
+    ext_00464AC0(self);
+
+    return self;
+}
+} // namespace lift_00465460
