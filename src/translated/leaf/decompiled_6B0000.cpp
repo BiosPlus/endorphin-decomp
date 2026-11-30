@@ -4496,3 +4496,84 @@ void* __thiscall fn_006BA890(void* self, void* out, int32_t count) {
     return out;
 }
 } // namespace lift_006BA890
+
+// [0x006B2D70] sub_006B2D70 (184 bytes)
+namespace lift_006B2D70 {
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367; FromHandle-style wrapper returning the CDC object.)
+extern void* ext_006A6004(void* hdc);
+// Known callee 0x006ACE40: Unknown::copyRecordRebased (copies a 16-byte record from in into out, rebases field 0, returns out.)
+extern void* ext_006ACE40(void* self, void* out, void* in);
+// Known callee 0x006AD010: sub_006AD010 (identical-shape clone of 0x0040A910; returns object pointer, writes into strObj.)
+extern void* ext_006AD010(void* self, void* arg1);
+
+// IAT slots (values used as function pointers, matching the existing leaf convention).
+extern int mem_00925658; // USER32!GetDC
+extern int mem_0092431C; // MFC80!ord_2902
+extern int mem_00924300; // MFC80!ord_876
+extern int mem_00924080; // GDI32!GetTextExtentPoint32A
+extern int mem_009242F4; // MFC80!ord_578
+extern int mem_00925620; // USER32!ReleaseDC
+extern int mem_00925678; // USER32!InflateRect
+
+// @name Unknown::measureTextIntoRect
+// @class Unknown
+// @summary Gets the window DC via self->+0x14->+0x20, selects the CDC wrapper with self+0x50, measures a text string into a stack size, restores the selection, releases the DC, copies in-record into out, inflates out by (-3,0) and sets out.left = out.right - text width; returns out.
+// @field Unknown +0x14 void* ownerObj
+// @field Unknown +0x50 uint8_t field_0x50
+void* fn_006B2D70(void* self, void* out, void* in) {
+    using GetDCFn = void*(__stdcall*)(void*);
+    using ReleaseDCFn = int(__stdcall*)(void*, void*);
+    using TextExtentFn = int(__stdcall*)(void*, const void*, int, void*);
+    using InflateRectFn = int(__stdcall*)(void*, int, int);
+    using OrdNoArgFn = uintptr_t(__thiscall*)(void*);
+    using VoidThisFn = void(__thiscall*)(void*);
+    using VThisArgFn = void*(__thiscall*)(void*, void*);
+    using VoidThisArgFn = void(__thiscall*)(void*, void*);
+
+    uint32_t strObj[3] = {0, 0, 0}; // 12-byte CString-like temporary (sub 0xc frame)
+    int32_t textSize[2] = {0, 0};   // SIZE out-param (cx, cy)
+
+    // mov eax,[edi+0x14]; mov eax,[eax+0x20]; push eax; call GetDC
+    void* const ownerObj = lift_field<void*>(self, 0x14);
+    void* const hwnd = lift_field<void*>(ownerObj, 0x20);
+    void* const hdc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
+
+    // push eax; call ext_006A6004(hdc) -> CDC wrapper (esi)
+    uint8_t* const cdc = static_cast<uint8_t*>(ext_006A6004(hdc));
+
+    // Vtable slot 0x30: select self+0x50 into cdc, returning previous object (ebp).
+    void** const vtbl = *reinterpret_cast<void***>(cdc);
+    void* const prevObj = reinterpret_cast<VThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, static_cast<uint8_t*>(self) + 0x50);
+
+    // Build temp string object via ext_006AD010(self, &strObj) -> object (ebx).
+    void* const obj = ext_006AD010(self, strObj);
+
+    // ord_2902 / ord_876 on obj (no args), then GetTextExtentPoint32A(cdc->+8, str, count, &textSize).
+    const uintptr_t count = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_0092431C))(obj);
+    const uintptr_t str = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(obj);
+    reinterpret_cast<TextExtentFn>(static_cast<uintptr_t>(mem_00924080))(
+        lift_field<void*>(cdc, 0x8), reinterpret_cast<const void*>(str), static_cast<int>(count), textSize);
+
+    // ord_578 on &strObj (destructor-like cleanup).
+    reinterpret_cast<VoidThisFn>(static_cast<uintptr_t>(mem_009242F4))(strObj);
+
+    // Restore previous selection: vtbl slot 0x30 with prevObj (ebp).
+    reinterpret_cast<VoidThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, prevObj);
+
+    // ReleaseDC(hwnd = [[self+0x14]+0x20], hdc = cdc->+4)
+    void* const hwnd2 = lift_field<void*>(lift_field<void*>(self, 0x14), 0x20);
+    reinterpret_cast<ReleaseDCFn>(static_cast<uintptr_t>(mem_00925620))(hwnd2, lift_field<void*>(cdc, 0x4));
+
+    // ext_006ACE40(self, out, in): copy/rebase record.
+    ext_006ACE40(self, out, in);
+
+    // out->+8 = in->+8; InflateRect(out, -3, 0)
+    lift_field<int32_t>(out, 0x8) = lift_field<int32_t>(in, 0x8);
+    reinterpret_cast<InflateRectFn>(static_cast<uintptr_t>(mem_00925678))(out, -3, 0);
+
+    // out->+0 = out->+8 - textSize.cx
+    lift_field<int32_t>(out, 0x0) = lift_field<int32_t>(out, 0x8) - textSize[0];
+
+    return out;
+}
+} // namespace lift_006B2D70

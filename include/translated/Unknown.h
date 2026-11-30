@@ -904,6 +904,7 @@ struct Unknown_Fields {
     // +0x14  void*                    next  (evidence: 0x007B8BB0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObject  (evidence: 0x00537AB0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObjectB  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    ownerObj  (evidence: 0x006B2D70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 range2_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t*                 rangeBegin  (evidence: 0x00621B70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 rangeBegin1  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x14
@@ -1547,7 +1548,7 @@ struct Unknown_Fields {
     // +0x50  std::uint32_t            field_0x50  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x50
     // +0x50  u32                      field_0x50  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint32_t                 field_0x50  (evidence: 0x004ED750, 0x0053B1F0, 0x00648800, 0x0067FA00, 0x006BB5D0, 0x006BB5F0, 0x006C3F10, 0x0078D7A0, 0x007911E0, 0x007BC450, 0x007C8490, 0x007C9D80, 0x007C9E20, 0x007CAF70) // CONFLICT: multiple definitions at +0x50
-    // +0x50  uint8_t                  field_0x50  (evidence: 0x005E4D90, 0x006C9250, 0x006EA7C0) // CONFLICT: multiple definitions at +0x50
+    // +0x50  uint8_t                  field_0x50  (evidence: 0x005E4D90, 0x006B2D70, 0x006C9250, 0x006EA7C0) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint8_t[12]              field_0x50  (evidence: 0x004939B0) // CONFLICT: multiple definitions at +0x50
     // +0x50  void                     field_0x50  (evidence: 0x0072DA80) // CONFLICT: multiple definitions at +0x50
     // +0x50  void*                    field_0x50  (evidence: 0x004AEC60, 0x006E6800, 0x00709F10) // CONFLICT: multiple definitions at +0x50
