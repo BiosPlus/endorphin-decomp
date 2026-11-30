@@ -3312,3 +3312,63 @@ extern int32_t __thiscall fn_006E8860(void* self, FlaggedBlock_006E8860 arg) {
     return result;
 }
 } // namespace lift_006E8860
+
+// [0x006E8C60] sub_006E8C60 (175 bytes)
+namespace lift_006E8C60 {
+// Known callee 0x006D2200: DynArray::removeAt (Removes element at index by shifting subsequent elements down and decrementing count.)
+extern void __fastcall ext_006D2200(void* self, void* /*edx*/, int32_t index);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* __fastcall ext_006E7440(void* self, void* /*edx*/, DWORD index);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self, void* /*edx*/);
+
+// @name Unknown::removeKeyFromArray_006E8C60
+// @class Unknown
+// @summary Removes a DWORD key from the array at +0x04 (clearing +0x00 if it equals the getter value); key 0 or an absent key reports via ext_006E7440 and returns 0, otherwise returns 1.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t count
+// @field Unknown +0x14 int32_t* items
+// @field Unknown +0x94 uint8_t field_0x94
+extern BYTE __fastcall fn_006E8C60(void* self, void* /*edx*/, DWORD key) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    if (key == 0) {
+        ext_006E7440(base + 0x94, nullptr, 0);
+        return 0;
+    }
+
+    // Linear search for key in the array at +0x14 (count at +0x04).
+    {
+        const int32_t count = lift_field<int32_t>(self, 0x04);
+        const int32_t* items = lift_field<int32_t*>(self, 0x14);
+        bool found = false;
+        for (int32_t i = 0; i < count; ++i) {
+            if (static_cast<DWORD>(items[i]) == key) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            ext_006E7440(base + 0x94, nullptr, 2);
+            return 0;
+        }
+    }
+
+    // If key matches the getter value, clear +0x00.
+    if (static_cast<DWORD>(ext_006E7460(self, nullptr)) == key) {
+        lift_field<int32_t>(self, 0x00) = 0;
+    }
+
+    // Search again (count/items re-read, as the original does after the getter call)
+    // and remove the first match via DynArray::removeAt on the object at +0x04.
+    const int32_t count = lift_field<int32_t>(self, 0x04);
+    const int32_t* items = lift_field<int32_t*>(self, 0x14);
+    for (int32_t i = 0; i < count; ++i) {
+        if (static_cast<DWORD>(items[i]) == key) {
+            ext_006D2200(base + 0x04, nullptr, i);
+            break;
+        }
+    }
+    return 1;
+}
+} // namespace lift_006E8C60
