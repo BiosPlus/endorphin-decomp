@@ -15,6 +15,7 @@ uint32_t fn_0080FC40(uint32_t size) {
 }
 } // namespace lift_0080FC40
 #include <cstdarg>
+#include <cmath>
 
 // [0x0080B530] sub_0080B530 (16 bytes)
 namespace lift_0080B530 {
@@ -2697,3 +2698,65 @@ int64_t __cdecl fn_0080B130(int32_t day, int32_t month, int32_t year) {
     return -1;
 }
 } // namespace lift_0080B130
+
+// [0x00803CF0]
+namespace lift_00803CF0 {
+extern const uint8_t mem_0094CE80[];
+extern float ext_00803B60(const void* ecx, const void* eax);
+
+// @name sub_00803CF0
+// @summary Checks whether a selected 3D vector differs from target vectors or active bitmask entries by at least epsilon (Manhattan distance).
+// @field Obj +0x60 float[3] field_0x60
+// @field Obj +0x6c float[3] field_0x6c
+// @field Obj +0x1bc int32_t field_0x1bc
+// @field Obj +0x1c0 int32_t field_0x1c0
+// @field Obj +0x1c4 int32_t field_0x1c4
+// @field Obj +0x1c8 int32_t field_0x1c8
+int32_t fn_00803CF0(const void* arg0) {
+    const auto* base = static_cast<const uint8_t*>(arg0);
+    const float eps = *reinterpret_cast<const float*>(mem_0094CE80);
+
+    const int32_t f1c8 = lift_field<int32_t>(base, 0x1c8);
+    const int32_t f1bc = lift_field<int32_t>(base, 0x1bc);
+    const int32_t f1c4 = lift_field<int32_t>(base, 0x1c4);
+
+    if (f1c8 == 0 && f1c4 < f1bc) {
+        const int32_t idx = lift_field<int32_t>(base, 0x1c0);
+        const uint8_t* p = base + idx * 24;
+        const float d1 = ext_00803B60(p, base + 0x60);
+        if (d1 >= eps) {
+            return 1;
+        }
+        const float d2 = ext_00803B60(p, base + 0x6c);
+        if (eps > d2) {
+            return 1;
+        }
+    }
+
+    int32_t esi = 1;
+    if (f1bc < esi) {
+        return 0;
+    }
+
+    const uint8_t* ecx = base + 0x8;
+    do {
+        if ((esi & f1bc) != 0) {
+            const int32_t idx = lift_field<int32_t>(base, 0x1c0);
+            const auto* p = reinterpret_cast<const float*>(base + idx * 24);
+            const auto* q = reinterpret_cast<const float*>(ecx - 8);
+            const float dy = std::fabs(p[1] - q[1]);
+            const float dx = std::fabs(p[0] - q[0]);
+            const float s1 = dx + dy;
+            const float dz = std::fabs(p[2] - q[2]);
+            const float dist = s1 + dz;
+            if (dist >= eps) {
+                return 1;
+            }
+        }
+        esi += esi;
+        ecx += 0x18;
+    } while (esi <= f1bc);
+
+    return 0;
+}
+} // namespace lift_00803CF0

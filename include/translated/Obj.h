@@ -125,11 +125,13 @@ struct Obj_Fields {
     // +0x5C  float                    field_0x5C  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t*                 field_0x5C  (evidence: 0x004E3480) // CONFLICT: multiple definitions at +0x5C
     // +0x60  float                    field_0x60  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  float[3]                 field_0x60  (evidence: 0x00803CF0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint32_t                 field_0x60  (evidence: 0x004E3480) // CONFLICT: multiple definitions at +0x60
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00646240) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint8_t                  field_0x64  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x64
     // +0x68  uint32_t                 field_0x68  (evidence: 0x00646070, 0x00646240)
     // +0x6C  float                    field_0x6c  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  float[3]                 field_0x6c  (evidence: 0x00803CF0) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00646240) // CONFLICT: multiple definitions at +0x6C
     // +0x70  float                    field_0x70  (evidence: 0x00646070, 0x00646240)
     // +0x74  float                    field_0x74  (evidence: 0x00646070, 0x00646240)
@@ -165,6 +167,10 @@ struct Obj_Fields {
     // +0x164 float                    field_0x164  (evidence: 0x007C8490, 0x007CAF70)
     // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007CAF70)
     // +0x17C void*                    field_0x17C  (evidence: 0x0064F9B0)
+    // +0x1BC int32_t                  field_0x1bc  (evidence: 0x00803CF0)
+    // +0x1C0 int32_t                  field_0x1c0  (evidence: 0x00803CF0)
+    // +0x1C4 int32_t                  field_0x1c4  (evidence: 0x00803CF0)
+    // +0x1C8 int32_t                  field_0x1c8  (evidence: 0x00803CF0)
     // +0x214 void*                    field_0x214  (evidence: 0x007AF420)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF420)
 };
