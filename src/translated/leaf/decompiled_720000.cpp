@@ -5229,3 +5229,92 @@ extern bool __thiscall fn_00725180(void* self) {
     return true;
 }
 } // namespace lift_00725180
+
+// [0x007285D0]
+namespace lift_007285D0 {
+// @name Unknown::writeFileToArchive_007285D0
+// @class Unknown
+// @summary Opens one of two candidate file paths, checks/registers the primary name in the map at +0x238, writes a field record with its size, and streams the file contents in 512KB chunks.
+// @field Unknown +0x15 uint8_t isOpen
+// @field Unknown +0x238 StringMap field_0x238
+
+
+using MallocFn = void* (__cdecl*)(size_t);
+using FreeFn = void (__cdecl*)(void*);
+extern MallocFn mem_00925208;
+extern FreeFn mem_009251D8;
+
+struct Arg76 {
+    uint8_t data[0x4c];
+};
+
+extern void* __thiscall ext_007831E0(void* ecx);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern uint8_t __fastcall ext_007832E0(void* self, void* edx, uint32_t arg1, uint32_t kind, uint32_t flagArg);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern void __thiscall ext_00783270(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+extern void __thiscall ext_00783570(void* self, uint32_t mode, int32_t offset);
+extern uint32_t __thiscall ext_007835B0(void* self);
+extern uint8_t __thiscall ext_00728260(void* self, int32_t size);
+extern void __thiscall ext_007833F0(void* self);
+extern uint32_t __thiscall ext_00783410(void* self, void* buf, uint32_t count);
+extern uint8_t __thiscall ext_00728370(void* self, uint32_t arg1, uint32_t arg2);
+
+extern uint8_t __thiscall fn_007285D0(void* self, Arg76 arg1, Arg76 arg2) {
+    uint8_t fileStream[0x60];
+    ext_007831E0(fileStream);
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        ext_00783270(fileStream);
+        ext_006B9D70(&arg1);
+        ext_006B9D70(&arg2);
+        return 0;
+    }
+
+    if (!ext_007832E0(fileStream, nullptr, static_cast<uint32_t>(ext_006E7460(&arg1)), 0, 0) &&
+        !ext_007832E0(fileStream, nullptr, static_cast<uint32_t>(ext_006E7460(&arg2)), 0, 0)) {
+        ext_00783270(fileStream);
+        ext_006B9D70(&arg1);
+        ext_006B9D70(&arg2);
+        return 0;
+    }
+
+    void* map = static_cast<uint8_t*>(self) + 0x238;
+    if (ext_00782E70(map, static_cast<uint32_t>(ext_006E7460(&arg1)), nullptr) != 0) {
+        ext_00783270(fileStream);
+        ext_006B9D70(&arg1);
+        ext_006B9D70(&arg2);
+        return 1;
+    }
+
+    ext_00782D90(map, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&arg1))), 1);
+    ext_00783570(fileStream, 2, 0);
+    int32_t size = static_cast<int32_t>(ext_007835B0(fileStream));
+    ext_00783570(fileStream, 0, 0);
+
+    if (!ext_00728260(self, size)) {
+        ext_007833F0(fileStream);
+        ext_00783270(fileStream);
+        ext_006B9D70(&arg1);
+        ext_006B9D70(&arg2);
+        return 0;
+    }
+
+    void* buf = mem_00925208(0x80000);
+    while (size > 0) {
+        int32_t chunk = (size < 0x80000) ? size : 0x80000;
+        ext_00783410(fileStream, buf, static_cast<uint32_t>(chunk));
+        ext_00728370(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<uint32_t>(chunk));
+        size -= chunk;
+    }
+
+    ext_007833F0(fileStream);
+    mem_009251D8(buf);
+    ext_00783270(fileStream);
+    ext_006B9D70(&arg1);
+    ext_006B9D70(&arg2);
+    return 1;
+}
+} // namespace lift_007285D0
