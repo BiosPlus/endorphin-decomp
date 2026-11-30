@@ -970,3 +970,25 @@ void fn_004F3120(void* self) {
 }
 } // namespace lift_004F3020
 } // namespace lift_004F3120
+
+// [0x004F2E20] VMCSModes::EditMode::vfunc_142 (26 bytes)
+namespace lift_004F2E20 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (thiscall; takes the object in ECX)
+extern void ext_00472350(void* self);
+// Callee 0x00666120: sub_00666120 (65B, reached via tail jmp; thiscall)
+extern void ext_00666120(void* self);
+
+// @name VMCSModes::EditMode::vfunc_142
+// @class VMCSModes::EditMode
+// @summary Calls ReleaseAndStopTimer on the object at this->+0x08->+0x14, then tail-calls sub_00666120 on this->+0x08->+0x38.
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void __thiscall fn_004F2E20(void* self) {
+    // Sub-object at this->+0x08; its fields +0x14 and +0x38 are accessed below
+    // (its class is not known, so they are read as raw pointers).
+    void* first  = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    ext_00472350(first);
+
+    void* second = lift_field<void*>(lift_field<void*>(self, 0x08), 0x38);
+    ext_00666120(second);
+}
+} // namespace lift_004F2E20
