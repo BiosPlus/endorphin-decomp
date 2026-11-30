@@ -4390,3 +4390,22 @@ uint32_t __thiscall fn_006B9A90(void* self, void* dst, int32_t count, uint32_t o
     return ret;
 }
 } // namespace lift_006B9A90
+
+// [0x006BE890] sub_006BE890 (176 bytes)
+namespace lift_006BE890 {
+// Known callee 0x006B9D70: sub_006B9D70 (jump thunk to sub_006B9970; destroys the temp at its ecx).
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::destroyOwnedSubobjects_006BE890
+// @class Unknown
+// @summary Tears down three owned subobjects (at +0x98, +0x4C, and the object itself) via ext_006B9D70; the original SEH unwind frame is compiler plumbing and is not reproduced.
+// @field Unknown +0x4c uint8_t field_0x4c
+// @field Unknown +0x98 uint8_t field_0x98
+void fn_006BE890(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006B9D70(base + 0x98);
+    ext_006B9D70(base + 0x4C);
+    ext_006B9D70(base);
+}
+} // namespace lift_006BE890
