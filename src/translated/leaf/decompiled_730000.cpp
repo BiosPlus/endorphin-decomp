@@ -1615,3 +1615,76 @@ extern bool __thiscall fn_0073C830(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073C830
+
+// [0x00731A10]
+namespace lift_00731A10 {
+// @name remapChildTargetsRecursive
+// @summary Remaps child target references in arg1's typed sub-object using name lookups and recurses into arg2's child nodes.
+
+    void* __thiscall ext_006C30A0(void* self);
+    void* __thiscall ext_006B9D10(void* self);
+    int32_t __thiscall ext_006CD320(void* self);
+    uint32_t __thiscall ext_0070CE90(void* self, int32_t index);
+    void* __thiscall ext_0070EA90(void* self, void* arg);
+    void* __thiscall ext_006B9E60(void* self, void* arg);
+    void __thiscall ext_006B9D70(void* self);
+    void* __thiscall ext_0070EB00(void* self, void* obj);
+    int32_t __thiscall ext_006E7460(void* self);
+    void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+    void* __thiscall ext_0070EA70(void* self, void* arg);
+    uint8_t __thiscall ext_006BA7E0(void* self, void* arg);
+    void* __thiscall ext_0070EAB0(void* self, const char* s);
+    int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+    uint32_t __thiscall ext_006C28D0(void* self, int32_t index);
+    extern uint8_t mem_00B5D2C0[];
+
+uint8_t __thiscall fn_00731A10(void* self, void* arg1, void* arg2) {
+    void* typed_child = ext_006C30A0(arg1);
+    if (typed_child != nullptr) {
+        alignas(16) uint8_t obj1[0x4C];
+        alignas(16) uint8_t obj2[0x4C];
+        ext_006B9D10(obj1);
+        ext_006B9D10(obj2);
+
+        int32_t count = ext_006CD320(typed_child);
+        for (int32_t i = 0; i < count; ++i) {
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070CE90(typed_child, i)));
+
+            alignas(16) uint8_t tmp1[0x4C];
+            void* tmp1_ptr = ext_0070EA90(entry, tmp1);
+            ext_006B9E60(obj1, tmp1_ptr);
+            ext_006B9D70(tmp1);
+
+            alignas(16) uint8_t tmp2[0x4C];
+            void* tmp2_ptr = ext_0070EB00(entry, tmp2);
+            ext_006B9E60(obj2, tmp2_ptr);
+            ext_006B9D70(tmp2);
+
+            const char* name1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(obj1)));
+            void* found1 = ext_006C2990(arg1, name1, 1, 0);
+            if (found1 != nullptr) {
+                ext_0070EA70(entry, found1);
+            }
+
+            if (ext_006BA7E0(obj2, mem_00B5D2C0) != 0) {
+                const char* name2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(obj2)));
+                void* found2 = ext_006C2990(arg1, name2, 1, 0);
+                if (found2 != nullptr) {
+                    ext_0070EAB0(entry, static_cast<const char*>(found2));
+                }
+            }
+        }
+
+        ext_006B9D70(obj2);
+        ext_006B9D70(obj1);
+    }
+
+    int32_t child_count = ext_006C2860(arg2, 0);
+    for (int32_t i = 0; i < child_count; ++i) {
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0(arg2, i)));
+        fn_00731A10(self, arg1, child);
+    }
+
+    return 1;
+}
+} // namespace lift_00731A10
