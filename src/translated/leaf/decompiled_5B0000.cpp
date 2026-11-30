@@ -50,6 +50,7 @@ void __thiscall fn_005B67C0(uint8_t* self, float value) {
     ext_00647F50(target, value);
 }
 } // namespace lift_005B67C0
+#include <sstream>
 
 // [0x005B7000] sub_005B7000 (32 bytes)
 namespace lift_005B7000 {
@@ -3579,3 +3580,73 @@ void __fastcall fn_005BF5F0(void* self) {
     }
 }
 } // namespace lift_005BF5F0
+
+// [0x005B4980]
+namespace lift_005B4980 {
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void __thiscall ext_0059A140(void* self, void* out, void* pos, void* count, void* value);
+
+extern uint32_t mem_00B43C44;
+extern uint32_t mem_00B43C50;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_0092509C;
+extern uint32_t mem_009250A0;
+extern uint32_t mem_009250D4;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_00925134;
+
+// @name parseIntListsFromNamedProperties
+// @summary Parses three space-separated integer lists from named properties into three vectors
+// @field Self +0x04 uint32_t* vec0_first
+// @field Self +0x08 uint32_t* vec0_last
+// @field Self +0x0c uint32_t* vec0_end
+void __thiscall fn_005B4980(void* self, void* propContainer) {
+    (void)mem_00924FDC;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_0092509C;
+    (void)mem_009250A0;
+    (void)mem_009250D4;
+    (void)mem_009250DC;
+    (void)mem_00925134;
+
+    uint8_t* vecPtr = reinterpret_cast<uint8_t*>(self);
+    uint32_t* namePtr = &mem_00B43C44;
+    uint32_t* nameEnd = &mem_00B43C50;
+
+    while (namePtr < nameEnd) {
+        uint32_t item = ext_0063EFE0(propContainer, *namePtr);
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(item);
+        using GetStrFn = std::string* (__thiscall*)(uint32_t, std::string*);
+        GetStrFn getStr = reinterpret_cast<GetStrFn>(vtable[2]);
+
+        std::string tempStr;
+        std::string* resStr = getStr(item, &tempStr);
+        std::string localStr = *resStr;
+
+        std::stringstream ss(localStr, std::ios_base::in | std::ios_base::out);
+        int32_t val = 0;
+        while (ss >> val) {
+            uint32_t first = lift_field<uint32_t>(vecPtr, 0x04);
+            uint32_t last = lift_field<uint32_t>(vecPtr, 0x08);
+            uint32_t end = lift_field<uint32_t>(vecPtr, 0x0c);
+
+            int32_t size = (first != 0) ? static_cast<int32_t>(last - first) >> 2 : 0;
+            int32_t cap = (first != 0) ? static_cast<int32_t>(end - first) >> 2 : 0;
+
+            if (first != 0 && size < cap) {
+                *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(last)) = val;
+                lift_field<uint32_t>(vecPtr, 0x08) = last + 4;
+            } else {
+                uint32_t outIter = 0;
+                ext_0059A140(vecPtr, &outIter, reinterpret_cast<void*>(static_cast<uintptr_t>(last)), vecPtr, &val);
+            }
+        }
+
+        namePtr++;
+        vecPtr += 0x10;
+    }
+}
+} // namespace lift_005B4980
