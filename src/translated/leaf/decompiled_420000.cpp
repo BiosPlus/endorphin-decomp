@@ -4246,3 +4246,40 @@ void __thiscall fn_0042C510(void* this_ptr, void* node) {
     }
 }
 } // namespace lift_0042C510
+
+// [0x0042F050]
+namespace lift_0042F050 {
+// @name ListBox::setItemSelected
+// @class ListBox
+// @summary Adds or removes a valid list box item index from the selection vector.
+// @field ListBox +0x20 uint32_t hwnd
+// @field ListBox +0x54 void* selectedIndices
+
+
+extern uint32_t mem_00925694;
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+
+void __thiscall fn_0042F050(void* self, int32_t index, uint8_t selected) {
+    if (index < 0) {
+        return;
+    }
+
+    uint32_t hwnd = *reinterpret_cast<const uint32_t*>(static_cast<const char*>(self) + 0x20);
+    using SendMessageAFn = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    auto sendMessage = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    int32_t count = sendMessage(hwnd, 0x18B, 0, 0);
+
+    if (index > count - 1) {
+        return;
+    }
+
+    void* selectedVec = static_cast<char*>(self) + 0x54;
+    const uint32_t idxVal = static_cast<uint32_t>(index);
+    if (selected != 0) {
+        ext_005A6300(selectedVec, &idxVal);
+    } else {
+        ext_00451670(selectedVec, &idxVal);
+    }
+}
+} // namespace lift_0042F050
