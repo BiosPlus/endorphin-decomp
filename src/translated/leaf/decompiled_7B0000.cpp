@@ -4346,3 +4346,22 @@ uint16_t fn_007B77D0(void) {
     return dst;
 }
 } // namespace lift_007B77D0
+
+// [0x007B7CE0]
+namespace lift_007B7CE0 {
+// @name writeWordAndOptionalDword
+// @summary Writes a 16-bit word via ext_007B7790, then writes a 32-bit dword via ext_007B7890 if (!mem_00B61218 || mem_00B61219).
+
+extern void ext_007B7790(uint16_t arg1);
+extern void ext_007B7890(uint32_t arg1);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void fn_007B7CE0(uint16_t arg1, uint32_t arg2) {
+    ext_007B7790(arg1);
+    if (mem_00B61218 == 0 || mem_00B61219 != 0) {
+        ext_007B7890(arg2);
+    }
+}
+} // namespace lift_007B7CE0
