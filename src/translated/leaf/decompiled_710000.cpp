@@ -5378,3 +5378,29 @@ void* fn_007111D0(void* self) {
     return self;
 }
 } // namespace lift_007111D0
+
+// [0x007124C0] sub_007124C0 (43 bytes)
+namespace lift_007124C0 {
+// Known callee 0x007111D0: initFromPoolNode_007111D0 (thiscall, ECX = self; returns self)
+extern void* __thiscall ext_007111D0(void* self);
+
+// @name Unknown::initSlots_007124C0
+// @class Unknown
+// @summary Thiscall init: calls ext_007111D0 on self, sets DWORDs at +0x88 to 0, +0x80 and +0x84 to 0xFFFFFFFF, stores vtable 0x00995FE8 at +0x00, returns self.
+// @field Unknown +0x00 void* _vptr
+// @field Unknown +0x80 DWORD field_0x80
+// @field Unknown +0x84 DWORD field_0x84
+// @field Unknown +0x88 DWORD field_0x88
+void* fn_007124C0(void* self) {
+    ext_007111D0(self);
+
+    // The original code ORs EAX (the callee's return value, self) with -1, yielding 0xFFFFFFFF.
+    const DWORD minusOne = 0xFFFFFFFFu;
+
+    lift_field<DWORD>(self, 0x88) = 0x00000000u;
+    lift_field<DWORD>(self, 0x80) = minusOne;
+    lift_field<DWORD>(self, 0x84) = minusOne;
+    lift_field<DWORD>(self, 0x00) = 0x00995FE8u;  // vtable address (immediate in original)
+    return self;
+}
+} // namespace lift_007124C0
