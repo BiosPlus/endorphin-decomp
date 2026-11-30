@@ -6777,3 +6777,78 @@ void fn_006B6F70(void* self, void* arg0) {
     }
 }
 } // namespace lift_006B6F70
+
+// [0x006B6800] sub_006B6800 (316 bytes)
+namespace lift_006B6800 {
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void* ext_006A5E00(void* arg);
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, void* arg);
+// Known callee 0x006B4440: sub_006B4440 (4B; returns an object pointer in eax, takes the object in ecx.)
+extern void* ext_006B4440(void* self);
+// Known callee 0x006AD940: sub_006AD940 (4B; takes the object in ecx, result returned in eax.)
+extern intptr_t ext_006AD940(void* self);
+// Global read by value (message id).
+extern uint32_t mem_00B5D200;
+// IAT slots (USER32 / MFC80 imports), read by value and called through a function pointer.
+extern void* mem_00925650; // USER32!GetParent
+extern void* mem_00925694; // USER32!SendMessageA
+extern void* mem_009242FC; // MFC80!ord_310
+extern void* mem_00924300; // MFC80!ord_876
+extern void* mem_0092449C; // MFC80!ord_1482
+extern void* mem_009242F4; // MFC80!ord_578
+
+// @name Unknown::refreshParentEditSelection_006B6800
+// @class Unknown
+// @summary Resolves the parent of the control at this+0x20, compares a string/object state against this+0xA8, and when it changed posts EM_SETSEL and EM_SCROLLCARET to the control at this+0xA8+0x20.
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0xC8 void* field_0xC8
+int32_t fn_006B6800(void* self, int32_t /*arg1: popped by ret 8, never read*/, int32_t /*arg2: popped by ret 8, never read*/) {
+    // Single stack-resident temporary (asm esp+0x10 / esp+0x14 region).
+    unsigned char tmp[8] = {};
+
+    void* parent = reinterpret_cast<void* (*)(void*)>(mem_00925650)(lift_field<void*>(self, 0x20));
+    void* ctl = ext_006A5E00(parent);
+
+    void* obj0 = ext_006B4440(lift_field<void*>(self, 0x114));
+    intptr_t wParam = ext_006AD940(obj0);
+    reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694)(
+        lift_field<void*>(ctl, 0x20), mem_00B5D200, static_cast<uintptr_t>(wParam), -1);
+
+    reinterpret_cast<void (*)(void*)>(mem_009242FC)(tmp);
+    void* subobj = static_cast<unsigned char*>(self) + 0xA8;
+    ext_006A5F4A(subobj, tmp);
+
+    void* obj = ext_006B4440(lift_field<void*>(self, 0x114));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto vfn = reinterpret_cast<void* (*)(void*, void*)>(vtbl[2]);
+    void* r = vfn(obj, tmp);
+
+    void* s = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r);
+    int32_t found = reinterpret_cast<int32_t (*)(void*, void*)>(mem_0092449C)(tmp, s);
+    bool changed = (found != 0);
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmp);
+
+    if (changed) {
+        void* obj2 = ext_006B4440(lift_field<void*>(self, 0x114));
+        void** vtbl2 = *reinterpret_cast<void***>(obj2);
+        auto vfn2 = reinterpret_cast<void* (*)(void*, void*)>(vtbl2[2]);
+        void* r2 = vfn2(obj2, tmp);
+
+        void* s2 = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r2);
+        ext_006A5F50(subobj, s2);
+        reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmp);
+
+        void* hwnd = lift_field<void*>(subobj, 0x20);
+        auto sendMessage = reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694);
+        sendMessage(hwnd, 0xB1, 0, -1);  // EM_SETSEL
+        sendMessage(hwnd, 0xB7, 0, 0);   // EM_SCROLLCARET
+    }
+
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmp);
+    return 0;
+}
+} // namespace lift_006B6800
