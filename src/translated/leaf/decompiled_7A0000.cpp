@@ -2472,3 +2472,17 @@ void fn_007AD100(uint8_t* self, uint32_t idx, uint32_t count) {
     }
 }
 } // namespace lift_007AD100
+
+// [0x007AF0C0]
+namespace lift_007AF0C0 {
+extern unsigned char mem_00998A98[256];
+
+// @name applyByteLookupTable
+// @summary Replaces each byte of a buffer in place with its value from the 256-entry table at 0x00998A98.
+void __cdecl sub_007AF0C0(unsigned char* buf, unsigned int count)
+{
+    for (unsigned int i = 0; i < count; ++i) {
+        buf[i] = mem_00998A98[buf[i]];
+    }
+}
+} // namespace lift_007AF0C0
