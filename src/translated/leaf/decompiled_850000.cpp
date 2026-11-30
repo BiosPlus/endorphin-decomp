@@ -2548,3 +2548,37 @@ uint64_t sub_00852860(uint32_t dividend_lo, uint32_t dividend_hi, uint32_t divis
     return ((uint64_t)q_hi << 32) | q_lo;
 }
 } // namespace lift_00852860
+
+// [0x0085A310] sub_0085A310 (96 bytes)
+namespace lift_0085A310 {
+// Known callee 0x0086CFF0: compareStringsN (Bounded strcmp-like comparison of two string objects; returns <0, 0, >0.)
+extern int ext_0086CFF0(void* a, void* b, uint32_t n);
+
+// @name findEntryIndexByKey
+// @summary Scans a table of 8-byte {key, value} entries for the first entry whose key equals arg3 and whose value compares equal (via compareStringsN) to arg2 for arg3 bytes; returns its index, or -1 if none.
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x18 uint32_t field_0x18
+int fn_0085A310(void* self, void* arg2, uint32_t arg3) {
+    // Empty table: return -1 without touching the entry array.
+    if (lift_field<uint32_t>(self, 0x0C) == 0) {
+        return -1;
+    }
+
+    uint32_t i = 0;
+    do {
+        // Entry array pointer and count are re-read each iteration, as in the original asm.
+        const uint32_t* entries = reinterpret_cast<const uint32_t*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x18)));
+        const uint32_t key = entries[2 * i];
+        if (key == arg3) {
+            const uint32_t value = entries[2 * i + 1];
+            if (ext_0086CFF0(reinterpret_cast<void*>(static_cast<uintptr_t>(value)), arg2, arg3) == 0) {
+                return static_cast<int>(i);
+            }
+        }
+        ++i;
+    } while (i < lift_field<uint32_t>(self, 0x0C));
+
+    return -1;
+}
+} // namespace lift_0085A310
