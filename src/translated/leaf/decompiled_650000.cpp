@@ -5871,3 +5871,76 @@ void fn_00658D50(void* self) {
     ext_007C9720(asPtr(obj), m[0], m[1], m[2], m[4], m[5], m[6]);
 }
 } // namespace lift_00658D50
+
+// [0x0065FD10] sub_0065FD10 (313 bytes)
+namespace lift_0065FD10 {
+// Callee 0x004C72D0: CopyRangeBackward_004C72D0 (copies [first,last) of 0x20-byte elements so they end at d_last)
+extern uint8_t* ext_004C72D0(uint8_t* first, uint8_t* last, uint8_t* d_last);
+
+// MSVCP80 IAT slots (indirect calls through the slot's stored function pointer)
+extern void* mem_00924EF4; // operator<(const basic_string&, const basic_string&)  cdecl
+extern void* mem_00924FE0; // basic_string(const basic_string&)                    thiscall
+extern void* mem_00924FDC; // basic_string::operator=(const basic_string&)        thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string()                       thiscall
+
+// @name InsertionSortKeyedRange
+// @summary Insertion-sorts a range of 32-byte elements in [first, last) by their std::string key at +0x00, carrying the uint32 at +0x1c along with each key
+// @field Element +0x00 std::string field_0x00
+// @field Element +0x1c uint32_t field_0x1c
+void fn_0065FD10(void* first_, void* last_) {
+    constexpr std::ptrdiff_t kElem  = 0x20;
+    constexpr std::ptrdiff_t kIntOff = 0x1c;
+    constexpr std::ptrdiff_t kKeyOff = 0x00;
+    (void)kKeyOff;
+
+    using LessFn   = bool (*)(const void*, const void*);
+    using CopyFn   = void (*)(void* self, const void* other);
+    using AssignFn = void* (*)(void* self, const void* other);
+    using DtorFn   = void (*)(void* self);
+
+    auto less   = *reinterpret_cast<LessFn*>(&mem_00924EF4);
+    auto copy   = *reinterpret_cast<CopyFn*>(&mem_00924FE0);
+    auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+    auto dtor   = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+
+    uint8_t* first = static_cast<uint8_t*>(first_);
+    uint8_t* last  = static_cast<uint8_t*>(last_);
+
+    if (first == last) {
+        return;
+    }
+    if (first + kElem == last) {
+        return;
+    }
+
+    for (uint8_t* i = first + kElem; i != last; i += kElem) {
+        alignas(4) uint8_t key[0x1c];
+        copy(key, i);
+        uint32_t saved = *reinterpret_cast<uint32_t*>(i + kIntOff);
+
+        if (less(key, first)) {
+            // Key precedes the first element: shift [first, i) forward by one slot
+            // (copy-backward ending at i + kElem), then drop the key into the first slot.
+            ext_004C72D0(first, i, i + kElem);
+            assign(first, key);
+            *reinterpret_cast<uint32_t*>(first + kIntOff) = saved;
+        } else {
+            // Unguarded linear insert: walk back while key < *prev.
+            uint8_t* cur  = i;
+            uint8_t* prev = i - kElem;
+            if (less(key, prev)) {
+                do {
+                    assign(cur, prev);
+                    *reinterpret_cast<uint32_t*>(cur + kIntOff) =
+                        *reinterpret_cast<uint32_t*>(prev + kIntOff);
+                    cur = prev;
+                    prev -= kElem;
+                } while (less(key, prev));
+            }
+            assign(cur, key);
+            *reinterpret_cast<uint32_t*>(cur + kIntOff) = saved;
+        }
+        dtor(key);
+    }
+}
+} // namespace lift_0065FD10

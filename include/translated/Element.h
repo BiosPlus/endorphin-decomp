@@ -11,7 +11,7 @@
 namespace lifted_layout {
 struct Element_Fields {
     // +0x0   void* field_0x00 (vtable pointer, used for destructor dispatch)  (evidence: 0x005064D0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   std::string              field_0x00  (evidence: 0x00575230, 0x00621090, 0x00621680) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string              field_0x00  (evidence: 0x00575230, 0x00621090, 0x00621680, 0x0065FD10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00404EA0, 0x00427900, 0x004DE370, 0x00555550, 0x006878E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  field_0x00[0x1C]  (evidence: 0x004C72D0, 0x004CF910) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 firstDword  (evidence: 0x00555420) // CONFLICT: multiple definitions at +0x0
@@ -46,6 +46,7 @@ struct Element_Fields {
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00503B20) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  field_0x1c  (evidence: 0x00660180) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x00621090, 0x00621680) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0065FD10) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t                  field_0x1c  (evidence: 0x00555550) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              str1  (evidence: 0x00556740) // CONFLICT: multiple definitions at +0x1C
     // +0x1D  uint8_t                  field_0x1d  (evidence: 0x00555550)
