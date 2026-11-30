@@ -2923,3 +2923,63 @@ int fn_00803F20(float* out, int mask, int flag, void* base) {
     return 1;
 }
 } // namespace lift_00803F20
+
+// [0x00802E90] sub_00802E90 (305 bytes)
+namespace lift_00802E90 {
+// @name Unknown::majorityBitMaskCompare_00802E90
+// @class Unknown
+// @summary Per-index majority-bit test over a bit-length mask with float-distance tie-break; returns accumulated int32 mask (-1 if count <= 0).
+// @field Unknown +0x04 int32_t count
+// @field Unknown +0x30 float* field_0x30
+// @field Unknown +0x38 float* field_0x38
+// @field Unknown +0x3c float* field_0x3c
+int32_t fn_00802E90(void* self, int32_t bitMask, int32_t* outFlag, int32_t* outSel,
+                    const int32_t* inBits, const int32_t* inAux) {
+    const int32_t count = lift_field<int32_t>(self, 0x04);
+    if (count <= 0) {
+        return -1;
+    }
+
+    const float* arrA = lift_field<const float*>(self, 0x30);
+    const float* arrB = lift_field<const float*>(self, 0x3c);
+    const float* arrC = lift_field<const float*>(self, 0x38);
+
+    int32_t acc = -1;
+    for (int32_t i = 0; i < count; ++i) {
+        const int32_t bits = inBits[i];
+
+        // Count set bits of `bits` over the low N positions, N = bit length of bitMask.
+        int32_t v = bits;
+        int32_t b = bitMask;
+        int32_t ones = 0;
+        int32_t n = 0;
+        while (b != 0) {
+            ones += v & 1;
+            ++n;
+            v >>= 1;
+            b >>= 1;
+        }
+        const int32_t half = n >> 1;
+
+        int32_t flag;
+        if (ones > half) {
+            flag = -1;
+            outFlag[i] = flag;
+
+            // Compare |A-C| against |A-B| in single precision.
+            const float dB = std::fabs(arrA[i] - arrB[i]);
+            const float dC = std::fabs(arrA[i] - arrC[i]);
+            outSel[i] = (dC > dB) ? 0 : -1;
+        } else {
+            flag = 0;
+            outFlag[i] = 0;
+        }
+
+        acc &= (~flag) ^ bits;
+        if ((acc & flag) != 0) {
+            acc &= ~(inAux[i] ^ outSel[i]);
+        }
+    }
+    return acc;
+}
+} // namespace lift_00802E90
