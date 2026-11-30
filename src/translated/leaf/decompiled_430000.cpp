@@ -11687,3 +11687,47 @@ void fn_00436DD0(void* self) {
     reinterpret_cast<void (*)(void*, int)>(vtable_slot(e, 0x98))(e, 5);
 }
 } // namespace lift_00436DD0
+
+// [0x00436D40] sub_00436D40 (135 bytes)
+namespace lift_00436D40 {
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+// Returns an object pointer (eax), used as `this` for vtable dispatch.
+extern void* ext_00465B40(void);
+// Known callee 0x00436070: Unknown::primeAndPollSceneType6_00436070 (thiscall-style, self in ECX).
+extern void ext_00436070(void* self);
+
+// @name Unknown::compareSceneCountAndDispatch_00436D40
+// @class Unknown
+// @summary Compares a counter from one ext_00465B40 object against a limit from another; if below the limit, primes the scene via ext_00436070, dispatches two vtable calls on fresh ext_00465B40 objects, and finally dispatches vtable slot +0x98 with argument 5.
+void fn_00436D40(void* self) {
+    // Read the vtable pointer of obj and return the slot stored at byte offset `off`.
+    auto vslot = [](void* obj, ptrdiff_t off) -> void* {
+        auto* vtbl = *reinterpret_cast<uint8_t**>(obj);
+        return *reinterpret_cast<void**>(vtbl + off);
+    };
+    using IntGetter = int32_t (*)(void*);
+    using VoidGetter = void (*)(void*);
+    using VoidIntCall = void (*)(void*, int32_t);
+
+    void* a = ext_00465B40();
+    void* b = ext_00465B40();
+    int32_t limit = reinterpret_cast<IntGetter>(vslot(b, 0xA0))(b);
+    int32_t count = reinterpret_cast<IntGetter>(vslot(a, 0x9C))(a);
+    if (count >= limit) {
+        return;
+    }
+
+    ext_00436070(self);
+
+    void* c = ext_00465B40();
+    reinterpret_cast<VoidGetter>(vslot(c, 0x8C))(c);
+
+    void* d = ext_00465B40();
+    void* e = ext_00465B40();
+    int32_t cur = reinterpret_cast<IntGetter>(vslot(d, 0x9C))(d);
+    reinterpret_cast<VoidIntCall>(vslot(e, 0x58))(e, cur + 1);
+
+    void* f = ext_00465B40();
+    reinterpret_cast<VoidIntCall>(vslot(f, 0x98))(f, 5);
+}
+} // namespace lift_00436D40
