@@ -10516,3 +10516,36 @@ void __thiscall fn_00507FA0(void* self, void* arg0, void* arg1) {
     lift_field<double>(self, 0x20) = 0.0;
 }
 } // namespace lift_00507FA0
+
+// [0x00505980]
+namespace lift_00505980 {
+// @name sub_00505980
+// @summary Allocates a counted string buffer, populates it via vtable+0x60, prints it to std::cout with std::endl, and frees it
+// @field Unknown +0x00 void** vtable
+
+extern uintptr_t ext_008B3308;
+extern void __thiscall ext_0066A720(void* self, uint32_t count);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_0066A760(void* self);
+
+extern uint32_t mem_00987B44;
+extern uintptr_t mem_00924FA0;
+extern uintptr_t mem_00924E90;
+extern uintptr_t mem_00924E98;
+
+void __thiscall fn_00505980(void* self, void* /*unused*/) {
+    (void)ext_008B3308;
+    uint8_t local_buf[16];
+    ext_0066A720(local_buf, mem_00987B44);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x60 / sizeof(void*)]);
+    vfunc(self, local_buf);
+
+    const char* cstr = *reinterpret_cast<const char**>(local_buf);
+    void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), cstr);
+    reinterpret_cast<void*(__thiscall*)(void*, uintptr_t)>(mem_00924E98)(os, mem_00924E90);
+
+    ext_0066A760(local_buf);
+}
+} // namespace lift_00505980
