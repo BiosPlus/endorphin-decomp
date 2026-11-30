@@ -4149,3 +4149,19 @@ void __thiscall fn_006CA570(void* self, int32_t n) {
     lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
 }
 } // namespace lift_006CA570
+
+// [0x006CA500] sub_006CA500 (32 bytes)
+namespace lift_006CA500 {
+// Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
+extern uint32_t ext_006D0370(void* self, uint8_t flag);
+// Known callee 0x006CA570: Unknown::reserveChunkedElems_006CA570 (Grows a chunk-pointer table (capacity in 1600-element steps, 25 elements per 1024-byte chunk) to hold n elements, copying and freeing the old table on growth.)
+extern void ext_006CA570(void* self, int32_t n);
+
+// @name Unknown::disableAndReserveElems_006CA500
+// @class Unknown
+// @summary Clears the enabled flag via 0x006D0370 (flag 0), then grows the chunk table to hold n elements via 0x006CA570.
+void fn_006CA500(void* self, int32_t n) {
+    ext_006D0370(self, 0);
+    ext_006CA570(self, n);
+}
+} // namespace lift_006CA500
