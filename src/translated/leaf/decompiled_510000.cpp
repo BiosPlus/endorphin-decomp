@@ -3669,3 +3669,116 @@ void fn_005148F0(void* self, uint32_t newCap) {
     lift_field<uint32_t>(self, 0x04) = newBase;
 }
 } // namespace lift_005148F0
+
+// [0x00517B60] sub_00517B60 (282 bytes)
+namespace lift_00517B60 {
+extern void ext_0050BE20(void* self);
+extern void ext_00427A60(void* self);
+extern void* ext_00506E20(void* arg0);
+extern void ext_0059A140(void* self, void* out, void* a2, uint32_t a3, void* a4);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
+extern int mem_00925134;
+
+namespace lift_00517B60 {
+namespace {
+// Checked iterator layout used by advanceIteratorUntilMatch: owner, owner copy, element cursor.
+struct CheckedIter {
+    void* owner;   // +0x00
+    void* owner2;  // +0x04 (must match between the begin and end iterators)
+    void* cur;     // +0x08
+};
+
+uintptr_t Addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+template <typename T>
+T& FieldAt(void* base, uintptr_t off) {
+    return *reinterpret_cast<T*>(reinterpret_cast<unsigned char*>(base) + off);
+}
+
+void InvalidParameter() {
+    auto handler = *reinterpret_cast<void (**)()>(&mem_00925134);
+    handler();
+}
+
+// Asserts first <= last (as the original checked-range compare does).
+void CheckRange(void* first, void* last) {
+    if (Addr(first) > Addr(last)) {
+        InvalidParameter();
+    }
+}
+} // namespace
+} // namespace lift_00517B60
+
+// @name appendMappedVectorElements_00517B60
+// @summary Walks the vector at arg0+0x24 with a checked iterator pair, maps each element through ext_00506E20, and appends the result to self's vector (fast push when capacity allows, otherwise via ext_0059A140).
+void fn_00517B60(void* arg0, void* self) {
+    using namespace lift_00517B60;
+
+    ext_0050BE20(self);
+
+    // V = arg0 + 0x24: vector header (V+0x4 = begin, V+0x8 = end).
+    void* V = reinterpret_cast<unsigned char*>(arg0) + 0x24;
+
+    CheckRange(FieldAt<void*>(V, 0x4), FieldAt<void*>(V, 0x8));
+
+    CheckedIter A{V, V, FieldAt<void*>(V, 0x4)};
+    ext_00427A60(&A);
+
+    CheckRange(FieldAt<void*>(V, 0x4), FieldAt<void*>(V, 0x8));
+
+    CheckedIter B{V, V, FieldAt<void*>(V, 0x8)};
+    ext_00427A60(&B);
+
+    for (;;) {
+        void* owner = A.owner2;
+        if (owner == nullptr || owner != B.owner2) {
+            InvalidParameter();
+        }
+
+        if (Addr(A.cur) >= Addr(B.cur)) {
+            break;
+        }
+
+        if (Addr(A.cur) >= Addr(FieldAt<void*>(owner, 0x8))) {
+            InvalidParameter();
+        }
+
+        void* cur = A.cur;
+        void* elem = *reinterpret_cast<void**>(cur);
+        void* value = ext_00506E20(elem);
+
+        void* begin = FieldAt<void*>(self, 0x4);
+        void* endp = FieldAt<void*>(self, 0x8);
+        void* capEnd = FieldAt<void*>(self, 0xc);
+
+        intptr_t size = 0;
+        if (begin != nullptr) {
+            size = (static_cast<intptr_t>(Addr(endp)) - static_cast<intptr_t>(Addr(begin))) >> 2;
+        }
+
+        bool fast = false;
+        if (begin != nullptr) {
+            intptr_t cap = (static_cast<intptr_t>(Addr(capEnd)) - static_cast<intptr_t>(Addr(begin))) >> 2;
+            fast = static_cast<uintptr_t>(size) < static_cast<uintptr_t>(cap);
+        }
+
+        if (fast) {
+            *reinterpret_cast<void**>(endp) = value;
+            FieldAt<void*>(self, 0x8) = static_cast<unsigned char*>(endp) + 4;
+        } else {
+            CheckRange(begin, endp);
+            // Scratch out-slot (the original passes a stack address here).
+            uint32_t ret[2] = {0, 0};
+            ext_0059A140(self, ret, self, static_cast<uint32_t>(Addr(endp)), &value);
+        }
+
+        if (Addr(cur) >= Addr(FieldAt<void*>(owner, 0x8))) {
+            InvalidParameter();
+        }
+        A.cur = static_cast<unsigned char*>(cur) + 4;
+        ext_00427A60(&A);
+    }
+}
+} // namespace lift_00517B60
