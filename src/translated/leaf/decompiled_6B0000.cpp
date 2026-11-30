@@ -6327,3 +6327,78 @@ void __thiscall fn_006B4BE0(void* self, uint32_t arg1, uint32_t arg2, uint32_t a
     ext_006A5EA8(self);
 }
 } // namespace lift_006B4BE0
+
+// [0x006B3120]
+namespace lift_006B3120 {
+// @name Platform::MonitorFromRectFallback
+// @class Platform
+// @summary Calls MonitorFromRect via dynamic Win32 API if available, otherwise validates rect against primary screen metrics.
+
+extern int ext_006B2FB0();
+extern uint32_t mem_00B5D234;
+extern uint32_t mem_0092563C;
+
+int32_t __stdcall fn_006B3120(const int32_t* rect, uint32_t flags) {
+    if (ext_006B2FB0() != 0) {
+        using MonitorFromRectFn = int32_t(__stdcall*)(const int32_t*, uint32_t);
+        auto fn = reinterpret_cast<MonitorFromRectFn>(static_cast<uintptr_t>(mem_00B5D234));
+        return fn(rect, flags);
+    }
+
+    if ((flags & 0x3u) != 0) {
+        return 0x12340042;
+    }
+
+    if (rect[2] <= 0 || rect[3] <= 0) {
+        return 0;
+    }
+
+    using GetSystemMetricsFn = int32_t(__stdcall*)(int32_t);
+    auto get_system_metrics = reinterpret_cast<GetSystemMetricsFn>(static_cast<uintptr_t>(mem_0092563C));
+
+    if (rect[0] >= get_system_metrics(0)) {
+        return 0;
+    }
+
+    if (rect[1] < get_system_metrics(1)) {
+        return 0x12340042;
+    }
+
+    return 0;
+}
+} // namespace lift_006B3120
+
+// [0x006B30B0]
+namespace lift_006B30B0 {
+// @name Platform::MonitorFromPoint
+// @summary Wrapper for Win32 MonitorFromPoint with single-monitor fallback using GetSystemMetrics.
+
+
+extern int __cdecl ext_006B2FB0();
+extern uintptr_t mem_00B5D238;
+extern uintptr_t mem_0092563C;
+
+using MonitorFromPointFn = int32_t(__stdcall*)(int32_t x, int32_t y, uint32_t flags);
+using GetSystemMetricsFn = int32_t(__stdcall*)(int32_t nIndex);
+
+int32_t __stdcall fn_006B30B0(int32_t x, int32_t y, uint32_t flags) {
+    if (ext_006B2FB0() != 0) {
+        auto fn = reinterpret_cast<MonitorFromPointFn>(mem_00B5D238);
+        return fn(x, y, flags);
+    }
+
+    if ((flags & 0x3u) != 0) {
+        return 0x12340042;
+    }
+
+    auto getSystemMetrics = reinterpret_cast<GetSystemMetricsFn>(mem_0092563C);
+    if (x < 0 || x >= getSystemMetrics(0)) {
+        return 0;
+    }
+    if (y < 0 || y >= getSystemMetrics(1)) {
+        return 0;
+    }
+
+    return 0x12340042;
+}
+} // namespace lift_006B30B0
