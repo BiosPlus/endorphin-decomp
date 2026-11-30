@@ -4938,3 +4938,45 @@ void fn_006FE0D0(void* self, void* container) {
     }
 }
 } // namespace lift_006FE0D0
+
+// [0x006F9BE0]
+namespace lift_006F9BE0 {
+// @name Unknown::copy_006F9BE0
+// @class Unknown
+// @summary Copy-constructs three embedded sub-objects (+0x00, +0x4C, +0x98) via ext_006B9D20 and copies a byte (+0xE4) plus 12 dwords (+0xE8..+0x114) from another instance; returns this.
+// @field Unknown +0x000 void* subObject_0x00
+// @field Unknown +0x04C void* subObject_0x4c
+// @field Unknown +0x098 void* subObject_0x98
+// @field Unknown +0x0E4 uint8_t field_0xe4
+// @field Unknown +0x0E8 uint32_t field_0xe8
+// @field Unknown +0x0EC uint32_t field_0xec
+// @field Unknown +0x0F0 uint32_t field_0xf0
+// @field Unknown +0x0F4 uint32_t field_0xf4
+// @field Unknown +0x0F8 uint32_t field_0xf8
+// @field Unknown +0x0FC uint32_t field_0xfc
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x10C uint32_t field_0x10c
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+
+
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+
+extern void* __thiscall fn_006F9BE0(void* self, void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* src = static_cast<uint8_t*>(other);
+
+    ext_006B9D20(dst, src);
+    ext_006B9D20(dst + 0x4C, src + 0x4C);
+    ext_006B9D20(dst + 0x98, src + 0x98);
+
+    lift_field<uint8_t>(self, 0xE4) = lift_field<uint8_t>(other, 0xE4);
+    for (uint32_t off = 0xE8; off <= 0x114; off += 4) {
+        lift_field<uint32_t>(self, off) = lift_field<uint32_t>(other, off);
+    }
+
+    return self;
+}
+} // namespace lift_006F9BE0
