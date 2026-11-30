@@ -5639,3 +5639,42 @@ void fn_0048B4C0(void* self) {
     reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(self);
 }
 } // namespace lift_0048B4C0
+
+// [0x004874D0] sub_004874D0 (195 bytes)
+namespace lift_004874D0 {
+// MSVCP80 import slots (IAT entries, resolved at load time).
+extern void* mem_00924EF4; // bool operator<(const basic_string&, const basic_string&)  cdecl
+extern void* mem_00924FDC; // basic_string& basic_string::operator=(const basic_string&) thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string() thiscall
+
+// One MSVC std::string (x86 layout, 0x1C bytes), passed by value on the stack.
+struct StdStringVal {
+    uint8_t bytes[28];
+};
+
+// @name std::_Push_heap<std::string>
+// @summary Sifts a std::string held by value up a max-heap from hole toward top, then stores it at the final hole and destroys the copy.
+void fn_004874D0(void* first, int32_t hole, int32_t top, StdStringVal val) {
+    constexpr ptrdiff_t kStride = 28; // sizeof(std::string) on MSVC x86
+
+    using LessFn   = bool (__cdecl*)(const void* lhs, const void* rhs);
+    using AssignFn = void* (__thiscall*)(void* self, const void* src);
+    using DtorFn   = void (__thiscall*)(void* self);
+
+    auto elem = [first](int32_t i) -> uint8_t* {
+        return static_cast<uint8_t*>(first) + static_cast<ptrdiff_t>(i) * kStride;
+    };
+    auto less   = reinterpret_cast<LessFn>(mem_00924EF4);
+    auto assign = reinterpret_cast<AssignFn>(mem_00924FDC);
+    auto dtor   = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    int32_t parent = (hole - 1) / 2;
+    while (top < hole && less(elem(parent), &val)) {
+        assign(elem(hole), elem(parent));
+        hole = parent;
+        parent = (hole - 1) / 2;
+    }
+    assign(elem(hole), &val);
+    dtor(&val);
+}
+} // namespace lift_004874D0
