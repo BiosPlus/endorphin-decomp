@@ -6952,3 +6952,83 @@ void* __thiscall fn_005700F0(void* self) {
     return self;
 }
 } // namespace lift_005700F0
+
+// [0x00576EE0]
+namespace lift_00576EE0 {
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void* ext_00576400(void* this_ptr, void* arg1, void* arg2);
+extern void ext_00427A60(void* self);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+// Virtual slot 2 (+0x8): const std::string* (this, out_buffer).
+using StringGetterFn = const std::string* (__thiscall*)(void* self, void* out);
+
+static const std::string* call_string_getter_slot2(void* obj, void* out) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    StringGetterFn fn = reinterpret_cast<StringGetterFn>(vtbl[2]);
+    return fn(obj, out);
+}
+
+// @name sub_00576EE0
+// @summary Recursively traverses a node's child vector at +0x24, creating and registering a transform object via fn_00576400 when the node's name at +0x04 matches the sentinel string at 0x00B3D4AC.
+// @field Node +0x04 std::string name
+// @field Node +0x24 uint32_t* children_begin
+// @field Node +0x28 uint32_t* children_end
+void __thiscall fn_00576EE0(void* self, void* arg0, void* arg1) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    void* cur_target = arg0;
+    const auto* node_name = reinterpret_cast<const std::string*>(
+        static_cast<const uint8_t*>(arg1) + 0x04);
+    std::string name(*node_name);
+
+    const auto* match_str = reinterpret_cast<const std::string*>(static_cast<uintptr_t>(0x00B3D4ACu));
+    if (name == *match_str) {
+        const auto* lookup_str = reinterpret_cast<const std::string*>(static_cast<uintptr_t>(0x00B3D27Cu));
+        uint32_t item_addr = ext_0063EFE0(arg1, lookup_str->c_str());
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(item_addr));
+        std::string tmp;
+        name = *call_string_getter_slot2(item, &tmp);
+        cur_target = ext_00576400(self, arg0, arg1);
+    }
+
+    struct CheckedIter {
+        void* container;
+        void* container2;
+        uint32_t* cur;
+    };
+
+    void* vec = static_cast<uint8_t*>(arg1) + 0x24;
+    uint32_t* begin_ptr = *reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(vec) + 0x04);
+
+    CheckedIter it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    for (;;) {
+        uint32_t* end_ptr = *reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(vec) + 0x08);
+        CheckedIter end_it{vec, vec, end_ptr};
+        ext_00427A60(&end_it);
+
+        if (it.cur >= end_it.cur) {
+            break;
+        }
+
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(*it.cur));
+        fn_00576EE0(self, cur_target, child);
+
+        ++it.cur;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_00576EE0
