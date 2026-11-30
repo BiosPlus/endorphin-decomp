@@ -7649,3 +7649,47 @@ void fn_00417420(void* self) {
     slot_fn<dtor_fn>(&mem_00924FF4)(tmp_a);
 }
 } // namespace lift_00417420
+
+// [0x00417340] sub_00417340 (215 bytes)
+namespace lift_00417340 {
+extern void ext_006639E0(void* out_str, const char* path);
+extern void ext_006A5F50(void* self, const char* text);
+
+extern void* mem_00924300; // MFC80!ord_876
+extern void* mem_00924FD0; // MSVCP80!std::operator+(std::string, std::string)
+extern void* mem_00924FDC; // MSVCP80!std::string::operator=
+extern void* mem_00924FF0; // MSVCP80!std::string::c_str
+extern void* mem_00924FF4; // MSVCP80!std::string::~basic_string
+extern uint8_t mem_00ACAFCC;
+extern uint8_t mem_00ACAFB0;
+
+// @name Unknown::updateLabelFromFileName_00417340
+// @class Unknown
+// @summary Extracts the filename from the path at +0x80, prepends a prefix from mem_00ACAFCC or mem_00ACAFB0 based on +0x78->+0x88, and sets it on +0x370.
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0x370 uint8_t field_0x370
+void fn_00417340(void* self) {
+    alignas(4) uint8_t filename[0x1c]{};
+    alignas(4) uint8_t combined[0x1c]{};
+
+    const char* path = (*reinterpret_cast<const char* (**)(void*)>(&mem_00924300))(
+        static_cast<uint8_t*>(self) + 0x80);
+    ext_006639E0(filename, path);
+
+    void* sub = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x78);
+    uint8_t flag = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(sub) + 0x88);
+    const void* prefix = (flag != 0) ? static_cast<const void*>(&mem_00ACAFCC)
+                                     : static_cast<const void*>(&mem_00ACAFB0);
+
+    void* result = (*reinterpret_cast<void* (**)(void*, const void*, const void*)>(&mem_00924FD0))(
+        combined, prefix, filename);
+    (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924FDC))(filename, result);
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(combined);
+
+    const char* text = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(filename);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x370, text);
+
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(filename);
+}
+} // namespace lift_00417340
