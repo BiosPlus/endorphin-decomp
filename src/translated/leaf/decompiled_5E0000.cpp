@@ -2691,3 +2691,97 @@ void fn_005EB9E0(void* self, void* arg1, void* arg2) {
     *(base + 0x17A) = 0;
 }
 } // namespace lift_005EB9E0
+
+// [0x005ED470] sub_005ED470 (216 bytes)
+namespace lift_005ED470 {
+// Known callee 0x005ECD40: ComputeDeltaVec4ViaSubobjectVtable (thiscall: self in ecx, dst on stack).
+extern void ext_005ECD40(void* self, void* dst);
+// Known callee 0x005ED2C0: Tree::lower_bound_pair (thiscall: tree in ecx; out and keyArg on stack).
+extern void ext_005ED2C0(void* tree, void* out, void* keyArg);
+// Self-recursion through the original symbol (thiscall: self in ecx, obj on stack).
+extern void ext_005ED470(void* self, void* obj);
+
+// Stored 32-bit addresses <-> host pointers. Tree/vector slots hold 4-byte addresses.
+static inline uint32_t lift_addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* lift_node_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (metadata reference only; not called here).
+extern int mem_00925134;
+
+// Replaces the MSVCR80 _invalid_parameter_noinfo IAT call (unreachable on valid data).
+[[noreturn]] static inline void lift_invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// @name Unknown::applyTreeDeltaOrRecurse_005ED470
+// @class Unknown
+// @summary If obj's flag at +0x8D is set, looks up the lower-bound node for obj in self's tree at +0x2EC and applies its delta vec4 to obj; otherwise recurses into each pointer in obj's child vector [+0x1D4, +0x1D8).
+// @field Unknown +0x2EC uint8_t field_0x2EC
+// @field Unknown +0x2F0 uint32_t field_0x2F0
+// @field Unknown +0x8D uint8_t field_0x8D
+// @field Unknown +0x1D4 uint32_t field_0x1D4
+// @field Unknown +0x1D8 uint32_t field_0x1D8
+void fn_005ED470(void* self, void* obj) {
+    if (obj == nullptr) {
+        return;
+    }
+
+    if (lift_field<uint8_t>(obj, 0x8D) != 0) {
+        // Tree header lives inside self at +0x2EC; head node pointer at +0x4 of it.
+        void* tree = static_cast<uint8_t*>(self) + 0x2EC;
+        uint32_t out[2] = {0, 0};  // out[0] = owner (tree or null), out[1] = bound node
+        ext_005ED2C0(tree, out, &obj);
+
+        const uint32_t owner = out[0];
+        const uint32_t bound = out[1];
+        const uint32_t head = lift_field<uint32_t>(tree, 0x4);
+
+        if (owner != 0 && owner != lift_addr32(tree)) {
+            lift_invalid_parameter();
+        }
+        if (bound != head) {
+            if (owner == 0) {
+                lift_invalid_parameter();
+            }
+            // Copy the 64-byte payload at bound+0x10 into a local and apply the delta.
+            uint32_t dst[16];
+            std::memcpy(dst, lift_node_ptr(bound + 0x10), sizeof dst);
+            ext_005ECD40(obj, dst);
+        }
+        return;
+    }
+
+    // Recurse into each child pointer in the vector at obj+0x1D4 .. obj+0x1D8.
+    if (lift_field<uint32_t>(obj, 0x1D4) > lift_field<uint32_t>(obj, 0x1D8)) {
+        lift_invalid_parameter();
+    }
+
+    uint32_t it = lift_field<uint32_t>(obj, 0x1D4);
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(obj, 0x1D8);
+        if (lift_field<uint32_t>(obj, 0x1D4) > end) {
+            lift_invalid_parameter();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= end) {
+            lift_invalid_parameter();
+        }
+
+        const uint32_t child = *reinterpret_cast<const uint32_t*>(lift_node_ptr(it));
+        ext_005ED470(self, lift_node_ptr(child));
+
+        if (it >= lift_field<uint32_t>(obj, 0x1D8)) {
+            lift_invalid_parameter();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_005ED470
