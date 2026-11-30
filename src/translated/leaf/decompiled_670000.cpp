@@ -7937,3 +7937,88 @@ extern void* __thiscall fn_0067A260(void* self, void* arg1, void* arg2, uint32_t
     return item;
 }
 } // namespace lift_0067A260
+
+// [0x00677900] sub_00677900 (337 bytes)
+namespace lift_00677900 {
+// Known callee 0x006767D0: clearState (Clears the string at +0x04, erases all elements from the int32 vector at +0x20, and resets fields at +0x00 and +0x30 to zero.)
+extern void ext_006767D0(void* self);
+// Known callee 0x0059A140: sub_0059A140 (vector insert-at-position helper; thiscall ecx=vec, stack: out, owner, pos, tmp)
+extern void ext_0059A140(void* self, void* out, void* owner, void* pos, void* tmp);
+// MSVCP80 basic_string operator= (IAT slot) and destructor (IAT slot)
+extern void* (*mem_00924FDC)(void* self, const void* src);
+extern void (*mem_00924FF4)(void* self);
+// MSVCR80 _invalid_parameter_noinfo (IAT slot); iterator-range guards, never fire on valid state.
+extern void (*mem_00925134)();
+
+// @name Unknown::loadListIntoReversedVector_00677900
+// @class Unknown
+// @summary Resets arg2, queries arg1 through self's vtable slot +0x1C, copies a provider string into arg2+0x04, appends each list node value (all but the tail node) into the int32 vector at arg2+0x20, then reverses that vector.
+// @field Unknown +0x04 char[28] str
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 int32_t* begin
+// @field Unknown +0x28 int32_t* end
+// @field Unknown +0x2C int32_t* end_cap
+// @field Unknown +0x30 uint32_t field_0x30
+// @field ListNode +0x00 uint32_t value
+// @field ListNode +0x0C void* next
+// @field ListSource +0x0C void* head
+
+bool fn_00677900(void* self, void* arg1, void* arg2) {
+    // thiscall: ecx = self; stack args arg1 (list source), arg2 (destination), ret 8
+    ext_006767D0(arg2);
+
+    // Virtual query on self: slot +0x1C(arg1) returns a provider object, or null on failure.
+    void* vtbl = lift_field<void*>(self, 0x00);
+    using QueryFn = void* (*)(void* self, void* arg);
+    void* provider = reinterpret_cast<QueryFn>(lift_field<void*>(vtbl, 0x1C))(self, arg1);
+    if (provider == nullptr) {
+        return false;
+    }
+
+    lift_field<uint32_t>(arg2, 0x30) = lift_field<uint32_t>(arg1, 0x00);
+
+    // provider->slot +0x0C(&tmp) returns a pointer to a string; assign it to arg2+0x04.
+    alignas(4) uint8_t tmp[0x1C];
+    void* provider_vtbl = lift_field<void*>(provider, 0x00);
+    using StrFn = void* (*)(void* self, void* out);
+    void* src_str = reinterpret_cast<StrFn>(lift_field<void*>(provider_vtbl, 0x0C))(provider, tmp);
+    mem_00924FDC(static_cast<uint8_t*>(arg2) + 0x04, src_str);
+    mem_00924FF4(tmp);
+
+    // Walk the list; the last node (next == null) is skipped.
+    void* vec = static_cast<uint8_t*>(arg2) + 0x20;
+    void* node = lift_field<void*>(arg1, 0x0C);
+    while (node != nullptr && lift_field<void*>(node, 0x0C) != nullptr) {
+        uint32_t value = lift_field<uint32_t>(node, 0x00);
+        int32_t* begin = lift_field<int32_t*>(arg2, 0x24);
+        int32_t* end = lift_field<int32_t*>(arg2, 0x28);
+        int32_t* end_cap = lift_field<int32_t*>(arg2, 0x2C);
+
+        if (begin != nullptr && (end - begin) < (end_cap - begin)) {
+            *end = static_cast<int32_t>(value);
+            lift_field<int32_t*>(arg2, 0x28) = end + 1;
+        } else {
+            uint32_t out[3] = {};
+            ext_0059A140(vec, out, vec, end, &value);
+        }
+
+        node = lift_field<void*>(node, 0x0C);
+    }
+
+    // Reverse the int32 vector in place (begin..end), with the original range guards.
+    int32_t* first = lift_field<int32_t*>(arg2, 0x24);
+    int32_t* last = lift_field<int32_t*>(arg2, 0x28);
+    if (first > last) {
+        mem_00925134();
+    }
+    while (first < last) {
+        --last;
+        int32_t swap_tmp = *first;
+        *first = *last;
+        *last = swap_tmp;
+        ++first;
+    }
+
+    return true;
+}
+} // namespace lift_00677900
