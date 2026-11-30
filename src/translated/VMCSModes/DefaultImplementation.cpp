@@ -2256,3 +2256,30 @@ void fn_004FC160(void* self, const char* filename) {
     }
 }
 } // namespace lift_004FC160
+
+// [0x004F9B30] VMCSModes::DefaultImplementation::vfunc_61 (57 bytes)
+namespace lift_004F9B30 {
+extern int32_t __cdecl ext_00594000(void);
+extern void* ext_006AD940(void* self);
+extern uint8_t ext_00492570(void* self);
+extern void ext_004936C0(void* self);
+
+// @name VMCSModes::DefaultImplementation::vfunc_61
+// @class VMCSModes::DefaultImplementation
+// @summary Check global context +0x26C object state via ext_00492570; if active, call vfunc at +0x90 and tail-call ext_004936C0.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+void fn_004F9B30(void* self) {
+    void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj = lift_field<void*>(ctx, 0x26C);
+    void* target = ext_006AD940(obj);
+    if (!ext_00492570(target)) {
+        return;
+    }
+
+    void** vtable = lift_field<void**>(self, 0x00);
+    auto vfunc = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x90 / sizeof(void*)]);
+    vfunc(self);
+
+    ext_004936C0(target);
+}
+} // namespace lift_004F9B30
