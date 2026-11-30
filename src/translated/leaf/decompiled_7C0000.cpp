@@ -4752,3 +4752,53 @@ void sub_007C6490(uint8_t* self, const float* mat) {
     );
 }
 } // namespace lift_007C6490
+
+// [0x007CB470] sub_007CB470 (374 bytes)
+namespace lift_007CB470 {
+extern float ext_007CB970(void* self);
+extern float ext_007CB9C0(void* self);
+extern double mem_00993828;
+// Table of 20 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D6C8.
+extern float mem_0099D6C8[120];
+
+namespace {
+
+inline void applyAffine3x4(const float* m, float v0, float v1, float v2, float* out) {
+    out[0] = ((m[0] * v0 + m[4] * v1) + m[8] * v2) + m[12];
+    out[1] = ((m[1] * v0 + m[5] * v1) + m[9] * v2) + m[13];
+    out[2] = ((m[2] * v0 + m[6] * v1) + m[10] * v2) + m[14];
+}
+
+} // namespace
+
+// @name applyScaledTableTransformsAndDispatch
+// @summary Scales each of 20 table entries by two scalars from self's callees, transforms both halves through a 3x4 matrix and forwards them to a dispatch callback.
+// @field self +0x00 uint8_t field_0x00
+// @field self +0x0C void* field_0x0C
+void fn_007CB470(void* self, const void* xform) {
+    if (lift_field<uint8_t>(self, 0x00) != 4) {
+        return;
+    }
+
+    const float x = ext_007CB970(self);
+    const float y = static_cast<float>(ext_007CB9C0(self) * mem_00993828);
+    const float* m = static_cast<const float*>(xform);
+    const float* tbl = mem_0099D6C8;
+
+    void* owner = lift_field<void*>(self, 0x0C);
+    void* target = lift_field<void*>(owner, 0xB0);
+    auto dispatch = lift_field<void (*)(int, float*, float*, int)>(target, 0x20);
+    const int32_t dispatchArg = lift_field<int32_t>(target, 0x24);
+
+    for (int k = 0; k < 20; ++k) {
+        const float* e = tbl + 6 * k;
+        float out1[3];
+        float out2[3];
+
+        applyAffine3x4(m, e[0] * x, e[1] * x, e[2] * y, out1);
+        applyAffine3x4(m, e[3] * x, e[4] * x, e[5] * y, out2);
+
+        dispatch(4, out1, out2, dispatchArg);
+    }
+}
+} // namespace lift_007CB470
