@@ -3873,3 +3873,46 @@ uint32_t fn_007BA3E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
     return 1;
 }
 } // namespace lift_007BA3E0
+
+// [0x007BA4B0]
+namespace lift_007BA4B0 {
+// @name TIFFWriteDirectoryTagCheckedShortArray
+// @summary Writes a SHORT array directory entry inline if count <= 2 (respecting endianness) or out-of-line via TIFFWriteDirectoryEntryData.
+// @field TIFF +0x150 uint16_t tif_header_magic
+// @field TIFFDirEntry +0x00 uint16_t tdir_tag
+// @field TIFFDirEntry +0x02 uint16_t tdir_type
+// @field TIFFDirEntry +0x04 uint32_t tdir_count
+// @field TIFFDirEntry +0x08 uint32_t tdir_offset
+
+
+extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3);
+
+uint32_t fn_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6) {
+    void* dir = reinterpret_cast<void*>(static_cast<uintptr_t>(a4));
+    lift_field<uint16_t>(dir, 0x0) = static_cast<uint16_t>(a3);
+    lift_field<uint16_t>(dir, 0x2) = static_cast<uint16_t>(a2);
+    lift_field<uint32_t>(dir, 0x4) = a5;
+
+    if (a5 > 2) {
+        return ext_007BAA40(a1, a4, a6);
+    }
+
+    void* tif = reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
+    void* data = reinterpret_cast<void*>(static_cast<uintptr_t>(a6));
+    if (lift_field<uint16_t>(tif, 0x150) == 0x4D4D) {
+        uint32_t val = static_cast<uint32_t>(lift_field<uint16_t>(data, 0x0)) << 16;
+        if (a5 == 2) {
+            val |= static_cast<uint32_t>(lift_field<uint16_t>(data, 0x2));
+        }
+        lift_field<uint32_t>(dir, 0x8) = val;
+    } else {
+        uint32_t val = static_cast<uint32_t>(lift_field<uint16_t>(data, 0x0));
+        if (a5 == 2) {
+            val |= static_cast<uint32_t>(lift_field<uint16_t>(data, 0x2)) << 16;
+        }
+        lift_field<uint32_t>(dir, 0x8) = val;
+    }
+
+    return 1;
+}
+} // namespace lift_007BA4B0
