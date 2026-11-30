@@ -142,3 +142,37 @@ void __thiscall fn_0040D070(void* self) {
     dtor(str0);
 }
 } // namespace lift_0040D070
+
+// [0x0040EF10]
+namespace lift_0040EF10 {
+// @name AddCharacterDialog::vfunc_86
+// @class AddCharacterDialog
+// @summary Initializes the MFC app object, runs the conditional selection-update helpers, refreshes the dialog state, then enters the application message loop.
+
+extern void* __fastcall ext_006A5EDE(void* self);
+extern void __fastcall ext_006A60D6(void* self);
+extern uint8_t __fastcall ext_0040CEF0(void* self);
+extern void __fastcall ext_0040ED60(void* self, int32_t arg1);
+extern uint8_t __fastcall ext_0040CF60(void* self);
+extern void __fastcall ext_0040E2F0(void* self);
+extern void __fastcall ext_0040BF20(void* self);
+
+extern void __fastcall fn_0040EF10(void* self) {
+    void* app = ext_006A5EDE(self);
+    uint32_t appField4 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(app) + 4);
+    ext_006A60D6(reinterpret_cast<void*>(static_cast<uintptr_t>(appField4)));
+
+    if (ext_0040CEF0(self) != 0) {
+        ext_0040ED60(self, 0);
+    }
+
+    if (ext_0040CF60(self) != 0) {
+        ext_0040ED60(self, 1);
+    }
+
+    ext_0040E2F0(self);
+
+    uint8_t runFlag = 0;
+    ext_0040BF20(&runFlag);
+}
+} // namespace lift_0040EF10
