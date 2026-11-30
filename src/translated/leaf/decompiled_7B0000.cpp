@@ -3833,3 +3833,43 @@ uint32_t fn_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3) {
     return 0;
 }
 } // namespace lift_007BAA40
+
+// [0x007BA3E0]
+namespace lift_007BA3E0 {
+// @name TIFFWriteDirectoryTagShortPerSample
+// @summary Writes a TIFF SHORT directory entry with one value per sample, delegating out-of-line data writes.
+// @field TIFF +0x40 uint8_t tif_samplesperpixel_shift
+// @field TIFF +0x174 uint32_t tif_dataoff
+// @field TIFFDirEntry +0x00 uint16_t tdir_tag
+// @field TIFFDirEntry +0x02 uint16_t tdir_type
+// @field TIFFDirEntry +0x04 uint32_t tdir_count
+// @field TIFFDirEntry +0x08 uint32_t tdir_offset
+
+
+extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3);
+
+uint32_t fn_007BA3E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    void* tif = reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
+    void* dir = reinterpret_cast<void*>(static_cast<uintptr_t>(a3));
+    void* data = reinterpret_cast<void*>(static_cast<uintptr_t>(a5));
+
+    lift_field<uint16_t>(dir, 0x00) = static_cast<uint16_t>(a2);
+    lift_field<uint16_t>(dir, 0x02) = 3;
+
+    uint8_t shift = lift_field<uint8_t>(tif, 0x40);
+    lift_field<uint32_t>(dir, 0x04) = 1u << (shift & 0x1Fu);
+
+    uint32_t saved_offset = lift_field<uint32_t>(tif, 0x174);
+
+    for (uint32_t i = 0; i < a4; ++i) {
+        uint32_t val = lift_field<uint32_t>(data, static_cast<ptrdiff_t>(i) * 4);
+        if (ext_007BAA40(a1, a3, val) == 0) {
+            return 0;
+        }
+    }
+
+    lift_field<uint32_t>(dir, 0x04) = a4 * lift_field<uint32_t>(dir, 0x04);
+    lift_field<uint32_t>(dir, 0x08) = saved_offset;
+    return 1;
+}
+} // namespace lift_007BA3E0
