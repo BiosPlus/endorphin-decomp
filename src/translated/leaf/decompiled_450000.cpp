@@ -4641,3 +4641,65 @@ int32_t fn_00454D10(void* self, int32_t arg1, int32_t arg2) {
     return inside != 0 ? 20 : 1;
 }
 } // namespace lift_00454D10
+
+// [0x00458340]
+namespace lift_00458340 {
+extern int __fastcall ext_00455F40(void* self);
+extern int __fastcall ext_00455D40(void* self, int32_t idx, RECT* out = nullptr);
+extern int __fastcall ext_00456510(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, RECT* rect);
+extern int32_t ext_00454D10(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t mem_00925690; // IAT slot: USER32!GetWindowRect
+extern uint32_t mem_00925628; // IAT slot: USER32!PtInRect
+
+using GetWindowRectFn = int(__stdcall*)(HWND hwnd, RECT* rect);
+using PtInRectFn = int(__stdcall*)(const RECT* rect, POINT pt);
+
+// @name Unknown::hitTestWindowRectEdgeHitCodes_00458340
+// @class Unknown
+// @summary Gets the window rect; if ext_00455F40 is nonzero returns ext_00454D10, else for idx 0..3 gets hit code via ext_00455D40, filters codes 10/11/12/15 by per-code flags at +0x124..+0x127, adjusts the edge rect via ext_00456510 and returns ext_00455D40(idx) on the first point hit; otherwise falls back to ext_00454D10.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x124 uint8_t field_0x124
+// @field Unknown +0x125 uint8_t field_0x125
+// @field Unknown +0x126 uint8_t field_0x126
+// @field Unknown +0x127 uint8_t field_0x127
+int32_t fn_00458340(void* self, int32_t arg1, int32_t arg2) {
+    RECT windowRect{};
+    RECT hitRect{};
+
+    auto getWindowRect = reinterpret_cast<GetWindowRectFn>(static_cast<uintptr_t>(mem_00925690));
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    getWindowRect(hwnd, &windowRect);
+
+    if (ext_00455F40(self) != 0) {
+        return ext_00454D10(self, arg1, arg2);
+    }
+
+    auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+    for (int32_t idx = 0; idx < 4; ++idx) {
+        const int32_t hitCode = ext_00455D40(self, idx);
+
+        bool enabled = false;
+        switch (hitCode) {
+        case 10: enabled = lift_field<uint8_t>(self, 0x124) == 0; break;
+        case 12: enabled = lift_field<uint8_t>(self, 0x125) == 0; break;
+        case 11: enabled = lift_field<uint8_t>(self, 0x126) == 0; break;
+        case 15: enabled = lift_field<uint8_t>(self, 0x127) == 0; break;
+        default: break;
+        }
+        if (!enabled) {
+            continue;
+        }
+
+        const int32_t adjusted = ext_00456510(self, windowRect.left, windowRect.top,
+                                              windowRect.right, windowRect.bottom,
+                                              hitCode, &hitRect);
+        if (adjusted != 0) {
+            const POINT pt{arg1, arg2};
+            if (ptInRect(&hitRect, pt) != 0) {
+                return ext_00455D40(self, idx);
+            }
+        }
+    }
+    return ext_00454D10(self, arg1, arg2);
+}
+} // namespace lift_00458340
