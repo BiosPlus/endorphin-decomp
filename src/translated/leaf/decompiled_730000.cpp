@@ -993,3 +993,50 @@ extern bool __thiscall fn_0073CE30(void* self, void* arg1) {
     return true;
 }
 } // namespace lift_0073CE30
+
+// [0x0073C2A0]
+namespace lift_0073C2A0 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern double __thiscall ext_00726BE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::fillTripleDoubleRows_0073C2A0
+// @class Unknown
+// @summary Gated fill: derives a row count from a subobject value, sizes the output container, then writes 3 doubles per row read from the subobject's cursor.
+// @field Unknown +0xAC void* field_0xAC
+
+extern bool __thiscall fn_0073C2A0(void* self, void* out) {
+    auto subobj = [](uint8_t* s) -> void* {
+        return *reinterpret_cast<uint8_t**>(s + 0xAC) + 4;
+    };
+
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+    uint8_t* out_b = static_cast<uint8_t*>(out);
+
+    if (!ext_00726770(subobj(self_b), 0xAADFB8u)) {
+        return true;
+    }
+
+    uint32_t v = ext_00726900(subobj(self_b));
+    int32_t n = static_cast<int32_t>(v) / 3;
+    ext_006D2300(out_b + 0x28, static_cast<uint32_t>(n));
+
+    if (n > 0) {
+        for (int32_t i = 0; i < n; ++i) {
+            uintptr_t base = static_cast<uint32_t>(ext_006DEEC0(out))
+                           + static_cast<uint32_t>(i) * 0x20u;
+            double* dst = reinterpret_cast<double*>(base);
+            void* src = subobj(self_b);
+            for (int j = 0; j < 3; ++j) {
+                dst[j] = ext_00726BE0(src);
+            }
+        }
+    }
+
+    ext_00726840(subobj(self_b));
+    return true;
+}
+} // namespace lift_0073C2A0
