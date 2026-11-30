@@ -4955,3 +4955,73 @@ uint32_t __cdecl fn_0085F7E0(const uint8_t* addr_info, uint32_t increment_seq) {
     return 0xfffffef1u;
 }
 } // namespace lift_0085F7E0
+
+// [0x0085AE30]
+namespace lift_0085AE30 {
+// @name RemapTable::readTableEntry
+// @class RemapTable
+// @summary Reads a table entry header and its sub-entries from a stream, appending them to the table with optional byte-swapping.
+// @field RemapTable +0x14 uint8_t* field_0x14
+// @field RemapTableSlot +0x00 uint32_t field_0x00
+// @field RemapTableSlot +0x04 uint32_t field_0x04
+// @field RemapTableSlot +0x08 uint8_t* field_0x08
+
+extern uint32_t ext_0086D0A0(void* dst, uint32_t elemSize, uint32_t count, void* stream);
+extern uint32_t ext_0085A370(void* self);
+extern uint32_t ext_0085A3E0(void* self);
+extern void ext_0085A130(void* self, uint32_t index);
+
+static inline uint32_t read_u32_endian(const uint8_t* p, uint32_t bigEndian) {
+    if (bigEndian == 1) {
+        return (static_cast<uint32_t>(p[0]) << 24) |
+               (static_cast<uint32_t>(p[1]) << 16) |
+               (static_cast<uint32_t>(p[2]) << 8) |
+               static_cast<uint32_t>(p[3]);
+    }
+    uint32_t v;
+    std::memcpy(&v, p, sizeof(v));
+    return v;
+}
+
+extern uint32_t fn_0085AE30(uint32_t bigEndian, void* stream, void* table) {
+    uint8_t header[8];
+    if (ext_0086D0A0(header, 8, 1, stream) != 1) {
+        return 0x20;
+    }
+
+    uint32_t slotIdx = ext_0085A370(table);
+    if (slotIdx == 0xFFFFFFFFu) {
+        return 0x0C;
+    }
+
+    uint8_t* entries = lift_field<uint8_t*>(table, 0x14);
+    uint8_t* slot = entries + (slotIdx << 4);
+
+    lift_field<uint32_t>(slot, 0x00) = read_u32_endian(header, bigEndian);
+    lift_field<uint32_t>(slot, 0x04) = 0;
+
+    uint32_t count = read_u32_endian(header + 4, bigEndian);
+    uint32_t removeIdx = slotIdx;
+
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t entryBuf[8];
+        if (ext_0086D0A0(entryBuf, 8, 1, stream) != 1) {
+            ext_0085A130(table, removeIdx);
+            return 0x20;
+        }
+
+        uint32_t subIdx = ext_0085A3E0(slot);
+        removeIdx = subIdx;
+        if (subIdx == 0xFFFFFFFFu) {
+            ext_0085A130(table, 0xFFFFFFFFu);
+            return 0x0C;
+        }
+
+        uint8_t* subEntries = lift_field<uint8_t*>(slot, 0x08);
+        lift_field<uint32_t>(subEntries, subIdx * 8) = read_u32_endian(entryBuf, bigEndian);
+        lift_field<uint32_t>(subEntries, subIdx * 8 + 4) = read_u32_endian(entryBuf + 4, bigEndian);
+    }
+
+    return 0;
+}
+} // namespace lift_0085AE30

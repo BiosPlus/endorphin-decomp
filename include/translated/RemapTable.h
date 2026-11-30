@@ -11,6 +11,7 @@ struct RemapTable_Fields {
     // +0x4   uint32_t                 entryCount  (evidence: 0x0085A130)
     // +0x8   uint32_t                 slotCount  (evidence: 0x0085A130)
     // +0x10  uint8_t*                 entries  (evidence: 0x0085A130)
-    // +0x14  uint8_t*                 slots  (evidence: 0x0085A130)
+    // +0x14  uint8_t*                 field_0x14  (evidence: 0x0085AE30) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t*                 slots  (evidence: 0x0085A130) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout
