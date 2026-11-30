@@ -4286,3 +4286,74 @@ bool __stdcall fn_00561290(const float* a, const float* b, uint8_t flag) {
     return false;
 }
 } // namespace lift_00561290
+
+// [0x005638D0] sub_005638D0 (363 bytes)
+namespace lift_005638D0 {
+extern void* ext_005A35D0(void* self, void* child);
+extern bool ext_00563220(void* self, void* model);
+extern bool ext_00563240(void* self, void* model);
+extern bool ext_00563260(void* self, void* model);
+extern void* ext_007C5622(void* self);
+extern void* ext_007C5652(void* self);
+extern void* ext_00563520(void* self, void* out_str, void* model);
+
+extern void* mem_00924FE4;
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+extern const char mem_00928B5D[];
+
+// @name sub_005638D0
+// @summary Attaches a child if needed, resets its IK type/name, and classifies the given CSLModel to populate the IK type and root name.
+// @field Self +0x414 void* field_0x414
+// @field Child +0x1E0 uint32_t field_0x1E0
+// @field Child +0x1E4 std::string field_0x1E4
+void fn_005638D0(void* self, void* child, void* model) {
+    using VFunc28Fn = bool(__thiscall*)(void*);
+    void** child_vtable = *reinterpret_cast<void***>(child);
+    if (!reinterpret_cast<VFunc28Fn>(child_vtable[28])(child)) {
+        ext_005A35D0(lift_field<void*>(self, 0x414), child);
+    }
+
+    lift_field<uint32_t>(child, 0x1E0) = 0;
+
+    using StrCtorCStrFn = void*(__thiscall*)(void*, const char*);
+    using StrAssignFn = void*(__thiscall*)(void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorCStrFn>(mem_00924FE4);
+    auto str_assign = reinterpret_cast<StrAssignFn>(mem_00924FDC);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    alignas(8) uint8_t temp_str[32] = {};
+    str_ctor(temp_str, mem_00928B5D);
+    uint8_t* child_str = static_cast<uint8_t*>(child) + 0x1E4;
+    str_assign(child_str, temp_str);
+    str_dtor(temp_str);
+
+    if (model == nullptr) {
+        return;
+    }
+
+    if (ext_00563220(self, model)) {
+        lift_field<uint32_t>(child, 0x1E0) = 1;
+        return;
+    }
+
+    uint32_t ik_type = 0;
+    if (ext_00563240(self, model)) {
+        ik_type = 2;
+    } else if (ext_00563260(self, model)) {
+        ik_type = 3;
+    }
+
+    if (ik_type != 0) {
+        lift_field<uint32_t>(child, 0x1E0) = ik_type;
+        void* prim = ext_007C5622(model);
+        void* root = ext_007C5652(prim);
+        alignas(8) uint8_t root_name[32] = {};
+        ext_00563520(self, root_name, root);
+        str_assign(child_str, root_name);
+        str_dtor(root_name);
+    }
+}
+} // namespace lift_005638D0

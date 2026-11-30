@@ -348,6 +348,7 @@ struct Self_Fields {
     // +0x26C uint32_t                 field_0x26C  (evidence: 0x005947B0)
     // +0x2EC void*                    tree  (evidence: 0x005ED370)
     // +0x340 char[0x1C]               field_0x340  (evidence: 0x0040D6E0)
+    // +0x414 void*                    field_0x414  (evidence: 0x005638D0)
     // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0)
     // +0x46C void*                    scratchString  (evidence: 0x00570460)
     // +0x4F8 void                     field_0x4f8  (evidence: 0x0059DBA0)

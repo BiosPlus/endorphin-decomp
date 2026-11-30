@@ -13,5 +13,7 @@ struct Child_Fields {
     // +0x28  DWORD                    field_0x28  (evidence: 0x00468730, 0x00468A30)
     // +0x150 void* field_0x150 (back-link to owner)  (evidence: 0x0051E800)
     // +0x18C Owner*                   owner  (evidence: 0x005A35D0)
+    // +0x1E0 uint32_t                 field_0x1E0  (evidence: 0x005638D0)
+    // +0x1E4 std::string              field_0x1E4  (evidence: 0x005638D0)
 };
 } // namespace lifted_layout
