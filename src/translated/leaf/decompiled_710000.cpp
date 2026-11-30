@@ -6441,3 +6441,85 @@ extern void* __thiscall fn_00717AD0(const void* self, void* out) {
     return out;
 }
 } // namespace lift_00717AD0
+
+// [0x00710910]
+namespace lift_00710910 {
+// @name sub_00710910
+// @summary Resolve a trigger or global object from a descriptor, instantiate it via vfunc +0xDC, apply flags and label, and bind it.
+
+extern uint32_t __fastcall ext_006E7000(void* self);
+extern const char* __cdecl ext_006E7090(uint32_t category);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_00712FC0(const char* name);
+extern uint32_t __cdecl ext_00712A80(void* ptr);
+extern void* __thiscall ext_006E6E60(void* self, void* out);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_006E6DE0(void* self, uint32_t which);
+extern void* __thiscall ext_0071E680(void* self);
+extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint8_t flag);
+extern void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+extern void* __thiscall ext_006E6F00(void* self, void* out, uint8_t fallback);
+extern uint8_t __thiscall ext_006BA7E0(void* self, void* other);
+extern void __thiscall ext_00711FE0(void* self, const char* src);
+extern void __thiscall ext_006FC9A0(void* self, void* owner);
+
+extern uint32_t mem_00B5D2C0;
+
+uint8_t __thiscall fn_00710910(void* self, void* desc) {
+    if (desc == nullptr || *reinterpret_cast<uint32_t*>(desc) != 0) {
+        return 0;
+    }
+
+    uint32_t category = ext_006E7000(desc);
+    const char* typeStr = ext_006E7090(category);
+
+    uint8_t tmpStr64[0x50];
+    ext_006B9D80(tmpStr64, typeStr);
+    uint8_t result = 0;
+
+    void* obj = ext_00712FC0(ext_006E7460(tmpStr64));
+    if (obj != nullptr) {
+        uint32_t kind = ext_00712A80(obj);
+
+        uint8_t tmpStr1C[0x48];
+        void* nameOut = ext_006E6E60(desc, tmpStr1C);
+        void** vtbl = *reinterpret_cast<void***>(self);
+        const char* nameCStr = ext_006E7460(nameOut);
+        using CreateFn = void*(__thiscall*)(void*, const char*, uint32_t, void*, uint32_t, uint32_t, uint32_t);
+        void* created = reinterpret_cast<CreateFn>(vtbl[0xDC / 4])(self, nameCStr, kind, obj, 0, 0, 0);
+        ext_006B9D70(tmpStr1C);
+
+        if (created != nullptr) {
+            if (ext_006E6DE0(desc, 1) != 0) {
+                ext_00710F80(ext_0071E680(created), 2, 1);
+                ext_00711CF0(created, 8, 1);
+            }
+            if (ext_006E6DE0(desc, 2) != 0) {
+                ext_00710F80(ext_0071E680(created), 0x40, 1);
+            }
+            if (ext_006E6DE0(desc, 4) != 0) {
+                ext_00710F80(ext_0071E680(created), 0x80, 1);
+            }
+
+            uint8_t tmpStr18[0x48];
+            void* labelOut = ext_006E6F00(desc, tmpStr18, 1);
+            uint8_t hasLabel = ext_006BA7E0(labelOut, &mem_00B5D2C0);
+            ext_006B9D70(tmpStr18);
+
+            if (hasLabel != 0) {
+                void* labelOut2 = ext_006E6F00(desc, tmpStr18, 1);
+                ext_00711FE0(created, ext_006E7460(labelOut2));
+                ext_006B9D70(tmpStr18);
+            }
+
+            *reinterpret_cast<void**>(desc) = created;
+            ext_006FC9A0(desc, self);
+            result = 1;
+        }
+    }
+
+    ext_006B9D70(tmpStr64);
+    return result;
+}
+} // namespace lift_00710910
