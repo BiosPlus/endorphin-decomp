@@ -5620,3 +5620,72 @@ void* fn_00449A30(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00449A30
+
+// [0x0044E190] sub_0044E190 (259 bytes)
+namespace lift_0044E190 {
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern int __thiscall ext_00492590(void* self);
+extern void* __thiscall ext_00584A10(void* self);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (CWnd::FromHandle)
+extern void* __stdcall ext_006A5E00(HWND hWnd);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (CWnd::SetWindowTextA)
+extern void __thiscall ext_006A5F50(void* self, const char* lpszString);
+
+extern uint8_t mem_00AD2574;
+extern const char mem_009357B8[];
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925650;
+extern uint32_t mem_00924FF0;
+
+// @name Unknown::updateParentWindowTitle
+// @class Unknown
+// @summary Updates the parent window title to the base title, appending " - " and the active document/item name from field_0x74 when applicable.
+// @field Unknown +0x20 HWND m_hWnd
+// @field Unknown +0x74 void* field_0x74
+void __thiscall fn_0044E190(void* self) {
+    using StringCopyCtorFn = void(__thiscall*)(void*, const void*);
+    using StringPlusCStrFn = void*(__cdecl*)(void*, const void*, const char*);
+    using StringPlusStrFn = void*(__cdecl*)(void*, const void*, const void*);
+    using StringAssignFn = void*(__thiscall*)(void*, const void*);
+    using StringDtorFn = void(__thiscall*)(void*);
+    using StringCStrFn = const char*(__thiscall*)(const void*);
+    using GetParentFn = HWND(__stdcall*)(HWND);
+
+    auto strCopyCtor = reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+    auto strPlusCStr = reinterpret_cast<StringPlusCStrFn>(static_cast<uintptr_t>(mem_00924ECC));
+    auto strPlusStr = reinterpret_cast<StringPlusStrFn>(static_cast<uintptr_t>(mem_00924FD0));
+    auto strAssign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strDtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strCStr = reinterpret_cast<StringCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto getParent = reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+
+    alignas(4) uint8_t title[0x1C] = {};
+    strCopyCtor(title, &mem_00AD2574);
+
+    int32_t appObj = ext_00594000();
+    void* subObj = ext_006AD940(*reinterpret_cast<void**>(static_cast<uintptr_t>(appObj) + 0x26C));
+    if (static_cast<uint8_t>(ext_00492590(subObj)) == 0) {
+        void* field74 = lift_field<void*>(self, 0x74);
+        if (field74 != nullptr) {
+            alignas(4) uint8_t tmp1[0x1C] = {};
+            alignas(4) uint8_t tmp2[0x1C] = {};
+            void* prefix = strPlusCStr(tmp1, &mem_00AD2574, mem_009357B8);
+            void* itemName = ext_00584A10(static_cast<uint8_t*>(field74) + 4);
+            void* full = strPlusStr(tmp2, prefix, itemName);
+            strAssign(title, full);
+            strDtor(tmp2);
+            strDtor(tmp1);
+        }
+    }
+
+    HWND hParent = getParent(lift_field<HWND>(self, 0x20));
+    void* parentWnd = ext_006A5E00(hParent);
+    ext_006A5F50(parentWnd, strCStr(title));
+    strDtor(title);
+}
+} // namespace lift_0044E190
