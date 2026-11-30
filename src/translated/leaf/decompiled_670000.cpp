@@ -6321,3 +6321,69 @@ uint32_t* fn_00671AA0(DWORD arg1, DWORD arg2) {
     return *it;
 }
 } // namespace lift_00671AA0
+
+// [0x006714E0] sub_006714E0 (217 bytes)
+namespace lift_006714E0 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+// The asm passes the element by reference (address of a stack slot holding the pointer), so the second parameter is a pointer to it.
+extern void ext_0041A920(void* self, void** valueRef);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+// IAT slots (MSVCR80 _aligned_malloc, MSVCP80 basic_string ctors), called through the slot.
+extern int mem_009252E4;
+extern int mem_00924FE0;
+extern int mem_00924FE8;
+
+// @name Unknown::allocStringFromPool_006714E0
+// @class Unknown
+// @summary Under a critical section, pops a 28-byte node from a 32-node free-list pool (allocating and threading the pool on first use), then optionally copy- or default-constructs a std::string in it and returns the node.
+// @field Unknown +0x00 void* freeListHead
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x14 CriticalSectionLock lock
+void* fn_006714E0(void* self, uint8_t copyFlag, const void* src) {
+    // Thiscall/cdecl shapes of the imported CRT/MSVCP entry points.
+    using AlignedMallocFn = void* (__cdecl*)(size_t size, size_t alignment);
+    using StringCopyCtorFn = void* (__thiscall*)(void* thisPtr, const void* srcStr);
+    using StringDefaultCtorFn = void* (__thiscall*)(void* thisPtr);
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0065C640(base + 0x14);
+
+    if (*reinterpret_cast<void**>(base) == nullptr) {
+        // Pool empty: allocate 0x380 bytes (32 nodes of 0x1c) aligned to 16.
+        void* buf = (*reinterpret_cast<AlignedMallocFn*>(&mem_009252E4))(0x380, 0x10);
+        void* valueSlot = buf;
+        ext_0041A920(base + 0x04, &valueSlot);
+        *reinterpret_cast<void**>(base) = buf;
+
+        // Thread the free list: each node's first dword points to the next node.
+        uint8_t* cur = static_cast<uint8_t*>(buf);
+        for (int i = 0; i < 31; ++i) {
+            uint8_t* next = cur + 0x1c;
+            *reinterpret_cast<void**>(cur) = next;
+            cur = next;
+        }
+        // Last node (offset 0x364) terminates the list.
+        *reinterpret_cast<void**>(cur) = nullptr;
+    }
+
+    // Pop the head node.
+    void* node = *reinterpret_cast<void**>(base);
+    *reinterpret_cast<void**>(base) = *reinterpret_cast<void**>(node);
+
+    void* result = node;
+    if (copyFlag != 0) {
+        if (src != nullptr) {
+            result = (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(node, src);
+        } else {
+            result = (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(node);
+        }
+    }
+
+    ext_0065C650(base + 0x14);
+    return result;
+}
+} // namespace lift_006714E0
