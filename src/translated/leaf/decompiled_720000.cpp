@@ -2126,3 +2126,37 @@ extern void* __stdcall fn_0072BAF0(void* out_obj) {
     return out_obj;
 }
 } // namespace lift_0072BAF0
+
+// [0x00725BE0]
+namespace lift_00725BE0 {
+extern void __fastcall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* ext_00725D60(void* ecx, void* target);
+extern void __stdcall ext_00725DE0(uint8_t* buf, const uint8_t* key);
+extern uint32_t mem_00AACB1C;
+extern uint32_t mem_00AACB20;
+extern uint32_t mem_00AACB24;
+extern uint32_t mem_00AACB28;
+extern uint8_t mem_00AACB2C[4];
+
+// @name Unknown::buildKeyBlock
+// @class Unknown
+// @summary Formats this's fields into a temp string, fills a 16-byte block with constants and XOR-chains it with the string and a constant key.
+void __fastcall fn_00725BE0(void* self, void* /*edx*/, uint8_t* out)
+{
+    alignas(8) uint8_t tmp[0x50];
+    ext_00725D60(self, tmp);
+
+    uint32_t* o = reinterpret_cast<uint32_t*>(out);
+    o[0] = mem_00AACB1C;
+    o[1] = mem_00AACB20;
+    o[2] = mem_00AACB24;
+    o[3] = mem_00AACB28;
+
+    ext_00725DE0(out, reinterpret_cast<const uint8_t*>(static_cast<intptr_t>(ext_006E7460(tmp))));
+    ext_00725DE0(out, mem_00AACB2C);
+    ext_00725DE0(out, reinterpret_cast<const uint8_t*>(static_cast<intptr_t>(ext_006E7460(tmp))));
+
+    ext_006B9D70(tmp);
+}
+} // namespace lift_00725BE0
