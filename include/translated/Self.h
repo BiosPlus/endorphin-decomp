@@ -75,6 +75,7 @@ struct Self_Fields {
     // +0xC   uintptr_t                field_0x0C  (evidence: 0x00661C90) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0C  (evidence: 0x00462E10, 0x00462E80, 0x00462EC0, 0x00462F00, 0x0067A670, 0x0067AE20, 0x0071C1B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x0041C540, 0x0062B800, 0x00681820) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t*                field_0x0c  (evidence: 0x007BC1D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  field_0x0c  (evidence: 0x00799040) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0c  (evidence: 0x006D9170) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 field_0xc  (evidence: 0x00692BA0) // CONFLICT: multiple definitions at +0xC

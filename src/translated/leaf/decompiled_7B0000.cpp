@@ -4171,3 +4171,25 @@ extern void sub_007BC1D0(void* self, float* dst, int count)
     }
 }
 } // namespace lift_007BC1D0
+
+// [0x007BC320] sub_007BC320 (53 bytes)
+namespace lift_007BC320 {
+extern void __cdecl ext_007BB7F0(std::uint32_t packed, float* out);
+
+// @name DecodePackedUvYToXYZArray
+// @summary Decodes `count` packed 32-bit (Y16, u8, v8) colors from the buffer at self+0x0C into CIE XYZ float[3] triples written to `out`.
+// @field Object +0x0C const std::uint32_t* field_0x0C
+void fn_007BC320(void* self, float* out, std::int32_t count) {
+    if (count <= 0) {
+        return;
+    }
+
+    const auto* base = reinterpret_cast<const std::uint8_t*>(self);
+    const auto packedAddr = *reinterpret_cast<const std::uint32_t*>(base + 0x0C);
+    const auto* packed = reinterpret_cast<const std::uint32_t*>(static_cast<std::uintptr_t>(packedAddr));
+
+    for (std::int32_t i = 0; i < count; ++i) {
+        ext_007BB7F0(packed[i], out + i * 3);
+    }
+}
+} // namespace lift_007BC320
