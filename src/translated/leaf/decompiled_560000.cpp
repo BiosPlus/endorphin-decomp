@@ -3871,3 +3871,36 @@ extern void __fastcall fn_0056B710(void* self) {
     ext_00558920(esi);
 }
 } // namespace lift_0056B710
+
+// [0x00563630] sub_00563630 (147 bytes)
+namespace lift_00563630 {
+extern void (*mem_0092575C)(void* ptr); // XSIFtk-3.6.2.1!?FTK_delete@@YAXPAX@Z
+extern void (*mem_00924FF4)(void* self); // MSVCP80!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+extern void ext_00558920(void* self);
+
+// @name Unknown::~Unknown_00563630
+// @class Unknown
+// @summary Destructor that resets two vtables, deletes and releases the FTK object at +0x494, destroys the std::string at +0x478, and calls base cleanup ext_00558920.
+// @field Unknown +0x00 uint32_t vtable_primary
+// @field Unknown +0x04 uint32_t vtable_secondary
+// @field Unknown +0x478 uint8_t field_0x478
+// @field Unknown +0x494 void* ftk_obj
+void fn_00563630(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x958a5c;
+    lift_field<uint32_t>(self, 0x04) = 0x958a54;
+
+    void* ftk_obj = lift_field<void*>(self, 0x494);
+    lift_field<void*>(self, 0x494) = nullptr;
+    mem_0092575C(ftk_obj);
+
+    void* remaining = lift_field<void*>(self, 0x494);
+    if (remaining != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(remaining);
+        using VirtFn = void (*)(void* this_ptr, int flag);
+        reinterpret_cast<VirtFn>(vtbl[0])(remaining, 1);
+    }
+
+    mem_00924FF4(static_cast<uint8_t*>(self) + 0x478);
+    ext_00558920(self);
+}
+} // namespace lift_00563630
