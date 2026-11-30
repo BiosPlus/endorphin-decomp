@@ -8,17 +8,21 @@
 // Recovered field layout for CObject_0092CBCC:
 namespace lifted_layout {
 struct CObject_0092CBCC_Fields {
-    // +0x0   uint32_t                 vftable  (evidence: 0x00416B90, 0x00416CA0)
-    // +0x88  uint32_t                 field_0x88  (evidence: 0x00416CA0)
-    // +0x8C  uint32_t                 field_0x8C  (evidence: 0x00416CA0) // CONFLICT: multiple definitions at +0x8C
+    // +0x0   uint32_t                 vftable  (evidence: 0x00416B90, 0x00416CA0, 0x0045AF50)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x00416CA0, 0x0045AF50)
+    // +0x8C  uint32_t                 field_0x8C  (evidence: 0x00416CA0, 0x0045AF50) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint8_t                  field_0x8C  (evidence: 0x00416B90) // CONFLICT: multiple definitions at +0x8C
-    // +0xE0  uint32_t                 field_0xE0  (evidence: 0x00416CA0) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  uint32_t                 field_0xE0  (evidence: 0x00416CA0, 0x0045AF50) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00416B90) // CONFLICT: multiple definitions at +0xE0
-    // +0x134 uint32_t                 field_0x134  (evidence: 0x00416CA0) // CONFLICT: multiple definitions at +0x134
+    // +0x134 uint32_t                 field_0x134  (evidence: 0x00416CA0, 0x0045AF50) // CONFLICT: multiple definitions at +0x134
     // +0x134 uint8_t                  field_0x134  (evidence: 0x00416B90) // CONFLICT: multiple definitions at +0x134
-    // +0x188 uint32_t                 field_0x188  (evidence: 0x00416CA0) // CONFLICT: multiple definitions at +0x188
+    // +0x188 uint32_t                 field_0x188  (evidence: 0x00416CA0, 0x0045AF50) // CONFLICT: multiple definitions at +0x188
     // +0x188 uint8_t                  field_0x188  (evidence: 0x00416B90) // CONFLICT: multiple definitions at +0x188
-    // +0x1DC uint32_t                 field_0x1DC  (evidence: 0x00416CA0) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC uint32_t                 field_0x1DC  (evidence: 0x00416CA0, 0x0045AF50) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x00416B90) // CONFLICT: multiple definitions at +0x1DC
+    // +0x230 uint32_t                 field_0x230  (evidence: 0x0045AF50)
+    // +0x284 uint32_t                 field_0x284  (evidence: 0x0045AF50)
+    // +0x2D8 uint32_t                 field_0x2D8  (evidence: 0x0045AF50)
+    // +0x32C uint32_t                 field_0x32C  (evidence: 0x0045AF50)
 };
 } // namespace lifted_layout

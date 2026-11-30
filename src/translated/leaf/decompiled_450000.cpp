@@ -3866,3 +3866,64 @@ void fn_0045E570(void* self, uint32_t iterAddr) {
     }
 }
 } // namespace lift_0045E570
+
+// [0x0045AF50] sub_0045AF50 (291 bytes)
+namespace lift_0045AF50 {
+// Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516).
+// Called with three stack arguments (0x20A, 0, 0x34); callee cleans the stack (stdcall).
+extern void __stdcall ext_006A6220(uint32_t arg0, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572).
+// Called with `this` in ecx, no stack arguments.
+extern void __thiscall ext_006A5C6E(void* self);
+
+// @name CObject_0092CBCC::CObject_0092CBCC
+// @class CObject_0092CBCC
+// @summary Constructor: calls ext_006A6220(0x20A, 0, 0x34), zeroes +0x88, sets vtable 0x00937A64, constructs nine embedded subobjects at +0x8C/+0xE0/+0x134/+0x188/+0x1DC/+0x230/+0x284/+0x2D8/+0x32C via ext_006A5C6E (each stamped with a vtable pointer; +0x188 uses 0x009287E4, the rest 0x00929E0C), and returns this. The MSVC SEH frame (fs:[0]) setup/teardown and the trylevel byte writes are omitted: they only maintain unwinder state and have no portable equivalent.
+// @field CObject_0092CBCC +0x00 uint32_t vftable
+// @field CObject_0092CBCC +0x88 uint32_t field_0x88
+// @field CObject_0092CBCC +0x8C uint32_t field_0x8C
+// @field CObject_0092CBCC +0xE0 uint32_t field_0xE0
+// @field CObject_0092CBCC +0x134 uint32_t field_0x134
+// @field CObject_0092CBCC +0x188 uint32_t field_0x188
+// @field CObject_0092CBCC +0x1DC uint32_t field_0x1DC
+// @field CObject_0092CBCC +0x230 uint32_t field_0x230
+// @field CObject_0092CBCC +0x284 uint32_t field_0x284
+// @field CObject_0092CBCC +0x2D8 uint32_t field_0x2D8
+// @field CObject_0092CBCC +0x32C uint32_t field_0x32C
+extern void* __fastcall fn_0045AF50(void* self, int edx_unused) {
+    (void)edx_unused;
+
+    ext_006A6220(0x20A, 0, 0x34);
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint32_t>(self, 0x00) = 0x00937A64;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x8C);
+    lift_field<uint32_t>(self, 0x8C) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0xE0);
+    lift_field<uint32_t>(self, 0xE0) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x134);
+    lift_field<uint32_t>(self, 0x134) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x188);
+    lift_field<uint32_t>(self, 0x188) = 0x009287E4;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x1DC);
+    lift_field<uint32_t>(self, 0x1DC) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x230);
+    lift_field<uint32_t>(self, 0x230) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x284);
+    lift_field<uint32_t>(self, 0x284) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x2D8);
+    lift_field<uint32_t>(self, 0x2D8) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x32C);
+    lift_field<uint32_t>(self, 0x32C) = 0x00929E0C;
+
+    return self;
+}
+} // namespace lift_0045AF50
