@@ -4159,3 +4159,31 @@ uint32_t fn_00527F60(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return ext_00527E40(self, arg1, static_cast<uint32_t>(result), arg2, arg3);
 }
 } // namespace lift_00527F60
+
+// [0x00521360]
+namespace lift_00521360 {
+extern void __fastcall ext_005B0D90(void* self);
+extern void __fastcall ext_0065C660(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern unsigned int mem_00924FF4;
+extern unsigned char mem_0095272C[];
+extern unsigned char mem_009526FC[];
+
+// @name Unknown::~Unknown_00521360
+// @summary Destructor: sets vtables, destroys sub-object at +0x24, std::string at +0x8, then base sub-objects at +0x4 and +0x0.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* vtable2
+// @field Unknown +0x08 std::string name
+// @field Unknown +0x24 void* sub_0x24
+void fn_00521360(void* self)
+{
+    unsigned char* p = (unsigned char*)self;
+    *(void**)p = (void*)&mem_0095272C;
+    *(void**)(p + 4) = (void*)&mem_009526FC;
+    ext_005B0D90(p + 0x24);
+    typedef void(__thiscall * dtor_t)(void*);
+    (*(dtor_t*)&mem_00924FF4)(p + 8);
+    ext_0065C660(p + 4);
+    ext_0065F440(p);
+}
+} // namespace lift_00521360
