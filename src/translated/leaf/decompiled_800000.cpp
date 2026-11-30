@@ -2479,3 +2479,39 @@ extern int sub_00803A20(Heap* h) {
     return result;
 }
 } // namespace lift_00803A20
+
+// [0x00805F40] sub_00805F40 (96 bytes)
+namespace lift_00805F40 {
+// Known callee 0x0080A9D0: HandleTable::QueryEntry (Validates a packed handle (index<<16 | id) against a global entry table under a lock and returns its fields.)
+extern int ext_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value);
+// Known callee 0x0080AAF0: FreeHandleSlot_0080AAF0 (Validates a 32-bit handle, frees its associated global memory block if present, and clears the slot under the global critical section.)
+extern uint32_t ext_0080AAF0(uint32_t handle);
+// Known callee 0x0080ACF0: CriticalSectionDispatch_0080ACF0 (Dispatches operations (1, 2, 3) under the global critical section mem_00B73C40, initializing it if needed.)
+// Call site pushes only (op, arg1); the 4-arg metadata signature is not what the disassembly passes.
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1);
+// Known callee 0x0080B560: GlobalFreeThunk_0080B560 (Forwards its single stack argument to the GlobalFree wrapper and returns the result.)
+extern void* ext_0080B560(void* hMem);
+
+// @name HandleEntry_QueryAndRelease
+// @summary Queries a packed handle via QueryEntry (which writes its value back over the argument slot), tags the entry at +0x18, dispatches critical-section ops, frees the GlobalFree block, then releases the handle slot; returns 0.
+// @field HandleEntry +0x18 uint16_t field_0x18
+uint32_t fn_00805F40(uint32_t handle) {
+    const uint32_t original_handle = handle;
+
+    // QueryEntry(handle, NULL, &arg0): the out_value pointer aliases the argument slot.
+    uint32_t* out_value = &handle;
+    ext_0080A9D0(original_handle, nullptr, out_value);
+
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(handle));
+    lift_field<uint16_t>(entry, 0x18) = 0x0008;
+    ext_0080ACF0(1, handle);
+
+    lift_field<uint16_t>(entry, 0x18) = 0x0001;
+    ext_0080ACF0(1, handle);
+
+    ext_0080B560(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)));
+
+    ext_0080AAF0(original_handle);
+    return 0;
+}
+} // namespace lift_00805F40
