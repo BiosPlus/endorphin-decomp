@@ -1921,3 +1921,75 @@ void fn_006AC360(void* self, int32_t unused0, int32_t newVal, int32_t flag) {
     reinterpret_cast<InvalidateRectFn>(mem_00925688)(hWnd, nullptr, TRUE);
 }
 } // namespace lift_006AC360
+
+// [0x006A8560] sub_006A8560 (172 bytes)
+namespace lift_006A8560 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void __fastcall ext_006A5EA8(void* self);
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
+extern void* __stdcall ext_006A6004(void* hdc);
+extern void* mem_00925658;  // IAT slot: USER32!GetDC
+extern void* mem_009242F0;  // IAT slot: MFC80!ord_304 (CString::CString(LPCSTR))
+extern void* mem_0092431C;  // IAT slot: MFC80!ord_2902 (CString::GetLength)
+extern void* mem_00924300;  // IAT slot: MFC80!ord_876 (CString::operator LPCTSTR)
+extern void* mem_00924080;  // IAT slot: GDI32!GetTextExtentPoint32A
+extern void* mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
+extern void* mem_00925620;  // IAT slot: USER32!ReleaseDC
+
+// @name Unknown::measureTextWidthField_006A8560
+// @class Unknown
+// @summary If field +0xE8 is -1, measures a fixed string with the DC from +0x20 (GetDC, CDC::FromHandle, select font from +0xDC, GetTextExtentPoint32A, restore font, ReleaseDC) and stores cx+3 at +0xE8; then always tail-calls ext_006A5EA8.
+// @field Unknown +0x20 HWND field_0x20
+// @field Unknown +0xDC void field_0xdc
+// @field Unknown +0xE8 int32_t field_0xe8
+// @field CDC +0x04 HDC field_0x04
+// @field CDC +0x08 HDC field_0x08
+void __thiscall fn_006A8560(void* self, int32_t arg0, int32_t arg1) {
+    typedef void* (__stdcall* PFN_GetDC)(void* hwnd);
+    typedef int (__stdcall* PFN_ReleaseDC)(void* hwnd, void* hdc);
+    typedef void(__thiscall* PFN_CStringCtor)(void* self, const char* s);
+    typedef int(__thiscall* PFN_CStringGetLength)(void* self);
+    typedef const char*(__thiscall* PFN_CStringToPtr)(void* self);
+    typedef void(__thiscall* PFN_CStringDtor)(void* self);
+    typedef int(__stdcall* PFN_GetTextExtentPoint32A)(void* hdc, const char* s, int count, int32_t* size);
+    typedef void*(__thiscall* PFN_VirtSelect)(void* self, void* arg);
+
+    (void)arg0;
+    (void)arg1;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    if (lift_field<int32_t>(self, 0xE8) == -1) {
+        // Virtual slot +0x30 on a CDC-like object: select object, returns previous object.
+        auto vcall30 = [](void* obj, void* arg) -> void* {
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            return reinterpret_cast<PFN_VirtSelect>(vtbl[12])(obj, arg);
+        };
+
+        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hdc = (*reinterpret_cast<PFN_GetDC*>(&mem_00925658))(hwnd);
+        void* dc = ext_006A6004(hdc);
+
+        void* old = vcall30(dc, base + 0xDC);
+
+        // Local CString (4 bytes) and CSize (8 bytes) on the stack in the original.
+        alignas(4) uint8_t str[4] = {0, 0, 0, 0};
+        int32_t size[2] = {0, 0};
+
+        (*reinterpret_cast<PFN_CStringCtor*>(&mem_009242F0))(str, reinterpret_cast<const char*>(0x00990AD4));
+        int32_t length = (*reinterpret_cast<PFN_CStringGetLength*>(&mem_0092431C))(str);
+        const char* text = (*reinterpret_cast<PFN_CStringToPtr*>(&mem_00924300))(str);
+        (*reinterpret_cast<PFN_GetTextExtentPoint32A*>(&mem_00924080))(
+            lift_field<void*>(dc, 0x08), text, length, size);
+        (*reinterpret_cast<PFN_CStringDtor*>(&mem_009242F4))(str);
+
+        lift_field<int32_t>(self, 0xE8) = size[0] + 3;
+
+        vcall30(dc, old);
+        (*reinterpret_cast<PFN_ReleaseDC*>(&mem_00925620))(lift_field<void*>(self, 0x20),
+                                                           lift_field<void*>(dc, 0x04));
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006A8560
