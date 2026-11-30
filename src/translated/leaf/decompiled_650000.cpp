@@ -6990,3 +6990,75 @@ void fn_0065AEC0(void* self, void* key) {
     ext_007C70C0(target, value);
 }
 } // namespace lift_0065AEC0
+
+// [0x0065F610]
+namespace lift_0065F610 {
+// @name sub_0065F610
+// @summary Looks up a subcomponent type via TypeRegistry and assigns field_0x40/field_0x48 from it or falls back to vtable lookups.
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x4c void* field_0x4c
+
+struct Pair_0065F610 {
+    uint32_t val;
+    void* obj;
+};
+
+extern void* __thiscall ext_00678E40(void* self, void* arg1, const void* arg2);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* __cdecl ext_00671AA0(void* arg1, void* arg2);
+
+extern void* mem_00B599BC;
+
+static void release_pair_0065F610(Pair_0065F610* pair) {
+    if (pair->obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(pair->obj);
+        using ReleaseFn = void(__thiscall*)(void*, Pair_0065F610*);
+        reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(pair->obj, pair);
+    }
+}
+
+void __thiscall fn_0065F610(void* self, void* arg1, const void* arg2, void* arg3) {
+    void* edi = ext_00678E40(arg3, arg1, arg2);
+    if (edi == nullptr) {
+        return;
+    }
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* field_0x4c = *reinterpret_cast<void**>(base + 0x4c);
+    void* field_0x48_ptr = base + 0x48;
+
+    if (field_0x4c != nullptr && field_0x4c != mem_00B599BC) {
+        void** vtable = *reinterpret_cast<void***>(field_0x4c);
+        using Vfunc38 = uint32_t(__thiscall*)(void*, void*);
+        uint32_t val = reinterpret_cast<Vfunc38>(vtable[0x38 / 4])(field_0x4c, field_0x48_ptr);
+        if (val != 0) {
+            Pair_0065F610 pair1{val, edi};
+            ext_0041CF50(base + 0x40, &pair1);
+            release_pair_0065F610(&pair1);
+            return;
+        }
+        *reinterpret_cast<void**>(base + 0x4c) = ext_00671AA0(field_0x4c, edi);
+        ext_0041CF50(base + 0x40, field_0x48_ptr);
+        return;
+    }
+
+    Pair_0065F610 pair1{0, nullptr};
+    void** edi_vtable = *reinterpret_cast<void***>(edi);
+    using Vfunc44 = Pair_0065F610*(__thiscall*)(void*, Pair_0065F610*, void*);
+    Pair_0065F610* ret1 = reinterpret_cast<Vfunc44>(edi_vtable[0x44 / 4])(edi, &pair1, arg1);
+    ext_0041CF50(base + 0x40, ret1);
+    release_pair_0065F610(&pair1);
+
+    void* field_0x44 = *reinterpret_cast<void**>(base + 0x44);
+    if (field_0x44 == nullptr || field_0x44 == mem_00B599BC) {
+        Pair_0065F610 pair2{0, nullptr};
+        void** arg1_vtable = *reinterpret_cast<void***>(arg1);
+        using Vfunc08 = Pair_0065F610*(__thiscall*)(void*, Pair_0065F610*, const void*);
+        Pair_0065F610* ret2 = reinterpret_cast<Vfunc08>(arg1_vtable[0x08 / 4])(arg1, &pair2, arg2);
+        ext_0041CF50(base + 0x40, ret2);
+        release_pair_0065F610(&pair2);
+    }
+}
+} // namespace lift_0065F610
