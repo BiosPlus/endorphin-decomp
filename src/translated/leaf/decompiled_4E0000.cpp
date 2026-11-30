@@ -4238,3 +4238,47 @@ extern void* fn_004EF510(void* self, unsigned int index)
     return second ? second : first;
 }
 } // namespace lift_004EF510
+
+// [0x004E8570]
+namespace lift_004E8570 {
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF4;
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_0040ECB0(void* self, const void* value);
+
+// @name Unknown::copyObjectNamesToStringVector
+// @summary Clears a string vector, then pushes the string returned by vtable slot 3 of each object pointer in a source vector.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_004E8570(uint32_t* dst, uint32_t* src) {
+    using NoInfoFn = void (*)();
+    using DtorFn = void (__thiscall *)(void*);
+    auto noinfo = reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    uint32_t tmp[2];
+    if (dst[1] > dst[2]) noinfo();
+    uint32_t b = dst[1];
+    if (b > dst[2]) noinfo();
+    ext_00406510(dst, (uint32_t)(uintptr_t)tmp, (uint32_t)(uintptr_t)dst, b, (uint32_t)(uintptr_t)dst, dst[2]);
+
+    uint32_t it = src[1];
+    if (it > src[2]) noinfo();
+    for (;;) {
+        uint32_t end = src[2];
+        if (src[1] > end) noinfo();
+        if (it == end) break;
+        if (it >= src[2]) noinfo();
+        void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        uint32_t* vt = *reinterpret_cast<uint32_t**>(obj);
+        using GetFn = void* (__thiscall *)(void*, void*);
+        auto get = reinterpret_cast<GetFn>(static_cast<uintptr_t>(vt[3]));
+        uint8_t str[28];
+        void* r = get(obj, str);
+        ext_0040ECB0(dst, r);
+        strDtor(str);
+        if (it >= src[2]) noinfo();
+        it += 4;
+    }
+}
+} // namespace lift_004E8570
