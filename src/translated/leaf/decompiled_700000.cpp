@@ -7726,3 +7726,113 @@ extern void __fastcall fn_00706010(void* self, int32_t edx_unused, const char* a
     ext_006B9D70(local_obj);
 }
 } // namespace lift_00706010
+
+// [0x0070F350]
+namespace lift_0070F350 {
+// @name Unknown::copyFrom_0070F350
+// @class Unknown
+// @summary Resets this object's fields and copies properties, 12 vector/quaternion/scale blocks, and 2 dynamic arrays from another object.
+// @field Unknown +0x148 uint8_t[0x20] field_0x148
+// @field Unknown +0x168 uint8_t[0x20] field_0x168
+// @field Unknown +0x188 uint8_t[0x20] field_0x188
+// @field Unknown +0x1a8 uint8_t[0x20] field_0x1a8
+// @field Unknown +0x1c8 uint8_t[0x20] field_0x1c8
+// @field Unknown +0x1e8 uint8_t[0x20] field_0x1e8
+// @field Unknown +0x208 uint8_t[0x20] field_0x208
+// @field Unknown +0x228 uint8_t[0x20] field_0x228
+// @field Unknown +0x248 uint8_t[0x20] field_0x248
+// @field Unknown +0x268 uint8_t field_0x268
+// @field Unknown +0x270 uint8_t[0x20] field_0x270
+// @field Unknown +0x290 uint8_t[0x20] field_0x290
+// @field Unknown +0x2b0 uint8_t[0x20] field_0x2b0
+// @field Unknown +0x2d0 DynamicArray field_0x2d0
+// @field Unknown +0x2d8 int32_t field_0x2d8
+// @field Unknown +0x2e0 int32_t* field_0x2e0
+// @field Unknown +0x2e8 DynamicArray field_0x2e8
+// @field Unknown +0x2f0 int32_t field_0x2f0
+// @field Unknown +0x2f8 double* field_0x2f8
+
+
+struct ArgBlock98 {
+    uint8_t part1[0x4c];
+    uint8_t part2[0x4c];
+};
+
+extern void ext_0070E870(void* self);
+extern int32_t ext_006BC380(void* self);
+extern void ext_0070EA70(void* self, int32_t val);
+extern int32_t ext_0070EAF0(void* self);
+extern void* ext_0070EAB0(void* self, int32_t s);
+extern void* ext_0070EBF0(void* self, void* arg1);
+extern void* ext_0070EBC0(void* self, void* arg1);
+extern void ext_0070EB40(void* self, ArgBlock98 args);
+extern int32_t ext_0070CF00(void* self);
+extern void ext_0070EC20(void* self, int32_t value);
+extern void* ext_0070ED70(void* self, void* other);
+extern void* ext_0070ED50(void* self, void* other);
+extern void* ext_0070ED90(void* self, void* other);
+extern void* ext_0070EDD0(void* self, void* other);
+extern void* ext_0070EDB0(void* self, void* other);
+extern void* ext_0070EDF0(void* self, void* other);
+extern void* ext_0070EE30(void* self, void* other);
+extern void* ext_0070EE10(void* self, void* other);
+extern void* ext_0070EE50(void* self, void* other);
+extern void* ext_0070EE90(void* self, void* other);
+extern void* ext_0070EE70(void* self, void* other);
+extern void* ext_0070EEB0(void* self, void* other);
+extern void ext_006D2250(void* self);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+void* fn_0070F350(void* self, void* other) {
+    auto* const edi = static_cast<uint8_t*>(self);
+    auto* const esi = static_cast<uint8_t*>(other);
+
+    ext_0070E870(edi);
+    ext_0070EA70(edi, ext_006BC380(esi));
+    ext_0070EAB0(edi, ext_0070EAF0(esi));
+
+    ArgBlock98 block{};
+    ext_0070EBF0(esi, block.part2);
+    ext_0070EBC0(esi, block.part1);
+    ext_0070EB40(edi, block);
+
+    ext_0070EC20(edi, ext_0070CF00(esi));
+
+    ext_0070ED70(esi, edi + 0x148);
+    ext_0070ED50(esi, edi + 0x168);
+    ext_0070ED90(esi, edi + 0x188);
+    ext_0070EDD0(esi, edi + 0x1a8);
+    ext_0070EDB0(esi, edi + 0x1c8);
+    ext_0070EDF0(esi, edi + 0x1e8);
+    ext_0070EE30(esi, edi + 0x208);
+    ext_0070EE10(esi, edi + 0x228);
+    ext_0070EE50(esi, edi + 0x248);
+    ext_0070EE90(esi, edi + 0x270);
+    ext_0070EE70(esi, edi + 0x290);
+    ext_0070EEB0(esi, edi + 0x2b0);
+
+    *reinterpret_cast<uint8_t*>(edi + 0x268) = *reinterpret_cast<uint8_t*>(esi + 0x268);
+
+    uint8_t* const arr1 = edi + 0x2d0;
+    ext_006D2250(arr1);
+    *reinterpret_cast<int32_t*>(arr1 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x2d8);
+    const int32_t n1 = *reinterpret_cast<int32_t*>(esi + 0x2d0);
+    for (int32_t i = 0; i < n1; ++i) {
+        const int32_t* const src = *reinterpret_cast<int32_t* const*>(esi + 0x2e0);
+        int32_t v = src[i];
+        ext_006D2170(arr1, *reinterpret_cast<int32_t*>(arr1), &v);
+    }
+
+    uint8_t* const arr2 = edi + 0x2e8;
+    ext_006D2250(arr2);
+    *reinterpret_cast<int32_t*>(arr2 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x2f0);
+    const int32_t n2 = *reinterpret_cast<int32_t*>(esi + 0x2e8);
+    for (int32_t i = 0; i < n2; ++i) {
+        const double* const src = *reinterpret_cast<double* const*>(esi + 0x2f8);
+        double d = src[i];
+        ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &d);
+    }
+
+    return self;
+}
+} // namespace lift_0070F350
