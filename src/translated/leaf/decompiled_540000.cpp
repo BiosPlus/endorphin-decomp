@@ -4219,3 +4219,101 @@ void fn_00549F40(void* self, float a, float b) {
     (*reinterpret_cast<GlVoidFn*>(&mem_00925404))();                       // glPopMatrix
 }
 } // namespace lift_00549F40
+
+// [0x00540890] sub_00540890 (293 bytes)
+namespace lift_00540890 {
+// Known callee 0x0063E03C: thunk_GLU32_gluOrtho2D (IAT jump thunk forwarding to GLU32!gluOrtho2D.)
+// Stack arguments: left, right, bottom, top (all GLdouble).
+extern void ext_0063E03C(double left, double right, double bottom, double top);
+extern int mem_00925400;
+extern int mem_009253D8;
+extern int mem_00925414;
+extern int mem_009253D4;
+extern int mem_00993858;
+extern int mem_00925520;
+extern int mem_0092551C;
+extern int mem_0092540C;
+extern int mem_00925490;
+extern int mem_009254E0;
+extern int mem_00925488;
+extern int mem_00925404;
+
+// GL entry points (WINAPI / stdcall on Win32; the portable header makes __stdcall a no-op).
+using GlVoidFn   = void (__stdcall*)();
+using GlIntFn    = void (__stdcall*)(int);
+using GlIntIntFn = void (__stdcall*)(int, int);
+using GlFourInts = void (__stdcall*)(int, int, int, int);
+using GlFloatFn  = void (__stdcall*)(float);
+using GlPtrFn    = void (__stdcall*)(const void*);
+
+// @name Unknown::drawWireQuadOrtho_00540890
+// @class Unknown
+// @summary Sets a 2D ortho projection sized (a,b), then draws a wireframe quad from a 60-byte record at +0x0C + 60*index, colored by the pointer at +0x12C.
+// @field Unknown +0xf8 uint32_t field_0xf8
+// @field Unknown +0x128 void* field_0x128
+// @field Unknown +0x12c void* field_0x12c
+// @field Unknown +0x134 int32_t field_0x134
+// @field Unknown +0x138 int32_t field_0x138
+// @field Unknown +0x13c uint8_t field_0x13c
+void fn_00540890(void* self) {
+    const int32_t a = lift_field<int32_t>(self, 0x134);
+    const int32_t b = lift_field<int32_t>(self, 0x138);
+
+    // Bail out unless (a || b) and the flag byte is set.
+    if ((a == 0 && b == 0) || lift_field<uint8_t>(self, 0x13c) == 0) {
+        return;
+    }
+
+    // glViewport(0, 0, a, b)
+    (*reinterpret_cast<GlFourInts*>(&mem_00925400))(0, 0, a, b);
+
+    // glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity();
+    reinterpret_cast<GlIntFn>(static_cast<uintptr_t>(mem_009253D8))(0x1701);
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925414))();
+    reinterpret_cast<GlVoidFn>(static_cast<uintptr_t>(mem_009253D4))();
+
+    // gluOrtho2D(0, a, 0, b)
+    ext_0063E03C(0.0, static_cast<double>(a), 0.0, static_cast<double>(b));
+
+    // glMatrixMode(GL_MODELVIEW); glLoadIdentity();
+    reinterpret_cast<GlIntFn>(static_cast<uintptr_t>(mem_009253D8))(0x1700);
+    reinterpret_cast<GlVoidFn>(static_cast<uintptr_t>(mem_009253D4))();
+
+    // glLineWidth(3.0f)
+    (*reinterpret_cast<GlFloatFn*>(&mem_00925520))(std::bit_cast<float>(mem_00993858));
+
+    // glPolygonMode(GL_FRONT, GL_LINE)
+    (*reinterpret_cast<GlIntIntFn*>(&mem_0092551C))(0x404, 0x1B01);
+
+    // glColor3fv(color). The flag byte was already verified non-zero above,
+    // so the original alternate (+0x128) branch is unreachable and not kept.
+    (*reinterpret_cast<GlPtrFn*>(&mem_0092540C))(lift_field<const void*>(self, 0x12c));
+
+    // Select the 60-byte record: rec = self + 12 + 60*index (computed as 15*index*4 + 12).
+    const uint32_t index = lift_field<uint32_t>(self, 0xf8);
+    const uint32_t ecx = (index << 4) - index;
+    uint8_t* rec = static_cast<uint8_t*>(self) + static_cast<uint32_t>(4u * ecx + 0xCu);
+
+    // glBegin(GL_QUADS)
+    (*reinterpret_cast<GlIntFn*>(&mem_00925490))(7);
+
+    const int32_t v0 = lift_field<int32_t>(rec, 0x0);
+    const int32_t v1 = lift_field<int32_t>(rec, 0x4);
+    const int32_t v2 = lift_field<int32_t>(rec, 0x8);
+    const int32_t v3 = lift_field<int32_t>(rec, 0xC);
+
+    auto glVertex2i = reinterpret_cast<GlIntIntFn>(static_cast<uintptr_t>(mem_009254E0));
+    glVertex2i(v0, v1);
+    glVertex2i(v2, v1);
+    glVertex2i(v2, v3);
+    glVertex2i(v0, v3);
+
+    // glEnd()
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925488))();
+
+    // glMatrixMode(GL_PROJECTION); glPopMatrix(); glMatrixMode(GL_MODELVIEW);
+    reinterpret_cast<GlIntFn>(static_cast<uintptr_t>(mem_009253D8))(0x1701);
+    (*reinterpret_cast<GlVoidFn*>(&mem_00925404))();
+    reinterpret_cast<GlIntFn>(static_cast<uintptr_t>(mem_009253D8))(0x1700);
+}
+} // namespace lift_00540890
