@@ -4892,3 +4892,44 @@ extern void __thiscall sub_006818B0(void* self) {
     ext_004026E0(self);
 }
 } // namespace lift_006818B0
+
+// [0x00682FD0]
+namespace lift_00682FD0 {
+extern void __fastcall ext_0065C660(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern void fn_006829A0(void* self);
+#define ext_006829A0 fn_006829A0
+extern void (__fastcall *mem_00924FF4)(void* self); // std::string dtor import slot
+
+// @name DestroyObject
+// @summary Destructor: resets vtables, releases handle, destroys strings and a listener, then runs base destructors.
+// @field Object +0x00 void* vtable
+// @field Object +0x04 void* vtable2
+// @field Object +0x08 void* vtable3
+// @field Object +0x0C u8 str0C
+// @field Object +0x2C u8 str2C
+// @field Object +0x48 void* field_0x48
+// @field Object +0x4C void* field_0x4C
+// @field Object +0x50 u8 str50
+// @field Object +0x6C u8 str6C
+extern void __fastcall fn_00682FD0(void* self)
+{
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<unsigned*>(p) = 0x93fd44;
+    *reinterpret_cast<unsigned*>(p + 0x4) = 0x93fd3c;
+    *reinterpret_cast<unsigned*>(p + 0x8) = 0x93fd10;
+    ext_006829A0(self);
+    mem_00924FF4(p + 0x6c);
+    mem_00924FF4(p + 0x50);
+    void* obj = *reinterpret_cast<void**>(p + 0x4c);
+    if (obj) {
+        void** vt = *reinterpret_cast<void***>(obj);
+        typedef void (__fastcall *Fn)(void*, void*, void*);
+        reinterpret_cast<Fn>(vt[0x78 / 4])(obj, nullptr, p + 0x48);
+    }
+    mem_00924FF4(p + 0x2c);
+    mem_00924FF4(p + 0x0c);
+    ext_0065C660(p + 0x8);
+    ext_0065F440(self);
+}
+} // namespace lift_00682FD0
