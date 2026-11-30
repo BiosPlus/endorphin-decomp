@@ -299,3 +299,64 @@ void __stdcall fn_00455070(void* self, void* pDC, LiftRect rc) {
     ext_006A5FF2(&pen);
 }
 } // namespace lift_00455070
+
+// [0x00456960]
+namespace lift_00456960 {
+// @name ButtonPanel::LoadState
+// @class ButtonPanel
+// @summary Loads control bar horizontal, vertical, and floating dimensions from the application profile, clamping to minimum sizes.
+// @field ButtonPanel +0x9C int32_t m_szHorz_cx
+// @field ButtonPanel +0xA0 int32_t m_szHorz_cy
+// @field ButtonPanel +0xA4 int32_t m_szVert_cx
+// @field ButtonPanel +0xA8 int32_t m_szVert_cy
+// @field ButtonPanel +0xAC int32_t m_szFloat_cx
+// @field ButtonPanel +0xB0 int32_t m_szFloat_cy
+// @field ButtonPanel +0xB4 int32_t field_0xb4
+// @field ButtonPanel +0xB8 int32_t field_0xb8
+// @field ButtonPanel +0xBC int32_t field_0xbc
+// @field ButtonPanel +0xC0 int32_t field_0xc0
+// @field ButtonPanel +0xC4 int32_t field_0xc4
+// @field ButtonPanel +0xC8 int32_t field_0xc8
+
+
+extern void* __stdcall ext_006A5EDE(void);
+extern int32_t __thiscall ext_006A5EC0(void* self);
+extern int32_t __thiscall ext_006A6532(void* self, const char* section, const char* entry, int32_t defaultVal);
+
+extern int (__cdecl* mem_009256AC)(char* out, const char* fmt, ...);
+
+void __thiscall fn_00456960(void* self, uint32_t info) {
+    void* app = ext_006A5EDE();
+    void* profileObj = lift_field<void*>(app, 0x04);
+    int32_t ctrlId = ext_006A5EC0(self);
+
+    char section[256];
+    mem_009256AC(section, reinterpret_cast<const char*>(0x00936F44), info, ctrlId);
+
+    struct SizeEntry {
+        uint32_t sizeOff;
+        uint32_t minOff;
+        uint32_t entryVa;
+    };
+
+    static const SizeEntry kEntries[] = {
+        {0x9C, 0xB4, 0x00936F38},
+        {0xA0, 0xB8, 0x00936F2C},
+        {0xA4, 0xBC, 0x00936F20},
+        {0xA8, 0xC0, 0x00936F14},
+        {0xAC, 0xC4, 0x00936F08},
+        {0xB0, 0xC8, 0x00936EFC},
+    };
+
+    for (const SizeEntry& e : kEntries) {
+        const char* entryName = reinterpret_cast<const char*>(e.entryVa);
+        int32_t minVal = lift_field<int32_t>(self, e.minOff);
+        int32_t val = ext_006A6532(profileObj, section, entryName, lift_field<int32_t>(self, e.sizeOff));
+        if (minVal > val) {
+            lift_field<int32_t>(self, e.sizeOff) = minVal;
+        } else {
+            lift_field<int32_t>(self, e.sizeOff) = ext_006A6532(profileObj, section, entryName, lift_field<int32_t>(self, e.sizeOff));
+        }
+    }
+}
+} // namespace lift_00456960
