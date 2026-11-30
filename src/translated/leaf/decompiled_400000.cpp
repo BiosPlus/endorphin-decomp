@@ -4383,3 +4383,54 @@ int32_t fn_004095D0(void* self, int32_t arg) {
     return 0;
 }
 } // namespace lift_004095D0
+
+// [0x00409640]
+namespace lift_00409640 {
+// @name Unknown::createControl_00409640
+// @class Unknown
+// @summary Allocates and initializes a 0x90-byte child control, registers it in vector +0x12c, and adds it to helper +0x13c.
+// @field Unknown +0x12c uint8_t[16] controlList
+// @field Unknown +0x13c uint8_t[4] controlMap
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_004225E0(void* self);
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_006A6088(void* self, void* ctrl, const char* text, uint32_t arg3, uint32_t arg4);
+extern uint32_t mem_00924FF0;
+
+void fn_00409640(
+    void* self,
+    uint32_t style,
+    uint32_t controlId,
+    uint32_t param2,
+    uint32_t param3,
+    uint32_t param4,
+    uint32_t param5,
+    uint32_t param6,
+    void* labelStr)
+{
+    uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x90));
+    uint8_t* ctrl = obj ? static_cast<uint8_t*>(ext_004225E0(obj)) : nullptr;
+
+    uint32_t rect[4] = {0, 0, 0, 0};
+    using CreateFn = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t*, void*, uint32_t);
+    auto vtable = *reinterpret_cast<uint32_t**>(ctrl);
+    auto createFn = reinterpret_cast<CreateFn>(vtable[0x13c / 4]);
+    createFn(ctrl, 0x928b5du, style | 0x5000008bu, rect, self, controlId);
+
+    *reinterpret_cast<uint32_t*>(ctrl + 0x54) = param2;
+    *reinterpret_cast<uint32_t*>(ctrl + 0x5c) = param3;
+    *reinterpret_cast<uint32_t*>(ctrl + 0x58) = param4;
+    *reinterpret_cast<uint32_t*>(ctrl + 0x60) = param5;
+    *reinterpret_cast<uint32_t*>(ctrl + 0x64) = param6;
+
+    uint32_t ctrlPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctrl));
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x12c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ctrlPtr)));
+
+    using CStrFn = const char*(__thiscall*)(void*);
+    auto cstrFn = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    const char* label = cstrFn(labelStr);
+    ext_006A6088(static_cast<uint8_t*>(self) + 0x13c, ctrl, label, 0, 0);
+}
+} // namespace lift_00409640
