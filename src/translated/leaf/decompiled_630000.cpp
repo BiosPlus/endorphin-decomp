@@ -4578,3 +4578,103 @@ void* fn_0063FF60(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0063FF60
+
+// [0x0063CE60]
+namespace lift_0063CE60 {
+// @name sub_0063CE60
+// @summary Accumulates dot product of two ring-buffered float arrays, adds to arg0[2], and clamps field_0xa8 to field_0xac.
+// @field Unknown +0x60 uint8_t[20] ring_buf_a
+// @field Unknown +0x74 uint32_t count
+// @field Unknown +0x78 uint8_t[20] ring_buf_b
+// @field Unknown +0xa8 float field_0xa8
+// @field Unknown +0xac float field_0xac
+
+
+extern void ext_0067F5B0(void);
+extern uintptr_t mem_00925134;
+
+void __thiscall fn_0063CE60(void* this_, const void* arg0) {
+    uint8_t* self = static_cast<uint8_t*>(this_);
+    float sum = 0.0f;
+    uint32_t count = lift_field<uint32_t>(self, 0x74);
+
+    for (uint32_t i = 0; i < count; ++i) {
+        // First ring buffer at +0x78
+        uint8_t* rb_b = self + 0x78;
+        uint32_t base_b = lift_field<uint32_t>(rb_b, 0x04);
+        uint32_t cap_b = 0;
+        if (base_b != 0) {
+            cap_b = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(rb_b, 0x0C) - base_b) >> 2);
+        }
+        uint32_t off_b = lift_field<uint32_t>(rb_b, 0x10);
+        uint32_t idx_b = i;
+        if (off_b >= cap_b) {
+            idx_b = (off_b + i) % cap_b;
+        }
+        if (base_b == 0) {
+            ext_0067F5B0();
+            return;
+        }
+        uint32_t end_b = lift_field<uint32_t>(rb_b, 0x08);
+        uint32_t len_b = static_cast<uint32_t>(static_cast<int32_t>(end_b - base_b) >> 2);
+        if (len_b <= idx_b) {
+            ext_0067F5B0();
+            return;
+        }
+        if (base_b > end_b) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        float* ptr_b = reinterpret_cast<float*>(static_cast<uintptr_t>(base_b + 4 * idx_b));
+        uintptr_t ptr_b_addr = reinterpret_cast<uintptr_t>(ptr_b);
+        if (ptr_b_addr > end_b || ptr_b_addr < base_b) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        if (ptr_b_addr >= end_b) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+
+        // Second ring buffer at +0x60
+        uint8_t* rb_a = self + 0x60;
+        uint32_t base_a = lift_field<uint32_t>(rb_a, 0x04);
+        uint32_t cap_a = 0;
+        if (base_a != 0) {
+            cap_a = static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(rb_a, 0x0C) - base_a) >> 2);
+        }
+        uint32_t off_a = lift_field<uint32_t>(rb_a, 0x10);
+        uint32_t idx_a = i;
+        if (off_a >= cap_a) {
+            idx_a = (off_a + i) % cap_a;
+        }
+        if (base_a == 0) {
+            ext_0067F5B0();
+            return;
+        }
+        uint32_t end_a = lift_field<uint32_t>(rb_a, 0x08);
+        uint32_t len_a = static_cast<uint32_t>(static_cast<int32_t>(end_a - base_a) >> 2);
+        if (len_a <= idx_a) {
+            ext_0067F5B0();
+            return;
+        }
+        if (base_a > end_a) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        float* ptr_a = reinterpret_cast<float*>(static_cast<uintptr_t>(base_a + 4 * idx_a));
+        uintptr_t ptr_a_addr = reinterpret_cast<uintptr_t>(ptr_a);
+        if (ptr_a_addr > end_a || ptr_a_addr < base_a) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        if (ptr_a_addr >= end_a) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+
+        sum += (*ptr_a) * (*ptr_b);
+    }
+
+    float val = lift_field<float>(arg0, 0x08) + sum;
+    lift_field<float>(self, 0xA8) = val;
+    float clamp_max = lift_field<float>(self, 0xAC);
+    if (!(clamp_max > val)) {
+        lift_field<float>(self, 0xA8) = clamp_max;
+    }
+}
+} // namespace lift_0063CE60
