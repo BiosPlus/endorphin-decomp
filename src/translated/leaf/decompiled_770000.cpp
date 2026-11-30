@@ -2273,3 +2273,36 @@ void __thiscall sub_0077FC70(void* self, double a0, double a1, double a2, double
     lift_field<double>(self, 0x18) = clamp01(a3);
 }
 } // namespace lift_0077FC70
+
+// [0x0077FB70]
+namespace lift_0077FB70 {
+// @name Color4d::Color4d
+// @class Color4d
+// @summary Constructs/initializes a 4-double color by clamping four double values to [0.0, 1.0] and storing them at offsets +0x00..+0x18, returning this.
+// @field Color4d +0x00 double r
+// @field Color4d +0x08 double g
+// @field Color4d +0x10 double b
+// @field Color4d +0x18 double a
+
+
+extern const double mem_0092A278;
+extern const double mem_0092A270;
+
+static double clamp01(double v) {
+    if (v < mem_0092A278) {
+        return mem_0092A278;
+    }
+    if (v > mem_0092A270) {
+        return mem_0092A270;
+    }
+    return v;
+}
+
+void* __thiscall sub_0077FB70(void* self, double a0, double a1, double a2, double a3) {
+    lift_field<double>(self, 0x00) = clamp01(a0);
+    lift_field<double>(self, 0x08) = clamp01(a1);
+    lift_field<double>(self, 0x10) = clamp01(a2);
+    lift_field<double>(self, 0x18) = clamp01(a3);
+    return self;
+}
+} // namespace lift_0077FB70
