@@ -4884,3 +4884,30 @@ std::string* fn_00511410(void* self, std::string* out) {
     return out;
 }
 } // namespace lift_00511410
+
+// [0x00514B20]
+namespace lift_00514B20 {
+extern void ext_00661980(void* self);
+extern void ext_005127D0(void* self);
+extern const char mem_0094F5DC[];
+
+// @name ChromosomeHolder::ChromosomeHolder
+// @class ChromosomeHolder
+// @summary Constructor: runs base init, sets vtable, zeroes fields and constructs Chromosome::Descriptor at +0x14.
+// @field ChromosomeHolder +0x00 void* vtable
+// @field ChromosomeHolder +0x08 int field_0x08
+// @field ChromosomeHolder +0x0C int field_0x0C
+// @field ChromosomeHolder +0x10 int field_0x10
+// @field ChromosomeHolder +0x14 char descriptor
+extern void* sub_00514B20(void* self)
+{
+    ext_00661980(self);
+    char* p = reinterpret_cast<char*>(self);
+    *reinterpret_cast<const void**>(p) = mem_0094F5DC;
+    *reinterpret_cast<int*>(p + 0x08) = 0;
+    *reinterpret_cast<int*>(p + 0x0C) = 0;
+    *reinterpret_cast<int*>(p + 0x10) = 0;
+    ext_005127D0(p + 0x14);
+    return self;
+}
+} // namespace lift_00514B20
