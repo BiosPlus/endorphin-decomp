@@ -8046,3 +8046,114 @@ extern void __thiscall fn_006BBE90(void* self) {
     ext_006D2160(bytes + 0x0C);
 }
 } // namespace lift_006BBE90
+
+// [0x006B7E30]
+namespace lift_006B7E30 {
+// @name CComboBoxPopup::UpdatePopupSizeAndPosition
+// @class CComboBoxPopup
+// @summary Computes popup dimensions from the longest line of text and positions it within the monitor work area.
+// @field CComboBoxPopup +0x74 CString field_0x74
+// @field CComboBoxPopup +0x7C int32_t field_0x7C
+// @field CComboBoxPopup +0x88 CWnd field_0x88
+
+
+void __thiscall fn_006A61BA(void* self, void* pWnd);
+int32_t __cdecl fn_006B3240(const int32_t* src_rect, int32_t* dst_work_rect);
+void __thiscall fn_006A5E4E(void* self, const void* pWndInsertAfter, int32_t x, int32_t y, int32_t cx, int32_t cy, uint32_t nFlags);
+void __thiscall fn_006A61B4(void* self);
+
+#define ext_006A61BA fn_006A61BA
+#define ext_006B3240 fn_006B3240
+#define ext_006A5E4E fn_006A5E4E
+#define ext_006A61B4 fn_006A61B4
+
+extern void (__thiscall* mem_009242FC)(void* self);
+extern void* (__thiscall* mem_00924930)(const void* self, void* ret_str, const char* tokens, int32_t* iStart);
+extern void* (__thiscall* mem_009244D4)(void* self, const void* src);
+extern void (__thiscall* mem_009242F4)(void* self);
+extern uint8_t (__thiscall* mem_00924858)(const void* self);
+extern int32_t (__thiscall* mem_0092431C)(const void* self);
+extern const char* (__thiscall* mem_00924300)(const void* self);
+extern int32_t (__stdcall* mem_00924080)(void* hdc, const char* lpString, int32_t c, int32_t* psizl);
+
+void __thiscall fn_006B7E30(void* self, const int32_t* rect) {
+    uint8_t longest_line[4];
+    uint8_t cur_line[4];
+    uint8_t temp_line[4];
+    mem_009242FC(longest_line);
+    mem_009242FC(cur_line);
+
+    int32_t token_pos = 0;
+    const char delimiters[4] = "\r\n";
+    const void* text_str = reinterpret_cast<const uint8_t*>(self) + 0x74;
+
+    void* tok = mem_00924930(text_str, temp_line, delimiters, &token_pos);
+    mem_009244D4(cur_line, tok);
+    mem_009242F4(temp_line);
+
+    while (mem_00924858(cur_line) == 0) {
+        if (mem_0092431C(cur_line) > mem_0092431C(longest_line)) {
+            mem_009244D4(longest_line, cur_line);
+        }
+        tok = mem_00924930(text_str, temp_line, delimiters, &token_pos);
+        mem_009244D4(cur_line, tok);
+        mem_009242F4(temp_line);
+    }
+
+    uint8_t client_dc[0x14];
+    ext_006A61BA(client_dc, reinterpret_cast<uint8_t*>(self) + 0x88);
+
+    int32_t text_size[2] = {0, 0};
+    int32_t longest_len = mem_0092431C(longest_line);
+    const char* longest_cstr = mem_00924300(longest_line);
+    void* attrib_dc = *reinterpret_cast<void**>(client_dc + 0x8);
+    mem_00924080(attrib_dc, longest_cstr, longest_len, text_size);
+
+    int32_t rect_w = rect[2] - rect[0];
+    int32_t width = (rect_w < 0x15E) ? rect_w : 0x15E;
+    int32_t padded_text_w = text_size[0] + 0x50;
+    if (width >= padded_text_w) {
+        width = padded_text_w;
+    }
+
+    int32_t row_count = lift_field<int32_t>(self, 0x7C);
+    int32_t mult = (row_count < 4) ? 4 : (row_count + 4);
+    int32_t height = (rect[3] - rect[1]) * mult;
+
+    int32_t work_rect[4] = {0, 0, 0, 0};
+    ext_006B3240(rect, work_rect);
+
+    int32_t work_bottom = work_rect[3];
+    int32_t work_top = work_rect[1];
+    int32_t work_right = work_rect[2];
+    int32_t work_left = work_rect[0];
+
+    int32_t x = rect[0];
+    int32_t y = rect[1];
+
+    int32_t work_h = work_bottom - work_top;
+    if (height > work_bottom - y) {
+        if (height < work_h) {
+            y = work_h - height;
+        } else {
+            y = work_top;
+            height = work_h;
+        }
+    }
+
+    if (width > work_right - x) {
+        int32_t work_w = work_right - work_left;
+        if (width < work_w) {
+            x = work_right - width;
+        } else {
+            x = work_left;
+            width = work_w;
+        }
+    }
+
+    ext_006A5E4E(self, nullptr, x, y, width, height, 0x14);
+    ext_006A61B4(client_dc);
+    mem_009242F4(cur_line);
+    mem_009242F4(longest_line);
+}
+} // namespace lift_006B7E30
