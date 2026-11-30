@@ -8967,3 +8967,84 @@ void fn_00662880(void* container, void* key) {
     dtor(&prefix);
 }
 } // namespace lift_00662880
+
+// [0x00666670] sub_00666670 (292 bytes)
+namespace lift_00666670 {
+// Known callee 0x00666570: fn_00666570 (Inserts a node into the list at +0x2c, updates +0x38 unique vector and +0x0c max, and checks dynamic_cast/type.)
+extern void ext_00666570(void* self, void* node);
+// Known callee 0x00666210: fn_00666210 (Inserts or replaces an element in the internal list based on mode at +0x0C, then drains the front via DrainFront_00665CA0.)
+extern void ext_00666210(void* self, uint32_t arg);
+
+extern uint32_t ext_006AD190(void* self);
+extern uint32_t ext_006AD970(void* self);
+extern void ext_0053A700(void* self, uint32_t value);
+extern void ext_00666120(void* self);
+extern void ext_00665C20(void* self, void* field);
+extern void* mem_00925134; // _invalid_parameter_noinfo IAT slot
+
+static inline void* ptr_at(void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+// Reads vtable[slot] of obj (32-bit layout: vptr at +0, 4-byte slots).
+static inline void* vslot(void* obj, uint32_t slot) {
+    void* vtbl = ptr_at(obj, 0);
+    return reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, static_cast<ptrdiff_t>(slot) * 4)));
+}
+
+static inline void vcall_void(void* obj, uint32_t slot) {
+    reinterpret_cast<void (*)(void*)>(vslot(obj, slot))(obj);
+}
+
+// Scalar deleting destructor: vtable[0](this, 1).
+static inline void vcall_delete(void* obj) {
+    reinterpret_cast<void (*)(void*, int)>(vslot(obj, 0))(obj, 1);
+}
+
+// @name Unknown::DispatchOrDrain_00666670
+// @class Unknown
+// @summary Dispatches through the delegate at +0x00 when set; otherwise drains/destroys the argument object based on its state.
+// @field Unknown +0x00 void* field_0x00 (delegate object pointer)
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x14 void* field_0x14 (list head sentinel)
+// @field Unknown +0x18 uintptr_t field_0x18
+// @field Unknown +0x1c uint8_t field_0x1c (embedded subobject; address passed to ext_00665C20)
+void __thiscall fn_00666670(void* self, void* arg) {
+    void* inner = ptr_at(self, 0x00);
+    if (inner != nullptr) {
+        ext_00666570(inner, arg);
+        void* p = ptr_at(self, 0x00);
+        if (ext_006AD190(p) != 1) {
+            return;
+        }
+        uint32_t v = ext_006AD970(arg);
+        ext_0053A700(p, v);
+        return;
+    }
+
+    if (lift_field<uint32_t>(self, 0x0c) == 2 && lift_field<uint32_t>(self, 0x18) != 0) {
+        void* head = ptr_at(self, 0x14);
+        void* first = ptr_at(head, 0x04);
+        if (first == head) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        void* val = ptr_at(first, 0x08);
+        vcall_void(val, 2);
+    }
+
+    vcall_void(arg, 1);
+    vcall_void(arg, 4);
+
+    uint32_t r = ext_006AD970(arg);
+    if (r == 0) {
+        ext_00665C20(self, static_cast<uint8_t*>(self) + 0x1c);
+        ext_00666210(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
+        return;
+    }
+    if (r == 2) {
+        ext_00666120(self);
+    }
+    vcall_delete(arg);
+}
+} // namespace lift_00666670
