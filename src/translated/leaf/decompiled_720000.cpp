@@ -4888,3 +4888,58 @@ int32_t __thiscall fn_0072BCA0(void* self, const char* arg1, const void* arg2, u
     return result;
 }
 } // namespace lift_0072BCA0
+
+// [0x00723950]
+namespace lift_00723950 {
+// @name Unknown::verifyStreamCrc32
+// @class Unknown
+// @summary Verifies the stream CRC-32 checksum when enabled and assigns error index 6 on failure.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* stream
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x17 uint8_t field_0x17
+// @field Unknown +0xEF0 uint8_t errorState
+
+
+extern void* ext_00789810(void* self, uint32_t a1, void* a2, uint32_t a3, uint8_t a4);
+extern bool ext_00789920(void* self);
+extern void* ext_006E7440(void* self, uint32_t index);
+extern void ext_007892B0(void* obj);
+
+bool __thiscall fn_00723950(void* self) {
+    if (lift_field<uint32_t>(self, 0x08) == 1) {
+        return true;
+    }
+
+    void* stream = lift_field<void*>(self, 0x0C);
+    if (!stream) {
+        return true;
+    }
+
+    using StreamCheckFn = bool(__thiscall*)(void*);
+    auto** vtable = *reinterpret_cast<void***>(stream);
+    if (!reinterpret_cast<StreamCheckFn>(vtable[0x2C / sizeof(void*)])(stream)) {
+        return true;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        return true;
+    }
+
+    if (lift_field<uint8_t>(self, 0x17) == 0) {
+        return true;
+    }
+
+    alignas(16) uint8_t streamWrapper[0x418];
+    ext_00789810(streamWrapper, 0, lift_field<void*>(self, 0x0C), 1, 0);
+    bool ok = ext_00789920(streamWrapper);
+    if (!ok) {
+        ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0xEF0, 6);
+        ext_007892B0(streamWrapper);
+        return false;
+    }
+
+    ext_007892B0(streamWrapper);
+    return true;
+}
+} // namespace lift_00723950
