@@ -11,7 +11,7 @@ struct Record_Fields {
     // +0x0   DWORD                    field_0x00  (evidence: 0x00555100, 0x005554B0, 0x00581500) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    field_0x00  (evidence: 0x0057DC00) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  field_0x00  (evidence: 0x0074F7A0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   std::string              field_0x00  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string              field_0x00  (evidence: 0x0057DC60, 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x004060F0, 0x00492C60, 0x0079A230) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint16_t                 tag  (evidence: 0x0086EFD0) // CONFLICT: multiple definitions at +0x0
@@ -44,6 +44,7 @@ struct Record_Fields {
     // +0x18  float                    field_0x18  (evidence: 0x00492C60, 0x007DC600) // CONFLICT: multiple definitions at +0x18
     // +0x1C  ElementBuffer            buffer  (evidence: 0x0057E060) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  BYTE                     field_0x1C  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  RecordVector             field_0x1C  (evidence: 0x0057DC60) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1c  (evidence: 0x00492C60, 0x007DC600) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x1C
