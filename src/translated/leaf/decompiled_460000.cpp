@@ -3943,3 +3943,71 @@ void fn_00460490(void* self) {
     ext_006A5E06(self);
 }
 } // namespace lift_00460490
+
+// [0x00466E50] sub_00466E50 (168 bytes)
+namespace lift_00466E50 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* self);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x00462E10: DispatchActionByState (Dispatches to ext_00401930 with c_str() when state==1, or tail-calls ext_00462BA0 when state==2 and field_0x08 is active.)
+extern void ext_00462E10(void* self, void* arg);
+// Known callee 0x00462E50: Dispatch::forwardStringIfInnerCountOne (If this->+0x04 object's +0x04 word equals 1, pass the c_str() of the std::string argument to ForwardToField4 on this->+0x0C; otherwise return (word - 1).)
+extern uint32_t ext_00462E50(void* self, void* str);
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00468660: sub_00468660 (Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).)
+extern void* ext_00468660(void* self);
+
+// MSVCP80 operator!=(const std::string&, const char*) IAT slot (imported via call dword ptr [0x924fc8]).
+extern void* mem_00924FC8;
+// .rdata string literal compared against the std::string argument.
+extern const char mem_00928B5D[];
+
+// Layout of the MSVC 2005 std::vector<std::string> local ({begin,end,capacity}).
+struct StringVectorRaw {
+    void* begin;
+    void* end;
+    void* capacity;
+};
+
+// @name Unknown::ProcessStringArgIfNotLiteral_00466E50
+// @class Unknown
+// @summary If the string argument differs from a fixed literal, dispatches on this->+0x5C, collects the string into a local vector, calls a virtual slot on the object from ext_00468660, forwards via ext_00462E50, then tidies the vector.
+// @field Unknown +0x5C void* field_0x5c
+
+// thiscall(this, DWORD arg1, const std::string* str) ret 8
+void __thiscall fn_00466E50(void* self, uint32_t arg1, const void* str) {
+    // Original: call MSVCP80 operator!= through the IAT slot; je skips body when equal.
+    using NotEqualFn = bool(__cdecl*)(const void* lhs, const char* rhs);
+    NotEqualFn notEqual = reinterpret_cast<NotEqualFn>(*reinterpret_cast<void* const*>(&mem_00924FC8));
+    if (!notEqual(str, mem_00928B5D)) {
+        return;
+    }
+
+    // mov ecx, [self+0x5c]; push str; call ext_00462E10
+    void* dispatch = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x5C);
+    ext_00462E10(dispatch, const_cast<void*>(str));
+
+    // Zero-initialise the local vector, then push_back the string into it.
+    StringVectorRaw vec{nullptr, nullptr, nullptr};
+    ext_0040ECB0(&vec, str);
+
+    // ecx = ext_00468180(); obj = ext_00468660(ecx)
+    int32_t gval = ext_00468180();
+    void* obj = ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(gval))));
+
+    // mov edx,[obj]; mov edx,[edx+0x24]  -> vtable slot 9, thiscall(obj, &tmp, arg1, 0, 0)
+    void* vtable = *reinterpret_cast<void**>(obj);
+    void* slot = *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0x24);
+    alignas(8) unsigned char tmp[0x1C] = {};
+    using VirtualFn = void(__thiscall*)(void* self, void* ret, uint32_t a1, uint32_t a2, uint32_t a3);
+    reinterpret_cast<VirtualFn>(slot)(obj, tmp, arg1, 0u, 0u);
+
+    // ecx = [self+0x5c]; push str; call ext_00462E50 (result unused)
+    (void)ext_00462E50(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x5C), const_cast<void*>(str));
+
+    // lea ecx,[vec]; call ext_004026E0 (destroy the local vector)
+    ext_004026E0(&vec);
+}
+} // namespace lift_00466E50
