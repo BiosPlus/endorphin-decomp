@@ -5450,3 +5450,39 @@ uint32_t fn_007B1130(void* a1, void* a2, uint32_t* out) {
     return result;
 }
 } // namespace lift_007B1130
+
+// [0x007B0840] sub_007B0840 (119 bytes)
+namespace lift_007B0840 {
+// Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
+extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
+// Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.)
+extern uint32_t ext_007B08E0(void* ctx, void* entry, void* buf);
+extern void ext_00798FF0(void* ctx, uint32_t tag, uint32_t w0, uint32_t w1);
+
+// @name TIFFWriteDirectoryEntryDispatch
+// @summary Dispatches an entry write by TIFF type (type-1 in 0..7), then forwards the two packed 16-bit words to sub_00798FF0; returns the writer's success flag.
+// @field Entry +0x00 uint16_t tag
+// @field Entry +0x02 uint16_t type
+uint32_t fn_007B0840(void* ctx, void* entry) {
+    uint32_t ok = 0;
+    uint32_t idx = static_cast<uint32_t>(lift_field<uint16_t>(entry, 0x02)) - 1u;
+    if (idx > 7u) {
+        return ok;
+    }
+
+    // Packed result: two 16-bit words written by the chosen writer.
+    uint16_t words[2] = {0, 0};
+
+    if (idx < 4u) {
+        ok = ext_007B08E0(ctx, entry, words);
+    } else {
+        ok = ext_007B09C0(ctx, entry, words);
+    }
+
+    if (ok != 0) {
+        uint16_t tag = lift_field<uint16_t>(entry, 0x00);
+        ext_00798FF0(ctx, tag, words[0], words[1]);
+    }
+    return ok;
+}
+} // namespace lift_007B0840
