@@ -3258,3 +3258,68 @@ uint32_t fn_0080ADB0(uint64_t* out) {
     return 0;
 }
 } // namespace lift_0080ADB0
+
+// [0x0080AE20] sub_0080AE20 (256 bytes)
+namespace lift_0080AE20 {
+// Known callee 0x0080B570: MemsetWrapper_0080B570 (cdecl forwarder: memset semantics, returns dst.)
+extern void* ext_0080B570(void* dst, uint32_t value, uint32_t count);
+// Known callee 0x00852700: udiv64_00852700 (Unsigned 64-bit division N / D returning the 64-bit quotient (args: N.lo, N.hi, D.lo, D.hi).)
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+// Known callee 0x0080B130: dateToDaysSinceEpoch (Converts a Gregorian date (day, month, year) to days since Unix epoch, or -1 if month is out of range.)
+extern int64_t ext_0080B130(int32_t day, int32_t month, int32_t year);
+// KERNEL32!SystemTimeToFileTime IAT slot
+extern void* mem_009242C0;
+
+// @name DateTimeToUnixChecked_0080AE20
+// @summary Builds a SYSTEMTIME from y/m/d h:m:s, converts it to Unix seconds (stored to *out), and checks the day count against dateToDaysSinceEpoch; returns 0 when consistent, else clears *out and returns 0x18.
+uint32_t fn_0080AE20(uint32_t day, uint32_t month, uint32_t year,
+                     uint16_t hour, uint16_t minute, uint16_t second,
+                     int64_t* out) {
+    using SystemTimeToFileTimeFn = int32_t(__stdcall*)(const uint16_t* systemTime, uint32_t* fileTime);
+
+    // SYSTEMTIME layout: wYear[0], wMonth[1], wDayOfWeek[2], wDay[3],
+    // wHour[4], wMinute[5], wSecond[6], wMilliseconds[7]. All zeroed first.
+    uint16_t st[8];
+    ext_0080B570(st, 0, 16);
+    st[0] = static_cast<uint16_t>(year);
+    st[1] = static_cast<uint16_t>(month);
+    st[3] = static_cast<uint16_t>(day);
+    st[4] = hour;
+    st[5] = minute;
+    st[6] = second;
+
+    // FILETIME: [0] = low dword, [1] = high dword.
+    uint32_t ft[2];
+    if (!(*reinterpret_cast<SystemTimeToFileTimeFn*>(&mem_009242C0))(st, ft)) {
+        return 0x18;
+    }
+
+    // FILETIME (100ns since 1601) -> Unix epoch, then / 10,000,000 -> seconds.
+    uint64_t filetime = (static_cast<uint64_t>(ft[1]) << 32) | ft[0];
+    uint64_t unixTicks = filetime - 116444736000000000ULL;
+    uint64_t secs = ext_00852700(static_cast<uint32_t>(unixTicks),
+                                 static_cast<uint32_t>(unixTicks >> 32),
+                                 10000000u, 0u);
+    *out = static_cast<int64_t>(secs);
+
+    int32_t dateDays = static_cast<int32_t>(
+        ext_0080B130(static_cast<int32_t>(day), static_cast<int32_t>(month), static_cast<int32_t>(year)));
+
+    // Re-read *out after the call (the asm reloads [esi] here).
+    uint64_t v = static_cast<uint64_t>(*out);
+    uint64_t days64 = ext_00852700(static_cast<uint32_t>(v),
+                                   static_cast<uint32_t>(v >> 32),
+                                   86400u, 0u);
+
+    // 32-bit difference, then absolute value (cdq/xor/sub), compared signed against 1.
+    uint32_t diff = static_cast<uint32_t>(days64) - static_cast<uint32_t>(dateDays);
+    uint32_t sgn = (diff & 0x80000000u) ? 0xFFFFFFFFu : 0u;
+    uint32_t absDiff = (diff ^ sgn) - sgn;
+    if (static_cast<int32_t>(absDiff) <= 1) {
+        return 0;
+    }
+
+    *out = 0;
+    return 0x18;
+}
+} // namespace lift_0080AE20
