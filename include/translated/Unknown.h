@@ -224,7 +224,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 vtablePtr  (evidence: 0x00503BC0, 0x00503CA0, 0x00506D40, 0x005072E0, 0x00508BC0, 0x0050C4D0, 0x006D7DB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x0068DDD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   u32                      vtable_0x953D74  (evidence: 0x0052F7D0, 0x0052FD90, 0x005301F0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 vtable_primary  (evidence: 0x0052F770) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_primary  (evidence: 0x0052F770, 0x0053C9A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable_primary  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vtable_ptr  (evidence: 0x00466B30, 0x00466C30, 0x00482990, 0x0079DAC0, 0x007AB2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_ptr  (evidence: 0x004622F0, 0x0053C4C0) // CONFLICT: multiple definitions at +0x0
@@ -885,7 +885,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t                 vtable1  (evidence: 0x0052FEB0) // CONFLICT: multiple definitions at +0x14
     // +0x14  u32                      vtable_0x953D6C  (evidence: 0x0052F7D0, 0x0052FD90, 0x005301F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 vtable_ptr_2  (evidence: 0x0053C4C0) // CONFLICT: multiple definitions at +0x14
-    // +0x14  uint32_t                 vtable_secondary  (evidence: 0x0052F340, 0x0052F770, 0x0053B240) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 vtable_secondary  (evidence: 0x0052F340, 0x0052F770, 0x0053B240, 0x0053C9A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    vtable_secondary  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uintptr_t                vtbl1  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t field_0x14 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x14
@@ -1372,7 +1372,7 @@ struct Unknown_Fields {
     // +0x40  int32_t                  field_0x40  (evidence: 0x0070CED0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint16_t                 field_0x40  (evidence: 0x007AF200, 0x007AF500, 0x007BF6D0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint32_t                 field_0x40  (evidence: 0x004622F0, 0x005072E0, 0x00518080, 0x0051C640, 0x005B51E0, 0x0063F960, 0x00665DC0, 0x006738D0, 0x0067FA00, 0x006C3F10, 0x006DEC60, 0x007C9270, 0x007DCB00) // CONFLICT: multiple definitions at +0x40
-    // +0x40  uint8_t                  field_0x40  (evidence: 0x00506930, 0x006C1580, 0x00747580) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x00506930, 0x0053C9A0, 0x006C1580, 0x00747580) // CONFLICT: multiple definitions at +0x40
     // +0x40  void                     field_0x40  (evidence: 0x0071E510) // CONFLICT: multiple definitions at +0x40
     // +0x40  void*                    field_0x40  (evidence: 0x00660C10, 0x006DEAB0, 0x007D8890) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t                  flag  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x40
@@ -1543,6 +1543,7 @@ struct Unknown_Fields {
     // +0x5C  uint32_t                 member_5c_vtable  (evidence: 0x006B5090) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 member_vftable  (evidence: 0x006B8210, 0x006BA780) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    ownedPtrB  (evidence: 0x00648790) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  void*                    owned_obj  (evidence: 0x0053C9A0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  DWORD                    table  (evidence: 0x006E91E0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t*                vec_end  (evidence: 0x0042ECC0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t field_0x5c (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x5C

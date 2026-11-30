@@ -2395,3 +2395,34 @@ extern void __fastcall fn_0053A810(void* self) {
     ext_00532B40(self);
 }
 } // namespace lift_0053A810
+
+// [0x0053C9A0] sub_0053C9A0 (109 bytes)
+namespace lift_0053C9A0 {
+extern void ext_00537E70(void* self);
+// Known callee 0x0053A810: Unknown::dtor_0053A810 (Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.)
+extern void ext_0053A810(void* self);
+
+// @name Unknown::dtor_0053C9A0
+// @class Unknown
+// @summary Destructor body: sets the class vtables, releases the owned object at +0x5c via virtual slot 0 (arg 1), tears down the sub-object at +0x40, then runs the dtor body ext_0053A810.
+// @field Unknown +0x00 uint32_t vtable_primary
+// @field Unknown +0x14 uint32_t vtable_secondary
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x5c void* owned_obj
+void fn_0053C9A0(void* self) {
+    // SEH frame setup/teardown (fs:[0] push/restore) is compiler boilerplate and is omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x955bdc;
+    lift_field<uint32_t>(self, 0x14) = 0x955bd4;
+
+    void* owned = lift_field<void*>(self, 0x5c);
+    if (owned != nullptr) {
+        // Virtual slot 0 of the owned object's vtable, called with arg 1 (deleting-dtor flag).
+        void** vtbl = *reinterpret_cast<void***>(owned);
+        using VirtFn = void (*)(void* this_ptr, int flag);
+        reinterpret_cast<VirtFn>(vtbl[0])(owned, 1);
+    }
+
+    ext_00537E70(static_cast<uint8_t*>(self) + 0x40);
+    ext_0053A810(self);
+}
+} // namespace lift_0053C9A0
