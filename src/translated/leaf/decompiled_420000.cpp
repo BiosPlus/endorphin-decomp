@@ -4569,3 +4569,94 @@ void fn_0042EF30(void* self, void* arg1, void* range, int32_t* out) {
     *out = ext_006A6DE0(ratio);
 }
 } // namespace lift_0042EF30
+
+// [0x00421E00] sub_00421E00 (291 bytes)
+namespace lift_00421E00 {
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void ext_006A5FC2(uint32_t tag, uint32_t arg);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E(void* self);
+// MSVCP80 std::string IAT slots; the slot holds the real function pointer and is called through it.
+extern void* mem_00924FE8; // basic_string()
+extern void* mem_00924FE4; // basic_string(const char*)
+extern void* mem_00924FE0; // basic_string(const basic_string&)
+extern void* mem_00924FF4; // ~basic_string()
+
+namespace {
+using ThisFn = void (*)(void* self);
+using ThisCStrFn = void (*)(void* self, const char* s);
+using ThisCopyFn = void (*)(void* self, const void* other);
+
+inline void string_default_ctor(void* obj) {
+    (*reinterpret_cast<ThisFn*>(&mem_00924FE8))(obj);
+}
+inline void string_cstr_ctor(void* obj, const char* s) {
+    (*reinterpret_cast<ThisCStrFn*>(&mem_00924FE4))(obj, s);
+}
+inline void string_copy_ctor(void* obj, const void* other) {
+    (*reinterpret_cast<ThisCopyFn*>(&mem_00924FE0))(obj, other);
+}
+inline void string_dtor(void* obj) {
+    (*reinterpret_cast<ThisFn*>(&mem_00924FF4))(obj);
+}
+} // namespace
+
+// @name Unknown::ctor_00421E00
+// @class Unknown
+// @summary Constructor: sets vtable at +0x00, constructs subobjects at +0x74/+0x11C/+0x170/+0x1E8 (vtable writes), std::string members at +0xC8/+0xE4/+0x100, builds a std::string temp from a literal and copies it into +0x1C8, and zeroes flag bytes +0x1C4..+0x1C6.
+// @field Unknown +0x00 uint32_t vtbl
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0xC8 uint8_t field_0xC8[0x1C]
+// @field Unknown +0xE4 uint8_t field_0xE4[0x1C]
+// @field Unknown +0x100 uint8_t field_0x100[0x1C]
+// @field Unknown +0x11C uint32_t field_0x11C
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+// @field Unknown +0x1C5 uint8_t field_0x1C5
+// @field Unknown +0x1C6 uint8_t field_0x1C6
+// @field Unknown +0x1C8 uint8_t field_0x1C8[0x1C]
+// @field Unknown +0x1E8 uint32_t field_0x1E8
+void* fn_00421E00(void* self, uint32_t arg) {
+    ext_006A5FC2(0x20E, arg);
+    lift_field<uint32_t>(self, 0x00) = 0x0092E5E4;
+
+    void* sub74 = static_cast<uint8_t*>(self) + 0x74;
+    ext_006A5C6E(sub74);
+    lift_field<uint32_t>(sub74, 0) = 0x0092E784;
+
+    void* subC8 = static_cast<uint8_t*>(self) + 0xC8;
+    string_default_ctor(subC8);
+
+    void* subE4 = static_cast<uint8_t*>(self) + 0xE4;
+    string_default_ctor(subE4);
+
+    void* sub100 = static_cast<uint8_t*>(self) + 0x100;
+    string_default_ctor(sub100);
+
+    void* sub11C = static_cast<uint8_t*>(self) + 0x11C;
+    ext_006A5C6E(sub11C);
+    lift_field<uint32_t>(sub11C, 0) = 0x00929B6C;
+
+    void* sub170 = static_cast<uint8_t*>(self) + 0x170;
+    ext_006A5C6E(sub170);
+    lift_field<uint32_t>(sub170, 0) = 0x00929B6C;
+
+    // Temporary std::string built from the literal at 0x00928B5D, copied into +0x1C8, then destroyed.
+    alignas(4) uint8_t temp[0x1C];
+    string_cstr_ctor(temp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
+
+    lift_field<uint8_t>(self, 0x1C4) = 0;
+    lift_field<uint8_t>(self, 0x1C5) = 0;
+    lift_field<uint8_t>(self, 0x1C6) = 0;
+
+    void* sub1C8 = static_cast<uint8_t*>(self) + 0x1C8;
+    string_copy_ctor(sub1C8, temp);
+    string_dtor(temp);
+
+    void* sub1E8 = static_cast<uint8_t*>(self) + 0x1E8;
+    ext_006A5C6E(sub1E8);
+    lift_field<uint32_t>(sub1E8, 0) = 0x00929B6C;
+
+    return self;
+}
+} // namespace lift_00421E00
