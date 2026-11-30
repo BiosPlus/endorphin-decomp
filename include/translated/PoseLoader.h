@@ -10,6 +10,7 @@
 // Recovered field layout for PoseLoader:
 namespace lifted_layout {
 struct PoseLoader_Fields {
+    // +0x4   std::string              field_0x04  (evidence: 0x00521470)
     // +0x8   std::string              field_0x08  (evidence: 0x00521C00)
     // +0x24  UnknownClass             field_0x24  (evidence: 0x00521C00)
 };

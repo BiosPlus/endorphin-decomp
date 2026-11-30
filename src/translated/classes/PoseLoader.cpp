@@ -36,3 +36,28 @@ void __thiscall fn_00521C00(void* self, const void* arg) {
     ext_00521B70(dst + 0x24, src + 0x24);
 }
 } // namespace lift_00521C00
+
+// [0x00521470]
+namespace lift_00521470 {
+// Known callee 0x00640110: sub_00640110 (296B)
+extern void* ext_00640110(void* self, void* arg);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+extern void ext_00427550(void* self, const char* name);
+extern char mem_00952780[];
+extern void* mem_00924FF0;
+
+// @name PoseLoader::vfunc_3_off_4
+// @class PoseLoader
+// @summary Looks up the "path" child of arg, stores the resulting slot, then resets that slot's child name to this+0x04's C string and returns arg.
+// @field PoseLoader +0x04 std::string field_0x04
+void* fn_00521470(void* self, void* arg) {
+    void* slot = ext_00640110(arg, mem_00952780);
+
+    void* str = &lift_field<uint8_t>(self, 0x04);
+    auto c_str = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0);
+    const char* name = c_str(str);
+
+    ext_00427550(&slot, name);
+    return arg;
+}
+} // namespace lift_00521470
