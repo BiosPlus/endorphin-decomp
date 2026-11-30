@@ -1927,3 +1927,52 @@ void fn_0086C210(const BYTE* src, int count, DWORD* dst) {
     ext_0086F050(buf, dst);
 }
 } // namespace lift_0086C210
+
+// [0x0086CEE0]
+namespace lift_0086CEE0 {
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+// @name MemStream::writeVarUInt
+// @summary Encodes a 32-bit value as a header byte plus 7-bit continuation groups and writes it to a memory stream via MemStream::write.
+extern unsigned sub_0086CEE0(unsigned char* stream, unsigned value)
+{
+    unsigned char buf[8];
+    unsigned ecx = value & 0x0FFFFFFFu;
+    unsigned char al = static_cast<unsigned char>((value >> 24) & 0xE0u);
+    unsigned edx;
+    unsigned esi;
+    unsigned count;
+
+    if (ecx < 0x1Fu) {
+        buf[0] = static_cast<unsigned char>(al | static_cast<unsigned char>(ecx));
+        count = 1;
+    } else {
+        buf[0] = static_cast<unsigned char>(al | 0x1Fu);
+        if (ecx > 0x0FFFFFFFu) {
+            edx = 5;
+        } else if (ecx > 0x1FFFFFu) {
+            edx = 4;
+        } else if (ecx > 0x3FFFu) {
+            edx = 3;
+        } else {
+            edx = (ecx > 0x7Fu) ? 2u : 1u;
+        }
+        count = edx + 1;
+        esi = edx;
+        while (esi != 0) {
+            if (ecx == 0) {
+                break;
+            }
+            unsigned char b = static_cast<unsigned char>(ecx & 0x7Fu);
+            if (esi < edx) {
+                b = static_cast<unsigned char>(b | 0x80u);
+            }
+            buf[esi] = b;
+            ecx >>= 7;
+            --esi;
+        }
+    }
+
+    return ext_0085B330(buf, 1, count, stream);
+}
+} // namespace lift_0086CEE0
