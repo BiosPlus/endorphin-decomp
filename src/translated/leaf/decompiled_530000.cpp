@@ -3540,3 +3540,72 @@ void fn_0053F740(void* self, const void* rect) {
     }
 }
 } // namespace lift_0053F740
+
+// [0x00530520] sub_00530520 (177 bytes)
+namespace lift_00530520 {
+// Known callee 0x0053F740: Unknown::drawStippledQuadOrtho_0053F740 (Saves lighting/line-stipple state, sets an ortho projection from a 4-int rect, draws a wireframe GL_QUADS rectangle from four self ints, and restores state.)
+extern void ext_0053F740(void* self, const void* rect);
+
+// OPENGL32 imports, read through their IAT slots.
+extern int mem_009253CC;  // glPushName
+extern int mem_0092546C;  // glPushAttrib
+extern int mem_0092551C;  // glPolygonMode
+extern int mem_00925520;  // glLineWidth
+extern int mem_00925524;  // glPopName
+extern int mem_0092552C;  // glPopAttrib
+
+using GlPushNameFn    = void (*)(unsigned int);
+using GlPushAttribFn  = void (*)(unsigned int);
+using GlPolygonModeFn = void (*)(unsigned int, unsigned int);
+using GlLineWidthFn   = void (*)(float);
+using GlPopNameFn     = void (*)();
+using GlPopAttribFn   = void (*)();
+using GlObjectMethodFn = void (*)(void* self, int mode, const void* rect);
+
+template <typename FP>
+inline FP iatSlot(void* slot) {
+    return *reinterpret_cast<FP*>(slot);
+}
+
+// @name Unknown::drawRectEntryPass_00530520
+// @class Unknown
+// @summary Draws a wireframe rect for one table entry (or a GL name-tagged pass when mode == 0x1c02), wrapped in attrib push/pop.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x68 void* field_0x68
+void fn_00530520(void* self, int mode, const void* rect) {
+    const bool selectMode = (mode == 0x1c02);
+
+    if (selectMode) {
+        iatSlot<GlPushNameFn>(&mem_009253CC)(0xbaadf00d);
+    }
+    iatSlot<GlPushAttribFn>(&mem_0092546C)(0x8);
+    iatSlot<GlPushAttribFn>(&mem_0092546C)(0x4);
+
+    void* obj = lift_field<void*>(self, 0x4c);
+    if (obj != nullptr) {
+        iatSlot<GlPolygonModeFn>(&mem_0092551C)(0x408, 0x1b02);  // GL_FRONT_AND_BACK, GL_LINE
+        iatSlot<GlLineWidthFn>(&mem_00925520)(1.0f);
+
+        void* vtbl = lift_field<void*>(obj, 0);
+        auto method = reinterpret_cast<GlObjectMethodFn>(lift_field<void*>(vtbl, 0x7c));
+        method(obj, mode, rect);
+    }
+
+    if (selectMode) {
+        iatSlot<GlPopNameFn>(&mem_00925524)();
+    } else {
+        void* owner = lift_field<void*>(self, 0x10);
+        const int32_t count = lift_field<int32_t>(owner, 0x194);
+        if (count == lift_field<int32_t>(owner, 0x198)) {
+            const uint32_t idx15 = static_cast<uint32_t>(count) * 15u;  // (idx << 4) - idx
+            const void* entryRect = static_cast<const char*>(owner) + 0xa4 + 4u * idx15;
+            void* calleeSelf = lift_field<void*>(self, 0x68);
+            ext_0053F740(calleeSelf, entryRect);
+        }
+    }
+
+    iatSlot<GlPopAttribFn>(&mem_0092552C)();
+    iatSlot<GlPopAttribFn>(&mem_0092552C)();
+}
+} // namespace lift_00530520
