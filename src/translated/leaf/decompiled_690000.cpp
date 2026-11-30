@@ -2983,3 +2983,40 @@ void fn_00697730(void* self) {
     }
 }
 } // namespace lift_00697730
+
+// [0x0069A7B0] sub_0069A7B0 (104 bytes)
+namespace lift_0069A7B0 {
+// Known callee 0x0067FA00: Unknown::initFromGlobal_0067FA00 (Constructs the object: builds an std::string at +0x00, zeroes state words, and initializes the embedded sub-object at +0x54 from the global mem_00B599BC via assignFromOther.)
+extern void ext_0067FA00();
+
+// @name Unknown::initFromZeroedState_0069A7B0
+// @class Unknown
+// @summary Writes vtable-style pointers and zeroes state words at +0x0C..+0x24, then calls fn_0067FA00 on the sub-object at +0x28; returns self.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x0c uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1c uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* subObject
+void* fn_0069A7B0(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00928EFCu;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0098FB20u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0098FAF4u;
+
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0;
+
+    ext_0067FA00();
+
+    return self;
+}
+} // namespace lift_0069A7B0
