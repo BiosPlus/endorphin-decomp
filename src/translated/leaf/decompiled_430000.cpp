@@ -10008,3 +10008,83 @@ uint32_t* __thiscall fn_0043F7B0(void* self, uint32_t* out, uint32_t it_proxy, v
     return out;
 }
 } // namespace lift_0043F7B0
+
+// [0x0043F8B0]
+namespace lift_0043F8B0 {
+// @name removeEntry_0043F8B0
+// @summary Removes an entry by key from the tree at +0xa4 and, if found, erases the matching pointer from the deque at +0xb0.
+// @field Self +0xa4 Tree tree_0xa4
+// @field Self +0xb0 Deque deque_0xb0
+
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+struct DequeIter {
+    uint32_t unused0;
+    void* cont;
+    uint32_t index;
+};
+
+    TreeIter* __fastcall ext_005DF6B0(void* self, void* /*edx*/, TreeIter* out, const uint32_t* key);
+    TreeIter* __fastcall ext_005DF300(void* self, void* /*edx*/, TreeIter* ret, void* cont, void* where);
+    void* __cdecl ext_0043E690(
+        uint32_t unused1, void* cont1, uint32_t index1,
+        uint32_t unused2, void* cont2, uint32_t index2,
+        const uint32_t* value, void* out);
+    void* __fastcall ext_0043F7B0(void* self, void* /*edx*/, DequeIter* ret, uint32_t unused, void* cont, uint32_t index);
+    extern void (__cdecl *mem_00925134)();
+
+bool __fastcall fn_0043F8B0(void* self, void* /*edx*/, uint32_t arg0) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t key = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(arg0) + 0x14);
+
+    void* tree = base + 0xa4;
+    TreeIter treeIt{};
+    ext_005DF6B0(tree, nullptr, &treeIt, &key);
+
+    void* head = *reinterpret_cast<void**>(base + 0xa4 + 0x04);
+    if (treeIt.cont == nullptr || treeIt.cont != tree) {
+        mem_00925134();
+    }
+    if (treeIt.node == head) {
+        return false;
+    }
+
+    TreeIter eraseRet{};
+    ext_005DF300(tree, nullptr, &eraseRet, treeIt.cont, treeIt.node);
+
+    uint8_t* deque = base + 0xb0;
+    uint32_t myoff = *reinterpret_cast<uint32_t*>(deque + 0x0c);
+    uint32_t mysize = *reinterpret_cast<uint32_t*>(deque + 0x10);
+    uint32_t end = myoff + mysize;
+
+    if (myoff > end || end > myoff + mysize) {
+        mem_00925134();
+    }
+    if (myoff > myoff + mysize) {
+        mem_00925134();
+    }
+
+    DequeIter match{};
+    ext_0043E690(0, deque, myoff, 0, deque, end, &arg0, &match);
+
+    myoff = *reinterpret_cast<uint32_t*>(deque + 0x0c);
+    mysize = *reinterpret_cast<uint32_t*>(deque + 0x10);
+    end = myoff + mysize;
+    if (myoff > end) {
+        mem_00925134();
+    }
+    if (match.cont == nullptr || match.cont != deque) {
+        mem_00925134();
+    }
+    if (match.index != end) {
+        DequeIter dqRet{};
+        ext_0043F7B0(deque, nullptr, &dqRet, 0, match.cont, match.index);
+    }
+
+    return true;
+}
+} // namespace lift_0043F8B0
