@@ -1318,3 +1318,98 @@ void __cdecl sub_007F2330(
     } while (count != 0);
 }
 } // namespace lift_007F2330
+
+// [0x007F0860] sub_007F0860 (301 bytes)
+namespace lift_007F0860 {
+// Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
+extern int ext_007F0720(void);
+// Known callee 0x007F0800: GetCpuLogicalCountByteOrOne (Returns 1 when IsIntelCpuWithFeatureBit28 reports false; otherwise returns bits 16..23 of CPUID leaf 1 EBX (logical processor count byte).)
+extern uint8_t ext_007F0800(void);
+// Known callee 0x007F0830: IntelInitialApicIdFromCpuid (If IsIntelCpuWithFeatureBit28() is nonzero, returns the initial APIC ID (CPUID leaf 1 EBX bits 31..24); otherwise returns 0xFF.)
+extern int ext_007F0830(void);
+
+// KERNEL32 IAT slots (called through the slot value, as the original `call dword ptr [slot]` does).
+extern void* mem_00924284;  // KERNEL32!GetSystemInfo
+extern void* mem_0092422C;  // KERNEL32!GetCurrentProcess
+extern void* mem_009241B4;  // KERNEL32!GetProcessAffinityMask
+extern void* mem_009241B0;  // KERNEL32!SetProcessAffinityMask
+extern void* mem_00924248;  // KERNEL32!Sleep
+
+typedef void(__stdcall* GetSystemInfoFn)(void*);
+typedef void*(__stdcall* GetCurrentProcessFn)(void);
+typedef int(__stdcall* GetProcessAffinityMaskFn)(void*, uint32_t*, uint32_t*);
+typedef int(__stdcall* SetProcessAffinityMaskFn)(void*, uint32_t);
+typedef void(__stdcall* SleepFn)(uint32_t);
+
+// @name ProbeCpuTopologyAndAffinity
+// @summary Probes Intel logical CPU count and affinity masks; writes the logical count to logicalCount and the processor-count byte (divided by logical count) to packageCount; returns a status code (0 not Intel/zero count, 1 ok, 2 single logical CPU, 3 no affinity-bit success, 4 affinity mask mismatch).
+uint8_t fn_007F0860(uint8_t* logicalCount, uint8_t* packageCount) {
+    uint8_t status = 0;             // bl
+    bool affinityProbed = false;    // [esp+0x13]
+    uint32_t sysInfo[9] = {};       // SYSTEM_INFO (36 bytes)
+    uint32_t procMask = 0;          // lpProcessAffinityMask
+    uint32_t sysMask = 0;           // lpSystemAffinityMask
+
+    *packageCount = 0;
+    *logicalCount = 0;
+
+    (*reinterpret_cast<GetSystemInfoFn*>(&mem_00924284))(sysInfo);
+    // SYSTEM_INFO.dwNumberOfProcessors (offset 0x14), low byte
+    *packageCount = static_cast<uint8_t>(sysInfo[5]);
+
+    if (ext_007F0720() == 0) {
+        *logicalCount = 1;
+        return 0;
+    }
+
+    uint8_t count = ext_007F0800();
+    *logicalCount = count;
+    if (count < 1) {
+        return 0;
+    }
+
+    // Build bit mask: cl = smallest power of two >= count, status = 0xFF << log2(cl).
+    uint8_t cl = 1;
+    status = 0xFF;
+    while (cl < count) {
+        cl = static_cast<uint8_t>(cl + cl);
+        status = static_cast<uint8_t>(status + status);
+    }
+
+    void* hProcess = (*reinterpret_cast<GetCurrentProcessFn*>(&mem_0092422C))();
+    (*reinterpret_cast<GetProcessAffinityMaskFn*>(&mem_009241B4))(hProcess, &procMask, &sysMask);
+
+    if (procMask != sysMask) {
+        *packageCount = 0xFF;
+        return 4;
+    }
+
+    auto setAffinity = *reinterpret_cast<SetProcessAffinityMaskFn*>(&mem_009241B0);
+    auto sleep = *reinterpret_cast<SleepFn*>(&mem_00924248);
+
+    for (uint32_t bit = 1; bit != 0 && bit <= procMask; bit <<= 1) {
+        if ((procMask & bit) != 0) {
+            if (setAffinity(hProcess, bit) != 0) {
+                sleep(0);
+                uint8_t apicId = static_cast<uint8_t>(ext_007F0830());
+                if ((static_cast<uint8_t>(~status) & apicId) != 0) {
+                    affinityProbed = true;
+                }
+            }
+        }
+    }
+
+    // Restore original process affinity.
+    setAffinity(hProcess, procMask);
+
+    if (*logicalCount == 1) {
+        return 2;
+    }
+    if (!affinityProbed) {
+        return 3;
+    }
+
+    *packageCount = static_cast<uint8_t>(*packageCount / *logicalCount);
+    return 1;
+}
+} // namespace lift_007F0860
