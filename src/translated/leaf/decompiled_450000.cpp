@@ -3467,3 +3467,39 @@ void* __thiscall fn_00450220(void* self, void* out) {
     return out;
 }
 } // namespace lift_00450220
+
+// [0x0045BD30]
+namespace lift_0045BD30 {
+// @name CTreeCtrl::findChildItemByName
+// @class CTreeCtrl
+// @summary Finds a direct child tree item under a parent item whose text matches the given std::string.
+// @field CTreeCtrl +0x20 uint32_t m_hWnd
+
+
+    extern uint32_t (__stdcall *mem_00925694)(uint32_t hWnd, uint32_t msg, uint32_t wParam, uint32_t lParam);
+    extern const char* (__thiscall *mem_00924FF0)(const void* stdString);
+    extern const char* (__thiscall *mem_00924300)(void* cstring);
+    extern void (__thiscall *mem_009242F4)(void* cstring);
+    void* __thiscall ext_006A6826(void* self, void* outCString, uint32_t hItem);
+
+uint32_t __thiscall fn_0045BD30(void* self, uint32_t hParent, const void* targetName) {
+    uint32_t hWnd = lift_field<uint32_t>(self, 0x20);
+    uint32_t hItem = mem_00925694(hWnd, 0x110Au, 4u, hParent);
+
+    while (hItem != 0) {
+        uint32_t tempCString = 0;
+        void* itemTextStr = ext_006A6826(self, &tempCString, hItem);
+        const char* targetCStr = mem_00924FF0(targetName);
+        const char* itemCStr = mem_00924300(itemTextStr);
+        bool notEqual = (std::strcmp(itemCStr, targetCStr) != 0);
+        mem_009242F4(&tempCString);
+
+        if (!notEqual) {
+            break;
+        }
+        hItem = mem_00925694(lift_field<uint32_t>(self, 0x20), 0x110Au, 1u, hItem);
+    }
+
+    return hItem;
+}
+} // namespace lift_0045BD30
