@@ -38,3 +38,20 @@ int __fastcall fn_0040DA50(void* self) {
     return 0;
 }
 } // namespace lift_0040DA50
+
+// [0x0040CAA0] CharacterDialog::vfunc_90 (25 bytes)
+namespace lift_0040CAA0 {
+// Known callee 0x0040C380: ListBoxSelectionCheck_0040C380 (Validates the list box selection at +0xA4, retrieves its text via +0x84, and)
+extern uint8_t ext_0040C380(void* self);
+// Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164.)
+extern void ext_006A5FDA(void* self, uint32_t arg);
+
+// @name CharacterDialog::vfunc_90
+// @class CharacterDialog
+// @summary Validates the list box selection, then forwards the boolean result to the control at +0x1B0.
+// @field CharacterDialog +0x1B0 uint8_t field_0x1B0
+void fn_0040CAA0(void* self) {
+    const uint8_t ok = ext_0040C380(self);
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0x1B0, static_cast<uint32_t>(ok));
+}
+} // namespace lift_0040CAA0
