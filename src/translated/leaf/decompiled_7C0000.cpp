@@ -3304,3 +3304,49 @@ extern void sub_007C4370(uint8_t* state, const uint8_t* tree, int32_t k) {
     heap[k] = v;
 }
 } // namespace lift_007C4370
+
+// [0x007C63B0]
+namespace lift_007C63B0 {
+// @name invertSymmetricMatrix3x3
+// @summary Computes the inverse of a symmetric 3x3 matrix into three output row vectors.
+// @field Matrix3x3 +0x00 float m00
+// @field Matrix3x3 +0x0c float m10
+// @field Matrix3x3 +0x10 float m11
+// @field Matrix3x3 +0x14 float m12
+// @field Matrix3x3 +0x18 float m20
+// @field Matrix3x3 +0x1c float m21
+// @field Matrix3x3 +0x20 float m22
+void sub_007C63B0(
+    const float* mat,
+    float* row0,
+    float* row1,
+    float* row2) {
+    const float m00 = mat[0];
+    const float m10 = mat[3];
+    const float m11 = mat[4];
+    const float m12 = mat[5];
+    const float m20 = mat[6];
+    const float m21 = mat[7];
+    const float m22 = mat[8];
+
+    const float m22_m11 = m22 * m11;
+    const float c00 = m22_m11 - m21 * m21;
+    const float c01 = m21 * m20 - m22 * m10;
+    const float c02 = m10 * m21 - m11 * m20;
+
+    const float det = m00 * c00 + m10 * c01 + m20 * c02;
+    const float inv_det = 1.0f / det;
+
+    row0[0] = (m22_m11 - m12 * m21) * inv_det;
+    row0[1] = c01 * inv_det;
+    row0[2] = c02 * inv_det;
+
+    row1[0] = row0[1];
+    row1[1] = (m00 * m22 - m20 * m20) * inv_det;
+    row1[2] = (m10 * m20 - m00 * m21) * inv_det;
+
+    row2[0] = row0[2];
+    row2[1] = row1[2];
+    row2[2] = (m00 * m11 - m10 * m10) * inv_det;
+}
+} // namespace lift_007C63B0
