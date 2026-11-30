@@ -4880,3 +4880,59 @@ void __thiscall sub_0063DC20(void* self) {
     lift_field<float>(self, 0x44) = static_cast<float>(call_vtable_1(obj0, 0x5c, 2) + d2);
 }
 } // namespace lift_0063DC20
+
+// [0x0063DE30] sub_0063DE30 (147 bytes)
+namespace lift_0063DE30 {
+// Known callee 0x005B67E0: Unknown::getEulerAngles_005B67E0 (Extracts a 3x3 rotation matrix from the subobject at +0x158 (or identity if null) and converts it to Euler angles.)
+extern float* ext_005B67E0(void* self, float* outAngles);
+// Known callee 0x00694C10: Unknown::applyEulerRotation_00694C10 (Normalizes Euler angles to [0, 2*pi) and applies rotation to the matrix.)
+extern void ext_00694C10(void* self, const float* angles);
+// Known callee 0x0067C8F0: Vec3::mulMat3Inverse (Multiplies a 3D vector in place by the inverse of a 3x3 float matrix.)
+extern void ext_0067C8F0(void* self, const float* mat);
+extern int mem_00925134;
+
+// @name Unknown::refreshOrientationVec
+// @class Unknown
+// @summary Copies a 3-float vector from element 0's vfunc+0x38, optionally applies a Euler-angle rotation from the subobject at +0x44, then multiplies the vector by the inverse of the resulting matrix.
+// @field Unknown +0x2c void** elems
+// @field Unknown +0x30 void** elemsEnd
+// @field Unknown +0x38 float[3] vec
+// @field Unknown +0x44 void* subobject
+void fn_0063DE30(void* self) {
+    auto* s = static_cast<unsigned char*>(self);
+
+    void** elems = *reinterpret_cast<void***>(s + 0x2c);
+    void** elemsEnd = *reinterpret_cast<void***>(s + 0x30);
+    if (elems == nullptr ||
+        ((static_cast<int32_t>(reinterpret_cast<intptr_t>(elemsEnd) - reinterpret_cast<intptr_t>(elems))) >> 2) == 0) {
+        // Original: call [0x925134] (_invalid_parameter_noinfo) via IAT slot.
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    // obj = elems[0]; fetch float* from vtable slot +0x38 and copy 3 floats into vec.
+    void* obj = elems[0];
+    unsigned char* vtbl = *reinterpret_cast<unsigned char**>(obj);
+    auto getVec = reinterpret_cast<float* (__thiscall*)(void*)>(
+        *reinterpret_cast<void**>(vtbl + 0x38));
+    const float* src = getVec(obj);
+
+    float* vec = reinterpret_cast<float*>(s + 0x38);
+    vec[0] = src[0];
+    vec[1] = src[1];
+    vec[2] = src[2];
+
+    // Identity 3x3 matrix.
+    float matrix[9] = {1.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f};
+
+    void* sub = *reinterpret_cast<void**>(s + 0x44);
+    if (sub != nullptr) {
+        float angles[3];
+        float* a = ext_005B67E0(sub, angles);
+        ext_00694C10(matrix, a);
+    }
+
+    ext_0067C8F0(vec, matrix);
+}
+} // namespace lift_0063DE30
