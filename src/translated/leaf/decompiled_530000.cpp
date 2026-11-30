@@ -2561,3 +2561,78 @@ void fn_00531BB0(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_00531BB0
+
+// [0x00530940] sub_00530940 (175 bytes)
+namespace lift_00530940 {
+// Known callee 0x00530740: Unknown::updateFlags_00530740 (Sets/clears byte +0x86 from bits 0x1/0x2/0x10 of the argument, then forces it on if byte +0x84 is nonzero.)
+extern void ext_00530740(void* self, DWORD flags);
+// Known callee 0x00540F00: sub_00540F00 (self = owner+0x9c, two stack args a1/a2)
+extern void ext_00540F00(void* self, DWORD a1, DWORD a2);
+// Known callee 0x00543580: sub_00543580 (self = owner+0x4c; stack args: out pointer, flags)
+extern uint32_t ext_00543580(void* self, DWORD* out, DWORD flags);
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+namespace {
+
+// 32-bit game addresses are stored as uint32_t in lifted data; convert for host use.
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// vtable slot at byte offset 0x1D8 of the owner's vtable: returns the lock object.
+using GetLockFn = uint32_t (*)(void* self);
+// vtable slot at byte offset 0x158: takes one DWORD argument (passed as 0).
+using VtblSlot158Fn = void (*)(void* self, DWORD arg);
+
+}  // namespace
+
+// @name Unknown::updateFlagsAndStore_00530940
+// @class Unknown
+// @summary Takes a CS lock from the owner's vtable, updates flags, stores two stack args into +0x14/+0x18, calls vtable slot 0x158, then releases the lock.
+// @field Unknown +0x10 uint32_t owner
+// @field Unknown +0x14 DWORD storedA1
+// @field Unknown +0x18 DWORD storedA2
+// @field Unknown +0x4c uint32_t flagsObj
+void fn_00530940(void* self, DWORD* args) {
+    // args[0..2] are the three stack arguments of the original (ret 0xC) convention:
+    // args[0] = a1 (flags), args[1] = a2 (out pair), args[2] = a3 (unused).
+
+    // mov ecx,[self+0x10]; vtbl = [ecx]; call [vtbl+0x1D8]
+    const uint32_t owner = lift_field<uint32_t>(self, 0x10);
+    void* ownerPtr = as_ptr(owner);
+    const uint32_t vtbl = lift_field<uint32_t>(ownerPtr, 0x00);
+    const uint32_t getLockRaw = lift_field<uint32_t>(as_ptr(vtbl), 0x1D8);
+    const uint32_t lockObj = reinterpret_cast<GetLockFn>(as_ptr(getLockRaw))(ownerPtr);
+
+    // Enter the lock.
+    ext_0065C640(as_ptr(lockObj));
+
+    // Update flags with a1.
+    const DWORD flags = args[0];
+    ext_00530740(self, flags);
+
+    // sub_00543580(flagsObj = [self+0x4c], &args[0], flags); writes back via out pointer.
+    const uint32_t flagsObjRaw = lift_field<uint32_t>(self, 0x4c);
+    ext_00543580(as_ptr(flagsObjRaw), args, flags);
+
+    // sub_00540F00(owner+0x9c, args[0], args[1]).
+    const DWORD a1 = args[0];
+    const DWORD a2 = args[1];
+    ext_00540F00(as_ptr(owner + 0x9C), a1, a2);
+
+    // Store the two values into self.
+    lift_field<uint32_t>(self, 0x18) = args[1];
+    lift_field<uint32_t>(self, 0x14) = args[0];
+
+    // owner->vtbl[0x158](owner, 0).
+    const uint32_t ownerVtbl = lift_field<uint32_t>(as_ptr(lift_field<uint32_t>(self, 0x10)), 0x00);
+    const uint32_t slot158Raw = lift_field<uint32_t>(as_ptr(ownerVtbl), 0x158);
+    reinterpret_cast<VtblSlot158Fn>(as_ptr(slot158Raw))(as_ptr(lift_field<uint32_t>(self, 0x10)), 0);
+
+    // Leave the lock.
+    ext_0065C650(as_ptr(lockObj));
+}
+} // namespace lift_00530940
