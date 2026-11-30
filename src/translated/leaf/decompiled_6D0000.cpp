@@ -7945,3 +7945,52 @@ extern void __thiscall fn_006DCEA0(void* self, void* arg1) {
     ext_00710B70(target, arg1);
 }
 } // namespace lift_006DCEA0
+
+// [0x006D8EE0]
+namespace lift_006D8EE0 {
+extern int32_t __cdecl ext_006FA8E0(void);
+extern void* __thiscall ext_006D9120(void* self, void* out);
+extern void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+extern double __thiscall ext_0071DEB0(void* self);
+extern double __thiscall ext_006D9020(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+
+// @name sub_006D8EE0
+// @summary Initializes object properties on self and its +0x0C sub-object with default color, flags, and double constants.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x17 uint8_t field_0x17
+void __thiscall fn_006D8EE0(void* self) {
+    int32_t val = ext_006FA8E0();
+    lift_field<int32_t>(self, 0x10) = val;
+
+    double color[4] = {};
+    ext_006D9120(self, color);
+
+    void* sub = lift_field<void*>(self, 0x0C);
+    double* dst = reinterpret_cast<double*>(static_cast<uint8_t*>(sub) + 0x270);
+    dst[0] = color[0];
+    dst[1] = color[1];
+    dst[2] = color[2];
+
+    int32_t mode = lift_field<int32_t>(self, 0x10);
+    uint8_t flag = (mode != 1 && mode != 2) ? 1 : 0;
+    ext_00711CF0(static_cast<uint8_t*>(lift_field<void*>(self, 0x0C)) + 0x1F0, 0x10, flag);
+
+    double d100 = ext_0071DEB0(self);
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x160) = d100;
+
+    double d1 = ext_006D9020(self);
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x1E8) = d1;
+
+    lift_field<uint8_t>(self, 0x14) = 0;
+    lift_field<uint8_t>(self, 0x15) = 0;
+    lift_field<uint8_t>(self, 0x16) = 0;
+    lift_field<uint8_t>(self, 0x17) = 0;
+
+    ext_006D80A0(color);
+}
+} // namespace lift_006D8EE0
