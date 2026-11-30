@@ -9787,3 +9787,33 @@ extern uint32_t __thiscall fn_00660340(void* self, uint32_t node, uint8_t skip_l
     return node;
 }
 } // namespace lift_00660340
+
+// [0x006606C0]
+namespace lift_006606C0 {
+// @name PathResolver::resolveAny
+// @class PathResolver
+// @summary Resolves a path against up to three candidate starting nodes, returning the first non-zero match.
+// @field PathResolver +0x30 uint32_t field_0x30
+// @field PathResolver +0x34 uint32_t field_0x34
+// @field PathResolver +0x38 uint32_t field_0x38
+// @field PathResolver +0x3c uint8_t skip_last
+
+
+extern uint32_t __thiscall ext_00660340(void* self, uint32_t node, uint8_t skip_last);
+
+extern uint32_t __thiscall fn_006606C0(void* self) {
+    uint8_t skip_last = lift_field<uint8_t>(self, 0x3c);
+
+    for (size_t offset : {0x30, 0x34, 0x38}) {
+        uint32_t node = lift_field<uint32_t>(self, offset);
+        if (node != 0) {
+            uint32_t res = ext_00660340(self, node, skip_last);
+            if (res != 0) {
+                return res;
+            }
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_006606C0
