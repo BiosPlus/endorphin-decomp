@@ -5503,3 +5503,37 @@ void fn_0058BF00(void* self, uint8_t* begin1, uint8_t* end1, uint8_t* begin2, ui
     }
 }
 } // namespace lift_0058BF00
+
+// [0x0058D800] sub_0058D800 (77 bytes)
+namespace lift_0058D800 {
+// Known callee 0x00593C10: Unknown::assertIntFieldMatchesThenForward (Reads an int through the object at arg1+4, asserts it equals self->field_0xec via ext_004769F0, then forwards a virtual-call result into ext_0067EBB0 on self->field_0xe4.)
+extern void ext_00593C10(void* self, void* arg1, void* arg2, void* arg3);
+// Known callee 0x0058BF00: compareElementRangesThenThrowOnLengthMismatch (Compares two 8-byte-strided element ranges element-by-element via ext_0058AFF0 and throws an exception if their lengths differ.)
+extern void ext_0058BF00(void* self, void* begin1, void* end1, void* begin2, void* end2,
+                             void* context, void* unused_arg5);
+extern int mem_0095BF0C;  // .rdata "dofType"
+
+// @name Unknown::compareSubobjectRangesWithDofType
+// @class Unknown
+// @summary Forwards its arguments to ext_00593C10, then compares the +0xF4 and +0x12C sub-ranges of self and arg1 using the "dofType" tag.
+// @field Unknown +0xF4 uint8_t field_0xF4
+// @field Unknown +0x12C uint8_t field_0x12C
+void fn_0058D800(void* self, void* arg1, void* arg2, void* arg3) {
+    ext_00593C10(self, arg1, arg2, arg3);
+
+    // The original clears the low byte of the arg1 stack slot and reads back the dword;
+    // the value is passed as the unused trailing argument.
+    const uintptr_t unused_arg5 = reinterpret_cast<uintptr_t>(arg1) & ~static_cast<uintptr_t>(0xFF);
+
+    uint8_t* const self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* const arg1_bytes = reinterpret_cast<uint8_t*>(arg1);
+
+    ext_0058BF00(reinterpret_cast<void*>(&arg2),          // self = address of arg2 stack slot
+                 self_bytes + 0xF4,                       // begin1
+                 self_bytes + 0x12C,                      // end1
+                 arg1_bytes + 0xF4,                       // begin2
+                 arg1_bytes + 0x12C,                      // end2
+                 reinterpret_cast<void*>(&mem_0095BF0C), // context ("dofType")
+                 reinterpret_cast<void*>(unused_arg5));
+}
+} // namespace lift_0058D800
