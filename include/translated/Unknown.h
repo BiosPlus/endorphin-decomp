@@ -4011,7 +4011,7 @@ struct Unknown_Fields {
     // +0x19C float                    field_0x19C  (evidence: 0x0046FC50) // CONFLICT: multiple definitions at +0x19C
     // +0x19C uint32_t                 field_0x19C  (evidence: 0x00413DF0) // CONFLICT: multiple definitions at +0x19C
     // +0x19C uint8_t                  field_0x19C  (evidence: 0x0048DC60) // CONFLICT: multiple definitions at +0x19C
-    // +0x19C void*                    field_0x19C  (evidence: 0x004C80A0) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C void*                    field_0x19C  (evidence: 0x00486B10, 0x004C80A0) // CONFLICT: multiple definitions at +0x19C
     // +0x19C float                    field_0x19c  (evidence: 0x004E5990, 0x004E5C40, 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x19C
     // +0x19C int32_t                  field_0x19c  (evidence: 0x006AA890) // CONFLICT: multiple definitions at +0x19C
     // +0x19C std::string              field_0x19c  (evidence: 0x0060ED60) // CONFLICT: multiple definitions at +0x19C

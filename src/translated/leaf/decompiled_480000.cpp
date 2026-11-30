@@ -8736,3 +8736,39 @@ void __thiscall fn_00482C50(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     ext_00480CA0(where_ptr, where_ptr + count_bytes, &val);
 }
 } // namespace lift_00482C50
+
+// [0x00486B10] sub_00486B10 (156 bytes)
+namespace lift_00486B10 {
+extern void* ext_006690D0();
+extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3);
+
+extern const char* mem_00A9EE28;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::lookupAndApply_00486B10
+// @class Unknown
+// @summary Looks up a localized/mapped string in the static 0xB59548 object using mem_00A9EE28 and arg1, then passes the result to the virtual method at vtable+0x1C of the subobject at +0x19C.
+// @field Unknown +0x19C void* field_0x19C
+void __thiscall fn_00486B10(void* self, int arg1) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    void* mgr = ext_006690D0();
+    std::string key(mem_00A9EE28 ? mem_00A9EE28 : "");
+    std::string result;
+
+    int res_ptr = ext_00669AD0(
+        mgr,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&result)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&key)),
+        arg1
+    );
+
+    void* subobj = static_cast<uint8_t*>(self) + 0x19C;
+    void* vtable = lift_field<void*>(subobj, 0x00);
+    using vfn_t = void(__thiscall*)(void*, int);
+    vfn_t vfn = lift_field<vfn_t>(vtable, 0x1C);
+    vfn(subobj, res_ptr);
+}
+} // namespace lift_00486B10
