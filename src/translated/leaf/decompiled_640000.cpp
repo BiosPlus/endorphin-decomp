@@ -6649,3 +6649,64 @@ void __thiscall fn_0064E7C0(void* self, float* vec) {
     }
 }
 } // namespace lift_0064E7C0
+
+// [0x006405C0]
+namespace lift_006405C0 {
+// @name Unknown::ctor_006405C0
+// @class Unknown
+// @summary Constructs an Unknown object, initializes string fields at +0x3C and +0x58, allocates and constructs a 0x64-byte child at +0x78, and registers it via ext_00640240.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x3C BasicStringStorage field_0x3C
+// @field Unknown +0x58 BasicStringStorage field_0x58
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x78 void* field_0x78
+
+
+extern void* ext_0063F350(void* self, uint32_t arg0, const void* name);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0063F960(void* self, uint32_t arg0, const void* name);
+extern void ext_00640240(void* self, void* child);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00A9B148;
+extern uint32_t mem_00924FF4;
+
+namespace {
+struct BasicStringStorage {
+    uint8_t data[0x1C];
+};
+} // namespace
+
+void* __thiscall fn_006405C0(void* self, const char* arg0) {
+    using StrCtorFn = void* (__thiscall*)(void*, const char*);
+    using StrDtorFn = void (__thiscall*)(void*);
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    BasicStringStorage temp_str1{};
+    str_ctor(&temp_str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097CCA0)));
+    ext_0063F350(self, mem_00A9B148, &temp_str1);
+    str_dtor(&temp_str1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0097CC84;
+    str_ctor(reinterpret_cast<uint8_t*>(self) + 0x3C,
+             reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097CC9C)));
+    str_ctor(reinterpret_cast<uint8_t*>(self) + 0x58,
+             reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097CC78)));
+    lift_field<uint8_t>(self, 0x74) = 1;
+
+    void* child = ext_006A5C62(0x64);
+    void* constructed_child = nullptr;
+    if (child != nullptr) {
+        BasicStringStorage temp_str2{};
+        str_ctor(&temp_str2, arg0);
+        constructed_child = ext_0063F960(
+            child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), &temp_str2);
+        str_dtor(&temp_str2);
+    }
+
+    lift_field<void*>(self, 0x78) = constructed_child;
+    ext_00640240(self, constructed_child);
+    return self;
+}
+} // namespace lift_006405C0
