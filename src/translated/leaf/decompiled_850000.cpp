@@ -3546,3 +3546,56 @@ uint32_t fn_0085E220(const char* str) {
     return 1;
 }
 } // namespace lift_0085E220
+
+// [0x0085FDB0]
+namespace lift_0085FDB0 {
+// @name sendEncryptedUdpPacket
+// @summary Decrypts a global buffer into a local packet buffer, increments a counter, builds a sockaddr_in, sends it via sendto, and sleeps 1ms.
+
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern uint16_t __cdecl ext_0085F9D0(uint8_t key, uint8_t* buf, uint32_t len);
+
+extern uint8_t mem_00BC6670[];
+extern uint32_t mem_00AB9888[];
+extern uint8_t mem_00BC6400[];
+extern uint8_t mem_00BC6404[];
+extern uint16_t mem_00AB9F28[];
+extern uintptr_t mem_00BC70F8[];
+extern uint16_t mem_00BC6402[];
+extern uint32_t mem_00BC5C20[];
+extern uintptr_t mem_00BC70D8[];
+extern uintptr_t mem_00924248[];
+
+void __cdecl sub_0085FDB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t* arg3) {
+    (void)arg0;
+    (void)arg1;
+    (void)arg2;
+
+    uint8_t buf[0x400];
+    ext_0085D510(buf, 0, 0x400);
+    ext_0085D530(buf + 0xc, mem_00BC6670, 0xa5);
+    ext_0085F9D0(mem_00BC6670[0], buf + 0xd, 0xa4);
+
+    ++mem_00AB9888[0];
+
+    ext_0085D510(mem_00BC6400, 0, 0x10);
+    *reinterpret_cast<uint16_t*>(mem_00BC6400) = 2;
+    ext_0085D530(mem_00BC6404, arg3 + 1, 4);
+
+    uint16_t port = mem_00AB9F28[0];
+    if (port == 0) {
+        port = 0x1db;
+    }
+    mem_00AB9F28[0] = port;
+
+    auto htons_fn = reinterpret_cast<uint16_t(__stdcall*)(uint16_t)>(mem_00BC70F8[0]);
+    mem_00BC6402[0] = htons_fn(port);
+
+    auto sendto_fn = reinterpret_cast<int(__stdcall*)(uint32_t, const uint8_t*, int, int, const uint8_t*, int)>(mem_00BC70D8[0]);
+    sendto_fn(mem_00BC5C20[0], buf, 0xa5, 0, mem_00BC6400, 0x10);
+
+    auto sleep_fn = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00924248[0]);
+    sleep_fn(1);
+}
+} // namespace lift_0085FDB0
