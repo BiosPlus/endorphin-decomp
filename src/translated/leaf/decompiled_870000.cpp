@@ -1253,3 +1253,30 @@ extern void* __cdecl fn_00871D20(void* self) {
     return result;
 }
 } // namespace lift_00871D20
+
+// [0x00871E20] sub_00871E20 (121 bytes)
+namespace lift_00871E20 {
+// Known callee 0x00871090: TextCursor::ReadCharOrStepBack_00871090 (Reads one character; returns true if it equals the expected byte, otherwise steps the cursor back one line and returns false.)
+extern bool ext_00871090(void* self, uint8_t expected);
+// Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
+extern void ext_00870EF0();
+// Known callee 0x00871760: ParseXmlCharRef (Parses an XML numeric character reference (decimal or hex) from a StreamReader and allocates a token/node object for it.)
+extern void* ext_00871760(void* reader, uint32_t arg2);
+// Known callee 0x00871D20: TextCursor::readEntityRef_00871D20 (Matches '&', reads a name into a temporary string, expects ';', builds a node from the name, and returns it; throws via ext_00870E40 on malformed input.)
+extern void* ext_00871D20(void* self, uint32_t arg2);
+
+// @name TextCursor::readCharRefOrEntity_00871E20
+// @class TextCursor
+// @summary If the next char is '&', parses an XML character reference or entity reference and returns its node; otherwise returns null.
+void* fn_00871E20(void* self, uint32_t arg2) {
+    if (!ext_00871090(self, 0x26)) {
+        return nullptr;
+    }
+    ext_00870EF0();
+    void* node = ext_00871760(self, arg2);
+    if (node == nullptr) {
+        node = ext_00871D20(self, arg2);
+    }
+    return node;
+}
+} // namespace lift_00871E20
