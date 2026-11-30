@@ -10,6 +10,14 @@
 // Recovered field layout for KeyMappingManager:
 namespace lifted_layout {
 struct KeyMappingManager_Fields {
-    // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x0042C600)
+    // +0x0   void*                    vtable  (evidence: 0x0042E950)
+    // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x0042C600) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x4
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0042E950)
+    // +0x24  void*                    subVtable  (evidence: 0x0042E950)
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x0042E950)
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0042E950)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0042E950)
+    // +0x50  uint32_t                 hAccel  (evidence: 0x0042E950)
 };
 } // namespace lifted_layout

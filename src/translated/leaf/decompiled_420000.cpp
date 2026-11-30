@@ -3812,3 +3812,88 @@ void* fn_00427BB0(void* dst, uint32_t count, const void* src) {
     return static_cast<uint8_t*>(dst) + static_cast<size_t>(count) * 0x24u;
 }
 } // namespace lift_00427BB0
+
+// [0x0042E950] sub_0042E950 (185 bytes)
+namespace lift_0042E950 {
+// Known callee 0x0042C770: Tree::eraseRange_0042C770 (Range erase on a red-black tree: if the range spans begin()..end() it clears the tree, otherwise it erases each node in [first, last) and returns last.)
+extern void ext_0042C770(void* self, void* out, void* a2, uint32_t a3, void* a4, void* a5);
+// Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
+extern void __fastcall ext_0065C660(void* self);
+// Known callee 0x00672D10: StdVectorStringTidy (Destroys all std::string elements in a vector, frees its buffer, and zeroes its pointers.)
+extern void __fastcall ext_00672D10(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+
+// SEH handler (pushed as 0x879c79 by the prologue; the frame itself is not reproduced in portable C++).
+extern int mem_00879C79;
+// IAT slots: MSVCP80 basic_string dtor, USER32 DestroyAcceleratorTable.
+extern int mem_00924FF4;
+extern int mem_00925698;
+// Vtables installed by this function.
+extern int mem_0092F330;
+extern int mem_0092F338;
+
+// @name KeyMappingManager::releaseResources
+// @class KeyMappingManager
+// @summary Resets the vtable, destroys the accelerator table and key-name string, tears down the two string-vector members at +0x04/+0x14, and clears the sub-object at +0x28 (called from the scalar deleting destructor).
+// @field KeyMappingManager +0x00 void* vtable
+// @field KeyMappingManager +0x04 uint32_t field_0x04
+// @field KeyMappingManager +0x14 uint32_t field_0x14
+// @field KeyMappingManager +0x24 void* subVtable
+// @field KeyMappingManager +0x2C uint32_t field_0x2C
+// @field KeyMappingManager +0x30 uint32_t field_0x30
+// @field KeyMappingManager +0x34 uint32_t field_0x34
+// @field KeyMappingManager +0x50 uint32_t hAccel
+extern void __fastcall fn_0042E950(void* self) {
+    // Original SEH frame (push -1 / push handler / fs:[0] link) is not reproduced; eh_state mirrors the
+    // state slot the original writes before each sub-call.
+    (void)&mem_00879C79;
+    uint32_t eh_state = 0xFFFFFFFFu;
+
+    // mov dword ptr [esi], 0x92f338
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092F338));
+
+    // DestroyAcceleratorTable(hAccel) -- stdcall, one arg, via IAT slot 0x925698.
+    using DestroyAccelFn = BOOL(__stdcall*)(void*);
+    eh_state = 3;
+    {
+        void* const hAccel = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x50)));
+        (*reinterpret_cast<DestroyAccelFn*>(&mem_00925698))(hAccel);
+    }
+
+    // basic_string::~basic_string() on self+0x34 -- thiscall, via IAT slot 0x924ff4.
+    using StringDtorFn = void(__fastcall*)(void* self, void* edx);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(static_cast<uint8_t*>(self) + 0x34, nullptr);
+
+    // edi = esi + 0x28; mov dword ptr [esi+0x24], 0x92f330
+    void* const edi = static_cast<uint8_t*>(self) + 0x28;
+    lift_field<uint32_t>(self, 0x24) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092F330));
+
+    // eax = [edi+4]; ecx = [eax]
+    void* const p = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x2C)));
+    const uint32_t pval = lift_field<uint32_t>(p, 0);
+
+    // Range erase on the tree at edi: (out, edi, pval, edi, p) with ecx = edi.
+    uint32_t out_slot[2] = {0, 0};
+    ext_0042C770(edi, out_slot, edi, pval, edi, p);
+
+    // push [edi+4]; call thunk_MFC80_ord_764; add esp, 4
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x2C))));
+
+    // [edi+4] = 0; [edi+8] = 0
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+
+    // Tidy vector at esi+0x14 (eh_state = 1).
+    eh_state = 1;
+    ext_00672D10(static_cast<uint8_t*>(self) + 0x14);
+
+    // Tidy vector at esi+0x04 (eh_state = 0).
+    eh_state = 0;
+    ext_00672D10(static_cast<uint8_t*>(self) + 0x04);
+
+    // Reset state to -1 and store vtable via callee (ecx = esi).
+    eh_state = 0xFFFFFFFFu;
+    ext_0065C660(self);
+}
+} // namespace lift_0042E950
