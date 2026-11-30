@@ -3082,3 +3082,28 @@ void fn_005B28E0(void* self, float* begin1, float* end1, float* begin2, float* e
     }
 }
 } // namespace lift_005B28E0
+
+// [0x005B3630] sub_005B3630 (51 bytes)
+namespace lift_005B3630 {
+// Known callee 0x005B1FA0: sub_005B1FA0 (Updates field_0x10 based on field_0x08 mode, clamps to >= 0.0f, and zeroes field_0x14 and field_0x18)
+extern void ext_005B1FA0(void* self);
+// Known callee 0x005B1E20: Unknown::ClampDerivedFloatPair_005B1E20 (Selects a float pair from +0x10/+0x14/+0x18 by (+0x08 - 1), then clamps both results to >= 0 and writes them back to +0x10/+0x14.)
+extern void ext_005B1E20(void* self);
+// Known callee 0x005B1EE0: Unknown::computeClampedPair_005B1EE0 (Picks two floats from three inputs by a mode index (1..5), clamps negatives to zero, and writes them back to +0x10/+0x14.)
+extern void ext_005B1EE0(void* self);
+// Known callee 0x005B2010: Unknown::ComputeClampedTriple (Picks a float triple from +0x10/+0x14/+0x18 by mode at +0x08 (mode-1 in 0..4), clamps negatives to 0, and writes back to +0x10/+0x14/+0x18.)
+extern void ext_005B2010(void* self);
+
+// @name Dispatch_005B3630
+// @summary Dispatches to one of four clamp helpers by 1-based mode argument (mode-1 in 0..3); other modes are a no-op.
+void fn_005B3630(void* self, int32_t mode) {
+    // Jump table at 0x005B3664 selects the helper for (uint32_t)(mode - 1) in 0..4.
+    switch (static_cast<uint32_t>(mode - 1)) {
+        case 0: ext_005B1FA0(self); break;
+        case 1: ext_005B1E20(self); break;
+        case 2: ext_005B1EE0(self); break;
+        case 3: ext_005B2010(self); break;
+        default: break;
+    }
+}
+} // namespace lift_005B3630
