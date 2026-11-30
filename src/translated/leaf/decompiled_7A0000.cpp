@@ -2584,3 +2584,21 @@ extern void __cdecl fn_007AE7D0() {
     ext_006A6C87(&atexit_007AE810);
 }
 } // namespace lift_007AE7D0
+
+// [0x007AD6B0]
+namespace lift_007AD6B0 {
+extern void __thiscall ext_0078D130(void* self, void* fallbackAllocator, void* ptr);
+extern uint32_t mem_00B6167C;
+
+// @name PoolAllocator::deallocateWrapper
+// @class PoolAllocator
+// @summary Deallocates a pointer using PoolAllocator::deallocate with a stack-allocated fallback allocator.
+void __thiscall fn_007AD6B0(void* self, void* ptr) {
+    uint32_t fallbackAllocator = 0x9989E0u;
+    ext_0078D130(self, &fallbackAllocator, ptr);
+}
+
+static void init_007AD710() {
+    mem_00B6167C = 5u;
+}
+} // namespace lift_007AD6B0
