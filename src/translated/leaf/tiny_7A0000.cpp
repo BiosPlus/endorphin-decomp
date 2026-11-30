@@ -453,3 +453,24 @@ int32_t fn_007AE130([[maybe_unused]] void* self) {
     return ext_006E7460(static_cast<void*>(&mem_00B61758));
 }
 } // namespace lift_007AE130
+
+// [0x007AEFF0] sub_007AEFF0 (31 bytes)
+namespace lift_007AEFF0 {
+// @name ByteSwap32InPlace
+// @summary Reverses the four bytes at the given pointer in place (32-bit endian byte swap).
+// @field (none) +0x00 uint8_t byte_0x00
+// @field (none) +0x01 uint8_t byte_0x01
+// @field (none) +0x02 uint8_t byte_0x02
+// @field (none) +0x03 uint8_t byte_0x03
+void __cdecl fn_007AEFF0(void* ptr) {
+    auto* bytes = static_cast<uint8_t*>(ptr);
+    const uint8_t b0 = bytes[0];
+    const uint8_t b1 = bytes[1];
+    const uint8_t b2 = bytes[2];
+    const uint8_t b3 = bytes[3];
+    bytes[0] = b3;
+    bytes[1] = b2;
+    bytes[2] = b1;
+    bytes[3] = b0;
+}
+} // namespace lift_007AEFF0

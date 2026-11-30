@@ -8,10 +8,14 @@
 // Recovered field layout for (none):
 namespace lifted_layout {
 struct (none)_Fields {
-    // +0x0   uint8_t                  field_0x00  (evidence: 0x00689570, 0x0068BDF0)
-    // +0x1   uint8_t                  field_0x01  (evidence: 0x00689570, 0x0068BDF0)
-    // +0x2   uint8_t                  field_0x02  (evidence: 0x00689570, 0x0068BDF0)
-    // +0x3   uint8_t                  field_0x03  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x0   uint8_t                  byte_0x00  (evidence: 0x007AEFF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x0
+    // +0x1   uint8_t                  byte_0x01  (evidence: 0x007AEFF0) // CONFLICT: multiple definitions at +0x1
+    // +0x1   uint8_t                  field_0x01  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x1
+    // +0x2   uint8_t                  byte_0x02  (evidence: 0x007AEFF0) // CONFLICT: multiple definitions at +0x2
+    // +0x2   uint8_t                  field_0x02  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x2
+    // +0x3   uint8_t                  byte_0x03  (evidence: 0x007AEFF0) // CONFLICT: multiple definitions at +0x3
+    // +0x3   uint8_t                  field_0x03  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x3
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00689570, 0x0068BDF0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00689570, 0x0068BDF0)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00689570, 0x0068BDF0)
