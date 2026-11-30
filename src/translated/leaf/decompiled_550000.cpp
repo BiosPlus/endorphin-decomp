@@ -8597,3 +8597,38 @@ void fn_005500C0(void* self) {
     }
 }
 } // namespace lift_005500C0
+
+// [0x0055E050]
+namespace lift_0055E050 {
+// @name findObjectByNameOrStrippedCode
+// @summary Searches an object's subobject tree for a matching name, falling back to comparing against the stripped virtual-code string.
+// @field Self +0x470 void* field_0x470
+
+
+extern void* __fastcall ext_006BC370(void* self);
+extern void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+extern void* __stdcall ext_0055DBD0(void* outStr, void* obj);
+
+    extern const char* (__thiscall* const mem_00924FF0)(const void* str);
+    extern bool (__cdecl* const mem_00924FC0)(const void* str, const char* cstr);
+    extern void (__thiscall* const mem_00924FF4)(void* str);
+
+extern void* __thiscall fn_0055E050(void* self, const void* nameStr) {
+    void* subobj = lift_field<void*>(self, 0x470);
+    void* rootObj = ext_006BC370(subobj);
+
+    const char* nameCStr = mem_00924FF0(nameStr);
+    void* found = ext_006C2990(rootObj, nameCStr, 0, 0);
+
+    bool matchedRoot = false;
+    if (found == nullptr && rootObj != nullptr) {
+        alignas(4) uint8_t tempStr[32]{};
+        void* strippedStr = ext_0055DBD0(tempStr, rootObj);
+        const char* targetCStr = mem_00924FF0(nameStr);
+        matchedRoot = mem_00924FC0(strippedStr, targetCStr);
+        mem_00924FF4(tempStr);
+    }
+
+    return matchedRoot ? rootObj : found;
+}
+} // namespace lift_0055E050
