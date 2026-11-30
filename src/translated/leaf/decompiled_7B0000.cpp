@@ -4524,3 +4524,74 @@ void fn_007B8000(void* dst) {
     *reinterpret_cast<int32_t*>(base + 0xC) = ext_007B7830();
 }
 } // namespace lift_007B8000
+
+// [0x007BBA50]
+namespace lift_007BBA50 {
+// @name InitCodecStateAndHooks
+// @summary Allocates and initializes a 0x20-byte codec state struct, installs vtable/hook pointers on the context object, and registers 2 entries.
+// @field Context +0x00 uint32_t field_0x00
+// @field Context +0x18c uint32_t field_0x18c
+// @field Context +0x194 uint32_t field_0x194
+// @field Context +0x1a8 uint32_t field_0x1a8
+// @field Context +0x1ac uint32_t field_0x1ac
+// @field Context +0x1b0 uint32_t field_0x1b0
+// @field Context +0x1b4 uint32_t field_0x1b4
+// @field Context +0x1b8 uint32_t field_0x1b8
+// @field Context +0x1c0 uint32_t field_0x1c0
+// @field Context +0x1cc uint32_t state_ptr
+// @field Context +0x21c uint32_t field_0x21c
+// @field Context +0x220 uint32_t field_0x220
+
+
+uint32_t ext_0079AF40(uint32_t size);
+void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+void ext_007AF420(void* obj, uintptr_t base, int32_t count);
+
+extern uint8_t mem_00AB1F60[];
+extern uint8_t mem_00999A38[];
+extern uint8_t mem_00999A10[];
+
+uint32_t sub_007BBA50(void* obj, uint32_t arg2) {
+    uint32_t state_addr = ext_0079AF40(0x20);
+    void* state = reinterpret_cast<void*>(static_cast<uintptr_t>(state_addr));
+    lift_field<uint32_t>(obj, 0x1cc) = state_addr;
+
+    if (!state) {
+        uint32_t v0 = lift_field<uint32_t>(obj, 0x0);
+        ext_0079B140(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00999A38)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB1F60)),
+            v0
+        );
+        return 0;
+    }
+
+    ext_0079AFE0(state, 0, 0x20);
+
+    uint32_t flag = (arg2 == 0x8775) ? 1u : 0u;
+    lift_field<uint32_t>(state, 0x0) = 0xffffffffu;
+    lift_field<uint32_t>(state, 0x4) = flag;
+    lift_field<uint32_t>(state, 0x14) = 0x006d80a0u;
+
+    lift_field<uint32_t>(obj, 0x18c) = 0x007bbc80u;
+    lift_field<uint32_t>(obj, 0x1a8) = 0x007bbb40u;
+    lift_field<uint32_t>(obj, 0x1b0) = 0x007bbb90u;
+    lift_field<uint32_t>(obj, 0x194) = 0x007bc780u;
+    lift_field<uint32_t>(obj, 0x1ac) = 0x007bbbe0u;
+    lift_field<uint32_t>(obj, 0x1b4) = 0x007bbc30u;
+    lift_field<uint32_t>(obj, 0x1b8) = 0x007bd310u;
+    lift_field<uint32_t>(obj, 0x1c0) = 0x007bd340u;
+
+    ext_007AF420(obj, reinterpret_cast<uintptr_t>(mem_00999A10), 2);
+
+    uint32_t prev_220 = lift_field<uint32_t>(obj, 0x220);
+    lift_field<uint32_t>(state, 0x18) = prev_220;
+    uint32_t prev_21c = lift_field<uint32_t>(obj, 0x21c);
+    lift_field<uint32_t>(obj, 0x220) = 0x007bd4a0u;
+    lift_field<uint32_t>(state, 0x1c) = prev_21c;
+    lift_field<uint32_t>(obj, 0x21c) = 0x007bd380u;
+
+    return 1;
+}
+} // namespace lift_007BBA50
