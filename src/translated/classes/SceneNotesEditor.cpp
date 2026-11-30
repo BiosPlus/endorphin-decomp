@@ -71,3 +71,22 @@ uint32_t fn_004558B0(void* self, uint32_t /*arg1*/, void* arg2, uint32_t /*arg3*
     return lift_field<uint32_t>(reinterpret_cast<void*>(slot), 4);
 }
 } // namespace lift_004558B0
+
+// [0x00455AB0] SceneNotesEditor::vfunc_84 (26 bytes)
+namespace lift_00455AB0 {
+// Known callee 0x00455720: Unknown::applyDefaultCharFormat (Builds a local CHARFORMATA (face, height 0x78, color 0xFFFFFF, mask SIZE|COLOR|FACE), applies it to the sub-object at +0xC8 and to +0x74 via MFC thunk, then sends EM_* messages to the window at +0x94 via SendMessageA.)
+extern void ext_00455720();
+// Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
+extern void ext_006A5FC8();
+
+// @name SceneNotesEditor::vfunc_84
+// @class SceneNotesEditor
+// @summary Calls the MFC80 thunk, applies the default char format, and sets the flag byte at +0x159 to 1.
+// @field SceneNotesEditor +0x159 uint8_t field_0x159
+void fn_00455AB0(void* self) {
+    // Original asm: thunk call with ecx=this, then applyDefaultCharFormat(this), then flag set.
+    ext_006A5FC8();
+    ext_00455720();
+    lift_field<uint8_t>(self, 0x159) = 0x01;
+}
+} // namespace lift_00455AB0

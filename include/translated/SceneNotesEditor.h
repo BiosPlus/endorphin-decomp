@@ -10,6 +10,7 @@
 // Recovered field layout for SceneNotesEditor:
 namespace lifted_layout {
 struct SceneNotesEditor_Fields {
+    // +0x159 uint8_t                  field_0x159  (evidence: 0x00455AB0)
     // +0x15C uint8_t                  field_0x15C  (evidence: 0x004558B0)
     // +0x164 uint8_t                  field_0x164  (evidence: 0x004558B0)
 };
