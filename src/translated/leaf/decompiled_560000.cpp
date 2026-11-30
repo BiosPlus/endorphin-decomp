@@ -4957,3 +4957,89 @@ void __thiscall fn_00567670(void* self, void* os, void* node) {
     }
 }
 } // namespace lift_00567670
+
+// [0x00567780]
+namespace lift_00567780 {
+extern void* ext_00435D00(void* os, const char* str);
+
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00925134;
+
+// @name sub_00567780
+// @summary Prints a non-empty vector of strings at (*this)+0x74 to an ostream with header and separator.
+// @field sub_00567780 +0x00 void* inner
+void __thiscall sub_00567780(void* thisPtr, void* os) {
+    uint8_t* inner = lift_field<uint8_t*>(thisPtr, 0x00);
+    uint8_t* vecFirst = lift_field<uint8_t*>(inner, 0x78);
+    if (!vecFirst) {
+        return;
+    }
+
+    uint8_t* vec = inner + 0x74;
+    uint8_t* vecLast = lift_field<uint8_t*>(vec, 0x08);
+    int32_t count = static_cast<int32_t>(vecLast - vecFirst) / 0x1c;
+    if (count == 0) {
+        return;
+    }
+
+    using EndlFn = void* (__cdecl*)(void*);
+    using OstreamEndlFn = void* (__thiscall*)(void*, EndlFn);
+    using OstreamStrFn = void* (__cdecl*)(void*, const void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    EndlFn endlPtr = reinterpret_cast<EndlFn>(static_cast<uintptr_t>(mem_00924E90));
+    OstreamEndlFn ostreamEndl = reinterpret_cast<OstreamEndlFn>(static_cast<uintptr_t>(mem_00924E98));
+    OstreamStrFn ostreamStr = reinterpret_cast<OstreamStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    InvalidParamFn invalidParam = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    void* osAfterEndl = ostreamEndl(os, endlPtr);
+    ext_00435D00(osAfterEndl, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00958D2C)));
+
+    uint8_t* curInner = lift_field<uint8_t*>(thisPtr, 0x00);
+    uint8_t* it = lift_field<uint8_t*>(curInner, 0x78);
+    uint8_t* itVec = curInner + 0x74;
+    if (it > lift_field<uint8_t*>(itVec, 0x08)) {
+        invalidParam();
+    }
+
+    for (;;) {
+        uint8_t* loopInner = lift_field<uint8_t*>(thisPtr, 0x00);
+        uint8_t* endPtr = lift_field<uint8_t*>(loopInner, 0x7c);
+        uint8_t* loopVec = loopInner + 0x74;
+        if (lift_field<uint8_t*>(loopVec, 0x04) > endPtr) {
+            invalidParam();
+        }
+        if (itVec != loopVec) {
+            invalidParam();
+        }
+        if (it == endPtr) {
+            break;
+        }
+
+        uint8_t* beginInner = lift_field<uint8_t*>(thisPtr, 0x00);
+        uint8_t* beginPtr = lift_field<uint8_t*>(beginInner, 0x78);
+        uint8_t* beginVec = beginInner + 0x74;
+        if (beginPtr > lift_field<uint8_t*>(beginVec, 0x08)) {
+            invalidParam();
+        }
+        if (itVec != beginVec) {
+            invalidParam();
+        }
+        if (it != beginPtr) {
+            ext_00435D00(os, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00958D24)));
+        }
+
+        if (it >= lift_field<uint8_t*>(itVec, 0x08)) {
+            invalidParam();
+        }
+        void* osAfterStr = ostreamStr(os, it);
+        ostreamEndl(osAfterStr, endlPtr);
+        if (it >= lift_field<uint8_t*>(itVec, 0x08)) {
+            invalidParam();
+        }
+        it += 0x1c;
+    }
+}
+} // namespace lift_00567780
