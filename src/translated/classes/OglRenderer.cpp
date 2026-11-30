@@ -1214,3 +1214,47 @@ extern void __fastcall fn_005360F0(void* self, uint32_t /*edx*/, uint8_t flag) {
     }
 }
 } // namespace lift_005360F0
+
+// [0x00533BC0]
+namespace lift_00533BC0 {
+// @name OglRenderer::vfunc_80
+// @class OglRenderer
+// @summary Updates subobject at +0x33C, invokes vtable[9](0), and forwards selected float/dword pair to subobject at +0x42C.
+// @field OglRenderer +0x00 void** vtable
+// @field OglRenderer +0x33C uint8_t field_0x33C
+// @field OglRenderer +0x379 uint8_t field_0x379
+// @field OglRenderer +0x37C float field_0x37C
+// @field OglRenderer +0x380 float field_0x380
+// @field OglRenderer +0x384 uint32_t field_0x384
+// @field OglRenderer +0x388 uint32_t field_0x388
+// @field OglRenderer +0x38C float field_0x38C
+// @field OglRenderer +0x390 float field_0x390
+// @field OglRenderer +0x394 uint32_t field_0x394
+// @field OglRenderer +0x398 uint32_t field_0x398
+// @field OglRenderer +0x42C uint8_t field_0x42C
+
+
+extern void __thiscall ext_0054D0D0(void* self);
+extern void __thiscall ext_00538FA0(void* self, float f0, float f1, uint32_t d0, uint32_t d1);
+
+void __thiscall fn_00533BC0(void* self, uint32_t /*unused*/) {
+    auto* base = static_cast<uint8_t*>(self);
+    uint8_t* sub = base + 0x33C;
+
+    ext_0054D0D0(sub);
+
+    using VFunc9 = void(__thiscall*)(void*, uint32_t);
+    void** vtable = *reinterpret_cast<void***>(base);
+    reinterpret_cast<VFunc9>(vtable[9])(self, 0);
+
+    bool flag = lift_field<uint8_t>(sub, 0x3D) != 0;
+    size_t offset = flag ? 0x50 : 0x40;
+
+    float f0 = lift_field<float>(sub, offset + 0x00);
+    float f1 = lift_field<float>(sub, offset + 0x04);
+    uint32_t d0 = lift_field<uint32_t>(sub, offset + 0x08);
+    uint32_t d1 = lift_field<uint32_t>(sub, offset + 0x0C);
+
+    ext_00538FA0(base + 0x42C, f0, f1, d0, d1);
+}
+} // namespace lift_00533BC0
