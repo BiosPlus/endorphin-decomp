@@ -6005,3 +6005,73 @@ void fn_007BAFC0(const float* v, uint8_t* out) {
     out[2] = encodeChannel(e);
 }
 } // namespace lift_007BAFC0
+
+// [0x007BA550] sub_007BA550 (320 bytes)
+namespace lift_007BA550 {
+// Known callee 0x0079AF40: AllocGlobalMemory (KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) via IAT; returns HGLOBAL.)
+extern uint32_t ext_0079AF40(uint32_t size);
+// Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (cached entry lookup by (a1, a2); fallback hook on miss.)
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+// Known callee 0x007AF620: ForwardToCallbackWithArgPtr (calls global callback cdecl with (a1, a2, a3) if set.)
+extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x00872828: thunk_MSVCR80__ftol (IAT jump thunk forwarding to MSVCR80!_ftol.)
+extern void ext_00872828();
+// Known callee 0x007BAA40: TIFFWriteDirectoryEntryData (byte-swaps, seeks, writes out-of-line entry data; returns new offset.)
+extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0079AF50: FreeGlobalMemory (GlobalFree(hMem); returns its result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern const float mem_00993838;
+extern const float mem_009999EC;
+extern const float mem_009518D8;
+extern const double mem_00993828;
+
+// @name TiffWriteRationalDirectoryEntry
+// @summary Writes a TIFF IFD entry header (tag, type, count) to out, converts n floats into {int32 numerator, uint32 denominator} pairs in a temporary global buffer (type 5 negatives take a callback path), writes them via TIFFWriteDirectoryEntryData, frees the buffer and returns the write result.
+uint32_t fn_007BA550(void* a1, uint32_t a2, uint32_t a3, void* out, uint32_t n, const void* src) {
+    lift_field<uint16_t>(out, 0) = static_cast<uint16_t>(a3);
+    lift_field<uint16_t>(out, 2) = static_cast<uint16_t>(a2);
+    lift_field<uint32_t>(out, 4) = n;
+
+    uint32_t hMem = ext_0079AF40(n * 8u);
+    void* buf = reinterpret_cast<void*>(static_cast<uintptr_t>(hMem));
+
+    if (n != 0) {
+        const float* sf = static_cast<const float*>(src);
+        for (uint32_t i = 0; i < n; ++i) {
+            double st = static_cast<double>(sf[i]);
+            int32_t sign = 1;
+            if (st < static_cast<double>(mem_00993838)) {
+                if (a2 == 5) {
+                    uint32_t entry = ext_007AF5E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), a3);
+                    uint32_t field = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), 0x10);
+                    uint32_t head = lift_field<uint32_t>(a1, 0);
+                    ext_007AF620(head, 0xab179cu, field);
+                    st = static_cast<double>(mem_00993838);
+                } else {
+                    st = -st;
+                    sign = -1;
+                }
+            }
+
+            uint32_t denom = 1;
+            if (st > 0.0 && st < static_cast<double>(mem_009999EC)) {
+                while (denom < 0x10000000u && st < static_cast<double>(mem_009999EC)) {
+                    st *= static_cast<double>(mem_009518D8);
+                    denom <<= 3;
+                }
+            }
+
+            st = (st + mem_00993828) * static_cast<double>(sign);
+            int32_t q = static_cast<int32_t>(st);
+            lift_field<uint32_t>(buf, static_cast<ptrdiff_t>(8 * i)) = static_cast<uint32_t>(q);
+            lift_field<uint32_t>(buf, static_cast<ptrdiff_t>(8 * i + 4)) = denom;
+        }
+    }
+
+    uint32_t written = ext_007BAA40(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)),
+                                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)),
+                                    hMem);
+    ext_0079AF50(hMem);
+    return written;
+}
+} // namespace lift_007BA550
