@@ -3598,3 +3598,62 @@ void* __thiscall fn_0079D7C0(void* self) {
     return self;
 }
 } // namespace lift_0079D7C0
+
+// [0x0079E6F0]
+namespace lift_0079E6F0 {
+// @name Unknown::dispatchEvent0x34538402
+// @class Unknown
+// @summary Dispatches event 0x34538402 with two arguments to callbacks at +0x08.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint8_t callbacks
+
+
+extern void __fastcall ext_006D2130(void* self, int edx_unused, int32_t arg1, int32_t arg2);
+extern uint32_t __fastcall ext_007839F0(void* self, int edx_unused, void* arg1, void* arg2);
+extern void __fastcall ext_006D2160(void* self, int edx_unused);
+
+extern char mem_00B5D2C0[];
+
+extern void __fastcall fn_0079E6F0(void* self, int edx_unused, uint32_t arg1, uint32_t arg2) {
+    (void)edx_unused;
+
+    struct EventPayload {
+        uint32_t event_id;       // +0x00 (esp + 0x0c)
+        uint32_t reserved_0x04;  // +0x04 (esp + 0x10)
+        uint32_t arg2_val;       // +0x08 (esp + 0x14)
+        uint32_t arg1_val;       // +0x0C (esp + 0x18)
+        char text[0x100];        // +0x10 (esp + 0x1c)
+        uint32_t field_0x110;    // +0x110 (esp + 0x11c)
+        uint32_t field_0x114;    // +0x114 (esp + 0x120)
+    };
+
+    struct LocalObj {
+        uint8_t data[0x14];
+        void* self_ptr;
+    };
+
+    EventPayload payload{};
+    LocalObj local_obj{};
+
+    payload.reserved_0x04 = 0x200;
+    payload.arg2_val = 0;
+
+    ext_006D2130(&local_obj, 0, 0x10, 4);
+
+    local_obj.self_ptr = &local_obj.self_ptr;
+    std::strcpy(payload.text, mem_00B5D2C0);
+    payload.field_0x110 = 1;
+    payload.field_0x114 = 0;
+
+    payload.event_id = 0x34538402u;
+    payload.arg2_val = arg2;
+    payload.arg1_val = arg1;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* sender = (self != nullptr) ? static_cast<void*>(base + 0x04) : nullptr;
+    void* callbacks = static_cast<void*>(base + 0x08);
+
+    ext_007839F0(callbacks, 0, sender, &payload);
+    ext_006D2160(&local_obj, 0);
+}
+} // namespace lift_0079E6F0
