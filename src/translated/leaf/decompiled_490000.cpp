@@ -4554,3 +4554,75 @@ void fn_00493C90(void* self, int32_t a1) {
     ext_00493770(self);
 }
 } // namespace lift_00493C90
+
+// [0x00490AA0] sub_00490AA0 (219 bytes)
+namespace lift_00490AA0 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Unlifted callee 0x0048AFA0 (56B): cleanup of the receiver on unwind.
+extern void ext_0048AFA0(void* self);
+// Known callee 0x00490760: CopyEntryRangeWithChildValues_00490760 (Walks 8-byte entries in [begin,end): for each entry with a non-null child at +0x04, the first dword of the copy is the result of the child's vtable slot 0x70/4 (else 0); the child pointer is copied to dst+0x04. Entries are skipped (dst not written) when dst is null. Returns the advanced dst.)
+extern void* ext_00490760(void* begin, void* end, void* dst, void* extra);
+// Known callee 0x00519D50: allocate_8byte_elements (Allocates an array of 8-byte elements with overflow check, throwing std::bad_alloc on overflow.)
+extern void* ext_00519D50(uint32_t count);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (void(void)).
+extern void* mem_00925134;
+
+// @name Unknown::copyEntryRange_00490AA0
+// @class Unknown
+// @summary Replaces the 8-byte entry buffer at this with a fresh copy of the entry range [src.begin, src.end) via 0x00490760; zeroes it when the range is empty.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field EntryRange +0x04 void* field_0x04
+// @field EntryRange +0x08 void* field_0x08
+void* __thiscall fn_00490AA0(void* self, void* src) {
+    uint8_t* const src_begin = lift_field<uint8_t*>(src, 0x4);
+    uint8_t* const src_end = lift_field<uint8_t*>(src, 0x8);
+
+    // Entry count = (end - begin) / 8 (signed), or 0 when begin is null.
+    int32_t count = 0;
+    if (src_begin != nullptr) {
+        const int32_t bytes = static_cast<int32_t>(reinterpret_cast<uintptr_t>(src_end) -
+                                                   reinterpret_cast<uintptr_t>(src_begin));
+        count = bytes >> 3;
+    }
+
+    lift_field<uint8_t*>(self, 0x4) = nullptr;
+    lift_field<uint8_t*>(self, 0x8) = nullptr;
+    lift_field<uint8_t*>(self, 0xC) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (static_cast<uint32_t>(count) > 0x1FFFFFFFu) {
+        ext_00405FB0(nullptr);
+    }
+
+    uint8_t* const buf = static_cast<uint8_t*>(ext_00519D50(static_cast<uint32_t>(count)));
+    lift_field<uint8_t*>(self, 0x4) = buf;
+    lift_field<uint8_t*>(self, 0x8) = buf;
+    lift_field<uint8_t*>(self, 0xC) = buf + 8u * static_cast<uint32_t>(count);
+
+    try {
+        // Both checks guard begin <= end; the original calls the CRT handler on failure.
+        using InvalidParamFn = void (*)();
+        if (reinterpret_cast<uintptr_t>(src_begin) > reinterpret_cast<uintptr_t>(src_end)) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+        if (reinterpret_cast<uintptr_t>(src_begin) > reinterpret_cast<uintptr_t>(src_end)) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+
+        void* const dst = lift_field<uint8_t*>(self, 0x4);
+        void* const result = ext_00490760(src_begin, src_end, dst, self);
+        lift_field<void*>(self, 0x8) = result;
+    } catch (...) {
+        ext_0048AFA0(self);
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_00490AA0
