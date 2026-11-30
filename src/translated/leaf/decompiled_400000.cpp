@@ -6546,3 +6546,110 @@ void __thiscall fn_004035D0(void* self, int32_t hr) {
     ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(0x009ce04c));
 }
 } // namespace lift_004035D0
+
+// [0x004049F0]
+namespace lift_004049F0 {
+// @name CTabCtrlEx::OnPaint_004049F0
+// @class CTabCtrlEx
+// @summary Custom OnPaint handler for a tab control that draws the client background, all non-selected tabs, and then the selected tab.
+// @field CTabCtrlEx +0x20 void* m_hWnd
+// @field CTabCtrlEx +0x5C uint32_t field_0x5c
+// @field CTabCtrlEx +0x60 uint32_t field_0x60
+// @field CTabCtrlEx +0x64 uint32_t field_0x64
+
+extern void ext_006A5EA8(void);
+extern void __thiscall ext_006A5ECC(void* self, void* pWnd);
+extern uint32_t __thiscall ext_006A5EC6(void* self, uint32_t obj);
+extern uint32_t __thiscall ext_006A5EC0(void* self);
+extern void __thiscall ext_006A5EBA(void* self);
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct DrawItemStruct32 {
+    uint32_t CtlType;
+    uint32_t CtlID;
+    uint32_t itemID;
+    uint32_t itemAction;
+    uint32_t itemState;
+    void* hwndItem;
+    void* hDC;
+    Rect32 rcItem;
+    uint32_t itemData;
+};
+
+extern int (__stdcall *mem_0092566C)(void* hWnd, Rect32* lpRect);
+extern int (__stdcall *mem_00925670)(Rect32* lprcDst, const Rect32* lprcSrc);
+extern int32_t (__stdcall *mem_00925694)(void* hWnd, uint32_t Msg, uint32_t wParam, int32_t lParam);
+
+using VDrawFn = void (__thiscall *)(void* self, DrawItemStruct32* lpDrawItem);
+
+static inline void call_vdraw(void* self, size_t slot_off, DrawItemStruct32* dis) {
+    void** vtbl = *reinterpret_cast<void***>(self);
+    reinterpret_cast<VDrawFn>(vtbl[slot_off / sizeof(void*)])(self, dis);
+}
+
+void __thiscall fn_004049F0(void* self) {
+    uint32_t mode = lift_field<uint32_t>(self, 0x5C);
+    if (mode == 0 || mode == 1) {
+        ext_006A5EA8();
+        return;
+    }
+
+    uint8_t paint_dc[0x44];
+    ext_006A5ECC(paint_dc, self);
+    ext_006A5EC6(paint_dc, lift_field<uint32_t>(self, 0x64));
+
+    DrawItemStruct32 dis{};
+    dis.CtlType = 0x65;
+    dis.CtlID = ext_006A5EC0(self);
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+    void* hdc = lift_field<void*>(paint_dc, 0x04);
+    dis.hwndItem = hwnd;
+    dis.hDC = hdc;
+    dis.itemAction = 1;
+
+    mem_0092566C(hwnd, &dis.rcItem);
+
+    Rect32 rcClient{};
+    mem_00925670(&rcClient, &dis.rcItem);
+    mem_00925694(hwnd, 0x1328, 0, static_cast<int32_t>(reinterpret_cast<uintptr_t>(&rcClient)));
+    dis.rcItem.top = rcClient.top - 2;
+
+    call_vdraw(self, 0x148, &dis);
+
+    uint32_t count = static_cast<uint32_t>(mem_00925694(hwnd, 0x1304, 0, 0));
+    uint32_t cur_sel = static_cast<uint32_t>(mem_00925694(hwnd, 0x130B, 0, 0));
+
+    if (count != 0) {
+        uint32_t i = count;
+        do {
+            i -= 1;
+            if (i != cur_sel) {
+                dis.itemID = i;
+                dis.itemState = 0;
+                mem_00925694(hwnd, 0x130A, i, static_cast<int32_t>(reinterpret_cast<uintptr_t>(&dis.rcItem)));
+                ext_006A5EC6(paint_dc, lift_field<uint32_t>(self, 0x60));
+                dis.rcItem.bottom -= 2;
+                call_vdraw(self, 0x144, &dis);
+                call_vdraw(self, 0x14C, &dis);
+            }
+        } while (i != 0);
+
+        ext_006A5EC6(paint_dc, lift_field<uint32_t>(self, 0x64));
+        dis.itemID = cur_sel;
+        dis.itemState = 1;
+        mem_00925694(hwnd, 0x130A, cur_sel, static_cast<int32_t>(reinterpret_cast<uintptr_t>(&dis.rcItem)));
+        dis.rcItem.bottom += 2;
+        call_vdraw(self, 0x144, &dis);
+        call_vdraw(self, 0x14C, &dis);
+    }
+
+    ext_006A5EBA(paint_dc);
+}
+} // namespace lift_004049F0
