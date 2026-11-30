@@ -3296,6 +3296,7 @@ struct Unknown_Fields {
     // +0x19C int32_t                  field_0x19c  (evidence: 0x006AA890) // CONFLICT: multiple definitions at +0x19C
     // +0x19C std::string              field_0x19c  (evidence: 0x0060ED60) // CONFLICT: multiple definitions at +0x19C
     // +0x19C void                     field_0x19c  (evidence: 0x0044A820) // CONFLICT: multiple definitions at +0x19C
+    // +0x19C uint32_t                 hwndControl  (evidence: 0x00460E00) // CONFLICT: multiple definitions at +0x19C
     // +0x19C int32_t                  itemCount  (evidence: 0x006D5190) // CONFLICT: multiple definitions at +0x19C
     // +0x19C uint8_t field_0x19c (subobject base passed to sub_007D6260)  (evidence: 0x007C7240) // CONFLICT: multiple definitions at +0x19C
     // +0x1A0 RowFn                    callback  (evidence: 0x007BBB40, 0x007BBB90) // CONFLICT: multiple definitions at +0x1A0
@@ -3654,6 +3655,8 @@ struct Unknown_Fields {
     // +0x274 uint32_t                 field_0x274  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x274
     // +0x278 float                    field_0x278  (evidence: 0x005CFF60) // CONFLICT: multiple definitions at +0x278
     // +0x278 uint32_t                 field_0x278  (evidence: 0x006D5E30, 0x00792880) // CONFLICT: multiple definitions at +0x278
+    // +0x278 int32_t                  value  (evidence: 0x00460E00) // CONFLICT: multiple definitions at +0x278
+    // +0x27C int32_t                  appliedValue  (evidence: 0x00460E00) // CONFLICT: multiple definitions at +0x27C
     // +0x27C float                    field_0x27C  (evidence: 0x005CFF60) // CONFLICT: multiple definitions at +0x27C
     // +0x27C uint32_t                 field_0x27C  (evidence: 0x0046FC50, 0x006D5E30, 0x00792880) // CONFLICT: multiple definitions at +0x27C
     // +0x27C void*                    field_0x27C  (evidence: 0x00558920) // CONFLICT: multiple definitions at +0x27C

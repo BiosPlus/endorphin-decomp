@@ -5884,3 +5884,61 @@ void fn_00468E80(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32
     ext_00666670(handler, result);
 }
 } // namespace lift_00468E80
+
+// [0x00460E00] sub_00460E00 (295 bytes)
+namespace lift_00460E00 {
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870(void);
+// Callee 0x0046C090: sub_0046C090 (4B), called with the global value as ECX.
+extern int32_t ext_0046C090(int32_t value);
+// Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
+extern void* ext_00404F00(void* out_str, int32_t value);
+// Known callee 0x006A5E60: thunk_MFC80_ord_1123 (IAT jump thunk forwarding to MFC80!ord_1123.)
+extern int32_t ext_006A5E60(const char* text, uint32_t type, uint32_t help);
+extern void ext_00666200(int32_t value);
+extern int mem_00925694;   // IAT slot: USER32!SendMessageA
+extern int mem_00924FCC;   // MSVCP80 operator+(const char*, const std::string&)
+extern int mem_00924ECC;   // MSVCP80 operator+(const std::string&, const char*)
+extern int mem_00924FF4;   // MSVCP80 ~basic_string
+extern int mem_00924FF0;   // MSVCP80 c_str
+
+// @name Unknown::confirmAndApplyCheckedValue_00460E00
+// @class Unknown
+// @summary If the control at +0x19c is checked (BM_GETCHECK != 0) and the stored value at +0x278 is below the global value, ask the user (MB_YESNO); on yes, or when no change is needed, call sub_00666200 with the global value and copy +0x278 into +0x27c.
+// @field Unknown +0x19c uint32_t hwndControl
+// @field Unknown +0x278 int32_t value
+// @field Unknown +0x27c int32_t appliedValue
+bool fn_00460E00(void* self) {
+    (void)&mem_00924FCC;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    // Read the USER32 IAT slot and call SendMessageA(hwnd, BM_GETCHECK, 0, 0).
+    auto SendMessageA = *reinterpret_cast<intptr_t(__stdcall**)(uintptr_t, uint32_t, uintptr_t, intptr_t)>(&mem_00925694);
+    const uintptr_t hwnd = lift_field<uint32_t>(self, 0x19c);
+    if (SendMessageA(hwnd, 0xF0, 0, 0) == 0) {
+        return true;
+    }
+
+    const int32_t target = ext_0046C090(ext_00665870());
+    const int32_t current = lift_field<int32_t>(self, 0x278);
+    if (current < target) {
+        const int32_t diff = target - current;
+        std::string numStr;
+        auto* numPtr = static_cast<std::string*>(ext_00404F00(&numStr, diff));
+        std::string msg = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00938640)) + *numPtr;
+        msg += reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00938610));
+
+        // AfxMessageBox(text, MB_YESNO, 0); IDYES == 6 continues to the apply path.
+        const int32_t answer = ext_006A5E60(msg.c_str(), 4, 0);
+        if (answer != 6) {
+            return false;
+        }
+    }
+
+    ext_00666200(ext_00665870());
+    lift_field<int32_t>(self, 0x27c) = lift_field<int32_t>(self, 0x278);
+    return true;
+}
+} // namespace lift_00460E00
