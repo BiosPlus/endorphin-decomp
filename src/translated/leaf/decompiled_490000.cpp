@@ -5413,3 +5413,79 @@ void fn_0049EBF0(void* self, void* value_addr) {
     }
 }
 } // namespace lift_0049EBF0
+
+// [0x0049EB50] sub_0049EB50 (152 bytes)
+namespace lift_0049EB50 {
+// Known callee 0x00499BA0: Unknown::Unknown_00499BA0 (Installs the vtables, clears the pointer state at +0xC4/+0x88, destroys four embedded strings, and runs the sub-object init/teardown calls.)
+extern void ext_00499BA0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764. Takes one stack argument.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot 0x00925134 holding MSVCR80!_invalid_parameter_noinfo.
+extern uint32_t mem_00925134;
+
+// @name Unknown::removeNodesMatchingKey
+// @class Unknown
+// @summary Walks the circular node list whose sentinel is stored at this+0x04; every node whose key at node+0xC4 equals arg1 is unlinked, its payload (node+0x08) is torn down via ext_00499BA0, the node is freed via ext_006A5C5C, and this+0x08 is decremented.
+// @field Unknown +0x04 uint32_t list_head
+// @field Unknown +0x08 int32_t count
+void fn_0049EB50(void* self, uint32_t arg1) {
+    auto addr = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    auto ptr = [](uint32_t a) -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+    };
+    auto field = [&](uint32_t base, ptrdiff_t off) -> uint32_t& {
+        return lift_field<uint32_t>(ptr(base), off);
+    };
+    auto invalidParameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    const uint32_t thisAddr = addr(self);
+    const uint32_t head = field(thisAddr, 0x04);  // sentinel node
+    uint32_t node = field(head, 0x00);            // first real node
+
+    if (self == nullptr) {
+        invalidParameter();
+    }
+
+    while (node != head) {
+        if (self == nullptr) {
+            invalidParameter();
+        }
+        if (node == field(thisAddr, 0x04)) {
+            invalidParameter();
+        }
+
+        if (field(node, 0xC4) != arg1) {
+            if (node == field(thisAddr, 0x04)) {
+                invalidParameter();
+            }
+            node = field(node, 0x00);
+            continue;
+        }
+
+        if (node == field(thisAddr, 0x04)) {
+            invalidParameter();
+        }
+        const uint32_t next = field(node, 0x00);
+        if (node == field(thisAddr, 0x04)) {
+            node = next;
+            continue;
+        }
+
+        // Unlink the matching node from the list.
+        const uint32_t prev = field(node, 0x04);
+        field(prev, 0x00) = next;
+        field(next, 0x04) = prev;
+
+        // Tear down the payload embedded at node+0x08, then free the node.
+        ext_00499BA0(ptr(node + 0x08));
+        ext_006A5C5C(ptr(node));
+
+        field(thisAddr, 0x08) -= 1;
+        node = next;
+    }
+}
+} // namespace lift_0049EB50

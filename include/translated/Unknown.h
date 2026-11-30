@@ -423,6 +423,7 @@ struct Unknown_Fields {
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    linked  (evidence: 0x006BA780, 0x006BDAF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    listB_prev  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 list_head  (evidence: 0x0049EB50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    list_sentinel  (evidence: 0x0049D1C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    m01  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    m_begin  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x4
@@ -561,7 +562,7 @@ struct Unknown_Fields {
     // +0x8   int32_t                  childCountA  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    child_b  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  chunkSize  (evidence: 0x007BFC90) // CONFLICT: multiple definitions at +0x8
-    // +0x8   int32_t                  count  (evidence: 0x006FD870, 0x006FDC30, 0x00729A00, 0x007B2340) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  count  (evidence: 0x0049EB50, 0x006FD870, 0x006FDC30, 0x00729A00, 0x007B2340) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 count  (evidence: 0x007D48A0, 0x007D8470, 0x007D9610, 0x0085A370) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  cursor  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::string*             dst  (evidence: 0x006408F0) // CONFLICT: multiple definitions at +0x8
