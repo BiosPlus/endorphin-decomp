@@ -1695,3 +1695,33 @@ uintptr_t fn_004FAEC0(void* self) {
     return reinterpret_cast<TargetFn>(target_vtable[22])(target);
 }
 } // namespace lift_004FAEC0
+
+// [0x004FAE70] VMCSModes::DefaultImplementation::vfunc_35 (36 bytes)
+namespace lift_004FAE70 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, int index);
+
+// @name VMCSModes::DefaultImplementation::vfunc_35
+// @class VMCSModes::DefaultImplementation
+// @summary Calls virtual slot 61 (+0xf4) on self, then runs ReleaseAndStopTimer on the object at self->+0x8->+0x14, then selects index 1 on the object at self->+0x4 via selectIndexAndDispatch.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+void fn_004FAE70(void* self) {
+    // Virtual call: vtable slot 61 (0xf4) with self as the thiscall receiver (ecx).
+    void* vtable = lift_field<void*>(self, 0x00);
+    uintptr_t slot = lift_field<uintptr_t>(vtable, 0xf4);
+    reinterpret_cast<void (*)(void*)>(slot)(self);
+
+    // ReleaseAndStopTimer on this->delegate_0x8->field_0x14.
+    void* delegate = lift_field<void*>(self, 0x08);
+    void* inner = lift_field<void*>(delegate, 0x14);
+    ext_00472350(inner);
+
+    // selectIndexAndDispatch(index = 1) on this->field_0x04 (pushed as stack arg).
+    void* target = lift_field<void*>(self, 0x04);
+    ext_004667A0(target, 1);
+}
+} // namespace lift_004FAE70
