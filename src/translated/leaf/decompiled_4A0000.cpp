@@ -7377,3 +7377,100 @@ void fn_004AC270(void* self) {
     }
 }
 } // namespace lift_004AC270
+
+// [0x004AC750]
+namespace lift_004AC750 {
+extern void ext_004C32A0(void* self, void* arg0);
+extern void* ext_004EC4A0(void* self);
+extern void* ext_004ED750(void* self);
+extern void __fastcall ext_004A9A70(void* self, void* /*edx*/, void* arg0);
+extern void ext_004AC270(void* self);
+
+extern void* mem_00924FE0;
+extern void* mem_00924FE8;
+
+// @name Unknown::copyConstructFromOther_004AC750
+// @class Unknown
+// @summary Copy-initializes a derived object from another instance: runs base copy ctor ext_004C32A0, installs vtables, initializes subobjects (RB-tree head at +0x188, two std::string fields, and sub-objects at +0x364), copies scalar and string fields from the source, then calls ext_004A9A70 and ext_004AC270 to finish setup.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x158 uint32_t vtable_0x158
+// @field Unknown +0x180 void* rbtree_head_ptr
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x2F0 uint32_t field_0x2F0
+// @field Unknown +0x2F4 uint32_t field_0x2F4
+// @field Unknown +0x2F8 uint32_t field_0x2F8
+// @field Unknown +0x2FC uint32_t field_0x2FC
+// @field Unknown +0x300 uint32_t field_0x300
+// @field Unknown +0x304 uint32_t field_0x304
+// @field Unknown +0x308 uint32_t field_0x308
+// @field Unknown +0x30C void field_0x30C
+// @field Unknown +0x328 void field_0x328
+// @field Unknown +0x344 void field_0x344
+// @field Unknown +0x360 uint8_t field_0x360
+// @field Unknown +0x364 void field_0x364
+// @field Unknown +0x3CC uint32_t field_0x3CC
+// @field Unknown +0x3D0 uint32_t field_0x3D0
+// @field Unknown +0x3D4 uint32_t field_0x3D4
+// @field Unknown +0x3DC uint32_t field_0x3DC
+// @field Unknown +0x3E0 uint32_t field_0x3E0
+// @field Unknown +0x3E4 uint32_t field_0x3E4
+void* fn_004AC750(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* src = static_cast<uint8_t*>(arg);
+
+    ext_004C32A0(self, arg);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00941D44u;
+    lift_field<uint32_t>(self, 0x04) = 0x00941CFCu;
+    lift_field<uint32_t>(self, 0x08) = 0x00941CBCu;
+    lift_field<uint32_t>(self, 0x0C) = 0x00941C6Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x00941C54u;
+    lift_field<uint32_t>(self, 0x154) = 0x00941C44u;
+    lift_field<uint32_t>(self, 0x158) = 0x00941C18u;
+
+    lift_field<void*>(self, 0x180) = base + 0x188;
+    lift_field<uint32_t>(self, 0x184) = 0u;
+
+    ext_004EC4A0(base + 0x188);
+
+    lift_field<uint32_t>(self, 0x2F0) = 0u;
+    lift_field<uint32_t>(self, 0x2F4) = 0u;
+    lift_field<uint32_t>(self, 0x2F8) = 0u;
+    lift_field<uint32_t>(self, 0x2FC) = 0u;
+    lift_field<uint32_t>(self, 0x300) = 0u;
+
+    lift_field<uint32_t>(self, 0x304) = lift_field<uint32_t>(arg, 0x304);
+    lift_field<uint32_t>(self, 0x308) = lift_field<uint32_t>(arg, 0x308);
+
+    using StringCopyCtorFn = void(__thiscall*)(void*, void*);
+    auto string_copy_ctor = *reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0);
+    string_copy_ctor(base + 0x30C, src + 0x30C);
+
+    using StringDefaultCtorFn = void(__thiscall*)(void*);
+    auto string_default_ctor = *reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8);
+    string_default_ctor(base + 0x328);
+    string_default_ctor(base + 0x344);
+
+    lift_field<uint8_t>(self, 0x360) = 0u;
+
+    ext_004ED750(base + 0x364);
+
+    lift_field<uint32_t>(self, 0x3CC) = 0u;
+    lift_field<uint32_t>(self, 0x3D0) = 0u;
+    lift_field<uint32_t>(self, 0x3D4) = 0u;
+    lift_field<uint32_t>(self, 0x3DC) = 0u;
+    lift_field<uint32_t>(self, 0x3E0) = 0u;
+    lift_field<uint32_t>(self, 0x3E4) = 0u;
+
+    ext_004A9A70(self, nullptr, src + 0x328);
+
+    ext_004AC270(self);
+
+    return self;
+}
+} // namespace lift_004AC750
