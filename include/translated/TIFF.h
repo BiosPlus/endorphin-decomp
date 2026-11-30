@@ -11,7 +11,7 @@ struct TIFF_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150)
     // +0x28  uint32_t                 image_length  (evidence: 0x00798150)
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
-    // +0x4E  uint16_t                 td_samplesperpixel  (evidence: 0x007BA270)
+    // +0x4E  uint16_t                 td_samplesperpixel  (evidence: 0x007BA270, 0x007BA300)
     // +0x50  uint32_t                 rows_per_strip  (evidence: 0x00798150)
     // +0xC8  uint32_t                 strips_per_image  (evidence: 0x00798150)
     // +0xCC  uint32_t                 num_strips  (evidence: 0x00798150)
