@@ -3124,3 +3124,44 @@ uint32_t __thiscall fn_005442D0(void* self) {
     return post(child);
 }
 } // namespace lift_005442D0
+
+// [0x00545540] sub_00545540 (167 bytes)
+namespace lift_00545540 {
+// Known callee 0x00540130: Unknown::dtor_00540130 (Destroys the embedded object at +0x98 and then runs the owner's post-destruction hook sub_00543320.)
+extern void __fastcall ext_00540130(void* self);
+// Known callee 0x00543320: sub_00543320 (Stores address of mem_009560E4 into field at offset +0x0.)
+extern void __fastcall ext_00543320(void* self);
+// Known callee 0x00544BE0: ResetSubobjectAndFinalize_00544BE0 (Calls the helper on the subobject at this+0x98 with state 0, then calls the helper on this with state -1.)
+extern void __fastcall ext_00544BE0(void* self);
+// Known callee 0x005450C0: RotateTool::~RotateTool (Non-deleting destructor body: destroys the subobject at +0xB8, destroys the QuadricRenderer at +0x98, then resets the object's vtable pointer at +0x0.)
+extern void __fastcall ext_005450C0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(DWORD arg);
+
+// @name Unknown::ResetAndInitSubobjects_00545540
+// @class Unknown
+// @summary Sets the object's vtable and embedded-subobject vtable, releases the handle at +0x340 if set, zeroes the handle fields, then initializes the subobjects at +0x254, +0x16C, +0xA4 and finally runs the post-init hook.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x98 void* embedded_vtable
+// @field Unknown +0x340 DWORD field_0x340
+// @field Unknown +0x344 DWORD field_0x344
+// @field Unknown +0x348 DWORD field_0x348
+void fn_00545540(void* self) {
+    lift_field<DWORD>(self, 0x00) = 0x0095688C;
+    lift_field<DWORD>(self, 0x98) = 0x0095678C;
+
+    DWORD handle = lift_field<DWORD>(self, 0x340);
+    if (handle != 0) {
+        ext_006A5C5C(handle);
+    }
+
+    lift_field<DWORD>(self, 0x340) = 0;
+    lift_field<DWORD>(self, 0x344) = 0;
+    lift_field<DWORD>(self, 0x348) = 0;
+
+    ext_00540130(static_cast<uint8_t*>(self) + 0x254);
+    ext_005450C0(static_cast<uint8_t*>(self) + 0x16C);
+    ext_00544BE0(static_cast<uint8_t*>(self) + 0xA4);
+    ext_00543320(self);
+}
+} // namespace lift_00545540
