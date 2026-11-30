@@ -8215,3 +8215,90 @@ void __thiscall fn_00666570(void* self, void* node) {
     }
 }
 } // namespace lift_00666570
+
+// [0x00661F70]
+namespace lift_00661F70 {
+extern void* mem_00925134;
+extern void __thiscall ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name SeekListIteratorAndNotify
+// @summary Advances or rewinds a checked list iterator to match a target int32 key, sets dirty flag, and dispatches notification
+// @field Self +0x00 uint8_t dirtyFlag
+// @field Self +0x04 void* owner
+// @field Self +0x08 void* container
+// @field Self +0x0c void* nodePtr
+// @field Self +0x38 uint8_t notifier
+void __thiscall fn_00661F70(void* self, int32_t targetKey) {
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto check_deref = [&]() {
+        void* cont = lift_field<void*>(self, 0x08);
+        if (!cont) {
+            invalid_param();
+            cont = lift_field<void*>(self, 0x08);
+        }
+        void* node = lift_field<void*>(self, 0x0c);
+        if (node == lift_field<void*>(cont, 0x04)) {
+            invalid_param();
+        }
+    };
+
+    check_deref();
+    void* cur = lift_field<void*>(self, 0x0c);
+    if (targetKey > lift_field<int32_t>(cur, 0x08)) {
+        void* owner = lift_field<void*>(self, 0x04);
+        void* head = lift_field<void*>(owner, 0x64);
+        void* expectedCont = static_cast<uint8_t*>(owner) + 0x60;
+        void* lastNode = lift_field<void*>(head, 0x04);
+        if (lastNode == head) {
+            invalid_param();
+        }
+
+        while (true) {
+            void* cont = lift_field<void*>(self, 0x08);
+            if (!cont || cont != expectedCont) {
+                invalid_param();
+            }
+            if (lift_field<void*>(self, 0x0c) == lastNode) {
+                break;
+            }
+            check_deref();
+            if (targetKey <= lift_field<int32_t>(lift_field<void*>(self, 0x0c), 0x08)) {
+                break;
+            }
+            check_deref();
+            void* next = lift_field<void*>(lift_field<void*>(self, 0x0c), 0x00);
+            lift_field<void*>(self, 0x0c) = next;
+        }
+    } else {
+        while (true) {
+            void* owner = lift_field<void*>(self, 0x04);
+            void* head = lift_field<void*>(owner, 0x64);
+            void* firstNode = lift_field<void*>(head, 0x00);
+            void* cont = lift_field<void*>(self, 0x08);
+            void* expectedCont = static_cast<uint8_t*>(owner) + 0x60;
+            if (!cont || cont != expectedCont) {
+                invalid_param();
+            }
+            if (lift_field<void*>(self, 0x0c) == firstNode) {
+                break;
+            }
+            check_deref();
+            if (targetKey >= lift_field<int32_t>(lift_field<void*>(self, 0x0c), 0x08)) {
+                break;
+            }
+            cont = lift_field<void*>(self, 0x08);
+            if (!cont) {
+                invalid_param();
+            }
+            void* prev = lift_field<void*>(lift_field<void*>(self, 0x0c), 0x04);
+            lift_field<void*>(self, 0x0c) = prev;
+            if (prev == lift_field<void*>(lift_field<void*>(self, 0x08), 0x04)) {
+                invalid_param();
+            }
+        }
+    }
+
+    lift_field<uint8_t>(self, 0x00) = 1;
+    ext_00466BA0(static_cast<uint8_t*>(self) + 0x38, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
+}
+} // namespace lift_00661F70
