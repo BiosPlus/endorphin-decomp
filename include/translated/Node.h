@@ -106,6 +106,7 @@ struct Node_Fields {
     // +0x2C  uint32_t                 field_0x2C  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    field_0x2c  (evidence: 0x00679590) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  Node*                    nextChild  (evidence: 0x007DB780, 0x007DC600) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    nextChild  (evidence: 0x007DC440) // CONFLICT: multiple definitions at +0x2C
     // +0x30  std::string              field_0x30  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 field_0x30  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t[16]              field_0x30  (evidence: 0x00677C70) // CONFLICT: multiple definitions at +0x30
@@ -113,6 +114,7 @@ struct Node_Fields {
     // +0x34  Node*                    childList  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 field_0x34  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    field_0x34  (evidence: 0x00679590) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    firstChild  (evidence: 0x007DC440) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t                  flags  (evidence: 0x006FAC10, 0x006FAD00) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint8_t                  color  (evidence: 0x00475E50, 0x004ADB20, 0x0056EE50, 0x005A0000, 0x005AD1F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 field_0x38  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x38
@@ -127,8 +129,9 @@ struct Node_Fields {
     // +0x40  void*                    next  (evidence: 0x007205F0) // CONFLICT: multiple definitions at +0x40
     // +0x44  uint8_t[0x38]            extentAndTreeNode  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x44
     // +0x44  NodeList*                list  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x44
+    // +0x44  void*                    list  (evidence: 0x007DC440) // CONFLICT: multiple definitions at +0x44
     // +0x48  void*                    field_0x48  (evidence: 0x004EFDB0) // CONFLICT: multiple definitions at +0x48
-    // +0x48  float*                   matrix  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x48
+    // +0x48  float*                   matrix  (evidence: 0x007DC440, 0x007DC600) // CONFLICT: multiple definitions at +0x48
     // +0x4C  float                    field_0x4c  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  std::string              field_0x4c  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x4C
     // +0x50  float                    field_0x50  (evidence: 0x007F0990)

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cfenv>
 #include <cmath>
+#include <cstring>
 
 // [0x007D8850]
 namespace lift_007D8850 {
@@ -4058,3 +4059,115 @@ extern void __cdecl sub_007DFF50(
     }
 }
 } // namespace lift_007DFF50
+
+// [0x007DC440]
+namespace lift_007DC440 {
+// Boilerplate frame probe and stack-cookie check (referenced, not called).
+extern void ext_006A6EC0();
+extern void ext_006A745E();
+extern const uint32_t mem_00AA7E40;
+
+// Known callees
+extern uint32_t ext_007C6F60(void* self);
+extern uint32_t ext_007D5AE0(void* p);
+extern uint32_t ext_007DB720(void* self);
+extern int ext_007D5BD0(const void* a, const void* b);
+extern void ext_007DEB50(float* out, const float* a, const float* b);
+extern void ext_007DB640(const float* src, const float* m, float* out);
+extern uint32_t ext_007F65D0(void* pair, float arg1, uint32_t* out);
+
+// @name hitTestNodePairList_007DC440
+// @class NodePair
+// @summary Walks the node chain of self->obj0, tests AABB overlap against self->obj1, transforms points and dispatches element pair hit-tests, updating out with the closest hit.
+// @field NodePair +0x00 void* obj0
+// @field NodePair +0x04 void* obj1
+// @field NodePair +0x0c uint32_t field_0x0c
+// @field Node +0x2c void* nextChild
+// @field Node +0x34 void* firstChild
+// @field Node +0x44 void* list
+// @field Node +0x48 float* matrix
+// @field NodeList +0x10 float* matrices
+// @field NodeList +0x14 int32_t* flags
+// @field NodeList +0x1c int32_t count
+// @field HitRecord +0x00 void* owner
+// @field HitRecord +0x04 float distance
+// @field HitRecord +0x08 void* node
+// @field HitRecord +0x0c uint32_t field_0x0c
+int fn_007DC440(void* self, float maxDist, void* out) {
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    (void)&mem_00AA7E40;
+
+    uint32_t hitZeroCount = 0;
+    void* obj0 = *reinterpret_cast<void**>(self);
+    void* obj0_plus_0x44 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F60(obj0)));
+    unsigned char* list = reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(ext_007D5AE0(obj0_plus_0x44)));
+
+    *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(out) + 0x4) = maxDist;
+    *reinterpret_cast<void**>(out) = self;
+
+    alignas(16) float scratch[16];
+    alignas(16) unsigned char frame[0x80];
+    alignas(16) float localVec3[4] = {};
+
+    std::memcpy(frame, obj0, 0x80);
+    *reinterpret_cast<float**>(frame + 0x18) = localVec3;
+    *reinterpret_cast<uint32_t*>(frame + 0x28) = 0;
+
+    void* obj1 = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x4);
+    uint32_t field_0x0c = *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(self) + 0xc);
+
+    uint32_t localPair[4] = {};
+    localPair[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame));
+    localPair[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj1));
+    localPair[3] = field_0x0c;
+
+    void* obj1_plus_0x44 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F60(obj1)));
+    const float* obj0_vec = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007DB720(obj0)));
+
+    unsigned char* curNode = *reinterpret_cast<unsigned char**>(reinterpret_cast<unsigned char*>(obj0_plus_0x44) + 0x34);
+    int32_t count = *reinterpret_cast<int32_t*>(list + 0x1c);
+    int32_t* flags = *reinterpret_cast<int32_t**>(list + 0x14);
+    unsigned char* matrices = *reinterpret_cast<unsigned char**>(list + 0x10);
+
+    uint32_t outRec[4] = {};
+    outRec[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(localPair));
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (flags[i] != 0 && ext_007D5BD0(obj1_plus_0x44, curNode) != 0) {
+            std::memcpy(frame + 0x44, curNode, 0x38);
+            const float* matI = reinterpret_cast<const float*>(matrices + static_cast<size_t>(i) * 0x40);
+            if (*reinterpret_cast<uint32_t*>(frame + 0x48) == 0) {
+                const float* matA = *reinterpret_cast<const float**>(reinterpret_cast<unsigned char*>(obj0_plus_0x44) + 0x4);
+                ext_007DEB50(scratch, matA, matI);
+                *reinterpret_cast<float**>(frame + 0x48) = scratch;
+            }
+            ext_007DB640(obj0_vec, matI, localVec3);
+
+            uint32_t res = ext_007F65D0(localPair, maxDist, outRec);
+            if (res == 0) {
+                hitZeroCount += 1;
+            }
+
+            float outDist = *reinterpret_cast<float*>(&outRec[1]);
+            float* bestDist = reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(out) + 0x4);
+            if (outDist < *bestDist) {
+                *bestDist = outDist;
+                *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(out) + 0x8) = curNode;
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(out) + 0xc) = outRec[3];
+            }
+        }
+        curNode = *reinterpret_cast<unsigned char**>(curNode + 0x2c);
+    }
+
+    if (hitZeroCount != 0) {
+        return 2;
+    }
+
+    float bestDist = *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(out) + 0x4);
+    if (maxDist > bestDist) {
+        return 1;
+    }
+    return 0;
+}
+} // namespace lift_007DC440
