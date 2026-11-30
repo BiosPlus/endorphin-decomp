@@ -2166,3 +2166,35 @@ void fn_007DB560(const float* a, const float* b, float* out) {
     out[8] = a[6] * b[2] + a[7] * b[5] + a[8] * b[8];
 }
 } // namespace lift_007DB560
+
+// [0x007DBA20] sub_007DBA20 (166 bytes)
+namespace lift_007DBA20 {
+// Known callee 0x007DB560: mat3x3_multiply_007DB560 (row-major 3x3 product out = a * b)
+extern void ext_007DB560(const float* a, const float* b, float* out);
+
+// @name mat3x3_sandwich_007DBA20
+// @class Mat3x3
+// @summary out = self * (a * transpose(self)) for row-major 3x3 float matrices (a = arg1, out = arg2)
+// @field Mat3x3 +0x00 float field_0x00
+// @field Mat3x3 +0x04 float field_0x04
+// @field Mat3x3 +0x08 float field_0x08
+// @field Mat3x3 +0x0c float field_0x0c
+// @field Mat3x3 +0x10 float field_0x10
+// @field Mat3x3 +0x14 float field_0x14
+// @field Mat3x3 +0x18 float field_0x18
+// @field Mat3x3 +0x1c float field_0x1c
+// @field Mat3x3 +0x20 float field_0x20
+void fn_007DBA20(const float* self, const float* a, float* out) {
+    // Transpose self (row-major 3x3) into a temporary.
+    float transposed[9];
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            transposed[r * 3 + c] = self[c * 3 + r];
+        }
+    }
+
+    float tmp[9];
+    ext_007DB560(a, transposed, tmp);
+    ext_007DB560(self, tmp, out);
+}
+} // namespace lift_007DBA20
