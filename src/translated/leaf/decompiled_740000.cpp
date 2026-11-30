@@ -1035,3 +1035,46 @@ extern unsigned char __fastcall fn_00747FD0(void* self, void* edx, void* arg) {
 }
 } // namespace lift_00747F00
 } // namespace lift_00747FD0
+
+// [0x0074AE40] sub_0074AE40 (175 bytes)
+namespace lift_0074AE40 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+// @name Unknown::ctor_0074AE40
+// @class Unknown
+// @summary Initializes the object: sets two flag bytes, stores the two int args at +0x08/+0x0C and the third at +0x10, runs InitClampedMin1 on three embedded sub-objects at +0x14/+0x2C/+0x44 with self-referential list pointers at +0x28/+0x40/+0x58, sets +0x02 from the third arg, and returns this.
+// @field Unknown +0x00 uint8_t flag0
+// @field Unknown +0x01 uint8_t flag1
+// @field Unknown +0x02 uint8_t flag2
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x28 void* selfNode0
+// @field Unknown +0x40 void* selfNode1
+// @field Unknown +0x58 void* selfNode2
+void* fn_0074AE40(void* self, int32_t a, int32_t b, int32_t c) {
+    lift_field<uint8_t>(self, 0x00) = 1;
+    lift_field<uint8_t>(self, 0x01) = 1;
+    lift_field<int32_t>(self, 0x04) = 0;
+    lift_field<int32_t>(self, 0x08) = b;
+    lift_field<int32_t>(self, 0x0C) = c;
+    lift_field<int32_t>(self, 0x10) = a;
+
+    // Sub-object at +0x14: init, then self-node pointer at its +0x14 (= this+0x28) -> its +0x10.
+    ext_006D2130(static_cast<unsigned char*>(self) + 0x14, 0x10, 4);
+    lift_field<void*>(self, 0x28) = static_cast<unsigned char*>(self) + 0x24;
+
+    // Sub-object at +0x2C.
+    ext_006D2130(static_cast<unsigned char*>(self) + 0x2C, 0x10, 4);
+    lift_field<void*>(self, 0x40) = static_cast<unsigned char*>(self) + 0x3C;
+
+    // Sub-object at +0x44.
+    ext_006D2130(static_cast<unsigned char*>(self) + 0x44, 0x10, 4);
+    lift_field<void*>(self, 0x58) = static_cast<unsigned char*>(self) + 0x54;
+
+    lift_field<uint8_t>(self, 0x02) = (c != 0) ? 1 : 0;
+    return self;
+}
+} // namespace lift_0074AE40
