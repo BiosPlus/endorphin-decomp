@@ -4696,3 +4696,66 @@ int32_t __thiscall fn_006AB710(void* self, void* pWnd, uint32_t nHitTest, uint32
     return ext_006A5EA8(self, pWnd, nHitTest, message);
 }
 } // namespace lift_006AB710
+
+// [0x006ABE30]
+namespace lift_006ABE30 {
+// @name TreeListView::expandOrCollapseItem
+// @class TreeListView
+// @summary Expands or collapses a tree-list item, updating child links, scroll/layout state, and invalidating the window.
+// @field TreeListView +0x20 HWND hwnd
+// @field TreeListView +0x54 void* firstVisibleItem
+// @field TreeListView +0x5c void* rootItem
+
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+    uint8_t __thiscall ext_006AF840(void* self);
+    uint8_t __thiscall ext_006AEC90(void* self);
+    uint32_t __thiscall ext_006AD120(void* self);
+    void __thiscall ext_006A7E00(void* self, void* item, uint32_t arg);
+    void __thiscall ext_006AA2E0(void* self);
+    void* __thiscall ext_006A7D80(void* self, void* item, uint8_t flag);
+    void __thiscall ext_006AD080(void* self, void* arg);
+    void __thiscall ext_006AD070(void* self, uint32_t arg);
+    uint8_t __thiscall ext_006AD130(void* self, void* target);
+    void __thiscall ext_006AB410(void* self, int32_t width, int32_t height);
+
+    extern int32_t (__stdcall *mem_0092566C)(void* hwnd, Rect32* rect);
+    extern int32_t (__stdcall *mem_00925688)(void* hwnd, const void* rect, int32_t erase);
+
+void __thiscall fn_006ABE30(void* self, void* item) {
+    if (!ext_006AF840(item)) {
+        return;
+    }
+
+    if (ext_006AEC90(item)) {
+        uint32_t field20 = ext_006AD120(item);
+        ext_006A7E00(self, item, field20);
+        ext_006AA2E0(self);
+    } else {
+        void* target = ext_006A7D80(self, item, 1);
+        void* target_field20 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(target)));
+        ext_006AD080(target_field20, item);
+        ext_006AD070(item, ext_006AD120(target));
+
+        if (ext_006AD120(target) == 0) {
+            lift_field<void*>(self, 0x5c) = item;
+        }
+
+        if (ext_006AD130(lift_field<void*>(self, 0x54), item)) {
+            lift_field<void*>(self, 0x54) = item;
+        }
+
+        Rect32 rect{};
+        mem_0092566C(lift_field<void*>(self, 0x20), &rect);
+        ext_006AB410(self, rect.right - rect.left, rect.bottom - rect.top);
+    }
+
+    mem_00925688(lift_field<void*>(self, 0x20), nullptr, 1);
+}
+} // namespace lift_006ABE30
