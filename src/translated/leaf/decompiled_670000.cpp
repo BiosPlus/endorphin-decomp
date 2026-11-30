@@ -7162,3 +7162,64 @@ void fn_00679140(void* self, void* key, void* out) {
     }
 }
 } // namespace lift_00679140
+
+// [0x00677D40]
+namespace lift_00677D40 {
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30
+extern void* ext_004AFF30(void* self, const void* src);
+// Known callee 0x004F0340: Unknown::eraseRange8 (owner class not yet identified)
+extern uint8_t** ext_004F0340(void* self, uint8_t** out, uint8_t* sentinelA,
+                                  uint8_t* first, uint8_t* sentinelB, uint8_t* last);
+// Callee 0x00661650 (35B): converts a DWORD via a temporary object at self
+extern uint32_t ext_00661650(void* self, uint32_t value);
+// Known callee 0x004AF570: Unknown::pushBack_004AF570
+extern void ext_004AF570(void* self, uint32_t value);
+// Callee 0x00493D90 (1B): temporary-object cleanup (AddCharacterDialog::vfunc_3)
+extern void ext_00493D90(void* self);
+// IAT slot for _invalid_parameter_noinfo (MSVCR80)
+extern void* mem_00925134;
+
+static void invalid_parameter_noinfo() {
+    using FP = void (*)();
+    (*reinterpret_cast<FP*>(&mem_00925134))();
+}
+
+// @name Unknown::rebuildFromSource_00677D40
+// @class Unknown
+// @summary Copy-assigns src into the u32 vector at +0x30, clears the 8-byte-element vector at +0x20, then pushes a value converted via ext_00661650 for each element of the +0x30 vector.
+// @field Unknown +0x24 uint8_t* field_0x24
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x34 uint8_t* field_0x34
+// @field Unknown +0x38 uint8_t* field_0x38
+void fn_00677D40(void* self, const void* src) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_004AFF30(base + 0x30, src);
+
+    // Clear vector A (self+0x20): erase [first, end).
+    uint8_t* firstA = lift_field<uint8_t*>(self, 0x24);
+    uint8_t* endA = lift_field<uint8_t*>(self, 0x28);
+    if (!(firstA <= endA)) {
+        invalid_parameter_noinfo();
+    }
+    uint8_t* outPair[2] = {nullptr, nullptr};
+    ext_004F0340(base + 0x20, outPair, base + 0x20, firstA, base + 0x20, endA);
+
+    // Walk vector B (self+0x30), transforming and pushing each element into A.
+    uint8_t* firstB = lift_field<uint8_t*>(self, 0x34);
+    if (!(firstB <= lift_field<uint8_t*>(self, 0x38))) {
+        invalid_parameter_noinfo();
+    }
+    uint8_t* cur = firstB;
+    while (cur != lift_field<uint8_t*>(self, 0x38)) {
+        if (!(cur < lift_field<uint8_t*>(self, 0x38))) {
+            invalid_parameter_noinfo();
+        }
+        uint32_t value = *reinterpret_cast<uint32_t*>(cur);
+        uint8_t tmp[16] = {};
+        uint32_t converted = ext_00661650(tmp, value);
+        ext_004AF570(base + 0x20, converted);
+        ext_00493D90(tmp);
+        cur += 4;
+    }
+}
+} // namespace lift_00677D40
