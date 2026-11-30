@@ -4417,3 +4417,25 @@ void fn_00789AD0(void* self) {
     ext_00782D20(array);
 }
 } // namespace lift_00789AD0
+
+// [0x0078ABA0] sub_0078ABA0 (48 bytes)
+namespace lift_0078ABA0 {
+// Known callee 0x00789AD0: Unknown::releaseEntriesAndReset (Releases the child at +0x3C, frees the +0x24 buffer if owned, releases each indexed entry, then resets the +0x04 owned array.)
+extern void ext_00789AD0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+
+// @name Unknown::releaseChildAndClear
+// @class Unknown
+// @summary Releases the child object at +0x3C (if non-null), passes it to the MFC80 free thunk, clears the slot, and returns this.
+// @field Unknown +0x3C void* child
+void* fn_0078ABA0(void* self) {
+    void* child = lift_field<void*>(self, 0x3C);
+    if (child != nullptr) {
+        ext_00789AD0(child);
+        ext_006A5C5C(child);
+    }
+    lift_field<void*>(self, 0x3C) = nullptr;
+    return self;
+}
+} // namespace lift_0078ABA0
