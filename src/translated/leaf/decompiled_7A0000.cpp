@@ -2208,3 +2208,97 @@ void fn_007A3170(void* obj) {
     lift_field<uint32_t>(base, 0x80) = 0;
 }
 } // namespace lift_007A3170
+
+// [0x007AF240]
+namespace lift_007AF240 {
+uint32_t ext_007AF200(const void* self);
+
+// @name Unknown::ComputeImageByteSize
+// @class Unknown
+// @summary Computes total byte size of an image/surface (row bytes * height * depth), with padded block-aligned path for mode 1 / format 6.
+// @field Unknown +0x0c uint32_t flags
+// @field Unknown +0x30 uint32_t width
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t depth
+// @field Unknown +0x40 uint16_t bits_per_unit
+// @field Unknown +0x46 uint16_t format
+// @field Unknown +0x72 uint16_t mode
+// @field Unknown +0xe4 uint16_t block_w
+// @field Unknown +0xe6 uint16_t block_h
+uint32_t fn_007AF240(const void* self, uint32_t height)
+{
+    const uint8_t* p = static_cast<const uint8_t*>(self);
+    auto u32 = [&](size_t o) { return *reinterpret_cast<const uint32_t*>(p + o); };
+    auto u16 = [&](size_t o) { return *reinterpret_cast<const uint16_t*>(p + o); };
+
+    uint32_t width = u32(0x30);
+    if (u32(0x34) == 0 || width == 0 || u32(0x38) == 0)
+        return 0;
+
+    if (u16(0x72) == 1 && u16(0x46) == 6 && (u32(0x0c) & 0x4000) == 0) {
+        uint32_t bw = u16(0xe4);
+        uint32_t bh = u16(0xe6);
+        uint32_t cols = (bw + width - 1) / bw;
+        uint32_t ecx = cols * u16(0x40);
+        uint32_t rows = (bh + height - 1) / bh;
+        ecx *= bw;
+        ecx = (ecx + 7) >> 3;
+        rows *= bh;
+        uint32_t area = bh * bw;
+        ecx *= rows;
+        uint32_t q = ecx / area;
+        ecx = ecx + 2 * q;
+        return u32(0x38) * ecx;
+    }
+
+    uint32_t row = ext_007AF200(self);
+    return u32(0x38) * (row * height);
+}
+} // namespace lift_007AF240
+
+// [0x007AF800] sub_007AF800 (176 bytes)
+namespace lift_007AF800 {
+// @name VTableObject::installCallbacks
+// @class VTableObject
+// @summary Fills a table of data/function pointers in the object and clears bit 8 of the flags at +0xC.
+// @field VTableObject +0x0C uint32_t flags
+// @field VTableObject +0x18C uint32_t field_0x18C
+// @field VTableObject +0x190 uint32_t field_0x190
+// @field VTableObject +0x194 uint32_t field_0x194
+// @field VTableObject +0x198 uint32_t field_0x198
+// @field VTableObject +0x19C uint32_t field_0x19C
+// @field VTableObject +0x1A0 uint32_t field_0x1A0
+// @field VTableObject +0x1A4 uint32_t field_0x1A4
+// @field VTableObject +0x1A8 uint32_t field_0x1A8
+// @field VTableObject +0x1AC uint32_t field_0x1AC
+// @field VTableObject +0x1B0 uint32_t field_0x1B0
+// @field VTableObject +0x1B4 uint32_t field_0x1B4
+// @field VTableObject +0x1B8 uint32_t field_0x1B8
+// @field VTableObject +0x1BC uint32_t field_0x1BC
+// @field VTableObject +0x1C0 uint32_t field_0x1C0
+// @field VTableObject +0x1C4 uint32_t field_0x1C4
+// @field VTableObject +0x1C8 uint32_t field_0x1C8
+void fn_007AF800(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    auto w = [p](uint32_t off, uint32_t v) { *reinterpret_cast<uint32_t*>(p + off) = v; };
+    uint32_t flags = *reinterpret_cast<uint32_t*>(p + 0xC);
+    w(0x18C, 0x71de50);
+    w(0x194, 0x71de50);
+    w(0x19C, 0x71de50);
+    w(0x1B8, 0x6d80a0);
+    w(0x1C0, 0x6d80a0);
+    w(0x190, 0x71de50);
+    flags &= ~0x100u;
+    w(0x1A0, 0x7af730);
+    w(0x1A8, 0x7af7a0);
+    w(0x1B0, 0x7af7c0);
+    w(0x198, 0x71de50);
+    w(0x1A4, 0x7af640);
+    w(0x1AC, 0x7af6f0);
+    w(0x1B4, 0x7af710);
+    w(0x1BC, 0x7af7e0);
+    w(0x1C4, 0x798800);
+    w(0x1C8, 0x7af310);
+    w(0x0C, flags);
+}
+} // namespace lift_007AF800
