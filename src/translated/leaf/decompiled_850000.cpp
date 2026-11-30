@@ -4120,3 +4120,51 @@ void fn_00859FC0(void* self, uint32_t index) {
     }
 }
 } // namespace lift_00859FC0
+
+// [0x0085DB40] sub_0085DB40 (336 bytes)
+namespace lift_0085DB40 {
+// Known callee 0x0085DC90: decryptWordsXor0x55 (Decrypts/deobfuscates an 88-word buffer in-place using a 16-bit key schedule.)
+extern void ext_0085DC90(uint16_t* data, uint16_t state);
+
+extern const uint8_t mem_00ABB260[256];
+extern const uint8_t mem_00AC02B4[25];
+
+// @name obfuscateSeedAndWriteTokenBytes
+// @summary Mixes three word args and one dword arg through the 0xABB260 byte table, decrypts a 176-byte scratch buffer via 0x85DC90, then writes a 25-byte constant prefix and 16 letter-encoded bytes to out.
+void fn_0085DB40(uint16_t a0, uint16_t a1, uint16_t a2, uint32_t a3, uint8_t* out) {
+    const uint16_t cx = static_cast<uint16_t>(a2 ^ 0x2203u);
+    const uint32_t edx = a3 ^ 0x31011964u;
+
+    // 88-word scratch buffer; only its first 8 bytes are seeded here.
+    uint16_t scratch[88];
+    uint8_t* buf = reinterpret_cast<uint8_t*>(scratch);
+
+    buf[0] = static_cast<uint8_t>(mem_00ABB260[(a1 >> 8) & 0xFF] ^
+                                  mem_00ABB260[(a0 >> 8) & 0xFF] ^
+                                  mem_00ABB260[a1 & 0xFF] ^
+                                  mem_00ABB260[a0 & 0xFF]);
+    buf[1] = mem_00ABB260[edx & 0xFF];
+    buf[2] = mem_00ABB260[cx & 0xFF];
+    buf[3] = mem_00ABB260[(edx >> 16) & 0xFF];
+    buf[4] = mem_00ABB260[(cx >> 8) & 0xFF];
+    buf[5] = mem_00ABB260[(edx >> 8) & 0xFF];
+    buf[6] = mem_00ABB260[(edx >> 24) & 0xFF];
+
+    const uint8_t sum = static_cast<uint8_t>((a0 & 0xFF) + (a1 & 0xFF) + (edx & 0xFF) + (cx & 0xFF));
+    const uint16_t key = sum;
+
+    ext_0085DC90(scratch, key);
+
+    // Constant 25-byte prefix (6 dwords + 1 byte in the original).
+    for (uint32_t i = 0; i < 25; ++i) {
+        out[i] = mem_00AC02B4[i];
+    }
+
+    // Encode 8 scratch bytes as 16 letters: low nibble -> 'a'+n, high nibble -> 'z'-n.
+    for (uint32_t k = 0; k < 8; ++k) {
+        const uint8_t b = buf[k];
+        out[8 + 2 * k] = static_cast<uint8_t>(0x61u + (b & 0x0Fu));
+        out[9 + 2 * k] = static_cast<uint8_t>(0x7Au - (b >> 4));
+    }
+}
+} // namespace lift_0085DB40
