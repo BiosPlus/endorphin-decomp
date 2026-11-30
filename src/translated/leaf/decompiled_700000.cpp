@@ -4927,3 +4927,44 @@ void fn_00704D00(void* self) {
     reinterpret_cast<void (*)(void*)>(&ext_006DC2C0)(self);
 }
 } // namespace lift_00704D00
+
+// [0x0070DAA0] sub_0070DAA0 (176 bytes)
+namespace lift_0070DAA0 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// SEH frame handler pushed by the prologue (boilerplate, not a call)
+extern void ext_008BC5B5();
+// IAT slot for MSVCR80!sprintf (called through the slot, not by name)
+extern void* mem_00925218;
+// Format string literal at 0x00AABE90 (contents not verified here)
+extern const char mem_00AABE90[];
+
+// @name Unknown::initFromFormattedIndex_0070DAA0
+// @class Unknown
+// @summary Builds a temporary Unknown; if n >= 0, formats n+1 into a 256-byte buffer and assigns it to the temp, then copies the temp into self via initOrCopy, destroys the temp, and returns self.
+void* fn_0070DAA0(void* self, int32_t n) {
+    using SprintfFn = int (*)(char*, const char*, ...);
+    (void)&ext_008BC5B5; // metadata-only: SEH handler address from the prologue
+
+    // Local temporary object (opaque here; 0x4C bytes of stack in the original)
+    alignas(8) uint8_t tmp[0x4C] = {};
+    char buf[0x100] = {};
+
+    ext_006B9D10(tmp);
+
+    if (n >= 0) {
+        (*reinterpret_cast<SprintfFn*>(&mem_00925218))(buf, mem_00AABE90, n + 1);
+        ext_006B9EC0(tmp, buf);
+    }
+
+    ext_006B9D20(self, tmp);
+    ext_006B9D70(tmp);
+    return self;
+}
+} // namespace lift_0070DAA0
