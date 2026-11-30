@@ -10298,3 +10298,26 @@ void* __thiscall fn_00660D10(void* self, void* table) {
     return self;
 }
 } // namespace lift_00660D10
+
+// [0x00663B30]
+namespace lift_00663B30 {
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+
+extern void ext_008B2BD5();
+extern void ext_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str);
+
+// @name getFileStem
+// @summary Extracts and returns the filename (without extension or directory) from a file path.
+std::string fn_00663B30(const char* path) {
+    (void)&ext_008B2BD5;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+    std::string drive;
+    std::string dir;
+    std::string fname;
+    std::string ext;
+    ext_00663580(path, &drive, &dir, &fname, &ext);
+    return fname;
+}
+} // namespace lift_00663B30
