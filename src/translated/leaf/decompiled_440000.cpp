@@ -6225,3 +6225,78 @@ void fn_00448DD0(void* self, uint32_t negate) {
     ord578(text_a);
 }
 } // namespace lift_00448DD0
+
+// [0x00447290]
+namespace lift_00447290 {
+// @name Unknown::initVtablesAndFontMembers_00447290
+// @class Unknown
+// @summary Runs base init, sets vtables and string-pointer fields, calls the 0x6A60B8 thunk, configures sub-objects and globals, sets colors, and returns self.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x1B8 uint8_t field_0x1B8
+
+extern void __fastcall ext_004545D0(void* self);
+extern void ext_006A60B8(void);
+extern void __fastcall ext_0045BBF0(void* self, int edx_unused);
+extern int32_t __cdecl ext_00594000(void);
+extern void __fastcall ext_004543F0(void* self, int edx_unused, void* arg);
+extern int32_t __cdecl ext_00468180(void);
+extern void __fastcall ext_00468F30(void* self);
+extern void __fastcall ext_0059AE20(void* self, int edx_unused);
+extern void __fastcall ext_00455F10(void* self, int edx_unused, uint32_t color);
+extern void __fastcall ext_00454BE0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_00454560(void* self, int edx_unused,
+                                    uint32_t a, uint32_t b, uint32_t c,
+                                    uint32_t d, uint32_t e);
+
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0CC;
+extern uint32_t mem_0093A0D4;
+extern uint32_t mem_0093A0D8;
+extern uint32_t mem_0093A0DC;
+extern uint32_t mem_0093A0E0;
+
+extern void* __fastcall fn_00447290(void* self, int edx_unused) {
+    char* base = reinterpret_cast<char*>(self);
+
+    ext_004545D0(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x144) = 0x009328B8u;
+    *reinterpret_cast<uint32_t*>(base + 0x148) = 0x009328CCu;
+    *reinterpret_cast<uint32_t*>(base + 0x14C) = 0x009328D4u;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x009328DCu;
+
+    *reinterpret_cast<uint32_t*>(base + 0x000) = 0x0093293Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x144) = 0x00932928u;
+    *reinterpret_cast<uint32_t*>(base + 0x148) = 0x00932920u;
+    *reinterpret_cast<uint32_t*>(base + 0x14C) = 0x00932918u;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x00932908u;
+
+    ext_006A60B8();
+
+    ext_0045BBF0(base + 0x15C, 0);
+    *reinterpret_cast<uint8_t*>(base + 0x1B8) = 0x01;
+
+    char* g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj = *reinterpret_cast<void**>(g + 0x2DC);
+    ext_004543F0(obj, 0, base + 0x144);
+
+    void* h = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    ext_00468F30(h);
+
+    char* g2 = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    ext_0059AE20(g2, 0);
+
+    ext_00455F10(self, 0, mem_0093A0C4);
+    ext_00454BE0(self, 0, mem_0093A0CC);
+
+    ext_00454560(self, 0,
+                 mem_0093A0DC, mem_0093A0E0, mem_0093A0D4,
+                 mem_0093A0D8, mem_0093A0C4);
+
+    return self;
+}
+} // namespace lift_00447290
