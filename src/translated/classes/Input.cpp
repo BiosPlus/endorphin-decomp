@@ -232,3 +232,84 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
     ext_00543220(static_cast<uint8_t*>(self) + 0x38, 1, 0);
 }
 } // namespace lift_005315F0
+
+// [0x005314D0]
+namespace lift_005314D0 {
+// @name Input::vfunc_0_off_C
+// @class Input
+// @summary SelectionListener::vfunc_0 for Input: updates cached selection state/type from single-item selection and notifies sub-objects.
+// @field Input +0x7e uint8_t field_0x7e
+// @field Input +0x7f uint8_t field_0x7f
+// @field Input +0x88 uint32_t field_0x88
+// @field Input +0x8c uint32_t field_0x8c
+// @field Input +0x90 uint32_t field_0x90
+// @field Input +0x94 uint8_t field_0x94
+
+
+extern void* __thiscall ext_00543210(void* self, void* arg0);
+extern void __thiscall ext_005311E0(void* self);
+extern void (*mem_00925134)();
+
+void __thiscall fn_005314D0(void* self, void* selection) {
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(s + 0x80) = *reinterpret_cast<uint32_t*>(s + 0x7c);
+
+    void** sel_vtbl = *reinterpret_cast<void***>(selection);
+    void* vec_b = reinterpret_cast<void*(__thiscall*)(void*)>(sel_vtbl[0x2c / 4])(selection);
+
+    sel_vtbl = *reinterpret_cast<void***>(selection);
+    void* vec_a = reinterpret_cast<void*(__thiscall*)(void*)>(sel_vtbl[0x0c / 4])(selection);
+
+    uintptr_t a_begin = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_a) + 0x04);
+    uintptr_t a_end = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_a) + 0x08);
+    uintptr_t b_begin = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x04);
+    uintptr_t b_end = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08);
+
+    if (a_begin != 0 && (static_cast<int32_t>(a_end - a_begin) >> 2) == 1 &&
+        b_begin != 0 && (static_cast<int32_t>(b_end - b_begin) >> 2) == 1) {
+        if (b_begin > b_end) {
+            mem_00925134();
+        }
+        if (b_begin >= *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08)) {
+            mem_00925134();
+        }
+        void* item = *reinterpret_cast<void**>(b_begin);
+        void** item_vtbl = *reinterpret_cast<void***>(item);
+        uint32_t val = reinterpret_cast<uint32_t(__thiscall*)(void*)>(item_vtbl[0xf8 / 4])(item);
+        *reinterpret_cast<uint32_t*>(s + 0x7c) = val;
+
+        b_begin = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x04);
+        if (b_begin > *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08)) {
+            mem_00925134();
+        }
+        if (b_begin >= *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08)) {
+            mem_00925134();
+        }
+        uint32_t prev = *reinterpret_cast<uint32_t*>(s + 0x84);
+        uint32_t cur = *reinterpret_cast<uint32_t*>(b_begin);
+        *reinterpret_cast<uint8_t*>(s + 0x88) = (prev == cur) ? 1 : 0;
+
+        b_begin = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x04);
+        if (b_begin > *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08)) {
+            mem_00925134();
+        }
+        if (b_begin >= *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(vec_b) + 0x08)) {
+            mem_00925134();
+        }
+        *reinterpret_cast<uint32_t*>(s + 0x84) = *reinterpret_cast<uint32_t*>(b_begin);
+    } else {
+        *reinterpret_cast<uint32_t*>(s + 0x7c) = 0x0a;
+        *reinterpret_cast<uint8_t*>(s + 0x88) = 0;
+        *reinterpret_cast<uint32_t*>(s + 0x84) = 0;
+    }
+
+    if (*reinterpret_cast<uint8_t*>(s + 0x73) != 0) {
+        *reinterpret_cast<uint8_t*>(s + 0x72) = 1;
+        ext_00543210(s + 0x2c, selection);
+    } else {
+        ext_005311E0(s - 0x0c);
+        ext_00543210(s + 0x2c, selection);
+    }
+}
+} // namespace lift_005314D0

@@ -21,5 +21,11 @@ struct Input_Fields {
     // +0x68  void*                    field_0x68  (evidence: 0x005307A0, 0x005315F0)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00530400)
     // +0x70  uint32_t                 field_0x70  (evidence: 0x00530400)
+    // +0x7E  uint8_t                  field_0x7e  (evidence: 0x005314D0)
+    // +0x7F  uint8_t                  field_0x7f  (evidence: 0x005314D0)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x005314D0)
+    // +0x8C  uint32_t                 field_0x8c  (evidence: 0x005314D0)
+    // +0x90  uint32_t                 field_0x90  (evidence: 0x005314D0)
+    // +0x94  uint8_t                  field_0x94  (evidence: 0x005314D0)
 };
 } // namespace lifted_layout
