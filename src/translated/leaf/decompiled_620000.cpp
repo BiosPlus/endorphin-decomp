@@ -9942,3 +9942,50 @@ void __thiscall fn_0062C8D0(void* self, const void* arg0) {
     }
 }
 } // namespace lift_0062C8D0
+
+// [0x006262D0]
+namespace lift_006262D0 {
+// @name getOrCreateEntry
+// @summary Looks up an ordered pair in the global tree at 0x00B4B3EC, creating a 0x38-byte entry if missing and registering it with the container at +0x5EC.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+
+extern void ext_00624E80(uint32_t* out, uint32_t a, uint32_t b);
+extern void* __thiscall ext_00626210(void* self, const uint32_t* key);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00624E50(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __thiscall ext_00624950(void* self, uint32_t key, void* arg2);
+
+extern void* mem_00B4B3EC;
+extern void(__thiscall* mem_00924FE8)(void* self);
+extern void(__thiscall* mem_00924FF4)(void* self);
+
+void* fn_006262D0(const uint32_t* key) {
+    uint32_t pair[2];
+    ext_00624E80(pair, key[0], key[1]);
+
+    void** slot = static_cast<void**>(ext_00626210(&mem_00B4B3EC, pair));
+    if (*slot != nullptr) {
+        return *slot;
+    }
+
+    if (key[2] == 0) {
+        return nullptr;
+    }
+
+    void* mem = ext_006A5C62(0x38);
+    void* entry = mem ? ext_00624E50(mem, key[0], key[1], key[2], key[3]) : nullptr;
+    *slot = entry;
+
+    uint8_t str[28];
+    mem_00924FE8(str);
+    void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(key[2]));
+    void* container = lift_field<void*>(owner, 0x5EC);
+    ext_00624950(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*slot)), str);
+    mem_00924FF4(str);
+
+    return *slot;
+}
+} // namespace lift_006262D0
