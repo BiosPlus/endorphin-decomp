@@ -3694,3 +3694,55 @@ void fn_005DD020(void* self, void* key) {
     ext_004026E0(local);
 }
 } // namespace lift_005DD020
+
+// [0x005DFF60]
+namespace lift_005DFF60 {
+// @name Unknown::insertStringCheckedOrThrow_005DFF60
+// @class Unknown
+// @summary Checks self via ext_005DF5C0 (throws ext_006A6DD2 with a prefixed message if nonzero), then inserts a copy of the by-value string arg into the string-keyed tree via ext_00478910; returns out.
+
+extern void* ext_004142E0(void* self, const void* a, const void* b);
+extern void* ext_00478910(void* self, void* out, void* str);
+extern int32_t ext_005DF5C0(void* self);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern const char* mem_00B45B78;
+
+namespace {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+} // namespace
+
+extern void* fn_005DFF60(void* self, void* out, MsvcString arg_str) {
+    using CopyCtorFn = void (*)(void*, const void*);
+    using CStrCtorFn = void (*)(void*, const char*);
+    using DtorFn = void (*)(void*);
+
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto cstr_ctor = reinterpret_cast<CStrCtorFn>(mem_00924FE4);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    if (ext_005DF5C0(self) != 0) {
+        MsvcString tmp_str{};
+        cstr_ctor(&tmp_str, mem_00B45B78);
+        uint8_t exc_buf[0x34]{};
+        ext_004142E0(exc_buf, &tmp_str, &arg_str);
+        ext_006A6DD2(exc_buf, 0x009D1278u);
+    }
+
+    MsvcString tmp_copy{};
+    copy_ctor(&tmp_copy, &arg_str);
+
+    uint8_t local_out[0x28]{};
+    *reinterpret_cast<void**>(local_out + 0x24) = out;
+    ext_00478910(self, local_out, &tmp_copy);
+
+    dtor(&tmp_copy);
+    dtor(&arg_str);
+    return out;
+}
+} // namespace lift_005DFF60
