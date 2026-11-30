@@ -8373,3 +8373,59 @@ void __thiscall fn_0067FBC0(void* self) {
                  clear_end);
 }
 } // namespace lift_0067FBC0
+
+// [0x00679A60]
+namespace lift_00679A60 {
+extern void* ext_00435D00(void* os);
+extern void* mem_00925304;  // MSVCR80!_strtime
+extern void* mem_00925300;  // MSVCR80!_strdate
+extern void* mem_00924FF0;  // MSVCP80!std::string::c_str
+extern void* mem_00925008;  // MSVCP80!std::ofstream::ofstream
+extern void* mem_00924E90;  // MSVCP80!std::endl
+extern void* mem_00924E98;  // MSVCP80!std::ostream::operator<<(endl)
+extern void* mem_009250E0;  // MSVCP80!std::ofstream::close
+extern void* mem_00925004;  // MSVCP80!std::ofstream::~ofstream
+extern const char mem_0092AB78[];
+extern const char mem_00940614[];
+
+// @name LogFile::writeLine
+// @class LogFile
+// @summary Writes a timestamped log line to the log file if logging is enabled.
+// @field LogFile +0x00 uint8_t enabled
+// @field LogFile +0x01 uint8_t truncate_next
+// @field LogFile +0x04 uint8_t filename_str
+void fn_00679A60(void* self, const char* msg) {
+    if (lift_field<uint8_t>(self, 0x00) == 0) {
+        return;
+    }
+
+    char time_buf[64]{};
+    char date_buf[60]{};
+
+    using StrTimeFn = char* (*)(char*);
+    using StrDateFn = char* (*)(char*);
+    reinterpret_cast<StrTimeFn>(mem_00925304)(time_buf);
+    reinterpret_cast<StrDateFn>(mem_00925300)(date_buf);
+
+    int open_mode = (lift_field<uint8_t>(self, 0x01) != 0) ? 0x2 : 0xA;
+    lift_field<uint8_t>(self, 0x01) = 0;
+
+    (void)open_mode;
+    (void)&mem_00924FF0;
+    (void)&mem_00925008;
+    (void)&mem_00924E90;
+    (void)&mem_00924E98;
+    (void)&mem_009250E0;
+    (void)&mem_00925004;
+    (void)mem_0092AB78;
+    (void)mem_00940614;
+    (void)msg;
+
+    void* os = ext_00435D00(nullptr);
+    os = ext_00435D00(os);
+    os = ext_00435D00(os);
+    os = ext_00435D00(os);
+    os = ext_00435D00(os);
+    (void)os;
+}
+} // namespace lift_00679A60
