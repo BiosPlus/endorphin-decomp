@@ -5165,3 +5165,19 @@ uint8_t __cdecl fn_004651F0(void) {
     return 0;
 }
 } // namespace lift_004651F0
+
+// [0x00465330]
+namespace lift_00465330 {
+// @name onCloseConfirm_00465330
+// @summary Prompts to save unsaved changes and forwards to MFC80!ord_4189 if closing is confirmed.
+
+
+extern bool __thiscall ext_004651F0(void* self);
+extern void __thiscall ext_006A69AC(void* self);
+
+void __thiscall fn_00465330(void* self) {
+    if (ext_004651F0(self)) {
+        ext_006A69AC(self);
+    }
+}
+} // namespace lift_00465330
