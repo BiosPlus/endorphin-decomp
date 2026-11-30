@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <optional>
 #include <cmath>
+#include <cstring>
 
 // [0x00751368] sub_00751368 (72 bytes)
 namespace lift_00751368 {
@@ -1115,3 +1116,92 @@ extern void fn_007551C0() {
     mem_00B60420 = -(*huge);
 }
 } // namespace lift_00755030
+
+// [0x007513B0]
+namespace lift_007513B0 {
+// @name sub_007513B0
+// @summary Seeks or scans a token stream for a matching section/key name
+// @field Class +0xAC void* file_ptr
+// @field Class +0x100 uint32_t cached_offset
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, uint32_t* token_type, char* buf);
+
+extern uint32_t mem_009252C4;
+
+extern uint8_t __thiscall fn_007513B0(void* self, const char* target_name) {
+    char* buf = static_cast<char*>(ext_006A5C62(0x4D8));
+    uint32_t token_type = 0;
+
+    uint32_t offset = lift_field<uint32_t>(self, 0x100);
+    if (offset != 0) {
+        using fseek_fn = int(__cdecl*)(void*, uint32_t, int);
+        void* file_ptr = lift_field<void*>(self, 0xAC);
+        reinterpret_cast<fseek_fn>(mem_009252C4)(file_ptr, offset, 0);
+    } else {
+        while (true) {
+            if (!ext_007515F0(self, &token_type, buf)) {
+                ext_006A5C5C(buf);
+                return 0;
+            }
+            if (token_type != 0) {
+                continue;
+            }
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE810)) != 0) {
+                continue;
+            }
+            if (!ext_007515F0(self, &token_type, buf)) {
+                ext_006A5C5C(buf);
+                return 0;
+            }
+            if (token_type != 2) {
+                continue;
+            }
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE800)) == 0) {
+                break;
+            }
+        }
+    }
+
+    while (true) {
+        if (!ext_007515F0(self, &token_type, buf)) {
+            ext_006A5C5C(buf);
+            return 0;
+        }
+        if (token_type != 0) {
+            continue;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE818)) == 0) {
+            ext_006A5C5C(buf);
+            return 0;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE868)) != 0) {
+            continue;
+        }
+
+        while (true) {
+            if (!ext_007515F0(self, &token_type, buf)) {
+                ext_006A5C5C(buf);
+                return 0;
+            }
+            if (token_type == 2) {
+                if (std::strcmp(buf, target_name) == 0) {
+                    ext_006A5C5C(buf);
+                    return 1;
+                }
+                break;
+            }
+            if (token_type != 0) {
+                continue;
+            }
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE834)) == 0) {
+                ext_006A5C5C(buf);
+                return 0;
+            }
+            break;
+        }
+    }
+}
+} // namespace lift_007513B0
