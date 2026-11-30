@@ -8,11 +8,16 @@
 // Recovered field layout for TiffContext:
 namespace lifted_layout {
 struct TiffContext_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BAA40)
-    // +0xC   uint8_t                  flags  (evidence: 0x007BAA40)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0xD   uint8_t                  flagsHi  (evidence: 0x007B06F0)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40)
-    // +0x1F8 uint32_t                 clientData  (evidence: 0x007BAA40)
+    // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0)
+    // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0)
+    // +0x1F8 uint32_t                 clientData  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0x1FC uint32_t                 field_0x1fc  (evidence: 0x007B06F0)
     // +0x200 WriteProc                writeProc  (evidence: 0x007BAA40)
-    // +0x204 SeekProc                 seekProc  (evidence: 0x007BAA40)
+    // +0x204 SeekProc                 seekProc  (evidence: 0x007BAA40) // CONFLICT: multiple definitions at +0x204
+    // +0x204 uint32_t                 seekProc  (evidence: 0x007B06F0) // CONFLICT: multiple definitions at +0x204
 };
 } // namespace lifted_layout

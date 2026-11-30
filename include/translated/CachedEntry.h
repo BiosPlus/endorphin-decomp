@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct CachedEntry_Fields {
     // +0xC   uint16_t                 field_0x0C  (evidence: 0x007990F0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007B06F0)
 };
 } // namespace lifted_layout

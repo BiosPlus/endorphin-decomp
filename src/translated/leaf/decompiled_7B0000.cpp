@@ -4989,3 +4989,113 @@ void fn_007BF760(void* self, int8_t* buf, int n) {
     }
 }
 } // namespace lift_007BF760
+
+// [0x007B06F0]
+namespace lift_007B06F0 {
+// @name TIFFWriteDirectoryEntryValue
+// @class TiffContext
+// @summary Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).
+// @field TiffContext +0x00 uint32_t field_0x00
+// @field TiffContext +0x0c uint8_t flags
+// @field TiffContext +0x0d uint8_t flagsHi
+// @field TiffContext +0x1e8 uint32_t field_0x1e8
+// @field TiffContext +0x1ec uint32_t field_0x1ec
+// @field TiffContext +0x1f8 uint32_t clientData
+// @field TiffContext +0x1fc uint32_t field_0x1fc
+// @field TiffContext +0x204 uint32_t seekProc
+// @field TiffDirEntry +0x00 uint16_t tag
+// @field TiffDirEntry +0x02 uint16_t type
+// @field TiffDirEntry +0x04 uint32_t count
+// @field TiffDirEntry +0x08 uint32_t offset
+// @field CachedEntry +0x10 uint32_t field_0x10
+
+extern uint32_t mem_009993C8[];
+
+extern void ext_0079B010(void* dst, const void* src, uint32_t count);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_007AF010(uint8_t* buffer, uint32_t count);
+extern void ext_007AF040(uint8_t* data, uint32_t count);
+extern void ext_007AF080(uint8_t* data, uint32_t count);
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+
+namespace {
+
+using SeekFn = uint32_t (*)(uint32_t clientData, uint32_t offset, uint32_t whence);
+using WriteFn = uint32_t (*)(uint32_t clientData, uint8_t* buf, uint32_t size);
+
+inline uint8_t* as_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+}  // namespace
+
+uint32_t fn_007B06F0(uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint8_t* ctx = as_ptr(a1);
+    uint8_t* entry = as_ptr(a2);
+    uint8_t* buf = as_ptr(a3);
+
+    uint16_t type = lift_field<uint16_t>(entry, 0x2);
+    uint32_t count = lift_field<uint32_t>(entry, 0x4);
+    uint32_t byte_size = mem_009993C8[type] * count;
+
+    if ((lift_field<uint8_t>(ctx, 0xd) & 0x08) != 0) {
+        // In-memory source path.
+        uint32_t offset = lift_field<uint32_t>(entry, 0x8);
+        uint32_t limit = lift_field<uint32_t>(ctx, 0x1ec);
+        if (offset + byte_size > limit) {
+            goto fail;
+        }
+        {
+            uint32_t base = lift_field<uint32_t>(ctx, 0x1e8);
+            ext_0079B010(buf, as_ptr(base + offset), byte_size);
+        }
+    } else {
+        // Seek-and-write path via context callbacks.
+        uint32_t offset = lift_field<uint32_t>(entry, 0x8);
+        uint32_t client = lift_field<uint32_t>(ctx, 0x1f8);
+        auto seek = reinterpret_cast<SeekFn>(static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x204)));
+        if (seek(client, offset, 0) != offset) {
+            goto fail;
+        }
+        auto write = reinterpret_cast<WriteFn>(static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x1fc)));
+        if (write(client, buf, byte_size) != byte_size) {
+            goto fail;
+        }
+    }
+
+    if ((lift_field<uint8_t>(ctx, 0xc) & 0x80) != 0) {
+        switch (type) {
+            case 3:
+            case 8:
+                ext_007AF010(buf, count);
+                break;
+            case 4:
+            case 9:
+            case 11:
+                ext_007AF040(buf, count);
+                break;
+            case 5:
+            case 10:
+                ext_007AF040(buf, count << 1);
+                break;
+            case 12:
+                ext_007AF080(buf, count);
+                break;
+            default:
+                break;
+        }
+    }
+    return byte_size;
+
+fail:
+    {
+        uint32_t tag = lift_field<uint16_t>(entry, 0x0);
+        uint32_t ctx_val = a1;
+        uint32_t entry_ptr = ext_007AF5E0(ctx_val, tag);
+        uint32_t value = lift_field<uint32_t>(as_ptr(entry_ptr), 0x10);
+        uint32_t owner = lift_field<uint32_t>(ctx, 0x0);
+        ext_0079B140(owner, 0xab1474u, value);
+    }
+    return 0;
+}
+} // namespace lift_007B06F0

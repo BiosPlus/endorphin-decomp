@@ -8,9 +8,9 @@
 // Recovered field layout for TiffDirEntry:
 namespace lifted_layout {
 struct TiffDirEntry_Fields {
-    // +0x0   uint16_t                 tag  (evidence: 0x007BAA40)
-    // +0x2   uint16_t                 type  (evidence: 0x007BAA40)
-    // +0x4   uint32_t                 count  (evidence: 0x007BAA40)
-    // +0x8   uint32_t                 offset  (evidence: 0x007BAA40)
+    // +0x0   uint16_t                 tag  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0x2   uint16_t                 type  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0x4   uint32_t                 count  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0x8   uint32_t                 offset  (evidence: 0x007B06F0, 0x007BAA40)
 };
 } // namespace lifted_layout
