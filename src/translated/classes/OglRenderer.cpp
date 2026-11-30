@@ -734,3 +734,23 @@ void fn_00536D90(void* self) {
     ext_00541B50(sub, flag);
 }
 } // namespace lift_00536D90
+
+// [0x00533250] OglRenderer::vfunc_51 (68 bytes)
+namespace lift_00533250 {
+// Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
+extern void* __thiscall ext_0052AD00(void* self, const void* key);
+
+// @name OglRenderer::vfunc_51
+// @class OglRenderer
+// @summary Fills out[0..3] with floats taken from the lookup result at byte offset +8 (SearchableMap at this+0x300, keyed by out).
+// @field OglRenderer +0x300 uint8_t field_0x300 // embedded SearchableMap, address only (passed to ext_0052AD00)
+void __thiscall fn_00533250(void* self, int32_t unused_arg, float* out) {
+    (void)unused_arg;
+    void* const map = static_cast<uint8_t*>(self) + 0x300;
+    const void* const key = out;
+    for (int i = 0; i < 4; ++i) {
+        void* const found = ext_0052AD00(map, key);
+        out[i] = lift_field<float>(found, 8 + 4 * i);
+    }
+}
+} // namespace lift_00533250
