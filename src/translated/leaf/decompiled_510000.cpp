@@ -4266,3 +4266,98 @@ void fn_0051F2D0(void* first, const void* last, const void* src) {
     } while (p != end);
 }
 } // namespace lift_0051F2D0
+
+// [0x0051EF70] sub_0051EF70 (369 bytes)
+namespace lift_0051EF70 {
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector
+extern void* ext_00505F00(void* self, const void* src);
+// Known callee 0x00490C80: Unknown::assignRange8_00490C80
+extern void* ext_00490C80(void* self, const void* src);
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30
+extern void* ext_004AFF30(void* self, const void* src);
+// std::string::operator= import (IAT slot, read through the slot pointer).
+extern void* mem_00924FDC;
+
+// @name copyElementRangeC0FromRange
+// @summary Copies each 0xC0-byte record from [srcFirst, srcLast) into dstFirst (do-while over the range; no-op when srcFirst == srcLast), including two polymorphic holder/object pairs per record, and returns the end destination pointer.
+// @field ElementRecord +0x00 std::string field_0x00
+// @field ElementRecord +0x1C uint32_t field_0x1C
+// @field ElementRecord +0x20 uint8_t field_0x20
+// @field ElementRecord +0x24 Range8Vector field_0x24
+// @field ElementRecord +0x34 Range8Vector field_0x34
+// @field ElementRecord +0x44 Vector field_0x44
+// @field ElementRecord +0x54 void* field_0x54 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)
+// @field ElementRecord +0x58 void* field_0x58 (polymorphic object; vtable slot +0x78 used to release the old one)
+// @field ElementRecord +0x5C std::string field_0x5C
+// @field ElementRecord +0x78 uint32_t field_0x78
+// @field ElementRecord +0x7C uint8_t field_0x7C
+// @field ElementRecord +0x80 Range8Vector field_0x80
+// @field ElementRecord +0x90 Range8Vector field_0x90
+// @field ElementRecord +0xA0 Vector field_0xA0
+// @field ElementRecord +0xB0 void* field_0xB0 (holder of polymorphic object; re-cloned from src via vtable slot +0x70)
+// @field ElementRecord +0xB4 void* field_0xB4 (polymorphic object; vtable slot +0x78 used to release the old one)
+// @field ElementRecord +0xB8 uint32_t field_0xB8
+// @field ElementRecord +0xBC uint32_t field_0xBC
+void* fn_0051EF70(const void* srcFirst, const void* srcLast, void* dstFirst) {
+    if (srcFirst == srcLast) {
+        return dstFirst;
+    }
+
+    using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+    using ReleaseFn = void(__thiscall*)(void* self, void* arg);
+    using CloneFn = void**(__thiscall*)(void* self, void** out, const void* srcMember);
+
+    auto copyPolyPair = [](uint8_t* d, const uint8_t* s, ptrdiff_t holderOff) {
+        if (d + holderOff == s + holderOff) {
+            return;
+        }
+        void* oldObj = lift_field<void*>(d, holderOff + 4);
+        if (oldObj != nullptr) {
+            void* oldVtbl = lift_field<void*>(oldObj, 0x00);
+            lift_field<ReleaseFn>(oldVtbl, 0x78)(oldObj, d + holderOff);
+        }
+
+        void* srcObj = lift_field<void*>(s, holderOff + 4);
+        lift_field<void*>(d, holderOff + 4) = srcObj;
+        if (srcObj != nullptr) {
+            void* srcVtbl = lift_field<void*>(srcObj, 0x00);
+            void* out = nullptr;
+            void** ret = lift_field<CloneFn>(srcVtbl, 0x70)(srcObj, &out, s + holderOff);
+            lift_field<void*>(d, holderOff) = *ret;
+        } else {
+            lift_field<void*>(d, holderOff) = nullptr;
+        }
+    };
+
+    const uint8_t* s = static_cast<const uint8_t*>(srcFirst);
+    const uint8_t* sEnd = static_cast<const uint8_t*>(srcLast);
+    uint8_t* d = static_cast<uint8_t*>(dstFirst);
+
+    do {
+        auto strAssign = reinterpret_cast<StringAssignFn>(mem_00924FDC);
+        strAssign(d + 0x00, s + 0x00);
+        lift_field<uint32_t>(d, 0x1C) = lift_field<uint32_t>(s, 0x1C);
+        lift_field<uint8_t>(d, 0x20) = lift_field<uint8_t>(s, 0x20);
+        ext_00505F00(d + 0x24, s + 0x24);
+        ext_00490C80(d + 0x34, s + 0x34);
+        ext_004AFF30(d + 0x44, s + 0x44);
+        copyPolyPair(d, s, 0x54);
+
+        strAssign(d + 0x5C, s + 0x5C);
+        lift_field<uint32_t>(d, 0x78) = lift_field<uint32_t>(s, 0x78);
+        lift_field<uint8_t>(d, 0x7C) = lift_field<uint8_t>(s, 0x7C);
+        ext_00505F00(d + 0x80, s + 0x80);
+        ext_00490C80(d + 0x90, s + 0x90);
+        ext_004AFF30(d + 0xA0, s + 0xA0);
+        copyPolyPair(d, s, 0xB0);
+
+        lift_field<uint32_t>(d, 0xB8) = lift_field<uint32_t>(s, 0xB8);
+        lift_field<uint32_t>(d, 0xBC) = lift_field<uint32_t>(s, 0xBC);
+
+        d += 0xC0;
+        s += 0xC0;
+    } while (s != sEnd);
+
+    return d;
+}
+} // namespace lift_0051EF70
