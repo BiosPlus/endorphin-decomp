@@ -44,6 +44,7 @@ extern uint32_t __fastcall fn_006C3450(void* self, int edx_unused, int32_t idx) 
 }
 } // namespace lift_006C3450
 #include <cmath>
+#include <bit>
 
 // [0x006C3470] sub_006C3470 (32 bytes)
 namespace lift_006C3470 {
@@ -3409,3 +3410,95 @@ void* __thiscall fn_006C7940(void* self, void* out) {
     return out;
 }
 } // namespace lift_006C7940
+
+// [0x006CA140]
+namespace lift_006CA140 {
+// @name Unknown::ctor_006CA140
+// @class Unknown
+// @summary Constructor initializing object fields, two sub-objects, vtable, and scaling a global timer/value.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x1D uint8_t field_0x1D
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C int32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x68 uint8_t[0x18] sub_0x68
+// @field Unknown +0x78 uint8_t[4] field_0x78
+// @field Unknown +0x7C void* field_0x7C
+// @field Unknown +0x80 uint8_t[0x18] sub_0x80
+// @field Unknown +0x90 uint8_t[4] field_0x90
+// @field Unknown +0x94 void* field_0x94
+
+
+void __fastcall ext_006C9A40(void* self);
+void __fastcall ext_006CE060(void* self);
+void __fastcall ext_006D03D0(void* self);
+void __fastcall ext_006D2130(void* self, void* edx, int32_t arg1, int32_t arg2);
+void __fastcall ext_006DAE00(void* self, void* edx, double scale);
+
+extern uint8_t mem_00993820[];
+extern uint8_t mem_00B5D760[];
+
+extern void* __fastcall fn_006CA140(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x14) = 0;
+    lift_field<uint32_t>(base, 0x18) = 0;
+    lift_field<uint8_t>(base, 0x1C) = 1;
+    lift_field<uint8_t>(base, 0x1D) = 1;
+    lift_field<uint32_t>(base, 0x20) = 0;
+    lift_field<uint32_t>(base, 0x24) = 0;
+    lift_field<uint32_t>(base, 0x28) = 0;
+    lift_field<int32_t>(base, 0x2C) = -1;
+    lift_field<uint32_t>(base, 0x30) = 1;
+    lift_field<uint32_t>(base, 0x34) = 0;
+    lift_field<uint32_t>(base, 0x38) = 1;
+    lift_field<uint32_t>(base, 0x3C) = 0;
+    lift_field<uint32_t>(base, 0x40) = 0;
+    lift_field<uint32_t>(base, 0x48) = 0;
+    lift_field<uint32_t>(base, 0x4C) = 0;
+
+    uint8_t* sub54 = base + 0x54;
+    lift_field<uint32_t>(sub54, 0x00) = 0x200;
+    lift_field<uint8_t>(sub54, 0x04) = 0;
+
+    uint8_t* sub68 = base + 0x68;
+    ext_006D2130(sub68, nullptr, 0x10, 0x4);
+    lift_field<void*>(sub68, 0x14) = sub68 + 0x10;
+
+    uint8_t* sub80 = base + 0x80;
+    ext_006D2130(sub80, nullptr, 0x10, 0x4);
+    lift_field<void*>(sub80, 0x14) = sub80 + 0x10;
+
+    lift_field<void*>(base, 0x00) = mem_00993820;
+    lift_field<uint32_t>(base, 0x08) = 0x3F800000U;
+    lift_field<uint32_t>(base, 0x0C) = 0x3F800000U;
+    lift_field<uint32_t>(base, 0x10) = 0x3F800000U;
+    lift_field<uint32_t>(base, 0x44) = 0;
+
+    ext_006D03D0(base);
+    ext_006C9A40(sub54);
+    ext_006CE060(base);
+
+    const double scale = std::bit_cast<double>(uint64_t{0x3EE4F8B588E368F1ULL});
+    ext_006DAE00(mem_00B5D760, nullptr, scale);
+
+    return self;
+}
+} // namespace lift_006CA140
