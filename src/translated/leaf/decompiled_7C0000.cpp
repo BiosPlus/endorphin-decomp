@@ -6389,3 +6389,21 @@ extern uint8_t* sub_007C5D30(uint8_t* self, uint8_t* parent) {
     return self;
 }
 } // namespace lift_007C5D30
+
+// [0x007C6C30]
+namespace lift_007C6C30 {
+// @name allocateAndInitRigidBody
+// @summary Allocates a rigid body object with extra payload size and initializes it via ext_007C5D30.
+
+
+extern uint8_t* ext_007C5D30(uint8_t* self, uint8_t* parent);
+extern void* (*mem_00AB28C4)(uint32_t size);
+
+uint8_t* fn_007C6C30(uint32_t extra_size) {
+    uint8_t* obj = static_cast<uint8_t*>(mem_00AB28C4(extra_size + 0x114));
+    if (!obj) {
+        return nullptr;
+    }
+    return ext_007C5D30(obj, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(extra_size)));
+}
+} // namespace lift_007C6C30
