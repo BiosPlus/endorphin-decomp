@@ -7994,3 +7994,74 @@ void __thiscall fn_006D8EE0(void* self) {
     ext_006D80A0(color);
 }
 } // namespace lift_006D8EE0
+
+// [0x006DC9E0]
+namespace lift_006DC9E0 {
+// @name Unknown::applyNodeCallbacks_006DC9E0
+// @class Unknown
+// @summary Iterates over items from virtual method +0x10, maps each item's name, finds the matching node by path, and applies callbacks.
+
+int32_t __fastcall ext_006DC460(void* self);
+int32_t __fastcall ext_006C9360(void* self);
+void* __fastcall ext_006B9D10(void* self);
+void __stdcall ext_006D2130(int32_t arg1, int32_t arg2); // __thiscall with 2 stack args
+uint32_t __stdcall ext_006D59B0(uint32_t index); // __thiscall with 1 stack arg
+uint32_t __fastcall ext_00712000(void* self);
+void* __fastcall ext_006B9D80(void* self, const char* s);
+void* __cdecl ext_006DD6C0(void* dst, void* src);
+void* __fastcall ext_006B9E60(void* self, void* arg);
+void __fastcall ext_006B9D70(void* self);
+int32_t __fastcall ext_006E7460(void* self);
+void* __fastcall ext_006DE7C0(void* self, char* path);
+void __cdecl ext_006DD560(void* source, void* self);
+void __fastcall ext_006D2160(void* self);
+
+void __fastcall fn_006DC9E0(void* self) {
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC460(self)));
+    if (!obj) {
+        return;
+    }
+    if (!ext_006C9360(obj)) {
+        return;
+    }
+
+    uint8_t mappedName[0x4C];
+    ext_006B9D10(mappedName);
+
+    uint8_t items[0x1C];
+    // ext_006D2130 is __thiscall(items, 16, 4)
+    reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t)>(ext_006D2130)(items, 16, 4);
+    *reinterpret_cast<void**>(items + 0x14) = items + 0x10;
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[4])(self, items);
+
+    int32_t count = *reinterpret_cast<int32_t*>(items);
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t elemPtrAddr = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(ext_006D59B0)(
+            items, static_cast<uint32_t>(i));
+        void* item = *reinterpret_cast<void**>(static_cast<uintptr_t>(elemPtrAddr));
+        uint32_t rawName = ext_00712000(item);
+
+        uint8_t tempSrc[0x4C];
+        uint8_t tempDst[0x4C];
+        reinterpret_cast<void*(__thiscall*)(void*, const char*)>(ext_006B9D80)(
+            tempSrc, reinterpret_cast<const char*>(static_cast<uintptr_t>(rawName)));
+        void* mappedPtr = ext_006DD6C0(tempDst, tempSrc);
+        reinterpret_cast<void*(__thiscall*)(void*, void*)>(ext_006B9E60)(mappedName, mappedPtr);
+        ext_006B9D70(tempDst);
+
+        char* path = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_006E7460(mappedName)));
+        void* rootContainer = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC460(self)));
+        void* rootNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(rootContainer)));
+        void* foundNode = ext_006DE7C0(rootNode, path);
+        if (foundNode) {
+            void** itemArray = *reinterpret_cast<void***>(items + 0x10);
+            ext_006DD560(foundNode, itemArray[i]);
+        }
+    }
+
+    ext_006D2160(items);
+    ext_006B9D70(mappedName);
+}
+} // namespace lift_006DC9E0
