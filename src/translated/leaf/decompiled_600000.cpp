@@ -8516,3 +8516,55 @@ void __thiscall fn_0060C820(void* this_ptr, void* other, uint32_t arg2, uint32_t
     ext_0049AD90(&active_a, &active_b, mem_009722B4);
 }
 } // namespace lift_0060C820
+
+// [0x0060A240]
+namespace lift_0060A240 {
+// @name uniqueStringPairPtrs
+// @summary Deduplicates a sorted range of pointers to structs containing two std::string fields at +0x04 and +0x20.
+// @field PairItem +0x04 std::string first_str
+// @field PairItem +0x20 std::string second_str
+
+
+extern uint32_t mem_00924EF4;
+extern uint32_t mem_00924FC4;
+
+static bool less_pair(const void* a, const void* b) {
+    using StrCmpFn = bool(__cdecl*)(const void*, const void*);
+    auto str_lt = reinterpret_cast<StrCmpFn>(mem_00924EF4);
+    auto str_eq = reinterpret_cast<StrCmpFn>(mem_00924FC4);
+    const uint8_t* pa = static_cast<const uint8_t*>(a);
+    const uint8_t* pb = static_cast<const uint8_t*>(b);
+    if (str_lt(pa + 0x04, pb + 0x04)) {
+        return true;
+    }
+    if (str_eq(pa + 0x04, pb + 0x04) && str_lt(pa + 0x20, pb + 0x20)) {
+        return true;
+    }
+    return false;
+}
+
+void** __cdecl sub_0060A240(void** first, void** last) {
+    if (first == last) {
+        return last;
+    }
+    void** result = first;
+    void** it = first;
+    while (true) {
+        ++it;
+        if (it == last) {
+            return last;
+        }
+        if (less_pair(*result, *it)) {
+            break;
+        }
+        result = it;
+    }
+    while (++it != last) {
+        if (!less_pair(*result, *it)) {
+            ++result;
+            *result = *it;
+        }
+    }
+    return result + 1;
+}
+} // namespace lift_0060A240
