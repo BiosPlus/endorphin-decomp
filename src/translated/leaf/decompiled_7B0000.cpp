@@ -3323,3 +3323,32 @@ extern int fn_007BBF10(uint8_t* self, uint32_t* out, int total)
     return 1;
 }
 } // namespace lift_007BBF10
+
+// [0x007BD910]
+namespace lift_007BD910 {
+extern uint32_t ext_0079AF50(void* hMem);
+extern int32_t ext_007C15A0(void* self);
+extern int32_t ext_007C2010(void* arg);
+
+// @name Stream::free_state
+// @class Stream
+// @summary Releases the state block at +0x1CC (callback/current-item release depending on +0x08), frees it and clears the pointer.
+// @field Stream +0x08 uint32_t mode
+// @field Stream +0x1CC void* state
+int32_t fn_007BD910(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* state = *reinterpret_cast<uint8_t**>(obj + 0x1cc);
+    if (state) {
+        if (state[0x6c] & 1) {
+            if (*reinterpret_cast<uint32_t*>(obj + 0x8) == 0) {
+                ext_007C15A0(state + 0x30);
+            } else {
+                ext_007C2010(state + 0x30);
+            }
+        }
+        ext_0079AF50(state);
+        *reinterpret_cast<uint32_t*>(obj + 0x1cc) = 0;
+    }
+    return 0;
+}
+} // namespace lift_007BD910

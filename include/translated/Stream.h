@@ -13,6 +13,7 @@ struct Stream_Fields {
     // +0x0   void**                   vtable  (evidence: 0x0078BF70) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 size  (evidence: 0x00859E00)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 mode  (evidence: 0x007BD910) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 position  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x8
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0085BF70)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x14
@@ -21,5 +22,6 @@ struct Stream_Fields {
     // +0x1C  void*                    current  (evidence: 0x007C2010)
     // +0x24  void*                    free_fn  (evidence: 0x007C2010)
     // +0x28  void*                    free_ctx  (evidence: 0x007C2010)
+    // +0x1CC void*                    state  (evidence: 0x007BD910)
 };
 } // namespace lifted_layout
