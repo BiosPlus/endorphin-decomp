@@ -7964,3 +7964,40 @@ void* __thiscall fn_00552720(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00552720
+
+// [0x005542B0] sub_005542B0 (354 bytes)
+namespace lift_005542B0 {
+// @name Matrix3x3::Multiply
+// @class Matrix3x3
+// @summary Computes out = this * m for row-major 3x3 float matrices (thiscall, two stack args, ret 8) and returns out.
+// @field Matrix3x3 +0x00 float field_0x00
+// @field Matrix3x3 +0x04 float field_0x04
+// @field Matrix3x3 +0x08 float field_0x08
+// @field Matrix3x3 +0x0c float field_0x0c
+// @field Matrix3x3 +0x10 float field_0x10
+// @field Matrix3x3 +0x14 float field_0x14
+// @field Matrix3x3 +0x18 float field_0x18
+// @field Matrix3x3 +0x1c float field_0x1c
+// @field Matrix3x3 +0x20 float field_0x20
+float* fn_005542B0(void* self, float* out, const float* m) {
+    const float* a = static_cast<const float*>(self);
+
+    // The original copies the right-hand matrix to the stack before writing out.
+    float mm[9];
+    for (int k = 0; k < 9; ++k) {
+        mm[k] = m[k];
+    }
+
+    // out[3*i + j] = sum_k a[3*i + k] * mm[3*k + j], accumulated in double like the x87 path.
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            double s = static_cast<double>(a[3 * i + 0]) * static_cast<double>(mm[0 + j]);
+            s += static_cast<double>(a[3 * i + 1]) * static_cast<double>(mm[3 + j]);
+            s += static_cast<double>(a[3 * i + 2]) * static_cast<double>(mm[6 + j]);
+            out[3 * i + j] = static_cast<float>(s);
+        }
+    }
+
+    return out;
+}
+} // namespace lift_005542B0
