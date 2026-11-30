@@ -6299,3 +6299,57 @@ void __thiscall fn_00484C00(void* self) {
     }
 }
 } // namespace lift_00484C00
+
+// [0x00489130] sub_00489130 (247 bytes)
+namespace lift_00489130 {
+// MSVCP80 import slots (IAT entries, resolved at load time).
+extern void* mem_00924EF4; // bool operator<(const basic_string&, const basic_string&) cdecl
+extern void* mem_00924FDC; // basic_string& basic_string::operator=(const basic_string&) thiscall
+extern void* mem_00924FE0; // basic_string::basic_string(const basic_string&) thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string() thiscall
+
+struct StdStringVal {
+    uint8_t bytes[28];
+};
+
+extern void ext_004874D0(void* first, int32_t hole, int32_t top, StdStringVal val);
+
+// @name std::_Adjust_heap<std::string>
+// @summary Sifts a hole down a std::string max-heap from hole toward bottom, then pushes val up from the resulting hole to top.
+void fn_00489130(void* first, int32_t hole, int32_t bottom, StdStringVal val) {
+    constexpr ptrdiff_t kStride = 28; // sizeof(std::string) on MSVC x86
+
+    using LessFn     = bool (__cdecl*)(const void* lhs, const void* rhs);
+    using AssignFn   = void* (__thiscall*)(void* self, const void* src);
+    using CopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+    using DtorFn     = void (__thiscall*)(void* self);
+
+    auto elem = [first](int32_t i) -> uint8_t* {
+        return static_cast<uint8_t*>(first) + static_cast<ptrdiff_t>(i) * kStride;
+    };
+    auto less     = reinterpret_cast<LessFn>(mem_00924EF4);
+    auto assign   = reinterpret_cast<AssignFn>(mem_00924FDC);
+    auto copyctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto dtor     = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    int32_t top = hole;
+    int32_t idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (less(elem(idx), elem(idx - 1))) {
+            idx -= 1;
+        }
+        assign(elem(hole), elem(idx));
+        hole = idx;
+        idx = 2 * hole + 2;
+    }
+    if (idx == bottom) {
+        assign(elem(hole), elem(bottom - 1));
+        hole = bottom - 1;
+    }
+
+    StdStringVal val_copy;
+    copyctor(&val_copy, &val);
+    ext_004874D0(first, hole, top, val_copy);
+    dtor(&val);
+}
+} // namespace lift_00489130
