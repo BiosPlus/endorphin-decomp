@@ -3073,3 +3073,24 @@ BOOL fn_00459100(void* self, HWND hwnd, BOOL notifyParentIfChild) {
     return TRUE;
 }
 } // namespace lift_00459100
+
+// [0x00459000] sub_00459000 (82 bytes)
+namespace lift_00459000 {
+// Known callee 0x00458DF0: sub_004543E0 (Returns the address of the read-only constant mem_00935E44 (initialised to 0x006A5FCE).)
+extern const int* ext_00458DF0();
+// Known callee 0x00459100: Unknown::installSubclassWndProc (If not already subclassed and hwnd is a valid window, writes a 13-byte trampoline (mov [esp+4], this; jmp subclassMessageDispatch) into self+0x04, installs it as the window's WndProc, stores the previous WndProc and hwnd, and when requested and the window is a child, notifies its parent via ext_00459060. Returns TRUE on success, FALSE otherwise.)
+extern BOOL ext_00459100(void* self, void* hwnd, BOOL notifyParentIfChild);
+
+// @name CMessageReflector::CMessageReflector
+// @class CMessageReflector
+// @summary Constructor: sets the CMessageReflector vtable, calls ext_00458DF0, then subclasses hwnd via installSubclassWndProc(hwnd, FALSE) and returns this.
+// @field CMessageReflector +0x00 uint32_t vtable
+void* fn_00459000(void* self, void* hwnd) {
+    // The MSVC SEH frame (push -1 / scope table / fs:[0] save and restore) is
+    // exception-handling bookkeeping only and has no portable equivalent; it is omitted.
+    ext_00458DF0();
+    lift_field<uint32_t>(self, 0x00) = 0x0093786Cu; // vtable pointer (32-bit image address)
+    ext_00459100(self, hwnd, FALSE);
+    return self;
+}
+} // namespace lift_00459000
