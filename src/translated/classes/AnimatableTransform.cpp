@@ -558,3 +558,26 @@ void __thiscall fn_0058A580(void* self, void* treeMap, int32_t idx) {
     dtor(label);
 }
 } // namespace lift_0058A580
+
+// [0x0058A5F0]
+namespace lift_0058A5F0 {
+extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx);
+extern void __thiscall ext_004C4970(void* self, const void* key);
+extern uint32_t mem_00924FF4;
+
+// @name AnimatableTransform::vfunc_4_off_8
+// @class AnimatableTransform
+// @summary Removes 7 animation channel label keys from the given map and invokes vfunc at +0x38 on AnimationInterface.
+// @field AnimatableTransform +0x8 void* animationInterface_vtable
+void __thiscall fn_0058A5F0(void* self, void* map) {
+    uint8_t* animTransform = reinterpret_cast<uint8_t*>(self) - 0x8;
+    for (int32_t i = 0; i < 7; ++i) {
+        uint8_t label[28];
+        void* key = ext_0058A200(animTransform, label, i);
+        ext_004C4970(map, key);
+        reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(label);
+    }
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x38 / 4])(self);
+}
+} // namespace lift_0058A5F0
