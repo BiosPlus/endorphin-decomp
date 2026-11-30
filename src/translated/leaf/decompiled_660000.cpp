@@ -7263,3 +7263,40 @@ void* fn_006669B0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_006669B0
+
+// [0x006652D0] sub_006652D0 (167 bytes)
+namespace lift_006652D0 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern int mem_00925030;
+extern int mem_00925034;
+extern int mem_00925120;
+extern int mem_00924FF4;
+
+// @name SplitStringByDelimiters
+// @summary Tokenizes the source std::string by a delimiter set and push_backs each non-empty token (substr) into the destination container.
+extern void fn_006652D0(void* source, const void* delims, void* out) {
+    using FindNotOfFn = uint32_t(__thiscall*)(void* self, const void* str, uint32_t pos);
+    using FindOfFn    = uint32_t(__thiscall*)(void* self, const void* str, uint32_t pos);
+    using SubstrFn    = void*(__thiscall*)(void* self, void* ret, uint32_t pos, uint32_t count);
+    using DtorFn      = void(__thiscall*)(void* self);
+
+    auto find_first_not_of = [&](uint32_t pos) {
+        return (*reinterpret_cast<FindNotOfFn*>(&mem_00925030))(source, delims, pos);
+    };
+    auto find_first_of = [&](uint32_t pos) {
+        return (*reinterpret_cast<FindOfFn*>(&mem_00925034))(source, delims, pos);
+    };
+
+    uint32_t start = find_first_not_of(0);
+    uint32_t end = find_first_of(start);
+    while (start < end) {
+        alignas(4) unsigned char token[28];
+        void* tmp = (*reinterpret_cast<SubstrFn*>(&mem_00925120))(source, token, start, end - start);
+        ext_0040ECB0(out, tmp);
+        (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(token);
+        start = find_first_not_of(end);
+        end = find_first_of(start);
+    }
+}
+} // namespace lift_006652D0
