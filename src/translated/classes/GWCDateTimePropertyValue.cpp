@@ -113,3 +113,50 @@ void* __thiscall fn_006B4140(void* self, void* out_str) {
     return out_str;
 }
 } // namespace lift_006B4140
+
+// [0x006B41F0] GWCDateTimePropertyValue::vfunc_4 (190 bytes)
+namespace lift_006B41F0 {
+// MFC80 / GDI32 IAT slots (indirect calls through the import table).
+extern int mem_00924080;   // GDI32!GetTextExtentPoint32A
+extern int mem_0092431C;   // MFC80!ord_2902
+extern int mem_00924300;   // MFC80!ord_876
+extern int mem_009242F4;   // MFC80!ord_578
+
+// @name GWCDateTimePropertyValue::vfunc_4
+// @class GWCDateTimePropertyValue
+// @summary Copies a 16-byte record into the sret buffer, measures text through the object's HDC, and stores sret+0 + 2 + measured value into sret+8.
+// Note: SEH frame setup/teardown and the MSVC state-tracking writes are not modelled.
+uint8_t* fn_006B41F0(void* self, uint8_t* sret, void* obj, uint32_t arg3, const uint8_t* src) {
+    uint32_t e[3] = {};  // 12-byte local scratch (MFC object at e, second slot at &e[1])
+
+    // self->vslot[2](&e); return value unused.
+    void* selfVt = lift_field<void*>(self, 0);
+    reinterpret_cast<uint32_t (*)(void*, void*)>(lift_field<void*>(selfVt, 0x8))(self, e);
+
+    // Copy 16 bytes from src into the sret buffer.
+    std::memcpy(sret, src, 16);
+
+    // r1 = obj->vslot[0x30](arg3)
+    void* objVt = lift_field<void*>(obj, 0);
+    uint32_t r1 = reinterpret_cast<uint32_t (*)(void*, uint32_t)>(lift_field<void*>(objVt, 0x30))(obj, arg3);
+
+    // MFC80!ord_2902(e, &e[1]) then MFC80!ord_876(&e[1], result)
+    uint32_t t1 = (*reinterpret_cast<uint32_t (*)(void*, void*)>(&mem_0092431C))(e, &e[1]);
+    uint32_t t2 = (*reinterpret_cast<uint32_t (*)(void*, uint32_t)>(&mem_00924300))(&e[1], t1);
+
+    // GDI32!GetTextExtentPoint32A(obj->+0x8, t2)  -- asm pushes only two arguments here.
+    (*reinterpret_cast<int (*)(void*, uint32_t)>(&mem_00924080))(lift_field<void*>(obj, 0x8), t2);
+
+    // obj->vslot[0x30](r1)
+    reinterpret_cast<uint32_t (*)(void*, uint32_t)>(lift_field<void*>(objVt, 0x30))(obj, r1);
+
+    // sret+0 += 2; sret+8 = sret+0 + e[1]
+    lift_field<uint32_t>(sret, 0x0) += 2;
+    lift_field<uint32_t>(sret, 0x8) = lift_field<uint32_t>(sret, 0x0) + e[1];
+
+    // MFC80!ord_578(e) -- release the scratch object.
+    (*reinterpret_cast<void (*)(void*)>(&mem_009242F4))(e);
+
+    return sret;
+}
+} // namespace lift_006B41F0
