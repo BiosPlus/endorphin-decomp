@@ -8849,3 +8849,34 @@ void* fn_00662610(void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_00662610
+
+// [0x0066AC90] sub_0066AC90 (115 bytes)
+namespace lift_0066AC90 {
+// Known callee 0x006624F0: StringSuffixStrip::trimSuffixAndKeepTail (Strips a two-character suffix when the last two chars match a literal, then keeps only the text after the last delimiter.)
+// The by-value std::string (28 bytes, MSVC layout) lives on the stack at the second argument; this function copy-constructs a temporary from it, calls the trim helper on the first argument, then destroys the original argument.
+struct StdStringValue {
+    uint8_t raw[0x1C];
+};
+extern void ext_006624F0(void* self);
+
+// MSVCP80 imports, read through their IAT slots (mem_00924FE0 / mem_00924FF4).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name StringSuffixStrip::trimSuffixCall (sub_0066AC90)
+// @class Unknown
+// @summary Copy-constructs a temporary std::string from the by-value argument, calls trimSuffixAndKeepTail (0x006624F0) on the first argument, then destroys the by-value argument; cdecl, caller pops.
+void fn_0066AC90(void* self, void* strArg) {
+    using CopyCtorFn = void (__thiscall*)(void* thisPtr, const void* src);
+    using DtorFn = void (__thiscall*)(void* thisPtr);
+
+    alignas(4) StdStringValue temp{};
+    auto copyCtor = reinterpret_cast<CopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0));
+    auto dtor = reinterpret_cast<DtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+
+    copyCtor(&temp, strArg);
+    ext_006624F0(self);
+
+    dtor(strArg);
+}
+} // namespace lift_0066AC90
