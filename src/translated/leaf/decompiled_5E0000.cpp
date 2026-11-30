@@ -3133,3 +3133,62 @@ void __thiscall fn_005ED960(void* self) {
     }
 }
 } // namespace lift_005ED960
+
+// [0x005E0F50] (265 bytes)
+namespace lift_005E0F50 {
+extern void* ext_006A5C62(size_t size);
+extern void* ext_006263D0(void* self, void* arg1, void* arg2);
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+
+extern void* (*mem_00924ECC)(void* outStr, const void* lhs, const void* rhs);
+extern void (*mem_00924FF4)(void* str);
+extern uint8_t mem_00968EC8[];
+
+// @name sub_005E0F50
+// @summary If +0x17c is non-null, allocates and constructs a 0xec-byte node at +0x188 (deleting any previous one), sets its name from vfunc+0x24 + mem_00968EC8, attaches +0x17c as its child, and attaches it as a child of arg1.
+// @field unknown +0x4 void* field_0x4
+// @field unknown +0x17c void* field_0x17c
+// @field unknown +0x188 void* field_0x188
+void fn_005E0F50(void* self, void* arg1) {
+    void* child17c = lift_field<void*>(self, 0x17c);
+    if (child17c == nullptr) {
+        return;
+    }
+
+    void* mem = ext_006A5C62(0xec);
+    void* node = nullptr;
+    if (mem != nullptr) {
+        void* sub = static_cast<uint8_t*>(self) + 0x4;
+        void** subVtbl = lift_field<void**>(sub, 0);
+        using VFunc0 = void* (*)(void* thisPtr);
+        void* argA = reinterpret_cast<VFunc0>(subVtbl[0x18 / 4])(sub);
+        void* argB = reinterpret_cast<VFunc0>(subVtbl[0x2c / 4])(sub);
+        node = ext_006263D0(mem, argB, argA);
+    }
+
+    void* old = lift_field<void*>(self, 0x188);
+    if (node != old && old != nullptr) {
+        void** oldVtbl = lift_field<void**>(old, 0);
+        using DeleteFn = void (*)(void* thisPtr, int flags);
+        reinterpret_cast<DeleteFn>(oldVtbl[0])(old, 1);
+    }
+
+    lift_field<void*>(self, 0x188) = node;
+
+    void** selfVtbl = lift_field<void**>(self, 0);
+    using GetNameFn = const void* (*)(void* thisPtr);
+    const void* baseName = reinterpret_cast<GetNameFn>(selfVtbl[0x24 / 4])(self);
+
+    alignas(8) uint8_t strBuf[0x20] = {};
+    void* strPtr = mem_00924ECC(strBuf, baseName, mem_00968EC8);
+
+    void** nodeVtbl = lift_field<void**>(node, 0);
+    using SetNameFn = void (*)(void* thisPtr, void* nameStr);
+    reinterpret_cast<SetNameFn>(nodeVtbl[0x5c / 4])(node, strPtr);
+
+    mem_00924FF4(strBuf);
+
+    ext_00587920(lift_field<void*>(self, 0x188), lift_field<void*>(self, 0x17c), 0);
+    ext_00587920(arg1, lift_field<void*>(self, 0x188), 0);
+}
+} // namespace lift_005E0F50
