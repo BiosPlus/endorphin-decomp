@@ -6548,3 +6548,70 @@ void __thiscall fn_00677C70(void* self)
     ext_00596660(vec2, out2, vec2, begin2, vec2, end2);
 }
 } // namespace lift_00677C70
+
+// [0x00676C90]
+namespace lift_00676C90 {
+extern void* mem_00B59DB8;
+
+extern void ext_00451670(void* self, const uint32_t* target);
+extern void ext_006A5C5C(void* p);
+extern void ext_00678DE0(void* self);
+extern void ext_004AEFF0(void* self);
+extern void ext_004AEE60(void* self);
+
+// @name Sub_00676C90::Destroy
+// @class Sub_00676C90
+// @summary Clears global instance pointer if matching, unregisters from +0x40, frees owned buffers (+0x5c, +0x34, +0x18), and destroys subobjects.
+// @field Sub_00676C90 +0x00 uint32_t vtable
+// @field Sub_00676C90 +0x04 uint32_t subVtable
+// @field Sub_00676C90 +0x14 uint8_t list14
+// @field Sub_00676C90 +0x18 void* listHead18
+// @field Sub_00676C90 +0x20 uint8_t array20
+// @field Sub_00676C90 +0x34 void* buf34
+// @field Sub_00676C90 +0x38 void* buf38
+// @field Sub_00676C90 +0x3c void* buf3c
+// @field Sub_00676C90 +0x40 void* owner40
+// @field Sub_00676C90 +0x44 uint8_t sub44
+// @field Sub_00676C90 +0x5c void* buf5c
+// @field Sub_00676C90 +0x60 void* buf60
+// @field Sub_00676C90 +0x64 void* buf64
+void fn_00676C90(void* self)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto fptr = [&](int off) -> void*& { return *reinterpret_cast<void**>(base + off); };
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0098C194u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0098C18Cu;
+
+    if (mem_00B59DB8 == self) {
+        mem_00B59DB8 = nullptr;
+    }
+
+    uint8_t* owner = static_cast<uint8_t*>(fptr(0x40));
+    if (owner != nullptr) {
+        uint32_t sub_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+        ext_00451670(owner + 0x04, &sub_ptr);
+    }
+
+    if (fptr(0x5c) != nullptr) {
+        ext_006A5C5C(fptr(0x5c));
+    }
+    fptr(0x5c) = nullptr;
+    fptr(0x60) = nullptr;
+    fptr(0x64) = nullptr;
+    ext_00678DE0(base + 0x44);
+
+    if (fptr(0x34) != nullptr) {
+        ext_006A5C5C(fptr(0x34));
+    }
+    fptr(0x34) = nullptr;
+    fptr(0x38) = nullptr;
+    fptr(0x3c) = nullptr;
+
+    ext_004AEFF0(base + 0x20);
+    ext_004AEE60(base + 0x14);
+
+    ext_006A5C5C(fptr(0x18));
+    fptr(0x18) = nullptr;
+}
+} // namespace lift_00676C90
