@@ -4881,3 +4881,56 @@ void fn_00791400(void* self, const void* src) {
     lift_field<uint32_t>(self, 0x5c) = 1;
 }
 } // namespace lift_00791400
+
+// [0x00792720] sub_00792720 (205 bytes)
+namespace lift_00792720 {
+// Callees (thiscall: self in ECX, one stack argument).
+extern void __thiscall ext_00790DA0(void* self, uint32_t arg);
+extern void __thiscall ext_00790E20(void* self, uint32_t arg);
+// Known callee 0x00791400: Unknown::copyAndDeriveFromSource_00791400 (Copies 32 dwords from src into self+0xe8..+0x167, then stores derived doubles (3x and 2x of copied values) and qword copies at +0x1c8..+0x227.)
+extern void __thiscall ext_00791400(void* self, const void* src);
+
+// Virtual slot 5 (vtable +0x14) dispatched on self with one stack argument.
+using VirtualSlot5 = void(__thiscall*)(void* self, uint32_t arg);
+
+// @name Unknown::dispatchByMode_00792720
+// @class Unknown
+// @summary Dispatches on mode 0..4: runs copy/derive helper with a mode-specific source table, then calls helper ext_00790DA0/ext_00790E20 with mode-specific arguments and virtual slot 5 on self.
+// @field Unknown +0x00 uint32_t vtbl
+void fn_00792720(void* self, uint32_t mode) {
+    switch (mode) {
+    case 0:
+        ext_00791400(self, reinterpret_cast<const void*>(0x00997188));
+        ext_00790DA0(self, 4);
+        ext_00790E20(self, 3);
+        break;
+    case 1:
+        ext_00791400(self, reinterpret_cast<const void*>(0x00997208));
+        ext_00790DA0(self, 3);
+        ext_00790E20(self, 2);
+        break;
+    case 2:
+        ext_00791400(self, reinterpret_cast<const void*>(0x00997288));
+        ext_00790DA0(self, 4);
+        ext_00790E20(self, 1);
+        break;
+    case 3:
+        ext_00791400(self, reinterpret_cast<const void*>(0x00997108));
+        ext_00790DA0(self, 4);
+        ext_00790E20(self, 1);
+        break;
+    case 4:
+        ext_00791400(self, reinterpret_cast<const void*>(0x00997308));
+        ext_00790DA0(self, 2);
+        ext_00790E20(self, 1);
+        break;
+    default:
+        return;
+    }
+
+    // Common tail for cases 0..4: call vtable slot 5 of self with argument 4.
+    const uint32_t vtbl = lift_field<uint32_t>(self, 0x00);
+    const uint32_t slot5 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x14);
+    reinterpret_cast<VirtualSlot5>(static_cast<uintptr_t>(slot5))(self, 4);
+}
+} // namespace lift_00792720
