@@ -7371,3 +7371,116 @@ void fn_00478760(int32_t** out, int32_t* first, int32_t* last) {
     out[1] = Q;
 }
 } // namespace lift_00478760
+
+// [0x0047A880] sub_0047A880 (308 bytes)
+namespace lift_0047A880 {
+// MSVC 2005 std::string (basic_string<char>), 28 bytes, passed by value on the stack.
+struct MsvcStringBuf {
+    unsigned char bytes[0x1c];
+};
+
+// Known callee 0x005DF5C0: TreeMap::findValue (Looks up a string key in the tree map and returns the associated pointer value or null.)
+extern void* ext_005DF5C0(void* self, MsvcStringBuf key);
+
+// IAT slots for MSVCP80 / MSVCR80 runtime imports.
+extern void* mem_00924FE8;  // basic_string::basic_string()
+extern void* mem_00925134;  // _invalid_parameter_noinfo
+extern void* mem_00924FDC;  // basic_string::operator=(const basic_string&)
+extern void* mem_00924FE0;  // basic_string::basic_string(const basic_string&)
+extern void* mem_00924FF4;  // basic_string::~basic_string()
+
+using StrDefaultCtorFn = void(__thiscall*)(void* self);
+using StrAssignFn      = void*(__thiscall*)(void* self, const void* rhs);
+using StrCopyCtorFn    = void(__thiscall*)(void* self, const void* rhs);
+using StrDtorFn        = void(__thiscall*)(void* self);
+using InvalidParamFn   = void(__cdecl*)(void);
+using VirtualStateFn   = int32_t(__thiscall*)(void* self);
+
+static void strDefaultCtor(void* s) {
+    (*reinterpret_cast<StrDefaultCtorFn*>(&mem_00924FE8))(s);
+}
+
+static void* strAssign(void* dst, const void* rhs) {
+    return (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(dst, rhs);
+}
+
+static void strCopyCtor(void* dst, const void* rhs) {
+    (*reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0))(dst, rhs);
+}
+
+static void strDtor(void* s) {
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s);
+}
+
+static void invalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+// Virtual call through obj's vtable slot 0xF8 (index 62).
+static int32_t callVirtualState(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    return (*reinterpret_cast<VirtualStateFn*>(&vtable[62]))(obj);
+}
+
+// @name Unknown::findByFrontKeyOrDefault_0047A880
+// @class Unknown
+// @summary Queries obj's state (vtable +0xF8); if not 2 and a second query is nonzero, returns self+0x24. Otherwise copies obj's first vector element into a string key and looks it up in self's TreeMap at +0x18, returning the value or self+0x24 when not found. With an empty vector and self+0x20 nonzero, returns the value at the head node's +0x28 instead.
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x170 void* field_0x170
+// @field Unknown +0x174 void* field_0x174
+uintptr_t fn_0047A880(void* self, void* obj) {
+    // obj is the argument object (class unknown): vtable at +0x00, vector begin +0x170, end +0x174.
+    if (callVirtualState(obj) != 2) {
+        if (callVirtualState(obj) != 0) {
+            return static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x24));
+        }
+    }
+
+    MsvcStringBuf s1{};
+    strDefaultCtor(&s1);
+
+    bool haveFront = false;
+    void* begin = lift_field<void*>(obj, 0x170);
+    if (begin != nullptr) {
+        void* end = lift_field<void*>(obj, 0x174);
+        intptr_t diff = reinterpret_cast<intptr_t>(end) - reinterpret_cast<intptr_t>(begin);
+        if (diff / 0x1c != 0) {
+            if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+                invalidParameter();
+            }
+            if (reinterpret_cast<uintptr_t>(begin) >= reinterpret_cast<uintptr_t>(lift_field<void*>(obj, 0x174))) {
+                invalidParameter();
+            }
+            strAssign(&s1, begin);
+            haveFront = true;
+        }
+    }
+
+    if (!haveFront && lift_field<uint32_t>(self, 0x20) != 0) {
+        // Head sentinel at self+0x1c; first real node is *head.
+        void* head = lift_field<void*>(self, 0x1c);
+        void* node = lift_field<void*>(head, 0);
+        if (node == head) {
+            invalidParameter();
+        }
+        uintptr_t value = static_cast<uintptr_t>(lift_field<uint32_t>(node, 0x28));
+        strDtor(&s1);
+        return value;
+    }
+
+    // Copy the key into the by-value argument and look it up in the TreeMap at self+0x18.
+    MsvcStringBuf key{};
+    strCopyCtor(&key, &s1);
+    void* found = ext_005DF5C0(static_cast<uint8_t*>(self) + 0x18, key);
+
+    strDtor(&s1);
+
+    if (found != nullptr) {
+        return reinterpret_cast<uintptr_t>(found);
+    }
+    return static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x24));
+}
+} // namespace lift_0047A880
