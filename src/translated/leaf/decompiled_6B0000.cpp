@@ -4209,3 +4209,85 @@ void fn_006B86E0(void* self) {
     ext_006A5F38(self);
 }
 } // namespace lift_006B86E0
+
+// [0x006B4E70]
+namespace lift_006B4E70 {
+// Known callee 0x008727D2: thunk_MFC80_ord_3685 (IAT jump thunk forwarding to MFC80!ord_3685.)
+// Takes this in ecx and one stack pointer to an out-struct {double; int32 tag}.
+extern void ext_008727D2(void* self, void* out);
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8(void* self);
+extern void* ext_006B4440(void* self);
+extern void* ext_006B4430(void* self);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void* ext_006A5E00(void* hwnd);
+extern uint32_t ext_006AD940(void* self);
+
+// IAT slots (USER32 imports) hold the resolved function address at runtime.
+extern int mem_00925650; // USER32!GetParent
+extern int mem_00925618; // USER32!PostMessageA
+// Global message id read at 0x00B5D200.
+extern uint32_t mem_00B5D200;
+
+using GetParentFn    = HWND(__stdcall*)(HWND);
+using PostMessageAFn = BOOL(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+
+static inline GetParentFn iat_GetParent() {
+    return reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+}
+static inline PostMessageAFn iat_PostMessageA() {
+    return reinterpret_cast<PostMessageAFn>(static_cast<uintptr_t>(mem_00925618));
+}
+
+// Out-struct filled by ext_008727D2: double at +0, int32 at +8.
+struct QueryResult {
+    double  value;
+    int32_t tag;
+};
+
+// @name Unknown::queryAndPostIfChanged_006B4E70
+// @class Unknown
+// @summary Queries a value via helper calls; if the (value, tag) pair differs from the stored pair at this->field_0x54 (not equal-zero/two cases), stores it and PostMessageA's the global message to the parent window's handle.
+// @field Unknown +0x20 HWND field_0x20
+// @field Unknown +0x54 void* field_0x54
+// @field QueryResult +0x00 double value
+// @field QueryResult +0x08 int32_t tag
+// @field CWnd +0x20 HWND field_0x20
+void __thiscall fn_006B4E70(void* self, uint32_t arg1) {
+    (void)arg1;
+
+    ext_006A5EA8(self);
+
+    void* dst = ext_006B4430(ext_006B4440(lift_field<void*>(self, 0x54)));
+
+    QueryResult out{};
+    out.value = 0.0;
+    out.tag = 0;
+    ext_008727D2(self, &out);
+
+    // Decide whether the result differs from what is stored at dst.
+    bool skipStore = false;
+    if (out.tag == lift_field<int32_t>(dst, 8)) {
+        if (out.tag == 0) {
+            skipStore = (lift_field<double>(dst, 0) == out.value);
+        } else {
+            skipStore = (out.tag == 2);
+        }
+    }
+    if (skipStore) {
+        return;
+    }
+
+    lift_field<double>(dst, 0) = out.value;
+    lift_field<int32_t>(dst, 8) = out.tag;
+
+    HWND parent = iat_GetParent()(lift_field<HWND>(self, 0x20));
+    void* wnd = ext_006A5E00(parent);
+    uint32_t wparam = ext_006AD940(ext_006B4440(lift_field<void*>(self, 0x54)));
+
+    iat_PostMessageA()(lift_field<HWND>(wnd, 0x20),
+                       static_cast<UINT>(mem_00B5D200),
+                       static_cast<WPARAM>(wparam),
+                       static_cast<LPARAM>(0));
+}
+} // namespace lift_006B4E70
