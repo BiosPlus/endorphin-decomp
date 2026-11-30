@@ -104,3 +104,118 @@ uint32_t fn_004330B0(void* self, void* msg) {
 }
 } // namespace lift_004330B0
 } // namespace lift_004330B0
+
+// [0x004337A0]
+namespace lift_004337A0 {
+extern void ext_006A652C(void* self, void* arg);
+extern void ext_006A61A2(void* self);
+extern void ext_006A6190(void* self, uint32_t hdc);
+extern void ext_006A5FFE(void* self, uint32_t obj);
+extern uint32_t ext_006A6196(uint32_t dc, uint32_t obj);
+extern void* ext_006A611E(uint32_t size);
+extern void ext_006A6118(void* p);
+extern uint32_t ext_0042FFE0(void* self, void* a, uint32_t b, void* c);
+extern void ext_00529190(void* self, uint32_t hdc, uint32_t flags, uint32_t one);
+extern void ext_006A5FF2(void* self, uint32_t obj);
+extern void ext_006A619C(void* self);
+extern void ext_006A6526(void* self);
+
+extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC (import slot)
+extern uint32_t mem_00925690; // USER32!GetWindowRect (import slot)
+extern uint32_t mem_0092408C; // GDI32!CreateCompatibleBitmap (import slot)
+extern uint32_t mem_009240F8; // GDI32!BitBlt (import slot)
+extern uint32_t mem_009240FC; // GDI32!GetDeviceCaps (import slot)
+extern uint32_t mem_009240E0; // GDI32!GetSystemPaletteEntries (import slot)
+extern uint32_t mem_009240B4; // GDI32!CreatePalette (import slot)
+extern uint32_t mem_009241E8; // KERNEL32!GlobalFree (import slot)
+extern uint32_t mem_0092C4AC; // initial tag for local string object
+extern uint32_t mem_0092A23C; // static sentinel object
+
+// @name MainFrame::vfunc_0_off_D4
+// @class MainFrame
+// @summary Captures the frame window into a memory DC bitmap, optionally builds a palette for raster-palette devices, and releases temporaries.
+// @field MainFrame +0x20 HWND hwnd
+void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
+    auto* esi = static_cast<uint8_t*>(self);
+    auto* frame = esi - 0xD4;
+
+    uint32_t ebx = 0;
+    uint32_t local14 = 0;
+    uint32_t local10 = mem_0092C4AC;
+
+    uint32_t a44[2] = {0, 0};
+    ext_006A652C(a44, frame);
+    uint32_t a30[2] = {0, 0};
+    ext_006A61A2(a30);
+
+    using CreateDCFn = HDC (*)(HDC);
+    using GetWindowRectFn = BOOL (*)(HWND, RECT*);
+    using CreateBitmapFn = HBITMAP (*)(HDC, int, int);
+    using BitBltFn = BOOL (*)(HDC, int, int, int, int, HDC, int, int, uint32_t);
+    using GetDeviceCapsFn = int (*)(HDC, int);
+    using GetPalEntriesFn = UINT (*)(HDC, UINT, UINT, void*);
+    using CreatePaletteFn = HPALETTE (*)(void*);
+    using GlobalFreeFn = HGLOBAL (*)(HGLOBAL);
+
+    HDC winDc = reinterpret_cast<HDC>(static_cast<uintptr_t>(a44[0]));
+    HDC memDc = reinterpret_cast<CreateDCFn>(static_cast<uintptr_t>(mem_009240AC))(winDc);
+
+    uint32_t a34[2] = {0, 0};
+    ext_006A6190(a34, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(memDc)));
+
+    HWND hwnd = lift_field<HWND>(frame, 0x20);
+    RECT rc{};
+    reinterpret_cast<GetWindowRectFn>(static_cast<uintptr_t>(mem_00925690))(hwnd, &rc);
+    int height = rc.bottom - rc.top;
+    int width = rc.right - rc.left;
+
+    HBITMAP bmp = reinterpret_cast<CreateBitmapFn>(static_cast<uintptr_t>(mem_0092408C))(winDc, width, height);
+    ext_006A5FFE(&local14, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bmp)));
+
+    uint32_t oldBmp = ext_006A6196(a34[0], local14);
+    reinterpret_cast<BitBltFn>(static_cast<uintptr_t>(mem_009240F8))(
+        memDc, 0, 0, width, height, winDc, 0, 0, 0xCC0020u);
+
+    uint32_t local1c = ebx;
+    uint32_t local18 = 0x0092F894u;
+    uint32_t flags = 3;
+
+    int caps = reinterpret_cast<GetDeviceCapsFn>(static_cast<uintptr_t>(mem_009240FC))(winDc, 0x26);
+    uint32_t palette = 0;
+    if ((caps & 0x100) != 0) {
+        auto* pal = static_cast<uint8_t*>(ext_006A611E(0x408));
+        *reinterpret_cast<uint16_t*>(pal) = 0x300;
+        UINT n = reinterpret_cast<GetPalEntriesFn>(static_cast<uintptr_t>(mem_009240E0))(
+            winDc, 0, 0xFF, pal + 4);
+        *reinterpret_cast<uint16_t*>(pal + 2) = static_cast<uint16_t>(n);
+        palette = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+            reinterpret_cast<CreatePaletteFn>(static_cast<uintptr_t>(mem_009240B4))(pal)));
+        ext_006A5FFE(&local1c, palette);
+        ext_006A6118(pal);
+    }
+
+    uint32_t result = 0;
+    if (oldBmp == ebx) {
+        result = 0;
+    } else {
+        result = *reinterpret_cast<uint32_t*>(oldBmp + 4);
+    }
+
+    ext_006A6196(a34[0], result);
+
+    uint32_t tmp18 = local18;
+    uint32_t selRes = ext_0042FFE0(frame, &tmp18, ebx, &tmp18);
+    if (selRes != ebx) {
+        ext_00529190(&local18, selRes, flags, 1);
+    }
+
+    reinterpret_cast<GlobalFreeFn>(static_cast<uintptr_t>(mem_009241E8))(
+        reinterpret_cast<HGLOBAL>(static_cast<uintptr_t>(selRes)));
+
+    uint32_t sentinel = mem_0092A23C;
+    ext_006A5FF2(&local18, sentinel);
+    ext_006A619C(a30);
+    ext_006A6526(a44);
+    ext_006A5FF2(&local10, 0xFFFFFFFFu);
+}
+} // namespace lift_004337A0

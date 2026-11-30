@@ -10,6 +10,7 @@
 // Recovered field layout for MainFrame:
 namespace lifted_layout {
 struct MainFrame_Fields {
+    // +0x20  HWND                     hwnd  (evidence: 0x004337A0)
     // +0xF5  uint8_t                  field_0xf5  (evidence: 0x00435FA0)
     // +0xFC  uint32_t field_0xfc (compared against the focused HWND)  (evidence: 0x004330B0)
 };
