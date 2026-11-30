@@ -2945,3 +2945,61 @@ void __thiscall fn_005EED30(void* self, void* outVec) {
     }
 }
 } // namespace lift_005EED30
+
+// [0x005EBAC0]
+namespace lift_005EBAC0 {
+// @name Node::updateAndPropagate
+// @class Node
+// @summary Invokes virtual methods on field_0x234, clears field_0x194, and recursively calls itself on children in vector at +0x1d0.
+// @field Node +0x194 uint32_t field_0x194
+// @field Node +0x1d0 void* children_vec
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+// @field Node +0x234 void* field_0x234
+
+
+extern void (__cdecl* mem_00925134)();
+void __thiscall ext_005EBAC0(void* self, void* arg);
+
+void __thiscall fn_005EBAC0(void* self, void* arg) {
+    uint8_t* node = static_cast<uint8_t*>(self);
+
+    void* obj = *reinterpret_cast<void**>(node + 0x234);
+    void** vtable1 = *reinterpret_cast<void***>(obj);
+    using VirtFn1 = void(__thiscall*)(void*);
+    reinterpret_cast<VirtFn1>(vtable1[0x1c / sizeof(void*)])(obj);
+
+    obj = *reinterpret_cast<void**>(node + 0x234);
+    void** vtable2 = *reinterpret_cast<void***>(obj);
+    using VirtFn2 = void(__thiscall*)(void*, void*, void*);
+    reinterpret_cast<VirtFn2>(vtable2[0xd0 / sizeof(void*)])(obj, self, arg);
+
+    *reinterpret_cast<uint32_t*>(node + 0x194) = 0;
+
+    uint8_t* vec = node + 0x1d0;
+    uint32_t* it = *reinterpret_cast<uint32_t**>(node + 0x1d4);
+    auto invalid_param = mem_00925134;
+
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint32_t* end = *reinterpret_cast<uint32_t**>(vec + 0x08);
+        if (*reinterpret_cast<uint32_t**>(vec + 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ext_005EBAC0(reinterpret_cast<void*>(*it), arg);
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005EBAC0
