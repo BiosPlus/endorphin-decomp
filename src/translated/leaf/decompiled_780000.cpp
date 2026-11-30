@@ -3990,3 +3990,41 @@ void fn_0078C2F0(void* self) {
     ext_006D2160(count);
 }
 } // namespace lift_0078C2F0
+
+// [0x0078CA60] sub_0078CA60 (144 bytes)
+namespace lift_0078CA60 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x0078CB70: getIndexedDword (Returns the dword at index arg1 of the array whose pointer is stored at this+0x10 (thiscall, one stack arg, ret 4).)
+uint32_t __thiscall ext_0078CB70(void* self, uint32_t index);
+// Known callee 0x0078C2F0: Unknown::Destroy (Destructor: releases each pointer in the array at +0x14, frees owned buffers, and tears down the sub-objects at +0x04 and +0x38.)
+void __fastcall ext_0078C2F0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+void __cdecl ext_006A5C5C(void* p);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+void __fastcall ext_006D2250(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+void __fastcall ext_006D2160(void* self);
+
+// @name Unknown::releaseIndexedEntries
+// @class Unknown
+// @summary Loops over the indexed entries reported by the getter ext_006E7460; for each non-null entry it calls ext_0078C2F0 and frees it via ext_006A5C5C, then runs the ext_006D2250 reset.
+void __thiscall fn_0078CA60(void* self) {
+    int32_t count = ext_006E7460(self);
+    if (count > 0) {
+        int32_t i = 0;
+        do {
+            uint32_t entry = ext_0078CB70(self, static_cast<uint32_t>(i));
+            if (entry != 0) {
+                void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(entry));
+                ext_0078C2F0(p);
+                ext_006A5C5C(p);
+            }
+            ++i;
+            count = ext_006E7460(self);
+        } while (i < count);
+    }
+    ext_006D2250(self);
+    ext_006D2160(self);
+}
+} // namespace lift_0078CA60
