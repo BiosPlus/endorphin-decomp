@@ -100,7 +100,7 @@ struct Node_Fields {
     // +0x28  uint32_t                 field_0x28  (evidence: 0x005B8EA0, 0x007C6DE0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t[0x10]           field_0x28  (evidence: 0x00489390) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28  (evidence: 0x005AD0E0) // CONFLICT: multiple definitions at +0x28
-    // +0x28  void*                    field_0x28  (evidence: 0x00859BD0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x004964F0, 0x00859BD0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    payload  (evidence: 0x004025B0) // CONFLICT: multiple definitions at +0x28
     // +0x29  uint8_t                  field_0x29  (evidence: 0x005AD0E0)
     // +0x2C  uint32_t                 field_0x2C  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x2C
@@ -154,7 +154,7 @@ struct Node_Fields {
     // +0x7C  void*                    children_vec_base  (evidence: 0x00446560) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t*                children_vec_begin_or_meta  (evidence: 0x004464D0) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7C  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x7C
-    // +0x7C  void*                    field_0x7C  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  void*                    field_0x7C  (evidence: 0x00496350, 0x004964F0) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  void*                    field_0x7c  (evidence: 0x00446680) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 vector_begin_or_alloc  (evidence: 0x004462D0) // CONFLICT: multiple definitions at +0x7C
     // +0x80  uint32_t                 childrenBegin  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x80
@@ -217,7 +217,8 @@ struct Node_Fields {
     // +0x158 float[3]                 field_0x158  (evidence: 0x00496350)
     // +0x164 float[3]                 field_0x164  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0) // CONFLICT: multiple definitions at +0x164
-    // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0)
+    // +0x170 MsvcStringParam          field_0x170  (evidence: 0x004964F0) // CONFLICT: multiple definitions at +0x170
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x170
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x005EBAC0)
     // +0x1D0 void*                    children_vec  (evidence: 0x005EBAC0) // CONFLICT: multiple definitions at +0x1D0

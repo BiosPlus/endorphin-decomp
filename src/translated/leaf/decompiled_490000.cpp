@@ -6962,3 +6962,96 @@ void __thiscall fn_00496350(void* self, void* targetParent, void* srcNode) {
     }
 }
 } // namespace lift_00496350
+
+// [0x004964F0]
+namespace lift_004964F0 {
+struct MsvcStringParam {
+    uint32_t words[7];
+};
+
+extern void* __thiscall ext_00586140(void* self, void* name);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+extern void __thiscall ext_0067E990(void* self, void* src);
+extern void __cdecl ext_00496150(void* src, void* vec);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00A30138;
+extern uint32_t mem_00A2E2BC;
+extern uint32_t mem_00B40640;
+extern void (*mem_00924FE0)(void);
+extern void (*mem_00925134)(void);
+
+// @name Node::copyTransformsHierarchy_004964F0
+// @class Node
+// @summary Recursively matches child nodes under targetParent, copies their 4x4 transform matrices from srcNode, and applies mapped offsets via ext_0067E990.
+// @field Node +0x28 void* field_0x28
+// @field Node +0x7C void* field_0x7C
+// @field Node +0x170 MsvcStringParam field_0x170
+void __thiscall fn_004964F0(void* self, void* targetParent, void* srcNode) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    (void)&mem_00924FE0;
+    (void)&mem_00925134;
+
+    if (targetParent == nullptr || srcNode == nullptr) {
+        return;
+    }
+
+    auto* srcBase = static_cast<uint8_t*>(srcNode);
+    auto** srcVtable = *reinterpret_cast<void***>(srcNode);
+    using GetNameFn = void* (__thiscall*)(void*);
+    void* name = reinterpret_cast<GetNameFn>(srcVtable[0x24 / 4])(srcNode);
+
+    void* found = ext_00586140(targetParent, name);
+    void* castResult = ext_006A6E9E(found, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+
+    if (castResult != nullptr) {
+        auto* selfBase = static_cast<uint8_t*>(self);
+        auto* castBase = static_cast<uint8_t*>(castResult);
+        uint8_t* mapOwner = *reinterpret_cast<uint8_t**>(selfBase + 0x28);
+        MsvcStringParam key = *reinterpret_cast<MsvcStringParam*>(castBase + 0x170);
+        void* mapped = ext_005DF5C0(mapOwner + 0x598, key);
+
+        if (mapped != nullptr) {
+            using GetTransformFn = void* (__thiscall*)(void*, uint32_t);
+            auto* mappedSub = static_cast<uint8_t*>(mapped) + 4;
+            auto** mappedVtable = *reinterpret_cast<void***>(mappedSub);
+            void* mappedData = reinterpret_cast<GetTransformFn>(mappedVtable[0x14 / 4])(mappedSub, mem_00B40640);
+
+            auto* srcSub = srcBase + 4;
+            auto** srcSubVtable = *reinterpret_cast<void***>(srcSub);
+            void* srcData = reinterpret_cast<GetTransformFn>(srcSubVtable[0x14 / 4])(srcSub, mem_00B40640);
+
+            auto* castSub = castBase + 4;
+            auto** castSubVtable = *reinterpret_cast<void***>(castSub);
+            void* dstData = reinterpret_cast<GetTransformFn>(castSubVtable[0x0C / 4])(castSub, mem_00B40640);
+
+            auto* dstWords = static_cast<uint32_t*>(dstData);
+            auto* srcWords = static_cast<const uint32_t*>(srcData);
+            for (int i = 0; i < 0x10; ++i) {
+                dstWords[i] = srcWords[i];
+            }
+
+            void* dstData2 = reinterpret_cast<GetTransformFn>(castSubVtable[0x0C / 4])(castSub, mem_00B40640);
+            ext_0067E990(dstData2, mappedData);
+        }
+    }
+
+    TempVector vec{nullptr, nullptr, nullptr, nullptr};
+    ext_00496150(srcBase + 0x7C, &vec);
+
+    for (uint32_t* it = vec.begin; it != vec.end; ++it) {
+        fn_004964F0(self, targetParent, reinterpret_cast<void*>(static_cast<uintptr_t>(*it)));
+    }
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_004964F0
