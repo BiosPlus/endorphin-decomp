@@ -5098,3 +5098,69 @@ extern void __fastcall fn_005A7280(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_005A7280
+
+// [0x005A1710] sub_005A1710 (177 bytes)
+namespace lift_005A1710 {
+// Known callee 0x00647F30: sub_00647F30 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
+extern float ext_00647F30(void* self);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+extern void* mem_00925134;
+
+// @name Unknown::sumNodeFloatField_005A1710
+// @class Unknown
+// @summary Resets float field_0x4F4 to 0.0f and, if field_0x5EC is non-zero, walks the tree/list at +0x598 summing ext_00647F30(node->+0x28->+0x158->+0xAC) into field_0x4F4.
+// @field Unknown +0x4F4 float sumValue
+// @field Unknown +0x598 void* listHead
+// @field Unknown +0x59C void** listFirstNodePtr
+// @field Unknown +0x5EC uint32_t enabledFlag
+// @field ListNode +0x04 void* field_0x04
+// @field ListNode +0x28 void* ownerObject
+// @field OwnerObject +0x158 void* subObject
+// @field SubObject +0xAC void* targetObject
+void fn_005A1710(void* self) {
+    struct TreeIter {
+        void* cont;
+        void* node;
+    };
+
+    lift_field<float>(self, 0x4F4) = 0.0f;
+    if (lift_field<uint32_t>(self, 0x5EC) == 0) {
+        return;
+    }
+
+    void* head = static_cast<char*>(self) + 0x598;
+    void* first_node = *reinterpret_cast<void**>(lift_field<void*>(self, 0x59C));
+    auto invalid_param = reinterpret_cast<void (*)()>(mem_00925134);
+
+    TreeIter it = {head, first_node};
+    for (;;) {
+        if (it.cont == nullptr || it.cont != head) {
+            invalid_param();
+        }
+        void* end_node = lift_field<void*>(head, 0x4);
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.cont == nullptr) {
+            invalid_param();
+        }
+        if (it.node == lift_field<void*>(it.cont, 0x4)) {
+            invalid_param();
+        }
+
+        void* owner = lift_field<void*>(it.node, 0x28);
+        if (lift_field<void*>(owner, 0x158) != nullptr) {
+            if (it.node == lift_field<void*>(it.cont, 0x4)) {
+                invalid_param();
+            }
+            owner = lift_field<void*>(it.node, 0x28);
+            void* sub = lift_field<void*>(owner, 0x158);
+            void* target = lift_field<void*>(sub, 0xAC);
+            lift_field<float>(self, 0x4F4) += ext_00647F30(target);
+        }
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A1710

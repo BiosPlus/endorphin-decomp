@@ -3458,7 +3458,8 @@ struct Unknown_Fields {
     // +0x4E8 int32_t field_0x4E8 (on the object returned by ext_00594620)  (evidence: 0x00412CE0)
     // +0x4EC uint32_t                 field_0x4EC  (evidence: 0x00424520, 0x004246E0) // CONFLICT: multiple definitions at +0x4EC
     // +0x4EC HWND                     field_0x4ec  (evidence: 0x00424600) // CONFLICT: multiple definitions at +0x4EC
-    // +0x4F4 void                     field_0x4f4  (evidence: 0x004804A0)
+    // +0x4F4 void                     field_0x4f4  (evidence: 0x004804A0) // CONFLICT: multiple definitions at +0x4F4
+    // +0x4F4 float                    sumValue  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x4F4
     // +0x518 DWORD                    field_0x518  (evidence: 0x00702790)
     // +0x531 uint8_t                  field_0x531  (evidence: 0x00434610)
     // +0x540 int32_t                  state  (evidence: 0x00737050)
@@ -3476,14 +3477,17 @@ struct Unknown_Fields {
     // +0x57C uint32_t                 field_0x57c  (evidence: 0x005A1490) // CONFLICT: multiple definitions at +0x57C
     // +0x58C TreeMap                  field_0x58c  (evidence: 0x005A0F70) // CONFLICT: multiple definitions at +0x58C
     // +0x58C void*                    field_0x58c  (evidence: 0x005A0FF0) // CONFLICT: multiple definitions at +0x58C
-    // +0x598 uint8_t                  field_0x598  (evidence: 0x005A1600)
-    // +0x59C void*                    field_0x59C  (evidence: 0x005A1600)
+    // +0x598 uint8_t                  field_0x598  (evidence: 0x005A1600) // CONFLICT: multiple definitions at +0x598
+    // +0x598 void*                    listHead  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x598
+    // +0x59C void*                    field_0x59C  (evidence: 0x005A1600) // CONFLICT: multiple definitions at +0x59C
+    // +0x59C void**                   listFirstNodePtr  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x59C
     // +0x5A0 DWORD                    field_0x5A0  (evidence: 0x007046E0)
     // +0x5A4 DWORD                    field_0x5A4  (evidence: 0x007046E0) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 TreeMap                  field_0x5a4  (evidence: 0x005A0F70) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 void*                    field_0x5a4  (evidence: 0x005A0FF0) // CONFLICT: multiple definitions at +0x5A4
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40)
-    // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600)
+    // +0x5EC uint32_t                 enabledFlag  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x5EC
+    // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600) // CONFLICT: multiple definitions at +0x5EC
     // +0x5F0 uint32_t                 field_0x5F0  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F0 uint32_t field_0x5f0 (guest pointer to owner object)  (evidence: 0x007C7310) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059D740)
