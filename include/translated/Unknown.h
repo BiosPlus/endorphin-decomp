@@ -185,7 +185,7 @@ struct Unknown_Fields {
     // +0x0   void*                    subobj  (evidence: 0x0079E130, 0x0079E2E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobject  (evidence: 0x006616C0, 0x0079E410) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    table  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    target  (evidence: 0x00466910) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    target  (evidence: 0x00466910, 0x004685F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   <unknown> (not accessed directly; the frame-local at [ebp-0x18] is passed as the release target)  (evidence: 0x00559A30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to a sub-object; dereferenced to reach the target)  (evidence: 0x006BB780) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x0
@@ -366,6 +366,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 first  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  flag  (evidence: 0x007B2220) // CONFLICT: multiple definitions at +0x4
+    // +0x4   unsigned char            flag  (evidence: 0x004685F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   BYTE                     flag04  (evidence: 0x005B3500) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 flags  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    float4Value  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x4

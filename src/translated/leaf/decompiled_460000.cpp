@@ -4461,3 +4461,29 @@ void fn_00466900(void* self) {
     ext_004667A0(reinterpret_cast<void*>(static_cast<uintptr_t>(targetAddr)), 1);
 }
 } // namespace lift_00466900
+
+// [0x004685F0] sub_004685F0 (56 bytes)
+namespace lift_004685F0 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+extern int mem_00AD89B4;
+
+// @name Unknown::setTargetAndAcquire
+// @class Unknown
+// @summary Stores target and flag into self; if target is non-null, marks target+0x153 and releases it via ext_00472350 when the global counter is zero, then bumps the global counter; returns self.
+// @field Unknown +0x00 void* target
+// @field Unknown +0x04 unsigned char flag
+void* fn_004685F0(void* self, void* a1, unsigned char a2) {
+    lift_field<void*>(self, 0x00) = a1;
+    lift_field<unsigned char>(self, 0x04) = a2;
+    if (a1 != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            // Byte at +0x153 belongs to the target object (a1), not to self.
+            lift_field<unsigned char>(a1, 0x153) = 1;
+            ext_00472350(lift_field<void*>(self, 0x00));
+        }
+        mem_00AD89B4 += 1;
+    }
+    return self;
+}
+} // namespace lift_004685F0
