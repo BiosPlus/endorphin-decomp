@@ -8796,3 +8796,38 @@ void fn_00664560(const void* src, const void* delims, void* dstA, void* dstB) {
     assign(dstB, tail.buf);
 }
 } // namespace lift_00664560
+
+// [0x006624F0] sub_006624F0 (281 bytes)
+namespace lift_006624F0 {
+extern int mem_00924EAC;
+extern int mem_00924EC4;
+extern int mem_00925120;
+extern int mem_00924FC0;
+extern int mem_00924FF4;
+extern int mem_00925100;
+extern int mem_00925050;
+
+// @name StringSuffixStrip::trimSuffixAndKeepTail
+// @summary Strips a two-character suffix when the last two chars match a literal, then keeps only the text after the last delimiter.
+// @field Unknown +0x00 std::string field_0x00
+void fn_006624F0(void* self) {
+    // Metadata-only references to the original .rdata/IAT slots (not real accesses).
+    (void)&mem_00924EAC;
+    (void)&mem_00924EC4;
+    (void)&mem_00925120;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FF4;
+    (void)&mem_00925100;
+    (void)&mem_00925050;
+
+    std::string& s = *reinterpret_cast<std::string*>(self);
+
+    bool ok = s.size() > 2 && s.substr(s.size() - 2) == "\r\n";
+    if (ok) {
+        s.erase(s.size() - 2);
+    }
+
+    size_t idx = s.find_last_of("\\/") + 1;
+    s = s.substr(idx);
+}
+} // namespace lift_006624F0
