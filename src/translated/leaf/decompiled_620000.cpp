@@ -7835,3 +7835,59 @@ void fn_0062F660(void* self, const char* name) {
     ext_00475960(lift_field<void*>(self, 0x00), &tmp, &slot, true);
 }
 } // namespace lift_0062F660
+
+// [0x006211F0] sub_006211F0 (171 bytes)
+namespace lift_006211F0 {
+// Known callee 0x0046FAD0: sub_0046FAD0 (Destroys two std::string members at +0x1c and +0x00)
+extern void ext_0046FAD0(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// std::string copy-constructor IAT slot (MSVCP80); copy ctor is done via placement new below.
+extern int mem_00924FE0;
+
+// @name Unknown::copyConstructRange_006211F0
+// @class Unknown
+// @summary Copy-constructs a range of 0x48-byte elements (two std::string + two doubles) into dst; destroys partial copies and rethrows on failure.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c std::string field_0x1c
+// @field Unknown +0x38 double field_0x38
+// @field Unknown +0x40 double field_0x40
+uint8_t* fn_006211F0(uint8_t* src, uint8_t* srcEnd, uint8_t* dst) {
+    (void)&mem_00924FE0;
+
+    constexpr ptrdiff_t kElemSize = 0x48;
+    uint8_t* const dstBegin = dst;
+    uint8_t* cur = dst; // advanced only after a whole element is constructed
+
+    try {
+        while (src != srcEnd) {
+            if (dst != nullptr) {
+                ::new (static_cast<void*>(dst)) std::string(
+                    *reinterpret_cast<const std::string*>(src));
+                try {
+                    ::new (static_cast<void*>(dst + 0x1c)) std::string(
+                        *reinterpret_cast<const std::string*>(src + 0x1c));
+                } catch (...) {
+                    ext_0046FAD0(dst);
+                    throw;
+                }
+                lift_field<double>(dst, 0x38) = lift_field<double>(src, 0x38);
+                lift_field<double>(dst, 0x40) = lift_field<double>(src, 0x40);
+            }
+            dst += kElemSize;
+            cur = dst;
+            src += kElemSize;
+        }
+    } catch (...) {
+        // Destroy every fully constructed element in [dstBegin, cur).
+        if (dstBegin != nullptr) {
+            for (uint8_t* p = dstBegin; p != cur; p += kElemSize) {
+                ext_0046FAD0(p);
+            }
+        }
+        ext_006A6DD2();
+    }
+
+    return dst;
+}
+} // namespace lift_006211F0
