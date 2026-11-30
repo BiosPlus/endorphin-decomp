@@ -6884,3 +6884,57 @@ void fn_0065E7B0(void* self, void* iter) {
     }
 }
 } // namespace lift_0065E7B0
+
+// [0x00659EC0]
+namespace lift_00659EC0 {
+void ext_00401000(void* base, std::int32_t stride, std::int32_t count, void (*callback)(void*));
+void* ext_0044CCC0(void* self);
+int ext_007C6780(void* self);
+std::uint32_t ext_007C9300(std::uint32_t self, std::uint32_t idx);
+void ext_007C93A0(std::uint32_t self, std::uint32_t flag, float* v);
+void ext_007C93E0(std::uint32_t h, std::uint32_t idx, float* a, float* b);
+std::uint32_t ext_007C9480(std::uint32_t self);
+void ext_007C9490(std::uint32_t self, std::int32_t flag, float x, float y, float z);
+void ext_007C9550(std::uint32_t self, std::int32_t flag, float a, float b, float c, float d, float e, float f);
+std::uint32_t ext_007D8700(std::uint32_t arg0);
+
+// @name Unknown::updateSubobjectBounds
+// @class Unknown
+// @summary Refreshes per-subobject bounds/vectors via helper calls when the +0x70 flag state changed.
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x74 int field_0x74
+void sub_00659EC0(void* self_) {
+    std::uint8_t* self = static_cast<std::uint8_t*>(self_);
+    void* p70 = *reinterpret_cast<void**>(self + 0x70);
+    if (!p70) return;
+    if (ext_007C6780(p70) == *reinterpret_cast<int*>(self + 0x74)) return;
+
+    std::uint32_t h = ext_007D8700(*reinterpret_cast<std::uint32_t*>(self + 0x6c));
+    std::uint32_t idx = ext_007C9300(h, 0);
+
+    float a[6];
+    float b[6];
+    ext_00401000(a, 12, 2, reinterpret_cast<void (*)(void*)>(ext_0044CCC0));
+    ext_00401000(b, 12, 2, reinterpret_cast<void (*)(void*)>(ext_0044CCC0));
+
+    float z1[3] = {0.0f, 0.0f, 0.0f};
+    float z2[3] = {0.0f, 0.0f, 0.0f};
+
+    ext_007C93E0(h, 0, &a[0], &a[3]);
+    ext_007C93A0(h, 0, z1);
+    ext_007C93E0(h, 1, &b[0], &b[3]);
+    ext_007C93A0(h, 1, z2);
+
+    int r = ext_007C6780(*reinterpret_cast<void**>(self + 0x70));
+    *reinterpret_cast<int*>(self + 0x74) = r;
+    std::uint32_t arg = *reinterpret_cast<std::uint32_t*>(self + 0x6c);
+    (void)idx;
+    ext_007C9480(ext_007D8700(arg));
+
+    ext_007C9550(h, 0, a[0], a[1], a[2], a[3], a[4], a[5]);
+    ext_007C9490(h, 0, z1[0], z1[1], z1[2]);
+    ext_007C9550(h, 1, b[0], b[1], b[2], b[3], b[4], b[5]);
+    ext_007C9490(h, 1, z2[0], z2[1], z2[2]);
+}
+} // namespace lift_00659EC0
