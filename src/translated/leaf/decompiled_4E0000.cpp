@@ -3994,3 +3994,80 @@ void __thiscall sub_004E78B0(void* self) {
     }
 }
 } // namespace lift_004E78B0
+
+// [0x004E77E0] sub_004E77E0 (200 bytes)
+namespace lift_004E77E0 {
+// MSVCR80!_invalid_parameter_noinfo is reached through the IAT slot at 0x00925134.
+extern int mem_00925134;
+
+// @name Unknown::forEachSubobjectRange_004E77E0
+// @class Unknown
+// @summary Returns early when self+0x18 and self+0x1C are both 8; otherwise walks the pointer range returned by vtable slot 3, calling elem->sub(+0x0C) vtable[0x28](0,1) unless self+0x1C==8, then vtable[0x24](0) per element unless self+0x18==8.
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C int32_t field_0x1c
+// @field Unknown +0x04 uint8_t* rangeBegin (on the range object returned by vtable slot 3)
+// @field Unknown +0x08 uint8_t* rangeEnd (on the range object returned by vtable slot 3)
+void __thiscall fn_004E77E0(void* self) {
+    using RangeGetFn = uint8_t* (__thiscall*)(void* self);
+    using CallTwoArgFn = void (__thiscall*)(void* self, int32_t a, int32_t b);
+    using CallOneArgFn = void (__thiscall*)(void* self, int32_t a);
+
+    constexpr int32_t kSentinel = 8;
+
+    // Original: call _invalid_parameter_noinfo (noreturn in the CRT).
+    auto invalidParameter = []() {
+        (void)&mem_00925134;
+        std::abort();
+    };
+    auto addr = [](const void* p) { return reinterpret_cast<uintptr_t>(p); };
+
+    if (lift_field<int32_t>(self, 0x18) == kSentinel &&
+        lift_field<int32_t>(self, 0x1C) == kSentinel) {
+        return;
+    }
+
+    // Range object comes from vtable slot 3 (offset 0x0C), called with ecx = self.
+    void* selfVtable = lift_field<void*>(self, 0x00);
+    auto getRange = reinterpret_cast<RangeGetFn>(lift_field<void*>(selfVtable, 0x0C));
+    uint8_t* range = getRange(self);
+
+    // Pass 1: for each element while self+0x1C != 8: elem->sub(+0x0C)->vtable[0x28](0, 1).
+    uint8_t* it = lift_field<uint8_t*>(range, 0x04);
+    if (addr(it) > addr(lift_field<uint8_t*>(range, 0x08))) invalidParameter();
+    for (;;) {
+        if (addr(lift_field<uint8_t*>(range, 0x04)) > addr(lift_field<uint8_t*>(range, 0x08)))
+            invalidParameter();
+        if (it == lift_field<uint8_t*>(range, 0x08)) break;
+        if (lift_field<int32_t>(self, 0x1C) != kSentinel) {
+            if (!(addr(it) < addr(lift_field<uint8_t*>(range, 0x08)))) invalidParameter();
+            void* elem = *reinterpret_cast<void**>(it);
+            void* sub = static_cast<uint8_t*>(elem) + 0x0C;
+            void* subVtable = lift_field<void*>(sub, 0x00);
+            auto fn = reinterpret_cast<CallTwoArgFn>(lift_field<void*>(subVtable, 0x28));
+            fn(sub, 0, 1);
+        }
+        if (!(addr(it) < addr(lift_field<uint8_t*>(range, 0x08)))) invalidParameter();
+        it += 4;
+    }
+
+    // Pass 2: restart from range begin; for each element while self+0x18 != 8:
+    // elem->sub(+0x0C)->vtable[0x24](0).
+    it = lift_field<uint8_t*>(range, 0x04);
+    if (addr(it) > addr(lift_field<uint8_t*>(range, 0x08))) invalidParameter();
+    for (;;) {
+        if (addr(lift_field<uint8_t*>(range, 0x04)) > addr(lift_field<uint8_t*>(range, 0x08)))
+            invalidParameter();
+        if (it == lift_field<uint8_t*>(range, 0x08)) break;
+        if (lift_field<int32_t>(self, 0x18) != kSentinel) {
+            if (!(addr(it) < addr(lift_field<uint8_t*>(range, 0x08)))) invalidParameter();
+            void* elem = *reinterpret_cast<void**>(it);
+            void* sub = static_cast<uint8_t*>(elem) + 0x0C;
+            void* subVtable = lift_field<void*>(sub, 0x00);
+            auto fn = reinterpret_cast<CallOneArgFn>(lift_field<void*>(subVtable, 0x24));
+            fn(sub, 0);
+        }
+        if (!(addr(it) < addr(lift_field<uint8_t*>(range, 0x08)))) invalidParameter();
+        it += 4;
+    }
+}
+} // namespace lift_004E77E0
