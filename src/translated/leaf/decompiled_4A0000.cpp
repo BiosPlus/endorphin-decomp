@@ -5749,3 +5749,49 @@ void fn_004A5E20(void* self) {
     lift_field<void*>(s, 0x2b4) = nullptr;
 }
 } // namespace lift_004A5E20
+
+// [0x004AEF60]
+namespace lift_004AEF60 {
+// Global SEH scope-table address referenced by the original prologue (exception bookkeeping only).
+extern int mem_0088906B;
+// Vtable address stored into this+0x00.
+extern int mem_00941F44;
+
+// Known callee 0x00451670: Vector::eraseValue (thiscall: vector object in ECX, target pointer on stack).
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+// Known callee 0x004F1D90: Unknown::destroy_004F1D90 (object in ECX).
+extern void __fastcall ext_004F1D90(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk to MFC80!ord_764), cdecl, one stack arg.
+extern void __cdecl ext_006A5C5C(void* ptr);
+// Known callee 0x00676C90: Sub_00676C90::Destroy (object in ECX).
+extern void __fastcall ext_00676C90(void* self);
+
+// @name releaseMembers_004AEF60
+// @class Unknown
+// @summary Installs the vtable, erases this object's id from the vector at owner+0x224, then destroys and frees the objects held at +0x0c and +0x08 (each followed by the MFC80 thunk call).
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0c void* field_0x0c
+void fn_004AEF60(void* self) {
+    (void)&mem_0088906B;
+
+    lift_field<void*>(self, 0x00) = &mem_00941F44;
+
+    void* owner = lift_field<void*>(self, 0x04);
+    uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_00451670(static_cast<unsigned char*>(owner) + 0x224, &target);
+
+    void* first = lift_field<void*>(self, 0x0c);
+    if (first != nullptr) {
+        ext_004F1D90(first);
+        ext_006A5C5C(first);
+    }
+
+    void* second = lift_field<void*>(self, 0x08);
+    if (second != nullptr) {
+        ext_00676C90(second);
+        ext_006A5C5C(second);
+    }
+}
+} // namespace lift_004AEF60
