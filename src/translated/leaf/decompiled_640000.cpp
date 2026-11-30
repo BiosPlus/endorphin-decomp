@@ -5765,3 +5765,82 @@ extern void __fastcall fn_00648B40(void* self, int edx_unused, void* arg) {
     (*(void(__thiscall**)(void*, uint32_t))(*(char**)objB + 4))(objB, r);
 }
 } // namespace lift_00648B40
+
+// [0x006486B0] sub_006486B0 (210 bytes)
+namespace lift_006486B0 {
+// Known callee 0x00648400: resetStateBytesAndField58 (Clears bytes at +0x40, +0x44, +0x45, +0x46 and dword at +0x58 to zero, and sets bytes at +0x41..+0x43 to 1.)
+extern void __fastcall ext_00648400(void* self);
+// Callee 0x0065AC90: sub_0065AC90 (28 bytes, thiscall; returns the constructed object in eax)
+extern void* __fastcall ext_0065AC90(void* self);
+// Known callee 0x0065ACB0: sub_0065ACB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_0065F2A0.)
+extern void __fastcall ext_0065ACB0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl free of one pointer.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl allocator of `size` bytes.)
+extern void* ext_006A5C62(size_t size);
+
+// @name Unknown::initFloatsAndReplaceObject_006486B0
+// @class Unknown
+// @summary Initializes float fields to 1.0/0.0 pattern and zeroes integer fields, allocates a 0xC-byte object (replacing any previous one at +0x5C after destroying it), then calls ext_00648400 to reset state. Returns this.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3C float field_0x3C
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C void* field_0x5C
+void* fn_006486B0(void* self) {
+    lift_field<float>(self, 0x00) = 1.0f;
+    lift_field<float>(self, 0x04) = 0.0f;
+    lift_field<float>(self, 0x08) = 0.0f;
+    lift_field<float>(self, 0x0C) = 0.0f;
+    lift_field<float>(self, 0x10) = 0.0f;
+    lift_field<float>(self, 0x14) = 1.0f;
+    lift_field<float>(self, 0x18) = 0.0f;
+    lift_field<float>(self, 0x1C) = 0.0f;
+    lift_field<float>(self, 0x20) = 0.0f;
+    lift_field<float>(self, 0x24) = 0.0f;
+    lift_field<float>(self, 0x28) = 1.0f;
+    lift_field<float>(self, 0x2C) = 0.0f;
+    lift_field<float>(self, 0x30) = 0.0f;
+    lift_field<float>(self, 0x34) = 0.0f;
+    lift_field<float>(self, 0x38) = 0.0f;
+    lift_field<float>(self, 0x3C) = 1.0f;
+
+    lift_field<uint32_t>(self, 0x4C) = 0;
+    lift_field<uint32_t>(self, 0x50) = 0;
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5C) = 0;
+
+    void* newObj = ext_006A5C62(0x0C);
+    void* created = nullptr;
+    if (newObj != nullptr) {
+        created = ext_0065AC90(newObj);
+    }
+
+    void* old = lift_field<void*>(self, 0x5C);
+    if (created != old && old != nullptr) {
+        ext_0065ACB0(old);
+        ext_006A5C5C(old);
+    }
+
+    lift_field<void*>(self, 0x5C) = created;
+    ext_00648400(self);
+    return self;
+}
+} // namespace lift_006486B0
