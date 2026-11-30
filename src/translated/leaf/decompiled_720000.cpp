@@ -2617,3 +2617,48 @@ void* fn_0072B890(void* self, int32_t unused, const char* s, int32_t arg3) {
     return self;
 }
 } // namespace lift_0072B890
+
+// [0x0072CD20]
+namespace lift_0072CD20 {
+// @name Unknown::Destruct0072CD20
+// @class Unknown
+// @summary Destructor that destroys an array of 3-field elements at +0xf0, frees the array buffer, destroys two member objects at +0x15c and +0x108, and calls the base destructor.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xf0 uint32_t count
+// @field Unknown +0x100 void** items
+// @field Unknown +0x108 uint8_t field_0x108
+// @field Unknown +0x15c uint8_t field_0x15c
+
+
+void ext_006A5C5C(void* ptr);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_006D2160(void* self);
+void __thiscall ext_006D2250(void* self);
+void __thiscall ext_0079BA90(void* self);
+extern uint32_t mem_009969F0;
+
+void __thiscall fn_0072CD20(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(obj, 0x00) = mem_009969F0;
+
+    uint8_t* arr = obj + 0xf0;
+    uint32_t count = lift_field<uint32_t>(obj, 0xf0);
+    while (count != 0) {
+        void** items = lift_field<void**>(arr, 0x10);
+        --count;
+        uint8_t* elem = static_cast<uint8_t*>(items[count]);
+        if (elem != nullptr) {
+            ext_006B9D70(elem + 0x98);
+            ext_006B9D70(elem + 0x4c);
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+
+    ext_006D2250(arr);
+    ext_006B9D70(obj + 0x15c);
+    ext_006B9D70(obj + 0x108);
+    ext_006D2160(arr);
+    ext_0079BA90(obj);
+}
+} // namespace lift_0072CD20
