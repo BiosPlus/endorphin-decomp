@@ -1450,7 +1450,7 @@ struct Unknown_Fields {
     // +0x1C  HMODULE                  hModule  (evidence: 0x00401920) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    hWnd  (evidence: 0x00537430) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  HWND                     hwnd  (evidence: 0x00458E30, 0x00459100) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  void*                    hwnd  (evidence: 0x00458DF0, 0x00458FE0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    hwnd  (evidence: 0x00458DF0, 0x00458FE0, 0x00535160) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float p0_f1c (read through in_p0)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float p1_f1c (read through in_p1)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  itemCount  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x1C
@@ -1865,6 +1865,7 @@ struct Unknown_Fields {
     // +0x34  uint32_t                 height  (evidence: 0x007AF2F0) // CONFLICT: multiple definitions at +0x34
     // +0x34  PtrVectorHolder          holder_34  (evidence: 0x004AFD40, 0x004B0060) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t field_0x34 (embedded DynamicArray; its leading dword is read as the insert index/count)  (evidence: 0x006D3600) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint8_t                  isInitialized  (evidence: 0x00535160) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynArray                 items  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynamicArray             items  (evidence: 0x006D3720) // CONFLICT: multiple definitions at +0x34
     // +0x34  void**                   itemsBegin  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x34
@@ -1919,6 +1920,7 @@ struct Unknown_Fields {
     // +0x38  uint8_t                  flag38  (evidence: 0x004F09F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  gateFlag  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 handler  (evidence: 0x004686A0) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    inputHandler  (evidence: 0x00535160) // CONFLICT: multiple definitions at +0x38
     // +0x38  void* field_0x38 (subobject whose vtable slot 0x74 is invoked)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x38
     // +0x38  void**                   itemsEnd  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    items_end  (evidence: 0x00478030) // CONFLICT: multiple definitions at +0x38
@@ -4878,6 +4880,7 @@ struct Unknown_Fields {
     // +0x4B4 uint32_t*                field_0x4b4  (evidence: 0x004086E0) // CONFLICT: multiple definitions at +0x4B4
     // +0x4B8 uint32_t                 field_0x4B8  (evidence: 0x00406DC0, 0x005609D0) // CONFLICT: multiple definitions at +0x4B8
     // +0x4B8 uint32_t*                field_0x4b8  (evidence: 0x004086E0) // CONFLICT: multiple definitions at +0x4B8
+    // +0x4B8 uint8_t                  isDisabled  (evidence: 0x00535160) // CONFLICT: multiple definitions at +0x4B8
     // +0x4C4 uint32_t                 field_0x4C4  (evidence: 0x004030F0, 0x00408050, 0x0040BE90, 0x0055F6B0, 0x0055F750, 0x005609D0)
     // +0x4C8 uint32_t                 field_0x4C8  (evidence: 0x0055F6B0, 0x0055F750, 0x005609D0) // CONFLICT: multiple definitions at +0x4C8
     // +0x4C8 void*                    field_0x4C8  (evidence: 0x00408850, 0x006C3420) // CONFLICT: multiple definitions at +0x4C8

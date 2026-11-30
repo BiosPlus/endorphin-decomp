@@ -4742,3 +4742,84 @@ void fn_00531400(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     lift_field<uint8_t>(self, 0x7f) = 0;
 }
 } // namespace lift_00531400
+
+// [0x00535160]
+namespace lift_00535160 {
+// @name Unknown::handleWindowMessage_00535160
+// @class Unknown
+// @summary Dispatches window messages (WM_SIZE, WM_MOUSEMOVE, mouse button down/up, WM_MOUSEWHEEL) to internal handlers.
+// @field Unknown +0x1C void* hwnd
+// @field Unknown +0x34 uint8_t isInitialized
+// @field Unknown +0x38 void* inputHandler
+// @field Unknown +0x4B8 uint8_t isDisabled
+
+
+extern void __fastcall ext_00532C90(void* self, uint32_t edx, int32_t width, int32_t height);
+extern void __fastcall ext_00530820(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y);
+extern void __fastcall ext_00530B00(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y);
+extern void __fastcall ext_005309F0(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y);
+extern void __fastcall ext_00530940(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y);
+extern void __fastcall ext_00531400(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y);
+extern void __fastcall ext_00530370(void* self, uint32_t edx, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+extern void* (__stdcall *mem_009256D8)(void* hWnd);
+extern int (__stdcall *mem_009256E0)(void);
+
+extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg, uint32_t wParam, uint32_t lParam) {
+    if (lift_field<uint8_t>(self, 0x4B8) != 0) {
+        return 1;
+    }
+
+    if (msg == 0x200) {
+        void* handler = lift_field<void*>(self, 0x38);
+        uint32_t x = lParam & 0xFFFF;
+        uint32_t y = lParam >> 16;
+        ext_00530820(handler, 0, wParam, x, y);
+        return 1;
+    }
+
+    if (msg < 0x200) {
+        if (msg != 0x5) {
+            return 0;
+        }
+        if (lift_field<uint8_t>(self, 0x34) != 0) {
+            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1DC / sizeof(void*)](self);
+            int32_t width = static_cast<int16_t>(lParam & 0xFFFF);
+            int32_t height = static_cast<int16_t>(lParam >> 16);
+            ext_00532C90(self, 0, width, height);
+            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1E0 / sizeof(void*)](self);
+        }
+        return 1;
+    }
+
+    uint32_t x = lParam & 0xFFFF;
+    uint32_t y = lParam >> 16;
+    void* handler = lift_field<void*>(self, 0x38);
+
+    switch (msg) {
+        case 0x201: // WM_LBUTTONDOWN
+            ext_00530B00(handler, 0, wParam, x, y);
+            mem_009256D8(lift_field<void*>(self, 0x1C));
+            return 1;
+        case 0x204: // WM_RBUTTONDOWN
+            ext_005309F0(handler, 0, wParam, x, y);
+            mem_009256D8(lift_field<void*>(self, 0x1C));
+            return 1;
+        case 0x207: // WM_MBUTTONDOWN
+            ext_00530940(handler, 0, wParam, x, y);
+            mem_009256D8(lift_field<void*>(self, 0x1C));
+            return 1;
+        case 0x202: // WM_LBUTTONUP
+        case 0x205: // WM_RBUTTONUP
+        case 0x208: // WM_MBUTTONUP
+            ext_00531400(handler, 0, wParam, x, y);
+            mem_009256E0();
+            return 1;
+        case 0x20A: // WM_MOUSEWHEEL
+            ext_00530370(handler, 0, wParam & 0xFFFF, wParam >> 16, x, y);
+            return 1;
+        default:
+            return 0;
+    }
+}
+} // namespace lift_00535160
