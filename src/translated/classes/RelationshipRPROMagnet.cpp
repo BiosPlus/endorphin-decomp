@@ -96,3 +96,72 @@ void fn_00648F10(void* self) {
     }
 }
 } // namespace lift_00648F10
+
+// [0x006498A0]
+namespace lift_006498A0 {
+extern void __thiscall ext_0067E990(void* self, uint32_t arg0);
+extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
+extern void __thiscall ext_0067DAD0(void* self, float* out_mat3);
+extern void __thiscall ext_00694330(void* self, const float* src);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void __cdecl ext_007C9AE0(void* self, float x, float y, float z, float w, uint32_t flag);
+
+// @name RelationshipRPROMagnet::vfunc_43
+// @class RelationshipRPROMagnet
+// @summary Copies a 4x4 transform matrix, applies optional transforms, extracts position and quaternion rotation, and updates the target object.
+// @field RelationshipRPROMagnet +0x64 uint8_t field_0x64
+// @field RelationshipRPROMagnet +0x68 uint32_t field_0x68
+// @field RelationshipRPROMagnet +0x90 uint32_t field_0x90
+// @field RelationshipRPROMagnet +0x94 void* field_0x94
+void __thiscall fn_006498A0(void* self, const float* src_mat) {
+    float local_mat2[16];
+    float local_mat1[16];
+    for (int i = 0; i < 16; ++i) {
+        local_mat2[i] = src_mat[i];
+        local_mat1[i] = src_mat[i];
+    }
+
+    uint32_t field_0x68 = lift_field<uint32_t>(self, 0x68);
+    if (field_0x68 != 0) {
+        ext_0067E990(local_mat1, field_0x68);
+    }
+
+    uint32_t field_0x90 = lift_field<uint32_t>(self, 0x90);
+    ext_0067E990(local_mat2, field_0x90);
+
+    void* target = lift_field<void*>(self, 0x94);
+    ext_007C9AA0(target, local_mat1[12], local_mat1[13], local_mat1[14], 1);
+
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    uint8_t flag = lift_field<uint8_t>(self, 0x64);
+    if (flag == 0) {
+        float m[9] = {
+            1.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 1.0f
+        };
+        ext_0067DAD0(local_mat1, m);
+
+        float m_copy[9];
+        for (int i = 0; i < 9; ++i) {
+            m_copy[i] = m[i];
+        }
+        m[1] = m_copy[3];
+        m[2] = m_copy[6];
+        m[3] = m_copy[1];
+        m[5] = m_copy[7];
+        m[6] = m_copy[2];
+        m[7] = m_copy[5];
+
+        ext_00694330(quat, m);
+    } else {
+        ext_006944D0(quat, local_mat1);
+        void* target2 = lift_field<void*>(self, 0x94);
+        ext_007C9AA0(target2, local_mat2[12], local_mat2[13], local_mat2[14], 0);
+    }
+
+    uint32_t flag_u32 = static_cast<uint32_t>(lift_field<uint8_t>(self, 0x64));
+    void* target3 = lift_field<void*>(self, 0x94);
+    ext_007C9AE0(target3, quat[0], quat[1], quat[2], quat[3], flag_u32);
+}
+} // namespace lift_006498A0
