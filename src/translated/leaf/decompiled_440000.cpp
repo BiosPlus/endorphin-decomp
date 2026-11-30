@@ -4880,3 +4880,46 @@ bool fn_004424E0(void* self) {
     return !lastEqualsSelf;
 }
 } // namespace lift_004424E0
+
+// [0x0044C830] sub_0044C830 (212 bytes)
+namespace lift_0044C830 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// Known callee 0x00530690: sub_00530690 (Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).)
+extern int ext_00530690(void* self);
+// Known callee 0x00530720: sub_00530720 (Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).)
+extern int ext_00530720(void* self, void* out);
+// .rdata slot holding the MSVCP80 std::operator==(const basic_string&, const basic_string&) entry.
+extern int mem_00924FC4;
+
+// @name Unknown::matchesElementAtIndex
+// @class Unknown
+// @summary Fills a temporary vector from the child object at +0x68, and if index is in range, returns whether the child's string equals the element at that index; always tidies the temporary.
+// @field Unknown +0x68 void* field_0x68
+bool fn_0044C830(void* self, uint32_t index) {
+    using StringEqFn = bool (*)(const void* lhs, const void* rhs);
+
+    // Temporary: word 0 is unused by this path, words 1..3 are the vector's begin/end/cap.
+    uint32_t tmp[4] = {0, 0, 0, 0};
+    void* child = lift_field<void*>(self, 0x68);
+
+    ext_00530720(child, tmp);
+
+    uintptr_t begin = tmp[1];
+    uintptr_t end = tmp[2];
+    bool result = false;
+
+    if (begin != 0) {
+        uint32_t count = static_cast<uint32_t>((end - begin) / 28);
+        if (index < count) {
+            void* elem = reinterpret_cast<void*>(begin + static_cast<uintptr_t>(index) * 28);
+            void* other = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00530690(child)));
+            StringEqFn equals = reinterpret_cast<StringEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+            result = equals(other, elem);
+        }
+    }
+
+    ext_004026E0(tmp);
+    return result;
+}
+} // namespace lift_0044C830
