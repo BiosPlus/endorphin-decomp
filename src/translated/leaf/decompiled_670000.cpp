@@ -9346,3 +9346,88 @@ extern uint8_t __thiscall fn_0067D5F0(void* self, const char* filename, const ch
     return 0;
 }
 } // namespace lift_0067D5F0
+
+// [0x0067C170]
+namespace lift_0067C170 {
+// @name Vector3::angleAxisTo
+// @class Vector3
+// @summary Computes the axis and angle of rotation from this unit vector to another, returning true if they are collinear.
+// @field Vector3 +0x00 float x
+// @field Vector3 +0x04 float y
+// @field Vector3 +0x08 float z
+
+
+extern bool __thiscall ext_0056B690(void* self, float a, float b, float c, double d);
+extern void __thiscall ext_0067BF50(void* self, void* out);
+extern void __thiscall ext_0067B7F0(void* self);
+extern void ext_006A7250(void);
+extern void ext_006A73BA(void);
+
+extern const double mem_00993830;
+extern double mem_00AA2070;
+extern const double mem_00996B98;
+extern const float mem_0098C630;
+extern const float mem_00957754;
+extern const double mem_0092C510;
+extern const double mem_009576E8;
+
+bool __thiscall fn_0067C170(void* self, void* outAxis, float* outAngle, void* other) {
+    float* s = static_cast<float*>(self);
+    float* o = static_cast<float*>(other);
+    float* axis = static_cast<float*>(outAxis);
+
+    float negX = o[0] * static_cast<float>(mem_00993830);
+    float negY = o[1] * static_cast<float>(mem_00993830);
+    float negZ = o[2] * static_cast<float>(mem_00993830);
+
+    double tol = mem_00AA2070 * mem_00996B98;
+
+    if (ext_0056B690(self, o[0], o[1], o[2], tol)) {
+        *outAngle = 0.0f;
+        ext_0067BF50(other, outAxis);
+        return true;
+    }
+
+    if (ext_0056B690(self, negX, negY, negZ, tol)) {
+        *outAngle = mem_0098C630;
+        ext_0067BF50(other, outAxis);
+        return true;
+    }
+
+    float cx = s[1] * o[2] - o[1] * s[2];
+    float cy = o[0] * s[2] - o[2] * s[0];
+    float cz = o[1] * s[0] - s[1] * o[0];
+
+    axis[0] = cx;
+    axis[1] = cy;
+    axis[2] = cz;
+
+    float len = std::sqrt(cx * cx + cy * cy + cz * cz);
+    double lenD = static_cast<double>(len);
+
+    if (std::fabs(lenD) <= mem_00AA2070) {
+        axis[2] = 0.0f;
+        axis[1] = 0.0f;
+        axis[0] = 0.0f;
+    } else {
+        ext_0067B7F0(outAxis);
+    }
+
+    if (lenD > mem_00AA2070 && (1.0 - lenD) > mem_00AA2070) {
+        *outAngle = static_cast<float>(std::asin(lenD));
+    } else {
+        *outAngle = mem_00957754;
+    }
+
+    float dx = o[0] - s[0];
+    float dy = o[1] - s[1];
+    float dz = o[2] - s[2];
+    float dist = std::sqrt(dx * dx + dy * dy + dz * dz);
+
+    if (static_cast<double>(dist) > std::sqrt(mem_0092C510)) {
+        *outAngle = static_cast<float>(mem_009576E8 - static_cast<double>(*outAngle));
+    }
+
+    return false;
+}
+} // namespace lift_0067C170
