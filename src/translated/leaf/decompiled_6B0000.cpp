@@ -6041,3 +6041,38 @@ int32_t __thiscall fn_006BA6C0(void* self, const char* other) {
     return result;
 }
 } // namespace lift_006BA6C0
+
+// [0x006BC3B0]
+namespace lift_006BC3B0 {
+// @name Unknown::bindField0x04
+// @class Unknown
+// @summary Passes this->field_0x04 to target->setField0xF0 via ext_006EA300 if target is non-null, returning 0 otherwise.
+// @field Unknown +0x04 uint32_t field_0x04
+
+
+extern uint8_t __thiscall ext_006EA300(void* self, uint32_t newValue);
+
+uint8_t __thiscall fn_006BC3B0(void* self, void* target) {
+    if (!target) {
+        return 0;
+    }
+    uint32_t value = lift_field<uint32_t>(self, 0x04);
+    return ext_006EA300(target, value);
+}
+} // namespace lift_006BC3B0
+
+// [0x006BC3D0]
+namespace lift_006BC3D0 {
+// @name clearObjectField0xF0
+// @summary Clears field_0xF0 on the given object via ext_006EA300 if non-null; returns 0 if null.
+
+
+extern uint8_t __thiscall ext_006EA300(void* self, uint32_t newValue);
+
+uint8_t __stdcall fn_006BC3D0(void* obj) {
+    if (!obj) {
+        return 0;
+    }
+    return ext_006EA300(obj, 0);
+}
+} // namespace lift_006BC3D0
