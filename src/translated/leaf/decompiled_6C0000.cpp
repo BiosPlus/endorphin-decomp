@@ -3613,3 +3613,46 @@ extern void* __thiscall fn_006C2F50(void* self, void* newChild) {
     return oldChild;
 }
 } // namespace lift_006C2F50
+
+// [0x006CD330]
+namespace lift_006CD330 {
+// @name setField14AndNotify
+// @summary Stores a 32-bit value at +0x14, calls ext_006D03E0(self, 1, -1), and increments the counter at +0x18.
+// @field +0x14 uint32_t field_0x14
+// @field +0x18 uint32_t field_0x18
+
+
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+
+extern uint32_t __fastcall fn_006CD330(void* self, void* /*edx*/, uint32_t value) {
+    lift_field<uint32_t>(self, 0x14) = value;
+    ext_006D03E0(self, nullptr, 1, -1);
+    uint32_t next_count = lift_field<uint32_t>(self, 0x18) + 1;
+    lift_field<uint32_t>(self, 0x18) = next_count;
+    return next_count;
+}
+} // namespace lift_006CD330
+
+// [0x006CCA50]
+namespace lift_006CCA50 {
+extern int32_t ext_006CA6A0(void* self);
+extern void* ext_006CA060(void* self, int32_t index);
+extern uint32_t ext_006C9C30(void* self);
+extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
+extern void ext_006D03E0(void* self, uint32_t mask, int32_t value);
+
+// @name Unknown::setSlotFlag28IfMode8
+// @class Unknown
+// @summary If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x10000000 and notifies.
+extern void sub_006CCA50(void* self, int32_t index, uint8_t flag) {
+    int32_t count = ext_006CA6A0(self);
+    if (index < count - 1) {
+        void* slot = ext_006CA060(self, index);
+        if (ext_006C9C30(slot) == 8) {
+            uint32_t v = flag ? 0x10000000u : 0u;
+            ext_006C9D70(slot, v, 0x10000000u);
+            ext_006D03E0(self, 0x10, index);
+        }
+    }
+}
+} // namespace lift_006CCA50
