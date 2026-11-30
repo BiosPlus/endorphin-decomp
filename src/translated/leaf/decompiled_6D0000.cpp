@@ -6340,3 +6340,45 @@ void* __thiscall fn_006D8DD0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_006D8DD0
+
+// [0x006D2720]
+namespace lift_006D2720 {
+// @name Vec3::crossHomogeneous
+// @class Vec3
+// @summary Computes the cross product of two 3D vectors and stores (x, y, z, 1.0) into a temporary, forwarding it to the output object.
+// @field Vec3 +0x00 double x
+// @field Vec3 +0x08 double y
+// @field Vec3 +0x10 double z
+
+
+extern uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+extern void __cdecl ext_006D80A0(void);
+
+extern void* __thiscall fn_006D2720(const void* self, void* out, const void* rhs) {
+    double ax = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(self) + 0x00);
+    double ay = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(self) + 0x08);
+    double az = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(self) + 0x10);
+
+    double bx = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(rhs) + 0x00);
+    double by = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(rhs) + 0x08);
+    double bz = *reinterpret_cast<const double*>(reinterpret_cast<const char*>(rhs) + 0x10);
+
+    double cx = ay * bz - az * by;
+    double cy = az * bx - ax * bz;
+    double cz = ax * by - ay * bx;
+    double cw = 1.0;
+
+    uint32_t d[8];
+    std::memcpy(&d[0], &cx, 8);
+    std::memcpy(&d[2], &cy, 8);
+    std::memcpy(&d[4], &cz, 8);
+    std::memcpy(&d[6], &cw, 8);
+
+    uint32_t temp[8];
+    ext_006D23B0(temp, d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]);
+    ext_006D2390(out, temp);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_006D2720
