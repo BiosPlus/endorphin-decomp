@@ -4615,3 +4615,22 @@ void __thiscall sub_0040C510(void* self, uintptr_t rhs_ptr) {
     str_dtor(str_buf);
 }
 } // namespace lift_0040C510
+
+// [0x0040DAB0] sub_0040DAB0 (39 bytes)
+namespace lift_0040DAB0 {
+extern void __thiscall ext_0040C510(void* self, uintptr_t rhs_ptr);
+extern void __thiscall ext_0040C490(uintptr_t self, uintptr_t rhs_ptr);
+
+extern uintptr_t mem_00AC87DC;
+extern uintptr_t mem_00AC853C;
+extern uintptr_t mem_00AC85AC;
+
+// @name ListBox::addDefaultItems
+// @class ListBox
+// @summary Adds an indented item followed by two items with leading spaces to the list box.
+void __thiscall fn_0040DAB0(void* self) {
+    ext_0040C510(self, mem_00AC87DC);
+    ext_0040C490(reinterpret_cast<uintptr_t>(self), mem_00AC853C);
+    ext_0040C490(reinterpret_cast<uintptr_t>(self), mem_00AC85AC);
+}
+} // namespace lift_0040DAB0
