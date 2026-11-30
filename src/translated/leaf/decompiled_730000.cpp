@@ -1543,3 +1543,75 @@ extern bool __thiscall fn_0073C680(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073C680
+
+// [0x0073C830]
+namespace lift_0073C830 {
+// @name Unknown::loadIndexedData_0073C830
+// @class Unknown
+// @summary Reads indexed values from the subobject at +0xAC into the target's cached container and cleans up empty mode-2 containers.
+// @field Unknown +0xAC void* field_0xAC
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern int32_t __thiscall ext_00726900(void* self);
+extern void* __thiscall ext_006FDF70(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_006FDE80(void* self);
+extern int32_t __thiscall ext_006BC380(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t __thiscall ext_0078D720(void* self, int32_t arg1);
+extern void __thiscall ext_006FC9B0(void* self, int32_t value);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_00726840(void* self);
+
+extern bool __thiscall fn_0073C830(void* self, void* target) {
+    void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (!ext_00726770(sub, 0xAADC04)) {
+        return true;
+    }
+
+    int32_t count = ext_00726900(sub);
+    void* entry = ext_006FDF70(target, 0);
+    if (!entry) {
+        uint32_t idx = ext_006FDE80(target);
+        entry = ext_006FDF70(target, idx);
+    }
+
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006BC380(entry))));
+    if (!obj) {
+        obj = static_cast<uint8_t*>(ext_006A5C62(0x38));
+        if (obj) {
+            lift_field<uint32_t>(obj, 0x00) = 0;
+            lift_field<uint32_t>(obj, 0x04) = 0;
+            ext_006D2130(obj + 0x08, 0x10, 4);
+            lift_field<void*>(obj, 0x1C) = obj + 0x18;
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        ext_006FC9B0(entry, static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj)));
+    }
+
+    int32_t mode = lift_field<int32_t>(obj, 0x04);
+    if (mode == 2 || mode == 1) {
+        ext_006D2300(obj + 0x20, static_cast<uint32_t>(count));
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t val = ext_00726AE0(lift_field<uint8_t*>(self, 0xAC) + 4);
+            int32_t* container_data = lift_field<int32_t*>(obj, 0x30);
+            container_data[i] = val;
+        }
+    }
+
+    if (lift_field<int32_t>(obj, 0x04) == 2 && lift_field<int32_t>(obj, 0x08) == 0) {
+        ext_006FC9B0(entry, 0);
+        if (obj) {
+            ext_006D2160(obj + 0x20);
+            ext_006D2160(obj + 0x08);
+            ext_006A5C5C(obj);
+        }
+    }
+
+    ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+    return true;
+}
+} // namespace lift_0073C830
