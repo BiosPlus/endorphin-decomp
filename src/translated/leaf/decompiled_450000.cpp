@@ -3133,3 +3133,63 @@ extern void __thiscall fn_0045AD80(void* self) {
     ext_006A61D2(self, 0xFFFFFFFFu);
 }
 } // namespace lift_0045AD80
+
+// [0x0045BFB0] sub_0045BFB0 (218 bytes)
+namespace lift_0045BFB0 {
+extern void* ext_0045BF30(void* self, void* arg);
+// Known callee 0x00584A10: getStringFieldOrFallback_00584A10 (Returns this+0x30 if the string there equals the literal at 0x928B5D, otherwise this+0x14.)
+extern void* ext_00584A10(void* self);
+// Known callee 0x006A6442: thunk_MFC80_ord_5868 (IAT jump thunk forwarding to MFC80!ord_5868.)
+extern void ext_006A6442(void* self, void* arg, int flag, const char* text,
+                             int z0, int z1, int z2, int z3, int z4);
+// Known callee 0x006A6820: thunk_MFC80_ord_2867 (IAT jump thunk forwarding to MFC80!ord_2867.)
+extern void* ext_006A6820(void* self, void* arg);
+extern void* mem_00924FE0;
+extern void* mem_00924FC0;
+extern void* mem_00924FDC;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern const char mem_00928B5D[];
+
+// @name Unknown::applyNamedStringItems_0045BFB0
+// @class Unknown
+// @summary Walks a chain of items from arg; for each item whose string accessor matches the literal, copies that string and forwards it to ext_006A6442.
+// @field Unknown +0x00 void** vtable
+void fn_0045BFB0(void* self, void* arg) {
+    // The original fs:[0] SEH frame is not modelled; it only guards the temporary string.
+    if (arg == nullptr) {
+        return;
+    }
+
+    using CopyCtorFn = void(__thiscall*)(void* thisPtr, const void* other);
+    using DtorFn     = void(__thiscall*)(void* thisPtr);
+    using CStrFn     = const char*(__thiscall*)(void* thisPtr);
+    using AssignFn   = void*(__thiscall*)(void* thisPtr, const void* other);
+    using EqFn       = bool(*)(const void* lhs, const char* rhs);
+    using GetStrFn   = const void*(__thiscall*)(void* thisPtr);
+
+    void* cur = arg;
+    do {
+        void* item = ext_006A6820(self, cur);
+        if (item != nullptr) {
+            // Temporary std::string (MSVC 2005 layout assumed to be 0x18 bytes).
+            alignas(8) unsigned char str[0x18];
+            const void* src = ext_00584A10(item);
+            (*reinterpret_cast<CopyCtorFn*>(&mem_00924FE0))(str, src);
+
+            const bool matched = (*reinterpret_cast<EqFn*>(&mem_00924FC0))(str, mem_00928B5D);
+            if (matched) {
+                void** vtable = *reinterpret_cast<void***>(item);
+                GetStrFn getStr = *reinterpret_cast<GetStrFn*>(&lift_field<void*>(vtable, 0x24));
+                const void* other = getStr(item);
+                (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(str, other);
+            }
+
+            const char* text = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(str);
+            ext_006A6442(self, cur, 1, text, 0, 0, 0, 0, 0);
+            (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
+        }
+        cur = ext_0045BF30(self, cur);
+    } while (cur != nullptr);
+}
+} // namespace lift_0045BFB0
