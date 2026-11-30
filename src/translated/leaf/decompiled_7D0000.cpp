@@ -1962,3 +1962,71 @@ void fn_007DC7D0(void* obj, const float* a) {
     }
 }
 } // namespace lift_007DC7D0
+
+// [0x007D8EB0] sub_007D8EB0 (172 bytes)
+namespace lift_007D8EB0 {
+// @name Unknown::updateObjectTransforms_007D8EB0
+// @class Unknown
+// @summary For each of count objects in an array, scales its 3 floats at +0x30 by the float at +0x08 into +0xE0..+0xE8, and stores three dot products of the rows at (rows+8+0x30*i-0x38 ..) with the 3-float vector at +0x40 into +0xF0..+0xF8.
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0xE0 float field_0xe0
+// @field Unknown +0xE4 float field_0xe4
+// @field Unknown +0xE8 float field_0xe8
+// @field Unknown +0xF0 float field_0xf0
+// @field Unknown +0xF4 float field_0xf4
+// @field Unknown +0xF8 float field_0xf8
+//
+// Arithmetic is done in double to match the x87 fld/fmul/faddp sequence under
+// the default Win32 53-bit precision control word; each store rounds to float.
+void fn_007D8EB0(void** objects, void* rows, int unused3, int unused4, int count) {
+    (void)unused3;
+    (void)unused4;
+    if (count == 0) {
+        return;
+    }
+
+    auto mul = [](float a, float b) -> double {
+        return static_cast<double>(a) * static_cast<double>(b);
+    };
+
+    uint8_t* cur = reinterpret_cast<uint8_t*>(rows) + 0x08;
+    int i = 0;
+    do {
+        void* p = objects[i];
+        const float scale = lift_field<float>(p, 0x08);
+
+        lift_field<float>(p, 0xE0) = static_cast<float>(mul(lift_field<float>(p, 0x30), scale));
+        lift_field<float>(p, 0xE4) = static_cast<float>(mul(lift_field<float>(p, 0x34), scale));
+        lift_field<float>(p, 0xE8) = static_cast<float>(mul(lift_field<float>(p, 0x38), scale));
+
+        const double v48 = static_cast<double>(lift_field<float>(p, 0x48));
+
+        // Row 0 -> +0xF0
+        double acc = mul(lift_field<float>(cur, -0x38), lift_field<float>(p, 0x40))
+                   + mul(lift_field<float>(cur, -0x34), lift_field<float>(p, 0x44));
+        acc += static_cast<double>(lift_field<float>(cur, -0x30)) * v48;
+        lift_field<float>(p, 0xF0) = static_cast<float>(acc);
+
+        // Row 1 -> +0xF4
+        acc = mul(lift_field<float>(cur, -0x28), lift_field<float>(p, 0x40))
+            + mul(lift_field<float>(cur, -0x24), lift_field<float>(p, 0x44));
+        acc += static_cast<double>(lift_field<float>(cur, -0x20)) * v48;
+        lift_field<float>(p, 0xF4) = static_cast<float>(acc);
+
+        // Row 2 -> +0xF8
+        acc = mul(lift_field<float>(cur, -0x18), lift_field<float>(p, 0x40))
+            + mul(lift_field<float>(cur, -0x14), lift_field<float>(p, 0x44));
+        acc += static_cast<double>(lift_field<float>(cur, -0x10)) * v48;
+        lift_field<float>(p, 0xF8) = static_cast<float>(acc);
+
+        ++i;
+        cur += 0x30;
+    } while (i != count);
+}
+} // namespace lift_007D8EB0
