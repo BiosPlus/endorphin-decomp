@@ -8446,3 +8446,110 @@ void __thiscall fn_0048FC70(void* self, uint8_t flag) {
     }
 }
 } // namespace lift_0048FC70
+
+// [0x0048B2A0]
+namespace lift_0048B2A0 {
+// @name Unknown::collectNodeStrings_0048B2A0
+// @class Unknown
+// @summary Resolves a symbol, traverses its post-order children, collects, sorts, and deduplicates their strings into a member vector.
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x16C uint8_t[16] field_0x16C
+
+
+    void* ext_00660A50();
+    void* ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isReference);
+    void __thiscall ext_005EED30(void* self, void* outVec);
+    void __thiscall ext_0040ECB0(void* self, const void* value);
+    void* ext_00435D00(void* os, const char* str);
+    void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count);
+    uint8_t* ext_00486F20(uint8_t* first, uint8_t* last);
+    uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+    void ext_006A5C5C(void* ptr);
+
+    extern uint32_t mem_00925134;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00924E90;
+    extern uint32_t mem_00924FA0;
+    extern uint32_t mem_00924E94;
+    extern uint32_t mem_00924E98;
+
+void __thiscall fn_0048B2A0(void* self, void* a1) {
+    void* resolver = ext_00660A50();
+    auto resolveFn = *reinterpret_cast<void* (__thiscall**)(void*, void*)>(
+        *reinterpret_cast<uint8_t**>(resolver) + 0x18);
+    void* sym = resolveFn(resolver, a1);
+
+    void* node = ext_006A6E9E(
+        sym,
+        0,
+        reinterpret_cast<void*>(0x00A2E2F8),
+        reinterpret_cast<void*>(0x00A2FBBC),
+        0);
+    if (!node) {
+        return;
+    }
+
+    uint32_t nodeKey = lift_field<uint32_t>(node, 0x18C);
+    uint32_t curKey = lift_field<uint32_t>(self, 0x168);
+    if (curKey != 0) {
+        if (curKey != nodeKey) {
+            void* os = ext_00435D00(
+                reinterpret_cast<void*>(mem_00924FA0),
+                reinterpret_cast<const char*>(0x0093E118));
+            auto insertStr = reinterpret_cast<void* (__cdecl*)(void*, void*)>(mem_00924E94);
+            os = insertStr(os, a1);
+            auto insertEndl = reinterpret_cast<void* (__thiscall*)(void*, uint32_t)>(mem_00924E98);
+            insertEndl(os, mem_00924E90);
+            return;
+        }
+    } else {
+        lift_field<uint32_t>(self, 0x168) = nodeKey;
+    }
+
+    struct PtrVec {
+        uint32_t proxy;
+        void** begin;
+        void** end;
+        void** cap;
+    } vec = {0, nullptr, nullptr, nullptr};
+
+    ext_005EED30(node, &vec);
+
+    uint8_t* strVec = reinterpret_cast<uint8_t*>(self) + 0x16C;
+    ext_0040ECB0(strVec, a1);
+
+    auto dtorStr = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+    for (void** it = vec.begin; it != vec.end; ++it) {
+        void* child = *it;
+        auto getName = *reinterpret_cast<void* (__thiscall**)(void*, void*)>(
+            *reinterpret_cast<uint8_t**>(child) + 0x0C);
+        alignas(4) uint8_t tempStr[28];
+        void* strPtr = getName(child, tempStr);
+        ext_0040ECB0(strVec, strPtr);
+        dtorStr(tempStr);
+    }
+
+    uint8_t* first = lift_field<uint8_t*>(strVec, 0x04);
+    uint8_t* last = lift_field<uint8_t*>(strVec, 0x08);
+    int32_t count = static_cast<int32_t>(last - first) / 28;
+    ext_0048AE00(first, last, count);
+
+    first = lift_field<uint8_t*>(strVec, 0x04);
+    last = lift_field<uint8_t*>(strVec, 0x08);
+    uint8_t* newEnd = ext_00486F20(first, last);
+
+    uint32_t sret[2];
+    ext_00406510(
+        strVec,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newEnd)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(strVec)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last)),
+        0);
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+    (void)mem_00925134;
+}
+} // namespace lift_0048B2A0
