@@ -8,6 +8,6 @@
 // Recovered field layout for CowNodeArray:
 namespace lifted_layout {
 struct CowNodeArray_Fields {
-    // +0x0   void*                    node  (evidence: 0x007ADBF0)
+    // +0x0   void*                    node  (evidence: 0x00783DB0, 0x007ADBF0)
 };
 } // namespace lifted_layout

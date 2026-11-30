@@ -6486,3 +6486,119 @@ uint8_t __thiscall fn_0078A660(void* self) {
     return ok;
 }
 } // namespace lift_0078A660
+
+// [0x00783DB0]
+namespace lift_00783DB0 {
+extern void __thiscall ext_007AD9A0(void* self, void* arg1, void* arg2, void* arg3);
+extern void* __thiscall ext_007ADBF0(void* self, const int32_t* range, uint32_t fill);
+
+extern uint8_t mem_00BC87D4;
+extern int32_t mem_00B6167C;
+extern int32_t mem_00BC87D8;
+extern uint8_t mem_00BC87DC;
+extern int32_t mem_00BC87E0;
+
+// @name CowNodeArray::insertOrMergeRange
+// @class CowNodeArray
+// @summary Inserts a range into a copy-on-write node array, returning an existing containing slot or merging overlapping/nearby slots.
+// @field CowNodeArray +0x00 void* node
+void* __thiscall fn_00783DB0(void* self, const int32_t* range) {
+    uint8_t* node = *reinterpret_cast<uint8_t**>(self);
+    int32_t count = node ? *reinterpret_cast<int32_t*>(node + 4) : 0;
+    void* dest = nullptr;
+    int32_t idx = 0;
+    int32_t cached_start = 0;
+    int32_t cached_len = 0;
+
+    if (count > 0) {
+        int32_t offset = 0xC;
+        while (idx < count) {
+            uint8_t* cur_node = *reinterpret_cast<uint8_t**>(self);
+            void** slot = reinterpret_cast<void**>(cur_node + offset);
+            int32_t* slot_buf = reinterpret_cast<int32_t*>(*slot);
+
+            if (slot_buf != nullptr) {
+                int32_t slot_start = slot_buf[0];
+                int32_t range_start = range[0];
+                if (range_start >= slot_start) {
+                    int32_t slot_end = slot_buf[1] + slot_start - 1;
+                    int32_t range_end = range[1] + range_start - 1;
+                    if (range_end <= slot_end) {
+                        return slot;
+                    }
+                }
+
+                if (cached_len == 0) {
+                    const int32_t* src_range = dest ? *reinterpret_cast<const int32_t* const*>(dest) : range;
+                    uint8_t flag1 = mem_00BC87D4;
+                    int32_t shift = mem_00B6167C;
+                    int32_t pad1;
+                    if ((flag1 & 1) == 0) {
+                        flag1 |= 1;
+                        mem_00BC87D4 = flag1;
+                        pad1 = (0x100 >> shift) + 1;
+                        mem_00BC87D8 = pad1;
+                    } else {
+                        pad1 = mem_00BC87D8;
+                    }
+
+                    int32_t diff = src_range[0] - pad1;
+                    cached_start = (diff > 0) ? diff : 0;
+
+                    if ((flag1 & 1) == 0) {
+                        flag1 |= 1;
+                        mem_00BC87D4 = flag1;
+                        pad1 = (0x100 >> shift) + 1;
+                        mem_00BC87D8 = pad1;
+                    }
+
+                    uint8_t flag2 = mem_00BC87DC;
+                    int32_t min_len;
+                    if ((flag2 & 1) == 0) {
+                        mem_00BC87DC = flag2 | 1;
+                        min_len = (0x40 >> shift) + 1;
+                        mem_00BC87E0 = min_len;
+                    } else {
+                        min_len = mem_00BC87E0;
+                    }
+
+                    int32_t expanded_len = src_range[1] + 2 * pad1;
+                    cached_len = (min_len < expanded_len) ? expanded_len : min_len;
+                }
+
+                slot_buf = reinterpret_cast<int32_t*>(*slot);
+                slot_start = slot_buf[0];
+                bool should_merge = true;
+                if (slot_start != cached_start || slot_buf[1] != cached_len) {
+                    int32_t max_start = (slot_start < cached_start) ? cached_start : slot_start;
+                    int32_t end1 = (cached_len - max_start) + cached_start - 1;
+                    int32_t end2 = (slot_buf[1] - max_start) + slot_start - 1;
+                    int32_t min_end = (end2 > end1) ? end1 : end2;
+                    if (min_end + 1 <= 0) {
+                        should_merge = false;
+                    }
+                }
+
+                if (should_merge) {
+                    bool had_dest = (dest != nullptr);
+                    ext_007AD9A0(self, const_cast<int32_t*>(range), slot, &dest);
+                    cached_len = 0;
+                    if (had_dest) {
+                        idx--;
+                        offset -= 4;
+                        count--;
+                    }
+                }
+            }
+
+            idx++;
+            offset += 4;
+        }
+    }
+
+    if (dest == nullptr) {
+        dest = ext_007ADBF0(self, range, 0);
+    }
+    return dest;
+}
+} // namespace lift_00783DB0
