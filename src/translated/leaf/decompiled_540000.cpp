@@ -3623,3 +3623,40 @@ void __thiscall fn_00542740(void* self, void* obj) {
     ext_00541630(map, erase_key);
 }
 } // namespace lift_00542740
+
+// [0x00547D70]
+namespace lift_00547D70 {
+extern void __thiscall ext_005D03D0(void* self, float arg0);
+
+// @name sub_00547D70
+// @summary Updates a float field or delegates to a child object depending on state
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x6c float field_0x6c
+// @field Unknown +0xa0 void* field_0xa0
+void __thiscall fn_00547D70(void* self, float arg0) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(base);
+
+    using Vfn0x40 = int(__thiscall*)(void*);
+    int state = reinterpret_cast<Vfn0x40>(vtable[0x40 / sizeof(uintptr_t)])(self);
+    if (state == 1) {
+        const uint8_t* flag_ptr = *reinterpret_cast<const uint8_t* const*>(base + 0x28);
+        if (*flag_ptr != 0) {
+            return;
+        }
+    }
+
+    void* child = *reinterpret_cast<void**>(base + 0xa0);
+    if (child != nullptr) {
+        ext_005D03D0(child, arg0);
+        return;
+    }
+
+    float& val = *reinterpret_cast<float*>(base + 0x6c);
+    val -= arg0;
+
+    vtable = *reinterpret_cast<uintptr_t**>(base);
+    using Vfn0x44 = void(__thiscall*)(void*);
+    reinterpret_cast<Vfn0x44>(vtable[0x44 / sizeof(uintptr_t)])(self);
+}
+} // namespace lift_00547D70
