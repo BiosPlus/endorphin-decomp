@@ -4873,3 +4873,53 @@ void fn_005A28A0(void* slot1, void* slot2, void* slot3, void* end) {
     }
 }
 } // namespace lift_005A28A0
+
+// [0x005A0910] sub_005A0910 (86 bytes)
+namespace lift_005A0910 {
+extern void ext_00673C20(void* self);
+extern int mem_00925134;
+
+// @name TreeIterator_EraseRange_005A0910
+// @summary Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload (vtable slot 0, scalar-deleting dtor).
+// @field TreeNode +0x04 uint32_t field_0x04
+// @field TreeNode +0x28 void* field_0x28
+static inline void* lift_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+void fn_005A0910(uint32_t first_node, uint32_t first_cont, uint32_t head, uint32_t last_cont) {
+    uint32_t it[2] = { first_node, first_cont };
+
+    for (;;) {
+        (void)&mem_00925134;
+        if (it[0] == 0 || it[0] != head) {
+            // invalid-parameter path elided
+        }
+
+        uint32_t cur = it[1];
+        if (cur == last_cont) {
+            return;
+        }
+
+        ext_00673C20(it);
+
+        if (it[0] == 0) {
+            // invalid-parameter path elided
+        } else {
+            void* next = lift_ptr(it[0]);
+            if (cur == lift_field<uint32_t>(next, 0x04)) {
+                // invalid-parameter path elided
+            }
+        }
+
+        void* node = lift_ptr(cur);
+        void* payload = lift_field<void*>(node, 0x28);
+        if (payload != nullptr) {
+            using DelFn = void (*)(void* self, int flags);
+            void* vtbl = lift_field<void*>(payload, 0);
+            DelFn fn = *reinterpret_cast<DelFn*>(vtbl);
+            fn(payload, 1);
+        }
+    }
+}
+} // namespace lift_005A0910
