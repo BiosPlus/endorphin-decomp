@@ -2477,3 +2477,79 @@ void fn_005ECBA0(void* self, uint32_t value) {
     ext_004A6020(outPair, range, reinterpret_cast<void*>(static_cast<uintptr_t>(pos)));
 }
 } // namespace lift_005ECBA0
+
+// [0x005EBB60] sub_005EBB60 (170 bytes)
+namespace lift_005EBB60 {
+extern void ext_005EBB60(void* self, uint32_t arg1);
+extern int mem_00925134;
+
+// @name Unknown::releaseSubobjectAndForwardRange
+// @class Unknown
+// @summary If +0x234 is set, calls vtable slots 0xFC and 0xC8 on it, deletes the embedded object at +0x234+8, clears +0x234 and +0x194, then recurses with arg1 on each 4-byte element in the range +0x1d4..+0x1d8.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x194 uint32_t field_0x194
+// @field Unknown +0x1d4 void* rangeBegin
+// @field Unknown +0x1d8 void* rangeEnd
+// @field Unknown +0x234 void* subobject
+void fn_005EBB60(void* self, uint32_t arg1) {
+    // MSVC debug iterator checks: they call the CRT invalid-parameter handler
+    // (IAT slot mem_00925134) only when the range is inconsistent.
+    auto invalid_parameter = [] {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    if (lift_field<void*>(self, 0x234) == nullptr) {
+        return;
+    }
+
+    // vtable slot 0xFC (index 63): thiscall(this, 0, arg1)
+    void* vt = *reinterpret_cast<void**>(self);
+    auto slot_fc = reinterpret_cast<void (__thiscall*)(void*, uint32_t, uint32_t)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vt, 0xFC)));
+    slot_fc(self, 0, arg1);
+
+    // vtable slot 0xC8 (index 50) on the subobject: thiscall(sub)
+    void* sub = lift_field<void*>(self, 0x234);
+    void* sub_vt = *reinterpret_cast<void**>(sub);
+    auto slot_c8 = reinterpret_cast<void (__thiscall*)(void*)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(sub_vt, 0xC8)));
+    slot_c8(sub);
+
+    // Subobject at +0x234 + 8 (its own vtable slot 0): thiscall(obj, 1), deleting dtor.
+    sub = lift_field<void*>(self, 0x234);
+    if (sub != nullptr) {
+        void* inner = static_cast<uint8_t*>(sub) + 0x8;
+        void* inner_vt = *reinterpret_cast<void**>(inner);
+        auto slot_0 = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(inner_vt, 0x0)));
+        slot_0(inner, 1);
+    }
+
+    lift_field<void*>(self, 0x234) = nullptr;
+    lift_field<uint32_t>(self, 0x194) = 0;
+
+    // Range loop over 4-byte elements. The original re-reads the range end
+    // on every pass, so the fields are re-read here too.
+    uint8_t* cur = static_cast<uint8_t*>(lift_field<void*>(self, 0x1d4));
+    for (;;) {
+        uint8_t* last = static_cast<uint8_t*>(lift_field<void*>(self, 0x1d8));
+        if (uintptr_t(lift_field<void*>(self, 0x1d4)) > uintptr_t(last)) {
+            invalid_parameter();
+        }
+        if (cur == last) {
+            break;
+        }
+        if (!(uintptr_t(cur) < uintptr_t(last))) {
+            invalid_parameter();
+        }
+        uint32_t raw = *reinterpret_cast<uint32_t*>(cur);
+        ext_005EBB60(reinterpret_cast<void*>(static_cast<uintptr_t>(raw)), arg1);
+
+        last = static_cast<uint8_t*>(lift_field<void*>(self, 0x1d8));
+        if (!(uintptr_t(cur) < uintptr_t(last))) {
+            invalid_parameter();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_005EBB60
