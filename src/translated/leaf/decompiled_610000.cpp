@@ -3279,3 +3279,58 @@ void __thiscall fn_0061E780(void* self, void* out, int32_t index) {
     dst[4] = src[4];
 }
 } // namespace lift_0061E780
+
+// [0x00611EE0]
+namespace lift_00611EE0 {
+// Callees: ext_0063F530 (named-entry lookup, thiscall: ecx = obj, stack = value, 0, 1)
+//          ext_0046C0A0 (parseFloatFromString: stack = unused/field address, float* out)
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_0046C0A0(uint32_t unused, float* out_val);
+
+extern uint32_t mem_00A9F3A8;
+extern uint32_t mem_00A9F2C4;
+extern uint32_t mem_00A9F210;
+extern uint32_t mem_00A9EE08;
+
+// @name Unknown::fillStatusFields_00611EE0
+// @class Unknown
+// @summary Queries four named values via ext_0063F530, collapses recognised status codes to 0x00B53B30, stores each result through ext_0046C0A0 into fields +0x08..+0x14, then sets flag +0x04 to 1.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+
+static constexpr uint32_t kStatusDefault = 0x00B53B30u;
+
+// Any of the five recognised codes collapses to kStatusDefault; others pass through.
+static inline uint32_t map_status(uint32_t v) {
+    switch (v) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return kStatusDefault;
+        default:
+            return v;
+    }
+}
+
+// Shared block: query via ext_0063F530, map, then pass the field address and mapped slot to ext_0046C0A0.
+static inline void store_block(void* obj, uint32_t key, void* field) {
+    uint32_t slot = map_status(ext_0063F530(obj, key, 0u, 1u));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(field)),
+                 reinterpret_cast<float*>(&slot));
+}
+
+// self: ecx on entry (Unknown*). obj: first stack argument (`this` for ext_0063F530).
+void fn_00611EE0(void* self, void* obj) {
+    char* base = static_cast<char*>(self);
+    store_block(obj, mem_00A9F3A8, base + 0x08);
+    store_block(obj, mem_00A9F2C4, base + 0x0C);
+    store_block(obj, mem_00A9F210, base + 0x10);
+    store_block(obj, mem_00A9EE08, base + 0x14);
+    *reinterpret_cast<uint8_t*>(base + 0x04) = 1;
+}
+} // namespace lift_00611EE0
