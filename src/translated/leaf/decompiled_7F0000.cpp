@@ -2481,3 +2481,138 @@ int32_t sub_007FE5F0(void* arg0, float arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_007FE5F0
+
+// [0x007F2440]
+namespace lift_007F2440 {
+extern void __cdecl ext_007F2330(
+    int32_t* arg1,
+    int32_t* arg2,
+    uint32_t* arg3,
+    int32_t* arg4,
+    const uint32_t* arg5,
+    int32_t arg6,
+    int32_t arg7,
+    const int32_t* arg8,
+    int32_t arg9,
+    int32_t arg10,
+    int32_t arg11,
+    int32_t arg12,
+    int32_t arg13);
+
+// @name distribute_bucket_groups
+// @summary Initializes 4-slot bucket arrays and invokes ext_007F2330 per group, then copies results back.
+void __stdcall sub_007F2440(
+    int32_t* arg1,
+    int32_t* arg2,
+    int32_t* arg3,
+    int32_t* arg4,
+    int32_t* arg5,
+    uint32_t arg6,
+    int32_t arg7,
+    int32_t arg8,
+    int32_t arg9,
+    int32_t arg10,
+    int32_t arg11,
+    int32_t arg12,
+    const int32_t* arg13,
+    const int32_t* arg14,
+    int32_t arg15,
+    int32_t arg16,
+    int32_t arg17,
+    int32_t arg18)
+{
+    int32_t local_0 = 0;
+    uint32_t count = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg14));
+    if (count == 0) {
+        return;
+    }
+
+    int32_t* p1 = arg1;
+    int32_t* p2 = arg2;
+    int32_t* p3 = arg3;
+    int32_t* p4 = arg4;
+    int32_t* p5 = arg5;
+
+    const int32_t* cur13 = arg13;
+    const int32_t* cur14 = arg14;
+    int32_t diff14 = reinterpret_cast<const char*>(arg14) - reinterpret_cast<const char*>(arg13);
+    int32_t diff12 = reinterpret_cast<const char*>(arg12) - reinterpret_cast<const char*>(arg13);
+
+    uint32_t remaining = count;
+    do {
+        int32_t val14 = *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(cur13) + diff14);
+        if (val14 > 0) {
+            int32_t val13 = *cur13;
+            int32_t rem4 = val13 & 0x80000003;
+            if (rem4 < 0) {
+                rem4 = ((rem4 - 1) | -4) + 1;
+            }
+            int32_t aligned4 = val13;
+            if (rem4 != 0) {
+                aligned4 = val13 - rem4 + 4;
+            }
+            int32_t esi = aligned4 / 4;
+
+            int32_t val12 = *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(cur13) + diff12);
+            int32_t arg18_val = val12 / 4;
+
+            int32_t rem12 = val13 % 12;
+            int32_t aligned12 = val13;
+            if (rem12 != 0) {
+                aligned12 = val13 - rem12 + 12;
+            }
+            int32_t ebx = aligned12 / 4;
+
+            for (int32_t edx = 0; edx < ebx; ++edx) {
+                p1[edx] = 0;
+                int32_t* dst3 = p3 + edx * 8;
+                for (int32_t k = 0; k < 8; ++k) {
+                    dst3[k] = -3;
+                }
+            }
+
+            for (int32_t edi = 0; edi < esi; ++edi) {
+                p2[edi] = 0;
+                int32_t* dst4 = p4 + edi * 8;
+                int32_t* dst5 = p5 + edi * 8;
+                for (int32_t k = 0; k < 8; ++k) {
+                    dst4[k] = -3;
+                    dst5[k] = -1;
+                }
+            }
+
+            ext_007F2330(
+                &local_0,
+                p2,
+                reinterpret_cast<uint32_t*>(p4),
+                p5,
+                reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(arg6)),
+                arg7,
+                arg8,
+                reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(arg9)),
+                arg10,
+                arg11,
+                arg18_val,
+                esi,
+                arg17);
+
+            for (int32_t i = 0; i < esi; ++i) {
+                p1[i] = p2[i];
+                int32_t* dst3 = p3 + i * 8;
+                int32_t* src4 = p4 + i * 8;
+                for (int32_t k = 0; k < 8; ++k) {
+                    dst3[k] = src4[k];
+                }
+            }
+
+            p1 += ebx;
+            p2 += esi;
+            p3 += ebx * 8;
+            p4 += esi * 8;
+            p5 += esi * 8;
+        }
+        cur13 += 1;
+        --remaining;
+    } while (remaining != 0);
+}
+} // namespace lift_007F2440
