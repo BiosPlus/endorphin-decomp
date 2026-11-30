@@ -5473,3 +5473,69 @@ extern void* fn_00685DA0(void* srcBegin, void* srcEnd, void* dstBegin) {
     return reinterpret_cast<void*>(dst);
 }
 } // namespace lift_00685DA0
+
+// [0x006895E0] sub_006895E0 (271 bytes)
+namespace lift_006895E0 {
+extern void __thiscall ext_00428A60(void* self);
+extern void __thiscall ext_00688B50(void* self);
+extern void ext_0041DD40(void* begin, void* end, void* ctx, void* self);
+extern void ext_006A5C5C(void* arg);
+extern void __fastcall ext_0065C660(void* self);
+
+extern int mem_00924FF4;
+
+using StringDtorFn = void(__thiscall*)(void*);
+
+static void call_string_dtor(void* obj) {
+    auto fn = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    fn(obj);
+}
+
+// @name Class_006895E0::~Class_006895E0
+// @class Class_006895E0
+// @summary Destructor: destroys vector/range members at +0x140, +0x130, and +0x118..+0x124, destroys seven std::string members, then calls base destructor sub_0065C660.
+// @field Class_006895E0 +0x00 uint32_t vtable
+// @field Class_006895E0 +0x10 std::string field_0x10
+// @field Class_006895E0 +0x2C std::string field_0x2c
+// @field Class_006895E0 +0x54 std::string field_0x54
+// @field Class_006895E0 +0x78 std::string field_0x78
+// @field Class_006895E0 +0x94 std::string field_0x94
+// @field Class_006895E0 +0xBC std::string field_0xbc
+// @field Class_006895E0 +0xD8 std::string field_0xd8
+// @field Class_006895E0 +0x118 uint32_t field_0x118
+// @field Class_006895E0 +0x11C void* range_begin
+// @field Class_006895E0 +0x120 void* range_end
+// @field Class_006895E0 +0x124 uint32_t field_0x124
+// @field Class_006895E0 +0x130 uint8_t field_0x130
+// @field Class_006895E0 +0x140 uint8_t field_0x140
+void __thiscall fn_006895E0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0098D8F4;
+
+    ext_00428A60(base + 0x140);
+    ext_00688B50(base + 0x130);
+
+    void* begin = lift_field<void*>(self, 0x11C);
+    if (begin != nullptr) {
+        void* end = lift_field<void*>(self, 0x120);
+        ext_0041DD40(begin, end, base + 0x118, self);
+        ext_006A5C5C(lift_field<void*>(self, 0x11C));
+    }
+
+    lift_field<void*>(self, 0x11C) = nullptr;
+    lift_field<void*>(self, 0x120) = nullptr;
+    lift_field<uint32_t>(self, 0x124) = 0;
+
+    call_string_dtor(base + 0xD8);
+    call_string_dtor(base + 0xBC);
+    call_string_dtor(base + 0x94);
+    call_string_dtor(base + 0x78);
+    call_string_dtor(base + 0x54);
+    call_string_dtor(base + 0x2C);
+    call_string_dtor(base + 0x10);
+
+    ext_0065C660(self);
+}
+} // namespace lift_006895E0
