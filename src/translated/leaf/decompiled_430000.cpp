@@ -8143,3 +8143,65 @@ void fn_0043BBD0(void* self) {
     member_dtor(reinterpret_cast<uint8_t*>(self) + 0x08);
 }
 } // namespace lift_0043BBD0
+
+// [0x0043D3E0] sub_0043D3E0 (205 bytes)
+namespace lift_0043D3E0 {
+// MSVCR80!_invalid_parameter_noinfo (loaded through IAT slot mem_00925134)
+extern uint32_t mem_00925134;
+
+// @name dequeCopyBackward
+// @summary Copies deque range [first, last) of src backward into dst ending at dstEnd; writes {0, dst, newIndex} to out.
+// @field Deque +0x04 uint32_t** field_0x04
+// @field Deque +0x08 uint32_t field_0x08
+// @field Deque +0x0C uint32_t field_0x0C
+// @field Deque +0x10 uint32_t field_0x10
+// @field DequeIterator +0x00 uint32_t field_0x00
+// @field DequeIterator +0x04 uint32_t field_0x04
+// @field DequeIterator +0x08 uint32_t field_0x08
+void __cdecl fn_0043D3E0(void* out,
+                         [[maybe_unused]] uint32_t arg2,
+                         uint32_t first,
+                         [[maybe_unused]] uint32_t arg4,
+                         [[maybe_unused]] uint32_t arg5,
+                         void* src,
+                         uint32_t last,
+                         [[maybe_unused]] uint32_t arg8,
+                         void* dst,
+                         uint32_t dstEnd) {
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    // Resolves deque index -> element address (4 elements per block, map with start offset).
+    auto deque_elem = [&](void* d, uint32_t idx) -> uint32_t* {
+        uint8_t* base = static_cast<uint8_t*>(d);
+        if (base == nullptr) {
+            invalid_param();
+        }
+        uint32_t blk = idx >> 2;
+        uint32_t off = idx & 3u;
+        if (!(idx < lift_field<uint32_t>(base, 0x10) + lift_field<uint32_t>(base, 0x0C))) {
+            invalid_param();
+        }
+        uint32_t start = lift_field<uint32_t>(base, 0x08);
+        if (start <= blk) {
+            blk -= start;
+        }
+        uint32_t** map = *reinterpret_cast<uint32_t***>(base + 0x04);
+        return map[blk] + off;
+    };
+
+    uint32_t cur = last;
+    uint32_t dstIdx = dstEnd;
+    while (first != cur) {
+        cur--;
+        uint32_t* srcElem = deque_elem(src, cur);
+        dstIdx--;
+        uint32_t* dstElem = deque_elem(dst, dstIdx);
+        *dstElem = *srcElem;
+    }
+
+    uint8_t* res = static_cast<uint8_t*>(out);
+    lift_field<uint32_t>(res, 0x00) = 0;
+    lift_field<uint32_t>(res, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst));
+    lift_field<uint32_t>(res, 0x08) = dstIdx;
+}
+} // namespace lift_0043D3E0
