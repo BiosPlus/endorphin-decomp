@@ -3693,3 +3693,59 @@ void fn_00784570(void* self) {
     *reinterpret_cast<uint8_t*>(&mem_00B609A4) = 0;
 }
 } // namespace lift_00784570
+
+// [0x00782F70] sub_00782F70 (175 bytes)
+namespace lift_00782F70 {
+extern void ext_00782FE0();
+extern void ext_00782FC0();
+// Known callee 0x007865D0: sub_007865D0 (Initializes fields at +0x78 and +0x80 from global helpers, then calls sub_007857F0 on self.)
+extern void ext_007865D0();
+// Known callee 0x0078D420: fn_0078D420 (Inserts symmetric edge/link entries into two indexed DynamicArrays at offsets +0x10 and +0x28.)
+extern void ext_0078D420();
+extern void ext_006A7270();
+// MSVCR80 IAT slots: qsort (0x925298), _stricmp (0x9251D0); the other two are .rdata constants.
+extern uintptr_t mem_00925298;
+extern uintptr_t mem_009251D0;
+extern uintptr_t mem_0092A278;
+extern uintptr_t mem_009252B8;
+
+// @name Unknown::sortPendingStringArray_00782F70
+// @class Unknown
+// @summary If the flag at +0x10 is set, qsorts the 8-byte-element array at +0x00 (count at +0x04) with a string comparator chosen by the flag at +0x11, then clears the +0x10 flag.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x11 uint8_t field_0x11
+void fn_00782F70(void* self) {
+    using QsortFn = void (__cdecl*)(void* base, size_t num, size_t size,
+                                    int (__cdecl*)(const void*, const void*));
+    using CmpFn = int (__cdecl*)(const void*, const void*);
+
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+
+    void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    size_t count = static_cast<size_t>(lift_field<uint32_t>(self, 0x04));
+
+    CmpFn cmp;
+    if (lift_field<uint8_t>(self, 0x11) != 0) {
+        cmp = reinterpret_cast<CmpFn>(&ext_00782FE0);
+    } else {
+        cmp = reinterpret_cast<CmpFn>(&ext_00782FC0);
+    }
+
+    auto qsort_fn = reinterpret_cast<QsortFn>(mem_00925298);
+    qsort_fn(base, count, 8, cmp);
+
+    lift_field<uint8_t>(self, 0x10) = 0;
+
+    // Metadata-only references (asm does not call these here); (void)& emits no code.
+    (void)&ext_007865D0;
+    (void)&ext_0078D420;
+    (void)&ext_006A7270;
+    (void)&mem_009251D0;
+    (void)&mem_0092A278;
+    (void)&mem_009252B8;
+}
+} // namespace lift_00782F70
