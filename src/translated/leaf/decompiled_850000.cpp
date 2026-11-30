@@ -2452,3 +2452,50 @@ int32_t fn_0085D190(void* node, int32_t* query, int32_t flag, int (*cb)(void*, v
     return count;
 }
 } // namespace lift_0085D190
+
+// [0x0085DA90] sub_0085DA90 (175 bytes)
+namespace lift_0085DA90 {
+extern int ext_0081743A(void* self, int* outHandle);
+extern int ext_0081D9A4(int handle, unsigned char* outByte, int count);
+extern void ext_00843D46(int handle);
+
+// @name classifyLineEndings_0085DA90
+// @summary Opens a handle via ext_0081743A, reads bytes one at a time via ext_0081D9A4 counting LF, CR and CRLF pairs, then closes it via ext_00843D46 and returns 0 (open failed or no CR), 1 (pure CRLF), 2 (CR present, mixed/other), or 3 (more LF than CR).
+int fn_0085DA90(void* self) {
+    int handle = 0;
+    if (ext_0081743A(self, &handle) == 0) {
+        return 0;
+    }
+
+    int lfCount = 0;
+    int crCount = 0;
+    int crlfCount = 0;
+    int prevWasCr = 0;
+    unsigned char ch = 0;
+
+    while (ext_0081D9A4(handle, &ch, 1) != 0) {
+        if (ch == 0x0A) {
+            ++lfCount;
+            if (prevWasCr != 0) {
+                ++crlfCount;
+            }
+            prevWasCr = 0;
+        } else if (ch == 0x0D) {
+            ++crCount;
+            prevWasCr = 1;
+        } else {
+            prevWasCr = 0;
+        }
+    }
+
+    ext_00843D46(handle);
+
+    if (crlfCount > 0 && crlfCount == crCount) {
+        return 1;
+    }
+    if (lfCount > crCount) {
+        return 3;
+    }
+    return (crCount > 0) ? 2 : 0;
+}
+} // namespace lift_0085DA90
