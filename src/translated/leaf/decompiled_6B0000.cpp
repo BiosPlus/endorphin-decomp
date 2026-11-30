@@ -48,6 +48,7 @@ Unknown* fn_006B9960(Unknown* ecx) {
 }
 } // namespace lift_006B9D10
 } // namespace lift_006B9960
+#include <cstddef>
 
 // [0x006B8790] sub_006B8790 (17 bytes)
 namespace lift_006B8790 {
@@ -6852,3 +6853,87 @@ int32_t fn_006B6800(void* self, int32_t /*arg1: popped by ret 8, never read*/, i
     return 0;
 }
 } // namespace lift_006B6800
+
+// [0x006BC800]
+namespace lift_006BC800 {
+extern void* ext_006B9EC0(void* self, const char* s);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void* ext_006BA220(void* self, const char* s);
+extern int32_t ext_006E7460(void* self);
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_006B9D70(void* self);
+
+// @name Unknown::assignIfAllChildrenPass_006BC800
+// @class Unknown
+// @summary Assigns the C string into the member at +0x78, then ANDs the result of a virtual predicate over a sub-object at +0x08 and all child arrays of the list at +0x04; if the predicate is false, builds a temporary string from the argument and forwards it through the subobject at +0xE0.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0xE0 void* field_0xE0
+
+namespace {
+
+// Address of the string literal pushed at 006BC8FC.
+constexpr uintptr_t kLiteral_AA874C = 0x00AA874Cu;
+
+// Virtual predicate slot at vtable+0x28 (slot 10 on 32-bit targets).
+constexpr std::size_t kPredSlot = 0x28 / sizeof(void*);
+
+using PredFn = uint8_t (*)(void* self, const char* s);
+
+inline uint8_t callPred(void* obj, const char* s) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<PredFn>(vtbl[kPredSlot])(obj, s);
+}
+
+// Mirrors the asm loops: every element's predicate is called, and bl = bl && result.
+// `indirect` means each array entry points to a pointer to the object.
+uint8_t applyChildren(void* list, uint32_t countOff, uint32_t arrOff,
+                      bool indirect, const char* s, uint8_t bl) {
+    const int32_t count = lift_field<int32_t>(list, countOff);
+    void** arr = lift_field<void**>(list, arrOff);
+    for (int32_t i = 0; i < count; ++i) {
+        void* obj = arr[i];
+        if (indirect) {
+            obj = *static_cast<void**>(obj);
+        }
+        const uint8_t ok = callPred(obj, s);
+        bl = (ok != 0 && bl != 0) ? 1 : 0;
+    }
+    return bl;
+}
+
+}  // namespace
+
+uint8_t fn_006BC800(void* self, const char* s) {
+    auto* selfBytes = static_cast<uint8_t*>(self);
+
+    // lea ecx,[esi+0x78] ; assignCString(this+0x78, s)
+    ext_006B9EC0(selfBytes + 0x78, s);
+
+    void* list = lift_field<void*>(self, 0x04);
+
+    // mov ecx,[esi+8] ; call [vtbl+0x28]
+    uint8_t bl = callPred(lift_field<void*>(self, 0x08), s);
+
+    bl = applyChildren(list, 0x04, 0x14, false, s, bl);
+    bl = applyChildren(list, 0x34, 0x44, true, s, bl);
+    bl = applyChildren(list, 0x1C, 0x2C, true, s, bl);
+    bl = applyChildren(list, 0x64, 0x74, true, s, bl);
+
+    if (bl == 0) {
+        // Temporary object at esp+0x10 (tmp), string at esp+0x14 (tmp + 4).
+        alignas(16) uint8_t tmp[0x40] = {};
+        auto* literal = reinterpret_cast<const char*>(kLiteral_AA874C);
+
+        ext_006B9D80(tmp + 4, literal);
+        ext_006BA220(tmp + 4, s);
+
+        const int32_t index = ext_006E7460(tmp);
+        ext_006E7410(selfBytes + 0xE0, static_cast<uint32_t>(index), 0u);
+        ext_006B9D70(tmp);
+    }
+
+    return bl;
+}
+} // namespace lift_006BC800
