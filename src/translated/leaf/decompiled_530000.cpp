@@ -2453,3 +2453,56 @@ void fn_0053BCA0(void* self) {
     ext_0053A810(self);
 }
 } // namespace lift_0053BCA0
+
+// [0x0053A3E0] sub_0053A3E0 (170 bytes)
+namespace lift_0053A3E0 {
+// Known callee 0x00532B60: Unknown::initVtableAndFlags (Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.)
+extern void ext_00532B60(void* self);
+// Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
+extern void ext_00539AA0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+// Callback passed to the source object's vtable slot 1 (0x0053A360, 118B).
+extern void ext_0053A360();
+extern int mem_009552DC;
+extern int mem_00AEFEC4;
+extern int mem_00AEFEC0;
+extern int mem_00AEFEBC;
+extern int mem_00925134;
+
+// @name Unknown::ctor_0053A3E0
+// @class Unknown
+// @summary Initializes self's base state, stores the source object pointer at +0x14, invokes the source's vtable slot 1 with ext_0053A360, then erases the global float3 range [begin, end) from the global vector at mem_00AEFEBC and returns self.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x14 void* field_0x14
+
+using SourceSlot1Fn = void (*)(void* self, void (*callback)());
+using InvalidParamFn = void (*)();
+
+void* fn_0053A3E0(void* self, void* src) {
+    ext_00532B60(self);
+
+    // Vtable address constant of this class (guest value 0x009552DC).
+    lift_field<uint32_t>(self, 0x00) = 0x009552DCu;
+    lift_field<void*>(self, 0x14) = src;
+
+    // Invoke vtable slot 1 of the source object with the callback.
+    void** src_vtbl = *reinterpret_cast<void***>(src);
+    reinterpret_cast<SourceSlot1Fn>(src_vtbl[1])(src, ext_0053A360);
+
+    // Range bounds from the global vector: begin at mem_00AEFEC0, end at mem_00AEFEC4.
+    uintptr_t first_ptr = static_cast<uint32_t>(mem_00AEFEC0);
+    uintptr_t last_ptr = static_cast<uint32_t>(mem_00AEFEC4);
+    if (static_cast<uint32_t>(first_ptr) > static_cast<uint32_t>(last_ptr)) {
+        // Original calls _invalid_parameter_noinfo through its IAT slot (does not return).
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+    }
+
+    // CheckedFloat3Iter out-parameter (8 bytes), result discarded by the caller.
+    uint8_t out_iter[8] = {};
+    ext_00539AA0(&mem_00AEFEBC, out_iter, &mem_00AEFEBC,
+                 reinterpret_cast<void*>(first_ptr),
+                 &mem_00AEFEBC,
+                 reinterpret_cast<void*>(last_ptr));
+
+    return self;
+}
+} // namespace lift_0053A3E0
