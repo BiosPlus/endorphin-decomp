@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstring>
+#include <cstdlib>
 
 // [0x00543470] CameraTool::vfunc_32 (71 bytes)
 namespace lift_00543470 {
@@ -204,3 +205,101 @@ void __thiscall fn_00543C60(uint8_t* self, void* arg1) {
     ext_00427640(flag_ptr, &flag_slot);
 }
 } // namespace lift_00543C60
+
+// [0x00543930]
+namespace lift_00543930 {
+// @name CameraTool::vfunc_15
+// @class CameraTool
+// @summary Handles mouse drag input to orbit, pan, or zoom the camera based on modifier keys and button flags.
+// @field CameraTool +0x84 void* field_0x84
+// @field CameraTool +0x88 void* field_0x88
+// @field CameraTool +0xb4 float field_0xb4
+// @field CameraTool +0xb8 float field_0xb8
+// @field CameraTool +0xbc float field_0xbc
+
+
+    uint8_t ext_00543630();
+    void __thiscall ext_00541890(void* self, float scale);
+    void __thiscall ext_00541940(void* self, float scale);
+    void __thiscall ext_005419F0(void* self, float arg1, float arg2);
+    void __thiscall ext_005417E0(void* self, float scale);
+    extern double mem_00956228;
+
+uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_t* currPos, uint32_t flags) {
+    bool doOrbit = false;
+    bool doPan = false;
+    bool doZoom = false;
+
+    bool b8 = (flags & 0x8) != 0;
+    bool b4 = (flags & 0x4) != 0;
+    bool alt = ext_00543630() != 0;
+    bool b1 = (flags & 0x1) != 0;
+    bool b16 = (flags & 0x10) != 0;
+    bool b2 = (flags & 0x2) != 0;
+
+    if (!b8) {
+        if (!alt) {
+            if (!b4) {
+                if (!b1 && b16 && !b2) {
+                    doOrbit = true;
+                } else if (!b1 && b16 && b2) {
+                    doPan = true;
+                }
+            }
+        } else {
+            if (!b4) {
+                if (b1 && !b16 && !b2) {
+                    doOrbit = true;
+                }
+                if (!b1 && b16 && !b2) {
+                    doPan = true;
+                }
+                if ((!b1 && !b16 && b2) || (b1 && b16 && !b2)) {
+                    doZoom = true;
+                }
+            }
+        }
+    } else {
+        if (alt) {
+            if (!b4 && b1 && !b16 && !b2) {
+                doPan = true;
+            }
+        } else {
+            if (b4 && !b1 && !b16 && b2) {
+                doZoom = true;
+            }
+        }
+    }
+
+    int32_t dx = currPos[0] - prevPos[0];
+    int32_t dy = currPos[1] - prevPos[1];
+
+    if (doOrbit) {
+        void* target = lift_field<void*>(self, 0x84);
+        float scale = lift_field<float>(self, 0xb4);
+        ext_00541890(target, static_cast<float>(dx) * scale);
+        ext_00541940(target, static_cast<float>(dy) * scale);
+    } else if (doPan) {
+        void* target = lift_field<void*>(self, 0x84);
+        float scale = lift_field<float>(self, 0xb8);
+        ext_005419F0(target, static_cast<float>(dx) * scale, static_cast<float>(dy) * scale);
+    } else if (doZoom) {
+        void* target = lift_field<void*>(self, 0x84);
+        float scale = lift_field<float>(self, 0xbc);
+        int32_t abs_dy = std::abs(dy);
+        int32_t abs_dx = std::abs(dx);
+        int32_t delta = (abs_dy >= abs_dx) ? dy : dx;
+        float zoom_arg = static_cast<float>(static_cast<double>(delta) * mem_00956228 * static_cast<double>(scale));
+        ext_005417E0(target, zoom_arg);
+    }
+
+    void* obj88 = lift_field<void*>(self, 0x88);
+    if (obj88 != nullptr && (doPan || doOrbit || doZoom)) {
+        using VFunc6C = void(__thiscall*)(void*);
+        void** vtbl = *reinterpret_cast<void***>(obj88);
+        reinterpret_cast<VFunc6C>(vtbl[0x6c / 4])(obj88);
+    }
+
+    return 1;
+}
+} // namespace lift_00543930
