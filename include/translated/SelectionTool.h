@@ -13,5 +13,13 @@ struct SelectionTool_Fields {
     // +0x4   float[16]                field_0x04  (evidence: 0x0053F6C0)
     // +0x88  void*                    field_0x88  (evidence: 0x0053F660)
     // +0x98  void*                    field_0x98  (evidence: 0x0053F6C0)
+    // +0xB4  void*                    field_0xb4  (evidence: 0x0053FA10)
+    // +0xBC  int32_t                  rectLeft  (evidence: 0x0053FA10)
+    // +0xC0  int32_t                  rectTop  (evidence: 0x0053FA10)
+    // +0xC4  int32_t                  rectRight  (evidence: 0x0053FA10)
+    // +0xC8  int32_t                  rectBottom  (evidence: 0x0053FA10)
+    // +0xCC  int32_t                  field_0xcc  (evidence: 0x0053FA10)
+    // +0xD0  int32_t                  field_0xd0  (evidence: 0x0053FA10)
+    // +0xD4  int32_t                  field_0xd4  (evidence: 0x0053FA10)
 };
 } // namespace lifted_layout

@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/SelectionTool.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x0053F660] sub_0053F660 (37 bytes)
 namespace lift_0053F660 {
@@ -78,3 +79,38 @@ void fn_0053F6C0(void* self, uint32_t render_mode, uint32_t arg1) {
     }
 }
 } // namespace lift_0053F6C0
+
+// [0x0053FA10]
+namespace lift_0053FA10 {
+extern uint8_t ext_00543630();
+
+// @name SelectionTool::vfunc_15
+// @class SelectionTool
+// @summary Starts a drag-selection rectangle from the mouse position when Alt is not held.
+// @field SelectionTool +0xb4 void* field_0xb4
+// @field SelectionTool +0xbc int32_t rectLeft
+// @field SelectionTool +0xc0 int32_t rectTop
+// @field SelectionTool +0xc4 int32_t rectRight
+// @field SelectionTool +0xc8 int32_t rectBottom
+// @field SelectionTool +0xcc int32_t field_0xcc
+// @field SelectionTool +0xd0 int32_t field_0xd0
+// @field SelectionTool +0xd4 int32_t field_0xd4
+int SelectionTool_vfunc_15(void* self, int a1, const int32_t* pos, uint32_t flags) {
+    (void)a1;
+    uint8_t* t = static_cast<uint8_t*>(self);
+    uint8_t alt = ext_00543630();
+    if (!(flags & 1) || alt) return 0;
+
+    auto f = [t](uint32_t off) -> int32_t& { return *reinterpret_cast<int32_t*>(t + off); };
+    f(0xbc) = f(0xd0);
+    f(0xc4) = pos[0];
+    uint8_t* o = *reinterpret_cast<uint8_t**>(t + 0xb4);
+    int32_t base = *reinterpret_cast<int32_t*>(o + 0x1d4);
+    f(0xc0) = base - f(0xd4);
+    f(0xc8) = *reinterpret_cast<int32_t*>(*reinterpret_cast<uint8_t**>(t + 0xb4) + 0x1d4) - pos[1];
+    if (f(0xbc) > f(0xc4)) { int32_t x = f(0xbc); f(0xbc) = f(0xc4); f(0xc4) = x; }
+    if (f(0xc0) > f(0xc8)) { int32_t y = f(0xc0); f(0xc0) = f(0xc8); f(0xc8) = y; }
+    f(0xcc) = 1;
+    return 1;
+}
+} // namespace lift_0053FA10
