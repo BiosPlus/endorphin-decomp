@@ -2630,3 +2630,70 @@ void fn_004FD8A0(uint8_t* self, uint8_t* container) {
     }
 }
 } // namespace lift_004FD8A0
+
+// [0x004F1C50] sub_004F1C50 (254 bytes)
+namespace lift_004F1C50 {
+extern void* ext_00472730(void* self, const void* key);
+extern void* ext_004F03D0(void* self, const void* key, void* vec);
+extern void* ext_004F19C0(void* self, void* out_iter, void* hint_tree, void* hint_node, void* val);
+extern void ext_006A5C5C(void* ptr);
+
+extern int mem_00924EF4;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+namespace {
+
+using StringLessFn = bool (*)(const void* lhs, const void* rhs);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+inline bool string_less(const void* lhs, const void* rhs) {
+    auto fn = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EF4)));
+    return fn(lhs, rhs);
+}
+
+inline void string_dtor(void* self) {
+    auto fn = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    fn(self);
+}
+
+} // namespace
+
+// @name TreeMap::findOrInsertKey
+// @class TreeMap
+// @summary Looks up a string key in the std::map-style tree; if absent or less than lower_bound, constructs a default value and inserts it via hint, returning a pointer to the node's mapped value (+0x28).
+// @field TreeMap +0x04 void* head
+// @field TreeNode +0x0C std::string key
+// @field TreeNode +0x28 void* mapped_value
+void* fn_004F1C50(void* self, const void* key) {
+    (void)&mem_00925134;
+    auto* tree = static_cast<unsigned char*>(self);
+    void* node = ext_00472730(self, key);
+    void* head = lift_field<void*>(tree, 0x04);
+
+    if (node == head || string_less(key, static_cast<unsigned char*>(node) + 0x0C)) {
+        alignas(8) unsigned char vec[0x10] = {};
+        alignas(8) unsigned char pair[0x2C] = {};
+
+        void* val = ext_004F03D0(pair, key, vec);
+
+        void* out_iter[3] = {};
+        void** res = static_cast<void**>(ext_004F19C0(self, out_iter, self, node, val));
+        tree = static_cast<unsigned char*>(res[0]);
+        node = res[1];
+
+        void* pair_buf = lift_field<void*>(pair, 0x20);
+        if (pair_buf != nullptr) {
+            ext_006A5C5C(pair_buf);
+        }
+        string_dtor(pair);
+
+        void* vec_buf = lift_field<void*>(vec, 0x04);
+        if (vec_buf != nullptr) {
+            ext_006A5C5C(vec_buf);
+        }
+    }
+
+    return static_cast<unsigned char*>(node) + 0x28;
+}
+} // namespace lift_004F1C50
