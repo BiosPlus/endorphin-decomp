@@ -8144,3 +8144,94 @@ void __thiscall fn_0067C8F0(void* self, const float* mat) {
     v[2] = res[2];
 }
 } // namespace lift_0067C8F0
+
+// [0x00674320]
+namespace lift_00674320 {
+// @name Unknown::deduplicateChainNames
+// @class Unknown
+// @summary Deduplicates node chain names by incrementing node+0x3c until each generated name is unique in a local map.
+// @field Unknown +0x0c void** nodesBegin
+// @field Unknown +0x10 void** nodesEnd
+// @field Unknown +0x24 int32_t nodeCount
+
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern void* __thiscall ext_0059F5C0(void* self);
+extern std::string* __thiscall ext_00673960(void* self, std::string* out);
+extern void* __thiscall ext_00674150(void* self, const void* key);
+extern TreeIter* __thiscall ext_005AEC70(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* ptr);
+
+extern uintptr_t mem_00924FE8;  // std::string::basic_string() (thiscall)
+extern uintptr_t mem_00925134;  // _invalid_parameter_noinfo (cdecl)
+extern uintptr_t mem_00925024;  // std::string::operator=(char) (thiscall)
+extern uintptr_t mem_00924FF4;  // std::string::~basic_string() (thiscall)
+
+namespace {
+
+struct MsvcTree {
+    uint32_t pad0;
+    void* head;
+    uint32_t size;
+};
+
+} // namespace
+
+void __thiscall fn_00674320(void* self) {
+    MsvcTree tree{};
+    void* head = ext_0059F5C0(&tree);
+    tree.head = head;
+    lift_field<uint8_t>(head, 0x2d) = 1;
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+    tree.size = 0;
+
+    uint8_t keyBuf[28]{};
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(keyBuf);
+
+    int32_t count = lift_field<int32_t>(self, 0x24);
+    for (int32_t i = 0; i < count; ++i) {
+        void** begin = lift_field<void**>(self, 0x0c);
+        void** end = lift_field<void**>(self, 0x10);
+        if (!begin || static_cast<uint32_t>(i) >= static_cast<uint32_t>(end - begin)) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        void* node = begin[i];
+
+        std::string tmp;
+        std::string* built = ext_00673960(node, &tmp);
+        void* mapped = ext_00674150(&tree, built);
+        uint8_t ch = lift_field<uint8_t>(mapped, 0x00);
+        reinterpret_cast<void*(__thiscall*)(void*, char)>(mem_00925024)(keyBuf, static_cast<char>(ch));
+        reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(&tmp);
+
+        if (lift_field<uint32_t>(keyBuf, 0x14) != 0) {
+            int32_t* entry = static_cast<int32_t*>(ext_00674150(&tree, keyBuf));
+            if (*entry == 0) {
+                *entry = 1;
+            } else {
+                do {
+                    lift_field<int32_t>(node, 0x3c) += 1;
+                    std::string retryTmp;
+                    std::string* retryBuilt = ext_00673960(node, &retryTmp);
+                    entry = static_cast<int32_t*>(ext_00674150(&tree, retryBuilt));
+                    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(&retryTmp);
+                } while (*entry != 0);
+                *entry = 1;
+            }
+        }
+    }
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(keyBuf);
+
+    TreeIter retIter{};
+    void* rootHead = tree.head;
+    ext_005AEC70(&tree, &retIter, &tree, lift_field<void*>(rootHead, 0x00), &tree, rootHead);
+    ext_006A5C5C(tree.head);
+}
+} // namespace lift_00674320
