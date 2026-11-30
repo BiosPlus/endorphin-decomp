@@ -6571,3 +6571,52 @@ void __thiscall fn_004EE200(void* self) {
     }
 }
 } // namespace lift_004EE200
+
+// [0x004EEDC0]
+namespace lift_004EEDC0 {
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00A9F260;
+extern void* mem_00A9F838;
+extern void* mem_00A9F848;
+
+extern void* __thiscall ext_004EED30(void* self, void* out, const char* p);
+extern void __thiscall ext_006790C0(void* self, const void* a, const void* b);
+extern void __thiscall ext_004EE430(void* self, const char* name);
+extern void __thiscall ext_004EE4E0(void* self, const char* name);
+
+// @name registerBuiltInNamesAndKeys_004EEDC0
+// @summary Registers a set of built-in key/value string pairs and two static names on the target object.
+void __cdecl sub_004EEDC0(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    uint8_t out_buf[0x1c];
+    ext_004EED30(self, out_buf, nullptr);
+
+    const char* key_cstr = static_cast<const char*>(mem_00A9F260);
+    const char* values[] = {
+        reinterpret_cast<const char*>(0x0094C04C),
+        reinterpret_cast<const char*>(0x0094C02C),
+        reinterpret_cast<const char*>(0x0094C018),
+        reinterpret_cast<const char*>(0x0094C000),
+        reinterpret_cast<const char*>(0x0094BFEC),
+    };
+
+    for (const char* val_cstr : values) {
+        uint8_t val_str[0x1c];
+        uint8_t key_str[0x1c];
+        str_ctor(val_str, val_cstr);
+        str_ctor(key_str, key_cstr);
+        ext_006790C0(self, key_str, val_str);
+        str_dtor(key_str);
+        str_dtor(val_str);
+    }
+
+    ext_004EE430(out_buf, static_cast<const char*>(mem_00A9F838));
+    ext_004EE4E0(out_buf, static_cast<const char*>(mem_00A9F848));
+}
+} // namespace lift_004EEDC0
