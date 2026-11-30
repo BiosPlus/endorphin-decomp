@@ -2752,3 +2752,45 @@ void fn_00693130(void* self, const char* name) {
     strDtor(tmp);
 }
 } // namespace lift_00693130
+
+// [0x006933F0] sub_006933F0 (165 bytes)
+namespace lift_006933F0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// Called here with ECX = &mem_00B5BCF8 and no stack arguments (static object constructor).
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B5BCFC;
+extern int mem_00B5BCF8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticSourceOnce_006933F0
+// @class Unknown
+// @summary Lazily initializes a static source object once, then inserts a std::string built from a C string into the sorted vector referenced by self (throwing on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_006933F0(void* self, const char* a1) {
+    // One-time initialization guard for the static source object at mem_00B5BCF8.
+    uint32_t& guard = *reinterpret_cast<uint32_t*>(&mem_00B5BCFC);
+    if ((guard & 1u) == 0) {
+        guard |= 1u;
+        ext_0067A670(&mem_00B5BCF8);
+        *reinterpret_cast<uint32_t*>(&mem_00B5BCF8) = 0x0098EC8Cu;
+    }
+
+    // Temporary std::string built from the C-string argument. The original called the
+    // MSVCP80 basic_string ctor/dtor through IAT slots mem_00924FE4 / mem_00924FF4; the
+    // portable std::string below replaces those calls (slots kept as metadata references).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(a1);
+
+    // Address of the slot holding the static source object's address (a2 in the original call).
+    const void* srcSlot = &mem_00B5BCF8;
+
+    // Sorted vector pointer stored at self+0x00.
+    void* vec = *reinterpret_cast<void**>(self);
+
+    (void)ext_00475960(vec, &tmp, &srcSlot, true);
+}
+} // namespace lift_006933F0
