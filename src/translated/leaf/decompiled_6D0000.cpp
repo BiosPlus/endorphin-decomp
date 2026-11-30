@@ -6921,3 +6921,124 @@ void* fn_006D9120(void* self, void* out)
     return out;
 }
 } // namespace lift_006D9120
+
+// [0x006D8830] sub_006D8830 (272 bytes)
+namespace lift_006D8830 {
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006D2250(void* self);
+extern int32_t __fastcall ext_006FC930(void* self);
+extern void __fastcall ext_006FC9D0(void* self, int edx_unused, int32_t value);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::getOrCreateEntryAndReset_006D8830
+// @class Unknown
+// @summary Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, resets its two containers, and sets its mode.
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+void fn_006D8830(void* self, int32_t mode) {
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+    }
+
+    int32_t child = ext_006FC930(entry);
+    void* child_ptr = handle_to_ptr(child);
+    if (child_ptr == nullptr) {
+        void* obj = ext_006A5C62(0x38);
+        if (obj != nullptr) {
+            lift_field<int32_t>(obj, 0x00) = 0;
+            lift_field<int32_t>(obj, 0x04) = 0;
+
+            uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+            ext_006D2130(a, 0x10, 0x10);
+            lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+            uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+            ext_0078D720(b, 0x10);
+        } else {
+            obj = nullptr;
+        }
+        ext_006FC9D0(entry, 0, ptr_to_handle(obj));
+        child_ptr = obj;
+    }
+
+    ext_006D2250(static_cast<uint8_t*>(child_ptr) + 0x08);
+    ext_006D2250(static_cast<uint8_t*>(child_ptr) + 0x20);
+
+    switch (mode) {
+    case 1:
+        lift_field<int32_t>(child_ptr, 0x00) = 1;
+        lift_field<int32_t>(child_ptr, 0x04) = 0;
+        break;
+    case 2:
+        lift_field<int32_t>(child_ptr, 0x00) = 2;
+        lift_field<int32_t>(child_ptr, 0x04) = 2;
+        break;
+    case 4:
+        lift_field<int32_t>(child_ptr, 0x00) = 4;
+        lift_field<int32_t>(child_ptr, 0x04) = 0;
+        break;
+    default:
+        lift_field<int32_t>(child_ptr, 0x00) = 0;
+        lift_field<int32_t>(child_ptr, 0x04) = 0;
+        break;
+    }
+}
+} // namespace lift_006D8830
+
+// [0x006DBB60]
+namespace lift_006DBB60 {
+// @name decomposeTimeUnits
+// @summary Decomposes a 64-bit signed integer into five 32-bit quotient units and returns the remainder.
+
+
+extern int64_t __stdcall ext_006A7310(int64_t a, int64_t b);
+extern int64_t __stdcall ext_006A6F00(int64_t a, int64_t b);
+
+int64_t __cdecl sub_006DBB60(
+    int64_t val,
+    int32_t* out1,
+    int32_t* out2,
+    int32_t* out3,
+    int32_t* out4,
+    int32_t* out5)
+{
+    int64_t adjusted = val - ((val < 0) ? 0x0000975F82148C3FLL : 0LL);
+
+    int32_t q1 = static_cast<int32_t>(ext_006A7310(adjusted, 0x0000975F82148C40LL));
+    *out1 = q1;
+    val += ext_006A6F00(static_cast<int64_t>(q1), static_cast<int64_t>(0xFFFF68A07DEB73C0ULL));
+
+    int32_t q2 = static_cast<int32_t>(ext_006A7310(val, 0x00000285DBC49BF0LL));
+    *out2 = q2;
+    val += ext_006A6F00(static_cast<int64_t>(q2), static_cast<int64_t>(0xFFFFFD7A243B6410ULL));
+
+    int32_t q3 = static_cast<int32_t>(ext_006A7310(val, 0x0000000AC3A9AD44LL));
+    *out3 = q3;
+    val += ext_006A6F00(static_cast<int64_t>(q3), static_cast<int64_t>(0xFFFFFFF53C5652BCULL));
+
+    int32_t q4 = static_cast<int32_t>(ext_006A7310(val, 0x000000005BDAFD3ELL));
+    *out4 = q4;
+    val += ext_006A6F00(static_cast<int64_t>(q4), static_cast<int64_t>(0xFFFFFFFFA42502C2ULL));
+
+    int32_t q5 = static_cast<int32_t>(ext_006A7310(val, 0x000000002DED7E9FLL));
+    *out5 = q5;
+    val -= ext_006A6F00(static_cast<int64_t>(q5), 0x000000002DED7E9FLL);
+
+    return val;
+}
+} // namespace lift_006DBB60
