@@ -5613,3 +5613,47 @@ extern void __thiscall sub_0078C150(void* self, int32_t arg0) {
     ext_0078C000(self, buf3c, buf2c);
 }
 } // namespace lift_0078C150
+
+// [0x00789980]
+namespace lift_00789980 {
+// @name StreamWrapper::computeCrc32
+// @class StreamWrapper
+// @summary Computes a CRC-32 checksum over the stream using the lookup table at +0x18, then restores the stream position.
+// @field StreamWrapper +0x18 uint32_t[256] crcTable
+
+
+extern uint32_t (__thiscall* ext_00789650)(void* self);
+extern void (__thiscall* ext_00789620)(void* self, void* a1, void* a2);
+extern void (__thiscall* ext_007895C0)(void* self, void* a1, void* a2);
+extern uint32_t (__thiscall* ext_00789670)(void* self, uint32_t arg0);
+
+static uint32_t crc32_step(void* self, uint32_t crc) {
+    uint32_t byte_buf = 0;
+    ext_007895C0(self, &byte_buf, reinterpret_cast<void*>(1));
+    uint32_t idx = (crc >> 24) ^ (byte_buf & 0xFFu);
+    uint32_t table_val = lift_field<uint32_t>(self, 0x18 + 4 * idx);
+    return (crc << 8) ^ table_val;
+}
+
+uint32_t __thiscall fn_00789980(void* self) {
+    uint32_t saved_pos = ext_00789650(self);
+    ext_00789620(self, reinterpret_cast<void*>(2), nullptr);
+    uint32_t length = ext_00789650(self);
+    ext_00789620(self, nullptr, nullptr);
+
+    int32_t remaining = static_cast<int32_t>(length) - 4;
+    uint32_t crc = 0xFFFFFFFFu;
+    if (remaining > 0) {
+        for (int32_t i = 0; i < remaining; ++i) {
+            crc = crc32_step(self, crc);
+        }
+    }
+
+    for (int32_t i = 0; i < 4; ++i) {
+        crc = crc32_step(self, crc);
+    }
+
+    ext_00789670(self, saved_pos);
+    return crc;
+}
+} // namespace lift_00789980

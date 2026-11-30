@@ -12,7 +12,8 @@ struct StreamWrapper_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0078C1D0)
     // +0x8   void*                    field_0x08  (evidence: 0x00789670)
     // +0x14  void*                    field_0x14  (evidence: 0x00789670)
-    // +0x18  int32_t                  field_0x18  (evidence: 0x0078C150)
+    // +0x18  uint32_t[256]            crcTable  (evidence: 0x00789980) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  field_0x18  (evidence: 0x0078C150) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0078BEF0)
     // +0x24  int32_t                  field_0x24  (evidence: 0x0078C150) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0078BEF0) // CONFLICT: multiple definitions at +0x24
