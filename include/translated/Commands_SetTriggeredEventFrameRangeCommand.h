@@ -11,9 +11,9 @@
 namespace lifted_layout {
 struct Commands_SetTriggeredEventFrameRangeCommand_Fields {
     // +0x10  void*                    target  (evidence: 0x0048ED30, 0x0048F430)
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048F430)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048E9D0, 0x0048F430)
     // +0x18  uint32_t                 rangeStart  (evidence: 0x0048ED30)
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0048F430)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0048E9D0, 0x0048F430)
     // +0x20  uint32_t                 rangeEnd  (evidence: 0x0048ED30)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0048ED30)
     // +0x28  uint32_t                 field_0x28  (evidence: 0x0048F430)

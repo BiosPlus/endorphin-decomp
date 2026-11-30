@@ -230,3 +230,42 @@ void __fastcall sub_0048F430(void* self) {
     reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(fn120)(target, *(uint32_t*)(s + 0x28));
 }
 } // namespace lift_0048F430
+
+// [0x0048E9D0] Commands::SetTriggeredEventFrameRangeCommand::vfunc_3 (203 bytes)
+namespace lift_0048E9D0 {
+extern uint8_t* ext_00435D00(void* os, const char* str);
+
+extern int mem_00924E4C; // basic_ostringstream<char>::basic_ostringstream(openmode, int) (thiscall)
+extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)
+extern int mem_00924E54; // basic_ostringstream<char>::str() const (thiscall, hidden sret)
+extern int mem_00924E58; // basic_ostringstream<char>::~basic_ostringstream() (thiscall)
+
+// @name Commands::SetTriggeredEventFrameRangeCommand::vfunc_3
+// @class Commands::SetTriggeredEventFrameRangeCommand
+// @summary Formats a description string of the triggered event frame range command into dst using an ostringstream.
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x14 uint32_t field_0x14
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x1c uint32_t field_0x1c
+void* __thiscall fn_0048E9D0(void* self, void* dst) {
+    using OstreamCtor = void(__thiscall*)(void* stream, int mode, int mostDerived);
+    using ShiftIntFn  = void*(__thiscall*)(void* os, int value);
+    using StrFn       = void(__thiscall*)(void* stream, void* sret);
+    using DtorFn      = void(__thiscall*)(void* stream);
+
+    alignas(8) unsigned char oss[0x88];
+
+    reinterpret_cast<OstreamCtor>(static_cast<uintptr_t>(mem_00924E4C))(oss, 2 /* ios::out */, 1);
+
+    int val1 = static_cast<int>(lift_field<uint32_t>(self, 0x14));
+    int val2 = static_cast<int>(lift_field<uint32_t>(self, 0x1C));
+
+    void* os = ext_00435D00(oss, reinterpret_cast<const char*>(0x0093E6DC));
+    os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val1);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0093E6F8));
+    os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val2);
+    ext_00435D00(os, reinterpret_cast<const char*>(0x0093BF0C));
+
+    reinterpret_cast<StrFn>(static_cast<uintptr_t>(mem_00924E54))(oss, dst);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(oss);
+    return dst;
+}
+} // namespace lift_0048E9D0
