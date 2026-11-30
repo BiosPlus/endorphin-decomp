@@ -5835,3 +5835,39 @@ uint32_t* fn_00679F10(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_00679F10
+
+// [0x00671770]
+namespace lift_00671770 {
+// @name SortedPtrVector::insertUnique
+// @class SortedPtrVector
+// @summary Inserts a pointer into a sorted pointer vector ordered by (field_0x4, field_0x8) unless an equal element exists; returns true if inserted.
+// @field SortedPtrVector +0x4 uint32_t** begin
+// @field SortedPtrVector +0x8 uint32_t** end
+
+extern uint32_t** __cdecl ext_00670C50(uint32_t** first, uint32_t** last, uint32_t** val_ptr);
+extern void ext_0059A140(void* self, void* out, uint32_t a, uint32_t pos, uint32_t value);
+
+extern uint8_t mem_00925134[];
+
+struct SortedPtrVector {
+    uint32_t field_0x0;
+    uint32_t** begin;
+    uint32_t** end;
+};
+
+bool __fastcall fn_00671770(SortedPtrVector* self, void* /*edx*/, uint32_t** val_ptr)
+{
+    (void)mem_00925134;  // _invalid_parameter_noinfo thunk slot (iterator checks, never fires)
+    uint32_t** pos = ext_00670C50(self->begin, self->end, val_ptr);
+    if (pos != self->end) {
+        uint32_t* cur = *pos;
+        uint32_t* v = *val_ptr;
+        bool less = v[1] < cur[1] || (v[1] == cur[1] && v[2] < cur[2]);
+        if (!less)
+            return false;
+    }
+    uint32_t out[3];
+    ext_0059A140(self, out, (uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)pos, (uint32_t)(uintptr_t)val_ptr);
+    return true;
+}
+} // namespace lift_00671770
