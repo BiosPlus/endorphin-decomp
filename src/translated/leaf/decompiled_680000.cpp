@@ -4723,3 +4723,57 @@ void fn_006824E0(void* self, void* dst, uint8_t flag, const char* name) {
     }
 }
 } // namespace lift_006824E0
+
+// [0x00687F10] sub_00687F10 (172 bytes)
+namespace lift_00687F10 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// Import slots holding MSVCP80 std::basic_string<char> copy-constructor and destructor addresses.
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::copyStringRecordRange_00687F10
+// @summary Copy-constructs each 0x2C-byte record in [first, last) into dest, copying four dwords and copy-constructing a std::string at +0x10; on exception destroys the already-built records and rethrows; returns the one-past-end destination pointer.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 std::string field_0x10 (copy-constructed/destroyed via MSVCP80 slots)
+void* fn_00687F10(void* first, void* last, void* dest) {
+    using CopyCtorFn = void(__thiscall*)(void* thisObj, const void* src);
+    using DtorFn = void(__thiscall*)(void* thisObj);
+    constexpr uintptr_t kStride = 0x2C;
+    constexpr uintptr_t kStrOff = 0x10;
+
+    const uintptr_t begin = reinterpret_cast<uintptr_t>(dest);
+    uintptr_t src = reinterpret_cast<uintptr_t>(first);
+    const uintptr_t srcEnd = reinterpret_cast<uintptr_t>(last);
+    uintptr_t cur = begin;
+
+    try {
+        while (src != srcEnd) {
+            if (cur != 0) {
+                void* d = reinterpret_cast<void*>(cur);
+                void* s = reinterpret_cast<void*>(src);
+                lift_field<uint32_t>(d, 0x00) = lift_field<uint32_t>(s, 0x00);
+                lift_field<uint32_t>(d, 0x04) = lift_field<uint32_t>(s, 0x04);
+                lift_field<uint32_t>(d, 0x08) = lift_field<uint32_t>(s, 0x08);
+                lift_field<uint32_t>(d, 0x0C) = lift_field<uint32_t>(s, 0x0C);
+                auto copyCtor = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+                copyCtor(reinterpret_cast<void*>(cur + kStrOff),
+                         reinterpret_cast<const void*>(src + kStrOff));
+            }
+            cur += kStride;
+            src += kStride;
+        }
+    } catch (...) {
+        // Destroy every fully constructed record in [begin, cur), then rethrow.
+        auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        for (uintptr_t p = begin; p != cur; p += kStride) {
+            dtor(reinterpret_cast<void*>(p + kStrOff));
+        }
+        ext_006A6DD2();
+    }
+    return reinterpret_cast<void*>(cur);
+}
+} // namespace lift_00687F10
