@@ -8020,3 +8020,56 @@ void* fn_00627970(void* self, uint32_t arg0) {
     return self;
 }
 } // namespace lift_00627970
+
+// [0x0062BA60] sub_0062BA60 (186 bytes)
+namespace lift_0062BA60 {
+// @name assignPairRange_0062BA60
+// @summary Copy-assigns the 16-byte element at src into every element of [first,last), skipping any element that aliases src; each 8-byte pair releases its old object via vtable slot 0x78 and takes the source object's value via vtable slot 0x70.
+// @field Elem16 +0x00 uint32_t field_0x00
+// @field Elem16 +0x04 void* field_0x04
+// @field Elem16 +0x08 uint32_t field_0x08
+// @field Elem16 +0x0c void* field_0x0c
+void fn_0062BA60(void* first, void* last, void* src) {
+    if (first == last) {
+        return;
+    }
+
+    // Read the vtable slot at byte offset `off` of the object at `obj`.
+    auto vslot = [](void* obj, std::ptrdiff_t off) -> void* {
+        uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+        return *reinterpret_cast<void**>(vt + off);
+    };
+
+    // Assign one 8-byte pair: { uint32 value @+0, object pointer @+4 }.
+    auto assign_pair = [&](uint8_t* dst, uint8_t* srcp) {
+        if (void* old = lift_field<void*>(dst, 4)) {
+            // vtable slot 30 (0x78) on the old object, argument = destination pair.
+            auto release = reinterpret_cast<void (*)(void*, void*)>(vslot(old, 0x78));
+            release(old, dst);
+        }
+
+        void* obj = lift_field<void*>(srcp, 4);
+        lift_field<void*>(dst, 4) = obj;
+
+        uint32_t out = 0;
+        void* result = &out;
+        if (obj) {
+            // vtable slot 28 (0x70) on the source object; returns a pointer to the value.
+            auto query = reinterpret_cast<void* (*)(void*, void*, void*)>(vslot(obj, 0x70));
+            result = query(obj, &out, srcp);
+        }
+        lift_field<uint32_t>(dst, 0) = *static_cast<uint32_t*>(result);
+    };
+
+    uint8_t* p = static_cast<uint8_t*>(first);
+    uint8_t* end = static_cast<uint8_t*>(last);
+    uint8_t* s = static_cast<uint8_t*>(src);
+    do {
+        if (p != s) {
+            assign_pair(p, s);
+            assign_pair(p + 8, s + 8);
+        }
+        p += 16;
+    } while (p != end);
+}
+} // namespace lift_0062BA60
