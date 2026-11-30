@@ -9737,3 +9737,153 @@ void __thiscall sub_004339D0(void* self) {
     }
 }
 } // namespace lift_004339D0
+
+// [0x0043EB40]
+namespace lift_0043EB40 {
+// @name Deque::eraseRangeUint32
+// @class Deque
+// @summary Erases a range [first, last) of uint32_t elements from a deque and returns the updated iterator.
+// @field Deque +0x08 uint32_t mapsize
+// @field Deque +0x0c uint32_t myoff
+// @field Deque +0x10 uint32_t mysize
+
+extern uint32_t ext_0043E6F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10);
+extern uint32_t* ext_0043E760(uint32_t* out, uint32_t a2, char* a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, char* a9, uint32_t a10);
+extern uintptr_t mem_00925134;
+
+using InvalidParamFn = void(__cdecl*)();
+
+uint32_t* __thiscall sub_0043EB40(
+    void* self,
+    uint32_t* out,
+    uint32_t first_proxy,
+    void* first_cont,
+    uint32_t first_off,
+    uint32_t last_proxy,
+    void* last_cont,
+    uint32_t last_off)
+{
+    (void)first_proxy;
+    (void)last_proxy;
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint32_t myoff = lift_field<uint32_t>(self, 0x0c);
+    uint32_t mysize = lift_field<uint32_t>(self, 0x10);
+    if (myoff > myoff + mysize) {
+        invalid_param();
+    }
+
+    if (first_cont == nullptr || first_cont != self) {
+        invalid_param();
+    }
+
+    uint32_t off = first_off - myoff;
+    if (last_cont == nullptr || last_cont != first_cont) {
+        invalid_param();
+    }
+
+    uint32_t count = last_off - first_off;
+    myoff = lift_field<uint32_t>(self, 0x0c);
+    uint32_t end_off = myoff + lift_field<uint32_t>(self, 0x10);
+    if (myoff > end_off) {
+        invalid_param();
+    }
+
+    if (self != last_cont) {
+        invalid_param();
+    }
+
+    uint32_t tail_count = end_off - last_off;
+    uint32_t scratch[3] = {0, 0, 0};
+
+    if (off < tail_count) {
+        uint32_t cur_off = lift_field<uint32_t>(self, 0x0c);
+        uint32_t cur_myoff = lift_field<uint32_t>(self, 0x0c);
+        uint32_t cur_mysize = lift_field<uint32_t>(self, 0x10);
+        if (cur_myoff > cur_off || cur_off > cur_myoff + cur_mysize) {
+            invalid_param();
+        }
+
+        ext_0043E6F0(
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+            cur_off,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first_cont)),
+            first_off,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last_cont)),
+            last_off,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scratch)));
+
+        if (count > 0) {
+            uint32_t sz = lift_field<uint32_t>(self, 0x10);
+            for (uint32_t i = count; i != 0; --i) {
+                if (sz != 0) {
+                    uint32_t next_off = lift_field<uint32_t>(self, 0x0c) + 1;
+                    lift_field<uint32_t>(self, 0x0c) = next_off;
+                    uint32_t cap = lift_field<uint32_t>(self, 0x08) * 4;
+                    if (cap <= next_off) {
+                        lift_field<uint32_t>(self, 0x0c) = 0;
+                    }
+                    --sz;
+                    if (sz == 0) {
+                        lift_field<uint32_t>(self, 0x0c) = 0;
+                    }
+                }
+            }
+            lift_field<uint32_t>(self, 0x10) = sz;
+        }
+    } else {
+        uint32_t end = lift_field<uint32_t>(self, 0x10) + lift_field<uint32_t>(self, 0x0c);
+        uint32_t cur_myoff = lift_field<uint32_t>(self, 0x0c);
+        uint32_t cur_mysize = lift_field<uint32_t>(self, 0x10);
+        if (cur_myoff > end || end > cur_myoff + cur_mysize) {
+            invalid_param();
+        }
+
+        ext_0043E760(
+            scratch,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last_cont)),
+            reinterpret_cast<char*>(static_cast<uintptr_t>(last_off)),
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+            end,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first_cont)),
+            reinterpret_cast<char*>(static_cast<uintptr_t>(first_off)),
+            0);
+
+        if (count > 0) {
+            uint32_t sz = lift_field<uint32_t>(self, 0x10);
+            for (uint32_t i = count; i != 0; --i) {
+                if (sz != 0) {
+                    --sz;
+                    if (sz == 0) {
+                        lift_field<uint32_t>(self, 0x0c) = 0;
+                    }
+                }
+            }
+            lift_field<uint32_t>(self, 0x10) = sz;
+        }
+    }
+
+    uint32_t final_myoff = lift_field<uint32_t>(self, 0x0c);
+    uint32_t final_mysize = lift_field<uint32_t>(self, 0x10);
+    if (final_myoff > final_myoff + final_mysize) {
+        invalid_param();
+    }
+
+    uint32_t result_off = final_myoff + off;
+    uint32_t check_myoff = lift_field<uint32_t>(self, 0x0c);
+    uint32_t check_end = check_myoff + lift_field<uint32_t>(self, 0x10);
+    if (result_off > check_end || result_off < check_myoff) {
+        invalid_param();
+    }
+
+    out[0] = 0;
+    out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    out[2] = result_off;
+    return out;
+}
+} // namespace lift_0043EB40
