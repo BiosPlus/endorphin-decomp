@@ -5194,3 +5194,31 @@ void __thiscall fn_00697070(void* self, void* src_str) {
     ext_004026E0(&vec);
 }
 } // namespace lift_00697070
+
+// [0x00698F30]
+namespace lift_00698F30 {
+// @name VectorU8::pushBackFloat
+// @class VectorU8
+// @summary Appends a 32-bit float to a std::vector<uint8_t> buffer by resizing by 4 bytes and writing at the previous end.
+// @field VectorU8 +0x04 uint32_t begin
+// @field VectorU8 +0x08 uint32_t end
+
+
+extern void ext_00536600(void* self, uint32_t n, uint8_t value);
+extern void (*mem_00925134)();
+
+void fn_00698F30(void* self, float value) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t old_size = (begin != 0) ? (lift_field<uint32_t>(self, 0x08) - begin) : 0;
+
+    ext_00536600(self, old_size + 4, 0);
+
+    uint32_t new_begin = lift_field<uint32_t>(self, 0x04);
+    if (new_begin == 0 || old_size >= (lift_field<uint32_t>(self, 0x08) - new_begin)) {
+        mem_00925134();
+        new_begin = lift_field<uint32_t>(self, 0x04);
+    }
+
+    *reinterpret_cast<float*>(static_cast<uintptr_t>(new_begin) + old_size) = value;
+}
+} // namespace lift_00698F30
