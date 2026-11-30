@@ -6685,3 +6685,82 @@ void __thiscall sub_005A2DC0(void* self) {
     }
 }
 } // namespace lift_005A2DC0
+
+// [0x005A3FE0] sub_005A3FE0 (358 bytes)
+namespace lift_005A3FE0 {
+// Known callee 0x006239A0: Unknown::copyStringAndForward (Copy-constructs a temporary std::string from the argument and passes it to sub_00623500 on the member at +0x20.)
+extern void ext_006239A0(void* self, const void* src);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x005AE1B0: sub_005AE1B0 (Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).)
+extern void* ext_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node);
+// IAT slot for MSVCP80 std::operator==(const basic_string&, const basic_string&) (cdecl, returns bool).
+extern int mem_00924FC4;
+// IAT slot for MSVCR80 _invalid_parameter_noinfo: iterator-debug guards in the original, omitted (boilerplate).
+extern int mem_00925134;
+
+// Iterator layout used by the tree walks: container at +0, current node at +4.
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+// @name Unknown::eraseMatchingAndForwardCopies
+// @class Unknown
+// @summary Walks tree at +0x55c; for each node whose string at value+0x20 equals arg, forwards node+0x0c to every node in tree at +0x568 via copyStringAndForward, deletes the node's value and erases it from tree +0x55c, otherwise advances.
+// @field Unknown +0x55c void* field_0x55c
+// @field Unknown +0x560 void* field_0x560
+// @field Unknown +0x568 void* field_0x568
+// @field Unknown +0x56c void* field_0x56c
+void fn_005A3FE0(void* self, const void* arg) {
+    (void)&mem_00925134;  // iterator-debug guards (_invalid_parameter) omitted
+    using StrEqFn = bool (*)(const void*, const void*);
+    using DeleteFn = void (*)(void*, int);
+
+    // IAT slot holds the operator== function pointer.
+    const StrEqFn strEq = *reinterpret_cast<StrEqFn*>(&mem_00924FC4);
+
+    uint8_t* const self8 = static_cast<uint8_t*>(self);
+    void* const tree1 = self8 + 0x55c;
+    void* const tree2 = self8 + 0x568;
+
+    // Outer walk over tree1, starting from the leftmost node of its header.
+    TreeIter it1{tree1, *static_cast<void**>(lift_field<void*>(self, 0x560))};
+    for (;;) {
+        void* const header1 = lift_field<void*>(self, 0x560);
+        if (it1.node == header1) {
+            return;
+        }
+
+        void* const node1 = it1.node;
+        void* const obj1 = lift_field<void*>(node1, 0x28);
+        const void* const key1 = static_cast<uint8_t*>(obj1) + 0x20;
+
+        if (!strEq(key1, arg)) {
+            // No match: advance the iterator and continue.
+            ext_00673C20(&it1);
+            continue;
+        }
+
+        // Match: forward node+0x0c to every entry of tree2.
+        void* const header2 = lift_field<void*>(self, 0x56c);
+        TreeIter it2{tree2, *static_cast<void**>(header2)};
+        while (it2.node != lift_field<void*>(self, 0x56c)) {
+            void* const obj2 = lift_field<void*>(it2.node, 0x28);
+            ext_006239A0(obj2, static_cast<uint8_t*>(node1) + 0x0c);
+            ext_00673C20(&it2);
+        }
+
+        // Destroy the matched value (scalar deleting destructor via vtable slot 0).
+        if (obj1 != nullptr) {
+            void** const vtable = *static_cast<void***>(obj1);
+            reinterpret_cast<DeleteFn>(vtable[0])(obj1, 1);
+        }
+
+        // Erase the node from tree1; restart the walk from the new leftmost node.
+        TreeIter outIter{nullptr, nullptr};
+        ext_005AE1B0(tree1, &outIter, tree1, node1);
+        it1.node = *static_cast<void**>(lift_field<void*>(self, 0x560));
+    }
+}
+} // namespace lift_005A3FE0
