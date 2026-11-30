@@ -5956,3 +5956,77 @@ void fn_006DE060(void* self) {
     ext_006D2160(static_cast<uint8_t*>(self) + 0x20);
 }
 } // namespace lift_006DE060
+
+// [0x006D83C0] sub_006D83C0 (207 bytes)
+namespace lift_006D83C0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl: takes the allocation size on the stack, returns the new block in eax.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
+extern void ext_006D2250(void* self);
+// Known callee 0x006D2300: Unknown::SetCount_006D2300 (Sets the element count to n; if n exceeds the current count, grows the container by the difference first.)
+extern void ext_006D2300(void* self, uint32_t n);
+// Known callee 0x006FC930: sub_006FC930 (Getter returning int32_t field at offset +0x14.)
+extern int32_t __fastcall ext_006FC930(void* self);
+// Known callee 0x006FC9D0: sub_006FC9D0 (Setter storing int32_t argument into field at offset +0x14.)
+extern void __fastcall ext_006FC9D0(void* self, int edx_unused, int32_t value);
+// Known callee 0x006FDE80: Unknown::allocAndInsert_006FDE80 (Allocates a 0x1C-byte object, initializes it, and inserts its pointer into the DynamicArray at +0x10.)
+extern void* ext_006FDE80(void* self);
+// Callee 0x006FDF70 (32B, no metadata yet): thiscall with one stack arg (callee-cleaned), returns a pointer.
+// Called with a null key and with the pointer returned by ext_006FDE80.
+extern void* ext_006FDF70(void* self, void* key);
+
+// The 32-bit target passes object handles as int32_t; convert at the boundary.
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::getOrCreateEntryAndSetCount_006D83C0
+// @class Unknown
+// @summary Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, then resets the child's first container and sets its count to n.
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+void fn_006D83C0(void* self, uint32_t n) {
+    // Look up an existing entry (null key); if none, allocate a key and look up again.
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+    }
+
+    // Child handle stored in the entry at +0x14 (via getter).
+    int32_t child = ext_006FC930(entry);
+    if (child == 0) {
+        void* obj = ext_006A5C62(0x38);
+        if (obj != nullptr) {
+            lift_field<int32_t>(obj, 0x00) = 0;
+            lift_field<int32_t>(obj, 0x04) = 0;
+
+            // Container A at +0x08: init (capacity 16, elem 16), self-pointer to its inline buffer at +0x14.
+            uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+            ext_006D2130(a, 0x10, 0x10);
+            lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+            // Container B at +0x20: init (capacity 16, elem 4), self-pointer to its inline buffer at +0x34.
+            uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+            ext_006D2130(b, 0x10, 0x04);
+            lift_field<int32_t>(b, 0x14) = ptr_to_handle(b + 0x10);
+        }
+        // obj is null if allocation failed; the original stores that null handle too.
+        child = ptr_to_handle(obj);
+        ext_006FC9D0(entry, 0, child);
+    }
+
+    // Reset container A of the child and set its element count to n.
+    uint8_t* base = static_cast<uint8_t*>(handle_to_ptr(child)) + 0x08;
+    ext_006D2250(base);
+    ext_006D2300(base, n);
+}
+} // namespace lift_006D83C0
