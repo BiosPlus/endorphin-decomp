@@ -4291,3 +4291,38 @@ void __thiscall fn_006B4E70(void* self, uint32_t arg1) {
                        static_cast<LPARAM>(0));
 }
 } // namespace lift_006B4E70
+
+// [0x006B7C30]
+namespace lift_006B7C30 {
+// @name Unknown::destructor_006B7C30
+// @class Unknown
+// @summary Destructor: sets vtable, destroys embedded object at +0x88, two CString members (+0x78, +0x74), then runs base-class destructor thunk.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x74 CString field_0x74
+// @field Unknown +0x78 CString field_0x78
+// @field Unknown +0x88 BYTE field_0x88
+
+
+extern void ext_006B86E0(void* self);
+extern void ext_006A5F6E(void* self);
+extern int mem_009242F4; // MFC80!ord_578 (CString dtor, thiscall)
+
+using CStringDtorFn = void (*)(void*);
+
+void fn_006B7C30(void* self)
+{
+    // Install vtable for this class.
+    lift_field<uint32_t>(self, 0x00) = 0x00992924u;
+
+    // Destroy embedded object at +0x88.
+    ext_006B86E0(static_cast<uint8_t*>(self) + 0x88);
+
+    // Destroy CString members at +0x78 and +0x74 via MFC80!ord_578.
+    auto cstringDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    cstringDtor(static_cast<uint8_t*>(self) + 0x78);
+    cstringDtor(static_cast<uint8_t*>(self) + 0x74);
+
+    // Base-class destructor chain (MFC80!ord_605 via thunk).
+    ext_006A5F6E(self);
+}
+} // namespace lift_006B7C30
