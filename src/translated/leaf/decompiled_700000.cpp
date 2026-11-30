@@ -6006,3 +6006,66 @@ void __thiscall fn_00701D00(void* self, uint32_t arg1, const char* name) {
     ext_00711CF0(o, 8, 1);
 }
 } // namespace lift_00701D00
+
+// [0x0070E2F0] sub_0070E2F0 (144 bytes)
+namespace lift_0070E2F0 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
+extern uint32_t ext_00708000(void* self, const char* name);
+// Known callee 0x00712FC0: lookupTriggerOrGlobal (Returns mem_00AAC0A0 if name is "Trigger", otherwise looks up name in mem_00B5FA68 via ext_00782E70.)
+extern uint32_t ext_00712FC0(const char* name);
+// Known callee 0x00712A80: classifyKnownGlobalPtr (Calls ext_006D91C0 for non-null ptr, then maps ptr to a small code by identity against known globals (else 0 / 0xC).)
+extern uint32_t ext_00712A80(uint32_t ptr);
+// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
+extern void* ext_0071E680(void* self);
+// Known callee 0x00710F80: UnknownBitfield::setOrClearBits (Sets (flag != 0) or clears (flag == 0) the bits in mask within the DWORD pointed to by target.)
+extern void ext_00710F80(void* target, uint32_t mask, uint8_t flag);
+// Known callee 0x00711CF0: SetOrClearFlags78 (Sets (flag != 0) or clears (flag == 0) the bits in mask within the dword at +0x78.)
+extern void ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+
+// "Trigger" name string literal pushed at 0x0070E319.
+extern const char mem_00AABEBC[];
+
+// @name Unknown::updateChildTrigger_0070E2F0
+// @class Unknown
+// @summary If self->child (+0x04) is non-null, resolves child's sub-object, and if no child named by the arg is found, looks up "Trigger", classifies it, then applies bit/flag updates to the resulting object and calls its vtable slot +0x80.
+// @field Unknown +0x04 void* field_0x04
+void fn_0070E2F0(void* self, void* arg) {
+    void* const child = lift_field<void*>(self, 0x04);
+    if (child == nullptr) {
+        return;
+    }
+
+    // child->vtbl[+0x0C]() : no-arg virtual returning object pointer (32-bit vtable: 4-byte slots).
+    void** const childVtbl = *reinterpret_cast<void***>(child);
+    using FnNoArg = void* (__thiscall*)(void*);
+    void* const edi = reinterpret_cast<FnNoArg>(childVtbl[0x0C / 4])(child);
+
+    const int32_t t = ext_006E7460(arg);
+    const char* const name = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(t)));
+    if (ext_00708000(edi, name) != 0) {
+        return;
+    }
+
+    const uint32_t esiVal = ext_00712FC0(mem_00AABEBC);
+    void* const esi = reinterpret_cast<void*>(static_cast<uintptr_t>(esiVal));
+    const uint32_t rA = ext_00712A80(esiVal);
+
+    // edi->vtbl[+0xDC](t2, rA, esi, 0, 0, 0) : virtual with 6 stack args; result -> esi.
+    void** const ediVtbl = *reinterpret_cast<void***>(edi);
+    const int32_t t2 = ext_006E7460(arg);
+    using FnVirt6 = void* (__thiscall*)(void*, int32_t, uint32_t, void*, uint32_t, uint32_t, uint32_t);
+    void* const obj = reinterpret_cast<FnVirt6>(ediVtbl[0xDC / 4])(edi, t2, rA, esi, 0u, 0u, 0u);
+
+    void* const sub = ext_0071E680(obj);
+    ext_00710F80(sub, 2u, 1);
+
+    ext_00711CF0(obj, 8u, 1);
+
+    // obj->vtbl[+0x80](0, 0)
+    void** const objVtbl = *reinterpret_cast<void***>(obj);
+    using FnTwoArg = void(__thiscall*)(void*, uint32_t, uint32_t);
+    reinterpret_cast<FnTwoArg>(objVtbl[0x80 / 4])(obj, 0u, 0u);
+}
+} // namespace lift_0070E2F0
