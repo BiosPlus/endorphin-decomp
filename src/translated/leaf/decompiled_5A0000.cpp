@@ -4961,3 +4961,52 @@ void fn_005A0970(void* a1, void* a2, void* a3, void* a4) {
     }
 }
 } // namespace lift_005A0970
+
+// [0x005A6300]
+namespace lift_005A6300 {
+extern void (__cdecl *mem_00925134)();
+extern void __thiscall ext_0059A140(void* self, void* out, void* vec, uint32_t* pos, const uint32_t* value);
+
+// @name Vector::insertUnique
+// @class Vector
+// @summary Searches for *target in the vector [begin, end) and inserts it at end if not already present.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+void __thiscall fn_005A6300(void* self, const uint32_t* target) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(base + 0x08);
+    uint32_t* begin = *reinterpret_cast<uint32_t**>(base + 0x04);
+
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(base + 0x04);
+    if (it > *reinterpret_cast<uint32_t**>(base + 0x08)) {
+        mem_00925134();
+    }
+
+    if (it != end) {
+        uint32_t val = *target;
+        while (it != end) {
+            if (*it == val) {
+                break;
+            }
+            ++it;
+        }
+    }
+
+    uint32_t* cur_end = *reinterpret_cast<uint32_t**>(base + 0x08);
+    if (*reinterpret_cast<uint32_t**>(base + 0x04) > cur_end) {
+        mem_00925134();
+    }
+    if (!self) {
+        mem_00925134();
+    }
+
+    if (it == cur_end) {
+        uint32_t out[2];
+        ext_0059A140(self, out, self, it, target);
+    }
+}
+} // namespace lift_005A6300
