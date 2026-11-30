@@ -4074,3 +4074,27 @@ void* __thiscall fn_00467F60(void* self, DWORD a1, DWORD a2, DWORD a3,
     return self;
 }
 } // namespace lift_00467F60
+
+// [0x00468550] sub_00468550 (42 bytes)
+namespace lift_00468550 {
+// Known callee 0x005867A0: Unknown::dispatchToRangeElements_005867A0 (Invokes virtual slot 8 on the object at +0x0C with arg0, then for each element in the range at +0x80..+0x84 calls ext_00528BB0 (flags 0x80000 and 0x20000), ext_00528C70, and recurses into ext_005867A0 on the element.)
+extern void ext_005867A0(void* self, DWORD arg0);
+
+// @name Unknown::dispatchChildThenVirtualSlots01_00468550
+// @class Unknown
+// @summary If arg0 is non-null, dispatches ext_005867A0 on arg0+4 with 0, then invokes vtable slots 0 and 1 on self.
+// @field Unknown +0x00 void* vtable
+void fn_00468550(void* self, void* arg0) {
+    if (arg0 == nullptr) {
+        return;
+    }
+
+    ext_005867A0(static_cast<uint8_t*>(arg0) + 4, 0);
+
+    void** vtbl = lift_field<void**>(self, 0x00);
+    reinterpret_cast<void (*)(void*)>(vtbl[0])(self);
+
+    vtbl = lift_field<void**>(self, 0x00);
+    reinterpret_cast<void (*)(void*)>(vtbl[1])(self);
+}
+} // namespace lift_00468550
