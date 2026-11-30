@@ -7304,3 +7304,39 @@ void __thiscall fn_00465E00(void* self, StdStringArg_00465E00 arg) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(&arg);
 }
 } // namespace lift_00465E00
+
+// [0x00466450]
+namespace lift_00466450 {
+// @name sub_00466450
+// @summary Resets status display, updates state with a string constant, and forwards to subobject helpers.
+
+
+struct StdStringArg_00465E00 {
+    uint8_t data[0x1C];
+};
+
+void ext_00465DC0(void);
+void __cdecl ext_00466220(void);
+void __thiscall ext_004658E0(void* self);
+void __thiscall ext_00465E00(void* self, StdStringArg_00465E00 arg);
+void __thiscall ext_00465E80(void* self);
+void __thiscall ext_00465EA0(void* self);
+void __thiscall ext_00465950(void* self);
+
+extern const char mem_00928B5D[];
+extern void (__thiscall * const mem_00924FE4)(void* dst, const char* src);
+
+void __thiscall fn_00466450(void* self) {
+    ext_00465DC0();
+    ext_00466220();
+    ext_004658E0(self);
+
+    StdStringArg_00465E00 arg{};
+    mem_00924FE4(&arg, mem_00928B5D);
+    ext_00465E00(self, arg);
+
+    ext_00465E80(self);
+    ext_00465EA0(self);
+    ext_00465950(self);
+}
+} // namespace lift_00466450
