@@ -76,3 +76,23 @@ void fn_00648F50(void* self) {
 }
 } // namespace lift_00658B00
 } // namespace lift_00648F50
+
+// [0x00648F10] RelationshipRPROMagnet::vfunc_6 (51 bytes)
+namespace lift_00648F10 {
+// @name RelationshipRPROMagnet::vfunc_6
+// @class RelationshipRPROMagnet
+// @summary Passes field +0x94 through 0x007D8700; if 0x007C9260 returns 0, passes field +0x94 through 0x007D8700 again and calls 0x007C97F0.
+// @field RelationshipRPROMagnet +0x94 uint32_t field_0x94
+
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9260(uint32_t self);
+extern void ext_007C97F0(uint32_t self);
+
+void fn_00648F10(void* self) {
+    const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x94));
+    if (ext_007C9260(first) == 0) {
+        const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x94));
+        ext_007C97F0(second);
+    }
+}
+} // namespace lift_00648F10
