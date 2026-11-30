@@ -2066,3 +2066,50 @@ void* fn_006AD1D0(void* self, DWORD arg) {
     return self;
 }
 } // namespace lift_006AD1D0
+
+// [0x006AECD0] sub_006AECD0 (145 bytes)
+namespace lift_006AECD0 {
+// Known callee 0x006A6778: thunk_MFC80_ord_530 (IAT jump thunk forwarding to MFC80!ord_530.)
+extern void ext_006A6778(void* self);
+// Known callee 0x006AD000: sub_006AD000 (This-adjustor thunk: adjusts `this` by +0x8 and forwards through mem_009244D4.)
+extern void ext_006AD000(void* self, DWORD arg);
+// Known callee 0x006AD1D0: Unknown::ctor_006AD1D0 (Thiscall initializer: sets vtable, runs two MFC80 ord_310 sub-init calls, zeroes state, allocates a helper object via ord_762, and stores GetSysColor(COLOR_BTNFACE-like index 8).)
+extern void* ext_006AD1D0(void* self, DWORD arg);
+// Known callee 0x006AECC0: GWCCategoryItem::vfunc_12 (This-adjustor thunk: adjusts `this` by +0x6C and forwards through mem_00924FD4.)
+extern void ext_006AECC0(void* self, DWORD arg);
+// IAT slot holding the MSVCP80 std::string default-constructor pointer (mem_00924FE8).
+extern void* mem_00924FE8;
+
+// @name Unknown::init_006AECD0
+// @class Unknown
+// @summary Thiscall initializer taking three stack args: runs the base ctor, sets two vtables, stores a flag and an arg at +0x64/+0x68, default-constructs a std::string at +0x6C, then calls two follow-up helpers.
+// @field Unknown +0x00 DWORD vtable
+// @field Unknown +0x50 DWORD field_0x50
+// @field Unknown +0x64 BOOLEAN field_0x64
+// @field Unknown +0x68 DWORD field_0x68
+// @field Unknown +0x6C std::string field_0x6C
+void* fn_006AECD0(void* self, DWORD a1, DWORD a2, DWORD a3) {
+    auto* const base = reinterpret_cast<uint8_t*>(self);
+
+    ext_006AD1D0(self, a1);
+
+    // Sub-object at +0x50: its vtable is set after the MFC80 thunk call.
+    void* const sub = base + 0x50;
+    ext_006A6778(sub);
+
+    lift_field<DWORD>(self, 0x00) = 0x00991124u;
+    lift_field<DWORD>(sub, 0x00) = 0x0099093Cu;
+
+    lift_field<DWORD>(self, 0x68) = a3;
+    lift_field<BOOLEAN>(self, 0x64) = 1;
+
+    // Default-construct std::string at +0x6C via the IAT slot.
+    using StringCtorFn = void (*)(void*);
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(base + 0x6C);
+
+    ext_006AD000(self, a2);
+    ext_006AECC0(self, 0x0092AB78u);
+
+    return self;
+}
+} // namespace lift_006AECD0
