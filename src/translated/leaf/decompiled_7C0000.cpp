@@ -3164,3 +3164,44 @@ void fn_007C7310(void* self) {
     target(self_addr);
 }
 } // namespace lift_007C7310
+
+// [0x007C8EB0] sub_007C8EB0 (207 bytes)
+namespace lift_007C8EB0 {
+// Known callee 0x006A7250: IAT jump thunk forwarding to MSVCR80!_CIsqrt (sqrt).
+extern double ext_006A7250(double x);
+
+// @name Vec3::orthoBasisFromDirection
+// @summary Given a 3-float vector at src, writes two orthogonal vectors (out0, out1) built from its components, normalizing via 1/sqrt of the squared length of the two components not dominated by the larger of |x| and |y|.
+void fn_007C8EB0(const float* src, float* out0, float* out1) {
+    const float x = src[0];
+    const float y = src[1];
+    const float z = src[2];
+
+    if (std::fabs(y) < std::fabs(x)) {
+        // |x| dominates: normalize over (x, z).
+        const float inv = 1.0f /
+            static_cast<float>(ext_006A7250(static_cast<double>(x) * x + static_cast<double>(z) * z));
+
+        out0[0] = inv * z;
+        out0[1] = 0.0f;
+        const float a = -x * inv;
+        out0[2] = a;
+
+        out1[0] = a * y;
+        out1[1] = out0[0] * z - x * a;
+        out1[2] = -y * out0[0];
+    } else {
+        // |y| dominates (or unordered): normalize over (y, z).
+        const float inv = 1.0f /
+            static_cast<float>(ext_006A7250(static_cast<double>(y) * y + static_cast<double>(z) * z));
+
+        out0[0] = 0.0f;
+        out0[1] = -z * inv;
+        out0[2] = inv * y;
+
+        out1[0] = inv * (y * y + z * z);
+        out1[1] = -x * out0[2];
+        out1[2] = out0[1] * x;
+    }
+}
+} // namespace lift_007C8EB0
