@@ -4357,3 +4357,32 @@ void fn_005638D0(void* self, void* child, void* model) {
     }
 }
 } // namespace lift_005638D0
+
+// [0x0056DA60]
+namespace lift_0056DA60 {
+extern uint32_t mem_00924FC0;
+
+// @name stringToAxisOrChannelIndex
+// @summary Maps a string name to an index (0..5) via MSVCP80 std::string::operator==.
+uint32_t __stdcall sub_0056DA60(const void* str) {
+    using StrEqFn = uint8_t(__cdecl*)(const void*, const char*);
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+
+    struct Entry {
+        uintptr_t addr;
+        uint32_t value;
+    };
+    static constexpr Entry kTable[] = {
+        {0x009591F4, 0}, {0x009591E8, 1}, {0x009591DC, 2}, {0x009591D0, 3}, {0x009591C4, 4}, {0x009591B8, 5},
+        {0x009591B4, 0}, {0x009591B0, 1}, {0x009591AC, 2}, {0x009591A8, 3}, {0x009591A4, 4}, {0x009591A0, 5},
+        {0x0095919C, 0}, {0x00959198, 1}, {0x00959194, 2}, {0x00959190, 3}, {0x0095918C, 4}, {0x00959188, 5},
+    };
+
+    for (const auto& entry : kTable) {
+        if (str_eq(str, reinterpret_cast<const char*>(entry.addr)) != 0) {
+            return entry.value;
+        }
+    }
+    return 0;
+}
+} // namespace lift_0056DA60
