@@ -2491,3 +2491,53 @@ void fn_004D3290(void* self) {
     ext_004C2330(self);
 }
 } // namespace lift_004D3290
+
+// [0x004D9480]
+namespace lift_004D9480 {
+extern void* mem_00A34650;
+extern void* mem_00A34654;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+extern void __thiscall ext_004D42A0(void* self, void* container);
+extern uint32_t __thiscall ext_004D4190(void* self);
+extern uint32_t __thiscall ext_004D8D70(void* self, const void* str);
+extern uint32_t __thiscall ext_004D8C30(void* self, const void* str);
+
+// @name Owner::selectMatchingEntry
+// @class Owner
+// @summary Populates matching elements, finds the index of the target entry (falling back to two default names), and clears the dirty flag.
+// @field Owner +0x188 uint8_t field_0x188
+// @field Owner +0x440 uint32_t field_0x440
+void __thiscall sub_004D9480(void* self, const void* target_str, void* container) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    ext_004D42A0(self, container);
+    uint32_t count = ext_004D4190(self);
+
+    uint32_t idx = ext_004D8D70(self, target_str);
+    lift_field<uint32_t>(self, 0x440) = idx;
+
+    if (idx == count) {
+        uint8_t str1[0x1c];
+        str_ctor(str1, *reinterpret_cast<const char* const*>(mem_00A34650));
+        idx = ext_004D8D70(self, str1);
+        lift_field<uint32_t>(self, 0x440) = idx;
+        str_dtor(str1);
+    }
+
+    if (lift_field<uint32_t>(self, 0x440) == count) {
+        uint8_t str2[0x1c];
+        str_ctor(str2, *reinterpret_cast<const char* const*>(mem_00A34654));
+        idx = ext_004D8C30(self, str2);
+        lift_field<uint32_t>(self, 0x440) = idx;
+        str_dtor(str2);
+    }
+
+    lift_field<uint8_t>(self, 0x188) = 0;
+}
+} // namespace lift_004D9480
