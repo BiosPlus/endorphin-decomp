@@ -1976,3 +1976,48 @@ extern unsigned sub_0086CEE0(unsigned char* stream, unsigned value)
     return ext_0085B330(buf, 1, count, stream);
 }
 } // namespace lift_0086CEE0
+
+// [0x0086CE10] sub_0086CE10 (207 bytes)
+namespace lift_0086CE10 {
+// Known callee 0x0085B330: MemStream::write (fwrite-style write of count items into a growable/fixed memory stream; returns items written.)
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+// @name writeCompactUInt32
+// @summary Encodes an unsigned value as a 1-5 byte tagged integer (tag 0x80-0x84 selects width; big-endian payload) and writes it to the stream; returns the stream write result.
+unsigned fn_0086CE10(unsigned char* stream, unsigned value) {
+    uint8_t buf[5];
+    unsigned len;
+
+    if (value < 0x80u) {
+        buf[0] = static_cast<uint8_t>(value);
+        len = 1;
+    } else if (value == 0xFFFFFFFFu) {
+        buf[0] = 0x80;
+        len = 1;
+    } else if (value <= 0xFFu) {
+        buf[0] = 0x81;
+        buf[1] = static_cast<uint8_t>(value);
+        len = 2;
+    } else if (value <= 0xFFFFu) {
+        buf[0] = 0x82;
+        buf[1] = static_cast<uint8_t>(value >> 8);
+        buf[2] = static_cast<uint8_t>(value);
+        len = 3;
+    } else if (value <= 0xFFFFFFu) {
+        buf[0] = 0x83;
+        buf[1] = static_cast<uint8_t>(value >> 16);
+        buf[2] = static_cast<uint8_t>(value >> 8);
+        buf[3] = static_cast<uint8_t>(value);
+        len = 4;
+    } else {
+        buf[0] = 0x84;
+        buf[1] = static_cast<uint8_t>(value >> 24);
+        buf[2] = static_cast<uint8_t>(value >> 16);
+        buf[3] = static_cast<uint8_t>(value >> 8);
+        buf[4] = static_cast<uint8_t>(value);
+        len = 5;
+    }
+
+    return ext_0085B330(buf, 1, len, stream);
+}
+} // namespace lift_0086CE10
