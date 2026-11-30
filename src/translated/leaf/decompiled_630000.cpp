@@ -3154,3 +3154,45 @@ void fn_0063B7A0(void* self, const char* a1) {
     ext_00475960(vec, &tmp, &staticObj, true);
 }
 } // namespace lift_0063B7A0
+
+// [0x0063B590] sub_0063B590 (165 bytes)
+namespace lift_0063B590 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B52AA8;
+extern int mem_00B52AA4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVector_0063B590
+// @class Unknown
+// @summary Lazily initializes a function-local static slot, builds a std::string from a1 and inserts it into the sorted vector at self->+0 with the throw-on-duplicate flag set.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063B590(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of mem_00B52AA8). On first use the
+    // static slot is initialised with the owner pointer and then set to a constant.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B52AA8);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B52AA4, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        *reinterpret_cast<DWORD*>(&mem_00B52AA4) = 0x0097A44C;
+    }
+
+    // std::string tmp(a1) -- MSVCP80 constructor via IAT slot, 28-byte object.
+    alignas(8) unsigned char tmp[0x1C];
+    using StrCtorFn = void (*)(void* thisPtr, const char* s);
+    using StrDtorFn = void (*)(void* thisPtr);
+    auto strCtor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto strDtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    strCtor(tmp, a1);
+
+    // Second argument is the address of a slot holding the static's address.
+    void* slot = &mem_00B52AA4;
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    strDtor(tmp);
+}
+} // namespace lift_0063B590
