@@ -7706,3 +7706,96 @@ int64_t __cdecl sub_006DBC70(
     return val;
 }
 } // namespace lift_006DBC70
+
+// [0x006D8B10] sub_006D8B10 (387 bytes)
+namespace lift_006D8B10 {
+void ext_008B9382();
+void* __thiscall ext_007052F0(void* self);
+void* __thiscall ext_007111D0(void* self);
+int32_t __thiscall ext_00708B00(void* self, void* item);
+int32_t __cdecl ext_006D7E50(int32_t arg);
+void __thiscall ext_00711DA0(void* self, uint32_t value);
+void __thiscall ext_00711D40(void* self, const char* name, void* owner, void* cb1, void* cb2);
+int32_t __cdecl ext_00712A60(int32_t arg);
+void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+
+void __fastcall ext_006D9450(void* self);
+void __fastcall ext_006D9460(void* self);
+void __fastcall ext_006C8C70(void* self);
+void __fastcall ext_006C8D30(void* self);
+void __fastcall ext_006C8DF0(void* self);
+void __fastcall ext_006C88B0(void* self);
+
+extern const char mem_00AA9190[];
+extern const char mem_00AA9184[];
+extern const char mem_00AA8CEC[];
+
+// @name Unknown::ctorInitProperties_006D8B10
+// @class Unknown
+// @summary Initializes base object and three property sub-objects ("Size", "LimbLength", "Color") at +0xE0, +0x168, and +0x1F0, registers them, and returns self.
+// @field Unknown +0x00 uint32_t vfptr
+// @field Unknown +0xE0 uint8_t prop_size
+// @field Unknown +0x168 uint8_t prop_limb_length
+// @field Unknown +0x1F0 uint8_t prop_color
+void* __thiscall fn_006D8B10(void* self) {
+    (void)&ext_008B9382;
+    ext_007052F0(self);
+
+    void* propSize = &lift_field<uint8_t>(self, 0xE0);
+    ext_007111D0(propSize);
+    lift_field<uint32_t>(propSize, 0x80) = 0;
+    lift_field<uint32_t>(propSize, 0x84) = 0;
+    lift_field<uint32_t>(propSize, 0x00) = 0x009934B0;
+
+    void* propLimbLength = &lift_field<uint8_t>(self, 0x168);
+    ext_007111D0(propLimbLength);
+    lift_field<uint32_t>(propLimbLength, 0x80) = 0;
+    lift_field<uint32_t>(propLimbLength, 0x84) = 0;
+    lift_field<uint32_t>(propLimbLength, 0x00) = 0x009934B0;
+
+    void* propColor = &lift_field<uint8_t>(self, 0x1F0);
+    ext_007111D0(propColor);
+    lift_field<uint32_t>(propColor, 0x90) = 0;
+    lift_field<uint32_t>(propColor, 0x88) = 0;
+    lift_field<uint32_t>(propColor, 0x80) = 0;
+    lift_field<uint32_t>(propColor, 0x98) = 0;
+    lift_field<uint32_t>(propColor, 0x94) = 0;
+    lift_field<uint32_t>(propColor, 0x8C) = 0;
+    lift_field<uint32_t>(propColor, 0x84) = 0;
+    lift_field<uint32_t>(propColor, 0x9C) = 0x3FF00000;
+    lift_field<uint32_t>(propColor, 0x00) = 0x00993B20;
+
+    lift_field<uint32_t>(self, 0x00) = 0x009939E0;
+
+    ext_00708B00(self, propSize);
+    ext_00711DA0(propSize, static_cast<uint32_t>(ext_006D7E50(0)));
+    ext_00711D40(
+        propSize,
+        mem_00AA9190,
+        self,
+        reinterpret_cast<void*>(&ext_006D9460),
+        reinterpret_cast<void*>(&ext_006D9450));
+
+    ext_00708B00(self, propLimbLength);
+    ext_00711DA0(propLimbLength, static_cast<uint32_t>(ext_006D7E50(0)));
+    ext_00711D40(
+        propLimbLength,
+        mem_00AA9184,
+        self,
+        reinterpret_cast<void*>(&ext_006C8D30),
+        reinterpret_cast<void*>(&ext_006C8C70));
+
+    ext_00708B00(self, propColor);
+    ext_00711DA0(propColor, static_cast<uint32_t>(ext_00712A60(0)));
+    ext_00711D40(
+        propColor,
+        mem_00AA8CEC,
+        self,
+        reinterpret_cast<void*>(&ext_006C88B0),
+        reinterpret_cast<void*>(&ext_006C8DF0));
+
+    ext_00711CF0(propLimbLength, 1, 1);
+
+    return self;
+}
+} // namespace lift_006D8B10

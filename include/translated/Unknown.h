@@ -236,7 +236,7 @@ struct Unknown_Fields {
     // +0x0   DWORD                    vector_ptr  (evidence: 0x0063B900) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vfptr  (evidence: 0x006B95F0, 0x006BA780) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::uint32_t            vfptr  (evidence: 0x004545D0, 0x004555A0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 vfptr  (evidence: 0x0063F350, 0x0063F6B0, 0x0067A670, 0x00713DC0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vfptr  (evidence: 0x0063F350, 0x0063F6B0, 0x0067A670, 0x006D8B10, 0x00713DC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vfptr  (evidence: 0x004030F0, 0x0040A910, 0x0040BE90, 0x0072B990) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vfptr_primary  (evidence: 0x0041B480) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vftable  (evidence: 0x006828F0) // CONFLICT: multiple definitions at +0x0
@@ -3023,6 +3023,7 @@ struct Unknown_Fields {
     // +0xE0  void*                    field_0xe0  (evidence: 0x00431330, 0x004313A0, 0x004313D0, 0x00433260, 0x00434380, 0x00434640, 0x00434680, 0x004346C0, 0x00434900) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  void* field_0xe0 (list holder pointer; sentinel is the holder node itself)  (evidence: 0x0049E700) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  DWORD                    listEnd  (evidence: 0x0049F040) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  uint8_t                  prop_size  (evidence: 0x006D8B10) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 subobj1_vtable  (evidence: 0x00447680) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  subobj_0xE0  (evidence: 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t field_0xe0 (embedded object; its address is passed as `this` to the thunk)  (evidence: 0x0041B9E0) // CONFLICT: multiple definitions at +0xE0
@@ -3547,6 +3548,7 @@ struct Unknown_Fields {
     // +0x168 uint8_t                  field_0x168  (evidence: 0x00480700, 0x0059B5A0, 0x005F9A70, 0x005F9B90, 0x006C1580, 0x0070EED0, 0x0070EFA0, 0x0070F070, 0x007152D0) // CONFLICT: multiple definitions at +0x168
     // +0x168 void                     field_0x168  (evidence: 0x0070E710) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    field_0x168  (evidence: 0x00433990, 0x00486C90, 0x004E3DE0, 0x007D6BB0) // CONFLICT: multiple definitions at +0x168
+    // +0x168 uint8_t                  prop_limb_length  (evidence: 0x006D8B10) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    subobj_0x168  (evidence: 0x0059B6E0) // CONFLICT: multiple definitions at +0x168
     // +0x16C void**                   entries  (evidence: 0x0074D800) // CONFLICT: multiple definitions at +0x16C
     // +0x16C Unknown                  field_0x16C  (evidence: 0x006D5C50) // CONFLICT: multiple definitions at +0x16C
@@ -3924,6 +3926,7 @@ struct Unknown_Fields {
     // +0x1F0 uint32_t                 field_0x1F0  (evidence: 0x006C0580) // CONFLICT: multiple definitions at +0x1F0
     // +0x1F0 uint8_t                  field_0x1F0  (evidence: 0x007152D0) // CONFLICT: multiple definitions at +0x1F0
     // +0x1F0 void*                    field_0x1F0  (evidence: 0x0046FC50, 0x006D7D00) // CONFLICT: multiple definitions at +0x1F0
+    // +0x1F0 uint8_t                  prop_color  (evidence: 0x006D8B10) // CONFLICT: multiple definitions at +0x1F0
     // +0x1F1 uint8_t                  disabledFlag  (evidence: 0x005D9E00) // CONFLICT: multiple definitions at +0x1F1
     // +0x1F1 uint8_t                  field_0x1F1  (evidence: 0x005CFEC0, 0x005D0350) // CONFLICT: multiple definitions at +0x1F1
     // +0x1F1 uint8_t                  field_0x1f1  (evidence: 0x005D0110, 0x005D0240, 0x005D1020, 0x005D1200) // CONFLICT: multiple definitions at +0x1F1
