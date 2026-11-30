@@ -319,3 +319,84 @@ void __thiscall EffectorGroup_vfunc_18(void* self) {
     }
 }
 } // namespace lift_005F3EE0
+
+// [0x005F4840]
+namespace lift_005F4840 {
+// @name EffectorGroup::vfunc_16
+// @class EffectorGroup
+// @summary Iterates over effectors in +0x2C and calls vfunc_16(arg0) on each if global filter mem_00B46790 is null or contains the effector.
+// @field EffectorGroup +0x2c void* field_0x2c
+// @field EffectorGroup +0x30 void** field_0x30
+// @field EffectorGroup +0x34 void** field_0x34
+
+
+extern void (*mem_00925134)(void);
+extern void* mem_00B46790;
+uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
+
+void __thiscall sub_005F4840(void* this_, void* arg0) {
+    uint8_t* vec = reinterpret_cast<uint8_t*>(this_) + 0x2c;
+    void** cur = lift_field<void**>(vec, 0x4);
+    void** end = lift_field<void**>(vec, 0x8);
+    if (cur > end) {
+        mem_00925134();
+    }
+    end = lift_field<void**>(vec, 0x8);
+    if (lift_field<void**>(vec, 0x4) > end) {
+        mem_00925134();
+    }
+
+    while (true) {
+        if (vec == nullptr) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+
+        void* filter = mem_00B46790;
+        bool should_call = true;
+        if (filter != nullptr) {
+            if (vec == nullptr) {
+                mem_00925134();
+                filter = mem_00B46790;
+            }
+            if (cur >= lift_field<void**>(vec, 0x8)) {
+                mem_00925134();
+                filter = mem_00B46790;
+            }
+            void** filter_end = lift_field<void**>(filter, 0x8);
+            void** filter_begin = lift_field<void**>(filter, 0x4);
+            if (filter_begin > filter_end) {
+                mem_00925134();
+            }
+            filter_begin = lift_field<void**>(filter, 0x4);
+            filter_end = lift_field<void**>(filter, 0x8);
+            if (filter_begin > filter_end) {
+                mem_00925134();
+            }
+            uint32_t found = ext_005F3E70(filter, filter_begin, filter, filter_end, cur, arg0);
+            should_call = (static_cast<uint8_t>(found) != 0);
+        }
+
+        if (should_call) {
+            if (vec == nullptr) {
+                mem_00925134();
+            }
+            if (cur >= lift_field<void**>(vec, 0x8)) {
+                mem_00925134();
+            }
+            void* obj = *cur;
+            using VFunc16 = void(__thiscall*)(void*, void*);
+            void** vtable = *reinterpret_cast<void***>(obj);
+            VFunc16 fn = reinterpret_cast<VFunc16>(vtable[0x40 / sizeof(void*)]);
+            fn(obj, arg0);
+        }
+
+        if (cur >= lift_field<void**>(vec, 0x8)) {
+            mem_00925134();
+        }
+        ++cur;
+    }
+}
+} // namespace lift_005F4840
