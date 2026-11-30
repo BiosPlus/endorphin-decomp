@@ -3705,3 +3705,66 @@ void __cdecl fn_007D5170(float* out, const float* mat) {
     out[3] = q[2];
 }
 } // namespace lift_007D5170
+
+// [0x007D52F0]
+namespace lift_007D52F0 {
+// @name Quat_rotateAxisAngle
+// @summary Post-multiplies a quaternion (w, x, y, z) by an axis-angle rotation.
+// @field Quat +0x00 float w
+// @field Quat +0x04 float x
+// @field Quat +0x08 float y
+// @field Quat +0x0C float z
+
+extern double ext_006A7250(double); // _CIsqrt
+extern double ext_006A6EB0(double); // _CIsin
+extern double ext_006A6EAA(double); // _CIcos
+
+extern const uint32_t mem_0092A278;
+extern const double mem_0099DEC8;
+extern const double mem_00993828;
+
+extern void fn_007D52F0(void* q_ptr, const void* axis_ptr, float angle) {
+    auto* q = reinterpret_cast<float*>(q_ptr);
+    const auto* axis = reinterpret_cast<const float*>(axis_ptr);
+
+    float ax = axis[0];
+    float ay = axis[1];
+    float az = axis[2];
+
+    float len_sq = ax * ax + ay * ay + az * az;
+    float len = static_cast<float>(ext_006A7250(static_cast<double>(len_sq)));
+    if (std::fabs(len) < static_cast<float>(mem_0099DEC8)) {
+        return;
+    }
+
+    float inv_len = 1.0f / len;
+    float nx = ax * inv_len;
+    float ny = ay * inv_len;
+    float nz = az * inv_len;
+
+    double half_angle = static_cast<double>(angle) * mem_00993828;
+    float s = static_cast<float>(ext_006A6EB0(half_angle));
+    float c = static_cast<float>(ext_006A6EAA(half_angle));
+
+    float qw = q[0];
+    float qx = q[1];
+    float qy = q[2];
+    float qz = q[3];
+
+    float dot = qx * nx + qy * ny + qz * nz;
+    float new_w = qw * c - dot * s;
+
+    float cx = qy * nz - qz * ny;
+    float cy = qz * nx - qx * nz;
+    float cz = qx * ny - qy * nx;
+
+    float sx = nx * s;
+    float sy = ny * s;
+    float sz = nz * s;
+
+    q[1] = qw * sx + qx * c + cx * s;
+    q[2] = qw * sy + qy * c + cy * s;
+    q[3] = qw * sz + qz * c + cz * s;
+    q[0] = new_w;
+}
+} // namespace lift_007D52F0
