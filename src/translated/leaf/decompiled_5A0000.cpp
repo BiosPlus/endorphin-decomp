@@ -4762,3 +4762,72 @@ void __thiscall fn_005A19D0(void* self, const MsvcStringParam* ownerName, const 
     ext_005BF4E0(owner, objectName);
 }
 } // namespace lift_005A19D0
+
+// [0x005A03C0] sub_005A03C0 (194 bytes)
+namespace lift_005A03C0 {
+// @name sub_005A03C0
+// @summary Auto-lifted identical-shape clone of 0x00596B80 (copyTreeRangeStringValues).
+// Known callee 0x00595AF0: TreeIterator::advanceToSuccessor (Advances a red-black-tree iterator to its in-order successor (stored at this+0x04), with _invalid_parameter_noinfo reporting on null/sentinel inputs.)
+extern void ext_00673C20(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void);
+extern uintptr_t mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern uintptr_t mem_00924FE0;  // IAT slot: MSVCP80 basic_string copy ctor (thiscall)
+extern uintptr_t mem_00924FF4;  // IAT slot: MSVCP80 basic_string dtor (thiscall)
+
+
+namespace {
+constexpr uint32_t kStringSize = 0x1c;
+
+inline void* as_ptr(uint32_t va) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(va));
+}
+
+inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+}
+}  // namespace
+
+uint32_t fn_005A03C0(uint32_t tree, uint32_t node, uint32_t container, uint32_t endNode, uint32_t out) {
+    // Iterator lives in the argument slots: iter[0] = container/tree (+0x00), iter[1] = current node (+0x04).
+    uint32_t iter[2] = {tree, node};
+    uint32_t cur = out;
+    const uint32_t outStart = out;
+
+    try {
+        for (;;) {
+            if (iter[0] == 0 || iter[0] != container) {
+                invalid_parameter_noinfo();
+            }
+            if (iter[1] == endNode) {
+                break;
+            }
+            if (iter[0] == 0) {
+                invalid_parameter_noinfo();
+            }
+            if (iter[1] == lift_field<uint32_t>(as_ptr(iter[0]), 0x04)) {
+                invalid_parameter_noinfo();
+            }
+
+            const void* value = as_ptr(iter[1] + 0x0c);
+            if (cur != 0) {
+                // basic_string(const basic_string&) on the destination slot
+                auto copy_ctor = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0);
+                copy_ctor(as_ptr(cur), value);
+            }
+            cur += kStringSize;
+
+            ext_00673C20(iter);  // advance iter to in-order successor
+        }
+    } catch (...) {
+        // Unwind funclet: destroy the slots constructed so far, then rethrow.
+        auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+        for (uint32_t p = outStart; p != cur; p += kStringSize) {
+            dtor(as_ptr(p));
+        }
+        ext_006A6DD2();
+    }
+
+    return cur;
+}
+} // namespace lift_005A03C0

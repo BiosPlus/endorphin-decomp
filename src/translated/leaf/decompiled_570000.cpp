@@ -5173,3 +5173,57 @@ void* __thiscall fn_00572590(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00572590
+
+// [0x0057FF70] sub_0057FF70 (234 bytes)
+namespace lift_0057FF70 {
+// @name sub_0057FF70
+// @summary Auto-lifted identical-shape clone of 0x0069ABD0 (insertUniqueStringOrThrow_0069ABD0).
+// Callee 0x00699870: copyRecordWithOptionalResolve (copies 16-byte record from src into self).
+extern void* ext_00557960(void* self, int edx_unused, const void* src);
+// Callee 0x0069A9D0: Vector::InsertSortedUnique_005CD120 clone (returns true when value was inserted).
+extern bool ext_0057FC60(void* self, const void* value);
+// Callee 0x00672590: destructorBody clone for the temporary std::string.
+extern void ext_00558B90(uint8_t* self);
+// Callee 0x004276B0: StdStringCopyConstruct (copy-constructs std::string at dst from src).
+extern void* ext_004276B0(void* dst, const void* src);
+// Callee 0x006999F0: one-time guarded initializer for global string at 0xB5C9A8; returns its address.
+extern void* ext_0057BC70(void);
+// Callee 0x004142E0: exception-object builder (sub_004142E0, 302 bytes).
+extern void ext_004142E0(void* self, const void* arg1, const void* arg2);
+// Callee 0x006A6DD2: IAT jump thunk forwarding to MSVCR80!_CxxThrowException.
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+// MSVCP80 copy-constructor IAT slot used by the original (via ext_004276B0 here).
+extern int mem_00924FE0;
+// Throw-info / string literal address passed to _CxxThrowException.
+extern int mem_009D1278;
+
+bool __thiscall fn_0057FF70(void* self, const void* name, const void* src, uint8_t flag) {
+    alignas(8) uint8_t value[28];   // temporary std::string (MSVC layout, 0x1C bytes)
+    alignas(8) uint8_t rec[16];     // record filled from src
+    alignas(8) uint8_t excStr[28];  // std::string copy used on the throw path
+    alignas(8) uint8_t excObj[64];  // exception object built on the throw path
+
+    (void)&mem_00924FE0;            // original calls the MSVCP80 copy ctor via this IAT slot; see ext_004276B0
+
+    ext_004276B0(value, name);      // copy-construct the string from *name
+    ext_00557960(rec, 0, src);      // fill record from src
+
+    bool inserted = ext_0057FC60(self, value);
+    ext_00558B90(value);            // destroy temporary string
+
+    if (inserted) {
+        return true;
+    }
+    if (flag == 0) {
+        return false;
+    }
+
+    // Throw path: build message and raise.
+    void* dst = ext_004276B0(excStr, name);
+    void* global = ext_0057BC70();
+    ext_004142E0(excObj, global, dst);
+    ext_006A6DD2(excObj, (const void*)&mem_009D1278);
+    return false;
+}
+} // namespace lift_0057FF70

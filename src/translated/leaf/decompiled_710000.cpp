@@ -4801,3 +4801,93 @@ void __thiscall fn_007100F0(void* self) {
     ext_006DC2C0(obj);
 }
 } // namespace lift_007100F0
+
+// [0x00715A90] sub_00715A90 (321 bytes)
+namespace lift_00715A90 {
+extern uintptr_t mem_00B5FC80;
+extern uintptr_t mem_00B5FC84;
+extern uintptr_t mem_00B5FC58;
+extern uintptr_t mem_00B5FC5C;
+extern uintptr_t mem_00B5FC30;
+extern uintptr_t mem_00B5FC34;
+extern uintptr_t mem_00B5FC08;
+extern uintptr_t mem_00B5FC0C;
+extern uintptr_t mem_00B5FC78;
+extern uintptr_t mem_00B5FC7C;
+extern uintptr_t mem_00B5FC70;
+extern uintptr_t mem_00B5FC74;
+extern uintptr_t mem_00B5FC68;
+extern uintptr_t mem_00B5FC6C;
+extern uintptr_t mem_00B5FC60;
+extern uintptr_t mem_00B5FC64;
+extern uintptr_t mem_00B5FC50;
+extern uintptr_t mem_00B5FC54;
+extern uintptr_t mem_00B5FC48;
+extern uintptr_t mem_00B5FC4C;
+extern uintptr_t mem_00B5FC40;
+extern uintptr_t mem_00B5FC44;
+extern uintptr_t mem_00B5FC38;
+extern uintptr_t mem_00B5FC3C;
+extern uintptr_t mem_00B5FC28;
+extern uintptr_t mem_00B5FC2C;
+extern uintptr_t mem_00B5FC20;
+extern uintptr_t mem_00B5FC24;
+extern uintptr_t mem_00B5FC18;
+extern uintptr_t mem_00B5FC1C;
+extern uintptr_t mem_00B5FC10;
+extern uintptr_t mem_00B5FC14;
+
+// @name sub_00715A90
+// @summary Initializes 32 global dword slot(s) with constant/address values.
+extern void __cdecl fn_00715A90(void) {
+    mem_00B5FC80 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC84 = static_cast<uintptr_t>(0x3FF00000);
+    mem_00B5FC58 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC5C = static_cast<uintptr_t>(0x3FF00000);
+    mem_00B5FC30 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC34 = static_cast<uintptr_t>(0x3FF00000);
+    mem_00B5FC08 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC0C = static_cast<uintptr_t>(0x3FF00000);
+    mem_00B5FC78 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC7C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC70 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC74 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC68 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC6C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC60 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC64 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC50 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC54 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC48 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC4C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC40 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC44 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC38 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC3C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC28 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC2C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC20 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC24 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC18 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC1C = static_cast<uintptr_t>(0x0);
+    mem_00B5FC10 = static_cast<uintptr_t>(0x0);
+    mem_00B5FC14 = static_cast<uintptr_t>(0x0);
+}
+} // namespace lift_00715A90
+
+// [0x0071DD00] sub_0071DD00 (79 bytes)
+namespace lift_0071DD00 {
+// @name sub_0071DD00
+// @summary Auto-lifted identical-shape clone of 0x00544BE0 (ResetSubobjectAndFinalize_00544BE0).
+extern void __fastcall ext_00711220(void* self);
+// Known callee 0x00543320: sub_00543320 (Stores address of mem_009560E4 into field at offset +0x0.)
+extern void __fastcall ext_00705450(void* self);
+
+void fn_0071DD00(void* self) {
+    // Original code wraps the two calls in an MSVC SEH frame (state 0 / -1
+    // bookkeeping). That frame only exists for unwinding and has no effect on
+    // the portable behavior, so it is omitted here.
+    ext_00711220(&lift_field<uint8_t>(self, 0xE0));
+    ext_00705450(self);
+}
+} // namespace lift_0071DD00

@@ -2544,3 +2544,18 @@ void* __fastcall fn_007AA710(void* self) {
     return self;
 }
 } // namespace lift_007AA710
+
+// [0x007AC2B0] sub_007AC2B0 (79 bytes)
+namespace lift_007AC2B0 {
+// @name sub_007AC2B0
+// @summary Auto-lifted identical-shape clone of 0x00717D60 (ObjectBase::destructor).
+extern void __fastcall ext_007AA880(void* self);
+extern void __fastcall ext_007AC300(void* self);
+extern int mem_0099850C;
+
+void fn_007AC2B0(void* self) {
+    *reinterpret_cast<void**>(self) = reinterpret_cast<void*>(&mem_0099850C);
+    ext_007AC300(self);
+    ext_007AA880(self);
+}
+} // namespace lift_007AC2B0

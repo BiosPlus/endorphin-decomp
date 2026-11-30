@@ -10,7 +10,6 @@
 // Recovered field layout for CMessageReflector:
 namespace lifted_layout {
 struct CMessageReflector_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00459000) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    vtable  (evidence: 0x00458DE0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00458DE0, 0x00459000, 0x00535610, 0x00545B80, 0x005FF1C0)
 };
 } // namespace lifted_layout

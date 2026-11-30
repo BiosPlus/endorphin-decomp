@@ -10,6 +10,6 @@
 // Recovered field layout for XSIIO:
 namespace lifted_layout {
 struct XSIIO_Fields {
-    // +0x494 void*                    field_0x494  (evidence: 0x00565D90)
+    // +0x494 void*                    field_0x494  (evidence: 0x00565D90, 0x00566D80)
 };
 } // namespace lifted_layout

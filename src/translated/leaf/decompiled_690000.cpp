@@ -3862,3 +3862,32 @@ void* __thiscall fn_0069B6A0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0069B6A0
+
+// [0x00697210] sub_00697210 (121 bytes)
+namespace lift_00697210 {
+// @name sub_00697210
+// @summary Auto-lifted identical-shape clone of 0x0052F920 (InitSubobjects_0052F920).
+// Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (thiscall, this = self+0xBC)
+extern void ext_004AEFF0(void* self);
+// Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
+extern void ext_00676C90(void* self);
+// Callee 0x00537E70: sub_00537E70 (thiscall, this = self+0x40)
+extern void ext_004F0430(void* self);
+// Callee 0x00539900: sub_00539900 (thiscall, this = self+0x5C)
+extern void ext_00676C90(void* self);
+// Callee 0x0053A810: sub_0053A810 (thiscall, this = self)
+extern void ext_004F0430(void* self);
+
+void fn_00697210(void* self) {
+    // The original SEH frame setup/teardown (fs:[0] push/pop) and the
+    // unwind-state byte writes at [esp+0x10] are compiler bookkeeping only;
+    // they do not affect program-visible state and are omitted.
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_004AEFF0(base + 0x150);
+    ext_00676C90(base + 0xD4);
+    ext_00676C90(base + 0x58);
+    ext_004F0430(base + 0x2C);
+    ext_004F0430(base);
+}
+} // namespace lift_00697210

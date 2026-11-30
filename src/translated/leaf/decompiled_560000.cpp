@@ -30,6 +30,7 @@
 #include <cstdio>
 #include <memory>
 #include <algorithm>
+#include <cstdarg>
 
 // [0x005631F0]
 namespace lift_005631F0 {
@@ -3852,3 +3853,21 @@ void* fn_0056A000(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0056A000
+
+// [0x0056B710] sub_0056B710 (92 bytes)
+namespace lift_0056B710 {
+// @name sub_0056B710
+// @summary Auto-lifted identical-shape clone of 0x00544920 (Unknown::ctor_00544920).
+extern void __fastcall ext_00558920(void* self);
+extern void __fastcall ext_0056B2E0(void* self);
+extern char mem_009577DC[];
+extern char mem_009577D0[];
+
+extern void __fastcall fn_0056B710(void* self) {
+    char* esi = static_cast<char*>(self);
+    *reinterpret_cast<uint32_t*>(esi + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_009577DC));
+    *reinterpret_cast<uint32_t*>(esi + 0x4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_009577D0));
+    ext_0056B2E0(esi + 0x46C);
+    ext_00558920(esi);
+}
+} // namespace lift_0056B710
