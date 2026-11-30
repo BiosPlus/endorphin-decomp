@@ -4474,3 +4474,63 @@ bool __thiscall fn_00568EA0(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00568EA0
+
+// [0x0056BC30]
+namespace lift_0056BC30 {
+// @name fn_0056BC30
+// @summary Recursively clones/builds an AnimatableTransform node hierarchy from a source node tree, adding matching nodes as children.
+// @field Node +0x00 uint32_t vtable
+// @field SourceNode +0x08 uint8_t data_0x08
+// @field SourceNode +0x28 uint32_t children_begin
+// @field SourceNode +0x2C uint32_t children_end
+// @field AnimatableTransform +0x00 uint32_t vtable_0
+// @field AnimatableTransform +0x04 uint32_t vtable_1
+// @field AnimatableTransform +0x08 uint32_t vtable_2
+// @field AnimatableTransform +0x0C uint32_t vtable_3
+// @field AnimatableTransform +0x150 uint32_t field_0x150
+
+extern void* ext_006A5C62(size_t size);
+extern void* __thiscall ext_0058F200(void* self);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern int mem_00925134;
+
+void __thiscall fn_0056BC30(void* self, void* parentNode, void* srcNode) {
+    (void)&mem_00925134;
+
+    void* nextParent = parentNode;
+
+    uint32_t vtable = lift_field<uint32_t>(srcNode, 0x00);
+    auto vfunc0 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable) + 0x00));
+    auto vfunc4 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable) + 0x04));
+
+    if (vfunc0(srcNode) != 0 || vfunc4(srcNode) != 0) {
+        void* obj = ext_006A5C62(0x154);
+        if (obj != nullptr) {
+            ext_0058F200(obj);
+            lift_field<uint32_t>(obj, 0x150) = 0x00928EACu;
+            lift_field<uint32_t>(obj, 0x00) = 0x0092912Cu;
+            lift_field<uint32_t>(obj, 0x04) = 0x009290E4u;
+            lift_field<uint32_t>(obj, 0x08) = 0x009290A4u;
+            lift_field<uint32_t>(obj, 0x0C) = 0x00929054u;
+            lift_field<uint32_t>(obj, 0x150) = 0x00929040u;
+        }
+
+        uint32_t objVtable = lift_field<uint32_t>(obj, 0x00);
+        auto vfunc5C = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(objVtable) + 0x5C));
+        vfunc5C(obj, static_cast<uint8_t*>(srcNode) + 0x08);
+
+        ext_00587920(parentNode, obj, 1);
+        nextParent = obj;
+    }
+
+    uint32_t begin = lift_field<uint32_t>(srcNode, 0x28);
+    uint32_t end = lift_field<uint32_t>(srcNode, 0x2C);
+    for (uint32_t cur = begin; cur != end; cur += 4) {
+        void* childSrc = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        fn_0056BC30(self, nextParent, childSrc);
+    }
+}
+} // namespace lift_0056BC30

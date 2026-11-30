@@ -24,6 +24,7 @@ struct Node_Fields {
     // +0x0   void*                    parent  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    target  (evidence: 0x006E68B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    threshold  (evidence: 0x00567910) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0056BC30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x00586240, 0x005862A0, 0x006DE7C0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00475A40, 0x00489390, 0x004EF9B0, 0x00558820, 0x005AD0E0, 0x00677C70) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned int             field_0x04  (evidence: 0x004BBD10, 0x004BBD60) // CONFLICT: multiple definitions at +0x4
