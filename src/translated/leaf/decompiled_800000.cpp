@@ -2546,3 +2546,58 @@ uint32_t fn_0080C6D0(uint32_t* arg1, uint32_t n)
     return 0;
 }
 } // namespace lift_0080C6D0
+
+// [0x0080A900] sub_0080A900 (208 bytes)
+namespace lift_0080A900 {
+// Known callee 0x0080AB80: EnterGlobalCriticalSection (Ensures the global critical section is initialized, then enters it via the imported EnterCriticalSection.)
+extern void ext_0080AB80();
+// Known callee 0x0080ABC0: LeaveGlobalCriticalSection (Ensures the global critical section is initialized, then leaves it via the imported LeaveCriticalSection.)
+extern void ext_0080ABC0();
+extern int mem_00B73C30;
+// Slot table: 128 entries, 0x238 bytes each, starting at 0x00B62030.
+extern char mem_00B62030[];
+
+// @name registerSlotRecord
+// @summary Under the global critical section, claims the first free slot in the 128-entry table, copies a 0x210-byte record into it, and reports (counter & 0xFFFF) | (slot << 16) through out; returns 0 on success, 4 if the table is full, 0x2BA if key's high word is not 0xFFFF/0xFFFE.
+// @field RegistrySlot +0x00 uint32_t field_0x00
+// @field RegistrySlot +0x04 uint32_t field_0x04
+// @field RegistrySlot +0x18 uint32_t field_0x18
+// @field RegistrySlot +0x1C int32_t field_0x1C
+// @field RegistrySlot +0x20 uint32_t payload[132]
+// @field RegistrySlot +0x230 uint8_t inUse
+// @field RegistrySlot +0x231 uint8_t field_0x231
+int fn_0080A900(uint32_t key, uint32_t a2, const uint32_t* src, uint32_t* out) {
+    if ((key & 0xFFFF0000u) != 0xFFFF0000u && (key & 0xFFFF0000u) != 0xFFFE0000u) {
+        return 0x2BA;
+    }
+
+    ext_0080AB80();
+
+    uint32_t idx = 0;
+    while (idx < 0x80 && lift_field<uint8_t>(mem_00B62030 + static_cast<size_t>(idx) * 0x238u, 0x230) != 0) {
+        ++idx;
+    }
+
+    if (idx == 0x80) {
+        ext_0080ABC0();
+        return 4;
+    }
+
+    char* slot = mem_00B62030 + static_cast<size_t>(idx) * 0x238u;
+    int counter = mem_00B73C30;
+
+    lift_field<uint32_t>(slot, 0x00) = a2;
+    lift_field<uint32_t>(slot, 0x04) = 0;
+    lift_field<uint32_t>(slot, 0x18) = key;
+    lift_field<int32_t>(slot, 0x1C) = counter;
+    lift_field<uint8_t>(slot, 0x231) = 0;
+    lift_field<uint8_t>(slot, 0x230) = 1;
+    std::memcpy(slot + 0x20, src, 0x210);
+
+    *out = (static_cast<uint32_t>(counter) & 0xFFFFu) | (idx << 16);
+    mem_00B73C30 = counter + 1;
+
+    ext_0080ABC0();
+    return 0;
+}
+} // namespace lift_0080A900
