@@ -4032,3 +4032,87 @@ bool __thiscall fn_00566EB0(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00566EB0
+
+// [0x00569070] sub_00569070 (216 bytes)
+namespace lift_00569070 {
+// @name Unknown::readWordsIntoMember_00569070
+// @class Unknown
+// @summary Loop: read word into this+0x04 (std::string); if it equals the literal at 0x0092F148 skip the rest of the line, else push_back the word into owner+0x74 vector; returns true.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 std::string field_0x04
+
+// Callees (cdecl unless noted).
+extern void ext_00696980(void* stream, const void* term); // readUntilTokenSkippingComments
+extern bool ext_006968D0(void* stream);                   // skipLine
+extern void ext_0040ECB0(void* self, const void* value);  // Unknown::PushBackString_0040ECB0
+
+// .rdata IAT slots holding MSVCP80 entry points.
+extern uint32_t mem_00924FE4; // MSVCP80 basic_string::basic_string(const char*)   (thiscall)
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string::~basic_string()            (thiscall)
+extern uint32_t mem_00924FC0; // MSVCP80 operator==(const string&, const char*)   (cdecl)
+extern uint32_t mem_009250EC; // MSVCP80 operator>>(basic_istream&, string&)      (cdecl)
+extern uint32_t mem_009250DC; // MSVCP80 ios_base::operator void*() const         (thiscall)
+
+namespace {
+using StrCtorFn  = void (__thiscall*)(void*, const char*);
+using StrDtorFn  = void (__thiscall*)(void*);
+using StrEqFn    = bool (__cdecl*)(const void*, const char*);
+using IstrReadFn = void* (__cdecl*)(void*, void*);
+using IosVoidFn  = void* (__thiscall*)(void*);
+} // namespace
+
+// self = ecx (thiscall), stream = first stack argument (callee cleans up 4 bytes).
+bool fn_00569070(void* self, void* stream) {
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes).
+    alignas(8) unsigned char line[0x1C];
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto str_eq   = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+    auto istr_rd  = reinterpret_cast<IstrReadFn>(static_cast<uintptr_t>(mem_009250EC));
+    auto ios_ptr  = reinterpret_cast<IosVoidFn>(static_cast<uintptr_t>(mem_009250DC));
+
+    const char* empty_lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00958F5C));
+    const char* sentinel  = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F148));
+
+    // Pre-read: construct "" temp, read one token into it via the external helper, destroy temp.
+    str_ctor(line, empty_lit);
+    ext_00696980(stream, line);
+    str_dtor(line);
+
+    // Member string at this+0x04 receives each word.
+    void* word = static_cast<uint8_t*>(self) + 0x04;
+
+    // Read word: is >> this->field_0x04; resolve ios_base via the istream vbase offset.
+    void* s = istr_rd(stream, word);
+    uint32_t vptr = *reinterpret_cast<uint32_t*>(s);
+    int32_t vbase = *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vptr) + 4);
+    void* ios = static_cast<uint8_t*>(s) + vbase;
+
+    if (ios_ptr(ios) == nullptr) {
+        return true;
+    }
+
+    for (;;) {
+        if (!str_eq(word, sentinel)) {
+            // Not the sentinel: push the word onto the vector at owner+0x74.
+            void* owner = *reinterpret_cast<void**>(self);
+            ext_0040ECB0(static_cast<uint8_t*>(owner) + 0x74, word);
+        } else {
+            // Sentinel: discard the rest of the line.
+            ext_006968D0(stream);
+        }
+
+        s = istr_rd(stream, word);
+        vptr = *reinterpret_cast<uint32_t*>(s);
+        vbase = *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vptr) + 4);
+        ios = static_cast<uint8_t*>(s) + vbase;
+
+        if (ios_ptr(ios) == nullptr) {
+            break;
+        }
+    }
+
+    return true;
+}
+} // namespace lift_00569070
