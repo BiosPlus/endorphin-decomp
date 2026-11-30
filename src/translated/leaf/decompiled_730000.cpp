@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_730000.cpp
 #include "lift_compat.h"
+#include <cstring>
 
 // [0x00736C90] sub_00736C90 (32 bytes)
 namespace lift_00736C90 {
@@ -883,3 +884,53 @@ extern uint8_t __fastcall fn_00737000(void* self, void* /*edx*/, void* target) {
     return 1;
 }
 } // namespace lift_00737000
+
+// [0x00731CE0]
+namespace lift_00731CE0 {
+extern void __fastcall ext_00782F70(void* self);
+extern void* __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006C9FD0(void* self);
+extern void* __thiscall ext_00782F00(void* self, uint32_t idx);
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+extern void* __thiscall ext_006E9000(void* self, int32_t index);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void __thiscall ext_0071C2A0(void* self, void* arg);
+
+// @name Unknown::applyPendingEntries_00731CE0
+// @class Unknown
+// @summary Iterates pending string array entries at +0xF4, matches names against a table from arg1, and applies matching entries.
+// @field Unknown +0xF4 uint8_t[1] pendingArray
+// @field Unknown +0xF8 int32_t pendingCount
+extern uint8_t __thiscall fn_00731CE0(void* self, void* arg1) {
+    uint8_t* pendingArray = static_cast<uint8_t*>(self) + 0xF4;
+    ext_00782F70(pendingArray);
+
+    int32_t count = lift_field<int32_t>(self, 0xF8);
+    void* obj = ext_006B99C0(arg1);
+    int32_t tableCount = ext_006C9FD0(obj);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* entryPtr = ext_00782F00(pendingArray, static_cast<uint32_t>(i));
+        void* targetObj = *static_cast<void**>(entryPtr);
+
+        uint32_t namePtr = 0;
+        ext_00782EC0(pendingArray, i, &namePtr);
+
+        if (tableCount > 0) {
+            int32_t remaining = tableCount;
+            do {
+                void* table = ext_006B99C0(arg1);
+                void* entryObj = ext_006E9000(table, i);
+                const char* entryName = ext_006BADB0(entryObj);
+                const char* targetName = reinterpret_cast<const char*>(static_cast<uintptr_t>(namePtr));
+                if (std::strcmp(entryName, targetName) == 0) {
+                    ext_0071C2A0(targetObj, entryObj);
+                }
+                --remaining;
+            } while (remaining != 0);
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_00731CE0

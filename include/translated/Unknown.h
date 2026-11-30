@@ -2635,6 +2635,7 @@ struct Unknown_Fields {
     // +0xF4  void*                    field_0xf4  (evidence: 0x004561C0, 0x007100F0, 0x007101E0, 0x007101F0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  uint32_t                 field_0xf4[]  (evidence: 0x0079D9B0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  int field_0xF4 (read indirectly via callees; not accessed directly here)  (evidence: 0x00455F40, 0x004584C0) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  uint8_t[1]               pendingArray  (evidence: 0x00731CE0) // CONFLICT: multiple definitions at +0xF4
     // +0xF5  uint8_t                  field_0xF5  (evidence: 0x004275C0, 0x0042FAA0, 0x005331F0, 0x00535610, 0x00536CC0, 0x00536D70, 0x00545B80)
     // +0xF6  uint8_t                  field_0xF6  (evidence: 0x00430470, 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xF6
     // +0xF6  std::uint8_t             field_0xf6  (evidence: 0x006A9190) // CONFLICT: multiple definitions at +0xF6
@@ -2650,6 +2651,7 @@ struct Unknown_Fields {
     // +0xF8  void*                    field_0xf8  (evidence: 0x00472BA0) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  DWORD field_0xF8 (element index)  (evidence: 0x00540D00) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint8_t field_0xF8 (subobject; address taken only, not loaded)  (evidence: 0x00630E60, 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  int32_t                  pendingCount  (evidence: 0x00731CE0) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  void*                    rangeOwner  (evidence: 0x00472D80) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 slotIndex  (evidence: 0x005417E0, 0x00541890, 0x00541940) // CONFLICT: multiple definitions at +0xF8
     // +0xFC  void*                    child  (evidence: 0x00497030) // CONFLICT: multiple definitions at +0xFC
