@@ -5562,3 +5562,74 @@ void* fn_006B7BA0(void* self, void* arg) {
     return self;
 }
 } // namespace lift_006B7BA0
+
+// [0x006B75F0] sub_006B75F0 (210 bytes)
+namespace lift_006B75F0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void ext_006A5C62();
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8();
+// Known callee 0x006A6184: thunk_MFC80_ord_1554 (IAT jump thunk forwarding to MFC80!ord_1554.)
+extern void ext_006A6184();
+// Known callee 0x006B6C60: Unknown::refreshChildWindow (Copies this->+0x20 into child->+0x38, conditionally re-initializes the child via a vfunc, reparents the child HWND to NULL, then sends WM_SETFONT (0x30) to it.)
+extern void ext_006B6C60();
+extern void ext_006B81E0();
+extern int mem_00925694;
+
+// @name Unknown::initChildWindow
+// @class Unknown
+// @summary Thiscall init: returns -1 if the MFC80 probe ord_1903 reports -1; otherwise, when +0x61 is clear, fetches a child object via ord_762 and sub_006B81E0, stores it at +0x6C and refreshes the child window; when +0x60 is set, creates a window on the subobject at +0x70 and sends WM_SETFONT to +0x90 with the +0x5C value. Returns 0 on success.
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x61 uint8_t field_0x61
+// @field Unknown +0x6C void* childObject
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x90 void* childHwnd
+//
+// Note: the asm ends with `ret 0x4`, i.e. one stack argument that is never read.
+// This C++ signature omits it; the SEH frame (fs:[0] push/restore) is dropped.
+int32_t fn_006B75F0(void* self) {
+    using ProbeFn = int32_t(__thiscall*)(void*);
+    using CdeclIntFn = int32_t(__cdecl*)(int32_t);
+    using ObjFn = void*(__thiscall*)(void*);
+    using VoidThisFn = void(__thiscall*)(void*);
+    using CreateFn = void(__thiscall*)(void*, uint32_t, void*, void*, int32_t);
+    using SendMessageFn = int32_t(__stdcall*)(void*, uint32_t, uint32_t, int32_t);
+
+    // ord_1903 is called with ecx = self and no stack args.
+    const int32_t probe = reinterpret_cast<ProbeFn>(ext_006A5EA8)(self);
+    if (probe == -1) {
+        return -1;
+    }
+
+    if (lift_field<uint8_t>(self, 0x61) == 0) {
+        // ord_762 is cdecl with one argument (100); the caller cleans up.
+        const int32_t handle = reinterpret_cast<CdeclIntFn>(ext_006A5C62)(100);
+        void* obj = nullptr;
+        if (handle != 0) {
+            void* asThis = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(handle)));
+            obj = reinterpret_cast<ObjFn>(ext_006B81E0)(asThis);
+        }
+        lift_field<void*>(self, 0x6C) = obj;
+        reinterpret_cast<VoidThisFn>(ext_006B6C60)(self);
+    }
+
+    if (lift_field<uint8_t>(self, 0x60) != 0) {
+        // ord_1554 is thiscall on subobject (self+0x70) with four stack args and
+        // no caller cleanup. The zeroed 16-byte local is a RECT passed by pointer.
+        int32_t rect[4] = {0, 0, 0, 0};
+        void* subobject = reinterpret_cast<uint8_t*>(self) + 0x70;
+        reinterpret_cast<CreateFn>(ext_006A6184)(subobject, 0x50000000u, rect, self, 1);
+
+        // (self+0x58 is never null in practice; the branch is kept for fidelity.)
+        const uintptr_t addr58 = reinterpret_cast<uintptr_t>(self) + 0x58;
+        const uint32_t wparam = (addr58 != 0) ? lift_field<uint32_t>(self, 0x5C) : 0u;
+        void* hwnd = lift_field<void*>(self, 0x90);
+        // USER32!SendMessageA via its IAT slot: (hwnd, WM_SETFONT, wparam, lparam=0).
+        (*reinterpret_cast<SendMessageFn*>(&mem_00925694))(hwnd, 0x30u, wparam, 0);
+    }
+
+    return 0;
+}
+} // namespace lift_006B75F0
