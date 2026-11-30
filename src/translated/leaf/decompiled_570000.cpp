@@ -6470,3 +6470,61 @@ extern void __cdecl fn_0057E020(uint32_t begin, uint32_t end, uint32_t src) {
     } while (cur != end);
 }
 } // namespace lift_0057E020
+
+// [0x0057DC60]
+namespace lift_0057DC60 {
+extern uint32_t mem_00924FDC;
+extern void* (__thiscall *ext_0057D650)(void* self, const void* other);
+
+// @name CopyBackwardStringRecordVectorRange
+// @summary Copy-backward over 0x2C-byte records containing a std::string at +0x00 and a RecordVector at +0x1C, returning d_last when first == last or the new destination begin otherwise.
+// @field Record +0x00 std::string field_0x00
+// @field Record +0x1C RecordVector field_0x1C
+void* sub_0057DC60(void* first, void* last, void* d_last)
+{
+    typedef void* (__thiscall *StrAssign_t)(void* self, const void* src);
+    StrAssign_t assign_str = *(StrAssign_t*)&mem_00924FDC;
+
+    constexpr uintptr_t kRecordSize   = 0x2C;
+    constexpr uintptr_t kVectorOffset = 0x1C;
+
+    uint8_t* src = (uint8_t*)last;
+    uint8_t* dst = (uint8_t*)d_last;
+
+    if (first == last)
+        return d_last;
+
+    do {
+        src -= kRecordSize;
+        dst -= kRecordSize;
+        assign_str(dst, src);
+        ext_0057D650(dst + kVectorOffset, src + kVectorOffset);
+    } while (src != (uint8_t*)first);
+
+    return dst;
+}
+} // namespace lift_0057DC60
+
+// [0x0057DCA0] sub_0057DCA0 (63 bytes)
+namespace lift_0057DCA0 {
+// MSVCP80 std::basic_string<char>::operator=(const basic_string&), reached via IAT slot 0x924FDC.
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);
+extern void* (__thiscall* ext_0057D650)(void* self, const void* other);
+
+// @name CopyStringRecordVectorRange
+// @summary Copy-assigns a range of 0x2C-byte (std::string + RecordVector) elements [first, last) into dest, returning dest past the last copied element.
+// @field StringRecordPair +0x00 std::string field_0x00
+// @field StringRecordPair +0x1C RecordVector field_0x1c
+uint8_t* fn_0057DCA0(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    if (first == last) {
+        return dest;
+    }
+    do {
+        mem_00924FDC(dest, first);
+        ext_0057D650(dest + 0x1C, first + 0x1C);
+        first += 0x2C;
+        dest += 0x2C;
+    } while (first != last);
+    return dest;
+}
+} // namespace lift_0057DCA0
