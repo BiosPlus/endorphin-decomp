@@ -6310,3 +6310,20 @@ extern uint8_t __thiscall fn_006BA3D0(void* self, const char* needle, const char
     return 1;
 }
 } // namespace lift_006BA3D0
+
+// [0x006B4BE0]
+namespace lift_006B4BE0 {
+extern void ext_006B4AA0(void* self);
+extern void ext_006A5EA8(void* self);
+
+// @name PropertyToggleControl::onMouseButtonEvent
+// @class PropertyToggleControl
+// @summary Toggles the control's property string and forwards the 3-arg window message to MFC80!ord_1903.
+void __thiscall fn_006B4BE0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    ext_006B4AA0(self);
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B4BE0
