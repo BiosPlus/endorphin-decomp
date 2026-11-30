@@ -6169,3 +6169,55 @@ void* sub_0057DC00(void* first, void* last, void* d_last)
     return dst;
 }
 } // namespace lift_0057DC00
+
+// [0x00579080] sub_00579080 (58 bytes)
+namespace lift_00579080 {
+extern void* (__thiscall* ext_00578740)(void* self, const void* src);
+
+namespace {
+
+constexpr std::ptrdiff_t kRecordSize = 0x14;
+
+} // namespace
+
+// @name copyRecordRange_00579080
+// @summary Copies each 0x14-byte record in [first,last) to dest (DWORD at +0, RecordVector160 at +4); returns dest past the last copied record.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 RecordVector160 field_0x04
+void* fn_00579080(const void* first, const void* last, void* dest) {
+    uint8_t* out = static_cast<uint8_t*>(dest);
+    for (const uint8_t* in = static_cast<const uint8_t*>(first);
+         in != static_cast<const uint8_t*>(last);
+         in += kRecordSize, out += kRecordSize) {
+        lift_field<uint32_t>(out, 0x00) = lift_field<uint32_t>(in, 0x00);
+        ext_00578740(out + 0x04, in + 0x04);
+    }
+    return out;
+}
+} // namespace lift_00579080
+
+// [0x005790C0] sub_005790C0 (59 bytes)
+namespace lift_005790C0 {
+extern void* __thiscall ext_00578740(void* self, void* src);
+
+// @name copyBackward20ByteRange_005790C0
+// @summary Copy-backward over 0x14-byte elements: copies the leading DWORD of each element from [begin,end) to the range ending at dst, then calls ext_00578740 on the +4 sub-object; returns the new output cursor.
+void* fn_005790C0(void* begin, void* end, void* dst) {
+    auto first = static_cast<uint8_t*>(begin);
+    auto last = static_cast<uint8_t*>(end);
+    auto out = static_cast<uint8_t*>(dst);
+
+    if (first == last) {
+        return dst;
+    }
+
+    do {
+        last -= 0x14;
+        out -= 0x14;
+        *reinterpret_cast<uint32_t*>(out) = *reinterpret_cast<const uint32_t*>(last);
+        ext_00578740(out + 4, last + 4);
+    } while (last != first);
+
+    return out;
+}
+} // namespace lift_005790C0
