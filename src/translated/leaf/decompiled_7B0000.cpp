@@ -4958,3 +4958,34 @@ extern uint32_t fn_007BF1D0(void* a1) {
     return 1;
 }
 } // namespace lift_007BF1D0
+
+// [0x007BF760] sub_007BF760 (274 bytes)
+namespace lift_007BF760 {
+// @name Unknown::stridedRunningSum_007BF760
+// @class Unknown
+// @summary In-place byte running sum at stride k (k = *(int*)(*(self+0x1cc)+4)): buf[j] += buf[j-k] for j in [k, k+ceil((n-k)/k)*k), no-op when n <= k.
+// @field Unknown +0x1cc void* field_0x1cc
+void fn_007BF760(void* self, int8_t* buf, int n) {
+    char* selfBytes = static_cast<char*>(self);
+    char* sub = *reinterpret_cast<char**>(selfBytes + 0x1cc);
+    int32_t k = *reinterpret_cast<int32_t*>(sub + 4);
+
+    if (n <= k) {
+        return;
+    }
+    if (k <= 0) {
+        // Stride 0/negative: jump-table/unsigned path not verified; treat as no-op.
+        return;
+    }
+
+    // Original processes ceil((n-k)/k) blocks of k bytes, each block updating
+    // buf[j] += buf[j-k] (running sum, reads already-updated values). The
+    // final block may run past n-1, matching the original's write extent.
+    int32_t m = n - k;
+    int32_t blocks = (m + k - 1) / k;
+    int32_t total = blocks * k;
+    for (int32_t j = k; j < k + total; ++j) {
+        buf[j] = static_cast<int8_t>(buf[j] + buf[j - k]);
+    }
+}
+} // namespace lift_007BF760
