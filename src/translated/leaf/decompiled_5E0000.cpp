@@ -2632,3 +2632,62 @@ unsigned int fn_005E0E40(void* self)
     return ext_005E0670(self, code);
 }
 } // namespace lift_005E0E40
+
+// [0x005EB9E0] sub_005EB9E0 (214 bytes)
+namespace lift_005EB9E0 {
+// Known callee 0x00647A70: ObjectLookupAndAttach (Asks self for a key through vtable slot +0xEC, looks it up via ext_00647180 (flag=1, no arg2), destroys the temporary std::string used for the key, then stores self at result+0x60 and returns the result.)
+extern void* ext_00647A70(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo; only used by the debug iterator bounds checks, which are omitted.
+extern int mem_00925134;
+
+// Calling-convention shims for the MSVC-x86 thiscall vtable slots used below.
+using ThisCallFlag = void(__thiscall*)(void* self, int flag);
+using ThisCallPtr  = void(__thiscall*)(void* self, void* a);
+using ThisCallPair = void(__thiscall*)(void* self, void* a, void* b);
+
+static inline void* vslot(void* obj, std::size_t byte_off) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vt) + byte_off);
+}
+
+// @name Unknown::rebindAttachedObject_005EB9E0
+// @class Unknown
+// @summary Looks up a key object for self, swaps it into self+0x234 (releasing the previous one), then notifies the new object and recurses over the pointer range at self+0x1D4..0x1D8.
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x17A uint8_t flag_0x17A
+// @field Unknown +0x1D4 void** itemsBegin
+// @field Unknown +0x1D8 void** itemsEnd
+// @field Unknown +0x234 void* attachedObject
+void fn_005EB9E0(void* self, void* arg1, void* arg2) {
+    (void)&mem_00925134; // debug iterator checks (invalid_parameter) omitted
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* result = ext_00647A70(self);
+    void** slot = reinterpret_cast<void**>(base + 0x234);
+    void* old = *slot;
+
+    if (result != old && old != nullptr) {
+        // Release previous object: vtable[0](old + 8, 1)
+        void* sub = static_cast<uint8_t*>(old) + 8;
+        auto release = reinterpret_cast<ThisCallFlag>(vslot(sub, 0));
+        release(sub, 1);
+    }
+
+    *slot = result;
+    // result->vtable[+0xC0](self, arg2)
+    reinterpret_cast<ThisCallPair>(vslot(result, 0xC0))(result, self, arg2);
+
+    if (arg1 != nullptr) {
+        // result->vtable[+0xA0](self + 0x14, arg1)
+        reinterpret_cast<ThisCallPair>(vslot(result, 0xA0))(result, base + 0x14, arg1);
+    }
+
+    void** it = *reinterpret_cast<void***>(base + 0x1D4);
+    void** end = *reinterpret_cast<void***>(base + 0x1D8);
+    for (; it != end; ++it) {
+        fn_005EB9E0(*it, arg1, arg2);
+    }
+
+    *(base + 0x17A) = 0;
+}
+} // namespace lift_005EB9E0
