@@ -3390,3 +3390,39 @@ void fn_007C69B0(void* self, float fx, float fy, float fz, float px, float py, f
     lift_field<float>(self, 0x168) += tz;
 }
 } // namespace lift_007C69B0
+
+// [0x007CD690]
+namespace lift_007CD690 {
+extern void ext_006A7250(void);
+
+// @name computeOrthonormalBasis
+// @summary Computes two unit vectors (edi, ebx) forming an orthonormal basis with input vector esi.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+void fn_007CD690(const float* esi, float* edi, float* ebx) {
+    float x = esi[0];
+    float y = esi[1];
+    float z = esi[2];
+
+    if (std::fabs(x) > std::fabs(y)) {
+        float inv_len = 1.0f / std::sqrt(x * x + z * z);
+        edi[0] = z * inv_len;
+        edi[1] = 0.0f;
+        edi[2] = -x * inv_len;
+
+        ebx[0] = edi[2] * y;
+        ebx[1] = z * edi[0] - edi[2] * x;
+        ebx[2] = -y * edi[0];
+    } else {
+        float inv_len = 1.0f / std::sqrt(y * y + z * z);
+        edi[0] = 0.0f;
+        edi[1] = -z * inv_len;
+        edi[2] = y * inv_len;
+
+        ebx[0] = edi[2] * y - z * edi[1];
+        ebx[1] = -x * edi[2];
+        ebx[2] = x * edi[1];
+    }
+}
+} // namespace lift_007CD690
