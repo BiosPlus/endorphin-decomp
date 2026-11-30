@@ -7102,3 +7102,116 @@ void __thiscall fn_0041AB80(void* self, void* arg1, uint32_t arg2) {
     ext_006A610C(arg1, result);
 }
 } // namespace lift_0041AB80
+
+// [0x00414070] sub_00414070 (352 bytes)
+namespace lift_00414070 {
+// Known callee 0x00455C80: CheckResultAndClearField_E8 (Forwards its argument to an MFC80 import; returns -1 on failure, otherwise clears the dword at +0xE8 and returns 0.)
+extern int32_t ext_00455C80(void* self, int32_t arg);
+// Known callee 0x006A6184: thunk_MFC80_ord_1554 (IAT jump thunk forwarding to MFC80!ord_1554.)
+extern int32_t ext_006A6184(void* self, uint32_t a0, uint32_t* a1, void* a2, uint32_t a3);
+// Known callee 0x006A617E: thunk_MFC80_ord_1728 (IAT jump thunk forwarding to MFC80!ord_1728.)
+extern int32_t ext_006A617E(void* self, uint32_t a0, uint32_t a1);
+// Known callee 0x00401080: CWnd::SetFont (Sends WM_SETFONT to the window handle with the font handle (or 0 if null) and redraw flag.)
+extern uint32_t ext_00401080(void* self, void* font, uint32_t redraw);
+// Known callee 0x00455F10: Unknown::setBackgroundColor (Stores the COLORREF argument at +0x104, creates a GDI solid brush of that color, and passes the brush to the embedded sub-object at +0xFC (ret 4).)
+extern void ext_00455F10(void* self, COLORREF color);
+// Known callee 0x00454BE0: SetValueAndForward (Stores arg at this+0x120, then forwards it to the sub-object at this+0x10C via sub_00454BB0.)
+extern void ext_00454BE0(void* self, void* edx, int32_t arg);
+extern void ext_00454560(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern int mem_0093A0BC;
+extern int mem_0093A0B0;
+extern int mem_00925694;
+extern int mem_00924FA0;
+extern int mem_00924FA4;
+extern int mem_00924FA8;
+extern int mem_00924FAC;
+extern int mem_0093A0C4;
+extern int mem_0093A0CC;
+extern int mem_0093A0D8;
+extern int mem_0093A0D4;
+extern int mem_0093A0E0;
+extern int mem_0093A0DC;
+
+// @name Unknown::createChildControlsAndStreams_00414070
+// @class Unknown
+// @summary Validates via +0xE8 check, creates two MFC child controls, applies font and colour settings, caches cout/wcout streambufs, and forwards constants to the sub-object.
+// @field Unknown +0x94 uint32_t styleFlags
+// @field Unknown +0x144 void* subWindow
+// @field Unknown +0x164 void* hwnd
+// @field Unknown +0x198 void* subControl
+// @field Unknown +0x1A0 void* vtblObject
+// @field Unknown +0x1A4 uint32_t streamArgA
+// @field Unknown +0x1A8 uint32_t streamArgB
+// @field Unknown +0x1AC uint32_t coutStreambuf
+// @field Unknown +0x1B0 uint32_t wcoutStreambuf
+int32_t fn_00414070(void* self, int32_t arg) {
+    int32_t r = ext_00455C80(self, arg);
+    if (r == -1) {
+        return -1;
+    }
+
+    uint32_t& styleFlags = lift_field<uint32_t>(self, 0x94);
+    styleFlags = (styleFlags & ~0xFu) | 0x20u;
+
+    void* subWindow = static_cast<uint8_t*>(self) + 0x144;
+    uint32_t block[4] = {0, 0, 0, 0};
+    if (ext_006A6184(subWindow, 0x50201044u, block, self, 0x7bu) == 0) {
+        return -1;
+    }
+
+    void* subControl = static_cast<uint8_t*>(self) + 0x198;
+    if (ext_006A617E(subControl, static_cast<uint32_t>(mem_0093A0B0),
+                     static_cast<uint32_t>(mem_0093A0BC)) == 0) {
+        return -1;
+    }
+
+    ext_00401080(subWindow, subControl, 1u);
+
+    void* hwnd = lift_field<void*>(self, 0x164);
+    using SendMessageAFn = intptr_t(*)(void*, uint32_t, uintptr_t, intptr_t);
+    auto sendMessageA = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    (void)sendMessageA(hwnd, 0xcfu, 1u, 0);
+
+    // edi = subWindow ? [subWindow + 0x20] : 0
+    void* edi = subWindow ? lift_field<void*>(subWindow, 0x20) : nullptr;
+
+    void* vtblObject = lift_field<void*>(self, 0x1A0);
+    uint32_t vtbl = lift_field<uint32_t>(vtblObject, 0);
+    uint32_t slot = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x10);
+    auto method = reinterpret_cast<int32_t(*)(void*, void*)>(static_cast<uintptr_t>(slot));
+    (void)method(vtblObject, edi);
+
+    uint32_t streamArgA = lift_field<uint32_t>(self, 0x1A4);
+
+    // cout streambuf: rdbuf() on the ios sub-object located via vbase offset.
+    uint32_t coutObj = static_cast<uint32_t>(mem_00924FA0);
+    uint32_t coutVtbl = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(coutObj)), 0);
+    int32_t coutVbase = lift_field<int32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(coutVtbl)), 4);
+    uint32_t coutIos = coutObj + static_cast<uint32_t>(coutVbase);
+    auto coutRdbuf = reinterpret_cast<uint32_t(*)(uint32_t)>(static_cast<uintptr_t>(mem_00924FA4));
+    lift_field<uint32_t>(self, 0x1AC) = coutRdbuf(coutIos);
+
+    uint32_t streamArgB = lift_field<uint32_t>(self, 0x1A8);
+
+    // wcout streambuf
+    uint32_t wcoutObj = static_cast<uint32_t>(mem_00924FA8);
+    uint32_t wcoutVtbl = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(wcoutObj)), 0);
+    int32_t wcoutVbase = lift_field<int32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(wcoutVtbl)), 4);
+    uint32_t wcoutIos = wcoutObj + static_cast<uint32_t>(wcoutVbase);
+    auto wcoutRdbuf = reinterpret_cast<uint32_t(*)(uint32_t)>(static_cast<uintptr_t>(mem_00924FAC));
+    lift_field<uint32_t>(self, 0x1B0) = wcoutRdbuf(wcoutIos);
+
+    ext_00455F10(self, static_cast<COLORREF>(mem_0093A0C4));
+    ext_00454BE0(self, nullptr, static_cast<int32_t>(mem_0093A0CC));
+
+    ext_00454560(self,
+                 static_cast<uint32_t>(mem_0093A0DC),
+                 static_cast<uint32_t>(mem_0093A0E0),
+                 static_cast<uint32_t>(mem_0093A0D4),
+                 static_cast<uint32_t>(mem_0093A0D8),
+                 static_cast<uint32_t>(mem_0093A0C4),
+                 streamArgB,
+                 streamArgA);
+    return 0;
+}
+} // namespace lift_00414070
