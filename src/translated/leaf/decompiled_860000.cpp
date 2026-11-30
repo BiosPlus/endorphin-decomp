@@ -3345,3 +3345,171 @@ int __cdecl sub_008686E0(const uint32_t* key, uint32_t* rk, int rounds) {
     return 0;
 }
 } // namespace lift_008686E0
+
+// [0x0086D250]
+namespace lift_0086D250 {
+extern const uint8_t mem_00AB8E00[];
+extern const uint8_t mem_00AC4AA0[];
+
+// @name parseUint32
+// @summary Parse an unsigned 32-bit integer from a string with optional sign and base (2..36 or auto-detect).
+uint32_t sub_0086D250(const char* nptr, char** endptr, int32_t base) {
+    const char* p = nptr;
+    const uint16_t* ctype = reinterpret_cast<const uint16_t*>(mem_00AB8E00);
+    const int8_t* digit_map = reinterpret_cast<const int8_t*>(mem_00AC4AA0);
+
+    while (ctype[static_cast<int8_t>(*p)] & 0x08) {
+        ++p;
+    }
+
+    int32_t neg = 0;
+    if (*p == '-') {
+        neg = 1;
+        ++p;
+    } else if (*p == '+') {
+        ++p;
+    }
+
+    uint32_t acc = 0;
+    int32_t any_digit = 0;
+    int32_t overflow = 0;
+
+    if (base == 0) {
+        if (*p == '0') {
+            char next = p[1];
+            ++p;
+            if (next == 'x' || next == 'X') {
+                ++p;
+                base = 16;
+            } else if (next == 'b' || next == 'B') {
+                ++p;
+                base = 2;
+            } else {
+                any_digit = 1;
+                base = 8;
+            }
+        } else {
+            base = 10;
+        }
+    } else if (base == 16) {
+        if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) {
+            p += 2;
+        }
+    } else if (base == 2) {
+        if (p[0] == '0' && (p[1] == 'b' || p[1] == 'B')) {
+            p += 2;
+        }
+    }
+
+    if (base == 16) {
+        for (;;) {
+            uint32_t idx = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(*p)) - 0x30);
+            if (idx > 0x4Au) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            uint32_t d = static_cast<uint32_t>(static_cast<int32_t>(digit_map[idx]));
+            if (d > 0x0Fu) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            if (acc > 0x0FFFFFFFu) {
+                overflow = 1;
+            }
+            acc <<= 4;
+            if (d > 0xFFFFFFFFu - acc) {
+                overflow = 1;
+            }
+            acc += d;
+            ++p;
+            any_digit = 1;
+        }
+    } else if (base == 8) {
+        for (;;) {
+            uint32_t d = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(*p)) - 0x30);
+            if (d > 7u) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            if (acc > 0x1FFFFFFFu) {
+                overflow = 1;
+            }
+            acc <<= 3;
+            if (d > 0xFFFFFFFFu - acc) {
+                overflow = 1;
+            }
+            acc += d;
+            ++p;
+            any_digit = 1;
+        }
+    } else if (base == 10) {
+        for (;;) {
+            uint32_t d = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(*p)) - 0x30);
+            if (d > 9u) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            if (acc > 0x19999999u) {
+                overflow = 1;
+            }
+            acc *= 10u;
+            if (d > 0xFFFFFFFFu - acc) {
+                overflow = 1;
+            }
+            acc += d;
+            ++p;
+            any_digit = 1;
+        }
+    } else if (base >= 2 && base <= 36) {
+        uint32_t ubase = static_cast<uint32_t>(base);
+        uint32_t cutoff = 0xFFFFFFFFu / ubase;
+        for (;;) {
+            uint32_t idx = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(*p)) - 0x30);
+            if (idx > 0x4Au) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            uint32_t d = static_cast<uint32_t>(static_cast<int32_t>(digit_map[idx]));
+            if (d >= ubase) {
+                if (!any_digit) {
+                    p = nptr;
+                }
+                break;
+            }
+            if (acc > cutoff) {
+                overflow = 1;
+            }
+            acc *= ubase;
+            if (d > 0xFFFFFFFFu - acc) {
+                overflow = 1;
+            }
+            acc += d;
+            ++p;
+            any_digit = 1;
+        }
+    } else {
+        p = nptr;
+    }
+
+    if (endptr != nullptr) {
+        *endptr = const_cast<char*>(p);
+    }
+    if (neg != 0) {
+        acc = static_cast<uint32_t>(-static_cast<int32_t>(acc));
+    }
+    if (overflow != 0) {
+        return 0xFFFFFFFFu;
+    }
+    return acc;
+}
+} // namespace lift_0086D250
