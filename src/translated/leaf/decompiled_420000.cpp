@@ -5151,3 +5151,67 @@ void __thiscall fn_0042F860(void* self) {
     reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(base + 0x04);
 }
 } // namespace lift_0042F860
+
+// [0x004208C0]
+namespace lift_004208C0 {
+// @name makeUniqueName
+// @summary Generates a unique name by appending an incrementing numeric suffix until not found in a map.
+// @field MapWrapper +0x04 void* tree
+// @field MapWrapper +0x0c uint32_t size
+
+
+void* __thiscall ext_004205B0(void* self, const void* key);
+
+extern const uint32_t* mem_00924EC4; // std::string::npos
+extern uint32_t (__thiscall *mem_00924EC8)(const void* self, const char* s, uint32_t pos); // find_last_not_of
+extern void* (__thiscall *mem_00925120)(const void* self, void* ret, uint32_t pos, uint32_t len); // substr
+extern int (__cdecl *mem_009251E0)(char* buf, uint32_t count, const char* fmt, ...); // _snprintf
+extern bool (__cdecl *mem_00924FC8)(const void* lhs, const char* rhs); // operator!=
+extern void* (__cdecl *mem_00924ECC)(void* ret, const void* lhs, const char* rhs); // operator+
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs); // operator=
+extern void (__thiscall *mem_00924FF4)(void* self); // ~basic_string
+extern void (__cdecl *mem_00925134)(); // _invalid_parameter_noinfo
+extern bool (__cdecl *mem_00924EF4)(const void* lhs, const void* rhs); // operator<
+
+void __cdecl fn_004208C0(void* arg1, void* arg2) {
+    alignas(16) uint8_t base_str[28];
+    alignas(16) uint8_t tmp_str[28];
+    char buf[32];
+
+    uint32_t npos = *mem_00924EC4;
+    uint32_t pos = mem_00924EC8(arg2, reinterpret_cast<const char*>(0x0092E3BC), npos);
+    mem_00925120(arg2, base_str, 0, pos + 1);
+
+    int counter = 1;
+    mem_009251E0(buf, 0x1E, reinterpret_cast<const char*>(0x0092E3B4), counter);
+
+    if (mem_00924FC8(arg2, reinterpret_cast<const char*>(0x00928B5D))) {
+        void* concat = mem_00924ECC(tmp_str, base_str, buf);
+        mem_00924FDC(arg2, concat);
+        mem_00924FF4(tmp_str);
+    }
+
+    while (lift_field<uint32_t>(arg1, 0x0C) != 0) {
+        void* tree = static_cast<char*>(arg1) + 4;
+        void* node = ext_004205B0(tree, arg2);
+        if (!tree) {
+            mem_00925134();
+        }
+        void* head = lift_field<void*>(tree, 0x04);
+        if (node == head || mem_00924EF4(arg2, static_cast<char*>(node) + 0x0C)) {
+            break;
+        }
+        void* val = static_cast<char*>(node) + 0x28;
+        if (!val) {
+            break;
+        }
+        ++counter;
+        mem_009251E0(buf, 0x1E, reinterpret_cast<const char*>(0x0092E3B4), counter);
+        void* concat = mem_00924ECC(tmp_str, base_str, buf);
+        mem_00924FDC(arg2, concat);
+        mem_00924FF4(tmp_str);
+    }
+
+    mem_00924FF4(base_str);
+}
+} // namespace lift_004208C0
