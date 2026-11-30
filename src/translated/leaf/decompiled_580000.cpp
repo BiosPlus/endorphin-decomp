@@ -4534,3 +4534,47 @@ void fn_005867A0(void* self, DWORD arg0) {
     }
 }
 } // namespace lift_005867A0
+
+// [0x00587B90]
+namespace lift_00587B90 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
+extern void __thiscall ext_0050BE20(void* self);
+// Known callee 0x0050ED40: Unknown::reserveDwordVector_0050ED40 (Grows a 4-byte-element vector (begin/end/capacity-end) to hold count elements, reallocating and copying the existing contents; throws when count exceeds 0x3FFFFFFF.)
+extern void __thiscall ext_0050ED40(void* self, uint32_t count);
+// Known callee 0x00587AF0: std_transform_push_back_00587AF0 (Iterates a pointer range [begin, end), calls vtable+0x44 on each element's +0xC subobject, and pushes results into a vector.)
+extern void* __cdecl ext_00587AF0(void** out, uint32_t arg1, uint32_t* begin, uint32_t arg3, uint32_t* end, void* vec);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (called with no arguments).
+extern void (*mem_00925134)();
+
+// @name Vector::resetAndTransformRange_00587B90
+// @class Vector
+// @summary Clears self, reserves room for src's element count, then pushes the transformed [begin, end) range of src into self via ext_00587AF0.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+void __cdecl fn_00587B90(void* self, void* src) {
+    ext_0050BE20(self);
+
+    auto& srcBegin = lift_field<uint32_t*>(src, 0x04);
+    auto& srcEnd   = lift_field<uint32_t*>(src, 0x08);
+
+    uint32_t count = 0;
+    if (srcBegin != nullptr) {
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(reinterpret_cast<uintptr_t>(srcEnd) - reinterpret_cast<uintptr_t>(srcBegin)) >> 2);
+    }
+    ext_0050ED40(self, count);
+
+    if (lift_field<uint32_t*>(src, 0x04) > lift_field<uint32_t*>(src, 0x08)) {
+        mem_00925134();
+    }
+
+    uint32_t* end = lift_field<uint32_t*>(src, 0x08);
+    if (lift_field<uint32_t*>(src, 0x04) > end) {
+        mem_00925134();
+    }
+
+    uint32_t* begin = lift_field<uint32_t*>(src, 0x04);
+    const auto srcBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src));
+    ext_00587AF0(&self, srcBits, begin, srcBits, end, self);
+}
+} // namespace lift_00587B90
