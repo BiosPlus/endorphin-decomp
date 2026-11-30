@@ -8616,3 +8616,75 @@ DWORD fn_005010D0(void* self, const void* value) {
     return lift_field<DWORD>(found.element, 0);
 }
 } // namespace lift_005010D0
+
+// [0x005006E0]
+namespace lift_005006E0 {
+// @name Unknown::dispatchToChildren_005006E0
+// @summary Creates a child node if needed, dispatches it (or another child) to each element in a vector, optionally invoking a callback per element.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+
+
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern uint32_t mem_00925134;
+
+extern void* __cdecl fn_005006E0(void* vec, void* self, const char* name1, const char* name2, void* callback) {
+    uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    if (begin == 0) {
+        return reinterpret_cast<void*>(0x00B53B30);
+    }
+    uint32_t end = lift_field<uint32_t>(vec, 0x8);
+    if (static_cast<int32_t>(end - begin) >> 2 == 0) {
+        return reinterpret_cast<void*>(0x00B53B30);
+    }
+
+    void* target = name1 ? ext_006404E0(self, name1) : self;
+
+    uint32_t it = lift_field<uint32_t>(vec, 0x4);
+    auto invalid_param = reinterpret_cast<void (__cdecl*)()>(mem_00925134);
+    if (it > lift_field<uint32_t>(vec, 0x8)) {
+        invalid_param();
+    }
+    uint32_t saved_end = lift_field<uint32_t>(vec, 0x8);
+    if (lift_field<uint32_t>(vec, 0x4) > saved_end) {
+        invalid_param();
+    }
+
+    while (it != saved_end) {
+        if (name2 != nullptr) {
+            if (it >= lift_field<uint32_t>(vec, 0x8)) {
+                invalid_param();
+            }
+            uint32_t elem = *reinterpret_cast<uint32_t*>(it);
+            void* sub_obj = reinterpret_cast<void*>(elem + 0x8);
+            uint32_t vtable = *reinterpret_cast<uint32_t*>(sub_obj);
+            void* child = ext_006404E0(target, name2);
+            auto fn = *reinterpret_cast<void (__thiscall**)(void*, void*)>(vtable + 0xc);
+            fn(sub_obj, child);
+            invalid_param = reinterpret_cast<void (__cdecl*)()>(mem_00925134);
+        } else {
+            if (it >= lift_field<uint32_t>(vec, 0x8)) {
+                invalid_param();
+            }
+            uint32_t elem = *reinterpret_cast<uint32_t*>(it);
+            void* sub_obj = reinterpret_cast<void*>(elem + 0x8);
+            uint32_t vtable = *reinterpret_cast<uint32_t*>(sub_obj);
+            auto fn = *reinterpret_cast<void (__thiscall**)(void*, void*)>(vtable + 0xc);
+            fn(sub_obj, target);
+        }
+
+        if (callback != nullptr) {
+            uint32_t cb_vtable = *reinterpret_cast<uint32_t*>(callback);
+            auto cb_fn = *reinterpret_cast<void (__thiscall**)(void*)>(cb_vtable);
+            cb_fn(callback);
+        }
+
+        if (it >= lift_field<uint32_t>(vec, 0x8)) {
+            invalid_param();
+        }
+        it += 4;
+    }
+
+    return target;
+}
+} // namespace lift_005006E0
