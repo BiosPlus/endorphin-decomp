@@ -3165,3 +3165,57 @@ void fn_00545540(void* self) {
     ext_00543320(self);
 }
 } // namespace lift_00545540
+
+// [0x00541730] sub_00541730 (174 bytes)
+namespace lift_00541730 {
+// Known callee 0x00547AF0: Unknown::forwardOrStoreVec4_00547AF0 (If embedded object at +0xA0 exists, forward arg to it; otherwise optionally store a 4-float vector at +0x80 and notify via vtable slot 17, or pass it to vtable slot 18 when flag==1.)
+extern void ext_00547AF0(void* self, const float* a, int flag);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x00480010 is listed in metadata but never called by these bytes; reference only, no call.
+extern bool ext_00480010(const float* self);
+// Import slot for MSVCR80!_invalid_parameter_noinfo (debug iterator asserts, omitted); reference only.
+extern int mem_00925134;
+
+// @name Unknown::dispatchToListEntries_00541730
+// @class Unknown
+// @summary If the enable byte at +0x13d is set, walk the list headed at +0x10c and forward (a, *flagp) to each entry's +0x28 object; otherwise forward once to the indexed entry selected by +0xF8.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0xf8 uint32_t field_0xf8
+// @field Unknown +0x10c void* field_0x10c
+// @field Unknown +0x110 void* field_0x110
+// @field Unknown +0x13d uint8_t field_0x13d
+void fn_00541730(void* self, const float* a, const int* flagp) {
+    (void)&ext_00480010;
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+
+    if (base[0x13d] == 0) {
+        // Tail path: forward to the entry selected by +0xF8 (stride 60 bytes, base +0x08).
+        const uint32_t idx = *reinterpret_cast<const uint32_t*>(base + 0xf8);
+        void* obj = *reinterpret_cast<void* const*>(base + 0x08 + 60u * idx);
+        ext_00547AF0(obj, a, *flagp);
+        return;
+    }
+
+    // Walk path. P = *(self+0x110); cur = *P is the first entry's object.
+    void* const p = *reinterpret_cast<void* const*>(base + 0x110);
+    void* cur = *reinterpret_cast<void* const*>(p);
+
+    // Iterator slot (the list head address at +0x10c) passed to the advance helper.
+    void* it = base + 0x10c;
+
+    for (;;) {
+        // Exit when cur matches the current list pointer at +0x110.
+        void* const end = *reinterpret_cast<void* const*>(base + 0x110);
+        if (cur == end) {
+            return;
+        }
+
+        void* obj = *reinterpret_cast<void* const*>(static_cast<unsigned char*>(cur) + 0x28);
+        ext_00547AF0(obj, a, *flagp);
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_00541730
