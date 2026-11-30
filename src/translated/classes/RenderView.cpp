@@ -179,3 +179,54 @@ int __stdcall fn_0044BE60(void* self) {
     return 1;
 }
 } // namespace lift_0044BE60
+
+// [0x0044C1B0]
+namespace lift_0044C1B0 {
+// @name RenderView::vfunc_0_off_58
+// @class RenderView
+// @summary Converts a client point (or client rect center if (-1, -1)) to screen coordinates and forwards it to global handler.
+// @field RenderView +0x20 uint32_t m_hWnd
+
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct LiftPoint {
+    int32_t x;
+    int32_t y;
+};
+
+using GetClientRectFn = int32_t(__stdcall*)(uint32_t hwnd, LiftRect* rect);
+using ClientToScreenFn = int32_t(__stdcall*)(uint32_t hwnd, LiftPoint* pt);
+
+extern uint32_t mem_0092566C;
+extern uint32_t mem_00925630;
+extern void* mem_00ACDB40;
+
+extern void __thiscall ext_0043A100(void* self, int32_t x, int32_t y);
+
+void __thiscall fn_0044C1B0(void* self, const LiftPoint* pt) {
+    LiftPoint local_pt;
+    local_pt.x = pt->x;
+    local_pt.y = pt->y;
+
+    uint32_t hwnd = lift_field<uint32_t>(self, -0x38);
+    if (local_pt.x == -1 && local_pt.y == -1) {
+        LiftRect rect;
+        reinterpret_cast<GetClientRectFn>(mem_0092566C)(hwnd, &rect);
+        local_pt.x = (rect.right - rect.left) / 2;
+        local_pt.y = (rect.bottom - rect.top) / 2;
+    }
+
+    hwnd = lift_field<uint32_t>(self, -0x38);
+    reinterpret_cast<ClientToScreenFn>(mem_00925630)(hwnd, &local_pt);
+
+    if (mem_00ACDB40 != nullptr) {
+        ext_0043A100(mem_00ACDB40, local_pt.x, local_pt.y);
+    }
+}
+} // namespace lift_0044C1B0
