@@ -31,6 +31,8 @@ struct Dialog_Fields {
     // +0x298 std::string              field_0x298  (evidence: 0x0040CAF0)
     // +0x2D8 char[0x54]               field_0x2d8  (evidence: 0x004478C0)
     // +0x32C char[0x54]               field_0x32c  (evidence: 0x004478C0)
+    // +0x340 std::string              field_0x340  (evidence: 0x0040B9A0)
+    // +0x35C uint32_t                 field_0x35c  (evidence: 0x0040B9A0)
     // +0x3D4 uint8_t                  field_0x3d4  (evidence: 0x004478C0)
 };
 } // namespace lifted_layout
