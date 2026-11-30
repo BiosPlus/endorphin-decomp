@@ -5946,3 +5946,43 @@ void fn_0059ACD0(void* self, void* arg) {
     }
 }
 } // namespace lift_0059ACD0
+
+// [0x00593520] sub_00593520 (118 bytes)
+namespace lift_00593520 {
+// Known callee 0x00587650: Unknown::initBaseWithStringsAndDefaults (thiscall, this = self)
+extern void* ext_00587650(void* self);
+// Known callee 0x0065F400: sub_0065F400 (24B, thiscall, this = self + 0xE4)
+extern void ext_0065F400(void* self);
+
+// @name Unknown::initWithChildSubobject_00593520
+// @class Unknown
+// @summary Base-initializes self, installs four 32-bit vtable pointers (+0x00..+0x0C), initializes the subobject at +0xE4, then sets +0xE8 = -1 and +0xEC = 2; returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0xE4 uint8_t field_0xE4
+// @field Unknown +0xE8 int32_t field_0xE8
+// @field Unknown +0xEC int32_t field_0xEC
+void* fn_00593520(void* self) {
+    // Base initialization (strings, defaults, counters).
+    ext_00587650(self);
+
+    auto* base = static_cast<char*>(self);
+
+    // Install vtable pointers (32-bit slots, matching the original layout).
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0095CEECu;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0095CEA4u;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x0095CE64u;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x0095CE14u;
+
+    // Initialize the embedded subobject at +0xE4.
+    ext_0065F400(base + 0xE4);
+
+    // Set trailing state fields.
+    *reinterpret_cast<int32_t*>(base + 0xEC) = 2;
+    *reinterpret_cast<int32_t*>(base + 0xE8) = -1;
+
+    return self;
+}
+} // namespace lift_00593520
