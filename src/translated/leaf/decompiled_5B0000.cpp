@@ -3023,3 +3023,62 @@ void fn_005B2010(void* self) {
     lift_field<float>(self, 0x18) = clampNeg(s2);
 }
 } // namespace lift_005B2010
+
+// [0x005B28E0]
+namespace lift_005B28E0 {
+extern void ext_0051A2D0(void* self, float a, float b, const char* msg, int32_t index);
+extern void* ext_00476630(void* out, const char* s);
+extern void ext_00476530(void* self, void* arg0, void* arg1);
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+extern int mem_00924ECC; // MSVCP80 std::operator+(const std::string&, const char*) IAT slot
+extern int mem_00924FF4; // MSVCP80 basic_string dtor IAT slot
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) ctor IAT slot
+
+namespace {
+
+using StrPlusCStrFn = void* (*)(void* out, const void* lhs, const char* rhs);
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+
+template <typename Fn>
+inline Fn iat(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot));
+}
+
+} // namespace
+
+// @name Unknown::compareFloatRangesThenThrowOnLengthMismatch
+// @class Unknown
+// @summary Walks two float ranges in lockstep calling ext_0051A2D0 per pair; if the ranges differ in length, builds a std::string message from context and throws.
+void fn_005B28E0(void* self, float* begin1, float* end1, float* begin2, float* end2,
+                 void* context, [[maybe_unused]] void* unused_arg6) {
+    int32_t index = -1;
+    float* it1 = begin1;
+    float* it2 = begin2;
+
+    while (it1 != end1 && it2 != end2) {
+        index += 1;
+        ext_0051A2D0(self, *it1, *it2, static_cast<const char*>(context), index);
+        ++it1;
+        ++it2;
+    }
+
+    if (it1 != end1 || it2 != end2) {
+        alignas(8) unsigned char ctx_str[32] = {};
+        void* s = ext_00476630(ctx_str, static_cast<const char*>(context));
+
+        alignas(8) unsigned char concat_str[32] = {};
+        iat<StrPlusCStrFn>(mem_00924ECC)(concat_str, s, reinterpret_cast<const char*>(0x0093C028));
+
+        iat<StrDtorFn>(mem_00924FF4)(ctx_str);
+
+        alignas(8) unsigned char prefix_str[32] = {};
+        iat<StrCtorFn>(mem_00924FE4)(prefix_str, reinterpret_cast<const char*>(0x0093C008));
+
+        alignas(8) unsigned char exc_obj[64] = {};
+        ext_00476530(exc_obj, prefix_str, concat_str);
+        ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(0x009DFD38));
+    }
+}
+} // namespace lift_005B28E0
