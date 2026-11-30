@@ -2705,6 +2705,7 @@ struct Unknown_Fields {
     // +0xF1  uint8_t                  field_0xF1  (evidence: 0x0072D520)
     // +0xF4  DynamicArray             arr  (evidence: 0x006D3CF0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  int32_t                  count  (evidence: 0x006D4F90) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  uint8_t field_0xF4 (nonzero flag passed to ext_006A6328)  (evidence: 0x004310E0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  DWORD                    field_0xF4  (evidence: 0x00540F60) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  float                    field_0xF4  (evidence: 0x007C8490, 0x007C9AA0, 0x007CAF70) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  int                      field_0xF4  (evidence: 0x004090C0, 0x00455CB0) // CONFLICT: multiple definitions at +0xF4

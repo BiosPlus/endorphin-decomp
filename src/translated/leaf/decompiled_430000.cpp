@@ -9086,3 +9086,64 @@ extern void __thiscall fn_00435800(void* self) {
     }
 }
 } // namespace lift_00435800
+
+// [0x004310E0]
+namespace lift_004310E0 {
+// @name Unknown::buildSelectionLabelAndNotify
+// @class Unknown
+// @summary Wraps the string arg in a CString, forwards its text to NotifyListItems and to the owner's update hooks, and when the rect query passes formats a "%u,%d,%d,%d,%d" label and dispatches it.
+// @field Unknown +0xF4 uint8_t field_0xF4 (nonzero flag passed to ext_006A6328)
+
+extern void __cdecl ext_00456C70(void* self, uint32_t arg);
+extern void __thiscall ext_006A6508(void* self, const char* text);
+extern int __thiscall ext_006A6502(void* self, void* rect);
+extern void* __cdecl ext_006A5EDE(void);
+extern void __thiscall ext_006A64F6(void* self, uint32_t a, uint32_t b, char* buf);
+extern void __thiscall ext_006A6328(void* self, uint32_t a, uint32_t b, uint32_t flag);
+
+extern int mem_009242F0;          // MFC80!ord_304 (CString::CString(LPCTSTR))
+extern int mem_00924300;          // MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_009242F4;          // MFC80!ord_578 (CString::~CString)
+extern int mem_00925218;          // MSVCR80!sprintf
+extern const char mem_0092F8E4[]; // format string "%u,%d,%d,%d,%d"
+extern uint32_t mem_0093A080;     // global value passed to ext_006A64F6 / ext_006A6328
+extern uint32_t mem_0093A084;     // global value passed to ext_006A64F6
+extern uint32_t mem_0093A088;     // global value passed to ext_006A6328
+
+void __thiscall fn_004310E0(void* self, const char* arg) {
+    using CStringCtorFn = void (__thiscall*)(void* self, const char* s);
+    using CStringCStrFn = const char* (__thiscall*)(void* self);
+    using CStringDtorFn = void (__thiscall*)(void* self);
+    using SprintfFn = int (__cdecl*)(char* buf, const char* fmt, ...);
+
+    uint32_t cstr_obj = 0;
+    (*reinterpret_cast<CStringCtorFn*>(&mem_009242F0))(&cstr_obj, arg);
+
+    const char* text = (*reinterpret_cast<CStringCStrFn*>(&mem_00924300))(&cstr_obj);
+    ext_00456C70(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(text)));
+
+    const char* text2 = (*reinterpret_cast<CStringCStrFn*>(&mem_00924300))(&cstr_obj);
+    ext_006A6508(self, text2);
+
+    uint8_t rect[0x30] = {};
+    if (ext_006A6502(self, rect) != 0) {
+        const int32_t f_mode = (lift_field<int32_t>(rect, 0x08) == 3) ? 3 : 1;
+        const int32_t v_c = lift_field<int32_t>(rect, 0x20);
+        const int32_t v_d = lift_field<int32_t>(rect, 0x1C);
+        const int32_t v_a = lift_field<int32_t>(rect, 0x28) - v_c;
+        const int32_t v_b = lift_field<int32_t>(rect, 0x28) - v_d;
+
+        char buf[0x100] = {};
+        (*reinterpret_cast<SprintfFn*>(&mem_00925218))(buf, mem_0092F8E4, f_mode, v_d, v_c, v_b, v_a);
+
+        void* p = ext_006A5EDE();
+        ext_006A64F6(lift_field<void*>(p, 0x04), mem_0093A080, mem_0093A084, buf);
+    }
+
+    void* p2 = ext_006A5EDE();
+    const uint32_t flag = (lift_field<uint8_t>(self, 0xF4) != 0) ? 1u : 0u;
+    ext_006A6328(lift_field<void*>(p2, 0x04), mem_0093A080, mem_0093A088, flag);
+
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(&cstr_obj);
+}
+} // namespace lift_004310E0
