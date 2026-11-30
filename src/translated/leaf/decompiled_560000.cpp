@@ -4629,3 +4629,78 @@ void* fn_005636D0(void* self) {
     return self;
 }
 } // namespace lift_005636D0
+
+// [0x00566BF0]
+namespace lift_00566BF0 {
+extern void* __thiscall ext_00558C10(void* self);
+extern void* __cdecl ext_007C5754(void);
+extern uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+
+using std_string_ctor_t = void*(__thiscall*)(void* self);
+using std_string_assign_t = void*(__thiscall*)(void* self, const char* s);
+
+extern std_string_ctor_t mem_00924FE8;
+extern float mem_0094423C;
+extern std_string_assign_t mem_00924FD4;
+
+// @name Unknown::ctor_00566BF0
+// @class Unknown
+// @summary Constructor that initializes base class, installs vtables, creates a CSLScene, copies a 272-byte subobject, and initializes fields and a std::string.
+// @field Unknown +0x00 uint32_t vtable_0
+// @field Unknown +0x04 uint32_t vtable_1
+// @field Unknown +0x5c uint8_t[272] field_0x5c
+// @field Unknown +0x6c float field_0x6c
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x16c uint8_t[272] field_0x16c
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x1d9 uint8_t field_0x1d9
+// @field Unknown +0x1e0 uint8_t field_0x1e0
+// @field Unknown +0x46c uint8_t field_0x46c
+// @field Unknown +0x470 uint32_t field_0x470
+// @field Unknown +0x474 float field_0x474
+// @field Unknown +0x478 std::string field_0x478
+// @field Unknown +0x494 void* scene
+void* __thiscall fn_00566BF0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    ext_00558C10(self);
+
+    *reinterpret_cast<float*>(s + 0x474) = 0.0f;
+    void* str_ptr = s + 0x478;
+
+    *reinterpret_cast<uint32_t*>(s + 0x00) = 0x00958A5C;
+    *reinterpret_cast<uint32_t*>(s + 0x04) = 0x00958A54;
+    *(s + 0x46c) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x470) = 0;
+
+    mem_00924FE8(str_ptr);
+    *reinterpret_cast<void**>(s + 0x494) = nullptr;
+
+    void* new_scene = ext_007C5754();
+    void* old_scene = *reinterpret_cast<void**>(s + 0x494);
+    if (new_scene != old_scene && old_scene != nullptr) {
+        using dtor_t = void(__thiscall*)(void*, int);
+        dtor_t dtor = (*reinterpret_cast<dtor_t**>(old_scene))[0];
+        dtor(old_scene, 1);
+    }
+    *reinterpret_cast<void**>(s + 0x494) = new_scene;
+
+    *reinterpret_cast<float*>(s + 0x78) = 1.0f;
+    *reinterpret_cast<float*>(s + 0x6c) = 1.0f;
+    *reinterpret_cast<uint32_t*>(s + 0x84) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x88) = 3;
+    *(s + 0x70) = 1;
+
+    ext_00406FC0(s + 0x16c, s + 0x5c);
+
+    *reinterpret_cast<float*>(s + 0x174) = mem_0094423C;
+    *(s + 0x1d9) = 0;
+    *(s + 0x1e0) = 1;
+
+    mem_00924FD4(str_ptr, reinterpret_cast<const char*>(0x00928B5D));
+
+    return self;
+}
+} // namespace lift_00566BF0
