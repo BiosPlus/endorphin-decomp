@@ -5511,3 +5511,39 @@ uint32_t __thiscall sub_00789670(void* self, uint32_t arg0) {
     return reinterpret_cast<fn_t>(vtable[0x3c / 4])(fallback, arg0);
 }
 } // namespace lift_00789670
+
+// [0x0078BEF0]
+namespace lift_0078BEF0 {
+// @name StreamWrapper::seek_or_set_pos
+// @class StreamWrapper
+// @summary Thiscall with one stack arg: if vtable+0x2C returns true, calls vtable+0x34, ext_00789670(arg0), sets field_0x24 to -1, and if vtable+0x30 returns 0, stores arg0 in field_0x1C.
+// @field StreamWrapper +0x00 uint32_t vtable
+// @field StreamWrapper +0x1C uint32_t field_0x1C
+// @field StreamWrapper +0x24 uint32_t field_0x24
+namespace lift_0078BEF0 {
+
+extern uint32_t ext_00789670(void* self, uint32_t arg0);
+
+void fn_0078BEF0(void* self, uint32_t arg0) {
+    auto** vtable = *reinterpret_cast<void***>(self);
+    auto vfn_2c = reinterpret_cast<uint8_t (*)(void*)>(vtable[0x2C / 4]);
+    if (vfn_2c(self) == 0) {
+        return;
+    }
+
+    vtable = *reinterpret_cast<void***>(self);
+    auto vfn_34 = reinterpret_cast<void (*)(void*)>(vtable[0x34 / 4]);
+    vfn_34(self);
+
+    ext_00789670(self, arg0);
+
+    vtable = *reinterpret_cast<void***>(self);
+    lift_field<uint32_t>(self, 0x24) = 0xFFFFFFFFu;
+    auto vfn_30 = reinterpret_cast<uint32_t (*)(void*)>(vtable[0x30 / 4]);
+    if (vfn_30(self) == 0) {
+        lift_field<uint32_t>(self, 0x1C) = arg0;
+    }
+}
+
+} // namespace lift_0078BEF0
+} // namespace lift_0078BEF0
