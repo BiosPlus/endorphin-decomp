@@ -2980,3 +2980,46 @@ void fn_005BEC50(void* self) {
     }
 }
 } // namespace lift_005BEC50
+
+// [0x005B2010] sub_005B2010 (284 bytes)
+namespace lift_005B2010 {
+// @name Unknown::ComputeClampedTriple
+// @class Unknown
+// @summary Picks a float triple from +0x10/+0x14/+0x18 by mode at +0x08 (mode-1 in 0..4), clamps negatives to 0, and writes back to +0x10/+0x14/+0x18.
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+void fn_005B2010(void* self) {
+    const float x = lift_field<float>(self, 0x10);
+    const float y = lift_field<float>(self, 0x14);
+    const float z = lift_field<float>(self, 0x18);
+    const uint32_t sel = static_cast<uint32_t>(lift_field<int32_t>(self, 0x08)) - 1u;
+
+    float s0 = 0.0f;
+    float s1 = 0.0f;
+    float s2 = 0.0f;
+    switch (sel) {
+    case 0:  // mode 1
+        s0 = 2.0f * x; s1 = 2.0f * x; s2 = 2.0f * x;
+        break;
+    case 1:  // mode 2
+        s0 = x; s1 = y; s2 = z;
+        break;
+    case 3:  // mode 4
+        s0 = 2.0f * x; s1 = 2.0f * x; s2 = y;
+        break;
+    case 4:  // mode 5
+        s0 = 2.0f * x; s1 = 2.0f * x; s2 = 2.0f * x + y;
+        break;
+    default: // mode 3 and out-of-range: all zero
+        break;
+    }
+
+    // Negative values are clamped to zero (NaN passes through unchanged).
+    auto clampNeg = [](float v) { return (0.0f > v) ? 0.0f : v; };
+    lift_field<float>(self, 0x10) = clampNeg(s0);
+    lift_field<float>(self, 0x14) = clampNeg(s1);
+    lift_field<float>(self, 0x18) = clampNeg(s2);
+}
+} // namespace lift_005B2010
