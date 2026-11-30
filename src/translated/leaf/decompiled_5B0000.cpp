@@ -2840,3 +2840,52 @@ void __thiscall fn_005BE8B0(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_005BE8B0
+
+// [0x005B0CA0]
+namespace lift_005B0CA0 {
+// @name initNodeWithMapsAndMatrix
+// @summary Initializes vtables, two empty tree/map sentinel nodes, a 4x4 identity matrix, a std::string, and a trailing dword.
+// @field Self +0x00 uint32_t vtable_0x00
+// @field Self +0x04 uint32_t map1_vtable
+// @field Self +0x0C void* map1_head
+// @field Self +0x10 uint32_t map1_size
+// @field Self +0x14 uint32_t map2_vtable
+// @field Self +0x1C void* map2_head
+// @field Self +0x20 uint32_t map2_size
+// @field Self +0x24 float[16] matrix4x4
+// @field Self +0x64 std::string field_0x64
+// @field Self +0x80 uint32_t field_0x80
+
+
+extern void* ext_00489350();
+extern uint32_t mem_00924FE8;
+
+static void initSentinelNode(void* map_base) {
+    void* node = ext_00489350();
+    lift_field<void*>(map_base, 0x04) = node;
+    lift_field<uint8_t>(node, 0x69) = 1;
+    lift_field<void*>(node, 0x04) = node;
+    lift_field<void*>(node, 0x00) = node;
+    lift_field<void*>(node, 0x08) = node;
+    lift_field<uint32_t>(map_base, 0x08) = 0;
+}
+
+extern void* __thiscall fn_005B0CA0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0093E184u;
+    lift_field<uint32_t>(self, 0x04) = 0x0093E17Cu;
+    initSentinelNode(static_cast<uint8_t*>(self) + 0x08);
+
+    lift_field<uint32_t>(self, 0x14) = 0x0093E17Cu;
+    initSentinelNode(static_cast<uint8_t*>(self) + 0x18);
+
+    for (int i = 0; i < 16; ++i) {
+        lift_field<float>(self, 0x24 + i * 4) = (i % 5 == 0) ? 1.0f : 0.0f;
+    }
+
+    auto string_ctor = reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8));
+    string_ctor(static_cast<uint8_t*>(self) + 0x64);
+
+    lift_field<uint32_t>(self, 0x80) = 0;
+    return self;
+}
+} // namespace lift_005B0CA0
