@@ -4162,3 +4162,40 @@ void fn_00783AF0(void* self) {
     ext_006B9D70();      // cleanup thunk forwarding to sub_006B9970 (runs on exit path)
 }
 } // namespace lift_00783AF0
+
+// [0x007838E0] sub_007838E0 (96 bytes)
+namespace lift_007838E0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl, one stack argument (0x10 bytes requested); returns the allocation in eax.
+extern void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+// thiscall: self in ecx, index and elem pushed; callee cleans the stack.
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x007837A0: bumpNodeChainCounters (Increments counters at +0x08 and +0x0C on this node, then walks the next-pointer chain at +0x00 incrementing the same counters on each node until a null link.)
+// fastcall-style: single Node* passed in ecx.
+extern void __fastcall ext_007837A0(void* self);
+// Known callee 0x00783840: Unknown::init4 (Thiscall initializer storing four stack arguments into the first four dwords of this; returns this.)
+extern void* __thiscall ext_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+
+// @name Unknown::allocInitAndInsert
+// @class Unknown
+// @summary Allocates 0x10 bytes; if successful, initializes the block via init4(a, b, 0, c). Inserts the resulting pointer (or null) at index 0 of the DynamicArray at this, then bumps the counters of the node at +0x18 if it is non-null. Always returns 0.
+// @field Unknown +0x18 Node* field_0x18
+int32_t __thiscall fn_007838E0(void* self, uint32_t a, uint32_t b, uint32_t c) {
+    void* block = ext_006A5C62(0x10);
+    void* value = nullptr;
+    if (block != nullptr) {
+        value = ext_00783840(block, a, b, 0, c);
+    }
+
+    // The original code stores the result over its stack argument and passes its address
+    // to InsertAt as the element; a local models that exactly.
+    ext_006D2170(self, 0, &value);
+
+    void* node = lift_field<void*>(self, 0x18);
+    if (node != nullptr) {
+        ext_007837A0(node);
+    }
+    return 0;
+}
+} // namespace lift_007838E0
