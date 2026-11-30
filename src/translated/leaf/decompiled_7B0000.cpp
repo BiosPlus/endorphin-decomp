@@ -5615,3 +5615,66 @@ void fn_007B81C0(void* self) {
     }
 }
 } // namespace lift_007B81C0
+
+// [0x007B91B0] sub_007B91B0 (288 bytes)
+namespace lift_007B91B0 {
+// Known callee 0x007B2480: StrDup (Heap-duplicates a NUL-terminated string (strlen + 1 bytes via malloc) and returns the copy.)
+extern char* ext_007B2480(const char* src);
+// Global head of the NamedEntry linked list.
+extern uint32_t mem_00B61DB8;
+// CRT import slots (MSVCR80!strchr, MSVCR80!free), read as call targets.
+extern uint32_t mem_009252DC;
+extern uint32_t mem_009251D8;
+
+using StrchrFn = char* (*)(const char*, int);
+using FreeFn = void (*)(void*);
+
+// Node-field accessors. Stored pointers are 32-bit values in the original image.
+static inline void* entry_ptr_at(const void* node, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(node, off)));
+}
+static inline const char* entry_str_at(const void* node, ptrdiff_t off) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(lift_field<uint32_t>(node, off)));
+}
+
+// @name findNamedEntry
+// @class NamedEntry
+// @summary Walks the global NamedEntry list (head mem_00B61DB8). If the name contains '.', matches entries whose key (+0x08) equals the part before the first '.' and value (+0x0C) equals the remainder; otherwise matches entries whose key equals the whole name and whose value is null or empty. Returns the matching entry or null.
+// @field NamedEntry +0x08 const char* key
+// @field NamedEntry +0x0C const char* value
+// @field NamedEntry +0x14 NamedEntry* next
+extern void* fn_007B91B0(const char* name) {
+    StrchrFn strchr_fn = reinterpret_cast<StrchrFn>(static_cast<uintptr_t>(mem_009252DC));
+    FreeFn free_fn = reinterpret_cast<FreeFn>(static_cast<uintptr_t>(mem_009251D8));
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B61DB8));
+
+    if (strchr_fn(name, '.') != nullptr) {
+        // Dotted name: split into prefix (heap copy, truncated at first '.') and suffix (after first '.').
+        char* prefix = ext_007B2480(name);
+        *strchr_fn(prefix, '.') = '\0';
+        const char* suffix = strchr_fn(name, '.') + 1;
+
+        while (node != nullptr) {
+            if (std::strcmp(entry_str_at(node, 0x08), prefix) == 0 &&
+                std::strcmp(entry_str_at(node, 0x0C), suffix) == 0) {
+                break;
+            }
+            node = entry_ptr_at(node, 0x14);
+        }
+        free_fn(prefix);
+        return node;
+    }
+
+    // Undotted name: whole-name key match with empty/null value.
+    while (node != nullptr) {
+        if (std::strcmp(entry_str_at(node, 0x08), name) == 0) {
+            const char* value = entry_str_at(node, 0x0C);
+            if (value == nullptr || *value == '\0') {
+                return node;
+            }
+        }
+        node = entry_ptr_at(node, 0x14);
+    }
+    return nullptr;
+}
+} // namespace lift_007B91B0
