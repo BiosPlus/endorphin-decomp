@@ -5007,3 +5007,63 @@ void* __thiscall fn_007149E0(void* self, void* arg0) {
     return self;
 }
 } // namespace lift_007149E0
+
+// [0x00712A80] sub_00712A80 (272 bytes)
+namespace lift_00712A80 {
+extern void ext_006D91C0();
+extern int mem_00AAC0A0;
+extern int mem_00AAC0D8;
+extern int mem_00AAC09C;
+extern int mem_00AAC0E0;
+extern int mem_00AAC0E4;
+extern int mem_00AAC0DC;
+extern int mem_00AAC088;
+extern int mem_00AAC084;
+extern int mem_00AAC08C;
+extern int mem_00AAC090;
+extern int mem_00925284;
+extern int mem_00B5F6B8;
+extern int mem_00B5F6BC;
+extern int mem_00B5F6B0;
+
+// Unreachable from the entry point (only reached via padding jmp at 0x712B40).
+// Copies the two dwords of *_HUGE into mem_00B5F6B8/BC.
+[[maybe_unused]] static void lift_unreached_712B50() {
+    const uint8_t* huge = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284)));
+    uint32_t ecx = *reinterpret_cast<const uint32_t*>(huge);
+    uint32_t edx = *reinterpret_cast<const uint32_t*>(huge + 4);
+    mem_00B5F6B8 = static_cast<int>(ecx);
+    mem_00B5F6BC = static_cast<int>(edx);
+}
+
+// Unreachable from the entry point (only reached via padding jmp at 0x712B70).
+// Stores -(*_HUGE) as a double into mem_00B5F6B0.
+[[maybe_unused]] static void lift_unreached_712B80() {
+    const uint8_t* huge = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284)));
+    double v = *reinterpret_cast<const double*>(huge);
+    *reinterpret_cast<double*>(&mem_00B5F6B0) = -v;
+}
+
+// @name classifyKnownGlobalPtr
+// @summary Calls ext_006D91C0 for non-null ptr, then maps ptr to a small code by identity against known globals (else 0 / 0xC).
+uint32_t fn_00712A80(void* self) {
+    uint32_t esi = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    uint32_t eax = 0;
+    if (esi == 0) {
+        return eax;
+    }
+    ext_006D91C0();
+    if (esi == static_cast<uint32_t>(mem_00AAC0A0)) return 0x10;
+    if (esi == static_cast<uint32_t>(mem_00AAC0D8)) return 0x2;
+    if (esi == static_cast<uint32_t>(mem_00AAC09C)) return 0x1;
+    if (esi == static_cast<uint32_t>(mem_00AAC0E0)) return 0xE;
+    if (esi == static_cast<uint32_t>(mem_00AAC0E4)) return 0xF;
+    if (esi == static_cast<uint32_t>(mem_00AAC0DC)) return 0x6;
+    if (eax == static_cast<uint32_t>(mem_00AAC088)) return 0x7;
+    if (eax == static_cast<uint32_t>(mem_00AAC084)) return 0x4;
+    if (eax == static_cast<uint32_t>(mem_00AAC08C)) return 0xD;
+    // Fallthrough: eax is still 0 here; result is 0xC when eax matches mem_00AAC090, else 0.
+    eax = (eax == static_cast<uint32_t>(mem_00AAC090)) ? 0xC : 0;
+    return eax;
+}
+} // namespace lift_00712A80
