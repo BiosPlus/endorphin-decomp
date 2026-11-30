@@ -5646,3 +5646,30 @@ void fn_0057AD10(void* self) {
     ext_00558920(base);
 }
 } // namespace lift_0057AD10
+
+// [0x00573390] sub_00573390 (63 bytes)
+namespace lift_00573390 {
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.)
+extern void* ext_004AFF30(void* self, const void* src);
+
+// @name RangeAssignVectors_00573390
+// @summary For each Vector in [first, last) (16-byte stride), assigns it from the matching src entry at (src + offset); the src index restarts every 3 entries (48-byte group).
+void fn_00573390(void* first, void* last, const void* src) {
+    if (first == last) {
+        return;
+    }
+
+    // Byte delta from the current destination entry to its matching source entry.
+    uintptr_t delta = reinterpret_cast<uintptr_t>(src) - reinterpret_cast<uintptr_t>(first);
+    uintptr_t cur = reinterpret_cast<uintptr_t>(first);
+    const uintptr_t end = reinterpret_cast<uintptr_t>(last);
+
+    do {
+        for (int i = 0; i < 3; ++i) {
+            ext_004AFF30(reinterpret_cast<void*>(cur), reinterpret_cast<const void*>(delta + cur));
+            cur += 0x10;
+        }
+        delta -= 0x30;
+    } while (cur != end);
+}
+} // namespace lift_00573390
