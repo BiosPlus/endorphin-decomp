@@ -8149,3 +8149,69 @@ void* __thiscall fn_00661740(void* self, void* arg0, void* arg1) {
     return arg0;
 }
 } // namespace lift_00661740
+
+// [0x00666570]
+namespace lift_00666570 {
+// @name sub_00666570
+// @summary Inserts a node into the list at +0x2c, updates +0x38 unique vector and +0x0c max, and checks dynamic_cast/type.
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x0c int32_t field_0x0c
+// @field Self +0x2c uint8_t field_0x2c
+// @field Self +0x30 void* field_0x30
+// @field Self +0x38 uint8_t field_0x38
+
+extern void* __thiscall ext_00435CC0(void* self, uint32_t a1, uint32_t a2, const uint32_t* a3);
+extern void __thiscall ext_006658F0(void* self, uint32_t n);
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfdelta, void* srctype, void* targettype, int32_t isreference);
+extern uint32_t __thiscall ext_006AD970(void* self);
+
+extern uint8_t mem_00A9FB9C;
+extern uint8_t mem_00A32C98;
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00666570(void* self, void* node) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* head = *reinterpret_cast<uint8_t**>(s + 0x30);
+    uint32_t prev = *reinterpret_cast<uint32_t*>(head + 0x4);
+    uint32_t node_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node));
+
+    void* new_node = ext_00435CC0(s + 0x2c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), prev, &node_val);
+    ext_006658F0(s + 0x2c, 1);
+
+    *reinterpret_cast<uint32_t*>(head + 0x4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_node));
+    uint8_t* nb = static_cast<uint8_t*>(new_node);
+    uint32_t* nb_prev = *reinterpret_cast<uint32_t**>(nb + 0x4);
+    *nb_prev = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_node));
+
+    uint8_t* n = static_cast<uint8_t*>(node);
+    uint32_t val = *reinterpret_cast<uint32_t*>(n + 0x8);
+    if (val != 0) {
+        ext_005A6300(s + 0x38, &val);
+    }
+
+    int32_t c = *reinterpret_cast<int32_t*>(n + 0xc);
+    int32_t cur = *reinterpret_cast<int32_t*>(s + 0xc);
+    if (c >= cur) {
+        *reinterpret_cast<int32_t*>(s + 0xc) = c;
+    }
+
+    void* casted = ext_006A6E9E(node, 0, &mem_00A32C98, &mem_00A9FB9C, 0);
+    if (casted != nullptr) {
+        uint8_t* c_ptr = static_cast<uint8_t*>(casted);
+        uint32_t* it = *reinterpret_cast<uint32_t**>(c_ptr + 0x3c);
+        uint32_t* end = *reinterpret_cast<uint32_t**>(c_ptr + 0x40);
+        if (it > end) {
+            mem_00925134();
+        }
+        for (; it != end; ++it) {
+            ext_005A6300(s + 0x38, it);
+        }
+    }
+
+    uint32_t res = ext_006AD970(node);
+    if (res == 2) {
+        *reinterpret_cast<uint32_t*>(s + 0x4) = 2;
+    }
+}
+} // namespace lift_00666570
