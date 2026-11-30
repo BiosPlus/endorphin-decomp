@@ -3513,3 +3513,34 @@ uint32_t sub_0086D250(const char* nptr, char** endptr, int32_t base) {
     return acc;
 }
 } // namespace lift_0086D250
+
+// [0x00868180]
+namespace lift_00868180 {
+extern uint32_t ext_0085D5F0();
+extern uint32_t mem_00AB9878;
+extern uint32_t mem_00AB964C;
+
+// @name initDynamicModule
+// @summary Initializes a dynamic library and invokes its startup function with version 0x101, returning 1 on success or if already initialized.
+uint32_t sub_00868180() {
+    if (mem_00AB9878 != 0) {
+        return 1;
+    }
+
+    if (mem_00AB964C == 0) {
+        if (ext_0085D5F0() != 0) {
+            return 1;
+        }
+    }
+
+    uint8_t buf[0x190];
+    using startup_fn_t = uint32_t (*)(uint32_t, void*);
+    auto startup_fn = reinterpret_cast<startup_fn_t>(static_cast<uintptr_t>(mem_00AB964C));
+    if (startup_fn(0x101, buf) != 0) {
+        return 0;
+    }
+
+    mem_00AB9878 = 1;
+    return 1;
+}
+} // namespace lift_00868180
