@@ -5175,3 +5175,80 @@ extern void fn_005CE2F0()
     ext_005CDD70(self, 0x9630bc);
 }
 } // namespace lift_005CE2F0
+
+// [0x005C2D80]
+namespace lift_005C2D80 {
+extern void* ext_006798D0();
+extern uint32_t* ext_005C2CF0(void* self, uint32_t* out, uint32_t key);
+extern void ext_005C1FE0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C17B0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2060(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1860(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1910(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C19C0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1A70(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C20E0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1B20(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2160(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C21E0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2260(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C22E0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2360(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2410(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2490(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2510(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2590(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2610(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2690(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2740(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C27F0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1BD0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C1C80(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C28A0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2920(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C29D0(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2A80(uint32_t this_ptr, uint32_t arg0);
+extern void ext_005C2B30(uint32_t this_ptr, uint32_t arg0);
+
+extern uint32_t mem_00A9F1B0;
+extern uint32_t mem_00A9F150;
+extern uint32_t mem_00A9F7B0;
+
+// @name registerNamedStringsOnContainer_005C2D80
+// @summary Fetches the global container, resolves a keyed value into a stack slot, then inserts a series of named string constants into the sorted vector held in that slot.
+void fn_005C2D80()
+{
+    uint32_t local = 0;
+    uint32_t self = (uint32_t)(uintptr_t)&local;
+    ext_005C2CF0(ext_006798D0(), &local, 0x945310);
+    ext_005C1FE0(self, 0x9631dc);
+    ext_005C17B0(self, mem_00A9F1B0);
+    ext_005C2060(self, 0x9631d4);
+    ext_005C1860(self, 0x9631c4);
+    ext_005C1910(self, 0x9631b4);
+    ext_005C19C0(self, 0x9631a4);
+    ext_005C1A70(self, mem_00A9F150);
+    ext_005C20E0(self, 0x963194);
+    ext_005C1B20(self, mem_00A9F7B0);
+    ext_005C2160(self, 0x963180);
+    ext_005C21E0(self, 0x96316c);
+    ext_005C2260(self, 0x96315c);
+    ext_005C22E0(self, 0x96314c);
+    ext_005C2360(self, 0x963138);
+    ext_005C2410(self, 0x96312c);
+    ext_005C2490(self, 0x963120);
+    ext_005C2510(self, 0x963114);
+    ext_005C2590(self, 0x963108);
+    ext_005C2610(self, 0x9630fc);
+    ext_005C2690(self, 0x9630e8);
+    ext_005C2740(self, 0x9630d4);
+    ext_005C27F0(self, 0x9630bc);
+    ext_005C1BD0(self, 0x9630a4);
+    ext_005C1C80(self, 0x96308c);
+    ext_005C28A0(self, 0x963080);
+    ext_005C2920(self, 0x963070);
+    ext_005C29D0(self, 0x963060);
+    ext_005C2A80(self, 0x963050);
+    ext_005C2B30(self, 0x95dc80);
+}
+} // namespace lift_005C2D80
