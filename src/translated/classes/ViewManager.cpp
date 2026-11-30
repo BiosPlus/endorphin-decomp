@@ -79,3 +79,32 @@ void __thiscall fn_004B0C40(void* self, void* xml_node) {
     }
 }
 } // namespace lift_004B0C40
+
+// [0x004B08D0] ViewManager::vfunc_3 (86 bytes)
+namespace lift_004B08D0 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* ext_006404E0(void* self, const char* name);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+extern void* ext_00640110(void* self, const char* name);
+// Known callee 0x004B08A0: hasBitFlag (Checks whether the bit flag corresponding to the given index is set in the object's flags field at +0x10.)
+extern bool ext_004B08A0(void* self, uint32_t index);
+// Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
+extern void ext_00640A80(void* child, uint8_t flag);
+extern uint32_t mem_00A9F3E8;
+extern uint32_t mem_00AE0CAC[16];
+
+// @name ViewManager::vfunc_3
+// @class ViewManager
+// @summary Creates a named child under the parent argument, then for each of 16 slots finds/creates the slot child and resets its name from the ViewManager bit flag; returns the parent.
+void* fn_004B08D0(void* self, void* parent) {
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F3E8));
+    void* child = ext_006404E0(parent, name);
+    for (uint32_t i = 0; i < 16; ++i) {
+        const char* slotName = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AE0CAC[i]));
+        void* target = ext_00640110(child, slotName);
+        bool flag = ext_004B08A0(self, i);
+        ext_00640A80(target, static_cast<uint8_t>(flag));
+    }
+    return parent;
+}
+} // namespace lift_004B08D0
