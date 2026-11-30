@@ -6628,3 +6628,87 @@ uint32_t __thiscall fn_0065E440(void* self, uint32_t arg0) {
     return index;
 }
 } // namespace lift_0065E440
+
+// [0x0065E8A0]
+namespace lift_0065E8A0 {
+// @name sub_0065E8A0
+// @summary Copies uint32_t values from a vector of objects (via vtable[0]) into a target vector<uint32_t> at iterator->+0x4c
+// @field Self +0x34 void* field_0x34
+// @field Self +0x38 void* field_0x38
+
+
+extern void (*mem_00925134)();
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
+
+void fn_0065E8A0(void* self, void* iter) {
+    uint32_t iter_container = lift_field<uint32_t>(iter, 0x8);
+    if (iter_container == 0) {
+        mem_00925134();
+        iter_container = lift_field<uint32_t>(iter, 0x8);
+    }
+    uint32_t iter_ptr = lift_field<uint32_t>(iter, 0xc);
+    if (iter_ptr == lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(iter_container)), 0x4)) {
+        mem_00925134();
+    }
+
+    void* dst_vec = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(iter, 0xc)) + 0x4c);
+
+    uint32_t src_begin = lift_field<uint32_t>(self, 0x34);
+    int32_t count = 0;
+    if (src_begin != 0) {
+        uint32_t src_end = lift_field<uint32_t>(self, 0x38);
+        count = static_cast<int32_t>(src_end - src_begin) >> 2;
+    }
+
+    ext_004B69A0(dst_vec, static_cast<uint32_t>(count), 0);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t cur_begin = lift_field<uint32_t>(self, 0x34);
+        if (cur_begin == 0) {
+            mem_00925134();
+        } else {
+            uint32_t cur_end = lift_field<uint32_t>(self, 0x38);
+            uint32_t cur_len = static_cast<uint32_t>(static_cast<int32_t>(cur_end - cur_begin) >> 2);
+            if (static_cast<uint32_t>(i) >= cur_len) {
+                mem_00925134();
+            }
+        }
+
+        void** src_arr = lift_field<void**>(self, 0x34);
+        void* obj = src_arr[i];
+        if (obj != nullptr) {
+            uint32_t b2 = lift_field<uint32_t>(self, 0x34);
+            if (b2 == 0) {
+                mem_00925134();
+            } else {
+                uint32_t e2 = lift_field<uint32_t>(self, 0x38);
+                uint32_t l2 = static_cast<uint32_t>(static_cast<int32_t>(e2 - b2) >> 2);
+                if (static_cast<uint32_t>(i) >= l2) {
+                    mem_00925134();
+                }
+            }
+
+            obj = lift_field<void**>(self, 0x34)[i];
+
+            uint32_t dst_begin = lift_field<uint32_t>(dst_vec, 0x4);
+            if (dst_begin == 0) {
+                mem_00925134();
+            } else {
+                uint32_t dst_end = lift_field<uint32_t>(dst_vec, 0x8);
+                uint32_t dst_len = static_cast<uint32_t>(static_cast<int32_t>(dst_end - dst_begin) >> 2);
+                if (static_cast<uint32_t>(i) >= dst_len) {
+                    mem_00925134();
+                }
+            }
+
+            using GetValFn = uint32_t (*)(void*);
+            void** vtable = *reinterpret_cast<void***>(obj);
+            GetValFn get_val = reinterpret_cast<GetValFn>(vtable[0]);
+            uint32_t val = get_val(obj);
+
+            uint32_t* dst_arr = lift_field<uint32_t*>(dst_vec, 0x4);
+            dst_arr[i] = val;
+        }
+    }
+}
+} // namespace lift_0065E8A0
