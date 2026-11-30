@@ -188,6 +188,7 @@ struct Object_Fields {
     // +0x304 int32_t                  field_0x304  (evidence: 0x004A9CE0)
     // +0x308 int32_t                  field_0x308  (evidence: 0x004A9CE0)
     // +0x340 uint8_t                  member_0x340  (evidence: 0x0040CE60)
+    // +0x394 unsigned int             kind  (evidence: 0x004D3A10)
     // +0xF88 uint8_t                  field_0xF88  (evidence: 0x0079D6D0)
 };
 } // namespace lifted_layout

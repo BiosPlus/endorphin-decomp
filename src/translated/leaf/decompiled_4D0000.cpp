@@ -1855,3 +1855,19 @@ void fn_004D0050(void* self) {
     }
 }
 } // namespace lift_004D0050
+
+// [0x004D3A10]
+namespace lift_004D3A10 {
+std::string* ext_005937B0(std::string* out, unsigned int kind);
+
+// @name Object::getKindName
+// @class Object
+// @summary Writes the name string for this object's kind (field +0x394) into out and returns out.
+// @field Object +0x394 unsigned int kind
+std::string* __fastcall sub_004D3A10(void* self, void* /*edx*/, std::string* out)
+{
+    unsigned int kind = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(self) + 0x394);
+    ext_005937B0(out, kind);
+    return out;
+}
+} // namespace lift_004D3A10
