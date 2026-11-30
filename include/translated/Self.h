@@ -319,6 +319,7 @@ struct Self_Fields {
     // +0xB4  void*                    field_0xB4  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  float                    field_0xb4  (evidence: 0x00630510) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint8_t[0x10]            field_0xb4  (evidence: 0x00581C00) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  void*                    field_0xb4  (evidence: 0x0072BE10) // CONFLICT: multiple definitions at +0xB4
     // +0xB8  uint32_t                 field_0xB8  (evidence: 0x00455D80) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint8_t                  field_0xB8  (evidence: 0x00406FC0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  void*                    field_0xB8  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0xB8
@@ -379,6 +380,7 @@ struct Self_Fields {
     // +0x11C uint8_t                  field_0x11c  (evidence: 0x004615B0) // CONFLICT: multiple definitions at +0x11C
     // +0x134 uint8_t                  field_0x134  (evidence: 0x0041BE00)
     // +0x13C int32_t                  dynamicArrayCount  (evidence: 0x006D3B90)
+    // +0x14C uint8_t                  field_0x14c  (evidence: 0x0072BE10)
     // +0x150 uint32_t                 field_0x150  (evidence: 0x00687230, 0x00687260, 0x00687280) // CONFLICT: multiple definitions at +0x150
     // +0x150 void*                    vtable_150  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x150
     // +0x154 uint32_t                 field_0x154  (evidence: 0x00697290) // CONFLICT: multiple definitions at +0x154
