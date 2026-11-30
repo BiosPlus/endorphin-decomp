@@ -5664,3 +5664,47 @@ void fn_004686A0(void* self, int32_t arg0) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_004686A0
+
+// [0x00468D60]
+namespace lift_00468D60 {
+// Known callee 0x00594000: returns the global int32 value (global object pointer).
+extern int32_t fn_00594000(void);
+#define ext_00594000 fn_00594000
+// Known callee 0x006A5C62: thunk_MFC80_ord_762, cdecl; takes a size, returns a fresh pointer.
+extern void* fn_006A5C62(uint32_t size);
+#define ext_006A5C62 fn_006A5C62
+// Known callee 0x0048F2F0: thiscall constructor (self, arg1, arg2, arg3).
+void* fn_0048F2F0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+#define ext_0048F2F0 fn_0048F2F0
+// Known callee 0x00666670: thiscall, one stack arg, callee-cleans.
+extern void ext_00666670(void* self, void* arg0);
+
+// @name Unknown::initFromGlobalIfChanged_00468D60
+// @class Unknown
+// @summary If the stored value at +0x15C of arg1 differs from arg2, allocates a 0x30 object, constructs it from arg2/arg1 and the global object's +0x26C value, then forwards the result to the handler at +0x38 of self.
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x15C uint32_t field_0x15C
+void fn_00468D60(void* self, uint32_t arg1, uint32_t arg2) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    uint8_t* global = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    const uint32_t globalValue = lift_field<uint32_t>(global, 0x26C);
+
+    uint8_t* src = static_cast<uint8_t*>(static_cast<void*>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(arg1))));
+    const uint32_t current = lift_field<uint32_t>(src, 0x15C);
+    if (current == arg2) {
+        return;
+    }
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x30);
+    if (allocated != nullptr) {
+        result = ext_0048F2F0(allocated, globalValue, arg2, arg1);
+    }
+
+    const uint32_t handlerAddr = lift_field<uint32_t>(obj, 0x38);
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
+}
+} // namespace lift_00468D60
