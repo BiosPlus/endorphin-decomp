@@ -5265,3 +5265,103 @@ void* __thiscall fn_004E9CB0(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_004E9CB0
+
+// [0x004ED490] sub_004ED490 (308 bytes)
+namespace lift_004ED490 {
+// Callee 0x004E76B0: pivot-selection step (sorts first/mid/last-1 with a sorting network or ninther).
+// Caller pushes four values: out, first, last, cmp. Results: out[0] = P (pivot run begin), out[1] = Q (pivot run end).
+extern void ext_004E76B0(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t cmp);
+
+// @name partitionAroundMidPivot_004ED490
+// @summary Three-way partition of [first,last) around the median pivot; writes the equal-to-pivot range [P,Q) to out[0], out[1].
+void fn_004ED490(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t cmp) {
+    // P: pivot position (mid), Q: end of equal run, I: scan pointer, J: right-side scan pointer.
+    uint32_t* P = first + (last - first) / 2;
+    ext_004E76B0(first, P, last - 1, cmp);
+    uint32_t* Q = P + 1;
+
+    // Extend equal run leftward while P[-1] == *P.
+    if (first < P) {
+        do {
+            if (P[-1] != *P) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Extend equal run rightward while *Q == *P.
+    while (Q < last) {
+        if (*Q != *P) break;
+        ++Q;
+    }
+
+    uint32_t* I = Q;
+    uint32_t* J = P;
+
+    for (;;) {
+        // Scan I upward: skip greater, stop on less, swap equal into the run.
+        while (I < last) {
+            if (*I > *P) { ++I; continue; }
+            if (*I < *P) break;
+            uint32_t t = *Q;
+            *Q = *I;
+            *I = t;
+            ++Q;
+            ++I;
+        }
+
+        // Scan J downward: skip less, stop on greater, swap equal into the run.
+        while (first < J) {
+            if (*P > J[-1]) { --J; continue; }
+            if (*P < J[-1]) break;
+            uint32_t t = P[-1];
+            P[-1] = J[-1];
+            J[-1] = t;
+            --P;
+            --J;
+        }
+
+        if (J == first) {
+            if (I == last) break;
+            if (Q != I) {
+                uint32_t t = *P;
+                *P = *Q;
+                *Q = t;
+            }
+            {
+                uint32_t t = *P;
+                *P = *I;
+                *I = t;
+            }
+            ++P;
+            ++Q;
+            ++I;
+            continue;
+        }
+
+        --J;
+        if (I != last) {
+            uint32_t t = *I;
+            *I = *J;
+            *J = t;
+            ++I;
+            continue;
+        }
+
+        --P;
+        if (J != P) {
+            uint32_t t = *P;
+            *P = *J;
+            *J = t;
+        }
+        {
+            uint32_t t = *P;
+            *P = Q[-1];
+            Q[-1] = t;
+        }
+        --Q;
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_004ED490
