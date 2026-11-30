@@ -4618,3 +4618,50 @@ void Unknown_registerNetworkConnectorData_005220C0()
     ext_006790C0(container, &a, &b);
 }
 } // namespace lift_005220C0
+
+// [0x0052AD00]
+namespace lift_0052AD00 {
+// Known callee 0x0052EC10: SearchableMap<Material, GetNameFromAttribute<Material>>::vfunc_0 (map lookup; returns null when key is missing)
+extern void* ext_0052EC10(void* self, const void* key);
+// Known callee 0x0052A310: InitOnceStringGlobal_0052A310 (one-time guarded initializer for global string at 0x00AEDC0C)
+extern void* ext_0052A310(void* str);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (builds exception-style object at self from two string args)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException)
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+
+// @name Unknown::lookupOrThrow_0052AD00
+// @class Unknown
+// @summary Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.
+// @field Unknown +0x04 void* field_0x04
+void* fn_0052AD00(void* self, const void* key) {
+    void* found = ext_0052EC10(static_cast<char*>(self) + 0x04, key);
+    if (found != nullptr) {
+        return found;
+    }
+
+    // IAT slots for the original std::string ctor/dtor calls; replaced by a real std::string.
+    extern void* mem_00924FE4;
+    extern void* mem_00924FF4;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string name(reinterpret_cast<const char*>(0x00928CE0));
+    void* second = ext_0052EC10(static_cast<char*>(self) + 0x04, &name);
+    if (second != nullptr) {
+        return second;
+    }
+
+    // Original: ext_0052A310 leaves its stack arg (&name) in place, then ext_0041FF30 receives
+    // (init_result, &name) as its two stack args.
+    void* globalStr = ext_0052A310(&name);
+
+    // Exception-style object built in the frame; size not recovered from the asm.
+    unsigned char exc[0x20] = {};
+    ext_0041FF30(exc, globalStr, &name);
+
+    // Throw via the CRT thunk; 0x009D3748 is the ThrowInfo for this exception.
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(0x009D3748));
+    return nullptr;
+}
+} // namespace lift_0052AD00
