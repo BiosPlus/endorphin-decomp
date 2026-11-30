@@ -4773,3 +4773,48 @@ void fn_005FB570(void* self, const char* name) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
 }
 } // namespace lift_005FB570
+
+// [0x005FB4C0] sub_005FB4C0 (165 bytes)
+namespace lift_005FB4C0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// The call site at 0x005FB4F8 pushes no stack argument, so this is declared self-only.
+extern DWORD __thiscall ext_0067A670(void* self);
+
+// Static-init guard word (bit 0 = initialized/initializing).
+extern DWORD mem_00B468E8;
+// Function-local static object at 0x00B468E4 (its first DWORD is a vtable pointer).
+extern BYTE mem_00B468E4;
+// MSVCP80 IAT slots, called through the pointer (thiscall).
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s); // std::string::basic_string(const char*)
+extern void (__thiscall* mem_00924FF4)(void* self);               // std::string::~basic_string
+
+// @name Unknown::InsertNameIntoSortedVectorOrThrow_005FB4C0
+// @class Unknown
+// @summary Copies name into the sorted vector held at +0x00 and throws the static exception object if the name is already present.
+// @field Unknown +0x00 void* sortedVector
+void fn_005FB4C0(void* self, const char* name) {
+    // One-time construction of the static object: ctor, then vtable store.
+    if ((mem_00B468E8 & 1) == 0) {
+        mem_00B468E8 |= 1;
+        (void)ext_0067A670(&mem_00B468E4);
+        lift_field<DWORD>(&mem_00B468E4, 0) = 0x0096CD74u;
+    }
+
+    // Temporary std::string built from name (MSVC std::string<char> layout is 0x18 bytes on x86).
+    alignas(4) BYTE tempString[0x18] = {};
+    mem_00924FE4(tempString, name);
+
+    void* sortedVector = lift_field<void*>(self, 0);
+    const void* excObj = &mem_00B468E4;
+
+    try {
+        (void)ext_00475960(sortedVector, tempString, reinterpret_cast<const void*>(&excObj), true);
+    } catch (...) {
+        mem_00924FF4(tempString);
+        throw;
+    }
+    mem_00924FF4(tempString);
+}
+} // namespace lift_005FB4C0
