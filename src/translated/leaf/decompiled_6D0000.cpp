@@ -8312,3 +8312,67 @@ void fn_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) {
     append_child_value(child2, arr_holder, arg2);
 }
 } // namespace lift_006D7ED0
+
+// [0x006D66D0]
+namespace lift_006D66D0 {
+// @name Unknown::CopyTo_006D66D0
+// @class Unknown
+// @summary Clears and frees the destination's element array at +0xF0, deep-copies elements from this+0x150/+0x160, copies two sub-objects, and copies 11 byte flags to destination slots.
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x150 int32_t field_0x150
+// @field Unknown +0x160 void** field_0x160
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x1B8 uint8_t[11] field_0x1B8
+
+
+extern void __thiscall ext_006B9D70(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006F9BE0(void* self, void* other);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_0072CEF0(uint8_t* self, int32_t index, uint8_t value);
+
+extern void __thiscall fn_006D66D0(void* self, void* dst) {
+    uint8_t* src_bytes = static_cast<uint8_t*>(self);
+    uint8_t* dst_bytes = static_cast<uint8_t*>(dst);
+    uint8_t* dst_arr = dst_bytes + 0xF0;
+
+    uint32_t dst_count = *reinterpret_cast<uint32_t*>(dst_arr);
+    while (dst_count != 0) {
+        void** buf = *reinterpret_cast<void***>(dst_arr + 0x10);
+        --dst_count;
+        void* elem = buf[dst_count];
+        if (elem != nullptr) {
+            uint8_t* elem_bytes = static_cast<uint8_t*>(elem);
+            ext_006B9D70(elem_bytes + 0x98);
+            ext_006B9D70(elem_bytes + 0x4C);
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+
+    ext_006D2250(dst_arr);
+
+    int32_t src_count = *reinterpret_cast<int32_t*>(src_bytes + 0x150);
+    for (int32_t i = 0; i < src_count; ++i) {
+        void* mem = ext_006A5C62(0x118);
+        void* copied = nullptr;
+        if (mem != nullptr) {
+            void** src_buf = *reinterpret_cast<void***>(src_bytes + 0x160);
+            copied = ext_006F9BE0(mem, src_buf[i]);
+        }
+        int32_t insert_idx = *reinterpret_cast<int32_t*>(dst_arr);
+        ext_006D2170(dst_arr, insert_idx, &copied);
+    }
+
+    ext_006B9E60(dst_bytes + 0x108, src_bytes + 0x16C);
+    ext_006B9E60(dst_bytes + 0x15C, src_bytes + 0x104);
+
+    static constexpr int32_t kSlotIndices[11] = {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11};
+    for (int32_t i = 0; i < 11; ++i) {
+        ext_0072CEF0(dst_bytes, kSlotIndices[i], src_bytes[0x1B8 + i]);
+    }
+}
+} // namespace lift_006D66D0
