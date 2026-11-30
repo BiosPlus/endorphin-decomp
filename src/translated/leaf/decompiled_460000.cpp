@@ -5527,3 +5527,28 @@ bool __thiscall fn_00462860(void* self, const std::string& other) {
     return ext_00664B20(&copy, &name);
 }
 } // namespace lift_00462860
+
+// [0x00462BA0]
+namespace lift_00462BA0 {
+extern DWORD __thiscall ext_00447530(void* self, DWORD arg);
+extern DWORD __thiscall ext_004629E0(void* self, void* arg1, uint32_t arg2);
+extern DWORD __thiscall ext_00462860(void* self, void* str);
+extern DWORD mem_00924FF0;
+
+// @name Handler::checkAndDispatch
+// @class Handler
+// @summary Checks the string against this->field_0x00 via two callbacks; if both pass, forwards the string to ext_004629E0 with a value from the sub-object.
+// @field Handler +0x00 void* callbackTarget
+// @field Handler +0x04 void* subObject
+void __thiscall sub_00462BA0(void* self, void* str)
+{
+    typedef const char* (__thiscall *CStrFn)(void*);
+    CStrFn c_str = *(CStrFn*)&mem_00924FF0;
+
+    if ((uint8_t)ext_00462860(self, str) == 0) return;
+    void* target = *(void**)self;
+    if ((uint8_t)ext_00447530(target, (DWORD)(uintptr_t)c_str(str)) == 0) return;
+    char* sub = *(char**)((char*)self + 4);
+    ext_004629E0(self, str, *(DWORD*)(sub + 8));
+}
+} // namespace lift_00462BA0

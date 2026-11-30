@@ -8,7 +8,7 @@
 // Recovered field layout for Handler:
 namespace lifted_layout {
 struct Handler_Fields {
-    // +0x0   void*                    callbackTarget  (evidence: 0x00462BE0)
-    // +0x4   void*                    subObject  (evidence: 0x00462BE0)
+    // +0x0   void*                    callbackTarget  (evidence: 0x00462BA0, 0x00462BE0)
+    // +0x4   void*                    subObject  (evidence: 0x00462BA0, 0x00462BE0)
 };
 } // namespace lifted_layout
