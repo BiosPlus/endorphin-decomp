@@ -4680,3 +4680,14 @@ void sub_007B4F10() {
     (void)not_code;
 }
 } // namespace lift_007B4F10
+
+// [0x007B8860]
+namespace lift_007B8860 {
+// @name sub_007B8860
+// @summary Data table misidentified as code (no return instruction)
+
+void sub_007B8860() {
+    volatile int not_code = 0;
+    (void)not_code;
+}
+} // namespace lift_007B8860
