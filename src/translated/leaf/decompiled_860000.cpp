@@ -2362,3 +2362,65 @@ int __cdecl fn_008688E0(uint8_t* state, int32_t blockCount)
     return 0;
 }
 } // namespace lift_008688E0
+
+// [0x008683F0] sub_008683F0 (288 bytes)
+namespace lift_008683F0 {
+// Known callee 0x00867850: clampInt32InPlace (Clamps a signed 32-bit integer in-place to the inclusive range [min_val, max_val].)
+extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val);
+extern int32_t mem_00BC70E0;
+extern uint32_t mem_00AB9624;
+extern void* mem_00BC70BC;
+extern int32_t mem_00BC6578;
+extern void* mem_00BC70F4;
+
+// @name retryTaggedObjectQuery
+// @summary Clamps arg3 to [1,5], queries a buffer of 200000*n bytes through two IAT calls, and returns 1 when obj's tag at +0x00 is 0x802A, +0xDA equals w, and +0x22 <= 0x16 (retrying otherwise); returns 0 on failure.
+// @field Object +0x00 uint16_t field_0x00
+// @field Object +0x22 uint16_t field_0x22
+// @field Object +0x26 uint16_t field_0x26
+// @field Object +0x2A uint16_t field_0x2A
+// @field Object +0xDA uint16_t field_0xDA
+int32_t __cdecl fn_008683F0(void* obj, uint16_t w, int32_t p3, [[maybe_unused]] int32_t p4,
+                            [[maybe_unused]] int32_t p5, int32_t n) {
+    using StdcallCall5 = int32_t(__stdcall*)(int32_t, void*, int32_t, int32_t, void*);
+    using StdcallCall6 = int32_t(__stdcall*)(int32_t, void*, int32_t, int32_t, void*, void*);
+
+    lift_field<uint16_t>(obj, 0x26) = 8;
+    lift_field<uint16_t>(obj, 0x2A) = 0;
+
+    for (;;) {
+        // Stack slots used as out-parameters by the IAT calls below.
+        int32_t a14 = 0;
+        int32_t size18 = 0;
+        int32_t cnt1C = 1;
+        int32_t out10 = 0;
+
+        ext_00867850(&p3, 1, 5);
+
+        size18 = static_cast<int32_t>(static_cast<uint32_t>(mem_00AB9624) *
+                                      static_cast<uint32_t>(n) * 1000u);
+
+        const int32_t r2 = (*reinterpret_cast<StdcallCall5*>(&mem_00BC70BC))(
+            mem_00BC70E0 + 1, &cnt1C, 0, 0, &a14);
+        if (r2 == 0) {
+            return 0;
+        }
+        (void)size18;
+
+        const int32_t r = (*reinterpret_cast<StdcallCall6*>(&mem_00BC70F4))(
+            mem_00BC70E0, obj, 0x5FA, 0, &mem_00BC6578, &out10);
+
+        // Upper 16 bits of r must be zero; -1 also has them set, so it returns 0 here too.
+        if ((static_cast<uint32_t>(r) & 0xFFFF0000u) != 0) {
+            return 0;
+        }
+
+        if (lift_field<uint16_t>(obj, 0x00) == 0x802A &&
+            lift_field<uint16_t>(obj, 0xDA) == w &&
+            lift_field<uint16_t>(obj, 0x22) <= 0x16) {
+            return 1;
+        }
+        // Otherwise retry the whole sequence.
+    }
+}
+} // namespace lift_008683F0
