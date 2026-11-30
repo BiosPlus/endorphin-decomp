@@ -3524,3 +3524,124 @@ void fn_007DC8F0(int32_t arg1, const char* arg2, const char* arg3, int32_t arg4,
     }
 }
 } // namespace lift_007DC8F0
+
+// [0x007DC600] sub_007DC600 (359 bytes)
+namespace lift_007DC600 {
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern uint32_t ext_007C7000(void* self);
+// Compiler boilerplate: stack probe for the frame (referenced, not called).
+extern void ext_006A6EC0();
+// Known callee 0x007C6F60: offsetBy0x44 (Returns the first argument offset by 0x44 bytes.)
+extern uint32_t ext_007C6F60(void* self);
+// Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
+extern uint32_t ext_007C6F70(void* self);
+// Known callee 0x007DEB50: mat4MulColumnMajor_007DEB50 (out = a * b, column-major 4x4 float matrices.)
+extern void ext_007DEB50(float* out, const float* a, const float* b);
+// Known callee 0x007F6690: CallLookupResultWithOutParam (stores arg0 through out-pointer arg3, looks up a handler from arg0, calls it with (arg0, arg1, arg2, out) if found; returns 0 otherwise.)
+extern uint32_t ext_007F6690(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t* out);
+// Compiler boilerplate: stack-cookie check tail (referenced, not called).
+extern void ext_006A745E();
+// Rdata: float constant 0x7F7FFFFF (FLT_MAX) and double constant at 0x0092C180.
+extern const uint32_t mem_0099D148;
+extern const double mem_0092C180;
+// Compiler boilerplate: stack cookie (referenced, not used).
+extern const uint32_t mem_00AA7E40;
+
+// @name hitTestNodeListIntoRecord_007DC600
+// @class Node
+// @summary Copies the first 0x80 bytes of self into a local frame, walks the node chain at self+0x78 (via the NodeList at *(self+0x44)); for each flagged node it copies the node's first 0x38 bytes over frame+0x44, computes a column-major product into scratch, and calls sub_007F6690 on the frame. On a hit, if obj.+0x1c exceeds the returned record's +0x1c, the record is copied into obj and obj.+0x00 is set to self. Returns 0 if obj.+0x1c equals the double constant mem_0092C180, else 1.
+// @field Node +0x04 float* matrix
+// @field Node +0x2c Node* nextChild
+// @field Node +0x44 NodeList* list
+// @field Node +0x48 float* matrix
+// @field Node +0x78 Node* childList
+// @field NodeList +0x10 float* matrices
+// @field NodeList +0x14 int32_t* flags
+// @field NodeList +0x1c int32_t count
+// @field Record +0x00 uint32_t owner
+// @field Record +0x04 float field_0x04
+// @field Record +0x08 float field_0x08
+// @field Record +0x0c float field_0x0c
+// @field Record +0x10 float field_0x10
+// @field Record +0x14 float field_0x14
+// @field Record +0x18 float field_0x18
+// @field Record +0x1c float field_0x1c
+int fn_007DC600(void* self, uint32_t arg1, uint32_t arg2, void* obj) {
+    // Boilerplate frame probe and stack-cookie check are not part of the logic.
+    (void)&ext_006A6EC0;
+    (void)&mem_00AA7E40;
+    (void)&ext_006A745E;
+
+    // Scratch matrix (16 floats, 16-byte aligned) for the column-major product.
+    alignas(16) float scratch[16];
+    float* const bufA = scratch;
+
+    // Local 0x80-byte frame copy of self. Its tail [0x44, 0x80) is overwritten
+    // by the per-node copy below, exactly as the original frame aliases it.
+    alignas(16) unsigned char frame[0x80];
+
+    // Output record filled by ext_007F6690 (only +0x04..+0x1c are consumed).
+    alignas(16) uint32_t outRec[8] = {};
+
+    unsigned char* const list = reinterpret_cast<unsigned char*>(
+        static_cast<uintptr_t>(ext_007C7000(self)));
+    unsigned char* const P = reinterpret_cast<unsigned char*>(
+        static_cast<uintptr_t>(ext_007C6F60(self)));
+    (void)ext_007C6F70(self);
+
+    const float flt_max = std::bit_cast<float>(mem_0099D148);
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(obj) + 0x1c) = flt_max;
+
+    std::memcpy(frame, self, sizeof(frame));
+
+    unsigned char* node = *reinterpret_cast<unsigned char**>(P + 0x34);
+
+    for (int32_t i = 0;
+         i < *reinterpret_cast<int32_t*>(list + 0x1c);
+         ++i) {
+        int32_t* const flags = *reinterpret_cast<int32_t**>(list + 0x14);
+        if (flags[i] != 0) {
+            // Node copy: first 0x38 bytes of node land at frame+0x44.
+            std::memcpy(frame + 0x44, node, 0x38);
+
+            float** const frameMatrix = reinterpret_cast<float**>(frame + 0x48);
+            if (*frameMatrix == nullptr) {
+                *frameMatrix = bufA;
+
+                float* const mats = *reinterpret_cast<float**>(list + 0x10);
+                float* const b = reinterpret_cast<float*>(
+                    reinterpret_cast<unsigned char*>(mats) +
+                    static_cast<std::size_t>(i) * 64u);
+                const float* const a = *reinterpret_cast<const float**>(P + 0x04);
+                ext_007DEB50(bufA, a, b);
+            }
+
+            const uint32_t hit = ext_007F6690(
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame)),
+                arg1, arg2, outRec);
+            if (hit != 0) {
+                const float* const rec = reinterpret_cast<const float*>(outRec);
+                const float objF1c = *reinterpret_cast<float*>(
+                    static_cast<unsigned char*>(obj) + 0x1c);
+                if (objF1c > rec[0x1c / 4]) {
+                    unsigned char* const o = static_cast<unsigned char*>(obj);
+                    *reinterpret_cast<float*>(o + 0x10) = rec[0x10 / 4];
+                    *reinterpret_cast<float*>(o + 0x14) = rec[0x14 / 4];
+                    *reinterpret_cast<float*>(o + 0x18) = rec[0x18 / 4];
+                    *reinterpret_cast<float*>(o + 0x04) = rec[0x04 / 4];
+                    *reinterpret_cast<float*>(o + 0x08) = rec[0x08 / 4];
+                    *reinterpret_cast<float*>(o + 0x0c) = rec[0x0c / 4];
+                    *reinterpret_cast<uint32_t*>(o + 0x00) =
+                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+                    *reinterpret_cast<float*>(o + 0x1c) = rec[0x1c / 4];
+                }
+            }
+        }
+        node = *reinterpret_cast<unsigned char**>(node + 0x2c);
+    }
+
+    const float finalF1c = *reinterpret_cast<float*>(
+        static_cast<unsigned char*>(obj) + 0x1c);
+    return (static_cast<double>(finalF1c) == mem_0092C180) ? 0 : 1;
+}
+} // namespace lift_007DC600
