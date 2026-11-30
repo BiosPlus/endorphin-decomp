@@ -46,6 +46,7 @@ struct Container_Fields {
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00517230, 0x00679770) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t**                field_0x14  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    nodeSlot  (evidence: 0x00783FD0) // CONFLICT: multiple definitions at +0x14
     // +0x18  void**                   begin  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                end  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t*                 field_0x18  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x18
@@ -61,6 +62,7 @@ struct Container_Fields {
     // +0x24  uint8_t[12]              checked_vector  (evidence: 0x0047B1E0)
     // +0x28  uint32_t*                begin  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    bufA_begin  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x28
+    // +0x28  int32_t*                 idToIndexTable  (evidence: 0x00783FD0) // CONFLICT: multiple definitions at +0x28
     // +0x2C  void*                    bufA_end  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t*                end  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x2C
     // +0x30  void*                    bufA_cap  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x30

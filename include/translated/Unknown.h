@@ -1851,7 +1851,7 @@ struct Unknown_Fields {
     // +0x40  float                    field_0x40  (evidence: 0x004E3A30, 0x00505770, 0x00506270, 0x00506570, 0x0051CCC0, 0x0051CD30, 0x0053C4C0, 0x00543C00, 0x0055CD10, 0x005CFAE0, 0x005DC650, 0x00622B40, 0x00627970, 0x006296D0, 0x0062CF60, 0x0062CFA0, 0x0063D950, 0x0063D970, 0x0063DB50, 0x0063DDF0, 0x007CAF70, 0x007CCAB0, 0x007D48A0, 0x007D8590, 0x007D8EB0) // CONFLICT: multiple definitions at +0x40
     // +0x40  float*                   field_0x40  (evidence: 0x00802D40) // CONFLICT: multiple definitions at +0x40
     // +0x40  float[4]                 field_0x40  (evidence: 0x007C9D80, 0x007CAF70) // CONFLICT: multiple definitions at +0x40
-    // +0x40  int32_t                  field_0x40  (evidence: 0x005343A0, 0x0070CED0) // CONFLICT: multiple definitions at +0x40
+    // +0x40  int32_t                  field_0x40  (evidence: 0x005343A0, 0x0070CED0, 0x00783FD0) // CONFLICT: multiple definitions at +0x40
     // +0x40  std::string              field_0x40  (evidence: 0x00558920) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint16_t                 field_0x40  (evidence: 0x007AF200, 0x007AF500, 0x007BF6D0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint32_t                 field_0x40  (evidence: 0x004135C0, 0x004622F0, 0x0048F870, 0x004919B0, 0x004E7F30, 0x004EF310, 0x005072E0, 0x00510B00, 0x00518080, 0x0051C640, 0x00534E60, 0x005B51E0, 0x0063F960, 0x00665DC0, 0x006738D0, 0x00673D00, 0x0067FA00, 0x006C3F10, 0x006CA140, 0x006CE720, 0x006CE800, 0x006DEC60, 0x007C9270, 0x007DCB00) // CONFLICT: multiple definitions at +0x40
@@ -1875,6 +1875,7 @@ struct Unknown_Fields {
     // +0x41  uint8_t                  field_0x41  (evidence: 0x006AD1D0, 0x006AD2E0, 0x006B2AF0) // CONFLICT: multiple definitions at +0x41
     // +0x42  uint16_t                 field_0x42  (evidence: 0x007AF500)
     // +0x44  float field_0x44         (bulk-copied)  (evidence: 0x00506310) // CONFLICT: multiple definitions at +0x44
+    // +0x44  int32_t                  bitId  (evidence: 0x00783FD0) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint32_t                 cached_begin  (evidence: 0x0062B2E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  MemoryChunk              chunk  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x44
     // +0x44  void**                   elemData  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x44

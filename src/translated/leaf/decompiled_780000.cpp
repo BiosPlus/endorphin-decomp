@@ -5397,3 +5397,90 @@ void fn_007842E0(void* self, void* edx_unused, void* arg0) {
     table[key] = 0;
 }
 } // namespace lift_007842E0
+
+// [0x00783FD0] sub_00783FD0 (320 bytes)
+namespace lift_00783FD0 {
+// Known callee 0x00784160: sub_00784160 (Auto-lifted identical-shape clone of 0x00784110 (Container::processFlaggedChildren).)
+extern void __fastcall ext_00784160(void* self, void* edx, void* other);
+// Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
+extern void __fastcall ext_007ADDF0(void* self);
+// Known callee 0x007AD5E0: PoolAllocator::reallocateCopyOnShared_007AD5E0 (Copy-on-write reallocation: if the object referenced by the slot at self has refcount > 1, allocates a new block from the global pool sized 4*count+0xc, copies the old block into it, drops the old refcount (releasing it when it reaches zero), and stores the new block in the slot with refcount 1.)
+extern void __fastcall ext_007AD5E0(void* self);
+extern int mem_00B6167C;
+
+// @name Container::releaseChildBitmapSlot
+// @class Container
+// @summary Clears the child's id bit in the slot-block bitmap (copy-on-write as needed), zeroes the id->index table entry, and resets the child's id fields.
+// @field Container +0x14 void* nodeSlot
+// @field Container +0x28 int32_t* idToIndexTable
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 int32_t bitId
+void fn_00783FD0(void* self, void* other) {
+    const int32_t key = lift_field<int32_t>(other, 0x44);
+
+    ext_00784160(self, nullptr, other);
+    lift_field<int32_t>(other, 0x40) = 0;
+    lift_field<int32_t>(other, 0x44) = -1;
+
+    void* arr = lift_field<void*>(self, 0x14);   // slot holding the block pointer
+    void* blk0 = lift_field<void*>(arr, 0);
+    int32_t i = (blk0 ? lift_field<int32_t>(blk0, 4) : 0) - 1;
+    const int32_t shift = mem_00B6167C & 31;
+    const int32_t w = key >> shift;
+
+    char* slot = nullptr;
+    bool found = false;
+    for (; i >= 0; --i) {
+        slot = static_cast<char*>(blk0) + 0xc + 4 * static_cast<ptrdiff_t>(i);
+        void* e = *reinterpret_cast<void**>(slot);
+        if (!e) {
+            continue;
+        }
+        const int32_t rel = w - lift_field<int32_t>(e, 0);
+        if (rel < 0) {
+            continue;
+        }
+        if (rel < lift_field<int32_t>(e, 4)) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        int32_t* table = lift_field<int32_t*>(self, 0x28);
+        table[key] = 0;
+        return;
+    }
+
+    const int32_t rel = w - lift_field<int32_t>(*reinterpret_cast<void**>(slot), 0);
+    lift_field<int32_t>(arr, 4) = -1;
+
+    void* e = *reinterpret_cast<void**>(slot);
+    const uint32_t word = lift_field<uint32_t>(e, 0xc + 4 * static_cast<ptrdiff_t>(rel));
+    const uint32_t bit = 1u << (key & 31);
+    const uint32_t newWord = word & ~bit;
+    if (newWord == word) {
+        int32_t* table = lift_field<int32_t*>(self, 0x28);
+        table[key] = 0;
+        return;
+    }
+
+    // Copy-on-write the block held in the slot.
+    if (blk0 && lift_field<int32_t>(blk0, 8) > 1) {
+        ext_007ADDF0(arr);
+        void* blk1 = lift_field<void*>(arr, 0);
+        slot = static_cast<char*>(blk1) + 0xc + 4 * static_cast<ptrdiff_t>(i);
+    }
+
+    // Copy-on-write the entry held in the slot.
+    if (lift_field<int32_t>(*reinterpret_cast<void**>(slot), 8) > 1) {
+        ext_007AD5E0(slot);
+    }
+
+    void* e2 = *reinterpret_cast<void**>(slot);
+    lift_field<uint32_t>(e2, 0xc + 4 * static_cast<ptrdiff_t>(rel)) = newWord;
+
+    int32_t* table = lift_field<int32_t*>(self, 0x28);
+    table[key] = 0;
+}
+} // namespace lift_00783FD0
