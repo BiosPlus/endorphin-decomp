@@ -5168,3 +5168,57 @@ uint8_t* __thiscall fn_0051E1E0(void* self, uint32_t key) {
     return nullptr;
 }
 } // namespace lift_0051E1E0
+
+// [0x00516890] (232 bytes)
+namespace lift_00516890 {
+extern bool __thiscall ext_00515B20(void* self);
+extern void __thiscall ext_0066A720(void* self, uint32_t count);
+extern void __thiscall ext_005172A0(void* self, void* arg);
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_0066A760(void* self);
+
+extern uint32_t mem_00987B44;
+extern int mem_00924E90; // std::endl
+extern int mem_00924FA0; // std::cout
+extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)
+extern int mem_00924E50; // basic_ostream<char>::operator<<(double) (thiscall)
+extern int mem_00924E98; // basic_ostream<char>::operator<<(ostream& (*)(ostream&)) (thiscall)
+
+// @name Unknown::LogIndexedObjectInfo_00516890
+// @class Unknown
+// @summary Selects the indexed object at +0x10, collects info into a counted buffer, and prints it with the index and double at +0x20 to std::cout.
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 void* field_0x10
+void __thiscall fn_00516890(void* self) {
+    if (!ext_00515B20(self)) {
+        return;
+    }
+
+    using ShiftIntFn    = void*(__thiscall*)(void* os, int value);
+    using ShiftDoubleFn = void*(__thiscall*)(void* os, double value);
+    using ShiftManipFn  = void*(__thiscall*)(void* os, void* manip);
+
+    alignas(8) uint8_t buf[0x10];
+    ext_0066A720(buf, mem_00987B44);
+
+    void* obj = lift_field<void*>(self, 0x10);
+    ext_005172A0(obj, buf);
+
+    double val = lift_field<double>(obj, 0x20);
+    int idx = static_cast<int>(lift_field<uint32_t>(self, 0x0C));
+
+    void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    void* endl_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+
+    void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00951EA4));
+    os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, idx);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00951EBC));
+    os = reinterpret_cast<ShiftDoubleFn>(static_cast<uintptr_t>(mem_00924E50))(os, val);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00951EC8));
+    os = reinterpret_cast<ShiftManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, endl_ptr);
+    os = ext_00435D00(os, *reinterpret_cast<const char* const*>(buf));
+    reinterpret_cast<ShiftManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, endl_ptr);
+
+    ext_0066A760(buf);
+}
+} // namespace lift_00516890
