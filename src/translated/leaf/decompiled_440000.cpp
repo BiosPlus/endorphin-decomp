@@ -6091,3 +6091,63 @@ void fn_0044C030(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     ext_00530820(subObj, a1, a2, a3);
 }
 } // namespace lift_0044C030
+
+// [0x0044FB70] sub_0044FB70 (289 bytes)
+namespace lift_0044FB70 {
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x0040EF90: sub_0040EF90 (Destructor tail-call: restores vtable and tail-calls base dtor.)
+extern void ext_0040EF90(void* self);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x006A5EFC: thunk_MFC80_ord_741 (IAT jump thunk forwarding to MFC80!ord_741.)
+extern void ext_006A5EFC(void* self);
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E(void* self);
+// MSVCP80 IAT slot 0x00924FF4: std::basic_string<char> destructor (thiscall, this in ECX).
+extern void* mem_00924FF4;
+
+// @name Unknown::initSubobjectsAndDestroyMembers
+// @class Unknown
+// @summary Constructor-style body for a large object: installs vtables at +0x00, +0x3B4 and +0x3BC, tears down
+// the subobjects at +0x340, +0x2CC, +0x278, +0x224, +0x1D0, +0x17C, +0x128, +0xD4 (MFC80 members), the three
+// std::string members at +0xB0, +0x94, +0x78, then calls the MFC80 thunk on self. The SEH frame push/restore
+// (fs:[0] chain) and the exception-state slot writes from the original asm are not modeled.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x3B4 uint32_t field_0x3B4
+// @field Unknown +0x3BC uint32_t field_0x3BC
+void fn_0044FB70(void* self) {
+    auto at = [self](ptrdiff_t off) -> void* {
+        return static_cast<uint8_t*>(self) + off;
+    };
+
+    // Primary vtable.
+    lift_field<uint32_t>(self, 0x00) = 0x009357CCu;
+
+    // Subobject at +0x3BC: vtable store, then MFC80 thunk on that subobject.
+    lift_field<uint32_t>(self, 0x3BC) = 0x0092A23Cu;
+    ext_006A5FF2(at(0x3BC));
+
+    // Subobject at +0x3B4: vtable store, then MFC80 thunk on that subobject.
+    lift_field<uint32_t>(self, 0x3B4) = 0x0092A23Cu;
+    ext_006A5FF2(at(0x3B4));
+
+    // Member cleanups (thiscall dtors on subobjects).
+    ext_0040EF90(at(0x340));
+    ext_0040EF90(at(0x2CC));
+    ext_006A5F38(at(0x278));
+    ext_006A5EFC(at(0x224));
+    ext_006A5EFC(at(0x1D0));
+    ext_006A5EFC(at(0x17C));
+    ext_006A5EFC(at(0x128));
+    ext_006A5EFC(at(0xD4));
+
+    // std::string members via the MSVCP80 IAT slot.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(at(0xB0));
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(at(0x94));
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(at(0x78));
+
+    // Final MFC80 thunk on self.
+    ext_006A5F6E(self);
+}
+} // namespace lift_0044FB70
