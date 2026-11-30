@@ -3302,3 +3302,20 @@ uint64_t sub_00859360(uint64_t a, uint64_t b) {
     return a * b;
 }
 } // namespace lift_00859360
+
+// [0x0085D510]
+namespace lift_0085D510 {
+// @name memsetBytes
+// @summary Fills a memory buffer with a byte value for a given count.
+
+
+void __cdecl sub_0085D510(uint8_t* dst, uint8_t val, uint32_t count) {
+    if (count == 0) {
+        return;
+    }
+    uint8_t* p = dst;
+    for (uint32_t i = 0; i < count; ++i) {
+        *p++ = val;
+    }
+}
+} // namespace lift_0085D510
