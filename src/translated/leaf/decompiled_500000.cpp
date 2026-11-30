@@ -8463,3 +8463,69 @@ void fn_00509C90(void* first, int32_t hole, int32_t top, Entry36 value) {
     ext_00508790(&value);
 }
 } // namespace lift_00509C90
+
+// [0x005069B0] sub_005069B0 (204 bytes)
+namespace lift_005069B0 {
+// Known callee 0x0049ECB0: destroyEntryRange (Walks [begin,end) in 0x24-byte entries; calls vtable slot 30 on each non-null object at +0x20, then destroys the std::string at +0x00.)
+// Called cdecl with four stack args (begin, end, this+0x10 / this, ...); caller pops them.
+extern void ext_0049ECB0();
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C();
+
+// @name Unknown::resetEntryBuffers
+// @class Unknown
+// @summary Frees the pointer at +0x34 and +0x24, destroys and frees the 0x24-byte entry ranges at +0x14/+0x18 and +0x04/+0x08, then nulls all those slots.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3C void* field_0x3C
+void fn_005069B0(void* self) {
+    using DestroyRangeFn = void (*)(void* begin, void* end, void* arg2, void* arg3);
+    using ReleaseFn = void (*)(void* p);
+    const auto destroyRange = reinterpret_cast<DestroyRangeFn>(&ext_0049ECB0);
+    const auto release = reinterpret_cast<ReleaseFn>(&ext_006A5C5C);
+
+    // Single-pointer slot at +0x34 (+0x38, +0x3C cleared).
+    if (void* p = lift_field<void*>(self, 0x34); p != nullptr) {
+        release(p);
+    }
+    lift_field<void*>(self, 0x34) = nullptr;
+    lift_field<void*>(self, 0x38) = nullptr;
+    lift_field<void*>(self, 0x3C) = nullptr;
+
+    // Single-pointer slot at +0x24 (+0x28, +0x2C cleared).
+    if (void* p = lift_field<void*>(self, 0x24); p != nullptr) {
+        release(p);
+    }
+    lift_field<void*>(self, 0x24) = nullptr;
+    lift_field<void*>(self, 0x28) = nullptr;
+    lift_field<void*>(self, 0x2C) = nullptr;
+
+    // Entry range at this+0x14..+0x1C (begin, end, capacity).
+    if (void* begin = lift_field<void*>(self, 0x14); begin != nullptr) {
+        destroyRange(begin, lift_field<void*>(self, 0x18),
+                     static_cast<unsigned char*>(self) + 0x10, self);
+        release(lift_field<void*>(self, 0x14));
+    }
+    lift_field<void*>(self, 0x14) = nullptr;
+    lift_field<void*>(self, 0x18) = nullptr;
+    lift_field<void*>(self, 0x1C) = nullptr;
+
+    // Entry range at this+0x04..+0x0C (begin, end, capacity).
+    if (void* begin = lift_field<void*>(self, 0x04); begin != nullptr) {
+        destroyRange(begin, lift_field<void*>(self, 0x08), self, self);
+        release(lift_field<void*>(self, 0x04));
+    }
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+}
+} // namespace lift_005069B0
