@@ -1809,3 +1809,59 @@ uint32_t fn_004FAD60(void* self, uint32_t arg) {
     return ext_00493F60(target, constArg);
 }
 } // namespace lift_004FAD60
+
+// [0x004FB250] VMCSModes::DefaultImplementation::vfunc_48 (200 bytes)
+namespace lift_004FB250 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t index);
+// Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
+extern void ext_00530290(void* self, uint32_t arg0);
+extern int mem_00AD89B4;
+
+// @name VMCSModes::DefaultImplementation::vfunc_48
+// @class VMCSModes::DefaultImplementation
+// @summary Refreshes this object's vtable-driven state, then selects index 1 on the child at +0x04 and dispatches a sub-selection through the owner chain at +0x08, guarded by a global nesting counter.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004FB250(void* self) {
+    // vtable slot +0xf4 (index 61) and +0x8c (index 35) on self, both thiscall with no args.
+    void** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void (*)(void*)>(vt[61])(self);
+    vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void (*)(void*)>(vt[35])(self);
+
+    // target = self->field_0x08->[+0x14]
+    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    if (target != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 1;
+            ext_00472350(target);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_004667A0(lift_field<void*>(self, 0x04), 1);
+
+    // obj = target->[+0x30]; sel = obj->vfunc_+0xb4()  (vtable index 45)
+    void* obj = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), 0x30);
+    vt = *reinterpret_cast<void***>(obj);
+    void* sel = reinterpret_cast<void* (*)(void*)>(vt[45])(obj);
+    if (sel != nullptr) {
+        ext_00530290(sel, 6);
+        // inner = sel->[+0x4c]; inner->vfunc_+0x14(0)  (vtable index 5)
+        void* inner = lift_field<void*>(sel, 0x4c);
+        vt = *reinterpret_cast<void***>(inner);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vt[5])(inner, 0);
+    }
+
+    if (target != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FB250
