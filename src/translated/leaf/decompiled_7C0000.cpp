@@ -3350,3 +3350,43 @@ void sub_007C63B0(
     row2[2] = (m00 * m11 - m10 * m10) * inv_det;
 }
 } // namespace lift_007C63B0
+
+// [0x007C69B0]
+namespace lift_007C69B0 {
+// @name PhysicsBody::ApplyForceAtPoint
+// @class PhysicsBody
+// @summary Applies a force (fx, fy, fz) at world point (px, py, pz), accumulating linear force and torque around the transformed center of mass.
+// @field PhysicsBody +0x150 float force_x
+// @field PhysicsBody +0x154 float force_y
+// @field PhysicsBody +0x158 float force_z
+// @field PhysicsBody +0x160 float torque_x
+// @field PhysicsBody +0x164 float torque_y
+// @field PhysicsBody +0x168 float torque_z
+// @field PhysicsBody +0x1c4 uint32_t flags
+
+
+extern void ext_007C6150(void* self, float* out);
+
+void fn_007C69B0(void* self, float fx, float fy, float fz, float px, float py, float pz) {
+    float com[3];
+    ext_007C6150(self, com);
+
+    float rx = px - com[0];
+    float ry = py - com[1];
+    float rz = pz - com[2];
+
+    lift_field<uint32_t>(self, 0x1c4) |= 0x400u;
+
+    lift_field<float>(self, 0x150) += fx;
+    lift_field<float>(self, 0x154) += fy;
+    lift_field<float>(self, 0x158) += fz;
+
+    float tx = ry * fz - rz * fy;
+    float ty = rz * fx - rx * fz;
+    float tz = rx * fy - ry * fx;
+
+    lift_field<float>(self, 0x160) += tx;
+    lift_field<float>(self, 0x164) += ty;
+    lift_field<float>(self, 0x168) += tz;
+}
+} // namespace lift_007C69B0
