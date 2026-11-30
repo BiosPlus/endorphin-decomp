@@ -7601,3 +7601,65 @@ void __thiscall fn_005AED80(uint8_t* self, uint8_t* node) {
     strDtor(nameStr);
 }
 } // namespace lift_005AED80
+
+// [0x005ABA70] sub_005ABA70 (241 bytes)
+namespace lift_005ABA70 {
+extern void* __thiscall ext_0058F2F0(void* self, const void* other);
+extern int mem_008A2518;
+extern int mem_00924FE0;
+extern int mem_00928EAC;
+extern int mem_0095F2C0;
+extern int mem_0095F2D4;
+extern int mem_0095F324;
+extern int mem_0095F364;
+extern int mem_0095F3AC;
+
+// @name AnimatableTransformDerived::AnimatableTransformDerived
+// @class AnimatableTransformDerived
+// @summary Copy-constructs a derived AnimatableTransform object, installing vtables, copying float/uint32 fields, copy-constructing the std::string at +0x170, copying flag +0x18C, and zeroing +0x190.
+// @field AnimatableTransformDerived +0x00 void* vtable_0
+// @field AnimatableTransformDerived +0x04 void* vtable_1
+// @field AnimatableTransformDerived +0x08 void* vtable_2
+// @field AnimatableTransformDerived +0x0C void* vtable_3
+// @field AnimatableTransformDerived +0x150 void* vtable_150
+// @field AnimatableTransformDerived +0x154 uint32_t field_0x154
+// @field AnimatableTransformDerived +0x158 float field_0x158
+// @field AnimatableTransformDerived +0x15C float field_0x15C
+// @field AnimatableTransformDerived +0x160 float field_0x160
+// @field AnimatableTransformDerived +0x164 float field_0x164
+// @field AnimatableTransformDerived +0x168 float field_0x168
+// @field AnimatableTransformDerived +0x16C float field_0x16C
+// @field AnimatableTransformDerived +0x170 uint8_t std_string_0x170
+// @field AnimatableTransformDerived +0x18C uint8_t field_0x18C
+// @field AnimatableTransformDerived +0x190 uint32_t field_0x190
+void* __thiscall fn_005ABA70(void* self, const void* other) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+    (void)&mem_008A2518; // SEH handler reference from the original prologue
+
+    ext_0058F2F0(self, other);
+
+    *reinterpret_cast<void**>(dst + 0x150) = &mem_00928EAC;
+    *reinterpret_cast<void**>(dst + 0x00) = &mem_0095F3AC;
+    *reinterpret_cast<void**>(dst + 0x04) = &mem_0095F364;
+    *reinterpret_cast<void**>(dst + 0x08) = &mem_0095F324;
+    *reinterpret_cast<void**>(dst + 0x0C) = &mem_0095F2D4;
+    *reinterpret_cast<void**>(dst + 0x150) = &mem_0095F2C0;
+
+    *reinterpret_cast<uint32_t*>(dst + 0x154) = *reinterpret_cast<const uint32_t*>(src + 0x154);
+    *reinterpret_cast<float*>(dst + 0x158) = *reinterpret_cast<const float*>(src + 0x158);
+    *reinterpret_cast<float*>(dst + 0x15C) = *reinterpret_cast<const float*>(src + 0x15C);
+    *reinterpret_cast<float*>(dst + 0x160) = *reinterpret_cast<const float*>(src + 0x160);
+    *reinterpret_cast<float*>(dst + 0x164) = *reinterpret_cast<const float*>(src + 0x164);
+    *reinterpret_cast<float*>(dst + 0x168) = *reinterpret_cast<const float*>(src + 0x168);
+    *reinterpret_cast<float*>(dst + 0x16C) = *reinterpret_cast<const float*>(src + 0x16C);
+
+    using string_copy_ctor_t = void(__thiscall*)(void*, const void*);
+    reinterpret_cast<string_copy_ctor_t>(static_cast<uintptr_t>(mem_00924FE0))(dst + 0x170, src + 0x170);
+
+    dst[0x18C] = src[0x18C];
+    *reinterpret_cast<uint32_t*>(dst + 0x190) = 0;
+
+    return self;
+}
+} // namespace lift_005ABA70
