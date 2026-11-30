@@ -5181,3 +5181,57 @@ void __thiscall fn_00465330(void* self) {
     }
 }
 } // namespace lift_00465330
+
+// [0x0046AF00]
+namespace lift_0046AF00 {
+// @name sub_0046AF00
+// @summary Builds a temporary pointer vector of scene/root objects and passes it to sub_004B01B0, then frees the vector buffer.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern uint8_t __cdecl ext_005B72F0(void);
+extern void* __cdecl ext_006788E0(void);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void* __thiscall ext_00594780(void* self);
+extern void __thiscall ext_004B01B0(void* self, void* arg);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+void __thiscall fn_0046AF00(void* self) {
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+
+    void* esi = (void*)(uintptr_t)ext_00594000();
+
+    uint32_t vec[3] = {0, 0, 0};
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec, nullptr, vec, nullptr);
+
+    uint32_t tmp = 0;
+    if (ext_005B72F0() != 0) {
+        tmp = (uint32_t)(uintptr_t)ext_006788E0();
+        ext_0041A920(vec, (uint32_t)(uintptr_t)&tmp);
+    }
+
+    tmp = (uint32_t)(uintptr_t)ext_00594780(esi);
+    ext_0041A920(vec, (uint32_t)(uintptr_t)&tmp);
+
+    uint32_t f14 = lift_field<uint32_t>(self, 0x14);
+    tmp = (f14 != 0) ? (f14 + 4) : 0;
+    ext_0041A920(vec, (uint32_t)(uintptr_t)&tmp);
+
+    tmp = lift_field<uint32_t>(esi, 0x26c) + 0x1b0;
+    ext_0041A920(vec, (uint32_t)(uintptr_t)&tmp);
+
+    void* obj = lift_field<void*>(self, 0x14);
+    uint8_t* target = lift_field<uint8_t*>(obj, 0x34) + 8;
+    ext_004B01B0(target, vec);
+
+    if (vec[0] != 0) {
+        ext_006A5C5C((void*)(uintptr_t)vec[0]);
+    }
+}
+} // namespace lift_0046AF00
