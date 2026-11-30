@@ -5478,3 +5478,25 @@ extern void* __stdcall fn_0040ACB0(void* dest, int32_t mode) {
     return dest;
 }
 } // namespace lift_0040ACB0
+
+// [0x0040B250]
+namespace lift_0040B250 {
+extern void* fn_0040ACB0(void* dest, int32_t mode); // buildStringByMode(dest, mode)
+extern int mem_00924FE4; // MSVCP80 basic_string(const char*) ctor import slot
+extern const char mem_0092AB7C[]; // default literal passed to the ctor
+
+// @name buildStringByModeOrLiteral_0040B250
+// @summary Builds a std::string in caller-provided storage: mode 0 or 1/2 delegate to buildStringByMode (mode 0 or 1), any other mode constructs the default literal string; returns the storage pointer (__stdcall, ret 8).
+// (no this-relative field accesses; first arg is the output string, not this)
+std::string* fn_0040B250(std::string* out, int32_t mode) {
+    if (mode == 0) {
+        fn_0040ACB0(out, 0);
+    } else if (mode == 1 || mode == 2) {
+        fn_0040ACB0(out, 1);
+    } else {
+        (void)&mem_00924FE4; // original calls the basic_string(const char*) ctor via this import slot
+        new (out) std::string(mem_0092AB7C);
+    }
+    return out;
+}
+} // namespace lift_0040B250
