@@ -7599,3 +7599,22 @@ void __thiscall fn_004478C0(void* pThis) {
     mem_009242F4(&str);
 }
 } // namespace lift_004478C0
+
+// [0x0044C190]
+namespace lift_0044C190 {
+// @name Unknown::dispatchProcessAndSelectNext
+// @class Unknown
+// @summary Forwards processAndSelectNext to a sub-object if enabled.
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 void* field_0x68
+
+
+extern void ext_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+
+void fn_0044C190(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    if (lift_field<uint32_t>(self, 0x64) != 0) {
+        void* sub = lift_field<void*>(self, 0x68);
+        ext_005317D0(sub, arg0, arg1, arg2);
+    }
+}
+} // namespace lift_0044C190
