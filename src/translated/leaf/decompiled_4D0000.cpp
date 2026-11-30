@@ -3313,3 +3313,47 @@ void* __thiscall fn_004D0530(void* self, void* arg1) {
     return edi;
 }
 } // namespace lift_004D0530
+
+// [0x004DE020]
+namespace lift_004DE020 {
+// Known callee 0x004940D0: ForwardToDeletingDtorReturnSelf
+extern void* __thiscall ext_004940D0(void* self);
+// Known callee 0x004E7F30: Unknown::ctor_004E7F30 (stack args 8, 8 passed by caller)
+extern void* __thiscall ext_004E7F30(void* self, uint32_t a1, uint32_t a2);
+// Known callee 0x004E9910: SelectionBuffer::vfunc_28
+extern void __fastcall ext_004E9910(void* self, int edx_unused, void* a1, int a2, void* a3, int a4);
+// Known callee 0x004E87D0: sub_004E87D0 (20B)
+extern void __thiscall ext_004E87D0(void* self, void* a1);
+// Known callee 0x004E8050: Object::releaseAllOwnedBuffers_004E8050
+extern void __thiscall ext_004E8050(void* self);
+
+// @name Unknown::RunSelectionPass
+// @class Unknown
+// @summary Builds two scratch objects, makes a virtual call through field_0x154 to fill output slots, constructs a helper, runs SelectionBuffer::vfunc_28 on the sub-object at +0x16C, then releases the helper buffers.
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x16C uint8_t field_0x16C
+void __thiscall fn_004DE020(void* self) {
+    // Stack frame (0x128 bytes) holding scratch objects and out-slots.
+    alignas(4) uint8_t frame[0x128] = {};
+
+    ext_004940D0(frame + 0x0c);
+    ext_004940D0(frame + 0x18);
+
+    // Virtual call: this = &self->field_0x154, slot 0 of the object stored there.
+    using VFn = void(__thiscall*)(void*, void*, void*, void*, void*);
+    void* fieldAddr = reinterpret_cast<uint8_t*>(self) + 0x154;
+    void* obj = lift_field<void*>(self, 0x154);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<VFn>(vtable[0]);
+    fn(fieldAddr, frame + 0x0c, frame + 0x18, frame + 0x04, frame + 0x08);
+
+    ext_004E7F30(frame + 0x24, 8, 8);
+
+    void* sub16C = reinterpret_cast<uint8_t*>(self) + 0x16C;
+    ext_004E9910(frame + 0x24, 0, sub16C, 0, frame + 0x0c, 1);
+
+    ext_004E87D0(frame + 0x24, sub16C);
+
+    ext_004E8050(frame + 0x24);
+}
+} // namespace lift_004DE020
