@@ -3510,3 +3510,40 @@ uint32_t __cdecl sub_007994A0(void* self) {
     return 0;
 }
 } // namespace lift_007994A0
+
+// [0x0079D9B0]
+namespace lift_0079D9B0 {
+// @name Unknown::resetState_0079D9B0
+// @class Unknown
+// @summary Resets state fields and initializes the first slot of an array at +0xf4.
+// @field Unknown +0xe8 uint32_t field_0xe8
+// @field Unknown +0xec uint8_t field_0xec
+// @field Unknown +0xed uint8_t field_0xed
+// @field Unknown +0xf0 uint32_t field_0xf0
+// @field Unknown +0xf4 uint32_t field_0xf4[]
+// @field Unknown +0x168 uint32_t field_0x168
+
+
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_0079D700(void* self);
+extern char mem_00B5D2C0[];
+
+extern void __thiscall fn_0079D9B0(void* self) {
+    lift_field<uint32_t>(self, 0xe8) = 0;
+    lift_field<uint8_t>(self, 0xec) = 0;
+    lift_field<uint8_t>(self, 0xed) = 0;
+    lift_field<uint32_t>(self, 0x168) = 0;
+    lift_field<uint32_t>(self, 0xf0) = 1;
+    uint32_t idx = lift_field<uint32_t>(self, 0x168);
+    lift_field<uint32_t>(self, 0xf4 + 8 * idx) = 0;
+}
+
+extern void __thiscall fn_0079DA20(void* self, const char* s) {
+    ext_006B9EC0(static_cast<uint8_t*>(self) + 0x50, s);
+    ext_006B9EC0(static_cast<uint8_t*>(self) + 0x9c, mem_00B5D2C0);
+}
+
+extern void __thiscall fn_0079DAA0(void* self) {
+    ext_0079D700(static_cast<uint8_t*>(self) - 4);
+}
+} // namespace lift_0079D9B0
