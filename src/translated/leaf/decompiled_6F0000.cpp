@@ -5546,3 +5546,25 @@ void* fn_006FA030(void* self) {
     return obj;
 }
 } // namespace lift_006FA030
+
+// [0x006FA530] sub_006FA530 (112 bytes)
+namespace lift_006FA530 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006FA030(void* self);
+
+// @name Unknown::allocConstructAndDispose_006FA530
+// @class Unknown
+// @summary Allocates a 0x40-byte object, constructs it via ext_006FA030, invokes vtable[3](obj, 0) on it, and returns the object.
+// @field Unknown +0x00 uint32_t vtable
+void* fn_006FA530(void) {
+    void* mem = ext_006A5C62(0x40);
+    void* obj = (mem != nullptr) ? ext_006FA030(mem) : nullptr;
+
+    uint32_t vtable = *reinterpret_cast<uint32_t*>(obj);
+    using VMethod3 = void (*)(void* self, uint32_t arg1);
+    auto method = reinterpret_cast<VMethod3>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable + 0xc))));
+    method(obj, 0);
+    return obj;
+}
+} // namespace lift_006FA530
