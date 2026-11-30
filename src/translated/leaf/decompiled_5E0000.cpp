@@ -3192,3 +3192,66 @@ void fn_005E0F50(void* self, void* arg1) {
     ext_00587920(arg1, lift_field<void*>(self, 0x188), 0);
 }
 } // namespace lift_005E0F50
+
+// [0x005E1610] sub_005E1610 (296 bytes)
+namespace lift_005E1610 {
+// Known callee 0x00401FD0: ZeroFloat4Out (Zeroes four consecutive floats (+0x0, +0x4, +0x8, +0xC) of the pointer argument; stdcall, ret 4.)
+extern void __stdcall ext_00401FD0(void* arg0);
+// Known callee 0x004F9950: Unknown::copyVec3WithZeroW_004F9950 (Copies three floats from self+0x30..0x38 to out[0..2] and sets out[3] = 0.0f (Vec3 -> Vec4 with w = 0).)
+extern void __thiscall ext_004F9950(void* self, float* out);
+// Known callee 0x0047FFA0: Vector4Subtract_0047FFA0 (Component-wise float subtraction of two 4-float vectors: out[i] = a[i] - b[i] for i in 0..3.)
+extern void __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
+extern int mem_00B40640;
+
+// @name Unknown::scaleXyzMinusSelf_005E1610
+// @class Unknown
+// @summary Takes the delta between this+0x4 transform's Vec3 and (optionally) the sub-object at +0x190's Vec3, then writes ((scale * d.xyz) - d.xyz, 0) to out.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x190 void* field_0x190
+extern void __thiscall fn_005E1610(void* self, const float* scale, float* out) {
+    typedef void(__thiscall* VFunc)(void* self, void* out, int flag, int value);
+
+    ext_00401FD0(out);
+
+    void* sub = static_cast<unsigned char*>(self) + 0x4;
+    void* p = lift_field<void*>(self, 0x190);
+    int mem = mem_00B40640;
+
+    unsigned char tmpT[0x40];   // scratch at frame+0x70 (branch A only)
+    unsigned char tmpP[0x40];   // scratch at frame+0x30
+    float vecA[4];              // frame+0x00
+    float vecB[4];              // frame+0x10
+    float result[4];            // frame+0x20
+
+    if (p != nullptr) {
+        void* subP = static_cast<unsigned char*>(p) + 0x4;
+
+        VFunc f0 = lift_field<VFunc>(lift_field<void*>(sub, 0), 0x10);
+        f0(sub, tmpT, 0, mem);
+
+        VFunc f1 = lift_field<VFunc>(lift_field<void*>(subP, 0), 0x10);
+        f1(subP, tmpP, 0, mem);
+
+        ext_004F9950(tmpT, vecA);
+        ext_004F9950(tmpP, vecB);
+
+        ext_0047FFA0(vecA, result, vecB);
+    } else {
+        VFunc f = lift_field<VFunc>(lift_field<void*>(sub, 0), 0x10);
+        f(sub, tmpP, 0, mem);
+
+        ext_004F9950(tmpP, result);
+    }
+
+    float s = scale[0];
+    float e[4] = {result[0], result[1], result[2], result[3]};
+    float h[4] = {s * result[0], s * result[1], s * result[2], result[3]};
+
+    ext_0047FFA0(h, result, e);
+
+    out[0] = result[0];
+    out[1] = result[1];
+    out[2] = result[2];
+    out[3] = result[3];
+}
+} // namespace lift_005E1610
