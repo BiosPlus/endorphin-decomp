@@ -9120,3 +9120,121 @@ void* __thiscall fn_006764D0(void* self, SmartPtr_006764D0 arg0, SmartPtr_006764
     return (res != nullptr) ? res : target;
 }
 } // namespace lift_006764D0
+
+// [0x00677A60]
+namespace lift_00677A60 {
+// @name Unknown::ResolvePath_00677A60
+// @class Unknown
+// @summary Resolves a hierarchical path of named records/entries from a Vector28 and outputs the resolved object via ext_006760B0.
+// @field Vector28 +0x04 uint32_t begin
+// @field Vector28 +0x08 uint32_t end
+
+
+extern uint32_t mem_00B599BC;
+extern void(__cdecl* mem_00925134)(void);
+extern void(__thiscall* mem_00924FF4)(void* self);
+
+struct SmartPtr_00677A60 {
+    uint32_t a;
+    uint32_t b;
+};
+
+struct PathQuery_00677A60 {
+    uint32_t field_0x00;
+    uint8_t str[0x1C];
+    uint32_t vec_proxy;
+    uint32_t vec_begin;
+    uint32_t vec_end;
+    uint32_t vec_cap;
+    uint32_t found;
+};
+
+extern void* __thiscall ext_00661650(void* self, uint32_t arg);
+extern void* __thiscall ext_00661620(void* self);
+extern void* __thiscall ext_006764D0(void* self, SmartPtr_00677A60 arg0, SmartPtr_00677A60 arg1, void* target);
+extern void __thiscall ext_00493D90(void* self);
+extern void* __thiscall ext_00676780(void* self);
+extern void* __thiscall ext_00688570(void* self, const void* name);
+extern void __thiscall ext_0041A920(void* self, const void* valuePtr);
+extern void* __thiscall ext_0041CCC0(void* self, uint32_t index);
+extern void* __thiscall ext_006885F0(void* self, const void* name);
+extern void* __thiscall ext_006760B0(void* self, void* out, void* arg);
+extern void __thiscall ext_0041DDA0(void* self);
+extern void __cdecl ext_006A5C5C(uint32_t ptr);
+
+void* __thiscall fn_00677A60(void* self, void* out, uint32_t arg1, void* vec, int32_t startIndex) {
+    SmartPtr_00677A60 sp1{};
+    SmartPtr_00677A60 sp2{};
+
+    ext_00661650(&sp1, arg1);
+    ext_00661620(&sp2);
+    void* cur = ext_006764D0(self, sp2, sp1, nullptr);
+    ext_00493D90(&sp2);
+
+    if (!cur) {
+        lift_field<uint32_t>(out, 0x00) = 0;
+        lift_field<uint32_t>(out, 0x04) = mem_00B599BC;
+        ext_00493D90(&sp1);
+        return out;
+    }
+
+    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    int32_t count = 0;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        count = static_cast<int32_t>(end - begin) / 0x1C;
+    }
+
+    PathQuery_00677A60 query{};
+    ext_00676780(&query);
+    query.field_0x00 = arg1;
+
+    int32_t idx = startIndex;
+    uint32_t offset = static_cast<uint32_t>(idx) * 0x1C;
+
+    while (idx < count - 1) {
+        uint32_t curBegin = lift_field<uint32_t>(vec, 0x04);
+        if (curBegin == 0 || static_cast<uint32_t>(idx) >= (lift_field<uint32_t>(vec, 0x08) - curBegin) / 0x1C) {
+            mem_00925134();
+        }
+        const void* elem = reinterpret_cast<const void*>(curBegin + offset);
+        idx += 1;
+        offset += 0x1C;
+
+        cur = ext_00688570(cur, elem);
+        if (!cur) {
+            goto fail;
+        }
+        void* tempPtr = cur;
+        ext_0041A920(&query.vec_proxy, &tempPtr);
+    }
+
+    if (cur && idx < count) {
+        const void* elem = ext_0041CCC0(vec, static_cast<uint32_t>(idx));
+        void* found = ext_006885F0(cur, elem);
+        if (!found) {
+            found = ext_00688570(cur, elem);
+        }
+        if (found) {
+            query.found = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(found));
+            ext_006760B0(self, out, &query);
+            ext_0041DDA0(&query);
+            ext_00493D90(&sp1);
+            return out;
+        }
+    }
+
+fail:
+    lift_field<uint32_t>(out, 0x00) = 0;
+    lift_field<uint32_t>(out, 0x04) = mem_00B599BC;
+    if (query.vec_begin != 0) {
+        ext_006A5C5C(query.vec_begin);
+    }
+    query.vec_begin = 0;
+    query.vec_end = 0;
+    query.vec_cap = 0;
+    mem_00924FF4(&query.str);
+    ext_00493D90(&sp1);
+    return out;
+}
+} // namespace lift_00677A60
