@@ -3330,3 +3330,63 @@ void* fn_005DFA60(void* self, void* key) {
     return node + 4;
 }
 } // namespace lift_005DFA60
+
+// [0x005DF5C0]
+namespace lift_005DF5C0 {
+// @name TreeMap::findValue
+// @class TreeMap
+// @summary Looks up a string key in the tree map and returns the associated pointer value or null.
+// @field TreeMap +0x04 void* end_node
+// @field TreeMap +0x08 uint32_t size
+// @field TreeMapNode +0x28 void* value
+
+
+extern void* ext_005A07A0(void* self, void* out_iter, const void* key);
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00925134;
+
+struct MsvcStringParam {
+    uint32_t data[7];
+};
+
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+void* fn_005DF5C0(void* self, MsvcStringParam key) {
+    auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    if (lift_field<uint32_t>(self, 0x8) == 0) {
+        dtor(&key);
+        return nullptr;
+    }
+
+    TreeIter iter{nullptr, nullptr};
+    ext_005A07A0(self, &iter, &key);
+
+    void* container = iter.container;
+    void* end_node = lift_field<void*>(self, 0x4);
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    if (!container || container != self) {
+        invalid_param();
+    }
+
+    void* node = iter.node;
+    if (node == end_node) {
+        dtor(&key);
+        return nullptr;
+    }
+
+    if (!container) {
+        invalid_param();
+    }
+    if (node == lift_field<void*>(container, 0x4)) {
+        invalid_param();
+    }
+
+    void* result = lift_field<void*>(node, 0x28);
+    dtor(&key);
+    return result;
+}
+} // namespace lift_005DF5C0
