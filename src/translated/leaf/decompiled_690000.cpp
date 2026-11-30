@@ -2794,3 +2794,53 @@ void fn_006933F0(void* self, const char* a1) {
     (void)ext_00475960(vec, &tmp, &srcSlot, true);
 }
 } // namespace lift_006933F0
+
+// [0x00693290] sub_00693290 (165 bytes)
+namespace lift_00693290 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern uint32_t mem_00B5BCEC;
+extern uint32_t mem_00B5BCE8;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticErrorContext_00693290
+// @class Unknown
+// @summary Lazily initializes a static context object, builds a temporary std::string from the C-string argument, and inserts it into the sorted vector at self+0x00 (throwing on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_00693290(void* self, const char* text) {
+    using StrCtorFn = void(__thiscall*)(void* self, const char* text);
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    // One-time static initialization guarded by bit 0 of mem_00B5BCEC.
+    if ((mem_00B5BCEC & 1) == 0) {
+        mem_00B5BCEC |= 1;
+        // Helper receives no meaningful stack argument here; its stored value is overwritten below.
+        ext_0067A670(&mem_00B5BCE8, 0);
+        mem_00B5BCE8 = 0x0098EF14u;
+    }
+
+    // Scope guard: destroys the temporary std::string on exit (also on unwind).
+    struct StringTemp {
+        unsigned char storage[0x20];
+        ~StringTemp() {
+            auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+            dtor(static_cast<void*>(storage));
+        }
+    } tmp;
+    auto ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    ctor(static_cast<void*>(tmp.storage), text);
+
+    // Stack slot holding the address of the static context object; its address is passed as a2.
+    void* ctxSlot = reinterpret_cast<void*>(&mem_00B5BCE8);
+
+    // Sorted vector pointer is the first DWORD of self.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec,
+                 static_cast<const void*>(tmp.storage),
+                 static_cast<const void*>(&ctxSlot),
+                 true);
+}
+} // namespace lift_00693290
