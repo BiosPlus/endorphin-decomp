@@ -10666,3 +10666,83 @@ void __fastcall fn_0050AB00(void* self) {
     }
 }
 } // namespace lift_0050AB00
+
+// [0x00502650]
+namespace lift_00502650 {
+extern uint32_t mem_00925134;
+extern uint32_t* __thiscall ext_005013F0(void* self, uint32_t* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+extern uint32_t* __thiscall ext_00685900(void* self, uint32_t* out, uint32_t arg1, uint32_t arg2);
+extern bool __thiscall ext_005021B0(void* self, uint32_t arg1, uint32_t* arg2, uint8_t throw_on_dup);
+
+// @name Unknown::rebuildMapFromSourceVector
+// @class Unknown
+// @summary Clears the container at +0x78, then iterates over the vector at (+0x14)+0x12C and inserts each element's key/value pair into +0x78.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+void __thiscall fn_00502650(void* self) {
+    using NoInfoFn = void (*)();
+    using GetKeyFn = uint32_t (__thiscall *)(void*);
+    using ReleaseFn = void (__thiscall *)(void*, void*);
+    auto noinfo = reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134));
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* container = base + 0x78;
+    uint32_t end_val = *reinterpret_cast<uint32_t*>(base + 0x80);
+    if (*reinterpret_cast<uint32_t*>(base + 0x7C) > end_val) {
+        noinfo();
+    }
+    uint32_t begin_val = *reinterpret_cast<uint32_t*>(container + 0x04);
+    if (begin_val > *reinterpret_cast<uint32_t*>(container + 0x08)) {
+        noinfo();
+    }
+    uint32_t tmp_iter[2];
+    ext_005013F0(container, tmp_iter, container, begin_val, container, end_val);
+
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(base + 0x14);
+    uint8_t* vec = obj + 0x12C;
+    uint32_t it = *reinterpret_cast<uint32_t*>(obj + 0x130);
+    if (it > *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+        noinfo();
+    }
+
+    for (;;) {
+        uint32_t vec_end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+        if (*reinterpret_cast<uint32_t*>(vec + 0x04) > vec_end) {
+            noinfo();
+        }
+        if (it == vec_end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+            noinfo();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        if (it >= *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+            noinfo();
+        }
+
+        uint32_t pair[2] = {0, 0};
+        uint32_t* pair_ptr = ext_00685900(elem, pair, 0, 1);
+
+        uint32_t* vt = *reinterpret_cast<uint32_t**>(elem);
+        auto get_key = reinterpret_cast<GetKeyFn>(static_cast<uintptr_t>(vt[9]));
+        uint32_t key = get_key(elem);
+
+        ext_005021B0(container, key, pair_ptr, 1);
+
+        void* ref_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(pair[1]));
+        if (ref_obj != nullptr) {
+            uint32_t* ref_vt = *reinterpret_cast<uint32_t**>(ref_obj);
+            auto release = reinterpret_cast<ReleaseFn>(static_cast<uintptr_t>(ref_vt[30]));
+            release(ref_obj, &pair[0]);
+        }
+
+        if (it >= *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+            noinfo();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00502650
