@@ -3228,3 +3228,88 @@ void* __thiscall fn_004D2F60(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004D2F60
+
+// [0x004D0530]
+namespace lift_004D0530 {
+// @name Unknown::serialize_004D0530
+// @class Unknown
+// @summary Serializes object fields, sub-blocks, string slots, flags, and 7 child slots into a newly created node.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C uint8_t field_0x0C
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 std::string field_0x34
+// @field Unknown +0x50 std::string field_0x50
+// @field Unknown +0x6C std::string field_0x6C
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x89 uint8_t field_0x89
+// @field Unknown +0x8A uint8_t field_0x8A
+// @field Unknown +0x8B uint8_t field_0x8B
+// @field Unknown +0x90 uint8_t[7 * 0x54] field_0x90
+
+
+extern void* (__thiscall* const ext_006404E0)(void* self, uint32_t name);
+extern void* (__thiscall* const ext_00640110)(void* self, uint32_t key);
+extern void (__cdecl* const ext_00640A50)(void* node, int32_t value);
+extern void (__cdecl* const ext_00640A80)(void* node, uint8_t flag);
+extern void (__thiscall* const ext_00427550)(void* self, const char* name);
+extern void* (__thiscall* const ext_004D0100)(void* self, void* arg1);
+
+extern uint32_t mem_00A9F3DC;
+extern uint32_t mem_00A9FAD0;
+extern uint32_t mem_00A9F444;
+extern uint32_t mem_00A9F73C;
+extern uint32_t mem_00A9F68C;
+extern uint32_t mem_00A9ED8C;
+extern uint32_t mem_00A9FAE8;
+extern uint32_t mem_00A9FAEC;
+extern uint32_t mem_00A9F3D8;
+extern uint32_t mem_00A9F53C;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F540;
+extern uint32_t mem_00A9F544;
+extern uint32_t mem_00A9F548;
+extern uint32_t mem_00A9F410;
+
+void* __thiscall fn_004D0530(void* self, void* arg1) {
+    void* edi = ext_006404E0(arg1, mem_00A9F3DC);
+
+    ext_00640A50(ext_00640110(edi, mem_00A9FAD0), lift_field<int32_t>(self, 0x00));
+    ext_00640A50(ext_00640110(edi, mem_00A9F444), lift_field<int32_t>(self, 0x04));
+    ext_00640A80(ext_00640110(edi, mem_00A9F73C), lift_field<uint8_t>(self, 0x0C));
+    ext_00640A50(ext_00640110(edi, mem_00A9F68C), lift_field<int32_t>(self, 0x08));
+
+    void* ebx = ext_006404E0(edi, mem_00A9ED8C);
+    ext_00640A50(ext_00640110(ebx, mem_00A9FAE8), lift_field<int32_t>(self, 0x10));
+    ext_00640A50(ext_00640110(ebx, mem_00A9FAEC), lift_field<int32_t>(self, 0x14));
+
+    ebx = ext_006404E0(edi, mem_00A9F3D8);
+    ext_00640A50(ext_00640110(ebx, mem_00A9F444), lift_field<int32_t>(self, 0x04));
+
+    using c_str_fn = const char* (__thiscall*)(const void*);
+    auto c_str = reinterpret_cast<c_str_fn>(mem_00924FF0);
+
+    const uint32_t slot_keys[4] = {mem_00A9F53C, mem_00A9F540, mem_00A9F544, mem_00A9F548};
+    const size_t str_offsets[4] = {0x18, 0x34, 0x50, 0x6C};
+    for (int i = 0; i < 4; ++i) {
+        void* tmp = ext_00640110(ebx, slot_keys[i]);
+        ext_00427550(&tmp, c_str(static_cast<const char*>(self) + str_offsets[i]));
+    }
+
+    ebx = ext_006404E0(edi, mem_00A9F410);
+    for (int i = 0; i < 4; ++i) {
+        ext_00640A80(ext_00640110(ebx, slot_keys[i]), lift_field<uint8_t>(self, 0x88 + i));
+    }
+
+    char* slot_ptr = static_cast<char*>(self) + 0x90;
+    for (int i = 0; i < 7; ++i) {
+        ext_004D0100(slot_ptr, edi);
+        slot_ptr += 0x54;
+    }
+
+    return edi;
+}
+} // namespace lift_004D0530
