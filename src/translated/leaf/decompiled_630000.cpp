@@ -3777,3 +3777,53 @@ void fn_0063C140(void* self, const char* a1) {
     ext_00475960(vec, &tmp, &staticObj, true);
 }
 } // namespace lift_0063C140
+
+// [0x0063C1F0] sub_0063C1F0 (165 bytes)
+namespace lift_0063C1F0 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+extern int mem_00B52B38;
+extern int mem_00B52B34;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticCStringIntoSortedVector_0063C1F0
+// @class Unknown
+// @summary One-time guarded init of static object at 0xB52B34, then inserts std::string(name) into the sorted vector at *self (throwing on duplicate).
+// @field Unknown +0x00 void* field_0x00
+void fn_0063C1F0(void* self, const char* name) {
+    // Stack layout matched to the original frame:
+    //   slot -> [esp+0x8] holds the address of the static object
+    //   str  -> [esp+0xC] is the temporary std::string (MSVC layout, 28 bytes)
+    struct Frame {
+        uint32_t slot;
+        unsigned char str[28];
+    } frame{};
+
+    // Static init guard: bit 0 of mem_00B52B38.
+    if ((mem_00B52B38 & 1) == 0) {
+        mem_00B52B38 |= 1;
+        // thiscall: ECX = &mem_00B52B34, one stack arg = 0
+        reinterpret_cast<void (*)(void*, uint32_t)>(ext_0067A670)(
+            &mem_00B52B34, 0u);
+        mem_00B52B34 = 0x0097C1D4;
+    }
+
+    // std::string tmp(name) via MSVCP80 ctor through the IAT slot.
+    (*reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4))(
+        frame.str, name);
+
+    frame.slot = 0x00B52B34u;
+
+    // ext_00475960(self_vector, &tmp, &slot, true)
+    auto insert = reinterpret_cast<bool (*)(void*, const void*, const void*, bool)>(
+        ext_00475960);
+    void* vec = *static_cast<void**>(self);
+    insert(vec, frame.str, &frame.slot, true);
+
+    // ~std::string() via MSVCP80 dtor through the IAT slot.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(frame.str);
+}
+} // namespace lift_0063C1F0
