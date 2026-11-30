@@ -5484,3 +5484,30 @@ void fn_00783FD0(void* self, void* other) {
     table[key] = 0;
 }
 } // namespace lift_00783FD0
+
+// [0x00789670]
+namespace lift_00789670 {
+extern void ext_006A7270();
+extern uint32_t mem_009252B8;
+
+// @name StreamWrapper::vcall_28_or_3c
+// @class StreamWrapper
+// @summary Delegates to field_0x8 vtable+0x28 if non-null, otherwise field_0x14 vtable+0x3c
+// @field StreamWrapper +0x08 void* field_0x08
+// @field StreamWrapper +0x14 void* field_0x14
+
+uint32_t __thiscall sub_00789670(void* self, uint32_t arg0) {
+    (void)ext_006A7270;
+    (void)mem_009252B8;
+    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x08);
+    if (obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using fn_t = uint32_t(__thiscall*)(void*, uint32_t);
+        return reinterpret_cast<fn_t>(vtable[0x28 / 4])(obj, arg0);
+    }
+    void* fallback = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x14);
+    void** vtable = *reinterpret_cast<void***>(fallback);
+    using fn_t = uint32_t(__thiscall*)(void*, uint32_t);
+    return reinterpret_cast<fn_t>(vtable[0x3c / 4])(fallback, arg0);
+}
+} // namespace lift_00789670
