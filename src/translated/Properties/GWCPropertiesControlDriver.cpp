@@ -169,3 +169,30 @@ void __thiscall fn_0041D610(void* self, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_0041D610
+
+// [0x0041D3D0] Properties::GWCPropertiesControlDriver::vfunc_3 (52 bytes)
+namespace lift_0041D3D0 {
+extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId);
+extern void __thiscall ext_006A7BC0(void* self, void* item);
+extern void __thiscall ext_006AC2E0(void* self);
+extern void __thiscall ext_006A93A0(void* self, uint8_t enable);
+
+// @name Properties::GWCPropertiesControlDriver::vfunc_3
+// @class Properties::GWCPropertiesControlDriver
+// @summary Clears active flag, selects item by ID if found, unlocks/redraws owner window, and enables tooltips.
+// @field Properties::GWCPropertiesControlDriver +0x0C void* owner
+// @field Properties::GWCPropertiesControlDriver +0x18 uint32_t field_0x18
+// @field Properties::GWCPropertiesControlDriver +0x2C uint8_t field_0x2C
+void __thiscall fn_0041D3D0(void* self) {
+    uint32_t targetId = lift_field<uint32_t>(self, 0x18);
+    lift_field<uint8_t>(self, 0x2C) = 0;
+
+    void* item = ext_006A89B0(lift_field<void*>(self, 0x0C), targetId);
+    if (item != nullptr) {
+        ext_006A7BC0(lift_field<void*>(self, 0x0C), item);
+    }
+
+    ext_006AC2E0(lift_field<void*>(self, 0x0C));
+    ext_006A93A0(lift_field<void*>(self, 0x0C), 1);
+}
+} // namespace lift_0041D3D0

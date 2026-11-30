@@ -10,8 +10,10 @@
 // Recovered field layout for Properties::GWCPropertiesControlDriver:
 namespace lifted_layout {
 struct Properties_GWCPropertiesControlDriver_Fields {
-    // +0xC   void*                    owner  (evidence: 0x0041E400)
+    // +0xC   void*                    owner  (evidence: 0x0041D3D0, 0x0041E400)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0041D3D0)
     // +0x1C  uint32_t                 map  (evidence: 0x0041E400)
+    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x0041D3D0)
     // +0x30  uint32_t                 begin  (evidence: 0x0041DED0)
     // +0x34  uint32_t                 end  (evidence: 0x0041DED0)
 };
