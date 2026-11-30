@@ -1548,3 +1548,60 @@ void fn_004FB180(void* self) {
     }
 }
 } // namespace lift_004FB180
+
+// [0x004FA9F0] VMCSModes::DefaultImplementation::vfunc_140 (186 bytes)
+namespace lift_004FA9F0 {
+extern void* ext_005B11F0(void* self, int flag);
+extern void* mem_00924FE4; // MSVCP80 basic_string(const char*) ctor IAT slot
+extern void* mem_00924FDC; // MSVCP80 basic_string::operator= IAT slot
+extern void* mem_00925134; // MSVCR80 _invalid_parameter_noinfo IAT slot
+
+// @name VMCSModes::DefaultImplementation::vfunc_140
+// @class VMCSModes::DefaultImplementation
+// @summary Builds the string result in *out from "P{b"; if the renderer's pointer list is non-empty, overwrites *out with the string at element[0]+0x490.
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+void* fn_004FA9F0(void* self, void* out) {
+    using CtorFn  = void (*)(void* str, const char* s);
+    using AssignFn = void* (*)(void* dst, const void* src);
+    using InvalidFn = void (*)();
+    using VFn     = void* (*)(void* obj);
+
+    // Construct the result string in place from the literal (MSVC std::string ABI via IAT slot).
+    auto ctor = *reinterpret_cast<CtorFn*>(&mem_00924FE4);
+    ctor(out, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x928B5D)));
+
+    // Walk this->delegate_0x8->field_0x14->field_0x34 to find the renderer object.
+    void* delegate = lift_field<void*>(self, 0x08);
+    void* middle   = lift_field<void*>(delegate, 0x14);
+    void* renderer = lift_field<void*>(middle, 0x34);
+
+    // Call OglRenderer::vfunc_118(renderer, 1) to obtain the list holder.
+    void* holder = ext_005B11F0(renderer, 1);
+
+    // Virtual slot 7 (+0x1c) on the holder's vtable returns the list object.
+    void* holder_vt = lift_field<void*>(holder, 0x00);
+    VFn   slot7     = reinterpret_cast<VFn>(lift_field<void*>(holder_vt, 0x1c));
+    void* list      = slot7(holder);
+
+    // List layout: begin at +0x4, end at +0x8 (element size 4).
+    uintptr_t begin = lift_field<uintptr_t>(list, 0x04);
+    uintptr_t end   = lift_field<uintptr_t>(list, 0x08);
+
+    if (begin != 0 && end != begin) {
+        if (begin > end) {
+            (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+        }
+        if (begin >= end) {
+            (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+        }
+        void* elem = *reinterpret_cast<void**>(begin);
+        if (elem != nullptr) {
+            const void* src = static_cast<const char*>(elem) + 0x490;
+            auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+            assign(out, src);
+        }
+    }
+
+    return out;
+}
+} // namespace lift_004FA9F0
