@@ -10745,3 +10745,98 @@ void __thiscall sub_00669F60(void* this_ptr, float* outH, float* outS, float* ou
     }
 }
 } // namespace lift_00669F60
+
+// [0x006604E0]
+namespace lift_006604E0 {
+extern uint32_t mem_00B599BC;
+
+extern uint32_t __thiscall ext_00660340(void* self, uint32_t node, uint8_t skip_last);
+extern uint32_t __fastcall ext_00660210(void* vec);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern int32_t __cdecl ext_00675670(void);
+extern void* __thiscall ext_00677A60(void* self, void* out, uint32_t arg1, void* vec, int32_t startIndex);
+extern void __thiscall ext_00401CC0(void* self);
+extern void* __cdecl ext_006798D0(void);
+extern void __thiscall ext_0065F610(void* self, uint32_t node, uint32_t last, void* container);
+extern void* __cdecl ext_00671F30(uint32_t* out);
+
+// @name Unknown::resolveComponent_006604E0
+// @class Unknown
+// @summary Resolves a component reference from a path vector and node, updating field_0x40/field_0x44 and returning whether a valid non-sentinel component was found.
+// @field Unknown +0x1c uint32_t[3] field_0x1c
+// @field Unknown +0x20 uint32_t vec_begin
+// @field Unknown +0x24 uint32_t vec_end
+// @field Unknown +0x2c int32_t field_0x2c
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x50 uint32_t field_0x50
+extern uint8_t __thiscall fn_006604E0(void* self, uint32_t node) {
+    uint32_t resolved = ext_00660340(self, node, 1);
+    void* vec = &lift_field<uint8_t>(self, 0x1c);
+
+    uint32_t vec_begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t vec_end = lift_field<uint32_t>(vec, 0x08);
+    int32_t count = vec_begin ? static_cast<int32_t>(vec_end - vec_begin) / 28 : 0;
+
+    if (count == 0 || lift_field<int32_t>(self, 0x2c) >= count) {
+        uint32_t tmp[2] = {};
+        void* out = ext_00671F30(tmp);
+        ext_0041CF50(&lift_field<uint8_t>(self, 0x40), out);
+        if (tmp[1] != 0) {
+            void* obj = reinterpret_cast<void*>(tmp[1]);
+            auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+            using VFunc78 = void(__thiscall*)(void*, void*);
+            reinterpret_cast<VFunc78>(vtable[0x78 / 4])(obj, &tmp[0]);
+        }
+        return 0;
+    }
+
+    if (resolved != 0) {
+        uint32_t tmp[2] = {};
+        uint32_t last = ext_00660210(vec);
+        void* res_obj = reinterpret_cast<void*>(resolved);
+        auto res_vtable = *reinterpret_cast<uintptr_t**>(res_obj);
+        using VFunc08 = void*(__thiscall*)(void*, void*, uint32_t);
+        void* out = reinterpret_cast<VFunc08>(res_vtable[0x08 / 4])(res_obj, tmp, last);
+        ext_0041CF50(&lift_field<uint8_t>(self, 0x40), out);
+        if (tmp[1] != 0) {
+            void* obj = reinterpret_cast<void*>(tmp[1]);
+            auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+            using VFunc78 = void(__thiscall*)(void*, void*);
+            reinterpret_cast<VFunc78>(vtable[0x78 / 4])(obj, &tmp[0]);
+        }
+    }
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x44);
+    if (cur == 0 || cur == mem_00B599BC) {
+        if (resolved == 0) {
+            uint32_t f50 = lift_field<uint32_t>(self, 0x50);
+            if (f50 != 0) {
+                int32_t g_obj = ext_00675670();
+                if (g_obj != 0) {
+                    uint32_t tmp[2] = {};
+                    void* out = ext_00677A60(
+                        reinterpret_cast<void*>(g_obj),
+                        tmp,
+                        f50,
+                        vec,
+                        lift_field<int32_t>(self, 0x2c)
+                    );
+                    ext_0041CF50(&lift_field<uint8_t>(self, 0x40), out);
+                    ext_00401CC0(tmp);
+                }
+            }
+        } else {
+            void* container = ext_006798D0();
+            uint32_t last = ext_00660210(vec);
+            ext_0065F610(self, resolved, last, container);
+        }
+    }
+
+    uint32_t final_val = lift_field<uint32_t>(self, 0x44);
+    if (final_val == 0 || final_val == mem_00B599BC) {
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_006604E0
