@@ -3421,3 +3421,96 @@ void* fn_007ADBF0(void* self, const int32_t* range, uint32_t fill) {
     return static_cast<void*>(&slot);
 }
 } // namespace lift_007ADBF0
+
+// [0x007A6660] sub_007A6660 (352 bytes)
+namespace lift_007A6660 {
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170; idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x007A64E0: initLightState (Allocates (if null) and initializes a 0x40-byte state struct with default color/intensity/range values and a pointer array.)
+extern void ext_007A64E0(void** pObj);
+
+// Globals referenced by the original asm.
+extern uint8_t mem_00B61219;  // gate byte checked after ext_007AA510 calls
+extern void*   mem_009251D8;  // IAT slot: MSVCR80!free
+extern void*   mem_00925208;  // IAT slot: MSVCR80!malloc
+extern uint8_t mem_00997DB1;  // rdata flag byte (low byte 0x00), copied into state fields
+
+// @name Unknown::rebuildLightState_007A6660
+// @class Unknown
+// @summary Frees any existing 0x48-byte light state block on the object, allocates a new one, and fills it with default values.
+// @field Unknown +0x3c void* field_0x3c
+// @field LightStateBlock +0x00 float field_0x00
+// @field LightStateBlock +0x04 float field_0x04
+// @field LightStateBlock +0x08 float field_0x08
+// @field LightStateBlock +0x0c float field_0x0c
+// @field LightStateBlock +0x10 float field_0x10
+// @field LightStateBlock +0x14 uint32_t field_0x14
+// @field LightStateBlock +0x18 float field_0x18
+// @field LightStateBlock +0x1c uint8_t field_0x1c
+// @field LightStateBlock +0x20 uint32_t field_0x20
+// @field LightStateBlock +0x24 uint8_t field_0x24
+// @field LightStateBlock +0x28 float field_0x28
+// @field LightStateBlock +0x2c float field_0x2c
+// @field LightStateBlock +0x30 uint16_t field_0x30
+// @field LightStateBlock +0x34 float field_0x34
+// @field LightStateBlock +0x38 uint32_t field_0x38
+// @field LightStateBlock +0x3c uint8_t field_0x3c
+// @field LightStateBlock +0x3d uint8_t field_0x3d
+// @field LightStateBlock +0x40 uint8_t field_0x40
+// @field LightStateBlock +0x44 void* field_0x44
+void fn_007A6660(void** pObj) {
+    if (pObj == nullptr) {
+        ext_007AA510(2u);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A64E0(pObj);
+
+    // Release any existing state block (and its inner buffer at +0x44).
+    void* state = lift_field<void*>(*pObj, 0x3c);
+    if (state != nullptr) {
+        void* inner = lift_field<void*>(state, 0x44);
+        if (inner != nullptr) {
+            (*reinterpret_cast<void (**)(void*)>(&mem_009251D8))(inner);
+        }
+        state = lift_field<void*>(*pObj, 0x3c);
+        (*reinterpret_cast<void (**)(void*)>(&mem_009251D8))(state);
+        lift_field<void*>(*pObj, 0x3c) = nullptr;
+    }
+
+    // Allocate a fresh 0x48-byte state block.
+    void* newState = (*reinterpret_cast<void* (**)(size_t)>(&mem_00925208))(0x48);
+    lift_field<void*>(*pObj, 0x3c) = newState;
+    if (lift_field<void*>(*pObj, 0x3c) == nullptr) {
+        ext_007AA510(1u);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    // Initialize the state block with default values.
+    void* s = lift_field<void*>(*pObj, 0x3c);
+    const uint8_t flag = mem_00997DB1;
+    lift_field<float>(s, 0x00) = 1.0f;
+    lift_field<float>(s, 0x04) = 1.0f;
+    lift_field<float>(s, 0x08) = 1.0f;
+    lift_field<float>(s, 0x0c) = 44.0f;
+    lift_field<float>(s, 0x10) = 45.0f;
+    lift_field<uint32_t>(s, 0x14) = 0u;
+    lift_field<float>(s, 0x18) = 1.0f;
+    lift_field<uint8_t>(s, 0x1c) = flag;
+    lift_field<uint32_t>(s, 0x20) = 0u;
+    lift_field<uint8_t>(s, 0x24) = flag;
+    lift_field<float>(s, 0x28) = 1.0f;
+    lift_field<float>(s, 0x2c) = 3.0f;
+    lift_field<uint16_t>(s, 0x30) = 0x200;
+    lift_field<float>(s, 0x34) = 1.0f;
+    lift_field<uint32_t>(s, 0x38) = 0u;
+    lift_field<uint8_t>(s, 0x3c) = flag;
+    lift_field<uint8_t>(s, 0x3d) = flag;
+    lift_field<uint8_t>(s, 0x40) = flag;
+    lift_field<void*>(s, 0x44) = nullptr;
+}
+} // namespace lift_007A6660
