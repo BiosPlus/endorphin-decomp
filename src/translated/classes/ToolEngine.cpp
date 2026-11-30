@@ -944,3 +944,68 @@ void __thiscall fn_00484650(void* self) {
     }
 }
 } // namespace lift_00484650
+
+// [0x00481160]
+namespace lift_00481160 {
+// @name ToolEngine::vfunc_24
+// @class ToolEngine
+// @summary Dispatches arg0 to subobjects in primary or secondary vector, marks field_0x108, and notifies field_0x04.
+// @field ToolEngine +0x04 void* field_0x04
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x108 uint8_t field_0x108
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0065D120(void* self);
+extern void (__cdecl* mem_00925134)(void);
+
+extern void __thiscall fn_00481160(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2)
+{
+    (void)arg1;
+
+    int32_t global_val = ext_00594000();
+    ext_0065D120(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(global_val))) + 0xfc);
+
+    void* subobj = reinterpret_cast<uint8_t*>(self) + 0x10;
+    using GetVecFn = void* (__thiscall*)(void*);
+    void* vec1 = (*reinterpret_cast<GetVecFn**>(subobj))[0x1c / 4](subobj);
+
+    void** vec1_begin = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vec1) + 0x4);
+    void** vec1_end = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vec1) + 0x8);
+    if (vec1_begin > vec1_end) {
+        mem_00925134();
+    }
+
+    using DispatchFn = void (__thiscall*)(void*, uint32_t);
+    for (void** it = vec1_begin; it != vec1_end; ++it) {
+        void* elem_sub = reinterpret_cast<uint8_t*>(*it) + 0x10;
+        (*reinterpret_cast<DispatchFn**>(elem_sub))[0x10 / 4](elem_sub, arg0);
+    }
+
+    if (vec1_begin == nullptr || vec1_end == vec1_begin) {
+        void* vec2 = (*reinterpret_cast<GetVecFn**>(subobj))[0x0c / 4](subobj);
+        void** vec2_begin = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vec2) + 0x4);
+        void** vec2_end = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vec2) + 0x8);
+
+        if (vec2_begin != nullptr && vec2_end != vec2_begin) {
+            bool use_vfunc_94 = ((arg2 >> 3) & 1u) != 0;
+            for (void** it = vec2_begin; it != vec2_end; ++it) {
+                if (use_vfunc_94) {
+                    void* elem = *it;
+                    (*reinterpret_cast<DispatchFn**>(elem))[0x94 / 4](elem, arg0);
+                } else {
+                    void* elem_sub = reinterpret_cast<uint8_t*>(*it) + 0x0c;
+                    (*reinterpret_cast<DispatchFn**>(elem_sub))[0x10 / 4](elem_sub, arg0);
+                }
+            }
+        }
+    }
+
+    void* notify_obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x04);
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x108) = 1;
+    if (notify_obj != nullptr) {
+        using NotifyFn = void (__thiscall*)(void*);
+        (*reinterpret_cast<NotifyFn**>(notify_obj))[0](notify_obj);
+    }
+}
+} // namespace lift_00481160
