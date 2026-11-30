@@ -6851,3 +6851,58 @@ bool __thiscall fn_006DC7E0(void* self, int64_t* p, int64_t* q) {
     return true;
 }
 } // namespace lift_006DC7E0
+
+// [0x006D56C0]
+namespace lift_006D56C0 {
+// @name Unknown::findItemByName_006D56C0
+// @class Unknown
+// @summary Searches the item array at +0xec (count at +0xdc) for an item whose name equals the given string.
+// @field Unknown +0xdc int32_t count
+// @field Unknown +0xec void** items
+// @field Unknown +0x124 int32_t secondaryCount
+// @field Unknown +0x134 void** secondaryItems
+// @field Unknown +0x1c4 uint8_t field_0x1c4
+
+extern void* __thiscall ext_006E6E60(void* self, void* out);
+extern int32_t __thiscall ext_006BA7C0(const void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+extern void* __thiscall fn_006D56C0(void* self, const char* name) {
+    int32_t count = lift_field<int32_t>(self, 0xdc);
+    if (count <= 0) {
+        return nullptr;
+    }
+
+    void** items = lift_field<void**>(self, 0xec);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = items[i];
+        uint8_t tmp[0x4c];
+        void* strObj = ext_006E6E60(item, tmp);
+        int32_t eq = ext_006BA7C0(strObj, name);
+        ext_006B9D70(tmp);
+        if (static_cast<uint8_t>(eq) != 0) {
+            return item;
+        }
+    }
+    return nullptr;
+}
+
+extern void* __thiscall fn_006D5750(void* self, const char* name) {
+    void* item = nullptr;
+    int32_t count = lift_field<int32_t>(self, 0x124);
+    if (count > 0) {
+        void** items = lift_field<void**>(self, 0x134);
+        for (int32_t i = 0; i < count; ++i) {
+            item = items[i];
+            const char* itemName = ext_006BADB0(item);
+            if (std::strcmp(itemName, name) == 0) {
+                return item;
+            }
+        }
+    }
+    ext_006E7440(static_cast<uint8_t*>(self) + 0x1c4, 0);
+    return item;
+}
+} // namespace lift_006D56C0
