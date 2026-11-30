@@ -4290,3 +4290,27 @@ void* fn_00490760(void* begin, void* end, void* dst, void* extra) {
     return out;
 }
 } // namespace lift_00490760
+
+// [0x0049AD90] sub_0049AD90 (183 bytes)
+namespace lift_0049AD90 {
+extern void ext_0046C460();
+extern void ext_004765B0();
+extern void ext_006A6DD2();
+extern int mem_00924FE4;
+
+// @name checkFlagMatchesOrThrow
+// @summary If the bytes at a and b differ, builds a message and throws an exception object (type info 0x9DFD38).
+// @field ByteFlag +0x00 uint8_t value
+void __stdcall fn_0049AD90(const unsigned char* a, const unsigned char* b, const char* msg) {
+    if (*a == *b) return;
+    unsigned char strMsg[0x18];
+    unsigned char s1[0x18];
+    unsigned char s2[0x18];
+    unsigned char exc[0x78];
+    ((void(__thiscall*)(void*, const char*))(uintptr_t)mem_00924FE4)(strMsg, msg);
+    void* r1 = ((void*(__cdecl*)(void*, unsigned char))(uintptr_t)ext_0046C460)(s1, *b);
+    void* r2 = ((void*(__cdecl*)(void*, unsigned char))(uintptr_t)ext_0046C460)(s2, *a);
+    ((void*(__thiscall*)(void*, const void*, const void*, const void*))(uintptr_t)ext_004765B0)(exc, r2, r1, strMsg);
+    ((void(__stdcall*)(void*, const void*))(uintptr_t)ext_006A6DD2)(exc, (const void*)0x9dfd38);
+}
+} // namespace lift_0049AD90
