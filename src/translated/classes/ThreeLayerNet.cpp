@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/ThreeLayerNet.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
 
-// [0x00522160] ThreeLayerNet::vfunc_25 (34 bytes)
+#include <cstdint>
 namespace lift_00522160 {
 // @name ThreeLayerNet::vfunc_25
 // @class ThreeLayerNet
@@ -125,3 +127,83 @@ int32_t __thiscall fn_005221D0(void* self, void* arg) {
     return ext_005246E0(self, arg);
 }
 } // namespace lift_005221D0
+
+// [0x005228A0]
+namespace lift_005228A0 {
+// @name ThreeLayerNet::vfunc_29
+// @class ThreeLayerNet
+// @summary Evaluates the three-layer neural network (forward pass with sigmoid activation) on an input float vector into an output float vector.
+// @field ThreeLayerNet +0x20 void* field_0x20
+// @field ThreeLayerNet +0xC0 int32_t num_inputs
+// @field ThreeLayerNet +0xC4 int32_t num_hidden
+// @field ThreeLayerNet +0xC8 int32_t num_outputs
+// @field ThreeLayerNet +0xCC void* hidden_outputs
+
+
+extern void* ext_005049B0(void* self, uint32_t idx);
+extern void (*mem_00925134)(void);
+
+struct FloatVec {
+    uint32_t pad;
+    float* begin;
+    float* end;
+};
+
+struct DoubleVec {
+    uint32_t pad;
+    double* begin;
+    double* end;
+};
+
+void __thiscall fn_005228A0(void* self, FloatVec* input, FloatVec* output) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* vec_outer = obj + 0x20;
+
+    uint8_t* outer_begin = *reinterpret_cast<uint8_t**>(vec_outer + 0x4);
+    if (!outer_begin) {
+        return;
+    }
+    uint8_t* outer_end = *reinterpret_cast<uint8_t**>(vec_outer + 0x8);
+    if ((outer_end - outer_begin) / 104 == 0) {
+        return;
+    }
+
+    uint8_t* elem0 = *reinterpret_cast<uint8_t**>(vec_outer + 0x4);
+    DoubleVec* weights_vec0 = reinterpret_cast<DoubleVec*>(elem0 + 0x4);
+    if (!weights_vec0->begin || (weights_vec0->end - weights_vec0->begin) == 0) {
+        return;
+    }
+
+    uint8_t* elem = static_cast<uint8_t*>(ext_005049B0(vec_outer, 0));
+    DoubleVec* weights_vec = reinterpret_cast<DoubleVec*>(elem + 0x4);
+    double* w_ptr = weights_vec->begin;
+    if (w_ptr >= weights_vec->end) {
+        mem_00925134();
+    }
+
+    int32_t num_inputs = *reinterpret_cast<int32_t*>(obj + 0xC0);
+    int32_t num_hidden = *reinterpret_cast<int32_t*>(obj + 0xC4);
+    int32_t num_outputs = *reinterpret_cast<int32_t*>(obj + 0xC8);
+    DoubleVec* hidden_vec = reinterpret_cast<DoubleVec*>(obj + 0xCC);
+
+    for (int32_t i = 0; i < num_hidden; ++i) {
+        double sum = *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(w_ptr) + 8);
+        w_ptr += 2;
+        for (int32_t j = 0; j < num_inputs; ++j) {
+            sum += static_cast<double>(input->begin[j]) * (*w_ptr++);
+        }
+        double val = 1.0 / (1.0 + std::exp(-sum));
+        hidden_vec->begin[i] = val;
+    }
+
+    for (int32_t i = 0; i < num_outputs; ++i) {
+        double sum = *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(w_ptr) + 8);
+        w_ptr += 2;
+        for (int32_t j = 0; j < num_hidden; ++j) {
+            sum += hidden_vec->begin[j] * (*w_ptr++);
+        }
+        double val = 1.0 / (1.0 + std::exp(-sum));
+        output->begin[i] = static_cast<float>(val);
+    }
+}
+} // namespace lift_005228A0

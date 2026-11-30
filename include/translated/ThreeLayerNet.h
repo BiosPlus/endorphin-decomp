@@ -10,7 +10,12 @@
 // Recovered field layout for ThreeLayerNet:
 namespace lifted_layout {
 struct ThreeLayerNet_Fields {
-    // +0xC4  uint32_t                 field_0xC4  (evidence: 0x005221D0, 0x00523580)
-    // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00523580)
+    // +0x20  void*                    field_0x20  (evidence: 0x005228A0)
+    // +0xC0  int32_t                  num_inputs  (evidence: 0x005228A0)
+    // +0xC4  uint32_t                 field_0xC4  (evidence: 0x005221D0, 0x00523580) // CONFLICT: multiple definitions at +0xC4
+    // +0xC4  int32_t                  num_hidden  (evidence: 0x005228A0) // CONFLICT: multiple definitions at +0xC4
+    // +0xC8  int32_t                  num_outputs  (evidence: 0x005228A0)
+    // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00523580) // CONFLICT: multiple definitions at +0xCC
+    // +0xCC  void*                    hidden_outputs  (evidence: 0x005228A0) // CONFLICT: multiple definitions at +0xCC
 };
 } // namespace lifted_layout
