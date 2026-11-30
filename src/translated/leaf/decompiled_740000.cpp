@@ -1476,3 +1476,81 @@ void* __stdcall fn_0074F530(void* out, const void* src) {
     return out;
 }
 } // namespace lift_0074F530
+
+// [0x0074B6F0] sub_0074B6F0 (331 bytes)
+namespace lift_0074B6F0 {
+void* ext_0072CF30(void* self, DWORD arg1);
+void* ext_006B9D80(void* ecx, const char* s);
+void* ext_007ABC20(void* self);
+void ext_00782D00(void* self, DWORD arg);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+// C string literal pushed as the string argument by the original code.
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::initSubobjectTables_0074B6F0
+// @class Unknown
+// @summary Constructor-style init: runs base init via 0x72CF30, inits sub-objects at +0xB0/+0x100/+0x120/+0x134/+0x148, then inits table-like sub-objects at +0x15C/+0x174/+0x18C/+0x1A4/+0x1BC (each self-pointer at +0x14), sets vtable 0x996BA0, returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x11C uint8_t field_0x11C
+// @field Unknown +0x11D uint8_t field_0x11D
+// @field Unknown +0x11E uint8_t field_0x11E
+// @field Unknown +0x11F uint8_t field_0x11F
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x134 uint8_t field_0x134
+// @field Unknown +0x148 uint8_t field_0x148
+// @field Unknown +0x15C uint8_t field_0x15C
+// @field Unknown +0x170 uint8_t* field_0x170
+// @field Unknown +0x174 uint8_t field_0x174
+// @field Unknown +0x188 uint8_t* field_0x188
+// @field Unknown +0x18C uint8_t field_0x18C
+// @field Unknown +0x1A0 uint8_t* field_0x1A0
+// @field Unknown +0x1A4 uint8_t field_0x1A4
+// @field Unknown +0x1B8 uint8_t* field_0x1B8
+// @field Unknown +0x1BC uint8_t field_0x1BC
+// @field Unknown +0x1D0 uint8_t* field_0x1D0
+void* __thiscall fn_0074B6F0(void* self, DWORD arg1) {
+    ext_0072CF30(self, arg1);
+
+    lift_field<uint32_t>(self, 0xAC) = 0;
+    ext_006B9D80(static_cast<uint8_t*>(self) + 0xB0, mem_00B5D2C0);
+
+    ext_007ABC20(static_cast<uint8_t*>(self) + 0x100);
+
+    lift_field<uint8_t>(self, 0x11C) = 0;
+    lift_field<uint8_t>(self, 0x11D) = 0;
+    lift_field<uint8_t>(self, 0x11E) = 0;
+    lift_field<uint8_t>(self, 0x11F) = 0;
+    ext_00782D00(static_cast<uint8_t*>(self) + 0x120, 0x14);
+
+    ext_00782D00(static_cast<uint8_t*>(self) + 0x134, 0x14);
+
+    ext_00782D00(static_cast<uint8_t*>(self) + 0x148, 0x14);
+
+    void* container = static_cast<uint8_t*>(self) + 0x15C;
+    ext_006D2130(container, 0x10, 4);
+    lift_field<uint8_t*>(container, 0x14) = static_cast<uint8_t*>(container) + 0x10;
+
+    void* sub = static_cast<uint8_t*>(self) + 0x174;
+    ext_006D2130(sub, 0x10, 0x20);
+    lift_field<uint8_t*>(sub, 0x14) = static_cast<uint8_t*>(sub) + 0x10;
+
+    sub = static_cast<uint8_t*>(self) + 0x18C;
+    ext_006D2130(sub, 0x10, 0x10);
+    lift_field<uint8_t*>(sub, 0x14) = static_cast<uint8_t*>(sub) + 0x10;
+
+    sub = static_cast<uint8_t*>(self) + 0x1A4;
+    ext_006D2130(sub, 0x10, 0x20);
+    lift_field<uint8_t*>(sub, 0x14) = static_cast<uint8_t*>(sub) + 0x10;
+
+    sub = static_cast<uint8_t*>(self) + 0x1BC;
+    ext_006D2130(sub, 0x10, 0x20);
+    lift_field<uint8_t*>(sub, 0x14) = static_cast<uint8_t*>(sub) + 0x10;
+
+    lift_field<uint32_t>(self, 0) = 0x00996BA0;
+    return self;
+}
+} // namespace lift_0074B6F0
