@@ -2579,3 +2579,76 @@ uint32_t fn_007DCDD0(void* arg0, void* arg1, void* arg2) {
     return 0;
 }
 } // namespace lift_007DCDD0
+
+// [0x007D5E50]
+namespace lift_007D5E50 {
+// @name compute_energy_partitions
+// @summary Partitions an array of samples into segments of roughly equal squared-energy.
+// @field Arg1 +0x08 int32_t min_count
+// @field Arg1 +0x1d0 int32_t[65] partition_offsets
+// @field Arg1 +0x2d0 int32_t divisor
+// @field Arg1 +0x2d4 int32_t field_0x2d4
+// @field Arg2 +0x7c int32_t* samples
+// @field Arg2 +0xa8 int32_t sample_count
+
+
+int32_t sub_007D5E50(void* arg1, void* arg2) {
+    int32_t count = lift_field<int32_t>(arg2, 0xa8);
+    if (count < lift_field<int32_t>(arg1, 0x8)) {
+        return 0;
+    }
+
+    int32_t total_energy = 0;
+    if (count > 0) {
+        int32_t* samples = lift_field<int32_t*>(arg2, 0x7c);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t s = samples[i];
+            total_energy += s * s;
+        }
+    }
+
+    int32_t denom = lift_field<int32_t>(arg1, 0x2d0) * lift_field<int32_t>(arg1, 0x8);
+    int32_t target_energy = total_energy / denom;
+    if (target_energy < 0x80) {
+        return 0;
+    }
+
+    int32_t edx = 0;
+    int32_t* out_ptr = &lift_field<int32_t>(arg1, 0x1d0);
+    *out_ptr = 0;
+
+    int32_t sample_count = lift_field<int32_t>(arg2, 0xa8);
+    int32_t out_idx = 0;
+    if (sample_count > 0) {
+        do {
+            int32_t cur_sum = 0;
+            int32_t prev_sum = 0;
+            if (target_energy > 0) {
+                int32_t* samples = lift_field<int32_t*>(arg2, 0x7c);
+                while (edx < sample_count) {
+                    int32_t s = samples[edx];
+                    prev_sum = cur_sum;
+                    cur_sum += s * s;
+                    edx += 1;
+                    if (cur_sum >= target_energy) {
+                        break;
+                    }
+                }
+            }
+
+            if ((target_energy - prev_sum) < (cur_sum - target_energy) && prev_sum != 0) {
+                edx -= 1;
+            }
+
+            out_idx += 1;
+            out_ptr += 1;
+            *out_ptr = edx;
+            sample_count = lift_field<int32_t>(arg2, 0xa8);
+        } while (edx < sample_count);
+    }
+
+    lift_field<int32_t>(arg1, 0x1d4 + 4 * out_idx) = -1;
+    lift_field<int32_t>(arg1, 0x2d4) = 0;
+    return 1;
+}
+} // namespace lift_007D5E50
