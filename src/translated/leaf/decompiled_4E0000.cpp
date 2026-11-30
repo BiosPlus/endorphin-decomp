@@ -4071,3 +4071,79 @@ void __thiscall fn_004E77E0(void* self) {
     }
 }
 } // namespace lift_004E77E0
+
+// [0x004E84A0] sub_004E84A0 (204 bytes)
+namespace lift_004E84A0 {
+// Known callee 0x00406510: copyStringRangeTruncate (thiscall-style; sret pair at a1 receives {a2, a3}; stores new end at self+0x08).
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0040ECB0: PushBackString (push_back of one 28-byte std::string onto {begin,end,cap} container at self).
+extern void ext_0040ECB0(void* self, const void* value);
+
+// @name StringRangeCopyAppend
+// @class StringRangeHolder
+// @summary Copies the string range held in self (+0x04..+0x08) via ext_00406510, then appends each string produced by the virtual getter of every pointer in the container range [container+0x04, container+0x08) onto self.
+// @field StringRangeHolder +0x04 uint32_t first
+// @field StringRangeHolder +0x08 uint32_t last
+// @field PtrVector +0x04 uint32_t begin
+// @field PtrVector +0x08 uint32_t end
+void fn_004E84A0(void* self, void* container) {
+    const uintptr_t self_addr = reinterpret_cast<uintptr_t>(self);
+    const uintptr_t cont_addr = reinterpret_cast<uintptr_t>(container);
+
+    // Module-level IAT slots (MSVCR80 _invalid_parameter_noinfo, MSVCP80 basic_string dtor).
+    auto invalid_parameter = []() {
+        auto fn = *reinterpret_cast<void (**)()>(static_cast<uintptr_t>(0x00925134u));
+        fn();
+    };
+    auto string_dtor = [](void* obj) {
+        auto fn = *reinterpret_cast<void (**)(void*)>(static_cast<uintptr_t>(0x00924FF4u));
+        fn(obj);
+    };
+
+    auto rd32 = [](uintptr_t base, uintptr_t off) -> uint32_t {
+        return *reinterpret_cast<const uint32_t*>(base + off);
+    };
+
+    // Range sanity checks on self (first <= last).
+    uint32_t first = rd32(self_addr, 0x04);
+    uint32_t last = rd32(self_addr, 0x08);
+    if (first > last) invalid_parameter();
+    first = rd32(self_addr, 0x04);
+    if (first > rd32(self_addr, 0x08)) invalid_parameter();
+
+    // Copy the range into the sret pair (scratch buffer, its contents are unused afterwards).
+    uint32_t sret_pair[2] = {0, 0};
+    ext_00406510(self,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
+                 static_cast<uint32_t>(self_addr),
+                 first,
+                 static_cast<uint32_t>(self_addr),
+                 rd32(self_addr, 0x08));
+
+    // Walk the container's pointer range [begin, end).
+    uint32_t cur = rd32(cont_addr, 0x04);
+    if (cur > rd32(cont_addr, 0x08)) invalid_parameter();
+
+    while (cur != rd32(cont_addr, 0x08)) {
+        if (cur >= rd32(cont_addr, 0x08)) invalid_parameter();
+
+        // Element is a pointer to an object; its +0x04 sub-object carries a vtable
+        // whose slot 3 (+0x0C) is a virtual getter returning a const std::string*.
+        uintptr_t obj = static_cast<uintptr_t>(rd32(cur, 0));
+        uintptr_t subobj = obj + 0x04;
+        uintptr_t vtbl = static_cast<uintptr_t>(rd32(subobj, 0));
+        uintptr_t getter_addr = static_cast<uintptr_t>(rd32(vtbl, 0x0C));
+
+        // Temporary std::string (28 bytes) written by the getter via sret.
+        alignas(8) uint8_t tmp_str[28] = {};
+        using GetterFn = uint32_t (*)(void* self, void* sret);
+        auto getter = reinterpret_cast<GetterFn>(getter_addr);
+        uint32_t value = getter(reinterpret_cast<void*>(subobj), tmp_str);
+
+        ext_0040ECB0(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(value)));
+        string_dtor(tmp_str);
+
+        cur += 4;
+    }
+}
+} // namespace lift_004E84A0
