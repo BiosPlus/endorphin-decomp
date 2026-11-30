@@ -3452,3 +3452,47 @@ void __cdecl fn_0085FC10(const uint8_t* arg0) {
     reinterpret_cast<sleep_fn>(mem_00924248)(1);
 }
 } // namespace lift_0085FC10
+
+// [0x0085FB40]
+namespace lift_0085FB40 {
+// @name sendEncryptedPacket
+// @summary Decrypts a global packet buffer, builds a 14-byte destination header from the input argument, sends it via a socket function pointer, and sleeps 1ms.
+
+
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern uint16_t __cdecl ext_0085F9D0(uint8_t key, uint8_t* buf, uint32_t len);
+extern void __cdecl ext_0085E210(void);
+
+extern uint8_t mem_00BC6670[];
+extern uint32_t mem_00AB9898;
+extern uint32_t mem_00BC70F8;
+extern uint32_t mem_00BC6720;
+extern uint32_t mem_00BC70D8;
+extern uint32_t mem_00924248;
+
+void __cdecl fn_0085FB40(const uint8_t* arg0) {
+    uint8_t buf[0x400];
+    uint8_t hdr[0x0e];
+
+    ext_0085D510(buf, 0, 0x400);
+    ext_0085D530(buf, mem_00BC6670, 0xa5);
+    ext_0085F9D0(mem_00BC6670[0], buf + 1, 0xa4);
+
+    mem_00AB9898++;
+    ext_0085D510(hdr, 0, 0x0e);
+    *reinterpret_cast<uint16_t*>(hdr) = 6;
+    ext_0085D530(hdr + 2, arg0 + 1, 0x0a);
+
+    using HtonsFn = uint16_t(__stdcall*)(uint32_t);
+    *reinterpret_cast<uint16_t*>(hdr + 0x0c) = reinterpret_cast<HtonsFn>(mem_00BC70F8)(0x7483);
+
+    ext_0085E210();
+
+    using SendToFn = int(__stdcall*)(uint32_t, const uint8_t*, uint32_t, uint32_t, const uint8_t*, uint32_t);
+    reinterpret_cast<SendToFn>(mem_00BC70D8)(mem_00BC6720, buf, 0xa5, 0, hdr, 0x0e);
+
+    using SleepFn = void(__stdcall*)(uint32_t);
+    reinterpret_cast<SleepFn>(mem_00924248)(1);
+}
+} // namespace lift_0085FB40
