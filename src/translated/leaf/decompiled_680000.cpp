@@ -4847,3 +4847,48 @@ void fn_0068BC50(void* self) {
     reinterpret_cast<SeedFn>(ext_00695390)(mtState, seed, static_cast<uint8_t>(0));
 }
 } // namespace lift_0068BC50
+
+// [0x006818B0]
+namespace lift_006818B0 {
+extern void __thiscall ext_004026E0(void* this_ptr);
+extern void __thiscall ext_0046FAC0(void* self);
+extern void __thiscall ext_0065C620(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_006812A0(uint8_t* begin, uint8_t* end);
+extern void (__thiscall* const mem_00924FF4)(void*);
+
+// @name Object::~Object
+// @class Object
+// @summary Destructor: destroys string, sub-objects, frees buffers and tears down base vector.
+// @field Object +0x10 uint32_t field_0x10
+// @field Object +0x14 uint8_t* vec_begin
+// @field Object +0x18 uint8_t* vec_end
+// @field Object +0x1C uint8_t* vec_cap
+// @field Object +0x24 void* buf_ptr
+// @field Object +0x28 void* buf_end
+// @field Object +0x2C void* buf_cap
+// @field Object +0x30 uint8_t sub30
+// @field Object +0x34 uint8_t sub34
+// @field Object +0x44 uint8_t str44
+extern void __thiscall sub_006818B0(void* self) {
+    uint8_t* base = (uint8_t*)self;
+    mem_00924FF4(base + 0x44);
+    ext_0046FAC0(base + 0x34);
+    ext_0065C620(base + 0x30);
+    void* p = *(void**)(base + 0x24);
+    if (p != nullptr) ext_006A5C5C(p);
+    *(uint32_t*)(base + 0x24) = 0;
+    *(uint32_t*)(base + 0x28) = 0;
+    *(uint32_t*)(base + 0x2C) = 0;
+    uint8_t* v = base + 0x10;
+    uint8_t* b = *(uint8_t**)(v + 4);
+    if (b != nullptr) {
+        ext_006812A0(b, *(uint8_t**)(v + 8));
+        ext_006A5C5C(*(void**)(v + 4));
+    }
+    *(uint32_t*)(v + 4) = 0;
+    *(uint32_t*)(v + 8) = 0;
+    *(uint32_t*)(v + 0xC) = 0;
+    ext_004026E0(self);
+}
+} // namespace lift_006818B0
