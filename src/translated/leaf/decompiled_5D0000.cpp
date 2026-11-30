@@ -3825,3 +3825,32 @@ DWORD __thiscall fn_005DFBC0(void* self, void* hidden, const void* arg) {
     return ext_005DFB10(found, &slot);
 }
 } // namespace lift_005DFBC0
+
+// [0x005DFB80]
+namespace lift_005DFB80 {
+// @name Unknown::lookupFloatByString_005DFB80
+// @class Unknown
+// @summary Copies the std::string argument, resolves it via the subobject at +0x04, then returns the float that fn_005DFB10 points to.
+// @field Unknown +0x04 uint8_t field_0x04
+
+struct MsvcStringParam {
+    uint8_t data[0x1C];
+};
+
+extern uint32_t mem_00924FE0;
+extern void* __thiscall ext_005DF9B0(void* self, MsvcStringParam key);
+extern void* __thiscall ext_005DFB10(void* self, uint32_t* arg);
+
+float __thiscall fn_005DFB80(void* self, uint32_t p1, const void* p2) {
+    MsvcStringParam str;
+    // std::string copy constructor, resolved through the MSVCP80 IAT slot.
+    reinterpret_cast<void(__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FE0))(&str, p2);
+
+    void* sub = static_cast<uint8_t*>(self) + 0x04;
+    void* found = ext_005DF9B0(sub, str);
+
+    uint32_t slot = p1;
+    void* result = ext_005DFB10(found, &slot);
+    return *static_cast<const float*>(result);
+}
+} // namespace lift_005DFB80
