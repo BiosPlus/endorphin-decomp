@@ -4474,3 +4474,79 @@ void fn_00789BE0(void* self) {
     }
 }
 } // namespace lift_00789BE0
+
+// [0x0078C920] sub_0078C920 (216 bytes)
+namespace lift_0078C920 {
+extern void* mem_00925208;
+
+// @name Unknown::buildRecordOffsetTable
+// @class Unknown
+// @summary Allocates a count*4-byte DWORD table and fills it with the operand offset of each opcode record in a byte buffer (opcode 'C'=2B, 'D'/'L'=9B, 'F'/'I'=5B, 'R'/'S'=5B+length-prefixed DWORD); returns 0 on malloc failure or unknown opcode.
+// @field Unknown +0x20 const uint8_t* scriptBytes
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 int32_t recordCount
+// @field Unknown +0x2C uint32_t* recordOffsets
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x34 uint8_t field_0x34
+uint8_t __thiscall fn_0078C920(void* self, int32_t count, uint32_t a, const uint8_t* script, uint8_t swapLength, uint8_t c) {
+    using MallocFn = void* (*)(size_t);
+
+    uint8_t ok = 1;
+    const size_t bytes = static_cast<size_t>(static_cast<uint32_t>(count) * 4u);
+    uint32_t* offsets = static_cast<uint32_t*>((*reinterpret_cast<MallocFn*>(&mem_00925208))(bytes));
+    lift_field<uint32_t*>(self, 0x2C) = offsets;
+    if (offsets == nullptr) {
+        return 0;
+    }
+
+    lift_field<uint32_t>(self, 0x24) = a;
+    lift_field<const uint8_t*>(self, 0x20) = script;
+    lift_field<int32_t>(self, 0x28) = count;
+    lift_field<int32_t>(self, 0x30) = -1;
+    lift_field<uint8_t>(self, 0x34) = c;
+
+    uint32_t pos = 0;
+    for (int32_t i = 0; i < count; ++i) {
+        offsets[i] = pos + 1;
+
+        const uint8_t* buf = lift_field<const uint8_t*>(self, 0x20);
+        const int32_t code = static_cast<int8_t>(buf[pos]) - 0x43;
+
+        if (static_cast<uint32_t>(code) > 0x10u) {
+            ok = 0;
+            continue;
+        }
+
+        switch (code) {
+            case 0x00: // 'C'
+                pos += 2;
+                break;
+            case 0x01: // 'D'
+            case 0x09: // 'L'
+                pos += 9;
+                break;
+            case 0x03: // 'F'
+            case 0x06: // 'I'
+                pos += 5;
+                break;
+            case 0x0F: // 'R'
+            case 0x10: // 'S'
+            {
+                uint32_t len;
+                std::memcpy(&len, buf + pos + 1, sizeof(len));
+                if (swapLength != 0) {
+                    len = (len >> 24) | ((len >> 8) & 0x0000FF00u) |
+                          ((len << 8) & 0x00FF0000u) | (len << 24);
+                }
+                pos += len + 5;
+                break;
+            }
+            default:
+                ok = 0;
+                break;
+        }
+    }
+
+    return ok;
+}
+} // namespace lift_0078C920
