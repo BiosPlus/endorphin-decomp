@@ -934,3 +934,62 @@ extern uint8_t __thiscall fn_00731CE0(void* self, void* arg1) {
     return 1;
 }
 } // namespace lift_00731CE0
+
+// [0x0073CE30]
+namespace lift_0073CE30 {
+// @name populateIndexArrayFromSubobject
+// @summary Populates an index array at +0x20 of the resolved subobject from either a keyed subobject at +0xAC or a sequential range.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void* __thiscall ext_006FDF70(void* self, int32_t index);
+extern int32_t* __fastcall ext_006FC930(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern int32_t __fastcall ext_006D8550(void* self);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+extern bool __thiscall fn_0073CE30(void* self, void* arg1) {
+    void* obj0 = ext_006FDF70(arg1, 0);
+    int32_t* res0 = ext_006FC930(obj0);
+    if (*res0 != 2) {
+        return true;
+    }
+
+    void* obj1 = ext_006FDF70(arg1, 0);
+    uint8_t* res1 = reinterpret_cast<uint8_t*>(ext_006FC930(obj1));
+    uint8_t* esi = res1 + 0x20;
+
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xAC) + 0x4;
+    if (!ext_00726770(sub, 0xAAE060) &&
+        !ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 0x4, 0xAAE048)) {
+        int32_t count = ext_006D8550(arg1);
+        if (count > 0) {
+            ext_006D2250(esi);
+            ext_006D2300(esi, static_cast<uint32_t>(count));
+            for (int32_t i = 0; i < count; ++i) {
+                int32_t* buf = lift_field<int32_t*>(esi, 0x10);
+                buf[i] = i;
+            }
+        }
+        return true;
+    }
+
+    int32_t count = static_cast<int32_t>(ext_00726900(lift_field<uint8_t*>(self, 0xAC) + 0x4));
+    if (count > 0) {
+        ext_006D2250(esi);
+        ext_006D2300(esi, static_cast<uint32_t>(count));
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t* buf = lift_field<int32_t*>(esi, 0x10);
+            int32_t val = ext_00726AE0(lift_field<uint8_t*>(self, 0xAC) + 0x4);
+            buf[i] = val;
+        }
+    }
+
+    ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 0x4);
+    return true;
+}
+} // namespace lift_0073CE30
