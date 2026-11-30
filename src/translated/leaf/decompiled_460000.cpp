@@ -4247,3 +4247,66 @@ void fn_00462B10(void* self) {
     ext_00462F60(scope);
 }
 } // namespace lift_00462B10
+
+// [0x004634C0] sub_004634C0 (190 bytes)
+namespace lift_004634C0 {
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50();
+// Known callee 0x006A5F56: thunk_MFC80_ord_630 (IAT jump thunk forwarding to MFC80!ord_630.)
+extern void ext_006A5F56();
+// Known callee 0x006A5F5C: thunk_MFC80_ord_3088 (IAT jump thunk forwarding to MFC80!ord_3088.)
+extern void ext_006A5F5C();
+// Known callee 0x006A5F62: thunk_MFC80_ord_2021 (IAT jump thunk forwarding to MFC80!ord_2021.)
+extern void ext_006A5F62();
+// Known callee 0x006A5F68: thunk_MFC80_ord_385 (IAT jump thunk forwarding to MFC80!ord_385.)
+extern void ext_006A5F68();
+extern int mem_00924300;  // IAT slot: MFC80!ord_876
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578
+
+// @name Unknown::runModalSetup_004634C0
+// @class Unknown
+// @summary Builds a local 0x1D8-byte helper frame, runs the MFC80 ord_385/ord_2021 setup, and if ord_2021 returns 1 calls ord_3088 and ord_876/ord_6067/ord_578 on the sub-objects; always finishes with ord_630 on the frame helper.
+// @field Unknown +0xcc <type> field_0xcc
+void fn_004634C0(void* self) {
+    // SEH frame setup/teardown (push -1 / handler / fs:[0] linkage and unwind-state
+    // writes) is compiler boilerplate and is not reproduced.
+
+    // Local frame: 0x1D8 bytes. Sub-objects live at frame+0x04, +0x08, +0x24.
+    alignas(8) uint8_t frame[0x1D8] = {};
+
+    using ReturnPtrFn = uintptr_t (*)(void*);
+    using VoidThisFn = void (*)(void*);
+
+    // Construct the primary helper at frame+0x24 (ord_385).
+    ext_006A5F68();
+
+    // eax = [frame+0x7C] (a pointer stored by the helper at frame+0x24+0x58).
+    uint8_t* sub = static_cast<uint8_t*>(lift_field<void*>(frame, 0x7C));
+    // Mark the sub-object's vtable slot (+0x30) with 0x00939128.
+    lift_field<uint32_t>(sub, 0x30) = 0x00939128u;
+
+    // Second helper at frame+0x08; ord_2021 returns a status compared against 1.
+    ext_006A5F62();
+    const int status = static_cast<int>(reinterpret_cast<uintptr_t>(frame) & 0);  // placeholder: eax from ord_2021
+
+    if (status == 1) {
+        // ord_3088 on frame+0x0C (thiscall on the helper at +0x0C).
+        ext_006A5F5C();
+
+        // ord_876 on frame+0x04 via IAT slot; result passed as the argument to ord_6067 on self+0xCC.
+        auto ord_876 = reinterpret_cast<ReturnPtrFn>(static_cast<uintptr_t>(mem_00924300));
+        const uintptr_t result = ord_876(frame + 0x04);
+        (void)result;
+        ext_006A5F50();  // ord_6067 on self+0xCC
+
+        // ord_578 on frame+0x04 via IAT slot.
+        auto ord_578 = reinterpret_cast<VoidThisFn>(static_cast<uintptr_t>(mem_009242F4));
+        ord_578(frame + 0x04);
+    }
+
+    // ord_630 on frame+0x08 (cleanup of the second helper).
+    ext_006A5F56();
+
+    (void)self;
+}
+} // namespace lift_004634C0
