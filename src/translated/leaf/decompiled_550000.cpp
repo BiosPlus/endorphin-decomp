@@ -7681,3 +7681,80 @@ void fn_00550280(void* self) {
     }
 }
 } // namespace lift_00550280
+
+// [0x00558A30]
+namespace lift_00558A30 {
+// Callee 0x005585B0: __thiscall(void* self, const uint32_t* val) -> bool (SortedVector::insertUnique)
+extern bool __thiscall ext_005585B0(void* self, const uint32_t* val);
+// Callee 0x00664C30: cdecl(out_str, flag) -> void*
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Callee 0x005550A0: cdecl(void) -> void*, returns lazily-initialized static string buffer
+extern void* ext_005550A0();
+// Callee 0x004142E0: __thiscall(this, a, b), two stack args (arg1 = 5550A0 result, arg2 = 664C30 result)
+extern void* __thiscall ext_004142E0(void* self, void* a, void* b);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (constant 0x9d1278).
+#define LIFT_EXC_THROW_INFO_00558A30 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// Source record passed by pointer: {float lo; float f1; float hi; u32 u0,u1,u2; u16 w; u8 b;}
+// Offsets: 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1A.
+struct RangeSrc {
+    float f0;
+    float f1;
+    float f2;
+    uint32_t u0;
+    uint32_t u1;
+    uint32_t u2;
+    uint16_t w;
+    uint8_t b;
+};
+
+// Element copied into the sorted vector: key at +0, rest mirrors RangeSrc at +4..+0x22.
+struct SortedElem {
+    uint32_t key;
+    float f[3];
+    uint32_t u[3];
+    uint16_t w;
+    uint8_t pad[4];
+    uint8_t b;
+};
+static_assert(offsetof(SortedElem, b) == 0x22, "SortedElem layout must match original offsets");
+
+// @name insertRangeRecordUniqueOrThrow_00558A30
+// @summary Builds a sorted element from *key and the range record; inserts it into the sorted vector if absent (returns true). Otherwise returns false, or when flag is set formats a message from *key and throws.
+bool __stdcall fn_00558A30(const uint32_t* key, const RangeSrc* src, uint8_t flag) {
+    SortedElem elem{};
+    elem.key = *key;
+    elem.f[0] = src->f0;
+    elem.f[1] = src->f1;
+    elem.f[2] = src->f2;
+    elem.u[0] = src->u0;
+    elem.u[1] = src->u1;
+    elem.u[2] = src->u2;
+    elem.w = src->w;
+    elem.b = src->b;
+
+    // NOTE: the original code calls the thiscall insert without setting the
+    // this register; its value is whatever the caller left and is not recoverable here.
+    void* self = nullptr;
+    if (ext_005585B0(self, reinterpret_cast<const uint32_t*>(&elem))) {
+        return true;
+    }
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format message from *key, build exception object, throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *key);
+    void* singleton = ext_005550A0();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_00558A30);
+    return false;
+}
+} // namespace lift_00558A30
