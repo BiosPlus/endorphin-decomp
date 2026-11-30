@@ -4608,3 +4608,86 @@ int sub_007CB9E0(void* bounds, const void* secondObj) {
     return 1;
 }
 } // namespace lift_007CB9E0
+
+// [0x007C27C0]
+namespace lift_007C27C0 {
+// @name deflate_longest_match
+// @summary Find the longest match in the sliding window for zlib deflate
+// @field deflate_state +0x24 uint32_t w_size
+// @field deflate_state +0x2C uint32_t w_mask
+// @field deflate_state +0x30 uint8_t* window
+// @field deflate_state +0x38 uint16_t* prev
+// @field deflate_state +0x64 uint32_t strstart
+// @field deflate_state +0x68 uint32_t match_start
+// @field deflate_state +0x6C uint32_t lookahead
+// @field deflate_state +0x70 uint32_t prev_length
+// @field deflate_state +0x74 uint32_t max_chain_length
+// @field deflate_state +0x84 uint32_t good_match
+// @field deflate_state +0x88 uint32_t nice_match
+
+
+extern uint32_t __cdecl fn_007C27C0(uint8_t* s, uint32_t cur_match) {
+    uint32_t w_size = lift_field<uint32_t>(s, 0x24);
+    uint32_t chain_length = lift_field<uint32_t>(s, 0x74);
+    uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+    uint8_t* scan = lift_field<uint8_t*>(s, 0x30) + strstart;
+    uint32_t best_len = lift_field<uint32_t>(s, 0x70);
+    uint32_t nice_match = lift_field<uint32_t>(s, 0x88);
+
+    uint32_t max_dist = w_size - 0x106;
+    uint32_t limit = (strstart > max_dist) ? (strstart - max_dist) : 0;
+
+    uint8_t scan_end1 = scan[best_len - 1];
+    uint8_t* strend = scan + 0x102;
+    uint8_t scan_end = scan[best_len];
+
+    uint32_t good_match = lift_field<uint32_t>(s, 0x84);
+    if (best_len >= good_match) {
+        chain_length >>= 2;
+    }
+
+    uint32_t lookahead = lift_field<uint32_t>(s, 0x6C);
+    if (nice_match > lookahead) {
+        nice_match = lookahead;
+    }
+
+    do {
+        uint8_t* match = lift_field<uint8_t*>(s, 0x30) + cur_match;
+
+        if (match[best_len] == scan_end &&
+            match[best_len - 1] == scan_end1 &&
+            *match == *scan &&
+            *++match == scan[1]) {
+
+            scan += 2;
+            match++;
+
+            do {
+            } while (*++scan == *++match && *++scan == *++match &&
+                     *++scan == *++match && *++scan == *++match &&
+                     *++scan == *++match && *++scan == *++match &&
+                     *++scan == *++match && *++scan == *++match &&
+                     scan < strend);
+
+            int32_t len = 0x102 - static_cast<int32_t>(strend - scan);
+            scan = strend - 0x102;
+
+            if (len > static_cast<int32_t>(best_len)) {
+                lift_field<uint32_t>(s, 0x68) = cur_match;
+                best_len = static_cast<uint32_t>(len);
+                if (len >= static_cast<int32_t>(nice_match)) {
+                    break;
+                }
+                scan_end1 = scan[best_len - 1];
+                scan_end = scan[best_len];
+            }
+        }
+
+        uint32_t w_mask = lift_field<uint32_t>(s, 0x2C);
+        uint16_t* prev = lift_field<uint16_t*>(s, 0x38);
+        cur_match = prev[cur_match & w_mask];
+    } while (cur_match > limit && --chain_length != 0);
+
+    return (best_len <= lookahead) ? best_len : lookahead;
+}
+} // namespace lift_007C27C0
