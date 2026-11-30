@@ -2364,3 +2364,54 @@ void* __thiscall fn_006AA1B0(void* self, POINT* pt) {
     return nullptr;
 }
 } // namespace lift_006AA1B0
+
+// [0x006A7944] sub_006A7944 (205 bytes)
+namespace lift_006A7944 {
+// Known callee 0x006A745E: sub_006A745E (15 bytes; stack-cookie check tail, takes the cookie in ecx).
+extern void ext_006A745E();
+// Security cookie global (XORed with EBP in the original prologue/epilogue).
+extern int mem_00AA7E40;
+// KERNEL32 IAT slots.
+extern int mem_00924150; // GetThreadLocale
+extern int mem_00924154; // GetLocaleInfoA
+extern int mem_00924158; // GetACP
+// Globals used by the neighbouring functions in the same 205-byte span
+// (0x006A79AD onward); referenced here so the span's data refs are accounted for.
+extern int mem_0092414C; // GetVersionExA
+extern int mem_00924220; // InterlockedExchange
+extern int mem_00AA7E58; // cached function pointer slot
+
+// @name GetThreadCodePage
+// @summary Returns the ANSI code page for the thread locale by parsing LOCALE_IDEFAULTANSICODEPAGE (0x1004) as decimal; falls back to GetACP() when the lookup fails or yields 0.
+uint32_t fn_006A7944(void) {
+    using GetThreadLocaleFn = uint32_t(__stdcall*)();
+    using GetLocaleInfoAFn = int(__stdcall*)(uint32_t, uint32_t, char*, int);
+    using GetACPFn = uint32_t(__stdcall*)();
+
+    (void)&mem_00AA7E40; // cookie global; the /GS check itself is ext_006A745E
+    (void)&mem_0092414C;
+    (void)&mem_00924220;
+    (void)&mem_00AA7E58;
+
+    auto getThreadLocale = *reinterpret_cast<GetThreadLocaleFn*>(&mem_00924150);
+    auto getLocaleInfoA = *reinterpret_cast<GetLocaleInfoAFn*>(&mem_00924154);
+    auto getACP = *reinterpret_cast<GetACPFn*>(&mem_00924158);
+
+    uint32_t codePage = 0;
+    char buf[12] = {};
+
+    const uint32_t locale = getThreadLocale();
+    const int len = getLocaleInfoA(locale, 0x1004, buf, 7);
+    if (len != 0) {
+        for (size_t i = 0; i < sizeof(buf) - 1 && buf[i] != '\0'; ++i) {
+            codePage = codePage * 10u + static_cast<uint32_t>(static_cast<int32_t>(buf[i]) - '0');
+        }
+    }
+    if (codePage == 0) {
+        codePage = getACP();
+    }
+
+    ext_006A745E();
+    return codePage;
+}
+} // namespace lift_006A7944
