@@ -5382,3 +5382,71 @@ uint32_t fn_007B1590(void* a1, void* a2, uint32_t a3, uint32_t* out) {
     return result;
 }
 } // namespace lift_007B1590
+
+// [0x007B1130] sub_007B1130 (208 bytes)
+namespace lift_007B1130 {
+// Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
+extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
+// Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
+extern uint32_t ext_0079AF40(uint32_t size);
+// Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
+extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
+// Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern int mem_00AB14E4;
+
+// @name TIFFReadDirectoryEntryUniformWord
+// @summary Validates a directory entry's word count, reads its 16-bit values into a buffer (heap-allocated when more than 10 words), and returns 1 with the common value if all words match; otherwise reports a per-sample mismatch and returns 0.
+// @field TiffCtx +0x00 uint32_t field_0x00
+// @field TiffCtx +0x4e uint16_t field_0x4e
+// @field TiffDirEntry +0x00 uint16_t field_0x00
+// @field TiffCacheEntry +0x10 uint32_t field_0x10
+uint32_t fn_007B1130(void* a1, void* a2, uint32_t* out) {
+    const uint32_t count = lift_field<uint16_t>(a1, 0x4e);
+
+    if (ext_007B06A0(a1, a2, count) == 0) {
+        return 0;
+    }
+
+    // Stack buffer holds 10 words (0x14 bytes of locals); larger counts go to the heap.
+    uint16_t local[10];
+    uint16_t* words = local;
+    if (count > 10) {
+        words = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(ext_0079AF40(count * 2u)));
+    }
+
+    uint32_t result = count;
+    if (ext_007B09C0(a1, a2, words) != 0) {
+        bool uniform = true;
+        for (uint32_t i = 1; i < count; ++i) {
+            if (words[i] != words[0]) {
+                uniform = false;
+                break;
+            }
+        }
+
+        if (uniform) {
+            *out = words[0];
+            result = 1;
+        } else {
+            const uint16_t key = lift_field<uint16_t>(a2, 0x00);
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(
+                ext_007AF5E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), key)));
+            const uint32_t entryValue = lift_field<uint32_t>(entry, 0x10);
+            ext_0079B140(lift_field<uint32_t>(a1, 0x00), 0x00AB14E4u, entryValue);
+            result = 0;
+        }
+    } else {
+        result = 0;
+    }
+
+    if (words != local) {
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(words)));
+    }
+    return result;
+}
+} // namespace lift_007B1130
