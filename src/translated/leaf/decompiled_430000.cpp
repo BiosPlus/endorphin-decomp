@@ -10635,3 +10635,112 @@ extern void __thiscall fn_004317A0(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_004317A0
+
+// [0x00433DB0] sub_00433DB0 (565 bytes)
+namespace lift_00433DB0 {
+extern void __thiscall ext_006A5F68(void* self, int openFileDialog, const char* defExt, const char* fileName, unsigned int flags, const char* filter, void* parentWnd, unsigned int dwSize);
+extern void* __stdcall ext_00430FC0(void* out_str, void* in_cstr);
+extern int __thiscall ext_006A5F62(void* self);
+extern void* __cdecl ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+extern void* __thiscall ext_006A5F5C(void* self, void* out);
+extern void __stdcall ext_00467670(void* keyCStr, const void* pathStdStr);
+extern int32_t __cdecl ext_00465B30(void);
+extern void __thiscall ext_0040BF20(void* self);
+extern void __thiscall ext_006A5F56(void* self);
+
+extern void* mem_00924FD0; // std::operator+(basic_string, basic_string)
+extern void* mem_00924FF0; // std::basic_string::c_str()
+extern void* mem_009242F0; // MFC80!ord_304 (CString::CString(LPCSTR))
+extern void* mem_009242F4; // MFC80!ord_578 (~CString)
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern void* mem_00924FE4; // std::basic_string(const char*)
+extern void* mem_00924FF4; // ~std::basic_string()
+
+extern void* mem_0093A0AC;
+extern int mem_00B593E4;
+extern int mem_00AD7A88;
+extern int mem_00B59278;
+
+// @name MainFrame::onOpenFile_00433DB0
+// @class MainFrame
+// @summary Opens an Open File dialog, saves the recent directory, and invokes virtual open/update methods on the active document/handler.
+extern void __thiscall fn_00433DB0(void* self) {
+    using StrConcat = void*(__cdecl*)(void*, const void*, const void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    using CStrFromCStr = void*(__thiscall*)(void*, const void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using CStrDtor = void(__thiscall*)(void*);
+
+    alignas(8) unsigned char filterStr[0x1C];
+    (*reinterpret_cast<StrConcat*>(&mem_00924FD0))(filterStr, &mem_00B593E4, &mem_00AD7A88);
+
+    const char* filterCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(filterStr);
+    const char* defExtCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(&mem_00B59278);
+
+    alignas(8) unsigned char fileDlg[0x1C0];
+    ext_006A5F68(fileDlg, 1, defExtCStr, nullptr, 0x1004, filterCStr, self, 0);
+
+    alignas(8) unsigned char keyCStr[0x8];
+    (*reinterpret_cast<CStrFromCStr*>(&mem_009242F0))(keyCStr, mem_0093A0AC);
+
+    alignas(8) unsigned char initDirStdStr[0x1C];
+    ext_00430FC0(initDirStdStr, keyCStr);
+    (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(keyCStr);
+
+    const char* initialDir = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(initDirStdStr);
+    void* ofnPtr = *reinterpret_cast<void**>(fileDlg + 0x74);
+    *reinterpret_cast<const char**>(static_cast<char*>(ofnPtr) + 0x2C) = initialDir;
+
+    if (ext_006A5F62(fileDlg) == 1) {
+        void* threadObj = ext_006A5EDE();
+        void* waitCursorTarget = *reinterpret_cast<void**>(static_cast<char*>(threadObj) + 0x4);
+        ext_006A60D6(waitCursorTarget);
+
+        alignas(8) unsigned char pathCStr1[0x8];
+        void* pathRet1 = ext_006A5F5C(fileDlg, pathCStr1);
+        const char* pathPtr1 = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet1);
+
+        alignas(8) unsigned char pathStdStr[0x1C];
+        (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(pathStdStr, pathPtr1);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr1);
+
+        alignas(8) unsigned char recentKeyCStr[0x8];
+        (*reinterpret_cast<CStrFromCStr*>(&mem_009242F0))(recentKeyCStr, mem_0093A0AC);
+        ext_00467670(recentKeyCStr, pathStdStr);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(recentKeyCStr);
+
+        int32_t globalObj1 = ext_00465B30();
+        void* innerObj1 = *reinterpret_cast<void**>(reinterpret_cast<char*>(globalObj1) + 0x14);
+        void* docHandler1 = *reinterpret_cast<void**>(static_cast<char*>(innerObj1) + 0x30);
+
+        alignas(8) unsigned char pathCStr2[0x8];
+        void* pathRet2 = ext_006A5F5C(fileDlg, pathCStr2);
+        const char* pathPtr2 = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet2);
+
+        void** vtable1 = *reinterpret_cast<void***>(docHandler1);
+        using OpenFn = void(__thiscall*)(void*, const char*);
+        (*reinterpret_cast<OpenFn*>(&vtable1[0x148 / 4]))(docHandler1, pathPtr2);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr2);
+
+        int32_t globalObj2 = ext_00465B30();
+        void* innerObj2 = *reinterpret_cast<void**>(reinterpret_cast<char*>(globalObj2) + 0x14);
+        void* docHandler2 = *reinterpret_cast<void**>(static_cast<char*>(innerObj2) + 0x30);
+
+        void** vtable2 = *reinterpret_cast<void***>(docHandler2);
+        using PostOpenFn = void(__thiscall*)(void*);
+        (*reinterpret_cast<PostOpenFn*>(&vtable2[0x154 / 4]))(docHandler2);
+
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStdStr);
+
+        alignas(8) unsigned char waitGuard[0x4];
+        ext_0040BF20(waitGuard);
+    }
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(initDirStdStr);
+    ext_006A5F56(fileDlg);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
+}
+} // namespace lift_00433DB0
