@@ -6248,3 +6248,70 @@ uint32_t fn_00552970(uint32_t order, uint32_t index) {
     return kPerms[kPermTable[order]][index];
 }
 } // namespace lift_00552970
+
+// [0x00552F90]
+namespace lift_00552F90 {
+// @name sub_00552F90
+// @summary Initializes object fields with default numeric, boolean, and string values
+
+
+extern float mem_0092944C;
+extern float mem_009576E4;
+extern uint32_t mem_00A3464C;
+extern uint32_t mem_00924FD4;
+extern char mem_00928B5D[];
+
+using StringAssignFn = void(__thiscall*)(void* self, const char* str);
+
+void __thiscall sub_00552F90(void* self) {
+    lift_field<float>(self, 0x8) = mem_0092944C;
+    lift_field<uint32_t>(self, 0x0) = 0;
+    lift_field<uint32_t>(self, 0x4) = 0x3c;
+    lift_field<uint32_t>(self, 0xc) = 0;
+
+    lift_field<float>(self, 0x20) = 1.0f;
+    lift_field<float>(self, 0x24) = 1.0f;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<float>(self, 0x1c) = 1.0f;
+    lift_field<uint32_t>(self, 0x2c) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<float>(self, 0x10) = 1.0f;
+
+    float angle = mem_009576E4;
+    lift_field<float>(self, 0x7c) = angle;
+    lift_field<uint8_t>(self, 0x14) = 1;
+    lift_field<float>(self, 0x80) = angle;
+    lift_field<uint32_t>(self, 0x70) = 0;
+    lift_field<float>(self, 0x84) = angle;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0xac) = 0xc;
+    lift_field<uint32_t>(self, 0xb0) = 0x8;
+    lift_field<uint32_t>(self, 0xb4) = 1;
+
+    lift_field<uint8_t>(self, 0x88) = 0;
+    lift_field<uint8_t>(self, 0x4c) = 1;
+    lift_field<uint8_t>(self, 0x4d) = 0;
+    lift_field<uint8_t>(self, 0x4e) = 0;
+    lift_field<uint8_t>(self, 0x34) = 0;
+    lift_field<uint8_t>(self, 0x6d) = 1;
+    lift_field<uint8_t>(self, 0x15) = 0;
+    lift_field<uint8_t>(self, 0x6c) = 1;
+    lift_field<uint8_t>(self, 0x16) = 1;
+    lift_field<uint8_t>(self, 0x76) = 0;
+    lift_field<uint8_t>(self, 0x77) = 0;
+    lift_field<uint8_t>(self, 0x78) = 0;
+    lift_field<uint8_t>(self, 0x79) = 0;
+    lift_field<uint8_t>(self, 0xb8) = 0;
+    lift_field<uint8_t>(self, 0x74) = 0;
+    lift_field<uint8_t>(self, 0x17) = 1;
+    lift_field<uint8_t>(self, 0x18) = 1;
+    lift_field<uint8_t>(self, 0x75) = 0;
+
+    auto assign_str = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+    assign_str(static_cast<uint8_t*>(self) + 0xd8, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A3464C)));
+    assign_str(static_cast<uint8_t*>(self) + 0xf4, mem_00928B5D);
+    lift_field<uint8_t>(self, 0x19) = 0;
+    assign_str(static_cast<uint8_t*>(self) + 0x8c, mem_00928B5D);
+    lift_field<uint8_t>(self, 0xa8) = 0;
+}
+} // namespace lift_00552F90
