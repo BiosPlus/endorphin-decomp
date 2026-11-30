@@ -23,3 +23,47 @@ void fn_004552A0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
                  0, 0, 0, a1, a2, 4);
 }
 } // namespace lift_004552A0
+
+// [0x004554E0] SceneNotesFrame::vfunc_107 (179 bytes)
+namespace lift_004554E0 {
+extern void __fastcall ext_00454560(void* self, void* edx, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+extern void __fastcall ext_00454BE0(void* self, void* edx, uint32_t arg);
+extern int32_t __fastcall ext_00455C80(void* self, void* edx, int32_t arg);
+extern void __fastcall ext_00455F10(void* self, void* edx, uint32_t color);
+extern void* __stdcall ext_006A5E00(void* hWnd);
+extern void __fastcall ext_006A5E72(void* self, void* edx, int cmd);
+extern void __fastcall ext_006A63B2(void* self, void* edx, int a, int b, int c, int d);
+extern void ext_006A6766();
+extern uint32_t mem_009256C0;
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0CC;
+extern uint32_t mem_0093A0D8;
+extern uint32_t mem_0093A0D4;
+extern uint32_t mem_0093A0E0;
+extern uint32_t mem_0093A0DC;
+
+// @name SceneNotesFrame::vfunc_107
+// @class SceneNotesFrame
+// @summary Runs base handler; on success reparents child window at +0x144, shows it, and applies colors.
+// @field SceneNotesFrame +0x20 uint32_t hWnd
+// @field SceneNotesFrame +0x144 uint32_t field_0x144
+int32_t __fastcall fn_004554E0(void* self, void* edx, int32_t arg) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    if (ext_00455C80(self, edx, arg) == -1) return -1;
+    ext_006A6766();
+    void* child = *reinterpret_cast<void**>(p + 0x144);
+    void** vt = *reinterpret_cast<void***>(child);
+    using VFn = void(__stdcall*)(int, void*);
+    reinterpret_cast<VFn>(vt[0x13c / 4])(0x4d7, self);
+    uint32_t hChild = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(child) + 0x20);
+    using SetParentFn = void*(__stdcall*)(uint32_t, uint32_t);
+    void* r = reinterpret_cast<SetParentFn>(mem_009256C0)(hChild, *reinterpret_cast<uint32_t*>(p + 0x20));
+    ext_006A5E00(r);
+    ext_006A5E72(*reinterpret_cast<void**>(p + 0x144), edx, 5);
+    ext_006A63B2(self, edx, 0, 0, 0, 0);
+    ext_00455F10(self, edx, mem_0093A0C4);
+    ext_00454BE0(self, edx, mem_0093A0CC);
+    ext_00454560(self, edx, mem_0093A0C4, mem_0093A0D8, mem_0093A0D4, mem_0093A0E0, mem_0093A0DC);
+    return 0;
+}
+} // namespace lift_004554E0

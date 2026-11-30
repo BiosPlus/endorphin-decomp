@@ -10,6 +10,7 @@
 // Recovered field layout for SceneNotesFrame:
 namespace lifted_layout {
 struct SceneNotesFrame_Fields {
-    // +0x144 uint32_t                 field_0x144  (evidence: 0x004552A0)
+    // +0x20  uint32_t                 hWnd  (evidence: 0x004554E0)
+    // +0x144 uint32_t                 field_0x144  (evidence: 0x004552A0, 0x004554E0)
 };
 } // namespace lifted_layout
