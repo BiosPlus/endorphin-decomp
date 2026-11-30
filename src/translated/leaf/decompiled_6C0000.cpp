@@ -4876,3 +4876,76 @@ void __cdecl sub_006C8200(double* out, const double* a, const double* b) {
     }
 }
 } // namespace lift_006C8200
+
+// [0x006C2990]
+namespace lift_006C2990 {
+// @name findChildByName_006C2990
+// @summary Searches an object's child entries for one matching the given name, optionally recursing into children.
+// @field Unknown +0xF0 uint32_t field_0xF0
+
+extern uint32_t mem_00B5D448;
+
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern void* __thiscall ext_006C1B30(void* self);
+extern const char* __thiscall ext_006BAF70(void* self);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint8_t __thiscall ext_006BA780(void* self, void* other);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void* __thiscall fn_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName)
+{
+    uint32_t f0 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xF0);
+    uint32_t key = ext_006FC6E0(mem_00B5D448);
+    uint8_t* entryTable = reinterpret_cast<uint8_t*>(ext_006FA5A0(reinterpret_cast<void*>(static_cast<uintptr_t>(f0)), key));
+
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+    ext_006B9D10(str1);
+    ext_006D57D0(str2, reinterpret_cast<const char*>(0x00AA8704), name);
+
+    void* result = nullptr;
+    int32_t count = (entryTable != nullptr) ? *reinterpret_cast<int32_t*>(entryTable + 0x14) : 0;
+
+    if (count > 0) {
+        uint8_t* entries = *reinterpret_cast<uint8_t**>(entryTable + 0x10);
+        for (int32_t i = 0; i >= 0 && i < count; ++i) {
+            uint8_t* slot = entries + i * 12;
+            uint32_t* node = *reinterpret_cast<uint32_t**>(slot + 4);
+            if (node == nullptr || node[0] != *reinterpret_cast<uint32_t*>(slot)) {
+                break;
+            }
+            void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(node[1]));
+            if (child == nullptr) {
+                break;
+            }
+
+            void* target = ext_006C1B30(child);
+            const char* childName = (static_cast<uint8_t>(useAltName) != 0)
+                ? ext_006BAF70(target)
+                : ext_006BADB0(target);
+
+            ext_006B9EC0(str1, childName);
+            if (ext_006BA780(str1, str2) != 0) {
+                result = ext_006C1B30(child);
+                break;
+            }
+
+            if (static_cast<uint8_t>(recursive) != 0) {
+                void* sub = fn_006C2990(ext_006C1B30(child), name, recursive, useAltName);
+                if (sub != nullptr) {
+                    result = sub;
+                    break;
+                }
+            }
+        }
+    }
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+    return result;
+}
+} // namespace lift_006C2990
