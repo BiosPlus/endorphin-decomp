@@ -3066,3 +3066,61 @@ void* __thiscall fn_006AF770(void* self, void* item) {
     return item;
 }
 } // namespace lift_006AF770
+
+// [0x006AF960]
+namespace lift_006AF960 {
+// @name GWCTreeItem::addChildItem
+// @class GWCTreeItem
+// @summary Allocates and constructs a 0x50-byte child tree item, resolves its associated object via the tree control at +0x14, sets it on the item, inserts the item as a child, and returns it.
+// @field GWCTreeItem +0x14 void* treeControl
+
+extern void* ext_006A5C62(size_t size);
+extern void* ext_006AD1D0(void* self, uint32_t arg);
+extern uint32_t ext_006A8A00(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_006AD0A0(void* self, uint32_t value);
+extern void* ext_006AF530(void* self, void* item, void* arg1, void* arg2);
+
+void* fn_006AF960(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4) {
+    void* raw = ext_006A5C62(0x50);
+    void* item = nullptr;
+    if (raw != nullptr) {
+        item = ext_006AD1D0(raw, arg0);
+    }
+    void* treeControl = lift_field<void*>(self, 0x14);
+    uint32_t resolved = ext_006A8A00(treeControl, arg0, arg2, arg3);
+    ext_006AD0A0(item, resolved);
+    ext_006AF530(self, item, arg1, arg4);
+    return item;
+}
+} // namespace lift_006AF960
+
+// [0x006AF5D0]
+namespace lift_006AF5D0 {
+// @name GWCTreeItem::addChildItem
+// @class GWCTreeItem
+// @summary Allocates a 0x50-byte child tree item, initializes it with arg0 and arg2, constructs a temporary string from arg1, inserts it via insertChildItem, and returns the new item.
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006AD1D0(void* self, uint32_t arg0);
+extern void __thiscall ext_006AD0A0(void* self, uint32_t value);
+extern void* __thiscall ext_006AF530(void* self, void* item, void* arg1, uint32_t arg2);
+
+extern void (__thiscall* mem_009242F0)(void* self, uint32_t arg);
+extern void (__thiscall* mem_009242F4)(void* self);
+
+void* __thiscall fn_006AF5D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    void* mem = ext_006A5C62(0x50);
+    void* item = nullptr;
+    if (mem != nullptr) {
+        item = ext_006AD1D0(mem, arg0);
+    }
+    ext_006AD0A0(item, arg2);
+
+    uint32_t temp_str = 0;
+    mem_009242F0(&temp_str, arg1);
+    ext_006AF530(self, item, &temp_str, arg3);
+    mem_009242F4(&temp_str);
+
+    return item;
+}
+} // namespace lift_006AF5D0
