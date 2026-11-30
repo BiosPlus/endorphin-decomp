@@ -155,6 +155,7 @@ struct _unknown__Fields {
     // +0x150 uint8_t                  field_0x150  (evidence: 0x0046F980)
     // +0x152 uint8_t                  field_0x152  (evidence: 0x0046F980)
     // +0x154 CriticalSectionLock      field_0x154  (evidence: 0x0046F980)
+    // +0x15C int32_t                  field_0x15C  (evidence: 0x004E1D10)
     // +0x160 HandleTable              field_0x160  (evidence: 0x0046F980)
     // +0x174 int32_t                  field_0x174  (evidence: 0x00417190)
     // +0x17C std::string              field_0x17C  (evidence: 0x004B72D0, 0x005C3FB0) // CONFLICT: multiple definitions at +0x17C
@@ -165,5 +166,6 @@ struct _unknown__Fields {
     // +0x46C void*                    aviFile  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x470 void*                    aviStreamA  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x500 void*                    aviStreamB  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
+    // +0x9A0 int32_t                  field_0x9A0  (evidence: 0x004E1D10)
 };
 } // namespace lifted_layout

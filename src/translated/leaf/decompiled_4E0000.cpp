@@ -4942,3 +4942,30 @@ extern void __thiscall fn_004E1AD0(void* self) {
     ext_00661F70(static_cast<char*>(self) + 0x8c4, count);
 }
 } // namespace lift_004E1AD0
+
+// [0x004E1D10] sub_004E1D10 (43 bytes)
+namespace lift_004E1D10 {
+// Known callee 0x004E1AD0: NMData::AnimationEventData::syncPlaybackIterator (If field +0x10 is non-zero, validate global iterator at mem_00B40644+0x8 and seek subobject at +0x8C4.)
+extern void __thiscall ext_004E1AD0(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
+extern void* __thiscall ext_00493EE0(void* self);
+
+// @name syncFrameDeltaAndDispatch
+// @summary Stores (self+0x15C - arg + 1) into self+0x9A0, calls ext_004E1AD0(self), then dispatches ext_00493EE0 on the object at (ext_00594000() + 0x258) and returns its result.
+// @field <unknown> +0x15C int32_t field_0x15C
+// @field <unknown> +0x9A0 int32_t field_0x9A0
+
+void* __thiscall fn_004E1D10(void* self, int32_t arg) {
+    uint32_t delta = static_cast<uint32_t>(lift_field<int32_t>(self, 0x15C))
+                   - static_cast<uint32_t>(arg) + 1u;
+    lift_field<int32_t>(self, 0x9A0) = static_cast<int32_t>(delta);
+
+    ext_004E1AD0(self);
+
+    uint32_t base = static_cast<uint32_t>(ext_00594000());
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(base) + 0x258u);
+    return ext_00493EE0(obj);
+}
+} // namespace lift_004E1D10
