@@ -4408,3 +4408,44 @@ extern void __fastcall fn_006FD420(void* self) {
     ext_0077FA20(self);
 }
 } // namespace lift_006FD420
+
+// [0x006FE4B0]
+namespace lift_006FE4B0 {
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern uint32_t mem_00925278; // import slot: strrchr
+
+// @name getFileBaseName
+// @summary Copies a path, strips the directory part (and optionally the extension), and assigns the result to a string object.
+extern void* fn_006FE4B0(void* out, const char* path, char keepExt)
+{
+    using strrchr_t = char* (__cdecl*)(const char*, int);
+    strrchr_t fnStrrchr = reinterpret_cast<strrchr_t>(static_cast<uintptr_t>(mem_00925278));
+
+    char buf[0x400];
+    std::strcpy(buf, path);
+
+    char* sep = fnStrrchr(buf, '\\');
+    if (!sep) {
+        sep = fnStrrchr(buf, '/');
+    } else {
+        char* alt = fnStrrchr(buf, '/');
+        if (alt && alt > sep) sep = alt;
+    }
+
+    char* name;
+    if (sep) {
+        *sep = 0;
+        name = sep + 1;
+    } else {
+        name = buf;
+    }
+
+    if (!keepExt) {
+        char* dot = fnStrrchr(name, '.');
+        if (dot) *dot = 0;
+    }
+
+    ext_006B9D80(out, name);
+    return out;
+}
+} // namespace lift_006FE4B0
