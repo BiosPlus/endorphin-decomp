@@ -275,3 +275,171 @@ void fn_004202E0(void* self) {
     reinterpret_cast<CStringDtor_t>(static_cast<uintptr_t>(mem_009242F4))(cs);
 }
 } // namespace lift_004202E0
+
+// [0x00421070]
+namespace lift_00421070 {
+// @name HotkeyDialog::vfunc_84
+// @class HotkeyDialog
+// @summary Loads small/big icons for the dialog, sets up an image list and per-icon toolbar entries, recomputes sizing from the client rect, adds four accelerator-style entries with labels "Command", "Ctrl", "Alt", "Shift", and forwards to two layout helpers.
+// @field HotkeyDialog +0x20 HWND field_0x20
+// @field HotkeyDialog +0x94 void* field_0x94
+// @field HotkeyDialog +0xC8 void* field_0xc8
+// @field HotkeyDialog +0xCC uint8_t field_0xcc
+// @field HotkeyDialog +0xEC void* hwnd
+// @field HotkeyDialog +0x120 uint8_t field_0x120
+// @field HotkeyDialog +0x124 uint32_t field_0x124
+
+extern void ext_006A5FC8();      // thunk_MFC80_ord_4580 (no args)
+extern void ext_006A5EDE();      // thunk_MFC80_ord_1084 (no args, returns eax)
+extern void ext_006A6412();      // thunk_MFC80_ord_1281 (thiscall, 1 stack arg)
+extern void ext_006A63D6();      // thunk_MFC80_ord_1063 (stdcall, 3 stack args, returns eax)
+extern void ext_0041FDA0();      // sub_0041FDA0 (thiscall: self + 3 stack args)
+extern void ext_006A6400();      // thunk_MFC80_ord_2370 (stdcall, 1 stack arg)
+extern void ext_006A6DE0();      // sub_006A6DE0 (st0 arg, returns eax)
+extern void ext_006A640C();      // thunk_MFC80_ord_3875 (thiscall, 5 stack args)
+extern void ext_00420A90();      // sub_00420A90 (thiscall, 1 stack arg)
+extern void ext_00420D10();      // sub_00420D10 (thiscall, 1 stack arg)
+
+// IAT slots (USER32 / COMCTL32)
+extern void* (__stdcall* mem_0092565C)(void* hInstance, const char* lpIconName);                 // USER32!LoadIconA
+extern intptr_t(__stdcall* mem_00925694)(void* hWnd, UINT msg, uintptr_t wParam, intptr_t lParam); // USER32!SendMessageA
+extern BOOL(__stdcall* mem_0092566C)(void* hWnd, RECT* lpRect);                                  // USER32!GetClientRect
+extern void* (__stdcall* mem_00924068)(int cx, int cy, UINT flags, int cInitial, int cGrow);    // COMCTL32!ImageList_Create
+
+// Data addresses pushed as immediates / loaded as values.
+extern char mem_0092E3DC;     // "Command"
+extern char mem_0092E3D4;     // "Ctrl"
+extern char mem_0092E3D0;     // "Alt"
+extern char mem_0092E3C8;     // "Shift"
+extern uint32_t mem_00A9F010; // u32 0x00986C80
+extern double mem_00996628;   // double 20.0
+
+using LiftCdeclPtrFn = void*(__cdecl*)();
+using LiftCdeclVoidFn = void(__cdecl*)();
+using LiftThiscallOneFn = void(__thiscall*)(void*, void*);
+using LiftStdcallThreeFn = void*(__stdcall*)(uint32_t, uint32_t, uint32_t);
+using LiftStdcallOneFn = void(__stdcall*)(void*);
+using LiftThiscallThreeFn = int32_t(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+using LiftCdeclFloatFn = int32_t(__cdecl*)(double);
+using LiftThiscallFiveFn = void(__thiscall*)(void*, int, uintptr_t, int, int, int);
+
+static inline const char* lift_intres(uintptr_t id) {
+    return reinterpret_cast<const char*>(id);
+}
+
+static void lift_ord4580() {
+    reinterpret_cast<LiftCdeclVoidFn>(&ext_006A5FC8)();
+}
+
+static void* lift_ord1084() {
+    return reinterpret_cast<LiftCdeclPtrFn>(&ext_006A5EDE)();
+}
+
+static void lift_ord1281(void* self, void* arg) {
+    reinterpret_cast<LiftThiscallOneFn>(&ext_006A6412)(self, arg);
+}
+
+static void* lift_ord1063(uint32_t a0, uint32_t a1, uint32_t a2) {
+    return reinterpret_cast<LiftStdcallThreeFn>(&ext_006A63D6)(a0, a1, a2);
+}
+
+static int32_t lift_sub41FDA0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
+    return reinterpret_cast<LiftThiscallThreeFn>(&ext_0041FDA0)(self, a0, a1, a2);
+}
+
+static void lift_ord2370(void* arg) {
+    reinterpret_cast<LiftStdcallOneFn>(&ext_006A6400)(arg);
+}
+
+static int32_t lift_sub6A6DE0(double ratio) {
+    return reinterpret_cast<LiftCdeclFloatFn>(&ext_006A6DE0)(ratio);
+}
+
+static void lift_ord3875(void* self, int a1, uintptr_t a2, int a3, int a4, int a5) {
+    reinterpret_cast<LiftThiscallFiveFn>(&ext_006A640C)(self, a1, a2, a3, a4, a5);
+}
+
+static void lift_sub420A90(void* self, void* arg) {
+    reinterpret_cast<LiftThiscallOneFn>(&ext_00420A90)(self, arg);
+}
+
+static void lift_sub420D10(void* self, void* arg) {
+    reinterpret_cast<LiftThiscallOneFn>(&ext_00420D10)(self, arg);
+}
+
+// One icon-load block: LoadIconA(NULL, ord_1063(id, 0xe, id)) followed by
+// a call through the object at +0x94 (stack args: ecx, -1, icon).
+static void lift_icon_block(void* self, uint32_t id) {
+    void* resName = lift_ord1063(id, 0xe, id);
+    void* icon = mem_0092565C(nullptr, reinterpret_cast<const char*>(resName));
+    void* obj = lift_ord1084();
+    void* objSlot = lift_field<void*>(obj, 0x94);
+    void* vtableSelf = lift_field<void*>(objSlot, 0);
+    lift_sub41FDA0(vtableSelf,
+                   lift_field<uint32_t>(self, 0x124),
+                   0xFFFFFFFFu,
+                   static_cast<uint32_t>(reinterpret_cast<uintptr_t>(icon)));
+}
+
+int32_t __thiscall fn_00421070(void* self) {
+    lift_ord4580();
+
+    // Big icon (id 0xfc) and small icon (id 0xfd) from the module object at +8.
+    void* a = lift_ord1084();
+    void* iconBig = mem_0092565C(lift_field<void*>(a, 0x8), lift_intres(0xfc));
+    void* a2 = lift_ord1084();
+    void* iconSmall = mem_0092565C(lift_field<void*>(a2, 0x8), lift_intres(0xfd));
+
+    mem_00925694(lift_field<void*>(self, 0x20), 0x80, 1, reinterpret_cast<intptr_t>(iconBig));
+    mem_00925694(lift_field<void*>(self, 0x20), 0x80, 0, reinterpret_cast<intptr_t>(iconSmall));
+
+    void* imageList = mem_00924068(0x20, 0x20, 9, 8, 1);
+    lift_ord1281(reinterpret_cast<char*>(self) + 0x120, imageList);
+
+    // Six icon blocks: ids 0xfc, 0x207, 0x20a, 0x208, 0x209, 0x20c.
+    lift_ord1084();
+    lift_icon_block(self, 0xfc);
+    lift_ord1084();
+    lift_icon_block(self, 0x207);
+    lift_ord1084();
+    lift_icon_block(self, 0x20a);
+    lift_ord1084();
+    lift_icon_block(self, 0x208);
+    lift_ord1084();
+    lift_icon_block(self, 0x209);
+    lift_ord1084();
+    lift_icon_block(self, 0x20c);
+
+    // ebx = self + 0x120; if (ebx) ebx = [ebx + 4]
+    void* ebxVal = reinterpret_cast<char*>(self) + 0x120;
+    if (ebxVal) {
+        ebxVal = lift_field<void*>(ebxVal, 4);
+    }
+    void* sendRes = reinterpret_cast<void*>(mem_00925694(
+        lift_field<void*>(self, 0x94), 0x1003, 0, reinterpret_cast<intptr_t>(ebxVal)));
+    lift_ord2370(sendRes);
+
+    RECT rc{};
+    mem_0092566C(lift_field<void*>(self, 0xEC), &rc);
+    int32_t width = static_cast<int32_t>(static_cast<uint32_t>(rc.right) - static_cast<uint32_t>(rc.left));
+    double ratio = static_cast<double>(width) / mem_00996628;
+    uint32_t ebpv = static_cast<uint32_t>(lift_sub6A6DE0(ratio));
+
+    uint32_t ebx7 = static_cast<uint32_t>(ebpv * 8u) - ebpv;
+    uint32_t ebpx2 = ebpv + ebpv;
+    void* cc = reinterpret_cast<char*>(self) + 0xCC;
+
+    lift_ord3875(cc, 0, reinterpret_cast<uintptr_t>(&mem_0092E3DC), 0, static_cast<int>(ebx7), 0);
+    lift_ord3875(cc, 1, reinterpret_cast<uintptr_t>(&mem_0092E3D4), 0, static_cast<int>(ebpx2), 2);
+    lift_ord3875(cc, 2, reinterpret_cast<uintptr_t>(&mem_0092E3D0), 0, static_cast<int>(ebpx2), 3);
+    lift_ord3875(cc, 3, reinterpret_cast<uintptr_t>(&mem_0092E3C8), 0, static_cast<int>(ebpx2), 4);
+    lift_ord3875(cc, 4, static_cast<uintptr_t>(mem_00A9F010), 0, static_cast<int>(ebx7), 1);
+
+    uint32_t argVal = lift_field<uint32_t>(self, 0xC8) + 0x34u;
+    lift_sub420A90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(argVal)));
+    uint32_t argVal2 = lift_field<uint32_t>(self, 0xC8) + 0x34u;
+    lift_sub420D10(self, reinterpret_cast<void*>(static_cast<uintptr_t>(argVal2)));
+
+    return 1;
+}
+} // namespace lift_00421070

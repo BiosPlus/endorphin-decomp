@@ -10,11 +10,14 @@
 // Recovered field layout for HotkeyDialog:
 namespace lifted_layout {
 struct HotkeyDialog_Fields {
+    // +0x20  HWND                     field_0x20  (evidence: 0x00421070)
     // +0x74  uint8_t                  field_0x74  (evidence: 0x004201B0, 0x004202E0, 0x00421AC0)
-    // +0x94  void*                    field_0x94  (evidence: 0x004202E0, 0x00421AC0)
-    // +0xC8  void*                    field_0xc8  (evidence: 0x004201B0, 0x004202E0)
-    // +0xCC  uint8_t                  field_0xcc  (evidence: 0x004201B0)
-    // +0xEC  void*                    hwnd  (evidence: 0x004201B0)
+    // +0x94  void*                    field_0x94  (evidence: 0x004202E0, 0x00421070, 0x00421AC0)
+    // +0xC8  void*                    field_0xc8  (evidence: 0x004201B0, 0x004202E0, 0x00421070)
+    // +0xCC  uint8_t                  field_0xcc  (evidence: 0x004201B0, 0x00421070)
+    // +0xEC  void*                    hwnd  (evidence: 0x004201B0, 0x00421070)
+    // +0x120 uint8_t                  field_0x120  (evidence: 0x00421070)
+    // +0x124 uint32_t                 field_0x124  (evidence: 0x00421070)
     // +0x128 uint8_t                  field_0x128  (evidence: 0x004201B0, 0x00421AC0)
     // +0x17C uint8_t                  field_0x17c  (evidence: 0x004201B0)
 };
