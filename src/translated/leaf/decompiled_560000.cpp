@@ -2903,3 +2903,48 @@ void __thiscall fn_00569A40(void* self)
     ext_00569830(v3, reinterpret_cast<VectorIterator*>(it3), v3, *reinterpret_cast<void**>(v3 + 4), v3, *reinterpret_cast<void**>(v3 + 8));
 }
 } // namespace lift_00569A40
+
+// [0x00569DF0] sub_00569DF0 (107 bytes)
+namespace lift_00569DF0 {
+// Known callee 0x00569A40: SomeObject::reset (Resets the name string to a constant, sets id to -1, and clears three container members.)
+extern void ext_00569A40(void* self);
+extern int mem_00924FE8;
+
+// @name SomeObject::SomeObject
+// @class SomeObject
+// @summary Constructs the object: sets the vtable, default-constructs the name string at +0x08, zeroes the container/id fields, then calls reset().
+// @field SomeObject +0x00 uint32_t vtable
+// @field SomeObject +0x08 std::string name
+// @field SomeObject +0x28 uint32_t field_0x28
+// @field SomeObject +0x2C uint32_t field_0x2c
+// @field SomeObject +0x30 uint32_t field_0x30
+// @field SomeObject +0x38 uint32_t field_0x38
+// @field SomeObject +0x3C uint32_t field_0x3c
+// @field SomeObject +0x40 uint32_t field_0x40
+// @field SomeObject +0x48 uint32_t field_0x48
+// @field SomeObject +0x4C uint32_t field_0x4c
+// @field SomeObject +0x50 uint32_t field_0x50
+void fn_00569DF0(void* self) {
+    using StringDefaultCtorFn = void(__thiscall*)(void*);
+
+    // Vtable pointer for SomeObject.
+    lift_field<uint32_t>(self, 0x00) = 0x958F68;
+
+    // Default-construct the std::string at +0x08 via the MSVCP80 IAT slot (thiscall, ecx = this+8).
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(static_cast<uint8_t*>(self) + 0x08);
+
+    // Zero the remaining fields.
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = 0;
+    lift_field<uint32_t>(self, 0x50) = 0;
+
+    // Reset the name string / id / containers (thiscall, ecx = self).
+    ext_00569A40(self);
+}
+} // namespace lift_00569DF0
