@@ -2682,3 +2682,27 @@ bool fn_00728D90(void) {
     return true;
 }
 } // namespace lift_00728D90
+
+// [0x00720170]
+namespace lift_00720170 {
+// @name Quat_mul_00720170
+// @summary Multiplies two 4-component double-precision quaternions (a * b) and stores the result in dst.
+double* __cdecl sub_00720170(void* /*unused*/, double* dst, const double* a, const double* b) {
+    double a0 = a[0];
+    double a1 = a[1];
+    double a2 = a[2];
+    double a3 = a[3];
+
+    double b0 = b[0];
+    double b1 = b[1];
+    double b2 = b[2];
+    double b3 = b[3];
+
+    dst[0] = (b2 * a1 + b3 * a0 + a3 * b0) - b1 * a2;
+    dst[1] = (b1 * a3 - b2 * a0) + b3 * a1 + a2 * b0;
+    dst[2] = (b2 * a3 + b1 * a0 - a1 * b0) + b3 * a2;
+    dst[3] = (b3 * a3 - a0 * b0 - a1 * b1) - b2 * a2;
+
+    return dst;
+}
+} // namespace lift_00720170
