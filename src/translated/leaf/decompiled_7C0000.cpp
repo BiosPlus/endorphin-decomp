@@ -5000,3 +5000,57 @@ bool sub_007CDF70(void* eax_ptr, void* esi_ptr, float* ecx_arg, uint32_t idx) {
     return true;
 }
 } // namespace lift_007CDF70
+
+// [0x007CAD50] sub_007CAD50 (414 bytes)
+namespace lift_007CAD50 {
+extern void ext_007CA8A0(const void* self, float* outX, float* outY, float* outZ);
+// Table of 12 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D598 (edi starts at 0x0099D5A0).
+extern float mem_0099D598[72];
+
+namespace {
+
+inline void applyAffine3x4(const float* m, float v0, float v1, float v2, float* out) {
+    out[0] = ((m[0] * v0 + m[4] * v1) + m[8] * v2) + m[12];
+    out[1] = ((m[1] * v0 + m[5] * v1) + m[9] * v2) + m[13];
+    out[2] = ((m[2] * v0 + m[6] * v1) + m[10] * v2) + m[14];
+}
+
+} // namespace
+
+// @name applyBoxTableTransformsAndDispatch
+// @summary Scales each of 12 table entries by half the vec3 from self's callee, transforms both halves through a 3x4 matrix and forwards them to a dispatch callback.
+// @field self +0x00 uint8_t field_0x00
+// @field self +0x0C void* field_0x0C
+void fn_007CAD50(void* self, const void* xform) {
+    if (lift_field<uint8_t>(self, 0x00) != 2) {
+        return;
+    }
+
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    ext_007CA8A0(self, &x, &y, &z);
+    x *= 0.5f;
+    y *= 0.5f;
+    z *= 0.5f;
+
+    const float* m = static_cast<const float*>(xform);
+    const float* tbl = mem_0099D598;
+
+    void* owner = lift_field<void*>(self, 0x0C);
+    void* target = lift_field<void*>(owner, 0xB0);
+    auto dispatch = lift_field<void (*)(int, float*, float*, int)>(target, 0x20);
+    const int32_t dispatchArg = lift_field<int32_t>(target, 0x24);
+
+    for (int k = 0; k < 12; ++k) {
+        const float* e = tbl + 6 * k;
+        float out1[3];
+        float out2[3];
+
+        applyAffine3x4(m, e[0] * x, e[1] * y, e[2] * z, out1);
+        applyAffine3x4(m, e[3] * x, e[4] * y, e[5] * z, out2);
+
+        dispatch(4, out1, out2, dispatchArg);
+    }
+}
+} // namespace lift_007CAD50
