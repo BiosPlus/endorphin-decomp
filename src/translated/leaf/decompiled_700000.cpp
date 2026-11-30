@@ -5966,3 +5966,43 @@ void fn_00700650(void* self, const char* name) {
     ext_00711CF0(result, 0x8, 1);
 }
 } // namespace lift_00700650
+
+// [0x00701D00]
+namespace lift_00701D00 {
+// Callee signatures reflect the original calling conventions:
+//   ext_00712FC0: cdecl, one stack arg (name).
+//   ext_00712A80: cdecl, one stack arg (value from ext_00712FC0), caller cleans.
+//   ext_0071E680: this in ecx only.
+//   ext_00710F80 / ext_00711CF0: this/target in ecx, (mask, flag) on stack.
+extern uint32_t __cdecl ext_00712FC0(const char* name);
+extern uint32_t __cdecl ext_00712A80(uint32_t value);
+extern void* __thiscall ext_0071E680(void* self);
+extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint8_t flag);
+extern void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+
+// Virtual slot at vtable+0xDC: thiscall, six stack args, callee cleans.
+typedef uint32_t(__thiscall* VirtualSlotFn)(void* self, uint32_t a1, uint32_t a2,
+                                            uint32_t a3, uint32_t a4, uint32_t a5,
+                                            uint32_t a6);
+
+// @name Unknown::dispatchLookupAndConfigure_00701D00
+// @class Unknown
+// @summary Looks up a name, classifies the result, invokes vtable slot 0xDC on self, then sets bit 0x2 on the returned object's bitfield and bit 0x8 in the flags at +0x78 via helper calls.
+// @field Unknown +0x00 uint32_t vtable
+void __thiscall fn_00701D00(void* self, uint32_t arg1, const char* name) {
+    uint32_t r = ext_00712FC0(name);
+    uint32_t cls = ext_00712A80(r);
+
+    uint32_t vtbl = lift_field<uint32_t>(self, 0x00);
+    void* vtblPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl));
+    uint32_t slot = lift_field<uint32_t>(vtblPtr, 0xDC);
+    auto vfn = reinterpret_cast<VirtualSlotFn>(static_cast<uintptr_t>(slot));
+
+    uint32_t obj = vfn(self, arg1, cls, r, 0, 0, 0);
+    void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(obj));
+
+    void* sub = ext_0071E680(o);
+    ext_00710F80(sub, 2, 1);
+    ext_00711CF0(o, 8, 1);
+}
+} // namespace lift_00701D00
