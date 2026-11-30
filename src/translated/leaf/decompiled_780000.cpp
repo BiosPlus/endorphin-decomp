@@ -5963,3 +5963,118 @@ extern uint32_t __thiscall fn_0078BDE0(void* self, const void* src, uint32_t siz
     return size - remaining;
 }
 } // namespace lift_0078BDE0
+
+// [0x0078A280]
+namespace lift_0078A280 {
+// @name sub_0078A280
+// @summary Reads a chunk header from a binary stream, matches its name, advances the stream position, and outputs the offset.
+// @field Class +0x18 void* field_0x18
+// @field Class +0x1c uint32_t field_0x1c
+// @field Class +0x21 uint8_t field_0x21
+
+namespace {
+
+inline uint32_t bswap32(uint32_t v) {
+    return ((v & 0x000000FFu) << 24) |
+           ((v & 0x0000FF00u) << 8)  |
+           ((v & 0x00FF0000u) >> 8)  |
+           ((v & 0xFF000000u) >> 24);
+}
+
+using StreamReadFn = void(__thiscall*)(void* stream, void* buf, uint32_t size);
+using StreamTellFn = uint32_t(__thiscall*)(void* stream);
+using StreamSeekFn = void(__thiscall*)(void* stream, uint32_t pos);
+using StreamIsOpenFn = uint8_t(__thiscall*)(void* stream);
+
+inline void stream_read(void* stream, void* buf, uint32_t size) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<StreamReadFn>(vtbl[0x14 / 4])(stream, buf, size);
+}
+
+inline uint32_t stream_tell(void* stream) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    return reinterpret_cast<StreamTellFn>(vtbl[0x24 / 4])(stream);
+}
+
+inline void stream_seek(void* stream, uint32_t pos) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<StreamSeekFn>(vtbl[0x28 / 4])(stream, pos);
+}
+
+inline uint8_t stream_is_open(void* stream) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    return reinterpret_cast<StreamIsOpenFn>(vtbl[0x2c / 4])(stream);
+}
+
+inline uint32_t read_u32(void* stream, uint8_t swap_endian) {
+    uint32_t val = 0;
+    stream_read(stream, &val, 4);
+    if (swap_endian != 0) {
+        val = bswap32(val);
+    }
+    return val;
+}
+
+} // namespace
+
+uint8_t __thiscall sub_0078A280(void* self, const char* target_name, uint32_t* out_pos) {
+    uint8_t found = 0;
+    void* stream = lift_field<void*>(self, 0x18);
+    uint32_t saved_pos = lift_field<uint32_t>(self, 0x1c);
+
+    if (stream_is_open(stream) == 0) {
+        return 0;
+    }
+
+    stream_seek(stream, saved_pos);
+
+    uint8_t swap_endian = lift_field<uint8_t>(self, 0x21);
+    uint32_t val1 = read_u32(stream, swap_endian);
+    uint32_t val2 = read_u32(stream, swap_endian);
+    (void)val2;
+    uint32_t val3 = read_u32(stream, swap_endian);
+
+    uint8_t name_len = 0;
+    stream_read(stream, &name_len, 1);
+
+    char name_buf[256];
+    if (name_len != 0) {
+        stream_read(stream, name_buf, name_len);
+        name_buf[name_len] = '\0';
+    } else {
+        name_buf[0] = '\0';
+    }
+
+    if (val1 == 0) {
+        return 0;
+    }
+
+    if (std::strcmp(name_buf, target_name) != 0) {
+        return 0;
+    }
+
+    uint32_t next_pos = stream_tell(stream) + val3;
+    if (next_pos >= val1) {
+        return 0;
+    }
+
+    lift_field<uint32_t>(self, 0x1c) = next_pos;
+    found = 1;
+
+    stream_seek(stream, val1);
+    *out_pos = stream_tell(stream);
+
+    val1 = read_u32(stream, swap_endian);
+    val2 = read_u32(stream, swap_endian);
+    (void)val2;
+    val3 = read_u32(stream, swap_endian);
+    (void)val3;
+    stream_read(stream, &name_len, 1);
+
+    if (val1 == 0) {
+        *out_pos = stream_tell(stream);
+    }
+
+    return found;
+}
+} // namespace lift_0078A280
