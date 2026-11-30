@@ -5990,3 +5990,40 @@ void* __thiscall fn_006404E0(void* self, const char* name) {
     return obj;
 }
 } // namespace lift_006404E0
+
+// [0x00647980]
+namespace lift_00647980 {
+// @name registerMagnetJointTypes
+// @summary Registers MagnetJoint and related joint type names.
+
+
+extern void* ext_00647120();
+extern void ext_00647280(std::string, int);
+extern void ext_00647380(std::string, int);
+extern void ext_00647480(std::string, int);
+extern void ext_00647580(std::string, int);
+extern void ext_00647680(std::string, int);
+extern void ext_00647780(std::string, int);
+extern void ext_00647880(std::string, int);
+
+extern const char* mem_00A9EF9C;
+extern const char* mem_00A9F1E4;
+extern const char* mem_00A9F1E8;
+extern const char* mem_00A9EF14;
+extern const char* mem_00A9F118;
+extern const char* mem_00A9F280;
+extern const char mem_0096AFE8[];
+extern uintptr_t mem_00924FE4;
+
+void fn_00647980() {
+    (void)mem_00924FE4;
+    ext_00647120();
+    ext_00647280(std::string(mem_00A9EF9C), 0);
+    ext_00647380(std::string(mem_00A9F1E4), 0);
+    ext_00647480(std::string(mem_00A9F1E8), 0);
+    ext_00647580(std::string(mem_00A9EF14), 0);
+    ext_00647680(std::string(mem_00A9F118), 0);
+    ext_00647780(std::string(mem_00A9F280), 0);
+    ext_00647880(std::string(mem_0096AFE8), 0);
+}
+} // namespace lift_00647980
