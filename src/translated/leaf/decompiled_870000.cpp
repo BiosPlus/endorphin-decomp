@@ -1280,3 +1280,24 @@ void* fn_00871E20(void* self, uint32_t arg2) {
     return node;
 }
 } // namespace lift_00871E20
+
+// [0x00871EA0]
+namespace lift_00871EA0 {
+// @name readCharRefOrEntityOrThrow_00871EA0
+// @summary Reads a char/entity reference via fn_00871E20; if none is produced, throws via fn_00870E40, then forwards the node to fn_00640240 on self.
+
+// Externals referenced by the original asm.
+void* ext_00871E20(void* self, uint32_t arg2);          // TextCursor::readCharRefOrEntity (returns node or null)
+void ext_00870E40(void* self, uint32_t arg1);           // builds 0x14-byte exception object and throws
+void ext_00640240(void* self, void* arg);               // post-processing call on self
+
+void fn_00871EA0(void* self, uint32_t arg1) {
+    // SEH frame setup/teardown (fs:[0] push/pop) from the original prolog/epilog
+    // is not reproduced; the exception path is modelled by the ext_00870E40 call.
+    void* node = ext_00871E20(self, arg1);
+    if (node == nullptr) {
+        ext_00870E40(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), 6u);
+    }
+    ext_00640240(self, node);
+}
+} // namespace lift_00871EA0
