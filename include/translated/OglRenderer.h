@@ -25,7 +25,8 @@ struct OglRenderer_Fields {
     // +0x37  uint8_t                  field_0x37  (evidence: 0x005356F0, 0x0068B7E0)
     // +0x38  void*                    delegate_0x38  (evidence: 0x00468730, 0x0046FE50, 0x0046FE70, 0x005355B0, 0x005355C0, 0x005355D0, 0x005355E0, 0x005355F0, 0x00535600, 0x00535610, 0x005356B0, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    field_0x38  (evidence: 0x00468730, 0x0046FE10, 0x0046FE30, 0x005353F0, 0x00535400, 0x00535610, 0x00535630, 0x00535650, 0x00535670, 0x00535690, 0x00536AB0, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x38
-    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00536AB0)
+    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    field_0x3C  (evidence: 0x005360B0) // CONFLICT: multiple definitions at +0x3C
     // +0x48  TimerHandle              field_0x48  (evidence: 0x00532F60) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  field_0x48  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x48
     // +0x64  uint8_t                  field_0x64  (evidence: 0x00536AB0)
@@ -61,7 +62,7 @@ struct OglRenderer_Fields {
     // +0x33C uint8_t                  field_0x33C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x33C
     // +0x33C uint8_t                  field_0x33c  (evidence: 0x00534450) // CONFLICT: multiple definitions at +0x33C
     // +0x33C void*                    field_0x33c  (evidence: 0x00533AF0) // CONFLICT: multiple definitions at +0x33C
-    // +0x370 uint32_t                 field_0x370  (evidence: 0x005373F0)
+    // +0x370 uint32_t                 field_0x370  (evidence: 0x005360B0, 0x005373F0)
     // +0x376 uint8_t                  field_0x376  (evidence: 0x005373F0)
     // +0x378 uint8_t                  field_0x378  (evidence: 0x005331F0, 0x00535610, 0x00545B80)
     // +0x379 uint8_t                  field_0x379  (evidence: 0x00533340, 0x00533380, 0x005333C0, 0x00533400) // CONFLICT: multiple definitions at +0x379

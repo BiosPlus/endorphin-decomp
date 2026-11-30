@@ -1164,3 +1164,25 @@ void __thiscall fn_00533790(void* self, void* src) {
     reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(strOut);
 }
 } // namespace lift_00533790
+
+// [0x005360B0]
+namespace lift_005360B0 {
+// @name OglRenderer::vfunc_0_off_18
+// @class OglRenderer
+// @summary Tickable::vfunc_0 implementation: checks elapsed time at +0x3C against threshold at +0x370 and invokes sub_00534F30 if reached.
+// @field OglRenderer +0x3C void* field_0x3C
+// @field OglRenderer +0x370 uint32_t field_0x370
+
+extern double __fastcall ext_00679A50(void* self);
+extern void __fastcall ext_00534F30(void* self);
+
+extern uint8_t __fastcall fn_005360B0(void* self) {
+    uint8_t* tickable = static_cast<uint8_t*>(self);
+    uint32_t threshold = *reinterpret_cast<uint32_t*>(tickable + 0x358);
+    double elapsed = ext_00679A50(tickable + 0x24);
+    if (static_cast<double>(threshold) <= elapsed) {
+        ext_00534F30(tickable - 0x18);
+    }
+    return 1;
+}
+} // namespace lift_005360B0
