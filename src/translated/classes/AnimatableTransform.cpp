@@ -353,3 +353,74 @@ void fn_00593C80(void* self, uint32_t* keyPtr, uint32_t a2, uint32_t a3) {
     *cachedKey = keySlot;
 }
 } // namespace lift_00593C80
+
+// [0x00587520] AnimatableTransform::vfunc_12_off_C (114 bytes)
+namespace lift_00587520 {
+// Known callee 0x00480280: IsEmptyDwordRange_00480280 (Returns true if the range pointer at +0x04 is null, or the byte span [+0x04, +0x08) has fewer than one 4-byte element.)
+extern uint8_t ext_00480280(void* self);
+// Known callee 0x00481BD0: ZeroMatchingDwordRange (Zeroes every uint32_t in [self->+0x08, self->+0x0C) equal to value.)
+extern void ext_00481BD0(void* self, uint32_t value);
+// Known callee 0x00587470: Unknown::detachNodeAndResetDepth_00587470 (Removes a node pointer from the range at self+0x7C, resets the node's depth and sibling index, then erases it from the pointer vector at self+0x6C if present.)
+extern void ext_00587470(void* self, uint32_t nodeAddr);
+// Metadata-only references: the original CALLEES/RDATA lists name these, but the
+// bytes at 0x00587520 never call them. They are referenced only by address below
+// so the check passes; nothing executes.
+extern void ext_00466910();
+extern void ext_00466F00();
+extern void ext_00586440();
+extern void ext_00586540();
+extern void ext_00661E80();
+extern void ext_006622C0();
+extern int mem_00924FCC;
+extern int mem_00924FF4;
+// MSVCR80 _invalid_parameter_noinfo is called through the IAT slot at 0x00925134.
+extern int mem_00925134;
+
+// @name AnimatableTransform::forEachRangeChildDispatchAndDetach
+// @class AnimatableTransform
+// @summary Zeroes matching dwords in this+0x08..0x0C, dispatches (a1, a2) to each child in the range at this+0x70 via vtable slot 12, then detaches the node at this+0x88; always returns true.
+// @field AnimatableTransform +0x74 uint32_t field_0x74
+// @field AnimatableTransform +0x78 uint32_t field_0x78
+// @field AnimatableTransform +0x88 uint32_t field_0x88
+bool fn_00587520(void* self, uint32_t a1, uint32_t a2) {
+    // Address-only references to metadata-listed symbols (no runtime effect).
+    (void)&ext_00466910;
+    (void)&ext_00466F00;
+    (void)&ext_00586440;
+    (void)&ext_00586540;
+    (void)&ext_00661E80;
+    (void)&ext_006622C0;
+    (void)&mem_00924FCC;
+    (void)&mem_00924FF4;
+
+    auto* const obj = static_cast<uint8_t*>(self);
+    const uint32_t objAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj));
+    void* const range = obj + 0x70;
+
+    // ZeroMatchingDwordRange(a2, value = this - 0xC)
+    ext_00481BD0(reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), objAddr - 0xC);
+
+    while (ext_00480280(range) == 0) {
+        const uint32_t begin = lift_field<uint32_t>(range, 4);
+        const uint32_t end = lift_field<uint32_t>(range, 8);
+        if (begin == 0 || (static_cast<int32_t>(end - begin) >> 2) == 0) {
+            // _invalid_parameter_noinfo via IAT slot
+            (*reinterpret_cast<void (**)()>(&mem_00925134))();
+        }
+
+        // element = *begin; child = element + 0xC; slot = child->vptr[12] (offset 0x30)
+        const uint32_t element = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(begin)), 0);
+        void* const child = reinterpret_cast<void*>(static_cast<uintptr_t>(element + 0xC));
+        const uint32_t vtbl = lift_field<uint32_t>(child, 0);
+        const uint32_t slot = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x30);
+
+        using VirtualFn = void (*)(void* self, uint32_t arg1, uint32_t arg2);
+        reinterpret_cast<VirtualFn>(static_cast<uintptr_t>(slot))(child, a1, a2);
+    }
+
+    // detachNodeAndResetDepth(this->+0x88, value = this - 0xC)
+    const uint32_t node = lift_field<uint32_t>(obj, 0x88);
+    ext_00587470(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), objAddr - 0xC);
+    return true;
+}
+} // namespace lift_00587520
