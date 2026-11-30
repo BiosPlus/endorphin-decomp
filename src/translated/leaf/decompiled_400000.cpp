@@ -4634,3 +4634,25 @@ void __thiscall fn_0040DAB0(void* self) {
     ext_0040C490(reinterpret_cast<uintptr_t>(self), mem_00AC85AC);
 }
 } // namespace lift_0040DAB0
+
+// [0x004031E0]
+namespace lift_004031E0 {
+// @name Unknown::~Unknown_004031E0
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, destroys an embedded MFC object at +0x478, and tail-calls base destructor ext_00558920.
+// @field Unknown +0x00 uint32_t vftable_0x00
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x478 uint8_t field_0x478
+
+
+extern void (__thiscall* mem_009242F4)(void* self);
+extern void __thiscall ext_00558920(void* self);
+
+void __thiscall fn_004031E0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00929364;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0092935C;
+    mem_009242F4(base + 0x478);
+    ext_00558920(self);
+}
+} // namespace lift_004031E0
