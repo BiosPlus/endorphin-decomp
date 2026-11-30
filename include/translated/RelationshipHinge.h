@@ -12,7 +12,8 @@ namespace lifted_layout {
 struct RelationshipHinge_Fields {
     // +0x10  uint8_t*                 field_0x10  (evidence: 0x006593E0)
     // +0x14  uint8_t*                 field_0x14  (evidence: 0x006593E0)
-    // +0x64  uint32_t                 field_0x64  (evidence: 0x00648F50, 0x006588F0, 0x00658910, 0x00658B00, 0x00658B30, 0x00658B60, 0x00658E80, 0x00659090, 0x006591F0, 0x006593E0, 0x0065A0D0)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x00648F50, 0x006588F0, 0x00658910, 0x00658B00, 0x00658B30, 0x00658B60, 0x00658E80, 0x00659090, 0x006591F0, 0x006593E0, 0x0065A0D0) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void*                    field_0x64  (evidence: 0x00658C10) // CONFLICT: multiple definitions at +0x64
     // +0x68  uint32_t                 field_0x68  (evidence: 0x00658E80, 0x006591F0)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00658E80, 0x006591F0)
 };

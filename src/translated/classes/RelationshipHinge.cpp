@@ -428,3 +428,46 @@ void __thiscall fn_00658E80(void* self, void* arg0, uint32_t arg1) {
     ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), counter);
 }
 } // namespace lift_00658E80
+
+// [0x00658C10] RelationshipHinge::vfunc_47 (159 bytes)
+namespace lift_00658C10 {
+// @name RelationshipHinge::vfunc_47
+// @class RelationshipHinge
+// @summary Populates arg0's basis vectors from the subobject at self+0x64, computes their cross product into arg0+0x20, and orthonormalizes arg0.
+// @field RelationshipHinge +0x64 void* field_0x64
+
+
+namespace lift_00658C10 {
+
+extern void* __cdecl ext_007D8700(void* arg0);
+extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1);
+extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg);
+extern void* __thiscall ext_0067B7F0(float* self);
+extern void __thiscall ext_0067E7B0(void* self, float eps);
+extern const double mem_00A9EBB8;
+
+void __thiscall fn_00658C10(void* self, void* arg0) {
+    auto* b = static_cast<float*>(arg0);
+    auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);
+
+    void* obj = lift_field<void*>(self, 0x64);
+    void* id = ext_007D8700(obj);
+    ext_007C93E0(id, 0, b, e);
+    ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);
+
+    float t[3];
+    t[0] = b[1] * e[2] - b[2] * e[1];
+    t[1] = b[2] * e[0] - b[0] * e[2];
+    t[2] = b[0] * e[1] - b[1] * e[0];
+
+    float* v = static_cast<float*>(ext_0067B7F0(t));
+    b[8]  = v[0];
+    b[9]  = v[1];
+    b[10] = v[2];
+
+    float eps = static_cast<float>(mem_00A9EBB8);
+    ext_0067E7B0(arg0, eps);
+}
+
+} // namespace lift_00658C10
+} // namespace lift_00658C10
