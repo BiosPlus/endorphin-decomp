@@ -10440,3 +10440,100 @@ void fn_00663CD0(void* pathStr) {
     ext_basic_string_dtor(pathStr);
 }
 } // namespace lift_00663CD0
+
+// [0x00663DB0]
+namespace lift_00663DB0 {
+// @name ensureParentDirectories
+// @summary Resolves a path with _fullpath and creates any missing parent directories along it.
+
+extern void* ext_00435D00(void* os, const char* s);
+extern void* __thiscall ext_0066AA70(void* self, const char* src);
+extern uint32_t __thiscall ext_0066ABB0(void* self, const char* delim, void* out_vec);
+extern char* __thiscall ext_0066A980(void* self, const char* src);
+extern void __thiscall ext_0066A760(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_009252F0; // MSVCR80!_fullpath
+extern uint32_t mem_00924E90; // MSVCP80!std::endl
+extern uint32_t mem_00924FA0; // MSVCP80!std::cout
+extern uint32_t mem_00924E98; // MSVCP80!ostream::operator<<(endl)
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_0092425C; // KERNEL32!GetFileAttributesA
+extern uint32_t mem_00924278; // KERNEL32!CreateDirectoryA
+
+struct StringBuf {
+    char* ptr;
+    uint32_t len;
+    uint32_t cap;
+    uint32_t pad;
+};
+
+struct PtrVec {
+    uint32_t proxy;
+    const char** first;
+    const char** last;
+    const char** end;
+};
+
+void fn_00663DB0(const char* path) {
+    char full_buf[0x104];
+    using FullpathFn = char* (__cdecl*)(char*, const char*, size_t);
+    auto fullpath = reinterpret_cast<FullpathFn>(static_cast<uintptr_t>(mem_009252F0));
+
+    if (!fullpath(full_buf, path, 0x104)) {
+        void* cout_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+        void* endl_fn = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+        void* os = ext_00435D00(cout_obj, reinterpret_cast<const char*>(0x009877F8));
+        os = ext_00435D00(os, path);
+        using OstreamManipFn = void* (__thiscall*)(void*, void*);
+        auto op_shl = reinterpret_cast<OstreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+        op_shl(os, endl_fn);
+        return;
+    }
+
+    StringBuf str1{};
+    ext_0066AA70(&str1, full_buf);
+
+    PtrVec vec{};
+    uint32_t count = ext_0066ABB0(&str1, reinterpret_cast<const char*>(0x0092B4B0), &vec);
+
+    if (count > 2) {
+        if (full_buf[str1.len - 1] != '\\') {
+            count -= 1;
+        }
+
+        using InvalidParamFn = void (__cdecl*)();
+        auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+        if (!vec.first || (vec.last - vec.first) == 0) {
+            invalid_param();
+        }
+
+        StringBuf cur_path{};
+        ext_0066AA70(&cur_path, vec.first[0]);
+
+        using GetFileAttrFn = uint32_t (__stdcall*)(const char*);
+        using CreateDirFn = int32_t (__stdcall*)(const char*, void*);
+        auto get_file_attr = reinterpret_cast<GetFileAttrFn>(static_cast<uintptr_t>(mem_0092425C));
+        auto create_dir = reinterpret_cast<CreateDirFn>(static_cast<uintptr_t>(mem_00924278));
+
+        for (uint32_t i = 1; i < count; ++i) {
+            ext_0066A980(&cur_path, reinterpret_cast<const char*>(0x0092B4B0));
+            if (!vec.first || i >= static_cast<uint32_t>(vec.last - vec.first)) {
+                invalid_param();
+            }
+            ext_0066A980(&cur_path, vec.first[i]);
+            if (get_file_attr(cur_path.ptr) == 0xFFFFFFFFu) {
+                create_dir(cur_path.ptr, nullptr);
+            }
+        }
+
+        ext_0066A760(&cur_path);
+    }
+
+    if (vec.first) {
+        ext_006A5C5C(vec.first);
+    }
+    ext_0066A760(&str1);
+}
+} // namespace lift_00663DB0
