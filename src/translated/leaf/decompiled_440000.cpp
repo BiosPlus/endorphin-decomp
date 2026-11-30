@@ -7432,3 +7432,99 @@ extern void __thiscall fn_0044AD30(void* self) {
     ext_006A5F6E(dlg);
 }
 } // namespace lift_0044AD30
+
+// [0x00446080]
+namespace lift_00446080 {
+extern int (__stdcall *mem_009256CC)(void* hWnd);
+extern void (*mem_00925134)(void);
+
+extern int ext_0045BBE0(void);
+extern void __thiscall ext_0045C1C0(void* self);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void __thiscall ext_0045CA40(void* self, void* obj);
+extern void __thiscall ext_0045CB50(void* self, void* target);
+extern void __thiscall ext_0045C980(void* self, void* obj);
+extern void __thiscall ext_004447E0(void* self);
+
+// @name Unknown::syncTreeSelection
+// @class Unknown
+// @summary Synchronizes tree control selection with a vector of objects when the window is visible.
+// @field Unknown +0x20 void* hWnd
+// @field Unknown +0x15c uint8_t treeCtrl
+// @field Unknown +0x1b8 uint8_t selectionSynced
+void __thiscall fn_00446080(void* self, void* vecPtr) {
+    void* hwnd = lift_field<void*>(self, 0x20);
+    if (!mem_009256CC(hwnd)) {
+        return;
+    }
+
+    void* treeCtrl = static_cast<uint8_t*>(self) + 0x15c;
+    lift_field<uint8_t>(self, 0x1b8) = 0;
+
+    if (!ext_0045BBE0()) {
+        ext_0045C1C0(treeCtrl);
+    }
+
+    uint32_t* begin = lift_field<uint32_t*>(vecPtr, 0x4);
+    void* lastObj = nullptr;
+    if (begin == nullptr) {
+        ext_004447E0(self);
+        lift_field<uint8_t>(self, 0x1b8) = 1;
+        return;
+    }
+
+    uint32_t* end = lift_field<uint32_t*>(vecPtr, 0x8);
+    int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> 2;
+    if (count == 0) {
+        ext_004447E0(self);
+        lift_field<uint8_t>(self, 0x1b8) = 1;
+        return;
+    }
+
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    uint32_t* it = begin;
+    while (true) {
+        uint32_t* curEnd = lift_field<uint32_t*>(vecPtr, 0x8);
+        if (lift_field<uint32_t*>(vecPtr, 0x4) > curEnd) {
+            mem_00925134();
+        }
+        if (it == curEnd) {
+            break;
+        }
+        if (it >= lift_field<uint32_t*>(vecPtr, 0x8)) {
+            mem_00925134();
+        }
+
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        void* casted = ext_006A6E9E(
+            elem,
+            0,
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2D8)),
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BC)),
+            0);
+        if (casted != nullptr) {
+            if (!ext_0045BBE0()) {
+                ext_0045CA40(treeCtrl, casted);
+            } else if (ext_0045BBE0() == 1) {
+                ext_0045CB50(treeCtrl, casted);
+            }
+            lastObj = casted;
+        }
+
+        if (it >= lift_field<uint32_t*>(vecPtr, 0x8)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    if (lastObj != nullptr) {
+        ext_0045C980(treeCtrl, lastObj);
+    } else {
+        ext_004447E0(self);
+    }
+    lift_field<uint8_t>(self, 0x1b8) = 1;
+}
+} // namespace lift_00446080

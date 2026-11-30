@@ -1528,6 +1528,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t                 flags  (evidence: 0x006423B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hInstance  (evidence: 0x00537430) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hWnd  (evidence: 0x0042EA50, 0x006AC360) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    hWnd  (evidence: 0x00446080) // CONFLICT: multiple definitions at +0x20
     // +0x20  HDC                      hdc  (evidence: 0x004275C0) // CONFLICT: multiple definitions at +0x20
     // +0x20  DWORD                    hwnd  (evidence: 0x00441C10, 0x0044BF00) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0041FEA0, 0x0041FF10, 0x0042EF30, 0x0043DEE0, 0x0043DFB0, 0x00457100, 0x00457460, 0x00458340, 0x006A9190, 0x006A92F0, 0x006B0E30, 0x006B1790, 0x006B5320, 0x006B53D0, 0x006B7280, 0x006BA780) // CONFLICT: multiple definitions at +0x20
@@ -3722,6 +3723,7 @@ struct Unknown_Fields {
     // +0x15C void*                    ownedObject  (evidence: 0x005C83D0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t*                shift_table  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C std::uint32_t            subobj15C_vfptr  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  treeCtrl  (evidence: 0x00446080) // CONFLICT: multiple definitions at +0x15C
     // +0x160 void**                   children  (evidence: 0x0072B990) // CONFLICT: multiple definitions at +0x160
     // +0x160 Unknown                  eventContainer_0x160  (evidence: 0x0046F830) // CONFLICT: multiple definitions at +0x160
     // +0x160 DWORD                    field_0x160  (evidence: 0x006D9030, 0x00702700, 0x0070AD00) // CONFLICT: multiple definitions at +0x160
@@ -4011,6 +4013,7 @@ struct Unknown_Fields {
     // +0x1B8 int32_t                  field_0x1b8  (evidence: 0x00742970) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 uint32_t                 field_0x1b8  (evidence: 0x004141D0, 0x007C5760) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 void*                    field_0x1b8  (evidence: 0x005B6B60, 0x006D37E0) // CONFLICT: multiple definitions at +0x1B8
+    // +0x1B8 uint8_t                  selectionSynced  (evidence: 0x00446080) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 BYTE field_0x1B8[] (indexed by arg index; byte store target)  (evidence: 0x006D6AF0) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 uint32_t                 vtable2  (evidence: 0x00409320) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B9 uint8_t                  field_0x1B9  (evidence: 0x005661E0, 0x00566580)
