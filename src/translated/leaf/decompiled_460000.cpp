@@ -5235,3 +5235,75 @@ void __thiscall fn_0046AF00(void* self) {
     }
 }
 } // namespace lift_0046AF00
+
+// [0x004665D0] sub_004665D0 (269 bytes)
+namespace lift_004665D0 {
+extern void ext_00466360(void* self);
+extern void* ext_004481F0(void* self, uint32_t parent);
+extern void ext_006A5F92();
+extern void ext_006A5F50();
+extern void ext_00447FA0(void* self, void* text);
+extern void ext_006A6454();
+extern void ext_006A5E72();
+extern int32_t ext_00594000();
+extern void ext_00447F20(void* self);
+
+extern uint32_t mem_00ACDB40;
+extern const char mem_00939CF4[];
+extern const char mem_00939CD8[];
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009255E4;
+extern uint32_t mem_0092568C;
+
+// @name UnknownClass::initSaveProgressDialog
+// @class UnknownClass
+// @summary Resets the subobject at +0xD8, displays a temporary "Save Progress" dialog, registers its +0x74 subobject in the global context, and cleans up the local dialog.
+// @field UnknownClass +0xd8 void* field_0xd8
+void fn_004665D0(void* self) {
+    // SEH frame setup/teardown is compiler boilerplate and not reproduced.
+    alignas(8) uint8_t frame[0x148] = {};
+
+    using StringCtorFn = void (*)(void*, const char*);
+    using StringDtorFn = void (*)(void*);
+    using HwndFn = void (*)(uint32_t);
+
+    ext_00466360(self);
+
+    // Construct local ProgressDialog at frame+0x20.
+    ext_004481F0(frame + 0x20, 0);
+
+    // Create dialog (template 0x16A) with parent mem_00ACDB40 and set title "Save Progress".
+    (void)mem_00ACDB40;
+    ext_006A5F92();
+    (void)mem_00939CF4;
+    ext_006A5F50();
+
+    // Construct std::string("Initialising for save...") at frame+0x04 and pass to dialog+0x74.
+    auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    str_ctor(frame + 0x04, mem_00939CD8);
+    ext_00447FA0(frame + 0x94, frame + 0x04);
+    auto str_dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    str_dtor(frame + 0x04);
+
+    // BringWindowToTop, ord_1395, ord_6090(5), UpdateWindow on dialog HWND at frame+0x40.
+    uint32_t hwnd = lift_field<uint32_t>(frame, 0x40);
+    auto bring_to_top = reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_009255E4));
+    bring_to_top(hwnd);
+    ext_006A6454();
+    ext_006A5E72();
+    hwnd = lift_field<uint32_t>(frame, 0x40);
+    auto update_window = reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_0092568C));
+    update_window(hwnd);
+
+    // Store (self->field_0xd8 ? self->field_0xd8 + 0x74 : 0) into global_ctx->+0x26C->+0x558.
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xD8);
+    uint8_t* target_ptr = sub ? (sub + 0x74) : nullptr;
+    int32_t global_obj = ext_00594000();
+    uint8_t* ctx = lift_field<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(global_obj)), 0x26C);
+    lift_field<uint8_t*>(ctx, 0x558) = target_ptr;
+
+    // Clean up local dialog at frame+0x20.
+    ext_00447F20(frame + 0x20);
+}
+} // namespace lift_004665D0
