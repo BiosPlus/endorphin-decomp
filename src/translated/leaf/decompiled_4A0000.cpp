@@ -5221,3 +5221,73 @@ void __thiscall fn_004A81A0(void* self) {
     }
 }
 } // namespace lift_004A81A0
+
+// [0x004AFF30] sub_004AFF30 (293 bytes)
+namespace lift_004AFF30 {
+// Known callee 0x00481C50: sub_00481C50 (Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).)
+extern void ext_00481C50(void* self);
+// Known callee 0x0043B6E0: copy_dword_range (Copies a range of 32-bit elements using memmove_s and returns the end pointer of the destination range.)
+extern void* ext_0043B6E0(const void* first, const void* last, void* dest);
+// Callee 0x004959E0: sub_004959E0 (49B). thiscall, 3 stack args (first, last, dest); returns new end pointer in eax.
+extern void* ext_004959E0(void* self, const void* first, const void* last, void* dest);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) cdecl, one pointer arg (freed buffer).
+extern void ext_006A5C5C(void* block);
+// Known callee 0x00435C70: Unknown::initU32Array_00435C70 (Resets the three buffer pointers, then allocates a u32 array of `count` elements; returns false when count is 0.) thiscall, one stack arg; returns bool in al.
+extern bool ext_00435C70(void* self, uint32_t count);
+
+// @name Vector::assignFrom_004AFF30
+// @class Vector
+// @summary Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.
+// @field Vector +0x04 uint32_t* field_0x04
+// @field Vector +0x08 uint32_t* field_0x08
+// @field Vector +0x0C uint32_t* field_0x0C
+void* fn_004AFF30(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(src, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(src, 0x08);
+    if (srcBegin == nullptr) {
+        ext_00481C50(self);
+        return self;
+    }
+    const std::ptrdiff_t srcCount = (srcEnd - srcBegin) >> 2;
+    if (srcCount == 0) {
+        ext_00481C50(self);
+        return self;
+    }
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    const std::ptrdiff_t size = begin ? (lift_field<uint8_t*>(self, 0x08) - begin) >> 2 : 0;
+
+    if (srcCount <= size) {
+        // Copy all source elements over the existing storage, then shrink end to begin + count.
+        ext_0043B6E0(srcBegin, srcEnd, begin);
+        lift_field<uint8_t*>(self, 0x08) = begin + (srcCount << 2);
+        return self;
+    }
+
+    const std::ptrdiff_t capacity = begin ? (lift_field<uint8_t*>(self, 0x0C) - begin) >> 2 : 0;
+    if (srcCount <= capacity) {
+        // Overwrite the first `size` elements, then append the remainder of the source at the old end.
+        uint8_t* const tail = srcBegin + (size << 2);
+        ext_0043B6E0(srcBegin, tail, begin);
+        uint8_t* const oldEnd = lift_field<uint8_t*>(self, 0x08);
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_004959E0(self, tail, srcEnd, oldEnd));
+        return self;
+    }
+
+    // Not enough capacity: release old storage, allocate fresh, and copy everything.
+    if (begin != nullptr) {
+        ext_006A5C5C(begin);
+    }
+    if (ext_00435C70(self, static_cast<uint32_t>(srcCount))) {
+        uint8_t* const newBegin = lift_field<uint8_t*>(self, 0x04);
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_004959E0(self, srcBegin, srcEnd, newBegin));
+    }
+    return self;
+}
+} // namespace lift_004AFF30
