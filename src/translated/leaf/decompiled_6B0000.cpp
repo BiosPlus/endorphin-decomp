@@ -7222,3 +7222,63 @@ void __thiscall fn_006BAC80(void* self, const char* arg1) {
     ext_006B9D70();
 }
 } // namespace lift_006BAC80
+
+// [0x006B1510]
+namespace lift_006B1510 {
+// @name rgbToHsl
+// @summary Converts a 24-bit RGB color value to HSL (hue, saturation, lightness) doubles in [0, 1].
+
+
+extern const double mem_0092C518; // 255.0
+extern const double mem_00993828; // 0.5
+extern const double mem_0092C510; // 2.0
+extern const double mem_0093F7B0; // 4.0
+extern const double mem_00999B40; // 6.0
+extern const double mem_0092A270; // 1.0
+
+void __cdecl sub_006B1510(uint32_t rgb, double* h, double* s, double* l) {
+    double r = static_cast<double>(rgb & 0xFFu) / mem_0092C518;
+    double g = static_cast<double>((rgb >> 8) & 0xFFu) / mem_0092C518;
+    double b = static_cast<double>((rgb >> 16) & 0xFFu) / mem_0092C518;
+
+    double max_val = r;
+    if (g > max_val) max_val = g;
+    if (b > max_val) max_val = b;
+
+    double min_val = r;
+    if (g < min_val) min_val = g;
+    if (b < min_val) min_val = b;
+
+    double sum = max_val + min_val;
+    double lightness = sum * mem_00993828;
+    *l = lightness;
+
+    if (max_val == min_val) {
+        *s = 0.0;
+        *h = 0.0;
+        return;
+    }
+
+    double diff = max_val - min_val;
+    if (lightness <= mem_00993828) {
+        *s = diff / sum;
+    } else {
+        *s = diff / (mem_0092C510 - max_val - min_val);
+    }
+
+    double hue;
+    if (r == max_val) {
+        hue = (g - b) / diff;
+    } else if (g == max_val) {
+        hue = mem_0092C510 + (b - r) / diff;
+    } else {
+        hue = mem_0093F7B0 + (r - g) / diff;
+    }
+
+    hue /= mem_00999B40;
+    *h = hue;
+    if (hue < 0.0) {
+        *h = hue + mem_0092A270;
+    }
+}
+} // namespace lift_006B1510
