@@ -6073,3 +6073,87 @@ extern void* fn_006DD6C0(void* dst, void* src) {
     return dst;
 }
 } // namespace lift_006DD6C0
+
+// [0x006D5E30]
+namespace lift_006D5E30 {
+// @name Unknown::ResetAndDestroySubobjects_006D5E30
+// @class Unknown
+// @summary Releases owned subobjects, frees the array at +0x150, notifies +0xA8 if +0x168 is non-null, and resets fields.
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x160 void** field_0x160
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x1B8 uint32_t field_0x1B8
+// @field Unknown +0x1BC uint32_t field_0x1BC
+// @field Unknown +0x1C0 uint16_t field_0x1C0
+// @field Unknown +0x1C2 uint8_t field_0x1C2
+// @field Unknown +0x1C4 uint32_t field_0x1C4
+// @field Unknown +0x1C8 uint32_t field_0x1C8
+// @field Unknown +0x1CC uint32_t field_0x1CC
+// @field Unknown +0x1D0 uint8_t field_0x1D0
+// @field Unknown +0x1D4 uint8_t field_0x1D4
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x274 uint32_t field_0x274
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27C uint32_t field_0x27C
+
+
+extern void ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_006B9960(void* self);
+extern void __thiscall ext_006BE890(void* self);
+extern void __thiscall ext_006D66A0(void* self);
+extern void __thiscall ext_006D2250(void* self);
+
+void __thiscall fn_006D5E30(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_006D66A0(self);
+
+    uint32_t count = lift_field<uint32_t>(base, 0x150);
+    uint8_t* arr_hdr = base + 0x150;
+    if (count != 0) {
+        void** items = lift_field<void**>(arr_hdr, 0x10);
+        do {
+            --count;
+            void* item = items[count];
+            if (item != nullptr) {
+                ext_006BE890(item);
+                ext_006A5C5C(item);
+            }
+        } while (count != 0);
+    }
+
+    ext_006D2250(arr_hdr);
+    ext_006B9960(base + 0x16C);
+
+    uint32_t val_168 = lift_field<uint32_t>(base, 0x168);
+    if (val_168 != 0) {
+        void* obj = lift_field<void*>(base, 0xA8);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using VMethod = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<VMethod>(vtable[0xA4 / 4])(obj, val_168);
+    }
+
+    lift_field<uint32_t>(base, 0x168) = 0;
+    lift_field<uint32_t>(base, 0x1B8) = 0x01010101u;
+    lift_field<uint32_t>(base, 0x1BC) = 0x01010101u;
+    lift_field<uint16_t>(base, 0x1C0) = 0x0101u;
+    lift_field<uint8_t>(base, 0x1C2) = 0x01u;
+    lift_field<uint32_t>(base, 0x1C4) = 0;
+    lift_field<uint32_t>(base, 0x1C8) = 0;
+    lift_field<uint32_t>(base, 0x1CC) = 0;
+
+    ext_006B9960(base + 0xB0);
+    lift_field<uint8_t>(base, 0x1D0) = 0;
+    ext_006B9960(base + 0x1D4);
+    ext_006B9960(base + 0x220);
+
+    lift_field<uint32_t>(base, 0x270) = 0;
+    lift_field<uint32_t>(base, 0x278) = 0;
+    lift_field<uint32_t>(base, 0x274) = 0;
+    lift_field<uint32_t>(base, 0x27C) = 0;
+}
+} // namespace lift_006D5E30
