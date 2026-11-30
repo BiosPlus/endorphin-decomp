@@ -4768,3 +4768,27 @@ uint32_t sub_007BD380(uint8_t* self, uint32_t cmd, uint32_t* arg) {
     return fn(self, cmd, arg);
 }
 } // namespace lift_007BD380
+
+// [0x007BDEF8]
+namespace lift_007BDEF8 {
+// @name initFieldPointers_007BDEF8
+// @summary Initializes seven 32-bit pointer/address fields at offsets 0x198..0x1b4 and returns 1
+// @field Obj +0x198 uint32_t field_0x198
+// @field Obj +0x1a0 uint32_t field_0x1a0
+// @field Obj +0x1a4 uint32_t field_0x1a4
+// @field Obj +0x1a8 uint32_t field_0x1a8
+// @field Obj +0x1ac uint32_t field_0x1ac
+// @field Obj +0x1b0 uint32_t field_0x1b0
+// @field Obj +0x1b4 uint32_t field_0x1b4
+uint32_t sub_007BDEF8(void* obj) {
+    uint8_t* base = static_cast<uint8_t*>(obj);
+    *reinterpret_cast<uint32_t*>(base + 0x1a0) = 0x007be2e0u;
+    *reinterpret_cast<uint32_t*>(base + 0x1a8) = 0x007be2e0u;
+    *reinterpret_cast<uint32_t*>(base + 0x1b0) = 0x007be2e0u;
+    *reinterpret_cast<uint32_t*>(base + 0x198) = 0x007be010u;
+    *reinterpret_cast<uint32_t*>(base + 0x1a4) = 0x007be050u;
+    *reinterpret_cast<uint32_t*>(base + 0x1ac) = 0x007be280u;
+    *reinterpret_cast<uint32_t*>(base + 0x1b4) = 0x007be280u;
+    return 1u;
+}
+} // namespace lift_007BDEF8
