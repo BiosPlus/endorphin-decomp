@@ -6479,3 +6479,151 @@ void __thiscall fn_004C9560(void* self, void* arg0) {
     }
 }
 } // namespace lift_004C9560
+
+// [0x004C4A40]
+namespace lift_004C4A40 {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+extern void __thiscall ext_004C4A00(void* self);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void ext_0046C0A0(float* out_val, uint32_t* item_ptr);
+extern void __thiscall ext_00427A60(void* iter);
+extern void* ext_0051DD20(void* arg1, float arg2);
+extern void* __thiscall ext_0048EE20(void* self, void* out, MsvcString arg_str);
+
+extern uint32_t mem_00925134; // IAT slot: _invalid_parameter_noinfo
+extern uint32_t mem_00924FE0; // IAT slot: std::string::basic_string(const std::string&)
+extern uint32_t mem_00924FCC; // IAT slot: std::operator+(const char*, const std::string&)
+extern uint32_t mem_00924FF4; // IAT slot: std::string::~string
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t container;
+    uint32_t container_copy;
+    uint32_t cur;
+};
+
+using InvalidParamFn = void(__cdecl*)();
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using StringAddFn = void*(__cdecl*)(void* out, const char* lhs, const void* rhs);
+using StringDtorFn = void(__thiscall*)(void* self);
+using LoggerVfuncFn = void(__thiscall*)(void* self, int32_t diff, const void* str);
+
+template <typename Fn>
+static Fn iat_slot(uint32_t slot_va) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(addr_to_ptr(slot_va)));
+}
+
+static void invalid_param() {
+    iat_slot<InvalidParamFn>(0x00925134u)();
+}
+
+// @name Unknown::populateFromRange_004C4A40
+// @class Unknown
+// @summary Clears the tree, parses a float from a named item in arg0, and iterates a checked range in arg0+0x24 to create and register objects via 0x0051DD20 and 0x0048EE20, optionally logging to arg1.
+// @field Unknown +0x0C uint32_t field_0x0C
+void __thiscall fn_004C4A40(void* self, void* arg0, void* arg1) {
+    (void)&mem_00925134;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FCC;
+    (void)&mem_00924FF4;
+
+    ext_004C4A00(self);
+
+    const uint32_t arg0_addr = ptr_to_addr(arg0);
+    if (arg0_addr == 0x00B53A34u ||
+        arg0_addr == 0x00B53B30u ||
+        arg0_addr == 0x00B53AB0u ||
+        arg0_addr == 0x00B53A70u ||
+        arg0_addr == 0x00B53AF0u) {
+        return;
+    }
+
+    uint32_t found_item = ext_0063EFE0(arg0, reinterpret_cast<const char*>(0x0094539Cu));
+    float val = 0.0f;
+    ext_0046C0A0(&val, &found_item);
+
+    uint8_t* range = static_cast<uint8_t*>(arg0) + 0x24;
+    const uint32_t range_addr = ptr_to_addr(range);
+
+    uint32_t cur = lift_field<uint32_t>(range, 0x04);
+    if (!(cur <= lift_field<uint32_t>(range, 0x08))) {
+        invalid_param();
+    }
+
+    CheckedIter it = { range_addr, range_addr, cur };
+    ext_00427A60(&it);
+
+    for (;;) {
+        const uint32_t end_val = lift_field<uint32_t>(range, 0x08);
+        if (!(lift_field<uint32_t>(range, 0x04) <= end_val)) {
+            invalid_param();
+        }
+
+        CheckedIter end_it = { range_addr, range_addr, end_val };
+        ext_00427A60(&end_it);
+
+        if (it.container_copy == 0u || it.container_copy != end_it.container_copy) {
+            invalid_param();
+        }
+
+        if (it.cur >= end_it.cur) {
+            break;
+        }
+
+        if (it.container_copy == 0u) {
+            invalid_param();
+        }
+        if (!(it.cur < lift_field<uint32_t>(addr_to_ptr(it.container_copy), 0x08))) {
+            invalid_param();
+        }
+
+        void* elem = *reinterpret_cast<void**>(addr_to_ptr(it.cur));
+        void* created = ext_0051DD20(elem, val);
+        lift_field<uint32_t>(created, 0x24) = lift_field<uint32_t>(self, 0x0C);
+
+        void* str_ptr = static_cast<uint8_t*>(created) + 0x04;
+        MsvcString str_copy{};
+        iat_slot<StringCopyCtorFn>(0x00924FE0u)(&str_copy, str_ptr);
+        ext_0048EE20(self, created, str_copy);
+
+        if (arg1 != nullptr) {
+            uint8_t tmp_str[sizeof(std::string)];
+            void* concat_res = iat_slot<StringAddFn>(0x00924FCCu)(
+                tmp_str,
+                reinterpret_cast<const char*>(0x00945388u),
+                str_ptr
+            );
+
+            if (!(it.cur < lift_field<uint32_t>(addr_to_ptr(it.container_copy), 0x08))) {
+                invalid_param();
+            }
+            if (!(it.cur < lift_field<uint32_t>(addr_to_ptr(it.container_copy), 0x08))) {
+                invalid_param();
+            }
+
+            void* elem2 = *reinterpret_cast<void**>(addr_to_ptr(it.cur));
+            const int32_t diff = lift_field<int32_t>(elem2, 0x5C) - lift_field<int32_t>(elem2, 0x50);
+            void** vtable = *reinterpret_cast<void***>(arg1);
+            reinterpret_cast<LoggerVfuncFn>(vtable[0x10 / 4])(arg1, diff, concat_res);
+
+            iat_slot<StringDtorFn>(0x00924FF4u)(tmp_str);
+        }
+
+        if (!(it.cur < lift_field<uint32_t>(addr_to_ptr(it.container_copy), 0x08))) {
+            invalid_param();
+        }
+        it.cur += 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_004C4A40
