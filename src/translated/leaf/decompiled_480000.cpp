@@ -8772,3 +8772,117 @@ void __thiscall fn_00486B10(void* self, int arg1) {
     vfn(subobj, res_ptr);
 }
 } // namespace lift_00486B10
+
+// [0x004857A0]
+namespace lift_004857A0 {
+// @name Unknown::buildAndDispatchStrings_004857A0
+// @class Unknown
+// @summary Copies two pointer vectors from the embedded source object, dispatches each element through the vtable, then releases the temporaries and the child object.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* child
+// @field Unknown +0x10 void* sourceVtbl
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+
+void* __thiscall ext_00481BB0(void* self, uint32_t value);
+void* __thiscall ext_004A6970(void* self, const void* other);
+void __cdecl ext_00484FB0(void* dst, void* src);
+void __cdecl ext_00485080(void* dst, void* src);
+void __cdecl ext_006A5C5C(void* ptr);
+
+template <typename R, typename... A>
+static inline R vcall(void* obj, uint32_t off, A... args) {
+    uint32_t* vtbl = *reinterpret_cast<uint32_t**>(obj);
+    using F = R(__thiscall*)(void*, A...);
+    return reinterpret_cast<F>(vtbl[off / 4])(obj, args...);
+}
+
+static inline void invalid_param_noinfo() {
+    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+}
+
+void __thiscall fn_004857A0(void* self) {
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+
+    uint8_t objA[0x14];
+    ext_00481BB0(objA, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    uint32_t vecA[3];
+    void* srcA = vcall<void*>(s + 0x10, 0x0C);
+    ext_004A6970(vecA, srcA);
+
+    uint32_t fr[4] = {0, 0, 0, 0};
+    uint32_t* vecB = fr + 1;
+    ext_00484FB0(vecA, fr);
+
+    if (vecB[0] > vecB[1]) invalid_param_noinfo();
+    uintptr_t p = vecB[0];
+    const uint32_t endB = vecB[1];
+
+    while (p != endB) {
+        if (p >= vecB[2]) invalid_param_noinfo();
+
+        void* elem = *reinterpret_cast<void**>(p);
+        uint32_t r = vcall<uint32_t>(elem, 0xD8);
+        vcall<void>(self, 0xEC, r);
+
+        uint32_t vecC[3];
+        void* srcB = vcall<void*>(s + 0x10, 0x0C);
+        ext_004A6970(vecC, srcB);
+
+        uint32_t fr2[4] = {0, 0, 0, 0};
+        uint32_t* vecD = fr2 + 1;
+        ext_00485080(vecC, fr2);
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+        uint8_t* esi = *reinterpret_cast<uint8_t**>(p) + 4;
+
+        if (vecD[0] == 0 || ((vecD[1] - vecD[0]) >> 2) == 0) invalid_param_noinfo();
+        uint32_t first = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vecD[0]));
+        uint8_t* edi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(first)) + 4;
+
+        uint32_t G = mem_00B40640;
+        void* res = vcall<void*>(esi, 0x0C, G);
+
+        uint32_t G2 = mem_00B40640;
+        void* dst = vcall<void*>(edi, 0x0C, G2);
+
+        uint32_t* d = reinterpret_cast<uint32_t*>(dst);
+        const uint32_t* sp = reinterpret_cast<const uint32_t*>(res);
+        for (int i = 0; i < 16; ++i) d[i] = sp[i];
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+        void* obj = *reinterpret_cast<void**>(p);
+        void* sub = static_cast<uint8_t*>(obj) + 0x0C;
+        vcall<void>(sub, 0x30, self, static_cast<void*>(objA));
+
+        vcall<void>(self, 0x00);
+
+        uint32_t vd = vecD[0];
+        vecD[0] = 0;
+        vecD[1] = 0;
+        vecD[2] = 0;
+        if (vd != 0) ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vd)));
+
+        uint32_t vc = vecC[0];
+        vecC[0] = 0;
+        vecC[1] = 0;
+        vecC[2] = 0;
+        if (vc != 0) ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vc)));
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+        p += 4;
+    }
+
+    void* child = *reinterpret_cast<void**>(s + 0x04);
+    if (child != nullptr) {
+        vcall<void>(child, 0x04);
+    }
+
+    uint32_t vb = vecB[0];
+    if (vb != 0) ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vb)));
+
+    if (vecA[2] != 0) ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vecA[2])));
+}
+} // namespace lift_004857A0
