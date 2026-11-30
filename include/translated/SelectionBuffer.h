@@ -10,6 +10,8 @@
 // Recovered field layout for SelectionBuffer:
 namespace lifted_layout {
 struct SelectionBuffer_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x004E7370, 0x004E8710, 0x004E87F0, 0x004E8810, 0x004E8830, 0x004E8850, 0x004E8870, 0x004E8890, 0x004E88B0, 0x004E88D0)
+    // +0x0   void*                    vtable  (evidence: 0x004E7370, 0x004E8710, 0x004E8790, 0x004E87F0, 0x004E8810, 0x004E8830, 0x004E8850, 0x004E8870, 0x004E8890, 0x004E88B0, 0x004E88D0)
+    // +0xD8  uint8_t                  field_0xd8  (evidence: 0x004E8790)
+    // +0xE8  uint8_t                  dirtyFlag  (evidence: 0x004E8790)
 };
 } // namespace lifted_layout

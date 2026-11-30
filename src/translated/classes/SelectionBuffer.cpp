@@ -200,3 +200,31 @@ void fn_004E8710(void* self, uint32_t item, uint32_t a2, uint32_t a3) {
     }
 }
 } // namespace lift_004E8710
+
+// [0x004E8790] SelectionBuffer::vfunc_4 (50 bytes)
+namespace lift_004E8790 {
+// Known callee 0x004E8380: Unknown::eraseAndRequeueOrphans (Erases [begin,end) from vec, then re-appends to vec every element of the returned range whose +0x94 parent chain has no member in that range.)
+extern void ext_004E8380(void* vec, uint32_t value);
+
+// @name SelectionBuffer::vfunc_4
+// @class SelectionBuffer
+// @summary If the dirty flag at +0xe8 is set, calls vtable slot 3 on self, passes the result and the +0xd8 object to ext_004E8380, clears the flag, and returns &self->field_0xd8.
+// @field SelectionBuffer +0x00 void* vtable
+// @field SelectionBuffer +0xd8 uint8_t field_0xd8
+// @field SelectionBuffer +0xe8 uint8_t dirtyFlag
+void* __thiscall fn_004E8790(void* self) {
+    // cmp byte ptr [esi+0xe8], 0 ; je skip
+    if (lift_field<uint8_t>(self, 0xe8) != 0) {
+        // mov eax,[esi]; mov edx,[eax+0xc]; call edx  (thiscall, ecx == self) -> vtable slot 3
+        using VirtFn = uint32_t(__thiscall*)(void*);
+        void** vtable = lift_field<void**>(self, 0x00);
+        uint32_t value = reinterpret_cast<VirtFn>(vtable[3])(self);
+        // push eax; lea eax,[esi+0xd8]; push eax; call sub_004E8380; add esp,8
+        ext_004E8380(static_cast<char*>(self) + 0xd8, value);
+        // mov byte ptr [esi+0xe8], 0
+        *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0xe8) = 0;
+    }
+    // lea eax,[esi+0xd8]
+    return static_cast<char*>(self) + 0xd8;
+}
+} // namespace lift_004E8790
