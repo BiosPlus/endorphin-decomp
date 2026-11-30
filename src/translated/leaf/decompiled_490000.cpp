@@ -6093,3 +6093,90 @@ uint8_t* __cdecl fn_00491380(uint8_t* first, uint8_t* last, uint8_t* result) {
     return dst;
 }
 } // namespace lift_00491380
+
+// [0x004914D0] sub_004914D0 (236 bytes)
+namespace lift_004914D0 {
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.)
+extern void* ext_004AFF30(void* self, const void* src);
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector (Copy-assigns the 8-byte-element range vector `src` into self (begin/end/cap at +0x04/+0x08/+0x0C), reusing storage when it fits and reallocating otherwise; returns self.)
+extern void* ext_00505F00(void* self, const void* src);
+// Known callee 0x00490C80: Unknown::assignRange8_00490C80 (Copy-assigns an 8-byte-element range vector from src: self-assign is a no-op, an empty source clears self, otherwise reuses or reallocates storage and copies the elements. Returns self.)
+extern void* ext_00490C80(void* self, const void* src);
+// std::string::operator= import (IAT slot, read through the slot pointer).
+extern void* mem_00924FDC;
+
+// @name copyRecordRange
+// @class ElementRecord
+// @summary Fills each 0x7C-byte record in [first, last) from the template record src (do-while over the range; no-op when first == last).
+// @field ElementRecord +0x00 uint8_t field_0x00
+// @field ElementRecord +0x04 uint32_t field_0x04
+// @field ElementRecord +0x08 Vector field_0x08
+// @field ElementRecord +0x18 std::string field_0x18
+// @field ElementRecord +0x34 uint32_t field_0x34
+// @field ElementRecord +0x38 uint8_t field_0x38
+// @field ElementRecord +0x3C Range8Vector field_0x3C
+// @field ElementRecord +0x4C Range8Vector field_0x4C
+// @field ElementRecord +0x5C Vector field_0x5C
+// @field ElementRecord +0x6C void* field_0x6C
+// @field ElementRecord +0x70 void* field_0x70 (polymorphic object; vtable slots +0x70 and +0x78 are used)
+// @field ElementRecord +0x74 float field_0x74
+// @field ElementRecord +0x78 float field_0x78
+void fn_004914D0(void* first, const void* last, const void* src) {
+    if (first == last) {
+        return;
+    }
+
+    using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+    using ReleaseFn = void(__thiscall*)(void* self, void* arg);
+    using CloneFn = void**(__thiscall*)(void* self, void** out, const void* srcMember);
+
+    uint8_t* p = static_cast<uint8_t*>(first);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+    const uint8_t* end = static_cast<const uint8_t*>(last);
+
+    do {
+        lift_field<uint8_t>(p, 0x00) = lift_field<uint8_t>(s, 0x00);
+        lift_field<uint32_t>(p, 0x04) = lift_field<uint32_t>(s, 0x04);
+
+        ext_004AFF30(p + 0x08, s + 0x08);
+
+        (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(p + 0x18, s + 0x18);
+
+        lift_field<uint32_t>(p, 0x34) = lift_field<uint32_t>(s, 0x34);
+        lift_field<uint8_t>(p, 0x38) = lift_field<uint8_t>(s, 0x38);
+
+        ext_00505F00(p + 0x3C, s + 0x3C);
+        ext_00490C80(p + 0x4C, s + 0x4C);
+        ext_004AFF30(p + 0x5C, s + 0x5C);
+
+        if (p + 0x6C != s + 0x6C) {
+            // Release the old polymorphic object (vtable slot +0x78), if any.
+            void* oldObj = lift_field<void*>(p, 0x70);
+            if (oldObj != nullptr) {
+                void* vtbl = lift_field<void*>(oldObj, 0x00);
+                auto release = reinterpret_cast<ReleaseFn>(lift_field<void*>(vtbl, 0x78));
+                release(oldObj, p + 0x6C);
+            }
+
+            void* newObj = lift_field<void*>(s, 0x70);
+            lift_field<void*>(p, 0x70) = newObj;
+
+            void* value = nullptr;
+            if (newObj != nullptr) {
+                // Clone through vtable slot +0x70; result is read back through the returned out-pointer.
+                void* vtbl = lift_field<void*>(newObj, 0x00);
+                auto clone = reinterpret_cast<CloneFn>(lift_field<void*>(vtbl, 0x70));
+                void* local = nullptr;
+                void** ret = clone(newObj, reinterpret_cast<void**>(&local), s + 0x6C);
+                value = *ret;
+            }
+            lift_field<void*>(p, 0x6C) = value;
+        }
+
+        lift_field<float>(p, 0x74) = lift_field<float>(s, 0x74);
+        lift_field<float>(p, 0x78) = lift_field<float>(s, 0x78);
+
+        p += 0x7C;
+    } while (p != end);
+}
+} // namespace lift_004914D0
