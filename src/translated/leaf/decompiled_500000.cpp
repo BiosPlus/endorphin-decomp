@@ -8959,3 +8959,26 @@ void fn_00501DC0(void* self) {
     ext_0067B1F0(base);
 }
 } // namespace lift_00501DC0
+
+// [0x00506DB0] sub_00506DB0 (86 bytes)
+namespace lift_00506DB0 {
+extern void ext_0049F7F0(void* self, void* src);
+
+// @name copyConstructWithPointerList_00506DB0
+// @class <unknown>
+// @summary Copy-constructor: sets vptr to 0x94f63c, zeroes vector fields at +0x08..+0x10, copies pointer list from src+0x04 via ext_0049F7F0, and returns self.
+// @field <unknown> +0x00 DWORD _vptr
+// @field <unknown> +0x04 DWORD field_0x04
+// @field <unknown> +0x08 DWORD field_0x08
+// @field <unknown> +0x0c DWORD field_0x0c
+// @field <unknown> +0x10 DWORD field_0x10
+void* fn_00506DB0(void* self, void* src) {
+    lift_field<uint32_t>(self, 0x00) = 0x94f63c;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+
+    ext_0049F7F0(static_cast<uint8_t*>(self) + 0x04, static_cast<uint8_t*>(src) + 0x04);
+    return self;
+}
+} // namespace lift_00506DB0
