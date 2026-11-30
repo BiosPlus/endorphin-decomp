@@ -5051,3 +5051,38 @@ extern void __fastcall fn_006F5720(void* self, int32_t value) {
     }
 }
 } // namespace lift_006F5720
+
+// [0x006FCF30]
+namespace lift_006FCF30 {
+// @name Unknown::initFromArgBlocks_006FCF30
+// @class Unknown
+// @summary Resets this, copies arg->+0x08 into this->+0x08, then for i in [0, arg->+0x00) builds a 0x10-byte block from ext_006FCFA0(arg, i) and inserts it into this.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+
+
+extern void ext_006D2250(void* self);
+extern void* ext_006FCFA0(const void* self, uint32_t index);
+extern void* ext_0077FAC0(void* self, uint32_t arg1);
+extern int32_t ext_006D89D0(void* self, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
+
+void* fn_006FCF30(void* self, const void* arg) {
+    ext_006D2250(self);
+
+    const uint8_t* a = static_cast<const uint8_t*>(arg);
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(s + 0x08) = *reinterpret_cast<const uint32_t*>(a + 0x08);
+
+    const int32_t count = *reinterpret_cast<const int32_t*>(a + 0x00);
+    for (int32_t i = 0; i < count; ++i) {
+        void* elem = ext_006FCFA0(arg, static_cast<uint32_t>(i));
+
+        int32_t block[4] = {};
+        ext_0077FAC0(block, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+        ext_006D89D0(self, block[0], block[1], block[2], block[3]);
+    }
+
+    return self;
+}
+} // namespace lift_006FCF30
