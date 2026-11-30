@@ -4572,3 +4572,46 @@ extern void fn_0040BF20(void) {
     }
 }
 } // namespace lift_0040BF20
+
+// [0x0040C510]
+namespace lift_0040C510 {
+extern void* mem_00925694;
+extern uint32_t mem_00928B5D;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+
+extern uintptr_t __stdcall ext_0040B220(uintptr_t out_ptr, uintptr_t rhs_ptr);
+extern void __thiscall ext_0042F050(void* self, int32_t index, uint8_t selected);
+
+// @name ListBox::addIndentedItem
+// @class ListBox
+// @summary Prepends a space to the given string, adds it to the list box (with a separator if non-empty), and selects the newly added item.
+// @field ListBox +0x84 void* selection_list
+// @field ListBox +0xa4 uintptr_t hwnd
+void __thiscall sub_0040C510(void* self, uintptr_t rhs_ptr) {
+    using SendMessageAFn = uintptr_t(__stdcall*)(uintptr_t, uint32_t, uintptr_t, uintptr_t);
+    using CStrFn = const char*(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto c_str_fn = reinterpret_cast<CStrFn>(mem_00924FF0);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    uintptr_t hwnd = lift_field<uintptr_t>(self, 0xa4);
+    int32_t count = static_cast<int32_t>(send_msg(hwnd, 0x18b, 0, 0));
+    if (count > 0) {
+        send_msg(hwnd, 0x180, 0, reinterpret_cast<uintptr_t>(&mem_00928B5D));
+    }
+
+    uint8_t str_buf[0x1c];
+    ext_0040B220(reinterpret_cast<uintptr_t>(str_buf), rhs_ptr);
+    const char* cstr = c_str_fn(str_buf);
+
+    send_msg(hwnd, 0x180, 0, reinterpret_cast<uintptr_t>(cstr));
+
+    int32_t new_count = static_cast<int32_t>(send_msg(hwnd, 0x18b, 0, 0));
+    ext_0042F050(static_cast<uint8_t*>(self) + 0x84, new_count - 1, 1);
+
+    str_dtor(str_buf);
+}
+} // namespace lift_0040C510

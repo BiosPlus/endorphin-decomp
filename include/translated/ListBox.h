@@ -13,6 +13,8 @@ struct ListBox_Fields {
     // +0x0   unknown                  field_0x00  (evidence: 0x0042EA40, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0)
     // +0x20  uint32_t                 hwnd  (evidence: 0x0042F050)
     // +0x54  void*                    selectedIndices  (evidence: 0x0042F050)
-    // +0xA4  uint32_t                 hwnd  (evidence: 0x0040C490)
+    // +0x84  void*                    selection_list  (evidence: 0x0040C510)
+    // +0xA4  uint32_t                 hwnd  (evidence: 0x0040C490) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  uintptr_t                hwnd  (evidence: 0x0040C510) // CONFLICT: multiple definitions at +0xA4
 };
 } // namespace lifted_layout
