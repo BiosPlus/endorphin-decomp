@@ -5622,3 +5622,34 @@ void fn_00644E90(void* self) {
     ext_00644D50(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097D8A8u)));
 }
 } // namespace lift_00644E90
+
+// [0x00645670]
+namespace lift_00645670 {
+extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo
+
+// @name Vec3Container::setFromVec3
+// @class Vec3Container
+// @summary Stores the three floats of a vec3 as doubles into slots 0..2 of a 24-byte-element vector, with bounds checks.
+// @field Vec3Container +0x10 uint8_t* begin
+// @field Vec3Container +0x14 uint8_t* end
+void __thiscall sub_00645670(void* self, const float* v) {
+    uint8_t* base = *(uint8_t**)((uint8_t*)self + 0x10);
+    uint8_t* end = *(uint8_t**)((uint8_t*)self + 0x14);
+    float f = v[0];
+    auto count = [&]() -> uint32_t {
+        return base ? (uint32_t)((int32_t)(end - base) / 24) : 0u;
+    };
+    if (count() == 0) mem_00925134();
+    *(double*)(*(uint8_t**)((uint8_t*)self + 0x10) + 0x8) = f;
+
+    base = *(uint8_t**)((uint8_t*)self + 0x10);
+    f = v[1];
+    if (count() <= 1) mem_00925134();
+    *(double*)(*(uint8_t**)((uint8_t*)self + 0x10) + 0x20) = f;
+
+    base = *(uint8_t**)((uint8_t*)self + 0x10);
+    f = v[2];
+    if (count() <= 2) mem_00925134();
+    *(double*)(*(uint8_t**)((uint8_t*)self + 0x10) + 0x38) = f;
+}
+} // namespace lift_00645670
