@@ -1137,3 +1137,73 @@ extern void* __cdecl fn_008714E0(void* self, uint32_t arg1) {
     return result;
 }
 } // namespace lift_008714E0
+
+// [0x00871330]
+namespace lift_00871330 {
+// @name StreamReader::parseMarkupBlock_00871330
+// @class StreamReader
+// @summary Matches an opening literal, reads text up to a closing literal, expects '>', and builds a node from the captured text.
+// @field StreamReader +0x08 uint32_t field_0x08
+// @field StreamReader +0x10 uint32_t field_0x10
+// @field StreamReader +0x14 uint32_t field_0x14
+
+extern bool __thiscall ext_00870F40(void* self, const char* str);
+extern uint8_t __thiscall ext_00870E90(void* self);
+extern bool __thiscall ext_00871090(void* self, uint8_t expected);
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063E460(void* self, uint32_t arg0, const void* name);
+
+extern uint32_t mem_00924FE8; // IAT slot: MSVCP80 basic_string ctor
+extern uint32_t mem_00924FF4; // IAT slot: MSVCP80 basic_string dtor
+
+namespace {
+struct StreamSnapshot {
+    void* reader;
+    uint32_t field_0x04;
+    uint32_t field_0x08;
+    uint32_t field_0x0c;
+};
+} // namespace
+
+extern void* __cdecl fn_00871330(void* self, uint32_t arg1) {
+    if (!ext_00870F40(self, reinterpret_cast<const char*>(0x0097CD2C))) {
+        return nullptr;
+    }
+
+    StreamSnapshot snapshot{};
+    snapshot.reader = self;
+    snapshot.field_0x04 = lift_field<uint32_t>(self, 0x08);
+    snapshot.field_0x08 = lift_field<uint32_t>(self, 0x10);
+    snapshot.field_0x0c = lift_field<uint32_t>(self, 0x14);
+
+    const char* end_delim = reinterpret_cast<const char*>(0x0099F144);
+    while (!ext_00870F40(self, end_delim)) {
+        uint8_t ch = ext_00870E90(self);
+        if (ch != 0x09 && ch != 0x0A && ch != 0x0D && static_cast<int8_t>(ch) < 0x20) {
+            ext_00870E40(self, 2);
+        }
+    }
+
+    if (!ext_00871090(self, 0x3E)) {
+        ext_00870E40(self, 0x17);
+    }
+
+    alignas(8) uint8_t text_buf[32]{};
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(mem_00924FE8)(text_buf);
+
+    ext_0063E050(&snapshot, text_buf, 3);
+
+    void* mem = ext_006A5C62(0x40);
+    void* result = nullptr;
+    if (mem != nullptr) {
+        result = ext_0063E460(mem, arg1, text_buf);
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(text_buf);
+    return result;
+}
+} // namespace lift_00871330
