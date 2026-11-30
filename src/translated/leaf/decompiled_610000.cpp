@@ -3426,3 +3426,39 @@ void* fn_006104E0(void* key, FactoryArg16 arg1) {
     return nullptr;
 }
 } // namespace lift_006104E0
+
+// [0x0061E840] sub_0061E840 (79 bytes)
+namespace lift_0061E840 {
+extern void* __thiscall ext_0058F200(void* self);
+extern int mem_00928EAC;
+extern int mem_009761BC;
+extern int mem_00976174;
+extern int mem_00976134;
+extern int mem_009760E4;
+extern int mem_009760D0;
+
+// @name AnimatableTransformSub_0061E840::AnimatableTransformSub_0061E840
+// @class AnimatableTransformSub_0061E840
+// @summary Constructs an AnimatableTransform-derived object: calls AnimatableTransform::AnimatableTransform, installs four primary vtables and a subobject vtable at +0x150, and initializes three floats at +0x154..+0x15C to 1.0f; returns self.
+// @field AnimatableTransformSub_0061E840 +0x00 void* vtable
+// @field AnimatableTransformSub_0061E840 +0x04 void* vtable_0x04
+// @field AnimatableTransformSub_0061E840 +0x08 void* vtable_0x08
+// @field AnimatableTransformSub_0061E840 +0x0C void* vtable_0x0C
+// @field AnimatableTransformSub_0061E840 +0x150 void* field_0x150
+// @field AnimatableTransformSub_0061E840 +0x154 float field_0x154
+// @field AnimatableTransformSub_0061E840 +0x158 float field_0x158
+// @field AnimatableTransformSub_0061E840 +0x15C float field_0x15C
+void* __thiscall fn_0061E840(void* self) {
+    ext_0058F200(self);
+    lift_field<void*>(self, 0x150) = &mem_00928EAC;
+    lift_field<void*>(self, 0x00) = &mem_009761BC;
+    lift_field<void*>(self, 0x04) = &mem_00976174;
+    lift_field<void*>(self, 0x08) = &mem_00976134;
+    lift_field<void*>(self, 0x0C) = &mem_009760E4;
+    lift_field<void*>(self, 0x150) = &mem_009760D0;
+    lift_field<float>(self, 0x154) = 1.0f;
+    lift_field<float>(self, 0x158) = 1.0f;
+    lift_field<float>(self, 0x15C) = 1.0f;
+    return self;
+}
+} // namespace lift_0061E840
