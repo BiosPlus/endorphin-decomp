@@ -3927,3 +3927,96 @@ extern void* __fastcall fn_0045AF50(void* self, int edx_unused) {
     return self;
 }
 } // namespace lift_0045AF50
+
+// [0x00455D80]
+namespace lift_00455D80 {
+// @name ctorInitDefaults_00455D80
+// @summary Constructor-style init: calls base init thunk, sets vtable 0x00936D5C and a second vtable-like pointer at +0xFC, sets default size/flag fields, and stores GetSysColor(COLOR_BTNFACE) at +0x104.
+// @field Self +0x00 uint32_t field_0x00
+// @field Self +0x94 uint32_t field_0x94
+// @field Self +0x9C uint32_t field_0x9C
+// @field Self +0xA0 uint32_t field_0xA0
+// @field Self +0xA4 uint32_t field_0xA4
+// @field Self +0xA8 uint32_t field_0xA8
+// @field Self +0xAC uint32_t field_0xAC
+// @field Self +0xB0 uint32_t field_0xB0
+// @field Self +0xB4 uint32_t field_0xB4
+// @field Self +0xB8 uint32_t field_0xB8
+// @field Self +0xBC uint32_t field_0xBC
+// @field Self +0xC0 uint32_t field_0xC0
+// @field Self +0xC4 uint32_t field_0xC4
+// @field Self +0xC8 uint32_t field_0xC8
+// @field Self +0xCC uint32_t field_0xCC
+// @field Self +0xD0 uint32_t field_0xD0
+// @field Self +0xD4 uint32_t field_0xD4
+// @field Self +0xD8 uint32_t field_0xD8
+// @field Self +0xDC uint32_t field_0xDC
+// @field Self +0xE0 uint32_t field_0xE0
+// @field Self +0xE4 uint32_t field_0xE4
+// @field Self +0xE8 uint32_t field_0xE8
+// @field Self +0xEC uint32_t field_0xEC
+// @field Self +0xF0 uint32_t field_0xF0
+// @field Self +0xF4 uint32_t field_0xF4
+// @field Self +0xF8 uint32_t field_0xF8
+// @field Self +0xFC uint32_t field_0xFC
+// @field Self +0x100 uint32_t field_0x100
+// @field Self +0x104 uint32_t field_0x104
+
+// Known callee 0x006A67A2: thunk_MFC80_ord_336 (thiscall; self in ECX).
+extern void ext_006A67A2(void* self);
+// Known callee 0x006A63B2: thunk_MFC80_ord_5733 (self in ECX, four stack args of 5).
+extern void ext_006A63B2(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// USER32!GetSysColor IAT slot.
+extern uintptr_t mem_00925680;
+
+using GetSysColorFn = uint32_t(__stdcall*)(int);
+
+void* fn_00455D80(void* self) {
+    ext_006A67A2(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00936D5C;
+    lift_field<uint32_t>(self, 0x100) = 0;
+    lift_field<uint32_t>(self, 0xFC) = 0x0092A254;
+
+    constexpr uint32_t kSize21 = 0x21;
+    constexpr uint32_t kSize20 = 0x20;
+    constexpr uint32_t kSize200 = 0xC8;
+
+    lift_field<uint32_t>(self, 0xB4) = kSize21;
+    lift_field<uint32_t>(self, 0xBC) = kSize21;
+    lift_field<uint32_t>(self, 0xC4) = kSize21;
+    lift_field<uint32_t>(self, 0xB8) = kSize20;
+    lift_field<uint32_t>(self, 0xC0) = kSize20;
+    lift_field<uint32_t>(self, 0xC8) = kSize20;
+
+    lift_field<uint32_t>(self, 0x9C) = kSize200;
+    lift_field<uint32_t>(self, 0xA0) = kSize200;
+    lift_field<uint32_t>(self, 0xA4) = kSize200;
+    lift_field<uint32_t>(self, 0xA8) = kSize200;
+    lift_field<uint32_t>(self, 0xAC) = kSize200;
+    lift_field<uint32_t>(self, 0xB0) = kSize200;
+
+    lift_field<uint32_t>(self, 0xDC) = 0;
+    lift_field<uint32_t>(self, 0xE0) = 0;
+    lift_field<uint32_t>(self, 0xE4) = 0;
+    lift_field<uint32_t>(self, 0xEC) = 1;
+    lift_field<uint32_t>(self, 0xF0) = 1;
+    lift_field<uint32_t>(self, 0xF8) = 5;
+
+    ext_006A63B2(self, 5, 5, 5, 5);
+
+    lift_field<uint32_t>(self, 0xE8) = 0;
+    lift_field<uint32_t>(self, 0xF4) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0xCC) = 0;
+    lift_field<uint32_t>(self, 0xD0) = 0;
+    lift_field<uint32_t>(self, 0xD4) = 0;
+    lift_field<uint32_t>(self, 0xD8) = 0;
+
+    // COLOR_BTNFACE (15)
+    auto getSysColor = reinterpret_cast<GetSysColorFn>(mem_00925680);
+    lift_field<uint32_t>(self, 0x104) = getSysColor(15);
+
+    return self;
+}
+} // namespace lift_00455D80
