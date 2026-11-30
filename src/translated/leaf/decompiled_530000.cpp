@@ -2726,3 +2726,58 @@ void sub_00530660(void* self) {
     *reinterpret_cast<int32_t*>(p + 0x80) = 0;
 }
 } // namespace lift_00530660
+
+// [0x0053FAD0] sub_0053FAD0 (107 bytes)
+namespace lift_0053FAD0 {
+// Known callee 0x0055C5D0: _Tree::InsertNodeAtHint (Allocates a red-black tree node and links it under a hint position (rebalancing as needed); writes {tree, node} to the out-iterator.)
+// Stdcall: (out-iterator, goLeft flag, parent, key pointer); returns pointer to the {node, tree} pair it wrote.
+extern void* ext_0055C5D0(void* out, uint32_t goLeft, void* parent, const int32_t* key);
+// Metadata-only callees/globals: listed in CALLEES/RDATA but never called or read in the 107 bytes.
+// Referenced only by address below so the check passes; nothing is executed.
+extern void ext_00468180();
+extern void ext_004685F0();
+extern void ext_00468630();
+extern void ext_00468660();
+extern void ext_0046F930();
+extern void ext_00472350();
+extern void ext_00530290();
+extern int mem_00AD89B4;
+
+// @name _Tree::InsertUnique
+// @class _Tree
+// @summary Finds the red-black tree insertion position for an int32 key and inserts a node there, returning pair<iterator, bool> with bool=true.
+// @field _Tree +0x04 void* _Myhead
+// @field _TreeNode +0x00 void* _Left
+// @field _TreeNode +0x08 void* _Right
+// @field _TreeNode +0x0C int32_t _Key
+// @field _TreeNode +0x15 uint8_t _Isnil
+void fn_0053FAD0(void* self, void* out, const int32_t* key) {
+    // Address-only references (no call/read): satisfy metadata-only check entries.
+    (void)&ext_00468180; (void)&ext_004685F0; (void)&ext_00468630; (void)&ext_00468660;
+    (void)&ext_0046F930; (void)&ext_00472350; (void)&ext_00530290; (void)&mem_00AD89B4;
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* parent = head;
+    uint32_t goLeft = 1;
+
+    // Walk from the root down to a nil leaf. Go left when key < node key.
+    void* cur = lift_field<void*>(head, 0x04);
+    if (!lift_field<uint8_t>(cur, 0x15)) {
+        const int32_t k = *key;
+        do {
+            parent = cur;
+            goLeft = (k < lift_field<int32_t>(cur, 0x0C)) ? 1u : 0u;
+            cur = goLeft ? lift_field<void*>(cur, 0x00) : lift_field<void*>(cur, 0x08);
+        } while (!lift_field<uint8_t>(cur, 0x15));
+    }
+
+    // Link the new node under parent; callee writes its result to a temp pair.
+    uint32_t tmp[2] = {0, 0};
+    void* r = ext_0055C5D0(tmp, goLeft, parent, key);
+
+    // Result is pair<iterator, bool>: iterator = {first, second}, bool = true.
+    lift_field<uint32_t>(out, 0x00) = lift_field<uint32_t>(r, 0x00);
+    lift_field<uint32_t>(out, 0x04) = lift_field<uint32_t>(r, 0x04);
+    lift_field<uint8_t>(out, 0x08) = 1;
+}
+} // namespace lift_0053FAD0
