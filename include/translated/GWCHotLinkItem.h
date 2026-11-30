@@ -13,5 +13,6 @@ struct GWCHotLinkItem_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x006AD810)
     // +0x14  void*                    field_0x14  (evidence: 0x006AD810)
     // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006AD810)
+    // +0x54  DWORD                    field_0x54  (evidence: 0x006B2EE0)
 };
 } // namespace lifted_layout

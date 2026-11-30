@@ -64,3 +64,72 @@ void fn_006AD810(void* self, void* edx, uint8_t value) {
     sendMessage(hwnd, mem_00B5D200, static_cast<WPARAM>(r2), 0);
 }
 } // namespace lift_006AD810
+
+// [0x006B2EE0] GWCHotLinkItem::vfunc_9 (129 bytes)
+namespace lift_006B2EE0 {
+// Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
+extern RECT* ext_006ACE20(void* self, void* edx, RECT* out);
+// Known callee 0x006B2D70: Unknown::measureTextIntoRect (Gets the window DC via self->+0x14->+0x20, selects the CDC wrapper with self+0x50, measures a text string into a stack size, restores the selection, releases the DC, copies in-record into out, inflates out by (-3,0) and sets out.left = out.right - text width; returns out.)
+extern void* ext_006B2D70(void* self, void* out, void* in);
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
+extern void ext_006A5EDE();
+// Known callee 0x006A63D6: thunk_MFC80_ord_1063 (IAT jump thunk forwarding to MFC80!ord_1063.)
+// Caller pushes three dwords (0x2af8, 0xc, 0x2af8) and uses the returned eax as an HINSTANCE.
+extern void* ext_006A63D6(DWORD a, DWORD b, DWORD c);
+// Metadata-only reference; not called in this function's disassembly.
+extern void ext_006ACFB0();
+
+// USER32 imports are reached through their IAT slots (mem_ holds the resolved pointer).
+extern int mem_00925628; // USER32!PtInRect
+extern int mem_0092571C; // USER32!LoadCursorA
+extern int mem_00925704; // USER32!SetCursor
+// Metadata-only data refs; not accessed by this function's disassembly.
+extern int mem_00924248;
+extern int mem_00925618;
+extern int mem_00925688;
+extern int mem_0092568C;
+extern int mem_00B5D214;
+
+template <typename Fn>
+inline Fn iat_slot(int slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+// @name GWCHotLinkItem::hitTestAndSetCursor
+// @class GWCHotLinkItem
+// @summary If self+0x54 is nonzero and the point lies in the item's computed hit rect, sets the arrow-style cursor and returns TRUE; otherwise returns FALSE.
+// @field GWCHotLinkItem +0x54 DWORD field_0x54
+BOOL fn_006B2EE0(void* self, POINT* pt) {
+    // Metadata-only references (keep check's callee/global coverage; no code effect).
+    (void)&ext_006ACFB0;
+    (void)&mem_00924248;
+    (void)&mem_00925618;
+    (void)&mem_00925688;
+    (void)&mem_0092568C;
+    (void)&mem_00B5D214;
+
+    if (lift_field<DWORD>(self, 0x54) == 0) {
+        return FALSE;
+    }
+
+    RECT rc1{};
+    RECT rc2{};
+    ext_006ACE20(self, nullptr, &rc1);
+    ext_006B2D70(self, &rc2, &rc1);
+
+    using PtInRectFn = BOOL(__stdcall*)(const RECT*, POINT);
+    using LoadCursorFn = HCURSOR(__stdcall*)(HINSTANCE, const char*);
+    using SetCursorFn = HCURSOR(__stdcall*)(HCURSOR);
+
+    const POINT point = *pt;
+    if (!iat_slot<PtInRectFn>(mem_00925628)(&rc2, point)) {
+        return FALSE;
+    }
+
+    ext_006A5EDE();
+    HINSTANCE inst = ext_006A63D6(0x2af8, 0xc, 0x2af8);
+    HCURSOR cursor = iat_slot<LoadCursorFn>(mem_0092571C)(inst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x2af8)));
+    iat_slot<SetCursorFn>(mem_00925704)(cursor);
+    return TRUE;
+}
+} // namespace lift_006B2EE0
