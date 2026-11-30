@@ -7282,3 +7282,55 @@ void __cdecl sub_006B1510(uint32_t rgb, double* h, double* s, double* l) {
     }
 }
 } // namespace lift_006B1510
+
+// [0x006BADC0]
+namespace lift_006BADC0 {
+extern void* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006BAF80(void* self, void* out);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+extern uint8_t __thiscall ext_006BA780(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA800(void* self, void* dst, uint32_t offset);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+extern const char* __fastcall ext_006E7460(void* self);
+
+extern const char mem_00AA870C[];
+
+// @name stripVirtualCodePrefix_006BADC0
+// @summary Strips the virtual-code prefix or delimiter from the object's string and initializes out with the resulting C-string.
+void* __thiscall fn_006BADC0(void* self, void* out) {
+    alignas(8) unsigned char strObj[0x4c];
+    alignas(8) unsigned char prefixObj[0x4c];
+    alignas(8) unsigned char tempObj[0x4c];
+
+    const char* baseStr = static_cast<const char*>(ext_006BADB0(self));
+    ext_006B9D80(strObj, baseStr);
+    ext_006BAF80(self, prefixObj);
+
+    int32_t prefixLen = ext_006B99C0(prefixObj);
+    void* head = ext_006BA890(strObj, tempObj, prefixLen);
+    bool hasPrefix = ext_006BA780(head, prefixObj) != 0;
+    ext_006B9D70(tempObj);
+
+    if (hasPrefix) {
+        int32_t len = ext_006B99C0(prefixObj);
+        void* rest = ext_006BA800(strObj, tempObj, static_cast<uint32_t>(len));
+        ext_006B9E60(strObj, rest);
+        ext_006B9D70(tempObj);
+    } else if (ext_006BA370(strObj, mem_00AA870C, 0) != 0) {
+        int32_t pos = ext_006BA370(strObj, mem_00AA870C, 0);
+        void* rest = ext_006BA800(strObj, tempObj, static_cast<uint32_t>(pos + 2));
+        ext_006B9E60(strObj, rest);
+        ext_006B9D70(tempObj);
+    }
+
+    const char* resultStr = ext_006E7460(strObj);
+    ext_006B9D80(out, resultStr);
+    ext_006B9D70(prefixObj);
+    ext_006B9D70(strObj);
+    return out;
+}
+} // namespace lift_006BADC0
