@@ -6478,3 +6478,96 @@ void __thiscall fn_004E6E90(void* self)
     ext_004C2330(base);
 }
 } // namespace lift_004E6E90
+
+// [0x004EE200]
+namespace lift_004EE200 {
+// @name Unknown::refreshItems_004EE200
+// @class Unknown
+// @summary Clears the vector at +0x54, queries +0x18 and SymbolResolver, filters/collects items, and sorts the result.
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x54 PtrVec field_0x54
+
+
+struct PtrVec {
+    uint32_t pad0;
+    uint32_t* first;
+    uint32_t* last;
+    uint32_t* end;
+};
+
+extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t* first, void* a4, uint32_t* last);
+extern void* ext_00660A50();
+extern void __thiscall ext_004C6B10(void* self, void* arg);
+extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+extern void __thiscall ext_005A63F0(void* self, void* filterVec, void* outVec);
+extern void ext_004AC4B0(uint32_t* first, uint32_t* last, int32_t ideal, void* pred);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)();
+
+void __thiscall fn_004EE200(void* self) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    PtrVec* vec = reinterpret_cast<PtrVec*>(selfBytes + 0x54);
+
+    if (vec->first > vec->last) {
+        mem_00925134();
+    }
+    uint32_t* first = vec->first;
+    if (first > vec->last) {
+        mem_00925134();
+    }
+    uint32_t* last = vec->last;
+    void* outPair[2] = {nullptr, nullptr};
+    ext_00596660(vec, outPair, vec, first, vec, last);
+
+    PtrVec localVec = {0, nullptr, nullptr, nullptr};
+
+    void* sub18 = selfBytes + 0x18;
+    void** vtbl18 = *reinterpret_cast<void***>(sub18);
+    using GetObjFn = void* (__thiscall*)(void*, uint32_t**, uint32_t);
+    void* obj = reinterpret_cast<GetObjFn>(vtbl18[0x8 / 4])(sub18, &localVec.first, 0);
+
+    void* resolver = ext_00660A50();
+    ext_004C6B10(resolver, obj);
+
+    if (localVec.first > localVec.last) {
+        mem_00925134();
+    }
+
+    for (uint32_t* it = localVec.first; it != localVec.last; ++it) {
+        uint32_t elemVal = *it;
+        void* esi = reinterpret_cast<void*>(static_cast<uintptr_t>(elemVal));
+        while (esi != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(esi);
+            using CheckFn = uint8_t (__thiscall*)(void*);
+            if (reinterpret_cast<CheckFn>(vtbl[0x14 / 4])(esi) != 0) {
+                uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi));
+                ext_0041A920(vec, &val);
+                break;
+            }
+            using NextFn = void* (__thiscall*)(void*, uint32_t);
+            esi = reinterpret_cast<NextFn>(vtbl[0x10 / 4])(esi, 0);
+        }
+    }
+
+    void* sub50 = *reinterpret_cast<void**>(selfBytes + 0x50);
+    if (sub50 != nullptr) {
+        ext_005A63F0(sub50, &localVec, vec);
+    }
+
+    if (vec->first > vec->last) {
+        mem_00925134();
+    }
+    uint32_t* sortFirst = vec->first;
+    if (sortFirst > vec->last) {
+        mem_00925134();
+    }
+    uint32_t* sortLast = vec->last;
+    int32_t count = static_cast<int32_t>(sortLast - sortFirst);
+    ext_004AC4B0(sortFirst, sortLast, count, self);
+
+    if (localVec.first != nullptr) {
+        ext_006A5C5C(localVec.first);
+    }
+}
+} // namespace lift_004EE200
