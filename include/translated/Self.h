@@ -70,6 +70,7 @@ struct Self_Fields {
     // +0x4   TreeNode*                head  (evidence: 0x0055C7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 map1_vtable  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 maxCount  (evidence: 0x00494100) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   nodeBuckets  (evidence: 0x007DF3A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ownedObject  (evidence: 0x005D0670, 0x005D9F30) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    owner  (evidence: 0x00661F70, 0x00662210) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    refObj  (evidence: 0x006AD3C0) // CONFLICT: multiple definitions at +0x4
@@ -81,6 +82,7 @@ struct Self_Fields {
     // +0x4   void*                    vtable_4  (evidence: 0x004AC0D0, 0x004E6E90) // CONFLICT: multiple definitions at +0x4
     // +0x8   double*                  begin  (evidence: 0x005128A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    container  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    contextObj  (evidence: 0x007DF3A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   char*                    field_0x08  (evidence: 0x00427BF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    field_0x08  (evidence: 0x00402970, 0x00406FC0, 0x004973B0, 0x0066A550) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  field_0x08  (evidence: 0x00492550, 0x0065BBA0) // CONFLICT: multiple definitions at +0x8
@@ -104,6 +106,7 @@ struct Self_Fields {
     // +0x8   void**                   vec_begin  (evidence: 0x00412F80) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    vec_strings  (evidence: 0x00495AB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    vtable_8  (evidence: 0x004AC0D0, 0x004E6E90) // CONFLICT: multiple definitions at +0x8
+    // +0xC   int32_t                  bucketStride  (evidence: 0x007DF3A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    current_node  (evidence: 0x00662210) // CONFLICT: multiple definitions at +0xC
     // +0xC   double*                  end  (evidence: 0x005128A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    field_0x0C  (evidence: 0x004A5A50, 0x007B1E20) // CONFLICT: multiple definitions at +0xC
@@ -241,6 +244,7 @@ struct Self_Fields {
     // +0x34  uint8_t[0x10]            field_0x34  (evidence: 0x00569BB0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    field_0x34  (evidence: 0x0065E8A0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t*                vecBegin  (evidence: 0x0047A5C0) // CONFLICT: multiple definitions at +0x34
+    // +0x38  void*                    contactBuffers  (evidence: 0x007DF3A0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  dispatcher  (evidence: 0x00662210) // CONFLICT: multiple definitions at +0x38
     // +0x38  float*                   field_0x38  (evidence: 0x00525C40) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  field_0x38  (evidence: 0x0048FC70, 0x007CDC00) // CONFLICT: multiple definitions at +0x38

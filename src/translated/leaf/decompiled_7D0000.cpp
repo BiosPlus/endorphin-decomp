@@ -4713,3 +4713,152 @@ void fn_007DB190(void* geom, const float* v0, const float* v1, const float* v2) 
     f04[3] = 6;
 }
 } // namespace lift_007DB190
+
+// [0x007DF3A0]
+namespace lift_007DF3A0 {
+// @name ProcessCollisionPairs
+// @summary Processes collision pair nodes for a given cell index, invoking a pair callback and updating contact results.
+// @field Self +0x04 void** nodeBuckets
+// @field Self +0x08 void* contextObj
+// @field Self +0x0c int32_t bucketStride
+// @field Self +0x38 void* contactBuffers
+
+void* ext_007C89F0(void* self, int32_t a, int32_t b);
+uint32_t ext_007C8A10(void* self, uint32_t x, uint32_t y);
+uint16_t ext_007DAD40();
+uint32_t ext_007C8850(void* obj, int32_t index);
+void ext_007D58E0(uint32_t a, void* b, void* c, uint32_t d, uint32_t e);
+void ext_007C8A30(void* self, int32_t base, int32_t stride, uint32_t value);
+
+uint32_t fn_007DF3A0(void* self_ptr, int32_t edi_arg, int32_t ebp_arg) {
+    uint8_t* self = static_cast<uint8_t*>(self_ptr);
+    int32_t esi = lift_field<int32_t>(self, 0x0c) * ebp_arg + edi_arg;
+
+    void* ctx_obj = lift_field<void*>(self, 0x08);
+    void* elem = ext_007C89F0(ctx_obj, ebp_arg, edi_arg);
+    uint32_t cb = lift_field<uint32_t>(elem, 0x04);
+
+    if (cb == 0) {
+        if (ext_007C8A10(ctx_obj, static_cast<uint32_t>(ebp_arg), static_cast<uint32_t>(edi_arg)) == 0) {
+            int32_t z1 = static_cast<int16_t>(ext_007DAD40());
+            if (ebp_arg != z1) {
+                int32_t z2 = static_cast<int16_t>(ext_007DAD40());
+                if (edi_arg != z2) {
+                    uint32_t v1 = ext_007C8850(ctx_obj, edi_arg);
+                    uint32_t v2 = ext_007C8850(ctx_obj, ebp_arg);
+                    void* sub_ctx = lift_field<void*>(ctx_obj, 0xb0);
+                    ext_007D58E0(1, sub_ctx, reinterpret_cast<void*>(0x0099EBF4), v2, v1);
+                    ext_007C8A30(ctx_obj, ebp_arg, edi_arg, 1);
+                }
+            }
+        }
+    }
+
+    void** buckets = lift_field<void**>(self, 0x04);
+    uint8_t* node = static_cast<uint8_t*>(buckets[esi]);
+    if (node == nullptr) {
+        return 1;
+    }
+
+    alignas(16) uint8_t stack[0x160]{};
+
+    while (node != nullptr) {
+        int32_t idx = lift_field<int32_t>(node, 0x50);
+        uint8_t* base38 = lift_field<uint8_t*>(self, 0x38);
+        uint8_t* obj5c = lift_field<uint8_t*>(node, 0x5c);
+        uint8_t* entry = base38 + idx * 12;
+
+        if (idx == 0) {
+            int32_t cur_count = lift_field<int32_t>(entry, 0x04);
+            int32_t max_count = lift_field<int32_t>(entry, 0x08);
+            if (max_count < cur_count + 0x80) {
+                return 0;
+            }
+        }
+
+        lift_field<uint32_t>(stack, 0x9c) = lift_field<uint32_t>(node, 0x0c);
+        lift_field<uint32_t>(stack, 0x98) = lift_field<uint32_t>(node, 0x10);
+        lift_field<float>(stack, 0x70) = lift_field<float>(node, 0x08);
+
+        lift_field<uint32_t>(stack, 0x11c) = lift_field<uint32_t>(node, 0x24);
+        lift_field<uint32_t>(stack, 0x118) = lift_field<uint32_t>(node, 0x28);
+        lift_field<float>(stack, 0xf0) = lift_field<float>(node, 0x20);
+
+        uint8_t* vtable_pair = lift_field<uint8_t*>(obj5c, 0x00);
+        uint8_t* obj0 = lift_field<uint8_t*>(vtable_pair, 0x00);
+        uint8_t* obj1 = lift_field<uint8_t*>(vtable_pair, 0x04);
+        uint32_t val0 = lift_field<uint32_t>(obj0, 0x7c);
+        uint32_t val1 = lift_field<uint32_t>(obj1, 0x7c);
+
+        if ((lift_field<uint8_t>(node, 0x54) & 1) == 0) {
+            lift_field<uint32_t>(stack, 0xd0) = val0;
+            lift_field<uint32_t>(stack, 0x150) = val1;
+        } else {
+            lift_field<uint32_t>(stack, 0x150) = val0;
+            lift_field<uint32_t>(stack, 0xd0) = val1;
+        }
+
+        void* ctx_now = lift_field<void*>(self, 0x08);
+        lift_field<void*>(stack, 0xd4) = ctx_now;
+        lift_field<void*>(stack, 0x54) = ctx_now;
+        lift_field<void*>(stack, 0x34) = stack + 0x54;
+        lift_field<void*>(stack, 0x38) = stack + 0xd4;
+
+        lift_field<uint32_t>(stack, 0x40) = lift_field<uint32_t>(vtable_pair, 0x0c);
+        lift_field<uint32_t>(stack, 0x50) = lift_field<uint32_t>(vtable_pair, 0x1c);
+
+        if ((lift_field<uint8_t>(obj5c, 0x10) & 0x10) != 0) {
+            lift_field<uint32_t>(stack, 0x44) = 0;
+        } else {
+            lift_field<uint32_t>(stack, 0x44) = lift_field<uint32_t>(vtable_pair, 0x10);
+        }
+
+        uint8_t* entry_buf = lift_field<uint8_t*>(entry, 0x00);
+        int32_t entry_idx = lift_field<int32_t>(entry, 0x04);
+        lift_field<uint8_t*>(stack, 0x18) = entry_buf + entry_idx * 40;
+        lift_field<int32_t>(stack, 0x1c) = lift_field<int32_t>(entry, 0x08) - entry_idx;
+        lift_field<void*>(stack, 0x14) = stack + 0x34;
+
+        if (cb != 0) {
+            using PairCb = void (*)(void*, void*);
+            PairCb fn = reinterpret_cast<PairCb>(static_cast<uintptr_t>(cb));
+            fn(stack + 0x34, stack + 0x14);
+        } else {
+            lift_field<uint32_t>(stack, 0x30) = 0;
+            lift_field<uint32_t>(stack, 0x20) = 0;
+        }
+
+        uint8_t* vtable_pair_after = lift_field<uint8_t*>(obj5c, 0x00);
+        lift_field<uint32_t>(vtable_pair_after, 0x10) = lift_field<uint32_t>(stack, 0x44);
+
+        uint8_t* entry_buf_after = lift_field<uint8_t*>(entry, 0x00);
+        int32_t entry_idx_after = lift_field<int32_t>(entry, 0x04);
+        lift_field<uint8_t*>(node, 0x44) = entry_buf_after + entry_idx_after * 40;
+
+        lift_field<uint32_t>(node, 0x3c) = lift_field<uint32_t>(stack, 0x30);
+        lift_field<uint32_t>(node, 0x40) = 0;
+
+        int32_t next_iter = lift_field<int32_t>(obj5c, 0x0c) + 1;
+        lift_field<int32_t>(obj5c, 0x0c) = next_iter;
+        if (next_iter == lift_field<int32_t>(obj5c, 0x08)) {
+            uint32_t flags = lift_field<uint32_t>(obj5c, 0x10);
+            lift_field<uint32_t>(obj5c, 0x10) = (flags & 0x10) | 2;
+        }
+
+        if (lift_field<uint32_t>(node, 0x3c) != 0) {
+            uint32_t cnt = lift_field<uint32_t>(stack, 0x20);
+            lift_field<uint32_t>(node, 0x40) = cnt;
+            lift_field<int32_t>(entry, 0x04) += static_cast<int32_t>(cnt);
+            lift_field<float>(node, 0x30) = lift_field<float>(stack, 0x24);
+            lift_field<float>(node, 0x34) = lift_field<float>(stack, 0x28);
+            lift_field<float>(node, 0x38) = lift_field<float>(stack, 0x2c);
+        }
+
+        buckets = lift_field<void**>(self, 0x04);
+        buckets[esi] = lift_field<void*>(node, 0x58);
+        node = static_cast<uint8_t*>(buckets[esi]);
+    }
+
+    return 1;
+}
+} // namespace lift_007DF3A0
