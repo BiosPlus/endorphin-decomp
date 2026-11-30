@@ -5232,3 +5232,17 @@ void* fn_00682EE0(void* self, void* target) {
     return self;
 }
 } // namespace lift_00682EE0
+
+// [0x00686260]
+namespace lift_00686260 {
+// @name copy_backward_0x94_wrapper
+// @summary Copies a range of 0x94-byte elements backward and returns the start of the destination range.
+
+extern uint8_t* __cdecl ext_00685CB0(uint8_t* first, uint8_t* last, uint8_t* result);
+
+uint8_t* __cdecl sub_00686260(uint8_t* first, uint8_t* last, uint8_t* result) {
+    ext_00685CB0(first, last, result);
+    int32_t count = static_cast<int32_t>(last - first) / 0x94;
+    return result - static_cast<ptrdiff_t>(count) * 0x94;
+}
+} // namespace lift_00686260
