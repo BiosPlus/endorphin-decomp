@@ -10279,3 +10279,69 @@ void fn_00507B50(void* owner, void* vec, const char* name) {
     }
 }
 } // namespace lift_00507B50
+
+// [0x00508570]
+namespace lift_00508570 {
+// @name Unknown::copyAndPerturbChildren
+// @class Unknown
+// @summary Copies RecordVector104 from each child of arg0 and perturbs each 0x68-byte record, then resets fields +0x20 and +0x28.
+// @field Unknown +0x14 uint32_t children_begin
+// @field Unknown +0x18 uint32_t children_end
+// @field Unknown +0x20 double field_0x20
+// @field Unknown +0x28 uint8_t field_0x28
+
+    uint32_t __thiscall ext_00508370(void* self, uint32_t src);
+    int32_t __thiscall ext_00504990(void* self);
+    void __thiscall ext_00514290(void* self, double arg);
+    extern void (*mem_00925134)(void);
+
+void __thiscall fn_00508570(void* self, void* arg0, uint32_t /*arg1*/, uint32_t /*arg2*/) {
+    uint32_t i = 0;
+    while (true) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x14);
+        if (begin == 0) {
+            break;
+        }
+        int32_t count = static_cast<int32_t>(lift_field<uint32_t>(self, 0x18) - begin) >> 2;
+        if (i >= static_cast<uint32_t>(count)) {
+            break;
+        }
+
+        if (begin == 0 || i >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(self, 0x18) - begin) >> 2)) {
+            mem_00925134();
+        }
+
+        uint32_t* self_arr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14)));
+        void* dst_vec = reinterpret_cast<void*>(static_cast<uintptr_t>(self_arr[i] + 0x20));
+
+        uint32_t arg_begin = lift_field<uint32_t>(arg0, 0x14);
+        if (arg_begin == 0 || i >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(arg0, 0x18) - arg_begin) >> 2)) {
+            mem_00925134();
+        }
+
+        uint32_t* arg_arr = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(arg0, 0x14)));
+        uint32_t src_vec = arg_arr[i] + 0x20;
+
+        ext_00508370(dst_vec, src_vec);
+
+        uint32_t j = 0;
+        uint32_t offset = 0;
+        while (j < static_cast<uint32_t>(ext_00504990(dst_vec))) {
+            double val = lift_field<double>(arg0, 0x20);
+            uint32_t rec_begin = lift_field<uint32_t>(dst_vec, 0x04);
+            if (rec_begin == 0 || j >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(dst_vec, 0x08) - rec_begin) / 104)) {
+                mem_00925134();
+            }
+            void* rec = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(dst_vec, 0x04) + offset));
+            ext_00514290(rec, val);
+            j += 1;
+            offset += 0x68;
+        }
+
+        i += 1;
+    }
+
+    lift_field<double>(self, 0x20) = 0.0;
+    lift_field<uint8_t>(self, 0x28) = 0;
+}
+} // namespace lift_00508570
