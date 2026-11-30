@@ -131,3 +131,25 @@ void __thiscall fn_004EC6B0(void* self, void* arg) {
     ext_00692A80(self, arg);
 }
 } // namespace lift_004EC6B0
+
+// [0x00692F10]
+namespace lift_00692F10 {
+// @name CharacterSelection::vfunc_10
+// @class CharacterSelection
+// @summary dynamic_casts arg1 to the range-owning type; if non-null, copy-assigns its embedded range (+0x8) into this object's embedded range (+0x8).
+// @field CharacterSelection +0x8 void* field_0x08
+
+
+extern void* ext_006A6E9E(void* obj, const void* hint, const void* srcType, const void* dstType, uint32_t flags);
+extern void* ext_00490C80(void* self, const void* src);
+extern uint8_t mem_00A2E2F8[];
+extern uint8_t mem_00A398D0[];
+
+void fn_00692F10(void* self, void* arg1) {
+    void* target = ext_006A6E9E(arg1, nullptr, mem_00A2E2F8, mem_00A398D0, 0);
+    if (target != nullptr) {
+        void* src = static_cast<uint8_t*>(target) + 0x8;
+        ext_00490C80(static_cast<uint8_t*>(self) + 0x8, src);
+    }
+}
+} // namespace lift_00692F10
