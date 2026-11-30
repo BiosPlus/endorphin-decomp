@@ -3002,3 +3002,74 @@ uint32_t __stdcall fn_00458E30(void* obj, uint32_t msg, uint32_t wparam, uint32_
     return argBlock[0];
 }
 } // namespace lift_00458E30
+
+// [0x00459100] sub_00459100 (152 bytes)
+namespace lift_00459100 {
+// Known callee 0x00458E30: Unknown::subclassMessageDispatch (Subclass WndProc dispatcher: calls the vtable message handler, falls back to CallWindowProcA on 0, and handles WM_NCDESTROY (0x82).)
+extern void ext_00458E30();
+// Known callee 0x00459060: sendMessageOrDelegate_00459060 (Sends message mem_00AD3E34 to hwnd via SendMessageA; if unhandled (0), creates a 0x20-byte object and forwards hwnd to its handler fn_00459000.)
+extern int ext_00459060(HWND hwnd);
+// Win32 IAT slots (call through the slot value; see mem_ references below).
+extern void* mem_0092561C; // USER32!IsWindow
+extern void* mem_0092422C; // KERNEL32!GetCurrentProcess
+extern void* mem_00924228; // KERNEL32!FlushInstructionCache
+extern void* mem_009255F0; // USER32!SetWindowLongA
+extern void* mem_00925644; // USER32!GetWindowLongA
+extern void* mem_00925650; // USER32!GetParent
+
+using IsWindowFn = BOOL(__stdcall*)(HWND);
+using GetCurrentProcessFn = HANDLE(__stdcall*)();
+using FlushInstructionCacheFn = BOOL(__stdcall*)(HANDLE, LPCVOID, SIZE_T);
+using SetWindowLongAFn = LONG(__stdcall*)(HWND, int, LONG);
+using GetWindowLongAFn = LONG(__stdcall*)(HWND, int);
+using GetParentFn = HWND(__stdcall*)(HWND);
+
+// @name Unknown::installSubclassWndProc
+// @class Unknown
+// @summary If not already subclassed and hwnd is a valid window, writes a 13-byte trampoline (mov [esp+4], this; jmp subclassMessageDispatch) into self+0x04, installs it as the window's WndProc, stores the previous WndProc and hwnd, and when requested and the window is a child, notifies its parent via ext_00459060. Returns TRUE on success, FALSE otherwise.
+// @field Unknown +0x04 uint32_t thunkWord0
+// @field Unknown +0x08 uint32_t thunkThisPtr
+// @field Unknown +0x0C uint8_t thunkJmpOpcode
+// @field Unknown +0x0D uint32_t thunkJmpRel32
+// @field Unknown +0x14 DWORD origWndProc
+// @field Unknown +0x1C HWND hwnd
+BOOL fn_00459100(void* self, HWND hwnd, BOOL notifyParentIfChild) {
+    if (lift_field<HWND>(self, 0x1C) != nullptr) {
+        return FALSE;
+    }
+    if ((*reinterpret_cast<IsWindowFn*>(&mem_0092561C))(hwnd) == 0) {
+        return FALSE;
+    }
+
+    // Trampoline in-object: c7 44 24 04 <this> e9 <rel32>, rel32 = target - (self + 4) - 13.
+    const uint32_t thisAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    const uint32_t targetAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ext_00458E30));
+    const uint32_t stubAddr = thisAddr + 4u;
+    lift_field<uint32_t>(self, 0x04) = 0x042444C7u;
+    lift_field<uint32_t>(self, 0x08) = thisAddr;
+    lift_field<uint8_t>(self, 0x0C) = 0xE9;
+    lift_field<uint32_t>(self, 0x0D) = targetAddr - stubAddr - 13u;
+
+    HANDLE process = (*reinterpret_cast<GetCurrentProcessFn*>(&mem_0092422C))();
+    (*reinterpret_cast<FlushInstructionCacheFn*>(&mem_00924228))(
+        process, reinterpret_cast<LPCVOID>(static_cast<uintptr_t>(stubAddr)), 0x0D);
+
+    LONG oldProc = (*reinterpret_cast<SetWindowLongAFn*>(&mem_009255F0))(
+        hwnd, -4 /* GWL_WNDPROC */, static_cast<LONG>(stubAddr));
+    if (oldProc == 0) {
+        return FALSE;
+    }
+
+    lift_field<DWORD>(self, 0x14) = static_cast<DWORD>(oldProc);
+    lift_field<HWND>(self, 0x1C) = hwnd;
+
+    if (notifyParentIfChild != 0) {
+        LONG style = (*reinterpret_cast<GetWindowLongAFn*>(&mem_00925644))(hwnd, -16 /* GWL_STYLE */);
+        if ((static_cast<DWORD>(style) & 0x40000000u) != 0) {
+            HWND parent = (*reinterpret_cast<GetParentFn*>(&mem_00925650))(hwnd);
+            ext_00459060(parent);
+        }
+    }
+    return TRUE;
+}
+} // namespace lift_00459100

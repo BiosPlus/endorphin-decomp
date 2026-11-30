@@ -469,6 +469,7 @@ struct Unknown_Fields {
     // +0x4   uint8_t field_0x04 (embedded object; only its address is taken)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    target  (evidence: 0x005DC480, 0x006032B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              text0  (evidence: 0x004030F0, 0x00404E40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 thunkWord0  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    vec4[4]  (evidence: 0x0054F3A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vec_begin  (evidence: 0x00508180, 0x00518390, 0x0056AD60, 0x0056AE60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 vec_begin  (evidence: 0x0044CB90) // CONFLICT: multiple definitions at +0x4
@@ -633,6 +634,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 subobj_0x08_vtable  (evidence: 0x004BEC60) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    subobject  (evidence: 0x004AECC0, 0x0067B1F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  subobject_0x08  (evidence: 0x00670FD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 thunkThisPtr  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    treeHead  (evidence: 0x006828F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 tree_head  (evidence: 0x00682860) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 uncastPtr  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x8
@@ -774,6 +776,7 @@ struct Unknown_Fields {
     // +0xC   int32_t                  tag  (evidence: 0x007155B0, 0x00715710) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  tail_value  (evidence: 0x0086D210) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    threadState  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  thunkJmpOpcode  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 tree  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    treeSize  (evidence: 0x006828F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 tree_size  (evidence: 0x00682860) // CONFLICT: multiple definitions at +0xC
@@ -796,7 +799,8 @@ struct Unknown_Fields {
     // +0xC   WriteFn                  writeChunk  (evidence: 0x007BFC90) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD field_0x0C (capacity pointer, zeroed)  (evidence: 0x00503BC0, 0x00505D00, 0x0050C4D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t field_0x0C (capacity end pointer, zeroed)  (evidence: 0x0067B090) // CONFLICT: multiple definitions at +0xC
-    // +0xD   uint8_t                  field_0x0d  (evidence: 0x00441C10, 0x004429C0)
+    // +0xD   uint8_t                  field_0x0d  (evidence: 0x00441C10, 0x004429C0) // CONFLICT: multiple definitions at +0xD
+    // +0xD   uint32_t                 thunkJmpRel32  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0xD
     // +0x10  uint32_t field_0x10      (slot[1])  (evidence: 0x00553A30) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    a_col1_row0  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 arg  (evidence: 0x0048DFF0) // CONFLICT: multiple definitions at +0x10
@@ -948,6 +952,7 @@ struct Unknown_Fields {
     // +0x14  CriticalSectionLock      lock  (evidence: 0x006715C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    m11  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    next  (evidence: 0x007B8BB0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  DWORD                    origWndProc  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObject  (evidence: 0x00537AB0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObjectB  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownerObj  (evidence: 0x006B2D70) // CONFLICT: multiple definitions at +0x14
@@ -1133,7 +1138,7 @@ struct Unknown_Fields {
     // +0x1C  u8                       flag  (evidence: 0x004C3940) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t                  flag  (evidence: 0x004C4440) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  HMODULE                  hModule  (evidence: 0x00401920) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  HWND                     hwnd  (evidence: 0x00458E30) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  HWND                     hwnd  (evidence: 0x00458E30, 0x00459100) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    hwnd  (evidence: 0x00458DF0, 0x00458FE0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float p0_f1c (read through in_p0)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float p1_f1c (read through in_p1)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x1C
