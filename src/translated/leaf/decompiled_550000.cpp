@@ -8190,3 +8190,64 @@ void fn_0055C220() {
     }
 }
 } // namespace lift_0055C220
+
+// [0x0055CD80]
+namespace lift_0055CD80 {
+// @name TransformNode::TransformNode
+// @class TransformNode
+// @summary Deep-copies a TransformNode hierarchy from a source node and initializes its 4x4 transform matrix to identity
+// @field TransformNode +0x04 void* mapHead
+// @field TransformNode +0x08 uint32_t mapSize
+// @field TransformNode +0x0C void* parent
+// @field TransformNode +0x10 float[16] matrix
+
+
+    void* ext_0059F5C0(void);
+    void* ext_006A5C62(uint32_t size);
+    void ext_0055C9B0(void* self, void* child, const void* keyStr);
+    void ext_00673C20(void* iter);
+    extern uint32_t mem_00925134;
+    extern uint32_t mem_00924FE0;
+
+void* fn_0055CD80(void* self, const void* src) {
+    void* head = ext_0059F5C0();
+    lift_field<void*>(self, 0x04) = head;
+    lift_field<uint8_t>(head, 0x2D) = 1;
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+    lift_field<uint32_t>(self, 0x08) = 0;
+
+    // Reference RDATA constants for differential/import tracking
+    (void)mem_00925134;
+    (void)mem_00924FE0;
+
+    struct TreeIter {
+        const void* container;
+        void* node;
+    };
+
+    TreeIter it;
+    it.container = src;
+    void* srcHead = lift_field<void*>(src, 0x04);
+    it.node = lift_field<void*>(srcHead, 0x00);
+
+    while (it.node != lift_field<void*>(src, 0x04)) {
+        void* childMem = ext_006A5C62(0x50);
+        void* child = nullptr;
+        if (childMem) {
+            child = fn_0055CD80(childMem, lift_field<void*>(it.node, 0x28));
+        }
+        lift_field<void*>(child, 0x0C) = self;
+        ext_0055C9B0(self, child, static_cast<const uint8_t*>(it.node) + 0x0C);
+        ext_00673C20(&it);
+    }
+
+    // Initialize 4x4 matrix to identity
+    for (int i = 0; i < 16; ++i) {
+        lift_field<float>(self, 0x10 + i * 4) = (i % 5 == 0) ? 1.0f : 0.0f;
+    }
+
+    return self;
+}
+} // namespace lift_0055CD80
