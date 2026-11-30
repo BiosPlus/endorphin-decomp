@@ -9040,3 +9040,28 @@ void* __thiscall sub_0055A070(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0055A070
+
+// [0x00559DC0]
+namespace lift_00559DC0 {
+// @name CompositeObj_00559DC0::CompositeObj_00559DC0
+// @class CompositeObj_00559DC0
+// @summary Copy-constructs a composite object, sets its vtables, copy-assigns the sub-record at +0x46C, and copies the dword at +0x4F4.
+// @field CompositeObj_00559DC0 +0x00 uint32_t vftable_0x00
+// @field CompositeObj_00559DC0 +0x04 uint32_t vftable_0x04
+// @field CompositeObj_00559DC0 +0x46C uint8_t field_0x46C
+// @field CompositeObj_00559DC0 +0x4F4 uint32_t field_0x4F4
+
+extern void* __thiscall ext_00402E50(void* self, const void* other);
+extern void __thiscall ext_0056B200(void* self, const void* src);
+
+void* __thiscall sub_00559DC0(void* self, const void* other) {
+    ext_00402E50(self, other);
+    lift_field<uint32_t>(self, 0x00) = 0x009577DC;
+    lift_field<uint32_t>(self, 0x04) = 0x009577D0;
+    ext_0056B200(
+        static_cast<uint8_t*>(self) + 0x46C,
+        static_cast<const uint8_t*>(other) + 0x46C);
+    lift_field<uint32_t>(self, 0x4F4) = lift_field<const uint32_t>(other, 0x4F4);
+    return self;
+}
+} // namespace lift_00559DC0
