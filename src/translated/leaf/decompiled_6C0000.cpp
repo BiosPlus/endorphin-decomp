@@ -3705,3 +3705,48 @@ void __thiscall sub_006CCB90(void* self, int32_t index, float value)
     }
 }
 } // namespace lift_006CCB90
+
+// [0x006CA2F0]
+namespace lift_006CA2F0 {
+// @name sub_006CA2F0
+// @summary Clears a paged block array by freeing all allocated 0x400-byte blocks and the page table, resetting state fields, and notifying the embedded RangeTracker.
+// @field self +0x20 void** blockTable
+// @field self +0x24 uint32_t count
+// @field self +0x28 int32_t capacity
+// @field self +0x2c int32_t field_0x2c
+// @field self +0x48 int32_t field_0x48
+// @field self +0x4c int32_t field_0x4c
+
+
+extern void ext_006CA090(void* block, uint32_t size);
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+
+extern void __fastcall fn_006CA2F0(void* self, void* /*edx*/) {
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+
+    if (lift_field<void**>(self, 0x20) != nullptr) {
+        int32_t cap = lift_field<int32_t>(self, 0x28);
+        int32_t numBlocks = cap / 25;
+        for (int32_t i = numBlocks - 1; i >= 0; --i) {
+            void** table = lift_field<void**>(self, 0x20);
+            void* block = table[i];
+            if (block != nullptr) {
+                ext_006CA090(block, 0x400);
+                lift_field<void**>(self, 0x20)[i] = nullptr;
+            }
+        }
+
+        int32_t tableChunks = (lift_field<int32_t>(self, 0x28) + 0x63f) / 1600;
+        uint32_t tableSize = static_cast<uint32_t>(tableChunks) << 8;
+        ext_006CA090(lift_field<void*>(self, 0x20), tableSize);
+    }
+
+    lift_field<void*>(self, 0x20) = nullptr;
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<int32_t>(self, 0x28) = 0;
+    lift_field<int32_t>(self, 0x2c) = -1;
+
+    ext_006D03E0(self, nullptr, 0x10, -1);
+}
+} // namespace lift_006CA2F0
