@@ -5544,3 +5544,110 @@ void __thiscall sub_0045CA40(void* self, void* obj) {
     str_dtor(pathStr);
 }
 } // namespace lift_0045CA40
+
+// [0x004513B0]
+namespace lift_004513B0 {
+extern void __thiscall ext_00494300(void* self, uint32_t arg);
+extern void* __thiscall ext_004512C0(void* self, void* arg);
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+extern uint32_t* __thiscall ext_00489320(void* self, uint32_t* out);
+extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
+extern uint8_t __thiscall ext_0049AD40(void* self, const void* other);
+extern void** __thiscall ext_00492A50(void* self);
+extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isReference);
+extern void __thiscall ext_00425E30(void* self);
+extern void __thiscall ext_005AA8D0(void* self, const void* src);
+
+extern uint8_t (__cdecl* mem_00924FB0)(const void*, const void*);
+extern uint8_t (__cdecl* mem_00924FC4)(const void*, const void*);
+extern void (__thiscall* mem_00924FE4)(void*, const char*);
+extern void (__thiscall* mem_00924FF4)(void*);
+extern char mem_00928B5D[];
+extern uint32_t mem_00A2E2BC;
+extern uint32_t mem_00A30138;
+
+// @name Unknown::swapOrRenameEntry
+// @class Unknown
+// @summary Validates two objects, finds a matching entry in the container, and updates its name string.
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xa4 int32_t field_0xa4
+// @field Unknown +0xaa uint8_t field_0xaa
+void __thiscall fn_004513B0(void* self, void* arg1, void* arg2) {
+    if (!arg1 || !arg2) {
+        ext_00494300(&lift_field<uint8_t>(self, 0x78), lift_field<uint32_t>(self, 0x74));
+        return;
+    }
+
+    void* obj1 = lift_field<void*>(arg1, 0x22c);
+    void* obj2 = lift_field<void*>(arg2, 0x22c);
+    if (!obj1 || !obj2) {
+        ext_00494300(&lift_field<uint8_t>(self, 0x78), lift_field<uint32_t>(self, 0x74));
+        return;
+    }
+
+    void* sub78 = &lift_field<uint8_t>(self, 0x78);
+    ext_00494300(sub78, lift_field<uint32_t>(arg2, 0x18c));
+    void* found2 = ext_004512C0(self, obj2);
+
+    ext_00494300(sub78, lift_field<uint32_t>(arg1, 0x18c));
+    void* found1 = ext_004512C0(self, obj1);
+
+    if (!found2) {
+        ext_00494300(sub78, lift_field<uint32_t>(self, 0x74));
+        return;
+    }
+
+    using GetStrFn = const void* (__thiscall*)(void*);
+    if (found1) {
+        const void* s2 = ((*reinterpret_cast<GetStrFn**>(found2))[9])(found2);
+        const void* s1 = ((*reinterpret_cast<GetStrFn**>(found1))[9])(found1);
+        if (!mem_00924FB0(s1, s2)) {
+            ext_00494300(sub78, lift_field<uint32_t>(self, 0x74));
+            return;
+        }
+    }
+
+    ext_00494300(sub78, lift_field<uint32_t>(arg1, 0x18c));
+    void* container = ext_00495320(sub78, lift_field<int32_t>(self, 0xa4));
+    if (!container) {
+        ext_00494300(sub78, lift_field<uint32_t>(self, 0x74));
+        return;
+    }
+
+    void* range = &lift_field<uint8_t>(container, 0x7c);
+    uint32_t cursor[2];
+    uint32_t end_cursor[2];
+    ext_00489320(range, cursor);
+    ext_00410D10(range, end_cursor);
+
+    void* matched = nullptr;
+    while (ext_0049AD40(cursor, end_cursor)) {
+        void** elem_ptr = ext_00492A50(cursor);
+        void* casted = ext_006A6E9E(*elem_ptr, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+        if (casted) {
+            const void* s2 = ((*reinterpret_cast<GetStrFn**>(found2))[9])(found2);
+            const void* sc = ((*reinterpret_cast<GetStrFn**>(casted))[9])(casted);
+            if (mem_00924FC4(sc, s2)) {
+                matched = casted;
+                break;
+            }
+        }
+        ext_00425E30(cursor);
+    }
+
+    if (matched) {
+        if (found1) {
+            uint8_t temp_str[28];
+            mem_00924FE4(temp_str, mem_00928B5D);
+            ext_005AA8D0(found1, temp_str);
+            mem_00924FF4(temp_str);
+        }
+        const void* s_obj1 = ((*reinterpret_cast<GetStrFn**>(obj1))[9])(obj1);
+        ext_005AA8D0(matched, s_obj1);
+        lift_field<uint8_t>(self, 0xaa) = 1;
+    }
+
+    ext_00494300(sub78, lift_field<uint32_t>(self, 0x74));
+}
+} // namespace lift_004513B0
