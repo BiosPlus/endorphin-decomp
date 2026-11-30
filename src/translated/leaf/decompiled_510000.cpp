@@ -5247,3 +5247,89 @@ uint32_t* __cdecl fn_0051E6B0(uint32_t* out, uint32_t /*unused1*/, uint8_t* firs
     return out;
 }
 } // namespace lift_0051E6B0
+
+// [0x0051E940]
+namespace lift_0051E940 {
+// @name sub_0051E940
+// @summary Recursively evaluates items from field_0x154's vector and stores results in the map at field_0x158, then recurses on children at field_0x144..field_0x148.
+// @field Node +0x144 uint8_t* field_0x144
+// @field Node +0x148 uint8_t* field_0x148
+// @field Node +0x154 void* field_0x154
+// @field Node +0x158 uint8_t field_0x158
+
+
+    uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, void* arg1, uint32_t arg2);
+    void* __thiscall ext_005011B0(void* self, const void* key);
+    extern void (*mem_00925134)();
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtable[offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+void __thiscall fn_0051E940(void* self) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+    auto* container = *reinterpret_cast<uint8_t**>(base + 0x154);
+
+    auto* it = *reinterpret_cast<void***>(container + 0x120);
+    auto* end = *reinterpret_cast<void***>(container + 0x124);
+    invalid_param_check(it <= end);
+
+    end = *reinterpret_cast<void***>(container + 0x124);
+    invalid_param_check(*reinterpret_cast<void***>(container + 0x120) <= end);
+
+    while (it != end) {
+        invalid_param_check(it < *reinterpret_cast<void***>(container + 0x124));
+        invalid_param_check(it < *reinterpret_cast<void***>(container + 0x124));
+
+        void* item = *it;
+        uint32_t pair_out[2] = {0, 0};
+        uint32_t* src_pair = ext_00685900(item, pair_out, self, 1);
+
+        const void* key = vcall<const void*>(item, 0x24);
+        auto* dst_pair = reinterpret_cast<uint32_t*>(ext_005011B0(base + 0x158, key));
+
+        if (dst_pair != src_pair) {
+            if (dst_pair[1] != 0) {
+                vcall<void>(reinterpret_cast<void*>(dst_pair[1]), 0x78, dst_pair);
+            }
+            dst_pair[1] = src_pair[1];
+            if (src_pair[1] != 0) {
+                uint32_t temp = 0;
+                vcall<void>(reinterpret_cast<void*>(src_pair[1]), 0x70, &temp, src_pair);
+                dst_pair[0] = temp;
+            } else {
+                dst_pair[0] = 0;
+            }
+        }
+
+        if (pair_out[1] != 0) {
+            vcall<void>(reinterpret_cast<void*>(pair_out[1]), 0x78, pair_out);
+        }
+
+        invalid_param_check(it < *reinterpret_cast<void***>(container + 0x124));
+        ++it;
+        end = *reinterpret_cast<void***>(container + 0x124);
+        invalid_param_check(*reinterpret_cast<void***>(container + 0x120) <= end);
+    }
+
+    auto* child_end = *reinterpret_cast<uint8_t**>(base + 0x148);
+    invalid_param_check(*reinterpret_cast<uint8_t**>(base + 0x144) <= child_end);
+
+    auto* child = *reinterpret_cast<uint8_t**>(base + 0x144);
+    invalid_param_check(child <= *reinterpret_cast<uint8_t**>(base + 0x148));
+
+    while (child != child_end) {
+        fn_0051E940(child);
+        child += 0x168;
+    }
+}
+} // namespace lift_0051E940

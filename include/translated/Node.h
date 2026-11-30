@@ -216,12 +216,16 @@ struct Node_Fields {
     // +0x138 float                    field_0x138  (evidence: 0x005B6610)
     // +0x13C float                    field_0x13C  (evidence: 0x005B6610)
     // +0x140 float                    field_0x140  (evidence: 0x005B6610)
-    // +0x144 float                    field_0x144  (evidence: 0x005B6610)
-    // +0x148 uint8_t                  field_0x148  (evidence: 0x005B6610)
+    // +0x144 float                    field_0x144  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0x144
+    // +0x144 uint8_t*                 field_0x144  (evidence: 0x0051E940) // CONFLICT: multiple definitions at +0x144
+    // +0x148 uint8_t                  field_0x148  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0x148
+    // +0x148 uint8_t*                 field_0x148  (evidence: 0x0051E940) // CONFLICT: multiple definitions at +0x148
     // +0x14C uint32_t                 field_0x14C  (evidence: 0x005B6610)
     // +0x154 int32_t                  field_0x154  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x154
     // +0x154 std::string              field_0x154  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x154
-    // +0x158 float[3]                 field_0x158  (evidence: 0x00496350)
+    // +0x154 void*                    field_0x154  (evidence: 0x0051E940) // CONFLICT: multiple definitions at +0x154
+    // +0x158 float[3]                 field_0x158  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x158
+    // +0x158 uint8_t                  field_0x158  (evidence: 0x0051E940) // CONFLICT: multiple definitions at +0x158
     // +0x164 float[3]                 field_0x164  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0) // CONFLICT: multiple definitions at +0x164
     // +0x170 MsvcStringParam          field_0x170  (evidence: 0x004964F0) // CONFLICT: multiple definitions at +0x170
