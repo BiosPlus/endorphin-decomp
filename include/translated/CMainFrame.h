@@ -9,7 +9,8 @@
 namespace lifted_layout {
 struct CMainFrame_Fields {
     // +0x20  void*                    m_hWnd  (evidence: 0x00431200)
-    // +0xF6  uint8_t                  m_bFullscreen  (evidence: 0x00431200)
+    // +0xF6  uint8_t                  field_0xF6  (evidence: 0x00431320) // CONFLICT: multiple definitions at +0xF6
+    // +0xF6  uint8_t                  m_bFullscreen  (evidence: 0x00431200) // CONFLICT: multiple definitions at +0xF6
     // +0x100 void*                    field_0x100  (evidence: 0x00431200)
     // +0x1AC void*                    m_hMenu  (evidence: 0x00431200)
     // +0x1B8 uint8_t                  m_wndPlacement  (evidence: 0x00431200)

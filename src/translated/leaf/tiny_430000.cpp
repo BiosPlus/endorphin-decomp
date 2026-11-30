@@ -241,3 +241,20 @@ HCURSOR __thiscall fn_0043C900(void* self, uint32_t index) {
     return setCursor(cursor);
 }
 } // namespace lift_0043C900
+
+// [0x00431320]
+namespace lift_00431320 {
+// @name CMainFrame::fullscreenIfFlagSet
+// @class CMainFrame
+// @summary If the byte at +0xF6 is nonzero, toggles fullscreen mode; otherwise returns.
+// @field CMainFrame +0xF6 uint8_t field_0xF6
+
+extern void __fastcall ext_00431200(void* self);
+
+extern void __fastcall fn_00431320(void* self) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    if (p[0xF6] != 0) {
+        ext_00431200(self);
+    }
+}
+} // namespace lift_00431320
