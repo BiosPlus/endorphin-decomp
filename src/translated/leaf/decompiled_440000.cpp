@@ -5929,3 +5929,73 @@ void fn_00445D80(void* self) {
     }
 }
 } // namespace lift_00445D80
+
+// [0x004425C0] sub_004425C0 (283 bytes)
+namespace lift_004425C0 {
+extern void __stdcall ext_00441A60(void* dst, const void* src);
+extern uint32_t __thiscall ext_0066A180(void* self, uint32_t a, uint32_t b);
+extern uint32_t __thiscall ext_0041AEE0(void* self, uint32_t arg);
+extern void __thiscall ext_00412690(void* self, void* arg1);
+
+// @name Unknown::appendRangeWithPen
+// @class Unknown
+// @summary Gated by self+0x8B: copies a 4-dword record from arg2 via ext_00441A60, looks up a pen via ext_0066A180/ext_0041AEE0, then appends two derived 8-byte entries to the container at pen+8 (flag +0x20 and +0x21 of arg2 choose which entries are appended).
+// @field Unknown +0x48 uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to the pen lookup)
+// @field Unknown +0x8B uint8_t field_0x8b (enable flag; function returns immediately when zero)
+void __thiscall fn_004425C0(void* self, uint32_t arg1, void* arg2) {
+    (void)arg1;  // stack argument at [esp+4] is never read by the original code
+    uint8_t* s = static_cast<uint8_t*>(self);
+    if (lift_field<uint8_t>(s, 0x8b) == 0) {
+        return;
+    }
+
+    uint8_t* src = static_cast<uint8_t*>(arg2);
+
+    // Frame slots: F[i] == original [frame_base + 4*i].
+    // F[8..11] is the 16-byte record filled by ext_00441A60.
+    uint32_t F[12] = {};
+    ext_00441A60(&F[8], src);
+    const uint32_t ebp = F[8];
+    const uint32_t ebx = F[9];
+    const uint32_t r2 = F[10];
+    const uint32_t r3 = F[11];
+
+    uint8_t* esi = lift_field<uint8_t*>(s, 0x48) + 0x1b4;
+    const uint32_t r = ext_0066A180(src + 0x44, 1, 0);
+    const uint32_t pen = ext_0041AEE0(esi, r);
+    uint8_t* p = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(pen));
+
+    if (lift_field<uint8_t>(src, 0x20) == 0) {
+        F[4] = ebp;
+        F[5] = r3;
+        F[6] = ebp;
+        F[7] = ebx;
+        ext_00412690(p + 8, &F[4]);
+        ext_00412690(p + 8, &F[6]);
+    }
+
+    uint8_t* p2 = p + 8;
+    F[4] = r2;
+    F[5] = ebx;
+    F[6] = ebp;
+    F[7] = ebx;
+    ext_00412690(p2, &F[6]);
+    ext_00412690(p2, &F[4]);
+
+    if (lift_field<uint8_t>(src, 0x21) == 0) {
+        F[4] = r2;
+        F[5] = r3;
+        F[6] = r2;
+        F[7] = ebx;
+        ext_00412690(p2, &F[6]);
+        ext_00412690(p2, &F[4]);
+    }
+
+    F[4] = ebp;
+    F[5] = r3;
+    F[6] = r2;
+    F[7] = r3;
+    ext_00412690(p2, &F[6]);
+    ext_00412690(p2, &F[4]);
+}
+} // namespace lift_004425C0
