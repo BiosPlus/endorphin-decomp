@@ -10477,3 +10477,27 @@ void __stdcall fn_00437750(void* menu_wrapper) {
     appendTargetMenuItem(menu_wrapper, target1);
 }
 } // namespace lift_00437750
+
+// [0x00437DF0]
+namespace lift_00437DF0 {
+extern uintptr_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern uint8_t __thiscall ext_00492550(void* self);
+extern void __thiscall ext_00437750(void* self, void* arg0);
+extern void __thiscall ext_00437970(void* self, void* arg0, void* arg1, int32_t flag);
+
+// @name populateContextMenu_00437DF0
+// @summary Populates a menu using selection items if the active state check passes, otherwise populates two menu lists from arg1 and arg2.
+void __thiscall sub_00437DF0(void* self, void* arg0, void* arg1, void* arg2)
+{
+    uintptr_t app = ext_00594000();
+    void* obj = *(void**)(app + 0x26C);
+    void* state = ext_006AD940(obj);
+    if (ext_00492550(state) != 0) {
+        ext_00437750(self, arg0);
+        return;
+    }
+    ext_00437970(self, arg0, arg1, 1);
+    ext_00437970(self, arg0, arg2, 0);
+}
+} // namespace lift_00437DF0
