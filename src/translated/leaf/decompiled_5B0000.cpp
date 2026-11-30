@@ -3133,3 +3133,25 @@ extern void* fn_005B47A0(const void* srcBegin, const void* srcEnd, void* dstBegi
     return dst;
 }
 } // namespace lift_005B47A0
+
+// [0x005B4800]
+namespace lift_005B4800 {
+// @name assignBlockRangeAdvance48
+// @summary Copies a 48-byte block range via fn_005B47A0 and returns dst advanced by the element count of 48-byte blocks.
+
+
+extern void* ext_005B47A0(const void* srcBegin, const void* srcEnd, void* dstBegin);
+
+void* sub_005B4800(const void* srcBegin, const void* srcEnd, const void* unusedArg3, void* dstBegin)
+{
+    (void)unusedArg3;
+    ext_005B47A0(srcBegin, srcEnd, dstBegin);
+
+    int32_t diff = (int32_t)((uintptr_t)srcEnd - (uintptr_t)srcBegin);
+    int32_t count = (int32_t)(((int64_t)diff * (int64_t)0x2aaaaaabLL) >> 32) >> 3;
+    count += (int32_t)((uint32_t)count >> 31);
+
+    uint32_t byteOffset = (uint32_t)count * 48u;
+    return (void*)((uintptr_t)dstBegin + (uintptr_t)byteOffset);
+}
+} // namespace lift_005B4800
