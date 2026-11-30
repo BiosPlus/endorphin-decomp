@@ -7217,3 +7217,70 @@ void __fastcall fn_00446710(void* self) {
     ext_004447E0(self);
 }
 } // namespace lift_00446710
+
+// [0x0044A630]
+namespace lift_0044A630 {
+extern void* mem_00AED9D0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925688;
+extern void* mem_0092568C;
+
+extern void* __thiscall ext_0052ADA0(void* self, void* str);
+extern uintptr_t __thiscall ext_0066A180(void* self);
+extern void __thiscall ext_0041D830(void* self, uintptr_t color);
+extern void __thiscall ext_0041D860(void* self, uintptr_t color);
+extern void __thiscall ext_0041D850(void* self, uintptr_t color);
+extern void __thiscall ext_0041D870(void* self, uintptr_t color);
+extern void __thiscall ext_0041D880(void* self, uintptr_t color);
+extern void* __thiscall ext_00503A00(void* self);
+
+// @name initControlThemeColors
+// @summary Applies five theme colors to a child control and invalidates/updates its window if created.
+// @field Control +0xec void* field_0xec
+void __thiscall sub_0044A630(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using SetColorFn = void(__thiscall*)(void*, uintptr_t);
+    using InvalidateRectFn = int32_t(__stdcall*)(uintptr_t, const void*, int32_t);
+    using UpdateWindowFn = int32_t(__stdcall*)(uintptr_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto invalidate_rect = reinterpret_cast<InvalidateRectFn>(mem_00925688);
+    auto update_window = reinterpret_cast<UpdateWindowFn>(mem_0092568C);
+
+    void* theme_mgr = mem_00AED9D0;
+    void* target = lift_field<void*>(self, 0xec);
+
+    struct ColorEntry {
+        uintptr_t name_addr;
+        SetColorFn setter;
+    };
+
+    const ColorEntry entries[] = {
+        {0x0092f9c8, ext_0041D830},
+        {0x0092f9bc, ext_0041D860},
+        {0x0092f9ac, ext_0041D850},
+        {0x0092f994, ext_0041D870},
+        {0x0092f980, ext_0041D880},
+    };
+
+    for (const auto& entry : entries) {
+        uint8_t str_buf[0x1c];
+        str_ctor(str_buf, reinterpret_cast<const char*>(entry.name_addr));
+        void* color_obj = ext_0052ADA0(theme_mgr, str_buf);
+        uintptr_t color = ext_0066A180(color_obj);
+        entry.setter(target, color);
+        str_dtor(str_buf);
+    }
+
+    void* wnd = ext_00503A00(target);
+    if (wnd != nullptr && lift_field<uintptr_t>(wnd, 0x20) != 0) {
+        uintptr_t hwnd = lift_field<uintptr_t>(ext_00503A00(target), 0x20);
+        invalidate_rect(hwnd, nullptr, 1);
+        uintptr_t hwnd2 = lift_field<uintptr_t>(ext_00503A00(target), 0x20);
+        update_window(hwnd2);
+    }
+}
+} // namespace lift_0044A630

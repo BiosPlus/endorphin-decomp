@@ -21,6 +21,7 @@ struct Control_Fields {
     // +0xDC  uint8_t                  flagA  (evidence: 0x006B5200)
     // +0xDD  uint8_t                  flagB  (evidence: 0x006B5200)
     // +0xE8  int32_t                  itemHeight  (evidence: 0x006ACC60)
+    // +0xEC  void*                    field_0xec  (evidence: 0x0044A630)
     // +0x108 uint8_t                  scrollBar[1]  (evidence: 0x006ACC60)
     // +0x128 HWND                     hScrollBar  (evidence: 0x006ACC60)
 };
