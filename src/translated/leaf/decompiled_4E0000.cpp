@@ -3920,3 +3920,44 @@ void fn_004E8AB0(void* src, void* self) {
     }
 }
 } // namespace lift_004E8AB0
+
+// [0x004E1E90] sub_004E1E90 (183 bytes)
+namespace lift_004E1E90 {
+// Known callee 0x006721D0: sub_006721D0 (Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).)
+// Called as __thiscall(this = element of range B, arg = current element address of range A).
+extern void ext_006721D0(void* self, int arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (range-check guards in the original asm; no-op here).
+extern int mem_00925134;
+
+// @name Unknown::forEachPairDispatch
+// @class Unknown
+// @summary Walks range B (self+0x20) in 8-byte steps, calling ext_006721D0 per element paired with the running cursor of range A (self+0x10); then stores self+0x38 into the object at self+0x34 (+0x298) if that object is non-null.
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x34 uint32_t field_0x34
+void fn_004E1E90(void* self) {
+    (void)&mem_00925134;  // metadata-only reference; range guards omitted
+    // Range A: self+0x10 -> cur @ +0x14, end @ +0x18 (8-byte elements)
+    // Range B: self+0x20 -> cur @ +0x24, end @ +0x28 (8-byte elements)
+    uint32_t a_cur = lift_field<uint32_t>(self, 0x14);
+    uint32_t b_cur = lift_field<uint32_t>(self, 0x24);
+    const uint32_t b_end = lift_field<uint32_t>(self, 0x28);
+
+    while (b_cur != b_end) {
+        ext_006721D0(reinterpret_cast<void*>(static_cast<uintptr_t>(b_cur)),
+                     static_cast<int>(a_cur));
+        a_cur += 8;
+        b_cur += 8;
+    }
+
+    const uint32_t obj_addr = lift_field<uint32_t>(self, 0x34);
+    if (obj_addr != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(obj_addr));
+        const uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+            static_cast<uint8_t*>(self) + 0x38));
+        lift_field<uint32_t>(obj, 0x298) = value;
+    }
+}
+} // namespace lift_004E1E90
