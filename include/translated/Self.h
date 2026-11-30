@@ -48,6 +48,7 @@ struct Self_Fields {
     // +0x4   std::string              field_0x4  (evidence: 0x00678280) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                field_0x4  (evidence: 0x0068BB60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x4  (evidence: 0x00504B80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   TreeNode*                head  (evidence: 0x0055C7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 map1_vtable  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ownedObject  (evidence: 0x005D0670, 0x005D9F30) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    refObj  (evidence: 0x006AD3C0) // CONFLICT: multiple definitions at +0x4

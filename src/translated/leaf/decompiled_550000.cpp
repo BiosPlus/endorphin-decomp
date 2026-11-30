@@ -6971,3 +6971,118 @@ void* fn_00556950(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00556950
+
+// [0x0055C7D0]
+namespace lift_0055C7D0 {
+// @name findRecursiveByName_0055C7D0
+// @summary Recursively searches a tree container and its child containers at node+0x28 for an entry whose key at +0x0c matches targetName.
+// @field Self +0x04 TreeNode* head
+// @field TreeNode +0x0c std::string key
+// @field TreeNode +0x28 void* childOrValue
+
+
+void ext_00673C20(void* self);
+void mem_00925134();
+uint8_t mem_00924FC4(void* lhs, void* rhs);
+
+struct TreeIter_0055C7D0 {
+    void* cont;
+    void* node;
+};
+
+void* fn_0055C7D0(void* self, void* targetName) {
+    uint8_t* container = static_cast<uint8_t*>(self);
+    void* head = *reinterpret_cast<void**>(container + 0x04);
+
+    TreeIter_0055C7D0 it;
+    it.cont = container;
+    it.node = *reinterpret_cast<void**>(head);
+
+    for (;;) {
+        void* endNode = *reinterpret_cast<void**>(container + 0x04);
+        if (!it.cont || it.cont != container) {
+            mem_00925134();
+        }
+        if (it.node == endNode) {
+            return nullptr;
+        }
+        if (!it.cont || it.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.cont) + 0x04)) {
+            mem_00925134();
+        }
+
+        uint8_t* nodeBytes = static_cast<uint8_t*>(it.node);
+        if (mem_00924FC4(nodeBytes + 0x0c, targetName) != 0) {
+            if (it.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.cont) + 0x04)) {
+                mem_00925134();
+            }
+            return *reinterpret_cast<void**>(nodeBytes + 0x28);
+        }
+
+        if (it.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.cont) + 0x04)) {
+            mem_00925134();
+        }
+        void* child = *reinterpret_cast<void**>(nodeBytes + 0x28);
+        void* found = fn_0055C7D0(child, targetName);
+        if (found) {
+            return found;
+        }
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_0055C7D0
+
+// [0x005585B0]
+namespace lift_005585B0 {
+// @name SortedVector::insertUnique
+// @class SortedVector
+// @summary Inserts a 32-byte element into a sorted vector by its first uint32_t if not already present, returning true if inserted
+// @field SortedVector +0x04 uint32_t* begin
+// @field SortedVector +0x08 uint32_t* end
+
+extern uint32_t (*mem_00925134)(void);
+uint32_t __cdecl ext_00555420(uint32_t begin, uint32_t end, const uint32_t* val, uint32_t hint, uint32_t zero);
+void __thiscall ext_00557710(void* self, uint32_t* out_iter, void* container, uint32_t pos, const uint32_t* val);
+
+bool __thiscall fn_005585B0(void* self, const uint32_t* val) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t local_flag = 0;
+    uint32_t local_out = 0;
+
+    uint32_t end = lift_field<uint32_t>(s, 0x08);
+    if (lift_field<uint32_t>(s, 0x04) > end) {
+        mem_00925134();
+    }
+
+    uint32_t begin = lift_field<uint32_t>(s, 0x04);
+    if (begin > lift_field<uint32_t>(s, 0x08)) {
+        mem_00925134();
+    }
+
+    uint32_t pos = ext_00555420(begin, end, val, static_cast<uint32_t>(local_flag), 0);
+
+    end = lift_field<uint32_t>(s, 0x08);
+    if (lift_field<uint32_t>(s, 0x04) > end) {
+        mem_00925134();
+    }
+
+    if (s == nullptr) {
+        mem_00925134();
+    }
+
+    if (pos != end) {
+        if (s == nullptr) {
+            mem_00925134();
+        }
+        if (pos >= lift_field<uint32_t>(s, 0x08)) {
+            mem_00925134();
+        }
+        if (*val >= *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(pos))) {
+            return false;
+        }
+    }
+
+    ext_00557710(s, &local_out, s, pos, val);
+    return true;
+}
+} // namespace lift_005585B0

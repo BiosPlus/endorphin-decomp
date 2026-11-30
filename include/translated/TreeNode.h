@@ -51,7 +51,7 @@ struct TreeNode_Fields {
     // +0xC   char                     field_0x0c  (evidence: 0x004AE040) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              field_0x0c  (evidence: 0x00596B80) // CONFLICT: multiple definitions at +0xC
     // +0xC   char[1]                  key  (evidence: 0x0052A230) // CONFLICT: multiple definitions at +0xC
-    // +0xC   std::string              key  (evidence: 0x004205B0, 0x00472730, 0x00476050, 0x00476360, 0x004774B0, 0x00478910, 0x00487C00, 0x004F0FB0, 0x004F14A0, 0x004F19C0, 0x0055C490, 0x0059B290, 0x005AD010, 0x00673F40, 0x00674150) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              key  (evidence: 0x004205B0, 0x00472730, 0x00476050, 0x00476360, 0x004774B0, 0x00478910, 0x00487C00, 0x004F0FB0, 0x004F14A0, 0x004F19C0, 0x0055C490, 0x0055C7D0, 0x0059B290, 0x005AD010, 0x00673F40, 0x00674150) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 key  (evidence: 0x0041A190, 0x0045E510) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t[28]              key  (evidence: 0x004EC160, 0x005A27F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t field_0x0c (node key)  (evidence: 0x005DF6B0) // CONFLICT: multiple definitions at +0xC
@@ -76,6 +76,7 @@ struct TreeNode_Fields {
     // +0x19  uint8_t                  isnil  (evidence: 0x005AC8C0, 0x00624DC0) // CONFLICT: multiple definitions at +0x19
     // +0x21  uint8_t                  is_nil  (evidence: 0x00493330)
     // +0x28  void*                    _Value  (evidence: 0x0052A650) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    childOrValue  (evidence: 0x0055C7D0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    entry  (evidence: 0x0047A4E0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00624640) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00674150) // CONFLICT: multiple definitions at +0x28
