@@ -11053,3 +11053,40 @@ std::string fn_00669370(void* self, const std::string* basePath) {
     return result;
 }
 } // namespace lift_00669370
+
+// [0x00669470] sub_00669470 (153 bytes)
+namespace lift_00669470 {
+extern void ext_00669370(void* self, void* out, const void* basePath);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+using StringDtorFn = void(__thiscall*)(void* self);
+using VtableCallFn = void(__thiscall*)(void* self, const void* arg);
+
+// @name resolveAndLoadResource_00669470
+// @summary Resolves the relative path on self, passes it to target's vtable+0x20 method, stores target at self+0x94, and clears target+0x4.
+// @field Unknown +0x94 void* field_0x94
+void __thiscall fn_00669470(void* self, void* target) {
+    lift_field<uint32_t>(self, 0x94) = 0;
+
+    alignas(8) uint8_t basePath[0x1C];
+    alignas(8) uint8_t resolvedPath[0x1C];
+
+    StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    StringDtorFn str_dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    str_ctor(basePath, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du)));
+    ext_00669370(self, resolvedPath, basePath);
+
+    void** vtable = *reinterpret_cast<void***>(target);
+    VtableCallFn fn = reinterpret_cast<VtableCallFn>(vtable[0x20 / sizeof(void*)]);
+    fn(target, resolvedPath);
+
+    str_dtor(resolvedPath);
+    str_dtor(basePath);
+
+    lift_field<void*>(self, 0x94) = target;
+    lift_field<uint8_t>(target, 0x4) = 0;
+}
+} // namespace lift_00669470
