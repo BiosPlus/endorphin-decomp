@@ -2053,3 +2053,36 @@ extern bool __thiscall fn_00737A70(void* self, uint32_t arg0) {
     return true;
 }
 } // namespace lift_00737A70
+
+// [0x0073E0D0]
+namespace lift_0073E0D0 {
+// @name Unknown::readAndClassifyString
+// @class Unknown
+// @summary Advances and reads an indexed string from subobject at +0xAC and maps it to an enum index 0..4 via case-insensitive comparison.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern const char* __thiscall ext_00726A40(void* self);
+extern int (__cdecl* mem_009251D0)(const char*, const char*);
+extern char mem_00AAE384[];
+extern char mem_00AAE374[];
+extern char mem_00AAE368[];
+extern char mem_00AAE360[];
+
+int __thiscall sub_0073E0D0(void* self, uint32_t /*unused*/) {
+    char* subobj = *reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 0xAC);
+    const char* str = ext_00726A40(subobj + 4);
+    auto cmp = mem_009251D0;
+
+    if (cmp(str, mem_00AAE384) == 0) {
+        return 0;
+    }
+    if (cmp(str, mem_00AAE374) == 0) {
+        return 1;
+    }
+    if (cmp(str, mem_00AAE368) == 0) {
+        return 2;
+    }
+    return (cmp(str, mem_00AAE360) == 0) ? 3 : 4;
+}
+} // namespace lift_0073E0D0
