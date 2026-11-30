@@ -6138,3 +6138,100 @@ void* fn_005A1BA0(void* self, const std::string* key, const std::string* value) 
     return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
 }
 } // namespace lift_005A1BA0
+
+// [0x005A3DF0]
+namespace lift_005A3DF0 {
+// @name Unknown::mergeFlaggedEntries_005A3DF0
+// @class Unknown
+// @summary Copies self+0x18 string into arg, sets arg+0x80=2, inserts two vfunc-derived keys into arg tree at +0x14, walks self list at +0x5a4 inserting unflagged elements via elem+4 vfn, then copies 64 bytes from self+8 vfn(global) into arg+0x24.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x164 void* field_0x164
+// @field Unknown +0x5a4 void* field_0x5a4
+// @field Unknown +0x5a8 void* field_0x5a8
+
+extern void __thiscall ext_005B0780(void* self);
+extern void* __thiscall ext_005A2640(void* self, const void* key, const void* second);
+extern void __thiscall ext_00673C20(void* self);
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
+extern void (*mem_00925134)(void);
+extern void* mem_00B40640;
+
+namespace {
+struct CheckedIter {
+    void* container;
+    void* node;
+};
+using VfnThisArg = void* (__thiscall*)(void*, void*);
+using VfnThisOnly = void* (__thiscall*)(void*);
+} // namespace
+
+void __thiscall fn_005A3DF0(void* self, void* a, void* b) {
+    char* base = static_cast<char*>(self);
+    char* arg = static_cast<char*>(a);
+
+    ext_005B0780(a);
+    mem_00924FDC(arg + 0x64, base + 0x18);
+    *reinterpret_cast<uint32_t*>(arg + 0x80) = 2;
+
+    // r4 = self+0x164 vfn[0xc](b)
+    void** vt164 = *reinterpret_cast<void***>(base + 0x164);
+    VfnThisArg f164 = reinterpret_cast<VfnThisArg>(vt164[0xc / 4]);
+    void* r4 = f164(base + 0x164, b);
+
+    // r5 = self+0x160 vfn[0x24]()
+    void** vt160 = *reinterpret_cast<void***>(base + 0x160);
+    VfnThisOnly f160 = reinterpret_cast<VfnThisOnly>(vt160[0x24 / 4]);
+    void* r5 = f160(base + 0x160);
+
+    ext_005A2640(arg + 0x14, r5, r4);
+
+    void* head_ptr = *reinterpret_cast<void**>(base + 0x5a8);
+    CheckedIter iter;
+    iter.container = base + 0x5a4;
+    iter.node = *reinterpret_cast<void**>(head_ptr);
+
+    for (;;) {
+        void* cur_head = *reinterpret_cast<void**>(base + 0x5a8);
+        void* expected_container = base + 0x5a4;
+        if (iter.container == nullptr || iter.container != expected_container) {
+            mem_00925134();
+        }
+        if (iter.node == cur_head) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            mem_00925134();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        char* node = static_cast<char*>(iter.node);
+        char* elem = static_cast<char*>(*reinterpret_cast<void**>(node + 0x28));
+        if (*reinterpret_cast<uint8_t*>(elem + 0x179) == 0) {
+            if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 0x4)) {
+                mem_00925134();
+            }
+            char* sub = elem + 0x4;
+            void** sub_vt = *reinterpret_cast<void***>(sub);
+            VfnThisArg fsub = reinterpret_cast<VfnThisArg>(sub_vt[0xc / 4]);
+            void* r = fsub(sub, b);
+            ext_005A2640(arg + 0x14, node + 0xc, r);
+        }
+
+        ext_00673C20(&iter);
+    }
+
+    // Copy 64 bytes from self+8 vfn[0xc](global) into arg+0x24
+    void** vt8 = *reinterpret_cast<void***>(base + 0x8);
+    VfnThisArg f8 = reinterpret_cast<VfnThisArg>(vt8[0xc / 4]);
+    void* src = f8(base + 0x8, mem_00B40640);
+    uint32_t* dst = reinterpret_cast<uint32_t*>(arg + 0x24);
+    const uint32_t* s = static_cast<const uint32_t*>(src);
+    for (int i = 0; i < 16; ++i) {
+        dst[i] = s[i];
+    }
+}
+} // namespace lift_005A3DF0
