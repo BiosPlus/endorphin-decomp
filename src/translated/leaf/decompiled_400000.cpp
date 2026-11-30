@@ -4520,3 +4520,55 @@ extern void fn_0040F9F0(
     fn_ord_578(str_tmp2);
 }
 } // namespace lift_0040F9F0
+
+// [0x0040BF20]
+namespace lift_0040BF20 {
+// @name RunAppWithExceptionHandler
+// @summary Initializes MFC app thread, runs the application message loop, and handles top-level CException.
+// @field AppThread +0x04 uintptr_t field_0x04
+
+extern uintptr_t ext_006A5EDE(void);
+extern void ext_006A60DC(uintptr_t ecx);
+extern void ext_006A5E60(uintptr_t arg);
+
+extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern uintptr_t mem_00924410; // MFC80!ord_2322 (CString::Format)
+extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR / GetBuffer)
+extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+extern void fn_0040BF20(void) {
+    try {
+        uintptr_t app = ext_006A5EDE();
+        uintptr_t thread = *reinterpret_cast<uintptr_t*>(app + 0x4);
+        ext_006A60DC(thread);
+    } catch (uintptr_t exc) {
+        char msg_buf[0x200];
+        uintptr_t cstr = 0;
+
+        using cstr_ctor_t = void (*)(uintptr_t*);
+        reinterpret_cast<cstr_ctor_t>(mem_009242FC)(&cstr);
+
+        using get_error_t = int (*)(uintptr_t, char*, int, int);
+        uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(exc);
+        int has_err = reinterpret_cast<get_error_t>(vtable[0x14 / sizeof(uintptr_t)])(exc, msg_buf, 0x200, 0);
+
+        if (has_err) {
+            using fmt_t = void (*)(uintptr_t*, uintptr_t, uintptr_t, uintptr_t, int, const char*);
+            reinterpret_cast<fmt_t>(mem_00924410)(&cstr, 0x92AB8C, 0x92AB9C, 0x92ABC0, 0x443, msg_buf);
+        } else {
+            using fmt_noerr_t = void (*)(uintptr_t*, uintptr_t, uintptr_t, uintptr_t, int);
+            reinterpret_cast<fmt_noerr_t>(mem_00924410)(&cstr, 0x92AB80, 0x92AB9C, 0x92ABC0, 0x443);
+        }
+
+        using get_str_t = uintptr_t (*)(uintptr_t*, int, int);
+        uintptr_t text = reinterpret_cast<get_str_t>(mem_00924300)(&cstr, 0, 0);
+        ext_006A5E60(text);
+
+        using cstr_dtor_t = void (*)(uintptr_t*);
+        reinterpret_cast<cstr_dtor_t>(mem_009242F4)(&cstr);
+
+        using exc_delete_t = void (*)(uintptr_t, int);
+        reinterpret_cast<exc_delete_t>(vtable[0x04 / sizeof(uintptr_t)])(exc, 1);
+    }
+}
+} // namespace lift_0040BF20
