@@ -5504,3 +5504,48 @@ void fn_00419F20(uint32_t a1, uint32_t a2, uint32_t a3,
     ext_004147C0(a1, a2, a3, a4, a5, a6);
 }
 } // namespace lift_00419F20
+
+// [0x00416CA0] sub_00416CA0 (195 bytes)
+namespace lift_00416CA0 {
+// Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516).
+// Called with three stack arguments (0x20C, 0, 0x34); callee cleans the stack (stdcall).
+extern void __stdcall ext_006A6220(uint32_t arg0, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572).
+// Called with `this` in ecx, no stack arguments.
+extern void __thiscall ext_006A5C6E(void* self);
+
+// @name CObject_0092CBCC::CObject_0092CBCC
+// @class CObject_0092CBCC
+// @summary Constructor: calls ext_006A6220, zeroes +0x88, sets vtable 0x0092CBCC, constructs five embedded subobjects at +0x8C/+0xE0/+0x134/+0x188/+0x1DC via ext_006A5C6E (each stamped with a vtable pointer), and returns this. The MSVC SEH frame (fs:[0]) setup/teardown is omitted: it only maintains unwinder state and has no portable equivalent.
+// @field CObject_0092CBCC +0x00 uint32_t vftable
+// @field CObject_0092CBCC +0x88 uint32_t field_0x88
+// @field CObject_0092CBCC +0x8C uint32_t field_0x8C
+// @field CObject_0092CBCC +0xE0 uint32_t field_0xE0
+// @field CObject_0092CBCC +0x134 uint32_t field_0x134
+// @field CObject_0092CBCC +0x188 uint32_t field_0x188
+// @field CObject_0092CBCC +0x1DC uint32_t field_0x1DC
+extern void* __fastcall fn_00416CA0(void* self, int edx_unused) {
+    (void)edx_unused;
+
+    ext_006A6220(0x20C, 0, 0x34);
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint32_t>(self, 0x00) = 0x0092CBCC;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x8C);
+    lift_field<uint32_t>(self, 0x8C) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0xE0);
+    lift_field<uint32_t>(self, 0xE0) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x134);
+    lift_field<uint32_t>(self, 0x134) = 0x00929E0C;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x188);
+    lift_field<uint32_t>(self, 0x188) = 0x009287E4;
+
+    ext_006A5C6E(static_cast<uint8_t*>(self) + 0x1DC);
+    lift_field<uint32_t>(self, 0x1DC) = 0x00929E0C;
+
+    return self;
+}
+} // namespace lift_00416CA0
