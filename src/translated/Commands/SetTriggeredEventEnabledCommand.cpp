@@ -77,3 +77,89 @@ extern void __thiscall fn_0048EB50(void* self) {
     }
 }
 } // namespace lift_0048EB50
+
+// [0x0048F240] Commands::SetTriggeredEventEnabledCommand::vfunc_1 (173 bytes)
+namespace lift_0048F240 {
+// @name Commands::SetTriggeredEventEnabledCommand::vfunc_1
+// @class Commands::SetTriggeredEventEnabledCommand
+// @summary Validates a vector-like range at +0x18, erases it, refreshes two sub-objects, then forwards the call through virtual slots and returns the slot result (0 if none).
+// @field Commands::SetTriggeredEventEnabledCommand +0x10 void* field_0x10
+// @field Commands::SetTriggeredEventEnabledCommand +0x14 uint8_t field_0x14
+// @field Commands::SetTriggeredEventEnabledCommand +0x1C uint8_t* field_0x1C
+// @field Commands::SetTriggeredEventEnabledCommand +0x20 uint8_t* field_0x20
+// @field Commands::SetTriggeredEventEnabledCommand +0x28 void* field_0x28
+
+// Known callee 0x0048EF80: std_vector_8_erase_range (erases [first, last) of 8-byte elements; returns updated iterator via ret buffer)
+extern uint32_t ext_0048EF80(void* self, uint32_t retIter, uint32_t firstProxy, uint32_t firstPtr, uint32_t lastProxy, uint32_t lastPtr);
+// Known callee 0x0047D900: Unknown::insertElementFlags_0047D900
+extern void ext_0047D900(void* self, void* target);
+// Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
+extern int32_t ext_00594000(void);
+// Known callee 0x00528BF0: forwardVirtual0x30IfNonNull
+extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+// Known callee 0x00468180: sub_00468180 (returns global int32 from mem_00AD7CD8)
+extern int32_t ext_00468180(void);
+// MSVCR80!_invalid_parameter_noinfo IAT slot at 0x00925134
+extern uintptr_t mem_00925134;
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline uint8_t* as_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+static inline void call_invalid_parameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+uint32_t fn_0048F240(void* self) {
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    uint32_t ebx = as_u32(lift_field<uint8_t*>(edi, 0x20));
+    if (as_u32(lift_field<uint8_t*>(edi, 0x1C)) > ebx) {
+        call_invalid_parameter();
+    }
+
+    uint8_t* esi = edi + 0x18;
+    uint32_t ebp = lift_field<uint32_t>(esi, 0x4);
+    if (ebp > lift_field<uint32_t>(esi, 0x8)) {
+        call_invalid_parameter();
+    }
+
+    uint32_t retIter[2] = {0, 0};
+    ext_0048EF80(esi, as_u32(retIter), as_u32(esi), ebp, as_u32(esi), ebx);
+
+    void* p28 = lift_field<void*>(edi, 0x28);
+    ext_0047D900(p28, esi);
+
+    uint8_t* eax = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    uint8_t* esi2 = eax + 0x1C8;
+    uint8_t* sub = eax + 0xC;
+
+    ext_00528BF0(sub, 0x1000, 0, as_u32(esi2));
+
+    void* p10 = lift_field<void*>(edi, 0x10);
+    uint8_t flag = lift_field<uint8_t>(edi, 0x14);
+    void* vt = lift_field<void*>(p10, 0);
+    using VFnSetFlag = void (*)(void*, uint32_t);
+    reinterpret_cast<VFnSetFlag>(lift_field<uintptr_t>(vt, 0x110))(p10, flag);
+
+    ext_00528BF0(sub, 0x1000, 1, as_u32(esi2));
+
+    uint8_t* r = as_ptr(static_cast<uint32_t>(ext_00468180()));
+    uint8_t* q = lift_field<uint8_t*>(r, 0x14);
+    uint8_t* obj = lift_field<uint8_t*>(q, 0x30);
+    void* vt2 = lift_field<void*>(obj, 0);
+    using VFnRet = uint32_t (*)(void*);
+    uint32_t res = reinterpret_cast<VFnRet>(lift_field<uintptr_t>(vt2, 0xB4))(obj);
+    if (res == 0) {
+        return 0;
+    }
+
+    uint8_t* sub2 = as_ptr(res) + 0x8;
+    void* vt3 = lift_field<void*>(sub2, 0);
+    return reinterpret_cast<VFnRet>(lift_field<uintptr_t>(vt3, 0x4))(sub2);
+}
+} // namespace lift_0048F240

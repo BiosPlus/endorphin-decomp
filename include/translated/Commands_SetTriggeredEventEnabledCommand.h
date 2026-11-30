@@ -10,9 +10,11 @@
 // Recovered field layout for Commands::SetTriggeredEventEnabledCommand:
 namespace lifted_layout {
 struct Commands_SetTriggeredEventEnabledCommand_Fields {
-    // +0x10  void*                    field_0x10  (evidence: 0x0048EB50)
+    // +0x10  void*                    field_0x10  (evidence: 0x0048EB50, 0x0048F240)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x0048F240)
     // +0x15  uint8_t                  field_0x15  (evidence: 0x0048EB50)
-    // +0x1C  uint8_t*                 field_0x1C  (evidence: 0x0048EB50)
-    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EB50)
+    // +0x1C  uint8_t*                 field_0x1C  (evidence: 0x0048EB50, 0x0048F240)
+    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EB50, 0x0048F240)
+    // +0x28  void*                    field_0x28  (evidence: 0x0048F240)
 };
 } // namespace lifted_layout
