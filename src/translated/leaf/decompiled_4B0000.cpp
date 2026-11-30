@@ -5473,3 +5473,46 @@ void* fn_004BF760(void* self, const void* src) {
     return self;
 }
 } // namespace lift_004BF760
+
+// [0x004B7210] sub_004B7210 (187 bytes)
+namespace lift_004B7210 {
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
+void __thiscall ext_00661980(void* self);
+
+// Data/IAT references: mem_00924FE8 = basic_string default ctor slot, mem_00924FD4 = basic_string::operator=(const char*) slot.
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FD4;
+// Address of the empty-string literal passed to operator=.
+extern const char mem_00928B5D[];
+
+// @name Unknown::initThreeStringFields_004B7210
+// @class Unknown
+// @summary Runs the base setup, stamps the vtable, default-constructs four std::string members and assigns each to "".
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 std::string strField_04
+// @field Unknown +0x20 std::string strField_20
+// @field Unknown +0x3C std::string strField_3C
+// @field Unknown +0x58 std::string strField_58
+void __thiscall fn_004B7210(void* self) {
+    using StringCtorFn = void(__thiscall*)(void* str);
+    using StringAssignFn = void*(__thiscall*)(void* str, const char* s);
+
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto assign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_00661980(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093C034u;
+
+    ctor(base + 0x04);
+    ctor(base + 0x20);
+    ctor(base + 0x3C);
+    ctor(base + 0x58);
+
+    assign(base + 0x04, mem_00928B5D);
+    assign(base + 0x20, mem_00928B5D);
+    assign(base + 0x3C, mem_00928B5D);
+    assign(base + 0x58, mem_00928B5D);
+}
+} // namespace lift_004B7210
