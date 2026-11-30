@@ -5035,3 +5035,67 @@ uint32_t fn_004207B0(const void* key) {
     return 0;
 }
 } // namespace lift_004207B0
+
+// [0x0042E2C0]
+namespace lift_0042E2C0 {
+// Callees (direct calls from the original asm)
+extern uint32_t ext_004278C0(void* a, void* b);
+extern void* __thiscall ext_0042BD00(void* self, void* a, void* b);
+extern void* __thiscall ext_0042C600(void* self, void* name, void* value);
+extern void __thiscall ext_00429100(void* self);
+extern void* ext_00420600(const void* key);
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// Data referenced by the original asm
+extern uint32_t mem_00ACCBC4;
+extern uint32_t mem_009D3748;
+
+using VirtCheckFn = uint32_t(__thiscall*)(void* self, void* arg);
+
+// Virtual call through the object stored at (self+0x24); thiscall receiver is the slot address.
+static inline uint32_t vcall_slot0(void* slot, void* arg) {
+    void* obj = *reinterpret_cast<void**>(slot);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<VirtCheckFn>(vtbl[0])(slot, arg);
+}
+
+// @name Unknown::insertBindingOrThrow_0042E2C0
+// @class Unknown
+// @summary Runs the slot-0 check chain; on a hit inserts a binding via 0x42C600, otherwise builds and throws an exception when the fallback check fails.
+// @field Unknown +0x24 void* field_0x24 (virtual-check object; its vtable slot 0 is called)
+extern uint8_t __thiscall fn_0042E2C0(void* self, void* a1, void* a2) {
+    void* slot = reinterpret_cast<unsigned char*>(self) + 0x24;
+
+    if (vcall_slot0(slot, a1) != 0) {
+        return 0;
+    }
+
+    if (vcall_slot0(slot, a2) != 0) {
+        uint32_t r = ext_004278C0(a1, a2);
+        alignas(8) unsigned char entry[0x40];
+        void* rec = ext_0042BD00(entry, self, reinterpret_cast<void*>(static_cast<uintptr_t>(r)));
+        ext_0042C600(slot, a1, rec);
+        alignas(8) unsigned char dtor_tmp[0x40];
+        ext_00429100(dtor_tmp);
+        return 1;
+    }
+
+    void* literal = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00ACDAB0));
+    if (vcall_slot0(slot, literal) == 0) {
+        void* msg = ext_00420600(literal);
+        alignas(8) unsigned char exc[0x20];
+        ext_0041FF30(exc, msg);
+        ext_006A6DD2(exc, &mem_009D3748);
+        return 0; // not reached: _CxxThrowException does not return
+    }
+
+    uint32_t r2 = ext_004278C0(a1, a2);
+    alignas(8) unsigned char entry2[0x40];
+    void* rec2 = ext_0042BD00(entry2, self, reinterpret_cast<void*>(static_cast<uintptr_t>(r2)));
+    ext_0042C600(slot, a1, rec2);
+    alignas(8) unsigned char dtor_tmp2[0x40];
+    ext_00429100(dtor_tmp2);
+    return 1;
+}
+} // namespace lift_0042E2C0
