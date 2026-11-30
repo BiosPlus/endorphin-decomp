@@ -309,3 +309,40 @@ void __thiscall fn_006591F0(void* self, void* arg0, uint32_t arg1) {
     (*reinterpret_cast<VFunc00*>(vtable_self))(self);
 }
 } // namespace lift_006591F0
+
+// [0x00659470]
+namespace lift_00659470 {
+// @name RelationshipHinge::vfunc_54
+// @class RelationshipHinge
+// @summary Validates hinge limits against current value and logs any violation to std::cout.
+
+
+extern uint8_t* __cdecl ext_00435D00(void* os, const char* str);
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00925010;
+
+bool __thiscall RelationshipHinge_vfunc_54(void* this_ptr) {
+    uint8_t** vtable = *reinterpret_cast<uint8_t***>(this_ptr);
+    using VFuncFloat = float(__thiscall*)(void*, int);
+
+    float val = reinterpret_cast<VFuncFloat>(vtable[0x20 / 4])(this_ptr, 0);
+    float lim2 = reinterpret_cast<VFuncFloat>(vtable[0x98 / 4])(this_ptr, 0);
+    float lim1 = reinterpret_cast<VFuncFloat>(vtable[0x9C / 4])(this_ptr, 0);
+
+    if (lim1 <= val && lim2 < val) {
+        return true;
+    }
+
+    void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00984794));
+
+    float diff = (lim1 > val) ? (lim1 - val) : (val - lim2);
+
+    using OstreamPutFloat = void*(__thiscall*)(void*, float);
+    void* os_out = reinterpret_cast<OstreamPutFloat>(static_cast<uintptr_t>(mem_00925010))(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)), diff);
+
+    ext_00435D00(os_out, reinterpret_cast<const char*>(0x0092F67C));
+    return false;
+}
+} // namespace lift_00659470
