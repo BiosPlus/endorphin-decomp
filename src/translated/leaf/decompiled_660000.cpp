@@ -10037,3 +10037,42 @@ void fn_0066A550(void* self, void* arg1) {
     }
 }
 } // namespace lift_0066A550
+
+// [0x00663690]
+namespace lift_00663690 {
+extern void* ext_00435D00(void* os, const char* str);
+
+    extern char* (*mem_009252F0)(char*, const char*, size_t); // _fullpath
+    extern void* mem_00924E90; // std::endl
+    extern void* mem_00924FA0; // std::cout
+    extern void* (__thiscall *mem_00924E98)(void*, void*); // ostream::operator<<(endl)
+    extern void (*mem_009252EC)(const char*, char*, char*, char*, char*); // _splitpath
+    extern void* (__thiscall *mem_00924FD4)(void*, const char*); // std::string::operator=
+    extern void* (__thiscall *mem_00924ED0)(void*, const char*); // std::string::operator+=
+    extern const char mem_009877F8[];
+
+// @name splitFullPath
+// @summary Resolves a path with _fullpath and splits it into directory (drive + dir) and optional filename std::strings.
+void splitFullPath(const char* path, void* outDir, void* outFname) {
+    char fullpath[0x104];
+    if (!mem_009252F0(fullpath, path, 0x104)) {
+        void* os = ext_00435D00(mem_00924FA0, mem_009877F8);
+        os = ext_00435D00(os, path);
+        mem_00924E98(os, mem_00924E90);
+        return;
+    }
+
+    char drive[4];
+    char dir[256];
+    char fname[256];
+    char ext[256];
+    mem_009252EC(fullpath, drive, dir, fname, ext);
+
+    mem_00924FD4(outDir, drive);
+    mem_00924ED0(outDir, dir);
+
+    if (outFname != nullptr) {
+        mem_00924FD4(outFname, fname);
+    }
+}
+} // namespace lift_00663690
