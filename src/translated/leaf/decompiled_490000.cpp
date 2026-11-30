@@ -7538,3 +7538,96 @@ void __thiscall fn_00494100(void* self, const void* src, void* dst, uint8_t flag
     }
 }
 } // namespace lift_00494100
+
+// [0x004970D0]
+namespace lift_004970D0 {
+extern void ext_00404F00();
+void* fn_00404F00(void* out_str, int32_t value);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_default_ctor(void* self);                                     // mem_00924FE8
+extern bool ext_basic_string_empty(const void* self);                                       // mem_00924FEC
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                         // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);          // mem_00924FD0
+extern void* ext_basic_string_concat_cstr(void* ret, const void* lhs, const char* rhs);     // mem_00924ECC
+extern void* ext_basic_string_concat_cstr_lhs(void* ret, const char* lhs, const void* rhs); // mem_00924FCC
+extern void* ext_basic_string_assign(void* self, const void* src);                          // mem_00924FDC
+extern void* ext_basic_string_assign_cstr(void* self, const char* s);                       // mem_00924FD4
+extern void* ext_basic_string_append(void* self, const void* src);                          // mem_00924FD8
+extern void ext_basic_string_dtor(void* self);                                              // mem_00924FF4
+
+extern uint32_t mem_00ADCB28;
+
+extern int mem_00924FE8;
+extern int mem_00924FEC;
+extern int mem_00924ECC;
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924FD4;
+extern int mem_00924FD8;
+extern int mem_00924FCC;
+
+// @name formatObjectLabel
+// @summary Formats a label string into out_str from optional index prefix, field_0x4C, and field_0x68.
+// @field Object +0x4C std::string field_0x4C
+// @field Object +0x68 std::string field_0x68
+void* fn_004970D0(void* self, void* out_str, int32_t value) {
+    (void)&ext_00404F00;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FEC;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FD4;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FCC;
+
+    ext_basic_string_default_ctor(out_str);
+
+    void* field_4c = static_cast<uint8_t*>(self) + 0x4C;
+    if (!ext_basic_string_empty(field_4c)) {
+        uint8_t* global_ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(mem_00ADCB28));
+        if (global_ptr != nullptr && lift_field<uint8_t>(global_ptr, 0x2F) != 0) {
+            alignas(8) uint8_t int_str[0x1C];
+            alignas(8) uint8_t prefix[0x1C];
+            alignas(8) uint8_t tmp1[0x1C];
+            alignas(8) uint8_t tmp2[0x1C];
+
+            fn_00404F00(int_str, value);
+            ext_basic_string_ctor_cstr(prefix, reinterpret_cast<const char*>(0x0093BF10u));
+            ext_basic_string_concat(tmp1, prefix, int_str);
+            ext_basic_string_concat_cstr(tmp2, tmp1, reinterpret_cast<const char*>(0x0093F1A0u));
+            ext_basic_string_assign(out_str, tmp2);
+
+            ext_basic_string_dtor(tmp2);
+            ext_basic_string_dtor(tmp1);
+            ext_basic_string_dtor(prefix);
+            ext_basic_string_dtor(int_str);
+        } else {
+            ext_basic_string_assign_cstr(out_str, reinterpret_cast<const char*>(0x0093F19Cu));
+        }
+
+        alignas(8) uint8_t tmp_4c[0x1C];
+        ext_basic_string_concat_cstr(tmp_4c, field_4c, reinterpret_cast<const char*>(0x0093F198u));
+        ext_basic_string_append(out_str, tmp_4c);
+        ext_basic_string_dtor(tmp_4c);
+    }
+
+    void* field_68 = static_cast<uint8_t*>(self) + 0x68;
+    if (!ext_basic_string_empty(field_68)) {
+        alignas(8) uint8_t tmp_prefix[0x1C];
+        alignas(8) uint8_t tmp_68[0x1C];
+        ext_basic_string_concat_cstr_lhs(tmp_prefix, reinterpret_cast<const char*>(0x0093F190u), field_68);
+        ext_basic_string_concat_cstr(tmp_68, tmp_prefix, reinterpret_cast<const char*>(0x0093F198u));
+        ext_basic_string_append(out_str, tmp_68);
+        ext_basic_string_dtor(tmp_68);
+        ext_basic_string_dtor(tmp_prefix);
+    }
+
+    return out_str;
+}
+} // namespace lift_004970D0

@@ -166,6 +166,7 @@ struct Object_Fields {
     // +0x48  float                    field_0x48  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    field_0x48  (evidence: 0x00682FD0) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    listener  (evidence: 0x005B1D60) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  std::string              field_0x4C  (evidence: 0x004970D0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  void*                    field_0x4C  (evidence: 0x00682FD0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  float                    field_0x4c  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  std::string              field_0x4c  (evidence: 0x00574A30) // CONFLICT: multiple definitions at +0x4C
@@ -185,6 +186,7 @@ struct Object_Fields {
     // +0x64  void*                    field_0x64  (evidence: 0x004E8050)
     // +0x68  float                    field_0x68  (evidence: 0x00547E80) // CONFLICT: multiple definitions at +0x68
     // +0x68  int                      field_0x68  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x68
+    // +0x68  std::string              field_0x68  (evidence: 0x004970D0) // CONFLICT: multiple definitions at +0x68
     // +0x69  uint8_t                  field_0x69  (evidence: 0x00441C10, 0x00443700)
     // +0x6C  float                    field_0x6c  (evidence: 0x00547E80) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  int                      field_0x6c  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x6C
