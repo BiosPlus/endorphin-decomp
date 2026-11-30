@@ -4948,3 +4948,35 @@ void fn_00463400(void* self) {
     (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(&a);
 }
 } // namespace lift_00463400
+
+// [0x00469500]
+namespace lift_00469500 {
+extern void* __thiscall ext_005B11F0(void* self);
+extern void __thiscall ext_004B0DD0(void* self, void* range);
+extern int32_t __cdecl ext_004658C0(void);
+extern void __cdecl ext_00465B40(void);
+extern int32_t __thiscall ext_006679D0(void* self);
+
+// @name processSubobjectRange_00469500
+// @summary If field_0x1c is non-null, fetches a range via field_0x14->field_0x34->ext_005B11F0()->vfunc[6]() and passes it to ext_004B0DD0 on field_0x1c.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x1c void* field_0x1c
+extern void __thiscall fn_00469500(void* self) {
+    void* target = lift_field<void*>(self, 0x1c);
+    if (target == nullptr) {
+        return;
+    }
+    void* sub = lift_field<void*>(self, 0x14);
+    void* renderer = lift_field<void*>(sub, 0x34);
+    void* obj = ext_005B11F0(renderer);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using VFunc6 = void* (__thiscall*)(void*);
+    void* range = reinterpret_cast<VFunc6>(vtable[6])(obj);
+    ext_004B0DD0(target, range);
+    if (false) {
+        (void)ext_004658C0();
+        ext_00465B40();
+        (void)ext_006679D0(self);
+    }
+}
+} // namespace lift_00469500
