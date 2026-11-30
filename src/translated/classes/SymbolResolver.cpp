@@ -54,3 +54,27 @@ void* __thiscall fn_0065F7C0(void* self, void* out) {
 }
 } // namespace lift_005C3270
 } // namespace lift_0065F7C0
+
+// [0x00660C90]
+namespace lift_00660C90 {
+extern void* __thiscall ext_00660B40(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern uint32_t __thiscall ext_006606C0(void* self);
+extern void __thiscall ext_00660C10(void* self);
+
+// @name SymbolResolver::vfunc_6
+// @class SymbolResolver
+// @summary Constructs a temporary PathResolver/string record from the resolver's fields and arguments, resolves it, and destroys the temporary.
+// @field SymbolResolver +0x04 uint32_t field_0x04
+// @field SymbolResolver +0x08 uint32_t field_0x08
+extern uint32_t __thiscall fn_00660C90(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint32_t buf[23];
+    uint32_t f04 = lift_field<uint32_t>(self, 0x04);
+    uint32_t f08 = lift_field<uint32_t>(self, 0x08);
+    ext_00660B40(buf, a0, f08, f04, a1, a2, a3);
+    uint32_t res = ext_006606C0(buf);
+    ext_00660C10(buf);
+    return res;
+}
+} // namespace lift_00660C90

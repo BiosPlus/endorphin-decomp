@@ -11,5 +11,7 @@
 namespace lifted_layout {
 struct SymbolResolver_Fields {
     // +0x0   void**                   vptr  (evidence: 0x0065F790, 0x0065F7C0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00660C90)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00660C90)
 };
 } // namespace lifted_layout
