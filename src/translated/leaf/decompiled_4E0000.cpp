@@ -5924,3 +5924,48 @@ extern void __attribute__((fastcall)) sub_004E8050(char* self) {
     (void)word;
 }
 } // namespace lift_004E8050
+
+// [0x004EC4A0] sub_004EC4A0 (167 bytes)
+namespace lift_004EC4A0 {
+extern void* ext_0049FF90(void* self);
+extern void* ext_004EBE30();
+extern void* mem_00924FE8;
+
+// @name Unknown::ctor_004EC4A0
+// @class Unknown
+// @summary Base-initializes self via 0x0049FF90, installs derived vtable pointers, allocates and initializes an RB-tree head node at +0x140, and default-constructs a std::string at +0x14C.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, set to 0x94b9a0)
+// @field Unknown +0x08 uint32_t field_0x08 (vtable pointer, set to 0x94b904)
+// @field Unknown +0x10 uint32_t field_0x10 (vtable pointer, set to 0x94b8ac)
+// @field Unknown +0x14 uint32_t field_0x14 (vtable pointer, set to 0x94b8a4)
+// @field Unknown +0x18 uint32_t field_0x18 (vtable pointer, set to 0x94b898)
+// @field Unknown +0x13C uint32_t field_0x13C (vtable pointer, set to 0x94b890)
+// @field Unknown +0x140 void* field_0x140 (tree/map container base)
+// @field Unknown +0x144 void* field_0x144 (RB-tree head node pointer)
+// @field Unknown +0x148 uint32_t field_0x148 (RB-tree size, initialized to 0)
+// @field Unknown +0x14C uint8_t field_0x14C (std::string member)
+
+void* fn_004EC4A0(void* self) {
+    ext_0049FF90(self);
+
+    auto* base = static_cast<std::uint8_t*>(self);
+    lift_field<std::uint32_t>(base, 0x00) = 0x0094b9a0;
+    lift_field<std::uint32_t>(base, 0x08) = 0x0094b904;
+    lift_field<std::uint32_t>(base, 0x10) = 0x0094b8ac;
+    lift_field<std::uint32_t>(base, 0x14) = 0x0094b8a4;
+    lift_field<std::uint32_t>(base, 0x18) = 0x0094b898;
+    lift_field<std::uint32_t>(base, 0x13C) = 0x0094b890;
+
+    auto* node = static_cast<std::uint8_t*>(ext_004EBE30());
+    lift_field<void*>(base, 0x144) = node;
+    lift_field<std::uint8_t>(node, 0x45) = 1;
+    lift_field<void*>(node, 0x04) = node;
+    lift_field<void*>(node, 0x00) = node;
+    lift_field<void*>(node, 0x08) = node;
+    lift_field<std::uint32_t>(base, 0x148) = 0;
+
+    reinterpret_cast<void (*)(void*)>(mem_00924FE8)(base + 0x14C);
+
+    return self;
+}
+} // namespace lift_004EC4A0
