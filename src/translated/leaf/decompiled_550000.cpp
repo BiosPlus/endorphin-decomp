@@ -7878,3 +7878,89 @@ void fn_00552A90(void* self, const float* axis, float angle) {
     ext_0067BA20(static_cast<void*>(m + 6), axis, angle);
 }
 } // namespace lift_00552A90
+
+// [0x00552720]
+namespace lift_00552720 {
+// @name Camera::ctor_00552720
+// @class Camera
+// @summary Constructor: calls base ctor ext_00548280, sets vtable to 0x0095748C, initializes default transform values, lazily initializes shared globals mem_00AF4E64..70, copies +0x30 block to +0x68, and calls Camera::vfunc_17.
+// @field Camera +0x00 uint32_t vtable
+// @field Camera +0x30 float field_0x30
+// @field Camera +0x34 float field_0x34
+// @field Camera +0x38 float field_0x38
+// @field Camera +0x3C float field_0x3C
+// @field Camera +0x40 float field_0x40
+// @field Camera +0x44 float field_0x44
+// @field Camera +0x48 float field_0x48
+// @field Camera +0x4C float field_0x4C
+// @field Camera +0x50 float field_0x50
+// @field Camera +0x54 float field_0x54
+// @field Camera +0x58 float field_0x58
+// @field Camera +0x5C float field_0x5C
+// @field Camera +0x60 float field_0x60
+// @field Camera +0x64 float field_0x64
+// @field Camera +0x68 float field_0x68
+// @field Camera +0xC8 double field_0xC8
+// @field Camera +0xD0 double field_0xD0
+// @field Camera +0xF8 double field_0xF8
+
+extern void* __thiscall ext_00548280(void* self, uint32_t arg1, uint32_t arg2);
+extern void __cdecl ext_006A6C87(uint32_t arg);
+extern void* __thiscall ext_005404B0(void* self, const void* src);
+extern void __thiscall ext_005490E0(void* self);
+
+extern double mem_00957458;
+extern float mem_009574F8;
+extern float mem_009518E0;
+extern uint32_t mem_00AF4E74;
+extern float mem_00AF4E64;
+extern float mem_00AF4E68;
+extern float mem_00AF4E6C;
+extern float mem_00AF4E70;
+extern float mem_0093F7B8;
+extern double mem_009334D8;
+extern double mem_009939D8;
+
+void* __thiscall fn_00552720(void* self, uint32_t arg1, uint32_t arg2) {
+    ext_00548280(self, arg1, arg2);
+
+    lift_field<double>(self, 0xF8) = mem_00957458;
+    lift_field<uint32_t>(self, 0x00) = 0x0095748Cu;
+
+    lift_field<float>(self, 0x30) = mem_009574F8;
+    lift_field<float>(self, 0x34) = 0.0f;
+    lift_field<float>(self, 0x38) = mem_009518E0;
+
+    if ((mem_00AF4E74 & 1u) == 0u) {
+        mem_00AF4E74 |= 1u;
+        mem_00AF4E64 = 0.0f;
+        mem_00AF4E68 = 0.0f;
+        mem_00AF4E6C = 0.0f;
+        mem_00AF4E70 = 1.0f;
+        ext_006A6C87(0x0091B5B0u);
+    }
+
+    lift_field<float>(self, 0x48) = mem_00AF4E64;
+    lift_field<float>(self, 0x4C) = mem_00AF4E68;
+    lift_field<float>(self, 0x50) = mem_00AF4E6C;
+    lift_field<float>(self, 0x54) = mem_00AF4E70;
+
+    lift_field<float>(self, 0x64) = 0.0f;
+    lift_field<float>(self, 0x60) = 0.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<float>(self, 0x5C) = 1.0f;
+
+    lift_field<float>(self, 0x44) = 0.0f;
+    lift_field<float>(self, 0x40) = 0.0f;
+    lift_field<float>(self, 0x3C) = 0.0f;
+    lift_field<float>(self, 0x44) = mem_0093F7B8;
+
+    lift_field<double>(self, 0xC8) = mem_009334D8;
+    lift_field<double>(self, 0xD0) = mem_009939D8;
+
+    ext_005404B0(static_cast<uint8_t*>(self) + 0x68, static_cast<uint8_t*>(self) + 0x30);
+    ext_005490E0(self);
+
+    return self;
+}
+} // namespace lift_00552720
