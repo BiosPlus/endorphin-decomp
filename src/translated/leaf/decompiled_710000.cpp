@@ -4752,3 +4752,52 @@ void __thiscall fn_00710FB0(void* self, const char* s) {
     ext_00710FE0(self, s);
 }
 } // namespace lift_00710FB0
+
+// [0x007100F0]
+namespace lift_007100F0 {
+// @name Unknown::destroy_007100F0
+// @class Unknown
+// @summary Destructor that sets the vtable, notifies/releases field_0xf4 via vtable[1](0), destroys member subobjects in reverse order, and runs the base destructor.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xf4 void* field_0xf4
+// @field Unknown +0xf8 uint8_t field_0xf8
+// @field Unknown +0x164 uint8_t field_0x164
+// @field Unknown +0x1b0 uint8_t field_0x1b0
+// @field Unknown +0x1fc uint8_t field_0x1fc
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x230 uint8_t field_0x230
+// @field Unknown +0x2b0 uint8_t field_0x2b0
+// @field Unknown +0x330 uint8_t field_0x330
+// @field Unknown +0x3b0 uint8_t field_0x3b0
+
+
+extern uint32_t mem_00995F14;
+void __cdecl ext_006D80A0(void);
+void __thiscall ext_006D2160(void* self);
+void __thiscall ext_006B9D70(void* self);
+void __fastcall ext_007641C0(void* self);
+void __thiscall ext_006DC2C0(void* self);
+void ext_008BCAC6(void);
+
+void __thiscall fn_007100F0(void* self) {
+    (void)&ext_008BCAC6;
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(obj) = &mem_00995F14;
+
+    void* sub = *reinterpret_cast<void**>(obj + 0xF4);
+    using Vfn1 = void(__thiscall*)(void*, int32_t);
+    Vfn1* vtable = *reinterpret_cast<Vfn1**>(sub);
+    vtable[1](sub, 0);
+
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D2160(obj + 0x214);
+    ext_006D2160(obj + 0x1FC);
+    ext_006B9D70(obj + 0x1B0);
+    ext_006B9D70(obj + 0x164);
+    ext_007641C0(obj + 0xF8);
+    ext_006DC2C0(obj);
+}
+} // namespace lift_007100F0
