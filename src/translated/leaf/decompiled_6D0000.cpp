@@ -5834,3 +5834,62 @@ void fn_006D7910(void* self) {
     ext_006FD420(self);
 }
 } // namespace lift_006D7910
+
+// [0x006DE4B0]
+namespace lift_006DE4B0 {
+extern uint32_t ext_006DEEA0(const uint8_t* self);
+extern int32_t __fastcall ext_006D2170(void* self, void* edx, int32_t index, const void* elem);
+
+extern uint32_t __fastcall ext_006DE3B0(void* self);
+extern int (__cdecl* mem_009251D0)(const char*, const char*);
+
+// @name Container::AddChild
+// @class Container
+// @summary Notifies the child (via vtable +0x2c) unless flag 0x08 is set, appends it to the child array at +0x20 and returns the new index.
+// @field Container +0x20 uint32_t child_count
+extern int32_t __fastcall fn_006DE4B0(uint8_t* self, void* /*edx*/, void* child)
+{
+    if (ext_006DEEA0(self) == 0) {
+        void** vtbl = *reinterpret_cast<void***>(child);
+        using Fn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<Fn>(vtbl[0x2c / 4])(child, self);
+    }
+    uint8_t* arr = self + 0x20;
+    void* elem = child;
+    uint32_t count = *reinterpret_cast<uint32_t*>(arr);
+    ext_006D2170(arr, nullptr, static_cast<int32_t>(count), &elem);
+    return static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)) - 1;
+}
+
+// [0x006DE4F0]
+// @name Container::InsertSorted
+// @class Container
+// @summary Inserts the child into the array at +0x20 in case-insensitive name order and returns its index.
+// @field Container +0x30 void** child_data
+extern int32_t __fastcall fn_006DE4F0(uint8_t* self, void* /*edx*/, void* child)
+{
+    using CountFn = int32_t(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    auto getCount = reinterpret_cast<CountFn>(vtbl[0x14 / 4]);
+    int32_t i = 0;
+    void* elem = child;
+    if (getCount(self) > 0) {
+        do {
+            void** data = *reinterpret_cast<void***>(self + 0x30);
+            uint32_t a = ext_006DE3B0(data[i]);
+            uint32_t b = ext_006DE3B0(child);
+            int r = mem_009251D0(reinterpret_cast<const char*>(b), reinterpret_cast<const char*>(a));
+            if (r <= 0) {
+                ext_006D2170(self + 0x20, nullptr, i, &elem);
+                return i;
+            }
+            ++i;
+            vtbl = *reinterpret_cast<void***>(self);
+            getCount = reinterpret_cast<CountFn>(vtbl[0x14 / 4]);
+        } while (i < getCount(self));
+    }
+    uint8_t* arr = self + 0x20;
+    ext_006D2170(arr, nullptr, static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)), &elem);
+    return static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)) - 1;
+}
+} // namespace lift_006DE4B0
