@@ -7540,3 +7540,49 @@ void fn_006DD560(void* source, void* self) {
     }
 }
 } // namespace lift_006DD560
+
+// [0x006D57D0]
+namespace lift_006D57D0 {
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+extern void* __thiscall ext_006BA800(void* self, void* dst, uint32_t offset);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+
+// @name buildPathOrName_006D57D0
+// @summary Extracts substring after delimiter if present, falls back to default if empty, optionally prepends prefix, and copies into out.
+extern void* __cdecl fn_006D57D0(void* out, const char* prefix, const char* src) {
+    alignas(8) uint8_t obj1[0x4c];
+    alignas(8) uint8_t temp1[0x4c];
+    alignas(8) uint8_t temp2[0x4c];
+
+    ext_006B9D80(obj1, src);
+
+    if (ext_006BA370(obj1, reinterpret_cast<const char*>(0x00AA870Cu), 0) > -1) {
+        int32_t pos = ext_006BA370(obj1, reinterpret_cast<const char*>(0x00AA870Cu), 0);
+        void* sub = ext_006BA800(obj1, temp1, static_cast<uint32_t>(pos + 2));
+        ext_006B9E60(obj1, sub);
+        ext_006B9D70(temp1);
+    }
+
+    if (ext_006B99C0(obj1) == 0) {
+        ext_006B9EC0(obj1, reinterpret_cast<const char*>(0x00AA8E74u));
+    }
+
+    if (prefix != nullptr && prefix[0] != '\0') {
+        void* p = ext_006B9D80(temp2, prefix);
+        void* concat = ext_006B9F80(temp1, p, obj1);
+        ext_006B9E60(obj1, concat);
+        ext_006B9D70(temp1);
+        ext_006B9D70(temp2);
+    }
+
+    ext_006B9D20(out, obj1);
+    ext_006B9D70(obj1);
+    return out;
+}
+} // namespace lift_006D57D0
