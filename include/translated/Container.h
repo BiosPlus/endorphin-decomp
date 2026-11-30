@@ -33,9 +33,11 @@ struct Container_Fields {
     // +0xC   void*                    tree1_head  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    primary  (evidence: 0x004E1DC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 tree1_size  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t*                begin  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00517230, 0x00679770) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x14
     // +0x18  void**                   begin  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t*                end  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00517230) // CONFLICT: multiple definitions at +0x18
     // +0x1C  void**                   end  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t*                 field_0x1c  (evidence: 0x0054EFF0) // CONFLICT: multiple definitions at +0x1C

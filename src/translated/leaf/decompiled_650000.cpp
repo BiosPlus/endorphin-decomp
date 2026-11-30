@@ -4787,3 +4787,41 @@ void fn_005127D0(void* self) {
     lift_field<float>(self, 0x4C) = rdata_f32(mem_0093C188);   // 4
 }
 } // namespace lift_005127D0
+
+// [0x00517530]
+namespace lift_00517530 {
+extern int32_t __cdecl ext_00665870(void);
+extern void __fastcall ext_00666120(int32_t self);
+extern uint32_t mem_00925134;
+
+// @name Container::replaceChild
+// @class Container
+// @summary Finds oldChild in the pointer list, replaces it with newChild (setting its parent), destroys the old one, then calls global helpers.
+// @field Container +0x14 uint32_t* begin
+// @field Container +0x18 uint32_t* end
+extern void __stdcall fn_00517530(void *self, uint32_t **oldChild, uint32_t *newChild)
+{
+    typedef void (__thiscall *invalid_fn)(void);
+    uint8_t *base = (uint8_t *)self;
+    uint32_t **begin = *(uint32_t ***)(base + 0x14);
+    uint32_t **end = *(uint32_t ***)(base + 0x18);
+    invalid_fn invalid = *(invalid_fn *)&mem_00925134;
+    if (begin > end) invalid();
+    uint32_t **it = begin;
+    while (it != end && (uint32_t **)*it != oldChild) it++;
+    if (it == end) {
+        if (newChild) {
+            typedef void (__thiscall *dtor_fn)(void *, int);
+            (*(dtor_fn *)*(void **)newChild)(newChild, 1);
+        }
+        return;
+    }
+    *it = (uint32_t *)newChild;
+    *(void **)((uint8_t *)newChild + 0x30) = self;
+    if (oldChild) {
+        typedef void (__thiscall *dtor_fn)(void *, int);
+        (*(dtor_fn *)*(void **)oldChild)(oldChild, 1);
+    }
+    ext_00666120(ext_00665870());
+}
+} // namespace lift_00517530
