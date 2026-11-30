@@ -1020,3 +1020,54 @@ bool __thiscall fn_008715E0(void* self, void* cursor) {
     return true;
 }
 } // namespace lift_008715E0
+
+// [0x00871760]
+namespace lift_00871760 {
+// @name ParseXmlCharRef
+// @summary Parses an XML numeric character reference (decimal or hex) from a StreamReader and allocates a token/node object for it.
+
+
+extern bool __thiscall ext_00870F40(void* self, const char* str);
+extern uint8_t ext_00870E90(void);
+extern uint8_t ext_00870FE0(uint32_t* out);
+extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870EF0(void);
+extern uint8_t ext_00870F90(uint32_t* out);
+extern bool __thiscall ext_00871090(void* self, uint8_t expected);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063E290(void* self, uint32_t arg1, uint32_t arg2);
+
+void* fn_00871760(void* reader, uint32_t arg2) {
+    if (!ext_00870F40(reader, reinterpret_cast<const char*>(0x0099F160))) {
+        return nullptr;
+    }
+
+    uint32_t val = 0;
+    uint8_t ch = ext_00870E90();
+    if (ch == 0x78) { // 'x'
+        if (!ext_00870FE0(&val)) {
+            ext_00870E40(reader, 7);
+        }
+    } else {
+        ext_00870EF0();
+        if (!ext_00870F90(&val)) {
+            ext_00870E40(reader, 8);
+        }
+    }
+
+    if (!ext_00871090(reader, 0x3B)) { // ';'
+        ext_00870E40(reader, 6);
+    }
+
+    int8_t low_byte = static_cast<int8_t>(val & 0xFF);
+    if (low_byte != 0x09 && low_byte != 0x0A && low_byte != 0x0D && low_byte < 0x20) {
+        ext_00870E40(reader, 2);
+    }
+
+    void* obj = ext_006A5C62(0x28);
+    if (!obj) {
+        return nullptr;
+    }
+    return ext_0063E290(obj, arg2, val);
+}
+} // namespace lift_00871760
