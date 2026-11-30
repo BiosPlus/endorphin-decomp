@@ -4282,3 +4282,27 @@ void fn_007B3250(void* self) {
     lift_field<uint32_t>(self, 0x00) = 0;
 }
 } // namespace lift_007B3250
+
+// [0x007B7790] sub_007B7790 (64 bytes)
+namespace lift_007B7790 {
+extern void ext_007BAE30(const uint16_t* src, uint16_t* dst);
+extern int32_t ext_0079EBE0(void);
+extern void ext_007AA510(uint32_t idx);
+extern int mem_00999788;
+extern int mem_00925268;
+
+// @name writeWordToStream
+// @summary Copies its uint16 argument into a local via copyU16, then fwrite()s it (size mem_00999788, count 1) to the stream returned by ext_0079EBE0(); on short write reports error 0x11 via ext_007AA510.
+void fn_007B7790(uint16_t arg1) {
+    (void)&mem_00925268;  // import-binding slot; fwrite is called directly below
+    uint16_t value = 0;
+    ext_007BAE30(&arg1, &value);
+
+    auto stream = reinterpret_cast<FILE*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_0079EBE0())));
+    size_t written = fwrite(&value, static_cast<size_t>(mem_00999788), 1, stream);
+    if (written != 1) {
+        ext_007AA510(0x11);
+    }
+}
+} // namespace lift_007B7790
