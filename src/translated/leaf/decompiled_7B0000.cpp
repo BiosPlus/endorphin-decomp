@@ -6075,3 +6075,23 @@ uint32_t fn_007BA550(void* a1, uint32_t a2, uint32_t a3, void* out, uint32_t n, 
     return written;
 }
 } // namespace lift_007BA550
+
+// [0x007BC400]
+namespace lift_007BC400 {
+extern void ext_007BB7F0(std::uint32_t packed, float* out);
+extern void ext_007BAFC0(float* in, unsigned char* dst);
+
+// @name convertPackedColorsToRgbBytes_007BC400
+// @summary Decodes count packed 32-bit colors from a table at self+0xc into XYZ and encodes each as 3 RGB bytes into dst.
+extern void sub_007BC400(void* self, unsigned char* dst, int count)
+{
+    std::uint32_t* table = *reinterpret_cast<std::uint32_t**>(reinterpret_cast<unsigned char*>(self) + 0xc);
+    for (int i = 0; i < count; ++i) {
+        float tmp[3];
+        ext_007BB7F0(*table, tmp);
+        ++table;
+        ext_007BAFC0(tmp, dst);
+        dst += 3;
+    }
+}
+} // namespace lift_007BC400
