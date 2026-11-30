@@ -13,6 +13,7 @@ struct OglRenderer_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x005373F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x00533BC0, 0x005372F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t                  running_flag  (evidence: 0x00537950)
     // +0x8   Thread                   base_0x08  (evidence: 0x005372F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0x08  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x8
     // +0x10  void*                    field_0x10  (evidence: 0x00536E50, 0x00536E80)
@@ -102,10 +103,12 @@ struct OglRenderer_Fields {
     // +0x45C uint32_t                 field_0x45C  (evidence: 0x00536AB0)
     // +0x460 uint32_t                 field_0x460  (evidence: 0x00536AB0)
     // +0x464 uint8_t                  field_0x464  (evidence: 0x00536D00)
+    // +0x48A uint8_t                  pump_messages_enabled  (evidence: 0x00537950)
     // +0x48C uint32_t                 field_0x48C  (evidence: 0x00536AB0)
     // +0x491 uint8_t                  field_0x491  (evidence: 0x00534350)
     // +0x493 uint8_t                  field_0x493  (evidence: 0x00533100)
-    // +0x498 uint32_t                 field_0x498  (evidence: 0x00533D10)
+    // +0x498 int32_t                  event_index  (evidence: 0x00537950) // CONFLICT: multiple definitions at +0x498
+    // +0x498 uint32_t                 field_0x498  (evidence: 0x00533D10) // CONFLICT: multiple definitions at +0x498
     // +0x49C uint8_t                  field_0x49C  (evidence: 0x005360F0)
 };
 } // namespace lifted_layout

@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/OglRenderer.cpp
 #include "lift_compat.h"
+#include <cstdint>
 
 // [0x00536E80]
 namespace lift_00536E80 {
@@ -1258,3 +1259,48 @@ void __thiscall fn_00533BC0(void* self, uint32_t /*unused*/) {
     ext_00538FA0(base + 0x42C, f0, f1, d0, d1);
 }
 } // namespace lift_00533BC0
+
+// [0x00537950] OglRenderer::vfunc_1_off_8 (78 bytes)
+namespace lift_00537950 {
+// Known callee 0x00537870 (sub_00537870, 213B): called with the OglRenderer object (self - 8).
+extern void ext_00537870(void* self);
+// Known callee 0x00534F30 (sub_00534F30, 552B): called with the OglRenderer object (self - 8).
+extern void ext_00534F30(void* self);
+// Known callee 0x0067AEB0: Unknown::SetEventAtIndex (Signals the event handle stored at the given index of the vector referenced by this+0x0C; invalid index returns FALSE.)
+extern int ext_0067AEB0(void* self, int index);
+// Known callee 0x005331B0: pumpWindowsMessage (Peeks a single Windows message and translates/dispatches it if present.)
+extern void ext_005331B0(void* self);
+// KERNEL32!Sleep import slot (IAT entry at 0x00924248).
+extern int mem_00924248;
+
+// @name OglRenderer::vfunc_1_off_8
+// @class OglRenderer
+// @summary Runs the renderer's pre-loop setup, then, while the running flag at +0x04 is set, pumps window messages (if enabled at +0x48A) and yields via Sleep(0).
+// @field OglRenderer +0x04 uint8_t running_flag
+// @field OglRenderer +0x48A uint8_t pump_messages_enabled
+// @field OglRenderer +0x498 int32_t event_index
+void fn_00537950(void* self) {
+    // self points at the Thread subobject (+0x8) of the OglRenderer; the real object is self - 8.
+    void* obj = static_cast<char*>(self) - 8;
+
+    ext_00537870(obj);
+    ext_00534F30(obj);
+
+    int index = lift_field<int>(self, 0x498);
+    ext_0067AEB0(self, index);
+
+    if (lift_field<uint8_t>(self, 0x04) == 0) {
+        return;
+    }
+
+    using SleepFn = void (*)(uint32_t);
+    SleepFn sleep_fn = reinterpret_cast<SleepFn>(static_cast<uintptr_t>(mem_00924248));
+
+    do {
+        if (lift_field<uint8_t>(self, 0x48A) != 0) {
+            ext_005331B0(obj);
+        }
+        sleep_fn(0);
+    } while (lift_field<uint8_t>(self, 0x04) != 0);
+}
+} // namespace lift_00537950
