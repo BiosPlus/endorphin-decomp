@@ -9447,3 +9447,66 @@ void fn_0050E550(uint8_t* self, uint8_t* container) {
     ext_0053F5F0(self + 0x08, &slot);
 }
 } // namespace lift_0050E550
+
+// [0x0050A800] sub_0050A800 (297 bytes)
+namespace lift_0050A800 {
+// By-value 36-byte heap entry (std::string key at +0x04, float at +0x20).
+struct Entry36 {
+    uint8_t raw[36];
+};
+
+using StrLessFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+using StrAssignFn = void*(__thiscall*)(void* self, const void* src);
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+
+// Known callee 0x00509C90: pushHeapEntry (Sift-up heap insert for 36-byte entries keyed by std::string at +0x04.)
+extern void ext_00509C90(void* first, int32_t hole, int32_t top, Entry36 value);
+// Known callee 0x00508790: ClassName::~ClassName (destroys the std::string at +0x04, then base cleanup.)
+extern void ext_00508790(void* self);
+
+extern int mem_00924EF4;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+
+// @name adjustHeapEntry_0050A800
+// @summary Sift-down heap adjust for 36-byte entries keyed by std::string at +0x04: walks the larger child down to the hole, places the last leaf if needed, then pushes value up via pushHeapEntry.
+// @field Entry36 +0x04 std::string field_0x04
+// @field Entry36 +0x20 float field_0x20
+void fn_0050A800(void* first, int32_t hole, int32_t bottom, Entry36 value) {
+    auto* base = static_cast<uint8_t*>(first);
+    const auto strLess = *reinterpret_cast<StrLessFn*>(&mem_00924EF4);
+    const auto strAssign = *reinterpret_cast<StrAssignFn*>(&mem_00924FDC);
+    const auto strCopy = *reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0);
+    auto entryAt = [&](int32_t i) -> uint8_t* {
+        return base + static_cast<ptrdiff_t>(i) * 36;
+    };
+
+    const int32_t top = hole;
+    int32_t child = hole * 2 + 2;
+
+    if (child < bottom) {
+        do {
+            if (strLess(entryAt(child) + 4, entryAt(child - 1) + 4)) {
+                --child;
+            }
+            strAssign(entryAt(hole) + 4, entryAt(child) + 4);
+            lift_field<float>(entryAt(hole), 0x20) = lift_field<float>(entryAt(child), 0x20);
+            hole = child;
+            child = child * 2 + 2;
+        } while (child < bottom);
+    }
+
+    if (child == bottom) {
+        strAssign(entryAt(hole) + 4, entryAt(bottom - 1) + 4);
+        lift_field<float>(entryAt(hole), 0x20) = lift_field<float>(entryAt(bottom - 1), 0x20);
+        hole = bottom - 1;
+    }
+
+    Entry36 tmp{};
+    strCopy(tmp.raw + 4, value.raw + 4);
+    lift_field<float>(&tmp, 0x20) = lift_field<float>(&value, 0x20);
+
+    ext_00509C90(first, hole, top, tmp);
+    ext_00508790(&value);
+}
+} // namespace lift_0050A800
