@@ -8688,3 +8688,61 @@ extern void* __cdecl fn_005006E0(void* vec, void* self, const char* name1, const
     return target;
 }
 } // namespace lift_005006E0
+
+// [0x00501C50]
+namespace lift_00501C50 {
+extern void __fastcall ext_004BEB50(void* self);
+extern void __fastcall ext_00507EB0(void* self);
+extern void __fastcall ext_006246B0(void* self);
+extern void __fastcall ext_004BE680(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern void __fastcall ext_0065C660(void* self);
+
+extern uint32_t mem_00944314;
+extern uint32_t mem_009442BC;
+extern uint32_t mem_00924FF4;
+
+// @name sub_00501C50
+// @summary Destroys subobjects, owned pointers, ranges, and string fields, then calls base destructors.
+// @field sub_00501C50 +0x00 uint32_t vptr
+// @field sub_00501C50 +0x08 uint32_t vptr_0x08
+// @field sub_00501C50 +0x0C uint8_t field_0x0C
+// @field sub_00501C50 +0x2C uint8_t field_0x2C
+// @field sub_00501C50 +0xA4 uint8_t field_0xA4
+// @field sub_00501C50 +0xE0 uint8_t field_0xE0
+// @field sub_00501C50 +0x110 uint8_t field_0x110
+// @field sub_00501C50 +0x12C uint8_t field_0x12C
+// @field sub_00501C50 +0x13C void* field_0x13C
+// @field sub_00501C50 +0x140 void* field_0x140
+void __fastcall fn_00501C50(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    lift_field<void*>(base, 0x00) = &mem_00944314;
+    lift_field<void*>(base, 0x08) = &mem_009442BC;
+
+    void* obj140 = lift_field<void*>(base, 0x140);
+    if (obj140 != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto vtable = *reinterpret_cast<DeletingDtor**>(obj140);
+        vtable[0](obj140, 1);
+    }
+
+    void* obj13c = lift_field<void*>(base, 0x13C);
+    if (obj13c != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto vtable = *reinterpret_cast<DeletingDtor**>(obj13c);
+        vtable[0](obj13c, 1);
+    }
+
+    ext_006246B0(base + 0x12C);
+
+    using StringDtor = void(__thiscall*)(void*);
+    reinterpret_cast<StringDtor>(mem_00924FF4)(base + 0x110);
+
+    ext_00507EB0(base + 0xE0);
+    ext_004BEB50(base + 0xA4);
+    ext_004BE680(base + 0x2C);
+    ext_0065F440(base + 0x0C);
+    ext_0065F440(base + 0x08);
+    ext_0065C660(base);
+}
+} // namespace lift_00501C50
