@@ -3438,3 +3438,83 @@ uint32_t fn_00805980(uint32_t day, uint32_t month, uint32_t year, uint32_t hour,
     return status;
 }
 } // namespace lift_00805980
+
+// [0x0080AF20] sub_0080AF20 (320 bytes)
+namespace lift_0080AF20 {
+// Known callee 0x00859360: mul64 (Multiplies two 64-bit integers and returns the 64-bit product.)
+extern uint64_t ext_00859360(uint64_t a, uint64_t b);
+// Known callee 0x00852700: udiv64_00852700 (Unsigned 64-bit division N / D returning the 64-bit quotient (args: N.lo, N.hi, D.lo, D.hi).)
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+// Callee 0x0080B130 (not yet lifted): cdecl (day, month, year) -> reference day value
+extern uint32_t fn_0080B130(uint32_t day, uint32_t month, uint32_t year);
+// IAT slot for KERNEL32!FileTimeToSystemTime; the call is replaced by portable calendar math below.
+extern int mem_009242C8;
+
+// Unix FILETIME epoch offset (100ns ticks between 1601-01-01 and 1970-01-01).
+static constexpr uint64_t kFileTimeUnixEpoch = 0x019DB1DED53E8000ULL;
+// Largest FILETIME representable as SYSTEMTIME (end of year 30827).
+static constexpr uint64_t kFileTimeMax = 2650467743999999999ULL;
+
+// @name unixTimeToSystemTimeChecked
+// @summary Converts 64-bit Unix seconds to UTC calendar fields, cross-checks the day against a reference, and zeroes outputs on mismatch.
+uint32_t fn_0080AF20(uint64_t unixSeconds, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear,
+                     uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond) {
+    (void)&mem_009242C8;
+
+    // FILETIME = seconds * 10^7 + Unix epoch offset (wraps like the original 64-bit math).
+    const uint64_t fileTime = ext_00859360(unixSeconds, 10000000ULL) + kFileTimeUnixEpoch;
+    if (fileTime > kFileTimeMax) {
+        return 24; // FileTimeToSystemTime failure path: outputs untouched
+    }
+
+    // FILETIME -> UTC civil date (days since 1601 rebased to 0000-03-01 via civil-from-days).
+    const uint64_t secs1601 = fileTime / 10000000ULL;
+    const uint64_t days1601 = secs1601 / 86400ULL;
+    const uint64_t rem = secs1601 % 86400ULL;
+
+    const int64_t z = static_cast<int64_t>(days1601) + 584694; // 719468 - 134774 (1601->1970)
+    const int64_t era = z / 146097;
+    const int64_t doe = z - era * 146097;
+    const int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    const int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    const int64_t mp = (5 * doy + 2) / 153;
+    const int64_t d = doy - (153 * mp + 2) / 5 + 1;
+    const int64_t m = mp < 10 ? mp + 3 : mp - 9;
+    const int64_t y = yoe + era * 400 + (m <= 2 ? 1 : 0);
+
+    const uint32_t wYear = static_cast<uint32_t>(y) & 0xFFFFu;
+    const uint32_t wMonth = static_cast<uint32_t>(m) & 0xFFFFu;
+    const uint32_t wDay = static_cast<uint32_t>(d) & 0xFFFFu;
+    const uint32_t wHour = static_cast<uint32_t>(rem / 3600) & 0xFFFFu;
+    const uint32_t wMinute = static_cast<uint32_t>((rem % 3600) / 60) & 0xFFFFu;
+    const uint32_t wSecond = static_cast<uint32_t>(rem % 60) & 0xFFFFu;
+
+    *outDay = wDay;
+    *outMonth = wMonth;
+    *outYear = wYear;
+    *outHour = wHour;
+    *outMinute = wMinute;
+    *outSecond = wSecond;
+
+    const uint32_t refDay = fn_0080B130(wDay, wMonth, wYear);
+    const uint64_t quotient = ext_00852700(static_cast<uint32_t>(unixSeconds),
+                                           static_cast<uint32_t>(unixSeconds >> 32),
+                                           86400u, 0u);
+
+    // |low32(quotient) - refDay| (signed abs, as cdq/xor/sub); accept if <= 1.
+    const uint32_t diff = static_cast<uint32_t>(quotient) - refDay;
+    const uint32_t sign = (diff & 0x80000000u) ? 0xFFFFFFFFu : 0u;
+    const uint32_t absDiff = (diff ^ sign) - sign;
+    if (static_cast<int32_t>(absDiff) <= 1) {
+        return 0;
+    }
+
+    *outDay = 0;
+    *outMonth = 0;
+    *outYear = 0;
+    *outHour = 0;
+    *outMinute = 0;
+    *outSecond = 0;
+    return 24;
+}
+} // namespace lift_0080AF20
