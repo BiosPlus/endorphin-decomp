@@ -5357,3 +5357,36 @@ uint32_t __cdecl sub_00696260(const void* str, uint32_t* out_size) {
     return 0;
 }
 } // namespace lift_00696260
+
+// [0x00696700]
+namespace lift_00696700 {
+extern void* mem_00924FA0;
+extern const char mem_0098F650[];
+extern uint8_t* ext_00435D00(void* os, const char* str);
+
+// @name getPairedIndex
+// @summary Maps an index (0..20) and a boolean flag to a paired index (0..23), or logs an error and returns 0 if out of range.
+uint32_t sub_00696700(uint32_t index, uint8_t flag) {
+    if (index > 0x14) {
+        ext_00435D00(mem_00924FA0, mem_0098F650);
+        return 0;
+    }
+    const uint8_t* idx_table = reinterpret_cast<const uint8_t*>(0x00696804);
+    uint8_t case_idx = idx_table[index];
+    switch (case_idx) {
+        case 0:  return flag ? 0 : 21;
+        case 1:  return flag ? 2 : 3;
+        case 2:  return flag ? 4 : 9;
+        case 3:  return flag ? 6 : 7;
+        case 4:  return flag ? 8 : 5;
+        case 5:  return flag ? 10 : 11;
+        case 6:  return flag ? 12 : 17;
+        case 7:  return flag ? 14 : 15;
+        case 8:  return flag ? 16 : 13;
+        case 9:  return flag ? 18 : 19;
+        case 10: return flag ? 20 : 1;
+        case 11: return flag ? 22 : 23;
+        default: return 0;
+    }
+}
+} // namespace lift_00696700
