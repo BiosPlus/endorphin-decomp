@@ -5390,3 +5390,31 @@ uint32_t sub_00696700(uint32_t index, uint8_t flag) {
     }
 }
 } // namespace lift_00696700
+
+// [0x00696820]
+namespace lift_00696820 {
+// @name stringToPairedExtendedChannelIndex
+// @summary Normalizes a channel name string, maps it to an extended channel index, and returns its paired index.
+
+extern void* (__thiscall* mem_00924FE0)(void* self, const void* other);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+void __cdecl ext_006651D0(void* self);
+void* __cdecl ext_00664ED0(void* self);
+void __cdecl ext_00665250(void* str, char ch);
+uint32_t __cdecl ext_00696260(const void* str, uint32_t* out_size);
+uint32_t __cdecl ext_00696700(uint32_t index, uint8_t flag);
+
+uint32_t __cdecl fn_00696820(void* str, uint32_t* out_size, uint8_t flag) {
+    uint8_t local_str[0x1C];
+    mem_00924FE0(local_str, str);
+    ext_006651D0(local_str);
+    ext_00664ED0(local_str);
+    ext_00665250(local_str, 0x52);
+    uint32_t idx = ext_00696260(local_str, out_size);
+    uint32_t result = ext_00696700(idx, flag);
+    mem_00924FF4(local_str);
+    mem_00924FF4(str);
+    return result;
+}
+} // namespace lift_00696820
