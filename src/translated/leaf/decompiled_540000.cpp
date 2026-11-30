@@ -4994,3 +4994,45 @@ void __thiscall fn_00547DC0(void* self, float arg0) {
     reinterpret_cast<Vfn0x44>(vtable[0x44 / sizeof(uintptr_t)])(self);
 }
 } // namespace lift_00547DC0
+
+// [0x00547BA0]
+namespace lift_00547BA0 {
+extern void* __thiscall ext_005CFBE0(void* self);
+extern void ext_0063E042(void);
+extern void* mem_009253C8;
+
+// @name applyCameraViewTransform
+// @summary Applies the camera view transform via glMultMatrixf on an inverted subobject transform or gluLookAt using camera eye, center, and up vectors.
+// @field Camera +0x80 float centerX
+// @field Camera +0x84 float centerY
+// @field Camera +0x88 float centerZ
+// @field Camera +0x90 float upX
+// @field Camera +0x94 float upY
+// @field Camera +0x98 float upZ
+// @field Camera +0xA0 void* field_0xA0
+// @field Camera +0xE8 float eyeX
+// @field Camera +0xEC float eyeY
+// @field Camera +0xF0 float eyeZ
+void __thiscall fn_00547BA0(void* self) {
+    void* obj = lift_field<void*>(self, 0xA0);
+    if (obj != nullptr) {
+        void* mat = ext_005CFBE0(obj);
+        reinterpret_cast<void(__stdcall*)(const float*)>(mem_009253C8)(
+            reinterpret_cast<const float*>(mat));
+        return;
+    }
+
+    double eyeX = static_cast<double>(lift_field<float>(self, 0xE8));
+    double eyeY = static_cast<double>(lift_field<float>(self, 0xEC));
+    double eyeZ = static_cast<double>(lift_field<float>(self, 0xF0));
+    double centerX = static_cast<double>(lift_field<float>(self, 0x80));
+    double centerY = static_cast<double>(lift_field<float>(self, 0x84));
+    double centerZ = static_cast<double>(lift_field<float>(self, 0x88));
+    double upX = static_cast<double>(lift_field<float>(self, 0x90));
+    double upY = static_cast<double>(lift_field<float>(self, 0x94));
+    double upZ = static_cast<double>(lift_field<float>(self, 0x98));
+
+    reinterpret_cast<void(__stdcall*)(double, double, double, double, double, double, double, double, double)>(
+        ext_0063E042)(eyeX, eyeY, eyeZ, centerX, centerY, centerZ, upX, upY, upZ);
+}
+} // namespace lift_00547BA0

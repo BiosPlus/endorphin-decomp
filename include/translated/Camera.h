@@ -33,20 +33,29 @@ struct Camera_Fields {
     // +0x74  float                    field_0x74  (evidence: 0x005490E0)
     // +0x78  float                    field_0x78  (evidence: 0x005490E0)
     // +0x7C  float                    field_0x7C  (evidence: 0x005490E0)
+    // +0x80  float                    centerX  (evidence: 0x00547BA0) // CONFLICT: multiple definitions at +0x80
     // +0x80  float                    field_0x80  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0x80
     // +0x80  float[4]                 field_0x80  (evidence: 0x00549600) // CONFLICT: multiple definitions at +0x80
-    // +0x90  float                    field_0x90  (evidence: 0x005490E0)
-    // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0, 0x00549600)
+    // +0x84  float                    centerY  (evidence: 0x00547BA0)
+    // +0x88  float                    centerZ  (evidence: 0x00547BA0)
+    // +0x90  float                    field_0x90  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0x90
+    // +0x90  float                    upX  (evidence: 0x00547BA0) // CONFLICT: multiple definitions at +0x90
+    // +0x94  float                    upY  (evidence: 0x00547BA0)
+    // +0x98  float                    upZ  (evidence: 0x00547BA0)
+    // +0xA0  void*                    field_0xA0  (evidence: 0x00547AB0, 0x00547BA0, 0x00549600)
     // +0xC8  double                   field_0xC8  (evidence: 0x00548390, 0x00552720)
     // +0xD0  double                   field_0xD0  (evidence: 0x00548390, 0x00552720)
     // +0xD8  float                    field_0xD8  (evidence: 0x005490E0)
     // +0xDC  float                    field_0xDC  (evidence: 0x005490E0)
     // +0xE0  float                    field_0xE0  (evidence: 0x005490E0)
     // +0xE4  float                    field_0xE4  (evidence: 0x005490E0)
+    // +0xE8  float                    eyeX  (evidence: 0x00547BA0) // CONFLICT: multiple definitions at +0xE8
     // +0xE8  float                    field_0xE8  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0xE8
     // +0xE8  float[4]                 field_0xE8  (evidence: 0x00549600) // CONFLICT: multiple definitions at +0xE8
-    // +0xEC  float                    field_0xEC  (evidence: 0x005490E0)
-    // +0xF0  float                    field_0xF0  (evidence: 0x005490E0)
+    // +0xEC  float                    eyeY  (evidence: 0x00547BA0) // CONFLICT: multiple definitions at +0xEC
+    // +0xEC  float                    field_0xEC  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0xEC
+    // +0xF0  float                    eyeZ  (evidence: 0x00547BA0) // CONFLICT: multiple definitions at +0xF0
+    // +0xF0  float                    field_0xF0  (evidence: 0x005490E0) // CONFLICT: multiple definitions at +0xF0
     // +0xF4  float                    field_0xF4  (evidence: 0x005490E0)
     // +0xF8  double                   field_0xF8  (evidence: 0x00552720)
     // +0x154 void*                    field_0x154  (evidence: 0x005D12A0)
