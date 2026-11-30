@@ -6842,3 +6842,135 @@ void* __thiscall fn_00687BF0(void* self, void* arg1, uint32_t arg2, void* arg3, 
     return self;
 }
 } // namespace lift_00687BF0
+
+// [0x0068ACB0]
+namespace lift_0068ACB0 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch (thiscall: self = checked iterator {container, container, cur}).
+extern void __thiscall ext_00427A60(void* iter);
+// Known callee 0x00687BF0: initializes a 44-byte record from element and context fields.
+extern void* __thiscall ext_00687BF0(void* self, void* elem, uint32_t arg1, void* arg2, void* arg3, uint32_t arg4);
+// Known callee 0x0068A0A0: Vector44::push_back (thiscall: self = vector at this+0x130; one stack arg).
+extern void __thiscall ext_0068A0A0(void* self, const void* value);
+
+// Import/data slots used by the original code (kept for differential tests).
+extern uint32_t mem_00925134; // IAT slot: _invalid_parameter_noinfo
+extern uint32_t mem_00924FC0; // IAT slot: std::operator==(const std::string&, const char*)
+extern uint32_t mem_00924FF4; // IAT slot: std::string::~string
+extern uint8_t mem_0098C530;  // .rdata string literal
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t container;
+    uint32_t container_copy;
+    uint32_t cur;
+};
+
+using InvalidParamFn = void(__cdecl*)();
+using StringEqFn = bool(__cdecl*)(const std::string& lhs, const char* rhs);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+template <typename Fn>
+static Fn iat_slot(uint32_t slot_va) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(addr_to_ptr(slot_va)));
+}
+
+static void invalid_param() {
+    iat_slot<InvalidParamFn>(0x00925134u)();
+}
+
+// @name Unknown::appendMatchingRecords_0068ACB0
+// @class Unknown
+// @summary Walks a checked element range in arg (begin at arg+0x28, end at arg+0x2C); for each element whose string at +0x04 equals the literal at 0x0098C530, builds a 44-byte record via 0x00687BF0, appends it to this+0x130 via 0x0068A0A0, destroys the temporary string at +0x10, and tracks the first u32 of the last appended record.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x130 uint8_t field_0x130
+void __thiscall fn_0068ACB0(void* self, void* arg) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FF4;
+    (void)&mem_0098C530;
+
+    uint8_t* range = static_cast<uint8_t*>(arg) + 0x24;
+    const uint32_t range_addr = ptr_to_addr(range);
+
+    uint32_t begin = lift_field<uint32_t>(range, 4);
+    if (!(begin <= lift_field<uint32_t>(range, 8))) {
+        invalid_param();
+    }
+
+    CheckedIter iter{range_addr, range_addr, begin};
+    uint32_t last_first_u32 = 0;
+
+    for (;;) {
+        ext_00427A60(&iter);
+
+        uint32_t end_cur = lift_field<uint32_t>(range, 8);
+        if (!(lift_field<uint32_t>(range, 4) <= end_cur)) {
+            invalid_param();
+        }
+
+        CheckedIter end_iter{range_addr, range_addr, end_cur};
+        ext_00427A60(&end_iter);
+
+        uint32_t cont = iter.container_copy;
+        if (cont == 0 || cont != end_iter.container_copy) {
+            invalid_param();
+        }
+
+        uint32_t cur = iter.cur;
+        if (cur >= end_iter.cur) {
+            break;
+        }
+
+        if (cont == 0) {
+            invalid_param();
+        }
+        uint8_t* cont_ptr = static_cast<uint8_t*>(addr_to_ptr(cont));
+        if (!(cur < lift_field<uint32_t>(cont_ptr, 8))) {
+            invalid_param();
+        }
+
+        uint32_t elem_addr = *reinterpret_cast<uint32_t*>(addr_to_ptr(cur));
+        uint8_t* elem_ptr = static_cast<uint8_t*>(addr_to_ptr(elem_addr));
+        const std::string& elem_str = *reinterpret_cast<const std::string*>(elem_ptr + 0x04);
+
+        const char* target_str = reinterpret_cast<const char*>(&mem_0098C530);
+        if (iat_slot<StringEqFn>(0x00924FC0u)(elem_str, target_str)) {
+            alignas(4) uint8_t record[44]{};
+            uint32_t arg1 = lift_field<uint32_t>(self, 0x04);
+            uint8_t* arg2 = static_cast<uint8_t*>(self) + 0x10;
+            ext_00687BF0(record, elem_ptr, arg1, arg2, self, last_first_u32);
+
+            uint8_t* vec = static_cast<uint8_t*>(self) + 0x130;
+            ext_0068A0A0(vec, record);
+
+            iat_slot<StringDtorFn>(0x00924FF4u)(record + 0x10);
+
+            uint32_t vec_end = lift_field<uint32_t>(vec, 8);
+            if (!(lift_field<uint32_t>(vec, 4) <= vec_end)) {
+                invalid_param();
+            }
+            uint32_t last_elem = vec_end - 0x2Cu;
+            if (last_elem > lift_field<uint32_t>(vec, 8) || last_elem < lift_field<uint32_t>(vec, 4)) {
+                invalid_param();
+            }
+            if (!(last_elem < lift_field<uint32_t>(vec, 8))) {
+                invalid_param();
+            }
+            last_first_u32 = *reinterpret_cast<uint32_t*>(addr_to_ptr(last_elem));
+        }
+
+        if (!(iter.cur < lift_field<uint32_t>(cont_ptr, 8))) {
+            invalid_param();
+        }
+        iter.cur += 4;
+    }
+}
+} // namespace lift_0068ACB0
