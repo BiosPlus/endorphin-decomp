@@ -22,3 +22,23 @@ void fn_0041D010(void* self, uint32_t arg0, uint32_t arg1) {
 
 } // namespace lift_0041D010
 } // namespace lift_0041D010
+
+// [0x0041DAA0]
+namespace lift_0041DAA0 {
+// @name Properties::PropertiesControl::vfunc_81
+// @class Properties::PropertiesControl
+// @summary Looks up an item by ID via findItemByIdInArray and, if found, delegates to sub_0041D090 on delegate_0x1A0.
+// @field Properties::PropertiesControl +0x1A0 void* delegate_0x1A0
+
+extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId);
+extern uint8_t __thiscall ext_0041D090(void* self, void* item);
+
+extern uint8_t __thiscall fn_0041DAA0(void* self, uint32_t targetId) {
+    void* item = ext_006A89B0(self, targetId);
+    if (item == nullptr) {
+        return 0;
+    }
+    void* delegate = lift_field<void*>(self, 0x1A0);
+    return ext_0041D090(delegate, item);
+}
+} // namespace lift_0041DAA0

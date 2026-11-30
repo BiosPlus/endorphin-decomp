@@ -10,6 +10,6 @@
 // Recovered field layout for Properties::PropertiesControl:
 namespace lifted_layout {
 struct Properties_PropertiesControl_Fields {
-    // +0x1A0 void*                    delegate_0x1A0  (evidence: 0x0041CFB0, 0x0041CFC0, 0x0041CFD0, 0x0041D010, 0x0041DD20, 0x0041DD30)
+    // +0x1A0 void*                    delegate_0x1A0  (evidence: 0x0041CFB0, 0x0041CFC0, 0x0041CFD0, 0x0041D010, 0x0041DAA0, 0x0041DD20, 0x0041DD30)
 };
 } // namespace lifted_layout
