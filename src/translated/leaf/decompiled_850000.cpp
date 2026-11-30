@@ -3694,3 +3694,65 @@ void __cdecl fn_0085FE90(const uint8_t* packet, uint32_t /*unused*/, const uint8
     reinterpret_cast<sleep_fn>(mem_00924248)(1);
 }
 } // namespace lift_0085FE90
+
+// [0x0085DE20] sub_0085DE20 (272 bytes)
+namespace lift_0085DE20 {
+extern int mem_00AB990C;
+extern int mem_00AB9910;
+extern int mem_00AB9B20;
+extern int mem_00AB9B24;
+extern int mem_00AB9F30;
+extern int mem_00AB9F34;
+
+// @name Config::clampAndSyncTimingPair_0085DE20
+// @summary Clamps two pairs of timing globals into range and seeds zero-valued secondary slots from the primary values.
+void fn_0085DE20(void* self) {
+    (void)self;
+
+    // Primary pair A: range [2..60] (values below 1 become 2).
+    int a = mem_00AB990C;
+    if (a < 1) a = 2;
+    mem_00AB990C = a;
+    if (a > 60) a = 60;
+    mem_00AB990C = a;
+
+    // Primary pair B: range [1..30].
+    int b = mem_00AB9910;
+    if (b < 1) b = 1;
+    mem_00AB9910 = b;
+    if (b > 30) b = 30;
+    mem_00AB9910 = b;
+
+    // Secondary slot 1 (seeded from A when zero), range [1..60].
+    int s1 = mem_00AB9B20;
+    if (s1 == 0) s1 = a;
+    mem_00AB9B20 = s1;
+    if (s1 < 1) s1 = 1;
+    mem_00AB9B20 = s1;
+    if (s1 > 60) mem_00AB9B20 = 60;
+
+    // Secondary slot 2 (seeded from B when zero), range [1..30].
+    int s2 = mem_00AB9B24;
+    if (s2 == 0) s2 = b;
+    mem_00AB9B24 = s2;
+    if (s2 < 1) s2 = 1;
+    mem_00AB9B24 = s2;
+    if (s2 > 30) mem_00AB9B24 = 30;
+
+    // Tertiary slot 1 (seeded from A when zero), range [1..60].
+    int t1 = mem_00AB9F30;
+    if (t1 == 0) t1 = a;
+    mem_00AB9F30 = t1;
+    if (t1 < 1) t1 = 1;
+    mem_00AB9F30 = t1;
+    if (t1 > 60) mem_00AB9F30 = 60;
+
+    // Tertiary slot 2 (seeded from B when zero), range [1..30].
+    int t2 = mem_00AB9F34;
+    if (t2 == 0) t2 = b;
+    mem_00AB9F34 = t2;
+    if (t2 < 1) t2 = 1;
+    mem_00AB9F34 = t2;
+    if (t2 > 30) mem_00AB9F34 = 30;
+}
+} // namespace lift_0085DE20
