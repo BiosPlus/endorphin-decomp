@@ -188,6 +188,7 @@ struct Unknown_Fields {
     // +0x0   float                    r  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 rangeBegin  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float* field_0x00 (pointer to the float value to read)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    record  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  records  (evidence: 0x008635C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 selector  (evidence: 0x007155B0, 0x0071A790) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    self  (evidence: 0x00493EE0, 0x0067C940, 0x00700FA0) // CONFLICT: multiple definitions at +0x0
@@ -328,6 +329,7 @@ struct Unknown_Fields {
     // +0x4   char*                    buffer  (evidence: 0x00710FE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 cachedChild  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (object whose vtable slot 43 receives the forwarded call)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t (*)(void*)      callback  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    callback  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      capacity  (evidence: 0x00564530) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* next (next node in chain)  (evidence: 0x006FACA0) // CONFLICT: multiple definitions at +0x4

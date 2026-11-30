@@ -3133,3 +3133,90 @@ uint32_t fn_0080D6E0(void* a1, void* a2, uint32_t a3, uint32_t* out) {
     return static_cast<uint32_t>(status);
 }
 } // namespace lift_0080D6E0
+
+// [0x0080C7E0] sub_0080C7E0 (352 bytes)
+namespace lift_0080C7E0 {
+// Known callee 0x008596E0: sub_008596E0 (Auto-lifted identical-shape clone of 0x0079AF40 (AllocGlobalMemory).)
+extern uint32_t ext_008596E0(uint32_t size);
+// Known callee 0x0085B2E0: Unknown::allocRecordForSource (Resolves a source pointer through ext_0086CCC0, allocates a record sized by ext_008599F0, rebuilds it via ext_0086D110, and on rebuild failure frees it via ext_00859E90 and returns 0; otherwise returns the record (or 0 if allocation failed).)
+extern uint32_t ext_0085B2E0(uint32_t self);
+// Known callee 0x008596F0: LocalResize (Resize a LocalAlloc'd block (LocalReAlloc, LMEM_MOVEABLE); free it if size is 0; allocate if ptr is NULL.)
+extern uint32_t ext_008596F0(uint32_t hMem, uint32_t uBytes);
+// Known callee 0x00859780: copyMemoryDwordThenBytes (Copies n bytes from src to dst (whole dwords first, then remaining bytes) and returns dst.)
+extern uint32_t ext_00859780(uint32_t dst, uint32_t src, uint32_t n);
+// Known callee 0x00859E90: Unknown::destroyTaggedNode (Frees a type-tagged node. Tag 1 frees the +0x04 child (unless flag bit 1 is set) and the node; tag 2 frees each 16-byte element's +0x04 pointer (unless its flag bit 0 is set) and the element array at +0x08, then the node; tag 3 recursively destroys the +0x04 child, relinks the +0x08/+0x0c pointers, and frees the node; any other tag just frees the node.)
+extern void ext_00859E90(uint32_t record);
+// Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
+extern uint32_t ext_00859730(uint32_t hMem);
+extern uint32_t mem_00B73C90;  // registry count
+extern uint32_t mem_00B73C94;  // registry array (32-bit address of uint32_t[count])
+
+static inline void* addr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static inline uint32_t& word(uint32_t base, uint32_t index) {
+    return reinterpret_cast<uint32_t*>(addr(base))[index];
+}
+
+// @name registerRecordWithCallback
+// @class Unknown
+// @summary Allocates a 8-byte node holding a record (from arg1) and a callback (arg2), appends it to the global registry, invokes the callback with a zeroed 12-byte context, and on success returns the node after removing any other registry entries equal to it; on failure unwinds and returns 0.
+// @field Unknown +0x00 void* record
+// @field Unknown +0x04 uint32_t (*)(void*) callback
+uint32_t fn_0080C7E0(uint32_t arg1, uint32_t arg2) {
+    uint32_t node = ext_008596E0(8);
+    if (node == 0) {
+        return 0;
+    }
+    word(node, 1) = arg2;
+
+    uint32_t record = ext_0085B2E0(arg1);
+    word(node, 0) = record;
+    if (record == 0) {
+        ext_00859730(node);
+        return 0;
+    }
+
+    uint32_t count = mem_00B73C90;
+    uint32_t grown = ext_008596F0(mem_00B73C94, count * 4 + 4);
+    if (grown == 0) {
+        ext_00859E90(word(node, 0));
+        ext_00859730(node);
+        return 0;
+    }
+    mem_00B73C94 = grown;
+    word(grown, count) = node;
+    mem_00B73C90 = mem_00B73C90 + 1;
+
+    uint32_t ctx[3] = {0, 0, 0};
+    using CallbackFn = uint32_t (*)(void*);
+    CallbackFn cb = reinterpret_cast<CallbackFn>(static_cast<uintptr_t>(word(node, 1)));
+    uint32_t cbResult = cb(ctx);
+    if (cbResult == 0) {
+        return node;
+    }
+
+    uint32_t i = 0;
+    while (i < mem_00B73C90) {
+        if (word(mem_00B73C94, i) == node) {
+            uint32_t cur = mem_00B73C90;
+            uint32_t n = cur - i - 1;
+            ext_00859780(mem_00B73C94 + i * 4, mem_00B73C94 + i * 4 + 4, n);
+
+            mem_00B73C90 = mem_00B73C90 - 1;
+            uint32_t newCount = mem_00B73C90;
+            uint32_t shrunk = ext_008596F0(mem_00B73C94, newCount * 4);
+            if (shrunk != 0 || mem_00B73C90 == 0) {
+                mem_00B73C94 = shrunk;
+            }
+
+            ext_00859E90(word(node, 0));
+            ext_00859730(node);
+            node = 0;
+        }
+        i++;
+    }
+    return node;
+}
+} // namespace lift_0080C7E0
