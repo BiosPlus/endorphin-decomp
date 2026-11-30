@@ -3732,3 +3732,55 @@ int fn_00537430(void* self, const char* windowTitle, int clientWidth, int client
     return 1;
 }
 } // namespace lift_00537430
+
+// [0x0053C720]
+namespace lift_0053C720 {
+// @name drawWireframeBoxOrLine
+// @summary Draws a wireframe box or line segment using OpenGL immediate mode
+
+extern void (__stdcall *mem_00925488)(void);
+extern void (__stdcall *mem_0092552C)(void);
+extern void (__stdcall *mem_00925490)(uint32_t mode);
+extern void (__stdcall *mem_0092548C)(float x, float y, float z);
+
+struct Vec3f {
+    float x;
+    float y;
+    float z;
+};
+
+static inline void emitVertex(const Vec3f& v) {
+    mem_0092548C(v.y, v.z, v.x);
+}
+
+void __stdcall sub_0053C720(const Vec3f* verts, int32_t count, const Vec3f* origin, bool lineOnly) {
+    if (lineOnly) {
+        mem_00925490(1); // GL_LINES
+        mem_0092548C(0.0f, 0.0f, 0.0f);
+        emitVertex(*origin);
+        mem_00925488();
+        mem_0092552C();
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        emitVertex(verts[i]);
+        emitVertex(*origin);
+    }
+
+    const Vec3f* quad = verts + 2;
+    for (int32_t i = 0; i < 4; ++i) {
+        int32_t nextIdx = (i + 1 <= 3) ? (i + 1) : 0;
+        emitVertex(quad[i]);
+        emitVertex(quad[nextIdx]);
+    }
+
+    emitVertex(quad[0]);
+    emitVertex(quad[2]);
+    emitVertex(quad[1]);
+    emitVertex(quad[3]);
+
+    mem_00925488();
+    mem_0092552C();
+}
+} // namespace lift_0053C720
