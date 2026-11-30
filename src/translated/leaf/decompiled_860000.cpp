@@ -2146,3 +2146,72 @@ uint16_t fn_00861DF0(uint32_t arg) {
     }
 }
 } // namespace lift_00861DF0
+
+// [0x00860870]
+namespace lift_00860870 {
+// @name initBroadcastSocket
+// @summary Initializes a UDP broadcast socket, binds it to any port, records the assigned port, and enables SO_BROADCAST.
+
+
+extern uint32_t mem_00AB987C;
+extern uint32_t mem_00AB9880;
+extern uint32_t mem_00AB9884;
+extern uint32_t mem_00BC5C20;
+extern uint16_t mem_00BC63E0;
+extern uint16_t mem_00BC63E2;
+extern uint32_t mem_00BC63E4;
+
+using fn_socket_t = int32_t(__stdcall*)(int32_t af, int32_t type, int32_t protocol);
+using fn_bind_t = int32_t(__stdcall*)(int32_t s, const void* name, int32_t namelen);
+using fn_getsockname_t = int32_t(__stdcall*)(int32_t s, void* name, int32_t* namelen);
+using fn_ntohs_t = uint16_t(__stdcall*)(uint16_t netshort);
+using fn_setsockopt_t = int32_t(__stdcall*)(int32_t s, int32_t level, int32_t optname, const void* optval, int32_t optlen);
+
+extern uint32_t mem_00BC70E4; // socket
+extern uint32_t mem_00BC6724; // bind
+extern uint32_t mem_00BC70EC; // getsockname
+extern uint32_t mem_00BC6728; // ntohs
+extern uint32_t mem_00BC70C0; // setsockopt
+
+int32_t sub_00860870() {
+    int32_t optval = 1;
+    if (mem_00AB987C != 0) {
+        return 1;
+    }
+
+    mem_00AB9880 = 0;
+
+    auto p_socket = reinterpret_cast<fn_socket_t>(static_cast<uintptr_t>(mem_00BC70E4));
+    int32_t sock = p_socket(2, 2, 0);
+    mem_00BC5C20 = static_cast<uint32_t>(sock);
+    if (sock == -1) {
+        return 0;
+    }
+
+    mem_00BC63E2 = 0;
+    mem_00BC5C20 = static_cast<uint32_t>(sock);
+    mem_00BC63E0 = 2;
+    mem_00BC63E4 = 0;
+
+    auto p_bind = reinterpret_cast<fn_bind_t>(static_cast<uintptr_t>(mem_00BC6724));
+    if (p_bind(sock, &mem_00BC63E0, 16) == -1) {
+        return 0;
+    }
+
+    uint8_t name[16] = {};
+    int32_t namelen = 16;
+    auto p_getsockname = reinterpret_cast<fn_getsockname_t>(static_cast<uintptr_t>(mem_00BC70EC));
+    p_getsockname(static_cast<int32_t>(mem_00BC5C20), name, &namelen);
+
+    uint16_t net_port = *reinterpret_cast<uint16_t*>(name + 2);
+    auto p_ntohs = reinterpret_cast<fn_ntohs_t>(static_cast<uintptr_t>(mem_00BC6728));
+    *reinterpret_cast<uint16_t*>(&mem_00AB9884) = p_ntohs(net_port);
+
+    auto p_setsockopt = reinterpret_cast<fn_setsockopt_t>(static_cast<uintptr_t>(mem_00BC70C0));
+    p_setsockopt(static_cast<int32_t>(mem_00BC5C20), 0xFFFF, 0x20, &optval, 4);
+
+    mem_00AB9880 = 1;
+    mem_00AB987C = 1;
+    return 1;
+}
+} // namespace lift_00860870
