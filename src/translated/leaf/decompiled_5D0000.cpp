@@ -4047,3 +4047,41 @@ extern void __thiscall fn_005DC890(void* self) {
     ext_005DC430(lift_field<void*>(self, 0x44), self);
 }
 } // namespace lift_005DC890
+
+// [0x005DC7D0]
+namespace lift_005DC7D0 {
+// @name sub_005DC7D0
+// @summary Allocates and initializes an 8-byte handler object at field_0x44, loads it with this, and forwards fields 0x20, 0x24, and 0x2C.
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x44 void* field_0x44
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_005D1480(void* self, uint32_t arg);
+extern void __thiscall ext_005D9F30(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_005D9F90(void* self, void* arg);
+extern void __thiscall ext_005DA110(void* self, uint32_t arg);
+extern void __thiscall ext_005DA130(void* self, uint32_t arg);
+extern void __thiscall ext_005DA150(void* self, float arg);
+
+extern void __thiscall fn_005DC7D0(void* self) {
+    void* obj = ext_006A5C62(0x8);
+    void* new_obj = obj ? ext_005D1480(obj, static_cast<uint32_t>(ext_00594000() + 0x1c8)) : nullptr;
+
+    void* old_obj = lift_field<void*>(self, 0x44);
+    if (new_obj != old_obj && old_obj != nullptr) {
+        ext_005D9F30(old_obj);
+        ext_006A5C5C(old_obj);
+    }
+
+    lift_field<void*>(self, 0x44) = new_obj;
+    ext_005D9F90(new_obj, self);
+    ext_005DA110(lift_field<void*>(self, 0x44), lift_field<uint32_t>(self, 0x20));
+    ext_005DA130(lift_field<void*>(self, 0x44), lift_field<uint32_t>(self, 0x24));
+    ext_005DA150(lift_field<void*>(self, 0x44), lift_field<float>(self, 0x2c));
+}
+} // namespace lift_005DC7D0
