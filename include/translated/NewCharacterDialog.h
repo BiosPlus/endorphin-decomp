@@ -11,8 +11,15 @@
 namespace lifted_layout {
 struct NewCharacterDialog_Fields {
     // +0x0   void*                    vtable  (evidence: 0x0040E040)
+    // +0x84  void*                    field_0x84  (evidence: 0x0040D290)
+    // +0xA4  void*                    field_0xA4  (evidence: 0x0040D290)
+    // +0xE8  void*                    field_0xE8  (evidence: 0x0040D290)
+    // +0x13C void*                    field_0x13C  (evidence: 0x0040D290)
+    // +0x1B0 void*                    field_0x1B0  (evidence: 0x0040D290)
+    // +0x340 void*                    field_0x340  (evidence: 0x0040D290)
+    // +0x360 void*                    field_0x360  (evidence: 0x0040D290)
     // +0x3B4 void*                    field_0x3b4  (evidence: 0x0040B7B0)
-    // +0x428 void*                    field_0x428  (evidence: 0x0040B7B0)
-    // +0x49C uint8_t                  field_0x49C  (evidence: 0x0040B780)
+    // +0x428 void*                    field_0x428  (evidence: 0x0040B7B0, 0x0040D290)
+    // +0x49C uint8_t                  field_0x49C  (evidence: 0x0040B780, 0x0040D290)
 };
 } // namespace lifted_layout

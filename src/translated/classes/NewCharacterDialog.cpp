@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/NewCharacterDialog.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
 
-// [0x0040B780] NewCharacterDialog::vfunc_91 (42 bytes)
+#include <string>
 namespace lift_0040B780 {
 extern void ext_0040A940(void* self);
 extern void ext_0040F230(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
@@ -77,3 +79,103 @@ void __thiscall fn_0040E800(void* self) {
     ext_0040E7C0(reinterpret_cast<uintptr_t>(self));
 }
 } // namespace lift_0040E800
+
+// [0x0040D290]
+namespace lift_0040D290 {
+// @name NewCharacterDialog::vfunc_90
+// @class NewCharacterDialog
+// @summary Updates dialog control enabled states and list box selection based on child state, selected asset existence, and file validity.
+// @field NewCharacterDialog +0x84 void* field_0x84
+// @field NewCharacterDialog +0xA4 void* field_0xA4
+// @field NewCharacterDialog +0xE8 void* field_0xE8
+// @field NewCharacterDialog +0x13C void* field_0x13C
+// @field NewCharacterDialog +0x1B0 void* field_0x1B0
+// @field NewCharacterDialog +0x340 void* field_0x340
+// @field NewCharacterDialog +0x360 void* field_0x360
+// @field NewCharacterDialog +0x428 void* field_0x428
+// @field NewCharacterDialog +0x49C uint8_t field_0x49C
+
+extern void ext_0040CAA0(void* self);
+extern bool ext_0040B860(void* self);
+extern void ext_006A5FDA(void* self, int enable);
+extern void* ext_0040C6F0(void* self, void* out);
+extern uint8_t ext_0040B010(void* self, const void* arg0, int arg1);
+extern bool ext_0040B880(void* self);
+extern uint8_t ext_0040C380(void* self);
+extern int ext_006629B0(void* self);
+
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_00AC85AC; // global std::string
+extern uintptr_t mem_00924FC4; // MSVCP80!std::operator==
+extern uintptr_t mem_00924FF4; // MSVCP80!std::string::~string
+
+static inline intptr_t call_send_message_a(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+    using fn_t = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    return reinterpret_cast<fn_t>(mem_00925694)(hwnd, msg, wp, lp);
+}
+
+static inline void* offset_ptr(void* base, ptrdiff_t offset) {
+    return static_cast<uint8_t*>(base) + offset;
+}
+
+void fn_0040D290(void* self) {
+    ext_0040CAA0(self);
+
+    bool hasChild = ext_0040B860(self);
+    int childEnable = hasChild ? 1 : 0;
+
+    ext_006A5FDA(offset_ptr(self, 0x84), childEnable);
+    ext_006A5FDA(offset_ptr(self, 0xE8), childEnable);
+    ext_006A5FDA(offset_ptr(self, 0x13C), childEnable);
+
+    void* hwndList = lift_field<void*>(self, 0xA4);
+    if (!hasChild) {
+        call_send_message_a(hwndList, 0x186, static_cast<uintptr_t>(-1), 0);
+    } else {
+        if (call_send_message_a(hwndList, 0x188, 0, 0) == -1) {
+            if (call_send_message_a(hwndList, 0x18B, 0, 0) >= 2) {
+                call_send_message_a(hwndList, 0x186, 1, 0);
+            }
+        }
+    }
+
+    std::string selText;
+    ext_0040C6F0(self, &selText);
+
+    using eq_fn_t = bool(__cdecl*)(const std::string*, const std::string*);
+    bool isDefault = reinterpret_cast<eq_fn_t>(mem_00924FC4)(
+        &selText, reinterpret_cast<const std::string*>(&mem_00AC85AC));
+
+    bool exists1 = ext_0040B010(self, &selText, 1) != 0;
+    bool missing0 = exists1 && (ext_0040B010(self, &selText, 0) == 0);
+    bool canUse = !isDefault && !missing0;
+
+    ext_006A5FDA(offset_ptr(self, 0x428), canUse ? 1 : 0);
+
+    bool ok = canUse && ext_0040B880(self);
+    int okEnable = ok ? 1 : 0;
+    ext_006A5FDA(offset_ptr(self, 0x360), okEnable);
+    ext_006A5FDA(offset_ptr(self, 0x49C), okEnable);
+
+    bool listOk = ext_0040C380(self) != 0;
+    uint8_t fileOk = static_cast<uint8_t>(ext_006629B0(offset_ptr(self, 0x340)));
+
+    int finalEnable = 0;
+    if (hasChild) {
+        if (ok) {
+            finalEnable = (listOk && fileOk != 0) ? 1 : 0;
+        } else {
+            finalEnable = listOk ? 1 : 0;
+        }
+    } else {
+        if (ok) {
+            finalEnable = static_cast<int>(fileOk);
+        } else {
+            finalEnable = 0;
+        }
+    }
+
+    ext_006A5FDA(offset_ptr(self, 0x1B0), finalEnable);
+    (void)mem_00924FF4;
+}
+} // namespace lift_0040D290
