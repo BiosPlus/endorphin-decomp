@@ -4327,3 +4327,62 @@ void fn_006E6C30(void* self, double* outX, double* outY, double* outZ) {
     *outZ = buf[2];
 }
 } // namespace lift_006E6C30
+
+// [0x006E5590]
+namespace lift_006E5590 {
+// @name Unknown::computeTimeRange
+// @class Unknown
+// @summary Recursively computes the minimum and maximum 64-bit time bounds across this node, its children, and its linked node.
+
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern int32_t __fastcall ext_006CD320(void* self);
+
+extern bool __thiscall fn_006E5590(void* self, int64_t* minTime, int64_t* maxTime) {
+    bool found = false;
+
+    void* track = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DEEC0(self))));
+    if (track != nullptr && ext_006CA6A0(track) != 0) {
+        uint32_t tmpPair[2];
+
+        void* firstEntry = ext_006CA020(track, 0);
+        ext_006C9F00(firstEntry, tmpPair);
+        int64_t firstTime = static_cast<int64_t>((static_cast<uint64_t>(tmpPair[1]) << 32) | tmpPair[0]);
+        if (firstTime < *minTime) {
+            *minTime = firstTime;
+        }
+
+        int32_t count = ext_006CA6A0(track);
+        void* lastEntry = ext_006CA020(track, count - 1);
+        ext_006C9F00(lastEntry, tmpPair);
+        int64_t lastTime = static_cast<int64_t>((static_cast<uint64_t>(tmpPair[1]) << 32) | tmpPair[0]);
+        if (lastTime > *maxTime) {
+            *maxTime = lastTime;
+        }
+
+        found = true;
+    }
+
+    using GetChildCountFn = int32_t(__thiscall*)(void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+    auto** vtable = *reinterpret_cast<void***>(self);
+    int32_t childCount = reinterpret_cast<GetChildCountFn>(vtable[0x14 / 4])(self);
+    for (int32_t i = 0; i < childCount; ++i) {
+        void* child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4])(self, i);
+        if (fn_006E5590(child, minTime, maxTime)) {
+            found = true;
+        }
+    }
+
+    void* linked = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(self))));
+    if (linked != nullptr) {
+        if (fn_006E5590(linked, minTime, maxTime)) {
+            found = true;
+        }
+    }
+
+    return found;
+}
+} // namespace lift_006E5590
