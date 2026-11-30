@@ -6555,3 +6555,19 @@ extern void __fastcall fn_006D03E0(void* self, void* /*edx*/, uint32_t mask, int
     ext_006D03D0(self);
 }
 } // namespace lift_006D03E0
+
+// [0x006D6CF0]
+namespace lift_006D6CF0 {
+// @name Unknown::resetAndSetString0x5C
+// @class Unknown
+// @summary Resets flags and subobject state, then assigns a C string to the subobject at offset 0x5C.
+
+
+extern void ext_006D6CB0(void* ecx);
+extern uint8_t ext_006D5AD0(void* ecx, const char* s);
+
+extern uint8_t __thiscall fn_006D6CF0(void* ecx, const char* s) {
+    ext_006D6CB0(ecx);
+    return ext_006D5AD0(ecx, s);
+}
+} // namespace lift_006D6CF0
