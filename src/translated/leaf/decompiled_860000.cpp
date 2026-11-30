@@ -2732,3 +2732,68 @@ void fn_0086BE10(void) {
     }
 }
 } // namespace lift_0086BE10
+
+// [0x0086B700]
+namespace lift_0086B700 {
+// @name copyOrRepackWords_0086B700
+// @summary If mode == 0x13D copy 10 dwords src->dst; otherwise pack src[0..9] into a 21-dword scratch shifted by (mode & 31) and write dst[0..9] = scratch[i+11] ^ mask, with dst[0] masked to 0x0FFFFFFF.
+// cdecl: arg0 = src (uint32[10]), arg1 = mode, arg2 = dst (uint32[10])
+void copyOrRepackWords_0086B700(const uint32_t* src, uint32_t mode, uint32_t* dst) {
+    if (mode == 0x13Du) {
+        for (int i = 0; i <= 9; ++i) {
+            dst[i] = src[i];
+        }
+        return;
+    }
+
+    uint32_t L[21];
+    for (int i = 0; i <= 20; ++i) {
+        L[i] = 0;
+    }
+
+    const uint16_t q = static_cast<uint16_t>(mode >> 5);
+    const uint32_t r = mode & 0x1Fu;
+    const int s0 = static_cast<int16_t>(20 - static_cast<int>(q));
+
+    if (r != 0) {
+        // Bit-shift path: each src word spills into two adjacent scratch slots.
+        int s = s0;
+        for (int k = 9; k >= 0; --k) {
+            const int idx = s;
+            s = s - 1;
+            L[idx] |= src[k] << r;
+            L[s] |= src[k] >> (32u - r);
+        }
+    } else {
+        // Word-aligned path: plain copy of src[9..0] downward from s0.
+        int s = s0;
+        for (int k = 9; k >= 0; --k) {
+            L[s] |= src[k];
+            s = s - 1;
+        }
+    }
+
+    // Tail: combine scratch entries with a 3-bit left shift / 29-bit right shift.
+    const int qs = static_cast<int16_t>(q);
+    const uint32_t cnt = 20u - static_cast<uint32_t>(qs);
+    if (cnt <= 20u) {
+        int s = 20;
+        int d = 11;
+        do {
+            const int s_old = s;
+            const int d_old = d;
+            const uint32_t v = (L[d_old] >> 29) | L[s_old];
+            L[s_old] = (L[d_old - 1] << 3) | v;
+            s = s_old - 1;
+            d = d_old - 1;
+        } while (static_cast<uint32_t>(s) >= cnt);
+    }
+
+    // Output: dst[i] = scratch[i + 11] XOR mask, mask = all-ones if bit 28 of scratch[11] is set.
+    const uint32_t mask = (L[11] & 0x10000000u) ? 0xFFFFFFFFu : 0u;
+    for (int i = 0; i <= 9; ++i) {
+        dst[i] = L[i + 11] ^ mask;
+    }
+    dst[0] &= 0x0FFFFFFFu;
+}
+} // namespace lift_0086B700
