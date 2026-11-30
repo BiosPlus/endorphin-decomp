@@ -811,3 +811,81 @@ void* fn_00534E10(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
     return obj;
 }
 } // namespace lift_00534E10
+
+// [0x00534450] OglRenderer::vfunc_97 (281 bytes)
+namespace lift_00534450 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x0053C910: Unknown::initDerivedWithSubobject_0053C910 (Base-initializes self via 0x0053B240, installs two vtable pointers, calls 0x00537E50 on the subobject at +0x40, and clears the int at +0x5C.)
+extern void* __thiscall ext_0053C910(void* self);
+// Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
+extern void* __thiscall ext_0052AD00(void* self, const void* key);
+// Known callee 0x0053B040: Unknown::SwapPendingObject (Allocates an 8-byte object (vtable 0x009553F4, tag -1), swaps it into this+0x38)
+extern void __thiscall ext_0053B040(void* self, void* arg);
+// Known callee 0x005B3500: Unknown::ctor_005B3500 (Runs ext_00661980 on this, sets flag +0x04, installs vtable 0x0095F88C, zeroes +0x0C/+0x48, default-constructs a std::string at +0x28, and zeroes the float block +0x10..+0x24.)
+extern void* __thiscall ext_005B3500(void* self);
+// Known callee 0x00532E40: sub_00532E40 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
+extern void __thiscall ext_00532E40(void* self, void* arg);
+// Known callee 0x00532E90: Unknown::lookupAndBuild_00532E90 (Allocates a 0x20-byte object; if non-null, looks up a fixed key in the SearchableMap at self+0x300 and initialises the object with the result. Always runs the post-step on self and returns the object (null when arg is null or allocation fails).)
+extern void* __thiscall ext_00532E90(void* self, void* arg);
+// Known callee 0x005B1870: Geometry::~Geometry (Destructor: sets the Geometry vptr, destroys the embedded std::string at +0x28, deletes the object at +0x0C through its virtual deleting destructor (slot 0) if non-null, then runs the base-class teardown ext_0065F440.)
+extern void __thiscall ext_005B1870(void* self);
+
+// MSVCP80 imports, called through their IAT slots (see asm: call dword ptr [0x924fe4] / [0x924ff4]).
+extern int mem_00924FE4; // basic_string<char>::basic_string(const char*)
+extern int mem_00924FF4; // basic_string<char>::~basic_string()
+// String literal used as the lookup key (0x00953878).
+extern const char mem_00953878;
+
+// @name OglRenderer::vfunc_97
+// @class OglRenderer
+// @summary Allocates and initialises a 0x64-byte derived object from a key lookup, wires it to this renderer's sub-objects, and returns it.
+// @field OglRenderer +0x300 uint8_t field_0x300
+// @field OglRenderer +0x33C uint8_t field_0x33c
+extern void* __thiscall fn_00534450(void* self, void* a1, void* a2, void* a3, void* a4) {
+    (void)a2; // stack argument not read by the original code
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    // Allocate and base-initialise the new object (0x64 bytes); esi stays null on allocation failure.
+    void* esi = nullptr;
+    void* raw = ext_006A5C62(0x64);
+    if (raw != nullptr) {
+        esi = ext_0053C910(raw);
+    }
+
+    // Build std::string key from the literal, look it up, then destroy the key.
+    alignas(4) uint8_t key[0x1C]{};
+    using StrCtor = void(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    auto str_ctor = reinterpret_cast<StrCtor>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FE4)));
+    auto str_dtor = reinterpret_cast<StrDtor>(
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&mem_00924FF4)));
+    str_ctor(key, &mem_00953878);
+    void* looked_up = ext_0052AD00(edi + 0x300, key);
+    str_dtor(key);
+
+    // Store lookup result and swap in the pending object.
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(esi) + 0x24) = looked_up;
+    ext_0053B040(esi, a1);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(esi) + 0x3C) = a3;
+
+    // Construct a local Geometry-like helper, call slot 0x64 of esi's vtable on it, then tear it down.
+    alignas(8) uint8_t geom[0x44]{};
+    ext_005B3500(geom);
+    void** vtbl = *reinterpret_cast<void***>(esi);
+    using VFn64 = void(__thiscall*)(void*, void*, void*, uint32_t);
+    reinterpret_cast<VFn64>(vtbl[0x64 / 4])(esi, geom + 0x8, edi + 0x33C, 0u);
+
+    // Attach the new object to this renderer, then patch the returned object's +0x1C.
+    ext_00532E40(edi, esi);
+    void* built = ext_00532E90(edi, a4);
+    if (built != nullptr) {
+        *reinterpret_cast<void**>(static_cast<uint8_t*>(built) + 0x1C) =
+            *reinterpret_cast<void**>(static_cast<uint8_t*>(esi) + 0x38);
+    }
+
+    ext_005B1870(geom);
+    return esi;
+}
+} // namespace lift_00534450
