@@ -2368,3 +2368,86 @@ void __cdecl sub_007D70A0(void* self, int32_t index) {
     }
 }
 } // namespace lift_007D70A0
+
+// [0x007D5CB0] sub_007D5CB0 (232 bytes)
+namespace lift_007D5CB0 {
+// Known callee 0x007CC9F0: readDwordAt0x0C (Returns the 32-bit value stored at offset 0x0C of the object passed as the first argument.)
+extern uint32_t ext_007CC9F0(void* self);
+// Known callee 0x007CC9E0: fn_007CC9E0 (Subtracts 0x100 from the 32-bit value that the pointer argument refers to (cdecl, returns nothing).)
+extern void ext_007CC9E0(void* p);
+// Known callee 0x007CC9D0: addOffset0x100 (Adds 0x100 to the 32-bit value pointed to by the first argument.)
+extern void ext_007CC9D0(void* ptr);
+// Known callee 0x007DB730: sub_007DB730 (Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).)
+extern uint32_t ext_007DB730(void* self);
+// Known callee 0x007DB740: GetIndexedEntryOrZero (Returns the element at index from the object's array if index < count (signed), else 0.)
+extern DWORD ext_007DB740(const void* obj, INT index);
+
+// Unlifted callees
+extern void fn_007D5C80(uint32_t ctx, void* node);
+extern void* fn_007D5C60(uint32_t ctx);
+
+// @name TreeNode::setData
+// @class TreeNode
+// @summary Releases existing children and old data on a tree node, binds new data, and recursively builds child nodes if data type is 8.
+// @field TreeNode +0x00 void* data
+// @field TreeNode +0x28 TreeNode* prevSibling
+// @field TreeNode +0x2C TreeNode* nextSibling
+// @field TreeNode +0x30 TreeNode* parent
+// @field TreeNode +0x34 TreeNode* firstChild
+void fn_007D5CB0(void* self, void* data) {
+    if (lift_field<void*>(self, 0x34) != nullptr) {
+        uint32_t ctx = ext_007CC9F0(lift_field<void*>(self, 0x00));
+        void* child = lift_field<void*>(self, 0x34);
+        while (child != nullptr) {
+            void* next = lift_field<void*>(child, 0x2C);
+            fn_007D5C80(ctx, child);
+            child = next;
+        }
+        lift_field<void*>(self, 0x34) = nullptr;
+    }
+
+    void* oldData = lift_field<void*>(self, 0x00);
+    if (oldData != nullptr) {
+        ext_007CC9E0(oldData);
+    }
+
+    lift_field<void*>(self, 0x00) = data;
+    if (data == nullptr) {
+        return;
+    }
+
+    ext_007CC9D0(data);
+    if (lift_field<uint8_t>(data, 0x00) != 8) {
+        return;
+    }
+
+    int32_t count = static_cast<int32_t>(ext_007DB730(data));
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t ctx = ext_007CC9F0(data);
+    void* prev = fn_007D5C60(ctx);
+    lift_field<void*>(prev, 0x30) = self;
+    lift_field<void*>(self, 0x34) = prev;
+
+    int32_t remaining = static_cast<int32_t>(static_cast<uint32_t>(count) - 1);
+    if (remaining > 0) {
+        do {
+            void* node = fn_007D5C60(ctx);
+            lift_field<void*>(node, 0x28) = prev;
+            lift_field<void*>(node, 0x30) = self;
+            lift_field<void*>(prev, 0x2C) = node;
+            prev = node;
+            --remaining;
+        } while (remaining != 0);
+    }
+
+    void* child = lift_field<void*>(self, 0x34);
+    for (int32_t i = 0; i < count; ++i) {
+        DWORD entry = ext_007DB740(data, i);
+        fn_007D5CB0(child, reinterpret_cast<void*>(static_cast<uintptr_t>(entry)));
+        child = lift_field<void*>(child, 0x2C);
+    }
+}
+} // namespace lift_007D5CB0
