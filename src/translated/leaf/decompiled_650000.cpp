@@ -6017,3 +6017,73 @@ float __thiscall fn_0065A910(void* self) {
     return static_cast<float>(d / static_cast<double>(denom));
 }
 } // namespace lift_0065A910
+
+// [0x0065AB40]
+namespace lift_0065AB40 {
+float __thiscall ext_005B11E0(void* self, int32_t index);
+void __cdecl ext_007C6330(void* body, float mass);
+void __cdecl ext_007CA1E0(float mass, float dimX, float dimY, float dimZ, void* out);
+void __cdecl ext_007C6490(void* body, const float* mat);
+extern const double mem_00928E78;
+
+// @name SetCylinderBodyMassAndInertia
+// @class PhysicsBodyWrapper
+// @summary Computes mass from shape volume and density, sets body mass, and updates box-approximated inertia tensor.
+// @field PhysicsBodyWrapper +0x00 void* body
+void __thiscall fn_0065AB40(void* self, void* shape, float density) {
+    float dim0 = ext_005B11E0(shape, 0);
+    float dim1 = ext_005B11E0(shape, 1);
+
+    void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(shape) + 0xC);
+    auto vtable = *reinterpret_cast<uintptr_t**>(inner);
+    using VolumeFn = float(__thiscall*)(void*, void*);
+    auto getVolume = reinterpret_cast<VolumeFn>(vtable[3]);
+
+    float mass = static_cast<float>(getVolume(inner, shape) * density * mem_00928E78);
+    void* body = *reinterpret_cast<void**>(self);
+    ext_007C6330(body, mass);
+
+    float diameter = dim0 + dim0;
+    float mat[12]{};
+    ext_007CA1E0(mass, diameter, diameter, dim1, mat);
+    ext_007C6490(*reinterpret_cast<void**>(self), mat);
+}
+} // namespace lift_0065AB40
+
+// [0x0065ABE0]
+namespace lift_0065ABE0 {
+double mem_00928E78;
+
+float __thiscall ext_005B11E0(void* self, int32_t index);
+void __cdecl ext_007C6330(void* body, float mass);
+void __cdecl ext_007CA1E0(float mass, float dimX, float dimY, float dimZ, void* out);
+void __cdecl ext_007C6490(void* body, const float* mat);
+
+// @name ComputeCapsuleInertiaAndMass
+// @class CapsuleBody
+// @summary Computes mass and box-approximated inertia tensor for a capsule shape and applies them to the physics body.
+// @field CapsuleBody +0x00 void* body
+// @field CapsuleShape +0x0c void* vtableObj
+void __thiscall fn_0065ABE0(void* self, void* shape, float density) {
+    float half_r = ext_005B11E0(shape, 0);
+    float half_len = ext_005B11E0(shape, 1);
+
+    void* vtable_obj = lift_field<void*>(shape, 0x0c);
+    auto vtable = lift_field<void**>(vtable_obj, 0x00);
+    using GetVolumeFn = float(__thiscall*)(void*, void*);
+    auto get_volume = reinterpret_cast<GetVolumeFn>(vtable[3]);
+    float volume = get_volume(vtable_obj, shape);
+
+    float mass = static_cast<float>(volume * density * mem_00928E78);
+    void* body = lift_field<void*>(self, 0x00);
+    ext_007C6330(body, mass);
+
+    float diameter = half_r + half_r;
+    float length = diameter + half_len;
+    float inertia[12];
+    ext_007CA1E0(mass, diameter, diameter, length, inertia);
+
+    body = lift_field<void*>(self, 0x00);
+    ext_007C6490(body, inertia);
+}
+} // namespace lift_0065ABE0
