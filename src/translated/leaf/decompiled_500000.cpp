@@ -9050,3 +9050,38 @@ void* __thiscall fn_00501B40(void* self) {
     return self;
 }
 } // namespace lift_00501B40
+
+// [0x00507380] sub_00507380 (145 bytes)
+namespace lift_00507380 {
+extern void* __thiscall ext_00506D40(void* self, const void* src);
+extern void* __thiscall ext_00506DB0(void* self, const void* src);
+extern void* __thiscall ext_00506930(void* self, const void* in);
+extern int mem_00924FE0;
+
+// @name Unknown::copyCtor_00507380
+// @class Unknown
+// @summary Copy-constructs this object from src: calls base copyCtor_00506D40, sets vtable 0x0094F6CC, copy-constructs two pointer-list members at +0x38/+0x4c, an aggregate at +0x60, and a std::string at +0xa4.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0xa4 std::string field_0xa4
+void* __thiscall fn_00507380(void* self, const void* src) {
+    (void)&mem_00924FE0;
+
+    auto* dst = static_cast<unsigned char*>(self);
+    const auto* src_bytes = static_cast<const unsigned char*>(src);
+
+    ext_00506D40(dst, src_bytes);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x0094F6CCu;
+
+    ext_00506DB0(dst + 0x38, src_bytes + 0x38);
+    ext_00506DB0(dst + 0x4c, src_bytes + 0x4c);
+    ext_00506930(dst + 0x60, src_bytes + 0x60);
+
+    new (dst + 0xa4) std::string(*reinterpret_cast<const std::string*>(src_bytes + 0xa4));
+
+    return self;
+}
+} // namespace lift_00507380
