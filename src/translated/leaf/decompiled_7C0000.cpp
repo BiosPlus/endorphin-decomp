@@ -6200,3 +6200,68 @@ void sub_007C4450(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007C4450
+
+// [0x007CB630]
+namespace lift_007CB630 {
+extern uint32_t ext_007D5AE0(void*);
+extern uint16_t ext_007D48A0(void*);
+extern void ext_006A7250(void);
+
+extern const double mem_009453D8;
+extern const uint32_t mem_0099D8A8;
+
+// @name sub_007CB630
+// @summary Projects a direction onto a plane normal, offsets the origin along the normal, and advances by a scaled vector.
+void __cdecl fn_007CB630(void* arg0, const float* arg1, float* arg2) {
+    uint8_t* edi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(arg0)));
+    uint8_t* ecx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D48A0(arg0)));
+
+    float vx = arg1[0];
+    float vy = arg1[1];
+    float vz = arg1[2];
+
+    arg2[0] = lift_field<float>(ecx, 0x30);
+    arg2[1] = lift_field<float>(ecx, 0x34);
+    arg2[2] = lift_field<float>(ecx, 0x38);
+
+    float nx = lift_field<float>(ecx, 0x20);
+    float ny = lift_field<float>(ecx, 0x24);
+    float nz = lift_field<float>(ecx, 0x28);
+
+    float dot = ny * vy + nx * vx + nz * vz;
+    if (std::fabs(dot) > static_cast<float>(mem_009453D8)) {
+        float offset = lift_field<float>(edi, 0x14);
+        float ox = nx * offset;
+        float oy = ny * offset;
+        float oz = nz * offset;
+        if (dot > 0.0f) {
+            arg2[0] -= ox;
+            arg2[1] -= oy;
+            arg2[2] -= oz;
+        } else {
+            arg2[0] += ox;
+            arg2[1] += oy;
+            arg2[2] += oz;
+        }
+
+        vx -= nx * dot;
+        vy -= ny * dot;
+        vz -= nz * dot;
+
+        float lenSq = vx * vx + vy * vy + vz * vz;
+        float eps = *reinterpret_cast<const float*>(&mem_0099D8A8);
+        if (lenSq > eps) {
+            (void)ext_006A7250;
+            float invLen = 1.0f / std::sqrt(lenSq);
+            vx *= invLen;
+            vy *= invLen;
+            vz *= invLen;
+        }
+    }
+
+    float scale = lift_field<float>(edi, 0x10);
+    arg2[0] += vx * scale;
+    arg2[1] += vy * scale;
+    arg2[2] += vz * scale;
+}
+} // namespace lift_007CB630
