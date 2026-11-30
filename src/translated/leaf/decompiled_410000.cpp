@@ -8076,3 +8076,97 @@ void fn_00418130(void* self) {
     ext_basic_string_dtor(drive);
 }
 } // namespace lift_00418130
+
+// [0x00417CD0] sub_00417CD0 (561 bytes)
+namespace lift_00417CD0 {
+extern void ext_006A5DFA(void* self);
+extern void ext_006A5F38(void* self);
+extern void ext_006A5F2C(void* self);
+extern void ext_006A5EFC(void* self);
+extern void ext_006A5FF2(void* self);
+extern void ext_006A5F6E(void* self);
+
+extern void* mem_00924FF4;
+extern void* mem_009242F4;
+
+// @name Unknown::~Unknown
+// @class Unknown
+// @summary Destructor body for a large MFC dialog/window object: installs vtables at +0x00 and +0x368, tears down 25 MFC control subobjects, 2 std::string members, 3 MFC80::ord_578 members, and base class via MFC80!ord_605.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x90 uint8_t field_0x90
+// @field Unknown +0xAC uint8_t field_0xAC
+// @field Unknown +0xC8 uint8_t field_0xC8
+// @field Unknown +0x11C uint8_t field_0x11C
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x1C4 uint8_t field_0x1C4
+// @field Unknown +0x218 uint8_t field_0x218
+// @field Unknown +0x26C uint8_t field_0x26C
+// @field Unknown +0x2C0 uint8_t field_0x2C0
+// @field Unknown +0x314 uint8_t field_0x314
+// @field Unknown +0x368 uint32_t field_0x368
+// @field Unknown +0x370 uint8_t field_0x370
+// @field Unknown +0x3C4 uint8_t field_0x3C4
+// @field Unknown +0x418 uint8_t field_0x418
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x4C0 uint8_t field_0x4C0
+// @field Unknown +0x514 uint8_t field_0x514
+// @field Unknown +0x568 uint8_t field_0x568
+// @field Unknown +0x5BC uint8_t field_0x5BC
+// @field Unknown +0x610 uint8_t field_0x610
+// @field Unknown +0x664 uint8_t field_0x664
+// @field Unknown +0x6B8 uint8_t field_0x6B8
+// @field Unknown +0x70C uint8_t field_0x70C
+// @field Unknown +0x760 uint8_t field_0x760
+// @field Unknown +0x7B4 uint8_t field_0x7B4
+// @field Unknown +0x808 uint8_t field_0x808
+// @field Unknown +0x85C uint8_t field_0x85C
+// @field Unknown +0x8B0 uint8_t field_0x8B0
+void fn_00417CD0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0092CE5Cu;
+
+    ext_006A5DFA(base + 0x8B0);
+    ext_006A5F38(base + 0x85C);
+    ext_006A5F38(base + 0x808);
+    ext_006A5F2C(base + 0x7B4);
+    ext_006A5F2C(base + 0x760);
+    ext_006A5F2C(base + 0x70C);
+    ext_006A5DFA(base + 0x6B8);
+    ext_006A5F38(base + 0x664);
+    ext_006A5DFA(base + 0x610);
+    ext_006A5F2C(base + 0x5BC);
+    ext_006A5F38(base + 0x568);
+    ext_006A5F38(base + 0x514);
+    ext_006A5F38(base + 0x4C0);
+    ext_006A5DFA(base + 0x46C);
+    ext_006A5F38(base + 0x418);
+    ext_006A5DFA(base + 0x3C4);
+    ext_006A5EFC(base + 0x370);
+
+    lift_field<uint32_t>(self, 0x368) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x368);
+
+    ext_006A5DFA(base + 0x314);
+    ext_006A5DFA(base + 0x2C0);
+    ext_006A5DFA(base + 0x26C);
+    ext_006A5F38(base + 0x218);
+    ext_006A5F2C(base + 0x1C4);
+    ext_006A5F2C(base + 0x170);
+    ext_006A5F2C(base + 0x11C);
+    ext_006A5F2C(base + 0x0C8);
+
+    auto string_dtor = reinterpret_cast<void (*)(void*)>(&mem_00924FF4);
+    string_dtor(base + 0x0AC);
+    string_dtor(base + 0x090);
+
+    auto mfc_ord578 = reinterpret_cast<void (*)(void*)>(&mem_009242F4);
+    mfc_ord578(base + 0x088);
+    mfc_ord578(base + 0x084);
+    mfc_ord578(base + 0x080);
+
+    ext_006A5F6E(self);
+}
+} // namespace lift_00417CD0
