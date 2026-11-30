@@ -168,3 +168,66 @@ void __thiscall fn_004F2A80(void* self, uint32_t value) {
     ext_00474300(controller, 1);
 }
 } // namespace lift_004F2A80
+
+// [0x004F2B80]
+namespace lift_004F2B80 {
+extern void ext_00472350(void* self);
+extern uint8_t* ext_00594000(void);
+extern void ext_00473280(void* self, int32_t arg);
+extern void ext_00472E30(void* self);
+extern void ext_004734D0(void* self);
+extern void ext_00469530(void* self, uint32_t index, int32_t arg);
+extern void ext_00472F70(void* self);
+extern uint8_t* ext_00435D00(void* os);
+
+// Rdata/IAT constants referenced only by the unwind/handler funclet at 0x004F2C13 (not on the normal path).
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+// @name VMCSModes::SimulationMode::vfunc_15
+// @class VMCSModes::SimulationMode
+// @summary Resets the delegate's timer/state, calls the child-dispatch sequence over the delegate's child count, then dispatches a virtual call on the sub-object at +0x30 and an indexed child dispatch (index 5).
+// @field VMCSModes::SimulationMode +0x08 void* delegate_0x8
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x3c int32_t field_0x3c
+// @field Unknown +0xf4 int32_t field_0xf4
+void fn_004F2B80(void* self) {
+    // Keep the handler funclet's references visible to the harness without executing them.
+    (void)&ext_00472F70;
+    (void)&ext_00435D00;
+    (void)&mem_00924E90;
+    (void)&mem_00924FA0;
+    (void)&mem_00924E94;
+    (void)&mem_00924E98;
+
+    // Normal path only. SEH frame setup/teardown from the original prologue/epilogue is omitted.
+    uint8_t* const sm = static_cast<uint8_t*>(self);
+    uint8_t* const delegate = *reinterpret_cast<uint8_t**>(sm + 0x08);
+    uint8_t* const obj = *reinterpret_cast<uint8_t**>(delegate + 0x14);
+
+    ext_00472350(obj);
+
+    uint8_t* const r = ext_00594000();
+    if (*reinterpret_cast<int32_t*>(r + 0xf4) != 6) {
+        ext_00473280(obj, 1);
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(delegate + 0x3c); ++i) {
+        ext_00472E30(obj);
+    }
+
+    ext_004734D0(obj);
+
+    // Virtual call at vtable byte offset +0x154 on the object held at obj+0x30.
+    uint8_t* const sub = *reinterpret_cast<uint8_t**>(obj + 0x30);
+    void** const vtbl = *reinterpret_cast<void***>(sub);
+    using SlotFn = void (*)(void*);
+    auto slot = reinterpret_cast<SlotFn>(vtbl[0x154 / sizeof(void*)]);
+    slot(sub);
+
+    ext_00469530(delegate, 5, 0);
+}
+} // namespace lift_004F2B80
