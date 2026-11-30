@@ -3641,3 +3641,104 @@ void fn_007ACAC0(void* self) {
     *slot = nullptr;
 }
 } // namespace lift_007ACAC0
+
+// [0x007A3210]
+namespace lift_007A3210 {
+// @name initMainStruct_007A3210
+// @summary Allocates (if null) and initializes a 0x8b4-byte struct with default fields, flags, and 16 0x84-byte sub-structs.
+// @field Struct_007A3210 +0x00 uint8_t field_0x00
+// @field Struct_007A3210 +0x14 uint32_t field_0x14
+// @field Struct_007A3210 +0x18 uint32_t field_0x18
+// @field Struct_007A3210 +0x1c uint32_t field_0x1c
+// @field Struct_007A3210 +0x20 uint32_t field_0x20
+// @field Struct_007A3210 +0x24 uint32_t field_0x24
+// @field Struct_007A3210 +0x28 uint32_t field_0x28
+// @field Struct_007A3210 +0x2c uint32_t field_0x2c
+// @field Struct_007A3210 +0x30 uint32_t field_0x30
+// @field Struct_007A3210 +0x34 uint32_t field_0x34
+// @field Struct_007A3210 +0x38 uint32_t field_0x38
+// @field Struct_007A3210 +0x3c uint32_t field_0x3c
+// @field Struct_007A3210 +0x40 uint32_t field_0x40
+// @field Struct_007A3210 +0x44 uint32_t field_0x44
+// @field Struct_007A3210 +0x48 uint32_t field_0x48
+// @field Struct_007A3210 +0x4c uint32_t field_0x4c
+// @field Struct_007A3210 +0x50 float field_0x50
+// @field Struct_007A3210 +0x54 uint32_t field_0x54
+// @field Struct_007A3210 +0x58 uint8_t field_0x58
+// @field Struct_007A3210 +0x59 uint8_t field_0x59
+// @field Struct_007A3210 +0x5a uint8_t field_0x5a
+// @field Struct_007A3210 +0x5b uint8_t field_0x5b
+// @field Struct_007A3210 +0x5c uint8_t field_0x5c
+// @field Struct_007A3210 +0x5d uint8_t field_0x5d
+// @field Struct_007A3210 +0x5e uint8_t field_0x5e
+// @field Struct_007A3210 +0x5f uint8_t field_0x5f
+// @field Struct_007A3210 +0x60 uint8_t field_0x60
+// @field Struct_007A3210 +0x64 uint8_t[0x84] sub_0x64
+// @field Struct_007A3210 +0xe8 uint8_t[0x84] sub_0xe8
+// @field Struct_007A3210 +0x16c uint8_t[0x84] sub_0x16c
+// @field Struct_007A3210 +0x1f0 uint8_t[0x84] sub_0x1f0
+// @field Struct_007A3210 +0x274 uint8_t[0x84] sub_0x274
+// @field Struct_007A3210 +0x2f8 uint8_t[0x84] sub_0x2f8
+// @field Struct_007A3210 +0x37c uint8_t[0x84] sub_0x37c
+// @field Struct_007A3210 +0x400 uint8_t[0x84] sub_0x400
+// @field Struct_007A3210 +0x484 uint8_t[0x84] sub_0x484
+// @field Struct_007A3210 +0x508 uint8_t[0x84] sub_0x508
+// @field Struct_007A3210 +0x58c uint8_t[0x84] sub_0x58c
+// @field Struct_007A3210 +0x610 uint8_t[0x84] sub_0x610
+// @field Struct_007A3210 +0x694 uint8_t[0x84] sub_0x694
+// @field Struct_007A3210 +0x718 uint8_t[0x84] sub_0x718
+// @field Struct_007A3210 +0x79c uint8_t[0x84] sub_0x79c
+// @field Struct_007A3210 +0x820 uint8_t field_0x820
+// @field Struct_007A3210 +0x824 uint8_t field_0x824
+// @field Struct_007A3210 +0x825 uint8_t field_0x825
+// @field Struct_007A3210 +0x828 uint32_t field_0x828
+// @field Struct_007A3210 +0x82c uint32_t field_0x82c
+// @field Struct_007A3210 +0x830 uint8_t[0x84] sub_0x830
+
+
+    void ext_007A3170(void* obj);
+    extern void* (*mem_00925208)(size_t);
+    extern uint32_t mem_00997C31;
+
+uint16_t fn_007A3210(void** outObj) {
+    if (*outObj == nullptr) {
+        *outObj = mem_00925208(0x8b4);
+    }
+
+    auto* obj = static_cast<uint8_t*>(*outObj);
+    lift_field<uint8_t>(obj, 0x00) = 0;
+
+    static constexpr uint32_t kZeroOffsets[] = {
+        0x1c, 0x18, 0x14, 0x28, 0x24, 0x20, 0x34, 0x30,
+        0x2c, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c
+    };
+    for (uint32_t off : kZeroOffsets) {
+        lift_field<uint32_t>(obj, off) = 0;
+    }
+
+    lift_field<uint32_t>(obj, 0x50) = 0x3f800000;
+    lift_field<uint32_t>(obj, 0x54) = 3;
+
+    const uint8_t flag = static_cast<uint8_t>(mem_00997C31 & 0xFF);
+    static constexpr uint32_t kFlagOffsets[] = {
+        0x58, 0x60, 0x59, 0x5a, 0x5b, 0x5c, 0x820, 0x5d,
+        0x5e, 0x5f, 0x824, 0x825
+    };
+    for (uint32_t off : kFlagOffsets) {
+        lift_field<uint8_t>(obj, off) = flag;
+    }
+
+    lift_field<uint32_t>(obj, 0x828) = 0x64;
+    lift_field<uint32_t>(obj, 0x82c) = 1;
+
+    static constexpr uint32_t kSubStructOffsets[] = {
+        0x64, 0xe8, 0x16c, 0x1f0, 0x274, 0x2f8, 0x79c, 0x830,
+        0x37c, 0x400, 0x484, 0x508, 0x58c, 0x610, 0x694, 0x718
+    };
+    for (uint32_t off : kSubStructOffsets) {
+        ext_007A3170(obj + off);
+    }
+
+    return 0;
+}
+} // namespace lift_007A3210
