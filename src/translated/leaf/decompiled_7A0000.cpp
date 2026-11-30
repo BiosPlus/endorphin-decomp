@@ -3336,3 +3336,88 @@ void fn_007ADD50(void* self, void* target) {
     lift_field<uint32_t>(cur, 0x08 + 4 * static_cast<ptrdiff_t>(count)) = 0;
 }
 } // namespace lift_007ADD50
+
+// [0x007ADBF0] sub_007ADBF0 (272 bytes)
+namespace lift_007ADBF0 {
+// Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
+extern void ext_007ADDF0(void* self);
+// Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
+extern void* ext_0078CD30(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+// Known callee 0x007ADD00: PoolAllocator::reallocateWithStackBacking (Reallocates a block via PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns reallocate's result.)
+extern void* ext_007ADD00(void* pool, void* oldPtr, uint32_t newSize);
+// Known callee 0x007AD3F0: RangeBufferHandle::rebindToRange (Rebinds the handle to a fresh fill-initialised buffer covering {start,count} from the range arg, copying overlapping dwords from the old buffer and releasing it when unreferenced.)
+extern void ext_007AD3F0(void* self, const void* range, uint32_t fill);
+extern void* mem_00B61680;
+extern void* mem_0092528C;
+
+using memmove_fn = void* (*)(void*, const void*, size_t);
+
+// @name CowNodeArray::insertRangeSorted
+// @class CowNodeArray
+// @summary Makes the node unique (copy-on-write), finds the sorted insertion index for range->start, grows the array (doubling) when needed, shifts later entries up one slot, and rebinds a fresh range handle at that index; returns the slot.
+// @field CowNodeArray +0x00 void* node
+// @field CowNode +0x04 int32_t count
+// @field CowNode +0x08 int32_t refCount
+// @field CowNode +0x0c void* elements
+// @field RangeBuffer +0x00 int32_t start
+void* fn_007ADBF0(void* self, const int32_t* range, uint32_t fill) {
+    void* node = lift_field<void*>(self, 0);
+    if (node != nullptr && lift_field<int32_t>(node, 0x8) > 1) {
+        ext_007ADDF0(self);
+    }
+    node = lift_field<void*>(self, 0);
+    const int32_t count = node ? lift_field<int32_t>(node, 0x4) : 0;
+
+    // Find first index whose non-null element starts at or after range->start.
+    int32_t index = 0;
+    while (index < count) {
+        void* elem = lift_field<void*>(node, 0xc + 4 * index);
+        if (elem != nullptr && lift_field<int32_t>(elem, 0) >= *range) {
+            break;
+        }
+        ++index;
+    }
+
+    int32_t rem = count - index;
+    bool needGrow = true;
+    if (index < count && lift_field<void*>(node, 0xc + 4 * (count - 1)) == nullptr) {
+        // Trailing slot is free: shift in place without reallocating.
+        --rem;
+        needGrow = false;
+    }
+
+    if (needGrow) {
+        const int32_t newCount = (count == 0) ? 1 : count * 2;
+        if (mem_00B61680 == nullptr) {
+            mem_00B61680 = ext_0078CD30(0x20000, 2, 0, 0x200000);
+        }
+        void* grown = ext_007ADD00(mem_00B61680, lift_field<void*>(self, 0),
+                                   static_cast<uint32_t>(4 * newCount + 0xc));
+        lift_field<void*>(self, 0) = grown;
+        if (count == 0) {
+            lift_field<int32_t>(grown, 0x8) = 1;   // refCount
+            lift_field<int32_t>(grown, 0x0) = 0;   // clear +0x00
+        }
+        lift_field<int32_t>(grown, 0x4) = newCount;
+        const int32_t fresh = newCount - count;
+        if (fresh > 0) {
+            std::memset(&lift_field<int32_t>(grown, 0xc + 4 * count), 0,
+                        static_cast<size_t>(fresh) * 4);
+        }
+    }
+
+    if (rem > 0) {
+        node = lift_field<void*>(self, 0);
+        reinterpret_cast<memmove_fn>(mem_0092528C)(
+            &lift_field<void*>(node, 0x10 + 4 * index),
+            &lift_field<void*>(node, 0xc + 4 * index),
+            static_cast<size_t>(rem) * 4);
+    }
+
+    node = lift_field<void*>(self, 0);
+    void*& slot = lift_field<void*>(node, 0xc + 4 * index);
+    slot = nullptr;
+    ext_007AD3F0(static_cast<void*>(&slot), range, fill);
+    return static_cast<void*>(&slot);
+}
+} // namespace lift_007ADBF0

@@ -8,7 +8,9 @@
 // Recovered field layout for CowNode:
 namespace lifted_layout {
 struct CowNode_Fields {
-    // +0x8   int32_t                  refCount  (evidence: 0x00783D60)
-    // +0xC   DWORD                    elements[]  (evidence: 0x00783D60)
+    // +0x4   int32_t                  count  (evidence: 0x007ADBF0)
+    // +0x8   int32_t                  refCount  (evidence: 0x00783D60, 0x007ADBF0)
+    // +0xC   void*                    elements  (evidence: 0x007ADBF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   DWORD                    elements[]  (evidence: 0x00783D60) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
