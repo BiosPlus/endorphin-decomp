@@ -7795,3 +7795,60 @@ void __thiscall fn_00492610(uint8_t* self) {
     }
 }
 } // namespace lift_00492610
+
+// [0x004996E0]
+namespace lift_004996E0 {
+// @name Connection::updateEndpoints
+// @class Connection
+// @summary Projects the first and last polyline points onto the connected source and target node borders.
+// @field Connection +0x88 void* pointsFirst
+// @field Connection +0x8C void* pointsLast
+// @field Connection +0x94 float startX
+// @field Connection +0x98 float startY
+// @field Connection +0x9C float endX
+// @field Connection +0xA0 float endY
+// @field Connection +0xB4 uint8_t field_0xB4
+// @field Connection +0xB8 void* sourceNode
+// @field Connection +0xBC void* targetNode
+
+
+extern float* __thiscall ext_00498C50(void* self, float* out, const float* pt);
+extern void (*mem_00925134)();
+
+extern void __thiscall fn_004996E0(void* self) {
+    uint8_t* first = lift_field<uint8_t*>(self, 0x88);
+    if (!first) {
+        return;
+    }
+
+    uint8_t* last = lift_field<uint8_t*>(self, 0x8C);
+    int32_t count = static_cast<int32_t>(last - first) >> 3;
+    if (static_cast<uint32_t>(count) < 2) {
+        return;
+    }
+
+    float out[2];
+    uint8_t flag = lift_field<uint8_t>(self, 0xB4);
+    uint8_t* sourceNode = lift_field<uint8_t*>(self, 0xB8);
+
+    if (flag == 0 && sourceNode != nullptr) {
+        if (first >= last) {
+            mem_00925134();
+        }
+        float* res = ext_00498C50(sourceNode + 0xE8, out, reinterpret_cast<const float*>(first));
+        lift_field<float>(self, 0x94) = res[0];
+        lift_field<float>(self, 0x98) = res[1];
+    } else {
+        lift_field<float>(self, 0x94) = -1.0f;
+        lift_field<float>(self, 0x98) = -1.0f;
+    }
+
+    uint8_t* targetNode = lift_field<uint8_t*>(self, 0xBC);
+    if (targetNode != nullptr) {
+        const float* backPt = reinterpret_cast<const float*>(last - 8);
+        float* res = ext_00498C50(targetNode + 0xE8, out, backPt);
+        lift_field<float>(self, 0x9C) = res[0];
+        lift_field<float>(self, 0xA0) = res[1];
+    }
+}
+} // namespace lift_004996E0
