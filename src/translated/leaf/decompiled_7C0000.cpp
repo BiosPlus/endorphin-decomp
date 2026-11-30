@@ -6551,3 +6551,58 @@ int32_t __cdecl sub_007C46E0(void* s) {
     return max_blindex;
 }
 } // namespace lift_007C46E0
+
+// [0x007CA8E0]
+namespace lift_007CA8E0 {
+void* ext_007D5AE0(void* p);
+void* ext_007D48A0(void* p);
+void ext_007CA280(const float* a, const float* b, float* out);
+void ext_007CB8D0(const float* a, const float* b, float* out);
+
+// @name computeOrientedBoundsFromMatrices
+// @summary Computes an axis-aligned bounding box from one or two transform matrices and box half-extents.
+// @field Bounds +0x08 float[3] min
+// @field Bounds +0x14 float[3] max
+// @field Context +0x10 float[3] halfExtents
+// @field Matrix +0x00 float[3] basisX
+// @field Matrix +0x10 float[3] basisY
+// @field Matrix +0x20 float[3] basisZ
+// @field Matrix +0x30 float[3] center
+int sub_007CA8E0(void* bounds, const void* secondMatrix) {
+    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
+    const float hx = lift_field<float>(ctx, 0x10);
+    const float hy = lift_field<float>(ctx, 0x14);
+    const float hz = lift_field<float>(ctx, 0x18);
+
+    const uint8_t* mat1 = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+    float* minOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x08);
+    float* maxOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x14);
+
+    for (int i = 0; i < 3; ++i) {
+        const float r = std::fabs(lift_field<float>(mat1, 0x10 + i * 4)) * hy
+                      + std::fabs(lift_field<float>(mat1, 0x00 + i * 4)) * hx
+                      + std::fabs(lift_field<float>(mat1, 0x20 + i * 4)) * hz;
+        const float c = lift_field<float>(mat1, 0x30 + i * 4);
+        minOut[i] = c - r;
+        maxOut[i] = c + r;
+    }
+
+    if (secondMatrix != nullptr) {
+        const uint8_t* mat2 = static_cast<const uint8_t*>(secondMatrix);
+        float min2[3];
+        float max2[3];
+        for (int i = 0; i < 3; ++i) {
+            const float r = std::fabs(lift_field<float>(mat2, 0x10 + i * 4)) * hy
+                          + std::fabs(lift_field<float>(mat2, 0x00 + i * 4)) * hx
+                          + std::fabs(lift_field<float>(mat2, 0x20 + i * 4)) * hz;
+            const float c = lift_field<float>(mat2, 0x30 + i * 4);
+            min2[i] = c - r;
+            max2[i] = c + r;
+        }
+        ext_007CA280(minOut, min2, minOut);
+        ext_007CB8D0(maxOut, max2, maxOut);
+    }
+
+    return 1;
+}
+} // namespace lift_007CA8E0

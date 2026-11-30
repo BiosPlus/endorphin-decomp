@@ -8,7 +8,7 @@
 // Recovered field layout for Bounds:
 namespace lifted_layout {
 struct Bounds_Fields {
-    // +0x8   float[3]                 min  (evidence: 0x007CB9E0)
-    // +0x14  float[3]                 max  (evidence: 0x007CB9E0)
+    // +0x8   float[3]                 min  (evidence: 0x007CA8E0, 0x007CB9E0)
+    // +0x14  float[3]                 max  (evidence: 0x007CA8E0, 0x007CB9E0)
 };
 } // namespace lifted_layout
