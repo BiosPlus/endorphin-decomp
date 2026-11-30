@@ -12,15 +12,17 @@ namespace lifted_layout {
 struct HelperGraphic_Fields {
     // +0x4   void*                    vfptr_TransformInterface  (evidence: 0x00402150, 0x00535610, 0x00545B80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    vptr_TransformInterface  (evidence: 0x00402110, 0x00402130, 0x00535610, 0x00545B80, 0x005FB420) // CONFLICT: multiple definitions at +0x4
+    // +0x10  void*                    field_0x10  (evidence: 0x005FB240)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x005F5770)
     // +0xE4  uint32_t                 field_0xE4  (evidence: 0x0058F670)
     // +0x14C uint8_t                  field_0x14C  (evidence: 0x0058F670)
-    // +0x160 float                    field_0x160  (evidence: 0x005F52A0)
-    // +0x168 uint8_t                  field_0x168  (evidence: 0x005F52A0)
+    // +0x160 float                    field_0x160  (evidence: 0x005F52A0, 0x005FB240)
+    // +0x168 uint8_t                  field_0x168  (evidence: 0x005F52A0, 0x005FB240)
     // +0x170 float                    field_0x170  (evidence: 0x005F57B0)
     // +0x174 float                    field_0x174  (evidence: 0x005F57B0)
     // +0x178 float                    field_0x178  (evidence: 0x005F57B0)
-    // +0x1A4 uint8_t                  field_0x1a4  (evidence: 0x005F52A0)
+    // +0x1A4 uint8_t                  field_0x1a4  (evidence: 0x005F52A0, 0x005FB240)
+    // +0x20D uint8_t                  field_0x20D  (evidence: 0x005FB240)
     // +0x210 uint32_t                 field_0x210  (evidence: 0x005F52A0)
 };
 } // namespace lifted_layout

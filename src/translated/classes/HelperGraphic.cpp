@@ -190,3 +190,51 @@ void* __thiscall fn_005F52A0(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_005F52A0
+
+// [0x005FB240]
+namespace lift_005FB240 {
+// @name HelperGraphic::vfunc_10
+// @class HelperGraphic
+// @summary Dynamically casts the source object to HelperGraphic and copies its graphic, mode, and node state, then marks the parent/dirty flag at +0x10->+0x4.
+// @field HelperGraphic +0x10 void* field_0x10
+// @field HelperGraphic +0x160 float field_0x160
+// @field HelperGraphic +0x168 uint8_t field_0x168
+// @field HelperGraphic +0x1A4 uint8_t field_0x1a4
+// @field HelperGraphic +0x20D uint8_t field_0x20D
+
+
+extern uint8_t mem_00A2E2F8[];
+extern uint8_t mem_00A36F20[];
+
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* __thiscall ext_005F5350(void* self, const void* src);
+extern void __thiscall ext_005F53A0(void* self, float val);
+extern void __thiscall ext_005F54A0(void* self, const void* name_str);
+extern uint32_t __thiscall ext_005F5280(void* self);
+extern uint32_t __thiscall ext_005F5BA0(void* self, const void* name);
+extern void* __thiscall ext_005B6610(void* self, const void* src);
+
+void __thiscall fn_005FB240(void* self, void* src) {
+    uint8_t* edi = static_cast<uint8_t*>(
+        ext_006A6E9E(src, 0, mem_00A2E2F8, mem_00A36F20, 0));
+    if (!edi) {
+        return;
+    }
+
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    ext_005F5350(esi + 0x168, edi + 0x168);
+    ext_005F53A0(esi, *reinterpret_cast<const float*>(edi + 0x160));
+    ext_005F54A0(esi, edi + 0x1A4);
+
+    uintptr_t idx = static_cast<uintptr_t>(ext_005F5280(edi));
+    ext_005F5BA0(esi, reinterpret_cast<const void*>(idx));
+
+    esi[0x20D] = edi[0x20D];
+    ext_005B6610(esi, edi);
+
+    uint8_t* dirty_obj = *reinterpret_cast<uint8_t**>(esi + 0x10);
+    if (dirty_obj) {
+        dirty_obj[0x4] = 1;
+    }
+}
+} // namespace lift_005FB240
