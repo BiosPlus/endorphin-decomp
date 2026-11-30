@@ -4602,3 +4602,35 @@ void* fn_006B2AC0(void* self, DWORD arg) {
     return self;
 }
 } // namespace lift_006B2AC0
+
+// [0x006B9F80]
+namespace lift_006B9F80 {
+extern void* __fastcall ext_006B9D10(void* self);
+extern uint32_t __fastcall ext_006B9940(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern uint32_t __thiscall ext_006B9B90(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __fastcall ext_006B9920(void* self);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void __fastcall ext_006B9D70(void* self);
+
+// @name Unknown::concatInto_006B9F80
+// @summary Builds a temp buffer (concatenation of two objects if both are tagged), copies it into out, destroys temp, returns out.
+extern void* fn_006B9F80(void* out, void* a, void* b)
+{
+    alignas(4) uint8_t tmp[0x4c];
+    ext_006B9D10(tmp);
+    if ((uint8_t)ext_006B9940(a) && (uint8_t)ext_006B9940(b)) {
+        uint32_t bp = ext_006E7460(b);
+        uint32_t bl = ext_006B99C0(b);
+        uint32_t ap = ext_006E7460(a);
+        uint32_t al = ext_006B99C0(a);
+        ext_006B9B90(tmp, al, ap, bl, bp);
+    } else {
+        ext_006B9920(tmp);
+    }
+    ext_006B9D20(out, tmp);
+    ext_006B9D70(tmp);
+    return out;
+}
+} // namespace lift_006B9F80
