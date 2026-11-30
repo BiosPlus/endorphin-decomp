@@ -8400,3 +8400,49 @@ unsigned* fn_0043E490(unsigned* out, unsigned a2, char* a3, unsigned a4, unsigne
     return out;
 }
 } // namespace lift_0043E490
+
+// [0x0043E3D0] sub_0043E3D0 (186 bytes)
+namespace lift_0043E3D0 {
+// Known callee 0x0043D3E0: dequeCopyBackward (Copies deque range [first, last) of src backward into dst ending at dstEnd; writes {0, dst, newIndex} to out.)
+extern void ext_0043D3E0(void* out, uint32_t arg2, uint32_t first, uint32_t arg4, uint32_t arg5,
+                         void* src, uint32_t last, uint32_t arg8, void* dst, uint32_t dstEnd);
+
+// IAT slot holding _invalid_parameter_noinfo (MSVCR80); called on bad arguments.
+extern uintptr_t mem_00925134;
+
+static void invalidParameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+// @name dequeCopyBackwardIter
+// @summary Validates the new index against the deque range, writes {0, deque, newIndex} to out, runs dequeCopyBackward, and returns out.
+// @field Deque +0x0C uint32_t field_0x0c
+// @field Deque +0x10 uint32_t field_0x10
+void* fn_0043E3D0(void* out, uint32_t arg2, uint32_t first, uint32_t arg4, uint32_t arg5,
+                  void* src, uint32_t last, uint32_t arg8, void* deque, uint32_t dstEnd) {
+    (void)arg2;
+    (void)arg5;
+    (void)arg8;
+
+    if (deque == nullptr) {
+        invalidParameter();
+    }
+
+    const uint32_t base = lift_field<uint32_t>(deque, 0x0C);
+    const uint32_t end = base + lift_field<uint32_t>(deque, 0x10);
+    const uint32_t newIndex = dstEnd + (arg4 - last);
+    if (newIndex > end || newIndex < base) {
+        invalidParameter();
+    }
+
+    lift_field<uint32_t>(out, 0x0) = 0;
+    lift_field<uint32_t>(out, 0x4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(deque));
+    lift_field<uint32_t>(out, 0x8) = newIndex;
+
+    // Scratch iterator result; the original passes a stack temporary here and discards it.
+    uint32_t scratch[3] = {0, 0, 0};
+    ext_0043D3E0(scratch, 0, first, arg4, 0, src, last, 0, deque, dstEnd);
+
+    return out;
+}
+} // namespace lift_0043E3D0
