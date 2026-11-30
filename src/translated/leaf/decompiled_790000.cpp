@@ -3847,3 +3847,69 @@ extern uint32_t fn_0079B850(void* a1) {
     return 1;
 }
 } // namespace lift_0079B850
+
+// [0x00798220] sub_00798220 (272 bytes)
+namespace lift_00798220 {
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+// Called here with 5, 6 or 7 stack args (a diagnostic/trace call), so the prototype is variadic.
+extern void ext_0079B140(...);
+// Known callee 0x0079B010: CopyMemoryForward (Forward copy of n bytes from src to dst (cdecl, 3 stack args, ret 0): copies n/4 dwords, then the n%4 trailing bytes (rep movsd + rep movsb).)
+extern void ext_0079B010(uint32_t dst, uint32_t src, uint32_t n);
+
+// @name Unknown::copyIndexedRangeChecked_00798220
+// @class Unknown
+// @summary Looks up a table entry by index and either validates it through a vtable-style callback and copies n bytes from the object's buffer (bounded by a limit) to dst, or reports a mismatch through the diagnostic dispatcher; returns n on success, 0xFFFFFFFF on failure.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0xD0 uint32_t tablePtr
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x1E8 uint32_t bufferBase
+// @field Unknown +0x1EC uint32_t bufferLimit
+// @field Unknown +0x1F8 uint32_t field_0x1F8
+// @field Unknown +0x1FC uint32_t callbackCheck
+// @field Unknown +0x204 uint32_t callbackLookup
+uint32_t fn_00798220(void* self, uint32_t idx, uint32_t dst, uint32_t n, uint32_t ctx) {
+    // Guest-address table at +0xD0 (32-bit pointer values).
+    const auto* table = reinterpret_cast<const uint32_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xD0)));
+
+    // Flag bit 0x800 selects the bounded-copy path.
+    if (lift_field<uint32_t>(self, 0x0C) & 0x800) {
+        const uint32_t base  = table[idx];
+        const uint32_t limit = lift_field<uint32_t>(self, 0x1EC);
+        if (base + n <= limit) {
+            const uint32_t src = lift_field<uint32_t>(self, 0x1E8) + base;
+            ext_0079B010(dst, src, n);
+            return n;
+        }
+        ext_0079B140(ctx, 0xAAF870u, lift_field<uint32_t>(self, 0x00),
+                     lift_field<uint32_t>(self, 0x164), idx, limit - base, n);
+        return 0xFFFFFFFFu;
+    }
+
+    // Lookup callback at +0x204: (field_0x1F8, table[idx], 0) must return table[idx].
+    using LookupFn = uint32_t (*)(uint32_t, uint32_t, uint32_t);
+    auto lookup = reinterpret_cast<LookupFn>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x204)));
+    const uint32_t expected = table[idx];
+    const uint32_t got = lookup(lift_field<uint32_t>(self, 0x1F8), expected, 0);
+
+    if (got == expected) {
+        // Check callback at +0x1FC: (field_0x1F8, dst, n) must return n.
+        using CheckFn = uint32_t (*)(uint32_t, uint32_t, uint32_t);
+        auto check = reinterpret_cast<CheckFn>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1FC)));
+        const uint32_t r = check(lift_field<uint32_t>(self, 0x1F8), dst, n);
+        if (r == n) {
+            return n;
+        }
+        ext_0079B140(idx, 0xAAF8B8u, lift_field<uint32_t>(self, 0x00),
+                     lift_field<uint32_t>(self, 0x164), r, n);
+        return 0xFFFFFFFFu;
+    }
+
+    ext_0079B140(ctx, 0xAAF8F4u, lift_field<uint32_t>(self, 0x00),
+                 lift_field<uint32_t>(self, 0x164), idx);
+    return 0xFFFFFFFFu;
+}
+} // namespace lift_00798220
