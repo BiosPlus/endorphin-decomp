@@ -7358,3 +7358,60 @@ void* __thiscall sub_0048EFF0(void* self, uint32_t arg0, uint32_t arg1) {
     return self;
 }
 } // namespace lift_0048EFF0
+
+// [0x004821F0]
+namespace lift_004821F0 {
+extern void __fastcall ext_004E8050(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_00678DE0(void* self);
+
+// Frees the owned buffer at member+0x18 (if any) and resets the member's state.
+static void reset_member(uint8_t* member) {
+    void* buf = lift_field<void*>(member, 0x18);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<uint32_t>(member, 0x18) = 0;
+    lift_field<uint32_t>(member, 0x1C) = 0;
+    lift_field<uint32_t>(member, 0x20) = 0;
+    ext_00678DE0(member);
+}
+
+// @name Unknown::resetOwnedSlots_004821F0
+// @class Unknown
+// @summary Releases the owned buffers of the member objects at +0x8, +0x104, +0x210, +0x23C and +0x264, zeroing their buffer slots.
+// @field Unknown +0x8 uint8_t field_0x8
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x204 void* field_0x204
+// @field Unknown +0x208 uint32_t field_0x208
+// @field Unknown +0x20C uint32_t field_0x20C
+// @field Unknown +0x210 uint8_t field_0x210
+// @field Unknown +0x228 void* field_0x228
+// @field Unknown +0x22C uint32_t field_0x22C
+// @field Unknown +0x230 uint32_t field_0x230
+// @field Unknown +0x23C uint8_t field_0x23C
+// @field Unknown +0x254 void* field_0x254
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x25C uint32_t field_0x25C
+// @field Unknown +0x264 uint8_t field_0x264
+void __thiscall fn_004821F0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    ext_004E8050(esi + 0x264);
+
+    reset_member(esi + 0x23C);
+
+    reset_member(esi + 0x210);
+
+    void* buf204 = lift_field<void*>(esi, 0x204);
+    if (buf204 != nullptr) {
+        ext_006A5C5C(buf204);
+    }
+    lift_field<uint32_t>(esi, 0x204) = 0;
+    lift_field<uint32_t>(esi, 0x208) = 0;
+    lift_field<uint32_t>(esi, 0x20C) = 0;
+
+    ext_004E8050(esi + 0x104);
+    ext_004E8050(esi + 0x8);
+}
+} // namespace lift_004821F0
