@@ -5198,3 +5198,67 @@ void fn_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx) {
     }
 }
 } // namespace lift_007C7750
+
+// [0x007C8F80]
+namespace lift_007C8F80 {
+extern void ext_007D4B30(void* self, uint32_t value);
+extern void ext_007D4970(void* tree, void* node, uint32_t key);
+
+// @name Unknown::initObject
+// @class Unknown
+// @summary Initializes object fields, two 4x4 identity matrices, three embedded nodes, and inserts the primary node into arg2's RBTree.
+// @field Unknown +0x00 float[16] field_0x00
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint8_t[0x18] node_0x48
+// @field Unknown +0x60 uint8_t[0x18] node_0x60
+// @field Unknown +0x78 uint8_t[0x18] node_0x78
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9c uint32_t field_0x9c
+// @field Unknown +0xa0 uint32_t field_0xa0
+// @field Unknown +0xa4 uint32_t field_0xa4
+// @field Unknown +0xb4 int32_t field_0xb4
+// @field Unknown +0xb8 int32_t field_0xb8
+// @field Unknown +0xbc float[16] matrix_0xbc
+// @field Unknown +0xfc float[16] matrix_0xfc
+// @field Unknown +0x13c float[6] field_0x13c
+void sub_007C8F80(uint8_t* self, uint8_t* arg2) {
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0xa0) = 0;
+    lift_field<uint32_t>(self, 0xa4) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x9c) = 0;
+    lift_field<uint32_t>(self, 0x90) = 0;
+    lift_field<uint8_t*>(self, 0x40) = arg2;
+    lift_field<int32_t>(self, 0xb8) = -1;
+    lift_field<int32_t>(self, 0xb4) = -1;
+
+    for (uint32_t off = 0x00; off <= 0x3c; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+    for (uint32_t off = 0x13c; off <= 0x150; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+
+    for (int i = 0; i < 16; ++i) {
+        float val = (i % 5 == 0) ? 1.0f : 0.0f;
+        lift_field<float>(self, 0xbc + i * 4) = val;
+        lift_field<float>(self, 0xfc + i * 4) = val;
+    }
+
+    uint8_t* edi = self + 0x74;
+    for (int i = 0; i < 2; ++i) {
+        ext_007D4B30(edi - 0x14, lift_field<uint32_t>(self, 0x44));
+        *reinterpret_cast<uint8_t**>(edi) = self;
+        edi += 0x18;
+    }
+
+    uint8_t* node = self + 0x48;
+    ext_007D4B30(node, lift_field<uint32_t>(self, 0x44));
+    lift_field<uint8_t*>(self, 0x5c) = self;
+    ext_007D4970(arg2 + 0x38, node, lift_field<uint32_t>(self, 0x44));
+}
+} // namespace lift_007C8F80
