@@ -2980,3 +2980,75 @@ uint8_t __thiscall fn_00532F80(void* self, void* hdc, uint8_t colorBits) {
     return 1;
 }
 } // namespace lift_00532F80
+
+// [0x005309F0]
+namespace lift_005309F0 {
+// @name Unknown::handleMouseMove_005309F0
+// @class Unknown
+// @summary Updates flags and coordinates, dispatches to child handlers under a critical section lock, and notifies the parent object.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x7c uint8_t field_0x7c
+// @field Unknown +0x7d uint8_t field_0x7d
+// @field Unknown +0x84 uint8_t field_0x84
+
+
+extern void ext_0065C640(void* self);
+extern void ext_00530740(void* self, uint32_t flags);
+extern void ext_00540F00(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t ext_005435D0(void* self, void* pos, uint32_t flags);
+extern void ext_0065C650(void* self);
+
+void fn_005309F0(void* self, uint32_t flags, uint32_t x, uint32_t y) {
+    uint8_t field_7c = lift_field<uint8_t>(self, 0x7c);
+    lift_field<uint8_t>(self, 0x84) = 0;
+    lift_field<uint8_t>(self, 0x7d) = 1;
+    if (field_7c != 0) {
+        return;
+    }
+
+    void* obj = lift_field<void*>(self, 0x10);
+    auto vtbl = *reinterpret_cast<void***>(obj);
+    using GetLockFn = void* (__thiscall*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vtbl[0x1d8 / 4])(obj);
+    ext_0065C640(lock);
+
+    obj = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(obj);
+    using VoidFn = void (__thiscall*)(void*);
+    reinterpret_cast<VoidFn>(vtbl[0x1dc / 4])(obj);
+
+    ext_00530740(self, flags);
+
+    lift_field<uint32_t>(self, 0x18) = y;
+    lift_field<uint32_t>(self, 0x14) = x;
+    obj = lift_field<void*>(self, 0x10);
+    ext_00540F00(reinterpret_cast<uint8_t*>(obj) + 0x9c, x, y);
+
+    if ((flags & 0x8u) != 0 && (flags & 0x4u) != 0) {
+        lift_field<uint32_t>(self, 0x1c) = x;
+        lift_field<uint32_t>(self, 0x20) = y;
+    } else {
+        uint32_t pos[2] = { x, y };
+        if (ext_005435D0(lift_field<void*>(self, 0x4c), pos, flags) == 0) {
+            ext_005435D0(lift_field<void*>(self, 0x68), pos, flags);
+        }
+    }
+
+    obj = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VoidFn>(vtbl[0x1e0 / 4])(obj);
+
+    obj = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(obj);
+    using NotifyFn = void (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<NotifyFn>(vtbl[0x158 / 4])(obj, 0);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_005309F0
