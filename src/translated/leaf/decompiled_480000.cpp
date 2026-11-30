@@ -7872,3 +7872,51 @@ uint8_t __thiscall fn_004831F0(void* self) {
     return ret_flag;
 }
 } // namespace lift_004831F0
+
+// [0x0048DAB0]
+namespace lift_0048DAB0 {
+// @name sub_0048DAB0_ctor
+// @summary Constructor derived from AnimationEventData that installs vtables, initializes a std::string, a map/matrix node, a float, a subobject, and trailing fields.
+// @field Object +0x00 uint32_t vtable_0
+// @field Object +0x04 uint32_t vtable_4
+// @field Object +0x08 uint32_t vtable_8
+// @field Object +0x0C uint32_t vtable_c
+// @field Object +0x150 uint32_t vtable_150
+// @field Object +0x154 uint32_t vtable_154
+// @field Object +0x158 uint32_t vtable_158
+// @field Object +0x180 uint8_t field_0x180
+// @field Object +0x19C uint8_t field_0x19C
+// @field Object +0x220 float field_0x220
+// @field Object +0x224 uint8_t field_0x224
+// @field Object +0x230 uint8_t field_0x230
+// @field Object +0x234 uint32_t field_0x234
+
+
+void* __thiscall ext_004C30D0(void* self, const void* str_arg);
+void __thiscall ext_005B0CA0(void* self);
+void __thiscall ext_004E9DB0(void* self);
+extern void (__thiscall* mem_00924FE8)(void* self);
+
+void* __thiscall fn_0048DAB0(void* self, const void* str_arg) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_004C30D0(obj, str_arg);
+
+    lift_field<uint32_t>(obj, 0x0) = 0x0093E39Cu;
+    lift_field<uint32_t>(obj, 0x4) = 0x0093E354u;
+    lift_field<uint32_t>(obj, 0x8) = 0x0093E314u;
+    lift_field<uint32_t>(obj, 0xC) = 0x0093E2C4u;
+    lift_field<uint32_t>(obj, 0x150) = 0x0093E2ACu;
+    lift_field<uint32_t>(obj, 0x154) = 0x0093E29Cu;
+    lift_field<uint32_t>(obj, 0x158) = 0x0093E270u;
+
+    mem_00924FE8(obj + 0x180);
+    ext_005B0CA0(obj + 0x19C);
+    lift_field<float>(obj, 0x220) = 0.0f;
+    ext_004E9DB0(obj + 0x224);
+    lift_field<uint8_t>(obj, 0x230) = 0;
+    lift_field<uint32_t>(obj, 0x234) = 0;
+
+    return obj;
+}
+} // namespace lift_0048DAB0
