@@ -1328,3 +1328,51 @@ void __cdecl fn_00763F50(void* arg0) {
     fn_006B9D70(var_str);
 }
 } // namespace lift_00763F50
+
+// [0x00760140] sub_00760140 (160 bytes)
+namespace lift_00760140 {
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void __thiscall ext_007275F0(void* self, const void* str);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.)
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void __thiscall ext_007283B0(void* self);
+// Constant string/data referenced by the original push 0xaadc90.
+extern const char mem_00AADC90[];
+
+// @name Unknown::checkRecordKeysAndEmit_00760140
+// @class Unknown
+// @summary Returns true; if the source's record keys are not all equal, emits the string at mem_00AADC90 and each record key via the subobject at this+0xAC+4, then refreshes it.
+// @field Unknown +0xAC void* field_0xac
+// Source argument (not this) accessed: +0x1C4 int32 count, +0x1D4 pointer to 12-byte records, record key at +0x08.
+uint8_t __thiscall fn_00760140(void* self, void* src) {
+    const int32_t count = lift_field<int32_t>(src, 0x1c4);
+    if (count <= 0) {
+        return 1;
+    }
+
+    uint8_t* recs = lift_field<uint8_t*>(src, 0x1d4);
+    const int32_t firstKey = lift_field<int32_t>(recs, 0x8);
+
+    bool allMatch = true;
+    for (int32_t i = 1; i < count; ++i) {
+        if (lift_field<int32_t>(recs, i * 12 + 0x8) != firstKey) {
+            allMatch = false;
+            break;
+        }
+    }
+    if (allMatch) {
+        return 1;
+    }
+
+    void* sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+    ext_007275F0(sub, mem_00AADC90);
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_00727C80(sub, lift_field<int32_t>(recs, i * 12 + 0x8));
+    }
+
+    ext_007283B0(sub);
+    return 1;
+}
+} // namespace lift_00760140
