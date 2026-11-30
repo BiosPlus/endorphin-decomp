@@ -25,3 +25,35 @@ std::string* fn_00504940(std::string* out, uint32_t /*unused*/, uint32_t /*unuse
     return out;
 }
 } // namespace lift_00504940
+
+// [0x00505900]
+namespace lift_00505900 {
+extern uint32_t mem_00A9EDC4;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00AEBB88;
+extern uint32_t mem_00AEBB84;
+
+extern uint32_t ext_005054E0();
+extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b);
+extern void ext_0046F7D0(uint32_t out_ptr);
+
+// @name Interpreter::vfunc_13
+// @class Interpreter
+// @summary Looks up a property/symbol by name, returning a descriptor pair if matched or an empty descriptor otherwise.
+// @field Interpreter +0x20 uint32_t field_0x20
+uint32_t __thiscall fn_00505900(uint32_t self, uint32_t out_ptr, uint32_t name_str) {
+    using EqFn = uint8_t(__cdecl*)(uint32_t, uint32_t);
+    uint8_t eq = reinterpret_cast<EqFn>(mem_00924FC0)(name_str, mem_00A9EDC4);
+    if (eq != 0) {
+        if ((mem_00AEBB88 & 1u) == 0u) {
+            mem_00AEBB88 |= 1u;
+            mem_00AEBB84 = ext_005054E0();
+        }
+        ext_0055DA20(out_ptr, mem_00AEBB84, self + 0x20u);
+        return out_ptr;
+    }
+
+    ext_0046F7D0(out_ptr);
+    return out_ptr;
+}
+} // namespace lift_00505900
