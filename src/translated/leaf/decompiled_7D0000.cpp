@@ -3391,3 +3391,70 @@ uint8_t fn_007DD1D0(void* self, uint32_t a, uint32_t b, uint8_t flag) {
     return 1;
 }
 } // namespace lift_007DD1D0
+
+// [0x007D6CF0] sub_007D6CF0 (224 bytes)
+namespace lift_007D6CF0 {
+// Known callee 0x007D8710: sub_007D8710 (Auto-lifted identical-shape clone of 0x007C58E0; returns self if field at +0xB0 is 9, else 0.)
+extern void* ext_007D8710(void* self);
+// Known callee 0x007D6BB0: accumulateWeightedNodeRows_007D6BB0 (Walks the node's 4x3 float block and accumulates weighted rows into out, stepping w and out per step.)
+extern void ext_007D6BB0(void* node, void* out, void* w);
+
+// @name Unknown::gatherIndexedNodeRows_007D6CF0
+// @summary For obj->f8[idx] steps, resolve node handles from obj->f0[obj->f4[idx]+i], negate node rows when node+0xB4 == -1, and accumulate rows into out/w.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x00 float field_0x00_f
+// @field Unknown +0x04 float field_0x04_f
+// @field Unknown +0x08 float field_0x08_f
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0xB4 int32_t field_0xB4
+int32_t fn_007D6CF0(int32_t idx, void* obj, uint8_t* out, uintptr_t a4, uintptr_t a5, uintptr_t a6,
+                    int32_t* counts, uintptr_t a8, uintptr_t a9, float* w, int32_t flag) {
+    (void)a4; (void)a5; (void)a6; (void)a8; (void)a9;
+
+    // obj+0x00: base of the int32 index table
+    // obj+0x04: int32 array, startIdx[idx] = first table index for this idx
+    // obj+0x08: int32 array, countArr[idx] = number of entries to process
+    int32_t* table = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x00)));
+    const int32_t* startIdx = reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x04)));
+    const int32_t* countArr = reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x08)));
+
+    int32_t total = 0;
+    if (countArr[idx] <= 0)
+        return total;
+
+    int32_t* row = table + startIdx[idx];
+
+    for (int32_t i = 0; i < countArr[idx]; ++i) {
+        uintptr_t handle = static_cast<uintptr_t>(static_cast<uint32_t>(row[i]));
+        void* node = ext_007D8710(reinterpret_cast<void*>(handle));
+
+        if (node != nullptr) {
+            if (lift_field<int32_t>(node, 0xB4) == -1) {
+                for (ptrdiff_t k = 0; k < 3; ++k)
+                    lift_field<float>(node, 4 * k) = -lift_field<float>(node, 0x20 + 4 * k);
+                for (ptrdiff_t k = 0; k < 3; ++k)
+                    lift_field<float>(node, 0x10 + 4 * k) = -lift_field<float>(node, 0x30 + 4 * k);
+            }
+            if (flag != 0)
+                ext_007D6BB0(node, out, w);
+        }
+
+        int32_t cnt = counts[i];
+        total++;
+        out += static_cast<ptrdiff_t>(cnt) * 64;
+        w += cnt;
+    }
+
+    return total;
+}
+} // namespace lift_007D6CF0
