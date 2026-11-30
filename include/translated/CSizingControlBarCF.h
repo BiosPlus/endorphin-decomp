@@ -11,6 +11,16 @@
 namespace lifted_layout {
 struct CSizingControlBarCF_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x00454700)
-    // +0x124 int32_t                  field_0x124  (evidence: 0x00454700)
+    // +0x108 int32_t                  field_0x108  (evidence: 0x00454770)
+    // +0x10C uint8_t                  field_0x10c  (evidence: 0x00454770)
+    // +0x114 int32_t                  field_0x114  (evidence: 0x00454770)
+    // +0x118 int32_t                  field_0x118  (evidence: 0x00454770)
+    // +0x124 int32_t                  field_0x124  (evidence: 0x00454700, 0x00454770)
+    // +0x12C uint8_t                  field_0x12c  (evidence: 0x00454770)
+    // +0x130 uint32_t                 field_0x130  (evidence: 0x00454770)
+    // +0x134 uint32_t                 field_0x134  (evidence: 0x00454770)
+    // +0x138 uint32_t                 field_0x138  (evidence: 0x00454770)
+    // +0x13C uint32_t                 field_0x13c  (evidence: 0x00454770)
+    // +0x140 uint32_t                 field_0x140  (evidence: 0x00454770)
 };
 } // namespace lifted_layout
