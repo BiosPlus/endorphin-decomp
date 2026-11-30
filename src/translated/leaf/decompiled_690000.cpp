@@ -2921,3 +2921,65 @@ void fn_006931E0(void* self, const char* a1) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(str);
 }
 } // namespace lift_006931E0
+
+// [0x00697730] sub_00697730 (169 bytes)
+namespace lift_00697730 {
+// Known callee 0x004909E0: vectorResize_004909E0 (Resizes a 4-byte-element vector (begin at +0x04, end at +0x08) to n elements: grows via ext_00479AC0, shrinks by erasing the tail via ext_00596660.)
+void ext_004909E0(void* self, uint32_t n, void* value);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern int mem_00925134;
+
+namespace {
+
+// 32-bit guest address -> host pointer (guest pointers are 4 bytes wide).
+inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+} // namespace
+
+// @name Unknown::rebuildVectorAndSumFloats_00697730
+// @summary Zeroes the float accumulator at +0x18, erases the whole [begin,end) range via ext_00596660, resizes the vector to the returned count via ext_004909E0, then sums every float element into +0x18 (also records begin at +0x14 and self at +0x10).
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x10 uint32_t selfPtr
+// @field Unknown +0x14 uint32_t cursorStart
+// @field Unknown +0x18 float sum
+void fn_00697730(void* self) {
+    lift_field<float>(self, 0x18) = 0.0f;
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    if (begin > end) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    // Erase [begin,end) and fetch the 2-word result (count, value bits).
+    uint32_t out[2] = {0u, 0u};
+    ext_00596660(self,
+                 reinterpret_cast<void**>(out),
+                 self,
+                 reinterpret_cast<int32_t*>(guest_ptr(begin)),
+                 self,
+                 reinterpret_cast<int32_t*>(guest_ptr(end)));
+
+    ext_004909E0(self, out[0], guest_ptr(out[1]));
+
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(self, 0x04);
+    lift_field<uint32_t>(self, 0x10) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x04);
+    while (cur != lift_field<uint32_t>(self, 0x08)) {
+        if (lift_field<uint32_t>(self, 0x04) > lift_field<uint32_t>(self, 0x08)) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        if (!(cur < lift_field<uint32_t>(self, 0x08))) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        float v = *reinterpret_cast<float*>(guest_ptr(cur));
+        lift_field<float>(self, 0x18) = lift_field<float>(self, 0x18) + v;
+        cur += 4u;
+    }
+}
+} // namespace lift_00697730
