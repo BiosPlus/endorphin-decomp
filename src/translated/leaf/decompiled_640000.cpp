@@ -6610,3 +6610,42 @@ void __thiscall sub_0064E6C0(void* self, float* vec) {
     vec[2] = (next[2] - cur[2]) * inv_dt;
 }
 } // namespace lift_0064E6C0
+
+// [0x0064E7C0]
+namespace lift_0064E7C0 {
+extern void ext_006A7250(void);
+extern double mem_009802F0;
+
+// @name JointLimit::clampTwistAndSwing
+// @class JointLimit
+// @summary Clamps vec[0] to [-limit[0], limit[0]] and projects (vec[1], vec[2]) onto the ellipse defined by (limit[1], limit[2]) scaled by 0.99.
+// @field JointLimit +0x00 void** vtable
+void __thiscall fn_0064E7C0(void* self, float* vec) {
+    float out[3] = {0.0f, 0.0f, 0.0f};
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto getLimits = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x48 / sizeof(void*)]);
+    getLimits(self, out);
+
+    const double scaleFactor = mem_009802F0;
+    out[0] = static_cast<float>(static_cast<double>(out[0]) * scaleFactor);
+    out[1] = static_cast<float>(static_cast<double>(out[1]) * scaleFactor);
+    out[2] = static_cast<float>(static_cast<double>(out[2]) * scaleFactor);
+
+    const float negX = -out[0];
+    if (negX > vec[0]) {
+        vec[0] = negX;
+    } else if (vec[0] > out[0]) {
+        vec[0] = out[0];
+    }
+
+    const float yNorm = (vec[1] * vec[1]) / (out[1] * out[1]);
+    const float zNorm = (vec[2] * vec[2]) / (out[2] * out[2]);
+    const float d = yNorm + zNorm;
+    if (d > 1.0f) {
+        const float invD = 1.0f / d;
+        const float s = std::sqrt(invD);
+        vec[1] *= s;
+        vec[2] *= s;
+    }
+}
+} // namespace lift_0064E7C0
