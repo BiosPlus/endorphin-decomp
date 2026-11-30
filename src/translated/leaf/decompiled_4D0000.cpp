@@ -3032,3 +3032,27 @@ void fn_004D9780(void* self, void* node, int arg1) {
     }
 }
 } // namespace lift_004D9780
+
+// [0x004D9D70]
+namespace lift_004D9D70 {
+// @name Unknown::dumpHierarchyIfEnabled_004D9D70
+// @class Unknown
+// @summary Dumps the hierarchy starting at (field_0x214 + 0x160) if field_0x210 is non-zero
+// @field Unknown +0x210 uint8_t field_0x210
+// @field Unknown +0x214 uint32_t field_0x214
+
+
+extern void ext_004D9780(void* self, void* node, int arg1);
+
+void fn_004D9D70(void* self, int arg1) {
+    if (lift_field<uint8_t>(self, 0x210) == 0) {
+        return;
+    }
+    uint32_t base = lift_field<uint32_t>(self, 0x214);
+    uintptr_t node_addr = static_cast<uintptr_t>(base + 0x160);
+    if (node_addr == 0) {
+        return;
+    }
+    ext_004D9780(self, reinterpret_cast<void*>(node_addr), arg1);
+}
+} // namespace lift_004D9D70
