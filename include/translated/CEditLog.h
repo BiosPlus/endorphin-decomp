@@ -11,12 +11,17 @@
 namespace lifted_layout {
 struct CEditLog_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00415BD0)
-    // +0x1C  HWND                     field_0x1c  (evidence: 0x004157D0)
+    // +0x1C  HWND                     field_0x1c  (evidence: 0x004157D0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  HWND                     m_hWnd  (evidence: 0x00415650) // CONFLICT: multiple definitions at +0x1C
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00415BD0)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00415BD0)
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00415BD0)
-    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x00415BD0)
-    // +0x44  uint8_t                  field_0x44  (evidence: 0x00415BD0)
-    // +0x48  uint8_t                  field_0x48  (evidence: 0x00415BD0)
+    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x00415BD0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint8_t                  m_cs  (evidence: 0x00415650) // CONFLICT: multiple definitions at +0x2C
+    // +0x44  uint8_t                  field_0x44  (evidence: 0x00415BD0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  uint8_t                  m_bPending  (evidence: 0x00415650) // CONFLICT: multiple definitions at +0x44
+    // +0x48  uint8_t                  field_0x48  (evidence: 0x00415BD0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t                  m_strBuffer  (evidence: 0x00415650) // CONFLICT: multiple definitions at +0x48
+    // +0x5C  uint32_t                 m_strBufferSize  (evidence: 0x00415650)
 };
 } // namespace lifted_layout

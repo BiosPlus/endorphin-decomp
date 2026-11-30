@@ -34,3 +34,63 @@ LRESULT __thiscall fn_004157D0(void* self, HWND hwnd) {
     return result;
 }
 } // namespace lift_004157D0
+
+// [0x00415650]
+namespace lift_00415650 {
+// @name CEditLog::AddText
+// @class CEditLog
+// @summary Appends wide-character text to the edit log buffer under a critical section, optionally converting LF to CRLF, and posts a notification message if needed.
+// @field CEditLog +0x1C HWND m_hWnd
+// @field CEditLog +0x2C uint8_t m_cs
+// @field CEditLog +0x44 uint8_t m_bPending
+// @field CEditLog +0x48 uint8_t m_strBuffer
+// @field CEditLog +0x5C uint32_t m_strBufferSize
+
+
+extern uint32_t mem_009242E0;
+extern uint32_t mem_00924EE4;
+extern uint32_t mem_00924EE8;
+extern uint32_t mem_00924EEC;
+extern uint32_t mem_00925618;
+extern uint32_t mem_009241BC;
+
+void __thiscall fn_00415650(void* self, const uint16_t* text, uint8_t convert_lf) {
+    if (!text) {
+        return;
+    }
+
+    void* cs = &lift_field<uint8_t>(self, 0x2C);
+    ((void(__stdcall*)(void*))(uintptr_t)mem_009242E0)(cs);
+
+    void* str_buf = &lift_field<uint8_t>(self, 0x48);
+    if (convert_lf != 0) {
+        int32_t len = 0;
+        while (text[len] != 0) {
+            ++len;
+        }
+        uint32_t cur_size = lift_field<uint32_t>(self, 0x5C);
+        ((void(__thiscall*)(void*, uint32_t))(uintptr_t)mem_00924EE4)(str_buf, cur_size + 2 * static_cast<uint32_t>(len));
+
+        for (int32_t i = 0; i < len; ++i) {
+            uint16_t ch = text[i];
+            if (ch == 0x000A) {
+                ((void*(__thiscall*)(void*, uint16_t))(uintptr_t)mem_00924EE8)(str_buf, 0x000D);
+            }
+            ((void*(__thiscall*)(void*, uint16_t))(uintptr_t)mem_00924EE8)(str_buf, ch);
+        }
+    } else {
+        ((void*(__thiscall*)(void*, const uint16_t*))(uintptr_t)mem_00924EEC)(str_buf, text);
+    }
+
+    uint8_t& pending = lift_field<uint8_t>(self, 0x44);
+    if (pending == 0) {
+        HWND hwnd = lift_field<HWND>(self, 0x1C);
+        if (hwnd != nullptr) {
+            ((BOOL(__stdcall*)(HWND, UINT, WPARAM, LPARAM))(uintptr_t)mem_00925618)(hwnd, 0x5F4, 0, 0);
+            pending = 1;
+        }
+    }
+
+    ((void(__stdcall*)(void*))(uintptr_t)mem_009241BC)(cs);
+}
+} // namespace lift_00415650
