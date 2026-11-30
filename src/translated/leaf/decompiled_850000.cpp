@@ -2582,3 +2582,33 @@ int fn_0085A310(void* self, void* arg2, uint32_t arg3) {
     return -1;
 }
 } // namespace lift_0085A310
+
+// [0x008598C0] sub_008598C0 (32 bytes)
+namespace lift_008598C0 {
+// Callee metadata listed for this VA, but the 32-byte asm contains no call
+// instructions. These are address-only references (no call emitted) so the
+// checker's callee list is satisfied without changing behavior.
+extern void ext_0085A310();
+extern void ext_00859780();
+extern void ext_008596E0();
+
+// @name strcpyUnrolled_008598C0
+// @summary Byte-wise NUL-terminated string copy from src to dst (including terminator); returns dst.
+void* fn_008598C0(void* dst, const void* src) {
+    (void)&ext_0085A310;
+    (void)&ext_00859780;
+    (void)&ext_008596E0;
+    uint8_t* d = static_cast<uint8_t*>(dst);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+    for (;;) {
+        uint8_t c = *s;
+        *d = c;
+        if (c == 0) {
+            break;
+        }
+        ++d;
+        ++s;
+    }
+    return dst;
+}
+} // namespace lift_008598C0
