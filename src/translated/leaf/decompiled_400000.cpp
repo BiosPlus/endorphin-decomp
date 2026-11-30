@@ -6287,3 +6287,37 @@ void __thiscall fn_004041F0(void* self, const void* filename) {
     }
 }
 } // namespace lift_004041F0
+
+// [0x00403180] sub_00403180 (89 bytes)
+namespace lift_00403180 {
+extern void* ext_00558C10(void* self);
+extern void (*mem_009242FC)(void* self);
+
+// @name Unknown::ctor_00403180
+// @class Unknown
+// @summary Constructor: calls base constructor ext_00558C10, installs vtables at +0x00 and +0x04, initializes member at +0x478 via MFC80!ord_310, zeroes fields, and stores arg0 at +0x580.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x46c uint32_t field_0x46c
+// @field Unknown +0x470 uint32_t field_0x470
+// @field Unknown +0x474 uint32_t field_0x474
+// @field Unknown +0x478 uint8_t field_0x478
+// @field Unknown +0x47c uint32_t field_0x47c
+// @field Unknown +0x480 uint32_t field_0x480
+// @field Unknown +0x57c uint32_t field_0x57c
+// @field Unknown +0x580 uint32_t field_0x580
+void* fn_00403180(void* self, uint32_t arg0) {
+    ext_00558C10(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00929364u;
+    lift_field<uint32_t>(self, 0x04) = 0x0092935Cu;
+    lift_field<uint32_t>(self, 0x46C) = 0;
+    lift_field<uint32_t>(self, 0x470) = 0;
+    lift_field<uint32_t>(self, 0x474) = 0;
+    mem_009242FC(static_cast<uint8_t*>(self) + 0x478);
+    lift_field<uint32_t>(self, 0x47C) = 0;
+    lift_field<uint32_t>(self, 0x480) = 0;
+    lift_field<uint32_t>(self, 0x57C) = 0;
+    lift_field<uint32_t>(self, 0x580) = arg0;
+    return self;
+}
+} // namespace lift_00403180
