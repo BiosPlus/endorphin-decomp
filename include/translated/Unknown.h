@@ -4009,11 +4009,13 @@ struct Unknown_Fields {
     // +0x214 uint8_t                  field_0x214  (evidence: 0x00564F10, 0x005D1020, 0x005D1200, 0x007100F0) // CONFLICT: multiple definitions at +0x214
     // +0x218 void* subobject218 (initialized via ext_0040F0B0)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x218
     // +0x218 uint32_t                 field_0x218  (evidence: 0x0046FC50, 0x004B01F0) // CONFLICT: multiple definitions at +0x218
+    // +0x218 void**                   field_0x218  (evidence: 0x004A8C60) // CONFLICT: multiple definitions at +0x218
     // +0x218 int32_t                  objIndexA  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x218
     // +0x218 uint32_t                 ownerIndex  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x218
     // +0x21C uint32_t                 field_0x21C  (evidence: 0x004B01F0) // CONFLICT: multiple definitions at +0x21C
     // +0x21C uint8_t                  field_0x21C  (evidence: 0x00463B70) // CONFLICT: multiple definitions at +0x21C
     // +0x21C uint32_t                 field_0x21c  (evidence: 0x00799010) // CONFLICT: multiple definitions at +0x21C
+    // +0x21C void**                   field_0x21c  (evidence: 0x004A8C60) // CONFLICT: multiple definitions at +0x21C
     // +0x220 Unknown                  field_0x220  (evidence: 0x006D5C50) // CONFLICT: multiple definitions at +0x220
     // +0x220 uint32_t                 field_0x220  (evidence: 0x004B01F0, 0x007990F0) // CONFLICT: multiple definitions at +0x220
     // +0x220 uint8_t                  field_0x220  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x220

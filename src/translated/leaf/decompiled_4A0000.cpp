@@ -5912,3 +5912,35 @@ void __thiscall fn_004A60C0(void* self) {
     }
 }
 } // namespace lift_004A60C0
+
+// [0x004A8C60] sub_004A8C60 (151 bytes)
+namespace lift_004A8C60 {
+extern void __thiscall ext_00644F50(void* self, uint32_t mode);
+extern void __thiscall ext_00645350(void* self, void* pivot, void* axis, float angle);
+extern void __thiscall ext_004A8030(void* self);
+extern int mem_00925134;
+
+// @name Unknown::setConstraintModeAndRotateAll
+// @class Unknown
+// @summary Sets constraint mode 2 and rotates each element in the pointer vector (+0x218..+0x21c) around a pivot and axis by an angle, then calls ext_004A8030.
+// @field Unknown +0x218 void** field_0x218
+// @field Unknown +0x21c void** field_0x21c
+
+void __thiscall fn_004A8C60(void* self, void* pivot, void* axis, float angle) {
+    (void)&mem_00925134;
+
+    void** first = lift_field<void**>(self, 0x218);
+    void** last = lift_field<void**>(self, 0x21c);
+    if (first == nullptr || first == last) {
+        return;
+    }
+
+    for (void** it = first; it != lift_field<void**>(self, 0x21c); ++it) {
+        void* elem = *it;
+        ext_00644F50(elem, 2);
+        ext_00645350(elem, pivot, axis, angle);
+    }
+
+    ext_004A8030(self);
+}
+} // namespace lift_004A8C60
