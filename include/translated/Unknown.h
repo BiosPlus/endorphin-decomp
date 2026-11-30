@@ -762,6 +762,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t field_0x10 (bitfield; bits 1-3 are the mode bits)  (evidence: 0x006C9C40) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t field_0x10 (one-shot byte)  (evidence: 0x00640CD0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    child  (evidence: 0x00441020, 0x0044B780, 0x0044B7A0, 0x0044B7C0, 0x006722B0, 0x00672490, 0x00675D60) // CONFLICT: multiple definitions at +0x10
+    // +0x10  int32_t                  childCount  (evidence: 0x006FDEF0) // CONFLICT: multiple definitions at +0x10
     // +0x10  int32_t                  childCountB  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    container  (evidence: 0x004B4EE0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 count  (evidence: 0x00796660, 0x007C1F90) // CONFLICT: multiple definitions at +0x10
@@ -1100,6 +1101,7 @@ struct Unknown_Fields {
     // +0x20  BYTE field_0x20 (base of byte array indexed by first argument)  (evidence: 0x0071E660) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    buffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    child  (evidence: 0x005940E0, 0x005947B0, 0x00672590) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void**                   childItems  (evidence: 0x006FDEF0) // CONFLICT: multiple definitions at +0x20
     // +0x20  double field_0x20 (element value compared)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  count  (evidence: 0x004BB6C0, 0x00517600, 0x0060ACD0, 0x006DE5F0, 0x006DE690, 0x006DE720) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 count  (evidence: 0x0050B9B0) // CONFLICT: multiple definitions at +0x20
@@ -1655,6 +1657,7 @@ struct Unknown_Fields {
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00419C20, 0x00441020, 0x00441C10, 0x0044B560, 0x0044B5C0, 0x0044C0A0, 0x004BF760, 0x006080D0, 0x00608350, 0x00648A20, 0x0064DC80, 0x0064DEE0, 0x0064DF20, 0x0064DF60, 0x00650800, 0x006508C0, 0x00661E80, 0x006B6990, 0x006C3F10, 0x00716070) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint8_t                  field_0x64  (evidence: 0x0043D170, 0x0043D200, 0x0043D230, 0x0043D260, 0x006B4FF0, 0x0072BF70, 0x0078D7A0, 0x00790E40, 0x00790EA0) // CONFLICT: multiple definitions at +0x64
     // +0x64  void*                    field_0x64  (evidence: 0x0043D2C0, 0x00441C10, 0x0044B1F0, 0x0044B260, 0x0044B290, 0x0044B360, 0x0044B390, 0x0044B4E0, 0x0044B5E0, 0x0044B6B0, 0x00535690, 0x006B0EC0, 0x007DCB00) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void*                    field_64  (evidence: 0x00530660) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint8_t                  flag64  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x64
     // +0x64  DWORD                    handler  (evidence: 0x00441C10, 0x0044BF00) // CONFLICT: multiple definitions at +0x64
     // +0x64  int32_t                  itemCount  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x64
@@ -1798,6 +1801,7 @@ struct Unknown_Fields {
     // +0x80  uint8_t[1]               field_0x80  (evidence: 0x005480F0) // CONFLICT: multiple definitions at +0x80
     // +0x80  void*                    field_0x80  (evidence: 0x005867A0, 0x006D0490) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   field_0x80  (evidence: 0x00586540, 0x00587110) // CONFLICT: multiple definitions at +0x80
+    // +0x80  int32_t                  field_80  (evidence: 0x00530660) // CONFLICT: multiple definitions at +0x80
     // +0x80  void* field_0x80 (embedded object; address only, passed as this)  (evidence: 0x00709F10) // CONFLICT: multiple definitions at +0x80
     // +0x80  float                    vec4_x  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t*                vec_begin  (evidence: 0x005863A0) // CONFLICT: multiple definitions at +0x80

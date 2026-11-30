@@ -2705,3 +2705,24 @@ int __thiscall sub_0053B130(void* self, int mode, int unused, int arg)
     return 0;
 }
 } // namespace lift_0053B130
+
+// [0x00530660]
+namespace lift_00530660 {
+extern void ext_00543640(void* self, int32_t arg);
+
+// @name Unknown::clearPendingAndNotify
+// @class Unknown
+// @summary Forwards field_80 to ext_00543640 on field_64, calls vfunc+0x14 on field_64->field_88, then clears field_80.
+// @field Unknown +0x64 void* field_64
+// @field Unknown +0x80 int32_t field_80
+void sub_00530660(void* self) {
+    char* p = static_cast<char*>(self);
+    char* target = *reinterpret_cast<char**>(p + 0x64);
+    ext_00543640(target, *reinterpret_cast<int32_t*>(p + 0x80));
+    target = *reinterpret_cast<char**>(p + 0x64);
+    void* obj = *reinterpret_cast<void**>(target + 0x88);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl[5])(obj);
+    *reinterpret_cast<int32_t*>(p + 0x80) = 0;
+}
+} // namespace lift_00530660
