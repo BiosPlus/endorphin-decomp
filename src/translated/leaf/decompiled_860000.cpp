@@ -1885,3 +1885,45 @@ extern void __cdecl fn_00867640() {
     mem_00924210(buf);
 }
 } // namespace lift_00867640
+
+// [0x0086C210] sub_0086C210 (189 bytes)
+namespace lift_0086C210 {
+// Known callee 0x0086B200: ZeroDwordArray5 (Zeroes five consecutive DWORD slots starting at the target buffer.)
+extern void ext_0086B200(void* self);
+// Known callee 0x0086F050: UnpackDwords5ToLimbs16 (Zeroes a 20-DWORD destination array and unpacks 5 source DWORDs into 16-bit limbs at indices 10..19 (high 16 bits first, low 16 bits second).)
+extern void ext_0086F050(const DWORD* src, DWORD* dst);
+
+// @name packBytes20ToLimbs16_0086C210
+// @summary Packs up to 20 source bytes into five little-endian DWORD accumulators, zeroes the first five buffer slots, reverses the accumulators into them, masks the top two bits of the first word, and unpacks the result into 16-bit limbs.
+void fn_0086C210(const BYTE* src, int count, DWORD* dst) {
+    // buf[0..4]: scratch overwritten by ext_0086B200 and the reversed copy.
+    // buf[5..9]: packing accumulators (five words), zeroed before packing.
+    DWORD buf[10];
+
+    if (count > 20) {
+        count = 20;
+    }
+
+    for (int i = 0; i < 5; ++i) {
+        buf[5 + i] = 0;
+    }
+
+    // Shift each source byte into the top of its accumulator word.
+    // After four bytes the word holds them little-endian.
+    for (int dx = 0; dx < count; ++dx) {
+        DWORD& acc = buf[5 + (dx >> 2)];
+        acc = (static_cast<DWORD>(src[dx]) << 24) | (acc >> 8);
+    }
+
+    ext_0086B200(buf);
+
+    // Reverse-copy accumulators buf[5..9] into buf[0..4].
+    for (int i = 0; i < 5; ++i) {
+        buf[i] = buf[9 - i];
+    }
+
+    buf[0] &= 0x3fffffffu;
+
+    ext_0086F050(buf, dst);
+}
+} // namespace lift_0086C210
