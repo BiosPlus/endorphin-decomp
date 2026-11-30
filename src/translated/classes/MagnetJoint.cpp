@@ -276,3 +276,75 @@ float __thiscall fn_0065A680(void* self, uint32_t arg0) {
     return v04[arg0];
 }
 } // namespace lift_0065A680
+
+// [0x0065A260]
+namespace lift_0065A260 {
+// @name MagnetJoint::vfunc_48
+// @class MagnetJoint
+// @summary Initializes a MagnetJoint from two target objects, allocates a joint, and registers it.
+// @field MagnetJoint +0x64 uint32_t field_0x64
+// @field MagnetJoint +0x68 uint32_t field_0x68
+// @field MagnetJoint +0x6c void* field_0x6c
+// @field MagnetJoint +0x70 uint32_t field_0x70
+// @field MagnetJoint +0x74 uint32_t field_0x74
+
+
+extern void* mem_00B55748;
+
+extern void* ext_007C9BC0(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t __thiscall ext_00647F00(void* self);
+extern uint32_t ext_007C9480(void* self);
+extern void ext_007C97A0(void* self, uint32_t value);
+
+void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
+    lift_field<uint32_t>(self, 0x74) = 1;
+
+    void* p228 = lift_field<void*>(arg0, 0x228);
+    uint32_t val228 = 0;
+    if (p228 != nullptr) {
+        void* p158 = lift_field<void*>(p228, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val228 = *pa4;
+    }
+    lift_field<uint32_t>(self, 0x70) = val228;
+
+    void* p22c = lift_field<void*>(arg0, 0x22c);
+    uint32_t val22c = 0;
+    if (p22c != nullptr) {
+        void* p158 = lift_field<void*>(p22c, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val22c = *pa4;
+    }
+
+    void* global_obj = *reinterpret_cast<void**>(&mem_00B55748);
+    void* edi = lift_field<void*>(global_obj, 0x28);
+    void* joint = ext_007C9BC0(lift_field<void*>(edi, 0x40));
+    lift_field<void*>(self, 0x6c) = joint;
+    uint32_t ebp = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(joint)));
+
+    void* p22c_2 = lift_field<void*>(arg0, 0x22c);
+    void* p158_2 = lift_field<void*>(p22c_2, 0x158);
+    void* pac_2 = lift_field<void*>(p158_2, 0xac);
+    lift_field<uint32_t>(self, 0x68) = ext_00647F00(pac_2);
+
+    if (lift_field<uint32_t>(self, 0x70) != 0) {
+        void* p22c_3 = lift_field<void*>(arg0, 0x22c);
+        void* p158_3 = lift_field<void*>(p22c_3, 0x158);
+        void* pac_3 = lift_field<void*>(p158_3, 0xac);
+        lift_field<uint32_t>(self, 0x64) = ext_00647F00(pac_3);
+    } else {
+        lift_field<uint32_t>(self, 0x64) = 0;
+    }
+
+    (void)val22c;
+    uint32_t r3 = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x6c))));
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(r3)));
+
+    uint32_t cnt = lift_field<uint32_t>(edi, 0x38);
+    lift_field<uint32_t>(edi, 0x38) = cnt + 1;
+    ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), cnt);
+}
+} // namespace lift_0065A260
