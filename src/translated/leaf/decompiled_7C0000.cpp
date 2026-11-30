@@ -3860,3 +3860,83 @@ void* sub_007CAB80(void* arg0, float* arg1) {
     return arg1;
 }
 } // namespace lift_007CAB80
+
+// [0x007CE390] sub_007CE390 (249 bytes)
+namespace lift_007CE390 {
+extern const float mem_0094CE80;  // rdata float 0x358637BD (~1e-6 epsilon)
+extern const double mem_009576E8; // rdata double pi (3.1415927410125732)
+extern const double mem_00955090; // rdata double 2*pi (6.2831854820251465)
+
+// @name updateWrappedAngleDelta_007CE390
+// @summary On first call latches 0x14 into 0x20; if |0x28|>eps and arg!=0, wraps 0x14 by +/-2pi toward 0x20 within pi; then stores 0x14 into 0x20, clears 0x10, and sets 0x10 to the distance to 0x30 or 0x40 (clearing 0x0C when neither applies).
+// @field +0x00 int32_t field_0x00
+// @field +0x08 int32_t field_0x08
+// @field +0x0C int32_t field_0x0C
+// @field +0x10 float field_0x10
+// @field +0x14 float field_0x14
+// @field +0x20 float field_0x20
+// @field +0x24 float field_0x24
+// @field +0x28 float field_0x28
+// @field +0x30 float field_0x30
+// @field +0x40 float field_0x40
+void fn_007CE390(void* self, int32_t arg) {
+    auto& f00 = lift_field<int32_t>(self, 0x00);
+    auto& f08 = lift_field<int32_t>(self, 0x08);
+    auto& f0c = lift_field<int32_t>(self, 0x0C);
+    auto& f10 = lift_field<float>(self, 0x10);
+    auto& f14 = lift_field<float>(self, 0x14);
+    auto& f20 = lift_field<float>(self, 0x20);
+    auto& f24 = lift_field<float>(self, 0x24);
+    auto& f28 = lift_field<float>(self, 0x28);
+    auto& f30 = lift_field<float>(self, 0x30);
+    auto& f40 = lift_field<float>(self, 0x40);
+
+    const double pi = mem_009576E8;
+    const double twoPi = mem_00955090;
+    const float eps = mem_0094CE80;
+
+    // One-time init: 0x24 -= 0x14; 0x08 = 1; 0x20 = 0x14.
+    if (f08 == 0) {
+        f24 = f24 - f14;
+        f08 = 1;
+        f20 = f14;
+    }
+
+    if (std::fabs(f28) > eps) {
+        if (arg != 0) {
+            // While 0x14 > 0x20 + pi: 0x14 -= 2pi.
+            if (static_cast<double>(f14) > static_cast<double>(f20) + pi) {
+                do {
+                    f14 = static_cast<float>(static_cast<double>(f14) - twoPi);
+                } while (static_cast<double>(f14) > static_cast<double>(f20) + pi);
+            }
+            // While 0x20 > 0x14 + pi: 0x14 += 2pi.
+            if (static_cast<double>(f20) > static_cast<double>(f14) + pi) {
+                do {
+                    f14 = static_cast<float>(static_cast<double>(f14) + twoPi);
+                } while (static_cast<double>(f20) > static_cast<double>(f14) + pi);
+            }
+        }
+    } else {
+        f14 = f20;
+    }
+
+    f20 = f14;
+    f10 = 0.0f;
+    if (f00 == 0) {
+        return;
+    }
+
+    const float t = f24 + f14;
+    const float m = f30;
+    if (m > t) {
+        f10 = t - m;
+        return;
+    }
+    if (f40 < t) {
+        f10 = t - f40;
+        return;
+    }
+    f0c = 0;
+}
+} // namespace lift_007CE390
