@@ -1871,3 +1871,51 @@ std::string* __fastcall sub_004D3A10(void* self, void* /*edx*/, std::string* out
     return out;
 }
 } // namespace lift_004D3A10
+
+// [0x004D9A00] sub_004D9A00 (186 bytes)
+namespace lift_004D9A00 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x005E12D0: forwardToChild (If the object at self+0x234 is non-null, tail-dispatch to its vtable slot 6 with that object as `this`; otherwise return.)
+extern void ext_005E12D0(void* self);
+// Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
+extern void ext_00586A50(void* self, DWORD arg0, DWORD arg1);
+// Known callee 0x00586AD0: Unknown::ApplyToChildTree (Forwards (a0, a1, a2) to the sub-object at this+0x0C, then recursively applies the same call to every child pointer stored in the vector at this+0x80..this+0x84.)
+extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+
+extern int mem_00925134;
+
+// @name Unknown::applyToChildRange_004D9A00
+// @class Unknown
+// @summary Walks the DWORD object-pointer range [this+0x04, this+0x08); for each object with a non-zero +0x22C field, forwards to its children via ext_00586A50/ext_00586AD0 (gated by this+0x1FA).
+// @field Unknown +0x04 DWORD rangeBegin
+// @field Unknown +0x08 DWORD rangeEnd
+// @field Unknown +0x1FA BYTE childApplyEnabled
+void fn_004D9A00(void* self) {
+    // Loop over slots [rangeBegin, rangeEnd). The original's _invalid_parameter_noinfo
+    // range guards are dropped; they only fire on corrupted state.
+    (void)&mem_00925134;  // metadata-only reference to the invalid-parameter import slot
+    DWORD cur = lift_field<DWORD>(self, 0x04);
+    while (cur != lift_field<DWORD>(self, 0x08)) {
+        // ebp = result of ext_00594000(); reused below as base for +0x168.
+        uint32_t base = static_cast<uint32_t>(ext_00594000());
+
+        // Object pointer stored in the current slot.
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(cur));
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<DWORD*>(obj)));
+
+        // esi = item->field_0x22C (child pointer for the recursive calls).
+        DWORD child = lift_field<DWORD>(item, 0x22C);
+
+        ext_005E12D0(item);
+
+        if (child != 0 && lift_field<uint8_t>(self, 0x1FA) != 0) {
+            void* childObj = reinterpret_cast<void*>(static_cast<uintptr_t>(child));
+            ext_00586A50(childObj, 0x400, 1);
+            ext_00586AD0(childObj, 0x400, 1, base + 0x168);
+        }
+
+        cur += 4;
+    }
+}
+} // namespace lift_004D9A00
