@@ -6125,3 +6125,34 @@ extern void __thiscall fn_00582AE0(void* self) {
     ext_00558920(base);
 }
 } // namespace lift_00582AE0
+
+// [0x005816B0]
+namespace lift_005816B0 {
+// @name CopyRecordRangeWrapper_005816B0
+// @summary Copies a range of 0x3C-byte records from [first, last) to dest and returns dest past the last copied record.
+
+extern void* __cdecl ext_00581480(const void* first, const void* last, void* dest);
+
+void* __cdecl sub_005816B0(const void* first, const void* last, void* dest) {
+    ext_00581480(first, last, dest);
+    ptrdiff_t count = (static_cast<const uint8_t*>(last) - static_cast<const uint8_t*>(first)) / 0x3C;
+    return static_cast<uint8_t*>(dest) + count * 0x3C;
+}
+} // namespace lift_005816B0
+
+// [0x005815A0] sub_005815A0 (97 bytes)
+namespace lift_005815A0 {
+// Known callee 0x00581400: copyBackward60 (Copies a range of 0x3C-byte structs backward, copying scalar fields and assigning embedded EntryVector and StringVector members.)
+extern uint32_t ext_00581400(uint32_t first, uint32_t last, uint32_t d_last);
+
+// @name copyBackward60ResultIter
+// @summary Runs copyBackward60 over [first, last) into d_last and returns d_last minus the element count (in 0x3C-byte units).
+// (No direct struct field accesses in this function; only pointer arithmetic on 0x3C-byte elements.)
+uint32_t fn_005815A0(uint32_t first, uint32_t last, uint32_t d_last) {
+    ext_00581400(first, last, d_last);
+
+    const int32_t diff = static_cast<int32_t>(last - first);
+    const int32_t count = diff / 60;
+    return d_last - static_cast<uint32_t>(count * 60);
+}
+} // namespace lift_005815A0
