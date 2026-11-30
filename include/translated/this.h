@@ -14,8 +14,10 @@ struct this_Fields {
     // +0x4   uint32_t                 items  (evidence: 0x00780160) // CONFLICT: multiple definitions at +0x4
     // +0x8   struct                   field_0x08  (evidence: 0x006111A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00524B50, 0x0052F7D0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   int32_t                  count  (evidence: 0x007DD0A0)
-    // +0x10  uint8_t* items (stride   0x9C)  (evidence: 0x007DD0A0)
+    // +0xC   int32_t                  count  (evidence: 0x007DD0A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x0071DE80) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t* items (stride   0x9C)  (evidence: 0x007DD0A0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x0071DE80) // CONFLICT: multiple definitions at +0x10
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0063F480)
     // +0x30  int32_t                  expectedCount  (evidence: 0x004EF5E0)
     // +0x34  uint32_t*                vec_first  (evidence: 0x00477F30)

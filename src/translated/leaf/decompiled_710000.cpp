@@ -4906,3 +4906,17 @@ void* fn_00715600(void* self, void* out)
     return out;
 }
 } // namespace lift_00715600
+
+// [0x0071DE80]
+namespace lift_0071DE80 {
+// @name sub_0071DE80
+// @summary Sets two 32-bit fields on a sub-object at this+0x10 and marks dirty flag at this+0x0C.
+// @field this +0x0C uint8_t field_0x0C
+// @field this +0x10 void* field_0x10
+void __thiscall sub_0071DE80(void* self, uint32_t arg0, uint32_t arg1) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0x10);
+    lift_field<uint32_t>(obj, 0x160) = arg0;
+    lift_field<uint32_t>(obj, 0x164) = arg1;
+    lift_field<uint8_t>(self, 0x0C) = 1;
+}
+} // namespace lift_0071DE80
