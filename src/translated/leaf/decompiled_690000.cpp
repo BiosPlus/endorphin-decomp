@@ -3227,3 +3227,48 @@ void fn_0069C330(void* self, char** cursor, uint8_t flag) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_0069C330
+
+// [0x0069C400] sub_0069C400 (149 bytes)
+namespace lift_0069C400 {
+// Known callee 0x0069B180: matchingCloseBracket (Maps an opening bracket ( < [ { to its closing counterpart; returns 0 for any other char.)
+extern uint8_t ext_0069B180(int8_t c);
+// Known callee 0x0069C330: Parser::readQuotedStringAndPush (Reads a double-quoted run from *cursor (advancing it past the closing quote), wraps it in a std::string, and if flag is set converts it via ext_006720E0 and pushes the resulting 8-byte pair into self's vector at +0x08 (then calls the object's vtable slot 30 when non-null).)
+extern void ext_0069C330(void* self, char** cursor, uint8_t flag);
+
+// @name skipBalancedBrackets
+// @summary Given *cursor at an opening bracket, advances the cursor past the matching close bracket (skipping double-quoted runs) and returns true; returns false if the bracket is unmatched or input ends first.
+bool fn_0069C400(void* self, char** cursor) {
+    char* p = *cursor;
+    if (p == nullptr) {
+        return false;
+    }
+    const uint8_t open = static_cast<uint8_t>(*p);
+    const uint8_t close = ext_0069B180(static_cast<int8_t>(open));
+    if (open == 0 || close == 0) {
+        return false;
+    }
+
+    *cursor = p + 1;
+    if (**cursor == 0) {
+        return false;
+    }
+
+    int depth = 1;
+    for (;;) {
+        const uint8_t c = static_cast<uint8_t>(**cursor);
+        if (c == open) {
+            depth++;
+        } else if (c == '"') {
+            ext_0069C330(self, cursor, 0);
+        } else if (c == close) {
+            if (--depth == 0) {
+                return true;
+            }
+        }
+        ++*cursor;
+        if (**cursor == 0) {
+            return false;
+        }
+    }
+}
+} // namespace lift_0069C400
