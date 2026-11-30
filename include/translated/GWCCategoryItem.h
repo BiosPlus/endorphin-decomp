@@ -15,8 +15,10 @@ struct GWCCategoryItem_Fields {
     // +0x14  void*                    field_0x14  (evidence: 0x00647C70, 0x006ACF60, 0x006AECA0, 0x006AF0B0, 0x006AF1F0, 0x006AFAD0)
     // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006ACF60)
     // +0x50  void*                    field_0x50  (evidence: 0x006AF490)
-    // +0x54  void**                   field_0x54  (evidence: 0x006AF490, 0x006AF890)
-    // +0x58  int32_t                  field_0x58  (evidence: 0x006AF490, 0x006AF890, 0x006AFAD0)
+    // +0x54  void**                   children  (evidence: 0x006AF7E0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void**                   field_0x54  (evidence: 0x006AF490, 0x006AF890) // CONFLICT: multiple definitions at +0x54
+    // +0x58  int32_t                  childCount  (evidence: 0x006AF7E0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  int32_t                  field_0x58  (evidence: 0x006AF490, 0x006AF890, 0x006AFAD0) // CONFLICT: multiple definitions at +0x58
     // +0x68  int32_t                  field_0x68  (evidence: 0x006AF0B0)
     // +0x6C  std::string              field_0x6c  (evidence: 0x006AF1F0, 0x006AF490)
 };

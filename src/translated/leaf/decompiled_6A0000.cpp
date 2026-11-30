@@ -4759,3 +4759,39 @@ void __thiscall fn_006ABE30(void* self, void* item) {
     mem_00925688(lift_field<void*>(self, 0x20), nullptr, 1);
 }
 } // namespace lift_006ABE30
+
+// [0x006AF7E0]
+namespace lift_006AF7E0 {
+// @name GWCCategoryItem::setExpandedRecursive
+// @class GWCCategoryItem
+// @summary Sets the expanded state of this category item and recursively applies it to all child GWCCategoryItem instances.
+// @field GWCCategoryItem +0x54 void** children
+// @field GWCCategoryItem +0x58 int32_t childCount
+
+
+extern void __thiscall ext_006AEC70(void* self, uint8_t expanded);
+extern void* __cdecl ext_006AEC60(void);
+extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass);
+extern void __cdecl ext_006A60EE(void);
+
+void __thiscall fn_006AF7E0(void* self, uint8_t expanded) {
+    ext_006AEC70(self, expanded);
+
+    int32_t count = lift_field<int32_t>(self, 0x58);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x58); ++i) {
+        if (i < 0 || i >= lift_field<int32_t>(self, 0x58)) {
+            ext_006A60EE();
+        }
+        void** children = lift_field<void**>(self, 0x54);
+        void* child = children[i];
+        void* runtimeClass = ext_006AEC60();
+        if (ext_006A63BE(child, runtimeClass) != 0) {
+            fn_006AF7E0(child, expanded);
+        }
+    }
+}
+} // namespace lift_006AF7E0
