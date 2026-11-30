@@ -4406,3 +4406,65 @@ void __thiscall sub_004247C0(void* self) {
     }
 }
 } // namespace lift_004247C0
+
+// [0x00426020]
+namespace lift_00426020 {
+// @name Unknown::populateStringListByMode
+// @summary Clears a std::vector<std::string> and populates it with predefined string entries based on mode (0..3).
+// @field Vec +0x04 uint32_t begin
+// @field Vec +0x08 uint32_t end
+
+extern uint32_t mem_00925134;
+extern uint8_t mem_00AD7A88;
+extern uint8_t mem_00AD7AF8;
+extern uint8_t mem_00AD7B14;
+extern uint8_t mem_00AD7B30;
+extern uint8_t mem_00AD7B4C;
+extern uint8_t mem_00AD7B68;
+extern uint8_t mem_00AD7B84;
+extern uint8_t mem_00AD7BA0;
+extern uint8_t mem_00AD7BD8;
+extern uint8_t mem_00AD7BF4;
+extern uint8_t mem_00AD7C48;
+extern uint8_t mem_00AD7C80;
+extern uint8_t mem_00B59374;
+
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_0040ECB0(void* self, const void* value);
+
+void fn_00426020(void* vec, uint32_t mode) {
+    (void)&mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
+
+    uint32_t end = lift_field<uint32_t>(vec, 0x08);
+    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t out_iter[2] = {};
+    ext_00406510(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_iter)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), begin,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), end);
+
+    if (mode == 0) {
+        ext_0040ECB0(vec, &mem_00AD7B68);
+        ext_0040ECB0(vec, &mem_00AD7A88);
+    } else if (mode == 1 || mode == 3) {
+        if (mode == 1) {
+            ext_0040ECB0(vec, &mem_00AD7AF8);
+            ext_0040ECB0(vec, &mem_00AD7B30);
+            ext_0040ECB0(vec, &mem_00AD7B14);
+            ext_0040ECB0(vec, &mem_00AD7B4C);
+        }
+        ext_0040ECB0(vec, &mem_00AD7B84);
+        ext_0040ECB0(vec, &mem_00AD7BA0);
+        ext_0040ECB0(vec, &mem_00AD7BD8);
+        ext_0040ECB0(vec, &mem_00AD7BF4);
+        ext_0040ECB0(vec, &mem_00AD7C80);
+        ext_0040ECB0(vec, &mem_00AD7C48);
+        ext_0040ECB0(vec, &mem_00B59374);
+        ext_0040ECB0(vec, &mem_00AD7A88);
+    } else if (mode == 2) {
+        ext_0040ECB0(vec, &mem_00AD7BA0);
+        ext_0040ECB0(vec, &mem_00AD7BD8);
+        ext_0040ECB0(vec, &mem_00AD7BF4);
+        ext_0040ECB0(vec, &mem_00AD7A88);
+    }
+}
+} // namespace lift_00426020
