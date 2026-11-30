@@ -5060,3 +5060,30 @@ extern void __thiscall fn_00548150(void* self, void* outMatrix) {
     mem_00925404();
 }
 } // namespace lift_00548150
+
+// [0x00549280]
+namespace lift_00549280 {
+// @name Camera::transformVec4ByViewMatrix
+// @class Camera
+// @summary Transforms a 4D vector in-place by the camera's view matrix.
+
+extern void __thiscall ext_00548150(void* self, void* outMatrix);
+extern float* __thiscall ext_006943B0(void* self, float* dest, const float* src);
+
+void __thiscall fn_00549280(void* self, float* vec) {
+    float matrix[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    ext_00548150(self, matrix);
+
+    float temp[4];
+    float* result = ext_006943B0(vec, temp, matrix);
+    vec[0] = result[0];
+    vec[1] = result[1];
+    vec[2] = result[2];
+    vec[3] = result[3];
+}
+} // namespace lift_00549280
