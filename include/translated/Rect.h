@@ -10,11 +10,15 @@ namespace lifted_layout {
 struct Rect_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    left  (evidence: 0x00498B60, 0x004990C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  left  (evidence: 0x004145C0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    top  (evidence: 0x00498B60, 0x004990C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  top  (evidence: 0x004145C0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    right  (evidence: 0x00498B60, 0x004990C0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  right  (evidence: 0x004145C0) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    bottom  (evidence: 0x00498B60, 0x004990C0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  bottom  (evidence: 0x004145C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

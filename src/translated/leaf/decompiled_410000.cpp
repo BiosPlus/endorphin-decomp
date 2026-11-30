@@ -7727,3 +7727,68 @@ void __thiscall fn_004180E0(void* self) {
     ext_00417340(self);
 }
 } // namespace lift_004180E0
+
+// [0x004145C0]
+namespace lift_004145C0 {
+// @name drawHorizontalGradient
+// @summary Draws a horizontal linear gradient into a device context using MSIMG32!GradientFill
+// @field DCWrapper +0x04 uint32_t hdc
+// @field Rect +0x00 int32_t left
+// @field Rect +0x04 int32_t top
+// @field Rect +0x08 int32_t right
+// @field Rect +0x0c int32_t bottom
+// @field ColorF +0x00 float r
+// @field ColorF +0x04 float g
+// @field ColorF +0x08 float b
+// @field ColorF +0x0c float a
+
+extern const double mem_0092C518;
+extern uint32_t mem_00924E38;
+
+namespace {
+struct TriVertex {
+    int32_t x;
+    int32_t y;
+    uint16_t red;
+    uint16_t green;
+    uint16_t blue;
+    uint16_t alpha;
+};
+
+struct GradientRect {
+    uint32_t upperLeft;
+    uint32_t lowerRight;
+};
+
+static inline uint16_t to_color16(float value, float alpha, double scale) {
+    uint8_t byte_val = static_cast<uint8_t>(static_cast<int32_t>(static_cast<double>(value * alpha) * scale));
+    return static_cast<uint16_t>(byte_val) << 8;
+}
+} // namespace
+
+uint32_t __cdecl sub_004145C0(void* dc_wrapper, const int32_t* rect, const float* color1, const float* color2) {
+    const double scale = mem_0092C518;
+
+    TriVertex vertices[2];
+    vertices[0].x = 0;
+    vertices[0].y = 0;
+    vertices[0].red = to_color16(color1[0], color1[3], scale);
+    vertices[0].green = to_color16(color1[1], color1[3], scale);
+    vertices[0].blue = to_color16(color1[2], color1[3], scale);
+    vertices[0].alpha = static_cast<uint16_t>(static_cast<uint8_t>(static_cast<int32_t>(static_cast<double>(color1[3]) * scale))) << 8;
+
+    vertices[1].x = rect[2] - rect[0];
+    vertices[1].y = rect[3] - rect[1];
+    vertices[1].red = to_color16(color2[0], color2[3], scale);
+    vertices[1].green = to_color16(color2[1], color2[3], scale);
+    vertices[1].blue = to_color16(color2[2], color2[3], scale);
+    vertices[1].alpha = static_cast<uint16_t>(static_cast<uint8_t>(static_cast<int32_t>(static_cast<double>(color2[3]) * scale))) << 8;
+
+    GradientRect mesh{0, 1};
+    uint32_t hdc = dc_wrapper ? lift_field<uint32_t>(dc_wrapper, 0x4) : 0;
+
+    using GradientFillFn = uint32_t(__stdcall*)(uint32_t, TriVertex*, uint32_t, GradientRect*, uint32_t, uint32_t);
+    auto fn = reinterpret_cast<GradientFillFn>(static_cast<uintptr_t>(mem_00924E38));
+    return fn(hdc, vertices, 2, &mesh, 1, 0);
+}
+} // namespace lift_004145C0
