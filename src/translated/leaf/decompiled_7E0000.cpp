@@ -497,3 +497,50 @@ uint16_t sub_007E7FD0(uint32_t eax_in, uint32_t ecx_in, uint32_t edx_in, uint32_
     return 1;
 }
 } // namespace lift_007E7FD0
+
+// [0x007ECCD0]
+namespace lift_007ECCD0 {
+// @name clipRayToUnitParamRangeAndEmit
+// @summary Clips a ray (origin ebx, direction edi) to the parametric range [-1,1] via ext_007FB7E0, then emits each valid clipped endpoint to *outCursor.
+
+extern int ext_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg);
+extern float mem_0093F7B8;
+
+void fn_007ECCD0(void* edi, void* ebx, float** outCursor, float arg) {
+    float tMin = mem_0093F7B8;
+    float tMax = 1.0f;
+
+    if (!ext_007FB7E0(edi, ebx, &tMax, &tMin, arg)) {
+        return;
+    }
+
+    const float* dir = static_cast<const float*>(edi);
+    const float* orig = static_cast<const float*>(ebx);
+
+    if (tMin > mem_0093F7B8) {
+        float* p0 = *outCursor;
+        *outCursor = p0 + 3;
+
+        const float o0 = orig[0] + dir[0] * tMin;
+        const float o1 = orig[1] + dir[1] * tMin;
+        const float o2 = orig[2] + dir[2] * tMin;
+
+        p0[0] = o0;
+        p0[1] = o1;
+        p0[2] = o2;
+    }
+
+    if (tMax < 1.0f) {
+        float* p1 = *outCursor;
+        *outCursor = p1 + 3;
+
+        const float o0 = orig[0] + dir[0] * tMax;
+        const float o1 = orig[1] + dir[1] * tMax;
+        const float o2 = orig[2] + dir[2] * tMax;
+
+        p1[0] = o0;
+        p1[1] = o1;
+        p1[2] = o2;
+    }
+}
+} // namespace lift_007ECCD0
