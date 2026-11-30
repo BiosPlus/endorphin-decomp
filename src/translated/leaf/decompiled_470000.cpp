@@ -6913,3 +6913,85 @@ void fn_00477C60(int32_t* first, int32_t* mid, int32_t* last) {
     cs(mid, f1);
 }
 } // namespace lift_00477C60
+
+// [0x0047A6C0] sub_0047A6C0 (290 bytes)
+namespace lift_0047A6C0 {
+// Known callee 0x005DF5C0: TreeMap::findValue (Looks up a string key in the tree map and returns the associated pointer value or null.)
+// Known callee 0x00559770: sub_00559770 (18B) — cdecl helper taking a string pointer, returns a pointer.
+// Known callee 0x00479890: validateAndForwardString_00479890 (Copies a by-value std::string, throws via ext_006A6DD2 if ext_005DF5C0(self) is nonzero, otherwise forwards a copy of it to ext_00478910 and returns out.)
+// Known callee 0x00558A10: sub_00558A10 (This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.)
+// Known callee 0x00558A20: sub_00558A20 (This-adjustor thunk: adjusts `this` by +0x16C and tail-calls sub_00406FC0.)
+
+// MSVC std::string passed by value (28 bytes on the stack).
+struct MsvcStringParam {
+    alignas(4) uint8_t data[0x1C];
+};
+
+void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+void* __cdecl ext_00559770(const void* str);
+void* __thiscall ext_00479890(void* self, MsvcStringParam arg_str, void* out);
+void __thiscall ext_00558A10(void* self, void* arg);
+void __thiscall ext_00558A20(void* self, void* arg);
+
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FC0;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00A9ECE8;
+extern const char mem_0092CE48[];
+
+using StringCopyCtorFn = void(__thiscall*)(void*, const void*);
+using StringCtorFn     = void(__thiscall*)(void*, const char*);
+using StringDtorFn     = void(__thiscall*)(void*);
+using StringEqualsFn   = bool(__cdecl*)(const void*, const char*);
+
+// @name LookupOrRegisterStringKey
+// @class Unknown
+// @summary Looks up a std::string key in the tree map at +0x518, registering it via sub_00559770/ext_00479890 when missing; if the key equals the literal at 0x0092CE48, applies the +0x5C and +0x16C thunk adjustments to the resulting object and returns it.
+// @field Unknown +0x518 TreeMap field_0x518
+void* __thiscall fn_0047A6C0(void* self, const void* key) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* map = base + 0x518;
+
+    auto copyCtor = reinterpret_cast<StringCopyCtorFn>(mem_00924FE0);
+    auto ctor     = reinterpret_cast<StringCtorFn>(mem_00924FE4);
+    auto dtor     = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+    auto equals   = reinterpret_cast<StringEqualsFn>(mem_00924FC0);
+    const char* literal = reinterpret_cast<const char*>(mem_00A9ECE8);
+
+    void* result;
+
+    MsvcStringParam key0;
+    copyCtor(&key0, key);
+    result = ext_005DF5C0(map, key0);
+    if (result == nullptr) {
+        result = ext_00559770(key);
+        MsvcStringParam key1;
+        copyCtor(&key1, key);
+        ext_00479890(map, key1, result);
+    }
+
+    if (!equals(key, mem_0092CE48)) {
+        return result;
+    }
+
+    MsvcStringParam lit0;
+    ctor(&lit0, literal);
+    void* node = ext_005DF5C0(map, lit0);
+    if (node == nullptr) {
+        MsvcStringParam tmp;
+        ctor(&tmp, literal);
+        node = ext_00559770(&tmp);
+        dtor(&tmp);
+
+        MsvcStringParam lit1;
+        ctor(&lit1, literal);
+        ext_00479890(map, lit1, node);
+    }
+
+    auto* nodeBase = static_cast<uint8_t*>(node);
+    ext_00558A10(result, nodeBase + 0x5C);
+    ext_00558A20(result, nodeBase + 0x16C);
+    return result;
+}
+} // namespace lift_0047A6C0

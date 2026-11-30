@@ -3810,7 +3810,8 @@ struct Unknown_Fields {
     // +0x4EC HWND                     field_0x4ec  (evidence: 0x00424600) // CONFLICT: multiple definitions at +0x4EC
     // +0x4F4 void                     field_0x4f4  (evidence: 0x004804A0) // CONFLICT: multiple definitions at +0x4F4
     // +0x4F4 float                    sumValue  (evidence: 0x005A1710) // CONFLICT: multiple definitions at +0x4F4
-    // +0x518 DWORD                    field_0x518  (evidence: 0x00702790)
+    // +0x518 DWORD                    field_0x518  (evidence: 0x00702790) // CONFLICT: multiple definitions at +0x518
+    // +0x518 TreeMap                  field_0x518  (evidence: 0x0047A6C0) // CONFLICT: multiple definitions at +0x518
     // +0x531 uint8_t                  field_0x531  (evidence: 0x00434610)
     // +0x53C std::string              field_0x53C  (evidence: 0x00466240)
     // +0x540 int32_t                  state  (evidence: 0x00737050)
