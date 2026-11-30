@@ -4193,3 +4193,41 @@ void fn_007BC320(void* self, float* out, std::int32_t count) {
     }
 }
 } // namespace lift_007BC320
+
+// [0x007B7D40]
+namespace lift_007B7D40 {
+// @name patchChunkSizeInStream
+// @summary Seeks to offset arg1 + 2, writes (arg2 - arg1) as a dword to the stream, and unless mem_00B61218 is non-zero while mem_00B61219 is zero, seeks to arg2.
+
+extern uint32_t mem_009252C4; // .rdata IAT slot: MSVCR80!fseek
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern int32_t __cdecl ext_0079EBE0(void);
+void ext_007B7890(uint32_t arg1);
+
+namespace {
+
+inline void* guest_ptr(int32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(addr)));
+}
+
+template <typename Fn>
+inline Fn iat_call(uint32_t slot_value) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot_value));
+}
+
+}  // namespace
+
+void fn_007B7D40(int32_t arg1, int32_t arg2) {
+    using FseekFn = int32_t(__cdecl*)(void*, int32_t, int32_t);
+    FseekFn fseek_fn = iat_call<FseekFn>(mem_009252C4);
+
+    fseek_fn(guest_ptr(ext_0079EBE0()), arg1 + 2, 0);
+    ext_007B7890(static_cast<uint32_t>(arg2 - arg1));
+
+    if (mem_00B61218 == 0 || mem_00B61219 != 0) {
+        fseek_fn(guest_ptr(ext_0079EBE0()), arg2, 0);
+    }
+}
+} // namespace lift_007B7D40
