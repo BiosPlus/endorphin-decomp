@@ -6451,3 +6451,46 @@ int __stdcall fn_006B3170(uint32_t hMonitor, void* lpmi) {
     return 1;
 }
 } // namespace lift_006B3170
+
+// [0x006B3240]
+namespace lift_006B3240 {
+// @name Platform::GetMonitorWorkRect
+// @summary Retrieves the work area rectangle of the monitor nearest to the given rectangle.
+
+int32_t __stdcall ext_006B3120(const int32_t* rect, uint32_t flags);
+int __stdcall ext_006B3170(uint32_t hMonitor, void* lpmi);
+extern int (__stdcall* mem_00925670)(int32_t* lprcDst, const int32_t* lprcSrc);
+
+int __cdecl fn_006B3240(const int32_t* src_rect, int32_t* dst_work_rect) {
+    struct MonitorInfo {
+        uint32_t cbSize;
+        int32_t rcMonitor[4];
+        int32_t rcWork[4];
+        uint32_t dwFlags;
+    };
+
+    uint32_t hMonitor = static_cast<uint32_t>(ext_006B3120(src_rect, 2));
+    MonitorInfo mi{};
+    mi.cbSize = sizeof(MonitorInfo);
+    ext_006B3170(hMonitor, &mi);
+    return mem_00925670(dst_work_rect, mi.rcWork);
+}
+} // namespace lift_006B3240
+
+// [0x006B3280]
+namespace lift_006B3280 {
+extern int32_t __stdcall ext_006B30B0(int32_t x, int32_t y, uint32_t flags);
+extern int __stdcall ext_006B3170(uint32_t hMonitor, void* lpmi);
+extern int (__stdcall *mem_00925670)(void* lprcDst, const void* lprcSrc);
+
+// @name Platform::GetMonitorWorkAreaFromPoint
+// @class Platform
+// @summary Retrieves the work area rectangle of the monitor nearest to the specified point.
+int __cdecl fn_006B3280(const int32_t* pt, void* lprcDst) {
+    uint32_t mi[10];
+    uint32_t hMonitor = static_cast<uint32_t>(ext_006B30B0(pt[0], pt[1], 2));
+    mi[0] = 0x28;
+    ext_006B3170(hMonitor, mi);
+    return mem_00925670(lprcDst, &mi[5]);
+}
+} // namespace lift_006B3280
