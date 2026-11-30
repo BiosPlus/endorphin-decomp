@@ -5550,3 +5550,35 @@ void __thiscall fn_00695070(float* self, const float* q) {
     }
 }
 } // namespace lift_00695070
+
+// [0x00694480]
+namespace lift_00694480 {
+// @name Vec4::transformByInverseMatrix
+// @class Vec4
+// @summary Transforms a 4D vector in place by the inverse of a 4x4 float matrix.
+// @field Vec4 +0x00 float x
+// @field Vec4 +0x04 float y
+// @field Vec4 +0x08 float z
+// @field Vec4 +0x0C float w
+
+extern void __thiscall ext_0067E880(void* self);
+extern float* __thiscall ext_006943B0(void* self, float* dest, const float* src);
+
+void __thiscall fn_00694480(void* self, const float* mat) {
+    float inv[16];
+    for (int i = 0; i < 16; ++i) {
+        inv[i] = mat[i];
+    }
+
+    ext_0067E880(inv);
+
+    float tmp[4];
+    float* res = ext_006943B0(self, tmp, inv);
+
+    float* v = static_cast<float*>(self);
+    v[0] = res[0];
+    v[1] = res[1];
+    v[2] = res[2];
+    v[3] = res[3];
+}
+} // namespace lift_00694480
