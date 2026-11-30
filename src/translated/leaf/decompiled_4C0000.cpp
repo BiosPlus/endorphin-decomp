@@ -5697,3 +5697,66 @@ void __thiscall fn_004C6250(void* self) {
     }
 }
 } // namespace lift_004C6250
+
+// [0x004C6F60]
+namespace lift_004C6F60 {
+extern void ext_0088BBEC();
+extern void ext_00403560();
+void* fn_00403560(void* self, const void* src);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                  // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);  // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                                       // mem_00924FF4
+extern void* ext_basic_string_copy_ctor(void* self, const void* src);                // mem_00924FE0
+
+// String literals / vtable in .rdata
+extern const char mem_00945A7C[];  // " of class "
+extern const char mem_00945A64[];  // "Unregistered instance: "
+extern int mem_00945A5C;           // vtable
+
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+extern int mem_00924FE0;
+
+// @name UnregisteredInstanceException::ctor
+// @class UnregisteredInstanceException
+// @summary Builds msg = "Unregistered instance: " + arg2 + " of class " + arg1, constructs the base StringExceptionWithMember at self via fn_00403560, sets vtable to 0x00945A5C, and copy-constructs std::string members at +0x28 (from arg2) and +0x44 (from arg1). Returns self.
+// @field UnregisteredInstanceException +0x00 uint32_t vptr
+// @field UnregisteredInstanceException +0x28 std::string instance_name
+// @field UnregisteredInstanceException +0x44 std::string class_name
+void* fn_004C6F60(void* self, const void* arg1, const void* arg2) {
+    // IAT slots, SEH handler, and vtable referenced by the original asm (metadata only).
+    (void)&ext_0088BBEC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FE0;
+    (void)&mem_00945A5C;
+
+    alignas(8) uint8_t lit1[0x1C];  // " of class "
+    alignas(8) uint8_t lit2[0x1C];  // "Unregistered instance: "
+    alignas(8) uint8_t tmp1[0x1C];  // lit2 + arg2
+    alignas(8) uint8_t tmp2[0x1C];  // tmp1 + lit1
+    alignas(8) uint8_t msg[0x1C];   // tmp2 + arg1
+
+    ext_basic_string_ctor_cstr(lit1, mem_00945A7C);
+    ext_basic_string_ctor_cstr(lit2, mem_00945A64);
+    ext_basic_string_concat(tmp1, lit2, arg2);
+    ext_basic_string_concat(tmp2, tmp1, lit1);
+    ext_basic_string_concat(msg, tmp2, arg1);
+    (void)&ext_00403560;
+    fn_00403560(self, msg);
+    ext_basic_string_dtor(msg);
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    ext_basic_string_dtor(lit2);
+    ext_basic_string_dtor(lit1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00945A5Cu;
+    ext_basic_string_copy_ctor(static_cast<uint8_t*>(self) + 0x28, arg2);
+    ext_basic_string_copy_ctor(static_cast<uint8_t*>(self) + 0x44, arg1);
+    return self;
+}
+} // namespace lift_004C6F60
