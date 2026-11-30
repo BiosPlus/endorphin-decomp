@@ -2939,3 +2939,67 @@ extern uint8_t __thiscall fn_00726A00(void* self, uint32_t key, uint8_t defaultV
     return defaultValue;
 }
 } // namespace lift_00726A00
+
+// [0x0072CE00]
+namespace lift_0072CE00 {
+// @name Unknown::resetState_0072CE00
+// @class Unknown
+// @summary Resets callbacks, destroys and frees the pointer array at +0xF0, reinitializes subobjects at +0x108 and +0x15C, and resets state fields at +0x154..+0x1CF.
+// @field Unknown +0xF0 uint32_t field_0xF0
+// @field Unknown +0x100 void** field_0x100
+// @field Unknown +0x108 uint8_t field_0x108
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint8_t field_0x158
+// @field Unknown +0x15C uint8_t field_0x15C
+// @field Unknown +0x1A8 uint8_t field_0x1A8
+// @field Unknown +0x1A9 uint32_t field_0x1A9
+// @field Unknown +0x1AD uint32_t field_0x1AD
+// @field Unknown +0x1B1 uint32_t field_0x1B1
+// @field Unknown +0x1B4 uint8_t field_0x1B4
+// @field Unknown +0x1B5 uint8_t field_0x1B5
+// @field Unknown +0x1B8 uint32_t[6] field_0x1B8
+
+
+void __thiscall ext_0079BAA0(void* self);
+void __thiscall ext_006BE890(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+void* __thiscall ext_006B9960(void* self);
+
+void __thiscall fn_0072CE00(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_0079BAA0(base);
+
+    uint32_t count = lift_field<uint32_t>(base, 0xF0);
+    void* array_obj = base + 0xF0;
+    while (count != 0) {
+        void** items = lift_field<void**>(array_obj, 0x10);
+        --count;
+        void* item = items[count];
+        if (item != nullptr) {
+            ext_006BE890(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(array_obj);
+    ext_006B9960(base + 0x108);
+
+    lift_field<uint32_t>(base, 0x154) = 0;
+    lift_field<uint8_t>(base, 0x158) = 0;
+    ext_006B9960(base + 0x15C);
+
+    lift_field<uint8_t>(base, 0x1A8) = 0;
+    uint32_t* zero_block = reinterpret_cast<uint32_t*>(base + 0x1B8);
+    for (int i = 0; i < 6; ++i) {
+        zero_block[i] = 0;
+    }
+
+    lift_field<uint32_t>(base, 0x1A9) = 0x01010101u;
+    lift_field<uint32_t>(base, 0x1AD) = 0x01010101u;
+    lift_field<uint32_t>(base, 0x1B1) = 0x01010101u;
+    lift_field<uint8_t>(base, 0x1B4) = 0;
+    lift_field<uint8_t>(base, 0x1B5) = 0;
+}
+} // namespace lift_0072CE00
