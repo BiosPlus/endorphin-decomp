@@ -3162,3 +3162,73 @@ extern int fn_007DB780(void* self, void* matB, void* extra) {
     return result;
 }
 } // namespace lift_007DB780
+
+// [0x007D6BB0]
+namespace lift_007D6BB0 {
+// @name accumulateWeightedNodeRows_007D6BB0
+// @summary Walks the node list at obj+0x168 (next pointer at node+0x5c). Per node it zeroes the 4x3 float block (columns 0-2 of rows 0-3), then runs node+0x84-derived count steps (1, 2 or 3) that accumulate out[] scaled by *w into rows 0-1 when obj+0xb4 != -1 and rows 2-3 when obj+0xb8 != -1; out advances 64 bytes and w 4 bytes per step.
+// @field Unknown +0xb4 int32_t field_0xb4
+// @field Unknown +0xb8 int32_t field_0xb8
+// @field Unknown +0x168 void* field_0x168
+// @field UnknownNode +0x00 float field_0x00
+// @field UnknownNode +0x04 float field_0x04
+// @field UnknownNode +0x08 float field_0x08
+// @field UnknownNode +0x10 float field_0x10
+// @field UnknownNode +0x14 float field_0x14
+// @field UnknownNode +0x18 float field_0x18
+// @field UnknownNode +0x20 float field_0x20
+// @field UnknownNode +0x24 float field_0x24
+// @field UnknownNode +0x28 float field_0x28
+// @field UnknownNode +0x30 float field_0x30
+// @field UnknownNode +0x34 float field_0x34
+// @field UnknownNode +0x38 float field_0x38
+// @field UnknownNode +0x5c void* field_0x5c
+// @field UnknownNode +0x84 int32_t field_0x84
+
+// Accumulates three columns (offsets off+0, off+4, off+8) of one 4-float row:
+// node[row][c] += out[row][c] * (*w).
+static inline void accumulateRow(uint8_t* node, float* out, float* w, ptrdiff_t off) {
+    for (ptrdiff_t c = 0; c < 12; c += 4) {
+        float& dst = lift_field<float>(node, off + c);
+        dst += lift_field<float>(out, off + c) * *w;
+    }
+}
+
+void __cdecl accumulateWeightedNodeRows_007D6BB0(void* obj, float* out, float* w) {
+    static constexpr ptrdiff_t kRowOffsets[4] = {0x00, 0x10, 0x20, 0x30};
+
+    const int32_t gateA = lift_field<int32_t>(obj, 0xb4);
+    const int32_t gateB = lift_field<int32_t>(obj, 0xb8);
+    uint8_t* node = lift_field<uint8_t*>(obj, 0x168);
+    if (node == nullptr) {
+        return;
+    }
+
+    do {
+        // Zero columns 0-2 of rows 0-3.
+        for (ptrdiff_t off : kRowOffsets) {
+            for (ptrdiff_t c = 0; c < 12; c += 4) {
+                lift_field<float>(node, off + c) = 0.0f;
+            }
+        }
+
+        const int32_t mode = lift_field<int32_t>(node, 0x84);
+        int32_t count = (mode == 1) ? 2 : (mode == 2 ? 3 : 1);
+
+        for (; count > 0; --count) {
+            if (gateA != -1) {
+                accumulateRow(node, out, w, 0x00);
+                accumulateRow(node, out, w, 0x10);
+            }
+            if (gateB != -1) {
+                accumulateRow(node, out, w, 0x20);
+                accumulateRow(node, out, w, 0x30);
+            }
+            out += 16; // 0x40 bytes
+            w += 1;    // 4 bytes
+        }
+
+        node = lift_field<uint8_t*>(node, 0x5c);
+    } while (node != nullptr);
+}
+} // namespace lift_007D6BB0
