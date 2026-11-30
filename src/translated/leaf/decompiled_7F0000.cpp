@@ -1899,3 +1899,107 @@ extern void fn_007F0C00(void* arg0, void* arg1) {
     }
 }
 } // namespace lift_007F0C00
+
+// [0x007F4AB0]
+namespace lift_007F4AB0 {
+// @name blendAndAccumulateBlocks
+// @summary Zeroes output blocks, blends 4-row blocks into them, copies source vec3 pairs, and accumulates selected blocks.
+
+extern void ext_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index);
+extern void ext_007F4A60(float* dst, const float* src);
+
+void sub_007F4AB0(
+    uint32_t a1,
+    uint32_t a2,
+    uint32_t a3,
+    uint32_t a4,
+    uint32_t a5,
+    uint32_t a6,
+    int32_t a7,
+    uint32_t a8,
+    uint32_t a9,
+    uint32_t a10,
+    uint32_t a11,
+    uint32_t a12,
+    uint32_t a13)
+{
+    (void)a5;
+    (void)a8;
+    (void)a9;
+    (void)a12;
+
+    if (a11 != 0) {
+        uint32_t* outArr = *reinterpret_cast<uint32_t**>(a2);
+        for (uint32_t i = 0; i < a11; ++i) {
+            float* block = reinterpret_cast<float*>(outArr[i]);
+            for (int j = 0; j < 3; ++j) {
+                block[j + 0] = 0.0f;
+                block[j + 4] = 0.0f;
+                block[j + 8] = 0.0f;
+                block[j + 12] = 0.0f;
+            }
+        }
+    }
+
+    int32_t numGroups = a7 / 4;
+    *reinterpret_cast<uint32_t*>(a2 + 4) = a11;
+    if (numGroups != 0) {
+        uint8_t* esi = reinterpret_cast<uint8_t*>(a6) + 0x3c;
+        uint32_t edi = a13;
+        for (int32_t g = 0; g < numGroups; ++g) {
+            int32_t flag0 = *reinterpret_cast<int32_t*>(esi - 0x30);
+            int32_t flag1 = *reinterpret_cast<int32_t*>(esi - 0x10);
+            int32_t idx1 = *reinterpret_cast<int32_t*>(esi);
+            if (flag0 != -1) {
+                int32_t idx0 = *reinterpret_cast<int32_t*>(esi - 0x20);
+                uint32_t* outArr = *reinterpret_cast<uint32_t**>(a2);
+                ext_007F48F0(outArr[idx0], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi - 0x3c)), edi, 0);
+            }
+            if (flag1 != -1) {
+                uint32_t* outArr = *reinterpret_cast<uint32_t**>(a2);
+                ext_007F48F0(outArr[idx1], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi - 0x3c)), edi, 1);
+            }
+            edi += 0x10;
+            esi += 0x100;
+        }
+    }
+
+    if (a4 != 0) {
+        uint32_t* srcArr = reinterpret_cast<uint32_t*>(a3);
+        uint32_t* dstArr = *reinterpret_cast<uint32_t**>(a1);
+        for (uint32_t i = 0; i < a4; ++i) {
+            const float* src = reinterpret_cast<const float*>(srcArr[i]);
+            float* dst = reinterpret_cast<float*>(dstArr[i]);
+            for (int j = 0; j < 3; ++j) {
+                dst[j] = src[j];
+            }
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dst) + 0x0c) = 0;
+            for (int j = 4; j < 7; ++j) {
+                dst[j] = src[j];
+            }
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dst) + 0x1c) = 0;
+        }
+    }
+
+    *reinterpret_cast<uint32_t*>(a1 + 4) = a4;
+    if (a11 != 0) {
+        const int32_t* pairs = reinterpret_cast<const int32_t*>(a10);
+        uint32_t* dstArr = *reinterpret_cast<uint32_t**>(a1);
+        uint32_t* srcArr = *reinterpret_cast<uint32_t**>(a2);
+        for (uint32_t i = 0; i < a11; ++i) {
+            int32_t idx0 = pairs[2 * i];
+            int32_t idx1 = pairs[2 * i + 1];
+            if (idx0 != -1) {
+                float* dst = reinterpret_cast<float*>(dstArr[idx0]);
+                const float* src = reinterpret_cast<const float*>(srcArr[i]);
+                ext_007F4A60(dst, src);
+            }
+            if (idx1 != -1) {
+                float* dst = reinterpret_cast<float*>(dstArr[idx1]);
+                const float* src = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(srcArr[i]) + 0x20);
+                ext_007F4A60(dst, src);
+            }
+        }
+    }
+}
+} // namespace lift_007F4AB0
