@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstring>
 #include <cpuid.h>
+#include <cstddef>
 
 // [0x007F0B60] sub_007F0B60 (34 bytes)
 namespace lift_007F0B60 {
@@ -1413,3 +1414,100 @@ uint8_t fn_007F0860(uint8_t* logicalCount, uint8_t* packageCount) {
     return 1;
 }
 } // namespace lift_007F0860
+
+// [0x007F0160] sub_007F0160 (302 bytes)
+namespace lift_007F0160 {
+// Typed view of the object field at byte offset `off`.
+template <typename T>
+static inline T& field_ref(void* base, std::size_t off) {
+    return *reinterpret_cast<T*>(static_cast<std::uint8_t*>(base) + off);
+}
+
+// @name Unknown::updateIndexedTables_007F0160
+// @class Unknown
+// @summary Fans out per-index values from three side tables (via this+0x1fc, this+0x19c, this+0x228) into a set of this's accumulator and copy fields.
+// @field Unknown +0x004 uint32_t field_0x004
+// @field Unknown +0x008 uint32_t field_0x008
+// @field Unknown +0x014 uint32_t field_0x014
+// @field Unknown +0x018 uint32_t field_0x018
+// @field Unknown +0x020 uint32_t field_0x020
+// @field Unknown +0x024 uint32_t field_0x024
+// @field Unknown +0x02c uint32_t field_0x02c
+// @field Unknown +0x030 uint32_t field_0x030
+// @field Unknown +0x038 uint32_t field_0x038
+// @field Unknown +0x03c uint32_t field_0x03c
+// @field Unknown +0x040 uint32_t field_0x040
+// @field Unknown +0x054 uint32_t field_0x054
+// @field Unknown +0x058 uint32_t field_0x058
+// @field Unknown +0x06c uint32_t field_0x06c
+// @field Unknown +0x0a8 uint32_t field_0x0a8
+// @field Unknown +0x0ac uint32_t field_0x0ac
+// @field Unknown +0x0b0 uint32_t field_0x0b0
+// @field Unknown +0x0b4 uint32_t field_0x0b4
+// @field Unknown +0x0b8 uint32_t field_0x0b8
+// @field Unknown +0x0c4 uint32_t field_0x0c4
+// @field Unknown +0x0c8 uint32_t field_0x0c8
+// @field Unknown +0x0d0 uint32_t field_0x0d0
+// @field Unknown +0x0d4 uint32_t field_0x0d4
+// @field Unknown +0x0dc uint32_t field_0x0dc
+// @field Unknown +0x0e0 uint32_t field_0x0e0
+// @field Unknown +0x0e8 uint32_t field_0x0e8
+// @field Unknown +0x0ec uint32_t field_0x0ec
+// @field Unknown +0x0f4 uint32_t field_0x0f4
+// @field Unknown +0x0f8 uint32_t field_0x0f8
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x19c uint32_t* field_0x19c
+// @field Unknown +0x1bc uint32_t field_0x1bc
+// @field Unknown +0x1fc void* field_0x1fc
+// @field Unknown +0x228 uint32_t* field_0x228
+void fn_007F0160(void* self, int32_t index) {
+    const std::ptrdiff_t i = index;
+
+    void* b = field_ref<void*>(self, 0x1fc);
+    uint32_t* a1 = field_ref<uint32_t*>(self, 0x228);
+    uint32_t* a2 = field_ref<uint32_t*>(b, 0x88);
+    uint32_t* a3 = field_ref<uint32_t*>(b, 0x94);
+    uint32_t* a4 = field_ref<uint32_t*>(self, 0x19c);
+
+    field_ref<uint32_t>(self, 0x110) = a1[i + 1];
+
+    const uint32_t a2_next = a2[i + 1];
+    field_ref<uint32_t>(self, 0xb8) = a2_next;
+    field_ref<uint32_t>(self, 0xc8) = a2_next;
+    field_ref<uint32_t>(self, 0xd4) = a2_next;
+    field_ref<uint32_t>(self, 0xe0) = a2_next;
+    field_ref<uint32_t>(self, 0xec) = a2_next;
+    field_ref<uint32_t>(self, 0xf8) = a2_next;
+
+    field_ref<uint32_t>(self, 0xa8) = a3[i + 1];
+    field_ref<uint32_t>(self, 0xac) = a4[i + 1];
+    // Signed divide by 4 (cdq / and 3 / sar 2 sequence).
+    field_ref<uint32_t>(self, 0xb0) =
+        static_cast<uint32_t>(static_cast<int32_t>(a2_next) / 4);
+    field_ref<uint32_t>(self, 0x58) = a4[i + 1];
+    field_ref<uint32_t>(self, 0x40) = a3[i + 1];
+
+    field_ref<uint32_t>(self, 0x18) = a2_next;
+    field_ref<uint32_t>(self, 0x24) = a2_next;
+    field_ref<uint32_t>(self, 0x30) = a2_next;
+    field_ref<uint32_t>(self, 0x8) = a2_next;
+
+    field_ref<uint32_t>(self, 0x38) += a4[i] * 96u;   // 3 * 32
+    field_ref<uint32_t>(self, 0x54) += a4[i] * 4u;
+    field_ref<uint32_t>(self, 0x6c) += (a3[i] * field_ref<uint32_t>(self, 0x1bc)) * 4u;
+    field_ref<uint32_t>(self, 0x3c) += a3[i] * 4u;
+    field_ref<uint32_t>(self, 0xb4) += a2[i] << 6;
+
+    const uint32_t step =
+        static_cast<uint32_t>(static_cast<int32_t>(a2[i]) / 4) << 4;
+    field_ref<uint32_t>(self, 0xc4) += step;
+    field_ref<uint32_t>(self, 0xd0) += step;
+    field_ref<uint32_t>(self, 0xdc) += step;
+    field_ref<uint32_t>(self, 0xe8) += step;
+    field_ref<uint32_t>(self, 0xf4) += step;
+    field_ref<uint32_t>(self, 0x14) += step;
+    field_ref<uint32_t>(self, 0x20) += step;
+    field_ref<uint32_t>(self, 0x2c) += step;
+    field_ref<uint32_t>(self, 0x4) += step;
+}
+} // namespace lift_007F0160
