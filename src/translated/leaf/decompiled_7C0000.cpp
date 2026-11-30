@@ -4421,3 +4421,63 @@ void fn_007CA5A0(void* self, const void* xform) {
     }
 }
 } // namespace lift_007CA5A0
+
+// [0x007C6AA0] sub_007C6AA0 (357 bytes)
+namespace lift_007C6AA0 {
+// @name Unknown::validateNormLimits_007C6AA0
+// @class Unknown
+// @summary Returns 1 when any of four float-triple squared norms exceeds its limit in b[1..4], or when a flag-gated limit check fails; otherwise 0.
+// @field Unknown +0xb0 float field_0xb0
+// @field Unknown +0xb4 float field_0xb4
+// @field Unknown +0xb8 float field_0xb8
+// @field Unknown +0xc0 float field_0xc0
+// @field Unknown +0xc4 float field_0xc4
+// @field Unknown +0xc8 float field_0xc8
+// @field Unknown +0xe0 float field_0xe0
+// @field Unknown +0xe4 float field_0xe4
+// @field Unknown +0xe8 float field_0xe8
+// @field Unknown +0xf0 float field_0xf0
+// @field Unknown +0xf4 float field_0xf4
+// @field Unknown +0xf8 float field_0xf8
+// @field Unknown +0x1c4 uint32_t field_0x1c4
+// @field Unknown +0x20c float field_0x20c
+
+// Computes x*x + y*y + z*z with the same staging as the original x87 code:
+// each partial sum is rounded to float when stored to a temporary.
+static float sumSquaresStaged(float x, float y, float z) {
+    const float p = static_cast<float>(static_cast<double>(x) * static_cast<double>(x));
+    const float s = static_cast<float>(static_cast<double>(p) + static_cast<double>(y) * static_cast<double>(y));
+    return static_cast<float>(static_cast<double>(s) + static_cast<double>(z) * static_cast<double>(z));
+}
+
+int fn_007C6AA0(void* self, const float* b) {
+    // Each check fails (returns 1) only on a strict "less than" comparison,
+    // matching the x87 fcompp + jnp (PF=0) sequence. NaN passes.
+    const float n1 = sumSquaresStaged(lift_field<float>(self, 0xb0),
+                                      lift_field<float>(self, 0xb4),
+                                      lift_field<float>(self, 0xb8));
+    if (b[1] < n1) return 1;
+
+    const float n2 = sumSquaresStaged(lift_field<float>(self, 0xc0),
+                                      lift_field<float>(self, 0xc4),
+                                      lift_field<float>(self, 0xc8));
+    if (b[2] < n2) return 1;
+
+    const float n3 = sumSquaresStaged(lift_field<float>(self, 0xe0),
+                                      lift_field<float>(self, 0xe4),
+                                      lift_field<float>(self, 0xe8));
+    if (b[3] < n3) return 1;
+
+    const float n4 = sumSquaresStaged(lift_field<float>(self, 0xf0),
+                                      lift_field<float>(self, 0xf4),
+                                      lift_field<float>(self, 0xf8));
+    if (b[4] < n4) return 1;
+
+    // Passes only when b[5] is strictly greater than field_0x20c (NaN returns 0).
+    if (!(b[5] > lift_field<float>(self, 0x20c))) return 0;
+
+    // Final gate: flag bit 0x100 in the dword at +0x1c4 must be set to return 0.
+    if ((lift_field<uint32_t>(self, 0x1c4) & 0x100u) == 0) return 1;
+    return 0;
+}
+} // namespace lift_007C6AA0
