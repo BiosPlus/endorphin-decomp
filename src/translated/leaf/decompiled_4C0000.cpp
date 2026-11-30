@@ -4767,3 +4767,44 @@ void __thiscall fn_004C4780(void* self, uint8_t key_buf[28]) {
 }
 } // namespace lift_00541630
 } // namespace lift_004C4780
+
+// [0x004C4440]
+namespace lift_004C4440 {
+extern uint8_t mem_00945338[];
+extern uint8_t mem_00945330[];
+extern uint8_t mem_00945328[];
+extern uint8_t mem_00B53A34[];
+extern uint8_t mem_00B53B30[];
+extern uint8_t mem_00B53AB0[];
+extern uint8_t mem_00B53A70[];
+extern uint8_t mem_00B53AF0[];
+
+uint32_t __thiscall ext_0063F530(void* self, const void* name, int a, int b);
+uint32_t __thiscall ext_0063EFE0(uint32_t self, const void* name);
+extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out);
+void __cdecl ext_004275E0(void* dst, void* obj);
+
+// @name Unknown::loadNamedEntry
+// @class Unknown
+// @summary Looks up a named entry, updates flag at +0x1c and assigns a string to this.
+// @field Unknown +0x1c uint8_t flag
+void __thiscall sub_004C4440(uint8_t* self, void* arg0)
+{
+    uint32_t a = (uint32_t)(uintptr_t)mem_00B53A34;
+    uint32_t b = (uint32_t)(uintptr_t)mem_00B53B30;
+    uint32_t c = (uint32_t)(uintptr_t)mem_00B53AB0;
+    uint32_t d = (uint32_t)(uintptr_t)mem_00B53A70;
+    uint32_t e = (uint32_t)(uintptr_t)mem_00B53AF0;
+
+    uint32_t r = ext_0063F530(arg0, mem_00945338, 0, 1);
+    uint32_t esi = (r == a || r == b || r == c || r == d || r == e) ? b : r;
+    if (esi == a || esi == b || esi == c || esi == d || esi == e) {
+        self[0x1c] = 0;
+        return;
+    }
+    uint32_t tmp = ext_0063EFE0(esi, mem_00945330);
+    ext_00427640(self + 0x1c, &tmp, self + 0x1c);
+    self[0x1c] = (self[0x1c] == 0);
+    ext_004275E0(self, (void*)(uintptr_t)ext_0063EFE0(esi, mem_00945328));
+}
+} // namespace lift_004C4440
