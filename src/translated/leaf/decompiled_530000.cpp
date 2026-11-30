@@ -3249,3 +3249,64 @@ void* fn_00532E90(void* self, void* arg) {
     return result;
 }
 } // namespace lift_00532E90
+
+// [0x005343A0] sub_005343A0 (164 bytes)
+namespace lift_005343A0 {
+// Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
+extern void* ext_0052AD00(void* self, const void* key);
+// Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
+extern void ext_00532DD0(void* self, void* arg);
+// Known callee 0x00532E00: sub_00532E00 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
+extern void ext_00532E00(void* self, void* arg);
+// Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
+extern void ext_00532DB0(void* self, void* arg);
+
+// @name Unknown::dispatchRequest_005343A0
+// @class Unknown
+// @summary Gate on req+0x44; look up req+0x28 in self+0x300, call a virtual on req->+0x0c, then dispatch on the float at the lookup result; returns the virtual's result or null when gated off.
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x300 uint8_t field_0x300
+// @field Unknown +0x33c uint8_t field_0x33c
+// @field Unknown +0x491 uint8_t field_0x491
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x24 void* field_0x24
+void* fn_005343A0(void* self, void* req, void* arg) {
+    if (lift_field<uint8_t>(req, 0x44) == 0) {
+        return nullptr;
+    }
+
+    // req->+0x0c object, virtual slot 6 (offset 0x18) returns the result object.
+    void* obj = lift_field<void*>(req, 0x0c);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using GetFn = void* (*)(void* this_);
+    void* result = reinterpret_cast<GetFn>(vtbl[0x18 / sizeof(void*)])(obj);
+
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    void* lookup = ext_0052AD00(selfBytes + 0x300, static_cast<uint8_t*>(req) + 0x28);
+
+    // result virtual slot at offset 0x64: (this, req, self+0x33c, arg)
+    void** rvtbl = *reinterpret_cast<void***>(result);
+    using StoreFn = void (*)(void* this_, void* a0, void* a1, void* a2);
+    reinterpret_cast<StoreFn>(rvtbl[0x64 / sizeof(void*)])(result, req, selfBytes + 0x33c, arg);
+
+    lift_field<void*>(result, 0x24) = lookup;
+
+    if (lift_field<uint8_t>(self, 0x491) != 0) {
+        ext_00532DD0(self, result);
+    } else {
+        // Compare 1.0f against the float at lookup+0x14; take the E00 path only when 1.0f > value.
+        float v = lift_field<float>(lookup, 0x14);
+        if (!(1.0f > v)) {
+            ext_00532DB0(self, result);
+        } else {
+            ext_00532E00(self, result);
+        }
+    }
+
+    lift_field<int32_t>(self, 0x40) = 2;
+    return result;
+}
+} // namespace lift_005343A0
