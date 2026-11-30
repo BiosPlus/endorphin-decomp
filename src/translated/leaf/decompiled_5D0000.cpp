@@ -3796,3 +3796,32 @@ void* fn_005DF9B0(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
 }
 } // namespace lift_005DF9B0
+
+// [0x005DFBC0]
+namespace lift_005DFBC0 {
+// @name Unknown::copyResolveDispatch_005DFBC0
+// @class Unknown
+// @summary Copy the std::string argument into a local, resolve it via the subobject at +0x04, then dispatch the resolved pointer and the copied value through sub_005DFB10.
+// @field Unknown +0x04 uint8_t field_0x04
+
+struct MsvcStringParam {
+    uint8_t data[0x1C];
+};
+
+extern void* __thiscall ext_005DF9B0(void* self, const void* arg0);
+extern uint32_t __thiscall ext_005DFB10(void* self, const void* arg0);
+extern uint32_t mem_00924FE0;
+
+DWORD __thiscall fn_005DFBC0(void* self, void* hidden, const void* arg) {
+    (void)hidden;
+    MsvcStringParam tmp;
+    auto copyCtor = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0);
+    copyCtor(&tmp, arg);
+
+    void* found = ext_005DF9B0(static_cast<uint8_t*>(self) + 0x04, &tmp);
+
+    uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(&tmp) + 0x0C);
+    uint32_t slot = value;
+    return ext_005DFB10(found, &slot);
+}
+} // namespace lift_005DFBC0
