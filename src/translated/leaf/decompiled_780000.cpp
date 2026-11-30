@@ -4955,3 +4955,18 @@ void __thiscall sub_0078D5C0(void* self, int32_t group, bool take_abs) {
     }
 }
 } // namespace lift_0078D5C0
+
+// [0x0078D260] sub_0078D260 (94 bytes)
+namespace lift_0078D260 {
+extern void ext_006A6C99(void* ptr, uint32_t size, int32_t count, uint32_t ctor, uint32_t dtor);
+extern void __thiscall ext_0078D330(void* self, int32_t count1, int32_t count2);
+
+// @name TwoPointerBuffers::TwoPointerBuffers
+// @class TwoPointerBuffers
+// @summary Constructs two pointer-buffer elements at self and populates them with count1 and count2 items.
+void* __thiscall fn_0078D260(void* self, int32_t count1, int32_t count2) {
+    ext_006A6C99(self, 0x18u, 2, 0x0078D2C0u, 0x0074ADF0u);
+    ext_0078D330(self, count1, count2);
+    return self;
+}
+} // namespace lift_0078D260
