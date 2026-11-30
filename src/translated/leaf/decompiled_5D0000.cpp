@@ -4085,3 +4085,47 @@ extern void __thiscall fn_005DC7D0(void* self) {
     ext_005DA150(lift_field<void*>(self, 0x44), lift_field<float>(self, 0x2c));
 }
 } // namespace lift_005DC7D0
+
+// [0x005DC970] sub_005DC970 (161 bytes)
+namespace lift_005DC970 {
+extern uint32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void ext_005DC890(void* self);
+extern void* ext_00493EE0(void* ecx);
+extern void ext_0065C650(void* self);
+
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FDC;
+
+// @name setOwnedFileHandlerPath
+// @summary Compares the string at self+0x4 with the argument under a global lock; if different, assigns it, initializes the owned file handler, and dispatches slot 0x154 on the global sub-object.
+// @field Unknown +0x04 void* field_0x04
+void fn_005DC970(void* self, const void* newPath) {
+    uint32_t root = ext_00594000();
+    void* rootPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(root));
+
+    uint32_t sub = lift_field<uint32_t>(rootPtr, 0x258);
+    void* subPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(sub));
+    uint32_t vtbl = lift_field<uint32_t>(subPtr, 0);
+    void* vtblPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl));
+
+    auto slot1d8 = reinterpret_cast<void* (*)(void*)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtblPtr, 0x1d8)));
+    void* lock = slot1d8(subPtr);
+
+    ext_0065C640(lock);
+
+    void* fieldStr = static_cast<uint8_t*>(self) + 0x4;
+    auto strEq = reinterpret_cast<uint8_t (*)(const void*, const void*)>(
+        static_cast<uintptr_t>(mem_00924FC4));
+    if (strEq(fieldStr, newPath) == 0) {
+        auto strAssign = reinterpret_cast<void* (__thiscall *)(void*, const void*)>(
+            static_cast<uintptr_t>(mem_00924FDC));
+        strAssign(fieldStr, newPath);
+        ext_005DC890(self);
+        ext_00493EE0(&lift_field<uint32_t>(rootPtr, 0x258));
+    }
+
+    ext_0065C650(lock);
+}
+} // namespace lift_005DC970
