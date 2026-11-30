@@ -4842,3 +4842,56 @@ void fn_00468A40(void* self, uint32_t arg) {
     ext_00473790(inner, range);
 }
 } // namespace lift_00468A40
+
+// [0x00463340] sub_00463340 (184 bytes)
+namespace lift_00463340 {
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+// Thiscall: this = self+0x1C8, one stack argument (pointer to CString temp).
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x00419940: ThisReturnForwardToMfcOrd297 (Forwards its single stack argument to MFC80 import ordinal 297 with `this` in ECX, then returns `this`.)
+extern void* ext_00419940(void* self, void* arg);
+// Known callee 0x004199B0: BrowseForFolderToPath (Shows the SHBrowseForFolder dialog (owner from the thunk object's +0x20 window handle, title from the stack argument); on success stores the chosen path into self via MFC80!ord_784. Returns non-zero if a folder was picked (or, on a failed SHGetMalloc, if the IMalloc pointer is non-null).)
+extern BOOL ext_004199B0(void* self, LPCSTR title);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+// Thiscall: this = self+0x1C8, one stack argument (char pointer returned by ord_876).
+extern void ext_006A5F50(void* self, void* arg);
+extern int mem_009242FC;   // MFC80!ord_310 IAT slot (CString default ctor)
+extern int mem_00924494;   // MFC80!ord_297 IAT slot (CString assign, 1 stack arg)
+extern int mem_00924300;   // MFC80!ord_876 IAT slot (CString -> char*, returns eax)
+extern int mem_009242F4;   // MFC80!ord_578 IAT slot (CString dtor)
+extern char mem_00929F50;  // .rdata title string passed to BrowseForFolder
+
+using ThisVoid0 = void(__thiscall*)(void*);
+using ThisVoid1 = void(__thiscall*)(void*, void*);
+using ThisPtr0 = void*(__thiscall*)(void*);
+
+// @name Unknown::browseForFolderAndForward_00463340
+// @class Unknown
+// @summary Opens a folder picker titled by a .rdata string; if a folder is chosen, forwards its path string to the object at self+0x1C8 via MFC80 CString calls.
+// @field Unknown +0x1C8 uint8_t[] field_0x1c8
+void fn_00463340(void* self) {
+    // The original wraps its body in an MSVC SEH frame (fs:[0] push/restore, handler 0x880c4a)
+    // that only guards the CString temporaries below. Portable C++ has no equivalent, so it is omitted.
+    // Stack slots are opaque MFC80 CString objects (one pointer each).
+    uint32_t a = 0;     // [esp+4]  CString temp, first MFC call
+    uint32_t path = 0;  // [esp+8]  CString temp, chosen folder path
+    uint32_t c = 0;     // [esp+12] CString temp, dialog/thunk object
+
+    uint8_t* const sub = static_cast<uint8_t*>(self) + 0x1C8;
+
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242FC))(&a);          // MFC80!ord_310 on a
+    ext_006A5F4A(sub, &a);                                       // thunk_MFC80_ord_3761(self+0x1C8, &a)
+    ext_00419940(&c, &a);                                        // ThisReturnForwardToMfcOrd297(&c, &a)
+
+    BOOL picked = ext_004199B0(&c, reinterpret_cast<LPCSTR>(&mem_00929F50));
+    if (picked != 0) {
+        (*reinterpret_cast<ThisVoid1*>(&mem_00924494))(&path, &c);   // MFC80!ord_297 on path, arg &c
+        void* text = (*reinterpret_cast<ThisPtr0*>(&mem_00924300))(&path);  // MFC80!ord_876 on path
+        ext_006A5F50(sub, text);                                     // thunk_MFC80_ord_6067(self+0x1C8, text)
+        (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(&path);       // MFC80!ord_578 on path
+    }
+
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(&c);              // MFC80!ord_578 on c
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(&a);              // MFC80!ord_578 on a
+}
+} // namespace lift_00463340
