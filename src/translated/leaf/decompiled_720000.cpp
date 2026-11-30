@@ -2876,3 +2876,19 @@ extern bool __thiscall fn_00726710(void* self, uint32_t key, int32_t index) {
     return true;
 }
 } // namespace lift_00726710
+
+// [0x0072AE30]
+namespace lift_0072AE30 {
+extern uint32_t __thiscall ext_0078D4B0(void* self, uint32_t index);
+extern double __thiscall ext_0078D550(void* self, int32_t idx1, int32_t idx2, bool take_abs);
+
+// @name evaluateAllType1Entries_0072AE30
+// @summary Iterates all type-1 entries of the target object and calls sub_0078D550 on each, discarding the result.
+extern void __stdcall fn_0072AE30(void* target)
+{
+    int32_t count = static_cast<int32_t>(ext_0078D4B0(target, 1));
+    for (int32_t i = 0; i < count; ++i) {
+        (void)ext_0078D550(target, 1, i, true);
+    }
+}
+} // namespace lift_0072AE30
