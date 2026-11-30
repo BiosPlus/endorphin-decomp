@@ -2227,3 +2227,89 @@ void fn_004DDBD0(void* arg0) {
     ext_004DB870(&label, mem_00949C88);
 }
 } // namespace lift_004DDBD0
+
+// [0x004D2930]
+namespace lift_004D2930 {
+// @name Unknown::updateStateAndResetChildren
+// @class Unknown
+// @summary Notifies optional subobjects at +0x1cc/+0x1d0, updates primary object at +0x00 if present, and resets elements in vector at +0x08.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* vec_field_0x08
+// @field Unknown +0x0c void** vec_begin
+// @field Unknown +0x10 void** vec_end
+// @field Unknown +0x20 int32_t state
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x1d0 void* field_0x1d0
+
+
+extern uint32_t mem_00B40640;
+extern void (__cdecl* mem_00925134)();
+
+void __thiscall ext_005E12F0(void* self);
+void __fastcall ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2);
+void __thiscall ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+void __thiscall ext_005E02F0(void* self, uint32_t arg);
+
+void __thiscall fn_004D2930(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* obj_1cc = *reinterpret_cast<void**>(base + 0x1cc);
+    if (obj_1cc != nullptr) {
+        ext_005E12F0(obj_1cc);
+    }
+
+    void* obj_1d0 = *reinterpret_cast<void**>(base + 0x1d0);
+    if (obj_1d0 != nullptr) {
+        ext_005E12F0(obj_1d0);
+    }
+
+    uint8_t* primary = *reinterpret_cast<uint8_t**>(base + 0x00);
+    if (primary != nullptr) {
+        int32_t state = *reinterpret_cast<int32_t*>(base + 0x20);
+        ext_005A1150(primary, nullptr, state, mem_00B40640);
+
+        primary = *reinterpret_cast<uint8_t**>(base + 0x00);
+        if (*reinterpret_cast<int32_t*>(base + 0x20) == 4) {
+            *reinterpret_cast<float*>(primary + 0x604) = *reinterpret_cast<float*>(base + 0x24);
+        } else {
+            *reinterpret_cast<float*>(primary + 0x604) = 1.0f;
+        }
+
+        uint32_t is_zero = (*reinterpret_cast<int32_t*>(base + 0x20) == 0) ? 1u : 0u;
+        ext_00586A50(*reinterpret_cast<uint8_t**>(base + 0x00) + 0x4, 0x200000u, is_zero);
+
+        int32_t cur_state = *reinterpret_cast<int32_t*>(base + 0x20);
+        uint32_t is_two_or_four = (cur_state == 2 || cur_state == 4) ? 1u : 0u;
+        ext_00586A50(*reinterpret_cast<uint8_t**>(base + 0x00) + 0x4, 0x1000000u, is_two_or_four);
+
+        ext_00586A50(*reinterpret_cast<uint8_t**>(base + 0x00) + 0x4, 0x4000000u, 0u);
+    }
+
+    uint8_t* vec = base + 0x08;
+    uint32_t* it = *reinterpret_cast<uint32_t**>(base + 0x0c);
+    auto invalid_param = mem_00925134;
+
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint32_t* end = *reinterpret_cast<uint32_t**>(vec + 0x08);
+        if (*reinterpret_cast<uint32_t**>(vec + 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ext_005E02F0(reinterpret_cast<void*>(*it), 0u);
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+}
+} // namespace lift_004D2930
