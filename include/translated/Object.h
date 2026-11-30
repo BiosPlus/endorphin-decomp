@@ -110,6 +110,7 @@ struct Object_Fields {
     // +0x30  float                    field_0x30  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 field_0x30  (evidence: 0x00622B40, 0x0062CD30) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t*                field_0x30  (evidence: 0x006DE660) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    field_0x30  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t                  sub30  (evidence: 0x006818B0) // CONFLICT: multiple definitions at +0x30
     // +0x34  float                    field_0x34  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 field_0x34  (evidence: 0x00622B40, 0x0062CD30) // CONFLICT: multiple definitions at +0x34
@@ -182,8 +183,10 @@ struct Object_Fields {
     // +0xE4  uint8_t                  member_0xE4  (evidence: 0x00401A70)
     // +0xF4  void*                    field_0xF4  (evidence: 0x00401D20, 0x006EA190)
     // +0xF8  uint32_t                 field_0xf8  (evidence: 0x0043DC90) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  void*                    field_0xf8  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  int32_t                  total  (evidence: 0x0043DAD0) // CONFLICT: multiple definitions at +0xF8
-    // +0x10C uint8_t                  field_0x10c  (evidence: 0x00472350)
+    // +0x10C uint8_t                  field_0x10c  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0x10C
+    // +0x10C void*                    timerObject  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x10C
     // +0x110 float[16]                worldMatrix  (evidence: 0x007CA080)
     // +0x120 int                      value  (evidence: 0x00454BE0, 0x006B6270)
     // +0x140 float                    field_0x140  (evidence: 0x007C8490, 0x007CAF70)
@@ -231,12 +234,22 @@ struct Object_Fields {
     // +0x1F4 uint32_t                 field_0x1f4  (evidence: 0x007C5C30)
     // +0x208 DWORD                    field_208  (evidence: 0x005481E0)
     // +0x214 float                    field_0x214  (evidence: 0x007C2E50, 0x007C7690)
+    // +0x248 void*                    scaleInit  (evidence: 0x00472650)
     // +0x250 void*                    field_0x250  (evidence: 0x007266C0)
     // +0x264 uint32_t                 field_0x264  (evidence: 0x005D0670)
-    // +0x268 void*                    field_0x268  (evidence: 0x005D0670)
-    // +0x290 uint8_t                  field_0x290  (evidence: 0x00472350)
+    // +0x268 std::uint32_t            field_0x268  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x268
+    // +0x268 void*                    field_0x268  (evidence: 0x005D0670) // CONFLICT: multiple definitions at +0x268
+    // +0x274 std::uint32_t            field_0x274  (evidence: 0x00472650)
+    // +0x284 std::uint32_t            field_0x284  (evidence: 0x00472650)
+    // +0x288 std::int32_t             field_0x288  (evidence: 0x00472650)
+    // +0x28C float                    field_0x28c  (evidence: 0x00472650)
+    // +0x290 std::uint8_t             field_0x290  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x290
+    // +0x290 uint8_t                  field_0x290  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0x290
     // +0x291 uint8_t                  field_0x291  (evidence: 0x00472350)
-    // +0x292 uint8_t                  field_0x292  (evidence: 0x00472350)
+    // +0x292 std::uint8_t             field_0x292  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x292
+    // +0x292 uint8_t                  field_0x292  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0x292
+    // +0x294 std::uint8_t             field_0x294  (evidence: 0x00472650)
+    // +0x295 std::uint8_t             field_0x295  (evidence: 0x00472650)
     // +0x2F4 uint32_t                 field_0x2f4  (evidence: 0x004A9CE0)
     // +0x304 int32_t                  field_0x304  (evidence: 0x004A9CE0)
     // +0x308 int32_t                  field_0x308  (evidence: 0x004A9CE0)

@@ -5993,3 +5993,78 @@ void* fn_00476360(void* self, const void* key) {
     return static_cast<unsigned char*>(node) + 0x28;
 }
 } // namespace lift_00476360
+
+// [0x00472650] sub_00472650 (212 bytes)
+namespace lift_00472650 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x0067B2F0: InitInverseScalesAndZeroOffset (Stores 1/a at +0x08, 1/b at +0x10, and 0.0 at +0x18 (thiscall, two double args, callee pops 0x10).)
+extern void ext_0067B2F0(void* self, double a, double b);
+// Known callee 0x0067B3D0: CriticalSectionGuardedRecord::init (Locks the embedded critical section at +0x18, stores three arguments into the record, clears the flag at +0x0C, then unlocks.)
+extern void ext_0067B3D0(void* self, std::uint32_t arg1, std::uint32_t arg2, std::uint32_t arg3);
+// Known callee 0x0067B530: MultimediaTimer::start (Acquires lock, configures timer resolution, and starts a periodic multimedia timer.)
+extern void ext_0067B530(void* self);
+// Known callee 0x0067B5C0: MultimediaTimer::startAndWait (Starts the multimedia timer, then sleeps 50 ms at a time while the field at +0x04 remains nonzero.)
+extern void ext_0067B5C0(void* self);
+// .rdata constants (read as qword by the x87 code: fdivr/fadd).
+extern const double mem_00928E78; // 1000.0
+extern const double mem_0092BD70;
+
+// @name Object::startTimerWithSettings
+// @class Object
+// @summary Stores the stick/scale settings, refreshes the timer state, and starts either the multimedia timer or the timer-wait variant depending on the second stack argument.
+// @field Object +0x30 void* field_0x30
+// @field Object +0x10c void* timerObject
+// @field Object +0x248 void* scaleInit
+// @field Object +0x268 std::uint32_t field_0x268
+// @field Object +0x274 std::uint32_t field_0x274
+// @field Object +0x284 std::uint32_t field_0x284
+// @field Object +0x288 std::int32_t field_0x288
+// @field Object +0x28c float field_0x28c
+// @field Object +0x290 std::uint8_t field_0x290
+// @field Object +0x292 std::uint8_t field_0x292
+// @field Object +0x294 std::uint8_t field_0x294
+// @field Object +0x295 std::uint8_t field_0x295
+// @field Object +0xf8 void* field_0xf8
+void fn_00472650(void* self, std::uint8_t a, std::uint8_t b) {
+    ext_00472350(self);
+
+    lift_field<std::uint8_t>(self, 0x295) = a;
+    lift_field<std::uint8_t>(self, 0x292) = 1;
+
+    // Vtable call on object at +0x30, slot at byte offset 0x138; result in al.
+    void* obj = lift_field<void*>(self, 0x30);
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    using BoolMethod = std::uint8_t(__thiscall*)(void*);
+    auto method = reinterpret_cast<BoolMethod>(
+        *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(vtbl) + 0x138));
+    lift_field<std::uint8_t>(self, 0x294) = method(obj);
+
+    // float x = ([+0xf8]->+0x138) / [+0x28c]
+    void* sub = lift_field<void*>(self, 0xf8);
+    float x = lift_field<float>(sub, 0x138) / lift_field<float>(self, 0x28c);
+
+    ext_0067B2F0(static_cast<std::uint8_t*>(self) + 0x248,
+                 static_cast<double>(x),
+                 static_cast<double>(lift_field<std::int32_t>(self, 0x288)));
+
+    lift_field<std::uint32_t>(self, 0x268) = lift_field<std::uint32_t>(self, 0x284);
+    lift_field<std::uint8_t>(self, 0x290) = 1;
+
+    // t = 1000.0 / (double)[+0x288] + mem_0092BD70
+    double t = mem_00928E78 / static_cast<double>(lift_field<std::int32_t>(self, 0x288)) + mem_0092BD70;
+    std::int32_t ival = static_cast<std::int32_t>(std::nearbyint(t));
+
+    void* timer = static_cast<std::uint8_t*>(self) + 0x10c;
+    ext_0067B3D0(timer,
+                 static_cast<std::uint32_t>(ival),
+                 lift_field<std::uint32_t>(self, 0x274),
+                 4);
+
+    if (b == 0) {
+        ext_0067B530(timer);
+    } else {
+        ext_0067B5C0(timer);
+    }
+}
+} // namespace lift_00472650
