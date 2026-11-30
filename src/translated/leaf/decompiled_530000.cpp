@@ -3310,3 +3310,92 @@ void* fn_005343A0(void* self, void* req, void* arg) {
     return result;
 }
 } // namespace lift_005343A0
+
+// [0x00530C40] sub_00530C40 (320 bytes)
+namespace lift_00530C40 {
+// Known callee 0x00543550: forwardVtableSlot17AndClearFlags (stack args: pointer to arg1 slot, then arg0 value)
+void ext_00543550(void* self, void* argPtr, uint32_t argVal);
+// Known callee 0x00468180: sub_00468180 (returns global int32 from mem_00AD7CD8)
+int32_t ext_00468180(void);
+// Known callee 0x00468C80: sub_00468C80 (ecx = return value of ext_00468180)
+void ext_00468C80(void* self);
+// Known callee 0x0065C640: CriticalSectionLock::enter (self = critical-section holder)
+void ext_0065C640(void* self);
+// Known callee 0x005435F0: UnknownClass::forwardVirtual58AndClearFlags (stack args: pointer to arg1 slot, then arg0 value; returns eax)
+uint32_t ext_005435F0(void* self, void* argPtr, uint32_t argVal);
+// Known callee 0x0065C650: CriticalSectionLock::leave
+void ext_0065C650(void* self);
+// Known callee 0x00530740: Unknown::updateFlags_00530740 (self, flags)
+void ext_00530740(void* self, uint32_t flags);
+
+// Helper: call vtable slot `off` on object `obj` (thiscall: obj is `this`).
+static inline void* vtblSlot(void* obj, ptrdiff_t off) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vtbl, off);
+}
+
+// @name Unknown::forwardAndUpdateFlags_00530C40
+// @class Unknown
+// @summary Guarded dispatch: either forwards arg0 through fixed callees, or runs a vtable-driven sequence under a critical section, then updates flags.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x4C void* field_0x4C
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x7C uint8_t field_0x7C
+// @field Unknown +0x7D uint8_t field_0x7D
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x85 uint8_t field_0x85
+// @field Unknown +0x86 uint8_t field_0x86
+void fn_00530C40(void* self, uint32_t arg0, uint32_t arg1, [[maybe_unused]] uint32_t arg2) {
+    // Fast path: field_0x7C set, field_0x4C non-null, field_0x38 not 0 or 1.
+    if (lift_field<uint8_t>(self, 0x7C) != 0) {
+        void* target = lift_field<void*>(self, 0x4C);
+        if (target != nullptr) {
+            uint32_t mode = lift_field<uint32_t>(self, 0x38);
+            if (mode != 0 && mode != 1) {
+                ext_00543550(target, &arg1, arg0);
+                int32_t v = ext_00468180();
+                ext_00468C80(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
+                return;
+            }
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x85) != 0 && lift_field<uint8_t>(self, 0x86) == 0) {
+        void* p10 = lift_field<void*>(self, 0x10);
+        lift_field<uint8_t>(self, 0x84) = 1;
+        auto slot86 = reinterpret_cast<void (*)(void*, uint32_t)>(vtblSlot(p10, 0x158));
+        slot86(p10, 0);
+
+        void* p78 = lift_field<void*>(self, 0x78);
+        if (p78 != nullptr) {
+            auto slot0 = reinterpret_cast<void (*)(void*, void*)>(vtblSlot(p78, 0x00));
+            slot0(p78, &arg1);
+        }
+    } else {
+        void* p10 = lift_field<void*>(self, 0x10);
+        void* edi = reinterpret_cast<void* (*)(void*)>(vtblSlot(p10, 0x1D8))(p10);
+        ext_0065C640(edi);
+
+        p10 = lift_field<void*>(self, 0x10);
+        reinterpret_cast<void (*)(void*)>(vtblSlot(p10, 0x1DC))(p10);
+
+        if (ext_005435F0(lift_field<void*>(self, 0x4C), &arg1, arg0) == 0) {
+            ext_005435F0(lift_field<void*>(self, 0x68), &arg1, arg0);
+        }
+
+        p10 = lift_field<void*>(self, 0x10);
+        reinterpret_cast<void (*)(void*)>(vtblSlot(p10, 0x1E0))(p10);
+
+        p10 = lift_field<void*>(self, 0x10);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vtblSlot(p10, 0x158))(p10, 0);
+
+        ext_0065C650(edi);
+    }
+
+    // Common tail.
+    lift_field<uint8_t>(self, 0x7D) = 0;
+    ext_00530740(self, arg0);
+}
+} // namespace lift_00530C40
