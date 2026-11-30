@@ -3286,3 +3286,42 @@ void* fn_00510B00(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00510B00
+
+// [0x0051F840] sub_0051F840 (127 bytes)
+namespace lift_0051F840 {
+// Known callee 0x0051EC40: Owner::destroy (Clears the back-reference in the linked object, then releases buffers of the embedded member at +0x5c and of the object itself.)
+extern void ext_0051EC40(void* self);
+// Known callee 0x0051F270: copyRangeAdvance192 (Calls sub_0051EF70 on a range, then returns dest advanced by element count of 192-byte items.)
+// Caller pushes six stack words (cleaned by the caller): first, end, dest, out, out, flag.
+extern std::uint32_t ext_0051F270(std::uint32_t first, std::uint32_t last, std::uint32_t dest, void* out0, void* out1, bool flag);
+extern int mem_00925134;
+
+// @name copyRangeTrimTail192
+// @class Unknown
+// @summary Validates a range, copies [srcFirst, end) to dest via ext_0051F270, destroys the vacated 192-byte tail items, sets end to the returned pointer, and writes (first, dest) to out.
+// @field Unknown +0x08 std::uint32_t field_0x08
+void fn_0051F840(void* self, std::uint32_t* out, std::uint32_t first, std::uint32_t dest, std::uint32_t expectFirst, std::uint32_t srcFirst) {
+    // _invalid_parameter_noinfo (IAT slot at mem_00925134); does not return.
+    if (first == 0 || first != expectFirst) {
+        reinterpret_cast<void (*)()>(static_cast<std::uintptr_t>(mem_00925134))();
+    }
+
+    if (srcFirst == dest) {
+        out[0] = first;
+        out[1] = dest;
+        return;
+    }
+
+    std::uint32_t oldEnd = lift_field<std::uint32_t>(self, 0x8);
+    std::uint32_t newEnd = ext_0051F270(srcFirst, oldEnd, dest, out, out, false);
+
+    // Destroy the vacated tail items in [newEnd, oldEnd), 0xC0 bytes each.
+    for (std::uint32_t it = newEnd; it != oldEnd; it += 0xC0) {
+        ext_0051EC40(reinterpret_cast<void*>(static_cast<std::uintptr_t>(it)));
+    }
+
+    lift_field<std::uint32_t>(self, 0x8) = newEnd;
+    out[0] = first;
+    out[1] = dest;
+}
+} // namespace lift_0051F840
