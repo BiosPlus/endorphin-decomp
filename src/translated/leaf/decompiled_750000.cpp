@@ -1205,3 +1205,43 @@ extern uint8_t __thiscall fn_007513B0(void* self, const char* target_name) {
     }
 }
 } // namespace lift_007513B0
+
+// [0x0075B430] sub_0075B430 (128 bytes)
+namespace lift_0075B430 {
+// Known callee 0x006EF8D0: sub_006EF8D0 (7-byte helper, takes arg in ecx, returns byte in al.)
+extern uint8_t ext_006EF8D0(void* arg);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, const void* str);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.)
+extern void ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+// Known callee 0x006C2F40: sub_006C2F40 (Getter returning int32_t field at offset +0x164.)
+extern int32_t ext_006C2F40(void* self);
+
+// String constants referenced by the original asm.
+extern const char mem_00AAD91C[];
+extern const char mem_00AAD910[];
+
+// @name Unknown::emitFlagAndValue_0075B430
+// @class Unknown
+// @summary Runs a flag helper on arg, emits the flag and then the getter value of arg through the subobject at this+0xAC+4, bracketed by two string records; returns true.
+// @field Unknown +0xAC void* subobject
+bool fn_0075B430(void* self, void* arg) {
+    const uint8_t flag = ext_006EF8D0(arg);
+
+    void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAD91C);
+    ext_00727C80(target, static_cast<int32_t>(flag));
+    ext_007283B0(target);
+
+    const int32_t value = ext_006C2F40(arg);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAD910);
+    ext_00727C80(target, value);
+    ext_007283B0(target);
+
+    return true;
+}
+} // namespace lift_0075B430
