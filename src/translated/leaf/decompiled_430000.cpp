@@ -8933,3 +8933,64 @@ uint32_t __cdecl sub_00437F80(void* first_proxy, void* first_node, void* last_pr
     return 1;
 }
 } // namespace lift_00437F80
+
+// [0x00431200]
+namespace lift_00431200 {
+extern void ext_006A6502(void* self, void* lpwndpl);
+extern void ext_006A5EA2(void* self, uint32_t dwRemove, uint32_t dwAdd, uint32_t nFlags);
+extern void ext_006A5E4E(void* self, uint32_t pWndInsertAfter, int32_t x, int32_t y, int32_t cx, int32_t cy, uint32_t nFlags);
+extern void ext_006A6514(void* self, void* lpwndpl);
+extern void ext_006A5E72(void* self, int32_t nCmdShow);
+
+extern uintptr_t mem_0092563C;
+extern uintptr_t mem_009256F4;
+extern uint32_t mem_009247B0;
+
+// @name CMainFrame::toggleFullscreen
+// @class CMainFrame
+// @summary Toggles fullscreen mode on the main frame window, updating styles, menu, and window placement.
+// @field CMainFrame +0x20 void* m_hWnd
+// @field CMainFrame +0xf6 uint8_t m_bFullscreen
+// @field CMainFrame +0x100 void* field_0x100
+// @field CMainFrame +0x1ac void* m_hMenu
+// @field CMainFrame +0x1b8 uint8_t m_wndPlacement
+extern void __fastcall fn_00431200(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    using GetSystemMetricsFn = int32_t(__stdcall*)(int32_t);
+    using SetMenuFn = int32_t(__stdcall*)(void*, void*);
+
+    auto get_system_metrics = reinterpret_cast<GetSystemMetricsFn>(mem_0092563C);
+    auto set_menu = reinterpret_cast<SetMenuFn>(mem_009256F4);
+
+    uint8_t fullscreen = (lift_field<uint8_t>(obj, 0xf6) == 0) ? 1 : 0;
+    lift_field<uint8_t>(obj, 0xf6) = fullscreen;
+
+    int32_t cx_screen = get_system_metrics(0);
+    int32_t cy_screen = get_system_metrics(1);
+    int32_t cx_frame = get_system_metrics(0x20);
+    int32_t cy_frame = get_system_metrics(0x21);
+
+    uint8_t* child = lift_field<uint8_t*>(obj, 0x100);
+    if (child != nullptr) {
+        lift_field<uint8_t>(child, 0x6c) = lift_field<uint8_t>(obj, 0xf6);
+    }
+
+    if (lift_field<uint8_t>(obj, 0xf6) != 0) {
+        ext_006A6502(obj, obj + 0x1b8);
+        ext_006A5EA2(obj, 0xC00000, 0, 0);
+        ext_006A5EA2(obj, 0x40000, 0, 0);
+        set_menu(lift_field<void*>(obj, 0x20), nullptr);
+        ext_006A5E4E(obj, mem_009247B0, -1, -1, cx_frame + cx_screen, cy_frame + cy_screen, 0x40);
+    } else {
+        ext_006A5EA2(obj, 0, 0xC00000, 0);
+        ext_006A5EA2(obj, 0, 0x40000, 0);
+        void* menu = lift_field<void*>(obj, 0x1ac);
+        if (menu != nullptr) {
+            set_menu(lift_field<void*>(obj, 0x20), menu);
+        }
+        ext_006A6514(obj, obj + 0x1b8);
+        ext_006A5E72(obj, 5);
+    }
+}
+} // namespace lift_00431200
