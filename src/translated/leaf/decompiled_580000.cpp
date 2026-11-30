@@ -5289,3 +5289,57 @@ void __thiscall fn_00587350(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_00587350
+
+// [0x0058AD80] sub_0058AD80 (218 bytes)
+namespace lift_0058AD80 {
+extern int32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void* ext_006619D0(void* self, const void* src);
+extern void ext_00586D00(void* self);
+extern uint32_t ext_00493F00(void* self);
+extern void* ext_00493EE0(void* ecx);
+extern void ext_0065C650(void* self);
+
+extern void* mem_00B40644;
+extern void* mem_00B40640;
+
+// @name Unknown::runLockedVtableSequence_0058AD80
+// @class Unknown
+// @summary Under a CriticalSection lock taken on a lock object returned by a vtable method on the pointer in global object's slot +0x258, copies the global pair, calls two vtable methods on the embedded subobject at self+0x04, then calls helpers on self and on the slot, and finally leaves the lock.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xF0 uintptr_t field_0xF0
+void fn_0058AD80(void* self) {
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    void* slot = static_cast<uint8_t*>(obj) + 0x258;
+    void* P = lift_field<void*>(obj, 0x258);
+    void* vtP = lift_field<void*>(P, 0);
+    auto slot118 = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtP, 0x1d8));
+    void* lock = slot118(P);
+
+    ext_0065C640(lock);
+    ext_006619D0(mem_00B40640, mem_00B40644);
+
+    void* E = static_cast<uint8_t*>(self) + 0x04;
+    void* vtE = lift_field<void*>(E, 0);
+
+    alignas(4) uint8_t out[0x60] = {};
+
+    {
+        auto slot4 = reinterpret_cast<void (*)(void*, void*, uintptr_t, uintptr_t)>(lift_field<void*>(vtE, 0x10));
+        slot4(E, out, lift_field<uintptr_t>(self, 0xF0), reinterpret_cast<uintptr_t>(mem_00B40640));
+    }
+    float f = lift_field<float>(out, 0x50);
+    lift_field<float>(out, 0x30) = f;
+
+    {
+        auto slot0 = reinterpret_cast<void (*)(void*, void*, uintptr_t, uintptr_t)>(lift_field<void*>(vtE, 0));
+        slot0(E, out, lift_field<uintptr_t>(self, 0xF0), reinterpret_cast<uintptr_t>(mem_00B40640));
+    }
+
+    ext_00586D00(self);
+    ext_00493F00(slot);
+    ext_00493EE0(slot);
+    ext_0065C650(lock);
+}
+} // namespace lift_0058AD80
