@@ -50,7 +50,7 @@ struct ListNode_Fields {
     // +0x28  void*                    ownerObject  (evidence: 0x00541B50, 0x005A1710) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    peer  (evidence: 0x005BED50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    target  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0) // CONFLICT: multiple definitions at +0x28
-    // +0x28  void*                    targetObj  (evidence: 0x00541410, 0x00624130) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    targetObj  (evidence: 0x00541410, 0x005A0D10, 0x00624130) // CONFLICT: multiple definitions at +0x28
     // +0x2D  uint8_t                  isNil  (evidence: 0x005E0060)
 };
 } // namespace lifted_layout

@@ -8018,3 +8018,116 @@ extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec
     }
 }
 } // namespace lift_005A63F0
+
+// [0x005A0D10]
+namespace lift_005A0D10 {
+extern void* __cdecl ext_00665010(void* self);
+extern void __thiscall ext_00673C20(void* self);
+
+extern int mem_00924FE0;
+extern int mem_00925134;
+extern int mem_00924FC4;
+extern int mem_00924FF4;
+extern int mem_00924FDC;
+
+// @name Unknown::findChildByName_005A0D10
+// @class Unknown
+// @summary Searches child lists at +0x5A4, member at +0x160, and list at +0x58C for an object whose normalized name matches arg0.
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x58C void* field_0x58C
+// @field Unknown +0x5A4 void* field_0x5A4
+// @field ListNode +0x28 void* targetObj
+extern void* __thiscall fn_005A0D10(void* self, const void* arg0) {
+    using StrCtorFn = void(__thiscall*)(void*, const void*);
+    using StrAssignFn = void*(__thiscall*)(void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using StrEqFn = bool(__cdecl*)(const void*, const void*);
+    using InvalidParamFn = void(__cdecl*)();
+    using GetNameVFn = const void*(__thiscall*)(void*);
+
+    auto str_ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE0);
+    auto str_assign = *reinterpret_cast<StrAssignFn*>(&mem_00924FDC);
+    auto str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    auto str_eq = *reinterpret_cast<StrEqFn*>(&mem_00924FC4);
+    auto invalid_parameter_noinfo = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+
+    void* result = nullptr;
+
+    alignas(4) uint8_t localStr[0x1C];
+    str_ctor(localStr, arg0);
+    ext_00665010(localStr);
+
+    auto searchList = [&](uint8_t* listContainer, bool assignNormalized) {
+        struct Cursor {
+            void* cont;
+            void* node;
+        };
+        Cursor cur{
+            listContainer,
+            lift_field<void*>(lift_field<void*>(listContainer, 0x4), 0x0)
+        };
+
+        for (;;) {
+            void* head = lift_field<void*>(listContainer, 0x4);
+            if (cur.cont == nullptr || cur.cont != listContainer) {
+                invalid_parameter_noinfo();
+            }
+            if (cur.node == head) {
+                break;
+            }
+            if (cur.cont == nullptr) {
+                invalid_parameter_noinfo();
+            }
+            if (cur.node == lift_field<void*>(cur.cont, 0x4)) {
+                invalid_parameter_noinfo();
+            }
+
+            void* obj = lift_field<void*>(cur.node, 0x28);
+            void** vtable = *reinterpret_cast<void***>(obj);
+            auto getName = reinterpret_cast<GetNameVFn>(vtable[0x24 / 4]);
+            const void* name = getName(obj);
+
+            alignas(4) uint8_t tmpStr[0x1C];
+            str_ctor(tmpStr, name);
+            void* norm = ext_00665010(tmpStr);
+            if (assignNormalized) {
+                str_assign(tmpStr, norm);
+            }
+
+            if (str_eq(localStr, tmpStr)) {
+                if (cur.node == lift_field<void*>(cur.cont, 0x4)) {
+                    invalid_parameter_noinfo();
+                }
+                result = lift_field<void*>(cur.node, 0x28);
+            }
+
+            str_dtor(tmpStr);
+            ext_00673C20(&cur);
+        }
+    };
+
+    searchList(static_cast<uint8_t*>(self) + 0x5A4, false);
+
+    if (result == nullptr) {
+        void* obj160 = static_cast<uint8_t*>(self) + 0x160;
+        void** vtable = *reinterpret_cast<void***>(obj160);
+        auto getName = reinterpret_cast<GetNameVFn>(vtable[0x24 / 4]);
+        const void* name = getName(obj160);
+
+        alignas(4) uint8_t tmpStr[0x1C];
+        str_ctor(tmpStr, name);
+        ext_00665010(tmpStr);
+        if (str_eq(localStr, tmpStr)) {
+            result = obj160;
+        }
+        str_dtor(tmpStr);
+    }
+
+    if (result == nullptr) {
+        searchList(static_cast<uint8_t*>(self) + 0x58C, true);
+    }
+
+    str_dtor(localStr);
+    return result;
+}
+} // namespace lift_005A0D10
