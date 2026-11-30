@@ -5326,7 +5326,8 @@ extern int mem_00B6167C;
 // @field Unknown +0x00 int32_t base (chunk base word index)
 // @field Unknown +0x04 int32_t len (chunk word count)
 // @field Unknown +0x0c uint32_t words[] (bitmap words)
-void fn_007842E0(void* self, void* arg0) {
+void fn_007842E0(void* self, void* edx_unused, void* arg0) {
+    (void)edx_unused;
     // Subobject of arg0 carries the 16-bit key at +0x30.
     void* sub = ext_0071E680(arg0);
     int32_t key = static_cast<int32_t>(*reinterpret_cast<int16_t*>(static_cast<uint8_t*>(sub) + 0x30));
