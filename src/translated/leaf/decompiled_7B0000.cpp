@@ -6440,3 +6440,101 @@ void fn_007B17C0(void* self) {
     offsetTable = offsets;
 }
 } // namespace lift_007B17C0
+
+// [0x007BD1A0] sub_007BD1A0 (357 bytes)
+namespace lift_007BD1A0 {
+// Known callee 0x00872828: thunk_MSVCR80__ftol (CRT float->int truncation).
+// Replaced by a truncating C cast (low 32 bits, as eax), like other lifts.
+// Constants (.rdata):
+extern double mem_00999B78;  // 0.01251220703125
+extern double mem_00999A60;  // 3.051850947599719e-05
+extern double mem_00993828;  // 0.5
+extern void* mem_009252B4;   // MSVCR80!rand    (IAT slot)
+
+// @name packInt16TriplesToDwords
+// @class Unknown
+// @summary Packs 6-byte (3 x int16) records into dwords; if S+0x04 is nonzero, channels are dithered with rand().
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x0c uint32_t* field_0x0c
+
+namespace {
+
+inline int16_t rd16(const unsigned char* p) {
+    int16_t v;
+    std::memcpy(&v, p, sizeof(v));
+    return v;
+}
+
+inline uint32_t rd32(const unsigned char* p) {
+    uint32_t v;
+    std::memcpy(&v, p, sizeof(v));
+    return v;
+}
+
+// Equivalent of MSVCR80!_ftol for the low 32 bits used by this function.
+inline uint32_t ftolLow32(double x) {
+    return static_cast<uint32_t>(static_cast<int64_t>(x));
+}
+
+inline int callRand() {
+    using RandFn = int (*)(void);
+    return (*reinterpret_cast<RandFn*>(&mem_009252B4))();
+}
+
+}  // namespace
+
+void fn_007BD1A0(void* self, const void* src_raw, int count) {
+    auto* s = static_cast<unsigned char*>(self);
+    const auto* src = static_cast<const unsigned char*>(src_raw);
+    auto* out = *reinterpret_cast<uint32_t**>(s + 0x0c);
+
+    if (rd32(s + 0x04) == 0) {
+        // Plain integer packing path.
+        if (count <= 0) {
+            return;
+        }
+        const unsigned char* p = src;
+        for (int k = 0; k < count; ++k, p += 6) {
+            const uint32_t ea = static_cast<uint32_t>(rd16(p + 4)) * 410u;
+            const uint32_t eb = static_cast<uint32_t>(rd16(p + 2)) * 410u;
+            uint32_t t = (ea >> 8) & 0x7f80u;
+            t |= eb & 0x7f8000u;
+            t >>= 7;
+            const uint32_t c0 = static_cast<uint32_t>(static_cast<uint16_t>(rd16(p))) << 16;
+            *out++ = t | c0;
+        }
+        return;
+    }
+
+    // Dithered path (S+0x04 != 0): each channel uses rand().
+    if (count <= 0) {
+        return;
+    }
+    const unsigned char* p = src;
+    for (int k = 0; k < count; ++k, p += 6) {
+        uint32_t x1;
+        if (rd32(s + 0x04) == 0) {
+            x1 = ftolLow32(static_cast<double>(rd16(p + 2)) * mem_00999B78);
+        } else {
+            const double r = static_cast<double>(callRand()) * mem_00999A60
+                           + static_cast<double>(rd16(p + 2)) * mem_00999B78;
+            x1 = ftolLow32(r - mem_00993828);
+        }
+
+        uint32_t x2;
+        if (rd32(s + 0x04) == 0) {
+            x2 = ftolLow32(static_cast<double>(rd16(p + 4)) * mem_00999B78);
+        } else {
+            const double r = static_cast<double>(callRand()) * mem_00999A60
+                           + static_cast<double>(rd16(p + 4)) * mem_00999B78;
+            x2 = ftolLow32(r - mem_00993828);
+        }
+
+        uint32_t v = static_cast<uint32_t>(static_cast<int32_t>(rd16(p))) << 8;
+        v |= x1 & 0xffu;
+        v <<= 8;
+        v |= x2 & 0xffu;
+        *out++ = v;
+    }
+}
+} // namespace lift_007BD1A0
