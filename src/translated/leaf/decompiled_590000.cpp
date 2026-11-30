@@ -6199,3 +6199,35 @@ void __thiscall fn_00598B10(uint8_t* self, void* progress) {
     }
 }
 } // namespace lift_00598B10
+
+// [0x005935A0]
+namespace lift_005935A0 {
+// @name NodeSub_005935A0::NodeSub_005935A0
+// @class NodeSub_005935A0
+// @summary Copy-constructs a Node-derived object, sets its vtables, allocates its Matrix4x4Holder at +0xE4, copies +0xEC, and initializes +0xE8 to -1.
+// @field NodeSub_005935A0 +0x00 uint32_t vftable_0x00
+// @field NodeSub_005935A0 +0x04 uint32_t vftable_0x04
+// @field NodeSub_005935A0 +0x08 uint32_t vftable_0x08
+// @field NodeSub_005935A0 +0x0C uint32_t vftable_0x0C
+// @field NodeSub_005935A0 +0xE4 void* matrix_holder
+// @field NodeSub_005935A0 +0xE8 uint32_t field_0xE8
+// @field NodeSub_005935A0 +0xEC uint32_t field_0xEC
+
+
+extern void* __thiscall ext_00587FD0(void* self, const void* src);
+extern void* __thiscall ext_0065F420(void* self, void* const* arg);
+
+void* __thiscall sub_005935A0(void* self, const void* other) {
+    ext_00587FD0(self, other);
+    lift_field<uint32_t>(self, 0x00) = 0x0095CEEC;
+    lift_field<uint32_t>(self, 0x04) = 0x0095CEA4;
+    lift_field<uint32_t>(self, 0x08) = 0x0095CE64;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095CE14;
+    ext_0065F420(
+        static_cast<uint8_t*>(self) + 0xE4,
+        reinterpret_cast<void* const*>(static_cast<const uint8_t*>(other) + 0xE4));
+    lift_field<uint32_t>(self, 0xEC) = lift_field<const uint32_t>(other, 0xEC);
+    lift_field<uint32_t>(self, 0xE8) = 0xFFFFFFFF;
+    return self;
+}
+} // namespace lift_005935A0
