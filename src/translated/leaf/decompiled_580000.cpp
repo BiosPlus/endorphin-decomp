@@ -4917,3 +4917,27 @@ void* __cdecl fn_00585C10(void* vec, void* baseObj, const char* name, const char
     return result;
 }
 } // namespace lift_00585C10
+
+// [0x00585FF0]
+namespace lift_00585FF0 {
+extern uint32_t mem_00A9EDAC;
+void* __cdecl ext_00585C10(void* vec, void* baseObj, const char* name, const char* childName, void* callback);
+
+// @name dispatchChildCreationIfNonEmpty
+// @summary Dispatches child creation via ext_00585C10 when the pointer vector at +0x6c is non-empty and returns arg0.
+// @field Self +0x6c void* field_0x6c_vec
+// @field Self +0x70 uint32_t field_0x70_begin
+// @field Self +0x74 uint32_t field_0x74_end
+void* __thiscall fn_00585FF0(void* self, void* arg0) {
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x6c;
+    uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(vec, 0x8);
+        if ((static_cast<int32_t>(end - begin) >> 2) != 0) {
+            const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDAC));
+            ext_00585C10(vec, arg0, name, nullptr, nullptr);
+        }
+    }
+    return arg0;
+}
+} // namespace lift_00585FF0
