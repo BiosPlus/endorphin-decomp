@@ -4339,3 +4339,106 @@ void __thiscall fn_006AB200(void* self) {
     ext_006A6310(self);
 }
 } // namespace lift_006AB200
+
+// [0x006AB4F0]
+namespace lift_006AB4F0 {
+// @name PropertyGrid::hitTest
+// @class PropertyGrid
+// @summary Performs hit-testing at a client point against layout items, category expanders, splitter, and bottom resize bar.
+// @field PropertyGrid +0x20 void* hwnd
+// @field PropertyGrid +0xe4 int32_t field_0xe4
+// @field PropertyGrid +0xec int32_t field_0xec
+// @field PropertyGrid +0xf5 uint8_t field_0xf5
+// @field PropertyGrid +0xf6 uint8_t field_0xf6
+// @field PropertyGrid +0xf8 int32_t field_0xf8
+
+
+extern void* __thiscall ext_006AA1B0(void* self, POINT* pt);
+extern RECT* __thiscall ext_006AAA10(void* self, RECT* out, uint32_t arg2);
+extern void* __cdecl ext_006AEC60(void);
+extern int32_t __thiscall ext_006A63BE(void* self, void* runtime_class);
+extern RECT* __thiscall ext_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, int32_t right, int32_t bottom);
+extern void* __cdecl ext_006B2AB0(void);
+extern uint8_t __thiscall ext_006AF840(void* self);
+extern uint8_t __thiscall ext_006ACF00(void* self);
+extern void* __thiscall ext_006ACE40(void* self, void* out, void* in);
+extern RECT* __stdcall ext_006ACE90(const RECT* src, RECT* dst);
+
+extern uint32_t mem_00925628; // USER32!PtInRect
+extern uint32_t mem_0092566C; // USER32!GetClientRect
+
+static inline int32_t call_PtInRect(const RECT* rc, POINT pt) {
+    return ((int32_t (__stdcall*)(const RECT*, POINT))(uintptr_t)mem_00925628)(rc, pt);
+}
+
+static inline int32_t call_GetClientRect(void* hwnd, RECT* rc) {
+    return ((int32_t (__stdcall*)(void*, RECT*))(uintptr_t)mem_0092566C)(hwnd, rc);
+}
+
+extern int32_t __thiscall fn_006AB4F0(void* self, POINT* pt) {
+    void* item = ext_006AA1B0(self, pt);
+    if (item == nullptr) {
+        if (lift_field<uint8_t>(self, 0xf6) != 0) {
+            RECT rc{};
+            call_GetClientRect(lift_field<void*>(self, 0x20), &rc);
+            int32_t top = rc.bottom - lift_field<int32_t>(self, 0xf8);
+            rc.top = top;
+            rc.bottom = top + 6;
+            if (call_PtInRect(&rc, *pt) != 0) {
+                return 0x19;
+            }
+        }
+        return 1;
+    }
+
+    RECT rect1{};
+    ext_006AAA10(self, &rect1, (uint32_t)(uintptr_t)item);
+
+    RECT rect2{};
+    if (ext_006A63BE(item, ext_006AEC60()) != 0) {
+        RECT tmp{};
+        RECT* res = ext_006AF3E0(item, &tmp, rect1.left, rect1.top, rect1.right, rect1.bottom);
+        rect2 = *res;
+    }
+
+    int32_t split_x = lift_field<int32_t>(self, 0xe4) + lift_field<int32_t>(self, 0xec);
+    if (pt->x >= split_x && pt->x <= split_x + 2) {
+        if (lift_field<uint8_t>(self, 0xf5) == 0 && ext_006A63BE(item, ext_006AEC60()) != 0) {
+            return 1;
+        }
+        if (ext_006A63BE(item, ext_006B2AB0()) != 0) {
+            return 1;
+        }
+        return 0x16;
+    }
+
+    if (ext_006A63BE(item, ext_006AEC60()) != 0 && call_PtInRect(&rect2, *pt) != 0) {
+        if (ext_006AF840(item) == 0) {
+            return 1;
+        }
+        return 0x17;
+    }
+
+    if (pt->x > split_x + 2) {
+        if (ext_006A63BE(item, ext_006AEC60()) != 0) {
+            return 1;
+        }
+        return 0x18;
+    }
+
+    if (ext_006ACF00(item) == 0) {
+        return 1;
+    }
+
+    RECT rect3{};
+    ext_006AAA10(self, &rect3, (uint32_t)(uintptr_t)item);
+    RECT rect4{};
+    ext_006ACE40(item, &rect4, &rect3);
+    RECT rect5{};
+    ext_006ACE90(&rect4, &rect5);
+    if (call_PtInRect(&rect5, *pt) != 0) {
+        return 0x1a;
+    }
+    return 1;
+}
+} // namespace lift_006AB4F0
