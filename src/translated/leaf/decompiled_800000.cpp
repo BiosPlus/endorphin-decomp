@@ -2433,3 +2433,49 @@ extern int sub_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_valu
     return 0;
 }
 } // namespace lift_0080A9D0
+
+// [0x00803A20]
+namespace lift_00803A20 {
+// @name Heap::pop
+// @class Heap
+// @summary Pops the top of a 1-indexed binary heap using a comparator and sifts down.
+// @field Heap +0x00 int* data
+// @field Heap +0x08 int count
+// @field Heap +0x0C int(__cdecl*)(int,int) cmp
+struct Heap {
+    int* data;
+    int field_0x04;
+    int count;
+    int (__cdecl *cmp)(int, int);
+};
+
+extern int sub_00803A20(Heap* h) {
+    int n = h->count;
+    if (n < 1) return 0;
+    int* d = h->data;
+    int result = d[1];
+    d[1] = d[n];
+    h->count = n - 1;
+    int child = 2, parent = 1;
+    if (h->count >= 2) {
+        do {
+            int next = child + 1;
+            if (h->cmp(h->data[parent], h->data[child])) {
+                if (next > h->count) break;
+                if (h->cmp(h->data[parent], h->data[child + 1])) break;
+                child = next;
+            } else if (next <= h->count) {
+                if (h->cmp(h->data[child + 1], h->data[child])) child = next;
+            }
+            int* a = h->data;
+            int t = a[parent];
+            int u = a[child];
+            a[child] = t;
+            h->data[parent] = u;
+            parent = child;
+            child += child;
+        } while (child <= h->count);
+    }
+    return result;
+}
+} // namespace lift_00803A20

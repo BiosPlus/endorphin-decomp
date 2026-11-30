@@ -8,9 +8,12 @@
 // Recovered field layout for Heap:
 namespace lifted_layout {
 struct Heap_Fields {
-    // +0x0   uint32_t*                data  (evidence: 0x008039C0)
+    // +0x0   int*                     data  (evidence: 0x00803A20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t*                data  (evidence: 0x008039C0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  capacity  (evidence: 0x008039C0)
-    // +0x8   int32_t                  size  (evidence: 0x008039C0)
-    // +0xC   int (__cdecl*)(uint32_t, uint32_t) less  (evidence: 0x008039C0)
+    // +0x8   int                      count  (evidence: 0x00803A20) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  size  (evidence: 0x008039C0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   int(__cdecl*)(int,int)   cmp  (evidence: 0x00803A20) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int (__cdecl*)(uint32_t, uint32_t) less  (evidence: 0x008039C0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
