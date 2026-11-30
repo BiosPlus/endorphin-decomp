@@ -5265,3 +5265,41 @@ void fn_0057A280(void* self, uint32_t count, const void* src, void* ctx) {
     (void)&ext_006A6DD2;
 }
 } // namespace lift_0057A280
+
+// [0x00579FA0] sub_00579FA0 (155 bytes)
+namespace lift_00579FA0 {
+// Known callee 0x00557820: copyRecordVector_00557820
+extern void* ext_00557820(void* self, const void* other);
+// Known callee 0x00559680: destroyAndResetRange_00559680
+extern void ext_00559680(void* self, void* elem);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void);
+
+// @name copyConstructRecordVectorRange
+// @summary Copy-constructs 0x14-byte elements (uint32_t + 0x10-byte record vector) from [src, src_end) into dst, advancing both; on exception destroys already-constructed elements and rethrows. Returns the one-past-last dst cursor.
+// @field RecordElem +0x00 uint32_t field_0x00
+// @field RecordElem +0x04 uint8_t field_0x04 (0x10-byte vector sub-object, copy-constructed via ext_00557820)
+uint8_t* fn_00579FA0(uint8_t* src, uint8_t* src_end, uint8_t* dst, void* ctx) {
+    uint8_t* const dst_begin = dst;
+    uint8_t* cursor = dst;
+
+    try {
+        while (src != src_end) {
+            if (cursor != nullptr) {
+                *reinterpret_cast<uint32_t*>(cursor) = *reinterpret_cast<uint32_t*>(src);
+                ext_00557820(cursor + 0x04, src + 0x04);
+            }
+            src += 0x14;
+            cursor += 0x14;
+        }
+    } catch (...) {
+        for (uint8_t* p = dst_begin; p != cursor; p += 0x14) {
+            ext_00559680(ctx, p);
+        }
+        ext_006A6DD2();
+        throw;
+    }
+
+    return cursor;
+}
+} // namespace lift_00579FA0
