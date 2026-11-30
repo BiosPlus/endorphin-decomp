@@ -3199,3 +3199,48 @@ void* fn_007B2040() {
     return obj;
 }
 } // namespace lift_007B2040
+
+// [0x007BB560]
+namespace lift_007BB560 {
+// @name lookupTableInterpolate
+// @summary Binary-searches a table by int16 key and writes two interpolated doubles for the input value; returns 0, or -1 if out of range.
+
+int sub_007BB560(double* out1, double* out2, int v)
+{
+    if (v < 0 || v >= 0x3fa1)
+        return -1;
+
+    const uintptr_t base = 0x00AB1A48;  // mem_00AB1A48: 8-byte entries {float at +0, int16 key at +6}
+    const double k_half = 0.5;      // mem_00993828
+    const double k_scale = 0.0035;  // mem_00999B28
+    const double k_off = 0.01694;   // mem_00999B08
+
+    int lo = 0;
+    int hi = 0xa3;
+    int idx;
+    for (;;) {
+        int mid = (hi + lo) >> 1;
+        int key = *(int16_t*)(0x00AB1A4E + 8 * mid);
+        int diff = v - key;
+        if (diff > 0) {
+            lo = mid;
+        } else if (diff < 0) {
+            hi = mid;
+        } else {
+            idx = mid;
+            break;
+        }
+        if (hi - lo <= 1) {
+            idx = lo;
+            break;
+        }
+    }
+
+    int key = *(int16_t*)(0x00AB1A4E + 8 * idx);
+    int rel = v - key;
+    float f = *(float*)(base + 8 * idx);
+    *out1 = ((double)rel + k_half) * k_scale + (double)f;
+    *out2 = ((double)v + k_half) * k_scale + k_off;
+    return 0;
+}
+} // namespace lift_007BB560
