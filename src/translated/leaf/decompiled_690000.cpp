@@ -2844,3 +2844,38 @@ void fn_00693290(void* self, const char* text) {
                  true);
 }
 } // namespace lift_00693290
+
+// [0x00693340] sub_00693340 (165 bytes)
+namespace lift_00693340 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B5BCF4;
+extern int mem_00B5BCF0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticCtx_00693340
+// @class Unknown
+// @summary On first use, initializes a static context object at mem_00B5BCF0; then inserts a std::string built from name into the sorted vector at this+0x00 via ext_00475960 (a3 = true).
+// @field Unknown +0x00 void* field_0x00
+void fn_00693340(void* self, const char* name) {
+    if ((mem_00B5BCF4 & 1) == 0) {
+        mem_00B5BCF4 |= 1;
+        reinterpret_cast<void(__thiscall*)(void*)>(&ext_0067A670)(&mem_00B5BCF0);
+        *reinterpret_cast<DWORD*>(&mem_00B5BCF0) = 0x0098F0C4;
+    }
+
+    // MSVCP80 std::string ctor/dtor slots (0x924FE4 / 0x924FF4) are implicit in the
+    // std::string local below; referenced here for provenance only.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    std::string key(name);
+    void* ctx = &mem_00B5BCF0;
+    void* vec = *reinterpret_cast<void**>(self);
+    reinterpret_cast<bool(__thiscall*)(void*, const void*, const void*, bool)>(&ext_00475960)(
+        vec, &key, &ctx, true);
+}
+} // namespace lift_00693340
