@@ -3282,3 +3282,82 @@ void __fastcall fn_007257F0(void* self, void* /*edx*/) {
     ext_00725840(self, nullptr, arg0, arg1);
 }
 } // namespace lift_007257F0
+
+// [0x00728260] sub_00728260 (272 bytes)
+namespace lift_00728260 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+extern int mem_00AAD040;
+
+// Virtual slots on the writer object (byte offsets into its vtable).
+typedef void    (__thiscall* VtWrite)(void* self, const void* buf, uint32_t n); // vtbl +0x1c
+typedef uint8_t (__thiscall* VtBool)(void* self);                              // vtbl +0x2c
+typedef uint32_t (__thiscall* VtFlush)(void* self);                            // vtbl +0x30
+
+static inline void* vtSlot(void* obj, ptrdiff_t byteOff) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vtbl, byteOff);
+}
+
+// @name Unknown::writeFieldRecord_00728260
+// @class Unknown
+// @summary Writes a record (optional 'R' prefix and a 4-byte value, optionally big-endian) to the writer at +0x10 and updates the per-index tables; returns true on success, or reports "Field not opened" when no record is active.
+// @field Unknown +0x10 void* writer
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t bigEndian
+// @field Unknown +0x25c uint32_t recordCount
+// @field Unknown +0x260 uint32_t currentIndex
+// @field Unknown +0x26c uint32_t field_0x26c (stride 16, indexed by +0x260)
+// @field Unknown +0x270 uint32_t field_0x270 (stride 16, indexed by +0x260 + 0x27)
+// @field Unknown +0xef0 uint8_t field_0xef0 (embedded subobject, address only)
+uint8_t fn_00728260(void* self, uint32_t arg1) {
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0xef0;
+
+    if (static_cast<int32_t>(ext_006E7460(sub)) > -1) {
+        return 0;
+    }
+
+    void* writer = lift_field<void*>(self, 0x10);
+    if (reinterpret_cast<VtBool>(vtSlot(writer, 0x2c))(writer) == 0) {
+        return 0;
+    }
+
+    if (lift_field<uint32_t>(self, 0x25c) == 0) {
+        ext_006E7410(sub, 10, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD040)));
+        return 0;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        uint8_t prefix = 'R';
+        VtWrite write = reinterpret_cast<VtWrite>(vtSlot(writer, 0x1c));
+        write(writer, &prefix, 1);
+
+        if (lift_field<uint8_t>(self, 0x16) != 0) {
+            uint32_t be = ((arg1 & 0x000000FFu) << 24) |
+                          ((arg1 & 0x0000FF00u) << 8) |
+                          ((arg1 & 0x00FF0000u) >> 8) |
+                          ((arg1 & 0xFF000000u) >> 24);
+            write(writer, &be, 4);
+        } else {
+            write(writer, &arg1, 4);
+        }
+
+        uint32_t idx = lift_field<uint32_t>(self, 0x260);
+        lift_field<uint32_t>(self, static_cast<ptrdiff_t>(idx << 4) + 0x26c) += 1;
+        lift_field<uint32_t>(self, static_cast<ptrdiff_t>((idx + 0x27) << 4)) += arg1 + 5;
+    }
+
+    lift_field<uint32_t>(self, 0x25c) += 1;
+
+    if (reinterpret_cast<VtFlush>(vtSlot(writer, 0x30))(writer) == 0) {
+        return 1;
+    }
+
+    ext_006E7440(sub, 0xb);
+    return 0;
+}
+} // namespace lift_00728260
