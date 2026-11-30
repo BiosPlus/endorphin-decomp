@@ -2566,3 +2566,40 @@ void sub_006A3340(const uint8_t* src, uint8_t* dst, uint32_t* len) {
     *len = out_len;
 }
 } // namespace lift_006A3340
+
+// [0x006A7B00]
+namespace lift_006A7B00 {
+// @name findItemById
+// @summary Recursively searches a GWCCategoryItem tree for an item matching the given ID.
+
+extern uint32_t __thiscall ext_006ACFB0(void* self);
+extern int32_t __thiscall ext_006A7C10(void* self);
+extern void* __thiscall ext_006AF8E0(void* self, int32_t index);
+extern void* __cdecl ext_006AEC60(void);
+extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass);
+
+extern void* __thiscall fn_006A7B00(void* self, uint32_t targetId, void* item) {
+    if (ext_006ACFB0(item) == targetId) {
+        return item;
+    }
+
+    int32_t count = ext_006A7C10(item);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006AF8E0(item, i);
+        void* categoryClass = ext_006AEC60();
+        if (ext_006A63BE(child, categoryClass) != 0) {
+            void* found = fn_006A7B00(self, targetId, child);
+            if (found != nullptr) {
+                return found;
+            }
+        } else {
+            if (ext_006ACFB0(child) == targetId) {
+                return child;
+            }
+        }
+        count = ext_006A7C10(item);
+    }
+
+    return nullptr;
+}
+} // namespace lift_006A7B00
