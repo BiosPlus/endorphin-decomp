@@ -1688,3 +1688,47 @@ uint8_t __thiscall fn_00731A10(void* self, void* arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_00731A10
+
+// [0x0073C5C0]
+namespace lift_0073C5C0 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern void __thiscall ext_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::readIndexedEntriesToTarget
+// @class Unknown
+// @summary Reads indexed entries from the subobject at +0xac/+4 for key 0xaae000 and populates target object arrays.
+// @field Unknown +0xac void* field_0xac
+extern bool __thiscall fn_0073C5C0(void* self, void* target) {
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xac);
+    if (!ext_00726770(sub + 4, 0xaae000u)) {
+        return true;
+    }
+
+    int32_t count = static_cast<int32_t>(ext_00726900(lift_field<uint8_t*>(self, 0xac) + 4));
+    if (count > 0) {
+        ext_006D7ED0(target, -1, -1, -1);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t val = ext_00726AE0(lift_field<uint8_t*>(self, 0xac) + 4);
+            if (val >= 0) {
+                ext_006D80B0(target, val, -1);
+            } else {
+                int32_t sign = val >> 31;
+                int32_t idx = static_cast<int32_t>((static_cast<uint32_t>(val ^ sign) - static_cast<uint32_t>(sign)) - 1u);
+                ext_006D80B0(target, idx, -1);
+                ext_006D80A0();
+                if (i < count - 1) {
+                    ext_006D7ED0(target, -1, -1, -1);
+                }
+            }
+        }
+    }
+
+    ext_00726840(lift_field<uint8_t*>(self, 0xac) + 4);
+    return true;
+}
+} // namespace lift_0073C5C0
