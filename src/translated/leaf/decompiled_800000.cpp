@@ -3857,3 +3857,105 @@ extern uint32_t fn_0080B210(const char* xmlStr, uint8_t** outBuf, uint32_t* outL
     return 0;
 }
 } // namespace lift_0080B210
+
+// [0x008033C0]
+namespace lift_008033C0 {
+// @name fn_008033C0
+// @summary Selects a solver vtable based on field_0x18, runs virtual setup/solve steps, and invokes sub_008028B0 and sub_008029A0.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x0C int32_t field_0x0c
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C void* field_0x1c
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x30 float* field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x40 const float* field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 const float* field_0x48
+// @field Unknown +0x4C const float* field_0x4c
+
+
+extern void* mem_0099ECE4;
+extern void* mem_0099ED0C;
+
+extern void __thiscall ext_008028B0(void* self, void* a1, const float* a2, const int* a3, const int* a4, int32_t a5, int32_t a6);
+extern void __thiscall ext_008029A0(void* self, float* dst, const float* src2, const float* mat, const float* vec,
+                                    const int* idx5, const int* idx6, int32_t count7, int32_t count8,
+                                    int32_t start9, int32_t end10, int32_t stride11);
+
+struct LocalSolver_008033C0 {
+    void** vtable;
+    uint8_t data[0x30];
+};
+
+void __thiscall fn_008033C0(void* self, const int* arg1, int32_t arg2, const int* arg3, int32_t arg4, void* arg5) {
+    LocalSolver_008033C0 local_44;
+    LocalSolver_008033C0 local_10;
+    local_44.vtable = reinterpret_cast<void**>(&mem_0099ECE4);
+    local_10.vtable = reinterpret_cast<void**>(&mem_0099ED0C);
+
+    LocalSolver_008033C0* solver = (lift_field<int32_t>(self, 0x18) == 2) ? &local_10 : &local_44;
+
+    void* obj_28 = lift_field<void*>(self, 0x28);
+    void** vt_28 = *reinterpret_cast<void***>(obj_28);
+    reinterpret_cast<void(__thiscall*)(void*, const float*, void*, const int*, int32_t, int32_t)>(vt_28[6])(
+        obj_28,
+        lift_field<const float*>(self, 0x48),
+        lift_field<void*>(self, 0x24),
+        arg3,
+        arg4,
+        lift_field<int32_t>(self, 0x00));
+
+    reinterpret_cast<void(__thiscall*)(void*, int32_t, void*, void*)>(solver->vtable[0])(
+        solver,
+        arg4,
+        lift_field<void*>(self, 0x1C),
+        arg5);
+
+    reinterpret_cast<void(__thiscall*)(void*, const float*, const float*, void*, const float*,
+                                       const int*, const int*, int32_t, int32_t, int32_t)>(solver->vtable[2])(
+        solver,
+        lift_field<const float*>(self, 0x4C),
+        lift_field<const float*>(self, 0x48),
+        lift_field<void*>(self, 0x44),
+        lift_field<const float*>(self, 0x40),
+        arg1,
+        arg3,
+        arg2,
+        arg4,
+        lift_field<int32_t>(self, 0x00));
+
+    reinterpret_cast<void(__thiscall*)(void*)>(solver->vtable[3])(solver);
+
+    const float* val_4c = lift_field<const float*>(self, 0x4C);
+    reinterpret_cast<void(__thiscall*)(void*, const float*, const float*)>(solver->vtable[4])(
+        solver, val_4c, val_4c);
+
+    obj_28 = lift_field<void*>(self, 0x28);
+    vt_28 = *reinterpret_cast<void***>(obj_28);
+    reinterpret_cast<void(__thiscall*)(void*)>(vt_28[8])(obj_28);
+
+    ext_008028B0(self,
+                 lift_field<void*>(self, 0x34),
+                 lift_field<const float*>(self, 0x4C),
+                 arg3,
+                 arg1,
+                 arg4,
+                 arg2);
+
+    ext_008029A0(self,
+                 lift_field<float*>(self, 0x30),
+                 lift_field<const float*>(self, 0x40),
+                 lift_field<const float*>(self, 0x48),
+                 lift_field<const float*>(self, 0x4C),
+                 arg3,
+                 arg1,
+                 arg4,
+                 arg2,
+                 lift_field<int32_t>(self, 0x04),
+                 lift_field<int32_t>(self, 0x0C),
+                 lift_field<int32_t>(self, 0x00));
+}
+} // namespace lift_008033C0
