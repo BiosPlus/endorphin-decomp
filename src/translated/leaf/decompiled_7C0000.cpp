@@ -5727,3 +5727,99 @@ extern void* __cdecl sub_007C8A80(void* owner, uint32_t axis_mask, int32_t count
     return obj;
 }
 } // namespace lift_007C8A80
+
+// [0x007CDC00]
+namespace lift_007CDC00 {
+// @name sub_007CDC00
+// @summary Zeroes padding elements up to 4-element alignment across buffer arrays and updates counts/offsets.
+// @field Self +0x00 float* field_0x00
+// @field Self +0x04 int32_t field_0x04
+// @field Self +0x10 float* field_0x10
+// @field Self +0x14 int32_t field_0x14
+// @field Self +0x1c float* field_0x1c
+// @field Self +0x20 int32_t field_0x20
+// @field Self +0x28 float* field_0x28
+// @field Self +0x2c int32_t field_0x2c
+// @field Self +0x34 float* field_0x34
+// @field Self +0x38 int32_t field_0x38
+// @field Self +0x40 float* field_0x40
+// @field Self +0x44 int32_t field_0x44
+// @field Self +0x4c float* field_0x4c
+// @field Self +0x50 int32_t field_0x50
+// @field Self +0x5c int32_t field_0x5c
+// @field Self +0x64 int32_t* field_0x64
+// @field Self +0x68 int32_t field_0x68
+// @field Self +0x70 int32_t* field_0x70
+// @field Self +0x74 int32_t field_0x74
+// @field Self +0x7c int32_t* field_0x7c
+// @field Self +0x80 int32_t field_0x80
+// @field Self +0x88 int32_t* field_0x88
+// @field Self +0x8c int32_t field_0x8c
+// @field Self +0xa4 int32_t field_0xa4
+// @field Self +0xac int32_t field_0xac
+// @field Self +0xb0 int32_t field_0xb0
+// @field Self +0xb4 int32_t field_0xb4
+
+
+void __cdecl sub_007CDC00(void* self_ptr, uint32_t count) {
+    uint8_t* self = reinterpret_cast<uint8_t*>(self_ptr);
+    uint32_t rem = count & 3u;
+    uint32_t aligned = rem ? (count - rem + 4u) : count;
+
+    if (count != aligned) {
+        const ptrdiff_t ptr_offsets[6] = {0x10, 0x1c, 0x28, 0x34, 0x40, 0x4c};
+        const ptrdiff_t idx_offsets[6] = {0x14, 0x20, 0x2c, 0x38, 0x44, 0x50};
+
+        for (uint32_t i = count; i != aligned; ++i) {
+            int32_t base0 = lift_field<int32_t>(self, 0x04) + static_cast<int32_t>(i);
+            float* buf0 = lift_field<float*>(self, 0x00);
+            int32_t row_base = base0 << 4;
+            for (int32_t c = 0; c < 3; ++c) {
+                int32_t idx = row_base + c;
+                buf0[idx] = 0.0f;
+                buf0[idx + 4] = 0.0f;
+                buf0[idx + 8] = 0.0f;
+                buf0[idx + 12] = 0.0f;
+            }
+
+            for (int k = 0; k < 6; ++k) {
+                int32_t idx = lift_field<int32_t>(self, idx_offsets[k]) + static_cast<int32_t>(i);
+                float* buf = lift_field<float*>(self, ptr_offsets[k]);
+                buf[idx] = 0.0f;
+            }
+        }
+    }
+
+    int32_t a68 = lift_field<int32_t>(self, 0x68);
+    int32_t* p64 = lift_field<int32_t*>(self, 0x64);
+
+    lift_field<int32_t>(self, 0x04) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x14) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x20) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x2c) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x38) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x44) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x50) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0x5c) += 1;
+
+    p64[a68] = static_cast<int32_t>(count);
+
+    int32_t* p88 = lift_field<int32_t*>(self, 0x88);
+    int32_t a8c = lift_field<int32_t>(self, 0x8c);
+    lift_field<int32_t>(self, 0x68) += 1;
+    p88[a8c] += static_cast<int32_t>(aligned);
+
+    int32_t* p7c = lift_field<int32_t*>(self, 0x7c);
+    int32_t a80 = lift_field<int32_t>(self, 0x80);
+    p7c[a80] += static_cast<int32_t>(count);
+
+    int32_t* p70 = lift_field<int32_t*>(self, 0x70);
+    int32_t a74 = lift_field<int32_t>(self, 0x74);
+    p70[a74] += 1;
+
+    lift_field<int32_t>(self, 0xb4) += static_cast<int32_t>(aligned);
+    lift_field<int32_t>(self, 0xac) += static_cast<int32_t>(count);
+    lift_field<int32_t>(self, 0xb0) += static_cast<int32_t>(count);
+    lift_field<int32_t>(self, 0xa4) += 1;
+}
+} // namespace lift_007CDC00
