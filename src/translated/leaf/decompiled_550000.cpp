@@ -6083,3 +6083,74 @@ int __thiscall fn_0055E490(void* self, void** out1, int32_t* out2, void* arg) {
     return (*out1 != nullptr && r != 0) ? 1 : 0;
 }
 } // namespace lift_0055E490
+
+// [0x00556DD0] sub_00556DD0 (216 bytes)
+namespace lift_00556DD0 {
+// Known callee 0x005539B0: GetByteTableEntryOrZero (thiscall, one stack arg, ret 4)
+extern uint8_t ext_005539B0(void* self, DWORD index);
+// Known callee 0x005539D0: ReadFloatTripleOrZero (thiscall, returns float in st0)
+extern float ext_005539D0(const void* self, DWORD index);
+// Known callee 0x005539F0: GetDwordTableEntryOrZero (__thiscall, 1 stack arg)
+extern DWORD ext_005539F0(void* self, DWORD index);
+// Known callee 0x00553A10: SetFloatAndFlagAt (__thiscall-style, ret 8)
+extern void ext_00553A10(void* self, DWORD index, float value);
+// Known callee 0x00553A30: SetIndexedSlot (owning class not yet identified)
+extern void ext_00553A30(void* self, DWORD index, DWORD value);
+// Known callee 0x005568E0: sub_005568E0 (auto-lifted clone of 0x00501140, ValidatedCursorAdvance_00501140)
+extern void* ext_005568E0(void* self, DWORD arg);
+
+// .rdata constants used by the original asm
+extern const double mem_00957788; // 2*pi  (6.283185307179586)
+extern const double mem_00957588; // pi    (3.141592653589793)
+extern const double mem_00955090; // 2*pi as float-widened (6.2831854820251465)
+extern const double mem_00957780; // -pi   (-3.141592653589793)
+
+// @name SetWrappedAngleTriple
+// @summary Writes three floats (a3..a5) to out, then for each index 0..2 looks up a table entry via ext_ helpers and wraps out[i] into [-pi, pi) with a matching SetIndexedSlot adjustment; always calls SetFloatAndFlagAt per index; returns out.
+// Owner of `self` is not yet identified, so no @class is given. `self` is only passed to ext_ helpers,
+// so no direct field offsets are accessed and no @field lines are emitted.
+float* fn_00556DD0(void* self, float* out, DWORD a2, float a3, float a4, float a5) {
+    out[0] = a3;
+    out[1] = a4;
+    out[2] = a5;
+
+    // Original code stored a2 into the a1 stack slot and passed that slot's address.
+    DWORD arg_slot = a2;
+    void* p = ext_005568E0(self, static_cast<DWORD>(reinterpret_cast<uintptr_t>(&arg_slot)));
+    if (p == nullptr) {
+        return out;
+    }
+
+    for (DWORD i = 0; i <= 2; ++i) {
+        if (ext_005539B0(p, i) != 0) {
+            const float f = ext_005539D0(p, i);
+            const DWORD d = ext_005539F0(p, i);
+
+            // t = (float)((double)(int32)d * 2pi); out[i] = (float)(t + out[i])
+            const float t = static_cast<float>(static_cast<double>(static_cast<int32_t>(d)) * mem_00957788);
+            out[i] = static_cast<float>(static_cast<double>(t) + static_cast<double>(out[i]));
+
+            // x = out[i] - f (kept at extended precision, as on the x87 stack)
+            const double x = static_cast<double>(out[i]) - static_cast<double>(f);
+
+            DWORD dd = d;
+            if (!(x >= mem_00957588)) {
+                // x < pi: wrap upward only when x < -pi
+                if (x < mem_00957780) {
+                    dd = d + 1;
+                    ext_00553A30(p, i, dd);
+                    out[i] = static_cast<float>(static_cast<double>(out[i]) + mem_00955090);
+                }
+            } else {
+                // x >= pi: wrap downward
+                dd = d - 1;
+                ext_00553A30(p, i, dd);
+                out[i] = static_cast<float>(static_cast<double>(out[i]) - mem_00955090);
+            }
+        }
+        ext_00553A10(p, i, out[i]);
+    }
+
+    return out;
+}
+} // namespace lift_00556DD0
