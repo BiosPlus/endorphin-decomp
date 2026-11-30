@@ -4970,3 +4970,78 @@ void* __thiscall fn_0078D260(void* self, int32_t count1, int32_t count2) {
     return self;
 }
 } // namespace lift_0078D260
+
+// [0x0078A090] sub_0078A090 (272 bytes)
+namespace lift_0078A090 {
+// Known callee 0x0078A1A0: ScanForClassAfterIndex (Scans a NUL-terminated string from start+1 and returns the index of the first char mapped to the stop class, or -1 on NUL or a fail-class char.)
+extern int ext_0078A1A0(const char* str, int start);
+extern int mem_0092531C;
+
+// @name scanDelimitedToken_0078A090
+// @summary Scans a token from src: skips leading whitespace, copies a quoted run (setting *flag when it is empty), stops at '@', ':' or ',' (echoed to outChar), at a newline/CR, or at whitespace after a token (resolved via ScanForClassAfterIndex). Stores the start/end indices in outStart/outEnd and returns the stop index.
+int fn_0078A090(void* self, const char* src, int* outStart, int* outEnd, char* outChar, uint8_t* flag) {
+    (void)self;  // ecx is only forwarded in the original; no field access.
+    auto isspace_fn = reinterpret_cast<int (*)(int)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092531C)));
+
+    int state = 0;     // local byte [esp+0x13]: 1 once a non-space char has been seen
+    int result = 0;    // edi
+    int i = 0;         // esi
+    bool cont = true;  // bl
+
+    *outStart = 0;
+    *outEnd = -1;
+    *flag = 0;
+
+    while (cont) {
+        char c = src[i];
+        if (c == '@' || c == ':' || c == ',') {
+            result = i;
+            *outChar = c;
+            cont = false;
+        } else if (c == '"') {
+            ++i;
+            *outStart = i;
+            char a = src[i];
+            while (a != '"' && a != '\0') {
+                a = src[i + 1];
+                ++i;
+                if (a == '"') {
+                    break;
+                }
+            }
+            *outEnd = i;
+            if (*outStart == i) {
+                *flag = 1;
+            }
+            state = 0;
+        } else if (c == '\n' || c == '\r') {
+            result = i;
+            *outChar = ' ';
+            cont = false;
+        } else if (isspace_fn(static_cast<int>(c)) == 0) {
+            state = 1;
+        } else if (state != 1) {
+            result = i;
+            *outChar = ' ';
+            cont = false;
+        } else {
+            int r = ext_0078A1A0(src, i);
+            if (r == -1) {
+                result = i;
+                *outChar = ' ';
+            } else {
+                result = r;
+                *outChar = ':';
+            }
+            cont = false;
+        }
+        ++i;
+    }
+
+    if (*outEnd == -1) {
+        *outEnd = result;
+    }
+    return result;
+}
+} // namespace lift_0078A090
