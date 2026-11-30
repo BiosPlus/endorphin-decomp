@@ -6099,3 +6099,112 @@ extern void** __fastcall fn_004A1320(char* self, void* /*edx*/, void** out, void
     return out;
 }
 } // namespace lift_004A1320
+
+// [0x004A22A0] sub_004A22A0 (357 bytes)
+namespace lift_004A22A0 {
+extern void ext_004A1390(void* self);
+extern void ext_00427A60(void* self);
+extern void* ext_0049FF90(void* self);
+extern void* ext_004A1A40(void* self, void* node);
+extern void* ext_004A17C0(void* self, void* arg1, void* arg2, void* arg3);
+extern uint32_t ext_0049D0F0(void* self, uint32_t n);
+extern void ext_0049F8D0(void* self);
+
+extern void* mem_00924FC0;
+extern void* mem_00925134;
+
+[[noreturn]] inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    std::abort();
+}
+
+struct CheckedVecIter {
+    void* owner;  // +0x00
+    void* cur;    // +0x04
+    void* end;    // +0x08
+};
+
+// @name NMData::State::insertNamedRange_004A22A0
+// @class Unknown
+// @summary Clears self's list, then for each slot in a's vector range whose node name matches `name` (or any node if name is NULL), loads an NMData::State from the node, inserts a new list node into self's list head, and bumps self's counter.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x28 void* field_0x28
+// @field NodeEntry +0x04 basic_string name
+void __cdecl fn_004A22A0(void* a, void* self, const char* name) {
+    ext_004A1390(self);
+
+    uint8_t* const av = static_cast<uint8_t*>(a);
+    void* const vec = av + 0x24;
+
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(av, 0x28)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        invalid_parameter_noinfo();
+    }
+
+    CheckedVecIter it1{vec, vec, lift_field<void*>(av, 0x28)};
+    ext_00427A60(&it1);
+
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x4)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        invalid_parameter_noinfo();
+    }
+
+    CheckedVecIter it2{vec, vec, lift_field<void*>(vec, 0x4)};
+    for (;;) {
+        ext_00427A60(&it2);
+
+        void* const owner = it1.cur;
+        if (!owner || owner != it2.cur) {
+            invalid_parameter_noinfo();
+        }
+
+        void* const p = it1.end;
+        if (reinterpret_cast<uintptr_t>(p) >= reinterpret_cast<uintptr_t>(it2.end)) {
+            break;
+        }
+
+        if (!owner) {
+            invalid_parameter_noinfo();
+        }
+        if (reinterpret_cast<uintptr_t>(p) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(owner, 0x8))) {
+            invalid_parameter_noinfo();
+        }
+
+        void* const node = *static_cast<void**>(p);
+        bool match = (name == nullptr);
+        if (!match) {
+            auto eq_fn = *reinterpret_cast<bool (**)(void*, const char*)>(&mem_00924FC0);
+            match = eq_fn(static_cast<uint8_t*>(node) + 0x4, name);
+        }
+
+        if (match) {
+            alignas(16) uint8_t temp[0x138];
+            ext_0049FF90(temp);
+            ext_004A1A40(temp, node);
+
+            void* const head = lift_field<void*>(self, 0x4);
+            void* const prev = lift_field<void*>(head, 0x4);
+            void* const new_node = ext_004A17C0(self, head, prev, temp);
+
+            ext_0049D0F0(self, 1);
+
+            lift_field<void*>(head, 0x4) = new_node;
+            void* const node_prev = lift_field<void*>(new_node, 0x4);
+            *static_cast<void**>(node_prev) = new_node;
+
+            ext_0049F8D0(temp);
+        }
+
+        void* const cur_owner = it1.cur;
+        if (reinterpret_cast<uintptr_t>(p) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(cur_owner, 0x8))) {
+            invalid_parameter_noinfo();
+        }
+        it1.end = static_cast<uint8_t*>(p) + 0x4;
+        it2.owner = vec;
+        it2.cur = vec;
+        it2.end = lift_field<void*>(vec, 0x8);
+    }
+}
+} // namespace lift_004A22A0

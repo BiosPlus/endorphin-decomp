@@ -8,6 +8,6 @@
 // Recovered field layout for NodeEntry:
 namespace lifted_layout {
 struct NodeEntry_Fields {
-    // +0x4   basic_string             name  (evidence: 0x004A1100)
+    // +0x4   basic_string             name  (evidence: 0x004A1100, 0x004A22A0)
 };
 } // namespace lifted_layout
