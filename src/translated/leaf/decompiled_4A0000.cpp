@@ -5582,3 +5582,64 @@ void fn_004A6180(void* self) {
     lift_field<uint8_t>(self, 0x2c8) = 0;
 }
 } // namespace lift_004A6180
+
+// [0x004A5AF0] Unknown::rebuildSubobjects_004A5AF0 (239 bytes)
+namespace lift_004A5AF0 {
+// Thiscall callee 0x006A5C62 (thunk_MFC80_ord_762): cdecl, one size argument; returns allocated pointer.
+extern void* ext_006A5C62(uint32_t size);
+// Thiscall callee 0x0048EFF0 (sub_0048EFF0): this = new object, 2 stack args.
+extern void* ext_0048EFF0(void* self, void* arg0, uint32_t arg1);
+// Callee 0x00594000 (sub_00594000): returns a global value that the caller dereferences as a pointer.
+extern void* ext_00594000(void);
+// Thiscall callee 0x0048F980 (sub_0048F980): this = new object, 2 stack args; returns the object.
+extern void* ext_0048F980(void* self, void* arg0, uint32_t arg1);
+
+// @name Unknown::rebuildSubobjects_004A5AF0
+// @class Unknown
+// @summary Allocates and builds two subobjects, replacing the ones held at +0x2B0 and +0x2B4 (deleting each old one through its vtable slot 0).
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x25C void* field_0x25c
+// @field Unknown +0x2AC uint32_t field_0x2ac
+// @field Unknown +0x2B0 void* field_0x2b0
+// @field Unknown +0x2B4 void* field_0x2b4
+void fn_004A5AF0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    // First subobject (0x38 bytes), built from +0x25C and +0x258.
+    void* fresh1 = ext_006A5C62(0x38);
+    void* obj1 = nullptr;
+    if (fresh1 != nullptr) {
+        uint32_t f258 = lift_field<uint32_t>(self, 0x258);
+        obj1 = ext_0048EFF0(fresh1, base + 0x25C, f258);
+    }
+
+    void*& slot1 = lift_field<void*>(self, 0x2B0);
+    void* old1 = slot1;
+    if (obj1 != old1 && old1 != nullptr) {
+        void** vtbl = *static_cast<void***>(old1);
+        using DeleteFn = void (*)(void*, int);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old1, 1);
+    }
+    slot1 = obj1;
+
+    // Second subobject (0x34 bytes), built from a pointer derived from the global and +0x2AC.
+    void* fresh2 = ext_006A5C62(0x34);
+    void* obj2 = nullptr;
+    if (fresh2 != nullptr) {
+        void* g = ext_00594000();
+        void* p = lift_field<void*>(g, 0x26C);
+        void* arg0 = (p != nullptr) ? static_cast<uint8_t*>(p) + 0x08 : nullptr;
+        uint32_t f2ac = lift_field<uint32_t>(self, 0x2AC);
+        obj2 = ext_0048F980(fresh2, arg0, f2ac);
+    }
+
+    void*& slot2 = lift_field<void*>(self, 0x2B4);
+    void* old2 = slot2;
+    if (obj2 != old2 && old2 != nullptr) {
+        void** vtbl = *static_cast<void***>(old2);
+        using DeleteFn = void (*)(void*, int);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old2, 1);
+    }
+    slot2 = obj2;
+}
+} // namespace lift_004A5AF0
