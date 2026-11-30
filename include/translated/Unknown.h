@@ -201,6 +201,7 @@ struct Unknown_Fields {
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str0  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   char*                    str_data  (evidence: 0x00726030) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t* field_0x00 (pointer to range-holder struct)  (evidence: 0x0067A670, 0x0067F8F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* in_p0 (arg2 dword 0: pointer to first struct)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* first first        sub-object  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x0
@@ -520,6 +521,7 @@ struct Unknown_Fields {
     // +0x4   std::string              str0  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              strField_04  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              strMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  str_len  (evidence: 0x00726030) // CONFLICT: multiple definitions at +0x4
     // +0x4   const char*              str_ptr  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* in_p1 (arg2 dword 1: pointer to second struct)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* second second      sub-object  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x4
@@ -1951,6 +1953,7 @@ struct Unknown_Fields {
     // +0x4C  uint8_t                  subobj_0x4c  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  <object>                 subobject_0x4c  (evidence: 0x006F9CD0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  float*                   tab4c  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  void*                    target_str  (evidence: 0x00726030) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  void* field_0x4c (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  int32_t                  value_4c  (evidence: 0x004C2410) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint32_t field_0x4c (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x4C

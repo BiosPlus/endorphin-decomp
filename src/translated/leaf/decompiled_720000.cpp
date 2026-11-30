@@ -3987,3 +3987,66 @@ void fn_00722A50(double* out, const double* a, const double* b, const double* c)
     *out = ext_00722660(av, *c, *b);
 }
 } // namespace lift_00722A50
+
+// [0x00726030] sub_00726030 (336 bytes)
+namespace lift_00726030 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0; the value is used as a data pointer.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string and returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006BA0C0: callWithTempCString (Builds a temporary from the C string arg3, forwards (arg1, arg2, temp), returns arg1.)
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (Conditionally copies from arg into this; returns this.)
+extern void* ext_006B9E60(void* self, void* arg);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970; destructor-style teardown of its object.)
+extern void ext_006B9D70(void* self);
+// Constant C string "?|/?*"
+extern int mem_00AACFD4;
+
+// Reinterpret a 32-bit pointer value returned by an int32_t-typed getter as a byte pointer.
+static inline uint8_t* lift_ptr(int32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::buildXorMixedString_00726030
+// @class Unknown
+// @summary Seeds a string from the first char of the argument XOR 0x40, then for i in [1,n) appends (self[i-1] ^ arg[i] ^ key[i % key.len]) where key is the string "?|/?*".
+// @field Unknown +0x00 char* str_data
+// @field Unknown +0x04 int32_t str_len
+// @field Unknown +0x4c void* target_str
+void fn_00726030(void* args) {
+    // Temporary string objects (X = key "?|/?*", Y = per-iteration temp). Sized to the original frame slots.
+    alignas(8) uint8_t x_str[0x4c];
+    alignas(8) uint8_t y_str[0x4c];
+    uint8_t ch[2] = {0, 0};
+    uint8_t seed[2] = {0, 0};
+
+    // Target string object lives inside the argument block at +0x4c.
+    void* const target = lift_field<void*>(args, 0x4c);
+
+    ext_006B9D80(x_str, reinterpret_cast<const char*>(&mem_00AACFD4));  // X = "?|/?*"
+    const int32_t n = ext_006B99C0(args);                               // arg length
+    const int32_t key_len = ext_006B99C0(x_str);                        // key length
+
+    seed[0] = static_cast<uint8_t>(*lift_ptr(ext_006E7460(args)) ^ 0x40);
+    ext_006B9EC0(target, reinterpret_cast<const char*>(seed));
+
+    for (int32_t i = 1; i < n; ++i) {
+        const uint8_t key_ch = lift_ptr(ext_006E7460(x_str))[i % key_len];
+        const uint8_t arg_ch = lift_ptr(ext_006E7460(args))[i];
+        const uint8_t prev_ch = lift_ptr(ext_006E7460(target))[i - 1];
+        ch[0] = static_cast<uint8_t>(prev_ch ^ arg_ch ^ key_ch);
+        ch[1] = 0;
+        ext_006BA0C0(y_str, target, reinterpret_cast<const char*>(ch));
+        ext_006B9E60(target, y_str);
+        ext_006B9D70(y_str);
+    }
+
+    ext_006B9D70(x_str);
+    ext_006B9D70(args);
+}
+} // namespace lift_00726030
