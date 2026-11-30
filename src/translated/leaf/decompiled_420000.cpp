@@ -5424,3 +5424,59 @@ void* fn_0042EA90(void* outCString, void* pDC, void* inCString, int32_t maxWidth
     return outCString;
 }
 } // namespace lift_0042EA90
+
+// [0x004237D0] sub_004237D0 (204 bytes)
+namespace lift_004237D0 {
+extern void __thiscall ext_006A617E(void* self, int point_size, void* face_name, void* dc);
+extern void* __cdecl ext_006639E0(void* out, const char* path);
+extern void __thiscall ext_006A5F50(void* self, const char* text);
+
+extern int mem_0093A0C0;
+extern int mem_0093A0B0;
+extern void* mem_00925694;
+extern void* mem_00924300;
+extern int mem_00ACD374;
+extern void* mem_00924FD0;
+extern void* mem_00924FF4;
+extern void* mem_00924FF0;
+
+// @name Dialog::initFontAndTitle_004237D0
+// @class Dialog
+// @summary Initializes a font on a control via SendMessageA(WM_SETFONT) and sets a child control's window text using a prefix + filename.
+// @field Dialog +0xBC CString field_0xBC
+// @field Dialog +0xD4 CFont field_0xD4
+// @field Dialog +0xDC CWnd field_0xDC
+// @field Dialog +0xFC HWND field_0xFC
+extern void __thiscall fn_004237D0(void* self) {
+    using SendMessageFn = int(__stdcall*)(void*, unsigned int, void*, int);
+    using GetCStringFn = const char*(__thiscall*)(void*);
+    using StrConcatFn = void*(__cdecl*)(void*, const void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using StrCStrFn = const char*(__thiscall*)(const void*);
+
+    void* font_obj = static_cast<unsigned char*>(self) + 0xD4;
+    int face_name = mem_0093A0C0;
+    int point_size = mem_0093A0B0;
+    ext_006A617E(font_obj, point_size, reinterpret_cast<void*>(static_cast<uintptr_t>(face_name)), nullptr);
+
+    void* hfont = nullptr;
+    if (font_obj != nullptr) {
+        hfont = lift_field<void*>(font_obj, 0x4);
+    }
+
+    void* hwnd = lift_field<void*>(self, 0xFC);
+    (*reinterpret_cast<SendMessageFn*>(&mem_00925694))(hwnd, 0x30, hfont, 1);
+
+    const char* path = (*reinterpret_cast<GetCStringFn*>(&mem_00924300))(static_cast<unsigned char*>(self) + 0xBC);
+
+    alignas(8) unsigned char filename_str[0x1C];
+    alignas(8) unsigned char title_str[0x1C];
+    void* filename_ptr = ext_006639E0(filename_str, path);
+    (*reinterpret_cast<StrConcatFn*>(&mem_00924FD0))(title_str, &mem_00ACD374, filename_ptr);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(filename_str);
+
+    const char* title_cstr = (*reinterpret_cast<StrCStrFn*>(&mem_00924FF0))(title_str);
+    ext_006A5F50(static_cast<unsigned char*>(self) + 0xDC, title_cstr);
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(title_str);
+}
+} // namespace lift_004237D0

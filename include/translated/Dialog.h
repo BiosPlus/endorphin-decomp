@@ -11,7 +11,11 @@ struct Dialog_Fields {
     // +0x78  CString                  field_0x78  (evidence: 0x00449D30)
     // +0x88  void*                    field_0x88  (evidence: 0x00416E00)
     // +0x8C  CWnd                     edit_1  (evidence: 0x00416E00)
+    // +0xBC  CString                  field_0xBC  (evidence: 0x004237D0)
+    // +0xD4  CFont                    field_0xD4  (evidence: 0x004237D0)
+    // +0xDC  CWnd                     field_0xDC  (evidence: 0x004237D0)
     // +0xE0  CWnd                     edit_2  (evidence: 0x00416E00)
+    // +0xFC  HWND                     field_0xFC  (evidence: 0x004237D0)
     // +0x154 void*                    checkbox_hwnd  (evidence: 0x00416E00)
     // +0x1DC CWnd                     edit_3  (evidence: 0x00416E00)
 };
