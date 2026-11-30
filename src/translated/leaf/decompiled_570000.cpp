@@ -4813,3 +4813,88 @@ void __stdcall fn_00574E60(void* os, StdStringArg name, int32_t tag) {
     slot_as<StringDtorFn>(mem_00924FF4)(&name);
 }
 } // namespace lift_00574E60
+
+// [0x005771F0] sub_005771F0 (184 bytes)
+namespace lift_005771F0 {
+// Known callee 0x00427A60: advanceIteratorUntilMatch (checked vector iterator advance, __thiscall)
+extern void __thiscall ext_00427A60(void* self);
+// IAT slot: MSVCR80!_invalid_parameter_noinfo (called through the slot on bounds/null failures)
+extern void* mem_00925134;
+// IAT slot: MSVCP80 operator==(const std::string&, const std::string&) (__cdecl)
+extern void* mem_00924FC4;
+// Global std::string operand passed by address (push 0x00B3D4AC)
+extern uint8_t mem_00B3D4AC;
+
+static inline uintptr_t addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+// @name CountRangeElementsEqualToConstant
+// @summary Walks a checked vector range (begin/end via the iterator advance helper) and returns how many element strings (element->+4) compare equal to the global std::string at 0x00B3D4AC.
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x2C uint8_t* field_0x2C
+uint32_t __stdcall fn_005771F0(uint8_t* self) {
+    using InvalidFn = void (*)();
+    using StrEqFn = bool (__cdecl*)(const std::string&, const std::string&);
+
+    InvalidFn invalid_parameter = *reinterpret_cast<InvalidFn*>(&mem_00925134);
+    StrEqFn str_eq = *reinterpret_cast<StrEqFn*>(&mem_00924FC4);
+    const std::string& constant = *reinterpret_cast<const std::string*>(&mem_00B3D4AC);
+
+    uint8_t* V = self + 0x24;                                  // esi
+    uint8_t* first = *reinterpret_cast<uint8_t**>(V + 0x4);    // edi (V+4)
+    uint32_t count = 0;
+
+    if (addr(first) > addr(*reinterpret_cast<uint8_t**>(V + 0x8))) {
+        invalid_parameter();
+    }
+
+    // Iterator 1: { container, cursor, current element }; set up once, reused across loop passes.
+    void* it1[3] = { V, V, first };
+    uint8_t* edi = first;
+
+    for (;;) {
+        it1[2] = edi;
+        ext_00427A60(it1);
+
+        uint8_t* last = *reinterpret_cast<uint8_t**>(V + 0x8);
+        if (addr(first) > addr(last)) {
+            invalid_parameter();
+        }
+
+        // Iterator 2: { container, cursor, end }, rebuilt each pass.
+        void* it2[3] = { V, V, last };
+        ext_00427A60(it2);
+
+        uint8_t* ebx = reinterpret_cast<uint8_t*>(it1[1]);
+        if (ebx == nullptr || ebx != reinterpret_cast<uint8_t*>(it2[1])) {
+            invalid_parameter();
+        }
+
+        edi = reinterpret_cast<uint8_t*>(it1[2]);
+        if (addr(edi) >= addr(reinterpret_cast<uint8_t*>(it2[2]))) {
+            break;
+        }
+
+        if (ebx == nullptr) {
+            invalid_parameter();
+        }
+        if (addr(edi) >= addr(*reinterpret_cast<uint8_t**>(ebx + 0x8))) {
+            invalid_parameter();
+        }
+
+        uint8_t* node = *reinterpret_cast<uint8_t**>(edi);
+        const std::string& element = *reinterpret_cast<const std::string*>(node + 0x4);
+        if (str_eq(element, constant)) {
+            count += 1;
+        }
+
+        if (addr(edi) >= addr(*reinterpret_cast<uint8_t**>(ebx + 0x8))) {
+            invalid_parameter();
+        }
+        edi += 4;
+    }
+
+    return count;
+}
+} // namespace lift_005771F0
