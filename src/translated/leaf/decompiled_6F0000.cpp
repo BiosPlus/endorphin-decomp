@@ -5927,3 +5927,96 @@ bool __cdecl sub_006FF070(const char* path) {
     return true;
 }
 } // namespace lift_006FF070
+
+// [0x006FC3A0]
+namespace lift_006FC3A0 {
+// @name registerNamedEntry
+// @summary Registers a named entry in the global string map and index table, initializing the table and its sentinel/pool node if needed.
+// @field Entry +0x08 const char* name
+// @field Entry +0x0C void* poolNode
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_00782D00(void* self, uint32_t arg);
+extern void ext_00782D90(void* self, const char* key, uint32_t value);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* ext_006FA030(void* self);
+
+extern int32_t mem_00AAB8F4;
+extern void* mem_00B5E430;
+extern void* mem_00B5E434;
+
+extern int32_t fn_006FC3A0(void* entry, int32_t id) {
+    if (id == -1) {
+        id = mem_00AAB8F4;
+        mem_00AAB8F4 = id + 1;
+    }
+
+    if (mem_00B5E430 == nullptr) {
+        void* map = ext_006A5C62(0x14);
+        if (map != nullptr) {
+            ext_00782D00(map, 0x14);
+        }
+        mem_00B5E430 = map;
+    }
+
+    const char* name = lift_field<const char*>(entry, 0x08);
+    ext_00782D90(mem_00B5E430, name, static_cast<uint32_t>(id));
+
+    void* table = mem_00B5E434;
+    if (table == nullptr) {
+        void* arr = ext_006A5C62(0x18);
+        if (arr != nullptr) {
+            ext_006D2130(arr, 0x10, 0x4);
+            lift_field<uint32_t>(arr, 0x14) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<char*>(arr) + 0x10));
+        }
+        mem_00B5E434 = arr;
+
+        void* sentinel = ext_006A5C62(0x10);
+        if (sentinel != nullptr) {
+            lift_field<uint32_t>(sentinel, 0x00) = 0x00AAB8FC;
+            lift_field<uint32_t>(sentinel, 0x08) = 0x00AAB920;
+            lift_field<uint32_t>(sentinel, 0x04) = 0;
+            lift_field<uint32_t>(sentinel, 0x0C) = 0;
+        }
+
+        void* elem = sentinel;
+        int32_t count = lift_field<int32_t>(mem_00B5E434, 0x00);
+        ext_006D2170(mem_00B5E434, count, &elem);
+
+        void* node = ext_006A5C62(0x44);
+        if (node != nullptr) {
+            ext_006FA030(node);
+            lift_field<int32_t>(node, 0x40) = -1;
+            lift_field<uint32_t>(node, 0x00) = 0x00995088;
+        }
+        lift_field<void*>(sentinel, 0x0C) = node;
+        table = mem_00B5E434;
+    }
+
+    int32_t target_idx = id + 1;
+    int32_t count = lift_field<int32_t>(table, 0x00);
+    while (count <= target_idx) {
+        void* zero = nullptr;
+        ext_006D2170(table, count, &zero);
+        table = mem_00B5E434;
+        count = lift_field<int32_t>(table, 0x00);
+    }
+
+    void** data = lift_field<void**>(table, 0x10);
+    data[target_idx] = entry;
+
+    void* node = ext_006A5C62(0x44);
+    if (node != nullptr) {
+        ext_006FA030(node);
+        lift_field<int32_t>(node, 0x40) = id;
+        lift_field<uint32_t>(node, 0x00) = 0x00995088;
+        lift_field<void*>(entry, 0x0C) = node;
+    } else {
+        lift_field<void*>(entry, 0x0C) = nullptr;
+    }
+
+    return id;
+}
+} // namespace lift_006FC3A0

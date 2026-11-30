@@ -24,8 +24,10 @@ struct Entry_Fields {
     // +0x8   DWORD                    field_0x08  (evidence: 0x005224E0, 0x0052F7D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    field_0x08  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0067A670, 0x007AF580, 0x007F0B60) // CONFLICT: multiple definitions at +0x8
+    // +0x8   const char*              name  (evidence: 0x006FC3A0) // CONFLICT: multiple definitions at +0x8
     // +0xC   std::string              field_0x0C  (evidence: 0x005224E0, 0x0052F7D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007F0B60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    poolNode  (evidence: 0x006FC3A0) // CONFLICT: multiple definitions at +0xC
     // +0xE   uint8_t                  field_0x0e  (evidence: 0x00799040)
     // +0x10  float                    field_0x10  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00799040, 0x007B0F30, 0x007F0B60) // CONFLICT: multiple definitions at +0x10
