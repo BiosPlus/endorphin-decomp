@@ -1075,3 +1075,106 @@ void __thiscall fn_004833B0(void* self) {
     }
 }
 } // namespace lift_004833B0
+
+// [0x00485170]
+namespace lift_00485170 {
+// @name ToolEngine::vfunc_6
+// @class ToolEngine
+// @summary Computes and caches the 4x4 transform matrix at +0x370 based on the requested mode, validating and falling back to an identity 3x3 if needed.
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x36C uint8_t field_0x36C
+// @field ToolEngine +0x370 float[16] field_0x370
+
+uint32_t __thiscall ext_004809B0(void* self);
+void* __cdecl ext_006A6E8C(void* dst, int val, size_t size);
+float* __thiscall ext_00484770(void* self);
+float* __thiscall ext_004E7A20(void* self);
+const void* __thiscall ext_00481300(void* self);
+const void* __thiscall ext_004806C0(void* self, uint32_t mode);
+void __thiscall ext_0047FFF0(float* mat);
+bool __thiscall ext_00480010(const float* mat);
+void __thiscall ext_00480430(float* mat);
+
+float* __thiscall fn_00485170(void* self, uint32_t mode) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* mat = reinterpret_cast<float*>(base + 0x370);
+
+    mat[0] = 1.0f;
+    mat[1] = 0.0f;
+    mat[2] = 0.0f;
+    mat[3] = 0.0f;
+    mat[4] = 0.0f;
+    mat[5] = 1.0f;
+    mat[6] = 0.0f;
+    mat[7] = 0.0f;
+    mat[8] = 0.0f;
+    mat[9] = 0.0f;
+    mat[10] = 1.0f;
+    mat[11] = 0.0f;
+    mat[12] = 0.0f;
+    mat[13] = 0.0f;
+    mat[14] = 0.0f;
+    mat[15] = 1.0f;
+
+    switch (mode) {
+    case 0: {
+        if (static_cast<uint8_t>(ext_004809B0(base + 0x10)) != 0) {
+            ext_006A6E8C(mat, 0, 0x40);
+        } else {
+            const float* v = ext_00484770(self);
+            mat[12] = v[0];
+            mat[13] = v[1];
+            mat[14] = v[2];
+            mat[15] = 1.0f;
+        }
+        break;
+    }
+    case 1: {
+        const float* v = ext_004E7A20(base + 0x10);
+        mat[12] = v[0];
+        mat[13] = v[1];
+        mat[14] = v[2];
+        mat[15] = 1.0f;
+        break;
+    }
+    case 7: {
+        std::memcpy(mat, ext_00481300(self), 0x40);
+        return mat;
+    }
+    case 3:
+    case 4: {
+        std::memcpy(mat, ext_00481300(self), 0x40);
+        break;
+    }
+    case 11:
+    case 12: {
+        std::memcpy(mat, ext_004806C0(self, mode), 0x40);
+        if (lift_field<uint8_t>(self, 0x36C) == 0) {
+            ext_0047FFF0(mat);
+        }
+        break;
+    }
+    default: {
+        std::memcpy(mat, ext_00481300(self), 0x40);
+        if (lift_field<uint8_t>(self, 0x36C) == 0) {
+            mat[0] = 1.0f;
+            mat[4] = 0.0f;
+            mat[8] = 0.0f;
+            mat[1] = 0.0f;
+            mat[9] = 0.0f;
+            mat[2] = 0.0f;
+            mat[6] = 0.0f;
+            mat[5] = 1.0f;
+            mat[10] = 1.0f;
+        }
+        break;
+    }
+    }
+
+    if (!ext_00480010(mat)) {
+        ext_00480430(mat);
+    }
+
+    return mat;
+}
+} // namespace lift_00485170
