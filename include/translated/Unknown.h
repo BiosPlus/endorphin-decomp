@@ -1063,6 +1063,7 @@ struct Unknown_Fields {
     // +0x14  uintptr_t                vtbl1  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t field_0x14 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint16_t                 wordArg  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x14
+    // +0x15  uint8_t                  active  (evidence: 0x00728230) // CONFLICT: multiple definitions at +0x15
     // +0x15  BYTE                     field_0x15  (evidence: 0x006D9030) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8                    field_0x15  (evidence: 0x004CCC30, 0x004CF910) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  field_0x15  (evidence: 0x0048F740, 0x00723A40, 0x00724C60, 0x00728260, 0x00728370, 0x007283B0, 0x00728570, 0x007287E0, 0x0074B080) // CONFLICT: multiple definitions at +0x15

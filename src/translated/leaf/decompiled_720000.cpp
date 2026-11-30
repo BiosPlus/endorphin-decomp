@@ -3361,3 +3361,32 @@ uint8_t fn_00728260(void* self, uint32_t arg1) {
     return 0;
 }
 } // namespace lift_00728260
+
+// [0x00728230]
+namespace lift_00728230 {
+// @name Unknown::writeAndForward_00728230
+// @class Unknown
+// @summary If the active flag at +0x15 is set, writes arg2 via 0x00728260; on success forwards (arg1, arg2) to 0x00728370 and returns its result. Otherwise returns 0.
+// @field Unknown +0x15 uint8_t active
+
+extern uint8_t __thiscall ext_00728260(void* self, uint32_t arg);
+extern uint8_t __thiscall ext_00728370(void* self, uint32_t arg1, uint32_t arg2);
+
+uint8_t __thiscall fn_00728230(void* self, uint32_t arg1, uint32_t arg2) {
+    // mov al, [esi+0x15]; test al, al; je -> return al (0)
+    uint8_t al = static_cast<uint8_t*>(self)[0x15];
+    if (al == 0) {
+        return al;
+    }
+
+    // push [esp+0x10] (arg2); call 0x728260 (thiscall, ecx = self)
+    al = ext_00728260(self, arg2);
+    if (al == 0) {
+        return al;
+    }
+
+    // push arg2; push arg1; ecx = self; call 0x728370
+    al = ext_00728370(self, arg1, arg2);
+    return al;
+}
+} // namespace lift_00728230
