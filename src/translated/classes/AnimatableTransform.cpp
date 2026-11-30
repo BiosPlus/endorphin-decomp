@@ -1029,3 +1029,54 @@ void __thiscall fn_0058B0E0(void* self, void* arg0, int index, void* arg2) {
     ext_0058AE60(animatable_transform, index, arg2);
 }
 } // namespace lift_0058B0E0
+
+// [0x0058F030]
+namespace lift_0058F030 {
+// @name AnimatableTransform::vfunc_14_off_8
+// @class AnimatableTransform
+// @summary Initializes or assigns seven animation property slots on AnimatableTransform from its base pointer.
+// @field AnimatableTransform +0xF4 uint8_t[8] field_0xF4
+// @field AnimatableTransform +0xFC uint8_t[8] field_0xFC
+// @field AnimatableTransform +0x104 uint8_t[8] field_0x104
+// @field AnimatableTransform +0x10C uint8_t[8] field_0x10C
+// @field AnimatableTransform +0x114 uint8_t[8] field_0x114
+// @field AnimatableTransform +0x11C uint8_t[8] field_0x11C
+// @field AnimatableTransform +0x124 uint8_t[8] field_0x124
+
+
+extern uint32_t* ext_0058D870(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D890(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D8B0(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D8D0(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D8F0(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D910(uint32_t* dst, void* value);
+extern uint32_t* ext_0058D850(uint32_t* dst, void* value);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+
+void __thiscall fn_0058F030(void* self) {
+    uint8_t* animIfc = static_cast<uint8_t*>(self);
+    void* base = animIfc - 0x8;
+
+    using ReleaseFn = void(__thiscall*)(void*, void*);
+
+    auto assignSlot = [&](size_t offset, uint32_t* (*maker)(uint32_t*, void*)) {
+        uint32_t tmp[2] = {0, 0};
+        uint32_t* src = maker(tmp, base);
+        ext_0041CF50(animIfc + offset, src);
+        if (tmp[1] != 0) {
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1]));
+            void** vtable = *reinterpret_cast<void***>(obj);
+            auto release = reinterpret_cast<ReleaseFn>(vtable[0x78 / 4]);
+            release(obj, tmp);
+        }
+    };
+
+    assignSlot(0xEC, ext_0058D870);
+    assignSlot(0xF4, ext_0058D890);
+    assignSlot(0xFC, ext_0058D8B0);
+    assignSlot(0x104, ext_0058D8D0);
+    assignSlot(0x10C, ext_0058D8F0);
+    assignSlot(0x114, ext_0058D910);
+    assignSlot(0x11C, ext_0058D850);
+}
+} // namespace lift_0058F030
