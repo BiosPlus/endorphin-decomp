@@ -3612,3 +3612,86 @@ int32_t __thiscall sub_00802B90(void* self) {
     return count;
 }
 } // namespace lift_00802B90
+
+// [0x00806770]
+namespace lift_00806770 {
+// @name classic_search_remote
+// @summary Allocates and initializes a HASP classic remote search context, opens the session, and optionally verifies the HASP ID.
+
+    void* ext_0080B530(uint32_t size);
+    void* ext_0080B570(void* dst, uint32_t value, uint32_t count);
+    uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1);
+    void* ext_0080B560(void* hMem);
+    uint32_t ext_0080B060(uint32_t arg);
+    void ext_0080A800(uint32_t fmt, uint32_t arg1);
+    void ext_0080F7F0(char* buf, const char* fmt, ...);
+    void ext_0080A750(uint32_t str);
+
+    extern const char mem_00AB3F90[];
+    extern const char mem_00AB3FD0[];
+
+uint32_t fn_00806770(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, void** arg6) {
+    (void)arg2;
+    (void)arg3;
+
+    uint32_t flag = (arg4 >> 13) & 1u;
+    void* ctx = ext_0080B530(0x100);
+    *arg6 = ctx;
+    if (!ctx) {
+        return 3;
+    }
+
+    ext_0080B570(ctx, 0, 0x100);
+    uint8_t* p = static_cast<uint8_t*>(ctx);
+
+    *reinterpret_cast<uint16_t*>(p + 0x6) = 4;
+    *reinterpret_cast<uint16_t*>(p + 0x1c) = 2;
+    *reinterpret_cast<uint32_t*>(p + 0x34) = 0;
+    *reinterpret_cast<uint32_t*>(p + 0x8) = arg5 & 0xffffu;
+    *reinterpret_cast<uint32_t*>(p + 0xc) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg6)) & 0xffffu;
+    *reinterpret_cast<uint16_t*>(p + 0x18) = 0;
+
+    uint16_t status = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+    if (status != 0) {
+        ext_0080B560(ctx);
+        return ext_0080B060(status);
+    }
+
+    *reinterpret_cast<uint16_t*>(p + 0x56) = static_cast<uint16_t>(arg0);
+    *reinterpret_cast<uint16_t*>(p + 0x10) = static_cast<uint16_t>(flag);
+    *reinterpret_cast<uint16_t*>(p + 0x18) = 0x186;
+
+    uint16_t st2 = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+    if (st2 == 0) {
+        if (arg1 == 0) {
+            return ext_0080B060(0);
+        }
+
+        *reinterpret_cast<uint16_t*>(p + 0x18) = 0x1d;
+        st2 = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+        if (st2 != 0) {
+            ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3F90)), static_cast<uint32_t>(st2));
+        } else {
+            uint32_t hi = *reinterpret_cast<uint16_t*>(p + 0x82);
+            uint32_t lo = *reinterpret_cast<uint16_t*>(p + 0x10);
+            uint32_t found_id = (hi << 16) | lo;
+            if (found_id == arg1) {
+                return ext_0080B060(0);
+            }
+
+            char buf[0x100];
+            ext_0080F7F0(buf, mem_00AB3FD0, arg1, found_id);
+            ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+            st2 = 7;
+        }
+
+        *reinterpret_cast<uint16_t*>(p + 0x18) = 8;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+    }
+
+    *reinterpret_cast<uint16_t*>(p + 0x18) = 1;
+    ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+    ext_0080B560(ctx);
+    return ext_0080B060(st2);
+}
+} // namespace lift_00806770
