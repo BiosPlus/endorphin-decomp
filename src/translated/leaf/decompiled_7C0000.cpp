@@ -3135,3 +3135,32 @@ void fn_007C7240(void* self) {
     ext_007D5DD0(self_addr);
 }
 } // namespace lift_007C7240
+
+// [0x007C7310] sub_007C7310 (28 bytes)
+namespace lift_007C7310 {
+// Known callee 0x007C7240: Unknown::ProcessLinkChainsAndResetSlots (Walks two link chains (keyed on self+0x38 and on self) invoking helpers per node, then runs the free/callback cleanup on the fixed sub-slots and terminates worker threads.)
+extern void ext_007C7240(std::uint32_t self);
+
+// Guest addresses are 32-bit values; pointers are carried as uint32_t and
+// converted only at the point of dereference.
+static inline void* lift_guest_ptr(std::uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<std::uintptr_t>(addr));
+}
+
+// @name Unknown::finalizeAndInvokeOwnerCallback
+// @class Unknown
+// @summary Runs ProcessLinkChainsAndResetSlots on self, then calls the function pointer stored at owner+0x0C, where owner is the pointer at self+0x5F0, passing self.
+// @field Unknown +0x5f0 uint32_t field_0x5f0 (guest pointer to owner object)
+// @field Owner +0x0c uint32_t field_0xc (guest address of function invoked with self as its single argument)
+void fn_007C7310(void* self) {
+    const std::uint32_t self_addr = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(self));
+
+    ext_007C7240(self_addr);
+
+    const std::uint32_t owner_addr = lift_field<std::uint32_t>(self, 0x5f0);
+    void* owner = lift_guest_ptr(owner_addr);
+    const std::uint32_t target_addr = lift_field<std::uint32_t>(owner, 0x0c);
+    const auto target = reinterpret_cast<void (*)(std::uint32_t)>(lift_guest_ptr(target_addr));
+    target(self_addr);
+}
+} // namespace lift_007C7310

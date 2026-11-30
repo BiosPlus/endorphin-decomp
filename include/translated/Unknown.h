@@ -3170,7 +3170,8 @@ struct Unknown_Fields {
     // +0x5A4 DWORD                    field_0x5A4  (evidence: 0x007046E0)
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40)
     // +0x5EC int32_t                  field_0x5ec  (evidence: 0x005A1600)
-    // +0x5F0 uint32_t                 field_0x5F0  (evidence: 0x007C8490, 0x007CAF70)
+    // +0x5F0 uint32_t                 field_0x5F0  (evidence: 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x5F0
+    // +0x5F0 uint32_t field_0x5f0 (guest pointer to owner object)  (evidence: 0x007C7310) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059D740)
     // +0x61C HWND                     hwnd  (evidence: 0x00441C10, 0x0044DA90)
     // +0x654 uint8_t                  field_0x654  (evidence: 0x00788D00)
