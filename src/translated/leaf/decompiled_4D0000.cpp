@@ -2541,3 +2541,73 @@ void __thiscall sub_004D9480(void* self, const void* target_str, void* container
     lift_field<uint8_t>(self, 0x188) = 0;
 }
 } // namespace lift_004D9480
+
+// [0x004DB070]
+namespace lift_004DB070 {
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void* __thiscall ext_004D40E0(void* self, void* ret);
+extern std::string* __thiscall ext_004D4060(void* self, std::string* out);
+extern void* __thiscall ext_0059DD00(void* self, void* arg1, const void* arg2);
+extern void ext_00496150(void* src, void* vec);
+extern void __thiscall ext_0041A920(void* self, const uint32_t* valuePtr);
+extern void __thiscall ext_00528C70(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+extern void (*mem_00924FF4)(void);
+
+// @name Unknown::rebuildFromNamedObject_004DB070
+// @class Unknown
+// @summary Erases the vector at this+0x330, looks up a named object via arg1, collects its range at +0x7C, appends each element to this+0x330 while updating each element's flag/owner, and frees the temporary buffer.
+// @field Unknown +0x184 uint8_t field_0x184
+// @field Unknown +0x191 uint8_t field_0x191
+// @field Unknown +0x330 void* field_0x330
+// @field Unknown +0x334 int32_t* field_0x334
+// @field Unknown +0x338 int32_t* field_0x338
+void __thiscall fn_004DB070(void* self, void* arg1) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* vec = base + 0x330;
+    (void)&mem_00925134;
+    (void)&mem_00924FF4;
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec,
+                 *reinterpret_cast<int32_t**>(base + 0x334), vec,
+                 *reinterpret_cast<int32_t**>(base + 0x338));
+
+    std::string str1;
+    std::string str2;
+    void* pStr1 = ext_004D40E0(self, &str1);
+    std::string* pStr2 = ext_004D4060(self, &str2);
+    void* obj = ext_0059DD00(arg1, pStr2, pStr1);
+
+    if (obj != nullptr) {
+        TempVector tmp{};
+        ext_00496150(static_cast<uint8_t*>(obj) + 0x7C, &tmp);
+
+        for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+            uint32_t value = *cur;
+            ext_0041A920(vec, &value);
+
+            auto* elem = reinterpret_cast<uint8_t*>(*cur);
+            void* subObj = elem + 0x0C;
+            auto** vtable = *reinterpret_cast<void***>(subObj);
+            using VFn = void(__thiscall*)(void*, uint32_t);
+            reinterpret_cast<VFn>(vtable[0x20 / 4])(subObj, static_cast<uint32_t>(base[0x191]));
+
+            *reinterpret_cast<void**>(elem + 0x190) = base + 0x184;
+            ext_00528C70(subObj);
+        }
+
+        if (tmp.begin != nullptr) {
+            ext_006A5C5C(tmp.begin);
+        }
+    }
+}
+} // namespace lift_004DB070
