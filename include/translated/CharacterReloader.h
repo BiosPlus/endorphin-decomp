@@ -11,6 +11,10 @@
 namespace lifted_layout {
 struct CharacterReloader_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00678570, 0x006786D0)
-    // +0x4   std::string              field_0x04  (evidence: 0x005AA020)
+    // +0x4   std::string              field_0x04  (evidence: 0x005AA020, 0x006783A0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x006783A0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x006783A0)
+    // +0x24  void*                    field_0x24  (evidence: 0x006783A0)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x006783A0)
 };
 } // namespace lifted_layout

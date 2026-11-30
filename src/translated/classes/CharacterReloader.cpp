@@ -154,3 +154,83 @@ void __thiscall fn_006786D0(void* self, void* node, void* target, uint8_t create
     reinterpret_cast<FnVoid2>(vtable[0x44 / 4])(self, node, target);
 }
 } // namespace lift_006786D0
+
+// [0x006783A0]
+namespace lift_006783A0 {
+// @name CharacterReloader::vfunc_1
+// @class CharacterReloader
+// @summary Serializes the character XML document and writes it to the configured file path if enabled.
+// @field CharacterReloader +0x04 std::string field_0x04
+// @field CharacterReloader +0x18 uint32_t field_0x18
+// @field CharacterReloader +0x20 uint32_t field_0x20
+// @field CharacterReloader +0x24 void* field_0x24
+// @field CharacterReloader +0x28 uint8_t field_0x28
+
+extern void* __thiscall ext_006405C0(void* self, const char* arg0);
+extern void __thiscall ext_006408C0(void* self, std::string* arg0, void* arg1);
+extern void __thiscall ext_006410D0(void* self, void* ctx);
+extern void __cdecl ext_00663DB0(const char* path);
+extern void __cdecl ext_00663470(const char* path, std::string* content);
+extern void __thiscall ext_0063F750(void* self);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00928B5D;
+extern uint32_t mem_00B53B30;
+
+extern void __thiscall fn_006783A0(void* self, uint32_t arg0) {
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void** vtable = *reinterpret_cast<void***>(self);
+
+    std::string tmp_str;
+    using VFunc28 = std::string* (__thiscall*)(void*, std::string*, uint32_t);
+    reinterpret_cast<VFunc28>(vtable[0x28 / 4])(self, &tmp_str, arg0);
+
+    alignas(4) uint8_t doc_obj[0x80];
+    ext_006405C0(doc_obj, tmp_str.c_str());
+
+    void* child = *reinterpret_cast<void**>(doc_obj + 0x78);
+    *reinterpret_cast<uint32_t*>(self_bytes + 0x20) = arg0;
+    if (child == nullptr) {
+        child = &mem_00B53B30;
+    }
+    *reinterpret_cast<void**>(self_bytes + 0x24) = child;
+
+    vtable = *reinterpret_cast<void***>(self);
+    using VFunc2C = void (__thiscall*)(void*);
+    reinterpret_cast<VFunc2C>(vtable[0x2C / 4])(self);
+
+    void* field_24 = *reinterpret_cast<void**>(self_bytes + 0x24);
+    *reinterpret_cast<uint8_t*>(self_bytes + 0x28) = 1;
+    vtable = *reinterpret_cast<void***>(self);
+    using VFunc30 = void (__thiscall*)(void*, uint32_t, void*, uint32_t);
+    reinterpret_cast<VFunc30>(vtable[0x30 / 4])(self, arg0, field_24, 0);
+
+    vtable = *reinterpret_cast<void***>(self);
+    using VFunc48 = void (__thiscall*)(void*);
+    reinterpret_cast<VFunc48>(vtable[0x48 / 4])(self);
+
+    std::string xml_out;
+    vtable = *reinterpret_cast<void***>(self);
+    using VFunc4C = uint8_t (__thiscall*)(void*, uint32_t);
+    uint8_t flag = reinterpret_cast<VFunc4C>(vtable[0x4C / 4])(self, 2);
+
+    void* indent = (flag != 0) ? static_cast<void*>(&mem_00928B5D) : nullptr;
+    alignas(4) uint8_t ctx[0x20];
+    ext_006408C0(ctx, &xml_out, indent);
+    ext_006410D0(doc_obj, ctx);
+
+    if (*reinterpret_cast<uint32_t*>(self_bytes + 0x18) != 0) {
+        std::string* path_str = reinterpret_cast<std::string*>(self_bytes + 0x04);
+        ext_00663DB0(path_str->c_str());
+        ext_00663470(path_str->c_str(), &xml_out);
+    }
+
+    ext_0063F750(doc_obj);
+}
+} // namespace lift_006783A0
