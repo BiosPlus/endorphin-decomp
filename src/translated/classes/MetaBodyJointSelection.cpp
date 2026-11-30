@@ -36,3 +36,19 @@ void fn_004EC700(void* self, uint32_t* outA, uint32_t* outB, uint32_t* statusC, 
     *statusD = 6;
 }
 } // namespace lift_004EC700
+
+// [0x004EE600]
+namespace lift_004EE600 {
+// @name MetaBodyJointSelection::vfunc_1_off_4
+// @class MetaBodyJointSelection
+// @summary Loads XML via base CharacterSelection::vfunc_1_off_4 and refreshes joint selection items.
+
+
+void __thiscall ext_004EC660(void* self, void* arg1);
+void __thiscall ext_004EE200(void* self);
+
+void __thiscall fn_004EE600(void* self, void* arg1) {
+    ext_004EC660(self, arg1);
+    ext_004EE200(reinterpret_cast<uint8_t*>(self) - 4);
+}
+} // namespace lift_004EE600
