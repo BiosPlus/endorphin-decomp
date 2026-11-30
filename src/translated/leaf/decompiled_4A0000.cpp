@@ -6397,3 +6397,128 @@ extern void* __thiscall fn_004A6F10(void* self, void* other) {
     return self;
 }
 } // namespace lift_004A6F10
+
+// [0x004A7690]
+namespace lift_004A7690 {
+void* __thiscall ext_004E7F30(void* self);
+void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void* __thiscall ext_004A5FE0(void* self);
+void* __thiscall ext_004E9DB0(void* self);
+
+// @name Unknown::ctor_004A7690
+// @class Unknown
+// @summary Constructor installing vtable 0x00941474, constructing embedded subobjects at +0x04 and +0x100, initializing fields and a tree/list sentinel at +0x2C0, and invoking virtual methods on both subobjects.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t subobj_0x04
+// @field Unknown +0x100 uint8_t subobj_0x100
+// @field Unknown +0x1FC uint8_t subobj_0x1FC
+// @field Unknown +0x208 uint8_t subobj_0x208
+// @field Unknown +0x218 uint32_t field_0x218
+// @field Unknown +0x21C uint32_t field_0x21C
+// @field Unknown +0x220 uint32_t field_0x220
+// @field Unknown +0x228 uint32_t field_0x228
+// @field Unknown +0x22C uint32_t field_0x22C
+// @field Unknown +0x230 uint32_t field_0x230
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23C uint32_t field_0x23C
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x248 uint32_t field_0x248
+// @field Unknown +0x24C uint32_t field_0x24C
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint32_t field_0x254
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x25C uint32_t subobj_0x25C_vtable
+// @field Unknown +0x264 uint32_t field_0x264
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x26C uint32_t field_0x26C
+// @field Unknown +0x274 uint32_t field_0x274
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x280 void* field_0x280
+// @field Unknown +0x284 uint32_t subobj_0x284_vtable
+// @field Unknown +0x28C uint32_t field_0x28C
+// @field Unknown +0x290 uint32_t field_0x290
+// @field Unknown +0x294 uint32_t field_0x294
+// @field Unknown +0x29C uint32_t field_0x29C
+// @field Unknown +0x2A0 uint32_t field_0x2A0
+// @field Unknown +0x2A4 uint32_t field_0x2A4
+// @field Unknown +0x2A8 void* field_0x2A8
+// @field Unknown +0x2AC uint32_t field_0x2AC
+// @field Unknown +0x2B0 uint32_t field_0x2B0
+// @field Unknown +0x2B4 uint32_t field_0x2B4
+// @field Unknown +0x2B8 uint32_t field_0x2B8
+// @field Unknown +0x2BC uint8_t subobj_0x2BC
+// @field Unknown +0x2C0 void* field_0x2C0
+// @field Unknown +0x2C4 uint32_t field_0x2C4
+// @field Unknown +0x2C8 uint8_t flag_0x2C8
+// @field Unknown +0x2CC uint8_t subobj_0x2CC
+void* __thiscall fn_004A7690(void* self, uint32_t arg1) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* subobj04 = base + 0x04;
+    auto* subobj100 = base + 0x100;
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00941474u;
+    ext_004E7F30(subobj04);
+    ext_004E7F30(subobj100);
+
+    ext_00494000(base + 0x1FC, 0xFFFFFFFFu, 0, 0);
+    ext_00494000(base + 0x208, 0xFFFFFFFFu, 0, 0);
+
+    *reinterpret_cast<uint32_t*>(base + 0x218) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x21C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x220) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x228) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x22C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x230) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x238) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x23C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x240) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x248) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x24C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x250) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x254) = arg1;
+    *reinterpret_cast<uint32_t*>(base + 0x258) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x264) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x268) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x26C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x25C) = 0x0093C4F8u;
+    *reinterpret_cast<uint32_t*>(base + 0x274) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x278) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x27C) = 0;
+    *reinterpret_cast<void**>(base + 0x280) = subobj04;
+    *reinterpret_cast<uint32_t*>(base + 0x28C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x290) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x294) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x284) = 0x0093C4F8u;
+    *reinterpret_cast<uint32_t*>(base + 0x29C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2A0) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2A4) = 0;
+    *reinterpret_cast<void**>(base + 0x2A8) = subobj100;
+    *reinterpret_cast<uint32_t*>(base + 0x2AC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2B0) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2B4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2B8) = 0x0094146Cu;
+
+    auto* node = static_cast<uint8_t*>(ext_004A5FE0(base + 0x2BC));
+    *reinterpret_cast<void**>(base + 0x2C0) = node;
+    *(node + 0xAD) = 1;
+    *reinterpret_cast<void**>(node + 0x04) = node;
+    *reinterpret_cast<void**>(node + 0x00) = node;
+    *reinterpret_cast<void**>(node + 0x08) = node;
+
+    *reinterpret_cast<uint32_t*>(base + 0x2C4) = 0;
+    *(base + 0x2C8) = 0;
+    ext_004E9DB0(base + 0x2CC);
+
+    using Vfn = void(__thiscall*)(void*, uint32_t);
+    auto** vtable04 = *reinterpret_cast<void***>(subobj04);
+    reinterpret_cast<Vfn>(vtable04[0])(subobj04, 8);
+    reinterpret_cast<Vfn>(vtable04[1])(subobj04, 8);
+
+    auto** vtable100 = *reinterpret_cast<void***>(subobj100);
+    reinterpret_cast<Vfn>(vtable100[0])(subobj100, 8);
+    reinterpret_cast<Vfn>(vtable100[1])(subobj100, 8);
+
+    return self;
+}
+} // namespace lift_004A7690
