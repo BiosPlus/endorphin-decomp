@@ -5948,3 +5948,45 @@ void __thiscall fn_0064DE00(void* self, int32_t index, float value) {
     ext_007C5BD0(handle2, &a[4]);
 }
 } // namespace lift_0064DE00
+
+// [0x006404E0]
+namespace lift_006404E0 {
+// @name Unknown::createChild_006404E0
+// @class Unknown
+// @summary Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063F960(void* self, uint32_t arg0, const void* name);
+extern void __thiscall ext_00640240(void* self, void* child);
+
+typedef void (__thiscall *StdStringCtorFn)(void* self, const char* s);
+typedef void (__thiscall *StdStringDtorFn)(void* self);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+void* __thiscall fn_006404E0(void* self, const char* name) {
+    uintptr_t addr = reinterpret_cast<uintptr_t>(self);
+    if (addr == 0x00B53A34 ||
+        addr == 0x00B53B30 ||
+        addr == 0x00B53AB0 ||
+        addr == 0x00B53A70 ||
+        addr == 0x00B53AF0) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53B30));
+    }
+
+    void* obj = ext_006A5C62(0x64);
+    if (obj != nullptr) {
+        uint8_t str_buf[28];
+        StdStringCtorFn ctor = reinterpret_cast<StdStringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        ctor(str_buf, name);
+        obj = ext_0063F960(obj, static_cast<uint32_t>(addr), str_buf);
+        StdStringDtorFn dtor = reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        dtor(str_buf);
+    }
+
+    ext_00640240(self, obj);
+    return obj;
+}
+} // namespace lift_006404E0
