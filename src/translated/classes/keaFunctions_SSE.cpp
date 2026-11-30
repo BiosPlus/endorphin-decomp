@@ -264,3 +264,19 @@ void __stdcall fn_007F1D50(
     } while (outer_count != 0);
 }
 } // namespace lift_007F1D50
+
+// [0x007D9C00] keaFunctions_SSE::vfunc_3 (86 bytes)
+namespace lift_007D9C00 {
+extern uint32_t ext_007D96C0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8,
+                             uint32_t a9, uint32_t a10, uint32_t a11);
+
+// @name keaFunctions_SSE::vfunc_3
+// @class keaFunctions_SSE
+// @summary Forwards SSE function call arguments to sub_007D96C0 with reordered parameters.
+uint32_t __stdcall fn_007D9C00(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                               uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8,
+                               uint32_t a9, uint32_t a10, uint32_t a11) {
+    return ext_007D96C0(a1, a3, a4, a5, a6, a7, a8, a9, a10, a2, a11);
+}
+} // namespace lift_007D9C00
