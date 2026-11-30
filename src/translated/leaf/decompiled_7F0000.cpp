@@ -1511,3 +1511,58 @@ void fn_007F0160(void* self, int32_t index) {
     field_ref<uint32_t>(self, 0x4) += step;
 }
 } // namespace lift_007F0160
+
+// [0x007F5710] sub_007F5710 (313 bytes)
+namespace lift_007F5710 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(uint32_t addr);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+// The caller uses the full eax as a pointer to a 4x4 float matrix, so the full 32-bit result is used here.
+extern uint32_t ext_007D48A0();
+
+// @name Unknown::transformPointBySignedBasis
+// @class Unknown
+// @summary Loads a 3-float block R from the pointer in arg1, flips the sign of each R component by the sign of the matching row dot arg2 (row of the matrix M from ext_007D48A0), then writes out[j] = sum_k M[k][j]*R'[k] + M[3][j] for j=0..2.
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Matrix +0x00 float field_0x00
+// @field Matrix +0x04 float field_0x04
+// @field Matrix +0x08 float field_0x08
+// @field Matrix +0x10 float field_0x10
+// @field Matrix +0x14 float field_0x14
+// @field Matrix +0x18 float field_0x18
+// @field Matrix +0x20 float field_0x20
+// @field Matrix +0x24 float field_0x24
+// @field Matrix +0x28 float field_0x28
+// @field Matrix +0x30 float field_0x30
+// @field Matrix +0x34 float field_0x34
+// @field Matrix +0x38 float field_0x38
+void fn_007F5710(uint32_t arg1, const float* arg2, float* out) {
+    const uint32_t blockAddr = ext_007D5AE0(arg1);
+    const void* r = reinterpret_cast<const void*>(static_cast<uintptr_t>(blockAddr));
+    const uint32_t matAddr = ext_007D48A0();
+    const void* m = reinterpret_cast<const void*>(static_cast<uintptr_t>(matAddr));
+
+    const float q0 = arg2[0];
+    const float q1 = arg2[1];
+    const float q2 = arg2[2];
+
+    // Row dot products against arg2; each one picks the sign of its R component.
+    const float d0 = lift_field<float>(m, 0x00) * q0 + lift_field<float>(m, 0x04) * q1 + lift_field<float>(m, 0x08) * q2;
+    const float d1 = lift_field<float>(m, 0x10) * q0 + lift_field<float>(m, 0x14) * q1 + lift_field<float>(m, 0x18) * q2;
+    const float d2 = lift_field<float>(m, 0x20) * q0 + lift_field<float>(m, 0x24) * q1 + lift_field<float>(m, 0x28) * q2;
+
+    const float sgn0 = d0 < 0.0f ? -1.0f : 1.0f;
+    const float sgn1 = d1 < 0.0f ? -1.0f : 1.0f;
+    const float sgn2 = d2 < 0.0f ? -1.0f : 1.0f;
+
+    const float t0 = lift_field<float>(r, 0x10) * sgn0;
+    const float t1 = lift_field<float>(r, 0x14) * sgn1;
+    const float t2 = lift_field<float>(r, 0x18) * sgn2;
+
+    out[0] = ((lift_field<float>(m, 0x00) * t0 + lift_field<float>(m, 0x10) * t1) + lift_field<float>(m, 0x20) * t2) + lift_field<float>(m, 0x30);
+    out[1] = ((lift_field<float>(m, 0x04) * t0 + lift_field<float>(m, 0x14) * t1) + lift_field<float>(m, 0x24) * t2) + lift_field<float>(m, 0x34);
+    out[2] = ((lift_field<float>(m, 0x08) * t0 + lift_field<float>(m, 0x18) * t1) + lift_field<float>(m, 0x28) * t2) + lift_field<float>(m, 0x38);
+}
+} // namespace lift_007F5710
