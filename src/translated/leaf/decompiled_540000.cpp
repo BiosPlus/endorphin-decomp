@@ -3472,3 +3472,76 @@ void __thiscall fn_005465D0(void* self, const float* src) {
     lift_field<float>(self, 0x0c) = tmp[3];
 }
 } // namespace lift_005465D0
+
+// [0x00541B50] sub_00541B50 (208 bytes)
+namespace lift_00541B50 {
+// Known callee 0x00547AF0: Unknown::forwardOrStoreVec4_00547AF0 (If embedded object at +0xA0 exists, forward arg to it; otherwise optionally store a 4-float vector at +0x80 and notify via vtable slot 17, or pass it to vtable slot 18 when flag==1.)
+extern void ext_00547AF0(void* self, const float* a, int flag);
+// Known callee 0x00547E80: Object::copyVec3IfFlagClearAndNotify (If field_0xa0 is zero, copies a 3-float vector from the argument into fields 0x68..0x70 and invokes vtable slot 17 on self.)
+extern void ext_00547E80(void* self, const float* src);
+// Known callee 0x005480F0: Unknown_GetOrComputeVec4_005480F0 (Tail-calls ext_005CFF60 on the child object at +0xA0 if non-null, otherwise returns pointer to +0x80.)
+extern void* ext_005480F0(void* self);
+extern void* ext_005491B0(void* self);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+extern void* mem_00925134;
+
+// @name Unknown::applyVec4ToNodeList
+// @class Unknown
+// @summary Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0xF8 uint32_t elementIndex
+// @field Unknown +0x10C void* field_0x10C
+// @field Unknown +0x110 void** field_0x110
+// @field Unknown +0x13D uint8_t flag
+// @field ListNode +0x04 void* field_0x04
+// @field ListNode +0x28 void* ownerObject
+void fn_00541B50(void* self, uint8_t flag) {
+    struct TreeIter {
+        void* cont;
+        void* node;
+    };
+
+    lift_field<uint8_t>(self, 0x13D) = flag;
+
+    // Element table: 15-dword (60-byte) entries starting at +0x08; entry N's first dword is the element pointer.
+    uint32_t idx = lift_field<uint32_t>(self, 0xF8);
+    void* elem = lift_field<void*>(self, static_cast<ptrdiff_t>(8u + 60u * idx));
+    void* a = ext_005491B0(elem);
+
+    idx = lift_field<uint32_t>(self, 0xF8);
+    elem = lift_field<void*>(self, static_cast<ptrdiff_t>(8u + 60u * idx));
+    void* b = ext_005480F0(elem);
+
+    if (lift_field<uint8_t>(self, 0x13D) == 0) {
+        return;
+    }
+
+    void* head = static_cast<char*>(self) + 0x10C;
+    void* first_node = *reinterpret_cast<void**>(lift_field<void*>(self, 0x110));
+    auto invalid_param = reinterpret_cast<void (*)()>(mem_00925134);
+
+    TreeIter it = {head, first_node};
+    for (;;) {
+        if (it.cont == nullptr || it.cont != head) {
+            invalid_param();
+        }
+        void* end_node = lift_field<void*>(head, 0x4);
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.cont == nullptr) {
+            invalid_param();
+        }
+        if (it.node == lift_field<void*>(it.cont, 0x4)) {
+            invalid_param();
+        }
+        ext_00547AF0(lift_field<void*>(it.node, 0x28), static_cast<const float*>(b), 0);
+        if (it.node == lift_field<void*>(it.cont, 0x4)) {
+            invalid_param();
+        }
+        ext_00547E80(lift_field<void*>(it.node, 0x28), static_cast<const float*>(a));
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_00541B50
