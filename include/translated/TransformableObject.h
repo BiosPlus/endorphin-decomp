@@ -8,6 +8,8 @@
 // Recovered field layout for TransformableObject:
 namespace lifted_layout {
 struct TransformableObject_Fields {
-    // +0x4   void**                   subobj_vptr  (evidence: 0x005870B0)
+    // +0x4   void**                   subobj_vptr  (evidence: 0x005870B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    transformComponent  (evidence: 0x005C3C20) // CONFLICT: multiple definitions at +0x4
+    // +0x15C void*                    subObject  (evidence: 0x005C3C20)
 };
 } // namespace lifted_layout
