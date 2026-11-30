@@ -4014,3 +4014,36 @@ void __stdcall fn_005D9F90(void* self, void* arg) {
     str_dtor(ext_str);
 }
 } // namespace lift_005D9F90
+
+// [0x005DC890]
+namespace lift_005DC890 {
+// @name initOwnedFileHandler
+// @summary Allocates an 8-byte file handler object, replaces field_0x44, loads/initializes it, and forwards its fields to self.
+// @field Unknown +0x44 void* field_0x44
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_005D1480(void* self, uint32_t arg);
+extern void __thiscall ext_005D9F30(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_005D9F90(void* self, void* arg);
+extern void __thiscall ext_005DC430(void* self, void* obj);
+
+extern void __thiscall fn_005DC890(void* self) {
+    void* obj = ext_006A5C62(0x8);
+    void* new_obj = obj
+        ? ext_005D1480(obj, static_cast<uint32_t>(ext_00594000()) + 0x1c8u)
+        : nullptr;
+
+    void* old_obj = lift_field<void*>(self, 0x44);
+    if (new_obj != old_obj && old_obj != nullptr) {
+        ext_005D9F30(old_obj);
+        ext_006A5C5C(old_obj);
+    }
+
+    lift_field<void*>(self, 0x44) = new_obj;
+    ext_005D9F90(new_obj, self);
+    ext_005DC430(lift_field<void*>(self, 0x44), self);
+}
+} // namespace lift_005DC890
