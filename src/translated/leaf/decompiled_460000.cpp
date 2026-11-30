@@ -7170,3 +7170,86 @@ void fn_004653B0(void* self, const void* pathStdStr) {
     strDtor(localStr);
 }
 } // namespace lift_004653B0
+
+// [0x00463970] sub_00463970 (512 bytes)
+namespace lift_00463970 {
+extern void ext_006A5FC2(uint32_t tag, uint32_t arg);
+extern void ext_006A5C6E(void* self);
+
+// @name Unknown::ctor_00463970
+// @class Unknown
+// @summary Constructor: initializes base class with 0x20F, sets vtables at +0x00 and +0x74, constructs 17 subobjects at +0x78..+0x5C8, and zeroes +0x418..+0x420.
+// @field Unknown +0x00 uint32_t vtbl
+// @field Unknown +0x74 uint32_t vtbl_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0x120 uint32_t field_0x120
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x1C8 uint32_t field_0x1C8
+// @field Unknown +0x21C uint32_t field_0x21C
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x2C4 uint32_t field_0x2C4
+// @field Unknown +0x318 uint32_t field_0x318
+// @field Unknown +0x36C uint32_t field_0x36C
+// @field Unknown +0x3C0 uint32_t field_0x3C0
+// @field Unknown +0x418 uint32_t field_0x418
+// @field Unknown +0x41C uint32_t field_0x41C
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x424 uint32_t field_0x424
+// @field Unknown +0x478 uint32_t field_0x478
+// @field Unknown +0x4CC uint32_t field_0x4CC
+// @field Unknown +0x520 uint32_t field_0x520
+// @field Unknown +0x574 uint32_t field_0x574
+// @field Unknown +0x5C8 uint32_t field_0x5C8
+void* fn_00463970(void* self, uint32_t arg) {
+    ext_006A5FC2(0x20F, arg);
+    lift_field<uint32_t>(self, 0x00) = 0x009391AC;
+    lift_field<uint32_t>(self, 0x74) = 0x00939194;
+
+    struct SubobjectInit {
+        size_t offset;
+        uint32_t vtbl;
+    };
+
+    static constexpr SubobjectInit kFirstGroup[] = {
+        {0x078, 0x00929E0C},
+        {0x0CC, 0x00929E0C},
+        {0x120, 0x00929E0C},
+        {0x174, 0x009331D4},
+        {0x1C8, 0x00929E0C},
+        {0x21C, 0x00929E0C},
+        {0x270, 0x00929CB4},
+        {0x2C4, 0x0092E19C},
+        {0x318, 0x009287E4},
+        {0x36C, 0x009287E4},
+        {0x3C0, 0x009287E4},
+    };
+
+    for (const auto& sub : kFirstGroup) {
+        void* subobj = static_cast<uint8_t*>(self) + sub.offset;
+        ext_006A5C6E(subobj);
+        lift_field<uint32_t>(subobj, 0x00) = sub.vtbl;
+    }
+
+    lift_field<uint32_t>(self, 0x418) = 0;
+    lift_field<uint32_t>(self, 0x41C) = 0;
+    lift_field<uint32_t>(self, 0x420) = 0;
+
+    static constexpr size_t kSecondGroupOffsets[] = {
+        0x424,
+        0x478,
+        0x4CC,
+        0x520,
+        0x574,
+        0x5C8,
+    };
+
+    for (size_t offset : kSecondGroupOffsets) {
+        void* subobj = static_cast<uint8_t*>(self) + offset;
+        ext_006A5C6E(subobj);
+        lift_field<uint32_t>(subobj, 0x00) = 0x009287E4;
+    }
+
+    return self;
+}
+} // namespace lift_00463970
