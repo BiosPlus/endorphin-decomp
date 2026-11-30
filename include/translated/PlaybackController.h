@@ -12,6 +12,7 @@ struct PlaybackController_Fields {
     // +0xF8  void*                    field_0xf8  (evidence: 0x00474300)
     // +0x108 std::int32_t             frameIndex  (evidence: 0x00474300)
     // +0x10C MultimediaTimer          timer  (evidence: 0x00474300)
+    // +0x150 uint8_t                  field_0x150  (evidence: 0x004749D0)
     // +0x174 std::int32_t             totalFrames  (evidence: 0x00474300)
     // +0x17C std::uint8_t             isSynchronous  (evidence: 0x00474300)
     // +0x278 std::uint32_t            field_0x278  (evidence: 0x00474300)

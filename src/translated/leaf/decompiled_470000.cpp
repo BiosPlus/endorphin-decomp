@@ -8187,3 +8187,25 @@ void __thiscall fn_00474300(void* self, std::uint8_t synchronous) {
     }
 }
 } // namespace lift_00474300
+
+// [0x004749D0]
+namespace lift_004749D0 {
+// @name PlaybackController::startWithFrameCount
+// @class PlaybackController
+// @summary Clears the flag at +0x150 and starts playback synchronously if frameCount > 0 (after forwarding frameCount), or asynchronously otherwise.
+// @field PlaybackController +0x150 uint8_t field_0x150
+
+
+void __thiscall ext_0046FF50(void* self, uint32_t value);
+void __thiscall ext_00474300(void* self, uint8_t synchronous);
+
+void __thiscall fn_004749D0(void* self, int32_t frameCount) {
+    lift_field<uint8_t>(self, 0x150) = 0;
+    if (frameCount > 0) {
+        ext_0046FF50(self, static_cast<uint32_t>(frameCount));
+        ext_00474300(self, 1);
+    } else {
+        ext_00474300(self, 0);
+    }
+}
+} // namespace lift_004749D0
