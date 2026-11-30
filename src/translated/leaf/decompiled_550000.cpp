@@ -7442,3 +7442,36 @@ void fn_0055F750(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_0055F750
+
+// [0x0055D040] sub_0055D040 (172 bytes)
+namespace lift_0055D040 {
+extern uint32_t ext_005DF940(void* self, uint32_t key);
+extern void ext_00414410(void* self, void* msg, const uint32_t* key);
+extern void ext_006A6DD2(void* exc, const void* info);
+extern void ext_0055C8F0(void* self, void* out, void* pair);
+extern int mem_00A85480;
+extern int mem_00924FE4;
+
+using StringCtorFn = void (*)(void* self, const char* s);
+
+// @name Unknown::insertUniqueOrThrow_0055D040
+// @class Unknown
+// @summary Throws if the tree already has a nonzero value for key; otherwise inserts the (key,value) pair via insertUniqueByKeyInt32 and returns value.
+uint32_t __thiscall fn_0055D040(void* self, uint32_t key, uint32_t value) {
+    if (ext_005DF940(self, key) != 0) {
+        alignas(8) uint8_t msg[0x1C];
+        alignas(8) uint8_t exc[0x18];
+        const char* text = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A85480)));
+        StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+        str_ctor(msg, text);
+        ext_00414410(exc, msg, &key);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    }
+
+    uint32_t out = 0;
+    uint32_t pair[2] = {key, value};
+    ext_0055C8F0(self, &out, pair);
+    return value;
+}
+} // namespace lift_0055D040
