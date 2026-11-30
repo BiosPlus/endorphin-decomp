@@ -310,3 +310,42 @@ void __attribute__((thiscall)) sub_007E8F00(float* self, const float* src) {
     self[14] = self[2] * t0 + self[6] * t1 + self[10] * t2;
 }
 } // namespace lift_007E8F00
+
+// [0x007E6480]
+namespace lift_007E6480 {
+// @name intersectRayBoxSlab
+// @summary Tests a ray against an axis-aligned or oriented box slab in 3D, updating tMin and tMax
+
+int __cdecl sub_007E6480(
+    const float* a,
+    const float* b,
+    const float* c,
+    float* tMin,
+    float* tMax,
+    const float* d,
+    float eps)
+{
+    for (int i = 0; i < 3; ++i) {
+        if (std::fabs(a[i]) < eps) {
+            if (b[i] < std::fabs(d[i])) {
+                return 0;
+            }
+        } else {
+            float negDot = -(d[i] * c[i]);
+            float absC_B = std::fabs(c[i]) * b[i];
+            float tNear = negDot - absC_B;
+            float tFar = absC_B + negDot;
+            if (*tMin < tNear) {
+                *tMin = tNear;
+            }
+            if (*tMax > tFar) {
+                *tMax = tFar;
+            }
+            if (*tMin > *tMax) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+} // namespace lift_007E6480
