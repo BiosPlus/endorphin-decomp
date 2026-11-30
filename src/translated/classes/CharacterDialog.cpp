@@ -55,3 +55,55 @@ void fn_0040CAA0(void* self) {
     ext_006A5FDA(static_cast<uint8_t*>(self) + 0x1B0, static_cast<uint32_t>(ok));
 }
 } // namespace lift_0040CAA0
+
+// [0x0040E2F0]
+namespace lift_0040E2F0 {
+extern void* mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern void* mem_00924FF4; // MSVCP80 std::string::~string()
+
+extern void* __thiscall ext_0040C6F0(void* self, void* out);
+extern void* __thiscall ext_0040C7F0(void* self, void* out, int flag);
+extern void* __thiscall ext_0040DF30(void* self, void* out, int flag);
+extern void __thiscall ext_006A5FB0(void* self);
+
+// @name CharacterDialog::vfunc_86
+// @class CharacterDialog
+// @summary Fetches five selection-derived strings from the dialog and stores each into its own std::string member, then runs the trailing MFC update thunk.
+// @field CharacterDialog +0x2B4 std::string field_0x2B4
+// @field CharacterDialog +0x2D0 std::string field_0x2D0
+// @field CharacterDialog +0x2EC std::string field_0x2EC
+// @field CharacterDialog +0x308 std::string field_0x308
+// @field CharacterDialog +0x324 std::string field_0x324
+void __thiscall sub_0040E2F0(void* self) {
+    using StrAssignFn = void* (__thiscall*)(void* self, void* src);
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    auto str_assign = reinterpret_cast<StrAssignFn>(mem_00924FDC);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    alignas(4) uint8_t tmp[0x1c];
+
+    void* r = ext_0040C6F0(self, tmp);
+    str_assign(base + 0x2B4, r);
+    str_dtor(tmp);
+
+    r = ext_0040C7F0(self, tmp, 0);
+    str_assign(base + 0x2D0, r);
+    str_dtor(tmp);
+
+    r = ext_0040C7F0(self, tmp, 1);
+    str_assign(base + 0x308, r);
+    str_dtor(tmp);
+
+    r = ext_0040DF30(self, tmp, 0);
+    str_assign(base + 0x2EC, r);
+    str_dtor(tmp);
+
+    r = ext_0040DF30(self, tmp, 1);
+    str_assign(base + 0x324, r);
+    str_dtor(tmp);
+
+    ext_006A5FB0(self);
+}
+} // namespace lift_0040E2F0
