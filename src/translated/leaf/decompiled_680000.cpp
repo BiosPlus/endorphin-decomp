@@ -5632,3 +5632,48 @@ void fn_00687540(void* self, const char* name) {
     }
 }
 } // namespace lift_00687540
+
+// [0x00686CD0] sub_00686CD0 (211 bytes)
+namespace lift_00686CD0 {
+extern void* __thiscall ext_0049BD50(void* self, void* src);
+extern bool ext_00686C20(void* self, int32_t* key);
+extern void __fastcall ext_00682FD0(void* self);
+extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00683090();
+extern void ext_004142E0(void* this_ptr, void* arg1, void* arg2);
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+extern uint32_t mem_009D1278;
+
+// @name Unknown::insertOrThrow_00686CD0
+// @class Unknown
+// @summary Builds a keyed entry with a copy of val, inserts it via sub_00686C20; if not inserted and throw_if_exists is set, formats the key and throws an exception.
+
+bool __thiscall fn_00686CD0(void* this_ptr, int32_t* key_ptr, void* val, uint8_t throw_if_exists) {
+    struct Entry {
+        int32_t key;
+        uint8_t payload[0x90];
+    } entry;
+
+    entry.key = *key_ptr;
+    ext_0049BD50(entry.payload, val);
+
+    bool inserted = ext_00686C20(this_ptr, &entry.key);
+    ext_00682FD0(entry.payload);
+
+    if (inserted) {
+        return true;
+    }
+
+    if (throw_if_exists != 0) {
+        uint8_t tmp_str[0x1c];
+        uint8_t exc_obj[0x28];
+        void* key_str = ext_00404F00(tmp_str, *key_ptr);
+        void* prefix = ext_00683090();
+        ext_004142E0(exc_obj, prefix, key_str);
+        ext_006A6DD2(exc_obj, &mem_009D1278);
+    }
+
+    return false;
+}
+} // namespace lift_00686CD0
