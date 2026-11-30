@@ -6182,3 +6182,108 @@ void __thiscall fn_00408120(void* self, uint32_t /*nType*/, int32_t cx, uint32_t
     }
 }
 } // namespace lift_00408120
+
+// [0x004041F0]
+namespace lift_004041F0 {
+extern void ext_006A3466(void);
+extern int32_t __stdcall ext_006A349C(void** ppavi, const char* szFile, uint32_t fccType, int32_t lParam, uint32_t mode, void* pclsidHandler);
+extern int32_t __stdcall ext_006A3496(void* pavi, void* psi, int32_t lSize);
+extern int32_t __stdcall ext_006A3490(void* pavi);
+extern int32_t __stdcall ext_006A348A(void* pavi, int32_t lSample);
+extern void* __stdcall ext_006A3484(void* pavi, void* lpbiWanted);
+void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924074;
+extern uint32_t mem_00924070;
+
+// @name AviPlayer::open
+// @class AviPlayer
+// @summary Open an AVI video stream from a file path, query its stream info and timing, create a 24-bit DIB section, and open a frame decompressor.
+// @field AviPlayer +0x00 uint8_t[0x8C] stream_info
+// @field AviPlayer +0x34 int32_t frame_left
+// @field AviPlayer +0x38 int32_t frame_top
+// @field AviPlayer +0x3C int32_t frame_right
+// @field AviPlayer +0x40 int32_t frame_bottom
+// @field AviPlayer +0x8C void* avi_stream
+// @field AviPlayer +0x90 void* get_frame
+// @field AviPlayer +0x94 uint32_t bi_size
+// @field AviPlayer +0x98 int32_t bi_width
+// @field AviPlayer +0x9C int32_t bi_height
+// @field AviPlayer +0xA0 uint16_t bi_planes
+// @field AviPlayer +0xA2 uint16_t bi_bit_count
+// @field AviPlayer +0xA4 uint32_t bi_compression
+// @field AviPlayer +0xC0 int32_t ms_per_frame
+// @field AviPlayer +0xC4 int32_t stream_length
+// @field AviPlayer +0xC8 int32_t frame_width
+// @field AviPlayer +0xCC int32_t frame_height
+// @field AviPlayer +0xD0 int32_t target_width
+// @field AviPlayer +0xD4 int32_t target_height
+// @field AviPlayer +0xD8 uint32_t field_0xD8
+// @field AviPlayer +0xE0 void* dib_section
+// @field AviPlayer +0xE4 void* hdc
+// @field AviPlayer +0xE8 void* dib_bits
+void __thiscall fn_004041F0(void* self, const void* filename) {
+    using c_str_t = const char*(__thiscall*)(const void*);
+    using str_ctor_t = void*(__thiscall*)(void*, const char*);
+    using CreateDIBSection_t = void*(__stdcall*)(void*, const void*, uint32_t, void**, void*, uint32_t);
+    using SelectObject_t = void*(__stdcall*)(void*, void*);
+
+    auto* base = static_cast<uint8_t*>(self);
+    auto** pavi = reinterpret_cast<void**>(base + 0x8C);
+
+    ext_006A3466();
+
+    const char* path = reinterpret_cast<c_str_t>(mem_00924FF0)(filename);
+    if (ext_006A349C(pavi, path, 0x73646976u, 0, 0, nullptr) != 0) {
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x00929770));
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x00928F28u;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009CE04Cu));
+        return;
+    }
+
+    ext_006A3496(*pavi, base, 0x8C);
+
+    int32_t width = lift_field<int32_t>(base, 0x3C) - lift_field<int32_t>(base, 0x34);
+    int32_t height = lift_field<int32_t>(base, 0x40) - lift_field<int32_t>(base, 0x38);
+    lift_field<int32_t>(base, 0xC8) = width;
+    lift_field<int32_t>(base, 0xCC) = height;
+
+    int32_t length = ext_006A3490(*pavi);
+    lift_field<int32_t>(base, 0xC4) = length;
+
+    int32_t total_ms = ext_006A348A(*pavi, length);
+    lift_field<int32_t>(base, 0xC0) = total_ms / lift_field<int32_t>(base, 0xC4);
+
+    lift_field<int32_t>(base, 0x98) = lift_field<int32_t>(base, 0xD0);
+    lift_field<int32_t>(base, 0x9C) = lift_field<int32_t>(base, 0xD4);
+    lift_field<uint32_t>(base, 0xD8) = 0;
+    lift_field<uint32_t>(base, 0x94) = 0x28;
+    lift_field<uint16_t>(base, 0xA0) = 1;
+    lift_field<uint16_t>(base, 0xA2) = 0x18;
+    lift_field<uint32_t>(base, 0xA4) = 0;
+
+    void* hdc = lift_field<void*>(base, 0xE4);
+    void* dib = reinterpret_cast<CreateDIBSection_t>(mem_00924074)(
+        hdc, base + 0x94, 0, reinterpret_cast<void**>(base + 0xE8), nullptr, 0);
+    lift_field<void*>(base, 0xE0) = dib;
+
+    reinterpret_cast<SelectObject_t>(mem_00924070)(lift_field<void*>(base, 0xE4), dib);
+
+    void* get_frame = ext_006A3484(*pavi, nullptr);
+    lift_field<void*>(base, 0x90) = get_frame;
+    if (get_frame == nullptr) {
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x00929750));
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x00928F28u;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009CE04Cu));
+    }
+}
+} // namespace lift_004041F0
