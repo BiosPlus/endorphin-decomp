@@ -4845,3 +4845,42 @@ void fn_0051EC40(void* self) {
     ext_0048B4C0(base);
 }
 } // namespace lift_0051EC40
+
+// [0x00511410]
+namespace lift_00511410 {
+extern float ext_005112B0(double v);
+extern std::string* ext_00664840(std::string* out, float value);
+extern void ext_0048B4C0(void* self);
+extern int mem_00924ED0;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+extern int mem_009357B8;
+
+// @name formatFloatPair
+// @class Unknown
+// @summary Formats two float fields (+0x30, +0x34) into a string via the append operators.
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+std::string* fn_00511410(void* self, std::string* out) {
+    typedef std::string* (__thiscall *AppendCStr)(std::string*, const char*);
+    typedef std::string* (__thiscall *AppendStr)(std::string*, const std::string*);
+    typedef void (__thiscall *Dtor)(std::string*);
+
+    float a = ext_005112B0((double)lift_field<float>(self, 0x30));
+    float b = ext_005112B0((double)lift_field<float>(self, 0x34));
+
+    try {
+        ext_00664840(out, a);
+        ((AppendCStr)(uintptr_t)mem_00924ED0)(out, (const char*)&mem_009357B8);
+
+        std::string tmp;
+        ext_00664840(&tmp, b);
+        ((AppendStr)(uintptr_t)mem_00924FD8)(out, &tmp);
+        ((Dtor)(uintptr_t)mem_00924FF4)(&tmp);
+    } catch (...) {
+        ext_0048B4C0(out);
+        throw;
+    }
+    return out;
+}
+} // namespace lift_00511410
