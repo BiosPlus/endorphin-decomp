@@ -4107,3 +4107,35 @@ bool __thiscall fn_00783B40(void* self)
     return true;
 }
 } // namespace lift_00783B40
+
+// [0x007832E0] sub_007832E0 (182 bytes)
+namespace lift_007832E0 {
+extern const char mem_00AAC1F8[];
+extern const char mem_00AAC1C0[];
+extern const char mem_00AAF3AC[];
+extern const char mem_00AAC20C[];
+extern const char mem_00AAF3A8[];
+extern const char mem_00AAC1F0[];
+
+// @name MessageSink::emitPrefixedMessage
+// @class MessageSink
+// @summary Builds a prefix string chosen by kind (0-3), appends a suffix chosen by a flag, and calls vtable slot 1 with the arg and string.
+void __fastcall fn_007832E0(void* self, void*, uint32_t arg1, uint32_t kind, uint32_t flagArg) {
+    char buf[32];
+    buf[0] = 0;
+    const char* prefix = nullptr;
+    switch (kind) {
+        case 0: prefix = mem_00AAC1F8; break;
+        case 1: prefix = mem_00AAC1C0; break;
+        case 2: prefix = mem_00AAF3AC; break;
+        case 3: prefix = mem_00AAC20C; break;
+        default: break;
+    }
+    if (prefix) std::strcpy(buf, prefix);
+    const char* suffix = (flagArg & 0xFF) ? mem_00AAF3A8 : mem_00AAC1F0;
+    std::strcat(buf, suffix);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    typedef void(__thiscall* Fn)(void*, uint32_t, const char*);
+    reinterpret_cast<Fn>(vtbl[1])(self, arg1, buf);
+}
+} // namespace lift_007832E0
