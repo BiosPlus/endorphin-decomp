@@ -5492,3 +5492,55 @@ uint32_t __thiscall fn_0045C8C0(
     return item;
 }
 } // namespace lift_0045C8C0
+
+// [0x0045CA40]
+namespace lift_0045CA40 {
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern void* mem_00925694;
+
+extern void ext_006A6442(void);
+extern uint32_t __thiscall ext_0045C620(void* self, const void* pathStr);
+
+// @name CTreeCtrl::selectItemByObject
+// @class CTreeCtrl
+// @summary Clears selection and bold state on the root item, finds a tree item by an object's path, selects it, and marks it selected and bold.
+// @field CTreeCtrl +0x20 uintptr_t m_hWnd
+void __thiscall sub_0045CA40(void* self, void* obj) {
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using GetPathFn = void(__thiscall*)(void*, void*);
+    using SendMessageAFn = uintptr_t(__stdcall*)(uintptr_t, uint32_t, uintptr_t, uintptr_t);
+    using SetItemFn = void(__thiscall*)(void*, uintptr_t, uint32_t, uintptr_t, int32_t, int32_t, uint32_t, uint32_t, uintptr_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE8);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto set_item = reinterpret_cast<SetItemFn>(ext_006A6442);
+
+    uintptr_t hwnd = lift_field<uintptr_t>(self, 0x20);
+    uintptr_t cur_item = send_msg(hwnd, 0x110a, 0, 0);
+    set_item(self, cur_item, 8, 0, 0, 0, 0, 2, 0);
+
+    hwnd = lift_field<uintptr_t>(self, 0x20);
+    cur_item = send_msg(hwnd, 0x110a, 0, 0);
+    set_item(self, cur_item, 8, 0, 0, 0, 0, 0x10, 0);
+
+    uint8_t pathStr[0x1c];
+    str_ctor(pathStr);
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    get_path(obj, pathStr);
+
+    uint32_t item = ext_0045C620(self, pathStr);
+    if (item != 0) {
+        hwnd = lift_field<uintptr_t>(self, 0x20);
+        send_msg(hwnd, 0x110b, 0, item);
+        set_item(self, item, 8, 0, 0, 0, 2, 2, 0);
+        set_item(self, item, 8, 0, 0, 0, 0x10, 0x10, 0);
+    }
+
+    str_dtor(pathStr);
+}
+} // namespace lift_0045CA40
