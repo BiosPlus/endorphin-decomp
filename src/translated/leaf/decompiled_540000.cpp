@@ -4394,3 +4394,66 @@ void* fn_005447E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     return self;
 }
 } // namespace lift_005447E0
+
+// [0x0054B030] sub_0054B030 (322 bytes)
+namespace lift_0054B030 {
+// OpenGL32 imports are reached through their IAT slots, as in the original asm.
+extern void* mem_0092546C; // glPushAttrib
+extern void* mem_00925414; // glPushMatrix
+extern void* mem_009253D0; // glTranslatef
+extern void* mem_009254B8; // glGetFloatv
+extern void* mem_009254B4; // glLoadMatrixf
+extern void* mem_00925490; // glBegin
+extern void* mem_0092548C; // glVertex3f
+extern void* mem_00925488; // glEnd
+extern void* mem_00925404; // glPopMatrix
+extern void* mem_0092552C; // glPopAttrib
+
+// @name drawQuadWithIdentityRotation_0054B030
+// @summary Pushes GL state, translates by (a, a, a), resets the modelview rotation/scale block to identity while keeping translation, and draws a GL_QUADS square of half-size a in the XY plane.
+void __stdcall fn_0054B030(float a) {
+    using GlPushAttribFn = void(__stdcall*)(unsigned int);
+    using GlNoArgFn = void(__stdcall*)();
+    using GlTranslatefFn = void(__stdcall*)(float, float, float);
+    using GlGetFloatvFn = void(__stdcall*)(unsigned int, float*);
+    using GlLoadMatrixfFn = void(__stdcall*)(const float*);
+    using GlBeginFn = void(__stdcall*)(unsigned int);
+    using GlVertex3fFn = void(__stdcall*)(float, float, float);
+
+    constexpr unsigned int kGL_POLYGON_BIT = 0x00000008;
+    constexpr unsigned int kGL_QUADS = 0x00000007;
+    constexpr unsigned int kGL_MODELVIEW_MATRIX = 0x00000BA6;
+
+    (*reinterpret_cast<GlPushAttribFn*>(&mem_0092546C))(kGL_POLYGON_BIT);
+    (*reinterpret_cast<GlNoArgFn*>(&mem_00925414))();
+    (*reinterpret_cast<GlTranslatefFn*>(&mem_009253D0))(a, a, a);
+
+    // Column-major 4x4 modelview matrix (m[0..15]).
+    float m[16];
+    (*reinterpret_cast<GlGetFloatvFn*>(&mem_009254B8))(kGL_MODELVIEW_MATRIX, m);
+
+    // Reset the 3x3 rotation/scale block to identity; translation and
+    // perspective terms are preserved from the current matrix.
+    m[0] = 1.0f;
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    m[4] = 0.0f;
+    m[5] = 1.0f;
+    m[6] = 0.0f;
+    m[8] = 0.0f;
+    m[9] = 0.0f;
+    m[10] = 1.0f;
+    (*reinterpret_cast<GlLoadMatrixfFn*>(&mem_009254B4))(m);
+
+    (*reinterpret_cast<GlBeginFn*>(&mem_00925490))(kGL_QUADS);
+    auto glVertex3f = *reinterpret_cast<GlVertex3fFn*>(&mem_0092548C);
+    glVertex3f(-a, -a, 0.0f);
+    glVertex3f(a, -a, 0.0f);
+    glVertex3f(a, a, 0.0f);
+    glVertex3f(-a, a, 0.0f);
+    (*reinterpret_cast<GlNoArgFn*>(&mem_00925488))();
+
+    (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();
+    (*reinterpret_cast<GlNoArgFn*>(&mem_0092552C))();
+}
+} // namespace lift_0054B030
