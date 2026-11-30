@@ -5976,3 +5976,71 @@ void* fn_00578740(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00578740
+
+// [0x00573740]
+namespace lift_00573740 {
+// @name SplitPath_00573740
+// @summary Splits a '/' delimited string into a vector of 28-byte strings and returns the element count.
+// @field PathVector +0x04 void* begin
+// @field PathVector +0x08 void* end
+
+extern void ext_0040ECB0(void* self, const void* value);
+extern uint32_t mem_00924E44;
+extern uint32_t mem_00924EA8;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009250A8;
+extern uint32_t mem_009250AC;
+extern uint32_t mem_009250B0;
+extern uint32_t mem_00925134;
+
+int32_t __stdcall fn_00573740(const std::string* src, void* dst_vec) {
+    (void)mem_00924E44;
+    (void)mem_00924EA8;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_009250A8;
+    (void)mem_009250AC;
+    (void)mem_009250B0;
+    (void)mem_00925134;
+    std::string current;
+    for (char ch : *src) {
+        if (ch == '/') {
+            ext_0040ECB0(dst_vec, &current);
+            current.clear();
+        } else {
+            current.push_back(ch);
+        }
+    }
+    ext_0040ECB0(dst_vec, &current);
+
+    uint8_t* begin = lift_field<uint8_t*>(dst_vec, 0x04);
+    if (!begin) {
+        return 0;
+    }
+    uint8_t* end = lift_field<uint8_t*>(dst_vec, 0x08);
+    return static_cast<int32_t>((end - begin) / 28);
+}
+} // namespace lift_00573740
+
+// [0x0057DA80]
+namespace lift_0057DA80 {
+extern void* (__thiscall* ext_00406940)(void* self, const void* other);
+
+// @name CopyFloatStringVectorRange
+// @summary Copy-assigns a range of 0x14-byte (float + StringVector) elements [first, last) into dest, returning dest past the last copied element.
+// @field FloatStringVectorPair +0x00 float field_0x00
+// @field FloatStringVectorPair +0x04 StringVector field_0x04
+uint8_t* fn_0057DA80(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    if (first == last) {
+        return dest;
+    }
+    do {
+        *reinterpret_cast<float*>(dest) = *reinterpret_cast<const float*>(first);
+        ext_00406940(dest + 0x04, first + 0x04);
+        first += 0x14;
+        dest += 0x14;
+    } while (first != last);
+    return dest;
+}
+} // namespace lift_0057DA80
