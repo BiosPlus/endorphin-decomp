@@ -5148,3 +5148,48 @@ void CapturedButton_onLButtonUp(void* self, uint32_t flags, int32_t x, int32_t y
     ext_006A5EA8(self);
 }
 } // namespace lift_006B57A0
+
+// [0x006B5720]
+namespace lift_006B5720 {
+extern void* ext_006A6004(void* hdc);
+extern void* ext_006A5E00(void* hwnd);
+extern void ext_006A5EA8(void* self);
+extern void* ext_006B5410(void* self, void* out, void* dc);
+extern uint32_t mem_00925658;
+extern uint32_t mem_00925620;
+extern uint32_t mem_00925628;
+extern uint32_t mem_009256D8;
+extern uint32_t mem_00925688;
+
+// @name ClientRectTextAdjust::onLButtonDown
+// @class ClientRectTextAdjust
+// @summary Hit-tests the click point against the adjusted client rect; on hit sets the pressed flag, captures the mouse and invalidates, then calls the base handler.
+// @field ClientRectTextAdjust +0x20 void* hwnd
+// @field ClientRectTextAdjust +0x64 uint8_t pressed
+void fn_006B5720(void* self, int arg1, int x, int y) {
+    (void)arg1;
+    char* p = static_cast<char*>(self);
+    void* hwnd = *reinterpret_cast<void**>(p + 0x20);
+    int rect[4];
+    typedef void* (__stdcall *GetDCFn)(void*);
+    typedef int (__stdcall *ReleaseDCFn)(void*, void*);
+    typedef int (__stdcall *PtInRectFn)(const void*, int, int);
+    typedef void* (__stdcall *SetCaptureFn)(void*);
+    typedef int (__stdcall *InvalidateRectFn)(void*, const void*, int);
+
+    void* hdc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
+    char* dc = static_cast<char*>(ext_006A6004(hdc));
+    ext_006B5410(self, rect, dc);
+    reinterpret_cast<ReleaseDCFn>(static_cast<uintptr_t>(mem_00925620))(
+        *reinterpret_cast<void**>(p + 0x20), *reinterpret_cast<void**>(dc + 4));
+    if (reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628))(rect, x, y)) {
+        p[0x64] = 1;
+        void* prev = reinterpret_cast<SetCaptureFn>(static_cast<uintptr_t>(mem_009256D8))(
+            *reinterpret_cast<void**>(p + 0x20));
+        ext_006A5E00(prev);
+        reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688))(
+            *reinterpret_cast<void**>(p + 0x20), nullptr, 1);
+    }
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B5720
