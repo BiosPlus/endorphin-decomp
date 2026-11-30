@@ -616,3 +616,72 @@ int32_t fn_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_c
     return 1;
 }
 } // namespace lift_008111B0
+
+// [0x008113E0]
+namespace lift_008113E0 {
+int32_t ext_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_chars, int32_t base);
+int ext_008110F0(int c);
+extern uint8_t mem_00AB8E00[];
+
+// @name ScanEscapedString
+// @summary Reads characters from a scanner into a buffer, optionally unescaping C-style escape sequences.
+// @field Scanner +0x04 void* advance_fn
+// @field Scanner +0x0C int32_t current_char
+int32_t fn_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len) {
+    int32_t count = 0;
+    if (lift_field<int32_t>(self, 0x0C) == -1) {
+        return 1;
+    }
+
+    using AdvanceFn = void(__cdecl*)(void*, int32_t);
+
+    while (count < max_len) {
+        uint8_t ch = lift_field<uint8_t>(self, 0x0C);
+        lift_field<AdvanceFn>(self, 0x04)(self, 0);
+
+        if ((flags & 0x10) != 0 && ch == '\\') {
+            int32_t next = lift_field<int32_t>(self, 0x0C);
+            switch (next) {
+                case '\\': ch = '\\'; break;
+                case 'a':  ch = '\a'; break;
+                case 'b':  ch = '\b'; break;
+                case 'f':  ch = '\f'; break;
+                case 'n':  ch = '\n'; break;
+                case 'r':  ch = '\r'; break;
+                case 't':  ch = '\t'; break;
+                case 'v':  ch = '\v'; break;
+                default: {
+                    if ((mem_00AB8E00[2 * next] & 0x4) != 0) {
+                        uint64_t val = 0;
+                        if (ext_008111B0(self, &val, 0, 3, 8) == 0) {
+                            return 0;
+                        }
+                        ch = static_cast<uint8_t>(val);
+                    } else if (ext_008110F0(next) == 'X') {
+                        lift_field<AdvanceFn>(self, 0x04)(self, 0);
+                        uint64_t val = 0;
+                        if (ext_008111B0(self, &val, 0, 2, 16) == 0) {
+                            return 0;
+                        }
+                        ch = static_cast<uint8_t>(val);
+                    } else {
+                        ch = lift_field<uint8_t>(self, 0x0C);
+                    }
+                    break;
+                }
+            }
+        }
+
+        if (buf != nullptr) {
+            buf[count] = static_cast<char>(ch);
+        }
+        count++;
+
+        if (lift_field<int32_t>(self, 0x0C) == -1) {
+            break;
+        }
+    }
+
+    return count + 1;
+}
+} // namespace lift_008113E0

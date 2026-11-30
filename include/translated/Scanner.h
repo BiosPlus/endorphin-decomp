@@ -8,8 +8,9 @@
 // Recovered field layout for Scanner:
 namespace lifted_layout {
 struct Scanner_Fields {
-    // +0x4   void(*)(void*,int)       next_char  (evidence: 0x008111B0)
-    // +0xC   int32_t                  current_char  (evidence: 0x008111B0)
+    // +0x4   void*                    advance_fn  (evidence: 0x008113E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void(*)(void*,int)       next_char  (evidence: 0x008111B0) // CONFLICT: multiple definitions at +0x4
+    // +0xC   int32_t                  current_char  (evidence: 0x008111B0, 0x008113E0)
     // +0x10  int32_t                  position  (evidence: 0x008111B0)
 };
 } // namespace lifted_layout
