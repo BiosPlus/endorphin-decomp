@@ -8606,3 +8606,81 @@ void* __thiscall fn_006760B0(void* self, void* out, void* arg) {
     return out;
 }
 } // namespace lift_006760B0
+
+// [0x0067E9E0]
+namespace lift_0067E9E0 {
+// @name printMatrix4
+// @summary Formats a 4x4 matrix row by row into a tab-expanded buffer, prints it to std::cout with std::endl, and returns the matrix pointer.
+
+
+    extern uint32_t mem_00987B44;
+    extern const char mem_0092AB78;
+    extern const char mem_0092F67C;
+    extern const char mem_00941F08;
+
+    extern uint32_t mem_00924E90;  // IAT slot: MSVCP80!std::endl
+    extern uint32_t mem_00924E98;  // IAT slot: MSVCP80!basic_ostream::operator<<
+    extern uint32_t mem_00924EA8;  // IAT slot: MSVCP80!basic_string::clear
+    extern uint32_t mem_00924ECC;  // IAT slot: MSVCP80!operator+(basic_string, const char*)
+    extern uint32_t mem_00924ED0;  // IAT slot: MSVCP80!basic_string::operator+=(const char*)
+    extern uint32_t mem_00924FA0;  // IAT slot: MSVCP80!std::cout
+    extern uint32_t mem_00924FD8;  // IAT slot: MSVCP80!basic_string::operator+=(const basic_string&)
+    extern uint32_t mem_00924FE8;  // IAT slot: MSVCP80!basic_string()
+    extern uint32_t mem_00924FF0;  // IAT slot: MSVCP80!basic_string::c_str
+    extern uint32_t mem_00924FF4;  // IAT slot: MSVCP80!~basic_string()
+
+    void ext_0066A720(void* self, uint32_t count);
+    uintptr_t ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
+    std::string* ext_00664840(std::string* out, float value);
+    char* ext_0066A980(void* self, const char* src);
+    char* ext_0066AAB0(void* self, int32_t tabSize);
+    std::ostream* ext_00435D00(std::ostream* os, const char* str);
+    void ext_0066A760(void* self);
+
+struct CountedStringBuffer {
+    char* data;
+    uint32_t length;
+    uint32_t capacity;
+};
+
+uintptr_t fn_0067E9E0(uintptr_t matrix) {
+    (void)mem_00924E90;
+    (void)mem_00924E98;
+    (void)mem_00924EA8;
+    (void)mem_00924ECC;
+    (void)mem_00924ED0;
+    (void)mem_00924FA0;
+    (void)mem_00924FD8;
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    CountedStringBuffer buf{};
+    ext_0066A720(&buf, mem_00987B44);
+
+    std::string line;
+    for (uint32_t row = 0; row < 4; ++row) {
+        line.clear();
+        for (uint32_t col = 0; col < 4; ++col) {
+            float row_vals[4]{};
+            uintptr_t row_ptr = ext_00552130(matrix, reinterpret_cast<uintptr_t>(row_vals), row);
+            float val = reinterpret_cast<const float*>(row_ptr)[col];
+            if (!(val > 0.0f)) {
+                line += &mem_0092AB78;
+            }
+            std::string formatted;
+            ext_00664840(&formatted, val);
+            line += formatted + &mem_0092F67C;
+        }
+        ext_0066A980(&buf, line.c_str());
+        ext_0066A980(&buf, &mem_00941F08);
+    }
+
+    ext_0066AAB0(&buf, 10);
+    std::ostream* os = ext_00435D00(&std::cout, buf.data);
+    *os << std::endl;
+
+    ext_0066A760(&buf);
+    return matrix;
+}
+} // namespace lift_0067E9E0
