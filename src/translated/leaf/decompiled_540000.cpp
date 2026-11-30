@@ -3402,3 +3402,50 @@ bool fn_0054CC60() {
     return found;
 }
 } // namespace lift_0054CC60
+
+// [0x00540C30]
+namespace lift_00540C30 {
+// @name RotatedNode::applyOrientationRotation
+// @class RotatedNode
+// @summary If the current child reports true, compares its name against known strings and applies a 90 degree glRotatef about -X or +X.
+// @field RotatedNode +0xFC u32 current_index
+// @field RotatedNode +0x08 u32 children_base
+
+extern uint32_t mem_00A44BC0;
+extern uint32_t mem_00A44BC4;
+extern uint32_t mem_00A44BCC;
+extern uint32_t mem_00A44BD0;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_009254CC;
+extern float mem_0093F7B8;
+extern float mem_00955A30;
+
+typedef bool (__cdecl *StrEqFn)(const void*, const void*);
+typedef void (__stdcall *RotatefFn)(float, float, float, float);
+typedef bool (__thiscall *VFn)(void*);
+typedef const void* (__thiscall *VFnPtr)(void*);
+
+void __fastcall sub_00540C30(void* self, void* /*edx*/) {
+    uint8_t* base = (uint8_t*)self;
+    uint32_t idx = *(uint32_t*)(base + 0xFC);
+    void* obj = *(void**)(base + 4 * (idx * 15) + 8);
+    void** vtbl = *(void***)obj;
+    if (!((VFn)vtbl[0x20 / 4])(obj)) return;
+
+    idx = *(uint32_t*)(base + 0xFC);
+    obj = *(void**)(base + 4 * (idx * 15) + 8);
+    vtbl = *(void***)obj;
+    const void* name = ((VFnPtr)vtbl[0x1c / 4])(obj);
+
+    StrEqFn eq = (StrEqFn)mem_00924FC0;
+    float x, y, z;
+    if (eq(name, (const void*)mem_00A44BC0) || eq(name, (const void*)mem_00A44BCC)) {
+        x = mem_0093F7B8; y = 0.0f; z = 0.0f;
+    } else if (eq(name, (const void*)mem_00A44BC4) || eq(name, (const void*)mem_00A44BD0)) {
+        x = 1.0f; y = 0.0f; z = 0.0f;
+    } else {
+        return;
+    }
+    ((RotatefFn)mem_009254CC)(mem_00955A30, x, y, z);
+}
+} // namespace lift_00540C30
