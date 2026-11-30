@@ -6206,3 +6206,68 @@ int fn_006B2FB0() {
     return 0;
 }
 } // namespace lift_006B2FB0
+
+// [0x006B4AA0] sub_006B4AA0 (255 bytes)
+namespace lift_006B4AA0 {
+extern void* ext_006B4440(void* self);
+extern void* ext_006A5E00(void* hwnd);
+extern uintptr_t ext_006AD940(void* self);
+
+extern int mem_0092449C;  // IAT slot: MFC80!ord_1482 (CString::Compare)
+extern int mem_009242F0;  // IAT slot: MFC80!ord_304 (CString::CString(const char*))
+extern int mem_00925688;  // IAT slot: USER32!InvalidateRect
+extern int mem_00925650;  // IAT slot: USER32!GetParent
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_00B5D200;
+
+using CStringCompareFn = int(__thiscall*)(void* self, const char* other);
+using CStringCtorFn = void(__thiscall*)(void* self, const char* s);
+using CStringDtorFn = void(__thiscall*)(void* self);
+using InvalidateRectFn = int(__stdcall*)(void* hwnd, const void* rect, int erase);
+using GetParentFn = void*(__stdcall*)(void* hwnd);
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using VfuncGetStrFn = void(__thiscall*)(void* self, void* outStr);
+using VfuncSetStrFn = void(__thiscall*)(void* self, void* strByVal);
+
+// @name sub_006B4AA0
+// @summary Toggles a property string between two values, invalidates the control and its parent, and notifies the parent window.
+// @field Self +0x20 void* hwnd
+// @field Self +0x54 void* field_0x54
+void fn_006B4AA0(void* self) {
+    alignas(8) uint8_t strBuf[0x10]{};
+    void* obj = ext_006B4440(lift_field<void*>(self, 0x54));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VfuncGetStrFn>(vtbl[2])(obj, strBuf);
+
+    auto strCompare = reinterpret_cast<CStringCompareFn>(static_cast<uintptr_t>(mem_0092449C));
+    const char* strA = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009910E4));
+    const char* strB = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009910EC));
+    const char* nextStr = (strCompare(strBuf, strA) == 0) ? strB : strA;
+
+    void* target = ext_006B4440(lift_field<void*>(self, 0x54));
+    void** targetVtbl = *reinterpret_cast<void***>(target);
+    alignas(8) uint8_t tmpStr[0x10]{};
+    auto strCtor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242F0));
+    strCtor(tmpStr, nextStr);
+    reinterpret_cast<VfuncSetStrFn>(targetVtbl[3])(target, tmpStr);
+
+    auto invalidateRect = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
+    auto getParent = reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+    invalidateRect(hwnd, nullptr, 1);
+
+    void* parentWnd = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+    invalidateRect(lift_field<void*>(parentWnd, 0x20), nullptr, 1);
+
+    void* parentWnd2 = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+    uintptr_t res = ext_006AD940(ext_006B4440(lift_field<void*>(self, 0x54)));
+
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    sendMessage(lift_field<void*>(parentWnd2, 0x20), mem_00B5D200, res, 0);
+
+    auto strDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    strDtor(strBuf);
+}
+} // namespace lift_006B4AA0
