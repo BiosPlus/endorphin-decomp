@@ -7024,3 +7024,24 @@ bool __thiscall fn_0048D510(void* this_ptr, int32_t* key_ptr, const void* src, u
     return false;
 }
 } // namespace lift_0048D510
+
+// [0x00486AA0]
+namespace lift_00486AA0 {
+// Callee 0x005A3DF0 (thiscall: ecx = object at +0x168; stack args: subobject at +0x19c, then value).
+extern void ext_005A3DF0(void* self, void* subobject, int value);
+// Known callee 0x004C0340: SetGlobalObjectFlag4IfPresent (thiscall on self, no stack args).
+extern void ext_004C0340(void* self);
+
+// @name NMData::DesiredPoseEventData::forwardValue_00486AA0
+// @class NMData::DesiredPoseEventData
+// @summary Forwards a stack value and the +0x19c subobject to the object at +0x168, then calls SetGlobalObjectFlag4IfPresent.
+// @field NMData::DesiredPoseEventData +0x168 void* field_0x168
+// @field NMData::DesiredPoseEventData +0x19c uint8_t field_0x19c (address only, not read or written)
+void fn_00486AA0(void* self, int value) {
+    void* target = lift_field<void*>(self, 0x168);
+    uint8_t* subobject = static_cast<uint8_t*>(self) + 0x19c;
+
+    ext_005A3DF0(target, subobject, value);
+    ext_004C0340(self);
+}
+} // namespace lift_00486AA0
