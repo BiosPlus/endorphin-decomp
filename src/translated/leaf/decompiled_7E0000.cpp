@@ -267,3 +267,46 @@ float fn_007E46B0(Vec3* vec) {
     return len;
 }
 } // namespace lift_007E46B0
+
+// [0x007E8F00]
+namespace lift_007E8F00 {
+extern unsigned mem_00B61F50, mem_00B61F54, mem_00B61F58, mem_00B61F5C, mem_00B61F60,
+                mem_00B61F64, mem_00B61F68, mem_00B61F6C, mem_00B61F70, mem_00B61F74;
+
+// @name Matrix4x4::setInverseRigid
+// @class Matrix4x4
+// @summary Sets this to the inverse of a rigid transform (transposed 3x3 rotation, translation = -R^T * t).
+// @field Matrix4x4 +0x00 float m00
+// @field Matrix4x4 +0x04 float m01
+// @field Matrix4x4 +0x08 float m02
+// @field Matrix4x4 +0x10 float m10
+// @field Matrix4x4 +0x14 float m11
+// @field Matrix4x4 +0x18 float m12
+// @field Matrix4x4 +0x20 float m20
+// @field Matrix4x4 +0x24 float m21
+// @field Matrix4x4 +0x28 float m22
+// @field Matrix4x4 +0x30 float m30
+// @field Matrix4x4 +0x34 float m31
+// @field Matrix4x4 +0x38 float m32
+void __attribute__((thiscall)) sub_007E8F00(float* self, const float* src) {
+    const void* volatile keep_refs[] = {
+        &mem_00B61F50, &mem_00B61F54, &mem_00B61F58, &mem_00B61F5C, &mem_00B61F60,
+        &mem_00B61F64, &mem_00B61F68, &mem_00B61F6C, &mem_00B61F70, &mem_00B61F74 };
+    (void)keep_refs;
+    self[0]  = src[0];
+    self[1]  = src[4];
+    self[2]  = src[8];
+    self[4]  = src[1];
+    self[5]  = src[5];
+    self[6]  = src[9];
+    self[8]  = src[2];
+    self[9]  = src[6];
+    self[10] = src[10];
+    float t0 = -src[12];
+    float t1 = -src[13];
+    float t2 = -src[14];
+    self[12] = self[0] * t0 + self[4] * t1 + self[8] * t2;
+    self[13] = self[1] * t0 + self[5] * t1 + self[9] * t2;
+    self[14] = self[2] * t0 + self[6] * t1 + self[10] * t2;
+}
+} // namespace lift_007E8F00
