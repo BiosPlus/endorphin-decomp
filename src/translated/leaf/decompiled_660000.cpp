@@ -9279,3 +9279,75 @@ void* fn_00669180(void* self, void* out, void* owner) {
     return out;
 }
 } // namespace lift_00669180
+
+// [0x00662D00] sub_00662D00 (323 bytes)
+namespace lift_00662D00 {
+// Known callee 0x00662B70: AppendBackslashIfMissing (copy-constructs std::string at out from src,
+// appends '\' unless last char already is '\'; returns out).
+
+extern void ext_00662B70();
+void* fn_00662B70(void* out, const void* src);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor(void* self);                                          // mem_00924FE8
+extern uint32_t ext_basic_string_size(const void* self);                                 // mem_00924EAC
+extern const char* ext_basic_string_index(const void* self, uint32_t i);                 // mem_00924FFC
+extern void* ext_basic_string_substr(void* ret, const void* self, uint32_t pos, uint32_t n); // mem_00925120
+extern bool ext_string_eq_cstr(const void* lhs, const char* rhs);                        // mem_00924FC0
+extern void* ext_basic_string_assign(void* self, const void* src);                       // mem_00924FDC
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);       // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                                           // mem_00924FF4
+
+extern int mem_00924FE8;
+extern int mem_00924EAC;
+extern int mem_00924FFC;
+extern int mem_00925120;
+extern int mem_00924FC0;
+extern int mem_00924FDC;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+
+// String literal in .rdata (separator/UNC prefix compared against substr(0,2)).
+extern const char mem_009877AC[];
+
+// @name PathJoinAbsoluteOrRelative
+// @summary Returns out = b when b is absolute (':' at index 1, or equals the literal at mem_009877AC); otherwise out = AppendBackslashIfMissing(a) + b. Returns out.
+void* fn_00662D00(void* out, const void* a, const void* b) {
+    // IAT slots and callee referenced by the original indirect calls (metadata only).
+    (void)&mem_00924FE8;
+    (void)&mem_00924EAC;
+    (void)&mem_00924FFC;
+    (void)&mem_00925120;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&ext_00662B70;
+
+    ext_basic_string_ctor(out);
+
+    bool isAbsolute = false;
+    if (ext_basic_string_size(b) >= 2 && *ext_basic_string_index(b, 1) == ':') {
+        isAbsolute = true;
+    } else {
+        alignas(8) uint8_t prefix[0x1C];  // substr(b, 0, 2)
+        ext_basic_string_substr(prefix, b, 0, 2);
+        isAbsolute = ext_string_eq_cstr(prefix, mem_009877AC);
+        ext_basic_string_dtor(prefix);
+    }
+
+    if (isAbsolute) {
+        ext_basic_string_assign(out, b);
+        return out;
+    }
+
+    alignas(8) uint8_t tmp1[0x1C];  // AppendBackslashIfMissing(a)
+    fn_00662B70(tmp1, a);
+    alignas(8) uint8_t tmp2[0x1C];  // tmp1 + b
+    ext_basic_string_concat(tmp2, tmp1, b);
+    ext_basic_string_assign(out, tmp2);
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    return out;
+}
+} // namespace lift_00662D00
