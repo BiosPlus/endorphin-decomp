@@ -7836,3 +7836,46 @@ void* fn_0070F350(void* self, void* other) {
     return self;
 }
 } // namespace lift_0070F350
+
+// [0x0070E410] sub_0070E410 (128 bytes)
+namespace lift_0070E410 {
+extern int32_t ext_006CD320(void* self);
+extern DWORD ext_0070CE90(void* self, int32_t index);
+extern void ext_0070CEF0(void* self);
+extern int32_t ext_006D37B0(void* self);
+extern void* ext_0070F350(void* self, void* other);
+extern void ext_0070CED0(void* self, int32_t value);
+
+// @name Unknown::copyEntries_0070E410
+// @class Unknown
+// @summary Removes existing entries from the subobject at +0x8, clears the local array, and copies all entries from another object.
+// @field Unknown +0x8 void* field_0x8
+
+static inline void* as_ptr(uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+void fn_0070E410(void* self, void* other) {
+    const int32_t count = ext_006CD320(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* sub = lift_field<void*>(self, 0x8);
+        auto** vtbl = *reinterpret_cast<void***>(sub);
+        using VFn = void(__thiscall*)(void*, DWORD);
+        auto fn = reinterpret_cast<VFn>(vtbl[0x7c / 4]);
+        const DWORD entry = ext_0070CE90(self, i);
+        fn(lift_field<void*>(self, 0x8), entry);
+    }
+
+    ext_0070CEF0(self);
+
+    const int32_t other_count = ext_006CD320(other);
+    for (int32_t i = 0; i < other_count; ++i) {
+        void* sub = lift_field<void*>(self, 0x8);
+        const int32_t dst_entry = ext_006D37B0(sub);
+        const DWORD src_entry = ext_0070CE90(other, i);
+        ext_0070F350(as_ptr(static_cast<uintptr_t>(dst_entry)),
+                     as_ptr(static_cast<uintptr_t>(src_entry)));
+        ext_0070CED0(self, dst_entry);
+    }
+}
+} // namespace lift_0070E410
