@@ -5653,3 +5653,85 @@ void __thiscall sub_00645670(void* self, const float* v) {
     *(double*)(*(uint8_t**)((uint8_t*)self + 0x10) + 0x38) = f;
 }
 } // namespace lift_00645670
+
+// [0x006413D0] sub_006413D0 (185 bytes)
+namespace lift_006413D0 {
+// Known callee 0x0059E220: TreeConstIterator::decrement (Decrements an MSVC8 std::_Tree iterator to the previous in-order node.)
+extern void ext_0059E220(void* self);
+// Known callee 0x00641150: _Tree::insertStringAt (Inserts a string-keyed node at a hint position (rejects a full tree with length_error), rebalances the red-black tree, and returns {tree, newNode} through the hidden return slot.)
+extern void* ext_00641150(void* self, void* ret, uint8_t off, void* where, const uint8_t* val);
+
+namespace {
+
+// MSVC8 debug iterator: {container, node}.
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+// Pair<iterator, bool> returned through the hidden pointer (bool at +8).
+struct InsertResult {
+    TreeIter it;
+    uint8_t inserted;
+};
+
+// std::_Tree node (32-bit layout): left +0, parent +4, right +8, key +0x0C, isnil +0x2D.
+inline void*& node_left(void* n)    { return lift_field<void*>(n, 0x00); }
+inline void*& node_parent(void* n)  { return lift_field<void*>(n, 0x04); }
+inline void*& node_right(void* n)   { return lift_field<void*>(n, 0x08); }
+inline int8_t& node_key(void* n)    { return lift_field<int8_t>(n, 0x0C); }
+inline uint8_t& node_isnil(void* n) { return lift_field<uint8_t>(n, 0x2D); }
+
+// _Tree: head sentinel pointer at +4.
+inline void*& tree_head(void* t)    { return lift_field<void*>(t, 0x04); }
+
+} // namespace
+
+// @name _Tree::insertUniqueByKeyByte
+// @class _Tree
+// @summary Unique-key insert into a byte-keyed red-black tree: finds the insertion point, returns {existing, false} on duplicate, otherwise inserts via insertStringAt and returns {newNode, true}.
+// @field _Tree +0x04 void* head
+// @field _Tree_node +0x00 void* left
+// @field _Tree_node +0x04 void* parent
+// @field _Tree_node +0x08 void* right
+// @field _Tree_node +0x0C int8_t key
+// @field _Tree_node +0x2D uint8_t isnil
+void fn_006413D0(void* self, void* ret, const uint8_t* val) {
+    InsertResult* out = static_cast<InsertResult*>(ret);
+    const int8_t key = static_cast<int8_t>(*val);
+
+    // Walk from the root (head->parent) down to a nil leaf, tracking the last real node
+    // and whether the final comparison went left.
+    void* head = tree_head(self);
+    void* last = head;
+    void* cur = node_parent(head);
+    bool went_left = true; // empty tree: insert on the left of head
+    while (node_isnil(cur) == 0) {
+        last = cur;
+        went_left = key < node_key(cur);
+        cur = went_left ? node_left(cur) : node_right(cur);
+    }
+
+    TreeIter pos{self, last};
+    if (went_left) {
+        // Parent is the leftmost node: insert directly on its left.
+        if (last == node_left(head)) {
+            ext_00641150(self, out, 1, last, val);
+            out->inserted = 1;
+            return;
+        }
+        // Otherwise step to the predecessor and check it for a duplicate.
+        ext_0059E220(&pos);
+    }
+
+    if (node_key(pos.node) >= key) {
+        // Key already present (predecessor or parent is not less than key).
+        out->it = pos;
+        out->inserted = 0;
+        return;
+    }
+
+    ext_00641150(self, out, went_left ? 1 : 0, last, val);
+    out->inserted = 1;
+}
+} // namespace lift_006413D0
