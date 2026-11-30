@@ -5384,3 +5384,46 @@ extern void __fastcall fn_006C1DD0(void* self) {
     ext_006DC2C0(base);
 }
 } // namespace lift_006C1DD0
+
+// [0x006C3FB0]
+namespace lift_006C3FB0 {
+// @name Mat44d::mulAffine
+// @class Mat44d
+// @summary Multiplies two double 4x4 matrices (32-byte row stride) as out = b * a for the 3x3 block and row 3 (translation row), handling out==a aliasing; column 3 is not written.
+// @field Mat44d +0x00 double m00
+// @field Mat44d +0x08 double m01
+// @field Mat44d +0x10 double m02
+// @field Mat44d +0x20 double m10
+// @field Mat44d +0x28 double m11
+// @field Mat44d +0x30 double m12
+// @field Mat44d +0x40 double m20
+// @field Mat44d +0x48 double m21
+// @field Mat44d +0x50 double m22
+// @field Mat44d +0x60 double m30
+// @field Mat44d +0x68 double m31
+// @field Mat44d +0x70 double m32
+void __cdecl fn_006C3FB0(double* out, const double* a, const double* b) {
+    // Snapshot inputs first so out==a aliasing is safe.
+    double A[4][3];
+    double B[4][3];
+    for (int r = 0; r < 4; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            A[r][c] = a[r * 4 + c];
+            B[r][c] = b[r * 4 + c];
+        }
+    }
+
+    // Rows 0..2: out[r][c] = b[r][2]*a[2][c] + b[r][1]*a[1][c] + b[r][0]*a[0][c]
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            out[r * 4 + c] = (B[r][2] * A[2][c] + B[r][1] * A[1][c]) + B[r][0] * A[0][c];
+        }
+    }
+
+    // Row 3: out[3][c] = b[3][2]*a[2][c] + b[3][1]*a[1][c] + b[3][0]*a[0][c] + a[3][c]
+    for (int c = 0; c < 3; ++c) {
+        out[3 * 4 + c] =
+            ((B[3][2] * A[2][c] + B[3][1] * A[1][c]) + B[3][0] * A[0][c]) + A[3][c];
+    }
+}
+} // namespace lift_006C3FB0
