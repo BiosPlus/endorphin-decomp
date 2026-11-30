@@ -5292,3 +5292,68 @@ void fn_00717EC0(void* self, int32_t a1, uint32_t a2, int32_t a3, uint32_t a4) {
 }
 
 } // namespace lift_00717EC0
+
+// [0x00710310]
+namespace lift_00710310 {
+// @name Unknown::rebuildFromSource_00710310
+// @class Unknown
+// @summary Gated on this->+0x154 == 2, copies source-object fields into this object's sub-objects and arrays, then runs four sub-initializers. Returns this.
+// @field Unknown +0x154 int32_t state_154
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x1fc DynamicArray arr_1fc
+// @field Unknown +0x214 DynamicArray arr_214
+// @field Unknown +0x430 uint8_t flag_430
+
+extern void* ext_006B9E60(void* self, void* arg);
+extern void ext_006D2250(void* self);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* ext_0070F210(void* self, void* out);
+extern void* ext_0070F240(void* self, void* arg);
+extern void* ext_0070F270(void* self, void* arg);
+extern void* ext_0070F2A0(void* self, void* arg);
+
+void* fn_00710310(void* self, void* arg) {
+    auto* const edi = static_cast<uint8_t*>(self);
+    auto* const esi = static_cast<uint8_t*>(arg);
+
+    if (*reinterpret_cast<int32_t*>(edi + 0x154) != 2) {
+        return self;
+    }
+
+    *reinterpret_cast<uint32_t*>(edi + 0x160) = *reinterpret_cast<uint32_t*>(esi + 0x58);
+    ext_006B9E60(edi + 0x164, esi + 0xac);
+    ext_006B9E60(edi + 0x1b0, esi + 0xf8);
+
+    // First DynamicArray at +0x1fc: reset, set field at +8, then append N ints.
+    uint8_t* const arr1 = edi + 0x1fc;
+    ext_006D2250(arr1);
+    *reinterpret_cast<int32_t*>(arr1 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x2d8);
+
+    const int32_t n1 = *reinterpret_cast<int32_t*>(esi + 0x2d0);
+    for (int32_t i = 0; i < n1; ++i) {
+        int32_t* const src = *reinterpret_cast<int32_t**>(esi + 0x2e0);
+        int32_t v = src[i];
+        ext_006D2170(arr1, *reinterpret_cast<int32_t*>(arr1), &v);
+    }
+
+    // Second DynamicArray at +0x214: same pattern, elements are doubles.
+    uint8_t* const arr2 = edi + 0x214;
+    ext_006D2250(arr2);
+    *reinterpret_cast<int32_t*>(arr2 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x2f0);
+
+    const int32_t n2 = *reinterpret_cast<int32_t*>(esi + 0x2e8);
+    for (int32_t i = 0; i < n2; ++i) {
+        double* const src = *reinterpret_cast<double**>(esi + 0x2f8);
+        double d = src[i];
+        ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &d);
+    }
+
+    *reinterpret_cast<uint8_t*>(edi + 0x430) = *reinterpret_cast<uint8_t*>(esi + 0x268);
+    ext_0070F210(esi, edi + 0x230);
+    ext_0070F240(esi, edi + 0x2b0);
+    ext_0070F270(esi, edi + 0x330);
+    ext_0070F2A0(esi, edi + 0x3b0);
+
+    return self;
+}
+} // namespace lift_00710310
