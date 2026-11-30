@@ -4784,3 +4784,29 @@ uint32_t fn_004A6810(uint32_t self, uint32_t out, uint32_t key) {
     return out;
 }
 } // namespace lift_004A6810
+
+// [0x004AFBF0] sub_004AFBF0 (48 bytes)
+namespace lift_004AFBF0 {
+// Known callee 0x00466BA0: DispatchRangeWithDefault (Dispatches arg1 (or self->+0x24 when arg1 is 0) to every object pointer in the [+0x18, +0x1C) range, then forwards arg2 to ext_00678D70.)
+extern void ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x004E7EC0: Unknown::clearAndReset_004E7EC0 (Clears flag at +0x20, and if the vector at +0x04 is non-empty, runs forEachSubobjectRange_004E77E0, erases all elements, and tail-calls sub_004E7490.)
+extern void ext_004E7EC0(void* self);
+
+// @name Unknown::resetAndDispatch_004AFBF0
+// @class Unknown
+// @summary Zeroes the dword at +0x04, clears the sub-object at +0x104, then dispatches a zeroed local byte through the sub-object at +0x23c.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x23c uint8_t field_0x23c
+void fn_004AFBF0(void* self) {
+    // Stack byte in the original asm (the high byte of the pushed ecx slot) is used as a
+    // local out-flag; its address is passed as arg1.
+    uint8_t flag = 0;
+
+    lift_field<uint32_t>(self, 0x04) = 0;
+    ext_004E7EC0(&lift_field<uint8_t>(self, 0x104));
+    ext_00466BA0(&lift_field<uint8_t>(self, 0x23C),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&flag)),
+                 0);
+}
+} // namespace lift_004AFBF0
