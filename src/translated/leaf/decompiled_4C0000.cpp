@@ -5197,3 +5197,76 @@ void fn_004CA0C0() {
     }
 }
 } // namespace lift_004CA0C0
+
+// [0x004C4C70]
+namespace lift_004C4C70 {
+// @name TreeMap::TreeMap
+// @class TreeMap
+// @summary Copy constructor for a string-keyed TreeMap that initializes the sentinel head node and clones all entries from the source map.
+// @field TreeMap +0x04 void* head
+// @field TreeMap +0x08 uint32_t size
+// @field TreeMap +0x0c uint32_t field_0x0c
+
+
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+struct TreeIterator {
+    uint8_t* container;
+    uint8_t* node;
+};
+
+uint8_t* __cdecl ext_0059F5C0();
+void* __thiscall ext_0048EE20(void* self, void* out, MsvcString arg_str);
+void __thiscall ext_00673C20(void* iter);
+extern void(__cdecl* mem_00925134)();
+extern void(__thiscall* mem_00924FE0)(void* self, const void* other);
+
+uint8_t* __thiscall sub_004C4C70(uint8_t* self, uint8_t* src) {
+    uint8_t* head = ext_0059F5C0();
+    *reinterpret_cast<uint8_t**>(self + 0x04) = head;
+    *reinterpret_cast<uint8_t*>(head + 0x2d) = 1;
+    *reinterpret_cast<uint8_t**>(head + 0x04) = head;
+    *reinterpret_cast<uint8_t**>(head) = head;
+    *reinterpret_cast<uint8_t**>(head + 0x08) = head;
+    *reinterpret_cast<uint32_t*>(self + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x0c) = 0;
+
+    uint8_t* src_head = *reinterpret_cast<uint8_t**>(src + 0x04);
+    TreeIterator it{src, *reinterpret_cast<uint8_t**>(src_head)};
+
+    for (;;) {
+        uint8_t* end_node = *reinterpret_cast<uint8_t**>(src + 0x04);
+        if (it.container == nullptr || it.container != src) {
+            mem_00925134();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+            mem_00925134();
+        }
+
+        uint8_t* obj = *reinterpret_cast<uint8_t**>(it.node + 0x28);
+        auto vtable = *reinterpret_cast<void***>(obj);
+        auto clone_fn = reinterpret_cast<uint8_t*(__thiscall*)(void*)>(vtable[4]);
+        uint8_t* cloned = clone_fn(obj);
+        *reinterpret_cast<uint32_t*>(cloned + 0x24) = *reinterpret_cast<uint32_t*>(self + 0x0c);
+
+        if (it.node == *reinterpret_cast<uint8_t**>(it.container + 0x04)) {
+            mem_00925134();
+        }
+
+        MsvcString key_copy{};
+        mem_00924FE0(&key_copy, it.node + 0x0c);
+        ext_0048EE20(self, cloned, key_copy);
+        ext_00673C20(&it);
+    }
+
+    return self;
+}
+} // namespace lift_004C4C70
