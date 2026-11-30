@@ -7234,3 +7234,45 @@ void* __stdcall fn_0055CB30(void* key, void* ctx) {
     return mem_00B385B0;
 }
 } // namespace lift_0055CB30
+
+// [0x00557A30]
+namespace lift_00557A30 {
+// @name PopulateChannelIds
+// @summary Clears the 8-byte element vector and refills it with {id, 0.0f} entries (3,4,5 if vfunc_28 returns true, then 0,1,2).
+
+
+extern uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr);
+extern void __thiscall ext_00412690(void* self, void* arg1);
+extern uint32_t mem_00925134;
+
+struct VecElem8 {
+    int32_t id;
+    float value;
+};
+
+void __stdcall fn_00557A30(void* self, void* vec) {
+    (void)&mem_00925134;  // metadata only: original debug-assert handler, not a real access
+
+    uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    uint32_t end = lift_field<uint32_t>(vec, 0x8);
+    uint32_t out_iter[2] = {};
+    ext_0048EF80(vec, out_iter, vec, begin, vec, end);
+
+    using VFunc28 = uint8_t (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+    VFunc28 vfunc = reinterpret_cast<VFunc28>(vtable[0x70 / 4]);
+    if (vfunc(self) != 0) {
+        static const int32_t extra_ids[3] = {3, 4, 5};
+        for (int32_t id : extra_ids) {
+            VecElem8 elem{id, 0.0f};
+            ext_00412690(vec, &elem);
+        }
+    }
+
+    static const int32_t base_ids[3] = {0, 1, 2};
+    for (int32_t id : base_ids) {
+        VecElem8 elem{id, 0.0f};
+        ext_00412690(vec, &elem);
+    }
+}
+} // namespace lift_00557A30
