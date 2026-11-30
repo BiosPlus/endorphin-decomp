@@ -42,6 +42,7 @@ bool fn_00724FA0(void* self) {
 }
 } // namespace lift_00711A90
 } // namespace lift_00724FA0
+#include <algorithm>
 
 // [0x00724FB0]
 namespace lift_00724FB0 {
@@ -5318,3 +5319,73 @@ extern uint8_t __thiscall fn_007285D0(void* self, Arg76 arg1, Arg76 arg2) {
     return 1;
 }
 } // namespace lift_007285D0
+
+// [0x0072C600]
+namespace lift_0072C600 {
+// @name yuvToBgr24
+// @summary Converts a YUV image buffer (or copies 3-byte tuples) into 24-bit BGR pixels with optional YUV-to-BGR color space conversion and [0, 255] clamping.
+
+extern const double mem_009969E8; // 1.164
+extern const double mem_009969E0; // 1.596
+extern const double mem_009969D8; // 0.813
+extern const double mem_009969D0; // 0.391
+extern const double mem_009969C8; // 2.018
+extern const double mem_0092C518; // 255.0
+extern const double mem_0092A278; // 0.0
+
+static inline double clamp_255(double v) {
+    if (v > mem_0092C518) return mem_0092C518;
+    if (v < mem_0092A278) return mem_0092A278;
+    return v;
+}
+
+extern void __cdecl fn_0072C600(
+    const uint8_t* src,
+    uint8_t* dst,
+    uint32_t total_pixels,
+    uint32_t width_param,
+    const float* offsets,
+    uint8_t convert)
+{
+    uint32_t pixel_idx = 0;
+    uint32_t src_row_offset = 0;
+    uint32_t width = width_param & 0xffffu;
+
+    while (pixel_idx < total_pixels) {
+        if (width > 0) {
+            uint32_t chroma_offset = width + src_row_offset;
+            const uint8_t* luma_row = src + src_row_offset;
+
+            for (uint32_t x = 0; x < width; ++x) {
+                double y = static_cast<double>(luma_row[x]);
+                double v = static_cast<double>(src[chroma_offset]);
+                double u = static_cast<double>(src[chroma_offset + 1]);
+
+                if (convert) {
+                    double v_adj = v - static_cast<double>(offsets[2]);
+                    double y_scaled = (y - static_cast<double>(offsets[0])) * mem_009969E8;
+                    double r = y_scaled + v_adj * mem_009969E0;
+                    double u_adj = u - static_cast<double>(offsets[4]);
+                    double g = (y_scaled - v_adj * mem_009969D8) - u_adj * mem_009969D0;
+                    double b = y_scaled + u_adj * mem_009969C8;
+
+                    b = clamp_255(b);
+                    g = clamp_255(g);
+                    r = clamp_255(r);
+
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(b));
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(g));
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(r));
+                } else {
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(y));
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(v));
+                    *dst++ = static_cast<uint8_t>(static_cast<int32_t>(u));
+                }
+            }
+        }
+
+        src_row_offset += width + 2;
+        pixel_idx += width;
+    }
+}
+} // namespace lift_0072C600
