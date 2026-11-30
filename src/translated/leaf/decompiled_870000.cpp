@@ -1207,3 +1207,49 @@ extern void* __cdecl fn_00871330(void* self, uint32_t arg1) {
     return result;
 }
 } // namespace lift_00871330
+
+// [0x00871D20]
+namespace lift_00871D20 {
+// @name TextCursor::readEntityRef_00871D20
+// @class TextCursor
+// @summary Matches '&', reads a name into a temporary string, expects ';', builds a node from the name, and returns it; throws via ext_00870E40 on malformed input.
+
+extern bool __thiscall ext_00871090(void* self, uint8_t expected);
+extern bool __thiscall ext_00871130(void* self, void* dst_str);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00640040(void* self, void* arg1, void* arg2);
+extern bool __thiscall ext_0063FEE0(void* self);
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+
+extern uint32_t mem_00924FE8; // IAT slot: MSVCP80 basic_string ctor
+extern uint32_t mem_00924FF4; // IAT slot: MSVCP80 basic_string dtor
+
+extern void* __cdecl fn_00871D20(void* self) {
+    if (!ext_00871090(self, 0x26)) {
+        return nullptr;
+    }
+
+    alignas(8) uint8_t name_buf[32]{};
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(mem_00924FE8)(name_buf);
+
+    if (!ext_00871130(self, name_buf) || !ext_00871090(self, 0x3B)) {
+        ext_00870E40(self, 6);
+        return nullptr;
+    }
+
+    void* result = nullptr;
+    void* node = ext_006A5C62(0x28);
+    if (node != nullptr) {
+        result = ext_00640040(node, self, name_buf);
+    }
+
+    if (!ext_0063FEE0(result)) {
+        ext_00870E40(self, 9);
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(name_buf);
+    return result;
+}
+} // namespace lift_00871D20
