@@ -4636,3 +4636,80 @@ void __thiscall fn_007DD300(void* this_ptr, void* node) {
     lift_field<uint8_t*>(cur, 0x4) = node_ptr;
 }
 } // namespace lift_007DD300
+
+// [0x007DB190]
+namespace lift_007DB190 {
+// @name initTriangleGeometry
+// @summary Initializes a triangle geometry/collision structure from three 3D vertices, computing face normals, edges, and index tables.
+// @field Geom +0x00 float* vertices
+// @field Geom +0x04 uint32_t* field_0x04
+// @field Geom +0x08 float* normals
+// @field Geom +0x0c uint32_t* field_0x0c
+// @field Geom +0x10 uint32_t* edges
+// @field Geom +0x14 uint32_t* field_0x14
+
+
+extern float ext_007E46B0(void* vec);
+extern double mem_00993830;
+
+void fn_007DB190(void* geom, const float* v0, const float* v1, const float* v2) {
+    auto* verts = lift_field<float*>(geom, 0x00);
+    verts[0] = v0[0];
+    verts[1] = v0[1];
+    verts[2] = v0[2];
+    verts[3] = v1[0];
+    verts[4] = v1[1];
+    verts[5] = v1[2];
+    verts[6] = v2[0];
+    verts[7] = v2[1];
+    verts[8] = v2[2];
+
+    float d1x = v1[0] - v0[0];
+    float d1y = v1[1] - v0[1];
+    float d1z = v1[2] - v0[2];
+
+    float d2x = v2[0] - v0[0];
+    float d2y = v2[1] - v0[1];
+    float d2z = v2[2] - v0[2];
+
+    auto* normals = lift_field<float*>(geom, 0x08);
+    normals[0] = d2z * d1y - d2y * d1z;
+    normals[1] = d2x * d1z - d2z * d1x;
+    normals[2] = d2y * d1x - d2x * d1y;
+
+    ext_007E46B0(normals);
+
+    normals = lift_field<float*>(geom, 0x08);
+    double neg_one = mem_00993830;
+    normals[3] = static_cast<float>(normals[0] * neg_one);
+    normals[4] = static_cast<float>(normals[1] * neg_one);
+    normals[5] = static_cast<float>(normals[2] * neg_one);
+
+    auto* f0c = lift_field<uint32_t*>(geom, 0x0c);
+    f0c[0] = 0;
+    f0c[1] = 3;
+    f0c[2] = 6;
+
+    auto* edges = lift_field<uint32_t*>(geom, 0x10);
+    edges[1] = 0;  edges[2] = 1;  edges[3] = 1;  edges[4] = 0;
+    edges[6] = 1;  edges[7] = 2;  edges[8] = 1;  edges[9] = 0;
+    edges[11] = 2; edges[12] = 0; edges[13] = 1; edges[14] = 0;
+    edges[16] = 1; edges[17] = 0; edges[18] = 0; edges[19] = 1;
+    edges[21] = 2; edges[22] = 1; edges[23] = 0; edges[24] = 1;
+    edges[26] = 0; edges[27] = 2; edges[28] = 0; edges[29] = 1;
+
+    auto* f14 = lift_field<uint32_t*>(geom, 0x14);
+    f14[0] = 0;
+    f14[1] = 5;
+    f14[2] = 1;
+    f14[3] = 3;
+    f14[4] = 2;
+    f14[5] = 4;
+
+    auto* f04 = lift_field<uint32_t*>(geom, 0x04);
+    f04[0] = 0;
+    f04[1] = 2;
+    f04[2] = 4;
+    f04[3] = 6;
+}
+} // namespace lift_007DB190
