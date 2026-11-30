@@ -5821,3 +5821,78 @@ void __thiscall fn_006B6510(void* this_ptr, int32_t arg1, int32_t cx, int32_t cy
     move_window(reinterpret_cast<uint8_t*>(this_ptr) + 0x54, split_x, 0, cx - split_x, cy, 0);
 }
 } // namespace lift_006B6510
+
+// [0x006B48B0]
+namespace lift_006B48B0 {
+// @name CMemDC::CMemDC
+// @class CMemDC
+// @summary Construct a memory device context for flicker-free drawing, or wrap a printing DC directly.
+// @field CMemDC +0x00 uint32_t vftable
+// @field CMemDC +0x04 void* m_hDC
+// @field CMemDC +0x08 void* m_hAttribDC
+// @field CMemDC +0x0C uint32_t m_bPrinting
+// @field CMemDC +0x10 uint32_t m_bitmap_vftable
+// @field CMemDC +0x14 void* m_bitmap_hObject
+// @field CMemDC +0x18 void* m_oldBitmap
+// @field CMemDC +0x1C void* m_pDC
+// @field CMemDC +0x20 int32_t m_rect_left
+// @field CMemDC +0x24 int32_t m_rect_top
+// @field CMemDC +0x28 int32_t m_rect_right
+// @field CMemDC +0x2C int32_t m_rect_bottom
+// @field CMemDC +0x30 uint32_t m_bMemDC
+
+
+void __thiscall ext_006A61A2(void* self);
+void __thiscall ext_006A6190(void* self, void* hdc);
+void __thiscall ext_006A5FFE(void* self, void* hbmp);
+void* __stdcall ext_006A6196(void* hdc, void* hgdiobj);
+void* __thiscall ext_006A6334(void* self, void* out_pt, int32_t x, int32_t y);
+extern void* mem_009240AC;
+extern void* mem_0092408C;
+
+extern void* __thiscall fn_006B48B0(void* self, void* pDC) {
+    ext_006A61A2(self);
+
+    uint8_t* bitmap = static_cast<uint8_t*>(self) + 0x10;
+    lift_field<uint32_t>(self, 0x00) = 0x0092D814;
+    lift_field<uint32_t>(bitmap, 0x04) = 0;
+    lift_field<uint32_t>(bitmap, 0x00) = 0x0092C4AC;
+
+    lift_field<void*>(self, 0x1C) = pDC;
+    lift_field<void*>(self, 0x18) = nullptr;
+
+    uint32_t bMemDC = (lift_field<uint32_t>(pDC, 0x0C) == 0) ? 1u : 0u;
+    lift_field<uint32_t>(self, 0x30) = bMemDC;
+
+    if (bMemDC != 0) {
+        uint8_t* rect = static_cast<uint8_t*>(self) + 0x20;
+        uint32_t* vtable = lift_field<uint32_t*>(pDC, 0x00);
+        using GetClipBoxFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<GetClipBoxFn>(vtable[0x58 / 4])(pDC, rect);
+
+        using CreateCompatibleDCFn = void*(__stdcall*)(void*);
+        void* hMemDC = reinterpret_cast<CreateCompatibleDCFn>(mem_009240AC)(lift_field<void*>(pDC, 0x04));
+        ext_006A6190(self, hMemDC);
+
+        int32_t height = lift_field<int32_t>(rect, 0x0C) - lift_field<int32_t>(rect, 0x04);
+        int32_t width = lift_field<int32_t>(rect, 0x08) - lift_field<int32_t>(rect, 0x00);
+
+        using CreateCompatibleBitmapFn = void*(__stdcall*)(void*, int32_t, int32_t);
+        void* hBmp = reinterpret_cast<CreateCompatibleBitmapFn>(mem_0092408C)(
+            lift_field<void*>(pDC, 0x04), width, height);
+        ext_006A5FFE(bitmap, hBmp);
+
+        void* hObj = lift_field<void*>(bitmap, 0x04);
+        lift_field<void*>(self, 0x18) = ext_006A6196(lift_field<void*>(self, 0x04), hObj);
+
+        uint8_t tmp_pt[8]{};
+        ext_006A6334(self, tmp_pt, lift_field<int32_t>(rect, 0x00), lift_field<int32_t>(rect, 0x04));
+    } else {
+        lift_field<uint32_t>(self, 0x0C) = lift_field<uint32_t>(pDC, 0x0C);
+        lift_field<void*>(self, 0x04) = lift_field<void*>(pDC, 0x04);
+        lift_field<void*>(self, 0x08) = lift_field<void*>(pDC, 0x08);
+    }
+
+    return self;
+}
+} // namespace lift_006B48B0

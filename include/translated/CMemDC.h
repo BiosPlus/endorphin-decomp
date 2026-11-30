@@ -10,7 +10,20 @@
 // Recovered field layout for CMemDC:
 namespace lifted_layout {
 struct CMemDC_Fields {
+    // +0x0   uint32_t                 vftable  (evidence: 0x006B48B0)
     // +0x4   HDC                      field_0x04  (evidence: 0x0041B6C0, 0x0041B740, 0x00535610, 0x00545B80) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hdc  (evidence: 0x0041B6A0, 0x0041B7F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    m_hDC  (evidence: 0x006B48B0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    m_hAttribDC  (evidence: 0x006B48B0)
+    // +0xC   uint32_t                 m_bPrinting  (evidence: 0x006B48B0)
+    // +0x10  uint32_t                 m_bitmap_vftable  (evidence: 0x006B48B0)
+    // +0x14  void*                    m_bitmap_hObject  (evidence: 0x006B48B0)
+    // +0x18  void*                    m_oldBitmap  (evidence: 0x006B48B0)
+    // +0x1C  void*                    m_pDC  (evidence: 0x006B48B0)
+    // +0x20  int32_t                  m_rect_left  (evidence: 0x006B48B0)
+    // +0x24  int32_t                  m_rect_top  (evidence: 0x006B48B0)
+    // +0x28  int32_t                  m_rect_right  (evidence: 0x006B48B0)
+    // +0x2C  int32_t                  m_rect_bottom  (evidence: 0x006B48B0)
+    // +0x30  uint32_t                 m_bMemDC  (evidence: 0x006B48B0)
 };
 } // namespace lifted_layout
