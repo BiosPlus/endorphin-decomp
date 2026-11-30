@@ -6069,3 +6069,51 @@ void fn_0070E2F0(void* self, void* arg) {
     reinterpret_cast<FnTwoArg>(objVtbl[0x80 / 4])(obj, 0u, 0u);
 }
 } // namespace lift_0070E2F0
+
+// [0x0070D350] sub_0070D350 (170 bytes)
+namespace lift_0070D350 {
+extern void ext_0077FA30(void* self, void* arg);
+extern int32_t ext_0070CF50(void* self, int32_t index);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern int32_t ext_007025B0(void* self);
+extern void ext_006FE0D0(void* self, void* container);
+extern void ext_0070E2F0(void* self, void* arg);
+extern void ext_006B9D70(void* ecx);
+
+// @name Unknown::updateEntriesFromArg_0070D350
+// @class Unknown
+// @summary Forwards arg to ext_0077FA30, then for each index below the count at +0x58 fetches an entry, initializes a local object from it, passes the arg's +0x10C value and the slot's element into ext_006FE0D0, calls ext_0070E2F0 with the local, and destroys it; finally repeats the +0x10C hand-off against self.
+// @field Unknown +0x58 int32_t count
+// @field Unknown +0x68 void* entries
+void fn_0070D350(void* self, void* arg) {
+    // SEH frame setup/teardown and EH state writes ([esp+0x64]) are compiler
+    // boilerplate and are omitted.
+
+    ext_0077FA30(self, arg);
+
+    int32_t count = lift_field<int32_t>(self, 0x58);
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t entry = ext_0070CF50(self, i);
+
+        // Local object (fills the frame between esp and the EH state slot).
+        alignas(4) uint8_t tmp[0x54] = {};
+        ext_006B9D80(tmp, reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(entry))));
+
+        void* elemSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x68))
+                       + 4 * static_cast<size_t>(i);
+
+        int32_t v = ext_007025B0(arg);
+        void* elem = lift_field<void*>(elemSlot, 0);
+        ext_006FE0D0(elem, reinterpret_cast<void*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(v))));
+
+        ext_0070E2F0(self, tmp);
+        ext_006B9D70(tmp);
+    }
+
+    int32_t tail = ext_007025B0(arg);
+    ext_006FE0D0(self, reinterpret_cast<void*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(tail))));
+}
+} // namespace lift_0070D350
