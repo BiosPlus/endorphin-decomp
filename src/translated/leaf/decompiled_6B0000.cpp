@@ -5463,3 +5463,26 @@ void* fn_006BB620(void* self) {
     return self;
 }
 } // namespace lift_006BB620
+
+// [0x006BB3F0] sub_006BB3F0 (66 bytes)
+namespace lift_006BB3F0 {
+// Known callee 0x006BA1C0: Unknown::appendFromArg_006BA1C0 (If ext_006B9940(arg) is zero, calls ext_006B9920(self); otherwise appends bytes to self via ext_006B9C10 using len from ext_006B99C0(arg) and src from ext_006E7460(arg). Returns self.)
+extern void* ext_006BA1C0(void* self, void* arg);
+// Known callee 0x006BA220: Unknown::appendString_006BA220 (Appends a NUL-terminated string to the object; a NULL string triggers the ext_006B9920 path instead. Returns the object pointer.)
+extern void* ext_006BA220(void* self, const char* str);
+
+// @name Unknown::appendEntries_006BB3F0
+// @class Unknown
+// @summary For each entry in the object's pointer array, appends it to the target via appendFromArg, inserting the separator string 0x00AA8710 between entries.
+// @field Unknown +0x04 int32_t count
+// @field Unknown +0x14 void** entries
+void fn_006BB3F0(void* self, void* target) {
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x04); ++i) {
+        void** entries = lift_field<void**>(self, 0x14);
+        ext_006BA1C0(target, entries[i]);
+        if (i < lift_field<int32_t>(self, 0x04) - 1) {
+            ext_006BA220(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA8710)));
+        }
+    }
+}
+} // namespace lift_006BB3F0

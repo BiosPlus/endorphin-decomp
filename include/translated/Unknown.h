@@ -302,7 +302,7 @@ struct Unknown_Fields {
     // +0x4   void*                    container  (evidence: 0x00524A60) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t field_0x04 (count passed to copyRangeIntoAllocatedBuffer)  (evidence: 0x006BA800) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      count  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   int32_t                  count  (evidence: 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0072BAF0, 0x0077F4E0, 0x00782EC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  count  (evidence: 0x006BB3F0, 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0072BAF0, 0x0077F4E0, 0x00782EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 count  (evidence: 0x00782F20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    currentNode  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x4
@@ -910,6 +910,7 @@ struct Unknown_Fields {
     // +0x14  BYTE                     enabled  (evidence: 0x00540510) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 end  (evidence: 0x00645A00) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 entries  (evidence: 0x0085A370) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void**                   entries  (evidence: 0x006BB3F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* field_0x14 (sub-object: sorted name vector, passed as this to ext_0043A910)  (evidence: 0x00589890) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t node_pool_count (number of nodes allocated so far)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x14
     // +0x14  BYTE                     field_0x14  (evidence: 0x004CC9E0, 0x0067A350, 0x0067A370) // CONFLICT: multiple definitions at +0x14
