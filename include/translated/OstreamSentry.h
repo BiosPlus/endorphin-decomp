@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct OstreamSentry_Fields {
     // +0x0   void*                    ostr  (evidence: 0x00434DB0)
+    // +0x4   uint8_t                  ok  (evidence: 0x00435D00)
 };
 } // namespace lifted_layout

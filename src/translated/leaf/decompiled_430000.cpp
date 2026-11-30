@@ -9887,3 +9887,89 @@ uint32_t* __thiscall sub_0043EB40(
     return out;
 }
 } // namespace lift_0043EB40
+
+// [0x00435D00]
+namespace lift_00435D00 {
+// @name ostreamInsertCString
+// @summary Inserts a null-terminated C-string into an ostream with width padding and error state handling.
+// @field Ostream +0x00 uint8_t* vbptr
+// @field OstreamVbtable +0x04 int32_t ios_offset
+// @field BasicIos +0x30 uint8_t fill_char
+// @field OstreamSentry +0x04 uint8_t ok
+
+
+extern void __thiscall ext_00434D00(void* sentry, void* os);
+extern void __thiscall ext_00434DB0(void* sentry);
+
+extern uint32_t (__cdecl* mem_00924E60)(const char* str);
+extern int32_t (__thiscall* mem_00924E64)(void* ios);
+extern int32_t (__thiscall* mem_00924E68)(void* ios);
+extern int32_t (__thiscall* mem_00924E6C)(void* rdbuf, uint8_t ch);
+extern int32_t (__thiscall* mem_00924E70)(void* rdbuf, const char* str, int32_t count);
+extern int32_t (__thiscall* mem_00924E74)(void* ios, int32_t width);
+extern void (__thiscall* mem_00924E78)(void* ios, int32_t state, uint8_t reraise);
+extern void* (__thiscall* mem_00924EA0)(void* ios);
+extern uint8_t (__cdecl* mem_00924F60)(const int32_t* a, const int32_t* b);
+extern int32_t (__cdecl* mem_00924F68)();
+
+static uint8_t* ostream_ios(void* os) {
+    uint8_t* vbptr = *reinterpret_cast<uint8_t**>(os);
+    int32_t ios_offset = *reinterpret_cast<int32_t*>(vbptr + 0x04);
+    return reinterpret_cast<uint8_t*>(os) + ios_offset;
+}
+
+static bool pad_ostream(void* os, int32_t& pad, int32_t& state) {
+    while (pad > 0) {
+        uint8_t* ios = ostream_ios(os);
+        uint8_t fill = *reinterpret_cast<uint8_t*>(ios + 0x30);
+        void* rdbuf = mem_00924EA0(ios);
+        int32_t ch = mem_00924E6C(rdbuf, fill);
+        int32_t eof = mem_00924F68();
+        if (mem_00924F60(&ch, &eof)) {
+            state |= 4;
+            return false;
+        }
+        pad -= 1;
+    }
+    return true;
+}
+
+void* __cdecl sub_00435D00(void* os, const char* str) {
+    int32_t pad = 0;
+    int32_t state = 0;
+    int32_t len = static_cast<int32_t>(mem_00924E60(str));
+
+    if (mem_00924E64(ostream_ios(os)) > 0) {
+        if (mem_00924E64(ostream_ios(os)) > len) {
+            pad = mem_00924E64(ostream_ios(os)) - len;
+        }
+    }
+
+    uint8_t sentry[0x10]{};
+    ext_00434D00(sentry, os);
+
+    if (sentry[0x04] == 0) {
+        state = 4;
+    } else {
+        int32_t flags = mem_00924E68(ostream_ios(os));
+        if ((flags & 0x1c0) != 0x40) {
+            pad_ostream(os, pad, state);
+        }
+
+        if (state == 0) {
+            void* rdbuf = mem_00924EA0(ostream_ios(os));
+            if (mem_00924E70(rdbuf, str, len) != len) {
+                state = 4;
+            } else {
+                pad_ostream(os, pad, state);
+            }
+        }
+
+        mem_00924E74(ostream_ios(os), 0);
+    }
+
+    mem_00924E78(ostream_ios(os), state, 0);
+    ext_00434DB0(sentry);
+    return os;
+}
+} // namespace lift_00435D00
