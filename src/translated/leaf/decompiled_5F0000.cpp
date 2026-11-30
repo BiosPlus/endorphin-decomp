@@ -4613,3 +4613,44 @@ void fn_005FB8E0(void* self, const char* name) {
     reinterpret_cast<StrDtor>(static_cast<intptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_005FB8E0
+
+// [0x005FB6D0] sub_005FB6D0 (165 bytes)
+namespace lift_005FB6D0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void __thiscall ext_00475960(void* self, void* strPtr, void** slotPtr, DWORD flag);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B46900;
+extern int mem_00B468FC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Vector::insertStaticNameIntoSortedVector_005FB6D0
+// @class Vector
+// @summary One-time guarded static std::string init, then builds a temporary std::string from the argument and inserts it (flag = 1) into the sorted vector at this->field_0x00 via ext_00475960.
+// @field Vector +0x00 void* field_0x00
+void fn_005FB6D0(void* self, const char* name) {
+    // One-time init guard (bit 0 of mem_00B46900), then construct static object at mem_00B468FC.
+    if ((mem_00B46900 & 1) == 0) {
+        mem_00B46900 |= 1;
+        ext_0067A670(&mem_00B468FC, 0);
+        mem_00B468FC = 0x0096D284;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) constructed from name.
+    alignas(8) unsigned char tmpStr[0x1C];
+    using StrCtor = void(__thiscall*)(void* self, const char* s);
+    using StrDtor = void(__thiscall*)(void* self);
+    StrCtor ctor = *reinterpret_cast<StrCtor*>(&mem_00924FE4);
+    StrDtor dtor = *reinterpret_cast<StrDtor*>(&mem_00924FF4);
+    ctor(tmpStr, name);
+
+    // ECX = *(DWORD*)self; args: &tmpStr, &slot, flag = 1.
+    void* slot = nullptr;
+    void* thisObj = lift_field<void*>(self, 0);
+    ext_00475960(thisObj, tmpStr, &slot, 1);
+    (void)slot;
+
+    dtor(tmpStr);
+}
+} // namespace lift_005FB6D0
