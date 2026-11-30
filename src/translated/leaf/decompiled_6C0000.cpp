@@ -4323,3 +4323,69 @@ void* __fastcall fn_006CE800(void* self, void* /*edx*/, uint32_t arg1, uint32_t 
     return obj;
 }
 } // namespace lift_006CE800
+
+// [0x006C25E0] sub_006C25E0 (320 bytes)
+namespace lift_006C25E0 {
+// Known callee 0x006D23B0: Fill8DwordsReturnSelf (thiscall; copies eight 32-bit stack args into the buffer at self and returns self).
+extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                                             uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+// Known callee 0x007873F0: sub_007873F0 (thiscall, one stack arg, returns eax used as next arg).
+extern void* __thiscall ext_007873F0(void* self, void* arg);
+// Known callee 0x006D80A0: sub_006D80A0 (empty thiscall; used as temp-object destructor thunk).
+extern void __thiscall ext_006D80A0(void* self);
+
+// @name Unknown::initSubobjects_006C25E0
+// @class Unknown
+// @summary Fills two 0x20-byte temporaries with constant words, chains sub-objects at +0x20..+0x140 through sub_007873F0, clears the flags at +0x160/+0x164/+0x1e8, sets +0x1ec to 1, and destroys the temporaries.
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0xA0 uint8_t field_0xA0
+// @field Unknown +0xC0 uint8_t field_0xC0
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x160 int32_t field_0x160
+// @field Unknown +0x164 uint8_t field_0x164
+// @field Unknown +0x1e8 uint8_t field_0x1e8
+// @field Unknown +0x1ec int32_t field_0x1ec
+void fn_006C25E0(void* self) {
+    constexpr uint32_t kOneHi = 0x3ff00000u;
+
+    // Two 32-byte temporaries filled through Fill8DwordsReturnSelf.
+    uint32_t buf1[8] = {};
+    uint32_t buf2[8] = {};
+
+    ext_006D23B0(buf1, 0, 0, 0, 0, 0, 0, 0, kOneHi);
+    ext_006D23B0(buf2, 0, kOneHi, 0, kOneHi, 0, kOneHi, 0, kOneHi);
+
+    // Sub-object chain. Each call's result feeds the next call where the asm pushed eax.
+    void* r1 = ext_007873F0(static_cast<uint8_t*>(self) + 0x60, buf1);
+    void* r2 = ext_007873F0(static_cast<uint8_t*>(self) + 0x20, r1);
+    ext_007873F0(self, r2);
+
+    void* r4 = ext_007873F0(static_cast<uint8_t*>(self) + 0xC0, buf1);
+    void* r5 = ext_007873F0(static_cast<uint8_t*>(self) + 0xA0, r4);
+    ext_007873F0(static_cast<uint8_t*>(self) + 0x80, r5);
+
+    void* r7 = ext_007873F0(static_cast<uint8_t*>(self) + 0x40, buf1);
+    ext_007873F0(static_cast<uint8_t*>(self) + 0xE0, r7);
+
+    void* r9 = ext_007873F0(static_cast<uint8_t*>(self) + 0x120, buf1);
+    ext_007873F0(static_cast<uint8_t*>(self) + 0x100, r9);
+
+    ext_007873F0(static_cast<uint8_t*>(self) + 0x140, buf2);
+
+    // Flag / state initialisation.
+    lift_field<int32_t>(self, 0x160) = 0;
+    lift_field<uint8_t>(self, 0x164) = 0;
+    lift_field<uint8_t>(self, 0x1e8) = 0;
+    lift_field<int32_t>(self, 0x1ec) = 1;
+
+    // Destroy temporaries (buf2 first, then buf1), matching the asm order.
+    ext_006D80A0(buf2);
+    ext_006D80A0(buf1);
+}
+} // namespace lift_006C25E0
