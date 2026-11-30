@@ -4231,3 +4231,54 @@ void fn_007B7D40(int32_t arg1, int32_t arg2) {
     }
 }
 } // namespace lift_007B7D40
+
+// [0x007B3250] sub_007B3250 (111 bytes)
+namespace lift_007B3250 {
+extern void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern int mem_009251D8;
+
+// @name Unknown::FreePointerArray
+// @class Unknown
+// @summary Frees each non-null pointer in the header's pointer array, frees the array and header, and nulls the holder's header pointer.
+// @field Unknown +0x04 uint32_t count
+// @field Unknown +0x08 uint32_t entries
+void fn_007B3250(void* self) {
+    using free_fn_t = void (*)(void*);
+
+    if (self == nullptr) {
+        ext_007AA510(2u);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uintptr_t header_addr = lift_field<uint32_t>(self, 0x00);
+    if (header_addr == 0) {
+        return;
+    }
+
+    free_fn_t release = reinterpret_cast<free_fn_t>(static_cast<uintptr_t>(mem_009251D8));
+    void* header = reinterpret_cast<void*>(header_addr);
+
+    if (lift_field<uint32_t>(header, 0x08) != 0) {
+        uint32_t count = lift_field<uint32_t>(header, 0x04);
+        for (uint32_t i = 0; i < count; ++i) {
+            void* entries = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(header, 0x08)));
+            uintptr_t elem = lift_field<uint32_t>(entries, static_cast<size_t>(i) * 4u);
+            if (elem != 0) {
+                release(reinterpret_cast<void*>(elem));
+            }
+            header = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+            count = lift_field<uint32_t>(header, 0x04);
+        }
+        void* current_header = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+        void* entries = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(current_header, 0x08)));
+        release(entries);
+    }
+
+    void* final_header = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    release(final_header);
+    lift_field<uint32_t>(self, 0x00) = 0;
+}
+} // namespace lift_007B3250
