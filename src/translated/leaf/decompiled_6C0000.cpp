@@ -4607,3 +4607,74 @@ int32_t __thiscall fn_006C99D0(void* self, char* a, char* b, uint32_t id) {
     return result;
 }
 } // namespace lift_006C99D0
+
+// [0x006C2720]
+namespace lift_006C2720 {
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* ext_006FA5A0(void* self, uint32_t arg);
+extern uint32_t ext_006C1B30(void* self);
+extern int32_t mem_00B5D448;
+extern int32_t mem_00B5E400;
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::invokeActiveEntry_006C2720
+// @class Unknown
+// @summary Fetches a target object via vfunc +0x0C, resolves its keyed entry if needed, validates the indexed 12-byte slot, and forwards the payload to ext_006C1B30.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+uint32_t fn_006C2720(void* self) {
+    using Vfunc0C = uint32_t(__thiscall*)(void*);
+    const uint32_t vtable = lift_field<uint32_t>(self, 0x00);
+    const uint32_t target = reinterpret_cast<Vfunc0C>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(as_ptr(vtable), 0x0C)))(self);
+    if (target == 0) {
+        return 0;
+    }
+
+    int32_t key = mem_00B5D448;
+    int32_t count;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(target), ext_006FC6E0(static_cast<uint32_t>(key)));
+        count = lift_field<int32_t>(entry, 0x18);
+        key = mem_00B5D448;
+    } else {
+        count = lift_field<int32_t>(as_ptr(target), 0x18);
+    }
+    if (count <= 0) {
+        return 0;
+    }
+
+    uint32_t base;
+    uint32_t index;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(as_ptr(target), ext_006FC6E0(static_cast<uint32_t>(key)));
+        index = lift_field<uint32_t>(entry, 0x14);
+        base = lift_field<uint32_t>(entry, 0x10);
+    } else {
+        index = lift_field<uint32_t>(as_ptr(target), 0x14);
+        base = lift_field<uint32_t>(as_ptr(target), 0x10);
+    }
+
+    const uint32_t slot = base + index * 12u;
+    const uint32_t node = lift_field<uint32_t>(as_ptr(slot), 0x04);
+    if (node == 0) {
+        return 0;
+    }
+    if (lift_field<uint32_t>(as_ptr(node), 0x00) !=
+        lift_field<uint32_t>(as_ptr(slot), 0x00)) {
+        return 0;
+    }
+
+    const uint32_t payload = lift_field<uint32_t>(as_ptr(node), 0x04);
+    if (payload == 0) {
+        return 0;
+    }
+    return ext_006C1B30(as_ptr(payload));
+}
+} // namespace lift_006C2720
