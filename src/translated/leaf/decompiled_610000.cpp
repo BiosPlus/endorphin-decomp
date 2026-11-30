@@ -3334,3 +3334,42 @@ void fn_00611EE0(void* self, void* obj) {
     *reinterpret_cast<uint8_t*>(base + 0x04) = 1;
 }
 } // namespace lift_00611EE0
+
+// [0x00610B70]
+namespace lift_00610B70 {
+extern uint32_t ext_00640390(uint32_t self, uint32_t name, uint32_t flag);
+extern void ext_00640BC0(uint32_t self, float value);
+
+extern uint32_t mem_00A9F3A8;
+extern uint32_t mem_00A9F2C4;
+extern uint32_t mem_00A9F210;
+extern uint32_t mem_00A9EE08;
+
+// @name Unknown::feedFieldsToNamedChildren_00610B70
+// @class Unknown
+// @summary If the byte flag at +0x04 is set, looks up four named child objects via ext_00640390 and passes float fields +0x08/+0x0C/+0x10/+0x14 to ext_00640BC0; returns the arg.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+uint32_t fn_00610B70(void* self, uint32_t arg) {
+    if (lift_field<uint8_t>(self, 0x04) == 0) {
+        return arg;
+    }
+
+    uint32_t child = ext_00640390(arg, mem_00A9F3A8, 0);
+    ext_00640BC0(child, lift_field<float>(self, 0x08));
+
+    child = ext_00640390(arg, mem_00A9F2C4, 0);
+    ext_00640BC0(child, lift_field<float>(self, 0x0C));
+
+    child = ext_00640390(arg, mem_00A9F210, 0);
+    ext_00640BC0(child, lift_field<float>(self, 0x10));
+
+    child = ext_00640390(arg, mem_00A9EE08, 0);
+    ext_00640BC0(child, lift_field<float>(self, 0x14));
+
+    return arg;
+}
+} // namespace lift_00610B70
