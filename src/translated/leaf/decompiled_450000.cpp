@@ -2523,3 +2523,61 @@ void fn_00455680(void* self) {
     ext_006A5F6E(self, -1);
 }
 } // namespace lift_00455680
+
+// [0x00456680] sub_00456680 (176 bytes)
+namespace lift_00456680 {
+// Known callee 0x006A67B4: thunk_MFC80_ord_2277 (IAT jump thunk forwarding to MFC80!ord_2277.)
+// Original call: ecx = self->field_8c, stack = (self, -1), callee cleans stack, int32 result in eax.
+extern int32_t ext_006A67B4(void* ecx_this, void* self, int32_t arg);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
+// Original call is the last instruction on the out-of-range path (no return value).
+extern void ext_006A60EE();
+
+// @name Unknown::findNearestFreeSlots_00456680
+// @class Unknown
+// @summary Searches the flag table at self->field_8c+0x98 outward from index r (r = ext_006A67B4 result): writes the nearest zero slot below to *a and above to *b (+1/-1 encoded), -1 if none.
+// @field Unknown +0x8c void* field_8c
+//
+// Subobject P = self->field_8c. Accessed on P: +0xa0 int32 bound (count of slots);
+// Q = P+0x98 table header: +0x4 int32_t* flags, +0x8 int32_t count.
+void fn_00456680(void* self, int32_t* a, int32_t* b, int32_t* out) {
+    void* p = lift_field<void*>(self, 0x8c);
+    int32_t r = ext_006A67B4(p, self, -1);
+    *out = r;
+    int32_t bound = lift_field<int32_t>(p, 0xa0);
+    *a = -1;
+
+    // Pass 1: scan downward from r-1 for a zero flag; encode as idx+1 into *a.
+    int32_t idx = r - 1;
+    while (idx >= 0 && *a == -1) {
+        uint8_t* q = static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98;
+        int32_t count = lift_field<int32_t>(q, 0x8);
+        if (idx < 0 || idx >= count) {
+            ext_006A60EE();
+            return;
+        }
+        int32_t* flags = lift_field<int32_t*>(q, 0x4);
+        if (flags[idx] == 0) {
+            *a = idx + 1;
+        }
+        idx--;
+    }
+
+    // Pass 2: scan upward from r+1 for a zero flag; encode as idx-1 into *b.
+    *b = -1;
+    idx = r + 1;
+    while (idx < bound && *b == -1) {
+        uint8_t* q = static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98;
+        int32_t count = lift_field<int32_t>(q, 0x8);
+        if (idx < 0 || idx >= count) {
+            ext_006A60EE();
+            return;
+        }
+        int32_t* flags = lift_field<int32_t*>(q, 0x4);
+        if (flags[idx] == 0) {
+            *b = idx - 1;
+        }
+        idx++;
+    }
+}
+} // namespace lift_00456680

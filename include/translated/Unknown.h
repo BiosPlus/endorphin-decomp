@@ -1834,6 +1834,7 @@ struct Unknown_Fields {
     // +0x8C  void*                    field_0x8c  (evidence: 0x0041B960) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint8_t                  field_0x8c[0x18]  (evidence: 0x00608350) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint8_t                  field_0x8c[4]  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  void*                    field_8c  (evidence: 0x00456680) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  void**                   m_entryData  (evidence: 0x006D4C20) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  int32_t                  pairCount  (evidence: 0x00707F50) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  float                    vec4_w  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x8C
