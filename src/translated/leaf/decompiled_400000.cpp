@@ -6435,3 +6435,72 @@ void* fn_00406DC0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00406DC0
+
+// [0x0040AE20]
+namespace lift_0040AE20 {
+extern void ext_0040AC20();
+void* fn_0040AC20(void* self, void* out_str);
+
+extern void ext_006629B0();
+int fn_006629B0(void* self);
+
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs); // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                                     // mem_00924FF4
+
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+extern const char mem_00AC8884[];
+extern const char mem_00AC88A0[];
+
+// @name CheckAssetFilesExist
+// @summary Checks whether either of two formatted asset file paths (built from this+0x298 and arg1) exists on disk.
+// @field AssetManager +0x298 std::string field_0x298
+uint8_t fn_0040AE20(void* self, const void* arg1) {
+    (void)&ext_0040AC20;
+    (void)&ext_006629B0;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+
+    const void* base_name = static_cast<const uint8_t*>(self) + 0x298;
+
+    alignas(8) uint8_t prefix1[0x1C];
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t tmp2[0x1C];
+    alignas(8) uint8_t path1[0x1C];
+
+    void* p_prefix1 = fn_0040AC20(self, prefix1);
+    void* p_tmp1 = ext_basic_string_concat(tmp1, base_name, mem_00AC88A0);
+    void* p_tmp2 = ext_basic_string_concat(tmp2, p_tmp1, arg1);
+    ext_basic_string_concat(path1, p_tmp2, p_prefix1);
+
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    ext_basic_string_dtor(prefix1);
+
+    alignas(8) uint8_t prefix2[0x1C];
+    alignas(8) uint8_t tmp3[0x1C];
+    alignas(8) uint8_t tmp4[0x1C];
+    alignas(8) uint8_t tmp5[0x1C];
+    alignas(8) uint8_t path2[0x1C];
+
+    void* p_prefix2 = fn_0040AC20(self, prefix2);
+    void* p_tmp3 = ext_basic_string_concat(tmp3, base_name, mem_00AC88A0);
+    void* p_tmp4 = ext_basic_string_concat(tmp4, p_tmp3, arg1);
+    void* p_tmp5 = ext_basic_string_concat(tmp5, p_tmp4, mem_00AC8884);
+    ext_basic_string_concat(path2, p_tmp5, p_prefix2);
+
+    ext_basic_string_dtor(tmp5);
+    ext_basic_string_dtor(tmp4);
+    ext_basic_string_dtor(tmp3);
+    ext_basic_string_dtor(prefix2);
+
+    uint8_t exists1 = static_cast<uint8_t>(fn_006629B0(path1));
+    uint8_t exists2 = static_cast<uint8_t>(fn_006629B0(path2));
+    uint8_t result = (exists1 != 0 || exists2 != 0) ? 1 : 0;
+
+    ext_basic_string_dtor(path2);
+    ext_basic_string_dtor(path1);
+
+    return result;
+}
+} // namespace lift_0040AE20
