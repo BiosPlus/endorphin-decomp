@@ -3125,3 +3125,60 @@ int32_t __cdecl fn_00860CB0(char* outBuf, int32_t flag, int32_t maxLen, uint16_t
     return 0;
 }
 } // namespace lift_00860CB0
+
+// [0x0086B510]
+namespace lift_0086B510 {
+// @name gf2_onb_mul_158
+// @summary Multiplies two 158-bit GF(2^158) optimal normal basis elements
+
+extern uint8_t mem_00BC7390[];
+extern uint8_t mem_00BC760A[];
+
+static void ror_158(uint32_t* x) {
+    uint32_t carry = 0;
+    for (int i = 0; i < 5; ++i) {
+        uint32_t val = x[i];
+        uint32_t next_carry = val & 1u;
+        x[i] = (val >> 1) | (carry << 31);
+        carry = next_carry;
+    }
+    if (carry) {
+        x[0] |= 0x20000000u;
+    }
+}
+
+void sub_0086B510(const uint32_t* a, const uint32_t* b, uint32_t* out) {
+    uint32_t v[5];
+    uint32_t table[0x9e][5];
+
+    for (int i = 0; i < 5; ++i) {
+        out[i] = 0;
+        v[i] = b[i];
+        table[0][i] = a[i];
+    }
+
+    for (int16_t i = 1; i < 0x9e; ++i) {
+        for (int j = 0; j < 5; ++j) {
+            table[i][j] = table[i - 1][j];
+        }
+        ror_158(table[i]);
+    }
+
+    const int16_t* tbl1 = reinterpret_cast<const int16_t*>(mem_00BC7390);
+    const int16_t* tbl2 = reinterpret_cast<const int16_t*>(mem_00BC760A);
+
+    int16_t idx0 = tbl1[0];
+    for (int i = 0; i < 5; ++i) {
+        out[i] = table[idx0][i] & v[i];
+    }
+
+    for (int16_t i = 1; i < 0x9e; ++i) {
+        ror_158(v);
+        int16_t idx1 = tbl1[i];
+        int16_t idx2 = tbl2[i];
+        for (int j = 0; j < 5; ++j) {
+            out[j] ^= (table[idx2][j] ^ table[idx1][j]) & v[j];
+        }
+    }
+}
+} // namespace lift_0086B510
