@@ -7936,3 +7936,23 @@ void fn_006215D0(void* dest, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_006215D0
+
+// [0x006216E0] sub_006216E0 (54 bytes)
+namespace lift_006216E0 {
+// Known callee 0x006215D0: Unknown::copyConstructRecordRange_006215D0 (Copy-constructs `count` 0x48-byte records at dest from one source record (strings at +0x00/+0x1c, doubles at +0x38/+0x40); destroys already-built records and rethrows on exception.)
+// The caller pushes six cdecl arguments (matches the leaf declaration in decompiled_620000.cpp); the callee only uses the first three.
+extern void ext_006215D0(void* dest, uint32_t count, const void* val, void* vec, const void* val2, uint32_t tag);
+
+// @name Unknown::copyConstructRecordRange_006216E0
+// @class Unknown
+// @summary Copy-constructs `count` 0x48-byte records at dest from src via ext_006215D0 and returns dest + count*0x48 (one-past-the-end pointer).
+void* __stdcall fn_006216E0(void* dest, uint32_t count, const void* src) {
+    // The original pushes the caller's ECX value and a zero-low-byte flag as the
+    // unused trailing arguments; the callee does not read them, so pass 0.
+    ext_006215D0(dest, count, src, nullptr, src, 0);
+
+    const uintptr_t base = reinterpret_cast<uintptr_t>(dest);
+    const uint32_t bytes = count * 0x48u;
+    return reinterpret_cast<void*>(base + bytes);
+}
+} // namespace lift_006216E0
