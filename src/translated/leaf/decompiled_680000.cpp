@@ -6243,3 +6243,42 @@ void fn_00688280(void* first, int32_t hole, int32_t bottom, StdStringPairVal val
     dtor(val.bytes);
 }
 } // namespace lift_00688280
+
+// [0x006883E0] sub_006883E0 (170 bytes)
+namespace lift_006883E0 {
+// Pair<string,string> analogue of std::_Pop_heap. Copy-assigns *first into *dest,
+// then copy-constructs val and sifts it into the heap at [first, last) via ext_00688280.
+
+struct StdStringPairVal {
+    uint8_t raw[56];
+};
+
+extern void* ext_006981A0(void* self, const void* src);
+extern void ext_00688280(StdStringPairVal* first, int32_t hole, int32_t count, StdStringPairVal val);
+
+// MSVCP80 std::string assign / dtor, read from their IAT slots (thiscall).
+extern void* mem_00924FDC;
+extern void* mem_00924FF4;
+
+using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name std::_Pop_heap<pair<std::string,std::string>>
+// @summary Copy-assigns *first to *dest, adjusts the pair<string,string> max-heap in [first, last) with a copy of val, and destroys that copy.
+void fn_006883E0(StdStringPairVal* first, StdStringPairVal* last, StdStringPairVal* dest, StdStringPairVal val) {
+    uint8_t* const d = dest->raw;
+    uint8_t* const s = first->raw;
+
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(d, s);
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(d + 0x1c, s + 0x1c);
+
+    StdStringPairVal tmp{};
+    ext_006981A0(tmp.raw, val.raw);
+
+    int32_t count = static_cast<int32_t>(last - first);
+    ext_00688280(first, 0, count, tmp);
+
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp.raw + 0x1c);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp.raw);
+}
+} // namespace lift_006883E0
