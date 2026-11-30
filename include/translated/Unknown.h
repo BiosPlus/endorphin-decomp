@@ -397,6 +397,7 @@ struct Unknown_Fields {
     // +0x4   uint8_t field_0x04 (enable flag on inner object)  (evidence: 0x00788E50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer to holder object)  (evidence: 0x00788E50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer to inner object)  (evidence: 0x00788E50, 0x00810460) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    out_begin  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ownedA  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ownedPtr  (evidence: 0x00402CF0, 0x00402DD0, 0x004151D0, 0x00415250, 0x0041ACE0, 0x005A6650, 0x005A66D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ownedPtr0  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x4
@@ -568,6 +569,7 @@ struct Unknown_Fields {
     // +0x8   void*                    m_end  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::uint32_t            mode  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 nodePoolBase  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    out_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedB  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                ownerA  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x8
@@ -703,6 +705,7 @@ struct Unknown_Fields {
     // +0xC   std::string              name  (evidence: 0x005A2BD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
     // +0xC   HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    out_capacity_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
     // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
@@ -1147,6 +1150,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t                 index  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  initialized  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 iterEnd  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    listHeader  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    m20  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              name  (evidence: 0x00553520) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     ownerHwnd  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x20

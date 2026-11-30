@@ -7451,3 +7451,55 @@ void* fn_00664C60(void* out, const void* src) {
     return out;
 }
 } // namespace lift_00664C60
+
+// [0x006664B0] sub_006664B0 (184 bytes)
+namespace lift_006664B0 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+extern int mem_00925134;
+extern int mem_00924FF4;
+
+// @name Unknown::collectNodeStrings_006664B0
+// @class Unknown
+// @summary Zeroes the output string vector, then walks a circular list from the header at this+0x20 and appends each node's virtual string getter result (vtable slot 3) via ext_0040ECB0.
+// @field Unknown +0x04 void* out_begin
+// @field Unknown +0x08 void* out_end
+// @field Unknown +0x0C void* out_capacity_end
+// @field Unknown +0x20 void* listHeader
+// @field ListNode +0x00 void* next
+// @field ListNode +0x08 void* value
+void* fn_006664B0(void* self, void* out) {
+    // The original _invalid_parameter_noinfo (mem_00925134) guards are debug-iterator checks that can never fire here; reference the slot as metadata only.
+    (void)&mem_00925134;
+
+    // Output vector is reset to empty (begin/end/capacity; the +0x00 slot is left untouched).
+    lift_field<void*>(out, 0x04) = nullptr;
+    lift_field<void*>(out, 0x08) = nullptr;
+    lift_field<void*>(out, 0x0C) = nullptr;
+
+    // Circular list: header sentinel at this+0x20; iteration starts at header->next and stops when it returns to the header.
+    uint8_t* header = lift_field<uint8_t*>(self, 0x20);
+    uint8_t* node = *reinterpret_cast<uint8_t**>(header);
+
+    while (node != header) {
+        // Element object's vtable slot 3 (+0x0C) writes a std::string into the return buffer and returns its address.
+        uint8_t* obj = lift_field<uint8_t*>(node, 0x08);
+        alignas(8) uint8_t str[28];
+
+        using StringGetter = void* (*)(void* self_obj, void* ret_buf);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto getter = reinterpret_cast<StringGetter>(vtbl[3]);
+        const void* value = getter(obj, str);
+
+        ext_0040ECB0(out, value);
+
+        // Destroy the temporary std::string via the MSVCP80 import slot.
+        using StringDtor = void (*)(void*);
+        reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4))(str);
+
+        node = *reinterpret_cast<uint8_t**>(node);
+    }
+
+    return out;
+}
+} // namespace lift_006664B0
