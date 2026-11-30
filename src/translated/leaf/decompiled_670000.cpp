@@ -5453,3 +5453,41 @@ void* fn_006751B0(void* self) {
     return self;
 }
 } // namespace lift_006751B0
+
+// [0x0067D840]
+namespace lift_0067D840 {
+void ext_0067B7F0(void* self);
+
+// @name Basis::orthonormalize
+// @class Basis
+// @summary Normalizes axis A, builds C = B x A normalized, then recomputes B = A x C normalized.
+// @field Basis +0x00 float ax
+// @field Basis +0x04 float ay
+// @field Basis +0x08 float az
+// @field Basis +0x0C float bx
+// @field Basis +0x10 float by
+// @field Basis +0x14 float bz
+// @field Basis +0x18 float cx
+// @field Basis +0x1C float cy
+// @field Basis +0x20 float cz
+void sub_0067D840(void* self) {
+    float* a = reinterpret_cast<float*>(self);
+    float* b = a + 3;
+    float* c = a + 6;
+    ext_0067B7F0(a);
+    float t0 = a[1] * b[2] - b[1] * a[2];
+    float t1 = b[0] * a[2] - b[2] * a[0];
+    float t2 = b[1] * a[0] - b[0] * a[1];
+    c[0] = t0;
+    c[1] = t1;
+    c[2] = t2;
+    ext_0067B7F0(c);
+    t0 = a[2] * c[1] - a[1] * c[2];
+    t1 = c[2] * a[0] - c[0] * a[2];
+    t2 = a[1] * c[0] - a[0] * c[1];
+    b[0] = t0;
+    b[1] = t1;
+    b[2] = t2;
+    ext_0067B7F0(b);
+}
+} // namespace lift_0067D840
