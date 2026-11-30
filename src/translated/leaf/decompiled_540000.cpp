@@ -5323,3 +5323,103 @@ void fn_0054FE50(void* self) {
     }
 }
 } // namespace lift_0054FE50
+
+// [0x005409C0]
+namespace lift_005409C0 {
+// @name ViewportLayout::drawCrosshairAndActiveQuad
+// @class ViewportLayout
+// @summary Draws 2D OpenGL viewport divider lines and highlights the active quadrant.
+// @field ViewportLayout +0x0c int32_t field_0x0c
+// @field ViewportLayout +0x10 int32_t field_0x10
+// @field ViewportLayout +0x14 int32_t field_0x14
+// @field ViewportLayout +0x18 int32_t field_0x18
+// @field ViewportLayout +0xf8 int32_t field_0xf8
+// @field ViewportLayout +0x100 int32_t field_0x100
+// @field ViewportLayout +0x104 int32_t field_0x104
+// @field ViewportLayout +0x108 int32_t field_0x108
+// @field ViewportLayout +0x118 float[3] field_0x118
+// @field ViewportLayout +0x128 float* field_0x128
+// @field ViewportLayout +0x12c float* field_0x12c
+// @field ViewportLayout +0x134 int32_t field_0x134
+// @field ViewportLayout +0x138 int32_t field_0x138
+// @field ViewportLayout +0x13c uint8_t field_0x13c
+
+
+void __stdcall ext_0063E03C(double left, double right, double bottom, double top);
+
+extern void(__stdcall* mem_009253D4)(void);
+extern void(__stdcall* mem_009253D8)(uint32_t mode);
+extern void(__stdcall* mem_00925400)(int32_t x, int32_t y, int32_t width, int32_t height);
+extern void(__stdcall* mem_00925404)(void);
+extern void(__stdcall* mem_0092540C)(const float* v);
+extern void(__stdcall* mem_00925414)(void);
+extern void(__stdcall* mem_00925488)(void);
+extern void(__stdcall* mem_00925490)(uint32_t mode);
+extern void(__stdcall* mem_00925504)(double x, double y);
+extern void(__stdcall* mem_0092551C)(uint32_t face, uint32_t mode);
+extern void(__stdcall* mem_00925520)(float width);
+
+void __thiscall fn_005409C0(void* self) {
+    if (lift_field<int32_t>(self, 0x108) == 0) {
+        return;
+    }
+
+    int32_t width = lift_field<int32_t>(self, 0x134);
+    int32_t height = lift_field<int32_t>(self, 0x138);
+
+    mem_00925400(0, 0, width, height);
+    mem_009253D8(0x1701);
+    mem_00925414();
+    mem_009253D4();
+    ext_0063E03C(0.0, static_cast<double>(width), 0.0, static_cast<double>(height));
+
+    mem_009253D8(0x1700);
+    mem_009253D4();
+
+    mem_0092540C(&lift_field<float>(self, 0x118));
+    mem_00925520(1.0f);
+    mem_0092551C(0x404, 0x1B01);
+
+    int32_t split_x = lift_field<int32_t>(self, 0x100);
+    int32_t split_y = lift_field<int32_t>(self, 0x104);
+
+    mem_00925490(1);
+    mem_00925504(static_cast<double>(split_x - 1), 0.0);
+    mem_00925504(static_cast<double>(split_x - 1), static_cast<double>(height));
+    mem_00925504(0.0, static_cast<double>(split_y));
+    mem_00925504(static_cast<double>(width), static_cast<double>(split_y));
+    mem_00925488();
+
+    int32_t count = (lift_field<int32_t>(self, 0x108) != 0) ? 4 : 1;
+    int32_t active_idx = lift_field<int32_t>(self, 0xF8);
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (i == active_idx) {
+            const float* color = (lift_field<uint8_t>(self, 0x13C) != 0)
+                ? lift_field<const float*>(self, 0x12C)
+                : lift_field<const float*>(self, 0x128);
+            mem_0092540C(color);
+
+            int32_t dx_offset = (i == 1 || i == 3) ? 0 : -1;
+            int32_t dy_offset = (i == 0 || i == 1) ? -1 : 0;
+
+            uint8_t* rect = static_cast<uint8_t*>(self) + 0x14 + i * 0x3C;
+            int32_t x0 = lift_field<int32_t>(rect, -0x08);
+            int32_t y0 = lift_field<int32_t>(rect, -0x04);
+            int32_t x1 = lift_field<int32_t>(rect, 0x00);
+            int32_t y1 = lift_field<int32_t>(rect, 0x04);
+
+            mem_00925490(7);
+            mem_00925504(static_cast<double>(x0 + dx_offset), static_cast<double>(y0));
+            mem_00925504(static_cast<double>(x1 - 1), static_cast<double>(y0));
+            mem_00925504(static_cast<double>(x1 - 1), static_cast<double>(y1 + dy_offset));
+            mem_00925504(static_cast<double>(x0 + dx_offset), static_cast<double>(y1 + dy_offset));
+            mem_00925488();
+        }
+    }
+
+    mem_009253D8(0x1701);
+    mem_00925404();
+    mem_009253D8(0x1700);
+}
+} // namespace lift_005409C0
