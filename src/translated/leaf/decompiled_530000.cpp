@@ -4218,3 +4218,85 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
     return 1;
 }
 } // namespace lift_00535AC0
+
+// [0x00535700]
+namespace lift_00535700 {
+void* __thiscall ext_0052AD00(void* self, const void* key);
+bool __cdecl ext_00535330(const char* ext_name);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0054EF50(void* self);
+
+extern void* mem_00925458;  // OPENGL32!glShadeModel
+extern void* mem_00924FE4;  // MSVCP80!std::string::basic_string(const char*)
+extern void* mem_00924FF4;  // MSVCP80!std::string::~basic_string()
+extern void* mem_009253E4;  // OPENGL32!glClearColor
+extern void* mem_00925454;  // OPENGL32!glClearDepth
+extern void* mem_00925438;  // OPENGL32!glDisable
+extern void* mem_00925418;  // OPENGL32!glEnable
+extern void* mem_00925430;  // OPENGL32!glBlendFunc
+extern void* mem_00925450;  // OPENGL32!glAlphaFunc
+extern void* mem_0092544C;  // OPENGL32!glReadBuffer
+extern void* mem_00925448;  // OPENGL32!wglGetProcAddress
+
+extern uint8_t mem_00934424[];
+extern uint8_t mem_009549A0[];
+extern uint8_t mem_00954990[];
+extern float mem_00AEF66C;
+extern void* mem_00AEED24;
+
+// @name GlRenderer::initGlState_00535700
+// @class GlRenderer
+// @summary Initializes OpenGL state, clear color from map lookup, optional extension proc at +0x4B4, and global GL query object.
+// @field GlRenderer +0x300 uint8_t[4] field_0x300
+// @field GlRenderer +0x4B4 void* field_0x4B4
+int __thiscall fn_00535700(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    using GlEnumFn = void(__stdcall*)(uint32_t);
+    using GlBlendFuncFn = void(__stdcall*)(uint32_t, uint32_t);
+    using GlClearColorFn = void(__stdcall*)(float, float, float, float);
+    using GlClearDepthFn = void(__stdcall*)(double);
+    using GlAlphaFuncFn = void(__stdcall*)(uint32_t, float);
+    using WglGetProcAddressFn = void*(__stdcall*)(const char*);
+    using StringCtorFn = void(__thiscall*)(void*, const char*);
+    using StringDtorFn = void(__thiscall*)(void*);
+    using ScalarDtorFn = void(__thiscall*)(void*, uint32_t);
+
+    reinterpret_cast<GlEnumFn>(mem_00925458)(0x1D01u);  // GL_SMOOTH
+
+    uint8_t key_str[28];
+    reinterpret_cast<StringCtorFn>(mem_00924FE4)(key_str, reinterpret_cast<const char*>(mem_00934424));
+    auto* color_entry = static_cast<uint8_t*>(ext_0052AD00(base + 0x300, key_str));
+    reinterpret_cast<StringDtorFn>(mem_00924FF4)(key_str);
+
+    float r = *reinterpret_cast<float*>(color_entry + 0x08);
+    float g = *reinterpret_cast<float*>(color_entry + 0x0C);
+    float b = *reinterpret_cast<float*>(color_entry + 0x10);
+    float a = *reinterpret_cast<float*>(color_entry + 0x14);
+    reinterpret_cast<GlClearColorFn>(mem_009253E4)(r, g, b, a);
+
+    reinterpret_cast<GlClearDepthFn>(mem_00925454)(1.0);
+    reinterpret_cast<GlEnumFn>(mem_00925438)(0x0B71u);  // GL_DEPTH_TEST
+    reinterpret_cast<GlEnumFn>(mem_00925418)(0x0B44u);  // GL_CULL_FACE
+    reinterpret_cast<GlBlendFuncFn>(mem_00925430)(0x0302u, 0x0303u);  // GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA
+    reinterpret_cast<GlAlphaFuncFn>(mem_00925450)(0x0204u, mem_00AEF66C);  // GL_LEQUAL
+    reinterpret_cast<GlEnumFn>(mem_0092544C)(0x0405u);  // GL_BACK
+
+    if (ext_00535330(reinterpret_cast<const char*>(mem_009549A0))) {
+        void* proc = reinterpret_cast<WglGetProcAddressFn>(mem_00925448)(
+            reinterpret_cast<const char*>(mem_00954990));
+        *reinterpret_cast<void**>(base + 0x4B4) = proc;
+    }
+
+    void* alloc = ext_006A5C62(0x24u);
+    void* new_obj = alloc ? ext_0054EF50(alloc) : nullptr;
+    void* old_obj = mem_00AEED24;
+    if (new_obj != old_obj && old_obj != nullptr) {
+        auto* vtable = *reinterpret_cast<uintptr_t**>(old_obj);
+        reinterpret_cast<ScalarDtorFn>(vtable[0])(old_obj, 1u);
+    }
+    mem_00AEED24 = new_obj;
+
+    return 1;
+}
+} // namespace lift_00535700
