@@ -8235,3 +8235,141 @@ void __thiscall fn_00674320(void* self) {
     ext_006A5C5C(tree.head);
 }
 } // namespace lift_00674320
+
+// [0x0067FBC0]
+namespace lift_0067FBC0 {
+struct Pair_004ECB40 {
+    uint32_t first;
+    void* second;
+};
+
+extern void __stdcall ext_0067F630(void* self_out, void* other);
+extern void __thiscall ext_0067F9D0(void* self);
+extern void ext_006A6DD2(void);
+extern uint32_t __thiscall ext_0067F910(uintptr_t self);
+extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void __thiscall ext_00490960(void* self, void* out, uint32_t first, uint32_t dest, uint32_t check, uint32_t last);
+
+extern void (*mem_00925134)(void);
+
+// @name ExprParser::evaluateAndAssign
+// @class ExprParser
+// @summary Evaluates remaining operator stack entries, handles optional assignment, stores result into target +0x54, and clears value stack.
+// @field ExprParser +0x00 void* field_0x00
+// @field ExprParser +0x04 void* opStack
+// @field ExprParser +0x08 void* valStack
+void __thiscall fn_0067FBC0(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    auto invalid_param = mem_00925134;
+
+    while (true) {
+        uint8_t* op_vec = *reinterpret_cast<uint8_t**>(self_bytes + 0x04);
+        uint32_t begin = *reinterpret_cast<uint32_t*>(op_vec + 0x04);
+        if (begin == 0) {
+            break;
+        }
+        uint32_t end = *reinterpret_cast<uint32_t*>(op_vec + 0x08);
+        int32_t count = static_cast<int32_t>(end - begin) >> 2;
+        if (count == 0) {
+            break;
+        }
+
+        if (begin > end) {
+            invalid_param();
+        }
+        uint32_t last_elem = end - 4;
+        if (last_elem > *reinterpret_cast<uint32_t*>(op_vec + 0x08) ||
+            last_elem < *reinterpret_cast<uint32_t*>(op_vec + 0x04)) {
+            invalid_param();
+        }
+        if (last_elem >= *reinterpret_cast<uint32_t*>(op_vec + 0x08)) {
+            invalid_param();
+        }
+
+        void* op = *reinterpret_cast<void**>(static_cast<uintptr_t>(last_elem));
+        void** vtable = *reinterpret_cast<void***>(op);
+        auto fn = reinterpret_cast<void(__thiscall*)(void*, void*, void*)>(vtable[0x08 / 4]);
+        fn(op, *reinterpret_cast<void**>(self_bytes + 0x04), *reinterpret_cast<void**>(self_bytes + 0x08));
+    }
+
+    uint8_t* val_vec = *reinterpret_cast<uint8_t**>(self_bytes + 0x08);
+    uint32_t val_begin = *reinterpret_cast<uint32_t*>(val_vec + 0x04);
+    if (val_begin == 0) {
+        return;
+    }
+    uint32_t val_end = *reinterpret_cast<uint32_t*>(val_vec + 0x08);
+    int32_t val_count = static_cast<int32_t>(val_end - val_begin) >> 3;
+    if (val_count <= 1) {
+        // Skip assignment/throw, proceed to finalization if non-empty
+    } else if (val_count == 2) {
+        if (val_begin == 0 || (static_cast<int32_t>(val_end - val_begin) >> 3) == 0) {
+            invalid_param();
+        }
+        uint32_t first_elem = *reinterpret_cast<uint32_t*>(val_vec + 0x04);
+        void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(first_elem + 0x04));
+        void** vtable = *reinterpret_cast<void***>(obj);
+        auto check_fn = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x50 / 4]);
+        if (check_fn(obj) != 0) {
+            uint8_t* v2 = *reinterpret_cast<uint8_t**>(self_bytes + 0x08);
+            uint32_t b2 = *reinterpret_cast<uint32_t*>(v2 + 0x04);
+            if (b2 == 0 || static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(v2 + 0x08) - b2) >> 3) <= 1) {
+                invalid_param();
+            }
+            uint8_t* v3 = *reinterpret_cast<uint8_t**>(self_bytes + 0x08);
+            uint32_t rhs = *reinterpret_cast<uint32_t*>(v2 + 0x04) + 8;
+            uint32_t b3 = *reinterpret_cast<uint32_t*>(v3 + 0x04);
+            if (b3 == 0 || (static_cast<int32_t>(*reinterpret_cast<uint32_t*>(v3 + 0x08) - b3) >> 3) == 0) {
+                invalid_param();
+            }
+            ext_0067F630(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(v3 + 0x04))),
+                         reinterpret_cast<void*>(static_cast<uintptr_t>(rhs)));
+            ext_0067F9D0(*reinterpret_cast<void**>(self_bytes + 0x08));
+        } else {
+            ext_006A6DD2();
+            return;
+        }
+    } else {
+        ext_006A6DD2();
+        return;
+    }
+
+    uint8_t* final_vec = *reinterpret_cast<uint8_t**>(self_bytes + 0x08);
+    uint32_t final_begin = *reinterpret_cast<uint32_t*>(final_vec + 0x04);
+    if (final_begin == 0) {
+        return;
+    }
+    uint32_t final_end = *reinterpret_cast<uint32_t*>(final_vec + 0x08);
+    if ((static_cast<int32_t>(final_end - final_begin) >> 3) == 0) {
+        return;
+    }
+
+    Pair_004ECB40 tmp{};
+    uint32_t back_ptr = ext_0067F910(reinterpret_cast<uintptr_t>(final_vec));
+    Pair_004ECB40* cloned = ext_004ECB40(reinterpret_cast<const void*>(static_cast<uintptr_t>(back_ptr)), &tmp);
+    uint8_t* target_base = *reinterpret_cast<uint8_t**>(self_bytes + 0x00);
+    ext_0041CF50(target_base + 0x54, cloned);
+
+    if (tmp.second != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(tmp.second);
+        auto release_fn = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x78 / 4]);
+        release_fn(tmp.second, &tmp);
+    }
+
+    uint8_t* clear_vec = *reinterpret_cast<uint8_t**>(self_bytes + 0x08);
+    uint32_t clear_end = *reinterpret_cast<uint32_t*>(clear_vec + 0x08);
+    if (*reinterpret_cast<uint32_t*>(clear_vec + 0x04) > clear_end) {
+        invalid_param();
+    }
+    uint32_t clear_begin = *reinterpret_cast<uint32_t*>(clear_vec + 0x04);
+    if (clear_begin > *reinterpret_cast<uint32_t*>(clear_vec + 0x08)) {
+        invalid_param();
+    }
+    Pair_004ECB40 out_range{};
+    ext_00490960(clear_vec, &out_range,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(clear_vec)),
+                 clear_begin,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(clear_vec)),
+                 clear_end);
+}
+} // namespace lift_0067FBC0
