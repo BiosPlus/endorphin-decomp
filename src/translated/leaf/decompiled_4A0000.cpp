@@ -4888,3 +4888,33 @@ void* fn_004AFD40(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_004AFD40
+
+// [0x004A7630]
+namespace lift_004A7630 {
+extern unsigned int ext_004A5A00(unsigned int obj);
+extern void __thiscall ext_005A6300(void* thisp, unsigned int* p);
+extern void (*mem_00925134)(void);
+
+// @name collectDynamicCastTargets
+// @summary Iterates [begin, end) of src, calls ext_004A5A00 on each element, and inserts nonzero results into dst via ext_005A6300.
+// @field PtrVector +0x04 unsigned int* begin
+// @field PtrVector +0x08 unsigned int* end
+void sub_004A7630(void* dst, void* src)
+{
+    unsigned int** f = reinterpret_cast<unsigned int**>(src);
+    unsigned int* it = f[1];
+    if (it > f[2]) mem_00925134();
+    for (;;) {
+        unsigned int* last = f[2];
+        if (f[1] > last) mem_00925134();
+        if (it == last) break;
+        if (it >= f[2]) mem_00925134();
+        unsigned int r = ext_004A5A00(*it);
+        if (r != 0) {
+            ext_005A6300(dst, &r);
+        }
+        if (it >= f[2]) mem_00925134();
+        it += 1;
+    }
+}
+} // namespace lift_004A7630

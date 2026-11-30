@@ -9,12 +9,12 @@
 namespace lifted_layout {
 struct PtrVector_Fields {
     // +0x4   uint32_t                 begin  (evidence: 0x004E84A0, 0x004E8B60, 0x004FBE90) // CONFLICT: multiple definitions at +0x4
-    // +0x4   unsigned int*            begin  (evidence: 0x0046B190) // CONFLICT: multiple definitions at +0x4
+    // +0x4   unsigned int*            begin  (evidence: 0x0046B190, 0x004A7630) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    begin  (evidence: 0x004A6970) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   begin  (evidence: 0x004B4650, 0x004BA7A0, 0x004BA860, 0x00509F70, 0x0050AFA0, 0x005275A0, 0x00674F40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00483800, 0x00484FB0, 0x00485080) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 end  (evidence: 0x004E84A0, 0x004E8B60, 0x004FBE90) // CONFLICT: multiple definitions at +0x8
-    // +0x8   unsigned int*            end  (evidence: 0x0046B190) // CONFLICT: multiple definitions at +0x8
+    // +0x8   unsigned int*            end  (evidence: 0x0046B190, 0x004A7630) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    end  (evidence: 0x004A6970) // CONFLICT: multiple definitions at +0x8
     // +0x8   void**                   end  (evidence: 0x004B4650, 0x004BA7A0, 0x004BA860, 0x00509F70, 0x0050AFA0, 0x005275A0, 0x00674F40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00483800, 0x00484FB0, 0x00485080) // CONFLICT: multiple definitions at +0x8
