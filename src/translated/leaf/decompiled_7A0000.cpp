@@ -2348,3 +2348,24 @@ uint32_t sub_007AF2F0(const void* self)
     return ext_007AF240(self, height);
 }
 } // namespace lift_007AF2F0
+
+// [0x007AF8B0]
+namespace lift_007AF8B0 {
+uint8_t* ext_007AF8F0(uint16_t key);
+void ext_007AF800(void* self);
+
+// @name VTableObject::dispatchByKey
+// @class VTableObject
+// @summary Looks up a record by 16-bit key, reinstalls callbacks on the object, then invokes the record's handler (offset +0x8) or returns 1 if none.
+// @field FindRecordResult +0x08 void* handler
+int fn_007AF8B0(void* self, uint32_t key) {
+    uint8_t* rec = ext_007AF8F0((uint16_t)key);
+    ext_007AF800(self);
+    if (rec == nullptr) {
+        return 1;
+    }
+    typedef int (*Handler)(void*, uint32_t);
+    Handler h = *reinterpret_cast<Handler*>(rec + 0x8);
+    return h(self, key);
+}
+} // namespace lift_007AF8B0
