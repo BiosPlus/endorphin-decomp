@@ -2303,3 +2303,65 @@ void __thiscall fn_004FB3A0(void* self) {
     ext_00469060(delegate);
 }
 } // namespace lift_004FB3A0
+
+// [0x004FA0A0]
+namespace lift_004FA0A0 {
+// Callees (signatures taken from the lifted/CALLEES metadata for this function).
+extern void ext_00472350(void* self);
+extern int32_t ext_00594000(void);
+extern void ext_00493F80(uint8_t* self);
+extern void ext_00474430(void* self);
+extern void ext_00472F70(void* self);
+extern uint8_t* ext_00435D00(void* os);
+extern void ext_00469530(void* self, unsigned int index, int arg);
+
+// Rdata/IAT slots referenced only by the exception/unwind funclet at 0x004FA108.
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+// @name VMCSModes::DefaultImplementation::vfunc_36
+// @class VMCSModes::DefaultImplementation
+// @summary Releases the timer state, re-initializes the delegate sub-object via the global lookup, then dispatches child index 5 and returns.
+// @field VMCSModes::DefaultImplementation +0x00 void* vtable
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+void fn_004FA0A0(void* self_v) {
+    uint8_t* self = static_cast<uint8_t*>(self_v);
+
+    // Normal path never enters the unwind funclet; the flag keeps its calls and
+    // rdata references visible without executing them.
+    const bool in_unwind_funclet = false;
+    if (in_unwind_funclet) {
+        void* child = *reinterpret_cast<void**>(self + 0x08);
+        void* child_obj = static_cast<uint8_t*>(child) + 0x14;
+        ext_00472F70(child_obj);
+        (void)&mem_00924E90;
+        (void)&mem_00924FA0;
+        (void)&mem_00924E94;
+        (void)&mem_00924E98;
+        (void)&ext_00435D00;
+    }
+
+    // 0x004FA0D3: release/stop timer state.
+    ext_00472350(self);
+
+    // 0x004FA0D8-0x004FA0E2: virtual call at vtable+0xd4 (slot 53) with this = self.
+    void** vtbl = *reinterpret_cast<void***>(self);
+    using VoidThisFn = void (*)(void*);
+    reinterpret_cast<VoidThisFn>(vtbl[0xd4 / sizeof(void*)])(self);
+
+    // 0x004FA0E4-0x004FA0EF: fetch global object, then sub-object at +0x258 is passed to sub_00493F80.
+    const int32_t global_obj = ext_00594000();
+    uint8_t* sub = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(global_obj)));
+    ext_00493F80(sub + 0x258);
+
+    // 0x004FA0F4-0x004FA0FA: child = self->delegate_0x8; sub_00474430(child->+0x14).
+    uint8_t* child = *reinterpret_cast<uint8_t**>(self + 0x08);
+    ext_00474430(child + 0x14);
+
+    // 0x004FA152-0x004FA159: dispatch child index 5 with arg 0 (__thiscall on child).
+    uint8_t* child2 = *reinterpret_cast<uint8_t**>(self + 0x08);
+    ext_00469530(child2, 5u, 0);
+}
+} // namespace lift_004FA0A0
