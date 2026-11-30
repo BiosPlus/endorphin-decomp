@@ -7599,3 +7599,68 @@ void __stdcall fn_00672F20(void* src, void* dst) {
     fn_00672D60(dst, dBegin, dEnd, dCount, dst);
 }
 } // namespace lift_00672F20
+
+// [0x0067F130]
+namespace lift_0067F130 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (thiscall: ECX = parent, stack = name; returns the new child).
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+// Known callee 0x0067ECF0: formatDwordHex (thiscall: ECX = pointer to a DWORD; formats it as "%08x" into buf).
+extern int __thiscall ext_0067ECF0(void* self, char* buf, int size);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (thiscall: ECX = child, stack = name; returns the found/created node).
+extern void* __thiscall ext_00640110(void* self, const char* name);
+// Known callee 0x00427550: ResetChildAndAssignName (thiscall: ECX = holder whose first DWORD is the node; stack = C string name).
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+// Single-space separator literal from .rdata (u32 0x20 = " ").
+extern int mem_0092AB78;
+// MSVC runtime IAT slots used by the original (std::string ctor/+=/c_str/dtor, _invalid_parameter_noinfo
+// bounds checks). Replaced by std::string and omitted checks; referenced only so the global list matches.
+extern int mem_00924FE8;
+extern int mem_00924ED0;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+// @name Unknown::buildFloatHexRowChild_0067F130
+// @class Unknown
+// @summary Creates a child under the parent (ECX) named by the first name, builds a text string of the hex bit patterns of every float in the 12-byte-element vector at arg1 (three floats per element, each followed by a space), then finds/creates the grandchild named by the second name under that child and resets its name to the built string.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_0067F130(void* vec, void* parent, const char* name, const char* name2) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924ED0;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    // Element buffer: begin pointer at +0x04, end pointer at +0x08 (guest 32-bit addresses).
+    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t end   = lift_field<uint32_t>(vec, 0x08);
+
+    if (begin == 0) {
+        return;
+    }
+    int32_t count = static_cast<int32_t>(end - begin) / 12;
+    if (count == 0) {
+        return;
+    }
+
+    void* child = ext_006404E0(parent, name);
+
+    std::string text;
+    for (uint32_t p = begin; p != end; p += 12) {
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+        for (int i = 0; i < 3; ++i) {
+            float value = lift_field<float>(elem, i * 4);
+            char buf[0x14] = {};
+            ext_0067ECF0(&value, buf, 0x14);
+            text += buf;
+            text += reinterpret_cast<const char*>(&mem_0092AB78);
+        }
+    }
+
+    void* node = ext_00640110(child, name2);
+    void* holder = node;
+    ext_00427550(&holder, text.c_str());
+}
+} // namespace lift_0067F130
