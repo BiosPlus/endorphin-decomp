@@ -4314,3 +4314,58 @@ void __stdcall fn_0049AD90(const unsigned char* a, const unsigned char* b, const
     ((void(__stdcall*)(void*, const void*))(uintptr_t)ext_006A6DD2)(exc, (const void*)0x9dfd38);
 }
 } // namespace lift_0049AD90
+
+// [0x00499370] sub_00499370 (201 bytes)
+namespace lift_00499370 {
+// Known callee 0x00497720: Vec2::midpoint (Computes the midpoint between this 2D vector and another, writing to out and returning out.)
+extern uint32_t ext_00497720(uint32_t this_ptr, uint32_t out_ptr, uint32_t other_ptr);
+extern const float mem_009324A4;  // 0.5f
+extern void* mem_00925134;        // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern const float mem_0094B858;  // 0.007f
+
+// @name ComputeEndpointMidpointSpread
+// @class Unknown
+// @summary Writes {mid.x - e, mid.y - e, mid.x + e, mid.y + e} to out, where mid is the midpoint of the first and last Vec2 in the vector at self+0x88 (or (0.5, 0.5) if empty) and e = 2 * 0.007.
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+void fn_00499370(void* self, void* out) {
+    // Calls the CRT invalid-parameter handler through its IAT slot (fall-through, as in the original).
+    const auto invalid_parameter = [] {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    float mid_x = mem_009324A4;
+    float mid_y = mem_009324A4;
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x88);
+    if (begin != 0) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x8C);
+        const int32_t count = static_cast<int32_t>(end - begin) >> 3;
+        if (count != 0) {
+            if (begin > end) invalid_parameter();
+
+            const uint32_t last = end - 8;
+            if (last > end || last < begin) invalid_parameter();
+            if (last >= end) invalid_parameter();
+            if (begin > end) invalid_parameter();
+            if (!(begin < end)) invalid_parameter();
+
+            uint32_t tmp_out[2] = {0, 0};
+            const uint32_t res = ext_00497720(
+                begin,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_out)),
+                last);
+
+            void* const res_p = reinterpret_cast<void*>(static_cast<uintptr_t>(res));
+            mid_x = lift_field<float>(res_p, 0x0);
+            mid_y = lift_field<float>(res_p, 0x4);
+        }
+    }
+
+    const float eps = mem_0094B858 + mem_0094B858;
+    lift_field<float>(out, 0x0) = mid_x - eps;
+    lift_field<float>(out, 0x4) = mid_y - eps;
+    lift_field<float>(out, 0x8) = mid_x + eps;
+    lift_field<float>(out, 0xC) = mid_y + eps;
+}
+} // namespace lift_00499370
