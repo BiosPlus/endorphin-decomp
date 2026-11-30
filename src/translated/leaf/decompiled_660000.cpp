@@ -10596,3 +10596,83 @@ void fn_00663110(const char* filename, const std::string* data) {
     ext_006A6DD2();
 }
 } // namespace lift_00663110
+
+// [0x00665380]
+namespace lift_00665380 {
+extern void ext_0040ECB0(void* self, const void* value);
+extern uint32_t mem_00924EC4;
+extern uint32_t mem_00924ED0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FFC;
+extern uint32_t mem_00925030;
+extern uint32_t mem_00925034;
+extern uint32_t mem_00925098;
+extern uint32_t mem_00925120;
+
+// @name SplitQuotedTokens_00665380
+// @summary Splits a string into tokens using delimiters while preserving double-quoted substrings, pushing non-empty tokens to a string vector.
+void fn_00665380(const void* str_ptr, const void* delims_ptr, uint32_t /*unused*/, void* out_vec) {
+    (void)mem_00924EC4;
+    (void)mem_00924ED0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00924FFC;
+    (void)mem_00925030;
+    (void)mem_00925034;
+    (void)mem_00925098;
+    (void)mem_00925120;
+    const auto* str = static_cast<const std::string*>(str_ptr);
+    const auto* delims = static_cast<const std::string*>(delims_ptr);
+
+    std::string delims_with_quote(*delims);
+    delims_with_quote += "\"";
+
+    std::size_t pos = str->find_first_not_of(*delims, 0);
+    std::size_t end = 0;
+    bool quoted = false;
+
+    if ((*str)[pos] == '"') {
+        end = str->find_first_of("\"", pos + 1);
+        quoted = true;
+    } else {
+        end = str->find_first_of(delims_with_quote, pos);
+        quoted = false;
+    }
+
+    std::string token;
+    while (pos < end) {
+        if (quoted) {
+            token = str->substr(pos + 1, end - pos - 1);
+            end += 1;
+        } else {
+            token = str->substr(pos, end - pos);
+        }
+
+        if (!token.empty()) {
+            ext_0040ECB0(out_vec, &token);
+        }
+
+        if (end == std::string::npos || end == 0) {
+            break;
+        }
+
+        pos = str->find_first_not_of(*delims, end);
+        if (pos == std::string::npos) {
+            break;
+        }
+
+        if ((*str)[pos] == '"') {
+            end = str->find_first_of("\"", pos + 1);
+            quoted = true;
+        } else {
+            end = str->find_first_of(delims_with_quote, pos);
+            quoted = false;
+        }
+    }
+}
+} // namespace lift_00665380
