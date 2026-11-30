@@ -4934,3 +4934,52 @@ void fn_00792720(void* self, uint32_t mode) {
     reinterpret_cast<VirtualSlot5>(static_cast<uintptr_t>(slot5))(self, 4);
 }
 } // namespace lift_00792720
+
+// [0x007910C0] sub_007910C0 (275 bytes)
+namespace lift_007910C0 {
+extern void ext_00791400(void* self, const void* src);
+extern void ext_00790DA0(void* self, uint32_t value);
+extern void ext_00790E20(void* self, uint32_t value);
+extern const double mem_009324A8; // -0.5
+extern const double mem_00993828; // 0.5
+extern const double mem_0092C510; // 2.0
+extern const double mem_00993840; // 3.0
+
+// @name Unknown::setScalarAndDeriveTable_007910C0
+// @class Unknown
+// @summary Stores a scalar at self+0x40, builds a 128-byte stack table of scalar-derived doubles, passes it to copyAndDeriveFromSource_00791400, then calls ext_00790DA0(4) and ext_00790E20(1) and sets the flag at +0x5c.
+// @field Unknown +0x40 double field_0x40
+// @field Unknown +0x5c uint32_t field_0x5c
+void fn_007910C0(void* self, double x) {
+    const double neg_half = mem_009324A8;
+    const double half = mem_00993828;
+    const double two = mem_0092C510;
+    const double three = mem_00993840;
+
+    lift_field<double>(self, 0x40) = x;
+
+    // Scratch table (16 doubles = 128 bytes) read by ext_00791400 as 32 dwords.
+    double table[16] = {};
+    table[0] = x * neg_half;
+    table[1] = x;
+    table[2] = x * neg_half;
+    table[3] = 0.0;
+    table[4] = two - x * half;
+    table[5] = x * half - three;
+    table[6] = 0.0;
+    table[7] = 1.0;
+    table[8] = x * half - two;
+    table[9] = three - x;
+    table[10] = x * half;
+    table[11] = 0.0;
+    table[12] = x * half;
+    table[13] = x * neg_half;
+    table[14] = 0.0;
+    table[15] = 0.0;
+
+    ext_00791400(self, table);
+    ext_00790DA0(self, 4);
+    ext_00790E20(self, 1);
+    lift_field<uint32_t>(self, 0x5c) = 1;
+}
+} // namespace lift_007910C0
