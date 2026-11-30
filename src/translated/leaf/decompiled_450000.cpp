@@ -2631,3 +2631,50 @@ void fn_004573A0(void* self, void* list, int32_t* outIndex) {
     }
 }
 } // namespace lift_004573A0
+
+// [0x00451B20] sub_00451B20 (183 bytes)
+namespace lift_00451B20 {
+extern void __fastcall ext_00451AE0(void* self, int edx_unused, void* arg);
+extern void __fastcall ext_00454BA0(void* self);
+extern int32_t __cdecl ext_00468180(void);
+extern void __fastcall ext_00468F40(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern int mem_009242F4;
+
+// @name SceneNotesFrame::~SceneNotesFrame
+// @class SceneNotesFrame
+// @summary Destructor body: resets vtables of embedded sub-objects, unregisters them from global singletons, destroys MFC member, then runs base destructor.
+// @field SceneNotesFrame +0x00 void* vtable
+// @field SceneNotesFrame +0x12C uint8_t mfc_member
+// @field SceneNotesFrame +0x144 void* sub_vtable_144
+// @field SceneNotesFrame +0x148 void* sub_vtable_148
+// @field SceneNotesFrame +0x14C void* sub_vtable_14C
+extern void __fastcall fn_00451B20(void* self) {
+    char* base = reinterpret_cast<char*>(self);
+    void** p144 = reinterpret_cast<void**>(base + 0x144);
+    void** p148 = reinterpret_cast<void**>(base + 0x148);
+    void** p14C = reinterpret_cast<void**>(base + 0x14C);
+
+    *reinterpret_cast<uintptr_t*>(base) = 0x935c1c;
+    *reinterpret_cast<uintptr_t*>(p144) = 0x935c08;
+    *reinterpret_cast<uintptr_t*>(p148) = 0x935bf4;
+    *reinterpret_cast<uintptr_t*>(p14C) = 0x935bec;
+
+    char* g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj = *reinterpret_cast<void**>(g + 0x2DC);
+    ext_00451AE0(obj, 0, p144);
+
+    g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    char* o2 = *reinterpret_cast<char**>(g + 0x26C);
+    obj = *reinterpret_cast<void**>(o2 + 0x58);
+    ext_00451AE0(obj, 0, p148);
+
+    void* h = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    ext_00468F40(h);
+
+    using MfcDtor = void(__fastcall*)(void*);
+    reinterpret_cast<MfcDtor>(static_cast<uintptr_t>(mem_009242F4))(base + 0x12C);
+
+    ext_00454BA0(self);
+}
+} // namespace lift_00451B20
