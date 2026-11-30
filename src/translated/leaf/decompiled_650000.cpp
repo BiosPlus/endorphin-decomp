@@ -5450,3 +5450,181 @@ uint32_t __thiscall fn_0065E260(void* self, uint32_t arg0) {
     return index;
 }
 } // namespace lift_0065E260
+
+// [0x0065B140]
+namespace lift_0065B140 {
+// @name sub_0065B140
+// @summary Iterates over all pairs of elements in vector at +0x08 (stride 0x20) and resets their triangular table entry at +0x34.
+// @field +0x08 uint8_t* field_0x08
+// @field +0x0C uint8_t* field_0x0c
+// @field +0x10 uint8_t* field_0x10
+// @field +0x34 const uint32_t* field_0x34
+
+
+extern uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
+extern void ext_007CCB00(uint32_t elem, uint32_t value);
+
+extern void* mem_00925134;
+
+void __thiscall sub_0065B140(void* self) {
+    using InvalidParamFn = void (__cdecl*)();
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x08;
+    uint8_t* first1 = lift_field<uint8_t*>(self, 0x0C);
+    if (first1 > lift_field<uint8_t*>(self, 0x10)) {
+        invalid_param();
+    }
+
+    uint8_t* last1 = lift_field<uint8_t*>(vec, 0x08);
+    if (lift_field<uint8_t*>(vec, 0x04) > last1) {
+        invalid_param();
+    }
+
+    for (uint8_t* it1 = first1; ; it1 += 0x20) {
+        if (vec == nullptr) {
+            invalid_param();
+        }
+        if (it1 == last1) {
+            break;
+        }
+
+        uint8_t* first2 = lift_field<uint8_t*>(vec, 0x04);
+        if (first2 > lift_field<uint8_t*>(vec, 0x08)) {
+            invalid_param();
+        }
+        uint8_t* last2 = lift_field<uint8_t*>(vec, 0x08);
+        if (lift_field<uint8_t*>(vec, 0x04) > last2) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+
+        for (uint8_t* it2 = first2; ; it2 += 0x20) {
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it2 == last2) {
+                break;
+            }
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it2 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it1 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+
+            uint32_t b = lift_field<uint32_t>(it2, 0x1C);
+            uint32_t a = lift_field<uint32_t>(it1, 0x1C);
+            const uint32_t* table = lift_field<const uint32_t*>(self, 0x34);
+            uint32_t elem = ext_007CCEC0(table, a, b);
+            ext_007CCB00(elem, 0);
+
+            if (it2 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+        }
+
+        if (vec == nullptr) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+        if (it1 >= lift_field<uint8_t*>(vec, 0x08)) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+    }
+}
+} // namespace lift_0065B140
+
+// [0x0065B250]
+namespace lift_0065B250 {
+// @name sub_0065B250
+// @summary Iterates over all pairs of elements in vector at +0x08 and calls ext_007CCB00(ext_007CCEC0(field_0x34, a.id, b.id), 2).
+// @field Unknown +0x08 uint8_t[0x10] field_0x08
+// @field Unknown +0x0C void* field_0x0c
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x34 const uint32_t* field_0x34
+
+
+extern uint32_t __cdecl ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
+extern void __cdecl ext_007CCB00(uint32_t elem, uint32_t flag);
+
+extern void* mem_00925134;
+
+void __thiscall sub_0065B250(void* self) {
+    using InvalidParamFn = void (__cdecl*)();
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x08;
+    uint8_t* first = lift_field<uint8_t*>(vec, 0x04);
+    if (first > lift_field<uint8_t*>(vec, 0x08)) {
+        invalid_param();
+    }
+
+    uint8_t* last = lift_field<uint8_t*>(vec, 0x08);
+    if (lift_field<uint8_t*>(vec, 0x04) > last) {
+        invalid_param();
+    }
+
+    for (uint8_t* it1 = first; ; it1 += 0x20) {
+        if (vec == nullptr) {
+            invalid_param();
+        }
+        if (it1 == last) {
+            break;
+        }
+
+        uint8_t* inner_first = lift_field<uint8_t*>(vec, 0x04);
+        if (inner_first > lift_field<uint8_t*>(vec, 0x08)) {
+            invalid_param();
+        }
+
+        uint8_t* inner_last = lift_field<uint8_t*>(vec, 0x08);
+        if (lift_field<uint8_t*>(vec, 0x04) > inner_last) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+
+        for (uint8_t* it2 = inner_first; ; it2 += 0x20) {
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it2 == inner_last) {
+                break;
+            }
+
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it2 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (vec == nullptr) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+            if (it1 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+
+            uint32_t id2 = lift_field<uint32_t>(it2, 0x1C);
+            uint32_t id1 = lift_field<uint32_t>(it1, 0x1C);
+            const uint32_t* table = lift_field<const uint32_t*>(self, 0x34);
+            uint32_t elem = ext_007CCEC0(table, id1, id2);
+            ext_007CCB00(elem, 2);
+
+            if (it2 >= lift_field<uint8_t*>(vec, 0x08)) {
+                (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+            }
+        }
+
+        if (vec == nullptr) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+        if (it1 >= lift_field<uint8_t*>(vec, 0x08)) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+    }
+}
+} // namespace lift_0065B250
