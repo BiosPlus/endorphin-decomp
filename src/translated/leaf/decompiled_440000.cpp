@@ -7104,3 +7104,73 @@ void* fn_0044F9D0(void* self, std::uint32_t arg1, void* arg2) {
     return self;
 }
 } // namespace lift_0044F9D0
+
+// [0x0044A900]
+namespace lift_0044A900 {
+// @name sub_0044A900
+// @summary Updates color swatch (COLORREF at +0xf0), color control (+0x19c), and alpha text (+0xf4) from selected list item.
+// @field unknown +0xa8 void* field_0xa8
+// @field unknown +0xe0 void* field_0xe0
+// @field unknown +0xf0 uint32_t field_0xf0
+// @field unknown +0xf4 uint8_t field_0xf4
+// @field unknown +0x19c uint8_t field_0x19c
+
+
+    extern uint32_t mem_00925694;
+    extern uint32_t mem_00924FE0;
+    extern double mem_0092C518;
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_00924FF4;
+
+    void ext_0066A310(void* self);
+    void ext_0044A380(void* self, const float* vec);
+    std::string* ext_00664840(std::string* out, float value);
+    void ext_006A5F50(void* self, const char* text);
+    void ext_00493D90(void* self);
+
+using SendMessageAFn = int32_t(__stdcall*)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+using VfuncCCFn = void(__thiscall*)(void* self, const std::string* name, float* outVec);
+
+void __thiscall fn_0044A900(void* self) {
+    void* obj = lift_field<void*>(self, 0xe0);
+    if (!obj) {
+        return;
+    }
+
+    void* hwnd = lift_field<void*>(self, 0xa8);
+    auto sendMessage = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    int32_t sel = sendMessage(hwnd, 0x188, 0, 0);
+
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    const std::string* entryStr = reinterpret_cast<const std::string*>(
+        static_cast<uintptr_t>(0x00AD0F34u + static_cast<uint32_t>(sel) * 56u));
+    std::string name(*entryStr);
+
+    float vec[4];
+    ext_0066A310(vec);
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto vfuncCC = reinterpret_cast<VfuncCCFn>(vtable[0xcc / 4]);
+    vfuncCC(obj, &name, vec);
+
+    double scale = mem_0092C518;
+    uint8_t b = static_cast<uint8_t>(static_cast<int32_t>(vec[2] * scale));
+    uint8_t g = static_cast<uint8_t>(static_cast<int32_t>(vec[1] * scale));
+    uint8_t r = static_cast<uint8_t>(static_cast<int32_t>(vec[0] * scale));
+    uint32_t colorref = (static_cast<uint32_t>(b) << 16) |
+                        (static_cast<uint32_t>(g) << 8) |
+                        static_cast<uint32_t>(r);
+    lift_field<uint32_t>(self, 0xf0) = colorref;
+
+    ext_0044A380(static_cast<uint8_t*>(self) + 0x19c, vec);
+
+    std::string formatted;
+    ext_00664840(&formatted, vec[3]);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0xf4, formatted.c_str());
+
+    ext_00493D90(vec);
+}
+} // namespace lift_0044A900
