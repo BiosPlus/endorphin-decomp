@@ -276,3 +276,36 @@ bool __thiscall fn_00549600(void* self, uint32_t arg1, uint32_t arg2, const floa
     return true;
 }
 } // namespace lift_00549600
+
+// [0x00549370]
+namespace lift_00549370 {
+// @name Camera::vfunc_15
+// @class Camera
+// @summary Transforms a 4D vector by the view matrix, projects/transforms a second point via vfunc_20, and subtracts the two 4D vectors.
+// @field Camera +0x00 uint32_t* vtable
+
+extern void __thiscall ext_00549280(void* self, float* vec);
+extern float* __thiscall ext_0047FFA0(void* self, float* out, const float* b);
+
+void __thiscall fn_00549370(void* self, void* arg1, const float* arg2, float* out) {
+    float vec1[4];
+    vec1[0] = arg2[0];
+    vec1[1] = arg2[1];
+    vec1[2] = arg2[2];
+    vec1[3] = arg2[3];
+
+    ext_00549280(self, vec1);
+
+    float vec2[4];
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    using Vfunc20Fn = void(__thiscall*)(void*, void*, float*, float*);
+    Vfunc20Fn vfunc20 = reinterpret_cast<Vfunc20Fn>(vtable[0x50 / 4]);
+    vfunc20(self, arg1, vec2, out);
+
+    float* res = ext_0047FFA0(out, vec2, vec1);
+    out[0] = res[0];
+    out[1] = res[1];
+    out[2] = res[2];
+    out[3] = res[3];
+}
+} // namespace lift_00549370
