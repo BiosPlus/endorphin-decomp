@@ -2399,3 +2399,56 @@ uint32_t fn_0085F1F0(const char* str, const char** endptr, uint32_t mode) {
     return value;
 }
 } // namespace lift_0085F1F0
+
+// [0x0085D190] sub_0085D190 (171 bytes)
+namespace lift_0085D190 {
+// Self-recursive callee (original asm calls itself at 0x0085D1D5).
+extern int ext_0085D190(void* node, int32_t* query, int32_t flag, int (*cb)(void*, void*), void* ctx);
+
+// @name Unknown::walkKeyTree_0085D190
+// @summary Walks a sibling/child key tree matching a zero-terminated int32 key path; at the end of the path it counts matches and invokes cb (if non-null) per match (cb returning -1 aborts with -1, returning 0 stops with the count so far); when flag is 0 only the first sibling match at each level is considered. Returns the match count, -1 on abort, or 0 when the path is empty or the tree branch is missing.
+// @field KeyNode +0x00 int32_t key
+// @field KeyNode +0x14 void* firstChild
+// @field KeyNode +0x18 void* nextSibling
+int32_t fn_0085D190(void* node, int32_t* query, int32_t flag, int (*cb)(void*, void*), void* ctx) {
+    int32_t count = 0;
+    if (query == nullptr || query[0] == 0) {
+        return 0;
+    }
+
+    for (void* p = node; p != nullptr; p = lift_field<void*>(p, 0x18)) {
+        if (lift_field<int32_t>(p, 0x00) != query[0]) {
+            continue;
+        }
+
+        if (query[1] == 0) {
+            // End of key path: this node is a match.
+            count += 1;
+            if (cb != nullptr) {
+                int32_t r = cb(p, ctx);
+                if (r == -1) {
+                    return -1;
+                }
+                if (r == 0) {
+                    return count;
+                }
+            }
+        } else {
+            void* child = lift_field<void*>(p, 0x14);
+            if (child == nullptr) {
+                return 0;
+            }
+            int32_t r = ext_0085D190(child, &query[1], flag, cb, ctx);
+            count += r;
+            if (r == -1) {
+                return -1;
+            }
+        }
+
+        if (flag == 0) {
+            return count;
+        }
+    }
+    return count;
+}
+} // namespace lift_0085D190
