@@ -5378,3 +5378,63 @@ void fn_0070D2A0(void* self) {
     ext_006D2250(static_cast<unsigned char*>(self) + 0x70);
 }
 } // namespace lift_0070D2A0
+
+// [0x00709250]
+namespace lift_00709250 {
+extern uint32_t __thiscall ext_00708000(void* self, const char* name);
+extern void* __thiscall ext_00708D10(void* self, int32_t target_index);
+extern uint32_t __thiscall ext_00708D70(void* self);
+extern uint8_t __thiscall ext_00711A80(void* self);
+extern uint32_t __thiscall ext_00712000(void* self);
+
+// @name Unknown::CopyMatchingSubObjects_00709250
+// @class Unknown
+// @summary Copies matching subobjects from another object if compatible and names match.
+// @field Unknown +0x00 void** vtable
+extern void __thiscall fn_00709250(void* self, void* other) {
+    if (self == other) {
+        return;
+    }
+
+    auto** other_vtable = *reinterpret_cast<void***>(other);
+    auto** self_vtable = *reinterpret_cast<void***>(self);
+
+    using GetTypeFn = uint32_t(__thiscall*)(void*);
+    using IsCompatibleFn = uint8_t(__thiscall*)(void*, uint32_t);
+    using CopyFromFn = void(__thiscall*)(void*, void*);
+
+    uint32_t other_type = reinterpret_cast<GetTypeFn>(other_vtable[0x18 / 4])(other);
+    if (!reinterpret_cast<IsCompatibleFn>(self_vtable[0x14 / 4])(self, other_type)) {
+        return;
+    }
+
+    uint32_t count = ext_00708D70(other);
+    if (count == 0) {
+        return;
+    }
+
+    for (uint32_t i = 0; i < count; ++i) {
+        void* src_item = ext_00708D10(other, static_cast<int32_t>(i));
+        if (!src_item) {
+            continue;
+        }
+
+        const char* src_name = reinterpret_cast<const char*>(ext_00712000(src_item));
+        void* dst_item = reinterpret_cast<void*>(ext_00708000(self, src_name));
+        if (!dst_item) {
+            continue;
+        }
+
+        if (!ext_00711A80(dst_item)) {
+            continue;
+        }
+
+        const char* s1 = reinterpret_cast<const char*>(ext_00712000(src_item));
+        const char* s2 = reinterpret_cast<const char*>(ext_00712000(dst_item));
+        if (std::strcmp(s1, s2) == 0) {
+            auto** dst_vtable = *reinterpret_cast<void***>(dst_item);
+            reinterpret_cast<CopyFromFn>(dst_vtable[0x94 / 4])(dst_item, src_item);
+        }
+    }
+}
+} // namespace lift_00709250
