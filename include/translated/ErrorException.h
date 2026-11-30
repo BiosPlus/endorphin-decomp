@@ -8,8 +8,8 @@
 // Recovered field layout for ErrorException:
 namespace lifted_layout {
 struct ErrorException_Fields {
-    // +0x0   uint32_t                 vptr  (evidence: 0x006A2D90)
-    // +0xC   std::string              message  (evidence: 0x006A2D90)
-    // +0x28  std::string              field_0x28  (evidence: 0x006A2D90)
+    // +0x0   uint32_t                 vptr  (evidence: 0x006A2D90, 0x006A2F70, 0x006A30C0)
+    // +0xC   std::string              message  (evidence: 0x006A2D90, 0x006A2F70, 0x006A30C0)
+    // +0x28  std::string              field_0x28  (evidence: 0x006A2D90, 0x006A2F70, 0x006A30C0)
 };
 } // namespace lifted_layout
