@@ -2727,3 +2727,76 @@ void* fn_004D2BE0(void* self) {
     return self;
 }
 } // namespace lift_004D2BE0
+
+// [0x004D2C90] sub_004D2C90 (315 bytes)
+namespace lift_004D2C90 {
+extern void* ext_004C30D0(void* self, const void* str_arg);
+extern void* ext_005ABD70(void* self);
+extern void ext_005AA830(void* self, int32_t value);
+extern void ext_005AA850(void* self, const float* src);
+extern void ext_005AA890(void* self, const float* src);
+
+extern float mem_00948014;
+
+// @name NMData::AnimationEventDataSub::AnimationEventDataSub
+// @class NMData::AnimationEventDataSub
+// @summary Constructs an AnimationEventData-derived object, initializes its vtables, fields, and embedded AnimatableTransformSub at +0x198 with default vec3 values (500.0f).
+// @field NMData::AnimationEventDataSub +0x00 uint32_t vtable
+// @field NMData::AnimationEventDataSub +0x04 uint32_t vtable_0x04
+// @field NMData::AnimationEventDataSub +0x08 uint32_t vtable_0x08
+// @field NMData::AnimationEventDataSub +0x0c uint32_t vtable_0x0c
+// @field NMData::AnimationEventDataSub +0x150 uint32_t vtable_0x150
+// @field NMData::AnimationEventDataSub +0x154 uint32_t vtable_0x154
+// @field NMData::AnimationEventDataSub +0x158 uint32_t vtable_0x158
+// @field NMData::AnimationEventDataSub +0x180 uint32_t subobj_vtable_0x180
+// @field NMData::AnimationEventDataSub +0x188 uint32_t field_0x188
+// @field NMData::AnimationEventDataSub +0x18c uint32_t field_0x18c
+// @field NMData::AnimationEventDataSub +0x190 uint32_t field_0x190
+// @field NMData::AnimationEventDataSub +0x194 float field_0x194
+// @field NMData::AnimationEventDataSub +0x198 uint32_t subobj_vtable
+// @field NMData::AnimationEventDataSub +0x19c uint32_t subobj_vtable_0x04
+// @field NMData::AnimationEventDataSub +0x1a0 uint32_t subobj_vtable_0x08
+// @field NMData::AnimationEventDataSub +0x1a4 uint32_t subobj_vtable_0x0c
+// @field NMData::AnimationEventDataSub +0x2e8 uint32_t subobj_vtable_0x150
+// @field NMData::AnimationEventDataSub +0x328 void* child_notify_target
+void* fn_004D2C90(void* self, const void* str_arg) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_004C30D0(self, str_arg);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00948154;
+    lift_field<uint32_t>(self, 0x04) = 0x0094810C;
+    lift_field<uint32_t>(self, 0x08) = 0x009480CC;
+    lift_field<uint32_t>(self, 0x0c) = 0x0094807C;
+    lift_field<uint32_t>(self, 0x150) = 0x00948064;
+    lift_field<uint32_t>(self, 0x154) = 0x00948054;
+    lift_field<uint32_t>(self, 0x158) = 0x00948028;
+    lift_field<uint32_t>(self, 0x180) = 0x0094801C;
+
+    lift_field<uint32_t>(self, 0x188) = 1;
+    lift_field<uint32_t>(self, 0x18c) = 0;
+    lift_field<float>(self, 0x194) = 1.0f;
+    lift_field<uint32_t>(self, 0x190) = 0;
+
+    void* subobj = base + 0x198;
+    ext_005ABD70(subobj);
+
+    lift_field<uint32_t>(subobj, 0x00) = 0x0093EE24;
+    lift_field<uint32_t>(subobj, 0x04) = 0x0093EDDC;
+    lift_field<uint32_t>(subobj, 0x08) = 0x0093ED9C;
+    lift_field<uint32_t>(subobj, 0x0c) = 0x0093ED4C;
+    lift_field<uint32_t>(subobj, 0x150) = 0x0093ED38;
+
+    lift_field<void*>(self, 0x328) = base + 0x180;
+
+    ext_005AA830(subobj, 3);
+
+    float vec1[3] = { mem_00948014, mem_00948014, mem_00948014 };
+    ext_005AA850(subobj, vec1);
+
+    float vec2[3] = { mem_00948014, mem_00948014, mem_00948014 };
+    ext_005AA890(subobj, vec2);
+
+    return self;
+}
+} // namespace lift_004D2C90
