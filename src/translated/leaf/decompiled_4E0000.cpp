@@ -4429,3 +4429,69 @@ void fn_004E9BD0(uint8_t* self, uint8_t* container) {
     }
 }
 } // namespace lift_004E9BD0
+
+// [0x004E3480]
+namespace lift_004E3480 {
+// @name CleanupVectors_004E3480
+// @summary Releases and resets six vector-like buffers (five via MFC80!ord_764, one via _aligned_free), dispatching virtual 0x78 on the last vector's entries first.
+// @field Obj +0x08 void* field_0x08
+// @field Obj +0x0C uint32_t field_0x0C
+// @field Obj +0x10 uint32_t field_0x10
+// @field Obj +0x18 void* field_0x18
+// @field Obj +0x1C uint32_t field_0x1C
+// @field Obj +0x20 uint32_t field_0x20
+// @field Obj +0x28 void* field_0x28
+// @field Obj +0x2C uint32_t field_0x2C
+// @field Obj +0x30 uint32_t field_0x30
+// @field Obj +0x38 void* field_0x38
+// @field Obj +0x3C uint32_t field_0x3C
+// @field Obj +0x40 uint32_t field_0x40
+// @field Obj +0x48 void* field_0x48
+// @field Obj +0x4C uint32_t field_0x4C
+// @field Obj +0x50 uint32_t field_0x50
+// @field Obj +0x58 uint8_t* field_0x58
+// @field Obj +0x5C uint8_t* field_0x5C
+// @field Obj +0x60 uint32_t field_0x60
+
+
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_0092524C)(void*);
+
+static void free_and_reset_vec(uint8_t* self, size_t offset) {
+    void* ptr = lift_field<void*>(self, offset);
+    if (ptr != nullptr) {
+        ext_006A5C5C(ptr);
+    }
+    lift_field<uint32_t>(self, offset) = 0;
+    lift_field<uint32_t>(self, offset + 4) = 0;
+    lift_field<uint32_t>(self, offset + 8) = 0;
+}
+
+void __thiscall fn_004E3480(void* this_ptr) {
+    uint8_t* self = static_cast<uint8_t*>(this_ptr);
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x58);
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x5C);
+        ext_0048A120(begin, end);
+        ext_006A5C5C(lift_field<void*>(self, 0x58));
+    }
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5C) = 0;
+    lift_field<uint32_t>(self, 0x60) = 0;
+
+    free_and_reset_vec(self, 0x48);
+    free_and_reset_vec(self, 0x38);
+    free_and_reset_vec(self, 0x28);
+    free_and_reset_vec(self, 0x18);
+
+    void* aligned_ptr = lift_field<void*>(self, 0x08);
+    if (aligned_ptr != nullptr) {
+        mem_0092524C(aligned_ptr);
+    }
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+}
+} // namespace lift_004E3480
