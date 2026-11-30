@@ -9817,3 +9817,27 @@ void* __thiscall fn_0055DD40(void* self, void* out, void* obj) {
     return out;
 }
 } // namespace lift_0055DD40
+
+// [0x00550FA0] sub_00550FA0 (48 bytes)
+namespace lift_00550FA0 {
+extern void ext_0054FE50(void* self);
+extern void ext_005500C0(void* self);
+extern void ext_00550280(void* self);
+
+// @name Unknown::drawIndexedPrimitivesDispatch
+// @class Unknown
+// @summary Dispatch immediate-mode OpenGL indexed primitive drawing based on normals (+0x18) and texcoords (+0x20) presence.
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x20 uint32_t field_0x20
+void fn_00550FA0(void* self) {
+    if (lift_field<uint32_t>(self, 0x18) != 0) {
+        if (lift_field<uint32_t>(self, 0x20) != 0) {
+            ext_0054FE50(self);
+            return;
+        }
+        ext_005500C0(self);
+        return;
+    }
+    ext_00550280(self);
+}
+} // namespace lift_00550FA0
