@@ -4457,3 +4457,78 @@ void __stdcall fn_0054B030(float a) {
     (*reinterpret_cast<GlNoArgFn*>(&mem_0092552C))();
 }
 } // namespace lift_0054B030
+
+// [0x005405C0] sub_005405C0 (340 bytes)
+namespace lift_005405C0 {
+// Known callee 0x0068C530: Unknown::Construct_0068C530 (initializes vptr pair, clears +0x08, constructs +0x10 sub-object).
+// Known callee 0x0068BC50: Unknown::seedMersenneStateFromField_0068BC50 (seeds embedded state from this+0x08).
+// Known callee 0x0068BBF0: this-adjustor thunk to sub_00508680 (returns value in al; used as byte XOR key).
+// Known callee 0x0068BB60: Unknown::~Unknown_0068BB60 (destructor).
+// SEH frame (push 0x896BEB handler, fs:[0] link) is compiler boilerplate and is not lifted.
+extern void ext_00896BEB();
+extern void ext_0068C530(void* self);
+extern void ext_0068BC50(void* self);
+extern uint32_t ext_0068BBF0(void* self);
+extern void ext_0068BB60(void* self);
+
+// Win32/CRT imports: called through their IAT slots.
+extern void* mem_009254F4; // OPENGL32!glGenTextures
+extern void* mem_009254F0; // OPENGL32!glBindTexture
+extern void* mem_009254EC; // OPENGL32!glTexImage2D
+extern void* mem_009254E8; // OPENGL32!glTexParameteri
+extern void* mem_009252B4; // MSVCR80!rand
+
+extern uint32_t mem_00AF1430;            // GL texture name
+extern unsigned char mem_00A450F0[0x40000]; // 256x256 RGBA8 noise buffer
+
+// @name initRandomNoiseTexture_005405C0
+// @summary Generates a 256x256 RGBA noise texture: XORs two Mersenne-seeded byte streams into a 256KB buffer, uploads it as GL_TEXTURE_2D with repeat wrap and nearest filtering, then XORs a second stream after upload.
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_005405C0(void* self) {
+    (void)self;
+    (void)&ext_00896BEB;
+
+    // Local Mersenne object (0x9E8 bytes frame object).
+    alignas(8) unsigned char obj[0x9E8] = {};
+
+    using GenTexturesFn   = void(__stdcall*)(int32_t, uint32_t*);
+    using BindTextureFn   = void(__stdcall*)(uint32_t, uint32_t);
+    using TexImage2DFn    = void(__stdcall*)(uint32_t, int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t, uint32_t, const void*);
+    using TexParameteriFn = void(__stdcall*)(uint32_t, uint32_t, int32_t);
+    using RandFn          = int(__cdecl*)();
+
+    (*reinterpret_cast<GenTexturesFn*>(&mem_009254F4))(1, &mem_00AF1430);
+
+    ext_0068C530(obj);
+
+    lift_field<uint32_t>(obj, 0x08) = 0x6F;
+    ext_0068BC50(obj);
+
+    for (uint32_t i = 0; i < 0x40000; ++i) {
+        const uint8_t key = static_cast<uint8_t>(ext_0068BBF0(obj));
+        mem_00A450F0[i] ^= key;
+    }
+
+    (*reinterpret_cast<BindTextureFn*>(&mem_009254F0))(0x0DE1, mem_00AF1430);
+
+    (*reinterpret_cast<TexImage2DFn*>(&mem_009254EC))(
+        0x0DE1, 0, 0x1908, 0x100, 0x100, 0, 0x1908, 0x1401, mem_00A450F0);
+
+    auto texParameteri = *reinterpret_cast<TexParameteriFn*>(&mem_009254E8);
+    texParameteri(0x0DE1, 0x2802, 0x2900); // GL_TEXTURE_WRAP_S = GL_REPEAT
+    texParameteri(0x0DE1, 0x2803, 0x2900); // GL_TEXTURE_WRAP_T = GL_REPEAT
+    texParameteri(0x0DE1, 0x2800, 0x2601); // GL_TEXTURE_MAG_FILTER = GL_LINEAR
+    texParameteri(0x0DE1, 0x2801, 0x2600); // GL_TEXTURE_MIN_FILTER = GL_NEAREST
+
+    const int r = (*reinterpret_cast<RandFn*>(&mem_009252B4))();
+    lift_field<uint32_t>(obj, 0x08) = static_cast<uint32_t>(static_cast<uint8_t>(r));
+    ext_0068BC50(obj);
+
+    for (uint32_t i = 0; i < 0x40000; ++i) {
+        const uint8_t key = static_cast<uint8_t>(ext_0068BBF0(obj));
+        mem_00A450F0[i] ^= key;
+    }
+
+    ext_0068BB60(obj);
+}
+} // namespace lift_005405C0
