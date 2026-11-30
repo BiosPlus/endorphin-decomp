@@ -5025,3 +5025,54 @@ extern uint32_t fn_0085AE30(uint32_t bigEndian, void* stream, void* table) {
     return 0;
 }
 } // namespace lift_0085AE30
+
+// [0x008529D0]
+namespace lift_008529D0 {
+// @name initAesContext
+// @summary Initializes an AES context with mode, key size, key bytes, and expanded round keys.
+// @field AesContext +0x00 uint8_t mode
+// @field AesContext +0x04 int32_t keyBits
+// @field AesContext +0x08 uint8_t[32] key
+// @field AesContext +0x4c int32_t rounds
+// @field AesContext +0x54 uint32_t[60] roundKeys
+
+
+extern int __cdecl ext_008686E0(const uint32_t* key, uint32_t* rk, int rounds);
+extern int __cdecl ext_008688E0(uint8_t* state, int32_t blockCount);
+
+int __cdecl sub_008529D0(uint8_t* ctx, uint8_t mode, int32_t keyBits, const uint8_t* key) {
+    if (!ctx) {
+        return -3;
+    }
+    if (mode != 0 && mode != 1) {
+        return -1;
+    }
+    ctx[0] = mode;
+    if (keyBits != 128 && keyBits != 192 && keyBits != 256) {
+        return -2;
+    }
+
+    *reinterpret_cast<int32_t*>(ctx + 4) = keyBits;
+    if (key) {
+        std::memcpy(ctx + 8, key, static_cast<size_t>(keyBits / 8));
+    }
+
+    int32_t rounds = (keyBits / 32) + 6;
+    *reinterpret_cast<int32_t*>(ctx + 0x4c) = rounds;
+
+    uint8_t localKey[32];
+    int32_t keyBytes = *reinterpret_cast<int32_t*>(ctx + 4) / 8;
+    for (int32_t i = 0; i < keyBytes; ++i) {
+        localKey[i] = ctx[8 + i];
+    }
+
+    uint32_t* roundKeys = reinterpret_cast<uint32_t*>(ctx + 0x54);
+    ext_008686E0(reinterpret_cast<const uint32_t*>(localKey), roundKeys, rounds);
+
+    if (mode == 1) {
+        ext_008688E0(reinterpret_cast<uint8_t*>(roundKeys), *reinterpret_cast<int32_t*>(ctx + 0x4c));
+    }
+
+    return 1;
+}
+} // namespace lift_008529D0
