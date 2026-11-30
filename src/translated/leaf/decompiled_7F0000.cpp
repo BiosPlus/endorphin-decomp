@@ -4,6 +4,7 @@
 #include <cstring>
 #include <cpuid.h>
 #include <cstddef>
+#include <cmath>
 
 // [0x007F0B60] sub_007F0B60 (34 bytes)
 namespace lift_007F0B60 {
@@ -1611,3 +1612,87 @@ void fn_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index)
     blendLane(6);
 }
 } // namespace lift_007F48F0
+
+// [0x007FBEB0] sub_007FBEB0 (356 bytes)
+namespace lift_007FBEB0 {
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk
+// Returns *(DWORD*)(self + 0x44).
+extern DWORD ext_007C7000(DWORD self);
+// Known callee 0x007C6F70: GetField_0x44Thunk
+// Returns *(DWORD*)(arg0 + 0x48).
+extern DWORD ext_007C6F70(DWORD arg0);
+// Known callee 0x007C6FA0: get_field_0x10
+// Returns *(DWORD*)(ptr + 0x10).
+extern DWORD ext_007C6FA0(const void* ptr);
+// Known callee 0x007CC4E0: 3-arg helper (a, b, tmp) writing a float[3] to tmp.
+extern void ext_007CC4E0(DWORD a, DWORD b, float* tmp);
+// Known callee 0x007C6F60: offsetBy0x44. Returns arg0 + 0x44.
+extern DWORD ext_007C6F60(DWORD arg0);
+// Known callee 0x007CAB80: sub_007CAB80. Transforms float[3] arg1 in place using the object at arg0.
+extern void* ext_007CAB80(void* arg0, float* arg1);
+// Known callee 0x007CC510: dotWithOffsetDifference. Caller pushes three args (a, b, v).
+extern float ext_007CC510(DWORD a, DWORD b, float* v);
+// Constants from .rdata: mem_0099DEC8 = 0.0001, mem_00993830 = -1.0
+extern const double mem_0099DEC8;
+extern const double mem_00993830;
+
+namespace {
+
+inline void* dwordToPtr(DWORD v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+} // namespace
+
+// @name distanceGatedDotRatio_007FBEB0
+// @summary Computes d = A - B from two float[3] pointers fetched from arg0's pair; if |d| * arg1 is not below 0.0001 it projects a transformed direction onto d and writes res/dot to out, otherwise writes arg1 to out and returns 0.
+// @field Arg0Pair +0x00 DWORD field_0x00
+// @field Arg0Pair +0x04 DWORD field_0x04
+// @field OutRecord +0x00 DWORD field_0x00
+// @field OutRecord +0x04 float field_0x04
+DWORD fn_007FBEB0(void* arg0, float arg1, void* arg2) {
+    lift_field<DWORD>(arg2, 0x00) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(arg0));
+
+    const DWORD p0 = lift_field<DWORD>(arg0, 0x00);
+    const DWORD p1 = lift_field<DWORD>(arg0, 0x04);
+
+    (void)ext_007C7000(p0);                 // result discarded in original
+    const DWORD b = ext_007C7000(p1);
+    const DWORD r3 = ext_007C6F70(p1);
+    const DWORD bVecPtr = ext_007C6FA0(dwordToPtr(p1));
+    const DWORD aVecPtr = ext_007C6FA0(dwordToPtr(p0));
+
+    const float* A = static_cast<const float*>(dwordToPtr(aVecPtr));
+    const float* B = static_cast<const float*>(dwordToPtr(bVecPtr));
+    const float d0 = A[0] - B[0];
+    const float d1 = A[1] - B[1];
+    const float d2 = A[2] - B[2];
+
+    const float len2 = (d0 * d0 + d1 * d1) + d2 * d2;
+    const float len = std::sqrt(len2);
+    const double x = static_cast<double>(len) * static_cast<double>(arg1);
+
+    // fcomp + jp in the original: far path when !(x < 0.0001), including NaN.
+    if (x < mem_0099DEC8) {
+        lift_field<float>(arg2, 0x04) = arg1;
+        return 0;
+    }
+
+    const DWORD r = ext_007C6F70(p1);
+    float tmp[3];
+    ext_007CC4E0(b, r, tmp);
+    for (int k = 0; k < 3; ++k) {
+        tmp[k] = static_cast<float>(mem_00993830 * tmp[k]);
+    }
+
+    const DWORD q = ext_007C6F60(p0);
+    (void)ext_007CAB80(dwordToPtr(q), tmp);
+
+    float v[3];  // original passes a stack slot that is never written in this function
+    const float res = ext_007CC510(b, r3, v);
+
+    const float dot = tmp[0] * d0 + tmp[1] * d1 + tmp[2] * d2;
+    lift_field<float>(arg2, 0x04) = res / dot;
+    return 1;
+}
+} // namespace lift_007FBEB0
