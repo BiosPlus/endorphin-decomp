@@ -9677,3 +9677,113 @@ void fn_006608E0(void* first_, void* last_, int32_t depth) {
     }
 }
 } // namespace lift_006608E0
+
+// [0x00660340]
+namespace lift_00660340 {
+// @name sub_00660340
+// @summary Traverses a path of std::string segments to resolve a node or property, handling root/parent navigation and dynamic_cast.
+// @field NodeResolver +0x20 uint32_t vec_begin
+// @field NodeResolver +0x24 uint32_t vec_end
+// @field NodeResolver +0x2c int32_t current_index
+// @field NodeResolver +0x34 uint32_t field_0x34
+// @field NodeResolver +0x38 uint32_t field_0x38
+// @field NodeResolver +0x50 uint32_t field_0x50
+
+extern uint8_t __thiscall ext_006602F0(void* self, uint32_t arg1, uint32_t* out_str);
+extern uint32_t __cdecl ext_006A6E9E(uint32_t ptr, uint32_t vf_delta, uint32_t src_type, uint32_t dst_type, uint32_t is_ref);
+extern uint32_t __thiscall ext_0065F940(void* self, uint32_t node, uint32_t str_ptr);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00A9FB0C;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00A2E2D8;
+extern uint32_t mem_00A2E2F8;
+extern uint32_t mem_00A9FB08;
+
+extern uint32_t __thiscall fn_00660340(void* self, uint32_t node, uint8_t skip_last) {
+    if (node == 0) {
+        return 0;
+    }
+
+    uint32_t vec_begin = lift_field<uint32_t>(self, 0x20);
+    int32_t count = 0;
+    if (vec_begin != 0) {
+        uint32_t vec_end = lift_field<uint32_t>(self, 0x24);
+        count = static_cast<int32_t>(vec_end - vec_begin) / 28;
+    }
+
+    if (skip_last != 0) {
+        count -= 1;
+    }
+
+    lift_field<int32_t>(self, 0x2c) = 0;
+    if (count <= 0) {
+        return node;
+    }
+
+    using vfunc_t = uint32_t(__thiscall*)(uint32_t, int32_t);
+    using invalid_param_t = void(__cdecl*)();
+    using str_eq_t = uint8_t(__cdecl*)(uint32_t, uint32_t);
+
+    do {
+        uint32_t cur_begin = lift_field<uint32_t>(self, 0x20);
+        uint32_t idx = static_cast<uint32_t>(lift_field<int32_t>(self, 0x2c));
+        uint32_t len = 0;
+        if (cur_begin != 0) {
+            uint32_t cur_end = lift_field<uint32_t>(self, 0x24);
+            len = static_cast<uint32_t>(static_cast<int32_t>(cur_end - cur_begin) / 28);
+        }
+        if (cur_begin == 0 || idx >= len) {
+            reinterpret_cast<invalid_param_t>(mem_00925134)();
+        }
+
+        uint32_t elem_ptr = lift_field<uint32_t>(self, 0x20) + 28 * idx;
+        if (ext_006602F0(self, node, &elem_ptr) == 0) {
+            uint32_t f34 = lift_field<uint32_t>(self, 0x34);
+            if (ext_006602F0(self, f34, &elem_ptr) == 0) {
+                uint32_t f38 = lift_field<uint32_t>(self, 0x38);
+                ext_006602F0(self, f38, &elem_ptr);
+            }
+        }
+
+        bool handled = false;
+        if (lift_field<int32_t>(self, 0x2c) == 0) {
+            uint32_t* vtable = *reinterpret_cast<uint32_t**>(node);
+            vfunc_t fn10 = reinterpret_cast<vfunc_t>(vtable[4]);
+            if (fn10(node, 1) != 0) {
+                if (reinterpret_cast<str_eq_t>(mem_00924FC0)(elem_ptr, mem_00A9FB0C) != 0) {
+                    handled = true;
+                    while (true) {
+                        uint32_t* vt = *reinterpret_cast<uint32_t**>(node);
+                        vfunc_t f = reinterpret_cast<vfunc_t>(vt[4]);
+                        uint32_t parent = f(node, 1);
+                        if (parent == 0) {
+                            break;
+                        }
+                        node = parent;
+                    }
+                }
+            }
+        }
+
+        if (!handled) {
+            uint32_t cast_res = ext_006A6E9E(node, 0, mem_00A2E2F8, mem_00A2E2D8, 0);
+            if (cast_res != 0) {
+                if (reinterpret_cast<str_eq_t>(mem_00924FC0)(elem_ptr, mem_00A9FB08) != 0) {
+                    lift_field<int32_t>(self, 0x2c) += 1;
+                    lift_field<uint32_t>(self, 0x50) = cast_res;
+                    return 0;
+                }
+            }
+            node = ext_0065F940(self, node, elem_ptr);
+            if (node == 0) {
+                return 0;
+            }
+        }
+
+        lift_field<int32_t>(self, 0x2c) += 1;
+    } while (lift_field<int32_t>(self, 0x2c) < count);
+
+    return node;
+}
+} // namespace lift_00660340
