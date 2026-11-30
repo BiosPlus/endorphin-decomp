@@ -3684,3 +3684,108 @@ void __thiscall fn_004F1850(void* self, void* arg0) {
     }
 }
 } // namespace lift_004F1850
+
+// [0x004F21C0]
+namespace lift_004F21C0 {
+extern void* __thiscall ext_004EF890(void* self);
+extern void* __thiscall ext_00555470(void* self);
+extern void* __thiscall ext_00689E20(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_0041CE40(void* self, const char* str);
+extern void* __thiscall ext_00673D00(void* self, void* arg1, void* arg2, const std::string* arg3);
+extern void* ext_0043D780();
+
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name sub_004F21C0
+// @summary Constructor initializing vtables, scalar fields, container sentinel nodes, subobjects at +0x70 and +0x1C8, and registering a callback/name via vtable slot 2.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x04 void* vptr_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x1C8 void* field_0x1C8
+// @field Unknown +0x234 void* field_0x234
+// @field Unknown +0x240 void* field_0x240
+void* __thiscall fn_004F21C0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094C164u;
+    lift_field<uint32_t>(self, 0x04) = 0x0094C15Cu;
+    lift_field<uint32_t>(self, 0x08) = arg1;
+    lift_field<uint32_t>(self, 0x0C) = arg2;
+
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = arg3;
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* sub50 = base + 0x50;
+    lift_field<void*>(sub50, 0x04) = ext_004EF890(sub50);
+    lift_field<uint32_t>(sub50, 0x08) = 0;
+    lift_field<uint8_t>(self, 0x5C) = 1;
+
+    void* sub60 = base + 0x60;
+    void* node60 = ext_00555470(sub60);
+    lift_field<void*>(sub60, 0x04) = node60;
+    lift_field<uint8_t>(node60, 0x39) = 1;
+    lift_field<void*>(node60, 0x04) = node60;
+    lift_field<void*>(node60, 0x00) = node60;
+    lift_field<void*>(node60, 0x08) = node60;
+    lift_field<uint32_t>(sub60, 0x08) = 0;
+
+    void* sub70 = base + 0x70;
+    ext_00689E20(sub70, arg2, 0);
+
+    std::string tmp_str(reinterpret_cast<const char*>(0x00928B5D));
+    void* tmp_obj = nullptr;
+    void* res_obj = ext_0041CE40(&tmp_obj, reinterpret_cast<const char*>(0x0094C1A4));
+    ext_00673D00(base + 0x1C8, sub70, res_obj, &tmp_str);
+
+    if (tmp_obj != nullptr) {
+        void** vt = *reinterpret_cast<void***>(tmp_obj);
+        using vfn30_t = void(__thiscall*)(void*, void**);
+        void* self_ptr = self;
+        reinterpret_cast<vfn30_t>(vt[0x78 / 4])(tmp_obj, &self_ptr);
+    }
+
+    auto init_tree = [](void* tree) {
+        void* node = ext_0043D780();
+        lift_field<void*>(tree, 0x04) = node;
+        lift_field<uint8_t>(node, 0x15) = 1;
+        lift_field<void*>(node, 0x04) = node;
+        lift_field<void*>(node, 0x00) = node;
+        lift_field<void*>(node, 0x08) = node;
+        lift_field<uint32_t>(tree, 0x08) = 0;
+    };
+
+    init_tree(base + 0x234);
+    init_tree(base + 0x240);
+
+    lift_field<uint32_t>(self, 0x250) = 0;
+    lift_field<uint32_t>(self, 0x254) = 0;
+    lift_field<uint32_t>(self, 0x258) = 0;
+    lift_field<uint32_t>(self, 0x25C) = 0;
+
+    void** vt70 = *reinterpret_cast<void***>(sub70);
+    using vfn2_t = void(__thiscall*)(void*, void*, uint32_t, uint32_t);
+    reinterpret_cast<vfn2_t>(vt70[2])(sub70, reinterpret_cast<void*>(0x0094C184), 0, 0);
+
+    return self;
+}
+} // namespace lift_004F21C0
