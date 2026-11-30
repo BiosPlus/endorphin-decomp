@@ -8,8 +8,10 @@
 // Recovered field layout for Args:
 namespace lifted_layout {
 struct Args_Fields {
-    // +0x0   uint32_t field_0x00 (first value, passed to ext_007B78D0)  (evidence: 0x007B7D90)
-    // +0x4   uint32_t field_0x04 (second value, passed to ext_007B78D0)  (evidence: 0x007B7D90)
+    // +0x0   uint32_t field_0x00 (first value, passed to ext_007B78D0)  (evidence: 0x007B7D90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B7E40) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t field_0x04 (second value, passed to ext_007B78D0)  (evidence: 0x007B7D90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007B7E40) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t field_0x08 (third value, passed to ext_007B78D0)  (evidence: 0x007B7D90)
 };
 } // namespace lifted_layout

@@ -4118,3 +4118,25 @@ void sub_007BB7F0(std::uint32_t packed, float* out) {
     out[2] = static_cast<float>(((mem_0092A270 - x - y) / y) * Y);
 }
 } // namespace lift_007BB7F0
+
+// [0x007B7E40]
+namespace lift_007B7E40 {
+// @name writeTwoDwordsGated
+// @summary Writes two uint32_t values at arg+0x00 and arg+0x04 via ext_007B78D0, gating the second write on global byte flags mem_00B61218 and mem_00B61219.
+// @field Args +0x00 uint32_t field_0x00
+// @field Args +0x04 uint32_t field_0x04
+
+extern void ext_007B78D0(uint32_t value);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void fn_007B7E40(void* arg) {
+    auto* p = static_cast<const uint32_t*>(arg);
+
+    ext_007B78D0(p[0]);
+    if (mem_00B61218 == 0 || mem_00B61219 != 0) {
+        ext_007B78D0(p[1]);
+    }
+}
+} // namespace lift_007B7E40
