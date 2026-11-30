@@ -5795,3 +5795,94 @@ void* fn_00572B90(void* self, const std::string& key, const void* range) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(r.node + 0x28));
 }
 } // namespace lift_00572B90
+
+// [0x0057E170] sub_0057E170 (323 bytes)
+namespace lift_0057E170 {
+// Known callee 0x0057DCE0: std_vector_0x3C::push_back (Appends a copy of the 0x3C-byte element at src: copy-constructs in place when spare capacity exists, otherwise calls the reallocating insert helper ext_0057D9C0.)
+void __thiscall ext_0057DCE0(void* self, const void* src);
+
+// MSVCR80!_invalid_parameter_noinfo, reached through IAT slot 0x00925134. Called when a range check fails.
+extern uint32_t mem_00925134;
+// MSVCP80 operator==(const std::string&, const std::string&), reached through IAT slot 0x00924FC4. Returns bool.
+extern uint32_t mem_00924FC4;
+// MSVCP80 basic_string<char>::basic_string(), reached through IAT slot 0x00924FE8. Default constructor (thiscall).
+extern uint32_t mem_00924FE8;
+// MSVCP80 basic_string<char>::operator=(const basic_string&), reached through IAT slot 0x00924FDC (thiscall).
+extern uint32_t mem_00924FDC;
+// MSVCP80 basic_string<char>::operator=(const char*), reached through IAT slot 0x00924FD4 (thiscall).
+extern uint32_t mem_00924FD4;
+// MSVCP80 basic_string<char>::~basic_string(), reached through IAT slot 0x00924FF4 (thiscall).
+extern uint32_t mem_00924FF4;
+
+// @name std_vector_0x3C::findOrAppendByName
+// @class std_vector_0x3C
+// @summary Linear search of the 0x3C-byte element vector for an element whose std::string at +0x04 equals key; returns it. If absent, appends {flag=false, name=key, extra=""} and returns the new last element.
+// @field std_vector_0x3C +0x04 uint8_t* begin
+// @field std_vector_0x3C +0x08 uint8_t* end
+// @field std_element_0x3C +0x00 bool flag
+// @field std_element_0x3C +0x04 std::string name
+// @field std_element_0x3C +0x20 std::string extra
+void* __stdcall fn_0057E170(void* vec, const void* key) {
+    using InvalidFn = void(__cdecl*)();
+    using EqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+    using CtorFn = void(__thiscall*)(void* self);
+    using AssignStrFn = void*(__thiscall*)(void* self, const void* rhs);
+    using AssignCStrFn = void*(__thiscall*)(void* self, const char* rhs);
+    using DtorFn = void(__thiscall*)(void* self);
+
+    auto invalid = reinterpret_cast<InvalidFn>(static_cast<uintptr_t>(mem_00925134));
+    auto strEq = reinterpret_cast<EqFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto strCtor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strAssign = reinterpret_cast<AssignStrFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strAssignC = reinterpret_cast<AssignCStrFn>(static_cast<uintptr_t>(mem_00924FD4));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Range sanity check: begin must not be past end.
+    if (lift_field<uint8_t*>(vec, 0x04) > lift_field<uint8_t*>(vec, 0x08)) {
+        invalid();
+    }
+
+    // Linear search over elements; the element's name string lives at +0x04.
+    uint8_t* cur = lift_field<uint8_t*>(vec, 0x04);
+    for (;;) {
+        uint8_t* const end = lift_field<uint8_t*>(vec, 0x08);
+        if (cur == end) {
+            break;
+        }
+        if (!(cur < end)) {
+            invalid();
+        }
+        if (strEq(cur + 0x04, key)) {
+            return cur;
+        }
+        cur += 0x3C;
+    }
+
+    // Not found: build a temporary element {flag=false, name=key, extra=""} and append it.
+    alignas(8) uint8_t tmp[0x3C] = {};
+    uint8_t* const tmpName = tmp + 0x04;
+    uint8_t* const tmpExtra = tmp + 0x20;
+
+    strCtor(tmpName);
+    strCtor(tmpExtra);
+    strAssign(tmpName, key);
+    strAssignC(tmpExtra, ""); // original literal at .rdata 0x0092A0D0; assumed to be the empty string
+    tmp[0x00] = 0;            // flag = false
+
+    ext_0057DCE0(vec, tmp);
+
+    strDtor(tmpExtra);
+    strDtor(tmpName);
+
+    // Return the newly appended element (the new last one), range-checked against the vector bounds.
+    uint8_t* const newEnd = lift_field<uint8_t*>(vec, 0x08);
+    if (lift_field<uint8_t*>(vec, 0x04) > newEnd) {
+        invalid();
+    }
+    uint8_t* const last = newEnd - 0x3C;
+    if (last > newEnd || last < lift_field<uint8_t*>(vec, 0x04)) {
+        invalid();
+    }
+    return last;
+}
+} // namespace lift_0057E170
