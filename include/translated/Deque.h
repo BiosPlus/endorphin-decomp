@@ -8,9 +8,13 @@
 // Recovered field layout for Deque:
 namespace lifted_layout {
 struct Deque_Fields {
-    // +0x4   uint32_t**               field_0x04  (evidence: 0x0043D3E0)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0043D3E0)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0043D3E0)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x0043D3E0)
+    // +0x4   uint32_t**               field_0x04  (evidence: 0x0043D3E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   map  (evidence: 0x0043D4B0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0043D3E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   unsigned                 offset  (evidence: 0x0043D4B0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0043D3E0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   unsigned                 first  (evidence: 0x0043D4B0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  unsigned                 count  (evidence: 0x0043D4B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0043D3E0) // CONFLICT: multiple definitions at +0x10
 };
 } // namespace lifted_layout

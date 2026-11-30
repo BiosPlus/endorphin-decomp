@@ -8235,3 +8235,48 @@ extern void __stdcall fn_00433370(void* self, void* unused)
     append(hmenu, 0x10, hmenu, reinterpret_cast<const char*>(0x92f91c));
 }
 } // namespace lift_00433370
+
+// [0x0043D4B0] sub_0043D4B0 (194 bytes)
+namespace lift_0043D4B0 {
+extern int mem_00925134;
+
+// @name deque_copy_uint32
+// @summary Copies 32-bit elements between two block-based (4 per block) deques by index range; fills result struct.
+// @field Deque +0x04 void** map
+// @field Deque +0x08 unsigned offset
+// @field Deque +0x0c unsigned first
+// @field Deque +0x10 unsigned count
+static inline void invalid_param() {
+    (*reinterpret_cast<void (__cdecl **)()>(&mem_00925134))();
+}
+
+extern unsigned* fn_0043D4B0(unsigned* out, unsigned a1, char* srcDeque, unsigned cur,
+                                 unsigned a4, unsigned a5, unsigned end, unsigned a7,
+                                 char* dstDeque, unsigned dstIdx) {
+    while (cur != end) {
+        unsigned s = cur >> 2, sub = cur & 3;
+        if (!srcDeque) invalid_param();
+        if (cur >= *(unsigned*)(srcDeque + 0x10) + *(unsigned*)(srcDeque + 0xc)) invalid_param();
+        unsigned off = *(unsigned*)(srcDeque + 8);
+        if (!(off > s)) s -= off;
+        unsigned* sblk = (*(unsigned***)(srcDeque + 4))[s];
+        unsigned* src = sblk + sub;
+
+        unsigned d = dstIdx >> 2, dsub = dstIdx & 3;
+        if (!dstDeque) invalid_param();
+        if (dstIdx >= *(unsigned*)(dstDeque + 0x10) + *(unsigned*)(dstDeque + 0xc)) invalid_param();
+        unsigned doff = *(unsigned*)(dstDeque + 8);
+        if (!(doff > d)) d -= doff;
+        unsigned* dblk = (*(unsigned***)(dstDeque + 4))[d];
+
+        unsigned v = *src;
+        ++dstIdx;
+        ++cur;
+        dblk[dsub] = v;
+    }
+    out[1] = (unsigned)(size_t)dstDeque;
+    out[2] = dstIdx;
+    out[0] = 0;
+    return out;
+}
+} // namespace lift_0043D4B0
