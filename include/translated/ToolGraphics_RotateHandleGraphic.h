@@ -11,7 +11,12 @@
 namespace lifted_layout {
 struct ToolGraphics_RotateHandleGraphic_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x0054A330)
-    // +0x18  uint32_t                 quadricLine  (evidence: 0x0054A330)
-    // +0x1C  uint32_t                 quadricFill  (evidence: 0x0054A330)
+    // +0x4   float                    field_0x04  (evidence: 0x0054A3D0)
+    // +0x8   float                    field_0x08  (evidence: 0x0054A3D0)
+    // +0xC   float                    field_0x0c  (evidence: 0x0054A3D0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0054A3D0)
+    // +0x14  float                    field_0x14  (evidence: 0x0054A3D0)
+    // +0x18  uint32_t                 quadricLine  (evidence: 0x0054A330, 0x0054A3D0)
+    // +0x1C  uint32_t                 quadricFill  (evidence: 0x0054A330, 0x0054A3D0)
 };
 } // namespace lifted_layout

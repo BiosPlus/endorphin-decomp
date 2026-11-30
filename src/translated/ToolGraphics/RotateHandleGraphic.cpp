@@ -1,0 +1,146 @@
+// Lifted C++ translation unit: lifted/ToolGraphics/RotateHandleGraphic.cpp
+#include "lift_compat.h"
+
+// [0x0054A3D0]
+namespace lift_0054A3D0 {
+// @name ToolGraphics::RotateHandleGraphic::vfunc_4
+// @class ToolGraphics::RotateHandleGraphic
+// @summary Renders the 3D rotation handle gizmo (sphere, three orthogonal axis rings, and outer billboarded ring) with OpenGL selection-mode support.
+// @field ToolGraphics::RotateHandleGraphic +0x04 float field_0x04
+// @field ToolGraphics::RotateHandleGraphic +0x08 float field_0x08
+// @field ToolGraphics::RotateHandleGraphic +0x0c float field_0x0c
+// @field ToolGraphics::RotateHandleGraphic +0x10 uint32_t field_0x10
+// @field ToolGraphics::RotateHandleGraphic +0x14 float field_0x14
+// @field ToolGraphics::RotateHandleGraphic +0x18 uint32_t quadricLine
+// @field ToolGraphics::RotateHandleGraphic +0x1c uint32_t quadricFill
+
+
+extern uint32_t mem_00AF6108;
+extern void (__stdcall *mem_0092546C)(uint32_t mask);
+extern void (__stdcall *mem_00925520)(float width);
+extern void (__stdcall *mem_00925414)(void);
+extern void (__stdcall *mem_009253CC)(uint32_t name);
+extern void (__stdcall *mem_009254B8)(uint32_t pname, float* params);
+extern void (__stdcall *mem_009254B4)(const float* m);
+extern void (__stdcall *mem_00925404)(void);
+extern void (__stdcall *mem_00925524)(void);
+extern void (__stdcall *mem_009254D0)(float r, float g, float b, float a);
+extern void (__stdcall *mem_0092550C)(uint32_t mode);
+extern void (__stdcall *mem_009254CC)(float angle, float x, float y, float z);
+extern void (__stdcall *mem_0092552C)(void);
+
+void __stdcall ext_0063E024(void* quad, double inner, double outer, int32_t slices, int32_t loops);
+void __stdcall ext_0063E036(void* quad, double radius, int32_t slices, int32_t stacks);
+
+static void reset_modelview_rotation() {
+    float m[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    mem_009254B8(0x0BA6u, m);
+    m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
+    m[4] = 0.0f; m[5] = 1.0f; m[6] = 0.0f;
+    m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f;
+    mem_009254B4(m);
+}
+
+void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
+    uint8_t* self = static_cast<uint8_t*>(self_ptr);
+    uint8_t* ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(mem_00AF6108));
+
+    float scale = lift_field<float>(ctx, 0xC8) * lift_field<float>(self, 0x08) * lift_field<float>(self, 0x04);
+    lift_field<float>(self, 0x14) = scale;
+
+    float lineWidth = lift_field<float>(ctx, 0xC4);
+    mem_0092546C(4u);
+    mem_00925520(lineWidth);
+
+    constexpr uint32_t kSelectMode = 0x1C02u;
+    constexpr float kAlpha = 0.2f;
+
+    if (mode == kSelectMode) {
+        mem_009253CC(4u);
+        mem_00925414();
+        reset_modelview_rotation();
+        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1C))),
+                     0.0, static_cast<double>(lift_field<float>(self, 0x14)), 8, 1);
+        mem_00925404();
+        mem_00925524();
+        mem_009253CC(0u);
+    } else {
+        mem_009254D0(1.0f, 1.0f, 1.0f, kAlpha);
+        double sphereRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 0.9;
+        void* quadFill = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1C)));
+        if (lift_field<uint32_t>(self, 0x10) == 4u && flag != 0u) {
+            ext_0063E036(quadFill, sphereRadius, 20, 16);
+        } else {
+            mem_0092550C(0u);
+            ext_0063E036(quadFill, sphereRadius, 20, 16);
+            mem_0092550C(0x0405u);
+        }
+        if (lift_field<uint32_t>(self, 0x10) == 0u) {
+            mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
+        } else {
+            mem_009254D0(lift_field<float>(self, 0x0C), 0.0f, 0.0f, kAlpha);
+        }
+    }
+
+    void* quadLine = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x18)));
+    double radius = static_cast<double>(lift_field<float>(self, 0x14));
+
+    mem_00925414();
+    mem_009254CC(90.0f, 0.0f, 1.0f, 0.0f);
+    ext_0063E024(quadLine, radius, radius, 36, 1);
+    mem_00925404();
+
+    if (mode == kSelectMode) {
+        mem_00925524();
+        mem_009253CC(1u);
+    } else if (lift_field<uint32_t>(self, 0x10) == 1u) {
+        mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
+    } else {
+        mem_009254D0(0.0f, lift_field<float>(self, 0x0C), 0.0f, kAlpha);
+    }
+
+    mem_00925414();
+    mem_009254CC(90.0f, 1.0f, 0.0f, 0.0f);
+    radius = static_cast<double>(lift_field<float>(self, 0x14));
+    ext_0063E024(quadLine, radius, radius, 36, 1);
+    mem_00925404();
+
+    if (mode == kSelectMode) {
+        mem_00925524();
+        mem_009253CC(2u);
+    } else if (lift_field<uint32_t>(self, 0x10) == 2u) {
+        mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
+    } else {
+        mem_009254D0(0.0f, 0.0f, lift_field<float>(self, 0x0C), kAlpha);
+    }
+
+    radius = static_cast<double>(lift_field<float>(self, 0x14));
+    ext_0063E024(quadLine, radius, radius, 36, 1);
+
+    if (mode == kSelectMode) {
+        mem_00925524();
+        mem_009253CC(3u);
+    } else if (lift_field<uint32_t>(self, 0x10) == 3u) {
+        mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
+    } else {
+        float c = lift_field<float>(self, 0x0C);
+        mem_009254D0(0.0f, c, c, kAlpha);
+    }
+
+    mem_00925414();
+    reset_modelview_rotation();
+    double outerRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 1.2;
+    ext_0063E024(quadLine, outerRadius, outerRadius, 36, 1);
+    mem_00925404();
+
+    if (mode == kSelectMode) {
+        mem_00925524();
+    }
+    mem_0092552C();
+}
+} // namespace lift_0054A3D0
