@@ -4947,3 +4947,50 @@ void __thiscall fn_00541220(void* self, DWORD arg1) {
     lift_field<DWORD>(self, 0xfc) = lift_field<DWORD>(self, 0xf8);
 }
 } // namespace lift_00541220
+
+// [0x00547DC0]
+namespace lift_00547DC0 {
+extern void __thiscall ext_005D0460(void* self, float arg0);
+extern const double mem_00956CA8;
+extern const float mem_00956CA0;
+extern const double mem_00956C98;
+extern const float mem_00956C90;
+
+// @name sub_00547DC0
+// @summary Updates and clamps a float field to [-1.57, 1.57] or delegates to a child object depending on state
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0xa0 void* field_0xa0
+void __thiscall fn_00547DC0(void* self, float arg0) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(base);
+
+    using Vfn0x40 = int(__thiscall*)(void*);
+    int state = reinterpret_cast<Vfn0x40>(vtable[0x40 / sizeof(uintptr_t)])(self);
+    if (state == 1) {
+        const uint8_t* flag_ptr = *reinterpret_cast<const uint8_t* const*>(base + 0x28);
+        if (*flag_ptr != 0) {
+            return;
+        }
+    }
+
+    void* child = *reinterpret_cast<void**>(base + 0xa0);
+    if (child != nullptr) {
+        ext_005D0460(child, arg0);
+        return;
+    }
+
+    float& val = *reinterpret_cast<float*>(base + 0x68);
+    val -= arg0;
+
+    if (!(static_cast<double>(val) >= mem_00956CA8)) {
+        val = mem_00956CA0;
+    } else if (static_cast<double>(val) > mem_00956C98) {
+        val = mem_00956C90;
+    }
+
+    vtable = *reinterpret_cast<uintptr_t**>(base);
+    using Vfn0x44 = void(__thiscall*)(void*);
+    reinterpret_cast<Vfn0x44>(vtable[0x44 / sizeof(uintptr_t)])(self);
+}
+} // namespace lift_00547DC0
