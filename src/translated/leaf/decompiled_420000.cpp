@@ -5082,7 +5082,8 @@ extern uint8_t __thiscall fn_0042E2C0(void* self, void* a1, void* a2) {
     }
 
     void* literal = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00ACDAB0));
-    if (vcall_slot0(slot, literal) == 0) {
+    uint32_t lit_result = vcall_slot0(slot, literal);
+    if (lit_result == 0) {
         void* msg = ext_00420600(literal);
         alignas(8) unsigned char exc[0x20];
         ext_0041FF30(exc, msg);
@@ -5090,12 +5091,63 @@ extern uint8_t __thiscall fn_0042E2C0(void* self, void* a1, void* a2) {
         return 0; // not reached: _CxxThrowException does not return
     }
 
-    uint32_t r2 = ext_004278C0(a1, a2);
+    // Literal check passed: 0x42BD00 receives the nonzero check result (not 0x4278C0's).
     alignas(8) unsigned char entry2[0x40];
-    void* rec2 = ext_0042BD00(entry2, self, reinterpret_cast<void*>(static_cast<uintptr_t>(r2)));
+    void* rec2 = ext_0042BD00(entry2, self, reinterpret_cast<void*>(static_cast<uintptr_t>(lit_result)));
     ext_0042C600(slot, a1, rec2);
     alignas(8) unsigned char dtor_tmp2[0x40];
     ext_00429100(dtor_tmp2);
     return 1;
 }
 } // namespace lift_0042E2C0
+
+// [0x0042F860] sub_0042F860 (164 bytes)
+namespace lift_0042F860 {
+// Known callee 0x00669140: LookupIndexedEntryOrThrow_00669140 (Returns ext_00668F50(self, index, key, owner) if non-null; otherwise builds a local exception object via ext_0041FF30(exc, key, owner) and throws it through ext_006A6DD2.)
+extern void* __thiscall ext_00669140(void* self, uint32_t index, const void* key, void* owner);
+// Known callee 0x006629E0: thunk_MSVCR80_remove (IAT jump thunk forwarding to MSVCR80!remove.)
+extern int ext_006629E0(const char* path);
+// MSVCP80 IAT slots (addresses of mem_ symbols that hold the real function pointers).
+extern int mem_00924FDC; // std::string::operator=(const std::string&)
+extern int mem_00924FF0; // std::string::c_str() const
+extern int mem_00924FF4; // std::string::~basic_string()
+
+namespace {
+
+using StrCopyAssign = void* (*)(void* self, const void* src);
+using StrCStr       = const char* (*)(void* self);
+using StrDtor       = void (*)(void* self);
+
+// Resolve an IAT slot (address of a mem_ symbol) to the function pointer it holds.
+inline void* iat_slot(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+} // namespace
+
+// @name Unknown::lookupAssignRemoveTemp_0042F860
+// @class Unknown
+// @summary Looks up index 0 via ext_00669140(this->+0x00, 0, &this->+0x04, &this->+0x20), assigns this->+0x3c into the result's +0x74 string, removes the file named by this->+0x58 via remove(), then destroys the four member strings in reverse order.
+// @field Unknown +0x00 void* lookupSelf
+// @field Unknown +0x04 std::string key
+// @field Unknown +0x20 std::string owner
+// @field Unknown +0x3c std::string value
+// @field Unknown +0x58 std::string path
+void __thiscall fn_0042F860(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* entry = ext_00669140(*reinterpret_cast<void**>(base), 0u,
+                               base + 0x04, base + 0x20);
+
+    reinterpret_cast<StrCopyAssign>(iat_slot(&mem_00924FDC))(
+        static_cast<uint8_t*>(entry) + 0x74, base + 0x3c);
+
+    const char* path = reinterpret_cast<StrCStr>(iat_slot(&mem_00924FF0))(base + 0x58);
+    ext_006629E0(path);
+
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(base + 0x58);
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(base + 0x3c);
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(base + 0x20);
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(base + 0x04);
+}
+} // namespace lift_0042F860
