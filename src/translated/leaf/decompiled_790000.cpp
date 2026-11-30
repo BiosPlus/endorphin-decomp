@@ -3373,3 +3373,53 @@ uint32_t __cdecl sub_007994D0(void* self) {
     return 1;
 }
 } // namespace lift_007994D0
+
+// [0x0079DFC0] sub_0079DFC0 (240 bytes)
+namespace lift_0079DFC0 {
+void* __thiscall ext_006C3500(void* self, int32_t idx);
+void __thiscall ext_006D2370(void* self);
+void* __thiscall ext_006D2390(void* self, void* arg);
+void __thiscall ext_006D80A0(void* self);
+void* __thiscall ext_00714920(void* self, void* arg);
+void* __thiscall ext_00714AE0(void* self);
+void __thiscall ext_007873F0(void* self, void* value);
+
+// @name Unknown::ForwardLocalByModeAlt
+// @class Unknown
+// @summary Builds a local value from *this according to mode (0: subobj+0x00, 1: subobj->getField0xD8()[0], 2: subobj+0x90), forwards arg1 via 0x006D2390, and returns arg1.
+// @field Unknown +0x00 void* subobj
+void* __thiscall fn_0079DFC0(void* self, void* arg1, uint32_t mode) {
+    uint8_t local[0x20];
+    ext_006D2370(local);
+
+    void* subobj = lift_field<void*>(self, 0x00);
+    switch (mode) {
+    case 0: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714920(subobj, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    case 1: {
+        void* container = ext_00714AE0(subobj);
+        void* entry = ext_006C3500(container, 0);
+        ext_007873F0(local, entry);
+        break;
+    }
+    case 2: {
+        uint8_t tmp[0x20];
+        void* v = ext_00714920(static_cast<uint8_t*>(subobj) + 0x90, tmp);
+        ext_007873F0(local, v);
+        ext_006D80A0(tmp);
+        break;
+    }
+    default:
+        break;
+    }
+
+    ext_006D2390(arg1, local);
+    ext_006D80A0(local);
+    return arg1;
+}
+} // namespace lift_0079DFC0
