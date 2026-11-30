@@ -5080,3 +5080,43 @@ void __stdcall fn_006941A0(float* out, const float* mat) {
     out[3] = q[2];
 }
 } // namespace lift_006941A0
+
+// [0x00694330]
+namespace lift_00694330 {
+// @name Quaternion::fromMatrix3x3
+// @class Quaternion
+// @summary Converts a packed 3x3 rotation matrix into a quaternion.
+// @field Quaternion +0x00 float w
+// @field Quaternion +0x04 float x
+// @field Quaternion +0x08 float y
+// @field Quaternion +0x0c float z
+
+extern void __thiscall ext_0067DB10(void* self, const void* src);
+extern void __thiscall ext_0067DA60(void* self, void* out);
+extern void __stdcall ext_006941A0(float* out, const float* mat);
+
+void __thiscall fn_00694330(void* self, const float* src) {
+    float mat1[16];
+    float mat2[16];
+    float quat[4];
+
+    ext_0067DB10(mat1, src);
+
+    mat1[3] = 0.0f;
+    mat1[7] = 0.0f;
+    mat1[11] = 0.0f;
+    mat1[12] = 0.0f;
+    mat1[13] = 0.0f;
+    mat1[14] = 0.0f;
+    mat1[15] = 1.0f;
+
+    ext_0067DA60(mat1, mat2);
+    ext_006941A0(quat, mat2);
+
+    float* dst = static_cast<float*>(self);
+    dst[0] = quat[0];
+    dst[1] = quat[1];
+    dst[2] = quat[2];
+    dst[3] = quat[3];
+}
+} // namespace lift_00694330
