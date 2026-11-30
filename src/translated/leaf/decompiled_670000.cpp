@@ -8113,3 +8113,34 @@ void fn_0067E020(void* self, const float* pivot, const float* axis, float angle)
     ext_0067DFA0(self, axis[0], axis[1], axis[2], angle, 0);
 }
 } // namespace lift_0067E020
+
+// [0x0067C8F0]
+namespace lift_0067C8F0 {
+// @name Vec3::mulMat3Inverse
+// @class Vec3
+// @summary Multiplies a 3D vector in place by the inverse of a 3x3 float matrix.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+
+
+extern bool __thiscall ext_00694900(void* self);
+extern float* __thiscall ext_0067BEC0(void* self, float* out, const float* mat);
+
+void __thiscall fn_0067C8F0(void* self, const float* mat) {
+    float inv[9];
+    for (int i = 0; i < 9; ++i) {
+        inv[i] = mat[i];
+    }
+
+    ext_00694900(inv);
+
+    float tmp[3];
+    float* res = ext_0067BEC0(self, tmp, inv);
+
+    float* v = static_cast<float*>(self);
+    v[0] = res[0];
+    v[1] = res[1];
+    v[2] = res[2];
+}
+} // namespace lift_0067C8F0
