@@ -6340,3 +6340,60 @@ extern void __fastcall fn_004A14D0(void* self, void* /*edx*/, uint32_t arg1) {
     }
 }
 } // namespace lift_004A14D0
+
+// [0x004A6F10]
+namespace lift_004A6F10 {
+// @name Unknown::copy_004A6F10
+// @class Unknown
+// @summary Copy constructor that initializes a PtrVectorHolder at +0x04, 10 PtrVector+flag pairs (+0x24..+0xD8), 3 floats (+0xEC..+0xF4), and a byte (+0xF8).
+// @field Unknown +0x000 uint32_t vftable
+// @field Unknown +0x004 void* holder_0x04
+// @field Unknown +0x024 void* vec_0x24
+// @field Unknown +0x034 uint8_t flag_0x34
+// @field Unknown +0x038 void* vec_0x38
+// @field Unknown +0x048 uint8_t flag_0x48
+// @field Unknown +0x04C void* vec_0x4c
+// @field Unknown +0x05C uint8_t flag_0x5c
+// @field Unknown +0x060 void* vec_0x60
+// @field Unknown +0x070 uint8_t flag_0x70
+// @field Unknown +0x074 void* vec_0x74
+// @field Unknown +0x084 uint8_t flag_0x84
+// @field Unknown +0x088 void* vec_0x88
+// @field Unknown +0x098 uint8_t flag_0x98
+// @field Unknown +0x09C void* vec_0x9c
+// @field Unknown +0x0AC uint8_t flag_0xac
+// @field Unknown +0x0B0 void* vec_0xb0
+// @field Unknown +0x0C0 uint8_t flag_0xc0
+// @field Unknown +0x0C4 void* vec_0xc4
+// @field Unknown +0x0D4 uint8_t flag_0xd4
+// @field Unknown +0x0D8 void* vec_0xd8
+// @field Unknown +0x0E8 uint8_t flag_0xe8
+// @field Unknown +0x0EC float field_0xec
+// @field Unknown +0x0F0 float field_0xf0
+// @field Unknown +0x0F4 float field_0xf4
+// @field Unknown +0x0F8 uint8_t field_0xf8
+
+extern void* __thiscall ext_004E82C0(void* self, void* other);
+extern void* __thiscall ext_004A6970(void* self, const void* other);
+
+extern void* __thiscall fn_004A6F10(void* self, void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* src = static_cast<const uint8_t*>(other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094137Cu;
+    ext_004E82C0(dst + 0x04, other);
+    lift_field<uint32_t>(self, 0x00) = 0x009413F4u;
+
+    for (uint32_t off = 0x24; off <= 0xD8; off += 0x14) {
+        ext_004A6970(dst + off, src + off);
+        lift_field<uint8_t>(self, off + 0x10) = lift_field<uint8_t>(other, off + 0x10);
+    }
+
+    lift_field<float>(self, 0xEC) = lift_field<float>(other, 0xEC);
+    lift_field<float>(self, 0xF0) = lift_field<float>(other, 0xF0);
+    lift_field<float>(self, 0xF4) = lift_field<float>(other, 0xF4);
+    lift_field<uint8_t>(self, 0xF8) = lift_field<uint8_t>(other, 0xF8);
+
+    return self;
+}
+} // namespace lift_004A6F10
