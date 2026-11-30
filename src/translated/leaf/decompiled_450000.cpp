@@ -5651,3 +5651,43 @@ void __thiscall fn_004513B0(void* self, void* arg1, void* arg2) {
     ext_00494300(sub78, lift_field<uint32_t>(self, 0x74));
 }
 } // namespace lift_004513B0
+
+// [0x00451A20] sub_00451A20 (191 bytes)
+namespace lift_00451A20 {
+extern void* ext_006A6E9E(void* inptr, int vfDelta, void* srcType, void* targetType, int isReference);
+extern void __thiscall ext_004513B0(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_004515C0(void* self, void* arg1);
+extern void (*mem_00925134)();
+
+// @name Unknown::processNodeHierarchy
+// @class Unknown
+// @summary Processes a node if active, either renaming via dynamic_cast or clearing its empty name, then recurses on its children vector.
+// @field Node +0x8D uint8_t hasParentOrFlag
+// @field Node +0x90 void* parentPtr
+// @field Node +0x179 uint8_t isDisabled
+// @field Node +0x1D4 void** childrenBegin
+// @field Node +0x1D8 void** childrenEnd
+void __thiscall fn_00451A20(void* self, void* node, void* arg2) {
+    if (!node) return;
+    if (*(uint8_t*)((char*)node + 0x179) != 0) return;
+
+    if (*(uint8_t*)((char*)node + 0x8D) != 0) {
+        void* parent = *(void**)((char*)node + 0x90);
+        void* casted = ext_006A6E9E(parent, 0, (void*)0x00A2E2BC, (void*)0x00A2FBBC, 0);
+        ext_004513B0(self, node, casted);
+    } else {
+        ext_004515C0(self, node);
+    }
+
+    void** it = *(void***)((char*)node + 0x1D4);
+    void** end = *(void***)((char*)node + 0x1D8);
+    if (it > end) mem_00925134();
+
+    for (; it != end; ++it) {
+        if (it >= *(void***)((char*)node + 0x1D8)) mem_00925134();
+        fn_00451A20(self, *it, arg2);
+        end = *(void***)((char*)node + 0x1D8);
+        if (*(void***)((char*)node + 0x1D4) > end) mem_00925134();
+    }
+}
+} // namespace lift_00451A20
