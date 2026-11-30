@@ -3439,3 +3439,90 @@ void* fn_005EBFA0(void* self) {
     return self;
 }
 } // namespace lift_005EBFA0
+
+// [0x005EE9A0]
+namespace lift_005EE9A0 {
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FF4;
+extern uint8_t mem_0096B0A4[];
+extern uint8_t mem_0096B0B4[];
+
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void ext_005E0F50(void* self, void* arg1);
+
+// @name Unknown::addChildNode_005EE9A0
+// @class Unknown
+// @summary Attaches a child node, warns on duplicate name in +0x1d0, appends to +0x1d0, and registers child hierarchy.
+// @field Unknown +0x14 uint8_t[28] name
+// @field Unknown +0x18c uint32_t field_0x18c
+// @field Unknown +0x190 void* parent
+// @field Unknown +0x1d0 uint32_t[3] childrenVec
+void __thiscall fn_005EE9A0(void* self, void* child) {
+    if (!child) return;
+
+    auto* selfBytes = static_cast<uint8_t*>(self);
+    auto* childBytes = static_cast<uint8_t*>(child);
+
+    *reinterpret_cast<void**>(childBytes + 0x190) = self;
+    *reinterpret_cast<uint32_t*>(childBytes + 0x18c) = *reinterpret_cast<uint32_t*>(selfBytes + 0x18c);
+
+    auto* vec = reinterpret_cast<uint32_t*>(selfBytes + 0x1d0);
+
+    using NoInfoFn = void (*)();
+    using StrEqFn = bool (*)(const void*, const void*);
+    using StrCopyFn = void (__thiscall *)(void*, const void*);
+    using StrDtorFn = void (__thiscall *)(void*);
+    using OstreamStrFn = void* (*)(void*, const void*);
+    using OstreamManipFn = void* (__thiscall *)(void*, uint32_t);
+    using GetNameFn = const void* (__thiscall *)(void*);
+
+    auto noinfo = reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134));
+    auto strEq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto strCopy = reinterpret_cast<StrCopyFn>(static_cast<uintptr_t>(mem_00924FE0));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto ostreamStr = reinterpret_cast<OstreamStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    auto ostreamManip = reinterpret_cast<OstreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+
+    uint32_t it = vec[1];
+    if (it > vec[2]) noinfo();
+    for (;;) {
+        uint32_t end = vec[2];
+        if (vec[1] > end) noinfo();
+        if (it == end) break;
+        if (it >= vec[2]) noinfo();
+
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(it));
+        if (strEq(elem + 0x14, childBytes + 0x14)) {
+            uint32_t* vt = *reinterpret_cast<uint32_t**>(child);
+            auto getName = reinterpret_cast<GetNameFn>(static_cast<uintptr_t>(vt[9]));
+            const void* namePtr = getName(child);
+            uint8_t tmpStr[28];
+            strCopy(tmpStr, namePtr);
+
+            void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+            os = ext_00435D00(os, reinterpret_cast<const char*>(mem_0096B0A4));
+            os = ostreamStr(os, selfBytes + 0x14);
+            os = ext_00435D00(os, reinterpret_cast<const char*>(mem_0096B0B4));
+            os = ostreamStr(os, tmpStr);
+            ostreamManip(os, mem_00924E90);
+
+            strDtor(tmpStr);
+        }
+
+        if (it >= vec[2]) noinfo();
+        it += 4;
+    }
+
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&child)));
+    ext_00587920(self, child, 0);
+    ext_005E0F50(child, self);
+}
+} // namespace lift_005EE9A0
