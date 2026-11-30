@@ -5000,3 +5000,38 @@ uint32_t __thiscall fn_00427EA0(void* self, uint32_t key) {
     return result;
 }
 } // namespace lift_00427EA0
+
+// [0x004207B0] sub_004207B0 (56 bytes)
+namespace lift_004207B0 {
+// Known callee 0x0042E7B0: SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::vfunc_0 (Looks up a string key in the embedded tree map; returns the node payload (node+0x28), or null if the map is empty or the key is absent.)
+extern uint32_t ext_0042E7B0(const void* key);
+// Known callee 0x00420600: StaticInitOnce_00420600 (One-time guarded initializer; returns &mem_00ACCBC4.)
+extern uint32_t ext_00420600(const void* arg);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (constructs exception-style object at self from arg1/arg2; returns self.)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException; does not return.)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// ThrowInfo descriptor pushed as the second argument of the throw.
+extern uint8_t mem_009D3748[];
+
+// @name LookupKeyOrThrow_004207B0
+// @summary Looks up key in the embedded map via ext_0042E7B0; returns the found payload, otherwise builds a local exception object from the static-init object and the key and throws it through ext_006A6DD2.
+uint32_t fn_004207B0(const void* key) {
+    // push esi; call ext_0042E7B0 -> eax = payload (0 if absent)
+    uint32_t found = ext_0042E7B0(key);
+    if (found != 0) {
+        return found;
+    }
+
+    // push esi; call ext_00420600 -> eax = &mem_00ACCBC4
+    uint32_t init_obj = ext_00420600(key);
+
+    // lea ecx, [esp+0xc]; push eax; call ext_0041FF30 -> exception object built in 0x44-byte frame
+    uint8_t exc[0x44];
+    ext_0041FF30(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(init_obj)), key);
+
+    // push 0x9d3748; lea eax, [esp+8]; push eax; call ext_006A6DD2 (throws; does not return)
+    ext_006A6DD2(exc, mem_009D3748);
+    return 0;
+}
+} // namespace lift_004207B0
