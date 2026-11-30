@@ -18,5 +18,8 @@ struct Stream_Fields {
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  flags  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0085BF70)
+    // +0x1C  void*                    current  (evidence: 0x007C2010)
+    // +0x24  void*                    free_fn  (evidence: 0x007C2010)
+    // +0x28  void*                    free_ctx  (evidence: 0x007C2010)
 };
 } // namespace lifted_layout

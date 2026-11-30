@@ -2659,3 +2659,45 @@ uint16_t __cdecl sub_007CA4F0(const void* self, float* outTransform, float* outI
     return 0;
 }
 } // namespace lift_007CA4F0
+
+// [0x007C2010]
+namespace lift_007C2010 {
+// @name Stream::release_current
+// @class Stream
+// @summary Frees the sub-buffers and block of the current item (types 0x2a/0x71/0x29a) via the owner's free callback and clears it; returns -3 for 0x71, 0 otherwise, -2 on invalid state.
+// @field Stream +0x1c void* current
+// @field Stream +0x24 void* free_fn
+// @field Stream +0x28 void* free_ctx
+int32_t sub_007C2010(void* arg)
+{
+    typedef void (*free_fn_t)(void* ctx, void* p);
+
+    uint8_t* self = static_cast<uint8_t*>(arg);
+    if (!self)
+        return -2;
+    uint8_t* cur = *reinterpret_cast<uint8_t**>(self + 0x1c);
+    if (!cur)
+        return -2;
+
+    int32_t type = *reinterpret_cast<int32_t*>(cur + 4);
+    if (type != 0x2a && type != 0x71 && type != 0x29a)
+        return -2;
+
+    free_fn_t fn = *reinterpret_cast<free_fn_t*>(self + 0x24);
+    void* ctx = *reinterpret_cast<void**>(self + 0x28);
+
+    void* p = *reinterpret_cast<void**>(cur + 0x8);
+    if (p) fn(ctx, p);
+    p = *reinterpret_cast<void**>(*reinterpret_cast<uint8_t**>(self + 0x1c) + 0x3c);
+    if (p) fn(*reinterpret_cast<void**>(self + 0x28), p);
+    p = *reinterpret_cast<void**>(*reinterpret_cast<uint8_t**>(self + 0x1c) + 0x38);
+    if (p) fn(*reinterpret_cast<void**>(self + 0x28), p);
+    p = *reinterpret_cast<void**>(*reinterpret_cast<uint8_t**>(self + 0x1c) + 0x30);
+    if (p) fn(*reinterpret_cast<void**>(self + 0x28), p);
+
+    fn(*reinterpret_cast<void**>(self + 0x28), *reinterpret_cast<void**>(self + 0x1c));
+    *reinterpret_cast<void**>(self + 0x1c) = nullptr;
+
+    return type == 0x71 ? -3 : 0;
+}
+} // namespace lift_007C2010
