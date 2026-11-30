@@ -473,6 +473,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t field_0x04 (vector begin, via holder)  (evidence: 0x0067A670, 0x0067AEB0, 0x0067AEF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    holder_0x04  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (sub-component object returned by vfunc_0; its class is not identified)  (evidence: 0x0066BDB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 indexBegin  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (base sub-object passed to initAndAssignCString)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    inner  (evidence: 0x00783650, 0x00788E50) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  inner_flag  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0x4
@@ -737,6 +738,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t field_0x08 (vector end, via holder)  (evidence: 0x0067A670, 0x0067AEB0, 0x0067AEF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  index  (evidence: 0x00665CA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 index  (evidence: 0x00524A60, 0x00524BC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 indexEnd  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  inner_count  (evidence: 0x006BD000, 0x006BD240) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  int_08  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x8
@@ -2435,6 +2437,7 @@ struct Unknown_Fields {
     // +0x64  DWORD                    handler  (evidence: 0x00441C10, 0x0044BF00) // CONFLICT: multiple definitions at +0x64
     // +0x64  int32_t                  itemCount  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint32_t*                keyMapSrcPtr  (evidence: 0x004F1FF0) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void*                    listHead  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint32_t                 list_60_head  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x64
     // +0x64  void*                    scaleTarget  (evidence: 0x00530370) // CONFLICT: multiple definitions at +0x64
     // +0x64  void* field_0x64 (child object pointer; type unknown)  (evidence: 0x00441C10, 0x0044B220) // CONFLICT: multiple definitions at +0x64
@@ -2558,6 +2561,7 @@ struct Unknown_Fields {
     // +0x74  uint32_t                 field_74  (evidence: 0x004AFD40) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 hwnd  (evidence: 0x006B63B0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 itemData  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    iterOwner  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x74
     // +0x74  void* vptr (set to       mem_00939768)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    member74  (evidence: 0x00455680) // CONFLICT: multiple definitions at +0x74
     // +0x74  void* vfn_74 (virtual method invoked with out pointer)  (evidence: 0x006992E0) // CONFLICT: multiple definitions at +0x74
@@ -2605,6 +2609,7 @@ struct Unknown_Fields {
     // +0x78  uint8_t                  field_0x78[0x14]  (evidence: 0x00608350) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t                  field_0x78[]  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t                  flag78  (evidence: 0x0044C030) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    iterNode  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x78
     // +0x78  float                    matrix4x4_symmetric  (evidence: 0x008044A0) // CONFLICT: multiple definitions at +0x78
     // +0x78  void                     member_78  (evidence: 0x00447F20) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t[0x18]            node1  (evidence: 0x007C97F0) // CONFLICT: multiple definitions at +0x78

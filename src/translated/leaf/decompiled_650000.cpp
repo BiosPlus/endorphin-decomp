@@ -7569,3 +7569,80 @@ void fn_0065E010(void* self, void* arg) {
     }
 }
 } // namespace lift_0065E010
+
+// [0x0065DD60] sub_0065DD60 (380 bytes)
+namespace lift_0065DD60 {
+struct Vec64Val {
+    float m[16];
+};
+
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element.)
+extern void ext_0041A920(void* self, void* valuePtr);
+// Known callee 0x0065DB60: Vector64::resize (resizes a 64-byte-element vector to n, filling with val.)
+extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val);
+extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::appendIndexAndIdentity_0065DD60
+// @class Unknown
+// @summary Pushes a 4-byte index onto the self vector, then calls arg->vtbl[0](identity) and appends an identity 4x4 matrix to the 64-byte vector of every list node; returns the previous index count.
+// @field Unknown +0x04 uint8_t* indexBegin
+// @field Unknown +0x08 uint8_t* indexEnd
+// @field Unknown +0x64 void* listHead
+// @field Unknown +0x74 void* iterOwner
+// @field Unknown +0x78 void* iterNode
+uint32_t fn_0065DD60(void* self, uint32_t arg) {
+    const uint32_t oldCount = [&] {
+        uint8_t* const b = lift_field<uint8_t*>(self, 0x04);
+        uint8_t* const e = lift_field<uint8_t*>(self, 0x08);
+        return b ? static_cast<uint32_t>(static_cast<int32_t>(e - b) >> 2) : 0u;
+    }();
+
+    ext_0041A920(self, &arg);
+
+    void* const head = lift_field<void*>(self, 0x64);
+    void* const first = lift_field<void*>(head, 0x00);
+
+    if (lift_field<void*>(self, 0x74) != static_cast<uint8_t*>(self) + 0x60) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+    if (lift_field<void*>(self, 0x78) == first) {
+        return oldCount;
+    }
+
+    const Vec64Val identity = {{
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    }};
+
+    // arg is an object whose vtable slot 0 takes a pointer to a matrix.
+    void* const obj = reinterpret_cast<void*>(static_cast<uintptr_t>(arg));
+    void** const vtbl = lift_field<void**>(obj, 0x00);
+    reinterpret_cast<void (*)(void*, const Vec64Val*)>(vtbl[0])(obj, &identity);
+
+    const uint32_t newCount = [&] {
+        uint8_t* const b = lift_field<uint8_t*>(self, 0x04);
+        uint8_t* const e = lift_field<uint8_t*>(self, 0x08);
+        return b ? static_cast<uint32_t>(static_cast<int32_t>(e - b) >> 2) : 0u;
+    }();
+
+    for (void* node = first; node != head; node = lift_field<void*>(node, 0x00)) {
+        void* const payload = static_cast<uint8_t*>(node) + 0x0C;
+
+        ext_0065DB60(payload, newCount, identity);
+
+        uint8_t* const pb = lift_field<uint8_t*>(payload, 0x04);
+        uint8_t* const pe = lift_field<uint8_t*>(payload, 0x08);
+        const uint32_t vcount = pb ? static_cast<uint32_t>(static_cast<int32_t>(pe - pb) >> 6) : 0u;
+        if (oldCount >= vcount) {
+            (void)&mem_00925134;
+            std::abort();
+        }
+        std::memcpy(pb + static_cast<size_t>(oldCount) * 64u, &identity, sizeof(identity));
+    }
+
+    return oldCount;
+}
+} // namespace lift_0065DD60
