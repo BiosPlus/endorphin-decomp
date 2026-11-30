@@ -5655,3 +5655,48 @@ void* fn_00478470(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, vo
     return a1;
 }
 } // namespace lift_00478470
+
+// [0x004766A0] sub_004766A0 (196 bytes)
+namespace lift_004766A0 {
+// Known callee 0x00476630: constructStdStringFromCStr (Constructs a std::string at out from s via the MSVCP80 basic_string(const char*) import (default ctor when s is null) and returns out.)
+extern void* ext_00476630(void* out, const char* s);
+// Known callee 0x00476660: FormatIntToString (Formats an int into a 50-byte stack buffer via _snprintf, then constructs the std::string at self from that buffer and returns self.)
+extern void* ext_00476660(void* self, int32_t value);
+
+// MSVCP80 import slots (IAT): operator+(string, string), operator+(string, const char*), ~basic_string().
+extern int mem_00924FD0;
+extern int mem_00924ECC;
+extern int mem_00924FF4;
+
+// .rdata string literals used as the prefix (0x0092F144) and suffix (0x0092F140).
+extern const char mem_0092F144[];
+extern const char mem_0092F140[];
+
+// @name formatIntWithLiteralAffixes
+// @summary Writes into dest the string prefix + FormatIntToString(value) + suffix (MSVCP80 operator+ chain), destroys the temporaries in reverse order, and returns dest.
+extern void* __cdecl fn_004766A0(void* dest, int32_t value) {
+    using ConcatStrStr = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+    using ConcatStrCStr = void* (__cdecl*)(void* ret, const void* lhs, const char* rhs);
+    using StrDtor = void(__thiscall*)(void* self);
+
+    // MSVC 2005 std::basic_string<char> is 0x1C bytes.
+    alignas(8) unsigned char formatted[0x1C];
+    alignas(8) unsigned char prefix[0x1C];
+    alignas(8) unsigned char tmp[0x1C];
+
+    ext_00476660(formatted, value);
+    ext_00476630(prefix, mem_0092F144);
+
+    auto concatStrStr = reinterpret_cast<ConcatStrStr>(static_cast<uintptr_t>(mem_00924FD0));
+    concatStrStr(tmp, prefix, formatted);
+
+    auto concatStrCStr = reinterpret_cast<ConcatStrCStr>(static_cast<uintptr_t>(mem_00924ECC));
+    concatStrCStr(dest, tmp, mem_0092F140);
+
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4));
+    strDtor(tmp);
+    strDtor(prefix);
+    strDtor(formatted);
+    return dest;
+}
+} // namespace lift_004766A0
