@@ -7619,3 +7619,65 @@ void* __thiscall fn_00552020(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00552020
+
+// [0x00550280] sub_00550280 (274 bytes)
+namespace lift_00550280 {
+extern void* mem_00925498;
+extern void* mem_00925490;
+extern void* mem_00925488;
+
+// @name Unknown::drawIndexedPrimitives
+// @class Unknown
+// @summary Immediate-mode OpenGL draw of a list of index-referenced primitives (tri, quad, or polygon).
+// @field Unknown +0x0c int primitiveCount
+// @field Unknown +0x10 void** vertexTable
+// @field Unknown +0x14 int** primitives
+void fn_00550280(void* self) {
+    using BeginFn = void(__stdcall*)(unsigned int);
+    using VertexFn = void(__stdcall*)(const void*);
+    using EndFn = void(__stdcall*)();
+
+    auto* base = reinterpret_cast<unsigned char*>(self);
+    const int count = *reinterpret_cast<int*>(base + 0x0c);
+    if (count <= 0) {
+        return;
+    }
+
+    auto glBegin = *reinterpret_cast<BeginFn*>(&mem_00925490);
+    auto glVertex3fv = *reinterpret_cast<VertexFn*>(&mem_00925498);
+    auto glEnd = *reinterpret_cast<EndFn*>(&mem_00925488);
+
+    void** vertexTable = *reinterpret_cast<void***>(base + 0x10);
+    int** primitives = *reinterpret_cast<int***>(base + 0x14);
+
+    for (int i = 0; i < count; ++i) {
+        int* prim = primitives[i];
+        const int type = prim[0];
+
+        if (type == 3) {
+            // GL_TRIANGLES: three vertices, indices at prim[1..3]
+            glBegin(4);
+            glVertex3fv(vertexTable[prim[1]]);
+            glVertex3fv(vertexTable[prim[2]]);
+            glVertex3fv(vertexTable[prim[3]]);
+            glEnd();
+        } else if (type == 4) {
+            // GL_QUADS: four vertices, indices at prim[1..4]
+            glBegin(7);
+            glVertex3fv(vertexTable[prim[1]]);
+            glVertex3fv(vertexTable[prim[2]]);
+            glVertex3fv(vertexTable[prim[3]]);
+            glVertex3fv(vertexTable[prim[4]]);
+            glEnd();
+        } else if (type > 4) {
+            // GL_POLYGON: prim[0] is the vertex count; indices at prim[1..prim[0]-1]
+            glBegin(9);
+            for (int k = 1; k < type; ++k) {
+                glVertex3fv(vertexTable[prim[k]]);
+            }
+            glEnd();
+        }
+        // type <= 2: nothing is drawn
+    }
+}
+} // namespace lift_00550280
