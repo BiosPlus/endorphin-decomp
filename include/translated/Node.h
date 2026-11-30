@@ -73,7 +73,7 @@ struct Node_Fields {
     // +0x10  void*                    field_0x10  (evidence: 0x007DB6C0) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    boundsMax_x  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x14
     // +0x14  intptr_t                 field_0x14  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0x14
-    // +0x14  std::string              field_0x14  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  std::string              field_0x14  (evidence: 0x005881D0, 0x008707F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007C6DE0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t**               field_0x14  (evidence: 0x007DB6C0) // CONFLICT: multiple definitions at +0x14
     // +0x15  uint8_t                  field_0x15  (evidence: 0x00401AF0, 0x00420590, 0x004275C0, 0x0046FBA0, 0x00486D60, 0x004928E0, 0x005014B0, 0x0052A070, 0x0055E8C0, 0x00594310, 0x0059DE00, 0x005AC840, 0x005E0B00, 0x005E2C70, 0x00624D10)
@@ -168,7 +168,12 @@ struct Node_Fields {
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  int32_t                  siblingIndex  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x9C
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
+    // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0)
+    // +0xE8  uint32_t                 field_0xe8  (evidence: 0x008707F0)
+    // +0xEC  uint32_t                 field_0xec  (evidence: 0x008707F0)
+    // +0x154 std::string              field_0x154  (evidence: 0x008707F0)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0)
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0)
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x005EBAC0)
     // +0x1D0 void*                    children_vec  (evidence: 0x005EBAC0) // CONFLICT: multiple definitions at +0x1D0

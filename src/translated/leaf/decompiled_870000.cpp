@@ -1450,3 +1450,50 @@ void __thiscall fn_00871E00(void* self, uint32_t arg1) {
     ext_00871D00(self, arg1);
 }
 } // namespace lift_00871E00
+
+// [0x008707F0]
+namespace lift_008707F0 {
+// @name Node::assignFromOther_008707F0
+// @class Node
+// @summary Copy-assigns from another Node (self != other): copies two strings, a u32, re-runs the base assign and sub-object assign, then copies two u32s.
+// @field Node +0x14 std::string field_0x14
+// @field Node +0x154 std::string field_0x154
+// @field Node +0x170 uint32_t field_0x170
+// @field Node +0xe4 uint8_t field_0xe4
+// @field Node +0xe8 uint32_t field_0xe8
+// @field Node +0xec uint32_t field_0xec
+
+extern void* __thiscall ext_005881D0(void* self, const void* src);
+extern void* __thiscall ext_0065F280(void* self, const void* other);
+extern uintptr_t mem_00924FDC;
+
+void* __thiscall fn_008707F0(void* self, const void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    // Virtual slot 9 (+0x24) on other returns a const std::string* to copy from.
+    void* const* vtbl = *reinterpret_cast<void* const* const*>(other);
+    auto get_str = reinterpret_cast<const void* (__thiscall*)(const void*)>(vtbl[0x24 / sizeof(void*)]);
+    const void* src_str = get_str(other);
+
+    // std::string::operator=(const std::string&) via MSVCP80 IAT slot.
+    auto string_assign = reinterpret_cast<void* (__thiscall*)(void*, const void*)>(mem_00924FDC);
+    string_assign(static_cast<uint8_t*>(self) + 0x14, src_str);
+
+    string_assign(static_cast<uint8_t*>(self) + 0x154,
+                  static_cast<const uint8_t*>(other) + 0x154);
+
+    lift_field<uint32_t>(self, 0x170) = lift_field<const uint32_t>(other, 0x170);
+
+    ext_005881D0(self, other);
+
+    ext_0065F280(static_cast<uint8_t*>(self) + 0xe4,
+                 static_cast<const uint8_t*>(other) + 0xe4);
+
+    lift_field<uint32_t>(self, 0xe8) = lift_field<const uint32_t>(other, 0xe8);
+    lift_field<uint32_t>(self, 0xec) = lift_field<const uint32_t>(other, 0xec);
+
+    return self;
+}
+} // namespace lift_008707F0
