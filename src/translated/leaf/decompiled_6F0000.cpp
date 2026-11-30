@@ -5017,3 +5017,37 @@ bool __thiscall fn_006FA8F0(void* self, void* arg) {
     return true;
 }
 } // namespace lift_006FA8F0
+
+// [0x006F5720]
+namespace lift_006F5720 {
+// @name Unknown::storeIntAsDouble
+// @class Unknown
+// @summary Stores the int32 argument at self+0x2528, then writes it as a double into element 0 of the array held at self+0x6958 via a getter-selected inner object.
+// @field Unknown +0x2528 int32_t field_0x2528
+// @field Unknown +0x6958 void* field_0x6958
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __fastcall ext_0077FF90(void* self, int32_t index, double value);
+extern uint32_t ext_00782BA0(uint32_t selector);
+
+extern void __fastcall fn_006F5720(void* self, int32_t value) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<int32_t*>(base + 0x2528) = value;
+
+    void* inner = *reinterpret_cast<void**>(base + 0x6958);
+    double d = static_cast<double>(value);
+
+    // The original pushes 0x35 as an extra stack argument to the getter;
+    // the declared getter signature takes only self, so it is not passed here.
+    int32_t target = ext_006F76F0(inner);
+
+    ext_0077FF90(reinterpret_cast<void*>(static_cast<intptr_t>(target)), 0, d);
+    return;
+
+    // Unreachable tail function at 0x006F5750 included in the 64B chunk.
+    if (false) {
+        ext_00782BA0(static_cast<uint32_t>(value));
+    }
+}
+} // namespace lift_006F5720
