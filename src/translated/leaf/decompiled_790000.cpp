@@ -3727,3 +3727,20 @@ extern void __cdecl fn_0079E8A0(uint32_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_0079E8A0
+
+// [0x0079D7A0]
+namespace lift_0079D7A0 {
+extern uint32_t ext_0079D740(void);
+extern uint32_t mem_00B61140;
+
+// @name getOrCreateSingleton_0079D7A0
+// @summary Returns the cached singleton pointer in mem_00B61140, creating it via ext_0079D740 if null.
+uint32_t fn_0079D7A0(void) {
+    uint32_t instance = mem_00B61140;
+    if (instance == 0) {
+        instance = ext_0079D740();
+        mem_00B61140 = instance;
+    }
+    return instance;
+}
+} // namespace lift_0079D7A0
