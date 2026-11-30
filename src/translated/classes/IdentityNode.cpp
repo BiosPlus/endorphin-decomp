@@ -262,3 +262,44 @@ void fn_00587880(void* self) {
     ext_00586D00(self);
 }
 } // namespace lift_00587880
+
+// [0x00586C70]
+namespace lift_00586C70 {
+// @name IdentityNode::vfunc_22
+// @class IdentityNode
+// @summary Registers name/bool child entries for this node's fields, then dispatches child creation on arg0 and returns it.
+// @field IdentityNode +0x14 void* field_0x14
+// @field IdentityNode +0x30 void* field_0x30
+// @field IdentityNode +0x4C void* field_0x4c
+// @field IdentityNode +0x68 uint8_t field_0x68
+// @field IdentityNode +0x8C uint8_t field_0x8c
+
+extern uint32_t mem_00A9F838;
+extern const char mem_0095A9A4[];
+extern uint32_t mem_00A9F700;
+extern uint32_t mem_00A9F908;
+extern uint32_t mem_00A9FAD4;
+
+void __cdecl ext_00662810(void* self, const void* arg, void* name_obj);
+void* __thiscall ext_00640110(void* self, uint32_t key);
+void __cdecl ext_00640A80(void* node, uint32_t flag);
+void* __thiscall ext_00585FF0(void* self, void* arg0);
+
+void* __thiscall fn_00586C70(void* self, void* arg0) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_00662810(arg0, reinterpret_cast<const void*>(mem_00A9F838), base + 0x14);
+    ext_00662810(arg0, mem_0095A9A4, base + 0x30);
+    ext_00662810(arg0, reinterpret_cast<const void*>(mem_00A9F700), base + 0x4C);
+
+    void* node1 = ext_00640110(arg0, mem_00A9F908);
+    ext_00640A80(node1, static_cast<uint32_t>(lift_field<uint8_t>(base, 0x8C)));
+
+    void* node2 = ext_00640110(arg0, mem_00A9FAD4);
+    ext_00640A80(node2, static_cast<uint32_t>(lift_field<uint8_t>(base, 0x68)));
+
+    ext_00585FF0(self, arg0);
+
+    return arg0;
+}
+} // namespace lift_00586C70
