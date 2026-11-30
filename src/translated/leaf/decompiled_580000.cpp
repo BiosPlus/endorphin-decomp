@@ -6854,3 +6854,115 @@ void* __thiscall fn_00584A40(void* self, uint32_t arg0) {
     return ext_006A6E9E(result, 0, &mem_00A2E2F8, &mem_00A2E2BC, 0);
 }
 } // namespace lift_00584A40
+
+// [0x00587FD0]
+namespace lift_00587FD0 {
+// @name Node::Node
+// @class Node
+// @summary Copy-constructs a Node, initializes its vtables, strings, identity transform, child vector, and subtree flags.
+// @field Node +0x00 uint32_t vtable0
+// @field Node +0x04 uint32_t vtable1
+// @field Node +0x08 uint32_t vtable2
+// @field Node +0x0c uint32_t vtable3
+// @field Node +0x10 uint32_t field_0x10
+// @field Node +0x14 char[28] name
+// @field Node +0x30 char[28] field_0x30
+// @field Node +0x4c char[28] field_0x4c
+// @field Node +0x68 uint8_t field_0x68
+// @field Node +0x69 uint8_t field_0x69
+// @field Node +0x6c uint32_t[4] childrenVec
+// @field Node +0x80 uint32_t field_0x80
+// @field Node +0x84 uint32_t field_0x84
+// @field Node +0x88 uint32_t field_0x88
+// @field Node +0x8c uint8_t field_0x8c
+// @field Node +0x8d uint8_t field_0x8d
+// @field Node +0x90 uint32_t field_0x90
+// @field Node +0x94 uint32_t field_0x94
+// @field Node +0x98 uint32_t field_0x98
+// @field Node +0x9c uint32_t siblingIndex
+// @field Node +0xa0 float[16] transformMatrix
+// @field Node +0xe0 uint8_t subtreeFlag
+
+
+extern void __thiscall ext_00661980(void* self);
+extern void __cdecl ext_00587B90(void* self, void* src);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_00586D00(void* self);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00925134;
+
+void* __thiscall fn_00587FD0(void* self, const void* src) {
+    ext_00661980(self);
+
+    lift_field<uint32_t>(self, 0x04) = 0x0095A19C;
+    lift_field<uint32_t>(self, 0x08) = 0x0095A1E4;
+    lift_field<uint32_t>(self, 0x0C) = 0x00953474;
+    lift_field<uint32_t>(self, 0x10) = 0;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095AA8C;
+    lift_field<uint32_t>(self, 0x04) = 0x0095AA44;
+    lift_field<uint32_t>(self, 0x08) = 0x0095AA04;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095A9B4;
+
+    using StringCopyCtor = void(__thiscall*)(void*, const void*);
+    using StringCStrCtor = void(__thiscall*)(void*, const char*);
+    auto* selfBytes = static_cast<uint8_t*>(self);
+    const auto* srcBytes = static_cast<const uint8_t*>(src);
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(selfBytes + 0x14, srcBytes + 0x14);
+    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x30, reinterpret_cast<const char*>(0x00928B5D));
+    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x4C, reinterpret_cast<const char*>(0x00928B5D));
+
+    void* vec = selfBytes + 0x6C;
+    lift_field<uint8_t>(self, 0x68) = 1;
+    lift_field<uint8_t>(self, 0x69) = 1;
+    lift_field<uint32_t>(vec, 0x04) = 0;
+    lift_field<uint32_t>(vec, 0x08) = 0;
+    lift_field<uint32_t>(vec, 0x0C) = 0;
+
+    lift_field<uint32_t>(self, 0x80) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    lift_field<uint32_t>(self, 0x88) = 0;
+
+    lift_field<uint8_t>(self, 0x8C) = lift_field<uint8_t>(src, 0x8C);
+    lift_field<uint8_t>(self, 0x8D) = 0;
+    lift_field<uint32_t>(self, 0x90) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+
+    lift_field<float>(self, 0xA0) = 1.0f;
+    lift_field<float>(self, 0xA4) = 0.0f;
+    lift_field<float>(self, 0xA8) = 0.0f;
+    lift_field<float>(self, 0xAC) = 0.0f;
+    lift_field<float>(self, 0xB0) = 0.0f;
+    lift_field<float>(self, 0xB4) = 1.0f;
+    lift_field<float>(self, 0xB8) = 0.0f;
+    lift_field<float>(self, 0xBC) = 0.0f;
+    lift_field<float>(self, 0xC0) = 0.0f;
+    lift_field<float>(self, 0xC4) = 0.0f;
+    lift_field<float>(self, 0xC8) = 1.0f;
+    lift_field<float>(self, 0xCC) = 0.0f;
+    lift_field<float>(self, 0xD0) = 0.0f;
+    lift_field<float>(self, 0xD4) = 0.0f;
+    lift_field<float>(self, 0xD8) = 0.0f;
+    lift_field<float>(self, 0xDC) = 1.0f;
+
+    lift_field<uint8_t>(self, 0xE0) = 1;
+
+    ext_00587B90(vec, const_cast<uint8_t*>(srcBytes + 0x6C));
+
+    void** begin = lift_field<void**>(vec, 0x04);
+    void** end = lift_field<void**>(vec, 0x08);
+    if (begin > end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    for (void** it = begin; it != end; ++it) {
+        ext_00587920(self, *it, 0);
+    }
+
+    ext_00586D00(self);
+    return self;
+}
+} // namespace lift_00587FD0
