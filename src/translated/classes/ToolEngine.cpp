@@ -1363,3 +1363,19 @@ uint8_t __thiscall fn_00481360(void* self, PtrVec* candidates, float* outDelta) 
     return bestNode != nullptr ? 1 : 0;
 }
 } // namespace lift_00481360
+
+// [0x00485310]
+namespace lift_00485310 {
+// @name ToolEngine::vfunc_56
+// @class ToolEngine
+// @summary Calls sub_00483D20 with field_0x3CC address and 1
+// @field ToolEngine +0x3CC void* field_0x3CC
+
+
+extern uint32_t ext_00483D20(void* arg1, uint32_t arg2);
+
+uint32_t __thiscall fn_00485310(void* self) {
+    void* field_ptr = static_cast<uint8_t*>(self) + 0x3CC;
+    return ext_00483D20(field_ptr, 1);
+}
+} // namespace lift_00485310
