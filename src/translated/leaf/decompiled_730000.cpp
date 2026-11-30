@@ -1,6 +1,7 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_730000.cpp
 #include "lift_compat.h"
 #include <cstring>
+#include <cstdint>
 
 // [0x00736C90] sub_00736C90 (32 bytes)
 namespace lift_00736C90 {
@@ -1348,3 +1349,68 @@ bool fn_0073C9F0(void* self, int32_t owner) {
     return true;
 }
 } // namespace lift_0073C9F0
+
+// [0x0073C110]
+namespace lift_0073C110 {
+// @name sub_0073C110
+// @summary Reads versioned properties from the archive subobject at +0xAC and forwards them to the target object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint32_t mem_00AADFA4;
+extern uint32_t mem_00AA8CEC;
+extern uint32_t mem_00AA8CF4;
+extern uint32_t mem_00AADF98;
+extern uint32_t mem_00AA8D0C;
+extern uint32_t mem_00AAB9D8;
+extern uint32_t mem_00AADF8C;
+
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void* __thiscall ext_0077FB40(void* self);
+extern double __thiscall ext_00726BE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_00700A40(void* self, const double* vec);
+extern void __cdecl ext_006D80A0(void);
+extern double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+extern void __thiscall ext_00700AC0(void* self, double value);
+extern void __thiscall ext_00700B10(void* self, double value);
+extern void __thiscall ext_00700B60(void* self, double value);
+extern void __thiscall ext_00700980(void* self, uint32_t value);
+extern void __thiscall ext_007008C0(void* self, uint8_t value);
+
+bool __thiscall fn_0073C110(void* self, void* target) {
+    auto* subobj = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+
+    uint32_t version = ext_00726B40(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AADFA4)), 0);
+    if (static_cast<int32_t>(version) > 0xC9) {
+        if (ext_00726770(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AA8CEC)))) {
+            double vec[4];
+            ext_0077FB40(vec);
+            vec[0] = ext_00726BE0(subobj);
+            vec[1] = ext_00726BE0(subobj);
+            vec[2] = ext_00726BE0(subobj);
+            ext_00726840(subobj);
+            ext_00700A40(target, vec);
+            ext_006D80A0();
+        }
+
+        double v1 = ext_00726C20(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AA8CF4)), 0.0);
+        ext_00700AC0(target, v1);
+
+        double v2 = ext_00726C20(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AADF98)), 0.0);
+        ext_00700B10(target, v2);
+
+        double v3 = ext_00726C20(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AA8D0C)), 0.0);
+        ext_00700B60(target, v3);
+    }
+
+    uint32_t v4 = ext_00726B40(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAB9D8)), 0);
+    ext_00700980(target, v4);
+
+    uint32_t v5 = ext_00726B40(subobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AADF8C)), 1);
+    ext_007008C0(target, v5 != 0 ? 1 : 0);
+
+    return true;
+}
+} // namespace lift_0073C110
