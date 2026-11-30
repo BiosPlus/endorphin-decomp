@@ -4662,3 +4662,64 @@ bool fn_00694900(void* self) {
     return true;
 }
 } // namespace lift_00694900
+
+// [0x00695460]
+namespace lift_00695460 {
+// @name MersenneTwister::nextGaussian
+// @class MersenneTwister
+// @summary Generates a standard normal random variate using the Marsaglia polar method and MT19937.
+// @field MersenneTwister +0x9c0 uint32_t* next
+// @field MersenneTwister +0x9c4 int32_t left
+// @field MersenneTwister +0x9c8 double cachedGaussian
+// @field MersenneTwister +0x9d0 int32_t hasCachedGaussian
+
+
+extern void __thiscall ext_00695240(void* self);
+extern const double mem_0094FF78;
+extern const double mem_0092C510;
+extern const double mem_0093BD38;
+extern const double mem_009548F0;
+
+static inline double mt_next_uniform(void* self) {
+    int32_t left = lift_field<int32_t>(self, 0x9c4);
+    if (left == 0) {
+        ext_00695240(self);
+    }
+    uint32_t* next = lift_field<uint32_t*>(self, 0x9c0);
+    lift_field<int32_t>(self, 0x9c4) = lift_field<int32_t>(self, 0x9c4) - 1;
+    uint32_t y = *next;
+    lift_field<uint32_t*>(self, 0x9c0) = next + 1;
+
+    y ^= (y >> 11);
+    y ^= (y & 0xff3a58adU) << 7;
+    y ^= (y & 0xffffdf8cU) << 15;
+    y ^= (y >> 18);
+
+    int32_t signed_y = static_cast<int32_t>(y);
+    double d = static_cast<double>(signed_y);
+    if (signed_y < 0) {
+        d += mem_0093BD38;
+    }
+    return d * mem_0094FF78 * mem_0092C510 - 1.0;
+}
+
+extern double __thiscall fn_00695460(void* self) {
+    if (lift_field<int32_t>(self, 0x9d0) != 0) {
+        double cached = lift_field<double>(self, 0x9c8);
+        lift_field<int32_t>(self, 0x9d0) = 0;
+        return cached;
+    }
+
+    double x, y, s;
+    do {
+        x = mt_next_uniform(self);
+        y = mt_next_uniform(self);
+        s = x * x + y * y;
+    } while (s >= 1.0);
+
+    double scale = std::sqrt((std::log(s) * mem_009548F0) / s);
+    lift_field<int32_t>(self, 0x9d0) = 1;
+    lift_field<double>(self, 0x9c8) = y * scale;
+    return x * scale;
+}
+} // namespace lift_00695460
