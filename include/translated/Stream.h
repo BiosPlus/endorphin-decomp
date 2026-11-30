@@ -15,7 +15,8 @@ struct Stream_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 mode  (evidence: 0x007BD910) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 position  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0079B850)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0079B850) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 flags  (evidence: 0x007AF3A0) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0085BF70)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  flags  (evidence: 0x00859E00) // CONFLICT: multiple definitions at +0x14
@@ -30,6 +31,7 @@ struct Stream_Fields {
     // +0x16C uint32_t                 field_0x16c  (evidence: 0x0079B850)
     // +0x170 uint32_t                 field_0x170  (evidence: 0x0079B750)
     // +0x184 uint32_t                 field_0x184  (evidence: 0x0079B850)
+    // +0x19C uint32_t(*)(void*)       preFlushCallback  (evidence: 0x007AF3A0)
     // +0x1CC void*                    state  (evidence: 0x007BD910)
     // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x0079B850)
     // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x0079B850)

@@ -2902,3 +2902,30 @@ extern void __thiscall fn_007AC040(void* self) {
     }
 }
 } // namespace lift_007AC040
+
+// [0x007AF3A0]
+namespace lift_007AF3A0 {
+extern uint32_t ext_0079B850(void* a1);
+
+// @name flushStream
+// @summary Flushes the stream if writable, invoking a pre-flush callback if pending before flushing the stream buffer.
+// @field Stream +0x0C uint32_t flags
+// @field Stream +0x19C uint32_t(*)(void*) preFlushCallback
+extern uint32_t fn_007AF3A0(void* a1) {
+    uint32_t flags = lift_field<uint32_t>(a1, 0x0C);
+    if ((flags & 0x40u) == 0) {
+        return 0;
+    }
+
+    if ((flags & 0x1000u) != 0) {
+        flags &= ~0x1000u;
+        lift_field<uint32_t>(a1, 0x0C) = flags;
+        auto cb = lift_field<uint32_t (*)(void*)>(a1, 0x19C);
+        if (cb(a1) == 0) {
+            return 0;
+        }
+    }
+
+    return ext_0079B850(a1);
+}
+} // namespace lift_007AF3A0
