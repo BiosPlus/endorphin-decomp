@@ -4826,3 +4826,41 @@ uint32_t fn_007835B0(void* self) {
     return static_cast<uint32_t>(ftell_(stream));
 }
 } // namespace lift_007835B0
+
+// [0x0078C440]
+namespace lift_0078C440 {
+// @name UnknownClass::getCharAtIndex
+// @class UnknownClass
+// @summary Returns the character/byte at index from either the offset-based buffer (when type byte is 'C') or the pointer table, or 0 if out of range.
+// @field UnknownClass +0x04 int32_t count
+// @field UnknownClass +0x14 const uint8_t** ptrTable
+// @field UnknownClass +0x20 const uint8_t* basePtr
+// @field UnknownClass +0x28 int32_t altCount
+// @field UnknownClass +0x2C const uint32_t* offsetTable
+
+
+extern uint8_t ext_0078C410(const void* self, int32_t index);
+
+uint8_t fn_0078C440(const void* self, int32_t index, int32_t /*unused*/) {
+    const uint8_t* basePtr = lift_field<const uint8_t*>(self, 0x20);
+    if (basePtr != nullptr) {
+        int32_t altCount = lift_field<int32_t>(self, 0x28);
+        if (index >= altCount) {
+            return 0;
+        }
+        if (ext_0078C410(self, index) != 0x43) {
+            return 0;
+        }
+        const uint32_t* offsetTable = lift_field<const uint32_t*>(self, 0x2C);
+        uint32_t offset = offsetTable[index];
+        return basePtr[offset];
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x04);
+    if (index >= count) {
+        return 0;
+    }
+    const uint8_t* const* ptrTable = lift_field<const uint8_t* const*>(self, 0x14);
+    return *ptrTable[index];
+}
+} // namespace lift_0078C440
