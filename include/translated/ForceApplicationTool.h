@@ -18,13 +18,13 @@ struct ForceApplicationTool_Fields {
     // +0x40  float                    field_0x40  (evidence: 0x00544490)
     // +0x84  void*                    field_0x84  (evidence: 0x00544490)
     // +0x88  void*                    field_0x88  (evidence: 0x00535610, 0x00544040, 0x00544070, 0x005441C0, 0x005443A0, 0x00544B00, 0x00544B10, 0x00544B20, 0x00544E10, 0x00545140, 0x00545170, 0x00545B80, 0x005FF1C0)
-    // +0x9C  uint32_t                 field_0x9C  (evidence: 0x00543E40)
-    // +0xA0  float                    field_0xA0  (evidence: 0x00543E40)
-    // +0xA4  float                    field_0xA4  (evidence: 0x00543E40)
+    // +0x9C  uint32_t                 field_0x9C  (evidence: 0x00543E40, 0x00543F00)
+    // +0xA0  float                    field_0xA0  (evidence: 0x00543E40, 0x00543F00)
+    // +0xA4  float                    field_0xA4  (evidence: 0x00543E40, 0x00543F00)
     // +0xA8  void*                    field_0xA8  (evidence: 0x005441C0, 0x005443A0, 0x00544490)
     // +0xB0  void*                    field_0xB0  (evidence: 0x00544490) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t                  field_0xB0[0]  (evidence: 0x005441C0) // CONFLICT: multiple definitions at +0xB0
     // +0xB8  float                    field_0xB8  (evidence: 0x00544490)
-    // +0xC4  float                    field_0xC4  (evidence: 0x00543E40)
+    // +0xC4  float                    field_0xC4  (evidence: 0x00543E40, 0x00543F00)
 };
 } // namespace lifted_layout

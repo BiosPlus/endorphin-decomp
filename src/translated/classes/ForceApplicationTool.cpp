@@ -268,3 +268,75 @@ void* __thiscall fn_00543E40(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_00543E40
+
+// [0x00543F00] ForceApplicationTool::vfunc_2 (311 bytes)
+namespace lift_00543F00 {
+// @name ForceApplicationTool::vfunc_2
+// @class ForceApplicationTool
+// @summary Parses floats from two named lookups into +0xA0/+0xA4, sets +0x9C to whether a third lookup's string equals a literal, parses +0xC4 from a fourth lookup, and resets +0xC4 to 0.1 when it is below 0.1 or above 1.0.
+// @field ForceApplicationTool +0x9C uint32_t field_0x9C
+// @field ForceApplicationTool +0xA0 float field_0xA0
+// @field ForceApplicationTool +0xA4 float field_0xA4
+// @field ForceApplicationTool +0xC4 float field_0xC4
+
+// Known callee 0x0063EFE0: sub_0063EFE0 (__thiscall lookup of an item by name under the container argument)
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+// Known callee 0x0046C0A0: parseFloatFromString (reads the string of the item in *slot, atof's it into *out)
+extern void ext_0046C0A0(float* out, const uint32_t* slot);
+// Known callee 0x004275E0: assignVirtualString (assigns vtable[2] string of obj into dst)
+extern void ext_004275E0(void* dst, uint32_t obj);
+
+// .data pointers holding C-string name keys used by the lookups
+extern const uint32_t mem_00A9F7C8;
+extern const uint32_t mem_00A9F8E4;
+extern const uint32_t mem_00A9FA6C;
+extern const uint32_t mem_00A9F6E4;
+
+// MSVCP80 IAT slots: basic_string default ctor, operator==(string, const char*), basic_string dtor
+extern const uint32_t mem_00924FE8;
+extern const uint32_t mem_00924FC0;
+extern const uint32_t mem_00924FF4;
+
+// .rdata float 0.1f (0x0093F8EC) and the same value as a double (0x0092C508)
+extern const float mem_0093F8EC;
+extern const double mem_0092C508;
+
+using str_ctor_fn = void(__thiscall*)(void* self);
+using str_eq_fn = bool(__cdecl*)(const void* lhs, const char* rhs);
+using str_dtor_fn = void(__thiscall*)(void* self);
+
+void fn_00543F00(void* self, uint32_t arg1) {
+    void* a1 = reinterpret_cast<void*>(static_cast<uintptr_t>(arg1));
+
+    // Lookup A -> parse into +0xA0
+    uint32_t slot = ext_0063EFE0(a1, mem_00A9F7C8);
+    ext_0046C0A0(&lift_field<float>(self, 0xA0), &slot);
+
+    // Lookup B -> parse into +0xA4
+    slot = ext_0063EFE0(a1, mem_00A9F8E4);
+    ext_0046C0A0(&lift_field<float>(self, 0xA4), &slot);
+
+    // Lookup C -> string compared to the .rdata literal at 0x00956258
+    uint8_t str_buf[0x1C];
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE8))(str_buf);
+    uint32_t item_c = ext_0063EFE0(a1, mem_00A9FA6C);
+    ext_004275E0(str_buf, item_c);
+    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00956258));
+    bool equal = reinterpret_cast<str_eq_fn>(static_cast<uintptr_t>(mem_00924FC0))(str_buf, literal);
+    lift_field<uint32_t>(self, 0x9C) = equal ? 1u : 0u;
+
+    // Lookup D -> parse into +0xC4 (via a temporary float)
+    slot = ext_0063EFE0(a1, mem_00A9F6E4);
+    float tmp = 0.0f;
+    ext_0046C0A0(&tmp, &slot);
+    lift_field<float>(self, 0xC4) = tmp;
+
+    // Clamp +0xC4: below 0.1 or above 1.0 becomes 0.1; NaN is left alone.
+    float value = lift_field<float>(self, 0xC4);
+    if (static_cast<double>(value) < mem_0092C508 || 1.0 < static_cast<double>(value)) {
+        lift_field<float>(self, 0xC4) = mem_0093F8EC;
+    }
+
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
+}
+} // namespace lift_00543F00
