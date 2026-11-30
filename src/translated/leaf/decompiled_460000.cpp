@@ -7837,3 +7837,91 @@ void __thiscall fn_0046C600(void* self, void* obj) {
     *reinterpret_cast<int32_t*>(base + 0x10) = sum;
 }
 } // namespace lift_0046C600
+
+// [0x004695B0] sub_004695B0 (586 bytes)
+namespace lift_004695B0 {
+// Known callees (direct calls from the original asm)
+extern void ext_00663580(const char* path, void* drive, void* dir, void* fname, void* ext); // cdecl
+extern void* ext_00664ED0(void* self);                                                       // cdecl
+extern void* ext_006690D0();
+extern uint32_t __thiscall ext_00468660(void* self);
+extern void ext_00679C40(const void* msg);                                                   // cdecl
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);                                  // _CxxThrowException thunk
+extern void __thiscall ext_00468B70(void* self, const char* path);
+
+// MSVCP80 std::string imports (IAT slots)
+extern void (__thiscall *mem_00924FE8)(void* self);                                 // string()
+extern void (__thiscall *mem_00924FE4)(void* self, const char* cstr);               // string(const char*)
+extern void (__thiscall *mem_00924FF4)(void* self);                                 // ~string()
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);               // operator=
+extern bool (*mem_00924FC4)(const void* lhs, const void* rhs);                      // operator==(string, const char*)
+extern void (*mem_00924FCC)(void* sret, const char* lhs, const void* rhs);          // operator+(const char*, string)
+extern void (*mem_00924ECC)(void* sret, const void* lhs, const char* rhs);          // operator+(string, const char*)
+
+// .data / .rdata objects referenced by the original
+extern const char mem_00B59198[];
+extern const char mem_00B5925C[];
+extern const char mem_00B59294[];
+extern const char mem_0093A50C[];
+extern const char mem_0093A4E4[];
+extern const char mem_0093A4CC[];
+extern const uint8_t mem_009D47A4[];
+
+// Destroys the four path-component strings on scope exit (mirrors the SEH unwind cleanup).
+struct PathComponentsGuard {
+    uint8_t* b;
+    ~PathComponentsGuard() {
+        mem_00924FF4(b + 0x0c);
+        mem_00924FF4(b + 0x60);
+        mem_00924FF4(b + 0x7c);
+        mem_00924FF4(b + 0x44);
+    }
+};
+
+// @name Unknown::splitPathAndDispatchByExt_004695B0
+// @class Unknown
+// @summary Splits the path into drive/dir/name/ext, then dispatches on the extension: a match on the first token calls the static object's vfunc 10 and vfunc 0 of the subobject from ext_00468660; two other tokens call resolveAndAssignScenePath; anything else logs a message and throws a StringExceptionWithMember.
+void fn_004695B0(void* self, const char* path) {
+    alignas(8) uint8_t frame[0x100];
+    uint8_t* const b = frame;
+
+    mem_00924FE8(b + 0x44);   // drive
+    mem_00924FE8(b + 0x7c);   // dir
+    mem_00924FE8(b + 0x60);   // fname
+    mem_00924FE8(b + 0x0c);   // ext
+
+    PathComponentsGuard guard{b};
+
+    ext_00663580(path, b + 0x44, b + 0x7c, b + 0x60, b + 0x0c);
+    mem_00924FDC(b + 0x0c, ext_00664ED0(b));
+
+    if (mem_00924FC4(b + 0x0c, mem_00B59198)) {
+        void* obj = ext_006690D0();
+        void** vt = *static_cast<void***>(obj);
+        using VCallA = void(__thiscall*)(void* self, const char* path, uint32_t zero);
+        reinterpret_cast<VCallA>(vt[10])(obj, path, 0u);
+
+        uint32_t sub = ext_00468660(self);
+        void* subPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(sub));
+        void** vt2 = *static_cast<void***>(subPtr);
+        using VCallB = void(__thiscall*)(void* self);
+        reinterpret_cast<VCallB>(vt2[0])(subPtr);
+    } else if (mem_00924FC4(b + 0x0c, mem_00B5925C) || mem_00924FC4(b + 0x0c, mem_00B59294)) {
+        ext_00468B70(self, path);
+    } else {
+        mem_00924FE4(b + 0x28, path);
+        mem_00924FCC(b + 0x98, mem_0093A50C, b + 0x28);
+        mem_00924ECC(b + 0xc0, b + 0x98, mem_0093A4E4);
+        ext_00679C40(b + 0xc0);
+        mem_00924FF4(b + 0xc0);
+        mem_00924FF4(b + 0x98);
+        mem_00924FF4(b + 0x28);
+
+        mem_00924FE4(b + 0x28, mem_0093A4CC);
+        ext_00403560(b + 0x9c, b + 0x28);
+        mem_00924FF4(b + 0x28);
+        ext_006A6DD2(b + 0x9c, mem_009D47A4);
+    }
+}
+} // namespace lift_004695B0
