@@ -7459,3 +7459,84 @@ void fn_006DD7A0(void* a, void* b, void* c) {
     tail();
 }
 } // namespace lift_006DD7A0
+
+// [0x006DD560] sub_006DD560 (352 bytes)
+namespace lift_006DD560 {
+// Known callee 0x00712010: getSwitchedGlobalValue (Returns subobject+0x0C if nonzero; otherwise maps (ext_00711DB0(self) - 4) through a 12-entry jump table to one of six globals, defaulting to 0.)
+extern uint32_t ext_00712010(void* self);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t ext_006DEEC0(void* self);
+// Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
+extern uint32_t ext_006D0370(void* self, uint8_t flag);
+// Known callee 0x006CD330: setField14AndNotify (Stores a 32-bit value at +0x14, calls ext_006D03E0(self, 1, -1), and increments the counter at +0x18.)
+extern uint32_t ext_006CD330(void* self, uint32_t value);
+// Known callee 0x006D03D0: sub_006D03D0 (This-adjustor thunk: adjusts `this` by +0x54 and tail-calls sub_006C9A40.)
+extern void ext_006D03D0(void* self);
+// Known callee 0x00711DB0: getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t ext_00711DB0(void* self);
+
+// @name Unknown::applyCallbackSequence_006DD560
+// @class Unknown
+// @summary Picks a repeat count from self's switched state, then pushes a float (via vtable calls on source) into target sub-objects using ext_006DEEC0/ext_006D0370/ext_006CD330/ext_006D03D0.
+// @field Unknown +0x00 void* vtable
+void fn_006DD560(void* source, void* self) {
+    using VCall = void (*)(void* self, double* out, uint32_t a, uint32_t b, uint32_t c);
+    using VGet = void* (*)(void* self, uint32_t index);
+
+    // Applies a value to one target sub-object (same sequence for both paths).
+    auto apply = [](void* target, double value) {
+        ext_006D0370(target, 0);
+        const float f = static_cast<float>(value);
+        ext_006CD330(target, std::bit_cast<uint32_t>(f));
+        ext_006D03D0(target);
+        ext_006D0370(target, 1);
+    };
+
+    int32_t kind = 0;
+    bool useLoop = false;
+    if (ext_00712010(self) != 0) {
+        kind = ext_006BC380(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00712010(self))));
+        useLoop = (kind == 3 || kind == 4);
+    } else {
+        if (ext_00711DB0(self) == 0xD) {
+            kind = 3;
+        } else if (ext_00711DB0(self) == 0xE) {
+            kind = 3;
+        } else if (ext_00711DB0(self) == 0xC) {
+            kind = 4;
+        } else if (ext_00711DB0(self) == 0xF) {
+            kind = 4;
+        }
+        useLoop = (kind != 0);
+    }
+
+    void* selfVt = lift_field<void*>(self, 0x00);
+
+    if (!useLoop) {
+        double value = 0.0;
+        reinterpret_cast<VCall>(lift_field<void*>(selfVt, 0x88))(self, &value, 0, 0, 0);
+        void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(source)));
+        if (target != nullptr) {
+            apply(target, value);
+        }
+        return;
+    }
+
+    double vals[4] = {0.0, 0.0, 0.0, 0.0};
+    reinterpret_cast<VCall>(lift_field<void*>(selfVt, 0x88))(self, vals, 0, 0, 0);
+    for (int32_t i = 0; i < kind; ++i) {
+        void* sourceVt = lift_field<void*>(source, 0x00);
+        void* obj = reinterpret_cast<VGet>(lift_field<void*>(sourceVt, 0x18))(source, static_cast<uint32_t>(i));
+        if (obj == nullptr) {
+            continue;
+        }
+        void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(obj)));
+        if (target == nullptr) {
+            continue;
+        }
+        apply(target, vals[i]);
+    }
+}
+} // namespace lift_006DD560
