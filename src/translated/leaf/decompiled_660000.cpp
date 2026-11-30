@@ -8880,3 +8880,90 @@ void fn_0066AC90(void* self, void* strArg) {
     dtor(strArg);
 }
 } // namespace lift_0066AC90
+
+// [0x00662880] sub_00662880 (289 bytes)
+namespace lift_00662880 {
+extern int mem_00924EC4;  // slot holding pointer to std::string::npos
+extern int mem_00924EC8;  // MSVCP80 basic_string::find_last_not_of(const char*, size_t)
+extern int mem_00925120;  // MSVCP80 basic_string::substr(size_t, size_t)
+extern int mem_00924FC4;  // MSVCP80 operator==(const string&, const string&)
+extern int mem_009251E0;  // MSVCR80 _snprintf
+extern int mem_00924ECC;  // MSVCP80 operator+(const string&, const char*)
+extern int mem_00924FDC;  // MSVCP80 basic_string::operator=(const string&)
+extern int mem_00924FF4;  // MSVCP80 basic_string::~basic_string
+extern int mem_00925134;  // MSVCR80 _invalid_parameter_noinfo
+
+// @name uniqueKeyInList
+// @summary Strips trailing delimiter-run from key, then rewrites key as prefix+index (index counting up from 1) while an equal string is present in the list.
+// @field Container +0x04 uint32_t field_0x04
+// @field Container +0x08 uint32_t field_0x08
+void fn_00662880(void* container, void* key) {
+    // Opaque MSVC (VC8) std::string storage; only accessed via MSVCP80 member thunks.
+    struct MsvcString {
+        uint8_t raw[0x1C];
+    };
+
+    using FnFindLastNotOf = size_t(__thiscall*)(void* self, const char* s, size_t pos);
+    using FnSubstr = void*(__thiscall*)(void* self, void* sret, size_t pos, size_t n);
+    using FnEqual = bool(__cdecl*)(const void* a, const void* b);
+    using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+    using FnDtor = void(__thiscall*)(void* self);
+    using FnConcat = void*(__cdecl*)(void* sret, const void* lhs, const char* rhs);
+    using FnInvalidParam = void(__cdecl*)();
+    using FnSnprintf = int(__cdecl*)(char* buf, size_t count, const char* fmt, ...);
+
+    auto find_last_not_of = reinterpret_cast<FnFindLastNotOf>(&mem_00924EC8);
+    auto substr = reinterpret_cast<FnSubstr>(&mem_00925120);
+    auto equal = reinterpret_cast<FnEqual>(&mem_00924FC4);
+    auto assign = reinterpret_cast<FnAssign>(&mem_00924FDC);
+    auto dtor = reinterpret_cast<FnDtor>(&mem_00924FF4);
+    auto concat = reinterpret_cast<FnConcat>(&mem_00924ECC);
+    auto snprintf_fn = reinterpret_cast<FnSnprintf>(&mem_009251E0);
+    auto invalid_param = reinterpret_cast<FnInvalidParam>(&mem_00925134);
+
+    const char* delimiters = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3BCu));
+    const char* index_fmt = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3B4u));
+
+    // npos = *(size_t*)(*(uint32_t*)&mem_00924EC4)
+    const uint32_t npos_ptr = *reinterpret_cast<const uint32_t*>(&mem_00924EC4);
+    const size_t npos = *reinterpret_cast<const size_t*>(static_cast<uintptr_t>(npos_ptr));
+
+    // Prefix = key.substr(0, key.find_last_not_of(delimiters, npos) + 1)
+    const size_t last_kept = find_last_not_of(key, delimiters, npos);
+    MsvcString prefix{};
+    substr(key, &prefix, 0, last_kept + 1);
+
+    // container: +0x04 = first element, +0x08 = one past last; elements are 0x1C-byte strings.
+    uint32_t* list = static_cast<uint32_t*>(container);
+    uint32_t index = 0;
+    for (;;) {
+        // Bounds guard from the original (begin must not be past end).
+        if (list[1] > list[2]) {
+            invalid_param();
+        }
+        const uint32_t end = list[2];
+        uint32_t it = list[1];
+        while (it != end) {
+            void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(it));
+            if (equal(elem, key)) {
+                break;
+            }
+            it += 0x1C;
+        }
+        if (it == end) {
+            break;
+        }
+
+        index += 1;
+        char buf[30];
+        snprintf_fn(buf, sizeof(buf), index_fmt, index);
+
+        MsvcString tmp{};
+        void* joined = concat(&tmp, &prefix, buf);
+        assign(key, joined);
+        dtor(&tmp);
+    }
+
+    dtor(&prefix);
+}
+} // namespace lift_00662880

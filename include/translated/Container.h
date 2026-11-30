@@ -16,7 +16,7 @@ struct Container_Fields {
     // +0x4   uint8_t*                 begin  (evidence: 0x0048D390) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   begin  (evidence: 0x004EF510) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t*                 field_0x04  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00505D50, 0x00679770) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00505D50, 0x00662880, 0x00679770) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned int             field_0x04  (evidence: 0x004BBD10, 0x004BBD60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00402CE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x4  (evidence: 0x004289D0) // CONFLICT: multiple definitions at +0x4
@@ -31,7 +31,7 @@ struct Container_Fields {
     // +0x8   void**                   end  (evidence: 0x004EF510) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end_ptr  (evidence: 0x004B4930) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t*                 field_0x08  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x00410D40, 0x004E3140, 0x00505D50, 0x00536230, 0x00586BE0, 0x005DFC70) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00410D40, 0x004E3140, 0x00505D50, 0x00536230, 0x00586BE0, 0x005DFC70, 0x00662880) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                field_0x08  (evidence: 0x004B6680) // CONFLICT: multiple definitions at +0x8
     // +0x8   unsigned int             field_0x08  (evidence: 0x004BBD10, 0x004BBD60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 size  (evidence: 0x00478B00) // CONFLICT: multiple definitions at +0x8
