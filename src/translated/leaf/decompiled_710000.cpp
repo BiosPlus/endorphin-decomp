@@ -6251,3 +6251,38 @@ extern void __thiscall fn_0071E6F0(void* self, void* node) {
     }
 }
 } // namespace lift_0071E6F0
+
+// [0x0071F0A0] sub_0071F0A0 (92 bytes)
+namespace lift_0071F0A0 {
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern uint32_t __thiscall ext_006C28D0(void* self, int32_t index);
+
+// @name Unknown::collectMatchingNodes_0071F0A0
+// @class Unknown
+// @summary Conditionally appends arg to the DynamicArray at +0x08 if vtable +0x0C returns true, then recursively visits each child of arg via vtable +0x08.
+// @field Unknown +0x00 void** vtbl
+// @field Unknown +0x08 int32_t field_0x08
+extern void __thiscall fn_0071F0A0(void* self, void* arg) {
+    void** vtbl = lift_field<void**>(self, 0x00);
+    auto matchFn = lift_field<uint8_t (__thiscall*)(void*, void*)>(vtbl, 0x0C);
+    if (matchFn(self, arg) != 0) {
+        int32_t count = lift_field<int32_t>(self, 0x08);
+        void* elem = arg;
+        ext_006D2170(reinterpret_cast<uint8_t*>(self) + 0x08, count, &elem);
+    }
+
+    int32_t childCount = ext_006C2860(arg, 0);
+    if (childCount > 0) {
+        int32_t index = 0;
+        do {
+            void** loopVtbl = lift_field<void**>(self, 0x00);
+            uint32_t child = ext_006C28D0(arg, index);
+            auto visitFn = lift_field<void (__thiscall*)(void*, uint32_t)>(loopVtbl, 0x08);
+            visitFn(self, child);
+            ++index;
+            childCount = ext_006C2860(arg, 0);
+        } while (index < childCount);
+    }
+}
+} // namespace lift_0071F0A0
