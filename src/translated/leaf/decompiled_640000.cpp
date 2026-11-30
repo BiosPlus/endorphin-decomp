@@ -6808,3 +6808,56 @@ void fn_0064DAF0(uint32_t self) {
     ext_0064D9E0(container, 0x0098016Cu);
 }
 } // namespace lift_0064DAF0
+
+// [0x00640110]
+namespace lift_00640110 {
+// @name Unknown::findOrCreateChild_00640110
+// @class Unknown
+// @summary Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.
+// @field Unknown +0x3c uint8_t field_0x3c
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063F620(void* self, const char* name);
+extern void* __thiscall ext_0063F600(void* self, uint32_t arg1, const void* arg2);
+extern void __thiscall ext_0041A920(void* self, const void* valuePtr);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+typedef void (__thiscall *StdStringCtorFn)(void* self, const char* s);
+typedef void (__thiscall *StdStringDtorFn)(void* self);
+
+static inline bool isSentinel00640110(uintptr_t v) {
+    return v == 0x00B53A34 ||
+           v == 0x00B53B30 ||
+           v == 0x00B53AB0 ||
+           v == 0x00B53A70 ||
+           v == 0x00B53AF0;
+}
+
+void* __thiscall fn_00640110(void* self, const char* name) {
+    uintptr_t addr = reinterpret_cast<uintptr_t>(self);
+    if (isSentinel00640110(addr)) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53A34));
+    }
+
+    void* found = ext_0063F620(self, name);
+    if (!isSentinel00640110(reinterpret_cast<uintptr_t>(found))) {
+        return found;
+    }
+
+    void* obj = ext_006A5C62(0x3c);
+    void* result = nullptr;
+    if (obj != nullptr) {
+        uint8_t str_buf[28];
+        StdStringCtorFn ctor = reinterpret_cast<StdStringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+        ctor(str_buf, name);
+        result = ext_0063F600(obj, static_cast<uint32_t>(addr), str_buf);
+        StdStringDtorFn dtor = reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        dtor(str_buf);
+    }
+
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x3c, &result);
+    return result;
+}
+} // namespace lift_00640110
