@@ -8731,3 +8731,82 @@ void* __thiscall fn_0060EDE0(void* self) {
     return self;
 }
 } // namespace lift_0060EDE0
+
+// [0x0060F550]
+namespace lift_0060F550 {
+extern void* ext_0060EDE0(void* self);
+extern const char mem_0097299C[];
+extern const char mem_00972954[];
+extern const char mem_00972914[];
+extern const char mem_009728C4[];
+extern const char mem_009728AC[];
+extern void (*mem_00924FE8)(void* self);
+
+// @name AnimatableTransformSubclass2::AnimatableTransformSubclass2
+// @class AnimatableTransformSubclass2
+// @summary Constructor: runs AnimatableTransformSubclass base ctor, installs five vtables, zeroes fields at +0x184..+0x18C, and default-constructs std::string at +0x190; returns this.
+// @field AnimatableTransformSubclass2 +0x00 void* vtable
+// @field AnimatableTransformSubclass2 +0x04 void* vtable_0x04
+// @field AnimatableTransformSubclass2 +0x08 void* vtable_0x08
+// @field AnimatableTransformSubclass2 +0x0C void* vtable_0x0C
+// @field AnimatableTransformSubclass2 +0x150 void* vtable_0x150
+// @field AnimatableTransformSubclass2 +0x184 int field_0x184
+// @field AnimatableTransformSubclass2 +0x188 int field_0x188
+// @field AnimatableTransformSubclass2 +0x18C int field_0x18C
+// @field AnimatableTransformSubclass2 +0x190 char field_0x190
+extern void* sub_0060F550(void* self)
+{
+    ext_0060EDE0(self);
+    char* p = reinterpret_cast<char*>(self);
+    *reinterpret_cast<const void**>(p + 0x00) = mem_0097299C;
+    *reinterpret_cast<const void**>(p + 0x04) = mem_00972954;
+    *reinterpret_cast<const void**>(p + 0x08) = mem_00972914;
+    *reinterpret_cast<const void**>(p + 0x0C) = mem_009728C4;
+    *reinterpret_cast<const void**>(p + 0x150) = mem_009728AC;
+    *reinterpret_cast<int*>(p + 0x184) = 0;
+    *reinterpret_cast<int*>(p + 0x188) = 0;
+    *reinterpret_cast<int*>(p + 0x18C) = 0;
+    mem_00924FE8(p + 0x190);
+    return self;
+}
+} // namespace lift_0060F550
+
+// [0x0060F0D0]
+namespace lift_0060F0D0 {
+// @name AnimatableTransformSubclass2::AnimatableTransformSubclass2
+// @class AnimatableTransformSubclass2
+// @summary Constructor: runs AnimatableTransformSubclass base ctor, installs five vtables, default-constructs three std::strings at +0x180, +0x19C, +0x1BC, and sets field_0xE8 to -1; returns this.
+// @field AnimatableTransformSubclass2 +0x00 void* vtable
+// @field AnimatableTransformSubclass2 +0x04 void* vtable_0x04
+// @field AnimatableTransformSubclass2 +0x08 void* vtable_0x08
+// @field AnimatableTransformSubclass2 +0x0C void* vtable_0x0C
+// @field AnimatableTransformSubclass2 +0xE8 int32_t field_0xE8
+// @field AnimatableTransformSubclass2 +0x150 void* vtable_0x150
+// @field AnimatableTransformSubclass2 +0x180 std::string field_0x180
+// @field AnimatableTransformSubclass2 +0x19C std::string field_0x19C
+// @field AnimatableTransformSubclass2 +0x1BC std::string field_0x1BC
+
+
+extern void* __thiscall ext_0060EDE0(void* self);
+extern void* (__thiscall *mem_00924FE8)(void* self);
+
+void* __thiscall fn_0060F0D0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+
+    ext_0060EDE0(p);
+
+    *reinterpret_cast<uint32_t*>(p + 0x00) = 0x009727A4;
+    *reinterpret_cast<uint32_t*>(p + 0x04) = 0x0097275C;
+    *reinterpret_cast<uint32_t*>(p + 0x08) = 0x0097271C;
+    *reinterpret_cast<uint32_t*>(p + 0x0C) = 0x009726CC;
+    *reinterpret_cast<uint32_t*>(p + 0x150) = 0x009726B4;
+
+    mem_00924FE8(p + 0x180);
+    mem_00924FE8(p + 0x19C);
+    mem_00924FE8(p + 0x1BC);
+
+    *reinterpret_cast<int32_t*>(p + 0xE8) = -1;
+
+    return self;
+}
+} // namespace lift_0060F0D0
