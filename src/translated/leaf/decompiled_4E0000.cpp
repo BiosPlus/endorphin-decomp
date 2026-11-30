@@ -5765,3 +5765,94 @@ float* fn_004E7A20(void* self) {
     return &lift_field<float>(self, 0xec);
 }
 } // namespace lift_004E7A20
+
+// [0x004E5AE0] sub_004E5AE0 (352 bytes)
+namespace lift_004E5AE0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (free).
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00519CE0: stores vtable at +0 and destroys std::string at +4.
+extern void ext_00519CE0(void* self);
+// Known callee 0x0048CB80: destroys range [first, last) of 0x68-byte elements.
+extern void ext_0048CB80(uint8_t* first, uint8_t* last);
+
+// @name Unknown::releaseOwnedBuffers_004E5AE0
+// @class Unknown
+// @summary Releases owned objects, pointer buffers, and a range of 0x68-byte elements, zeroing each slot.
+// @field Unknown +0x04 void* rangeBegin
+// @field Unknown +0x08 void* rangeEnd
+// @field Unknown +0x0c void* rangeCap
+// @field Unknown +0x14 void* ptr14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x60 void* ptr60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0xa4 void* ptrA4
+// @field Unknown +0xa8 uint32_t field_0xa8
+// @field Unknown +0xac uint32_t field_0xac
+// @field Unknown +0xe8 void* ptrE8
+// @field Unknown +0xec uint32_t field_0xec
+// @field Unknown +0xf0 uint32_t field_0xf0
+// @field Unknown +0x12c void* ptr12C
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x1a4 void* objB
+// @field Unknown +0x1a8 void* objA
+void fn_004E5AE0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    auto f = [s](uint32_t off) -> void*& { return *reinterpret_cast<void**>(s + off); };
+
+    // Virtual release (slot 0, flag 1) of the two owned objects.
+    if (void* a = f(0x1a8)) {
+        void** vt = *reinterpret_cast<void***>(a);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vt[0])(a, 1);
+    }
+    if (void* b = f(0x1a4)) {
+        void** vt = *reinterpret_cast<void***>(b);
+        reinterpret_cast<void (*)(void*, uint32_t)>(vt[0])(b, 1);
+    }
+
+    // Block at +0xfc: free +0x12c, zero +0x12c..+0x134, then destroy embedded string.
+    if (f(0x12c)) ext_006A5C5C(f(0x12c));
+    f(0x12c) = nullptr;
+    *reinterpret_cast<uint32_t*>(s + 0x130) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x134) = 0;
+    ext_00519CE0(s + 0xfc);
+
+    // Block at +0xb8: free +0xe8, zero, destroy string.
+    if (f(0xe8)) ext_006A5C5C(f(0xe8));
+    f(0xe8) = nullptr;
+    *reinterpret_cast<uint32_t*>(s + 0xec) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0xf0) = 0;
+    ext_00519CE0(s + 0xb8);
+
+    // Block at +0x74: free +0xa4, zero, destroy string.
+    if (f(0xa4)) ext_006A5C5C(f(0xa4));
+    f(0xa4) = nullptr;
+    *reinterpret_cast<uint32_t*>(s + 0xa8) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0xac) = 0;
+    ext_00519CE0(s + 0x74);
+
+    // Block at +0x30: free +0x60, zero, destroy string.
+    if (f(0x60)) ext_006A5C5C(f(0x60));
+    f(0x60) = nullptr;
+    *reinterpret_cast<uint32_t*>(s + 0x64) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x68) = 0;
+    ext_00519CE0(s + 0x30);
+
+    // Slot +0x14: free and zero (no string destructor).
+    if (f(0x14)) ext_006A5C5C(f(0x14));
+    f(0x14) = nullptr;
+    *reinterpret_cast<uint32_t*>(s + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x1c) = 0;
+
+    // Range at +0x04..+0x0c: destroy elements, free the buffer, zero the triple.
+    if (f(0x04)) {
+        ext_0048CB80(static_cast<uint8_t*>(f(0x04)), static_cast<uint8_t*>(f(0x08)));
+        ext_006A5C5C(f(0x04));
+    }
+    f(0x04) = nullptr;
+    f(0x08) = nullptr;
+    f(0x0c) = nullptr;
+}
+} // namespace lift_004E5AE0
