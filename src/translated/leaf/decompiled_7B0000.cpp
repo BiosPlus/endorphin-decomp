@@ -7100,3 +7100,88 @@ void fn_007BD030(void* ctx, const uint8_t* src, int32_t count) {
     }
 }
 } // namespace lift_007BD030
+
+// [0x007BA700]
+namespace lift_007BA700 {
+extern uint32_t mem_009993c8[];
+
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern uint32_t ext_007BA470(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t ext_007BA690(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t ext_007BA6D0(uint32_t a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5, uint32_t a6);
+
+// @name TIFFWriteDirectoryTagCheckedDoubleArray
+// @summary Converts a double array to the target TIFF data type and writes it as a directory entry.
+uint32_t fn_007BA700(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, int32_t a5, double* a6) {
+    uint8_t stack_buf[0x50];
+    void* buf = stack_buf;
+    uint32_t result = 0;
+
+    uint32_t alloc_size = mem_009993c8[a2] * static_cast<uint32_t>(a5);
+    if (alloc_size > 0x50) {
+        buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079AF40(alloc_size)));
+    }
+
+    switch (a2) {
+        case 1:   // TIFF_BYTE
+        case 6: { // TIFF_SBYTE
+            uint8_t* dst = static_cast<uint8_t*>(buf);
+            for (int32_t i = 0; i < a5; ++i) {
+                dst[i] = static_cast<uint8_t>(static_cast<int32_t>(a6[i]));
+            }
+            uint8_t* dir = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a4));
+            *reinterpret_cast<uint16_t*>(dir) = static_cast<uint16_t>(a3);
+            *reinterpret_cast<uint16_t*>(dir + 2) = static_cast<uint16_t>(a2);
+            *reinterpret_cast<int32_t*>(dir + 4) = a5;
+            if (ext_007BA470(a1, a4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))) != 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 3:   // TIFF_SHORT
+        case 8: { // TIFF_SSHORT
+            uint16_t* dst = static_cast<uint16_t*>(buf);
+            for (int32_t i = 0; i < a5; ++i) {
+                dst[i] = static_cast<uint16_t>(static_cast<int32_t>(a6[i]));
+            }
+            if (ext_007BA4B0(a1, a2, a3, a4, static_cast<uint32_t>(a5), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))) != 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 4:   // TIFF_LONG
+        case 9: { // TIFF_SLONG
+            uint32_t* dst = static_cast<uint32_t*>(buf);
+            for (int32_t i = 0; i < a5; ++i) {
+                dst[i] = static_cast<uint32_t>(static_cast<int32_t>(a6[i]));
+            }
+            if (ext_007BA690(a1, a2, a3, a4, static_cast<uint32_t>(a5), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))) != 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 11: { // TIFF_FLOAT
+            float* dst = static_cast<float*>(buf);
+            for (int32_t i = 0; i < a5; ++i) {
+                dst[i] = static_cast<float>(a6[i]);
+            }
+            if (ext_007BA690(a1, a2, a3, a4, static_cast<uint32_t>(a5), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))) != 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 12: { // TIFF_DOUBLE
+            return ext_007BA6D0(a1, a2, a3, reinterpret_cast<void*>(static_cast<uintptr_t>(a4)), static_cast<uint32_t>(a5), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a6)));
+        }
+        default:
+            break;
+    }
+
+    if (buf != stack_buf) {
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+    }
+    return result;
+}
+} // namespace lift_007BA700
