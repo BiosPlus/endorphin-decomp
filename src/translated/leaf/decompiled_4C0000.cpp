@@ -5451,3 +5451,26 @@ void fn_004C2790(void* self, void* key) {
     }
 }
 } // namespace lift_004C2790
+
+// [0x004C45F0]
+namespace lift_004C45F0 {
+// @name Unknown::createNamedChildNode_004C45F0
+// @class Unknown
+// @summary Dispatches to the circular node list, resolves a node under arg1 keyed by mem_00A9ED2C, then attaches a child keyed by mem_00A9F8D8 named "parent"; returns the resolved node.
+
+extern uint32_t mem_00A9ED2C;
+extern uint32_t mem_00A9F8D8;
+
+extern void ext_004C4500(uint32_t arg2, uint32_t zero, uint32_t key, void* arg1, void* self);
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flag);
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+void* __thiscall fn_004C45F0(void* self, void* arg1, uint32_t arg2) {
+    ext_004C4500(arg2, 0, mem_00A9ED2C, arg1, self);
+    void* node = ext_00640390(arg1, mem_00A9ED2C, 0);
+    void* child = ext_00640110(node, mem_00A9F8D8);
+    ext_00427550(&child, reinterpret_cast<const char*>(0x00945380));
+    return node;
+}
+} // namespace lift_004C45F0
