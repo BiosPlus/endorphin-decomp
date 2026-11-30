@@ -1497,3 +1497,74 @@ void* __thiscall fn_008707F0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_008707F0
+
+// [0x00871F00]
+namespace lift_00871F00 {
+// @name XmlNode::parseQuotedAttributeValue_00871F00
+// @class XmlNode
+// @summary Parses a single- or double-quoted XML attribute value from a TextCursor, handling character/entity references and rejecting invalid characters.
+// @field TextCursor +0x08 uint32_t field_0x08
+// @field TextCursor +0x10 uint32_t field_0x10
+// @field TextCursor +0x14 uint32_t field_0x14
+
+    void ext_008C2111(void);
+    extern uint32_t mem_00924FE8;
+    extern uint32_t mem_00924FF4;
+    uint8_t __thiscall ext_00870E90(void* cursor);
+    void __thiscall ext_00870EF0(void* cursor);
+    void __thiscall ext_00870E40(void* cursor, uint32_t err_code);
+    void __thiscall ext_00640300(void* self, void* src_range, uint32_t tail_len);
+    void* __cdecl ext_00871E20(void* cursor, void* node);
+    void __thiscall ext_00640240(void* self, void* child);
+
+struct TextRange00871F00 {
+    void* cursor;
+    uint32_t field_0x08;
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+};
+
+uint8_t __thiscall fn_00871F00(void* self, void* cursor) {
+    (void)ext_008C2111;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+
+    uint8_t quote = ext_00870E90(cursor);
+    if (quote != '\'' && quote != '"') {
+        ext_00870EF0(cursor);
+        return 0;
+    }
+
+    TextRange00871F00 range;
+    range.cursor = cursor;
+    range.field_0x08 = lift_field<uint32_t>(cursor, 0x08);
+    range.field_0x10 = lift_field<uint32_t>(cursor, 0x10);
+    range.field_0x14 = lift_field<uint32_t>(cursor, 0x14);
+
+    uint8_t ch = ext_00870E90(cursor);
+    while (ch != quote) {
+        if (ch == 0) {
+            ext_00870E40(cursor, 1);
+        } else if (ch == '&') {
+            ext_00870EF0(cursor);
+            ext_00640300(self, &range, 0);
+            void* entity_node = ext_00871E20(cursor, self);
+            if (entity_node == nullptr) {
+                ext_00870E40(cursor, 6);
+            }
+            ext_00640240(self, entity_node);
+            range.field_0x08 = lift_field<uint32_t>(cursor, 0x08);
+            range.field_0x10 = lift_field<uint32_t>(cursor, 0x10);
+            range.field_0x14 = lift_field<uint32_t>(cursor, 0x14);
+        } else if (ch == '<') {
+            ext_00870E40(cursor, 5);
+        } else if (ch != '\t' && ch != '\n' && ch != '\r' && static_cast<int8_t>(ch) < 0x20) {
+            ext_00870E40(cursor, 2);
+        }
+        ch = ext_00870E90(cursor);
+    }
+
+    ext_00640300(self, &range, 1);
+    return 1;
+}
+} // namespace lift_00871F00
