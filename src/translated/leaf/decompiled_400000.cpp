@@ -5416,3 +5416,65 @@ void fn_004013C0(void* self) {
     mem_00925694(lift_field<HWND>(self, 0xDC), 0x30, reinterpret_cast<uintptr_t>(fontHandle2), 1);
 }
 } // namespace lift_004013C0
+
+// [0x0040ACB0]
+namespace lift_0040ACB0 {
+// Known callee 0x0040AC20: BuildFormattedString (Concatenates a string literal with a global std::string, dispatches via StringBeginEndDispatch, and copies the result to out.)
+extern void* __stdcall ext_0040AC20(void* out_str);
+
+// MSVCP80 import slots (IAT): operator+(const char*, string), operator+(string, string),
+// string::~string, string::string(const string&), string::string(const char*).
+extern int mem_00924FCC;
+extern int mem_00924FD0;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// .rdata string literals: prefix (0x0092AB74), empty-string default (0x00928B5D).
+extern const char mem_0092AB74[];
+extern const char mem_00928B5D[];
+
+// .data global std::string object (0x00AC8884) concatenated in mode 1.
+extern unsigned char mem_00AC8884[];
+
+// @name buildStringByMode
+// @summary Writes into dest a string chosen by mode (0: literal + BuildFormattedString, 1: literal + global string + BuildFormattedString, otherwise empty string), destroys the temporaries, and returns dest.
+extern void* __stdcall fn_0040ACB0(void* dest, int32_t mode) {
+    using ConcatCStrStr = void* (__cdecl*)(void* ret, const char* lhs, const void* rhs);
+    using ConcatStrStr = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+    using StrDtor = void(__thiscall*)(void* self);
+    using StrCopyCtor = void(__thiscall*)(void* self, const void* other);
+    using StrCStrCtor = void(__thiscall*)(void* self, const char* s);
+
+    // MSVC 2005 std::basic_string<char> is 0x1C bytes.
+    alignas(8) unsigned char formatted[0x1C];
+    alignas(8) unsigned char concat[0x1C];
+    alignas(8) unsigned char tmpC[0x1C];
+    alignas(8) unsigned char tmpD[0x1C];
+
+    auto concatCStrStr = reinterpret_cast<ConcatCStrStr>(static_cast<uintptr_t>(mem_00924FCC));
+    auto concatStrStr = reinterpret_cast<ConcatStrStr>(static_cast<uintptr_t>(mem_00924FD0));
+    auto strDtor = reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strCopyCtor = reinterpret_cast<StrCopyCtor>(static_cast<uintptr_t>(mem_00924FE0));
+    auto strCStrCtor = reinterpret_cast<StrCStrCtor>(static_cast<uintptr_t>(mem_00924FE4));
+
+    if (mode == 0) {
+        const void* rhs = ext_0040AC20(formatted);
+        concatCStrStr(concat, mem_0092AB74, rhs);
+        strDtor(formatted);
+        strCopyCtor(dest, concat);
+        strDtor(concat);
+    } else if (mode == 1) {
+        const void* rhs = ext_0040AC20(formatted);
+        concatCStrStr(tmpC, mem_0092AB74, mem_00AC8884);
+        concatStrStr(tmpD, tmpC, rhs);
+        strDtor(tmpC);
+        strDtor(formatted);
+        strCopyCtor(dest, tmpD);
+        strDtor(tmpD);
+    } else {
+        strCStrCtor(dest, mem_00928B5D);
+    }
+    return dest;
+}
+} // namespace lift_0040ACB0
