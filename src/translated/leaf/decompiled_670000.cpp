@@ -7090,3 +7090,75 @@ void __thiscall fn_0067EBB0(void* self, void* arg1, uint32_t arg2, uint32_t arg3
                  reinterpret_cast<const char*>(&mem_0098C788), flag);
 }
 } // namespace lift_0067EBB0
+
+// [0x00679140] sub_00679140 (292 bytes)
+namespace lift_00679140 {
+// Known callee 0x00668D80: SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0 (Auto-lifted identical-shape clone of 0x0042E7B0.)
+extern void* ext_00668D80(void* self, const void* key);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x00472780: TreeMap::lowerBound (first node whose key is not less than the probe, or the header node.)
+extern void* ext_00472780(void* self, const void* key);
+// MSVCP80 std::operator<(const std::string&, const std::string&) IAT slot.
+extern int mem_00924EF4;
+// MSVCRT _invalid_parameter_noinfo slot (0x00925134): only used by the omitted debug checks.
+extern int mem_00925134;
+
+// @name collectMatchingEntries_00679140
+// @class Unknown
+// @summary For key, appends every element of the matching SearchableMap vector to out, then repeats the lookup for successive 0x28-byte TreeMap records until the tree end is reached.
+// @field Unknown +0x04 SearchableMap field_0x04
+// @field Unknown +0x18 TreeMap field_0x18
+// @field Unknown +0x20 uint32_t field_0x20
+void fn_00679140(void* self, void* key, void* out) {
+    // The MSVC iterator-debug checks (_invalid_parameter_noinfo) are omitted; they do not affect results.
+    (void)&mem_00925134;  // metadata-only reference; not a real call.
+    if (key == nullptr) {
+        return;
+    }
+
+    void* k = key;
+    for (;;) {
+        // Lookup in the SearchableMap at self+0x04; append each element of the found vector to out.
+        void* vec = ext_00668D80(static_cast<uint8_t*>(self) + 0x04, k);
+        if (vec != nullptr) {
+            uint8_t* p = lift_field<uint8_t*>(vec, 4);
+            while (p != lift_field<uint8_t*>(vec, 8)) {
+                ext_0040ECB0(out, p);
+                p += 0x20;
+            }
+        }
+
+        // Nothing to do when the self+0x20 count is zero.
+        if (lift_field<uint32_t>(self, 0x20) == 0) {
+            return;
+        }
+
+        // TreeMap lower_bound at self+0x18; the header/end node is stored at tm+4.
+        void* tm = static_cast<uint8_t*>(self) + 0x18;
+        void* node = ext_00472780(tm, k);
+        void* endNode = lift_field<void*>(tm, 4);
+
+        // Found iff node != end and !(k < node.key), where node.key is at node+0x0c.
+        void* it = endNode;
+        if (node != endNode) {
+            using CmpFn = bool (*)(const void*, const void*);
+            auto less = *reinterpret_cast<CmpFn*>(&mem_00924EF4);
+            bool keyLessThanNode = less(k, static_cast<uint8_t*>(node) + 0x0c);
+            if (!keyLessThanNode) {
+                it = node;
+            }
+        }
+
+        if (it == endNode) {
+            return;
+        }
+
+        // Advance by one 0x28-byte record; stop if the address wraps to zero.
+        k = static_cast<uint8_t*>(it) + 0x28;
+        if (k == nullptr) {
+            return;
+        }
+    }
+}
+} // namespace lift_00679140
