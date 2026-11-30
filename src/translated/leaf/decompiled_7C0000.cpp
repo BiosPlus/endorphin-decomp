@@ -4821,3 +4821,33 @@ void __cdecl fn_007C61F0(void* self, const float* mat) {
     ext_007D5170(outQuat, dstMat);
 }
 } // namespace lift_007C61F0
+
+// [0x007C6250]
+namespace lift_007C6250 {
+// @name setRotationFromMatrix3x3
+// @summary Copies a 3x3 rotation matrix into the 4x4 matrix at +0x110 and converts it to a quaternion at +0xd0.
+// @field unknown +0xd0 float[4] field_0xd0
+// @field unknown +0x110 float[16] field_0x110
+
+
+extern void __cdecl ext_007D5170(float* out, const float* mat);
+
+void __cdecl fn_007C6250(void* self, const float* mat3x3) {
+    float* quat = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0xd0);
+    float* mat4 = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x110);
+
+    mat4[0]  = mat3x3[0];
+    mat4[1]  = mat3x3[1];
+    mat4[2]  = mat3x3[2];
+
+    mat4[4]  = mat3x3[3];
+    mat4[5]  = mat3x3[4];
+    mat4[6]  = mat3x3[5];
+
+    mat4[8]  = mat3x3[6];
+    mat4[9]  = mat3x3[7];
+    mat4[10] = mat3x3[8];
+
+    ext_007D5170(quat, mat4);
+}
+} // namespace lift_007C6250
