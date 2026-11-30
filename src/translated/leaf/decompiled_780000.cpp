@@ -5045,3 +5045,92 @@ int fn_0078A090(void* self, const char* src, int* outStart, int* outEnd, char* o
     return result;
 }
 } // namespace lift_0078A090
+
+// [0x0078C6F0] sub_0078C6F0 (320 bytes)
+namespace lift_0078C6F0 {
+// Known callee 0x0078C410: UnknownClass::getByteAtIndex (Returns the last byte of the string at index in the pointer table, or 'S' if the table is empty or index is out of range.)
+extern uint8_t ext_0078C410(const void* self, int32_t index);
+extern double mem_0092A278;   // x87 zero/default constant (fld qword)
+extern double mem_00997078;   // threshold compared against logb() result
+
+// @name UnknownClass::readDoubleAtIndex
+// @class UnknownClass
+// @summary Returns a double for entry index: from a binary table (optionally byte-swapped), a float entry, or parses a string entry with atof and rejects it when logb() is below a threshold; returns the default constant otherwise.
+// @field UnknownClass +0x14 void* strTable
+// @field UnknownClass +0x20 int32_t dataBase
+// @field UnknownClass +0x28 int32_t count
+// @field UnknownClass +0x2c uint32_t* offsetTable
+// @field UnknownClass +0x04 int32_t strCount
+double __thiscall fn_0078C6F0(void* self, int32_t index, uint8_t flag) {
+    const double zero = mem_0092A278;
+
+    auto byteswap64 = [](uint64_t v) -> uint64_t {
+        uint64_t r = 0;
+        for (int i = 0; i < 8; ++i) {
+            r = (r << 8) | (v & 0xFF);
+            v >>= 8;
+        }
+        return r;
+    };
+    auto byteswap32 = [](uint32_t v) -> uint32_t {
+        return (v >> 24) | ((v >> 8) & 0x0000FF00u) | ((v << 8) & 0x00FF0000u) | (v << 24);
+    };
+
+    const int32_t dataBase = lift_field<int32_t>(self, 0x20);
+
+    if (dataBase != 0) {
+        // Binary-table path.
+        if (index >= lift_field<int32_t>(self, 0x28)) {
+            return zero;
+        }
+        if (ext_0078C410(self, index) == 0x44 /* 'D' */) {
+            uint32_t entryOff = lift_field<uint32_t*>(self, 0x2c)[index];
+            const uint8_t* p = reinterpret_cast<const uint8_t*>(self) + dataBase + entryOff;
+            if (flag != 0) {
+                uint64_t bits;
+                std::memcpy(&bits, p, sizeof(bits));
+                bits = byteswap64(bits);
+                double out;
+                std::memcpy(&out, &bits, sizeof(out));
+                return out;
+            }
+            double out;
+            std::memcpy(&out, p, sizeof(out));
+            return out;
+        }
+        if (ext_0078C410(self, index) == 0x46 /* 'F' */) {
+            uint32_t entryOff = lift_field<uint32_t*>(self, 0x2c)[index];
+            const uint8_t* p = reinterpret_cast<const uint8_t*>(self) + dataBase + entryOff;
+            float f;
+            std::memcpy(&f, p, sizeof(f));
+            if (flag != 0) {
+                uint32_t bits;
+                std::memcpy(&bits, &f, sizeof(bits));
+                bits = byteswap32(bits);
+                std::memcpy(&f, &bits, sizeof(f));
+            }
+            return static_cast<double>(f);
+        }
+        return zero;
+    }
+
+    // String-table path.
+    if (index >= lift_field<int32_t>(self, 0x04)) {
+        return zero;
+    }
+    const char* str = lift_field<const char* const*>(self, 0x14)[index];
+    const double r = std::atof(str);
+
+    // fcom vs zero: equal or unordered -> return r.
+    if (!(r < zero) && !(r > zero)) {
+        return r;
+    }
+
+    const double lb = std::logb(r);
+    // fcomp vs threshold: less or unordered -> return zero; otherwise r.
+    if (!(lb >= mem_00997078)) {
+        return zero;
+    }
+    return r;
+}
+} // namespace lift_0078C6F0
