@@ -9082,3 +9082,43 @@ void fn_00662810(void* self, const void* arg, void* name_obj) {
     ext_00427550(&slot, name);
 }
 } // namespace lift_00662810
+
+// [0x0066A350] sub_0066A350 (160 bytes)
+namespace lift_0066A350 {
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (thiscall: self=ecx, name on stack)
+extern void* __thiscall ext_00640110(void* self, uint32_t name);
+// Known callee 0x00640BC0: Unknown::setFloatValue (cdecl: node, float value)
+extern void __cdecl ext_00640BC0(void* node, float value);
+extern int mem_009366D4;
+extern int mem_00958CD0;
+extern int mem_00987B40;
+extern int mem_00987B38;
+
+// @name Unknown::setRgbaChildren_0066A350
+// @class Unknown
+// @summary Reads four floats from self (+0x00,+0x04,+0x08,+0x0C) and sets them as float values of the child nodes named "r", "g", "b", and "opacity" found under target; returns target.
+// @field Unknown +0x00 float r
+// @field Unknown +0x04 float g
+// @field Unknown +0x08 float b
+// @field Unknown +0x0c float opacity
+void* __thiscall fn_0066A350(void* self, void* target) {
+    uint32_t nameR = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_009366D4));
+    uint32_t nameG = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00958CD0));
+    uint32_t nameB = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00987B40));
+    uint32_t nameO = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00987B38));
+
+    float r = lift_field<float>(self, 0x00);
+    ext_00640BC0(ext_00640110(target, nameR), r);
+
+    float g = lift_field<float>(self, 0x04);
+    ext_00640BC0(ext_00640110(target, nameG), g);
+
+    float b = lift_field<float>(self, 0x08);
+    ext_00640BC0(ext_00640110(target, nameB), b);
+
+    float o = lift_field<float>(self, 0x0c);
+    ext_00640BC0(ext_00640110(target, nameO), o);
+
+    return target;
+}
+} // namespace lift_0066A350

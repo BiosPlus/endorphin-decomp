@@ -176,6 +176,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 ptrToSrcPlus8  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr_0x00  (evidence: 0x006E86E0, 0x006E8790) // CONFLICT: multiple definitions at +0x0
     // +0x0   double field_0x00[] (indexed by arg, stride 8; element type inferred from fld qword)  (evidence: 0x0077FAE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    r  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 rangeBegin  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float* field_0x00 (pointer to the float value to read)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  records  (evidence: 0x008635C0) // CONFLICT: multiple definitions at +0x0
@@ -411,6 +412,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 flags  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    float4Value  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (destination operand holder; inner object's vtable slot 6 returns float* to 4 floats)  (evidence: 0x0066D190) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    g  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hDC  (evidence: 0x0042EA50) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hdc  (evidence: 0x00419FC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x0046A550, 0x0049EBF0, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40) // CONFLICT: multiple definitions at +0x4
@@ -571,6 +573,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 arg  (evidence: 0x004F0A90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  arrayA  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  array_0x08  (evidence: 0x00536A30, 0x005430B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    b  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x8
     // +0x8   void**                   begin  (evidence: 0x00412EC0, 0x00543220) // CONFLICT: multiple definitions at +0x8
     // +0x8   char* field_0x08 (owned string pointer, replaced on each call)  (evidence: 0x007110C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (payload passed to recursive call)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x8
@@ -835,6 +838,7 @@ struct Unknown_Fields {
     // +0xC   CString                  name1  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
     // +0xC   HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float                    opacity  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    out_capacity_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    owner  (evidence: 0x0071C7B0) // CONFLICT: multiple definitions at +0xC
