@@ -313,3 +313,163 @@ void fn_0067CF70(void* self, void* arg0, uint32_t /*arg1*/) {
     mem_00924FF4(tmp_str);
 }
 } // namespace lift_0067CF70
+
+// [0x0067D320]
+namespace lift_0067D320 {
+extern void* ext_basic_string_ctor(void* self);                    // mem_00924FE8
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s); // mem_00924FE4
+extern void ext_basic_string_dtor(void* self);                     // mem_00924FF4
+extern uint32_t ext_basic_string_size(void* self);                 // mem_00924EAC
+extern char* ext_basic_string_index(void* self, uint32_t i);       // mem_0092500C
+extern void ext_basic_string_resize(void* self, uint32_t n);       // mem_00925058
+extern const char* ext_basic_string_c_str(void* self);             // mem_00924FF0
+extern void* ext_basic_string_concat_cstr(void* ret, const char* lhs, const void* rhs); // mem_00924FCC
+
+extern int mem_00924FE8;
+extern int mem_00924EAC;
+extern int mem_00924FE4;
+extern int mem_0092500C;
+extern int mem_00925058;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+extern int mem_00924FCC;
+
+extern const uint8_t mem_00A9FB8C[];
+extern const char mem_00984A9C[];
+extern const char mem_00984A30[];
+extern const char mem_0093A50C[];
+extern const char mem_00B590E8[];
+extern const char mem_009D47A4[];
+extern const char mem_00A14D3C[];
+
+extern void* ext_006632B0(const char* path, void* out_str);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+extern void ext_006A3BB0(void* a, void* b, const void* c);
+extern void* ext_00697EE0();
+extern void ext_00698060(void* self, void* a, void* b);
+extern uint8_t ext_006644E0(const char* path);
+extern void ext_006633B0(const char* path, void* out_str);
+extern void ext_00679C40(const void* msg);
+extern void ext_006978C0(void* self, const void* source, const void* filename);
+extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source);
+
+// @name EvolvedIndividual::vfunc_10
+// @class EvolvedIndividual
+// @summary Reads a file into a string, validates and strips its trailing 16-byte key, then hands the text to the virtual load slot; throws parse exceptions on bad input.
+// @field EvolvedIndividual +0x0 void* vtable
+uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924EAC;
+    (void)&mem_00924FE4;
+    (void)&mem_0092500C;
+    (void)&mem_00925058;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FCC;
+    (void)&mem_00984A9C;
+    (void)&mem_00984A30;
+    (void)&mem_0093A50C;
+    (void)&mem_00B590E8;
+    (void)&mem_009D47A4;
+    (void)&mem_00A14D3C;
+    (void)&mem_00A9FB8C;
+
+    alignas(4) uint8_t s0[0x1C];   // ebp+0x0C
+    alignas(4) uint8_t s1[0x1C];   // ebp+0x44 (file contents)
+    alignas(4) uint8_t s2[0x1C];   // ebp+0x28
+    alignas(4) uint8_t s3[0x1C];   // ebp-0x2C
+    uint8_t exc[0x28];             // ebp-0x7C / ebp-0x54
+    uint8_t xml_exc[0x28];         // ebp-0xB0
+
+    ext_basic_string_ctor(s0);
+    ext_basic_string_ctor(s1);
+    ext_006632B0(path, s1);
+
+    uint32_t n = ext_basic_string_size(s1);
+    if (n < 0x14) {
+        ext_basic_string_ctor_cstr(s2, mem_00984A9C);
+        ext_00403560(exc, s2);
+        ext_basic_string_dtor(s2);
+        ext_basic_string_dtor(s1);
+        ext_basic_string_dtor(s0);
+        ext_006A6DD2(exc, mem_009D47A4);
+        return 0;
+    }
+
+    // Validate the trailing 16-byte key.
+    bool key_ok = true;
+    for (uint32_t i = 0; i < 0x10; ++i) {
+        uint8_t c = static_cast<uint8_t>(*ext_basic_string_index(s1, n - 0x10 + i));
+        if (c != mem_00A9FB8C[i]) {
+            key_ok = false;
+            break;
+        }
+    }
+
+    using VLoadFn = uint8_t(__thiscall*)(void* self, const char* text, uint32_t a, uint32_t b);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    uint8_t result = 0;
+
+    if (key_ok) {
+        try {
+            ext_basic_string_resize(s1, n - 0x10);
+            ext_basic_string_ctor(s2);
+            ext_006A3BB0(s1, s2, mem_00B590E8);
+            void* obj = ext_00697EE0();
+            ext_00698060(obj, s2, s1);
+            const char* text = ext_basic_string_c_str(s1);
+            result = reinterpret_cast<VLoadFn>(vtbl[2])(self, text, 0, 0);
+            ext_basic_string_dtor(s2);
+            ext_basic_string_dtor(s0);
+            ext_basic_string_dtor(s1);
+            return result;
+        } catch (...) {
+            ext_basic_string_ctor_cstr(s2, path);
+            ext_basic_string_concat_cstr(s3, mem_0093A50C, s2);
+            ext_00679C40(s3);
+            ext_basic_string_dtor(s3);
+            ext_basic_string_dtor(s2);
+            ext_basic_string_ctor_cstr(s0, path);
+            ext_006978C0(self, s0, s1);
+            ext_basic_string_dtor(s0);
+            ext_006A6DD2(nullptr, nullptr);
+            return 0;
+        }
+    }
+
+    // Alternate path: key mismatch.
+    if (!ext_006644E0(path)) {
+        ext_basic_string_ctor_cstr(s3, mem_00984A30);
+        ext_00403560(exc, s3);
+        ext_basic_string_dtor(s3);
+        ext_basic_string_dtor(s1);
+        ext_basic_string_dtor(s0);
+        ext_006A6DD2(exc, mem_009D47A4);
+        return 0;
+    }
+
+    try {
+        ext_006633B0(path, s1);
+        const char* text = ext_basic_string_c_str(s1);
+        result = reinterpret_cast<VLoadFn>(vtbl[2])(self, text, flag, 0);
+    } catch (...) {
+        ext_basic_string_ctor_cstr(s2, path);
+        ext_basic_string_concat_cstr(s3, mem_0093A50C, s2);
+        ext_00679C40(s3);
+        ext_basic_string_dtor(s3);
+        ext_basic_string_dtor(s2);
+        ext_basic_string_ctor_cstr(s3, path);
+        ext_00697A90(xml_exc, nullptr, s3, s1);
+        ext_basic_string_dtor(s3);
+        ext_basic_string_dtor(s1);
+        ext_basic_string_dtor(s0);
+        ext_006A6DD2(xml_exc, mem_00A14D3C);
+        return 0;
+    }
+
+    ext_basic_string_dtor(s0);
+    ext_basic_string_dtor(s1);
+    return result;
+}
+} // namespace lift_0067D320
