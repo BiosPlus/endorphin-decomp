@@ -2616,6 +2616,7 @@ struct Unknown_Fields {
     // +0x138 uint8_t[]                field_0x138  (evidence: 0x006C2DE0) // CONFLICT: multiple definitions at +0x138
     // +0x13C uint8_t field_0x13C (zeroed block of 0x400 bytes, +0x13C..+0x53B)  (evidence: 0x0074F850) // CONFLICT: multiple definitions at +0x13C
     // +0x13C uint32_t                 field_0x13C  (evidence: 0x004BEC60) // CONFLICT: multiple definitions at +0x13C
+    // +0x13C void*                    field_0x13C  (evidence: 0x004095D0) // CONFLICT: multiple definitions at +0x13C
     // +0x13C int32_t                  field_0x13c  (evidence: 0x006D4F10) // CONFLICT: multiple definitions at +0x13C
     // +0x13C std::string              field_0x13c  (evidence: 0x00455AD0, 0x004584C0) // CONFLICT: multiple definitions at +0x13C
     // +0x13C uint8_t                  field_0x13c  (evidence: 0x00455860) // CONFLICT: multiple definitions at +0x13C
@@ -2706,7 +2707,7 @@ struct Unknown_Fields {
     // +0x15C int32_t                  count  (evidence: 0x0074D800) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t field_0x15c (pointer; its +0xC dword is the shift count)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x15C
     // +0x15C int32_t                  field_0x15C  (evidence: 0x007648F0) // CONFLICT: multiple definitions at +0x15C
-    // +0x15C uint32_t                 field_0x15C  (evidence: 0x00434A00) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint32_t                 field_0x15C  (evidence: 0x004095D0, 0x00434A00) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15C  (evidence: 0x007C5D00, 0x007C9BC0, 0x007C9C60) // CONFLICT: multiple definitions at +0x15C
     // +0x15C float                    field_0x15c  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15c  (evidence: 0x007642D0) // CONFLICT: multiple definitions at +0x15C
@@ -2858,6 +2859,7 @@ struct Unknown_Fields {
     // +0x1A9 uint8_t[13]              byte1A9Array  (evidence: 0x0072B180, 0x0072CF10) // CONFLICT: multiple definitions at +0x1A9
     // +0x1AC DynamicArray             arr1ac  (evidence: 0x00724610) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC int32_t                  field_0x1AC  (evidence: 0x0043CFA0) // CONFLICT: multiple definitions at +0x1AC
+    // +0x1AC uint8_t                  field_0x1AC  (evidence: 0x004095D0) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC DWORD                    field_0x1ac  (evidence: 0x006D7E60) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC uint32_t                 field_0x1ac  (evidence: 0x00413810, 0x006D7C40, 0x0072DBE0, 0x007BF6D0) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC uint8_t                  field_0x1ac  (evidence: 0x00409320) // CONFLICT: multiple definitions at +0x1AC

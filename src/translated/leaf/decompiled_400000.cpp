@@ -4343,3 +4343,43 @@ void fn_004094D0(void* self) {
     }
 }
 } // namespace lift_004094D0
+
+// [0x004095D0] sub_004095D0 (89 bytes)
+namespace lift_004095D0 {
+// Known callee 0x004094D0: Unknown::releaseObjectVector (Releases each non-null pointer in the checked vector at +0x12C (via ext_006A60C4), destroys the range with ext_004080C0, and truncates the vector end to its begin.)
+extern void ext_004094D0(void* self);
+// Known callee 0x00455C80: CheckResultAndClearField_E8 (Forwards its argument to an MFC80 import; returns -1 on failure, otherwise clears the dword at +0xE8 and returns 0.)
+extern int32_t ext_00455C80(void* self, int32_t arg);
+extern int mem_00925694;
+
+// USER32!SendMessageA through its IAT slot.
+using SendMessageAFn = uint32_t (*)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+// Thiscall-style virtual slot: (this, owner, flag).
+using ChildNotifyFn = void (*)(void* thisPtr, void* owner, int32_t flag);
+
+// @name Unknown::notifyChildAndRelease
+// @class Unknown
+// @summary Validates via ext_00455C80; on success notifies the child object at +0x13C, posts WM_USER+1 (0x401) to the window at +0x15C, releases the vector via ext_004094D0, and sets the flag byte at +0x1AC.
+// @field Unknown +0x13C void* field_0x13C
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x1AC uint8_t field_0x1AC
+int32_t fn_004095D0(void* self, int32_t arg) {
+    const int32_t check = ext_00455C80(self, arg);
+    if (check == -1) {
+        return -1;
+    }
+
+    // Child object at this+0x13C; its slot at +0x13C is the notify routine.
+    void* child = lift_field<void*>(self, 0x13C);
+    auto notify = reinterpret_cast<ChildNotifyFn>(lift_field<void*>(child, 0x13C));
+    notify(static_cast<uint8_t*>(self) + 0x13C, self, 1);
+
+    // SendMessageA(hWnd = this+0x15C, WM_USER+1, 1, 0).
+    auto sendMessage = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    sendMessage(lift_field<uint32_t>(self, 0x15C), 0x401, 1, 0);
+
+    ext_004094D0(self);
+    lift_field<uint8_t>(self, 0x1AC) = 1;
+    return 0;
+}
+} // namespace lift_004095D0
