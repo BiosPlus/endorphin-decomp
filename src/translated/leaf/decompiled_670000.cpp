@@ -7284,3 +7284,49 @@ uint32_t fn_0067B9B0(void* self, uint32_t arg) {
     return arg;
 }
 } // namespace lift_0067B9B0
+
+// [0x0067EE10] sub_0067EE10 (105 bytes)
+namespace lift_0067EE10 {
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+// Thiscall: ecx = receiver, one stack argument = name pointer; callee pops it.
+extern void* ext_00640110(void* self, uint32_t name);
+// Known callee 0x00640AD0: setDoubleValue (Formats a double with trailing fractional zeros trimmed, clears owned objects on self, and assigns/creates a child with the resulting string.)
+// Cdecl: (void* self, double value); caller cleans up.
+extern void ext_00640AD0(void* self, double value);
+// Known callee 0x0067EC70: formatFieldPairToBuffer (Formats two 32-bit fields of self into a caller buffer via _snprintf; returns its result.)
+// Thiscall: ecx = self, stack = (buf, size); callee pops.
+extern int ext_0067EC70(void* self, char* buf, uint32_t size);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+// Thiscall: ecx = self (pointer whose +0x00 holds the child), stack = name.
+extern void ext_00427550(void* self, const char* name);
+// Constant string-address dwords (IAT/rdata) passed as the name argument to ext_00640110.
+extern uint32_t mem_00A9FAC0;
+extern uint32_t mem_00A9F498;
+
+// @name Unknown::syncDoubleValueToChildren_0067EE10
+// @class Unknown
+// @summary Pushes the double at this+0x00 into a child obtained from arg, formats the double into a 20-byte buffer, assigns that buffer as the name of a second child, and returns arg.
+// @field Unknown +0x00 double field_0x00
+void* __thiscall fn_0067EE10(void* self, void* arg) {
+    // First child lookup: findOrCreateChild(arg, name @ mem_00A9FAC0).
+    void* child = ext_00640110(arg, mem_00A9FAC0);
+
+    // child.setDoubleValue(this+0x00)
+    double value = lift_field<double>(self, 0x00);
+    ext_00640AD0(child, value);
+
+    // Format a fresh copy of the double into a 20-byte buffer.
+    double copy = lift_field<double>(self, 0x00);
+    char buf[20] = {};
+    (void)ext_0067EC70(&copy, buf, static_cast<uint32_t>(sizeof buf));
+
+    // Second child lookup: findOrCreateChild(arg, name @ mem_00A9F498).
+    // The original stores this result into the stack argument slot, then passes
+    // that slot's address as `this` to ext_00427550, whose +0x00 is the child.
+    void* second_child = ext_00640110(arg, mem_00A9F498);
+    void* slot = second_child;
+    ext_00427550(&slot, buf);
+
+    return arg;
+}
+} // namespace lift_0067EE10
