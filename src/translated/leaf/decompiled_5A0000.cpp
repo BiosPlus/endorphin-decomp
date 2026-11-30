@@ -7043,3 +7043,106 @@ void __thiscall fn_005AE720(void* self) {
     (void)mem_00925134;
 }
 } // namespace lift_005AE720
+
+// [0x005A0490]
+namespace lift_005A0490 {
+// @name sub_005A0490
+// @summary Serializes a list of named items and their string vectors at this+0x650 into XML/child nodes under arg.
+// @field Unknown +0x650 void* field_0x650
+
+
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __thiscall ext_0063F8D0(void* self);
+extern void __thiscall ext_00640270(void* self, void* name);
+extern void __thiscall ext_00667030(void* self);
+
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F0C4;
+extern const char* (__thiscall* mem_00924FF0)(void* self);
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void (*mem_00925134)(void);
+
+namespace {
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+struct StdStringStorage {
+    unsigned char raw[0x18];
+};
+} // namespace
+
+void __thiscall fn_005A0490(void* self, void* arg) {
+    char* base = static_cast<char*>(self);
+    char* list_container = base + 0x650;
+
+    ListIter it;
+    it.container = list_container;
+    it.node = *reinterpret_cast<void**>(*reinterpret_cast<void**>(list_container + 0x4));
+
+    for (;;) {
+        if (it.container == nullptr || it.container != list_container) {
+            mem_00925134();
+        }
+        void* head = *reinterpret_cast<void**>(list_container + 0x4);
+        if (it.node == head) {
+            break;
+        }
+
+        void* child = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E6DCu)));
+        if (it.container == nullptr || it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        void* r1 = ext_00640110(child, mem_00A9F838);
+        const char* s1 = mem_00924FF0(static_cast<char*>(it.node) + 0x0C);
+        ext_0063F8D0(r1);
+        StdStringStorage tmp1;
+        mem_00924FE4(&tmp1, s1);
+        ext_00640270(r1, &tmp1);
+        mem_00924FF4(&tmp1);
+
+        if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        char* node_base = static_cast<char*>(it.node);
+        char* cur = *reinterpret_cast<char**>(node_base + 0x2C);
+        if (cur > *reinterpret_cast<char**>(node_base + 0x30)) {
+            mem_00925134();
+        }
+
+        for (;;) {
+            char* end = *reinterpret_cast<char**>(node_base + 0x30);
+            if (*reinterpret_cast<char**>(node_base + 0x2C) > end) {
+                mem_00925134();
+            }
+            if (cur == end) {
+                break;
+            }
+            if (cur >= *reinterpret_cast<char**>(node_base + 0x30)) {
+                mem_00925134();
+            }
+
+            void* sub_child = ext_006404E0(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F0C4)));
+            void* r2 = ext_00640110(sub_child, mem_00A9F838);
+            const char* s2 = mem_00924FF0(cur);
+            ext_0063F8D0(r2);
+            StdStringStorage tmp2;
+            mem_00924FE4(&tmp2, s2);
+            ext_00640270(r2, &tmp2);
+            mem_00924FF4(&tmp2);
+
+            if (cur >= *reinterpret_cast<char**>(node_base + 0x30)) {
+                mem_00925134();
+            }
+            cur += 0x1C;
+        }
+
+        ext_00667030(&it);
+    }
+}
+} // namespace lift_005A0490

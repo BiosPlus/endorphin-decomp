@@ -4588,6 +4588,7 @@ struct Unknown_Fields {
     // +0x610 void                     field_0x610  (evidence: 0x004174F0)
     // +0x61C HWND                     hwnd  (evidence: 0x00441C10, 0x0044DA90)
     // +0x630 uint32_t                 hwnd  (evidence: 0x00418870)
+    // +0x650 void*                    field_0x650  (evidence: 0x005A0490)
     // +0x654 uint8_t                  field_0x654  (evidence: 0x00788D00)
     // +0x664 void                     field_0x664  (evidence: 0x004174F0)
     // +0x684 int32_t                  field_0x684  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x684
