@@ -10,29 +10,41 @@
 // Recovered field layout for RenderProperties:
 namespace lifted_layout {
 struct RenderProperties_Fields {
-    // +0x4   int32_t                  field_0x04  (evidence: 0x0054DAE0)
-    // +0x8   int32_t                  field_0x08  (evidence: 0x0054DAE0)
-    // +0xC   int32_t                  field_0x0c  (evidence: 0x0054DAE0)
-    // +0x10  int32_t                  field_0x10  (evidence: 0x0054DAE0)
-    // +0x14  int32_t                  field_0x14  (evidence: 0x0054DAE0)
-    // +0x18  std::string              field_0x18  (evidence: 0x0054DAE0)
-    // +0x34  int32_t                  field_0x34  (evidence: 0x0054DAE0)
-    // +0x38  bool                     field_0x38  (evidence: 0x0054DAE0)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x8   int32_t                  field_0x08  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0xC   int32_t                  field_0x0c  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x10  int32_t                  field_0x10  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x18  std::string              field_0x18  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t field_0x18[28] (std::string, c_str passed as child name)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x18
+    // +0x34  int32_t                  field_0x34  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  int32_t field_0x34 (converted via x87 fild, then scaled to an int)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x34
+    // +0x38  uint8_t field_0x38 (bool; selects which name constant is assigned)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x38
+    // +0x38  bool                     field_0x38  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x38
     // +0x39  bool                     field_0x39  (evidence: 0x0054DAE0)
-    // +0x3A  bool                     field_0x3a  (evidence: 0x0054DAE0)
+    // +0x3A  bool                     field_0x3a  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x3A
+    // +0x3A  uint8_t field_0x3a (bool flag)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x3A
     // +0x3B  bool                     field_0x3b  (evidence: 0x0054DAE0)
-    // +0x3C  bool                     field_0x3c  (evidence: 0x0054DAE0)
-    // +0x40  float                    field_0x40  (evidence: 0x0054DAE0)
-    // +0x44  float                    field_0x44  (evidence: 0x0054DAE0)
-    // +0x48  int32_t                  field_0x48  (evidence: 0x0054DAE0)
-    // +0x4C  int32_t                  field_0x4c  (evidence: 0x0054DAE0)
-    // +0x50  float                    field_0x50  (evidence: 0x0054DAE0)
-    // +0x54  float                    field_0x54  (evidence: 0x0054DAE0)
-    // +0x58  int32_t                  field_0x58  (evidence: 0x0054DAE0)
-    // +0x5C  int32_t                  field_0x5c  (evidence: 0x0054DAE0)
-    // +0x60  std::string              field_0x60  (evidence: 0x0054DAE0)
-    // +0x7C  int32_t                  field_0x7c  (evidence: 0x0054DAE0)
-    // +0xD0  void*                    field_0xd0  (evidence: 0x0054DAE0)
-    // +0xD4  void*                    field_0xd4  (evidence: 0x0054DAE0)
+    // +0x3C  bool                     field_0x3c  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint8_t field_0x3c (bool flag)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x3C
+    // +0x40  float                    field_0x40  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x44  float                    field_0x44  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x48  int32_t                  field_0x48  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint32_t                 field_0x4c  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x4C
+    // +0x50  float                    field_0x50  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x54  float                    field_0x54  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x58  int32_t                  field_0x58  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  int32_t                  field_0x5c  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x5C
+    // +0x60  std::string              field_0x60  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint8_t field_0x60[28] (std::string, c_str passed as child name)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x60
+    // +0x7C  int32_t                  field_0x7c  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0xD0  void* field_0xd0 (optional export target, passed as this to ext_00541410)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  void*                    field_0xd0  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0xD0
+    // +0xD4  void*                    field_0xd4  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0xD4
+    // +0xD4  void* field_0xd4 (optional object; vtable slot 3 is invoked)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0xD4
 };
 } // namespace lifted_layout

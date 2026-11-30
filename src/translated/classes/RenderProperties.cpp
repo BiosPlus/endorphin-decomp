@@ -247,3 +247,216 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     }
 }
 } // namespace lift_0054DAE0
+
+// [0x0054CD50]
+namespace lift_0054CD50 {
+// @name RenderProperties::vfunc_3
+// @class RenderProperties
+// @summary Rebuilds the named child elements of this RenderProperties from its cached fields (strings, ints, floats, bools) on a new child tree, then serializes the exported record and returns the input pointer.
+// @field RenderProperties +0x04 int32_t field_0x04
+// @field RenderProperties +0x08 int32_t field_0x08
+// @field RenderProperties +0x0c int32_t field_0x0c
+// @field RenderProperties +0x10 int32_t field_0x10
+// @field RenderProperties +0x14 int32_t field_0x14
+// @field RenderProperties +0x18 uint8_t field_0x18[28] (std::string, c_str passed as child name)
+// @field RenderProperties +0x34 int32_t field_0x34 (converted via x87 fild, then scaled to an int)
+// @field RenderProperties +0x38 uint8_t field_0x38 (bool; selects which name constant is assigned)
+// @field RenderProperties +0x3a uint8_t field_0x3a (bool flag)
+// @field RenderProperties +0x3c uint8_t field_0x3c (bool flag)
+// @field RenderProperties +0x40 float field_0x40
+// @field RenderProperties +0x44 float field_0x44
+// @field RenderProperties +0x48 uint32_t field_0x48
+// @field RenderProperties +0x4c uint32_t field_0x4c
+// @field RenderProperties +0x50 float field_0x50
+// @field RenderProperties +0x54 float field_0x54
+// @field RenderProperties +0x58 uint32_t field_0x58
+// @field RenderProperties +0x5c uint32_t field_0x5c
+// @field RenderProperties +0x60 uint8_t field_0x60[28] (std::string, c_str passed as child name)
+// @field RenderProperties +0x7c int32_t field_0x7c
+// @field RenderProperties +0xd0 void* field_0xd0 (optional export target, passed as this to ext_00541410)
+// @field RenderProperties +0xd4 void* field_0xd4 (optional object; vtable slot 3 is invoked)
+
+// Child-tree helpers (thiscall/cdecl as in the original call sites).
+extern void* __thiscall ext_00640110(void* self, const char* name);
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_00640390(void* self, const char* name, int flag);
+extern void __cdecl ext_00640A50(void* obj, int value);
+extern void __cdecl ext_00640A80(void* obj, uint8_t flag);
+extern void __cdecl ext_00640BC0(void* obj, float value);
+extern void __cdecl ext_00640AA0(void* obj, uint32_t value);
+extern void* __thiscall ext_00541410(void* self, void* arg0, uint8_t arg1);
+extern void __thiscall ext_0054C940(void* self, void* arg);
+
+// Data globals (values are pointers to name strings, or numeric constants).
+extern int mem_00A9F838;
+extern int mem_00924FF0;   // MSVCP80!std::string::c_str (IAT slot)
+extern int mem_00A9F3D0;
+extern int mem_00A9EF8C;
+extern int mem_00A9F3A4;
+extern int mem_00A9EDD4;
+extern int mem_00A9EF88;
+extern int mem_00A9F3A0;
+extern int mem_00A9FAAC;
+extern int mem_0093BD38;   // double: scale added when the source int is negative
+extern int mem_00928E78;   // double: 1000.0
+extern int mem_0092BD70;   // double: additive bias
+extern int mem_00A9EF3C;
+extern int mem_00A9EF4C;
+extern int mem_00A9FAF8;
+extern int mem_00A9FAFC;
+extern int mem_00A9EF1C;
+extern int mem_00A9FA70;
+extern int mem_00A9F988;
+extern int mem_00A9EF80;
+extern int mem_00A9EF84;
+extern int mem_00A9F400;
+extern int mem_00A9F028;
+extern int mem_00A9F124;
+extern int mem_00A9F128;
+extern int mem_00A9ED84;
+extern int mem_00A9EF78;
+extern int mem_00A9EFE0;
+
+// .rdata string literals passed directly as names (address pushed as immediate).
+extern const char mem_00956ECC[];
+extern const char mem_00956EB8[];
+extern const char mem_00956EAC[];
+extern const char mem_00956EA0[];
+extern const char mem_00956E94[];
+extern const char mem_00956E88[];
+
+// Reads a pointer-sized global value stored at `slot`.
+static inline const char* mem_ptr(const int& slot) {
+    return *reinterpret_cast<const char* const*>(&slot);
+}
+
+// Reads a double-precision constant stored at `slot`.
+static inline double mem_f64(const int& slot) {
+    return *reinterpret_cast<const double*>(&slot);
+}
+
+// x87 `fistp dword` with round-to-nearest; out-of-range/NaN yields INT32_MIN.
+static inline int32_t fistp32(double v) {
+    if (!(v > -2147483649.0 && v < 2147483648.0)) {
+        return INT32_MIN;
+    }
+    return static_cast<int32_t>(std::nearbyint(v));
+}
+
+void* __thiscall fn_0054CD50(void* self, void* a1) {
+    using CStrFn = const char* (__thiscall*)(void* str);
+    using VFn = void (__thiscall*)(void* self, void* arg);
+    auto c_str = *reinterpret_cast<CStrFn*>(&mem_00924FF0);
+
+    uint8_t* s = static_cast<uint8_t*>(self);
+    void* const obj = a1;
+
+    // Head: a1-owned child, then assign the name from this->+0x18.
+    void* head = ext_00640110(obj, mem_ptr(mem_00A9F838));
+    ext_00427550(&head, c_str(s + 0x18));
+
+    // Child tree root for the remaining fields.
+    void* child = ext_006404E0(obj, mem_ptr(mem_00A9F3D0));
+
+    void* n = ext_00640390(child, mem_ptr(mem_00A9EF8C), 0);
+    ext_00640A50(n, lift_field<int32_t>(s, 0x04));
+
+    n = ext_00640390(child, mem_ptr(mem_00A9F3A4), 0);
+    ext_00640A50(n, lift_field<int32_t>(s, 0x08));
+
+    n = ext_00640390(child, mem_ptr(mem_00A9EDD4), 0);
+    ext_00640A50(n, lift_field<int32_t>(s, 0x14));
+
+    n = ext_00640390(child, mem_ptr(mem_00A9EF88), 0);
+    ext_00640A50(n, lift_field<int32_t>(s, 0x0c));
+
+    n = ext_00640390(child, mem_ptr(mem_00A9F3A0), 0);
+    ext_00640A50(n, lift_field<int32_t>(s, 0x10));
+
+    n = ext_00640390(child, mem_00956ECC, 0);
+    ext_00640A80(n, lift_field<uint8_t>(s, 0x3a));
+
+    n = ext_00640390(child, mem_00956EB8, 0);
+    ext_00640A80(n, 0);
+
+    n = ext_00640110(child, mem_ptr(mem_00A9FAAC));
+    ext_00640A80(n, 0);
+
+    // Scaled int: v = 1000 / (double)x (+2^32 if x < 0) + bias, truncated to int32.
+    const int32_t x = lift_field<int32_t>(s, 0x34);
+    double v = static_cast<double>(x);
+    if (x < 0) {
+        v += mem_f64(mem_0093BD38);
+    }
+    v = mem_f64(mem_00928E78) / v;
+    v += mem_f64(mem_0092BD70);
+    const int32_t scaled = fistp32(v);
+
+    n = ext_00640390(child, mem_ptr(mem_00A9EF3C), 0);
+    ext_00640A50(n, scaled);
+
+    // Named string slot: pick the name constant from the bool at +0x38.
+    void* slot = ext_00640390(child, mem_ptr(mem_00A9EF4C), 0);
+    const int& name_src = lift_field<uint8_t>(s, 0x38) != 0 ? mem_00A9FAF8 : mem_00A9FAFC;
+    ext_00427550(&slot, mem_ptr(name_src));
+
+    // Second subtree under a new child of `child`.
+    void* sub = ext_006404E0(child, mem_ptr(mem_00A9EF1C));
+    void* slot2 = ext_00640110(sub, mem_ptr(mem_00A9FA70));
+    ext_00427550(&slot2, c_str(s + 0x60));
+
+    n = ext_00640110(sub, mem_ptr(mem_00A9F988));
+    ext_00640A50(n, lift_field<int32_t>(s, 0x7c));
+
+    // Third subtree: scalar fields as named entries of `leaf`.
+    void* leaf = ext_006404E0(child, mem_ptr(mem_00A9EF80));
+
+    n = ext_00640390(leaf, mem_ptr(mem_00A9EF84), 0);
+    ext_00640A80(n, lift_field<uint8_t>(s, 0x3c));
+
+    n = ext_00640390(leaf, mem_ptr(mem_00A9F400), 0);
+    ext_00640BC0(n, lift_field<float>(s, 0x40));
+
+    n = ext_00640390(leaf, mem_ptr(mem_00A9F028), 0);
+    ext_00640BC0(n, lift_field<float>(s, 0x44));
+
+    n = ext_00640390(leaf, mem_ptr(mem_00A9F124), 0);
+    ext_00640AA0(n, lift_field<uint32_t>(s, 0x48));
+
+    n = ext_00640390(leaf, mem_ptr(mem_00A9F128), 0);
+    ext_00640AA0(n, lift_field<uint32_t>(s, 0x4c));
+
+    n = ext_00640390(leaf, mem_00956EAC, 0);
+    ext_00640BC0(n, lift_field<float>(s, 0x50));
+
+    n = ext_00640390(leaf, mem_00956EA0, 0);
+    ext_00640BC0(n, lift_field<float>(s, 0x54));
+
+    n = ext_00640390(leaf, mem_00956E94, 0);
+    ext_00640AA0(n, lift_field<uint32_t>(s, 0x58));
+
+    n = ext_00640390(leaf, mem_00956E88, 0);
+    ext_00640AA0(n, lift_field<uint32_t>(s, 0x5c));
+
+    // Export: optional export target at +0xd0, then a fresh child of `obj`.
+    void* exported = ext_006404E0(obj, mem_ptr(mem_00A9ED84));
+    void* export_target = lift_field<void*>(s, 0xd0);
+    if (export_target != nullptr) {
+        ext_00541410(export_target, exported, 1);
+    }
+
+    void* extra = ext_006404E0(obj, mem_ptr(mem_00A9EF78));
+    ext_0054C940(s, extra);
+
+    void* extra2 = ext_006404E0(obj, mem_ptr(mem_00A9EFE0));
+    void* obj_d4 = lift_field<void*>(s, 0xd4);
+    if (obj_d4 != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(obj_d4);
+        auto fn = reinterpret_cast<VFn>(vtbl[3]);
+        fn(obj_d4, extra2);
+    }
+
+    return obj;
+}
+} // namespace lift_0054CD50
