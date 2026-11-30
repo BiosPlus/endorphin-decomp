@@ -5516,3 +5516,43 @@ void __thiscall fn_004B7210(void* self) {
     assign(base + 0x58, mem_00928B5D);
 }
 } // namespace lift_004B7210
+
+// [0x004BB160] sub_004BB160 (200 bytes)
+namespace lift_004BB160 {
+// Known callee 0x004BA340: lowerBoundStringPtr_004BA340 (std::lower_bound-style binary search over a DWORD array using the indirect comparator; returns first element not less than value.)
+extern void ext_004BA340();
+extern int mem_00924EF4;
+extern int mem_00925134; // _invalid_parameter_noinfo IAT slot (CRT guard, never taken on valid input)
+
+// @name lowerBoundRangeOrEnd_004BB160
+// @class Unknown
+// @summary Lower-bound search of value in the DWORD range [begin,end) via ext_004BA340; writes {self, found-or-end} into the out pair and returns out.
+// @field Unknown +0x04 DWORD begin
+// @field Unknown +0x08 DWORD end
+DWORD* fn_004BB160(void* self, DWORD* out, DWORD value) {
+    (void)&mem_00925134; // CRT invalid-parameter guards omitted; slot referenced only
+    DWORD begin = lift_field<DWORD>(self, 0x04);
+    DWORD end = lift_field<DWORD>(self, 0x08);
+
+    // Callee is cdecl and receives five stack args: (begin, end, value, local, 0).
+    // The local dword is the bool at [esp+0x10], initialised to 0.
+    DWORD local = 0;
+    auto lowerBound = reinterpret_cast<DWORD (*)(DWORD, DWORD, DWORD, DWORD, DWORD)>(&ext_004BA340);
+    DWORD pos = lowerBound(begin, end, value, local, 0);
+
+    // Re-read end after the call, as the original does.
+    end = lift_field<DWORD>(self, 0x08);
+
+    bool found = false;
+    if (pos != end) {
+        DWORD elem = *reinterpret_cast<DWORD*>(static_cast<uintptr_t>(pos));
+        // Indirect comparator operator<(elem, value) stored in the import slot.
+        auto less = reinterpret_cast<uint8_t (*)(DWORD, DWORD)>(static_cast<uintptr_t>(mem_00924EF4));
+        found = (less(elem, value) == 0);
+    }
+
+    out[0] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
+    out[1] = found ? pos : end;
+    return out;
+}
+} // namespace lift_004BB160
