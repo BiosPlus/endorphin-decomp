@@ -3782,3 +3782,38 @@ void fn_00517B60(void* arg0, void* self) {
     }
 }
 } // namespace lift_00517B60
+
+// [0x005114D0] sub_005114D0 (54 bytes)
+namespace lift_005114D0 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* ext_006404E0(void* self, const char* name);
+// Known callee 0x00695D40: Unknown::createNamedChildrenForDoubles_00695D40 (For each double in the self vector (+0x04..+0x08), creates a child named by `name` under arg and syncs the double into it; then destroys the temp and returns arg.)
+extern void* ext_00695D40(void* self, void* arg, const char* name);
+extern int mem_00A9EDB4;
+extern int mem_00A9EE78;
+
+// Thiscall virtual slot taking one pointer-sized argument (ecx = object, arg on stack).
+using VSlotArgFn = void (*)(void* self, uintptr_t arg);
+
+// @name Unknown::createChildAndDispatch_005114D0
+// @class Unknown
+// @summary Creates a child named by mem_00A9EDB4 under a1, runs the double-sync helper on the +0x04 sub-object with the child and mem_00A9EE78 as name, then calls vtable slot 3 on the object at +0x14 passing the child.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14 void* field_0x14
+void fn_005114D0(void* self, uint32_t a1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    void* child = ext_006404E0(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(a1)),
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EDB4))));
+
+    ext_00695D40(
+        s + 0x04,
+        child,
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EE78))));
+
+    void* obj = *reinterpret_cast<void**>(s + 0x14);
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VSlotArgFn>(vt[3])(obj, reinterpret_cast<uintptr_t>(child));
+}
+} // namespace lift_005114D0
