@@ -7931,3 +7931,39 @@ uint8_t __thiscall fn_004938E0(uint8_t* self, void* target) {
     return 0;
 }
 } // namespace lift_004938E0
+
+// [0x00499900]
+namespace lift_00499900 {
+// @name Connection::setEndpoints
+// @class Connection
+// @summary Sets connection endpoint nodes and flag, updates label string from target node if present, and updates endpoints.
+// @field Connection +0x30 std::string field_0x30
+// @field Connection +0xb4 uint8_t field_0xb4
+// @field Connection +0xb8 void* field_0xb8
+// @field Connection +0xbc void* field_0xbc
+
+
+extern void __thiscall ext_004996E0(void* self);
+
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* str);
+extern void (__thiscall* mem_00924EA8)(void* self);
+
+extern void __thiscall fn_00499900(void* self, void* arg1, void* arg2, uint8_t arg3) {
+    lift_field<void*>(self, 0xb8) = arg1;
+    lift_field<void*>(self, 0xbc) = arg2;
+    lift_field<uint8_t>(self, 0xb4) = arg3;
+
+    void* str_ptr = static_cast<uint8_t*>(self) + 0x30;
+    if (arg2 != nullptr) {
+        void* sub = static_cast<uint8_t*>(arg2) + 8;
+        void** vtable = *reinterpret_cast<void***>(sub);
+        using get_name_fn = const void* (__thiscall*)(void*);
+        const void* name = reinterpret_cast<get_name_fn>(vtable[1])(sub);
+        mem_00924FDC(str_ptr, name);
+    } else {
+        mem_00924EA8(str_ptr);
+    }
+
+    ext_004996E0(self);
+}
+} // namespace lift_00499900

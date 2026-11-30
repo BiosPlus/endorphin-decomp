@@ -8,14 +8,18 @@
 // Recovered field layout for Connection:
 namespace lifted_layout {
 struct Connection_Fields {
+    // +0x30  std::string              field_0x30  (evidence: 0x00499900)
     // +0x88  void*                    pointsFirst  (evidence: 0x004996E0)
     // +0x8C  void*                    pointsLast  (evidence: 0x004996E0)
     // +0x94  float                    startX  (evidence: 0x004996E0)
     // +0x98  float                    startY  (evidence: 0x004996E0)
     // +0x9C  float                    endX  (evidence: 0x004996E0)
     // +0xA0  float                    endY  (evidence: 0x004996E0)
-    // +0xB4  uint8_t                  field_0xB4  (evidence: 0x004996E0)
-    // +0xB8  void*                    sourceNode  (evidence: 0x004996E0)
-    // +0xBC  void*                    targetNode  (evidence: 0x004996E0)
+    // +0xB4  uint8_t                  field_0xB4  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  uint8_t                  field_0xb4  (evidence: 0x00499900) // CONFLICT: multiple definitions at +0xB4
+    // +0xB8  void*                    field_0xb8  (evidence: 0x00499900) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  void*                    sourceNode  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0xB8
+    // +0xBC  void*                    field_0xbc  (evidence: 0x00499900) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  void*                    targetNode  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0xBC
 };
 } // namespace lifted_layout
