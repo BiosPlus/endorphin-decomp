@@ -4453,3 +4453,32 @@ void* __thiscall fn_00713590(void* self, DWORD arg) {
     return self;
 }
 } // namespace lift_00713590
+
+// [0x00712F60] sub_00712F60 (73 bytes)
+namespace lift_00712F60 {
+extern void ext_006A5C5C(void* p);
+extern void __thiscall ext_00782D20(void* self);
+extern bool __thiscall ext_00782E30(void* self, uint32_t key);
+extern void* mem_00B5FA68;
+
+// @name KeyedObject::destructor
+// @class KeyedObject
+// @summary Sets vtable, unregisters its key from the global registry, and frees the registry if it becomes empty.
+// @field KeyedObject +0x00 uint32_t vtable
+// @field KeyedObject +0x0c uint32_t key
+void fn_00712F60(void* self) {
+    char* base = (char*)self;
+    *(uint32_t*)base = 0x9960c8;
+    if (mem_00B5FA68) {
+        ext_00782E30(mem_00B5FA68, *(uint32_t*)(base + 0xc));
+        char* reg = (char*)mem_00B5FA68;
+        if (*(int32_t*)(reg + 4) == 0) {
+            if (reg) {
+                ext_00782D20(reg);
+                ext_006A5C5C(reg);
+            }
+            mem_00B5FA68 = nullptr;
+        }
+    }
+}
+} // namespace lift_00712F60
