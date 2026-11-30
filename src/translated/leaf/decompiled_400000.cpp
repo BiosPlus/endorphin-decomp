@@ -4848,3 +4848,65 @@ bool __thiscall fn_0040C380(void* self) {
     return !present;
 }
 } // namespace lift_0040C380
+
+// [0x0040C6F0]
+namespace lift_0040C6F0 {
+// @name getSelectedListBoxText_0040C6F0
+// @class ListBoxOwner
+// @summary If the list box selection check at ECX passes, fetches the selected item text via CString and returns it as a std::string in out (otherwise leaves out empty).
+// @field ListBoxOwner +0x84 uint8_t field_0x84[1] (embedded object passed as this to ext_006A60E8; size unknown)
+// @field ListBoxOwner +0xA4 void* hwnd (list box HWND, passed to SendMessageA)
+
+extern bool __thiscall ext_0040C380(void* self);
+extern void __thiscall ext_006A60E8(void* self, intptr_t value);
+extern void* __cdecl ext_00664C60(void* out, const void* src);
+
+extern int mem_00925694;      // USER32!SendMessageA
+extern const char mem_00928B5D[]; // default string literal used to construct out
+extern int mem_00924FE4;      // MSVCP80!std::string::string(const char*)
+extern int mem_00924FD4;      // MSVCP80!std::string::operator=(const char*)
+extern int mem_00924FDC;      // MSVCP80!std::string::operator=(const std::string&)
+extern int mem_00924FF4;      // MSVCP80!std::string::~string()
+extern int mem_009242FC;      // MFC80!ord_310 (CString::CString)
+extern int mem_00924300;      // MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_009242F4;      // MFC80!ord_578 (CString::~CString)
+
+void* __thiscall fn_0040C6F0(void* self, void* out) {
+    using SendMessageAFn = intptr_t (__stdcall*)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+    using StringCtorCStrFn = void (__thiscall*)(void* self, const char* str);
+    using StringAssignCStrFn = void (__thiscall*)(void* self, const char* str);
+    using StringAssignStrFn = void (__thiscall*)(void* self, const void* other);
+    using StringDtorFn = void (__thiscall*)(void* self);
+    using CStringCtorFn = void (__thiscall*)(void* self);
+    using CStringCStrFn = const char* (__thiscall*)(void* self);
+    using CStringDtorFn = void (__thiscall*)(void* self);
+
+    const uint32_t LB_GETCURSEL = 0x188;
+
+    (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(out, mem_00928B5D);
+
+    if (!ext_0040C380(self)) {
+        return out;
+    }
+
+    uint32_t cstr_obj = 0;
+    (*reinterpret_cast<CStringCtorFn*>(&mem_009242FC))(&cstr_obj);
+
+    void* hwnd = lift_field<void*>(self, 0xA4);
+    intptr_t sel = (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, LB_GETCURSEL, 0, 0);
+
+    ext_006A60E8(static_cast<uint8_t*>(self) + 0x84, sel);
+
+    const char* text = (*reinterpret_cast<CStringCStrFn*>(&mem_00924300))(&cstr_obj);
+    (*reinterpret_cast<StringAssignCStrFn*>(&mem_00924FD4))(out, text);
+
+    uint8_t temp_str[28] = {};
+    ext_00664C60(temp_str, out);
+    (*reinterpret_cast<StringAssignStrFn*>(&mem_00924FDC))(out, temp_str);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(temp_str);
+
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(&cstr_obj);
+
+    return out;
+}
+} // namespace lift_0040C6F0
