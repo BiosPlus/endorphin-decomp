@@ -5619,3 +5619,61 @@ void* fn_00498E70(void* vec, void* a2, void* a3, void* a4) {
     return base;
 }
 } // namespace lift_00498E70
+
+// [0x0049D270] sub_0049D270 (232 bytes)
+namespace lift_0049D270 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+extern void* __thiscall ext_00640110(void* self, void* arg);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void* mem_00924FF0; // MSVCP80 basic_string::c_str IAT slot
+extern int mem_00925134;   // CRT _invalid_parameter_noinfo slot (boilerplate, metadata-only)
+
+// @name createNamedChildrenFromRange_0049D270
+// @summary Walks the 0x1C-byte string-sized element range [begin,end) of range: the accumulator starts as a2 (or a new child of a2 named a3), and for each element a child named a4 is created from the accumulator (resolved via findOrCreate with a5 when non-null) and renamed from the element's C string; returns the accumulator, or sentinel 0x00B53B30 when begin is null or the range holds less than one element.
+// @field Unknown +0x04 uintptr_t field_0x04
+// @field Unknown +0x08 uintptr_t field_0x08
+extern void* __cdecl fn_0049D270(void* range, void* a2, const char* a3, const char* a4, void* a5) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    (void)&mem_00925134;
+
+    const uintptr_t begin = lift_field<uintptr_t>(range, 0x04);
+    const uintptr_t end = lift_field<uintptr_t>(range, 0x08);
+
+    // Signed element count = (end - begin) / 0x1C; null begin or empty range -> sentinel.
+    const int32_t count = (begin == 0) ? 0 : static_cast<int32_t>(end - begin) / 0x1C;
+    if (count == 0) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53B30));
+    }
+
+    void* acc = a2;
+    if (a3 != nullptr) {
+        acc = ext_006404E0(a2, a3);
+    }
+
+    if (begin > end) {
+        std::abort();  // original: _invalid_parameter_noinfo (never returns)
+    }
+
+    uintptr_t cur = begin;
+    while (cur != end) {
+        void* t = ext_006404E0(acc, a4);
+        if (!(cur < lift_field<uintptr_t>(range, 0x08))) {
+            std::abort();  // original: _invalid_parameter_noinfo (never returns)
+        }
+        acc = (a5 != nullptr) ? ext_00640110(t, a5) : t;
+
+        const char* name = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(reinterpret_cast<void*>(cur));
+        void* tmp = reinterpret_cast<void*>(end);
+        ext_00427550(&tmp, name);
+
+        if (!(cur < lift_field<uintptr_t>(range, 0x08))) {
+            std::abort();  // original: _invalid_parameter_noinfo (never returns)
+        }
+        cur += 0x1C;
+    }
+    return acc;
+}
+} // namespace lift_0049D270
