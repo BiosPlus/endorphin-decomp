@@ -82,3 +82,42 @@ void fn_00566D80(void* self, const void* name) {
     ext_007C570C(lift_field<void*>(self, 0x494));
 }
 } // namespace lift_00566D80
+
+// [0x00566720]
+namespace lift_00566720 {
+// @name XSIIO::vfunc_13
+// @class XSIIO
+// @summary Opens or creates the XSI scene, configures file info, angle type, and scene range, dispatches nodes, and writes/closes the scene.
+// @field XSIIO +0x1F8 void* field_0x1f8
+// @field XSIIO +0x214 uint8_t field_0x214
+
+uint8_t __thiscall ext_00564F10(void* self, const void* src);
+void __thiscall ext_00564FE0(void* self);
+void __thiscall ext_00565010(void* self);
+void __thiscall ext_00565060(void* self);
+uint8_t __cdecl ext_006629B0(void* strPtr);
+void __thiscall ext_00566580(void* self);
+int __thiscall ext_005650F0(void* self);
+void __thiscall ext_00566430(void* self);
+void __thiscall ext_005661E0(void* self);
+
+void __thiscall fn_00566720(void* self, const void* src) {
+    if (!ext_00564F10(self, src)) {
+        return;
+    }
+
+    ext_00564FE0(self);
+    ext_00565010(self);
+    ext_00565060(self);
+
+    if (lift_field<uint8_t>(self, 0x214) != 0 &&
+        ext_006629B0(reinterpret_cast<uint8_t*>(self) + 0x1F8) != 0) {
+        ext_00566580(self);
+    } else {
+        ext_00566430(self);
+        ext_005661E0(self);
+    }
+
+    ext_005650F0(self);
+}
+} // namespace lift_00566720
