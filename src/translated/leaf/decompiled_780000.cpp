@@ -4327,3 +4327,33 @@ int __cdecl sub_0078ABD0(int bitCount, const char* src, unsigned int* out, char*
     return 0;
 }
 } // namespace lift_0078ABD0
+
+// [0x0078B3D0]
+namespace lift_0078B3D0 {
+extern int __cdecl ext_0078ABD0(int bitCount, const char* src, unsigned int* out, char* dst);
+
+// @name HashContext::init
+// @summary Validates mode (1..3), stamps magic 'FISH', optionally parses a 128-bit hex key and stores it.
+// @field HashContext +0x00 uint8_t mode
+// @field HashContext +0x01 uint8_t key_copy
+// @field HashContext +0x14 uint32_t magic
+// @field HashContext +0x18 uint8_t key_words
+int __cdecl sub_0078B3D0(unsigned char* ctx, unsigned char mode, const char* hex)
+{
+    if (!ctx) return -7;
+    if (mode != 1 && mode != 2 && mode != 3) return -4;
+
+    *(unsigned int*)(ctx + 0x14) = 0x48534946;
+    if (mode != 1 && hex) {
+        if (ext_0078ABD0(0x80, hex, (unsigned int*)(ctx + 0x18), 0) != 0)
+            return -8;
+        unsigned char* p = ctx + 1;
+        for (int i = 0; i < 4; i++) {
+            *(unsigned int*)p = *(unsigned int*)(p + 0x17);
+            p += 4;
+        }
+    }
+    *ctx = mode;
+    return 1;
+}
+} // namespace lift_0078B3D0

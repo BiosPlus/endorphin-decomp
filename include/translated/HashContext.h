@@ -8,8 +8,12 @@
 // Recovered field layout for HashContext:
 namespace lifted_layout {
 struct HashContext_Fields {
+    // +0x0   uint8_t                  mode  (evidence: 0x0078B3D0)
+    // +0x1   uint8_t                  key_copy  (evidence: 0x0078B3D0)
     // +0x10  uint32_t                 bitCountLo  (evidence: 0x00853A20)
-    // +0x14  uint32_t                 bitCountHi  (evidence: 0x00853A20)
-    // +0x18  uint8_t[64]              buffer  (evidence: 0x00853A20)
+    // +0x14  uint32_t                 bitCountHi  (evidence: 0x00853A20) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 magic  (evidence: 0x0078B3D0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint8_t[64]              buffer  (evidence: 0x00853A20) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  key_words  (evidence: 0x0078B3D0) // CONFLICT: multiple definitions at +0x18
 };
 } // namespace lifted_layout
