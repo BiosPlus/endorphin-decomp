@@ -5991,3 +5991,46 @@ extern void __fastcall fn_004B6120(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_004B6120
+
+// [0x004BA950]
+namespace lift_004BA950 {
+extern void* ext_004BA740(void* dst, uint32_t value);
+extern void ext_00671F30(uint32_t* out);
+extern void* ext_00499130(void* out, uint32_t value);
+
+// @name sub_004BA950
+// @summary Dispatches on a 32-bit key to initialize a pair with an offset pointer into self or zero the output buffer, returning out.
+uint32_t* __thiscall fn_004BA950(void* self, uint32_t* out, uint32_t key) {
+    const uintptr_t base = reinterpret_cast<uintptr_t>(self);
+
+    switch (static_cast<int32_t>(key)) {
+    case 0x26A:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x20));
+        break;
+    case 0x2B7:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x2C));
+        break;
+    case 0x2D4:
+    case 0x386:
+        ext_00499130(out, static_cast<uint32_t>(base));
+        break;
+    case 0x2F3:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x24));
+        break;
+    case 0x305:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x1C));
+        break;
+    case 0x31C:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x28));
+        break;
+    case 0x32B:
+        ext_004BA740(out, static_cast<uint32_t>(base + 0x30));
+        break;
+    default:
+        ext_00671F30(out);
+        break;
+    }
+
+    return out;
+}
+} // namespace lift_004BA950
