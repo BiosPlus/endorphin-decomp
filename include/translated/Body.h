@@ -8,6 +8,7 @@
 // Recovered field layout for Body:
 namespace lifted_layout {
 struct Body_Fields {
+    // +0x0   void*                    field_0x00  (evidence: 0x0065A910)
     // +0x10  float                    field_0x10  (evidence: 0x007CE060)
     // +0x14  float                    field_0x14  (evidence: 0x007CE060)
     // +0x18  float                    field_0x18  (evidence: 0x007CE060)

@@ -5989,3 +5989,31 @@ void __thiscall fn_006501E0(void* self, float* out) {
     ext_00554490(out, mat);
 }
 } // namespace lift_006501E0
+
+// [0x0065A910]
+namespace lift_0065A910 {
+float __cdecl ext_007C5F90(void* obj);
+    void __cdecl ext_007C6330(void* obj, float val);
+    void __cdecl ext_007CA1A0(float a, float b, float* out);
+    void __cdecl ext_007C6490(void* obj, const float* mat);
+    extern const uint32_t mem_00984824;
+
+// @name sub_0065A910
+// @summary Initializes a body's inertia and mass properties with FLT_MAX and returns mat[0] divided by ext_007C5F90.
+// @field Body +0x00 void* field_0x00
+float __thiscall fn_0065A910(void* self) {
+    void* obj = lift_field<void*>(self, 0x00);
+    (void)ext_007C5F90(obj);
+
+    float max_f = *reinterpret_cast<const float*>(&mem_00984824);
+    ext_007C6330(lift_field<void*>(self, 0x00), max_f);
+
+    float mat[9];
+    ext_007CA1A0(max_f, max_f, mat);
+    ext_007C6490(lift_field<void*>(self, 0x00), mat);
+
+    double d = static_cast<double>(mat[0]);
+    float denom = ext_007C5F90(lift_field<void*>(self, 0x00));
+    return static_cast<float>(d / static_cast<double>(denom));
+}
+} // namespace lift_0065A910
