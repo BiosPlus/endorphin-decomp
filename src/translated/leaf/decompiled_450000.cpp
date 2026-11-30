@@ -3707,3 +3707,61 @@ void* __thiscall fn_00450000(void* self, int listIndex, int itemIndex) {
     return result;
 }
 } // namespace lift_00450000
+
+// [0x00455970] sub_00455970 (286 bytes)
+namespace lift_00455970 {
+// Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
+// Thiscall: `self` is passed in ecx, then five stack arguments.
+extern void ext_006A5E5A(void* self, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
+
+// USER32 import IAT slots (values are the imported function pointers).
+extern int mem_0092566C;  // USER32!GetClientRect
+extern int mem_00925640;  // USER32!SetRect
+extern int mem_0092564C;  // USER32!OffsetRect
+extern int mem_00925688;  // USER32!InvalidateRect
+
+// @name Unknown::layoutAndInvalidateChildWindows
+// @class Unknown
+// @summary Reads the client rects of two window handles, builds and offsets two layout rects, forwards each to ext_006A5E5A, then invalidates both windows.
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x94 HWND hwndPrimary
+// @field Unknown +0xc8 uint8_t field_0xc8
+// @field Unknown +0xe8 HWND hwndSecondary
+// @field Unknown +0x159 BYTE enabledFlag
+void fn_00455970(void* self, int32_t arg1, int32_t arg2) {
+    using GetClientRectFn = BOOL (*)(HWND, RECT*);
+    using SetRectFn = BOOL (*)(RECT*, int, int, int, int);
+    using OffsetRectFn = BOOL (*)(RECT*, int, int);
+    using InvalidateRectFn = BOOL (*)(HWND, const RECT*, BOOL);
+
+    if (lift_field<BYTE>(self, 0x159) == 0) {
+        return;
+    }
+
+    auto getClientRect = reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C));
+    auto setRect = reinterpret_cast<SetRectFn>(static_cast<uintptr_t>(mem_00925640));
+    auto offsetRect = reinterpret_cast<OffsetRectFn>(static_cast<uintptr_t>(mem_0092564C));
+    auto invalidateRect = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
+
+    RECT rcA{};
+    RECT rcB{};
+    getClientRect(lift_field<HWND>(self, 0x94), &rcA);
+    getClientRect(lift_field<HWND>(self, 0xe8), &rcB);
+
+    setRect(&rcA, 0, 0, arg1 - 8, (rcB.top - rcB.bottom) + arg2 - 12);
+    setRect(&rcB, 0, 0, arg2, rcB.bottom - rcB.top);
+
+    offsetRect(&rcA, 4, 0);
+    offsetRect(&rcB, 4, 0);
+    offsetRect(&rcA, 0, 4);
+    offsetRect(&rcB, 0, rcA.bottom + 4);
+
+    ext_006A5E5A(static_cast<uint8_t*>(self) + 0x74,
+                 rcA.left, rcA.top, rcA.right - rcA.left, rcA.bottom - rcA.top, 1);
+    ext_006A5E5A(static_cast<uint8_t*>(self) + 0xc8,
+                 rcB.left, rcB.top, rcB.right - rcB.left, rcB.bottom - rcB.top, 1);
+
+    invalidateRect(lift_field<HWND>(self, 0x94), nullptr, TRUE);
+    invalidateRect(lift_field<HWND>(self, 0xe8), nullptr, TRUE);
+}
+} // namespace lift_00455970
