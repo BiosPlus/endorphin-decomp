@@ -587,3 +587,63 @@ void* fn_005014D0(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, 
     return a1;
 }
 } // namespace lift_005014D0
+
+// [0x004BC040] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_9 (254 bytes)
+namespace lift_004BC040 {
+extern void* __thiscall ext_00688670(void* self);
+extern void __stdcall ext_004BB300(void* self, void* key);
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_004B6CC0(void* self);
+extern void* __cdecl ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern int32_t __thiscall ext_004BBDB0(void* self, void* a1, void* a2, void* a3, void* a4);
+extern void* __stdcall ext_004BA920(void* arg1, int32_t arg2);
+
+extern int mem_00924FE0;  // MSVCP80 basic_string copy constructor
+extern int mem_00924FDC;  // MSVCP80 basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;  // MSVCP80 basic_string destructor
+extern int mem_00A2E2D8;  // RTTI source type descriptor
+extern int mem_00A393E8;  // RTTI target type descriptor
+
+namespace {
+constexpr size_t kMsvcStdStringSize = 0x1C;
+
+using FnStrCopyCtor = void(__thiscall*)(void* self, const void* src);
+using FnStrAssign = void*(__thiscall*)(void* self, const void* src);
+using FnStrDtor = void(__thiscall*)(void* self);
+}  // namespace
+
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_9
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
+// @summary Copies the key string from the first kind-0x13 element, registers it via ext_004BB300, builds a 0x34-byte object whose +0x00 string is set to the key, RTTI-casts a6, forwards results through ext_004BBDB0/ext_004BA920, destroys the key, and returns a1.
+void* __thiscall fn_004BC040(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
+    (void)self;
+    (void)a4;
+
+    void* const edi = *static_cast<void**>(a2);
+
+    void* const elem = ext_00688670(a5);
+    alignas(8) unsigned char key[kMsvcStdStringSize];
+    auto copyCtor = *reinterpret_cast<FnStrCopyCtor*>(&mem_00924FE0);
+    copyCtor(key, static_cast<unsigned char*>(elem) + 0x08);
+
+    ext_004BB300(edi, key);
+
+    void* const obj = ext_006A5C62(0x34);
+    void* esiObj = nullptr;
+    if (obj != nullptr) {
+        esiObj = ext_004B6CC0(obj);
+    }
+
+    auto assignStr = *reinterpret_cast<FnStrAssign*>(&mem_00924FDC);
+    assignStr(esiObj, key);
+
+    void* const casted = ext_006A6E9E(a6, 0, &mem_00A2E2D8, &mem_00A393E8, 0);
+    int32_t const res = ext_004BBDB0(edi, a3, esiObj, nullptr, casted);
+    ext_004BA920(a1, res);
+
+    auto dtorStr = *reinterpret_cast<FnStrDtor*>(&mem_00924FF4);
+    dtorStr(key);
+
+    return a1;
+}
+} // namespace lift_004BC040
