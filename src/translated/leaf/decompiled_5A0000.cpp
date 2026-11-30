@@ -4623,3 +4623,44 @@ void* __thiscall fn_005A7060(void* self) {
     return self;
 }
 } // namespace lift_005A7060
+
+// [0x005A7120]
+namespace lift_005A7120 {
+extern void* mem_00924FF4;
+struct TreeIter;
+extern TreeIter* __thiscall ext_005A5690(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void __fastcall ext_0065C660(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern void ext_006A5C5C(void);
+
+// @name SomeClass::~SomeClass
+// @class SomeClass
+// @summary Destructor: destroys strings, clears tree container at +0x28, runs base dtors.
+// @field SomeClass +0x04 uint8_t base_0x04
+// @field SomeClass +0x08 uint8_t str_0x08
+// @field SomeClass +0x24 void* vtable
+// @field SomeClass +0x28 uint8_t tree_0x28
+// @field SomeClass +0x2C void* tree_head
+// @field SomeClass +0x30 uint32_t tree_size
+// @field SomeClass +0x34 uint8_t str_0x34
+extern void __fastcall fn_005A7120(void* self)
+{
+    typedef void(__thiscall* StrDtor)(void*);
+    StrDtor strDtor = *(StrDtor*)&mem_00924FF4;
+    char* p = (char*)self;
+    strDtor(p + 0x34);
+    *(uint32_t*)(p + 0x24) = 0x95e808;
+    char* tree = p + 0x28;
+    void* head = *(void**)(tree + 4);
+    void* first = *(void**)head;
+    uint32_t ret_[4];
+    ext_005A5690(tree, (TreeIter*)ret_, tree, first, tree, head);
+    typedef void(__cdecl* Free)(void*);
+    ((Free)ext_006A5C5C)(*(void**)(tree + 4));
+    *(uint32_t*)(tree + 4) = 0;
+    *(uint32_t*)(tree + 8) = 0;
+    strDtor(p + 8);
+    ext_0065F440(p ? p + 4 : nullptr);
+    ext_0065C660(p);
+}
+} // namespace lift_005A7120
