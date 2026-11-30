@@ -7792,3 +7792,91 @@ uint32_t __cdecl sub_004145C0(void* dc_wrapper, const int32_t* rect, const float
     return fn(hdc, vertices, 2, &mesh, 1, 0);
 }
 } // namespace lift_004145C0
+
+// [0x0041D410]
+namespace lift_0041D410 {
+// @name sub_0041D410
+// @summary Converts a typed property/variant value from src into dst using a temporary pair and virtual dispatch.
+// @field VariantData +0x58 uint8_t/uint32_t/double value
+
+
+extern void* __thiscall ext_006B4440(void* self);
+extern void* __thiscall ext_006720A0(void* self, uint32_t val);
+extern void* __thiscall ext_006AD180(void* self);
+extern uint32_t __thiscall ext_006AD970(void* self);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* __thiscall ext_0041CE40(void* self, const char* str);
+extern void* __thiscall ext_006720C0(void* self, uint32_t val);
+extern void* __thiscall ext_0041CE20(void* self, float val);
+extern void __thiscall ext_00401CC0(void* self);
+extern void* __thiscall ext_0041CF00(void* self, void* src);
+
+extern void* mem_00B599BC;
+extern uint32_t mem_00991074;
+extern uint32_t mem_00991070;
+extern uint32_t mem_00991078;
+extern uint32_t mem_00991080;
+extern const char* (__thiscall *mem_00924300)(void* self);
+extern void (__thiscall *mem_009242F4)(void* self);
+
+struct Pair_0041D410 {
+    uint32_t val;
+    void* obj;
+};
+
+static void release_pair(Pair_0041D410* p) {
+    if (p->obj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(p->obj);
+        using ReleaseFn = void(__thiscall*)(void*, Pair_0041D410*);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / sizeof(void*)])(p->obj, p);
+    }
+}
+
+void* __stdcall fn_0041D410(void* dst, void* src) {
+    Pair_0041D410 local_pair{0, mem_00B599BC};
+    Pair_0041D410 temp_pair{0, nullptr};
+
+    if (ext_006B4440(src) == nullptr) {
+        ext_006720A0(dst, 0);
+        release_pair(&local_pair);
+        return dst;
+    }
+
+    void* data = ext_006AD180(src);
+    void* obj = ext_006B4440(src);
+    uint32_t kind = ext_006AD970(obj);
+
+    if (kind == mem_00991074) {
+        uint8_t b = *reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(data) + 0x58);
+        ext_006720A0(&temp_pair, static_cast<uint32_t>(b));
+        ext_0041CF50(&local_pair, &temp_pair);
+        release_pair(&temp_pair);
+    } else if (kind == mem_00991070) {
+        void* inner = ext_006B4440(src);
+        void** vtbl = *reinterpret_cast<void***>(inner);
+        using GetStrFn = void*(__thiscall*)(void*, void*);
+        void* scratch_cstr = nullptr;
+        void* str_obj = reinterpret_cast<GetStrFn>(vtbl[0x8 / sizeof(void*)])(inner, &scratch_cstr);
+        const char* cstr = mem_00924300(str_obj);
+        void* res = ext_0041CE40(&temp_pair, cstr);
+        ext_0041CF50(&local_pair, res);
+        release_pair(&temp_pair);
+        mem_009242F4(&scratch_cstr);
+    } else if (kind == mem_00991078) {
+        uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(data) + 0x58);
+        ext_006720C0(&temp_pair, val);
+        ext_0041CF50(&local_pair, &temp_pair);
+        release_pair(&temp_pair);
+    } else if (kind == mem_00991080) {
+        double d = *reinterpret_cast<double*>(reinterpret_cast<char*>(data) + 0x58);
+        float f = static_cast<float>(d);
+        void* res = ext_0041CE20(&temp_pair, f);
+        ext_0041CF50(&local_pair, res);
+        ext_00401CC0(&temp_pair);
+    }
+
+    ext_0041CF00(dst, &local_pair);
+    release_pair(&local_pair);
+    return dst;
+}
+} // namespace lift_0041D410
