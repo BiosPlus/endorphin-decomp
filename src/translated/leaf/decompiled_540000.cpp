@@ -4055,3 +4055,56 @@ void __thiscall fn_00548FC0(void* self, float arg1, float arg2) {
     reinterpret_cast<Slot17Fn>(vtbl2[17])(self);
 }
 } // namespace lift_00548FC0
+
+// [0x005419F0] sub_005419F0 (191 bytes)
+namespace lift_005419F0 {
+// Known callee 0x00548FC0: Unknown::applyOffsetAndDispatch (thiscall, two float stack args, callee pops.)
+extern void ext_00548FC0(void* self, float arg1, float arg2);
+// Known callee 0x00673C20: sub_00673C20 (auto-lifted clone of advanceCursorSkipFlagged; advances a {container,node} cursor.)
+extern void ext_00673C20(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
+extern int mem_00925134;
+
+// @name Unknown::forwardOffsetToItems_005419F0
+// @class Unknown
+// @summary Forwards two float args to the target of each list node (node+0x28) when flag +0x13D is set, otherwise to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
+// @field Unknown +0x08 void* slotTable
+// @field Unknown +0xF8 uint32_t slotIndex
+// @field Unknown +0x10C void* cursorContainer
+// @field Unknown +0x110 void* listSentinelPtr
+// @field Unknown +0x13D uint8_t useListFlag
+// @field ListNode +0x28 void* target
+void fn_005419F0(void* self, float arg1, float arg2) {
+    struct Cursor {
+        uint8_t* container;
+        uint8_t* node;
+    };
+
+    (void)&mem_00925134;  // metadata-only reference; invalid_parameter checks are not semantic
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    if (base[0x13D] == 0) {
+        uint32_t idx = *reinterpret_cast<uint32_t*>(base + 0xF8);
+        uint32_t off = idx * 15u;  // (idx << 4) - idx
+        void* target = *reinterpret_cast<void**>(base + 0x8 + 4u * off);
+        ext_00548FC0(target, arg1, arg2);
+        return;
+    }
+
+    Cursor cur{};
+    cur.container = base + 0x10C;
+    uint8_t* sentinel = *reinterpret_cast<uint8_t**>(base + 0x110);
+    cur.node = *reinterpret_cast<uint8_t**>(sentinel);
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(base + 0x110);
+        if (cur.node == end) {
+            break;
+        }
+        void* nodeTarget = *reinterpret_cast<void**>(cur.node + 0x28);
+        ext_00548FC0(nodeTarget, arg1, arg2);
+        ext_00673C20(&cur);
+    }
+}
+} // namespace lift_005419F0
