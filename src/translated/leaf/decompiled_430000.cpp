@@ -11100,3 +11100,48 @@ extern void __thiscall fn_00432C10(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_00432C10
+
+// [0x00434930]
+namespace lift_00434930 {
+// @name updateNodeMatcherAndSubobject
+// @summary Updates the node matcher with a string from +0x18c, dispatches selector if matched, updates subobject at +0x100, and rebuilds the matcher.
+// @field Self +0x100 void* field_0x100
+// @field Self +0x18c uint8_t field_0x18c
+
+
+extern void* __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern void __thiscall ext_00493940(void* self, const void* str);
+extern bool __thiscall ext_00493840(void* self);
+extern bool __thiscall ext_004925D0(void* self, uint32_t mode);
+extern void __thiscall ext_004303F0(void* self);
+extern void __thiscall ext_00430410(void* self);
+extern void __thiscall ext_0044B700(void* self);
+extern void __thiscall ext_0044BC60(void* self);
+extern void __thiscall ext_0044B7C0(void* self);
+extern void __thiscall ext_00493D30(void* self);
+
+void __thiscall fn_00434930(void* self) {
+    void* global_obj = ext_00594000();
+    void* matcher = ext_006AD940(lift_field<void*>(global_obj, 0x26C));
+
+    ext_00493940(matcher, reinterpret_cast<const uint8_t*>(self) + 0x18C);
+    if (!ext_00493840(matcher)) {
+        return;
+    }
+
+    if (ext_004925D0(matcher, 0)) {
+        ext_004303F0(self);
+    } else if (ext_004925D0(matcher, 1)) {
+        ext_00430410(self);
+    }
+
+    ext_0044B700(lift_field<void*>(self, 0x100));
+    ext_0044BC60(lift_field<void*>(self, 0x100));
+    ext_0044B7C0(lift_field<void*>(self, 0x100));
+
+    void* global_obj2 = ext_00594000();
+    void* matcher2 = ext_006AD940(lift_field<void*>(global_obj2, 0x26C));
+    ext_00493D30(matcher2);
+}
+} // namespace lift_00434930
