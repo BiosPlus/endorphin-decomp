@@ -5023,3 +5023,35 @@ void* __stdcall fn_00580060(void* self, const void* key) {
     return ext_0057CD50(map, key);
 }
 } // namespace lift_00580060
+
+// [0x00586D00] sub_00586D00 (74 bytes)
+namespace lift_00586D00 {
+extern void ext_00586D00(void* self);
+extern void (*mem_00925134)();
+
+// @name Unknown::markSubtreeFlag
+// @class Unknown
+// @summary Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).
+// @field Unknown +0x80 void** field_0x80
+// @field Unknown +0x84 void** field_0x84
+// @field Unknown +0xE0 uint8_t field_0xE0
+void fn_00586D00(void* self) {
+    uint8_t* edi = static_cast<uint8_t*>(self);
+    lift_field<uint8_t>(edi, 0xE0) = 1;
+
+    void** end = lift_field<void**>(edi, 0x84);
+    if (lift_field<void**>(edi, 0x80) > end) {
+        mem_00925134();
+    }
+
+    void** cur = lift_field<void**>(edi, 0x80);
+    if (cur > lift_field<void**>(edi, 0x84)) {
+        mem_00925134();
+    }
+
+    while (cur != end) {
+        ext_00586D00(*cur);
+        ++cur;
+    }
+}
+} // namespace lift_00586D00
