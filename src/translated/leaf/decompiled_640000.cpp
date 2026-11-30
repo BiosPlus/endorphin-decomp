@@ -6576,3 +6576,37 @@ void fn_00645220(void* self) {
     ext_00644F00(self, 1);
 }
 } // namespace lift_00645220
+
+// [0x0064E6C0]
+namespace lift_0064E6C0 {
+// @name clampVelocityByPositionStep
+// @summary Clamps a 3D velocity vector so that advancing the current position by dt stays within the magnitude limit
+// @field Self +0x00 void* vtable
+
+
+extern void* mem_00B55748;
+extern float __thiscall ext_006488F0(const void* self);
+extern void __thiscall ext_0064E630(void* self, float* vec);
+
+void __thiscall sub_0064E6C0(void* self, float* vec) {
+    float dt = ext_006488F0(mem_00B55748);
+
+    float cur[3] = {0.0f, 0.0f, 0.0f};
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto get_pos = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x3c / 4]);
+    get_pos(self, cur);
+
+    float next[3] = {
+        cur[0] + vec[0] * dt,
+        cur[1] + vec[1] * dt,
+        cur[2] + vec[2] * dt,
+    };
+
+    ext_0064E630(self, next);
+
+    float inv_dt = 1.0f / dt;
+    vec[0] = (next[0] - cur[0]) * inv_dt;
+    vec[1] = (next[1] - cur[1]) * inv_dt;
+    vec[2] = (next[2] - cur[2]) * inv_dt;
+}
+} // namespace lift_0064E6C0
