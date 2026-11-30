@@ -4337,3 +4337,72 @@ void __fastcall fn_00422CF0(void* self, void* edx, uint8_t flag) {
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x1d8, nullptr, res->c_str());
 }
 } // namespace lift_00422CF0
+
+// [0x004247C0]
+namespace lift_004247C0 {
+// @name sub_004247C0
+// @summary Updates UI controls (text, enable state, and checkbox) based on a checkbox state and target object.
+// @field this +0x74 void* field_0x74
+// @field this +0x78 void* field_0x78
+// @field this +0x5c8 uint8_t[1] field_0x5c8
+// @field this +0x61c uint8_t[1] field_0x61c
+// @field this +0x63c uint32_t field_0x63c
+// @field this +0x690 uint32_t field_0x690
+
+
+extern uint32_t mem_00925694;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint8_t mem_0092A0D0[];
+
+void __thiscall ext_006A5F50(void* self, const char* text);
+void __thiscall ext_006A5FDA(void* self, int32_t enable);
+void* __cdecl ext_00404F00(void* out_str, int32_t value);
+
+void __thiscall sub_004247C0(void* self) {
+    using SendMessageAFn = uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+
+    uint32_t hwnd1 = lift_field<uint32_t>(self, 0x690);
+    bool is_checked = (send_msg(hwnd1, 0xF0, 0, 0) == 1);
+
+    void* obj_74 = lift_field<void*>(self, 0x74);
+    void** vtable = *reinterpret_cast<void***>(obj_74);
+    using VfnCC = uint8_t(__thiscall*)(void*);
+    auto vfn = reinterpret_cast<VfnCC>(vtable[0xCC / sizeof(void*)]);
+    if (!vfn(obj_74)) {
+        return;
+    }
+
+    void* ctrl_5c8 = static_cast<uint8_t*>(self) + 0x5C8;
+    void* ctrl_61c = static_cast<uint8_t*>(self) + 0x61C;
+    uint32_t hwnd2 = lift_field<uint32_t>(self, 0x63C);
+
+    if (is_checked) {
+        ext_006A5F50(ctrl_5c8, reinterpret_cast<const char*>(mem_0092A0D0));
+        ext_006A5FDA(ctrl_5c8, 0);
+        send_msg(hwnd2, 0xF1, 1, 0);
+        ext_006A5FDA(ctrl_61c, 0);
+    } else {
+        void* obj_78 = lift_field<void*>(self, 0x78);
+        int32_t val = lift_field<int32_t>(obj_78, 0xC);
+        uint8_t str_buf[32]{};
+        void* str_ptr = ext_00404F00(str_buf, val);
+
+        using CStrFn = const char*(__thiscall*)(void*);
+        auto c_str_fn = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+        ext_006A5F50(ctrl_5c8, c_str_fn(str_ptr));
+
+        using DtorFn = void(__thiscall*)(void*);
+        auto dtor_fn = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        dtor_fn(str_buf);
+
+        ext_006A5FDA(ctrl_5c8, 1);
+
+        void* obj_78_after = lift_field<void*>(self, 0x78);
+        uint32_t check_state = (lift_field<uint8_t>(obj_78_after, 0x16) != 0) ? 1u : 0u;
+        send_msg(hwnd2, 0xF1, check_state, 0);
+        ext_006A5FDA(ctrl_61c, 1);
+    }
+}
+} // namespace lift_004247C0

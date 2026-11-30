@@ -24,6 +24,8 @@ struct this_Fields {
     // +0x38  uint32_t*                vec_last  (evidence: 0x00477F30)
     // +0x54  uint32_t*                field_0x54  (evidence: 0x006AF8E0)
     // +0x58  int32_t                  field_0x58  (evidence: 0x006AF8E0)
+    // +0x74  void*                    field_0x74  (evidence: 0x004247C0)
+    // +0x78  void*                    field_0x78  (evidence: 0x004247C0)
     // +0xC0  void* listHead (intrusive doubly-linked list)  (evidence: 0x007DD0A0)
     // +0xF0  uint32_t                 field_0xf0  (evidence: 0x0058AB90) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint8_t                  r  (evidence: 0x0044A2D0) // CONFLICT: multiple definitions at +0xF0
@@ -41,5 +43,9 @@ struct this_Fields {
     // +0x230 uint32_t                 field_0x230  (evidence: 0x004EFBA0)
     // +0x240 uint32_t                 field_0x240  (evidence: 0x004EFBA0)
     // +0x268 void*                    field_0x268  (evidence: 0x007024A0)
+    // +0x5C8 uint8_t[1]               field_0x5c8  (evidence: 0x004247C0)
+    // +0x61C uint8_t[1]               field_0x61c  (evidence: 0x004247C0)
+    // +0x63C uint32_t                 field_0x63c  (evidence: 0x004247C0)
+    // +0x690 uint32_t                 field_0x690  (evidence: 0x004247C0)
 };
 } // namespace lifted_layout
