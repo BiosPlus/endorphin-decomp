@@ -4304,3 +4304,33 @@ void __thiscall fn_005205A0(void* self, const void* val) {
     ext_00520440(self, out_iter, self, last, val);
 }
 } // namespace lift_005205A0
+
+// [0x00521B00]
+namespace lift_00521B00 {
+// @name sub_00521B00_ctor
+// @summary Constructor that initializes base vtables, a std::string at +0x8, and a subobject at +0x24.
+// @field Object +0x00 uint32_t vtable_0
+// @field Object +0x04 uint32_t vtable_4
+// @field Object +0x08 uint8_t field_0x08
+// @field Object +0x24 uint8_t field_0x24
+
+
+void __thiscall ext_00661980(void* self);
+void __thiscall ext_005B0CA0(void* self);
+extern void (__thiscall* mem_00924FE8)(void* self);
+
+void* __thiscall fn_00521B00(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_00661980(obj);
+    lift_field<uint32_t>(obj, 0x4) = 0x00928EFCu;
+
+    lift_field<uint32_t>(obj, 0x0) = 0x0095272Cu;
+    lift_field<uint32_t>(obj, 0x4) = 0x009526FCu;
+
+    mem_00924FE8(obj + 0x8);
+    ext_005B0CA0(obj + 0x24);
+
+    return obj;
+}
+} // namespace lift_00521B00
