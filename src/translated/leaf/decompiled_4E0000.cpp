@@ -4389,3 +4389,43 @@ void fn_004EC300(void* self, uint32_t key) {
     dtor(str);
 }
 } // namespace lift_004EC300
+
+// [0x004E9BD0] sub_004E9BD0 (217 bytes)
+namespace lift_004E9BD0 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+// Known callee 0x00427640: checkStringEqualsConst (Gets a std::string via ext_004275C0, compares it with mem_0092F10C, and stores the boolean result in *out.)
+extern void ext_00427640(void* arg0, void* obj, uint8_t* out);
+extern int mem_00A9F6A8;
+extern int mem_00A9F574;
+extern int mem_00A9F6A4;
+extern int mem_00A9F484;
+extern int mem_00A9F8BC;
+extern int mem_00A9F694;
+
+static inline const char* rdata_str(int raw) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
+}
+
+// @name Unknown::checkItemNames_004E9BD0
+// @class Unknown
+// @summary Looks up six named items in the container and runs a string-equality check for each against self at offsets +0x04..+0x09.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x05 uint8_t field_0x05
+// @field Unknown +0x06 uint8_t field_0x06
+// @field Unknown +0x07 uint8_t field_0x07
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x09 uint8_t field_0x09
+void fn_004E9BD0(uint8_t* self, uint8_t* container) {
+    static const int kNames[6] = {
+        mem_00A9F6A8, mem_00A9F574, mem_00A9F6A4,
+        mem_00A9F484, mem_00A9F8BC, mem_00A9F694,
+    };
+    static const ptrdiff_t kOffsets[6] = {0x04, 0x05, 0x06, 0x08, 0x09, 0x07};
+
+    for (int i = 0; i < 6; ++i) {
+        uint32_t item = ext_0063EFE0(container, rdata_str(kNames[i]));
+        ext_00427640(self + kOffsets[i], &item, reinterpret_cast<uint8_t*>(&item));
+    }
+}
+} // namespace lift_004E9BD0
