@@ -3528,3 +3528,14 @@ uint32_t fn_006E82D0(uint32_t self) {
     return self;
 }
 } // namespace lift_006E82D0
+
+// [0x006E3690] sub_006E3690 (208 bytes)
+namespace lift_006E3690 {
+// @name copyBlock128
+// @summary Copies a 128-byte (32 x DWORD) block from src to dst, word by word.
+void fn_006E3690(void* dst, const void* src) {
+    for (ptrdiff_t off = 0; off < 0x80; off += 4) {
+        lift_field<uint32_t>(dst, off) = lift_field<uint32_t>(src, off);
+    }
+}
+} // namespace lift_006E3690
