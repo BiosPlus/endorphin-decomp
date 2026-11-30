@@ -3703,3 +3703,133 @@ uint32_t __cdecl fn_00867E30() {
     return 0;
 }
 } // namespace lift_00867E30
+
+// [0x008681F0] sub_008681F0 (500 bytes)
+namespace lift_008681F0 {
+// Known callee 0x00867E30: initHardlockNetwork (Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.)
+extern uint32_t ext_00867E30();
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
+extern void* ext_0085D560(uint32_t size);
+// Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+// Known callee 0x0085DC90: decryptWordsXor0x55 (Decrypts/deobfuscates an 88-word buffer in-place using a 16-bit key schedule.)
+extern void ext_0085DC90(uint8_t* buf, uint16_t key);
+// Known callee 0x00868510: AllocAndPumpLocalBlock_00868510 (Allocates a 2000-byte local block (retrying once after Sleep(5)), then runs up to 100 dispatch rounds against it and frees the block.)
+extern void ext_00868510();
+// Known callee 0x008683F0: retryTaggedObjectQuery (Clamps arg3 to [1,5], queries a buffer of 200000*n bytes through two IAT calls, and returns 1 when obj's tag at +0x00 is 0x802A, +0xDA equals w, and +0x22 <= 0x16 (retrying otherwise); returns 0 on failure.)
+extern int32_t ext_008683F0(void* obj, uint16_t w, int32_t n);
+extern int mem_00AB9604;
+extern int mem_00BC666C;
+extern int mem_00AB9610;
+extern int mem_00BC6660;
+extern int mem_00AB961C;
+extern int mem_00AB9628;
+extern int mem_00BC70E0;
+extern int mem_00BC70D8;
+extern int mem_00924210;
+
+// WinSock 6-argument import called through IAT slot mem_00BC70D8 (stdcall, args: s, buf, len, flags, to, tolen).
+using SendFn = int32_t(__stdcall*)(uint32_t s, const void* buf, int32_t len, int32_t flags, const void* to, int32_t tolen);
+// KERNEL32 LocalFree through IAT slot mem_00924210 (stdcall, one argument).
+using LocalFreeFn = void*(__stdcall*)(void* mem);
+
+// @name initHardlockPacketAndSend_008681F0
+// @class HardlockRequest
+// @summary Initializes Hardlock network, builds a 0x1C4-byte request packet and a 0x668-byte object, sends it via WinSock retrying up to 100 times until the object is validated, then frees both blocks and returns the status word at +0x1A.
+// @field HardlockRequest +0x12 uint32_t dataPtr
+// @field HardlockRequest +0x16 uint16_t slotCount
+// @field HardlockRequest +0x18 uint16_t typeCode
+// @field HardlockRequest +0x1A uint16_t status
+// @field HardlockRequest +0xCE uint16_t sequenceId
+uint32_t fn_008681F0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    if (ext_00867E30() != 0) {
+        return 1;
+    }
+
+    // Stash 10 bytes of the request header into the global header buffer.
+    ext_0085D530(reinterpret_cast<uint8_t*>(&mem_00BC6660) + 2, base + 0xEE, 10);
+    lift_field<uint16_t>(&mem_00BC666C, 0) = lift_field<uint16_t>(&mem_00AB9604, 0);
+    lift_field<uint32_t>(&mem_00AB9610, 0) = 0x1C4;
+    lift_field<uint16_t>(&mem_00BC6660, 0) = 6;
+
+    uint8_t* block = static_cast<uint8_t*>(ext_0085D560(0x1C4));
+    ext_0085D510(block, 0, 0x1C4);
+    uint8_t* obj = static_cast<uint8_t*>(ext_0085D560(0x668));
+    lift_field<uint16_t>(block, 0) = 0x20A;
+
+    // Clamp slot count to 0x16 and snapshot the two fields we will restore later.
+    if (lift_field<uint16_t>(self, 0x16) > 0x16) {
+        lift_field<uint16_t>(self, 0x16) = 0x16;
+    }
+    uint16_t savedSlots = lift_field<uint16_t>(self, 0x16);
+    uint32_t savedData = lift_field<uint32_t>(self, 0x12);
+
+    uint16_t& counter = lift_field<uint16_t>(&mem_00AB961C, 0);
+    ++counter;
+    uint16_t seq = counter;
+
+    uint32_t typeFlag = 1;
+    if (lift_field<uint16_t>(self, 0x18) == 0x110) {
+        typeFlag = 3;
+    }
+    lift_field<uint16_t>(self, 0xCE) = seq;
+
+    ext_0085D530(block + 0x0C, base, 0x100);
+    if (lift_field<uint16_t>(self, 0x16) != 0) {
+        uint32_t count = static_cast<uint32_t>(lift_field<uint16_t>(self, 0x16)) << 3;
+        ext_0085D530(block + 0x10C,
+                     reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x12))),
+                     count);
+        ext_0085DC90(block + 0x10C, lift_field<uint16_t>(block, 0xDA));
+    }
+
+    // Retry loop: up to 'remaining' rounds of dispatch + send + validate.
+    uint32_t remaining = lift_field<uint32_t>(&mem_00AB9628, 0);
+    uint32_t found = 0;
+    for (;;) {
+        uint32_t t = remaining;
+        remaining--;
+        if (t == 0) {
+            break;
+        }
+        ext_00868510();
+
+        SendFn sendFn = reinterpret_cast<SendFn>(static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00BC70D8, 0)));
+        sendFn(lift_field<uint32_t>(&mem_00BC70E0, 0),
+               block,
+               static_cast<int32_t>(lift_field<uint32_t>(&mem_00AB9610, 0)),
+               0,
+               &mem_00BC6660,
+               0x10);
+
+        found = static_cast<uint32_t>(ext_008683F0(obj, lift_field<uint16_t>(self, 0xCE), static_cast<int32_t>(typeFlag)));
+        if (found != 0) {
+            break;
+        }
+    }
+
+    if (found != 0) {
+        ext_0085D530(base, obj + 0x0C, 0x100);
+        lift_field<uint16_t>(self, 0x16) = savedSlots;
+        lift_field<uint32_t>(self, 0x12) = savedData;
+        if (savedSlots != 0) {
+            ext_0085DC90(obj + 0x10C, lift_field<uint16_t>(obj, 0xDA));
+            ext_0085D530(obj + 0x10C,
+                         reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(savedData)),
+                         static_cast<uint32_t>(savedSlots) << 3);
+        }
+    } else {
+        lift_field<uint16_t>(self, 0x1A) = 7;
+    }
+
+    LocalFreeFn localFree = reinterpret_cast<LocalFreeFn>(static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924210, 0)));
+    localFree(obj);
+    localFree(block);
+
+    return lift_field<uint16_t>(self, 0x1A);
+}
+} // namespace lift_008681F0
