@@ -4368,3 +4368,91 @@ void fn_007284D0(void* self) {
     ext_006E7440(sub, 0x0Bu);
 }
 } // namespace lift_007284D0
+
+// [0x007205F0]
+namespace lift_007205F0 {
+// @name partitionNodesByKey
+// @summary Partitions a linked list of keyed nodes (optionally filtered by a key array) into before-key and after-key dynamic arrays.
+// @field Node +0x40 void* next
+// @field Node +0x58 int32_t key
+// @field DynamicArray +0x00 int32_t count
+// @field DynamicArray +0x10 int32_t* data
+
+
+int32_t __fastcall fn_006CD320(void* self);
+int32_t __thiscall fn_006D2170(void* self, int32_t index, const void* elem);
+void* __thiscall fn_006DECA0(void* self, int32_t key);
+
+#define ext_006CD320 fn_006CD320
+#define ext_006D2170 fn_006D2170
+#define ext_006DECA0 fn_006DECA0
+
+void __cdecl fn_007205F0(void* headNode, void* filterArray, int32_t splitKey, void* beforeArray, void* afterArray) {
+    if (!filterArray) {
+        void* node = headNode;
+        while (node && lift_field<int32_t>(node, 0x58) < splitKey) {
+            int32_t count = lift_field<int32_t>(beforeArray, 0x00);
+            void* elem = node;
+            ext_006D2170(beforeArray, count, &elem);
+            node = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(node))));
+        }
+        while (node && lift_field<int32_t>(node, 0x58) <= splitKey) {
+            node = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(node))));
+        }
+        while (node && lift_field<int32_t>(node, 0x58) != 0) {
+            int32_t count = lift_field<int32_t>(afterArray, 0x00);
+            void* elem = node;
+            ext_006D2170(afterArray, count, &elem);
+            node = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(node))));
+        }
+        return;
+    }
+
+    int32_t idx = 0;
+    int32_t* keys = lift_field<int32_t*>(filterArray, 0x10);
+    void* node = ext_006DECA0(headNode, keys[0]);
+    if (!node) {
+        while (idx < lift_field<int32_t>(filterArray, 0x00) - 1) {
+            idx++;
+            int32_t* filterKeys = lift_field<int32_t*>(filterArray, 0x10);
+            node = ext_006DECA0(nullptr, filterKeys[idx]);
+            if (node) {
+                break;
+            }
+        }
+        if (!node) {
+            return;
+        }
+    }
+
+    auto nextFilteredNode = [&]() -> void* {
+        while (idx < lift_field<int32_t>(filterArray, 0x00) - 1) {
+            idx++;
+            int32_t* filterKeys = lift_field<int32_t*>(filterArray, 0x10);
+            void* found = ext_006DECA0(headNode, filterKeys[idx]);
+            if (found) {
+                return found;
+            }
+        }
+        return nullptr;
+    };
+
+    while (node && lift_field<int32_t>(node, 0x58) < splitKey) {
+        int32_t count = lift_field<int32_t>(beforeArray, 0x00);
+        void* elem = node;
+        ext_006D2170(beforeArray, count, &elem);
+        node = nextFilteredNode();
+    }
+
+    while (node && lift_field<int32_t>(node, 0x58) <= splitKey) {
+        node = nextFilteredNode();
+    }
+
+    while (node && lift_field<int32_t>(node, 0x58) != 0) {
+        int32_t count = lift_field<int32_t>(afterArray, 0x00);
+        void* elem = node;
+        ext_006D2170(afterArray, count, &elem);
+        node = nextFilteredNode();
+    }
+}
+} // namespace lift_007205F0
