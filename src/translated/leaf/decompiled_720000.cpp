@@ -2236,3 +2236,24 @@ void fn_00725A90(int32_t value, int32_t* out_quotient_1e6, int32_t* out_hundreds
     *out_mod100 = value % 100;
 }
 } // namespace lift_00725A90
+
+// [0x0072DBB0] sub_0072DBB0 (48 bytes)
+namespace lift_0072DBB0 {
+// Callee 0x00725A60: sub_00725A60 (48B). Called thiscall on (this->+0xac)+4
+// with the four stack words (0, a, b, c) still on the stack.
+extern int32_t ext_00725A60(void* self, int32_t p0, int32_t p1, int32_t p2, int32_t p3);
+
+// Known callee 0x00725A90: splitTimeValue_00725A90 (Splits a signed 32-bit value into quotient by 1,000,000, hundreds digit of (value % 1000), and (value % 100), writing each through an out-pointer.)
+extern void ext_00725A90(int32_t value, int32_t p1, int32_t p2, int32_t p3);
+
+// @name Unknown::splitViaSubobject_0072DBB0
+// @class Unknown
+// @summary Fetches a subobject pointer at +0xAC, calls 0x00725A60 with (0, a, b, c) and passes its result plus the remaining args to splitTimeValue_00725A90.
+// @field Unknown +0xac void* subobject
+void fn_0072DBB0(void* self, int32_t a, int32_t b, int32_t c) {
+    void* sub = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xac);
+    void* sub_this = static_cast<uint8_t*>(sub) + 4;
+    int32_t r = ext_00725A60(sub_this, 0, a, b, c);
+    ext_00725A90(r, 0, a, b);
+}
+} // namespace lift_0072DBB0
