@@ -2581,3 +2581,53 @@ void fn_00456680(void* self, int32_t* a, int32_t* b, int32_t* out) {
     }
 }
 } // namespace lift_00456680
+
+// [0x004573A0] sub_004573A0 (181 bytes)
+namespace lift_004573A0 {
+// Known callee 0x006A6790: thunk_MFC80_ord_6005 (thiscall: ecx=list, stack=(0,-1))
+extern void ext_006A6790(void* ecx_this, int32_t a, int32_t b);
+// Known callee 0x006A63BE: thunk_MFC80_ord_3952 (thiscall: ecx=wnd, stack=(ptr)), int result
+extern int32_t ext_006A63BE(void* ecx_this, void* arg);
+// Known callee 0x006A6796: thunk_MFC80_ord_5714 (thiscall: ecx=list, stack=(index, wnd))
+extern void ext_006A6796(void* ecx_this, int32_t index, void* wnd);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (out-of-range path, no return)
+extern void ext_006A60EE();
+// Known callee 0x00455C20: returns address of global mem_00936D1C
+extern void* ext_00455C20();
+// Known callee 0x00456680: findNearestFreeSlots
+extern void ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out);
+
+// @name Unknown::collectMatchingBars
+// @class Unknown
+// @summary Clears list, finds nearest free slot range, then appends every slot window in the range that is valid and matches a check; records list count when the window is this.
+// @field Unknown +0x8c void* field_8c
+void fn_004573A0(void* self, void* list, int32_t* outIndex) {
+    int32_t a = 0, b = 0, r = 0;
+    ext_006A6790(list, 0, -1);
+    ext_00456680(self, &a, &b, &r);
+    *outIndex = -1;
+    if (a > b) return;
+
+    for (int32_t i = a; i <= b; i++) {
+        uint8_t* q = static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98;
+        int32_t count = lift_field<int32_t>(q, 0x8);
+        if (i < 0 || i >= count) {
+            ext_006A60EE();
+            return;
+        }
+        void** items = lift_field<void**>(q, 0x4);
+        void* wnd = items[i];
+        if ((reinterpret_cast<uintptr_t>(wnd) >> 16) == 0) continue;
+
+        void** vtbl = *static_cast<void***>(wnd);
+        using Fn = int32_t(__thiscall*)(void*);
+        Fn f = reinterpret_cast<Fn>(vtbl[0x15c / 4]);
+        if (!f(wnd)) continue;
+        if (!ext_006A63BE(wnd, ext_00455C20())) continue;
+
+        int32_t cnt = lift_field<int32_t>(list, 0x8);
+        if (wnd == self) *outIndex = cnt;
+        ext_006A6796(list, lift_field<int32_t>(list, 0x8), wnd);
+    }
+}
+} // namespace lift_004573A0
