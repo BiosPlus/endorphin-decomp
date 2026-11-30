@@ -11,7 +11,12 @@
 namespace lifted_layout {
 struct ToolGraphics_ForceApplicatorHandleGraphic_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x0054B6D0)
-    // +0x18  void*                    gluQuadric  (evidence: 0x0054B6D0)
+    // +0x4   float                    field_0x04  (evidence: 0x0054A160)
+    // +0x8   float                    field_0x08  (evidence: 0x0054A160)
+    // +0xC   float                    field_0x0c  (evidence: 0x0054A160)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0054A160)
+    // +0x14  float                    field_0x14  (evidence: 0x0054A160)
+    // +0x18  void*                    gluQuadric  (evidence: 0x0054A160, 0x0054B6D0)
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0054B6D0)
     // +0x30  uint32_t                 field_0x30  (evidence: 0x0054B6D0)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x0054B6D0)
