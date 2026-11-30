@@ -3428,3 +3428,40 @@ uint32_t fn_005DFAD0(void* self, uint32_t key, const void* name) {
     return ext_005DF940(inner, key);
 }
 } // namespace lift_005DFAD0
+
+// [0x005DCA20] sub_005DCA20 (184 bytes)
+namespace lift_005DCA20 {
+extern void ext_005CFC80(void* self);
+extern void ext_006A6D5C(void* obj, uint32_t size, uint32_t count, uintptr_t cb);
+extern void ext_005B1870(void* self);
+extern void ext_005DC6C0(void* self);
+extern void ext_00401D20(void* self);
+
+// @name Unknown::destroy_005DCA20
+// @class Unknown
+// @summary Destructor: sets vptrs, releases handle, destroys embedded array and member objects, then runs Object::~Object_scalar.
+// @field Unknown +0x00 uint32_t vptr_0x00
+// @field Unknown +0x04 uint32_t vptr_0x04
+// @field Unknown +0x08 uint32_t vptr_0x08
+// @field Unknown +0x0c uint32_t vptr_0x0c
+// @field Unknown +0x150 uint32_t vptr_0x150
+// @field Unknown +0x15c uint8_t field_0x15c
+// @field Unknown +0x1a8 uint8_t field_0x1a8
+// @field Unknown +0x210 uint8_t field_0x210
+// @field Unknown +0x264 uint8_t array_0x264
+void fn_005DCA20(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00968C1Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x00968BD4u;
+    lift_field<uint32_t>(self, 0x08) = 0x00968B94u;
+    lift_field<uint32_t>(self, 0x0C) = 0x00968B44u;
+    lift_field<uint32_t>(self, 0x150) = 0x00968B2Cu;
+
+    ext_005CFC80(self);
+    ext_006A6D5C(base + 0x264, 0x08, 0x02, 0x00401CC0u);
+    ext_005B1870(base + 0x210);
+    ext_005DC6C0(base + 0x1A8);
+    ext_005B1870(base + 0x15C);
+    ext_00401D20(self);
+}
+} // namespace lift_005DCA20
