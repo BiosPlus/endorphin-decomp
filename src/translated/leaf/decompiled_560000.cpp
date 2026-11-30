@@ -3177,3 +3177,86 @@ void __thiscall fn_00567910(void* ecx_this) {
     }
 }
 } // namespace lift_00567910
+
+// [0x00564F10]
+namespace lift_00564F10 {
+// MSVCP80 std::basic_string<char> helpers, resolved through import slots.
+extern uint32_t mem_00924FDC; // std::string::operator=(const std::string&)  (thiscall)
+extern uint32_t mem_00924FF0; // std::string::c_str() const                   (thiscall)
+
+// Known callees (direct call syntax). Calling conventions are thiscall/cdecl on
+// the original; the portable declarations below pass `this` explicitly.
+// 0x00553760: Unknown::CallSubobjectThenDecrement -- returns a byte (al), stored to +0x46C.
+extern uint8_t ext_00553760(void* self);
+// 0x00662120: ConfigureAndDispatchFromSource (thiscall, self = +0x420 subobject).
+extern void ext_00662120(void* self);
+// 0x006629B0: fileExistsFromString (cdecl, one stack arg: pointer to std::string).
+extern int ext_006629B0(void* path);
+// 0x007C569A: thunk to CSLScene::Open(char*)  (thiscall, one arg).
+extern int ext_007C569A(void* self, const char* path);
+// 0x007C56D6: thunk to CSLScene::Create(int, int) (thiscall, two args).
+extern int ext_007C56D6(void* self, int a, int b);
+// 0x007C56DC: thunk to CSLScene::Read() (thiscall).
+extern int ext_007C56DC(void* self);
+
+namespace lift_00564F10 {
+using AssignFn = void* (*)(void* thisObj, const void* src);
+using CStrFn   = const char* (*)(void* thisObj);
+using VirtFn1  = void (*)(void* thisObj, uint32_t arg);
+using VirtFn2  = void (*)(void* thisObj, uint32_t a, uint32_t b);
+
+// @name Unknown::assignSourceOpenOrCreateScene_00564F10
+// @class Unknown
+// @summary Assigns the source string to self+0x478, runs the subobject callbacks, then if the flag at +0x214 is set and the path at +0x1F8 exists, opens the scene at +0x494 (falling back to Read on success path); otherwise creates the scene. Returns true on success.
+// @field Unknown +0x16C uint32_t field_0x16c
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x1F8 std::string field_0x1f8
+// @field Unknown +0x420 void* field_0x420
+// @field Unknown +0x424 void* field_0x424
+// @field Unknown +0x46C uint8_t field_0x46c
+// @field Unknown +0x478 std::string field_0x478
+// @field Unknown +0x494 void* field_0x494
+uint8_t fn_00564F10(void* self, const void* src) {
+    auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    void* strObj = static_cast<uint8_t*>(self) + 0x478;
+    assign(strObj, src);
+
+    uint8_t r = ext_00553760(self);
+    lift_field<uint8_t>(self, 0x46C) = r;
+
+    ext_00662120(lift_field<void*>(self, 0x420));
+
+    void* p = lift_field<void*>(self, 0x424);
+    if (p != nullptr) {
+        void* vt = *static_cast<void**>(p);
+        uint32_t slot3 = lift_field<uint32_t>(vt, 0x0C);
+        reinterpret_cast<VirtFn1>(static_cast<uintptr_t>(slot3))(p, 0xB39D8Cu);
+
+        p = lift_field<void*>(self, 0x424);
+        uint32_t v170 = lift_field<uint32_t>(self, 0x170);
+        uint32_t v16c = lift_field<uint32_t>(self, 0x16C);
+        vt = *static_cast<void**>(p);
+        uint32_t slot2 = lift_field<uint32_t>(vt, 0x08);
+        reinterpret_cast<VirtFn2>(static_cast<uintptr_t>(slot2))(p, v16c, v170);
+    }
+
+    if (lift_field<uint8_t>(self, 0x214) != 0) {
+        void* path = static_cast<uint8_t*>(self) + 0x1F8;
+        if (static_cast<uint8_t>(ext_006629B0(path)) != 0) {
+            auto cstr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+            const char* s = cstr(path);
+            int opened = ext_007C569A(lift_field<void*>(self, 0x494), s);
+            if (opened != 0) {
+                return 0;
+            }
+            int rd = ext_007C56DC(lift_field<void*>(self, 0x494));
+            return rd == 0;
+        }
+    }
+
+    int created = ext_007C56D6(lift_field<void*>(self, 0x494), 3, 0x3C);
+    return created == 0;
+}
+} // namespace lift_00564F10
+} // namespace lift_00564F10
