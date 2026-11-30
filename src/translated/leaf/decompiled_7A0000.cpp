@@ -2559,3 +2559,28 @@ void fn_007AC2B0(void* self) {
     ext_007AA880(self);
 }
 } // namespace lift_007AC2B0
+
+// [0x007AE7D0]
+namespace lift_007AE7D0 {
+extern void* __thiscall ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+extern int __cdecl ext_006A6C87(void (__cdecl* fn)());
+extern void __fastcall ext_007641C0(void* self);
+
+extern DWORD mem_00AB0BE0;
+extern BYTE mem_00B61BB8[];
+extern BYTE mem_00B61C10;
+
+static void __cdecl atexit_007AE810() {
+    if ((mem_00B61C10 & 1) == 0) {
+        mem_00B61C10 |= 1;
+        ext_007641C0(mem_00B61BB8);
+    }
+}
+
+// @name init_007AE7D0
+// @summary Dynamic initializer for global object at 0x00B61BB8 and its atexit destructor.
+extern void __cdecl fn_007AE7D0() {
+    ext_006E73B0(mem_00B61BB8, (DWORD)(uintptr_t)&mem_00AB0BE0, 5);
+    ext_006A6C87(&atexit_007AE810);
+}
+} // namespace lift_007AE7D0
