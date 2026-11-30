@@ -5835,3 +5835,52 @@ void fn_00468890(void* self, uint32_t arg0) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_00468890
+
+// [0x00468E80]
+namespace lift_00468E80 {
+// Known callee 0x00594000: returns the global object pointer (int32 value).
+extern int32_t fn_00594000(void);
+#define ext_00594000 fn_00594000
+// Known callee 0x006A5C62: thunk_MFC80_ord_762, cdecl; takes a size, returns a fresh pointer.
+extern void* fn_006A5C62(uint32_t size);
+#define ext_006A5C62 fn_006A5C62
+// Known callee 0x0048F870: constructor-style init (self, a1..a5), returns self.
+void* fn_0048F870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+#define ext_0048F870 fn_0048F870
+// Known callee 0x00666670: one stack arg; dispatches through the delegate at +0x00 or drains the argument.
+extern void fn_00666670(void* self, void* arg0);
+#define ext_00666670 fn_00666670
+
+// @name Unknown::constructAndDispatchIfChanged_00468E80
+// @class Unknown
+// @summary If the values at +0x15C/+0x160/+0x164 of arg1 all match arg2/arg3/arg4, returns; otherwise allocates a 0x50 object, constructs it from arg1..arg4 and the global object's +0x26C value, then forwards the result to the handler at +0x38 of self.
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x26C uint32_t field_0x26C
+void fn_00468E80(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* src = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(arg1));
+
+    uint8_t* global = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    const uint32_t globalValue = lift_field<uint32_t>(global, 0x26C);
+
+    if (lift_field<uint32_t>(src, 0x15C) == arg2 &&
+        lift_field<uint32_t>(src, 0x160) == arg3 &&
+        lift_field<uint32_t>(src, 0x164) == arg4) {
+        return;
+    }
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x50);
+    if (allocated != nullptr) {
+        result = ext_0048F870(allocated, arg1, arg2, arg3, arg4, globalValue);
+    }
+
+    void* handler = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x38)));
+    ext_00666670(handler, result);
+}
+} // namespace lift_00468E80
