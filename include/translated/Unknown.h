@@ -1354,6 +1354,7 @@ struct Unknown_Fields {
     // +0x3C  void                     field_0x3c  (evidence: 0x0056B360) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  void*                    field_0x3c  (evidence: 0x0052F9C0, 0x006DEAB0, 0x006DEB50, 0x00747580) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float                    m33  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    ownedObject  (evidence: 0x0052F710) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  QuadricRenderer          quadric  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  OwnedPointerRange        range  (evidence: 0x00528040) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  void*                    subobjectB  (evidence: 0x00547900, 0x005479D0) // CONFLICT: multiple definitions at +0x3C

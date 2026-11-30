@@ -4005,3 +4005,27 @@ void* __thiscall fn_00521B70(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00521B70
+
+// [0x0052F710] sub_0052F710 (83 bytes)
+namespace lift_0052F710 {
+// Known callee 0x0053A810: Unknown::dtor_0053A810 (Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.)
+extern void ext_0053A810(void* self);
+
+// @name Unknown::releaseOwnedAndDestroyBase_0052F710
+// @class Unknown
+// @summary If the owned object at +0x3C is non-null, calls its virtual slot 0 with flag 1 (scalar-deleting release), then runs the base destructor body via ext_0053A810.
+// @field Unknown +0x3C void* ownedObject
+void fn_0052F710(void* self) {
+    // The original SEH frame (fs:[0] push/pop, trylevel slots) and the
+    // dead stack-local stores are not represented; they have no observable effect here.
+
+    void* owned = lift_field<void*>(self, 0x3C);
+    if (owned != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(owned);
+        using VFn0 = void(__thiscall*)(void* thisArg, int flag);
+        reinterpret_cast<VFn0>(vtbl[0])(owned, 1);
+    }
+
+    ext_0053A810(self);
+}
+} // namespace lift_0052F710
