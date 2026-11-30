@@ -14,20 +14,20 @@ struct keaMatrix_pcSparse_vanilla_Fields {
     // +0x8   int32_t                  field_0x08  (evidence: 0x007FEFF0, 0x007FF3F0)
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007FEFF0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007FEFF0)
-    // +0x14  int32_t                  field_0x14  (evidence: 0x007FEFF0, 0x007FF160, 0x007FF3F0, 0x007FF8D0, 0x007FFED0)
-    // +0x18  float*                   field_0x18  (evidence: 0x007FF3F0, 0x007FF8D0) // CONFLICT: multiple definitions at +0x18
+    // +0x14  int32_t                  field_0x14  (evidence: 0x007FEFF0, 0x007FF160, 0x007FF3F0, 0x007FF8D0, 0x007FFED0, 0x00800520)
+    // +0x18  float*                   field_0x18  (evidence: 0x007FF3F0, 0x007FF8D0, 0x00800520) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float**                  field_0x1c  (evidence: 0x007FF160, 0x007FFED0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x1C
-    // +0x20  float**                  field_0x20  (evidence: 0x007FF3F0, 0x007FF8D0, 0x007FFED0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float**                  field_0x20  (evidence: 0x007FF3F0, 0x007FF8D0, 0x007FFED0, 0x00800520) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x20
     // +0x24  float*                   field_0x24  (evidence: 0x007FFED0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x24
-    // +0x28  float*                   field_0x28  (evidence: 0x007FFED0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  float*                   field_0x28  (evidence: 0x007FFED0, 0x00800520) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 field_0x28  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x28
-    // +0x2C  int32_t*                 field_0x2c  (evidence: 0x007FFED0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  int32_t*                 field_0x2c  (evidence: 0x007FFED0, 0x00800520) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x2C
-    // +0x30  int32_t*                 field_0x30  (evidence: 0x007FFED0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  int32_t*                 field_0x30  (evidence: 0x007FFED0, 0x00800520) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 field_0x30  (evidence: 0x007FEFF0) // CONFLICT: multiple definitions at +0x30
 };
 } // namespace lifted_layout

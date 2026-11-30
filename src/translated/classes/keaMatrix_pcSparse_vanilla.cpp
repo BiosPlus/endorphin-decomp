@@ -81,6 +81,7 @@ void __thiscall fn_007FEFF0(void* self, int32_t n, uint32_t cursor, uint32_t arg
     lift_field<uint32_t>(self, 0x30) = r7;
 }
 } // namespace lift_007FEFF0
+#include <cmath>
 
 // [0x007FF160]
 namespace lift_007FF160 {
@@ -523,3 +524,142 @@ void __thiscall fn_007FF8D0(
     }
 }
 } // namespace lift_007FF8D0
+
+// [0x00800520]
+namespace lift_00800520 {
+// @name keaMatrix_pcSparse_vanilla::vfunc_3
+// @class keaMatrix_pcSparse_vanilla
+// @summary Performs in-place 4x4 block-sparse Cholesky factorization on the matrix.
+// @field keaMatrix_pcSparse_vanilla +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_vanilla +0x18 float* field_0x18
+// @field keaMatrix_pcSparse_vanilla +0x20 float** field_0x20
+// @field keaMatrix_pcSparse_vanilla +0x28 float* field_0x28
+// @field keaMatrix_pcSparse_vanilla +0x2C int32_t* field_0x2c
+// @field keaMatrix_pcSparse_vanilla +0x30 int32_t* field_0x30
+
+
+extern void ext_006A6EC0(void);
+extern void ext_006A745E(void);
+extern uint32_t mem_00AA7E40;
+
+extern void __thiscall fn_00800520(void* self) {
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+    (void)mem_00AA7E40;
+    int32_t n = lift_field<int32_t>(self, 0x14);
+    if (n <= 0) {
+        return;
+    }
+
+    float* diag_inv_base = lift_field<float*>(self, 0x18);
+    float** blocks = lift_field<float**>(self, 0x20);
+    int32_t* col_end = lift_field<int32_t*>(self, 0x2C);
+    int32_t* row_start = lift_field<int32_t*>(self, 0x30);
+
+    float S[16];
+    int32_t i_n = 0;
+
+    for (int32_t i = 0; i < n; ++i) {
+        std::memset(S, 0, sizeof(S));
+
+        int32_t k_start = row_start[i];
+        int32_t idx = i_n + k_start;
+        for (int32_t k = k_start; k < i; ++k, ++idx) {
+            float* B = blocks[idx];
+            if (!B) {
+                continue;
+            }
+            for (int32_t r = 0; r < 16; r += 4) {
+                for (int32_t p = 0; p < 4; ++p) {
+                    float bp = B[r + p];
+                    for (int32_t q = p; q < 4; ++q) {
+                        S[p * 4 + q] += B[r + q] * bp;
+                    }
+                }
+            }
+        }
+
+        float* D = blocks[idx];
+        float* d_inv = diag_inv_base + i * 4;
+        for (int32_t p = 0; p < 4; ++p) {
+            float s = std::sqrt(D[p * 4 + p] - S[p * 4 + p]);
+            D[p * 4 + p] = s;
+            float inv = 1.0f / s;
+            d_inv[p] = inv;
+
+            for (int32_t q = p + 1; q < 4; ++q) {
+                D[p * 4 + q] = (D[p * 4 + q] - S[p * 4 + q]) * inv;
+            }
+            for (int32_t r = p + 1; r < 4; ++r) {
+                float dr = D[p * 4 + r];
+                for (int32_t q = r; q < 4; ++q) {
+                    S[r * 4 + q] += D[p * 4 + q] * dr;
+                }
+            }
+        }
+
+        int32_t j_end = col_end[i];
+        int32_t j_n = i_n + n;
+        for (int32_t j = i + 1; j <= j_end; ++j, j_n += n) {
+            int32_t k_j = row_start[j];
+            if (k_j > i) {
+                continue;
+            }
+
+            std::memset(S, 0, sizeof(S));
+
+            int32_t idx_i = i_n + k_j;
+            int32_t idx_j = j_n + k_j;
+            for (int32_t k = k_j; k < i; ++k, ++idx_i, ++idx_j) {
+                float* Bi = blocks[idx_i];
+                float* Bj = blocks[idx_j];
+                if (!Bi || !Bj) {
+                    continue;
+                }
+                for (int32_t r = 0; r < 16; r += 4) {
+                    for (int32_t p = 0; p < 4; ++p) {
+                        float bip = Bi[r + p];
+                        for (int32_t q = 0; q < 4; ++q) {
+                            S[p * 4 + q] += bip * Bj[r + q];
+                        }
+                    }
+                }
+            }
+
+            float* Bij = blocks[idx_j];
+            if (Bij) {
+                for (int32_t p = 0; p < 4; ++p) {
+                    float inv = d_inv[p];
+                    for (int32_t q = 0; q < 4; ++q) {
+                        Bij[p * 4 + q] = (Bij[p * 4 + q] - S[p * 4 + q]) * inv;
+                    }
+                    for (int32_t r = p + 1; r < 4; ++r) {
+                        float dr = D[p * 4 + r];
+                        for (int32_t q = 0; q < 4; ++q) {
+                            S[r * 4 + q] += dr * Bij[p * 4 + q];
+                        }
+                    }
+                }
+            } else {
+                Bij = lift_field<float*>(self, 0x28);
+                lift_field<float*>(self, 0x28) = Bij + 16;
+                for (int32_t p = 0; p < 4; ++p) {
+                    float inv = d_inv[p];
+                    for (int32_t q = 0; q < 4; ++q) {
+                        Bij[p * 4 + q] = -S[p * 4 + q] * inv;
+                    }
+                    for (int32_t r = p + 1; r < 4; ++r) {
+                        float dr = D[p * 4 + r];
+                        for (int32_t q = 0; q < 4; ++q) {
+                            S[r * 4 + q] += dr * Bij[p * 4 + q];
+                        }
+                    }
+                }
+                blocks[idx_j] = Bij;
+            }
+        }
+
+        i_n += n;
+    }
+}
+} // namespace lift_00800520
