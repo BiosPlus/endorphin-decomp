@@ -5123,3 +5123,24 @@ float fn_007B0ED0(uint32_t a1, uint32_t a2) {
     return result;
 }
 } // namespace lift_007B0ED0
+
+// [0x007B10D0]
+namespace lift_007B10D0 {
+extern uint32_t ext_007B06F0(uint32_t ctx, uint32_t entry, uint32_t out);
+
+// @name tiffDirEntryGetOrWriteValue
+// @summary If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.
+// @field TiffDirEntry +0x04 uint32_t field_04
+// @field TiffDirEntry +0x08 uint32_t field_08
+extern uint32_t fn_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out) {
+    void* e = reinterpret_cast<void*>(static_cast<uintptr_t>(entry));
+    void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(out));
+    uint32_t flag = lift_field<uint32_t>(e, 0x04);
+    if (flag == 1) {
+        lift_field<uint32_t>(o, 0) = lift_field<uint32_t>(e, 0x08);
+        return 1;
+    }
+    uint32_t r = ext_007B06F0(ctx, entry, out);
+    return r != 0 ? 1u : 0u;
+}
+} // namespace lift_007B10D0
