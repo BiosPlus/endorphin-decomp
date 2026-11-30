@@ -1205,3 +1205,62 @@ void fn_004F4750(void* self) {
     }
 }
 } // namespace lift_004F4750
+
+// [0x004F44D0]
+namespace lift_004F44D0 {
+extern int32_t mem_00AD89B4;
+
+extern void __thiscall ext_00472350(void* self);
+extern void __thiscall ext_00666120(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0046F930(void* self);
+
+// @name VMCSModes::EditMode::vfunc_130
+// @class VMCSModes::EditMode
+// @summary Acquires lock/timer guard on +0x08->+0x14, invokes vfunc +0xD4, updates state, and delegates to +0x08->+0x14->+0x34.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void __thiscall fn_004F44D0(void* self, void* arg0) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard = lift_field<void*>(field08, 0x14);
+
+    if (guard != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard, 0x153) = 1;
+            ext_00472350(guard);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* vtable = lift_field<void*>(self, 0x00);
+    auto vfunc_d4 = lift_field<void(__thiscall*)(void*)>(vtable, 0xD4);
+    vfunc_d4(self);
+
+    void* obj38 = lift_field<void*>(lift_field<void*>(self, 0x08), 0x38);
+    ext_00666120(obj38);
+
+    void* globalObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* sub26c = lift_field<void*>(globalObj, 0x26C);
+    lift_field<uint8_t>(sub26c, 0x04) = 1;
+
+    void* target = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), 0x34);
+    void* targetVtable = lift_field<void*>(target, 0x00);
+
+    auto target_vfunc_38 = lift_field<void(__thiscall*)(void*, int32_t)>(targetVtable, 0x38);
+    target_vfunc_38(target, 1);
+
+    auto target_vfunc_f4 = lift_field<void(__thiscall*)(void*, void*)>(lift_field<void*>(target, 0x00), 0xF4);
+    target_vfunc_f4(target, arg0);
+
+    auto target_vfunc_3c = lift_field<void(__thiscall*)(void*)>(lift_field<void*>(target, 0x00), 0x3C);
+    target_vfunc_3c(target);
+
+    if (guard != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard, 0x153) = 0;
+            ext_0046F930(guard);
+        }
+    }
+}
+} // namespace lift_004F44D0
