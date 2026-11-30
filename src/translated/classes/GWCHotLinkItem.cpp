@@ -133,3 +133,60 @@ BOOL fn_006B2EE0(void* self, POINT* pt) {
     return TRUE;
 }
 } // namespace lift_006B2EE0
+
+// [0x006B2E30] GWCHotLinkItem::vfunc_10 (141 bytes)
+namespace lift_006B2E30 {
+// Known callee 0x006ACE20: RectOwner::getClientRect (returns the out RECT; result unused here)
+extern RECT* __thiscall ext_006ACE20(void* self, RECT* out);
+// Known callee 0x006B2D70: Unknown::measureTextIntoRect (out = first stack arg, in = second)
+extern void* __thiscall ext_006B2D70(void* self, RECT* out, const RECT* in);
+// Unlisted callee 0x006ACFB0 (4B); its eax result is forwarded as PostMessageA wParam
+extern uint32_t __thiscall ext_006ACFB0(void* self);
+
+// Win32 IAT slots (called through typed function pointers, see below)
+extern void* mem_00925628; // USER32!PtInRect
+extern void* mem_00925688; // USER32!InvalidateRect
+extern void* mem_0092568C; // USER32!UpdateWindow
+extern void* mem_00924248; // KERNEL32!Sleep
+extern void* mem_00925618; // USER32!PostMessageA
+extern uint32_t mem_00B5D214; // global message id posted via PostMessageA
+
+// @name GWCHotLinkItem::vfunc_10
+// @class GWCHotLinkItem
+// @summary Hit-tests a POINT against the measured text rect; on hit, marks the item, invalidates and updates its owner window, sleeps 200 ms, and posts a message.
+// @field GWCHotLinkItem +0x14 void* field_0x14
+// @field GWCHotLinkItem +0x58 uint8_t field_0x58
+void __thiscall fn_006B2E30(void* self, const POINT* pt) {
+    using PtInRectFn = BOOL(__stdcall*)(const RECT*, LONG, LONG);
+    using InvalidateRectFn = BOOL(__stdcall*)(void*, const RECT*, BOOL);
+    using UpdateWindowFn = BOOL(__stdcall*)(void*);
+    using SleepFn = void(__stdcall*)(DWORD);
+    using PostMessageAFn = BOOL(__stdcall*)(void*, UINT, WPARAM, LPARAM);
+
+    RECT clientRect{};
+    RECT textRect{};
+    ext_006ACE20(self, &clientRect);
+    ext_006B2D70(self, &textRect, &clientRect);
+
+    if ((*reinterpret_cast<PtInRectFn*>(&mem_00925628))(&textRect, pt->x, pt->y) == 0) {
+        return;
+    }
+
+    lift_field<uint8_t>(self, 0x58) = 1;
+    void* owner = lift_field<void*>(self, 0x14);
+    void* hwnd = lift_field<void*>(owner, 0x20);
+    (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
+
+    owner = lift_field<void*>(self, 0x14);
+    hwnd = lift_field<void*>(owner, 0x20);
+    (*reinterpret_cast<UpdateWindowFn*>(&mem_0092568C))(hwnd);
+
+    (*reinterpret_cast<SleepFn*>(&mem_00924248))(200);
+
+    uint32_t result = ext_006ACFB0(self);
+
+    owner = lift_field<void*>(self, 0x14);
+    hwnd = lift_field<void*>(owner, 0x20);
+    (*reinterpret_cast<PostMessageAFn*>(&mem_00925618))(hwnd, mem_00B5D214, static_cast<WPARAM>(result), 0);
+}
+} // namespace lift_006B2E30
