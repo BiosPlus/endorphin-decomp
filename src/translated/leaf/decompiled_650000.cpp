@@ -5194,3 +5194,23 @@ void* fn_0065F310(void* self, uint8_t init, const void* src) {
     return block;
 }
 } // namespace lift_0065F310
+
+// [0x0065F420] sub_0065F420 (31 bytes)
+namespace lift_0065F420 {
+// Known callee 0x0065F310: Matrix4x4Pool::alloc (Allocates a 16-byte-aligned 64-byte 4x4 float matrix from a thread-safe free list, optionally initializing it from a source matrix or to identity.)
+extern void* ext_0065F310(void* self, uint8_t init, const void* src);
+extern uintptr_t mem_00B58FF4;
+
+// @name Matrix4x4Holder::allocFromSource
+// @class Unknown
+// @summary Allocates a pooled 4x4 matrix seeded from *arg (init=1), stores it at this+0, and returns this.
+// @field Unknown +0x00 void* field_0x00
+
+void* fn_0065F420(void* self, void* const* arg) {
+    void** slot = static_cast<void**>(self);
+    const void* src = *arg;
+    void* pool = reinterpret_cast<void*>(mem_00B58FF4);
+    *slot = ext_0065F310(pool, 1, src);
+    return self;
+}
+} // namespace lift_0065F420
