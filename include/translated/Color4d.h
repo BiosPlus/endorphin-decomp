@@ -8,9 +8,9 @@
 // Recovered field layout for Color4d:
 namespace lifted_layout {
 struct Color4d_Fields {
-    // +0x0   double                   r  (evidence: 0x0077FB70, 0x0077FC70)
-    // +0x8   double                   g  (evidence: 0x0077FB70, 0x0077FC70)
-    // +0x10  double                   b  (evidence: 0x0077FB70, 0x0077FC70)
-    // +0x18  double                   a  (evidence: 0x0077FB70, 0x0077FC70)
+    // +0x0   double                   r  (evidence: 0x0077FB70, 0x0077FC70, 0x0077FD70)
+    // +0x8   double                   g  (evidence: 0x0077FB70, 0x0077FC70, 0x0077FD70)
+    // +0x10  double                   b  (evidence: 0x0077FB70, 0x0077FC70, 0x0077FD70)
+    // +0x18  double                   a  (evidence: 0x0077FB70, 0x0077FC70, 0x0077FD70)
 };
 } // namespace lifted_layout

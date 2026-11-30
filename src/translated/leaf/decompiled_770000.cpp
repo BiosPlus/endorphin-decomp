@@ -2306,3 +2306,20 @@ void* __thiscall sub_0077FB70(void* self, double a0, double a1, double a2, doubl
     return self;
 }
 } // namespace lift_0077FB70
+
+// [0x0077FD70] sub_0077FD70 (64 bytes)
+namespace lift_0077FD70 {
+extern void* ext_0077FC70(void* self, double r, double g, double b, double a);
+
+// @name Color4d::copyAndClamp
+// @class Color4d
+// @summary Copies four doubles from a source Color4d, clamps them to [0.0, 1.0] via ext_0077FC70, and returns this.
+// @field Color4d +0x00 double r
+// @field Color4d +0x08 double g
+// @field Color4d +0x10 double b
+// @field Color4d +0x18 double a
+void* fn_0077FD70(void* self, const double* src) {
+    ext_0077FC70(self, src[0], src[1], src[2], src[3]);
+    return self;
+}
+} // namespace lift_0077FD70
