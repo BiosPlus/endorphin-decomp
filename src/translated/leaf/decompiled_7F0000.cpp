@@ -1107,3 +1107,27 @@ int IsIntelCpuWithFeatureBit28(void) {
     return static_cast<int>(edx1 & 0x10000000u);
 }
 } // namespace lift_007F0720
+
+// [0x007F0830] sub_007F0830 (43 bytes)
+namespace lift_007F0830 {
+#if (defined(__GNUC__) || defined(__clang__)) && (defined(__i386__) || defined(__x86_64__))
+#endif
+
+// Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
+extern int ext_007F0720();
+
+// @name IntelInitialApicIdFromCpuid
+// @summary If IsIntelCpuWithFeatureBit28() is nonzero, returns the initial APIC ID (CPUID leaf 1 EBX bits 31..24); otherwise returns 0xFF.
+int fn_007F0830() {
+    if (ext_007F0720() == 0) {
+        return 0xFF;
+    }
+#if (defined(__GNUC__) || defined(__clang__)) && (defined(__i386__) || defined(__x86_64__))
+    unsigned int eax = 0, ebx = 0, ecx = 0, edx = 0;
+    __get_cpuid(1, &eax, &ebx, &ecx, &edx);
+    return static_cast<int>(ebx >> 24);
+#else
+    return 0;
+#endif
+}
+} // namespace lift_007F0830
