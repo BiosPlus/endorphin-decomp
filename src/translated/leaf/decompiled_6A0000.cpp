@@ -3766,3 +3766,22 @@ extern void __thiscall fn_006A93A0(void* self, uint8_t enable) {
     send_msg(tt_hwnd, 0x404, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ti)));
 }
 } // namespace lift_006A93A0
+
+// [0x006A7CA0]
+namespace lift_006A7CA0 {
+// @name setColorFromRgb
+// @summary Converts an RGB color to HSL and back to packed RGB, storing it at +0x184.
+// @field unknown +0x184 int32_t field_0x184
+
+
+extern void __cdecl ext_006B1510(uint32_t rgb, double* h, double* s, double* l);
+extern int32_t __cdecl ext_006B13F0(double h, double s, double l);
+
+void __thiscall sub_006A7CA0(void* self, uint32_t rgb) {
+    double h = 0.0;
+    double s = 0.0;
+    double l = 0.0;
+    ext_006B1510(rgb, &h, &s, &l);
+    *reinterpret_cast<int32_t*>(reinterpret_cast<uintptr_t>(self) + 0x184) = ext_006B13F0(h, s, l);
+}
+} // namespace lift_006A7CA0
