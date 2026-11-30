@@ -4842,3 +4842,60 @@ extern int32_t __cdecl fn_007BF390(void* stream, const uint8_t* src, int32_t cou
     return 1;
 }
 } // namespace lift_007BF390
+
+// [0x007BCBC0]
+namespace lift_007BCBC0 {
+extern uint32_t ext_0079B850(void* a1);
+
+// @name writeStreamRgb24
+// @summary Converts and writes 32-bit pixel data as 24-bit big-endian RGB bytes into a buffered stream.
+// @field Stream +0x1CC void* field_0x1CC
+// @field Stream +0x1DC int32_t field_0x1DC
+// @field Stream +0x1E0 uint8_t* field_0x1E0
+// @field Stream +0x1E4 int32_t field_0x1E4
+extern int32_t fn_007BCBC0(void* a1, void* a2, int32_t a3) {
+    uint8_t* stream = static_cast<uint8_t*>(a1);
+    uint8_t* conv = lift_field<uint8_t*>(stream, 0x1CC);
+
+    int32_t count = a3 / lift_field<int32_t>(conv, 0x08);
+    const uint32_t* src;
+    if (lift_field<uint32_t>(conv, 0x00) == 2) {
+        src = static_cast<const uint32_t*>(a2);
+    } else {
+        src = lift_field<const uint32_t*>(conv, 0x0C);
+        using ConvertFn = void(__cdecl*)(void*, void*, int32_t);
+        auto convert = lift_field<ConvertFn>(conv, 0x14);
+        convert(conv, a2, count);
+    }
+
+    int32_t cap = lift_field<int32_t>(stream, 0x1DC);
+    int32_t used = lift_field<int32_t>(stream, 0x1E4);
+    uint8_t* dst = lift_field<uint8_t*>(stream, 0x1E0);
+    int32_t rem = cap - used;
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (rem < 3) {
+            lift_field<uint8_t*>(stream, 0x1E0) = dst;
+            lift_field<int32_t>(stream, 0x1E4) = lift_field<int32_t>(stream, 0x1DC) - rem;
+            if (ext_0079B850(stream) == 0) {
+                return -1;
+            }
+            cap = lift_field<int32_t>(stream, 0x1DC);
+            used = lift_field<int32_t>(stream, 0x1E4);
+            dst = lift_field<uint8_t*>(stream, 0x1E0);
+            rem = cap - used;
+        }
+
+        uint32_t val = *src++;
+        dst[0] = static_cast<uint8_t>(val >> 16);
+        dst[1] = static_cast<uint8_t>(val >> 8);
+        dst[2] = static_cast<uint8_t>(val);
+        dst += 3;
+        rem -= 3;
+    }
+
+    lift_field<uint8_t*>(stream, 0x1E0) = dst;
+    lift_field<int32_t>(stream, 0x1E4) = lift_field<int32_t>(stream, 0x1DC) - rem;
+    return 0;
+}
+} // namespace lift_007BCBC0
