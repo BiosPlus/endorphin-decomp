@@ -53,3 +53,40 @@ void* __thiscall fn_0055D680(void* self, uint8_t flags) {
     return self;
 }
 } // namespace lift_0055D680
+
+// [0x00494C70]
+namespace lift_00494C70 {
+// @name Loader<NMData::CameraData>::vfunc_1
+// @class Loader<NMData::CameraData>
+// @summary Resolves two optional named entries into an arg, normalizing known sentinels, then forwards to target's vfunc 0x54.
+// @field Loader<NMData::CameraData> +0x00 void* vtable
+// @field Loader<NMData::CameraData> +0x04 void* target
+// @field Loader<NMData::CameraData> +0x08 void* field_0x08
+// @field Loader<NMData::CameraData> +0x0C void* field_0x0C
+
+extern unsigned int ext_0063F530(void* p, int a, int b);
+
+static unsigned int normalize_0x00494C70(unsigned int v) {
+    if (v == 0xB53A34u || v == 0xB53B30u || v == 0xB53AB0u ||
+        v == 0xB53A70u || v == 0xB53AF0u) {
+        return 0xB53B30u;
+    }
+    return v;
+}
+
+unsigned int fn_00494C70(void* self, unsigned int arg) {
+    char* base = reinterpret_cast<char*>(self);
+    void* p8 = *reinterpret_cast<void**>(base + 0x8);
+    if (p8) {
+        arg = normalize_0x00494C70(ext_0063F530(p8, 0, 1));
+    }
+    void* pC = *reinterpret_cast<void**>(base + 0xC);
+    if (pC) {
+        arg = normalize_0x00494C70(ext_0063F530(pC, 0, 1));
+    }
+    void* target = *reinterpret_cast<void**>(base + 0x4);
+    void** vt = *reinterpret_cast<void***>(target);
+    using Fn = unsigned int (__thiscall *)(void*, unsigned int);
+    return reinterpret_cast<Fn>(vt[0x54 / 4])(target, arg);
+}
+} // namespace lift_00494C70

@@ -10,6 +10,10 @@
 // Recovered field layout for Loader<NMData::CameraData>:
 namespace lifted_layout {
 struct Loader_NMData_CameraData__Fields {
-    // +0x0   void* field_0x00 (vtable pointer)  (evidence: 0x0055D680)
+    // +0x0   void* field_0x00 (vtable pointer)  (evidence: 0x0055D680) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00494C70) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    target  (evidence: 0x00494C70)
+    // +0x8   void*                    field_0x08  (evidence: 0x00494C70)
+    // +0xC   void*                    field_0x0C  (evidence: 0x00494C70)
 };
 } // namespace lifted_layout
