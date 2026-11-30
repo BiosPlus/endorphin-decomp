@@ -6029,3 +6029,89 @@ void __thiscall fn_00712960(void* self, uint32_t arg1, uint32_t arg2) {
     ext_006FA950(self, value, flagBit);
 }
 } // namespace lift_00712960
+
+// [0x00712160]
+namespace lift_00712160 {
+// @name getActiveEntryField18
+// @summary Returns field +0x18 of the active accepting entry (or self) unless bit 3 of +0x34 is set, in which case it returns 0.
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x18 uint32_t field_0x18
+
+
+extern uint32_t mem_00B5F1F8;
+extern uint32_t mem_00B5E400;
+
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+
+uint32_t __thiscall fn_00712160(void* self) {
+    if ((lift_field<uint32_t>(self, 0x34) & 0x8u) != 0u) {
+        return 0;
+    }
+
+    uint32_t idx = mem_00B5F1F8;
+    if (idx != 0xFFFFFFFFu && idx != mem_00B5E400) {
+        uint32_t entry_c = ext_006FC6E0(idx);
+        void* accepting = ext_006FA5A0(self, entry_c);
+        return lift_field<uint32_t>(accepting, 0x18);
+    }
+
+    return lift_field<uint32_t>(self, 0x18);
+}
+} // namespace lift_00712160
+
+// [0x007120B0]
+namespace lift_007120B0 {
+extern uint32_t __fastcall ext_00711DB0(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* ext_006FA5A0(void* self, uint32_t arg);
+extern int32_t mem_00B5F1F8;
+extern int32_t mem_00B5E400;
+
+// @name resolveLinkedNode_007120B0
+// @class Unknown
+// @summary If self's type is 0x11, resolves a keyed or direct list node and returns its +0x04 payload; otherwise returns self.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+void* __thiscall fn_007120B0(void* self) {
+    if (ext_00711DB0(self) != 0x11u) {
+        return self;
+    }
+    if (self == nullptr) {
+        return nullptr;
+    }
+
+    int32_t key = mem_00B5F1F8;
+    int32_t count = 0;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(self, ext_006FC6E0(static_cast<uint32_t>(key)));
+        count = lift_field<int32_t>(entry, 0x14);
+        key = mem_00B5F1F8;
+    } else {
+        count = lift_field<int32_t>(self, 0x14);
+    }
+
+    if (count <= 0) {
+        return nullptr;
+    }
+
+    void* list_head = nullptr;
+    if (key != -1 && key != mem_00B5E400) {
+        void* entry = ext_006FA5A0(self, ext_006FC6E0(static_cast<uint32_t>(key)));
+        list_head = lift_field<void*>(entry, 0x10);
+    } else {
+        list_head = lift_field<void*>(self, 0x10);
+    }
+
+    void* node = lift_field<void*>(list_head, 0x04);
+    if (node == nullptr) {
+        return nullptr;
+    }
+    if (lift_field<uint32_t>(node, 0x00) != lift_field<uint32_t>(list_head, 0x00)) {
+        return nullptr;
+    }
+    return lift_field<void*>(node, 0x04);
+}
+} // namespace lift_007120B0
