@@ -1798,3 +1798,60 @@ void fn_004DE180(void* self) {
     *reinterpret_cast<int32_t*>(base + 0x9D0) = result;
 }
 } // namespace lift_004DE180
+
+// [0x004D0050] sub_004D0050 (166 bytes)
+namespace lift_004D0050 {
+// MSVC std::string::clear (MSVCP80) is reached through the IAT slot at mem_00924EA8.
+extern uint32_t mem_00924EA8;
+
+// @name Unknown::resetStringTablesAndFloats_004D0050
+// @class Unknown
+// @summary Resets header fields, clears four inline std::string slots and seven 0x54-byte records (string + 14 floats) to zero.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 std::string field_0x34
+// @field Unknown +0x50 std::string field_0x50
+// @field Unknown +0x6c std::string field_0x6c
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x89 uint8_t field_0x89
+// @field Unknown +0x8a uint8_t field_0x8a
+// @field Unknown +0x8b uint8_t field_0x8b
+// @field Unknown +0x8c uint8_t field_0x8c
+// @field Unknown +0x8d uint8_t field_0x8d
+// @field Unknown +0x90 std::string field_0x90_record[7] (stride 0x54, record 0 shown; records 1..6 at +0xe4..+0x2dc)
+// @field Unknown +0xac float field_0xac_record (record 0; 14 zeroed floats at +0xac..+0xe0, stride 0x54)
+void fn_004D0050(void* self) {
+    using ClearFn = void(__thiscall*)(void*);
+    auto clear_str = reinterpret_cast<ClearFn>(mem_00924EA8);
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint8_t>(base, 0x8d) = 0;
+    lift_field<int32_t>(base, 0x00) = 1;
+    lift_field<uint32_t>(base, 0x04) = 0;
+    lift_field<uint8_t>(base, 0x0c) = 1;
+    lift_field<int32_t>(base, 0x08) = 1;
+    lift_field<int32_t>(base, 0x10) = 0x140;
+    lift_field<int32_t>(base, 0x14) = 0xf0;
+    lift_field<uint8_t>(base, 0x8c) = 0;
+
+    // Four inline std::string slots at +0x18, stride 0x1c, each with a flag byte at +0x88+i.
+    for (int i = 0; i < 4; ++i) {
+        lift_field<uint8_t>(base, 0x88 + i) = 0;
+        clear_str(base + 0x18 + i * 0x1c);
+    }
+
+    // Seven records at +0x90, stride 0x54: std::string at record+0x00, 14 floats at record+0x1c..+0x50.
+    for (int k = 0; k < 7; ++k) {
+        uint8_t* rec = base + 0x90 + k * 0x54;
+        clear_str(rec);
+        for (int j = 0; j < 14; ++j) {
+            lift_field<float>(rec, 0x1c + j * 4) = 0.0f;
+        }
+    }
+}
+} // namespace lift_004D0050
