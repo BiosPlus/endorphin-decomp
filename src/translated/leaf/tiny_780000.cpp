@@ -547,3 +547,15 @@ uint8_t fn_00783650(void* self) {
     return static_cast<uint8_t>((flags >> 4) & 1u);
 }
 } // namespace lift_00783650
+
+// [0x0078D4B0] sub_0078D4B0 (16 bytes)
+namespace lift_0078D4B0 {
+// @name Unknown::getStride24EntryField0
+// @class Unknown
+// @summary Returns the uint32_t at offset +0x00 of the 24-byte element at index in the array starting at this+0x00.
+// @field Unknown +0x00 uint32_t field_0x00
+uint32_t __thiscall fn_0078D4B0(void* self, uint32_t index) {
+    const ptrdiff_t byte_offset = static_cast<ptrdiff_t>(static_cast<int32_t>(index * 24u));
+    return lift_field<uint32_t>(self, byte_offset);
+}
+} // namespace lift_0078D4B0
