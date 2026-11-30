@@ -5581,3 +5581,61 @@ void __thiscall fn_00483490(void* self, void* node)
     }
 }
 } // namespace lift_00483490
+
+// [0x0048B4C0] sub_0048B4C0 (191 bytes)
+namespace lift_0048B4C0 {
+// Known callee 0x0048A120: walks 8-byte entries [begin,end) dispatching virtual slot 0x78.
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (free).
+extern void ext_006A5C5C(void* p);
+// IAT slot: std::basic_string<char> destructor.
+extern uint32_t mem_00924FF4;
+
+// @name ContainerBase::releaseBuffers
+// @class ContainerBase
+// @summary Destructor body: notifies the owned object, frees three internal buffers, then destroys the base std::string.
+// @field ContainerBase +0x28 void* bufA_begin
+// @field ContainerBase +0x2c void* bufA_end
+// @field ContainerBase +0x30 void* bufA_cap
+// @field ContainerBase +0x34 uint32_t field_0x34
+// @field ContainerBase +0x38 uint8_t* bufB_begin
+// @field ContainerBase +0x3c uint8_t* bufB_end
+// @field ContainerBase +0x40 void* bufB_cap
+// @field ContainerBase +0x48 void* bufC_begin
+// @field ContainerBase +0x4c void* bufC_end
+// @field ContainerBase +0x50 void* bufC_cap
+// @field ContainerBase +0x54 uint32_t field_0x54
+// @field ContainerBase +0x58 void* owner
+void fn_0048B4C0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    auto f = [s](uint32_t off) -> void*& { return *reinterpret_cast<void**>(s + off); };
+
+    uint8_t* entry = s + 0x54;
+    if (f(0x58)) {
+        void* obj = f(0x58);
+        void** vt = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4])(obj, entry);
+    }
+
+    if (f(0x48)) ext_006A5C5C(f(0x48));
+    f(0x48) = nullptr;
+    f(0x4c) = nullptr;
+    f(0x50) = nullptr;
+
+    uint8_t* b = s + 0x34;
+    if (*reinterpret_cast<void**>(b + 4)) {
+        ext_0048A120(*reinterpret_cast<uint8_t**>(b + 4), *reinterpret_cast<uint8_t**>(b + 8));
+        ext_006A5C5C(*reinterpret_cast<void**>(b + 4));
+    }
+    *reinterpret_cast<void**>(b + 4) = nullptr;
+    *reinterpret_cast<void**>(b + 8) = nullptr;
+    *reinterpret_cast<void**>(b + 0xc) = nullptr;
+
+    if (f(0x28)) ext_006A5C5C(f(0x28));
+    f(0x28) = nullptr;
+    f(0x2c) = nullptr;
+    f(0x30) = nullptr;
+
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(self);
+}
+} // namespace lift_0048B4C0

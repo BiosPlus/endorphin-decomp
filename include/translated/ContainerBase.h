@@ -10,5 +10,17 @@ namespace lifted_layout {
 struct ContainerBase_Fields {
     // +0x8   uint8_t*                 begin  (evidence: 0x00699360)
     // +0xC   uint8_t*                 end  (evidence: 0x00699360)
+    // +0x28  void*                    bufA_begin  (evidence: 0x0048B4C0)
+    // +0x2C  void*                    bufA_end  (evidence: 0x0048B4C0)
+    // +0x30  void*                    bufA_cap  (evidence: 0x0048B4C0)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0048B4C0)
+    // +0x38  uint8_t*                 bufB_begin  (evidence: 0x0048B4C0)
+    // +0x3C  uint8_t*                 bufB_end  (evidence: 0x0048B4C0)
+    // +0x40  void*                    bufB_cap  (evidence: 0x0048B4C0)
+    // +0x48  void*                    bufC_begin  (evidence: 0x0048B4C0)
+    // +0x4C  void*                    bufC_end  (evidence: 0x0048B4C0)
+    // +0x50  void*                    bufC_cap  (evidence: 0x0048B4C0)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x0048B4C0)
+    // +0x58  void*                    owner  (evidence: 0x0048B4C0)
 };
 } // namespace lifted_layout
