@@ -3121,3 +3121,128 @@ uint8_t __thiscall sub_00725340(void* self, uint32_t end_offset, uint32_t* out_a
     return ok;
 }
 } // namespace lift_00725340
+
+// [0x0072D520] sub_0072D520 (256 bytes)
+namespace lift_0072D520 {
+void* __thiscall ext_0072CF30(void* self, DWORD arg1);
+void __thiscall ext_00782D00(void* self, DWORD arg);
+void* __thiscall ext_006B9D10(void* self);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+// @name Unknown::initComposite_0072D520
+// @class Unknown
+// @summary Constructs a composite object: initializes base via 0x0072CF30, stores arg2 at +0xB0, initializes four 0x14-byte sub-objects, two string/object members, a container at +0x1B8, sets vtable 0x00996B38 and flag bytes, and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 DWORD field_0xB0
+// @field Unknown +0xB4 uint32_t field_0xB4
+// @field Unknown +0xB8 uint8_t field_0xB8
+// @field Unknown +0xC9 uint8_t field_0xC9
+// @field Unknown +0xCC uint8_t field_0xCC
+// @field Unknown +0xDD uint8_t field_0xDD
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0xF1 uint8_t field_0xF1
+// @field Unknown +0xF4 uint8_t field_0xF4
+// @field Unknown +0x105 uint8_t field_0x105
+// @field Unknown +0x108 uint8_t field_0x108
+// @field Unknown +0x10C uint8_t field_0x10C
+// @field Unknown +0x158 uint8_t field_0x158
+// @field Unknown +0x1B8 uint8_t field_0x1B8
+void* __thiscall fn_0072D520(void* self, DWORD arg1, DWORD arg2) {
+    ext_0072CF30(self, arg1);
+
+    lift_field<DWORD>(self, 0xB0) = arg2;
+    lift_field<uint32_t>(self, 0xAC) = 0;
+    lift_field<uint32_t>(self, 0xB4) = 0;
+
+    static constexpr uint32_t kSubOffsets[] = {0xB8, 0xCC, 0xE0, 0xF4};
+    for (uint32_t offset : kSubOffsets) {
+        ext_00782D00(static_cast<uint8_t*>(self) + offset, 0x14);
+    }
+
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x10C);
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x158);
+
+    void* container = static_cast<uint8_t*>(self) + 0x1B8;
+    ext_006D2130(container, 0x10, 4);
+    lift_field<uint8_t*>(container, 0x14) = static_cast<uint8_t*>(container) + 0x10;
+
+    lift_field<uint32_t>(self, 0) = 0x00996B38;
+    lift_field<uint8_t>(self, 0xC9) = 1;
+    lift_field<uint8_t>(self, 0xDD) = 1;
+    lift_field<uint8_t>(self, 0xF1) = 1;
+    lift_field<uint8_t>(self, 0x105) = 1;
+    lift_field<uint8_t>(self, 0x108) = 0;
+    return self;
+}
+} // namespace lift_0072D520
+
+// [0x00725840]
+namespace lift_00725840 {
+// @name Unknown::writeHeaderAndFooter_00725840
+// @class Unknown
+// @summary Aligns stream to 16 bytes, writes a 128-byte header and 16-byte footer, and checks for stream errors.
+// @field Unknown +0x10 void* stream
+// @field Unknown +0x16 uint8_t swapEndian
+// @field Unknown +0xEF0 void* errorHandler
+
+
+extern void* ext_006E7440(void* self, uint32_t index);
+extern uint8_t mem_00AACB3C[16];
+
+static inline uint32_t bswap32(uint32_t v) {
+    return ((v & 0x000000FFu) << 24) |
+           ((v & 0x0000FF00u) << 8)  |
+           ((v & 0x00FF0000u) >> 8)  |
+           ((v & 0xFF000000u) >> 24);
+}
+
+extern uint8_t __thiscall fn_00725840(void* self, uint32_t arg1, uint32_t arg2) {
+    uint32_t buf[32] = {};
+    void* stream = lift_field<void*>(self, 0x10);
+
+    using GetPosFn = uint32_t (__thiscall*)(void*);
+    using WriteFn = uint32_t (__thiscall*)(void*, const void*, uint32_t);
+    using GetErrFn = uint32_t (__thiscall*)(void*);
+
+    auto vtbl = *reinterpret_cast<void***>(stream);
+    uint32_t pos = reinterpret_cast<GetPosFn>(vtbl[0x24 / 4])(stream);
+
+    uint32_t padLen = 0x10 - (pos & 0xF);
+    if (padLen != 0) {
+        uint32_t pad[4] = {};
+        uint32_t written = reinterpret_cast<WriteFn>(vtbl[0x1C / 4])(stream, pad, padLen);
+        if (written != padLen) {
+            return 0;
+        }
+    }
+
+    if (arg1 > 0 && arg1 < pos) {
+        buf[0] = (padLen - arg1) + pos;
+    }
+    buf[1] = arg2;
+
+    if (lift_field<uint8_t>(self, 0x16) != 0) {
+        buf[0] = bswap32(buf[0]);
+        buf[1] = bswap32(buf[1]);
+    }
+
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<WriteFn>(vtbl[0x1C / 4])(stream, buf, 0x80);
+
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<WriteFn>(vtbl[0x1C / 4])(stream, mem_00AACB3C, 0x10);
+
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    uint32_t err = reinterpret_cast<GetErrFn>(vtbl[0x30 / 4])(stream);
+    if (err != 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0xEF0, 0xB);
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_00725840
