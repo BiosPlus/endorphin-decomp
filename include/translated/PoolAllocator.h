@@ -8,20 +8,28 @@
 // Recovered field layout for PoolAllocator:
 namespace lifted_layout {
 struct PoolAllocator_Fields {
-    // +0x0   void*                    criticalSection  (evidence: 0x0078CE20, 0x0078D130)
+    // +0x0   void*                    criticalSection  (evidence: 0x0078CE20, 0x0078D130) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    lockPtr  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    buckets  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   buckets  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   freeLists  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 bucketBound  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 capacity  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 maxBlockSize  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 bucketCount  (evidence: 0x0078CE20)
     // +0x10  uint32_t                 bucketShift  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 granuleShift  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 shiftBits  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x10
-    // +0x14  uint32_t                 lowBitMask  (evidence: 0x0078CE20)
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x0078CE20)
+    // +0x14  uint32_t                 alignMask  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 lowBitMask  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 alignShift  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 memoryLimit  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x1C
     // +0x20  uint32_t                 allocatedBytes  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 totalBytes  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x20
+    // +0x24  uint32_t                 allocCount  (evidence: 0x0078CF70) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 allocationCount  (evidence: 0x0078D130) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0078CE20) // CONFLICT: multiple definitions at +0x24
 };

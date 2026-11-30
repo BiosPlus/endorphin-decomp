@@ -5134,3 +5134,102 @@ double __thiscall fn_0078C6F0(void* self, int32_t index, uint8_t flag) {
     return r;
 }
 } // namespace lift_0078C6F0
+
+// [0x0078CF70] sub_0078CF70 (336 bytes)
+namespace lift_0078CF70 {
+// Known callee 0x0078D1C0: makeLowBitMask (Returns a 32-bit value with bits 0..n-1 set (n = stack argument); x86 shift count is masked to 5 bits, so bit index wraps modulo 32.)
+extern uint32_t ext_0078D1C0(int32_t n);
+extern void* mem_009242E0;  // KERNEL32!EnterCriticalSection IAT slot
+extern void* mem_009241BC;  // KERNEL32!LeaveCriticalSection IAT slot
+
+namespace {
+
+using StdcallVoidFn = void(__stdcall*)(void*);
+
+inline void enter_cs(void* cs) {
+    (*reinterpret_cast<StdcallVoidFn*>(&mem_009242E0))(cs);
+}
+
+inline void leave_cs(void* cs) {
+    (*reinterpret_cast<StdcallVoidFn*>(&mem_009241BC))(cs);
+}
+
+// Computes the padding byte needed so that (user + pad) is aligned to 1 << s.
+// Returns 0 when user is already aligned against the low-bit mask.
+inline uint8_t align_pad(uint32_t user, uint32_t s) {
+    const uint32_t shift = s & 31u;
+    const uint32_t low_mask = ext_0078D1C0(static_cast<int32_t>(s));
+    if ((user & low_mask) == 0) {
+        return 0;
+    }
+    const uint8_t next = static_cast<uint8_t>(((user >> shift) + 1u) << shift);
+    return static_cast<uint8_t>(next - static_cast<uint8_t>(user));
+}
+
+}  // namespace
+
+// @name PoolAllocator::AllocAligned
+// @class PoolAllocator
+// @summary Critical-section-guarded aligned allocation: pops a block from a per-bucket free list, otherwise takes memory from a backing allocator (vtable slot 1); writes a size/pad header before the returned pointer.
+// @field PoolAllocator +0x00 void* lockPtr
+// @field PoolAllocator +0x04 void** freeLists
+// @field PoolAllocator +0x08 uint32_t bucketBound
+// @field PoolAllocator +0x10 uint32_t granuleShift
+// @field PoolAllocator +0x14 uint32_t alignMask
+// @field PoolAllocator +0x18 uint32_t alignShift
+// @field PoolAllocator +0x20 uint32_t totalBytes
+// @field PoolAllocator +0x24 uint32_t allocCount
+void* fn_0078CF70(void* self, void* allocator, uint32_t size) {
+    const uint32_t align_shift = lift_field<uint32_t>(self, 0x18);
+    const uint32_t granule_shift = lift_field<uint32_t>(self, 0x10) & 31u;
+    const uint32_t align_mask = lift_field<uint32_t>(self, 0x14);
+
+    // Round the request (plus alignment slack and an 8-byte header) up to a granule count.
+    const uint32_t total = ((1u << (align_shift & 31u)) - 1u) + size + 8u;
+    uint32_t idx = total >> granule_shift;
+    if ((total & align_mask) != 0) {
+        idx += 1u;
+    }
+    const uint32_t bytes = idx << granule_shift;
+
+    void* lock = lift_field<void*>(self, 0x00);
+    enter_cs(lock);
+
+    void** free_lists = lift_field<void**>(self, 0x04);
+    const uint32_t bucket_bound = lift_field<uint32_t>(self, 0x08);
+
+    if (free_lists != nullptr && bytes >= 8u && bytes < bucket_bound) {
+        void* node = free_lists[idx];
+        if (node != nullptr) {
+            free_lists[idx] = *static_cast<void**>(node);
+            const uint32_t user = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node) + 8u);
+            const uint8_t pad = align_pad(user, align_shift);
+            uint8_t* block = static_cast<uint8_t*>(node) + pad;
+            *reinterpret_cast<uint32_t*>(block) = bytes;
+            block[4] = pad;
+            leave_cs(lock);
+            return block + 8;
+        }
+    }
+
+    leave_cs(lock);
+
+    // Slow path: obtain raw memory from the backing allocator (vtable slot 1, thiscall, one arg).
+    void** vtbl = *static_cast<void***>(allocator);
+    auto alloc_fn = reinterpret_cast<void* (*)(void*, uint32_t)>(vtbl[1]);
+    void* raw = alloc_fn(allocator, bytes);
+    if (raw == nullptr) {
+        return nullptr;
+    }
+
+    lift_field<uint32_t>(self, 0x20) += bytes;
+    lift_field<uint32_t>(self, 0x24) += 1u;
+
+    const uint32_t user = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(raw) + 8u);
+    const uint8_t pad = align_pad(user, align_shift);
+    uint8_t* block = static_cast<uint8_t*>(raw) + pad;
+    *reinterpret_cast<uint32_t*>(block) = bytes;
+    block[4] = pad;
+    return block + 8;
+}
+} // namespace lift_0078CF70
