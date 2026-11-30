@@ -124,3 +124,77 @@ void fn_00416680(void* self, uint8_t* arg) {
     ext_006A61C6(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), &rc, scaled);
 }
 } // namespace lift_00416680
+
+// [0x00416520] CEnTabCtrl::vfunc_83 (340 bytes)
+namespace lift_00416520 {
+// Lifted callee 0x006A6004: thunk_MFC80_ord_2367 (CDC::FromHandle-style: HDC -> CDC*).
+extern void* ext_006A6004(uint32_t hdc);
+// Lifted callee 0x00415E30: ScaleRgbBytesClamped(packed, scale).
+extern uint32_t ext_00415E30(uint32_t packed, float scale_in);
+// Lifted callee 0x00415D50: ScaleRgbByFactor_00415D50(packed, factor).
+extern uint32_t ext_00415D50(uint32_t packed, float factor);
+// Lifted callee 0x006A6172: thunk_MFC80_ord_2264 (CDC::FillSolidRect(const RECT*, COLORREF), thiscall on the CDC).
+extern void ext_006A6172(void* self, RECT* rc, uint32_t value);
+// IAT slots (USER32 imports) and globals.
+extern int mem_00925694;   // IAT slot: USER32!SendMessageA
+extern int mem_00925670;   // IAT slot: USER32!CopyRect
+extern int mem_00AC9CD8;   // global flag word
+extern float mem_0092C8CC; // 1.5f
+extern float mem_0092C8C4; // 0.75f
+
+// @name CEnTabCtrl::vfunc_83
+// @class CEnTabCtrl
+// @summary Owner-draw helper for a tab item: queries the selected tab via TCM_GETCURSEL, copies the item rect, derives two scaled colors through the packed-RGB helpers, and paints the tab border/highlight lines through the item's CDC.
+// @field CEnTabCtrl +0x20 HWND field_0x20
+void fn_00416520(void* self, void* item) {
+    // Stack-frame layout of the original function is folded into locals; the
+    // rectangle copy lives in `rc`, and the four-DWORD rect pointed at by the
+    // FillSolidRect calls is `fill`.
+    const HWND hwnd = lift_field<HWND>(self, 0x20);
+    using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+    using CopyRectFn = BOOL(__stdcall*)(RECT*, const RECT*);
+    using VFn = int32_t(__thiscall*)(void*, int32_t);
+
+    // TCM_GETCURSEL = 0x130B
+    const LRESULT sel = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925694)))(hwnd, 0x130B, 0, 0);
+    const uint32_t flags = static_cast<uint32_t>(mem_00AC9CD8);
+    const uint32_t ebp = flags & 0x10;
+    const int32_t selected = (lift_field<int32_t>(item, 0x08) == static_cast<int32_t>(sel)) ? 1 : 0;
+
+    RECT rc{};
+    reinterpret_cast<CopyRectFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925670)))(
+        &rc, &lift_field<RECT>(item, 0x1c));
+
+    void* dc = ext_006A6004(lift_field<uint32_t>(item, 0x18));
+
+    // Virtual slot at byte offset 0x150 (method index 84) on self's vtable.
+    void** vtbl = lift_field<void**>(self, 0);
+    auto vfn = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x150));
+    const int32_t v = vfn(self, selected);
+
+    // First scale (1.5) result is computed but not consumed by the original.
+    (void)ext_00415E30(static_cast<uint32_t>(v), mem_0092C8CC);
+    const uint32_t color = ext_00415D50(static_cast<uint32_t>(v), mem_0092C8C4);
+
+    const int32_t top_m2 = rc.top - 2;
+    const int32_t x_adj = rc.right + (selected ? -1 : 2);
+
+    RECT fill{};
+    if (selected == 0 && ebp == 0) {
+        fill.left = rc.left;
+        fill.top = top_m2;
+        fill.right = x_adj;
+        fill.bottom = top_m2 - 1;
+        ext_006A6172(dc, &fill, color);
+        return;
+    }
+
+    // Path B: two overlapping fills.
+    RECT first{ rc.left, top_m2, x_adj, top_m2 + 1 };
+    ext_006A6172(dc, &first, color);
+
+    RECT second{ rc.left, rc.top, rc.right, rc.bottom };
+    ext_006A6172(dc, &second, color);
+    (void)item;
+}
+} // namespace lift_00416520
