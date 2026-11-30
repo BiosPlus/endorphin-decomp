@@ -8568,3 +8568,77 @@ void** __cdecl sub_0060A240(void** first, void** last) {
     return result + 1;
 }
 } // namespace lift_0060A240
+
+// [0x0060CFC0] sub_0060CFC0 (354 bytes)
+namespace lift_0060CFC0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT thunk)
+extern void* ext_006A6E9E(void* obj, ptrdiff_t vfdelta, const void* src_type, const void* dst_type, int is_reference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk; operator new(size))
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0060BBA0: CopyCtor_0060BBA0 (thiscall copy constructor)
+extern void* ext_0060BBA0(void* self, const void* other);
+// Known callee 0x0060C130: sub_0060C130 (auto-lifted clone of 0x0041CDA0; returns dst)
+extern void* ext_0060C130(void* dst);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (returns self)
+extern void* ext_00403560(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// Known callee 0x0060CCC0: Unknown::constructDerivedEffector (thiscall; returns this)
+extern void* ext_0060CCC0(void* self);
+
+extern const char mem_00A93768[];   // RTTI type descriptor (cast source type)
+extern const char mem_00A94EC4[];   // RTTI type descriptor (cast target type)
+extern const char mem_009721BC[];   // vtable for the constructed object
+extern const char mem_0092F9D4[];   // message prefix literal
+extern const char mem_009D47A4[];   // _ThrowInfo for the thrown exception
+extern void* mem_00924FE4;          // MSVCP80 IAT slot: basic_string(const char*) ctor
+extern void* mem_00924FD0;          // MSVCP80 IAT slot: operator+(string, string)
+
+// @name CastCloneOrConstruct_0060CFC0
+// @class Unknown
+// @summary If src is non-null, dynamic-cast it to the target type and build a 0x64-byte copy of it (vtable 0x009721BC, copy ctor 0x0060BBA0 plus float +0x5C and dword +0x60), or throw a string exception carrying the type name if the cast fails. A null src builds a default 0x64-byte object via ext_0060CCC0.
+// @field Unknown +0x00 const void* field_0x00
+// @field Unknown +0x5C float field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+void* fn_0060CFC0(void* src) {
+    if (src != nullptr) {
+        void* obj = ext_006A6E9E(src, 0, mem_00A93768, mem_00A94EC4, 0);
+        if (obj != nullptr) {
+            void* mem = ext_006A5C62(0x64);
+            if (mem == nullptr) {
+                return nullptr;
+            }
+            ext_0060BBA0(mem, obj);
+            *reinterpret_cast<const void**>(mem) = static_cast<const void*>(mem_009721BC);
+            *reinterpret_cast<float*>(static_cast<unsigned char*>(mem) + 0x5C) =
+                *reinterpret_cast<const float*>(static_cast<const unsigned char*>(obj) + 0x5C);
+            *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(mem) + 0x60) =
+                *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(obj) + 0x60);
+            return mem;
+        }
+
+        // Cast failed: build "<prefix><type name>" and throw it.
+        alignas(8) unsigned char name_buf[0x20];
+        alignas(8) unsigned char lit_buf[0x20];
+        alignas(8) unsigned char msg_buf[0x20];
+        alignas(8) unsigned char exc_buf[0x20];
+
+        void* name = ext_0060C130(name_buf);
+        using CtorFn = void* (*)(void* self, const char* s);
+        (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(lit_buf, mem_0092F9D4);
+        using PlusFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+        void* msg = (*reinterpret_cast<PlusFn*>(&mem_00924FD0))(msg_buf, lit_buf, name);
+        ext_00403560(exc_buf, msg);
+        ext_006A6DD2(exc_buf, mem_009D47A4);
+        return nullptr;
+    }
+
+    // Null src: build a default object.
+    void* mem = ext_006A5C62(0x64);
+    if (mem == nullptr) {
+        return nullptr;
+    }
+    ext_0060CCC0(mem);
+    return mem;
+}
+} // namespace lift_0060CFC0
