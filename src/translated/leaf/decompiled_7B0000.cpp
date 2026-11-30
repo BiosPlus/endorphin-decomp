@@ -4899,3 +4899,62 @@ extern int32_t fn_007BCBC0(void* a1, void* a2, int32_t a3) {
     return 0;
 }
 } // namespace lift_007BCBC0
+
+// [0x007BF1D0]
+namespace lift_007BF1D0 {
+extern uint32_t ext_0079B850(void* a1);
+
+// @name LzwStream::flushEndOfStream
+// @class LzwStream
+// @summary Flushes any pending LZW code and writes the end-of-information (0x101) code to the stream buffer.
+// @field LzwStream +0x1cc void* lzwState
+// @field LzwStream +0x1d8 uint8_t* bufferStart
+// @field LzwStream +0x1e0 uint8_t* writePtr
+// @field LzwStream +0x1e4 uint32_t bytesWritten
+extern uint32_t fn_007BF1D0(void* a1) {
+    uint8_t* stream = static_cast<uint8_t*>(a1);
+    uint8_t* state = lift_field<uint8_t*>(stream, 0x1cc);
+    uint8_t* writePtr = lift_field<uint8_t*>(stream, 0x1e0);
+
+    uint8_t* flushThreshold = lift_field<uint8_t*>(state, 0x58);
+    int32_t bitCount = lift_field<int32_t>(state, 0x3c);
+    uint32_t bitBuf = lift_field<uint32_t>(state, 0x38);
+    uint32_t codeBits = lift_field<uint16_t>(state, 0x30);
+
+    if (writePtr > flushThreshold) {
+        lift_field<uint32_t>(stream, 0x1e4) =
+            static_cast<uint32_t>(writePtr - lift_field<uint8_t*>(stream, 0x1d8));
+        ext_0079B850(stream);
+        writePtr = lift_field<uint8_t*>(stream, 0x1d8);
+    }
+
+    uint32_t pendingCode = lift_field<uint32_t>(state, 0x44);
+    if (pendingCode != 0xffffu) {
+        bitCount += static_cast<int32_t>(codeBits);
+        bitBuf = (bitBuf << (codeBits & 0x1fu)) | pendingCode;
+        bitCount -= 8;
+        *writePtr++ = static_cast<uint8_t>(static_cast<int32_t>(bitBuf) >> (bitCount & 0x1f));
+        if (bitCount >= 8) {
+            bitCount -= 8;
+            *writePtr++ = static_cast<uint8_t>(static_cast<int32_t>(bitBuf) >> (bitCount & 0x1f));
+        }
+        lift_field<uint32_t>(state, 0x44) = 0xffffu;
+    }
+
+    bitCount += static_cast<int32_t>(codeBits);
+    bitBuf = (bitBuf << (codeBits & 0x1fu)) | 0x101u;
+    int32_t remBits = bitCount - 8;
+    *writePtr++ = static_cast<uint8_t>(static_cast<int32_t>(bitBuf) >> (remBits & 0x1f));
+    if (remBits >= 8) {
+        remBits -= 8;
+        *writePtr++ = static_cast<uint8_t>(static_cast<int32_t>(bitBuf) >> (remBits & 0x1f));
+    }
+    if (remBits > 0) {
+        *writePtr++ = static_cast<uint8_t>(static_cast<uint8_t>(bitBuf) << ((8 - remBits) & 0x1f));
+    }
+
+    lift_field<uint32_t>(stream, 0x1e4) =
+        static_cast<uint32_t>(writePtr - lift_field<uint8_t*>(stream, 0x1d8));
+    return 1;
+}
+} // namespace lift_007BF1D0
