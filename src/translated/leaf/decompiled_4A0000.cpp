@@ -5429,3 +5429,62 @@ void* fn_004A70D0(void* self, void* out, uint32_t unused_arg2) {
     return out;
 }
 } // namespace lift_004A70D0
+
+// [0x004A7A10]
+namespace lift_004A7A10 {
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+extern int32_t ext_00594000(void);
+extern void ext_005B0CA0(void* self);
+extern void* ext_00466F00(void* self, const void* src);
+extern void ext_00662120(void* self);
+extern void ext_005A3DF0(void* self, void* a, void* b);
+extern void* ext_006619D0(void* self, const void* src);
+extern void ext_00466870(void* self);
+extern void ext_005A17D0(void* self, void* a, void* b);
+extern void ext_005B0D90(void* self);
+
+// @name Unknown::processSourceEntries_004A7A10
+// @summary Walks a source pointer range; for each element it rebuilds a stack temp from the global base object at +0x168, merges the temp into the element, then tears the temp and sentinel down.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_004A7A10(uint32_t* src) {
+    auto noinfo = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+    uint8_t* const obj =
+        reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000()))) + 0x168;
+
+    uint32_t it = src[1];
+    if (it > src[2]) noinfo();
+
+    for (;;) {
+        uint32_t end = src[2];
+        if (src[1] > end) noinfo();
+        if (it == end) break;
+
+        alignas(8) uint8_t frame[0x100] = {};
+        uint8_t* const sentinel = frame + 0x74;
+        uint8_t* const temp = frame + 0x14;
+        uint8_t* const arg = frame + 0x78;
+        void* const memVal = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640));
+
+        ext_005B0CA0(sentinel);
+        ext_00466F00(temp, obj);
+        ext_00662120(obj);
+
+        if (it >= src[2]) noinfo();
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        ext_005A3DF0(elem, arg, memVal);
+        ext_006619D0(obj, temp);
+        obj[0] = 1;
+        ext_00466870(temp);
+
+        if (it >= src[2]) noinfo();
+        elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        ext_005A17D0(elem, arg, memVal);
+        ext_005B0D90(sentinel);
+
+        if (it >= src[2]) noinfo();
+        it += 4;
+    }
+}
+} // namespace lift_004A7A10
