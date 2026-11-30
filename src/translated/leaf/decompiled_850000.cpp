@@ -2758,3 +2758,64 @@ uint32_t sub_00852910(uint64_t value) {
     return n;
 }
 } // namespace lift_00852910
+
+// [0x00857FA0]
+namespace lift_00857FA0 {
+// @name rc4_crypt
+// @summary RC4 PRGA: XORs buffer in place with keystream from a prepared 256-byte S-box (i/j start at 0, state not saved).
+void __cdecl sub_00857FA0(uint8_t* buf, int len, uint8_t* sbox) {
+    if (len <= 0) return;
+    uint32_t i = 0, j = 0;
+    int16_t k = 0;
+    int pos = 0;
+    do {
+        i = (i + 1) & 0xff;
+        j = (sbox[i] + j) & 0xff;
+        uint8_t t = sbox[i];
+        sbox[i] = sbox[j];
+        sbox[j] = t;
+        buf[pos] ^= sbox[(uint8_t)(sbox[i] + sbox[j])];
+        pos = (int16_t)++k;
+    } while (pos < len);
+}
+} // namespace lift_00857FA0
+
+// [0x00859930]
+namespace lift_00859930 {
+extern void* __cdecl ext_0086CCC0(void* self);
+extern uint32_t ext_008599F0(const void* s);
+extern signed char mem_00AC3940[256];
+
+// @name compareStringsFoldedN
+// @summary Case-folding (via table at 0xAC3940) compare of up to n chars of two strings; shorter string sorts first on tie.
+int fn_00859930(const void* a, const void* b, uint32_t n)
+{
+    uint32_t i = 0;
+    int result = 0;
+    if (a == b) return 0;
+
+    const signed char* p1 = (const signed char*)ext_0086CCC0((void*)a);
+    const signed char* p2 = (const signed char*)ext_0086CCC0((void*)b);
+    uint32_t len1 = ext_008599F0(a);
+    uint32_t len2 = ext_008599F0(b);
+
+    uint32_t m = n;
+    if (m > len1) m = len1;
+    if (m > len2) m = len2;
+
+    while (m != 0) {
+        result = (int)mem_00AC3940[(uint8_t)*p1 & 0xFF] - (int)mem_00AC3940[(uint8_t)*p2 & 0xFF];
+        if (result != 0) return result;
+        i++;
+        p1++;
+        p2++;
+        if (i >= m) break;
+    }
+
+    if (i < n) {
+        if (len1 < len2) return -1;
+        if (len1 > len2) return 1;
+    }
+    return result;
+}
+} // namespace lift_00859930
