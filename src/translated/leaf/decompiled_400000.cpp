@@ -6096,3 +6096,89 @@ uint8_t* __thiscall fn_00406FC0(uint8_t* self, const uint8_t* other) {
     return self;
 }
 } // namespace lift_00406FC0
+
+// [0x00408120]
+namespace lift_00408120 {
+// @name ToolbarContainer::OnSize
+// @class ToolbarContainer
+// @summary Repositions child windows right-to-left along the top bar on resize
+// @field ToolbarContainer +0x4c8 std::vector<CWnd*> child_windows
+
+
+extern void __thiscall ext_006A5EA8(void* self);
+extern void __thiscall ext_006A5E72(void* self, int32_t flag);
+extern void __thiscall ext_006A5E4E(void* self, void* pWndInsertAfter, int32_t x, int32_t y, int32_t cx, int32_t cy, uint32_t nFlags);
+
+extern void (*mem_00925134)(void);
+extern int32_t (__stdcall *mem_00925690)(void* hWnd, int32_t* lpRect);
+
+void __thiscall fn_00408120(void* self, uint32_t /*nType*/, int32_t cx, uint32_t /*cy*/) {
+    ext_006A5EA8(self);
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x4c8;
+    uint32_t first = *reinterpret_cast<uint32_t*>(vec + 0x4);
+    uint32_t last = *reinterpret_cast<uint32_t*>(vec + 0x8);
+
+    if (first > last) {
+        mem_00925134();
+    }
+
+    for (uint32_t it = last; it != *reinterpret_cast<uint32_t*>(vec + 0x4); ) {
+        if (it > *reinterpret_cast<uint32_t*>(vec + 0x4)) {
+            mem_00925134();
+        }
+        uint32_t prev = it - 4;
+        if (prev >= *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+            mem_00925134();
+        }
+        void* child = *reinterpret_cast<void**>(static_cast<uintptr_t>(prev));
+        ext_006A5E72(child, 0);
+        it = prev;
+    }
+
+    int32_t x = cx - 5;
+    last = *reinterpret_cast<uint32_t*>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t*>(vec + 0x4) > last) {
+        mem_00925134();
+    }
+
+    for (uint32_t it = last; it != *reinterpret_cast<uint32_t*>(vec + 0x4); ) {
+        if (it > *reinterpret_cast<uint32_t*>(vec + 0x4)) {
+            mem_00925134();
+        }
+        uint32_t prev = it - 4;
+        if (prev >= *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+            mem_00925134();
+        }
+        uint8_t* child = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(prev));
+        void* hwnd = *reinterpret_cast<void**>(child + 0x20);
+        int32_t rect[4] = {0, 0, 0, 0};
+        mem_00925690(hwnd, rect);
+
+        int32_t width = rect[2] - rect[0];
+        int32_t height = rect[3] - rect[1];
+        x = x - width - 4;
+
+        ext_006A5E4E(child, nullptr, x, 2, width, height, 4);
+        it = prev;
+    }
+
+    last = *reinterpret_cast<uint32_t*>(vec + 0x8);
+    if (*reinterpret_cast<uint32_t*>(vec + 0x4) > last) {
+        mem_00925134();
+    }
+
+    for (uint32_t it = last; it != *reinterpret_cast<uint32_t*>(vec + 0x4); ) {
+        if (it > *reinterpret_cast<uint32_t*>(vec + 0x4)) {
+            mem_00925134();
+        }
+        uint32_t prev = it - 4;
+        if (prev >= *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+            mem_00925134();
+        }
+        void* child = *reinterpret_cast<void**>(static_cast<uintptr_t>(prev));
+        ext_006A5E72(child, 1);
+        it = prev;
+    }
+}
+} // namespace lift_00408120
