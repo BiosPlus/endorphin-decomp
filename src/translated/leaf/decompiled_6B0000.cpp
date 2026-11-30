@@ -5757,3 +5757,67 @@ int32_t fn_006BB440(void* self, const char* s) {
     return result;
 }
 } // namespace lift_006BB440
+
+// [0x006B6510]
+namespace lift_006B6510 {
+void __stdcall ext_006A5E5A(int32_t x, int32_t y, int32_t nWidth, int32_t nHeight, int32_t bRepaint);
+void ext_006A5EA8(void);
+void* __stdcall ext_006A6004(void* hdc);
+
+extern void* (__stdcall* mem_00925658)(void* hWnd);
+extern void (__thiscall* mem_009242F0)(void* this_ptr, const char* psz);
+extern int32_t (__thiscall* mem_0092431C)(void* this_ptr);
+extern const char* (__thiscall* mem_00924300)(void* this_ptr);
+extern int32_t (__stdcall* mem_00924080)(void* hdc, const char* lpString, int32_t c, void* lpsz);
+extern void (__thiscall* mem_009242F4)(void* this_ptr);
+extern int32_t (__stdcall* mem_00925620)(void* hWnd, void* hDC);
+
+// @name OnSize
+// @summary Handles WM_SIZE by measuring text height with the control font and repositioning two child windows.
+// @field +0x54 void* field_0x54
+// @field +0xa8 void* field_0xa8
+// @field +0xc8 void* m_hWnd
+// @field +0x120 void* m_font
+void __thiscall fn_006B6510(void* this_ptr, int32_t arg1, int32_t cx, int32_t cy) {
+    (void)arg1;
+    ext_006A5EA8();
+
+    void* hWnd = lift_field<void*>(this_ptr, 0xc8);
+    int32_t split_x = cx - 0x10;
+    void* hdc = mem_00925658(hWnd);
+    void* pDC = ext_006A6004(hdc);
+
+    using SelectObjectFn = void* (__thiscall*)(void*, void*);
+    void** vtable = *reinterpret_cast<void***>(pDC);
+    SelectObjectFn select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / sizeof(void*)]);
+    void* old_font = select_object(pDC, reinterpret_cast<uint8_t*>(this_ptr) + 0x120);
+
+    void* str_obj = nullptr;
+    mem_009242F0(&str_obj, reinterpret_cast<const char*>(0x009334d0));
+
+    int32_t size[2] = {0, 0};
+    int32_t len = mem_0092431C(&str_obj);
+    const char* text = mem_00924300(&str_obj);
+    void* attrib_dc = lift_field<void*>(pDC, 0x8);
+    mem_00924080(attrib_dc, text, len, size);
+    mem_009242F4(&str_obj);
+
+    vtable = *reinterpret_cast<void***>(pDC);
+    select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / sizeof(void*)]);
+    select_object(pDC, old_font);
+
+    void* dc_handle = lift_field<void*>(pDC, 0x4);
+    mem_00925620(hWnd, dc_handle);
+
+    int32_t y = ((cy - size[1] - 1) / 2) + 1;
+    int32_t height = cy - y;
+
+    // Call MoveWindow on child control at +0xa8
+    using MoveWindowFn = void (__thiscall*)(void*, int32_t, int32_t, int32_t, int32_t, int32_t);
+    MoveWindowFn move_window = reinterpret_cast<MoveWindowFn>(ext_006A5E5A);
+    move_window(reinterpret_cast<uint8_t*>(this_ptr) + 0xa8, 1, y, split_x - 1, height, 0);
+
+    // Call MoveWindow on child control at +0x54
+    move_window(reinterpret_cast<uint8_t*>(this_ptr) + 0x54, split_x, 0, cx - split_x, cy, 0);
+}
+} // namespace lift_006B6510
