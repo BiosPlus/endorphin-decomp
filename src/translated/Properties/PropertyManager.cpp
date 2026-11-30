@@ -409,3 +409,88 @@ void __thiscall fn_006776C0(void* self, void* arg1) {
     ext_00677460(self);
 }
 } // namespace lift_006776C0
+
+// [0x00677750]
+namespace lift_00677750 {
+// @name Properties::PropertyManager::vfunc_0_off_4
+// @class Properties::PropertyManager
+// @summary Handles property manager events (0: refreshes all registered properties; 1: delegates to sub_00677460).
+// @field Properties::PropertyManager +0x0C void* field_0x0c
+// @field Properties::PropertyManager +0x10 void* field_0x10
+// @field Properties::PropertyManager +0x14 void* field_0x14
+
+
+struct Pair_004ECB40 {
+    uint32_t field_0x00;
+    void*    field_0x04;
+};
+
+void __thiscall ext_00677460(void* self);
+Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
+void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* mem_00925134;
+extern void* mem_00B599BC;
+
+void __thiscall fn_00677750(void* self, uint32_t eventId) {
+    void* ctrl = lift_field<void*>(self, 0x0C);
+    if (!ctrl) {
+        return;
+    }
+
+    if (eventId == 1) {
+        ext_00677460(static_cast<char*>(self) - 0x4);
+        return;
+    }
+
+    if (eventId != 0) {
+        return;
+    }
+
+    using Vfn0 = void(__thiscall*)(void*);
+    using Vfn2Args = void(__thiscall*)(void*, uint32_t, void*);
+    using Vfn1Arg = void(__thiscall*)(void*, void*);
+    using VfnRetU8 = uint8_t(__thiscall*)(void*, void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    ((*reinterpret_cast<Vfn0**>(ctrl))[0x08 / 4])(ctrl);
+
+    void* listHeadPtr = static_cast<char*>(self) + 0x10;
+    void* sentinel = lift_field<void*>(listHeadPtr, 0x04);
+    void* node = lift_field<void*>(sentinel, 0x00);
+
+    while (node != sentinel) {
+        if (node == lift_field<void*>(listHeadPtr, 0x04)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint32_t propId = lift_field<uint32_t>(node, 0x44);
+        void* propValPtr = static_cast<char*>(node) + 0x3C;
+        void* curCtrl = lift_field<void*>(self, 0x0C);
+        ((*reinterpret_cast<Vfn2Args**>(curCtrl))[0x1C / 4])(curCtrl, propId, propValPtr);
+
+        Pair_004ECB40 tmp{};
+        Pair_004ECB40* res = ext_004ECB40(propValPtr, &tmp);
+        ext_0041CF50(static_cast<char*>(node) + 0x48, res);
+
+        if (tmp.field_0x04) {
+            ((*reinterpret_cast<Vfn1Arg**>(tmp.field_0x04))[0x78 / 4])(tmp.field_0x04, &tmp);
+        }
+
+        void* listener = lift_field<void*>(node, 0x54);
+        if (listener && listener != mem_00B599BC) {
+            uint8_t dirty = ((*reinterpret_cast<VfnRetU8**>(listener))[0x0C / 4])(
+                listener, static_cast<char*>(node) + 0x50);
+            lift_field<uint8_t>(node, 0x6C) = dirty;
+        }
+
+        if (node == lift_field<void*>(listHeadPtr, 0x04)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        node = lift_field<void*>(node, 0x00);
+        sentinel = lift_field<void*>(listHeadPtr, 0x04);
+    }
+
+    void* endCtrl = lift_field<void*>(self, 0x0C);
+    ((*reinterpret_cast<Vfn0**>(endCtrl))[0x0C / 4])(endCtrl);
+}
+} // namespace lift_00677750

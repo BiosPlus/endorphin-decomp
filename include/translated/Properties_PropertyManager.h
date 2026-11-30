@@ -15,7 +15,10 @@ struct Properties_PropertyManager_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006775F0)
     // +0xC   void*                    field_0x0C  (evidence: 0x00675680, 0x006758E0, 0x00675D30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x006775F0) // CONFLICT: multiple definitions at +0xC
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x006775F0)
+    // +0xC   void*                    field_0x0c  (evidence: 0x00677750) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x006775F0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00677750) // CONFLICT: multiple definitions at +0x10
+    // +0x14  void*                    field_0x14  (evidence: 0x00677750)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x006775F0)
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x006775F0)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x006775F0)
