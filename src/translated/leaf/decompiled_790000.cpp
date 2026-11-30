@@ -4447,3 +4447,93 @@ void __thiscall sub_00792470(void* ecx) {
     }
 }
 } // namespace lift_00792470
+
+// [0x00791A80]
+namespace lift_00791A80 {
+// @name sub_00791A80
+// @summary Allocates a grid of 4x4 outer-product matrices from two double-vector arrays.
+// @field +0x18 int32_t field_0x18
+// @field +0x1c int32_t field_0x1c
+// @field +0x20 int32_t field_0x20
+// @field +0x24 int32_t field_0x24
+// @field +0x230 uint32_t field_0x230
+// @field +0x234 double* field_0x234
+// @field +0x238 double* field_0x238
+// @field +0x244 double* field_0x244
+
+
+extern void ext_006A5C5C(void* ptr);
+extern void* ext_006A5C62(uint32_t size);
+
+extern void __thiscall fn_00791A80(void* self) {
+    uint32_t rows = static_cast<uint32_t>(lift_field<int32_t>(self, 0x24) * lift_field<int32_t>(self, 0x1c));
+    uint32_t cols = static_cast<uint32_t>(lift_field<int32_t>(self, 0x20) * lift_field<int32_t>(self, 0x18));
+
+    double* vec_c = lift_field<double*>(self, 0x234);
+    if (vec_c == nullptr) {
+        return;
+    }
+
+    double* vec_d = lift_field<double*>(self, 0x238);
+    if (vec_d == nullptr) {
+        return;
+    }
+
+    double* old_buf = lift_field<double*>(self, 0x244);
+    if (old_buf != nullptr) {
+        ext_006A5C5C(old_buf);
+    }
+
+    cols += 1;
+    rows += 1;
+
+    uint32_t total_doubles = (rows * cols) << 4;
+    lift_field<uint32_t>(self, 0x230) = total_doubles;
+
+    double* out = static_cast<double*>(ext_006A5C62(total_doubles << 3));
+    lift_field<double*>(self, 0x244) = out;
+
+    if (rows == 0) {
+        return;
+    }
+
+    for (uint32_t r = 0; r < rows; ++r) {
+        double d0 = vec_d[0];
+        double d1 = vec_d[1];
+        double d2 = vec_d[2];
+        double d3 = vec_d[3];
+        vec_d += 4;
+
+        double* cur_c = vec_c;
+        for (uint32_t c = 0; c < cols; ++c) {
+            double c0 = cur_c[0];
+            double c1 = cur_c[1];
+            double c2 = cur_c[2];
+            double c3 = cur_c[3];
+            cur_c += 4;
+
+            out[0] = c0 * d0;
+            out[1] = c1 * d0;
+            out[2] = c2 * d0;
+            out[3] = c3 * d0;
+
+            out[4] = c0 * d1;
+            out[5] = c1 * d1;
+            out[6] = c2 * d1;
+            out[7] = c3 * d1;
+
+            out[8] = c0 * d2;
+            out[9] = c1 * d2;
+            out[10] = c2 * d2;
+            out[11] = c3 * d2;
+
+            out[12] = c0 * d3;
+            out[13] = c1 * d3;
+            out[14] = c2 * d3;
+            out[15] = c3 * d3;
+
+            out += 16;
+        }
+    }
+}
+} // namespace lift_00791A80
