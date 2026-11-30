@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/classes/NodeView.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
 
-// [0x00444520] NodeView::vfunc_2_off_150 (307 bytes)
+#include <string>
 namespace lift_00444520 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
@@ -123,3 +125,229 @@ void __thiscall fn_00445F80(void* self, void* selection) {
     lift_field<uint8_t>(base, 0x70) = 1;
 }
 } // namespace lift_00445F80
+
+// [0x00446990]
+namespace lift_00446990 {
+// @name NodeView::vfunc_0_off_150
+// @class NodeView
+// @summary Displays a context menu for a node and dispatches the selected command.
+// @field NodeView +0x2C void* field_0x2C
+
+
+
+struct POINT_LIFT {
+    int32_t x;
+    int32_t y;
+};
+
+struct CMenu_LIFT {
+    void* vtable;
+    void* hMenu;
+};
+
+extern void* __thiscall ext_00584A10(void* self);
+extern void __thiscall ext_006A616C(void* self, void* hMenu);
+extern uint8_t __thiscall ext_00584C00(void* self);
+extern uint8_t __thiscall ext_00584C20(void* self);
+extern int32_t __thiscall ext_006A65E0(void* self, uint32_t flags, int32_t x, int32_t y, void* pWnd, void* lpRect);
+extern void __thiscall ext_0045C240(void* self);
+extern void __thiscall ext_005867A0(void* self, uint32_t arg0);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void __thiscall ext_00430310(void* self, int32_t stackArg);
+extern void __thiscall ext_00446790(void* this_ptr, void* node, int32_t action);
+extern void __thiscall ext_004444C0(void* this_ptr, void* obj);
+extern void __thiscall ext_006A6166(void* self);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00925630;
+extern uint32_t mem_00925638;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00925634;
+extern uint32_t mem_009256D0;
+extern uint32_t mem_0092562C;
+extern void* mem_00ACDB40;
+extern uint32_t mem_00924FF4;
+
+static void dispatch_rtdynamic_cast_chain(void* node, void* self_plus_c) {
+    auto call_00430310 = [](int32_t arg) {
+        ext_00430310(mem_00ACDB40, arg);
+    };
+    if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FC50), 0)) {
+        call_00430310(5);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FC34), 0)) {
+        call_00430310(7);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FC0C), 0)) {
+        call_00430310(1);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FBE4), 0)) {
+        call_00430310(2);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FBBC), 0)) {
+        call_00430310(4);
+        call_00430310(1);
+        call_00430310(2);
+        call_00430310(7);
+        call_00430310(5);
+        call_00430310(10);
+        call_00430310(0);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FB9C), 0)) {
+        call_00430310(10);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FB78), 0)) {
+        call_00430310(0);
+        call_00430310(1);
+        call_00430310(2);
+        call_00430310(7);
+        call_00430310(5);
+    } else if (ext_006A6E9E(node, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FB54), 0)) {
+        call_00430310(4);
+        call_00430310(1);
+        call_00430310(2);
+        call_00430310(7);
+        call_00430310(5);
+        call_00430310(10);
+        call_00430310(0);
+        call_00430310(11);
+    } else {
+        call_00430310(15);
+    }
+    ext_0045C240(self_plus_c);
+}
+
+int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
+    if (!node) {
+        return 0;
+    }
+
+    using StrCopyCtorFn = void(__thiscall*)(void*, void*);
+    using StrEqFn = uint8_t(__cdecl*)(void*, const char*);
+    using StrAssignFn = void*(__thiscall*)(void*, void*);
+    using StrCStrFn = const char*(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using ClientToScreenFn = int32_t(__stdcall*)(void*, POINT_LIFT*);
+    using CreatePopupMenuFn = void*(__stdcall*)();
+    using CreateMenuFn = void*(__stdcall*)();
+    using AppendMenuAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, const char*);
+    using SetMenuDefaultItemFn = int32_t(__stdcall*)(void*, uint32_t, uint32_t);
+
+    auto str_copy_ctor = reinterpret_cast<StrCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+    auto str_assign = reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto str_cstr = reinterpret_cast<StrCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto client_to_screen = reinterpret_cast<ClientToScreenFn>(static_cast<uintptr_t>(mem_00925630));
+    auto create_popup_menu = reinterpret_cast<CreatePopupMenuFn>(static_cast<uintptr_t>(mem_00925638));
+    auto create_menu = reinterpret_cast<CreateMenuFn>(static_cast<uintptr_t>(mem_009256D0));
+    auto append_menu_a = reinterpret_cast<AppendMenuAFn>(static_cast<uintptr_t>(mem_00925634));
+    auto set_menu_default_item = reinterpret_cast<SetMenuDefaultItemFn>(static_cast<uintptr_t>(mem_0092562C));
+
+    alignas(16) uint8_t name_buf[32]{};
+    str_copy_ctor(name_buf, ext_00584A10(node));
+    if (str_eq(name_buf, reinterpret_cast<const char*>(0x00928B5D))) {
+        auto vtbl = *reinterpret_cast<void***>(node);
+        auto get_alt_name = reinterpret_cast<void*(__thiscall*)(void*)>(vtbl[0x24 / 4]);
+        str_assign(name_buf, get_alt_name(node));
+    }
+
+    client_to_screen(lift_field<void*>(self, 0x2C), pt);
+
+    CMenu_LIFT menu{reinterpret_cast<void*>(0x0092BD7C), nullptr};
+    ext_006A616C(&menu, create_popup_menu());
+
+    append_menu_a(menu.hMenu, 0x2, static_cast<uintptr_t>(-1), str_cstr(name_buf));
+    append_menu_a(menu.hMenu, 0x800, 0, nullptr);
+
+    if (ext_00584C00(node)) {
+        append_menu_a(menu.hMenu, 0, 3, reinterpret_cast<const char*>(0x00932B48));
+    } else {
+        append_menu_a(menu.hMenu, 0, 2, reinterpret_cast<const char*>(0x00932B40));
+    }
+    append_menu_a(menu.hMenu, 0, 4, reinterpret_cast<const char*>(0x00932B34));
+    append_menu_a(menu.hMenu, 0, 5, reinterpret_cast<const char*>(0x00932B28));
+    append_menu_a(menu.hMenu, 0x800, 0, nullptr);
+
+    CMenu_LIFT sub1{reinterpret_cast<void*>(0x0092BD7C), nullptr};
+    ext_006A616C(&sub1, create_menu());
+    append_menu_a(sub1.hMenu, 0, 6, reinterpret_cast<const char*>(0x0092FF18));
+    append_menu_a(sub1.hMenu, 0, 9, reinterpret_cast<const char*>(0x0092FF04));
+    append_menu_a(sub1.hMenu, 0, 10, reinterpret_cast<const char*>(0x0092FEF4));
+    append_menu_a(sub1.hMenu, 0, 11, reinterpret_cast<const char*>(0x0092F96C));
+    append_menu_a(sub1.hMenu, 0, 7, reinterpret_cast<const char*>(0x0092F95C));
+    append_menu_a(sub1.hMenu, 0, 8, reinterpret_cast<const char*>(0x0092F94C));
+    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub1.hMenu), reinterpret_cast<const char*>(0x00932B1C));
+
+    CMenu_LIFT sub2{reinterpret_cast<void*>(0x0092BD7C), nullptr};
+    ext_006A616C(&sub2, create_menu());
+    append_menu_a(sub2.hMenu, 0, 0x11, reinterpret_cast<const char*>(0x0092FF18));
+    append_menu_a(sub2.hMenu, 0, 0x14, reinterpret_cast<const char*>(0x0092FF04));
+    append_menu_a(sub2.hMenu, 0, 0x15, reinterpret_cast<const char*>(0x0092FEF4));
+    append_menu_a(sub2.hMenu, 0, 0x16, reinterpret_cast<const char*>(0x0092F96C));
+    append_menu_a(sub2.hMenu, 0, 0x12, reinterpret_cast<const char*>(0x0092F95C));
+    append_menu_a(sub2.hMenu, 0, 0x13, reinterpret_cast<const char*>(0x0092F94C));
+    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub2.hMenu), reinterpret_cast<const char*>(0x00932B10));
+
+    set_menu_default_item(menu.hMenu, 0, 1);
+
+    auto node_vtbl = *reinterpret_cast<void***>(node);
+    auto has_extra = reinterpret_cast<uint8_t(__thiscall*)(void*)>(node_vtbl[0x7C / 4]);
+    if (has_extra(node)) {
+        append_menu_a(menu.hMenu, 0x800, 0, nullptr);
+        if (ext_00584C20(node)) {
+            append_menu_a(menu.hMenu, 0, 0x1B, reinterpret_cast<const char*>(0x00932AFC));
+        } else {
+            append_menu_a(menu.hMenu, 0, 0x1B, reinterpret_cast<const char*>(0x00932AE8));
+        }
+    }
+
+    void* node_view = static_cast<uint8_t*>(self) - 0x150;
+    int32_t cmd = ext_006A65E0(&menu, 0x102, pt->x, pt->y, node_view, nullptr);
+
+    auto self_vtbl = *reinterpret_cast<void***>(self);
+    auto vfunc2 = reinterpret_cast<void(__thiscall*)(void*, void*, int32_t)>(self_vtbl[0x8 / 4]);
+    void* self_plus_c = static_cast<uint8_t*>(self) + 0xC;
+
+    switch (cmd) {
+        case 2:
+            vfunc2(self, node, 1);
+            ext_0045C240(self_plus_c);
+            break;
+        case 3:
+            vfunc2(self, node, 0);
+            ext_0045C240(self_plus_c);
+            break;
+        case 4:
+            ext_005867A0(node, 0);
+            dispatch_rtdynamic_cast_chain(node, self_plus_c);
+            break;
+        case 5:
+            vfunc2(self, node, 1);
+            ext_00446790(node_view, node, 0xE);
+            ext_00446790(node_view, node, 0x6);
+            ext_00446790(node_view, node, 0x7);
+            ext_00446790(node_view, node, 0x9);
+            ext_00446790(node_view, node, 0xA);
+            ext_00446790(node_view, node, 0xB);
+            ext_00446790(node_view, node, 0xE);
+            ext_00446790(node_view, node, 0xF);
+            dispatch_rtdynamic_cast_chain(node, self_plus_c);
+            break;
+        case 6: case 7: case 8: case 9: case 10: case 11:
+        case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
+            ext_00446790(node_view, node, cmd);
+            ext_004444C0(node_view, node);
+            break;
+        case 0x1B:
+            ext_00446790(node_view, node, cmd);
+            ext_004444C0(node_view, node);
+            break;
+        default:
+            break;
+    }
+
+    ext_006A6166(&sub2);
+    ext_006A6166(&sub1);
+    ext_006A6166(&menu);
+    str_dtor(name_buf);
+
+    return cmd;
+}
+} // namespace lift_00446990

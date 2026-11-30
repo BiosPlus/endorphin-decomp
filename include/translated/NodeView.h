@@ -11,5 +11,6 @@
 namespace lifted_layout {
 struct NodeView_Fields {
     // +0xC   void*                    field_0x0C  (evidence: 0x00444520)
+    // +0x2C  void*                    field_0x2C  (evidence: 0x00446990)
 };
 } // namespace lifted_layout
