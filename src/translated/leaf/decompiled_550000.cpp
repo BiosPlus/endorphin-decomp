@@ -7276,3 +7276,54 @@ void __stdcall fn_00557A30(void* self, void* vec) {
     }
 }
 } // namespace lift_00557A30
+
+// [0x00558920] sub_00558920 (238 bytes)
+namespace lift_00558920 {
+extern void ext_004026E0(void* this_ptr);
+extern void ext_005581C0(void* ecx);
+extern void ext_0055D2B0();
+extern void ext_00401A10(void* self);
+extern void ext_00401D20(void* thisPtr);
+extern void ext_00402B60(void* self);
+extern void ext_0065C660(void* self);
+extern int mem_00924FF4;
+
+// @name Unknown::~Unknown_00558920
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, destroys embedded vectors, strings, and sub-objects in reverse order, and finishes with base cleanup.
+// @field Unknown +0x00 void* vtable_0x00
+// @field Unknown +0x04 void* vtable_0x04
+// @field Unknown +0x08 std::string field_0x08
+// @field Unknown +0x24 std::string field_0x24
+// @field Unknown +0x40 std::string field_0x40
+// @field Unknown +0x5C void* field_0x5C
+// @field Unknown +0x16C void* field_0x16C
+// @field Unknown +0x27C void* field_0x27C
+// @field Unknown +0x3D4 void* field_0x3D4
+// @field Unknown +0x42C void* field_0x42C
+// @field Unknown +0x43C void* field_0x43C
+// @field Unknown +0x44C void* field_0x44C
+// @field Unknown +0x45C void* field_0x45C
+void fn_00558920(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00929244u;
+    lift_field<uint32_t>(base, 0x04) = 0x00929238u;
+
+    ext_004026E0(base + 0x45C);
+    ext_004026E0(base + 0x44C);
+    ext_005581C0(base + 0x43C);
+    ext_0055D2B0();
+    ext_00401A10(base + 0x3D4);
+    ext_00401D20(base + 0x27C);
+    ext_00402B60(base + 0x16C);
+    ext_00402B60(base + 0x5C);
+
+    auto string_dtor = reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+    string_dtor(base + 0x40);
+    string_dtor(base + 0x24);
+    string_dtor(base + 0x08);
+
+    ext_0065C660(base);
+}
+} // namespace lift_00558920
