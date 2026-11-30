@@ -850,3 +850,44 @@ void fn_00483150(void* self) {
     }
 }
 } // namespace lift_00483150
+
+// [0x00480EE0] ToolEngine::vfunc_25 (128 bytes)
+namespace lift_00480EE0 {
+extern int32_t ext_00594000(void);
+extern void ext_0065D120(void* self);
+extern void ext_005870B0(void* self, uint32_t a1);
+extern int mem_00925134;
+
+// @name ToolEngine::vfunc_25
+// @class ToolEngine
+// @summary Calls ext_0065D120 on a sub-object of a global-derived pointer, iterates a pointer range stored at this+0x10 (via its vtable slot 4) calling ext_005870B0 on each element with arg, then calls virtual slot 0 of this+0x04 if non-null.
+// @field ToolEngine +0x04 void* field_0x04
+// @field ToolEngine +0x10 void* field_0x10
+void fn_00480EE0(void* self, uint32_t arg) {
+    (void)&mem_00925134;
+
+    int32_t base = ext_00594000();
+    ext_0065D120(reinterpret_cast<void*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(base)) + 0xFC));
+
+    uint8_t* embedded = static_cast<uint8_t*>(self) + 0x10;
+    void** embeddedVtbl = *reinterpret_cast<void***>(embedded);
+    auto getRange = reinterpret_cast<void* (__thiscall*)(void*)>(embeddedVtbl[4]);
+    uint8_t* range = static_cast<uint8_t*>(getRange(embedded));
+
+    uintptr_t cur = *reinterpret_cast<uint32_t*>(range + 0x04);
+    while (cur != *reinterpret_cast<uint32_t*>(range + 0x08)) {
+        void* element = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(cur)));
+        ext_005870B0(element, arg);
+        cur += 4;
+    }
+
+    void* field04 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    if (field04 != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(field04);
+        auto vfunc0 = reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0]);
+        vfunc0(field04);
+    }
+}
+} // namespace lift_00480EE0
