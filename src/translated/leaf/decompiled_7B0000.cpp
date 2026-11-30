@@ -3428,3 +3428,64 @@ void fn_007B1FC0(void* self) {
     ext_006D2160(self);
 }
 } // namespace lift_007B1FC0
+
+// [0x007BC550] sub_007BC550 (198 bytes)
+namespace lift_007BC550 {
+// Known callee 0x007BC630: sub_007BC630 (Maps three 16-bit type/mode fields (+0x28, +0x2a, +0x36) to a status code or -1)
+extern int32_t ext_007BC630(void* self);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
+extern uint32_t ext_0079AF40(uint32_t size);
+
+// @name Unknown::initBufferState_007BC550
+// @class Unknown
+// @summary If mode word +0x72 is 1, lazily resolves the state word at *(+0x1cc) via sub_007BC630, picks an element-size code from the state (0..3, else dispatch-error), and allocates count*4 bytes via GlobalAlloc; returns 1 on success, 0 otherwise (after calling the optional hook on error paths).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x50 int32_t field_0x50
+// @field Unknown +0x72 uint16_t field_0x72
+// @field Unknown +0x1cc void* field_0x1cc
+// @field UnknownState +0x00 int32_t state
+// @field UnknownState +0x08 int32_t kind
+// @field UnknownState +0x0c uint32_t hGlobal
+// @field UnknownState +0x10 int32_t elemCount
+extern int32_t fn_007BC550(void* self) {
+    if (lift_field<uint16_t>(self, 0x72) != 1) {
+        // Original pushes only two arguments on this path; third is passed as 0.
+        ext_0079B140(0x999A00u, 0xAB2138u, 0u);
+        return 0;
+    }
+
+    void* edi = static_cast<char*>(self) + 0x18;
+    void* esi = lift_field<void*>(self, 0x1CC);
+
+    if (lift_field<int32_t>(esi, 0x00) == -1) {
+        lift_field<int32_t>(esi, 0x00) = ext_007BC630(edi);
+    }
+
+    const uint32_t state = static_cast<uint32_t>(lift_field<int32_t>(esi, 0x00));
+    if (state > 3) {
+        // Original pushes only two arguments on this path; third is passed as 0.
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0xAB2100u, 0u);
+        return 0;
+    }
+
+    // Jump-table cases (0..3) store a kind code into +0x08.
+    static constexpr int32_t kKindByState[4] = {12, 6, 4, 3};
+    lift_field<int32_t>(esi, 0x08) = kKindByState[state];
+
+    const uint32_t count = static_cast<uint32_t>(lift_field<int32_t>(edi, 0x38)) *
+                           static_cast<uint32_t>(lift_field<int32_t>(edi, 0x0C));
+    lift_field<int32_t>(esi, 0x10) = static_cast<int32_t>(count);
+
+    const uint32_t hMem = ext_0079AF40(count << 2);
+    lift_field<uint32_t>(esi, 0x0C) = hMem;
+    if (hMem != 0) {
+        return 1;
+    }
+
+    ext_0079B140(lift_field<uint32_t>(self, 0x00), 0xAB20A0u, lift_field<uint32_t>(self, 0x00));
+    return 0;
+}
+} // namespace lift_007BC550
