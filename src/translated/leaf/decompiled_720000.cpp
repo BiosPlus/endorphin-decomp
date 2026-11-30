@@ -4188,3 +4188,65 @@ void* fn_00728880(void* self, uint32_t index) {
     return result;
 }
 } // namespace lift_00728880
+
+// [0x007289E0] sub_007289E0 (240 bytes)
+namespace lift_007289E0 {
+// Known callee 0x00728880: Unknown::storeIndexedRecord
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
+extern void* ext_00728880(void* self, uint32_t index);
+extern void* ext_006E7440(void* self, uint32_t index);
+
+// @name Unknown::commitIndexedRecord_007289E0
+// @class Unknown
+// @summary Gated on byte +0x15: reads a value via vtable slot +0x24, stores it with the index into the current 16-byte record at +0x264 (zeroing the other record words), serializes the record words via vtable slot +0x1c, then calls ext_006E7440 with (this+0xef0, 11) if vtable slot +0x30 returns nonzero.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 uint32_t field_0x264
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x270 uint32_t field_0x270
+void fn_007289E0(void* self) {
+    using VCallRet = uint32_t(__thiscall*)(void* self);
+    using VCallPtr = void(__thiscall*)(void* self, void* buf);
+    using VCallBuf = void(__thiscall*)(void* self, void* buf, uint32_t size);
+
+    // Object pointer at +0x10 (re-read on each use, as the original does).
+    auto objOf = [self]() -> void* { return lift_field<void*>(self, 0x10); };
+    // Function pointer at byte offset `off` of the object's vtable.
+    auto slot = [](void* obj, ptrdiff_t off) -> void* {
+        void* vtbl = lift_field<void*>(obj, 0);
+        return lift_field<void*>(vtbl, off);
+    };
+    // Record base for the current index: 0x264 + index * 16.
+    auto recBase = [self]() -> ptrdiff_t {
+        return 0x264 + static_cast<ptrdiff_t>(lift_field<uint32_t>(self, 0x260)) * 16;
+    };
+    // Address of a byte offset inside this object.
+    auto addr = [self](ptrdiff_t off) -> void* {
+        return static_cast<char*>(self) + off;
+    };
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        uint8_t flag = 0;
+
+        uint32_t value = reinterpret_cast<VCallRet>(slot(objOf(), 0x24))(objOf());
+        ext_00728880(self, value);
+
+        lift_field<uint32_t>(self, recBase()) = value;
+        lift_field<uint32_t>(self, recBase() + 4) = 0;
+        lift_field<uint32_t>(self, recBase() + 8) = 0;
+        lift_field<uint32_t>(self, recBase() + 0xC) = 0;
+
+        reinterpret_cast<VCallPtr>(slot(objOf(), 0x1c))(objOf(), addr(recBase() + 4));
+        reinterpret_cast<VCallBuf>(slot(objOf(), 0x1c))(objOf(), addr(recBase() + 8), 4);
+        reinterpret_cast<VCallBuf>(slot(objOf(), 0x1c))(objOf(), addr(recBase() + 0xC), 4);
+        reinterpret_cast<VCallBuf>(slot(objOf(), 0x1c))(objOf(), &flag, 1);
+    }
+
+    uint32_t check = reinterpret_cast<VCallRet>(slot(objOf(), 0x30))(objOf());
+    if (check != 0) {
+        ext_006E7440(addr(0xef0), 11);
+    }
+}
+} // namespace lift_007289E0
