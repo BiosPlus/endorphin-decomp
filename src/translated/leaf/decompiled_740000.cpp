@@ -1438,3 +1438,41 @@ void sub_0074D170(void* fp) {
     fn_fseek(fp, saved_pos, 0);
 }
 } // namespace lift_0074D170
+
+// [0x0074F530]
+namespace lift_0074F530 {
+// @name buildNormalizedCrossIntoOut
+// @summary Builds two edge deltas from the vector triple at src, crosses them into a homogeneous normal, normalizes a temporary, forwards it into out, and returns out.
+// @field Unknown +0x00 Vec4d field_0x00
+// @field Unknown +0x20 Vec4d field_0x20
+// @field Unknown +0x40 Vec4d field_0x40
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006D2630(void* self, void* out, const void* other);
+extern void* __thiscall ext_006D2720(const void* self, void* out, const void* rhs);
+extern void __thiscall ext_007873F0(void* self, void* arg1);
+extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_006D29A0(void* self);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+
+void* __stdcall fn_0074F530(void* out, const void* src) {
+    uint8_t* s = static_cast<uint8_t*>(const_cast<void*>(src));
+    uint8_t a[0x20];
+    uint8_t b[0x20];
+    uint8_t c[0x20];
+    uint8_t d[0x20];
+
+    ext_006D2370(a);
+    ext_006D2630(s + 0x20, b, src);   // b = src[+0x20] - src[+0x00]
+    ext_006D2630(s + 0x40, c, src);   // c = src[+0x40] - src[+0x00]
+    ext_007873F0(a, ext_006D2720(b, d, c));
+    ext_006D80A0();                   // dtor d
+    ext_006D29A0(a);                  // normalize a
+    ext_006D2390(out, a);
+    ext_006D80A0();                   // dtor c
+    ext_006D80A0();                   // dtor b
+    ext_006D80A0();                   // dtor a
+    return out;
+}
+} // namespace lift_0074F530
