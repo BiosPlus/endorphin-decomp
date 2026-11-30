@@ -10676,3 +10676,72 @@ void fn_00665380(const void* str_ptr, const void* delims_ptr, uint32_t /*unused*
     }
 }
 } // namespace lift_00665380
+
+// [0x00669F60]
+namespace lift_00669F60 {
+extern const double mem_00993828; // 0.5
+extern const float  mem_009324A4; // 0.5f
+extern const double mem_0092C510; // 2.0
+extern const double mem_00987B30; // 0.1666666716337204 (1/6)
+extern const double mem_00987B28; // 0.3333333432674408 (1/3)
+extern const double mem_00987B20; // 0.6666666865348816 (2/3)
+
+// @name ColorRGB::toHSL
+// @class ColorRGB
+// @summary Converts an RGB color to HSL (hue, saturation, lightness) components in [0, 1].
+// @field ColorRGB +0x00 float r
+// @field ColorRGB +0x04 float g
+// @field ColorRGB +0x08 float b
+void __thiscall sub_00669F60(void* this_ptr, float* outH, float* outS, float* outL) {
+    float r = lift_field<float>(this_ptr, 0x00);
+    float g = lift_field<float>(this_ptr, 0x04);
+    float b = lift_field<float>(this_ptr, 0x08);
+
+    float maxVal = (g > r) ? g : r;
+    if (b > maxVal) {
+        maxVal = b;
+    }
+
+    float minVal = (g < r) ? g : r;
+    if (b < minVal) {
+        minVal = b;
+    }
+
+    float delta = maxVal - minVal;
+    float sum = maxVal + minVal;
+    float l = static_cast<float>(sum * mem_00993828);
+    *outL = l;
+
+    if (delta == 0.0f) {
+        *outH = 0.0f;
+        *outS = 0.0f;
+        return;
+    }
+
+    if (l < mem_009324A4) {
+        *outS = delta / sum;
+    } else {
+        *outS = static_cast<float>(delta / ((mem_0092C510 - maxVal) - minVal));
+    }
+
+    double halfDelta = delta * mem_00993828;
+    float dR = static_cast<float>(((maxVal - r) * mem_00987B30 + halfDelta) / delta);
+    float dG = static_cast<float>(((maxVal - g) * mem_00987B30 + halfDelta) / delta);
+    float dB = static_cast<float>(((maxVal - b) * mem_00987B30 + halfDelta) / delta);
+
+    if (r == maxVal) {
+        *outH = dB - dG;
+    } else if (g == maxVal) {
+        *outH = static_cast<float>((dR + mem_00987B28) - dB);
+    } else if (b == maxVal) {
+        *outH = static_cast<float>((dG + mem_00987B20) - dR);
+    }
+
+    if (*outH < 0.0f) {
+        *outH = *outH + 1.0f;
+    }
+    if (*outH > 1.0f) {
+        *outH = *outH - 1.0f;
+    }
+}
+} // namespace lift_00669F60
