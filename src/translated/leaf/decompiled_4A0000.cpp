@@ -5488,3 +5488,97 @@ void fn_004A7A10(uint32_t* src) {
     }
 }
 } // namespace lift_004A7A10
+
+// [0x004A6180] sub_004A6180 (256 bytes)
+namespace lift_004A6180 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x005A17D0: Unknown::applyNamedTransforms (Walks a node chain from p+0x1c, finds each node's named object, copies a 4x4 matrix into it, then copies a matrix into a subobject and refreshes the tree under self.)
+extern void ext_005A17D0(void* self, void* a, void* b);
+// Known callee 0x004A5DC0: EnsureStaticInitialized_004A5DC0 (One-time guarded initializer for mem_00ADEBE4; returns its address.)
+extern void* ext_004A5DC0(void* arg);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (thiscall; one stack argument in this call site.)
+extern void ext_0041FF30(void* self, const void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* obj, const void* info);
+// Known callee 0x00494050: sub_00491FC0 (MSVC scalar deleting destructor; called here with self only.)
+extern void ext_00494050(void* self);
+extern int mem_00925134;
+extern int mem_00B40640;
+
+// Virtual-slot dispatch: the object at `obj` starts with its vtable pointer;
+// the function pointer lives at byte offset `slot` inside that vtable.
+static inline void vslot_call_void0(void* obj, ptrdiff_t slot) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(vt + slot));
+    fn(obj);
+}
+
+static inline uintptr_t vslot_call_ret0(void* obj, ptrdiff_t slot) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<uintptr_t (*)(void*)>(*reinterpret_cast<void**>(vt + slot));
+    return fn(obj);
+}
+
+static inline uintptr_t vslot_call_ret1(void* obj, ptrdiff_t slot, uint32_t arg) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<uintptr_t (*)(void*, uint32_t)>(*reinterpret_cast<void**>(vt + slot));
+    return fn(obj, arg);
+}
+
+// @name Unknown::processEntryRangeAndReset_004A6180
+// @class Unknown
+// @summary Notifies the object at +0x258, walks the global's [begin,end) pointer range (fields 0x23c/0x240) applying vslot 0x24 and applyNamedTransforms to each entry (throwing if a vslot returns null), then clears +0x258, destroys the subobjects at +0x1fc and +0x208, and clears the flag at +0x2c8.
+// @field Unknown +0x1fc uint8_t field_0x1fc
+// @field Unknown +0x208 uint8_t field_0x208
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x2b8 uint8_t field_0x2b8
+// @field Unknown +0x2c8 uint8_t field_0x2c8
+void fn_004A6180(void* self) {
+    auto noinfo = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+
+    if (lift_field<uint32_t>(self, 0x258) == 0) return;
+    vslot_call_void0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x258))), 0x128);
+
+    // Global object: +0x23c = range begin, +0x240 = range end.
+    uint8_t* const g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    uint32_t it = lift_field<uint32_t>(g, 0x23c);
+    if (it > lift_field<uint32_t>(g, 0x240)) noinfo();
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(g, 0x240);
+        if (lift_field<uint32_t>(g, 0x23c) > end) noinfo();
+        if (it == end) break;
+        if (it >= lift_field<uint32_t>(g, 0x240)) noinfo();
+
+        const uint32_t elem = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+        const uint32_t ebp = static_cast<uint32_t>(vslot_call_ret0(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(elem) + 4), 0x24));
+
+        const uintptr_t sub = vslot_call_ret1(obj + 0x2b8, 0, ebp);
+        if (sub == 0) {
+            alignas(8) uint8_t frame[0x40] = {};
+            uint8_t* const ctorSelf = frame + 8;
+            void* const msg = ext_004A5DC0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)));
+            ext_0041FF30(ctorSelf, msg);
+            ext_006A6DD2(frame, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009d3748u)));
+            break;  // _CxxThrowException does not return; original falls into the done path.
+        }
+
+        if (it >= lift_field<uint32_t>(g, 0x240)) noinfo();
+        const uint32_t memVal = static_cast<uint32_t>(mem_00B40640);
+        ext_005A17D0(reinterpret_cast<void*>(static_cast<uintptr_t>(elem)),
+                     reinterpret_cast<void*>(sub),
+                     reinterpret_cast<void*>(static_cast<uintptr_t>(memVal)));
+
+        if (it >= lift_field<uint32_t>(g, 0x240)) noinfo();
+        it += 4;
+    }
+
+    lift_field<uint32_t>(self, 0x258) = 0;
+    ext_00494050(obj + 0x1fc);
+    ext_00494050(obj + 0x208);
+    lift_field<uint8_t>(self, 0x2c8) = 0;
+}
+} // namespace lift_004A6180
