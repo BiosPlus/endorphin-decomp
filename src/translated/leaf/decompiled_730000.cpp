@@ -1937,3 +1937,119 @@ bool __thiscall fn_00731DE0(void* self, void* target) {
     return true;
 }
 } // namespace lift_00731DE0
+
+// [0x00736EA0]
+namespace lift_00736EA0 {
+// @name Unknown::sub_00736EA0
+// @class Unknown
+// @summary Updates a target object's state and mode from serialized properties at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_006C2E60(void* self, uint32_t flag);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006C2F10(void* self, int32_t value);
+extern uint8_t __thiscall ext_007269C0(void* self);
+
+extern int (__cdecl* mem_009251D0)(const char*, const char*);
+
+extern bool __thiscall fn_00736EA0(void* self, void* target) {
+    ext_006C2E60(target, 1);
+
+    void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+    void* reader = reinterpret_cast<uint8_t*>(sub) + 4;
+
+    if (ext_00726770(reader, 0x00AAD908)) {
+        const char* str = ext_00726A40(reader);
+        uint8_t buf[64];
+        ext_006B9D80(buf, str);
+        const char* val = reinterpret_cast<const char*>(ext_006E7460(buf));
+        if (mem_009251D0(val, reinterpret_cast<const char*>(0x00AAC078)) == 0) {
+            ext_006C2E60(target, 0);
+        }
+        sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+        ext_00726840(reinterpret_cast<uint8_t*>(sub) + 4);
+        ext_006B9D70(buf);
+    }
+
+    ext_006C2F10(target, 0);
+
+    sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+    reader = reinterpret_cast<uint8_t*>(sub) + 4;
+    if (ext_00726770(reader, 0x00AAD900)) {
+        int8_t ch = static_cast<int8_t>(ext_007269C0(reader));
+        switch (ch) {
+            case 'F': ext_006C2F10(target, 1); break;
+            case 'I': ext_006C2F10(target, 2); break;
+            case 'R': ext_006C2F10(target, 3); break;
+            case 'X': ext_006C2F10(target, 4); break;
+            case 'Y': ext_006C2F10(target, 5); break;
+            default: break;
+        }
+        sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+        ext_00726840(reinterpret_cast<uint8_t*>(sub) + 4);
+    }
+
+    return true;
+}
+} // namespace lift_00736EA0
+
+// [0x00737A70]
+namespace lift_00737A70 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count);
+extern void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+extern void __thiscall ext_006C2C60(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_006C2DE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __cdecl ext_006D80A0(void);
+
+// @name sub_00737A70
+// @summary Reads two optional string mappings and two 3-double vectors from the +0xAC reader, applying them to the target object.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xE0 void* field_0xE0
+extern bool __thiscall fn_00737A70(void* self, uint32_t arg0) {
+    uint8_t* reader = lift_field<uint8_t*>(self, 0xAC);
+
+    if (ext_00726770(reader + 4, 0x00AADAF0)) {
+        const char* str1 = ext_00726A40(reader + 4);
+        ext_00782D90(static_cast<uint8_t*>(self) + 0xCC, str1, arg0);
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+
+    uint32_t vec1[8];
+    ext_006D2370(vec1);
+    ext_00726DB0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AADADC, vec1, vec1, 3);
+    uint32_t buf1[8];
+    ext_006D2390(buf1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)));
+    ext_006C2C60(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)),
+                 buf1[0], buf1[1], buf1[2], buf1[3], buf1[4], buf1[5], buf1[6], buf1[7]);
+
+    uint32_t vec2[8];
+    ext_006D2370(vec2);
+    ext_00726DB0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AADAC8, vec2, vec2, 3);
+    uint32_t buf2[8];
+    ext_006D2390(buf2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2)));
+    ext_006C2DE0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)),
+                 buf2[0], buf2[1], buf2[2], buf2[3], buf2[4], buf2[5], buf2[6], buf2[7]);
+
+    if (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AADAB8)) {
+        const char* str2 = ext_00726A40(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_00782D90(static_cast<uint8_t*>(self) + 0xE0, str2, arg0);
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+
+    ext_006D80A0();
+    ext_006D80A0();
+    return true;
+}
+} // namespace lift_00737A70
