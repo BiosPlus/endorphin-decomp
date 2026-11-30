@@ -4334,3 +4334,36 @@ void fn_00693620(void) {
     ext_006933F0(slot, mem_0098F344);
 }
 } // namespace lift_00693620
+
+// [0x00698960] sub_00698960 (76 bytes)
+namespace lift_00698960 {
+// Known callee 0x006A3200: encodeBase64Wrapped (Base64-encodes len bytes into *out (replacing its contents); when wrap is set, inserts "\n" before every 76th output character.)
+extern void ext_006A3200(const uint8_t* data, uint32_t len, std::string* out, bool wrap);
+// IAT slots: MSVCR80!_invalid_parameter_noinfo and MSVCP80 std::string::push_back(char)
+extern void* mem_00925134;
+extern void* mem_009250B0;
+
+// @name Unknown::encodeRangeBase64AppendDel_00698960
+// @class Unknown
+// @summary Base64-encodes the byte range [begin,end) of this object into *out (no line wrapping), then appends a 0x7F character to *out.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+void fn_00698960(void* self, std::string* out) {
+    // Range is 32-bit guest pointers stored at +4 (begin) and +8 (end).
+    auto* fields = reinterpret_cast<uint32_t*>(self);
+    const uint32_t begin = fields[1];
+    const uint32_t end = fields[2];
+    const uint32_t size = (begin != 0) ? (end - begin) : 0;
+
+    if (begin == 0 || size == 0) {
+        using FP_invalid = void (*)();
+        (*reinterpret_cast<FP_invalid*>(&mem_00925134))();
+    }
+
+    ext_006A3200(reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(begin)),
+                 size, out, false);
+
+    using FP_push_back = void (*)(std::string* self_str, char c);
+    (*reinterpret_cast<FP_push_back*>(&mem_009250B0))(out, '\x7f');
+}
+} // namespace lift_00698960
