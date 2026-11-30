@@ -4386,3 +4386,60 @@ extern bool __thiscall fn_006E5590(void* self, int64_t* minTime, int64_t* maxTim
     return found;
 }
 } // namespace lift_006E5590
+
+// [0x006E01F0]
+namespace lift_006E01F0 {
+// @name Matrix4x4::toEulerAngles
+// @summary Extracts Euler angles in degrees from a 4x4 rotation matrix according to axis-order flags.
+
+
+extern uint32_t mem_00996D70[];
+extern double mem_00993CA8;
+extern double mem_009937F8;
+
+double* __cdecl sub_006E01F0(double* out, const double* mat, uint32_t flags)
+{
+    const uint32_t* table = &mem_00996D70[flags * 3];
+    const uint32_t i = table[0];
+    const uint32_t j = table[1];
+    const uint32_t k = table[2];
+    const double rad2deg = mem_009937F8;
+    const double threshold = mem_00993CA8;
+
+    if (flags & 1) {
+        const double m_ik = mat[i + 4 * k];
+        const double m_ij = mat[i + 4 * j];
+        const double sy = std::sqrt(m_ij * m_ij + m_ik * m_ik);
+        if (sy > threshold) {
+            out[0] = std::atan2(m_ij, m_ik) * rad2deg;
+            out[1] = std::atan2(sy, mat[i + 4 * i]) * rad2deg;
+            out[2] = std::atan2(mat[j + 4 * i], -mat[k + 4 * i]) * rad2deg;
+        } else {
+            out[0] = std::atan2(-mat[j + 4 * k], mat[j + 4 * j]) * rad2deg;
+            out[1] = std::atan2(sy, mat[i + 4 * i]) * rad2deg;
+            out[2] = 0.0;
+        }
+    } else {
+        const double m_ji = mat[j + 4 * i];
+        const double m_ii = mat[i + 4 * i];
+        const double cy = std::sqrt(m_ii * m_ii + m_ji * m_ji);
+        if (cy > threshold) {
+            out[0] = std::atan2(mat[k + 4 * j], mat[k + 4 * k]) * rad2deg;
+            out[1] = std::atan2(-mat[k + 4 * i], cy) * rad2deg;
+            out[2] = std::atan2(m_ji, m_ii) * rad2deg;
+        } else {
+            out[0] = std::atan2(-mat[j + 4 * k], mat[j + 4 * j]) * rad2deg;
+            out[1] = std::atan2(-mat[k + 4 * i], cy) * rad2deg;
+            out[2] = 0.0;
+        }
+    }
+
+    if (flags & 2) {
+        out[0] = -out[0];
+        out[1] = -out[1];
+        out[2] = -out[2];
+    }
+
+    return out;
+}
+} // namespace lift_006E01F0
