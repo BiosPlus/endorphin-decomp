@@ -4047,3 +4047,51 @@ void* fn_0040E230(void* first, void* last, void* out) {
     return dst;
 }
 } // namespace lift_0040E230
+
+// [0x0040B300] sub_0040B300 (188 bytes)
+namespace lift_0040B300 {
+// Known callee 0x0040AC20: BuildFormattedString (Concatenates a string literal with a global std::string, dispatches via StringBeginEndDispatch, and copies the result to out.)
+extern void* __stdcall ext_0040AC20(void* out_str);
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+extern int mem_00928B5D;
+extern int mem_00AC8884;
+
+// std::string (MSVCP80) entry points, reached through their IAT slots.
+using StringCtorFromCStrFn = void(__thiscall*)(void* self, const char* s);
+using StringConcatFn       = void(__cdecl*)(void* sret, const void* lhs, const void* rhs);
+using StringDtorFn         = void(__thiscall*)(void* self);
+
+// @name StringFromModeOrLiteral_0040B300
+// @summary Stdcall helper on a std::string* arg: if arg is NULL calls BuildFormattedString(NULL) and returns NULL; if arg is 1 or 2 builds a temp via BuildFormattedString, assigns global string + temp into arg, and destroys the temp; otherwise constructs arg from the literal at 0x00928B5D. Returns arg.
+// (no struct fields accessed directly; arg is treated as an opaque std::string*)
+extern void* __stdcall fn_0040B300(void* a1, void* a2) {
+    (void)a2;  // ret 8 cleans two args, the second is never read
+
+    const uintptr_t tag = reinterpret_cast<uintptr_t>(a1);
+
+    if (tag == 0) {
+        ext_0040AC20(a1);
+        return a1;
+    }
+
+    if (tag != 1 && tag != 2) {
+        auto ctor = reinterpret_cast<StringCtorFromCStrFn>(*reinterpret_cast<void**>(&mem_00924FE4));
+        ctor(a1, reinterpret_cast<const char*>(&mem_00928B5D));
+        return a1;
+    }
+
+    // Temp std::string storage (24 bytes on MSVCP80); filled by BuildFormattedString.
+    alignas(8) unsigned char tmp[24];
+    void* const rhs = ext_0040AC20(tmp);
+
+    auto concat = reinterpret_cast<StringConcatFn>(*reinterpret_cast<void**>(&mem_00924FD0));
+    concat(a1, &mem_00AC8884, rhs);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4));
+    dtor(tmp);
+
+    return a1;
+}
+} // namespace lift_0040B300
