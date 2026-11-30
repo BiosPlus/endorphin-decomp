@@ -4498,3 +4498,39 @@ void* fn_0058A200(void* self, void* out, int32_t idx) {
     return out;
 }
 } // namespace lift_0058A200
+
+// [0x005867A0] sub_005867A0 (170 bytes)
+namespace lift_005867A0 {
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull) (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0 (callee pops 8 bytes).)
+extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
+// Known callee 0x00528C70: setFlagOnPointedObject (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
+extern void ext_00528C70(void* self);
+extern void ext_005867A0(void* self, DWORD arg0);
+// MSVCR80 _invalid_parameter_noinfo IAT slot: only used by debug iterator checks, dropped here.
+extern int mem_00925134;
+
+// @name Unknown::dispatchToRangeElements_005867A0
+// @class Unknown
+// @summary Invokes virtual slot 8 on the object at +0x0C with arg0, then for each element in the range at +0x80..+0x84 calls ext_00528BB0 (flags 0x80000 and 0x20000), ext_00528C70, and recurses into ext_005867A0 on the element.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x80 void* field_0x80
+// @field Unknown +0x84 void* field_0x84
+void fn_005867A0(void* self, DWORD arg0) {
+    (void)&mem_00925134;
+    void* obj = lift_field<void*>(self, 0x0C);
+    void (*virt)(void*, DWORD) = reinterpret_cast<void (*)(void*, DWORD)>(
+        lift_field<void*>(*reinterpret_cast<void**>(obj), 0x20));
+    virt(obj, arg0);
+
+    uint8_t* it = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x80));
+    while (it != reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x84))) {
+        void* elem = *reinterpret_cast<void**>(it);
+        uint8_t* elemSub = static_cast<uint8_t*>(elem) + 0x0C;
+        ext_00528BB0(elemSub, 0x80000, arg0);
+        ext_00528BB0(elemSub, 0x20000, arg0);
+        ext_00528C70(elemSub);
+        ext_005867A0(elem, arg0);
+        it += sizeof(void*);
+    }
+}
+} // namespace lift_005867A0
