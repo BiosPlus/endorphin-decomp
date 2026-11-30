@@ -287,3 +287,39 @@ void __thiscall fn_00630EA0(void* self, const void* name) {
     ext_00630CB0(self, last_val);
 }
 } // namespace lift_00630EA0
+
+// [0x00630BD0]
+namespace lift_00630BD0 {
+extern uint32_t ext_005DFAD0(void* self, uint32_t key, const void* name);
+extern const char mem_00979AF8[];
+extern void (__thiscall* mem_00924FE4)(void*, const char*);
+extern void (__thiscall* mem_00924FF4)(void*);
+
+// @name EffectorSkeletal::vfunc_24
+// @class EffectorSkeletal
+// @summary Looks up the "Normal" channel and scales its X, Y, Z components by the given factor, storing them at +0xCC, +0xD8, +0xD4.
+// @field EffectorSkeletal +0x08 uint32_t field_0x08
+// @field EffectorSkeletal +0x0C void* field_0x0C
+// @field EffectorSkeletal +0xCC float field_0xCC
+// @field EffectorSkeletal +0xD4 float field_0xD4
+// @field EffectorSkeletal +0xD8 float field_0xD8
+void __thiscall fn_00630BD0(void* self, float scale) {
+    alignas(8) uint8_t name_buf[32];
+    mem_00924FE4(name_buf, mem_00979AF8);
+    uint32_t key = lift_field<uint32_t>(self, 0x08);
+    void* map = lift_field<void*>(self, 0x0C);
+    uint32_t result = ext_005DFAD0(map, key, name_buf);
+    mem_00924FF4(name_buf);
+    if (result != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(result));
+        auto** vtable = *reinterpret_cast<void***>(obj);
+        using GetterFn = float (__thiscall*)(void*);
+        float v0 = reinterpret_cast<GetterFn>(vtable[0x18 / 4])(obj);
+        lift_field<float>(self, 0xCC) = v0 * scale;
+        float v1 = reinterpret_cast<GetterFn>(vtable[0x24 / 4])(obj);
+        lift_field<float>(self, 0xD8) = v1 * scale;
+        float v2 = reinterpret_cast<GetterFn>(vtable[0x20 / 4])(obj);
+        lift_field<float>(self, 0xD4) = v2 * scale;
+    }
+}
+} // namespace lift_00630BD0
