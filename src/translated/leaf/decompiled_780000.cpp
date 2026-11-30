@@ -5302,3 +5302,97 @@ DWORD fn_00783D60(DWORD slot, DWORD list, DWORD index, DWORD value) {
     return static_cast<DWORD>(reinterpret_cast<uintptr_t>(slotPtr));
 }
 } // namespace lift_00783D60
+
+// [0x007842E0] sub_007842E0 (307 bytes)
+namespace lift_007842E0 {
+// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
+extern void* ext_0071E680(void* self);
+// Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement of the node held in the slot at self.)
+extern void ext_007ADDF0(void* self);
+// Known callee 0x007AD5E0: PoolAllocator::reallocateCopyOnShared_007AD5E0 (Copy-on-write reallocation of the block in the slot at self.)
+extern void ext_007AD5E0(void* self);
+extern int mem_00B6167C;
+
+// @name SparseBitSet::clearKeyBit
+// @class SparseBitSet
+// @summary Looks up the chunk covering the key taken from arg0's subobject; if its bit is set, clears it (copy-on-write on shared nodes/chunks), and always zeroes self->field_0x44[key].
+// @field Unknown +0x30 void* field_0x30 (holder: first DWORD is the node pointer, +0x04 is set to -1 on a chunk hit)
+// @field Unknown +0x44 int32_t* field_0x44 (per-key result table; entry for key is zeroed on every path)
+// @field Unknown +0x30 int16_t field_0x30 (key, read from ext_0071E680(arg0)+0x30, then set to 0xFFFF)
+// @field Unknown +0x00 void* node (node pointer held by holder)
+// @field Unknown +0x04 int32_t count (number of chunk entries in node)
+// @field Unknown +0x08 int32_t refcount (node and chunk)
+// @field Unknown +0x0c void* entries[] (chunk pointers, 4 bytes each)
+// @field Unknown +0x00 int32_t base (chunk base word index)
+// @field Unknown +0x04 int32_t len (chunk word count)
+// @field Unknown +0x0c uint32_t words[] (bitmap words)
+void fn_007842E0(void* self, void* arg0) {
+    // Subobject of arg0 carries the 16-bit key at +0x30.
+    void* sub = ext_0071E680(arg0);
+    int32_t key = static_cast<int32_t>(*reinterpret_cast<int16_t*>(static_cast<uint8_t*>(sub) + 0x30));
+    // Consume the key: overwrite it with -1.
+    void* sub2 = ext_0071E680(arg0);
+    *reinterpret_cast<uint16_t*>(static_cast<uint8_t*>(sub2) + 0x30) = 0xFFFFu;
+
+    uint8_t* selfb = static_cast<uint8_t*>(self);
+    void* holder = *reinterpret_cast<void**>(selfb + 0x30);
+    uint8_t* holderb = static_cast<uint8_t*>(holder);
+    uint8_t* node = *reinterpret_cast<uint8_t**>(holderb);
+    int32_t* table = *reinterpret_cast<int32_t**>(selfb + 0x44);
+
+    // Search chunks from the last entry down to the first.
+    bool found = false;
+    int32_t slotIndex = 0;
+    int32_t wordIndex = 0;
+    if (node != nullptr) {
+        int32_t count = *reinterpret_cast<int32_t*>(node + 0x04);
+        int shift = mem_00B6167C & 31;
+        for (int32_t i = count - 1; i >= 0; --i) {
+            uint8_t* chunk = *reinterpret_cast<uint8_t**>(node + 0x0c + 4 * i);
+            if (chunk == nullptr) continue;
+            int32_t idx = (key >> shift) - *reinterpret_cast<int32_t*>(chunk + 0x00);
+            if (idx < 0) continue;
+            if (idx >= *reinterpret_cast<int32_t*>(chunk + 0x04)) continue;
+            found = true;
+            slotIndex = i;
+            wordIndex = idx;
+            break;
+        }
+    }
+
+    if (!found) {
+        table[key] = 0;
+        return;
+    }
+
+    // Chunk hit: mark the holder's state as -1.
+    *reinterpret_cast<int32_t*>(holderb + 0x04) = -1;
+
+    uint8_t* chunk0 = *reinterpret_cast<uint8_t**>(node + 0x0c + 4 * slotIndex);
+    uint32_t word = *reinterpret_cast<uint32_t*>(chunk0 + 0x0c + 4 * wordIndex);
+    uint32_t bit = 1u << (key & 31);
+    uint32_t cleared = word & ~bit;
+    if (cleared == word) {
+        // Bit already clear: nothing to do.
+        table[key] = 0;
+        return;
+    }
+
+    // Copy-on-write the node if shared.
+    if (node != nullptr && *reinterpret_cast<int32_t*>(node + 0x08) > 1) {
+        ext_007ADDF0(holder);
+        node = *reinterpret_cast<uint8_t**>(holderb);
+    }
+
+    // Copy-on-write the chunk if shared, then store the cleared word.
+    void* slot = node + 0x0c + 4 * slotIndex;
+    uint8_t* chunkNow = *reinterpret_cast<uint8_t**>(slot);
+    if (*reinterpret_cast<int32_t*>(chunkNow + 0x08) > 1) {
+        ext_007AD5E0(slot);
+        chunkNow = *reinterpret_cast<uint8_t**>(slot);
+    }
+    *reinterpret_cast<uint32_t*>(chunkNow + 0x0c + 4 * wordIndex) = cleared;
+
+    table[key] = 0;
+}
+} // namespace lift_007842E0
