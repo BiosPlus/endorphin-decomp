@@ -5625,3 +5625,47 @@ void* __thiscall fn_0041B070(void* self) {
     return self;
 }
 } // namespace lift_0041B070
+
+// [0x0041B860]
+namespace lift_0041B860 {
+extern void ext_006A5FF2(void);
+extern void ext_006A6196(void);
+extern void ext_006A619C(void);
+extern uint32_t mem_009240F8;
+
+// @name BackBufferDC::~BackBufferDC
+// @class BackBufferDC
+// @summary Destructor: blits saved background back to the DC, reselects the old GDI object, then destroys members and base.
+// @field BackBufferDC +0x04 uint32_t hdc
+// @field BackBufferDC +0x08 uint32_t field_0x08
+// @field BackBufferDC +0x10 uint32_t member_vtable
+// @field BackBufferDC +0x18 uint32_t oldObject
+// @field BackBufferDC +0x1c uint32_t srcDc
+// @field BackBufferDC +0x20 int32_t left
+// @field BackBufferDC +0x24 int32_t top
+// @field BackBufferDC +0x28 int32_t right
+// @field BackBufferDC +0x2c int32_t bottom
+// @field BackBufferDC +0x30 uint32_t active
+extern void __fastcall sub_0041B860(void* self) {
+    uint8_t* p = (uint8_t*)self;
+    typedef int (__stdcall *BitBltFn)(uint32_t, int, int, int, int, uint32_t, int, int, uint32_t);
+    typedef void (__stdcall *Sel)(uint32_t, uint32_t);
+    *(uint32_t*)p = 0x0092D814;
+    if (*(uint32_t*)(p + 0x30) != 0) {
+        int32_t l = *(int32_t*)(p + 0x20), t = *(int32_t*)(p + 0x24);
+        int32_t r = *(int32_t*)(p + 0x28), b = *(int32_t*)(p + 0x2c);
+        uint32_t src = *(uint32_t*)(p + 0x04);
+        uint32_t dc = *(uint32_t*)(*(uint32_t*)(p + 0x1c) + 4);
+        (*(BitBltFn*)&mem_009240F8)(dc, l, t, r - l, b - t, src, l, t, 0x00CC0020);
+        uint32_t old = *(uint32_t*)(p + 0x18);
+        uint32_t h = old ? *(uint32_t*)(old + 4) : 0;
+        ((Sel)ext_006A6196)(*(uint32_t*)(p + 0x04), h);
+    } else {
+        *(uint32_t*)(p + 0x08) = 0;
+        *(uint32_t*)(p + 0x04) = 0;
+    }
+    *(uint32_t*)(p + 0x10) = 0x0092A23C;
+    ((void (__fastcall *)(void*))ext_006A5FF2)(p + 0x10);
+    ((void (__fastcall *)(void*))ext_006A619C)(p);
+}
+} // namespace lift_0041B860
