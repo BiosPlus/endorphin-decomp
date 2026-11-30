@@ -4147,3 +4147,54 @@ bool fn_0079DB70(void* self, void* arg) {
     return false;
 }
 } // namespace lift_0079DB70
+
+// [0x00792900] sub_00792900 (352 bytes)
+namespace lift_00792900 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x0078D850: UnknownClass::resetPointers
+extern void ext_0078D850(void* self);
+// Vtable at 0x00997388 (first slot 0x007928E0)
+extern char mem_00997388[];
+
+// @name Unknown::releaseChildRefs_00792900
+// @class Unknown
+// @summary Sets vtable to 0x997388, zeroes the state dwords at +0x250..+0x268, frees non-null pointers at +0x278, +0x27C and +0x258 via ext_006A5C5C, then calls ext_0078D850 on this.
+// @field Unknown +0x00 void* field_0x0
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint32_t field_0x254
+// @field Unknown +0x258 void* field_0x258
+// @field Unknown +0x25c uint32_t field_0x25c
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 uint32_t field_0x264
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x278 void* field_0x278
+// @field Unknown +0x27c void* field_0x27c
+void __thiscall fn_00792900(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto f = [&](int off) -> void*& { return *reinterpret_cast<void**>(base + off); };
+    auto u = [&](int off) -> uint32_t& { return *reinterpret_cast<uint32_t*>(base + off); };
+
+    *reinterpret_cast<uintptr_t*>(base) = reinterpret_cast<uintptr_t>(mem_00997388);
+
+    void* p278 = f(0x278);
+    u(0x250) = 0;
+    u(0x268) = 0;
+    u(0x264) = 0;
+    u(0x254) = 0;
+    u(0x25c) = 0;
+    u(0x260) = 0;
+    if (p278) ext_006A5C5C(p278);
+
+    void* p27c = f(0x27c);
+    f(0x278) = nullptr;
+    if (p27c) ext_006A5C5C(p27c);
+
+    void* p258 = f(0x258);
+    f(0x27c) = nullptr;
+    if (p258) ext_006A5C5C(p258);
+
+    f(0x258) = nullptr;
+    ext_0078D850(self);
+}
+} // namespace lift_00792900
