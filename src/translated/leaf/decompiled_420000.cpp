@@ -4802,3 +4802,76 @@ void* fn_0042BD00(void* self, uint32_t arg1, void* arg2, const void* arg3) {
     return self;
 }
 } // namespace lift_0042BD00
+
+// [0x0042F970] sub_0042F970 (303 bytes)
+namespace lift_0042F970 {
+extern void __fastcall ext_006A64CC(void* self);
+extern void __fastcall ext_006A64C6(void* self, int edx_unused, void* src);
+extern int __fastcall ext_006A64C0(void* self, int edx_unused, uint32_t value);
+extern void __fastcall ext_006A64BA(void* self);
+extern void ext_006A60EE(void);
+
+// @name insertEntriesFromSource
+// @class Unknown
+// @summary Copies a source record array into a local array object, then for each record inserts its masked DWORD keys (and its head key when the flag at +0x08 is zero) via ext_006A64C0; returns TRUE only if every insert succeeds.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x48 uint32_t* field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+extern int __fastcall fn_0042F970(void* self, int edx_unused, void* src) {
+    (void)edx_unused;
+
+    // Local array object (constructed via ext_006A64CC, destroyed via ext_006A64BA).
+    // Size is assumed; the original reserved at least 0x10 bytes for it.
+    alignas(8) unsigned char local_obj[0x18] = {};
+    void* obj = local_obj;
+
+    ext_006A64CC(obj);
+    ext_006A64C6(obj, 0, src);
+
+    int ok = 1;
+    int32_t i = 0;
+    while (true) {
+        const int32_t count = lift_field<int32_t>(obj, 0x0C);
+        if (i >= count) {
+            break;
+        }
+        if (i < 0) {
+            ext_006A60EE();
+            return 0;  // original throws; unreachable in practice
+        }
+
+        void* edi = lift_field<void**>(obj, 0x08)[i];
+        bool good = true;
+
+        const int32_t n = lift_field<int32_t>(edi, 0x4C);
+        uint32_t* keys = lift_field<uint32_t*>(edi, 0x48);
+        for (int32_t j = 0; j < n; ++j) {
+            uint32_t v = keys[j];
+            if (v != 0) {
+                v &= 0xFFFFu;
+                if (ext_006A64C0(self, 0, static_cast<int32_t>(v)) == 0) {
+                    good = false;
+                    break;
+                }
+            }
+        }
+
+        if (good && lift_field<int32_t>(edi, 0x08) == 0) {
+            const uint32_t head = lift_field<uint32_t>(edi, 0x00);
+            if (ext_006A64C0(self, 0, static_cast<int32_t>(head)) == 0) {
+                good = false;
+            }
+        }
+
+        if (!good) {
+            ok = 0;
+            break;
+        }
+        ++i;
+    }
+
+    ext_006A64BA(obj);
+    return ok;
+}
+} // namespace lift_0042F970
