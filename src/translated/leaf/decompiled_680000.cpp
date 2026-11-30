@@ -5164,3 +5164,71 @@ uint8_t* __cdecl sub_00685CB0(uint8_t* first, uint8_t* last, uint8_t* result) {
     return dst;
 }
 } // namespace lift_00685CB0
+
+// [0x00682EE0]
+namespace lift_00682EE0 {
+// @name UnknownClass_0093FD44::ctor
+// @class UnknownClass_0093FD44
+// @summary Constructs an object with vtable 0x0093FD44, initializes three std::string members, and binds to a target object.
+// @field UnknownClass_0093FD44 +0x00 uint32_t vtable_0x00
+// @field UnknownClass_0093FD44 +0x04 uint32_t vtable_0x04
+// @field UnknownClass_0093FD44 +0x08 uint32_t vtable_0x08
+// @field UnknownClass_0093FD44 +0x0C std::string field_0x0C
+// @field UnknownClass_0093FD44 +0x28 uint32_t field_0x28
+// @field UnknownClass_0093FD44 +0x2C uint8_t field_0x2C
+// @field UnknownClass_0093FD44 +0x48 uint32_t field_0x48
+// @field UnknownClass_0093FD44 +0x4C uint32_t field_0x4C
+// @field UnknownClass_0093FD44 +0x50 std::string field_0x50
+// @field UnknownClass_0093FD44 +0x6C std::string field_0x6C
+// @field UnknownClass_0093FD44 +0x88 uint32_t field_0x88
+// @field UnknownClass_0093FD44 +0x8C uint32_t field_0x8C
+
+
+    void ext_00661980(void* self);
+    uint32_t ext_0041CEB0(void* self, uint32_t arg1);
+    extern void (*mem_00924FE8)(void* self);
+
+void* fn_00682EE0(void* self, void* target) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* t = static_cast<uint8_t*>(target);
+
+    ext_00661980(s);
+
+    lift_field<uint32_t>(s, 0x04) = 0x0093FA30;
+    lift_field<uint32_t>(s, 0x08) = 0x00928EFC;
+
+    lift_field<uint32_t>(s, 0x00) = 0x0093FD44;
+    lift_field<uint32_t>(s, 0x04) = 0x0093FD3C;
+    lift_field<uint32_t>(s, 0x08) = 0x0093FD10;
+
+    mem_00924FE8(s + 0x0C);
+
+    lift_field<uint32_t>(s, 0x28) = lift_field<uint32_t>(t, 0x04);
+    ext_0041CEB0(t, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x2C)));
+
+    uint32_t* val_ptr = nullptr;
+    uint32_t local_val = 0;
+    uint32_t t_sub = lift_field<uint32_t>(t, 0x04);
+    if (t_sub != 0) {
+        void* sub_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(t_sub));
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(sub_obj);
+        using Slot28Fn = uint32_t* (*)(void*, uint32_t*, void*);
+        Slot28Fn fn = reinterpret_cast<Slot28Fn>(static_cast<uintptr_t>(vtable[0x70 / 4]));
+        val_ptr = fn(sub_obj, &local_val, t);
+    } else {
+        local_val = 0;
+        val_ptr = &local_val;
+    }
+
+    lift_field<uint32_t>(s, 0x48) = *val_ptr;
+    lift_field<uint32_t>(s, 0x4C) = lift_field<uint32_t>(t, 0x04);
+
+    mem_00924FE8(s + 0x50);
+    mem_00924FE8(s + 0x6C);
+
+    lift_field<uint32_t>(s, 0x88) = 0xFFFFFFFF;
+    lift_field<uint32_t>(s, 0x8C) = 0;
+
+    return self;
+}
+} // namespace lift_00682EE0
