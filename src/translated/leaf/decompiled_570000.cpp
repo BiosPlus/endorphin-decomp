@@ -5578,3 +5578,71 @@ uint32_t fn_005705E0(const std::string& path) {
     return count;
 }
 } // namespace lift_005705E0
+
+// [0x0057AD10] sub_0057AD10 (282 bytes)
+namespace lift_0057AD10 {
+extern uint32_t mem_00924FF4;
+
+extern void ext_006A6D5C(void* p, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_00559840(void* begin, void* end, void* vec, void* owner);
+extern void ext_006A5C5C(void* p);
+extern void ext_005566D0(void* begin, void* end, void* vec, void* owner);
+extern void ext_004026E0(void* self);
+extern void ext_00558920(void* self);
+
+// @name Unknown::~Unknown_0057AD10
+// @class Unknown
+// @summary Resets vtables, initializes two sub-vectors, destroys entry ranges, string arrays and sub-objects in order, then runs base destructor.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x46C uint8_t str_0x46C
+// @field Unknown +0x48C uint8_t subobj_0x48C
+// @field Unknown +0x6A0 uint8_t vec_0x6A0
+// @field Unknown +0x6A4 void* buf_0x6A4
+// @field Unknown +0x6A8 void* end_0x6A8
+// @field Unknown +0x6AC void* cap_0x6AC
+// @field Unknown +0x6B4 uint8_t vec_0x6B4
+// @field Unknown +0x6B8 void* buf_0x6B8
+// @field Unknown +0x6BC void* end_0x6BC
+// @field Unknown +0x6C0 void* cap_0x6C0
+// @field Unknown +0x6C4 uint8_t subobj_0x6C4
+// @field Unknown +0x6E4 uint8_t subobj_0x6E4
+void fn_0057AD10(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x00957F9Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x00957F90u;
+
+    ext_006A6D5C(base + 0x6E4, 0x10u, 0x02u, 0x00556610u);
+    ext_006A6D5C(base + 0x6C4, 0x10u, 0x02u, 0x00556610u);
+
+    // First sub-vector at +0x6B4: destroy entry range then release buffer.
+    uint8_t* const vec6B4 = base + 0x6B4;
+    void* const buf6B8 = lift_field<void*>(vec6B4, 0x04);
+    if (buf6B8 != nullptr) {
+        ext_00559840(buf6B8, lift_field<void*>(vec6B4, 0x08), vec6B4, base);
+        ext_006A5C5C(lift_field<void*>(vec6B4, 0x04));
+    }
+    lift_field<void*>(vec6B4, 0x04) = nullptr;
+    lift_field<void*>(vec6B4, 0x08) = nullptr;
+    lift_field<void*>(vec6B4, 0x0C) = nullptr;
+
+    // Second sub-vector at +0x6A0: destroy string array then release buffer.
+    uint8_t* const vec6A0 = base + 0x6A0;
+    void* const buf6A4 = lift_field<void*>(vec6A0, 0x04);
+    if (buf6A4 != nullptr) {
+        ext_005566D0(buf6A4, lift_field<void*>(vec6A0, 0x08), vec6A0, base);
+        ext_006A5C5C(lift_field<void*>(vec6A0, 0x04));
+    }
+    lift_field<void*>(vec6A0, 0x04) = nullptr;
+    lift_field<void*>(vec6A0, 0x08) = nullptr;
+    lift_field<void*>(vec6A0, 0x0C) = nullptr;
+
+    ext_004026E0(base + 0x48C);
+
+    // std::string destructor via IAT slot.
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(base + 0x46C);
+
+    ext_00558920(base);
+}
+} // namespace lift_0057AD10
