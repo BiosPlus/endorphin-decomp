@@ -6549,3 +6549,41 @@ void* __thiscall fn_004B6AD0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_004B6AD0
+
+// [0x004B0D50] sub_004B0D50 (124 bytes)
+namespace lift_004B0D50 {
+extern void ext_004B0A80(void* this_ptr, uint8_t enable);
+extern uint32_t ext_0052F540(uint32_t index);
+
+// @name Unknown::ctor_004B0D50
+// @class Unknown
+// @summary Initializes the object: sets vtables at +0x00 and +0x0C, stores arg0 at +0x04, zeroes +0x08/+0x09/+0x10, invokes vtable[0] on subobject +0x0C, calls ext_004B0A80(this, 1), and loops ext_0052F540(0..14).
+// @field Unknown +0x00 DWORD vtable0 (set to 0x0094200C)
+// @field Unknown +0x04 DWORD field_0x04 (set to arg0)
+// @field Unknown +0x08 BYTE field_0x08 (zeroed)
+// @field Unknown +0x09 BYTE field_0x09 (zeroed)
+// @field Unknown +0x0C DWORD subobject (vtable set to 0x0093A444)
+// @field Unknown +0x10 DWORD field_0x10 (subobject +0x04, zeroed)
+void* fn_004B0D50(void* self, uint32_t arg0) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* sub = obj + 0x0C;
+
+    lift_field<DWORD>(obj, 0x04) = arg0;
+    lift_field<DWORD>(obj, 0x00) = 0x0094200C;
+    lift_field<DWORD>(sub, 0x00) = 0x0093A444;
+    lift_field<DWORD>(sub, 0x04) = 0;
+    lift_field<BYTE>(obj, 0x08) = 0;
+    lift_field<BYTE>(obj, 0x09) = 0;
+
+    auto vtable = reinterpret_cast<uintptr_t*>(static_cast<uintptr_t>(lift_field<DWORD>(sub, 0x00)));
+    reinterpret_cast<void (*)(void*)>(vtable[0])(sub);
+
+    ext_004B0A80(self, 1);
+
+    for (uint32_t i = 0; i < 0x0F; ++i) {
+        ext_0052F540(i);
+    }
+
+    return self;
+}
+} // namespace lift_004B0D50
