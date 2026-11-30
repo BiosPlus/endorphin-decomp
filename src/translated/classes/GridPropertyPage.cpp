@@ -36,3 +36,59 @@ void fn_0041BBB0(void* self) {
     ext_006A61E4(self);
 }
 } // namespace lift_0041BBB0
+
+// [0x0041C3A0]
+namespace lift_0041C3A0 {
+// @name GridPropertyPage::vfunc_91
+// @class GridPropertyPage
+// @summary Updates four child edit controls with formatted float and int values from the grid object at +0x1ec.
+// @field GridPropertyPage +0x8c uint8_t field_0x8c
+// @field GridPropertyPage +0xe0 uint8_t field_0xe0
+// @field GridPropertyPage +0x134 uint8_t field_0x134
+// @field GridPropertyPage +0x188 uint8_t field_0x188
+// @field GridPropertyPage +0x1ec void* field_0x1ec
+
+
+extern void (__thiscall* ext_006A6226)(void*);
+extern void* ext_00664840(void* out_str, float value);
+extern void (__thiscall* ext_006A5F50)(void*, const char* text);
+extern void* ext_00404F00(void* out_str, int32_t value);
+extern const char* (__thiscall* mem_00924FF0)(void*);
+extern void (__thiscall* mem_00924FF4)(void*);
+
+namespace {
+
+template <typename T>
+inline T call_vfunc(void* obj, size_t offset)
+{
+    auto** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<T(__thiscall*)(void*)>(vtable[offset / sizeof(void*)]);
+    return fn(obj);
+}
+
+inline void set_formatted_text(void* wnd, void* str_buf, void* s)
+{
+    ext_006A5F50(wnd, mem_00924FF0(s));
+    mem_00924FF4(str_buf);
+}
+
+} // namespace
+
+extern int32_t __fastcall fn_0041C3A0(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    ext_006A6226(self);
+
+    void* grid = *reinterpret_cast<void**>(base + 0x1ec);
+    if (grid != nullptr) {
+        uint8_t str_buf[32];
+
+        set_formatted_text(base + 0x8c, str_buf, ext_00664840(str_buf, call_vfunc<float>(grid, 0xd4)));
+        set_formatted_text(base + 0xe0, str_buf, ext_00664840(str_buf, call_vfunc<float>(grid, 0xd0)));
+        set_formatted_text(base + 0x134, str_buf, ext_00404F00(str_buf, call_vfunc<int32_t>(grid, 0xdc)));
+        set_formatted_text(base + 0x188, str_buf, ext_00404F00(str_buf, call_vfunc<int32_t>(grid, 0xd8)));
+    }
+
+    return 1;
+}
+} // namespace lift_0041C3A0
