@@ -8104,3 +8104,53 @@ void fn_0060B890(void* self) {
     ext_0060B750(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00972080)));
 }
 } // namespace lift_0060B890
+
+// [0x00603130] sub_00603130 (167 bytes)
+namespace lift_00603130 {
+extern float mem_00A93710;   // 0.001f epsilon
+extern double mem_0092A270;  // 1.0
+
+// @name Unknown::blendVirtualSamplesWithEpsilon_00603130
+// @class Unknown
+// @summary Samples two virtual getters on this+0x04 (slots 0x9C and 0x98) with arg this+0x34, offsets them by +/-0.001, selects a bracketed value against the stack threshold, stores it to +0x2C and writes 2*((X-a)/(b-a))-1 to +0x58.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x2C float field_0x2c
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x58 float field_0x58
+void fn_00603130(void* self, float t) {
+    void* const target = lift_field<void*>(self, 0x04);
+
+    // First virtual sample: vtable slot at byte offset 0x9C.
+    void* const vt1 = lift_field<void*>(target, 0);
+    const uint32_t arg1 = lift_field<uint32_t>(self, 0x34);
+    auto const fn1 = reinterpret_cast<float (*)(void*, uint32_t)>(lift_field<void*>(vt1, 0x9C));
+    const float r1 = fn1(target, arg1);
+    const float a = r1 + mem_00A93710;
+
+    // Second virtual sample: vtable slot at byte offset 0x98.
+    void* const vt2 = lift_field<void*>(target, 0);
+    const uint32_t arg2 = lift_field<uint32_t>(self, 0x34);
+    auto const fn2 = reinterpret_cast<float (*)(void*, uint32_t)>(lift_field<void*>(vt2, 0x98));
+    const float r2 = fn2(target, arg2);
+    const float b = r2 - mem_00A93710;
+
+    // Bracket selection: X is a when a > t, else min-like pick of t / b.
+    float x;
+    if (a > t) {
+        x = a;
+    } else if (!(b < t)) {
+        x = t;
+    } else {
+        x = b;
+    }
+    const float y = a;
+    const float z = b;
+
+    lift_field<float>(self, 0x2C) = x;
+
+    const double p = static_cast<double>(x) - static_cast<double>(y);
+    const float d = static_cast<float>(static_cast<double>(z) - static_cast<double>(y));
+    const float q = static_cast<float>(p / static_cast<double>(d));
+    lift_field<float>(self, 0x58) = static_cast<float>(2.0 * static_cast<double>(q) - mem_0092A270);
+}
+} // namespace lift_00603130
