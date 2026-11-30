@@ -9637,3 +9637,44 @@ void fn_0067E130(float* out, const float* B, const float* src, float scale) {
     out[2] = out[2] * f;
 }
 } // namespace lift_0067E130
+
+// [0x0067E310] sub_0067E310 (255 bytes)
+namespace lift_0067E310 {
+// Known callee 0x0067E110: ExtractMat3x3FromRows (Builds a row-major 3x3 float matrix at out from three 16-byte-strided rows of self and returns out.)
+extern void* ext_0067E110(const void* self, void* out);
+// Known callee 0x0067E130: Matrix3x3::toRotationVectorScaled (Computes M = src * transpose(B), orthonormalizes it, extracts axis-angle from its quaternion, multiplies the rotation vector by B, and writes it divided by scale into out.)
+extern void ext_0067E130(float* out, const float* B, const float* src, float scale);
+// Known callee 0x00552130: Matrix4::getRow (Copies a 4-float row/element at the given index from this object into out.)
+extern uint32_t ext_00552130(void* self, void* out, uint32_t index);
+
+// @name computeRelativeMotion_0067E310
+// @summary Writes rotation vector between two Matrix4 frames into outRot and the row-3 translation delta, scaled by 1/scale, into outDelta.
+void fn_0067E310(float* outDelta, float* outRot, void* objB, void* objA, float scale) {
+    float m1[9];
+    float m2[9];
+    ext_0067E110(objA, m1);
+    ext_0067E110(objB, m2);
+    ext_0067E130(outRot, m2, m1, scale);
+
+    float rowA[4];
+    float rowB[4];
+    float d[3];
+
+    ext_00552130(objA, rowA, 3);
+    ext_00552130(objB, rowB, 3);
+    d[0] = rowA[0] - rowB[0];
+
+    ext_00552130(objA, rowA, 3);
+    ext_00552130(objB, rowB, 3);
+    d[1] = rowA[1] - rowB[1];
+
+    ext_00552130(objA, rowA, 3);
+    ext_00552130(objB, rowB, 3);
+    d[2] = rowA[2] - rowB[2];
+
+    const float inv = 1.0f / scale;
+    outDelta[0] = d[0] * inv;
+    outDelta[1] = d[1] * inv;
+    outDelta[2] = d[2] * inv;
+}
+} // namespace lift_0067E310
