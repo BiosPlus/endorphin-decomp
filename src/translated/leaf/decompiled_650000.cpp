@@ -6195,3 +6195,114 @@ void __thiscall sub_0065B3C0(void* self) {
     }
 }
 } // namespace lift_0065B3C0
+
+// [0x0065FFE0]
+namespace lift_0065FFE0 {
+extern void ext_0065FC80(void*, void*, void*);
+extern void ext_0065F850(void*, void*);
+extern uint32_t mem_00924EF4;
+
+// @name std::_Unguarded_partition<std::string*>
+// @summary 3-way partitions a range of std::string elements around a median pivot
+void* __cdecl sub_0065FFE0(void* out_pair, void* first, void* last) {
+    using cmp_fn = uint8_t(__cdecl*)(const void*, const void*);
+    auto cmp = reinterpret_cast<cmp_fn>(mem_00924EF4);
+
+    uint8_t* first_b = static_cast<uint8_t*>(first);
+    uint8_t* last_b = static_cast<uint8_t*>(last);
+
+    int32_t count = static_cast<int32_t>(last_b - first_b) >> 5;
+    uint8_t* pmid = first_b + ((count / 2) << 5);
+    ext_0065FC80(first_b, pmid, last_b - 0x20);
+
+    uint8_t* pfirst = pmid;
+    uint8_t* plast = pmid + 0x20;
+
+    while (first_b < pfirst) {
+        uint8_t* prev = pfirst - 0x20;
+        if (cmp(prev, pfirst) || cmp(pfirst, prev)) {
+            break;
+        }
+        pfirst = prev;
+    }
+
+    while (plast < last_b) {
+        if (cmp(plast, pfirst) || cmp(pfirst, plast)) {
+            break;
+        }
+        plast += 0x20;
+    }
+
+    uint8_t* glast = pfirst;
+    uint8_t* gfirst = plast;
+
+    for (;;) {
+        for (; gfirst < last_b; gfirst += 0x20) {
+            if (cmp(pfirst, gfirst)) {
+                continue;
+            }
+            if (cmp(gfirst, pfirst)) {
+                break;
+            }
+            ext_0065F850(plast, gfirst);
+            plast += 0x20;
+        }
+
+        uint8_t* glast_saved = glast;
+        if (glast > first_b) {
+            for (;;) {
+                uint8_t* prev_g = glast - 0x20;
+                if (cmp(prev_g, pfirst)) {
+                    glast = prev_g;
+                    glast_saved -= 0x20;
+                    if (first_b >= glast_saved) {
+                        glast = glast_saved;
+                        break;
+                    }
+                } else if (cmp(pfirst, prev_g)) {
+                    glast = glast_saved;
+                    break;
+                } else {
+                    pfirst -= 0x20;
+                    ext_0065F850(pfirst, prev_g);
+                    glast = prev_g;
+                    glast_saved -= 0x20;
+                    if (first_b >= glast_saved) {
+                        glast = glast_saved;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (glast == first_b) {
+            if (gfirst == last_b) {
+                uint32_t* out = static_cast<uint32_t*>(out_pair);
+                out[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pfirst));
+                out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(plast));
+                return out_pair;
+            }
+            if (plast != gfirst) {
+                ext_0065F850(pfirst, plast);
+            }
+            ext_0065F850(pfirst, gfirst);
+            plast += 0x20;
+            pfirst += 0x20;
+            gfirst += 0x20;
+        } else {
+            glast -= 0x20;
+            if (gfirst == last_b) {
+                pfirst -= 0x20;
+                if (glast != pfirst) {
+                    ext_0065F850(glast, pfirst);
+                }
+                plast -= 0x20;
+                ext_0065F850(pfirst, plast);
+            } else {
+                ext_0065F850(gfirst, glast);
+                gfirst += 0x20;
+            }
+        }
+    }
+}
+} // namespace lift_0065FFE0
