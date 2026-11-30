@@ -6037,3 +6037,89 @@ void __thiscall fn_005973F0(void* self) {
     }
 }
 } // namespace lift_005973F0
+
+// [0x0059AB50]
+namespace lift_0059AB50 {
+extern void __thiscall ext_00427A60(void* iter);
+extern uint32_t __cdecl ext_00620C90(void* obj);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __thiscall ext_0059A9F0(void* self, uint32_t arg1, uint32_t arg2);
+
+extern uint32_t mem_00925134;
+extern const char* mem_00A9F41C;
+extern uint32_t mem_00924FC0;
+extern const char* mem_00A9F838;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+struct CheckedVecIter {
+    void* container;
+    void* container2;
+    uint32_t* cur;
+};
+
+using StringGetterFn = const std::string* (__thiscall*)(void* self, std::string* out);
+
+static bool isSentinelNode(uintptr_t addr) {
+    return addr == 0x00B53A34 || addr == 0x00B53B30 || addr == 0x00B53AB0 ||
+           addr == 0x00B53A70 || addr == 0x00B53AF0;
+}
+
+static const std::string* call_string_getter_slot2(void* obj, std::string* out) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    StringGetterFn fn = reinterpret_cast<StringGetterFn>(vtbl[2]);
+    return fn(obj, out);
+}
+
+} // namespace
+
+// @name collectMatchingChildren_0059AB50
+// @summary Iterates filtered children at node+0x24 matching mem_00A9F41C, initializes range via ext_00620C90, and registers non-zero results with ext_0059A9F0.
+// @field Node +0x24 uint32_t* children_begin
+// @field Node +0x28 uint32_t* children_end
+// @field Child +0x04 std::string name
+void __thiscall fn_0059AB50(void* self, void* node) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FF4;
+
+    uintptr_t nodeAddr = reinterpret_cast<uintptr_t>(node);
+    if (isSentinelNode(nodeAddr)) {
+        return;
+    }
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(node) + 0x24;
+    CheckedVecIter it{
+        vec,
+        vec,
+        *reinterpret_cast<uint32_t**>(vec + 0x04),
+    };
+    ext_00427A60(&it);
+
+    CheckedVecIter endIt{
+        vec,
+        vec,
+        *reinterpret_cast<uint32_t**>(vec + 0x08),
+    };
+    ext_00427A60(&endIt);
+
+    while (it.cur < endIt.cur) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it.cur));
+        const std::string& elemName = *reinterpret_cast<const std::string*>(elem + 0x04);
+        if (elemName == mem_00A9F41C) {
+            uint32_t res = ext_00620C90(elem);
+            uint32_t itemAddr = ext_0063EFE0(elem, mem_00A9F838);
+            void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(itemAddr));
+
+            std::string tempName;
+            call_string_getter_slot2(item, &tempName);
+            if (res != 0) {
+                ext_0059A9F0(self, res, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tempName)));
+            }
+        }
+        ++it.cur;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0059AB50
