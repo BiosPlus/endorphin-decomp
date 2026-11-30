@@ -6760,3 +6760,50 @@ void* __thiscall sub_004C6520(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004C6520
+
+// [0x004C7FA0]
+namespace lift_004C7FA0 {
+extern void* __thiscall ext_004C32A0(void* self, const void* other);
+extern uint32_t mem_00924FE0;
+extern uint8_t mem_00945DA4[];
+extern uint8_t mem_00945D5C[];
+extern uint8_t mem_00945D1C[];
+extern uint8_t mem_00945CCC[];
+extern uint8_t mem_00945CB4[];
+extern uint8_t mem_00945CA4[];
+extern uint8_t mem_00945C78[];
+
+// @name NMData::AnimationEventDataDerived::AnimationEventDataDerived
+// @class NMData::AnimationEventDataDerived
+// @summary Copy-constructs a class derived from NMData::AnimationEventData, setting vftables, copy-constructing a std::string at +0x180, and zeroing +0x19c.
+// @field NMData::AnimationEventDataDerived +0x00 void* vftable_0x00
+// @field NMData::AnimationEventDataDerived +0x04 void* vftable_0x04
+// @field NMData::AnimationEventDataDerived +0x08 void* vftable_0x08
+// @field NMData::AnimationEventDataDerived +0x0c void* vftable_0x0c
+// @field NMData::AnimationEventDataDerived +0x150 void* vftable_0x150
+// @field NMData::AnimationEventDataDerived +0x154 void* vftable_0x154
+// @field NMData::AnimationEventDataDerived +0x158 void* vftable_0x158
+// @field NMData::AnimationEventDataDerived +0x180 std::string field_0x180
+// @field NMData::AnimationEventDataDerived +0x19c uint32_t field_0x19c
+void* __thiscall sub_004C7FA0(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    ext_004C32A0(s, o);
+
+    *reinterpret_cast<uintptr_t*>(s + 0x000) = reinterpret_cast<uintptr_t>(mem_00945DA4);
+    *reinterpret_cast<uintptr_t*>(s + 0x004) = reinterpret_cast<uintptr_t>(mem_00945D5C);
+    *reinterpret_cast<uintptr_t*>(s + 0x008) = reinterpret_cast<uintptr_t>(mem_00945D1C);
+    *reinterpret_cast<uintptr_t*>(s + 0x00c) = reinterpret_cast<uintptr_t>(mem_00945CCC);
+    *reinterpret_cast<uintptr_t*>(s + 0x150) = reinterpret_cast<uintptr_t>(mem_00945CB4);
+    *reinterpret_cast<uintptr_t*>(s + 0x154) = reinterpret_cast<uintptr_t>(mem_00945CA4);
+    *reinterpret_cast<uintptr_t*>(s + 0x158) = reinterpret_cast<uintptr_t>(mem_00945C78);
+
+    using StringCopyCtor = void*(__thiscall*)(void*, const void*);
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(s + 0x180, o + 0x180);
+
+    *reinterpret_cast<uint32_t*>(s + 0x19c) = 0;
+
+    return self;
+}
+} // namespace lift_004C7FA0
