@@ -428,6 +428,7 @@ struct Unknown_Fields {
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    linked  (evidence: 0x006BA780, 0x006BDAF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    listB_prev  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  list_count  (evidence: 0x007ABD40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 list_head  (evidence: 0x0049EB50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    list_sentinel  (evidence: 0x0049D1C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    m01  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x4
@@ -1047,6 +1048,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t*                listC  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 listHead  (evidence: 0x007B2B10) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    list_head  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void**                   list_items  (evidence: 0x007ABD40) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string field_0x14 (returned address when the +0x4C string equals the literal)  (evidence: 0x00584BD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  CriticalSectionLock      lock  (evidence: 0x006714E0, 0x006715C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x14

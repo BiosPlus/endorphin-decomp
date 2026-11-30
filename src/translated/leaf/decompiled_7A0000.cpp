@@ -2984,3 +2984,65 @@ uint8_t fn_007AE280(void* self, void* const* arr, int32_t n) {
     return 0;
 }
 } // namespace lift_007AE280
+
+// [0x007ABD40]
+namespace lift_007ABD40 {
+// @name Unknown::findOrAppendItem
+// @class Unknown
+// @summary Scans the item list at +0x4 for an entry whose key matches the arg's getter value; on match bumps that item's counter at +0x4c and re-registers it, otherwise allocates a 0x50-byte item, initializes it, and appends it to the list. Returns true only on match.
+// @field Unknown +0x4 int32_t list_count
+// @field Unknown +0x14 void** list_items
+
+void* __cdecl ext_006A5C62(uint32_t size);
+const char* __thiscall ext_006E6340(void* self);
+int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_006BA260(void* self, int32_t value);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006E6350(void* self, uint32_t arg1);
+void __thiscall ext_006B9D70(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern uint8_t __thiscall fn_007ABD40(void* self, void* arg1) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+
+    int32_t count = *reinterpret_cast<int32_t*>(self_bytes + 0x04);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(self_bytes + 0x14);
+        void* elem = items[i];
+        const char* key = ext_006E6340(arg1);
+        if (ext_006BA7C0(static_cast<const char* const*>(elem), key) != 0) {
+            // Found: bump the matched item's counter and re-register it.
+            uint8_t local_obj[0x40] = {};
+            ext_006B9D10(local_obj);
+
+            items = *reinterpret_cast<void***>(self_bytes + 0x14);
+            uint8_t* item = static_cast<uint8_t*>(items[i]);
+            int32_t* counter = reinterpret_cast<int32_t*>(item + 0x4C);
+            *counter += 1;
+
+            ext_006B9E60(local_obj, item);
+            ext_006BA260(local_obj, *counter);
+            int32_t value = ext_006E7460(local_obj);
+            ext_006E6350(arg1, static_cast<uint32_t>(value));
+            ext_006B9D70(local_obj);
+            return 1;
+        }
+    }
+
+    // Not found: allocate and initialize a new item, then append it.
+    void* item = ext_006A5C62(0x50);
+    if (item != nullptr) {
+        const char* s = ext_006E6340(arg1);
+        ext_006B9D80(item, s);
+        *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(item) + 0x4C) = 0;
+    }
+
+    void* slot = item;
+    int32_t index = *reinterpret_cast<int32_t*>(self_bytes + 0x04);
+    ext_006D2170(self_bytes + 0x04, index, &slot);
+    return 0;
+}
+} // namespace lift_007ABD40
