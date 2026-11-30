@@ -185,7 +185,7 @@ struct Object_Fields {
     // +0xA8  uint8_t                  field_0xa8  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    field_0xa8  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  field_0xa9  (evidence: 0x00785E00)
-    // +0xB0  uint8_t[0x14]            entries_deque  (evidence: 0x0043DAD0) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  uint8_t[0x14]            entries_deque  (evidence: 0x0043DAD0, 0x0043DB90) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  float                    field_0xb0  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xB0
     // +0xB4  float                    field_0xb4  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70)
     // +0xB8  float                    field_0xb8  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70)
@@ -204,6 +204,7 @@ struct Object_Fields {
     // +0xF8  uint32_t                 field_0xf8  (evidence: 0x0043DC90) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  void*                    field_0xf8  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  int32_t                  total  (evidence: 0x0043DAD0) // CONFLICT: multiple definitions at +0xF8
+    // +0xFC  int32_t                  max_width  (evidence: 0x0043DB90)
     // +0x10C uint8_t                  field_0x10c  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    timerObject  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x10C
     // +0x110 float[16]                worldMatrix  (evidence: 0x007CA080)

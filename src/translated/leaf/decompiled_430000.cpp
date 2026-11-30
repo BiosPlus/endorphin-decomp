@@ -8846,3 +8846,47 @@ void __stdcall fn_00437360(int32_t arg0) {
     }
 }
 } // namespace lift_00437360
+
+// [0x0043DB90]
+namespace lift_0043DB90 {
+extern void (__cdecl *mem_00925134)(void);
+extern int32_t (__thiscall *mem_0092431c)(void *);
+extern const char * (__thiscall *mem_00924300)(void *);
+extern int32_t (__stdcall *mem_00924080)(void *, const char *, int32_t, void *);
+
+// @name Object::computeMaxActiveEntryWidth
+// @class Object
+// @summary Computes the maximum text width (+ 0x18 padding) of active (+0x34 != 0) entries in the deque at +0xB0 into +0xFC.
+// @field Object +0xb0 uint8_t[0x14] entries_deque
+// @field Object +0xfc int32_t max_width
+void __fastcall sub_0043DB90(char *self, void *edx_unused, char *pDC)
+{
+    (void)edx_unused;
+    char *dq = self + 0xb0;
+    *(int32_t *)(self + 0xfc) = 0;
+
+    uint32_t begin = *(uint32_t *)(dq + 0xc);
+    uint32_t end = *(uint32_t *)(dq + 0x10) + begin;
+    if (!(begin <= end)) mem_00925134();
+
+    for (uint32_t cur = begin; cur != end; ++cur) {
+        uint32_t blk = cur >> 2;
+        uint32_t mapsize = *(uint32_t *)(dq + 0x8);
+        if (!(mapsize > blk)) blk -= mapsize;
+        uint32_t **map = *(uint32_t ***)(dq + 0x4);
+        char *elem = (char *)((uint32_t *)map[blk])[cur & 3];
+        if (*(uint8_t *)(elem + 0x34) != 0) {
+            int32_t size[2] = {0, 0};
+            void *str_obj = elem + 0x1c;
+            int32_t len = mem_0092431c(str_obj);
+            const char *str = mem_00924300(str_obj);
+            void *hdc = *(void **)(pDC + 0x8);
+            mem_00924080(hdc, str, len, size);
+            int32_t width = size[0] + 0x18;
+            if (*(int32_t *)(self + 0xfc) < width) {
+                *(int32_t *)(self + 0xfc) = width;
+            }
+        }
+    }
+}
+} // namespace lift_0043DB90
