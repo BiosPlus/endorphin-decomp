@@ -286,3 +286,30 @@ void fn_00507F10(void* self, void* arg0) {
     ext_00517140(self, arg0);
 }
 } // namespace lift_00507F10
+
+// [0x0067CF70] EvolvedIndividual::vfunc_9 (115 bytes)
+namespace lift_0067CF70 {
+extern void ext_00663470(void* arg0, void* str);
+
+using msvcp80_string_ctor_t = void (__thiscall*)(void* self);
+using msvcp80_string_dtor_t = void (__thiscall*)(void* self);
+extern msvcp80_string_ctor_t mem_00924FE8;
+extern msvcp80_string_dtor_t mem_00924FF4;
+
+// @name EvolvedIndividual::vfunc_9
+// @class EvolvedIndividual
+// @summary Serializes or formats this object into a temporary std::string via vfunc_4 and passes it to sub_00663470.
+// @field EvolvedIndividual +0x00 void** vtable
+void fn_0067CF70(void* self, void* arg0, uint32_t /*arg1*/) {
+    alignas(8) uint8_t tmp_str[0x1C];
+    mem_00924FE8(tmp_str);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    using vfunc_4_t = void (__thiscall*)(void* self, void* out_str, int32_t flag);
+    auto vfunc_4 = reinterpret_cast<vfunc_4_t>(vtable[4]);
+    vfunc_4(self, tmp_str, 1);
+
+    ext_00663470(arg0, tmp_str);
+    mem_00924FF4(tmp_str);
+}
+} // namespace lift_0067CF70
