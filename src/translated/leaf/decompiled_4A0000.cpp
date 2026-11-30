@@ -73,6 +73,7 @@ void fn_004A5BE0(void* self) {
 }
 } // namespace lift_00594790
 } // namespace lift_004A5BE0
+#include <exception>
 
 // [0x004AECE0] sub_004AECE0 (25 bytes)
 namespace lift_004AECE0 {
@@ -7212,3 +7213,167 @@ void fn_004AFC60(void* self, uint32_t arg1) {
     ext_00466BA0(base + 0x23C, &flag, 0);
 }
 } // namespace lift_004AFC60
+
+// [0x004AC270] sub_004AC270 (566 bytes)
+namespace lift_004AC270 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x006690D0: getStaticObject_00B59548 (One-time guarded init of the static object at 0xB59548 (ext_00668FC0 with arg 0, then atexit registration of 0x009216B0) cached in 0xB5947C; returns its address.)
+extern void* ext_006690D0(void);
+// Known callee 0x00669B50: resolveIndexedPathWithFallback (Looks up an entry at index 1 by primary key or non-empty fallback key, resolves its relative path against this+0x48, and writes it to outPath.)
+extern bool ext_00669B50(void* self, const void* primaryKey, const void* fallbackKey, void* owner, void* outPath);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds msg = arg1 + lit2 + arg2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, sets the vtable to 0x0092E2E0, copy-constructs the std::string at +0x28 from arg2. Returns self.)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+// Known callee 0x004EC300: Unknown::assignCharacterEntry (Builds a temporary std::string from the literal "$character", looks up the entry for that key plus the 32-bit argument in the tree at this+0x140, assigns the temporary to the returned mapped string, then destroys the temporary.)
+extern void ext_004EC300(void* self, void* key);
+// Known callee 0x004ABFF0: lookupNameViaField180 (Builds a temporary std::string from a C string and searches the vector at this->field_0x180 + 0x11c with findByName; returns its result)
+extern void* ext_004ABFF0(void* self, const char* name);
+// Known callee 0x00682E00: sub_00682E00 (This-adjustor thunk: adjusts `this` by +0x50 and forwards through mem_00924FDC.)
+extern void ext_00682E00(void* self, void* str);
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+
+// Boilerplate / data references (MSVC SEH cookie, return-address slot, table bounds).
+extern int mem_00888AC5;
+extern unsigned char mem_00ADF5C4[0x1C];   // global std::string compared against this+0x30c
+extern void* mem_00AD89B8;                 // global controller pointer
+extern int mem_00AD89B4;                   // nesting counter for the controller
+extern void* mem_00924FC4;                 // std::operator==(string const&, string const&)
+extern void* mem_00924FE8;                 // std::basic_string() ctor
+extern void* mem_00924FE4;                 // std::basic_string(const char*) ctor
+extern void* mem_00924FF4;                 // ~std::basic_string()
+extern void* mem_00924FDC;                 // std::basic_string::operator=
+extern const char mem_0093F96C[];          // "StateImport"
+extern const char mem_0093F978[];          // "BehaviourImport"
+extern const unsigned char mem_009D3748[]; // _ThrowInfo for _CxxThrowException
+extern void* mem_00924FA0;                 // std::cout (object value)
+extern void* mem_00924E90;                 // std::endl (manip value)
+extern void* mem_00924E94;                 // std::operator<<(ostream&, string const&)
+extern void* mem_00924E98;                 // std::basic_ostream::operator<<(manip)
+extern int mem_004AC400;                   // unwinder continuation address (replaced by try/catch)
+extern void* mem_00ADF9BC;                 // table of 9 C-string names (32-bit entries)
+extern void* mem_00ADF9E0;                 // end of that table (exclusive)
+
+// MSVC CRT calls through the IAT slots above. __thiscall is a no-op off MSVC (lift_compat.h).
+using StrEqFn     = bool(__cdecl*)(const void*, const void*);
+using StrCtorCFn  = void(__thiscall*)(void*, const char*);
+using StrCtorFn   = void(__thiscall*)(void*);
+using StrDtorFn   = void(__thiscall*)(void*);
+using StrAssignFn = void(__thiscall*)(void*, const void*);
+using VSlot8Fn    = void(__thiscall*)(void*, void*);
+using OStreamStrFn   = void*(__cdecl*)(void*, const void*);
+using OStreamManipFn = void*(__thiscall*)(void*, void*);
+
+static bool strEq(const void* a, const void* b) {
+    return (*reinterpret_cast<StrEqFn*>(&mem_00924FC4))(a, b);
+}
+static void strCtor(void* s) {
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(s);
+}
+static void strCtorC(void* s, const char* text) {
+    (*reinterpret_cast<StrCtorCFn*>(&mem_00924FE4))(s, text);
+}
+static void strDtor(void* s) {
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s);
+}
+static void strAssign(void* dst, const void* src) {
+    (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(dst, src);
+}
+
+// @name Unknown::resolveImportsAndRegisterEntries_004AC270
+// @class Unknown
+// @summary Resolves the StateImport/BehaviourImport path via the static object, stores it at this+0x344 when it differs, and registers each name from the 0xADF9BC table into the entry at this+0x180.
+// @field Unknown +0x180 void* field_0x180
+// @field Unknown +0x30c std::string field_0x30c
+// @field Unknown +0x328 uint8_t field_0x328
+// @field Unknown +0x344 std::string field_0x344
+
+void fn_004AC270(void* self) {
+    unsigned char* selfName = &lift_field<unsigned char>(self, 0x30c);
+
+    // Early out when this+0x30c already equals the global name.
+    if (strEq(selfName, mem_00ADF5C4)) {
+        return;
+    }
+
+    // Controller enter: first user raises the flag at +0x153 and runs the timer-stop path.
+    void* ctrl = mem_00AD89B8;
+    if (ctrl != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctrl, 0x153) = 1;
+            ext_00472350(ctrl);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* staticObj = ext_006690D0();
+
+    // Three std::string temporaries: result (0x58), fallback (0x3C), primary (0x78).
+    alignas(8) unsigned char s58[0x1C];
+    alignas(8) unsigned char s3c[0x1C];
+    alignas(8) unsigned char s78[0x1C];
+    strCtor(s58);
+    strCtorC(s3c, mem_0093F96C);
+    strCtorC(s78, mem_0093F978);
+
+    bool resolved = ext_00669B50(staticObj, s78, s3c, selfName, s58);
+
+    strDtor(s78);
+    strDtor(s3c);
+
+    if (!resolved) {
+        // Build the decorated exception object and throw it.
+        alignas(8) unsigned char exc[0x44];
+        strCtorC(s3c, mem_0093F978);
+        ext_0041FF30(exc, s3c, selfName);
+        ext_006A6DD2(exc, mem_009D3748);
+    }
+
+    // If this+0x344 already equals the result, nothing to store.
+    unsigned char* selfEntry = &lift_field<unsigned char>(self, 0x344);
+    if (!strEq(selfEntry, s58)) {
+        try {
+            void* obj = lift_field<void*>(self, 0x180);
+            void* vtable = *reinterpret_cast<void**>(obj);
+            auto slot8 = reinterpret_cast<VSlot8Fn>(reinterpret_cast<void**>(vtable)[8]);
+            slot8(obj, s58);
+            strAssign(selfEntry, s58);
+        } catch (const std::exception& e) {
+            // Original catch funclet: cout << message << endl via the MSVCP80 slots.
+            alignas(8) unsigned char msg[0x1C];
+            strCtorC(msg, e.what());
+            (*reinterpret_cast<OStreamStrFn*>(&mem_00924E94))(mem_00924FA0, msg);
+            (*reinterpret_cast<OStreamManipFn*>(&mem_00924E98))(mem_00924FA0, mem_00924E90);
+            strDtor(msg);
+        }
+
+        ext_004EC300(lift_field<void*>(self, 0x180), &lift_field<unsigned char>(self, 0x328));
+
+        // Walk the 9-entry name table (0xADF9BC .. 0xADF9E0, 4-byte stride) and register each name.
+        constexpr std::size_t kNameCount = (0x00ADF9E0 - 0x00ADF9BC) / 4;
+        (void)&mem_00ADF9E0; // table end sentinel (exclusive); metadata only
+        for (std::size_t i = 0; i < kNameCount; ++i) {
+            const char* name = reinterpret_cast<const char* const*>(&mem_00ADF9BC)[i];
+            void* hit = ext_004ABFF0(self, name);
+            if (hit != nullptr) {
+                strCtorC(s3c, name);
+                ext_00682E00(hit, s3c);
+                strDtor(s3c);
+            }
+        }
+    }
+
+    strDtor(s58);
+
+    // Controller leave: last user clears +0x153 and runs the stop path.
+    if (ctrl != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctrl, 0x153) = 0;
+            ext_0046F930(ctrl);
+        }
+    }
+}
+} // namespace lift_004AC270
