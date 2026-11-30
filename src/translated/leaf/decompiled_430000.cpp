@@ -10088,3 +10088,87 @@ bool __fastcall fn_0043F8B0(void* self, void* /*edx*/, uint32_t arg0) {
     return true;
 }
 } // namespace lift_0043F8B0
+
+// [0x0043B810]
+namespace lift_0043B810 {
+extern void ext_0043B720(void** first, void** second, void** last, void* ctx);
+extern int32_t ext_004410C0(void* self);
+
+// @name partitionByMedianPivot_0043B810
+// @summary Three-way partition of [first, last) around a ninther pivot; writes equal-to-pivot range [begin, end) to out[0], out[1].
+void fn_0043B810(void*** out, void** first, void** last, void* ctx) {
+    auto less = [](void* a, void* b) {
+        return ext_004410C0(a) > 1 && ext_004410C0(b) <= 1;
+    };
+
+    void** P = first + (last - first) / 2;
+    ext_0043B720(first, P, last - 1, ctx);
+    void** Q = P + 1;
+
+    while (first < P) {
+        if (less(P[-1], *P)) break;
+        if (less(*P, P[-1])) break;
+        --P;
+    }
+
+    while (Q < last) {
+        if (less(*Q, *P)) break;
+        if (less(*P, *Q)) break;
+        ++Q;
+    }
+
+    void** I = Q;
+    void** J = P;
+
+    for (;;) {
+        while (I < last) {
+            if (less(*P, *I)) {
+                ++I;
+                continue;
+            }
+            if (less(*I, *P)) break;
+            std::swap(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        while (first < J) {
+            if (less(J[-1], *P)) {
+                --J;
+                continue;
+            }
+            if (less(*P, J[-1])) break;
+            std::swap(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J == first) {
+            if (I == last) break;
+            if (Q != I) {
+                std::swap(*Q, *P);
+            }
+            std::swap(*P, *I);
+            ++Q;
+            ++P;
+            ++I;
+        } else {
+            --J;
+            if (I == last) {
+                --P;
+                if (J != P) {
+                    std::swap(*P, *J);
+                }
+                std::swap(Q[-1], *P);
+                --Q;
+            } else {
+                std::swap(*I, *J);
+                ++I;
+            }
+        }
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_0043B810
