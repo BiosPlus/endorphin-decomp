@@ -5619,3 +5619,81 @@ extern void __thiscall fn_004C53E0(void* self, float* out_vec, float x, float y,
     out_vec[2] = vec[2] * scale;
 }
 } // namespace lift_004C53E0
+
+// [0x004C6250]
+namespace lift_004C6250 {
+// @name Unknown::computeAndApplyWeightedDirections
+// @class Unknown
+// @summary Computes the weighted average position of subobjects, then computes and applies scaled direction vectors and flags to each subobject.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+// @field Unknown +0x10 void* field_0x10
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __cdecl ext_004C6130(float* out, void* range, void* arg3);
+extern void __thiscall ext_004C53E0(void* self, float* out_vec, float x, float y, float z);
+extern void __thiscall ext_005B6780(void* self, void* vec);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, void* a2);
+
+extern void (__cdecl* mem_00925134)(void);
+extern uint32_t mem_00B40640;
+
+void __thiscall fn_004C6250(void* self) {
+    void* arg3 = reinterpret_cast<uint8_t*>(ext_00594000()) + 0x168;
+    float* center = reinterpret_cast<float*>(
+        reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x10)) + 0x30);
+
+    ext_004C6130(center, self, arg3);
+
+    void** it = lift_field<void**>(self, 0x04);
+    if (it > lift_field<void**>(self, 0x08)) {
+        mem_00925134();
+    }
+
+    while (true) {
+        void** end = lift_field<void**>(self, 0x08);
+        if (lift_field<void**>(self, 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+
+        float vec[3] = {0.0f, 0.0f, 0.0f};
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+
+        void* item = *it;
+        void* sub = reinterpret_cast<uint8_t*>(item) + 0x04;
+        using GetBlockFn = void* (__thiscall*)(void*, uint32_t);
+        void** vtable = *reinterpret_cast<void***>(sub);
+        GetBlockFn get_block = reinterpret_cast<GetBlockFn>(vtable[5]);
+        void* block = get_block(sub, mem_00B40640);
+
+        center = reinterpret_cast<float*>(
+            reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x10)) + 0x30);
+        float dx = lift_field<float>(block, 0x30) - center[0];
+        float dy = lift_field<float>(block, 0x34) - center[1];
+        float dz = lift_field<float>(block, 0x38) - center[2];
+
+        ext_004C53E0(self, vec, dx, dy, dz);
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ext_005B6780(*it, vec);
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ext_00528BF0(reinterpret_cast<uint8_t*>(*it) + 0x0C, 0x400, 1, arg3);
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_004C6250
