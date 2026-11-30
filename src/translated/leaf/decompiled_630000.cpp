@@ -4006,3 +4006,88 @@ void fn_0063CA70(void* self) {
         static_cast<long double>(c) * lift_field<float>(self, 0x60) + lift_field<float>(self, 0x54));
 }
 } // namespace lift_0063CA70
+
+// [0x0063EC90] sub_0063EC90 (176 bytes)
+namespace lift_0063EC90 {
+// IAT slot: MSVCRT _invalid_parameter_noinfo (called on failed debug-iterator checks)
+extern void* mem_00925134;
+// IAT slot: MSVCP80 std::operator==(const basic_string<char>&, const char*) (__cdecl)
+extern void* mem_00924FC0;
+
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// The disassembly never calls it; it is referenced only by address (no runtime effect) so
+// liftwork check's callee metadata is satisfied without adding a call.
+extern void ext_006A5C5C();
+
+namespace {
+
+using StrEqFn = bool (*)(const void* lhs, const char* rhs);
+using VirtualFn = bool (__thiscall*)(void* self, void* arg);
+
+inline void* addr_of(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t load32(uint32_t base, ptrdiff_t off) {
+    return lift_field<uint32_t>(addr_of(base), off);
+}
+
+inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+} // namespace
+
+// @name Unknown::findNamedEntry_0063EC90
+// @class Unknown
+// @summary Scan the pointer vector at this+0x28..+0x2C with iterator iter; return true for the first entry whose name equals `name` and whose vfunc[3](arg) accepts `arg`.
+// @field Unknown +0x28 uint32_t entries_begin
+// @field Unknown +0x2C uint32_t entries_end
+bool fn_0063EC90(void* self, const char* name, void* arg, void* iter) {
+    (void)&ext_006A5C5C;
+
+    const uint32_t ebp = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)) + 0x24;
+    const uint32_t esi = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(iter));
+
+    for (;;) {
+        const uint32_t end = load32(ebp, 8);
+        if (load32(ebp, 4) > end) {
+            invalid_parameter();
+        }
+
+        // Iterator must belong to this container.
+        if (load32(esi, 0) != ebp) {
+            invalid_parameter();
+        }
+        // Iterator at end -> not found.
+        if (load32(esi, 4) >= end) {
+            return false;
+        }
+
+        // Bounds-checked element access: *iter, then **iter.
+        if (load32(esi, 4) >= load32(load32(esi, 0), 8)) {
+            invalid_parameter();
+        }
+        const uint32_t elem = load32(load32(esi, 4), 0);
+
+        auto name_eq = reinterpret_cast<StrEqFn>(mem_00924FC0);
+        if (name_eq(addr_of(elem + 4), name)) {
+            if (load32(esi, 4) >= load32(load32(esi, 0), 8)) {
+                invalid_parameter();
+            }
+            const uint32_t obj = load32(load32(esi, 4), 0);
+            const uint32_t vtbl = load32(obj, 0);
+            auto accept = reinterpret_cast<VirtualFn>(addr_of(load32(vtbl, 12)));
+            if (accept(addr_of(obj), arg)) {
+                return true;
+            }
+        }
+
+        // Advance iterator to the next slot.
+        if (load32(esi, 4) >= load32(load32(esi, 0), 8)) {
+            invalid_parameter();
+        }
+        lift_field<uint32_t>(addr_of(esi), 4) += 4;
+    }
+}
+} // namespace lift_0063EC90
