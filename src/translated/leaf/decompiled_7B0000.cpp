@@ -3940,3 +3940,45 @@ uint32_t fn_007BA470(uint32_t a1, uint32_t a2, uint32_t a3) {
     return 1;
 }
 } // namespace lift_007BA470
+
+// [0x007BA980]
+namespace lift_007BA980 {
+extern int32_t ext_0079B030(uint32_t arg1, uint32_t arg2, uint32_t count);
+extern uint32_t ext_007BA3E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+
+// @name TIFFWriteDirectoryTagColormap
+// @summary Writes the TIFF ColorMap directory tag, checking whether all 3 color channels are identical.
+// @field TIFFDirectory +0x40 uint8_t field_0x40
+// @field TIFFDirectory +0x4e uint16_t field_0x4e
+// @field TIFFDirectory +0x90 uint16_t field_0x90
+// @field TIFFDirectory +0xf8 uint32_t[3] field_0xf8
+uint32_t fn_007BA980(uint32_t a1, uint32_t a2) {
+    void* dir = reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
+    uint8_t shift = lift_field<uint8_t>(dir, 0x40);
+    uint32_t size = (1u << (shift & 0x1f)) << 1;
+    uint32_t samples = lift_field<uint16_t>(dir, 0x4e);
+    uint32_t extra = lift_field<uint16_t>(dir, 0x90);
+    int32_t diff = static_cast<int32_t>(samples - extra);
+    uint32_t colormap_ptr = a1 + 0xf8;
+    void* cmap = reinterpret_cast<void*>(static_cast<uintptr_t>(colormap_ptr));
+
+    uint32_t count = 1;
+    if (diff < 0 || diff > 1) {
+        if (diff != 2) {
+            uint32_t ch0 = lift_field<uint32_t>(cmap, 0x0);
+            uint32_t ch2 = lift_field<uint32_t>(cmap, 0x8);
+            if (ext_0079B030(ch0, ch2, size) != 0) {
+                count = 3;
+                return ext_007BA3E0(a1, 0x12d, a2, count, colormap_ptr);
+            }
+        }
+        uint32_t ch0 = lift_field<uint32_t>(cmap, 0x0);
+        uint32_t ch1 = lift_field<uint32_t>(cmap, 0x4);
+        if (ext_0079B030(ch0, ch1, size) != 0) {
+            count = 3;
+        }
+    }
+
+    return ext_007BA3E0(a1, 0x12d, a2, count, colormap_ptr);
+}
+} // namespace lift_007BA980
