@@ -3973,3 +3973,88 @@ void* sub_007D4B90(void* tree, void* node) {
     return node;
 }
 } // namespace lift_007D4B90
+
+// [0x007DFF50]
+namespace lift_007DFF50 {
+// @name addOrientedSegment
+// @summary Transforms a point and normal, appends a 40-byte vertex/segment entry to a buffer, and optionally appends an extruded endpoint if length is non-zero.
+// @field SegmentBuffer +0x04 uint8_t* data
+// @field SegmentBuffer +0x08 int32_t capacity
+// @field SegmentBuffer +0x0c int32_t count
+// @field SegmentBuffer +0x10 float field_0x10
+// @field SegmentBuffer +0x14 float field_0x14
+// @field SegmentBuffer +0x18 float field_0x18
+// @field SegmentBuffer +0x1c uint32_t field_0x1c
+
+extern void __cdecl ext_007FC440(const float* pt, const float* mat, float* out);
+
+extern void __cdecl sub_007DFF50(
+    const float* pos,
+    const float* dir,
+    float radius,
+    uint32_t flagsLow,
+    uint8_t flagsHigh,
+    const float* extrudeDir,
+    float extrudeLen,
+    const float* matrix,
+    void* buffer)
+{
+    uint16_t flags = static_cast<uint16_t>((static_cast<uint32_t>(flagsHigh) << 8) | flagsLow);
+    uint8_t* buf = static_cast<uint8_t*>(buffer);
+    lift_field<uint32_t>(buf, 0x1c) = 1;
+
+    float nx, ny, nz;
+    if (matrix != nullptr) {
+        nx = matrix[4] * dir[1] + matrix[0] * dir[0] + matrix[8] * dir[2];
+        ny = matrix[5] * dir[1] + matrix[1] * dir[0] + matrix[9] * dir[2];
+        nz = matrix[6] * dir[1] + matrix[2] * dir[0] + matrix[10] * dir[2];
+    } else {
+        nx = dir[0];
+        ny = dir[1];
+        nz = dir[2];
+    }
+
+    lift_field<float>(buf, 0x10) += nx;
+    lift_field<float>(buf, 0x14) += ny;
+    lift_field<float>(buf, 0x18) += nz;
+
+    int32_t count = lift_field<int32_t>(buf, 0x0c);
+    int32_t capacity = lift_field<int32_t>(buf, 0x08);
+    if (count >= capacity) {
+        return;
+    }
+
+    uint8_t* base = lift_field<uint8_t*>(buf, 0x04);
+    uint8_t* entry = base + 40 * count;
+
+    if (matrix != nullptr) {
+        ext_007FC440(pos, matrix, reinterpret_cast<float*>(entry));
+    } else {
+        lift_field<float>(entry, 0x00) = pos[0];
+        lift_field<float>(entry, 0x04) = pos[1];
+        lift_field<float>(entry, 0x08) = pos[2];
+    }
+
+    lift_field<float>(entry, 0x0c) = nx;
+    lift_field<float>(entry, 0x10) = ny;
+    lift_field<float>(entry, 0x14) = nz;
+    lift_field<float>(entry, 0x18) = radius;
+    lift_field<uint16_t>(entry, 0x1c) = flags;
+
+    int32_t nextCount = count + 1;
+    lift_field<int32_t>(buf, 0x0c) = nextCount;
+
+    if (extrudeLen != 0.0f && extrudeDir != nullptr && nextCount < capacity) {
+        uint8_t* entry2 = base + 40 * nextCount;
+        lift_field<float>(entry2, 0x00) = extrudeDir[0] * extrudeLen + lift_field<float>(entry, 0x00);
+        lift_field<float>(entry2, 0x04) = extrudeDir[1] * extrudeLen + lift_field<float>(entry, 0x04);
+        lift_field<float>(entry2, 0x08) = extrudeDir[2] * extrudeLen + lift_field<float>(entry, 0x08);
+        lift_field<float>(entry2, 0x0c) = lift_field<float>(entry, 0x0c);
+        lift_field<float>(entry2, 0x10) = lift_field<float>(entry, 0x10);
+        lift_field<float>(entry2, 0x14) = lift_field<float>(entry, 0x14);
+        lift_field<float>(entry2, 0x18) = radius;
+        lift_field<uint16_t>(entry2, 0x1c) = flags;
+        lift_field<int32_t>(buf, 0x0c) = nextCount + 1;
+    }
+}
+} // namespace lift_007DFF50
