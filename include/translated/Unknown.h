@@ -4660,6 +4660,7 @@ struct Unknown_Fields {
     // +0x298 uint8_t                  field_0x298  (evidence: 0x0040C1D0) // CONFLICT: multiple definitions at +0x298
     // +0x298 std::string              file_path  (evidence: 0x0040A9B0) // CONFLICT: multiple definitions at +0x298
     // +0x298 std::uint32_t            str_0x298  (evidence: 0x0040C050) // CONFLICT: multiple definitions at +0x298
+    // +0x298 std::string field_0x298 (copied from as the base string)  (evidence: 0x0040B3C0) // CONFLICT: multiple definitions at +0x298
     // +0x29C uint32_t field_0x29c (vector begin)  (evidence: 0x005973F0) // CONFLICT: multiple definitions at +0x29C
     // +0x29C void*                    buf_0x29C  (evidence: 0x004A7870) // CONFLICT: multiple definitions at +0x29C
     // +0x29C float                    field_0x29C  (evidence: 0x005E02F0) // CONFLICT: multiple definitions at +0x29C

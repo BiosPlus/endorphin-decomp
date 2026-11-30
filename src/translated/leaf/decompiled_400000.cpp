@@ -8504,3 +8504,103 @@ void* fn_0040D140(void* self) {
     return self;
 }
 } // namespace lift_0040D140
+
+// [0x0040B3C0]
+namespace lift_0040B3C0 {
+// @name Unknown::buildPrefixedPath_0040B3C0
+// @class Unknown
+// @summary Builds out from b: empty b yields empty out; otherwise compares b against cached strings and, on a match, rebuilds a prefix from the static object and fn_0040AC20 output, then concatenates the formatted tail. Returns out.
+// @field Unknown +0x298 std::string field_0x298 (copied from as the base string)
+
+// Imported MSVCP80 entry points (original asm called these through IAT slots).
+extern void ext_string_ctor_cstr(void* self, const char* s);             // mem_00924FE4
+extern void ext_string_copy_ctor(void* self, const void* src);           // mem_00924FE0
+extern bool ext_string_eq_cstr(const void* lhs, const char* rhs);        // mem_00924FC0
+extern bool ext_string_eq(const void* lhs, const void* rhs);             // mem_00924FC4
+extern void ext_string_concat(void* ret, const void* lhs, const void* rhs); // mem_00924FD0
+extern void* ext_string_assign(void* self, const void* src);             // mem_00924FDC
+extern void ext_string_dtor(void* self);                                 // mem_00924FF4
+
+extern int mem_00924FC0;
+extern int mem_00924FC4;
+extern int mem_00924FD0;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Literal (empty string) in .rdata.
+extern const char mem_00928B5D[];
+
+// Global std::string objects and a global pointer slot.
+extern int mem_00AC853C;
+extern int mem_00AC85AC;
+extern int mem_00AC8884;
+extern int mem_00AC88A0;
+extern int mem_00AC884C;
+
+// Lifted callees (original asm calls with explicit args).
+void* ext_006690D0(void* a, const void* b);   // static object accessor
+void* ext_00669180(void* self);               // indexed-entry string lookup
+void* ext_0040AC20(void* self, void* out_str); // BuildFormattedString
+
+void* fn_0040B3C0(void* self, void* out, const void* b) {
+    (void)&mem_00924FC0;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_00AC853C;
+    (void)&mem_00AC85AC;
+    (void)&mem_00AC8884;
+    (void)&mem_00AC88A0;
+    (void)&mem_00AC884C;
+
+    // b == "" : out = "" and return.
+    if (ext_string_eq_cstr(b, mem_00928B5D)) {
+        ext_string_ctor_cstr(out, mem_00928B5D);
+        return out;
+    }
+
+    // l1 = copy of this->field_0x298
+    alignas(8) uint8_t l1[0x1C];
+    ext_string_copy_ctor(l1, &lift_field<uint8_t>(self, 0x298));
+
+    // Flag: b == global AC853C, or b == AC85AC + AC8884.
+    alignas(8) uint8_t tmp34[0x1C];
+    bool flag = ext_string_eq(b, &mem_00AC853C);
+    if (!flag) {
+        ext_string_concat(tmp34, &mem_00AC85AC, &mem_00AC8884);
+        flag = ext_string_eq(b, tmp34);
+        ext_string_dtor(tmp34);
+    }
+
+    if (flag) {
+        // Rebuild tmp34 via the static object and the indexed-entry lookup.
+        ext_string_concat(tmp34, &mem_00AC85AC, &mem_00AC8884);
+        void* obj = ext_006690D0(tmp34, &mem_00AC884C);
+        void* entry = ext_00669180(obj);
+        ext_string_assign(l1, entry);
+        ext_string_dtor(tmp34);
+    }
+
+    // Formatted tail.
+    alignas(8) uint8_t tmp6c[0x1C];
+    void* x = ext_0040AC20(self, tmp6c);
+
+    // out = ((l1 + AC88A0) + b) + x
+    alignas(8) uint8_t tmpA[0x1C];
+    alignas(8) uint8_t tmpB[0x1C];
+    ext_string_concat(tmpA, l1, &mem_00AC88A0);
+    ext_string_concat(tmpB, tmpA, b);
+    ext_string_concat(out, tmpB, x);
+
+    ext_string_dtor(tmpB);
+    ext_string_dtor(tmpA);
+    ext_string_dtor(tmp6c);
+    ext_string_dtor(l1);
+    return out;
+}
+} // namespace lift_0040B3C0
