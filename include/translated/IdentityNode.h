@@ -11,5 +11,15 @@
 namespace lifted_layout {
 struct IdentityNode_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00535610, 0x00545B80, 0x0059CB90, 0x005FF1C0)
+    // +0x14  void*                    field_0x14  (evidence: 0x00587880)
+    // +0x30  void*                    field_0x30  (evidence: 0x00587880)
+    // +0x4C  void*                    field_0x4c  (evidence: 0x00587880)
+    // +0x6C  void*                    field_0x6c  (evidence: 0x00587880)
+    // +0x7C  void*                    field_0x7c  (evidence: 0x00587880)
+    // +0x80  int32_t*                 field_0x80  (evidence: 0x00587880)
+    // +0x84  int32_t*                 field_0x84  (evidence: 0x00587880)
+    // +0x94  uint32_t                 field_0x94  (evidence: 0x00587880)
+    // +0x98  uint32_t                 field_0x98  (evidence: 0x00587880)
+    // +0x9C  uint32_t                 field_0x9c  (evidence: 0x00587880)
 };
 } // namespace lifted_layout

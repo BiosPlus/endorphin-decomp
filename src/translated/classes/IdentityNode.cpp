@@ -207,3 +207,58 @@ void* fn_0059CBD0(void* self) {
 }
 } // namespace lift_006265C0
 } // namespace lift_0059CBD0
+
+// [0x00587880] IdentityNode::vfunc_33 (125 bytes)
+namespace lift_00587880 {
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_0050BE20(void* self);
+extern void ext_00586D00(void* self);
+extern void* mem_00925134;
+extern void* mem_00924EA8;
+
+// @name IdentityNode::vfunc_33
+// @class IdentityNode
+// @summary Clears vector/string fields on IdentityNode, erases its +0x7C int32 range, and tail-calls Unknown::markSubtreeFlag.
+// @field IdentityNode +0x14 void* field_0x14
+// @field IdentityNode +0x30 void* field_0x30
+// @field IdentityNode +0x4C void* field_0x4c
+// @field IdentityNode +0x6C void* field_0x6c
+// @field IdentityNode +0x7C void* field_0x7c
+// @field IdentityNode +0x80 int32_t* field_0x80
+// @field IdentityNode +0x84 int32_t* field_0x84
+// @field IdentityNode +0x94 uint32_t field_0x94
+// @field IdentityNode +0x98 uint32_t field_0x98
+// @field IdentityNode +0x9C uint32_t field_0x9c
+void fn_00587880(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* vec_7c = base + 0x7C;
+
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+
+    int32_t* end = lift_field<int32_t*>(self, 0x84);
+    int32_t* begin = lift_field<int32_t*>(self, 0x80);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    begin = lift_field<int32_t*>(self, 0x80);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(lift_field<int32_t*>(self, 0x84))) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec_7c, out, vec_7c, begin, vec_7c, end);
+
+    ext_0050BE20(base + 0x6C);
+
+    using StringClearFn = void(__thiscall*)(void*);
+    auto string_clear = reinterpret_cast<StringClearFn>(mem_00924EA8);
+    string_clear(base + 0x14);
+    string_clear(base + 0x30);
+    string_clear(base + 0x4C);
+
+    ext_00586D00(self);
+}
+} // namespace lift_00587880
