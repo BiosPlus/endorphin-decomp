@@ -6687,3 +6687,27 @@ void __thiscall fn_00485EF0(void* self, void* arg1, void* arg2, void* arg3, floa
     }
 }
 } // namespace lift_00485EF0
+
+// [0x00486400]
+namespace lift_00486400 {
+// @name Collector::buildBlocks_00486400
+// @class Collector
+// @summary Refreshes the collected node vector, then builds output blocks into fields at +0x60, +0x80, +0xA0 and a float at +0xB4.
+// @field Collector +0x60 void* field_0x60
+// @field Collector +0x80 void* field_0x80
+// @field Collector +0xA0 void* field_0xA0
+// @field Collector +0xB4 float field_0xB4
+
+void __thiscall ext_00484970(void* self);
+void __thiscall ext_00485EF0(void* self, void* arg1, void* arg2, void* arg3, float* arg4);
+
+void __thiscall fn_00486400(void* self) {
+    ext_00484970(self);
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00485EF0(self,
+                 base + 0x60,
+                 base + 0x80,
+                 base + 0xa0,
+                 reinterpret_cast<float*>(base + 0xb4));
+}
+} // namespace lift_00486400
