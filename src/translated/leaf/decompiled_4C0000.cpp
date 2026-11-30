@@ -5270,3 +5270,62 @@ uint8_t* __thiscall sub_004C4C70(uint8_t* self, uint8_t* src) {
     return self;
 }
 } // namespace lift_004C4C70
+
+// [0x004C6130] sub_004C6130 (279 bytes)
+namespace lift_004C6130 {
+extern float ext_005B68F0(void* self); // Unknown::ComputeScaledSubObjectValue
+extern void* mem_00925134;             // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern const double mem_009453C8;      // .rdata double 1e-06
+
+// @name accumulateWeightedVectorAndNormalize
+// @summary Zeroes out[0..2], then for each pointer in the range sums s*(x,y,z) and s, where s = fn_005B68F0(item) and (x,y,z) are floats at +0x30/+0x34/+0x38 of the block returned by the item subobject's vslot 5 (+0x14) with arg3; afterwards divides out by the total weight s when it exceeds 1e-6.
+// @field PtrVector +0x04 uint32_t begin
+// @field PtrVector +0x08 uint32_t end
+// @field VecBlock +0x30 float x
+// @field VecBlock +0x34 float y
+// @field VecBlock +0x38 float z
+void fn_004C6130(float* out, void* range, void* arg3) {
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
+
+    float total = 0.0f;
+    uintptr_t it = lift_field<uint32_t>(range, 0x04);
+    const uintptr_t end = lift_field<uint32_t>(range, 0x08);
+
+    for (; it != end; it += 4) {
+        // Bounds guard from the original: element index must be below end.
+        if (!(it < end)) {
+            using InvalidFn = void (*)();
+            reinterpret_cast<InvalidFn>(mem_00925134)();
+        }
+
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(it)));
+
+        float s = ext_005B68F0(item);
+
+        // Virtual call on the subobject at item+4 (vtable slot at +0x14), passing arg3.
+        void* sub = static_cast<uint8_t*>(item) + 0x04;
+        void* vtbl = lift_field<void*>(sub, 0x00);
+        using VecFn = void* (*)(void* self, void* arg);
+        VecFn vfn = reinterpret_cast<VecFn>(lift_field<void*>(vtbl, 0x14));
+        void* block = vfn(sub, arg3);
+
+        float x = lift_field<float>(block, 0x30);
+        float y = lift_field<float>(block, 0x34);
+        float z = lift_field<float>(block, 0x38);
+
+        out[0] += x * s;
+        out[1] += y * s;
+        out[2] += z * s;
+        total += s;
+    }
+
+    if (static_cast<double>(total) > mem_009453C8) {
+        float inv = 1.0f / total;
+        out[0] *= inv;
+        out[1] *= inv;
+        out[2] *= inv;
+    }
+}
+} // namespace lift_004C6130
