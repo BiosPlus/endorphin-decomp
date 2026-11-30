@@ -2820,3 +2820,21 @@ void fn_00722570(double* out, const double* a_ptr, const double* b_ptr, const do
     *out = ext_00722730(a, *b_ptr, *c_ptr);
 }
 } // namespace lift_00722570
+
+// [0x0072DB90]
+namespace lift_0072DB90 {
+// @name sub_0072DB90
+// @summary Returns 2 if inner+0x1b is nonzero, else 1 if inner+0x19 is nonzero, else 0.
+// @field Self +0xAC uintptr_t field_0xAC
+// @field Inner +0x1B uint8_t field_0x1B
+// @field Inner +0x19 uint8_t field_0x19
+
+
+extern uint32_t __thiscall sub_0072DB90(void* self) {
+    auto inner = lift_field<uintptr_t>(self, 0xAC);
+    if (lift_field<uint8_t>(reinterpret_cast<void*>(inner), 0x1B) != 0) {
+        return 2;
+    }
+    return lift_field<uint8_t>(reinterpret_cast<void*>(inner), 0x19) != 0 ? 1u : 0u;
+}
+} // namespace lift_0072DB90

@@ -8,6 +8,8 @@
 // Recovered field layout for Inner:
 namespace lifted_layout {
 struct Inner_Fields {
+    // +0x19  uint8_t                  field_0x19  (evidence: 0x0072DB90)
+    // +0x1B  uint8_t                  field_0x1B  (evidence: 0x0072DB90)
     // +0x50  double                   field_0x50  (evidence: 0x006E86F0) // CONFLICT: multiple definitions at +0x50
     // +0x50  double                   min_val  (evidence: 0x006E8750) // CONFLICT: multiple definitions at +0x50
     // +0x58  double                   clamped_val  (evidence: 0x006E8750) // CONFLICT: multiple definitions at +0x58

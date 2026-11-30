@@ -196,6 +196,7 @@ struct Self_Fields {
     // +0x9C  std::string              field_0x9c  (evidence: 0x0054C890)
     // +0xA4  uint32_t                 hwndListBox  (evidence: 0x0040D6E0)
     // +0xA8  DWORD                    field_0xA8  (evidence: 0x006B8190, 0x006BA780)
+    // +0xAC  uintptr_t                field_0xAC  (evidence: 0x0072DB90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xAC  (evidence: 0x00401690, 0x00762ED0, 0x0077BF50) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xac  (evidence: 0x0075F810, 0x00779280) // CONFLICT: multiple definitions at +0xAC
     // +0xB0  void*                    field_0xB0  (evidence: 0x00401690)
