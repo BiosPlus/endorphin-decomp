@@ -5867,3 +5867,82 @@ void fn_00599F80(void* self, const uint32_t* val) {
     ext_005991D0(self, erase_out, found[0], index);
 }
 } // namespace lift_00599F80
+
+// [0x0059ACD0]
+namespace lift_0059ACD0 {
+// Vector_eraseTailChecked, MFC80 operator new (thunk_MFC80_ord_762), constructors,
+// std::string assign, and vector push/insert helpers used below.
+extern void ext_0050BE20(void* self);
+extern void* ext_006A5C62(size_t size);
+extern void* ext_005B0CA0(void* map_base);
+extern void ext_005A3DF0(void* self, void* a, void* b);
+extern void ext_0059A140(void* self, void** out, void* vec, void* pos, void* value);
+// MSVCP80 std::string::operator= IAT slot (dead reference, see loop body).
+extern int mem_00924FDC;
+// MSVCR80!_invalid_parameter_noinfo IAT slot (bounds asserts in the original; omitted).
+extern int mem_00925134;
+// Global object pointer passed as the second argument to ext_005A3DF0.
+extern void* mem_00B40640;
+
+// @name Unknown::appendMappedElements_0059ACD0
+// @class Unknown
+// @summary Erases the tail of a pointer vector at self+0x23c, then for each element builds a 0x84-byte node, initializes it, fills its fields from the element, and appends it to the vector at arg.
+// @field Unknown +0x23C void* field_0x23C
+// @field Unknown +0x240 void* field_0x240
+void fn_0059ACD0(void* self, void* arg) {
+    // Prologue/epilogue SEH frame (fs:[0] push/pop) is not modelled.
+
+    ext_0050BE20(arg);
+
+    uint8_t* it = lift_field<uint8_t*>(self, 0x23C);
+    for (;;) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x240);
+        if (it == end) {
+            break;
+        }
+
+        // Original bounds checks call _invalid_parameter_noinfo on failure only.
+        (void)&mem_00925134;
+
+        // Allocate and initialize a 0x84-byte node. operator new throws on failure
+        // in MSVC, so the null branch is kept only as a guard.
+        uint8_t* node = static_cast<uint8_t*>(ext_006A5C62(0x84));
+        if (node != nullptr) {
+            node = static_cast<uint8_t*>(ext_005B0CA0(node));
+        }
+
+        void* elem = *reinterpret_cast<void**>(it);
+        uint8_t* sub = static_cast<uint8_t*>(elem) + 4;
+
+        // Virtual call at vtable+0x24 on elem+4 returns a source std::string pointer.
+        uint8_t* vtbl = lift_field<uint8_t*>(sub, 0);
+        auto get_src = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtbl, 0x24));
+        void* src = get_src(sub);
+
+        // std::string::operator= on node+0x64 via MSVCP80 IAT slot. The copy itself
+        // is not modelled; the slot is kept as a dependency reference.
+        (void)src;
+        (void)&mem_00924FDC;
+
+        ext_005A3DF0(elem, node, mem_00B40640);
+
+        // Append node to the pointer vector at arg (begin +0x04, end +0x08, cap +0x0C).
+        uintptr_t vbegin = lift_field<uintptr_t>(arg, 0x04);
+        uintptr_t vend = lift_field<uintptr_t>(arg, 0x08);
+        uintptr_t vcap = lift_field<uintptr_t>(arg, 0x0C);
+        uintptr_t size = (vbegin != 0) ? ((vend - vbegin) >> 2) : 0;
+        uintptr_t capacity = (vbegin != 0) ? ((vcap - vbegin) >> 2) : 0;
+
+        if (vbegin != 0 && size < capacity) {
+            *reinterpret_cast<uintptr_t*>(vend) = reinterpret_cast<uintptr_t>(node);
+            lift_field<uintptr_t>(arg, 0x08) = vend + 4;
+        } else {
+            void* value = node;
+            void* out[2] = {nullptr, nullptr};
+            ext_0059A140(arg, out, arg, reinterpret_cast<void*>(vend), &value);
+        }
+
+        it += 4;
+    }
+}
+} // namespace lift_0059ACD0
