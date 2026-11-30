@@ -211,12 +211,16 @@ struct Self_Fields {
     // +0x74  uint8_t[0x54]            field_0x74  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74_end  (evidence: 0x00585FF0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    iterContainer  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t*                vecABegin  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    vftable_0x74  (evidence: 0x004615B0) // CONFLICT: multiple definitions at +0x74
-    // +0x78  void*                    iterNode  (evidence: 0x0065D5B0)
+    // +0x78  void*                    iterNode  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint32_t*                vecAEnd  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x78
     // +0x80  uint32_t                 field_0x80  (evidence: 0x005B0CA0, 0x007129A0)
     // +0x84  uint32_t                 field_0x84  (evidence: 0x007129A0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t*                vecBBegin  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t*                vec_begin  (evidence: 0x0043D9B0) // CONFLICT: multiple definitions at +0x84
     // +0x88  void*                    childObject  (evidence: 0x006B8190, 0x006BA780) // CONFLICT: multiple definitions at +0x88
+    // +0x88  uint32_t*                vecBEnd  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint32_t*                vec_end  (evidence: 0x0043D9B0) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint32_t                 vftable_0x88  (evidence: 0x0041BE00) // CONFLICT: multiple definitions at +0x88
     // +0x8C  uint8_t                  field_0x8c  (evidence: 0x0041BE00)

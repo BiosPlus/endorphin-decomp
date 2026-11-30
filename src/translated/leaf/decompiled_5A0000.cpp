@@ -6595,3 +6595,93 @@ void fn_005A13F0(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A13F0
+
+// [0x005A2DC0]
+namespace lift_005A2DC0 {
+extern void (*mem_00925134)();
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
+extern uint32_t* ext_00586BE0(uint32_t* out, void* container, uint32_t* begin, void* expectedContainer, uint32_t* end, const uint32_t* key);
+extern void __thiscall ext_00536230(uint8_t* self, const void* owner1, uint32_t* first, const void* owner2, uint32_t* last);
+
+// @name processAndClearVectorA
+// @summary For each dword in vector A (+0x74..+0x78), runs findKeyThenCompactTail against vector B (+0x84..+0x88), then deletes A's elements via deleteRangeChecked and clears A.
+// @field Self +0x74 uint32_t* vecABegin
+// @field Self +0x78 uint32_t* vecAEnd
+// @field Self +0x84 uint32_t* vecBBegin
+// @field Self +0x88 uint32_t* vecBEnd
+
+void __thiscall sub_005A2DC0(void* self) {
+    uint8_t* selfBytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* vecA = selfBytes + 0x70;
+    uint8_t* vecB = selfBytes + 0x80;
+    uint32_t*& aFirst = *reinterpret_cast<uint32_t**>(selfBytes + 0x74);
+    uint32_t*& aLast = *reinterpret_cast<uint32_t**>(selfBytes + 0x78);
+    uint32_t*& bFirst = *reinterpret_cast<uint32_t**>(selfBytes + 0x84);
+    uint32_t*& bLast = *reinterpret_cast<uint32_t**>(selfBytes + 0x88);
+
+    uint32_t* cursor = aFirst;
+    if (cursor > aLast) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        if (aFirst > aLast) {
+            mem_00925134();
+        }
+        if (cursor == aLast) {
+            break;
+        }
+        if (cursor >= aLast) {
+            mem_00925134();
+        }
+
+        if (bFirst > bLast) {
+            mem_00925134();
+        }
+        uint32_t* bLastBefore = bLast;
+
+        uint32_t out[2] = {0, 0};
+        uint32_t* pair = ext_00586BE0(out, vecB, bFirst, vecB, bLast, cursor);
+        if (static_cast<uintptr_t>(pair[0]) != reinterpret_cast<uintptr_t>(vecB)) {
+            mem_00925134();
+        }
+        uint32_t* iter = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(pair[1]));
+
+        if (iter != bLastBefore) {
+            int32_t n = static_cast<int32_t>(bLast - bLastBefore);
+            uint32_t* newLast = iter + n;
+            if (n > 0) {
+                size_t bytes = static_cast<size_t>(n) * 4;
+                mem_009251EC(iter, bytes, bLastBefore, bytes);
+            }
+            bLast = newLast;
+        }
+
+        if (cursor >= aLast) {
+            mem_00925134();
+        }
+        cursor += 1;
+    }
+
+    if (aFirst > aLast) {
+        mem_00925134();
+    }
+    uint32_t* first = aFirst;
+    if (first > aLast) {
+        mem_00925134();
+    }
+    ext_00536230(vecA, vecA, first, vecA, aLast);
+
+    uint32_t* lastNow = aLast;
+    if (aFirst > lastNow) {
+        mem_00925134();
+    }
+    uint32_t* firstNow = aFirst;
+    if (firstNow > aLast) {
+        mem_00925134();
+    }
+    if (firstNow != lastNow) {
+        aLast = firstNow;
+    }
+}
+} // namespace lift_005A2DC0
