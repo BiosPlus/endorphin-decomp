@@ -8,8 +8,8 @@
 // Recovered field layout for Collector:
 namespace lifted_layout {
 struct Collector_Fields {
-    // +0x14  void*                    field_0x14  (evidence: 0x00484C00)
+    // +0x14  void*                    field_0x14  (evidence: 0x00484970, 0x00484C00)
     // +0x18  std::vector<uint32_t>    collected  (evidence: 0x00483490, 0x00483550) // CONFLICT: multiple definitions at +0x18
-    // +0x18  uint8_t[12]              collectedNodes  (evidence: 0x00484C00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t[12]              collectedNodes  (evidence: 0x00484970, 0x00484C00) // CONFLICT: multiple definitions at +0x18
 };
 } // namespace lifted_layout

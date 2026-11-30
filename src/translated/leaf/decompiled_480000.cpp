@@ -6353,3 +6353,97 @@ void fn_00489130(void* first, int32_t hole, int32_t bottom, StdStringVal val) {
     dtor(&val);
 }
 } // namespace lift_00489130
+
+// [0x00484970]
+namespace lift_00484970 {
+extern void* __thiscall ext_00596660(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern void __thiscall ext_00483450(void* self, void* value);
+extern void __thiscall ext_00483490(void* self, void* node);
+extern void(__cdecl* mem_00925134)(void);
+
+// @name Collector::refresh_00484970
+// @class Collector
+// @summary Clears the collected node vector at +0x18, collects elements from field_0x14->vtbl[3]() passing vtbl[48](), and falls back to recursive collection if none matched.
+// @field Collector +0x14 void* field_0x14
+// @field Collector +0x18 uint8_t[12] collectedNodes
+void __thiscall fn_00484970(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* outv = self_bytes + 0x18;
+
+    uint8_t* last = *reinterpret_cast<uint8_t**>(outv + 0x8);
+    if (*reinterpret_cast<uint8_t**>(outv + 0x4) > last) {
+        mem_00925134();
+    }
+    uint8_t* first = *reinterpret_cast<uint8_t**>(outv + 0x4);
+    if (first > *reinterpret_cast<uint8_t**>(outv + 0x8)) {
+        mem_00925134();
+    }
+    void* result_iter[2];
+    ext_00596660(outv, result_iter, outv, first, outv, last);
+
+    void* source = *reinterpret_cast<void**>(self_bytes + 0x14);
+    typedef uint8_t*(__thiscall * GetVecFn)(void*);
+    GetVecFn get_vec = reinterpret_cast<GetVecFn>((*reinterpret_cast<void***>(source))[0xC / sizeof(void*)]);
+    uint8_t* srcv = get_vec(source);
+
+    uint8_t* it = *reinterpret_cast<uint8_t**>(srcv + 0x4);
+    if (it > *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(srcv + 0x8);
+        if (*reinterpret_cast<uint8_t**>(srcv + 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(it);
+        typedef uint8_t(__thiscall * CheckFn)(void*);
+        CheckFn check_fn = reinterpret_cast<CheckFn>((*reinterpret_cast<void***>(elem))[0xC0 / sizeof(void*)]);
+        if (check_fn(elem) != 0) {
+            ext_00483450(self, elem);
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+
+    uint8_t* out_begin = *reinterpret_cast<uint8_t**>(outv + 0x4);
+    if (out_begin != nullptr) {
+        int32_t count = static_cast<int32_t>(*reinterpret_cast<uint8_t**>(outv + 0x8) - out_begin) >> 2;
+        if (count != 0) {
+            return;
+        }
+    }
+
+    it = *reinterpret_cast<uint8_t**>(srcv + 0x4);
+    if (it > *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(srcv + 0x8);
+        if (*reinterpret_cast<uint8_t**>(srcv + 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(it);
+        ext_00483490(self, elem);
+        if (it >= *reinterpret_cast<uint8_t**>(srcv + 0x8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00484970
