@@ -376,3 +376,112 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
     }
 }
 } // namespace lift_00522AE0
+
+// [0x005242F0]
+namespace lift_005242F0 {
+extern void* __thiscall ext_00514B20(void* self);
+extern void __thiscall ext_005241E0(void* self, uint32_t count);
+extern void __thiscall ext_00523760(void* self, uint32_t count);
+extern void __thiscall ext_004A2500(void* self, uint32_t count);
+extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+
+extern void (*mem_00925134)();
+extern uint32_t mem_00A9F32C;
+extern void (__thiscall *mem_00924FE4)(void* self, const char* str);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+// @name ThreeLayerNet::vfunc_23
+// @class ThreeLayerNet
+// @summary Derives layer sizes from the weight vectors, resizes the layer buffers when the count changes, and initializes the hidden-layer holder.
+// @field ThreeLayerNet +0x20 uint8_t field_0x20
+// @field ThreeLayerNet +0x40 uint32_t* field_0x40
+// @field ThreeLayerNet +0x44 uint32_t* field_0x44
+// @field ThreeLayerNet +0x54 uint32_t* field_0x54
+// @field ThreeLayerNet +0x58 uint32_t* field_0x58
+// @field ThreeLayerNet +0xC0 int32_t num_inputs
+// @field ThreeLayerNet +0xC4 int32_t num_hidden
+// @field ThreeLayerNet +0xC8 int32_t num_outputs
+// @field ThreeLayerNet +0xE0 uint8_t* field_0xE0
+// @field ThreeLayerNet +0xE4 uint8_t* field_0xE4
+void __thiscall fn_005242F0(void* self, uint32_t arg) {
+    (void)arg;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Frame area shared by the holder object, the temporary std::string and the flag slot.
+    uint8_t frame[0x68];
+    ext_00514B20(frame);
+
+    uint8_t* sub = base + 0x20;
+    ext_005241E0(sub, 1);
+
+    // num_inputs = (field_0x40 ? (field_0x44 - field_0x40) >> 2 : 0)
+    uint32_t* in_begin = lift_field<uint32_t*>(base, 0x40);
+    int32_t num_inputs = 0;
+    if (in_begin) {
+        uint32_t* in_end = lift_field<uint32_t*>(base, 0x44);
+        num_inputs = static_cast<int32_t>(reinterpret_cast<uintptr_t>(in_end) - reinterpret_cast<uintptr_t>(in_begin)) >> 2;
+    }
+    *reinterpret_cast<int32_t*>(base + 0xC0) = num_inputs;
+
+    // num_outputs = (field_0x54 ? (field_0x58 - field_0x54) >> 2 : 0)
+    uint32_t* out_begin = lift_field<uint32_t*>(base, 0x54);
+    int32_t num_outputs = 0;
+    if (out_begin) {
+        uint32_t* out_end = lift_field<uint32_t*>(base, 0x58);
+        num_outputs = static_cast<int32_t>(reinterpret_cast<uintptr_t>(out_end) - reinterpret_cast<uintptr_t>(out_begin)) >> 2;
+    }
+
+    int32_t num_hidden = lift_field<int32_t>(base, 0xC4);
+    int32_t expected = (num_inputs + 2) * num_hidden;
+    expected += (num_hidden + 2) * num_outputs;
+    *reinterpret_cast<int32_t*>(base + 0xC8) = num_outputs;
+
+    uint8_t* e0 = lift_field<uint8_t*>(base, 0xE0);
+    if (e0) {
+        uint8_t* e4 = lift_field<uint8_t*>(base, 0xE4);
+        int32_t diff = static_cast<int32_t>(reinterpret_cast<uintptr_t>(e4) - reinterpret_cast<uintptr_t>(e0));
+        // element size 40 bytes
+        int32_t count = diff / 40;
+        if (count != expected) {
+            ext_00523760(base, static_cast<uint32_t>(expected));
+        }
+    } else {
+        if (expected != 0) {
+            ext_00523760(base, static_cast<uint32_t>(expected));
+        }
+    }
+
+    uint8_t* hb = lift_field<uint8_t*>(sub, 0x4);
+    uint8_t* he = lift_field<uint8_t*>(sub, 0x8);
+    if (!hb || (static_cast<intptr_t>(he - hb) / 0x68) == 0) {
+        mem_00925134();
+    }
+    ext_004A2500(hb + 0x14, static_cast<uint32_t>(expected));
+
+    const char* label = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F32C));
+    mem_00924FE4(frame + 0x10, label);
+
+    *reinterpret_cast<uint32_t*>(frame + 0x34) = 0;
+    hb = lift_field<uint8_t*>(sub, 0x4);
+    he = lift_field<uint8_t*>(sub, 0x8);
+    if (!hb || (static_cast<intptr_t>(he - hb) / 0x68) == 0) {
+        mem_00925134();
+    }
+    hb = lift_field<uint8_t*>(sub, 0x4);
+    mem_00924FDC(hb + 0x14 + 0x8, frame + 0x10);
+
+    *reinterpret_cast<uint32_t*>(frame + 0x34) = 0xFFFFFFFFu;
+    mem_00924FF4(frame + 0x10);
+
+    hb = lift_field<uint8_t*>(sub, 0x4);
+    he = lift_field<uint8_t*>(sub, 0x8);
+    if (!hb || (static_cast<intptr_t>(he - hb) / 0x68) == 0) {
+        mem_00925134();
+    }
+
+    uint32_t mode = *reinterpret_cast<uint32_t*>(frame + 0x3C);
+    hb = lift_field<uint8_t*>(sub, 0x4);
+    ext_00514E00(hb, mode);
+}
+} // namespace lift_005242F0

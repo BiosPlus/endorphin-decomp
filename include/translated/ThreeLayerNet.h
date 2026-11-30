@@ -10,18 +10,25 @@
 // Recovered field layout for ThreeLayerNet:
 namespace lifted_layout {
 struct ThreeLayerNet_Fields {
-    // +0x20  void*                    field_0x20  (evidence: 0x005228A0, 0x00522AE0)
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    field_0x20  (evidence: 0x005228A0, 0x00522AE0) // CONFLICT: multiple definitions at +0x20
     // +0x24  void*                    field_0x24  (evidence: 0x00522AE0)
     // +0x28  void*                    field_0x28  (evidence: 0x00522AE0)
-    // +0x40  void**                   field_0x40  (evidence: 0x00522AE0)
-    // +0x44  void**                   field_0x44  (evidence: 0x00522AE0)
-    // +0x54  void**                   field_0x54  (evidence: 0x00522AE0)
-    // +0x58  void**                   field_0x58  (evidence: 0x00522AE0)
-    // +0xC0  int32_t                  num_inputs  (evidence: 0x005228A0, 0x00522AE0)
+    // +0x40  uint32_t*                field_0x40  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x40
+    // +0x40  void**                   field_0x40  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x40
+    // +0x44  uint32_t*                field_0x44  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  void**                   field_0x44  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x44
+    // +0x54  uint32_t*                field_0x54  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void**                   field_0x54  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint32_t*                field_0x58  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void**                   field_0x58  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x58
+    // +0xC0  int32_t                  num_inputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0)
     // +0xC4  uint32_t                 field_0xC4  (evidence: 0x005221D0, 0x00523580) // CONFLICT: multiple definitions at +0xC4
-    // +0xC4  int32_t                  num_hidden  (evidence: 0x005228A0, 0x00522AE0) // CONFLICT: multiple definitions at +0xC4
-    // +0xC8  int32_t                  num_outputs  (evidence: 0x005228A0, 0x00522AE0)
+    // +0xC4  int32_t                  num_hidden  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0) // CONFLICT: multiple definitions at +0xC4
+    // +0xC8  int32_t                  num_outputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0)
     // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00523580) // CONFLICT: multiple definitions at +0xCC
     // +0xCC  void*                    hidden_outputs  (evidence: 0x005228A0) // CONFLICT: multiple definitions at +0xCC
+    // +0xE0  uint8_t*                 field_0xE0  (evidence: 0x005242F0)
+    // +0xE4  uint8_t*                 field_0xE4  (evidence: 0x005242F0)
 };
 } // namespace lifted_layout
