@@ -3656,3 +3656,52 @@ extern void sub_006CCA50(void* self, int32_t index, uint8_t flag) {
     }
 }
 } // namespace lift_006CCA50
+
+// [0x006CCB30]
+namespace lift_006CCB30 {
+extern void* __stdcall ext_006CA060(int32_t index);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern void __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+
+// @name Unknown::applyCountWithSlotFlag5
+// @class Unknown
+// @summary For count > 0, looks up slot count-1, and if its flag bits equal 8 sets bits 28-29 and param 5; then forwards (0x10, count) to sub_006D03E0.
+extern void __thiscall sub_006CCB30(void* self, int32_t count, float value) {
+    if (count > 0) {
+        void* slot = ext_006CA060(count - 1);
+        if (ext_006C9C30(slot) == 8) {
+            ext_006C9D70(slot, 0x20000000, 0x20000000);
+            ext_006C9DF0(slot, 5, value);
+        }
+        ext_006D03E0(self, 0x10, count);
+    }
+}
+} // namespace lift_006CCB30
+
+// [0x006CCB90]
+namespace lift_006CCB90 {
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA060(void* self, int32_t index);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+
+// @name Unknown::setSlotParam4IfFlagged
+// @class Unknown
+// @summary Sets param 4 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.
+void __thiscall sub_006CCB90(void* self, int32_t index, float value)
+{
+    int32_t count = ext_006CA6A0(self) - 1;
+    if (index < count) {
+        void* slot = ext_006CA060(self, index);
+        if (ext_006C9C30(slot) == 8) {
+            ext_006C9D70(slot, 0x10000000, 0x10000000);
+            ext_006C9DF0(slot, 4, value);
+        }
+        ext_006D03E0(self, 0x10, index);
+    }
+}
+} // namespace lift_006CCB90
