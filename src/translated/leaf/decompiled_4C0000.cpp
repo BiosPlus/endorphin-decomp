@@ -5760,3 +5760,114 @@ void* fn_004C6F60(void* self, const void* arg1, const void* arg2) {
     return self;
 }
 } // namespace lift_004C6F60
+
+// [0x004C0C80]
+namespace lift_004C0C80 {
+// @name compareStringRangesOrThrow
+// @summary Compares two ranges of std::string elements element-by-element via ext_00476AB0 and throws an exception if their lengths differ.
+
+
+extern void __stdcall ext_00476AB0(const void* arg1, const void* arg2, const char* arg3, int32_t arg4);
+extern void* __cdecl ext_00476630(void* out, const char* s);
+extern uint32_t __thiscall ext_00476530(uint32_t self, uint32_t arg0, uint32_t arg1);
+extern void ext_006A6DD2(void);
+
+extern void(__cdecl* mem_00925134)(void);
+extern void*(__cdecl* mem_00924ECC)(void* out, const void* lhs, const char* rhs);
+extern void(__thiscall* mem_00924FF4)(void* self);
+extern void*(__thiscall* mem_00924FE4)(void* self, const char* s);
+
+struct IterRange {
+    uint32_t cont;
+    uint32_t ptr;
+};
+
+void __thiscall fn_004C0C80(
+    void* self,
+    uint32_t begin1_cont,
+    uint32_t begin1_ptr,
+    uint32_t end1_cont,
+    uint32_t end1_ptr,
+    uint32_t begin2_cont,
+    uint32_t begin2_ptr,
+    uint32_t end2_cont,
+    uint32_t end2_ptr,
+    const char* name,
+    uint32_t unused_arg9) {
+    (void)self;
+    (void)unused_arg9;
+
+    uint32_t edi = begin1_cont;
+    uint32_t esi = begin1_ptr;
+    uint32_t ebp = begin2_cont;
+    uint32_t ebx = begin2_ptr;
+    int32_t index = -1;
+
+    while (true) {
+        if (edi == 0 || edi != end1_cont) {
+            mem_00925134();
+        }
+        if (esi == end1_ptr) {
+            break;
+        }
+        if (ebp == 0 || ebp != end2_cont) {
+            mem_00925134();
+        }
+        if (ebx == end2_ptr) {
+            break;
+        }
+
+        index += 1;
+
+        if (ebp == 0 || ebx >= *reinterpret_cast<const uint32_t*>(ebp + 8)) {
+            mem_00925134();
+        }
+        if (edi == 0 || esi >= *reinterpret_cast<const uint32_t*>(edi + 8)) {
+            mem_00925134();
+        }
+
+        ext_00476AB0(
+            reinterpret_cast<const void*>(esi),
+            reinterpret_cast<const void*>(ebx),
+            name,
+            index);
+
+        if (esi >= *reinterpret_cast<const uint32_t*>(edi + 8)) {
+            mem_00925134();
+        }
+        esi += 0x1c;
+
+        if (ebx >= *reinterpret_cast<const uint32_t*>(ebp + 8)) {
+            mem_00925134();
+        }
+        ebx += 0x1c;
+    }
+
+    if (edi == 0 || edi != end1_cont) {
+        mem_00925134();
+    }
+    if (esi == end1_ptr) {
+        if (ebp == 0 || ebp != end2_cont) {
+            mem_00925134();
+        }
+        if (ebx == end2_ptr) {
+            return;
+        }
+    }
+
+    uint8_t str_tmp[32]{};
+    uint8_t str_concat[32]{};
+    uint8_t str_msg[32]{};
+    uint8_t exc_obj[128]{};
+
+    void* s1 = ext_00476630(str_tmp, name);
+    mem_00924ECC(str_concat, s1, reinterpret_cast<const char*>(0x0093c028));
+    mem_00924FF4(str_tmp);
+    mem_00924FE4(str_msg, reinterpret_cast<const char*>(0x0093c008));
+    ext_00476530(
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(exc_obj)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_msg)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_concat)));
+    ext_006A6DD2();
+}
+} // namespace lift_004C0C80
