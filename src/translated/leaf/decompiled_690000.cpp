@@ -3063,12 +3063,12 @@ namespace lift_00695240 {
 namespace {
 
 // One MT19937 twist step: combines the high bit of `cur` with the low 31 bits
-// of `nxt`, shifts right, and XORs in `far` and the MATRIX_A constant when the
+// of `nxt`, shifts right, and XORs in `feedback` and the MATRIX_A constant when the
 // low bit of `nxt` is set.
-inline uint32_t mt_twist(uint32_t far, uint32_t cur, uint32_t nxt) {
+inline uint32_t mt_twist(uint32_t feedback, uint32_t cur, uint32_t nxt) {
     const uint32_t y = (cur & 0x80000000u) | (nxt & 0x7FFFFFFFu);
     const uint32_t mag = (nxt & 1u) ? 0x9908B0DFu : 0u;
-    return far ^ (y >> 1) ^ mag;
+    return feedback ^ (y >> 1) ^ mag;
 }
 
 }  // namespace
