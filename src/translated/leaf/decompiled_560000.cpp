@@ -3904,3 +3904,53 @@ void fn_00563630(void* self) {
     ext_00558920(self);
 }
 } // namespace lift_00563630
+
+// [0x00569250] sub_00569250 (254 bytes)
+namespace lift_00569250 {
+extern void* ext_00402800(void* self, void* src);
+extern void ext_004026E0(void* self);
+extern void ext_006A5C5C(void* p);
+extern void (*mem_00924FF4)(void* self);
+
+// @name uninitCopySwapRange_00569250
+// @summary Swaps fields +0x04/+0x08/+0x0C between 16-byte vector-of-string elements of [first,last) and dest, constructing each dest element from a temp range; destroys constructed dest elements and rethrows on exception.
+// @field Element16 +0x04 uint32_t field_0x04
+// @field Element16 +0x08 uint32_t field_0x08
+// @field Element16 +0x0C uint32_t field_0x0C
+void* fn_00569250(void* first, void* last, void* dest) {
+    uint8_t* s = static_cast<uint8_t*>(first);
+    uint8_t* d = static_cast<uint8_t*>(dest);
+    uint8_t* const dest_begin = d;
+    uint32_t tmp[4] = {0, 0, 0, 0};
+
+    try {
+        while (s != last) {
+            if (d != nullptr) {
+                ext_00402800(d, static_cast<void*>(tmp));
+            }
+            for (ptrdiff_t off = 0x04; off <= 0x0C; off += 0x04) {
+                uint32_t& a = lift_field<uint32_t>(s, off);
+                uint32_t& b = lift_field<uint32_t>(d, off);
+                std::swap(a, b);
+            }
+            d += 0x10;
+            s += 0x10;
+        }
+    } catch (...) {
+        for (uint8_t* p = dest_begin; p != d; p += 0x10) {
+            ext_004026E0(p);
+        }
+        throw;
+    }
+
+    if (tmp[1] != 0) {
+        uint8_t* p = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(tmp[1]));
+        uint8_t* end = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(tmp[2]));
+        for (; p != end; p += 0x1C) {
+            mem_00924FF4(p);
+        }
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+    return d;
+}
+} // namespace lift_00569250
