@@ -573,6 +573,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t*                rangeCountB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  rectTop  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (subobject field; old value released, then replaced with result)  (evidence: 0x0072B1E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 seedValue  (evidence: 0x0068BC50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (object whose vtable slot 3 is invoked with this = self+8)  (evidence: 0x005869C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    self_2  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 size  (evidence: 0x0046A550, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40, 0x00667E10) // CONFLICT: multiple definitions at +0x8

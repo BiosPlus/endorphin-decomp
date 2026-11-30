@@ -4828,3 +4828,22 @@ void fn_00688730(void* dst, DWORD count, const void* src) {
     }
 }
 } // namespace lift_00688730
+
+// [0x0068BC50] sub_0068BC50 (15 bytes)
+namespace lift_0068BC50 {
+// Known callee 0x00695390: Unknown::seedMersenneState_00695390 (Seeds the 624-word MT19937 state from a 32-bit seed, optionally sets a flag byte, clears a double and counter, then regenerates via twist.)
+extern void ext_00695390();
+
+// @name Unknown::seedMersenneStateFromField_0068BC50
+// @class Unknown
+// @summary Reads the 32-bit seed at this+0x08 and calls seedMersenneState_00695390 on the embedded state at this+0x10 with flag 0.
+// @field Unknown +0x08 uint32_t seedValue
+void fn_0068BC50(void* self) {
+    auto* obj = static_cast<uint8_t*>(self);
+    const uint32_t seed = *reinterpret_cast<const uint32_t*>(obj + 0x08);
+    void* mtState = obj + 0x10;
+
+    using SeedFn = void (*)(void*, uint32_t, uint8_t);
+    reinterpret_cast<SeedFn>(ext_00695390)(mtState, seed, static_cast<uint8_t>(0));
+}
+} // namespace lift_0068BC50
