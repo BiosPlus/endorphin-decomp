@@ -1341,6 +1341,7 @@ struct Unknown_Fields {
     // +0x34  uint8_t                  flags  (evidence: 0x006FADF0, 0x00712740) // CONFLICT: multiple definitions at +0x34
     // +0x34  BYTE field_0x34 (bit 0x2 gates the forward)  (evidence: 0x006FA9C0, 0x006FC200) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 glListId  (evidence: 0x0053A810) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 height  (evidence: 0x007AF2F0) // CONFLICT: multiple definitions at +0x34
     // +0x34  PtrVectorHolder          holder_34  (evidence: 0x004B0060) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t field_0x34 (embedded DynamicArray; its leading dword is read as the insert index/count)  (evidence: 0x006D3600) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynArray                 items  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x34

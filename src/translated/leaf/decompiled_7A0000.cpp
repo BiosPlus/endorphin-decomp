@@ -2334,3 +2334,17 @@ void fn_007AA880(void* self) {
     (void)&mem_009251D8;
 }
 } // namespace lift_007AA880
+
+// [0x007AF2F0]
+namespace lift_007AF2F0 {
+uint32_t ext_007AF240(const void* self, uint32_t height);
+
+// @name Unknown::ComputeImageByteSizeFromHeightField
+// @summary Computes image byte size using the height stored at +0x34 of the given object.
+// @field Unknown +0x34 uint32_t height
+uint32_t sub_007AF2F0(const void* self)
+{
+    uint32_t height = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(self) + 0x34);
+    return ext_007AF240(self, height);
+}
+} // namespace lift_007AF2F0
