@@ -4596,3 +4596,48 @@ int fn_00457100(void* self, int32_t arg1, int32_t arg2) {
     return 1;
 }
 } // namespace lift_00457100
+
+// [0x00454D10] sub_00454D10 (152 bytes)
+namespace lift_00454D10 {
+// Known callee 0x00457100: Unknown::hitTestWindowRectHitCodes_00457100 (Gets the window rect, returns 1 if ext_00455F40 is set, else probes four hit codes and returns the callee result of the first one whose adjusted edge rect contains the point (arg1, arg2); returns 1 if none match.)
+extern int32_t ext_00457100(void* self, int32_t arg1, int32_t arg2);
+// USER32 imports, called through their IAT slots.
+extern void* mem_00925690; // USER32!GetWindowRect
+extern void* mem_0092564C; // USER32!OffsetRect
+extern void* mem_00925628; // USER32!PtInRect
+
+// @name Unknown::hitTestWindowRectWithEdgeBox_00454D10
+// @class Unknown
+// @summary Hit-tests (arg1, arg2) against the window rect of the object's window; if the base hit code is 1 and the virtual check at vtable+0x1a0 passes, tests a box of size (field_0x114+11, field_0x118+11) offset by the window origin and returns 20 on a hit, else 1.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x20 void* hwnd
+// @field Unknown +0x114 int32_t field_0x114
+// @field Unknown +0x118 int32_t field_0x118
+int32_t fn_00454D10(void* self, int32_t arg1, int32_t arg2) {
+    RECT windowRect{};
+    reinterpret_cast<int (*)(void*, RECT*)>(mem_00925690)(
+        lift_field<void*>(self, 0x20), &windowRect);
+
+    int32_t hitCode = ext_00457100(self, arg1, arg2);
+    if (hitCode != 1) {
+        return hitCode;
+    }
+
+    void** vtbl = lift_field<void**>(self, 0);
+    auto virtualCheck = reinterpret_cast<int32_t (*)(void*)>(lift_field<void*>(vtbl, 0x1a0));
+    if (virtualCheck(self) == 0) {
+        return 1;
+    }
+
+    int32_t w = lift_field<int32_t>(self, 0x114);
+    int32_t h = lift_field<int32_t>(self, 0x118);
+    RECT box{w, h, w + 11, h + 11};
+
+    reinterpret_cast<int (*)(RECT*, int32_t, int32_t)>(mem_0092564C)(
+        &box, windowRect.left, windowRect.top);
+
+    POINT pt{arg1, arg2};
+    int inside = reinterpret_cast<int (*)(const RECT*, POINT)>(mem_00925628)(&box, pt);
+    return inside != 0 ? 20 : 1;
+}
+} // namespace lift_00454D10
