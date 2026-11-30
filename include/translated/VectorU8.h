@@ -8,12 +8,12 @@
 // Recovered field layout for VectorU8:
 namespace lifted_layout {
 struct VectorU8_Fields {
-    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x0041A260) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x0041A260, 0x00577E40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x00536600, 0x00698F30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 begin  (evidence: 0x00698E60, 0x00698ED0) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint8_t*                 _Mylast  (evidence: 0x0041A260) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 _Mylast  (evidence: 0x0041A260, 0x00577E40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x00536600, 0x00698F30) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 end  (evidence: 0x00698E60, 0x00698ED0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint8_t*                 _Myend  (evidence: 0x0041A260)
+    // +0xC   uint8_t*                 _Myend  (evidence: 0x0041A260, 0x00577E40)
 };
 } // namespace lifted_layout
