@@ -6764,3 +6764,105 @@ void fn_005A3FE0(void* self, const void* arg) {
     }
 }
 } // namespace lift_005A3FE0
+
+// [0x005AE5B0]
+namespace lift_005AE5B0 {
+// @name sub_005AE5B0
+// @summary Clears three string sets at +0x28, +0x34, +0x40 and partitions strings from the set at +0x1C into them based on two substring checks.
+// @field UnknownNode +0x1C void* field_0x1C
+// @field UnknownNode +0x20 void* field_0x20
+// @field UnknownNode +0x28 void* field_0x28
+// @field UnknownNode +0x2C void* field_0x2C
+// @field UnknownNode +0x30 uint32_t field_0x30
+// @field UnknownNode +0x34 void* field_0x34
+// @field UnknownNode +0x38 void* field_0x38
+// @field UnknownNode +0x3C uint32_t field_0x3C
+// @field UnknownNode +0x40 void* field_0x40
+// @field UnknownNode +0x44 void* field_0x44
+// @field UnknownNode +0x48 uint32_t field_0x48
+
+
+extern void __thiscall ext_005AE170(void* self, void* arg);
+extern void* __thiscall ext_005ADD30(void* self, void* ret, const void* val);
+extern void __thiscall ext_005AC8C0(void* iter);
+
+extern void (__cdecl* mem_00925134)(void);
+extern uint32_t (__thiscall* mem_00925014)(void* self, const char* ptr, uint32_t offset);
+extern const uint32_t* mem_00924EC4;
+extern const char* mem_00A88880;
+extern const char* mem_00A88884;
+
+namespace {
+
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+struct InsertResult {
+    void* node;
+    uint8_t inserted;
+    uint8_t pad[3];
+};
+
+inline void clear_tree(void* tree) {
+    void* head = lift_field<void*>(tree, 0x04);
+    ext_005AE170(tree, lift_field<void*>(head, 0x04));
+    head = lift_field<void*>(tree, 0x04);
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<uint32_t>(tree, 0x08) = 0;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+}
+
+} // namespace
+
+void __thiscall fn_005AE5B0(void* self) {
+    void* set_a = static_cast<uint8_t*>(self) + 0x28;
+    void* set_b = static_cast<uint8_t*>(self) + 0x34;
+    void* set_c = static_cast<uint8_t*>(self) + 0x40;
+
+    clear_tree(set_a);
+    clear_tree(set_b);
+    clear_tree(set_c);
+
+    void* src_set = static_cast<uint8_t*>(self) + 0x1C;
+    void* src_head = lift_field<void*>(src_set, 0x04);
+
+    TreeIter iter;
+    iter.container = src_set;
+    iter.node = lift_field<void*>(src_head, 0x00);
+
+    for (;;) {
+        if (!iter.container || iter.container != src_set) {
+            mem_00925134();
+        }
+        void* end_node = lift_field<void*>(src_set, 0x04);
+        if (iter.node == end_node) {
+            break;
+        }
+        if (!iter.container) {
+            mem_00925134();
+        }
+        if (iter.node == lift_field<void*>(iter.container, 0x04)) {
+            mem_00925134();
+        }
+
+        void* str = static_cast<uint8_t*>(iter.node) + 0x0C;
+        uint32_t npos = *mem_00924EC4;
+        bool has_first = (mem_00925014(str, mem_00A88880, 0) != npos);
+        bool has_second = (mem_00925014(str, mem_00A88884, 0) != npos);
+
+        InsertResult res;
+        if (has_first && !has_second) {
+            ext_005ADD30(set_a, &res, str);
+        } else if (!has_first && has_second) {
+            ext_005ADD30(set_b, &res, str);
+        } else {
+            ext_005ADD30(set_c, &res, str);
+        }
+
+        ext_005AC8C0(&iter);
+    }
+}
+} // namespace lift_005AE5B0
