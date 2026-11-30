@@ -10,6 +10,7 @@
 // Recovered field layout for CharacterReloader:
 namespace lifted_layout {
 struct CharacterReloader_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x00678570)
     // +0x4   std::string              field_0x04  (evidence: 0x005AA020)
 };
 } // namespace lifted_layout
