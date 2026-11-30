@@ -5486,3 +5486,26 @@ void fn_006BB3F0(void* self, void* target) {
     }
 }
 } // namespace lift_006BB3F0
+
+// [0x006BA260] sub_006BA260 (96 bytes)
+namespace lift_006BA260 {
+// Known callee 0x006B9DA0: Unknown::initAndAssignInt_006B9DA0 (Zero-inits this via sub_006B9910, then assigns the int argument via assignInt_006B9F00; returns this.)
+extern void* ext_006B9DA0(void* self, int value);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006BA1C0: Unknown::appendFromArg_006BA1C0 (If ext_006B9940(arg) is zero, calls ext_006B9920(self); otherwise appends bytes to self via ext_006B9C10 using len from ext_006B99C0(arg) and src from ext_006E7460(arg). Returns self.)
+extern void* ext_006BA1C0(void* self, void* arg);
+
+// @name Unknown::initFromIntTemp_006BA260
+// @class Unknown
+// @summary Builds a local temporary from the int argument, appends it onto this, destroys the temporary, and returns this.
+// @field none (this function reads and writes no member of self directly; all state goes through the callees)
+void* fn_006BA260(void* self, int value) {
+    // Stack-resident temporary object (the original frame reserves 0x4c bytes for it plus saved state).
+    alignas(8) unsigned char temp[0x50];
+    void* t = ext_006B9DA0(temp, value);
+    void* result = ext_006BA1C0(self, t);
+    ext_006B9D70(temp);
+    return result;
+}
+} // namespace lift_006BA260
