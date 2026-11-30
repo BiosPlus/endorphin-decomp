@@ -7887,3 +7887,146 @@ int __thiscall fn_004047B0(void* self, void* pDC) {
     return 1;
 }
 } // namespace lift_004047B0
+
+// [0x0040F7D0]
+namespace lift_0040F7D0 {
+// @name Unknown::DrawLabelText
+// @class Unknown
+// @summary Splits or adds label text to a CStringArray, measures text extent, and computes vertical alignment and draw flags.
+// @field Unknown +0x20 void* m_hWnd
+
+extern void* mem_00925644; // USER32.dll!GetWindowLongA
+extern void* mem_009244F0; // MFC80!ord_2271 (CString::Find)
+extern void* mem_009244EC; // MFC80!ord_3997 (CString::Left)
+extern void* mem_00924494; // MFC80!ord_297 (CString::CString(const CString&))
+extern void* mem_009242F4; // MFC80!ord_578 (CString::~CString())
+extern void* mem_009244E8; // MFC80!ord_1916 (CString::Delete)
+extern void* mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern void* mem_00924300; // MFC80!ord_876 (CString::GetBuffer)
+extern void* mem_00924080; // GDI32.dll!GetTextExtentPoint32A
+
+extern void __thiscall ext_0040F290(void* self);
+extern void __thiscall ext_0040F550(void* self, int32_t nIndex, void* newElement);
+extern int32_t __thiscall ext_0040F700(void* self, void* newElement);
+extern void ext_006A6010(void);
+extern void ext_0040FA9F(void);
+
+struct CStringStorage {
+    void* data;
+};
+
+struct CStringArrayLocal {
+    void* vtable;
+    void* m_pData;
+    int32_t m_nSize;
+    int32_t m_nMaxSize;
+    int32_t m_nGrowBy;
+};
+
+struct SIZE_Local {
+    int32_t cx;
+    int32_t cy;
+};
+
+void __thiscall fn_0040F7D0(
+    void* self,
+    uint32_t arg1,
+    uint32_t arg2,
+    void* arg3,
+    uint32_t arg4,
+    int32_t arg5,
+    CStringStorage arg6,
+    uint32_t arg7)
+{
+    (void)arg2;
+    (void)arg4;
+
+    using GetWindowLongA_t = uint32_t(__stdcall*)(void*, int32_t);
+    using CStringFind_t = int32_t(__thiscall*)(void*, char, int32_t);
+    using CStringLeft_t = void*(__thiscall*)(void*, void*, int32_t);
+    using CStringCopyCtor_t = void(__thiscall*)(void*, const void*);
+    using CStringDtor_t = void(__thiscall*)(void*);
+    using CStringDelete_t = int32_t(__thiscall*)(void*, int32_t, int32_t);
+    using CStringGetLength_t = int32_t(__thiscall*)(void*);
+    using CStringGetBuffer_t = const char*(__thiscall*)(void*, int32_t);
+    using GetTextExtentPoint32A_t = int32_t(__stdcall*)(void*, const char*, int32_t, SIZE_Local*);
+    using SetBkMode_t = int32_t(__thiscall*)(void*, int32_t);
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+    uint32_t style = reinterpret_cast<GetWindowLongA_t>(mem_00925644)(hwnd, -16);
+
+    CStringArrayLocal arr;
+    ext_0040F290(&arr);
+
+    if (style & 0x2000) {
+        int32_t idx;
+        do {
+            idx = reinterpret_cast<CStringFind_t>(mem_009244F0)(&arg6, '\n', 0);
+            if (idx > -1) {
+                CStringStorage leftStr;
+                reinterpret_cast<CStringLeft_t>(mem_009244EC)(&arg6, &leftStr, idx);
+                CStringStorage tmpStr;
+                reinterpret_cast<CStringCopyCtor_t>(mem_00924494)(&tmpStr, &leftStr);
+                CStringStorage argCopy;
+                reinterpret_cast<CStringCopyCtor_t>(mem_00924494)(&argCopy, &tmpStr);
+                ext_0040F550(&arr, arr.m_nSize, &argCopy);
+                reinterpret_cast<CStringDtor_t>(mem_009242F4)(&tmpStr);
+                reinterpret_cast<CStringDelete_t>(mem_009244E8)(&arg6, 0, idx + 1);
+                reinterpret_cast<CStringDtor_t>(mem_009242F4)(&leftStr);
+            } else {
+                CStringStorage tmpStr;
+                reinterpret_cast<CStringCopyCtor_t>(mem_00924494)(&tmpStr, &arg6);
+                CStringStorage argCopy;
+                reinterpret_cast<CStringCopyCtor_t>(mem_00924494)(&argCopy, &tmpStr);
+                ext_0040F550(&arr, arr.m_nSize, &argCopy);
+                reinterpret_cast<CStringDtor_t>(mem_009242F4)(&tmpStr);
+            }
+        } while (idx != -1);
+    } else {
+        CStringStorage argCopy;
+        reinterpret_cast<CStringCopyCtor_t>(mem_00924494)(&argCopy, &arg6);
+        ext_0040F700(&arr, &argCopy);
+    }
+
+    SIZE_Local sz;
+    int32_t len = reinterpret_cast<CStringGetLength_t>(mem_0092431C)(&arg6);
+    const char* buf = reinterpret_cast<CStringGetBuffer_t>(mem_00924300)(&arg6, len);
+    void* hdc = lift_field<void*>(arg3, 0x04);
+    reinterpret_cast<GetTextExtentPoint32A_t>(mem_00924080)(hdc, buf, len, &sz);
+
+    void** vtable = *reinterpret_cast<void***>(arg3);
+    using VirtFn38_t = uint32_t(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<VirtFn38_t>(vtable[0x38 / 4])(arg3, arg7);
+
+    reinterpret_cast<SetBkMode_t>(ext_006A6010)(arg3, 1);
+
+    int32_t totalH = sz.cy * arr.m_nSize;
+    int32_t bottom = arg5 - totalH;
+    int32_t top = static_cast<int32_t>(reinterpret_cast<uintptr_t>(arg3));
+    int32_t yCenter = (bottom - top) / 2 - 1;
+    int32_t yPos = yCenter;
+    if (style & 0x400) {
+        yPos = top + 2;
+    }
+    if (style & 0x800) {
+        yPos = bottom - 2;
+    }
+    if ((style & 0xC00) == 0xC00) {
+        yPos = yCenter;
+    }
+    (void)yPos;
+
+    if ((style & 0x300) == 0x300) {
+        arg1 = 1;
+    } else if (!(style & 0x100)) {
+        arg1 = (style & 0x200) ? 2u : 0x25u;
+    } else {
+        arg1 = 0;
+    }
+    (void)arg1;
+
+    if (arr.m_nSize <= 0) {
+        ext_0040FA9F();
+    }
+}
+} // namespace lift_0040F7D0

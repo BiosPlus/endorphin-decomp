@@ -1560,6 +1560,7 @@ struct Unknown_Fields {
     // +0x20  float                    m20  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    m22  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x0044E190, 0x006B49C0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x0040F7D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              name  (evidence: 0x00553520) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              owner  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     ownerHwnd  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x20
