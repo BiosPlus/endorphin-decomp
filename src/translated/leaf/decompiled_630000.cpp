@@ -4152,3 +4152,43 @@ uint32_t __thiscall fn_0063F530(void* self, uint32_t name, uint32_t count, uint3
     return *reinterpret_cast<uint32_t*>(iter.cur);
 }
 } // namespace lift_0063F530
+
+// [0x00630740] sub_00630740 (201 bytes)
+namespace lift_00630740 {
+// @name Unknown::computeRatioVector
+// @class Unknown
+// @summary Fills two float[3] vectors via virtual calls on this->+0x04, then stores (this->+0x90 + v2) / v1 componentwise into this->+0x16C..+0x174.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x16C float field_0x16C
+// @field Unknown +0x170 float field_0x170
+// @field Unknown +0x174 float field_0x174
+void fn_00630740(void* self) {
+    // Calls obj->vtable[0x48](v1) then obj->vtable[0x44](v2), both thiscall
+    // with an out-pointer to a zeroed float[3].
+    float v1[3] = {0.0f, 0.0f, 0.0f};
+    float v2[3] = {0.0f, 0.0f, 0.0f};
+
+    auto vcall = [](void* obj, ptrdiff_t byteOff, float* out) {
+        void* vt = lift_field<void*>(obj, 0);
+        auto fn = reinterpret_cast<void(__thiscall*)(void*, float*)>(
+            lift_field<void*>(vt, byteOff));
+        fn(obj, out);
+    };
+
+    vcall(lift_field<void*>(self, 0x04), 0x48, v1);
+    vcall(lift_field<void*>(self, 0x04), 0x44, v2);
+
+    // Original reads the this-> fields after both calls.
+    float sum[3];
+    sum[0] = lift_field<float>(self, 0x90) + v2[0];
+    sum[1] = lift_field<float>(self, 0x94) + v2[1];
+    sum[2] = lift_field<float>(self, 0x98) + v2[2];
+
+    lift_field<float>(self, 0x16C) = sum[0] / v1[0];
+    lift_field<float>(self, 0x170) = sum[1] / v1[1];
+    lift_field<float>(self, 0x174) = sum[2] / v1[2];
+}
+} // namespace lift_00630740
