@@ -7879,3 +7879,102 @@ void fn_0070E410(void* self, void* other) {
     }
 }
 } // namespace lift_0070E410
+
+// [0x00708DB0]
+namespace lift_00708DB0 {
+// @name Unknown::createAndConfigureItem_00708DB0
+// @class Unknown
+// @summary Validates an item, builds its name from arg2 or subobject fields, creates/selects it via vtable+0xDC, and copies double properties.
+
+
+extern uint32_t __fastcall ext_00711DB0(void* self);
+extern void* __fastcall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __fastcall ext_00711BC0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern uint32_t __fastcall ext_00712000(void* self);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __fastcall ext_006B9D70(void* self);
+extern uint8_t __fastcall ext_00711A50(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint8_t __thiscall ext_006FC200(void* self, void* arg);
+extern void __thiscall ext_00708CC0(void* self, void* target);
+extern void* __fastcall ext_0071E680(void* self);
+extern void __stdcall ext_00710F80(uint32_t* target, uint32_t mask, uint8_t flag);
+extern double __fastcall ext_00711BA0(void* self);
+extern double __fastcall ext_00711BB0(void* self);
+extern uint8_t __thiscall ext_00711AA0(void* self, double val1, double val2);
+
+extern const char mem_00B5D2C0[];
+extern const uint32_t mem_00AA93A0;
+
+extern void* __thiscall fn_00708DB0(void* self, void* arg1, const char* arg2) {
+    if (!arg1) {
+        return nullptr;
+    }
+    if (ext_00711DB0(arg1) == 9) {
+        return nullptr;
+    }
+
+    uint8_t strObj[76];
+    ext_006B9D10(strObj);
+
+    if (arg2) {
+        ext_006B9EC0(strObj, arg2);
+    } else {
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00711BC0(arg1)));
+        const char* baseName;
+        if (sub) {
+            using VFn8C = const char* (__thiscall*)(void*);
+            baseName = (*reinterpret_cast<VFn8C**>(sub))[0x8C / sizeof(void*)](sub);
+        } else {
+            baseName = mem_00B5D2C0;
+        }
+
+        uint8_t tmp1[76];
+        uint8_t tmp2[76];
+        uint8_t tmp3[76];
+        uint8_t tmp4[76];
+        uint8_t tmp5[76];
+
+        ext_006B9D80(tmp1, baseName);
+        ext_006B9D80(tmp2, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00712000(arg1))));
+        ext_006B9D80(tmp3, reinterpret_cast<const char*>(&mem_00AA93A0));
+        void* p4 = ext_006B9F80(tmp4, tmp1, tmp3);
+        void* p5 = ext_006B9F80(tmp5, p4, tmp2);
+        ext_006B9E60(strObj, p5);
+
+        ext_006B9D70(tmp5);
+        ext_006B9D70(tmp4);
+        ext_006B9D70(tmp3);
+        ext_006B9D70(tmp2);
+        ext_006B9D70(tmp1);
+    }
+
+    uint8_t cmp2 = ext_00711A50(arg1);
+    int32_t strVal = ext_006E7460(strObj);
+
+    using VFnDC = void* (__thiscall*)(void*, int32_t, uint32_t, uint32_t, uint32_t, uint32_t, void*);
+    void* result = (*reinterpret_cast<VFnDC**>(self))[0xDC / sizeof(void*)](
+        self, strVal, 0x11, 0, cmp2, 1, arg1);
+
+    if (result) {
+        if (!ext_006FC200(result, arg1)) {
+            ext_00708CC0(self, result);
+            result = nullptr;
+        } else {
+            if (arg2) {
+                void* sub40 = ext_0071E680(result);
+                ext_00710F80(static_cast<uint32_t*>(sub40), 0x100, 1);
+            }
+            double d1 = ext_00711BA0(arg1);
+            double d2 = ext_00711BB0(arg1);
+            ext_00711AA0(result, d1, d2);
+        }
+    }
+
+    ext_006B9D70(strObj);
+    return result;
+}
+} // namespace lift_00708DB0
