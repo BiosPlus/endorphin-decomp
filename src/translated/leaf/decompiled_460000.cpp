@@ -7123,3 +7123,50 @@ extern void __stdcall fn_00467670(void* keyCStr, const void* pathStdStr) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(dirStr);
 }
 } // namespace lift_00467670
+
+// [0x004653B0] sub_004653B0 (151 bytes)
+namespace lift_004653B0 {
+extern void __stdcall ext_00467670(void* keyCStr, const void* pathStdStr);
+extern void ext_00465290(void* self);
+
+extern int mem_00924FE0;  // std::basic_string<char>::basic_string(const basic_string&)
+extern int mem_00924FF4;  // std::basic_string<char>::~basic_string()
+extern int mem_009242F0;  // MFC80!ord_304 (CString ctor)
+extern int mem_009242F4;  // MFC80!ord_578 (CString dtor)
+extern int mem_0093A0A8;  // .rdata key string pointer
+extern int mem_00ACDB40;  // global
+
+// @name Unknown::saveRecentDirAndEnterState_004653B0
+// @class Unknown
+// @summary Copies the input std::string path, saves the recent directory under the key at 0x93A0A8, and calls EnterStateIfReady_00465290.
+
+void fn_004653B0(void* self, const void* pathStdStr) {
+    alignas(8) uint8_t localStr[0x1C] = {};
+    alignas(4) uint8_t keyCStr[0x04] = {};
+
+    using StringCopyCtorFn = void (__thiscall*)(void*, const void*);
+    auto strCopyCtor = reinterpret_cast<StringCopyCtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    strCopyCtor(localStr, pathStdStr);
+
+    using CStringCtorFn = void (__thiscall*)(void*, const char*);
+    auto cstrCtor = reinterpret_cast<CStringCtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242F0)));
+    cstrCtor(keyCStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_0093A0A8))));
+
+    (void)mem_00ACDB40;
+    ext_00467670(keyCStr, localStr);
+
+    using CStringDtorFn = void (__thiscall*)(void*);
+    auto cstrDtor = reinterpret_cast<CStringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242F4)));
+    cstrDtor(keyCStr);
+
+    ext_00465290(self);
+
+    using StringDtorFn = void (__thiscall*)(void*);
+    auto strDtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    strDtor(localStr);
+}
+} // namespace lift_004653B0
