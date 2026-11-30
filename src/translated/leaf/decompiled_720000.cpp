@@ -5678,3 +5678,83 @@ void fn_007275F0(void* self, const char* s) {
     }
 }
 } // namespace lift_007275F0
+
+// [0x0072F760] sub_0072F760 (368 bytes)
+namespace lift_0072F760 {
+// Known callee 0x0072B1C0: sub_0072B1C0 (Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).)
+extern uint32_t ext_0072B1C0(void* self);
+// Known callee 0x006BB7C0: Unknown::GetVtableSlot2 (Returns the function pointer stored in vtable slot 2 (offset +0x08) of the object's vtable.)
+extern void* ext_006BB7C0(void* self);
+// Known callee 0x0072B1D0: sub_0072B1D0 (Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_0072B180.)
+extern uint32_t ext_0072B1D0(void* self);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, const char* name);
+// Known callee 0x00728410: Unknown::advanceFieldEntry (If the sub-object at +0xef0 has a negative value and the stream at +0x10 is ready, advances entry counters, writes separators and optionally flags state.)
+extern void ext_00728410(void* self);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.)
+extern void ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+// Known callee 0x0072B1B0: getInnerDword (Reads the pointer stored at offset 0 of this, then returns the dword at offset 0 of that pointed-to object.)
+extern uint32_t ext_0072B1B0(void* self);
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0 (If the getter at this+0xEF0 returns <= -1 and vslot 11 on the object at +0x10 is true, either (byte +0x15 == 0) decrements +0xEE4, calls ext_00728570, notifies via vslot 15, and clears +0x25C, or (else) calls ext_007289E0 and decrements +0x260 and +0xEE4; then if vslot 12 is nonzero calls ext_006E7440 on this+0xEF0 with index 11.)
+extern void ext_007284D0(void* self);
+extern int mem_00AAD34C;
+extern int mem_00AACD0C;
+extern int mem_00AAD344;
+extern int mem_00AA9190;
+extern int mem_00AAD334;
+extern int mem_00AAD328;
+
+// @name Unknown::writeImageRecord_0072F760
+// @class Unknown
+// @summary Writes an image record (Thumbnail, Version, Format, Size, ImageEncoding, ImageData) through the sub-object at +0xAC+4; returns true (al=1) always, bailing out early after the first check fails.
+// @field Unknown +0xAC void* writerSubobject
+extern uint8_t __thiscall fn_0072F760(void* self, void* arg) {
+    // Pre-check: if ext_0072B1C0(arg) == 0, skip the whole record and return true.
+    if (ext_0072B1C0(arg) == 0) {
+        return 1;
+    }
+
+    // Snapshot of vtable slot 2 bytes and a count, both used by the trailing loop.
+    void* slot2 = ext_006BB7C0(arg);
+    uint32_t count = ext_0072B1D0(arg);
+
+    // Sub-object at self+0xAC; the writer is at subobject+4.
+    auto writer = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AAD34C));   // "Thumbnail"
+    ext_00728410(writer());
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AACD0C));   // "Version"
+    ext_00727C80(writer(), 100);
+    ext_007283B0(writer());
+
+    uint32_t dw = ext_0072B1B0(arg);
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AAD344));   // "Format"
+    ext_00727C80(writer(), static_cast<int32_t>(dw));
+    ext_007283B0(writer());
+
+    uint32_t size = ext_0072B1C0(arg);
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AA9190));   // "Size"
+    ext_00727C80(writer(), static_cast<int32_t>(size));
+    ext_007283B0(writer());
+
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AAD334));   // "ImageEncoding"
+    ext_00727C80(writer(), 0);
+    ext_007283B0(writer());
+
+    ext_007275F0(writer(), reinterpret_cast<const char*>(&mem_00AAD328));   // "ImageData"
+
+    const uint8_t* bytes = static_cast<const uint8_t*>(slot2);
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_00727C80(writer(), static_cast<int32_t>(bytes[i]));
+    }
+
+    ext_007283B0(writer());
+    ext_007284D0(writer());
+    ext_007283B0(writer());
+    return 1;
+}
+} // namespace lift_0072F760
