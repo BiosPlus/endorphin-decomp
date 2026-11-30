@@ -5795,3 +5795,75 @@ void* __stdcall fn_0059D7F0(void* out, const void* in) {
     return out;
 }
 } // namespace lift_0059D7F0
+
+// [0x00599F80]
+namespace lift_00599F80 {
+// Known callee 0x005977A0: fn_005977A0 (Unknown::findIteratorInRange_005977A0). thiscall(self, out, val).
+extern uint32_t* ext_005977A0(void* self, uint32_t* out, const uint32_t* val);
+// Known callee 0x00664C30: fn_00664C30 (forwardMakeBoolString clone). cdecl(out_str, flag).
+extern void* ext_00664C30(void* out_str, uint8_t flag);
+// Known callee 0x005947B0: fn_00594790 (releaseHeldObject). thiscall(self).
+extern void* ext_005947B0(void* self);
+// Known callee 0x0041FF30: fn_0041FF30 (ConstructDecoratedExceptionMessage). thiscall(self, arg1, arg2).
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. cdecl(exc_obj, throw_info).
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+// Known callee 0x005991D0: fn_005991D0 (Unknown::EraseAtAndWritePair). thiscall(self, out, a2, pos).
+extern void* ext_005991D0(void* self, void* out, uint32_t a2, uint32_t pos);
+
+// IAT slots / rdata constants used by the original.
+extern int mem_00925134;   // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern int mem_009D3748;   // exception ThrowInfo for CxxThrowException
+
+namespace {
+
+using InvalidParamFn = void (*)();
+
+template <typename Fn>
+inline Fn iat(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot));
+}
+
+} // namespace
+
+// @name Unknown::findEraseFound_00599F80
+// @class Unknown
+// @summary Finds an element via range search; throws if found position equals end, otherwise erases the found slot.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void fn_00599F80(void* self, const uint32_t* val) {
+    // Out-iterator pair written by the range search (node, index).
+    alignas(8) uint32_t found[2] = {};
+    // Scratch out-iterator for the erase call.
+    uint32_t erase_out[2] = {};
+    // Exception object and message string buffers (throw path only).
+    alignas(8) unsigned char msg_buf[0x20] = {};
+    alignas(8) unsigned char exc_obj[0x30] = {};
+
+    ext_005977A0(self, found, val);
+
+    uint32_t end = lift_field<uint32_t>(self, 0x8);
+    // Original: if (begin > end) _invalid_parameter_noinfo();
+    if (lift_field<uint32_t>(self, 0x4) > end) {
+        iat<InvalidParamFn>(mem_00925134)();
+    }
+
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(found[0]));
+    // Original: if (node == nullptr || node != self) _invalid_parameter_noinfo();
+    if (node == nullptr || node != self) {
+        iat<InvalidParamFn>(mem_00925134)();
+    }
+
+    uint32_t index = found[1];
+    if (index == end) {
+        // Throw path: build message, construct exception object, throw.
+        ext_00664C30(msg_buf, static_cast<uint8_t>(*val));
+        void* rel = ext_005947B0(reinterpret_cast<void*>(static_cast<uintptr_t>(*val)));
+        ext_0041FF30(exc_obj, rel, msg_buf);
+        ext_006A6DD2(exc_obj, static_cast<const void*>(&mem_009D3748));
+    }
+
+    // Erase path: shift slots down at index and write (node, index) to erase_out.
+    ext_005991D0(self, erase_out, found[0], index);
+}
+} // namespace lift_00599F80
