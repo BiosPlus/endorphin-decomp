@@ -7693,3 +7693,37 @@ void fn_00417340(void* self) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(filename);
 }
 } // namespace lift_00417340
+
+// [0x004180E0] sub_004180E0 (66 bytes)
+namespace lift_004180E0 {
+extern void __thiscall ext_006A617E(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_00417340(void* self);
+
+extern const uint32_t mem_0093A0B0;
+extern const uint32_t mem_0093A0C0;
+extern const uintptr_t mem_00925694;
+
+// @name initFontAndLabel
+// @class Unknown
+// @summary Creates a font on the object at +0x368, sends WM_SETFONT to the window at +0x390, and updates the label from the filename.
+// @field Unknown +0x368 void* field_0x368
+// @field Unknown +0x390 uint32_t field_0x390
+void __thiscall fn_004180E0(void* self) {
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+    uint8_t* const fontObj = obj + 0x368;
+
+    ext_006A617E(fontObj, mem_0093A0B0, mem_0093A0C0, 0);
+
+    uint32_t hFont = 0;
+    if (fontObj != nullptr) {
+        hFont = *reinterpret_cast<uint32_t*>(fontObj + 0x4);
+    }
+
+    const uint32_t hwnd = *reinterpret_cast<uint32_t*>(obj + 0x390);
+    using SendMessageAFn = uint32_t(__stdcall*)(uint32_t hWnd, uint32_t msg, uint32_t wParam, uint32_t lParam);
+    auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    sendMessageA(hwnd, 0x30, hFont, 1);
+
+    ext_00417340(self);
+}
+} // namespace lift_004180E0
