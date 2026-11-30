@@ -7986,3 +7986,29 @@ void fn_00508A50(void* self, void* src) {
         static_cast<float>(x + scaled * std::fabs(f - x));
 }
 } // namespace lift_00508A50
+
+// [0x0050FE70] sub_0050FE70 (167 bytes)
+namespace lift_0050FE70 {
+extern void ext_0050FCD0(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+
+// @name Unknown::SplitRangeIntoQuartersDispatch_0050FE70
+// @summary Forwards a 4-argument range to ext_0050FCD0 directly when it holds 40 or fewer 4-byte elements; otherwise makes four ext_0050FCD0 calls on overlapping sub-ranges offset by 4k and 8k bytes, where k = (count + 1) / 8.
+void fn_0050FE70(uint32_t first, uint32_t mid, uint32_t last, uint32_t arg4) {
+    // Element count of [first, last) for 4-byte elements (signed, as in the original sar).
+    const int32_t count = static_cast<int32_t>(last - first) >> 2;
+    if (count <= 0x28) {
+        ext_0050FCD0(first, mid, last, arg4);
+        return;
+    }
+
+    // Signed (count + 1) / 8, matching the cdq/and/add/sar sequence.
+    const int32_t k = (count + 1) / 8;
+    const uint32_t off4 = static_cast<uint32_t>(k) * 4u;
+    const uint32_t off8 = static_cast<uint32_t>(k) * 8u;
+
+    ext_0050FCD0(first, first + off4, first + off8, arg4);
+    ext_0050FCD0(mid - off4, mid, mid + off4, arg4);
+    ext_0050FCD0(last - off8, last - off4, last, arg4);
+    ext_0050FCD0(first + off4, mid, last - off4, arg4);
+}
+} // namespace lift_0050FE70
