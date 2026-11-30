@@ -3792,3 +3792,40 @@ uint32_t __thiscall fn_00782EC0(void* self, int32_t index, uint32_t* out) {
     return lift_field<uint32_t>(elements, static_cast<ptrdiff_t>(index) * 8 + 4);
 }
 } // namespace lift_00782EC0
+
+// [0x00782F20] sub_00782F20 (80 bytes)
+namespace lift_00782F20 {
+// Known callee 0x00782F70: Unknown::sortPendingStringArray_00782F70 (If the flag at +0x10 is set, qsorts the 8-byte-element array at +0x00 (count at +0x04) with a string comparator chosen by the flag at +0x11, then clears the +0x10 flag.)
+extern void ext_00782F70(void* self);
+extern void* mem_009251D8; // MSVCR80!free IAT slot
+extern void* mem_0092528C; // MSVCR80!memmove IAT slot
+
+// @name Unknown::removeStringArrayEntry_00782F20
+// @class Unknown
+// @summary Sorts the string array via ext_00782F70, frees the string pointer at the given index, shifts the following 8-byte entries down by one, and decrements the count at +0x04.
+// @field Unknown +0x00 void* entries
+// @field Unknown +0x04 uint32_t count
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+
+using FreeFn = void (*)(void*);
+using MemmoveFn = void* (*)(void*, const void*, size_t);
+
+void fn_00782F20(void* self, uint32_t index) {
+    ext_00782F70(self);
+
+    uint32_t remaining = lift_field<uint32_t>(self, 0x0C) * lift_field<uint32_t>(self, 0x08);
+    remaining = remaining - index - 1;
+
+    uint8_t* base = static_cast<uint8_t*>(lift_field<void*>(self, 0x00));
+    uint8_t* entry = base + 8u * index;
+
+    uintptr_t str = static_cast<uintptr_t>(lift_field<uint32_t>(entry, 0));
+    (*reinterpret_cast<FreeFn*>(&mem_009251D8))(reinterpret_cast<void*>(str));
+
+    uint32_t bytes = 8u * remaining;
+    (*reinterpret_cast<MemmoveFn*>(&mem_0092528C))(entry, entry + 8, static_cast<size_t>(bytes));
+
+    lift_field<uint32_t>(self, 0x04) -= 1;
+}
+} // namespace lift_00782F20
