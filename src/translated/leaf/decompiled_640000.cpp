@@ -5485,3 +5485,39 @@ void fn_00644CA0(void* self, const char* name) {
     ext_00475960(vec, &tmp, &scratch, true);
 }
 } // namespace lift_00644CA0
+
+// [0x00644BF0]
+namespace lift_00644BF0 {
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern void __thiscall ext_0067A670(void* self);
+extern uint32_t mem_00B53BF0;
+extern uint32_t mem_00B53BEC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorUniqueOrThrow_00644BF0
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it into the sorted vector at *this; duplicates throw via the callee.
+// @field Unknown +0x00 void* sortedVector
+void __thiscall fn_00644BF0(void* self, const char* name) {
+    // One-time init of the static tag object at 0x00B53BEC (guard bit 0 of 0x00B53BF0).
+    if ((mem_00B53BF0 & 1u) == 0) {
+        mem_00B53BF0 |= 1u;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B53BEC));
+        mem_00B53BEC = 0x0097D30Cu;
+    }
+
+    // Temporary MSVC std::string (28 bytes), constructed via the MSVCP80 import slot.
+    alignas(8) unsigned char str[0x1C];
+    using StrCtorFn = void(__thiscall*)(void* self_obj, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self_obj);
+    reinterpret_cast<StrCtorFn>(*reinterpret_cast<void**>(&mem_00924FE4))(str, name);
+
+    // Argument a2 is the address of a stack slot holding the tag object's address.
+    const void* tag = reinterpret_cast<const void*>(&mem_00B53BEC);
+    ext_00475960(*static_cast<void**>(self), str, &tag, true);
+
+    // Destroy the temporary std::string via the MSVCP80 import slot.
+    reinterpret_cast<StrDtorFn>(*reinterpret_cast<void**>(&mem_00924FF4))(str);
+}
+} // namespace lift_00644BF0
