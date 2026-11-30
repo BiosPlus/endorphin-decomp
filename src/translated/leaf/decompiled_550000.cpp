@@ -8944,3 +8944,49 @@ uint32_t __stdcall sub_005556D0(const void* vec) {
     return ext_00696260(&str, &out_size);
 }
 } // namespace lift_005556D0
+
+// [0x00550640]
+namespace lift_00550640 {
+// @name ObjLoader::parseFaces
+// @class ObjLoader
+// @summary Reads OBJ 'f' face lines from a file and populates face vertex index arrays.
+// @field ObjModel +0x14 int32_t** faces
+
+
+uintptr_t __thiscall fn_005503A0(void* self, const char* src);
+
+extern const char mem_009570D4[];
+extern int(__cdecl* mem_009252C4)(FILE*, long, int);
+extern char*(__cdecl* mem_009252C0)(char*, int, FILE*);
+extern char*(__cdecl* mem_009252BC)(char*, const char*);
+extern int(__cdecl* mem_009251E4)(const char*);
+extern void*(__cdecl* mem_00925208)(size_t);
+
+void __thiscall fn_00550640(void* self, FILE* file, void* model, char* buf) {
+    mem_009252C4(file, 0, SEEK_SET);
+    if (!mem_009252C0(buf, 0x800, file)) {
+        return;
+    }
+
+    const char* delim = mem_009570D4;
+    size_t faceIndex = 0;
+
+    do {
+        if (buf[0] == 'f') {
+            int32_t count = static_cast<int32_t>(fn_005503A0(self, buf));
+            mem_009252BC(buf, delim);
+
+            if (count > 0) {
+                int32_t* face = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4 + 4));
+                int32_t** faces = lift_field<int32_t**>(model, 0x14);
+                faces[faceIndex] = face;
+                face[0] = count;
+                for (int32_t i = 0; i < count; ++i) {
+                    face[i + 1] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                }
+            }
+            ++faceIndex;
+        }
+    } while (mem_009252C0(buf, 0x800, file) != nullptr);
+}
+} // namespace lift_00550640
