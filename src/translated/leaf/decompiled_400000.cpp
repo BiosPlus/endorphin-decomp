@@ -4910,3 +4910,41 @@ void* __thiscall fn_0040C6F0(void* self, void* out) {
     return out;
 }
 } // namespace lift_0040C6F0
+
+// [0x0040D790] sub_0040D790 (111 bytes)
+namespace lift_0040D790 {
+// @name Unknown::refreshSelectedText_0040D790
+// @class Unknown
+// @summary Fetches the selected list box text into a temporary std::string, assigns it to this+0x340, destroys the temporary, calls ext_0040BC40, then dispatches virtual slot +0x168 on self.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x340 uint8_t field_0x340 (std::string member, MSVC layout)
+
+// Known callee 0x0040C6F0: getSelectedListBoxText_0040C6F0
+extern void* __thiscall ext_0040C6F0(void* self, void* out);
+// Known callee 0x0040BC40 (43B, return value unused)
+extern void __thiscall ext_0040BC40(void* self);
+
+extern int mem_00924FDC; // MSVCP80!std::string::operator=(const std::string&)
+extern int mem_00924FF4; // MSVCP80!std::string::~string()
+
+void fn_0040D790(void* self) {
+    using StringAssignStrFn = void(__thiscall*)(void* self, const void* other);
+    using StringDtorFn = void(__thiscall*)(void* self);
+    using VirtualFn = void(__thiscall*)(void* self);
+
+    // Temporary std::string (MSVC layout, 0x18 bytes as inferred from the frame).
+    alignas(8) uint8_t tmp[0x18] = {};
+
+    void* result = ext_0040C6F0(self, tmp);
+    (*reinterpret_cast<StringAssignStrFn*>(&mem_00924FDC))(
+        static_cast<uint8_t*>(self) + 0x340, result);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp);
+
+    ext_0040BC40(self);
+
+    void* vtable = *reinterpret_cast<void**>(self);
+    VirtualFn slot = reinterpret_cast<VirtualFn>(
+        *reinterpret_cast<void**>(static_cast<uint8_t*>(vtable) + 0x168));
+    slot(self);
+}
+} // namespace lift_0040D790
