@@ -5556,3 +5556,41 @@ DWORD* fn_004BB160(void* self, DWORD* out, DWORD value) {
     return out;
 }
 } // namespace lift_004BB160
+
+// [0x004B58C0] sub_004B58C0 (126 bytes)
+namespace lift_004B58C0 {
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.)
+extern uint32_t ext_0063F530(void* self, uint32_t name, uint32_t zero, uint32_t one);
+// Known callee 0x004B56D0: Unknown::cloneNamedEntriesInto_004B56D0 (Optionally erases the tail of `out` first, then walks the checked vector embedded at self+0x24; for each entry whose string at +0x04 equals `name`, allocates a 0x24-byte object, deserializes it from that entry, and appends it to `out`.)
+extern void ext_004B56D0(void* self, void* out, const char* name, bool clear);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x00427640: checkStringEqualsConst (Gets a std::string via ext_004275C0, compares it with mem_0092F10C, and stores the boolean result in *out.)
+extern void ext_00427640(void* out, uint32_t* obj);
+extern uint32_t mem_00A9FA88;
+extern uint32_t mem_00A9EF64;
+extern uint32_t mem_00A9EF68;
+
+// @name Unknown::resolveNamedEntriesInto_004B58C0
+// @class Unknown
+// @summary Looks up a named entry (mem_00A9FA88) and stores whether it matches a constant string into +0x19; then resolves a second named entry (mem_00A9EF64), mapping any miss sentinel to 0x00B53B30, and clones its matching entries (name mem_00A9EF68) into the buffer at +0x08.
+// @field Unknown +0x08 void* field_0x08 (address only; passed as `out` to ext_004B56D0)
+// @field Unknown +0x19 uint8_t field_0x19 (bool result written by ext_00427640)
+void fn_004B58C0(void* self, void* arg1) {
+    const char* name1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA88));
+    uint32_t item = ext_0063EFE0(arg1, name1);
+    ext_00427640(static_cast<uint8_t*>(self) + 0x19, &item);
+
+    uint32_t r = ext_0063F530(arg1, mem_00A9EF64, 0, 1);
+    if (r == 0x00B53A34u || r == 0x00B53B30u || r == 0x00B53AB0u ||
+        r == 0x00B53A70u || r == 0x00B53AF0u) {
+        r = 0x00B53B30u;
+    }
+
+    const char* name2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF68));
+    ext_004B56D0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)),
+                 static_cast<uint8_t*>(self) + 0x08,
+                 name2,
+                 true);
+}
+} // namespace lift_004B58C0
