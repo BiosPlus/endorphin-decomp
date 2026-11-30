@@ -7394,3 +7394,41 @@ void __thiscall fn_0044ABD0(void* self, void* sliderCtrl, void* editCtrl, int sc
     }
 }
 } // namespace lift_0044ABD0
+
+// [0x0044AD30]
+namespace lift_0044AD30 {
+// @name pickThemeColor
+// @summary Opens a color picker dialog initialized from the current color, updates field_0xf0 on IDOK, and refreshes the theme color.
+// @field ColorPicker +0xf0 uint32_t selectedColor
+
+extern float* __thiscall ext_0044A2D0(void* self, float* out);
+extern void __thiscall ext_006A665E(void* dlg, uint32_t clrInit, uint32_t dwFlags, void* pParentWnd);
+extern int __thiscall ext_006A666A(void* dlg);
+extern void __thiscall ext_0044AAA0(void* self);
+extern void __thiscall ext_006A5F6E(void* dlg);
+
+extern double mem_0092C518;
+
+extern void __thiscall fn_0044AD30(void* self) {
+    float color[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_0044A2D0(self, color);
+
+    uint8_t dlg[0xa0] = {};
+    ext_006A665E(dlg, 0, 0, nullptr);
+    lift_field<uint32_t>(dlg, 0x00) = 0x0093412Cu;
+    lift_field<uint32_t>(dlg, 0x88) |= 0x3u;
+
+    uint8_t r = static_cast<uint8_t>(static_cast<int32_t>(color[0] * mem_0092C518));
+    uint8_t g = static_cast<uint8_t>(static_cast<int32_t>(color[1] * mem_0092C518));
+    uint8_t b = static_cast<uint8_t>(static_cast<int32_t>(color[2] * mem_0092C518));
+    uint32_t rgb = (static_cast<uint32_t>(b) << 16) | (static_cast<uint32_t>(g) << 8) | static_cast<uint32_t>(r);
+    lift_field<uint32_t>(dlg, 0x80) = rgb;
+
+    if (ext_006A666A(dlg) == 1) {
+        lift_field<uint32_t>(self, 0xf0) = lift_field<uint32_t>(dlg, 0x80);
+        ext_0044AAA0(self);
+    }
+
+    ext_006A5F6E(dlg);
+}
+} // namespace lift_0044AD30
