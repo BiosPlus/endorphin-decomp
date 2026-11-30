@@ -3810,3 +3810,92 @@ uint8_t __stdcall fn_0053FF80(int32_t index) {
     return 0;
 }
 } // namespace lift_0053FF80
+
+// [0x0053FBF0]
+namespace lift_0053FBF0 {
+extern void ext_00543350(void* self);
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern uint8_t mem_00AF141C[];
+
+// @name InitialVariableValues::ResetAndClamp
+// @class InitialVariableValues
+// @summary Resets default values, clamps integer bounds, clears state fields, and resizes global vector mem_00AF141C to 512.
+// @field InitialVariableValues +0xBC int32_t field_0xBC
+// @field InitialVariableValues +0xC0 int32_t field_0xC0
+// @field InitialVariableValues +0xC4 int32_t field_0xC4
+// @field InitialVariableValues +0xC8 int32_t field_0xC8
+// @field InitialVariableValues +0xCC uint32_t field_0xCC
+// @field InitialVariableValues +0xE0 uint32_t field_0xE0
+// @field InitialVariableValues +0xE4 uint8_t field_0xE4
+// @field InitialVariableValues +0xE5 uint8_t field_0xE5
+void fn_0053FBF0(void* self) {
+    ext_00543350(self);
+
+    if (lift_field<int32_t>(self, 0xBC) < 0) {
+        lift_field<int32_t>(self, 0xBC) = 0;
+    }
+    if (lift_field<int32_t>(self, 0xC0) < 0) {
+        lift_field<int32_t>(self, 0xC0) = 0;
+    }
+    if (lift_field<int32_t>(self, 0xC4) > 1) {
+        lift_field<int32_t>(self, 0xC4) = 1;
+    }
+    if (lift_field<int32_t>(self, 0xC8) > 1) {
+        lift_field<int32_t>(self, 0xC8) = 1;
+    }
+
+    lift_field<uint32_t>(self, 0xCC) = 0;
+    ext_004B69A0(mem_00AF141C, 0x200, 0);
+    lift_field<uint32_t>(self, 0xE0) = 0;
+    lift_field<uint8_t>(self, 0xE4) = 1;
+    lift_field<uint8_t>(self, 0xE5) = 0;
+}
+} // namespace lift_0053FBF0
+
+// [0x005320B0]
+namespace lift_005320B0 {
+// @name Unknown::initSceneDefaults
+// @class Unknown
+// @summary Initializes global vector/color defaults, sets camera/viewport parameters on this+0x64, and selects index 1 on container at this+0x38.
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x64 void* field_0x64
+
+
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void ext_00543220(void* self, uint32_t index, uint32_t arg1);
+extern void ext_00493D90(void* self);
+
+extern uint8_t mem_00AF141C;
+extern uint32_t mem_00A44B84;
+extern float mem_00AF140C;
+extern float mem_00AF1410;
+extern float mem_00AF1414;
+extern float mem_00AF1418;
+extern const float mem_00954358;
+extern const float mem_00954354;
+extern const float mem_00954350;
+
+void fn_005320B0(void* self) {
+    mem_00A44B84 = 0xA;
+    ext_004B69A0(&mem_00AF141C, 0x200, 0);
+
+    float vec4[4];
+    ext_0066A330(vec4, 1.0f, 1.0f, 1.0f, 1.0f);
+
+    mem_00AF140C = vec4[0];
+    mem_00AF1410 = vec4[1];
+    mem_00AF1414 = vec4[2];
+    mem_00AF1418 = vec4[3];
+
+    void* obj = lift_field<void*>(self, 0x64);
+    lift_field<float>(obj, 0xB4) = mem_00954358;
+    lift_field<float>(obj, 0xB8) = 1.0f;
+    lift_field<float>(obj, 0xC0) = mem_00954354;
+    lift_field<float>(obj, 0xBC) = mem_00954350;
+    lift_field<uint8_t>(obj, 0xC4) = 1;
+
+    ext_00543220(static_cast<uint8_t*>(self) + 0x38, 1, 0);
+    ext_00493D90(vec4);
+}
+} // namespace lift_005320B0
