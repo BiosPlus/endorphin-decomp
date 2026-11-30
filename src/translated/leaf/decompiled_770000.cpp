@@ -2430,3 +2430,97 @@ extern void __thiscall fn_0077BF20(void* self, const double* values, uint32_t co
     }
 }
 } // namespace lift_0077BF20
+
+// [0x00771C10]
+namespace lift_00771C10 {
+void __thiscall ext_006D2160(void* self);
+void __thiscall ext_007ABCA0(void* self);
+void __thiscall ext_00772040(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+char* __thiscall ext_006E6340(void* self);
+bool __stdcall ext_00771FC0(char** str);
+bool __stdcall ext_00772010(char** dstPtr, uint32_t count);
+int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_006BA260(void* self, int32_t value);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006E6350(void* self, uint32_t arg1);
+void __thiscall ext_006B9D70(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::~Unknown_00771C10
+// @class Unknown
+// @summary Destroys the object by setting its vtable, destroying the member at +0x1C, and calling the base destructor.
+// @field Unknown +0x00 void* vftable
+// @field Unknown +0x1C int32_t list_count
+// @field Unknown +0x2C void** list_items
+
+static void helper_00771C70(uint8_t* obj) {
+    uint8_t* list = obj + 0x1C;
+    uint32_t count = *reinterpret_cast<uint32_t*>(list);
+    while (count != 0) {
+        --count;
+        void** items = *reinterpret_cast<void***>(list + 0x10);
+        void* item = items[count];
+        if (item != nullptr) {
+            ext_00772040(item);
+            ext_006A5C5C(item);
+        }
+    }
+    ext_006D2250(list);
+}
+
+static uint8_t helper_00771CB0(uint8_t* obj, void* arg1) {
+    char* str = ext_006E6340(arg1);
+    ext_00771FC0(&str);
+
+    uint32_t len = static_cast<uint32_t>(std::strlen(str));
+    if (len > 7u) {
+        ext_00772010(&str, 7u);
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj + 0x1C); ++i) {
+        void** items = *reinterpret_cast<void***>(obj + 0x2C);
+        if (ext_006BA7C0(reinterpret_cast<const char* const*>(items[i]), str) != 0) {
+            uint8_t local_obj[0x40] = {};
+            ext_006B9D10(local_obj);
+
+            items = *reinterpret_cast<void***>(obj + 0x2C);
+            uint8_t* item = static_cast<uint8_t*>(items[i]);
+            int32_t* counter = reinterpret_cast<int32_t*>(item + 0x4C);
+            *counter += 1;
+
+            ext_006B9E60(local_obj, item);
+            ext_006BA260(local_obj, *counter);
+            int32_t value = ext_006E7460(local_obj);
+            ext_006E6350(arg1, static_cast<uint32_t>(value));
+            ext_006B9D70(local_obj);
+            return 1;
+        }
+    }
+
+    void* item = ext_006A5C62(0x50);
+    if (item != nullptr) {
+        char* s = ext_006E6340(arg1);
+        ext_006B9D80(item, s);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(item) + 0x4C) = 0u;
+    } else {
+        item = nullptr;
+    }
+    ext_006D2170(obj + 0x1C, *reinterpret_cast<int32_t*>(obj + 0x1C), &item);
+    return 0;
+}
+
+extern void __thiscall fn_00771C10(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(obj) = 0x00996C88u;
+    ext_006D2160(obj + 0x1C);
+    ext_007ABCA0(obj);
+    (void)&helper_00771C70;
+    (void)&helper_00771CB0;
+}
+} // namespace lift_00771C10
