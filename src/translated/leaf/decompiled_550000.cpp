@@ -7846,3 +7846,35 @@ extern void __thiscall fn_00559070(void* self, void* obj) {
     }
 }
 } // namespace lift_00559070
+
+// [0x00552A90] sub_00552A90 (97 bytes)
+namespace lift_00552A90 {
+// Known callee 0x0067BA20: Unknown::rotateVec3ByAxisAngle_0067BA20 (Builds a zeroed quaternion from (axis, angle) via Quat::setAxisAngle, then rotates the float[3] at self by it.)
+extern void ext_0067BA20(void* self, const float* axis, float angle);
+
+// @name Unknown::initIdentityAndRotateRows_00552A90
+// @class Unknown
+// @summary Resets self to a 3x3 identity (three float[3] rows at +0x00, +0x0C, +0x18), then rotates each row by (axis, angle).
+// @field Unknown +0x00 float m00
+// @field Unknown +0x04 float m01
+// @field Unknown +0x08 float m02
+// @field Unknown +0x0C float m10
+// @field Unknown +0x10 float m11
+// @field Unknown +0x14 float m12
+// @field Unknown +0x18 float m20
+// @field Unknown +0x1C float m21
+// @field Unknown +0x20 float m22
+void fn_00552A90(void* self, const float* axis, float angle) {
+    float* m = static_cast<float*>(self);
+
+    // Identity 3x3, rows of 3 floats each (stride 0x0C).
+    m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
+    m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f;
+    m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
+
+    // Rotate each row by the axis-angle quaternion.
+    ext_0067BA20(self, axis, angle);
+    ext_0067BA20(static_cast<void*>(m + 3), axis, angle);
+    ext_0067BA20(static_cast<void*>(m + 6), axis, angle);
+}
+} // namespace lift_00552A90
