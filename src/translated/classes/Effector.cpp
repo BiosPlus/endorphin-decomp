@@ -195,3 +195,35 @@ float* __thiscall Effector_vfunc_14(char* self, float* out)
     return out;
 }
 } // namespace lift_00603770
+
+// [0x006032F0]
+namespace lift_006032F0 {
+// @name Effector::vfunc_15
+// @class Effector
+// @summary Looks up a keyframe/node in the nested tree map and updates effector float parameters from its virtual getters.
+// @field Effector +0x08 uint32_t field_0x08
+// @field Effector +0x0c void* field_0x0c
+// @field Effector +0x4c float field_0x4c
+// @field Effector +0x50 float field_0x50
+// @field Effector +0x54 float field_0x54
+
+
+extern uint32_t __thiscall ext_005DFAD0(void* self, uint32_t key, const void* name);
+
+void __thiscall fn_006032F0(void* self, uint32_t key) {
+    uint32_t lookupKey = lift_field<uint32_t>(self, 0x08);
+    void* map = lift_field<void*>(self, 0x0C);
+    uint32_t found = ext_005DFAD0(map, lookupKey, reinterpret_cast<const void*>(static_cast<uintptr_t>(key)));
+    if (!found) {
+        return;
+    }
+
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(found));
+    void** vtable = *reinterpret_cast<void***>(obj);
+
+    using FloatGetter = float(__thiscall*)(void*);
+    lift_field<float>(self, 0x54) = reinterpret_cast<FloatGetter>(vtable[2])(obj);
+    lift_field<float>(self, 0x4C) = reinterpret_cast<FloatGetter>(vtable[0])(obj);
+    lift_field<float>(self, 0x50) = reinterpret_cast<FloatGetter>(vtable[1])(obj);
+}
+} // namespace lift_006032F0
