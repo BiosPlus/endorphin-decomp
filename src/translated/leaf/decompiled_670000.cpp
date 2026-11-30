@@ -8827,3 +8827,61 @@ void fn_0067E7B0(void* self, float tol) {
     ext_0067DB10(self, m);
 }
 } // namespace lift_0067E7B0
+
+// [0x0067E880]
+namespace lift_0067E880 {
+extern double mem_00AA2078;
+extern double mem_00993830;
+
+extern void ext_0067E7B0(void* self, float tol);
+extern void ext_0067DAD0(void* self, float* outMat);
+extern float* __thiscall ext_006497C0(void* self, float* out, const float* in);
+
+// @name RigidTransform::invert
+// @class RigidTransform
+// @summary Orthonormalizes and inverts a padded 3x4 rigid transform in place.
+// @field RigidTransform +0x04 float m01
+// @field RigidTransform +0x08 float m02
+// @field RigidTransform +0x10 float m10
+// @field RigidTransform +0x18 float m12
+// @field RigidTransform +0x20 float m20
+// @field RigidTransform +0x24 float m21
+// @field RigidTransform +0x30 float tx
+// @field RigidTransform +0x34 float ty
+// @field RigidTransform +0x38 float tz
+void __thiscall fn_0067E880(void* self) {
+    ext_0067E7B0(self, static_cast<float>(mem_00AA2078));
+
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(self, mat);
+
+    float vec[3] = {
+        lift_field<float>(self, 0x30),
+        lift_field<float>(self, 0x34),
+        lift_field<float>(self, 0x38)
+    };
+    float tmp[3];
+    float* res = ext_006497C0(mat, tmp, vec);
+
+    float neg = static_cast<float>(mem_00993830);
+    lift_field<float>(self, 0x30) = res[0] * neg;
+    lift_field<float>(self, 0x34) = res[1] * neg;
+    lift_field<float>(self, 0x38) = res[2] * neg;
+
+    float t01 = lift_field<float>(self, 0x04);
+    lift_field<float>(self, 0x04) = lift_field<float>(self, 0x10);
+    lift_field<float>(self, 0x10) = t01;
+
+    float t02 = lift_field<float>(self, 0x08);
+    lift_field<float>(self, 0x08) = lift_field<float>(self, 0x20);
+    lift_field<float>(self, 0x20) = t02;
+
+    float t12 = lift_field<float>(self, 0x18);
+    lift_field<float>(self, 0x18) = lift_field<float>(self, 0x24);
+    lift_field<float>(self, 0x24) = t12;
+}
+} // namespace lift_0067E880
