@@ -4810,3 +4810,27 @@ int __thiscall fn_006B63B0(void* self, uint32_t /*stackArg*/) {
     return 0;
 }
 } // namespace lift_006B63B0
+
+// [0x006BA040] sub_006BA040 (128 bytes)
+namespace lift_006BA040 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __thiscall ext_006B9D70(void* self);
+// Known callee 0x006B9DE0: Unknown::initFillBuffer_006B9DE0 (Resets self, allocates a buffer of count bytes, and fills it with the byte value; returns self.)
+extern void* __thiscall ext_006B9DE0(void* self, uint8_t fill, uint32_t count);
+// Known callee 0x006B9F80: Unknown::concatInto_006B9F80 (Builds a temp buffer (concatenation of two objects if both are tagged), copies it into out, destroys temp, returns out.)
+extern void* ext_006B9F80(void* out, void* a, void* b);
+
+// @name buildConcatFillTemp_006BA040
+// @summary Makes a 1-byte fill temp from arg3, concatenates it with arg3 into out via ext_006B9F80, then pokes the temp via ext_006B9D70; returns out.
+void* fn_006BA040(void* unused, void* out, void* a) {
+    (void)unused;  // arg1 is never read by the original code
+    // 8-byte temp stands in for the original stack object; its first dword is the state flag.
+    alignas(8) uint8_t tmp[8] = {};
+    // ext_006B9DE0 resets tmp, fills 1 byte with the low byte of a, and returns tmp.
+    void* t = ext_006B9DE0(tmp, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(a)), 1);
+    ext_006B9F80(out, a, t);
+    *reinterpret_cast<uint32_t*>(tmp) = 1;
+    ext_006B9D70(tmp + 4);
+    return out;
+}
+} // namespace lift_006BA040
