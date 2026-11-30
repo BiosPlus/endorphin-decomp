@@ -8932,3 +8932,77 @@ void fn_00625F60(void* self) {
     }
 }
 } // namespace lift_00625F60
+
+// [0x006205B0]
+namespace lift_006205B0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT thunk)
+extern void* ext_006A6E9E(void* obj, ptrdiff_t vfdelta, const void* src_type, const void* dst_type, int is_reference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk; operator new(size))
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk)
+extern void ext_006A6DD2(void* exc, const void* throw_info);
+// Known callee 0x00620350: Unknown::copyConstruct_00620350 (copy ctor: vtable + +0x04 range + doubles at +0x18/+0x20)
+extern void* ext_00620350(void* self, void* src);
+// Known callee 0x00629DA0: sub_00629DA0 (18B, thiscall, no stack args)
+extern void* ext_00629DA0(void* self);
+// Known callee 0x006202B0: fn_006202B0 (gets type_info name into a std::string at self; returns self)
+extern void* ext_006202B0(void* self);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (thiscall with one stack argument)
+extern void* ext_00403560(void* self, const void* src);
+
+extern const char mem_00A97C60[];   // global type_info object (cast source)
+extern const char mem_00A97CCC[];   // RTTI type descriptor (cast target)
+extern const char mem_00976CAC[];   // vtable for the constructed object
+extern const char mem_0092F9D4[];   // message prefix literal
+extern const char mem_009D47A4[];   // _ThrowInfo for the thrown exception
+extern void* mem_00924FE4;          // MSVCP80 IAT slot: basic_string(const char*) ctor
+extern void* mem_00924FD0;          // MSVCP80 IAT slot: operator+(string, string)
+
+// @name CastOrThrowAndCopy_006205B0
+// @summary Null src builds an empty 0x30-byte object via sub_00629DA0. Otherwise dynamic-cast src to the target type and copy-construct a 0x30-byte object from it, or throw a string exception carrying the type name if the cast fails.
+// @field Unknown +0x28 float field_0x28
+void* fn_006205B0(void* src) {
+    if (src == nullptr) {
+        void* mem = ext_006A5C62(0x30);
+        if (mem == nullptr) {
+            return nullptr;
+        }
+        return ext_00629DA0(mem);
+    }
+
+    void* cast = ext_006A6E9E(src, 0, mem_00A97C60, mem_00A97CCC, 0);
+    if (cast != nullptr) {
+        void* obj = ext_006A5C62(0x30);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        ext_00620350(obj, cast);
+        *static_cast<const void**>(obj) = static_cast<const void*>(mem_00976CAC);
+        *reinterpret_cast<float*>(static_cast<unsigned char*>(obj) + 0x28) =
+            *reinterpret_cast<const float*>(static_cast<const unsigned char*>(cast) + 0x28);
+        return obj;
+    }
+
+    // Cast failed: build "<prefix><type name>" and throw it.
+    alignas(8) unsigned char name_buf[0x20];
+    alignas(8) unsigned char lit_buf[0x20];
+    alignas(8) unsigned char msg_buf[0x20];
+    alignas(8) unsigned char exc_buf[0x20];
+
+    void* name = ext_006202B0(name_buf);
+    using CtorFn = void* (*)(void* self, const char* s);
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(lit_buf, mem_0092F9D4);
+    using PlusFn = void* (*)(void* ret, const void* lhs, const void* rhs);
+    void* msg = (*reinterpret_cast<PlusFn*>(&mem_00924FD0))(msg_buf, lit_buf, name);
+    ext_00403560(exc_buf, msg);
+    ext_006A6DD2(exc_buf, mem_009D47A4);
+
+    // Not reached in practice (the throw does not return); mirrors the
+    // fall-through into the empty-object path in the original.
+    void* mem = ext_006A5C62(0x30);
+    if (mem == nullptr) {
+        return nullptr;
+    }
+    return ext_00629DA0(mem);
+}
+} // namespace lift_006205B0
