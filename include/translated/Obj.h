@@ -125,6 +125,8 @@ struct Obj_Fields {
     // +0x60  uint32_t                 field_0x60  (evidence: 0x004E3480) // CONFLICT: multiple definitions at +0x60
     // +0x78  uint16_t                 field_0x78  (evidence: 0x0079A1C0)
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x0079A1C0)
+    // +0x88  float*                   points_begin  (evidence: 0x00498A50)
+    // +0x8C  float*                   points_end  (evidence: 0x00498A50)
     // +0xB0  uint32_t                 allocatorPtr  (evidence: 0x007C8490, 0x007CAF70)
     // +0xFA  uint8_t                  flag_fa  (evidence: 0x00448BF0)
     // +0xFB  uint8_t                  flag_fb  (evidence: 0x00448BF0)
@@ -134,6 +136,7 @@ struct Obj_Fields {
     // +0x160 float                    field_0x160  (evidence: 0x007C8490, 0x007CAF70)
     // +0x164 float                    field_0x164  (evidence: 0x007C8490, 0x007CAF70)
     // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007CAF70)
+    // +0x17C void*                    field_0x17C  (evidence: 0x0064F9B0)
     // +0x214 void*                    field_0x214  (evidence: 0x007AF420)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF420)
 };

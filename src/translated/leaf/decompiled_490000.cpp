@@ -4771,3 +4771,52 @@ void* fn_0049D1C0(void* owner, void* parent, const char* name_parent, const char
     return current_parent;
 }
 } // namespace lift_0049D1C0
+
+// [0x00498A50]
+namespace lift_00498A50 {
+// @name findPointInTolerance
+// @summary Finds the index of the first 2D point in a vector within 0.007 of the target point
+// @field Obj +0x88 float* points_begin
+// @field Obj +0x8c float* points_end
+
+
+extern void (*mem_00925134)();
+extern float mem_0094B858;
+
+int32_t __thiscall fn_00498A50(void* self, const float* target) {
+    float x = target[0];
+    float y = target[1];
+    float tol = mem_0094B858;
+
+    float min_x = x - tol;
+    float min_y = y - tol;
+    float max_x = x + tol;
+    float max_y = y + tol;
+
+    uint32_t idx = 0;
+    while (true) {
+        uintptr_t begin = lift_field<uintptr_t>(self, 0x88);
+        if (begin == 0) {
+            return -1;
+        }
+        uintptr_t end = lift_field<uintptr_t>(self, 0x8c);
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3);
+        if (idx >= count) {
+            return -1;
+        }
+
+        if (begin == 0 || idx >= count) {
+            mem_00925134();
+        }
+
+        const float* pts = reinterpret_cast<const float*>(lift_field<uintptr_t>(self, 0x88));
+        float pt_x = pts[idx * 2];
+        float pt_y = pts[idx * 2 + 1];
+
+        if (min_x <= pt_x && pt_x <= max_x && min_y <= pt_y && pt_y <= max_y) {
+            return static_cast<int32_t>(idx);
+        }
+        ++idx;
+    }
+}
+} // namespace lift_00498A50
