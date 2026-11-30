@@ -2428,3 +2428,22 @@ void fn_004D2B40(void* self)
     p[2] = nullptr;
 }
 } // namespace lift_004D2B40
+
+// [0x004D42A0] sub_004D42A0 (102 bytes)
+namespace lift_004D42A0 {
+extern std::string* ext_004D4060(void* self, std::string* out);
+extern void ext_00495F90(void* out_vec, const void* target_name, void* container);
+extern uint32_t mem_00924FF4;
+
+// @name Owner::populateMatchingElements
+// @class Owner
+// @summary Gets the selected element name via ext_004D4060 and populates the string vector at +0x454 from the given container.
+// @field Owner +0x454 uint8_t field_0x454
+void fn_004D42A0(void* self, void* container) {
+    std::string target_name;
+    std::string* name_ptr = ext_004D4060(self, &target_name);
+    auto* out_vec = static_cast<uint8_t*>(self) + 0x454;
+    ext_00495F90(out_vec, name_ptr, container);
+    (void)mem_00924FF4;
+}
+} // namespace lift_004D42A0

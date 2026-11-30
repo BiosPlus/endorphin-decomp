@@ -52,7 +52,8 @@ struct Owner_Fields {
     // +0x440 int32_t                  field_0x440  (evidence: 0x004D40E0)
     // +0x448 int32_t                  vector_begin  (evidence: 0x004D4060)
     // +0x44C int32_t                  vector_end  (evidence: 0x004D4060)
-    // +0x454 void*                    vec28  (evidence: 0x004D40E0)
+    // +0x454 uint8_t                  field_0x454  (evidence: 0x004D42A0) // CONFLICT: multiple definitions at +0x454
+    // +0x454 void*                    vec28  (evidence: 0x004D40E0) // CONFLICT: multiple definitions at +0x454
     // +0x458 uint8_t*                 field_0x458  (evidence: 0x004D40E0)
     // +0x45C uint8_t*                 field_0x45C  (evidence: 0x004D40E0)
     // +0x58C TreeMap                  nameMap  (evidence: 0x005A3580)
