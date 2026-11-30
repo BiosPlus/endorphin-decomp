@@ -5557,3 +5557,47 @@ void __thiscall fn_0059B6E0(void* self) {
     ext_00466870(local_copy);
 }
 } // namespace lift_0059B6E0
+
+// [0x00598F40] sub_00598F40 (175 bytes)
+namespace lift_00598F40 {
+// Known callee 0x004FDAA0: sub_004FDAA0 (Constructor-like initialization: copies a std::string at +0x00, queries vtable+0x70 on arg2->+0x04 if non-null, and stores results at +0x1C and +0x20)
+extern void* ext_004FDAA0(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x005976A0: _Tree::InsertStringKeyUnique (Searches a string-keyed red-black tree for key; if absent, inserts it at the hint and returns {tree, node, true}, otherwise returns {tree, node, false}.)
+extern void* ext_005976A0(void* self, void* ret, const void* key);
+// Known callee 0x005940E0: Unknown::destructorBody_005940E0 (Releases an optional child object at +0x20 through its vtable slot 0x78 (passing &field_0x1c), then destroys the std::string at offset 0.)
+extern void ext_005940E0(void* self);
+// Known callee 0x00594A30: OneTimeInitSharedGlobal_00594A30 (One-time guarded initializer; returns &mem_00B4139C.)
+extern void* ext_00594A30();
+// Known callee 0x004142E0: Unknown::ConstructPrefixedExceptionMessage_004142E0 (constructs the exception-style object at self from msg; returns self.)
+extern void* ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern int mem_008A0DD8;
+extern int mem_009D1278;
+extern int mem_00925134;
+
+// @name Unknown::insertUniqueStringKey_00598F40
+// @class Unknown
+// @summary Inserts a string-keyed entry into the tree at +0x04 built from (arg1,arg2); throws if the key already exists, otherwise returns the stored node's +0x28 address.
+// @field Unknown +0x04 std::map<std::string,...> field_0x04
+extern void* fn_00598F40(void* self, uint32_t arg1, uint32_t arg2) {
+    unsigned char ret[16] = {};
+    alignas(8) unsigned char tmp[0x30] = {};
+    void* key = ext_004FDAA0(tmp, arg1, arg2);
+    ext_005976A0(static_cast<unsigned char*>(self) + 4, ret, key);
+    ext_005940E0(tmp);
+
+    if (lift_field<uint8_t>(ret, 0) == 0) {
+        alignas(8) unsigned char exc[0x20] = {};
+        ext_004142E0(exc, ext_00594A30());
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    const uint32_t node = lift_field<uint32_t>(ret, 4);
+    void* nodePtr = reinterpret_cast<void*>(static_cast<uintptr_t>(node));
+    if (node == 0 || lift_field<uint32_t>(nodePtr, 4) == lift_field<uint32_t>(ret, 0)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(ret, 0)) + 0x28);
+}
+} // namespace lift_00598F40
