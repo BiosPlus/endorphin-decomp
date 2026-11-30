@@ -4822,3 +4822,61 @@ extern bool fn_006F7770(const char* name, bool useGroupLimit, int32_t* outGroup,
     return false;
 }
 } // namespace lift_006F7770
+
+// [0x006F52F0]
+namespace lift_006F52F0 {
+// @name Unknown::SetByte0160
+// @class Unknown
+// @summary Sets the uint8_t field at offset +0x160 (and contains adjacent packed methods in the 240B block).
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x1e8 uint8_t field_0x1e8
+// @field Unknown +0x270 uint64_t field_0x270
+// @field Unknown +0x2f8 double field_0x2f8
+// @field Unknown +0x380 int32_t field_0x380
+// @field Unknown +0x6958 void* field_0x6958
+
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __fastcall ext_0077FF90(void* self, void* /*edx*/, int32_t index, double value);
+extern const char* ext_00782B10(uint32_t selector);
+
+extern double mem_0092A278;
+extern double mem_00993BE0;
+
+extern void __fastcall fn_006F52F0(void* self, void* /*edx*/, uint8_t val) {
+    lift_field<uint8_t>(self, 0x160) = val;
+}
+
+extern void __fastcall fn_006F5300(void* self, void* /*edx*/, uint8_t val) {
+    lift_field<uint8_t>(self, 0x1e8) = val;
+}
+
+extern void __fastcall fn_006F5310(void* self, void* /*edx*/, uint32_t lo, uint32_t hi) {
+    lift_field<uint32_t>(self, 0x270) = lo;
+    lift_field<uint32_t>(self, 0x274) = hi;
+}
+
+extern void __fastcall fn_006F5330(void* self, void* /*edx*/, double val) {
+    double clamped = val;
+    if (clamped < mem_0092A278) {
+        clamped = mem_0092A278;
+    } else if (clamped > mem_00993BE0) {
+        clamped = mem_00993BE0;
+    }
+    lift_field<double>(self, 0x2f8) = clamped;
+    void* inner = lift_field<void*>(self, 0x6958);
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006F76F0(inner)));
+    ext_0077FF90(target, nullptr, 0, clamped);
+}
+
+extern void __fastcall fn_006F53A0(void* self, void* /*edx*/, int32_t val) {
+    lift_field<int32_t>(self, 0x380) = val;
+    void* inner = lift_field<void*>(self, 0x6958);
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006F76F0(inner)));
+    ext_0077FF90(target, nullptr, 1, static_cast<double>(val));
+}
+
+extern const char* __fastcall fn_006F53D0(void* /*self*/, void* /*edx*/, uint32_t selector) {
+    return ext_00782B10(selector);
+}
+} // namespace lift_006F52F0
