@@ -4789,3 +4789,62 @@ void __thiscall fn_0040C5E0(void* self) {
     cstringDtor(str);
 }
 } // namespace lift_0040C5E0
+
+// [0x0040C380] sub_0040C380 (272 bytes)
+namespace lift_0040C380 {
+extern void ext_006A60E8(void);
+extern bool __thiscall ext_0042ECC0(void* self, uint32_t value);
+
+extern void* mem_00925694; // IAT slot: USER32!SendMessageA
+extern void* mem_009242FC; // IAT slot: MFC80!ord_310 (CString default ctor)
+extern void* mem_0092449C; // IAT slot: MFC80!ord_1482 (CString compare)
+extern void* mem_009242F4; // IAT slot: MFC80!ord_578 (CString dtor)
+
+using SendMessageAFn   = intptr_t (__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp);
+using CStringDefCtorFn = void (__thiscall*)(void* self);
+using CStringCmpFn     = int (__thiscall*)(void* self, const char* other);
+using CStringDtorFn    = void (__thiscall*)(void* self);
+
+static inline intptr_t send_message_a(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+    return (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, msg, wp, lp);
+}
+
+// @name ListBoxSelectionCheck_0040C380
+// @class <unknown>
+// @summary Validates the list box selection at +0xA4, retrieves its text via +0x84, and
+//          returns true if it differs from the sentinel string and is not in the +0x54 vector.
+// @field <unknown> +0x84 uint8_t sub_obj
+// @field <unknown> +0xA4 void* hwnd
+bool __thiscall fn_0040C380(void* self) {
+    void* hwnd = lift_field<void*>(self, 0xA4);
+    if (send_message_a(hwnd, 0x188, 0, 0) < 0) {
+        return false;
+    }
+
+    intptr_t cur = send_message_a(lift_field<void*>(self, 0xA4), 0x188, 0, 0);
+    intptr_t count = send_message_a(lift_field<void*>(self, 0xA4), 0x18B, 0, 0);
+    if (cur > count - 1) {
+        return false;
+    }
+
+    alignas(4) unsigned char str[4] = {};
+    (*reinterpret_cast<CStringDefCtorFn*>(&mem_009242FC))(str);
+
+    intptr_t idx = send_message_a(lift_field<void*>(self, 0xA4), 0x188, 0, 0);
+    void* sub = &lift_field<uint8_t>(self, 0x84);
+    (void)idx;
+    (void)sub;
+    ext_006A60E8();
+
+    int cmp = (*reinterpret_cast<CStringCmpFn*>(&mem_0092449C))(str, "0x928b5d");
+    if (cmp == 0) {
+        (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(str);
+        return false;
+    }
+
+    intptr_t idx2 = send_message_a(lift_field<void*>(self, 0xA4), 0x188, 0, 0);
+    bool present = ext_0042ECC0(sub, static_cast<uint32_t>(idx2));
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(str);
+    return !present;
+}
+} // namespace lift_0040C380
