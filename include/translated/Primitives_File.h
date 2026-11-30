@@ -10,18 +10,20 @@
 // Recovered field layout for Primitives::File:
 namespace lifted_layout {
 struct Primitives_File_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x0053CAA0)
+    // +0x14  uint32_t                 vtable_secondary  (evidence: 0x0053CAA0)
     // +0x1C  uint32_t                 flags  (evidence: 0x0053DB40)
     // +0x20  void*                    field_0x20  (evidence: 0x0053BD50)
-    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x0053BD50, 0x0053DB40)
-    // +0x86C uint32_t                 field_0x86C  (evidence: 0x0053BD10, 0x0053BD50, 0x0053DB40)
-    // +0x870 uint32_t                 field_0x870  (evidence: 0x0053BD10)
-    // +0x874 uint32_t                 field_0x874  (evidence: 0x0053BD10)
-    // +0x878 uint32_t                 field_0x878  (evidence: 0x0053BD10)
-    // +0x87C uint32_t                 field_0x87C  (evidence: 0x0053BD10)
-    // +0x880 uint32_t                 field_0x880  (evidence: 0x0053BD10)
-    // +0x884 uint32_t                 field_0x884  (evidence: 0x0053BD10)
-    // +0x888 uint32_t                 field_0x888  (evidence: 0x0053BD10)
-    // +0x88C uint32_t                 field_0x88C  (evidence: 0x0053BD10)
-    // +0x890 uint32_t                 field_0x890  (evidence: 0x0053BD10)
+    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x0053BD50, 0x0053CAA0, 0x0053DB40)
+    // +0x86C uint32_t                 field_0x86C  (evidence: 0x0053BD10, 0x0053BD50, 0x0053CAA0, 0x0053DB40)
+    // +0x870 uint32_t                 field_0x870  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x874 uint32_t                 field_0x874  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x878 uint32_t                 field_0x878  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x87C uint32_t                 field_0x87C  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x880 uint32_t                 field_0x880  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x884 uint32_t                 field_0x884  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x888 uint32_t                 field_0x888  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x88C uint32_t                 field_0x88C  (evidence: 0x0053BD10, 0x0053CAA0)
+    // +0x890 uint32_t                 field_0x890  (evidence: 0x0053BD10, 0x0053CAA0)
 };
 } // namespace lifted_layout

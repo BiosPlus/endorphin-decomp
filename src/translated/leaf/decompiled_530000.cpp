@@ -4853,3 +4853,44 @@ extern uint32_t __stdcall fn_00537290(uint32_t hwnd, uint32_t msg, uint32_t wPar
     return reinterpret_cast<DefWindowProcFn>(mem_009255BC)(hwnd, msg, wParam, lParam);
 }
 } // namespace lift_00537290
+
+// [0x0053CAA0] sub_0053CAA0 (155 bytes)
+namespace lift_0053CAA0 {
+extern void* ext_0053B240(void* self);
+extern void* ext_0054FBB0(void* self);
+extern void ext_0053BD10(void* self);
+
+// @name Primitives::File::File
+// @class Primitives::File
+// @summary Base-initializes self, installs vtable pointers (+0x00, +0x14), initializes the embedded temp-path subobject at +0x3C, zeroes ten dwords at +0x86C..+0x890, calls vfunc_29, and returns self.
+// @field Primitives::File +0x00 uint32_t vtable
+// @field Primitives::File +0x14 uint32_t vtable_secondary
+// @field Primitives::File +0x3C uint8_t field_0x3C
+// @field Primitives::File +0x86C uint32_t field_0x86C
+// @field Primitives::File +0x870 uint32_t field_0x870
+// @field Primitives::File +0x874 uint32_t field_0x874
+// @field Primitives::File +0x878 uint32_t field_0x878
+// @field Primitives::File +0x87C uint32_t field_0x87C
+// @field Primitives::File +0x880 uint32_t field_0x880
+// @field Primitives::File +0x884 uint32_t field_0x884
+// @field Primitives::File +0x888 uint32_t field_0x888
+// @field Primitives::File +0x88C uint32_t field_0x88C
+// @field Primitives::File +0x890 uint32_t field_0x890
+void* fn_0053CAA0(void* self) {
+    ext_0053B240(self);
+
+    auto* base = static_cast<char*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0095591Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0x00955914u;
+
+    ext_0054FBB0(base + 0x3C);
+
+    for (size_t offset = 0x86C; offset <= 0x890; offset += 4) {
+        *reinterpret_cast<uint32_t*>(base + offset) = 0;
+    }
+
+    ext_0053BD10(self);
+
+    return self;
+}
+} // namespace lift_0053CAA0
