@@ -2426,3 +2426,30 @@ void fn_0053C9A0(void* self) {
     ext_0053A810(self);
 }
 } // namespace lift_0053C9A0
+
+// [0x0053BCA0] sub_0053BCA0 (112 bytes)
+namespace lift_0053BCA0 {
+// Known callee 0x0054FD10: sub_0054FD10 (thiscall: ecx=sub-object, one stack arg)
+extern void ext_0054FD10(void* self, void* arg);
+// Known callee 0x0054FCB0: Unknown::destroyMembers (Resets the vtable slot, tears down the sub-object at +0x820, then destroys the std::string at +0x804.)
+extern void ext_0054FCB0(void* self);
+// Known callee 0x0053A810: Unknown::dtor_0053A810 (Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.)
+extern void ext_0053A810(void* self);
+
+// @name Unknown::initSubobjectAndTeardown_0053BCA0
+// @class Unknown
+// @summary Installs two vtables, initializes the sub-object at +0x3c from +0x86c, tears that sub-object down, then runs the dtor body on self.
+// @field Unknown +0x00 uint32_t vtbl0
+// @field Unknown +0x14 uint32_t vtbl1
+// @field Unknown +0x3c uint8_t subObject
+// @field Unknown +0x86c uint8_t initArg
+void fn_0053BCA0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0095591Cu;
+    lift_field<uint32_t>(self, 0x14) = 0x00955914u;
+    void* sub = static_cast<uint8_t*>(self) + 0x3c;
+    void* arg = static_cast<uint8_t*>(self) + 0x86c;
+    ext_0054FD10(sub, arg);
+    ext_0054FCB0(sub);
+    ext_0053A810(self);
+}
+} // namespace lift_0053BCA0
