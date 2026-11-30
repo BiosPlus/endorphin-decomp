@@ -2396,3 +2396,88 @@ extern void __cdecl sub_007F28F0(
     }
 }
 } // namespace lift_007F28F0
+
+// [0x007FE5F0]
+namespace lift_007FE5F0 {
+// @name sub_007FE5F0
+// @summary Computes signed relative approach time between two spherical/capsule-like bodies and stores it in out->field_0x4.
+// @field PairData +0x00 void* body0
+// @field PairData +0x04 void* body1
+// @field OutputData +0x00 void* pair
+// @field OutputData +0x04 float timeToImpact
+// @field BodyPos +0x30 float x
+// @field BodyPos +0x34 float y
+// @field BodyPos +0x38 float z
+
+extern uint32_t ext_007C6FA0(const void* ptr);
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern uint32_t ext_007C7000(uint32_t self);
+extern float ext_007CB970(void* self);
+extern double ext_006A7250(double x);
+
+extern const double mem_00993868;
+extern const uint32_t mem_00993838;
+extern const double mem_00993830;
+
+int32_t sub_007FE5F0(void* arg0, float arg1, void* arg2) {
+    lift_field<float>(arg2, 0x4) = arg1;
+    lift_field<void*>(arg2, 0x0) = arg0;
+
+    uint32_t body0 = lift_field<uint32_t>(arg0, 0x0);
+    const float* vel0 = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(body0)))));
+    const uint8_t* pos0_obj = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(ext_007C6F70(body0)));
+
+    uint32_t body1 = lift_field<uint32_t>(arg0, 0x4);
+    const float* vel1 = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(body1)))));
+    const uint8_t* pos1_obj = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(ext_007C6F70(body1)));
+
+    float pos0_x = lift_field<float>(pos0_obj, 0x30);
+    float pos0_y = lift_field<float>(pos0_obj, 0x34);
+    float pos0_z = lift_field<float>(pos0_obj, 0x38);
+
+    float pos1_x = lift_field<float>(pos1_obj, 0x30);
+    float pos1_y = lift_field<float>(pos1_obj, 0x34);
+    float pos1_z = lift_field<float>(pos1_obj, 0x38);
+
+    float vel0_x = vel0[0];
+    float vel0_y = vel0[1];
+    float vel0_z = vel0[2];
+
+    float vel1_x = vel1[0];
+    float vel1_y = vel1[1];
+    float vel1_z = vel1[2];
+
+    void* shape0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C7000(body0)));
+    void* shape1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C7000(body1)));
+
+    float r0 = ext_007CB970(shape0);
+    float r1 = ext_007CB970(shape1);
+
+    float dx = pos1_x - pos0_x;
+    float dy = pos1_y - pos0_y;
+    float dz = pos1_z - pos0_z;
+
+    float dvx = vel1_x - vel0_x;
+    float dvy = vel1_y - vel0_y;
+    float dvz = vel1_z - vel0_z;
+
+    float rel_speed_sq = dvx * dvx + dvy * dvy + dvz * dvz;
+    float rel_speed = static_cast<float>(ext_006A7250(static_cast<double>(rel_speed_sq)));
+
+    if (!(static_cast<double>(rel_speed * rel_speed) > mem_00993868)) {
+        return 0;
+    }
+
+    float dot = dvx * dx + dvy * dy + dvz * dz;
+    float dist_sq = dx * dx + dy * dy + dz * dz;
+    float dist = static_cast<float>(ext_006A7250(static_cast<double>(dist_sq)));
+
+    float zero_f = *reinterpret_cast<const float*>(&mem_00993838);
+    if (dot > zero_f) {
+        lift_field<float>(arg2, 0x4) = static_cast<float>((static_cast<double>(dist - r0 - r1) * mem_00993830) / static_cast<double>(rel_speed));
+    } else {
+        lift_field<float>(arg2, 0x4) = (dist - r0 - r1) / rel_speed;
+    }
+    return 1;
+}
+} // namespace lift_007FE5F0
