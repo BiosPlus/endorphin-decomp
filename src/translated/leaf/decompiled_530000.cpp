@@ -3151,3 +3151,60 @@ void fn_00530820(void* self, uint32_t p1, uint32_t p2, uint32_t p3) {
     ext_0065C650(lockObj);
 }
 } // namespace lift_00530820
+
+// [0x00534E60]
+namespace lift_00534E60 {
+// sub_0052AD00: thiscall(this=map at self+0x300) with one stack arg (key = arg1+0x28); returns pointer.
+extern void* ext_0052AD00(void* self, const void* key);
+// sub_0052FD90: cdecl/no args; allocates and initializes an Animation-derived object; returns it.
+extern void* ext_0052FD90(void);
+
+// @name Unknown::attachOrCreateChild_00534E60
+// @class Unknown
+// @summary Obtains a child object (from arg1+0x0c's factory slot 0x18 if arg1+0x44 is set, otherwise a new Animation), stores a lookup result at its +0x24, drives its vtable slots 0x64/0x60 with arg1/self+0x33c, then calls this's vtable slots 0x1DC and 0x1E0 and sets this+0x40 to 2.
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x300 uint8_t field_0x300
+// @field Unknown +0x33c uint8_t field_0x33c
+void* fn_00534E60(void* self, void* arg1, void* arg2, uint32_t arg3) {
+    (void)arg3;
+    void* obj = nullptr;
+
+    if (lift_field<uint8_t>(arg1, 0x44) != 0) {
+        void* src = lift_field<void*>(arg1, 0x0C);
+        void* vtbl = lift_field<void*>(src, 0);
+        void* slot = lift_field<void*>(vtbl, 0x18);
+        obj = reinterpret_cast<void* (*)(void*)>(slot)(src);
+
+        void* key = reinterpret_cast<uint8_t*>(arg1) + 0x28;
+        void* found = ext_0052AD00(reinterpret_cast<uint8_t*>(self) + 0x300, key);
+        lift_field<void*>(obj, 0x24) = found;
+
+        void* objVtbl = lift_field<void*>(obj, 0);
+        void* objSlot = lift_field<void*>(objVtbl, 0x64);
+        reinterpret_cast<void (*)(void*, void*, void*, void*)>(objSlot)(
+            obj, arg1, reinterpret_cast<uint8_t*>(self) + 0x33C, arg1);
+
+        void* selfVtbl = lift_field<void*>(self, 0);
+        void* selfSlot = lift_field<void*>(selfVtbl, 0x1DC);
+        reinterpret_cast<void (*)(void*)>(selfSlot)(self);
+
+        void* objVtbl2 = lift_field<void*>(obj, 0);
+        void* objSlot2 = lift_field<void*>(objVtbl2, 0x60);
+        reinterpret_cast<void (*)(void*)>(objSlot2)(obj);
+
+        void* selfVtbl2 = lift_field<void*>(self, 0);
+        void* selfSlot2 = lift_field<void*>(selfVtbl2, 0x1E0);
+        reinterpret_cast<void (*)(void*)>(selfSlot2)(self);
+    } else {
+        obj = ext_0052FD90();
+
+        void* objVtbl = lift_field<void*>(obj, 0);
+        void* objSlot = lift_field<void*>(objVtbl, 0x64);
+        reinterpret_cast<void (*)(void*, void*, void*, void*)>(objSlot)(
+            obj, arg1, reinterpret_cast<uint8_t*>(self) + 0x33C, arg2);
+    }
+
+    lift_field<uint32_t>(self, 0x40) = 2;
+    return obj;
+}
+} // namespace lift_00534E60
