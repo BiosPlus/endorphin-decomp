@@ -10,10 +10,12 @@
 // Recovered field layout for Commands::SetTriggeredEventStartFrameCommand:
 namespace lifted_layout {
 struct Commands_SetTriggeredEventStartFrameCommand_Fields {
-    // +0x10  void*                    field_0x10  (evidence: 0x0048EC40)
-    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E920)
+    // +0x10  void*                    field_0x10  (evidence: 0x0048EC40, 0x0048F380)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E920) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048F380) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0048EC40)
-    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EC40)
-    // +0x24  uint8_t*                 field_0x24  (evidence: 0x0048EC40)
+    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EC40, 0x0048F380)
+    // +0x24  uint8_t*                 field_0x24  (evidence: 0x0048EC40, 0x0048F380)
+    // +0x2C  void*                    field_0x2C  (evidence: 0x0048F380)
 };
 } // namespace lifted_layout
