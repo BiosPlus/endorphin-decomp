@@ -3848,3 +3848,34 @@ bool __thiscall fn_00782E30(void* self, uint32_t key)
     return true;
 }
 } // namespace lift_00782E30
+
+// [0x00784D50]
+namespace lift_00784D50 {
+// @name PendingStringArrayList::destroyEntries
+// @class PendingStringArrayList
+// @summary Frees every nested entry (and its elements) of a list, deleting each sub-array, then clears the list itself.
+// @field PendingStringArrayList +0x04 int32_t count
+
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+extern void __thiscall ext_00782D20(void* self);
+extern void __thiscall ext_00782D30(void* self);
+extern void __cdecl ext_006A5C5C(void* p);
+extern void (__cdecl *mem_009251D8)(void*);
+
+void __stdcall sub_00784D50(void* self)
+{
+    char* base = (char*)self;
+    for (int32_t i = 0; i < *(int32_t*)(base + 4); i++) {
+        void* item = (void*)ext_00782EC0(self, i, 0);
+        if (!item) continue;
+        for (int32_t j = 0; j < *(int32_t*)((char*)item + 4); j++) {
+            void* e = (void*)ext_00782EC0(item, j, 0);
+            if (e) mem_009251D8(e);
+        }
+        ext_00782D30(item);
+        ext_00782D20(item);
+        ext_006A5C5C(item);
+    }
+    ext_00782D30(self);
+}
+} // namespace lift_00784D50
