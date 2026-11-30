@@ -5099,3 +5099,59 @@ extern void __thiscall fn_006CB8E0(void* self, int32_t index, float value) {
     ext_006D03E0(self, 0x10, index);
 }
 } // namespace lift_006CB8E0
+
+// [0x006CBAC0] sub_006CBAC0 (272 bytes)
+namespace lift_006CBAC0 {
+extern int32_t ext_006CA6A0(void* self);
+extern void ext_006CC890(void* self, int32_t count, float value);
+extern void ext_006CC740(void* self, int32_t count, uint8_t flag);
+extern void ext_006CCB30(void* self, int32_t count, float value);
+extern void ext_006CC9E0(void* self, int32_t count, uint8_t flag);
+extern void* ext_006CA6B0(void* self, void* dst, int32_t index);
+extern uint32_t ext_006C9C30(void* self);
+extern uint32_t ext_006C9CD0(void* self);
+extern void ext_006CBBD0(void* self, int32_t index, float value);
+extern void ext_006CB8E0(void* self, int32_t index, float value);
+
+// @name Unknown::updateSlotParamsAndNotifyTail
+// @class Unknown
+// @summary Applies parameter/flag setters to a slot when 0 < index < count, then updates via CBBD0 or CB8E0 based on current and previous slot flags.
+void fn_006CBAC0(void* self, int32_t index, float arg1, float arg2, uint8_t arg3,
+                 float arg4, uint8_t arg5, float arg6) {
+    if (index <= 0 || index >= ext_006CA6A0(self)) {
+        return;
+    }
+
+    ext_006CC890(self, index, arg2);
+    ext_006CC740(self, index, arg3);
+    ext_006CCB30(self, index, arg4);
+    ext_006CC9E0(self, index, arg5);
+
+    uint32_t local[10];
+    void* blk = ext_006CA6B0(self, local, index);
+    if (ext_006C9C30(blk) == 8) {
+        blk = ext_006CA6B0(self, local, index);
+        if (ext_006C9CD0(blk) & 0x100u) {
+            ext_006CBBD0(self, index, arg6);
+            return;
+        }
+    }
+
+    blk = ext_006CA6B0(self, local, index);
+    if (ext_006C9C30(blk) != 8) {
+        int32_t prev = index - 1;
+        if (prev >= 0) {
+            blk = ext_006CA6B0(self, local, prev);
+            if (ext_006C9C30(blk) == 8) {
+                blk = ext_006CA6B0(self, local, prev);
+                if (ext_006C9CD0(blk) & 0x100u) {
+                    ext_006CBBD0(self, index, arg6);
+                    return;
+                }
+            }
+        }
+    }
+
+    ext_006CB8E0(self, index, arg1);
+}
+} // namespace lift_006CBAC0
