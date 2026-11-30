@@ -6817,3 +6817,37 @@ void fn_006D8730(void* self, int32_t mode) {
     }
 }
 } // namespace lift_006D8730
+
+// [0x006DC7E0] sub_006DC7E0 (256 bytes)
+namespace lift_006DC7E0 {
+extern void* __thiscall ext_006DC480(void* self);
+extern void* __thiscall ext_006C9360(void* self);
+extern bool __thiscall ext_006E5150(void* self, int64_t* hi, int64_t* lo);
+
+// @name clampInt64PairBoundsViaSubobject
+// @summary Resolves a subobject via ext_006DC480/ext_006C9360, validates/adjusts bounds {INT64_MAX, 0x8000000000000001} via ext_006E5150, and clamps *p down to hi and *q up to lo (signed 64-bit).
+bool __thiscall fn_006DC7E0(void* self, int64_t* p, int64_t* q) {
+    int64_t hi = static_cast<int64_t>(0x7FFFFFFFFFFFFFFFULL);
+    int64_t lo = static_cast<int64_t>(0x8000000000000001ULL);
+
+    void* entry = ext_006DC480(self);
+    void* target = ext_006C9360(entry);
+    if (!target) {
+        return false;
+    }
+
+    if (!ext_006E5150(target, &hi, &lo)) {
+        return false;
+    }
+
+    if (*p > hi) {
+        *p = hi;
+    }
+
+    if (*q < lo) {
+        *q = lo;
+    }
+
+    return true;
+}
+} // namespace lift_006DC7E0
