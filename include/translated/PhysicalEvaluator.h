@@ -10,7 +10,9 @@
 // Recovered field layout for PhysicalEvaluator:
 namespace lifted_layout {
 struct PhysicalEvaluator_Fields {
-    // +0x20  uint8_t                  field_0x20  (evidence: 0x00517DF0)
-    // +0x28  double                   field_0x28  (evidence: 0x00517DF0)
+    // +0x8   void*                    field_0x8  (evidence: 0x00517E10)
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x00517DF0, 0x00517E10)
+    // +0x28  double                   field_0x28  (evidence: 0x00517DF0, 0x00517E10)
+    // +0x30  int32_t                  field_0x30  (evidence: 0x00517E10)
 };
 } // namespace lifted_layout
