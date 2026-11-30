@@ -5265,3 +5265,122 @@ void* __thiscall fn_006C1350(void* self) {
     return self;
 }
 } // namespace lift_006C1350
+
+// [0x006C1DD0]
+namespace lift_006C1DD0 {
+// @name Unknown::dtor_006C1DD0
+// @class Unknown
+// @summary Destructor that resets referenced slots, frees subobject at +0x4C8, destroys items at +0xF0/+0xF4, tears down member subobjects, and calls base destructor.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0xF4 uint32_t field_0xF4
+// @field Unknown +0x104 void** field_0x104
+// @field Unknown +0x4C8 void* field_0x4C8
+// @field Unknown +0x4D0 int32_t field_0x4D0
+// @field Unknown +0x4E0 void* field_0x4E0
+
+
+extern int32_t __fastcall ext_006F76E0(void* self);
+extern void __cdecl ext_006D80A0(void);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __fastcall ext_006B9D70(void* self);
+extern void __fastcall ext_006D2250(void* self);
+extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_006D2160(void* self);
+extern void __fastcall ext_006C8500(void* self);
+extern void __fastcall ext_006C8440(void* self);
+extern void __fastcall ext_006DC2C0(void* self);
+
+extern void __fastcall fn_006C1DD0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(base, 0x0) = 0x009937A8u;
+
+    int32_t count = lift_field<int32_t>(base, 0x4D0);
+    if (count > 0) {
+        uint8_t* arr = lift_field<uint8_t*>(base, 0x4E0);
+        for (int32_t i = 0; i < count; ++i) {
+            uint8_t* elem = arr + i * 0x10;
+            uint32_t kind = lift_field<uint32_t>(elem, 0x4);
+            switch (kind) {
+                case 0: {
+                    int32_t idx = lift_field<int32_t>(elem, 0x8);
+                    uint8_t* target = lift_field<uint8_t*>(elem, 0x0);
+                    int32_t scaled = idx * 23;
+                    lift_field<uint32_t>(target, scaled * 8 + 0x1A0) = 0;
+                    break;
+                }
+                case 1: {
+                    void* obj = lift_field<void*>(elem, 0x0);
+                    int32_t val = ext_006F76E0(obj);
+                    int32_t idx = lift_field<int32_t>(elem, 0x8);
+                    uint8_t* target = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(val)));
+                    lift_field<uint32_t>(target, idx * 0x50 + 0xC) = 0;
+                    break;
+                }
+                case 2: {
+                    void* obj = lift_field<void*>(elem, 0x0);
+                    int32_t val = ext_006F76E0(obj);
+                    int32_t idx = lift_field<int32_t>(elem, 0x8);
+                    uint8_t* target = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(val)));
+                    lift_field<uint32_t>(target, idx * 12 + 0x3BBC) = 0;
+                    break;
+                }
+                case 3: {
+                    void* obj = lift_field<void*>(elem, 0x0);
+                    int32_t val = ext_006F76E0(obj);
+                    int32_t idx1 = lift_field<int32_t>(elem, 0x8);
+                    int32_t idx2 = lift_field<int32_t>(elem, 0xC);
+                    int32_t off = idx2 + idx1 * 14;
+                    uint8_t* target = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(val)));
+                    lift_field<uint32_t>(target, off * 4 + 0x3DCC) = 0;
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
+    }
+
+    uint8_t* sub = lift_field<uint8_t*>(base, 0x4C8);
+    if (sub != nullptr) {
+        ext_006D80A0();
+        ext_006D80A0();
+        ext_006D80A0();
+        ext_006D80A0();
+        ext_006D80A0();
+        ext_006D80A0();
+        ext_006A5C5C(sub);
+    }
+
+    void* f0 = lift_field<void*>(base, 0xF0);
+    lift_field<void*>(base, 0x4C8) = nullptr;
+    using Vfn = void (__thiscall*)(void*, uint32_t);
+    Vfn* vtbl = *reinterpret_cast<Vfn**>(f0);
+    vtbl[1](f0, 0);
+
+    uint32_t n = lift_field<uint32_t>(base, 0xF4);
+    if (n != 0) {
+        void** items = lift_field<void**>(base, 0x104);
+        while (n != 0) {
+            --n;
+            void* item = items[n];
+            if (item != nullptr) {
+                ext_006B9D70(item);
+                ext_006A5C5C(item);
+            }
+        }
+    }
+    ext_006D2250(base + 0xF4);
+
+    ext_007641C0(base + 0x4E8);
+    ext_006D2160(base + 0x4D0);
+    ext_006C8500(base + 0x440);
+    ext_006C8500(base + 0x3B8);
+    ext_006C8440(base + 0x290);
+    ext_006C8440(base + 0x168);
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D2160(base + 0xF4);
+    ext_006DC2C0(base);
+}
+} // namespace lift_006C1DD0
