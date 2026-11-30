@@ -7785,3 +7785,90 @@ void* __cdecl sub_00489AE0(void* out_pair, void* first, void* last) {
     return out_pair;
 }
 } // namespace lift_00489AE0
+
+// [0x004831F0]
+namespace lift_004831F0 {
+void __cdecl ext_00482100(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+    int32_t __cdecl ext_00594000(void);
+    void* __cdecl ext_006A6E9E(void* inptr, int32_t vfdelta, void* src_type, void* target_type, int32_t is_reference);
+    void __thiscall ext_0047B000(void* self, const void* key);
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00925134;
+
+// @name Unknown::sortAndProcessItems
+// @class Unknown
+// @summary Sorts the pointer vector at +0x08..+0x0C, then iterates backwards to process each item and optionally erase its key from owners.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t* vec_first
+// @field Unknown +0x0C uint32_t* vec_last
+uint8_t __thiscall fn_004831F0(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t ret_flag = 0;
+    uint32_t pred = 0;
+
+    uint32_t* first = lift_field<uint32_t*>(self, 0x08);
+    uint32_t* last = lift_field<uint32_t*>(self, 0x0C);
+    if (first > last) {
+        using InvalidParamFn = void(__cdecl*)(void);
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    }
+    int32_t count = static_cast<int32_t>(last - first);
+    ext_00482100(first, last, count, pred);
+
+    int32_t mgr_base = ext_00594000();
+    void* owner_mgr = lift_field<void*>(reinterpret_cast<void*>(static_cast<uintptr_t>(mgr_base)), 0x26C);
+
+    uint32_t* it = lift_field<uint32_t*>(self, 0x0C);
+    uint32_t* begin = lift_field<uint32_t*>(self, 0x08);
+
+    while (it != begin) {
+        --it;
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        if (elem == nullptr) {
+            continue;
+        }
+
+        uint8_t str_buf[28]{};
+        using GetKeyFn = void(__thiscall*)(void*, void*);
+        void** elem_vtbl = *reinterpret_cast<void***>(elem);
+        reinterpret_cast<GetKeyFn>(elem_vtbl[0x0C / 4])(elem, str_buf);
+
+        void* cast1 = ext_006A6E9E(
+            elem, 0,
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BC)),
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E914)),
+            0);
+        uint8_t should_erase = (cast1 == nullptr) ? 1 : 0;
+
+        void* cast2 = ext_006A6E9E(
+            elem, 0,
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BC)),
+            reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)),
+            0);
+        if (cast2 != nullptr) {
+            void* sub_obj = lift_field<void*>(cast2, 0x20C);
+            void** sub_vtbl = *reinterpret_cast<void***>(sub_obj);
+            using CheckFn = uint8_t(__thiscall*)(void*);
+            if (reinterpret_cast<CheckFn>(sub_vtbl[0x70 / 4])(sub_obj) == 0) {
+                elem = sub_obj;
+            }
+        }
+
+        void* target = static_cast<uint8_t*>(elem) + 0x0C;
+        void** target_vtbl = *reinterpret_cast<void***>(target);
+        using ProcessFn = uint8_t(__thiscall*)(void*, uint32_t, void*);
+        uint32_t arg0 = lift_field<uint32_t>(self_bytes, 0x00);
+        if (reinterpret_cast<ProcessFn>(target_vtbl[0x30 / 4])(target, arg0, self) != 0) {
+            if (should_erase != 0) {
+                ext_0047B000(owner_mgr, str_buf);
+            }
+            ret_flag = 1;
+        }
+
+        using DtorFn = void(__thiscall*)(void*);
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
+    }
+
+    return ret_flag;
+}
+} // namespace lift_004831F0
