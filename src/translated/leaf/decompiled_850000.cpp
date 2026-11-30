@@ -4713,3 +4713,64 @@ int fn_00859450(char* out, int32_t* outLen, const uint8_t* in, uint32_t len) {
     return 0;
 }
 } // namespace lift_00859450
+
+// [0x00852700] sub_00852700 (352 bytes)
+namespace lift_00852700 {
+extern uint64_t ext_00868690(uint32_t lo, uint32_t hi, uint32_t n);             // _aullshr
+extern uint64_t ext_00852860(uint32_t lo, uint32_t hi, uint32_t divisor);       // bitwise 64/32 divide
+extern uint64_t ext_00859360(uint64_t a, uint64_t b);                           // mul64
+extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);                     // __allshl
+extern uint32_t ext_00852910(uint64_t value);                                   // countLeadingZeros64
+
+// @name udiv64_00852700
+// @summary Unsigned 64-bit division N / D returning the 64-bit quotient (args: N.lo, N.hi, D.lo, D.hi).
+uint64_t fn_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi) {
+    const uint64_t n = (static_cast<uint64_t>(nHi) << 32) | nLo;
+    const uint64_t d = (static_cast<uint64_t>(dHi) << 32) | dLo;
+
+    // Divisor fits in 32 bits (d >> 32 == 0)?
+    const uint64_t dTop = ext_00868690(dLo, dHi, 32);
+    if (dTop == 0) {
+        // Quotient fits in 32 bits when (n >> 32) < d.lo: single bitwise divide.
+        if (static_cast<uint64_t>(nHi) < static_cast<uint64_t>(dLo)) {
+            return static_cast<uint64_t>(static_cast<uint32_t>(ext_00852860(nLo, nHi, dLo)));
+        }
+
+        // Two-step schoolbook division by the 32-bit divisor.
+        const uint32_t qHi = static_cast<uint32_t>(ext_00852860(nHi, 0, dLo));
+        const uint64_t prod = ext_00859360(qHi, dLo);
+        const uint64_t rem = static_cast<uint64_t>(nHi) - prod;
+        const uint64_t remShifted = ext_0085BBC0(rem, 32);
+        const uint64_t s = remShifted + nLo;
+        const uint32_t qLo = static_cast<uint32_t>(
+            ext_00852860(static_cast<uint32_t>(s), static_cast<uint32_t>(s >> 32), dLo));
+        const uint64_t qHiShifted = ext_0085BBC0(qHi, 32);
+        return qHiShifted + qLo;
+    }
+
+    // Divisor has high bits: normalize, estimate the quotient, then correct it.
+    const uint32_t shift = ext_00852910(d);
+    const uint64_t dNorm = ext_0085BBC0(d, shift);
+    const uint32_t dHighWord = static_cast<uint32_t>(ext_00868690(
+        static_cast<uint32_t>(dNorm), static_cast<uint32_t>(dNorm >> 32), 32));
+
+    const uint64_t nHalf = ext_00868690(static_cast<uint32_t>(n),
+                                        static_cast<uint32_t>(n >> 32), 1);
+    const uint32_t qEst = static_cast<uint32_t>(ext_00852860(
+        static_cast<uint32_t>(nHalf), static_cast<uint32_t>(nHalf >> 32), dHighWord));
+    const uint64_t qEstShifted = ext_0085BBC0(qEst, shift);
+    uint64_t qHat = ext_00868690(static_cast<uint32_t>(qEstShifted),
+                                 static_cast<uint32_t>(qEstShifted >> 32), 31);
+    if (qHat != 0) {
+        qHat -= 1;
+    }
+
+    // Correct the estimate once: if remainder >= d, add one.
+    const uint64_t prod = ext_00859360(qHat, d);
+    const uint64_t rem = n - prod;
+    if (rem >= d) {
+        qHat += 1;
+    }
+    return qHat;
+}
+} // namespace lift_00852700
