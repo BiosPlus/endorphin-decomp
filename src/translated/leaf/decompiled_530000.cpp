@@ -2781,3 +2781,18 @@ void fn_0053FAD0(void* self, void* out, const int32_t* key) {
     lift_field<uint8_t>(out, 0x08) = 1;
 }
 } // namespace lift_0053FAD0
+
+// [0x00530250] sub_00530250 (17 bytes)
+namespace lift_00530250 {
+// Known callee 0x00541B50: Unknown::applyVec4ToNodeList (Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.)
+extern void ext_00541B50(void* self, uint8_t flag);
+
+// @name Unknown::forwardNotZeroFlag
+// @class Unknown
+// @summary Passes (flag at +0x13D == 0) as a byte argument to fn_00541B50 on the same object.
+// @field Unknown +0x13D uint8_t flag
+void fn_00530250(void* self) {
+    uint8_t flag = lift_field<uint8_t>(self, 0x13D) == 0 ? 1 : 0;
+    ext_00541B50(self, flag);
+}
+} // namespace lift_00530250
