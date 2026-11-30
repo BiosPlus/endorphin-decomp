@@ -3634,3 +3634,63 @@ void __cdecl sub_0085D8D0(uint32_t* data, uint16_t num_blocks, uint32_t key) {
     } while (remaining != 0);
 }
 } // namespace lift_0085D8D0
+
+// [0x0085FE90]
+namespace lift_0085FE90 {
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+void ext_0085D8D0(uint32_t* data, uint16_t num_blocks, uint32_t key);
+void ext_0085D820(uint8_t* buf, int32_t count);
+
+extern uint32_t mem_00AB9888;
+extern uint32_t mem_00AB9F28;
+extern uint32_t mem_00BC70F8;
+extern uint16_t mem_00BC6402;
+extern uint32_t mem_00BC5C20;
+extern uint32_t mem_00BC70D8;
+extern uint32_t mem_00924248;
+
+// @name sendEncryptedPacket
+// @summary Prepares, optionally Feistel-encrypts, applies table keystream, and sends a UDP packet.
+void __cdecl fn_0085FE90(const uint8_t* packet, uint32_t /*unused*/, const uint8_t* addr_info) {
+    uint8_t buf[0x400];
+    uint32_t total_len = static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(packet + 6)) + 8u;
+
+    uint8_t* sockaddr_buf = reinterpret_cast<uint8_t*>(&mem_00BC6402) - 2;
+    mem_00AB9888 += 1;
+    ext_0085D510(sockaddr_buf, 0, 0x10);
+
+    *reinterpret_cast<uint16_t*>(sockaddr_buf) = 2;
+    ext_0085D530(sockaddr_buf + 4, addr_info + 1, 4);
+
+    uint16_t* port_cfg = reinterpret_cast<uint16_t*>(&mem_00AB9F28);
+    if (*port_cfg == 0) {
+        *port_cfg = 0x01DB;
+    }
+
+    using htons_fn = uint16_t(__stdcall*)(uint16_t);
+    mem_00BC6402 = reinterpret_cast<htons_fn>(mem_00BC70F8)(*port_cfg);
+
+    ext_0085D530(buf, packet, total_len);
+
+    if (*reinterpret_cast<uint16_t*>(buf + 4) == 0x135) {
+        uint32_t key = static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(buf + 2)) + 0x22030000u;
+        ext_0085D8D0(reinterpret_cast<uint32_t*>(buf + 8), 0x36, key);
+    }
+
+    ext_0085D820(buf, static_cast<int32_t>(total_len));
+
+    using sendto_fn = int32_t(__stdcall*)(uint32_t, const uint8_t*, int32_t, int32_t, const uint8_t*, int32_t);
+    reinterpret_cast<sendto_fn>(mem_00BC70D8)(
+        mem_00BC5C20,
+        buf + 8,
+        static_cast<int32_t>(total_len),
+        0,
+        sockaddr_buf,
+        0x10
+    );
+
+    using sleep_fn = void(__stdcall*)(uint32_t);
+    reinterpret_cast<sleep_fn>(mem_00924248)(1);
+}
+} // namespace lift_0085FE90
