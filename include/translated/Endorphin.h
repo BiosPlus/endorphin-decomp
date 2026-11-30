@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct Endorphin_Fields {
     // +0x5E0 void*                    field_0x5e0  (evidence: 0x005A2F30)
+    // +0x5E4 void*                    field_0x5e4  (evidence: 0x005A4220)
 };
 } // namespace lifted_layout

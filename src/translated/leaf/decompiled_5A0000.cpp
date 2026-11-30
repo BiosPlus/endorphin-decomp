@@ -5829,3 +5829,90 @@ void fn_005A3C10(void* self, uint32_t arg1) {
     lift_field<uint32_t>(self, 0x5f4) = 0;
 }
 } // namespace lift_005A3C10
+
+// [0x005A4220] sub_005A4220 (295 bytes)
+namespace lift_005A4220 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size))
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00870AD0: sub_00870AD0 (Auto-lifted identical-shape clone of 0x008709B0 (NMData::Marker::Marker).)
+extern void* ext_00870AD0(void* self, void* arg);
+// Known callee 0x00587920: Node::addChild (Adds a child node, optionally appending to the list at +0x6c, sets its parent, inserts it uniquely into +0x7c, updates depths, and sets its sibling index at +0x9c.)
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x005A2F30: Endorphin::registerNamed (If out is non-null, copies the string, forwards it to the sub-object at +0x5e0 and stores this into out+0x174.)
+extern void* ext_005A2F30(void* self, void* name);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// MSVCR80!_invalid_parameter_noinfo IAT slot
+extern int mem_00925134;
+// MSVCP80 std::string operator== IAT slot
+extern int mem_00924FC4;
+
+// @name attachNamedListEntryChild
+// @summary Scans the list at arg1+0x5e0 for an entry whose string at +0x154 equals arg0's name (vfunc +0x24); on a match creates a 0x178-byte child from that entry, adds it to arg0, and registers its name via registerNamed.
+// @field ListNode +0x0 void* next
+// @field ListNode +0x28 void* field_0x28
+// @field Endorphin +0x5e4 void* field_0x5e4
+extern void fn_005A4220(void* arg0, void* arg1) {
+    using VFn = void* (*)(void*);
+    using OpEqFn = bool (*)(const void*, const void*);
+
+    // MSVC debug iterator check failure path; the original call returns and execution continues.
+    auto invalid_parameter_noinfo = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    // Name key: arg0->vtable[+0x24]()
+    void* key = lift_field<VFn>(*reinterpret_cast<void**>(arg0), 0x24)(arg0);
+
+    // List container at arg1+0x5e0; its head sentinel is at container+4.
+    void* L = static_cast<uint8_t*>(arg1) + 0x5e0;
+
+    struct Cursor {
+        void* cont;
+        void* node;
+    };
+    Cursor cur{L, lift_field<void*>(lift_field<void*>(L, 4), 0)};
+
+    for (;;) {
+        void* cont = cur.cont;
+        void* node = cur.node;
+        void* head = lift_field<void*>(L, 4);
+
+        if (cont == nullptr || cont != L) {
+            invalid_parameter_noinfo();
+        }
+        if (node == head) {
+            break;
+        }
+        if (cont == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (node == lift_field<void*>(cont, 4)) {
+            invalid_parameter_noinfo();
+        }
+
+        void* entry = lift_field<void*>(node, 0x28);
+        bool eq = (*reinterpret_cast<OpEqFn*>(&mem_00924FC4))(
+            static_cast<uint8_t*>(entry) + 0x154, key);
+
+        if (eq) {
+            void* created = ext_006A5C62(0x178);
+            void* child = nullptr;
+            if (created != nullptr) {
+                if (node == lift_field<void*>(cont, 4)) {
+                    invalid_parameter_noinfo();
+                }
+                child = ext_00870AD0(created, lift_field<void*>(node, 0x28));
+            }
+
+            ext_00587920(arg0, child, 0);
+
+            void* childName = lift_field<VFn>(*reinterpret_cast<void**>(child), 0x24)(child);
+            ext_005A2F30(cont, childName);
+        }
+
+        // Advance the cursor (cursor->cont / cursor->node updated by the helper).
+        ext_00673C20(&cur);
+    }
+}
+} // namespace lift_005A4220
