@@ -6619,3 +6619,26 @@ void* __thiscall fn_00557380(void* self) {
     return obj;
 }
 } // namespace lift_00557380
+
+// [0x0055CF10]
+namespace lift_0055CF10 {
+// @name AllocInitAndInsert_0055CF10
+// @summary Allocates a 0x50-byte object, initializes it with self, copy-constructs a string key, and inserts into self via ext_0055C9B0.
+
+extern void* ext_006A5C62(size_t size);
+extern void* ext_0055CD10(void* obj, void* parent);
+extern void ext_0055C9B0(void* self, const void* key, void* value);
+extern void (*mem_00924FE0)(void* dst, const void* src);
+
+void* fn_0055CF10(void* self, const void* key) {
+    void* raw = ext_006A5C62(0x50);
+    void* obj = nullptr;
+    if (raw != nullptr) {
+        obj = ext_0055CD10(raw, self);
+    }
+    uint8_t key_copy[0x1C];
+    mem_00924FE0(key_copy, key);
+    ext_0055C9B0(self, key_copy, obj);
+    return obj;
+}
+} // namespace lift_0055CF10
