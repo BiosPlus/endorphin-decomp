@@ -5752,3 +5752,34 @@ void __thiscall fn_006FA430(void* self, void* item) {
     ext_006FA5E0(self, item);
 }
 } // namespace lift_006FA430
+
+// [0x006FA950]
+namespace lift_006FA950 {
+// @name updateFlagAndNotifyParent
+// @summary Stores a value at +0x38, updates bit 3 of flags at +0x34, and if bit 3 becomes set with a non-null parent at +0x08, calls ext_006FA430.
+// @field unknown +0x08 void* field_0x08
+// @field unknown +0x34 uint32_t field_0x34
+// @field unknown +0x38 uint32_t field_0x38
+
+
+extern void __thiscall ext_006FA430(void* self, void* item);
+
+void __thiscall fn_006FA950(void* self, uint32_t value, uint32_t flagBit) {
+    lift_field<uint32_t>(self, 0x38) = value;
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x34);
+    if (flagBit == (flags & 0x8u)) {
+        return;
+    }
+
+    flags = (flags & ~0x8u) | flagBit;
+    lift_field<uint32_t>(self, 0x34) = flags;
+
+    if ((flags & 0x8u) == 0x8u) {
+        void* parent = lift_field<void*>(self, 0x08);
+        if (parent != nullptr) {
+            ext_006FA430(parent, self);
+        }
+    }
+}
+} // namespace lift_006FA950
