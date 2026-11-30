@@ -42,6 +42,7 @@ void fn_00467330() {
 } // namespace lift_00467330
 #include <iostream>
 #include <memory>
+#include <bit>
 
 // [0x00467380] sub_00467380 (8 bytes)
 namespace lift_00467380 {
@@ -7727,3 +7728,112 @@ uint32_t __thiscall fn_00468B50(void* self) {
     return slot(obj);
 }
 } // namespace lift_00468B50
+
+// [0x0046C600]
+namespace lift_0046C600 {
+// Known callee 0x0063EFE0: sub_0063EFE0 (thiscall, one C-string argument; searches a vector at +0x3c, returns item or sentinel).
+extern void* ext_0063EFE0(void* self, const char* name);
+// Known callee 0x004275E0: assignVirtualString (cdecl; vtable[2] on obj yields a temp std::string assigned into dst).
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x006690D0: getStaticObject_00B59548 (no args; returns address of guarded static object).
+extern void* ext_006690D0();
+// Known callee 0x00669B10: identical-shape clone of 0x00669AD0 (thiscall, three stack args; returns int).
+extern int ext_00669B10(void* self, int arg1, int arg2, int arg3);
+// Known callee 0x0046C0A0: parseFloatFromString (cdecl; converts a string to float into out_val).
+extern void ext_0046C0A0(uint32_t unused, float* out_val);
+// Known callee 0x0063F530: named-entry finder (thiscall, three stack DWORD args; returns DWORD).
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x0053F5F0: parseIntFromStringProp (cdecl; converts string from ctx slot with atoi into *out).
+extern void ext_0053F5F0(int* out, void* ctx);
+
+// Data cells holding pointers / ids read by the original asm.
+extern int mem_00A9F604;
+extern int mem_00A9FAF8;
+extern int mem_00A9F88C;
+extern int mem_00A9F688;
+extern int mem_00A9F2B4;
+extern int mem_00A9F11C;
+extern int mem_00A9EF8C;
+extern int mem_00A9F3A4;
+// NUL-terminated string literal at 0x0093A818 (.rdata).
+extern const char mem_0093A818[];
+// MSVCP80 import slots referenced by the original asm; metadata only.
+extern int mem_00924FC0;
+extern int mem_00924FDC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+static inline const char* as_cstr(int v) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+static inline int as_int(const void* p) {
+    return static_cast<int>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Sentinel results collapse to 0x00B53B30; any other result passes through unchanged.
+static inline uint32_t normalize_sentinel(uint32_t r) {
+    if (r == 0x00B53A34u || r == 0x00B53B30u || r == 0x00B53AB0u ||
+        r == 0x00B53A70u || r == 0x00B53AF0u) {
+        return 0x00B53B30u;
+    }
+    return r;
+}
+
+// @name Unknown::loadNamedFieldsFromStrings_0046C600
+// @class Unknown
+// @summary Resolves several named entries via the object, stores a bool flag and a string at +0x28, parses integer/float fields from string lookups, and stores their sum at +0x10.
+// @field Unknown +0x08 uint8_t flag
+// @field Unknown +0x0C int32_t field_0xC
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x28 std::string field_0x28
+void __thiscall fn_0046C600(void* self, void* obj) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    (void)&mem_00924FC0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    {
+        std::string name;  // original stack string at esp+0x10
+        void* item = ext_0063EFE0(obj, as_cstr(mem_00A9F604));
+        ext_004275E0(&name, item);
+        base[0x08] = (name == as_cstr(mem_00A9FAF8)) ? 1 : 0;
+    }
+
+    void* item2 = ext_0063EFE0(obj, as_cstr(mem_00A9F88C));
+    ext_004275E0(base + 0x28, item2);
+
+    {
+        std::string tmp(mem_0093A818);  // original stack string at esp+0x10 (reused)
+        std::string key;                // original stack string at esp+0x2c
+        void* st = ext_006690D0();
+        int r = ext_00669B10(st, as_int(&key), as_int(&tmp), as_int(base + 0x28));
+        *reinterpret_cast<std::string*>(base + 0x28) =
+            *reinterpret_cast<const std::string*>(static_cast<uintptr_t>(static_cast<uint32_t>(r)));
+    }
+
+    void* item3 = ext_0063EFE0(obj, as_cstr(mem_00A9F688));
+    float fslot = std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item3)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x1c)), &fslot);
+
+    uint32_t ctxslot = normalize_sentinel(ext_0063F530(obj, static_cast<uint32_t>(mem_00A9F2B4), 0u, 1u));
+    ext_0053F5F0(reinterpret_cast<int*>(base + 0x0c), &ctxslot);
+
+    uint32_t local0c = 0;
+    ctxslot = normalize_sentinel(ext_0063F530(obj, static_cast<uint32_t>(mem_00A9F11C), 0u, 1u));
+    ext_0053F5F0(reinterpret_cast<int*>(&local0c), &ctxslot);
+
+    ctxslot = normalize_sentinel(ext_0063F530(obj, static_cast<uint32_t>(mem_00A9EF8C), 0u, 1u));
+    ext_0053F5F0(reinterpret_cast<int*>(base + 0x18), &ctxslot);
+
+    ctxslot = normalize_sentinel(ext_0063F530(obj, static_cast<uint32_t>(mem_00A9F3A4), 0u, 1u));
+    ext_0053F5F0(reinterpret_cast<int*>(base + 0x14), &ctxslot);
+
+    int32_t sum = *reinterpret_cast<int32_t*>(base + 0x0c) + static_cast<int32_t>(local0c);
+    *reinterpret_cast<int32_t*>(base + 0x10) = sum;
+}
+} // namespace lift_0046C600
