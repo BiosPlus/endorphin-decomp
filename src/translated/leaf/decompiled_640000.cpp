@@ -5368,3 +5368,45 @@ void fn_00644B40(void* self, const char* name) {
     reinterpret_cast<InsertFn>(&ext_00475960)(vec, tmp.str, &staticAddrSlot, true);
 }
 } // namespace lift_00644B40
+
+// [0x006449E0] sub_006449E0 (165 bytes)
+namespace lift_006449E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B53BD8;
+extern int mem_00B53BD4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// MSVCP80 import thunks, called through their IAT slots.
+using StringCtorFn = void(__thiscall*)(void* self, const char* s, void* alloc);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticTag
+// @class Unknown
+// @summary Lazily initializes the static object at mem_00B53BD4 once, builds a temporary std::string from a1, inserts it into the sorted vector owned by self (+0x00) with the throw-on-duplicate flag set, then destroys the temporary.
+// @field Unknown +0x00 void* sortedVector
+void fn_006449E0(void* self, const char* a1) {
+    // One-time static initialization guarded by bit 0 of mem_00B53BD8.
+    if ((*reinterpret_cast<uint8_t*>(&mem_00B53BD8) & 1u) == 0) {
+        *reinterpret_cast<uint8_t*>(&mem_00B53BD8) |= 1u;
+        ext_0067A670(&mem_00B53BD4, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B53BD4) = 0x0097CDFCu;
+    }
+
+    // Temporary std::string constructed via the MSVCP80 ctor import.
+    // The second ctor argument is the address of mem_00B53BD4 held in a local slot.
+    alignas(8) uint8_t tmp[32];
+    void* allocSlot = reinterpret_cast<void*>(&mem_00B53BD4);
+    auto ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, a1, &allocSlot);
+
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &allocSlot, true);
+
+    auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_006449E0
