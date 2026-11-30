@@ -6441,3 +6441,60 @@ float fn_0067EE80(void* self, const char* name) {
     return std::bit_cast<float>(hex);
 }
 } // namespace lift_0067EE80
+
+// [0x006744B0] sub_006744B0 (223 bytes)
+namespace lift_006744B0 {
+// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (thiscall: ecx = self handle, arg = other handle; returns self)
+extern void* ext_0041CF50(void* self, void* other);
+// Known callee 0x004275E0: assignVirtualString (cdecl: dst std::string, obj whose vtable[2] yields a temporary std::string)
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x0063EFE0: sub_0063EFE0 (thiscall: ecx = container, arg = const char* name; returns item pointer or sentinel)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x00671F30: sub_00671F30 (cdecl: out[0] = 0, out[1] = mem_00B599BC)
+extern void ext_00671F30(uint32_t* out);
+// Callee 0x006720C0 (18B): thiscall constructor-like helper taking one dword argument
+extern void ext_006720C0(void* self, uint32_t arg);
+extern uint32_t mem_00A9FA04; // value 0x00984DFC: name literal for the first lookup
+extern uint32_t mem_00A9F628; // value 0x00985A54: name literal for the second lookup
+
+// Releases a handle whose second dword is an object pointer: if non-null, calls
+// its vtable slot 0x78 (index 30 on the 32-bit layout) with the handle's address.
+static void release_handle78(uint32_t* handle) {
+    if (handle[1] == 0) {
+        return;
+    }
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(handle[1]));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void (*)(void*, void*)>(vtbl[0x78 / sizeof(void*)])(obj, handle);
+}
+
+// @name Unknown::loadNamedHandles_006744B0
+// @class Unknown
+// @summary Clears the flag at +0xa4, binds the handles at +0x1c from two named lookups in obj, then rebinds the handles at +0x94 and +0x9c from a global-backed handle and a fresh temporary, releasing the temporaries.
+// @field Unknown +0x1c std::string field_0x1c
+// @field Unknown +0x94 void* field_0x94
+// @field Unknown +0x9c void* field_0x9c
+// @field Unknown +0xa4 uint8_t field_0xa4
+void __thiscall fn_006744B0(void* self, void* obj) {
+    lift_field<uint8_t>(self, 0xa4) = 0;
+
+    const char* name_a = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA04));
+    uint32_t item_a = ext_0063EFE0(obj, name_a);
+    ext_004275E0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(item_a)));
+
+    const char* name_b = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F628));
+    uint32_t item_b = ext_0063EFE0(obj, name_b);
+    ext_004275E0(static_cast<uint8_t*>(self) + 0x1c,
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(item_b)));
+
+    uint32_t out[2] = {0, 0};
+    ext_00671F30(out);
+    ext_0041CF50(static_cast<uint8_t*>(self) + 0x94, out);
+    release_handle78(out);
+
+    uint32_t tmp[2] = {0, 0};
+    ext_006720C0(tmp, 0);
+    ext_0041CF50(static_cast<uint8_t*>(self) + 0x9c, tmp);
+    release_handle78(tmp);
+}
+} // namespace lift_006744B0
