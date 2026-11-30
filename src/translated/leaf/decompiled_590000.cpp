@@ -6492,3 +6492,70 @@ void* __stdcall fn_0059D930(void* out, const void* in) {
     return out;
 }
 } // namespace lift_0059D930
+
+// [0x00596CA0]
+namespace lift_00596CA0 {
+// @name Unknown::processRangesAndFinalize_00596CA0
+// @class Unknown
+// @summary Initializes a subobject at +0x258, processes three pointer ranges with visitor/dispatch helpers, and stores the result at +0x10.
+// @field Unknown +0x10 uintptr_t field_0x10
+// @field Unknown +0x6c void* field_0x6c_begin
+// @field Unknown +0x70 void* field_0x70_end
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x238 void* field_0x238_proxy
+// @field Unknown +0x23c void* field_0x23c_begin
+// @field Unknown +0x240 void* field_0x240_end
+// @field Unknown +0x258 uint8_t field_0x258
+// @field Unknown +0x26c void* field_0x26c
+
+
+    uintptr_t ext_00493E70(void* self, uint32_t arg);
+    uint32_t ext_00493E10(void* self, uint32_t arg);
+    void ext_005865D0(void* self, void* arg1, void* arg2);
+    void ext_005866C0(void* self, void* arg1, void* arg2);
+    void ext_0059DC60(void* self, void* arg0);
+    uintptr_t ext_00493E30(void* self, uintptr_t arg);
+    extern void* mem_00925134;
+    extern void* mem_00B40640;
+
+void fn_00596CA0(void* self) {
+    (void)mem_00925134;
+    void* subobj = reinterpret_cast<char*>(self) + 0x258;
+    uintptr_t result = ext_00493E70(subobj, 0);
+
+    // Reverse iterate vector at self + 0x238 (begin at +0x23c, end at +0x240)
+    uintptr_t* vec1_begin = lift_field<uintptr_t*>(self, 0x23c);
+    uintptr_t* vec1_end = lift_field<uintptr_t*>(self, 0x240);
+    for (uintptr_t* it = vec1_end; it != vec1_begin; ) {
+        --it;
+        void* elem = reinterpret_cast<void*>(*it);
+        uint32_t flag = lift_field<uint8_t>(elem, 0x4e1);
+        ext_00493E10(subobj, flag);
+        void* elem_inner = reinterpret_cast<char*>(elem) + 0x4;
+        ext_005865D0(elem_inner, subobj, mem_00B40640);
+        ext_005866C0(elem_inner, subobj, reinterpret_cast<void*>(result));
+        ext_0059DC60(elem, reinterpret_cast<char*>(self) + 0x168);
+    }
+
+    // Forward iterate vector at *(self + 0x26c) + 0x30 (begin at +0x34, end at +0x38)
+    void* obj26c = lift_field<void*>(self, 0x26c);
+    uintptr_t* vec2_begin = lift_field<uintptr_t*>(obj26c, 0x34);
+    uintptr_t* vec2_end = lift_field<uintptr_t*>(obj26c, 0x38);
+    for (uintptr_t* it = vec2_begin; it != vec2_end; ++it) {
+        void* elem = reinterpret_cast<void*>(*it);
+        ext_005866C0(elem, subobj, reinterpret_cast<void*>(result));
+    }
+
+    // Forward iterate vector at self + 0x6c (begin at +0x70, end at +0x74)
+    uintptr_t* vec3_begin = lift_field<uintptr_t*>(self, 0x70);
+    uintptr_t* vec3_end = lift_field<uintptr_t*>(self, 0x74);
+    for (uintptr_t* it = vec3_begin; it != vec3_end; ++it) {
+        void* elem = reinterpret_cast<void*>(*it);
+        ext_005865D0(elem, subobj, mem_00B40640);
+        ext_005866C0(elem, subobj, reinterpret_cast<void*>(result));
+    }
+
+    ext_00493E30(subobj, result);
+    lift_field<uintptr_t>(self, 0x10) = result;
+}
+} // namespace lift_00596CA0
