@@ -6231,3 +6231,128 @@ void* __thiscall sub_005935A0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005935A0
+
+// [0x0059C150]
+namespace lift_0059C150 {
+// @name UnknownClass::resetToState_0059C150
+// @class UnknownClass
+// @summary Downgrades/resets object state from current level (1..6) down to targetState, cleaning up stage resources.
+// @field UnknownClass +0x10 uint32_t field_0x10
+// @field UnknownClass +0xF4 int32_t state
+// @field UnknownClass +0xFC uint8_t field_0xFC
+// @field UnknownClass +0x238 uint8_t field_0x238
+// @field UnknownClass +0x248 uint8_t field_0x248
+// @field UnknownClass +0x258 uint8_t field_0x258
+// @field UnknownClass +0x26C void* field_0x26C
+// @field UnknownClass +0x298 uint8_t field_0x298
+// @field UnknownClass +0x2A8 uint8_t field_0x2A8
+// @field UnknownClass +0x2BC uint8_t field_0x2BC
+// @field UnknownClass +0x2DC void* field_0x2DC
+
+using OffsetCallback = void (__fastcall*)(void*);
+
+extern void __thiscall ext_00594040(void* self, int32_t value);
+extern void __thiscall ext_0051EC00(void* self);
+extern void __fastcall ext_005945E0(void* self);
+extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
+extern uint32_t* __thiscall ext_00489320(uint32_t* self, uint32_t* out);
+extern void ext_00596A30(uint32_t* out, uint32_t unused1, const uint32_t* begin, uint32_t unused2, const uint32_t* end, OffsetCallback cb, uint32_t base);
+extern void __thiscall ext_00597150(void* self);
+extern void __thiscall ext_0059B5A0(void* self);
+extern void __thiscall ext_00493E90(void* self);
+extern void __thiscall ext_0065ECB0(void* self);
+extern void __thiscall ext_005862A0(void* self);
+extern void __thiscall ext_00478410(void* self, void* range);
+extern void __thiscall ext_00481C50(void* self);
+extern void __thiscall ext_0047CAD0(void* self);
+extern void __thiscall ext_0050BE20(void* self);
+extern void __thiscall ext_00599F50(void* self);
+extern void __thiscall ext_00587880(void* self);
+extern void* ext_005957F0();
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+void __thiscall fn_0059C150(void* self, int32_t targetState) {
+    int32_t state = lift_field<int32_t>(self, 0xF4);
+    switch (state) {
+        case 6: {
+            ext_00594040(self, 5);
+            ext_0051EC00(static_cast<uint8_t*>(self) + 0x2A8);
+            [[fallthrough]];
+        }
+        case 5: {
+            if (targetState == 5) {
+                return;
+            }
+            uint32_t tmp1[2] = {};
+            uint32_t tmp2[2] = {};
+            uint32_t tmp3[2] = {};
+            void* sub = static_cast<uint8_t*>(lift_field<void*>(self, 0x26C)) + 0x30;
+            uint32_t* r1 = ext_00410D10(sub, tmp1);
+            uint32_t* r2 = ext_00489320(static_cast<uint32_t*>(sub), tmp2);
+            ext_00596A30(
+                tmp3,
+                r2[0],
+                reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(r2[1])),
+                r1[0],
+                reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(r1[1])),
+                &ext_005945E0,
+                0
+            );
+            ext_00594040(self, 4);
+            [[fallthrough]];
+        }
+        case 4: {
+            if (targetState == 4) {
+                return;
+            }
+            ext_00597150(self);
+            [[fallthrough]];
+        }
+        case 3: {
+            if (targetState == 3) {
+                return;
+            }
+            ext_0059B5A0(self);
+            ext_00493E90(static_cast<uint8_t*>(self) + 0x258);
+            lift_field<uint32_t>(self, 0x10) = 0;
+            ext_0065ECB0(static_cast<uint8_t*>(self) + 0xFC);
+            ext_00594040(self, 2);
+            [[fallthrough]];
+        }
+        case 2: {
+            if (targetState == 2) {
+                return;
+            }
+            ext_005862A0(self);
+            ext_00594040(self, 1);
+            [[fallthrough]];
+        }
+        case 1: {
+            if (targetState == 1) {
+                return;
+            }
+            void* range = static_cast<uint8_t*>(self) + 0x238;
+            ext_00478410(lift_field<void*>(self, 0x2DC), range);
+            ext_00481C50(range);
+            ext_0047CAD0(lift_field<void*>(self, 0x26C));
+            ext_0050BE20(static_cast<uint8_t*>(self) + 0x2BC);
+            ext_00599F50(static_cast<uint8_t*>(self) + 0x248);
+            ext_0050BE20(static_cast<uint8_t*>(self) + 0x298);
+            lift_field<uint32_t>(self, 0xF4) = 0;
+            ext_00587880(self);
+            break;
+        }
+        default:
+            break;
+    }
+    if (false) {
+        (void)ext_005957F0();
+        (void)ext_00475960(nullptr, nullptr, nullptr, false);
+        (void)mem_00924FE4;
+        (void)mem_00924FF4;
+    }
+}
+} // namespace lift_0059C150
