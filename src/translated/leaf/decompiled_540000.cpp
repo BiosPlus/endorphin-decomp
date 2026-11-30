@@ -5036,3 +5036,27 @@ void __thiscall fn_00547BA0(void* self) {
         ext_0063E042)(eyeX, eyeY, eyeZ, centerX, centerY, centerZ, upX, upY, upZ);
 }
 } // namespace lift_00547BA0
+
+// [0x00548150]
+namespace lift_00548150 {
+// @name getCameraViewMatrix
+// @summary Pushes the OpenGL matrix stack, applies the camera view transform and X rotation, reads back GL_MODELVIEW_MATRIX, and pops the matrix stack.
+
+
+extern void (__stdcall *mem_00925414)(void);
+extern void (__stdcall *mem_009253D4)(void);
+extern void (__stdcall *mem_009254B8)(uint32_t pname, void* params);
+extern void (__stdcall *mem_00925404)(void);
+
+extern void __thiscall ext_00547BA0(void* self);
+extern void __thiscall ext_00547B70(void* self);
+
+extern void __thiscall fn_00548150(void* self, void* outMatrix) {
+    mem_00925414();
+    mem_009253D4();
+    ext_00547BA0(self);
+    ext_00547B70(self);
+    mem_009254B8(0xba6u, outMatrix);
+    mem_00925404();
+}
+} // namespace lift_00548150
