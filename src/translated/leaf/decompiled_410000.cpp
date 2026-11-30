@@ -5173,3 +5173,44 @@ void* __thiscall fn_00419C20(
     return base;
 }
 } // namespace lift_00419C20
+
+// [0x00416820] sub_00416820 (168 bytes)
+namespace lift_00416820 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+// Thiscall-style: object pointer is passed in ecx.
+extern void __fastcall ext_006A5C6E(void* self);
+// Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516.)
+extern void ext_006A6220();
+
+// @name Unknown::initVtablesAndSubobjects_00416820
+// @class Unknown
+// @summary Initializes the object's vtable pointer and three embedded subobjects (at +0x88, +0xDC, +0x130, +0x188) by running the MFC80 base-init thunks and stamping each vtable slot; returns self.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0xDC uint32_t field_0xdc
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x188 uint32_t field_0x188
+void* fn_00416820(void* self) {
+    ext_006A6220();
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092C92Cu;
+
+    void* sub88 = static_cast<uint8_t*>(self) + 0x88;
+    ext_006A5C6E(sub88);
+    lift_field<uint32_t>(sub88, 0x00) = 0x009287E4u;
+
+    void* subDc = static_cast<uint8_t*>(self) + 0xDC;
+    ext_006A5C6E(subDc);
+    lift_field<uint32_t>(subDc, 0x00) = 0x00929E0Cu;
+
+    void* sub130 = static_cast<uint8_t*>(self) + 0x130;
+    ext_006A5C6E(sub130);
+    lift_field<uint32_t>(sub130, 0x00) = 0x00929CB4u;
+
+    void* sub188 = static_cast<uint8_t*>(self) + 0x188;
+    ext_006A5C6E(sub188);
+    lift_field<uint32_t>(sub188, 0x00) = 0x00929CB4u;
+
+    return self;
+}
+} // namespace lift_00416820
