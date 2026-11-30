@@ -8157,3 +8157,111 @@ void __thiscall fn_006B7E30(void* self, const int32_t* rect) {
     mem_009242F4(longest_line);
 }
 } // namespace lift_006B7E30
+
+// [0x006BB1A0]
+namespace lift_006BB1A0 {
+void* __thiscall ext_006E6E60(void* self, void* out);
+int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+void __thiscall ext_006B9D70(void* self);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void* __cdecl ext_006A5C62(uint32_t size);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void __thiscall ext_00772040(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2200(void* self, int32_t index);
+void __thiscall ext_006D2250(void* self);
+
+// @name Unknown::findItemByName_006BB1A0
+// @class Unknown
+// @summary Finds an item in the array at +0xAC (count at +0x9C) whose extracted name matches the given string.
+// @field Unknown +0x04 int32_t list_count
+// @field Unknown +0x14 void** list_items
+// @field Unknown +0x9C int32_t item_count
+// @field Unknown +0xAC void** items
+
+extern void* __thiscall fn_006BB1A0(void* self, const char* name) {
+    if (name == nullptr) {
+        return nullptr;
+    }
+
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t count = *reinterpret_cast<int32_t*>(base + 0x9C);
+    if (count <= 0) {
+        return nullptr;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(base + 0xAC);
+        uint8_t local_buf[0x48] = {};
+        void* str_obj = ext_006E6E60(items[i], local_buf);
+        int32_t eq = ext_006BA7C0(reinterpret_cast<const char* const*>(str_obj), name);
+        ext_006B9D70(local_buf);
+        if (static_cast<uint8_t>(eq) != 0) {
+            void** matched_items = *reinterpret_cast<void***>(base + 0xAC);
+            return matched_items[i];
+        }
+    }
+
+    return nullptr;
+}
+
+static void* __thiscall helper_006BB240(void* self, void* out) {
+    (void)self;
+    uint8_t local_obj[0x48] = {};
+    ext_006B9D10(local_obj);
+    ext_006B9D20(out, local_obj);
+    ext_006B9D70(local_obj);
+    return out;
+}
+
+static uint8_t __thiscall helper_006BB2B0(void* self, int32_t index, const char* s) {
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t count = *reinterpret_cast<int32_t*>(base + 0x04);
+    if (index >= count) {
+        return 0;
+    }
+    void** items = *reinterpret_cast<void***>(base + 0x14);
+    ext_006B9EC0(items[index], s);
+    return 1;
+}
+
+static int32_t __thiscall helper_006BB2E0(void* self, int32_t index, const char* s, int32_t value) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* obj = ext_006A5C62(0x50);
+    if (obj != nullptr) {
+        ext_006B9D10(obj);
+        ext_006B9EC0(obj, s);
+        *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(obj) + 0x4C) = value;
+    }
+    return ext_006D2170(base + 0x04, index, &obj);
+}
+
+static void __thiscall helper_006BB370(void* self, int32_t index) {
+    auto* base = static_cast<uint8_t*>(self);
+    void** items = *reinterpret_cast<void***>(base + 0x14);
+    void* item = items[index];
+    if (item != nullptr) {
+        ext_00772040(item);
+        ext_006A5C5C(item);
+    }
+    ext_006D2200(base + 0x04, index);
+}
+
+static void __thiscall helper_006BB3B0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    uint8_t* list = base + 0x04;
+    int32_t count = *reinterpret_cast<int32_t*>(list);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(base + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_00772040(item);
+            ext_006A5C5C(item);
+        }
+        count = *reinterpret_cast<int32_t*>(list);
+    }
+    ext_006D2250(list);
+}
+} // namespace lift_006BB1A0

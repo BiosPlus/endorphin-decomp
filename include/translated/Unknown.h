@@ -481,7 +481,7 @@ struct Unknown_Fields {
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    linked  (evidence: 0x006BA780, 0x006BDAF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    listB_prev  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   int32_t                  list_count  (evidence: 0x007ABD40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  list_count  (evidence: 0x006BB1A0, 0x007ABD40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 list_head  (evidence: 0x0049EB50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    list_sentinel  (evidence: 0x0049D1C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    m01  (evidence: 0x00480010, 0x00552A90) // CONFLICT: multiple definitions at +0x4
@@ -1202,7 +1202,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t*                listC  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 listHead  (evidence: 0x007B2B10) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    list_head  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x14
-    // +0x14  void**                   list_items  (evidence: 0x007ABD40) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void**                   list_items  (evidence: 0x006BB1A0, 0x007ABD40) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string field_0x14 (returned address when the +0x4C string equals the literal)  (evidence: 0x00584BD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  CriticalSectionLock      lock  (evidence: 0x006714E0, 0x006715C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x14
@@ -2845,6 +2845,7 @@ struct Unknown_Fields {
     // +0x9C  uint8_t                  field_0x9c  (evidence: 0x00545940) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    field_0x9c  (evidence: 0x00486520, 0x006744B0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  uint32_t                 flags  (evidence: 0x007C97F0) // CONFLICT: multiple definitions at +0x9C
+    // +0x9C  int32_t                  item_count  (evidence: 0x006BB1A0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    pairTable  (evidence: 0x00707F50) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  uint32_t                 siblingIndex  (evidence: 0x00587470) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  std::string              str_9c  (evidence: 0x0054D220) // CONFLICT: multiple definitions at +0x9C
@@ -2953,6 +2954,7 @@ struct Unknown_Fields {
     // +0xAC  uint8_t                  flag_0xac  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the child at +0x158; becomes `this` for the forward)  (evidence: 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    helper_0xAC  (evidence: 0x004605F0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void**                   items  (evidence: 0x006BB1A0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  std::string              modelName  (evidence: 0x00564E60) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    ownedObject  (evidence: 0x0048DDA0, 0x005CF340) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0) // CONFLICT: multiple definitions at +0xAC
