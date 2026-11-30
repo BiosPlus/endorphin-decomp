@@ -8,10 +8,10 @@
 // Recovered field layout for RBTree:
 namespace lifted_layout {
 struct RBTree_Fields {
-    // +0x0   void*                    root  (evidence: 0x007D4970)
+    // +0x0   void*                    root  (evidence: 0x007D4970, 0x007D4B90)
     // +0x4   void*                    head  (evidence: 0x00475E50, 0x00476150, 0x00492F00, 0x004935F0, 0x004ADB20, 0x004ADD20, 0x0056EE50, 0x005A0000, 0x005AD1F0, 0x00622B40, 0x00679270)
     // +0x8   uint32_t                 size  (evidence: 0x00475E50, 0x00476150, 0x00492F00, 0x004935F0, 0x004ADB20, 0x004ADD20, 0x0056EE50, 0x005A0000, 0x005AD1F0, 0x00679270)
-    // +0x18  int32_t                  count  (evidence: 0x007D4970)
+    // +0x18  int32_t                  count  (evidence: 0x007D4970, 0x007D4B90)
     // +0x20  int32_t(*)(void*,void*)  compare  (evidence: 0x007D4970)
 };
 } // namespace lifted_layout

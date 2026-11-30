@@ -3838,3 +3838,138 @@ void __cdecl sub_007D64B0(void* obj, float dt, const float* vec) {
     lift_field<uint32_t>(obj, 0x1c4) &= ~0x400u;
 }
 } // namespace lift_007D64B0
+
+// [0x007D4B90]
+namespace lift_007D4B90 {
+// @name RBTree::remove
+// @class RBTree
+// @summary Removes a node from a red-black tree and rebalances it.
+// @field RBTree +0x00 void* root
+// @field RBTree +0x18 int32_t count
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* right
+// @field RBNode +0x08 void* parent
+// @field RBNode +0x0c int32_t color
+
+
+extern void* ext_007D4AA0(void* tree, void* node);
+extern void ext_007D48C0(void* node);
+extern void ext_007D48F0(void* node);
+
+void* sub_007D4B90(void* tree, void* node) {
+    void* parent = lift_field<void*>(node, 0x08);
+    void* child = lift_field<void*>(node, 0x00);
+
+    if (child == tree) {
+        child = lift_field<void*>(node, 0x04);
+        lift_field<void*>(child, 0x08) = parent;
+        if (node == lift_field<void*>(parent, 0x00)) {
+            lift_field<void*>(parent, 0x00) = child;
+        } else {
+            lift_field<void*>(parent, 0x04) = child;
+        }
+    } else if (lift_field<void*>(node, 0x04) == tree) {
+        lift_field<void*>(child, 0x08) = parent;
+        if (node == lift_field<void*>(parent, 0x00)) {
+            lift_field<void*>(parent, 0x00) = child;
+        } else {
+            lift_field<void*>(parent, 0x04) = child;
+        }
+    } else {
+        void* succ = ext_007D4AA0(tree, node);
+        void* succParent = lift_field<void*>(succ, 0x08);
+        child = lift_field<void*>(succ, 0x04);
+        int32_t succColor = lift_field<int32_t>(succ, 0x0c);
+
+        lift_field<void*>(child, 0x08) = succParent;
+        if (lift_field<void*>(succParent, 0x00) == succ) {
+            lift_field<void*>(succParent, 0x00) = child;
+        } else {
+            lift_field<void*>(succParent, 0x04) = child;
+        }
+
+        lift_field<void*>(succ, 0x08) = parent;
+        lift_field<void*>(succ, 0x00) = lift_field<void*>(node, 0x00);
+        lift_field<void*>(succ, 0x04) = lift_field<void*>(node, 0x04);
+        lift_field<void*>(lift_field<void*>(succ, 0x00), 0x08) = succ;
+        lift_field<void*>(lift_field<void*>(succ, 0x04), 0x08) = succ;
+        lift_field<int32_t>(succ, 0x0c) = lift_field<int32_t>(node, 0x0c);
+        lift_field<int32_t>(node, 0x0c) = succColor;
+
+        if (lift_field<void*>(parent, 0x00) == node) {
+            lift_field<void*>(parent, 0x00) = succ;
+        } else {
+            lift_field<void*>(parent, 0x04) = succ;
+        }
+    }
+
+    lift_field<void*>(node, 0x08) = nullptr;
+    lift_field<void*>(node, 0x04) = nullptr;
+    lift_field<void*>(node, 0x00) = nullptr;
+    lift_field<int32_t>(tree, 0x18) -= 1;
+
+    if (lift_field<int32_t>(node, 0x0c) == 1) {
+        lift_field<int32_t>(lift_field<void*>(tree, 0x00), 0x0c) = 0;
+
+        while (lift_field<int32_t>(child, 0x0c) == 1) {
+            void* fixParent = lift_field<void*>(child, 0x08);
+            if (child == lift_field<void*>(fixParent, 0x00)) {
+                void* sib = lift_field<void*>(fixParent, 0x04);
+                if (lift_field<int32_t>(sib, 0x0c) == 0) {
+                    lift_field<int32_t>(sib, 0x0c) = 1;
+                    lift_field<int32_t>(fixParent, 0x0c) = 0;
+                    ext_007D48C0(fixParent);
+                    sib = lift_field<void*>(fixParent, 0x04);
+                }
+                if (lift_field<int32_t>(lift_field<void*>(sib, 0x00), 0x0c) == 1 &&
+                    lift_field<int32_t>(lift_field<void*>(sib, 0x04), 0x0c) == 1) {
+                    lift_field<int32_t>(sib, 0x0c) = 0;
+                    child = fixParent;
+                    continue;
+                }
+                if (lift_field<int32_t>(lift_field<void*>(sib, 0x04), 0x0c) == 1) {
+                    lift_field<int32_t>(lift_field<void*>(sib, 0x00), 0x0c) = 1;
+                    lift_field<int32_t>(sib, 0x0c) = 0;
+                    ext_007D48F0(sib);
+                    sib = lift_field<void*>(fixParent, 0x04);
+                }
+                lift_field<int32_t>(sib, 0x0c) = lift_field<int32_t>(fixParent, 0x0c);
+                lift_field<int32_t>(lift_field<void*>(sib, 0x04), 0x0c) = 1;
+                lift_field<int32_t>(fixParent, 0x0c) = 1;
+                ext_007D48C0(fixParent);
+                break;
+            } else {
+                void* sib = lift_field<void*>(fixParent, 0x00);
+                if (lift_field<int32_t>(sib, 0x0c) == 0) {
+                    lift_field<int32_t>(sib, 0x0c) = 1;
+                    lift_field<int32_t>(fixParent, 0x0c) = 0;
+                    ext_007D48F0(fixParent);
+                    sib = lift_field<void*>(fixParent, 0x00);
+                }
+                if (lift_field<int32_t>(lift_field<void*>(sib, 0x04), 0x0c) == 1 &&
+                    lift_field<int32_t>(lift_field<void*>(sib, 0x00), 0x0c) == 1) {
+                    lift_field<int32_t>(sib, 0x0c) = 0;
+                    child = fixParent;
+                    continue;
+                }
+                if (lift_field<int32_t>(lift_field<void*>(sib, 0x00), 0x0c) == 1) {
+                    lift_field<int32_t>(lift_field<void*>(sib, 0x04), 0x0c) = 1;
+                    lift_field<int32_t>(sib, 0x0c) = 0;
+                    ext_007D48C0(sib);
+                    sib = lift_field<void*>(fixParent, 0x00);
+                }
+                lift_field<int32_t>(sib, 0x0c) = lift_field<int32_t>(fixParent, 0x0c);
+                lift_field<int32_t>(lift_field<void*>(sib, 0x00), 0x0c) = 1;
+                lift_field<int32_t>(fixParent, 0x0c) = 1;
+                ext_007D48F0(fixParent);
+                break;
+            }
+        }
+
+        lift_field<int32_t>(child, 0x0c) = 1;
+        lift_field<int32_t>(lift_field<void*>(tree, 0x00), 0x0c) = 1;
+    }
+
+    return node;
+}
+} // namespace lift_007D4B90
