@@ -2257,3 +2257,69 @@ RECT* __fastcall fn_006ACE20(void* self, void* edx, RECT* out) {
     return out;
 }
 } // namespace lift_006ACE20
+
+// [0x006ABF70] sub_006ABF70 (169 bytes)
+namespace lift_006ABF70 {
+// Known callee 0x006A8980: sub_006A8980 (38B)
+extern void __thiscall ext_006A8980(void* self);
+// Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
+extern void __thiscall ext_006A9210(void* self, RECT* rc);
+// Known callee 0x006AA920: sub_006AA920 (233B)
+extern void __thiscall ext_006AA920(void* self, void** slot);
+// Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
+extern RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out);
+// Known callee 0x006ACF90: sub_006ACF90 (If `this` (ECX) is non-null, store the low byte of the stack argument at this+0x40; stdcall, pops 4.)
+extern void __thiscall ext_006ACF90(void* self, uint8_t arg);
+// IAT slot for USER32!InvalidateRect (called via `call dword ptr [0x925688]`).
+extern void* mem_00925688;
+
+// @name RectOwner::setOwnerAndRefresh
+// @class Unknown
+// @summary Swaps the owner object at +0x54 (releasing the old one via sub_006ACF90 and re-acquiring the new one), refreshes its client-rect bookkeeping, then invalidates the window at +0x20 if present.
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x100 uint32_t field_0x100
+void __thiscall fn_006ABF70(void* self, void* arg) {
+    void** slot = &lift_field<void*>(self, 0x54);
+
+    if (*slot != arg) {
+        if (arg != nullptr) {
+            // Release the previous owner (flag 0).
+            ext_006ACF90(*slot, 0);
+            *slot = arg;
+
+            RECT r1{};
+            RECT r2{};
+            ext_006A9210(self, &r1);
+            ext_006ACE20(arg, nullptr, &r2);
+
+            if (r2.bottom <= r1.bottom) {
+                ext_006AA920(self, slot);
+            }
+
+            if (*slot != nullptr) {
+                // Acquire the current owner (flag 1).
+                ext_006ACF90(*slot, 1);
+            }
+        } else {
+            if (lift_field<uint32_t>(self, 0x100) != 0) {
+                ext_006A8980(self);
+            }
+            ext_006ACF90(*slot, 0);
+            *slot = nullptr;
+        }
+
+        // Virtual slot at vtable+0x14C: void (__thiscall*)(void* self, void* owner).
+        void* vtbl = lift_field<void*>(self, 0);
+        uint32_t slotAddr = lift_field<uint32_t>(vtbl, 0x14C);
+        using VFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<VFn>(static_cast<uintptr_t>(slotAddr))(self, *slot);
+
+        void* hwnd = lift_field<void*>(self, 0x20);
+        if (hwnd != nullptr) {
+            using InvalidateRectFn = BOOL(__stdcall*)(void*, const RECT*, BOOL);
+            (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
+        }
+    }
+}
+} // namespace lift_006ABF70
