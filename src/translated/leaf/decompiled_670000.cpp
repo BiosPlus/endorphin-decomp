@@ -6387,3 +6387,57 @@ void* fn_006714E0(void* self, uint8_t copyFlag, const void* src) {
     return result;
 }
 } // namespace lift_006714E0
+
+// [0x0067EE80] sub_0067EE80 (222 bytes)
+namespace lift_0067EE80 {
+// Known callee 0x0046C0A0: parseFloatFromString (Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float result.)
+extern void ext_0046C0A0(uint32_t unused, float* out_val);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern void* ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0067ED10: parseHexStringToDword (Parses the std::string argument as hex via strtoul(&str[0], NULL, 16) and stores the result in *self.)
+extern void ext_0067ED10(void* self, const void* str);
+extern int mem_00924FF4;
+
+// @name Unknown::lookupFloatByName_0067EE80
+// @class Unknown
+// @summary Looks up a named item; on a sentinel hit it parses a float via parseFloatFromString, otherwise it hex-parses the item's string and returns the bits as a float.
+float fn_0067EE80(void* self, const char* name) {
+    static constexpr uintptr_t kSentinels[] = {
+        0x00B53A34, 0x00B53B30, 0x00B53AB0, 0x00B53A70, 0x00B53AF0,
+    };
+
+    void* item = ext_0063EFE0(self, name);
+
+    bool isSentinel = false;
+    for (uintptr_t s : kSentinels) {
+        if (reinterpret_cast<uintptr_t>(item) == s) {
+            isSentinel = true;
+            break;
+        }
+    }
+
+    if (isSentinel) {
+        if (name == nullptr) {
+            return 0.0f;
+        }
+        (void)ext_0063EFE0(self, name);
+        float out_val = 0.0f;
+        ext_0046C0A0(0u, &out_val);
+        return out_val;
+    }
+
+    // Virtual slot 2 (vtable offset 8) returns a std::string* for item.
+    alignas(8) uint8_t str_buf[32] = {};
+    void* vtbl = lift_field<void*>(item, 0);
+    auto vfn = reinterpret_cast<void* (*)(void*, void*)>(lift_field<void*>(vtbl, 8));
+    void* str = vfn(item, str_buf);
+
+    uint32_t hex = 0;
+    ext_0067ED10(&hex, str);
+
+    // Destroy the temporary std::string through the import slot.
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
+
+    return std::bit_cast<float>(hex);
+}
+} // namespace lift_0067EE80
