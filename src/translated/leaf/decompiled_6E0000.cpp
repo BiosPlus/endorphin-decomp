@@ -3696,3 +3696,32 @@ extern uint8_t __thiscall fn_006E92B0(void* self, uint32_t arg0) {
     return 1;
 }
 } // namespace lift_006E92B0
+
+// [0x006E8B50]
+namespace lift_006E8B50 {
+extern void __thiscall ext_006E98E0(void* self);
+extern void __fastcall ext_007641C0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::destroy_006E8B50
+// @class Unknown
+// @summary Destructor that clears and resets arrays, then destroys seven member subobjects in reverse order.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x4C void* field_0x4C
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x7C void* field_0x7C
+// @field Unknown +0x94 void* field_0x94
+void __thiscall sub_006E8B50(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_006E98E0(self);
+    ext_007641C0(base + 0x94);
+    ext_006D2160(base + 0x7C);
+    ext_006D2160(base + 0x64);
+    ext_006D2160(base + 0x4C);
+    ext_006D2160(base + 0x34);
+    ext_006D2160(base + 0x1C);
+    ext_006D2160(base + 0x04);
+}
+} // namespace lift_006E8B50
