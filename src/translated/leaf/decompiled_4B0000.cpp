@@ -6068,3 +6068,76 @@ void fn_004B0930(void* self, uint32_t index, uint8_t flag) {
     ext_0053ACF0(static_cast<uint8_t*>(self) + 0x0C, kMasks[index], flag);
 }
 } // namespace lift_004B0930
+
+// [0x004B01F0]
+namespace lift_004B01F0 {
+void* __thiscall ext_004E7F30(void* self);
+
+// @name Unknown::ctor_004B01F0
+// @class Unknown
+// @summary Constructor installing vtable 0x00941FDC, constructing embedded subobjects at +0x08, +0x104 and +0x264, initializing a block of fields at +0x204..+0x260 (vtable 0x0093C4F8 at +0x210, vtable 0x00941FC8 at +0x23C), and clearing flag bytes at +0x360/+0x361.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint8_t subobj_0x08
+// @field Unknown +0x104 uint8_t subobj_0x104
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x208 uint32_t field_0x208
+// @field Unknown +0x20C uint32_t field_0x20C
+// @field Unknown +0x210 uint32_t subobj_0x210_vtable
+// @field Unknown +0x218 uint32_t field_0x218
+// @field Unknown +0x21C uint32_t field_0x21C
+// @field Unknown +0x220 uint32_t field_0x220
+// @field Unknown +0x228 uint32_t field_0x228
+// @field Unknown +0x22C uint32_t field_0x22C
+// @field Unknown +0x230 uint32_t field_0x230
+// @field Unknown +0x234 void* field_0x234
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23C uint32_t subobj_0x23C_vtable
+// @field Unknown +0x244 uint32_t field_0x244
+// @field Unknown +0x248 uint32_t field_0x248
+// @field Unknown +0x24C uint32_t field_0x24C
+// @field Unknown +0x254 uint32_t field_0x254
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x25C uint32_t field_0x25C
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 uint8_t subobj_0x264
+// @field Unknown +0x360 uint8_t flag_0x360
+// @field Unknown +0x361 uint8_t flag_0x361
+void* __thiscall fn_004B01F0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00941FDCu;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0;
+
+    ext_004E7F30(base + 0x08);
+    ext_004E7F30(base + 0x104);
+
+    *reinterpret_cast<uint32_t*>(base + 0x204) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x208) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x20C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x210) = 0x0093C4F8u;
+    *reinterpret_cast<uint32_t*>(base + 0x218) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x21C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x220) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x228) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x22C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x230) = 0;
+    *reinterpret_cast<void**>(base + 0x234) = base + 0x08;
+    *reinterpret_cast<uint32_t*>(base + 0x238) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x23C) = 0x00941FC8u;
+    *reinterpret_cast<uint32_t*>(base + 0x244) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x248) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x24C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x254) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x258) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x25C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x260) = 0;
+
+    ext_004E7F30(base + 0x264);
+
+    *reinterpret_cast<uint8_t*>(base + 0x360) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x361) = 0;
+
+    return self;
+}
+} // namespace lift_004B01F0
