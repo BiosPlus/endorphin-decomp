@@ -7727,3 +7727,68 @@ void* fn_00434D00(void* self, uint32_t stream) {
     return self;
 }
 } // namespace lift_00434D00
+
+// [0x0043CFA0] sub_0043CFA0 (176 bytes)
+namespace lift_0043CFA0 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8(void* ecx);
+// Known callee 0x0043CF30: updateVerticalScrollBar_0043CF30 (Shows or hides the vertical scroll bar based on client height vs field +0xF8, then calls ext_006A65F8 (MFC scroll-size setter) with range +0xF8.)
+extern void ext_0043CF30(void* self);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* ecx);
+// Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280.)
+extern void ext_006A5FFE(void* ecx, void* hbitmap);
+// Known callee 0x006A61B4: thunk_MFC80_ord_589 (IAT jump thunk forwarding to MFC80!ord_589.)
+extern void ext_006A61B4(void* ecx);
+// Known callee 0x006A61BA: thunk_MFC80_ord_330 (IAT jump thunk forwarding to MFC80!ord_330.)
+extern void ext_006A61BA(void* ecx, void* arg);
+// Known callee 0x0043CA30: sub_0043CA30 (Compute range differences, midpoints, and rate from double and int32 bounds)
+extern void ext_0043CA30(void* self);
+// IAT slots (GDI32!CreateCompatibleBitmap, USER32!GetClientRect)
+extern int mem_0092408C;
+extern int mem_0092566C;
+
+// @name Unknown::initClientBitmapAndRange_0043CFA0
+// @class Unknown
+// @summary Refreshes the scroll bar, creates a compatible bitmap for the client area, caches client rect, and stores two int32 bounds before calling sub_0043CA30.
+// @field Unknown +0x20 void* hwnd
+// @field Unknown +0x194 uint8_t field_0x194[0x8]
+// @field Unknown +0x19C int32_t clientRect[4]
+// @field Unknown +0x1AC int32_t field_0x1AC
+// @field Unknown +0x1B0 int32_t field_0x1B0
+void fn_0043CFA0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) {
+    // arg3 is popped by the ret 0xc but never read.
+    // SEH frame setup/teardown (push -1 / scope table / fs:[0]) and the EH state
+    // writes are compiler boilerplate and are omitted.
+
+    ext_006A5EA8(self);
+    ext_0043CF30(self);
+
+    void* embedded = static_cast<uint8_t*>(self) + 0x194;
+    ext_006A5FF2(embedded);
+
+    // Stack object (0x14 bytes) filled by MFC80!ord_330; its first dword is the HDC.
+    alignas(4) uint8_t frame[0x14] = {};
+    ext_006A61BA(frame, self);
+
+    void* hdc = lift_field<void*>(frame, 0);
+    using CreateCompatibleBitmapFn = void* (__stdcall*)(void*, int32_t, int32_t);
+    auto createCompatibleBitmap = reinterpret_cast<CreateCompatibleBitmapFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092408C)));
+    void* hbitmap = createCompatibleBitmap(hdc, arg1, arg2);
+
+    ext_006A5FFE(embedded, hbitmap);
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+    using GetClientRectFn = int(__stdcall*)(void*, void*);
+    auto getClientRect = reinterpret_cast<GetClientRectFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092566C)));
+    getClientRect(hwnd, &lift_field<int32_t>(self, 0x19C));
+
+    lift_field<int32_t>(self, 0x1AC) = arg1;
+    lift_field<int32_t>(self, 0x1B0) = arg2;
+    ext_0043CA30(self);
+
+    ext_006A61B4(frame);
+}
+} // namespace lift_0043CFA0
