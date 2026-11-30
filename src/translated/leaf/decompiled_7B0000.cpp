@@ -3352,3 +3352,38 @@ int32_t fn_007BD910(void* self) {
     return 0;
 }
 } // namespace lift_007BD910
+
+// [0x007B1EC0] sub_007B1EC0 (117 bytes)
+namespace lift_007B1EC0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x00783AF0: Unknown::releaseEntryGuarded (Runs releaseEntry on this object inside its SEH scope, then calls the thunk ext_006B9D70 on exit.)
+extern void ext_00783AF0(void* self);
+extern int mem_009994DC;
+
+// @name Unknown::releaseSubobjects
+// @class Unknown
+// @summary Stamps the vtable, passes the +0x4 handle to thunk ext_006A5C5C, then for each non-null child at +0x8/+0xC/+0x10/+0x14 runs releaseEntryGuarded and passes the child to thunk ext_006A5C5C.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+void fn_007B1EC0(void* self) {
+    // Vtable slot at +0x0 is set to the address constant 0x9994DC (original mem_009994DC table).
+    (void)&mem_009994DC;
+
+    void* first = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4)));
+    lift_field<uint32_t>(self, 0x0) = 0x009994DC;
+    ext_006A5C5C(first);
+
+    const ptrdiff_t kOffsets[] = {0x8, 0xC, 0x10, 0x14};
+    for (ptrdiff_t off : kOffsets) {
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, off)));
+        if (child != nullptr) {
+            ext_00783AF0(child);
+            ext_006A5C5C(child);
+        }
+    }
+}
+} // namespace lift_007B1EC0
