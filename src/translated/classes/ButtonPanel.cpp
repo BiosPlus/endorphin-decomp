@@ -831,3 +831,181 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     ext_006A6784(&list);
 }
 } // namespace lift_004575A0
+
+// [0x00457880]
+namespace lift_00457880 {
+// @name ButtonPanel::vfunc_99
+// @class ButtonPanel
+// @summary Resizes the panel and neighboring bars in the same dock row/column on drag.
+// @field ButtonPanel +0x88 void* m_pDockSite
+// @field ButtonPanel +0x98 int32_t m_nHitTest
+// @field ButtonPanel +0x9C int32_t m_szHorz_cx
+// @field ButtonPanel +0xA0 int32_t m_szHorz_cy
+// @field ButtonPanel +0xA4 int32_t m_szVert_cx
+// @field ButtonPanel +0xA8 int32_t m_szVert_cy
+// @field ButtonPanel +0xB4 int32_t field_0xb4
+// @field ButtonPanel +0xC0 int32_t field_0xc0
+// @field ButtonPanel +0xCC int32_t field_0xcc
+// @field ButtonPanel +0xD0 int32_t field_0xd0
+// @field ButtonPanel +0xD4 int32_t field_0xd4
+// @field ButtonPanel +0xE8 int32_t field_0xe8
+// @field ButtonPanel +0xEC int32_t field_0xec
+// @field ButtonPanel +0xF0 int32_t field_0xf0
+
+extern int32_t __thiscall ext_00455CB0(void* self);
+extern void __thiscall ext_006A6778(void* self);
+extern void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex);
+extern int32_t __thiscall ext_00455CD0(void* self);
+extern void __cdecl ext_006A60EE(void);
+extern void __thiscall ext_006A6784(void* self);
+extern uint32_t mem_00936D44;
+
+void __thiscall fn_00457880(void* self, const int32_t* pt) {
+    int32_t hitTest = lift_field<int32_t>(self, 0x98);
+    int32_t pos = 0;
+    int32_t isHorzHit = 0;
+
+    if (hitTest == 0xA || hitTest == 0xB) {
+        pos = pt[0];
+        isHorzHit = 1;
+    } else {
+        pos = pt[1];
+        isHorzHit = 0;
+    }
+
+    int32_t maxVal = lift_field<int32_t>(self, 0xD0);
+    int32_t minVal = lift_field<int32_t>(self, 0xCC);
+    int32_t clamped = (maxVal < pos) ? maxVal : pos;
+    if (minVal > clamped) {
+        pos = minVal;
+    } else if (maxVal < pos) {
+        pos = maxVal;
+    }
+
+    int32_t delta = pos - lift_field<int32_t>(self, 0xD4);
+    if (isHorzHit == 0) {
+        if (lift_field<int32_t>(self, 0xEC) == 0) {
+            return;
+        }
+    } else {
+        if (lift_field<int32_t>(self, 0xF0) == 0) {
+            return;
+        }
+    }
+
+    if (delta == 0) {
+        return;
+    }
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc100 = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x190 / 4]);
+    vfunc100(self);
+
+    lift_field<int32_t>(self, 0xD4) = pos;
+    int32_t isHorz = ext_00455CB0(self);
+
+    int32_t* szPtr = isHorz ? &lift_field<int32_t>(self, 0x9C) : &lift_field<int32_t>(self, 0xA4);
+    int32_t cx = szPtr[0];
+    int32_t cy = szPtr[1];
+
+    switch (lift_field<int32_t>(self, 0x98)) {
+        case 0xA: cx -= delta; break;
+        case 0xB: cx += delta; break;
+        case 0xC: cy -= delta; break;
+        case 0xF: cy += delta; break;
+        default: break;
+    }
+
+    uint8_t listBuf[20];
+    ext_006A6778(listBuf);
+    *reinterpret_cast<uintptr_t*>(listBuf) = reinterpret_cast<uintptr_t>(&mem_00936D44);
+
+    int32_t outIndex = 0;
+    ext_004573A0(self, listBuf, &outIndex);
+
+    int32_t nSize = *reinterpret_cast<int32_t*>(listBuf + 8);
+    void** pData = *reinterpret_cast<void***>(listBuf + 4);
+
+    if (ext_00455CD0(self) == 0) {
+        for (int32_t i = 0; i < nSize; ++i) {
+            void* bar = pData[i];
+            if (isHorz != 0) {
+                lift_field<int32_t>(bar, 0xA0) = cy;
+            } else {
+                lift_field<int32_t>(bar, 0xA4) = cx;
+            }
+        }
+    } else {
+        int32_t curHit = lift_field<int32_t>(self, 0x98);
+        int32_t idx = outIndex;
+        int32_t dirFlag = 0;
+
+        if (curHit == 0xC || curHit == 0xA) {
+            dirFlag = 1;
+            if (delta > 0) {
+                idx = outIndex - 1;
+            }
+        } else {
+            dirFlag = 0;
+            if (delta < 0) {
+                idx = outIndex + 1;
+            }
+        }
+
+        if (idx != outIndex) {
+            dirFlag = (dirFlag == 0) ? 1 : 0;
+        }
+
+        int32_t absDelta = (delta < 0) ? -delta : delta;
+        if (idx < 0 || idx >= nSize) {
+            ext_006A60EE();
+        }
+
+        void* bar = pData[idx];
+        if (isHorz != 0) {
+            lift_field<int32_t>(bar, 0x9C) += absDelta;
+        } else {
+            lift_field<int32_t>(bar, 0xA8) += absDelta;
+        }
+
+        if (dirFlag != 0) {
+            idx -= 1;
+            outIndex = -1;
+        } else {
+            idx += 1;
+            outIndex = nSize;
+        }
+
+        while (absDelta != 0 && idx != outIndex) {
+            if (idx < 0 || idx >= nSize) {
+                ext_006A60EE();
+            }
+
+            void* b = pData[idx];
+            int32_t avail = isHorz
+                ? (lift_field<int32_t>(b, 0x9C) - lift_field<int32_t>(b, 0xB4))
+                : (lift_field<int32_t>(b, 0xA8) - lift_field<int32_t>(b, 0xC0));
+            int32_t take = (absDelta < avail) ? absDelta : avail;
+
+            if (isHorz != 0) {
+                lift_field<int32_t>(b, 0x9C) -= take;
+            } else {
+                lift_field<int32_t>(b, 0xA8) -= take;
+            }
+
+            absDelta -= take;
+            idx += (dirFlag == 0) ? 1 : -1;
+        }
+    }
+
+    vfunc100 = reinterpret_cast<void(__thiscall*)(void*)>((*reinterpret_cast<void***>(self))[0x190 / 4]);
+    vfunc100(self);
+
+    if (lift_field<int32_t>(self, 0xE8) != 0) {
+        void* dockSite = lift_field<void*>(self, 0x88);
+        lift_field<uint32_t>(dockSite, 0xD0) |= 0xC;
+    }
+
+    ext_006A6784(listBuf);
+}
+} // namespace lift_00457880
