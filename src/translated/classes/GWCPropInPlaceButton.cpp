@@ -220,3 +220,137 @@ void __thiscall fn_006B5EA0(void* self, void* arg1) {
     strDtor(strBuf);
 }
 } // namespace lift_006B5EA0
+
+// [0x006B5830]
+namespace lift_006B5830 {
+void __thiscall ext_006AD0C0(void* self, int32_t arg);
+void* __thiscall ext_006AD1C0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B7BA0(void* self, void* arg);
+void* __thiscall ext_006B4440(void* self);
+void __thiscall ext_006B7DC0(void* self, uint32_t packed);
+void __thiscall ext_006B7DE0(void* self, uint32_t arg1, void* arg2);
+void __thiscall ext_006B7E30(void* self, const int32_t* rect);
+void __thiscall ext_006A5E72(void* self, int32_t cmd_show);
+void __thiscall ext_006A60D0(void* self);
+void* __stdcall ext_006A5E00(void* hwnd);
+uint32_t __thiscall ext_006AD940(void* self);
+void __thiscall ext_006A5F50(void* self, void* arg);
+
+typedef void* (__thiscall* mem_009244D4_t)(void* self, void* src);
+typedef void (__thiscall* mem_009242F4_t)(void* self);
+typedef uint32_t (__stdcall* mem_00925694_t)(void* hwnd, uint32_t msg, uint32_t wparam, uint32_t lparam);
+typedef int32_t (__stdcall* mem_00925690_t)(void* hwnd, int32_t* rect);
+typedef void* (__stdcall* mem_00925650_t)(void* hwnd);
+typedef int32_t (__stdcall* mem_00925688_t)(void* hwnd, const void* rect, int32_t erase);
+typedef void* (__thiscall* mem_00924300_t)(void* self);
+
+extern mem_009244D4_t mem_009244D4;
+extern mem_009242F4_t mem_009242F4;
+extern mem_00925694_t mem_00925694;
+extern mem_00925690_t mem_00925690;
+extern mem_00925650_t mem_00925650;
+extern mem_00925688_t mem_00925688;
+extern mem_00924300_t mem_00924300;
+extern uint32_t mem_00B5D204;
+extern uint32_t mem_00B5D200;
+
+// @name GWCPropInPlaceButton::vfunc_79
+// @class GWCPropInPlaceButton
+// @summary Handles in-place button activation, either opening a multiline edit popup or notifying the parent window.
+// @field GWCPropInPlaceButton +0x20 void* field_0x20
+// @field GWCPropInPlaceButton +0x54 void* field_0x54
+// @field GWCPropInPlaceButton +0x58 void* field_0x58
+// @field GWCPropInPlaceButton +0x68 void* field_0x68
+// @field GWCPropInPlaceButton +0x88 void* field_0x88
+// @field GWCPropInPlaceButton +0xD4 void* field_0xd4
+// @field GWCPropInPlaceButton +0xD8 uint32_t field_0xd8
+// @field GWCPropInPlaceButton +0xDC uint8_t field_0xdc
+// @field GWCPropInPlaceButton +0xDD uint8_t field_0xdd
+void __thiscall fn_006B5830(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* field_0x58 = lift_field<void*>(base, 0x58);
+    ext_006AD0C0(field_0x58, 1);
+    void* sel_buf = ext_006AD1C0(lift_field<void*>(base, 0x58));
+    uint32_t old_0x19c = lift_field<uint32_t>(sel_buf, 0x19c);
+
+    if (lift_field<uint8_t>(base, 0xDD) != 0) {
+        if (lift_field<void*>(base, 0xD4) != nullptr) {
+            return;
+        }
+        void* raw = ext_006A5C62(0x1AC);
+        void* dlg = (raw != nullptr) ? ext_006B7BA0(raw, nullptr) : nullptr;
+        void* old_dlg = lift_field<void*>(base, 0xD4);
+        if (dlg != old_dlg && old_dlg != nullptr) {
+            typedef void (__thiscall* dtor_t)(void*, int32_t);
+            dtor_t dtor = reinterpret_cast<dtor_t>((*reinterpret_cast<void***>(old_dlg))[1]);
+            dtor(old_dlg, 1);
+        }
+        lift_field<void*>(base, 0xD4) = dlg;
+        lift_field<void*>(dlg, 0x1A4) = base + 0x54;
+
+        void* obj = ext_006B4440(lift_field<void*>(base, 0x58));
+        uint32_t cstr_tmp = 0;
+        typedef void* (__thiscall* get_str_t)(void*, uint32_t*);
+        get_str_t get_str = reinterpret_cast<get_str_t>((*reinterpret_cast<void***>(obj))[2]);
+        void* str_ptr = get_str(obj, &cstr_tmp);
+
+        void* cur_dlg = lift_field<void*>(base, 0xD4);
+        void* assigned = mem_009244D4(static_cast<uint8_t*>(cur_dlg) + 0x74, str_ptr);
+        mem_009244D4(static_cast<uint8_t*>(cur_dlg) + 0x78, assigned);
+        mem_009242F4(&cstr_tmp);
+
+        uint32_t sel = mem_00925694(lift_field<void*>(base, 0x88), 0xB0, 0, 0);
+        ext_006B7DC0(lift_field<void*>(base, 0xD4), sel);
+        ext_006B7DE0(lift_field<void*>(base, 0xD4), lift_field<uint32_t>(base, 0xD8), lift_field<void*>(base, 0x58));
+
+        cur_dlg = lift_field<void*>(base, 0xD4);
+        typedef void (__thiscall* vfunc79_t)(void*, uint32_t, void*);
+        vfunc79_t vfunc79 = reinterpret_cast<vfunc79_t>((*reinterpret_cast<void***>(cur_dlg))[0x13C / 4]);
+        vfunc79(cur_dlg, 0x2AF9, self);
+
+        int32_t rect[4] = {};
+        mem_00925690(lift_field<void*>(base, 0x20), rect);
+        ext_006B7E30(lift_field<void*>(base, 0xD4), rect);
+        ext_006A5E72(lift_field<void*>(base, 0xD4), 5);
+        ext_006A60D0(lift_field<void*>(base, 0xD4));
+        ext_006AD0C0(lift_field<void*>(base, 0x58), 0);
+        return;
+    }
+
+    void* parent_hwnd = mem_00925650(lift_field<void*>(base, 0x20));
+    void* parent_wnd = ext_006A5E00(parent_hwnd);
+    void* obj = ext_006B4440(lift_field<void*>(base, 0x58));
+    uint32_t val = ext_006AD940(obj);
+    uint32_t res = mem_00925694(lift_field<void*>(parent_wnd, 0x20), mem_00B5D204, val, 0);
+    if (res != 0) {
+        void* p_hwnd2 = mem_00925650(lift_field<void*>(base, 0x20));
+        void* p_wnd2 = ext_006A5E00(p_hwnd2);
+        mem_00925688(lift_field<void*>(p_wnd2, 0x20), nullptr, 1);
+
+        if (lift_field<uint8_t>(base, 0xDC) != 0) {
+            void* obj2 = ext_006B4440(lift_field<void*>(base, 0x58));
+            uint32_t cstr_tmp2 = 0;
+            typedef void* (__thiscall* get_str_t)(void*, uint32_t*);
+            get_str_t get_str = reinterpret_cast<get_str_t>((*reinterpret_cast<void***>(obj2))[2]);
+            void* str_ptr2 = get_str(obj2, &cstr_tmp2);
+            void* lpctstr = mem_00924300(str_ptr2);
+            ext_006A5F50(base + 0x68, lpctstr);
+            mem_009242F4(&cstr_tmp2);
+        }
+
+        void* p_hwnd3 = mem_00925650(lift_field<void*>(base, 0x20));
+        void* p_wnd3 = ext_006A5E00(p_hwnd3);
+        void* obj3 = ext_006B4440(lift_field<void*>(base, 0x58));
+        uint32_t val3 = ext_006AD940(obj3);
+        mem_00925694(lift_field<void*>(p_wnd3, 0x20), mem_00B5D200, val3, 0);
+    }
+
+    if (lift_field<uint32_t>(sel_buf, 0x19C) == old_0x19c) {
+        ext_006AD0C0(lift_field<void*>(base, 0x58), 0);
+        void* p_hwnd4 = mem_00925650(lift_field<void*>(base, 0x20));
+        void* p_wnd4 = ext_006A5E00(p_hwnd4);
+        ext_006A60D0(p_wnd4);
+    }
+}
+} // namespace lift_006B5830

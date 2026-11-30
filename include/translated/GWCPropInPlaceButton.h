@@ -12,11 +12,16 @@ namespace lifted_layout {
 struct GWCPropInPlaceButton_Fields {
     // +0x0   void*                    vtable  (evidence: 0x006B5D60)
     // +0x20  HWND                     field_0x20  (evidence: 0x006B5D60) // CONFLICT: multiple definitions at +0x20
-    // +0x20  void*                    field_0x20  (evidence: 0x006B5EA0) // CONFLICT: multiple definitions at +0x20
-    // +0x54  void*                    field_0x54  (evidence: 0x006B5EA0)
-    // +0x88  void*                    field_0x88  (evidence: 0x006B5D60, 0x006B5EA0)
-    // +0xD4  void*                    field_0xd4  (evidence: 0x006B5D60, 0x006B5EA0)
-    // +0xDC  BYTE                     field_0xdc  (evidence: 0x006B5D60)
-    // +0xDD  BYTE                     field_0xdd  (evidence: 0x006B5D60)
+    // +0x20  void*                    field_0x20  (evidence: 0x006B5830, 0x006B5EA0) // CONFLICT: multiple definitions at +0x20
+    // +0x54  void*                    field_0x54  (evidence: 0x006B5830, 0x006B5EA0)
+    // +0x58  void*                    field_0x58  (evidence: 0x006B5830)
+    // +0x68  void*                    field_0x68  (evidence: 0x006B5830)
+    // +0x88  void*                    field_0x88  (evidence: 0x006B5830, 0x006B5D60, 0x006B5EA0)
+    // +0xD4  void*                    field_0xd4  (evidence: 0x006B5830, 0x006B5D60, 0x006B5EA0)
+    // +0xD8  uint32_t                 field_0xd8  (evidence: 0x006B5830)
+    // +0xDC  BYTE                     field_0xdc  (evidence: 0x006B5D60) // CONFLICT: multiple definitions at +0xDC
+    // +0xDC  uint8_t                  field_0xdc  (evidence: 0x006B5830) // CONFLICT: multiple definitions at +0xDC
+    // +0xDD  BYTE                     field_0xdd  (evidence: 0x006B5D60) // CONFLICT: multiple definitions at +0xDD
+    // +0xDD  uint8_t                  field_0xdd  (evidence: 0x006B5830) // CONFLICT: multiple definitions at +0xDD
 };
 } // namespace lifted_layout
