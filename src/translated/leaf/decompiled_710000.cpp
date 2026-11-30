@@ -6361,3 +6361,46 @@ extern uint8_t __thiscall fn_0071E7D0(void* self, void* item) {
     return result;
 }
 } // namespace lift_0071E7D0
+
+// [0x00715C10]
+namespace lift_00715C10 {
+// @name Matrix3d::extractScale
+// @class Matrix3d
+// @summary Extracts the 3-axis scale vector from a 3x3 double matrix, negating all components if the determinant is negative.
+// @field Matrix3d +0x00 double row0_x
+// @field Matrix3d +0x08 double row0_y
+// @field Matrix3d +0x10 double row0_z
+// @field Matrix3d +0x20 double row1_x
+// @field Matrix3d +0x28 double row1_y
+// @field Matrix3d +0x30 double row1_z
+// @field Matrix3d +0x40 double row2_x
+// @field Matrix3d +0x48 double row2_y
+// @field Matrix3d +0x50 double row2_z
+
+
+extern double ext_006C3EC0(const double* a, const double* b);
+extern const double mem_0092A278;
+
+static double vec3_len(const double* v) {
+    return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+extern double* sub_00715C10(double* out, const uint8_t* mat) {
+    const double* r0 = reinterpret_cast<const double*>(mat + 0x00);
+    const double* r1 = reinterpret_cast<const double*>(mat + 0x20);
+    const double* r2 = reinterpret_cast<const double*>(mat + 0x40);
+
+    double cross[3];
+    cross[0] = r0[1] * r1[2] - r0[2] * r1[1];
+    cross[1] = r0[2] * r1[0] - r0[0] * r1[2];
+    cross[2] = r0[0] * r1[1] - r0[1] * r1[0];
+
+    double det = ext_006C3EC0(cross, r2);
+    double sign = (det < mem_0092A278) ? -1.0 : 1.0;
+
+    out[0] = sign * vec3_len(r0);
+    out[1] = sign * vec3_len(r1);
+    out[2] = sign * vec3_len(r2);
+    return out;
+}
+} // namespace lift_00715C10
