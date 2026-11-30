@@ -4930,3 +4930,43 @@ void* fn_004C2290(void* self, void* src) {
     return self;
 }
 } // namespace lift_004C2290
+
+// [0x004C2410] sub_004C2410 (138 bytes)
+namespace lift_004C2410 {
+// Known callee 0x004C2290: Unknown::ctor_004C2290 (Thiscall constructor-like init: sets two vtable/pointer words at this+0x00 and this+0x04, then copies the entry range [src+8 .. ) into the 8-byte buffer at this+0x08 via 0x00490AA0; returns this.)
+extern void* ext_004C2290(void* self, void* src);
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void* ext_00402800(void* self, void* src);
+// MSVCP80 std::basic_string<char> copy constructor, reached through its IAT slot.
+extern int mem_00924FE0;
+
+// @name Unknown::copyConstruct_004C2410
+// @class Unknown
+// @summary Thiscall copy-constructor: runs the base init (fn_004C2290), sets vtable-like words, copy-constructs the std::string at +0x1c from src, copies the int at +0x38, assigns the ArrayBlock at +0x3c, copies the int at +0x4c, and returns this. The original SEH frame setup/teardown is omitted.
+// @field Unknown +0x00 void* vtable_primary
+// @field Unknown +0x04 void* vtable_secondary
+// @field Unknown +0x18 uint32_t tag_word
+// @field Unknown +0x1c char[28] name_string
+// @field Unknown +0x38 int32_t value_38
+// @field Unknown +0x3c char[28] array_block
+// @field Unknown +0x4c int32_t value_4c
+extern void* __thiscall fn_004C2410(void* self, void* src) {
+    ext_004C2290(self, src);
+
+    lift_field<uint32_t>(self, 0x18) = 0x009443BC;
+    lift_field<uint32_t>(self, 0x00) = 0x009451B4;
+    lift_field<uint32_t>(self, 0x04) = 0x00945184;
+    lift_field<uint32_t>(self, 0x18) = 0x00945174;
+
+    using StrCopyFn = void(__thiscall*)(void* self, const void* rhs);
+    auto strCopy = reinterpret_cast<StrCopyFn>(static_cast<intptr_t>(mem_00924FE0));
+    strCopy(static_cast<unsigned char*>(self) + 0x1c,
+            static_cast<unsigned char*>(src) + 0x1c);
+
+    lift_field<int32_t>(self, 0x38) = lift_field<int32_t>(src, 0x38);
+    ext_00402800(static_cast<unsigned char*>(self) + 0x3c,
+                static_cast<unsigned char*>(src) + 0x3c);
+    lift_field<int32_t>(self, 0x4c) = lift_field<int32_t>(src, 0x4c);
+    return self;
+}
+} // namespace lift_004C2410
