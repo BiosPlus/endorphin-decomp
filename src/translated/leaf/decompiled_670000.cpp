@@ -8758,3 +8758,48 @@ DWORD __thiscall fn_00678E40(void* self, void* arg1, const void* arg2) {
     return 0;
 }
 } // namespace lift_00678E40
+
+// [0x0067B5F0]
+namespace lift_0067B5F0 {
+extern void ext_00664840();
+std::string* fn_00664840(std::string* out, float value);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern int mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FD0;  // MSVCP80 operator+(const string&, const string&)
+extern int mem_00924ECC;  // MSVCP80 operator+(const string&, const char*)
+extern int mem_00924FF4;  // MSVCP80 ~basic_string()
+
+// String literals in .rdata
+extern const char mem_0098C628[];
+extern const char mem_0093E6F8[];
+extern const char mem_0093BF0C[];
+
+// @name Vec3::toString
+// @class Vec3
+// @summary Formats a 3D float vector (x, y, z) into a delimited string using fn_00664840 and placement-constructs the result at out.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+std::string* fn_0067B5F0(const void* self, std::string* out) {
+    (void)&ext_00664840;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FF4;
+
+    float z = lift_field<float>(self, 0x08);
+    float y = lift_field<float>(self, 0x04);
+    float x = lift_field<float>(self, 0x00);
+
+    std::string str_z;
+    std::string str_y;
+    std::string str_x;
+    fn_00664840(&str_z, z);
+    fn_00664840(&str_y, y);
+    fn_00664840(&str_x, x);
+
+    std::string result = std::string(mem_0098C628) + str_x + mem_0093E6F8 + str_y + mem_0093E6F8 + str_z + mem_0093BF0C;
+    return new (out) std::string(std::move(result));
+}
+} // namespace lift_0067B5F0
