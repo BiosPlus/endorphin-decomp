@@ -4933,3 +4933,22 @@ extern void __fastcall fn_00682FD0(void* self)
     ext_0065F440(self);
 }
 } // namespace lift_00682FD0
+
+// [0x00686710] sub_00686710 (39 bytes)
+namespace lift_00686710 {
+// Known callee 0x00682FD0: DestroyObject (Destructor: resets vtables, releases handle, destroys strings and a listener, then runs base destructors.)
+extern void __fastcall ext_00682FD0(void* self);
+
+// @name Destroy array range
+// @summary Calls DestroyObject on each 0x94-byte element at (begin + 4) for begin..end (stride 0x94), stdcall, 2 args.
+void __stdcall fn_00686710(void* begin, void* end) {
+    char* p = static_cast<char*>(begin);
+    char* last = static_cast<char*>(end);
+    if (p != last) {
+        do {
+            ext_00682FD0(p + 4);
+            p += 0x94;
+        } while (p != last);
+    }
+}
+} // namespace lift_00686710
