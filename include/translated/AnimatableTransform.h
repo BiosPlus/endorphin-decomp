@@ -29,7 +29,7 @@ struct AnimatableTransform_Fields {
     // +0x74  uint32_t                 field_0x74  (evidence: 0x00587520)
     // +0x78  uint32_t                 field_0x78  (evidence: 0x00587520)
     // +0x88  uint32_t                 field_0x88  (evidence: 0x00587520)
-    // +0x94  void*                    field_0x94  (evidence: 0x00584B60)
+    // +0x94  void*                    field_0x94  (evidence: 0x00584B60, 0x00586D50)
     // +0xE0  uint32_t                 field_0xE0  (evidence: 0x0058A670, 0x00593680, 0x00593D00)
     // +0xE4  uint32_t                 field_0xE4  (evidence: 0x004020A0, 0x0058A670, 0x00593680, 0x00593D00)
     // +0xE8  uint32_t                 field_0xE8  (evidence: 0x00593C80)

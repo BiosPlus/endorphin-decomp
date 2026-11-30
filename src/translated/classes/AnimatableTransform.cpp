@@ -755,3 +755,100 @@ void fn_005885F0(void* self, void* a1, int32_t a2, void* a3, void* a4, void* a5)
     ext_00466910(local_obj);
 }
 } // namespace lift_005885F0
+
+// [0x00586D50]
+namespace lift_00586D50 {
+// @name AnimatableTransform::vfunc_0_off_4
+// @class AnimatableTransform
+// @summary Copies a 4x4 transform matrix, updates animation/parent transform blending if needed, and marks the subtree dirty.
+// @field AnimatableTransform +0x94 void* field_0x94
+
+
+extern void __thiscall ext_0067E990(void* self, const void* mat);
+extern uint32_t ext_00480920();
+extern uint32_t __stdcall ext_00593D40(const uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_0067EB90(void* self, const float* mat, uint32_t arg2);
+extern void __thiscall ext_00586D00(void* self);
+
+static inline void* call_vfunc_0xC(void* self, uint32_t arg) {
+    using Fn = void* (__thiscall*)(void*, uint32_t);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<Fn>(vtbl[0xC / 4])(self, arg);
+}
+
+static inline uint32_t* call_vfunc_0x18(void* self) {
+    using Fn = uint32_t* (__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<Fn>(vtbl[0x18 / 4])(self);
+}
+
+static inline uint8_t call_vfunc_0x70(void* self) {
+    using Fn = uint8_t (__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<Fn>(vtbl[0x70 / 4])(self);
+}
+
+static inline void* call_sub_vfunc_0x10(void* sub, void* out_mat, uint32_t a1, uint32_t a2) {
+    using Fn = void* (__thiscall*)(void*, void*, uint32_t, uint32_t);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    return reinterpret_cast<Fn>(vtbl[0x10 / 4])(sub, out_mat, a1, a2);
+}
+
+extern void __thiscall fn_00586D50(void* self, uint32_t arg0, const void* arg1, uint32_t arg2) {
+    void* dst = call_vfunc_0xC(self, arg2);
+    std::memcpy(dst, arg1, 64);
+
+    void* field_90 = lift_field<void*>(self, 0x90);
+    uint32_t* mode_ptr = call_vfunc_0x18(self);
+
+    if (arg0 != *mode_ptr && field_90 != nullptr) {
+        bool skip = false;
+        if (arg0 == 1) {
+            void* base_obj = static_cast<char*>(self) - 4;
+            if (call_vfunc_0x70(base_obj) != 0) {
+                skip = true;
+            }
+        }
+
+        if (!skip) {
+            uint32_t* mode_ptr2 = call_vfunc_0x18(self);
+            void* sub = static_cast<char*>(field_90) + 4;
+            alignas(16) uint8_t mat_buf1[64];
+
+            if (*mode_ptr2 == 2) {
+                void* mat_res = call_sub_vfunc_0x10(sub, mat_buf1, arg0, arg2);
+                void* dst2 = call_vfunc_0xC(self, arg2);
+                ext_0067E990(dst2, mat_res);
+            } else {
+                uint32_t saved_val = ext_00480920();
+                call_sub_vfunc_0x10(sub, mat_buf1, 0, arg2);
+
+                alignas(16) uint8_t mat_buf2[64];
+                std::memcpy(mat_buf2, mat_buf1, 64);
+
+                alignas(16) uint8_t mat_buf3[64];
+                void* mat_res = call_sub_vfunc_0x10(sub, mat_buf3, 1, arg2);
+                ext_0067E990(mat_buf2, mat_res);
+
+                uint32_t* mode_ptr3 = call_vfunc_0x18(self);
+                uint32_t r1 = ext_00593D40(
+                    mode_ptr3,
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)),
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)),
+                    saved_val
+                );
+                uint32_t r2 = ext_00593D40(
+                    &arg0,
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)),
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)),
+                    saved_val
+                );
+                void* dst2 = call_vfunc_0xC(self, arg2);
+                ext_0067EB90(dst2, reinterpret_cast<const float*>(static_cast<uintptr_t>(r2)), r1);
+            }
+        }
+    }
+
+    ext_00586D00(static_cast<char*>(self) - 4);
+}
+} // namespace lift_00586D50
