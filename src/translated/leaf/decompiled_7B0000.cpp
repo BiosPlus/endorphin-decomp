@@ -5678,3 +5678,86 @@ extern void* fn_007B91B0(const char* name) {
     return nullptr;
 }
 } // namespace lift_007B91B0
+
+// [0x007B8090] sub_007B8090 (304 bytes)
+namespace lift_007B8090 {
+// Known callee 0x007B7890: writeDwordToStream (Copies its uint32 argument into a local via copyDword, then fwrite()s it to the stream from ext_0079EBE0(); on short write reports error 0x11 via ext_007AA510.)
+extern void ext_007B7890(uint32_t arg1);
+// Known callee 0x007B7790: writeWordToStream (Copies its uint16 argument into a local via copyU16, then fwrite()s it to the stream from ext_0079EBE0(); on short write reports error 0x11 via ext_007AA510.)
+extern void ext_007B7790(uint16_t arg1);
+// Known callee 0x007B78D0: sub_007B78D0 (Copies its uint32 argument into a local, fetches a FILE* via ext_0079EBE0, fwrite()s the local (4 bytes) to it, and reports 0x11 via ext_007AA510 on short write.)
+extern void ext_007B78D0(uint32_t value);
+
+// Runtime flags (byte globals).
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// .rdata masks: each is a 16-bit flag mask compared against the low word of the record's flags field (+0x04).
+extern const uint16_t mem_0099971A;  // .rdata u32 0x00020001 (low word 0x0001)
+extern const uint16_t mem_0099971C;  // .rdata u32 0x00040002 (low word 0x0002)
+extern const uint16_t mem_0099971E;  // .rdata u32 0x00080004 (low word 0x0004)
+extern const uint16_t mem_00999720;  // .rdata u32 0x00100008 (low word 0x0008)
+extern const uint16_t mem_00999722;  // .rdata u32 0x00000010 (low word 0x0010)
+
+// Returns true when the original's error path is taken: flag A set but flag B clear.
+static inline bool shouldAbort() {
+    return mem_00B61218 != 0 && mem_00B61219 == 0;
+}
+
+// @name writeMaskedRecordToStream
+// @class Unknown
+// @summary Writes the uint32 at +0x00 and uint16 at +0x04 unconditionally, then for each flag bit in +0x04 that is set (0x0001, 0x0002, 0x0004, 0x0008, 0x0010) writes the matching uint32 field (+0x08, +0x0C, +0x10, +0x14, +0x18) via ext_007B78D0. Aborts early when the stream-error flags indicate failure.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint16_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+
+void fn_007B8090(void* self) {
+    const uint32_t dword0 = lift_field<uint32_t>(self, 0x00);
+    ext_007B7890(dword0);
+    if (shouldAbort()) {
+        return;
+    }
+
+    const uint16_t flags = lift_field<uint16_t>(self, 0x04);
+    ext_007B7790(flags);
+    if (shouldAbort()) {
+        return;
+    }
+
+    if ((flags & mem_0099971A) == mem_0099971A) {
+        ext_007B78D0(lift_field<uint32_t>(self, 0x08));
+        if (shouldAbort()) {
+            return;
+        }
+    }
+
+    if ((flags & mem_0099971C) == mem_0099971C) {
+        ext_007B78D0(lift_field<uint32_t>(self, 0x0C));
+        if (shouldAbort()) {
+            return;
+        }
+    }
+
+    if ((flags & mem_0099971E) == mem_0099971E) {
+        ext_007B78D0(lift_field<uint32_t>(self, 0x10));
+        if (shouldAbort()) {
+            return;
+        }
+    }
+
+    if ((flags & mem_00999720) == mem_00999720) {
+        ext_007B78D0(lift_field<uint32_t>(self, 0x14));
+        if (shouldAbort()) {
+            return;
+        }
+    }
+
+    if ((flags & mem_00999722) == mem_00999722) {
+        ext_007B78D0(lift_field<uint32_t>(self, 0x18));
+    }
+}
+} // namespace lift_007B8090
