@@ -5657,3 +5657,43 @@ uint32_t __thiscall fn_00789980(void* self) {
     return crc;
 }
 } // namespace lift_00789980
+
+// [0x0078C0E0]
+namespace lift_0078C0E0 {
+extern void __thiscall ext_0078BFD0(void* self, void* arg1, void* arg2);
+extern uint32_t __thiscall ext_0078C230(void* self, int32_t arg0);
+extern uint32_t __thiscall ext_00789670(void* self, uint32_t arg0);
+// 0x007895F0 (called at 0x0078C120)
+extern uint32_t __thiscall sub_007895F0(void* self, void* buf, uint32_t size);
+
+// @name StreamWrapper::readEntryAt
+// @class StreamWrapper
+// @summary Flushes/commits buffered state, seeks if not sequentially positioned in read mode, and reads 16 bytes into +0x3C.
+// @field StreamWrapper +0x18 int32_t field_0x18
+// @field StreamWrapper +0x24 int32_t field_0x24
+// @field StreamWrapper +0x28 int32_t field_0x28
+// @field StreamWrapper +0x2c uint8_t field_0x2c
+// @field StreamWrapper +0x3c uint8_t field_0x3c
+void __thiscall fn_0078C0E0(void* self, int32_t arg0) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* ptr_2c = base + 0x2c;
+    void* ptr_3c = base + 0x3c;
+
+    ext_0078BFD0(self, ptr_2c, ptr_3c);
+
+    int32_t pos = lift_field<int32_t>(self, 0x24);
+    if (pos == -1 || pos != arg0 - 1 || lift_field<int32_t>(self, 0x18) != 2) {
+        uint32_t offset = ext_0078C230(self, arg0);
+        ext_00789670(self, offset);
+    }
+
+    if (sub_007895F0(self, ptr_3c, 0x10) == 0x10) {
+        int32_t prev_max = lift_field<int32_t>(self, 0x28);
+        lift_field<int32_t>(self, 0x24) = arg0;
+        lift_field<int32_t>(self, 0x18) = 2;
+        if (arg0 > prev_max) {
+            lift_field<int32_t>(self, 0x28) = arg0;
+        }
+    }
+}
+} // namespace lift_0078C0E0
