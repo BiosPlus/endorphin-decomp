@@ -6548,3 +6548,50 @@ void fn_005AC220(void* self) {
     }
 }
 } // namespace lift_005AC220
+
+// [0x005A13F0]
+namespace lift_005A13F0 {
+extern void* ext_006404E0(void* self, const char* name);
+extern void* ext_00623010(void* self, void* parent);
+extern void ext_00673C20(void* self);
+extern const uint32_t mem_00A9ED78;
+extern int mem_00925134;
+
+// @name Unknown::rebuildChildrenFromList_005A13F0
+// @class Unknown
+// @summary If the count at +0x570 is nonzero, create a child on arg0 named by mem_00A9ED78, then walk the list at +0x56c and pass each node's +0x28 object and the child to fn_00623010, advancing the iterator via ext_00673C20.
+// @field Unknown +0x568 void* field_0x568
+// @field Unknown +0x56c void* field_0x56c
+// @field Unknown +0x570 uint32_t field_0x570
+void fn_005A13F0(void* self, void* arg0) {
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+    if (*reinterpret_cast<const uint32_t*>(base + 0x570) == 0) {
+        return;
+    }
+
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED78));
+    void* child = ext_006404E0(arg0, name);
+
+    struct ListIter {
+        void* container;
+        void* node;
+    };
+
+    void* const head0 = *reinterpret_cast<void* const*>(base + 0x56c);
+    ListIter it{base + 0x568, *reinterpret_cast<void* const*>(head0)};
+
+    for (;;) {
+        void* const end = *reinterpret_cast<void* const*>(base + 0x56c);
+        if (it.node == end) {
+            return;
+        }
+
+        void* obj = *reinterpret_cast<void* const*>(static_cast<unsigned char*>(it.node) + 0x28);
+        ext_00623010(obj, child);
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A13F0
