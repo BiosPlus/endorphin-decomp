@@ -6478,3 +6478,73 @@ void fn_005A0240(uint32_t** out, uint32_t* first, uint32_t* last) {
     out[1] = Q;
 }
 } // namespace lift_005A0240
+
+// [0x005AC220]
+namespace lift_005AC220 {
+// CRT std::string import slots (MSVCP80 IAT entries, read through the slot address).
+extern int mem_00924FE4;   // basic_string ctor(const char*)
+extern int mem_00924FF4;   // basic_string dtor
+
+// .data pointers to static C strings (values are const char* literals).
+extern int mem_00A9F808;
+extern int mem_00A9F7F4;
+extern int mem_00A9F29C;
+extern int mem_00A9F21C;
+extern int mem_00A9F2F8;
+
+extern uint32_t* __thiscall ext_005AC190(void* self, uint32_t* out, uint32_t key);
+extern void __thiscall ext_005AC030(void* self, const char* s);
+extern void __thiscall ext_005AC0E0(void* self, const char* a1);
+extern void __thiscall ext_006790C0(void* self, const void* a, const void* b);
+
+// Scoped MSVC std::string temporary (28 bytes), built from a C string and
+// destroyed on scope exit (including unwinding), as the original SEH frame did.
+struct LiftCrtStringTemp {
+    alignas(4) char buf[0x1c];
+
+    explicit LiftCrtStringTemp(const char* s) {
+        using CtorFn = void (__thiscall*)(void* obj, const char* src);
+        auto ctor = reinterpret_cast<CtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE4));
+        ctor(buf, s);
+    }
+
+    ~LiftCrtStringTemp() {
+        using DtorFn = void (__thiscall*)(void* obj);
+        auto dtor = reinterpret_cast<DtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+        dtor(buf);
+    }
+
+    LiftCrtStringTemp(const LiftCrtStringTemp&) = delete;
+    LiftCrtStringTemp& operator=(const LiftCrtStringTemp&) = delete;
+
+    const void* ptr() const { return buf; }
+};
+
+// @name Unknown::registerStaticStringKeys_005AC220
+// @class Unknown
+// @summary Looks up a keyed string holder, inserts four static C strings into it via ext_005AC030/ext_005AC0E0, then inserts two (value, key) string pairs through ext_006790C0 using scoped std::string temporaries.
+void fn_005AC220(void* self) {
+    // Holder written by ext_005AC190; used as `this` for the sorted-vector inserts.
+    // The CRT string slots are read inside LiftCrtStringTemp; reference them here too.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    uint32_t holder = 0;
+    ext_005AC190(self, &holder, 0x945310u);
+
+    ext_005AC030(&holder, *reinterpret_cast<const char* const*>(&mem_00A9F808));
+    ext_005AC0E0(&holder, *reinterpret_cast<const char* const*>(&mem_00A9F7F4));
+
+    {
+        LiftCrtStringTemp first(*reinterpret_cast<const char* const*>(&mem_00A9F29C));
+        LiftCrtStringTemp second(*reinterpret_cast<const char* const*>(&mem_00A9F21C));
+        ext_006790C0(self, second.ptr(), first.ptr());
+    }
+
+    {
+        LiftCrtStringTemp third(*reinterpret_cast<const char* const*>(&mem_00A9F2F8));
+        LiftCrtStringTemp fourth(*reinterpret_cast<const char* const*>(&mem_00A9F21C));
+        ext_006790C0(self, fourth.ptr(), third.ptr());
+    }
+}
+} // namespace lift_005AC220
