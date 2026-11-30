@@ -278,6 +278,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 arg1  (evidence: 0x0043BB40) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    arg1Value  (evidence: 0x00754F20) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (subobject field; receives stack argument)  (evidence: 0x0072B1E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t* field_0x04 (range begin; range struct is the single stack argument)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (inner object of the context argument)  (evidence: 0x004886F0, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (sub-object pointer read from the NM::Vector3 const & argument)  (evidence: 0x005B80A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   DynamicArray             array  (evidence: 0x006D3530) // CONFLICT: multiple definitions at +0x4
@@ -545,6 +546,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t*                 end  (evidence: 0x0040ECB0, 0x00509DE0, 0x00520440, 0x0054F7A0, 0x00579520, 0x00688CC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    end  (evidence: 0x005013F0, 0x00503BC0, 0x00506A80, 0x0050B960, 0x0050C4D0, 0x00569830, 0x00577DE0, 0x0057A770, 0x0057E9E0, 0x005DFA60, 0x00681410, 0x0069A160) // CONFLICT: multiple definitions at +0x8
     // +0x8   void**                   end  (evidence: 0x004BB230, 0x004BC5B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t* field_0x08 (range end)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (vector end)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void** field_0x08 (container element end)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
@@ -2833,6 +2835,7 @@ struct Unknown_Fields {
     // +0x179 uint8_t                  field_0x179  (evidence: 0x004928A0)
     // +0x17A uint8_t                  field_0x17A  (evidence: 0x004C78A0) // CONFLICT: multiple definitions at +0x17A
     // +0x17A uint8_t                  flag_0x17A  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x17A
+    // +0x17C void* field_0x17c (optional subobject; when non-null it is queried and vtable slot 8 is called)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C Unknown                  field_0x17C  (evidence: 0x0072B130) // CONFLICT: multiple definitions at +0x17C
     // +0x17C uint8_t                  field_0x17C  (evidence: 0x004CEAC0, 0x004CF910) // CONFLICT: multiple definitions at +0x17C
     // +0x17C std::string              field_0x17c  (evidence: 0x0041FC70) // CONFLICT: multiple definitions at +0x17C
@@ -2845,6 +2848,7 @@ struct Unknown_Fields {
     // +0x17C std::string              name  (evidence: 0x005C83D0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C std::string              str17C  (evidence: 0x004200C0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C void* field_0x17c (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x17C
+    // +0x180 void* field_0x180 (optional subobject; when non-null it receives the forwarded calls)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x180
     // +0x180 DWORD                    field_0x180  (evidence: 0x004CB3E0) // CONFLICT: multiple definitions at +0x180
     // +0x180 double                   field_0x180  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x180
     // +0x180 std::string              field_0x180  (evidence: 0x00486BB0, 0x0060ED60) // CONFLICT: multiple definitions at +0x180

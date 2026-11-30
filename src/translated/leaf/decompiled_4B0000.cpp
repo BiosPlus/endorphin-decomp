@@ -5867,3 +5867,109 @@ void fn_004B6D20(void* self, void* lookup) {
     lift_field<float>(self, 0x30) = ext_0067EE80(lookup, asCStr(mem_00A9F4E8));
 }
 } // namespace lift_004B6D20
+
+// [0x004B0DD0] sub_004B0DD0 (223 bytes)
+namespace lift_004B0DD0 {
+// Known callee 0x00584C00: sub_00584C00 (4B). Returns a bool flag for the object's +0x17C subobject.
+extern uint8_t ext_00584C00(void* self);
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull) (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0 (callee pops 8 bytes).)
+extern uint32_t ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x00528C70: setFlagOnPointedObject (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
+extern void ext_00528C70(void* self);
+// Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0067EE80: Unknown::lookupFloatByName_0067EE80 (Looks up a named item; on a sentinel hit it parses a float via parseFloatFromString, otherwise it hex-parses the item's string and returns the bits as a float.)
+extern float ext_0067EE80(void* self, const char* name);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot when a range assertion fails).
+extern void* mem_00925134;
+extern int mem_00A9F838;
+extern int mem_00A9F8FC;
+extern int mem_00A9F4DC;
+extern int mem_00A9F690;
+extern int mem_00A9F490;
+extern int mem_00A9F8B4;
+extern int mem_00A9F4D0;
+extern int mem_00A9F958;
+extern int mem_00A9F4E0;
+extern int mem_00A9F7C4;
+extern int mem_00A9F4B4;
+extern int mem_00A9F994;
+extern int mem_00A9F4E8;
+
+// @name processObjectRange_004B0DD0
+// @summary Walks a [begin,end) range of object pointers; for each object, optionally calls its subobject's vtable slot 8 with the negated flag from ext_00584C00, then forwards to ext_00528BB0/ext_00528C70 on either the +0x180 subobject or the object's own +0x0C subobject.
+// @field Unknown +0x04 uint8_t* field_0x04   (range begin; range struct is the single stack argument)
+// @field Unknown +0x08 uint8_t* field_0x08   (range end)
+// @field Unknown +0x17C void* field_0x17c    (optional subobject; when non-null it is queried and vtable slot 8 is called)
+// @field Unknown +0x180 void* field_0x180    (optional subobject; when non-null it receives the forwarded calls)
+void fn_004B0DD0(void* range) {
+    // Metadata-only references (rdata/callee names listed for this function; not called directly here).
+    (void)&mem_00A9F838;
+    (void)&mem_00A9F8FC;
+    (void)&mem_00A9F4DC;
+    (void)&mem_00A9F690;
+    (void)&mem_00A9F490;
+    (void)&mem_00A9F8B4;
+    (void)&mem_00A9F4D0;
+    (void)&mem_00A9F958;
+    (void)&mem_00A9F4E0;
+    (void)&mem_00A9F7C4;
+    (void)&mem_00A9F4B4;
+    (void)&mem_00A9F994;
+    (void)&mem_00A9F4E8;
+    (void)&ext_004275E0;
+    (void)&ext_0063EFE0;
+    (void)&ext_0067EE80;
+
+    auto invalid_param = []() { (*reinterpret_cast<void (**)()>(&mem_00925134))(); };
+    auto range_begin = [&]() -> uint8_t* { return lift_field<uint8_t*>(range, 0x04); };
+    auto range_end = [&]() -> uint8_t* { return lift_field<uint8_t*>(range, 0x08); };
+    auto check_lt = [&](uint8_t* p) {
+        if (!(p < range_end())) invalid_param();
+    };
+
+    if (range_begin() > range_end()) invalid_param();
+
+    uint8_t* it = range_begin();
+    for (;;) {
+        uint8_t* end = range_end();
+        if (range_begin() > end) invalid_param();
+        if (it == end) return;
+
+        check_lt(it);
+        uint8_t* obj = static_cast<uint8_t*>(lift_field<void*>(it, 0));
+
+        uint8_t flag = 0;
+        void* a = lift_field<void*>(obj, 0x17C);
+        if (a != nullptr) {
+            flag = ext_00584C00(a);
+            uint8_t* sub = static_cast<uint8_t*>(a) + 0x0C;
+            void* vptr = lift_field<void*>(sub, 0);
+            void* vfn = lift_field<void*>(vptr, 0x20);
+            reinterpret_cast<void (*)(void*, uint8_t)>(vfn)(sub, static_cast<uint8_t>(!flag));
+        }
+
+        check_lt(it);
+        obj = static_cast<uint8_t*>(lift_field<void*>(it, 0));
+        void* b = lift_field<void*>(obj, 0x180);
+        uint8_t notFlag = flag ? 0 : 1;
+
+        if (b != nullptr) {
+            uint8_t* t = static_cast<uint8_t*>(b) + 0x0C;
+            ext_00528BB0(t, 0x20000, notFlag);
+            ext_00528C70(t);
+        } else {
+            check_lt(it);
+            uint8_t* t = obj + 0x0C;
+            ext_00528BB0(t, 0x20000, notFlag);
+            check_lt(it);
+            ext_00528C70(t);
+        }
+
+        check_lt(it);
+        it += 4;
+    }
+}
+} // namespace lift_004B0DD0
