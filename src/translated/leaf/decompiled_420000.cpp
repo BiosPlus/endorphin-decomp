@@ -3667,3 +3667,135 @@ void fn_00427900(void* dst, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_00427900
+
+// [0x004279B0] sub_004279B0 (172 bytes)
+namespace lift_004279B0 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// MSVCP80 IAT slots: 0x924FE0 = basic_string copy ctor, 0x924FF4 = basic_string dtor.
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+// Metadata-only globals from the RDATA/global list; not accessed by the asm body.
+extern int mem_00ACD9DC;
+extern int mem_00ACD9E0;
+extern int mem_00ACD9E4;
+extern int mem_00ACD9E8;
+extern int mem_00ACD9EC;
+extern int mem_00ACD9F0;
+extern int mem_00ACD9F4;
+extern int mem_00ACD9F8;
+extern int mem_00ACD9FC;
+extern int mem_00ACDA00;
+extern int mem_00ACDA04;
+extern int mem_00ACDA08;
+extern int mem_00ACDA0C;
+extern int mem_00ACDA10;
+extern int mem_00ACDA14;
+extern int mem_00ACDA18;
+extern int mem_00ACDA1C;
+extern int mem_00ACDA20;
+extern int mem_00ACDA24;
+extern int mem_00ACDA28;
+extern int mem_00ACDA2C;
+extern int mem_00ACDA30;
+extern int mem_00ACDA34;
+extern int mem_00ACDA38;
+extern int mem_00ACDA3C;
+extern int mem_00ACDA40;
+extern int mem_00ACDA44;
+extern int mem_00ACDA48;
+extern int mem_00ACDA4C;
+extern int mem_00ACDA50;
+extern int mem_00ACDA54;
+extern int mem_00ACDA58;
+extern int mem_00ACDA5C;
+extern int mem_00ACDA60;
+extern int mem_00ACDA64;
+extern int mem_00ACDA68;
+extern int mem_00ACDA6C;
+extern int mem_00ACDA70;
+extern int mem_00ACDA74;
+extern int mem_00ACDA78;
+extern int mem_00ACDA7C;
+extern int mem_00ACDA80;
+extern int mem_00ACDA84;
+extern int mem_00ACDA88;
+extern int mem_00ACDA8C;
+extern int mem_00ACDA90;
+extern int mem_00ACDA94;
+extern int mem_00ACDA98;
+extern int mem_00ACDA9C;
+extern int mem_00ACDAA0;
+extern int mem_00ACDAA4;
+extern int mem_00ACDAA8;
+extern int mem_00ACDAAC;
+
+namespace {
+
+constexpr std::ptrdiff_t kElemSize = 0x24;  // element stride
+constexpr std::ptrdiff_t kStrOffset = 0x08; // std::string member inside element
+
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+inline StringCopyCtorFn string_copy_ctor() {
+    return *reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0);
+}
+
+inline StringDtorFn string_dtor() {
+    return *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+}
+
+} // namespace
+
+// @name Unknown::copyConstructRange_004279B0
+// @class Unknown
+// @summary Copy-constructs elements [first,last) into dst (skipping null dst slots), returns end of dst; on exception destroys already-built elements and rethrows.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x05 uint8_t field_0x05
+// @field Unknown +0x06 uint8_t field_0x06
+// @field Unknown +0x08 uint8_t field_0x08[0x1C]
+uint8_t* fn_004279B0(uint8_t* first, uint8_t* last, uint8_t* dst) {
+    // Metadata-only references (not real accesses).
+    (void)&mem_00ACD9DC; (void)&mem_00ACD9E0; (void)&mem_00ACD9E4; (void)&mem_00ACD9E8;
+    (void)&mem_00ACD9EC; (void)&mem_00ACD9F0; (void)&mem_00ACD9F4; (void)&mem_00ACD9F8;
+    (void)&mem_00ACD9FC; (void)&mem_00ACDA00; (void)&mem_00ACDA04; (void)&mem_00ACDA08;
+    (void)&mem_00ACDA0C; (void)&mem_00ACDA10; (void)&mem_00ACDA14; (void)&mem_00ACDA18;
+    (void)&mem_00ACDA1C; (void)&mem_00ACDA20; (void)&mem_00ACDA24; (void)&mem_00ACDA28;
+    (void)&mem_00ACDA2C; (void)&mem_00ACDA30; (void)&mem_00ACDA34; (void)&mem_00ACDA38;
+    (void)&mem_00ACDA3C; (void)&mem_00ACDA40; (void)&mem_00ACDA44; (void)&mem_00ACDA48;
+    (void)&mem_00ACDA4C; (void)&mem_00ACDA50; (void)&mem_00ACDA54; (void)&mem_00ACDA58;
+    (void)&mem_00ACDA5C; (void)&mem_00ACDA60; (void)&mem_00ACDA64; (void)&mem_00ACDA68;
+    (void)&mem_00ACDA6C; (void)&mem_00ACDA70; (void)&mem_00ACDA74; (void)&mem_00ACDA78;
+    (void)&mem_00ACDA7C; (void)&mem_00ACDA80; (void)&mem_00ACDA84; (void)&mem_00ACDA88;
+    (void)&mem_00ACDA8C; (void)&mem_00ACDA90; (void)&mem_00ACDA94; (void)&mem_00ACDA98;
+    (void)&mem_00ACDA9C; (void)&mem_00ACDAA0; (void)&mem_00ACDAA4; (void)&mem_00ACDAA8;
+    (void)&mem_00ACDAAC;
+
+    uint8_t* const dst_begin = dst;
+    uint8_t* src = first;
+
+    try {
+        while (src != last) {
+            if (dst != nullptr) {
+                lift_field<uint32_t>(dst, 0) = lift_field<uint32_t>(src, 0);
+                lift_field<uint8_t>(dst, 0x04) = lift_field<uint8_t>(src, 0x04);
+                lift_field<uint8_t>(dst, 0x05) = lift_field<uint8_t>(src, 0x05);
+                lift_field<uint8_t>(dst, 0x06) = lift_field<uint8_t>(src, 0x06);
+                string_copy_ctor()(dst + kStrOffset, src + kStrOffset);
+            }
+            dst += kElemSize;
+            src += kElemSize;
+        }
+    } catch (...) {
+        // Unwind: destroy the elements that were fully built before the failing one.
+        for (uint8_t* p = dst_begin; p != dst; p += kElemSize) {
+            string_dtor()(p + kStrOffset);
+        }
+        ext_006A6DD2(); // rethrow the active exception
+    }
+
+    return dst;
+}
+} // namespace lift_004279B0
