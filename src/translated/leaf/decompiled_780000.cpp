@@ -6679,3 +6679,85 @@ int32_t fn_00783BC0(void* self, void* item) {
     return newIndex;
 }
 } // namespace lift_00783BC0
+
+// [0x007841B0] sub_007841B0 (304 bytes)
+namespace lift_007841B0 {
+// Known callee 0x007AD740: Bitset::findBit (Finds the first bit matching a target value within an optional bit range)
+extern bool __thiscall ext_007AD740(void* self, int32_t* outIndex, int32_t unused, const int32_t* startBitPtr, const int32_t* endBitPtr, const uint8_t* targetValPtr);
+// Known callee 0x00783D00: findLastSetBit (Finds the index of the highest set bit in a bitset and stores it in outIndex.)
+extern bool __thiscall ext_00783D00(void* self, uint32_t* outIndex);
+// Known callee 0x00783DB0: CowNodeArray::insertOrMergeRange (Inserts a range into a copy-on-write node array, returning an existing containing slot or merging overlapping/nearby slots.)
+extern void* __thiscall ext_00783DB0(void* self, const int32_t* range);
+// Known callee 0x00783D60: CowNodeArray::setElementCopyOnWrite (Stores value at element index of the node held in the slot, first making the list head and the slot's node unshared (copy-on-write) and re-basing the slot pointer if the list head was copied; returns the (possibly re-based) slot address.)
+extern DWORD __thiscall ext_00783D60(DWORD slot, DWORD list, DWORD index, DWORD value);
+// Known callee 0x006D2280: Unknown::GrowAndZeroFill_006D2280 (Reserves capacity for n more elements (realloc when needed), zero-fills the newly exposed tail, and advances the element count by n.)
+extern void __thiscall ext_006D2280(void* self, uint32_t n);
+// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
+extern void* __fastcall ext_0071E680(void* self);
+extern uint32_t mem_00B6167C;
+
+// 32-bit guest address <-> host pointer helpers (the exe stores pointers in DWORD fields).
+static inline void* asPtr(DWORD v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+static inline DWORD asDword(const void* p) { return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p)); }
+
+// @name UnknownClass::allocBitIndexAndStore
+// @class UnknownClass
+// @summary Picks a bit index (one past the highest occupied slot if a clear bit exists, otherwise the index from findBit), sets that bit in the COW bitmap at +0x30, grows the element table at +0x34/+0x44, stores value there, and writes the index as uint16 to ext_0071E680(value)+0x30.
+// @field UnknownClass +0x30 void* field_0x30
+// @field UnknownClass +0x34 int32_t count
+// @field UnknownClass +0x44 uint32_t* elements
+void __thiscall fn_007841B0(void* self, DWORD value) {
+    void* bitmap = asPtr(lift_field<DWORD>(self, 0x30));
+
+    int32_t outIdx = 0;      // [esp+0x20] written by findBit
+    int32_t startBit = 0;    // [esp+0x1c]
+    uint8_t targetVal = 0;   // [esp+0x13]
+    int32_t bitIndex = 0;
+
+    if (ext_007AD740(bitmap, &outIdx, 0, &startBit, nullptr, &targetVal)) {
+        // Scan slots from the highest down for the last non-empty one.
+        uint32_t lastSlot = 0xFFFFFFFFu;   // [esp+0x14]
+        const DWORD head = lift_field<DWORD>(bitmap, 0);
+        const int32_t count = head != 0 ? static_cast<int32_t>(lift_field<DWORD>(asPtr(head), 4)) : 0;
+        for (int32_t i = count - 1; i >= 0; --i) {
+            const ptrdiff_t off = 4 * static_cast<ptrdiff_t>(i) + 0xc;
+            const DWORD slotAddr = head + static_cast<DWORD>(off);
+            if (lift_field<DWORD>(asPtr(head), off) != 0 && ext_00783D00(asPtr(slotAddr), &lastSlot)) {
+                break;
+            }
+        }
+        bitIndex = static_cast<int32_t>(lastSlot) + 1;
+    } else {
+        bitIndex = outIdx;
+    }
+
+    // Set the bit at bitIndex in the copy-on-write bitmap.
+    const int32_t wordIdx = bitIndex >> static_cast<int32_t>(mem_00B6167C & 31);
+    int32_t range[2] = { wordIdx, 1 };   // [esp+0x24], [esp+0x28]
+    void* slot = ext_00783DB0(bitmap, range);
+    if (slot != nullptr) {
+        lift_field<int32_t>(bitmap, 4) = -1;
+
+        const DWORD node = lift_field<DWORD>(slot, 0);
+        const int32_t base = lift_field<int32_t>(asPtr(node), 0);
+        const int32_t rel = wordIdx - base;
+        const DWORD oldWord = lift_field<DWORD>(asPtr(node), 0xc + 4 * static_cast<ptrdiff_t>(rel));
+        const DWORD newWord = oldWord | (1u << (bitIndex & 31));
+        if (newWord != oldWord) {
+            ext_00783D60(asDword(slot), asDword(bitmap), static_cast<DWORD>(rel), newWord);
+        }
+    }
+
+    // Grow the element table if bitIndex is past the current count.
+    const int32_t size = lift_field<int32_t>(self, 0x34);
+    if (bitIndex >= size) {
+        ext_006D2280(static_cast<char*>(self) + 0x34, static_cast<uint32_t>(bitIndex - size + 1));
+    }
+
+    // Store value at elements[bitIndex], then write the index into the object it names.
+    const DWORD elems = lift_field<DWORD>(self, 0x44);
+    lift_field<DWORD>(asPtr(elems), 4 * static_cast<ptrdiff_t>(bitIndex)) = value;
+    void* target = ext_0071E680(asPtr(value));
+    lift_field<uint16_t>(target, 0x30) = static_cast<uint16_t>(bitIndex);
+}
+} // namespace lift_007841B0
