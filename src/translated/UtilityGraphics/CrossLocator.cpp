@@ -1,0 +1,44 @@
+// Lifted C++ translation unit: lifted/UtilityGraphics/CrossLocator.cpp
+#include "lift_compat.h"
+
+// [0x00538780]
+namespace lift_00538780 {
+extern double mem_00993828;
+extern void (__stdcall *mem_00925490)(uint32_t mode);
+extern void (__stdcall *mem_009254A4)(float red, float green, float blue);
+extern void (__stdcall *mem_0092548C)(float x, float y, float z);
+extern void (__stdcall *mem_00925488)();
+
+// @name UtilityGraphics::CrossLocator::vfunc_22
+// @class UtilityGraphics::CrossLocator
+// @summary Renders a 3D cross locator centered at the origin with optional RGB axis coloring
+// @field UtilityGraphics::CrossLocator +0x14 float field_0x14
+// @field UtilityGraphics::CrossLocator +0x18 uint8_t field_0x18
+void __thiscall fn_00538780(void* self, uint32_t /*param_1*/) {
+    float half = static_cast<float>(lift_field<float>(self, 0x14) * mem_00993828);
+    float neg_half = -half;
+    bool colored = lift_field<uint8_t>(self, 0x18) != 0;
+
+    mem_00925490(1);
+
+    if (colored) {
+        mem_009254A4(1.0f, 0.0f, 0.0f);
+    }
+    mem_0092548C(neg_half, 0.0f, 0.0f);
+    mem_0092548C(half, 0.0f, 0.0f);
+
+    if (colored) {
+        mem_009254A4(0.0f, 1.0f, 0.0f);
+    }
+    mem_0092548C(0.0f, neg_half, 0.0f);
+    mem_0092548C(0.0f, half, 0.0f);
+
+    if (colored) {
+        mem_009254A4(0.0f, 0.0f, 1.0f);
+    }
+    mem_0092548C(0.0f, 0.0f, neg_half);
+    mem_0092548C(0.0f, 0.0f, half);
+
+    mem_00925488();
+}
+} // namespace lift_00538780
