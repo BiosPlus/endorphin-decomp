@@ -10,8 +10,11 @@
 // Recovered field layout for RangeDialog:
 namespace lifted_layout {
 struct RangeDialog_Fields {
-    // +0x74  SpinButtonModel          spinModel  (evidence: 0x00449630)
-    // +0x78  CWnd                     startEdit  (evidence: 0x00449630)
-    // +0xD0  CWnd                     endEdit  (evidence: 0x00449630)
+    // +0x74  SpinButtonModel          spinModel  (evidence: 0x00449630) // CONFLICT: multiple definitions at +0x74
+    // +0x74  SpinButtonModel          spin_model  (evidence: 0x00449720) // CONFLICT: multiple definitions at +0x74
+    // +0x78  CWnd                     edit_start  (evidence: 0x00449720) // CONFLICT: multiple definitions at +0x78
+    // +0x78  CWnd                     startEdit  (evidence: 0x00449630) // CONFLICT: multiple definitions at +0x78
+    // +0xD0  CWnd                     edit_end  (evidence: 0x00449720) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  CWnd                     endEdit  (evidence: 0x00449630) // CONFLICT: multiple definitions at +0xD0
 };
 } // namespace lifted_layout
