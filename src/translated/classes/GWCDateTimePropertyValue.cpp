@@ -226,3 +226,192 @@ void fn_006B4310(void* self, void* arg1, uint8_t arg2) {
     lift_field<uint32_t>(obj, 8) = frame[3];
 }
 } // namespace lift_006B4310
+
+// [0x006AE700]
+namespace lift_006AE700 {
+// @name GWCDateTimePropertyValue::vfunc_3
+// @class GWCDateTimePropertyValue
+// @summary Parses a string representation into the typed property value pointed to by field_0x08
+// @field GWCDateTimePropertyValue +0x04 uint32_t field_0x04
+// @field GWCDateTimePropertyValue +0x08 void* field_0x08
+// @field GWCDateTimePropertyValue +0x0c uint8_t field_0x0c
+
+
+    int32_t __thiscall ext_0049AA40(void* self);
+    void* __thiscall ext_006ADE30(void* self, int32_t index);
+    uint32_t __thiscall ext_006AD940(void* self);
+    int __cdecl ext_00412CA0(void* a1, void* a2);
+    void* __thiscall ext_005A07A0(void* self, void* out_iter, const void* key);
+    uint8_t __thiscall ext_0049AD40(void* self, const void* other);
+    void* __thiscall ext_00673DD0(void* self);
+
+    extern uint32_t mem_009244D4;
+    extern uint32_t mem_00924558;
+    extern uint32_t mem_00924FD4;
+    extern uint32_t mem_00924300;
+    extern uint32_t mem_0092449C;
+    extern uint32_t mem_009242F4;
+    extern uint32_t mem_0092521C;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+
+typedef void (__thiscall *mfc_cstr_assign_t)(void* self, void* other);
+typedef const char* (__thiscall *mfc_cstr_getbuffer_t)(void* self, int min_buf_len);
+typedef void* (__thiscall *std_str_assign_t)(void* self, const char* s);
+typedef const char* (__thiscall *mfc_cstr_cstr_t)(void* self);
+typedef int (__thiscall *mfc_cstr_cmp_t)(void* self, const char* s);
+typedef void (__thiscall *mfc_cstr_dtor_t)(void* self);
+typedef int (__cdecl *sscanf_t)(const char* str, const char* fmt, ...);
+typedef void* (__thiscall *std_str_ctor_t)(void* self, const char* s);
+typedef void (__thiscall *std_str_dtor_t)(void* self);
+typedef void* (__thiscall *entry_vfunc2_t)(void* self, void* out_cstr);
+
+void __thiscall fn_006AE700(void* self, void* arg1) {
+    uint32_t type_id = lift_field<uint32_t>(self, 0x04);
+    void* target = lift_field<void*>(self, 0x08);
+    void* arg_cstr = &arg1;
+
+    auto mfc_cstr_cstr = reinterpret_cast<mfc_cstr_cstr_t>(mem_00924300);
+    auto mfc_cstr_cmp = reinterpret_cast<mfc_cstr_cmp_t>(mem_0092449C);
+    auto mfc_cstr_dtor = reinterpret_cast<mfc_cstr_dtor_t>(mem_009242F4);
+    auto sscanf_fn = reinterpret_cast<sscanf_t>(mem_0092521C);
+
+    switch (type_id) {
+        case 1: {
+            auto assign_fn = reinterpret_cast<mfc_cstr_assign_t>(mem_009244D4);
+            assign_fn(target, arg_cstr);
+            break;
+        }
+        case 2: {
+            auto get_buf = reinterpret_cast<mfc_cstr_getbuffer_t>(mem_00924558);
+            const char* buf = get_buf(arg_cstr, 0);
+            auto std_assign = reinterpret_cast<std_str_assign_t>(mem_00924FD4);
+            std_assign(target, buf);
+            break;
+        }
+        case 3: {
+            int32_t count = ext_0049AA40(self);
+            for (int32_t i = 0; i < count; ++i) {
+                void* entry = ext_006ADE30(self, i);
+                auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
+                uint32_t tmp_cstr = 0;
+                void* res = vfunc2(entry, &tmp_cstr);
+                const char* s = mfc_cstr_cstr(arg_cstr);
+                bool eq = (mfc_cstr_cmp(res, s) == 0);
+                mfc_cstr_dtor(&tmp_cstr);
+                if (eq) {
+                    void* matched = ext_006ADE30(self, i);
+                    uint32_t val = ext_006AD940(matched);
+                    *reinterpret_cast<uint8_t*>(target) = (val == 1) ? 1 : 0;
+                    break;
+                }
+            }
+            break;
+        }
+        case 4:
+        case 5: {
+            int32_t count = ext_0049AA40(self);
+            if (count == 0) {
+                if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) == 0) {
+                    *reinterpret_cast<uint32_t*>(target) = 0;
+                } else {
+                    const char* fmt = reinterpret_cast<const char*>(type_id == 4 ? 0x929f48 : 0x9720e8);
+                    sscanf_fn(mfc_cstr_cstr(arg_cstr), fmt, target);
+                }
+            } else if (count > 0) {
+                for (int32_t i = 0; i < count; ++i) {
+                    void* entry = ext_006ADE30(self, i);
+                    auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
+                    uint32_t tmp_cstr = 0;
+                    void* res = vfunc2(entry, &tmp_cstr);
+                    const char* s = mfc_cstr_cstr(arg_cstr);
+                    bool eq = (mfc_cstr_cmp(res, s) == 0);
+                    mfc_cstr_dtor(&tmp_cstr);
+                    if (eq) {
+                        void* matched = ext_006ADE30(self, i);
+                        *reinterpret_cast<uint32_t*>(target) = ext_006AD940(matched);
+                        break;
+                    }
+                }
+            }
+            break;
+        }
+        case 6: {
+            if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) != 0) {
+                sscanf_fn(mfc_cstr_cstr(arg_cstr), reinterpret_cast<const char*>(0x93c670), target);
+            } else {
+                *reinterpret_cast<double*>(target) = 0.0;
+            }
+            break;
+        }
+        case 7: {
+            if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) != 0) {
+                sscanf_fn(mfc_cstr_cstr(arg_cstr), reinterpret_cast<const char*>(0x9910e0), target);
+            } else {
+                *reinterpret_cast<float*>(target) = 0.0f;
+            }
+            break;
+        }
+        case 8: {
+            if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) != 0) {
+                sscanf_fn(mfc_cstr_cstr(arg_cstr), reinterpret_cast<const char*>(0x9910dc), target);
+            } else {
+                *reinterpret_cast<uint16_t*>(target) = 0;
+            }
+            break;
+        }
+        case 9: {
+            if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) != 0) {
+                sscanf_fn(mfc_cstr_cstr(arg_cstr), reinterpret_cast<const char*>(0x9910d8), target);
+            } else {
+                *reinterpret_cast<uint16_t*>(target) = 0;
+            }
+            break;
+        }
+        case 10: {
+            if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) != 0) {
+                sscanf_fn(mfc_cstr_cstr(arg_cstr), reinterpret_cast<const char*>(0x9910d4), target);
+            } else {
+                *reinterpret_cast<uint8_t*>(target) = 0;
+            }
+            break;
+        }
+        case 11: {
+            int32_t count = ext_0049AA40(self);
+            for (int32_t i = 0; i < count; ++i) {
+                void* entry = ext_006ADE30(self, i);
+                auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
+                uint32_t tmp_cstr = 0;
+                void* res = vfunc2(entry, &tmp_cstr);
+                int match = ext_00412CA0(res, arg_cstr);
+                mfc_cstr_dtor(&tmp_cstr);
+                if (static_cast<uint8_t>(match) != 0) {
+                    void* matched = ext_006ADE30(self, i);
+                    *reinterpret_cast<uint32_t*>(target) = ext_006AD940(matched);
+                    break;
+                }
+            }
+            uint8_t std_str[32];
+            auto str_ctor = reinterpret_cast<std_str_ctor_t>(mem_00924FE4);
+            auto str_dtor = reinterpret_cast<std_str_dtor_t>(mem_00924FF4);
+            str_ctor(std_str, mfc_cstr_cstr(arg_cstr));
+            uint32_t iter[2];
+            void* map_ptr = reinterpret_cast<uint8_t*>(self) + 0x0c;
+            ext_005A07A0(map_ptr, iter, std_str);
+            str_dtor(std_str);
+            uint32_t end_iter[2];
+            end_iter[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(map_ptr));
+            end_iter[1] = lift_field<uint32_t>(map_ptr, 0x04);
+            if (ext_0049AD40(iter, end_iter) != 0) {
+                void* node = ext_00673DD0(iter);
+                *reinterpret_cast<uint32_t*>(target) = lift_field<uint32_t>(node, 0x1c);
+            }
+            break;
+        }
+        default:
+            break;
+    }
+
+    mfc_cstr_dtor(arg_cstr);
+}
+} // namespace lift_006AE700
