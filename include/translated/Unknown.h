@@ -1753,6 +1753,7 @@ struct Unknown_Fields {
     // +0x60  BYTE                     flag  (evidence: 0x006B0E30, 0x006BA780) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t                  flag  (evidence: 0x006B7420, 0x006BA780) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t field_0x60 (sub-object range passed by address to fn_00442360; not dereferenced here)  (evidence: 0x00442430) // CONFLICT: multiple definitions at +0x60
+    // +0x60  RECT                     rect  (evidence: 0x004424E0) // CONFLICT: multiple definitions at +0x60
     // +0x60  std::string              str_0x60  (evidence: 0x0060CD40) // CONFLICT: multiple definitions at +0x60
     // +0x60  std::string              str_60  (evidence: 0x0054D220) // CONFLICT: multiple definitions at +0x60
     // +0x60  PtrVector                vec60  (evidence: 0x00608010) // CONFLICT: multiple definitions at +0x60

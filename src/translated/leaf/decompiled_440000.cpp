@@ -4826,3 +4826,57 @@ bool fn_0044E020(void* self) {
     return differs;
 }
 } // namespace lift_0044E020
+
+// [0x004424E0] sub_004424E0 (212 bytes)
+namespace lift_004424E0 {
+// Known callee 0x00442360: Unknown::intersectRangeAndPush_00442360 (Walks a 4-byte-element iterator range, intersects each element's rect (+0x64..+0x6C) with the argument rect, and pushes the element into the target container (arg2) when the intersection is non-empty.)
+extern void ext_00442360(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+// @name Unknown::intersectAndTestLastElement
+// @class Unknown
+// @summary Collects range elements intersecting self+0x60 via ext_00442360, then returns false if the last element equals self (and releases the range buffer), true otherwise.
+// @field Unknown +0x60 RECT rect
+//
+// Note: the original SEH frame setup/teardown (push of handler 0x87ba98 and
+// writes to fs:[0]) is omitted; it has no effect on the normal return path.
+bool fn_004424E0(void* self) {
+    auto u32 = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    auto invalid_param = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    // Container: [0] = cursor, [1] = range begin, [2] = range end.
+    uint32_t c[4] = {0, 0, 0, 0};
+
+    ext_00442360(self, u32(reinterpret_cast<uint8_t*>(self) + 0x60), u32(c));
+
+    uint32_t begin = c[1];
+    uint32_t end = c[2];
+    if (begin > end) {
+        invalid_param();
+    }
+
+    c[0] = end;
+    uint32_t last = end - 4;
+    if (!(last <= end && last >= begin)) {
+        invalid_param();
+    }
+    if (!(last < c[2])) {
+        invalid_param();
+    }
+
+    const bool lastEqualsSelf =
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last)) == u32(self);
+
+    if (begin != 0) {
+        ext_006A5C5C(begin);
+    }
+    return !lastEqualsSelf;
+}
+} // namespace lift_004424E0
