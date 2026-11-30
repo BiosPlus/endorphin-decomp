@@ -7620,3 +7620,134 @@ void __stdcall fn_00573550(void* self, uint32_t a2) {
     ext_004026E0(&vec);
 }
 } // namespace lift_00573550
+
+// [0x0057AE30]
+namespace lift_0057AE30 {
+struct VectorIterator {
+    void* container;
+    void* ptr;
+};
+
+extern uint32_t mem_00928B5D;
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_009251EC;
+
+uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+VectorIterator* __thiscall ext_00577DE0(void* self, VectorIterator* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+VectorIterator* __thiscall ext_0057A770(void* self, VectorIterator* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+
+namespace {
+
+using StringAssignFn = void*(__thiscall*)(void*, const char*);
+using InvalidParamFn = void(__cdecl*)();
+using MemmoveSFn = int(__cdecl*)(void*, uint32_t, const void*, uint32_t);
+
+inline void call_invalid_param() {
+    reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+inline void clear_pod_vector(void* self, size_t first_off, size_t last_off) {
+    uint32_t last = lift_field<uint32_t>(self, last_off);
+    if (lift_field<uint32_t>(self, first_off) > last) {
+        call_invalid_param();
+    }
+    uint32_t first = lift_field<uint32_t>(self, first_off);
+    if (first > lift_field<uint32_t>(self, last_off)) {
+        call_invalid_param();
+    }
+    if (first != last) {
+        int32_t diff = static_cast<int32_t>(lift_field<uint32_t>(self, last_off) - last);
+        uint32_t new_last = first + static_cast<uint32_t>(diff);
+        if (diff > 0) {
+            auto memmove_s_fn = reinterpret_cast<MemmoveSFn>(static_cast<uintptr_t>(mem_009251EC));
+            memmove_s_fn(reinterpret_cast<void*>(static_cast<uintptr_t>(first)),
+                         static_cast<uint32_t>(diff),
+                         reinterpret_cast<const void*>(static_cast<uintptr_t>(last)),
+                         static_cast<uint32_t>(diff));
+        }
+        lift_field<uint32_t>(self, last_off) = new_last;
+    }
+}
+
+} // namespace
+
+// @name Unknown::resetState
+// @class Unknown
+// @summary Resets string, scalar fields, and seven vector containers on the object.
+// @field Unknown +0x46c std::string field_0x46c
+// @field Unknown +0x488 int32_t field_0x488
+// @field Unknown +0x48c void* field_0x48c
+// @field Unknown +0x69a int16_t field_0x69a
+// @field Unknown +0x69c int16_t field_0x69c
+// @field Unknown +0x6a0 void* field_0x6a0
+// @field Unknown +0x6b0 float field_0x6b0
+// @field Unknown +0x6b4 void* field_0x6b4
+// @field Unknown +0x6c8 uint32_t field_0x6c8
+// @field Unknown +0x6cc uint32_t field_0x6cc
+// @field Unknown +0x6d8 uint32_t field_0x6d8
+// @field Unknown +0x6dc uint32_t field_0x6dc
+// @field Unknown +0x6e8 uint32_t field_0x6e8
+// @field Unknown +0x6ec uint32_t field_0x6ec
+// @field Unknown +0x6f8 uint32_t field_0x6f8
+// @field Unknown +0x6fc uint32_t field_0x6fc
+// @field Unknown +0x704 uint32_t field_0x704
+void __thiscall fn_0057AE30(void* self) {
+    auto string_assign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FD4));
+    string_assign(&lift_field<uint8_t>(self, 0x46c), reinterpret_cast<const char*>(&mem_00928B5D));
+
+    lift_field<int32_t>(self, 0x488) = -1;
+
+    uint32_t sret_pair[2] = {0, 0};
+    void* vec1 = &lift_field<uint8_t>(self, 0x48c);
+    uint32_t vec1_last = lift_field<uint32_t>(vec1, 0x8);
+    if (lift_field<uint32_t>(vec1, 0x4) > vec1_last) {
+        call_invalid_param();
+    }
+    uint32_t vec1_first = lift_field<uint32_t>(vec1, 0x4);
+    if (vec1_first > lift_field<uint32_t>(vec1, 0x8)) {
+        call_invalid_param();
+    }
+    ext_00406510(vec1,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)),
+                 vec1_first,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)),
+                 vec1_last);
+
+    lift_field<int16_t>(self, 0x69a) = -1;
+    lift_field<int16_t>(self, 0x69c) = -1;
+
+    VectorIterator iter_tmp{};
+    void* vec2 = &lift_field<uint8_t>(self, 0x6a0);
+    void* vec2_last = lift_field<void*>(vec2, 0x8);
+    if (lift_field<uintptr_t>(vec2, 0x4) > reinterpret_cast<uintptr_t>(vec2_last)) {
+        call_invalid_param();
+    }
+    void* vec2_first = lift_field<void*>(vec2, 0x4);
+    if (reinterpret_cast<uintptr_t>(vec2_first) > lift_field<uintptr_t>(vec2, 0x8)) {
+        call_invalid_param();
+    }
+    ext_00577DE0(vec2, &iter_tmp, vec2, vec2_first, vec2, vec2_last);
+
+    lift_field<float>(self, 0x6b0) = 0.0f;
+
+    void* vec3 = &lift_field<uint8_t>(self, 0x6b4);
+    void* vec3_last = lift_field<void*>(vec3, 0x8);
+    if (lift_field<uintptr_t>(vec3, 0x4) > reinterpret_cast<uintptr_t>(vec3_last)) {
+        call_invalid_param();
+    }
+    void* vec3_first = lift_field<void*>(vec3, 0x4);
+    if (reinterpret_cast<uintptr_t>(vec3_first) > lift_field<uintptr_t>(vec3, 0x8)) {
+        call_invalid_param();
+    }
+    ext_0057A770(vec3, &iter_tmp, vec3, vec3_first, vec3, vec3_last);
+
+    clear_pod_vector(self, 0x6c8, 0x6cc);
+    clear_pod_vector(self, 0x6d8, 0x6dc);
+    clear_pod_vector(self, 0x6e8, 0x6ec);
+    clear_pod_vector(self, 0x6f8, 0x6fc);
+
+    lift_field<uint32_t>(self, 0x704) = 0;
+}
+} // namespace lift_0057AE30
