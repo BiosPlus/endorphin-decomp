@@ -7822,3 +7822,29 @@ extern void __thiscall fn_0044FF40(void* self) {
     ext_0044F780(self);
 }
 } // namespace lift_0044FF40
+
+// [0x0044A0D0] sub_0044A0D0 (28 bytes)
+namespace lift_0044A0D0 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00469AC0: Unknown::buildAndDispatch_00469AC0 (Builds two MSVC std::string keys, resolves a dispatch target, and invokes virtual slot 9 on the object fields at +0x1c and +0x20 with each resolved c_str().)
+extern void ext_00469AC0(void* self);
+
+// @name Unknown::dispatchViaField0E0_0044A0D0
+// @class Unknown
+// @summary Loads the object pointer at +0xE0 and tail-dispatches through its vtable slot at +0x1B8; the trailing path calls ext_00468180 and tail-jumps to ext_00469AC0 with the returned value as this.
+// @field Unknown +0xE0 void* dispatchTarget
+void fn_0044A0D0(void* self) {
+    auto* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xE0);
+    auto* vtbl = *reinterpret_cast<void***>(obj);
+    using SlotFn = void(__thiscall*)(void*);
+    auto slot = reinterpret_cast<SlotFn>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x1B8));
+    slot(obj);
+}
+
+// Alternate entry at 0x0044A0E0 (same 28-byte block).
+void fn_0044A0E0_tail(void) {
+    int32_t v = ext_00468180();
+    ext_00469AC0(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
+}
+} // namespace lift_0044A0D0

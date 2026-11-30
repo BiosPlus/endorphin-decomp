@@ -3300,6 +3300,7 @@ struct Unknown_Fields {
     // +0xDD  uint8_t                  field_0xdd  (evidence: 0x006B4FF0, 0x00714990, 0x007149E0) // CONFLICT: multiple definitions at +0xDD
     // +0xDE  uint8_t                  field_0xde  (evidence: 0x006B4FF0, 0x007149E0)
     // +0xE0  uint32_t                 counter_0xe0  (evidence: 0x0053F990) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  void*                    dispatchTarget  (evidence: 0x0044A0D0) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 field_0x0e0  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 field_0xE0  (evidence: 0x0049FF90, 0x0055B990, 0x006EA030, 0x006F93E0, 0x0070FB00, 0x0072B750) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00448460, 0x0045AD80, 0x00586D00, 0x006BBE90, 0x006C1350, 0x006C1580, 0x006C25E0, 0x00714ED0, 0x007152D0, 0x0072D520) // CONFLICT: multiple definitions at +0xE0
