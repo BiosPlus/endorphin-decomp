@@ -6187,3 +6187,52 @@ void __thiscall sub_00472BA0(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_00472BA0
+
+// [0x00472EB0]
+namespace lift_00472EB0 {
+extern void ext_0046F920(void* self);
+extern void ext_00472350(void* self);
+extern void ext_00472BA0(void* self);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern uint8_t mem_00AD89B1;
+
+// @name sub_00472EB0
+// @summary Acquires lock from field_0x30, calls vfunc_0 on embedded field_0x248, dispatches vfunc_0x154 or vfunc_0x158 on field_0x30 based on field_0x294, updates bounds and state at +0x290, and returns the result.
+// @field Object +0x30 void* field_0x30
+// @field Object +0x248 void* field_0x248
+// @field Object +0x290 uint8_t field_0x290
+// @field Object +0x294 uint8_t field_0x294
+uint8_t fn_00472EB0(void* self) {
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void** vtable30 = *reinterpret_cast<void***>(obj30);
+    using GetLockFn = void* (__thiscall*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vtable30[0x1d8 / 4])(obj30);
+
+    ext_0065C640(lock);
+
+    void* obj248 = reinterpret_cast<uint8_t*>(self) + 0x248;
+    void** vtable248 = *reinterpret_cast<void***>(obj248);
+    using CheckFn = uint8_t (__thiscall*)(void*);
+    uint8_t result = reinterpret_cast<CheckFn>(vtable248[0])(obj248);
+
+    obj30 = lift_field<void*>(self, 0x30);
+    vtable30 = *reinterpret_cast<void***>(obj30);
+    if (lift_field<uint8_t>(self, 0x294) != 0) {
+        using Fn154 = void (__thiscall*)(void*);
+        reinterpret_cast<Fn154>(vtable30[0x154 / 4])(obj30);
+    } else {
+        using Fn158 = void (__thiscall*)(void*, uint32_t);
+        reinterpret_cast<Fn158>(vtable30[0x158 / 4])(obj30, static_cast<uint32_t>(mem_00AD89B1));
+    }
+
+    ext_0065C650(lock);
+    ext_00472BA0(self);
+    lift_field<uint8_t>(self, 0x290) = result;
+    ext_0046F920(self);
+    if (lift_field<uint8_t>(self, 0x290) == 0) {
+        ext_00472350(self);
+    }
+    return result;
+}
+} // namespace lift_00472EB0
