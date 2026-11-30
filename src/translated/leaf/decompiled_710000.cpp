@@ -7015,3 +7015,24 @@ extern uint8_t __thiscall fn_0071E750(void* self, void* item) {
     return (r0 != 0 || r1 != 0 || r2 != 0) ? 1 : 0;
 }
 } // namespace lift_0071E750
+
+// [0x00717890]
+namespace lift_00717890 {
+// @name Mat44d::multiplyAffineAssign_00717890
+// @class Mat44d
+// @summary Multiplies this 4x4 double matrix by b into a temporary via Mat44d::mulAffine, then passes the temporary to ext_00715E10 on out, and returns out.
+
+extern void* __thiscall ext_00714570(void* self);
+extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
+extern void __thiscall ext_00715E10(void* self, void* src);
+extern void __cdecl ext_006D80A0(void);
+
+void* __thiscall fn_00717890(void* self, void* out, const double* b) {
+    double tmp[16];
+    ext_00714570(tmp);
+    ext_006C3FB0(tmp, static_cast<const double*>(self), b);
+    ext_00715E10(out, tmp);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_00717890
