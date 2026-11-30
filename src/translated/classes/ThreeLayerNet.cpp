@@ -65,3 +65,34 @@ void* fn_005227C0(void* self, uint32_t arg1, void* arg2) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(arg1));
 }
 } // namespace lift_005227C0
+
+// [0x00523580]
+namespace lift_00523580 {
+extern void ext_00514A70(void* self, uint32_t n, uint32_t value, uint32_t extra);
+extern void ext_00524C10(void* self, void* obj);
+extern void ext_0053F5F0(void* out, void* val);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t mem_00A9F32C;
+extern uint32_t mem_00A9F844;
+
+// @name ThreeLayerNet::vfunc_21
+// @class ThreeLayerNet
+// @summary Loads from obj, looks up a named int property into +0xC4 and refills the +0xCC array, then calls vslot 0x5C.
+// @field ThreeLayerNet +0xC4 uint32_t field_0xC4
+// @field ThreeLayerNet +0xCC uint32_t field_0xCC
+void fn_00523580(void* self, void* obj) {
+    ext_00524C10(self, obj);
+    uint32_t item = ext_0063F530(obj, mem_00A9F32C, 0, 1);
+    if (item == 0x00B53A34 || item == 0x00B53B30 || item == 0x00B53AB0 ||
+        item == 0x00B53A70 || item == 0x00B53AF0) {
+        item = 0x00B53B30;
+    }
+    uint32_t local = ext_0063EFE0(reinterpret_cast<void*>(item), mem_00A9F844);
+    void* p = reinterpret_cast<uint8_t*>(self) + 0xC4;
+    ext_0053F5F0(p, &local);
+    ext_00514A70(reinterpret_cast<uint8_t*>(self) + 0xCC, lift_field<uint32_t>(self, 0xC4), 0, local);
+    void** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vt[0x5C / 4])(self, 0);
+}
+} // namespace lift_00523580
