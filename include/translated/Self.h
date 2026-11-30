@@ -23,6 +23,7 @@ struct Self_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00402970, 0x00406FC0, 0x00448BF0, 0x00455D80, 0x004CDE30, 0x005D9F90, 0x0062B800, 0x00676780, 0x006767D0, 0x00799040) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00427550, 0x00427BF0, 0x00532C30, 0x00540720, 0x0063E050, 0x0068EA00, 0x006E6D70, 0x006E7000, 0x006E8440, 0x006E86F0, 0x0072C0B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 flags  (evidence: 0x00494100) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 mode  (evidence: 0x00492610) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              name  (evidence: 0x004FDAA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    node  (evidence: 0x007ADDF0, 0x007ADEC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr  (evidence: 0x007AD5E0, 0x007AD660) // CONFLICT: multiple definitions at +0x0
@@ -91,6 +92,7 @@ struct Self_Fields {
     // +0x8   void*                    list_container  (evidence: 0x00662210) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    lock  (evidence: 0x0067A670, 0x0067AE20) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    rootAncestor  (evidence: 0x00494100) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    targetObj  (evidence: 0x00492610) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 tree0_size  (evidence: 0x004AEB60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                vec0_last  (evidence: 0x005B4980) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                vec_begin  (evidence: 0x00567070) // CONFLICT: multiple definitions at +0x8
@@ -145,6 +147,7 @@ struct Self_Fields {
     // +0x14  void*                    field_0x14  (evidence: 0x00469410, 0x0048F590, 0x007B1FA0, 0x007BD640) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    listener  (evidence: 0x0048FC70) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 map2_vtable  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  std::string              suffixStr  (evidence: 0x00492610) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    tree1_head  (evidence: 0x004AEB60) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t**                vec_begin  (evidence: 0x005084E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    vec_proxy  (evidence: 0x00567100) // CONFLICT: multiple definitions at +0x14

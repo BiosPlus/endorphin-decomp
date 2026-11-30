@@ -7715,3 +7715,83 @@ extern float* __thiscall fn_00498C50(void* self, float* out, const float* pt) {
     return out;
 }
 } // namespace lift_00498C50
+
+// [0x00492610]
+namespace lift_00492610 {
+// @name updateStatusDisplay_00492610
+// @summary Updates a status/display object at global+0x258 based on mode in field_0x0 (0=reset, 1=status message, 2=custom string).
+// @field Self +0x0 uint32_t mode
+// @field Self +0x8 void* targetObj
+// @field Self +0x14 std::string suffixStr
+
+
+extern void* __thiscall ext_00584A10(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern uint32_t __thiscall ext_00493F60(void** self, uint32_t arg);
+extern int32_t __thiscall ext_00493FF0(void** slot, uint32_t arg);
+extern void* __thiscall ext_00493EE0(void* ecx);
+extern bool __thiscall ext_004925D0(void* self, uint32_t mode);
+extern void __thiscall ext_00493F80(uint8_t* self);
+
+extern const char mem_00928B5D[];
+extern uint8_t mem_00ADB4DC[];
+extern uint8_t mem_00ADB824[];
+extern uint8_t mem_00ADB840[];
+extern uint8_t mem_00ADB85C[];
+
+extern void* (__cdecl* mem_00924FD0)(void* retbuf, const void* lhs, const void* rhs);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
+extern bool (__cdecl* mem_00924FC8)(const void* lhs, const char* rhs);
+
+void __thiscall fn_00492610(uint8_t* self) {
+    uint32_t mode = lift_field<uint32_t>(self, 0x0);
+    if (mode == 0) {
+        uint8_t* g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493F80(g + 0x258);
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493FF0(reinterpret_cast<void**>(g + 0x258), 0);
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493EE0(g + 0x258);
+    } else if (mode == 1) {
+        alignas(4) uint8_t msg[32];
+        alignas(4) uint8_t tmp[32];
+        mem_00924FE4(msg, mem_00928B5D);
+        if (ext_004925D0(self, 0)) {
+            mem_00924FDC(msg, mem_00ADB824);
+        } else if (ext_004925D0(self, 1)) {
+            mem_00924FDC(msg, mem_00ADB840);
+        }
+        const void* suffix = self + 0x14;
+        if (mem_00924FC8(suffix, mem_00928B5D)) {
+            mem_00924FD0(tmp, msg, suffix);
+            mem_00924FDC(msg, tmp);
+            mem_00924FF4(tmp);
+        } else {
+            mem_00924FD0(tmp, msg, mem_00ADB85C);
+            mem_00924FDC(msg, tmp);
+            mem_00924FF4(tmp);
+        }
+        uint8_t* g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493F60(reinterpret_cast<void**>(g + 0x258), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(msg)));
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493FF0(reinterpret_cast<void**>(g + 0x258), 1);
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493EE0(g + 0x258);
+        mem_00924FF4(msg);
+    } else if (mode == 2) {
+        alignas(4) uint8_t msg[32];
+        uint8_t* obj = lift_field<uint8_t*>(self, 0x8);
+        void* s = ext_00584A10(obj + 0x4);
+        mem_00924FD0(msg, mem_00ADB4DC, s);
+        uint8_t* g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493F60(reinterpret_cast<void**>(g + 0x258), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(msg)));
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493FF0(reinterpret_cast<void**>(g + 0x258), 0);
+        g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00493EE0(g + 0x258);
+        mem_00924FF4(msg);
+    }
+}
+} // namespace lift_00492610
