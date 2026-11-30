@@ -9,8 +9,10 @@
 namespace lifted_layout {
 struct RangeRecord_Fields {
     // +0x0   int32                    maxWithLimitA  (evidence: 0x00441AC0)
-    // +0x4   int32                    counterInc  (evidence: 0x00441AC0)
-    // +0x8   int32                    minWithB  (evidence: 0x00441AC0)
+    // +0x4   int32                    counterInc  (evidence: 0x00441AC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00459920) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00459920) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32                    minWithB  (evidence: 0x00441AC0) // CONFLICT: multiple definitions at +0x8
     // +0xC   int32                    counterDec  (evidence: 0x00441AC0)
     // +0x10  int32                    maxWithLimitA2  (evidence: 0x00441AC0)
     // +0x14  int32                    valueB  (evidence: 0x00441AC0)

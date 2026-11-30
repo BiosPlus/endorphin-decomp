@@ -4368,3 +4368,99 @@ void fn_00457460(void* self, uint32_t arg1, uint32_t arg2) {
     reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(method)(self, arg2, field_f4);
 }
 } // namespace lift_00457460
+
+// [0x00459920]
+namespace lift_00459920 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00468660: sub_00468660 (Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).)
+extern uint32_t ext_00468660(void* self);
+// Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264.)
+extern void ext_006A6172(void* self, int32_t* out, uint32_t fmt);
+// Known callee 0x0041A790: Unknown::getOrInsertValue_0041A790 (Looks up a key derived from three args in the tree; if absent, allocates an 8-byte object, constructs it from the args, inserts it under the key, then notifies the arg1 owner with the resulting value.)
+extern uint32_t ext_0041A790(void* self, uint32_t owner, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641.)
+extern void ext_006A610C(void* self, uint32_t value);
+// Constant double at 0x0092BD70 (low dword mem_0092BD70, high dword at +4).
+extern int mem_0092BD70;
+// IAT slot for GDI32!Polyline.
+extern int mem_009240A4;
+
+namespace {
+
+inline uint8_t* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+using PolylineFn = int(__stdcall*)(void* hdc, const POINT* pts, int count);
+using CountFn = int32_t(__thiscall*)(void* self);
+
+} // namespace
+
+// @name Unknown::strokeClampedRangeOutline_00459920
+// @class Unknown
+// @summary Gets a count from a vtable call on a global object; if positive, maps the range endpoints through the subobject's linear transform (double math, round-to-nearest), clamps them, then calls the MFC thunks to compute a value and a tree-lookup, and strokes a 4-point polyline on the owner's DC.
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 int32_t field_0x28
+// @field Subobject +0xfc int32_t field_0xfc
+// @field Subobject +0x110 double field_0x110
+// @field Subobject +0x118 double field_0x118
+// @field Subobject +0x120 double field_0x120
+// @field Subobject +0x1b4 uint8_t field_0x1b4
+// @field Unknown +0x04 uint32_t field_0x04
+// @field RangeRecord +0x04 int32_t field_0x04
+// @field RangeRecord +0x08 int32_t field_0x08
+void fn_00459920(void* self, uint32_t owner, uint32_t rec) {
+    // Object from the global int; query its count via vtable slot +0xA0.
+    const uint32_t obj = ext_00468660(guest_ptr(static_cast<uint32_t>(ext_00468180())));
+    const void* vtbl = guest_ptr(lift_field<uint32_t>(guest_ptr(obj), 0));
+    const uint32_t slot = lift_field<uint32_t>(vtbl, 0xa0);
+    const int32_t count = reinterpret_cast<CountFn>(static_cast<uintptr_t>(slot))(guest_ptr(obj));
+    if (count <= 0) {
+        return;
+    }
+
+    uint8_t* const sub = guest_ptr(lift_field<uint32_t>(self, 0x24));
+    const double bias = *reinterpret_cast<const double*>(&mem_0092BD70);
+    const double f110 = lift_field<double>(sub, 0x110);
+    const double f118 = lift_field<double>(sub, 0x118);
+    const double f120 = lift_field<double>(sub, 0x120);
+    const int32_t lim = lift_field<int32_t>(sub, 0xfc);
+
+    // First endpoint: (count - 1) mapped through the transform, rounded to nearest.
+    const int32_t hi = static_cast<int32_t>(
+        std::nearbyint((static_cast<double>(count - 1) - f110) * f120 + f118 + bias));
+    if (hi <= lim) {
+        return;
+    }
+    const int32_t rec8 = lift_field<int32_t>(guest_ptr(rec), 0x08);
+    const int32_t a1 = std::min(hi, rec8);
+
+    // Second endpoint: transform of 0, clamped below by the subobject limit.
+    const int32_t lo = static_cast<int32_t>(
+        std::nearbyint((0.0 - f110) * f120 + f118 + bias));
+    const int32_t b = std::max(lo, lim);
+
+    const int32_t n4 = lift_field<int32_t>(guest_ptr(rec), 0x04);
+    const int32_t val = lift_field<int32_t>(self, 0x28) + n4;
+
+    int32_t out = b;
+    ext_006A6172(guest_ptr(owner), &out, 0x00897E7Bu);
+    const int32_t o1 = out;
+
+    const uint32_t e = ext_0041A790(guest_ptr(lift_field<uint32_t>(self, 0x24)) + 0x1b4,
+                                   owner, 0x00AEAEAEu, 1u, 0u);
+
+    const uint32_t hdc = lift_field<uint32_t>(guest_ptr(owner), 0x04);
+    POINT pts[4] = {
+        {static_cast<LONG>(o1), static_cast<LONG>(val - 1)},
+        {static_cast<LONG>(o1), static_cast<LONG>(n4)},
+        {static_cast<LONG>(a1), static_cast<LONG>(n4)},
+        {static_cast<LONG>(a1), static_cast<LONG>(val - 1)},
+    };
+    (*reinterpret_cast<PolylineFn*>(&mem_009240A4))(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(hdc)), pts, 4);
+
+    ext_006A610C(guest_ptr(owner), e);
+}
+} // namespace lift_00459920

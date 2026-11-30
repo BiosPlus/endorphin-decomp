@@ -18,6 +18,11 @@ struct Subobject_Fields {
     // +0x24  uint32_t                 begin  (evidence: 0x004AECC0)
     // +0x28  uint32_t                 end  (evidence: 0x004AECC0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00711D70, 0x007155B0) // CONFLICT: multiple definitions at +0x28
+    // +0xFC  int32_t                  field_0xfc  (evidence: 0x00459920)
+    // +0x110 double                   field_0x110  (evidence: 0x00459920)
+    // +0x118 double                   field_0x118  (evidence: 0x00459920)
+    // +0x120 double                   field_0x120  (evidence: 0x00459920)
     // +0x138 float field_0x138 (divisor read through the pointer at self+0x04)  (evidence: 0x00661A40)
+    // +0x1B4 uint8_t                  field_0x1b4  (evidence: 0x00459920)
 };
 } // namespace lifted_layout
