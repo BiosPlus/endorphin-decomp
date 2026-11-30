@@ -75,8 +75,10 @@ void fn_00800EC0(void* self, int32_t dim, void* cursor, uint32_t arg3) {
     lift_field<uint32_t>(self, 0x30) = ext_007D9680(cursor, align16(blk) * 4, mem_0099EE78, arg3);
 }
 } // namespace lift_00800EC0
+#include <cmath>
+#include <cstring>
 
-// [0x00801380]
+#include <cstring>
 namespace lift_00801380 {
 // @name keaMatrix_pcSparse_SSE::vfunc_5
 // @class keaMatrix_pcSparse_SSE
@@ -722,3 +724,198 @@ void __thiscall fn_00801840(
     }
 }
 } // namespace lift_00801840
+
+// [0x00801C70]
+namespace lift_00801C70 {
+// @name keaMatrix_pcSparse_SSE::vfunc_3
+// @class keaMatrix_pcSparse_SSE
+// @summary Performs in-place 4x4 block-sparse Cholesky factorization (LL^T) using SSE.
+// @field keaMatrix_pcSparse_SSE +0x14 int32_t m_numBlocks
+// @field keaMatrix_pcSparse_SSE +0x18 float* m_invDiag
+// @field keaMatrix_pcSparse_SSE +0x20 float** m_blocks
+// @field keaMatrix_pcSparse_SSE +0x28 uint8_t* m_poolPtr
+// @field keaMatrix_pcSparse_SSE +0x2C int32_t* m_colEnd
+// @field keaMatrix_pcSparse_SSE +0x30 int32_t* m_colStart
+
+
+static float inv_sqrt_or_nan(float x) {
+    if (x == 0.0f) {
+        uint32_t nan_bits = 0xFFC00000u;
+        float nan_val;
+        std::memcpy(&nan_val, &nan_bits, sizeof(nan_val));
+        return nan_val;
+    }
+    return 1.0f / std::sqrt(x);
+}
+
+void __thiscall fn_00801C70(void* self) {
+    int32_t n = lift_field<int32_t>(self, 0x14);
+    if (n <= 0) {
+        return;
+    }
+
+    int32_t rowOffset = 0;
+    int32_t diagByteOffset = 0;
+
+    for (int32_t i = 0; i < n; ++i) {
+        int32_t* colStart = lift_field<int32_t*>(self, 0x30);
+        int32_t kStart = colStart[i];
+        float** blocks = lift_field<float**>(self, 0x20);
+
+        int32_t count = i - kStart;
+        int32_t idx = rowOffset + kStart;
+
+        __m128 acc0 = _mm_setzero_ps();
+        __m128 acc1 = _mm_setzero_ps();
+        __m128 acc2 = _mm_setzero_ps();
+        __m128 acc3 = _mm_setzero_ps();
+
+        for (int32_t k = 0; k < count; ++k, ++idx) {
+            float* blk = blocks[idx];
+            if (blk != nullptr) {
+                for (int c = 0; c < 4; ++c) {
+                    __m128 v = _mm_load_ps(blk + c * 4);
+                    acc0 = _mm_add_ps(acc0, _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), v));
+                    acc1 = _mm_add_ps(acc1, _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), v));
+                    acc2 = _mm_add_ps(acc2, _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), v));
+                    acc3 = _mm_add_ps(acc3, _mm_mul_ps(_mm_shuffle_ps(v, v, 0xFF), v));
+                }
+            }
+        }
+
+        float* diagBlk = blocks[idx];
+
+        __m128 r0 = _mm_sub_ps(_mm_load_ps(diagBlk + 0), acc0);
+        float d0;
+        _mm_store_ss(&d0, r0);
+        __m128 vInv0 = _mm_set1_ps(inv_sqrt_or_nan(d0));
+        r0 = _mm_mul_ps(r0, vInv0);
+        _mm_store_ps(diagBlk + 0, r0);
+
+        acc2 = _mm_add_ps(acc2, _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xAA), r0));
+        acc3 = _mm_add_ps(acc3, _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xFF), r0));
+        acc1 = _mm_add_ps(acc1, _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x55), r0));
+
+        __m128 r1 = _mm_sub_ps(_mm_load_ps(diagBlk + 4), acc1);
+        float d1 = _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55));
+        __m128 vInv1 = _mm_set1_ps(inv_sqrt_or_nan(d1));
+        r1 = _mm_mul_ps(r1, vInv1);
+
+        __m128 tmp0 = _mm_unpacklo_ps(r0, r1);
+        __m128 col1 = _mm_movehl_ps(r1, tmp0);
+        __m128 hi01 = _mm_unpackhi_ps(r0, col1);
+        _mm_store_ps(diagBlk + 4, col1);
+
+        acc3 = _mm_add_ps(acc3, _mm_mul_ps(_mm_shuffle_ps(col1, col1, 0xFF), col1));
+        acc2 = _mm_add_ps(acc2, _mm_mul_ps(_mm_shuffle_ps(col1, col1, 0xAA), col1));
+
+        __m128 r2 = _mm_sub_ps(_mm_load_ps(diagBlk + 8), acc2);
+        float d2 = _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xAA));
+        __m128 vInv2 = _mm_set1_ps(inv_sqrt_or_nan(d2));
+        r2 = _mm_mul_ps(r2, vInv2);
+
+        __m128 col2 = _mm_shuffle_ps(hi01, r2, 0xE4);
+        _mm_store_ps(diagBlk + 8, col2);
+
+        acc3 = _mm_add_ps(acc3, _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0xFF), col2));
+        __m128 hi2 = _mm_shuffle_ps(hi01, col2, 0xEE);
+
+        __m128 r3 = _mm_sub_ps(_mm_load_ps(diagBlk + 12), acc3);
+        float d3 = _mm_cvtss_f32(_mm_shuffle_ps(r3, r3, 0xFF));
+        __m128 vInv3 = _mm_set1_ps(inv_sqrt_or_nan(d3));
+        r3 = _mm_mul_ps(r3, vInv3);
+
+        __m128 hi3 = _mm_unpackhi_ps(hi2, r3);
+        __m128 col3 = _mm_shuffle_ps(hi2, hi3, 0xE4);
+        _mm_store_ps(diagBlk + 12, col3);
+
+        __m128 inv01 = _mm_movelh_ps(vInv0, vInv1);
+        __m128 inv23 = _mm_movehl_ps(vInv3, vInv2);
+        __m128 invDiagVec = _mm_shuffle_ps(inv01, inv23, 0xCC);
+        uint8_t* invDiagBase = lift_field<uint8_t*>(self, 0x18);
+        _mm_store_ps(reinterpret_cast<float*>(invDiagBase + diagByteOffset), invDiagVec);
+
+        int32_t colOffset = rowOffset + n;
+        int32_t* colEnd = lift_field<int32_t*>(self, 0x2C);
+        int32_t jEnd = colEnd[i];
+
+        for (int32_t j = i + 1; j <= jEnd; ++j, colOffset += n) {
+            int32_t* colStartJ = lift_field<int32_t*>(self, 0x30);
+            int32_t kStartJ = colStartJ[j];
+            if (kStartJ > i) {
+                continue;
+            }
+
+            float** blks = lift_field<float**>(self, 0x20);
+            int32_t cnt = i - kStartJ;
+            int32_t idxI = rowOffset + kStartJ;
+            int32_t idxJ = colOffset + kStartJ;
+
+            __m128 s0 = _mm_setzero_ps();
+            __m128 s1 = _mm_setzero_ps();
+            __m128 s2 = _mm_setzero_ps();
+            __m128 s3 = _mm_setzero_ps();
+
+            for (int32_t k = 0; k < cnt; ++k, ++idxI, ++idxJ) {
+                float* bI = blks[idxI];
+                float* bJ = blks[idxJ];
+                if (bI != nullptr && bJ != nullptr) {
+                    for (int c = 0; c < 4; ++c) {
+                        __m128 vI = _mm_load_ps(bI + c * 4);
+                        __m128 vJ = _mm_load_ps(bJ + c * 4);
+                        s0 = _mm_add_ps(s0, _mm_mul_ps(_mm_shuffle_ps(vI, vI, 0x00), vJ));
+                        s1 = _mm_add_ps(s1, _mm_mul_ps(_mm_shuffle_ps(vI, vI, 0x55), vJ));
+                        s2 = _mm_add_ps(s2, _mm_mul_ps(_mm_shuffle_ps(vI, vI, 0xAA), vJ));
+                        s3 = _mm_add_ps(s3, _mm_mul_ps(_mm_shuffle_ps(vI, vI, 0xFF), vJ));
+                    }
+                }
+            }
+
+            float* bI = blks[idxI];
+            float* bJ = blks[idxJ];
+            uint8_t* invBase = lift_field<uint8_t*>(self, 0x18);
+            __m128 invD = _mm_load_ps(reinterpret_cast<float*>(invBase + diagByteOffset));
+
+            bool allocated = (bJ == nullptr);
+            if (allocated) {
+                uint8_t* pool = lift_field<uint8_t*>(self, 0x28);
+                bJ = reinterpret_cast<float*>(pool);
+                lift_field<uint8_t*>(self, 0x28) = pool + 0x40;
+                blks[idxJ] = bJ;
+            }
+
+            __m128 zero = _mm_setzero_ps();
+            __m128 src0 = allocated ? zero : _mm_load_ps(bJ + 0);
+            __m128 out0 = _mm_mul_ps(_mm_sub_ps(src0, s0), _mm_shuffle_ps(invD, invD, 0x00));
+            _mm_store_ps(bJ + 0, out0);
+
+            __m128 bi0 = _mm_load_ps(bI + 0);
+            __m128 t2 = _mm_add_ps(s2, _mm_mul_ps(_mm_shuffle_ps(bi0, bi0, 0xAA), out0));
+            __m128 t3 = _mm_add_ps(s3, _mm_mul_ps(_mm_shuffle_ps(bi0, bi0, 0xFF), out0));
+            __m128 t1 = _mm_add_ps(s1, _mm_mul_ps(_mm_shuffle_ps(bi0, bi0, 0x55), out0));
+
+            __m128 src1 = allocated ? zero : _mm_load_ps(bJ + 4);
+            __m128 out1 = _mm_mul_ps(_mm_sub_ps(src1, t1), _mm_shuffle_ps(invD, invD, 0x55));
+            _mm_store_ps(bJ + 4, out1);
+
+            __m128 bi1 = _mm_load_ps(bI + 4);
+            t2 = _mm_add_ps(t2, _mm_mul_ps(_mm_shuffle_ps(bi1, bi1, 0xAA), out1));
+            t3 = _mm_add_ps(t3, _mm_mul_ps(_mm_shuffle_ps(bi1, bi1, 0xFF), out1));
+
+            __m128 src2 = allocated ? zero : _mm_load_ps(bJ + 8);
+            __m128 out2 = _mm_mul_ps(_mm_sub_ps(src2, t2), _mm_shuffle_ps(invD, invD, 0xAA));
+            _mm_store_ps(bJ + 8, out2);
+
+            __m128 bi2 = _mm_load_ps(bI + 8);
+            t3 = _mm_add_ps(t3, _mm_mul_ps(_mm_shuffle_ps(bi2, bi2, 0xFF), out2));
+
+            __m128 src3 = allocated ? zero : _mm_load_ps(bJ + 12);
+            __m128 out3 = _mm_mul_ps(_mm_sub_ps(src3, t3), _mm_shuffle_ps(invD, invD, 0xFF));
+            _mm_store_ps(bJ + 12, out3);
+        }
+
+        diagByteOffset += 0x10;
+        rowOffset += n;
+    }
+}
+} // namespace lift_00801C70
