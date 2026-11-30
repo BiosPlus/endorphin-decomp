@@ -6685,3 +6685,96 @@ void fn_007B0500(uint8_t* self, uint32_t /*arg2*/, uint32_t tagCount) {
     }
 }
 } // namespace lift_007B0500
+
+// [0x007BDA50]
+namespace lift_007BDA50 {
+extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count);
+void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+
+// @name Decode2BppRleScanlines
+// @summary Decodes 2-bit-per-pixel RLE-compressed scanlines from an input stream into a destination buffer.
+// @field StreamDecoder +0x00 uint32_t field_0x00
+// @field StreamDecoder +0x24 int32_t width
+// @field StreamDecoder +0x164 uint32_t field_0x164
+// @field StreamDecoder +0x1d0 int32_t bytesPerRow
+// @field StreamDecoder +0x1e0 uint8_t* srcPtr
+// @field StreamDecoder +0x1e4 int32_t srcRemaining
+int32_t __cdecl fn_007BDA50(void* ctx, uint8_t* dst, int32_t size) {
+    if (size > 0) {
+        std::memset(dst, 0xFF, static_cast<size_t>(size));
+    }
+
+    int32_t bytesPerRow = lift_field<int32_t>(ctx, 0x1d0);
+    uint8_t* src = lift_field<uint8_t*>(ctx, 0x1e0);
+    int32_t srcRemaining = lift_field<int32_t>(ctx, 0x1e4);
+
+    while (size > 0) {
+        uint8_t op = *src++;
+        srcRemaining--;
+
+        if (op == 0) {
+            if (srcRemaining < bytesPerRow) {
+                ext_0079B140(lift_field<uint32_t>(ctx, 0x0), 0xab22dc, lift_field<uint32_t>(ctx, 0x164));
+                return 0;
+            }
+            ext_0079B010(dst, src, static_cast<uint32_t>(bytesPerRow));
+            src += bytesPerRow;
+            srcRemaining -= bytesPerRow;
+        } else if (op == 0x40) {
+            uint32_t len = (static_cast<uint32_t>(src[2]) << 8) | static_cast<uint32_t>(src[3]);
+            if (srcRemaining < static_cast<int32_t>(len + 4)) {
+                ext_0079B140(lift_field<uint32_t>(ctx, 0x0), 0xab22dc, lift_field<uint32_t>(ctx, 0x164));
+                return 0;
+            }
+            uint32_t offset = (static_cast<uint32_t>(src[0]) << 8) | static_cast<uint32_t>(src[1]);
+            ext_0079B010(dst + offset, src + 4, len);
+            src += len + 4;
+            srcRemaining -= static_cast<int32_t>(len + 4);
+        } else {
+            int32_t rowWidth = lift_field<int32_t>(ctx, 0x24);
+            int32_t pixelIdx = 0;
+            uint8_t* rowDst = dst;
+
+            for (;;) {
+                uint8_t val = (op >> 6) & 0x3;
+                int32_t count = op & 0x3f;
+                for (int32_t i = 0; i < count; ++i) {
+                    switch (pixelIdx & 3) {
+                        case 0:
+                            *rowDst = static_cast<uint8_t>(val << 6);
+                            break;
+                        case 1:
+                            *rowDst |= static_cast<uint8_t>(val << 4);
+                            break;
+                        case 2:
+                            *rowDst |= static_cast<uint8_t>(val << 2);
+                            break;
+                        case 3:
+                            *rowDst |= val;
+                            rowDst++;
+                            break;
+                    }
+                    pixelIdx++;
+                }
+
+                if (pixelIdx >= rowWidth) {
+                    break;
+                }
+                if (srcRemaining == 0) {
+                    ext_0079B140(lift_field<uint32_t>(ctx, 0x0), 0xab22dc, lift_field<uint32_t>(ctx, 0x164));
+                    return 0;
+                }
+                op = *src++;
+                srcRemaining--;
+            }
+        }
+
+        size -= bytesPerRow;
+        dst += bytesPerRow;
+    }
+
+    lift_field<uint8_t*>(ctx, 0x1e0) = src;
+    lift_field<int32_t>(ctx, 0x1e4) = srcRemaining;
+    return 1;
+}
+} // namespace lift_007BDA50
