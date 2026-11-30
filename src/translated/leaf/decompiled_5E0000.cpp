@@ -3526,3 +3526,112 @@ void __thiscall fn_005EE9A0(void* self, void* child) {
     ext_005E0F50(child, self);
 }
 } // namespace lift_005EE9A0
+
+// [0x005EF450] sub_005EF450 (494 bytes)
+namespace lift_005EF450 {
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern uint32_t mem_00B40640;
+extern void (*mem_00924FF4)(void* self);
+
+extern void ext_005EBB60(void* self, uint32_t arg1);
+extern TreeIter* ext_005ED680(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_006A5C5C(void* p);
+extern void ext_005B1870(void* self);
+extern void ext_006A6D5C(void* ptr, uint32_t size, int count, void* dtor);
+extern TreeIter* ext_004EC1F0(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void ext_00401D20(void* self);
+
+static inline void call_virtual_dtor(void* obj) {
+    if (obj != nullptr) {
+        void** vtable = lift_field<void**>(obj, 0x00);
+        reinterpret_cast<void (*)(void*, int)>(vtable[0])(obj, 1);
+    }
+}
+
+static inline void free_buffer_range(uint8_t* base, size_t offset) {
+    void* buf = lift_field<void*>(base, offset);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<void*>(base, offset + 0x00) = nullptr;
+    lift_field<void*>(base, offset + 0x04) = nullptr;
+    lift_field<void*>(base, offset + 0x08) = nullptr;
+}
+
+// @name Object::destroyAndRelease
+// @class Object
+// @summary Destroys owned trees, Geometry sub-object, string/vector/array members, and runs base Object teardown.
+// @field Object +0x00 uint32_t vtable_0x00
+// @field Object +0x04 uint32_t vtable_0x04
+// @field Object +0x08 uint32_t vtable_0x08
+// @field Object +0x0C uint32_t vtable_0x0C
+// @field Object +0x150 uint32_t vtable_0x150
+// @field Object +0x154 uint32_t vtable_0x154
+// @field Object +0x158 uint32_t vtable_0x158
+// @field Object +0x15C uint8_t tree_0x15C
+// @field Object +0x16C void* buf_0x16C
+// @field Object +0x17C uint8_t array_0x17C
+// @field Object +0x188 void* obj_0x188
+// @field Object +0x198 uint8_t array_0x198
+// @field Object +0x1D4 void* buf_0x1D4
+// @field Object +0x1E4 uint8_t str_0x1E4
+// @field Object +0x204 void* buf_0x204
+// @field Object +0x234 void* obj_0x234
+// @field Object +0x23C uint8_t geometry_0x23C
+// @field Object +0x2EC uint8_t tree_0x2EC
+void fn_005EF450(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0096B1CCu;
+    lift_field<uint32_t>(base, 0x04) = 0x0096B184u;
+    lift_field<uint32_t>(base, 0x08) = 0x0096B144u;
+    lift_field<uint32_t>(base, 0x0C) = 0x0096B0F4u;
+    lift_field<uint32_t>(base, 0x150) = 0x0096B0DCu;
+    lift_field<uint32_t>(base, 0x154) = 0x0096B0D4u;
+
+    ext_005EBB60(base, mem_00B40640);
+
+    uint8_t* const tree1 = base + 0x2EC;
+    void* const head1 = lift_field<void*>(tree1, 0x04);
+    void* const first1 = lift_field<void*>(head1, 0x00);
+    TreeIter ret1;
+    ext_005ED680(tree1, &ret1, tree1, first1, tree1, head1);
+    ext_006A5C5C(lift_field<void*>(tree1, 0x04));
+    lift_field<void*>(tree1, 0x04) = nullptr;
+    lift_field<void*>(tree1, 0x08) = nullptr;
+
+    ext_005B1870(base + 0x23C);
+
+    void* const obj234 = lift_field<void*>(base, 0x234);
+    if (obj234 != nullptr) {
+        call_virtual_dtor(static_cast<uint8_t*>(obj234) + 0x08);
+    }
+
+    free_buffer_range(base, 0x204);
+    mem_00924FF4(base + 0x1E4);
+    free_buffer_range(base, 0x1D4);
+    ext_006A6D5C(base + 0x198, 0x1Cu, 2, reinterpret_cast<void*>(mem_00924FF4));
+
+    call_virtual_dtor(lift_field<void*>(base, 0x188));
+
+    ext_006A6D5C(base + 0x17C, 0x04u, 3, reinterpret_cast<void*>(0x00871860u));
+    free_buffer_range(base, 0x16C);
+
+    lift_field<uint32_t>(base, 0x158) = 0x0094B890u;
+
+    uint8_t* const tree2 = base + 0x15C;
+    void* const head2 = lift_field<void*>(tree2, 0x04);
+    void* const first2 = lift_field<void*>(head2, 0x00);
+    TreeIter ret2;
+    ext_004EC1F0(tree2, &ret2, tree2, first2, tree2, head2);
+    ext_006A5C5C(lift_field<void*>(tree2, 0x04));
+    lift_field<void*>(tree2, 0x04) = nullptr;
+    lift_field<void*>(tree2, 0x08) = nullptr;
+
+    ext_00401D20(base);
+}
+} // namespace lift_005EF450
