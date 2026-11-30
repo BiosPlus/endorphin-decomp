@@ -4107,3 +4107,61 @@ extern void __thiscall fn_006E8580(
     ext_006D80A0();
 }
 } // namespace lift_006E8580
+
+// [0x006E8620] sub_006E8620 (80 bytes)
+namespace lift_006E8620 {
+// @name Unknown::setColorField28
+// @class Unknown
+// @summary Copies and clamps a by-value Color4d argument into (*this->field_0x00) + 0x28, then destroys the argument.
+// @field Unknown +0x00 void* field_0x00
+
+
+extern void* __thiscall ext_0077FD70(void* self, const double* src);
+extern void __cdecl ext_006D80A0(void);
+
+struct Color4dArg {
+    double v[4];
+};
+
+extern void __thiscall fn_006E8620(void* self, Color4dArg color) {
+    void* inner = lift_field<void*>(self, 0x00);
+    ext_0077FD70(static_cast<char*>(inner) + 0x28, color.v);
+    ext_006D80A0();
+}
+} // namespace lift_006E8620
+
+// [0x006E8390] sub_006E8390 (176 bytes)
+namespace lift_006E8390 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0077FB40: Unknown::setDoubleQuadToOnes (Writes four IEEE-754 doubles of 1.0 (0x3FF0000000000000) at +0x00, +0x08, +0x10, +0x18 and returns self.)
+extern void* ext_0077FB40(void* self);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006E73B0: Unknown::initWithArgs_006E73B0 (Initializes the sub-object at +0x08, stores two constructor arguments at +0x04 and +0x54, runs the reset helper, and returns this.)
+extern void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+// Known callee 0x006E84E0: resetRenderSettings (Initializes default color, fog/clipping, and rendering parameters on the inner state object and calls ext_006E8900.)
+extern void ext_006E84E0(void* self);
+
+// @name Unknown::allocAndInit_006E8390
+// @class Unknown
+// @summary Allocates a 0xE8-byte block, initializes its embedded sub-objects when allocation succeeds, stores the block pointer in *this, calls resetRenderSettings on *this, and returns this.
+// @field Unknown +0x00 void* m_pData
+void* fn_006E8390(void* self) {
+    // Exception-frame setup/teardown and EH state slots are compiler boilerplate; omitted.
+    uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0xE8));
+
+    if (obj != nullptr) {
+        ext_0077FB40(obj);
+        ext_0077FB40(obj + 0x28);
+        uint8_t* sub = obj + 0x78;
+        ext_006D2130(sub, 0x10, 0x48);
+        lift_field<void*>(sub, 0x14) = sub + 0x10;
+        ext_006E73B0(obj + 0x90, 0xAA956Cu, 1u);
+    }
+
+    lift_field<void*>(self, 0x00) = obj;
+    ext_006E84E0(self);
+    return self;
+}
+} // namespace lift_006E8390
