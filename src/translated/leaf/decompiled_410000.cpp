@@ -6191,3 +6191,44 @@ uint32_t fn_00415420(void) {
     return ext_006A5EA8() | 0x80u;
 }
 } // namespace lift_00415420
+
+// [0x0041DB60]
+namespace lift_0041DB60 {
+extern void* __stdcall ext_0041CB40(void* arg0);
+extern void* ext_006A89B0(void* self, uint32_t targetId);
+extern void* ext_0041D040(void* self, void* arg0);
+extern int32_t __cdecl ext_00465B30(void);
+extern void ext_00469080(void* self, void* arg0);
+extern void* ext_00468660(void* self);
+
+using VSlotVoid = void (*)(void*);
+
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name resolveAndSelectItem
+// @summary Resolves an item via dynamicCastSubobject0x10, item array lookup (id 0), or sub_0041D040, then registers it and invokes vtable slot 0xD4.
+// @field Unknown +0x0C void* field_0x0C
+void fn_0041DB60(void* self, void* arg0) {
+    void* obj = ext_0041CB40(arg0);
+    if (!obj) {
+        void* item = ext_006A89B0(lift_field<void*>(self, 0x0C), 0);
+        obj = ext_0041CB40(item);
+        if (!obj) {
+            obj = ext_0041D040(self, arg0);
+            if (!obj) {
+                return;
+            }
+        }
+    }
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    ext_00469080(mgr, obj);
+
+    void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    void* target = ext_00468660(mgr2);
+    reinterpret_cast<VSlotVoid>(vslot(target, 0xD4))(target);
+}
+} // namespace lift_0041DB60
