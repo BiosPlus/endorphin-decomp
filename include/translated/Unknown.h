@@ -2126,6 +2126,7 @@ struct Unknown_Fields {
     // +0x84  void*                    field_0x84  (evidence: 0x005867A0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   field_0x84  (evidence: 0x00586540, 0x00586D00, 0x00587110) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_84  (evidence: 0x00543640) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint8_t                  listBox[0x20]  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   rangeEnd  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    target  (evidence: 0x00543BC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  float                    vec4_y  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x84
@@ -2296,6 +2297,7 @@ struct Unknown_Fields {
     // +0xA4  uint8_t                  field_0xa4[4]  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  HWND                     hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0040C330) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0040C300) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  void*                    hwnd  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  ptr field_0xA4 (pointer to sub-object; owner class not identified)  (evidence: 0x00547CE0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint8_t                  subobj_0xA4  (evidence: 0x004BEC60) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  int32_t entryCount (loop bound; loop runs entryCount times)  (evidence: 0x00707FB0) // CONFLICT: multiple definitions at +0xA4

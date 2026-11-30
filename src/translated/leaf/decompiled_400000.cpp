@@ -4728,3 +4728,64 @@ void fn_00408850(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5, D
     ext_006A6088(static_cast<uint8_t*>(self) + 0x128, obj, a11, 0, 0);
 }
 } // namespace lift_00408850
+
+// [0x0040C5E0] sub_0040C5E0 (265 bytes)
+namespace lift_0040C5E0 {
+extern void __thiscall ext_0042F050(void* self, int32_t index, uint8_t selected);
+extern void __thiscall ext_006A60E8(void* self, int32_t index, void* str);
+
+extern int mem_00925694; // USER32!SendMessageA
+extern int mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern int mem_0092449C; // MFC80!ord_1482 (CString::Compare)
+extern int mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uint8_t mem_00928B5D;
+
+// @name Unknown::removeLastListBoxItem_0040C5E0
+// @class Unknown
+// @summary Deselects and deletes the last item from the list box, then deletes the new last item if its text matches mem_00928B5D.
+// @field Unknown +0x84 uint8_t listBox[0x20]
+// @field Unknown +0xA4 void* hwnd
+void __thiscall fn_0040C5E0(void* self) {
+    using SendMessageAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    auto sendMessage = reinterpret_cast<SendMessageAFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925694)));
+
+    void* listBox = static_cast<uint8_t*>(self) + 0x84;
+    void* hwnd = lift_field<void*>(self, 0xA4);
+
+    int32_t count = sendMessage(hwnd, 0x18B, 0, 0);
+    ext_0042F050(listBox, count - 1, 0);
+
+    count = sendMessage(hwnd, 0x18B, 0, 0);
+    sendMessage(hwnd, 0x182, static_cast<uintptr_t>(count - 1), 0);
+
+    count = sendMessage(hwnd, 0x18B, 0, 0);
+    if (count <= 0) {
+        return;
+    }
+
+    using CStringCtorFn = void(__thiscall*)(void*);
+    using CStringCompareFn = int32_t(__thiscall*)(void*, const void*);
+    using CStringDtorFn = void(__thiscall*)(void*);
+
+    auto cstringCtor = reinterpret_cast<CStringCtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242FC)));
+    auto cstringCompare = reinterpret_cast<CStringCompareFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092449C)));
+    auto cstringDtor = reinterpret_cast<CStringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009242F4)));
+
+    alignas(4) uint8_t str[4] = {};
+    cstringCtor(str);
+
+    count = sendMessage(hwnd, 0x18B, 0, 0);
+    ext_006A60E8(listBox, count - 1, str);
+
+    if (cstringCompare(str, &mem_00928B5D) == 0) {
+        count = sendMessage(hwnd, 0x18B, 0, 0);
+        sendMessage(hwnd, 0x182, static_cast<uintptr_t>(count - 1), 0);
+    }
+
+    cstringDtor(str);
+}
+} // namespace lift_0040C5E0
