@@ -4194,3 +4194,55 @@ uint32_t fn_00428BD0(void* self, const uint8_t* entry, uint32_t arg2) {
     return ext_004289D0(resolved, entry, arg2);
 }
 } // namespace lift_00428BD0
+
+// [0x0042C510]
+namespace lift_0042C510 {
+// @name TreeMap::eraseSubtree
+// @class TreeMap
+// @summary Recursively erases a red-black tree subtree of string-keyed nodes containing a string and a vector of 0x24-byte elements.
+// @field TreeNode +0x00 void* left
+// @field TreeNode +0x08 void* right
+// @field TreeNode +0x0C uint8_t[0x1C] key_string
+// @field TreeNode +0x30 void* vec_begin
+// @field TreeNode +0x34 void* vec_end
+// @field TreeNode +0x38 void* vec_cap
+// @field TreeNode +0x3C uint8_t[0x1C] value_string
+// @field TreeNode +0x59 uint8_t is_nil
+
+
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void (__thiscall* mem_00924FF4)(void* this_ptr);
+
+void __thiscall fn_0042C510(void* this_ptr, void* node) {
+    uint8_t* cur = static_cast<uint8_t*>(node);
+    while (lift_field<uint8_t>(cur, 0x59) == 0) {
+        void* right = lift_field<void*>(cur, 0x08);
+        fn_0042C510(this_ptr, right);
+
+        uint8_t* next_left = lift_field<uint8_t*>(cur, 0x00);
+
+        uint8_t* key_str = cur + 0x0C;
+        uint8_t* val = key_str + 0x1C; // cur + 0x28
+
+        mem_00924FF4(val + 0x14);
+
+        uint8_t* vec_begin = lift_field<uint8_t*>(val, 0x08);
+        if (vec_begin != nullptr) {
+            uint8_t* vec_end = lift_field<uint8_t*>(val, 0x0C);
+            for (uint8_t* elem = vec_begin; elem != vec_end; elem += 0x24) {
+                mem_00924FF4(elem + 0x08);
+            }
+            ext_006A5C5C(vec_begin);
+        }
+
+        lift_field<uint32_t>(val, 0x08) = 0;
+        lift_field<uint32_t>(val, 0x0C) = 0;
+        lift_field<uint32_t>(val, 0x10) = 0;
+
+        mem_00924FF4(key_str);
+        ext_006A5C5C(cur);
+
+        cur = next_left;
+    }
+}
+} // namespace lift_0042C510
