@@ -6117,3 +6117,72 @@ void fn_0070D350(void* self, void* arg) {
         static_cast<uintptr_t>(static_cast<uint32_t>(tail))));
 }
 } // namespace lift_0070D350
+
+// [0x0070CBF0]
+namespace lift_0070CBF0 {
+extern void* ext_006D7880(void* self, uint32_t arg1);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* ext_00714570(void* self);
+void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+void ext_0070E380(void* self);
+
+extern uint8_t mem_00995B50[];
+
+// @name Unknown::ctor_0070CBF0
+// @class Unknown
+// @summary Constructs object: runs base constructor, initializes eight InitClampedMin1 sub-objects at +0x40..+0xB8 (each with its +0x14 self-pointer), one at +0xD0, one at +0x150, sets vtable 0x995B50, then runs the thunk at 0x70E380 and returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x6C void* field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x84 void* field_0x84
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x9C void* field_0x9C
+// @field Unknown +0xA0 uint8_t field_0xA0
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xB8 uint8_t field_0xB8
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xD0 uint8_t field_0xD0
+// @field Unknown +0x150 uint8_t field_0x150
+void* fn_0070CBF0(void* self, uint32_t arg1) {
+    (void)&mem_00995B50;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_006D7880(self, arg1);
+
+    uint8_t* s40 = base + 0x40;
+    ext_006D2130(s40, 0x10, 4);
+    *reinterpret_cast<void**>(s40 + 0x14) = s40 + 0x10;
+
+    uint8_t* s58 = base + 0x58;
+    ext_006D2130(s58, 0x10, 4);
+    *reinterpret_cast<void**>(s58 + 0x14) = s58 + 0x10;
+
+    uint8_t* s70 = base + 0x70;
+    ext_006D2130(s70, 0x10, 4);
+    *reinterpret_cast<void**>(s70 + 0x14) = s70 + 0x10;
+
+    uint8_t* s88 = base + 0x88;
+    ext_006D2130(s88, 0x10, 4);
+    *reinterpret_cast<void**>(s88 + 0x14) = s88 + 0x10;
+
+    uint8_t* sA0 = base + 0xA0;
+    ext_006D2130(sA0, 0x10, 4);
+    *reinterpret_cast<void**>(sA0 + 0x14) = sA0 + 0x10;
+
+    uint8_t* sB8 = base + 0xB8;
+    ext_006D2130(sB8, 0x10, 4);
+    *reinterpret_cast<void**>(sB8 + 0x14) = sB8 + 0x10;
+
+    ext_00714570(base + 0xD0);
+
+    ext_006E73B0(base + 0x150, 0xAABD94, 0xA);
+
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_00995B50);
+    ext_0070E380(self);
+
+    return self;
+}
+} // namespace lift_0070CBF0
