@@ -7146,3 +7146,136 @@ void __thiscall fn_005A0490(void* self, void* arg) {
     }
 }
 } // namespace lift_005A0490
+
+// [0x005A73B0]
+namespace lift_005A73B0 {
+struct MsvcString {
+    uint32_t words[7];
+};
+
+extern void ext_005A0910(void* self, void* first_cont, void* first_node, void* last_cont, void* last_node);
+extern void ext_005AE480(void* self, void* root);
+extern void ext_00427A60(void* iter);
+extern void* ext_006A5C62(std::size_t size);
+extern void* ext_005A7060(void* self);
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void* ext_005A2140(void* self, MsvcString arg_str, void* obj);
+
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00A9F838;
+
+static inline uint32_t guest_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* host_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+[[noreturn]] static void msvc_invalid_parameter() {
+    std::abort();
+}
+
+struct CheckedVectorIter {
+    uint32_t container;
+    uint32_t cont2;
+    uint32_t ptr;
+};
+
+// @name rebuildTreeFromVector_005A73B0
+// @class Unknown
+// @summary Clears the RB-tree at self+0x574, then for each matching element in arg0+0x24 allocates a 0x54-byte entry, initializes it, and inserts it into the tree.
+// @field Unknown +0x574 void* tree_container
+void fn_005A73B0(void* self, void* arg0) {
+    (void)&mem_00925134;
+
+    uint8_t* const tree = static_cast<uint8_t*>(self) + 0x574;
+    void* const head = host_ptr(lift_field<uint32_t>(tree, 0x4));
+    void* const begin_node = host_ptr(lift_field<uint32_t>(head, 0x0));
+
+    ext_005A0910(tree, tree, begin_node, tree, head);
+
+    void* const root = host_ptr(lift_field<uint32_t>(head, 0x4));
+    ext_005AE480(tree, root);
+
+    const uint32_t head_addr = lift_field<uint32_t>(tree, 0x4);
+    void* const head_ptr = host_ptr(head_addr);
+    lift_field<uint32_t>(head_ptr, 0x4) = head_addr;
+    lift_field<uint32_t>(tree, 0x8) = 0;
+    lift_field<uint32_t>(head_ptr, 0x0) = head_addr;
+    lift_field<uint32_t>(head_ptr, 0x8) = head_addr;
+
+    const uint32_t arg0_addr = guest_addr(arg0);
+    if (arg0_addr == 0x00B53A34u || arg0_addr == 0x00B53B30u ||
+        arg0_addr == 0x00B53AB0u || arg0_addr == 0x00B53A70u ||
+        arg0_addr == 0x00B53AF0u) {
+        return;
+    }
+
+    uint8_t* const vec = static_cast<uint8_t*>(arg0) + 0x24;
+    const uint32_t vec_addr = guest_addr(vec);
+    const uint32_t vec_begin = lift_field<uint32_t>(vec, 0x4);
+    if (vec_begin > lift_field<uint32_t>(vec, 0x8)) {
+        msvc_invalid_parameter();
+    }
+
+    CheckedVectorIter iter1{vec_addr, vec_addr, vec_begin};
+    ext_00427A60(&iter1);
+
+    const uint32_t vec_end = lift_field<uint32_t>(vec, 0x8);
+    if (lift_field<uint32_t>(vec, 0x4) > vec_end) {
+        msvc_invalid_parameter();
+    }
+
+    CheckedVectorIter iter2{vec_addr, vec_addr, vec_end};
+    ext_00427A60(&iter2);
+
+    while (true) {
+        if (iter1.cont2 == 0 || iter1.cont2 != iter2.cont2) {
+            msvc_invalid_parameter();
+        }
+        if (iter1.ptr >= iter2.ptr) {
+            break;
+        }
+
+        void* raw = ext_006A5C62(0x54);
+        void* obj = (raw != nullptr) ? ext_005A7060(raw) : nullptr;
+
+        if (iter1.cont2 == 0) {
+            msvc_invalid_parameter();
+        }
+        void* const cont = host_ptr(iter1.cont2);
+        if (iter1.ptr >= lift_field<uint32_t>(cont, 0x8)) {
+            msvc_invalid_parameter();
+        }
+
+        uint32_t elem = lift_field<uint32_t>(host_ptr(iter1.ptr), 0x0);
+        const uint32_t obj_vtable = lift_field<uint32_t>(obj, 0x0);
+        using InitFn = void (*)(void*, uint32_t);
+        auto init_fn = reinterpret_cast<InitFn>(host_ptr(lift_field<uint32_t>(host_ptr(obj_vtable), 0x4)));
+        init_fn(obj, elem);
+
+        if (iter1.ptr >= lift_field<uint32_t>(cont, 0x8)) {
+            msvc_invalid_parameter();
+        }
+
+        const char* const name = static_cast<const char*>(host_ptr(mem_00A9F838));
+        uint32_t elem2 = lift_field<uint32_t>(host_ptr(iter1.ptr), 0x0);
+        void* const found = host_ptr(ext_0063EFE0(host_ptr(elem2), name));
+
+        const uint32_t found_vtable = lift_field<uint32_t>(found, 0x0);
+        using GetNameFn = void (*)(void*, MsvcString*);
+        auto get_name_fn = reinterpret_cast<GetNameFn>(host_ptr(lift_field<uint32_t>(host_ptr(found_vtable), 0x8)));
+        MsvcString tmp_str{};
+        get_name_fn(found, &tmp_str);
+
+        ext_005A2140(tree, tmp_str, obj);
+
+        if (iter1.ptr >= lift_field<uint32_t>(cont, 0x8)) {
+            msvc_invalid_parameter();
+        }
+        iter1.ptr += 4;
+        ext_00427A60(&iter1);
+    }
+}
+} // namespace lift_005A73B0
